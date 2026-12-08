@@ -1,4 +1,4 @@
-/* COPIE AUTOMATIQUE de Setivos/animone source/regles.h (claude/project-thread-hszg5y 0c77028b70) par tools/copier_regles.py : ne pas modifier ici. */
+/* COPIE AUTOMATIQUE de Setivos/animone source/regles.h (main 0c77028b70) par tools/copier_regles.py : ne pas modifier ici. */
 /* regles.h — les règles de calcul d'Animone, sans rien d'autre (ni affichage, ni état du jeu, ni contenu).
    Ce fichier est recopié tel quel dans Animone 3D (tools/copier_regles.py de ce dépôt-là) : les deux jeux
    calculent les stats, les dégâts, l'expérience et la capture de la même façon.
