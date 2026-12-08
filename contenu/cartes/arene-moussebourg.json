@@ -208,7 +208,14 @@
    "texte": [
     "Bienvenue sous les champignons. Je suis Amanite.",
     "Mes Animones Feuille poussent même dans le noir. Prêt ?"
-   ]
+   ],
+   "equipe": "coccinoble:23, truffadore:24, pandarbre:25",
+   "argent": 0,
+   "vaincu": [
+    "Tu as fait pousser ta victoire. Voici le Badge Spore."
+   ],
+   "id": 1,
+   "drapeau": "badge-spore"
   },
   {
    "nom": "Apprenti Mila",
@@ -219,7 +226,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "bambouclier:21, moussaille:21",
+   "argent": 750,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
   },
   {
    "nom": "Apprentie Adam",
@@ -230,7 +245,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "bambouclier:21, fleurette:22, mycebel:22",
+   "argent": 750,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
   },
   {
    "nom": "Guide de l'arène",
@@ -241,7 +264,8 @@
    "texte": [
     "Bienvenue à l'arène ! Ici, on se bat avec des Animones Feuille.",
     "Un conseil : prends des Animones qui ont l'avantage sur ce type."
-   ]
+   ],
+   "id": 4
   }
  ],
  "passages": [

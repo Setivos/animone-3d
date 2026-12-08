@@ -982,7 +982,13 @@
    "texte": [
     "Attention où tu mets les pieds !",
     "Et puisque tu es là, un petit combat ?"
-   ]
+   ],
+   "equipe": "galetou:15, cristalin:16, montagnours:16",
+   "argent": 1200,
+   "vaincu": [
+    "Tu connais tes Animones. Le lac est juste derrière."
+   ],
+   "id": 4
   },
   {
    "nom": "Zoé",
@@ -993,7 +999,57 @@
    "dresseur": true,
    "texte": [
     "Mes Animones voient dans le noir. Et les tiens ?"
-   ]
+   ],
+   "equipe": "chauvette:15, lucioly:16",
+   "argent": 1100,
+   "vaincu": [
+    "Tu as de bons yeux, toi aussi !"
+   ],
+   "id": 5
+  },
+  {
+   "nom": "barriere",
+   "x": 17.0,
+   "y": 15.0,
+   "barriere": true,
+   "drapeau": "grotte-levier",
+   "texte": [
+    "Une barrière de cristal bloque ce recoin.",
+    "Il doit bien y avoir un levier quelque part dans la grotte..."
+   ],
+   "id": 6
+  },
+  {
+   "nom": "interrupteur",
+   "x": 3.0,
+   "y": 3.0,
+   "interrupteur": true,
+   "drapeau": "grotte-levier",
+   "texte": [
+    "Clac ! Au fond de la grotte, la barrière de cristal se met à fondre..."
+   ],
+   "id": 7
+  },
+  {
+   "nom": "gemmarok",
+   "x": 19.0,
+   "y": 15.0,
+   "animone": "gemmarok",
+   "niveau": 20,
+   "texte": [
+    "Un Gemmarok scintillant se cachait derrière la barrière !"
+   ],
+   "id": 8
+  },
+  {
+   "nom": "objet",
+   "x": 18.0,
+   "y": 14.0,
+   "objet": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 9,
+   "argent": 300
   },
   {
    "nom": "Panneau",
@@ -1005,6 +1061,22 @@
    ]
   },
   {
+   "nom": "gemmarok",
+   "x": 10.0,
+   "y": 2.0,
+   "animone": "gemmarok",
+   "niveau": 22,
+   "texte": [
+    "Gemmarok, le gardien des cristaux, sort de l'ombre !",
+    "Ses gemmes étincellent dans le noir."
+   ],
+   "id": 16,
+   "gardien": true,
+   "drapeau": "gardien-grotte",
+   "donne": "pierre-soleil:1",
+   "argent": 800
+  },
+  {
    "nom": "Rouage Grincheux",
    "x": 12.0,
    "y": 9.0,
@@ -1013,7 +1085,17 @@
    "dresseur": true,
    "texte": [
     "Un gamin ? Ici ? On cherche des éclats, nous. Dégage !"
-   ]
+   ],
+   "equipe": "spectrou:11, galetou:12, cendrillou:12",
+   "argent": 800,
+   "vaincu": [
+    "Aïe aïe aïe... Bon, prends-le, cet éclat.",
+    "Les copains en cherchent un autre au Bois des Champignons."
+   ],
+   "id": 17,
+   "si": "eb-yann",
+   "drapeau": "eb-grotte",
+   "vue": 3
   }
  ],
  "passages": [

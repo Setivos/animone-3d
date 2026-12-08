@@ -1,8 +1,8 @@
-/* combat.h — les combats contre un Animone sauvage, en 3D : attaques, Bulle (capture), changer d'Animone, fuir */
+/* combat.h — les combats contre un Animone sauvage ou un dresseur, en 3D : attaques, Bulle (capture), changer d'Animone, fuir */
 #pragma once
 
 enum { B_INTRO, B_MENU, B_ATTAQUES, B_EQUIPE, B_SUITE, B_FIN };
-enum { EV_MSG, EV_ATT, EV_PV, EV_KO, EV_BULLE, EV_SECOUE, EV_PRIS, EV_RATE, EV_CHANGE, EV_FIN, EV_CHOISIR, EV_COUP, EV_ETAT };
+enum { EV_MSG, EV_ATT, EV_PV, EV_KO, EV_BULLE, EV_SECOUE, EV_PRIS, EV_RATE, EV_CHANGE, EV_FIN, EV_CHOISIR, EV_COUP, EV_ETAT, EV_ENVOI };
 typedef struct { int type, cote, val; char txt[160]; } Ev;
 static struct {
     Mon sauvage; int moi;                  /* moi = l'index dans l'équipe */
@@ -18,6 +18,8 @@ static struct {
     float tremble;                         /* l'écran qui tremble (un coup fort) */
     struct { int val, cote; float t; } nums[6];   /* les chiffres de dégâts qui montent */
     float rateT;                           /* l'éclat de la Bulle qui s'ouvre */
+    int dresseur; Mon adv[6]; int nadv, iadv, argent; char nomDr[40];   /* contre un dresseur : son équipe, l'Animone en jeu, ses pièces */
+    void (*apres)(int issue);              /* ce qui se passe une fois revenu sur la carte (histoire.h : drapeaux, récompenses) */
 } B;
 /* l'animation d'une attaque : de statut (sans puissance), à distance (les types qui lancent quelque chose), physique */
 static const char *animAttaque(const Attaque *a) {
@@ -30,7 +32,8 @@ static Modele *bModele(int cote);
 
 static Mon *bMon(int cote) { return cote ? &B.sauvage : &P.equipe[B.moi]; }
 static const char *bNom(int cote, char *b, int n) {
-    if (cote) snprintf(b, n, "%s sauvage", ESP[B.sauvage.esp].nom); else snprintf(b, n, "%s", P.equipe[B.moi].surnom);
+    if (cote && B.dresseur) snprintf(b, n, "%s de %s", ESP[B.sauvage.esp].nom, B.nomDr);   /* l'Animone d'un dresseur n'est pas sauvage */
+    else if (cote) snprintf(b, n, "%s sauvage", ESP[B.sauvage.esp].nom); else snprintf(b, n, "%s", P.equipe[B.moi].surnom);
     return b;
 }
 static Ev *evAjout(int type, int cote, int val, const char *txt) {
@@ -117,7 +120,7 @@ static void combatDemarrer(int esp, int niv) {
     B.sauvage = nouveauMon(esp, niv);
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = 0; B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
-    memset(B.mods, 0, sizeof B.mods);
+    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.nadv = B.iadv = 0; B.apres = NULL;
     B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
@@ -125,6 +128,27 @@ static void combatDemarrer(int esp, int niv) {
     construireArene();
     char n[64]; evMsg("Un %s sauvage apparaît !", ESP[esp].nom); evMsg("Vas-y, %s !", bNom(0, n, sizeof n));
     ETAT = E_COMBAT;
+}
+/* un combat contre un dresseur : son équipe s'écrit comme dans Animone 2D, « pioupette:5, champichou:6 » */
+static int equipeLire(const char *equipe, Mon *adv) {
+    int n = 0; char b[240]; snprintf(b, sizeof b, "%s", equipe);
+    for (char *t = strtok(b, ","); t && n < 6; t = strtok(NULL, ",")) {
+        while (*t == ' ') t++;
+        char *dp = strchr(t, ':'); int niv = dp ? atoi(dp + 1) : 5; if (dp) *dp = 0;
+        char *e = t + strlen(t); while (e > t && e[-1] == ' ') *--e = 0;
+        int esp = espIdx(t); if (esp < 0) continue;
+        adv[n++] = nouveauMon(esp, niv < 1 ? 1 : niv > 100 ? 100 : niv);
+    }
+    return n;
+}
+static int combatDresseur(const char *nom, const char *equipe, int argent) {
+    Mon adv[6]; int n = equipeLire(equipe, adv); if (!n) return 0;
+    combatDemarrer(adv[0].esp, adv[0].niv);
+    memcpy(B.adv, adv, sizeof adv); B.nadv = n; B.iadv = 0; B.sauvage = adv[0]; B.dresseur = 1; B.argent = argent;
+    snprintf(B.nomDr, sizeof B.nomDr, "%s", nom);
+    B.nev = B.iev = 0; char b[64];
+    evMsg("%s veut se battre !", nom); evMsg("%s envoie %s !", nom, ESP[adv[0].esp].nom); evMsg("Vas-y, %s !", bNom(0, b, sizeof b));
+    return 1;
 }
 
 /* un état posé sur un Animone (0 s'il en a déjà un) */
@@ -239,7 +263,17 @@ static void gagnerXP(void) {
     }
 }
 static void apresKO(void) {
-    if (B.sauvage.pv <= 0) { P.victoires++; gagnerXP(); evAjout(EV_FIN, 0, 1, NULL); return; }
+    if (B.sauvage.pv <= 0) {
+        gagnerXP();
+        if (B.dresseur && B.iadv + 1 < B.nadv) {      /* le dresseur envoie l'Animone suivant */
+            B.iadv++; evMsg("%s envoie %s !", B.nomDr, ESP[B.adv[B.iadv].esp].nom); evAjout(EV_ENVOI, 1, B.iadv, NULL);
+            if (P.equipe[B.moi].pv <= 0) { if (premierDebout() >= 0) evAjout(EV_CHOISIR, 0, 0, NULL); else { evMsg("Tu n'as plus d'Animone en forme…"); evMsg("Tu cours te reposer à Bourg-Trèfle."); evAjout(EV_FIN, 0, 2, NULL); } }
+            return;
+        }
+        P.victoires++;
+        if (B.dresseur) { evMsg("Tu as battu %s !", B.nomDr); if (B.argent > 0) { P.argent += B.argent; evMsg("Tu gagnes %d pièces.", B.argent); } }
+        evAjout(EV_FIN, 0, 1, NULL); return;
+    }
     if (P.equipe[B.moi].pv <= 0) {
         if (premierDebout() >= 0) { evAjout(EV_CHOISIR, 0, 0, NULL); return; }
         evMsg("Tu n'as plus d'Animone en forme…"); evMsg("Tu cours te reposer à Bourg-Trèfle."); evAjout(EV_FIN, 0, 2, NULL);
@@ -305,6 +339,7 @@ static void combatFinir(void) {
         if (C.aDepart) { M.x = C.departX; M.z = C.departZ; M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x, 0, M.z + .8f); }
     }
     ETAT = E_MONDE; M.pasSansRencontre = 3; M.fondu = 1;
+    if (B.apres) { void (*f)(int) = B.apres; B.apres = NULL; f(B.issue); }
     P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder();
 }
 
@@ -330,7 +365,7 @@ static void combatMaj(float dt) {
         }
         Ev *e = &B.ev[B.iev]; B.tev += dt;
         float duree = e->type == EV_MSG ? MSG_DUREE : e->type == EV_ATT ? 0.9f : e->type == EV_COUP || e->type == EV_ETAT ? 0 : e->type == EV_PV ? 0.5f : e->type == EV_KO ? 0.7f :
-                      e->type == EV_BULLE ? 0.9f : e->type == EV_SECOUE ? 0.7f : e->type == EV_PRIS || e->type == EV_RATE ? 0.5f : 0;
+                      e->type == EV_BULLE ? 0.9f : e->type == EV_SECOUE ? 0.7f : e->type == EV_PRIS || e->type == EV_RATE ? 0.5f : e->type == EV_ENVOI ? 0.6f : 0;
         if (B.tev < dt * 1.5f) {   /* le début de l'événement */
             if (e->type == EV_ATT) {
                 B.attCote = e->cote; B.attType = e->val; B.attT = 0.9f; B.coupJoue = 0;
@@ -349,6 +384,8 @@ static void combatMaj(float dt) {
             if (e->type == EV_RATE) { B.bulleVisible = 0; B.pris = 0; B.rateT = 0.001f; lecteurRelancer(&B.lect[1], bModele(1), "entree-combat"); }
             if (e->type == EV_PRIS) B.pris = 2;
             if (e->type == EV_CHANGE) { memset(B.nums, 0, sizeof B.nums); B.moi = e->val; B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; memset(B.mods[0], 0, sizeof B.mods[0]); B.koT[0] = 0; lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); }
+            if (e->type == EV_ENVOI) { memset(B.nums, 0, sizeof B.nums); B.sauvage = B.adv[e->val]; P.vus[B.sauvage.esp] = 1; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
+                                       memset(B.mods[1], 0, sizeof B.mods[1]); B.koT[1] = 0; lecteurRelancer(&B.lect[1], bModele(1), "entree-combat"); }
             if (e->type == EV_CHOISIR) { B.etat = B_EQUIPE; B.selEq = premierDebout(); B.iev++; B.tev = 0; return; }
             if (e->type == EV_FIN) { B.issue = e->val; }
         }
@@ -376,11 +413,13 @@ static void combatMaj(float dt) {
         switch (B.sel) {
         case 0: B.etat = B_ATTAQUES; B.sel = 0; break;
         case 1:
-            if (P.bulles <= 0) { B.nev = B.iev = 0; evMsg("Tu n'as plus de Bulles !"); B.etat = B_SUITE; }
+            if (B.dresseur) { B.nev = B.iev = 0; evMsg("On n'attrape pas l'Animone d'un dresseur !"); B.etat = B_SUITE; }
+            else if (P.bulles <= 0) { B.nev = B.iev = 0; evMsg("Tu n'as plus de Bulles !"); B.etat = B_SUITE; }
             else lancerBulle();
             break;
         case 2: B.etat = B_EQUIPE; B.selEq = B.moi; break;
-        case 3: B.nev = B.iev = 0; evMsg("Tu prends la fuite !"); evAjout(EV_FIN, 0, 3, NULL); B.etat = B_SUITE; break;
+        case 3: if (B.dresseur) { B.nev = B.iev = 0; evMsg("Impossible de fuir un combat de dresseur !"); B.etat = B_SUITE; break; }
+            B.nev = B.iev = 0; evMsg("Tu prends la fuite !"); evAjout(EV_FIN, 0, 3, NULL); B.etat = B_SUITE; break;
         }
         return;
     }
@@ -470,12 +509,14 @@ static void boiteInfo(int cote, float x, float y) {
     Mon *m = bMon(cote); char b[64];
     float w = 330 * ECH, h = cote ? 78 * ECH : 100 * ECH;
     panneau(x, y, w, h);
-    texte(cote ? ESP[m->esp].nom : m->surnom, x + 20 * ECH, y + 12 * ECH, 25 * ECH, C4(0x2b2236, 1));
     snprintf(b, sizeof b, "Nv %d", m->niv); texte(b, x + w - 80 * ECH, y + 14 * ECH, 21 * ECH, C4(0x6d6077, 1));
-    Espece *e = espece(m->esp);
+    Espece *e = espece(m->esp); float gauche = x + w - 92 * ECH;     /* les types, de droite à gauche */
     for (int i = 0; i < e->ntypes; i++) { int t = typeIdx(e->types[i]); if (t < 0) continue;
-        V3 c = TYPES[t].couleur; float tw = largeurTexte(TYPES[t].nom, 15 * ECH) + 16 * ECH, tx = x + w - 92 * ECH - tw - i * (tw + 6 * ECH);
-        rectR(tx, y + 15 * ECH, tw, 22 * ECH, 11 * ECH, (Coul){c.x, c.y, c.z, 1}); texte(TYPES[t].nom, tx + 8 * ECH, y + 17 * ECH, 15 * ECH, C4(0x2b2236, 1)); }
+        V3 c = TYPES[t].couleur; float tw = largeurTexte(TYPES[t].nom, 15 * ECH) + 16 * ECH; gauche -= tw + (i ? 6 * ECH : 0);
+        rectR(gauche, y + 15 * ECH, tw, 22 * ECH, 11 * ECH, (Coul){c.x, c.y, c.z, 1}); texte(TYPES[t].nom, gauche + 8 * ECH, y + 17 * ECH, 15 * ECH, C4(0x2b2236, 1)); }
+    { const char *nm = cote ? ESP[m->esp].nom : m->surnom; float tn = 25 * ECH, lw = largeurTexte(nm, tn), place = gauche - x - 28 * ECH;   /* un long nom rapetisse */
+      if (lw > place) tn *= place / lw;
+      texte(nm, x + 20 * ECH, y + 12 * ECH + (25 * ECH - tn) * .5f, tn, C4(0x2b2236, 1)); }
     barrePV(x + 20 * ECH, y + 48 * ECH, w - 40 * ECH, 12 * ECH, B.pvAff[cote] / m->pvmax);
     if (m->etat && m->pv > 0) {     /* l'état (poison, sommeil…) */
         float tw = largeurTexte(ETATS_NOM[m->etat], 15 * ECH) + 16 * ECH;
@@ -496,6 +537,11 @@ static void combatDessiner2D(void) {
         texteC(b, x, y, tz, C4(B.nums[k].val < 0 ? 0xff5a4a : 0x5ad06a, a));
     }
     boiteInfo(1, 30 * ECH, 30 * ECH);
+    if (B.dresseur) for (int i = 0; i < B.nadv; i++) {      /* l'équipe du dresseur : un rond par Animone, gris quand il est K.O. */
+        int ko = i < B.iadv || (i == B.iadv && B.sauvage.pv <= 0); float cx = 46 * ECH + i * 26 * ECH, cy = 124 * ECH;
+        disque(cx, cy, 10 * ECH, C4(0x2b2236, .8f)); disque(cx, cy, 7.5f * ECH, ko ? C4(0x8a8494, 1) : C4(0xe8642c, 1));
+        if (!ko) rect(cx - 7.5f * ECH, cy - 1 * ECH, 15 * ECH, 2 * ECH, C4(0xffffff, .9f));
+    }
     boiteInfo(0, ECR_L - 360 * ECH, ECR_H * 0.42f);
     float bh = 170 * ECH, by = ECR_H - bh - 20 * ECH;
     panneau(20 * ECH, by, ECR_L - 40 * ECH, bh);

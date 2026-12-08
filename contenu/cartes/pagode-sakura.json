@@ -95,7 +95,8 @@
    "texte": [
     "La paix de la pagode... Enfin, d'habitude.",
     "Ces gens en chapeau gris ronchonnent du matin au soir !"
-   ]
+   ],
+   "id": 1
   },
   {
    "nom": "Ronchonne Brumette",
@@ -107,7 +108,17 @@
    "texte": [
     "Grmbl... Encore un pique-niqueur !",
     "Le Baron a dit : pas de pique-nique, pas de soleil, pas de bonne humeur !"
-   ]
+   ],
+   "equipe": "lanternou:27, spectrou:28, mycelou:28",
+   "argent": 1200,
+   "vaincu": [
+    "Pfff. Va donc voir au Lac Gelé, si tu es si malin. Les nuages gris s'y fabriquent... Oups, j'ai trop parlé !"
+   ],
+   "id": 2,
+   "si": "phare-rallume",
+   "drapeau": "ronchon-pagode",
+   "regard": "x-",
+   "vue": 3
   }
  ],
  "passages": [

@@ -69,6 +69,15 @@
    "habit": "#f29ab8",
    "texte": [
     "Des graines rares pour ton jardin !"
+   ],
+   "id": 1,
+   "vend": [
+    "graine-baie",
+    "graine-grande-baie",
+    "graine-calin",
+    "graine-biscuit",
+    "meuble-plante",
+    "meuble-panier"
    ]
   }
  ],

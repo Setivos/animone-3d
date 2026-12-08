@@ -4611,6 +4611,18 @@
  ],
  "habitants": [
   {
+   "nom": "barriere",
+   "x": 31.0,
+   "y": 18.0,
+   "barriere": true,
+   "drapeau": "secret-givre",
+   "texte": [
+    "Un vent glacé souffle d'une fissure dans la roche...",
+    "Papi Sven, au Village des Neiges, en sait peut-être plus."
+   ],
+   "id": 5
+  },
+  {
    "nom": "Elsa",
    "x": 23.0,
    "y": 4.0,
@@ -4620,7 +4632,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "flocapin:36, nevelou:37",
+   "argent": 1000,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 6
   },
   {
    "nom": "Bjorn",
@@ -4632,7 +4650,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "moufflet:37, glacouille:37",
+   "argent": 1000,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 7
   },
   {
    "nom": "Chanteuse Ambre",
@@ -4643,7 +4667,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "cendragon:43, moussaille:43",
+   "argent": 1680,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 8,
+   "vue": 2
   },
   {
    "nom": "Rêveuse Théo",
@@ -4655,7 +4686,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "chauvette:42, moussaille:43, lampionne:43",
+   "argent": 1680,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 9,
+   "vue": 3
   },
   {
    "nom": "Chanteuse Tom",
@@ -4666,7 +4704,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "moussaille:42, blizzarou:42, chauvette:43, lampionne:43",
+   "argent": 1680,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 10,
+   "vue": 2
   },
   {
    "nom": "Cuisinière Victor",
@@ -4677,7 +4722,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "chauvette:43, moussaille:43",
+   "argent": 1680,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 11,
+   "vue": 3
   },
   {
    "nom": "Campeur Maël",
@@ -4688,7 +4740,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "blizzarou:42, chauvette:43, cendragon:43",
+   "argent": 1680,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 12,
+   "vue": 2
   },
   {
    "nom": "Rival Kaï",
@@ -4699,7 +4758,34 @@
    "dresseur": true,
    "texte": [
     "Brrr... Il fait froid, mais mon équipe est bouillante !"
-   ]
+   ],
+   "equipe": "moufflet:39, cascadoutre:40, solarenard:41, flocapin:40",
+   "argent": 2600,
+   "vaincu": [
+    "Pfff. Tu es vraiment fort. Mais je te rattraperai !"
+   ],
+   "id": 13,
+   "si": "kai-2 & badge-petale",
+   "drapeau": "kai-3",
+   "vue": 4
+  },
+  {
+   "nom": "coffre",
+   "x": 16.0,
+   "y": 4.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 14
+  },
+  {
+   "nom": "arbuste",
+   "x": 24.0,
+   "y": 27.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 15
   }
  ],
  "passages": [

@@ -213,7 +213,14 @@
    "texte": [
     "Les pétales tombent... comme tes Animones vont tomber.",
     "Je suis Hanae. Montre-moi la douceur de ton cœur !"
-   ]
+   ],
+   "equipe": "zengardien:34, hippocharme:35, sphinxor:36, moufflor:37",
+   "argent": 0,
+   "vaincu": [
+    "Quelle grâce ! Le Badge Pétale est à toi."
+   ],
+   "id": 1,
+   "drapeau": "badge-petale"
   },
   {
    "nom": "Apprenti Théo",
@@ -224,7 +231,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "pandarbre:33, matoudoux:33",
+   "argent": 1110,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
   },
   {
    "nom": "Apprentie Zoé",
@@ -235,7 +250,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "lanternix:33, zengardien:34, sphinxor:34",
+   "argent": 1110,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
   },
   {
    "nom": "Guide de l'arène",
@@ -246,7 +269,8 @@
    "texte": [
     "Bienvenue à l'arène ! Ici, on se bat avec des Animones Douceur.",
     "Un conseil : prends des Animones qui ont l'avantage sur ce type."
-   ]
+   ],
+   "id": 4
   }
  ],
  "passages": [

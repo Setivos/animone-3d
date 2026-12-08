@@ -121,6 +121,10 @@ for nom in noms:
                 if jeu == 'interieur.tsj' and not n.startswith('tapis'): d['bloque'] = 1    # les meubles bloquent (sauf les tapis)
                 if n in ('lampe', 'cheminee', 'lanterne-papier', 'autel', 'poele'): d['lumiere'] = 1
     pnj, passages, depart = [], [], None
+    def commun(o, p, d):       # ce qui sert à tous : l'identifiant (pour les drapeaux « dresseur:<carte>:<id> ») et la condition « si »
+        d['id'] = o['id']
+        if p.get('si'): d['si'] = str(p['si'])
+        return d
     for o in m['layers'][2]['objects']:
         p = {q['name']: q['value'] for q in o.get('properties', [])}
         x, y = round(o['x'] / 64 - 0.5, 1), round(o['y'] / 64 - 0.5, 1)
@@ -128,20 +132,50 @@ for nom in noms:
         elif o['type'] == 'pnj':
             if o['name'] in ('Père Hiver',): continue      # un habitant de saison
             cs = COULEURS.get(p.get('sprite', ''), ['#6b3b1f', '#4f7d3c'])
-            pnj.append({'nom': o['name'], 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1],
-                        'texte': p.get('texte', 'Bonjour !').split('|')})
+            pnj.append(commun(o, p, {'nom': o['name'], 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1],
+                                     'texte': p.get('texte', 'Bonjour !').split('|')}))
+            if p.get('repliques'):     # ce qu'il dit selon la partie (drapeaux, quêtes) : le même JSON qu'Animone 2D
+                try: pnj[-1]['repliques'] = json.loads(p['repliques'])
+                except ValueError: pass
+            if p.get('vend'): pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]   # une boutique
             if o['name'] in SOIGNE:
                 pnj[-1]['soigne'] = True
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
         elif o['type'] == 'teleport' and p.get('carte') in noms:
             passages.append({'x': int(x), 'y': int(y), 'carte': p['carte'], 'vx': p['vx'], 'vy': p['vy']})
             if interieur and p.get('porte'): passages[-1]['porte'] = p['porte']     # la porte dans le mur : y+, y-, x+, x-
-        elif o['type'] == 'dresseur':     # pour l'instant, un habitant qui parle (les combats de dresseurs : plus tard dans le lot 2)
+        elif o['type'] == 'dresseur':     # un dresseur : son équipe, ses pièces, ce qu'il dit une fois battu, où il regarde
             cs = COULEURS.get(p.get('sprite', ''), ['#3a2a1a', '#c8553d'])
-            pnj.append({'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
-                        'texte': p.get('texte', 'Un combat ?').split('|')})
+            d = commun(o, p, {'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
+                              'texte': p.get('texte', 'Un combat ?').split('|'), 'equipe': p.get('equipe', ''),
+                              'argent': int(p.get('argent', 0) or 0), 'vaincu': p.get('vaincu', 'Bien joué !').split('|')})
+            for k in ('drapeau', 'regard'):
+                if p.get(k): d[k] = p[k]
+            if p.get('vue'): d['vue'] = int(p['vue'])
+            pnj.append(d)
         elif o['type'] == 'panneau' and p.get('texte'):
             pnj.append({'nom': 'Panneau', 'x': x, 'y': y, 'panneau': True, 'texte': p['texte'].split('|')})
+        elif o['type'] == 'animone' and p.get('espece') in animones:   # un Animone à affronter (les gardiens de la Vallée)
+            d = commun(o, p, {'nom': o['name'] or p['espece'], 'x': x, 'y': y, 'animone': p['espece'], 'niveau': int(p.get('niveau', 10)),
+                              'texte': p['texte'].split('|') if p.get('texte') else []})
+            if str(p.get('gardien')).lower() == 'true': d['gardien'] = True
+            for k in ('drapeau', 'donne'):
+                if p.get(k): d[k] = p[k]
+            if p.get('argent'): d['argent'] = int(p['argent'])
+            pnj.append(d)
+        elif o['type'] in ('coffre', 'objet', 'arbuste') and p.get('donne'):
+            # coffre (une fois, parfois avec une clé), objet par terre (une fois), arbuste (des baies chaque jour)
+            d = commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y, o['type']: True, 'donne': p['donne'],
+                              'texte': p['texte'].split('|') if p.get('texte') else []})
+            if p.get('argent'): d['argent'] = int(p['argent'])
+            if p.get('cle'): d['cle'] = p['cle']
+            pnj.append(d)
+        elif o['type'] in ('barriere', 'interrupteur', 'plaque'):
+            # barrière : fermée tant que sa condition « drapeau » est fausse ; interrupteur et plaque : posent un drapeau
+            d = commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y, o['type']: True, 'drapeau': str(p.get('drapeau', '')),
+                              'texte': (p.get('refus') or p.get('texte') or '').split('|') if (p.get('refus') or p.get('texte')) else []})
+            if o['type'] == 'barriere' and p.get('refus') and p.get('texte'): d['ouverte'] = p['texte'].split('|')
+            pnj.append(d)
     rencontres = []
     for r in props.get('rencontres', '').split(','):
         r = r.strip().split(':')
@@ -160,3 +194,12 @@ for nom in noms:
         out['promeneurs'] = list(dict.fromkeys(r['animone'] for r in sorted(rencontres, key=lambda r: -r['poids'])))[:4]
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')
+
+# la liste de toutes les cartes du jeu (le menu « Voyage rapide » des options s'en sert) : nom, et si c'est un intérieur
+liste = []
+for f in sorted(os.listdir(os.path.join(RACINE, 'contenu', 'cartes'))):
+    if not f.endswith('.json') or f == 'liste.json': continue
+    c = json.load(open(os.path.join(RACINE, 'contenu', 'cartes', f), encoding='utf-8'))
+    liste.append({'id': f[:-5], 'nom': c.get('nom', f[:-5]), 'interieur': bool(c.get('interieur'))})
+open(os.path.join(RACINE, 'contenu', 'cartes', 'liste.json'), 'w', encoding='utf-8').write(json.dumps(liste, ensure_ascii=False, indent=1))
+print(len(liste), 'cartes dans cartes/liste.json')

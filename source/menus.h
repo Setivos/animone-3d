@@ -1,0 +1,371 @@
+/* menus.h — les menus du jeu (bouton + / Menu) : équipe et fiche d'un Animone, sac (utiliser un objet), Animodex,
+   carnet (histoire.h), options (gardées dans options.json), voyage rapide (pour tester), sauvegarder ; et les boutiques.
+   Au doigt : toucher une ligne la choisit, toucher en dehors du panneau revient en arrière. */
+#pragma once
+
+/* ---------------------------------------------------------------- les options (options.json, dans les données) */
+static void optionsAppliquer(void) { MESURES = OPT.ips; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
+static void optionsCharger(void) {
+    char *t = lireDonnee("options.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
+    if (j) { OPT.ips = (int)jnum(j, "ips", 0); OPT.texte = (int)clampf((float)jnum(j, "texte", 1), 0, 2);
+             OPT.rencontres = (int)jnum(j, "rencontres", 1); OPT.inverser = (int)jnum(j, "inverser", 0); cJSON_Delete(j); }
+    optionsAppliquer();
+}
+static void optionsSauver(void) {
+    cJSON *j = cJSON_CreateObject();
+    cJSON_AddNumberToObject(j, "ips", OPT.ips); cJSON_AddNumberToObject(j, "texte", OPT.texte);
+    cJSON_AddNumberToObject(j, "rencontres", OPT.rencontres); cJSON_AddNumberToObject(j, "inverser", OPT.inverser);
+    char *s = cJSON_Print(j); ecrireDonnee("options.json", s); free(s); cJSON_Delete(j);
+}
+
+/* ---------------------------------------------------------------- les petites images des Animones (animones2d/<id>.png), 64 au plus */
+static struct { int esp; Image im; unsigned vu; } ICO[64];
+static GLuint icone(int e) {
+    static int init; if (!init) { init = 1; for (int i = 0; i < 64; i++) ICO[i].esp = -1; }
+    int vieux = 0;
+    for (int i = 0; i < 64; i++) { if (ICO[i].esp == e) { ICO[i].vu = IMAGE_NO; return ICO[i].im.tex; } if (ICO[i].vu < ICO[vieux].vu) vieux = i; }
+    if (ICO[vieux].im.tex) glDeleteTextures(1, &ICO[vieux].im.tex);
+    char n[80]; snprintf(n, sizeof n, "animones2d/%s.png", ESP[e].id);
+    ICO[vieux].im = imageCharger(n); ICO[vieux].esp = e; ICO[vieux].vu = IMAGE_NO;
+    return ICO[vieux].im.tex;
+}
+
+/* ---------------------------------------------------------------- les objets du sac */
+static cJSON *objetDe(const char *id) { cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (!strcmp(jstr(o, "id", ""), id)) return o; return NULL; }
+/* la ligne i du sac : 0 = les Bulles, puis les objets */
+static int sacLignes(void) { return 1 + P.nsac; }
+static const char *sacId(int i) { return i == 0 ? "bulle" : P.sac[i - 1].id; }
+static int sacUtilisable(const char *id) { const char *t = jstr(objetDe(id), "type", ""); return !strcmp(t, "soin") || !strcmp(t, "rappel"); }
+/* utiliser un objet de soin sur un Animone ; 0 (et un message) si ça ne sert à rien */
+static int sacUtiliser(const char *id, Mon *m) {
+    cJSON *o = objetDe(id); const char *t = jstr(o, "type", ""); int pv = (int)jnum(o, "pv", 0), tout = cJSON_IsTrue(cJSON_GetObjectItem(o, "soigne")) || pv <= 0;
+    char b[160];
+    if (!strcmp(t, "rappel")) {
+        if (m->pv > 0) { snprintf(MN.msg, sizeof MN.msg, "%s n'est pas K.O.", m->surnom); MN.msgT = 2; return 0; }
+        m->pv = m->pvmax * (pv > 0 ? pv : 50) / 100; if (m->pv < 1) m->pv = 1; m->etat = 0;
+        snprintf(b, sizeof b, "%s se relève !", m->surnom);
+    } else {
+        if (m->pv <= 0) { snprintf(MN.msg, sizeof MN.msg, "%s est K.O. : il faut un objet qui relève.", m->surnom); MN.msgT = 2; return 0; }
+        if (m->pv >= m->pvmax && !(tout && m->etat)) { snprintf(MN.msg, sizeof MN.msg, "%s est déjà en pleine forme.", m->surnom); MN.msgT = 2; return 0; }
+        int avant = m->pv; m->pv = tout ? m->pvmax : m->pv + pv; if (m->pv > m->pvmax) m->pv = m->pvmax; if (tout) m->etat = 0;
+        snprintf(b, sizeof b, "%s récupère %d PV.", m->surnom, m->pv - avant);
+    }
+    sacAjouter(id, -1); snprintf(MN.msg, sizeof MN.msg, "%s", b); MN.msgT = 2.5f;
+    return 1;
+}
+
+/* ---------------------------------------------------------------- ouvrir, fermer */
+static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
+static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
+static void boutiqueOuvrir(Habitant *h) { histoireCharger(); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
+static const char *MENU_LIGNES[] = {"Équipe", "Sac", "Animodex", "Carnet", "Options", "Sauvegarder", "Fermer"};
+#define NMENU 7
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Voyage rapide (pour tester)", "Retour"};
+#define NOPT 6
+static int nbVoyages(void) {
+    if (!MN.cartes) { char *t = lireContenu("cartes/liste.json", NULL); MN.cartes = t ? cJSON_Parse(t) : cJSON_CreateArray(); free(t); }
+    return cJSON_GetArraySize(MN.cartes);
+}
+/* le nombre de lignes de la page (pour se déplacer) */
+static int pageLignes(void) {
+    switch (MN.page) {
+    case PG_MENU: return NMENU;
+    case PG_EQUIPE: return P.n;
+    case PG_SAC: return MN.cible >= 0 ? P.n : sacLignes();
+    case PG_DEX: return NESP;
+    case PG_OPTIONS: return NOPT;
+    case PG_VOYAGE: return nbVoyages();
+    case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
+    default: return 0;
+    }
+}
+/* la géométrie des listes (la même pour la mise à jour et le dessin) */
+#define LIGNES_VUES 8
+static void listeZone(float *x, float *y, float *w, float *h) { *x = 110 * ECH; *y = 130 * ECH; *w = ECR_L * .46f; *h = 56 * ECH; }
+static void voyager(const char *id) {
+    mondeEntrer(id, 1.5f, 1.5f); if (strcmp(C.id, id)) return;
+    int cx = C.aDepart ? (int)C.departX : C.L / 2, cz = C.aDepart ? (int)C.departZ : C.H / 2;   /* une case libre près du départ */
+    for (int r = 0; r < CARTE_MAX; r++) for (int dz = -r; dz <= r; dz++) for (int dx = -r; dx <= r; dx++) {
+        int x = cx + dx, z = cz + dz;
+        if ((abs(dx) != r && abs(dz) != r) || x < 0 || z < 0 || x >= C.L || z >= C.H || C.bloque[z][x]) continue;
+        int pass = 0; for (int i = 0; i < C.npass; i++) if (C.pass[i].x == x && C.pass[i].y == z) pass = 1;
+        if (pass) continue;
+        M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; M.suiv = v3(M.x, M.y, M.z + .8f); M.ntrace = 0;
+        P.x = M.x; P.z = M.z; return;
+    }
+}
+
+/* ---------------------------------------------------------------- chaque image */
+static void menusMaj(float dt) {
+    if (MN.msgT > 0) MN.msgT -= dt;
+    int n = pageLignes(), retour = IN.b || IN.menu;
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
+    int grille = MN.page == PG_DEX, col = 8;
+    if (n) {
+        if (grille) {
+            if (IN.gauche && MN.sel > 0) MN.sel--;
+            if (IN.droite && MN.sel + 1 < n) MN.sel++;
+            if (IN.haut && MN.sel >= col) MN.sel -= col;
+            if (IN.bas && MN.sel + col < n) MN.sel += col;
+        } else {
+            if (IN.haut) MN.sel = (MN.sel + n - 1) % n;
+            if (IN.bas) MN.sel = (MN.sel + 1) % n;
+        }
+        if (MN.sel >= n) MN.sel = n - 1;
+        int vues = grille ? col * 5 : LIGNES_VUES, ligne = grille ? MN.sel / col * col : MN.sel;
+        if (ligne < MN.premier) MN.premier = ligne;
+        if (ligne >= MN.premier + vues) MN.premier = grille ? ligne - col * 4 : ligne - vues + 1;
+    }
+    if (IN.tap && MN.page != PG_FICHE) {      /* au doigt : une ligne (ou une case de l'Animodex) */
+        int touchee = -1;
+        if (grille) { float cs = 78 * ECH; for (int k = 0; k < col * 5; k++) if (touche(lx + (k % col) * cs, ly + (k / col) * cs, cs - 6 * ECH, cs - 6 * ECH)) touchee = MN.premier + k; }
+        else for (int k = 0; k < LIGNES_VUES; k++) if (touche(lx, ly + k * (lh + 6 * ECH), lw, lh)) touchee = MN.premier + k;
+        if (touchee >= 0 && touchee < n) { if (touchee == MN.sel || !grille) IN.a = 1; MN.sel = touchee; }
+        else if (IN.tx < lx - 20 * ECH || IN.ty < ly - 90 * ECH || IN.ty > ECR_H - 40 * ECH) retour = 1;
+    }
+    switch (MN.page) {
+    case PG_MENU:
+        if (retour) { MN.page = PG_AUCUNE; return; }
+        if (!IN.a) return;
+        switch (MN.sel) {
+        case 0: pageOuvrir(PG_EQUIPE); break;
+        case 1: pageOuvrir(PG_SAC); break;
+        case 2: pageOuvrir(PG_DEX); break;
+        case 3: MN.page = PG_AUCUNE; carnetOuvrir(); break;
+        case 4: pageOuvrir(PG_OPTIONS); break;
+        case 5: P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); MN.page = PG_AUCUNE; break;
+        default: MN.page = PG_AUCUNE;
+        }
+        return;
+    case PG_EQUIPE:
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = 0; return; }
+        if (IN.a && P.n) { MN.fiche = MN.sel; MN.page = PG_FICHE; }
+        return;
+    case PG_FICHE:
+        if (retour || IN.tap) { MN.page = PG_EQUIPE; MN.sel = MN.fiche; return; }
+        if (IN.gauche) MN.fiche = (MN.fiche + P.n - 1) % P.n;
+        if (IN.droite) MN.fiche = (MN.fiche + 1) % P.n;
+        if (IN.a && MN.fiche > 0) {     /* mettre en tête : c'est lui qui suit le joueur et qui commence les combats */
+            Mon t = P.equipe[0]; P.equipe[0] = P.equipe[MN.fiche]; P.equipe[MN.fiche] = t; MN.fiche = 0;
+            snprintf(MN.msg, sizeof MN.msg, "%s est en tête de l'équipe !", P.equipe[0].surnom); MN.msgT = 2;
+        }
+        return;
+    case PG_SAC:
+        if (MN.cible >= 0) {             /* choisir l'Animone à soigner */
+            if (retour) { MN.sel = MN.cible; MN.cible = -1; return; }
+            if (IN.a) { const char *id = sacId(MN.cible); char garde[32]; snprintf(garde, sizeof garde, "%s", id);
+                        sacUtiliser(garde, &P.equipe[MN.sel]); if (sacCompte(garde) <= 0) { MN.cible = -1; MN.sel = 0; } }
+            return;
+        }
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = 1; return; }
+        if (IN.a) {
+            const char *id = sacId(MN.sel);
+            if (MN.sel == 0) { snprintf(MN.msg, sizeof MN.msg, "Les Bulles se lancent pendant un combat."); MN.msgT = 2; }
+            else if (sacUtilisable(id) && P.n) { MN.cible = MN.sel; MN.sel = 0; }
+            else { snprintf(MN.msg, sizeof MN.msg, "%s ne s'utilise pas ici.", objetNom(id)); MN.msgT = 2; }
+        }
+        return;
+    case PG_DEX:
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = 2; }
+        return;
+    case PG_OPTIONS: {
+        if (retour) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = 4; return; }
+        int change = IN.a || IN.gauche || IN.droite, sens = IN.gauche ? -1 : 1;
+        if (!change) return;
+        switch (MN.sel) {
+        case 0: OPT.ips = !OPT.ips; break;
+        case 1: OPT.texte = (OPT.texte + 3 + sens) % 3; break;
+        case 2: OPT.rencontres = !OPT.rencontres; break;
+        case 3: OPT.inverser = !OPT.inverser; break;
+        case 4: if (IN.a) pageOuvrir(PG_VOYAGE); return;
+        default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = 4; } return;
+        }
+        optionsAppliquer(); optionsSauver();
+        return; }
+    case PG_VOYAGE:
+        if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = 4; return; }
+        if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
+        return;
+    case PG_BOUTIQUE: {
+        if (retour) { MN.page = PG_AUCUNE; M.nlignes = 0; dire(MN.marchand ? "Merci, à bientôt !" : "À bientôt !"); return; }
+        if (!IN.a || !MN.marchand) return;
+        const char *id = MN.marchand->vend[MN.sel]; int prix = (int)jnum(objetDe(id), "prix", 0);
+        if (!objetDe(id) || prix <= 0) { snprintf(MN.msg, sizeof MN.msg, "Ce n'est pas à vendre."); }
+        else if (P.argent < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d pièces.", prix - P.argent);
+        else { P.argent -= prix; sacAjouter(id, 1); snprintf(MN.msg, sizeof MN.msg, "Tu achètes 1 x %s.", objetNom(id)); }
+        MN.msgT = 2;
+        return; }
+    }
+}
+
+/* ---------------------------------------------------------------- dessin */
+static void ligneListe(int k, int sel, const char *g, const char *d) {
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float y = ly + k * (lh + 6 * ECH);
+    rectR(lx, y, lw, lh, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+    if (sel) rectR(lx, y, 8 * ECH, lh, 4 * ECH, C4(0xe8642c, 1));
+    texte(g, lx + 24 * ECH, y + 13 * ECH, 25 * ECH, C4(0x2b2236, 1));
+    if (d && d[0]) texte(d, lx + lw - largeurTexte(d, 22 * ECH) - 20 * ECH, y + 15 * ECH, 22 * ECH, C4(0x6d6077, 1));
+}
+static void barre(float x, float y, float w, float h, float f, unsigned c) {
+    rectR(x, y, w, h, h / 2, C4(0xd9d3c5, 1)); if (f > 0) rectR(x, y, w * clampf(f, 0, 1), h, h / 2, C4(c, 1));
+}
+static void pastillesTypes(Espece *e, float x, float y) {
+    for (int i = 0; i < e->ntypes; i++) { int t = typeIdx(e->types[i]); if (t < 0) continue;
+        V3 c = TYPES[t].couleur; float tw = largeurTexte(TYPES[t].nom, 17 * ECH) + 18 * ECH;
+        rectR(x, y, tw, 26 * ECH, 13 * ECH, (Coul){c.x, c.y, c.z, 1}); texte(TYPES[t].nom, x + 9 * ECH, y + 3 * ECH, 17 * ECH, C4(0x2b2236, 1)); x += tw + 8 * ECH; }
+}
+static void cadre(const char *titre) {
+    rect(0, 0, ECR_L, ECR_H, C4(0x000000, .38f));
+    panneau(60 * ECH, 40 * ECH, ECR_L - 120 * ECH, ECR_H - 80 * ECH);
+    texte(titre, 110 * ECH, 62 * ECH, 34 * ECH, C4(0x5a3a1c, 1));
+    char b[80]; snprintf(b, sizeof b, "%d pièces", P.argent);
+    texte(b, ECR_L - 110 * ECH - largeurTexte(b, 24 * ECH), 70 * ECH, 24 * ECH, C4(0x8a5a2b, 1));
+}
+static void aide(const char *t) { texteC(t, ECR_L / 2, ECR_H - 76 * ECH, 19 * ECH, C4(0x6d6077, 1)); }
+/* la fiche d'un Animone (à droite de la liste, ou en grand) */
+static void ficheDessiner(Mon *m, float x, float y, float w) {
+    Espece *e = &ESP[m->esp]; char b[120];
+    rectR(x, y, 150 * ECH, 150 * ECH, 20 * ECH, C4(0xf3ead9, 1));
+    image2D(icone(m->esp), x + 5 * ECH, y + 5 * ECH, 140 * ECH, 140 * ECH, 1);
+    texte(m->surnom, x + 170 * ECH, y + 4 * ECH, 30 * ECH, C4(0x2b2236, 1));
+    if (strcmp(m->surnom, e->nom)) texte(e->nom, x + 170 * ECH, y + 40 * ECH, 20 * ECH, C4(0x6d6077, 1));
+    pastillesTypes(e, x + 170 * ECH, y + 66 * ECH);
+    snprintf(b, sizeof b, "Niveau %d", m->niv); texte(b, x + 170 * ECH, y + 102 * ECH, 22 * ECH, C4(0x2b2236, 1));
+    int x0 = xpPourNiveau(m->niv), x1 = xpPourNiveau(m->niv + 1);
+    barre(x + 300 * ECH, y + 110 * ECH, w - 310 * ECH, 9 * ECH, x1 > x0 ? (float)(m->xp - x0) / (x1 - x0) : 1, 0x4fa8f0);
+    float yy = y + 170 * ECH;
+    snprintf(b, sizeof b, "PV %d / %d", m->pv, m->pvmax); texte(b, x, yy, 22 * ECH, C4(0x2b2236, 1));
+    barre(x + 170 * ECH, yy + 8 * ECH, w - 180 * ECH, 11 * ECH, (float)m->pv / (m->pvmax > 0 ? m->pvmax : 1), m->pv * 2 > m->pvmax ? 0x4cbf7a : 0xf2c53d);
+    const char *st[3] = {"Attaque", "Défense", "Vitesse"}; int v[3] = {m->atq, m->def, m->vit};
+    for (int k = 0; k < 3; k++) { snprintf(b, sizeof b, "%s %d", st[k], v[k]); texte(b, x + k * (w / 3), yy + 34 * ECH, 21 * ECH, C4(0x6d6077, 1)); }
+    if (m->etat) { rectR(x + w - 120 * ECH, yy - 4 * ECH, 120 * ECH, 26 * ECH, 13 * ECH, C4(ETATS_COUL[m->etat], 1)); texteC(ETATS_NOM[m->etat], x + w - 60 * ECH, yy - 1 * ECH, 18 * ECH, C4(0x2b2236, 1)); }
+    yy += 76 * ECH;
+    for (int k = 0; k < m->natt; k++) {
+        Attaque *a = &ATT[m->att[k]]; int t = typeIdx(a->type); V3 c = t >= 0 ? TYPES[t].couleur : v3(.8f, .8f, .8f);
+        float ax = x + (k % 2) * (w / 2), ay = yy + (k / 2) * 48 * ECH;
+        rectR(ax, ay, w / 2 - 10 * ECH, 42 * ECH, 12 * ECH, (Coul){c.x * .5f + .5f, c.y * .5f + .5f, c.z * .5f + .5f, 1});
+        texte(a->nom, ax + 14 * ECH, ay + 9 * ECH, 20 * ECH, C4(0x2b2236, 1));
+        if (a->puissance > 0) { snprintf(b, sizeof b, "%d", a->puissance); texte(b, ax + w / 2 - 54 * ECH, ay + 10 * ECH, 18 * ECH, C4(0x6d6077, 1)); }
+    }
+    yy += 106 * ECH;
+    texteBloc(e->desc, x, yy, w, 19 * ECH, C4(0x6d6077, 1));
+}
+static void menusDessiner(void) {
+    if (!MN.page) return;
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); char b[160];
+    float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx;     /* la colonne de droite (détails) */
+    switch (MN.page) {
+    case PG_MENU: {
+        float w = 420 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H / 2 - (NMENU * 60 * ECH) / 2 + 20 * ECH;
+        rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f));
+        panneau(x - 20 * ECH, y - 96 * ECH, w + 40 * ECH, NMENU * 60 * ECH + 116 * ECH);
+        texteC("Menu", ECR_L / 2, y - 84 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
+        snprintf(b, sizeof b, "%s  -  %d pièces  -  %d badge%s", C.nom, P.argent, nbBadges(), nbBadges() > 1 ? "s" : "");
+        texteC(b, ECR_L / 2, y - 46 * ECH, 19 * ECH, C4(0x8a5a2b, 1));
+        for (int i = 0; i < NMENU; i++) {
+            float yy = y + i * 60 * ECH; int sel = i == MN.sel;
+            rectR(x, yy, w, 54 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+            if (sel) rectR(x, yy, 8 * ECH, 54 * ECH, 4 * ECH, C4(0xe8642c, 1));
+            texte(MENU_LIGNES[i], x + 24 * ECH, yy + 12 * ECH, 26 * ECH, C4(0x2b2236, 1));
+        }
+        break; }
+    case PG_EQUIPE:
+        cadre("Ton équipe");
+        for (int i = 0; i < P.n && i < LIGNES_VUES; i++) {
+            Mon *m = &P.equipe[i]; float y = ly + i * (lh + 6 * ECH); int sel = i == MN.sel;
+            rectR(lx, y, lw, lh, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+            if (sel) rectR(lx, y, 8 * ECH, lh, 4 * ECH, C4(0xe8642c, 1));
+            image2D(icone(m->esp), lx + 14 * ECH, y + 2 * ECH, lh - 4 * ECH, lh - 4 * ECH, m->pv > 0 ? 1 : .45f);
+            texte(m->surnom, lx + 76 * ECH, y + 4 * ECH, 22 * ECH, C4(0x2b2236, 1));
+            snprintf(b, sizeof b, "Nv %d", m->niv); texte(b, lx + lw - 80 * ECH, y + 6 * ECH, 20 * ECH, C4(0x6d6077, 1));
+            barre(lx + 76 * ECH, y + 36 * ECH, lw - 200 * ECH, 9 * ECH, (float)m->pv / (m->pvmax > 0 ? m->pvmax : 1), m->pv * 2 > m->pvmax ? 0x4cbf7a : m->pv * 5 > m->pvmax ? 0xf2c53d : 0xe0533d);
+            snprintf(b, sizeof b, "%d/%d", m->pv, m->pvmax); texte(b, lx + lw - 112 * ECH, y + 30 * ECH, 17 * ECH, C4(0x6d6077, 1));
+        }
+        if (P.n) ficheDessiner(&P.equipe[MN.sel], dx, ly, dw);
+        aide("A : la fiche    B : retour");
+        break;
+    case PG_FICHE:
+        cadre("Fiche");
+        if (P.n) ficheDessiner(&P.equipe[MN.fiche], 130 * ECH, ly, ECR_L - 260 * ECH);
+        snprintf(b, sizeof b, "%d / %d", MN.fiche + 1, P.n); texte(b, ECR_L - 200 * ECH, 112 * ECH, 20 * ECH, C4(0x6d6077, 1));
+        aide(MN.fiche ? "A : mettre en tête    Gauche, droite : un autre Animone    B : retour" : "Gauche, droite : un autre Animone    B : retour");
+        break;
+    case PG_SAC: {
+        cadre(MN.cible >= 0 ? "Sur quel Animone ?" : "Sac");
+        int n = pageLignes();
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
+            int i = MN.premier + k;
+            if (MN.cible >= 0) { Mon *m = &P.equipe[i]; snprintf(b, sizeof b, "%d/%d PV", m->pv, m->pvmax); ligneListe(k, i == MN.sel, m->surnom, b); }
+            else { const char *id = sacId(i); snprintf(b, sizeof b, "x %d", sacCompte(id)); ligneListe(k, i == MN.sel, i == 0 ? "Bulles" : objetNom(id), b); }
+        }
+        if (n <= 1 && MN.cible < 0) texte("Ton sac est presque vide : ouvre les coffres, cueille des baies, va en boutique !", lx, ly + 80 * ECH, 19 * ECH, C4(0x6d6077, 1));
+        { const char *id = sacId(MN.cible >= 0 ? MN.cible : MN.sel); cJSON *o = objetDe(id);
+          texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2b2236, 1));
+          texteBloc(jstr(o, "description", ""), dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6d6077, 1)); }
+        aide(MN.cible >= 0 ? "A : utiliser    B : retour" : "A : utiliser    B : retour");
+        break; }
+    case PG_DEX: {
+        int vus = 0, pris = 0; for (int i = 0; i < NESP; i++) { vus += P.vus[i] || P.attrapes[i]; pris += P.attrapes[i] != 0; }
+        cadre("Animodex");
+        snprintf(b, sizeof b, "Vus : %d    Attrapés : %d    sur %d", vus, pris, NESP); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
+        float cs = 78 * ECH;
+        for (int k = 0; k < 40 && MN.premier + k < NESP; k++) {
+            int i = MN.premier + k; float x = lx + (k % 8) * cs, y = ly + (k / 8) * cs;
+            int vu = P.vus[i] || P.attrapes[i];
+            rectR(x, y, cs - 6 * ECH, cs - 6 * ECH, 12 * ECH, i == MN.sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+            if (vu) image2D(icone(i), x + 3 * ECH, y + 3 * ECH, cs - 12 * ECH, cs - 12 * ECH, 1);
+            else texteC("?", x + cs / 2 - 3 * ECH, y + 18 * ECH, 30 * ECH, C4(0xc9bfae, 1));
+            if (P.attrapes[i]) { disque(x + cs - 18 * ECH, y + 12 * ECH, 7 * ECH, C4(0xe8642c, 1)); rect(x + cs - 25 * ECH, y + 11 * ECH, 14 * ECH, 2 * ECH, C4(0xffffff, 1)); }
+        }
+        { int i = MN.sel; int vu = P.vus[i] || P.attrapes[i]; Espece *e = &ESP[i];
+          snprintf(b, sizeof b, "n° %d", i + 1); texte(b, dx + 40 * ECH, ly, 22 * ECH, C4(0x8a5a2b, 1));
+          texte(vu ? e->nom : "???", dx + 40 * ECH, ly + 30 * ECH, 30 * ECH, C4(0x2b2236, 1));
+          if (vu) { rectR(dx + 40 * ECH, ly + 80 * ECH, 180 * ECH, 180 * ECH, 20 * ECH, C4(0xf3ead9, 1)); image2D(icone(i), dx + 45 * ECH, ly + 85 * ECH, 170 * ECH, 170 * ECH, 1);
+                    pastillesTypes(e, dx + 40 * ECH, ly + 276 * ECH); texteBloc(e->desc, dx + 40 * ECH, ly + 316 * ECH, dw - 40 * ECH, 19 * ECH, C4(0x6d6077, 1)); }
+          else texteBloc("Pas encore rencontré. Cherche-le dans les hautes herbes !", dx + 40 * ECH, ly + 80 * ECH, dw - 40 * ECH, 20 * ECH, C4(0x6d6077, 1)); }
+        aide("Flèches : choisir    B : retour");
+        break; }
+    case PG_OPTIONS: {
+        cadre("Options");
+        const char *TXT[3] = {"Lente", "Normale", "Rapide"};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", "", ""};
+        for (int i = 0; i < NOPT; i++) ligneListe(i, i == MN.sel, OPT_NOMS[i], val[i]);
+        static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
+            "La vitesse des messages pendant les combats.", "Non : plus aucun Animone sauvage ne surgit des hautes herbes (pratique pour visiter).",
+            "Le stick droit tourne la caméra dans l'autre sens.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
+        texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
+                              texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
+        aide("A, gauche ou droite : changer    B : retour");
+        break; }
+    case PG_VOYAGE: {
+        cadre("Voyage rapide");
+        int n = nbVoyages();
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
+            cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.premier + k);
+            ligneListe(k, MN.premier + k == MN.sel, jstr(c, "nom", "?"), cJSON_IsTrue(cJSON_GetObjectItem(c, "interieur")) ? "intérieur" : "");
+        }
+        snprintf(b, sizeof b, "%d / %d", MN.sel + 1, n); texte(b, dx, ly, 22 * ECH, C4(0x8a5a2b, 1));
+        texteBloc("Pour tester : le joueur arrive au départ de la carte (ou en son milieu). L'histoire et les drapeaux ne changent pas.", dx, ly + 40 * ECH, dw, 20 * ECH, C4(0x6d6077, 1));
+        aide("A : y aller    B : retour");
+        break; }
+    case PG_BOUTIQUE: {
+        cadre(MN.marchand ? MN.marchand->nom : "Boutique");
+        int n = pageLignes();
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
+            const char *id = MN.marchand->vend[MN.premier + k]; snprintf(b, sizeof b, "%d pièces", (int)jnum(objetDe(id), "prix", 0));
+            ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
+        }
+        if (n) { const char *id = MN.marchand->vend[MN.sel];
+            texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2b2236, 1));
+            snprintf(b, sizeof b, "Dans ton sac : %d", sacCompte(id)); texte(b, dx, ly + 40 * ECH, 21 * ECH, C4(0x8a5a2b, 1));
+            texteBloc(jstr(objetDe(id), "description", ""), dx, ly + 80 * ECH, dw, 21 * ECH, C4(0x6d6077, 1)); }
+        aide("A : acheter    B : partir");
+        break; }
+    }
+    if (MN.msgT > 0) {
+        float a = clampf(MN.msgT, 0, 1), w = largeurTexte(MN.msg, 22 * ECH) + 50 * ECH;
+        rectR(ECR_L / 2 - w / 2, ECR_H - 140 * ECH, w, 42 * ECH, 21 * ECH, C4(0x2a2438, .9f * a));
+        texteC(MN.msg, ECR_L / 2, ECR_H - 132 * ECH, 22 * ECH, C4(0xffffff, a));
+    }
+}

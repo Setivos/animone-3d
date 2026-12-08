@@ -1,0 +1,327 @@
+[
+ {
+  "id": "arene-dunebourg",
+  "nom": "Arène de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "arene-moussebourg",
+  "nom": "Arène de Moussebourg",
+  "interieur": true
+ },
+ {
+  "id": "arene-port-bleu",
+  "nom": "Arène de Port-Bleu",
+  "interieur": true
+ },
+ {
+  "id": "arene-village-des-neiges",
+  "nom": "Arène de Village des Neiges",
+  "interieur": true
+ },
+ {
+  "id": "arene-village-sakura",
+  "nom": "Arène de Village Sakura",
+  "interieur": true
+ },
+ {
+  "id": "bois-des-champignons",
+  "nom": "Bois des Champignons",
+  "interieur": false
+ },
+ {
+  "id": "bois-luciole",
+  "nom": "Bois des Lucioles",
+  "interieur": false
+ },
+ {
+  "id": "bourg-trefle",
+  "nom": "Bourg-Trèfle",
+  "interieur": false
+ },
+ {
+  "id": "boutique-dunebourg",
+  "nom": "Boutique de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "boutique-moussebourg",
+  "nom": "Boutique de Moussebourg",
+  "interieur": true
+ },
+ {
+  "id": "boutique-port",
+  "nom": "Boutique du Port",
+  "interieur": true
+ },
+ {
+  "id": "boutique",
+  "nom": "Boutique de Pistache",
+  "interieur": true
+ },
+ {
+  "id": "chalet-lina",
+  "nom": "Chalet de Lina",
+  "interieur": true
+ },
+ {
+  "id": "chalet-olaf",
+  "nom": "Chalet d'Olaf",
+  "interieur": true
+ },
+ {
+  "id": "champs-tournesols",
+  "nom": "Champs de Tournesols",
+  "interieur": false
+ },
+ {
+  "id": "chateau-des-nuages",
+  "nom": "Château des Nuages",
+  "interieur": false
+ },
+ {
+  "id": "chateau-nuages",
+  "nom": "Salle du Trône",
+  "interieur": true
+ },
+ {
+  "id": "clairiere-fees",
+  "nom": "Clairière des Fées",
+  "interieur": false
+ },
+ {
+  "id": "col-des-neiges",
+  "nom": "Col des Neiges",
+  "interieur": false
+ },
+ {
+  "id": "cote-du-phare",
+  "nom": "Côte du Phare",
+  "interieur": false
+ },
+ {
+  "id": "crypte-sables",
+  "nom": "Crypte des Sables",
+  "interieur": false
+ },
+ {
+  "id": "desert-dore",
+  "nom": "Désert Doré",
+  "interieur": false
+ },
+ {
+  "id": "dunebourg",
+  "nom": "Dunebourg",
+  "interieur": false
+ },
+ {
+  "id": "foret-de-bambous",
+  "nom": "Forêt de Bambous",
+  "interieur": false
+ },
+ {
+  "id": "grotte-cristaux",
+  "nom": "Grotte Scintillante",
+  "interieur": false
+ },
+ {
+  "id": "grotte-givre",
+  "nom": "Grotte de Givre",
+  "interieur": false
+ },
+ {
+  "id": "jardin-zen",
+  "nom": "Jardin Zen",
+  "interieur": false
+ },
+ {
+  "id": "laboratoire",
+  "nom": "Laboratoire du Professeur",
+  "interieur": true
+ },
+ {
+  "id": "lac-cache",
+  "nom": "Lac Caché",
+  "interieur": false
+ },
+ {
+  "id": "lac-gele",
+  "nom": "Lac Gelé",
+  "interieur": false
+ },
+ {
+  "id": "lac-miroir",
+  "nom": "Lac Miroir",
+  "interieur": false
+ },
+ {
+  "id": "ligue-des-amis",
+  "nom": "Ligue des Amis",
+  "interieur": false
+ },
+ {
+  "id": "maison-dunebourg",
+  "nom": "Maison de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "maison-moussebourg",
+  "nom": "Maison de Moussebourg",
+  "interieur": true
+ },
+ {
+  "id": "maison-port",
+  "nom": "Maison du Marin",
+  "interieur": true
+ },
+ {
+  "id": "maison-rose",
+  "nom": "Chez Mamie Rose",
+  "interieur": true
+ },
+ {
+  "id": "maison-the",
+  "nom": "Maison du Thé",
+  "interieur": true
+ },
+ {
+  "id": "marais-brumeux",
+  "nom": "Marais Brumeux",
+  "interieur": false
+ },
+ {
+  "id": "moulin-neiges",
+  "nom": "Vieux Moulin",
+  "interieur": true
+ },
+ {
+  "id": "moulin-tournesols",
+  "nom": "Moulin des Tournesols",
+  "interieur": true
+ },
+ {
+  "id": "moussebourg",
+  "nom": "Moussebourg",
+  "interieur": false
+ },
+ {
+  "id": "nid-douillet",
+  "nom": "Nid Douillet",
+  "interieur": true
+ },
+ {
+  "id": "nid-dunebourg",
+  "nom": "Nid de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "nid-moussebourg",
+  "nom": "Nid de Moussebourg",
+  "interieur": true
+ },
+ {
+  "id": "nid-neiges",
+  "nom": "Nid des Neiges",
+  "interieur": true
+ },
+ {
+  "id": "nid-port-bleu",
+  "nom": "Nid du Port",
+  "interieur": true
+ },
+ {
+  "id": "nid-sakura",
+  "nom": "Nid Sakura",
+  "interieur": true
+ },
+ {
+  "id": "oasis-palmeraie",
+  "nom": "Oasis de la Palmeraie",
+  "interieur": false
+ },
+ {
+  "id": "pagode-sakura",
+  "nom": "La Pagode",
+  "interieur": true
+ },
+ {
+  "id": "phare-port-bleu",
+  "nom": "Phare de Port-Bleu",
+  "interieur": true
+ },
+ {
+  "id": "plage-coquillages",
+  "nom": "Plage des Coquillages",
+  "interieur": false
+ },
+ {
+  "id": "port-bleu",
+  "nom": "Port-Bleu",
+  "interieur": false
+ },
+ {
+  "id": "ranch",
+  "nom": "Ranch des Prés",
+  "interieur": false
+ },
+ {
+  "id": "route-1",
+  "nom": "Sentier des Pâquerettes",
+  "interieur": false
+ },
+ {
+  "id": "ruines-anciennes",
+  "nom": "Ruines Anciennes",
+  "interieur": false
+ },
+ {
+  "id": "salle-dunebourg",
+  "nom": "Salle de jeux de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "salle-moussebourg",
+  "nom": "Salle de jeux de Moussebourg",
+  "interieur": true
+ },
+ {
+  "id": "serre-est",
+  "nom": "Serre du Professeur",
+  "interieur": true
+ },
+ {
+  "id": "serre-ouest",
+  "nom": "Serre aux Graines",
+  "interieur": true
+ },
+ {
+  "id": "serres-fleuries",
+  "nom": "Serres Fleuries",
+  "interieur": false
+ },
+ {
+  "id": "temple-ruines",
+  "nom": "Temple Ancien",
+  "interieur": true
+ },
+ {
+  "id": "tour-des-defis",
+  "nom": "Tour des défis",
+  "interieur": false
+ },
+ {
+  "id": "village-des-neiges",
+  "nom": "Village des Neiges",
+  "interieur": false
+ },
+ {
+  "id": "village-sakura",
+  "nom": "Village Sakura",
+  "interieur": false
+ },
+ {
+  "id": "volcan-braise",
+  "nom": "Volcan Braise",
+  "interieur": false
+ }
+]

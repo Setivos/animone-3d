@@ -639,7 +639,8 @@
    "texte": [
     "Les Coquillou se cachent dans les algues.",
     "Tiens, prends ces Super Bulles, tu en auras besoin !"
-   ]
+   ],
+   "id": 4
   },
   {
    "nom": "Nina",
@@ -650,7 +651,13 @@
    "dresseur": true,
    "texte": [
     "J'adore ramasser des coquillages... et les combats !"
-   ]
+   ],
+   "equipe": "coquillou:13, crabidou:14",
+   "argent": 900,
+   "vaincu": [
+    "Tes Animones sentent bon le soleil."
+   ],
+   "id": 5
   },
   {
    "nom": "Hugo",
@@ -661,7 +668,13 @@
    "dresseur": true,
    "texte": [
     "On va voir qui est le roi de la plage !"
-   ]
+   ],
+   "equipe": "pioupette:13, crabidou:14, bulloutre:15",
+   "argent": 1000,
+   "vaincu": [
+    "Bien joué. La grotte, à l'ouest, est pleine de cristaux."
+   ],
+   "id": 6
   },
   {
    "nom": "Panneau",
@@ -672,6 +685,37 @@
     "← Grotte Scintillante, au bout des dalles.",
     "→ Bois des Lucioles, par le chemin du haut."
    ]
+  },
+  {
+   "nom": "arbuste",
+   "x": 3.0,
+   "y": 2.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "plaque",
+   "x": 16.0,
+   "y": 2.0,
+   "plaque": true,
+   "drapeau": "plage-dalle",
+   "texte": [],
+   "id": 10
+  },
+  {
+   "nom": "coffre",
+   "x": 19.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "cle-doree:1",
+   "texte": [
+    "Une Clé Dorée... Elle doit ouvrir un coffre quelque part dans le Bois des Lucioles."
+   ],
+   "id": 11,
+   "si": "plage-dalle",
+   "argent": 200
   },
   {
    "nom": "Panneau",

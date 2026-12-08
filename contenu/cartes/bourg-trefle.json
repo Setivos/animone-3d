@@ -798,6 +798,73 @@
     "Oh, tes Animones ont l'air fatigués !",
     "Voilà, ils sont en pleine forme. Reviens quand tu veux !"
    ],
+   "id": 4,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "tarte-mamie",
+      "etat": "finie"
+     },
+     "texte": "Merci encore pour les baies !|La tarte était délicieuse. Reviens quand tu veux, il en reste une part."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "tarte-mamie",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Ce sont des Baies Douces que je vois dans ton sac ?",
+     "question": "Tu me les donnes pour ma tarte ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Merci mon petit ! Tiens, pour ta peine.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "tarte-mamie"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends."
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "tarte-mamie",
+      "etat": "encours"
+     },
+     "texte": "Il me faut 3 Baies Douces pour ma tarte.|On en cueille sur l'arbuste de la Plage. Le Marchand Pistache en vend aussi !"
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonjour mon petit !|Je voudrais faire une tarte aux baies, mais mes jambes ne me portent plus très loin...",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Comme tu es gentil ! Il me faudrait 3 Baies Douces.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "tarte-mamie"
+        }
+       ]
+      },
+      {
+       "texte": "Plus tard",
+       "dit": "Pas de souci, reviens quand tu veux."
+      }
+     ]
+    }
+   ],
    "soigne": true
   },
   {
@@ -809,6 +876,33 @@
    "texte": [
     "Tu pars à l'aventure ? Tiens, prends ces Bulles !",
     "Affaiblis un Animone sauvage avant de lui tendre une Bulle : il acceptera plus volontiers."
+   ],
+   "id": 5,
+   "repliques": [
+    {
+     "si": {
+      "type": "pasdrapeau",
+      "drapeau": "lili-cadeau"
+     },
+     "texte": "Attends ! Attends !|Tu pars sur le Sentier ? Prends ça, ça éloigne les Animones sauvages quand on est pressé !",
+     "actions": [
+      {
+       "type": "donner",
+       "objet": "repulsif",
+       "nombre": 1
+      },
+      {
+       "type": "drapeau",
+       "drapeau": "lili-cadeau"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne route ! Reviens me raconter tes aventures !"
+    }
    ]
   },
   {
@@ -850,6 +944,18 @@
    ]
   },
   {
+   "nom": "coffre",
+   "x": 20.0,
+   "y": 17.0,
+   "coffre": true,
+   "donne": "super-bulle:3",
+   "texte": [
+    "Un coffre caché derrière les maisons !"
+   ],
+   "id": 21,
+   "argent": 300
+  },
+  {
    "nom": "Archiviste Eloi",
    "x": 11.0,
    "y": 13.0,
@@ -857,6 +963,102 @@
    "habit": "#6a4c9c",
    "texte": [
     "Bonjour !"
+   ],
+   "id": 31,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "coeur-brume",
+      "etat": "finie"
+     },
+     "texte": "Le Cœur de Brume dort en paix, et le soleil brille sur les deux régions.|J'ai écrit toute ton histoire dans mes archives !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "coeur-brume",
+      "etat": "etape",
+      "etape": 18
+     },
+     "texte": "Te voilà ! On raconte partout que le Cœur de Brume s'est calmé...|Tu as réussi. Tu as vraiment réussi !|J'écris tout ça dans mes archives, pour que personne n'oublie.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "r2-fin"
+      },
+      {
+       "type": "finir",
+       "quete": "coeur-brume"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "r2-ouverte"
+     },
+     "texte": "Brumefer... La terre de la brume de fer. Sois prudent là-bas."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "eclat-brume",
+      "etat": "etape",
+      "etape": 6
+     },
+     "texte": "Fais voir ces éclats... Ils s'emboîtent !|*Eloi assemble les éclats : ils forment un engrenage gravé d'une carte.*|Une terre au-delà de la mer, couverte de brume... Brumefer !|Il manque un morceau. D'après la carte, il est enfoui dans les Ruines Anciennes, au sud du désert.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "eb-eloi"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "eclat-brume",
+      "etat": "encours"
+     },
+     "texte": "Les Rouages ramassent les Éclats de Brume... Qu'est-ce que le Docteur Ferraille veut en faire ?|Suis leur piste, et reviens me voir."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "eclat-brume",
+      "etat": "nouvelle"
+     },
+     "texte": "Oh, bonjour ! Regarde ce que j'ai trouvé cette nuit, tombé du ciel dans mon jardin...|Un éclat de fer, tout froid, qui fume un peu.|Le Capitaine Yann, à Port-Bleu, a voyagé partout. Il saura peut-être d'où il vient.",
+     "question": "Tu veux bien lui montrer ?",
+     "reponses": [
+      {
+       "texte": "Bien sûr !",
+       "dit": "Merci ! Port-Bleu est à l'est de la Plage des Coquillages. Prends l'éclat, et sois prudent.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "eclat-brume"
+        },
+        {
+         "type": "quete",
+         "quete": "rival-kai"
+        }
+       ]
+      },
+      {
+       "texte": "Plus tard",
+       "dit": "D'accord. Reviens quand tu veux, je garde l'éclat au chaud.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "J'archive tout ce qui se passe dans la Vallée. Tout !"
+    }
    ]
   },
   {
@@ -867,6 +1069,83 @@
    "habit": "#e3b23c",
    "texte": [
     "Je fais un grand album. Tu as déjà attrapé 60 Animones différents ?"
+   ],
+   "id": 32,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-emile",
+      "etat": "finie"
+     },
+     "texte": "Quelle collection ! Tiens, pour la suite."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-emile",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Quelle collection ! Tiens, pour la suite.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "collection-emile"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-emile",
+      "etat": "encours"
+     },
+     "texte": "Je fais un grand album. Tu as déjà attrapé 60 Animones différents  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-emile",
+      "etat": "nouvelle"
+     },
+     "texte": "Je fais un grand album. Tu as déjà attrapé 60 Animones différents ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "collection-emile"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   }
  ],

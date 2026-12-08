@@ -902,7 +902,13 @@
    "texte": [
     "Le bois est mon jardin.",
     "Montre-moi si tes Animones sont à la hauteur !"
-   ]
+   ],
+   "equipe": "lucioly:9, goutelette:9, champichou:10",
+   "argent": 650,
+   "vaincu": [
+    "Quelle belle équipe tu as là. Continue comme ça !"
+   ],
+   "id": 3
   },
   {
    "nom": "Gaspard",
@@ -914,7 +920,13 @@
    "texte": [
     "On raconte qu'un Animone de la lune vit ici.",
     "Je ne te laisserai pas l'attraper avant moi !"
-   ]
+   ],
+   "equipe": "galetou:10, foudrinou:11",
+   "argent": 800,
+   "vaincu": [
+    "Pff... Tu l'as bien mérité. Bonne chance pour la suite."
+   ],
+   "id": 4
   },
   {
    "nom": "Noé",
@@ -925,6 +937,62 @@
    "texte": [
     "Chut... On raconte qu'un Animone descendu de la lune se cache dans ce bois.",
     "Il est très rare. Prends ces Super Bulles, tu en auras besoin !"
+   ],
+   "id": 5,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lucioly-noe",
+      "etat": "finie"
+     },
+     "texte": "Mon Lucioly préféré, c'est le tien !|La nuit, ils brillent encore plus fort, tu as vu ?"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lucioly-noe",
+      "etat": "prete"
+     },
+     "texte": "Waouh ! C'est un vrai Lucioly ?! Il est trop beau !|Merci de me l'avoir montré. Tiens, c'est pour toi !",
+     "actions": [
+      {
+       "type": "finir",
+       "quete": "lucioly-noe"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lucioly-noe",
+      "etat": "encours"
+     },
+     "texte": "Les Lucioly se cachent dans les hautes herbes du Bois. Bonne chance !"
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Tu as déjà vu un Lucioly de près ? Moi jamais...",
+     "question": "Tu m'en montreras un ?",
+     "reponses": [
+      {
+       "texte": "Promis !",
+       "dit": "Génial ! Je t'attends ici.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "lucioly-noe"
+        }
+       ]
+      },
+      {
+       "texte": "Non",
+       "dit": "Oh... Tant pis."
+      }
+     ]
+    }
    ]
   },
   {
@@ -938,6 +1006,15 @@
    ]
   },
   {
+   "nom": "objet",
+   "x": 18.0,
+   "y": 1.0,
+   "objet": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
+  },
+  {
    "nom": "Panneau",
    "x": 11.0,
    "y": 4.0,
@@ -945,6 +1022,34 @@
    "texte": [
     "↑ Plage des Coquillages, tout droit par ce petit chemin."
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 1.0,
+   "y": 1.0,
+   "coffre": true,
+   "donne": "pierre-soleil:1",
+   "texte": [
+    "Une Pierre Soleil ! On dit qu'elle fait évoluer les Lucioly."
+   ],
+   "id": 11,
+   "cle": "cle-doree"
+  },
+  {
+   "nom": "sylvaroi",
+   "x": 7.0,
+   "y": 1.0,
+   "animone": "sylvaroi",
+   "niveau": 16,
+   "texte": [
+    "Sylvaroi, le gardien du Bois Luciole, te barre la route !",
+    "Ses feuilles brillent comme mille lucioles..."
+   ],
+   "id": 13,
+   "gardien": true,
+   "drapeau": "gardien-bois",
+   "donne": "super-bulle:3",
+   "argent": 500
   }
  ],
  "passages": [

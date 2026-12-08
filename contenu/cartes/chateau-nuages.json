@@ -100,6 +100,70 @@
    "habit": "#f29ab8",
    "texte": [
     "Bienvenue."
+   ],
+   "id": 1,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "coeur-brume",
+      "etat": "etape",
+      "etape": 12
+     },
+     "texte": "Tu reviens de Brumefer... Je sens la brume sur ta cape.|Le Cœur de Brume n'est pas méchant : il a peur du bruit des machines.|Reçois ma bénédiction. Quand tu le trouveras, parle-lui doucement.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "r2-reine"
+      },
+      {
+       "type": "donner",
+       "objet": "nectar",
+       "nombre": 3
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "finie"
+     },
+     "texte": "Grâce à toi, le ciel est bleu partout dans la région.|Reviens quand tu veux : la tour des défis t'attend, au nord !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "etape",
+      "etape": 6
+     },
+     "texte": "Tu as battu le Baron Ronchon ! Les nuages gris s'en vont déjà...|Le pauvre, il voulait seulement qu'on l'invite. Alors j'organise un grand pique-nique, et il sera mon invité d'honneur !|Pour te remercier, accepte ceci.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "reine-merci"
+      },
+      {
+       "type": "finir",
+       "quete": "nuages-ronchon"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "encours"
+     },
+     "texte": "Le Baron Ronchon est juste là... Il boude depuis des jours.|Toi seul peux le raisonner. Par un combat, évidemment !"
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue au Château des Nuages, voyageur.|D'ici, on voit toute la région... quand il n'y a pas de nuages gris."
+    }
    ]
   },
   {
@@ -110,6 +174,87 @@
    "habit": "#4f7d3c",
    "texte": [
     "Hmpf !"
+   ],
+   "id": 2,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "coeur-brume",
+      "etat": "etape",
+      "etape": 7
+     },
+     "texte": "Hmpf ! Encore toi ? Ma machine à nuages ? Pour souffler la brume du Docteur ?|... Bon. D'accord. Ce Docteur m'a vendu une machine qui fuit.|Tiens, voilà le Souffleur. Un bon coup et la brume s'envole. Ne le casse pas !",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "r2-souffleur"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "eclat-brume",
+      "etat": "etape",
+      "etape": 13
+     },
+     "texte": "Bon... d'accord. C'est un certain Docteur Ferraille qui m'a vendu ma machine à nuages.|Il cherchait des éclats de fer partout. Il disait qu'il allait « prendre le dernier à la Ligue des Amis »...|Un sale type. Il ne m'a même pas invité à goûter.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "eb-baron"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "baron-cadeau"
+     },
+     "texte": "Hmpf. Je ne suis plus grincheux. Enfin... un tout petit peu, le lundi."
+    },
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "baron-battu"
+     },
+     "texte": "Bon... d'accord. Je voulais juste qu'on m'invite aux pique-niques.|Un jour, un Pioupette a mangé mon sandwich. Depuis, je déteste les pique-niques...|Tiens. Pour me faire pardonner. C'est une tarte. Je l'ai faite moi-même. Elle est un peu brûlée.",
+     "actions": [
+      {
+       "type": "donner",
+       "objet": "tarte-baies",
+       "nombre": 2
+      },
+      {
+       "type": "drapeau",
+       "drapeau": "baron-cadeau"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "etape",
+      "etape": 5
+     },
+     "texte": "QUOI ? Un pique-niqueur dans MON château ?!|Mes nuages gris vont recouvrir toute la région !|Plus de soleil, plus de nappes à carreaux, plus de sandwichs... MOUAHAHA !",
+     "actions": [
+      {
+       "type": "combat",
+       "equipe": "griffonroi:46, cendragon:46, golemythe:47, dragonarc:48",
+       "argent": 4000,
+       "drapeau": "baron-battu"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Hmpf ! Je ne parle pas aux gens qui aiment les pique-niques. Va-t'en !"
+    }
    ]
   }
  ],

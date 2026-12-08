@@ -135,6 +135,15 @@ static void fin2D(void) {
     glDrawArrays(GL_TRIANGLES, 0, LOT_N); STATS.appels++; STATS.triangles += LOT_N / 3;
     glDisable(GL_BLEND); LOT_N = 0;
 }
+/* une image (une texture entière) dans l'interface : le lot en cours est dessiné d'abord, pour garder l'ordre */
+static void image2D(GLuint tex, float x, float y, float w, float h, float a) {
+    if (!tex) return;
+    fin2D();
+    Coul c = {1, 1, 1, a};
+    lotPoint(x, y, 0, 0, c); lotPoint(x + w, y, 1, 0, c); lotPoint(x + w, y + h, 1, 1, c);
+    lotPoint(x, y, 0, 0, c); lotPoint(x + w, y + h, 1, 1, c); lotPoint(x, y + h, 0, 1, c);
+    GLuint garde = TEX_ATLAS; TEX_ATLAS = tex; fin2D(); TEX_ATLAS = garde;
+}
 /* le ciel : un dégradé dessiné avant la 3D */
 static void ciel(V3 haut, V3 bas) {
     LOT_N = 0;

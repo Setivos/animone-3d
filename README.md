@@ -28,14 +28,27 @@ viennent de son contenu, passés en 3D.
   les maisons et l'eau en glissant le long, et on monte les petites marches.
 - **Caméra** : derrière le joueur à 6 m et 35° de haut, elle tourne autour de lui, zoome en 3 crans (4, 6, 9 m),
   revient derrière lui sur demande et se rapproche quand un arbre ou une maison la cache.
-- **Habitants** : on leur parle (A). Mamie Rose soigne l'équipe.
+- **Habitants** : on leur parle (A). Mamie Rose soigne l'équipe. Leurs **répliques** sont celles d'Animone 2D : ce qu'ils disent
+  dépend de l'histoire (drapeaux, quêtes), avec des questions à choix ; un « ! » au-dessus d'eux annonce une quête, un « ? » une quête à rendre.
+- **Dresseurs** (122 dans la Vallée) : celui qui regarde le chemin voit le joueur (« ! »), vient lui parler et le défie ;
+  son équipe arrive Animone après Animone, on gagne ses pièces ; une fois battu, il le dit.
+- **Les 5 arènes** de la Vallée (Vague, Spore, Braise, Pétale, Flocon) : apprentis et champion, badge à la clé ;
+  avec les cinq, la Porte de la Ligue s'ouvre.
+- **L'histoire du Baron Ronchon** de bout en bout (le cristal du phare, les Ronchons de la côte, de la pagode et du lac,
+  le Baron au Château des Nuages, la Reine Céleste), et les autres quêtes d'Animone ; les **gardiens** de la Vallée (Animones
+  géants qui barrent la route), les **barrières** qui s'ouvrent avec un badge, un levier ou une visite, les dalles.
+- **Coffres** (parfois fermés à clé), **objets par terre**, **arbustes à baies** (on cueille chaque jour), **boutiques**.
 - **Rencontres** dans les hautes herbes, **combats** en 3D : les 150 attaques d'Animone avec leurs **21 effets** en 3D
   (flammes, vague, éclair, feuilles, rayon, explosion…), efficacité des types, priorité, forces qui montent ou baissent,
   soin, drain, **états** (poison, sommeil, paralysie, brûlure, gel, confusion) montrés sur l'Animone et dans sa fiche,
   chiffres de dégâts, écran qui tremble sur un coup fort. L'**arène** est tirée du lieu (prairie, forêt, grotte, neige,
   désert, volcan, marais, plage, nuages, maison, arène de ville). **Bulle** lancée en arc : l'Animone y est aspiré en
   lumière, 3 secousses, puis des étoiles (attrapé) ou un éclat (raté). Changer d'Animone, fuir, expérience et niveaux, nouvelles attaques.
-- **Menu** : l'équipe (mettre un Animone en tête), sauvegarder. Sauvegarde automatique en changeant de carte et après un combat.
+- **Menu** : l'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
+  avec une baie, relever un Animone K.O.), l'**Animodex** (les 461, vus et attrapés), le **carnet** (quêtes en cours, badges,
+  pièces), les **options** (images par seconde, vitesse du texte, rencontres dans les herbes, caméra inversée, gardées dans
+  `options.json`), le **voyage rapide** vers n'importe quelle carte (pour tester), sauvegarder. Sauvegarde automatique en
+  changeant de carte et après un combat ; elle garde aussi les drapeaux de l'histoire, les pièces et le sac.
 
 ## Commandes
 
@@ -67,14 +80,18 @@ viennent de son contenu, passés en 3D.
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
 | `source/physique.h`, `camera.h` | Collisions du joueur avec le décor (cercle contre cases, glissement, marches) ; caméra d'exploration |
-| `source/combat.h`, `ecrans.h` | Les combats, l'écran titre et le choix du premier Animone |
+| `source/combat.h`, `ecrans.h` | Les combats (sauvages et dresseurs), l'écran titre et le choix du premier Animone |
+| `source/histoire.h` | Drapeaux, répliques des habitants, dresseurs, quêtes et carnet, badges, barrières, gardiens, coffres, arbustes |
+| `source/menus.h` | Les menus : équipe, fiche, sac, Animodex, options, voyage rapide, boutiques |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
 | `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `animones2d/*.png` (images du repli 2D), `squelettes3d/*.glb` (os et animations par famille), `cartes/*.json`, `police/` |
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |
 | `tools/modeles.py` | Écrit les Animones (données d'Animone + modèles en formes simples) |
+| `tools/copier_histoire.py` | Copie d'Animone 2D les quêtes, les badges et les objets (`contenu/quetes.json`, `badges.json`, `objets.json`) |
+| `tools/test_maj_nas.py` | Essaie la mise à jour du serveur du NAS depuis un faux GitHub |
 | `tools/gen_animone3d.py` | Écrit les modèles 3D `contenu/animones3d/<id>.glb` (glTF 2.0, avec squelette) à partir des formes simples, et les squelettes animés `contenu/squelettes3d/<famille>.glb` |
 | `tools/test_pc.sh` | Compile la version PC (`compiler` : compile seulement) ; `tools/test_pc.sh base` joue le scénario de test ; `nas` : le contenu depuis un serveur local |
-| `serveur/serveur3d.py`, `serveur/docker-compose.yml` | Le serveur d'Animone 3D sur le NAS (port 8096) ; voir `docs/NAS.md` |
+| `serveur/serveur3d.py`, `serveur/docker-compose.yml` | Le serveur d'Animone 3D sur le NAS (port 8886) ; voir `docs/NAS.md` |
 | `tools/copier_regles.py` | Recopie `source/regles.h` depuis Animone 2D (GitHub avec `gh`, ou `--depuis ../animone`) ; `--verifier` dit si la copie est à jour |
 | `tools/icones.sh` | Réécrit les images 2D `contenu/animones2d/<id>.png` (256 px) en photographiant les modèles 3D |
 | `include/` | `stb_image.h` (lecture des PNG), `stb_image_write.h` (écriture, PC seulement) |
@@ -142,10 +159,12 @@ le recopie tel quel ici. Pour changer une règle : la changer dans Animone 2D, p
 
 ## Le contenu depuis le NAS
 
-Animone 3D a son propre serveur sur le NAS (`serveur/serveur3d.py`, port 8096, à côté de celui d'Animone 2D).
+Animone 3D a son propre serveur sur le NAS (`serveur/serveur3d.py`, port 8886, à côté de celui d'Animone 2D).
 Au lancement, le jeu affiche « Mise à jour du contenu » et ne télécharge que les fichiers qui ont changé ; il en garde
 une copie et, sans NAS, joue avec elle (ou avec le contenu rangé dans le jeu). Installation et réglages : [docs/NAS.md](docs/NAS.md).
-Chaque Release contient `animone3d-nas.zip` (le serveur et le contenu).
+Chaque Release contient `animone3d-nas.zip` (le serveur et le contenu). Avec un jeton GitHub réglé sur la page
+`http://<nas>:8886/maj`, le serveur installe tout seul chaque nouvelle Release (il garde les fichiers changés à la main sur le NAS),
+et le jeu n'utilise pas un NAS resté sur une Release plus ancienne que lui (`contenu/version.json`).
 
 ## Porte A
 
@@ -163,3 +182,13 @@ lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), e
 mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
 prend les captures `15-desert` à `21-arene`, puis entre chez Mamie Rose par la porte et ressort.
 `24-animones-generes` montre 32 des modèles générés. Le combat : `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
+
+### Dresseurs, arènes, histoire et quêtes
+
+`python3 tools/copier_histoire.py <contenu d'Animone>` copie les quêtes, les badges et les objets ; le convertisseur de cartes
+garde les dresseurs (équipe, pièces, vue, regard), les répliques des habitants, les gardiens, barrières, leviers, dalles,
+coffres, objets, arbustes et marchands. Tout repose sur les **drapeaux** de la partie, avec les mêmes noms qu'Animone 2D
+(`badge-vague`, `quete:<id>`, `dresseur:<carte>:<id>`, `visite:<carte>`, `badges-r1-5`…). Le scénario de test (étapes 46 à 56)
+se fait voir par un dresseur de la Route 1, bat les 5 champions (la Porte de la Ligue s'ouvre), joue l'histoire du Baron Ronchon
+jusqu'au merci de la Reine Céleste, bat un gardien, tire un levier, ouvre le carnet, utilise une baie, regarde l'Animodex et la fiche,
+change une option, voyage, achète une Bulle, ouvre un coffre, cueille des baies et ramasse un objet (captures `25` à `38`).

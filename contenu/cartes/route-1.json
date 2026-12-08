@@ -957,7 +957,15 @@
    "texte": [
     "Hé ! Toi aussi tu cherches des Animones ?",
     "On se fait un petit combat ?"
-   ]
+   ],
+   "equipe": "pioupette:5, champichou:6",
+   "argent": 300,
+   "vaincu": [
+    "Tu es fort ! Je vais m'entraîner encore un peu."
+   ],
+   "id": 5,
+   "regard": "x-",
+   "vue": 5
   },
   {
    "nom": "Inès",
@@ -969,7 +977,15 @@
    "texte": [
     "Mon Mimouton est le plus câlin du monde.",
     "Mais il sait aussi se battre, tu vas voir !"
-   ]
+   ],
+   "equipe": "mimouton:6, zapinou:7",
+   "argent": 420,
+   "vaincu": [
+    "Bravo ! Tu mérites bien ces quelques pièces."
+   ],
+   "id": 6,
+   "regard": "x+",
+   "vue": 4
   },
   {
    "nom": "Tom",
@@ -980,7 +996,8 @@
    "texte": [
     "J'ai cueilli trop de Baies Douces, prends-en quelques-unes !",
     "Une Baie rend des forces à un Animone fatigué."
-   ]
+   ],
+   "id": 7
   },
   {
    "nom": "Panneau",
@@ -993,6 +1010,17 @@
    ]
   },
   {
+   "nom": "objet",
+   "x": 14.0,
+   "y": 13.0,
+   "objet": true,
+   "donne": "bulle:3",
+   "texte": [
+    "Quelqu'un a oublié son sac derrière les rochers !"
+   ],
+   "id": 9
+  },
+  {
    "nom": "Rival Kaï",
    "x": 9.0,
    "y": 15.0,
@@ -1002,7 +1030,15 @@
    "texte": [
     "Salut ! Moi c'est Kaï. Un jour, je serai le meilleur dresseur du monde !",
     "Et ça commence maintenant !"
-   ]
+   ],
+   "equipe": "pioupette:8, braisou:9",
+   "argent": 400,
+   "vaincu": [
+    "Quoi ?! J'ai perdu ? Bon... On se reverra, et je gagnerai !"
+   ],
+   "id": 11,
+   "drapeau": "kai-1",
+   "vue": 4
   }
  ],
  "passages": [

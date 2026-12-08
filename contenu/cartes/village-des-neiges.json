@@ -599,6 +599,30 @@
  "entrees": [],
  "habitants": [
   {
+   "nom": "barriere",
+   "x": 20.0,
+   "y": 10.0,
+   "barriere": true,
+   "drapeau": "badge-flocon | visite:lac-gele",
+   "texte": [
+    "Le lac gelé craque sous les pieds...",
+    "Freya, la championne, ne laisse passer que ceux qui ont le Badge Flocon."
+   ],
+   "id": 4
+  },
+  {
+   "nom": "barriere",
+   "x": 11.0,
+   "y": 1.0,
+   "barriere": true,
+   "drapeau": "badge-flocon | visite:chateau-des-nuages",
+   "texte": [
+    "Le chemin du château est verglacé.",
+    "Avec le Badge Flocon, Freya te montrera le sentier sûr."
+   ],
+   "id": 6
+  },
+  {
    "nom": "Petite Lina",
    "x": 12.0,
    "y": 13.0,
@@ -608,7 +632,8 @@
     "Au nord, sur la colline, il y a un château dans les nuages !",
     "Et à l'est, le lac est tout gelé.",
     "Mon papi Sven habite le chalet du milieu."
-   ]
+   ],
+   "id": 7
   },
   {
    "nom": "Anna",
@@ -619,7 +644,8 @@
    "texte": [
     "On dit qu'il y a des endroits secrets dans la région...",
     "Il faut aider les gens pour les trouver."
-   ]
+   ],
+   "id": 13
   },
   {
    "nom": "Enzo",
@@ -629,7 +655,8 @@
    "habit": "#4f7d3c",
    "texte": [
     "Mon Animone adore se promener à cette heure-ci."
-   ]
+   ],
+   "id": 14
   },
   {
    "nom": "Malo",
@@ -640,7 +667,8 @@
    "texte": [
     "Les saisons changent ce qu'on peut planter au jardin.",
     "L'hiver, seules les plantes du froid poussent dehors."
-   ]
+   ],
+   "id": 15
   },
   {
    "nom": "Guide Bjarne",
@@ -650,6 +678,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "Un Glacerf... Quel animal magnifique. Tu pourrais en attraper un ?"
+   ],
+   "id": 16,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "givre-bjarne",
+      "etat": "finie"
+     },
+     "texte": "Il est superbe ! En échange, un secret : à l'est du Col des Neiges, une fissure mène à une grotte de givre. Je l'ai ouverte pour toi."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "givre-bjarne",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Il est superbe ! En échange, un secret : à l'est du Col des Neiges, une fissure mène à une grotte de givre. Je l'ai ouverte pour toi.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "givre-bjarne"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "givre-bjarne",
+      "etat": "encours"
+     },
+     "texte": "Un Glacerf... Quel animal magnifique. Tu pourrais en attraper un  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "givre-bjarne",
+      "etat": "nouvelle"
+     },
+     "texte": "Un Glacerf... Quel animal magnifique. Tu pourrais en attraper un ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "givre-bjarne"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -660,7 +765,93 @@
    "habit": "#6a4c9c",
    "texte": [
     "Une bonne soupe pour se réchauffer ! Tu m'apportes 3 Choux de givre ? (Ils poussent l'hiver.)"
+   ],
+   "id": 17,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "chou-hugo",
+      "etat": "finie"
+     },
+     "texte": "Une soupe bien chaude ! Il y en a pour toi aussi."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "chou-hugo",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Une soupe bien chaude ! Il y en a pour toi aussi.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "chou-hugo"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "chou-hugo",
+      "etat": "encours"
+     },
+     "texte": "Une bonne soupe pour se réchauffer ! Tu m'apportes 3 Choux de givre  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "chou-hugo",
+      "etat": "nouvelle"
+     },
+     "texte": "Une bonne soupe pour se réchauffer ! Tu m'apportes 3 Choux de givre ? (Ils poussent l'hiver.)",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "chou-hugo"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 3.0,
+   "y": 5.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 18
   }
  ],
  "passages": [

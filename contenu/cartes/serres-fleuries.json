@@ -3370,6 +3370,18 @@
  "entrees": [],
  "habitants": [
   {
+   "nom": "barriere",
+   "x": 16.0,
+   "y": 27.0,
+   "barriere": true,
+   "drapeau": "secret-fees",
+   "texte": [
+    "Des petites lumières dansent derrière la haie...",
+    "Le professeur Lierre étudie ces lumières."
+   ],
+   "id": 5
+  },
+  {
    "nom": "Botaniste Flora",
    "x": 6.0,
    "y": 13.0,
@@ -3379,7 +3391,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "chenilou:14, cocciboule:14, abeillor:16",
+   "argent": 1000,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 8
   },
   {
    "nom": "Fermier Lina",
@@ -3391,7 +3409,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "cocciboule:22, spectrou:23, spectrelle:23",
+   "argent": 880,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 9,
+   "vue": 2
   },
   {
    "nom": "Dresseur Gabriel",
@@ -3402,7 +3427,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "coccinoble:22, cocciboule:22, griffoleil:23, spectrelle:23",
+   "argent": 880,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 10,
+   "vue": 3
   },
   {
    "nom": "Fermier Gaspard",
@@ -3413,7 +3445,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "coccinoble:23, spectrelle:23",
+   "argent": 880,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 11,
+   "vue": 2
   },
   {
    "nom": "Cuisinière Alice",
@@ -3425,7 +3464,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "papillonette:22, spectrelle:23, griffoleil:23",
+   "argent": 880,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 12,
+   "vue": 3
   },
   {
    "nom": "Cuisinière Robin",
@@ -3437,7 +3483,32 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "griffoleil:22, papillonette:22, cocciboule:23, spectrou:23",
+   "argent": 880,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 13,
+   "vue": 2
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 12.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 14
+  },
+  {
+   "nom": "arbuste",
+   "x": 16.0,
+   "y": 23.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 15
   }
  ],
  "passages": [

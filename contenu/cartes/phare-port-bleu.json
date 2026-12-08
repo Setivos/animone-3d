@@ -84,6 +84,105 @@
    "habit": "#4f7d3c",
    "texte": [
     "Le phare veille sur Port-Bleu."
+   ],
+   "id": 1,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "coeur-brume",
+      "etat": "etape",
+      "etape": 4
+     },
+     "texte": "Te revoilà, le héros ! Tu reviens de Brumefer ?|Fais voir cet éclat... *Marius le place devant la lumière du phare.*|Regarde : la lumière dessine une carte ! Un sanctuaire, au nord d'un lac noir...|Prends cette boussole. Elle t'y guidera.",
+     "actions": [
+      {
+       "type": "donner",
+       "objet": "boussole",
+       "nombre": 1
+      },
+      {
+       "type": "drapeau",
+       "drapeau": "r2-marius"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "finie"
+     },
+     "texte": "Le phare brille, les nuages sont partis... et j'ai été invité au pique-nique de la Reine !|Merci, petit héros."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "etape",
+      "etape": 2
+     },
+     "texte": "Mon cristal ! Tu l'as retrouvé !|*Marius le remet en haut du phare. Une belle lumière dorée balaie la mer.*|Le Ronchon a parlé de son chef, le Baron ? Ils se cachent sans doute au Village Sakura, au nord-ouest.|Va voir dans la pagode !",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "phare-rallume"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "etape",
+      "etape": 1
+     },
+     "texte": "Le voleur avait un grand chapeau gris. Il a filé vers la Côte du Phare, à l'est !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "encours"
+     },
+     "texte": "Les nuages gris viennent du nord, de la montagne...|Courage ! Et pense à soigner tes Animones."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "nuages-ronchon",
+      "etat": "nouvelle"
+     },
+     "texte": "Oh, un voyageur ! Quelle catastrophe...|Cette nuit, quelqu'un a volé le cristal qui fait briller mon phare !|Sans lui, les bateaux se perdent, et de gros nuages gris arrivent de partout.",
+     "question": "Tu veux bien m'aider à le retrouver ?",
+     "reponses": [
+      {
+       "texte": "Bien sûr !",
+       "dit": "Merci ! Le voleur portait un grand chapeau gris. Il est parti vers l'est, vers la Côte du Phare.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "nuages-ronchon"
+        },
+        {
+         "type": "drapeau",
+         "drapeau": "histoire-commencee"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Oh... Reviens vite si tu changes d'avis.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Le phare veille sur Port-Bleu depuis cent ans."
+    }
    ]
   }
  ],

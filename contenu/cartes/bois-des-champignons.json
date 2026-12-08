@@ -4921,7 +4921,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "spectrou:25, spectrelle:25",
+   "argent": 960,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 4,
+   "vue": 2
   },
   {
    "nom": "Botaniste Noé",
@@ -4932,7 +4939,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "cocciboule:24, spectrou:25, mycebel:25",
+   "argent": 960,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 5,
+   "vue": 3
   },
   {
    "nom": "Explorateur Capucine",
@@ -4943,7 +4957,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "cocciboule:24, spectrou:24, coccinoble:25, spectrelle:25",
+   "argent": 960,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 6,
+   "vue": 2
   },
   {
    "nom": "Mineur Lina",
@@ -4955,7 +4976,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "spectrelle:25, mycebel:25",
+   "argent": 960,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 7,
+   "vue": 3
   },
   {
    "nom": "Botaniste Chloé",
@@ -4967,7 +4995,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "spectrou:24, cocciboule:25, coccinoble:25",
+   "argent": 960,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 8,
+   "vue": 2
   },
   {
    "nom": "Rouage Boulonne",
@@ -4978,7 +5013,47 @@
    "dresseur": true,
    "texte": [
     "Hé ! Pas touche à notre éclat ! Il est pour le Docteur Ferraille !"
-   ]
+   ],
+   "equipe": "spectrou:22, mycelou:23, magmoun:23",
+   "argent": 1300,
+   "vaincu": [
+    "Grr... Prends-le, ton éclat ! Il y en a d'autres, et on les trouvera avant toi !"
+   ],
+   "id": 9,
+   "si": "eb-grotte",
+   "drapeau": "eb-champi",
+   "vue": 3
+  },
+  {
+   "nom": "mycorhizon",
+   "x": 3.0,
+   "y": 29.0,
+   "animone": "mycorhizon",
+   "niveau": 33,
+   "texte": [],
+   "id": 10,
+   "gardien": true,
+   "drapeau": "gardien-bois-des-champignons",
+   "donne": "super-bulle:4",
+   "argent": 2200
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 17.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 11
+  },
+  {
+   "nom": "arbuste",
+   "x": 11.0,
+   "y": 5.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 12
   }
  ],
  "passages": [

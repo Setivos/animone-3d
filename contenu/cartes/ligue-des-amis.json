@@ -630,7 +630,14 @@
    "texte": [
     "Premier champion de la Ligue !",
     "Mes Animones sont solides comme la roche."
-   ]
+   ],
+   "equipe": "sylvaroi:42, champichou:43, gemmarok:44",
+   "argent": 2000,
+   "vaincu": [
+    "Quelle énergie ! Monte, le deuxième t'attend."
+   ],
+   "id": 3,
+   "drapeau": "ligue-adrien"
   },
   {
    "nom": "Championne Alix",
@@ -642,7 +649,14 @@
    "texte": [
     "Deuxième champion.",
     "Mon équipe coule comme l'eau et file comme le vent."
-   ]
+   ],
+   "equipe": "maremoutre:43, nacremon:44, chauvette:45, ondine:46",
+   "argent": 2600,
+   "vaincu": [
+    "Tu es plus rapide que moi. Le dernier est tout là-haut."
+   ],
+   "id": 4,
+   "drapeau": "ligue-alix"
   },
   {
    "nom": "Doyenne Garance",
@@ -655,7 +669,15 @@
     "Me voilà, la dernière.",
     "Je garde la Ligue depuis plus longtemps que tu n'existes !",
     "Montre-moi ce que vous valez, tes Animones et toi."
-   ]
+   ],
+   "equipe": "solarenard:46, laindoux:47, foudrinou:48, montagnours:49, solflamme:50",
+   "argent": 4000,
+   "vaincu": [
+    "C'est donc toi. Je te confie la Ligue des Amis avec joie !",
+    "Va voir le professeur Tilleul : il sera si fier."
+   ],
+   "id": 5,
+   "drapeau": "champion"
   },
   {
    "nom": "Doyenne Garance",
@@ -666,7 +688,8 @@
    "texte": [
     "Les trois champions t'attendent, en bas, au milieu et ici.",
     "Soigne bien tes Animones avant de monter."
-   ]
+   ],
+   "id": 6
   },
   {
    "nom": "Panneau",
@@ -689,7 +712,17 @@
     "Ha ! Le dernier Éclat de Brume était caché dans le trophée de la Ligue !",
     "Avec lui, ma collection est complète.",
     "Le Cœur de Brume m'attend à Brumefer..."
-   ]
+   ],
+   "equipe": "boulonneur:46, spectreuil:47, aimantor:47, scorpinox:48, magnetitan:50",
+   "argent": 8000,
+   "vaincu": [
+    "Grrr ! Tu as gagné le combat... mais j'ai l'éclat !",
+    "Adieu, la Vallée ! Rendez-vous à Brumefer... si tu oses !"
+   ],
+   "id": 8,
+   "si": "eb-baron",
+   "drapeau": "eb-ferraille",
+   "vue": 5
   },
   {
    "nom": "Rouage Rivet",
@@ -700,7 +733,15 @@
    "dresseur": true,
    "texte": [
     "Le Docteur est occupé ! Personne ne passe !"
-   ]
+   ],
+   "equipe": "spectreuil:45, boulonneur:45, rocamine:46",
+   "argent": 3000,
+   "vaincu": [
+    "Docteur, à l'aide !"
+   ],
+   "id": 9,
+   "si": "eb-baron",
+   "vue": 3
   }
  ],
  "passages": [

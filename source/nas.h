@@ -2,9 +2,12 @@
    la liste des fichiers (/manifest.json) et ne télécharge que ce qui a changé, dans <données>/nas/.
    lireContenu (plat.h) prend d'abord cette copie, sinon le contenu rangé dans le jeu : sans NAS, on joue quand même.
    Adresse : <données>/serveur.txt, sinon ANIMONE3D_NAS (PC), sinon NAS_DEFAUT. */
-#define NAS_DEFAUT "http://192.168.1.169:8096"
+#define NAS_DEFAUT "http://192.168.1.169:8886"
+#ifndef ANIMONE3D_BUILD
+#define ANIMONE3D_BUILD 0          /* le n de la Release (v0.1.<n>), donné par la CI ; 0 sur PC */
+#endif
 
-enum { NAS_AUCUN, NAS_A_JOUR, NAS_HORS_LIGNE, NAS_INCOMPLET };
+enum { NAS_AUCUN, NAS_A_JOUR, NAS_HORS_LIGNE, NAS_INCOMPLET, NAS_ANCIEN };
 static struct {
     char adresse[256];
     int etat, telecharges, fichiers, rates;
@@ -24,6 +27,17 @@ static void nasAdresse(void) {
 static int nasNomSur(const char *n) {
     if (!*n || *n == '/' || strstr(n, "..") || strchr(n, '\\') || strchr(n, ':')) return 0;
     return strlen(n) < 200;
+}
+/* le contenu du NAS est-il au moins aussi récent que le jeu ? Le paquet du NAS (animone3d-nas.zip) porte son numéro dans
+   contenu/version.json ; un NAS resté sur une ancienne Release remplacerait les cartes et les données du jeu par de plus
+   vieilles : dans ce cas le jeu n'utilise pas sa copie (le serveur se met à jour depuis GitHub : docs/NAS.md). */
+static void nasVerifierVersion(void) {
+    if (ANIMONE3D_BUILD <= 0) return;
+    char *t = lireDonnee("nas/version.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
+    int n = j ? (int)cJSON_GetNumberValue(cJSON_GetObjectItem(j, "build")) : 0; cJSON_Delete(j);
+    if (n >= ANIMONE3D_BUILD) return;
+    SDL_Log("NAS : son contenu (Release %d) est plus ancien que le jeu (%d) : on prend le contenu du jeu", n, ANIMONE3D_BUILD);
+    CONTENU_NAS = 0; NAS.etat = NAS_ANCIEN;
 }
 /* progres(i, n) est appelé avant chaque téléchargement (pour l'écran de mise à jour) ; renvoie NAS.etat */
 static int nasSynchro(void (*progres)(int, int)) {

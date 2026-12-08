@@ -744,6 +744,18 @@
  "entrees": [],
  "habitants": [
   {
+   "nom": "barriere",
+   "x": 11.0,
+   "y": 1.0,
+   "barriere": true,
+   "drapeau": "badge-petale | visite:col-des-neiges",
+   "texte": [
+    "Une tempête de neige bloque le col.",
+    "Le gardien du col : « Seuls ceux qui ont le Badge Pétale peuvent passer. »"
+   ],
+   "id": 5
+  },
+  {
    "nom": "Sage Kenji",
    "x": 11.0,
    "y": 8.0,
@@ -752,6 +764,37 @@
    "texte": [
     "La pagode est très ancienne.",
     "Au nord, le col des neiges ; au sud, le jardin zen où l'on médite."
+   ],
+   "id": 6,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "eb-kenji"
+     },
+     "texte": "Le Cœur de Brume dort... Espérons qu'il ne se réveille jamais."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "eclat-brume",
+      "etat": "etape",
+      "etape": 10
+     },
+     "texte": "Les Éclats de Brume ? Il y a une vieille légende...|Au-delà de la mer dort le Cœur de Brume, un Animone fait de fer et de nuit.|S'il se réveille, une brume de fer couvrira le monde, et plus jamais le soleil ne brillera.|Les éclats sont des morceaux de sa cage...",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "eb-kenji"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "La pagode est très ancienne.|Au nord, le col des neiges ; au sud, le jardin zen où l'on médite."
+    }
    ]
   },
   {
@@ -763,7 +806,8 @@
    "texte": [
     "On dit qu'il y a des endroits secrets dans la région...",
     "Il faut aider les gens pour les trouver."
-   ]
+   ],
+   "id": 11
   },
   {
    "nom": "Gaspard",
@@ -774,7 +818,8 @@
    "texte": [
     "On dit qu'il y a des endroits secrets dans la région...",
     "Il faut aider les gens pour les trouver."
-   ]
+   ],
+   "id": 12
   },
   {
    "nom": "Capucine",
@@ -785,7 +830,8 @@
    "texte": [
     "Les saisons changent ce qu'on peut planter au jardin.",
     "L'hiver, seules les plantes du froid poussent dehors."
-   ]
+   ],
+   "id": 13
   },
   {
    "nom": "Jardinière Sayo",
@@ -795,6 +841,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "Maître Ren adore le thé. Tu m'apporterais 4 Feuilles de thé ? (Les graines poussent au jardin.)"
+   ],
+   "id": 14,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "the-sayo",
+      "etat": "finie"
+     },
+     "texte": "Merci ! Maître Ren m'a dit de te confier ceci : la haie à l'ouest du Jardin Zen cache un lac. Le passage est ouvert !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "the-sayo",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Merci ! Maître Ren m'a dit de te confier ceci : la haie à l'ouest du Jardin Zen cache un lac. Le passage est ouvert !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "the-sayo"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "the-sayo",
+      "etat": "encours"
+     },
+     "texte": "Maître Ren adore le thé. Tu m'apporterais 4 Feuilles de thé  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "the-sayo",
+      "etat": "nouvelle"
+     },
+     "texte": "Maître Ren adore le thé. Tu m'apporterais 4 Feuilles de thé ? (Les graines poussent au jardin.)",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "the-sayo"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -805,7 +928,93 @@
    "habit": "#4f7d3c",
    "texte": [
     "Une Sakurette, c'est une fleur qui marche ! Tu en attrapes une ?"
+   ],
+   "id": 15,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sakurette-aiko",
+      "etat": "finie"
+     },
+     "texte": "Elle est trop jolie ! Tiens, une lampe pour ta maison."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sakurette-aiko",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Elle est trop jolie ! Tiens, une lampe pour ta maison.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "sakurette-aiko"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sakurette-aiko",
+      "etat": "encours"
+     },
+     "texte": "Une Sakurette, c'est une fleur qui marche ! Tu en attrapes une  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sakurette-aiko",
+      "etat": "nouvelle"
+     },
+     "texte": "Une Sakurette, c'est une fleur qui marche ! Tu en attrapes une ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "sakurette-aiko"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 7.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 16
   },
   {
    "nom": "Gardien Tomoe",
@@ -815,6 +1024,22 @@
    "habit": "#4f7d3c",
    "texte": [
     "Le portail..."
+   ],
+   "id": 18,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "ronchon-pagode"
+     },
+     "texte": "Le portail est ouvert !|Il mène au Village des Joueurs : chacun peut y choisir un terrain, avec sa maison, son jardin et un enclos pour ses Animones préférés."
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Ce vieux portail mène au Village des Joueurs...|Mais tant que les Ronchons ronchonnent dans la pagode, il reste endormi. Chasse-les, et il se réveillera !"
+    }
    ]
   }
  ],

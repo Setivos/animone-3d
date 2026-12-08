@@ -1313,7 +1313,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "truffadore:40, salamajeste:40",
+   "argent": 1560,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 3,
+   "vue": 2
   },
   {
    "nom": "Botaniste Anna",
@@ -1324,7 +1331,63 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "lanternix:39, sphinxor:40, sphinxor:40",
+   "argent": 1560,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 4,
+   "vue": 3
+  },
+  {
+   "nom": "coffre",
+   "x": 12.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "hyper-bulle:2",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "coffre",
+   "x": 3.0,
+   "y": 19.0,
+   "coffre": true,
+   "donne": "meuble-lit-asie:1",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "solflamme",
+   "x": 2.0,
+   "y": 2.0,
+   "animone": "solflamme",
+   "niveau": 42,
+   "texte": [],
+   "id": 7,
+   "gardien": true,
+   "drapeau": "gardien-crypte-sables",
+   "donne": "bonbon-dore:3",
+   "argent": 3600
+  },
+  {
+   "nom": "coffre",
+   "x": 14.0,
+   "y": 12.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 15.0,
+   "y": 7.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
   }
  ],
  "passages": [

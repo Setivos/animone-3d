@@ -81,6 +81,18 @@
    "habit": "#f29ab8",
    "texte": [
     "Thé, gâteaux de riz... et des Bulles, bien sûr !"
+   ],
+   "id": 1,
+   "vend": [
+    "bulle",
+    "super-bulle",
+    "grande-baie",
+    "nectar",
+    "bonbon-calin",
+    "repulsif",
+    "graine-calin",
+    "meuble-lampe",
+    "meuble-plante"
    ]
   }
  ],

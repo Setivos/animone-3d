@@ -661,7 +661,8 @@
    "texte": [
     "Les champignons géants poussent ici depuis mille ans.",
     "Ils écoutent tout. Même les secrets."
-   ]
+   ],
+   "id": 3
   },
   {
    "nom": "Tom",
@@ -671,7 +672,8 @@
    "habit": "#4f7d3c",
    "texte": [
     "Le champion de l'arène est très fort. Prépare-toi bien !"
-   ]
+   ],
+   "id": 9
   },
   {
    "nom": "Gabriel",
@@ -681,7 +683,8 @@
    "habit": "#f29ab8",
    "texte": [
     "Il paraît qu'au-delà de la mer, il y a une terre couverte de brume..."
-   ]
+   ],
+   "id": 10
   },
   {
    "nom": "Elsa",
@@ -691,7 +694,8 @@
    "habit": "#4f7d3c",
    "texte": [
     "Je cherche toujours mon chapeau... Tu ne l'aurais pas vu ?"
-   ]
+   ],
+   "id": 11
   },
   {
    "nom": "Assistante Pervenche",
@@ -701,6 +705,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "Les petites lumières adorent les fraises. Tu m'en apportes 5 ?"
+   ],
+   "id": 12,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "fees-pervenche",
+      "etat": "finie"
+     },
+     "texte": "Regarde ! Les lumières dansent... La haie au sud des Serres Fleuries s'est ouverte sur une clairière !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "fees-pervenche",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Regarde ! Les lumières dansent... La haie au sud des Serres Fleuries s'est ouverte sur une clairière !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "fees-pervenche"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "fees-pervenche",
+      "etat": "encours"
+     },
+     "texte": "Les petites lumières adorent les fraises. Tu m'en apportes 5  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "fees-pervenche",
+      "etat": "nouvelle"
+     },
+     "texte": "Les petites lumières adorent les fraises. Tu m'en apportes 5 ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "fees-pervenche"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -711,6 +792,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "Il me faut 4 Champignons pour mon risotto. Tu m'en trouves ?"
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "champi-girolle",
+      "etat": "finie"
+     },
+     "texte": "Parfait ! Voilà deux assiettes de risotto."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "champi-girolle",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Parfait ! Voilà deux assiettes de risotto.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "champi-girolle"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "champi-girolle",
+      "etat": "encours"
+     },
+     "texte": "Il me faut 4 Champignons pour mon risotto. Tu m'en trouves  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "champi-girolle",
+      "etat": "nouvelle"
+     },
+     "texte": "Il me faut 4 Champignons pour mon risotto. Tu m'en trouves ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "champi-girolle"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -721,7 +879,93 @@
    "habit": "#c8553d",
    "texte": [
     "Un Mycebel ! Il vit dans le Bois des Champignons. Tu en attraperais un ?"
+   ],
+   "id": 14,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "mycebel-morille",
+      "etat": "finie"
+     },
+     "texte": "Fascinant ! Prends ces Hyper Bulles."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "mycebel-morille",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Fascinant ! Prends ces Hyper Bulles.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "mycebel-morille"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "mycebel-morille",
+      "etat": "encours"
+     },
+     "texte": "Un Mycebel ! Il vit dans le Bois des Champignons. Tu en attraperais un  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "mycebel-morille",
+      "etat": "nouvelle"
+     },
+     "texte": "Un Mycebel ! Il vit dans le Bois des Champignons. Tu en attraperais un ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "mycebel-morille"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 16.0,
+   "y": 13.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 15
   },
   {
    "nom": "Juge Paillette",
@@ -731,7 +975,8 @@
    "habit": "#f29ab8",
    "texte": [
     "Bienvenue au concours de beauté !"
-   ]
+   ],
+   "id": 16
   }
  ],
  "passages": [

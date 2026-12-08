@@ -96,7 +96,8 @@
    "habit": "#4f7d3c",
    "texte": [
     "Bienvenue au Nid Douillet ! Je vais chouchouter tes Animones."
-   ]
+   ],
+   "id": 1
   },
   {
    "nom": "Lucas",
@@ -107,6 +108,75 @@
    "texte": [
     "Ici, les Animones fatigués dorment dans de petits paniers tout doux.",
     "On dit que Camille connaît tous les Animones par leur nom !"
+   ],
+   "id": 2,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lettre-lucas",
+      "etat": "finie"
+     },
+     "texte": "Tom va venir me voir demain ! Merci encore."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lettre-lucas",
+      "etat": "etape",
+      "etape": 2
+     },
+     "texte": "Alors, Tom a répondu ?|... Il veut bien jouer avec moi ? Youpi !|Tiens, c'est pour toi.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "reponse-tom"
+      },
+      {
+       "type": "finir",
+       "quete": "lettre-lucas"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lettre-lucas",
+      "etat": "encours"
+     },
+     "texte": "Tom habite chez Mamie Rose, la maison au toit rouge."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lettre-lucas",
+      "etat": "nouvelle"
+     },
+     "texte": "Dis... J'ai écrit une lettre à mon ami Tom, mais je suis trop timide pour la lui donner.",
+     "question": "Tu veux bien la lui apporter ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Tom habite chez Mamie Rose.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "lettre-lucas"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis..."
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Ici, les Animones fatigués dorment dans de petits paniers tout doux.|On dit que Camille connaît tous les Animones par leur nom !"
+    }
    ]
   }
  ],

@@ -92,6 +92,54 @@
    "habit": "#f29ab8",
    "texte": [
     "Réponds à mon énigme."
+   ],
+   "id": 1,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "enigme-temple"
+     },
+     "texte": "Tu as résolu l'énigme du temple. Peu de voyageurs y arrivent !"
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Halte, voyageur. Pour recevoir le trésor du temple, réponds à mon énigme :|Je cours sans jambes, je murmure sans bouche, et je dors dans mon lit sans jamais me coucher...",
+     "question": "Qui suis-je ?",
+     "reponses": [
+      {
+       "texte": "Le vent",
+       "dit": "Non... Le vent n'a pas de lit. Réfléchis encore !",
+       "actions": []
+      },
+      {
+       "texte": "La rivière",
+       "dit": "C'est bien ça ! La rivière court, murmure, et dort dans son lit.|Voici le trésor du temple.",
+       "actions": [
+        {
+         "type": "donner",
+         "objet": "pierre-soleil",
+         "nombre": 1
+        },
+        {
+         "type": "argent",
+         "nombre": 800
+        },
+        {
+         "type": "drapeau",
+         "drapeau": "enigme-temple"
+        }
+       ]
+      },
+      {
+       "texte": "Un Animone",
+       "dit": "Hi hi ! Un Animone qui dort sans se coucher ? Non, non...",
+       "actions": []
+      }
+     ]
+    }
    ]
   }
  ],

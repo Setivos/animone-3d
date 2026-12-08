@@ -4754,7 +4754,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "salamiel:27, magmoun:28, cendrillou:28",
+   "argent": 1500,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 3
   },
   {
    "nom": "Mineur Inès",
@@ -4765,7 +4771,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "lanternix:34, truffadore:35, sphinxor:35",
+   "argent": 1360,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 4,
+   "vue": 2
   },
   {
    "nom": "Mineur Lou",
@@ -4777,7 +4790,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "sphinxor:34, salamajeste:34, lanternix:35, salamajeste:35",
+   "argent": 1360,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 5,
+   "vue": 3
   },
   {
    "nom": "Fermier Jade",
@@ -4789,7 +4809,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "salamajeste:35, truffadore:35",
+   "argent": 1360,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 6,
+   "vue": 2
   },
   {
    "nom": "Coureur Noah",
@@ -4801,7 +4828,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "truffadore:34, lanternix:35, salamajeste:35",
+   "argent": 1360,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 7,
+   "vue": 3
   },
   {
    "nom": "Mineur Jade",
@@ -4813,7 +4847,45 @@
    "texte": [
     "Mes Animones s'entraînent tous les jours ici.",
     "À toi de voir s'ils sont prêts !"
-   ]
+   ],
+   "equipe": "salamajeste:34, truffadore:34, sphinxor:35, lanternix:35",
+   "argent": 1360,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 8,
+   "vue": 2
+  },
+  {
+   "nom": "volcanours",
+   "x": 4.0,
+   "y": 20.0,
+   "animone": "volcanours",
+   "niveau": 42,
+   "texte": [],
+   "id": 9,
+   "gardien": true,
+   "drapeau": "gardien-volcan-braise",
+   "donne": "bonbon-dore:2",
+   "argent": 3500
+  },
+  {
+   "nom": "coffre",
+   "x": 10.0,
+   "y": 29.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 10
+  },
+  {
+   "nom": "arbuste",
+   "x": 9.0,
+   "y": 28.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 11
   }
  ],
  "passages": [

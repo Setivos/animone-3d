@@ -74,6 +74,20 @@
    "habit": "#4f7d3c",
    "texte": [
     "Bienvenue ! Tout ce qu'il faut pour l'aventure."
+   ],
+   "id": 1,
+   "vend": [
+    "bulle",
+    "super-bulle",
+    "baie-douce",
+    "grande-baie",
+    "bonbon-calin",
+    "etoile-reveil",
+    "repulsif",
+    "hyper-bulle",
+    "nectar",
+    "graine-pomme-de-terre",
+    "graine-coton"
    ]
   }
  ],

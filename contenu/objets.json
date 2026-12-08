@@ -1,0 +1,2862 @@
+{
+ "_aide": "Les objets d'Animone 2D (tools/copier_histoire.py).",
+ "objets": [
+  {
+   "id": "bulle",
+   "nom": "Bulle",
+   "type": "capture",
+   "prix": 120,
+   "description": "Une bulle douillette pour inviter un Animone sauvage."
+  },
+  {
+   "id": "super-bulle",
+   "nom": "Super Bulle",
+   "type": "capture",
+   "prix": 350,
+   "description": "Une bulle plus grande et plus confortable."
+  },
+  {
+   "id": "baie-douce",
+   "nom": "Baie Douce",
+   "type": "soin",
+   "prix": 100,
+   "pv": 30,
+   "description": "Rend 30 PV à un Animone."
+  },
+  {
+   "id": "grande-baie",
+   "nom": "Grande Baie",
+   "type": "soin",
+   "prix": 250,
+   "pv": 80,
+   "description": "Rend 80 PV à un Animone."
+  },
+  {
+   "id": "bonbon-calin",
+   "nom": "Bonbon Câlin",
+   "type": "soin",
+   "prix": 180,
+   "pv": 0,
+   "soigne": true,
+   "description": "Guérit le poison, le sommeil, la paralysie et les brûlures."
+  },
+  {
+   "id": "nectar",
+   "nom": "Nectar",
+   "type": "soin",
+   "prix": 900,
+   "pv": 0,
+   "description": "Rend tous ses PV à un Animone."
+  },
+  {
+   "id": "etoile-reveil",
+   "nom": "Étoile Réveil",
+   "type": "rappel",
+   "prix": 400,
+   "pv": 50,
+   "description": "Réveille un Animone K.O. avec la moitié de ses PV. Marche aussi en combat."
+  },
+  {
+   "id": "bonbon-dore",
+   "nom": "Bonbon d'Or",
+   "type": "bonbon",
+   "prix": 0,
+   "description": "Un bonbon délicieux : l'Animone gagne un niveau."
+  },
+  {
+   "id": "repulsif",
+   "nom": "Répulsif",
+   "type": "repousse",
+   "prix": 200,
+   "description": "Les Animones sauvages restent cachés pendant 100 pas."
+  },
+  {
+   "id": "plume-retour",
+   "nom": "Plume de Retour",
+   "type": "fuite",
+   "prix": 300,
+   "description": "Ramène tout de suite au dernier endroit où tu t'es reposé."
+  },
+  {
+   "id": "pierre-soleil",
+   "nom": "Pierre Soleil",
+   "type": "evolution",
+   "prix": 0,
+   "description": "Une pierre chaude qui brille. Elle fait évoluer certains Animones."
+  },
+  {
+   "id": "cle-doree",
+   "nom": "Clé Dorée",
+   "type": "cle",
+   "prix": 0,
+   "description": "Une jolie clé. Elle ouvre sûrement un coffre."
+  },
+  {
+   "id": "biscuit-calin",
+   "nom": "Biscuit Câlin",
+   "type": "friandise",
+   "prix": 150,
+   "description": "Un biscuit que les Animones adorent : ils t'aiment encore plus."
+  },
+  {
+   "id": "graine-baie",
+   "nom": "Graines de baies",
+   "type": "graine",
+   "prix": 60,
+   "description": "À planter au jardin : donne des Baies Douces."
+  },
+  {
+   "id": "graine-grande-baie",
+   "nom": "Graines de grandes baies",
+   "type": "graine",
+   "prix": 150,
+   "description": "À planter au jardin : donne des Grandes Baies."
+  },
+  {
+   "id": "graine-calin",
+   "nom": "Graines de fleur câline",
+   "type": "graine",
+   "prix": 120,
+   "description": "À planter au jardin : donne des Bonbons Câlins."
+  },
+  {
+   "id": "graine-biscuit",
+   "nom": "Graines de blé doré",
+   "type": "graine",
+   "prix": 90,
+   "description": "À planter au jardin : donne des Biscuits Câlins."
+  },
+  {
+   "id": "meuble-lit",
+   "nom": "Lit douillet",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-table",
+   "nom": "Table ronde",
+   "type": "meuble",
+   "prix": 400,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-bibliotheque",
+   "nom": "Bibliothèque",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-plante",
+   "nom": "Plante verte",
+   "type": "meuble",
+   "prix": 250,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-cheminee",
+   "nom": "Cheminée",
+   "type": "meuble",
+   "prix": 1200,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-etagere",
+   "nom": "Étagère à pots",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-lampe",
+   "nom": "Lampe",
+   "type": "meuble",
+   "prix": 300,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-armoire",
+   "nom": "Armoire",
+   "type": "meuble",
+   "prix": 800,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-canape",
+   "nom": "Canapé",
+   "type": "meuble",
+   "prix": 900,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-panier",
+   "nom": "Panier",
+   "type": "meuble",
+   "prix": 200,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "meuble-tableau",
+   "nom": "Tableau",
+   "type": "meuble",
+   "prix": 350,
+   "description": "Un meuble pour décorer ta maison."
+  },
+  {
+   "id": "tarte-baies",
+   "nom": "Tarte aux baies",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+  },
+  {
+   "id": "soupe-douce",
+   "nom": "Soupe douce",
+   "type": "plat",
+   "prix": 0,
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+  },
+  {
+   "id": "galette-doree",
+   "nom": "Galette dorée",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tu gagnes plus de pièces."
+  },
+  {
+   "id": "salade-chance",
+   "nom": "Salade porte-bonheur",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+  },
+  {
+   "id": "jus-vitamine",
+   "nom": "Jus vitaminé",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 10 minutes, tu marches plus vite."
+  },
+  {
+   "id": "meuble-cuisiniere",
+   "nom": "Cuisinière",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Pose-la chez toi pour cuisiner tes récoltes."
+  },
+  {
+   "id": "meuble-bureau-standard",
+   "nom": "Bureau",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Un meuble tout simple pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chaise-standard",
+   "nom": "Chaise",
+   "type": "meuble",
+   "prix": 250,
+   "description": "Un meuble tout simple pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-tabouret-standard",
+   "nom": "Tabouret",
+   "type": "meuble",
+   "prix": 150,
+   "description": "Un meuble tout simple pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-coussin-standard",
+   "nom": "Coussin",
+   "type": "meuble",
+   "prix": 120,
+   "description": "Un meuble tout simple pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-pouf-standard",
+   "nom": "Pouf",
+   "type": "meuble",
+   "prix": 220,
+   "description": "Un meuble tout simple pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-canape-standard",
+   "nom": "Canapé",
+   "type": "meuble",
+   "prix": 900,
+   "description": "Un meuble tout simple pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-lit-standard",
+   "nom": "Lit",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Un meuble tout simple pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-lit-double-standard",
+   "nom": "Grand lit",
+   "type": "meuble",
+   "prix": 1100,
+   "description": "Un meuble tout simple pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chevet-standard",
+   "nom": "Table de chevet",
+   "type": "meuble",
+   "prix": 300,
+   "description": "Un meuble tout simple pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-commode-standard",
+   "nom": "Commode",
+   "type": "meuble",
+   "prix": 650,
+   "description": "Un meuble tout simple pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-armoire-standard",
+   "nom": "Armoire",
+   "type": "meuble",
+   "prix": 800,
+   "description": "Un meuble tout simple pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-etagere-standard",
+   "nom": "Étagère",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Un meuble tout simple pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-coffre-standard",
+   "nom": "Coffre",
+   "type": "meuble",
+   "prix": 400,
+   "description": "Un meuble tout simple pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-lavabo-standard",
+   "nom": "Lavabo",
+   "type": "meuble",
+   "prix": 450,
+   "description": "Un meuble tout simple pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-baignoire-standard",
+   "nom": "Baignoire",
+   "type": "meuble",
+   "prix": 1200,
+   "description": "Un meuble tout simple pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-douche-standard",
+   "nom": "Douche",
+   "type": "meuble",
+   "prix": 1000,
+   "description": "Un meuble tout simple pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-toilettes-standard",
+   "nom": "Toilettes",
+   "type": "meuble",
+   "prix": 400,
+   "description": "Un meuble tout simple pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-miroir-standard",
+   "nom": "Miroir",
+   "type": "meuble",
+   "prix": 350,
+   "description": "Un meuble tout simple pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-evier-standard",
+   "nom": "Évier",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Un meuble tout simple pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-cuisiniere-standard",
+   "nom": "Cuisinière",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Un meuble tout simple pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-frigo-standard",
+   "nom": "Frigo",
+   "type": "meuble",
+   "prix": 900,
+   "description": "Un meuble tout simple pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-plan-standard",
+   "nom": "Plan de travail",
+   "type": "meuble",
+   "prix": 450,
+   "description": "Un meuble tout simple pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-lampe-standard",
+   "nom": "Lampe",
+   "type": "meuble",
+   "prix": 300,
+   "description": "Un meuble tout simple pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-plante-standard",
+   "nom": "Plante",
+   "type": "meuble",
+   "prix": 250,
+   "description": "Un meuble tout simple pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-horloge-standard",
+   "nom": "Horloge",
+   "type": "meuble",
+   "prix": 550,
+   "description": "Un meuble tout simple pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-tapis-standard",
+   "nom": "Tapis",
+   "type": "meuble",
+   "prix": 300,
+   "description": "Un meuble tout simple pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-deco-standard",
+   "nom": "Vase fleuri",
+   "type": "meuble",
+   "prix": 650,
+   "description": "Un meuble tout simple pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-bureau-noel",
+   "nom": "Bureau de Noël",
+   "type": "meuble",
+   "prix": 910,
+   "description": "Un meuble de style noel pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chaise-noel",
+   "nom": "Chaise de Noël",
+   "type": "meuble",
+   "prix": 320,
+   "description": "Un meuble de style noel pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-tabouret-noel",
+   "nom": "Tabouret de Noël",
+   "type": "meuble",
+   "prix": 200,
+   "description": "Un meuble de style noel pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-coussin-noel",
+   "nom": "Coussin de Noël",
+   "type": "meuble",
+   "prix": 160,
+   "description": "Un meuble de style noel pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-pouf-noel",
+   "nom": "Pouf de Noël",
+   "type": "meuble",
+   "prix": 290,
+   "description": "Un meuble de style noel pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-canape-noel",
+   "nom": "Canapé de Noël",
+   "type": "meuble",
+   "prix": 1170,
+   "description": "Un meuble de style noel pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-lit-noel",
+   "nom": "Lit de Noël",
+   "type": "meuble",
+   "prix": 780,
+   "description": "Un meuble de style noel pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-lit-double-noel",
+   "nom": "Grand lit de Noël",
+   "type": "meuble",
+   "prix": 1430,
+   "description": "Un meuble de style noel pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chevet-noel",
+   "nom": "Table de chevet de Noël",
+   "type": "meuble",
+   "prix": 390,
+   "description": "Un meuble de style noel pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-commode-noel",
+   "nom": "Commode de Noël",
+   "type": "meuble",
+   "prix": 840,
+   "description": "Un meuble de style noel pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-armoire-noel",
+   "nom": "Armoire de Noël",
+   "type": "meuble",
+   "prix": 1040,
+   "description": "Un meuble de style noel pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-etagere-noel",
+   "nom": "Étagère de Noël",
+   "type": "meuble",
+   "prix": 650,
+   "description": "Un meuble de style noel pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-coffre-noel",
+   "nom": "Coffre de Noël",
+   "type": "meuble",
+   "prix": 520,
+   "description": "Un meuble de style noel pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-lavabo-noel",
+   "nom": "Lavabo de Noël",
+   "type": "meuble",
+   "prix": 580,
+   "description": "Un meuble de style noel pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-baignoire-noel",
+   "nom": "Baignoire de Noël",
+   "type": "meuble",
+   "prix": 1560,
+   "description": "Un meuble de style noel pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-douche-noel",
+   "nom": "Douche de Noël",
+   "type": "meuble",
+   "prix": 1300,
+   "description": "Un meuble de style noel pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-toilettes-noel",
+   "nom": "Toilettes de Noël",
+   "type": "meuble",
+   "prix": 520,
+   "description": "Un meuble de style noel pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-miroir-noel",
+   "nom": "Miroir de Noël",
+   "type": "meuble",
+   "prix": 460,
+   "description": "Un meuble de style noel pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-evier-noel",
+   "nom": "Évier de Noël",
+   "type": "meuble",
+   "prix": 780,
+   "description": "Un meuble de style noel pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-cuisiniere-noel",
+   "nom": "Cuisinière de Noël",
+   "type": "meuble",
+   "prix": 910,
+   "description": "Un meuble de style noel pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-frigo-noel",
+   "nom": "Frigo de Noël",
+   "type": "meuble",
+   "prix": 1170,
+   "description": "Un meuble de style noel pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-plan-noel",
+   "nom": "Plan de travail de Noël",
+   "type": "meuble",
+   "prix": 580,
+   "description": "Un meuble de style noel pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-lampe-noel",
+   "nom": "Lampe de Noël",
+   "type": "meuble",
+   "prix": 390,
+   "description": "Un meuble de style noel pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-plante-noel",
+   "nom": "Plante de Noël",
+   "type": "meuble",
+   "prix": 320,
+   "description": "Un meuble de style noel pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-horloge-noel",
+   "nom": "Horloge de Noël",
+   "type": "meuble",
+   "prix": 720,
+   "description": "Un meuble de style noel pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-tapis-noel",
+   "nom": "Tapis de Noël",
+   "type": "meuble",
+   "prix": 390,
+   "description": "Un meuble de style noel pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-deco-noel",
+   "nom": "Sapin de Noël",
+   "type": "meuble",
+   "prix": 840,
+   "description": "Un meuble de style noel pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-bureau-asie",
+   "nom": "Bureau d'Asie",
+   "type": "meuble",
+   "prix": 910,
+   "description": "Un meuble de style asie pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chaise-asie",
+   "nom": "Chaise d'Asie",
+   "type": "meuble",
+   "prix": 320,
+   "description": "Un meuble de style asie pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-tabouret-asie",
+   "nom": "Tabouret d'Asie",
+   "type": "meuble",
+   "prix": 200,
+   "description": "Un meuble de style asie pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-coussin-asie",
+   "nom": "Coussin d'Asie",
+   "type": "meuble",
+   "prix": 160,
+   "description": "Un meuble de style asie pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-pouf-asie",
+   "nom": "Pouf d'Asie",
+   "type": "meuble",
+   "prix": 290,
+   "description": "Un meuble de style asie pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-canape-asie",
+   "nom": "Canapé d'Asie",
+   "type": "meuble",
+   "prix": 1170,
+   "description": "Un meuble de style asie pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-lit-asie",
+   "nom": "Lit d'Asie",
+   "type": "meuble",
+   "prix": 780,
+   "description": "Un meuble de style asie pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-lit-double-asie",
+   "nom": "Grand lit d'Asie",
+   "type": "meuble",
+   "prix": 1430,
+   "description": "Un meuble de style asie pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chevet-asie",
+   "nom": "Table de chevet d'Asie",
+   "type": "meuble",
+   "prix": 390,
+   "description": "Un meuble de style asie pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-commode-asie",
+   "nom": "Commode d'Asie",
+   "type": "meuble",
+   "prix": 840,
+   "description": "Un meuble de style asie pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-armoire-asie",
+   "nom": "Armoire d'Asie",
+   "type": "meuble",
+   "prix": 1040,
+   "description": "Un meuble de style asie pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-etagere-asie",
+   "nom": "Étagère d'Asie",
+   "type": "meuble",
+   "prix": 650,
+   "description": "Un meuble de style asie pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-coffre-asie",
+   "nom": "Coffre d'Asie",
+   "type": "meuble",
+   "prix": 520,
+   "description": "Un meuble de style asie pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-lavabo-asie",
+   "nom": "Lavabo d'Asie",
+   "type": "meuble",
+   "prix": 580,
+   "description": "Un meuble de style asie pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-baignoire-asie",
+   "nom": "Baignoire d'Asie",
+   "type": "meuble",
+   "prix": 1560,
+   "description": "Un meuble de style asie pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-douche-asie",
+   "nom": "Douche d'Asie",
+   "type": "meuble",
+   "prix": 1300,
+   "description": "Un meuble de style asie pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-toilettes-asie",
+   "nom": "Toilettes d'Asie",
+   "type": "meuble",
+   "prix": 520,
+   "description": "Un meuble de style asie pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-miroir-asie",
+   "nom": "Miroir d'Asie",
+   "type": "meuble",
+   "prix": 460,
+   "description": "Un meuble de style asie pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-evier-asie",
+   "nom": "Évier d'Asie",
+   "type": "meuble",
+   "prix": 780,
+   "description": "Un meuble de style asie pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-cuisiniere-asie",
+   "nom": "Cuisinière d'Asie",
+   "type": "meuble",
+   "prix": 910,
+   "description": "Un meuble de style asie pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-frigo-asie",
+   "nom": "Frigo d'Asie",
+   "type": "meuble",
+   "prix": 1170,
+   "description": "Un meuble de style asie pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-plan-asie",
+   "nom": "Plan de travail d'Asie",
+   "type": "meuble",
+   "prix": 580,
+   "description": "Un meuble de style asie pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-lampe-asie",
+   "nom": "Lampe d'Asie",
+   "type": "meuble",
+   "prix": 390,
+   "description": "Un meuble de style asie pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-plante-asie",
+   "nom": "Plante d'Asie",
+   "type": "meuble",
+   "prix": 320,
+   "description": "Un meuble de style asie pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-horloge-asie",
+   "nom": "Horloge d'Asie",
+   "type": "meuble",
+   "prix": 720,
+   "description": "Un meuble de style asie pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-tapis-asie",
+   "nom": "Tapis d'Asie",
+   "type": "meuble",
+   "prix": 390,
+   "description": "Un meuble de style asie pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-deco-asie",
+   "nom": "Bonsaï",
+   "type": "meuble",
+   "prix": 840,
+   "description": "Un meuble de style asie pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-bureau-rustique",
+   "nom": "Bureau rustique",
+   "type": "meuble",
+   "prix": 770,
+   "description": "Un meuble de style rustique pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chaise-rustique",
+   "nom": "Chaise rustique",
+   "type": "meuble",
+   "prix": 280,
+   "description": "Un meuble de style rustique pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-tabouret-rustique",
+   "nom": "Tabouret rustique",
+   "type": "meuble",
+   "prix": 160,
+   "description": "Un meuble de style rustique pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-coussin-rustique",
+   "nom": "Coussin rustique",
+   "type": "meuble",
+   "prix": 130,
+   "description": "Un meuble de style rustique pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-pouf-rustique",
+   "nom": "Pouf rustique",
+   "type": "meuble",
+   "prix": 240,
+   "description": "Un meuble de style rustique pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-canape-rustique",
+   "nom": "Canapé rustique",
+   "type": "meuble",
+   "prix": 990,
+   "description": "Un meuble de style rustique pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-lit-rustique",
+   "nom": "Lit rustique",
+   "type": "meuble",
+   "prix": 660,
+   "description": "Un meuble de style rustique pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-lit-double-rustique",
+   "nom": "Grand lit rustique",
+   "type": "meuble",
+   "prix": 1210,
+   "description": "Un meuble de style rustique pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chevet-rustique",
+   "nom": "Table de chevet rustique",
+   "type": "meuble",
+   "prix": 330,
+   "description": "Un meuble de style rustique pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-commode-rustique",
+   "nom": "Commode rustique",
+   "type": "meuble",
+   "prix": 720,
+   "description": "Un meuble de style rustique pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-armoire-rustique",
+   "nom": "Armoire rustique",
+   "type": "meuble",
+   "prix": 880,
+   "description": "Un meuble de style rustique pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-etagere-rustique",
+   "nom": "Étagère rustique",
+   "type": "meuble",
+   "prix": 550,
+   "description": "Un meuble de style rustique pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-coffre-rustique",
+   "nom": "Coffre rustique",
+   "type": "meuble",
+   "prix": 440,
+   "description": "Un meuble de style rustique pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-lavabo-rustique",
+   "nom": "Lavabo rustique",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Un meuble de style rustique pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-baignoire-rustique",
+   "nom": "Baignoire rustique",
+   "type": "meuble",
+   "prix": 1320,
+   "description": "Un meuble de style rustique pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-douche-rustique",
+   "nom": "Douche rustique",
+   "type": "meuble",
+   "prix": 1100,
+   "description": "Un meuble de style rustique pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-toilettes-rustique",
+   "nom": "Toilettes rustique",
+   "type": "meuble",
+   "prix": 440,
+   "description": "Un meuble de style rustique pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-miroir-rustique",
+   "nom": "Miroir rustique",
+   "type": "meuble",
+   "prix": 390,
+   "description": "Un meuble de style rustique pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-evier-rustique",
+   "nom": "Évier rustique",
+   "type": "meuble",
+   "prix": 660,
+   "description": "Un meuble de style rustique pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-cuisiniere-rustique",
+   "nom": "Cuisinière rustique",
+   "type": "meuble",
+   "prix": 770,
+   "description": "Un meuble de style rustique pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-frigo-rustique",
+   "nom": "Frigo rustique",
+   "type": "meuble",
+   "prix": 990,
+   "description": "Un meuble de style rustique pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-plan-rustique",
+   "nom": "Plan de travail rustique",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Un meuble de style rustique pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-lampe-rustique",
+   "nom": "Lampe rustique",
+   "type": "meuble",
+   "prix": 330,
+   "description": "Un meuble de style rustique pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-plante-rustique",
+   "nom": "Plante rustique",
+   "type": "meuble",
+   "prix": 280,
+   "description": "Un meuble de style rustique pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-horloge-rustique",
+   "nom": "Horloge rustique",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Un meuble de style rustique pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-tapis-rustique",
+   "nom": "Tapis rustique",
+   "type": "meuble",
+   "prix": 330,
+   "description": "Un meuble de style rustique pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-deco-rustique",
+   "nom": "Tonneau fleuri",
+   "type": "meuble",
+   "prix": 720,
+   "description": "Un meuble de style rustique pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-bureau-moderne",
+   "nom": "Bureau moderne",
+   "type": "meuble",
+   "prix": 980,
+   "description": "Un meuble de style moderne pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chaise-moderne",
+   "nom": "Chaise moderne",
+   "type": "meuble",
+   "prix": 350,
+   "description": "Un meuble de style moderne pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-tabouret-moderne",
+   "nom": "Tabouret moderne",
+   "type": "meuble",
+   "prix": 210,
+   "description": "Un meuble de style moderne pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-coussin-moderne",
+   "nom": "Coussin moderne",
+   "type": "meuble",
+   "prix": 170,
+   "description": "Un meuble de style moderne pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-pouf-moderne",
+   "nom": "Pouf moderne",
+   "type": "meuble",
+   "prix": 310,
+   "description": "Un meuble de style moderne pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-canape-moderne",
+   "nom": "Canapé moderne",
+   "type": "meuble",
+   "prix": 1260,
+   "description": "Un meuble de style moderne pour ta maison (salon)."
+  },
+  {
+   "id": "meuble-lit-moderne",
+   "nom": "Lit moderne",
+   "type": "meuble",
+   "prix": 840,
+   "description": "Un meuble de style moderne pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-lit-double-moderne",
+   "nom": "Grand lit moderne",
+   "type": "meuble",
+   "prix": 1540,
+   "description": "Un meuble de style moderne pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-chevet-moderne",
+   "nom": "Table de chevet moderne",
+   "type": "meuble",
+   "prix": 420,
+   "description": "Un meuble de style moderne pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-commode-moderne",
+   "nom": "Commode moderne",
+   "type": "meuble",
+   "prix": 910,
+   "description": "Un meuble de style moderne pour ta maison (chambre)."
+  },
+  {
+   "id": "meuble-armoire-moderne",
+   "nom": "Armoire moderne",
+   "type": "meuble",
+   "prix": 1120,
+   "description": "Un meuble de style moderne pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-etagere-moderne",
+   "nom": "Étagère moderne",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Un meuble de style moderne pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-coffre-moderne",
+   "nom": "Coffre moderne",
+   "type": "meuble",
+   "prix": 560,
+   "description": "Un meuble de style moderne pour ta maison (rangement)."
+  },
+  {
+   "id": "meuble-lavabo-moderne",
+   "nom": "Lavabo moderne",
+   "type": "meuble",
+   "prix": 630,
+   "description": "Un meuble de style moderne pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-baignoire-moderne",
+   "nom": "Baignoire moderne",
+   "type": "meuble",
+   "prix": 1680,
+   "description": "Un meuble de style moderne pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-douche-moderne",
+   "nom": "Douche moderne",
+   "type": "meuble",
+   "prix": 1400,
+   "description": "Un meuble de style moderne pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-toilettes-moderne",
+   "nom": "Toilettes moderne",
+   "type": "meuble",
+   "prix": 560,
+   "description": "Un meuble de style moderne pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-miroir-moderne",
+   "nom": "Miroir moderne",
+   "type": "meuble",
+   "prix": 490,
+   "description": "Un meuble de style moderne pour ta maison (salle de bain)."
+  },
+  {
+   "id": "meuble-evier-moderne",
+   "nom": "Évier moderne",
+   "type": "meuble",
+   "prix": 840,
+   "description": "Un meuble de style moderne pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-cuisiniere-moderne",
+   "nom": "Cuisinière moderne",
+   "type": "meuble",
+   "prix": 980,
+   "description": "Un meuble de style moderne pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-frigo-moderne",
+   "nom": "Frigo moderne",
+   "type": "meuble",
+   "prix": 1260,
+   "description": "Un meuble de style moderne pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-plan-moderne",
+   "nom": "Plan de travail moderne",
+   "type": "meuble",
+   "prix": 630,
+   "description": "Un meuble de style moderne pour ta maison (cuisine)."
+  },
+  {
+   "id": "meuble-lampe-moderne",
+   "nom": "Lampe moderne",
+   "type": "meuble",
+   "prix": 420,
+   "description": "Un meuble de style moderne pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-plante-moderne",
+   "nom": "Plante moderne",
+   "type": "meuble",
+   "prix": 350,
+   "description": "Un meuble de style moderne pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-horloge-moderne",
+   "nom": "Horloge moderne",
+   "type": "meuble",
+   "prix": 770,
+   "description": "Un meuble de style moderne pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-tapis-moderne",
+   "nom": "Tapis moderne",
+   "type": "meuble",
+   "prix": 420,
+   "description": "Un meuble de style moderne pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-deco-moderne",
+   "nom": "Sculpture",
+   "type": "meuble",
+   "prix": 910,
+   "description": "Un meuble de style moderne pour ta maison (déco)."
+  },
+  {
+   "id": "meuble-etabli",
+   "nom": "Établi",
+   "type": "meuble",
+   "prix": 1500,
+   "description": "Un meuble tout simple pour ta maison (atelier)."
+  },
+  {
+   "id": "hyper-bulle",
+   "nom": "Hyper Bulle",
+   "type": "capture",
+   "prix": 800,
+   "description": "Une bulle de nuit étoilée, bien plus solide que la Super Bulle."
+  },
+  {
+   "id": "bulle-onde",
+   "nom": "Bulle Onde",
+   "type": "capture",
+   "prix": 0,
+   "description": "Fraîche comme la rivière : bien plus efficace sur les Animones Onde."
+  },
+  {
+   "id": "bulle-flamme",
+   "nom": "Bulle Flamme",
+   "type": "capture",
+   "prix": 0,
+   "description": "Toute chaude : bien plus efficace sur les Animones Flamme."
+  },
+  {
+   "id": "bulle-feuille",
+   "nom": "Bulle Feuille",
+   "type": "capture",
+   "prix": 0,
+   "description": "Elle sent l'herbe coupée : bien plus efficace sur les Animones Feuille."
+  },
+  {
+   "id": "bulle-brise",
+   "nom": "Bulle Brise",
+   "type": "capture",
+   "prix": 0,
+   "description": "Légère comme une plume : bien plus efficace sur les Animones Brise."
+  },
+  {
+   "id": "bulle-caillou",
+   "nom": "Bulle Caillou",
+   "type": "capture",
+   "prix": 0,
+   "description": "Solide comme la roche : bien plus efficace sur les Animones Caillou."
+  },
+  {
+   "id": "bulle-etincelle",
+   "nom": "Bulle Étincelle",
+   "type": "capture",
+   "prix": 0,
+   "description": "Elle crépite un peu : bien plus efficace sur les Animones Étincelle."
+  },
+  {
+   "id": "bulle-douceur",
+   "nom": "Bulle Douceur",
+   "type": "capture",
+   "prix": 0,
+   "description": "Toute rose et moelleuse : bien plus efficace sur les Animones Douceur."
+  },
+  {
+   "id": "bulle-metal",
+   "nom": "Bulle Métal",
+   "type": "capture",
+   "prix": 0,
+   "description": "Une coque d'acier poli : bien plus efficace sur les Animones Métal."
+  },
+  {
+   "id": "bulle-ombre",
+   "nom": "Bulle Ombre",
+   "type": "capture",
+   "prix": 0,
+   "description": "On voit à peine au travers : bien plus efficace sur les Animones Ombre."
+  },
+  {
+   "id": "bulle-lune",
+   "nom": "Bulle de Lune",
+   "type": "capture",
+   "prix": 0,
+   "description": "Elle brille la nuit : bien plus efficace quand il fait nuit."
+  },
+  {
+   "id": "graine-coton",
+   "nom": "Graines de coton",
+   "type": "graine",
+   "prix": 80,
+   "description": "À planter au jardin (printemps, été) : donne coton."
+  },
+  {
+   "id": "coton",
+   "nom": "Coton",
+   "type": "ingredient",
+   "prix": 40,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-tomate",
+   "nom": "Graines de tomate",
+   "type": "graine",
+   "prix": 70,
+   "description": "À planter au jardin (été) : donne tomate."
+  },
+  {
+   "id": "tomate",
+   "nom": "Tomate",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-carotte",
+   "nom": "Graines de carotte",
+   "type": "graine",
+   "prix": 60,
+   "description": "À planter au jardin (printemps, automne) : donne carotte."
+  },
+  {
+   "id": "carotte",
+   "nom": "Carotte",
+   "type": "ingredient",
+   "prix": 30,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-citrouille",
+   "nom": "Graines de citrouille",
+   "type": "graine",
+   "prix": 120,
+   "description": "À planter au jardin (automne) : donne citrouille."
+  },
+  {
+   "id": "citrouille",
+   "nom": "Citrouille",
+   "type": "ingredient",
+   "prix": 120,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-fraise",
+   "nom": "Graines de fraise",
+   "type": "graine",
+   "prix": 90,
+   "description": "À planter au jardin (printemps) : donne fraise."
+  },
+  {
+   "id": "fraise",
+   "nom": "Fraise",
+   "type": "ingredient",
+   "prix": 30,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-pomme-de-terre",
+   "nom": "Plants de pommes de terre",
+   "type": "graine",
+   "prix": 60,
+   "description": "À planter au jardin (printemps, été, automne) : donne pomme de terre."
+  },
+  {
+   "id": "pomme-de-terre",
+   "nom": "Pomme de terre",
+   "type": "ingredient",
+   "prix": 25,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-riz",
+   "nom": "Grains de riz",
+   "type": "graine",
+   "prix": 70,
+   "description": "À planter au jardin (été, automne) : donne riz."
+  },
+  {
+   "id": "riz",
+   "nom": "Riz",
+   "type": "ingredient",
+   "prix": 25,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-champignon",
+   "nom": "Spores de champignon",
+   "type": "graine",
+   "prix": 90,
+   "description": "À planter au jardin (automne, hiver) : donne champignon."
+  },
+  {
+   "id": "champignon",
+   "nom": "Champignon",
+   "type": "ingredient",
+   "prix": 40,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-chou-givre",
+   "nom": "Graines de chou de givre",
+   "type": "graine",
+   "prix": 110,
+   "description": "À planter au jardin (hiver) : donne chou de givre."
+  },
+  {
+   "id": "chou-givre",
+   "nom": "Chou de givre",
+   "type": "ingredient",
+   "prix": 60,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-mais",
+   "nom": "Graines de maïs",
+   "type": "graine",
+   "prix": 70,
+   "description": "À planter au jardin (été) : donne maïs."
+  },
+  {
+   "id": "mais",
+   "nom": "Maïs",
+   "type": "ingredient",
+   "prix": 30,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-the",
+   "nom": "Graines de thé",
+   "type": "graine",
+   "prix": 90,
+   "description": "À planter au jardin (printemps, été) : donne feuilles de thé."
+  },
+  {
+   "id": "feuille-the",
+   "nom": "Feuilles de thé",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-piment",
+   "nom": "Graines de piment",
+   "type": "graine",
+   "prix": 80,
+   "description": "À planter au jardin (été, automne) : donne piment."
+  },
+  {
+   "id": "piment",
+   "nom": "Piment",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "graine-pasteque",
+   "nom": "Graines de pastèque",
+   "type": "graine",
+   "prix": 120,
+   "description": "À planter au jardin (été) : donne pastèque."
+  },
+  {
+   "id": "pasteque",
+   "nom": "Pastèque",
+   "type": "ingredient",
+   "prix": 110,
+   "description": "Une récolte du jardin, pour cuisiner ou fabriquer des Bulles à l'établi."
+  },
+  {
+   "id": "ferraille",
+   "nom": "Ferraille",
+   "type": "ingredient",
+   "prix": 0,
+   "description": "Des boulons et des bouts de métal. On en trouve beaucoup dans la région du nord."
+  },
+  {
+   "id": "eclat-cristal",
+   "nom": "Éclat de cristal",
+   "type": "ingredient",
+   "prix": 0,
+   "description": "Un morceau de cristal qui brille doucement. Les grottes en cachent."
+  },
+  {
+   "id": "soupe-tomate",
+   "nom": "Soupe de tomates",
+   "type": "plat",
+   "prix": 0,
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+  },
+  {
+   "id": "puree-carotte",
+   "nom": "Purée de carottes",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+  },
+  {
+   "id": "tarte-citrouille",
+   "nom": "Tarte à la citrouille",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 25 minutes, tu gagnes plus de pièces."
+  },
+  {
+   "id": "fraisier",
+   "nom": "Fraisier",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+  },
+  {
+   "id": "frites",
+   "nom": "Frites",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 10 minutes, tu marches plus vite."
+  },
+  {
+   "id": "onigiri",
+   "nom": "Onigiri",
+   "type": "plat",
+   "prix": 0,
+   "description": "Une boulette de riz qui sourit : toute l'équipe reprend des forces."
+  },
+  {
+   "id": "risotto",
+   "nom": "Risotto aux champignons",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 25 minutes, tes Animones gagnent plus d'expérience."
+  },
+  {
+   "id": "soupe-givree",
+   "nom": "Soupe givrée",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tu marches plus vite (et tu n'as plus chaud)."
+  },
+  {
+   "id": "pop-corn",
+   "nom": "Pop-corn",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, un peu plus de chance de croiser un brillant."
+  },
+  {
+   "id": "the-vert",
+   "nom": "Thé vert",
+   "type": "plat",
+   "prix": 0,
+   "description": "Une tasse bien chaude : toute l'équipe est en pleine forme."
+  },
+  {
+   "id": "chili",
+   "nom": "Chili tout doux",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tu gagnes plus de pièces."
+  },
+  {
+   "id": "sorbet-pasteque",
+   "nom": "Sorbet pastèque",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tu marches bien plus vite."
+  },
+  {
+   "id": "ratatouille",
+   "nom": "Ratatouille",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 30 minutes, tes Animones gagnent bien plus d'expérience."
+  },
+  {
+   "id": "gratin",
+   "nom": "Gratin dauphinois",
+   "type": "plat",
+   "prix": 0,
+   "description": "Un gratin tout doré : l'équipe entière se régale."
+  },
+  {
+   "id": "brochettes",
+   "nom": "Brochettes de légumes",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 30 minutes, tu gagnes un peu plus de pièces."
+  },
+  {
+   "id": "grelot-partage",
+   "nom": "Grelot de partage",
+   "type": "cle",
+   "prix": 0,
+   "description": "Un grelot qui tinte pendant les combats : les autres Animones de l'équipe gagnent aussi de l'expérience."
+  },
+  {
+   "id": "billet-bateau",
+   "nom": "Billet du Grand Ferry",
+   "type": "cle",
+   "prix": 0,
+   "description": "Le billet du bateau de Port-Bleu vers les Terres de Brumefer, au nord."
+  },
+  {
+   "id": "cle-rouillee",
+   "nom": "Clé rouillée",
+   "type": "cle",
+   "prix": 0,
+   "description": "Une vieille clé couverte de rouille. Elle ouvre sûrement une porte oubliée."
+  },
+  {
+   "id": "lettre",
+   "nom": "Lettre scellée",
+   "type": "cle",
+   "prix": 0,
+   "description": "Une lettre avec un sceau en forme d'engrenage. Il ne faut pas l'ouvrir !"
+  },
+  {
+   "id": "boussole",
+   "nom": "Boussole d'Aubin",
+   "type": "cle",
+   "prix": 0,
+   "description": "La boussole du vieil explorateur : elle montre les lieux cachés."
+  },
+  {
+   "id": "ticket-jeux",
+   "nom": "Ticket de la salle de jeux",
+   "type": "cle",
+   "prix": 0,
+   "description": "Un ticket gagné aux mini-jeux. Il porte bonheur."
+  },
+  {
+   "id": "ambre",
+   "nom": "Ambre",
+   "type": "collection",
+   "prix": 2000,
+   "description": ""
+  },
+  {
+   "id": "laine-douce",
+   "nom": "Laine douce",
+   "type": "ingredient",
+   "prix": 60,
+   "description": "Une pelote toute légère donnée par un Animone laineux. Parfaite pour les Bulles."
+  },
+  {
+   "id": "miel-dore",
+   "nom": "Miel doré",
+   "type": "ingredient",
+   "prix": 80,
+   "description": "Le miel des Abeillettes : il colle un peu, et il rend tout plus doux."
+  },
+  {
+   "id": "plume-legere",
+   "nom": "Plume légère",
+   "type": "ingredient",
+   "prix": 45,
+   "description": "Une plume qui flotte longtemps avant de toucher le sol."
+  },
+  {
+   "id": "perle-nacree",
+   "nom": "Perle nacrée",
+   "type": "ingredient",
+   "prix": 150,
+   "description": "Une petite perle cachée dans un coquillage. Elle brille comme la lune."
+  },
+  {
+   "id": "oeuf-moelleux",
+   "nom": "Œuf moelleux",
+   "type": "ingredient",
+   "prix": 40,
+   "description": "Un œuf tout rond et tout chaud, pondu par un Animone oiseau."
+  },
+  {
+   "id": "fil-soie",
+   "nom": "Fil de soie",
+   "type": "ingredient",
+   "prix": 90,
+   "description": "Un fil très fin et très solide, tissé avec patience."
+  },
+  {
+   "id": "braise-vive",
+   "nom": "Braise vive",
+   "type": "ingredient",
+   "prix": 55,
+   "description": "Une petite braise qui ne s'éteint jamais. Elle chauffe les mains."
+  },
+  {
+   "id": "eclat-energie",
+   "nom": "Éclat d'énergie",
+   "type": "ingredient",
+   "prix": 70,
+   "description": "Un éclat qui crépite doucement : il garde l'électricité d'un orage."
+  },
+  {
+   "id": "pollen-fleuri",
+   "nom": "Pollen fleuri",
+   "type": "ingredient",
+   "prix": 40,
+   "description": "Une poudre jaune qui sent bon le printemps."
+  },
+  {
+   "id": "goutte-rosee",
+   "nom": "Goutte de rosée",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Une goutte de rosée du matin, fraîche et pure."
+  },
+  {
+   "id": "tige-bambou",
+   "nom": "Tige de bambou",
+   "type": "ingredient",
+   "prix": 30,
+   "description": "Une tige de bambou bien droite, légère et solide."
+  },
+  {
+   "id": "sable-dore",
+   "nom": "Sable doré",
+   "type": "ingredient",
+   "prix": 50,
+   "description": "Une poignée de sable qui scintille au soleil."
+  },
+  {
+   "id": "poudre-ombre",
+   "nom": "Poudre d'ombre",
+   "type": "ingredient",
+   "prix": 85,
+   "description": "Une poudre violette qui fait un peu peur... mais pas trop."
+  },
+  {
+   "id": "bulle-etoile",
+   "nom": "Bulle Étoile",
+   "type": "capture",
+   "prix": 0,
+   "description": "Une Bulle fabriquée par les meilleurs artisans. Elle attrape presque tout."
+  },
+  {
+   "id": "bulle-maitre",
+   "nom": "Bulle Maîtresse",
+   "type": "capture",
+   "prix": 0,
+   "description": "Le chef-d'œuvre d'un Grand maître artisan : aucun Animone ne lui résiste."
+  },
+  {
+   "id": "papillon-azur",
+   "nom": "Papillon azur",
+   "type": "collection",
+   "prix": 150,
+   "description": "Ses ailes ont la couleur du ciel d'été."
+  },
+  {
+   "id": "coccinelle-sept",
+   "nom": "Coccinelle à sept points",
+   "type": "collection",
+   "prix": 150,
+   "description": "Un point pour chaque jour de la semaine."
+  },
+  {
+   "id": "luciole-doree",
+   "nom": "Luciole dorée",
+   "type": "collection",
+   "prix": 400,
+   "description": "Elle s'allume comme une petite lanterne."
+  },
+  {
+   "id": "libellule-saphir",
+   "nom": "Libellule saphir",
+   "type": "collection",
+   "prix": 400,
+   "description": "Elle file au ras de l'eau sans jamais se mouiller."
+  },
+  {
+   "id": "scarabee-arc",
+   "nom": "Scarabée arc-en-ciel",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Sa carapace change de couleur selon la lumière."
+  },
+  {
+   "id": "grillon-chanteur",
+   "nom": "Grillon chanteur",
+   "type": "collection",
+   "prix": 150,
+   "description": "Il chante toute la nuit sous les fenêtres."
+  },
+  {
+   "id": "sauterelle-menthe",
+   "nom": "Sauterelle menthe",
+   "type": "collection",
+   "prix": 150,
+   "description": "Elle saute trois fois plus haut qu'elle n'est grande."
+  },
+  {
+   "id": "abeille-velours",
+   "nom": "Abeille de velours",
+   "type": "collection",
+   "prix": 150,
+   "description": "Toute douce et toute ronde, elle butine sans arrêt."
+  },
+  {
+   "id": "phalene-lune",
+   "nom": "Phalène de lune",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Elle danse autour des lampadaires les nuits de pleine lune."
+  },
+  {
+   "id": "papillon-givre",
+   "nom": "Papillon de givre",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Il ne sort que l'hiver, quand tout est blanc."
+  },
+  {
+   "id": "mante-feuille",
+   "nom": "Mante feuille",
+   "type": "collection",
+   "prix": 400,
+   "description": "On la prend pour une feuille... jusqu'à ce qu'elle bouge !"
+  },
+  {
+   "id": "scarabee-etoile",
+   "nom": "Scarabée étoilé",
+   "type": "collection",
+   "prix": 10000,
+   "description": "Une légende dit qu'il est tombé du ciel une nuit d'étoiles filantes."
+  },
+  {
+   "id": "quartz-rose",
+   "nom": "Quartz rose",
+   "type": "collection",
+   "prix": 150,
+   "description": "Un cristal rose et laiteux, tout doux au toucher."
+  },
+  {
+   "id": "amethyste",
+   "nom": "Améthyste",
+   "type": "collection",
+   "prix": 400,
+   "description": "Une pointe violette qui pousse dans le noir des grottes."
+  },
+  {
+   "id": "citrine",
+   "nom": "Citrine",
+   "type": "collection",
+   "prix": 400,
+   "description": "Une pierre couleur de soleil, qui réchauffe le cœur."
+  },
+  {
+   "id": "emeraude",
+   "nom": "Émeraude",
+   "type": "collection",
+   "prix": 1200,
+   "description": "D'un vert profond, comme le fond de la forêt."
+  },
+  {
+   "id": "saphir",
+   "nom": "Saphir",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Bleu comme un lac un jour sans vent."
+  },
+  {
+   "id": "rubis",
+   "nom": "Rubis",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Rouge comme une braise, il brille même dans le noir."
+  },
+  {
+   "id": "opale-arc",
+   "nom": "Opale arc-en-ciel",
+   "type": "collection",
+   "prix": 3000,
+   "description": "On voit danser toutes les couleurs à l'intérieur."
+  },
+  {
+   "id": "pierre-de-lune",
+   "nom": "Pierre de lune",
+   "type": "collection",
+   "prix": 3000,
+   "description": "Elle ne se laisse trouver qu'au clair de lune."
+  },
+  {
+   "id": "obsidienne",
+   "nom": "Obsidienne",
+   "type": "collection",
+   "prix": 400,
+   "description": "Une pierre noire et lisse, née du feu des volcans."
+  },
+  {
+   "id": "diamant-etoile",
+   "nom": "Diamant étoilé",
+   "type": "collection",
+   "prix": 10000,
+   "description": "Le plus brillant de tous : on dirait une étoile prisonnière."
+  },
+  {
+   "id": "coquille-rose",
+   "nom": "Coquille rose",
+   "type": "collection",
+   "prix": 150,
+   "description": "Elle sent encore un peu la mer."
+  },
+  {
+   "id": "conque-sable",
+   "nom": "Conque des sables",
+   "type": "collection",
+   "prix": 150,
+   "description": "Colle-la contre ton oreille : tu entends les vagues ?"
+  },
+  {
+   "id": "bigorneau-bleu",
+   "nom": "Bigorneau bleu",
+   "type": "collection",
+   "prix": 150,
+   "description": "Un petit escargot de mer tout bleu."
+  },
+  {
+   "id": "etoile-de-mer",
+   "nom": "Étoile de mer",
+   "type": "collection",
+   "prix": 400,
+   "description": "Elle s'accroche aux rochers à marée basse."
+  },
+  {
+   "id": "nautile-dore",
+   "nom": "Nautile doré",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Sa spirale est parfaite, comme dessinée au compas."
+  },
+  {
+   "id": "coquille-nacre",
+   "nom": "Coquille de nacre",
+   "type": "collection",
+   "prix": 400,
+   "description": "L'intérieur brille de toutes les couleurs."
+  },
+  {
+   "id": "oursin-doux",
+   "nom": "Oursin tout doux",
+   "type": "collection",
+   "prix": 400,
+   "description": "Ses piquants ne piquent pas : il est très gentil."
+  },
+  {
+   "id": "perle-sirene",
+   "nom": "Perle de sirène",
+   "type": "collection",
+   "prix": 10000,
+   "description": "On raconte qu'une sirène l'a perdue en chantant."
+  },
+  {
+   "id": "ammonite",
+   "nom": "Ammonite",
+   "type": "collection",
+   "prix": 150,
+   "description": "Une coquille en spirale, vieille de millions d'années."
+  },
+  {
+   "id": "feuille-fossile",
+   "nom": "Feuille fossile",
+   "type": "collection",
+   "prix": 150,
+   "description": "Une feuille d'un arbre qui n'existe plus."
+  },
+  {
+   "id": "dent-ancienne",
+   "nom": "Dent ancienne",
+   "type": "collection",
+   "prix": 400,
+   "description": "La dent d'un très, très vieil Animone."
+  },
+  {
+   "id": "coquille-fossile",
+   "nom": "Coquille fossile",
+   "type": "collection",
+   "prix": 150,
+   "description": "Il y a très longtemps, la mer était ici."
+  },
+  {
+   "id": "plume-pierre",
+   "nom": "Plume de pierre",
+   "type": "collection",
+   "prix": 1200,
+   "description": "La plume d'un Animone volant d'autrefois, prise dans la roche."
+  },
+  {
+   "id": "empreinte-pas",
+   "nom": "Empreinte de pas",
+   "type": "collection",
+   "prix": 400,
+   "description": "Quelqu'un de très grand est passé par là..."
+  },
+  {
+   "id": "ambre-insecte",
+   "nom": "Ambre et son insecte",
+   "type": "collection",
+   "prix": 3000,
+   "description": "Un petit insecte endormi dans l'ambre depuis toujours."
+  },
+  {
+   "id": "crane-ancien",
+   "nom": "Crâne d'Animone ancien",
+   "type": "collection",
+   "prix": 10000,
+   "description": "Le crâne d'un Animone légendaire. Il a l'air de sourire."
+  },
+  {
+   "id": "edelweiss",
+   "nom": "Edelweiss",
+   "type": "collection",
+   "prix": 400,
+   "description": "La fleur des neiges : elle ne pousse que tout là-haut."
+  },
+  {
+   "id": "trefle-quatre",
+   "nom": "Trèfle à quatre feuilles",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Il porte bonheur, bien sûr !"
+  },
+  {
+   "id": "lotus-blanc",
+   "nom": "Lotus blanc",
+   "type": "collection",
+   "prix": 400,
+   "description": "Il s'ouvre au lever du soleil, au milieu de l'étang."
+  },
+  {
+   "id": "rose-des-vents",
+   "nom": "Rose des vents",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Ses pétales montrent toujours le nord."
+  },
+  {
+   "id": "clochette-bleue",
+   "nom": "Clochette bleue",
+   "type": "collection",
+   "prix": 150,
+   "description": "Quand le vent souffle, on l'entend tinter."
+  },
+  {
+   "id": "orchidee-nuit",
+   "nom": "Orchidée de nuit",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Elle brille doucement dans le noir."
+  },
+  {
+   "id": "fleur-de-givre",
+   "nom": "Fleur de givre",
+   "type": "collection",
+   "prix": 1200,
+   "description": "Une fleur de glace qui ne fond jamais."
+  },
+  {
+   "id": "mini-tournesol",
+   "nom": "Mini-tournesol",
+   "type": "collection",
+   "prix": 150,
+   "description": "Il suit le soleil, comme son grand frère."
+  },
+  {
+   "id": "omelette",
+   "nom": "Omelette dorée",
+   "type": "plat",
+   "prix": 0,
+   "description": "Deux œufs moelleux bien battus : elle soigne toute l'équipe."
+  },
+  {
+   "id": "crepes-miel",
+   "nom": "Crêpes au miel",
+   "type": "plat",
+   "prix": 0,
+   "description": "Des crêpes fines, nappées de miel doré. On court plus vite après !"
+  },
+  {
+   "id": "pancakes-fraise",
+   "nom": "Pancakes à la fraise",
+   "type": "plat",
+   "prix": 0,
+   "description": "Une pile de pancakes et sa fraise : les Animones rares se montrent plus souvent."
+  },
+  {
+   "id": "soupe-champignons",
+   "nom": "Soupe des bois",
+   "type": "plat",
+   "prix": 0,
+   "description": "Une soupe aux champignons et à la rosée du matin, toute chaude."
+  },
+  {
+   "id": "riz-cantonais",
+   "nom": "Riz cantonais",
+   "type": "plat",
+   "prix": 0,
+   "description": "Riz, œuf et carottes : de quoi apprendre plus vite en combat."
+  },
+  {
+   "id": "bento",
+   "nom": "Bento du dresseur",
+   "type": "plat",
+   "prix": 0,
+   "description": "Une boîte-repas bien rangée : les combats rapportent plus de pièces."
+  },
+  {
+   "id": "curry-doux",
+   "nom": "Curry tout doux",
+   "type": "plat",
+   "prix": 0,
+   "description": "Un curry qui ne pique presque pas, avec plein de légumes."
+  },
+  {
+   "id": "the-miel",
+   "nom": "Thé au miel",
+   "type": "plat",
+   "prix": 0,
+   "description": "Un thé vert adouci au miel : il redonne des forces à toute l'équipe."
+  },
+  {
+   "id": "gateau-citrouille",
+   "nom": "Gâteau citrouille",
+   "type": "plat",
+   "prix": 0,
+   "description": "Un gros gâteau d'automne, moelleux et doré."
+  },
+  {
+   "id": "mochi-sakura",
+   "nom": "Mochis sakura",
+   "type": "plat",
+   "prix": 0,
+   "description": "Trois mochis tout ronds au parfum de fleur : la chance sourit !"
+  },
+  {
+   "id": "festin-village",
+   "nom": "Festin du village",
+   "type": "plat",
+   "prix": 0,
+   "description": "Un grand plat à partager, avec tout ce que donne le jardin."
+  },
+  {
+   "id": "gateau-etoile",
+   "nom": "Gâteau étoilé",
+   "type": "plat",
+   "prix": 0,
+   "description": "Le chef-d'œuvre du cuisinier : un gâteau qui brille comme une étoile."
+  },
+  {
+   "id": "super-soin",
+   "nom": "Super Soin",
+   "type": "soin",
+   "prix": 700,
+   "pv": 60,
+   "description": "Rend 60 PV à un Animone."
+  },
+  {
+   "id": "soin-max",
+   "nom": "Soin Max",
+   "type": "soin",
+   "prix": 2500,
+   "pv": 0,
+   "description": "Rend tous ses PV à un Animone."
+  },
+  {
+   "id": "remede-total",
+   "nom": "Remède Total",
+   "type": "soin",
+   "prix": 900,
+   "pv": 20,
+   "soigne": true,
+   "description": "Guérit tous les états (poison, sommeil, paralysie, brûlure, gel, confusion) et rend 20 PV."
+  },
+  {
+   "id": "baie-tonique",
+   "nom": "Baie Tonique",
+   "type": "soin",
+   "prix": 600,
+   "pv": 40,
+   "soigne": true,
+   "description": "Une baie acidulée : 40 PV et elle guérit les états."
+  },
+  {
+   "id": "tisane-chaude",
+   "nom": "Tisane Chaude",
+   "type": "soin",
+   "prix": 300,
+   "pv": 10,
+   "soigne": true,
+   "description": "Réchauffe un Animone gelé et le réveille. Rend 10 PV."
+  },
+  {
+   "id": "rappel-max",
+   "nom": "Rappel Max",
+   "type": "rappel",
+   "prix": 3000,
+   "pv": 100,
+   "description": "Réveille un Animone K.O. avec tous ses PV."
+  },
+  {
+   "id": "bulle-pluie",
+   "nom": "Bulle Pluie",
+   "type": "capture",
+   "prix": 800,
+   "description": "Bien plus forte quand il pleut."
+  },
+  {
+   "id": "bulle-rapide",
+   "nom": "Bulle Rapide",
+   "type": "capture",
+   "prix": 800,
+   "description": "Bien plus forte au tout premier tour de la rencontre."
+  },
+  {
+   "id": "bulle-niveau",
+   "nom": "Bulle Niveau",
+   "type": "capture",
+   "prix": 800,
+   "description": "Plus ton Animone a un haut niveau par rapport au sauvage, plus elle marche."
+  },
+  {
+   "id": "bulle-sombre",
+   "nom": "Bulle Sombre",
+   "type": "capture",
+   "prix": 800,
+   "description": "Faite pour la nuit et les grottes sombres."
+  },
+  {
+   "id": "bulle-luxe",
+   "nom": "Bulle Luxe",
+   "type": "capture",
+   "prix": 1000,
+   "description": "Une Bulle douillette : celui qu'elle attrape devient vite ton ami."
+  },
+  {
+   "id": "bulle-soin",
+   "nom": "Bulle Soin",
+   "type": "capture",
+   "prix": 1000,
+   "description": "Celui qu'elle attrape est tout de suite soigné."
+  },
+  {
+   "id": "bulle-givre",
+   "nom": "Bulle Givre",
+   "type": "capture",
+   "prix": 800,
+   "description": "Bien plus forte contre les Animones Givre."
+  },
+  {
+   "id": "bulle-lumiere",
+   "nom": "Bulle Lumière",
+   "type": "capture",
+   "prix": 800,
+   "description": "Bien plus forte contre les Animones Lumière."
+  },
+  {
+   "id": "bulle-filet",
+   "nom": "Bulle Filet",
+   "type": "capture",
+   "prix": 800,
+   "description": "Bien plus forte contre les Animones Onde."
+  },
+  {
+   "id": "bulle-plomb",
+   "nom": "Bulle Plomb",
+   "type": "capture",
+   "prix": 800,
+   "description": "Bien plus forte contre les Animones Métal."
+  },
+  {
+   "id": "bandeau-force",
+   "nom": "Bandeau Force",
+   "type": "tenu",
+   "prix": 4000,
+   "description": "Ses attaques font plus mal."
+  },
+  {
+   "id": "carapace-dure",
+   "nom": "Carapace Dure",
+   "type": "tenu",
+   "prix": 4000,
+   "description": "Il encaisse mieux les coups."
+  },
+  {
+   "id": "plume-vive",
+   "nom": "Plume Vive",
+   "type": "tenu",
+   "prix": 4000,
+   "description": "Il est plus rapide."
+  },
+  {
+   "id": "grelot-chance",
+   "nom": "Grelot Chance",
+   "type": "tenu",
+   "prix": 4500,
+   "description": "Ses coups critiques arrivent deux fois plus souvent."
+  },
+  {
+   "id": "miettes",
+   "nom": "Miettes de Goûter",
+   "type": "tenu",
+   "prix": 5000,
+   "description": "Il grignote pendant le combat : un peu de PV à chaque tour."
+  },
+  {
+   "id": "baie-secours",
+   "nom": "Baie de Secours",
+   "type": "tenu",
+   "prix": 800,
+   "description": "À moitié de ses PV, il la mange et récupère un quart de ses PV (une fois)."
+  },
+  {
+   "id": "trefle-remede",
+   "nom": "Trèfle Remède",
+   "type": "tenu",
+   "prix": 700,
+   "description": "Guérit son état tout seul, une fois."
+  },
+  {
+   "id": "ceinture-tenace",
+   "nom": "Ceinture Tenace",
+   "type": "tenu",
+   "prix": 6000,
+   "description": "En pleine forme, il tient bon avec 1 PV au lieu de tomber K.O. (une fois)."
+  },
+  {
+   "id": "lunettes-savant",
+   "nom": "Lunettes de Savant",
+   "type": "tenu",
+   "prix": 6000,
+   "description": "Il apprend plus vite : plus d'expérience."
+  },
+  {
+   "id": "noeud-tendresse",
+   "nom": "Nœud Tendresse",
+   "type": "tenu",
+   "prix": 3000,
+   "description": "Il devient ton ami plus vite."
+  },
+  {
+   "id": "amulette-douceur",
+   "nom": "Amulette Douceur",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Douceur sont plus fortes."
+  },
+  {
+   "id": "amulette-feuille",
+   "nom": "Amulette Feuille",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Feuille sont plus fortes."
+  },
+  {
+   "id": "amulette-flamme",
+   "nom": "Amulette Flamme",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Flamme sont plus fortes."
+  },
+  {
+   "id": "amulette-onde",
+   "nom": "Amulette Onde",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Onde sont plus fortes."
+  },
+  {
+   "id": "amulette-brise",
+   "nom": "Amulette Brise",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Brise sont plus fortes."
+  },
+  {
+   "id": "amulette-caillou",
+   "nom": "Amulette Caillou",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Caillou sont plus fortes."
+  },
+  {
+   "id": "amulette-etincelle",
+   "nom": "Amulette Étincelle",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Étincelle sont plus fortes."
+  },
+  {
+   "id": "amulette-metal",
+   "nom": "Amulette Métal",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Métal sont plus fortes."
+  },
+  {
+   "id": "amulette-ombre",
+   "nom": "Amulette Ombre",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Ombre sont plus fortes."
+  },
+  {
+   "id": "amulette-givre",
+   "nom": "Amulette Givre",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Givre sont plus fortes."
+  },
+  {
+   "id": "amulette-lumiere",
+   "nom": "Amulette Lumière",
+   "type": "tenu",
+   "prix": 3500,
+   "description": "Ses attaques Lumière sont plus fortes."
+  },
+  {
+   "id": "parchemin-zero-absolu",
+   "nom": "Parchemin Zéro Absolu",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Zéro Absolu » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-lumiere-sacree",
+   "nom": "Parchemin Lumière Sacrée",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Lumière Sacrée » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-hydro-canon",
+   "nom": "Parchemin Hydro-Canon",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Hydro-Canon » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-coeur-de-braise",
+   "nom": "Parchemin Cœur de Braise",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Cœur de Braise » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-epines-geantes",
+   "nom": "Parchemin Épines Géantes",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Épines Géantes » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-eboulement-geant",
+   "nom": "Parchemin Éboulement Géant",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Éboulement Géant » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-foudre-en-boule",
+   "nom": "Parchemin Foudre en Boule",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Foudre en Boule » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-nuee-d-etoiles",
+   "nom": "Parchemin Nuée d'Étoiles",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Nuée d'Étoiles » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-engrenage-fou",
+   "nom": "Parchemin Engrenage Fou",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Engrenage Fou » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-grand-cauchemar",
+   "nom": "Parchemin Grand Cauchemar",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Grand Cauchemar » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-rayon-solaire",
+   "nom": "Parchemin Rayon Solaire",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Rayon Solaire » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-grele",
+   "nom": "Parchemin Grêle",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Grêle » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-calin-reparateur",
+   "nom": "Parchemin Câlin Réparateur",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Câlin Réparateur » à un Animone du même type."
+  },
+  {
+   "id": "parchemin-seve-vivante",
+   "nom": "Parchemin Sève Vivante",
+   "type": "parchemin",
+   "prix": 5000,
+   "description": "Apprend « Sève Vivante » à un Animone du même type."
+  },
+  {
+   "id": "jeton-exploit",
+   "nom": "Jeton d'Exploit",
+   "type": "collection",
+   "prix": 0,
+   "description": "Gagné à la tour, au raid et aux missions : il s'échange à la Boutique des Exploits."
+  },
+  {
+   "id": "minerai-fer",
+   "nom": "Minerai de Fer",
+   "type": "ingredient",
+   "prix": 40,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "minerai-cuivre",
+   "nom": "Minerai de Cuivre",
+   "type": "ingredient",
+   "prix": 50,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "minerai-argent",
+   "nom": "Minerai d'Argent",
+   "type": "ingredient",
+   "prix": 120,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "minerai-or",
+   "nom": "Minerai d'Or",
+   "type": "ingredient",
+   "prix": 300,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "cristal-givre",
+   "nom": "Cristal de Givre",
+   "type": "ingredient",
+   "prix": 200,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "eclat-solaire",
+   "nom": "Éclat Solaire",
+   "type": "ingredient",
+   "prix": 260,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "charbon",
+   "nom": "Charbon",
+   "type": "ingredient",
+   "prix": 20,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "quartz-brut",
+   "nom": "Quartz Brut",
+   "type": "ingredient",
+   "prix": 90,
+   "description": "Se trouve en minant les filons des grottes. Sert à l'établi."
+  },
+  {
+   "id": "pelote-laine",
+   "nom": "Pelote de Laine",
+   "type": "ingredient",
+   "prix": 30,
+   "description": "Pour coudre des tenues (la machine à coudre de la maison)."
+  },
+  {
+   "id": "tissu-coton",
+   "nom": "Tissu de Coton",
+   "type": "ingredient",
+   "prix": 60,
+   "description": "Pour coudre des tenues (la machine à coudre de la maison)."
+  },
+  {
+   "id": "tissu-velours",
+   "nom": "Tissu de Velours",
+   "type": "ingredient",
+   "prix": 150,
+   "description": "Pour coudre des tenues (la machine à coudre de la maison)."
+  },
+  {
+   "id": "tissu-etoile",
+   "nom": "Tissu Étoilé",
+   "type": "ingredient",
+   "prix": 400,
+   "description": "Pour coudre des tenues (la machine à coudre de la maison)."
+  },
+  {
+   "id": "pioche",
+   "nom": "Pioche",
+   "type": "cle",
+   "prix": 1500,
+   "description": "Pour miner les filons qu'on trouve dans les grottes (garde-la dans le sac)."
+  },
+  {
+   "id": "brosse-douce",
+   "nom": "Brosse Douce",
+   "type": "friandise",
+   "prix": 400,
+   "description": "Un bon brossage : l'Animone est tout beau et plus proche de toi (concours de beauté)."
+  },
+  {
+   "id": "billet-archipel",
+   "nom": "Billet pour l'Archipel",
+   "type": "cle",
+   "prix": 0,
+   "description": "Un billet de bateau pour l'Archipel des Marées."
+  },
+  {
+   "id": "pomme-doree",
+   "nom": "Pomme Dorée",
+   "type": "ingredient",
+   "prix": 60,
+   "description": "Un fruit cueilli sur un arbre fruitier du village. Pour cuisiner."
+  },
+  {
+   "id": "poire-lune",
+   "nom": "Poire de Lune",
+   "type": "ingredient",
+   "prix": 60,
+   "description": "Un fruit cueilli sur un arbre fruitier du village. Pour cuisiner."
+  },
+  {
+   "id": "peche-rose",
+   "nom": "Pêche Rose",
+   "type": "ingredient",
+   "prix": 60,
+   "description": "Un fruit cueilli sur un arbre fruitier du village. Pour cuisiner."
+  },
+  {
+   "id": "cerise-givree",
+   "nom": "Cerise Givrée",
+   "type": "ingredient",
+   "prix": 60,
+   "description": "Un fruit cueilli sur un arbre fruitier du village. Pour cuisiner."
+  },
+  {
+   "id": "perle-marees",
+   "nom": "Perle des Marées",
+   "type": "cle",
+   "prix": 0,
+   "description": "Une perle bleue qui bat comme la mer. La Maréonne en connaît le secret."
+  },
+  {
+   "id": "soupe-potiron",
+   "nom": "Soupe de potiron",
+   "type": "plat",
+   "prix": 0,
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+  },
+  {
+   "id": "salade-fruits",
+   "nom": "Salade de fruits",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tu marches plus vite."
+  },
+  {
+   "id": "tarte-pommes",
+   "nom": "Tarte aux pommes dorées",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 25 minutes, tes Animones gagnent plus d'expérience."
+  },
+  {
+   "id": "compote-poire",
+   "nom": "Compote de poire de lune",
+   "type": "plat",
+   "prix": 0,
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+  },
+  {
+   "id": "clafoutis",
+   "nom": "Clafoutis aux cerises",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, plus de chance de croiser un Animone brillant."
+  },
+  {
+   "id": "curry-braise",
+   "nom": "Curry de braise",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tes Animones frappent plus fort en combat."
+  },
+  {
+   "id": "ragout-fer",
+   "nom": "Ragoût du mineur",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tes Animones encaissent mieux en combat."
+  },
+  {
+   "id": "steak-champi",
+   "nom": "Galette aux champignons",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tes Animones frappent plus fort en combat."
+  },
+  {
+   "id": "soupe-givre",
+   "nom": "Velouté de chou givré",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tes Animones encaissent mieux en combat."
+  },
+  {
+   "id": "gratin-dore",
+   "nom": "Gratin doré",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tu gagnes plus de pièces."
+  },
+  {
+   "id": "onigiri-perle",
+   "nom": "Onigiri à la perle",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+  },
+  {
+   "id": "the-glace",
+   "nom": "Thé glacé",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tu marches plus vite."
+  },
+  {
+   "id": "tarte-tomate",
+   "nom": "Tarte à la tomate",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+  },
+  {
+   "id": "pizza-village",
+   "nom": "Pizza du village",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 25 minutes, tu gagnes plus de pièces."
+  },
+  {
+   "id": "pain-miel",
+   "nom": "Pain au miel",
+   "type": "plat",
+   "prix": 0,
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+  },
+  {
+   "id": "brochette-epicee",
+   "nom": "Brochette épicée",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 10 minutes, tes Animones frappent plus fort en combat."
+  },
+  {
+   "id": "soupe-algues",
+   "nom": "Soupe aux algues",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 10 minutes, tes Animones encaissent mieux en combat."
+  },
+  {
+   "id": "sushi-marees",
+   "nom": "Sushis des marées",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+  },
+  {
+   "id": "mochi-lune",
+   "nom": "Mochi de lune",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+  },
+  {
+   "id": "sorbet-cerise",
+   "nom": "Sorbet aux cerises givrées",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tu marches plus vite."
+  },
+  {
+   "id": "crepe-fraise",
+   "nom": "Crêpe à la fraise",
+   "type": "plat",
+   "prix": 0,
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+  },
+  {
+   "id": "chili-volcan",
+   "nom": "Chili du volcan",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 10 minutes, tes Animones frappent plus fort en combat."
+  },
+  {
+   "id": "pot-au-feu",
+   "nom": "Pot-au-feu de l'Archipel",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 10 minutes, tes Animones encaissent mieux en combat."
+  },
+  {
+   "id": "gateau-soleil",
+   "nom": "Gâteau soleil",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tes Animones gagnent plus d'expérience."
+  },
+  {
+   "id": "tisane-etoile",
+   "nom": "Tisane étoilée",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 10 minutes, plus de chance de croiser un Animone brillant."
+  },
+  {
+   "id": "bento-champion",
+   "nom": "Bento du champion",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tes Animones frappent plus fort en combat."
+  },
+  {
+   "id": "smoothie-peche",
+   "nom": "Smoothie pêche-fraise",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 20 minutes, tu marches plus vite."
+  },
+  {
+   "id": "galette-sarrasin",
+   "nom": "Galette du marché",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 25 minutes, tu gagnes plus de pièces."
+  },
+  {
+   "id": "festin-marees",
+   "nom": "Festin des marées",
+   "type": "plat",
+   "prix": 0,
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+  },
+  {
+   "id": "delice-givre",
+   "nom": "Délice de givre",
+   "type": "plat",
+   "prix": 0,
+   "description": "Pendant 15 minutes, tes Animones encaissent mieux en combat."
+  }
+ ]
+}

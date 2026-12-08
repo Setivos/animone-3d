@@ -713,7 +713,8 @@
    "texte": [
     "Les dunes chantent la nuit...",
     "Écoute bien : elles racontent l'histoire des Éclats de Brume."
-   ]
+   ],
+   "id": 3
   },
   {
    "nom": "Félix",
@@ -724,7 +725,8 @@
    "texte": [
     "Les saisons changent ce qu'on peut planter au jardin.",
     "L'hiver, seules les plantes du froid poussent dehors."
-   ]
+   ],
+   "id": 9
   },
   {
    "nom": "Gabriel",
@@ -734,7 +736,8 @@
    "habit": "#4f7d3c",
    "texte": [
     "Tu as vu les bornes de jeux du Village des Joueurs ? Il y a des concours chaque semaine !"
-   ]
+   ],
+   "id": 10
   },
   {
    "nom": "Enzo",
@@ -745,7 +748,8 @@
    "texte": [
     "On dit qu'il y a des endroits secrets dans la région...",
     "Il faut aider les gens pour les trouver."
-   ]
+   ],
+   "id": 11
   },
   {
    "nom": "Apprenti Kemet",
@@ -755,6 +759,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "On dit que le Sphinxou garde les ruines depuis des siècles. Tu en attraperais un ?"
+   ],
+   "id": 12,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sphinx-kemet",
+      "etat": "finie"
+     },
+     "texte": "Un vrai Sphinxou ! La gardienne Néfer a ouvert la dalle sous les ruines, au sud. La crypte t'attend..."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sphinx-kemet",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Un vrai Sphinxou ! La gardienne Néfer a ouvert la dalle sous les ruines, au sud. La crypte t'attend...",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "sphinx-kemet"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sphinx-kemet",
+      "etat": "encours"
+     },
+     "texte": "On dit que le Sphinxou garde les ruines depuis des siècles. Tu en attraperais un  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "sphinx-kemet",
+      "etat": "nouvelle"
+     },
+     "texte": "On dit que le Sphinxou garde les ruines depuis des siècles. Tu en attraperais un ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "sphinx-kemet"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -765,6 +846,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "Rien de tel qu'une pastèque sous le soleil ! Tu m'en apportes 2 ?"
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "pasteque-omar",
+      "etat": "finie"
+     },
+     "texte": "Ah, quelle fraîcheur ! Voilà 1500 pièces, tu les as bien méritées."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "pasteque-omar",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Ah, quelle fraîcheur ! Voilà 1500 pièces, tu les as bien méritées.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "pasteque-omar"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "pasteque-omar",
+      "etat": "encours"
+     },
+     "texte": "Rien de tel qu'une pastèque sous le soleil ! Tu m'en apportes 2  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "pasteque-omar",
+      "etat": "nouvelle"
+     },
+     "texte": "Rien de tel qu'une pastèque sous le soleil ! Tu m'en apportes 2 ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "pasteque-omar"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -775,6 +933,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "Volcanours garde le Volcan Braise. Personne ne l'a jamais battu... Tu oserais ?"
+   ],
+   "id": 14,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "volcan-soraya",
+      "etat": "finie"
+     },
+     "texte": "Tu as battu Volcanours ! On racontera ton histoire le soir, autour du feu."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "volcan-soraya",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Tu as battu Volcanours ! On racontera ton histoire le soir, autour du feu.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "volcan-soraya"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "volcan-soraya",
+      "etat": "encours"
+     },
+     "texte": "Volcanours garde le Volcan Braise. Personne ne l'a jamais battu... Tu oserais  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "volcan-soraya",
+      "etat": "nouvelle"
+     },
+     "texte": "Volcanours garde le Volcan Braise. Personne ne l'a jamais battu... Tu oserais ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "volcan-soraya"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -785,7 +1020,93 @@
    "habit": "#4f7d3c",
    "texte": [
     "J'écris le livre des gardiens de la Vallée. Il en manque onze ! Tu les affronterais pour moi ?"
+   ],
+   "id": 15,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-vallee",
+      "etat": "finie"
+     },
+     "texte": "Les onze gardiens ! Mon livre est complet. Tu es une légende, maintenant."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-vallee",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Les onze gardiens ! Mon livre est complet. Tu es une légende, maintenant.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "gardiens-vallee"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-vallee",
+      "etat": "encours"
+     },
+     "texte": "J'écris le livre des gardiens de la Vallée. Il en manque onze ! Tu les affronterais pour moi  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-vallee",
+      "etat": "nouvelle"
+     },
+     "texte": "J'écris le livre des gardiens de la Vallée. Il en manque onze ! Tu les affronterais pour moi ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "gardiens-vallee"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 14.0,
+   "y": 13.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 16
   }
  ],
  "passages": [

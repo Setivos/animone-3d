@@ -114,7 +114,8 @@
     "Bonjour ! Je suis le professeur Tilleul.",
     "Les Animones sont de petites créatures très gentilles qui vivent tout autour de nous.",
     "Reviens me voir quand tu veux : je regarderai ton Animopédia."
-   ]
+   ],
+   "id": 1
   },
   {
    "nom": "Assistant Basile",
@@ -125,7 +126,8 @@
    "texte": [
     "Les machines du professeur mesurent l'amitié des Animones.",
     "Plus tu te promènes avec eux, plus ils t'aiment !"
-   ]
+   ],
+   "id": 2
   },
   {
    "nom": "Panneau",

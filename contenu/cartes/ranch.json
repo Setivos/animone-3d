@@ -478,7 +478,8 @@
    "texte": [
     "Bienvenue au ranch !",
     "Tes Animones peuvent vivre ici : ils grandissent en jouant, même quand tu n'es pas là."
-   ]
+   ],
+   "id": 1
   },
   {
    "nom": "Panneau",
@@ -498,7 +499,8 @@
    "habit": "#4f7d3c",
    "texte": [
     "Bienvenue à la pension !"
-   ]
+   ],
+   "id": 5
   }
  ],
  "passages": [

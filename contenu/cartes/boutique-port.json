@@ -82,6 +82,17 @@
    "habit": "#4f7d3c",
    "texte": [
     "Des Bulles toutes fraîches, arrivées par bateau !"
+   ],
+   "id": 1,
+   "vend": [
+    "bulle",
+    "super-bulle",
+    "grande-baie",
+    "nectar",
+    "etoile-reveil",
+    "repulsif",
+    "graine-baie",
+    "graine-calin"
    ]
   }
  ],

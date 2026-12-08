@@ -32,6 +32,8 @@ jobs:
         run: tools/test_pc.sh base
       - name: Jouer le scénario « nas » (contenu depuis un serveur local, puis sans serveur)
         run: tools/test_pc.sh nas
+      - name: Mise à jour du serveur du NAS depuis un faux GitHub
+        run: python3 tools/test_maj_nas.py
       - name: Captures en PNG
         if: always()
         run: |

@@ -980,7 +980,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "hanamikado:41, hanamikado:41, moufflor:42, spectrelle:42",
+   "argent": 1640,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 3,
+   "vue": 2
   },
   {
    "nom": "Mineur Zoé",
@@ -991,7 +998,54 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "pandarbre:42, hanamikado:42",
+   "argent": 1640,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 4,
+   "vue": 3
+  },
+  {
+   "nom": "coffre",
+   "x": 17.0,
+   "y": 14.0,
+   "coffre": true,
+   "donne": "graine-the:5",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "maremoutre",
+   "x": 19.0,
+   "y": 2.0,
+   "animone": "maremoutre",
+   "niveau": 42,
+   "texte": [],
+   "id": 6,
+   "gardien": true,
+   "drapeau": "gardien-lac-cache",
+   "donne": "bonbon-dore:2",
+   "argent": 2600
+  },
+  {
+   "nom": "coffre",
+   "x": 4.0,
+   "y": 10.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 7
+  },
+  {
+   "nom": "arbuste",
+   "x": 17.0,
+   "y": 17.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 8
   }
  ],
  "passages": [
