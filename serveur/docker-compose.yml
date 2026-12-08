@@ -1,0 +1,14 @@
+# Le serveur d'Animone 3D sur le NAS Synology (Container Manager -> Projet -> Créer, avec ce fichier).
+# Le dossier du projet contient serveur3d.py et le dossier contenu/ (copié depuis le dépôt animone-3d).
+# Le jeu le trouve sur le port 8096 (celui d'Animone 2D, 8095, ne change pas).
+services:
+  animone3d:
+    image: python:3-alpine
+    container_name: animone3d
+    restart: unless-stopped
+    working_dir: /animone3d
+    command: python3 serveur3d.py contenu 8096
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./:/animone3d

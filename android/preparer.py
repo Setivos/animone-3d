@@ -3,7 +3,8 @@
     python3 android/preparer.py <dossier SDL2> <dossier de sortie> <numéro de version>
 
 Le résultat se compile avec « ./gradlew assembleDebug » (fait par GitHub Actions).
-Le prototype embarque son contenu dans l'APK (assets/contenu) : pas encore de NAS.
+Le prototype embarque son contenu dans l'APK (assets/contenu) ; au lancement, il prend sur le NAS ce qui a changé
+(source/nas.h : HTTP par Animone3DActivity.httpGet, en Java).
 L'APK est signée avec android/debug.keystore (une clé de test, mot de passe « android ») : la même à chaque
 compilation, pour pouvoir installer une nouvelle version par-dessus l'ancienne.
 """
@@ -51,10 +52,21 @@ open(p, 'w').write(s)
 # le contenu du prototype, dans les assets
 shutil.copytree(os.path.join(RACINE, 'contenu'), os.path.join(app, 'src', 'main', 'assets', 'contenu'))
 
+# l'activité Java (le téléchargement depuis le NAS)
+jd = os.path.join(app, 'src', 'main', 'java', 'fr', 'setivos', 'animone3d')
+os.makedirs(jd)
+shutil.copy(os.path.join(ICI, 'java', 'fr', 'setivos', 'animone3d', 'Animone3DActivity.java'), jd)
+
 p = os.path.join(app, 'src', 'main', 'AndroidManifest.xml')
 s = open(p).read()
 assert 'android:name="SDLActivity"' in s
-s = s.replace('android:name="SDLActivity"', 'android:name="SDLActivity"\n            android:screenOrientation="sensorLandscape"', 1)
+s = s.replace('android:name="SDLActivity"', 'android:name="fr.setivos.animone3d.Animone3DActivity"\n            android:screenOrientation="sensorLandscape"', 1)
+if 'android.permission.INTERNET' not in s:
+    s = s.replace('<uses-permission android:name="android.permission.VIBRATE" />',
+                  '<uses-permission android:name="android.permission.VIBRATE" />\n    <uses-permission android:name="android.permission.INTERNET" />')
+assert 'android.permission.INTERNET' in s
+s = s.replace('android:hardwareAccelerated="true"', 'android:hardwareAccelerated="true"\n        android:usesCleartextTraffic="true"')   # le NAS en http://
+assert 'usesCleartextTraffic' in s
 open(p, 'w').write(s)
 p = os.path.join(app, 'src', 'main', 'res', 'values', 'strings.xml')
 s = open(p).read()

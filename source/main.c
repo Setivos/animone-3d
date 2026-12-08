@@ -9,6 +9,7 @@
 #include "entrees.h"
 #include "modele.h"
 #include "image.h"
+#include "nas.h"
 #include "regles.h"       /* copie automatique des règles d'Animone 2D (tools/copier_regles.py) */
 #include "contenu.h"
 #include "jeu.h"
@@ -20,6 +21,40 @@
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
+
+/* l'écran pendant que le contenu arrive du NAS */
+static void nasEcran(int i, int n) {
+    SDL_Event e; while (SDL_PollEvent(&e)) {}
+    SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H); glViewport(0, 0, ECR_L, ECR_H);
+    glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    debut2D();
+    float w = 560 * ECH, h = 120 * ECH, x = (ECR_L - w) / 2, y = (ECR_H - h) / 2;
+    panneau(x, y, w, h);
+    char b[96]; snprintf(b, sizeof b, "Mise à jour du contenu : %d / %d", i + 1, n);
+    texteC(b, ECR_L / 2.f, y + 24 * ECH, 26 * ECH, C4(0x2b2236, 1));
+    rectR(x + 40 * ECH, y + 76 * ECH, w - 80 * ECH, 16 * ECH, 8 * ECH, C4(0xd9cbb4, 1));
+    rectR(x + 40 * ECH, y + 76 * ECH, (w - 80 * ECH) * (i + 1) / (n > 0 ? n : 1), 16 * ECH, 8 * ECH, C4(0x6aa84f, 1));
+    fin2D(); SDL_GL_SwapWindow(WIN);
+}
+/* tools/test_pc.sh nas : le contenu vient d'un serveur local (ANIMONE3D_NAS), puis le jeu le retrouve sans serveur */
+static int autotestNas(const char *test) {
+    int horsLigne = !strcmp(test, "nas-hors-ligne");
+    cJSON *d = cJSON_GetObjectItem(JEU, "depart"); cJSON *tx = cJSON_GetObjectItem(d, "texte");
+    const char *t0 = cJSON_GetStringValue(cJSON_GetArrayItem(tx, 0));
+    int change = t0 && strstr(t0, "(depuis le NAS)") != NULL;
+    if (!horsLigne) {
+        verifier(NAS.etat == NAS_A_JOUR && NAS.telecharges == NAS.fichiers && NAS.fichiers > 20, "tout le contenu est téléchargé depuis le NAS");
+        verifier(change, "le jeu lit le contenu du NAS (jeu.json changé sur le serveur)");
+        verifier(NESP >= 5 && ESP[0].modele.mesh.n > 0, "les Animones et leurs modèles 3D viennent du NAS");
+        nasSynchro(NULL);
+        verifier(NAS.etat == NAS_A_JOUR && NAS.telecharges == 0, "au lancement suivant, rien à retélécharger");
+    } else {
+        verifier(NAS.etat == NAS_HORS_LIGNE, "sans serveur, le jeu le dit et continue");
+        verifier(change && NESP >= 5, "sans serveur, il joue avec la copie gardée");
+    }
+    SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
+    return AT.erreurs;
+}
 
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
@@ -39,7 +74,10 @@ int main(int argc, char **argv) {
     SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1;
-    renduInit(); imageInit(); texteInit(); carteInit(); contenuCharger();
+    renduInit(); imageInit(); texteInit();
+    nasSynchro(AUTOTEST ? NULL : nasEcran);
+    carteInit(); contenuCharger();
+    if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
     cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
     JOUEUR = construirePerso(couleurHex(jstr(jo, "cheveux", "#6b3b1f")), couleurHex(jstr(jo, "habit", "#4f7d3c")));
     if (NESP == 0) SDL_Log("Aucun Animone : le dossier du contenu est-il là ? (%s)", CONTENU);
@@ -85,7 +123,9 @@ int main(int argc, char **argv) {
     if (!AUTOTEST && ETAT == E_MONDE) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); }
     SDL_GL_DeleteContext(GLCTX); SDL_DestroyWindow(WIN); SDL_Quit();
 #ifdef __SWITCH__
-    romfsExit();
+    curl_global_cleanup(); socketExit(); romfsExit();
+#elif !defined(__ANDROID__)
+    curl_global_cleanup();
 #endif
     return AUTOTEST && erreurs ? 2 : 0;
 }

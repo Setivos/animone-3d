@@ -46,6 +46,7 @@ viennent de son contenu, passés en 3D.
 | `source/image.h` | Images PNG (`stb_image`) et panneaux 2D tournés vers la caméra (repli 2D) |
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
+| `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
 | `source/physique.h`, `camera.h` | Collisions du joueur avec le décor (cercle contre cases, glissement, marches) ; caméra d'exploration |
@@ -55,7 +56,8 @@ viennent de son contenu, passés en 3D.
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |
 | `tools/modeles.py` | Écrit les Animones (données d'Animone + modèles en formes simples) |
 | `tools/gen_animone3d.py` | Écrit les modèles 3D `contenu/animones3d/<id>.glb` (glTF 2.0, avec squelette) à partir des formes simples, et les squelettes animés `contenu/squelettes3d/<famille>.glb` |
-| `tools/test_pc.sh` | Compile la version PC (`compiler` : compile seulement) ; `tools/test_pc.sh base` joue le scénario de test |
+| `tools/test_pc.sh` | Compile la version PC (`compiler` : compile seulement) ; `tools/test_pc.sh base` joue le scénario de test ; `nas` : le contenu depuis un serveur local |
+| `serveur/serveur3d.py`, `serveur/docker-compose.yml` | Le serveur d'Animone 3D sur le NAS (port 8096) ; voir `docs/NAS.md` |
 | `tools/copier_regles.py` | Recopie `source/regles.h` depuis Animone 2D (GitHub avec `gh`, ou `--depuis ../animone`) ; `--verifier` dit si la copie est à jour |
 | `tools/icones.sh` | Réécrit les images 2D `contenu/animones2d/<id>.png` (256 px) en photographiant les modèles 3D |
 | `include/` | `stb_image.h` (lecture des PNG), `stb_image_write.h` (écriture, PC seulement) |
@@ -65,7 +67,7 @@ viennent de son contenu, passés en 3D.
 ## Compiler et tester (Linux)
 
 ```bash
-sudo apt install libsdl2-dev libgles-dev libegl-dev xvfb
+sudo apt install libsdl2-dev libgles-dev libegl-dev libcurl4-openssl-dev xvfb
 tools/test_pc.sh          # compile et lance le jeu
 tools/test_pc.sh base     # joue le scénario de test ; captures dans /tmp/animone3d
 ```
@@ -120,3 +122,10 @@ Les formules de calcul (stats, crans de stats, dégâts, coups critiques, captur
 Elles vivent dans `source/regles.h` du dépôt d'Animone, un fichier sans état du jeu, et `tools/copier_regles.py`
 le recopie tel quel ici. Pour changer une règle : la changer dans Animone 2D, puis relancer
 `python3 tools/copier_regles.py` (le scénario de test vérifie quelques nombres calculés par Animone 2D).
+
+## Le contenu depuis le NAS
+
+Animone 3D a son propre serveur sur le NAS (`serveur/serveur3d.py`, port 8096, à côté de celui d'Animone 2D).
+Au lancement, le jeu affiche « Mise à jour du contenu » et ne télécharge que les fichiers qui ont changé ; il en garde
+une copie et, sans NAS, joue avec elle (ou avec le contenu rangé dans le jeu). Installation et réglages : [docs/NAS.md](docs/NAS.md).
+Chaque Release contient `animone3d-nas.zip` (le serveur et le contenu).
