@@ -1,7 +1,7 @@
 /* autotest.h — un scénario qui joue tout seul et vérifie le jeu (ANIMONE3D_TEST=base) ; captures dans ANIMONE3D_CAPTURES */
 #pragma once
 
-static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; int dansMur; float x0, z0; int vuAttaque, vuCoup, vuKo, planche; } AT;
+static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; int dansMur; float x0, z0; int vuAttaque, vuCoup, vuKo, planche; Mesh cache; } AT;
 
 /* la capture se fait à la fin de l'image (voir main.c) */
 static void capture(const char *nom) { snprintf(AT.attente, sizeof AT.attente, "%s", nom); }
@@ -34,7 +34,7 @@ static void autotestPlanche(void) {
         Modele *m = &ESP[i].modele; Lecteur l = lecteurNeuf(); l.anim = modeleAnimIdx(m, noms[k]);
         l.t = l.anim >= 0 ? m->anims[l.anim].duree * (k == 8 ? 1.0f : 0.4f) : 0;
         V3 p = v3(k * 1.0f, (4 - i) * 1.15f, 0);
-        dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.62f, .62f, .62f)))), &l, 1, 1, 1, 1);
+        dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.62f, .62f, .62f)))), &l, 0, 1, 1, 1, 1);
     }
 }
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
@@ -58,7 +58,10 @@ static int autotestMaj(float dt) {
         break;
     case 4:   /* marcher un peu, tourner la caméra */
         IN.my = -1; IN.mx = 0.3f; IN.cam = 0.4f;
-        if (AT.t > 1.2f) { capture("3-village"); verifier(!strcmp(lecteurNom(&M.suivLect, &ESP[P.equipe[0].esp].modele), "marche"), "l'Animone qui suit marche avec le joueur"); suivante(); }
+        if (AT.t > 1.2f) {
+            SDL_Log("[test] une image du village : %d appels de dessin, %d triangles, %d/%d blocs", STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs);
+            verifier(STATS_IMAGE.appels > 0 && STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image (300 appels, 150 000 triangles)");
+            capture("3-village"); verifier(!strcmp(lecteurNom(&M.suivLect, &ESP[P.equipe[0].esp].modele), "marche"), "l'Animone qui suit marche avec le joueur"); suivante(); }
         break;
     case 5: { /* parler à Mamie Rose (elle soigne) */
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].soigne) h = &C.pnj[i];
@@ -269,6 +272,44 @@ static int autotestMaj(float dt) {
     case 29: /* une planche : les 12 animations de chaque Animone (voir autotestPlanche) */
         if (AT.t > 0.3f && AT.t < 0.3f + dt * 1.5f) capture("12-animations");
         if (AT.t > 0.5f) { AT.planche = 0; suivante(); }
+        break;
+    case 30: /* les blocs : seuls ceux qui sont dans le champ sont dessinés */
+        if (AT.t < dt * 1.5f) { mondeEntrer("route-1", 4.5f, 15.5f); M.camAngle = PI / 2; M.angle = -PI / 2; }
+        if (AT.t > 0.5f) {
+            int tri = 0; for (int i = 0; i < C.nblocs; i++) tri += C.blocs[i].m.n / 3;
+            SDL_Log("[test] Route 1 : %d blocs, %d vus, %d triangles de terrain", C.nblocs, STATS_IMAGE.blocsVus, tri);
+            verifier(C.nblocs == 8 && tri > 0, "la Route 1 est découpée en 8 blocs de 8 m");
+            verifier(STATS_IMAGE.blocsVus > 0 && STATS_IMAGE.blocsVus < C.nblocs, "les blocs hors du champ ne sont pas dessinés");
+            suivante();
+        }
+        break;
+    case 31: { /* les niveaux de détail */
+        int ok = NESP > 0;
+        for (int i = 0; i < NESP; i++) {
+            Modele *m = &ESP[i].modele; int *t = m->trianglesLod;
+            int bon = m->nlod == 2 && t[0] > t[1] && t[1] > t[2] && t[1] <= 1500 && t[2] >= 200 && t[2] <= 500;
+            if (!bon) SDL_Log("[test] %s : %d niveaux, %d / %d / %d triangles", ESP[i].id, m->nlod + 1, t[0], t[1], t[2]);
+            ok &= bon;
+        }
+        verifier(ok, "3 niveaux de détail par Animone (LOD 1 : 1 500 triangles au plus, LOD 2 : 200 à 500)");
+        verifier(lodPourDistance(5) == 1 && lodPourDistance(20) == 2, "LOD 1 près du joueur, LOD 2 de loin");
+        suivante(); break; }
+    case 32: { /* le repli 2D : un Animone sans modèle 3D est montré par son image */
+        int ok = NESP > 0;
+        for (int i = 0; i < NESP; i++) ok &= ESP[i].image.tex && ESP[i].image.l == 256;
+        verifier(ok, "chaque Animone a son image 2D (contenu/animones2d)");
+        int e = espIdx("pioupette");
+        AT.cache = ESP[e].modele.mesh; ESP[e].modele.mesh.n = 0;     /* comme si le modèle manquait */
+        combatDemarrer(e, 3); suivante(); break; }
+    case 33:
+        if (AT.t > 1.5f) {
+            capture("13-repli-2d");
+            verifier(ETAT == E_COMBAT && STATS_IMAGE.panneaux >= 1, "un Animone sans modèle apparaît en image 2D en combat");
+            suivante();
+        }
+        break;
+    case 34: /* la capture est prise à l'image suivante : on attend avant de revenir au monde */
+        if (AT.t > 0.2f) { ESP[espIdx("pioupette")].modele.mesh = AT.cache; ETAT = E_MONDE; suivante(); }
         break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

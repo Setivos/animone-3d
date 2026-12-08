@@ -44,6 +44,9 @@ static const char *FS2D =
     "void main(){ gl_FragColor = vC * texture2D(uTex, vT); }\n";
 
 static GLuint P3, P3OS, P2;
+/* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
+typedef struct { int appels, triangles, blocs, blocsVus, panneaux; } Stats;
+static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
 typedef struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os; } Uniformes3D;
 static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
 static GLint U2proj;
@@ -127,8 +130,55 @@ typedef struct { V3 ciel, cielHaut, sol, soleil, soleilC, brume; float brumeProc
 static M4 VP; static V3 CAM;
 static float TEMPS;
 
+/* les 6 plans du champ de vision (gauche, droite, bas, haut, près, loin), tirés de VP : ax + by + cz + d >= 0 dedans */
+static float PLANS[6][4];
+static void plansCalculer(void) {
+    for (int i = 0; i < 6; i++) {
+        int ligne = i / 2; float sg = (i & 1) ? -1.f : 1.f;
+        for (int k = 0; k < 4; k++) PLANS[i][k] = VP.m[k * 4 + 3] + sg * VP.m[k * 4 + ligne];
+    }
+}
+/* une boîte (min, max) est-elle au moins en partie dans le champ ? */
+static int boiteVisible(V3 mn, V3 mx) {
+    for (int i = 0; i < 6; i++) {
+        const float *p = PLANS[i];
+        V3 v = v3(p[0] >= 0 ? mx.x : mn.x, p[1] >= 0 ? mx.y : mn.y, p[2] >= 0 ? mx.z : mn.z);   /* le coin le plus « dedans » */
+        if (p[0] * v.x + p[1] * v.y + p[2] * v.z + p[3] < 0) return 0;
+    }
+    return 1;
+}
+
+/* ---- les blocs : une grande scène découpée en morceaux, pour ne dessiner que ce qui se voit ---- */
+typedef struct { Mesh m; V3 mn, mx; } Bloc;
+/* répartit les triangles de c dans des blocs carrés de « taille » mètres (selon leur centre) ; c est vidé */
+static int decouperEnBlocs(Constr *c, float taille, Bloc *blocs, int max, int nx, int nz) {
+    int n = nx * nz; if (n > max) n = max;
+    Constr *parts = (Constr *)calloc((size_t)n, sizeof(Constr));
+    for (int t = 0; t + 2 < c->n; t += 3) {
+        float *v = c->v + (size_t)t * 10;
+        float cx = (v[0] + v[10] + v[20]) / 3, cz = (v[2] + v[12] + v[22]) / 3;
+        int bx = (int)clampf(floorf(cx / taille), 0, nx - 1), bz = (int)clampf(floorf(cz / taille), 0, nz - 1), b = bz * nx + bx;
+        if (b >= n) b = n - 1;
+        for (int k = 0; k < 3; k++) { float *d = v + k * 10; cPoint(&parts[b], v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
+    }
+    int nb = 0;
+    for (int b = 0; b < n; b++) {
+        if (!parts[b].n) continue;
+        Bloc *bl = &blocs[nb++]; bl->mn = v3(1e9f, 1e9f, 1e9f); bl->mx = v3(-1e9f, -1e9f, -1e9f);
+        for (int i = 0; i < parts[b].n; i++) {
+            float *d = parts[b].v + (size_t)i * 10;
+            bl->mn = v3(fminf(bl->mn.x, d[0]), fminf(bl->mn.y, d[1]), fminf(bl->mn.z, d[2]));
+            bl->mx = v3(fmaxf(bl->mx.x, d[0]), fmaxf(bl->mx.y, d[1]), fmaxf(bl->mx.z, d[2]));
+        }
+        bl->mx.y += 0.3f;   /* les vagues de l'eau et les feuilles qui bougent */
+        bl->m = envoyer(&parts[b]);
+    }
+    free(parts); free(c->v); c->v = NULL; c->n = c->cap = 0;
+    return nb;
+}
+
 static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
-    VP = m4mul(proj, vue); CAM = cam;
+    VP = m4mul(proj, vue); CAM = cam; plansCalculer();
     for (int k = 1; k >= 0; k--) {   /* les deux programmes 3D reçoivent la même scène ; on finit sur P3 */
         Uniformes3D *u = k ? &U3OS : &U3;
         glUseProgram(k ? P3OS : P3);
@@ -151,6 +201,7 @@ static void dessiner(const Mesh *m, M4 modele, float r, float g, float b, float 
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 40, (void *)12);
     glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 40, (void *)24);
     glDrawArrays(GL_TRIANGLES, 0, m->n);
+    STATS.appels++; STATS.triangles += m->n / 3;
 }
 static void dessinerM(const Mesh *m, M4 modele) { dessiner(m, modele, 1, 1, 1, 1); }
 /* un maillage avec squelette (18 flottants par sommet : ceux de dessiner + 4 os + 4 poids) ; os : 12 flottants par os */
@@ -167,6 +218,7 @@ static void dessinerOs(const Mesh *m, M4 modele, const float *os, int nos, float
     glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, 72, (void *)40);
     glVertexAttribPointer(4, 4, GL_FLOAT, GL_FALSE, 72, (void *)56);
     glDrawArrays(GL_TRIANGLES, 0, m->n);
+    STATS.appels++; STATS.triangles += m->n / 3;
     glDisableVertexAttribArray(3); glDisableVertexAttribArray(4);
     glUseProgram(P3);
 }

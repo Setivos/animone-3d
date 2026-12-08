@@ -10,6 +10,8 @@ viennent de son contenu, passés en 3D.
   Terrain en blocs avec des hauteurs, mare en creux avec de l'eau qui bouge, arbres, sapins, hautes herbes, fleurs,
   barrières, lampadaires, maisons et laboratoire. On passe d'une carte à l'autre par les chemins.
 - **5 Animones** en modèles 3D (formes simples, faites en code) : Trèflin, Braisou, Bulloutre, Pioupette, Lucioly.
+  Chaque modèle a **3 niveaux de détail** ; sans modèle 3D, l'Animone s'affiche en **image 2D** (repli 2D).
+- **Cartes découpées en blocs** de 8 m : seuls les blocs dans le champ de la caméra sont dessinés.
 - **Écran titre**, choix du premier Animone parmi les trois de départ.
 - **Exploration** : on marche ou on court dans le sens de la caméra, l'Animone de tête suit. On bute contre les arbres,
   les maisons et l'eau en glissant le long, et on monte les petites marches.
@@ -40,18 +42,21 @@ viennent de son contenu, passés en 3D.
 | `source/main.c` | Point d'entrée ; une seule unité de compilation : tous les `source/*.h` y sont inclus |
 | `source/plat.h`, `maths.h` | Plateforme (dossiers, fichiers, fenêtre OpenGL ES 2), vecteurs et matrices |
 | `source/modele.h` | Lecture des modèles glTF 2.0 binaires (`.glb`) : maillages, couleurs, matériaux, nœuds, squelettes, animations (avec fondu) |
-| `source/rendu.h`, `texte.h` | Dessin 3D (shaders « toon », formes simples, ombres rondes), dessin 2D (texte, panneaux) |
+| `source/rendu.h`, `texte.h` | Dessin 3D (shaders « toon », formes simples, ombres rondes, blocs et champ de vision, compteurs par image), dessin 2D (texte, panneaux) |
+| `source/image.h` | Images PNG (`stb_image`) et panneaux 2D tournés vers la caméra (repli 2D) |
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
 | `source/physique.h`, `camera.h` | Collisions du joueur avec le décor (cercle contre cases, glissement, marches) ; caméra d'exploration |
 | `source/combat.h`, `ecrans.h` | Les combats, l'écran titre et le choix du premier Animone |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
-| `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `squelettes3d/*.glb` (os et animations par famille), `cartes/*.json`, `police/` |
+| `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `animones2d/*.png` (images du repli 2D), `squelettes3d/*.glb` (os et animations par famille), `cartes/*.json`, `police/` |
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |
 | `tools/modeles.py` | Écrit les Animones (données d'Animone + modèles en formes simples) |
 | `tools/gen_animone3d.py` | Écrit les modèles 3D `contenu/animones3d/<id>.glb` (glTF 2.0, avec squelette) à partir des formes simples, et les squelettes animés `contenu/squelettes3d/<famille>.glb` |
-| `tools/test_pc.sh` | Compile la version PC ; `tools/test_pc.sh base` joue le scénario de test |
+| `tools/test_pc.sh` | Compile la version PC (`compiler` : compile seulement) ; `tools/test_pc.sh base` joue le scénario de test |
+| `tools/icones.sh` | Réécrit les images 2D `contenu/animones2d/<id>.png` (256 px) en photographiant les modèles 3D |
+| `include/` | `stb_image.h` (lecture des PNG), `stb_image_write.h` (écriture, PC seulement) |
 | `android/preparer.py` | Prépare le projet Gradle (SDL2 + code + contenu) |
 | `.github/workflows/` | `tests.yml` (scénario sur chaque PR), `build.yml` (à chaque push sur `main` : tests, `.nro`, APK, Release) |
 
@@ -73,7 +78,8 @@ Ce que le jeu lit dans un `.glb` pour l'instant : les maillages en triangles (`P
 la couleur des matériaux (`baseColorFactor`), `emissiveFactor` (la partie brille dans le noir), l'arbre des nœuds
 (`matrix` ou `translation`/`rotation`/`scale`), la peau (`JOINTS_0`, `WEIGHTS_0`, `skins[0]`, 32 os au plus) et les
 animations (`LINEAR` ou `STEP`). Repère : y vers le haut, z vers l'avant, environ 1 m de haut.
-Pas encore : textures, niveaux de détail.
+Les niveaux de détail se lisent avec l'extension `MSFT_lod` (3 niveaux : proche, moyen au-delà de quelques mètres,
+loin au-delà de 14 m). Pas encore : textures.
 
 ### Squelettes et animations
 
@@ -97,3 +103,11 @@ python3 tools/gen_animone3d.py braisou   # un seul
 Dans `contenu/animones/<id>.json`, `modele` est une liste de formes : `sphere`, `cone`, `cylindre` ou `boite`, avec
 `pos` (y vers le haut, z vers l'avant), `taille` (les rayons ; pour cône et cylindre : rayon, hauteur, rayon), `rot` en degrés,
 `couleur`, `lumineux` (brille dans le noir) et `miroir` (la même forme de l'autre côté). Le modèle mesure environ 1 de haut.
+
+### Niveaux de détail, repli 2D et budget
+
+- `tools/gen_animone3d.py` écrit 3 niveaux par modèle (par exemple Trèflin : 3064, 1468 et 380 triangles).
+- Si un Animone n'a ni `.glb` ni formes simples, le jeu affiche `contenu/animones2d/<id>.png` sur un panneau tourné
+  vers la caméra, en exploration comme en combat. `tools/icones.sh` refait ces images à partir des modèles 3D.
+- Le scénario de test compte les appels de dessin et les triangles d'une image du village et vérifie le budget
+  (300 appels, 150 000 triangles au plus). Capture `13-repli-2d` : un combat avec un Animone sans modèle 3D.

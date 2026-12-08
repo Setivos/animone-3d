@@ -164,7 +164,7 @@ static void mondeDessiner3D(void) {
     if (P.n) {
         Espece *e = &ESP[P.equipe[t].esp]; float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
         V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z);
-        dessinerModele(&e->modele, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, 1, 1, 1, 1);
+        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
         dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);
     }
     dessinerEau();

@@ -82,7 +82,7 @@ static void titreDessiner3D(void) {
         float k = (i == T.choix ? 1.25f : 0.95f) * ESP[e].echelle, rot = i == T.choix ? T.t * 1.2f : 0.25f * (1 - i);
         float saut = i == T.choix && !ESP[e].modele.peau ? fabsf(sinf(T.t * 3)) * 0.12f : 0;
         V3 p = v3((i - 1) * esp, saut, 0);
-        dessinerModele(&ESP[e].modele, m4mul(m4trans(p), m4mul(m4rotY(rot), m4echelle(v3(k, k, k)))), &T.lect[i], 1, 1, 1, 1);
+        dessinerEspece(&ESP[e], m4mul(m4trans(p), m4mul(m4rotY(rot), m4echelle(v3(k, k, k)))), &T.lect[i], 0, 1, 1, 1, 1);
         dessinerOmbre(v3(p.x, 0, 0), 0.5f * k);
     }
 }
@@ -116,3 +116,43 @@ static void titreDessiner2D(void) {
     texteBloc(s->desc, x + 26 * ECH, y + 64 * ECH, w - 52 * ECH, 21 * ECH, C4(0x4a4055, 1));
     texteC("Gauche / droite pour changer, A pour choisir", ECR_L / 2, y - 34 * ECH, 19 * ECH, C4(0xffffff, .9f));
 }
+
+#if !defined(__SWITCH__) && !defined(__ANDROID__)
+/* ---- les icônes : chaque Animone rendu depuis son modèle 3D en PNG 256 × 256 (fond transparent) ----
+   Pour le repli 2D (contenu/animones2d/) et, plus tard, la réserve en boîtes. Lancé par tools/icones.sh. */
+static int iconesEcrire(const char *dossier) {
+    const int T_ICONE = 256;
+    GLuint tex, prof, fbo;
+    glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, T_ICONE, T_ICONE, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glGenRenderbuffers(1, &prof); glBindRenderbuffer(GL_RENDERBUFFER, prof);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, T_ICONE, T_ICONE);
+    glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, prof);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) { SDL_Log("icônes : framebuffer incomplet"); return 0; }
+    platMkdirP(dossier); char d[600]; snprintf(d, sizeof d, "%s/", dossier); platMkdirP(d);
+    Ambiance a = ambianceDe("bourg-trefle");
+    unsigned char *px = (unsigned char *)malloc((size_t)T_ICONE * T_ICONE * 4), *ligne = (unsigned char *)malloc((size_t)T_ICONE * 4);
+    int n = 0;
+    for (int i = 0; i < NESP; i++) {
+        Espece *e = &ESP[i]; if (!e->modele.mesh.n) continue;
+        glViewport(0, 0, T_ICONE, T_ICONE); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        V3 oeil = v3(1.25f, 1.05f, 2.7f), cible = v3(0, 0.6f, 0);
+        scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(34 * PI / 180, 1, 0.1f, 20), oeil, &a);
+        Lecteur l = lecteurNeuf(); lecteurJouer(&l, &e->modele, "attente");
+        dessinerModele(&e->modele, m4rotY(0.25f), &l, 0, 1, 1, 1, 1);
+        glFinish(); glReadPixels(0, 0, T_ICONE, T_ICONE, GL_RGBA, GL_UNSIGNED_BYTE, px);
+        for (int y = 0; y < T_ICONE / 2; y++) {   /* OpenGL lit de bas en haut */
+            memcpy(ligne, px + (size_t)y * T_ICONE * 4, (size_t)T_ICONE * 4);
+            memcpy(px + (size_t)y * T_ICONE * 4, px + (size_t)(T_ICONE - 1 - y) * T_ICONE * 4, (size_t)T_ICONE * 4);
+            memcpy(px + (size_t)(T_ICONE - 1 - y) * T_ICONE * 4, ligne, (size_t)T_ICONE * 4);
+        }
+        char p[700]; snprintf(p, sizeof p, "%.600s/%.31s.png", dossier, e->id);
+        if (stbi_write_png(p, T_ICONE, T_ICONE, 4, px, T_ICONE * 4)) n++; else SDL_Log("icône %s : écriture impossible", p);
+    }
+    free(px); free(ligne);
+    glBindFramebuffer(GL_FRAMEBUFFER, 0); glDeleteFramebuffers(1, &fbo); glDeleteRenderbuffers(1, &prof); glDeleteTextures(1, &tex);
+    return n;
+}
+#endif

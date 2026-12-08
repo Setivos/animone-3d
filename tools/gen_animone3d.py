@@ -16,7 +16,8 @@ Ce que le jeu lit dans un .glb (source/modele.h) :
     JOINTS_0 et WEIGHTS_0 (peau : 4 os par sommet au plus, 32 os au plus) ;
   - la peau (skins[0]) et les animations (translation, rotation, échelle ; LINEAR ou STEP) ;
   - la couleur du matériau (baseColorFactor) ; un matériau avec emissiveFactor « brille dans le noir » (lumineux) ;
-  - les nœuds de la scène avec leurs transformations (matrix ou translation / rotation / scale).
+  - les nœuds de la scène avec leurs transformations (matrix ou translation / rotation / scale) ;
+  - les niveaux de détail (extension MSFT_lod sur le nœud du maillage : LOD 1 sur la carte, LOD 2 de loin).
 Repère : y vers le haut, z vers l'avant (celui de glTF), environ 1 m de haut.
 Les couleurs d'un glTF sont linéaires : on convertit les couleurs « #rrggbb » (sRGB) en linéaire ici, le jeu fait l'inverse.
 """
@@ -95,9 +96,12 @@ def boite(f, m, col, lum):
     f.quad(p[5], p[1], p[3], p[7], col, lum); f.quad(p[0], p[4], p[6], p[2], col, lum)
     f.quad(p[6], p[7], p[3], p[2], col, lum); f.quad(p[0], p[1], p[5], p[4], col, lum)
 
-def formes(modele, sq=None):
+# les niveaux de détail (cahier des charges) : LOD 0 combat et Animopédia, LOD 1 sur la carte, LOD 2 de loin
+LODS = [{'lon': 12, 'lat': 8, 'seg': 10}, {'lon': 8, 'lat': 6, 'seg': 7}, {'lon': 5, 'lat': 3, 'seg': 5}]
+
+def formes(modele, sq=None, lod=0):
     """les triangles des formes ; avec un squelette (sq), chaque forme est rattachée à un os"""
-    f = Faces()
+    f = Faces(); L = LODS[lod]
     for s in modele:
         forme = s.get('forme', 'sphere')
         pos, taille, rot = s.get('pos', [0, 0, 0]), s.get('taille', [.1, .1, .1]), s.get('rot', [0, 0, 0])
@@ -107,10 +111,10 @@ def formes(modele, sq=None):
             if k: p[0], r[1], r[2] = -p[0], -r[1], -r[2]
             m = transfo(p, r, taille)
             if sq: f.os = sq['os_de'](p, s.get('os'))
-            if forme == 'cone': tronc(f, m, 1, 0, col, lum)
-            elif forme == 'cylindre': tronc(f, m, 1, 1, col, lum)
+            if forme == 'cone': tronc(f, m, 1, 0, col, lum, L['seg'])
+            elif forme == 'cylindre': tronc(f, m, 1, 1, col, lum, L['seg'])
             elif forme == 'boite': boite(f, m, col, lum)
-            else: sphere(f, m, col, lum)
+            else: sphere(f, m, col, lum, L['lon'], L['lat'])
     return f
 
 
@@ -309,8 +313,32 @@ def noeudsOs(sq, premier):
         noeuds.append(nd)
     return noeuds
 
-def glb(nom, faces, extras, sq=None):
-    E = Ecrivain(); primitives = []; materiaux = []
+def glb(nom, lods, extras, sq=None):
+    """lods : les Faces de chaque niveau de détail ; les niveaux 1 et 2 sont reliés au premier par MSFT_lod"""
+    E = Ecrivain(); materiaux = []; meshes = []
+    for faces in lods:
+        meshes.append({'name': nom + ('.lod%d' % len(meshes) if meshes else ''), 'primitives': primitives(E, faces, sq, materiaux)})
+    doc = {'asset': {'version': '2.0', 'generator': 'Animone 3D tools/gen_animone3d.py', 'extras': extras},
+           'scene': 0, 'scenes': [{'name': nom, 'nodes': [0]}], 'nodes': [{'name': nom, 'mesh': 0}],
+           'meshes': meshes, 'materials': materiaux}
+    if sq:
+        doc['nodes'][0]['skin'] = 0
+        doc['nodes'] += noeudsOs(sq, 1); doc['scenes'][0]['nodes'].append(1)
+        inv = [[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -p[0], -p[1], -p[2], 1] for p in sq['pivots']]
+        doc['skins'] = [{'name': sq['famille'], 'joints': list(range(1, 1 + len(sq['noms']))), 'skeleton': 1,
+                         'inverseBindMatrices': E.acces(inv, 'MAT4', cible=None)}]
+    if len(meshes) > 1:
+        ids = []
+        for k in range(1, len(meshes)):
+            nd = {'name': '%s.lod%d' % (nom, k), 'mesh': k}
+            if sq: nd['skin'] = 0
+            doc['nodes'].append(nd); ids.append(len(doc['nodes']) - 1)
+        doc['nodes'][0]['extensions'] = {'MSFT_lod': {'ids': ids}}
+        doc['extensionsUsed'] = ['MSFT_lod']
+    return E.fichier(doc)
+
+def primitives(E, faces, sq, materiaux):
+    prims = []
     for (lum, couleurLum), tris in sorted(faces.groupes.items(), key=lambda kv: (kv[0][0], kv[0][1] or '')):
         pos, nrm, col, jts = [], [], [], []
         for a, b, c, h, o in tris:
@@ -323,18 +351,9 @@ def glb(nom, faces, extras, sq=None):
             E.accesseurs[-1]['normalized'] = True
         mat = {'name': 'corps', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .8}}
         if lum: mat = dict(mat, name='lumineux', emissiveFactor=list(lineaire(couleurLum)))
-        materiaux.append(mat)
-        primitives.append({'attributes': attr, 'material': len(materiaux) - 1, 'mode': 4})
-    doc = {'asset': {'version': '2.0', 'generator': 'Animone 3D tools/gen_animone3d.py', 'extras': extras},
-           'scene': 0, 'scenes': [{'name': nom, 'nodes': [0]}], 'nodes': [{'name': nom, 'mesh': 0}],
-           'meshes': [{'name': nom, 'primitives': primitives}], 'materials': materiaux}
-    if sq:
-        doc['nodes'][0]['skin'] = 0
-        doc['nodes'] += noeudsOs(sq, 1); doc['scenes'][0]['nodes'].append(1)
-        inv = [[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -p[0], -p[1], -p[2], 1] for p in sq['pivots']]
-        doc['skins'] = [{'name': sq['famille'], 'joints': list(range(1, 1 + len(sq['noms']))), 'skeleton': 1,
-                         'inverseBindMatrices': E.acces(inv, 'MAT4', cible=None)}]
-    return E.fichier(doc)
+        if mat not in materiaux: materiaux.append(mat)
+        prims.append({'attributes': attr, 'material': materiaux.index(mat), 'mode': 4})
+    return prims
 
 def glbSquelette(famille):
     """squelettes3d/<famille>.glb : les os de la famille et ses 12 animations"""
@@ -365,21 +384,22 @@ def generer(id_):
     j = json.load(open(os.path.join(CONTENU, 'animones', id_ + '.json'), encoding='utf-8'))
     famille = j.get('squelette')
     sq = squelette(famille, j.get('modele', [])) if famille in FAMILLES else None
-    f = formes(j.get('modele', []), sq)
-    triangles = sum(len(t) for t in f.groupes.values())
-    extras = {'animone': id_, 'source': 'formes', 'triangles': triangles}
+    lods = [formes(j.get('modele', []), sq, k) for k in range(len(LODS))]
+    tris = [sum(len(t) for t in f.groupes.values()) for f in lods]
+    triangles = tris[0]
+    extras = {'animone': id_, 'source': 'formes', 'triangles': tris}
     if sq: extras['squelette'] = famille
-    donnees = glb(id_, f, extras, sq)
+    donnees = glb(id_, lods, extras, sq)
     os.makedirs(os.path.join(CONTENU, 'animones3d'), exist_ok=True)
     open(os.path.join(CONTENU, 'animones3d', id_ + '.glb'), 'wb').write(donnees)
-    return triangles, len(donnees), famille
+    return tris, len(donnees), famille
 
 
 if __name__ == '__main__':
     ids = sys.argv[1:] or json.load(open(os.path.join(CONTENU, 'animones', 'liste.json'), encoding='utf-8'))
     for i in ids:
         t, n, fam = generer(i)
-        print(f'{i:12s} {t:5d} triangles  {n // 1024:4d} Ko  squelette : {fam or "aucun"}')
+        print(f'{i:12s} {" / ".join(str(x) for x in t):18s} triangles (LOD 0/1/2)  {n // 1024:4d} Ko  squelette : {fam or "aucun"}')
     os.makedirs(os.path.join(CONTENU, 'squelettes3d'), exist_ok=True)
     for fam in FAMILLES:
         d = glbSquelette(fam)

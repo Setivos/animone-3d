@@ -303,7 +303,7 @@ static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
     }
     if (!anime) p.y += saut + sinf(TEMPS * 2.4f + cote) * 0.02f;
     float r = flash ? 3 : 1, respire = anime ? 1 : 1 + sinf(TEMPS * 2.4f + cote) * 0.02f;
-    dessinerModele(&e->modele, m4mul(m4trans(p), m4mul(m4rotY(angle), m4echelle(v3(s, s * respire, s)))), &B.lect[cote], r, r, r, 1);
+    dessinerEspece(e, m4mul(m4trans(p), m4mul(m4rotY(angle), m4echelle(v3(s, s * respire, s)))), &B.lect[cote], 0, r, r, r, 1);
     dessinerOmbre(v3(pos.x, 0, pos.z), 0.55f * s);
 }
 static void combatDessiner3D(void) {

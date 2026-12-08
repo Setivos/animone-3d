@@ -6,6 +6,7 @@
 #define MAX_PASS 12
 #define MAX_RENC 12
 #define CARTE_MAX 64
+#define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 typedef struct { char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne; Mesh corps; } Habitant;
 typedef struct { int x, y; char carte[40]; int vx, vy; } Passage;
 typedef struct { int esp, min, max, poids; } Rencontre;
@@ -18,7 +19,8 @@ typedef struct {
     Passage pass[MAX_PASS]; int npass;
     Rencontre renc[MAX_RENC]; int nrenc; int taux;
     float departX, departZ; int aDepart;
-    Mesh terrain, eau, decor;
+    Mesh eau;
+    Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb; int lucioles;
 } Carte;
 static Carte C;
@@ -199,7 +201,7 @@ static Ambiance ambianceDe(const char *id) {
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     cJSON *j = lireJSON(nom); if (!j) return 0;
-    liberer(&C.terrain); liberer(&C.eau); liberer(&C.decor);
+    liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.npnj; i++) liberer(&C.pnj[i].corps);
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
@@ -234,7 +236,6 @@ static int carteCharger(const char *id) {
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
-    C.decor = envoyer(&cd);
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
     Constr ct = {0}, ce = {0}; V3 terre = couleurHex("#8a5a34");
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) {
@@ -261,7 +262,11 @@ static int carteCharger(const char *id) {
         if (C.sol[y][x] == '~')
             cQuad(&ce, v3(x, -.12f, y + 1), v3(x + 1, -.12f, y + 1), v3(x + 1, -.12f, y), v3(x, -.12f, y), couleurHex("#4aa3e8"), 0);
     }
-    C.terrain = envoyer(&ct); C.eau = envoyer(&ce);
+    /* le décor rejoint le terrain, puis tout est découpé en blocs */
+    for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * 10; cPoint(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
+    free(cd.v);
+    C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, 64, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
+    C.eau = envoyer(&ce);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (C.npnj < MAX_PNJ) {
         Habitant *h = &C.pnj[C.npnj++];
         snprintf(h->nom, sizeof h->nom, "%s", jstr(o, "nom", "Habitant"));
@@ -289,8 +294,8 @@ static int carteCharger(const char *id) {
     return 1;
 }
 static void dessinerCarte(void) {
-    dessinerM(&C.terrain, m4id());
-    dessinerM(&C.decor, m4id());
+    STATS.blocs += C.nblocs;
+    for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
     for (int i = 0; i < C.npnj; i++) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
     if (C.lucioles) for (int i = 0; i < 40; i++) {
         float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
