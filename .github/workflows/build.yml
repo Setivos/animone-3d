@@ -98,7 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Le paquet du serveur : serveur3d.py, docker-compose.yml et le contenu
+      - name: "Le paquet du serveur (serveur3d.py, docker-compose.yml et le contenu)"
         run: |
           mkdir -p paquet/animone3d
           cp serveur/serveur3d.py serveur/docker-compose.yml paquet/animone3d/
