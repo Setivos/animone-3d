@@ -33,15 +33,17 @@ viennent de son contenu, passés en 3D.
 |---|---|
 | `source/main.c` | Point d'entrée ; une seule unité de compilation : tous les `source/*.h` y sont inclus |
 | `source/plat.h`, `maths.h` | Plateforme (dossiers, fichiers, fenêtre OpenGL ES 2), vecteurs et matrices |
+| `source/modele.h` | Lecture des modèles glTF 2.0 binaires (`.glb`) : maillages, couleurs, matériaux, nœuds |
 | `source/rendu.h`, `texte.h` | Dessin 3D (shaders « toon », formes simples, ombres rondes), dessin 2D (texte, panneaux) |
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
 | `source/combat.h`, `ecrans.h` | Les combats, l'écran titre et le choix du premier Animone |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
-| `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + modèle 3D), `cartes/*.json`, `police/` |
+| `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `cartes/*.json`, `police/` |
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |
-| `tools/modeles.py` | Écrit les Animones (données d'Animone + modèles 3D) |
+| `tools/modeles.py` | Écrit les Animones (données d'Animone + modèles en formes simples) |
+| `tools/gen_animone3d.py` | Écrit les modèles 3D `contenu/animones3d/<id>.glb` (glTF 2.0) à partir des formes simples |
 | `tools/test_pc.sh` | Compile la version PC ; `tools/test_pc.sh base` joue le scénario de test |
 | `android/preparer.py` | Prépare le projet Gradle (SDL2 + code + contenu) |
 | `.github/workflows/` | `tests.yml` (scénario sur chaque PR), `build.yml` (à chaque push sur `main` : tests, `.nro`, APK, Release) |
@@ -55,6 +57,20 @@ tools/test_pc.sh base     # joue le scénario de test ; captures dans /tmp/animo
 ```
 
 ## Un modèle 3D d'Animone
+
+Le jeu lit d'abord `contenu/animones3d/<id>.glb` (glTF 2.0 binaire, le format du cahier des charges) ; s'il manque ou
+n'est pas lisible, il construit le modèle à partir des formes simples du `.json`. Un modèle fait dans Blender
+(Fichier → Exporter → glTF 2.0, format « .glb ») peut donc remplacer le modèle généré tel quel.
+
+Ce que le jeu lit dans un `.glb` pour l'instant : les maillages en triangles (`POSITION`, `NORMAL`, `COLOR_0`, indices),
+la couleur des matériaux (`baseColorFactor`), `emissiveFactor` (la partie brille dans le noir) et l'arbre des nœuds
+(`matrix` ou `translation`/`rotation`/`scale`). Repère : y vers le haut, z vers l'avant, environ 1 m de haut.
+Pas encore : textures, squelettes et animations, niveaux de détail.
+
+```bash
+python3 tools/gen_animone3d.py           # réécrit tous les .glb à partir des formes simples
+python3 tools/gen_animone3d.py braisou   # un seul
+```
 
 Dans `contenu/animones/<id>.json`, `modele` est une liste de formes : `sphere`, `cone`, `cylindre` ou `boite`, avec
 `pos` (y vers le haut, z vers l'avant), `taille` (les rayons ; pour cône et cylindre : rayon, hauteur, rayon), `rot` en degrés,

@@ -1,4 +1,4 @@
-/* maths.h — vecteurs et matrices 4x4 (rangées par colonnes, comme OpenGL) */
+/* maths.h — vecteurs, matrices 4x4 (rangées par colonnes, comme OpenGL) et quaternions */
 #pragma once
 
 #define PI 3.14159265f
@@ -36,6 +36,14 @@ static M4 m4echelle(V3 s) { M4 r = m4id(); r.m[0] = s.x; r.m[5] = s.y; r.m[10] =
 static M4 m4rotX(float a) { M4 r = m4id(); float c = cosf(a), s = sinf(a); r.m[5] = c; r.m[6] = s; r.m[9] = -s; r.m[10] = c; return r; }
 static M4 m4rotY(float a) { M4 r = m4id(); float c = cosf(a), s = sinf(a); r.m[0] = c; r.m[2] = -s; r.m[8] = s; r.m[10] = c; return r; }
 static M4 m4rotZ(float a) { M4 r = m4id(); float c = cosf(a), s = sinf(a); r.m[0] = c; r.m[1] = s; r.m[4] = -s; r.m[5] = c; return r; }
+/* rotation d'un quaternion (x, y, z, w), comme dans glTF */
+static M4 m4quat(float x, float y, float z, float w) {
+    M4 r = m4id();
+    r.m[0] = 1 - 2 * (y * y + z * z); r.m[1] = 2 * (x * y + z * w);     r.m[2] = 2 * (x * z - y * w);
+    r.m[4] = 2 * (x * y - z * w);     r.m[5] = 1 - 2 * (x * x + z * z); r.m[6] = 2 * (y * z + x * w);
+    r.m[8] = 2 * (x * z + y * w);     r.m[9] = 2 * (y * z - x * w);     r.m[10] = 1 - 2 * (x * x + y * y);
+    return r;
+}
 static M4 m4persp(float fov, float asp, float n, float f) {
     M4 r; memset(&r, 0, sizeof r); float t = 1 / tanf(fov / 2);
     r.m[0] = t / asp; r.m[5] = t; r.m[10] = (f + n) / (n - f); r.m[11] = -1; r.m[14] = 2 * f * n / (n - f); return r;

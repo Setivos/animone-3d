@@ -7,6 +7,7 @@
 #include "rendu.h"
 #include "texte.h"
 #include "entrees.h"
+#include "modele.h"
 #include "contenu.h"
 #include "jeu.h"
 #include "carte.h"

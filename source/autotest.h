@@ -124,6 +124,29 @@ static int autotestMaj(float dt) {
             suivante();
         }
         break;
+    case 22: { /* les modèles 3D lus dans les .glb (tools/gen_animone3d.py) : les mêmes que les formes simples */
+        int tous = NESP > 0, pareil = 1;
+        for (int i = 0; i < NESP; i++) {
+            tous &= ESP[i].glb;
+            char nom[80]; snprintf(nom, sizeof nom, "animones/%.31s.json", ESP[i].id);
+            cJSON *j = lireJSON(nom); Constr f = {0}, g = {0};
+            if (j) construireModele(&f, cJSON_GetObjectItem(j, "modele"), m4id());
+            snprintf(nom, sizeof nom, "animones3d/%.31s.glb", ESP[i].id);
+            int t = glbLireModele(nom, &g);
+            /* même nombre de triangles, même boîte englobante, mêmes couleurs (à l'arrondi sRGB près) */
+            float bf[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, bg[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, cf = 0, cg = 0;
+            for (int k = 0; k < f.n; k++) for (int a = 0; a < 3; a++) { bf[a] = fminf(bf[a], f.v[k * 10 + a]); bf[a + 3] = fmaxf(bf[a + 3], f.v[k * 10 + a]); cf += f.v[k * 10 + 6 + a] + f.v[k * 10 + 9]; }
+            for (int k = 0; k < g.n; k++) for (int a = 0; a < 3; a++) { bg[a] = fminf(bg[a], g.v[k * 10 + a]); bg[a + 3] = fmaxf(bg[a + 3], g.v[k * 10 + a]); cg += g.v[k * 10 + 6 + a] + g.v[k * 10 + 9]; }
+            int ok = f.n > 0 && f.n == g.n && t * 3 == g.n && fabsf(cf - cg) < 0.01f * f.n;
+            for (int a = 0; a < 6; a++) ok &= fabsf(bf[a] - bg[a]) < 1e-3f;
+            if (!ok) SDL_Log("[test] %s : formes %d sommets, .glb %d sommets", ESP[i].id, f.n, g.n);
+            pareil &= ok; free(f.v); free(g.v); cJSON_Delete(j);
+        }
+        verifier(tous, "les modèles des Animones viennent des .glb");
+        verifier(pareil, "les .glb donnent les mêmes modèles que les formes simples");
+        Constr c = {0};
+        verifier(!glbLireModele("animones3d/absent.glb", &c) && !glbLireModele("jeu.json", &c) && c.n == 0, "un .glb absent ou abîmé est refusé sans planter");
+        suivante(); break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

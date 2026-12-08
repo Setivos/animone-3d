@@ -9,7 +9,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Le prototype **embarque son contenu** (romfs du .nro, assets de l'APK, `contenu/` sur PC) : pas encore de NAS.
   Le branchement au NAS d'Animone viendra quand le prototype marchera (comme dans Animone : rien dans le .nro, tout depuis le NAS).
 - Les données viennent d'Animone (`Setivos/animone`, dossier `contenu/`) : `tools/convertir_cartes.py` et `tools/modeles.py`.
-- Les modèles 3D sont des formes simples décrites en JSON (`modele` dans `contenu/animones/*.json`) : de vrais modèles pourront les remplacer.
+- Le cahier des charges (Claude Doc « Animone 3D — Cahier des charges ») fixe la suite : on avance par lots (lot 1 : fondations du moteur).
+- Les modèles 3D des Animones sont des `.glb` (glTF 2.0) dans `contenu/animones3d/`, écrits par `tools/gen_animone3d.py`
+  à partir des formes simples (`modele` dans `contenu/animones/*.json`) ; sans `.glb`, le jeu se rabat sur ces formes.
+  Après avoir changé les formes d'un Animone, relancer `python3 tools/gen_animone3d.py`.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
 - L'APK est signée avec `android/debug.keystore` (clé de test, mot de passe « android ») pour s'installer par-dessus l'ancienne.
 
