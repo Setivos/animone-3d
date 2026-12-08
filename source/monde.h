@@ -5,8 +5,9 @@ enum { E_TITRE, E_CHOIX, E_MONDE, E_COMBAT };
 static int ETAT = E_TITRE;
 
 static struct {
-    float x, z, angle, marche, vitesse;
-    float camAngle, camCible, camDist;
+    float x, y, z, angle, marche, vitesse;   /* y : la hauteur des pieds (suit le sol en douceur) */
+    float camAngle;                      /* la caméra tourne autour du joueur (voir camera.h) */
+    int course;                          /* le joueur court */
     V3 trace[64]; int ntrace;           /* le chemin récent du joueur : l'Animone de tête le suit */
     V3 suiv; float suivAngle, suivMarche;
     int caseX, caseZ, pasSansRencontre;
@@ -27,16 +28,18 @@ static void infoBreve(const char *s) { snprintf(M.info, sizeof M.info, "%s", s);
 static void mondeEntrer(const char *carte, float x, float z) {
     if (strcmp(C.id, carte) && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
-    M.x = x; M.z = z; M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
+    M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
     M.ntrace = 0; M.suiv = v3(x, hauteurSol(x, z), z + 0.8f); M.banniere = 3.0f; M.pasSansRencontre = 2;
     ETAT = E_MONDE;
 }
+static V3 cameraCible(void) { return v3(M.x, M.y + 0.8f, M.z); }
 static V3 cameraOeil(V3 *cible) {
-    float pitch = 0.72f, d = M.camDist;
-    V3 t = v3(M.x, hauteurSol(M.x, M.z) + 0.8f, M.z);
+    V3 t = cameraCible();
     if (cible) *cible = t;
-    return v3(t.x + sinf(M.camAngle) * cosf(pitch) * d, t.y + sinf(pitch) * d, t.z + cosf(M.camAngle) * cosf(pitch) * d);
+    return cameraPosition(t, M.camAngle);
 }
+/* les vitesses (m/s) : jeu.json « deplacement » */
+static float vitesseDe(const char *k, float def) { return (float)jnum(cJSON_GetObjectItem(JEU, "deplacement"), k, def); }
 static void parler(void) {
     float fx = sinf(M.angle), fz = cosf(M.angle);
     for (int i = 0; i < C.npnj; i++) {
@@ -69,8 +72,7 @@ static void menuOuvrir(void) { M.menu = 1; M.menuSel = 0; M.menuEquipe = 0; }
 static void mondeMaj(float dt) {
     if (M.banniere > 0) M.banniere -= dt;
     if (M.infoT > 0) M.infoT -= dt;
-    M.camAngle += IN.cam * dt * 2.2f;
-    if (M.camDist < 1) M.camDist = 7.5f;
+    cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
     /* une conversation en cours */
     if (M.nlignes) {
         if (IN.a || IN.tap) {
@@ -110,15 +112,15 @@ static void mondeMaj(float dt) {
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
     float vx = rx * IN.mx - fx * IN.my, vz = rz * IN.mx - fz * IN.my, l = sqrtf(vx * vx + vz * vz);
     if (l > 0.05f) {
-        float v = 3.4f * (l > 1 ? 1 : l);
+        M.course = IN.courir;
+        float v = vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f) * (l > 1 ? 1 : l);
         M.angle = angleVers(M.angle, atan2f(vx, vz), clampf(dt * 12, 0, 1));
-        float nx = M.x + vx / (l > 1 ? l : 1) * v * dt, nz = M.z + vz / (l > 1 ? l : 1) * v * dt;
-        if (positionLibre(nx, M.z, 0.22f)) M.x = nx;
-        if (positionLibre(M.x, nz, 0.22f)) M.z = nz;
-        M.marche += dt * 11; M.vitesse = v;
-    } else { M.marche = 0; M.vitesse = 0; }
+        physDeplacer(&M.x, &M.z, vx / (l > 1 ? l : 1) * v * dt, vz / (l > 1 ? l : 1) * v * dt, 0.24f);
+        M.marche += dt * (M.course ? 15 : 11); M.vitesse = v;
+    } else { M.marche = 0; M.vitesse = 0; M.course = 0; }
+    M.y = physHauteur(M.y, M.x, M.z, dt);
     /* la trace pour l'Animone qui suit */
-    V3 p = v3(M.x, hauteurSol(M.x, M.z), M.z);
+    V3 p = v3(M.x, M.y, M.z);
     if (!M.ntrace || vlen(vsub(p, M.trace[M.ntrace - 1])) > 0.08f) {
         if (M.ntrace == 64) { memmove(M.trace, M.trace + 1, sizeof(V3) * 63); M.ntrace = 63; }
         M.trace[M.ntrace++] = p;
@@ -151,7 +153,7 @@ static void mondeDessiner3D(void) {
     M4 proj = m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
     scene3D(vue, proj, oeil, a);
     dessinerCarte();
-    dessinerPerso(&JOUEUR, v3(M.x, hauteurSol(M.x, M.z), M.z), M.angle, M.marche, TEMPS);
+    dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
     int t = premierDebout(); if (t < 0) t = 0;
     if (P.n) {
         Espece *e = &ESP[P.equipe[t].esp]; float k = 0.62f * e->echelle, bob = M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;

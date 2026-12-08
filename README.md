@@ -11,7 +11,10 @@ viennent de son contenu, passés en 3D.
   barrières, lampadaires, maisons et laboratoire. On passe d'une carte à l'autre par les chemins.
 - **5 Animones** en modèles 3D (formes simples, faites en code) : Trèflin, Braisou, Bulloutre, Pioupette, Lucioly.
 - **Écran titre**, choix du premier Animone parmi les trois de départ.
-- **Exploration** : on marche dans le sens de la caméra, la caméra tourne autour du joueur, l'Animone de tête suit.
+- **Exploration** : on marche ou on court dans le sens de la caméra, l'Animone de tête suit. On bute contre les arbres,
+  les maisons et l'eau en glissant le long, et on monte les petites marches.
+- **Caméra** : derrière le joueur à 6 m et 35° de haut, elle tourne autour de lui, zoome en 3 crans (4, 6, 9 m),
+  revient derrière lui sur demande et se rapproche quand un arbre ou une maison la cache.
 - **Habitants** : on leur parle (A). Mamie Rose soigne l'équipe.
 - **Rencontres** dans les hautes herbes, **combats** en 3D (attaques avec les types d'Animone, efficacité, baisse de stats),
   **Bulle** pour attraper, changer d'Animone, fuir, expérience et niveaux, nouvelles attaques.
@@ -23,6 +26,9 @@ viennent de son contenu, passés en 3D.
 |---|---|---|---|
 | Marcher | stick gauche, croix | flèches ou ZQSD/WASD | glisser à gauche de l'écran |
 | Tourner la caméra | stick droit, L / R | Q / E | glisser à droite de l'écran |
+| Courir | garder B, ou stick poussé à fond | Maj | pousser le doigt loin |
+| Recentrer la caméra | ZR | C | double toucher à droite |
+| Zoom (3 crans) | clic du stick droit | R, molette | |
 | Parler, valider | A | Entrée, Espace | bouton A, toucher |
 | Retour | B | Échap, Retour arrière | toucher en dehors |
 | Menu | + ou X | M ou Tab | bouton Menu |
@@ -38,6 +44,7 @@ viennent de son contenu, passés en 3D.
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
+| `source/physique.h`, `camera.h` | Collisions du joueur avec le décor (cercle contre cases, glissement, marches) ; caméra d'exploration |
 | `source/combat.h`, `ecrans.h` | Les combats, l'écran titre et le choix du premier Animone |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
 | `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `cartes/*.json`, `police/` |

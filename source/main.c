@@ -11,6 +11,8 @@
 #include "contenu.h"
 #include "jeu.h"
 #include "carte.h"
+#include "physique.h"
+#include "camera.h"
 #include "monde.h"
 #include "combat.h"
 #include "ecrans.h"

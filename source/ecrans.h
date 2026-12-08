@@ -16,7 +16,7 @@ static void commencer(int esp) {
     P.bulles = (int)jnum(d, "bulles", 10);
     P.equipe[0] = nouveauMon(esp, (int)jnum(d, "niveau", 5)); P.n = 1;
     P.vus[esp] = P.attrapes[esp] = 1;
-    memset(&M, 0, sizeof M); M.camDist = 7.5f; M.camAngle = 0.5f;
+    memset(&M, 0, sizeof M); M.camAngle = 0.5f;
     const char *carte = jstr(d, "carte", "bourg-trefle");
     carteCharger(carte);
     mondeEntrer(carte, C.aDepart ? C.departX : C.L / 2.f, C.aDepart ? C.departZ : C.H / 2.f);
@@ -25,7 +25,7 @@ static void commencer(int esp) {
 }
 static void continuer(void) {
     if (!charger()) { nouvellePartie(); return; }
-    memset(&M, 0, sizeof M); M.camDist = 7.5f; M.camAngle = 0.5f;
+    memset(&M, 0, sizeof M); M.camAngle = 0.5f;
     C.id[0] = 0;
     mondeEntrer(P.carte, P.x, P.z); M.angle = P.angle;
 }
