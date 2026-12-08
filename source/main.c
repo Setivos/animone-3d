@@ -8,6 +8,7 @@
 #include "texte.h"
 #include "entrees.h"
 #include "modele.h"
+#include "image.h"
 #include "contenu.h"
 #include "jeu.h"
 #include "carte.h"
@@ -37,10 +38,14 @@ int main(int argc, char **argv) {
     SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1;
-    renduInit(); texteInit(); carteInit(); contenuCharger();
+    renduInit(); imageInit(); texteInit(); carteInit(); contenuCharger();
     cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
     JOUEUR = construirePerso(couleurHex(jstr(jo, "cheveux", "#6b3b1f")), couleurHex(jstr(jo, "habit", "#4f7d3c")));
     if (NESP == 0) SDL_Log("Aucun Animone : le dossier du contenu est-il là ? (%s)", CONTENU);
+#if !defined(__SWITCH__) && !defined(__ANDROID__)
+    const char *icones = getenv("ANIMONE3D_ICONES");   /* tools/icones.sh : les images 2D rendues depuis les modèles */
+    if (icones && *icones) { int n = iconesEcrire(icones); SDL_Log("%d icône(s) écrite(s) dans %s", n, icones); SDL_Quit(); return n ? 0 : 1; }
+#endif
     titreEntrer();
     Uint64 avant = SDL_GetPerformanceCounter();
     int images = 0;
@@ -52,6 +57,7 @@ int main(int argc, char **argv) {
         float dt = (float)(maint - avant) / SDL_GetPerformanceFrequency(); avant = maint;
         if (dt > 0.05f || AUTOTEST) dt = AUTOTEST ? 1 / 30.f : 0.05f;
         TEMPS += dt; images++;
+        STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS);
         if (AUTOTEST && autotestMaj(dt)) break;
         SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
         glViewport(0, 0, ECR_L, ECR_H);

@@ -12,8 +12,10 @@
 typedef struct { char nom[32]; int parent; V3 t, s; float q[4]; M4 inv; } Os;       /* la pose de repos d'un os */
 typedef struct { int os, chemin, n, marche; float *temps, *val; } Canal;            /* chemin : 0 translation, 1 rotation, 2 échelle */
 typedef struct { char nom[32]; float duree; int boucle, ncanaux; Canal *canaux; } Anim;
+#define LOD_MAX 3
 typedef struct {
     Mesh mesh; int peau;            /* peau : le maillage suit les os (18 flottants par sommet) */
+    Mesh lod[LOD_MAX - 1]; int nlod; int trianglesLod[LOD_MAX];   /* niveaux de détail 1 et 2 (MSFT_lod) */
     Os os[OS_MAX]; int nos;
     Anim *anims; int nanims;
     int triangles; char famille[32];
@@ -24,7 +26,8 @@ static void modeleLiberer(Modele *m) {
         for (int c = 0; c < m->anims[i].ncanaux; c++) { free(m->anims[i].canaux[c].temps); free(m->anims[i].canaux[c].val); }
         free(m->anims[i].canaux);
     }
-    free(m->anims); liberer(&m->mesh); memset(m, 0, sizeof *m);
+    free(m->anims); liberer(&m->mesh); for (int i = 0; i < m->nlod; i++) liberer(&m->lod[i]);
+    memset(m, 0, sizeof *m);
 }
 
 /* ---- lecture du .glb ---- */
@@ -32,6 +35,7 @@ typedef struct {
     cJSON *doc;
     const unsigned char *bin; size_t nbin;
     int triangles, peau;            /* peau : le nœud qui porte skins[0], sinon -1 */
+    int lodDe;                      /* le nœud qui a l'extension MSFT_lod, sinon -1 */
     float *v; int n, cap;           /* les sommets lus, 18 flottants chacun */
     char erreur[120];
 } Glb;
@@ -161,6 +165,7 @@ static int glbNoeud(Glb *g, int idx, M4 parent, int profondeur) {
     M4 m = m4mul(parent, glbLocale(n));
     int avecPeau = glbEntier(n, "skin", -1) == 0;
     if (avecPeau) g->peau = idx;
+    if (g->lodDe < 0 && cJSON_GetObjectItem(cJSON_GetObjectItem(n, "extensions"), "MSFT_lod")) g->lodDe = idx;
     cJSON *mesh = glbItem(cJSON_GetObjectItem(g->doc, "meshes"), glbEntier(n, "mesh", -1)), *p;
     cJSON_ArrayForEach(p, cJSON_GetObjectItem(mesh, "primitives")) if (!glbPrimitive(g, p, m, avecPeau)) return 0;
     cJSON_ArrayForEach(p, cJSON_GetObjectItem(n, "children")) if (!cJSON_IsNumber(p) || !glbNoeud(g, p->valueint, m, profondeur + 1)) return 0;
@@ -169,7 +174,7 @@ static int glbNoeud(Glb *g, int idx, M4 parent, int profondeur) {
 
 /* ouvre un .glb : en-tête, JSON, binaire ; renvoie le fichier, à rendre avec glbFermer */
 static unsigned char *glbOuvrir(const char *nom, Glb *g) {
-    memset(g, 0, sizeof *g); g->peau = -1;
+    memset(g, 0, sizeof *g); g->peau = -1; g->lodDe = -1;
     size_t n = 0; unsigned char *f = (unsigned char *)lireContenu(nom, &n);
     if (!f) { glbErreur(g, "fichier absent"); return NULL; }
     Uint32 h[5] = {0};
@@ -282,6 +287,14 @@ static void glbAnims(Glb *g, Modele *m) {
     }
 }
 
+/* les sommets lus vers la carte graphique : 18 flottants avec peau, sinon le format à 10 flottants de rendu.h */
+static Mesh glbEnvoyer(Glb *g, int peau) {
+    Mesh m = {0, g->n};
+    if (!peau) for (int i = 0; i < g->n; i++) memmove(g->v + (size_t)i * 10, g->v + (size_t)i * 18, sizeof(float) * 10);
+    glGenBuffers(1, &m.vbo); glBindBuffer(GL_ARRAY_BUFFER, m.vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * (peau ? 18 : 10) * g->n, g->v, GL_STATIC_DRAW);
+    return m;
+}
 /* lit contenu/<nom> ; renvoie le nombre de triangles, 0 si le fichier manque ou n'est pas lisible */
 static int modeleCharger(const char *nom, Modele *m) {
     memset(m, 0, sizeof *m);
@@ -294,12 +307,15 @@ static int modeleCharger(const char *nom, Modele *m) {
         if (f) SDL_Log("modèle %s : %s", nom, g.erreur);
         glbFermer(&g, f); modeleLiberer(m); return 0;
     }
-    m->triangles = g.triangles;
-    glGenBuffers(1, &m->mesh.vbo); glBindBuffer(GL_ARRAY_BUFFER, m->mesh.vbo); m->mesh.n = g.n;
-    if (m->peau) glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 18 * g.n, g.v, GL_STATIC_DRAW);
-    else {   /* sans peau : le format à 10 flottants de rendu.h */
-        for (int i = 0; i < g.n; i++) memmove(g.v + (size_t)i * 10, g.v + (size_t)i * 18, sizeof(float) * 10);
-        glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 10 * g.n, g.v, GL_STATIC_DRAW);
+    m->triangles = m->trianglesLod[0] = g.triangles;
+    m->mesh = glbEnvoyer(&g, m->peau);
+    /* les niveaux de détail : les nœuds de MSFT_lod, du plus fin au plus simple */
+    cJSON *ids = cJSON_GetObjectItem(cJSON_GetObjectItem(cJSON_GetObjectItem(glbItem(cJSON_GetObjectItem(g.doc, "nodes"), g.lodDe), "extensions"), "MSFT_lod"), "ids"), *id;
+    cJSON_ArrayForEach(id, ids) if (m->nlod < LOD_MAX - 1 && cJSON_IsNumber(id)) {
+        g.n = 0; g.triangles = 0;
+        if (!glbNoeud(&g, id->valueint, m4id(), 0) || !g.triangles) { SDL_Log("modèle %s : niveau de détail illisible (%s)", nom, g.erreur); g.erreur[0] = 0; break; }
+        m->trianglesLod[m->nlod + 1] = g.triangles;
+        m->lod[m->nlod++] = glbEnvoyer(&g, m->peau);
     }
     glbFermer(&g, f);
     /* puis celles de la famille (squelettes3d/<famille>.glb), par le nom des os */
@@ -378,11 +394,16 @@ static int lecteurFini(const Lecteur *l, const Modele *m) {
 }
 static const char *lecteurNom(const Lecteur *l, const Modele *m) { return l->anim >= 0 && l->anim < m->nanims ? m->anims[l->anim].nom : ""; }
 
-static void dessinerModele(const Modele *m, M4 monde, const Lecteur *l, float r, float g, float b, float alpha) {
-    if (!m->peau) { dessiner(&m->mesh, monde, r, g, b, alpha); return; }
+/* le niveau de détail selon la distance à la caméra (en mètres) : LOD 1 sur la carte, LOD 2 au-delà de 14 m */
+static int lodPourDistance(float d) { return d > 14 ? 2 : 1; }
+/* niveau : 0 (combat, gros plan), 1 (carte), 2 (loin) ; s'il n'existe pas, le plus proche qui existe */
+static void dessinerModele(const Modele *m, M4 monde, const Lecteur *l, int niveau, float r, float g, float b, float alpha) {
+    if (niveau > m->nlod) niveau = m->nlod;
+    const Mesh *me = niveau > 0 ? &m->lod[niveau - 1] : &m->mesh;
+    if (!m->peau) { dessiner(me, monde, r, g, b, alpha); return; }
     Pose p; float lignes[OS_MAX * 12];
     animPose(m, l ? l->anim : -1, l ? l->t : 0, &p);
     if (l && l->fondu < FONDU && l->avant >= 0) { Pose q, mel; animPose(m, l->avant, l->tAvant, &q); poseMelanger(m, &mel, &q, &p, l->fondu / FONDU); p = mel; }
     poseMatrices(m, &p, lignes, NULL);
-    dessinerOs(&m->mesh, monde, lignes, m->nos, r, g, b, alpha);
+    dessinerOs(me, monde, lignes, m->nos, r, g, b, alpha);
 }

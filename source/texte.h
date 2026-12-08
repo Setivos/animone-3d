@@ -132,7 +132,7 @@ static void fin2D(void) {
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 32, (void *)0);
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 32, (void *)8);
     glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 32, (void *)16);
-    glDrawArrays(GL_TRIANGLES, 0, LOT_N);
+    glDrawArrays(GL_TRIANGLES, 0, LOT_N); STATS.appels++; STATS.triangles += LOT_N / 3;
     glDisable(GL_BLEND); LOT_N = 0;
 }
 /* le ciel : un dégradé dessiné avant la 3D */

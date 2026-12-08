@@ -15,6 +15,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Après avoir changé les formes d'un Animone, relancer `python3 tools/gen_animone3d.py`.
 - Squelettes : un par famille (`squelette` dans la fiche), 12 animations partagées dans `contenu/squelettes3d/<famille>.glb`,
   reliées aux os par leur nom. La capture `12-animations` du scénario montre toutes les animations de tous les Animones.
+- Niveaux de détail : 3 maillages par `.glb` (extension `MSFT_lod`). Repli 2D : `contenu/animones2d/<id>.png`,
+  refaites par `tools/icones.sh` après un changement de modèle. Les cartes sont découpées en blocs de 8 m (champ de vision).
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
 - L'APK est signée avec `android/debug.keystore` (clé de test, mot de passe « android ») pour s'installer par-dessus l'ancienne.
 

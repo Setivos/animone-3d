@@ -13,6 +13,7 @@ typedef struct {
     int pv, atq, def, vit, capture, xp;
     AttNiveau att[12]; int natt;
     float echelle; Modele modele;
+    Image image;            /* animones2d/<id>.png : le repli 2D si le modèle manque (et plus tard les icônes) */
     int glb, triangles;     /* modèle lu dans animones3d/<id>.glb (sinon : formes simples du .json) */
 } Espece;
 
@@ -64,6 +65,12 @@ static void construireModele(Constr *c, cJSON *modele, M4 base) {
     }
 }
 
+/* un Animone dans la scène : son modèle 3D, sinon son image 2D sur un panneau (repli), à la place et à la taille de m */
+static void dessinerEspece(const Espece *e, M4 m, const Lecteur *l, int niveau, float r, float g, float b, float a) {
+    if (e->modele.mesh.n) { dessinerModele(&e->modele, m, l, niveau, r, g, b, a); return; }
+    float h = vlen(v3(m.m[4], m.m[5], m.m[6]));   /* la taille : l'échelle de l'axe vertical (le modèle fait environ 1 m) */
+    dessinerPanneau(&e->image, v3(m.m[12], m.m[13], m.m[14]), h * 1.1f, r, g, b, a);
+}
 static void contenuCharger(void) {
     cJSON *t = lireJSON("types.json"), *o;
     if (t) {
@@ -108,7 +115,11 @@ static void contenuCharger(void) {
             /* le modèle : animones3d/<id>.glb, sinon les formes simples du .json */
             char g[80]; snprintf(g, sizeof g, "animones3d/%s.glb", e->id);
             e->triangles = modeleCharger(g, &e->modele); e->glb = e->triangles > 0;
-            if (!e->glb) { Constr c = {0}; construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->triangles = c.n / 3; e->modele.mesh = envoyer(&c); }
+            if (!e->glb && cJSON_GetArraySize(cJSON_GetObjectItem(j, "modele")) > 0) {
+                Constr c = {0}; construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->triangles = c.n / 3; e->modele.mesh = envoyer(&c);
+            }
+            snprintf(g, sizeof g, "animones2d/%s.png", e->id); e->image = imageCharger(g);
+            if (!e->modele.mesh.n && !e->image.tex) SDL_Log("%s : ni modèle 3D, ni image 2D", e->id);
             cJSON_Delete(j);
         }
         cJSON_Delete(liste);
