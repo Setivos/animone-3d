@@ -1,0 +1,84 @@
+{
+ "nom": "Vieux Moulin",
+ "largeur": 7,
+ "hauteur": 6,
+ "sol": [
+  "GGGGGGG",
+  "GGGGGGG",
+  "GGGGGGG",
+  "GGGGGGG",
+  "GGGGGGG",
+  "GGGBGGG"
+ ],
+ "hauteurs": [
+  "1111111",
+  "1111111",
+  "1111111",
+  "1111111",
+  "1111111",
+  "1111111"
+ ],
+ "decor": [
+  {
+   "type": "sacs-farine",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "sacs-farine",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "meule",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "cordages",
+   "x": 0,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "sacs-farine": {
+   "bloque": 1
+  },
+  "meule": {
+   "bloque": 1
+  },
+  "cordages": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Papi Gustave",
+   "x": 5.0,
+   "y": 3.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Zzz... Zzz...",
+    "... Hein ? Le moulin ? Il est gelé jusqu'au printemps. Zzz..."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "village-des-neiges",
+   "vx": 4,
+   "vy": 15,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#efe2cc"
+}

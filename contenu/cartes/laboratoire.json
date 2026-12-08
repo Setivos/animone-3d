@@ -1,0 +1,156 @@
+{
+ "nom": "Laboratoire du Professeur",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "qqqqqqqqq",
+  "qqqqqqqqq",
+  "qqqqqqqqq",
+  "qqqqqqqqq",
+  "qqqqqqqqq",
+  "qqqqqqqqq",
+  "qqqqBqqqq"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "bibliotheque",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "tableau",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "machine",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "machine",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "table",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "table",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "decors": {
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "tableau": {
+   "bloque": 1
+  },
+  "machine": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Professeur Tilleul",
+   "x": 4.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bonjour ! Je suis le professeur Tilleul.",
+    "Les Animones sont de petites créatures très gentilles qui vivent tout autour de nous.",
+    "Reviens me voir quand tu veux : je regarderai ton Animopédia."
+   ]
+  },
+  {
+   "nom": "Assistant Basile",
+   "x": 7.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Les machines du professeur mesurent l'amitié des Animones.",
+    "Plus tu te promènes avec eux, plus ils t'aiment !"
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 3.0,
+   "y": 0.0,
+   "panneau": true,
+   "texte": [
+    "Le tableau est couvert de dessins d'Animones et de flèches.",
+    "« Goutelette + beaucoup d'amitié = Ondine » !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "bourg-trefle",
+   "vx": 4,
+   "vy": 5,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e6eefa"
+}

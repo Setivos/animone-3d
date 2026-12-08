@@ -11,6 +11,9 @@ viennent de son contenu, passés en 3D.
   Terrain en blocs avec des hauteurs, eau (mare, mer, marais) en creux, lave, une cinquantaine de décors (arbres, cactus,
   cristaux, bambous, statues…) et une trentaine de bâtiments dessinés d'après leur nom, entrées de grottes, panneaux à lire.
   Chaque carte a son ambiance (forêt, grotte, neige, désert, volcan, marais, mer, nuages). On passe d'une carte à l'autre par les chemins.
+- **34 intérieurs** : maisons, boutiques, nids, arènes, salles, moulins, phare, temple… On y entre par la porte des bâtiments.
+  Une quarantaine de meubles en 3D (lit, bibliothèque, cheminée, comptoir, aquarium, trône…), tournés dos au mur ; les murs
+  entre la caméra et la pièce ne sont pas dessinés (comme une maison de poupée).
 - **10 Animones** en modèles 3D (formes simples, faites en code) : Trèflin, Braisou, Bulloutre, Pioupette, Lucioly,
   Mimouton, Champichou, Zapinou, Goutelette, Galetou. Ils s'attrapent tous sur la Route 1 et au Bois des Lucioles.
 - **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte).
@@ -146,8 +149,8 @@ Sur la console, le bouton **−** affiche les images par seconde (en vert à par
 ## Lot 2 : la Vallée de Trèfle
 
 Les cartes viennent d'Animone : `python3 tools/convertir_cartes.py <contenu d'Animone> --vallee` convertit toutes les
-cartes extérieures de la région 1 (`monde.json`). Les sols, décors et bâtiments gardent leur nom d'Animone ; la carte dit
+cartes extérieures de la région 1 (`monde.json`), puis tous les intérieurs qu'on atteint par leurs portes (65 cartes). Les sols, décors et bâtiments gardent leur nom d'Animone ; la carte dit
 lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), et `source/decors.h` dessine chaque nom
-(un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 31 cartes, vérifie que chaque passage
+(un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 65 cartes, vérifie que chaque passage
 mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
-et prend les captures `15-desert` à `19-volcan`.
+prend les captures `15-desert` à `21-arene`, puis entre chez Mamie Rose par la porte et ressort.

@@ -8,7 +8,7 @@
 #define CARTE_MAX 64
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 typedef struct { char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps; } Habitant;
-typedef struct { int x, y; char carte[40]; int vx, vy; } Passage;
+typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; } Passage;
 typedef struct { int esp, min, max, poids; } Rencontre;
 typedef struct {
     char id[40], nom[48];
@@ -23,6 +23,7 @@ typedef struct {
     Mesh eau;
     Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb; int lucioles;
+    int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
 } Carte;
 static Carte C;
 static Mesh JAMBE, LUCIOLE;
@@ -108,6 +109,7 @@ static int estDecor(int x, int y, const char *type, char (*types)[CARTE_MAX][24]
 static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*types)[CARTE_MAX][24]);
 static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][24]) {
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
+    if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
     if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
     else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
     else if (!strcmp(t, "sapin")) decorSapin(c, p, x, y);
@@ -193,10 +195,33 @@ static Ambiance ambianceDe(const char *id, const char *nom) {
     return a;
 }
 
+/* les murs d'un intérieur, autour de la carte, avec une ouverture à chaque porte */
+static int estPorte(int k, int i) {
+    static const char *cote[4] = {"y-", "y+", "x-", "x+"};
+    for (int n = 0; n < C.npass; n++) if (!strcmp(C.pass[n].porte, cote[k]) && (k < 2 ? C.pass[n].x : C.pass[n].y) == i) return 1;
+    return 0;
+}
+static void construireMurs(void) {
+    V3 plinthe = vmul(C.mur, .6f), haut = vmul(C.mur, .85f);
+    for (int k = 0; k < 4; k++) {
+        Constr c = {0}; int n = k < 2 ? C.L : C.H;
+        for (int i = -1; i <= n; i++) {
+            float a = i + .5f, e = k == 0 || k == 2 ? -.1f : (k == 1 ? C.H : C.L) + .1f;
+            V3 centre = k < 2 ? v3(a, 0, e) : v3(e, 0, a), demi = k < 2 ? v3(.5f, 0, .1f) : v3(.1f, 0, .5f);
+            int porte = i >= 0 && i < n && estPorte(k, i);
+            #define MORCEAU(y0, y1, col) cBoite(&c, transfo(v3(centre.x, ((y0) + (y1)) / 2, centre.z), v3(0, 0, 0), v3(demi.x, ((y1) - (y0)) / 2, demi.z)), col, 0)
+            if (porte) { MORCEAU(1.5f, 2.2f, C.mur); continue; }   /* au-dessus de la porte */
+            MORCEAU(-.4f, .12f, plinthe); MORCEAU(.12f, 1.9f, C.mur); MORCEAU(1.9f, 2.2f, haut);
+            #undef MORCEAU
+        }
+        C.murs[k] = envoyer(&c);
+    }
+}
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     cJSON *j = lireJSON(nom); if (!j) return 0;
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
+    for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int i = 0; i < C.npnj; i++) liberer(&C.pnj[i].corps);
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
@@ -204,6 +229,7 @@ static int carteCharger(const char *id) {
     C.taux = (int)jnum(j, "taux", 12);
     char amb[16]; snprintf(amb, sizeof amb, "%s", jstr(j, "ambiance", strstr(id, "bois") ? "foret" : "jour"));
     C.lucioles = !strcmp(amb, "foret");
+    C.interieur = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); C.mur = couleurHex(jstr(j, "mur", "#efe0c4"));
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
         for (int x = 0; x < C.L; x++) {
@@ -247,7 +273,7 @@ static int carteCharger(const char *id) {
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) {
         float h = hauteurNiv(C.niv[y][x]);
         V3 col = varier(couleurSol(C.sol[y][x]), x, y, .08f);
-        if (((x + y) & 1) && !solEau(C.sol[y][x])) col = vmul(col, .97f);
+        if (((x + y) & 1) && !solEau(C.sol[y][x])) col = vmul(col, C.sol[y][x] == 'J' ? .45f : .97f);   /* J : le damier */
         cQuad(&ct, v3(x, h, y + 1), v3(x + 1, h, y + 1), v3(x + 1, h, y), v3(x, h, y), col, 0);
         if (C.sol[y][x] == ',' && hachef(x, y, 6) < .6f) {   /* l'herbe fleurie : quelques fleurs légères (des cartes en ont des centaines de cases) */
             V3 fc = hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a");
@@ -293,7 +319,7 @@ static int carteCharger(const char *id) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "passages")) if (C.npass < MAX_PASS) {
         Passage *p = &C.pass[C.npass++];
         p->x = (int)jnum(o, "x", 0); p->y = (int)jnum(o, "y", 0); p->vx = (int)jnum(o, "vx", 0); p->vy = (int)jnum(o, "vy", 0);
-        snprintf(p->carte, sizeof p->carte, "%s", jstr(o, "carte", ""));
+        snprintf(p->carte, sizeof p->carte, "%s", jstr(o, "carte", "")); snprintf(p->porte, sizeof p->porte, "%s", jstr(o, "porte", ""));
         if (p->x >= 0 && p->y >= 0 && p->x < C.L && p->y < C.H) C.bloque[p->y][p->x] = 0;
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "rencontres")) if (C.nrenc < MAX_RENC) {
@@ -307,12 +333,17 @@ static int carteCharger(const char *id) {
     cJSON *dep = cJSON_GetObjectItem(j, "depart");
     if (cJSON_IsArray(dep)) { C.aDepart = 1; C.departX = (float)cJSON_GetArrayItem(dep, 0)->valuedouble + .5f; C.departZ = (float)cJSON_GetArrayItem(dep, 1)->valuedouble + .5f; }
     C.amb = ambianceDe(id, amb);
+    if (C.interieur) { ambianceInterieur(&C.amb, C.mur); construireMurs(); }
     cJSON_Delete(j);
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
     return 1;
 }
 static void dessinerCarte(void) {
     STATS.blocs += C.nblocs;
+    if (C.interieur) {     /* une maison de poupée : le mur entre la caméra et la pièce n'est pas dessiné */
+        int cache[4] = {CAM.z < 0, CAM.z > C.H, CAM.x < 0, CAM.x > C.L};
+        for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
+    }
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
     for (int i = 0; i < C.npnj; i++) if (!C.pnj[i].panneau) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
     if (C.lucioles) for (int i = 0; i < 40; i++) {

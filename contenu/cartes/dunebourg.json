@@ -795,6 +795,41 @@
    "carte": "oasis-palmeraie",
    "vx": 20,
    "vy": 10
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-dunebourg",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-dunebourg",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-dunebourg",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-dunebourg",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "salle-dunebourg",
+   "vx": 4,
+   "vy": 6
   }
  ],
  "ambiance": "desert",

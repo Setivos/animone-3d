@@ -884,6 +884,41 @@
    "carte": "route-1",
    "vx": 8,
    "vy": 28
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "laboratoire",
+   "vx": 4,
+   "vy": 6
+  },
+  {
+   "x": 18,
+   "y": 13,
+   "carte": "nid-douillet",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "carte": "maison-rose",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 4,
+   "y": 16,
+   "carte": "boutique",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "carte": "ranch",
+   "vx": 12,
+   "vy": 6
   }
  ],
  "ambiance": "jour",

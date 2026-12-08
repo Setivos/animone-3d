@@ -1,0 +1,128 @@
+{
+ "nom": "Boutique de Pistache",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjBjjj"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "etagere-pots",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "comptoir",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 7,
+   "y": 4
+  }
+ ],
+ "decors": {
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Marchand Pistache",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bienvenue à la petite boutique !",
+    "J'ai tout ce qu'il faut pour prendre soin de tes Animones."
+   ]
+  },
+  {
+   "nom": "Capucine",
+   "x": 6.0,
+   "y": 2.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Bonjour ! Je vends des graines pour ton jardin et des meubles pour ta maison."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "bourg-trefle",
+   "vx": 4,
+   "vy": 16,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e3f4e1"
+}

@@ -592,6 +592,41 @@
    "carte": "desert-dore",
    "vx": 19,
    "vy": 1
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "carte": "phare-port-bleu",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "carte": "maison-port",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "carte": "boutique-port",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "carte": "nid-port-bleu",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 18,
+   "y": 15,
+   "carte": "arene-port-bleu",
+   "vx": 4,
+   "vy": 11
   }
  ],
  "ambiance": "mer",

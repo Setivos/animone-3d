@@ -1,0 +1,90 @@
+{
+ "nom": "Serre aux Graines",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjBjjj"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "bac-plantes",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "bonsai",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "bac-plantes",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "bac-plantes": {
+   "bloque": 1
+  },
+  "bonsai": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Jardinière Rose",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Des graines rares pour ton jardin !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "serres-fleuries",
+   "vx": 6,
+   "vy": 7,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8f8e0"
+}

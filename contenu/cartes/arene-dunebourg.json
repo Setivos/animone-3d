@@ -1,0 +1,266 @@
+{
+ "nom": "Arène de Dunebourg",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "UUUUUUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUVUUUU",
+  "UUUUBUUUU"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "cactus": {
+   "bloque": 1
+  },
+  "palmier": {
+   "bloque": 1
+  },
+  "colonne": {
+   "bloque": 1
+  },
+  "herbes-desert": {
+   "herbe": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Champion Soraya",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Le sable brûle, et mes Animones aussi !",
+    "Je suis Soraya. Tu vas fondre !"
+   ]
+  },
+  {
+   "nom": "Apprenti Nathan",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ]
+  },
+  {
+   "nom": "Apprentie Sacha",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ]
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d6fa8",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Flamme.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "dunebourg",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffe2c4"
+}

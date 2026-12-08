@@ -1,0 +1,266 @@
+{
+ "nom": "Arène de Village des Neiges",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "FFFFFFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFyFFFF",
+  "FFFFBFFFF"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "bonhomme-de-neige",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "herbes-neige",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "bonhomme-de-neige",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "glacons",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "herbes-neige",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "bonhomme-de-neige",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "herbes-neige",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "bonhomme-de-neige",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "herbes-neige",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "sapin-enneige": {
+   "bloque": 1
+  },
+  "bonhomme-de-neige": {
+   "bloque": 1
+  },
+  "glacons": {
+   "bloque": 1
+  },
+  "herbes-neige": {
+   "herbe": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Championne Freya",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Bienvenue dans le froid. Je suis Freya.",
+    "Le vent du nord n'a pitié de personne !"
+   ]
+  },
+  {
+   "nom": "Apprenti Capucine",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ]
+  },
+  {
+   "nom": "Apprentie Mila",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ]
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Brise.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "village-des-neiges",
+   "vx": 16,
+   "vy": 16,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#eaf3ff"
+}

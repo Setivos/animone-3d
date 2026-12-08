@@ -1,0 +1,111 @@
+{
+ "nom": "Maison du Marin",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbBbbbb"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "cuisiniere",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "aquarium",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "lit",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "table",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "canape",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "cuisiniere": {
+   "bloque": 1
+  },
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "aquarium": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "lit": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Mousse Timéo",
+   "x": 5.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Plus tard, je serai capitaine, comme Yann !",
+    "Il paraît qu'un Krakadoux géant dort au large de la Côte du Phare..."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "port-bleu",
+   "vx": 5,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e3f0ff"
+}

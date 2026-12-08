@@ -1573,6 +1573,13 @@
    "carte": "tour-des-defis",
    "vx": 5,
    "vy": 8
+  },
+  {
+   "x": 16,
+   "y": 9,
+   "carte": "chateau-nuages",
+   "vx": 5,
+   "vy": 8
   }
  ],
  "ambiance": "nuages",

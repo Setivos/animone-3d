@@ -3461,6 +3461,20 @@
    "carte": "clairiere-fees",
    "vx": 11,
    "vy": 1
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "carte": "serre-ouest",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 14,
+   "y": 7,
+   "carte": "serre-est",
+   "vx": 3,
+   "vy": 5
   }
  ],
  "ambiance": "jour",

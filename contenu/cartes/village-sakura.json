@@ -839,6 +839,34 @@
    "carte": "col-des-neiges",
    "vx": 16,
    "vy": 35
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "carte": "pagode-sakura",
+   "vx": 4,
+   "vy": 6
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "carte": "maison-the",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "carte": "nid-sakura",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 16,
+   "y": 16,
+   "carte": "arene-village-sakura",
+   "vx": 4,
+   "vy": 11
   }
  ],
  "ambiance": "jour",

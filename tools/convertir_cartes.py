@@ -17,8 +17,17 @@ src = sys.argv[1]
 noms = sys.argv[2:]
 if noms == ['--vallee']:      # la région 1 de monde.json : les cartes du dehors (les intérieurs ont un « parent »)
     zones = json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))['zones']
-    noms = [z['carte'] for z in zones if z.get('region') == 1 and not z.get('parent')
+    noms = [z["carte"] for z in zones if z.get('region') == 1 and not z.get('parent')
             and not z['carte'].startswith('test-') and z['carte'] != 'village-joueurs']   # le Village des Joueurs : lot 3
+    # puis les intérieurs : tout ce qu'on atteint par une porte (teleport) depuis ces cartes, sauf le Village des Joueurs
+    def portes(n):
+        m = json.load(open(os.path.join(src, 'cartes', n + '.tmj'), encoding='utf-8'))
+        return [{q['name']: q['value'] for q in o.get('properties', [])}.get('carte') for l in m['layers'] for o in l.get('objects', []) if o['type'] == 'teleport']
+    a_voir = list(noms)
+    while a_voir:
+        for c in portes(a_voir.pop()):
+            if c and c not in noms and c != 'village-joueurs' and os.path.exists(os.path.join(src, 'cartes', c + '.tmj')):
+                noms.append(c); a_voir.append(c)
 
 # le sol : un caractère par nom de tuile (le même tableau dans source/carte.h, couleurSol)
 SOL_CAR = {'herbe': '.', 'herbe-fleurie': ',', 'chemin': '=', 'sable': ':', 'eau': '~', 'eau-claire': '~', 'dalles': '#',
@@ -26,7 +35,12 @@ SOL_CAR = {'herbe': '.', 'herbe-fleurie': ',', 'chemin': '=', 'sable': ':', 'eau
            'glace': 'i', 'sable-desert': 'd', 'paves': 'P', 'terre-rouge': 'r', 'roche-volcanique': 'v', 'lave': 'l',
            'marais': 'M', 'mousse': 'o', 'sable-ratisse': 'z', 'eau-marais': 'w', 'herbe-petales': 'h', 'pave-sombre': 'S',
            'metal': 'x', 'rouille': 'u', 'cendre': 'e', 'herbe-morte': 'k', 'terre-noire': 'T', 'eau-sombre': 'W',
-           'neon': 'N', 'mousse-noire': 'O', 'rail': 'R'}
+           'neon': 'N', 'mousse-noire': 'O', 'rail': 'R',
+           # les sols des intérieurs (tuiles/interieur-sol.tsj)
+           'parquet': 'a', 'parquet-clair': 'b', 'carrelage': 'j', 'carrelage-bleu': 'q', 'tapis-rose': 's', 'tapis-bleu': 'y',
+           'tapis-vert': 'A', 'paillasson': 'B', 'tatami': 'C', 'pierre': 'D', 'parquet-sombre': 'E', 'marbre': 'F',
+           'terre-battue': 'G', 'parquet-blanc': 'H', 'parquet-acajou': 'I', 'damier': 'J', 'carrelage-vert': 'K',
+           'moquette-grise': 'L', 'moquette-violette': 'Q', 'tomettes': 'U', 'tapis-noel': 'V'}
 EAU = set('~mwW')
 TUILES = {}
 def tuiles(source):
@@ -79,13 +93,14 @@ for nom in noms:
             if g >= premier: return jeu, ts.get(g - premier, {})
         return '', {}
     sol = m['layers'][0]['data']; dec = m['layers'][1]['data']
-    lignes = [''.join(SOL_CAR.get(tuile(sol[y * L + x])[1].get('nom'), '.') if sol[y * L + x] else '.' for x in range(L)) for y in range(H)]
+    interieur = bool(props.get('interieur'))
+    lignes = [''.join(SOL_CAR.get(tuile(sol[y * L + x])[1].get('nom'), 'a' if interieur else '.') if sol[y * L + x] else ('a' if interieur else '.') for x in range(L)) for y in range(H)]
     haut = []
     for y in range(H):
         r = ''
         for x in range(L):
             c = lignes[y][x]
-            r += '0' if c in EAU else ('2' if x in (0, L - 1) or y in (0, H - 1) else '1')
+            r += '0' if c in EAU else ('2' if (x in (0, L - 1) or y in (0, H - 1)) and not interieur else '1')
         haut.append(r)
     decor, maisons, entrees, decors = [], [], [], {}
     for y in range(H):
@@ -97,12 +112,14 @@ for nom in noms:
                 maisons.append({'type': t.get('nom', 'maison'), 'x': x - 1, 'y': y - 1})
             elif jeu == 'entrees.tsj':
                 entrees.append({'type': t.get('nom', 'grotte'), 'x': x, 'y': y})
-            elif jeu == 'decor.tsj' and t.get('nom'):
+            elif jeu in ('decor.tsj', 'interieur.tsj') and t.get('nom'):
                 n = nomDecor(t['nom'])
                 decor.append({'type': n, 'x': x, 'y': y})
                 d = decors.setdefault(n, {})
                 for k in ('bloque', 'herbe', 'lumiere'):
                     if t.get(k): d[k] = 1
+                if jeu == 'interieur.tsj' and not n.startswith('tapis'): d['bloque'] = 1    # les meubles bloquent (sauf les tapis)
+                if n in ('lampe', 'cheminee', 'lanterne-papier', 'autel', 'poele'): d['lumiere'] = 1
     pnj, passages, depart = [], [], None
     for o in m['layers'][2]['objects']:
         p = {q['name']: q['value'] for q in o.get('properties', [])}
@@ -118,6 +135,7 @@ for nom in noms:
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
         elif o['type'] == 'teleport' and p.get('carte') in noms:
             passages.append({'x': int(x), 'y': int(y), 'carte': p['carte'], 'vx': p['vx'], 'vy': p['vy']})
+            if interieur and p.get('porte'): passages[-1]['porte'] = p['porte']     # la porte dans le mur : y+, y-, x+, x-
         elif o['type'] == 'dresseur':     # pour l'instant, un habitant qui parle (les combats de dresseurs : plus tard dans le lot 2)
             cs = COULEURS.get(p.get('sprite', ''), ['#3a2a1a', '#c8553d'])
             pnj.append({'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
@@ -133,9 +151,10 @@ for nom in noms:
     rencontres += EN_PLUS.get(nom, [])
     out = {'nom': props.get('nom', nom), 'largeur': L, 'hauteur': H, 'sol': lignes, 'hauteurs': haut,
            'decor': decor, 'decors': decors, 'maisons': maisons, 'entrees': entrees, 'habitants': pnj, 'passages': passages,
-           'ambiance': ambiance(nom, lignes),
+           'ambiance': 'interieur' if interieur else ambiance(nom, lignes),
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
+    if interieur: out['interieur'] = True; out['mur'] = props.get('mur', '#efe0c4')
     if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')

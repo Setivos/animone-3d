@@ -4524,6 +4524,13 @@
    "carte": "crypte-sables",
    "vx": 11,
    "vy": 1
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "carte": "temple-ruines",
+   "vx": 4,
+   "vy": 8
   }
  ],
  "ambiance": "jour",

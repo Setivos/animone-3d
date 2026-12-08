@@ -1,0 +1,128 @@
+{
+ "nom": "La Pagode",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "CCCCCCCCC",
+  "CCCCCCCCC",
+  "CCCCCCCCC",
+  "CCCCCCCCC",
+  "CCCCCCCCC",
+  "CCCCCCCCC",
+  "CCCCBCCCC"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "paravent",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "paravent",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "bonsai",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "autel",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "bonsai",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "paravent",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "paravent",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "lanterne-papier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "lanterne-papier",
+   "x": 8,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "paravent": {
+   "bloque": 1
+  },
+  "bonsai": {
+   "bloque": 1
+  },
+  "autel": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "lanterne-papier": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Moine Daï",
+   "x": 2.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "La paix de la pagode... Enfin, d'habitude.",
+    "Ces gens en chapeau gris ronchonnent du matin au soir !"
+   ]
+  },
+  {
+   "nom": "Ronchonne Brumette",
+   "x": 6.0,
+   "y": 2.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Grmbl... Encore un pique-niqueur !",
+    "Le Baron a dit : pas de pique-nique, pas de soleil, pas de bonne humeur !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "village-sakura",
+   "vx": 10,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#fbe9e4"
+}

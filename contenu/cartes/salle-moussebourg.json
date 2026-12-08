@@ -1,0 +1,85 @@
+{
+ "nom": "Salle de jeux de Moussebourg",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJBJJJJ"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 4
+  }
+ ],
+ "decors": {
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Animatrice Paillette",
+   "x": 4.0,
+   "y": 5.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Bienvenue à la salle de jeux !",
+    "Chaque borne se joue seul ou à deux sur la même console.",
+    "Devant chaque borne, un pupitre montre le classement du concours de la semaine (ou de la saison), avec tous les joueurs du NAS !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "moussebourg",
+   "vx": 8,
+   "vy": 17,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffe9c8"
+}

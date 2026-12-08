@@ -684,6 +684,41 @@
    "carte": "chateau-des-nuages",
    "vx": 12,
    "vy": 22
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "carte": "chalet-olaf",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "carte": "chalet-lina",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "carte": "nid-neiges",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 4,
+   "y": 15,
+   "carte": "moulin-neiges",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 16,
+   "y": 16,
+   "carte": "arene-village-des-neiges",
+   "vx": 4,
+   "vy": 11
   }
  ],
  "ambiance": "neige",

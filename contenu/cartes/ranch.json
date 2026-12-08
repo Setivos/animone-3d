@@ -1,0 +1,520 @@
+{
+ "nom": "Ranch des Prés",
+ "largeur": 14,
+ "hauteur": 12,
+ "sol": [
+  "..............",
+  "..............",
+  "..............",
+  "..............",
+  "....~~........",
+  "....~.........",
+  ".........=====",
+  "..............",
+  "..............",
+  "..............",
+  "..............",
+  ".............."
+ ],
+ "hauteurs": [
+  "22222222222222",
+  "21111111111112",
+  "21111111111112",
+  "21111111111112",
+  "21110011111112",
+  "21110111111112",
+  "21111111111112",
+  "21111111111112",
+  "21111111111112",
+  "21111111111112",
+  "21111111111112",
+  "22222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "barriere",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "barriere",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "buisson",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "barriere",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "barriere",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "barriere",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "barriere",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "barriere",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "barriere",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "barriere",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "barriere",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "barriere",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "barriere",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "barriere",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 11
+  }
+ ],
+ "decors": {
+  "arbre": {
+   "bloque": 1
+  },
+  "barriere": {
+   "bloque": 1
+  },
+  "buisson": {
+   "bloque": 1
+  },
+  "hautes-herbes": {
+   "herbe": 1
+  },
+  "fleurs-roses": {},
+  "arbre-fleuri": {
+   "bloque": 1
+  },
+  "fleurs-jaunes": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Fermière Margot",
+   "x": 10.0,
+   "y": 5.0,
+   "cheveux": "#ece6dc",
+   "habit": "#8c3b34",
+   "texte": [
+    "Bienvenue au ranch !",
+    "Tes Animones peuvent vivre ici : ils grandissent en jouant, même quand tu n'es pas là."
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 11.0,
+   "y": 4.0,
+   "panneau": true,
+   "texte": [
+    "Ranch des Prés",
+    "Ici, les Animones grandissent au grand air."
+   ]
+  },
+  {
+   "nom": "Papi Gaston",
+   "x": 11.0,
+   "y": 8.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bienvenue à la pension !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 13,
+   "y": 6,
+   "carte": "bourg-trefle",
+   "vx": 1,
+   "vy": 9
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  6.0
+ ]
+}

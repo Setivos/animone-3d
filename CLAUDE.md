@@ -23,7 +23,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   ne pas le modifier ici, changer Animone 2D puis lancer `python3 tools/copier_regles.py`.
 - Cartes de la Vallée (lot 2) : `python3 tools/convertir_cartes.py <contenu d'Animone> --vallee`. Les noms de sols, décors et
   bâtiments d'Animone sont dessinés par `source/decors.h` (même table de sols que `SOL_CAR` du convertisseur) ; un nouveau
-  nom de décor s'y ajoute dans `decorNom`. Les étapes 38-39 du scénario visitent toutes les cartes (`CARTES_VALLEE`).
+  nom de décor s'y ajoute dans `decorNom` (un meuble d'intérieur dans `mobilier`). Les intérieurs (`"interieur": true`, `mur`)
+  sont trouvés par les portes ; leurs murs sont cachés côté caméra (`construireMurs`, `dessinerCarte`). Les étapes 38-39 du scénario visitent toutes les cartes (`CARTES_VALLEE`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

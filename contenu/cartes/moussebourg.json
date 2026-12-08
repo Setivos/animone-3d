@@ -741,6 +741,41 @@
    "carte": "bois-des-champignons",
    "vx": 1,
    "vy": 17
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-moussebourg",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-moussebourg",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-moussebourg",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-moussebourg",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "salle-moussebourg",
+   "vx": 4,
+   "vy": 6
   }
  ],
  "ambiance": "foret",

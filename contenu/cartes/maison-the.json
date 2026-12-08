@@ -1,0 +1,102 @@
+{
+ "nom": "Maison du Thé",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "CCCCCCCC",
+  "CCCCCCCC",
+  "CCCCCCCC",
+  "CCCCCCCC",
+  "CCCCCCCC",
+  "CCCCBCCC"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "paravent",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "bonsai",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "bonsai",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "paravent",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "table-basse",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "table-basse",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "lanterne-papier",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "paravent": {
+   "bloque": 1
+  },
+  "bonsai": {
+   "bloque": 1
+  },
+  "table-basse": {
+   "bloque": 1
+  },
+  "lanterne-papier": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Marchande Yuki",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Thé, gâteaux de riz... et des Bulles, bien sûr !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "village-sakura",
+   "vx": 4,
+   "vy": 10,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#fbe9e4"
+}

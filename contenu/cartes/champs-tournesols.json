@@ -4517,6 +4517,13 @@
    "carte": "serres-fleuries",
    "vx": 1,
    "vy": 14
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "carte": "moulin-tournesols",
+   "vx": 4,
+   "vy": 6
   }
  ],
  "ambiance": "jour",

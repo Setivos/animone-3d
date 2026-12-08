@@ -1,0 +1,93 @@
+{
+ "nom": "Serre du Professeur",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjBjjjj"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "bac-plantes",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "table",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "bac-plantes": {
+   "bloque": 1
+  },
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Professeur Lierre",
+   "x": 4.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bonjour !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "serres-fleuries",
+   "vx": 14,
+   "vy": 7,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8f8e0"
+}
