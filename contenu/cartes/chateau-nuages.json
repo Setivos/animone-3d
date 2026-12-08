@@ -1,0 +1,131 @@
+{
+ "nom": "Salle du Trône",
+ "largeur": 11,
+ "hauteur": 9,
+ "sol": [
+  "FFFFFFFFFFF",
+  "FFFFFyFFFFF",
+  "FFFFFyFFFFF",
+  "FFFFFyFFFFF",
+  "FFFFFyFFFFF",
+  "FFFFFyFFFFF",
+  "FFFFFyFFFFF",
+  "FFFFFyFFFFF",
+  "FFFFFBFFFFF"
+ ],
+ "hauteurs": [
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111"
+ ],
+ "decor": [
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "armure",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "trone",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "armure",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "coffre-tresor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "colonne-int",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "colonne-int",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "colonne-int",
+   "x": 9,
+   "y": 5
+  }
+ ],
+ "decors": {
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "armure": {
+   "bloque": 1
+  },
+  "trone": {
+   "bloque": 1
+  },
+  "coffre-tresor": {
+   "bloque": 1
+  },
+  "colonne-int": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Reine Céleste",
+   "x": 5.0,
+   "y": 1.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Bienvenue."
+   ]
+  },
+  {
+   "nom": "Baron Ronchon",
+   "x": 3.0,
+   "y": 3.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Hmpf !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 5,
+   "y": 8,
+   "carte": "chateau-des-nuages",
+   "vx": 16,
+   "vy": 9,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8e0ff"
+}

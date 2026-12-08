@@ -1,0 +1,4924 @@
+{
+ "nom": "Désert Doré",
+ "largeur": 39,
+ "hauteur": 34,
+ "sol": [
+  "dddddddddddddddddd==drddddddddddddddddd",
+  "dddddddddddddddd====rrddddddddddddddddd",
+  "dddddddddddddd===ddddrdddrddddddddddddd",
+  "ddddddddddddd==rrdddddddrrrrddddddddddd",
+  "dddddddddddd==rrdddddddrrrdrddddddddddd",
+  "drdddddd=====dddddddddrrrrrrrdddddddddd",
+  "rrrdddddd=dddddddddddddrrddrdd==ddddddd",
+  "rrdrddddd=====dddddddddrdrdrdd==ddddddd",
+  "rdrdddddddddd=dddddddddddddddd==ddddddd",
+  "drdddddddrrrd==dddddddrdd=======ddddrdd",
+  "dddddddddrrrrr=dddddddrrd=ddddd===rdrrr",
+  "ddddddddrrrrdr================ddd===rrr",
+  "dddddddddrdrrrddddddddddd=dd=ddrrrr==rr",
+  "dddddddrdrrrrrddddddddddd=dd=ddrddrr==r",
+  "dddddddddddrddddddddddddd=dd=dddddrrr=r",
+  "dddddddrddddddddddddddddd====ddddddrr==",
+  "ddddddddddddddddddddddddd=dddddddddddd=",
+  "ddddddddddd===============ddddddddddd==",
+  "dddddddddd==ddddddd=ddddd=ddddddddrdddd",
+  "ddddddddd==drdddddd=ddddd=ddddddrddrrdd",
+  "ddddddddd=drrrddddd=ddddd=dddddddrrrrdd",
+  "ddddddddd=ddrdddddd=ddddd=dddddrrrrdrdd",
+  "dddddddd===============dd=ddddddrrrdddd",
+  "ddddddddddrrrdrdddd=======ddddddrdrrddd",
+  "ddddddddddrrrrrdrddddd==d==rddddrdrddrd",
+  "dddddddddrrrrrdrrrddddd=d==rrdrrrrrdrrr",
+  "ddddddddddrddrrrrrddddd====rrrrrdrrdddr",
+  "ddrrrrrdddrrrrdrrrdddddd======rrrdrrrrr",
+  "ddrrrdrddrrdrddrrrdrddddd=rrrrrrrrrdrdr",
+  "drrrrrrrrdrrdddrrrdrddd===drrrrrrrrrdrr",
+  "ddrdrrrrrrrrrrrrrrrrrdd=dddrrdrrdddddrd",
+  "dddrrrrrrrrrrddrrrrrd===ddddrdrrrrddddd",
+  "ddddrrrrrrrrdddrrdr=d=ddddddrrrrrrrdddd",
+  "ddddrrddrdrddddddrd===dddddddrrrrdddddd"
+ ],
+ "hauteurs": [
+  "222222222222222222222222222222222222222",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "222222222222222222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 0
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 26,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 30,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 33,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 1
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 32,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 35,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 37,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 2
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 22,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 30,
+   "y": 3
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 36,
+   "y": 3
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 3
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 3
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "colonne",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "type": "colonne",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 33,
+   "y": 4
+  },
+  {
+   "type": "colonne",
+   "x": 34,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 36,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 4
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 26,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 27,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 5
+  },
+  {
+   "type": "colonne",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 36,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 37,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 5
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 25,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 32,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 6
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 37,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 7
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 36,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 33,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 35,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "colonne",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 34,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 35,
+   "y": 10
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 10
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 11
+  },
+  {
+   "type": "herbes-desert",
+   "x": 32,
+   "y": 11
+  },
+  {
+   "type": "herbes-desert",
+   "x": 36,
+   "y": 11
+  },
+  {
+   "type": "herbes-desert",
+   "x": 37,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "colonne",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "colonne",
+   "x": 11,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 32,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 33,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 34,
+   "y": 12
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 12
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 33,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 34,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 35,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 36,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 16
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 35,
+   "y": 16
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 31,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 17
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 36,
+   "y": 17
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 7,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 28,
+   "y": 18
+  },
+  {
+   "type": "colonne",
+   "x": 29,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "colonne",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 35,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 36,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 37,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "cactus",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "colonne",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "colonne",
+   "x": 33,
+   "y": 19
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 35,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 36,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 37,
+   "y": 19
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 29,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 30,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 31,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 33,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 36,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 20
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "colonne",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 28,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 31,
+   "y": 21
+  },
+  {
+   "type": "colonne",
+   "x": 32,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 33,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 21
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 22
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 22
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 22
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 29,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 30,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 31,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 33,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 22
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 37,
+   "y": 22
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 22
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 23
+  },
+  {
+   "type": "colonne",
+   "x": 29,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 30,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 31,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 23
+  },
+  {
+   "type": "colonne",
+   "x": 33,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 23
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 23
+  },
+  {
+   "type": "colonne",
+   "x": 36,
+   "y": 23
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 23
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 23
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 24
+  },
+  {
+   "type": "colonne",
+   "x": 4,
+   "y": 24
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 7,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 24
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 24
+  },
+  {
+   "type": "cactus",
+   "x": 29,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 30,
+   "y": 24
+  },
+  {
+   "type": "colonne",
+   "x": 31,
+   "y": 24
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 24
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 24
+  },
+  {
+   "type": "colonne",
+   "x": 34,
+   "y": 24
+  },
+  {
+   "type": "colonne",
+   "x": 35,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 36,
+   "y": 24
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 24
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 24
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 25
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 11,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 12,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 14,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 25
+  },
+  {
+   "type": "colonne",
+   "x": 16,
+   "y": 25
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 25
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 25
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 25
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 25
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 25
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 25
+  },
+  {
+   "type": "colonne",
+   "x": 33,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 37,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 25
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 26
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 26
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 26
+  },
+  {
+   "type": "colonne",
+   "x": 12,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 14,
+   "y": 26
+  },
+  {
+   "type": "colonne",
+   "x": 15,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 26
+  },
+  {
+   "type": "colonne",
+   "x": 17,
+   "y": 26
+  },
+  {
+   "type": "colonne",
+   "x": 18,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 26
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 26
+  },
+  {
+   "type": "herbes-desert",
+   "x": 28,
+   "y": 26
+  },
+  {
+   "type": "herbes-desert",
+   "x": 29,
+   "y": 26
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 26
+  },
+  {
+   "type": "colonne",
+   "x": 32,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 33,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 26
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "type": "colonne",
+   "x": 4,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 27
+  },
+  {
+   "type": "colonne",
+   "x": 10,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 11,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 27
+  },
+  {
+   "type": "colonne",
+   "x": 13,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 14,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 27
+  },
+  {
+   "type": "colonne",
+   "x": 17,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 19,
+   "y": 27
+  },
+  {
+   "type": "colonne",
+   "x": 20,
+   "y": 27
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 27
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 27
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 27
+  },
+  {
+   "type": "herbes-desert",
+   "x": 30,
+   "y": 27
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 33,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 27
+  },
+  {
+   "type": "colonne",
+   "x": 37,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 27
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 28
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 12,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 15,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 16,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 18,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 20,
+   "y": 28
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "type": "herbes-desert",
+   "x": 23,
+   "y": 28
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 28
+  },
+  {
+   "type": "herbes-desert",
+   "x": 28,
+   "y": 28
+  },
+  {
+   "type": "herbes-desert",
+   "x": 31,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 28
+  },
+  {
+   "type": "rocher",
+   "x": 34,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 28
+  },
+  {
+   "type": "colonne",
+   "x": 36,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 28
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 29
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 14,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 15,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 29
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 29
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 29
+  },
+  {
+   "type": "herbes-desert",
+   "x": 28,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 29
+  },
+  {
+   "type": "colonne",
+   "x": 33,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 29
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 29
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 30
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 30
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 12,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 15,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 30
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 30
+  },
+  {
+   "type": "herbes-desert",
+   "x": 21,
+   "y": 30
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 30
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 30
+  },
+  {
+   "type": "herbes-desert",
+   "x": 25,
+   "y": 30
+  },
+  {
+   "type": "herbes-desert",
+   "x": 27,
+   "y": 30
+  },
+  {
+   "type": "colonne",
+   "x": 28,
+   "y": 30
+  },
+  {
+   "type": "colonne",
+   "x": 29,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 30
+  },
+  {
+   "type": "colonne",
+   "x": 32,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 30
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 30
+  },
+  {
+   "type": "colonne",
+   "x": 37,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 30
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 31
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 31
+  },
+  {
+   "type": "colonne",
+   "x": 12,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 31
+  },
+  {
+   "type": "colonne",
+   "x": 15,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 31
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 31
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 31
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 31
+  },
+  {
+   "type": "herbes-desert",
+   "x": 24,
+   "y": 31
+  },
+  {
+   "type": "herbes-desert",
+   "x": 25,
+   "y": 31
+  },
+  {
+   "type": "herbes-desert",
+   "x": 26,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 28,
+   "y": 31
+  },
+  {
+   "type": "rocher",
+   "x": 29,
+   "y": 31
+  },
+  {
+   "type": "colonne",
+   "x": 30,
+   "y": 31
+  },
+  {
+   "type": "colonne",
+   "x": 31,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 31
+  },
+  {
+   "type": "colonne",
+   "x": 34,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 31
+  },
+  {
+   "type": "colonne",
+   "x": 37,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 31
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 32
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 7,
+   "y": 32
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 32
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 14,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 16,
+   "y": 32
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 32
+  },
+  {
+   "type": "herbes-desert",
+   "x": 20,
+   "y": 32
+  },
+  {
+   "type": "herbes-desert",
+   "x": 22,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 26,
+   "y": 32
+  },
+  {
+   "type": "colonne",
+   "x": 27,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 28,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 29,
+   "y": 32
+  },
+  {
+   "type": "colonne",
+   "x": 30,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 32
+  },
+  {
+   "type": "colonne",
+   "x": 33,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 32
+  },
+  {
+   "type": "colonne",
+   "x": 35,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 36,
+   "y": 32
+  },
+  {
+   "type": "rocher",
+   "x": 37,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 32
+  },
+  {
+   "type": "cactus",
+   "x": 0,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 1,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 2,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 3,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 4,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 7,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 8,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 11,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 12,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 13,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 14,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 15,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 16,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 18,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 22,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 23,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 24,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 25,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 26,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 27,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 28,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 29,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 30,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 31,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 32,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 33,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 34,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 35,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 36,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 37,
+   "y": 33
+  },
+  {
+   "type": "cactus",
+   "x": 38,
+   "y": 33
+  }
+ ],
+ "decors": {
+  "cactus": {
+   "bloque": 1
+  },
+  "colonne": {
+   "bloque": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "herbes-desert": {
+   "herbe": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Ali",
+   "x": 22.0,
+   "y": 13.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Toi aussi tu explores la région ?",
+    "Montre-moi tes Animones !"
+   ]
+  },
+  {
+   "nom": "Zara",
+   "x": 36.0,
+   "y": 9.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Toi aussi tu explores la région ?",
+    "Montre-moi tes Animones !"
+   ]
+  },
+  {
+   "nom": "Dresseur Sacha",
+   "x": 34.0,
+   "y": 8.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Mes Animones s'entraînent tous les jours ici.",
+    "À toi de voir s'ils sont prêts !"
+   ]
+  },
+  {
+   "nom": "Dresseur Arthur",
+   "x": 11.0,
+   "y": 23.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d6fa8",
+   "dresseur": true,
+   "texte": [
+    "Je parie que mon équipe est plus mignonne que la tienne !"
+   ]
+  },
+  {
+   "nom": "Jardinier Jade",
+   "x": 28.0,
+   "y": 23.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Un combat ? Avec plaisir !"
+   ]
+  },
+  {
+   "nom": "Musicien Chloé",
+   "x": 23.0,
+   "y": 12.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Un combat ? Avec plaisir !"
+   ]
+  },
+  {
+   "nom": "Botaniste Lou",
+   "x": 33.0,
+   "y": 8.0,
+   "cheveux": "#f4f1ea",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Hé ! Nos regards se sont croisés : c'est un combat !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 19,
+   "y": 0,
+   "carte": "port-bleu",
+   "vx": 3,
+   "vy": 14
+  },
+  {
+   "x": 38,
+   "y": 17,
+   "carte": "oasis-palmeraie",
+   "vx": 1,
+   "vy": 10
+  },
+  {
+   "x": 19,
+   "y": 33,
+   "carte": "ruines-anciennes",
+   "vx": 18,
+   "vy": 1
+  }
+ ],
+ "ambiance": "desert",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "braisou",
+   "min": 24,
+   "max": 27,
+   "poids": 26
+  }
+ ],
+ "depart": [
+  19.0,
+  17.0
+ ]
+}

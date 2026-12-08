@@ -1,0 +1,842 @@
+{
+ "nom": "Dunebourg",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "dddddddddddddddddddddd",
+  "dddddddddddddddddddddd",
+  "dddddddddddddddddddddd",
+  "dPPPPddddddddPdddddddd",
+  "PdPPPddddddPPdPddddddd",
+  "PPPPPPdddPdPPdPPdddddd",
+  "PPPPPddPPdPPdPPPdddddd",
+  "PPPPPddPPdPPPPPddddPdd",
+  "PPPdddPPPdPPPdPPddPddd",
+  "PPPPdPdPPPPPdPdddddPdd",
+  "PPPPPPPPPPPPdddddddddd",
+  "dPPPPdPdPPdPPddddddddd",
+  "dddPPPddddPPdddddddddd",
+  "dPPPPdddddPddddddddddd",
+  "dddPdddddPdddddddddddd",
+  "ddddddddddPddddddddddd",
+  "ddddddddPPPPdddddddddd",
+  "ddddPdddPPPddddPdddPdd",
+  "dddddddddPdddddddddddd",
+  "dddddddddddddddddddddd"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "cactus",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "cactus",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "tonneau",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "cactus",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 7,
+   "y": 18
+  },
+  {
+   "type": "cactus",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "palmier": {
+   "bloque": 1
+  },
+  "fleurs-jaunes": {},
+  "cactus": {
+   "bloque": 1
+  },
+  "tonneau": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "maison-sable",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "maison-sable",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "tour-magique",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "maison-sable",
+   "x": 19,
+   "y": 15
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Conteuse Shéhérazade",
+   "x": 13.0,
+   "y": 12.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Les dunes chantent la nuit...",
+    "Écoute bien : elles racontent l'histoire des Éclats de Brume."
+   ]
+  },
+  {
+   "nom": "Félix",
+   "x": 15.0,
+   "y": 13.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Les saisons changent ce qu'on peut planter au jardin.",
+    "L'hiver, seules les plantes du froid poussent dehors."
+   ]
+  },
+  {
+   "nom": "Gabriel",
+   "x": 16.0,
+   "y": 17.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Tu as vu les bornes de jeux du Village des Joueurs ? Il y a des concours chaque semaine !"
+   ]
+  },
+  {
+   "nom": "Enzo",
+   "x": 9.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "On dit qu'il y a des endroits secrets dans la région...",
+    "Il faut aider les gens pour les trouver."
+   ]
+  },
+  {
+   "nom": "Apprenti Kemet",
+   "x": 18.0,
+   "y": 11.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "On dit que le Sphinxou garde les ruines depuis des siècles. Tu en attraperais un ?"
+   ]
+  },
+  {
+   "nom": "Marchand Omar",
+   "x": 11.0,
+   "y": 7.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Rien de tel qu'une pastèque sous le soleil ! Tu m'en apportes 2 ?"
+   ]
+  },
+  {
+   "nom": "Vieux Rachid",
+   "x": 17.0,
+   "y": 16.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Volcanours garde le Volcan Braise. Personne ne l'a jamais battu... Tu oserais ?"
+   ]
+  },
+  {
+   "nom": "Chroniqueuse Albane",
+   "x": 3.0,
+   "y": 9.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "J'écris le livre des gardiens de la Vallée. Il en manque onze ! Tu les affronterais pour moi ?"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 10,
+   "carte": "oasis-palmeraie",
+   "vx": 20,
+   "vy": 10
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-dunebourg",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-dunebourg",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-dunebourg",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-dunebourg",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "salle-dunebourg",
+   "vx": 4,
+   "vy": 6
+  }
+ ],
+ "ambiance": "desert",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ]
+}

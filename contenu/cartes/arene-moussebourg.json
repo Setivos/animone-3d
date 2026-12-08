@@ -1,0 +1,262 @@
+{
+ "nom": "Arène de Moussebourg",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "aaaaaaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaAaaaa",
+  "aaaaBaaaa"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "fougere",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "souche",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "fougere",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "champignons",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "fougere",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "champignons": {},
+  "champi-lumineux": {
+   "lumiere": 1
+  },
+  "fougere": {},
+  "souche": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Champignonne Amanite",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Bienvenue sous les champignons. Je suis Amanite.",
+    "Mes Animones Feuille poussent même dans le noir. Prêt ?"
+   ]
+  },
+  {
+   "nom": "Apprenti Mila",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ]
+  },
+  {
+   "nom": "Apprentie Adam",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ]
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Feuille.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "moussebourg",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dcf2d0"
+}

@@ -7,8 +7,8 @@
 #define MAX_RENC 12
 #define CARTE_MAX 64
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
-typedef struct { char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne; Mesh corps; } Habitant;
-typedef struct { int x, y; char carte[40]; int vx, vy; } Passage;
+typedef struct { char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps; } Habitant;
+typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; } Passage;
 typedef struct { int esp, min, max, poids; } Rencontre;
 typedef struct {
     char id[40], nom[48];
@@ -23,33 +23,24 @@ typedef struct {
     Mesh eau;
     Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb; int lucioles;
+    int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
 } Carte;
 static Carte C;
 static Mesh JAMBE, LUCIOLE;
 
+static int solEau(char c);
 static float hauteurNiv(int n) { return n <= 0 ? -0.35f : n == 1 ? 0.f : 0.3f; }
 static float hauteurSol(float x, float z) {
     int tx = (int)floorf(x), tz = (int)floorf(z);
     if (tx < 0 || tz < 0 || tx >= C.L || tz >= C.H) return 0;
-    return C.sol[tz][tx] == '~' ? -0.12f : hauteurNiv(C.niv[tz][tx]);
+    return solEau(C.sol[tz][tx]) ? -0.12f : hauteurNiv(C.niv[tz][tx]);
 }
 static unsigned hache(int x, int y, int k) { unsigned h = (unsigned)x * 73856093u ^ (unsigned)y * 19349663u ^ (unsigned)k * 83492791u; h ^= h >> 13; h *= 0x5bd1e995; return h ^ (h >> 15); }
 static float hachef(int x, int y, int k) { return (hache(x, y, k) & 0xffff) / 65535.f; }
 static V3 varier(V3 c, int x, int y, float k) { float f = 1 + (hachef(x, y, 7) - 0.5f) * k; return v3(c.x * f, c.y * f, c.z * f); }
 
-static V3 couleurSol(char c) {
-    switch (c) {
-    case ',': return couleurHex("#86c95a");
-    case '=': return couleurHex("#d9b571");
-    case ':': return couleurHex("#ecd69c");
-    case '~': return couleurHex("#3d7fb8");
-    case '#': return couleurHex("#bdb6a8");
-    case 'f': return couleurHex("#4e9a3e");
-    case 't': return couleurHex("#9a7448");
-    case 'p': return couleurHex("#a8794a");
-    default: return couleurHex("#7cc24f");
-    }
-}
+#include "decors.h"
+static V3 couleurSol(char c) { return couleurSolNom(c); }
 
 /* ---- les personnages : corps + jambes (les jambes bougent en marchant) ---- */
 static Mesh construirePerso(V3 cheveux, V3 habit) {
@@ -112,21 +103,30 @@ static void decorFleurs(Constr *c, V3 p, int x, int y, V3 col) {
         cSphere(c, transfo(vadd(p, v3(ox, .2f, oz)), v3(0, 0, 0), v3(.025f, .02f, .025f)), couleurHex("#ffe27a"), 0, 5, 3);
     }
 }
-static int estDecor(int x, int y, const char *type, char (*types)[CARTE_MAX][16]) {
+static int estDecor(int x, int y, const char *type, char (*types)[CARTE_MAX][24]) {
     return x >= 0 && y >= 0 && x < C.L && y < C.H && !strcmp(types[y][x], type);
 }
-static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][16]) {
+static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*types)[CARTE_MAX][24]);
+static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][24]) {
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
+    if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
     if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
     else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
     else if (!strcmp(t, "sapin")) decorSapin(c, p, x, y);
     else if (!strcmp(t, "herbes")) decorHerbes(c, p, x, y, C.sol[y][x] == 'f');
+    else if (!strcmp(t, "lampadaire") || !strcmp(t, "panneau") || !strcmp(t, "barriere") || !strcmp(t, "buisson") || !strcmp(t, "rocher")
+             || !strncmp(t, "fleurs-", 7) || !strcmp(t, "champignons") || !strcmp(t, "souche") || !strcmp(t, "nenuphar")) decorAncien(c, t, p, x, y, types);
+    else if (!decorNom(c, t, p, x, y, C.bloque[y][x])) decorRepli(c, p, x, y, C.bloque[y][x]);
+}
+static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*types)[CARTE_MAX][24]) {
+    if (0) {}
     else if (!strcmp(t, "buisson")) {
         cSphere(c, transfo(vadd(p, v3(0, .25f, 0)), v3(0, 0, 0), v3(.38f, .3f, .38f)), couleurHex("#4f9a34"), 0, 7, 5);
         cSphere(c, transfo(vadd(p, v3(.18f, .35f, .1f)), v3(0, 0, 0), v3(.22f, .2f, .22f)), couleurHex("#62b040"), 0, 6, 4);
     } else if (!strcmp(t, "rocher")) {
         cSphere(c, transfo(vadd(p, v3(0, .18f, 0)), v3(0, hachef(x, y, 3) * 90, 10), v3(.4f, .3f, .34f)), varier(couleurHex("#9a958c"), x, y, .15f), 0, 6, 4);
     } else if (!strcmp(t, "fleurs-roses")) decorFleurs(c, p, x, y, couleurHex("#f08cb4"));
+    else if (!strcmp(t, "fleurs-bleues")) decorFleurs(c, p, x, y, couleurHex("#6fa8f0"));
     else if (!strcmp(t, "fleurs-jaunes")) decorFleurs(c, p, x, y, couleurHex("#f7d04a"));
     else if (!strcmp(t, "barriere")) {
         int lelongX = estDecor(x - 1, y, "barriere", types) || estDecor(x + 1, y, "barriere", types);
@@ -186,65 +186,103 @@ static void maison(Constr *c, const char *type, int cx, int cy) {
     cBoite(c, transfo(vadd(o, v3(.6f, 2.2f, -.5f)), v3(0, 0, 0), v3(.15f, .4f, .15f)), couleurHex("#b9a88f"), 0);
 }
 
-static Ambiance ambianceDe(const char *id) {
+static Ambiance ambianceDe(const char *id, const char *nom) {
     Ambiance a;
     a.ciel = couleurHex("#bfe3ff"); a.cielHaut = couleurHex("#7cc0f2"); a.sol = couleurHex("#5d7a3a");
     a.soleil = vnorm(v3(-0.45f, 0.8f, 0.4f)); a.soleilC = couleurHex("#fff1d6"); a.brume = couleurHex("#cfe8f7");
     a.brumeProche = 14; a.brumeLoin = 34; a.nuit = 0;
-    if (strstr(id, "bois")) {
-        a.ciel = couleurHex("#6fa0b8"); a.cielHaut = couleurHex("#1f3a5a"); a.sol = couleurHex("#2a3d2a");
-        a.soleilC = couleurHex("#b8c8ff"); a.brume = couleurHex("#3f6a72"); a.brumeProche = 8; a.brumeLoin = 24; a.nuit = 1;
-        a.soleil = vnorm(v3(0.3f, 0.7f, -0.5f));
-    }
+    ambianceNom(&a, nom && nom[0] ? nom : strstr(id, "bois") ? "foret" : "jour");
     return a;
 }
 
+/* les murs d'un intérieur, autour de la carte, avec une ouverture à chaque porte */
+static int estPorte(int k, int i) {
+    static const char *cote[4] = {"y-", "y+", "x-", "x+"};
+    for (int n = 0; n < C.npass; n++) if (!strcmp(C.pass[n].porte, cote[k]) && (k < 2 ? C.pass[n].x : C.pass[n].y) == i) return 1;
+    return 0;
+}
+static void construireMurs(void) {
+    V3 plinthe = vmul(C.mur, .6f), haut = vmul(C.mur, .85f);
+    for (int k = 0; k < 4; k++) {
+        Constr c = {0}; int n = k < 2 ? C.L : C.H;
+        for (int i = -1; i <= n; i++) {
+            float a = i + .5f, e = k == 0 || k == 2 ? -.1f : (k == 1 ? C.H : C.L) + .1f;
+            V3 centre = k < 2 ? v3(a, 0, e) : v3(e, 0, a), demi = k < 2 ? v3(.5f, 0, .1f) : v3(.1f, 0, .5f);
+            int porte = i >= 0 && i < n && estPorte(k, i);
+            #define MORCEAU(y0, y1, col) cBoite(&c, transfo(v3(centre.x, ((y0) + (y1)) / 2, centre.z), v3(0, 0, 0), v3(demi.x, ((y1) - (y0)) / 2, demi.z)), col, 0)
+            if (porte) { MORCEAU(1.5f, 2.2f, C.mur); continue; }   /* au-dessus de la porte */
+            MORCEAU(-.4f, .12f, plinthe); MORCEAU(.12f, 1.9f, C.mur); MORCEAU(1.9f, 2.2f, haut);
+            #undef MORCEAU
+        }
+        C.murs[k] = envoyer(&c);
+    }
+}
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     cJSON *j = lireJSON(nom); if (!j) return 0;
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
+    for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int i = 0; i < C.npnj; i++) liberer(&C.pnj[i].corps);
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
     C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
     C.taux = (int)jnum(j, "taux", 12);
-    C.lucioles = strstr(id, "bois") != NULL;
+    char amb[16]; snprintf(amb, sizeof amb, "%s", jstr(j, "ambiance", strstr(id, "bois") ? "foret" : "jour"));
+    C.lucioles = !strcmp(amb, "foret");
+    C.interieur = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); C.mur = couleurHex(jstr(j, "mur", "#efe0c4"));
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
         for (int x = 0; x < C.L; x++) {
             C.sol[y][x] = cJSON_IsString(l) && (int)strlen(l->valuestring) > x ? l->valuestring[x] : '.';
             C.niv[y][x] = cJSON_IsString(h) && (int)strlen(h->valuestring) > x ? (signed char)(h->valuestring[x] - '0') : 1;
-            if (C.sol[y][x] == '~') { C.niv[y][x] = 0; C.bloque[y][x] = 1; }
+            if (solEau(C.sol[y][x])) { C.niv[y][x] = 0; C.bloque[y][x] = 1; }
+            if (C.sol[y][x] == 'l') C.bloque[y][x] = 1;     /* la lave */
         }
     }
-    static char types[CARTE_MAX][CARTE_MAX][16]; memset(types, 0, sizeof types);
+    static char types[CARTE_MAX][CARTE_MAX][24]; memset(types, 0, sizeof types);
     cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decor")) {
         int x = (int)jnum(o, "x", -1), y = (int)jnum(o, "y", -1); const char *t = jstr(o, "type", "");
         if (x < 0 || y < 0 || x >= C.L || y >= C.H) continue;
-        snprintf(types[y][x], 16, "%s", t);
-        if (!strcmp(t, "herbes")) C.herbe[y][x] = 1;
-        else if (strcmp(t, "fleurs-roses") && strcmp(t, "fleurs-jaunes") && strcmp(t, "champignons") && strcmp(t, "nenuphar")) C.bloque[y][x] = 1;
-        if (!strcmp(t, "arbre") || !strcmp(t, "arbre-fleuri")) C.haut[y][x] = 40;
-        else if (!strcmp(t, "sapin")) C.haut[y][x] = 45;
-        else if (!strcmp(t, "rocher") || !strcmp(t, "buisson")) C.haut[y][x] = 8;
+        snprintf(types[y][x], 24, "%s", t);
+        cJSON *f = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "decors"), t);   /* les propriétés des tuiles d'Animone 2D */
+        if (f) {
+            if (jnum(f, "herbe", 0)) C.herbe[y][x] = 1;
+            if (jnum(f, "bloque", 0)) C.bloque[y][x] = 1;
+        } else if (!strcmp(t, "herbes") || !strncmp(t, "hautes-herbes", 13)) C.herbe[y][x] = 1;
+        else if (strncmp(t, "fleurs-", 7) && strcmp(t, "champignons") && strcmp(t, "nenuphar")) C.bloque[y][x] = 1;
+        if (!strncmp(t, "arbre", 5) || !strcmp(t, "cerisier") || !strcmp(t, "saule") || !strcmp(t, "palmier") || !strcmp(t, "bambou")) C.haut[y][x] = 40;
+        else if (!strncmp(t, "sapin", 5) || !strcmp(t, "statue") || !strcmp(t, "colonne")) C.haut[y][x] = 45;
+        else if (C.bloque[y][x]) C.haut[y][x] = 8;
     }
     Constr cd = {0};
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) decorPiece(&cd, types[y][x], x, y, types);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
-        maison(&cd, jstr(o, "type", "maison"), x, y);
+        const char *ty = jstr(o, "type", "maison");
+        if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
+        else batiment(&cd, ty, x, y);
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "entrees")) entreeGrotte(&cd, jstr(o, "type", ""), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")))
+        panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
     Constr ct = {0}, ce = {0}; V3 terre = couleurHex("#8a5a34");
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) {
         float h = hauteurNiv(C.niv[y][x]);
         V3 col = varier(couleurSol(C.sol[y][x]), x, y, .08f);
-        if (((x + y) & 1) && C.sol[y][x] != '~') col = vmul(col, .97f);
+        if (((x + y) & 1) && !solEau(C.sol[y][x])) col = vmul(col, C.sol[y][x] == 'J' ? .45f : .97f);   /* J : le damier */
         cQuad(&ct, v3(x, h, y + 1), v3(x + 1, h, y + 1), v3(x + 1, h, y), v3(x, h, y), col, 0);
-        if (C.sol[y][x] == ',') decorFleurs(&ct, v3(x + .5f, h, y + .5f), x, y, hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a"));
+        if (C.sol[y][x] == ',' && hachef(x, y, 6) < .6f) {   /* l'herbe fleurie : quelques fleurs légères (des cartes en ont des centaines de cases) */
+            V3 fc = hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a");
+            for (int i = 0; i < 3; i++) {
+                V3 q = v3(x + .5f + (hachef(x, y, 10 + i) - .5f) * .8f, h, y + .5f + (hachef(x, y, 30 + i) - .5f) * .8f);
+                cTronc(&ct, transfo(vadd(q, v3(0, .07f, 0)), v3(0, 0, 0), v3(1, .14f, 1)), .015f, .015f, couleurHex("#3f8f2f"), 0, 3);
+                cSphere(&ct, transfo(vadd(q, v3(0, .16f, 0)), v3(0, 0, 0), v3(.06f, .04f, .06f)), fc, 0, 5, 2);
+            }
+        }
         int vx[4] = {1, -1, 0, 0}, vy[4] = {0, 0, 1, -1};
         for (int k = 0; k < 4; k++) {
             int nx = x + vx[k], ny = y + vy[k];
@@ -260,8 +298,9 @@ static int carteCharger(const char *id) {
             cQuad(&ct, v3(a.x, nh, a.z), v3(b.x, nh, b.z), v3(b.x, lev, b.z), v3(a.x, lev, a.z), s, 0);
             if (lev < h) cQuad(&ct, v3(a.x, lev, a.z), v3(b.x, lev, b.z), v3(b.x, h, b.z), v3(a.x, h, a.z), herbe, 0);
         }
-        if (C.sol[y][x] == '~')
-            cQuad(&ce, v3(x, -.12f, y + 1), v3(x + 1, -.12f, y + 1), v3(x + 1, -.12f, y), v3(x, -.12f, y), couleurHex("#4aa3e8"), 0);
+        if (solEau(C.sol[y][x]))
+            cQuad(&ce, v3(x, -.12f, y + 1), v3(x + 1, -.12f, y + 1), v3(x + 1, -.12f, y), v3(x, -.12f, y),
+                  couleurHex(C.sol[y][x] == 'm' ? "#2f86d8" : C.sol[y][x] == 'w' ? "#5a8a6a" : C.sol[y][x] == 'W' ? "#2a4a6a" : "#4aa3e8"), 0);
     }
     /* le décor rejoint le terrain, puis tout est découpé en blocs */
     for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * 10; cPoint(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
@@ -273,13 +312,14 @@ static int carteCharger(const char *id) {
         snprintf(h->nom, sizeof h->nom, "%s", jstr(o, "nom", "Habitant"));
         h->x = (float)jnum(o, "x", 0) + .5f; h->z = (float)jnum(o, "y", 0) + .5f; h->angle = 0.6f;
         h->soigne = cJSON_IsTrue(cJSON_GetObjectItem(o, "soigne"));
+        h->panneau = cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")); h->dresseur = cJSON_IsTrue(cJSON_GetObjectItem(o, "dresseur"));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
-        h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
+        if (!h->panneau) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "passages")) if (C.npass < MAX_PASS) {
         Passage *p = &C.pass[C.npass++];
         p->x = (int)jnum(o, "x", 0); p->y = (int)jnum(o, "y", 0); p->vx = (int)jnum(o, "vx", 0); p->vy = (int)jnum(o, "vy", 0);
-        snprintf(p->carte, sizeof p->carte, "%s", jstr(o, "carte", ""));
+        snprintf(p->carte, sizeof p->carte, "%s", jstr(o, "carte", "")); snprintf(p->porte, sizeof p->porte, "%s", jstr(o, "porte", ""));
         if (p->x >= 0 && p->y >= 0 && p->x < C.L && p->y < C.H) C.bloque[p->y][p->x] = 0;
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "rencontres")) if (C.nrenc < MAX_RENC) {
@@ -292,15 +332,20 @@ static int carteCharger(const char *id) {
     }
     cJSON *dep = cJSON_GetObjectItem(j, "depart");
     if (cJSON_IsArray(dep)) { C.aDepart = 1; C.departX = (float)cJSON_GetArrayItem(dep, 0)->valuedouble + .5f; C.departZ = (float)cJSON_GetArrayItem(dep, 1)->valuedouble + .5f; }
-    C.amb = ambianceDe(id);
+    C.amb = ambianceDe(id, amb);
+    if (C.interieur) { ambianceInterieur(&C.amb, C.mur); construireMurs(); }
     cJSON_Delete(j);
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
     return 1;
 }
 static void dessinerCarte(void) {
     STATS.blocs += C.nblocs;
+    if (C.interieur) {     /* une maison de poupée : le mur entre la caméra et la pièce n'est pas dessiné */
+        int cache[4] = {CAM.z < 0, CAM.z > C.H, CAM.x < 0, CAM.x > C.L};
+        for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
+    }
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
-    for (int i = 0; i < C.npnj; i++) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
+    for (int i = 0; i < C.npnj; i++) if (!C.pnj[i].panneau) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
     if (C.lucioles) for (int i = 0; i < 40; i++) {
         float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
         V3 p = v3(bx + sinf(t + i) * 1.2f, .6f + sinf(t * 1.7f + i) * .4f + hachef(i, 7, 8) * 1.2f, bz + cosf(t * .8f + i) * 1.2f);

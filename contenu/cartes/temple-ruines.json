@@ -1,0 +1,113 @@
+{
+ "nom": "Temple Ancien",
+ "largeur": 9,
+ "hauteur": 9,
+ "sol": [
+  "FFFFFFFFF",
+  "FFFFFFFFF",
+  "FFFFFFFFF",
+  "FFFFFFFFF",
+  "FFFFFFFFF",
+  "FFFFFFFFF",
+  "FFFFFFFFF",
+  "FFFFFFFFF",
+  "FFFFBFFFF"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "autel",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "coffre-tresor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "colonne-int",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "colonne-int",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "colonne-int",
+   "x": 7,
+   "y": 5
+  }
+ ],
+ "decors": {
+  "statue-chat": {
+   "bloque": 1
+  },
+  "autel": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "coffre-tresor": {
+   "bloque": 1
+  },
+  "colonne-int": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Gardienne Néfer",
+   "x": 4.0,
+   "y": 3.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Réponds à mon énigme."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 8,
+   "carte": "ruines-anciennes",
+   "vx": 11,
+   "vy": 7,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#efe4cf"
+}

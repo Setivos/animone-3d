@@ -1,0 +1,128 @@
+{
+ "nom": "Nid Douillet",
+ "largeur": 8,
+ "hauteur": 7,
+ "sol": [
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbsssbbb",
+  "bbsssbbb",
+  "bbbbbbbb",
+  "bbbBbbbb"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "panier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "panier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "panier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "cheminee",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "comptoir",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "canape",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 6
+  }
+ ],
+ "decors": {
+  "panier": {
+   "bloque": 1
+  },
+  "cheminee": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Camille",
+   "x": 3.0,
+   "y": 1.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bienvenue au Nid Douillet ! Je vais chouchouter tes Animones."
+   ]
+  },
+  {
+   "nom": "Lucas",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Ici, les Animones fatigués dorment dans de petits paniers tout doux.",
+    "On dit que Camille connaît tous les Animones par leur nom !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 6,
+   "carte": "bourg-trefle",
+   "vx": 18,
+   "vy": 13,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffe6ef"
+}

@@ -1,0 +1,105 @@
+{
+ "nom": "Phare de Port-Bleu",
+ "largeur": 7,
+ "hauteur": 7,
+ "sol": [
+  "DDDDDDD",
+  "DDDDDDD",
+  "DDDDDDD",
+  "DDDDDDD",
+  "DDDDDDD",
+  "DDDDDDD",
+  "DDDBDDD"
+ ],
+ "hauteurs": [
+  "1111111",
+  "1111111",
+  "1111111",
+  "1111111",
+  "1111111",
+  "1111111",
+  "1111111"
+ ],
+ "decor": [
+  {
+   "type": "longue-vue",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "cordages",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "aquarium",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "lit",
+   "x": 6,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "longue-vue": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "cordages": {
+   "bloque": 1
+  },
+  "aquarium": {
+   "bloque": 1
+  },
+  "lit": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Gardien Marius",
+   "x": 3.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Le phare veille sur Port-Bleu."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 6,
+   "carte": "port-bleu",
+   "vx": 18,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dfe9f7"
+}

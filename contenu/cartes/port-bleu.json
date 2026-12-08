@@ -1,0 +1,639 @@
+{
+ "nom": "Port-Bleu",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "......:::..P..........",
+  ".....::.:::P..........",
+  ".....::::::P..........",
+  "....:::::::P..........",
+  "...:::::::.P..........",
+  "....::::...P..........",
+  "....:P:::P.P......P...",
+  "....:::....P........:.",
+  "....:::....P.:::..::::",
+  ".....:.....P::..:.:::.",
+  "PPPPPPPPPPPPPPPPPPPPPP",
+  ".........PPP..:...:::.",
+  ".........P........::::",
+  ".....:..PP..........:.",
+  "...P.PPPP.......:.....",
+  "...PPP.........:.:P...",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmm"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "0000000000000000000000",
+  "0000000000000000000000",
+  "0000000000000000000000",
+  "0000000000000000000000"
+ ],
+ "decor": [
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "tonneau",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "buisson",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "buisson",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "buisson",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "buisson",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "buisson",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "buisson",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "tonneau",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "tonneau",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 15
+  }
+ ],
+ "decors": {
+  "arbre": {
+   "bloque": 1
+  },
+  "fleurs-jaunes": {},
+  "tonneau": {
+   "bloque": 1
+  },
+  "fleurs-bleues": {},
+  "buisson": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "maison",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "phare",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "nid-douillet",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "arene",
+   "x": 18,
+   "y": 13
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Capitaine Yann",
+   "x": 4.0,
+   "y": 12.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Au nord, les champs de tournesols. À l'est, le phare et le marais.",
+    "Au sud, le désert doré... et plus loin, un volcan !",
+    "Marius, le gardien du phare, a l'air bien embêté ces temps-ci."
+   ]
+  },
+  {
+   "nom": "Inès",
+   "x": 2.0,
+   "y": 5.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Je cherche toujours mon chapeau... Tu ne l'aurais pas vu ?"
+   ]
+  },
+  {
+   "nom": "Lou",
+   "x": 4.0,
+   "y": 8.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Les saisons changent ce qu'on peut planter au jardin.",
+    "L'hiver, seules les plantes du froid poussent dehors."
+   ]
+  },
+  {
+   "nom": "Juliette",
+   "x": 7.0,
+   "y": 3.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Je cherche toujours mon chapeau... Tu ne l'aurais pas vu ?"
+   ]
+  },
+  {
+   "nom": "Pêcheuse Lou",
+   "x": 3.0,
+   "y": 5.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Les Hippocalins se pêchent dans le port. Tu en attraperais un ?"
+   ]
+  },
+  {
+   "nom": "Petit Malo",
+   "x": 15.0,
+   "y": 5.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "J'ai faaaim... Tu as 5 Baies Douces ?"
+   ]
+  },
+  {
+   "nom": "Capitaine Ondine",
+   "x": 19.0,
+   "y": 15.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Ahoy !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 10,
+   "carte": "plage-coquillages",
+   "vx": 20,
+   "vy": 3
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "champs-tournesols",
+   "vx": 18,
+   "vy": 29
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "cote-du-phare",
+   "vx": 1,
+   "vy": 14
+  },
+  {
+   "x": 3,
+   "y": 15,
+   "carte": "desert-dore",
+   "vx": 19,
+   "vy": 1
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "carte": "phare-port-bleu",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "carte": "maison-port",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "carte": "boutique-port",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "carte": "nid-port-bleu",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 18,
+   "y": 15,
+   "carte": "arene-port-bleu",
+   "vx": 4,
+   "vy": 11
+  }
+ ],
+ "ambiance": "mer",
+ "taux": 13,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ]
+}

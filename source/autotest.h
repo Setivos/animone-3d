@@ -22,6 +22,20 @@ static void verifier(int ok, const char *quoi) {
 }
 static void suivante(void) { AT.etape++; AT.t = 0; }
 
+/* les cartes de la Vallée de Trèfle (lot 2), visitées une à une par les étapes 38 et 39 */
+static const char *CARTES_VALLEE[] = {"arene-dunebourg", "arene-moussebourg", "arene-port-bleu", "arene-village-des-neiges", "arene-village-sakura", "bois-des-champignons", "bois-luciole", "bourg-trefle", "boutique", "boutique-dunebourg", "boutique-moussebourg", "boutique-port", "chalet-lina", "chalet-olaf", "champs-tournesols", "chateau-des-nuages", "chateau-nuages", "clairiere-fees", "col-des-neiges", "cote-du-phare", "crypte-sables", "desert-dore", "dunebourg", "foret-de-bambous", "grotte-cristaux", "grotte-givre", "jardin-zen", "laboratoire", "lac-cache", "lac-gele", "lac-miroir", "ligue-des-amis", "maison-dunebourg", "maison-moussebourg", "maison-port", "maison-rose", "maison-the", "marais-brumeux", "moulin-neiges", "moulin-tournesols", "moussebourg", "nid-douillet", "nid-dunebourg", "nid-moussebourg", "nid-neiges", "nid-port-bleu", "nid-sakura", "oasis-palmeraie", "pagode-sakura", "phare-port-bleu", "plage-coquillages", "port-bleu", "ranch", "route-1", "ruines-anciennes", "salle-dunebourg", "salle-moussebourg", "serre-est", "serre-ouest", "serres-fleuries", "temple-ruines", "tour-des-defis", "village-des-neiges", "village-sakura", "volcan-braise"};
+#define NVALLEE ((int)(sizeof CARTES_VALLEE / sizeof CARTES_VALLEE[0]))
+static struct { int i, pires[2], passagesKo, interieurs; char pire[40]; } ATV;
+/* une case libre près du départ de la carte (ou de son centre) */
+static void placerLibre(void) {
+    int cx = C.aDepart ? (int)C.departX : C.L / 2, cz = C.aDepart ? (int)C.departZ : C.H / 2;
+    for (int r = 0; r < CARTE_MAX; r++) for (int dz = -r; dz <= r; dz++) for (int dx = -r; dx <= r; dx++) {
+        int x = cx + dx, z = cz + dz;
+        if ((abs(dx) != r && abs(dz) != r) || x < 0 || z < 0 || x >= C.L || z >= C.H || C.bloque[z][x] || C.herbe[z][x]) continue;
+        M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; return;
+    }
+}
+
 /* la planche des animations : une ligne par Animone, une colonne par animation (à mi-parcours) */
 static void autotestPlanche(void) {
     static const char *noms[12] = {"attente", "marche", "course", "saut-de-joie", "attaque-physique", "attaque-distance",
@@ -54,7 +68,7 @@ static int autotestMaj(float dt) {
         suivante(); break;
     case 3:   /* passer le message de bienvenue */
         if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) IN.a = 1; break; }
-        if (AT.t > 1) { M.camAngle = 0.8f; suivante(); }
+        if (AT.t > 1) { M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; suivante(); }   /* à côté de la porte de Mamie Rose, pas dessus */
         break;
     case 4:   /* marcher un peu, tourner la caméra */
         IN.my = -1; IN.mx = 0.3f; IN.cam = 0.4f;
@@ -355,6 +369,47 @@ static int autotestMaj(float dt) {
             verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "Porte A : budget d'une image avec les 10 Animones (300 appels, 150 000 triangles)");
             suivante();
         }
+        break;
+    case 38: /* lot 2 : chaque carte de la Vallée se charge et tient le budget */
+        if (AT.t < dt * 1.5f) {
+            verifier(NVALLEE >= 31, "les cartes extérieures de la Vallée sont converties");
+            mondeEntrer(CARTES_VALLEE[ATV.i], 1.5f, 1.5f); placerLibre(); M.camAngle = 0.4f; CAMERA.cran = 1;
+            verifier(!strcmp(C.id, CARTES_VALLEE[ATV.i]) && C.nblocs > 0, CARTES_VALLEE[ATV.i]);
+            if (C.interieur) { ATV.interieurs++; CAMERA.cran = 0; }
+            for (int k = 0; k < C.npass; k++) {       /* chaque passage mène à une carte qui existe */
+                char n[96]; snprintf(n, sizeof n, "cartes/%s.json", C.pass[k].carte); cJSON *j = lireJSON(n);
+                if (!j) { ATV.passagesKo++; SDL_Log("[test] %s : le passage vers « %s » ne mène nulle part", C.id, C.pass[k].carte); }
+                cJSON_Delete(j);
+            }
+        }
+        if (AT.t > 0.35f) {
+            SDL_Log("[test] %s (%dx%d, %s) : %d appels, %d triangles, %d/%d blocs", C.id, C.L, C.H, M.x > 0 ? "ok" : "?", STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs);
+            if (STATS_IMAGE.triangles > ATV.pires[1]) { ATV.pires[0] = STATS_IMAGE.appels; ATV.pires[1] = STATS_IMAGE.triangles; snprintf(ATV.pire, sizeof ATV.pire, "%s", C.id); }
+            if (STATS_IMAGE.appels > 300 || STATS_IMAGE.triangles > 150000) { char b[96]; snprintf(b, sizeof b, "budget d'une image à %s", C.id); verifier(0, b); }
+            const char *photo = !strcmp(C.id, "desert-dore") ? "15-desert" : !strcmp(C.id, "col-des-neiges") ? "16-neige" :
+                                !strcmp(C.id, "grotte-cristaux") ? "17-grotte" : !strcmp(C.id, "village-sakura") ? "18-sakura" :
+                                !strcmp(C.id, "volcan-braise") ? "19-volcan" : !strcmp(C.id, "maison-rose") ? "20-interieur" :
+                                !strcmp(C.id, "arene-village-sakura") ? "21-arene" : NULL;
+            if (photo) capture(photo);
+            if (++ATV.i < NVALLEE) AT.t = 0; else suivante();
+        }
+        break;
+    case 39:
+        SDL_Log("[test] la carte la plus lourde : %s, %d appels, %d triangles", ATV.pire, ATV.pires[0], ATV.pires[1]);
+        verifier(ATV.passagesKo == 0, "tous les passages de la Vallée mènent à une carte");
+        SDL_Log("[test] %d cartes dont %d intérieurs", NVALLEE, ATV.interieurs);
+        verifier(ATV.interieurs >= 30, "les intérieurs de la Vallée (maisons, boutiques, arènes, nids…) sont là");
+        verifier(ATV.pires[1] <= 150000, "toutes les cartes de la Vallée tiennent le budget (150 000 triangles)");
+        mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.camAngle = 0; CAMERA.cran = 1;
+        suivante(); break;
+    case 40: /* entrer chez Mamie Rose par la porte, puis ressortir */
+        if (AT.t < dt * 1.5f) M.z = 5.5f;                    /* un pas vers la porte */
+        if (fabsf(AT.t - 0.3f) < dt * 0.5f) {
+            verifier(!strcmp(C.id, "maison-rose") && C.interieur, "la porte de la maison mène à l'intérieur");
+            M.x = 3.5f; M.z = 4.5f; M.caseX = 3; M.caseZ = 4;
+        }
+        if (fabsf(AT.t - 0.4f) < dt * 0.5f) M.z = 5.5f;        /* et on ressort */
+        if (AT.t > 0.7f) { verifier(!strcmp(C.id, "bourg-trefle") && (int)M.x == 14 && (int)M.z == 5, "on ressort devant la maison"); suivante(); }
         break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

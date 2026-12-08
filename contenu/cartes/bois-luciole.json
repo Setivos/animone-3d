@@ -152,22 +152,22 @@
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 3,
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 4,
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 5,
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 6,
    "y": 1
   },
@@ -187,27 +187,27 @@
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 2,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 3,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 4,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 5,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 6,
    "y": 2
   },
@@ -222,22 +222,22 @@
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 2,
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 3,
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 4,
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 5,
    "y": 3
   },
@@ -327,22 +327,22 @@
    "y": 7
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 7,
    "y": 7
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 8,
    "y": 7
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 9,
    "y": 7
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 10,
    "y": 7
   },
@@ -362,32 +362,32 @@
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 7,
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 8,
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 9,
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 10,
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 16,
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 17,
    "y": 8
   },
@@ -407,22 +407,22 @@
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 7,
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 8,
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 9,
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 10,
    "y": 9
   },
@@ -432,17 +432,17 @@
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 16,
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 17,
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 18,
    "y": 9
   },
@@ -462,17 +462,17 @@
    "y": 10
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 16,
    "y": 10
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 17,
    "y": 10
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 18,
    "y": 10
   },
@@ -497,7 +497,7 @@
    "y": 11
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 17,
    "y": 11
   },
@@ -512,22 +512,22 @@
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 7,
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 8,
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 9,
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 10,
    "y": 12
   },
@@ -552,22 +552,22 @@
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 7,
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 8,
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 9,
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 10,
    "y": 13
   },
@@ -587,17 +587,17 @@
    "y": 14
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 7,
    "y": 14
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 8,
    "y": 14
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 9,
    "y": 14
   },
@@ -617,17 +617,17 @@
    "y": 15
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 15,
    "y": 15
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 16,
    "y": 15
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 17,
    "y": 15
   },
@@ -657,17 +657,17 @@
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 15,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 16,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 17,
    "y": 16
   },
@@ -697,12 +697,12 @@
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 2,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 3,
    "y": 18
   },
@@ -732,17 +732,17 @@
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 2,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 3,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 4,
    "y": 19
   },
@@ -762,7 +762,7 @@
    "y": 20
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-foret",
    "x": 3,
    "y": 20
   },
@@ -867,8 +867,55 @@
    "y": 21
   }
  ],
+ "decors": {
+  "sapin": {
+   "bloque": 1
+  },
+  "hautes-herbes-foret": {
+   "herbe": 1
+  },
+  "champignons": {},
+  "nenuphar": {},
+  "panneau": {
+   "bloque": 1
+  },
+  "souche": {
+   "bloque": 1
+  },
+  "hautes-herbes-rares": {
+   "herbe": 1
+  },
+  "rocher": {
+   "bloque": 1
+  }
+ },
  "maisons": [],
+ "entrees": [],
  "habitants": [
+  {
+   "nom": "Camille des Bois",
+   "x": 3.0,
+   "y": 12.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Le bois est mon jardin.",
+    "Montre-moi si tes Animones sont à la hauteur !"
+   ]
+  },
+  {
+   "nom": "Gaspard",
+   "x": 17.0,
+   "y": 4.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#4f7dc8",
+   "dresseur": true,
+   "texte": [
+    "On raconte qu'un Animone de la lune vit ici.",
+    "Je ne te laisserai pas l'attraper avant moi !"
+   ]
+  },
   {
    "nom": "Noé",
    "x": 12.0,
@@ -878,6 +925,25 @@
    "texte": [
     "Chut... On raconte qu'un Animone descendu de la lune se cache dans ce bois.",
     "Il est très rare. Prends ces Super Bulles, tu en auras besoin !"
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 8.0,
+   "y": 19.0,
+   "panneau": true,
+   "texte": [
+    "Bois des Lucioles.",
+    "La nuit, la forêt s'illumine. Vers l'est : la plage."
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 11.0,
+   "y": 4.0,
+   "panneau": true,
+   "texte": [
+    "↑ Plage des Coquillages, tout droit par ce petit chemin."
    ]
   }
  ],
@@ -895,8 +961,16 @@
    "carte": "route-1",
    "vx": 8,
    "vy": 1
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "carte": "plage-coquillages",
+   "vx": 10,
+   "vy": 1
   }
  ],
+ "ambiance": "foret",
  "taux": 13,
  "rencontres": [
   {

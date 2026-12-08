@@ -1,0 +1,1051 @@
+{
+ "nom": "Grotte Scintillante",
+ "largeur": 22,
+ "hauteur": 18,
+ "sol": [
+  "gggggggggggggggggggggg",
+  "gggggggggggggggggggggg",
+  "gggggggggggggggggggggg",
+  "gggggggggggggggggggggg",
+  "ggggccccccgggggggggggg",
+  "ggggccccccggggcggggggg",
+  "ggggccccccgggcgggggggg",
+  "ggggccccccggggggggcggg",
+  "gggggggggggggggggggggg",
+  "gggggggggggggccccccggg",
+  "gggggggcgggggccccccggg",
+  "ggggggggggcggccccccggg",
+  "gggggggggggggccccccggg",
+  "gggggggggggcgccccccggg",
+  "gggggggggggggggggcgggg",
+  "gggggggggggggggggggggg",
+  "gggggggggggggggggggggg",
+  "gggggggggggggggggggggg"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "stalagmite",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "stalagmite",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "stalagmite",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "stalagmite",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "panneau",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "stalagmite",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "stalagmite",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "cristaux",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "cristal-noir",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "cristaux",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "cristal-noir",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "cristaux",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "cristal-noir",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "stalagmite",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "stalagmite",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "cristaux",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "cristaux",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "stalagmite",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "stalagmite",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "cristaux",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "stalagmite",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "stalagmite",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "stalagmite",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 12
+  },
+  {
+   "type": "stalagmite",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "cristaux",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "cristaux",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "stalagmite",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "cristal-noir",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 17
+  }
+ ],
+ "decors": {
+  "rocher-noir": {
+   "bloque": 1
+  },
+  "stalagmite": {
+   "bloque": 1
+  },
+  "cristal-noir": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "panneau": {
+   "bloque": 1
+  },
+  "cristaux": {
+   "bloque": 1
+  },
+  "hautes-herbes-foret": {
+   "herbe": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [
+  {
+   "type": "montee",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "sortie",
+   "x": 1,
+   "y": 8
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "Panneau",
+   "x": 4.0,
+   "y": 9.0,
+   "panneau": true,
+   "texte": [
+    "Grotte Scintillante.",
+    "Les cristaux gardent la lumière du jour."
+   ]
+  },
+  {
+   "nom": "Mineur Robert",
+   "x": 8.0,
+   "y": 8.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Attention où tu mets les pieds !",
+    "Et puisque tu es là, un petit combat ?"
+   ]
+  },
+  {
+   "nom": "Zoé",
+   "x": 15.0,
+   "y": 11.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Mes Animones voient dans le noir. Et les tiens ?"
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 18.0,
+   "y": 3.0,
+   "panneau": true,
+   "texte": [
+    "→ Sortie vers le Lac Miroir."
+   ]
+  },
+  {
+   "nom": "Rouage Grincheux",
+   "x": 12.0,
+   "y": 9.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Un gamin ? Ici ? On cherche des éclats, nous. Dégage !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 1,
+   "y": 8,
+   "carte": "plage-coquillages",
+   "vx": 2,
+   "vy": 12
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "carte": "lac-miroir",
+   "vx": 2,
+   "vy": 2
+  }
+ ],
+ "ambiance": "grotte",
+ "taux": 14,
+ "rencontres": [
+  {
+   "animone": "galetou",
+   "min": 13,
+   "max": 16,
+   "poids": 20
+  },
+  {
+   "animone": "lucioly",
+   "min": 14,
+   "max": 16,
+   "poids": 4
+  }
+ ]
+}

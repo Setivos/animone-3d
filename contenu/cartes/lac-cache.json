@@ -1,0 +1,1013 @@
+{
+ "nom": "Lac Caché",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "oooozzzzzzzzzzzzzzzzzz",
+  "oooozzzzzzzzzzzzzzzzzz",
+  "ozozozzzzzzzzzzzzzzzzz",
+  "zooozzzzzzzzzzzzzzzzzz",
+  "oooozzzzzzzzzzzzzzzzzz",
+  "zozzzzzzz~~~~~zzzzzzzz",
+  "zzzozzzz~~~~~~~zzzzzzz",
+  "zzzozz~~~~~~~~~~zzzzzz",
+  "zzzzzo~~~~~~~~~~~zzzzz",
+  "zzzozz~~~~~~~~~~~zzzzz",
+  "zzzooz~~~~~~~~~~~zzzPP",
+  "zzzoooz~~~~~~~~~~zPPPz",
+  "zzozoooz~~~~~~~PPPPzzz",
+  "zzzooozzz~~~~zzPzzzzzz",
+  "zzzoozzzzzzPPPPPzzzzzz",
+  "zooozozzzzzzzozzzzzzzz",
+  "zzoooozzzzzzozoozzzzzz",
+  "ooooooozzzzzooooozzzzz",
+  "zozzoozzzzzzoooozzzzzz",
+  "zozozozzzzzzzozzzzzzzz"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111110000011111112",
+  "2111111100000001111112",
+  "2111110000000000111112",
+  "2111110000000000011112",
+  "2111110000000000011112",
+  "2111110000000000011112",
+  "2111111000000000011112",
+  "2111111100000001111112",
+  "2111111110000111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "rocher-zen",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "cerisier",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "lotus",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "rocher-zen",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "rocher-zen",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "lotus",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "rocher-zen",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "rocher-zen",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "rocher-zen",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "lotus",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "rocher-zen",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "rocher-zen",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "lotus",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "lotus",
+   "x": 12,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "cerisier",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "cerisier",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "rocher-zen",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "rocher-zen",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "rocher-zen",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "rocher-zen",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "cerisier",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "cerisier",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "rocher-zen",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "rocher-zen",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "rocher-zen",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "rocher-zen",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "haie": {
+   "bloque": 1
+  },
+  "hautes-herbes": {
+   "herbe": 1
+  },
+  "lanterne-pierre": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "fleurs-roses": {},
+  "rocher-zen": {
+   "bloque": 1
+  },
+  "cerisier": {
+   "bloque": 1
+  },
+  "lotus": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Rêveuse Arthur",
+   "x": 15.0,
+   "y": 2.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Un combat ? Avec plaisir !"
+   ]
+  },
+  {
+   "nom": "Mineur Zoé",
+   "x": 19.0,
+   "y": 4.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Un combat ? Avec plaisir !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "jardin-zen",
+   "vx": 1,
+   "vy": 14
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 13,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  14.0
+ ]
+}

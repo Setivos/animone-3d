@@ -1,0 +1,879 @@
+{
+ "nom": "Village Sakura",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "hhhhh.hhhhhPhhhhhhh.hh",
+  "hhhh..hhhhhPhhhh......",
+  "hhhhhhhhhhhPhhh.......",
+  "hhhhh.hhhhhPhh.h....h.",
+  "hhh.....hhhPhhh.......",
+  "hhh...h.hhhPhhhh......",
+  "hhhh.....hPPhhhh..h..h",
+  "hhh.....hhhPhhhhhh..hh",
+  "hhhh....hhhPhhhhhhh...",
+  "hhhhhhhhhhhPhhhhhhhhhh",
+  "hhhhPhhhhhhPPPPPPPPPPP",
+  "hhhhhhhhhhhPhhhhhhhhhh",
+  "hhh.hhhhhhhPhhhhhhhhhh",
+  "h.h...hhhhhPhhhhhhh.hh",
+  "h.....hhhhhPhhhhhh.h.h",
+  "...PPPPPPhhPhhhhhh....",
+  "h.......hhhPhhhhPh...h",
+  "h.....hhhhhPhhhhhhh.hh",
+  "hhh.hhhhhhhPhhhhhhhhhh",
+  "hhhhhhhhhhhPhhhhhhhhhh"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "cerisier",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "cerisier",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "cerisier",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "cerisier",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "cerisier": {
+   "bloque": 1
+  },
+  "fleurs-roses": {},
+  "lanterne-pierre": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "haie": {
+   "bloque": 1
+  },
+  "colonne": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "pagode",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "maison",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "nid-douillet",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "arene",
+   "x": 16,
+   "y": 14
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Sage Kenji",
+   "x": 11.0,
+   "y": 8.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "La pagode est très ancienne.",
+    "Au nord, le col des neiges ; au sud, le jardin zen où l'on médite."
+   ]
+  },
+  {
+   "nom": "Alice",
+   "x": 5.0,
+   "y": 14.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "On dit qu'il y a des endroits secrets dans la région...",
+    "Il faut aider les gens pour les trouver."
+   ]
+  },
+  {
+   "nom": "Gaspard",
+   "x": 12.0,
+   "y": 3.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "On dit qu'il y a des endroits secrets dans la région...",
+    "Il faut aider les gens pour les trouver."
+   ]
+  },
+  {
+   "nom": "Capucine",
+   "x": 14.0,
+   "y": 3.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Les saisons changent ce qu'on peut planter au jardin.",
+    "L'hiver, seules les plantes du froid poussent dehors."
+   ]
+  },
+  {
+   "nom": "Jardinière Sayo",
+   "x": 6.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Maître Ren adore le thé. Tu m'apporterais 4 Feuilles de thé ? (Les graines poussent au jardin.)"
+   ]
+  },
+  {
+   "nom": "Petite Aiko",
+   "x": 8.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Une Sakurette, c'est une fleur qui marche ! Tu en attrapes une ?"
+   ]
+  },
+  {
+   "nom": "Gardien Tomoe",
+   "x": 4.0,
+   "y": 16.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Le portail..."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "foret-de-bambous",
+   "vx": 1,
+   "vy": 15
+  },
+  {
+   "x": 11,
+   "y": 19,
+   "carte": "jardin-zen",
+   "vx": 15,
+   "vy": 1
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "col-des-neiges",
+   "vx": 16,
+   "vy": 35
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "carte": "pagode-sakura",
+   "vx": 4,
+   "vy": 6
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "carte": "maison-the",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "carte": "nid-sakura",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 16,
+   "y": 16,
+   "carte": "arene-village-sakura",
+   "vx": 4,
+   "vy": 11
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 13,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ]
+}

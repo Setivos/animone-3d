@@ -1,0 +1,1111 @@
+{
+ "nom": "Clairière des Fées",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  ",,,,,,,,,,,.,,,,,,,,,,",
+  ",,h,,,,,,,,.,hh,,,,,,,",
+  ",hhh,,,,,,,.,,h,,,,,,,",
+  ",,hh,,,,,,,.,,,,,,,,,,",
+  ",,hhh,,,,,h.,,,,,,,,,,",
+  ",,,,,h,,hh,.h,,,,,,,,,",
+  ",,,h,hhhhhh.,,,,,,,,,,",
+  ",,,~~~~~,,h.hh,,,,,,,,",
+  ",,~~~~~~~h,.h,,hh,,,,,",
+  ",,~~~~~~~hh.hhhhhh,,,,",
+  ",,,~~~~~~,,.,h,hhh,,,,",
+  ",,,,,h,,,,,,hh,hhh,,,,",
+  ",,,,,,,,,,,,,hh,hh,,,,",
+  ",,,,,,,,,,,,,hhhhh,,h,",
+  ",,,,,,,,,,,,,,,h,,hhhh",
+  ",,,,,,,,,,,,,,,,,,,hh,",
+  ",,,,,,,,,,,,,,,,,,,hhh",
+  ",,,,,,,,,,,,,,,,,,h,hh",
+  ",,,,,,,,,,,,,,,,,,h,hh",
+  ",,,,,,,,,,,,,,,,,,,,h,"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2110000011111111111112",
+  "2100000001111111111112",
+  "2100000001111111111112",
+  "2110000001111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "haie",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "cerisier",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "cerisier",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "cerisier",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "haie",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "haie",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "haie",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "arbre-fleuri": {
+   "bloque": 1
+  },
+  "haie": {
+   "bloque": 1
+  },
+  "hautes-herbes-rares": {
+   "herbe": 1
+  },
+  "champignons": {},
+  "cerisier": {
+   "bloque": 1
+  },
+  "fleurs-bleues": {},
+  "fleurs-jaunes": {},
+  "fleurs-roses": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Campeur Gaspard",
+   "x": 10.0,
+   "y": 17.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Je parie que mon équipe est plus mignonne que la tienne !"
+   ]
+  },
+  {
+   "nom": "Écolier Juliette",
+   "x": 17.0,
+   "y": 9.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Je parie que mon équipe est plus mignonne que la tienne !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "serres-fleuries",
+   "vx": 16,
+   "vy": 27
+  }
+ ],
+ "ambiance": "foret",
+ "taux": 13,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ]
+}

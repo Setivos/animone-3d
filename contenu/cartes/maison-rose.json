@@ -1,0 +1,129 @@
+{
+ "nom": "Chez Mamie Rose",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "aaaaaaaa",
+  "aaaAaaaa",
+  "aaAaAaaa",
+  "aaaAaaaa",
+  "aaaaaaaa",
+  "aaaBaaaa"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "cuisiniere",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "cheminee",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "table",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "canape",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 5
+  }
+ ],
+ "decors": {
+  "cuisiniere": {
+   "bloque": 1
+  },
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "cheminee": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "lit": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Tom",
+   "x": 5.0,
+   "y": 3.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Mamie Rose est ma grand-mère !",
+    "Sa tarte aux baies est la meilleure de toute la vallée."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "bourg-trefle",
+   "vx": 14,
+   "vy": 5,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#fff1d6"
+}

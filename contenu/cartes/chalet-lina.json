@@ -1,0 +1,103 @@
+{
+ "nom": "Chalet de Lina",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "EEEEEEEE",
+  "EEEEEEEE",
+  "EEEEEEEE",
+  "EEyyyEEE",
+  "EEyyyEEE",
+  "EEEBEEEE"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "poele",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "table",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "canape",
+   "x": 0,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "poele": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Papi Sven",
+   "x": 5.0,
+   "y": 2.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bien au chaud près du poêle..."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "village-des-neiges",
+   "vx": 10,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#f7e6d2"
+}

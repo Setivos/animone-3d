@@ -1,0 +1,98 @@
+{
+ "nom": "Moulin des Tournesols",
+ "largeur": 8,
+ "hauteur": 7,
+ "sol": [
+  "GGGGGGGG",
+  "GGGGGGGG",
+  "GGGGGGGG",
+  "GGGGGGGG",
+  "GGGGGGGG",
+  "GGGGGGGG",
+  "GGGGBGGG"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "sacs-farine",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "sacs-farine",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "sacs-farine",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "meule",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "table",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 4
+  }
+ ],
+ "decors": {
+  "sacs-farine": {
+   "bloque": 1
+  },
+  "meule": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Meunière Margot",
+   "x": 2.0,
+   "y": 2.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Bonjour !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "champs-tournesols",
+   "vx": 17,
+   "vy": 7,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#fff1c8"
+}
