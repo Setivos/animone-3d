@@ -1,0 +1,1232 @@
+{
+ "_aide": "Copie de contenu/quetes.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "quetes": [
+  {
+   "id": "tarte-mamie",
+   "nom": "La tarte de Mamie Rose",
+   "description": "Mamie Rose voudrait faire une tarte aux baies. Il lui faut 3 Baies Douces : on en cueille sur l'arbuste de la Plage des Coquillages, et le Marchand Pistache en vend.",
+   "objectif": {
+    "type": "objet",
+    "objet": "baie-douce",
+    "nombre": 3,
+    "carte": "bourg-trefle"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "bonbon-dore:1",
+    "argent": 300
+   }
+  },
+  {
+   "id": "lucioly-noe",
+   "nom": "Le Lucioly de Noé",
+   "description": "Noé, au Bois des Lucioles, rêve de voir un Lucioly de près. Attrapes-en un pour le lui montrer !",
+   "objectif": {
+    "type": "attraper",
+    "espece": "lucioly",
+    "carte": "bois-luciole"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "biscuit-calin:3"
+   }
+  },
+  {
+   "id": "lettre-lucas",
+   "nom": "La lettre de Lucas",
+   "description": "Lucas, au Nid Douillet, a écrit une lettre à son ami Tom, qui habite chez Mamie Rose. Il n'ose pas la donner lui-même...",
+   "objectif": {
+    "type": "drapeau",
+    "drapeau": "lettre-donnee",
+    "texte": "Apporter la lettre à Tom, chez Mamie Rose (toit rouge)"
+   },
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "lettre-donnee",
+     "texte": "Apporter la lettre à Tom, chez Mamie Rose (toit rouge)",
+     "carte": "bourg-trefle"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "reponse-tom",
+     "texte": "Rapporter la réponse de Tom à Lucas",
+     "carte": "bourg-trefle"
+    }
+   ],
+   "prendre": false,
+   "apres": "tarte-mamie",
+   "recompense": {
+    "objet": "biscuit-calin:2",
+    "argent": 150
+   }
+  },
+  {
+   "id": "nuages-ronchon",
+   "nom": "Les nuages du Baron Ronchon",
+   "description": "Marius, le gardien du phare de Port-Bleu, s'est fait voler le cristal qui fait briller son phare. Des nuages gris envahissent la région... Ce serait l'œuvre de la bande des Ronchons !",
+   "objectif": {
+    "type": "drapeau",
+    "drapeau": "reine-merci",
+    "texte": "Parler à la Reine Céleste, au Château des Nuages"
+   },
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "ronchon-cote",
+     "texte": "Rattraper le voleur du cristal, parti vers la Côte du Phare (à l'est de Port-Bleu)",
+     "carte": "cote-du-phare"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "phare-rallume",
+     "texte": "Rapporter le cristal à Marius, dans le phare de Port-Bleu",
+     "carte": "phare-port-bleu"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "ronchon-pagode",
+     "texte": "Les Ronchons se cachent au Village Sakura : fouiller la pagode",
+     "carte": "pagode-sakura"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "ronchon-lac",
+     "texte": "Suivre les nuages gris jusqu'au Lac Gelé (à l'est du Village des Neiges)",
+     "carte": "lac-gele"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "baron-battu",
+     "texte": "Affronter le Baron Ronchon, au Château des Nuages",
+     "carte": "chateau-nuages"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "reine-merci",
+     "texte": "Parler à la Reine Céleste, au Château des Nuages",
+     "carte": "chateau-nuages"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:3",
+    "argent": 3000
+   }
+  },
+  {
+   "id": "farine-margot",
+   "nom": "La farine de Margot",
+   "description": "Margot, la meunière des Champs de Tournesols, veut faire des galettes. Il lui faut 3 Grandes Baies (on en trouve dans les arbustes, et les marchands en vendent).",
+   "objectif": {
+    "type": "objet",
+    "objet": "grande-baie",
+    "nombre": 3,
+    "carte": "moulin-tournesols"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "galette-doree:2",
+    "argent": 400
+   }
+  },
+  {
+   "id": "papillon-lierre",
+   "nom": "Le papillon du professeur",
+   "description": "Le professeur Lierre étudie les Animones des serres. Il rêve de voir une Papillonette, qui vole parfois dans les Serres Fleuries.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "papillonette",
+    "carte": "serres-fleuries"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "graine-grande-baie:3",
+    "argent": 600
+   }
+  },
+  {
+   "id": "eclat-brume",
+   "nom": "Les Éclats de Brume",
+   "description": "Un éclat de fer tombé du ciel sur Bourg-Trèfle... L'archiviste Eloi pense qu'il vient d'au-delà de la mer. Une bande en salopette grise, les Rouages, ramasse ces éclats partout dans la Vallée.",
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "eb-yann",
+     "texte": "Montrer l'Éclat de Brume au Capitaine Yann, à Port-Bleu",
+     "carte": "port-bleu"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "eb-grotte",
+     "texte": "Chasser les Rouages de la Grotte aux Cristaux (près de la Plage)",
+     "carte": "grotte-cristaux"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-vague",
+     "texte": "Gagner le Badge Vague à l'arène de Port-Bleu",
+     "carte": "port-bleu"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "eb-champi",
+     "texte": "Suivre les Rouages jusqu'au Bois des Champignons (au nord des Serres)",
+     "carte": "bois-des-champignons"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-spore",
+     "texte": "Gagner le Badge Spore à Moussebourg (à l'ouest du Bois des Champignons)",
+     "carte": "moussebourg"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "eb-eloi",
+     "texte": "Rapporter les éclats à Eloi, à Bourg-Trèfle",
+     "carte": "bourg-trefle"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "eb-ruines",
+     "texte": "Les Rouages creusent dans les Ruines Anciennes : les arrêter",
+     "carte": "ruines-anciennes"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-braise",
+     "texte": "Gagner le Badge Braise à Dunebourg (à l'est de l'Oasis)",
+     "carte": "dunebourg"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-petale",
+     "texte": "Gagner le Badge Pétale au Village Sakura",
+     "carte": "village-sakura"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "eb-kenji",
+     "texte": "Écouter la légende du Cœur de Brume (Sage Kenji, Village Sakura)",
+     "carte": "village-sakura"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-flocon",
+     "texte": "Gagner le Badge Flocon au Village des Neiges",
+     "carte": "village-des-neiges"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "baron-battu",
+     "texte": "Le Baron Ronchon connaît le Docteur : l'affronter au Château des Nuages",
+     "carte": "chateau-nuages"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "eb-baron",
+     "texte": "Faire parler le Baron Ronchon, au Château des Nuages",
+     "carte": "chateau-nuages"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "eb-ferraille",
+     "texte": "Le Docteur Ferraille attaque la Ligue des Amis ! (5 badges)",
+     "carte": "ligue-des-amis"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-ouverte",
+     "texte": "Retrouver le Capitaine Yann à Port-Bleu : cap sur Brumefer !",
+     "carte": "port-bleu"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "hyper-bulle:5",
+    "argent": 5000
+   }
+  },
+  {
+   "id": "coeur-brume",
+   "nom": "Le Cœur de Brume",
+   "description": "Le Docteur Ferraille veut réveiller le Cœur de Brume, l'Animone légendaire qui dort sous la Citadelle, pour couvrir le monde entier d'une brume de fer. Il faut l'en empêcher !",
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "badge-lanterne",
+     "texte": "Gagner le Badge Lanterne à Bourg-Lanterne",
+     "carte": "bourg-lanterne"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-mine",
+     "texte": "Les Rouages ont une base dans la Mine Abandonnée (Cité-Engrenage)",
+     "carte": "mine-abandonnee"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-engrenage",
+     "texte": "Gagner le Badge Engrenage à Cité-Engrenage",
+     "carte": "cite-engrenage"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-marius",
+     "texte": "Retourner à Port-Bleu : Marius sait lire les éclats au phare",
+     "carte": "phare-port-bleu"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-cendre",
+     "texte": "Gagner le Badge Cendre à Fumebourg",
+     "carte": "fumebourg"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-abysse",
+     "texte": "Gagner le Badge Abysse à Noirmarais",
+     "carte": "noirmarais"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-souffleur",
+     "texte": "Demander au Baron Ronchon sa machine à nuages (Château des Nuages)",
+     "carte": "chateau-nuages"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-sanctuaire",
+     "texte": "Souffler la brume au nord du Lac d'Encre et visiter le Sanctuaire",
+     "carte": "sanctuaire-de-brume"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-ronce",
+     "texte": "Gagner le Badge Ronce à Ronceval",
+     "carte": "ronceval"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-neon",
+     "texte": "Gagner le Badge Néon à Voltaville",
+     "carte": "voltaville"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-corbeau",
+     "texte": "Gagner le Badge Corbeau à Pic-Corbeau",
+     "carte": "pic-corbeau"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-reine",
+     "texte": "Demander la bénédiction de la Reine Céleste (Château des Nuages)",
+     "carte": "chateau-nuages"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-filon",
+     "texte": "Gagner le Badge Filon à Minebrune",
+     "carte": "minebrune"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-tunnel",
+     "texte": "Le général des Rouages bloque le Tunnel de Minebrune",
+     "carte": "tunnel-de-minebrune"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-eclipse",
+     "texte": "Gagner le Badge Éclipse à Hautebrume",
+     "carte": "hautebrume"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-ferraille",
+     "texte": "Affronter le Docteur Ferraille dans la Citadelle de Brume",
+     "carte": "citadelle-de-brume"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-coeur",
+     "texte": "Calmer le Cœur de Brume, au sommet de la Citadelle",
+     "carte": "citadelle-de-brume"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "r2-fin",
+     "texte": "Rentrer à Bourg-Trèfle tout raconter à Eloi",
+     "carte": "bourg-trefle"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:5",
+    "argent": 20000
+   }
+  },
+  {
+   "id": "rival-kai",
+   "nom": "Le rival",
+   "description": "Kaï, un dresseur de ton âge, veut devenir le meilleur. Il te défie à chaque fois qu'il te croise !",
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "kai-1",
+     "texte": "Battre Kaï sur la Route 1",
+     "carte": "route-1"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "kai-2",
+     "texte": "Battre Kaï aux Champs de Tournesols",
+     "carte": "champs-tournesols"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "kai-3",
+     "texte": "Battre Kaï au Col des Neiges",
+     "carte": "col-des-neiges"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "kai-4",
+     "texte": "Battre Kaï au Chemin des Épaves (Brumefer)",
+     "carte": "chemin-des-epaves"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "kai-5",
+     "texte": "Battre Kaï sur la Voie Ferrée",
+     "carte": "voie-ferree"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "kai-6",
+     "texte": "Battre Kaï au Sentier des Ronces",
+     "carte": "sentier-des-ronces"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "kai-7",
+     "texte": "Battre Kaï une dernière fois, devant la Citadelle de Brume",
+     "carte": "hautebrume"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:3",
+    "argent": 8000
+   }
+  },
+  {
+   "id": "givre-bjarne",
+   "nom": "Le cerf de givre",
+   "description": "Bjarne, le guide du Village des Neiges, a vu un Glacerf près du Lac Gelé. S'il en voyait un de près, il te montrerait la fissure secrète du Col des Neiges.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "glacerf",
+    "carte": "lac-gele"
+   },
+   "prendre": false,
+   "recompense": {
+    "drapeau": "secret-givre",
+    "argent": 800
+   }
+  },
+  {
+   "id": "the-sayo",
+   "nom": "Le thé de Sayo",
+   "description": "Sayo, la jardinière du Village Sakura, veut préparer le thé de Maître Ren. Il lui faut 4 Feuilles de thé.",
+   "objectif": {
+    "type": "objet",
+    "objet": "feuille-the",
+    "nombre": 4,
+    "carte": "village-sakura"
+   },
+   "prendre": true,
+   "recompense": {
+    "drapeau": "secret-lac",
+    "objet": "the-vert:2"
+   }
+  },
+  {
+   "id": "sphinx-kemet",
+   "nom": "L'énigme du sphinx",
+   "description": "Kemet, l'apprenti de Dunebourg, rêve de voir un Sphinxou, le gardien des Ruines Anciennes.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "sphinxou",
+    "carte": "crypte-sables"
+   },
+   "prendre": false,
+   "recompense": {
+    "drapeau": "secret-crypte",
+    "argent": 1000
+   }
+  },
+  {
+   "id": "fees-pervenche",
+   "nom": "Les lumières des fées",
+   "description": "Pervenche, l'assistante du professeur Lierre, attire les lumières de la clairière avec des fraises.",
+   "objectif": {
+    "type": "objet",
+    "objet": "fraise",
+    "nombre": 5,
+    "carte": "moussebourg"
+   },
+   "prendre": true,
+   "recompense": {
+    "drapeau": "secret-fees",
+    "objet": "graine-fraise:3"
+   }
+  },
+  {
+   "id": "cadenas-cheminot",
+   "nom": "Le cadenas rouillé",
+   "description": "Le Cheminot de Cité-Engrenage a perdu la clé de la grille de la Voie Ferrée. Avec 5 Ferrailles, il en forge une nouvelle.",
+   "objectif": {
+    "type": "objet",
+    "objet": "ferraille",
+    "nombre": 5,
+    "carte": "cite-engrenage"
+   },
+   "prendre": true,
+   "recompense": {
+    "drapeau": "r2-cimetiere",
+    "argent": 2500
+   }
+  },
+  {
+   "id": "forge-tibo",
+   "nom": "Le feu de la forge",
+   "description": "Tibo, l'apprenti de Fumebourg, veut rallumer la vieille forge. Il lui faut 3 Éclats de cristal.",
+   "objectif": {
+    "type": "objet",
+    "objet": "eclat-cristal",
+    "nombre": 3,
+    "carte": "fumebourg"
+   },
+   "prendre": true,
+   "recompense": {
+    "drapeau": "r2-forge",
+    "argent": 3000
+   }
+  },
+  {
+   "id": "hippo-lou",
+   "nom": "L'hippocampe de Lou",
+   "description": "Lou, à Port-Bleu, voudrait voir un Hippocalin de près.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "hippocalin",
+    "carte": "port-bleu"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "super-bulle:3"
+   }
+  },
+  {
+   "id": "baies-malo",
+   "nom": "Les baies du goûter",
+   "description": "Le petit Malo, à Port-Bleu, a faim. Il voudrait 5 Baies Douces.",
+   "objectif": {
+    "type": "objet",
+    "objet": "baie-douce",
+    "nombre": 5,
+    "carte": "port-bleu"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "biscuit-calin:3",
+    "argent": 200
+   }
+  },
+  {
+   "id": "champi-girolle",
+   "nom": "La cueillette de Girolle",
+   "description": "Girolle, à Moussebourg, prépare un risotto. Il lui faut 4 Champignons.",
+   "objectif": {
+    "type": "objet",
+    "objet": "champignon",
+    "nombre": 4,
+    "carte": "moussebourg"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "risotto:2",
+    "argent": 400
+   }
+  },
+  {
+   "id": "mycebel-morille",
+   "nom": "Le champignon dansant",
+   "description": "Le sage Morille cherche un Mycebel, un Animone qui danse au clair de lune.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "mycebel",
+    "carte": "bois-des-champignons"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "hyper-bulle:2"
+   }
+  },
+  {
+   "id": "pasteque-omar",
+   "nom": "Le goûter du désert",
+   "description": "Omar, à Dunebourg, veut 2 Pastèques bien fraîches.",
+   "objectif": {
+    "type": "objet",
+    "objet": "pasteque",
+    "nombre": 2,
+    "carte": "dunebourg"
+   },
+   "prendre": true,
+   "recompense": {
+    "argent": 1500
+   }
+  },
+  {
+   "id": "volcan-soraya",
+   "nom": "Le roi du volcan",
+   "description": "Un habitant de Dunebourg rêve qu'on batte Volcanours, le gardien du Volcan Braise.",
+   "objectif": {
+    "type": "drapeau",
+    "drapeau": "gardien-volcan-braise",
+    "texte": "Battre Volcanours, le gardien du Volcan Braise",
+    "carte": "volcan-braise"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:1",
+    "argent": 1000
+   }
+  },
+  {
+   "id": "sakurette-aiko",
+   "nom": "La fleur qui marche",
+   "description": "La petite Aiko, au Village Sakura, voudrait une Sakurette.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "sakurette",
+    "carte": "foret-de-bambous"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "meuble-lampe-asie:1"
+   }
+  },
+  {
+   "id": "chou-hugo",
+   "nom": "La soupe de l'hiver",
+   "description": "Hugo, au Village des Neiges, veut faire une soupe givrée. Il lui faut 3 Choux de givre.",
+   "objectif": {
+    "type": "objet",
+    "objet": "chou-givre",
+    "nombre": 3,
+    "carte": "village-des-neiges"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "soupe-givree:2"
+   }
+  },
+  {
+   "id": "ferraille-bruno",
+   "nom": "Le docker",
+   "description": "Bruno, à Port-Rouille, répare les bateaux. Il lui faut 3 Ferrailles.",
+   "objectif": {
+    "type": "objet",
+    "objet": "ferraille",
+    "nombre": 3,
+    "carte": "port-rouille"
+   },
+   "prendre": true,
+   "recompense": {
+    "argent": 2000
+   }
+  },
+  {
+   "id": "lanterlou-lumi",
+   "nom": "La lanterne vivante",
+   "description": "Lumi, l'allumeuse de Bourg-Lanterne, cherche un Lanterlou.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "lanterlou",
+    "carte": "bois-mort"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "hyper-bulle:2"
+   }
+  },
+  {
+   "id": "horloguet-tic",
+   "nom": "L'horloge arrêtée",
+   "description": "Tic, l'horloger de Cité-Engrenage, cherche un Horloguet.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "horloguet",
+    "carte": "mine-abandonnee"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:1"
+   }
+  },
+  {
+   "id": "citrouille-courge",
+   "nom": "Les citrouilles géantes",
+   "description": "Courge, la fermière de Ronceval, prépare la fête. Il lui faut 3 Citrouilles.",
+   "objectif": {
+    "type": "objet",
+    "objet": "citrouille",
+    "nombre": 3,
+    "carte": "ronceval"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "tarte-citrouille:3"
+   }
+  },
+  {
+   "id": "neonette-ampere",
+   "nom": "Le néon qui clignote",
+   "description": "Ampère, à Voltaville, veut une Néonette pour éclairer sa boutique.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "neonette",
+    "carte": "gorges-electriques"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "hyper-bulle:3"
+   }
+  },
+  {
+   "id": "corbouille-plume",
+   "nom": "Le corbeau parleur",
+   "description": "Plume, à Pic-Corbeau, étudie les Corbouilles.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "corbouille",
+    "carte": "falaises-du-corbeau"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "nectar:2"
+   }
+  },
+  {
+   "id": "cristal-pierrot",
+   "nom": "Le filon de Pierrot",
+   "description": "Pierrot, le mineur de Minebrune, cherche 3 Éclats de cristal.",
+   "objectif": {
+    "type": "objet",
+    "objet": "eclat-cristal",
+    "nombre": 3,
+    "carte": "minebrune"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "bonbon-dore:2"
+   }
+  },
+  {
+   "id": "crocaille-gaston",
+   "nom": "Le crocodile du marais",
+   "description": "Gaston, à Noirmarais, a perdu sa ligne à cause d'une Crocaille.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "crocaille",
+    "carte": "lac-d-encre"
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "super-bulle:5"
+   }
+  },
+  {
+   "id": "collection-emile",
+   "nom": "Le grand album",
+   "description": "Émile, le facteur de Bourg-Trèfle, collectionne les photos d'Animones. Montre-lui 60 Animones différents !",
+   "objectif": {
+    "type": "especes",
+    "nombre": 60
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "hyper-bulle:5"
+   }
+  },
+  {
+   "id": "collection-veilleur",
+   "nom": "Le gardien des espèces",
+   "description": "Le Veilleur de Hautebrume tient le registre de tous les Animones. Il veut en voir 150 différents.",
+   "objectif": {
+    "type": "especes",
+    "nombre": 150
+   },
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:5"
+   }
+  },
+  {
+   "id": "gardiens-vallee",
+   "nom": "Les gardiens de la Vallée",
+   "description": "Albane, la chroniqueuse de Dunebourg, écrit le livre des gardiens. Bats les onze grands Animones qui gardent les zones de la Vallée, même ceux des zones secrètes !",
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-marais-brumeux",
+     "texte": "Battre le gardien : Marais Brumeux",
+     "carte": "marais-brumeux"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-jardin-zen",
+     "texte": "Battre le gardien : Jardin Zen",
+     "carte": "jardin-zen"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-bois-des-champignons",
+     "texte": "Battre le gardien : Bois des Champignons",
+     "carte": "bois-des-champignons"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-lac-gele",
+     "texte": "Battre le gardien : Lac Gelé",
+     "carte": "lac-gele"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-ruines-anciennes",
+     "texte": "Battre le gardien : Ruines Anciennes",
+     "carte": "ruines-anciennes"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-volcan-braise",
+     "texte": "Battre le gardien : Volcan Braise",
+     "carte": "volcan-braise"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-chateau-des-nuages",
+     "texte": "Battre le gardien : Château des Nuages",
+     "carte": "chateau-des-nuages"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-grotte-givre",
+     "texte": "Battre le gardien : Grotte de Givre (secrète)",
+     "carte": "grotte-givre"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-lac-cache",
+     "texte": "Battre le gardien : Lac Caché (secret)",
+     "carte": "lac-cache"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-crypte-sables",
+     "texte": "Battre le gardien : Crypte des Sables (secrète)",
+     "carte": "crypte-sables"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-clairiere-fees",
+     "texte": "Battre le gardien : Clairière des Fées (secrète)",
+     "carte": "clairiere-fees"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:5",
+    "argent": 6000
+   }
+  },
+  {
+   "id": "gardiens-brumefer",
+   "nom": "Les gardiens de Brumefer",
+   "description": "Oswald, le chroniqueur de Pic-Corbeau, veut savoir si les légendes de Brumefer sont vraies. Bats les cinq gardiens de la région.",
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-mine-abandonnee",
+     "texte": "Battre le gardien : Mine Abandonnée",
+     "carte": "mine-abandonnee"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-cimetiere-des-engrenages",
+     "texte": "Battre le gardien : Cimetière des Engrenages (secret)",
+     "carte": "cimetiere-des-engrenages"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-forge-oubliee",
+     "texte": "Battre le gardien : Forge Oubliée (secrète)",
+     "carte": "forge-oubliee"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-sanctuaire-de-brume",
+     "texte": "Battre le gardien : Sanctuaire de Brume (secret)",
+     "carte": "sanctuaire-de-brume"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-grotte-aux-cristaux-noirs",
+     "texte": "Battre le gardien : Grotte aux Cristaux Noirs",
+     "carte": "grotte-aux-cristaux-noirs"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:5",
+    "argent": 12000
+   }
+  },
+  {
+   "id": "tour-des-arenes",
+   "nom": "Le tour des arènes",
+   "description": "Le maître des arènes de Hautebrume rêve de rencontrer quelqu'un qui a les quatorze badges des deux régions.",
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "badge-vague",
+     "texte": "Avoir le badge Vague",
+     "carte": "port-bleu"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-spore",
+     "texte": "Avoir le badge Spore",
+     "carte": "moussebourg"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-braise",
+     "texte": "Avoir le badge Braise",
+     "carte": "dunebourg"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-petale",
+     "texte": "Avoir le badge Pétale",
+     "carte": "village-sakura"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-flocon",
+     "texte": "Avoir le badge Flocon",
+     "carte": "village-des-neiges"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-lanterne",
+     "texte": "Avoir le badge Lanterne",
+     "carte": "bourg-lanterne"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-engrenage",
+     "texte": "Avoir le badge Engrenage",
+     "carte": "cite-engrenage"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-cendre",
+     "texte": "Avoir le badge Cendre",
+     "carte": "fumebourg"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-abysse",
+     "texte": "Avoir le badge Abysse",
+     "carte": "noirmarais"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-ronce",
+     "texte": "Avoir le badge Ronce",
+     "carte": "ronceval"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-neon",
+     "texte": "Avoir le badge Néon",
+     "carte": "voltaville"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-corbeau",
+     "texte": "Avoir le badge Corbeau",
+     "carte": "pic-corbeau"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-filon",
+     "texte": "Avoir le badge Filon",
+     "carte": "minebrune"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-eclipse",
+     "texte": "Avoir le badge Éclipse",
+     "carte": "hautebrume"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "hyper-bulle:10",
+    "argent": 20000
+   }
+  },
+  {
+   "id": "maree-noire",
+   "nom": "La Marée Noire",
+   "description": "Une marée noire et froide monte sur l'Archipel : la mer ne redescend plus, les Animones des plages s'enfuient. La vieille Maréonne, à Port-Marée, dit que le gardien des marées s'est endormi...",
+   "objectif": {
+    "type": "drapeau",
+    "drapeau": "maree-fin",
+    "texte": "Réveiller Maréon et rendre la marée à l'Archipel"
+   },
+   "etapes": [
+    {
+     "type": "drapeau",
+     "drapeau": "maree-mareonne",
+     "texte": "Parler à la vieille Maréonne, à Port-Marée",
+     "carte": "port-maree"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-maree",
+     "texte": "Gagner le Badge Marée à Bourg-Corail (au nord de la Plage des Marées)",
+     "carte": "bourg-corail"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "archipel-carte",
+     "texte": "Trouver la carte des marées : le pêcheur Loïc, à Bourg-Corail, en a une",
+     "carte": "bourg-corail"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "archipel-perle",
+     "texte": "Rapporter la Perle des Marées, au fond de la Grotte Marine (à l'ouest de la Plage)",
+     "carte": "grotte-marine"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-cratere",
+     "texte": "Gagner le Badge Cratère à Cratère-Ville",
+     "carte": "cratere-ville"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-banquise",
+     "texte": "Gagner le Badge Banquise à Port-Banquise",
+     "carte": "port-banquise"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "badge-soleil",
+     "texte": "Gagner le Badge Soleil à Solaria, au-dessus des nuages",
+     "carte": "solaria"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "maree-noire-battue",
+     "texte": "Affronter la Capitaine Écume, au Temple du Ciel",
+     "carte": "temple-du-ciel"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "archipel-scaphandre",
+     "texte": "Récupérer le scaphandre auprès de la Maréonne",
+     "carte": "port-maree"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "gardien-abysses",
+     "texte": "Descendre dans les Abysses (sous les Épaves) et réveiller Maréon",
+     "carte": "abysses"
+    },
+    {
+     "type": "drapeau",
+     "drapeau": "maree-fin",
+     "texte": "Raconter tout à la Maréonne",
+     "carte": "port-maree"
+    }
+   ],
+   "prendre": false,
+   "recompense": {
+    "objet": "bonbon-dore:5",
+    "argent": 20000
+   }
+  },
+  {
+   "id": "archipel-crabes",
+   "nom": "Les pinces de Crabouille",
+   "description": "Le petit Mahé, à Port-Marée, voudrait voir une Crabastion de près.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "crabastion"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "bulle-filet:5",
+    "argent": 3000
+   },
+   "carte": "port-maree"
+  },
+  {
+   "id": "archipel-noix",
+   "nom": "Noix de coco",
+   "description": "La cuisinière Vaïana, à Bourg-Corail, veut 5 Pêches Roses pour sa salade de fruits.",
+   "objectif": {
+    "type": "objet",
+    "objet": "peche-rose",
+    "nombre": 5
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "super-soin:5",
+    "argent": 2500
+   },
+   "carte": "bourg-corail"
+  },
+  {
+   "id": "archipel-perroquet",
+   "nom": "Le perroquet bavard",
+   "description": "Le vieux Tiki, à Cratère-Ville, a perdu son perroquet : il voudrait un Perroquin pour lui tenir compagnie.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "perroquin"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "grelot-chance:1",
+    "argent": 3000
+   },
+   "carte": "cratere-ville"
+  },
+  {
+   "id": "archipel-lave",
+   "nom": "Pierres de lave",
+   "description": "La forgeronne Pélé veut 3 Minerais de Fer pour réparer les cloches de la ville.",
+   "objectif": {
+    "type": "objet",
+    "objet": "minerai-fer",
+    "nombre": 3
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "pioche:1",
+    "argent": 2500
+   },
+   "carte": "cratere-ville"
+  },
+  {
+   "id": "archipel-pingouins",
+   "nom": "Le défilé des pingouins",
+   "description": "La gardienne Inuka, à Port-Banquise, voudrait un Empingouin pour mener le défilé.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "empingouin"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "amulette-givre:1",
+    "argent": 5000
+   },
+   "carte": "port-banquise"
+  },
+  {
+   "id": "archipel-aurore",
+   "nom": "L'aurore boréale",
+   "description": "Le peintre Nanouk, à Port-Banquise, rêve de peindre une Aurorelle.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "aurorelle"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "bulle-lumiere:5",
+    "argent": 4000
+   },
+   "carte": "port-banquise"
+  },
+  {
+   "id": "archipel-nuages",
+   "nom": "Le nuage perdu",
+   "description": "La petite Célia, à Solaria, a perdu son nuage de compagnie. Un Nuageon ferait l'affaire !",
+   "objectif": {
+    "type": "attraper",
+    "espece": "nuageon"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "bonbon-dore:1",
+    "argent": 4000
+   },
+   "carte": "solaria"
+  },
+  {
+   "id": "archipel-phare",
+   "nom": "Le phare éteint",
+   "description": "Le gardien Armel, à Port-Marée, cherche un Phareau pour rallumer le vieux phare.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "phareau"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "lunettes-savant:1",
+    "argent": 5000
+   },
+   "carte": "port-maree"
+  },
+  {
+   "id": "archipel-perles",
+   "nom": "Le collier de perles",
+   "description": "La couturière Moana veut 2 Tissus Étoilés pour coudre la robe de la fête des marées.",
+   "objectif": {
+    "type": "objet",
+    "objet": "tissu-etoile",
+    "nombre": 2
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "tissu-velours:3",
+    "argent": 3000
+   },
+   "carte": "bourg-corail"
+  },
+  {
+   "id": "archipel-glacon",
+   "nom": "Glaçons pour tous",
+   "description": "Le marchand de glaces de Cratère-Ville voudrait une Glacinelle pour garder ses glaces au frais.",
+   "objectif": {
+    "type": "attraper",
+    "espece": "glacinelle"
+   },
+   "prendre": true,
+   "recompense": {
+    "objet": "sorbet-pasteque:3",
+    "argent": 3000
+   },
+   "carte": "cratere-ville"
+  }
+ ]
+}

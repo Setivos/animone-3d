@@ -19,6 +19,7 @@
 #include "monde.h"
 #include "effets.h"
 #include "combat.h"
+#include "histoire.h"      /* dresseurs, répliques, quêtes, badges (lot 2) */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
@@ -86,7 +87,7 @@ int main(int argc, char **argv) {
     if (!platFenetre(0)) return 1;
     renduInit(); imageInit(); texteInit();
     nasSynchro(AUTOTEST ? NULL : nasEcran);
-    carteInit(); effetsInit(); contenuCharger();
+    carteInit(); effetsInit(); histoireInit(); contenuCharger();
     if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
     cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
     JOUEUR = construirePerso(couleurHex(jstr(jo, "cheveux", "#6b3b1f")), couleurHex(jstr(jo, "habit", "#4f7d3c")));

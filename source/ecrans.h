@@ -13,7 +13,7 @@ static void nouvellePartie(void) { ETAT = E_CHOIX; T.choix = 1; T.choixAvant = -
 static void commencer(int esp) {
     cJSON *d = cJSON_GetObjectItem(JEU, "depart");
     memset(&P, 0, sizeof P);
-    P.bulles = (int)jnum(d, "bulles", 10);
+    P.bulles = (int)jnum(d, "bulles", 10); P.argent = (int)jnum(d, "argent", 500);
     P.equipe[0] = nouveauMon(esp, (int)jnum(d, "niveau", 5)); P.n = 1;
     P.vus[esp] = P.attrapes[esp] = 1;
     memset(&M, 0, sizeof M); M.camAngle = 0.5f;

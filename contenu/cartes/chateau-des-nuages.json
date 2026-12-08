@@ -1510,7 +1510,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "armurex:41, griffoleil:41",
+   "argent": 2000,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 5
   },
   {
    "nom": "Chevalier Bastien",
@@ -1522,7 +1528,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "armurin:39, dragonvent:41, spectrelle:40",
+   "argent": 2000,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 6
   },
   {
    "nom": "Explorateur Enzo",
@@ -1533,7 +1545,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "chauvette:49, blizzarou:50, blizzarou:50",
+   "argent": 1960,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 7,
+   "vue": 2
   },
   {
    "nom": "Rêveuse Noé",
@@ -1544,7 +1563,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "blizzarou:49, chauvette:49, moufflor:50, cendragon:50",
+   "argent": 1960,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 8,
+   "vue": 3
   },
   {
    "nom": "Pêcheuse Clara",
@@ -1556,7 +1582,27 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "blizzarou:50, cendragon:50",
+   "argent": 1960,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 9,
+   "vue": 2
+  },
+  {
+   "nom": "dragonarc",
+   "x": 2.0,
+   "y": 2.0,
+   "animone": "dragonarc",
+   "niveau": 54,
+   "texte": [],
+   "id": 10,
+   "gardien": true,
+   "drapeau": "gardien-chateau-des-nuages",
+   "donne": "bonbon-dore:3",
+   "argent": 5000
   }
  ],
  "passages": [

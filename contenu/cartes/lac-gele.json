@@ -1075,7 +1075,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "papillonette:47, libellumi:47, chauvette:48, blizzarou:48",
+   "argent": 1880,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 3,
+   "vue": 2
   },
   {
    "nom": "Explorateur Oscar",
@@ -1086,7 +1093,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "papillonette:48, chauvette:48",
+   "argent": 1880,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 4,
+   "vue": 3
   },
   {
    "nom": "Explorateur Lucas",
@@ -1097,7 +1111,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "blizzarou:47, chauvette:48, libellumi:48",
+   "argent": 1880,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 5,
+   "vue": 2
   },
   {
    "nom": "Ronchon Frimas",
@@ -1109,7 +1130,30 @@
    "texte": [
     "Ici, on fabrique les nuages gris du Baron ! Un nuage, deux nuages, trois nuages...",
     "Et toi, tu vas rester planté là comme un bonhomme de neige !"
-   ]
+   ],
+   "equipe": "glacouille:32, nevelou:32, spectrou:33",
+   "argent": 1500,
+   "vaincu": [
+    "Brrr... Le Baron est au Château des Nuages, au nord du village.",
+    "Mais il ne t'ouvrira jamais... sauf si tu frappes très fort."
+   ],
+   "id": 6,
+   "si": "ronchon-pagode",
+   "drapeau": "ronchon-lac",
+   "vue": 3
+  },
+  {
+   "nom": "cristalcerf",
+   "x": 2.0,
+   "y": 2.0,
+   "animone": "cristalcerf",
+   "niveau": 50,
+   "texte": [],
+   "id": 7,
+   "gardien": true,
+   "drapeau": "gardien-lac-gele",
+   "donne": "pierre-soleil:1",
+   "argent": 2500
   }
  ],
  "passages": [

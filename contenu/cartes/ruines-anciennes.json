@@ -4422,6 +4422,18 @@
  ],
  "habitants": [
   {
+   "nom": "barriere",
+   "x": 18.0,
+   "y": 32.0,
+   "barriere": true,
+   "drapeau": "secret-crypte",
+   "texte": [
+    "Une lourde dalle bouche l'entrée d'un escalier.",
+    "La gardienne du temple saurait l'ouvrir."
+   ],
+   "id": 5
+  },
+  {
    "nom": "Archéologue Indra",
    "x": 21.0,
    "y": 18.0,
@@ -4431,7 +4443,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "golemou:16, sphinxou:17, dunardo:17",
+   "argent": 1300,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 7
   },
   {
    "nom": "Jardinier Zoé",
@@ -4442,7 +4460,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "abeillor:32, sphinxor:32, truffadore:33, sphinxor:33",
+   "argent": 1280,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 8,
+   "vue": 2
   },
   {
    "nom": "Mineur Ambre",
@@ -4453,7 +4478,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "dragonvent:33, abeillor:33",
+   "argent": 1280,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 9,
+   "vue": 3
   },
   {
    "nom": "Ingénieure Clara",
@@ -4465,7 +4497,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "sphinxor:32, truffadore:33, dragonvent:33",
+   "argent": 1280,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 10,
+   "vue": 2
   },
   {
    "nom": "Mécanicienne Victor",
@@ -4477,7 +4516,14 @@
    "texte": [
     "Mes Animones s'entraînent tous les jours ici.",
     "À toi de voir s'ils sont prêts !"
-   ]
+   ],
+   "equipe": "sphinxor:32, dragonvent:32, abeillor:33, truffadore:33",
+   "argent": 1280,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 11,
+   "vue": 3
   },
   {
    "nom": "Campeur Victor",
@@ -4489,7 +4535,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "sphinxor:33, dragonvent:33",
+   "argent": 1280,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 12,
+   "vue": 2
   },
   {
    "nom": "Rouage Clouté",
@@ -4500,7 +4553,29 @@
    "dresseur": true,
    "texte": [
     "On creuse, on creuse... Le dernier éclat est là-dessous, je le sens !"
-   ]
+   ],
+   "equipe": "golemou:30, spectrou:31, magmouflon:31",
+   "argent": 1800,
+   "vaincu": [
+    "Tu nous as encore arrêtés ! Le Docteur va être furieux..."
+   ],
+   "id": 13,
+   "si": "eb-eloi",
+   "drapeau": "eb-ruines",
+   "vue": 3
+  },
+  {
+   "nom": "pharaodune",
+   "x": 5.0,
+   "y": 29.0,
+   "animone": "pharaodune",
+   "niveau": 35,
+   "texte": [],
+   "id": 14,
+   "gardien": true,
+   "drapeau": "gardien-ruines-anciennes",
+   "donne": "nectar:3",
+   "argent": 3000
   }
  ],
  "passages": [

@@ -212,7 +212,14 @@
    "texte": [
     "Le sable brûle, et mes Animones aussi !",
     "Je suis Soraya. Tu vas fondre !"
-   ]
+   ],
+   "equipe": "lanternix:29, fumerolle:30, salamajeste:31, volcanours:32",
+   "argent": 0,
+   "vaincu": [
+    "Tu as éteint mon feu... Prends le Badge Braise."
+   ],
+   "id": 1,
+   "drapeau": "badge-braise"
   },
   {
    "nom": "Apprenti Nathan",
@@ -223,7 +230,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "pyrenard:28, salamagma:28",
+   "argent": 960,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
   },
   {
    "nom": "Apprentie Sacha",
@@ -234,7 +249,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "cendragon:28, pyrenard:29, pyrenard:29",
+   "argent": 960,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
   },
   {
    "nom": "Guide de l'arène",
@@ -245,7 +268,8 @@
    "texte": [
     "Bienvenue à l'arène ! Ici, on se bat avec des Animones Flamme.",
     "Un conseil : prends des Animones qui ont l'avantage sur ce type."
-   ]
+   ],
+   "id": 4
   }
  ],
  "passages": [

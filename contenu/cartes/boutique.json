@@ -97,7 +97,8 @@
    "texte": [
     "Bienvenue à la petite boutique !",
     "J'ai tout ce qu'il faut pour prendre soin de tes Animones."
-   ]
+   ],
+   "id": 1
   },
   {
    "nom": "Capucine",
@@ -107,7 +108,8 @@
    "habit": "#f29ab8",
    "texte": [
     "Bonjour ! Je vends des graines pour ton jardin et des meubles pour ta maison."
-   ]
+   ],
+   "id": 3
   }
  ],
  "passages": [

@@ -2,12 +2,22 @@
 #pragma once
 
 #define MAX_DECOR 600
-#define MAX_PNJ 16
+#define MAX_PNJ 24
 #define MAX_PASS 12
 #define MAX_RENC 12
 #define CARTE_MAX 64
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
-typedef struct { char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps; } Habitant;
+/* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
+enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE };
+typedef struct {
+    char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
+    int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
+    char si[96], drapeau[96]; char *repl;    /* repl : ses répliques (le JSON d'Animone 2D), alloué */
+    char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu;   /* dresseur : son équipe, ses pièces, sa vue */
+    int esp, niv, gardien; char donne[40];   /* un Animone à affronter (les gardiens) */
+    char ouverte[2][200]; int nouverte;      /* une barrière : ce qu'on lit quand elle est ouverte */
+    float x0, z0; int bloqueAvant; Lecteur lect;
+} Habitant;
 typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; } Passage;
 typedef struct { int esp, min, max, poids; } Rencontre;
 typedef struct {
@@ -222,7 +232,7 @@ static int carteCharger(const char *id) {
     cJSON *j = lireJSON(nom); if (!j) return 0;
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
-    for (int i = 0; i < C.npnj; i++) liberer(&C.pnj[i].corps);
+    for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
     C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
@@ -308,13 +318,30 @@ static int carteCharger(const char *id) {
     C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, 64, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     C.eau = envoyer(&ce);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (C.npnj < MAX_PNJ) {
-        Habitant *h = &C.pnj[C.npnj++];
+        Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
         snprintf(h->nom, sizeof h->nom, "%s", jstr(o, "nom", "Habitant"));
-        h->x = (float)jnum(o, "x", 0) + .5f; h->z = (float)jnum(o, "y", 0) + .5f; h->angle = 0.6f;
+        h->x = h->x0 = (float)jnum(o, "x", 0) + .5f; h->z = h->z0 = (float)jnum(o, "y", 0) + .5f; h->angle = 0.6f;
         h->soigne = cJSON_IsTrue(cJSON_GetObjectItem(o, "soigne"));
         h->panneau = cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")); h->dresseur = cJSON_IsTrue(cJSON_GetObjectItem(o, "dresseur"));
+        h->sorte = h->dresseur ? HB_DRESSEUR : h->panneau ? HB_PANNEAU : cJSON_GetObjectItem(o, "animone") ? HB_ANIMONE
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "barriere")) ? HB_BARRIERE : cJSON_IsTrue(cJSON_GetObjectItem(o, "interrupteur")) ? HB_INTERRUPTEUR
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "plaque")) ? HB_PLAQUE : HB_PNJ;
+        h->id = (int)jnum(o, "id", C.npnj);
+        snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
-        if (!h->panneau) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
+        cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vaincu")) if (h->nvaincu < 4 && cJSON_IsString(t)) snprintf(h->vaincu[h->nvaincu++], 200, "%s", t->valuestring);
+        cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "ouverte")) if (h->nouverte < 2 && cJSON_IsString(t)) snprintf(h->ouverte[h->nouverte++], 200, "%s", t->valuestring);
+        cJSON *r = cJSON_GetObjectItem(o, "repliques"); if (cJSON_IsArray(r)) h->repl = cJSON_PrintUnformatted(r);
+        snprintf(h->equipe, sizeof h->equipe, "%s", jstr(o, "equipe", "")); h->argent = (int)jnum(o, "argent", 0); h->vue = (int)jnum(o, "vue", 0);
+        { const char *rg = jstr(o, "regard", "y+");      /* comme Animone 2D : il regarde vers le bas (y+) si rien n'est dit */
+          h->rx = !strcmp(rg, "x+") ? 1 : !strcmp(rg, "x-") ? -1 : 0; h->rz = h->rx ? 0 : !strcmp(rg, "y-") ? -1 : 1; }
+        if (h->sorte == HB_DRESSEUR) h->angle = atan2f((float)h->rx, (float)h->rz);
+        h->esp = espIdx(jstr(o, "animone", "")); h->niv = (int)jnum(o, "niveau", 10); h->gardien = cJSON_IsTrue(cJSON_GetObjectItem(o, "gardien"));
+        snprintf(h->donne, sizeof h->donne, "%s", jstr(o, "donne", ""));
+        if (h->sorte == HB_ANIMONE && h->esp < 0) { C.npnj--; continue; }
+        if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
+        h->lect = lecteurNeuf();
+        { int bx = (int)h->x, bz = (int)h->z; h->bloqueAvant = bx >= 0 && bz >= 0 && bx < C.L && bz < C.H ? C.bloque[bz][bx] : 1; }
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "passages")) if (C.npass < MAX_PASS) {
         Passage *p = &C.pass[C.npass++];
@@ -345,7 +372,7 @@ static void dessinerCarte(void) {
         for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
     }
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
-    for (int i = 0; i < C.npnj; i++) if (!C.pnj[i].panneau) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
+    for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
     if (C.lucioles) for (int i = 0; i < 40; i++) {
         float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
         V3 p = v3(bx + sinf(t + i) * 1.2f, .6f + sinf(t * 1.7f + i) * .4f + hachef(i, 7, 8) * 1.2f, bz + cosf(t * .8f + i) * 1.2f);

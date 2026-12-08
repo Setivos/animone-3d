@@ -108,6 +108,30 @@
    "texte": [
     "Mamie Rose est ma grand-mère !",
     "Sa tarte aux baies est la meilleure de toute la vallée."
+   ],
+   "id": 1,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "lettre-lucas",
+      "etat": "etape",
+      "etape": 1
+     },
+     "texte": "Une lettre ? De Lucas ?|... Il veut qu'on joue ensemble ! Dis-lui que oui, je viendrai demain !",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "lettre-donnee"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Mamie Rose est ma grand-mère !|Sa tarte aux baies est la meilleure de toute la vallée."
+    }
    ]
   }
  ],

@@ -698,7 +698,8 @@
    "texte": [
     "Bienvenue au Lac Miroir. Je soigne tes Animones avant la Ligue.",
     "Derrière moi, la Ligue des Amis t'attend... si tu connais déjà douze Animones."
-   ]
+   ],
+   "id": 3
   },
   {
    "nom": "Panneau",
@@ -719,7 +720,13 @@
    "dresseur": true,
    "texte": [
     "Le lac est mon miroir. Montre-moi tes plus beaux Animones !"
-   ]
+   ],
+   "equipe": "nacremon:17, nuagelle:17, goutelette:18",
+   "argent": 1300,
+   "vaincu": [
+    "Ils sont magnifiques. Bonne chance à la Ligue !"
+   ],
+   "id": 5
   },
   {
    "nom": "Mathis",
@@ -731,7 +738,13 @@
    "texte": [
     "Je m'entraîne ici tous les jours pour entrer à la Ligue.",
     "Voyons si tu es prêt !"
-   ]
+   ],
+   "equipe": "cascadoutre:18, foudrinou:18, laindoux:17",
+   "argent": 1400,
+   "vaincu": [
+    "Tu es prêt. Vas-y, le gardien te laissera passer."
+   ],
+   "id": 6
   },
   {
    "nom": "Panneau",
@@ -742,6 +755,18 @@
     "→ La Ligue des Amis.",
     "Il faut avoir attrapé 12 Animones différents pour y entrer."
    ]
+  },
+  {
+   "nom": "Porte de la Ligue 2",
+   "x": 19.0,
+   "y": 17.0,
+   "barriere": true,
+   "drapeau": "badges-r1-5",
+   "texte": [
+    "La porte de la Ligue des Amis est fermée.",
+    "Un écriteau : « Réservé aux dresseurs qui ont les cinq badges de la Vallée. »"
+   ],
+   "id": 8
   }
  ],
  "passages": [

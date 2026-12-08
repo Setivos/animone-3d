@@ -77,6 +77,83 @@
    "habit": "#f29ab8",
    "texte": [
     "Bonjour !"
+   ],
+   "id": 1,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "farine-margot",
+      "etat": "finie"
+     },
+     "texte": "Mes galettes sont un succès ! Tout le village en redemande."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "farine-margot",
+      "etat": "prete"
+     },
+     "texte": "Tu as les 3 Grandes Baies ?",
+     "question": "Tu me les donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Merci ! Voilà deux galettes toutes chaudes.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "farine-margot"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "farine-margot",
+      "etat": "encours"
+     },
+     "texte": "Il me faut 3 Grandes Baies pour mes galettes."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "farine-margot",
+      "etat": "nouvelle"
+     },
+     "texte": "Le moulin tourne, la farine est prête...|Mais il me manque des baies pour faire mes fameuses galettes !",
+     "question": "Tu m'apportes 3 Grandes Baies ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merveilleux ! Je t'en garderai.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "farine-margot"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis, ce sera des galettes nature.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Le vent fait tourner le moulin, le moulin fait la farine !"
+    }
    ]
   }
  ],

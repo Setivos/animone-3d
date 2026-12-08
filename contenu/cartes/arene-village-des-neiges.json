@@ -212,7 +212,14 @@
    "texte": [
     "Bienvenue dans le froid. Je suis Freya.",
     "Le vent du nord n'a pitié de personne !"
-   ]
+   ],
+   "equipe": "libellumi:39, blizzardine:40, moufflor:41, reinabeille:42",
+   "argent": 0,
+   "vaincu": [
+    "Le vent a tourné. Voici le Badge Flocon, le dernier de la Vallée !"
+   ],
+   "id": 1,
+   "drapeau": "badge-flocon"
   },
   {
    "nom": "Apprenti Capucine",
@@ -223,7 +230,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "dragonarc:38, papillonette:38",
+   "argent": 1260,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
   },
   {
    "nom": "Apprentie Mila",
@@ -234,7 +249,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "bambourrasque:38, chauvette:39, moufflor:39",
+   "argent": 1260,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
   },
   {
    "nom": "Guide de l'arène",
@@ -245,7 +268,8 @@
    "texte": [
     "Bienvenue à l'arène ! Ici, on se bat avec des Animones Brise.",
     "Un conseil : prends des Animones qui ont l'avantage sur ce type."
-   ]
+   ],
+   "id": 4
   }
  ],
  "passages": [

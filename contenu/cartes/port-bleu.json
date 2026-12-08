@@ -491,6 +491,41 @@
  "entrees": [],
  "habitants": [
   {
+   "nom": "barriere",
+   "x": 11.0,
+   "y": 1.0,
+   "barriere": true,
+   "drapeau": "badge-vague | visite:champs-tournesols",
+   "texte": [
+    "Deux Rouages bloquent la route du nord : « Ordre du Docteur, personne ne passe ! »",
+    "Avec le Badge Vague de l'arène de Port-Bleu, ils n'oseront plus te barrer la route."
+   ],
+   "id": 4
+  },
+  {
+   "nom": "barriere",
+   "x": 20.0,
+   "y": 10.0,
+   "barriere": true,
+   "drapeau": "badge-braise | visite:cote-du-phare",
+   "texte": [
+    "Le pont de la côte est cassé. Un ouvrier : « On le répare ! Revenez avec le Badge Braise de Dunebourg, on aura fini. »"
+   ],
+   "id": 6
+  },
+  {
+   "nom": "barriere",
+   "x": 3.0,
+   "y": 14.0,
+   "barriere": true,
+   "drapeau": "badge-spore & eb-eloi | visite:desert-dore",
+   "texte": [
+    "Une tempête de sable souffle sur la route du désert...",
+    "Elle tombe pour ceux qui ont le Badge Spore (Moussebourg) et qui savent où chercher : Eloi, à Bourg-Trèfle, en sait plus."
+   ],
+   "id": 8
+  },
+  {
    "nom": "Capitaine Yann",
    "x": 4.0,
    "y": 12.0,
@@ -500,6 +535,86 @@
     "Au nord, les champs de tournesols. À l'est, le phare et le marais.",
     "Au sud, le désert doré... et plus loin, un volcan !",
     "Marius, le gardien du phare, a l'air bien embêté ces temps-ci."
+   ],
+   "id": 9,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "eclat-brume",
+      "etat": "etape",
+      "etape": 15
+     },
+     "texte": "Le Docteur Ferraille s'est enfui vers Brumefer, avec son navire à voiles d'acier ?|Alors on le suit ! Mon bateau est prêt.|Tiens, ton billet. C'est moi qui t'emmène !",
+     "actions": [
+      {
+       "type": "donner",
+       "objet": "billet-bateau",
+       "nombre": 1
+      },
+      {
+       "type": "drapeau",
+       "drapeau": "r2-ouverte"
+      },
+      {
+       "type": "finir",
+       "quete": "eclat-brume"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "r2-ouverte"
+     },
+     "texte": "Le bateau pour Brumefer est prêt. On y va ?",
+     "question": "Partir pour Port-Rouille ?",
+     "reponses": [
+      {
+       "texte": "En avant !",
+       "dit": "Larguez les amarres !",
+       "actions": [
+        {
+         "type": "aller",
+         "carte": "port-rouille",
+         "x": 12,
+         "y": 11
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "Je t'attends ici, moussaillon.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "eclat-brume",
+      "etat": "etape",
+      "etape": 1
+     },
+     "texte": "Fais voir ça... Un Éclat de Brume ! J'en ai vu là-bas, au-delà de la mer, à Brumefer.|Un navire à voiles d'acier a mouillé ici la semaine dernière. Des marins en salopette grise : les Rouages.|Ils parlaient de la Grotte aux Cristaux, près de la Plage...|Tiens, prends ce grelot. Quand il tinte, toute ton équipe apprend, même ceux qui ne se battent pas !",
+     "actions": [
+      {
+       "type": "donner",
+       "objet": "grelot-partage",
+       "nombre": 1
+      },
+      {
+       "type": "drapeau",
+       "drapeau": "eb-yann"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Au nord, les champs de tournesols. À l'est, le phare et le marais.|Au sud, le désert doré... et plus loin, un volcan !"
+    }
    ]
   },
   {
@@ -510,7 +625,8 @@
    "habit": "#f29ab8",
    "texte": [
     "Je cherche toujours mon chapeau... Tu ne l'aurais pas vu ?"
-   ]
+   ],
+   "id": 15
   },
   {
    "nom": "Lou",
@@ -521,7 +637,8 @@
    "texte": [
     "Les saisons changent ce qu'on peut planter au jardin.",
     "L'hiver, seules les plantes du froid poussent dehors."
-   ]
+   ],
+   "id": 16
   },
   {
    "nom": "Juliette",
@@ -531,7 +648,8 @@
    "habit": "#4f7d3c",
    "texte": [
     "Je cherche toujours mon chapeau... Tu ne l'aurais pas vu ?"
-   ]
+   ],
+   "id": 17
   },
   {
    "nom": "Pêcheuse Lou",
@@ -541,6 +659,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "Les Hippocalins se pêchent dans le port. Tu en attraperais un ?"
+   ],
+   "id": 18,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "hippo-lou",
+      "etat": "finie"
+     },
+     "texte": "Qu'il est mignon ! Tiens, des Super Bulles pour ta collection."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "hippo-lou",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Qu'il est mignon ! Tiens, des Super Bulles pour ta collection.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "hippo-lou"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "hippo-lou",
+      "etat": "encours"
+     },
+     "texte": "Les Hippocalins se pêchent dans le port. Tu en attraperais un  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "hippo-lou",
+      "etat": "nouvelle"
+     },
+     "texte": "Les Hippocalins se pêchent dans le port. Tu en attraperais un ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "hippo-lou"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -551,6 +746,83 @@
    "habit": "#4f7d3c",
    "texte": [
     "J'ai faaaim... Tu as 5 Baies Douces ?"
+   ],
+   "id": 19,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "baies-malo",
+      "etat": "finie"
+     },
+     "texte": "Miam ! Merci ! Tiens, des biscuits que ma maman a faits."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "baies-malo",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Miam ! Merci ! Tiens, des biscuits que ma maman a faits.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "baies-malo"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "baies-malo",
+      "etat": "encours"
+     },
+     "texte": "J'ai faaaim... Tu as 5 Baies Douces  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "baies-malo",
+      "etat": "nouvelle"
+     },
+     "texte": "J'ai faaaim... Tu as 5 Baies Douces ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "baies-malo"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
    ]
   },
   {
@@ -561,6 +833,49 @@
    "habit": "#f29ab8",
    "texte": [
     "Ahoy !"
+   ],
+   "id": 21,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "r2-fin"
+     },
+     "texte": "Ahoy ! Mon bateau part pour l'Archipel des Marées. Une drôle de marée noire y monte depuis des semaines...",
+     "question": "Embarquer pour Port-Marée ?",
+     "reponses": [
+      {
+       "texte": "En avant !",
+       "dit": "Larguez les amarres !",
+       "actions": [
+        {
+         "type": "donner",
+         "objet": "billet-archipel",
+         "nombre": 1
+        },
+        {
+         "type": "aller",
+         "carte": "port-maree",
+         "x": 11,
+         "y": 12,
+         "voyage": "bateau",
+         "texte": "Cap au sud, vers l'Archipel des Marées..."
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "Je reste à quai. Reviens quand tu veux !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Je suis la Capitaine Ondine. Mon bateau va jusqu'à l'Archipel des Marées, tout au sud...|Mais la mer y est dangereuse : je n'emmène que ceux qui ont vaincu le Docteur Ferraille, à Brumefer."
+    }
    ]
   }
  ],

@@ -4813,7 +4813,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "sablinot:19, scarabelle:20",
+   "argent": 900,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 5
   },
   {
    "nom": "Zara",
@@ -4825,7 +4831,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "fennechou:20, cactipique:20",
+   "argent": 900,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 6
   },
   {
    "nom": "Dresseur Sacha",
@@ -4837,7 +4849,14 @@
    "texte": [
     "Mes Animones s'entraînent tous les jours ici.",
     "À toi de voir s'ils sont prêts !"
-   ]
+   ],
+   "equipe": "fennevent:29, pyrenard:29, pyrenard:30, salamagma:30",
+   "argent": 1160,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 7,
+   "vue": 2
   },
   {
    "nom": "Dresseur Arthur",
@@ -4848,7 +4867,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "truffadore:30, pyrenard:30",
+   "argent": 1160,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 8,
+   "vue": 3
   },
   {
    "nom": "Jardinier Jade",
@@ -4859,7 +4885,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "pyrenard:29, salamagma:30, truffadore:30",
+   "argent": 1160,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 9,
+   "vue": 2
   },
   {
    "nom": "Musicien Chloé",
@@ -4870,7 +4903,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "pyrenard:29, pyrenard:29, fennevent:30, salamagma:30",
+   "argent": 1160,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 10,
+   "vue": 3
   },
   {
    "nom": "Botaniste Lou",
@@ -4881,7 +4921,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "fennevent:30, fennevent:30",
+   "argent": 1160,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 11,
+   "vue": 2
   }
  ],
  "passages": [

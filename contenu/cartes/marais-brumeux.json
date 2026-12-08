@@ -4341,7 +4341,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "grenouillot:30, tortumousse:30, libellune:31",
+   "argent": 800,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 4
   },
   {
    "nom": "Cuisinière Raphaël",
@@ -4352,7 +4358,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "bambourrasque:37, bambourrasque:37",
+   "argent": 1440,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 5,
+   "vue": 2
   },
   {
    "nom": "Chanteuse Gaspard",
@@ -4364,7 +4377,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "bambourrasque:36, bambourrasque:37, sapinoble:37",
+   "argent": 1440,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 6,
+   "vue": 3
   },
   {
    "nom": "Jardinier Juliette",
@@ -4375,7 +4395,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "hanamikado:36, sapinoble:36, bambourrasque:37, bambourrasque:37",
+   "argent": 1440,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 7,
+   "vue": 2
   },
   {
    "nom": "Pêcheuse Tom",
@@ -4386,7 +4413,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "sapinoble:37, hanamikado:37",
+   "argent": 1440,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 8,
+   "vue": 3
   },
   {
    "nom": "Randonneur Robin",
@@ -4398,7 +4432,27 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "bambourrasque:36, hanamikado:37, sapinoble:37",
+   "argent": 1440,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 9,
+   "vue": 2
+  },
+  {
+   "nom": "roigrenouille",
+   "x": 11.0,
+   "y": 16.0,
+   "animone": "roigrenouille",
+   "niveau": 42,
+   "texte": [],
+   "id": 10,
+   "gardien": true,
+   "drapeau": "gardien-marais-brumeux",
+   "donne": "super-bulle:4",
+   "argent": 1500
   }
  ],
  "passages": [

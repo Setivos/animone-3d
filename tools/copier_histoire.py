@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""copier_histoire.py — copie d'Animone 2D ce qu'il faut pour l'histoire et les quêtes (lot 2).
+
+    python3 tools/copier_histoire.py <dossier contenu d'Animone>
+
+Écrit dans contenu/ :
+  - quetes.json : les quêtes, telles quelles (le jeu suit celles dont les étapes sont dans les cartes qu'il connaît) ;
+  - badges.json : les badges des arènes (un badge = le drapeau « badge-<id> » posé par le champion) ;
+  - objets.json : le nom des objets (id, nom, type), pour les récompenses et le sac.
+"""
+import json, os, sys
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__); sys.exit(1)
+    src = sys.argv[1]
+    lire = lambda n: json.load(open(os.path.join(src, n), encoding='utf-8'))
+    ecrire = lambda n, d: open(os.path.join(RACINE, 'contenu', n), 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1))
+    q = lire('quetes.json')
+    ecrire('quetes.json', {'_aide': "Copie de contenu/quetes.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.", 'quetes': q['quetes']})
+    b = lire('badges.json')
+    ecrire('badges.json', {'_aide': "Copie de contenu/badges.json d'Animone 2D (tools/copier_histoire.py).", 'regions': b['regions'],
+                           'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2') if k in x} for x in b['badges']]})
+    o = lire('objets.json')
+    ecrire('objets.json', {'_aide': "Le nom des objets d'Animone 2D (tools/copier_histoire.py).",
+                           'objets': [{'id': x['id'], 'nom': x['nom'], 'type': x.get('type', '')} for x in o['objets']]})
+    print(len(q['quetes']), 'quêtes,', len(b['badges']), 'badges,', len(o['objets']), 'objets')
+
+
+if __name__ == '__main__':
+    main()

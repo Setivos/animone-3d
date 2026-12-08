@@ -1205,7 +1205,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "gemmarok:46, blizzarou:46",
+   "argent": 1800,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 3,
+   "vue": 2
   },
   {
    "nom": "Mécanicienne Basile",
@@ -1216,7 +1223,27 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "blizzarou:45, chauvette:46, blizzarou:46",
+   "argent": 1800,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 4,
+   "vue": 3
+  },
+  {
+   "nom": "lunebrume",
+   "x": 2.0,
+   "y": 19.0,
+   "animone": "lunebrume",
+   "niveau": 46,
+   "texte": [],
+   "id": 7,
+   "gardien": true,
+   "drapeau": "gardien-grotte-givre",
+   "donne": "nectar:3",
+   "argent": 3000
   }
  ],
  "passages": [

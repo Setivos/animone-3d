@@ -4432,7 +4432,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "tournesouris:2, abeillette:2",
+   "argent": 700,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 5
   },
   {
    "nom": "Musicien Eva",
@@ -4443,7 +4449,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "foudrinou:20, florapin:20, albatrosse:21, florapin:21",
+   "argent": 800,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 6,
+   "vue": 2
   },
   {
    "nom": "Peintre Félix",
@@ -4454,7 +4467,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "albatrosse:21, foudrinou:21",
+   "argent": 800,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 7,
+   "vue": 3
   },
   {
    "nom": "Peintre Manon",
@@ -4466,7 +4486,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "cocciboule:20, mouettine:21, florapin:21",
+   "argent": 800,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 8,
+   "vue": 2
   },
   {
    "nom": "Écolier Paul",
@@ -4477,7 +4504,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "cocciboule:20, mouettine:20, florapin:21, foudrinou:21",
+   "argent": 800,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 9,
+   "vue": 3
   },
   {
    "nom": "Gymnaste Iris",
@@ -4488,7 +4522,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "albatrosse:21, foudrinou:21",
+   "argent": 800,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 10,
+   "vue": 2
   },
   {
    "nom": "Rival Kaï",
@@ -4500,7 +4541,16 @@
    "texte": [
     "Te revoilà ! Je me suis entraîné tous les jours.",
     "Cette fois, je gagne !"
-   ]
+   ],
+   "equipe": "tournesouris:17, coquillou:18, braisou:19",
+   "argent": 1400,
+   "vaincu": [
+    "Encore ?! Tu as de la chance, c'est tout..."
+   ],
+   "id": 11,
+   "si": "kai-1",
+   "drapeau": "kai-2",
+   "vue": 4
   }
  ],
  "passages": [

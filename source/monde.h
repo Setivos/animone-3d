@@ -13,16 +13,28 @@ static struct {
     V3 suiv; float suivAngle, suivMarche;
     int caseX, caseZ, pasSansRencontre;
     float banniere;                     /* le nom de la carte s'affiche à l'arrivée */
-    char lignes[8][220]; int nlignes, ligne; int soigneApres;
+    char lignes[16][220]; int nlignes, ligne; int soigneApres; void (*apresLignes)(void);   /* apresLignes : la suite (histoire.h) */
     int menu, menuSel, menuEquipe;
     float fondu; int versCombat; float flash;
     char info[120]; float infoT;
 } M;
 static Mesh JOUEUR;
 static void combatDemarrer(int esp, int niv);
+/* histoire.h (inclus après combat.h) : parler aux habitants et aux dresseurs, les quêtes, le carnet */
+static void histoireParler(Habitant *h); static int histoireMaj(float dt); static void histoireCarte(void); static void histoireCase(int x, int z);
+static void histoireDessiner3D(void); static void histoireDessiner2D(void); static void carnetOuvrir(void);
 
 static void dire(const char *s) {
-    if (M.nlignes < 8) snprintf(M.lignes[M.nlignes++], 220, "%s", s);
+    if (M.nlignes < 16) snprintf(M.lignes[M.nlignes++], 220, "%s", s);
+}
+/* dire un texte d'Animone 2D : « ligne 1|ligne 2 », avec le nom de celui qui parle (sauf s'il est vide) */
+static void direTexte(const char *nom, const char *t) {
+    char b[1200]; snprintf(b, sizeof b, "%s", t);
+    for (char *l = b; l; ) {
+        char *f = strchr(l, '|'); if (f) *f++ = 0;
+        if (*l) { char x[220]; if (nom && nom[0]) snprintf(x, sizeof x, "%s : %s", nom, l); else snprintf(x, sizeof x, "%s", l); dire(x); }
+        l = f;
+    }
 }
 static void infoBreve(const char *s) { snprintf(M.info, sizeof M.info, "%s", s); M.infoT = 2.5f; }
 
@@ -34,6 +46,8 @@ static void mondeEntrer(const char *carte, float x, float z) {
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
     M.ntrace = 0; M.suiv = v3(x, hauteurSol(x, z), z + 0.8f); M.banniere = 3.0f; M.pasSansRencontre = 2;
+    { char v[48]; snprintf(v, sizeof v, "visite:%s", C.id); poserDrap(v); }   /* « visite:<carte> » ouvre certaines barrières */
+    histoireCarte();
     ETAT = E_MONDE;
 }
 static V3 cameraCible(void) { return v3(M.x, M.y + 0.8f, M.z); }
@@ -48,16 +62,13 @@ static void parler(void) {
     float fx = sinf(M.angle), fz = cosf(M.angle);
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
+        if (h->cache || h->sorte == HB_PLAQUE) continue;
         float dx = h->x - M.x, dz = h->z - M.z, d = sqrtf(dx * dx + dz * dz);
-        if (d > 1.4f || (dx * fx + dz * fz) / (d + 1e-4f) < 0.2f) continue;
-        if (!h->panneau) h->angle = atan2f(-dx, -dz);
+        if (d > (h->sorte == HB_BARRIERE ? 1.6f : 1.4f) || (dx * fx + dz * fz) / (d + 1e-4f) < 0.2f) continue;
+        if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->angle = atan2f(-dx, -dz);
         M.angle = atan2f(dx, dz);
         M.nlignes = 0; M.ligne = 0;
-        for (int k = 0; k < h->ntexte; k++) {   /* un panneau se lit tel quel ; un habitant dit son nom */
-            char b[220]; if (h->panneau) snprintf(b, sizeof b, "%s", h->texte[k]); else snprintf(b, sizeof b, "%s : %s", h->nom, h->texte[k]);
-            dire(b);
-        }
-        M.soigneApres = h->soigne;
+        histoireParler(h);
         return;
     }
 }
@@ -87,13 +98,15 @@ static void mondeMaj(float dt) {
             if (++M.ligne >= M.nlignes) {
                 M.nlignes = 0;
                 if (M.soigneApres) { soignerEquipe(); M.soigneApres = 0; infoBreve("Ton équipe est en pleine forme !"); }
+                if (M.apresLignes) { void (*f)(void) = M.apresLignes; M.apresLignes = NULL; f(); }
             }
         }
         return;
     }
+    if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     /* le menu */
     if (M.menu) {
-        int n = M.menuEquipe ? P.n + 1 : 3;
+        int n = M.menuEquipe ? P.n + 1 : 4;
         if (IN.haut) M.menuSel = (M.menuSel + n - 1) % n;
         if (IN.bas) M.menuSel = (M.menuSel + 1) % n;
         if (IN.b || IN.menu) { if (M.menuEquipe) { M.menuEquipe = 0; M.menuSel = 0; } else M.menu = 0; return; }
@@ -104,7 +117,8 @@ static void mondeMaj(float dt) {
         if (IN.a) {
             if (!M.menuEquipe) {
                 if (M.menuSel == 0) { M.menuEquipe = 1; M.menuSel = 0; }
-                else if (M.menuSel == 1) { P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); M.menu = 0; }
+                else if (M.menuSel == 1) { M.menu = 0; carnetOuvrir(); }
+                else if (M.menuSel == 2) { P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); M.menu = 0; }
                 else M.menu = 0;
             } else if (M.menuSel == P.n) { M.menuEquipe = 0; M.menuSel = 0; }
             else if (M.menuSel > 0) {   /* mettre cet Animone en tête */
@@ -148,6 +162,7 @@ static void mondeMaj(float dt) {
     int cx = (int)floorf(M.x), cz = (int)floorf(M.z);
     if (cx != M.caseX || cz != M.caseZ) {
         M.caseX = cx; M.caseZ = cz;
+        histoireCase(cx, cz);
         for (int i = 0; i < C.npass; i++) if (C.pass[i].x == cx && C.pass[i].y == cz) {
             Passage ps = C.pass[i];
             float a = M.camAngle;
@@ -169,6 +184,7 @@ static void mondeDessiner3D(void) {
     dessinerCarte();
     dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
     promeneursDessiner();
+    histoireDessiner3D();
     int t = premierDebout(); if (t < 0) t = 0;
     if (P.n) {
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
@@ -208,10 +224,11 @@ static void mondeDessiner2D(void) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
     }
+    histoireDessiner2D();
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     if (M.menu) {
         rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f));
-        int n = M.menuEquipe ? P.n + 1 : 3;
+        int n = M.menuEquipe ? P.n + 1 : 4;
         float w = 420 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H / 2 - (n * 64 * ECH) / 2;
         panneau(x - 20 * ECH, y - 70 * ECH, w + 40 * ECH, n * 64 * ECH + 90 * ECH);
         texteC(M.menuEquipe ? "Ton équipe" : "Menu", ECR_L / 2, y - 56 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
@@ -220,7 +237,7 @@ static void mondeDessiner2D(void) {
             rectR(x, yy, w, 58 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
             if (sel) rectR(x, yy, 8 * ECH, 58 * ECH, 4 * ECH, C4(0xe8642c, 1));
             if (!M.menuEquipe) {
-                const char *it[3] = {"Équipe", "Sauvegarder", "Fermer"};
+                const char *it[4] = {"Équipe", "Carnet", "Sauvegarder", "Fermer"};
                 texte(it[i], x + 24 * ECH, yy + 14 * ECH, 26 * ECH, C4(0x2b2236, 1));
             } else if (i == P.n) texte("Retour", x + 24 * ECH, yy + 14 * ECH, 26 * ECH, C4(0x2b2236, 1));
             else {

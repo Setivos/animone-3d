@@ -210,7 +210,14 @@
    "texte": [
     "Ahoy ! Je suis Marine, capitaine de l'arène de Port-Bleu.",
     "Mes Animones Onde vont te faire boire la tasse !"
-   ]
+   ],
+   "equipe": "hippocharme:17, ondine:18, cristalcerf:19",
+   "argent": 0,
+   "vaincu": [
+    "Coulée... Tu mérites le Badge Vague !"
+   ],
+   "id": 1,
+   "drapeau": "badge-vague"
   },
   {
    "nom": "Apprenti Robin",
@@ -221,7 +228,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "pingouillet:15, coquillou:15",
+   "argent": 570,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
   },
   {
    "nom": "Apprentie Lou",
@@ -232,7 +247,15 @@
    "dresseur": true,
    "texte": [
     "Pour défier le champion, il faut d'abord me battre !"
-   ]
+   ],
+   "equipe": "flocounet:15, koinou:16, ondine:16",
+   "argent": 570,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
   },
   {
    "nom": "Guide de l'arène",
@@ -243,7 +266,8 @@
    "texte": [
     "Bienvenue à l'arène ! Ici, on se bat avec des Animones Onde.",
     "Un conseil : prends des Animones qui ont l'avantage sur ce type."
-   ]
+   ],
+   "id": 4
   }
  ],
  "passages": [

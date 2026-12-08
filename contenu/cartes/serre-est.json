@@ -72,6 +72,71 @@
    "habit": "#4f7d3c",
    "texte": [
     "Bonjour !"
+   ],
+   "id": 1,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "papillon-lierre",
+      "etat": "finie"
+     },
+     "texte": "Ta Papillonette est magnifique. J'ai fait douze dessins d'elle !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "papillon-lierre",
+      "etat": "prete"
+     },
+     "texte": "Oh ! C'est une Papillonette ?! Regarde ces ailes...|Merci ! Prends ces graines, elles poussent très vite.",
+     "actions": [
+      {
+       "type": "finir",
+       "quete": "papillon-lierre"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "papillon-lierre",
+      "etat": "encours"
+     },
+     "texte": "Les Papillonettes sont rares. Cherche bien dans les hautes herbes des Serres Fleuries !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "papillon-lierre",
+      "etat": "nouvelle"
+     },
+     "texte": "J'étudie les Animones des fleurs. Mais je n'ai jamais vu de Papillonette...",
+     "question": "Tu pourrais en attraper une ?",
+     "reponses": [
+      {
+       "texte": "Je vais essayer !",
+       "dit": "Formidable ! Elle se cache dans les herbes des serres.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "papillon-lierre"
+        }
+       ]
+      },
+      {
+       "texte": "Une autre fois",
+       "dit": "Je comprends. Les Papillonettes sont si timides...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonjour ! Les plantes adorent la chaleur de la serre."
+    }
    ]
   }
  ],

@@ -3384,7 +3384,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "phoquet:20, meduflou:21",
+   "argent": 600,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 4
   },
   {
    "nom": "Campeur Simon",
@@ -3396,7 +3402,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "papillonette:35, reinabeille:35, papillonette:36, libellumi:36",
+   "argent": 1400,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 5,
+   "vue": 2
   },
   {
    "nom": "Rêveuse Hugo",
@@ -3408,7 +3421,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "papillonette:36, reinabeille:36",
+   "argent": 1400,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 6,
+   "vue": 3
   },
   {
    "nom": "Randonneur Inès",
@@ -3420,7 +3440,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "libellumi:35, reinabeille:36, papillonette:36",
+   "argent": 1400,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 7,
+   "vue": 2
   },
   {
    "nom": "Peintre Théo",
@@ -3431,7 +3458,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "papillonette:35, reinabeille:35, scaradore:36, libellumi:36",
+   "argent": 1400,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 8,
+   "vue": 3
   },
   {
    "nom": "Écolier Lucas",
@@ -3442,7 +3476,14 @@
    "dresseur": true,
    "texte": [
     "Hé ! Nos regards se sont croisés : c'est un combat !"
-   ]
+   ],
+   "equipe": "scaradore:36, libellumi:36",
+   "argent": 1400,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 9,
+   "vue": 2
   },
   {
    "nom": "Ronchon Grisou",
@@ -3454,7 +3495,17 @@
    "texte": [
     "Grrr... Qui t'a dit que j'avais volé le cristal du phare ?",
     "... Bon, c'est vrai. Mais tu ne l'auras pas !"
-   ]
+   ],
+   "equipe": "spectrou:20, cendrillou:21",
+   "argent": 700,
+   "vaincu": [
+    "Pfff ! Tiens, reprends-le, ton cristal. Il brillait trop, de toute façon.",
+    "Le Baron Ronchon ne va pas être content..."
+   ],
+   "id": 10,
+   "si": "histoire-commencee",
+   "drapeau": "ronchon-cote",
+   "vue": 3
   }
  ],
  "passages": [

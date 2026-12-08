@@ -4576,7 +4576,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "bambouli:29, pandouce:30",
+   "argent": 900,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 4
   },
   {
    "nom": "Rêveuse Arthur",
@@ -4588,7 +4594,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "mycorhizon:37, tortarbre:38, volcanours:38",
+   "argent": 1480,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 5,
+   "vue": 2
   },
   {
    "nom": "Ingénieure Maël",
@@ -4600,7 +4613,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "mycorhizon:37, tortarbre:37, volcanours:38, tournesolar:38",
+   "argent": 1480,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 6,
+   "vue": 3
   },
   {
    "nom": "Campeur Théo",
@@ -4612,7 +4632,14 @@
    "texte": [
     "Toi aussi tu veux devenir le meilleur ?",
     "Alors montre-moi ça !"
-   ]
+   ],
+   "equipe": "tortarbre:38, volcanours:38",
+   "argent": 1480,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 7,
+   "vue": 2
   },
   {
    "nom": "Randonneur Louis",
@@ -4624,7 +4651,14 @@
    "texte": [
     "J'ai attrapé mon premier Animone sur cette route.",
     "Il est devenu super fort !"
-   ]
+   ],
+   "equipe": "tournesolar:37, hanamikado:38, hanamikado:38",
+   "argent": 1480,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 8,
+   "vue": 3
   },
   {
    "nom": "Dresseur Manon",
@@ -4636,7 +4670,14 @@
    "texte": [
     "Mes Animones s'entraînent tous les jours ici.",
     "À toi de voir s'ils sont prêts !"
-   ]
+   ],
+   "equipe": "hanamikado:37, mycorhizon:37, volcanours:38, hanamikado:38",
+   "argent": 1480,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 9,
+   "vue": 2
   }
  ],
  "passages": [

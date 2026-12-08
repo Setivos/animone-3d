@@ -3345,6 +3345,18 @@
  "entrees": [],
  "habitants": [
   {
+   "nom": "barriere",
+   "x": 1.0,
+   "y": 14.0,
+   "barriere": true,
+   "drapeau": "secret-lac",
+   "texte": [
+    "Une haie très épaisse... On entend de l'eau derrière.",
+    "Maître Ren connaît peut-être un passage."
+   ],
+   "id": 4
+  },
+  {
    "nom": "Maître Ren",
    "x": 4.0,
    "y": 23.0,
@@ -3354,7 +3366,13 @@
    "texte": [
     "Toi aussi tu explores la région ?",
     "Montre-moi tes Animones !"
-   ]
+   ],
+   "equipe": "zenkaillou:33, sakurette:33, lanternou:34",
+   "argent": 1200,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 5
   },
   {
    "nom": "Mineur Nina",
@@ -3365,7 +3383,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "gemmarok:38, golemythe:38, moufflor:39, pharaodune:39",
+   "argent": 1520,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 6,
+   "vue": 2
   },
   {
    "nom": "Gymnaste Manon",
@@ -3376,7 +3401,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "gemmarok:39, zengardien:39",
+   "argent": 1520,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 7,
+   "vue": 3
   },
   {
    "nom": "Gymnaste Adam",
@@ -3387,7 +3419,14 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "zengardien:38, pharaodune:39, gemmarok:39",
+   "argent": 1520,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 8,
+   "vue": 2
   },
   {
    "nom": "Écolier Robin",
@@ -3398,7 +3437,14 @@
    "dresseur": true,
    "texte": [
     "Un combat ? Avec plaisir !"
-   ]
+   ],
+   "equipe": "golemythe:38, moufflor:38, pharaodune:39, golemythe:39",
+   "argent": 1520,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 9,
+   "vue": 3
   },
   {
    "nom": "Jardinier Noah",
@@ -3409,7 +3455,27 @@
    "dresseur": true,
    "texte": [
     "Je parie que mon équipe est plus mignonne que la tienne !"
-   ]
+   ],
+   "equipe": "moufflor:39, pharaodune:39",
+   "argent": 1520,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 10,
+   "vue": 2
+  },
+  {
+   "nom": "hanamikado",
+   "x": 3.0,
+   "y": 24.0,
+   "animone": "hanamikado",
+   "niveau": 44,
+   "texte": [],
+   "id": 11,
+   "gardien": true,
+   "drapeau": "gardien-jardin-zen",
+   "donne": "nectar:3",
+   "argent": 2000
   }
  ],
  "passages": [

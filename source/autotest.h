@@ -83,6 +83,48 @@ static void autotestGeneres(void) {
 static void autotestEffets2D(void) {
     for (int i = 0; i < 21; i++) { float x, y; if (versEcran(vadd(effetCase(i, NULL), v3(0, -.95f, 0)), &x, &y)) texteC(EFFETS[i], x, y, 22 * ECH, C4(0xf4ead8, 1)); }
 }
+/* ---- lot 2, l'histoire : jouer une conversation et un combat jusqu'au bout (étapes 46 et suivantes) ---- */
+static struct { int i, argent, vuCombat, phase; float k; } ATH;
+static Habitant *atHabitant(const char *nom) { for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].nom, nom)) return &C.pnj[i]; return NULL; }
+/* 1 tant qu'il reste à faire : passer les textes, choisir la première réponse, gagner le combat (l'adversaire est mis K.O. d'un coup) */
+static int atJouer(float dt) {
+    ATH.k += dt;
+    if (ETAT == E_COMBAT) {
+        if (B.etat == B_MENU) {
+            if (!ATH.vuCombat) { ATH.vuCombat = 1; if (B.dresseur) capture("26-combat-dresseur"); return 1; }
+            B.nev = B.iev = 0; B.tev = 0; B.sauvage.pv = 0; evAjout(EV_PV, 1, 0, NULL); evAjout(EV_KO, 1, 0, NULL); apresKO(); B.etat = B_SUITE;
+        } else if (ATH.k > 0.1f) { ATH.k = 0; IN.a = 1; }
+        return 1;
+    }
+    if (H.noeud || M.nlignes || H.approche >= 0) { if (ATH.k > 0.1f && (H.noeud || M.nlignes)) { ATH.k = 0; IN.a = 1; } return 1; }
+    return 0;
+}
+/* se placer à côté d'un habitant, le regarder et appuyer sur A */
+static int atParlerA(const char *carte, const char *nom) {
+    if (strcmp(C.id, carte)) mondeEntrer(carte, 1.5f, 1.5f);
+    Habitant *h = atHabitant(nom); if (!h || h->cache) return 0;
+    static const int D[4][2] = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
+    for (int k = 0; k < 4; k++) {
+        int x = (int)floorf(h->x) + D[k][0], z = (int)floorf(h->z) + D[k][1], libre = x >= 0 && z >= 0 && x < C.L && z < C.H && !C.bloque[z][x];
+        for (int i = 0; i < C.npnj && libre; i++) if (&C.pnj[i] != h && (int)floorf(C.pnj[i].x) == x && (int)floorf(C.pnj[i].z) == z) libre = 0;
+        if (!libre) continue;
+        M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z;
+        M.angle = atan2f(h->x - M.x, h->z - M.z); M.camAngle = M.angle + PI + 0.5f; ATH.vuCombat = 0;
+        IN.a = 1; return 1;
+    }
+    return 0;
+}
+/* l'histoire du Baron Ronchon, dans l'ordre : à qui parler, et le drapeau qui doit être posé ensuite */
+static const struct { const char *carte, *nom, *drap; } HISTOIRE_RONCHON[] = {
+    {"phare-port-bleu", "Gardien Marius", "histoire-commencee"}, {"cote-du-phare", "Ronchon Grisou", "ronchon-cote"},
+    {"phare-port-bleu", "Gardien Marius", "phare-rallume"}, {"pagode-sakura", "Ronchonne Brumette", "ronchon-pagode"},
+    {"lac-gele", "Ronchon Frimas", "ronchon-lac"}, {"chateau-nuages", "Baron Ronchon", "baron-battu"},
+    {"chateau-nuages", "Reine Céleste", "quete:nuages-ronchon:finie"}};
+static const struct { const char *carte, *nom, *badge; } ARENES[] = {
+    {"arene-port-bleu", "Capitaine Marine", "badge-vague"}, {"arene-moussebourg", "Champignonne Amanite", "badge-spore"},
+    {"arene-dunebourg", "Champion Soraya", "badge-braise"}, {"arene-village-sakura", "Maîtresse Hanae", "badge-petale"},
+    {"arene-village-des-neiges", "Championne Freya", "badge-flocon"}};
+
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
 static int autotestMaj(float dt) {
     AT.t += dt;
@@ -91,7 +133,7 @@ static int autotestMaj(float dt) {
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {
-    case 0: if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
+    case 0: VUE_DRESSEURS = 0; if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
     case 1: if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
     case 2:
         if (AT.t < 0.3f) break;
@@ -190,7 +232,7 @@ static int autotestMaj(float dt) {
         if (AT.t > 1.0f) { IN.b = 1; suivante(); }
         break;
     case 21:
-        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(M.menu && !M.menuEquipe, "revenir au menu"); M.menuSel = 1; IN.a = 1; }
+        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(M.menu && !M.menuEquipe, "revenir au menu"); M.menuSel = 2; IN.a = 1; }
         if (AT.t > 0.6f) {
             verifier(!M.menu, "sauvegarder depuis le menu");
             Partie avant = P; memset(&P, 0, sizeof P);
@@ -489,6 +531,93 @@ static int autotestMaj(float dt) {
             suivante();
         }
         break;
+    case 46: { /* lot 2 : un dresseur de la Route 1 voit le joueur, vient lui parler, et le combat commence */
+        VUE_DRESSEURS = 1; soignerEquipe();
+        for (int i = 0; i < P.n; i++) if (P.equipe[i].niv < 40) { P.equipe[i] = nouveauMon(P.equipe[i].esp, 40); }
+        mondeEntrer("route-1", 1.5f, 1.5f); Habitant *h = atHabitant("Jules");
+        verifier(h && h->sorte == HB_DRESSEUR && h->vue == 5 && h->rx == -1, "Jules, dresseur de la Route 1, regarde vers l'ouest (vue 5)");
+        if (!h) { suivante(); break; }
+        int x = (int)h->x0 - 3, z = (int)h->z0;
+        verifier(!C.bloque[z][x], "une case libre devant Jules");
+        M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; M.camAngle = -PI / 2 + .5f;
+        ATH.argent = P.argent; ATH.vuCombat = 0; ATH.phase = 0; suivante(); break; }
+    case 47:
+        if (AT.t > 0.45f && AT.t - dt <= 0.45f) { verifier(H.approche >= 0, "le dresseur a vu le joueur (« ! »)"); capture("25-dresseur-vu"); }
+        if (AT.t < 0.5f || atJouer(dt)) { if (AT.t > 30) { SDL_Log("[test] Jules : %.2f %.2f joueur %.2f %.2f t %.2f ; ETAT %d, approche %d, lignes %d, noeud %d, B.etat %d", C.pnj[0].x, C.pnj[0].z, M.x, M.z, H.approcheT, ETAT, H.approche, M.nlignes, H.noeud != NULL, B.etat); verifier(0, "le combat contre Jules se termine"); suivante(); } break; }
+        { Habitant *h = atHabitant("Jules"); char k[80]; if (h) cleDresseur(h, k, sizeof k);
+          verifier(h && aDrap(k), "Jules est battu (drapeau « dresseur:route-1:<id> »)");
+          verifier(P.argent == ATH.argent + 300, "Jules donne ses 300 pièces");
+          verifier(ATH.vuCombat, "un vrai combat de dresseur"); }
+        VUE_DRESSEURS = 0; ATH.i = 0; ATH.phase = 0; suivante(); break;
+    case 48: { /* les 5 arènes de la Vallée : chaque champion donne son badge ; la Porte de la Ligue s'ouvre avec les cinq */
+        if (ATH.phase == 0) {
+            if (ATH.i == 0) {
+                mondeEntrer("lac-miroir", 1.5f, 1.5f); Habitant *p = atHabitant("Porte de la Ligue 2");
+                verifier(p && p->sorte == HB_BARRIERE && !p->cache && C.bloque[(int)p->z][(int)p->x], "la Porte de la Ligue est fermée sans les badges");
+            }
+            if (ATH.i == 5) { mondeEntrer("lac-miroir", 1.5f, 1.5f); Habitant *p = atHabitant("Porte de la Ligue 2");
+                verifier(aDrap("badges-r1-5") && nbBadges() == 5, "les 5 badges de la Vallée");
+                verifier(p && p->cache, "la Porte de la Ligue s'ouvre avec les 5 badges"); ATH.i = 0; suivante(); break; }
+            soignerEquipe();
+            int ok = atParlerA(ARENES[ATH.i].carte, ARENES[ATH.i].nom);
+            verifier(ok, ARENES[ATH.i].nom);
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        if (ATH.i == 0 && AT.t > 1.0f && AT.t - dt <= 1.0f) capture("27-arene");
+        if (AT.t < 0.3f || atJouer(dt)) { if (AT.t > 40) { verifier(0, "le combat d'arène se termine"); ATH.phase = 0; ATH.i++; } break; }
+        { char b[120]; snprintf(b, sizeof b, "%s donne le %s", ARENES[ATH.i].nom, ARENES[ATH.i].badge); verifier(aDrap(ARENES[ATH.i].badge), b); }
+        ATH.phase = 0; ATH.i++; break; }
+    case 49: /* l'histoire du Baron Ronchon, de bout en bout (les mêmes répliques qu'Animone 2D) */
+        if (ATH.phase == 0) {
+            if (ATH.i == (int)(sizeof HISTOIRE_RONCHON / sizeof HISTOIRE_RONCHON[0])) {
+                int q = queteIdx("nuages-ronchon");
+                verifier(q >= 0 && queteEtat(q) == 3, "la quête « Les nuages du Baron Ronchon » est finie");
+                verifier(aDrap("reine-merci"), "la Reine Céleste remercie le joueur");
+                ATH.i = 0; suivante(); break;
+            }
+            if (ATH.i == 1) { mondeEntrer("cote-du-phare", 1.5f, 1.5f); Habitant *g = atHabitant("Ronchon Grisou"); verifier(g && !g->cache, "le voleur du cristal apparaît une fois l'histoire commencée"); }
+            soignerEquipe();
+            int ok = atParlerA(HISTOIRE_RONCHON[ATH.i].carte, HISTOIRE_RONCHON[ATH.i].nom);
+            char b[120]; snprintf(b, sizeof b, "parler à %s (%s)", HISTOIRE_RONCHON[ATH.i].nom, HISTOIRE_RONCHON[ATH.i].carte); verifier(ok, b);
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        { static int vu; if (ATH.i == 0 && H.noeud && H.nrep && !M.nlignes && !vu) { vu = 1; capture("28-question"); } }
+        if (ATH.phase == 2) { if (AT.t > 1.2f) { capture("29-baron"); ATH.phase = 0; ATH.i++; } break; }
+        if (AT.t < 0.3f || atJouer(dt)) { if (AT.t > 40) { verifier(0, "l'étape de l'histoire se termine"); ATH.phase = 0; ATH.i++; } break; }
+        { char b[120]; snprintf(b, sizeof b, "histoire : %s", HISTOIRE_RONCHON[ATH.i].drap); verifier(aDrap(HISTOIRE_RONCHON[ATH.i].drap), b); }
+        if (ATH.i == 5 && ATH.phase == 1) { ATH.phase = 2; AT.t = 0; break; }
+        ATH.phase = 0; ATH.i++; break;
+    case 50: /* un gardien de la Vallée : Sylvaroi, au Bois Luciole */
+        if (ATH.phase == 0) {
+            ATH.argent = P.argent; soignerEquipe();
+            verifier(atParlerA("bois-luciole", "Sylvaroi") || atParlerA("bois-luciole", "sylvaroi"), "le gardien Sylvaroi est là");
+            capture("30-gardien"); ATH.phase = 1; AT.t = 0; break;
+        }
+        if (AT.t < 0.3f || atJouer(dt)) { if (AT.t > 30) { verifier(0, "le combat du gardien se termine"); suivante(); } break; }
+        verifier(aDrap("gardien-bois") && P.argent == ATH.argent + 500, "le gardien vaincu : drapeau et 500 pièces");
+        { Habitant *g = atHabitant("Sylvaroi"); if (!g) g = atHabitant("sylvaroi"); verifier(g && g->cache, "le gardien vaincu ne revient pas"); }
+        ATH.phase = 0; suivante(); break;
+    case 51: { /* un levier ouvre une barrière (Grotte des Cristaux) */
+        if (ATH.phase == 0) {
+            mondeEntrer("grotte-cristaux", 1.5f, 1.5f);
+            Habitant *b = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_BARRIERE) b = &C.pnj[i];
+            verifier(b && !b->cache, "la barrière de cristal est fermée");
+            verifier(atParlerA("grotte-cristaux", "interrupteur"), "le levier");
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        if (AT.t < 0.3f || atJouer(dt)) break;
+        Habitant *b = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_BARRIERE) b = &C.pnj[i];
+        verifier(aDrap("grotte-levier") && b && b->cache && !C.bloque[(int)b->z][(int)b->x], "le levier ouvre la barrière");
+        if (queteIdx("rival-kai") >= 0) poserDrap("quete:rival-kai");
+        carnetOuvrir(); ATH.phase = 0; suivante(); break; }
+    case 52:
+        if (AT.t > 0.4f && AT.t - dt <= 0.4f) { capture("31-carnet"); verifier(H.carnet, "le carnet s'ouvre"); }
+        if (AT.t > 0.6f) { H.carnet = 0; P.x = M.x; P.z = M.z; verifier(sauvegarder(), "sauvegarde avec les drapeaux"); suivante(); }
+        break;
+    case 53: { /* les drapeaux, les pièces et le sac sont gardés dans la sauvegarde */
+        Partie avant = P; memset(&P, 0, sizeof P);
+        verifier(charger() && P.ndrap == avant.ndrap && P.argent == avant.argent && aDrap("badge-flocon") && P.nsac == avant.nsac, "la sauvegarde garde drapeaux, pièces et sac");
+        P = avant; suivante(); break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

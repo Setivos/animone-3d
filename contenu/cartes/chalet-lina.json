@@ -82,6 +82,40 @@
    "habit": "#4f7d3c",
    "texte": [
     "Bien au chaud près du poêle..."
+   ],
+   "id": 1,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "cadeau-sven"
+     },
+     "texte": "Bien au chaud près du poêle, on est bien, hein ?"
+    },
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "ronchon-lac"
+     },
+     "texte": "Les nuages gris sont partis du lac ! Tu les as chassés ?|Tiens, prends ce nectar, il réchauffe.",
+     "actions": [
+      {
+       "type": "donner",
+       "objet": "nectar",
+       "nombre": 1
+      },
+      {
+       "type": "drapeau",
+       "drapeau": "cadeau-sven"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Ces derniers jours, des gens en chapeau gris passent vers le Lac Gelé, à l'est.|Ils râlent tout le temps. Drôles de touristes !"
+    }
    ]
   }
  ],
