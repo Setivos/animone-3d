@@ -6,8 +6,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 ## Règles
 
 - C + SDL2 + **OpenGL ES 2** (le même code de dessin partout). Une seule unité de compilation : `source/main.c` inclut les `.h`.
-- Le prototype **embarque son contenu** (romfs du .nro, assets de l'APK, `contenu/` sur PC) : pas encore de NAS.
-  Le branchement au NAS d'Animone viendra quand le prototype marchera (comme dans Animone : rien dans le .nro, tout depuis le NAS).
+- Le prototype **embarque son contenu** (romfs du .nro, assets de l'APK, `contenu/` sur PC) et prend au lancement ce qui a
+  changé sur **son propre serveur du NAS** (`serveur/serveur3d.py`, port 8096 ; décision de steve : un 2e serveur, celui
+  d'Animone 2D ne change pas). Copie gardée dans `<données>/nas/`, prioritaire sur le contenu du jeu (`source/nas.h`).
+  Le scénario `tools/test_pc.sh nas` le vérifie ; installation sur le NAS : `docs/NAS.md`.
 - Les données viennent d'Animone (`Setivos/animone`, dossier `contenu/`) : `tools/convertir_cartes.py` et `tools/modeles.py`.
 - Le cahier des charges (Claude Doc « Animone 3D — Cahier des charges ») fixe la suite : on avance par lots (lot 1 : fondations du moteur).
 - Les modèles 3D des Animones sont des `.glb` (glTF 2.0) dans `contenu/animones3d/`, écrits par `tools/gen_animone3d.py`

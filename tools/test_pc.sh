@@ -3,17 +3,40 @@
 #   tools/test_pc.sh          compile puis lance le jeu (fenêtre)
 #   tools/test_pc.sh base     compile puis joue le scénario « base » ; captures dans /tmp/animone3d
 #   tools/test_pc.sh compiler compile seulement
+#   tools/test_pc.sh nas      le contenu depuis un serveur local (serveur/serveur3d.py), puis sans serveur
 set -e
 cd "$(dirname "$0")/.."
 mkdir -p build-pc
-gcc -O2 -g -Wall -Wno-unused-function -Iinclude $(sdl2-config --cflags) source/main.c -o build-pc/animone3d $(sdl2-config --libs) -lGLESv2 -lm
+gcc -O2 -g -Wall -Wno-unused-function -Wno-misleading-indentation -Wno-format-truncation -Iinclude $(sdl2-config --cflags) source/main.c -o build-pc/animone3d $(sdl2-config --libs) -lGLESv2 -lcurl -lm
 echo "compilé : build-pc/animone3d"
 [ -z "$1" ] && exec ./build-pc/animone3d
 [ "$1" = compiler ] && exit 0
 rm -rf /tmp/animone3d; mkdir -p /tmp/animone3d
-export ANIMONE3D_TEST="$1" ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees
-if [ -z "$DISPLAY" ] && command -v xvfb-run >/dev/null; then
-  xvfb-run -a -s "-screen 0 1280x720x24" ./build-pc/animone3d
-else
-  ./build-pc/animone3d
+lancer() {
+  if [ -z "$DISPLAY" ] && command -v xvfb-run >/dev/null; then
+    xvfb-run -a -s "-screen 0 1280x720x24" ./build-pc/animone3d
+  else
+    ./build-pc/animone3d
+  fi
+}
+if [ "$1" = nas ]; then
+  # un faux NAS : une copie du contenu dont jeu.json est un peu changé, servie par serveur3d.py
+  rm -rf /tmp/animone3d-nas; cp -r contenu /tmp/animone3d-nas
+  python3 - <<'PY'
+import json
+p = '/tmp/animone3d-nas/jeu.json'; j = json.load(open(p, encoding='utf-8'))
+j['depart']['texte'][0] += ' (depuis le NAS)'
+json.dump(j, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+PY
+  python3 serveur/serveur3d.py /tmp/animone3d-nas 8186 > /tmp/animone3d/serveur.log 2>&1 &
+  SRV=$!
+  sleep 1
+  export ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees ANIMONE3D_NAS=http://127.0.0.1:8186
+  ok=0
+  ANIMONE3D_TEST=nas lancer || ok=1
+  kill $SRV
+  ANIMONE3D_TEST=nas-hors-ligne lancer || ok=1
+  exit $ok
 fi
+export ANIMONE3D_TEST="$1" ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees
+lancer

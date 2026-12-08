@@ -34,7 +34,7 @@ jobs:
             Prototype d'Animone en 3D complète : 3 cartes, 5 Animones, combats et capture.
             - **Switch** : copie `animone3d.nro` dans le dossier `/switch/` de la carte SD, puis lance-le depuis le Homebrew Menu (de préférence en maintenant R sur un jeu, pour avoir toute la mémoire).
             - **Android** : installe `animone3d.apk` sur le téléphone.
-            Le contenu est dans le jeu (pas encore de NAS). La sauvegarde est sur la console ou le téléphone.
+            Le contenu est dans le jeu ; s'il trouve le serveur d'Animone 3D sur le NAS (port 8096), le jeu y prend ce qui a changé. La sauvegarde est sur la console ou le téléphone.
             (L'APK arrive quelques minutes après le .nro.)
 
   android:
@@ -91,3 +91,21 @@ jobs:
         with:
           tag_name: v0.1.${{ github.run_number }}
           files: animone3d.apk
+
+  nas:
+    name: Serveur du NAS (animone3d-nas.zip)
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Le paquet du serveur : serveur3d.py, docker-compose.yml et le contenu
+        run: |
+          mkdir -p paquet/animone3d
+          cp serveur/serveur3d.py serveur/docker-compose.yml paquet/animone3d/
+          cp -r contenu paquet/animone3d/contenu
+          (cd paquet && zip -qr ../animone3d-nas.zip animone3d)
+          ls -la animone3d-nas.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          files: animone3d-nas.zip

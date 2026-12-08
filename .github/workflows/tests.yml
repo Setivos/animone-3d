@@ -14,10 +14,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Outils (SDL2, OpenGL ES, Xvfb)
+      - name: Outils (SDL2, OpenGL ES, curl, Xvfb)
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q libsdl2-dev libgles-dev libegl-dev xvfb python3-pil
+          sudo apt-get install -y -q libsdl2-dev libgles-dev libegl-dev libcurl4-openssl-dev xvfb python3-pil
       - name: Vérifier le contenu (JSON valide)
         run: |
           python3 - <<'PY'
@@ -30,6 +30,8 @@ jobs:
           PY
       - name: Jouer le scénario « base »
         run: tools/test_pc.sh base
+      - name: Jouer le scénario « nas » (contenu depuis un serveur local, puis sans serveur)
+        run: tools/test_pc.sh nas
       - name: Captures en PNG
         if: always()
         run: |

@@ -1,4 +1,4 @@
-/* plat.h — ce qui dépend de la plateforme : dossiers, lecture des fichiers, fenêtre OpenGL ES */
+/* plat.h — ce qui dépend de la plateforme : dossiers, lecture des fichiers, réseau (HTTP), fenêtre OpenGL ES */
 #pragma once
 #include <SDL.h>
 #include <stdio.h>
@@ -9,10 +9,13 @@
 
 #ifdef __SWITCH__
 #include <switch.h>
+#include <curl/curl.h>
 #define CONTENU_DIR "romfs:/"              /* le contenu est rangé dans le .nro (romfs) */
 #elif defined(__ANDROID__)
+#include <jni.h>
 #define CONTENU_DIR "contenu/"             /* dans les « assets » de l'APK */
 #else
+#include <curl/curl.h>
 #define CONTENU_DIR "contenu/"
 #endif
 
@@ -31,7 +34,8 @@ static void platMkdirP(const char *path) {
 }
 static void platInit(void) {
 #ifdef __SWITCH__
-    romfsInit();
+    romfsInit(); socketInitializeDefault();
+    curl_global_init(CURL_GLOBAL_DEFAULT);
     snprintf(DATA_DIR, sizeof DATA_DIR, "sdmc:/switch/animone3d/");
 #elif defined(__ANDROID__)
     const char *p = SDL_AndroidGetInternalStoragePath();
@@ -41,6 +45,7 @@ static void platInit(void) {
     snprintf(DATA_DIR, sizeof DATA_DIR, "%s/", e ? e : "animone3d_data");
     const char *c = getenv("ANIMONE3D_CONTENU");
     if (c) snprintf(CONTENU, sizeof CONTENU, "%s/", c);
+    curl_global_init(CURL_GLOBAL_DEFAULT);
 #endif
     platMkdirP(DATA_DIR);
 }
@@ -60,8 +65,83 @@ static char *lireFichier(const char *chemin, size_t *taille) {
     SDL_RWclose(rw); b[lu] = 0; if (taille) *taille = lu;
     return b;
 }
+/* un fichier du contenu : d'abord la copie venue du NAS (nas.h), sinon celui qui est dans le jeu */
+static int CONTENU_NAS = 1;                /* 0 : ignorer la copie du NAS (tests) */
 static char *lireContenu(const char *nom, size_t *taille) {
-    char p[700]; snprintf(p, sizeof p, "%s%s", CONTENU, nom); return lireFichier(p, taille);
+    char p[700];
+    if (CONTENU_NAS) { snprintf(p, sizeof p, "%snas/%s", DATA_DIR, nom); char *t = lireFichier(p, taille); if (t) return t; }
+    snprintf(p, sizeof p, "%s%s", CONTENU, nom); return lireFichier(p, taille);
+}
+/* écrit un fichier binaire dans le dossier des données (en passant par un .tmp : jamais de fichier à moitié écrit) */
+static int ecrireOctets(const char *nom, const void *d, size_t n) {
+    char p[700], t[710]; snprintf(p, sizeof p, "%s%s", DATA_DIR, nom); snprintf(t, sizeof t, "%s.tmp", p);
+    platMkdirP(p);
+    FILE *f = fopen(t, "wb"); if (!f) return 0;
+    int ok = fwrite(d, 1, n, f) == n; ok &= fclose(f) == 0;
+    if (!ok) { remove(t); return 0; }
+    remove(p); return rename(t, p) == 0;
+}
+
+/* ---- réseau : une requête GET (curl sur PC et Switch, Java sur Android : Animone3DActivity.httpGet) ---- */
+typedef struct { unsigned char *d; size_t n, cap; } NetBuf;
+#ifndef __ANDROID__
+static size_t netEcrire(char *ptr, size_t sz, size_t nm, void *ud) {
+    NetBuf *b = (NetBuf *)ud; size_t n = sz * nm;
+    if (b->n + n + 1 > b->cap) {
+        size_t cap = (b->n + n + 1) * 2; unsigned char *nd = (unsigned char *)realloc(b->d, cap);
+        if (!nd) return 0;
+        b->d = nd; b->cap = cap;
+    }
+    memcpy(b->d + b->n, ptr, n); b->n += n; b->d[b->n] = 0; return n;
+}
+#endif
+/* renvoie les données (à libérer avec free, finies par un 0) si le serveur répond 2xx, sinon NULL */
+static unsigned char *httpGet(const char *url, size_t *taille, int delai) {
+#ifdef __ANDROID__
+    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
+    jobject act = (jobject)SDL_AndroidGetActivity();
+    if (!env || !act) return NULL;
+    unsigned char *out = NULL;
+    jclass cls = (*env)->GetObjectClass(env, act);
+    jmethodID mid = (*env)->GetStaticMethodID(env, cls, "httpGet", "(Ljava/lang/String;I)[B");
+    if (mid) {
+        jstring ju = (*env)->NewStringUTF(env, url);
+        jbyteArray arr = (jbyteArray)(*env)->CallStaticObjectMethod(env, cls, mid, ju, (jint)delai);
+        if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionClear(env); arr = NULL; }
+        if (arr) {
+            jsize n = (*env)->GetArrayLength(env, arr);
+            out = (unsigned char *)malloc((size_t)n + 1);
+            if (out) { (*env)->GetByteArrayRegion(env, arr, 0, n, (jbyte *)out); out[n] = 0; if (taille) *taille = (size_t)n; }
+            (*env)->DeleteLocalRef(env, arr);
+        }
+        (*env)->DeleteLocalRef(env, ju);
+    } else if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    (*env)->DeleteLocalRef(env, cls);
+    (*env)->DeleteLocalRef(env, act);
+    return out;
+#else
+    CURL *c = curl_easy_init(); if (!c) return NULL;
+    NetBuf b = {NULL, 0, 0};
+    curl_easy_setopt(c, CURLOPT_URL, url);
+    curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, netEcrire);
+    curl_easy_setopt(c, CURLOPT_WRITEDATA, &b);
+    curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(c, CURLOPT_CONNECTTIMEOUT, (long)(delai < 4 ? delai : 4));
+    curl_easy_setopt(c, CURLOPT_TIMEOUT, (long)delai);
+    curl_easy_setopt(c, CURLOPT_NOSIGNAL, 1L);
+    curl_easy_setopt(c, CURLOPT_USERAGENT, "Animone3D/0.1");
+#ifdef __SWITCH__
+    curl_easy_setopt(c, CURLOPT_SSL_VERIFYPEER, 0L);       /* pas de magasin de certificats sur la console */
+    curl_easy_setopt(c, CURLOPT_SSL_VERIFYHOST, 0L);
+#endif
+    CURLcode r = curl_easy_perform(c);
+    long code = 0; curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &code);
+    curl_easy_cleanup(c);
+    if (r != CURLE_OK || code < 200 || code >= 300) { free(b.d); return NULL; }
+    if (!b.d) { b.d = (unsigned char *)calloc(1, 1); if (!b.d) return NULL; }
+    if (taille) *taille = b.n;
+    return b.d;
+#endif
 }
 static int ecrireDonnee(const char *nom, const char *texte) {
     char p[700], t[710]; snprintf(p, sizeof p, "%s%s", DATA_DIR, nom); snprintf(t, sizeof t, "%s.tmp", p);
