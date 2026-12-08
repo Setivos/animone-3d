@@ -5,7 +5,8 @@
   "type": "douceur",
   "puissance": 40,
   "precision": 100,
-  "description": "Une petite poussée toute ronde."
+  "description": "Une petite poussée toute ronde.",
+  "anim": "coup"
  },
  {
   "id": "calinou",
@@ -14,7 +15,8 @@
   "puissance": 0,
   "precision": 100,
   "description": "Un câlin qui fait baisser la garde.",
-  "effet": "def-"
+  "effet": "def-",
+  "anim": "charme"
  },
  {
   "id": "etincelette",
@@ -22,7 +24,8 @@
   "type": "flamme",
   "puissance": 40,
   "precision": 100,
-  "description": "Une toute petite flammèche."
+  "description": "Une toute petite flammèche.",
+  "anim": "flammes"
  },
  {
   "id": "souffle-chaud",
@@ -30,7 +33,8 @@
   "type": "flamme",
   "puissance": 60,
   "precision": 100,
-  "description": "Un souffle tiède et piquant."
+  "description": "Un souffle tiède et piquant.",
+  "anim": "flammes"
  },
  {
   "id": "queue-brasier",
@@ -38,7 +42,8 @@
   "type": "flamme",
   "puissance": 75,
   "precision": 95,
-  "description": "Un coup de queue enflammée."
+  "description": "Un coup de queue enflammée.",
+  "anim": "flammes"
  },
  {
   "id": "regard-mignon",
@@ -47,7 +52,8 @@
   "puissance": 0,
   "precision": 100,
   "description": "Si mignon que l'adversaire n'ose plus attaquer fort.",
-  "effet": "atq-"
+  "effet": "atq-",
+  "anim": "charme"
  },
  {
   "id": "feuille-volante",
@@ -55,7 +61,8 @@
   "type": "feuille",
   "puissance": 40,
   "precision": 100,
-  "description": "Lance une feuille qui tourbillonne."
+  "description": "Lance une feuille qui tourbillonne.",
+  "anim": "feuilles"
  },
  {
   "id": "racine-caline",
@@ -64,7 +71,8 @@
   "puissance": 50,
   "precision": 100,
   "description": "Puise un peu d'énergie à l'adversaire.",
-  "effet": "draine"
+  "effet": "draine",
+  "anim": "feuilles"
  },
  {
   "id": "pluie-de-petales",
@@ -72,7 +80,8 @@
   "type": "feuille",
   "puissance": 65,
   "precision": 100,
-  "description": "Une averse de pétales parfumés."
+  "description": "Une averse de pétales parfumés.",
+  "anim": "feuilles"
  },
  {
   "id": "pistolet-a-bulles",
@@ -80,7 +89,8 @@
   "type": "onde",
   "puissance": 40,
   "precision": 100,
-  "description": "Des bulles qui éclatent en chatouillant."
+  "description": "Des bulles qui éclatent en chatouillant.",
+  "anim": "bulles"
  },
  {
   "id": "vaguelette",
@@ -88,7 +98,8 @@
   "type": "onde",
   "puissance": 60,
   "precision": 100,
-  "description": "Une petite vague bien placée."
+  "description": "Une petite vague bien placée.",
+  "anim": "eclaboussure"
  },
  {
   "id": "plongeon",
@@ -96,7 +107,8 @@
   "type": "onde",
   "puissance": 75,
   "precision": 95,
-  "description": "Plonge et ressort en éclaboussant."
+  "description": "Plonge et ressort en éclaboussant.",
+  "anim": "eclaboussure"
  },
  {
   "id": "picore",
@@ -104,7 +116,8 @@
   "type": "brise",
   "puissance": 35,
   "precision": 100,
-  "description": "Un petit coup de bec."
+  "description": "Un petit coup de bec.",
+  "anim": "griffes"
  },
  {
   "id": "rafale",
@@ -112,7 +125,8 @@
   "type": "brise",
   "puissance": 55,
   "precision": 100,
-  "description": "Un coup de vent soudain."
+  "description": "Un coup de vent soudain.",
+  "anim": "vent"
  },
  {
   "id": "plumes-dansantes",
@@ -121,7 +135,8 @@
   "puissance": 0,
   "precision": 100,
   "description": "Une danse qui donne du courage.",
-  "effet": "atq+"
+  "effet": "atq+",
+  "anim": "stat-plus"
  },
  {
   "id": "vol-plane",
@@ -129,7 +144,8 @@
   "type": "brise",
   "puissance": 75,
   "precision": 95,
-  "description": "Fond sur l'adversaire depuis le ciel."
+  "description": "Fond sur l'adversaire depuis le ciel.",
+  "anim": "vent"
  },
  {
   "id": "petite-decharge",
@@ -137,7 +153,8 @@
   "type": "etincelle",
   "puissance": 40,
   "precision": 100,
-  "description": "Un picotement électrique."
+  "description": "Un picotement électrique.",
+  "anim": "eclair"
  },
  {
   "id": "lueur",
@@ -146,7 +163,8 @@
   "puissance": 0,
   "precision": 100,
   "description": "Une lumière qui éblouit l'adversaire.",
-  "effet": "atq-"
+  "effet": "atq-",
+  "anim": "rayon"
  },
  {
   "id": "frisson",
@@ -155,7 +173,8 @@
   "puissance": 0,
   "precision": 100,
   "description": "Un frisson qui ralentit l'adversaire.",
-  "effet": "vit-"
+  "effet": "vit-",
+  "anim": "stat-moins"
  },
  {
   "id": "eclair-petillant",
@@ -163,7 +182,8 @@
   "type": "etincelle",
   "puissance": 65,
   "precision": 100,
-  "description": "Un éclair qui crépite."
+  "description": "Un éclair qui crépite.",
+  "anim": "eclair"
  },
  {
   "id": "roule-boule",
@@ -171,7 +191,8 @@
   "type": "douceur",
   "puissance": 60,
   "precision": 95,
-  "description": "Roule en boule sur l'adversaire."
+  "description": "Roule en boule sur l'adversaire.",
+  "anim": "coup"
  },
  {
   "id": "ronron",
@@ -180,7 +201,8 @@
   "puissance": 0,
   "precision": 100,
   "description": "Un petit somme qui requinque.",
-  "effet": "soin"
+  "effet": "soin",
+  "anim": "soin"
  },
  {
   "id": "goutte-venin",
@@ -189,7 +211,8 @@
   "puissance": 0,
   "precision": 90,
   "description": "Une sève qui rend tout barbouillé.",
-  "effet": "poison"
+  "effet": "poison",
+  "anim": "poison"
  },
  {
   "id": "pollen-piquant",
@@ -198,7 +221,9 @@
   "puissance": 50,
   "precision": 95,
   "description": "Du pollen qui gratte et empoisonne un peu.",
-  "effet": "poison"
+  "effet": "poison",
+  "chance": 25,
+  "anim": "poison"
  },
  {
   "id": "carapace",
@@ -207,7 +232,8 @@
   "puissance": 0,
   "precision": 100,
   "description": "Se durcit comme un galet.",
-  "effet": "def+"
+  "effet": "def+",
+  "anim": "stat-plus"
  },
  {
   "id": "jet-de-gravier",
@@ -215,7 +241,8 @@
   "type": "caillou",
   "puissance": 45,
   "precision": 95,
-  "description": "Lance quelques petits cailloux."
+  "description": "Lance quelques petits cailloux.",
+  "anim": "roches"
  },
  {
   "id": "eboulis",
@@ -223,6 +250,1235 @@
   "type": "caillou",
   "puissance": 70,
   "precision": 90,
-  "description": "Fait dégringoler des pierres."
+  "description": "Fait dégringoler des pierres.",
+  "anim": "roches"
+ },
+ {
+  "id": "mirage",
+  "nom": "Mirage",
+  "type": "brise",
+  "puissance": 0,
+  "precision": 95,
+  "description": "Une image qui tremble dans l'air chaud : l'adversaire se trompe.",
+  "effet": "atq-",
+  "anim": "stat-moins"
+ },
+ {
+  "id": "vent-arriere",
+  "nom": "Vent Arrière",
+  "type": "brise",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Le vent pousse dans le dos : plus rapide.",
+  "effet": "vit+",
+  "anim": "stat-plus"
+ },
+ {
+  "id": "courant-d-air",
+  "nom": "Courant d'Air",
+  "type": "brise",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Un petit vent coulis qui surprend.",
+  "anim": "vent"
+ },
+ {
+  "id": "pique",
+  "nom": "Piqué",
+  "type": "brise",
+  "puissance": 75,
+  "precision": 95,
+  "description": "Plonge du ciel à toute vitesse.",
+  "anim": "griffes"
+ },
+ {
+  "id": "tornade-douce",
+  "nom": "Tornade Douce",
+  "type": "brise",
+  "puissance": 90,
+  "precision": 85,
+  "description": "Une tornade de plumes.",
+  "anim": "vent"
+ },
+ {
+  "id": "blizzard",
+  "nom": "Blizzard",
+  "type": "brise",
+  "puissance": 95,
+  "precision": 85,
+  "description": "Une tempête de neige qui glace jusqu'aux os.",
+  "effet": "vit-",
+  "chance": 20,
+  "anim": "vent"
+ },
+ {
+  "id": "ciel-etoile",
+  "nom": "Ciel Étoilé",
+  "type": "brise",
+  "puissance": 100,
+  "precision": 90,
+  "description": "Une pluie d'étoiles filantes.",
+  "anim": "etoiles"
+ },
+ {
+  "id": "cristal-protecteur",
+  "nom": "Cristal Protecteur",
+  "type": "caillou",
+  "puissance": 0,
+  "precision": 100,
+  "description": "S'entoure de cristaux : la défense augmente.",
+  "effet": "def+",
+  "anim": "stat-plus"
+ },
+ {
+  "id": "sable-tourbillon",
+  "nom": "Sable Tourbillon",
+  "type": "caillou",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Un tourbillon de sable qui pique les yeux.",
+  "effet": "vit-",
+  "chance": 20,
+  "anim": "roches"
+ },
+ {
+  "id": "poing-de-pierre",
+  "nom": "Poing de Pierre",
+  "type": "caillou",
+  "puissance": 70,
+  "precision": 95,
+  "description": "Un coup dur comme le roc.",
+  "anim": "coup"
+ },
+ {
+  "id": "seisme-doux",
+  "nom": "Petit Séisme",
+  "type": "caillou",
+  "puissance": 90,
+  "precision": 95,
+  "description": "Le sol tremble... juste un peu beaucoup.",
+  "anim": "roches"
+ },
+ {
+  "id": "choc-granite",
+  "nom": "Choc Granite",
+  "type": "caillou",
+  "puissance": 95,
+  "precision": 85,
+  "description": "Une charge solide comme le roc.",
+  "anim": "explosion"
+ },
+ {
+  "id": "meteore",
+  "nom": "Météore",
+  "type": "caillou",
+  "puissance": 100,
+  "precision": 85,
+  "description": "Une pierre tombe des étoiles.",
+  "anim": "roches"
+ },
+ {
+  "id": "cristaux-eclatants",
+  "nom": "Cristaux Éclatants",
+  "type": "caillou",
+  "puissance": 105,
+  "precision": 85,
+  "description": "Des cristaux jaillissent du sol.",
+  "anim": "etoiles"
+ },
+ {
+  "id": "berceuse",
+  "nom": "Berceuse",
+  "type": "douceur",
+  "puissance": 0,
+  "precision": 75,
+  "description": "Une chanson si douce qu'on s'endort.",
+  "effet": "sommeil",
+  "anim": "sommeil"
+ },
+ {
+  "id": "pas-de-danse",
+  "nom": "Pas de Danse",
+  "type": "douceur",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Une petite danse qui donne des ailes : plus rapide.",
+  "effet": "vit+",
+  "anim": "stat-plus"
+ },
+ {
+  "id": "pique-nique",
+  "nom": "Pique-Nique",
+  "type": "douceur",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un petit goûter sur l'herbe : rend la moitié des PV.",
+  "effet": "soin",
+  "anim": "soin"
+ },
+ {
+  "id": "patte-de-velours",
+  "nom": "Patte de Velours",
+  "type": "douceur",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Une tape toute douce, mais rapide.",
+  "anim": "coup"
+ },
+ {
+  "id": "bisou-fleuri",
+  "nom": "Bisou Fleuri",
+  "type": "douceur",
+  "puissance": 55,
+  "precision": 100,
+  "description": "Un bisou parfumé qui étourdit un peu.",
+  "effet": "draine",
+  "anim": "charme"
+ },
+ {
+  "id": "etoile-filante",
+  "nom": "Étoile Filante",
+  "type": "douceur",
+  "puissance": 75,
+  "precision": 95,
+  "description": "Fait un vœu... et fonce comme une étoile.",
+  "anim": "etoiles"
+ },
+ {
+  "id": "bond-joyeux",
+  "nom": "Bond Joyeux",
+  "type": "douceur",
+  "puissance": 85,
+  "precision": 90,
+  "description": "Un grand saut plein d'entrain.",
+  "anim": "coup"
+ },
+ {
+  "id": "rayon-de-lune",
+  "nom": "Rayon de Lune",
+  "type": "douceur",
+  "puissance": 85,
+  "precision": 95,
+  "description": "Une douce lumière lunaire.",
+  "anim": "rayon"
+ },
+ {
+  "id": "calin-geant",
+  "nom": "Câlin Géant",
+  "type": "douceur",
+  "puissance": 95,
+  "precision": 90,
+  "description": "Un câlin si fort qu'il coupe le souffle.",
+  "anim": "coup"
+ },
+ {
+  "id": "arc-en-ciel",
+  "nom": "Arc-en-ciel",
+  "type": "douceur",
+  "puissance": 100,
+  "precision": 95,
+  "description": "Un arc de toutes les couleurs, très beau et très fort.",
+  "anim": "rayon"
+ },
+ {
+  "id": "charge-statique",
+  "nom": "Charge Statique",
+  "type": "etincelle",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Se frotte contre un pull : plus rapide.",
+  "effet": "vit+",
+  "anim": "stat-plus"
+ },
+ {
+  "id": "crepitement",
+  "nom": "Crépitement",
+  "type": "etincelle",
+  "puissance": 0,
+  "precision": 90,
+  "description": "De petites étincelles qui engourdissent.",
+  "effet": "para",
+  "anim": "eclair"
+ },
+ {
+  "id": "fil-electrique",
+  "nom": "Fil Électrique",
+  "type": "etincelle",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Un petit fil qui grésille.",
+  "anim": "eclair"
+ },
+ {
+  "id": "choc-statique",
+  "nom": "Choc Statique",
+  "type": "etincelle",
+  "puissance": 55,
+  "precision": 95,
+  "description": "Une décharge qui peut paralyser.",
+  "effet": "para",
+  "chance": 25,
+  "anim": "eclair"
+ },
+ {
+  "id": "boule-plasma",
+  "nom": "Boule Plasma",
+  "type": "etincelle",
+  "puissance": 70,
+  "precision": 95,
+  "description": "Une boule qui crépite et engourdit.",
+  "effet": "para",
+  "chance": 20,
+  "anim": "eclair"
+ },
+ {
+  "id": "aurore",
+  "nom": "Aurore",
+  "type": "etincelle",
+  "puissance": 80,
+  "precision": 95,
+  "description": "Les couleurs du ciel du nord, en rayon.",
+  "anim": "rayon"
+ },
+ {
+  "id": "orage-calin",
+  "nom": "Orage Câlin",
+  "type": "etincelle",
+  "puissance": 95,
+  "precision": 85,
+  "description": "Un petit orage tout personnel.",
+  "anim": "eclair"
+ },
+ {
+  "id": "tonnerre-roulant",
+  "nom": "Tonnerre Roulant",
+  "type": "etincelle",
+  "puissance": 105,
+  "precision": 85,
+  "description": "Un grondement, puis BOUM !",
+  "anim": "eclair"
+ },
+ {
+  "id": "parfum-sakura",
+  "nom": "Parfum Sakura",
+  "type": "feuille",
+  "puissance": 0,
+  "precision": 85,
+  "description": "Un parfum de cerisier si doux qu'on s'endort.",
+  "effet": "sommeil",
+  "anim": "sommeil"
+ },
+ {
+  "id": "poudre-dodo",
+  "nom": "Poudre Dodo",
+  "type": "feuille",
+  "puissance": 0,
+  "precision": 75,
+  "description": "Une poudre de fleurs qui endort.",
+  "effet": "sommeil",
+  "anim": "sommeil"
+ },
+ {
+  "id": "champignon-spores",
+  "nom": "Spores Pétillantes",
+  "type": "feuille",
+  "puissance": 35,
+  "precision": 100,
+  "description": "Des spores qui piquent et engourdissent.",
+  "effet": "para",
+  "chance": 40,
+  "anim": "poison"
+ },
+ {
+  "id": "graine-folle",
+  "nom": "Graine Folle",
+  "type": "feuille",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Lance des graines qui rebondissent partout.",
+  "anim": "feuilles"
+ },
+ {
+  "id": "liane-fouet",
+  "nom": "Liane Fouet",
+  "type": "feuille",
+  "puissance": 65,
+  "precision": 100,
+  "description": "Une liane souple claque comme un fouet.",
+  "anim": "feuilles"
+ },
+ {
+  "id": "bambou-bourrasque",
+  "nom": "Bambou Bourrasque",
+  "type": "feuille",
+  "puissance": 80,
+  "precision": 95,
+  "description": "Une volée de feuilles de bambou bien coupantes.",
+  "anim": "feuilles"
+ },
+ {
+  "id": "tempete-florale",
+  "nom": "Tempête Florale",
+  "type": "feuille",
+  "puissance": 90,
+  "precision": 90,
+  "description": "Un tourbillon de fleurs géant.",
+  "anim": "feuilles"
+ },
+ {
+  "id": "bouquet-magique",
+  "nom": "Bouquet Magique",
+  "type": "feuille",
+  "puissance": 95,
+  "precision": 95,
+  "description": "Un bouquet qui éclate en mille pétales.",
+  "anim": "etoiles"
+ },
+ {
+  "id": "colere-de-la-foret",
+  "nom": "Colère de la Forêt",
+  "type": "feuille",
+  "puissance": 110,
+  "precision": 85,
+  "description": "Toute la forêt se fâche en même temps.",
+  "anim": "explosion"
+ },
+ {
+  "id": "foret-geante",
+  "nom": "Forêt Géante",
+  "type": "feuille",
+  "puissance": 110,
+  "precision": 85,
+  "description": "Des arbres poussent d'un coup tout autour.",
+  "anim": "feuilles"
+ },
+ {
+  "id": "cendres",
+  "nom": "Nuage de Cendres",
+  "type": "flamme",
+  "puissance": 0,
+  "precision": 95,
+  "description": "Un nuage gris qui fait tousser : l'adversaire ralentit.",
+  "effet": "vit-",
+  "anim": "stat-moins"
+ },
+ {
+  "id": "chaleur-doree",
+  "nom": "Chaleur Dorée",
+  "type": "flamme",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Se réchauffe au soleil : l'attaque augmente.",
+  "effet": "atq+",
+  "anim": "stat-plus"
+ },
+ {
+  "id": "braise-dansante",
+  "nom": "Braise Dansante",
+  "type": "flamme",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Des petites braises qui dansent autour de l'adversaire.",
+  "effet": "brulure",
+  "chance": 10,
+  "anim": "flammes"
+ },
+ {
+  "id": "flammeche-vive",
+  "nom": "Flammèche Vive",
+  "type": "flamme",
+  "puissance": 55,
+  "precision": 95,
+  "description": "Une flamme qui laisse une petite brûlure.",
+  "effet": "brulure",
+  "chance": 30,
+  "anim": "flammes"
+ },
+ {
+  "id": "roche-en-fusion",
+  "nom": "Roche en Fusion",
+  "type": "flamme",
+  "puissance": 80,
+  "precision": 90,
+  "description": "Lance une pierre rouge de chaleur.",
+  "effet": "brulure",
+  "chance": 20,
+  "anim": "flammes"
+ },
+ {
+  "id": "feu-de-joie",
+  "nom": "Feu de Joie",
+  "type": "flamme",
+  "puissance": 95,
+  "precision": 85,
+  "description": "Un grand feu qui danse.",
+  "anim": "explosion"
+ },
+ {
+  "id": "eruption",
+  "nom": "Éruption",
+  "type": "flamme",
+  "puissance": 110,
+  "precision": 85,
+  "description": "Un petit volcan explose de joie... et de lave.",
+  "anim": "explosion"
+ },
+ {
+  "id": "soleil-ardent",
+  "nom": "Soleil Ardent",
+  "type": "flamme",
+  "puissance": 110,
+  "precision": 85,
+  "description": "Un petit soleil éblouissant et très chaud.",
+  "anim": "explosion"
+ },
+ {
+  "id": "aimantation",
+  "nom": "Aimantation",
+  "type": "metal",
+  "puissance": 0,
+  "precision": 95,
+  "description": "L'adversaire est attiré comme par un aimant : il ralentit.",
+  "effet": "vit-",
+  "anim": "stat-moins"
+ },
+ {
+  "id": "blindage",
+  "nom": "Blindage",
+  "type": "metal",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Des plaques de métal le protègent.",
+  "effet": "def+",
+  "anim": "stat-plus"
+ },
+ {
+  "id": "huile-de-coude",
+  "nom": "Huile de Coude",
+  "type": "metal",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un peu d'huile dans les rouages : il va plus vite.",
+  "effet": "vit+",
+  "anim": "stat-plus"
+ },
+ {
+  "id": "coup-de-boulon",
+  "nom": "Coup de Boulon",
+  "type": "metal",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Un petit coup de tête bien vissé.",
+  "anim": "coup"
+ },
+ {
+  "id": "vapeur-brulante",
+  "nom": "Vapeur Brûlante",
+  "type": "metal",
+  "puissance": 50,
+  "precision": 95,
+  "description": "Un jet de vapeur qui chauffe beaucoup.",
+  "effet": "brulure",
+  "chance": 30,
+  "anim": "flammes"
+ },
+ {
+  "id": "eclat-d-acier",
+  "nom": "Éclat d'Acier",
+  "type": "metal",
+  "puissance": 55,
+  "precision": 100,
+  "description": "Des éclats de métal brillants volent vers l'adversaire.",
+  "anim": "roches"
+ },
+ {
+  "id": "roue-folle",
+  "nom": "Roue Folle",
+  "type": "metal",
+  "puissance": 60,
+  "precision": 95,
+  "description": "Il roule à toute allure et accélère.",
+  "effet": "vit+",
+  "chance": 30,
+  "anim": "coup"
+ },
+ {
+  "id": "rafale-de-rivets",
+  "nom": "Rafale de Rivets",
+  "type": "metal",
+  "puissance": 65,
+  "precision": 95,
+  "description": "Une pluie de petits rivets.",
+  "anim": "roches"
+ },
+ {
+  "id": "rayon-magnetique",
+  "nom": "Rayon Magnétique",
+  "type": "metal",
+  "puissance": 75,
+  "precision": 95,
+  "description": "Un rayon qui colle l'adversaire au sol.",
+  "effet": "vit-",
+  "chance": 30,
+  "anim": "rayon"
+ },
+ {
+  "id": "marteau-pilon",
+  "nom": "Marteau-Pilon",
+  "type": "metal",
+  "puissance": 85,
+  "precision": 90,
+  "description": "BOUM ! Un coup de marteau énorme.",
+  "anim": "explosion"
+ },
+ {
+  "id": "lame-d-acier",
+  "nom": "Lame d'Acier",
+  "type": "metal",
+  "puissance": 95,
+  "precision": 85,
+  "description": "Une lame qui brille comme un miroir.",
+  "anim": "griffes"
+ },
+ {
+  "id": "choc-metallique",
+  "nom": "Choc Métallique",
+  "type": "metal",
+  "puissance": 110,
+  "precision": 80,
+  "description": "Le coup le plus lourd des Animones de métal.",
+  "effet": "def-",
+  "chance": 30,
+  "anim": "explosion"
+ },
+ {
+  "id": "cauchemar",
+  "nom": "Cauchemar",
+  "type": "ombre",
+  "puissance": 0,
+  "precision": 75,
+  "description": "L'adversaire s'endort... et fait un drôle de rêve.",
+  "effet": "sommeil",
+  "anim": "sommeil"
+ },
+ {
+  "id": "murmure",
+  "nom": "Murmure",
+  "type": "ombre",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un murmure étrange qui fait baisser la garde.",
+  "effet": "def-",
+  "anim": "charme"
+ },
+ {
+  "id": "voile-noir",
+  "nom": "Voile Noir",
+  "type": "ombre",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un voile sombre fait perdre courage à l'adversaire.",
+  "effet": "atq-",
+  "anim": "stat-moins"
+ },
+ {
+  "id": "ombre-furtive",
+  "nom": "Ombre Furtive",
+  "type": "ombre",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Il surgit de l'ombre, sans un bruit.",
+  "anim": "griffes"
+ },
+ {
+  "id": "feu-follet",
+  "nom": "Feu Follet",
+  "type": "ombre",
+  "puissance": 50,
+  "precision": 95,
+  "description": "Une petite flamme bleue qui danse et qui brûle.",
+  "effet": "brulure",
+  "chance": 30,
+  "anim": "flammes"
+ },
+ {
+  "id": "griffe-sombre",
+  "nom": "Griffe Sombre",
+  "type": "ombre",
+  "puissance": 55,
+  "precision": 100,
+  "description": "Des griffes faites de nuit.",
+  "anim": "griffes"
+ },
+ {
+  "id": "brume-noire",
+  "nom": "Brume Noire",
+  "type": "ombre",
+  "puissance": 60,
+  "precision": 95,
+  "description": "Un brouillard sombre qui gêne l'adversaire.",
+  "effet": "vit-",
+  "chance": 40,
+  "anim": "vent"
+ },
+ {
+  "id": "morsure-nocturne",
+  "nom": "Morsure Nocturne",
+  "type": "ombre",
+  "puissance": 65,
+  "precision": 95,
+  "description": "Une morsure qui rend un peu de forces.",
+  "effet": "draine",
+  "anim": "coup"
+ },
+ {
+  "id": "drain-d-ame",
+  "nom": "Drain d'Âme",
+  "type": "ombre",
+  "puissance": 75,
+  "precision": 90,
+  "description": "Il reprend des forces en volant celles de l'adversaire.",
+  "effet": "draine",
+  "anim": "rayon"
+ },
+ {
+  "id": "boule-d-ombre",
+  "nom": "Boule d'Ombre",
+  "type": "ombre",
+  "puissance": 80,
+  "precision": 95,
+  "description": "Une boule de ténèbres qui fait trembler.",
+  "effet": "def-",
+  "chance": 20,
+  "anim": "rayon"
+ },
+ {
+  "id": "eclipse",
+  "nom": "Éclipse",
+  "type": "ombre",
+  "puissance": 100,
+  "precision": 85,
+  "description": "Tout devient noir un instant... puis BOUM.",
+  "anim": "explosion"
+ },
+ {
+  "id": "nuit-sans-fin",
+  "nom": "Nuit sans Fin",
+  "type": "ombre",
+  "puissance": 120,
+  "precision": 75,
+  "description": "La nuit tombe d'un coup sur l'adversaire.",
+  "effet": "atq-",
+  "chance": 30,
+  "anim": "explosion"
+ },
+ {
+  "id": "brume-marine",
+  "nom": "Brume Marine",
+  "type": "onde",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Une brume épaisse : l'adversaire vise moins bien et tape moins fort.",
+  "effet": "atq-",
+  "anim": "stat-moins"
+ },
+ {
+  "id": "jet-de-perles",
+  "nom": "Jet de Perles",
+  "type": "onde",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Crache de petites perles brillantes.",
+  "anim": "bulles"
+ },
+ {
+  "id": "bulle-gelee",
+  "nom": "Bulle Gelée",
+  "type": "onde",
+  "puissance": 55,
+  "precision": 95,
+  "description": "Une bulle glacée qui ralentit.",
+  "effet": "vit-",
+  "chance": 35,
+  "anim": "bulles"
+ },
+ {
+  "id": "vague-de-givre",
+  "nom": "Vague de Givre",
+  "type": "onde",
+  "puissance": 70,
+  "precision": 95,
+  "description": "Une vague si froide qu'elle gèle en route.",
+  "effet": "vit-",
+  "chance": 30,
+  "anim": "vague"
+ },
+ {
+  "id": "banquise",
+  "nom": "Banquise",
+  "type": "onde",
+  "puissance": 90,
+  "precision": 90,
+  "description": "Fait tomber un gros bloc de glace.",
+  "anim": "vague"
+ },
+ {
+  "id": "tempete-de-neige",
+  "nom": "Tempête de Neige",
+  "type": "onde",
+  "puissance": 90,
+  "precision": 85,
+  "description": "Un tourbillon de flocons glacés.",
+  "anim": "vent"
+ },
+ {
+  "id": "grand-remous",
+  "nom": "Grand Remous",
+  "type": "onde",
+  "puissance": 95,
+  "precision": 85,
+  "description": "Un tourbillon d'eau impressionnant.",
+  "anim": "vague"
+ },
+ {
+  "id": "geyser",
+  "nom": "Geyser",
+  "type": "onde",
+  "puissance": 105,
+  "precision": 85,
+  "description": "Un jet d'eau chaude jaillit du sol.",
+  "anim": "eclaboussure"
+ },
+ {
+  "id": "raz-de-maree",
+  "nom": "Raz-de-Marée",
+  "type": "onde",
+  "puissance": 110,
+  "precision": 85,
+  "description": "Une immense vague qui emporte tout.",
+  "anim": "vague"
+ },
+ {
+  "id": "flocon",
+  "nom": "Flocon",
+  "type": "givre",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Un petit flocon tout froid. Il peut geler l'adversaire.",
+  "effet": "gel",
+  "chance": 10,
+  "anim": "givre"
+ },
+ {
+  "id": "souffle-glace",
+  "nom": "Souffle Glacé",
+  "type": "givre",
+  "puissance": 55,
+  "precision": 95,
+  "description": "Un souffle qui engourdit : l'adversaire ralentit parfois.",
+  "effet": "vit-",
+  "chance": 30,
+  "anim": "givre"
+ },
+ {
+  "id": "eclat-de-glace",
+  "nom": "Éclat de Glace",
+  "type": "givre",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Un éclat lancé très vite : il frappe en premier.",
+  "priorite": 1,
+  "anim": "givre"
+ },
+ {
+  "id": "patinage",
+  "nom": "Patinage",
+  "type": "givre",
+  "puissance": 65,
+  "precision": 100,
+  "description": "Il glisse sur la glace et prend de la vitesse.",
+  "effet": "vit+",
+  "chance": 30,
+  "anim": "givre"
+ },
+ {
+  "id": "crocs-givre",
+  "nom": "Crocs Givrés",
+  "type": "givre",
+  "puissance": 70,
+  "precision": 95,
+  "description": "Une morsure glacée qui peut geler.",
+  "effet": "gel",
+  "chance": 15,
+  "anim": "griffes"
+ },
+ {
+  "id": "grele",
+  "nom": "Grêle",
+  "type": "givre",
+  "puissance": 80,
+  "precision": 90,
+  "description": "Des grêlons tombent du ciel.",
+  "anim": "givre"
+ },
+ {
+  "id": "miroir-de-glace",
+  "nom": "Miroir de Glace",
+  "type": "givre",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un mur de glace bien lisse : sa défense augmente.",
+  "effet": "def+",
+  "chance": 100,
+  "anim": "stat-plus"
+ },
+ {
+  "id": "brise-glace",
+  "nom": "Brise-Glace",
+  "type": "givre",
+  "puissance": 95,
+  "precision": 85,
+  "description": "Un énorme bloc de glace qui écrase tout.",
+  "anim": "givre"
+ },
+ {
+  "id": "zero-absolu",
+  "nom": "Zéro Absolu",
+  "type": "givre",
+  "puissance": 115,
+  "precision": 80,
+  "description": "Le froid le plus froid du monde. Fatigant, mais terrible.",
+  "effet": "gel",
+  "chance": 20,
+  "anim": "givre"
+ },
+ {
+  "id": "berceuse-hivernale",
+  "nom": "Berceuse Hivernale",
+  "type": "givre",
+  "puissance": 0,
+  "precision": 85,
+  "description": "Une chanson douce comme la neige : l'adversaire s'endort.",
+  "effet": "sommeil",
+  "chance": 100,
+  "anim": "sommeil"
+ },
+ {
+  "id": "etincelle-doree",
+  "nom": "Étincelle Dorée",
+  "type": "lumiere",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Une petite étincelle de lumière qui pique les yeux.",
+  "anim": "lumiere"
+ },
+ {
+  "id": "flash",
+  "nom": "Flash",
+  "type": "lumiere",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un éclair aveuglant : l'adversaire frappe moins fort.",
+  "effet": "atq-",
+  "chance": 100,
+  "anim": "lumiere"
+ },
+ {
+  "id": "rayon-solaire",
+  "nom": "Rayon Solaire",
+  "type": "lumiere",
+  "puissance": 90,
+  "precision": 95,
+  "description": "La lumière du soleil concentrée en un rayon.",
+  "anim": "lumiere"
+ },
+ {
+  "id": "prisme",
+  "nom": "Prisme",
+  "type": "lumiere",
+  "puissance": 70,
+  "precision": 100,
+  "description": "La lumière se divise en couleurs : l'adversaire peut être confus.",
+  "effet": "confusion",
+  "chance": 20,
+  "anim": "lumiere"
+ },
+ {
+  "id": "aube",
+  "nom": "Aube",
+  "type": "lumiere",
+  "puissance": 0,
+  "precision": 100,
+  "description": "La douce lumière du matin rend des forces.",
+  "effet": "soin",
+  "chance": 100,
+  "anim": "soin"
+ },
+ {
+  "id": "halo",
+  "nom": "Halo",
+  "type": "lumiere",
+  "puissance": 55,
+  "precision": 100,
+  "description": "Un cercle de lumière qui rend un peu de force à son lanceur.",
+  "effet": "draine",
+  "chance": 100,
+  "anim": "lumiere"
+ },
+ {
+  "id": "eclat-celeste",
+  "nom": "Éclat Céleste",
+  "type": "lumiere",
+  "puissance": 80,
+  "precision": 95,
+  "description": "Une pluie d'étoiles qui fissure les défenses.",
+  "effet": "def-",
+  "chance": 20,
+  "anim": "lumiere"
+ },
+ {
+  "id": "lumiere-sacree",
+  "nom": "Lumière Sacrée",
+  "type": "lumiere",
+  "puissance": 110,
+  "precision": 85,
+  "description": "Une lumière si forte qu'elle brûle.",
+  "effet": "brulure",
+  "chance": 20,
+  "anim": "lumiere"
+ },
+ {
+  "id": "mirage-dore",
+  "nom": "Mirage Doré",
+  "type": "lumiere",
+  "puissance": 0,
+  "precision": 90,
+  "description": "Des reflets dorés partout : l'adversaire ne sait plus où il est.",
+  "effet": "confusion",
+  "chance": 100,
+  "anim": "charme"
+ },
+ {
+  "id": "vitesse-lumiere",
+  "nom": "Vitesse Lumière",
+  "type": "lumiere",
+  "puissance": 50,
+  "precision": 100,
+  "description": "Plus rapide que tout : il frappe toujours en premier.",
+  "priorite": 2,
+  "anim": "lumiere"
+ },
+ {
+  "id": "coup-de-vent-froid",
+  "nom": "Vent Froid",
+  "type": "brise",
+  "puissance": 60,
+  "precision": 95,
+  "description": "Un vent du nord : il peut geler.",
+  "effet": "gel",
+  "chance": 10,
+  "anim": "vent"
+ },
+ {
+  "id": "tourbillon-confus",
+  "nom": "Tourbillon",
+  "type": "brise",
+  "puissance": 50,
+  "precision": 100,
+  "description": "Il tourne, tourne... l'adversaire en a le tournis.",
+  "effet": "confusion",
+  "chance": 30,
+  "anim": "vent"
+ },
+ {
+  "id": "danse-de-feu",
+  "nom": "Danse de Feu",
+  "type": "flamme",
+  "puissance": 70,
+  "precision": 100,
+  "description": "Une danse brûlante qui donne du courage.",
+  "effet": "atq+",
+  "chance": 30,
+  "anim": "flammes"
+ },
+ {
+  "id": "coeur-de-braise",
+  "nom": "Cœur de Braise",
+  "type": "flamme",
+  "puissance": 120,
+  "precision": 80,
+  "description": "Toute la chaleur de son cœur d'un coup.",
+  "effet": "brulure",
+  "chance": 30,
+  "anim": "explosion"
+ },
+ {
+  "id": "chant-des-sirenes",
+  "nom": "Chant des Sirènes",
+  "type": "onde",
+  "puissance": 0,
+  "precision": 80,
+  "description": "Un chant étrange qui embrouille.",
+  "effet": "confusion",
+  "chance": 100,
+  "anim": "charme"
+ },
+ {
+  "id": "hydro-canon",
+  "nom": "Hydro-Canon",
+  "type": "onde",
+  "puissance": 115,
+  "precision": 80,
+  "description": "Un jet d'eau surpuissant.",
+  "anim": "vague"
+ },
+ {
+  "id": "seve-vivante",
+  "nom": "Sève Vivante",
+  "type": "feuille",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Il boit la sève des arbres et reprend des forces.",
+  "effet": "soin",
+  "chance": 100,
+  "anim": "soin"
+ },
+ {
+  "id": "epines-geantes",
+  "nom": "Épines Géantes",
+  "type": "feuille",
+  "puissance": 85,
+  "precision": 95,
+  "description": "De grandes épines qui piquent et empoisonnent.",
+  "effet": "poison",
+  "chance": 20,
+  "anim": "feuilles"
+ },
+ {
+  "id": "eboulement-geant",
+  "nom": "Éboulement Géant",
+  "type": "caillou",
+  "puissance": 110,
+  "precision": 80,
+  "description": "Une montagne de rochers qui dégringole.",
+  "effet": "vit-",
+  "chance": 30,
+  "anim": "roches"
+ },
+ {
+  "id": "gemme-eclat",
+  "nom": "Éclat de Gemme",
+  "type": "caillou",
+  "puissance": 60,
+  "precision": 100,
+  "description": "Une gemme qui renvoie la lumière en piquant.",
+  "anim": "etoiles"
+ },
+ {
+  "id": "foudre-en-boule",
+  "nom": "Foudre en Boule",
+  "type": "etincelle",
+  "puissance": 85,
+  "precision": 95,
+  "description": "Une boule d'éclairs qui roule vers l'adversaire.",
+  "effet": "para",
+  "chance": 20,
+  "anim": "eclair"
+ },
+ {
+  "id": "court-circuit",
+  "nom": "Court-Circuit",
+  "type": "etincelle",
+  "puissance": 0,
+  "precision": 90,
+  "description": "Il brouille les idées de l'adversaire.",
+  "effet": "confusion",
+  "chance": 100,
+  "anim": "eclair"
+ },
+ {
+  "id": "calin-reparateur",
+  "nom": "Câlin Réparateur",
+  "type": "douceur",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un gros câlin qui fait du bien.",
+  "effet": "soin",
+  "chance": 100,
+  "anim": "soin"
+ },
+ {
+  "id": "tendresse-folle",
+  "nom": "Tendresse Folle",
+  "type": "douceur",
+  "puissance": 70,
+  "precision": 100,
+  "description": "Tant de tendresse que l'adversaire en perd la tête.",
+  "effet": "confusion",
+  "chance": 20,
+  "anim": "charme"
+ },
+ {
+  "id": "engrenage-fou",
+  "nom": "Engrenage Fou",
+  "type": "metal",
+  "puissance": 80,
+  "precision": 95,
+  "description": "Des engrenages qui tournent et grignotent l'armure.",
+  "effet": "def-",
+  "chance": 20,
+  "anim": "coup"
+ },
+ {
+  "id": "bouclier-chrome",
+  "nom": "Bouclier Chromé",
+  "type": "metal",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Une armure brillante : sa défense augmente.",
+  "effet": "def+",
+  "chance": 100,
+  "anim": "stat-plus"
+ },
+ {
+  "id": "ombre-portee",
+  "nom": "Ombre Portée",
+  "type": "ombre",
+  "puissance": 45,
+  "precision": 100,
+  "description": "Il surgit de l'ombre et frappe en premier.",
+  "priorite": 1,
+  "anim": "griffes"
+ },
+ {
+  "id": "hantise",
+  "nom": "Hantise",
+  "type": "ombre",
+  "puissance": 0,
+  "precision": 90,
+  "description": "Il chuchote des histoires qui font peur.",
+  "effet": "confusion",
+  "chance": 100,
+  "anim": "sommeil"
+ },
+ {
+  "id": "grand-cauchemar",
+  "nom": "Grand Cauchemar",
+  "type": "ombre",
+  "puissance": 105,
+  "precision": 85,
+  "description": "Un rêve affreux qui peut endormir pour de bon.",
+  "effet": "sommeil",
+  "chance": 20,
+  "anim": "sommeil"
+ },
+ {
+  "id": "nuee-d-etoiles",
+  "nom": "Nuée d'Étoiles",
+  "type": "douceur",
+  "puissance": 110,
+  "precision": 85,
+  "description": "Toutes les étoiles du ciel tombent d'un coup.",
+  "anim": "etoiles"
  }
 ]

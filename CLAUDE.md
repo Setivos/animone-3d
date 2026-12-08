@@ -25,6 +25,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   bâtiments d'Animone sont dessinés par `source/decors.h` (même table de sols que `SOL_CAR` du convertisseur) ; un nouveau
   nom de décor s'y ajoute dans `decorNom` (un meuble d'intérieur dans `mobilier`). Les intérieurs (`"interieur": true`, `mur`)
   sont trouvés par les portes ; leurs murs sont cachés côté caméra (`construireMurs`, `dessinerCarte`). Les étapes 38-39 du scénario visitent toutes les cartes (`CARTES_VALLEE`).
+- Combat (lot 2) : `source/effets.h` dessine les 21 effets (« anim » des attaques, même noms que `contenu/effets/` d'Animone 2D)
+  et les états ; `combat.h` suit `doAttack` / `peutAgir` / `finDeTour` d'Animone 2D (sans talents, objets tenus, météo ni difficulté
+  pour l'instant). `tools/modeles.py` copie les 150 attaques. Captures `22-effets` (planche) et `23-combat-desert`.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
