@@ -92,6 +92,17 @@
     "Il paraît qu'un Krakadoux géant dort au large de la Côte du Phare..."
    ],
    "id": 1
+  },
+  {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 0.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [
+    "Un coffre de marin : deux Super Bulles !"
+   ],
+   "id": 2
   }
  ],
  "passages": [

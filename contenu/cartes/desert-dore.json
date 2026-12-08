@@ -4929,6 +4929,24 @@
    ],
    "id": 11,
    "vue": 2
+  },
+  {
+   "nom": "coffre",
+   "x": 20.0,
+   "y": 24.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 12
+  },
+  {
+   "nom": "arbuste",
+   "x": 13.0,
+   "y": 23.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 13
   }
  ],
  "passages": [

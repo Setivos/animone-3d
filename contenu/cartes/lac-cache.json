@@ -1008,6 +1008,15 @@
    "vue": 3
   },
   {
+   "nom": "coffre",
+   "x": 17.0,
+   "y": 14.0,
+   "coffre": true,
+   "donne": "graine-the:5",
+   "texte": [],
+   "id": 5
+  },
+  {
    "nom": "maremoutre",
    "x": 19.0,
    "y": 2.0,
@@ -1019,6 +1028,24 @@
    "drapeau": "gardien-lac-cache",
    "donne": "bonbon-dore:2",
    "argent": 2600
+  },
+  {
+   "nom": "coffre",
+   "x": 4.0,
+   "y": 10.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 7
+  },
+  {
+   "nom": "arbuste",
+   "x": 17.0,
+   "y": 17.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 8
   }
  ],
  "passages": [

@@ -75,7 +75,20 @@
    "texte": [
     "Bienvenue ! Tout ce qu'il faut pour l'aventure."
    ],
-   "id": 1
+   "id": 1,
+   "vend": [
+    "bulle",
+    "super-bulle",
+    "baie-douce",
+    "grande-baie",
+    "bonbon-calin",
+    "etoile-reveil",
+    "repulsif",
+    "hyper-bulle",
+    "nectar",
+    "graine-pomme-de-terre",
+    "graine-coton"
+   ]
   }
  ],
  "passages": [

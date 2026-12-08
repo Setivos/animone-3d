@@ -5036,6 +5036,24 @@
    "drapeau": "gardien-bois-des-champignons",
    "donne": "super-bulle:4",
    "argent": 2200
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 17.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 11
+  },
+  {
+   "nom": "arbuste",
+   "x": 11.0,
+   "y": 5.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 12
   }
  ],
  "passages": [

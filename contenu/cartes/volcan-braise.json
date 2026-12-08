@@ -4868,6 +4868,24 @@
    "drapeau": "gardien-volcan-braise",
    "donne": "bonbon-dore:2",
    "argent": 3500
+  },
+  {
+   "nom": "coffre",
+   "x": 10.0,
+   "y": 29.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 10
+  },
+  {
+   "nom": "arbuste",
+   "x": 9.0,
+   "y": 28.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 11
   }
  ],
  "passages": [

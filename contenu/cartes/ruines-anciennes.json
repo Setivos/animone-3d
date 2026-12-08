@@ -4576,6 +4576,24 @@
    "drapeau": "gardien-ruines-anciennes",
    "donne": "nectar:3",
    "argent": 3000
+  },
+  {
+   "nom": "coffre",
+   "x": 28.0,
+   "y": 15.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 15
+  },
+  {
+   "nom": "arbuste",
+   "x": 24.0,
+   "y": 14.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 16
   }
  ],
  "passages": [

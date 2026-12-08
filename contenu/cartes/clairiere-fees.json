@@ -1106,6 +1106,24 @@
    "vue": 3
   },
   {
+   "nom": "arbuste",
+   "x": 19.0,
+   "y": 17.0,
+   "arbuste": true,
+   "donne": "grande-baie:2",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "coffre",
+   "x": 3.0,
+   "y": 3.0,
+   "coffre": true,
+   "donne": "graine-fraise:5",
+   "texte": [],
+   "id": 6
+  },
+  {
    "nom": "arcanciel",
    "x": 19.0,
    "y": 2.0,
@@ -1117,6 +1135,24 @@
    "drapeau": "gardien-clairiere-fees",
    "donne": "bonbon-dore:2",
    "argent": 3000
+  },
+  {
+   "nom": "coffre",
+   "x": 18.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 14.0,
+   "y": 7.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
   }
  ],
  "passages": [

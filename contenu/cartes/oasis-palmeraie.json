@@ -1067,6 +1067,24 @@
     "L'eau de l'oasis rend des forces à tous les voyageurs."
    ],
    "id": 4
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 5.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "arbuste",
+   "x": 19.0,
+   "y": 5.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 6
   }
  ],
  "passages": [

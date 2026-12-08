@@ -133,7 +133,7 @@ static int autotestMaj(float dt) {
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {
-    case 0: VUE_DRESSEURS = 0; if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
+    case 0: VUE_DRESSEURS = 0; OPT.rencontres = 1; OPT.inverser = 0; if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
     case 1: if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
     case 2:
         if (AT.t < 0.3f) break;
@@ -227,14 +227,14 @@ static int autotestMaj(float dt) {
     case 19: /* le menu, puis sauvegarder et recharger */
         IN.menu = 1; suivante(); break;
     case 20:
-        if (fabsf(AT.t - 0.4f) < dt * 0.5f) { verifier(M.menu, "ouvrir le menu"); M.menuSel = 0; IN.a = 1; }
+        if (fabsf(AT.t - 0.4f) < dt * 0.5f) { verifier(MN.page == PG_MENU, "ouvrir le menu"); MN.sel = 0; IN.a = 1; }
         if (AT.t > 0.8f && AT.t < 0.8f + dt * 1.5f) capture("10-equipe");
         if (AT.t > 1.0f) { IN.b = 1; suivante(); }
         break;
     case 21:
-        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(M.menu && !M.menuEquipe, "revenir au menu"); M.menuSel = 2; IN.a = 1; }
+        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(MN.page == PG_MENU, "revenir au menu"); MN.sel = 5; IN.a = 1; }
         if (AT.t > 0.6f) {
-            verifier(!M.menu, "sauvegarder depuis le menu");
+            verifier(!MN.page, "sauvegarder depuis le menu");
             Partie avant = P; memset(&P, 0, sizeof P);
             verifier(charger() && P.n == avant.n && !strcmp(P.carte, "bois-luciole") && P.equipe[1].esp == avant.equipe[1].esp, "recharger la sauvegarde");
             suivante();
@@ -618,6 +618,76 @@ static int autotestMaj(float dt) {
         Partie avant = P; memset(&P, 0, sizeof P);
         verifier(charger() && P.ndrap == avant.ndrap && P.argent == avant.argent && aDrap("badge-flocon") && P.nsac == avant.nsac, "la sauvegarde garde drapeaux, pièces et sac");
         P = avant; suivante(); break; }
+    case 54: { /* les menus : le sac (utiliser une baie), l'Animodex, la fiche, les options, le voyage rapide */
+        if (ATH.phase == 0) {
+            mondeEntrer("bourg-trefle", 1.5f, 1.5f); placerLibre(); M.nlignes = 0;
+            sacAjouter("baie-douce", 3); P.equipe[0].pv = 1; ATH.argent = P.equipe[0].pv;
+            menuOuvrir(); pageOuvrir(PG_SAC);
+            for (int i = 0; i < sacLignes(); i++) if (!strcmp(sacId(i), "baie-douce")) MN.sel = i;
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        if (ATH.phase == 1 && AT.t > 0.3f) { capture("32-sac"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > 0.1f) { IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > 0.2f) { verifier(MN.cible >= 0, "choisir l'Animone à soigner"); MN.sel = 0; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > 0.2f) {
+            verifier(P.equipe[0].pv == 31 || P.equipe[0].pv == P.equipe[0].pvmax, "une Baie Douce rend 30 PV");
+            verifier(sacCompte("baie-douce") >= 2, "la baie est retirée du sac");
+            pageOuvrir(PG_DEX); for (int i = 0; i < NESP; i++) if (P.attrapes[i] && i > 8) { MN.sel = i; break; }
+            ATH.phase = 4; AT.t = 0; break;
+        }
+        if (ATH.phase == 4 && AT.t > 0.4f) { capture("33-animodex"); verifier(MN.page == PG_DEX, "l'Animodex"); ATH.phase = 41; AT.t = 0; break; }
+        if (ATH.phase == 41 && AT.t > 0.1f) { pageOuvrir(PG_EQUIPE); MN.sel = 0; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > 0.4f) { verifier(MN.page == PG_FICHE, "la fiche d'un Animone"); capture("34-fiche"); ATH.phase = 51; AT.t = 0; break; }
+        if (ATH.phase == 51 && AT.t > 0.1f) { pageOuvrir(PG_OPTIONS); MN.sel = 2; IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 && AT.t > 0.3f) { capture("35-options"); ATH.phase = 61; AT.t = 0; break; }
+        if (ATH.phase == 61 && AT.t > 0.1f) {
+            char *t = lireDonnee("options.json");
+            verifier(!OPT.rencontres && t && strstr(t, "\"rencontres\":\t0"), "option : plus de rencontres (gardée dans options.json)");
+            free(t); OPT.rencontres = 1; optionsSauver();
+            MN.sel = 4; IN.a = 1; ATH.phase = 7; AT.t = 0; break;
+        }
+        if (ATH.phase == 7 && AT.t > 0.3f) {
+            verifier(MN.page == PG_VOYAGE && nbVoyages() >= 60, "le voyage rapide liste les cartes"); capture("38-voyage");
+            for (int i = 0; i < nbVoyages(); i++) if (!strcmp(jstr(cJSON_GetArrayItem(MN.cartes, i), "id", ""), "port-bleu")) MN.sel = i;
+            IN.a = 1; ATH.phase = 8; AT.t = 0; break;
+        }
+        if (ATH.phase == 8 && AT.t > 0.5f) {
+            verifier(!strcmp(C.id, "port-bleu") && !MN.page && !C.bloque[M.caseZ][M.caseX], "voyage rapide jusqu'à Port-Bleu");
+            ATH.phase = 0; suivante();
+        }
+        break; }
+    case 55: /* une boutique : le Marchand Pistache */
+        if (ATH.phase == 0) { ATH.argent = P.argent; ATH.i = P.bulles; verifier(atParlerA("boutique", "Marchand Pistache"), "le Marchand Pistache"); ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1) {
+            if (MN.page == PG_BOUTIQUE) { ATH.phase = 2; AT.t = 0; break; }
+            if (M.nlignes && fmodf(AT.t, 0.2f) < dt) IN.a = 1;
+            if (AT.t > 8) { verifier(0, "la boutique s'ouvre"); ATH.phase = 0; suivante(); }
+            break;
+        }
+        if (ATH.phase == 2 && AT.t > 0.3f) { capture("36-boutique"); MN.sel = 0; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > 0.2f) {
+            verifier(P.bulles == ATH.i + 1 && P.argent == ATH.argent - 120, "acheter une Bulle (120 pièces)");
+            IN.b = 1; ATH.phase = 0; suivante();
+        }
+        break;
+    case 56: /* un coffre, un objet par terre, un arbuste à baies */
+        if (ATH.phase == 0) { M.nlignes = 0; ATH.i = P.bulles; ATH.argent = P.argent; verifier(atParlerA("bourg-trefle", "coffre"), "le coffre de Bourg-Trèfle"); ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1) { if (AT.t < 0.3f || atJouer(dt)) break;
+            verifier(P.bulles == ATH.i + 3 && P.argent == ATH.argent + 300, "le coffre donne 3 Super Bulles et 300 pièces");
+            capture("37-coffre"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11) { if (AT.t < 0.1f) break;
+            ATH.i = sacCompte("baie-douce"); verifier(atParlerA("plage-coquillages", "arbuste"), "un arbuste de la Plage"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t < 0.3f || atJouer(dt)) break;
+            verifier(sacCompte("baie-douce") == ATH.i + 2, "l'arbuste donne 2 Baies Douces");
+            atParlerA("plage-coquillages", "arbuste"); ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3) { if (AT.t < 0.3f || atJouer(dt)) break;
+            verifier(sacCompte("baie-douce") == ATH.i + 2, "pas deux fois le même jour");
+            ATH.i = P.bulles; verifier(atParlerA("route-1", "objet"), "un objet par terre sur la Route 1"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t < 0.3f || atJouer(dt)) break;
+            Habitant *o = atHabitant("objet");
+            verifier(P.bulles == ATH.i + 3 && o && o->cache, "ramasser 3 Bulles (l'objet disparaît)");
+            ATH.phase = 0; suivante(); }
+        break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

@@ -283,6 +283,10 @@ static void lancerFinale(void) {
 }
 
 /* ---------------------------------------------------------------- parler */
+static void boutiqueOuvrir(Habitant *h);          /* menus.h */
+static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
+static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
+static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
 static void histoireParler(Habitant *h) {
     histoireCharger();
     char b[220]; int i = (int)(h - C.pnj);
@@ -299,6 +303,28 @@ static void histoireParler(Habitant *h) {
         for (int k = 0; k < h->ntexte; k++) dire(h->texte[k]);
         if (!M.nlignes) dire("Le passage est fermé.");
         return;
+    case HB_COFFRE: {
+        char k[80]; cleObjet(h, "coffre", k, sizeof k);
+        if (aDrap(k)) { dire("Le coffre est vide."); return; }
+        if (h->cle[0] && sacCompte(h->cle) < 1) { snprintf(b, sizeof b, "Le coffre est fermé à clé. Il faudrait : %s.", objetNom(h->cle)); dire(b); return; }
+        poserDrap(k); dire("Tu ouvres le coffre...");
+        for (int n = 0; n < h->ntexte; n++) dire(h->texte[n]);
+        { char id[40]; int n = lireDon(h->donne, id, sizeof id); donner(id, n); }
+        if (h->argent > 0) { P.argent += h->argent; snprintf(b, sizeof b, "Et %d pièces !", h->argent); dire(b); }
+        return; }
+    case HB_OBJET: {
+        char k[80], id[40]; cleObjet(h, "objet", k, sizeof k); int n = lireDon(h->donne, id, sizeof id);
+        poserDrap(k); for (int t = 0; t < h->ntexte; t++) dire(h->texte[t]);
+        snprintf(b, sizeof b, "Tu ramasses %d x %s !", n, objetNom(id)); dire(b); sacAjouter(id, n);
+        if (h->argent > 0) { P.argent += h->argent; snprintf(b, sizeof b, "Et %d pièces !", h->argent); dire(b); }
+        histoireCarte(); return; }
+    case HB_ARBUSTE: {
+        char k[80], p[80], id[40]; cleObjet(h, "arbuste", p, sizeof p); snprintf(k, sizeof k, "%s:%d", p, jourDuJeu());
+        if (aDrap(k)) { dire("Il n'y a plus de baies. Elles repoussent chaque jour !"); return; }
+        for (int i = P.ndrap - 1; i >= 0; i--) if (!strncmp(P.drap[i], p, strlen(p))) oterDrap(P.drap[i]);   /* la cueillette d'hier */
+        poserDrap(k);
+        int n = lireDon(h->donne, id, sizeof id); snprintf(b, sizeof b, "Tu cueilles %d x %s !", n, objetNom(id)); dire(b); sacAjouter(id, n);
+        return; }
     case HB_ANIMONE:
         for (int k = 0; k < h->ntexte; k++) dire(h->texte[k]);
         if (!M.nlignes) { snprintf(b, sizeof b, "%s %s te barre la route !", h->gardien ? "Le gardien" : "Un", ESP[h->esp].nom); dire(b); }
@@ -320,6 +346,7 @@ static void histoireParler(Habitant *h) {
     }
     for (int k = 0; k < h->ntexte; k++) { snprintf(b, sizeof b, "%s : %s", h->nom, h->texte[k]); dire(b); }
     M.soigneApres = h->soigne;
+    if (h->nvend) { H.cible = i; M.apresLignes = ouvrirBoutique; }   /* un marchand : sa boutique, après son bonjour */
 }
 
 /* ---------------------------------------------------------------- l'état de la carte : qui est là, quelles barrières sont fermées */
@@ -341,6 +368,7 @@ static void histoireCarte(void) {
         Habitant *h = &C.pnj[i]; int avant = h->cache;
         h->cache = !condition(h->si);
         if (h->sorte == HB_BARRIERE) h->cache = condition(h->drapeau);      /* ouverte quand sa condition est vraie */
+        if (h->sorte == HB_OBJET) { char k[80]; cleObjet(h, "objet", k, sizeof k); h->cache = h->cache || aDrap(k); }
         if (h->sorte == HB_ANIMONE) { char k[80]; snprintf(k, sizeof k, "animone:%s:%d", C.id, h->id); h->cache = h->cache || aDrap(h->drapeau[0] ? h->drapeau : k); }
         int x = (int)h->x, z = (int)h->z;
         if (h->sorte == HB_BARRIERE && x >= 0 && z >= 0 && x < C.L && z < C.H) C.bloque[z][x] = h->cache ? (unsigned char)h->bloqueAvant : 1;
@@ -413,7 +441,7 @@ static int histoireMaj(float dt) {
 }
 
 /* ---------------------------------------------------------------- dessin */
-static Mesh BARRIERE_M, LEVIER_M, LEVIER_BAS_M, DALLE_M;
+static Mesh BARRIERE_M, LEVIER_M, LEVIER_BAS_M, DALLE_M, COFFRE_M, COUVERCLE_M, OBJET_M, ARBUSTE_M, BAIES_M;
 static void histoireInit(void) {
     Constr c = {0};
     for (int k = -1; k <= 1; k++) cBoite(&c, transfo(v3(k * .32f, .45f, 0), v3(0, 0, 0), v3(.12f, .9f, .12f)), couleurHex("#7a5230"), 0);
@@ -432,6 +460,21 @@ static void histoireInit(void) {
     cBoite(&c, transfo(v3(0, .03f, 0), v3(0, 0, 0), v3(.8f, .06f, .8f)), couleurHex("#b7ab95"), 0);
     cBoite(&c, transfo(v3(0, .065f, 0), v3(0, 0, 0), v3(.5f, .02f, .5f)), couleurHex("#d8c79a"), .2f);
     DALLE_M = envoyer(&c);
+    cBoite(&c, transfo(v3(0, .2f, 0), v3(0, 0, 0), v3(.62f, .4f, .42f)), couleurHex("#9a6a3a"), 0);
+    cBoite(&c, transfo(v3(0, .2f, 0), v3(0, 0, 0), v3(.64f, .08f, .44f)), couleurHex("#d9a63a"), 0);
+    cBoite(&c, transfo(v3(0, .26f, .215f), v3(0, 0, 0), v3(.1f, .12f, .03f)), couleurHex("#f2d25a"), .3f);
+    COFFRE_M = envoyer(&c);
+    cBoite(&c, transfo(v3(0, .06f, .21f), v3(0, 0, 0), v3(.64f, .12f, .44f)), couleurHex("#a8743f"), 0);   /* le couvercle tourne autour de son arrière */
+    COUVERCLE_M = envoyer(&c);
+    cSphere(&c, transfo(v3(0, .16f, 0), v3(0, 0, 0), v3(.14f, .14f, .14f)), couleurHex("#ff8a5c"), .25f, 10, 6);
+    cBoite(&c, transfo(v3(0, .16f, 0), v3(0, 0, 0), v3(.29f, .03f, .29f)), couleurHex("#ffffff"), .4f);
+    OBJET_M = envoyer(&c);
+    cSphere(&c, transfo(v3(0, .32f, 0), v3(0, 0, 0), v3(.42f, .34f, .42f)), couleurHex("#3f8f45"), 0, 10, 6);
+    cSphere(&c, transfo(v3(.18f, .5f, .1f), v3(0, 0, 0), v3(.24f, .2f, .24f)), couleurHex("#4f9f4f"), 0, 8, 5);
+    ARBUSTE_M = envoyer(&c);
+    for (int k = 0; k < 7; k++) { float a = k * 2.4f, y = .25f + (k % 3) * .12f;
+        cSphere(&c, transfo(v3(cosf(a) * .4f, y, sinf(a) * .4f), v3(0, 0, 0), v3(.06f, .06f, .06f)), couleurHex(k % 2 ? "#d8325a" : "#4a6ae0"), .15f, 6, 4); }
+    BAIES_M = envoyer(&c);
 }
 static void histoireDessiner3D(void) {
     for (int i = 0; i < C.npnj; i++) {
@@ -440,6 +483,12 @@ static void histoireDessiner3D(void) {
         switch (h->sorte) {
         case HB_BARRIERE: if (!h->cache) dessinerM(&BARRIERE_M, m4mul(m4trans(p), m4rotY(fabsf(h->rx) > 0 ? PI / 2 : 0))); break;
         case HB_INTERRUPTEUR: dessinerM(aDrap(h->drapeau) ? &LEVIER_BAS_M : &LEVIER_M, m4trans(p)); break;
+        case HB_COFFRE: if (!h->cache) { char k[80]; cleObjet(h, "coffre", k, sizeof k);
+            M4 m = m4trans(p); dessinerM(&COFFRE_M, m);
+            dessinerM(&COUVERCLE_M, m4mul(m, m4mul(m4trans(v3(0, .4f, -.21f)), m4rotX(aDrap(k) ? -1.9f : 0)))); } break;
+        case HB_OBJET: if (!h->cache) dessinerM(&OBJET_M, m4mul(m4trans(vadd(p, v3(0, .05f * sinf(TEMPS * 3 + i), 0))), m4rotY(TEMPS + i))); break;
+        case HB_ARBUSTE: if (!h->cache) { char k[80], q[80]; cleObjet(h, "arbuste", q, sizeof q); snprintf(k, sizeof k, "%s:%d", q, jourDuJeu());
+            dessinerM(&ARBUSTE_M, m4trans(p)); if (!aDrap(k)) dessinerM(&BAIES_M, m4trans(p)); } break;
         case HB_PLAQUE: if (!h->cache) dessiner(&DALLE_M, m4trans(p), 1, 1, aDrap(h->drapeau) ? .8f : 1, 1); break;
         case HB_ANIMONE: if (!h->cache) {
             Espece *e = espece(h->esp); float k = (h->gardien ? 1.25f : .7f) * e->echelle;   /* un gardien est plus grand */

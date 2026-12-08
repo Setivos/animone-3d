@@ -4768,6 +4768,24 @@
    "si": "kai-2 & badge-petale",
    "drapeau": "kai-3",
    "vue": 4
+  },
+  {
+   "nom": "coffre",
+   "x": 16.0,
+   "y": 4.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 14
+  },
+  {
+   "nom": "arbuste",
+   "x": 24.0,
+   "y": 27.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 15
   }
  ],
  "passages": [

@@ -3491,6 +3491,24 @@
    ],
    "id": 13,
    "vue": 2
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 12.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 14
+  },
+  {
+   "nom": "arbuste",
+   "x": 16.0,
+   "y": 23.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 15
   }
  ],
  "passages": [

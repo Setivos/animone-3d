@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""test_maj_nas.py — essaie la mise à jour automatique du serveur du NAS (serveur/serveur3d.py) avec un faux GitHub.
+
+    python3 tools/test_maj_nas.py        # doit finir par « 0 erreur(s) »
+
+1. Une première Release s'installe (le contenu et version.json arrivent, le serveur les distribue).
+2. Un fichier changé à la main sur le NAS est gardé à la Release suivante ; un nouveau fichier arrive.
+3. Un fichier retiré de la Release s'en va du NAS.
+4. Une Release déjà installée ne change rien.
+"""
+import io, json, os, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+
+RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ERREURS = 0
+RELEASE = {'n': 0, 'zip': b''}
+
+
+def verifier(ok, quoi):
+    global ERREURS
+    print(('OK     : ' if ok else 'ÉCHEC  : ') + quoi, flush=True)
+    ERREURS += 0 if ok else 1
+
+
+def paquet(n, fichiers):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:
+        z.write(os.path.join(RACINE, 'serveur', 'serveur3d.py'), 'animone3d/serveur3d.py')
+        z.writestr('animone3d/contenu/version.json', json.dumps({'build': n}))
+        for k, v in fichiers.items():
+            z.writestr('animone3d/contenu/' + k, v)
+    RELEASE['n'] = n; RELEASE['zip'] = b.getvalue()
+
+
+class FauxGitHub(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        if self.headers.get('Authorization') != 'Bearer jeton-essai':
+            self.send_response(404); self.end_headers(); return
+        if self.path.endswith('/releases/latest'):
+            d = json.dumps({'tag_name': 'v0.1.%d' % RELEASE['n'], 'published_at': '2026-12-08T12:00:00Z',
+                            'assets': [{'name': 'animone3d-nas.zip', 'id': 7, 'size': len(RELEASE['zip'])}]}).encode()
+        elif self.path.endswith('/releases/assets/7'):
+            d = RELEASE['zip']
+        else:
+            self.send_response(404); self.end_headers(); return
+        self.send_response(200); self.send_header('Content-Length', str(len(d))); self.end_headers(); self.wfile.write(d)
+
+
+def port_libre():
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
+
+
+def installer(base):
+    r = urllib.request.Request(base + '/maj/installer', data=b'', method='POST', headers={'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(r, timeout=30) as f:
+            return json.loads(f.read())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read())
+
+
+def main():
+    gh = ThreadingHTTPServer(('127.0.0.1', 0), FauxGitHub)
+    threading.Thread(target=gh.serve_forever, daemon=True).start()
+    d = tempfile.mkdtemp(prefix='animone3d-maj-')
+    shutil.copy(os.path.join(RACINE, 'serveur', 'serveur3d.py'), d)
+    os.makedirs(os.path.join(d, 'contenu')); open(os.path.join(d, 'contenu', 'a.json'), 'w').write('{"vieux": 1}')
+    port = port_libre(); base = 'http://127.0.0.1:%d' % port
+    env = dict(os.environ, ANIMONE3D_MAJ_API='http://127.0.0.1:%d' % gh.server_address[1], ANIMONE3D_MAJ_AUTO='0',
+               ANIMONE3D_PAS_DE_RELANCE='1', ANIMONE3D_JETON='jeton-essai')
+    srv = subprocess.Popen([sys.executable, 'serveur3d.py', 'contenu', str(port)], cwd=d, env=env)
+    try:
+        for _ in range(50):
+            try:
+                urllib.request.urlopen(base + '/api/etat', timeout=1); break
+            except OSError:
+                time.sleep(0.1)
+        lire = lambda n: open(os.path.join(d, 'contenu', n)).read()
+        # 1. la première Release
+        paquet(5, {'a.json': '{"a": 5}', 'cartes/b.json': '{"b": 5}'})
+        b = installer(base)
+        verifier(b.get('nouveau') and b.get('installee') == 5, 'la Release v0.1.5 s\'installe')
+        verifier(lire('a.json') == '{"a": 5}' and lire('cartes/b.json') == '{"b": 5}', 'le contenu est remplacé par celui de la Release')
+        m = json.loads(urllib.request.urlopen(base + '/manifest.json').read())
+        verifier('version.json' in m['fichiers'] and 'cartes/b.json' in m['fichiers'], 'le serveur distribue le nouveau contenu (et version.json)')
+        page = urllib.request.urlopen(base + '/maj').read().decode()
+        verifier('v0.1.5' in page and 'jeton-essai' not in page, 'la page /maj (sans montrer le jeton)')
+        # 2. un fichier changé sur le NAS est gardé
+        open(os.path.join(d, 'contenu', 'a.json'), 'w').write('{"blender": 1}')
+        paquet(6, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}', 'c.json': '{"c": 6}'})
+        b = installer(base)
+        verifier(b.get('installee') == 6 and b.get('gardes') == ['contenu/a.json'], 'un fichier changé à la main sur le NAS est gardé')
+        verifier(lire('a.json') == '{"blender": 1}' and lire('cartes/b.json') == '{"b": 6}' and lire('c.json') == '{"c": 6}', 'les autres fichiers sont mis à jour')
+        # 3. un fichier retiré de la Release
+        paquet(7, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}'})
+        b = installer(base)
+        verifier(b.get('retires') == 1 and not os.path.exists(os.path.join(d, 'contenu', 'c.json')), 'un fichier retiré de la Release s\'en va')
+        verifier(json.loads(lire('version.json'))['build'] == 7, 'version.json dit la Release installée')
+        # 4. déjà à jour
+        b = installer(base)
+        verifier(b.get('nouveau') is False, 'une Release déjà installée ne change rien')
+    finally:
+        srv.terminate(); srv.wait(); gh.shutdown(); shutil.rmtree(d, ignore_errors=True)
+    print('%d erreur(s)' % ERREURS)
+    sys.exit(1 if ERREURS else 0)
+
+
+if __name__ == '__main__':
+    main()

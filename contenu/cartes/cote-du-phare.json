@@ -3506,6 +3506,24 @@
    "si": "histoire-commencee",
    "drapeau": "ronchon-cote",
    "vue": 3
+  },
+  {
+   "nom": "coffre",
+   "x": 16.0,
+   "y": 24.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 11
+  },
+  {
+   "nom": "arbuste",
+   "x": 15.0,
+   "y": 23.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 12
   }
  ],
  "passages": [

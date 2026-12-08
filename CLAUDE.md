@@ -7,7 +7,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 
 - C + SDL2 + **OpenGL ES 2** (le même code de dessin partout). Une seule unité de compilation : `source/main.c` inclut les `.h`.
 - Le prototype **embarque son contenu** (romfs du .nro, assets de l'APK, `contenu/` sur PC) et prend au lancement ce qui a
-  changé sur **son propre serveur du NAS** (`serveur/serveur3d.py`, port 8096 ; décision de steve : un 2e serveur, celui
+  changé sur **son propre serveur du NAS** (`serveur/serveur3d.py`, port 8886 ; décision de steve : un 2e serveur, celui
   d'Animone 2D ne change pas). Copie gardée dans `<données>/nas/`, prioritaire sur le contenu du jeu (`source/nas.h`).
   Le scénario `tools/test_pc.sh nas` le vérifie ; installation sur le NAS : `docs/NAS.md`.
 - Les données viennent d'Animone (`Setivos/animone`, dossier `contenu/`) : `tools/convertir_cartes.py` et `tools/modeles.py`.
@@ -32,6 +32,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Combat (lot 2) : `source/effets.h` dessine les 21 effets (« anim » des attaques, même noms que `contenu/effets/` d'Animone 2D)
   et les états ; `combat.h` suit `doAttack` / `peutAgir` / `finDeTour` d'Animone 2D (sans talents, objets tenus, météo ni difficulté
   pour l'instant). `tools/modeles.py` copie les 150 attaques. Captures `22-effets` (planche) et `23-combat-desert`.
+- Histoire (lot 2) : `source/histoire.h` (drapeaux d'Animone 2D, répliques JSON des habitants, dresseurs et leur vue, quêtes,
+  badges, barrières, gardiens, coffres, arbustes) ; `tools/copier_histoire.py <contenu d'Animone>` copie quêtes, badges et objets.
+  Menus : `source/menus.h` (l'état `MN`/`OPT` est déclaré dans `monde.h`). Étapes 46-56 du scénario.
+- NAS : le serveur s'installe tout seul les nouvelles Releases (jeton sur `/maj`, `tools/test_maj_nas.py`) ; la CI écrit
+  `contenu/version.json` dans `animone3d-nas.zip` et le jeu ignore un NAS plus ancien que lui (`nasVerifierVersion`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

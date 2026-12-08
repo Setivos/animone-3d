@@ -1341,6 +1341,24 @@
    "vue": 3
   },
   {
+   "nom": "coffre",
+   "x": 12.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "hyper-bulle:2",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "coffre",
+   "x": 3.0,
+   "y": 19.0,
+   "coffre": true,
+   "donne": "meuble-lit-asie:1",
+   "texte": [],
+   "id": 6
+  },
+  {
    "nom": "solflamme",
    "x": 2.0,
    "y": 2.0,
@@ -1352,6 +1370,24 @@
    "drapeau": "gardien-crypte-sables",
    "donne": "bonbon-dore:3",
    "argent": 3600
+  },
+  {
+   "nom": "coffre",
+   "x": 14.0,
+   "y": 12.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 15.0,
+   "y": 7.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
   }
  ],
  "passages": [

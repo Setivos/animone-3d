@@ -1098,6 +1098,15 @@
      "texte": "Bonne journée !"
     }
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 14.0,
+   "y": 13.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 16
   }
  ],
  "passages": [

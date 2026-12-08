@@ -843,6 +843,15 @@
      "texte": "Bonne journée !"
     }
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 3.0,
+   "y": 5.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 18
   }
  ],
  "passages": [

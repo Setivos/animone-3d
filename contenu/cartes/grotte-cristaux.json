@@ -1042,6 +1042,16 @@
    "id": 8
   },
   {
+   "nom": "objet",
+   "x": 18.0,
+   "y": 14.0,
+   "objet": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 9,
+   "argent": 300
+  },
+  {
    "nom": "Panneau",
    "x": 18.0,
    "y": 3.0,

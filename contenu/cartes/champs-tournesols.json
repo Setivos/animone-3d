@@ -4551,6 +4551,24 @@
    "si": "kai-1",
    "drapeau": "kai-2",
    "vue": 4
+  },
+  {
+   "nom": "coffre",
+   "x": 25.0,
+   "y": 3.0,
+   "coffre": true,
+   "donne": "grande-baie:2",
+   "texte": [],
+   "id": 12
+  },
+  {
+   "nom": "arbuste",
+   "x": 18.0,
+   "y": 28.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 13
   }
  ],
  "passages": [

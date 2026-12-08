@@ -6,7 +6,7 @@
 Écrit dans contenu/ :
   - quetes.json : les quêtes, telles quelles (le jeu suit celles dont les étapes sont dans les cartes qu'il connaît) ;
   - badges.json : les badges des arènes (un badge = le drapeau « badge-<id> » posé par le champion) ;
-  - objets.json : le nom des objets (id, nom, type), pour les récompenses et le sac.
+  - objets.json : les objets (id, nom, type, prix, soins, description), pour les récompenses, le sac et les boutiques.
 """
 import json, os, sys
 
@@ -25,8 +25,8 @@ def main():
     ecrire('badges.json', {'_aide': "Copie de contenu/badges.json d'Animone 2D (tools/copier_histoire.py).", 'regions': b['regions'],
                            'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2') if k in x} for x in b['badges']]})
     o = lire('objets.json')
-    ecrire('objets.json', {'_aide': "Le nom des objets d'Animone 2D (tools/copier_histoire.py).",
-                           'objets': [{'id': x['id'], 'nom': x['nom'], 'type': x.get('type', '')} for x in o['objets']]})
+    ecrire('objets.json', {'_aide': "Les objets d'Animone 2D (tools/copier_histoire.py).",
+                           'objets': [{k: x[k] for k in ('id', 'nom', 'type', 'prix', 'pv', 'soigne', 'description') if k in x} for x in o['objets']]})
     print(len(q['quetes']), 'quêtes,', len(b['badges']), 'badges,', len(o['objets']), 'objets')
 
 

@@ -959,6 +959,15 @@
    ]
   },
   {
+   "nom": "coffre",
+   "x": 16.0,
+   "y": 13.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 15
+  },
+  {
    "nom": "Juge Paillette",
    "x": 13.0,
    "y": 11.0,

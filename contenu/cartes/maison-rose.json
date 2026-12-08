@@ -133,6 +133,17 @@
      "texte": "Mamie Rose est ma grand-mère !|Sa tarte aux baies est la meilleure de toute la vallée."
     }
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 0.0,
+   "coffre": true,
+   "donne": "baie-douce:2",
+   "texte": [
+    "Un panier de Baies Douces ! Mamie a dit que tu pouvais te servir."
+   ],
+   "id": 2
   }
  ],
  "passages": [

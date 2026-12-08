@@ -1233,6 +1233,24 @@
    "vue": 3
   },
   {
+   "nom": "coffre",
+   "x": 12.0,
+   "y": 13.0,
+   "coffre": true,
+   "donne": "hyper-bulle:3",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "coffre",
+   "x": 17.0,
+   "y": 9.0,
+   "coffre": true,
+   "donne": "meuble-lit-noel:1",
+   "texte": [],
+   "id": 6
+  },
+  {
    "nom": "lunebrume",
    "x": 2.0,
    "y": 19.0,
@@ -1244,6 +1262,24 @@
    "drapeau": "gardien-grotte-givre",
    "donne": "nectar:3",
    "argent": 3000
+  },
+  {
+   "nom": "coffre",
+   "x": 8.0,
+   "y": 14.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 12.0,
+   "y": 2.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
   }
  ],
  "passages": [

@@ -1154,6 +1154,24 @@
    "drapeau": "gardien-lac-gele",
    "donne": "pierre-soleil:1",
    "argent": 2500
+  },
+  {
+   "nom": "coffre",
+   "x": 17.0,
+   "y": 4.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 4.0,
+   "y": 2.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
   }
  ],
  "passages": [

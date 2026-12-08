@@ -98,7 +98,19 @@
     "Bienvenue à la petite boutique !",
     "J'ai tout ce qu'il faut pour prendre soin de tes Animones."
    ],
-   "id": 1
+   "id": 1,
+   "vend": [
+    "bulle",
+    "super-bulle",
+    "baie-douce",
+    "grande-baie",
+    "bonbon-calin",
+    "nectar",
+    "etoile-reveil",
+    "repulsif",
+    "plume-retour",
+    "biscuit-calin"
+   ]
   },
   {
    "nom": "Capucine",
@@ -109,7 +121,25 @@
    "texte": [
     "Bonjour ! Je vends des graines pour ton jardin et des meubles pour ta maison."
    ],
-   "id": 3
+   "id": 3,
+   "vend": [
+    "graine-baie",
+    "graine-biscuit",
+    "graine-calin",
+    "graine-grande-baie",
+    "meuble-lit",
+    "meuble-table",
+    "meuble-bibliotheque",
+    "meuble-plante",
+    "meuble-cheminee",
+    "meuble-etagere",
+    "meuble-lampe",
+    "meuble-armoire",
+    "meuble-canape",
+    "meuble-panier",
+    "meuble-tableau",
+    "meuble-cuisiniere"
+   ]
   }
  ],
  "passages": [

@@ -137,6 +137,7 @@ for nom in noms:
             if p.get('repliques'):     # ce qu'il dit selon la partie (drapeaux, quêtes) : le même JSON qu'Animone 2D
                 try: pnj[-1]['repliques'] = json.loads(p['repliques'])
                 except ValueError: pass
+            if p.get('vend'): pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]   # une boutique
             if o['name'] in SOIGNE:
                 pnj[-1]['soigne'] = True
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
@@ -162,6 +163,13 @@ for nom in noms:
                 if p.get(k): d[k] = p[k]
             if p.get('argent'): d['argent'] = int(p['argent'])
             pnj.append(d)
+        elif o['type'] in ('coffre', 'objet', 'arbuste') and p.get('donne'):
+            # coffre (une fois, parfois avec une clé), objet par terre (une fois), arbuste (des baies chaque jour)
+            d = commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y, o['type']: True, 'donne': p['donne'],
+                              'texte': p['texte'].split('|') if p.get('texte') else []})
+            if p.get('argent'): d['argent'] = int(p['argent'])
+            if p.get('cle'): d['cle'] = p['cle']
+            pnj.append(d)
         elif o['type'] in ('barriere', 'interrupteur', 'plaque'):
             # barrière : fermée tant que sa condition « drapeau » est fausse ; interrupteur et plaque : posent un drapeau
             d = commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y, o['type']: True, 'drapeau': str(p.get('drapeau', '')),
@@ -186,3 +194,12 @@ for nom in noms:
         out['promeneurs'] = list(dict.fromkeys(r['animone'] for r in sorted(rencontres, key=lambda r: -r['poids'])))[:4]
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')
+
+# la liste de toutes les cartes du jeu (le menu « Voyage rapide » des options s'en sert) : nom, et si c'est un intérieur
+liste = []
+for f in sorted(os.listdir(os.path.join(RACINE, 'contenu', 'cartes'))):
+    if not f.endswith('.json') or f == 'liste.json': continue
+    c = json.load(open(os.path.join(RACINE, 'contenu', 'cartes', f), encoding='utf-8'))
+    liste.append({'id': f[:-5], 'nom': c.get('nom', f[:-5]), 'interieur': bool(c.get('interieur'))})
+open(os.path.join(RACINE, 'contenu', 'cartes', 'liste.json'), 'w', encoding='utf-8').write(json.dumps(liste, ensure_ascii=False, indent=1))
+print(len(liste), 'cartes dans cartes/liste.json')

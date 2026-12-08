@@ -687,6 +687,15 @@
    ]
   },
   {
+   "nom": "arbuste",
+   "x": 3.0,
+   "y": 2.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 8
+  },
+  {
    "nom": "plaque",
    "x": 16.0,
    "y": 2.0,
@@ -694,6 +703,19 @@
    "drapeau": "plage-dalle",
    "texte": [],
    "id": 10
+  },
+  {
+   "nom": "coffre",
+   "x": 19.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "cle-doree:1",
+   "texte": [
+    "Une Clé Dorée... Elle doit ouvrir un coffre quelque part dans le Bois des Lucioles."
+   ],
+   "id": 11,
+   "si": "plage-dalle",
+   "argent": 200
   },
   {
    "nom": "Panneau",

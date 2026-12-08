@@ -1008,6 +1008,15 @@
    ]
   },
   {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 7.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 16
+  },
+  {
    "nom": "Gardien Tomoe",
    "x": 4.0,
    "y": 16.0,

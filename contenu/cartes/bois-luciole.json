@@ -1006,6 +1006,15 @@
    ]
   },
   {
+   "nom": "objet",
+   "x": 18.0,
+   "y": 1.0,
+   "objet": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
+  },
+  {
    "nom": "Panneau",
    "x": 11.0,
    "y": 4.0,
@@ -1013,6 +1022,18 @@
    "texte": [
     "↑ Plage des Coquillages, tout droit par ce petit chemin."
    ]
+  },
+  {
+   "nom": "coffre",
+   "x": 1.0,
+   "y": 1.0,
+   "coffre": true,
+   "donne": "pierre-soleil:1",
+   "texte": [
+    "Une Pierre Soleil ! On dit qu'elle fait évoluer les Lucioly."
+   ],
+   "id": 11,
+   "cle": "cle-doree"
   },
   {
    "nom": "sylvaroi",

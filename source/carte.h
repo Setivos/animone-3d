@@ -8,7 +8,7 @@
 #define CARTE_MAX 64
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 /* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
-enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE };
+enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE };
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
@@ -16,6 +16,7 @@ typedef struct {
     char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu;   /* dresseur : son équipe, ses pièces, sa vue */
     int esp, niv, gardien; char donne[40];   /* un Animone à affronter (les gardiens) */
     char ouverte[2][200]; int nouverte;      /* une barrière : ce qu'on lit quand elle est ouverte */
+    char cle[32]; char vend[16][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
     float x0, z0; int bloqueAvant; Lecteur lect;
 } Habitant;
 typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; } Passage;
@@ -325,7 +326,8 @@ static int carteCharger(const char *id) {
         h->panneau = cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")); h->dresseur = cJSON_IsTrue(cJSON_GetObjectItem(o, "dresseur"));
         h->sorte = h->dresseur ? HB_DRESSEUR : h->panneau ? HB_PANNEAU : cJSON_GetObjectItem(o, "animone") ? HB_ANIMONE
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "barriere")) ? HB_BARRIERE : cJSON_IsTrue(cJSON_GetObjectItem(o, "interrupteur")) ? HB_INTERRUPTEUR
-                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "plaque")) ? HB_PLAQUE : HB_PNJ;
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "plaque")) ? HB_PLAQUE : cJSON_IsTrue(cJSON_GetObjectItem(o, "coffre")) ? HB_COFFRE
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "objet")) ? HB_OBJET : cJSON_IsTrue(cJSON_GetObjectItem(o, "arbuste")) ? HB_ARBUSTE : HB_PNJ;
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
@@ -337,7 +339,8 @@ static int carteCharger(const char *id) {
           h->rx = !strcmp(rg, "x+") ? 1 : !strcmp(rg, "x-") ? -1 : 0; h->rz = h->rx ? 0 : !strcmp(rg, "y-") ? -1 : 1; }
         if (h->sorte == HB_DRESSEUR) h->angle = atan2f((float)h->rx, (float)h->rz);
         h->esp = espIdx(jstr(o, "animone", "")); h->niv = (int)jnum(o, "niveau", 10); h->gardien = cJSON_IsTrue(cJSON_GetObjectItem(o, "gardien"));
-        snprintf(h->donne, sizeof h->donne, "%s", jstr(o, "donne", ""));
+        snprintf(h->donne, sizeof h->donne, "%s", jstr(o, "donne", "")); snprintf(h->cle, sizeof h->cle, "%s", jstr(o, "cle", ""));
+        cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vend")) if (h->nvend < 16 && cJSON_IsString(t)) snprintf(h->vend[h->nvend++], 32, "%s", t->valuestring);
         if (h->sorte == HB_ANIMONE && h->esp < 0) { C.npnj--; continue; }
         if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
         h->lect = lecteurNeuf();

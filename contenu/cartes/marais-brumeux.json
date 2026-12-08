@@ -4453,6 +4453,24 @@
    "drapeau": "gardien-marais-brumeux",
    "donne": "super-bulle:4",
    "argent": 1500
+  },
+  {
+   "nom": "coffre",
+   "x": 27.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 11
+  },
+  {
+   "nom": "arbuste",
+   "x": 11.0,
+   "y": 13.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 12
   }
  ],
  "passages": [

@@ -1010,6 +1010,17 @@
    ]
   },
   {
+   "nom": "objet",
+   "x": 14.0,
+   "y": 13.0,
+   "objet": true,
+   "donne": "bulle:3",
+   "texte": [
+    "Quelqu'un a oublié son sac derrière les rochers !"
+   ],
+   "id": 9
+  },
+  {
    "nom": "Rival Kaï",
    "x": 9.0,
    "y": 15.0,

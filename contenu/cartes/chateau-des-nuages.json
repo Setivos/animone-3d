@@ -1603,6 +1603,24 @@
    "drapeau": "gardien-chateau-des-nuages",
    "donne": "bonbon-dore:3",
    "argent": 5000
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 4.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 11
+  },
+  {
+   "nom": "arbuste",
+   "x": 2.0,
+   "y": 21.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 12
   }
  ],
  "passages": [

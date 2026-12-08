@@ -1,7 +1,7 @@
 # Le serveur d'Animone 3D sur le NAS
 
 Animone 3D a **son propre serveur**, à côté de celui d'Animone 2D (qui ne change pas et reste sur le port 8095).
-Il distribue le dossier `contenu/` sur le port **8096**. Au lancement, le jeu lui demande la liste des fichiers et
+Il distribue le dossier `contenu/` sur le port **8886**. Au lancement, le jeu lui demande la liste des fichiers et
 ne télécharge que ce qui a changé ; il en garde une copie, et sans NAS il joue avec cette copie (ou avec le contenu
 rangé dans le jeu).
 
@@ -12,7 +12,24 @@ rangé dans le jeu).
    `docker-compose.yml` et `contenu/`).
 3. Dans **Container Manager** → **Projet** → **Créer** : nom `animone3d`, chemin `/volume1/docker/animone3d`,
    « Utiliser le docker-compose.yml existant », puis **Suivant** jusqu'à **Terminé**.
-4. Vérifier dans un navigateur : `http://192.168.1.169:8096/` affiche « Serveur d'Animone 3D » et le nombre de fichiers.
+4. Vérifier dans un navigateur : `http://192.168.1.169:8886/` affiche « Serveur d'Animone 3D » et le nombre de fichiers.
+
+## Les mises à jour (toutes seules)
+
+Chaque Release du dépôt contient `animone3d-nas.zip`. Le dépôt est privé : le serveur a besoin d'un **jeton GitHub** pour les lire.
+
+1. Sur GitHub : **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**,
+   dépôt `Setivos/animone-3d` seulement, permission **Contents : Read-only**.
+2. Ouvrir `http://192.168.1.169:8886/maj`, coller le jeton, **Enregistrer le jeton**, puis **Installer la dernière Release maintenant**.
+
+Ensuite le serveur regarde **toutes les 6 heures** s'il y a une nouvelle Release et l'installe seul (le contenu, et lui-même :
+il se relance sans qu'on touche au conteneur). Le jeton est gardé dans `maj.json`, à côté de `serveur3d.py`.
+
+Un fichier **changé à la main sur le NAS** depuis la dernière installation (un `.glb` refait dans Blender…) est **gardé** :
+la page `/maj` en donne la liste. Pour reprendre la version de la Release, supprimer le fichier puis réinstaller.
+
+Le jeu compare sa version avec `contenu/version.json` du NAS : si le NAS est resté sur une Release **plus ancienne** que le jeu,
+le jeu ne prend pas sa copie (sinon il aurait de vieilles cartes) et l'écran **Options** affiche « plus ancien que le jeu ».
 
 ## Changer le contenu
 
@@ -21,16 +38,16 @@ le serveur le voit tout seul, et les consoles le téléchargent à leur prochain
 
 ## L'adresse du serveur dans le jeu
 
-Par défaut le jeu cherche `http://192.168.1.169:8096`. Pour une autre adresse, écrire-la dans un fichier `serveur.txt` :
+Par défaut le jeu cherche `http://192.168.1.169:8886`. Pour une autre adresse, écrire-la dans un fichier `serveur.txt` :
 - Switch : `sdmc:/switch/animone3d/serveur.txt` ;
 - PC : `animone3d_data/serveur.txt`, ou la variable `ANIMONE3D_NAS`.
 
-Hors de la maison (sans reverse proxy vers le port 8096), le jeu dit « NAS injoignable » dans son journal et joue avec sa copie.
+Hors de la maison (sans reverse proxy vers le port 8886), le jeu dit « NAS injoignable » dans son journal et joue avec sa copie.
 
 ## Essayer sur un PC
 
 ```bash
-python3 serveur/serveur3d.py contenu 8096          # le serveur
-ANIMONE3D_NAS=http://127.0.0.1:8096 tools/test_pc.sh   # le jeu
+python3 serveur/serveur3d.py contenu 8886          # le serveur
+ANIMONE3D_NAS=http://127.0.0.1:8886 tools/test_pc.sh   # le jeu
 tools/test_pc.sh nas                                 # le scénario de test : téléchargement, puis sans serveur
 ```

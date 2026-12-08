@@ -87,7 +87,17 @@
    "texte": [
     "Des bonnets ? Non... mais des Bulles et du nectar chaud !"
    ],
-   "id": 1
+   "id": 1,
+   "vend": [
+    "bulle",
+    "super-bulle",
+    "grande-baie",
+    "nectar",
+    "etoile-reveil",
+    "repulsif",
+    "meuble-cheminee",
+    "meuble-canape"
+   ]
   }
  ],
  "passages": [

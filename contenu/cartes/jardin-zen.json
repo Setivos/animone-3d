@@ -3476,6 +3476,24 @@
    "drapeau": "gardien-jardin-zen",
    "donne": "nectar:3",
    "argent": 2000
+  },
+  {
+   "nom": "coffre",
+   "x": 7.0,
+   "y": 10.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 12
+  },
+  {
+   "nom": "arbuste",
+   "x": 16.0,
+   "y": 4.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 13
   }
  ],
  "passages": [
