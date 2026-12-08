@@ -46,6 +46,26 @@ static float efficacite(const char *att, const Espece *e) {
     return k;
 }
 
+/* une forme de révolution (« tour ») : profil = [[y, r], ...] du bas vers le haut (comme tour() de tools/gen_animone3d.py) */
+static void cTour(Constr *c, M4 m, cJSON *profil, V3 col, float lum, int lon) {
+    int n = cJSON_GetArraySize(profil); if (n < 2 || lon > 64) return;
+    V3 a[64], b[64]; float ra = 0, yn = 0, rn = 0;
+    for (int k = 0; k < n; k++) {
+        cJSON *e = cJSON_GetArrayItem(profil, k);
+        float y = (float)cJSON_GetArrayItem(e, 0)->valuedouble, r = (float)cJSON_GetArrayItem(e, 1)->valuedouble;
+        for (int i = 0; i < lon; i++) b[i] = m4point(m, v3(sinf(2 * PI * i / lon) * r, y, cosf(2 * PI * i / lon) * r));
+        if (k > 0) for (int i = 0; i < lon; i++) {
+            int j = (i + 1) % lon;
+            if (ra > 1e-4f) cTri(c, a[i], a[j], r > 1e-4f ? b[j] : b[0], col, lum);
+            if (r > 1e-4f) cTri(c, a[i], b[j], b[i], col, lum);
+        }
+        if (k == 0 && r > 1e-4f) { V3 ce = m4point(m, v3(0, y, 0)); for (int i = 0; i < lon; i++) cTri(c, ce, b[(i + 1) % lon], b[i], col, lum); }
+        yn = y; rn = r;
+        memcpy(a, b, sizeof(V3) * lon); ra = r;
+    }
+    if (rn > 1e-4f) { V3 ce = m4point(m, v3(0, yn, 0)); for (int i = 0; i < lon; i++) cTri(c, ce, a[i], a[(i + 1) % lon], col, lum); }
+}
+
 /* un modèle 3D décrit en formes simples (voir tools/modeles.py) */
 static void construireModele(Constr *c, cJSON *modele, M4 base) {
     cJSON *f;
@@ -58,10 +78,15 @@ static void construireModele(Constr *c, cJSON *modele, M4 base) {
         for (int k = 0; k <= miroir; k++) {
             V3 p = pos, r = rot; if (k) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }
             M4 m = m4mul(base, transfo(p, r, taille));
-            if (!strcmp(forme, "cone")) cTronc(c, m, 1, 0, col, lum, 10);
-            else if (!strcmp(forme, "cylindre")) cTronc(c, m, 1, 1, col, lum, 10);
+            /* « detail » (tools/dessin3d.py) : « fin » = plus de facettes, « petit » = moins (comme le LOD 0 de gen_animone3d.py) */
+            const char *det = jstr(f, "detail", "");
+            int lon = 12, lat = 8, seg = 10;
+            if (!strcmp(det, "fin")) { lon = 18; lat = 12; seg = 15; } else if (!strcmp(det, "petit")) { lon = 6; lat = 4; seg = 6; }
+            if (!strcmp(forme, "cone")) cTronc(c, m, 1, 0, col, lum, seg);
+            else if (!strcmp(forme, "cylindre")) cTronc(c, m, 1, 1, col, lum, seg);
             else if (!strcmp(forme, "boite")) cBoite(c, m, col, lum);
-            else cSphere(c, m, col, lum, 12, 8);
+            else if (!strcmp(forme, "tour") && cJSON_IsArray(cJSON_GetObjectItem(f, "profil"))) cTour(c, m, cJSON_GetObjectItem(f, "profil"), col, lum, lon + 2);
+            else cSphere(c, m, col, lum, lon, lat);
         }
     }
 }

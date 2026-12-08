@@ -16,8 +16,11 @@ viennent de son contenu, passés en 3D.
   entre la caméra et la pièce ne sont pas dessinés (comme une maison de poupée).
 - **Les 461 Animones** d'Animone en modèles 3D. Les 10 du prototype (Trèflin, Braisou, Bulloutre…) sont faits à la main ;
   les 451 autres sont **générés** par `tools/dessin3d.py` à partir de leur « dessin » d'Animone 2D (corps, tête, oreilles,
-  queue, yeux, bouche, motif, accessoire, ailes, pattes, couleurs), ou, pour les 41 dessinés à la main, d'après les couleurs
-  de leur image et leur nom. Chacun a un squelette (bipède, quadrupède ou oiseau), 3 niveaux de détail et une image 2D.
+  queue, yeux, bouche, motif, accessoire, ailes, pattes, couleurs). Le générateur refait en 3D le dessin du générateur de
+  l'atelier d'Animone 2D (mêmes places, tailles et couleurs : grosse tête, grandes oreilles, queue, ailes ; corps en goutte
+  ou en poire qui suit le contour 2D), avec les touches des modèles faits à la main : yeux à reflets, joues roses, museau
+  et truffe, petits bras. Visage, taches et motifs sont posés sur la surface. Les 41 Animones dessinés à la main en 2D
+  (sans « dessin ») ont une recette relevée sur leur image (`RELEVES`, avec bec et pinces en plus). Chacun a un squelette (bipède, quadrupède ou oiseau), 3 niveaux de détail et une image 2D.
   Les modèles ne sont lus qu'au moment où ils servent (24 au plus en mémoire). On les rencontre dans toute la Vallée.
 - **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte) ;
   ailleurs, quelques-uns des Animones qu'on y rencontre.
@@ -141,6 +144,9 @@ python3 tools/gen_animone3d.py braisou   # un seul
 Dans `contenu/animones/<id>.json`, `modele` est une liste de formes : `sphere`, `cone`, `cylindre` ou `boite`, avec
 `pos` (y vers le haut, z vers l'avant), `taille` (les rayons ; pour cône et cylindre : rayon, hauteur, rayon), `rot` en degrés,
 `couleur`, `lumineux` (brille dans le noir) et `miroir` (la même forme de l'autre côté). Le modèle mesure environ 1 de haut.
+Les modèles générés ajoutent : la forme `tour` (de révolution, `profil` = [[y, r], …] de bas en haut : corps en goutte ou
+en poire), `detail` (`fin` : plus de facettes de près ; `petit` : peu de facettes pour les yeux, taches, griffes) et
+`tete` (la forme qui porte l'os de la tête).
 
 ### Niveaux de détail, repli 2D et budget
 

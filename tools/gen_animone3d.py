@@ -90,6 +90,22 @@ def tronc(f, m, rb, rt, col, lum, seg=10):
         f.tri(cb, b1, b0, col, lum)
         if rt > 0: f.tri(ch, h0, h1, col, lum)
 
+def tour(f, m, profil, col, lum, lon=12):
+    """une forme de révolution (une goutte, une poire) : profil = [[y, r], ...] du bas (y = -1) vers le haut (y = 1),
+    r = rayon (1 = la taille de la forme en x et en z)"""
+    anneaux = [[point(m, (math.sin(2 * math.pi * i / lon) * r, y, math.cos(2 * math.pi * i / lon) * r)) for i in range(lon)] for y, r in profil]
+    for a, b, (_, ra), (_, rb) in zip(anneaux, anneaux[1:], profil, profil[1:]):
+        for i in range(lon):
+            j = (i + 1) % lon
+            if ra > 1e-4: f.tri(a[i], a[j], b[j] if rb > 1e-4 else b[0], col, lum)
+            if rb > 1e-4: f.tri(a[i], b[j], b[i], col, lum)
+    if profil[0][1] > 1e-4:                                            # un fond plat en bas, et en haut
+        c = point(m, (0, profil[0][0], 0))
+        for i in range(lon): f.tri(c, anneaux[0][(i + 1) % lon], anneaux[0][i], col, lum)
+    if profil[-1][1] > 1e-4:
+        c = point(m, (0, profil[-1][0], 0))
+        for i in range(lon): f.tri(c, anneaux[-1][i], anneaux[-1][(i + 1) % lon], col, lum)
+
 def boite(f, m, col, lum):
     p = [point(m, (1 if i & 1 else -1, 1 if i & 2 else -1, 1 if i & 4 else -1)) for i in range(8)]
     f.quad(p[4], p[5], p[7], p[6], col, lum); f.quad(p[1], p[0], p[2], p[3], col, lum)
@@ -102,6 +118,10 @@ LODS = [{'lon': 12, 'lat': 8, 'seg': 10}, {'lon': 8, 'lat': 6, 'seg': 7}, {'lon'
 PLUS_SIMPLES = {1: [{'lon': 7, 'lat': 5, 'seg': 6}, {'lon': 6, 'lat': 4, 'seg': 5}, {'lon': 5, 'lat': 4, 'seg': 4}],
                 2: [{'lon': 4, 'lat': 3, 'seg': 4}, {'lon': 4, 'lat': 2, 'seg': 3}, {'lon': 3, 'lat': 2, 'seg': 3}]}
 BUDGET = {1: 1500, 2: 500}
+# « detail » d'une forme (tools/dessin3d.py) : « fin » pour les grandes formes (plus de facettes de près, LOD 0),
+# « petit » pour les détails (reflets, griffes, taches : peu de facettes, presque rien de loin)
+DETAIL = {'fin': lambda L, lod: {'lon': L['lon'] * 3 // 2, 'lat': L['lat'] * 3 // 2, 'seg': L['seg'] * 3 // 2} if lod == 0 else L,
+          'petit': lambda L, lod: [{'lon': 6, 'lat': 4, 'seg': 6}, {'lon': 4, 'lat': 3, 'seg': 4}, {'lon': 3, 'lat': 2, 'seg': 3}][lod]}
 
 def formes(modele, sq=None, lod=0, L=None):
     """les triangles des formes ; avec un squelette (sq), chaque forme est rattachée à un os"""
@@ -119,11 +139,13 @@ def formes(modele, sq=None, lod=0, L=None):
             p, r = list(pos), list(rot)
             if k: p[0], r[1], r[2] = -p[0], -r[1], -r[2]
             m = transfo(p, r, taille)
+            L2 = DETAIL[s['detail']](L, lod) if s.get('detail') in DETAIL else L
             if sq: f.os = sq['os_de'](p, s.get('os'))
-            if forme == 'cone': tronc(f, m, 1, 0, col, lum, L['seg'])
-            elif forme == 'cylindre': tronc(f, m, 1, 1, col, lum, L['seg'])
+            if forme == 'cone': tronc(f, m, 1, 0, col, lum, L2['seg'])
+            elif forme == 'cylindre': tronc(f, m, 1, 1, col, lum, L2['seg'])
             elif forme == 'boite': boite(f, m, col, lum)
-            else: sphere(f, m, col, lum, L['lon'], L['lat'])
+            elif forme == 'tour' and s.get('profil'): tour(f, m, s['profil'], col, lum, L2['lon'] + 2)
+            else: sphere(f, m, col, lum, L2['lon'], L2['lat'])
     return f
 
 
@@ -143,6 +165,7 @@ def squelette(famille, modele):
     # la tête : la plus haute des grosses sphères, s'il y a un corps plus bas
     spheres = [s for s in modele if s.get('forme', 'sphere') == 'sphere' and min(s['taille'][:2]) > .15]
     tete = max(spheres, key=lambda s: s['pos'][1]) if spheres else None
+    tete = next((s for s in modele if s.get('tete')), tete)           # « tete » : la forme dit elle-même qu'elle est la tête
     if tete and not any(s['pos'][1] < tete['pos'][1] - .2 for s in spheres): tete = None   # une seule boule : pas de cou
     ty, tr, tz = (tete['pos'][1], tete['taille'][1], tete['pos'][2]) if tete else (99, 0, 0)
     membreHaut = 'aile' if famille == 'oiseau' else 'bras'

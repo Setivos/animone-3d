@@ -63,114 +63,250 @@
   {
    "forme": "sphere",
    "pos": [
-    0,
+    0.172,
     0.36,
-    0
+    -0.27
    ],
    "taille": [
-    0.27,
-    0.36,
-    0.25
+    0.071,
+    0.071,
+    0.071
    ],
-   "couleur": "#7ab8e8",
-   "rot": [
-    0,
-    0,
-    8
-   ]
-  },
-  {
-   "forme": "boite",
-   "pos": [
-    0.092,
-    0.511,
-    0.19
-   ],
-   "taille": [
-    0.055,
-    0.014,
-    0.02
-   ],
-   "couleur": "#1d1612",
-   "rot": [
-    0,
-    0,
-    -15
-   ],
-   "miroir": true
-  },
-  {
-   "forme": "boite",
-   "pos": [
-    0.052,
-    0.511,
-    0.19
-   ],
-   "taille": [
-    0.03,
-    0.014,
-    0.02
-   ],
-   "couleur": "#1d1612",
-   "rot": [
-    0,
-    0,
-    30
-   ],
-   "miroir": true
+   "couleur": "#ffea9e",
+   "os": "queue"
   },
   {
    "forme": "sphere",
    "pos": [
-    0.025,
-    0.429,
-    0.205
+    0.264,
+    0.467,
+    -0.444
    ],
    "taille": [
-    0.028,
-    0.02,
-    0.02
+    0.062,
+    0.16,
+    0.027
    ],
-   "couleur": "#5a2a2a",
-   "miroir": true
-  },
-  {
-   "forme": "boite",
-   "pos": [
-    0,
-    0.711,
-    -0.08
-   ],
-   "taille": [
-    0.02,
-    0.12,
-    0.1
-   ],
-   "couleur": "#ffffff",
+   "couleur": "#ffea9e",
    "rot": [
-    -20,
+    -50,
     0,
     0
-   ]
+   ],
+   "os": "queue",
+   "detail": "fin"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.264,
+    0.253,
+    -0.444
+   ],
+   "taille": [
+    0.062,
+    0.142,
+    0.027
+   ],
+   "couleur": "#ffea9e",
+   "rot": [
+    45,
+    0,
+    0
+   ],
+   "os": "queue",
+   "detail": "fin"
   },
   {
    "forme": "cone",
    "pos": [
-    0,
-    0.288,
-    -0.325
+    0.284,
+    0.739,
+    -0.044
    ],
    "taille": [
-    0.04,
-    0.14,
-    0.12
+    0.08,
+    0.151,
+    0.022
    ],
-   "couleur": "#ffffff",
+   "couleur": "#f8f8f8",
    "rot": [
-    90,
     0,
-    0
+    0,
+    -42.6
+   ],
+   "miroir": true,
+   "os": "corps"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    0.436,
+    0.0
+   ],
+   "taille": [
+    0.436,
+    0.338,
+    0.29
+   ],
+   "couleur": "#7ac2f9",
+   "detail": "fin",
+   "rot": [
+    0,
+    0,
+    7
    ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.108,
+    0.497,
+    0.284
+   ],
+   "taille": [
+    0.041,
+    0.015,
+    0.009
+   ],
+   "couleur": "#4a3550",
+   "rot": [
+    -2.5,
+    12.9,
+    32
+   ],
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.18,
+    0.497,
+    0.267
+   ],
+   "taille": [
+    0.041,
+    0.015,
+    0.009
+   ],
+   "couleur": "#4a3550",
+   "rot": [
+    -16.8,
+    9.5,
+    -32
+   ],
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.261,
+    0.381,
+    0.237
+   ],
+   "taille": [
+    0.058,
+    0.036,
+    0.011
+   ],
+   "couleur": "#bc9dc8",
+   "rot": [
+    8.7,
+    26.5,
+    0.0
+   ],
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.056,
+    0.379,
+    0.293
+   ],
+   "taille": [
+    0.025,
+    0.013,
+    0.007
+   ],
+   "couleur": "#4a3550",
+   "rot": [
+    9.5,
+    -1.0,
+    -25
+   ],
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.023,
+    0.379,
+    0.295
+   ],
+   "taille": [
+    0.025,
+    0.013,
+    0.007
+   ],
+   "couleur": "#4a3550",
+   "rot": [
+    6.6,
+    -5.3,
+    25
+   ],
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.023,
+    0.379,
+    0.295
+   ],
+   "taille": [
+    0.025,
+    0.013,
+    0.007
+   ],
+   "couleur": "#4a3550",
+   "rot": [
+    6.6,
+    5.3,
+    -25
+   ],
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.056,
+    0.379,
+    0.293
+   ],
+   "taille": [
+    0.025,
+    0.013,
+    0.007
+   ],
+   "couleur": "#4a3550",
+   "rot": [
+    9.5,
+    1.0,
+    25
+   ],
+   "os": "corps",
+   "detail": "petit"
   }
  ],
  "genere": true
