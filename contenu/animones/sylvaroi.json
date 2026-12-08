@@ -1,0 +1,176 @@
+{
+ "numero": 27,
+ "id": "sylvaroi",
+ "nom": "Sylvaroi",
+ "types": [
+  "feuille"
+ ],
+ "description": "Le gardien des grandes forêts. Les oiseaux font leur nid dans sa couronne de branches.",
+ "stats": {
+  "pv": 90,
+  "atq": 84,
+  "def": 92,
+  "vit": 76
+ },
+ "capture": 30,
+ "xp": 230,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "feuille-volante"
+  },
+  {
+   "niveau": 1,
+   "id": "racine-caline"
+  },
+  {
+   "niveau": 34,
+   "id": "foret-geante"
+  },
+  {
+   "niveau": 40,
+   "id": "tempete-florale"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#3c5424"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.923,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#3c5424"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.41,
+    0.176
+   ],
+   "taille": [
+    0.238,
+    0.255,
+    0.16
+   ],
+   "couleur": "#fce4b4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.954,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.949,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.984,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.871,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#212e14",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#3c5424",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,243 @@
+{
+ "numero": 45,
+ "id": "mouettine",
+ "nom": "Mouettine",
+ "types": [
+  "brise",
+  "onde"
+ ],
+ "description": "Elle vole au-dessus des vagues en riant. Son petit bonnet ne tombe jamais.",
+ "stats": {
+  "pv": 44,
+  "atq": 44,
+  "def": 40,
+  "vit": 62
+ },
+ "capture": 190,
+ "xp": 56,
+ "evolution": {
+  "niveau": 22,
+  "vers": "albatrosse"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 10,
+   "id": "rafale"
+  },
+  {
+   "niveau": 16,
+   "id": "vaguelette"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#fcfce4",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.963,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#fcfce4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.43,
+    0.138
+   ],
+   "taille": [
+    0.189,
+    0.27,
+    0.125
+   ],
+   "couleur": "#249ce4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.994,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.989,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    1.024,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.911,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    1.184,
+    0.0
+   ],
+   "taille": [
+    0.03,
+    0.16,
+    0.03
+   ],
+   "couleur": "#cccccc",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    1.184,
+    -0.06
+   ],
+   "taille": [
+    0.03,
+    0.13,
+    0.03
+   ],
+   "couleur": "#cccccc",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    1.184,
+    -0.12
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.03
+   ],
+   "couleur": "#cccccc",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.337,
+    0.568,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#249ce4",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b8b7d",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

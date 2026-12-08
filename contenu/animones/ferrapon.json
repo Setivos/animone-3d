@@ -1,0 +1,297 @@
+{
+ "numero": 165,
+ "id": "ferrapon",
+ "nom": "Ferrapon",
+ "types": [
+  "metal",
+  "brise"
+ ],
+ "description": "Ses oreilles captent la radio des bateaux.",
+ "stats": {
+  "pv": 77,
+  "atq": 75,
+  "def": 60,
+  "vit": 57
+ },
+ "capture": 100,
+ "xp": 94,
+ "evolution": {
+  "niveau": 40,
+  "vers": "lapacier"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage"
+  },
+  {
+   "niveau": 24,
+   "id": "rafale"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#c4cad6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#c4cad6"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.585,
+    -0.264
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.51,
+    -0.264
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.435,
+    -0.264
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.02,
+    0.07,
+    0.03
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.206
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.458,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.097,
+    0.902,
+    -0.02
+   ],
+   "taille": [
+    0.06,
+    0.2,
+    0.04
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.097,
+    0.902,
+    0.01
+   ],
+   "taille": [
+    0.03,
+    0.14,
+    0.02
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.36,
+    -0.347
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#6c6f76",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

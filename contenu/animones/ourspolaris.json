@@ -1,0 +1,347 @@
+{
+ "numero": 364,
+ "id": "ourspolaris",
+ "nom": "Ourspolaris",
+ "types": [
+  "givre"
+ ],
+ "description": "Le géant blanc du nord : il marche sans bruit sur la neige.",
+ "stats": {
+  "pv": 116,
+  "atq": 74,
+  "def": 131,
+  "vit": 69
+ },
+ "capture": 40,
+ "xp": 141,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "flocon"
+  },
+  {
+   "niveau": 1,
+   "id": "miroir-de-glace"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "eclat-de-glace"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 38,
+   "id": "patinage"
+  },
+  {
+   "niveau": 46,
+   "id": "zero-absolu"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#d6dae0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.37,
+    0.198
+   ],
+   "taille": [
+    0.308,
+    0.225,
+    0.18
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.579,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.016,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.03,
+    0.428,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.04,
+    0.014
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0
+   ],
+   "taille": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "couleur": "#d6dae0",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0.03
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.02
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    -0.384
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#d6dae0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    -0.434
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#d6dae0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.49,
+    -0.484
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#d6dae0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.54,
+    -0.484
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#d6dae0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.59,
+    -0.484
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#d6dae0"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.825,
+    0.0
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#5a6a8a",
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.825,
+    -0.03
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.04
+   ],
+   "couleur": "#5a6a8a",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.825,
+    -0.06
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#5a6a8a",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#76787b",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#d6dae0",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

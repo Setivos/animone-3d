@@ -1,0 +1,235 @@
+{
+ "numero": 101,
+ "id": "salamagma",
+ "nom": "Salamagma",
+ "types": [
+  "flamme"
+ ],
+ "description": "Elle nage dans la lave comme dans un bain chaud.",
+ "stats": {
+  "pv": 60,
+  "atq": 66,
+  "def": 50,
+  "vit": 92
+ },
+ "capture": 110,
+ "xp": 81,
+ "evolution": {
+  "niveau": 34,
+  "vers": "salamajeste"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 1,
+   "id": "ronron"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 15,
+   "id": "pique-nique"
+  },
+  {
+   "niveau": 20,
+   "id": "cendres"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "roche-en-fusion"
+  },
+  {
+   "niveau": 40,
+   "id": "eruption"
+  },
+  {
+   "niveau": 50,
+   "id": "soleil-ardent"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#ff8c4a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#ff8c4a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.37,
+    0.222
+   ],
+   "taille": [
+    0.182,
+    0.18,
+    0.22
+   ],
+   "couleur": "#fff0c9"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.098,
+    0.714,
+    0.562
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.472,
+    -0.496
+   ],
+   "taille": [
+    0.09,
+    0.26,
+    0.09
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    -30,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#ff8c4a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#8c4d29",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#ff8c4a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#8c4d29",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

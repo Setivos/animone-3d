@@ -1,0 +1,243 @@
+{
+ "numero": 311,
+ "id": "mouettard",
+ "nom": "Mouettard",
+ "types": [
+  "brise",
+  "onde"
+ ],
+ "description": "Il crie « kia-kia » pour prévenir que la marée monte.",
+ "stats": {
+  "pv": 66,
+  "atq": 97,
+  "def": 69,
+  "vit": 69
+ },
+ "capture": 90,
+ "xp": 106,
+ "evolution": {
+  "niveau": 56,
+  "vers": "goelandor"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "mirage"
+  },
+  {
+   "niveau": 7,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 12,
+   "id": "courant-d-air"
+  },
+  {
+   "niveau": 18,
+   "id": "chant-des-sirenes"
+  },
+  {
+   "niveau": 24,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 30,
+   "id": "tourbillon-confus"
+  },
+  {
+   "niveau": 38,
+   "id": "rafale"
+  },
+  {
+   "niveau": 46,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#ffe8a8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#ffe8a8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    0.182
+   ],
+   "taille": [
+    0.252,
+    0.225,
+    0.165
+   ],
+   "couleur": "#9aa8b8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.599,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.05
+   ],
+   "taille": [
+    0.03,
+    0.16,
+    0.03
+   ],
+   "couleur": "#ffb43f",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.11
+   ],
+   "taille": [
+    0.03,
+    0.13,
+    0.03
+   ],
+   "couleur": "#ffb43f",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.17
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.03
+   ],
+   "couleur": "#ffb43f",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.422,
+    0.51,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#9aa8b8",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c805c",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

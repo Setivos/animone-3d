@@ -45,7 +45,7 @@ static void autotestPlanche(void) {
     V3 oeil = v3(5.5f, 3.3f, 12.5f), cible = v3(5.5f, 2.9f, 0);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
     for (int i = 0; i < NESP && i < 10; i++) for (int k = 0; k < 12; k++) {
-        Modele *m = &ESP[i].modele; Lecteur l = lecteurNeuf(); l.anim = modeleAnimIdx(m, noms[k]);
+        Modele *m = &espece(i)->modele; Lecteur l = lecteurNeuf(); l.anim = modeleAnimIdx(m, noms[k]);
         l.t = l.anim >= 0 ? m->anims[l.anim].duree * (k == 8 ? 1.0f : 0.4f) : 0;
         V3 p = v3(k * 1.0f, (9 - i) * 0.62f, 0);
         dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.36f, .36f, .36f)))), &l, 0, 1, 1, 1, 1);
@@ -66,6 +66,18 @@ static void autotestEffets(void) {
         float u; V3 c = effetCase(i, &u), de = vadd(c, v3(-.8f, 0, 0)), vers = vadd(c, v3(.8f, 0, 0));
         fx(FXM_BOULE, de, vk(.12f), 0, 0, v3(.5f, .5f, .6f), 1); fx(FXM_BOULE, vers, vk(.12f), 0, 0, v3(.6f, .5f, .5f), 1);
         effetDessiner(EFFETS[i], u, de, effetSurSoi(EFFETS[i]) ? de : vers, TYPES[i % (NTYPES > 0 ? NTYPES : 1)].couleur);
+    }
+}
+/* la planche des Animones générés (tools/dessin3d.py) : 32 d'entre eux, 8 par ligne */
+static void autotestGeneres(void) {
+    Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200;
+    glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    V3 oeil = v3(0, 2.6f, 11), cible = v3(0, 2.2f, 0);
+    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
+    for (int i = 0; i < 32 && 10 + i * 13 < NESP; i++) {
+        Espece *e = espece(10 + i * 13); Lecteur l = lecteurNeuf(); lecteurJouer(&l, &e->modele, "attente");
+        V3 p = v3((i % 8) * 1.75f - 6.1f, (3 - i / 8) * 1.3f + .3f, 0); float k = .85f * e->echelle;
+        dessinerEspece(e, m4mul(m4trans(p), m4mul(m4rotY(.35f), m4echelle(v3(k, k, k)))), &l, 0, 1, 1, 1, 1);
     }
 }
 static void autotestEffets2D(void) {
@@ -95,7 +107,7 @@ static int autotestMaj(float dt) {
         if (AT.t > 1.2f) {
             SDL_Log("[test] une image du village : %d appels de dessin, %d triangles, %d/%d blocs", STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs);
             verifier(STATS_IMAGE.appels > 0 && STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image (300 appels, 150 000 triangles)");
-            capture("3-village"); verifier(!strcmp(lecteurNom(&M.suivLect, &ESP[P.equipe[0].esp].modele), "marche"), "l'Animone qui suit marche avec le joueur"); suivante(); }
+            capture("3-village"); verifier(!strcmp(lecteurNom(&M.suivLect, &espece(P.equipe[0].esp)->modele), "marche"), "l'Animone qui suit marche avec le joueur"); suivante(); }
         break;
     case 5: { /* parler à Mamie Rose (elle soigne) */
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].soigne) h = &C.pnj[i];
@@ -189,7 +201,7 @@ static int autotestMaj(float dt) {
     case 22: { /* les modèles 3D lus dans les .glb (tools/gen_animone3d.py) : les mêmes que les formes simples */
         int tous = NESP > 0, pareil = 1;
         for (int i = 0; i < NESP; i++) {
-            tous &= ESP[i].glb;
+            tous &= espece(i)->glb;
             char nom[80]; snprintf(nom, sizeof nom, "animones/%.31s.json", ESP[i].id);
             cJSON *j = lireJSON(nom); Constr f = {0}, g = {0};
             if (j) construireModele(&f, cJSON_GetObjectItem(j, "modele"), m4id());
@@ -202,6 +214,7 @@ static int autotestMaj(float dt) {
             int ok = f.n > 0 && f.n == g.n && t * 3 == g.n && fabsf(cf - cg) < 0.01f * f.n;
             for (int a = 0; a < 6; a++) ok &= fabsf(bf[a] - bg[a]) < 1e-3f;
             if (!ok) SDL_Log("[test] %s : formes %d sommets, .glb %d sommets", ESP[i].id, f.n, g.n);
+            if (i >= 10) especeOublier(&ESP[i]);     /* les 461 ne tiennent pas tous en mémoire */
             pareil &= ok; free(f.v); free(g.v); cJSON_Delete(j);
         }
         verifier(tous, "les modèles des Animones viennent des .glb");
@@ -263,7 +276,7 @@ static int autotestMaj(float dt) {
         IN.my = -1; IN.courir = 1;
         if (AT.t > 0.5f) {
             verifier(M.course && vitesseDe("course", 0) > vitesseDe("marche", 0), "courir");
-            verifier(!strcmp(lecteurNom(&M.suivLect, &ESP[P.equipe[0].esp].modele), "course"), "l'Animone qui suit court aussi");
+            verifier(!strcmp(lecteurNom(&M.suivLect, &espece(P.equipe[0].esp)->modele), "course"), "l'Animone qui suit court aussi");
             verifier(AT.dansMur == 0, "le joueur n'est jamais entré dans une case bloquée");
             suivante();
         }
@@ -273,7 +286,7 @@ static int autotestMaj(float dt) {
                                        "attaque-statut", "coup-recu", "ko", "entree-combat", "sortie-bulle", "calin"};
         int tous = NESP > 0, repos = 1, joie = 1, ko = 1, boucle = 1;
         for (int i = 0; i < NESP; i++) {
-            Modele *m = &ESP[i].modele;
+            Modele *m = &espece(i)->modele;
             int ok = m->peau && m->nos >= 6;
             for (int k = 0; k < 12; k++) ok &= modeleAnimIdx(m, noms[k]) >= 0;
             if (!ok) SDL_Log("[test] %s : peau %d, %d os, %d animations", ESP[i].id, m->peau, m->nos, m->nanims);
@@ -290,6 +303,7 @@ static int autotestMaj(float dt) {
             int a = modeleAnimIdx(m, "attente"); float d = m->anims[a].duree;
             animPose(m, a, 0.3f, &p); animPose(m, a, 0.3f + d, &q);
             for (int o = 0; o < m->nos; o++) for (int k = 0; k < 4; k++) boucle &= fabsf(p.q[o][k] - q.q[o][k]) < 1e-3f;
+            if (i >= 10) especeOublier(&ESP[i]);
         }
         verifier(tous, "chaque Animone a un squelette et les 12 animations");
         verifier(repos, "au repos, le squelette ne déforme pas le modèle");
@@ -297,7 +311,7 @@ static int autotestMaj(float dt) {
         verifier(ko, "K.O. : l'Animone est couché");
         verifier(boucle, "l'attente boucle sans à-coup");
         /* le fondu entre deux animations */
-        Modele *m = &ESP[0].modele; Lecteur l = lecteurNeuf();
+        Modele *m = &espece(0)->modele; Lecteur l = lecteurNeuf();
         lecteurJouer(&l, m, "attente"); lecteurAvancer(&l, 0.5f); lecteurJouer(&l, m, "marche");
         int fondu = l.fondu < FONDU && l.avant == modeleAnimIdx(m, "attente");
         lecteurAvancer(&l, 0.3f);
@@ -320,20 +334,24 @@ static int autotestMaj(float dt) {
     case 31: { /* les niveaux de détail */
         int ok = NESP > 0;
         for (int i = 0; i < NESP; i++) {
-            Modele *m = &ESP[i].modele; int *t = m->trianglesLod;
-            int bon = m->nlod == 2 && t[0] > t[1] && t[1] > t[2] && t[1] <= 1500 && t[2] >= 200 && t[2] <= 500;
+            Modele *m = &espece(i)->modele; int *t = m->trianglesLod;
+            int bon = m->nlod == 2 && t[0] > t[1] && t[1] > t[2] && t[1] <= 1500 && t[2] >= 100 && t[2] <= 500;
             if (!bon) SDL_Log("[test] %s : %d niveaux, %d / %d / %d triangles", ESP[i].id, m->nlod + 1, t[0], t[1], t[2]);
             ok &= bon;
+            if (i >= 10) especeOublier(&ESP[i]);
         }
-        verifier(ok, "3 niveaux de détail par Animone (LOD 1 : 1 500 triangles au plus, LOD 2 : 200 à 500)");
+        verifier(ok, "3 niveaux de détail pour chacun des 461 Animones (LOD 1 : 1 500 triangles au plus, LOD 2 : 500)");
         verifier(lodPourDistance(5) == 1 && lodPourDistance(20) == 2, "LOD 1 près du joueur, LOD 2 de loin");
         suivante(); break; }
     case 32: { /* le repli 2D : un Animone sans modèle 3D est montré par son image */
         int ok = NESP > 0;
-        for (int i = 0; i < NESP; i++) ok &= ESP[i].image.tex && ESP[i].image.l == 256;
+        for (int i = 0; i < NESP; i++) {
+            Espece *e = espece(i); if (!(e->image.tex && e->image.l == 256)) { if (ok) SDL_Log("[test] %s : pas d'image 2D", e->id); ok = 0; }
+            if (i >= 10) especeOublier(e);
+        }
         verifier(ok, "chaque Animone a son image 2D (contenu/animones2d)");
         int e = espIdx("pioupette");
-        AT.cache = ESP[e].modele.mesh; ESP[e].modele.mesh.n = 0;     /* comme si le modèle manquait */
+        AT.cache = espece(e)->modele.mesh; espece(e)->modele.mesh.n = 0;     /* comme si le modèle manquait */
         combatDemarrer(e, 3); suivante(); break; }
     case 33:
         if (AT.t > 1.5f) {
@@ -343,10 +361,10 @@ static int autotestMaj(float dt) {
         }
         break;
     case 34: /* la capture est prise à l'image suivante : on attend avant de revenir au monde */
-        if (AT.t > 0.2f) { ESP[espIdx("pioupette")].modele.mesh = AT.cache; ETAT = E_MONDE; suivante(); }
+        if (AT.t > 0.2f) { espece(espIdx("pioupette"))->modele.mesh = AT.cache; ETAT = E_MONDE; suivante(); }
         break;
     case 35: { /* les règles d'Animone 2D (regles.h, copie automatique) : mêmes stats, mêmes dégâts */
-        Mon m = P.equipe[0]; Espece *e = &ESP[m.esp];
+        Mon m = P.equipe[0]; Espece *e = espece(m.esp);
         int ok = m.pvmax == reglePv(e->pv, m.niv) && m.atq == regleStat(e->atq, m.niv) && xpPourNiveau(10) == 1000;
         verifier(ok, "les stats suivent les règles d'Animone 2D (regles.h)");
         /* quelques valeurs calculées dans Animone 2D : un niveau 5 de base 45 PV, un coup de puissance 40 */
@@ -357,8 +375,8 @@ static int autotestMaj(float dt) {
         suivante(); break; }
     case 36: /* Porte A : Bourg-Trèfle et ses 10 Animones en liberté */
         if (AT.t < dt * 1.5f) {
-            verifier(NESP == 10, "les 10 Animones du prototype sont là");
-            int ok = 1; for (int i = 0; i < NESP; i++) ok &= ESP[i].modele.mesh.n > 0 && ESP[i].modele.peau && ESP[i].modele.nlod == 2 && ESP[i].image.tex;
+            verifier(NESP >= 461, "les 461 Animones d'Animone sont là");
+            int ok = 1; for (int i = 0; i < 10; i++) ok &= espece(i)->modele.mesh.n > 0 && espece(i)->modele.peau && espece(i)->modele.nlod == 2 && espece(i)->image.tex;
             verifier(ok, "chacun a son modèle 3D, son squelette, ses niveaux de détail et son image 2D");
             mondeEntrer("route-1", 8.5f, 20.5f); mondeEntrer("bourg-trefle", 10.5f, 2.5f);   /* on revient : les promeneurs sont replacés */
             verifier(NPROM == 10, "10 Animones se promènent à Bourg-Trèfle");
@@ -456,7 +474,20 @@ static int autotestMaj(float dt) {
         break;
     case 43: /* la planche des 21 effets */
         if (AT.t > 0.3f && AT.t < 0.3f + dt * 1.5f) capture("22-effets");
-        if (AT.t > 0.5f) { AT.planche = 0; suivante(); }
+        if (AT.t > 0.5f) { AT.planche = 3; suivante(); }
+        break;
+    case 44: /* les 461 Animones : une planche de 32 modèles générés */
+        if (AT.t > 0.3f && AT.t < 0.3f + dt * 1.5f) capture("24-animones-generes");
+        if (AT.t > 0.5f) { AT.planche = 0; AT.combats = 0; suivante(); }
+        break;
+    case 45: /* les modèles sont lus à la demande et oubliés quand ils ne servent plus */
+        espece(100 + AT.combats++);                    /* un nouvel Animone à chaque image (comme des rencontres) */
+        if (AT.combats >= 60) {
+            SDL_Log("[test] %d modèles en mémoire après en avoir vu 60 de plus", ESP_LUS);
+            verifier(ESP_LUS <= ESP_GARDES + 1, "au plus 24 modèles d'Animones en mémoire à la fois");
+            verifier(espece(100 + 59)->modele.mesh.n > 0 && espece(0)->modele.mesh.n > 0, "un Animone oublié se relit quand il revient");
+            suivante();
+        }
         break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

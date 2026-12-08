@@ -1,0 +1,267 @@
+{
+ "numero": 194,
+ "id": "taupinox",
+ "nom": "Taupinox",
+ "types": [
+  "caillou",
+  "metal"
+ ],
+ "description": "Une petite taupe avec une foreuse sur le nez.",
+ "stats": {
+  "pv": 61,
+  "atq": 44,
+  "def": 62,
+  "vit": 37
+ },
+ "capture": 180,
+ "xp": 70,
+ "evolution": {
+  "niveau": 22,
+  "vers": "taupiforet"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 7,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 12,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 16,
+   "id": "huile-de-coude"
+  },
+  {
+   "niveau": 18,
+   "id": "aimantation"
+  },
+  {
+   "niveau": 24,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 30,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 32,
+   "id": "rayon-magnetique"
+  },
+  {
+   "niveau": 38,
+   "id": "poing-de-pierre"
+  },
+  {
+   "niveau": 46,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#8a6a5a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#8a6a5a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.08,
+    0.835,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e8c8b0",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.835,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e8c8b0",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    0.835,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e8c8b0",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#4c3a32",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.137,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.187,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#8a6a5a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

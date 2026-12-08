@@ -1,0 +1,229 @@
+{
+ "numero": 334,
+ "id": "oursipique",
+ "nom": "Oursipique",
+ "types": [
+  "onde",
+  "caillou"
+ ],
+ "description": "Ses piquants brillent comme des aiguilles de lumière.",
+ "stats": {
+  "pv": 82,
+  "atq": 107,
+  "def": 92,
+  "vit": 68
+ },
+ "capture": 55,
+ "xp": 122,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "gemme-eclat"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "hydro-canon"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#4f336b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.823,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#4f336b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.854,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    0.879,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.771,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.392,
+    -0.408
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#4f336b",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.552,
+    -0.548
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#c9a0ff",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.08,
+    1.095,
+    0.03
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#c9a0ff",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    1.095,
+    0.03
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#c9a0ff",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    1.095,
+    0.03
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#c9a0ff",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  }
+ ],
+ "genere": true
+}

@@ -120,6 +120,28 @@ for n, mod in MODELES.items():
     for a in out['attaques']: garder[a['id']] = att[a['id']]
     out['echelle'] = ECHELLE[n]; out['squelette'] = SQUELETTE[n]; out['modele'] = mod
     open(os.path.join(RACINE, 'contenu', 'animones', n + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+# ---- lot 2 : tous les autres Animones (461 en tout), avec le générateur 3D (tools/dessin3d.py) ----
+sys.path.insert(0, ICI)
+from dessin3d import depuisDessin, dessinDevine
+t = json.load(open(os.path.join(src, 'types.json'), encoding='utf-8'))
+couleursTypes = {x['id']: x.get('couleur', '#9fd8ff') for x in t['types']}
+fiches = [json.load(open(os.path.join(src, 'creatures', f), encoding='utf-8')) for f in sorted(os.listdir(os.path.join(src, 'creatures'))) if f.endswith('.json')]
+fiches.sort(key=lambda j: (j.get('numero', 9999), j['id']))
+liste = list(SQUELETTE)        # les 10 du prototype d'abord, dans le même ordre
+devines = 0
+for j in fiches:
+    n = j['id']
+    if n in MODELES: continue
+    d = j.get('dessin')
+    if not d: d = dessinDevine(j, os.path.join(src, 'creatures', n + '.png'), couleursTypes); devines += 1
+    mod, famille = depuisDessin(d)
+    out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp', 'evolution') if k in j}
+    out['attaques'] = [a for a in j['attaques'] if a['id'] in att]
+    out['echelle'] = d.get('echelle', 1); out['squelette'] = famille; out['modele'] = mod; out['genere'] = True
+    open(os.path.join(RACINE, 'contenu', 'animones', n + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
+    liste.append(n)
+json.dump(liste, open(os.path.join(RACINE, 'contenu', 'animones', 'liste.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+print(len(liste), 'Animones dont', len(liste) - len(MODELES), 'générés (', devines, 'sans « dessin » : deviné d\'après leur image)')
 CHAMPS = ('id', 'nom', 'type', 'puissance', 'precision', 'description', 'effet', 'chance', 'priorite', 'anim')
 # toutes les attaques d'Animone (150) : celles des Animones présents et les autres, pour les prochains (lot 2, les 461 modèles)
 garder.update({i: a for i, a in att.items() if i not in garder})

@@ -1,0 +1,285 @@
+{
+ "numero": 448,
+ "id": "paonbelle",
+ "nom": "Paonbelle",
+ "types": [
+  "lumiere",
+  "brise"
+ ],
+ "description": "Un petit paon qui fait la roue devant le miroir.",
+ "stats": {
+  "pv": 47,
+  "atq": 69,
+  "def": 48,
+  "vit": 42
+ },
+ "capture": 150,
+ "xp": 75,
+ "evolution": {
+  "niveau": 34,
+  "vers": "paonstellaire"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "vent-arriere"
+  },
+  {
+   "niveau": 24,
+   "id": "tourbillon-confus"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#4a7ad8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#4a7ad8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.1,
+    0.553,
+    0.32
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffe27a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.105,
+    0.603,
+    0.32
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffe27a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.182,
+    0.58,
+    0.32
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffe27a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.078,
+    0.48,
+    0.32
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffe27a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.569,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.604,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.48,
+    -0.417
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#4a7ad8",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.64,
+    -0.557
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#7fe0d0",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.422,
+    0.51,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#7fe0d0",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#294377",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

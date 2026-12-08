@@ -1,0 +1,243 @@
+{
+ "numero": 267,
+ "id": "bouletin",
+ "nom": "Bouletin",
+ "types": [
+  "metal",
+  "flamme"
+ ],
+ "description": "Un petit boulet de canon qui roule à toute vitesse.",
+ "stats": {
+  "pv": 47,
+  "atq": 48,
+  "def": 49,
+  "vit": 52
+ },
+ "capture": 160,
+ "xp": 70,
+ "evolution": {
+  "niveau": 32,
+  "vers": "boulecanon"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "cendres"
+  },
+  {
+   "niveau": 24,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#4a4a58"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.594,
+    0.259
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.131,
+    0.629,
+    0.284
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.116,
+    0.689,
+    0.249
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.47,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.96,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.22,
+    0.08
+   ],
+   "couleur": "#ff8a4a",
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.06,
+    0.92,
+    -0.02
+   ],
+   "taille": [
+    0.05,
+    0.14,
+    0.05
+   ],
+   "couleur": "#ff8a4a",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#292930",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#4a4a58",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

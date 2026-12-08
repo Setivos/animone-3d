@@ -1,0 +1,155 @@
+{
+ "numero": 367,
+ "id": "nuageon",
+ "nom": "Nuageon",
+ "types": [
+  "brise",
+  "lumiere"
+ ],
+ "description": "Un petit nuage qui pleure quand il est trop content.",
+ "stats": {
+  "pv": 55,
+  "atq": 57,
+  "def": 51,
+  "vit": 56
+ },
+ "capture": 170,
+ "xp": 80,
+ "evolution": {
+  "niveau": 40,
+  "vers": "nuagolin"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "mirage"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "courant-d-air"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "tourbillon-confus"
+  },
+  {
+   "niveau": 38,
+   "id": "rafale"
+  },
+  {
+   "niveau": 46,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.07,
+    0.81,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    0.84,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.07,
+    0.81,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,204 @@
+{
+ "numero": 49,
+ "id": "lampionne",
+ "nom": "Lampionne",
+ "types": [
+  "etincelle",
+  "douceur"
+ ],
+ "description": "Une lanterne de fête qui s'est mise à flotter. Elle guide les enfants perdus la nuit.",
+ "stats": {
+  "pv": 60,
+  "atq": 62,
+  "def": 60,
+  "vit": 70
+ },
+ "capture": 45,
+ "xp": 140,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "lueur"
+  },
+  {
+   "niveau": 1,
+   "id": "calinou"
+  },
+  {
+   "niveau": 10,
+   "id": "patte-de-velours"
+  },
+  {
+   "niveau": 12,
+   "id": "eclair-petillant"
+  },
+  {
+   "niveau": 20,
+   "id": "rayon-de-lune"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#843c84"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.41,
+    0.176
+   ],
+   "taille": [
+    0.238,
+    0.255,
+    0.16
+   ],
+   "couleur": "#fcfc9c"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.624,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.098,
+    0.892,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#492149",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.138,
+    0.992,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#b45454",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.503,
+    0.71,
+    0
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "couleur": "#b45454",
+   "lumineux": true,
+   "os": "tete"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#492149",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#843c84",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

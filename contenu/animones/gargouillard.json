@@ -1,0 +1,231 @@
+{
+ "numero": 231,
+ "id": "gargouillard",
+ "nom": "Gargouillard",
+ "types": [
+  "caillou",
+  "ombre"
+ ],
+ "description": "Il crache l'eau de pluie des toits de la chapelle.",
+ "stats": {
+  "pv": 52,
+  "atq": 67,
+  "def": 50,
+  "vit": 92
+ },
+ "capture": 100,
+ "xp": 94,
+ "evolution": {
+  "niveau": 40,
+  "vers": "gargolithe"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 38,
+   "id": "poing-de-pierre"
+  },
+  {
+   "niveau": 42,
+   "id": "eclipse"
+  },
+  {
+   "niveau": 46,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#8a8a9a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.37,
+    0.198
+   ],
+   "taille": [
+    0.308,
+    0.225,
+    0.18
+   ],
+   "couleur": "#c4c4d0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.016,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.03,
+    0.428,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.04,
+    0.014
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.791,
+    0.05
+   ],
+   "taille": [
+    0.05,
+    0.16,
+    0.05
+   ],
+   "couleur": "#9affef",
+   "rot": [
+    15,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.578,
+    0.55,
+    -0.05
+   ],
+   "taille": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "couleur": "#4c4c55",
+   "rot": [
+    0,
+    90,
+    60
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#4c4c55",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

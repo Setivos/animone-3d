@@ -1,0 +1,290 @@
+{
+ "numero": 296,
+ "id": "eclipsar",
+ "nom": "Éclipsar",
+ "types": [
+  "ombre"
+ ],
+ "description": "On ne le voit qu'au moment d'une éclipse. Il avale un peu de lumière.",
+ "stats": {
+  "pv": 89,
+  "atq": 90,
+  "def": 83,
+  "vit": 84
+ },
+ "capture": 20,
+ "xp": 171,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 1,
+   "id": "cauchemar"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "feu-follet"
+  },
+  {
+   "niveau": 18,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 38,
+   "id": "brume-noire"
+  },
+  {
+   "niveau": 46,
+   "id": "nuit-sans-fin"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#2e2a3a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.042,
+    0.347,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.188,
+    0.308,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    0.336,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.129,
+    0.432,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.494,
+    0.259
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.131,
+    0.529,
+    0.284
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.78,
+    0
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.84,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.84,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.84,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.423,
+    0.442,
+    -0.1
+   ],
+   "taille": [
+    0.12,
+    0.015,
+    0.06
+   ],
+   "couleur": "#191720",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.423,
+    0.342,
+    -0.1
+   ],
+   "taille": [
+    0.12,
+    0.015,
+    0.06
+   ],
+   "couleur": "#191720",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

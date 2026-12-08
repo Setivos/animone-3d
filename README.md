@@ -14,9 +14,13 @@ viennent de son contenu, passés en 3D.
 - **34 intérieurs** : maisons, boutiques, nids, arènes, salles, moulins, phare, temple… On y entre par la porte des bâtiments.
   Une quarantaine de meubles en 3D (lit, bibliothèque, cheminée, comptoir, aquarium, trône…), tournés dos au mur ; les murs
   entre la caméra et la pièce ne sont pas dessinés (comme une maison de poupée).
-- **10 Animones** en modèles 3D (formes simples, faites en code) : Trèflin, Braisou, Bulloutre, Pioupette, Lucioly,
-  Mimouton, Champichou, Zapinou, Goutelette, Galetou. Ils s'attrapent tous sur la Route 1 et au Bois des Lucioles.
-- **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte).
+- **Les 461 Animones** d'Animone en modèles 3D. Les 10 du prototype (Trèflin, Braisou, Bulloutre…) sont faits à la main ;
+  les 451 autres sont **générés** par `tools/dessin3d.py` à partir de leur « dessin » d'Animone 2D (corps, tête, oreilles,
+  queue, yeux, bouche, motif, accessoire, ailes, pattes, couleurs), ou, pour les 41 dessinés à la main, d'après les couleurs
+  de leur image et leur nom. Chacun a un squelette (bipède, quadrupède ou oiseau), 3 niveaux de détail et une image 2D.
+  Les modèles ne sont lus qu'au moment où ils servent (24 au plus en mémoire). On les rencontre dans toute la Vallée.
+- **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte) ;
+  ailleurs, quelques-uns des Animones qu'on y rencontre.
   Chaque modèle a **3 niveaux de détail** ; sans modèle 3D, l'Animone s'affiche en **image 2D** (repli 2D).
 - **Cartes découpées en blocs** de 8 m : seuls les blocs dans le champ de la caméra sont dessinés.
 - **Écran titre**, choix du premier Animone parmi les trois de départ.
@@ -158,4 +162,4 @@ lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), e
 (un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 65 cartes, vérifie que chaque passage
 mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
 prend les captures `15-desert` à `21-arene`, puis entre chez Mamie Rose par la porte et ressort.
-Le combat : `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
+`24-animones-generes` montre 32 des modèles générés. Le combat : `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).

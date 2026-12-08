@@ -1,0 +1,259 @@
+{
+ "numero": 108,
+ "id": "abeillette",
+ "nom": "Abeillette",
+ "types": [
+  "brise",
+  "feuille"
+ ],
+ "description": "Elle butine les fleurs et fait le meilleur miel de la vallée.",
+ "stats": {
+  "pv": 59,
+  "atq": 44,
+  "def": 64,
+  "vit": 33
+ },
+ "capture": 190,
+ "xp": 60,
+ "evolution": {
+  "niveau": 18,
+  "vers": "abeillor"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "vent-arriere"
+  },
+  {
+   "niveau": 5,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 10,
+   "id": "rafale"
+  },
+  {
+   "niveau": 20,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 25,
+   "id": "pluie-de-petales"
+  },
+  {
+   "niveau": 30,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 34,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 40,
+   "id": "blizzard"
+  },
+  {
+   "niveau": 44,
+   "id": "colere-de-la-foret"
+  },
+  {
+   "niveau": 50,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.287,
+    0
+   ],
+   "taille": [
+    0.347,
+    0.035,
+    0.326
+   ],
+   "couleur": "#4a3550"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.423,
+    0
+   ],
+   "taille": [
+    0.347,
+    0.035,
+    0.326
+   ],
+   "couleur": "#4a3550"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.559,
+    0
+   ],
+   "taille": [
+    0.347,
+    0.035,
+    0.326
+   ],
+   "couleur": "#4a3550"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.594,
+    0.259
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.131,
+    0.629,
+    0.284
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.098,
+    0.892,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#8c7423",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.138,
+    0.992,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c7423",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,272 @@
+{
+ "numero": 447,
+ "id": "serrafleur",
+ "nom": "Serrafleur",
+ "types": [
+  "feuille",
+  "douceur"
+ ],
+ "description": "Ses fleurs s'ouvrent même en plein hiver.",
+ "stats": {
+  "pv": 69,
+  "atq": 107,
+  "def": 72,
+  "vit": 66
+ },
+ "capture": 55,
+ "xp": 115,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "goutte-venin"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "feuille-volante"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 38,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 46,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#7db95e"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.78,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#7db95e",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.516,
+    0.225
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.121,
+    0.541,
+    0.255
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.419,
+    0.243
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.356,
+    -0.32
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.13,
+    0.783,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    0.83,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    0.812,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    0.753,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    0.735,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.783,
+    0.05
+   ],
+   "taille": [
+    0.025,
+    0.025,
+    0.015
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.144,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#456634",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.304,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#7db95e",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

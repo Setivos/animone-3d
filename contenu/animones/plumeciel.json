@@ -1,0 +1,300 @@
+{
+ "numero": 373,
+ "id": "plumeciel",
+ "nom": "Plumeciel",
+ "types": [
+  "brise",
+  "lumiere"
+ ],
+ "description": "Il plane si haut qu'il touche les nuages.",
+ "stats": {
+  "pv": 83,
+  "atq": 80,
+  "def": 64,
+  "vit": 68
+ },
+ "capture": 90,
+ "xp": 106,
+ "evolution": {
+  "niveau": 56,
+  "vers": "plumazur"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "mirage"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "courant-d-air"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "tourbillon-confus"
+  },
+  {
+   "niveau": 38,
+   "id": "rafale"
+  },
+  {
+   "niveau": 46,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#e8f0ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#e8f0ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    0.182
+   ],
+   "taille": [
+    0.252,
+    0.225,
+    0.165
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.599,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.05
+   ],
+   "taille": [
+    0.03,
+    0.16,
+    0.03
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.11
+   ],
+   "taille": [
+    0.03,
+    0.13,
+    0.03
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.17
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.03
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.825,
+    0
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#5ab0ff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#5ab0ff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#5ab0ff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#5ab0ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.422,
+    0.51,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#80848c",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,213 @@
+{
+ "numero": 197,
+ "id": "spectrel",
+ "nom": "Spectrel",
+ "types": [
+  "ombre"
+ ],
+ "description": "Un petit fantôme timide qui se cache derrière les tombes.",
+ "stats": {
+  "pv": 43,
+  "atq": 66,
+  "def": 41,
+  "vit": 42
+ },
+ "capture": 180,
+ "xp": 70,
+ "evolution": {
+  "niveau": 22,
+  "vers": "spectreuil"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 1,
+   "id": "cauchemar"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "feu-follet"
+  },
+  {
+   "niveau": 18,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 38,
+   "id": "brume-noire"
+  },
+  {
+   "niveau": 46,
+   "id": "nuit-sans-fin"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#d8d0e8"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#d8d0e8",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.066,
+    0.06,
+    0.227
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.112,
+    0.06,
+    -0.075
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.087,
+    0.06,
+    0.288
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.038,
+    0.06,
+    -0.188
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.411,
+    0.245
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#9affef",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.124,
+    0.446,
+    0.27
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  }
+ ],
+ "genere": true
+}

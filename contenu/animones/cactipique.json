@@ -1,0 +1,368 @@
+{
+ "numero": 67,
+ "id": "cactipique",
+ "nom": "Cactipique",
+ "types": [
+  "feuille",
+  "caillou"
+ ],
+ "description": "Ses épines sont toutes douces : il adore les câlins.",
+ "stats": {
+  "pv": 39,
+  "atq": 44,
+  "def": 44,
+  "vit": 70
+ },
+ "capture": 170,
+ "xp": 60,
+ "evolution": {
+  "niveau": 26,
+  "vers": "cactarose"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 5,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 10,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 15,
+   "id": "carapace"
+  },
+  {
+   "niveau": 20,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 25,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 30,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 34,
+   "id": "mirage"
+  },
+  {
+   "niveau": 40,
+   "id": "bouquet-magique"
+  },
+  {
+   "niveau": 44,
+   "id": "meteore"
+  },
+  {
+   "niveau": 50,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#5cae5a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#5cae5a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.076,
+    0.554,
+    0.407
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8fb8",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.09,
+    0.328,
+    0.407
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8fb8",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.121,
+    0.528,
+    0.407
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8fb8",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.472,
+    0.407
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8fb8",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.684,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.719,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.13,
+    0.903,
+    0.394
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    0.951,
+    0.394
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    0.933,
+    0.394
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    0.874,
+    0.394
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    0.856,
+    0.394
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.903,
+    0.404
+   ],
+   "taille": [
+    0.025,
+    0.025,
+    0.015
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#5cae5a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#336032",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#5cae5a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#336032",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

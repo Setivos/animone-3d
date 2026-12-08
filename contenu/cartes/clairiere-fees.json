@@ -1103,9 +1103,46 @@
  ],
  "ambiance": "foret",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "pandouce",
+   "min": 26,
+   "max": 29,
+   "poids": 30
+  },
+  {
+   "animone": "cactipique",
+   "min": 26,
+   "max": 29,
+   "poids": 26
+  },
+  {
+   "animone": "cocciboule",
+   "min": 26,
+   "max": 29,
+   "poids": 22
+  },
+  {
+   "animone": "spectrou",
+   "min": 26,
+   "max": 29,
+   "poids": 18
+  },
+  {
+   "animone": "angelin",
+   "min": 26,
+   "max": 30,
+   "poids": 16
+  }
+ ],
  "depart": [
   11.0,
   10.0
+ ],
+ "promeneurs": [
+  "pandouce",
+  "cactipique",
+  "cocciboule",
+  "spectrou"
  ]
 }

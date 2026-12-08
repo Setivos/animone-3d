@@ -1,0 +1,268 @@
+{
+ "numero": 73,
+ "id": "simoufen",
+ "nom": "Simoufen",
+ "types": [
+  "flamme",
+  "brise"
+ ],
+ "description": "Le vent chaud du désert lui obéit.",
+ "stats": {
+  "pv": 84,
+  "atq": 90,
+  "def": 90,
+  "vit": 85
+ },
+ "capture": 45,
+ "xp": 105,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 1,
+   "id": "chaleur-doree"
+  },
+  {
+   "niveau": 5,
+   "id": "picore"
+  },
+  {
+   "niveau": 10,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 20,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 25,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 30,
+   "id": "roche-en-fusion"
+  },
+  {
+   "niveau": 34,
+   "id": "mirage"
+  },
+  {
+   "niveau": 40,
+   "id": "eruption"
+  },
+  {
+   "niveau": 44,
+   "id": "meteore"
+  },
+  {
+   "niveau": 50,
+   "id": "soleil-ardent"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#e0b679"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.923,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#e0b679"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.954,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    0.979,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.871,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.846,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.083,
+    1.266,
+    0.03
+   ],
+   "taille": [
+    0.06,
+    0.2,
+    0.04
+   ],
+   "couleur": "#e0b679",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.083,
+    1.266,
+    0.06
+   ],
+   "taille": [
+    0.03,
+    0.14,
+    0.02
+   ],
+   "couleur": "#fff6e0",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.492,
+    -0.408
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#e0b679",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.652,
+    -0.548
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fff6e0",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#7b6443",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#e0b679",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

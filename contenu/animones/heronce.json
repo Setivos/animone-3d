@@ -1,0 +1,303 @@
+{
+ "numero": 291,
+ "id": "heronce",
+ "nom": "Héronce",
+ "types": [
+  "onde",
+  "brise"
+ ],
+ "description": "Un héron gris qui pêche dans la brume.",
+ "stats": {
+  "pv": 47,
+  "atq": 67,
+  "def": 40,
+  "vit": 45
+ },
+ "capture": 160,
+ "xp": 70,
+ "evolution": {
+  "niveau": 32,
+  "vers": "heronbrume"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage"
+  },
+  {
+   "niveau": 24,
+   "id": "rafale"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.52,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#a8b0c0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.78,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#a8b0c0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.809,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.804,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.839,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.732,
+    0.546
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.707,
+    0.551
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.984,
+    0.304
+   ],
+   "taille": [
+    0.03,
+    0.16,
+    0.03
+   ],
+   "couleur": "#ff8a4a",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.984,
+    0.244
+   ],
+   "taille": [
+    0.03,
+    0.13,
+    0.03
+   ],
+   "couleur": "#ff8a4a",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.984,
+    0.184
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.03
+   ],
+   "couleur": "#ff8a4a",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.327,
+    0.592,
+    -0.07
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.18,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.36,
+    0.06
+   ],
+   "couleur": "#a8b0c0",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#5c616a",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.18,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.36,
+    0.06
+   ],
+   "couleur": "#a8b0c0",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#5c616a",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,213 @@
+{
+ "numero": 417,
+ "id": "lumignon",
+ "nom": "Lumignon",
+ "types": [
+  "lumiere",
+  "flamme"
+ ],
+ "description": "Il garde la flamme des lanternes du village.",
+ "stats": {
+  "pv": 64,
+  "atq": 86,
+  "def": 75,
+  "vit": 56
+ },
+ "capture": 90,
+ "xp": 100,
+ "evolution": {
+  "niveau": 42,
+  "vers": "cierglorieux"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "chaleur-doree"
+  },
+  {
+   "niveau": 24,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#fff0c0"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#fff0c0",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.29,
+    0.165
+   ],
+   "taille": [
+    0.224,
+    0.24,
+    0.15
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.121,
+    0.441,
+    0.255
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.683,
+    0
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#ffb43f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.743,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffb43f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.743,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffb43f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.743,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffb43f"
+  }
+ ],
+ "genere": true
+}

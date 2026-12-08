@@ -1,0 +1,244 @@
+{
+ "numero": 424,
+ "id": "cristaluxe",
+ "nom": "Cristalux",
+ "types": [
+  "lumiere",
+  "caillou"
+ ],
+ "description": "Il éclaire les galeries des mines quand les lampes s'éteignent.",
+ "stats": {
+  "pv": 96,
+  "atq": 60,
+  "def": 107,
+  "vit": 58
+ },
+ "capture": 55,
+ "xp": 115,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "gemme-eclat"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#b09ae0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#ffe27a",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    -0.374
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.825,
+    0.0
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.825,
+    -0.03
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.825,
+    -0.06
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#61557b",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#b09ae0",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

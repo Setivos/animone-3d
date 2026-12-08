@@ -1,0 +1,260 @@
+{
+ "numero": 402,
+ "id": "solaurion",
+ "nom": "Solaurion",
+ "types": [
+  "lumiere"
+ ],
+ "description": "Une créature de lumière pure qui n'apparaît qu'à midi, au sommet du temple.",
+ "stats": {
+  "pv": 85,
+  "atq": 128,
+  "def": 87,
+  "vit": 84
+ },
+ "capture": 15,
+ "xp": 192,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#ffe27a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.09,
+    0.363,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8a3a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.197,
+    0.411,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8a3a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.028,
+    0.368,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8a3a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.165,
+    0.298,
+    0.31
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ff8a3a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.035
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.116,
+    0.499,
+    0.269
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.01
+   ],
+   "couleur": "#ff8a3a",
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.78,
+    0
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#ff8a3a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.84,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ff8a3a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.84,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ff8a3a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.84,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ff8a3a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.403,
+    0.442,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

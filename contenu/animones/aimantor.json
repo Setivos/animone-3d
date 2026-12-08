@@ -1,0 +1,268 @@
+{
+ "numero": 171,
+ "id": "aimantor",
+ "nom": "Aimantor",
+ "types": [
+  "metal",
+  "etincelle"
+ ],
+ "description": "Il attire les boulons, les clés... et parfois les casseroles.",
+ "stats": {
+  "pv": 63,
+  "atq": 87,
+  "def": 73,
+  "vit": 53
+ },
+ "capture": 100,
+ "xp": 94,
+ "evolution": {
+  "niveau": 40,
+  "vers": "magnetitan"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "charge-statique"
+  },
+  {
+   "niveau": 24,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#e8505a",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.748,
+    -0.138
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#a8b2c2",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.64,
+    -0.175
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#a8b2c2",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.532,
+    -0.213
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#a8b2c2",
+   "rot": [
+    -70,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.611,
+    0.19
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.104,
+    0.636,
+    0.22
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.529,
+    0.205
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.811,
+    -0.08
+   ],
+   "taille": [
+    0.02,
+    0.12,
+    0.1
+   ],
+   "couleur": "#a8b2c2",
+   "rot": [
+    -20,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.899,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.16,
+    0.012
+   ],
+   "couleur": "#802c32"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.989,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#802c32",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.257,
+    0.44,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#e8505a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

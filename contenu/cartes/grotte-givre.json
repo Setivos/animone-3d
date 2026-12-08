@@ -1230,9 +1230,46 @@
  ],
  "ambiance": "grotte",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "nevelou",
+   "min": 40,
+   "max": 43,
+   "poids": 30
+  },
+  {
+   "animone": "cristalin",
+   "min": 40,
+   "max": 43,
+   "poids": 26
+  },
+  {
+   "animone": "zenkaillou",
+   "min": 40,
+   "max": 43,
+   "poids": 22
+  },
+  {
+   "animone": "chauvette",
+   "min": 40,
+   "max": 43,
+   "poids": 18
+  },
+  {
+   "animone": "stalagou",
+   "min": 40,
+   "max": 44,
+   "poids": 22
+  }
+ ],
  "depart": [
   11.0,
   11.0
+ ],
+ "promeneurs": [
+  "nevelou",
+  "cristalin",
+  "zenkaillou",
+  "stalagou"
  ]
 }

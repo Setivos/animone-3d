@@ -1,0 +1,169 @@
+{
+ "numero": 365,
+ "id": "aurorelle",
+ "nom": "Aurorelle",
+ "types": [
+  "givre",
+  "lumiere"
+ ],
+ "description": "Un petit papillon qui laisse des traînées vertes dans le ciel du nord.",
+ "stats": {
+  "pv": 46,
+  "atq": 49,
+  "def": 42,
+  "vit": 78
+ },
+ "capture": 150,
+ "xp": 80,
+ "evolution": {
+  "niveau": 48,
+  "vers": "aurorallume"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "flocon"
+  },
+  {
+   "niveau": 1,
+   "id": "miroir-de-glace"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "eclat-de-glace"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 38,
+   "id": "patinage"
+  },
+  {
+   "niveau": 46,
+   "id": "zero-absolu"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#7affc0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.035
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.116,
+    0.499,
+    0.269
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.01
+   ],
+   "couleur": "#c9a0ff",
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.463,
+    0.542,
+    -0.1
+   ],
+   "taille": [
+    0.18,
+    0.16,
+    0.02
+   ],
+   "couleur": "#c9a0ff",
+   "rot": [
+    0,
+    30,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.423,
+    0.362,
+    -0.1
+   ],
+   "taille": [
+    0.11,
+    0.1,
+    0.02
+   ],
+   "couleur": "#c0f0ff",
+   "rot": [
+    0,
+    30,
+    -15
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

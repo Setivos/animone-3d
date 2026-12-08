@@ -1,0 +1,289 @@
+{
+ "numero": 94,
+ "id": "tortumousse",
+ "nom": "Tortumousse",
+ "types": [
+  "feuille",
+  "caillou"
+ ],
+ "description": "De la mousse pousse sur sa carapace : il adore la pluie.",
+ "stats": {
+  "pv": 38,
+  "atq": 48,
+  "def": 44,
+  "vit": 73
+ },
+ "capture": 190,
+ "xp": 60,
+ "evolution": {
+  "niveau": 18,
+  "vers": "tortuforet"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "parfum-sakura"
+  },
+  {
+   "niveau": 5,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 10,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 15,
+   "id": "carapace"
+  },
+  {
+   "niveau": 20,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 25,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 30,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 34,
+   "id": "liane-fouet"
+  },
+  {
+   "niveau": 40,
+   "id": "bouquet-magique"
+  },
+  {
+   "niveau": 44,
+   "id": "geyser"
+  },
+  {
+   "niveau": 50,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#8a7a5a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.64,
+    -0.198
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.55,
+    -0.252
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.46,
+    -0.306
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "rot": [
+    -70,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.438,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.845,
+    0
+   ],
+   "taille": [
+    0.02,
+    0.08,
+    0.02
+   ],
+   "couleur": "#3f8a35"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.06,
+    0.915,
+    0
+   ],
+   "taille": [
+    0.09,
+    0.03,
+    0.05
+   ],
+   "couleur": "#5aa83a",
+   "rot": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#4c4332",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#8a7a5a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

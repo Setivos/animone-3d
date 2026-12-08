@@ -1,0 +1,247 @@
+{
+ "numero": 139,
+ "id": "dragonvent",
+ "nom": "Dragonvent",
+ "types": [
+  "brise",
+  "flamme"
+ ],
+ "description": "Ses ailes ont grandi : il fait le tour du château en un battement.",
+ "stats": {
+  "pv": 63,
+  "atq": 89,
+  "def": 60,
+  "vit": 55
+ },
+ "capture": 110,
+ "xp": 81,
+ "evolution": {
+  "niveau": 34,
+  "vers": "dragonarc"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "plumes-dansantes"
+  },
+  {
+   "niveau": 5,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 10,
+   "id": "rafale"
+  },
+  {
+   "niveau": 20,
+   "id": "courant-d-air"
+  },
+  {
+   "niveau": 25,
+   "id": "queue-brasier"
+  },
+  {
+   "niveau": 30,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 34,
+   "id": "pique"
+  },
+  {
+   "niveau": 40,
+   "id": "blizzard"
+  },
+  {
+   "niveau": 44,
+   "id": "tonnerre-roulant"
+  },
+  {
+   "niveau": 50,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#7fb6ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#7fb6ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    0.182
+   ],
+   "taille": [
+    0.252,
+    0.225,
+    0.165
+   ],
+   "couleur": "#fff0c9"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.599,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.458,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.811,
+    0.05
+   ],
+   "taille": [
+    0.05,
+    0.16,
+    0.05
+   ],
+   "couleur": "#ff8c4a",
+   "rot": [
+    15,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.48,
+    -0.377
+   ],
+   "taille": [
+    0.09,
+    0.26,
+    0.09
+   ],
+   "couleur": "#ff8c4a",
+   "rot": [
+    -30,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.502,
+    0.57,
+    -0.05
+   ],
+   "taille": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "couleur": "#46648c",
+   "rot": [
+    0,
+    90,
+    60
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#46648c",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

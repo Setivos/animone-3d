@@ -1,0 +1,279 @@
+{
+ "numero": 282,
+ "id": "moucherombre",
+ "nom": "Moucherombre",
+ "types": [
+  "brise",
+  "ombre"
+ ],
+ "description": "Ses yeux à facettes voient dans le noir.",
+ "stats": {
+  "pv": 62,
+  "atq": 72,
+  "def": 65,
+  "vit": 107
+ },
+ "capture": 60,
+ "xp": 108,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "plumes-dansantes"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "courant-d-air"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "rafale"
+  },
+  {
+   "niveau": 38,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 46,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#414f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.524,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.37,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.098,
+    0.792,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#242b24",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.138,
+    0.892,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#9affef",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.322,
+    -0.348
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#414f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.372,
+    -0.398
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#414f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.422,
+    -0.448
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#414f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.448
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#414f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.522,
+    -0.448
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#414f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.463,
+    0.542,
+    -0.1
+   ],
+   "taille": [
+    0.18,
+    0.16,
+    0.02
+   ],
+   "couleur": "#9affef",
+   "rot": [
+    0,
+    30,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.423,
+    0.362,
+    -0.1
+   ],
+   "taille": [
+    0.11,
+    0.1,
+    0.02
+   ],
+   "couleur": "#a8c8a0",
+   "rot": [
+    0,
+    30,
+    -15
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,205 @@
+{
+ "numero": 265,
+ "id": "ronflon",
+ "nom": "Ronflon",
+ "types": [
+  "metal",
+  "caillou"
+ ],
+ "description": "Un petit robot qui dort tout le temps. Il ronfle comme une tondeuse.",
+ "stats": {
+  "pv": 52,
+  "atq": 65,
+  "def": 56,
+  "vit": 40
+ },
+ "capture": 160,
+ "xp": 70,
+ "evolution": {
+  "niveau": 32,
+  "vers": "ronflacier"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#9aa3b5"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.565,
+    -0.288
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#d4d9e2",
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.49,
+    -0.288
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#d4d9e2",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.415,
+    -0.288
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#d4d9e2",
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#555a64",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#9aa3b5",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

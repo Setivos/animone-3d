@@ -1,0 +1,357 @@
+{
+ "numero": 135,
+ "id": "armurex",
+ "nom": "Armurex",
+ "types": [
+  "caillou",
+  "douceur"
+ ],
+ "description": "Un chevalier courageux qui protège les plus petits.",
+ "stats": {
+  "pv": 85,
+  "atq": 85,
+  "def": 67,
+  "vit": 67
+ },
+ "capture": 70,
+ "xp": 93,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "ronron"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 15,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 20,
+   "id": "courant-d-air"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 34,
+   "id": "pique"
+  },
+  {
+   "niveau": 40,
+   "id": "cristaux-eclatants"
+  },
+  {
+   "niveau": 44,
+   "id": "tonnerre-roulant"
+  },
+  {
+   "niveau": 50,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#b6b0bc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#b6b0bc"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.592,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#5b6fd6",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.52,
+    -0.328
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#5b6fd6",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.448,
+    -0.394
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#5b6fd6",
+   "rot": [
+    -70,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.098,
+    0.714,
+    0.562
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.536
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#b6b0bc",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.632,
+    -0.676
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#5b6fd6",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.903,
+    0.354
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.963,
+    0.414
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.963,
+    0.414
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.963,
+    0.414
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#b6b0bc",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#646167",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#b6b0bc",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#646167",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

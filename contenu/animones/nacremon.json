@@ -1,0 +1,203 @@
+{
+ "numero": 20,
+ "id": "nacremon",
+ "nom": "Nacrémon",
+ "types": [
+  "onde"
+ ],
+ "description": "La perle qu'il cache brille d'une lumière douce. Il ne la montre qu'à ses amis.",
+ "stats": {
+  "pv": 72,
+  "atq": 56,
+  "def": 90,
+  "vit": 44
+ },
+ "capture": 70,
+ "xp": 140,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 16,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 24,
+   "id": "grand-remous"
+  },
+  {
+   "niveau": 30,
+   "id": "ronron"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#9ccce4"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.78,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#9ccce4",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.883,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#9ccce4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    0.165
+   ],
+   "taille": [
+    0.224,
+    0.24,
+    0.15
+   ],
+   "couleur": "#fce4e4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.914,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.909,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.944,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.831,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.144,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#56707d",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.304,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#9ccce4",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

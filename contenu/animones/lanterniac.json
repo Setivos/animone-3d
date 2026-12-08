@@ -1,0 +1,282 @@
+{
+ "numero": 211,
+ "id": "lanterniac",
+ "nom": "Lanterniac",
+ "types": [
+  "ombre",
+  "flamme"
+ ],
+ "description": "Sa lanterne brille d'une flamme bleue qui ne s'éteint jamais.",
+ "stats": {
+  "pv": 110,
+  "atq": 69,
+  "def": 114,
+  "vit": 64
+ },
+ "capture": 40,
+ "xp": 126,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 1,
+   "id": "cauchemar"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 12,
+   "id": "feu-follet"
+  },
+  {
+   "niveau": 18,
+   "id": "cendres"
+  },
+  {
+   "niveau": 24,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 30,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 38,
+   "id": "brume-noire"
+  },
+  {
+   "niveau": 46,
+   "id": "nuit-sans-fin"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#41415d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#41415d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.02,
+    0.07,
+    0.03
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.206
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.03
+   ],
+   "couleur": "#9affef",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.016,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.03,
+    0.448,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.04,
+    0.014
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.157,
+    0.762,
+    0
+   ],
+   "taille": [
+    0.126,
+    0.196,
+    0.06
+   ],
+   "couleur": "#41415d",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.157,
+    0.752,
+    0.02
+   ],
+   "taille": [
+    0.07,
+    0.126,
+    0.03
+   ],
+   "couleur": "#8a8aa8",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.48,
+    -0.417
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#41415d",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.64,
+    -0.557
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#8a8aa8",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.465,
+    0.69,
+    0
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "couleur": "#9affef",
+   "lumineux": true,
+   "os": "tete"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#242433",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#41415d",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

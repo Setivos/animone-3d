@@ -1,0 +1,216 @@
+{
+ "numero": 426,
+ "id": "angeluxe",
+ "nom": "Angélux",
+ "types": [
+  "lumiere",
+  "douceur"
+ ],
+ "description": "Son chant fait revenir le soleil après l'orage.",
+ "stats": {
+  "pv": 77,
+  "atq": 102,
+  "def": 79,
+  "vit": 59
+ },
+ "capture": 55,
+ "xp": 115,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#e0d8c5"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#e0d8c5",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.069,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.03,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.256,
+    -0.32
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.653,
+    0.02
+   ],
+   "taille": [
+    0.06,
+    0.04,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.653,
+    0.03
+   ],
+   "taille": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.384,
+    0.416,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1036,16 +1036,64 @@
  "taux": 14,
  "rencontres": [
   {
+   "animone": "chauvette",
+   "min": 14,
+   "max": 17,
+   "poids": 38
+  },
+  {
+   "animone": "cristalin",
+   "min": 14,
+   "max": 17,
+   "poids": 30
+  },
+  {
    "animone": "galetou",
    "min": 13,
    "max": 16,
    "poids": 20
   },
   {
+   "animone": "gemmarok",
+   "min": 17,
+   "max": 18,
+   "poids": 8
+  },
+  {
    "animone": "lucioly",
    "min": 14,
    "max": 16,
    "poids": 4
+  },
+  {
+   "animone": "caillounet",
+   "min": 9,
+   "max": 11,
+   "poids": 14
+  },
+  {
+   "animone": "flocounet",
+   "min": 10,
+   "max": 12,
+   "poids": 10
+  },
+  {
+   "animone": "tisonnet",
+   "min": 10,
+   "max": 12,
+   "poids": 8
+  },
+  {
+   "animone": "moussaille",
+   "min": 12,
+   "max": 14,
+   "poids": 5
   }
+ ],
+ "promeneurs": [
+  "chauvette",
+  "cristalin",
+  "galetou",
+  "caillounet"
  ]
 }

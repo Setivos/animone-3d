@@ -1,0 +1,256 @@
+{
+ "numero": 443,
+ "id": "vermisoie",
+ "nom": "Vermisoie",
+ "types": [
+  "feuille",
+  "lumiere"
+ ],
+ "description": "Un ver à soie qui file le fil le plus doux du monde.",
+ "stats": {
+  "pv": 54,
+  "atq": 63,
+  "def": 54,
+  "vit": 35
+ },
+ "capture": 170,
+ "xp": 75,
+ "evolution": {
+  "niveau": 24,
+  "vers": "cocosoie"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "goutte-venin"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "feuille-volante"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 38,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 46,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#fff6ea",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.298,
+    0
+   ],
+   "taille": [
+    0.275,
+    0.035,
+    0.255
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.442,
+    0
+   ],
+   "taille": [
+    0.275,
+    0.035,
+    0.255
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.586,
+    0
+   ],
+   "taille": [
+    0.275,
+    0.035,
+    0.255
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.611,
+    0.19
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.606,
+    0.21
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.107,
+    0.641,
+    0.235
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.529,
+    0.205
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.061,
+    0.86,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#8c8781",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.96,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#c9a0ff",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c8781",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.257,
+    0.44,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fff6ea",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

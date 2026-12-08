@@ -717,10 +717,28 @@
    "poids": 30
   },
   {
+   "animone": "caillounet",
+   "min": 7,
+   "max": 10,
+   "poids": 26
+  },
+  {
    "animone": "pioupette",
    "min": 7,
    "max": 10,
    "poids": 22
+  },
+  {
+   "animone": "plumin",
+   "min": 7,
+   "max": 10,
+   "poids": 18
   }
+ ],
+ "promeneurs": [
+  "galetou",
+  "caillounet",
+  "pioupette",
+  "plumin"
  ]
 }

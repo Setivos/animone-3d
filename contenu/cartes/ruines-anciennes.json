@@ -4535,9 +4535,40 @@
  ],
  "ambiance": "jour",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "sphinxou",
+   "min": 27,
+   "max": 30,
+   "poids": 30
+  },
+  {
+   "animone": "dragonneau",
+   "min": 27,
+   "max": 30,
+   "poids": 26
+  },
+  {
+   "animone": "abeillette",
+   "min": 27,
+   "max": 30,
+   "poids": 22
+  },
+  {
+   "animone": "truffinet",
+   "min": 27,
+   "max": 30,
+   "poids": 18
+  }
+ ],
  "depart": [
   18.0,
   17.0
+ ],
+ "promeneurs": [
+  "sphinxou",
+  "dragonneau",
+  "abeillette",
+  "truffinet"
  ]
 }

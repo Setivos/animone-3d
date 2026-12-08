@@ -4419,9 +4419,40 @@
  ],
  "ambiance": "marais",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "bambouli",
+   "min": 31,
+   "max": 34,
+   "poids": 30
+  },
+  {
+   "animone": "flocapin",
+   "min": 31,
+   "max": 34,
+   "poids": 26
+  },
+  {
+   "animone": "tortumousse",
+   "min": 31,
+   "max": 34,
+   "poids": 22
+  },
+  {
+   "animone": "sakurette",
+   "min": 31,
+   "max": 34,
+   "poids": 18
+  }
+ ],
  "depart": [
   18.0,
   15.0
+ ],
+ "promeneurs": [
+  "bambouli",
+  "flocapin",
+  "tortumousse",
+  "sakurette"
  ]
 }

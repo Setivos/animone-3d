@@ -4827,9 +4827,40 @@
  ],
  "ambiance": "volcan",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "salamiel",
+   "min": 29,
+   "max": 32,
+   "poids": 30
+  },
+  {
+   "animone": "lanternou",
+   "min": 29,
+   "max": 32,
+   "poids": 26
+  },
+  {
+   "animone": "truffinet",
+   "min": 29,
+   "max": 32,
+   "poids": 22
+  },
+  {
+   "animone": "sphinxou",
+   "min": 29,
+   "max": 32,
+   "poids": 18
+  }
+ ],
  "depart": [
   18.0,
   24.0
+ ],
+ "promeneurs": [
+  "salamiel",
+  "lanternou",
+  "truffinet",
+  "sphinxou"
  ]
 }

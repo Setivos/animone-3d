@@ -1,0 +1,247 @@
+{
+ "numero": 18,
+ "id": "lunaton",
+ "nom": "Lunaton",
+ "types": [
+  "douceur",
+  "lumiere"
+ ],
+ "description": "On raconte qu'il descend de la lune les soirs de pleine lune. Le voir porte bonheur.",
+ "stats": {
+  "pv": 64,
+  "atq": 70,
+  "def": 60,
+  "vit": 80
+ },
+ "capture": 25,
+ "xp": 160,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "regard-mignon"
+  },
+  {
+   "niveau": 10,
+   "id": "ronron"
+  },
+  {
+   "niveau": 16,
+   "id": "rayon-de-lune"
+  },
+  {
+   "niveau": 20,
+   "id": "berceuse"
+  },
+  {
+   "niveau": 24,
+   "id": "bond-joyeux"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#fcfce4",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.105,
+    0.473,
+    0.242
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#8484b4",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.095,
+    0.577,
+    0.242
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#8484b4",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.171,
+    0.549,
+    0.242
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#8484b4",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.198,
+    0.461,
+    0.242
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#8484b4",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.611,
+    0.19
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.104,
+    0.636,
+    0.22
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.529,
+    0.205
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.081,
+    0.92,
+    -0.02
+   ],
+   "taille": [
+    0.06,
+    0.2,
+    0.04
+   ],
+   "couleur": "#fcfce4",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.081,
+    0.92,
+    0.01
+   ],
+   "taille": [
+    0.03,
+    0.14,
+    0.02
+   ],
+   "couleur": "#9c9ce4",
+   "rot": [
+    0,
+    0,
+    -8
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b8b7d",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.257,
+    0.44,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fcfce4",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -3479,9 +3479,52 @@
  ],
  "ambiance": "jour",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "papillonette",
+   "min": 17,
+   "max": 20,
+   "poids": 30
+  },
+  {
+   "animone": "spectrou",
+   "min": 17,
+   "max": 20,
+   "poids": 26
+  },
+  {
+   "animone": "cocciboule",
+   "min": 17,
+   "max": 20,
+   "poids": 22
+  },
+  {
+   "animone": "griffonnet",
+   "min": 17,
+   "max": 20,
+   "poids": 18
+  },
+  {
+   "animone": "serrinou",
+   "min": 17,
+   "max": 21,
+   "poids": 20
+  },
+  {
+   "animone": "vermisoie",
+   "min": 17,
+   "max": 21,
+   "poids": 18
+  }
+ ],
  "depart": [
   16.0,
   14.0
+ ],
+ "promeneurs": [
+  "papillonette",
+  "spectrou",
+  "cocciboule",
+  "serrinou"
  ]
 }

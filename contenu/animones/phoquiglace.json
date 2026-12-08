@@ -1,0 +1,164 @@
+{
+ "numero": 356,
+ "id": "phoquiglace",
+ "nom": "Phoquiglace",
+ "types": [
+  "givre",
+  "douceur"
+ ],
+ "description": "Il dort sur la banquise et ronfle des flocons.",
+ "stats": {
+  "pv": 97,
+  "atq": 70,
+  "def": 109,
+  "vit": 56
+ },
+ "capture": 55,
+ "xp": 122,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "flocon"
+  },
+  {
+   "niveau": 1,
+   "id": "miroir-de-glace"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "eclat-de-glace"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 38,
+   "id": "patinage"
+  },
+  {
+   "niveau": 46,
+   "id": "zero-absolu"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.36,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#d1d8e0",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.511,
+    0.19
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.104,
+    0.536,
+    0.22
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.429,
+    0.205
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.244,
+    0.48,
+    -0.02
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.08
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.288,
+    -0.325
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.12
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  }
+ ],
+ "genere": true
+}

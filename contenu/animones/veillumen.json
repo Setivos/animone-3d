@@ -1,0 +1,202 @@
+{
+ "numero": 256,
+ "id": "veillumen",
+ "nom": "Veillumen",
+ "types": [
+  "lumiere",
+  "ombre"
+ ],
+ "description": "Il garde la lumière allumée pour les enfants qui ont peur du noir.",
+ "stats": {
+  "pv": 88,
+  "atq": 81,
+  "def": 71,
+  "vit": 73
+ },
+ "capture": 60,
+ "xp": 108,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "fil-electrique"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 38,
+   "id": "eclair-petillant"
+  },
+  {
+   "niveau": 46,
+   "id": "tonnerre-roulant"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#35335d"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#35335d",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.069,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.03,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.376,
+    -0.39
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#35335d",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.536,
+    -0.53
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fff3a8",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.484,
+    0.53,
+    0
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true,
+   "os": "tete"
+  }
+ ],
+ "genere": true
+}

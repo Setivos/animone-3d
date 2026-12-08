@@ -1,0 +1,356 @@
+{
+ "numero": 241,
+ "id": "tempestator",
+ "nom": "Tempestator",
+ "types": [
+  "etincelle",
+  "metal"
+ ],
+ "description": "Il appelle l'orage en levant son antenne.",
+ "stats": {
+  "pv": 104,
+  "atq": 69,
+  "def": 117,
+  "vit": 63
+ },
+ "capture": 40,
+ "xp": 126,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 7,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 12,
+   "id": "fil-electrique"
+  },
+  {
+   "niveau": 18,
+   "id": "aimantation"
+  },
+  {
+   "niveau": 24,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 30,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 38,
+   "id": "eclair-petillant"
+  },
+  {
+   "niveau": 40,
+   "id": "lame-d-acier"
+  },
+  {
+   "niveau": 46,
+   "id": "tonnerre-roulant"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#e0be41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.923,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#e0be41"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.139,
+    0.316,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.11,
+    0.381,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.023,
+    0.421,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.954,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.949,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#5ab0ff",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.984,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.871,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.846,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.432,
+    -0.368
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.512,
+    -0.418
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.592,
+    -0.468
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    1.245,
+    0.05
+   ],
+   "taille": [
+    0.012,
+    0.16,
+    0.012
+   ],
+   "couleur": "#7b6824"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    1.335,
+    0.05
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.443,
+    0.542,
+    -0.05
+   ],
+   "taille": [
+    0.12,
+    0.02,
+    0.1
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#7b6824",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#e0be41",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

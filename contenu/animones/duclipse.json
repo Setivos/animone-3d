@@ -1,0 +1,325 @@
+{
+ "numero": 229,
+ "id": "duclipse",
+ "nom": "Duclipse",
+ "types": [
+  "ombre",
+  "brise"
+ ],
+ "description": "Le grand-duc de la nuit. Il sait tout ce qui se passe dans la forêt.",
+ "stats": {
+  "pv": 101,
+  "atq": 101,
+  "def": 82,
+  "vit": 81
+ },
+ "capture": 40,
+ "xp": 126,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 1,
+   "id": "cauchemar"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "feu-follet"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage"
+  },
+  {
+   "niveau": 24,
+   "id": "rafale"
+  },
+  {
+   "niveau": 30,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 38,
+   "id": "brume-noire"
+  },
+  {
+   "niveau": 46,
+   "id": "nuit-sans-fin"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#5d4f6b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#5d4f6b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.569,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.604,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.458,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.05
+   ],
+   "taille": [
+    0.03,
+    0.16,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.11
+   ],
+   "taille": [
+    0.03,
+    0.13,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.782,
+    -0.17
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.36,
+    -0.347
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#c4b8d0"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.825,
+    0
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.422,
+    0.51,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#c4b8d0",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#332b3b",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -3430,9 +3430,52 @@
  ],
  "ambiance": "jour",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "sablinot",
+   "min": 33,
+   "max": 36,
+   "poids": 30
+  },
+  {
+   "animone": "golemou",
+   "min": 33,
+   "max": 36,
+   "poids": 26
+  },
+  {
+   "animone": "zenkaillou",
+   "min": 33,
+   "max": 36,
+   "poids": 22
+  },
+  {
+   "animone": "cristalin",
+   "min": 33,
+   "max": 36,
+   "poids": 18
+  },
+  {
+   "animone": "moufflet",
+   "min": 33,
+   "max": 36,
+   "poids": 15
+  },
+  {
+   "animone": "paonbelle",
+   "min": 33,
+   "max": 37,
+   "poids": 16
+  }
+ ],
  "depart": [
   15.0,
   14.0
+ ],
+ "promeneurs": [
+  "sablinot",
+  "golemou",
+  "zenkaillou",
+  "cristalin"
  ]
 }

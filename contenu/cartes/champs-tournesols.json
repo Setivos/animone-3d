@@ -4536,14 +4536,44 @@
    "poids": 30
   },
   {
+   "animone": "mouettine",
+   "min": 15,
+   "max": 18,
+   "poids": 26
+  },
+  {
+   "animone": "cocciboule",
+   "min": 15,
+   "max": 18,
+   "poids": 22
+  },
+  {
    "animone": "zapinou",
    "min": 15,
    "max": 18,
    "poids": 18
+  },
+  {
+   "animone": "pissenlune",
+   "min": 15,
+   "max": 19,
+   "poids": 18
+  },
+  {
+   "animone": "bobinou",
+   "min": 15,
+   "max": 19,
+   "poids": 12
   }
  ],
  "depart": [
   18.0,
   15.0
+ ],
+ "promeneurs": [
+  "trefflin",
+  "mouettine",
+  "cocciboule",
+  "zapinou"
  ]
 }

@@ -1,0 +1,199 @@
+{
+ "numero": 323,
+ "id": "corallin",
+ "nom": "Corallin",
+ "types": [
+  "onde",
+  "lumiere"
+ ],
+ "description": "Un petit corail rose qui danse avec le courant.",
+ "stats": {
+  "pv": 63,
+  "atq": 60,
+  "def": 47,
+  "vit": 47
+ },
+ "capture": 170,
+ "xp": 80,
+ "evolution": {
+  "niveau": 40,
+  "vers": "corallume"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "hydro-canon"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#ff8fa8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.454,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.449,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.484,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.363,
+    0.228
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.725,
+    0.0
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.725,
+    -0.03
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.725,
+    -0.06
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "lumineux": true
+  }
+ ],
+ "genere": true
+}

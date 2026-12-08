@@ -1,0 +1,287 @@
+{
+ "numero": 392,
+ "id": "cocogeant",
+ "nom": "Cocogéant",
+ "types": [
+  "feuille",
+  "caillou"
+ ],
+ "description": "Un palmier géant qui marche lentement sur la plage.",
+ "stats": {
+  "pv": 120,
+  "atq": 74,
+  "def": 126,
+  "vit": 65
+ },
+ "capture": 40,
+ "xp": 141,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "goutte-venin"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "feuille-volante"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "gemme-eclat"
+  },
+  {
+   "niveau": 30,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 38,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 46,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.56,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#794f33"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    1.043,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#794f33"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    1.074,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    1.099,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.991,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.542,
+    -0.348
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#794f33"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.592,
+    -0.398
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#794f33"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.642,
+    -0.448
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#794f33"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.692,
+    -0.448
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#794f33"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.742,
+    -0.448
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#794f33"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    1.345,
+    0.05
+   ],
+   "taille": [
+    0.02,
+    0.08,
+    0.02
+   ],
+   "couleur": "#3f8a35"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.06,
+    1.415,
+    0.05
+   ],
+   "taille": [
+    0.09,
+    0.03,
+    0.05
+   ],
+   "couleur": "#5aa83a",
+   "rot": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.153,
+    0.13,
+    0
+   ],
+   "taille": [
+    0.05,
+    0.26,
+    0.05
+   ],
+   "couleur": "#794f33",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.03,
+    0.04
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#432b1c",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.54,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#794f33",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,281 @@
+{
+ "numero": 2,
+ "id": "florapin",
+ "nom": "Florapin",
+ "types": [
+  "feuille"
+ ],
+ "description": "Partout où il sautille, des fleurs poussent. Son écharpe de feuilles sent bon le printemps.",
+ "stats": {
+  "pv": 66,
+  "atq": 66,
+  "def": 70,
+  "vit": 62
+ },
+ "capture": 45,
+ "xp": 142,
+ "evolution": {
+  "niveau": 34,
+  "vers": "sylvaroi"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "feuille-volante"
+  },
+  {
+   "niveau": 1,
+   "id": "racine-caline"
+  },
+  {
+   "niveau": 13,
+   "id": "pluie-de-petales"
+  },
+  {
+   "niveau": 18,
+   "id": "poudre-dodo"
+  },
+  {
+   "niveau": 20,
+   "id": "ronron"
+  },
+  {
+   "niveau": 26,
+   "id": "tempete-florale"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#fce4b4",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.963,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#fce4b4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.43,
+    0.138
+   ],
+   "taille": [
+    0.189,
+    0.27,
+    0.125
+   ],
+   "couleur": "#546c24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.994,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.989,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    1.024,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.911,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.13,
+    1.225,
+    0.09
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#546c24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    1.272,
+    0.09
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#546c24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    1.254,
+    0.09
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#546c24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    1.195,
+    0.09
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#546c24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    1.177,
+    0.09
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#546c24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    1.225,
+    0.1
+   ],
+   "taille": [
+    0.025,
+    0.025,
+    0.015
+   ],
+   "couleur": "#9cb43c"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b7d63",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.257,
+    0.44,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fce4b4",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

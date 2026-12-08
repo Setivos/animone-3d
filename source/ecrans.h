@@ -54,8 +54,8 @@ static void titreMaj(float dt) {
     /* les animations : celui qu'on regarde saute de joie, puis attend */
     for (int i = 0; i < 3; i++) {
         int e = espIdx(departs(i)); if (e < 0) continue;
-        if (i == T.choix && T.choix != T.choixAvant) lecteurRelancer(&T.lect[i], &ESP[e].modele, "saut-de-joie");
-        if (lecteurFini(&T.lect[i], &ESP[e].modele)) lecteurJouer(&T.lect[i], &ESP[e].modele, "attente");
+        if (i == T.choix && T.choix != T.choixAvant) lecteurRelancer(&T.lect[i], &espece(e)->modele, "saut-de-joie");
+        if (lecteurFini(&T.lect[i], &espece(e)->modele)) lecteurJouer(&T.lect[i], &espece(e)->modele, "attente");
         lecteurAvancer(&T.lect[i], dt);
     }
     T.choixAvant = T.choix;
@@ -80,9 +80,9 @@ static void titreDessiner3D(void) {
     for (int i = 0; i < 3; i++) {
         int e = espIdx(departs(i)); if (e < 0) continue;
         float k = (i == T.choix ? 1.25f : 0.95f) * ESP[e].echelle, rot = i == T.choix ? T.t * 1.2f : 0.25f * (1 - i);
-        float saut = i == T.choix && !ESP[e].modele.peau ? fabsf(sinf(T.t * 3)) * 0.12f : 0;
+        float saut = i == T.choix && !espece(e)->modele.peau ? fabsf(sinf(T.t * 3)) * 0.12f : 0;
         V3 p = v3((i - 1) * esp, saut, 0);
-        dessinerEspece(&ESP[e], m4mul(m4trans(p), m4mul(m4rotY(rot), m4echelle(v3(k, k, k)))), &T.lect[i], 0, 1, 1, 1, 1);
+        dessinerEspece(espece(e), m4mul(m4trans(p), m4mul(m4rotY(rot), m4echelle(v3(k, k, k)))), &T.lect[i], 0, 1, 1, 1, 1);
         dessinerOmbre(v3(p.x, 0, 0), 0.5f * k);
     }
 }
@@ -106,7 +106,7 @@ static void titreDessiner2D(void) {
     }
     texteC("Choisis ton premier Animone", ECR_L / 2, 26 * ECH, 38 * ECH, C4(0xffffff, 1));
     int e = espIdx(departs(T.choix)); if (e < 0) return;
-    Espece *s = &ESP[e];
+    Espece *s = espece(e);
     float w = 640 * ECH, h = 150 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H - h - 24 * ECH;
     panneau(x, y, w, h);
     texte(s->nom, x + 26 * ECH, y + 16 * ECH, 34 * ECH, C4(0x2b2236, 1));
@@ -136,7 +136,7 @@ static int iconesEcrire(const char *dossier) {
     unsigned char *px = (unsigned char *)malloc((size_t)T_ICONE * T_ICONE * 4), *ligne = (unsigned char *)malloc((size_t)T_ICONE * 4);
     int n = 0;
     for (int i = 0; i < NESP; i++) {
-        Espece *e = &ESP[i]; if (!e->modele.mesh.n) continue;
+        Espece *e = espece(i); if (!e->modele.mesh.n) { especeOublier(e); continue; }
         glViewport(0, 0, T_ICONE, T_ICONE); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         V3 oeil = v3(1.25f, 1.05f, 2.7f), cible = v3(0, 0.6f, 0);
         scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(34 * PI / 180, 1, 0.1f, 20), oeil, &a);
@@ -150,6 +150,7 @@ static int iconesEcrire(const char *dossier) {
         }
         char p[700]; snprintf(p, sizeof p, "%.600s/%.31s.png", dossier, e->id);
         if (stbi_write_png(p, T_ICONE, T_ICONE, 4, px, T_ICONE * 4)) n++; else SDL_Log("icône %s : écriture impossible", p);
+        especeOublier(e);
     }
     free(px); free(ligne);
     glBindFramebuffer(GL_FRAMEBUFFER, 0); glDeleteFramebuffers(1, &fbo); glDeleteRenderbuffers(1, &prof); glDeleteTextures(1, &tex);

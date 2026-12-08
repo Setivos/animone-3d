@@ -156,5 +156,7 @@ for nom in noms:
     if depart: out['depart'] = depart
     if interieur: out['interieur'] = True; out['mur'] = props.get('mur', '#efe0c4')
     if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]
+    elif rencontres:    # ailleurs : quelques-uns des Animones qu'on y rencontre se promènent (4 au plus)
+        out['promeneurs'] = list(dict.fromkeys(r['animone'] for r in sorted(rencontres, key=lambda r: -r['poids'])))[:4]
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')

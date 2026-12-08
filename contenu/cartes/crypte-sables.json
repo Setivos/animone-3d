@@ -1338,9 +1338,40 @@
  ],
  "ambiance": "grotte",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "lanternou",
+   "min": 34,
+   "max": 37,
+   "poids": 30
+  },
+  {
+   "animone": "sphinxou",
+   "min": 34,
+   "max": 37,
+   "poids": 26
+  },
+  {
+   "animone": "salamiel",
+   "min": 34,
+   "max": 37,
+   "poids": 22
+  },
+  {
+   "animone": "truffinet",
+   "min": 34,
+   "max": 37,
+   "poids": 18
+  }
+ ],
  "depart": [
   11.0,
   11.0
+ ],
+ "promeneurs": [
+  "lanternou",
+  "sphinxou",
+  "salamiel",
+  "truffinet"
  ]
 }

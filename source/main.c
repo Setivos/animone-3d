@@ -55,7 +55,7 @@ static int autotestNas(const char *test) {
     if (!horsLigne) {
         verifier(NAS.etat == NAS_A_JOUR && NAS.telecharges == NAS.fichiers && NAS.fichiers > 20, "tout le contenu est téléchargé depuis le NAS");
         verifier(change, "le jeu lit le contenu du NAS (jeu.json changé sur le serveur)");
-        verifier(NESP >= 5 && ESP[0].modele.mesh.n > 0, "les Animones et leurs modèles 3D viennent du NAS");
+        verifier(NESP >= 5 && espece(0)->modele.mesh.n > 0, "les Animones et leurs modèles 3D viennent du NAS");
         nasSynchro(NULL);
         verifier(NAS.etat == NAS_A_JOUR && NAS.telecharges == 0, "au lancement suivant, rien à retélécharger");
     } else {
@@ -107,7 +107,7 @@ int main(int argc, char **argv) {
         if (dt > 0.05f || AUTOTEST) dt = AUTOTEST ? 1 / 30.f : 0.05f;
         TEMPS += dt; images++;
         { float vrai = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); avant0 = maint; if (vrai > 0) IPS = IPS ? IPS * 0.9f + 0.1f / vrai : 1 / vrai; }
-        STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS);
+        STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS); IMAGE_NO++;
         if (AUTOTEST && autotestMaj(dt)) break;
         if (IN.mesures) MESURES = !MESURES;
         SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
@@ -122,6 +122,7 @@ int main(int argc, char **argv) {
         else combatDessiner3D();
         if (AUTOTEST && AT.planche == 1) autotestPlanche();
         if (AUTOTEST && AT.planche == 2) autotestEffets();
+        if (AUTOTEST && AT.planche == 3) autotestGeneres();
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
         else if (ETAT == E_MONDE) mondeDessiner2D();

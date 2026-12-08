@@ -1,0 +1,249 @@
+{
+ "numero": 10,
+ "id": "laindoux",
+ "nom": "Laindoux",
+ "types": [
+  "douceur"
+ ],
+ "description": "Les étoiles de ses cornes brillent la nuit pour rassurer les plus petits.",
+ "stats": {
+  "pv": 80,
+  "atq": 60,
+  "def": 70,
+  "vit": 48
+ },
+ "capture": 75,
+ "xp": 128,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "roule-boule"
+  },
+  {
+   "niveau": 1,
+   "id": "ronron"
+  },
+  {
+   "niveau": 17,
+   "id": "calinou"
+  },
+  {
+   "niveau": 24,
+   "id": "bond-joyeux"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#fce4e4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.843,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#fce4e4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.097,
+    0.16,
+    0.085
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#e0c4e0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.105,
+    0.16,
+    0.268
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#e0c4e0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.157,
+    0.16,
+    -0.199
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#e0c4e0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.264,
+    0.16,
+    -0.223
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#e0c4e0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.874,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    0.899,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.791,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.07,
+    1.135,
+    0.03
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    1.165,
+    0.03
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.07,
+    1.135,
+    0.03
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b7d7d",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fce4e4",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,261 @@
+{
+ "numero": 155,
+ "id": "rouillot",
+ "nom": "Rouillot",
+ "types": [
+  "metal",
+  "caillou"
+ ],
+ "description": "Il a dormi sous la pluie trop longtemps : il est tout rouillé, mais très gentil.",
+ "stats": {
+  "pv": 56,
+  "atq": 41,
+  "def": 64,
+  "vit": 38
+ },
+ "capture": 180,
+ "xp": 70,
+ "evolution": {
+  "niveau": 22,
+  "vers": "rouillard"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#b0705a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.103,
+    0.238,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#462d24",
+   "rot": [
+    0,
+    0,
+    18.6
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.189,
+    0.492,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#462d24",
+   "rot": [
+    0,
+    0,
+    7.4
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.058,
+    0.422,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#462d24",
+   "rot": [
+    0,
+    0,
+    -35.3
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0
+   ],
+   "taille": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "couleur": "#b0705a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0.03
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.02
+   ],
+   "couleur": "#e8c0a0",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#613e32",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#b0705a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

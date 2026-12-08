@@ -1,0 +1,229 @@
+{
+ "numero": 33,
+ "id": "caillounet",
+ "nom": "Caillounet",
+ "types": [
+  "caillou"
+ ],
+ "description": "Un petit galet avec une pousse sur la tête. Il dort au soleil toute la journée.",
+ "stats": {
+  "pv": 48,
+  "atq": 46,
+  "def": 66,
+  "vit": 20
+ },
+ "capture": 200,
+ "xp": 52,
+ "evolution": {
+  "niveau": 18,
+  "vers": "rocaillon"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 8,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 14,
+   "id": "roule-boule"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#b49c9c"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.086,
+    0.451,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#483e3e",
+   "rot": [
+    0,
+    0,
+    -4.1
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.045,
+    0.3,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#483e3e",
+   "rot": [
+    0,
+    0,
+    -8.9
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.094,
+    0.491,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#483e3e",
+   "rot": [
+    0,
+    0,
+    -39.5
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.103,
+    0.644,
+    0.221
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#635656",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#b49c9c",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -31,7 +31,7 @@ static void promeneursPlacer(float jx, float jz) {
 }
 static void promeneursMaj(float dt) {
     for (int i = 0; i < NPROM; i++) {
-        Promeneur *p = &PROM[i]; Modele *mo = &ESP[p->esp].modele;
+        Promeneur *p = &PROM[i]; Modele *mo = &espece(p->esp)->modele;
         float dx = p->but.x - p->x, dz = p->but.z - p->z, d = sqrtf(dx * dx + dz * dz);
         int marche = 0;
         if (p->pause > 0) p->pause -= dt;
@@ -54,7 +54,7 @@ static void promeneursMaj(float dt) {
 }
 static void promeneursDessiner(void) {
     for (int i = 0; i < NPROM; i++) {
-        Promeneur *p = &PROM[i]; Espece *e = &ESP[p->esp];
+        Promeneur *p = &PROM[i]; Espece *e = espece(p->esp);
         float k = 0.62f * e->echelle, y = hauteurSol(p->x, p->z);
         if (!boiteVisible(v3(p->x - .5f, y, p->z - .5f), v3(p->x + .5f, y + 1.2f * k + .2f, p->z + .5f))) continue;
         V3 s = v3(p->x, y, p->z);

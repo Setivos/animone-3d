@@ -129,7 +129,7 @@ static void mondeMaj(float dt) {
     M.y = physHauteur(M.y, M.x, M.z, dt);
     promeneursMaj(dt);
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
-        int t = premierDebout(); Modele *mo = &ESP[P.equipe[t < 0 ? 0 : t].esp].modele;
+        int t = premierDebout(); Modele *mo = &espece(P.equipe[t < 0 ? 0 : t].esp)->modele;
         lecteurJouer(&M.suivLect, mo, M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
         lecteurAvancer(&M.suivLect, dt);
     }
@@ -171,7 +171,7 @@ static void mondeDessiner3D(void) {
     promeneursDessiner();
     int t = premierDebout(); if (t < 0) t = 0;
     if (P.n) {
-        Espece *e = &ESP[P.equipe[t].esp]; float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
+        Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
         V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z);
         dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
         dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);

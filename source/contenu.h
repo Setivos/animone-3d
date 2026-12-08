@@ -4,7 +4,7 @@
 
 #define MAX_TYPES 16
 #define MAX_ATT 256
-#define MAX_ESP 32
+#define MAX_ESP 480       /* les 461 Animones d'Animone 2D */
 typedef struct { char id[24], nom[32]; V3 couleur; } Type;
 typedef struct { char id[32], nom[40], type[24], effet[16], desc[140], anim[20]; int puissance, precision, chance, prio; } Attaque;   /* anim : l'effet visuel (effets.h) */
 typedef struct { int niveau, att; } AttNiveau;
@@ -15,6 +15,7 @@ typedef struct {
     float echelle; Modele modele;
     Image image;            /* animones2d/<id>.png : le repli 2D si le modèle manque (et plus tard les icônes) */
     int glb, triangles;     /* modèle lu dans animones3d/<id>.glb (sinon : formes simples du .json) */
+    int charge; unsigned vu; /* le modèle et l'image ne sont lus qu'à la demande (espece()), et oubliés s'ils ne servent plus */
 } Espece;
 
 static Type TYPES[MAX_TYPES]; static int NTYPES;
@@ -63,6 +64,45 @@ static void construireModele(Constr *c, cJSON *modele, M4 base) {
             else cSphere(c, m, col, lum, 12, 8);
         }
     }
+}
+
+/* ---- les modèles à la demande : 461 Animones ne tiennent pas tous en mémoire (Switch) ----
+   espece(i) lit le modèle (animones3d/<id>.glb, sinon les formes simples du .json) et l'image 2D la première fois ;
+   au-delà de ESP_GARDES modèles lus, celui qui n'a pas servi depuis le plus longtemps est oublié. */
+#define ESP_GARDES 24
+static unsigned IMAGE_NO = 10;       /* le numéro de l'image en cours (main.c) */
+static int ESP_LUS;
+static void especeOublier(Espece *e) {
+    if (!e->charge) return;
+    modeleLiberer(&e->modele); if (e->image.tex) glDeleteTextures(1, &e->image.tex);
+    memset(&e->image, 0, sizeof e->image); e->charge = 0; e->glb = 0; e->triangles = 0; ESP_LUS--;
+}
+static void especeLire(Espece *e) {
+    while (ESP_LUS >= ESP_GARDES) {        /* de la place : on oublie les plus anciens qui n'ont pas servi ces 2 dernières images */
+        Espece *vieux = NULL;
+        for (int i = 0; i < NESP; i++) if (ESP[i].charge && ESP[i].vu + 2 < IMAGE_NO && (!vieux || ESP[i].vu < vieux->vu)) vieux = &ESP[i];
+        if (!vieux) break;
+        especeOublier(vieux);
+    }
+    char g[96]; snprintf(g, sizeof g, "animones3d/%s.glb", e->id);
+    e->triangles = modeleCharger(g, &e->modele); e->glb = e->triangles > 0;
+    if (!e->glb) {
+        snprintf(g, sizeof g, "animones/%s.json", e->id); cJSON *j = lireJSON(g);
+        if (j && cJSON_GetArraySize(cJSON_GetObjectItem(j, "modele")) > 0) {
+            Constr c = {0}; construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->triangles = c.n / 3; e->modele.mesh = envoyer(&c);
+        }
+        cJSON_Delete(j);
+    }
+    snprintf(g, sizeof g, "animones2d/%s.png", e->id); e->image = imageCharger(g);
+    if (!e->modele.mesh.n && !e->image.tex) SDL_Log("%s : ni modèle 3D, ni image 2D", e->id);
+    e->charge = 1; ESP_LUS++;
+}
+static Espece *espece(int i) {
+    if (i < 0 || i >= NESP) i = 0;
+    Espece *e = &ESP[i];
+    if (!e->charge) especeLire(e);
+    e->vu = IMAGE_NO;
+    return e;
 }
 
 /* un Animone dans la scène : son modèle 3D, sinon son image 2D sur un panneau (repli), à la place et à la taille de m */
@@ -114,20 +154,11 @@ static void contenuCharger(void) {
                 int k = attIdx(jstr(a, "id", "")); if (k < 0) continue;
                 e->att[e->natt].niveau = (int)jnum(a, "niveau", 1); e->att[e->natt].att = k; e->natt++;
             }
-            /* le modèle : animones3d/<id>.glb, sinon les formes simples du .json */
-            char g[80]; snprintf(g, sizeof g, "animones3d/%s.glb", e->id);
-            e->triangles = modeleCharger(g, &e->modele); e->glb = e->triangles > 0;
-            if (!e->glb && cJSON_GetArraySize(cJSON_GetObjectItem(j, "modele")) > 0) {
-                Constr c = {0}; construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->triangles = c.n / 3; e->modele.mesh = envoyer(&c);
-            }
-            snprintf(g, sizeof g, "animones2d/%s.png", e->id); e->image = imageCharger(g);
-            if (!e->modele.mesh.n && !e->image.tex) SDL_Log("%s : ni modèle 3D, ni image 2D", e->id);
             cJSON_Delete(j);
         }
         cJSON_Delete(liste);
     }
     JEU = lireJSON("jeu.json");
     if (!JEU) JEU = cJSON_CreateObject();
-    int nglb = 0, nos = 0; for (int i = 0; i < NESP; i++) { nglb += ESP[i].glb; nos += ESP[i].modele.peau; }
-    SDL_Log("contenu : %d types, %d attaques, %d Animones (%d modèles .glb, %d avec squelette)", NTYPES, NATT, NESP, nglb, nos);
+    SDL_Log("contenu : %d types, %d attaques, %d Animones (modèles lus à la demande)", NTYPES, NATT, NESP);
 }

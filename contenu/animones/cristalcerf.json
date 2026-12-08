@@ -1,0 +1,336 @@
+{
+ "numero": 61,
+ "id": "cristalcerf",
+ "nom": "Cristalcerf",
+ "types": [
+  "givre",
+  "caillou"
+ ],
+ "description": "On dit qu'il fait tomber la première neige de l'hiver.",
+ "stats": {
+  "pv": 96,
+  "atq": 100,
+  "def": 82,
+  "vit": 81
+ },
+ "capture": 45,
+ "xp": 105,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 5,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 10,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 20,
+   "id": "vague-de-givre"
+  },
+  {
+   "niveau": 25,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 30,
+   "id": "banquise"
+  },
+  {
+   "niveau": 34,
+   "id": "blizzard"
+  },
+  {
+   "niveau": 40,
+   "id": "geyser"
+  },
+  {
+   "niveau": 50,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.52,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#a8c8dc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.78,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#a8c8dc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.809,
+    0.532
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.098,
+    0.834,
+    0.562
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.732,
+    0.546
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.132,
+    0.967,
+    0.354
+   ],
+   "taille": [
+    0.126,
+    0.196,
+    0.06
+   ],
+   "couleur": "#a8c8dc",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.132,
+    0.957,
+    0.374
+   ],
+   "taille": [
+    0.07,
+    0.126,
+    0.03
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.592,
+    -0.536
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#a8c8dc",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.752,
+    -0.676
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    1.043,
+    0.354
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#8fb6ff",
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    1.043,
+    0.324
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.04
+   ],
+   "couleur": "#8fb6ff",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    1.043,
+    0.294
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#8fb6ff",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.18,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.36,
+    0.06
+   ],
+   "couleur": "#a8c8dc",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#5c6e79",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.18,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.36,
+    0.06
+   ],
+   "couleur": "#a8c8dc",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#5c6e79",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

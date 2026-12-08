@@ -1584,9 +1584,40 @@
  ],
  "ambiance": "nuages",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "chauvette",
+   "min": 44,
+   "max": 47,
+   "poids": 30
+  },
+  {
+   "animone": "nevelou",
+   "min": 44,
+   "max": 47,
+   "poids": 26
+  },
+  {
+   "animone": "cendrillou",
+   "min": 44,
+   "max": 47,
+   "poids": 22
+  },
+  {
+   "animone": "moufflet",
+   "min": 44,
+   "max": 47,
+   "poids": 18
+  }
+ ],
  "depart": [
   12.0,
   12.0
+ ],
+ "promeneurs": [
+  "chauvette",
+  "nevelou",
+  "cendrillou",
+  "moufflet"
  ]
 }
