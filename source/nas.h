@@ -48,7 +48,15 @@ static int nasSynchro(void (*progres)(int, int)) {
     if (!local) local = cJSON_CreateObject();
     cJSON *lf = cJSON_GetObjectItem(local, "fichiers");
     const char *connu = cJSON_GetStringValue(cJSON_GetObjectItem(local, "tout"));
-    char url[600]; snprintf(url, sizeof url, "%s/manifest.json?connu=%s", NAS.adresse, connu && lf ? connu : "");
+#if defined(__SWITCH__)
+    const char *console = "switch";
+#elif defined(__ANDROID__)
+    const char *console = "android";
+#else
+    const char *console = "pc";
+#endif
+    char url[640];                                             /* console et version : pour la page d'admin du NAS */
+    snprintf(url, sizeof url, "%s/manifest.json?connu=%s&console=%s&version=%d", NAS.adresse, connu && lf ? connu : "", console, ANIMONE3D_BUILD);
     unsigned char *d = httpGet(url, NULL, 6);
     cJSON *m = d ? cJSON_Parse((char *)d) : NULL; free(d);
     if (!m) { SDL_Log("NAS %s injoignable : on joue avec la copie gardée", NAS.adresse); cJSON_Delete(local); return NAS.etat = NAS_HORS_LIGNE; }

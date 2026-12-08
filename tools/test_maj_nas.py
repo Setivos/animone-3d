@@ -7,6 +7,7 @@
 2. Un fichier changé à la main sur le NAS est gardé à la Release suivante ; un nouveau fichier arrive.
 3. Un fichier retiré de la Release s'en va du NAS.
 4. Une Release déjà installée ne change rien.
+5. La page d'admin : mot de passe, état, consoles, envoi d'un fichier, retour au fichier de la Release, protection de /maj.
 """
 import io, json, os, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -62,11 +63,55 @@ def installer(base):
         return json.loads(e.read())
 
 
+def admin(base, d, lire):
+    import http.cookiejar
+    pot = http.cookiejar.CookieJar()
+    ouvre = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(pot))
+
+    def api(quoi, corps=None, brut=False, o=ouvre):
+        data = None if corps is None else (corps if brut else json.dumps(corps).encode())
+        try:
+            with o.open(urllib.request.Request(base + '/api/admin/' + quoi, data=data), timeout=30) as f:
+                return f.status, json.loads(f.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read() or b'{}')
+    page = urllib.request.urlopen(base + '/admin').read().decode()
+    verifier('Animone 3D : admin du NAS' in page, 'la page /admin s\'affiche')
+    verifier(api('statut') == (200, {'mdp': False, 'connecte': False}), 'première visite : pas encore de mot de passe')
+    verifier(api('etat')[0] == 401, 'l\'état demande une connexion')
+    verifier(api('motdepasse', {'mdp': '123'})[0] == 400, 'un mot de passe trop court est refusé')
+    verifier(api('motdepasse', {'mdp': 'trefle-42'})[0] == 200 and api('statut')[1]['connecte'], 'choisir le mot de passe connecte')
+    verifier('trefle-42' not in open(os.path.join(d, 'admin.json')).read(), 'le mot de passe est gardé haché')
+    autre = urllib.request.build_opener()
+    verifier(api('motdepasse', {'mdp': 'pirate-99'}, o=autre)[0] == 403, 'un autre navigateur ne peut pas changer le mot de passe')
+    verifier(api('connexion', {'mdp': 'faux-faux'}, o=autre)[0] == 403, 'un mauvais mot de passe est refusé')
+    r = urllib.request.Request(base + '/maj/jeton', data=b'jeton=vole', method='POST')
+    try:
+        autre.open(r, timeout=10)
+    except urllib.error.HTTPError:
+        pass
+    verifier(json.load(open(os.path.join(d, 'maj.json'))).get('jeton', 'jeton-essai') != 'vole', '/maj/jeton demande la connexion une fois le mot de passe choisi')
+    urllib.request.urlopen(base + '/manifest.json?connu=&console=switch&version=7').read()
+    code, e = api('etat')
+    verifier(code == 200 and e['installee'] == 7 and e['build'] == 7, 'l\'état dit la Release installée')
+    verifier(e['etats'].get('change') == 1, 'l\'état compte le fichier changé sur le NAS (a.json)')
+    verifier(any(c['console'] == 'switch' and c['version'] == '7' for c in e['consoles']), 'la console qui a demandé le contenu est listée')
+    verifier(api('envoyer?chemin=animones3d/x.glb', b'glTF-essai', brut=True)[0] == 200 and lire('animones3d/x.glb') == 'glTF-essai', 'envoyer un .glb')
+    verifier(api('envoyer?chemin=a.json', b'{pas du json', brut=True)[0] == 400, 'un JSON invalide est refusé')
+    verifier(api('envoyer?chemin=../serveur3d.py', b'x', brut=True)[0] == 400, 'on ne peut pas écrire hors du contenu')
+    f = {x['chemin']: x['etat'] for x in api('fichiers')[1]['fichiers']}
+    verifier(f.get('animones3d/x.glb') == 'ajoute' and f.get('a.json') == 'change' and f.get('cartes/b.json') == 'release', 'la liste du contenu donne l\'état de chaque fichier')
+    verifier(api('restaurer', {'chemin': 'a.json'})[0] == 200 and lire('a.json') == '{"a": 6}', 'remettre un fichier comme dans la Release')
+    verifier(api('supprimer', {'chemin': 'animones3d/x.glb'})[0] == 200 and not os.path.exists(os.path.join(d, 'contenu', 'animones3d', 'x.glb')), 'supprimer un fichier ajouté')
+    verifier(len(api('etat')[1]['journal']) >= 3, 'le journal raconte ce qui s\'est passé')
+
+
 def main():
     gh = ThreadingHTTPServer(('127.0.0.1', 0), FauxGitHub)
     threading.Thread(target=gh.serve_forever, daemon=True).start()
     d = tempfile.mkdtemp(prefix='animone3d-maj-')
     shutil.copy(os.path.join(RACINE, 'serveur', 'serveur3d.py'), d)
+    shutil.copy(os.path.join(RACINE, 'serveur', 'admin.html'), d)
     os.makedirs(os.path.join(d, 'contenu')); open(os.path.join(d, 'contenu', 'a.json'), 'w').write('{"vieux": 1}')
     port = port_libre(); base = 'http://127.0.0.1:%d' % port
     env = dict(os.environ, ANIMONE3D_MAJ_API='http://127.0.0.1:%d' % gh.server_address[1], ANIMONE3D_MAJ_AUTO='0',
@@ -102,6 +147,7 @@ def main():
         # 4. déjà à jour
         b = installer(base)
         verifier(b.get('nouveau') is False, 'une Release déjà installée ne change rien')
+        admin(base, d, lire)
     finally:
         srv.terminate(); srv.wait(); gh.shutdown(); shutil.rmtree(d, ignore_errors=True)
     print('%d erreur(s)' % ERREURS)
