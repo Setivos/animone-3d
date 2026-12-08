@@ -305,9 +305,11 @@ static int autotestMaj(float dt) {
         if (AT.t > 1.5f) {
             capture("13-repli-2d");
             verifier(ETAT == E_COMBAT && STATS_IMAGE.panneaux >= 1, "un Animone sans modèle apparaît en image 2D en combat");
-            ESP[espIdx("pioupette")].modele.mesh = AT.cache;
-            ETAT = E_MONDE; suivante();
+            suivante();
         }
+        break;
+    case 34: /* la capture est prise à l'image suivante : on attend avant de revenir au monde */
+        if (AT.t > 0.2f) { ESP[espIdx("pioupette")].modele.mesh = AT.cache; ETAT = E_MONDE; suivante(); }
         break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
