@@ -311,6 +311,16 @@ static int autotestMaj(float dt) {
     case 34: /* la capture est prise à l'image suivante : on attend avant de revenir au monde */
         if (AT.t > 0.2f) { ESP[espIdx("pioupette")].modele.mesh = AT.cache; ETAT = E_MONDE; suivante(); }
         break;
+    case 35: { /* les règles d'Animone 2D (regles.h, copie automatique) : mêmes stats, mêmes dégâts */
+        Mon m = P.equipe[0]; Espece *e = &ESP[m.esp];
+        int ok = m.pvmax == reglePv(e->pv, m.niv) && m.atq == regleStat(e->atq, m.niv) && xpPourNiveau(10) == 1000;
+        verifier(ok, "les stats suivent les règles d'Animone 2D (regles.h)");
+        /* quelques valeurs calculées dans Animone 2D : un niveau 5 de base 45 PV, un coup de puissance 40 */
+        int d = (int)regleDegats(5, 40, 10, 10, 1.5f, 2, 0.5f, 0);
+        verifier(reglePv(45, 5) == 21 && regleStat(49, 5) == 9 && d == 14 && fabsf(regleCran(-1) - 2.f / 3) < 1e-6f
+                 && regleXpGagnee(60, 5, 5, 1, 1) == 43 && regleCapture(10, 10, 255, 1) > 0.41f,
+                 "les formules partagées donnent les mêmes nombres qu'Animone 2D");
+        suivante(); break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
