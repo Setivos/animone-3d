@@ -7,3 +7,7 @@ build-android/
 *.map
 animone3d_data/
 __pycache__/
+serveur/consoles.json
+serveur/admin.json
+serveur/maj.json
+serveur/release.zip
