@@ -906,6 +906,30 @@
    "poids": 38
   },
   {
+   "animone": "champichou",
+   "min": 5,
+   "max": 7,
+   "poids": 20
+  },
+  {
+   "animone": "galetou",
+   "min": 5,
+   "max": 8,
+   "poids": 20
+  },
+  {
+   "animone": "goutelette",
+   "min": 5,
+   "max": 8,
+   "poids": 16
+  },
+  {
+   "animone": "zapinou",
+   "min": 6,
+   "max": 8,
+   "poids": 4
+  },
+  {
    "animone": "pioupette",
    "min": 5,
    "max": 6,

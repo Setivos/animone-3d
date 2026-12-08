@@ -21,6 +21,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   refaites par `tools/icones.sh` après un changement de modèle. Les cartes sont découpées en blocs de 8 m (champ de vision).
 - Règles de calcul : `source/regles.h` est une **copie automatique** de celui d'Animone 2D (décision de steve) ;
   ne pas le modifier ici, changer Animone 2D puis lancer `python3 tools/copier_regles.py`.
+- Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
+  Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
 - L'APK est signée avec `android/debug.keystore` (clé de test, mot de passe « android ») pour s'installer par-dessus l'ancienne.
 

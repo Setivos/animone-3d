@@ -825,5 +825,17 @@
  "depart": [
   14.0,
   6.0
+ ],
+ "promeneurs": [
+  "trefflin",
+  "braisou",
+  "bulloutre",
+  "pioupette",
+  "lucioly",
+  "mimouton",
+  "champichou",
+  "zapinou",
+  "goutelette",
+  "galetou"
  ]
 }

@@ -18,6 +18,7 @@ typedef struct {
     Habitant pnj[MAX_PNJ]; int npnj;
     Passage pass[MAX_PASS]; int npass;
     Rencontre renc[MAX_RENC]; int nrenc; int taux;
+    int prom[12], nprom;                 /* les Animones en liberté qui se promènent (« promeneurs », voir promeneurs.h) */
     float departX, departZ; int aDepart;
     Mesh eau;
     Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
@@ -285,6 +286,9 @@ static int carteCharger(const char *id) {
         int e = espIdx(jstr(o, "animone", "")); if (e < 0) continue;
         Rencontre *r = &C.renc[C.nrenc++];
         r->esp = e; r->min = (int)jnum(o, "min", 2); r->max = (int)jnum(o, "max", r->min); r->poids = (int)jnum(o, "poids", 10);
+    }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "promeneurs")) if (C.nprom < 12) {
+        int e = espIdx(cJSON_GetStringValue(o) ? cJSON_GetStringValue(o) : ""); if (e >= 0) C.prom[C.nprom++] = e;
     }
     cJSON *dep = cJSON_GetObjectItem(j, "depart");
     if (cJSON_IsArray(dep)) { C.aDepart = 1; C.departX = (float)cJSON_GetArrayItem(dep, 0)->valuedouble + .5f; C.departZ = (float)cJSON_GetArrayItem(dep, 1)->valuedouble + .5f; }

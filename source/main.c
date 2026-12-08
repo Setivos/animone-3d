@@ -22,6 +22,15 @@
 #include "autotest.h"
 #include "cJSON.c"
 
+/* les mesures à l'écran (bouton « - » sur Switch, F3 sur PC) : pour vérifier les 30 images par seconde sur la console */
+static void mesuresDessiner(void) {
+    char b[160];
+    snprintf(b, sizeof b, "%.0f i/s   %d appels   %d triangles   %d/%d blocs", IPS, STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs);
+    float w = largeurTexte(b, 20 * ECH) + 24 * ECH;
+    rectR(10 * ECH, 10 * ECH, w, 34 * ECH, 10 * ECH, C4(0x000000, 0.55f));
+    texte(b, 22 * ECH, 16 * ECH, 20 * ECH, C4(IPS >= 29 ? 0x9cf08a : 0xff9a76, 1));
+}
+
 /* l'écran pendant que le contenu arrive du NAS */
 static void nasEcran(int i, int n) {
     SDL_Event e; while (SDL_PollEvent(&e)) {}
@@ -86,7 +95,7 @@ int main(int argc, char **argv) {
     if (icones && *icones) { int n = iconesEcrire(icones); SDL_Log("%d icône(s) écrite(s) dans %s", n, icones); SDL_Quit(); return n ? 0 : 1; }
 #endif
     titreEntrer();
-    Uint64 avant = SDL_GetPerformanceCounter();
+    Uint64 avant = SDL_GetPerformanceCounter(), avant0 = avant;
     int images = 0;
     while (!IN.quitter) {
         entreesDebut();
@@ -96,8 +105,10 @@ int main(int argc, char **argv) {
         float dt = (float)(maint - avant) / SDL_GetPerformanceFrequency(); avant = maint;
         if (dt > 0.05f || AUTOTEST) dt = AUTOTEST ? 1 / 30.f : 0.05f;
         TEMPS += dt; images++;
+        { float vrai = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); avant0 = maint; if (vrai > 0) IPS = IPS ? IPS * 0.9f + 0.1f / vrai : 1 / vrai; }
         STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS);
         if (AUTOTEST && autotestMaj(dt)) break;
+        if (IN.mesures) MESURES = !MESURES;
         SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
         glViewport(0, 0, ECR_L, ECR_H);
         debut2D();
@@ -115,6 +126,7 @@ int main(int argc, char **argv) {
         else combatDessiner2D();
         if (M.flash > 0 && ETAT == E_COMBAT) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.flash)); M.flash -= dt * 1.5f; }
         if (M.fondu > 0 && ETAT == E_MONDE) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.fondu)); M.fondu -= dt * 2.5f; }
+        if (MESURES) mesuresDessiner();
         fin2D();
         if (AUTOTEST && AT.attente[0]) { glFinish(); captureFaire(); }
         SDL_GL_SwapWindow(WIN);

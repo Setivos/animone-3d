@@ -24,6 +24,8 @@ COULEURS = {'mamie': ['#ece6dc', '#8c3b34'], 'fille': ['#f1c75a', '#f29ab8'], 'p
 EN_PLUS = {'route-1': [{'animone': 'trefflin', 'min': 3, 'max': 4, 'poids': 8}],
            'bois-luciole': [{'animone': 'pioupette', 'min': 5, 'max': 6, 'poids': 15}, {'animone': 'bulloutre', 'min': 5, 'max': 7, 'poids': 8},
                             {'animone': 'braisou', 'min': 5, 'max': 7, 'poids': 6}]}
+# les Animones en liberté qui se promènent dans la carte (source/promeneurs.h) : à Bourg-Trèfle, les 10 du prototype (Porte A)
+PROMENEURS = {'bourg-trefle': ['trefflin', 'braisou', 'bulloutre', 'pioupette', 'lucioly', 'mimouton', 'champichou', 'zapinou', 'goutelette', 'galetou']}
 SOIGNE = {'Mamie Rose'}        # parler à cet habitant soigne l'équipe
 animones = {f[:-5] for f in os.listdir(os.path.join(RACINE, 'contenu', 'animones')) if f.endswith('.json')}
 
@@ -75,5 +77,6 @@ for nom in noms:
            'decor': decor, 'maisons': maisons, 'habitants': pnj, 'passages': passages,
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
+    if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')

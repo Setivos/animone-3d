@@ -1,0 +1,179 @@
+{
+ "numero": 11,
+ "id": "galetou",
+ "nom": "Galetou",
+ "types": [
+  "caillou"
+ ],
+ "description": "Un galet tout rond qui fait pousser de la mousse sur son dos. Il dort pendant des jours.",
+ "stats": {
+  "pv": 44,
+  "atq": 50,
+  "def": 66,
+  "vit": 22
+ },
+ "capture": 190,
+ "xp": 56,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 13,
+   "id": "roule-boule"
+  },
+  {
+   "niveau": 19,
+   "id": "eboulis"
+  }
+ ],
+ "echelle": 0.9,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.4,
+    0.34,
+    0.36
+   ],
+   "couleur": "#8c8a86"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.36,
+    0.18
+   ],
+   "taille": [
+    0.3,
+    0.24,
+    0.2
+   ],
+   "couleur": "#a19e98"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    -0.03
+   ],
+   "taille": [
+    0.36,
+    0.14,
+    0.32
+   ],
+   "couleur": "#6aa043"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.2,
+    0.7,
+    0.1
+   ],
+   "taille": [
+    0.12,
+    0.07,
+    0.1
+   ],
+   "couleur": "#7cb350",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.8,
+    0
+   ],
+   "taille": [
+    0.02,
+    0.07,
+    0.02
+   ],
+   "couleur": "#3f7a2e"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.05,
+    0.87,
+    0
+   ],
+   "taille": [
+    0.07,
+    0.03,
+    0.05
+   ],
+   "couleur": "#5aa83a",
+   "rot": [
+    0,
+    0,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.12,
+    0.44,
+    0.34
+   ],
+   "taille": [
+    0.06,
+    0.072,
+    0.041999999999999996
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.132,
+    0.465,
+    0.37
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.2,
+    0.06,
+    0.1
+   ],
+   "taille": [
+    0.1,
+    0.07,
+    0.12
+   ],
+   "couleur": "#6f6c68",
+   "miroir": true
+  }
+ ]
+}

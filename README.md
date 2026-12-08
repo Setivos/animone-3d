@@ -9,7 +9,9 @@ viennent de son contenu, passés en 3D.
 - **3 cartes** en 3D, reprises d'Animone : Bourg-Trèfle, Sentier des Pâquerettes (Route 1) et Bois des Lucioles.
   Terrain en blocs avec des hauteurs, mare en creux avec de l'eau qui bouge, arbres, sapins, hautes herbes, fleurs,
   barrières, lampadaires, maisons et laboratoire. On passe d'une carte à l'autre par les chemins.
-- **5 Animones** en modèles 3D (formes simples, faites en code) : Trèflin, Braisou, Bulloutre, Pioupette, Lucioly.
+- **10 Animones** en modèles 3D (formes simples, faites en code) : Trèflin, Braisou, Bulloutre, Pioupette, Lucioly,
+  Mimouton, Champichou, Zapinou, Goutelette, Galetou. Ils s'attrapent tous sur la Route 1 et au Bois des Lucioles.
+- **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte).
   Chaque modèle a **3 niveaux de détail** ; sans modèle 3D, l'Animone s'affiche en **image 2D** (repli 2D).
 - **Cartes découpées en blocs** de 8 m : seuls les blocs dans le champ de la caméra sont dessinés.
 - **Écran titre**, choix du premier Animone parmi les trois de départ.
@@ -34,6 +36,7 @@ viennent de son contenu, passés en 3D.
 | Parler, valider | A | Entrée, Espace | bouton A, toucher |
 | Retour | B | Échap, Retour arrière | toucher en dehors |
 | Menu | + ou X | M ou Tab | bouton Menu |
+| Mesures (images par seconde, dessin) | − | F3 | |
 
 ## Organisation
 
@@ -46,6 +49,7 @@ viennent de son contenu, passés en 3D.
 | `source/image.h` | Images PNG (`stb_image`) et panneaux 2D tournés vers la caméra (repli 2D) |
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
+| `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
@@ -129,3 +133,10 @@ Animone 3D a son propre serveur sur le NAS (`serveur/serveur3d.py`, port 8096, �
 Au lancement, le jeu affiche « Mise à jour du contenu » et ne télécharge que les fichiers qui ont changé ; il en garde
 une copie et, sans NAS, joue avec elle (ou avec le contenu rangé dans le jeu). Installation et réglages : [docs/NAS.md](docs/NAS.md).
 Chaque Release contient `animone3d-nas.zip` (le serveur et le contenu).
+
+## Porte A
+
+Le cahier des charges fixe la Porte A : **Bourg-Trèfle et 10 Animones à 30 images par seconde sur Switch**.
+Le scénario de test place les 10 Animones à l'image dans Bourg-Trèfle (capture `14-porte-a`) et vérifie le budget :
+environ 50 appels de dessin et 42 000 triangles, pour un budget de 300 appels et 150 000 triangles.
+Sur la console, le bouton **−** affiche les images par seconde (en vert à partir de 29) pour la mesure réelle.
