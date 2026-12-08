@@ -9,6 +9,7 @@
 #include "entrees.h"
 #include "modele.h"
 #include "image.h"
+#include "regles.h"       /* copie automatique des règles d'Animone 2D (tools/copier_regles.py) */
 #include "contenu.h"
 #include "jeu.h"
 #include "carte.h"

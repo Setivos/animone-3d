@@ -15,12 +15,12 @@ typedef struct {
 } Partie;
 static Partie P;
 
-static int xpPourNiveau(int n) { return n * n * n; }
+static int xpPourNiveau(int n) { return regleXpNiveau(n); }   /* regles.h : les règles d'Animone 2D */
 static void calculerStats(Mon *m) {
     Espece *e = &ESP[m->esp];
     int ancien = m->pvmax;
-    m->pvmax = 2 * e->pv * m->niv / 100 + m->niv + 10;
-    m->atq = 2 * e->atq * m->niv / 100 + 5; m->def = 2 * e->def * m->niv / 100 + 5; m->vit = 2 * e->vit * m->niv / 100 + 5;
+    m->pvmax = reglePv(e->pv, m->niv);
+    m->atq = regleStat(e->atq, m->niv); m->def = regleStat(e->def, m->niv); m->vit = regleStat(e->vit, m->niv);
     m->pv += m->pvmax - ancien; if (m->pv > m->pvmax) m->pv = m->pvmax; if (m->pv < 0) m->pv = 0;
 }
 /* les 4 dernières attaques apprises à ce niveau */

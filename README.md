@@ -45,6 +45,7 @@ viennent de son contenu, passés en 3D.
 | `source/rendu.h`, `texte.h` | Dessin 3D (shaders « toon », formes simples, ombres rondes, blocs et champ de vision, compteurs par image), dessin 2D (texte, panneaux) |
 | `source/image.h` | Images PNG (`stb_image`) et panneaux 2D tournés vers la caméra (repli 2D) |
 | `source/entrees.h` | Clavier, manette, écran tactile |
+| `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
 | `source/physique.h`, `camera.h` | Collisions du joueur avec le décor (cercle contre cases, glissement, marches) ; caméra d'exploration |
@@ -55,6 +56,7 @@ viennent de son contenu, passés en 3D.
 | `tools/modeles.py` | Écrit les Animones (données d'Animone + modèles en formes simples) |
 | `tools/gen_animone3d.py` | Écrit les modèles 3D `contenu/animones3d/<id>.glb` (glTF 2.0, avec squelette) à partir des formes simples, et les squelettes animés `contenu/squelettes3d/<famille>.glb` |
 | `tools/test_pc.sh` | Compile la version PC (`compiler` : compile seulement) ; `tools/test_pc.sh base` joue le scénario de test |
+| `tools/copier_regles.py` | Recopie `source/regles.h` depuis Animone 2D (GitHub avec `gh`, ou `--depuis ../animone`) ; `--verifier` dit si la copie est à jour |
 | `tools/icones.sh` | Réécrit les images 2D `contenu/animones2d/<id>.png` (256 px) en photographiant les modèles 3D |
 | `include/` | `stb_image.h` (lecture des PNG), `stb_image_write.h` (écriture, PC seulement) |
 | `android/preparer.py` | Prépare le projet Gradle (SDL2 + code + contenu) |
@@ -111,3 +113,10 @@ Dans `contenu/animones/<id>.json`, `modele` est une liste de formes : `sphere`, 
   vers la caméra, en exploration comme en combat. `tools/icones.sh` refait ces images à partir des modèles 3D.
 - Le scénario de test compte les appels de dessin et les triangles d'une image du village et vérifie le budget
   (300 appels, 150 000 triangles au plus). Capture `13-repli-2d` : un combat avec un Animone sans modèle 3D.
+
+## Les règles partagées avec Animone 2D
+
+Les formules de calcul (stats, crans de stats, dégâts, coups critiques, capture, expérience) sont celles d'Animone 2D.
+Elles vivent dans `source/regles.h` du dépôt d'Animone, un fichier sans état du jeu, et `tools/copier_regles.py`
+le recopie tel quel ici. Pour changer une règle : la changer dans Animone 2D, puis relancer
+`python3 tools/copier_regles.py` (le scénario de test vérifie quelques nombres calculés par Animone 2D).

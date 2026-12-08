@@ -9,7 +9,7 @@ static struct {
     int etat, sel, selEq;
     Ev ev[48]; int nev, iev; float tev;    /* la file des choses à montrer */
     float pvAff[2], pvCible[2];            /* les barres de PV, qui descendent doucement */
-    int mods[2][3];                        /* attaque, défense, vitesse : crans (0 à -6) */
+    int mods[2][3];                        /* attaque, défense, vitesse : crans (0 à -4, comme dans Animone 2D) */
     float t, intro, koT[2], bulleT, secoue; int bulleVisible, pris, issue;  /* issue : 0 en cours, 1 gagné, 2 perdu, 3 fui, 4 attrapé */
     int attCote, attType; float attT; int coupJoue;
     Lecteur lect[2];                       /* les animations des deux Animones */
@@ -37,7 +37,7 @@ static Ev *evAjout(int type, int cote, int val, const char *txt) {
 static void evMsg(const char *fmt, ...) {
     char b[160]; va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof b, fmt, ap); va_end(ap); evAjout(EV_MSG, 0, 0, b);
 }
-static float facteur(int cran) { return 2.f / (2 - cran); }
+static float facteur(int cran) { return regleCran(cran); }
 
 static void construireArene(void) {
     liberer(&B.arene);
@@ -100,11 +100,13 @@ static int attaquer(int cote, int a) {
         float atq = m->atq * facteur(B.mods[cote][0]), def = cible->def * facteur(B.mods[!cote][1]);
         Espece *ec = &ESP[cible->esp], *ea = &ESP[m->esp];
         float eff = efficacite(at->type, ec), stab = 1;
-        for (int i = 0; i < ea->ntypes; i++) if (!strcmp(ea->types[i], at->type)) stab = 1.25f;
-        int d = (int)(((2 * m->niv / 5.f + 2) * at->puissance * atq / def / 50 + 2) * stab * eff * (0.85f + hasard() * 0.15f));
+        for (int i = 0; i < ea->ntypes; i++) if (!strcmp(ea->types[i], at->type)) stab = 1.5f;
+        int crit = rand() % 16 == 0;
+        int d = (int)regleDegats(m->niv, at->puissance, atq, def, stab, eff, hasard(), crit);     /* regles.h */
         if (eff == 0) d = 0; else if (d < 1) d = 1;
         cible->pv -= d; if (cible->pv < 0) cible->pv = 0;
         evAjout(EV_PV, !cote, cible->pv, NULL);
+        if (crit && d > 0) evMsg("Coup critique !");
         if (eff > 1.5f) evMsg("C'est super efficace !"); else if (eff > 0 && eff < 0.75f) evMsg("Ce n'est pas très efficace…");
         if (!strcmp(at->effet, "draine") && d > 0) {
             m->pv += d / 2; if (m->pv > m->pvmax) m->pv = m->pvmax;
@@ -114,7 +116,7 @@ static int attaquer(int cote, int a) {
     } else if (at->effet[0]) {
         int s = !strncmp(at->effet, "atq", 3) ? 0 : !strncmp(at->effet, "def", 3) ? 1 : 2;
         const char *nm[3] = {"attaque", "défense", "vitesse"};
-        if (B.mods[!cote][s] > -6) { B.mods[!cote][s]--; evMsg("La %s de %s baisse !", nm[s], bNom(!cote, n2, sizeof n2)); }
+        if (B.mods[!cote][s] > -4) { B.mods[!cote][s]--; evMsg("La %s de %s baisse !", nm[s], bNom(!cote, n2, sizeof n2)); }
         else evMsg("Ça ne fait plus rien…");
     }
     return 0;
@@ -126,7 +128,7 @@ static int attaqueSauvage(void) {
 }
 static void gagnerXP(void) {
     Mon *m = &P.equipe[B.moi]; char b[64];
-    int gain = ESP[B.sauvage.esp].xp * B.sauvage.niv / 7 + 1;
+    int gain = regleXpGagnee(ESP[B.sauvage.esp].xp, B.sauvage.niv, m->niv, 1, 1);   /* regles.h ; écart de niveau 1 comme Animone 2D */
     m->xp += gain; evMsg("%s gagne %d points d'expérience.", bNom(0, b, sizeof b), gain);
     while (m->niv < 100 && m->xp >= xpPourNiveau(m->niv + 1)) {
         int avant[4], na = m->natt; memcpy(avant, m->att, sizeof avant);
@@ -162,8 +164,7 @@ static void lancerBulle(void) {
     P.bulles--;
     evMsg("Tu lances une Bulle !"); evAjout(EV_BULLE, 1, 0, NULL);
     Mon *s = &B.sauvage;
-    float a = (3.f * s->pvmax - 2.f * s->pv) * ESP[s->esp].capture / (3.f * s->pvmax) / 255.f;
-    float p = clampf(a * 1.6f + 0.05f, 0, 0.95f);
+    float p = clampf(regleCapture(s->pv, s->pvmax, ESP[s->esp].capture, 1), 0.03f, 1);   /* regles.h ; Bulle simple : bonus 1 */
     int ok = hasard() < p, sec = ok ? 3 : rand() % 3;
     for (int i = 0; i < sec; i++) evAjout(EV_SECOUE, 1, i, NULL);
     if (ok) {
