@@ -22,7 +22,7 @@ typedef struct {
     float departX, departZ; int aDepart;
     Mesh eau;
     Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
-    Ambiance amb; int lucioles;
+    Ambiance amb; int lucioles; char ambNom[16];   /* ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
 } Carte;
 static Carte C;
@@ -228,7 +228,7 @@ static int carteCharger(const char *id) {
     C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
     C.taux = (int)jnum(j, "taux", 12);
     char amb[16]; snprintf(amb, sizeof amb, "%s", jstr(j, "ambiance", strstr(id, "bois") ? "foret" : "jour"));
-    C.lucioles = !strcmp(amb, "foret");
+    C.lucioles = !strcmp(amb, "foret"); snprintf(C.ambNom, sizeof C.ambNom, "%s", amb);
     C.interieur = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); C.mur = couleurHex(jstr(j, "mur", "#efe0c4"));
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);

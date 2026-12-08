@@ -17,6 +17,7 @@
 #include "physique.h"
 #include "camera.h"
 #include "monde.h"
+#include "effets.h"
 #include "combat.h"
 #include "ecrans.h"
 #include "autotest.h"
@@ -85,7 +86,7 @@ int main(int argc, char **argv) {
     if (!platFenetre(0)) return 1;
     renduInit(); imageInit(); texteInit();
     nasSynchro(AUTOTEST ? NULL : nasEcran);
-    carteInit(); contenuCharger();
+    carteInit(); effetsInit(); contenuCharger();
     if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
     cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
     JOUEUR = construirePerso(couleurHex(jstr(jo, "cheveux", "#6b3b1f")), couleurHex(jstr(jo, "habit", "#4f7d3c")));
@@ -119,13 +120,15 @@ int main(int argc, char **argv) {
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner3D();
         else if (ETAT == E_MONDE) mondeDessiner3D();
         else combatDessiner3D();
-        if (AUTOTEST && AT.planche) autotestPlanche();
+        if (AUTOTEST && AT.planche == 1) autotestPlanche();
+        if (AUTOTEST && AT.planche == 2) autotestEffets();
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
         else if (ETAT == E_MONDE) mondeDessiner2D();
         else combatDessiner2D();
         if (M.flash > 0 && ETAT == E_COMBAT) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.flash)); M.flash -= dt * 1.5f; }
         if (M.fondu > 0 && ETAT == E_MONDE) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.fondu)); M.fondu -= dt * 2.5f; }
+        if (AUTOTEST && AT.planche == 2) autotestEffets2D();
         if (MESURES) mesuresDessiner();
         fin2D();
         if (AUTOTEST && AT.attente[0]) { glFinish(); captureFaire(); }

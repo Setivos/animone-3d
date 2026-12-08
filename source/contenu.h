@@ -3,10 +3,10 @@
 #include "cJSON.h"
 
 #define MAX_TYPES 16
-#define MAX_ATT 64
+#define MAX_ATT 256
 #define MAX_ESP 32
 typedef struct { char id[24], nom[32]; V3 couleur; } Type;
-typedef struct { char id[32], nom[40], type[24], effet[16], desc[140]; int puissance, precision; } Attaque;
+typedef struct { char id[32], nom[40], type[24], effet[16], desc[140], anim[20]; int puissance, precision, chance, prio; } Attaque;   /* anim : l'effet visuel (effets.h) */
 typedef struct { int niveau, att; } AttNiveau;
 typedef struct {
     char id[32], nom[32], desc[200], types[2][24]; int ntypes;
@@ -93,6 +93,8 @@ static void contenuCharger(void) {
             snprintf(a->type, sizeof a->type, "%s", jstr(o, "type", "douceur")); snprintf(a->effet, sizeof a->effet, "%s", jstr(o, "effet", ""));
             snprintf(a->desc, sizeof a->desc, "%s", jstr(o, "description", ""));
             a->puissance = (int)jnum(o, "puissance", 0); a->precision = (int)jnum(o, "precision", 100);
+            a->chance = (int)jnum(o, "chance", a->puissance > 0 ? 30 : 100);       /* comme Animone 2D */
+            a->prio = (int)clampf((float)jnum(o, "priorite", 0), -3, 3); snprintf(a->anim, sizeof a->anim, "%s", jstr(o, "anim", ""));
         }
         cJSON_Delete(at);
     }

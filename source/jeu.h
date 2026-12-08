@@ -5,7 +5,9 @@ typedef struct {
     int esp, niv, xp, pv, pvmax, atq, def, vit;
     int att[4], natt;
     char surnom[32];
+    int etat, etatT;       /* un état (ET_POISON…) qui reste après le combat ; etatT : les tours de sommeil ou de confusion */
 } Mon;
+enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;
@@ -37,7 +39,7 @@ static Mon nouveauMon(int esp, int niv) {
     snprintf(m.surnom, sizeof m.surnom, "%s", ESP[esp].nom);
     return m;
 }
-static void soignerEquipe(void) { for (int i = 0; i < P.n; i++) P.equipe[i].pv = P.equipe[i].pvmax; }
+static void soignerEquipe(void) { for (int i = 0; i < P.n; i++) { P.equipe[i].pv = P.equipe[i].pvmax; P.equipe[i].etat = 0; } }
 static int premierDebout(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) return i; return -1; }
 
 /* ---- sauvegarde ---- */
@@ -53,6 +55,7 @@ static int sauvegarder(void) {
         Mon *m = &P.equipe[i]; cJSON *o = cJSON_CreateObject();
         cJSON_AddStringToObject(o, "animone", ESP[m->esp].id); cJSON_AddStringToObject(o, "surnom", m->surnom);
         cJSON_AddNumberToObject(o, "niveau", m->niv); cJSON_AddNumberToObject(o, "xp", m->xp); cJSON_AddNumberToObject(o, "pv", m->pv);
+        if (m->etat) cJSON_AddNumberToObject(o, "etat", m->etat);
         cJSON_AddItemToArray(eq, o);
     }
     cJSON *vu = cJSON_AddArrayToObject(j, "vus"), *pris = cJSON_AddArrayToObject(j, "attrapes");
@@ -76,6 +79,7 @@ static int charger(void) {
         int e = espIdx(jstr(o, "animone", "")); if (e < 0) continue;
         Mon m = nouveauMon(e, (int)jnum(o, "niveau", 5));
         m.xp = (int)jnum(o, "xp", m.xp); m.pv = (int)clampf((float)jnum(o, "pv", m.pvmax), 0, (float)m.pvmax);
+        m.etat = (int)clampf((float)jnum(o, "etat", 0), 0, ET_CONFUS); if (m.etat == ET_SOMMEIL || m.etat == ET_CONFUS) m.etat = 0;
         snprintf(m.surnom, sizeof m.surnom, "%s", jstr(o, "surnom", ESP[e].nom));
         P.equipe[P.n++] = m;
     }

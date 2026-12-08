@@ -51,6 +51,26 @@ static void autotestPlanche(void) {
         dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.36f, .36f, .36f)))), &l, 0, 1, 1, 1, 1);
     }
 }
+/* la planche des 21 effets d'attaque (effets.h) : 7 colonnes, 3 lignes ; de gauche (l'attaquant) à droite (la cible) */
+static V3 effetCase(int i, float *u) {
+    static const float moment[21] = {.6f, .7f, .6f, .45f, .5f, .7f, .6f, .45f, .4f, .7f, .55f, .6f, .6f, .6f, .55f, .55f, .65f, .5f, .5f, .45f, .45f};
+    if (u) *u = moment[i];
+    return v3((i % 7) * 2.6f - 7.8f, (2 - i / 7) * 2.3f - 1.6f, 0);
+}
+static void autotestEffets(void) {
+    Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200;
+    glClearColor(0.16f, 0.14f, 0.22f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    V3 oeil = v3(0, .6f, 13), cible = v3(0, .3f, 0);
+    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(45 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
+    for (int i = 0; i < 21; i++) {
+        float u; V3 c = effetCase(i, &u), de = vadd(c, v3(-.8f, 0, 0)), vers = vadd(c, v3(.8f, 0, 0));
+        fx(FXM_BOULE, de, vk(.12f), 0, 0, v3(.5f, .5f, .6f), 1); fx(FXM_BOULE, vers, vk(.12f), 0, 0, v3(.6f, .5f, .5f), 1);
+        effetDessiner(EFFETS[i], u, de, effetSurSoi(EFFETS[i]) ? de : vers, TYPES[i % (NTYPES > 0 ? NTYPES : 1)].couleur);
+    }
+}
+static void autotestEffets2D(void) {
+    for (int i = 0; i < 21; i++) { float x, y; if (versEcran(vadd(effetCase(i, NULL), v3(0, -.95f, 0)), &x, &y)) texteC(EFFETS[i], x, y, 22 * ECH, C4(0xf4ead8, 1)); }
+}
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
 static int autotestMaj(float dt) {
     AT.t += dt;
@@ -410,6 +430,33 @@ static int autotestMaj(float dt) {
         }
         if (fabsf(AT.t - 0.4f) < dt * 0.5f) M.z = 5.5f;        /* et on ressort */
         if (AT.t > 0.7f) { verifier(!strcmp(C.id, "bourg-trefle") && (int)M.x == 14 && (int)M.z == 5, "on ressort devant la maison"); suivante(); }
+        break;
+    case 41: { /* le combat complet : les effets des attaques, les états, la priorité */
+        int ok = 1, prio = 0;
+        for (int i = 0; i < NATT; i++) { ok &= effetIdx(effetPour(&ATT[i])) >= 0; prio |= ATT[i].prio > 0; }
+        verifier(NATT >= 150 && ok, "les 150 attaques d'Animone ont chacune un des 21 effets");
+        verifier(prio, "des attaques rapides (priorité)");
+        mondeEntrer("desert-dore", 20.5f, 17.5f); placerLibre();
+        combatDemarrer(0, 8); B.etat = B_MENU; B.nev = B.iev = 0; B.intro = 5;
+        Mon *s = &B.sauvage; int pv = s->pv;
+        verifier(poserEtat(1, ET_POISON) && !poserEtat(1, ET_SOMMEIL), "un état à la fois");
+        finDeTour(1); verifier(s->pv == pv - (s->pvmax / 16 > 0 ? s->pvmax / 16 : 1), "le poison fait perdre 1/16 des PV à la fin du tour");
+        s->etat = ET_SOMMEIL; s->etatT = 3; B.nev = 0;
+        verifier(!peutAgir(1) && s->etat == ET_SOMMEIL, "un Animone endormi ne peut pas attaquer");
+        s->etat = ET_POISON; s->pv = pv; B.nev = B.iev = 0;
+        /* une attaque de feu, pour la photo : l'effet « flammes » en plein vol */
+        int fl = -1; for (int i = 0; i < NATT; i++) if (!strcmp(effetPour(&ATT[i]), "flammes") && ATT[i].puissance > 0) { fl = i; break; }
+        if (fl >= 0) { snprintf(B.attFx, sizeof B.attFx, "flammes"); B.attCote = 0; B.attType = typeIdx(ATT[fl].type); B.attPuis = 40; B.attT = 0.9f; B.coupJoue = 0; }
+        B.nums[0].val = -12; B.nums[0].cote = 1; B.nums[0].t = 0.001f;
+        verifier(!strcmp(C.ambNom, "desert"), "le combat dans le désert");
+        suivante(); break; }
+    case 42:
+        if (fabsf(AT.t - 0.45f) < dt * 0.5f) { B.attT = 0.9f * (1 - 0.42f); capture("23-combat-desert"); }
+        if (AT.t > 0.7f) { B.issue = 3; combatFinir(); verifier(ETAT == E_MONDE, "retour sur la carte"); AT.planche = 2; M.banniere = 0; suivante(); }
+        break;
+    case 43: /* la planche des 21 effets */
+        if (AT.t > 0.3f && AT.t < 0.3f + dt * 1.5f) capture("22-effets");
+        if (AT.t > 0.5f) { AT.planche = 0; suivante(); }
         break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

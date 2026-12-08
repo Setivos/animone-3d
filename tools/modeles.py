@@ -120,7 +120,9 @@ for n, mod in MODELES.items():
     for a in out['attaques']: garder[a['id']] = att[a['id']]
     out['echelle'] = ECHELLE[n]; out['squelette'] = SQUELETTE[n]; out['modele'] = mod
     open(os.path.join(RACINE, 'contenu', 'animones', n + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
-CHAMPS = ('id', 'nom', 'type', 'puissance', 'precision', 'description', 'effet')
+CHAMPS = ('id', 'nom', 'type', 'puissance', 'precision', 'description', 'effet', 'chance', 'priorite', 'anim')
+# toutes les attaques d'Animone (150) : celles des Animones présents et les autres, pour les prochains (lot 2, les 461 modèles)
+garder.update({i: a for i, a in att.items() if i not in garder})
 json.dump([{k: a[k] for k in CHAMPS if k in a} for a in garder.values()], open(os.path.join(RACINE, 'contenu', 'attaques.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 t = json.load(open(os.path.join(src, 'types.json'), encoding='utf-8'))
 json.dump({'types': t['types'], 'table': t['table']}, open(os.path.join(RACINE, 'contenu', 'types.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

@@ -25,8 +25,12 @@ viennent de son contenu, passés en 3D.
 - **Caméra** : derrière le joueur à 6 m et 35° de haut, elle tourne autour de lui, zoome en 3 crans (4, 6, 9 m),
   revient derrière lui sur demande et se rapproche quand un arbre ou une maison la cache.
 - **Habitants** : on leur parle (A). Mamie Rose soigne l'équipe.
-- **Rencontres** dans les hautes herbes, **combats** en 3D (attaques avec les types d'Animone, efficacité, baisse de stats),
-  **Bulle** pour attraper, changer d'Animone, fuir, expérience et niveaux, nouvelles attaques.
+- **Rencontres** dans les hautes herbes, **combats** en 3D : les 150 attaques d'Animone avec leurs **21 effets** en 3D
+  (flammes, vague, éclair, feuilles, rayon, explosion…), efficacité des types, priorité, forces qui montent ou baissent,
+  soin, drain, **états** (poison, sommeil, paralysie, brûlure, gel, confusion) montrés sur l'Animone et dans sa fiche,
+  chiffres de dégâts, écran qui tremble sur un coup fort. L'**arène** est tirée du lieu (prairie, forêt, grotte, neige,
+  désert, volcan, marais, plage, nuages, maison, arène de ville). **Bulle** lancée en arc : l'Animone y est aspiré en
+  lumière, 3 secousses, puis des étoiles (attrapé) ou un éclat (raté). Changer d'Animone, fuir, expérience et niveaux, nouvelles attaques.
 - **Menu** : l'équipe (mettre un Animone en tête), sauvegarder. Sauvegarde automatique en changeant de carte et après un combat.
 
 ## Commandes
@@ -154,3 +158,4 @@ lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), e
 (un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 65 cartes, vérifie que chaque passage
 mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
 prend les captures `15-desert` à `21-arene`, puis entre chez Mamie Rose par la porte et ressort.
+Le combat : `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
