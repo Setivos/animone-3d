@@ -1063,10 +1063,40 @@
    "poids": 15
   },
   {
+   "animone": "plumin",
+   "min": 3,
+   "max": 5,
+   "poids": 14
+  },
+  {
+   "animone": "chatonnet",
+   "min": 3,
+   "max": 5,
+   "poids": 10
+  },
+  {
+   "animone": "bourgeonne",
+   "min": 3,
+   "max": 5,
+   "poids": 10
+  },
+  {
+   "animone": "bobinou",
+   "min": 2,
+   "max": 8,
+   "poids": 8
+  },
+  {
    "animone": "trefflin",
    "min": 3,
    "max": 4,
    "poids": 8
   }
+ ],
+ "promeneurs": [
+  "pioupette",
+  "mimouton",
+  "champichou",
+  "zapinou"
  ]
 }

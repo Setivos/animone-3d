@@ -1,0 +1,300 @@
+{
+ "numero": 117,
+ "id": "truffadore",
+ "nom": "Truffadore",
+ "types": [
+  "caillou",
+  "feuille"
+ ],
+ "description": "Un chercheur de trésors : il trouve parfois des pièces.",
+ "stats": {
+  "pv": 65,
+  "atq": 77,
+  "def": 64,
+  "vit": 110
+ },
+ "capture": 70,
+ "xp": 93,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "parfum-sakura"
+  },
+  {
+   "niveau": 5,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 10,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 25,
+   "id": "pluie-de-petales"
+  },
+  {
+   "niveau": 30,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 34,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 40,
+   "id": "cristaux-eclatants"
+  },
+  {
+   "niveau": 44,
+   "id": "colere-de-la-foret"
+  },
+  {
+   "niveau": 50,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#ac9372"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#ac9372"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    0.182
+   ],
+   "taille": [
+    0.252,
+    0.225,
+    0.165
+   ],
+   "couleur": "#fff0d4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.599,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.458,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.742,
+    0
+   ],
+   "taille": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "couleur": "#ac9372",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.742,
+    0.03
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.02
+   ],
+   "couleur": "#fff0d4",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.41,
+    -0.357
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#ac9372"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    -0.407
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#ac9372"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.51,
+    -0.457
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#ac9372"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.56,
+    -0.457
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#ac9372"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.61,
+    -0.457
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#ac9372"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#5f513f",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ac9372",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

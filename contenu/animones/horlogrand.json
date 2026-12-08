@@ -1,0 +1,387 @@
+{
+ "numero": 254,
+ "id": "horlogrand",
+ "nom": "Horlogrand",
+ "types": [
+  "metal",
+  "ombre"
+ ],
+ "description": "Une grande horloge qui sonne minuit avec une voix grave.",
+ "stats": {
+  "pv": 76,
+  "atq": 81,
+  "def": 78,
+  "vit": 79
+ },
+ "capture": 60,
+ "xp": 108,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#6b4f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#6b4f41"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.041,
+    0.456,
+    0.411
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#d9b04a",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.069,
+    0.352,
+    0.411
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#d9b04a",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.045,
+    0.304,
+    0.411
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#d9b04a",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.684,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.719,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.536
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#6b4f41",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.632,
+    -0.676
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#f4ead6",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.1,
+    0.903,
+    0.354
+   ],
+   "taille": [
+    0.07,
+    0.03,
+    0.07
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.903,
+    0.354
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.903,
+    0.354
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.903,
+    0.354
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.903,
+    0.354
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#6b4f41",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#3b2b24",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#6b4f41",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#3b2b24",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

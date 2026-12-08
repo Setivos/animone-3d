@@ -1,0 +1,160 @@
+{
+ "numero": 87,
+ "id": "zenkaillou",
+ "nom": "Zenkaillou",
+ "types": [
+  "caillou",
+  "douceur"
+ ],
+ "description": "Un galet tout lisse qui médite au milieu du jardin.",
+ "stats": {
+  "pv": 57,
+  "atq": 56,
+  "def": 44,
+  "vit": 48
+ },
+ "capture": 170,
+ "xp": 60,
+ "evolution": {
+  "niveau": 26,
+  "vers": "zengardien"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "pique-nique"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 15,
+   "id": "ronron"
+  },
+  {
+   "niveau": 20,
+   "id": "parfum-sakura"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 34,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 40,
+   "id": "cristaux-eclatants"
+  },
+  {
+   "niveau": 44,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 50,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#9a8ea0"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#554e58",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#9a8ea0",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

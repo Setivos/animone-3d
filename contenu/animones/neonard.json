@@ -1,0 +1,207 @@
+{
+ "numero": 243,
+ "id": "neonard",
+ "nom": "Néonard",
+ "types": [
+  "etincelle",
+  "ombre"
+ ],
+ "description": "Il fait clignoter les enseignes la nuit.",
+ "stats": {
+  "pv": 63,
+  "atq": 89,
+  "def": 57,
+  "vit": 59
+ },
+ "capture": 100,
+ "xp": 94,
+ "evolution": {
+  "niveau": 40,
+  "vers": "neonstellar"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "fil-electrique"
+  },
+  {
+   "niveau": 14,
+   "id": "voile-noir"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 38,
+   "id": "eclair-petillant"
+  },
+  {
+   "niveau": 46,
+   "id": "tonnerre-roulant"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#3d3a6a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#3d3a6a",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.046,
+    0.194,
+    0.294
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5affff",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.101,
+    0.306,
+    0.294
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5affff",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.119,
+    0.315,
+    0.294
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5affff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.411,
+    0.245
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.124,
+    0.446,
+    0.27
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  }
+ ],
+ "genere": true
+}

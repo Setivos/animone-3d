@@ -1,0 +1,249 @@
+{
+ "numero": 455,
+ "id": "cuivrade",
+ "nom": "Cuivrade",
+ "types": [
+  "metal",
+  "lumiere"
+ ],
+ "description": "Il sonne comme une cloche quand on le tapote.",
+ "stats": {
+  "pv": 76,
+  "atq": 96,
+  "def": 84,
+  "vit": 64
+ },
+ "capture": 55,
+ "xp": 115,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "aimantation"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#c57941"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.627,
+    -0.256
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#ffd8a8",
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.542,
+    -0.256
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#ffd8a8",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.457,
+    -0.256
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#ffd8a8",
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.624,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.492,
+    -0.408
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#c57941",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.652,
+    -0.548
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffd8a8",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#6c4324",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#c57941",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

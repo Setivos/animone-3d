@@ -1,0 +1,369 @@
+{
+ "numero": 163,
+ "id": "mecanorus",
+ "nom": "Mécanorus",
+ "types": [
+  "metal",
+  "etincelle"
+ ],
+ "description": "Une grande machine vivante. Personne ne sait qui l'a construite.",
+ "stats": {
+  "pv": 101,
+  "atq": 102,
+  "def": 80,
+  "vit": 83
+ },
+ "capture": 40,
+ "xp": 126,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "charge-statique"
+  },
+  {
+   "niveau": 24,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#a18c6b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.923,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#a18c6b"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.028,
+    0.574,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.082,
+    0.295,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.035,
+    0.566,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.954,
+    0.242
+   ],
+   "taille": [
+    0.187,
+    0.05,
+    0.05
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.871,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.352,
+    -0.338
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#594d3b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.382,
+    -0.408
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#594d3b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.412,
+    -0.478
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#594d3b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.442,
+    -0.548
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#594d3b"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.618
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.1,
+    1.185,
+    0.05
+   ],
+   "taille": [
+    0.07,
+    0.03,
+    0.07
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    1.185,
+    0.05
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    1.185,
+    0.05
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    1.185,
+    0.05
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    1.185,
+    0.05
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.255,
+    0.1,
+    0
+   ],
+   "taille": [
+    0.1,
+    0.06,
+    0.1
+   ],
+   "couleur": "#3a3a40",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#a18c6b",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

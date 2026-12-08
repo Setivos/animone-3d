@@ -1,0 +1,239 @@
+{
+ "numero": 326,
+ "id": "poisclown",
+ "nom": "Poisclown",
+ "types": [
+  "onde",
+  "douceur"
+ ],
+ "description": "Il fait des grimaces aux plongeurs pour les faire rire.",
+ "stats": {
+  "pv": 51,
+  "atq": 77,
+  "def": 47,
+  "vit": 51
+ },
+ "capture": 150,
+ "xp": 80,
+ "evolution": {
+  "niveau": 48,
+  "vers": "poisfarceur"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "hydro-canon"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#ff8a3a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#ff8a3a",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.176,
+    0
+   ],
+   "taille": [
+    0.326,
+    0.035,
+    0.306
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.304,
+    0
+   ],
+   "taille": [
+    0.326,
+    0.035,
+    0.306
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.432,
+    0
+   ],
+   "taille": [
+    0.326,
+    0.035,
+    0.306
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.411,
+    0.245
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.124,
+    0.446,
+    0.27
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.289,
+    0.38,
+    -0.02
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.08
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.256,
+    -0.37
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.12
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  }
+ ],
+ "genere": true
+}

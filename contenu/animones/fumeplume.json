@@ -1,0 +1,268 @@
+{
+ "numero": 305,
+ "id": "fumeplume",
+ "nom": "Fumeplume",
+ "types": [
+  "flamme",
+  "brise"
+ ],
+ "description": "Un grand oiseau fait de fumée et de braises.",
+ "stats": {
+  "pv": 88,
+  "atq": 109,
+  "def": 87,
+  "vit": 67
+ },
+ "capture": 20,
+ "xp": 171,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 1,
+   "id": "chaleur-doree"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "braise-dansante"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage"
+  },
+  {
+   "niveau": 24,
+   "id": "rafale"
+  },
+  {
+   "niveau": 30,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 38,
+   "id": "souffle-chaud"
+  },
+  {
+   "niveau": 46,
+   "id": "eruption"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#6a6070"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#6a6070",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.006,
+    0.06,
+    0.01
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffd092"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.261,
+    0.06,
+    0.071
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffd092"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.234,
+    0.06,
+    0.057
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffd092"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.296,
+    0.06,
+    -0.087
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffd092"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.02,
+    0.07,
+    0.03
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.22
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ff8a4a",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.294,
+    0.248
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.376,
+    -0.35
+   ],
+   "taille": [
+    0.09,
+    0.26,
+    0.09
+   ],
+   "couleur": "#ff6a2a",
+   "rot": [
+    -30,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.404,
+    0.416,
+    -0.1
+   ],
+   "taille": [
+    0.12,
+    0.015,
+    0.06
+   ],
+   "couleur": "#3a353e",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.404,
+    0.316,
+    -0.1
+   ],
+   "taille": [
+    0.12,
+    0.015,
+    0.06
+   ],
+   "couleur": "#3a353e",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

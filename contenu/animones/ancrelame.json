@@ -1,0 +1,359 @@
+{
+ "numero": 306,
+ "id": "ancrelame",
+ "nom": "Ancrelame",
+ "types": [
+  "onde",
+  "metal"
+ ],
+ "description": "Une ancre vivante qui garde l'entrée du port des Terres de Brumefer.",
+ "stats": {
+  "pv": 84,
+  "atq": 111,
+  "def": 73,
+  "vit": 76
+ },
+ "capture": 20,
+ "xp": 171,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "aimantation"
+  },
+  {
+   "niveau": 24,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 38,
+   "id": "marteau-pilon"
+  },
+  {
+   "niveau": 46,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#5a6a8a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#5a6a8a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.684,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.719,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.086,
+    0.779,
+    0.542
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.06,
+    0.025,
+    0.02
+   ],
+   "couleur": "#7a8290"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.332,
+    -0.466
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#9aa6b8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.362,
+    -0.536
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#9aa6b8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.392,
+    -0.606
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#9aa6b8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.422,
+    -0.676
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#9aa6b8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.452,
+    -0.746
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.08,
+    0.913,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.913,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    0.913,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#5a6a8a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#323a4c",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#5a6a8a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#323a4c",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

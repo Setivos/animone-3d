@@ -1,0 +1,204 @@
+{
+ "numero": 32,
+ "id": "aeroplume",
+ "nom": "Aéroplume",
+ "types": [
+  "brise"
+ ],
+ "description": "Il fait trois fois le tour de la vallée en une matinée. Les nuages s'écartent pour le laisser passer.",
+ "stats": {
+  "pv": 76,
+  "atq": 84,
+  "def": 70,
+  "vit": 110
+ },
+ "capture": 45,
+ "xp": 200,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "rafale"
+  },
+  {
+   "niveau": 1,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 32,
+   "id": "tornade-douce"
+  },
+  {
+   "niveau": 40,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#fcfce4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.41,
+    0.176
+   ],
+   "taille": [
+    0.238,
+    0.255,
+    0.16
+   ],
+   "couleur": "#6cb4fc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.624,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.835,
+    -0.05
+   ],
+   "taille": [
+    0.03,
+    0.16,
+    0.03
+   ],
+   "couleur": "#fce49c",
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.835,
+    -0.11
+   ],
+   "taille": [
+    0.03,
+    0.13,
+    0.03
+   ],
+   "couleur": "#fce49c",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.835,
+    -0.17
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.03
+   ],
+   "couleur": "#fce49c",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.403,
+    0.542,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#6cb4fc",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b8b7d",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,214 @@
+{
+ "numero": 340,
+ "id": "lavanou",
+ "nom": "Lavanou",
+ "types": [
+  "flamme",
+  "caillou"
+ ],
+ "description": "Une petite goutte de lave qui adore les bains chauds.",
+ "stats": {
+  "pv": 57,
+  "atq": 58,
+  "def": 50,
+  "vit": 51
+ },
+ "capture": 170,
+ "xp": 80,
+ "evolution": {
+  "niveau": 40,
+  "vers": "lavalanche"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 1,
+   "id": "cendres"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "braise-dansante"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "gemme-eclat"
+  },
+  {
+   "niveau": 30,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 38,
+   "id": "souffle-chaud"
+  },
+  {
+   "niveau": 46,
+   "id": "coeur-de-braise"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#4a3a3a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#4a3a3a",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.072,
+    0.151,
+    0.291
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#1e1717",
+   "rot": [
+    0,
+    0,
+    -8.0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.141,
+    0.29,
+    0.291
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#1e1717",
+   "rot": [
+    0,
+    0,
+    -24.2
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.147,
+    0.172,
+    0.291
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#1e1717",
+   "rot": [
+    0,
+    0,
+    -39.0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.411,
+    0.245
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.124,
+    0.446,
+    0.27
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  }
+ ],
+ "genere": true
+}

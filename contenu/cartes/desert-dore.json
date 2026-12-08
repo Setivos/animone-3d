@@ -4911,14 +4911,38 @@
  "taux": 13,
  "rencontres": [
   {
+   "animone": "fennechou",
+   "min": 24,
+   "max": 27,
+   "poids": 30
+  },
+  {
    "animone": "braisou",
    "min": 24,
    "max": 27,
    "poids": 26
+  },
+  {
+   "animone": "truffinet",
+   "min": 24,
+   "max": 27,
+   "poids": 22
+  },
+  {
+   "animone": "salamiel",
+   "min": 24,
+   "max": 27,
+   "poids": 18
   }
  ],
  "depart": [
   19.0,
   17.0
+ ],
+ "promeneurs": [
+  "fennechou",
+  "braisou",
+  "truffinet",
+  "salamiel"
  ]
 }

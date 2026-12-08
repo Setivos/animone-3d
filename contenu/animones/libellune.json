@@ -1,0 +1,236 @@
+{
+ "numero": 92,
+ "id": "libellune",
+ "nom": "Libellune",
+ "types": [
+  "brise",
+  "etincelle"
+ ],
+ "description": "Ses ailes fines brillent sous la lune.",
+ "stats": {
+  "pv": 44,
+  "atq": 67,
+  "def": 46,
+  "vit": 46
+ },
+ "capture": 170,
+ "xp": 60,
+ "evolution": {
+  "niveau": 26,
+  "vers": "libellumi"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "lueur"
+  },
+  {
+   "niveau": 5,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 10,
+   "id": "rafale"
+  },
+  {
+   "niveau": 20,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 25,
+   "id": "boule-plasma"
+  },
+  {
+   "niveau": 30,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 34,
+   "id": "liane-fouet"
+  },
+  {
+   "niveau": 40,
+   "id": "blizzard"
+  },
+  {
+   "niveau": 44,
+   "id": "geyser"
+  },
+  {
+   "niveau": 50,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#7fe0d0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.56,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#7fe0d0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.589,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.584,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.619,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.512,
+    0.546
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.052,
+    0.827,
+    0.354
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#467b72",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.927,
+    0.354
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#b49bff",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.387,
+    0.472,
+    -0.12
+   ],
+   "taille": [
+    0.18,
+    0.16,
+    0.02
+   ],
+   "couleur": "#b49bff",
+   "rot": [
+    0,
+    30,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.347,
+    0.292,
+    -0.12
+   ],
+   "taille": [
+    0.11,
+    0.1,
+    0.02
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    30,
+    -15
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

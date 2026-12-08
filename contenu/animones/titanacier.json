@@ -1,0 +1,335 @@
+{
+ "numero": 297,
+ "id": "titanacier",
+ "nom": "Titanacier",
+ "types": [
+  "metal",
+  "caillou"
+ ],
+ "description": "Un géant d'acier endormi dans la montagne depuis mille ans.",
+ "stats": {
+  "pv": 76,
+  "atq": 84,
+  "def": 72,
+  "vit": 122
+ },
+ "capture": 20,
+ "xp": 171,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#6e7688"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.843,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#6e7688"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.565,
+    -0.288
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.49,
+    -0.288
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.415,
+    -0.288
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#c4cad6",
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.874,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.869,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.904,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.094,
+    0.964,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.791,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.083,
+    1.066,
+    0.05
+   ],
+   "taille": [
+    0.045,
+    0.16,
+    0.045
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    0,
+    0,
+    -25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.926,
+    0.04
+   ],
+   "taille": [
+    0.276,
+    0.208,
+    0.27
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#3c414b",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.173,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.223,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#6e7688",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

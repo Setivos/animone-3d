@@ -1,0 +1,222 @@
+{
+ "numero": 48,
+ "id": "blizzardine",
+ "nom": "Blizzardine",
+ "types": [
+  "onde",
+  "givre"
+ ],
+ "description": "Elle fait tomber la neige en dansant. Chaque flocon a une forme différente.",
+ "stats": {
+  "pv": 72,
+  "atq": 70,
+  "def": 76,
+  "vit": 90
+ },
+ "capture": 50,
+ "xp": 175,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 1,
+   "id": "rafale"
+  },
+  {
+   "niveau": 26,
+   "id": "tempete-de-neige"
+  },
+  {
+   "niveau": 34,
+   "id": "tornade-douce"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#fcfcfc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.923,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#fcfcfc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.41,
+    0.176
+   ],
+   "taille": [
+    0.238,
+    0.255,
+    0.16
+   ],
+   "couleur": "#9cccfc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.954,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    0.979,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.871,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    1.205,
+    0.05
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#6c9ce4",
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    1.205,
+    0.02
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.04
+   ],
+   "couleur": "#6c9ce4",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    1.205,
+    -0.01
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#6c9ce4",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b8b8b",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fcfcfc",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

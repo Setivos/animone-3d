@@ -1,0 +1,232 @@
+{
+ "numero": 249,
+ "id": "charbonnier",
+ "nom": "Charbonnier",
+ "types": [
+  "caillou",
+  "flamme"
+ ],
+ "description": "Ses fissures rougeoient comme des braises.",
+ "stats": {
+  "pv": 64,
+  "atq": 66,
+  "def": 71,
+  "vit": 64
+ },
+ "capture": 100,
+ "xp": 94,
+ "evolution": {
+  "niveau": 40,
+  "vers": "anthracor"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 12,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 18,
+   "id": "cendres"
+  },
+  {
+   "niveau": 24,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 30,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 38,
+   "id": "poing-de-pierre"
+  },
+  {
+   "niveau": 46,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#3a3540"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.072,
+    0.351,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#17151a",
+   "rot": [
+    0,
+    0,
+    23.0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.061,
+    0.274,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#17151a",
+   "rot": [
+    0,
+    0,
+    -26.6
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.164,
+    0.276,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#17151a",
+   "rot": [
+    0,
+    0,
+    -15.8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#201d23",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#3a3540",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

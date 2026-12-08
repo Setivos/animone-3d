@@ -764,10 +764,46 @@
  "taux": 12,
  "rencontres": [
   {
+   "animone": "chatonnet",
+   "min": 11,
+   "max": 14,
+   "poids": 30
+  },
+  {
+   "animone": "mouettine",
+   "min": 11,
+   "max": 14,
+   "poids": 26
+  },
+  {
+   "animone": "spectrou",
+   "min": 11,
+   "max": 14,
+   "poids": 22
+  },
+  {
    "animone": "mimouton",
    "min": 11,
    "max": 14,
    "poids": 18
+  },
+  {
+   "animone": "ondine",
+   "min": 20,
+   "max": 20,
+   "poids": 3
+  },
+  {
+   "animone": "arcanciel",
+   "min": 30,
+   "max": 30,
+   "poids": 1
   }
+ ],
+ "promeneurs": [
+  "chatonnet",
+  "mouettine",
+  "spectrou",
+  "mimouton"
  ]
 }

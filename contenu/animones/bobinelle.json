@@ -1,0 +1,235 @@
+{
+ "numero": 442,
+ "id": "bobinelle",
+ "nom": "Bobinelle",
+ "types": [
+  "douceur"
+ ],
+ "description": "Elle tricote des écharpes pour tous les Animones qui ont froid.",
+ "stats": {
+  "pv": 69,
+  "atq": 80,
+  "def": 60,
+  "vit": 114
+ },
+ "capture": 55,
+ "xp": 115,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "berceuse"
+  },
+  {
+   "niveau": 12,
+   "id": "patte-de-velours"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 38,
+   "id": "roule-boule"
+  },
+  {
+   "niveau": 46,
+   "id": "nuee-d-etoiles"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#e07da1"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.287,
+    0
+   ],
+   "taille": [
+    0.347,
+    0.035,
+    0.326
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.423,
+    0
+   ],
+   "taille": [
+    0.347,
+    0.035,
+    0.326
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.559,
+    0
+   ],
+   "taille": [
+    0.347,
+    0.035,
+    0.326
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.624,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.372,
+    -0.338
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.85,
+    0.02
+   ],
+   "taille": [
+    0.06,
+    0.04,
+    0.03
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.85,
+    0.03
+   ],
+   "taille": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "couleur": "#5ab0ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#7b4559",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#e07da1",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

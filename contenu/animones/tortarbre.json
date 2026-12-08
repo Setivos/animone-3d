@@ -1,0 +1,304 @@
+{
+ "numero": 96,
+ "id": "tortarbre",
+ "nom": "Tortarbre",
+ "types": [
+  "feuille",
+  "caillou"
+ ],
+ "description": "Un arbre entier pousse sur sa carapace. Il est très, très lent.",
+ "stats": {
+  "pv": 77,
+  "atq": 84,
+  "def": 71,
+  "vit": 126
+ },
+ "capture": 45,
+ "xp": 105,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "goutte-venin"
+  },
+  {
+   "niveau": 5,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 10,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 20,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 25,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 30,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 34,
+   "id": "liane-fouet"
+  },
+  {
+   "niveau": 40,
+   "id": "bouquet-magique"
+  },
+  {
+   "niveau": 44,
+   "id": "geyser"
+  },
+  {
+   "niveau": 50,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#796b4f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.64,
+    -0.198
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.55,
+    -0.252
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "rot": [
+    -55,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.46,
+    -0.306
+   ],
+   "taille": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "rot": [
+    -70,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.579,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.438,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    -0.444
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#796b4f",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.62,
+    -0.584
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#7cc46a",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.845,
+    0
+   ],
+   "taille": [
+    0.02,
+    0.08,
+    0.02
+   ],
+   "couleur": "#3f8a35"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.06,
+    0.915,
+    0
+   ],
+   "taille": [
+    0.09,
+    0.03,
+    0.05
+   ],
+   "couleur": "#5aa83a",
+   "rot": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#433b2b",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#796b4f",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

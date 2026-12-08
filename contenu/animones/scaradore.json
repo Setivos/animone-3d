@@ -1,0 +1,241 @@
+{
+ "numero": 70,
+ "id": "scaradore",
+ "nom": "Scaradore",
+ "types": [
+  "etincelle",
+  "caillou"
+ ],
+ "description": "Sa carapace dorée renvoie la lumière comme un miroir.",
+ "stats": {
+  "pv": 85,
+  "atq": 89,
+  "def": 71,
+  "vit": 71
+ },
+ "capture": 70,
+ "xp": 93,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 5,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 10,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 15,
+   "id": "carapace"
+  },
+  {
+   "niveau": 20,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 25,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 30,
+   "id": "boule-plasma"
+  },
+  {
+   "niveau": 34,
+   "id": "mirage"
+  },
+  {
+   "niveau": 40,
+   "id": "orage-calin"
+  },
+  {
+   "niveau": 44,
+   "id": "meteore"
+  },
+  {
+   "niveau": 50,
+   "id": "tonnerre-roulant"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#379987"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.624,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.098,
+    0.892,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#1e544a",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.138,
+    0.992,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#ffd23f",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.492,
+    -0.408
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#379987",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.652,
+    -0.548
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffd23f",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#1e544a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#379987",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

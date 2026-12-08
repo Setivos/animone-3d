@@ -1,0 +1,244 @@
+{
+ "numero": 406,
+ "id": "flochaton",
+ "nom": "Flochaton",
+ "types": [
+  "givre"
+ ],
+ "description": "Il saute de congère en congère sans s'enfoncer.",
+ "stats": {
+  "pv": 71,
+  "atq": 74,
+  "def": 73,
+  "vit": 66
+ },
+ "capture": 90,
+ "xp": 100,
+ "evolution": {
+  "niveau": 42,
+  "vers": "lynxivre"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "flocon"
+  },
+  {
+   "niveau": 1,
+   "id": "miroir-de-glace"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "eclat-de-glace"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 38,
+   "id": "patinage"
+  },
+  {
+   "niveau": 46,
+   "id": "zero-absolu"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#e6f0ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#e6f0ff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    0.182
+   ],
+   "taille": [
+    0.252,
+    0.225,
+    0.165
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.599,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.157,
+    0.762,
+    0
+   ],
+   "taille": [
+    0.06,
+    0.18,
+    0.06
+   ],
+   "couleur": "#e6f0ff",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.48,
+    -0.417
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#e6f0ff",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.64,
+    -0.557
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#7e848c",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#e6f0ff",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

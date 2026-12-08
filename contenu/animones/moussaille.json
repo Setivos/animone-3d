@@ -1,0 +1,215 @@
+{
+ "numero": 50,
+ "id": "moussaille",
+ "nom": "Moussaille",
+ "types": [
+  "feuille",
+  "caillou"
+ ],
+ "description": "Un rocher couvert de mousse et de fleurettes. Il ne bouge presque jamais.",
+ "stats": {
+  "pv": 64,
+  "atq": 56,
+  "def": 80,
+  "vit": 30
+ },
+ "capture": 120,
+ "xp": 110,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 1,
+   "id": "racine-caline"
+  },
+  {
+   "niveau": 14,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 22,
+   "id": "pollen-piquant"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#849c24",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.963,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#849c24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.43,
+    0.138
+   ],
+   "taille": [
+    0.189,
+    0.27,
+    0.125
+   ],
+   "couleur": "#b49c84"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.994,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.989,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    1.024,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.911,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    1.265,
+    0.05
+   ],
+   "taille": [
+    0.02,
+    0.08,
+    0.02
+   ],
+   "couleur": "#3f8a35"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.06,
+    1.335,
+    0.05
+   ],
+   "taille": [
+    0.09,
+    0.03,
+    0.05
+   ],
+   "couleur": "#5aa83a",
+   "rot": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#495614",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.257,
+    0.44,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#849c24",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

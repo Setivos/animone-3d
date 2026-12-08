@@ -1,0 +1,264 @@
+{
+ "numero": 14,
+ "id": "foudrinou",
+ "nom": "Foudrinou",
+ "types": [
+  "etincelle"
+ ],
+ "description": "Rapide comme l'éclair, il adore jouer à chat. Sa queue s'allume quand il gagne.",
+ "stats": {
+  "pv": 58,
+  "atq": 70,
+  "def": 52,
+  "vit": 92
+ },
+ "capture": 75,
+ "xp": 135,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 1,
+   "id": "lueur"
+  },
+  {
+   "niveau": 16,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 22,
+   "id": "crepitement"
+  },
+  {
+   "niveau": 26,
+   "id": "orage-calin"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#fccc24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.923,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#fccc24"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.41,
+    0.176
+   ],
+   "taille": [
+    0.238,
+    0.255,
+    0.16
+   ],
+   "couleur": "#3c3c3c"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.954,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.949,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.984,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.871,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.143,
+    1.126,
+    0.05
+   ],
+   "taille": [
+    0.06,
+    0.18,
+    0.06
+   ],
+   "couleur": "#fccc24",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.432,
+    -0.368
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#fce4b4",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.512,
+    -0.418
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#fce4b4",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.592,
+    -0.468
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#fce4b4",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b7014",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fccc24",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

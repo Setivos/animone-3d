@@ -1,0 +1,243 @@
+{
+ "numero": 34,
+ "id": "rocaillon",
+ "nom": "Rocaillon",
+ "types": [
+  "caillou"
+ ],
+ "description": "Il protège les plus petits en faisant le gros dos.",
+ "stats": {
+  "pv": 72,
+  "atq": 72,
+  "def": 92,
+  "vit": 28
+ },
+ "capture": 110,
+ "xp": 120,
+ "evolution": {
+  "niveau": 36,
+  "vers": "titanroc"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 22,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 30,
+   "id": "roule-boule"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#545454"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.843,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#545454"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.117,
+    0.258,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#222222",
+   "rot": [
+    0,
+    0,
+    28.8
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.048,
+    0.334,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#222222",
+   "rot": [
+    0,
+    0,
+    -7.2
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.092,
+    0.476,
+    0.349
+   ],
+   "taille": [
+    0.012,
+    0.08,
+    0.01
+   ],
+   "couleur": "#222222",
+   "rot": [
+    0,
+    0,
+    -27.8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.874,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.869,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.904,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.094,
+    0.964,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.791,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#2e2e2e",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#545454",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,306 @@
+{
+ "numero": 459,
+ "id": "frimaclaw",
+ "nom": "Frimagriffe",
+ "types": [
+  "givre",
+  "caillou"
+ ],
+ "description": "Une bête de glace aux griffes immenses, qui vit dans les grottes gelées.",
+ "stats": {
+  "pv": 86,
+  "atq": 86,
+  "def": 86,
+  "vit": 93
+ },
+ "capture": 15,
+ "xp": 181,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "flocon"
+  },
+  {
+   "niveau": 1,
+   "id": "miroir-de-glace"
+  },
+  {
+   "niveau": 7,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 12,
+   "id": "eclat-de-glace"
+  },
+  {
+   "niveau": 18,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 24,
+   "id": "gemme-eclat"
+  },
+  {
+   "niveau": 30,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 38,
+   "id": "patinage"
+  },
+  {
+   "niveau": 46,
+   "id": "zero-absolu"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#8fb8d8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.103,
+    0.644,
+    0.221
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.016,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.03,
+    0.428,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.04,
+    0.014
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.08,
+    0.815,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e6f6ff",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.815,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e6f6ff",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    0.815,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e6f6ff",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#4f6577",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.173,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.223,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#8fb8d8",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,247 @@
+{
+ "numero": 215,
+ "id": "vasouille",
+ "nom": "Vasouille",
+ "types": [
+  "onde",
+  "ombre"
+ ],
+ "description": "Une grenouille qui adore la vase grise du marais.",
+ "stats": {
+  "pv": 39,
+  "atq": 51,
+  "def": 42,
+  "vit": 71
+ },
+ "capture": 180,
+ "xp": 70,
+ "evolution": {
+  "niveau": 22,
+  "vers": "vasmouille"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 32,
+   "id": "drain-d-ame"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#5a7a6a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.117,
+    0.478,
+    -0.317
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#a8c8b0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.103,
+    0.487,
+    0.32
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#a8c8b0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.279,
+    0.446,
+    -0.24
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#a8c8b0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.145,
+    0.363,
+    0.309
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#a8c8b0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.063,
+    0.44,
+    -0.327
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#a8c8b0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#32433a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#5a7a6a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

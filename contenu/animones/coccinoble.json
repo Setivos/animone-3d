@@ -1,0 +1,342 @@
+{
+ "numero": 112,
+ "id": "coccinoble",
+ "nom": "Coccinoble",
+ "types": [
+  "feuille",
+  "douceur"
+ ],
+ "description": "Elle a sept points sur le dos : un pour chaque jour de la semaine.",
+ "stats": {
+  "pv": 84,
+  "atq": 83,
+  "def": 70,
+  "vit": 71
+ },
+ "capture": 70,
+ "xp": 93,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "berceuse"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 15,
+   "id": "ronron"
+  },
+  {
+   "niveau": 20,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 34,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 40,
+   "id": "bouquet-magique"
+  },
+  {
+   "niveau": 44,
+   "id": "colere-de-la-foret"
+  },
+  {
+   "niveau": 50,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#cc465d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.074,
+    0.594,
+    -0.286
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#3a3048"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.203,
+    0.557,
+    0.224
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#3a3048"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.206,
+    0.601,
+    -0.222
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#3a3048"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.189,
+    0.422,
+    0.235
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#3a3048"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.184,
+    0.527,
+    -0.238
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#3a3048"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.624,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.098,
+    0.892,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#702633",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.138,
+    0.992,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#3a3048",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.422,
+    -0.348
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#cc465d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.398
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#cc465d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.522,
+    -0.448
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#cc465d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.572,
+    -0.448
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#cc465d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.622,
+    -0.448
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#cc465d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#702633",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#cc465d",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

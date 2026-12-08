@@ -1,0 +1,224 @@
+{
+ "numero": 420,
+ "id": "lucioluxe",
+ "nom": "Luciolux",
+ "types": [
+  "lumiere",
+  "brise"
+ ],
+ "description": "Des centaines de lucioles le suivent la nuit.",
+ "stats": {
+  "pv": 68,
+  "atq": 80,
+  "def": 61,
+  "vit": 110
+ },
+ "capture": 55,
+ "xp": 115,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "vent-arriere"
+  },
+  {
+   "niveau": 24,
+   "id": "tourbillon-confus"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#4f5d33"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.31,
+    0.176
+   ],
+   "taille": [
+    0.238,
+    0.255,
+    0.16
+   ],
+   "couleur": "#ffe27a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.524,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.098,
+    0.792,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#2b331c",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.138,
+    0.892,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.272,
+    -0.338
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffe27a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.463,
+    0.542,
+    -0.1
+   ],
+   "taille": [
+    0.18,
+    0.16,
+    0.02
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    30,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.423,
+    0.362,
+    -0.1
+   ],
+   "taille": [
+    0.11,
+    0.1,
+    0.02
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    30,
+    -15
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

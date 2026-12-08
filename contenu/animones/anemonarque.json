@@ -1,0 +1,287 @@
+{
+ "numero": 332,
+ "id": "anemonarque",
+ "nom": "Anémonarque",
+ "types": [
+  "onde",
+  "feuille"
+ ],
+ "description": "Ses longs bras colorés protègent les petits du récif.",
+ "stats": {
+  "pv": 70,
+  "atq": 81,
+  "def": 68,
+  "vit": 117
+ },
+ "capture": 55,
+ "xp": 122,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "seve-vivante"
+  },
+  {
+   "niveau": 24,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "hydro-canon"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#b06bc5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.281,
+    0.269,
+    -0.129
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.283,
+    0.302,
+    0.126
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.097,
+    0.51,
+    -0.28
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.225,
+    0.494,
+    0.204
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.262,
+    0.501,
+    -0.161
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.524,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.272,
+    -0.338
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.13,
+    0.78,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    0.828,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    0.81,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.04,
+    0.751,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.095,
+    0.733,
+    0.04
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.015
+   ],
+   "couleur": "#ffd6f0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.78,
+    0.05
+   ],
+   "taille": [
+    0.025,
+    0.025,
+    0.015
+   ],
+   "couleur": "#7fe0d0"
+  }
+ ],
+ "genere": true
+}

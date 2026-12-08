@@ -1,0 +1,292 @@
+{
+ "numero": 460,
+ "id": "prismalion",
+ "nom": "Prismalion",
+ "types": [
+  "lumiere"
+ ],
+ "description": "Un lion de lumière dont la crinière fait des arcs-en-ciel.",
+ "stats": {
+  "pv": 104,
+  "atq": 75,
+  "def": 118,
+  "vit": 59
+ },
+ "capture": 15,
+ "xp": 181,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#ffe8a8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#ffe8a8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.02,
+    0.07,
+    0.03
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.206
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffd23f",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.742,
+    0
+   ],
+   "taille": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "couleur": "#ffe8a8",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.742,
+    0.03
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.02
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.48,
+    -0.417
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#ffe8a8",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.64,
+    -0.557
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.825,
+    0
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.885,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c805c",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffe8a8",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

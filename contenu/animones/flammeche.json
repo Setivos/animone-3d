@@ -1,0 +1,194 @@
+{
+ "numero": 416,
+ "id": "flammeche",
+ "nom": "Flammèche",
+ "types": [
+  "lumiere",
+  "flamme"
+ ],
+ "description": "Une petite étincelle dorée qui danse au-dessus des bougies.",
+ "stats": {
+  "pv": 51,
+  "atq": 61,
+  "def": 51,
+  "vit": 42
+ },
+ "capture": 170,
+ "xp": 75,
+ "evolution": {
+  "niveau": 24,
+  "vers": "lumignon"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "chaleur-doree"
+  },
+  {
+   "niveau": 24,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#fff0c0"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#fff0c0",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.411,
+    0.245
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.124,
+    0.446,
+    0.27
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.763,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.22,
+    0.08
+   ],
+   "couleur": "#ffb43f",
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.06,
+    0.723,
+    -0.02
+   ],
+   "taille": [
+    0.05,
+    0.14,
+    0.05
+   ],
+   "couleur": "#ffb43f",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true,
+   "lumineux": true
+  }
+ ],
+ "genere": true
+}

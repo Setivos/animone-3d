@@ -1,0 +1,298 @@
+{
+ "numero": 91,
+ "id": "roigrenouille",
+ "nom": "Roigrenouille",
+ "types": [
+  "onde",
+  "feuille"
+ ],
+ "description": "Le roi du marais, avec sa couronne de nénuphar.",
+ "stats": {
+  "pv": 84,
+  "atq": 85,
+  "def": 84,
+  "vit": 84
+ },
+ "capture": 45,
+ "xp": 105,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 5,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 10,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 15,
+   "id": "goutte-venin"
+  },
+  {
+   "niveau": 25,
+   "id": "pluie-de-petales"
+  },
+  {
+   "niveau": 30,
+   "id": "banquise"
+  },
+  {
+   "niveau": 34,
+   "id": "liane-fouet"
+  },
+  {
+   "niveau": 40,
+   "id": "geyser"
+  },
+  {
+   "niveau": 50,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#6fb95e"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.37,
+    0.198
+   ],
+   "taille": [
+    0.308,
+    0.225,
+    0.18
+   ],
+   "couleur": "#fff3c9"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.579,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    -0.384
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#6fb95e"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    -0.434
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#6fb95e"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.49,
+    -0.484
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#6fb95e"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.54,
+    -0.484
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#6fb95e"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.59,
+    -0.484
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#6fb95e"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.805,
+    0
+   ],
+   "taille": [
+    0.12,
+    0.05,
+    0.12
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.865,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.865,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.865,
+    0.06
+   ],
+   "taille": [
+    0.025,
+    0.06,
+    0.025
+   ],
+   "couleur": "#ffd23f"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#3d6634",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#6fb95e",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,265 @@
+{
+ "numero": 125,
+ "id": "pieuvrette",
+ "nom": "Pieuvrette",
+ "types": [
+  "onde"
+ ],
+ "description": "Elle a huit petits bras pour faire huit câlins à la fois.",
+ "stats": {
+  "pv": 61,
+  "atq": 41,
+  "def": 69,
+  "vit": 34
+ },
+ "capture": 190,
+ "xp": 60,
+ "evolution": {
+  "niveau": 18,
+  "vers": "pieuvrange"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "calinou"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 15,
+   "id": "berceuse"
+  },
+  {
+   "niveau": 20,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "banquise"
+  },
+  {
+   "niveau": 34,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 40,
+   "id": "geyser"
+  },
+  {
+   "niveau": 50,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.142,
+    0.413,
+    -0.274
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.086,
+    0.474,
+    0.293
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.206,
+    0.563,
+    -0.238
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.132,
+    0.411,
+    0.278
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.038,
+    0.356,
+    -0.302
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#fff0f6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.569,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.604,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c4f65",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ff8fb8",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

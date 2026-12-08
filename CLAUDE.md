@@ -15,6 +15,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Les modèles 3D des Animones sont des `.glb` (glTF 2.0) dans `contenu/animones3d/`, écrits par `tools/gen_animone3d.py`
   à partir des formes simples (`modele` dans `contenu/animones/*.json`) ; sans `.glb`, le jeu se rabat sur ces formes.
   Après avoir changé les formes d'un Animone, relancer `python3 tools/gen_animone3d.py`.
+- Les 461 Animones (lot 2) : `python3 tools/modeles.py <contenu d'Animone>` écrit les fiches ; les 10 du prototype ont des
+  formes faites à la main (`MODELES`), les autres viennent du générateur `tools/dessin3d.py` (« dessin » d'Animone 2D, ou deviné
+  d'après l'image). Puis `python3 tools/gen_animone3d.py` (les .glb : sommets partagés, sans normales, couleurs en octets) et
+  `tools/icones.sh`. Le jeu lit un modèle à la demande : toujours passer par `espece(i)` (contenu.h), jamais `ESP[i].modele`.
 - Squelettes : un par famille (`squelette` dans la fiche), 12 animations partagées dans `contenu/squelettes3d/<famille>.glb`,
   reliées aux os par leur nom. La capture `12-animations` du scénario montre toutes les animations de tous les Animones.
 - Niveaux de détail : 3 maillages par `.glb` (extension `MSFT_lod`). Repli 2D : `contenu/animones2d/<id>.png`,

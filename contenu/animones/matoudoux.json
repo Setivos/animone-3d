@@ -1,0 +1,241 @@
+{
+ "numero": 44,
+ "id": "matoudoux",
+ "nom": "Matoudoux",
+ "types": [
+  "douceur"
+ ],
+ "description": "Il porte toujours son foulard porte-bonheur. Il ronronne si fort qu'on l'entend de loin.",
+ "stats": {
+  "pv": 70,
+  "atq": 74,
+  "def": 60,
+  "vit": 92
+ },
+ "capture": 80,
+ "xp": 140,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "roule-boule"
+  },
+  {
+   "niveau": 1,
+   "id": "ronron"
+  },
+  {
+   "niveau": 20,
+   "id": "bond-joyeux"
+  },
+  {
+   "niveau": 28,
+   "id": "rayon-de-lune"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#fcb4b4",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.963,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#fcb4b4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.43,
+    0.138
+   ],
+   "taille": [
+    0.189,
+    0.27,
+    0.125
+   ],
+   "couleur": "#9c546c"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.994,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.989,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    1.024,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.911,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.143,
+    1.166,
+    0.05
+   ],
+   "taille": [
+    0.09,
+    0.14,
+    0.06
+   ],
+   "couleur": "#fcb4b4",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.143,
+    1.156,
+    0.07
+   ],
+   "taille": [
+    0.05,
+    0.09,
+    0.03
+   ],
+   "couleur": "#9c546c",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.388,
+    -0.325
+   ],
+   "taille": [
+    0.05,
+    0.25,
+    0.05
+   ],
+   "couleur": "#fcb4b4",
+   "rot": [
+    -100,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b6363",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.257,
+    0.44,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fcb4b4",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1,0 +1,231 @@
+{
+ "numero": 120,
+ "id": "mycorhizon",
+ "nom": "Mycorhizon",
+ "types": [
+  "feuille"
+ ],
+ "description": "Ses racines touchent toute la forêt : il sait tout ce qui s'y passe.",
+ "stats": {
+  "pv": 81,
+  "atq": 117,
+  "def": 80,
+  "vit": 80
+ },
+ "capture": 45,
+ "xp": 105,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 15,
+   "id": "berceuse"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 34,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 40,
+   "id": "bouquet-magique"
+  },
+  {
+   "niveau": 44,
+   "id": "colere-de-la-foret"
+  },
+  {
+   "niveau": 50,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#e0d5c4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.923,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#e0d5c4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.954,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    0.979,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.871,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.846,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.372,
+    -0.338
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    1.205,
+    0.05
+   ],
+   "taille": [
+    0.234,
+    0.1,
+    0.234
+   ],
+   "couleur": "#b07ae0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.06,
+    1.265,
+    0.13
+   ],
+   "taille": [
+    0.03,
+    0.015,
+    0.03
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#7b756c",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#e0d5c4",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

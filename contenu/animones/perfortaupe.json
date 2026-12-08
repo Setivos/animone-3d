@@ -1,0 +1,279 @@
+{
+ "numero": 196,
+ "id": "perfortaupe",
+ "nom": "Perfortaupe",
+ "types": [
+  "caillou",
+  "metal"
+ ],
+ "description": "Sa foreuse géante traverse la roche en un clin d'œil.",
+ "stats": {
+  "pv": 106,
+  "atq": 72,
+  "def": 121,
+  "vit": 64
+ },
+ "capture": 40,
+ "xp": 126,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 7,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 12,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 18,
+   "id": "aimantation"
+  },
+  {
+   "niveau": 24,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 28,
+   "id": "rayon-magnetique"
+  },
+  {
+   "niveau": 30,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 38,
+   "id": "poing-de-pierre"
+  },
+  {
+   "niveau": 40,
+   "id": "lame-d-acier"
+  },
+  {
+   "niveau": 46,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#795d4f"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#795d4f"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.569,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.604,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.103,
+    0.664,
+    0.221
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.36,
+    -0.347
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#e8c8b0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.631,
+    -0.01
+   ],
+   "taille": [
+    0.302,
+    0.228,
+    0.296
+   ],
+   "couleur": "#a8b2c2"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#43332b",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.137,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.187,
+    0.04,
+    0.17
+   ],
+   "taille": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "couleur": "#f4f0e8",
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.342,
+    0.4,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#795d4f",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

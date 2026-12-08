@@ -1,0 +1,261 @@
+{
+ "numero": 184,
+ "id": "megascie",
+ "nom": "Mégascie",
+ "types": [
+  "onde",
+  "metal"
+ ],
+ "description": "Le roi des eaux grises. Sa nageoire dorsale est une scie.",
+ "stats": {
+  "pv": 108,
+  "atq": 71,
+  "def": 119,
+  "vit": 64
+ },
+ "capture": 40,
+ "xp": 126,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 12,
+   "id": "huile-de-coude"
+  },
+  {
+   "niveau": 18,
+   "id": "aimantation"
+  },
+  {
+   "niveau": 24,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 28,
+   "id": "rayon-magnetique"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#5d7993"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#5d7993",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.02,
+    0.07,
+    0.03
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.22
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ff5a5a",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.05,
+    0.016,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.03,
+    0.284,
+    0.248
+   ],
+   "taille": [
+    0.014,
+    0.04,
+    0.014
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.654,
+    -0.08
+   ],
+   "taille": [
+    0.02,
+    0.12,
+    0.1
+   ],
+   "couleur": "#e6ebf2",
+   "rot": [
+    -20,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.256,
+    -0.37
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.12
+   ],
+   "couleur": "#e6ebf2",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.08,
+    0.693,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e6ebf2",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.693,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e6ebf2",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    0.693,
+    -0.02
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#e6ebf2",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  }
+ ],
+ "genere": true
+}

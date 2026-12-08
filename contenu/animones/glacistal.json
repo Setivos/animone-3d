@@ -1,0 +1,249 @@
+{
+ "numero": 361,
+ "id": "glacistal",
+ "nom": "Glacistal",
+ "types": [
+  "givre"
+ ],
+ "description": "Il fait des sculptures de glace pendant la nuit.",
+ "stats": {
+  "pv": 80,
+  "atq": 114,
+  "def": 72,
+  "vit": 74
+ },
+ "capture": 55,
+ "xp": 122,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "flocon"
+  },
+  {
+   "niveau": 1,
+   "id": "miroir-de-glace"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "eclat-de-glace"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 38,
+   "id": "patinage"
+  },
+  {
+   "niveau": 46,
+   "id": "zero-absolu"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#a8ccdc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.524,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.322,
+    -0.348
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#a8ccdc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.372,
+    -0.398
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#a8ccdc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.422,
+    -0.448
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#a8ccdc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.448
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#a8ccdc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.522,
+    -0.448
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#a8ccdc"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.07,
+    0.8,
+    0.0
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.8,
+    -0.03
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.04
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.07,
+    0.8,
+    -0.06
+   ],
+   "taille": [
+    0.04,
+    0.11,
+    0.04
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "lumineux": true
+  }
+ ],
+ "genere": true
+}

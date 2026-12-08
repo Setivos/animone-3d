@@ -98,10 +98,19 @@ def boite(f, m, col, lum):
 
 # les niveaux de détail (cahier des charges) : LOD 0 combat et Animopédia, LOD 1 sur la carte, LOD 2 de loin
 LODS = [{'lon': 12, 'lat': 8, 'seg': 10}, {'lon': 8, 'lat': 6, 'seg': 7}, {'lon': 5, 'lat': 3, 'seg': 5}]
+# un Animone fait de beaucoup de formes descend plus bas pour tenir les budgets (LOD 1 : 1 500 triangles, LOD 2 : 500)
+PLUS_SIMPLES = {1: [{'lon': 7, 'lat': 5, 'seg': 6}, {'lon': 6, 'lat': 4, 'seg': 5}, {'lon': 5, 'lat': 4, 'seg': 4}],
+                2: [{'lon': 4, 'lat': 3, 'seg': 4}, {'lon': 4, 'lat': 2, 'seg': 3}, {'lon': 3, 'lat': 2, 'seg': 3}]}
+BUDGET = {1: 1500, 2: 500}
 
-def formes(modele, sq=None, lod=0):
+def formes(modele, sq=None, lod=0, L=None):
     """les triangles des formes ; avec un squelette (sq), chaque forme est rattachée à un os"""
-    f = Faces(); L = LODS[lod]
+    if L is None and lod in BUDGET:
+        for L2 in [LODS[lod]] + PLUS_SIMPLES[lod]:
+            f = formes(modele, sq, lod, L2)
+            if sum(len(t) for t in f.groupes.values()) <= BUDGET[lod]: return f
+        return f
+    f = Faces(); L = L or LODS[lod]
     for s in modele:
         forme = s.get('forme', 'sphere')
         pos, taille, rot = s.get('pos', [0, 0, 0]), s.get('taille', [.1, .1, .1]), s.get('rot', [0, 0, 0])
@@ -338,21 +347,30 @@ def glb(nom, lods, extras, sq=None):
     return E.fichier(doc)
 
 def primitives(E, faces, sq, materiaux):
+    """des sommets partagés (indices), sans normales : le jeu calcule la normale de chaque face (rendu à facettes) ;
+    couleurs en octets : le fichier est environ 6 fois plus petit qu'avec un sommet par coin de triangle"""
     prims = []
     for (lum, couleurLum), tris in sorted(faces.groupes.items(), key=lambda kv: (kv[0][0], kv[0][1] or '')):
-        pos, nrm, col, jts = [], [], [], []
+        pos, col, jts, ind, vus = [], [], [], [], {}
         for a, b, c, h, o in tris:
-            n = norm(cross(sub(b, a), sub(c, a))); lc = lineaire(h)
-            for p in (a, b, c): pos.append(p); nrm.append(n); col.append(lc); jts.append((o, 0, 0, 0))
-        attr = {'POSITION': E.acces(pos, 'VEC3', minmax=True), 'NORMAL': E.acces(nrm, 'VEC3'), 'COLOR_0': E.acces(col, 'VEC3')}
+            for p in (a, b, c):
+                k = (round(p[0], 4), round(p[1], 4), round(p[2], 4), h, o)
+                if k not in vus:
+                    vus[k] = len(pos); pos.append(p); lc = lineaire(h)
+                    col.append(tuple(min(255, round(x * 255)) for x in lc) + (255,)); jts.append((o, 0, 0, 0))
+                ind.append(vus[k])
+        attr = {'POSITION': E.acces(pos, 'VEC3', minmax=True), 'COLOR_0': E.acces(col, 'VEC4', 'B', 5121)}
+        E.accesseurs[-1]['normalized'] = True
         if sq:   # chaque sommet suit un seul os (les formes sont rigides)
             attr['JOINTS_0'] = E.acces(jts, 'VEC4', 'B', 5121)
             attr['WEIGHTS_0'] = E.acces([(255, 0, 0, 0)] * len(jts), 'VEC4', 'B', 5121)
             E.accesseurs[-1]['normalized'] = True
+        grand = len(pos) > 65535
+        indices = E.acces(ind, 'SCALAR', 'I' if grand else 'H', 5125 if grand else 5123, cible=34963)
         mat = {'name': 'corps', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .8}}
         if lum: mat = dict(mat, name='lumineux', emissiveFactor=list(lineaire(couleurLum)))
         if mat not in materiaux: materiaux.append(mat)
-        prims.append({'attributes': attr, 'material': materiaux.index(mat), 'mode': 4})
+        prims.append({'attributes': attr, 'indices': indices, 'material': materiaux.index(mat), 'mode': 4})
     return prims
 
 def glbSquelette(famille):

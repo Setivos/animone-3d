@@ -1,0 +1,220 @@
+{
+ "numero": 327,
+ "id": "poisfarceur",
+ "nom": "Poisfarceur",
+ "types": [
+  "onde",
+  "douceur"
+ ],
+ "description": "Il cache les palmes des nageurs dans les anémones.",
+ "stats": {
+  "pv": 76,
+  "atq": 114,
+  "def": 70,
+  "vit": 72
+ },
+ "capture": 55,
+ "xp": 122,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "hydro-canon"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#e07933"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#e07933",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.176,
+    0
+   ],
+   "taille": [
+    0.326,
+    0.035,
+    0.306
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.304,
+    0
+   ],
+   "taille": [
+    0.326,
+    0.035,
+    0.306
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.432,
+    0
+   ],
+   "taille": [
+    0.326,
+    0.035,
+    0.306
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.121,
+    0.441,
+    0.255
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.289,
+    0.38,
+    -0.02
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.08
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.256,
+    -0.37
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.12
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  }
+ ],
+ "genere": true
+}

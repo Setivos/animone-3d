@@ -1,0 +1,183 @@
+{
+ "numero": 150,
+ "id": "zephyrelle",
+ "nom": "Zéphyrelle",
+ "types": [
+  "brise"
+ ],
+ "description": "Un souffle de vent tiède devenu Animone. Très rare.",
+ "stats": {
+  "pv": 84,
+  "atq": 80,
+  "def": 76,
+  "vit": 76
+ },
+ "capture": 25,
+ "xp": 134,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "regard-mignon"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "rafale"
+  },
+  {
+   "niveau": 15,
+   "id": "calinou"
+  },
+  {
+   "niveau": 20,
+   "id": "courant-d-air"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 34,
+   "id": "pique"
+  },
+  {
+   "niveau": 40,
+   "id": "blizzard"
+  },
+  {
+   "niveau": 44,
+   "id": "tonnerre-roulant"
+  },
+  {
+   "niveau": 50,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#e6f0ff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#e6f0ff",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.121,
+    0.441,
+    0.255
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.294,
+    0.248
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.384,
+    0.416,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.2,
+    0.16
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

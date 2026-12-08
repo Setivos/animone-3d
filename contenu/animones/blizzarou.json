@@ -1,0 +1,207 @@
+{
+ "numero": 63,
+ "id": "blizzarou",
+ "nom": "Blizzarou",
+ "types": [
+  "givre",
+  "brise"
+ ],
+ "description": "Quand il se fâche, la tempête se lève... mais il se calme vite avec un câlin.",
+ "stats": {
+  "pv": 80,
+  "atq": 80,
+  "def": 81,
+  "vit": 80
+ },
+ "capture": 70,
+ "xp": 93,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "calinou"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "rafale"
+  },
+  {
+   "niveau": 15,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 20,
+   "id": "vague-de-givre"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 34,
+   "id": "blizzard"
+  },
+  {
+   "niveau": 44,
+   "id": "banquise"
+  },
+  {
+   "niveau": 50,
+   "id": "ciel-etoile"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#cad3e0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.524,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.392,
+    -0.408
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#cad3e0",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.552,
+    -0.548
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.07,
+    0.81,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    0.84,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.07,
+    0.81,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  }
+ ],
+ "genere": true
+}

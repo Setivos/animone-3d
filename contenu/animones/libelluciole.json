@@ -1,0 +1,215 @@
+{
+ "numero": 399,
+ "id": "libelluciole",
+ "nom": "Libelluciole",
+ "types": [
+  "lumiere",
+  "brise"
+ ],
+ "description": "Elle éclaire les sentiers de la jungle la nuit.",
+ "stats": {
+  "pv": 113,
+  "atq": 80,
+  "def": 129,
+  "vit": 63
+ },
+ "capture": 15,
+ "xp": 192,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 1,
+   "id": "flash"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "vitesse-lumiere"
+  },
+  {
+   "niveau": 18,
+   "id": "vent-arriere"
+  },
+  {
+   "niveau": 24,
+   "id": "tourbillon-confus"
+  },
+  {
+   "niveau": 30,
+   "id": "halo"
+  },
+  {
+   "niveau": 38,
+   "id": "prisme"
+  },
+  {
+   "niveau": 46,
+   "id": "lumiere-sacree"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#c0f070"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.56,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#c0f070"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.589,
+    0.532
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.035
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.086,
+    0.589,
+    0.562
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.01
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.512,
+    0.546
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.052,
+    0.827,
+    0.354
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#6a843e",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.927,
+    0.354
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#ffe27a",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.387,
+    0.472,
+    -0.12
+   ],
+   "taille": [
+    0.18,
+    0.16,
+    0.02
+   ],
+   "couleur": "#ffe27a",
+   "rot": [
+    0,
+    30,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.347,
+    0.292,
+    -0.12
+   ],
+   "taille": [
+    0.11,
+    0.1,
+    0.02
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    30,
+    -15
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

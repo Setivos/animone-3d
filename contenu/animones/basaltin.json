@@ -1,0 +1,302 @@
+{
+ "numero": 348,
+ "id": "basaltin",
+ "nom": "Basaltin",
+ "types": [
+  "caillou"
+ ],
+ "description": "Un petit pilier de pierre noire qui aime les rangées bien droites.",
+ "stats": {
+  "pv": 52,
+  "atq": 68,
+  "def": 60,
+  "vit": 41
+ },
+ "capture": 150,
+ "xp": 80,
+ "evolution": {
+  "niveau": 48,
+  "vers": "basaltour"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "carapace"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 18,
+   "id": "calin-reparateur"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "gemme-eclat"
+  },
+  {
+   "niveau": 38,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 46,
+   "id": "eboulement-geant"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#3a3a48"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#3a3a48"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.532,
+    -0.372
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#6a6a80",
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.472,
+    -0.372
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#6a6a80",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.412,
+    -0.372
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#6a6a80",
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.684,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.719,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.086,
+    0.779,
+    0.542
+   ],
+   "taille": [
+    0.07,
+    0.015,
+    0.02
+   ],
+   "couleur": "#2a1d16",
+   "rot": [
+    0,
+    0,
+    -22
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.587,
+    0.551
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#3a3a48",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#202028",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#3a3a48",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#202028",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

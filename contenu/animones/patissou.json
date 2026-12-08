@@ -1,0 +1,207 @@
+{
+ "numero": 452,
+ "id": "patissou",
+ "nom": "Pâtissou",
+ "types": [
+  "douceur",
+  "lumiere"
+ ],
+ "description": "Un petit chou à la crème qui sent la vanille.",
+ "stats": {
+  "pv": 41,
+  "atq": 54,
+  "def": 41,
+  "vit": 71
+ },
+ "capture": 150,
+ "xp": 75,
+ "evolution": {
+  "niveau": 34,
+  "vers": "patissoleil"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "berceuse"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "patte-de-velours"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 38,
+   "id": "roule-boule"
+  },
+  {
+   "niveau": 46,
+   "id": "nuee-d-etoiles"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#ffe8c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.594,
+    0.259
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.131,
+    0.629,
+    0.284
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.85,
+    0.02
+   ],
+   "taille": [
+    0.06,
+    0.04,
+    0.03
+   ],
+   "couleur": "#ff8fb8",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.85,
+    0.03
+   ],
+   "taille": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "couleur": "#ff8fb8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c806e",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffe8c8",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

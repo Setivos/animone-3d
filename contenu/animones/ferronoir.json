@@ -1,0 +1,312 @@
+{
+ "numero": 295,
+ "id": "ferronoir",
+ "nom": "Ferronoir",
+ "types": [
+  "metal",
+  "ombre"
+ ],
+ "description": "Le maître de la Citadelle d'Acier. Mi-machine, mi-ombre, il dort au cœur de la région.",
+ "stats": {
+  "pv": 77,
+  "atq": 118,
+  "def": 73,
+  "vit": 73
+ },
+ "capture": 20,
+ "xp": 171,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#3d3a4a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#3d3a4a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.532,
+    -0.372
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#8a8aa0",
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.472,
+    -0.372
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#8a8aa0",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.412,
+    -0.372
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#8a8aa0",
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.173,
+    0.05,
+    0.05
+   ],
+   "couleur": "#ff5a5a",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.06,
+    0.025,
+    0.02
+   ],
+   "couleur": "#7a8290"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.08,
+    0.913,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#8a8aa0",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    0.913,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#8a8aa0",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    0.913,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#8a8aa0",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.367,
+    0.472,
+    -0.07
+   ],
+   "taille": [
+    0.12,
+    0.02,
+    0.1
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#3d3a4a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#222029",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#3d3a4a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#222029",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

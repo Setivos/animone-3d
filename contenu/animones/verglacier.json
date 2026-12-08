@@ -1,0 +1,201 @@
+{
+ "numero": 436,
+ "id": "verglacier",
+ "nom": "Verglacier",
+ "types": [
+  "givre",
+  "metal"
+ ],
+ "description": "Un robot gelé qui patine dans les rues de la cité.",
+ "stats": {
+  "pv": 104,
+  "atq": 68,
+  "def": 120,
+  "vit": 65
+ },
+ "capture": 15,
+ "xp": 181,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "flocon"
+  },
+  {
+   "niveau": 1,
+   "id": "miroir-de-glace"
+  },
+  {
+   "niveau": 7,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 12,
+   "id": "eclat-de-glace"
+  },
+  {
+   "niveau": 18,
+   "id": "bouclier-chrome"
+  },
+  {
+   "niveau": 24,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 30,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 38,
+   "id": "patinage"
+  },
+  {
+   "niveau": 46,
+   "id": "zero-absolu"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#a8c8e0"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.627,
+    -0.256
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#e6f0ff",
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.542,
+    -0.256
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#e6f0ff",
+   "rot": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.457,
+    -0.256
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.1
+   ],
+   "couleur": "#e6f0ff",
+   "rot": [
+    10,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.233,
+    0.05,
+    0.05
+   ],
+   "couleur": "#8fd8f0",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.255,
+    0.1,
+    0
+   ],
+   "taille": [
+    0.1,
+    0.06,
+    0.1
+   ],
+   "couleur": "#3a3a40",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#a8c8e0",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

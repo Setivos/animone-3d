@@ -1,0 +1,246 @@
+{
+ "numero": 142,
+ "id": "golemousse",
+ "nom": "Golémousse",
+ "types": [
+  "caillou",
+  "feuille"
+ ],
+ "description": "La mousse qui le couvre le rend tout doux.",
+ "stats": {
+  "pv": 77,
+  "atq": 78,
+  "def": 63,
+  "vit": 57
+ },
+ "capture": 110,
+ "xp": 81,
+ "evolution": {
+  "niveau": 34,
+  "vers": "golemythe"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 1,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 5,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 10,
+   "id": "eboulis"
+  },
+  {
+   "niveau": 20,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 25,
+   "id": "pluie-de-petales"
+  },
+  {
+   "niveau": 30,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 34,
+   "id": "mirage"
+  },
+  {
+   "niveau": 40,
+   "id": "cristaux-eclatants"
+  },
+  {
+   "niveau": 44,
+   "id": "meteore"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#a89a8a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.358,
+    0.49,
+    -0.155
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#7cc46a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.369,
+    0.513,
+    0.136
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#7cc46a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.149,
+    0.347,
+    -0.308
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#7cc46a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.244,
+    0.389,
+    0.264
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#7cc46a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.201,
+    0.511,
+    -0.287
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#7cc46a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.579,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.438,
+    0.233
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#5c554c",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#a89a8a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

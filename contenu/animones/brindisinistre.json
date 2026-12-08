@@ -1,0 +1,280 @@
+{
+ "numero": 270,
+ "id": "brindisinistre",
+ "nom": "Brindisinistre",
+ "types": [
+  "feuille",
+  "ombre"
+ ],
+ "description": "Un arbre mort qui murmure quand le vent souffle.",
+ "stats": {
+  "pv": 75,
+  "atq": 98,
+  "def": 71,
+  "vit": 66
+ },
+ "capture": 60,
+ "xp": 108,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "poudre-dodo"
+  },
+  {
+   "niveau": 7,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 12,
+   "id": "feuille-volante"
+  },
+  {
+   "niveau": 18,
+   "id": "murmure"
+  },
+  {
+   "niveau": 24,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 30,
+   "id": "graine-folle"
+  },
+  {
+   "niveau": 38,
+   "id": "racine-caline"
+  },
+  {
+   "niveau": 46,
+   "id": "colere-de-la-foret"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.52,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#5d4f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.78,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#5d4f41"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.809,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.804,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#b9ff9a",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.839,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.732,
+    0.546
+   ],
+   "taille": [
+    0.06,
+    0.008,
+    0.01
+   ],
+   "couleur": "#3a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.466
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#a8988a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    -0.08,
+    1.033,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#a8988a",
+   "rot": [
+    0,
+    0,
+    20
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.0,
+    1.033,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#a8988a",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    1.033,
+    0.334
+   ],
+   "taille": [
+    0.04,
+    0.12,
+    0.04
+   ],
+   "couleur": "#a8988a",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.18,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.36,
+    0.06
+   ],
+   "couleur": "#5d4f41",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#332b24",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.18,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.36,
+    0.06
+   ],
+   "couleur": "#5d4f41",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#332b24",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

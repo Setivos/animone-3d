@@ -3475,9 +3475,40 @@
  ],
  "ambiance": "mer",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "chenilou",
+   "min": 30,
+   "max": 33,
+   "poids": 30
+  },
+  {
+   "animone": "libellune",
+   "min": 30,
+   "max": 33,
+   "poids": 26
+  },
+  {
+   "animone": "scarabelle",
+   "min": 30,
+   "max": 33,
+   "poids": 22
+  },
+  {
+   "animone": "abeillette",
+   "min": 30,
+   "max": 33,
+   "poids": 18
+  }
+ ],
  "depart": [
   18.0,
   14.0
+ ],
+ "promeneurs": [
+  "chenilou",
+  "libellune",
+  "scarabelle",
+  "abeillette"
  ]
 }

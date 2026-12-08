@@ -1,0 +1,204 @@
+{
+ "numero": 24,
+ "id": "chauvette",
+ "nom": "Chauvette",
+ "types": [
+  "brise"
+ ],
+ "description": "Elle dort la tête en bas et se réveille dès qu'on allume une lampe.",
+ "stats": {
+  "pv": 52,
+  "atq": 60,
+  "def": 48,
+  "vit": 76
+ },
+ "capture": 150,
+ "xp": 95,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 7,
+   "id": "rafale"
+  },
+  {
+   "niveau": 13,
+   "id": "crepitement"
+  },
+  {
+   "niveau": 19,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 26,
+   "id": "tornade-douce"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "oiseau",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.33
+   ],
+   "couleur": "#84b4e4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.72,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.22,
+    0.24
+   ],
+   "couleur": "#84b4e4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.39,
+    0.182
+   ],
+   "taille": [
+    0.252,
+    0.225,
+    0.165
+   ],
+   "couleur": "#e4e4e4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.574,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.569,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.604,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.483,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.157,
+    0.762,
+    0
+   ],
+   "taille": [
+    0.06,
+    0.18,
+    0.06
+   ],
+   "couleur": "#84b4e4",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.502,
+    0.57,
+    -0.05
+   ],
+   "taille": [
+    0.06,
+    0.22,
+    0.2
+   ],
+   "couleur": "#49637d",
+   "rot": [
+    0,
+    90,
+    60
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.162,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#49637d",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

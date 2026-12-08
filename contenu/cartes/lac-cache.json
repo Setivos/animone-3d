@@ -1005,9 +1005,40 @@
  ],
  "ambiance": "jour",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "sakurette",
+   "min": 36,
+   "max": 39,
+   "poids": 30
+  },
+  {
+   "animone": "moufflet",
+   "min": 36,
+   "max": 39,
+   "poids": 26
+  },
+  {
+   "animone": "pandouce",
+   "min": 36,
+   "max": 39,
+   "poids": 22
+  },
+  {
+   "animone": "spectrou",
+   "min": 36,
+   "max": 39,
+   "poids": 18
+  }
+ ],
  "depart": [
   11.0,
   14.0
+ ],
+ "promeneurs": [
+  "sakurette",
+  "moufflet",
+  "pandouce",
+  "spectrou"
  ]
 }

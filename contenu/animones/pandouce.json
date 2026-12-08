@@ -1,0 +1,314 @@
+{
+ "numero": 75,
+ "id": "pandouce",
+ "nom": "Pandouce",
+ "types": [
+  "douceur",
+  "feuille"
+ ],
+ "description": "Il passe ses journées à grignoter des pousses de bambou.",
+ "stats": {
+  "pv": 45,
+  "atq": 69,
+  "def": 40,
+  "vit": 42
+ },
+ "capture": 170,
+ "xp": 60,
+ "evolution": {
+  "niveau": 26,
+  "vers": "pandarbre"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "calinou"
+  },
+  {
+   "niveau": 5,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 10,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 15,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 20,
+   "id": "parfum-sakura"
+  },
+  {
+   "niveau": 25,
+   "id": "pluie-de-petales"
+  },
+  {
+   "niveau": 30,
+   "id": "bond-joyeux"
+  },
+  {
+   "niveau": 34,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 40,
+   "id": "calin-geant"
+  },
+  {
+   "niveau": 50,
+   "id": "arc-en-ciel"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.155,
+    0.36,
+    -0.306
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#4a4a52"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.317,
+    0.412,
+    0.206
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#4a4a52"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.179,
+    0.355,
+    -0.297
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#4a4a52"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.012,
+    0.344,
+    0.331
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#4a4a52"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.351,
+    0.436,
+    -0.165
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#4a4a52"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.549,
+    0.231
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.118,
+    0.584,
+    0.256
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0
+   ],
+   "taille": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0.03
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.02
+   ],
+   "couleur": "#4a4a52",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.845,
+    0
+   ],
+   "taille": [
+    0.02,
+    0.08,
+    0.02
+   ],
+   "couleur": "#3f8a35"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.06,
+    0.915,
+    0
+   ],
+   "taille": [
+    0.09,
+    0.03,
+    0.05
+   ],
+   "couleur": "#5aa83a",
+   "rot": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c8c8c",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

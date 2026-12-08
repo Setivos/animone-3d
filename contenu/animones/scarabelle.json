@@ -1,0 +1,222 @@
+{
+ "numero": 69,
+ "id": "scarabelle",
+ "nom": "Scarabelle",
+ "types": [
+  "etincelle",
+  "caillou"
+ ],
+ "description": "Un petit scarabée qui fait rouler des boules de sable brillant.",
+ "stats": {
+  "pv": 59,
+  "atq": 55,
+  "def": 42,
+  "vit": 47
+ },
+ "capture": 170,
+ "xp": 60,
+ "evolution": {
+  "niveau": 26,
+  "vers": "scaradore"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 5,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 10,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 15,
+   "id": "cristal-protecteur"
+  },
+  {
+   "niveau": 20,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 25,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 30,
+   "id": "boule-plasma"
+  },
+  {
+   "niveau": 34,
+   "id": "mirage"
+  },
+  {
+   "niveau": 40,
+   "id": "orage-calin"
+  },
+  {
+   "niveau": 44,
+   "id": "meteore"
+  },
+  {
+   "niveau": 50,
+   "id": "tonnerre-roulant"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#3fae9a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.594,
+    0.259
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.131,
+    0.629,
+    0.284
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.098,
+    0.892,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.18,
+    0.012
+   ],
+   "couleur": "#236055",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.138,
+    0.992,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#ffd23f",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#236055",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#3fae9a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

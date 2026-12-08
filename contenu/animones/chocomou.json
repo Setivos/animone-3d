@@ -1,0 +1,183 @@
+{
+ "numero": 450,
+ "id": "chocomou",
+ "nom": "Chocomou",
+ "types": [
+  "douceur",
+  "givre"
+ ],
+ "description": "Il sent le chocolat chaud et adore les marshmallows.",
+ "stats": {
+  "pv": 60,
+  "atq": 45,
+  "def": 70,
+  "vit": 33
+ },
+ "capture": 150,
+ "xp": 75,
+ "evolution": {
+  "niveau": 34,
+  "vers": "chocolune"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "berceuse"
+  },
+  {
+   "niveau": 7,
+   "id": "flocon"
+  },
+  {
+   "niveau": 12,
+   "id": "patte-de-velours"
+  },
+  {
+   "niveau": 18,
+   "id": "berceuse-hivernale"
+  },
+  {
+   "niveau": 24,
+   "id": "souffle-glace"
+  },
+  {
+   "niveau": 30,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 38,
+   "id": "roule-boule"
+  },
+  {
+   "niveau": 46,
+   "id": "nuee-d-etoiles"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#8a5a3a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.41,
+    0.176
+   ],
+   "taille": [
+    0.238,
+    0.255,
+    0.16
+   ],
+   "couleur": "#fff0d8"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.076,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.03,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#4c3220",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#8a5a3a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

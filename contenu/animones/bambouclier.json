@@ -1,0 +1,280 @@
+{
+ "numero": 78,
+ "id": "bambouclier",
+ "nom": "Bambouclier",
+ "types": [
+  "feuille",
+  "brise"
+ ],
+ "description": "Ses feuilles serrées forment un bouclier contre le vent.",
+ "stats": {
+  "pv": 83,
+  "atq": 54,
+  "def": 92,
+  "vit": 43
+ },
+ "capture": 110,
+ "xp": 81,
+ "evolution": {
+  "niveau": 34,
+  "vers": "bambourrasque"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "champignon-spores"
+  },
+  {
+   "niveau": 1,
+   "id": "mirage"
+  },
+  {
+   "niveau": 5,
+   "id": "picore"
+  },
+  {
+   "niveau": 10,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 15,
+   "id": "vent-arriere"
+  },
+  {
+   "niveau": 20,
+   "id": "parfum-sakura"
+  },
+  {
+   "niveau": 25,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 30,
+   "id": "bambou-bourrasque"
+  },
+  {
+   "niveau": 40,
+   "id": "bouquet-magique"
+  },
+  {
+   "niveau": 44,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 50,
+   "id": "foret-geante"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#7cc46a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.66,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#7cc46a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.292,
+    -0.02
+   ],
+   "taille": [
+    0.265,
+    0.035,
+    0.449
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.388,
+    -0.02
+   ],
+   "taille": [
+    0.265,
+    0.035,
+    0.449
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.484,
+    -0.02
+   ],
+   "taille": [
+    0.265,
+    0.035,
+    0.449
+   ],
+   "couleur": "#e8f7c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.689,
+    0.532
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.098,
+    0.714,
+    0.562
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.612,
+    0.546
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.943,
+    0.354
+   ],
+   "taille": [
+    0.02,
+    0.08,
+    0.02
+   ],
+   "couleur": "#3f8a35"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.06,
+    1.013,
+    0.354
+   ],
+   "taille": [
+    0.09,
+    0.03,
+    0.05
+   ],
+   "couleur": "#5aa83a",
+   "rot": [
+    0,
+    0,
+    25
+   ]
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    0.222
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    0.252
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#446c3a",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.143,
+    0.12,
+    -0.262
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#7cc46a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.143,
+    0.03,
+    -0.232
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.09
+   ],
+   "couleur": "#446c3a",
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1088,14 +1088,38 @@
  "taux": 13,
  "rencontres": [
   {
+   "animone": "cactipique",
+   "min": 26,
+   "max": 29,
+   "poids": 30
+  },
+  {
    "animone": "braisou",
    "min": 26,
    "max": 29,
    "poids": 26
+  },
+  {
+   "animone": "salamiel",
+   "min": 26,
+   "max": 29,
+   "poids": 22
+  },
+  {
+   "animone": "fennechou",
+   "min": 26,
+   "max": 29,
+   "poids": 18
   }
  ],
  "depart": [
   11.0,
   12.0
+ ],
+ "promeneurs": [
+  "cactipique",
+  "braisou",
+  "salamiel",
+  "fennechou"
  ]
 }

@@ -4657,9 +4657,46 @@
  ],
  "ambiance": "foret",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "sakurette",
+   "min": 32,
+   "max": 35,
+   "poids": 30
+  },
+  {
+   "animone": "magmoun",
+   "min": 32,
+   "max": 35,
+   "poids": 26
+  },
+  {
+   "animone": "tortumousse",
+   "min": 32,
+   "max": 35,
+   "poids": 22
+  },
+  {
+   "animone": "tournesouris",
+   "min": 32,
+   "max": 35,
+   "poids": 18
+  },
+  {
+   "animone": "mycelou",
+   "min": 32,
+   "max": 35,
+   "poids": 15
+  }
+ ],
  "depart": [
   18.0,
   15.0
+ ],
+ "promeneurs": [
+  "sakurette",
+  "magmoun",
+  "tortumousse",
+  "tournesouris"
  ]
 }

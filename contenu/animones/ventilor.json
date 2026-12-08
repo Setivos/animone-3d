@@ -1,0 +1,153 @@
+{
+ "numero": 258,
+ "id": "ventilor",
+ "nom": "Ventilor",
+ "types": [
+  "metal",
+  "brise"
+ ],
+ "description": "Il souffle si fort qu'il fait tourner les moulins.",
+ "stats": {
+  "pv": 63,
+  "atq": 74,
+  "def": 63,
+  "vit": 106
+ },
+ "capture": 60,
+ "xp": 108,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "picore"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage"
+  },
+  {
+   "niveau": 24,
+   "id": "rafale"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#93bed3"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.499,
+    0.239
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.128,
+    0.524,
+    0.269
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.395,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.272,
+    -0.338
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#e6ebf2"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.443,
+    0.442,
+    -0.05
+   ],
+   "taille": [
+    0.12,
+    0.02,
+    0.1
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    25
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

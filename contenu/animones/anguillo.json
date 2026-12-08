@@ -1,0 +1,170 @@
+{
+ "numero": 39,
+ "id": "anguillo",
+ "nom": "Anguillo",
+ "types": [
+  "onde",
+  "etincelle"
+ ],
+ "description": "Il se faufile entre les nénuphars. Quand il est content, il fait des petites étincelles.",
+ "stats": {
+  "pv": 44,
+  "atq": 46,
+  "def": 40,
+  "vit": 60
+ },
+ "capture": 170,
+ "xp": 60,
+ "evolution": {
+  "niveau": 25,
+  "vers": "electranguille"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 10,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 16,
+   "id": "choc-statique"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#246ccc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.56,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#246ccc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.27,
+    0.222
+   ],
+   "taille": [
+    0.182,
+    0.18,
+    0.22
+   ],
+   "couleur": "#e4e4e4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.589,
+    0.532
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.098,
+    0.614,
+    0.562
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.512,
+    0.546
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.228,
+    0.56,
+    0.334
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.08
+   ],
+   "couleur": "#e4e4e4",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.252,
+    -0.516
+   ],
+   "taille": [
+    0.04,
+    0.14,
+    0.12
+   ],
+   "couleur": "#e4e4e4",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  }
+ ],
+ "genere": true
+}

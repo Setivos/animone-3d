@@ -1,0 +1,297 @@
+{
+ "numero": 58,
+ "id": "moufflor",
+ "nom": "Moufflor",
+ "types": [
+  "douceur",
+  "brise"
+ ],
+ "description": "Ses cornes en spirale brillent au soleil de la montagne.",
+ "stats": {
+  "pv": 87,
+  "atq": 88,
+  "def": 73,
+  "vit": 73
+ },
+ "capture": 70,
+ "xp": 93,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "calinou"
+  },
+  {
+   "niveau": 5,
+   "id": "picore"
+  },
+  {
+   "niveau": 10,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 15,
+   "id": "mirage"
+  },
+  {
+   "niveau": 20,
+   "id": "vague-de-givre"
+  },
+  {
+   "niveau": 25,
+   "id": "vol-plane"
+  },
+  {
+   "niveau": 30,
+   "id": "bond-joyeux"
+  },
+  {
+   "niveau": 34,
+   "id": "blizzard"
+  },
+  {
+   "niveau": 40,
+   "id": "calin-geant"
+  },
+  {
+   "niveau": 44,
+   "id": "banquise"
+  },
+  {
+   "niveau": 50,
+   "id": "arc-en-ciel"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#d6d1d6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.843,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#d6d1d6"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.285,
+    0.371,
+    -0.235
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.292,
+    0.433,
+    0.229
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.297,
+    0.483,
+    -0.225
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.156,
+    0.39,
+    0.306
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.024,
+    0.473,
+    -0.331
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.874,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    0.899,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.791,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.766,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    1.09,
+    0.1
+   ],
+   "taille": [
+    0.05,
+    0.16,
+    0.05
+   ],
+   "couleur": "#c4a882",
+   "rot": [
+    15,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    -0.374
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#767376",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#d6d1d6",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

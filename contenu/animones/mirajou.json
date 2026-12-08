@@ -1,0 +1,212 @@
+{
+ "numero": 74,
+ "id": "mirajou",
+ "nom": "Mirajou",
+ "types": [
+  "douceur",
+  "etincelle"
+ ],
+ "description": "On le voit au loin, scintillant... puis il disparaît. Très rare.",
+ "stats": {
+  "pv": 72,
+  "atq": 102,
+  "def": 74,
+  "vit": 72
+ },
+ "capture": 25,
+ "xp": 134,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "charge-statique"
+  },
+  {
+   "niveau": 5,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 10,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 20,
+   "id": "sable-tourbillon"
+  },
+  {
+   "niveau": 25,
+   "id": "boule-plasma"
+  },
+  {
+   "niveau": 30,
+   "id": "bond-joyeux"
+  },
+  {
+   "niveau": 34,
+   "id": "mirage"
+  },
+  {
+   "niveau": 40,
+   "id": "calin-geant"
+  },
+  {
+   "niveau": 44,
+   "id": "meteore"
+  },
+  {
+   "niveau": 50,
+   "id": "arc-en-ciel"
+  }
+ ],
+ "echelle": 1,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#ffe0f0"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#ffe0f0",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.098,
+    0.268,
+    0.291
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#b49bff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.099,
+    0.293,
+    0.291
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#b49bff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.001,
+    0.428,
+    0.291
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#b49bff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.127,
+    0.281,
+    0.291
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#b49bff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.035
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.109,
+    0.416,
+    0.255
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.01
+   ],
+   "couleur": "#b49bff",
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  }
+ ],
+ "genere": true
+}

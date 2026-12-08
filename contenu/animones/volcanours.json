@@ -1,0 +1,296 @@
+{
+ "numero": 99,
+ "id": "volcanours",
+ "nom": "Volcanours",
+ "types": [
+  "flamme",
+  "caillou"
+ ],
+ "description": "Un grand ours de roche : on dit qu'il dort dans le volcan.",
+ "stats": {
+  "pv": 83,
+  "atq": 118,
+  "def": 81,
+  "vit": 80
+ },
+ "capture": 45,
+ "xp": 105,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 1,
+   "id": "chaleur-doree"
+  },
+  {
+   "niveau": 5,
+   "id": "jet-de-gravier"
+  },
+  {
+   "niveau": 10,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 15,
+   "id": "carapace"
+  },
+  {
+   "niveau": 20,
+   "id": "cendres"
+  },
+  {
+   "niveau": 25,
+   "id": "seisme-doux"
+  },
+  {
+   "niveau": 30,
+   "id": "roche-en-fusion"
+  },
+  {
+   "niveau": 40,
+   "id": "eruption"
+  },
+  {
+   "niveau": 50,
+   "id": "soleil-ardent"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#52464d"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.25,
+    0.436,
+    -0.26
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ff7a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.09,
+    0.523,
+    0.323
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ff7a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.188,
+    0.341,
+    -0.293
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ff7a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.279,
+    0.457,
+    0.24
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ff7a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.187,
+    0.446,
+    -0.294
+   ],
+   "taille": [
+    0.07,
+    0.07,
+    0.03
+   ],
+   "couleur": "#ff7a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.103,
+    0.554,
+    0.211
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.115,
+    0.579,
+    0.241
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.463,
+    0.228
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0
+   ],
+   "taille": [
+    0.08,
+    0.08,
+    0.05
+   ],
+   "couleur": "#52464d",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.137,
+    0.722,
+    0.03
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.02
+   ],
+   "couleur": "#ff7a2a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    -0.444
+   ],
+   "taille": [
+    0.12,
+    0.26,
+    0.12
+   ],
+   "couleur": "#52464d",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.62,
+    -0.584
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ff7a2a",
+   "rot": [
+    -50,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.198,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#2d262a",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.418,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#52464d",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

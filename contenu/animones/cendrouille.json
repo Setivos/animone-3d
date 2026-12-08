@@ -1,0 +1,244 @@
+{
+ "numero": 350,
+ "id": "cendrouille",
+ "nom": "Cendrouille",
+ "types": [
+  "flamme",
+  "etincelle"
+ ],
+ "description": "Un petit nuage de cendre qui éternue des étincelles.",
+ "stats": {
+  "pv": 48,
+  "atq": 55,
+  "def": 44,
+  "vit": 73
+ },
+ "capture": 150,
+ "xp": 80,
+ "evolution": {
+  "niveau": 48,
+  "vers": "cendrorage"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "etincelette"
+  },
+  {
+   "niveau": 1,
+   "id": "cendres"
+  },
+  {
+   "niveau": 7,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 12,
+   "id": "braise-dansante"
+  },
+  {
+   "niveau": 18,
+   "id": "court-circuit"
+  },
+  {
+   "niveau": 24,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 30,
+   "id": "flammeche-vive"
+  },
+  {
+   "niveau": 38,
+   "id": "souffle-chaud"
+  },
+  {
+   "niveau": 46,
+   "id": "coeur-de-braise"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.32,
+    0.32,
+    0.3
+   ],
+   "couleur": "#8a8090"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.68,
+    -0.02
+   ],
+   "taille": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "couleur": "#8a8090",
+   "rot": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.125,
+    0.06,
+    -0.25
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#d9d4de"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.052,
+    0.06,
+    -0.156
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#d9d4de"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.254,
+    0.06,
+    -0.045
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#d9d4de"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.021,
+    0.06,
+    0.293
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#d9d4de"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.109,
+    0.416,
+    0.225
+   ],
+   "taille": [
+    0.055,
+    0.014,
+    0.02
+   ],
+   "couleur": "#1d1612",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.319,
+    0.243
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.294,
+    0.248
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.07,
+    0.713,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    0.743,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.07,
+    0.713,
+    -0.02
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "couleur": "#ffffff"
+  }
+ ],
+ "genere": true
+}

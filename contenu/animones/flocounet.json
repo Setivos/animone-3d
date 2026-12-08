@@ -1,0 +1,157 @@
+{
+ "numero": 47,
+ "id": "flocounet",
+ "nom": "Flocounet",
+ "types": [
+  "givre",
+  "brise"
+ ],
+ "description": "Un petit flocon qui n'aime pas le soleil. Il se cache au fond des grottes fraîches.",
+ "stats": {
+  "pv": 46,
+  "atq": 42,
+  "def": 48,
+  "vit": 50
+ },
+ "capture": 160,
+ "xp": 60,
+ "evolution": {
+  "niveau": 26,
+  "vers": "blizzardine"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 10,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 16,
+   "id": "rafale"
+  }
+ ],
+ "echelle": 0.98,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.46,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.36,
+    0.25
+   ],
+   "couleur": "#fcfcfc",
+   "rot": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.43,
+    0.138
+   ],
+   "taille": [
+    0.189,
+    0.27,
+    0.125
+   ],
+   "couleur": "#84ccfc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.611,
+    0.19
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.104,
+    0.636,
+    0.22
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.529,
+    0.205
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8b8b8b",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.257,
+    0.44,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#fcfcfc",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

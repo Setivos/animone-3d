@@ -1,0 +1,315 @@
+{
+ "numero": 262,
+ "id": "fantomiaou",
+ "nom": "Fantomiaou",
+ "types": [
+  "ombre"
+ ],
+ "description": "On entend ses miaulements dans les couloirs du vieux manoir.",
+ "stats": {
+  "pv": 87,
+  "atq": 86,
+  "def": 65,
+  "vit": 65
+ },
+ "capture": 60,
+ "xp": 108,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "ombre-furtive"
+  },
+  {
+   "niveau": 1,
+   "id": "cauchemar"
+  },
+  {
+   "niveau": 7,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 12,
+   "id": "feu-follet"
+  },
+  {
+   "niveau": 18,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 24,
+   "id": "bisou-fleuri"
+  },
+  {
+   "niveau": 30,
+   "id": "griffe-sombre"
+  },
+  {
+   "niveau": 38,
+   "id": "brume-noire"
+  },
+  {
+   "niveau": 46,
+   "id": "nuit-sans-fin"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#b0a8c5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.823,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#b0a8c5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.247,
+    0.06,
+    0.24
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.181,
+    0.06,
+    0.01
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.2,
+    0.06,
+    -0.246
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.087,
+    0.06,
+    0.214
+   ],
+   "taille": [
+    0.14,
+    0.07,
+    0.14
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.854,
+    0.242
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.849,
+    0.262
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#9affef",
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.109,
+    0.884,
+    0.287
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.025,
+    0.771,
+    0.258
+   ],
+   "taille": [
+    0.028,
+    0.02,
+    0.02
+   ],
+   "couleur": "#5a2a2a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.143,
+    1.026,
+    0.05
+   ],
+   "taille": [
+    0.09,
+    0.14,
+    0.06
+   ],
+   "couleur": "#b0a8c5",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.143,
+    1.016,
+    0.07
+   ],
+   "taille": [
+    0.05,
+    0.09,
+    0.03
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.322,
+    -0.348
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#b0a8c5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.372,
+    -0.398
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#b0a8c5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.422,
+    -0.448
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#b0a8c5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.448
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#b0a8c5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.522,
+    -0.448
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#b0a8c5"
+  }
+ ],
+ "genere": true
+}

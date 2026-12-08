@@ -1,0 +1,240 @@
+{
+ "numero": 339,
+ "id": "perlamour",
+ "nom": "Perlamour",
+ "types": [
+  "onde",
+  "lumiere"
+ ],
+ "description": "Sa perle brille de toutes les couleurs quand elle est heureuse.",
+ "stats": {
+  "pv": 96,
+  "atq": 90,
+  "def": 75,
+  "vit": 72
+ },
+ "capture": 55,
+ "xp": 122,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 7,
+   "id": "etincelle-doree"
+  },
+  {
+   "niveau": 12,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 18,
+   "id": "mirage-dore"
+  },
+  {
+   "niveau": 24,
+   "id": "halo"
+  },
+  {
+   "niveau": 30,
+   "id": "bulle-gelee"
+  },
+  {
+   "niveau": 38,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 46,
+   "id": "hydro-canon"
+  }
+ ],
+ "echelle": 1.15,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "taille": [
+    0.44,
+    0.3,
+    0.36
+   ],
+   "couleur": "#ccc5d3"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.743,
+    0.05
+   ],
+   "taille": [
+    0.26,
+    0.247,
+    0.239
+   ],
+   "couleur": "#ccc5d3"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    -0.127,
+    0.429,
+    0.349
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd6f0",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.176,
+    0.317,
+    0.349
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd6f0",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.306,
+    0.349
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd6f0",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.035,
+    0.358,
+    0.349
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.02
+   ],
+   "couleur": "#ffd6f0",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.094,
+    0.774,
+    0.242
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.04
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.106,
+    0.799,
+    0.272
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.691,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.666,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.24,
+    -0.374
+   ],
+   "taille": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.35,
+    -0.306
+   ],
+   "taille": [
+    0.16,
+    0.2,
+    0.16
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    -60,
+    0,
+    0
+   ]
+  }
+ ],
+ "genere": true
+}

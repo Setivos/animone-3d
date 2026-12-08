@@ -399,9 +399,9 @@ static void combatMaj(float dt) {
     }
 }
 
-static Modele *bModele(int cote) { return &ESP[bMon(cote)->esp].modele; }
+static Modele *bModele(int cote) { return &espece(bMon(cote)->esp)->modele; }
 static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
-    Mon *m = bMon(cote); Espece *e = &ESP[m->esp]; int anime = e->modele.peau;
+    Mon *m = bMon(cote); Espece *e = espece(m->esp); int anime = e->modele.peau;
     float s = k * e->echelle, saut = 0, flash = 0;
     if (B.etat == B_INTRO && cote == 1) s *= clampf(B.intro * 2.5f, 0, 1);
     if (B.koT[cote] > 0) { B.koT[cote] += 1.f / 60; s *= clampf(1 - (B.koT[cote] - (anime ? 1.1f : 0)) * 1.6f, 0, 1); }   /* avec squelette : il tombe d'abord */
@@ -472,7 +472,7 @@ static void boiteInfo(int cote, float x, float y) {
     panneau(x, y, w, h);
     texte(cote ? ESP[m->esp].nom : m->surnom, x + 20 * ECH, y + 12 * ECH, 25 * ECH, C4(0x2b2236, 1));
     snprintf(b, sizeof b, "Nv %d", m->niv); texte(b, x + w - 80 * ECH, y + 14 * ECH, 21 * ECH, C4(0x6d6077, 1));
-    Espece *e = &ESP[m->esp];
+    Espece *e = espece(m->esp);
     for (int i = 0; i < e->ntypes; i++) { int t = typeIdx(e->types[i]); if (t < 0) continue;
         V3 c = TYPES[t].couleur; float tw = largeurTexte(TYPES[t].nom, 15 * ECH) + 16 * ECH, tx = x + w - 92 * ECH - tw - i * (tw + 6 * ECH);
         rectR(tx, y + 15 * ECH, tw, 22 * ECH, 11 * ECH, (Coul){c.x, c.y, c.z, 1}); texte(TYPES[t].nom, tx + 8 * ECH, y + 17 * ECH, 15 * ECH, C4(0x2b2236, 1)); }

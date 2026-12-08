@@ -1,0 +1,384 @@
+{
+ "numero": 161,
+ "id": "engrenou",
+ "nom": "Engrenou",
+ "types": [
+  "metal",
+  "etincelle"
+ ],
+ "description": "L'engrenage sur sa tête tourne quand il réfléchit.",
+ "stats": {
+  "pv": 52,
+  "atq": 55,
+  "def": 41,
+  "vit": 49
+ },
+ "capture": 180,
+ "xp": 70,
+ "evolution": {
+  "niveau": 22,
+  "vers": "engrenaud"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 1,
+   "id": "blindage"
+  },
+  {
+   "niveau": 7,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 12,
+   "id": "vapeur-brulante"
+  },
+  {
+   "niveau": 18,
+   "id": "charge-statique"
+  },
+  {
+   "niveau": 24,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 30,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 38,
+   "id": "roue-folle"
+  },
+  {
+   "niveau": 46,
+   "id": "choc-metallique"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#b8a07a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.028,
+    0.574,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.082,
+    0.295,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.035,
+    0.566,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.594,
+    0.259
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.131,
+    0.629,
+    0.284
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.352,
+    -0.338
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#655843"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.382,
+    -0.408
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#655843"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.412,
+    -0.478
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#655843"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.442,
+    -0.548
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#655843"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.472,
+    -0.618
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#ffd23f",
+   "lumineux": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.1,
+    0.88,
+    0
+   ],
+   "taille": [
+    0.07,
+    0.03,
+    0.07
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.88,
+    0
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.88,
+    0
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.88,
+    0
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.1,
+    0.88,
+    0
+   ],
+   "taille": [
+    0.1,
+    0.02,
+    0.015
+   ],
+   "couleur": "#9aa6b8",
+   "rot": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#655843",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#b8a07a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

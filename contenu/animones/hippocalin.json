@@ -1,0 +1,250 @@
+{
+ "numero": 121,
+ "id": "hippocalin",
+ "nom": "Hippocalin",
+ "types": [
+  "onde",
+  "douceur"
+ ],
+ "description": "Un petit hippocampe qui fait des câlins avec sa queue.",
+ "stats": {
+  "pv": 56,
+  "atq": 39,
+  "def": 69,
+  "vit": 38
+ },
+ "capture": 170,
+ "xp": 60,
+ "evolution": {
+  "niveau": 26,
+  "vers": "hippocharme"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "pas-de-danse"
+  },
+  {
+   "niveau": 5,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 10,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 15,
+   "id": "pique-nique"
+  },
+  {
+   "niveau": 20,
+   "id": "jet-de-perles"
+  },
+  {
+   "niveau": 25,
+   "id": "etoile-filante"
+  },
+  {
+   "niveau": 30,
+   "id": "banquise"
+  },
+  {
+   "niveau": 34,
+   "id": "brume-marine"
+  },
+  {
+   "niveau": 40,
+   "id": "geyser"
+  },
+  {
+   "niveau": 50,
+   "id": "raz-de-maree"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    -0.02
+   ],
+   "taille": [
+    0.26,
+    0.24,
+    0.44
+   ],
+   "couleur": "#ff9fc0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.56,
+    0.354
+   ],
+   "taille": [
+    0.24,
+    0.228,
+    0.221
+   ],
+   "couleur": "#ff9fc0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.589,
+    0.532
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.086,
+    0.584,
+    0.552
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.101,
+    0.619,
+    0.577
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.512,
+    0.546
+   ],
+   "taille": [
+    0.05,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.228,
+    0.56,
+    0.334
+   ],
+   "taille": [
+    0.03,
+    0.1,
+    0.08
+   ],
+   "couleur": "#fff0d4",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.302,
+    -0.476
+   ],
+   "taille": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "couleur": "#ff9fc0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.352,
+    -0.526
+   ],
+   "taille": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "couleur": "#ff9fc0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.402,
+    -0.576
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#ff9fc0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.452,
+    -0.576
+   ],
+   "taille": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "couleur": "#ff9fc0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.502,
+    -0.576
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "couleur": "#ff9fc0"
+  }
+ ],
+ "genere": true
+}

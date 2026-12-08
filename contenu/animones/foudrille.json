@@ -1,0 +1,325 @@
+{
+ "numero": 239,
+ "id": "foudrille",
+ "nom": "Foudrille",
+ "types": [
+  "etincelle",
+  "metal"
+ ],
+ "description": "Une petite boule d'électricité qui fait grésiller la radio.",
+ "stats": {
+  "pv": 57,
+  "atq": 41,
+  "def": 62,
+  "vit": 30
+ },
+ "capture": 180,
+ "xp": 70,
+ "evolution": {
+  "niveau": 22,
+  "vers": "foudroton"
+ },
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 7,
+   "id": "coup-de-boulon"
+  },
+  {
+   "niveau": 12,
+   "id": "fil-electrique"
+  },
+  {
+   "niveau": 18,
+   "id": "aimantation"
+  },
+  {
+   "niveau": 24,
+   "id": "eclat-d-acier"
+  },
+  {
+   "niveau": 24,
+   "id": "rafale-de-rivets"
+  },
+  {
+   "niveau": 30,
+   "id": "choc-statique"
+  },
+  {
+   "niveau": 38,
+   "id": "eclair-petillant"
+  },
+  {
+   "niveau": 46,
+   "id": "tonnerre-roulant"
+  }
+ ],
+ "echelle": 0.82,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.44,
+    0
+   ],
+   "taille": [
+    0.34,
+    0.34,
+    0.32
+   ],
+   "couleur": "#ffd84a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.139,
+    0.316,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.11,
+    0.381,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    -0.023,
+    0.421,
+    0.314
+   ],
+   "taille": [
+    0.09,
+    0.012,
+    0.01
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.599,
+    0.239
+   ],
+   "taille": [
+    0.07,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.116,
+    0.594,
+    0.259
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.03
+   ],
+   "couleur": "#6b5bd6",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.131,
+    0.629,
+    0.284
+   ],
+   "taille": [
+    0.017,
+    0.017,
+    0.012
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.495,
+    0.258
+   ],
+   "taille": [
+    0.045,
+    0.018,
+    0.02
+   ],
+   "couleur": "#5a2a2a"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.015,
+    0.47,
+    0.263
+   ],
+   "taille": [
+    0.014,
+    0.018,
+    0.01
+   ],
+   "couleur": "#ffffff"
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.432,
+    -0.368
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.512,
+    -0.418
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0,
+    0.592,
+    -0.468
+   ],
+   "taille": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "couleur": "#5ab0ff",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "lumineux": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0,
+    0.94,
+    0
+   ],
+   "taille": [
+    0.012,
+    0.16,
+    0.012
+   ],
+   "couleur": "#8c7729"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    1.03,
+    0
+   ],
+   "taille": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "couleur": "#5ab0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.153,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.09,
+    0.06,
+    0.12
+   ],
+   "couleur": "#8c7729",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.323,
+    0.42,
+    0.06
+   ],
+   "taille": [
+    0.07,
+    0.1,
+    0.07
+   ],
+   "couleur": "#ffd84a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  }
+ ],
+ "genere": true
+}

@@ -1123,9 +1123,58 @@
  ],
  "ambiance": "neige",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "nevelou",
+   "min": 42,
+   "max": 45,
+   "poids": 30
+  },
+  {
+   "animone": "chauvette",
+   "min": 42,
+   "max": 45,
+   "poids": 26
+  },
+  {
+   "animone": "libellune",
+   "min": 42,
+   "max": 45,
+   "poids": 22
+  },
+  {
+   "animone": "chenilou",
+   "min": 42,
+   "max": 45,
+   "poids": 18
+  },
+  {
+   "animone": "givrouille",
+   "min": 42,
+   "max": 46,
+   "poids": 18
+  },
+  {
+   "animone": "sorbetin",
+   "min": 42,
+   "max": 46,
+   "poids": 16
+  },
+  {
+   "animone": "chocomou",
+   "min": 42,
+   "max": 46,
+   "poids": 12
+  }
+ ],
  "depart": [
   12.0,
   15.0
+ ],
+ "promeneurs": [
+  "nevelou",
+  "chauvette",
+  "libellune",
+  "chenilou"
  ]
 }
