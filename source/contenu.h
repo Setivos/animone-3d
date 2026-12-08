@@ -13,6 +13,7 @@ typedef struct {
     int pv, atq, def, vit, capture, xp;
     AttNiveau att[12]; int natt;
     float echelle; Mesh modele;
+    int glb, triangles;     /* modèle lu dans animones3d/<id>.glb (sinon : formes simples du .json) */
 } Espece;
 
 static Type TYPES[MAX_TYPES]; static int NTYPES;
@@ -104,12 +105,17 @@ static void contenuCharger(void) {
                 int k = attIdx(jstr(a, "id", "")); if (k < 0) continue;
                 e->att[e->natt].niveau = (int)jnum(a, "niveau", 1); e->att[e->natt].att = k; e->natt++;
             }
-            Constr c = {0}; construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->modele = envoyer(&c);
+            /* le modèle : animones3d/<id>.glb, sinon les formes simples du .json */
+            Constr c = {0}; char g[80]; snprintf(g, sizeof g, "animones3d/%s.glb", e->id);
+            e->triangles = glbLireModele(g, &c); e->glb = e->triangles > 0;
+            if (!e->glb) { construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->triangles = c.n / 3; }
+            e->modele = envoyer(&c);
             cJSON_Delete(j);
         }
         cJSON_Delete(liste);
     }
     JEU = lireJSON("jeu.json");
     if (!JEU) JEU = cJSON_CreateObject();
-    SDL_Log("contenu : %d types, %d attaques, %d Animones", NTYPES, NATT, NESP);
+    int nglb = 0; for (int i = 0; i < NESP; i++) nglb += ESP[i].glb;
+    SDL_Log("contenu : %d types, %d attaques, %d Animones (%d modèles .glb)", NTYPES, NATT, NESP, nglb);
 }

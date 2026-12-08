@@ -13,6 +13,7 @@ typedef struct {
     char id[40], nom[48];
     int L, H; char sol[CARTE_MAX][CARTE_MAX + 1]; signed char niv[CARTE_MAX][CARTE_MAX];
     unsigned char bloque[CARTE_MAX][CARTE_MAX], herbe[CARTE_MAX][CARTE_MAX];
+    unsigned char haut[CARTE_MAX][CARTE_MAX];     /* hauteur du décor en décimètres (la caméra s'en écarte) */
     Habitant pnj[MAX_PNJ]; int npnj;
     Passage pass[MAX_PASS]; int npass;
     Rencontre renc[MAX_RENC]; int nrenc; int taux;
@@ -221,6 +222,9 @@ static int carteCharger(const char *id) {
         snprintf(types[y][x], 16, "%s", t);
         if (!strcmp(t, "herbes")) C.herbe[y][x] = 1;
         else if (strcmp(t, "fleurs-roses") && strcmp(t, "fleurs-jaunes") && strcmp(t, "champignons") && strcmp(t, "nenuphar")) C.bloque[y][x] = 1;
+        if (!strcmp(t, "arbre") || !strcmp(t, "arbre-fleuri")) C.haut[y][x] = 40;
+        else if (!strcmp(t, "sapin")) C.haut[y][x] = 45;
+        else if (!strcmp(t, "rocher") || !strcmp(t, "buisson")) C.haut[y][x] = 8;
     }
     Constr cd = {0};
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) decorPiece(&cd, types[y][x], x, y, types);
@@ -228,7 +232,7 @@ static int carteCharger(const char *id) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         maison(&cd, jstr(o, "type", "maison"), x, y);
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
-            if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) C.bloque[y + dy][x + dx] = 1;
+            if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
     C.decor = envoyer(&cd);
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
@@ -282,16 +286,6 @@ static int carteCharger(const char *id) {
     C.amb = ambianceDe(id);
     cJSON_Delete(j);
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
-    return 1;
-}
-static int caseLibre(float x, float z) {
-    int tx = (int)floorf(x), tz = (int)floorf(z);
-    if (tx < 0 || tz < 0 || tx >= C.L || tz >= C.H) return 0;
-    return !C.bloque[tz][tx];
-}
-static int positionLibre(float x, float z, float r) {
-    if (!caseLibre(x - r, z - r) || !caseLibre(x + r, z - r) || !caseLibre(x - r, z + r) || !caseLibre(x + r, z + r)) return 0;
-    for (int i = 0; i < C.npnj; i++) { float dx = C.pnj[i].x - x, dz = C.pnj[i].z - z; if (dx * dx + dz * dz < 0.5f * 0.5f) return 0; }
     return 1;
 }
 static void dessinerCarte(void) {

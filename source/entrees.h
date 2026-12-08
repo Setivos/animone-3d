@@ -7,6 +7,8 @@ typedef struct {
     int a, b, menu;          /* appuyés à cette image */
     int haut, bas, gauche, droite;   /* flèches appuyées à cette image (menus) */
     int tap; float tx, ty;   /* un toucher bref à cette image (pixels) */
+    int zoom, recentrer;     /* caméra : changer de cran de zoom, revenir derrière le joueur (appuyés à cette image) */
+    int courir;              /* tenu : Maj, B, stick ou doigt poussé à fond */
     int quitter;
 } Entrees;
 static Entrees IN;
@@ -34,6 +36,8 @@ static void entreesEvenement(SDL_Event *e) {
         case SDLK_LEFT: case SDLK_a: IN.gauche = 1; break;
         case SDLK_RIGHT: case SDLK_d: IN.droite = 1; break;
         case SDLK_AC_BACK: IN.b = 1; break;
+        case SDLK_c: IN.recentrer = 1; break;
+        case SDLK_r: IN.zoom = 1; break;
         }
         break;
     case SDL_CONTROLLERDEVICEADDED: if (!MANETTE) MANETTE = SDL_GameControllerOpen(e->cdevice.which); break;
@@ -43,6 +47,7 @@ static void entreesEvenement(SDL_Event *e) {
     case SDL_CONTROLLERBUTTONDOWN:
         switch (e->cbutton.button) {
         case SDL_CONTROLLER_BUTTON_A: IN.a = 1; break;
+        case SDL_CONTROLLER_BUTTON_RIGHTSTICK: IN.zoom = 1; break;
         case SDL_CONTROLLER_BUTTON_B: IN.b = 1; break;
         case SDL_CONTROLLER_BUTTON_START: case SDL_CONTROLLER_BUTTON_X: IN.menu = 1; break;
         case SDL_CONTROLLER_BUTTON_DPAD_UP: IN.haut = 1; break;
@@ -68,8 +73,20 @@ static void entreesEvenement(SDL_Event *e) {
         break;
     case SDL_FINGERUP:
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].id == e->tfinger.fingerId) {
-            if (DOIGTS[i].bouge < 24 * ECH && SDL_GetTicks() - DOIGTS[i].t0 < 450) { IN.tap = 1; IN.tx = DOIGTS[i].x; IN.ty = DOIGTS[i].y; }
+            if (DOIGTS[i].bouge < 24 * ECH && SDL_GetTicks() - DOIGTS[i].t0 < 450) {
+                IN.tap = 1; IN.tx = DOIGTS[i].x; IN.ty = DOIGTS[i].y;
+                static Uint32 dernierDroite;   /* double toucher à droite : recentrer la caméra */
+                if (DOIGTS[i].cote == 1) { if (SDL_GetTicks() - dernierDroite < 350) IN.recentrer = 1; dernierDroite = SDL_GetTicks(); }
+            }
             DOIGTS[i].actif = 0;
+        }
+        break;
+    case SDL_MOUSEWHEEL: if (e->wheel.y) IN.zoom = 1; break;
+    case SDL_CONTROLLERAXISMOTION:   /* ZR : recentrer la caméra (au moment où on l'enfonce) */
+        if (e->caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT) {
+            static int enfonce; int maintenant = e->caxis.value > 16000;
+            if (maintenant && !enfonce) IN.recentrer = 1;
+            enfonce = maintenant;
         }
         break;
     case SDL_MOUSEBUTTONUP:
@@ -83,11 +100,13 @@ static void entreesEvenement(SDL_Event *e) {
 /* au début de chaque image */
 static void entreesDebut(void) {
     IN.a = IN.b = IN.menu = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0;
+    IN.zoom = IN.recentrer = 0;
 }
 /* après les événements : les commandes « tenues » */
 static void entreesTenues(void) {
-    IN.mx = IN.my = IN.cam = 0;
+    IN.mx = IN.my = IN.cam = 0; IN.courir = 0;
     const Uint8 *k = SDL_GetKeyboardState(NULL);
+    if (k[SDL_SCANCODE_LSHIFT] || k[SDL_SCANCODE_RSHIFT]) IN.courir = 1;
     if (k[SDL_SCANCODE_LEFT] || k[SDL_SCANCODE_A]) IN.mx -= 1;
     if (k[SDL_SCANCODE_RIGHT] || k[SDL_SCANCODE_D]) IN.mx += 1;
     if (k[SDL_SCANCODE_UP] || k[SDL_SCANCODE_W]) IN.my -= 1;
@@ -97,6 +116,8 @@ static void entreesTenues(void) {
     if (MANETTE) {
         float sx = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTX) / 32767.f, sy = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTY) / 32767.f;
         if (fabsf(sx) > 0.2f || fabsf(sy) > 0.2f) { IN.mx += sx; IN.my += sy; }
+        if (sx * sx + sy * sy > 0.96f * 0.96f) IN.courir = 1;      /* stick poussé à fond */
+        if (SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_B)) IN.courir = 1;
         if (SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_LEFT)) IN.mx -= 1;
         if (SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_RIGHT)) IN.mx += 1;
         if (SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_DPAD_UP)) IN.my -= 1;
@@ -108,7 +129,7 @@ static void entreesTenues(void) {
     }
     for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].bouge > 10 * ECH) {
         float dx = DOIGTS[i].x - DOIGTS[i].x0, dy = DOIGTS[i].y - DOIGTS[i].y0, r = 70 * ECH;
-        if (DOIGTS[i].cote == 0) { IN.mx += clampf(dx / r, -1, 1); IN.my += clampf(dy / r, -1, 1); }
+        if (DOIGTS[i].cote == 0) { IN.mx += clampf(dx / r, -1, 1); IN.my += clampf(dy / r, -1, 1); if (dx * dx + dy * dy > 1.6f * r * 1.6f * r) IN.courir = 1; }
         else IN.cam += clampf(dx / (120 * ECH), -1.5f, 1.5f);
     }
     float l = sqrtf(IN.mx * IN.mx + IN.my * IN.my); if (l > 1) { IN.mx /= l; IN.my /= l; }

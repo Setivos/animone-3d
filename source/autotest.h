@@ -1,7 +1,7 @@
 /* autotest.h — un scénario qui joue tout seul et vérifie le jeu (ANIMONE3D_TEST=base) ; captures dans ANIMONE3D_CAPTURES */
 #pragma once
 
-static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; } AT;
+static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; int dansMur; float x0, z0; } AT;
 
 /* la capture se fait à la fin de l'image (voir main.c) */
 static void capture(const char *nom) { snprintf(AT.attente, sizeof AT.attente, "%s", nom); }
@@ -26,9 +26,12 @@ static void suivante(void) { AT.etape++; AT.t = 0; }
 static int autotestMaj(float dt) {
     AT.t += dt;
     IN.a = IN.b = IN.menu = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
+    IN.zoom = IN.recentrer = IN.courir = 0;
+    /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
+    if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {
     case 0: if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
-    case 1: if (AT.t > 0.2f && AT.t < 0.2f + dt * 1.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
+    case 1: if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
     case 2:
         if (AT.t < 0.3f) break;
         verifier(ETAT == E_MONDE && P.n == 1 && !strcmp(C.id, "bourg-trefle"), "arrivée à Bourg-Trèfle avec un Animone");
@@ -111,16 +114,97 @@ static int autotestMaj(float dt) {
     case 19: /* le menu, puis sauvegarder et recharger */
         IN.menu = 1; suivante(); break;
     case 20:
-        if (AT.t > 0.4f && AT.t < 0.4f + dt * 1.5f) { verifier(M.menu, "ouvrir le menu"); M.menuSel = 0; IN.a = 1; }
+        if (fabsf(AT.t - 0.4f) < dt * 0.5f) { verifier(M.menu, "ouvrir le menu"); M.menuSel = 0; IN.a = 1; }
         if (AT.t > 0.8f && AT.t < 0.8f + dt * 1.5f) capture("10-equipe");
         if (AT.t > 1.0f) { IN.b = 1; suivante(); }
         break;
     case 21:
-        if (AT.t > 0.2f && AT.t < 0.2f + dt * 1.5f) { verifier(M.menu && !M.menuEquipe, "revenir au menu"); M.menuSel = 1; IN.a = 1; }
+        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(M.menu && !M.menuEquipe, "revenir au menu"); M.menuSel = 1; IN.a = 1; }
         if (AT.t > 0.6f) {
             verifier(!M.menu, "sauvegarder depuis le menu");
             Partie avant = P; memset(&P, 0, sizeof P);
             verifier(charger() && P.n == avant.n && !strcmp(P.carte, "bois-luciole") && P.equipe[1].esp == avant.equipe[1].esp, "recharger la sauvegarde");
+            suivante();
+        }
+        break;
+    case 22: { /* les modèles 3D lus dans les .glb (tools/gen_animone3d.py) : les mêmes que les formes simples */
+        int tous = NESP > 0, pareil = 1;
+        for (int i = 0; i < NESP; i++) {
+            tous &= ESP[i].glb;
+            char nom[80]; snprintf(nom, sizeof nom, "animones/%.31s.json", ESP[i].id);
+            cJSON *j = lireJSON(nom); Constr f = {0}, g = {0};
+            if (j) construireModele(&f, cJSON_GetObjectItem(j, "modele"), m4id());
+            snprintf(nom, sizeof nom, "animones3d/%.31s.glb", ESP[i].id);
+            int t = glbLireModele(nom, &g);
+            /* même nombre de triangles, même boîte englobante, mêmes couleurs (à l'arrondi sRGB près) */
+            float bf[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, bg[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, cf = 0, cg = 0;
+            for (int k = 0; k < f.n; k++) for (int a = 0; a < 3; a++) { bf[a] = fminf(bf[a], f.v[k * 10 + a]); bf[a + 3] = fmaxf(bf[a + 3], f.v[k * 10 + a]); cf += f.v[k * 10 + 6 + a] + f.v[k * 10 + 9]; }
+            for (int k = 0; k < g.n; k++) for (int a = 0; a < 3; a++) { bg[a] = fminf(bg[a], g.v[k * 10 + a]); bg[a + 3] = fmaxf(bg[a + 3], g.v[k * 10 + a]); cg += g.v[k * 10 + 6 + a] + g.v[k * 10 + 9]; }
+            int ok = f.n > 0 && f.n == g.n && t * 3 == g.n && fabsf(cf - cg) < 0.01f * f.n;
+            for (int a = 0; a < 6; a++) ok &= fabsf(bf[a] - bg[a]) < 1e-3f;
+            if (!ok) SDL_Log("[test] %s : formes %d sommets, .glb %d sommets", ESP[i].id, f.n, g.n);
+            pareil &= ok; free(f.v); free(g.v); cJSON_Delete(j);
+        }
+        verifier(tous, "les modèles des Animones viennent des .glb");
+        verifier(pareil, "les .glb donnent les mêmes modèles que les formes simples");
+        Constr c = {0};
+        verifier(!glbLireModele("animones3d/absent.glb", &c) && !glbLireModele("jeu.json", &c) && c.n == 0, "un .glb absent ou abîmé est refusé sans planter");
+        suivante(); break; }
+    case 23: /* la caméra : 3 crans de zoom, recentrer derrière le joueur */
+        if (AT.t < dt * 1.5f) {
+            mondeEntrer("bourg-trefle", 10.5f, 2.5f);
+            M.nlignes = 0; verifier(CAMERA.cran == 1 && CAM_CRANS[1] == 6.0f, "la caméra commence à 6 m");
+        }
+        if (fabsf(AT.t - 0.1f) < dt * 0.5f) { IN.zoom = 1; }
+        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(CAMERA.cran == 2, "zoom : cran loin"); IN.zoom = 1; }
+        if (fabsf(AT.t - 0.3f) < dt * 0.5f) { verifier(CAMERA.cran == 0, "zoom : cran proche"); IN.zoom = 1; }
+        if (fabsf(AT.t - 0.4f) < dt * 0.5f) { verifier(CAMERA.cran == 1, "zoom : retour au cran normal"); M.angle = 1.0f; M.camAngle = 3.0f; IN.recentrer = 1; }
+        if (AT.t > 1.2f) {
+            float d = fabsf(fmodf(M.camAngle - (M.angle + PI) + 7 * PI, 2 * PI) - PI);
+            verifier(d < 0.05f, "recentrer la caméra derrière le joueur");
+            suivante();
+        }
+        break;
+    case 24: { /* la caméra se rapproche quand une maison la cache */
+        if (AT.t < dt * 1.5f) {
+            int ok = 0;
+            for (int z = 0; z + 3 < C.H && !ok; z++) for (int x = 0; x < C.L && !ok; x++)
+                if (C.haut[z][x] == 35 && !C.bloque[z + 1][x] && !C.bloque[z + 2][x] && !C.bloque[z + 3][x]) {
+                    M.x = x + .5f; M.z = z + 1.6f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z + 1; M.angle = 0; M.camAngle = PI; ok = 1;
+                }
+            verifier(ok, "une maison à Bourg-Trèfle");
+            if (!ok) { suivante(); break; }
+        }
+        if (AT.t > 0.8f) {
+            capture("11-camera-maison");
+            verifier(CAMERA.libre < CAM_CRANS[1] - 1 && CAMERA.dist >= CAM_MIN - 0.01f && CAMERA.dist < CAM_CRANS[1] - 1, "la caméra se rapproche devant une maison");
+            suivante();
+        }
+        break; }
+    case 25:
+        M.camAngle = 0;    /* dos à la maison : plus rien ne gêne */
+        if (AT.t > 1.5f) { verifier(CAMERA.dist > CAM_CRANS[1] - 0.3f, "la caméra repart à 6 m quand plus rien ne gêne"); suivante(); }
+        break;
+    case 26: { /* les collisions : on glisse le long d'un mur sans y entrer */
+        int ok = 0, cx = 0, cz = 0;
+        for (int z = 1; z + 1 < C.H && !ok; z++) for (int x = 1; x + 1 < C.L && !ok; x++)
+            if (C.bloque[z][x] && !caseMur(x, z + 1, hauteurNiv(C.niv[z + 1][x])) && !caseMur(x + 1, z + 1, hauteurNiv(C.niv[z + 1][x])) && C.niv[z + 1][x] == C.niv[z + 1][x + 1]) { cx = x; cz = z; ok = 1; }
+        verifier(ok, "un mur pour les collisions");
+        if (ok) {
+            float x = cx + .5f, z = cz + 1.5f;
+            for (int i = 0; i < 60; i++) physDeplacer(&x, &z, 0.3f / 60, -1.0f / 60, 0.24f);
+            verifier(z >= cz + 1 + 0.24f - 0.01f, "le mur arrête le joueur");
+            verifier(x > cx + .5f + 0.25f, "le joueur glisse le long du mur");
+            float a = x, b = z; physDeplacer(&a, &b, 0, -40, 0.24f);   /* un très grand pas ne traverse pas non plus */
+            verifier(b >= cz + 1 + 0.24f - 0.01f, "un grand pas ne traverse pas le mur");
+        }
+        suivante(); break; }
+    case 27: /* courir : plus vite que marcher */
+        if (AT.t < dt * 1.5f) { mondeEntrer("route-1", 8.5f, 20.5f); M.camAngle = 0; AT.x0 = M.x; AT.z0 = M.z; }
+        IN.my = -1; IN.courir = 1;
+        if (AT.t > 0.5f) {
+            verifier(M.course && vitesseDe("course", 0) > vitesseDe("marche", 0), "courir");
+            verifier(AT.dansMur == 0, "le joueur n'est jamais entré dans une case bloquée");
             suivante();
         }
         break;
