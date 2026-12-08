@@ -37,6 +37,7 @@
   }
  ],
  "echelle": 0.95,
+ "squelette": "oiseau",
  "modele": [
   {
    "forme": "sphere",

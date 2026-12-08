@@ -23,6 +23,18 @@ static const char *FS3D =
     "  col = mix(col, c * (1.15 + uNuit*0.4), vC.a);\n"
     "  float d = length(uCam - vW); float b = clamp((d - uBrumeD.x)/(uBrumeD.y - uBrumeD.x), 0.0, 1.0);\n"
     "  gl_FragColor = vec4(mix(col, uBrume, b*(1.0 - vC.a*0.6)), uTeinte.a); }\n";
+/* le même, pour un modèle avec squelette : chaque sommet suit jusqu'à 4 os (32 os au plus, 3 lignes de matrice par os) */
+#define OS_MAX 32
+static const char *VS3D_OS =
+    "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec4 aJ; attribute vec4 aW;\n"
+    "uniform mat4 uVP; uniform mat4 uM; uniform vec4 uOs[96];\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW;\n"
+    "mat4 os(float j){ int i = int(j + 0.5) * 3; vec4 a = uOs[i]; vec4 b = uOs[i+1]; vec4 c = uOs[i+2];\n"
+    "  return mat4(a.x,b.x,c.x,0.0, a.y,b.y,c.y,0.0, a.z,b.z,c.z,0.0, a.w,b.w,c.w,1.0); }\n"
+    "void main(){ float t = aW.x + aW.y + aW.z + aW.w;\n"
+    "  mat4 k = t < 0.01 ? mat4(1.0) : (aW.x*os(aJ.x) + aW.y*os(aJ.y) + aW.z*os(aJ.z) + aW.w*os(aJ.w)) / t;\n"
+    "  vec4 w = uM * k * vec4(aP,1.0);\n"
+    "  vW = w.xyz; vN = normalize(mat3(uM) * mat3(k) * aN); vC = aC; gl_Position = uVP * w; }\n";
 static const char *VS2D =
     "attribute vec2 aP; attribute vec2 aT; attribute vec4 aC; uniform mat4 uP;\n"
     "varying vec2 vT; varying vec4 vC;\n"
@@ -31,8 +43,9 @@ static const char *FS2D =
     "precision mediump float; varying vec2 vT; varying vec4 vC; uniform sampler2D uTex;\n"
     "void main(){ gl_FragColor = vC * texture2D(uTex, vT); }\n";
 
-static GLuint P3, P2;
-static struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit; } U3;
+static GLuint P3, P3OS, P2;
+typedef struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os; } Uniformes3D;
+static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
 static GLint U2proj;
 
 static GLuint compiler(GLenum type, const char *src) {
@@ -45,6 +58,7 @@ static GLuint programme(const char *vs, const char *fs, int deuxD) {
     GLuint p = glCreateProgram();
     glAttachShader(p, compiler(GL_VERTEX_SHADER, vs)); glAttachShader(p, compiler(GL_FRAGMENT_SHADER, fs));
     glBindAttribLocation(p, 0, "aP"); glBindAttribLocation(p, 1, deuxD ? "aT" : "aN"); glBindAttribLocation(p, 2, "aC");
+    if (!deuxD) { glBindAttribLocation(p, 3, "aJ"); glBindAttribLocation(p, 4, "aW"); }
     glLinkProgram(p);
     GLint ok; glGetProgramiv(p, GL_LINK_STATUS, &ok);
     if (!ok) { char log[1024]; glGetProgramInfoLog(p, sizeof log, NULL, log); SDL_Log("programme : %s", log); }
@@ -115,13 +129,16 @@ static float TEMPS;
 
 static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
     VP = m4mul(proj, vue); CAM = cam;
-    glUseProgram(P3);
-    glUniformMatrix4fv(U3.vp, 1, GL_FALSE, VP.m);
-    glUniform3f(U3.soleil, a->soleil.x, a->soleil.y, a->soleil.z); glUniform3f(U3.soleilC, a->soleilC.x, a->soleilC.y, a->soleilC.z);
-    glUniform3f(U3.ciel, a->ciel.x, a->ciel.y, a->ciel.z); glUniform3f(U3.sol, a->sol.x, a->sol.y, a->sol.z);
-    glUniform3f(U3.brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(U3.brumeD, a->brumeProche, a->brumeLoin);
-    glUniform3f(U3.cam, cam.x, cam.y, cam.z); glUniform1f(U3.temps, TEMPS); glUniform1f(U3.nuit, a->nuit);
-    glUniform1f(U3.vague, 0); glUniform1f(U3.brut, 0);
+    for (int k = 1; k >= 0; k--) {   /* les deux programmes 3D reçoivent la même scène ; on finit sur P3 */
+        Uniformes3D *u = k ? &U3OS : &U3;
+        glUseProgram(k ? P3OS : P3);
+        glUniformMatrix4fv(u->vp, 1, GL_FALSE, VP.m);
+        glUniform3f(u->soleil, a->soleil.x, a->soleil.y, a->soleil.z); glUniform3f(u->soleilC, a->soleilC.x, a->soleilC.y, a->soleilC.z);
+        glUniform3f(u->ciel, a->ciel.x, a->ciel.y, a->ciel.z); glUniform3f(u->sol, a->sol.x, a->sol.y, a->sol.z);
+        glUniform3f(u->brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(u->brumeD, a->brumeProche, a->brumeLoin);
+        glUniform3f(u->cam, cam.x, cam.y, cam.z); glUniform1f(u->temps, TEMPS); glUniform1f(u->nuit, a->nuit);
+        glUniform1f(u->vague, 0); glUniform1f(u->brut, 0);
+    }
     glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE); glEnable(GL_CULL_FACE); glCullFace(GL_BACK); glFrontFace(GL_CCW);
 }
 static void dessiner(const Mesh *m, M4 modele, float r, float g, float b, float alpha) {
@@ -136,6 +153,23 @@ static void dessiner(const Mesh *m, M4 modele, float r, float g, float b, float 
     glDrawArrays(GL_TRIANGLES, 0, m->n);
 }
 static void dessinerM(const Mesh *m, M4 modele) { dessiner(m, modele, 1, 1, 1, 1); }
+/* un maillage avec squelette (18 flottants par sommet : ceux de dessiner + 4 os + 4 poids) ; os : 12 flottants par os */
+static void dessinerOs(const Mesh *m, M4 modele, const float *os, int nos, float r, float g, float b, float alpha) {
+    if (!m->vbo || !m->n) return;
+    glUseProgram(P3OS);
+    glUniformMatrix4fv(U3OS.m, 1, GL_FALSE, modele.m); glUniform4f(U3OS.teinte, r, g, b, alpha);
+    glUniform4fv(U3OS.os, nos * 3, os);
+    glBindBuffer(GL_ARRAY_BUFFER, m->vbo);
+    for (int i = 0; i < 5; i++) glEnableVertexAttribArray(i);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 72, (void *)0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 72, (void *)12);
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 72, (void *)24);
+    glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, 72, (void *)40);
+    glVertexAttribPointer(4, 4, GL_FLOAT, GL_FALSE, 72, (void *)56);
+    glDrawArrays(GL_TRIANGLES, 0, m->n);
+    glDisableVertexAttribArray(3); glDisableVertexAttribArray(4);
+    glUseProgram(P3);
+}
 
 /* l'ombre ronde sous les personnages et les Animones */
 static Mesh OMBRE;
@@ -147,12 +181,15 @@ static void dessinerOmbre(V3 p, float r) {
 }
 
 static void renduInit(void) {
-    P3 = programme(VS3D, FS3D, 0); P2 = programme(VS2D, FS2D, 1);
-#define U(n) glGetUniformLocation(P3, n)
-    U3.vp = U("uVP"); U3.m = U("uM"); U3.temps = U("uTemps"); U3.vague = U("uVague"); U3.soleil = U("uSoleil"); U3.soleilC = U("uSoleilC");
-    U3.ciel = U("uCiel"); U3.sol = U("uSol"); U3.brume = U("uBrume"); U3.brumeD = U("uBrumeD"); U3.cam = U("uCam"); U3.teinte = U("uTeinte");
-    U3.brut = U("uBrut"); U3.nuit = U("uNuit");
+    P3 = programme(VS3D, FS3D, 0); P3OS = programme(VS3D_OS, FS3D, 0); P2 = programme(VS2D, FS2D, 1);
+    for (int k = 0; k < 2; k++) {
+        GLuint p = k ? P3OS : P3; Uniformes3D *u = k ? &U3OS : &U3;
+#define U(n) glGetUniformLocation(p, n)
+        u->vp = U("uVP"); u->m = U("uM"); u->temps = U("uTemps"); u->vague = U("uVague"); u->soleil = U("uSoleil"); u->soleilC = U("uSoleilC");
+        u->ciel = U("uCiel"); u->sol = U("uSol"); u->brume = U("uBrume"); u->brumeD = U("uBrumeD"); u->cam = U("uCam"); u->teinte = U("uTeinte");
+        u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs");
 #undef U
+    }
     U2proj = glGetUniformLocation(P2, "uP");
     Constr c = {0};
     for (int i = 0; i < 20; i++) {

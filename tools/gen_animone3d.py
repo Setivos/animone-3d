@@ -6,8 +6,15 @@
 Pour l'instant, le modèle vient des formes simples (« modele » dans contenu/animones/<id>.json, voir tools/modeles.py).
 Le jeu lit le .glb ; un modèle fait dans Blender (export glTF binaire) peut le remplacer tel quel.
 
+Squelettes : si la fiche a « squelette » (bipede, quadrupede, oiseau), chaque forme est rattachée à un os (tête, corps,
+bras ou ailes, jambes ou pattes, queue) et le .glb a une peau (skin). Les 12 animations de la famille sont écrites une
+seule fois dans contenu/squelettes3d/<famille>.glb ; le jeu les applique à tous les Animones de la famille par le nom
+des os. Un .glb fait dans Blender peut aussi avoir ses propres animations (mêmes noms) : elles passent avant.
+
 Ce que le jeu lit dans un .glb (source/modele.h) :
-  - les maillages en triangles : POSITION, NORMAL (sinon calculée), COLOR_0 (sinon la couleur du matériau) ;
+  - les maillages en triangles : POSITION, NORMAL (sinon calculée), COLOR_0 (sinon la couleur du matériau),
+    JOINTS_0 et WEIGHTS_0 (peau : 4 os par sommet au plus, 32 os au plus) ;
+  - la peau (skins[0]) et les animations (translation, rotation, échelle ; LINEAR ou STEP) ;
   - la couleur du matériau (baseColorFactor) ; un matériau avec emissiveFactor « brille dans le noir » (lumineux) ;
   - les nœuds de la scène avec leurs transformations (matrix ou translation / rotation / scale).
 Repère : y vers le haut, z vers l'avant (celui de glTF), environ 1 m de haut.
@@ -56,9 +63,9 @@ def lineaire(hexa):
 
 # ---- les formes simples, triangle par triangle (comme cSphere, cTronc, cBoite de source/rendu.h) ----
 class Faces:
-    def __init__(self): self.groupes = {}   # (lumineux, couleur) -> liste de triangles
+    def __init__(self): self.groupes = {}; self.os = 0   # (lumineux, couleur) -> triangles ; os : l'os des formes en cours
     def tri(self, a, b, c, col, lum):
-        self.groupes.setdefault((lum, col if lum else None), []).append((a, b, c, col))
+        self.groupes.setdefault((lum, col if lum else None), []).append((a, b, c, col, self.os))
     def quad(self, a, b, c, d, col, lum): self.tri(a, b, c, col, lum); self.tri(a, c, d, col, lum)
 
 def sphere(f, m, col, lum, lon=12, lat=8):
@@ -88,7 +95,8 @@ def boite(f, m, col, lum):
     f.quad(p[5], p[1], p[3], p[7], col, lum); f.quad(p[0], p[4], p[6], p[2], col, lum)
     f.quad(p[6], p[7], p[3], p[2], col, lum); f.quad(p[0], p[1], p[5], p[4], col, lum)
 
-def formes(modele):
+def formes(modele, sq=None):
+    """les triangles des formes ; avec un squelette (sq), chaque forme est rattachée à un os"""
     f = Faces()
     for s in modele:
         forme = s.get('forme', 'sphere')
@@ -98,6 +106,7 @@ def formes(modele):
             p, r = list(pos), list(rot)
             if k: p[0], r[1], r[2] = -p[0], -r[1], -r[2]
             m = transfo(p, r, taille)
+            if sq: f.os = sq['os_de'](p, s.get('os'))
             if forme == 'cone': tronc(f, m, 1, 0, col, lum)
             elif forme == 'cylindre': tronc(f, m, 1, 1, col, lum)
             elif forme == 'boite': boite(f, m, col, lum)
@@ -105,63 +114,274 @@ def formes(modele):
     return f
 
 
+# ---- les squelettes (cahier des charges : un squelette par famille de corps, animations partagées) ----
+# Chaque os : nom, parent. Les animations ne tournent que les os (et déplacent la racine) :
+# elles vont donc à tous les Animones d'une famille, quelle que soit leur taille.
+FAMILLES = {
+    'bipede': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'jambe.g', 'jambe.d', 'queue'],
+    'quadrupede': ['racine', 'corps', 'tete', 'patte.av.g', 'patte.av.d', 'patte.ar.g', 'patte.ar.d', 'queue'],
+    'oiseau': ['racine', 'corps', 'tete', 'aile.g', 'aile.d', 'patte.g', 'patte.d', 'queue'],
+}
+PARENT = {'racine': None, 'corps': 'racine'}   # les autres : corps
+
+def squelette(famille, modele):
+    """les os d'un Animone : où chaque forme s'accroche, et les pivots (calculés sur les formes)"""
+    noms = FAMILLES[famille]
+    # la tête : la plus haute des grosses sphères, s'il y a un corps plus bas
+    spheres = [s for s in modele if s.get('forme', 'sphere') == 'sphere' and min(s['taille'][:2]) > .15]
+    tete = max(spheres, key=lambda s: s['pos'][1]) if spheres else None
+    if tete and not any(s['pos'][1] < tete['pos'][1] - .2 for s in spheres): tete = None   # une seule boule : pas de cou
+    ty, tr, tz = (tete['pos'][1], tete['taille'][1], tete['pos'][2]) if tete else (99, 0, 0)
+    membreHaut = 'aile' if famille == 'oiseau' else 'bras'
+    def os_de(p, force=None):
+        x, y, z = p
+        cote = 'g' if x > 0 else 'd'                       # l'Animone regarde vers +z : sa gauche est en +x
+        if force:                                          # « os » dans la forme : bras, jambe, aile, patte, tete…
+            n = force if force in noms else force + '.' + cote
+            if n in noms: return noms.index(n)
+        if z <= -.24 and abs(x) < .2: n = 'queue'
+        elif y >= ty - tr * .8: n = 'tete'
+        elif y < .22 and abs(x) > .05:
+            n = ('patte.' + ('av' if z > 0 else 'ar') + '.' + cote) if famille == 'quadrupede' else \
+                (('patte.' if famille == 'oiseau' else 'jambe.') + cote)
+        elif abs(x) >= .15 and famille != 'quadrupede': n = membreHaut + '.' + cote
+        else: n = 'corps'
+        return noms.index(n) if n in noms else noms.index('corps')
+    # les pivots : la moyenne des formes de chaque os, posée à l'attache
+    groupes = {n: [] for n in noms}
+    for s in modele:
+        for k in range(2 if s.get('miroir') else 1):
+            p = list(s['pos'])
+            if k: p[0] = -p[0]
+            groupes[noms[os_de(p, s.get('os'))]].append((p, s['taille']))
+    def moy(l, i, d): return sum(p[i] for p, _ in l) / len(l) if l else d
+    piv = {'racine': (0, 0, 0)}
+    c = groupes['corps']; piv['corps'] = (0, moy(c, 1, .35), moy(c, 2, 0))
+    piv['tete'] = (0, ty - tr * .7, tz) if tete else (0, .7, 0)
+    for n in noms[3:]:
+        l = groupes[n]
+        if n == 'queue': piv[n] = (0, moy(l, 1, .35), max((p[2] + t[2] for p, t in l), default=-.2))
+        elif n.startswith(('jambe', 'patte')): piv[n] = (moy(l, 0, .1), max((p[1] + t[1] for p, t in l), default=.2), moy(l, 2, 0))
+        else:  # bras, ailes : attachés côté corps
+            x = moy(l, 0, .2); piv[n] = (x - (.08 if x > 0 else -.08), moy(l, 1, .5), moy(l, 2, 0))
+    return {'famille': famille, 'noms': noms, 'pivots': [piv[n] for n in noms], 'os_de': os_de}
+
+def parent(n): return PARENT.get(n, 'corps')
+
+
+# ---- les 12 animations obligatoires (cahier des charges, section 5) ----
+# Chaque animation : durée, boucle ou non, et pour un instant u (0 à 1) les rotations des os (degrés, x y z)
+# et le déplacement / la taille de la racine.
+def _cote(n): return 1 if n.endswith('.g') else -1
+def _role(n): return n.split('.')[0]
+
+def pose(anim, n, u):
+    """renvoie (rotation en degrés, translation, échelle) de l'os n à l'instant u"""
+    w = 2 * math.pi * u; s = math.sin; r = [0, 0, 0]; t = [0, 0, 0]; e = 1
+    role, cote = _role(n), _cote(n)
+    avant = 1 if '.av.' in n else -1 if '.ar.' in n else 0
+    pied = role in ('jambe', 'patte'); haut = role in ('bras', 'aile')
+    if anim == 'attente':
+        if n == 'racine': t[1] = .01 * s(2 * w)
+        if role == 'corps': r[0] = 2 * s(w)
+        if role == 'tete': r[2] = 4 * s(w)
+        if role == 'queue': r[1] = 12 * s(w)
+        if role == 'aile': r[2] = cote * 6 * s(w)
+    elif anim in ('marche', 'course'):
+        a = 28 if anim == 'marche' else 45
+        if n == 'racine': t[1] = (.04 if anim == 'marche' else .09) * abs(s(w))
+        if role == 'corps': r[0] = 0 if anim == 'marche' else 10; r[2] = 3 * s(w)
+        if pied: r[0] = a * s(w) * cote * (avant or 1)         # quadrupède : les pattes en diagonale vont ensemble
+        if role == 'bras': r[0] = -a * .7 * s(w) * cote
+        if role == 'aile': r[2] = cote * (12 + (10 if anim == 'marche' else 35) * s(2 * w))
+        if role == 'queue': r[1] = 18 * s(w)
+        if role == 'tete': r[0] = 3 * s(2 * w)
+    elif anim == 'saut-de-joie':
+        k = s(math.pi * u)
+        if n == 'racine': t[1] = .35 * k
+        if role == 'corps': r[0] = -8 * k
+        if role == 'tete': r[0] = -15 * k
+        if haut: r[2] = cote * 70 * k
+        if pied: r[0] = 25 * k
+        if role == 'queue': r[1] = 30 * s(2 * w)
+    elif anim == 'attaque-physique':
+        k = -1 if u < .3 else 1
+        f = s(math.pi * u / .3) if u < .3 else s(math.pi * min(1, (u - .3) / .4))
+        if n == 'racine': t[2] = (-.1 if u < .3 else .35) * f
+        if role == 'corps': r[0] = (-15 if u < .3 else 25) * f
+        if role == 'tete': r[0] = 10 * k * f
+        if haut: r[0] = -50 * f * (1 if u >= .3 else -.3)
+    elif anim == 'attaque-distance':
+        f = s(math.pi * min(1, u / .8))
+        if role == 'corps': r[0] = -10 * f if u < .4 else 12 * f
+        if role == 'tete': r[0] = 20 * f if u > .4 else -10 * f
+        if haut: r[0] = -70 * f
+        if n == 'racine': t[2] = -.06 * f
+    elif anim == 'attaque-statut':
+        f = s(math.pi * u)
+        if n == 'racine': r[1] = 360 * (3 * u * u - 2 * u * u * u); t[1] = .12 * f
+        if haut: r[2] = cote * 45 * f
+        if role == 'tete': r[0] = -12 * f
+    elif anim == 'coup-recu':
+        f = s(math.pi * u) * (1 - u * .5)
+        if n == 'racine': t[2] = -.15 * f
+        if role == 'corps': r[0] = -20 * f; r[2] = 6 * s(6 * w) * (1 - u)
+        if role == 'tete': r[0] = -20 * f
+        if haut: r[2] = cote * 35 * f
+    elif anim == 'ko':
+        f = min(1, u / .6); f = f * f * (3 - 2 * f)
+        if n == 'racine': r[2] = 88 * f; t[1] = .12 * s(math.pi * min(1, u / .6)); t[0] = -.15 * f
+        if role == 'tete': r[0] = 20 * f
+        if pied or haut: r[0] = 25 * f
+    elif anim == 'entree-combat':
+        if n == 'racine': t[1] = .3 * abs(s(2 * w)) * (1 - u)
+        if role == 'bras' or role == 'aile': r[2] = cote * 50 * abs(s(2 * w)) * (1 - u)
+        if role == 'tete': r[0] = -10 * s(math.pi * u)
+        if role == 'queue': r[1] = 30 * s(3 * w) * (1 - u)
+    elif anim == 'sortie-bulle':
+        f = min(1, u / .7)
+        if n == 'racine':
+            e = max(.05, f * (1 + .25 * s(math.pi * f)))     # grandit en dépassant un peu
+            r[1] = 360 * (1 - f) ** 2; t[1] = .25 * s(math.pi * f)
+    elif anim == 'calin':
+        if n == 'racine': t[1] = .02 * abs(s(2 * w))
+        if role == 'corps': r[2] = 8 * s(w)
+        if role == 'tete': r[2] = 12 * s(w); r[0] = -6
+        if role == 'bras': r[0] = -45
+        if role == 'aile': r[2] = cote * (20 + 15 * s(2 * w))
+        if role == 'queue': r[1] = 28 * s(2 * w)
+    return r, t, e
+
+ANIMATIONS = [  # nom, durée (s), boucle
+    ('attente', 2.0, True), ('marche', .8, True), ('course', .5, True), ('saut-de-joie', 1.0, False),
+    ('attaque-physique', .9, False), ('attaque-distance', .9, False), ('attaque-statut', 1.0, False),
+    ('coup-recu', .6, False), ('ko', 1.2, False), ('entree-combat', 1.0, False), ('sortie-bulle', .8, False),
+    ('calin', 1.5, True)]
+CLES = 16
+
+def quat(rdeg):
+    """la rotation Rz * Ry * Rx (comme transfo) en quaternion x, y, z, w"""
+    def q(axe, a):
+        h = math.radians(a) / 2; v = [0, 0, 0]; v[axe] = math.sin(h); return v + [math.cos(h)]
+    def mul(a, b):
+        ax, ay, az, aw = a; bx, by, bz, bw = b
+        return [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx,
+                aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz]
+    return mul(q(2, rdeg[2]), mul(q(1, rdeg[1]), q(0, rdeg[0])))
+
+
 # ---- écrire le .glb ----
-def glb(nom, faces, extras):
-    binaire = bytearray(); vues = []; accesseurs = []; primitives = []; materiaux = []
-    def ajouter(donnees, cible):
-        while len(binaire) % 4: binaire.append(0)
-        vues.append({'buffer': 0, 'byteOffset': len(binaire), 'byteLength': len(donnees), 'target': cible})
-        binaire.extend(donnees)
-        return len(vues) - 1
+class Ecrivain:
+    def __init__(self): self.binaire = bytearray(); self.vues = []; self.accesseurs = []
+    def vue(self, donnees, cible=None):
+        while len(self.binaire) % 4: self.binaire.append(0)
+        v = {'buffer': 0, 'byteOffset': len(self.binaire), 'byteLength': len(donnees)}
+        if cible: v['target'] = cible
+        self.vues.append(v); self.binaire.extend(donnees)
+        return len(self.vues) - 1
+    def acces(self, valeurs, type_, fmt='f', comp=5126, cible=34962, minmax=False):
+        n = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[type_]
+        plat = [x for v in valeurs for x in (v if n > 1 else [v])]
+        a = {'bufferView': self.vue(struct.pack('<%d%s' % (len(plat), fmt), *plat), cible), 'componentType': comp,
+             'count': len(valeurs), 'type': type_}
+        if minmax:
+            a['min'] = [min(v[i] for v in valeurs) for i in range(n)] if n > 1 else [min(valeurs)]
+            a['max'] = [max(v[i] for v in valeurs) for i in range(n)] if n > 1 else [max(valeurs)]
+        self.accesseurs.append(a)
+        return len(self.accesseurs) - 1
+    def fichier(self, doc):
+        while len(self.binaire) % 4: self.binaire.append(0)
+        doc.update({'accessors': self.accesseurs, 'bufferViews': self.vues, 'buffers': [{'byteLength': len(self.binaire)}]})
+        js = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        js += b' ' * ((4 - len(js) % 4) % 4)
+        total = 12 + 8 + len(js) + 8 + len(self.binaire)
+        return (struct.pack('<III', 0x46546C67, 2, total) + struct.pack('<II', len(js), 0x4E4F534A) + js
+                + struct.pack('<II', len(self.binaire), 0x004E4942) + bytes(self.binaire))
+
+def noeudsOs(sq, premier):
+    """les nœuds des os (à partir de l'indice premier) : translation = pivot - pivot du parent"""
+    noms, piv = sq['noms'], sq['pivots']; noeuds = []
+    for i, n in enumerate(noms):
+        p = parent(n); pp = piv[noms.index(p)] if p else (0, 0, 0)
+        nd = {'name': n, 'translation': [piv[i][k] - pp[k] for k in range(3)]}
+        enfants = [premier + j for j, m in enumerate(noms) if parent(m) == n]
+        if enfants: nd['children'] = enfants
+        noeuds.append(nd)
+    return noeuds
+
+def glb(nom, faces, extras, sq=None):
+    E = Ecrivain(); primitives = []; materiaux = []
     for (lum, couleurLum), tris in sorted(faces.groupes.items(), key=lambda kv: (kv[0][0], kv[0][1] or '')):
-        pos, nrm, col = [], [], []
-        for a, b, c, h in tris:
-            n = norm(cross(sub(b, a), sub(c, a)))
-            lc = lineaire(h)
-            for p in (a, b, c): pos.append(p); nrm.append(n); col.append(lc)
-        mn = [min(p[i] for p in pos) for i in range(3)]; mx = [max(p[i] for p in pos) for i in range(3)]
-        vp = ajouter(b''.join(struct.pack('<3f', *p) for p in pos), 34962)
-        vn = ajouter(b''.join(struct.pack('<3f', *n) for n in nrm), 34962)
-        vc = ajouter(b''.join(struct.pack('<3f', *c) for c in col), 34962)
-        base = len(accesseurs)
-        accesseurs += [
-            {'bufferView': vp, 'componentType': 5126, 'count': len(pos), 'type': 'VEC3', 'min': mn, 'max': mx},
-            {'bufferView': vn, 'componentType': 5126, 'count': len(nrm), 'type': 'VEC3'},
-            {'bufferView': vc, 'componentType': 5126, 'count': len(col), 'type': 'VEC3'}]
+        pos, nrm, col, jts = [], [], [], []
+        for a, b, c, h, o in tris:
+            n = norm(cross(sub(b, a), sub(c, a))); lc = lineaire(h)
+            for p in (a, b, c): pos.append(p); nrm.append(n); col.append(lc); jts.append((o, 0, 0, 0))
+        attr = {'POSITION': E.acces(pos, 'VEC3', minmax=True), 'NORMAL': E.acces(nrm, 'VEC3'), 'COLOR_0': E.acces(col, 'VEC3')}
+        if sq:   # chaque sommet suit un seul os (les formes sont rigides)
+            attr['JOINTS_0'] = E.acces(jts, 'VEC4', 'B', 5121)
+            attr['WEIGHTS_0'] = E.acces([(255, 0, 0, 0)] * len(jts), 'VEC4', 'B', 5121)
+            E.accesseurs[-1]['normalized'] = True
         mat = {'name': 'corps', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .8}}
-        if lum:
-            mat = {'name': 'lumineux', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .8},
-                   'emissiveFactor': list(lineaire(couleurLum))}
+        if lum: mat = dict(mat, name='lumineux', emissiveFactor=list(lineaire(couleurLum)))
         materiaux.append(mat)
-        primitives.append({'attributes': {'POSITION': base, 'NORMAL': base + 1, 'COLOR_0': base + 2}, 'material': len(materiaux) - 1, 'mode': 4})
-    while len(binaire) % 4: binaire.append(0)
-    doc = {
-        'asset': {'version': '2.0', 'generator': 'Animone 3D tools/gen_animone3d.py', 'extras': extras},
-        'scene': 0, 'scenes': [{'name': nom, 'nodes': [0]}],
-        'nodes': [{'name': nom, 'mesh': 0}],
-        'meshes': [{'name': nom, 'primitives': primitives}],
-        'materials': materiaux, 'accessors': accesseurs, 'bufferViews': vues,
-        'buffers': [{'byteLength': len(binaire)}],
-    }
-    js = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-    js += b' ' * ((4 - len(js) % 4) % 4)
-    total = 12 + 8 + len(js) + 8 + len(binaire)
-    return (struct.pack('<III', 0x46546C67, 2, total) + struct.pack('<II', len(js), 0x4E4F534A) + js
-            + struct.pack('<II', len(binaire), 0x004E4942) + bytes(binaire))
+        primitives.append({'attributes': attr, 'material': len(materiaux) - 1, 'mode': 4})
+    doc = {'asset': {'version': '2.0', 'generator': 'Animone 3D tools/gen_animone3d.py', 'extras': extras},
+           'scene': 0, 'scenes': [{'name': nom, 'nodes': [0]}], 'nodes': [{'name': nom, 'mesh': 0}],
+           'meshes': [{'name': nom, 'primitives': primitives}], 'materials': materiaux}
+    if sq:
+        doc['nodes'][0]['skin'] = 0
+        doc['nodes'] += noeudsOs(sq, 1); doc['scenes'][0]['nodes'].append(1)
+        inv = [[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -p[0], -p[1], -p[2], 1] for p in sq['pivots']]
+        doc['skins'] = [{'name': sq['famille'], 'joints': list(range(1, 1 + len(sq['noms']))), 'skeleton': 1,
+                         'inverseBindMatrices': E.acces(inv, 'MAT4', cible=None)}]
+    return E.fichier(doc)
+
+def glbSquelette(famille):
+    """squelettes3d/<famille>.glb : les os de la famille et ses 12 animations"""
+    noms = FAMILLES[famille]
+    sq = {'famille': famille, 'noms': noms, 'pivots': [(0, 0, 0), (0, .35, 0), (0, .7, 0)] + [(0, .3, 0)] * (len(noms) - 3)}
+    E = Ecrivain(); anims = []
+    for nomA, duree, boucle in ANIMATIONS:
+        temps = [duree * k / CLES for k in range(CLES + 1)]
+        ta = E.acces(temps, 'SCALAR', cible=None, minmax=True)
+        canaux, samplers = [], []
+        for i, n in enumerate(noms):
+            poses = [pose(nomA, n, k / CLES) for k in range(CLES + 1)]
+            if any(any(abs(x) > 1e-6 for x in r) for r, _, _ in poses) or n == 'racine':
+                samplers.append({'input': ta, 'output': E.acces([quat(r) for r, _, _ in poses], 'VEC4', cible=None), 'interpolation': 'LINEAR'})
+                canaux.append({'sampler': len(samplers) - 1, 'target': {'node': i, 'path': 'rotation'}})
+            if n == 'racine':
+                samplers.append({'input': ta, 'output': E.acces([tuple(t) for _, t, _ in poses], 'VEC3', cible=None), 'interpolation': 'LINEAR'})
+                canaux.append({'sampler': len(samplers) - 1, 'target': {'node': i, 'path': 'translation'}})
+                samplers.append({'input': ta, 'output': E.acces([(e, e, e) for _, _, e in poses], 'VEC3', cible=None), 'interpolation': 'LINEAR'})
+                canaux.append({'sampler': len(samplers) - 1, 'target': {'node': i, 'path': 'scale'}})
+        anims.append({'name': nomA, 'channels': canaux, 'samplers': samplers, 'extras': {'boucle': boucle}})
+    doc = {'asset': {'version': '2.0', 'generator': 'Animone 3D tools/gen_animone3d.py', 'extras': {'squelette': famille}},
+           'scene': 0, 'scenes': [{'name': famille, 'nodes': [0]}], 'nodes': noeudsOs(sq, 0), 'animations': anims}
+    return E.fichier(doc)
 
 
 def generer(id_):
     j = json.load(open(os.path.join(CONTENU, 'animones', id_ + '.json'), encoding='utf-8'))
-    f = formes(j.get('modele', []))
+    famille = j.get('squelette')
+    sq = squelette(famille, j.get('modele', [])) if famille in FAMILLES else None
+    f = formes(j.get('modele', []), sq)
     triangles = sum(len(t) for t in f.groupes.values())
-    donnees = glb(id_, f, {'animone': id_, 'source': 'formes', 'triangles': triangles})
+    extras = {'animone': id_, 'source': 'formes', 'triangles': triangles}
+    if sq: extras['squelette'] = famille
+    donnees = glb(id_, f, extras, sq)
     os.makedirs(os.path.join(CONTENU, 'animones3d'), exist_ok=True)
     open(os.path.join(CONTENU, 'animones3d', id_ + '.glb'), 'wb').write(donnees)
-    return triangles, len(donnees)
+    return triangles, len(donnees), famille
 
 
 if __name__ == '__main__':
     ids = sys.argv[1:] or json.load(open(os.path.join(CONTENU, 'animones', 'liste.json'), encoding='utf-8'))
     for i in ids:
-        t, n = generer(i)
-        print(f'{i:12s} {t:5d} triangles  {n // 1024:4d} Ko')
+        t, n, fam = generer(i)
+        print(f'{i:12s} {t:5d} triangles  {n // 1024:4d} Ko  squelette : {fam or "aucun"}')
+    os.makedirs(os.path.join(CONTENU, 'squelettes3d'), exist_ok=True)
+    for fam in FAMILLES:
+        d = glbSquelette(fam)
+        open(os.path.join(CONTENU, 'squelettes3d', fam + '.glb'), 'wb').write(d)
+        print(f'squelette {fam:11s} {len(FAMILLES[fam])} os, {len(ANIMATIONS)} animations, {len(d) // 1024} Ko')

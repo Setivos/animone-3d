@@ -13,6 +13,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Les modèles 3D des Animones sont des `.glb` (glTF 2.0) dans `contenu/animones3d/`, écrits par `tools/gen_animone3d.py`
   à partir des formes simples (`modele` dans `contenu/animones/*.json`) ; sans `.glb`, le jeu se rabat sur ces formes.
   Après avoir changé les formes d'un Animone, relancer `python3 tools/gen_animone3d.py`.
+- Squelettes : un par famille (`squelette` dans la fiche), 12 animations partagées dans `contenu/squelettes3d/<famille>.glb`,
+  reliées aux os par leur nom. La capture `12-animations` du scénario montre toutes les animations de tous les Animones.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
 - L'APK est signée avec `android/debug.keystore` (clé de test, mot de passe « android ») pour s'installer par-dessus l'ancienne.
 

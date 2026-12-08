@@ -1,7 +1,7 @@
 /* autotest.h — un scénario qui joue tout seul et vérifie le jeu (ANIMONE3D_TEST=base) ; captures dans ANIMONE3D_CAPTURES */
 #pragma once
 
-static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; int dansMur; float x0, z0; } AT;
+static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; int dansMur; float x0, z0; int vuAttaque, vuCoup, vuKo, planche; } AT;
 
 /* la capture se fait à la fin de l'image (voir main.c) */
 static void capture(const char *nom) { snprintf(AT.attente, sizeof AT.attente, "%s", nom); }
@@ -22,6 +22,21 @@ static void verifier(int ok, const char *quoi) {
 }
 static void suivante(void) { AT.etape++; AT.t = 0; }
 
+/* la planche des animations : une ligne par Animone, une colonne par animation (à mi-parcours) */
+static void autotestPlanche(void) {
+    static const char *noms[12] = {"attente", "marche", "course", "saut-de-joie", "attaque-physique", "attaque-distance",
+                                   "attaque-statut", "coup-recu", "ko", "entree-combat", "sortie-bulle", "calin"};
+    Ambiance a = C.amb;
+    glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    V3 oeil = v3(5.5f, 3.4f, 12.5f), cible = v3(5.5f, 2.2f, 0);
+    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
+    for (int i = 0; i < NESP && i < 5; i++) for (int k = 0; k < 12; k++) {
+        Modele *m = &ESP[i].modele; Lecteur l = lecteurNeuf(); l.anim = modeleAnimIdx(m, noms[k]);
+        l.t = l.anim >= 0 ? m->anims[l.anim].duree * (k == 8 ? 1.0f : 0.4f) : 0;
+        V3 p = v3(k * 1.0f, (4 - i) * 1.15f, 0);
+        dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.62f, .62f, .62f)))), &l, 1, 1, 1, 1);
+    }
+}
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
 static int autotestMaj(float dt) {
     AT.t += dt;
@@ -43,7 +58,7 @@ static int autotestMaj(float dt) {
         break;
     case 4:   /* marcher un peu, tourner la caméra */
         IN.my = -1; IN.mx = 0.3f; IN.cam = 0.4f;
-        if (AT.t > 1.2f) { capture("3-village"); suivante(); }
+        if (AT.t > 1.2f) { capture("3-village"); verifier(!strcmp(lecteurNom(&M.suivLect, &ESP[P.equipe[0].esp].modele), "marche"), "l'Animone qui suit marche avec le joueur"); suivante(); }
         break;
     case 5: { /* parler à Mamie Rose (elle soigne) */
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].soigne) h = &C.pnj[i];
@@ -87,7 +102,14 @@ static int autotestMaj(float dt) {
         combatDemarrer(espIdx("pioupette"), 2); AT.combats = P.victoires; suivante(); break;
     case 14:
         MSG_DUREE = 0.4f;
-        if (ETAT != E_COMBAT) { verifier(P.victoires == AT.combats + 1 || P.equipe[0].pv == P.equipe[0].pvmax, "combat fini"); verifier(P.victoires == AT.combats + 1, "victoire et expérience"); suivante(); break; }
+        if (ETAT == E_COMBAT) {   /* les animations du combat */
+            const char *a = lecteurNom(&B.lect[0], bModele(0)), *b = lecteurNom(&B.lect[1], bModele(1));
+            if (!strncmp(a, "attaque-", 8) || !strncmp(b, "attaque-", 8)) AT.vuAttaque = 1;
+            if (!strcmp(a, "coup-recu") || !strcmp(b, "coup-recu")) AT.vuCoup = 1;
+            if (!strcmp(b, "ko")) AT.vuKo = 1;
+        }
+        if (ETAT != E_COMBAT) {
+            verifier(AT.vuAttaque && AT.vuCoup && AT.vuKo, "combat animé : attaque, coup reçu, K.O."); verifier(P.victoires == AT.combats + 1 || P.equipe[0].pv == P.equipe[0].pvmax, "combat fini"); verifier(P.victoires == AT.combats + 1, "victoire et expérience"); suivante(); break; }
         if (B.etat == B_MENU) { B.sel = 0; IN.a = 1; }
         else if (B.etat == B_ATTAQUES) {
             int best = 0; for (int i = 0; i < bMon(0)->natt; i++) if (ATT[bMon(0)->att[i]].puissance > ATT[bMon(0)->att[best]].puissance) best = i;
@@ -204,9 +226,49 @@ static int autotestMaj(float dt) {
         IN.my = -1; IN.courir = 1;
         if (AT.t > 0.5f) {
             verifier(M.course && vitesseDe("course", 0) > vitesseDe("marche", 0), "courir");
+            verifier(!strcmp(lecteurNom(&M.suivLect, &ESP[P.equipe[0].esp].modele), "course"), "l'Animone qui suit court aussi");
             verifier(AT.dansMur == 0, "le joueur n'est jamais entré dans une case bloquée");
             suivante();
         }
+        break;
+    case 28: { /* les squelettes et les 12 animations du cahier des charges */
+        static const char *noms[12] = {"attente", "marche", "course", "saut-de-joie", "attaque-physique", "attaque-distance",
+                                       "attaque-statut", "coup-recu", "ko", "entree-combat", "sortie-bulle", "calin"};
+        int tous = NESP > 0, repos = 1, joie = 1, ko = 1, boucle = 1;
+        for (int i = 0; i < NESP; i++) {
+            Modele *m = &ESP[i].modele;
+            int ok = m->peau && m->nos >= 6;
+            for (int k = 0; k < 12; k++) ok &= modeleAnimIdx(m, noms[k]) >= 0;
+            if (!ok) SDL_Log("[test] %s : peau %d, %d os, %d animations", ESP[i].id, m->peau, m->nos, m->nanims);
+            tous &= ok; if (!ok) continue;
+            Pose p, q; float l[OS_MAX * 12]; M4 g[OS_MAX];
+            /* au repos, les sommets ne bougent pas : chaque matrice d'os vaut l'identité */
+            animPose(m, -1, 0, &p); poseMatrices(m, &p, l, g);
+            for (int o = 0; o < m->nos; o++) for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) repos &= fabsf(l[o * 12 + r * 4 + c] - (r == c)) < 1e-4f;
+            int rac = osIdx(m, "racine");
+            /* au milieu du saut de joie, l'Animone est en l'air ; à la fin du K.O., il est couché */
+            animPose(m, modeleAnimIdx(m, "saut-de-joie"), 0.5f, &p); poseMatrices(m, &p, l, g); joie &= rac >= 0 && g[rac].m[13] > 0.2f;
+            animPose(m, modeleAnimIdx(m, "ko"), 5, &p); poseMatrices(m, &p, l, g); ko &= rac >= 0 && fabsf(g[rac].m[5]) < 0.2f;
+            /* « attente » boucle : même pose une durée plus tard */
+            int a = modeleAnimIdx(m, "attente"); float d = m->anims[a].duree;
+            animPose(m, a, 0.3f, &p); animPose(m, a, 0.3f + d, &q);
+            for (int o = 0; o < m->nos; o++) for (int k = 0; k < 4; k++) boucle &= fabsf(p.q[o][k] - q.q[o][k]) < 1e-3f;
+        }
+        verifier(tous, "chaque Animone a un squelette et les 12 animations");
+        verifier(repos, "au repos, le squelette ne déforme pas le modèle");
+        verifier(joie, "saut de joie : l'Animone est en l'air");
+        verifier(ko, "K.O. : l'Animone est couché");
+        verifier(boucle, "l'attente boucle sans à-coup");
+        /* le fondu entre deux animations */
+        Modele *m = &ESP[0].modele; Lecteur l = lecteurNeuf();
+        lecteurJouer(&l, m, "attente"); lecteurAvancer(&l, 0.5f); lecteurJouer(&l, m, "marche");
+        int fondu = l.fondu < FONDU && l.avant == modeleAnimIdx(m, "attente");
+        lecteurAvancer(&l, 0.3f);
+        verifier(fondu && l.fondu >= FONDU && !strcmp(lecteurNom(&l, m), "marche"), "fondu d'une animation à l'autre");
+        AT.planche = 1; suivante(); break; }
+    case 29: /* une planche : les 12 animations de chaque Animone (voir autotestPlanche) */
+        if (AT.t > 0.3f && AT.t < 0.3f + dt * 1.5f) capture("12-animations");
+        if (AT.t > 0.5f) { AT.planche = 0; suivante(); }
         break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

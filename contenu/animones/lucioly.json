@@ -33,6 +33,7 @@
   }
  ],
  "echelle": 1.0,
+ "squelette": "bipede",
  "modele": [
   {
    "forme": "sphere",
@@ -174,7 +175,8 @@
     30,
     20
    ],
-   "miroir": true
+   "miroir": true,
+   "os": "bras"
   },
   {
    "forme": "sphere",

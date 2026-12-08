@@ -1,14 +1,14 @@
 /* ecrans.h — l'écran titre (le village qui tourne derrière) et le choix du premier Animone */
 #pragma once
 
-static struct { int sel, aSauvegarde; float t; int choix; } T;
+static struct { int sel, aSauvegarde; float t; int choix, choixAvant; Lecteur lect[3]; } T;
 
 static void titreEntrer(void) {
     if (!C.L) carteCharger("bourg-trefle");
     T.aSauvegarde = sauvegardeExiste(); T.sel = 0; T.t = 0;
     ETAT = E_TITRE;
 }
-static void nouvellePartie(void) { ETAT = E_CHOIX; T.choix = 1; T.t = 0; }
+static void nouvellePartie(void) { ETAT = E_CHOIX; T.choix = 1; T.choixAvant = -1; T.t = 0; for (int i = 0; i < 3; i++) T.lect[i] = lecteurNeuf(); }
 
 static void commencer(int esp) {
     cJSON *d = cJSON_GetObjectItem(JEU, "depart");
@@ -51,6 +51,14 @@ static void titreMaj(float dt) {
     for (int i = 0; i < 3; i++) if (touche(ECR_L * (0.2f + i * 0.3f) - 150 * ECH, ECR_H * 0.18f, 300 * ECH, ECR_H * 0.5f)) {
         if (T.choix == i) IN.a = 1; else T.choix = i;
     }
+    /* les animations : celui qu'on regarde saute de joie, puis attend */
+    for (int i = 0; i < 3; i++) {
+        int e = espIdx(departs(i)); if (e < 0) continue;
+        if (i == T.choix && T.choix != T.choixAvant) lecteurRelancer(&T.lect[i], &ESP[e].modele, "saut-de-joie");
+        if (lecteurFini(&T.lect[i], &ESP[e].modele)) lecteurJouer(&T.lect[i], &ESP[e].modele, "attente");
+        lecteurAvancer(&T.lect[i], dt);
+    }
+    T.choixAvant = T.choix;
     if (IN.b) { titreEntrer(); return; }
     if (IN.a) { int e = espIdx(departs(T.choix)); if (e >= 0) commencer(e); }
 }
@@ -72,9 +80,9 @@ static void titreDessiner3D(void) {
     for (int i = 0; i < 3; i++) {
         int e = espIdx(departs(i)); if (e < 0) continue;
         float k = (i == T.choix ? 1.25f : 0.95f) * ESP[e].echelle, rot = i == T.choix ? T.t * 1.2f : 0.25f * (1 - i);
-        float saut = i == T.choix ? fabsf(sinf(T.t * 3)) * 0.12f : 0;
+        float saut = i == T.choix && !ESP[e].modele.peau ? fabsf(sinf(T.t * 3)) * 0.12f : 0;
         V3 p = v3((i - 1) * esp, saut, 0);
-        dessinerM(&ESP[e].modele, m4mul(m4trans(p), m4mul(m4rotY(rot), m4echelle(v3(k, k, k)))));
+        dessinerModele(&ESP[e].modele, m4mul(m4trans(p), m4mul(m4rotY(rot), m4echelle(v3(k, k, k)))), &T.lect[i], 1, 1, 1, 1);
         dessinerOmbre(v3(p.x, 0, 0), 0.5f * k);
     }
 }

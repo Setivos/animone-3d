@@ -63,6 +63,7 @@ int main(int argc, char **argv) {
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner3D();
         else if (ETAT == E_MONDE) mondeDessiner3D();
         else combatDessiner3D();
+        if (AUTOTEST && AT.planche) autotestPlanche();
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
         else if (ETAT == E_MONDE) mondeDessiner2D();
