@@ -12,7 +12,7 @@ typedef struct {
     char id[32], nom[32], desc[200], types[2][24]; int ntypes;
     int pv, atq, def, vit, capture, xp;
     AttNiveau att[12]; int natt;
-    float echelle; Mesh modele;
+    float echelle; Modele modele;
     int glb, triangles;     /* modèle lu dans animones3d/<id>.glb (sinon : formes simples du .json) */
 } Espece;
 
@@ -106,16 +106,15 @@ static void contenuCharger(void) {
                 e->att[e->natt].niveau = (int)jnum(a, "niveau", 1); e->att[e->natt].att = k; e->natt++;
             }
             /* le modèle : animones3d/<id>.glb, sinon les formes simples du .json */
-            Constr c = {0}; char g[80]; snprintf(g, sizeof g, "animones3d/%s.glb", e->id);
-            e->triangles = glbLireModele(g, &c); e->glb = e->triangles > 0;
-            if (!e->glb) { construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->triangles = c.n / 3; }
-            e->modele = envoyer(&c);
+            char g[80]; snprintf(g, sizeof g, "animones3d/%s.glb", e->id);
+            e->triangles = modeleCharger(g, &e->modele); e->glb = e->triangles > 0;
+            if (!e->glb) { Constr c = {0}; construireModele(&c, cJSON_GetObjectItem(j, "modele"), m4id()); e->triangles = c.n / 3; e->modele.mesh = envoyer(&c); }
             cJSON_Delete(j);
         }
         cJSON_Delete(liste);
     }
     JEU = lireJSON("jeu.json");
     if (!JEU) JEU = cJSON_CreateObject();
-    int nglb = 0; for (int i = 0; i < NESP; i++) nglb += ESP[i].glb;
-    SDL_Log("contenu : %d types, %d attaques, %d Animones (%d modèles .glb)", NTYPES, NATT, NESP, nglb);
+    int nglb = 0, nos = 0; for (int i = 0; i < NESP; i++) { nglb += ESP[i].glb; nos += ESP[i].modele.peau; }
+    SDL_Log("contenu : %d types, %d attaques, %d Animones (%d modèles .glb, %d avec squelette)", NTYPES, NATT, NESP, nglb, nos);
 }

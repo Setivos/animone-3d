@@ -4,7 +4,8 @@
 
 Un modèle est une liste de formes : sphere, cone, cylindre ou boite, avec
   pos [x, y, z] (y vers le haut, z vers l'avant), taille [x, y, z] (rayons ; pour cone/cylindre : rayon, hauteur, rayon),
-  rot [x, y, z] en degrés, couleur "#rrggbb", lumineux (brille dans le noir), miroir (copie de l'autre côté).
+  rot [x, y, z] en degrés, couleur "#rrggbb", lumineux (brille dans le noir), miroir (copie de l'autre côté),
+  os (facultatif : l'os qui porte la forme, sinon deviné par tools/gen_animone3d.py).
 Le modèle mesure environ 1 de haut ; « echelle » l'agrandit dans le jeu.
 """
 import json, os, sys
@@ -60,10 +61,11 @@ MODELES = {
     *yeux(.09, .8, .27),
     S([.1, 1.1, 0], [.02, .3, .02], '#2a2f6a', rot=[0, 0, -15], miroir=True, forme='cylindre'),
     S([.15, 1.26, 0], [.07, .07, .07], '#ffe27a', lumineux=True, miroir=True),
-    S([.3, .6, -.12], [.2, .14, .03], '#f7c948', rot=[0, 30, 20], miroir=True),
+    dict(S([.3, .6, -.12], [.2, .14, .03], '#f7c948', rot=[0, 30, 20], miroir=True), os='bras'),
     S([.11, .05, .06], [.07, .05, .1], '#2a2f6a', miroir=True),
     S([0, .3, -.25], [.12, .12, .12], '#ffe27a', lumineux=True)],
 }
+SQUELETTE = {'trefflin': 'bipede', 'braisou': 'quadrupede', 'bulloutre': 'bipede', 'pioupette': 'oiseau', 'lucioly': 'bipede'}
 ECHELLE = {'pioupette': .95, 'lucioly': 1.0, 'braisou': 1.0, 'trefflin': 1.0, 'bulloutre': 1.0}
 
 att = json.load(open(os.path.join(src, 'attaques.json'), encoding='utf-8'))
@@ -76,7 +78,7 @@ for n, mod in MODELES.items():
     out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp') if k in j}
     out['attaques'] = [a for a in j['attaques'] if a['id'] in att]
     for a in out['attaques']: garder[a['id']] = att[a['id']]
-    out['echelle'] = ECHELLE[n]; out['modele'] = mod
+    out['echelle'] = ECHELLE[n]; out['squelette'] = SQUELETTE[n]; out['modele'] = mod
     open(os.path.join(RACINE, 'contenu', 'animones', n + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
 CHAMPS = ('id', 'nom', 'type', 'puissance', 'precision', 'description', 'effet')
 json.dump([{k: a[k] for k in CHAMPS if k in a} for a in garder.values()], open(os.path.join(RACINE, 'contenu', 'attaques.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

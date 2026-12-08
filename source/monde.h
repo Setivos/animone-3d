@@ -8,6 +8,7 @@ static struct {
     float x, y, z, angle, marche, vitesse;   /* y : la hauteur des pieds (suit le sol en douceur) */
     float camAngle;                      /* la caméra tourne autour du joueur (voir camera.h) */
     int course;                          /* le joueur court */
+    Lecteur suivLect;                    /* les animations de l'Animone qui suit */
     V3 trace[64]; int ntrace;           /* le chemin récent du joueur : l'Animone de tête le suit */
     V3 suiv; float suivAngle, suivMarche;
     int caseX, caseZ, pasSansRencontre;
@@ -119,6 +120,11 @@ static void mondeMaj(float dt) {
         M.marche += dt * (M.course ? 15 : 11); M.vitesse = v;
     } else { M.marche = 0; M.vitesse = 0; M.course = 0; }
     M.y = physHauteur(M.y, M.x, M.z, dt);
+    if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
+        int t = premierDebout(); Modele *mo = &ESP[P.equipe[t < 0 ? 0 : t].esp].modele;
+        lecteurJouer(&M.suivLect, mo, M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
+        lecteurAvancer(&M.suivLect, dt);
+    }
     /* la trace pour l'Animone qui suit */
     V3 p = v3(M.x, M.y, M.z);
     if (!M.ntrace || vlen(vsub(p, M.trace[M.ntrace - 1])) > 0.08f) {
@@ -156,9 +162,9 @@ static void mondeDessiner3D(void) {
     dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
     int t = premierDebout(); if (t < 0) t = 0;
     if (P.n) {
-        Espece *e = &ESP[P.equipe[t].esp]; float k = 0.62f * e->echelle, bob = M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
+        Espece *e = &ESP[P.equipe[t].esp]; float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
         V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z);
-        dessinerM(&e->modele, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))));
+        dessinerModele(&e->modele, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, 1, 1, 1, 1);
         dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);
     }
     dessinerEau();

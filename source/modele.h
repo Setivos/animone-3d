@@ -1,14 +1,38 @@
-/* modele.h — lire les modèles glTF 2.0 binaires (.glb) : maillages, couleurs, matériaux, nœuds.
-   Le modèle est mis à plat dans le format de rendu.h (triangles : position, normale, couleur + « lumineux »).
-   Pas encore lus : textures, squelettes, animations, niveaux de détail (prochaines étapes du lot 1).
-   Voir tools/gen_animone3d.py pour ce qu'un .glb doit contenir. */
+/* modele.h — lire les modèles glTF 2.0 binaires (.glb) : maillages, couleurs, matériaux, nœuds, peau (squelette) et animations.
+   Un modèle sans peau est mis à plat dans le format de rendu.h (triangles : position, normale, couleur + « lumineux »).
+   Un modèle avec peau garde ses sommets dans la pose de repos, avec 4 os et 4 poids par sommet ; le shader VS3D_OS
+   les place selon la pose de l'animation (32 os au plus).
+   Les animations viennent du .glb lui-même, puis de squelettes3d/<famille>.glb (le nom de skins[0]) : elles sont
+   reliées aux os par leur nom, pour servir à tous les Animones d'une famille.
+   Pas encore lus : textures, niveaux de détail (prochaines étapes du lot 1). Voir tools/gen_animone3d.py. */
 #pragma once
 #include "cJSON.h"
 
+/* ---- le modèle en mémoire ---- */
+typedef struct { char nom[32]; int parent; V3 t, s; float q[4]; M4 inv; } Os;       /* la pose de repos d'un os */
+typedef struct { int os, chemin, n, marche; float *temps, *val; } Canal;            /* chemin : 0 translation, 1 rotation, 2 échelle */
+typedef struct { char nom[32]; float duree; int boucle, ncanaux; Canal *canaux; } Anim;
+typedef struct {
+    Mesh mesh; int peau;            /* peau : le maillage suit les os (18 flottants par sommet) */
+    Os os[OS_MAX]; int nos;
+    Anim *anims; int nanims;
+    int triangles; char famille[32];
+} Modele;
+static int modeleAnimIdx(const Modele *m, const char *nom) { for (int i = 0; i < m->nanims; i++) if (!strcmp(m->anims[i].nom, nom)) return i; return -1; }
+static void modeleLiberer(Modele *m) {
+    for (int i = 0; i < m->nanims; i++) {
+        for (int c = 0; c < m->anims[i].ncanaux; c++) { free(m->anims[i].canaux[c].temps); free(m->anims[i].canaux[c].val); }
+        free(m->anims[i].canaux);
+    }
+    free(m->anims); liberer(&m->mesh); memset(m, 0, sizeof *m);
+}
+
+/* ---- lecture du .glb ---- */
 typedef struct {
     cJSON *doc;
     const unsigned char *bin; size_t nbin;
-    int triangles;
+    int triangles, peau;            /* peau : le nœud qui porte skins[0], sinon -1 */
+    float *v; int n, cap;           /* les sommets lus, 18 flottants chacun */
     char erreur[120];
 } Glb;
 
@@ -23,14 +47,14 @@ static float versSRGB(float c) {
     return c <= 0.0031308f ? c * 12.92f : 1.055f * powf(c, 1 / 2.4f) - 0.055f;
 }
 
-/* un « accesseur » : n éléments de k composantes (k = 1 à 4), lus en flottants ; renvoie le nombre d'éléments */
+/* un « accesseur » : n éléments de k composantes (k = 1 à 16), lus en flottants */
 typedef struct { const unsigned char *p; int n, k, type, norm, pas; } Acces;
 static int glbAcces(Glb *g, int idx, Acces *a) {
     memset(a, 0, sizeof *a);
     cJSON *acc = glbItem(cJSON_GetObjectItem(g->doc, "accessors"), idx);
     if (!acc) return glbErreur(g, "accesseur absent");
     const char *t = cJSON_GetStringValue(cJSON_GetObjectItem(acc, "type"));
-    a->k = !t ? 0 : !strcmp(t, "SCALAR") ? 1 : !strcmp(t, "VEC2") ? 2 : !strcmp(t, "VEC3") ? 3 : !strcmp(t, "VEC4") ? 4 : 0;
+    a->k = !t ? 0 : !strcmp(t, "SCALAR") ? 1 : !strcmp(t, "VEC2") ? 2 : !strcmp(t, "VEC3") ? 3 : !strcmp(t, "VEC4") ? 4 : !strcmp(t, "MAT4") ? 16 : 0;
     a->type = glbEntier(acc, "componentType", 0); a->n = glbEntier(acc, "count", 0);
     a->norm = cJSON_IsTrue(cJSON_GetObjectItem(acc, "normalized"));
     int taille = a->type == 5126 || a->type == 5125 ? 4 : a->type == 5123 || a->type == 5122 ? 2 : a->type == 5121 || a->type == 5120 ? 1 : 0;
@@ -59,27 +83,43 @@ static float glbLire(const Acces *a, int i, int c) {
 }
 static V3 glbV3(const Acces *a, int i) { return v3(glbLire(a, i, 0), glbLire(a, i, 1), glbLire(a, i, 2)); }
 
-/* la matrice locale d'un nœud : « matrix », sinon translation * rotation * scale */
+/* la place d'un nœud : translation, rotation (quaternion), échelle ; ou « matrix » */
+static void glbTRS(cJSON *n, V3 *t, float q[4], V3 *s) {
+    cJSON *tt = cJSON_GetObjectItem(n, "translation"), *qq = cJSON_GetObjectItem(n, "rotation"), *ss = cJSON_GetObjectItem(n, "scale");
+    *t = v3(glbNombre(tt, 0, 0), glbNombre(tt, 1, 0), glbNombre(tt, 2, 0));
+    q[0] = glbNombre(qq, 0, 0); q[1] = glbNombre(qq, 1, 0); q[2] = glbNombre(qq, 2, 0); q[3] = glbNombre(qq, 3, 1);
+    *s = v3(glbNombre(ss, 0, 1), glbNombre(ss, 1, 1), glbNombre(ss, 2, 1));
+}
+static M4 trsMatrice(V3 t, const float q[4], V3 s) { return m4mul(m4trans(t), m4mul(m4quat(q[0], q[1], q[2], q[3]), m4echelle(s))); }
 static M4 glbLocale(cJSON *n) {
     cJSON *mat = cJSON_GetObjectItem(n, "matrix");
     if (cJSON_GetArraySize(mat) == 16) { M4 r; for (int i = 0; i < 16; i++) r.m[i] = glbNombre(mat, i, 0); return r; }
-    cJSON *t = cJSON_GetObjectItem(n, "translation"), *q = cJSON_GetObjectItem(n, "rotation"), *s = cJSON_GetObjectItem(n, "scale");
-    M4 r = m4trans(v3(glbNombre(t, 0, 0), glbNombre(t, 1, 0), glbNombre(t, 2, 0)));
-    r = m4mul(r, m4quat(glbNombre(q, 0, 0), glbNombre(q, 1, 0), glbNombre(q, 2, 0), glbNombre(q, 3, 1)));
-    return m4mul(r, m4echelle(v3(glbNombre(s, 0, 1), glbNombre(s, 1, 1), glbNombre(s, 2, 1))));
+    V3 t, s; float q[4]; glbTRS(n, &t, q, &s);
+    return trsMatrice(t, q, s);
 }
 
-/* une primitive (des triangles) vers le constructeur, transformée par m */
-static int glbPrimitive(Glb *g, cJSON *prim, M4 m, Constr *c) {
+static void glbSommet(Glb *g, V3 p, V3 n, V3 c, float lum, const float j[4], const float w[4]) {
+    if (g->n == g->cap) { g->cap = g->cap ? g->cap * 2 : 1024; g->v = (float *)realloc(g->v, sizeof(float) * 18 * g->cap); }
+    float *d = g->v + (size_t)g->n++ * 18;
+    d[0] = p.x; d[1] = p.y; d[2] = p.z; d[3] = n.x; d[4] = n.y; d[5] = n.z; d[6] = c.x; d[7] = c.y; d[8] = c.z; d[9] = lum;
+    for (int k = 0; k < 4; k++) { d[10 + k] = j[k]; d[14 + k] = w[k]; }
+}
+
+/* une primitive (des triangles), transformée par m ; avecPeau : sommets en pose de repos, avec leurs os */
+static int glbPrimitive(Glb *g, cJSON *prim, M4 m, int avecPeau) {
     int mode = glbEntier(prim, "mode", 4);
     if (mode != 4) return 1;                                   /* lignes, points : ignorés */
     cJSON *attr = cJSON_GetObjectItem(prim, "attributes");
-    Acces pos, nrm, col, ind;
+    Acces pos, nrm, col, ind, jts, pds;
     if (!glbAcces(g, glbEntier(attr, "POSITION", -1), &pos) || pos.k != 3) return glbErreur(g, "primitive sans POSITION");
     int aNrm = cJSON_GetObjectItem(attr, "NORMAL") && glbAcces(g, glbEntier(attr, "NORMAL", -1), &nrm) && nrm.k == 3 && nrm.n == pos.n;
     int aCol = cJSON_GetObjectItem(attr, "COLOR_0") && glbAcces(g, glbEntier(attr, "COLOR_0", -1), &col) && col.k >= 3 && col.n == pos.n;
     int aInd = cJSON_GetObjectItem(prim, "indices") && glbAcces(g, glbEntier(prim, "indices", -1), &ind) && ind.k == 1;
+    int aOs = avecPeau && cJSON_GetObjectItem(attr, "JOINTS_0") && cJSON_GetObjectItem(attr, "WEIGHTS_0")
+              && glbAcces(g, glbEntier(attr, "JOINTS_0", -1), &jts) && glbAcces(g, glbEntier(attr, "WEIGHTS_0", -1), &pds)
+              && jts.k == 4 && pds.k == 4 && jts.n == pos.n && pds.n == pos.n;
     if (g->erreur[0]) return 0;
+    if (aOs) m = m4id();                                       /* glTF : un maillage avec peau ignore la place de son nœud */
     /* le matériau : couleur de base (multipliée par COLOR_0) ; émissif = lumineux */
     cJSON *mat = glbItem(cJSON_GetObjectItem(g->doc, "materials"), glbEntier(prim, "material", -1));
     cJSON *bcf = cJSON_GetObjectItem(cJSON_GetObjectItem(mat, "pbrMetallicRoughness"), "baseColorFactor");
@@ -104,58 +144,245 @@ static int glbPrimitive(Glb *g, cJSON *prim, M4 m, Constr *c) {
             V3 n = face;
             if (aNrm) { V3 l = glbV3(&nrm, id[k]); n = vnorm(vadd(vadd(vmul(n0, l.x), vmul(n1, l.y)), vmul(n2, l.z))); if (retourne) n = vmul(n, -1); }
             V3 lin = aCol ? v3(glbLire(&col, id[k], 0) * base.x, glbLire(&col, id[k], 1) * base.y, glbLire(&col, id[k], 2) * base.z) : base;
-            cPoint(c, p[k], n, v3(versSRGB(lin.x), versSRGB(lin.y), versSRGB(lin.z)), lum);
+            float j[4] = {0, 0, 0, 0}, w[4] = {0, 0, 0, 0};
+            if (aOs) for (int c = 0; c < 4; c++) {
+                j[c] = glbLire(&jts, id[k], c); w[c] = glbLire(&pds, id[k], c);
+                if (j[c] < 0 || j[c] >= OS_MAX) { j[c] = 0; w[c] = 0; }
+            }
+            glbSommet(g, p[k], n, v3(versSRGB(lin.x), versSRGB(lin.y), versSRGB(lin.z)), lum, j, w);
         }
     }
     g->triangles += nt;
     return 1;
 }
-static int glbNoeud(Glb *g, int idx, M4 parent, Constr *c, int profondeur) {
+static int glbNoeud(Glb *g, int idx, M4 parent, int profondeur) {
     cJSON *n = glbItem(cJSON_GetObjectItem(g->doc, "nodes"), idx);
     if (!n || profondeur > 32) return glbErreur(g, "nœud absent ou arbre trop profond");
     M4 m = m4mul(parent, glbLocale(n));
+    int avecPeau = glbEntier(n, "skin", -1) == 0;
+    if (avecPeau) g->peau = idx;
     cJSON *mesh = glbItem(cJSON_GetObjectItem(g->doc, "meshes"), glbEntier(n, "mesh", -1)), *p;
-    cJSON_ArrayForEach(p, cJSON_GetObjectItem(mesh, "primitives")) if (!glbPrimitive(g, p, m, c)) return 0;
-    cJSON_ArrayForEach(p, cJSON_GetObjectItem(n, "children")) if (!cJSON_IsNumber(p) || !glbNoeud(g, p->valueint, m, c, profondeur + 1)) return 0;
+    cJSON_ArrayForEach(p, cJSON_GetObjectItem(mesh, "primitives")) if (!glbPrimitive(g, p, m, avecPeau)) return 0;
+    cJSON_ArrayForEach(p, cJSON_GetObjectItem(n, "children")) if (!cJSON_IsNumber(p) || !glbNoeud(g, p->valueint, m, profondeur + 1)) return 0;
     return 1;
 }
 
-/* lit contenu/<nom> (.glb) dans c ; renvoie le nombre de triangles, 0 si le fichier manque ou n'est pas lisible */
-static int glbLireModele(const char *nom, Constr *c) {
+/* ouvre un .glb : en-tête, JSON, binaire ; renvoie le fichier, à rendre avec glbFermer */
+static unsigned char *glbOuvrir(const char *nom, Glb *g) {
+    memset(g, 0, sizeof *g); g->peau = -1;
     size_t n = 0; unsigned char *f = (unsigned char *)lireContenu(nom, &n);
-    if (!f) return 0;
-    Glb g; memset(&g, 0, sizeof g);
+    if (!f) { glbErreur(g, "fichier absent"); return NULL; }
     Uint32 h[5] = {0};
     if (n >= 20) memcpy(h, f, 20);
-    if (h[0] != 0x46546C67 || h[1] != 2) glbErreur(&g, "ce n'est pas un glTF 2.0 binaire");
-    else if (h[2] > n || h[4] != 0x4E4F534A || 20 + (size_t)h[3] > n) glbErreur(&g, "en-tête ou bloc JSON abîmé");
+    if (h[0] != 0x46546C67 || h[1] != 2) glbErreur(g, "ce n'est pas un glTF 2.0 binaire");
+    else if (h[2] > n || h[4] != 0x4E4F534A || 20 + (size_t)h[3] > n) glbErreur(g, "en-tête ou bloc JSON abîmé");
     else {
-        g.doc = cJSON_ParseWithLength((const char *)f + 20, h[3]);
+        g->doc = cJSON_ParseWithLength((const char *)f + 20, h[3]);
         size_t b = 20 + (size_t)h[3];
         if (b + 8 <= n) {
             Uint32 bh[2]; memcpy(bh, f + b, 8);
-            if (bh[1] == 0x004E4942 && b + 8 + bh[0] <= n) { g.bin = f + b + 8; g.nbin = bh[0]; }
+            if (bh[1] == 0x004E4942 && b + 8 + bh[0] <= n) { g->bin = f + b + 8; g->nbin = bh[0]; }
         }
-        if (!g.doc) glbErreur(&g, "JSON invalide");
+        if (!g->doc) glbErreur(g, "JSON invalide");
     }
-    Constr tmp = {0};
-    if (!g.erreur[0]) {
-        cJSON *scenes = cJSON_GetObjectItem(g.doc, "scenes"), *r;
-        cJSON *scene = glbItem(scenes, glbEntier(g.doc, "scene", 0));
-        if (scene) { cJSON_ArrayForEach(r, cJSON_GetObjectItem(scene, "nodes")) if (!cJSON_IsNumber(r) || !glbNoeud(&g, r->valueint, m4id(), &tmp, 0)) break; }
-        else {   /* pas de scène : le premier maillage */
-            cJSON *m = glbItem(cJSON_GetObjectItem(g.doc, "meshes"), 0), *p;
-            cJSON_ArrayForEach(p, cJSON_GetObjectItem(m, "primitives")) if (!glbPrimitive(&g, p, m4id(), &tmp)) break;
+    return f;
+}
+static void glbFermer(Glb *g, unsigned char *f) { cJSON_Delete(g->doc); free(f); free(g->v); g->doc = NULL; g->v = NULL; }
+
+/* tous les triangles de la scène */
+static int glbScene(Glb *g) {
+    cJSON *scene = glbItem(cJSON_GetObjectItem(g->doc, "scenes"), glbEntier(g->doc, "scene", 0)), *r;
+    if (scene) { cJSON_ArrayForEach(r, cJSON_GetObjectItem(scene, "nodes")) if (!cJSON_IsNumber(r) || !glbNoeud(g, r->valueint, m4id(), 0)) break; }
+    else {   /* pas de scène : le premier maillage */
+        cJSON *m = glbItem(cJSON_GetObjectItem(g->doc, "meshes"), 0), *p;
+        cJSON_ArrayForEach(p, cJSON_GetObjectItem(m, "primitives")) if (!glbPrimitive(g, p, m4id(), 0)) break;
+    }
+    if (!g->erreur[0] && !g->triangles) glbErreur(g, "aucun triangle");
+    return !g->erreur[0];
+}
+
+/* le modèle à plat, en pose de repos, dans le constructeur c (format de rendu.h) ; renvoie le nombre de triangles */
+static int glbLireModele(const char *nom, Constr *c) {
+    Glb g; unsigned char *f = glbOuvrir(nom, &g);
+    if (f && !g.erreur[0]) glbScene(&g);
+    if (g.erreur[0]) { if (f) SDL_Log("modèle %s : %s", nom, g.erreur); glbFermer(&g, f); return 0; }
+    for (int i = 0; i < g.n; i++) { float *d = g.v + (size_t)i * 18; cPoint(c, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
+    int t = g.triangles; glbFermer(&g, f);
+    return t;
+}
+
+/* ---- squelette et animations ---- */
+static int osIdx(const Modele *m, const char *nom) { for (int i = 0; i < m->nos; i++) if (!strcmp(m->os[i].nom, nom)) return i; return -1; }
+
+/* les os de skins[0] : noms, parents, pose de repos, matrices inverses */
+static int glbOs(Glb *g, Modele *m) {
+    cJSON *skin = glbItem(cJSON_GetObjectItem(g->doc, "skins"), 0), *nodes = cJSON_GetObjectItem(g->doc, "nodes"), *j;
+    cJSON *joints = cJSON_GetObjectItem(skin, "joints");
+    int n = cJSON_GetArraySize(joints), idx[OS_MAX];
+    if (n <= 0 || n > OS_MAX) return glbErreur(g, "squelette vide ou de plus de 32 os");
+    const char *fam = cJSON_GetStringValue(cJSON_GetObjectItem(skin, "name"));
+    snprintf(m->famille, sizeof m->famille, "%s", fam ? fam : "");
+    Acces inv; int aInv = cJSON_GetObjectItem(skin, "inverseBindMatrices") && glbAcces(g, glbEntier(skin, "inverseBindMatrices", -1), &inv) && inv.k == 16 && inv.n >= n;
+    if (g->erreur[0]) return 0;
+    m->nos = 0;
+    cJSON_ArrayForEach(j, joints) {
+        cJSON *nd = cJSON_IsNumber(j) ? glbItem(nodes, j->valueint) : NULL;
+        if (!nd) return glbErreur(g, "os sans nœud");
+        Os *o = &m->os[m->nos]; idx[m->nos] = j->valueint;
+        const char *nn = cJSON_GetStringValue(cJSON_GetObjectItem(nd, "name"));
+        snprintf(o->nom, sizeof o->nom, "%s", nn ? nn : "");
+        glbTRS(nd, &o->t, o->q, &o->s);
+        o->inv = m4id(); if (aInv) for (int k = 0; k < 16; k++) o->inv.m[k] = glbLire(&inv, m->nos, k);
+        o->parent = -1; m->nos++;
+    }
+    /* les parents : l'os dont les enfants contiennent celui-ci ; un parent doit venir avant ses enfants */
+    for (int a = 0; a < m->nos; a++) {
+        cJSON *e;
+        cJSON_ArrayForEach(e, cJSON_GetObjectItem(glbItem(nodes, idx[a]), "children"))
+            for (int b = 0; b < m->nos; b++) if (cJSON_IsNumber(e) && e->valueint == idx[b]) m->os[b].parent = a;
+    }
+    for (int b = 0; b < m->nos; b++) if (m->os[b].parent >= b) return glbErreur(g, "un os vient avant son parent");
+    return 1;
+}
+/* les animations du document, reliées aux os de m par leur nom ; ajoutées à m->anims si le nom n'y est pas déjà */
+static void glbAnims(Glb *g, Modele *m) {
+    cJSON *a, *nodes = cJSON_GetObjectItem(g->doc, "nodes");
+    cJSON_ArrayForEach(a, cJSON_GetObjectItem(g->doc, "animations")) {
+        const char *nom = cJSON_GetStringValue(cJSON_GetObjectItem(a, "name"));
+        if (!nom || modeleAnimIdx(m, nom) >= 0) continue;
+        Anim an; memset(&an, 0, sizeof an); snprintf(an.nom, sizeof an.nom, "%s", nom);
+        cJSON *ex = cJSON_GetObjectItem(cJSON_GetObjectItem(a, "extras"), "boucle");
+        an.boucle = ex ? cJSON_IsTrue(ex) : (!strcmp(nom, "attente") || !strcmp(nom, "marche") || !strcmp(nom, "course") || !strcmp(nom, "calin"));
+        cJSON *c, *samplers = cJSON_GetObjectItem(a, "samplers");
+        an.canaux = (Canal *)calloc((size_t)cJSON_GetArraySize(cJSON_GetObjectItem(a, "channels")) + 1, sizeof(Canal));
+        cJSON_ArrayForEach(c, cJSON_GetObjectItem(a, "channels")) {
+            cJSON *cible = cJSON_GetObjectItem(c, "target"), *smp = glbItem(samplers, glbEntier(c, "sampler", -1));
+            const char *chemin = cJSON_GetStringValue(cJSON_GetObjectItem(cible, "path"));
+            const char *nn = cJSON_GetStringValue(cJSON_GetObjectItem(glbItem(nodes, glbEntier(cible, "node", -1)), "name"));
+            int os = nn ? osIdx(m, nn) : -1, ch = !chemin ? -1 : !strcmp(chemin, "translation") ? 0 : !strcmp(chemin, "rotation") ? 1 : !strcmp(chemin, "scale") ? 2 : -1;
+            if (os < 0 || ch < 0 || !smp) continue;
+            Acces ti, to;
+            if (!glbAcces(g, glbEntier(smp, "input", -1), &ti) || !glbAcces(g, glbEntier(smp, "output", -1), &to)) { g->erreur[0] = 0; continue; }
+            int k = ch == 1 ? 4 : 3;
+            const char *interp = cJSON_GetStringValue(cJSON_GetObjectItem(smp, "interpolation"));
+            int cubique = interp && !strcmp(interp, "CUBICSPLINE");
+            if (ti.k != 1 || to.k != k || to.n != ti.n * (cubique ? 3 : 1)) continue;
+            Canal *cn = &an.canaux[an.ncanaux++];
+            cn->os = os; cn->chemin = ch; cn->n = ti.n; cn->marche = interp && !strcmp(interp, "STEP");
+            cn->temps = (float *)malloc(sizeof(float) * ti.n); cn->val = (float *)malloc(sizeof(float) * k * ti.n);
+            for (int i = 0; i < ti.n; i++) {
+                cn->temps[i] = glbLire(&ti, i, 0);
+                for (int q = 0; q < k; q++) cn->val[i * k + q] = glbLire(&to, cubique ? 3 * i + 1 : i, q);   /* spline : sans les tangentes */
+            }
+            if (cn->temps[ti.n - 1] > an.duree) an.duree = cn->temps[ti.n - 1];
         }
-        if (!g.erreur[0] && !g.triangles) glbErreur(&g, "aucun triangle");
+        if (!an.ncanaux) { free(an.canaux); continue; }
+        m->anims = (Anim *)realloc(m->anims, sizeof(Anim) * (m->nanims + 1));
+        m->anims[m->nanims++] = an;
     }
-    cJSON_Delete(g.doc); free(f);
-    if (g.erreur[0]) { SDL_Log("modèle %s : %s", nom, g.erreur); free(tmp.v); return 0; }
-    /* tout est bon : on ajoute au constructeur */
-    for (int i = 0; i < tmp.n; i++) {
-        float *d = tmp.v + i * 10;
-        cPoint(c, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]);
+}
+
+/* lit contenu/<nom> ; renvoie le nombre de triangles, 0 si le fichier manque ou n'est pas lisible */
+static int modeleCharger(const char *nom, Modele *m) {
+    memset(m, 0, sizeof *m);
+    Glb g; unsigned char *f = glbOuvrir(nom, &g);
+    if (f && !g.erreur[0] && glbScene(&g) && g.peau >= 0 && glbOs(&g, m)) {
+        m->peau = 1;
+        glbAnims(&g, m);                                    /* les animations du modèle d'abord */
     }
-    free(tmp.v);
-    return g.triangles;
+    if (g.erreur[0]) {
+        if (f) SDL_Log("modèle %s : %s", nom, g.erreur);
+        glbFermer(&g, f); modeleLiberer(m); return 0;
+    }
+    m->triangles = g.triangles;
+    glGenBuffers(1, &m->mesh.vbo); glBindBuffer(GL_ARRAY_BUFFER, m->mesh.vbo); m->mesh.n = g.n;
+    if (m->peau) glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 18 * g.n, g.v, GL_STATIC_DRAW);
+    else {   /* sans peau : le format à 10 flottants de rendu.h */
+        for (int i = 0; i < g.n; i++) memmove(g.v + (size_t)i * 10, g.v + (size_t)i * 18, sizeof(float) * 10);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 10 * g.n, g.v, GL_STATIC_DRAW);
+    }
+    glbFermer(&g, f);
+    /* puis celles de la famille (squelettes3d/<famille>.glb), par le nom des os */
+    if (m->peau && m->famille[0]) {
+        char s[96]; snprintf(s, sizeof s, "squelettes3d/%.40s.glb", m->famille);
+        unsigned char *fs = glbOuvrir(s, &g);
+        if (fs && !g.erreur[0]) glbAnims(&g, m); else SDL_Log("squelette %s : %s", s, g.erreur);
+        glbFermer(&g, fs);
+    }
+    return m->triangles;
+}
+
+/* ---- la pose : où sont les os à l'instant t d'une animation ---- */
+typedef struct { V3 t[OS_MAX], s[OS_MAX]; float q[OS_MAX][4]; } Pose;
+
+static void poseRepos(const Modele *m, Pose *p) {
+    for (int i = 0; i < m->nos; i++) { p->t[i] = m->os[i].t; p->s[i] = m->os[i].s; memcpy(p->q[i], m->os[i].q, sizeof p->q[i]); }
+}
+static void qNormer(float q[4]) { float l = sqrtf(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]); if (l > 1e-6f) for (int k = 0; k < 4; k++) q[k] /= l; }
+/* entre deux rotations : le plus court chemin, puis normé (nlerp) */
+static void qMelanger(float r[4], const float a[4], const float b[4], float u) {
+    float sg = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -1.f : 1.f;
+    for (int k = 0; k < 4; k++) r[k] = a[k] + (b[k] * sg - a[k]) * u;
+    qNormer(r);
+}
+static void animPose(const Modele *m, int ia, float t, Pose *p) {
+    poseRepos(m, p);
+    if (ia < 0 || ia >= m->nanims) return;
+    const Anim *a = &m->anims[ia];
+    if (a->duree > 0) t = a->boucle ? fmodf(fmaxf(t, 0), a->duree) : clampf(t, 0, a->duree);
+    for (int c = 0; c < a->ncanaux; c++) {
+        const Canal *cn = &a->canaux[c]; int k = cn->chemin == 1 ? 4 : 3, i = 0;
+        while (i + 1 < cn->n && cn->temps[i + 1] <= t) i++;
+        int j = i + 1 < cn->n ? i + 1 : i;
+        float u = j > i && cn->temps[j] > cn->temps[i] && !cn->marche ? clampf((t - cn->temps[i]) / (cn->temps[j] - cn->temps[i]), 0, 1) : 0;
+        const float *va = cn->val + i * k, *vb = cn->val + j * k;
+        if (cn->chemin == 1) qMelanger(p->q[cn->os], va, vb, u);
+        else {
+            V3 v = v3(lerpf(va[0], vb[0], u), lerpf(va[1], vb[1], u), lerpf(va[2], vb[2], u));
+            if (cn->chemin == 0) p->t[cn->os] = v; else p->s[cn->os] = v;
+        }
+    }
+}
+static void poseMelanger(const Modele *m, Pose *r, const Pose *a, const Pose *b, float u) {
+    for (int i = 0; i < m->nos; i++) { r->t[i] = vlerp(a->t[i], b->t[i], u); r->s[i] = vlerp(a->s[i], b->s[i], u); qMelanger(r->q[i], a->q[i], b->q[i], u); }
+}
+/* les matrices des os pour le shader : (place de l'os) × (inverse de la pose de repos), 3 lignes de 4 par os */
+static void poseMatrices(const Modele *m, const Pose *p, float *lignes, M4 *globales) {
+    M4 g[OS_MAX];
+    for (int i = 0; i < m->nos; i++) {
+        M4 l = trsMatrice(p->t[i], p->q[i], p->s[i]);
+        g[i] = m->os[i].parent >= 0 ? m4mul(g[m->os[i].parent], l) : l;
+        M4 k = m4mul(g[i], m->os[i].inv);
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) lignes[i * 12 + r * 4 + c] = k.m[c * 4 + r];
+        if (globales) globales[i] = g[i];
+    }
+}
+
+/* ---- jouer les animations d'un modèle, avec un fondu quand on change ---- */
+typedef struct { int anim, avant; float t, tAvant, fondu; } Lecteur;
+#define FONDU 0.2f
+static Lecteur lecteurNeuf(void) { Lecteur l = {-1, -1, 0, 0, FONDU}; return l; }
+/* passe à l'animation nom (sans rien faire si c'est déjà elle) ; sinon « attente » */
+static void lecteurJouer(Lecteur *l, const Modele *m, const char *nom) {
+    int a = modeleAnimIdx(m, nom);
+    if (a < 0) a = modeleAnimIdx(m, "attente");
+    if (a == l->anim) return;
+    l->avant = l->anim; l->tAvant = l->t; l->anim = a; l->t = 0; l->fondu = l->avant >= 0 ? 0 : FONDU;
+}
+/* rejoue l'animation depuis le début, même si c'est déjà elle */
+static void lecteurRelancer(Lecteur *l, const Modele *m, const char *nom) { l->anim = -2; lecteurJouer(l, m, nom); l->fondu = FONDU; }
+static void lecteurAvancer(Lecteur *l, float dt) { l->t += dt; l->tAvant += dt; if (l->fondu < FONDU) l->fondu += dt; }
+/* l'animation en cours est-elle finie (pour celles qui ne bouclent pas) ? */
+static int lecteurFini(const Lecteur *l, const Modele *m) {
+    return l->anim < 0 || l->anim >= m->nanims || (!m->anims[l->anim].boucle && l->t >= m->anims[l->anim].duree);
+}
+static const char *lecteurNom(const Lecteur *l, const Modele *m) { return l->anim >= 0 && l->anim < m->nanims ? m->anims[l->anim].nom : ""; }
+
+static void dessinerModele(const Modele *m, M4 monde, const Lecteur *l, float r, float g, float b, float alpha) {
+    if (!m->peau) { dessiner(&m->mesh, monde, r, g, b, alpha); return; }
+    Pose p; float lignes[OS_MAX * 12];
+    animPose(m, l ? l->anim : -1, l ? l->t : 0, &p);
+    if (l && l->fondu < FONDU && l->avant >= 0) { Pose q, mel; animPose(m, l->avant, l->tAvant, &q); poseMelanger(m, &mel, &q, &p, l->fondu / FONDU); p = mel; }
+    poseMatrices(m, &p, lignes, NULL);
+    dessinerOs(&m->mesh, monde, lignes, m->nos, r, g, b, alpha);
 }

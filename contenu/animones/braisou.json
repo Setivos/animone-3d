@@ -37,6 +37,7 @@
   }
  ],
  "echelle": 1.0,
+ "squelette": "quadrupede",
  "modele": [
   {
    "forme": "sphere",

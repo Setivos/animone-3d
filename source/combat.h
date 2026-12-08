@@ -11,9 +11,18 @@ static struct {
     float pvAff[2], pvCible[2];            /* les barres de PV, qui descendent doucement */
     int mods[2][3];                        /* attaque, défense, vitesse : crans (0 à -6) */
     float t, intro, koT[2], bulleT, secoue; int bulleVisible, pris, issue;  /* issue : 0 en cours, 1 gagné, 2 perdu, 3 fui, 4 attrapé */
-    int attCote, attType; float attT;
+    int attCote, attType; float attT; int coupJoue;
+    Lecteur lect[2];                       /* les animations des deux Animones */
     Mesh arene; Mesh bulle;
 } B;
+/* l'animation d'une attaque : de statut (sans puissance), à distance (les types qui lancent quelque chose), physique */
+static const char *animAttaque(const Attaque *a) {
+    if (a->puissance <= 0) return "attaque-statut";
+    static const char *loin[] = {"flamme", "onde", "etincelle", "lumiere", "givre", "ombre"};
+    for (int i = 0; i < 6; i++) if (!strcmp(a->type, loin[i])) return "attaque-distance";
+    return "attaque-physique";
+}
+static Modele *bModele(int cote);
 
 static Mon *bMon(int cote) { return cote ? &B.sauvage : &P.equipe[B.moi]; }
 static const char *bNom(int cote, char *b, int n) {
@@ -71,6 +80,8 @@ static void combatDemarrer(int esp, int niv) {
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = 0; B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
     memset(B.mods, 0, sizeof B.mods);
+    B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.coupJoue = 0;
+    lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
     P.vus[esp] = 1; P.combats++;
     construireArene();
@@ -83,7 +94,7 @@ static int attaquer(int cote, int a) {
     Mon *m = bMon(cote), *cible = bMon(!cote); Attaque *at = &ATT[a]; char n1[64], n2[64];
     if (m->pv <= 0) return 0;
     evMsg("%s utilise %s !", bNom(cote, n1, sizeof n1), at->nom);
-    evAjout(EV_ATT, cote, typeIdx(at->type), NULL);
+    evAjout(EV_ATT, cote, typeIdx(at->type), at->id);
     if (rand() % 100 >= at->precision) { evMsg("Mais ça rate !"); return 0; }
     if (at->puissance > 0) {
         float atq = m->atq * facteur(B.mods[cote][0]), def = cible->def * facteur(B.mods[!cote][1]);
@@ -201,6 +212,12 @@ static void combatMaj(float dt) {
     B.t += dt; B.intro += dt;
     for (int k = 0; k < 2; k++) B.pvAff[k] += (B.pvCible[k] - B.pvAff[k]) * clampf(dt * 4, 0, 1);
     if (B.attT > 0) B.attT -= dt;
+    /* les animations : celle du coup reçu au milieu de l'attaque ; « attente » quand une animation est finie */
+    if (B.attT > 0 && 1 - B.attT / 0.9f >= 0.5f && !B.coupJoue) { B.coupJoue = 1; lecteurRelancer(&B.lect[!B.attCote], bModele(!B.attCote), "coup-recu"); }
+    for (int k = 0; k < 2; k++) {
+        lecteurAvancer(&B.lect[k], dt);
+        if (lecteurFini(&B.lect[k], bModele(k)) && strcmp(lecteurNom(&B.lect[k], bModele(k)), "ko")) lecteurJouer(&B.lect[k], bModele(k), "attente");
+    }
     if (B.etat == B_INTRO || B.etat == B_SUITE) {
         if (B.iev >= B.nev) {
             if (B.etat == B_INTRO || !B.issue) { B.etat = B_MENU; B.sel = 0; B.nev = B.iev = 0; }
@@ -210,13 +227,16 @@ static void combatMaj(float dt) {
         float duree = e->type == EV_MSG ? MSG_DUREE : e->type == EV_ATT ? 0.9f : e->type == EV_PV ? 0.5f : e->type == EV_KO ? 0.7f :
                       e->type == EV_BULLE ? 0.9f : e->type == EV_SECOUE ? 0.7f : e->type == EV_PRIS || e->type == EV_RATE ? 0.5f : 0;
         if (B.tev < dt * 1.5f) {   /* le début de l'événement */
-            if (e->type == EV_ATT) { B.attCote = e->cote; B.attType = e->val; B.attT = 0.9f; }
+            if (e->type == EV_ATT) {
+                B.attCote = e->cote; B.attType = e->val; B.attT = 0.9f; B.coupJoue = 0;
+                int a = attIdx(e->txt); lecteurRelancer(&B.lect[e->cote], bModele(e->cote), a >= 0 ? animAttaque(&ATT[a]) : "attaque-physique");
+            }
             if (e->type == EV_PV) B.pvCible[e->cote] = (float)e->val;
-            if (e->type == EV_KO) B.koT[e->cote] = 0.001f;
+            if (e->type == EV_KO) { B.koT[e->cote] = 0.001f; lecteurRelancer(&B.lect[e->cote], bModele(e->cote), "ko"); }
             if (e->type == EV_BULLE) { B.bulleVisible = 1; B.bulleT = 0; }
             if (e->type == EV_RATE) { B.bulleVisible = 0; B.pris = 0; }
             if (e->type == EV_PRIS) B.pris = 2;
-            if (e->type == EV_CHANGE) { B.moi = e->val; B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; memset(B.mods[0], 0, sizeof B.mods[0]); B.koT[0] = 0; }
+            if (e->type == EV_CHANGE) { B.moi = e->val; B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; memset(B.mods[0], 0, sizeof B.mods[0]); B.koT[0] = 0; lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); }
             if (e->type == EV_CHOISIR) { B.etat = B_EQUIPE; B.selEq = premierDebout(); B.iev++; B.tev = 0; return; }
             if (e->type == EV_FIN) { B.issue = e->val; }
         }
@@ -267,22 +287,23 @@ static void combatMaj(float dt) {
     }
 }
 
+static Modele *bModele(int cote) { return &ESP[bMon(cote)->esp].modele; }
 static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
-    Mon *m = bMon(cote); Espece *e = &ESP[m->esp];
+    Mon *m = bMon(cote); Espece *e = &ESP[m->esp]; int anime = e->modele.peau;
     float s = k * e->echelle, saut = 0, flash = 0;
     if (B.etat == B_INTRO && cote == 1) s *= clampf(B.intro * 2.5f, 0, 1);
-    if (B.koT[cote] > 0) { B.koT[cote] += 1.f / 60; s *= clampf(1 - B.koT[cote] * 1.6f, 0, 1); }
+    if (B.koT[cote] > 0) { B.koT[cote] += 1.f / 60; s *= clampf(1 - (B.koT[cote] - (anime ? 1.1f : 0)) * 1.6f, 0, 1); }   /* avec squelette : il tombe d'abord */
     if (cote == 1 && (B.pris || (B.bulleVisible && B.bulleT > 0.55f))) s = 0;
     if (s <= 0.001f) return;
     V3 p = pos;
     if (B.attT > 0) {
         float u = 1 - B.attT / 0.9f;
-        if (B.attCote == cote && u > 0.15f && u < 0.55f) { float l = sinf((u - .15f) / .4f * PI); p = vlerp(pos, cote ? v3(-1.4f, 0, 1.3f) : v3(1.5f, 0, -1.4f), l * 0.35f); saut = l * 0.25f; }
+        if (B.attCote == cote && u > 0.15f && u < 0.55f && !anime) { float l = sinf((u - .15f) / .4f * PI); p = vlerp(pos, cote ? v3(-1.4f, 0, 1.3f) : v3(1.5f, 0, -1.4f), l * 0.35f); saut = l * 0.25f; }
         if (B.attCote != cote && u > 0.5f && u < 0.95f) { flash = ((int)(u * 30)) & 1; p.x += sinf(u * 70) * 0.06f; }
     }
-    p.y += saut + sinf(TEMPS * 2.4f + cote) * 0.02f;
-    float r = flash ? 3 : 1;
-    dessiner(&e->modele, m4mul(m4trans(p), m4mul(m4rotY(angle), m4echelle(v3(s, s * (1 + sinf(TEMPS * 2.4f + cote) * 0.02f), s)))), r, r, r, 1);
+    if (!anime) p.y += saut + sinf(TEMPS * 2.4f + cote) * 0.02f;
+    float r = flash ? 3 : 1, respire = anime ? 1 : 1 + sinf(TEMPS * 2.4f + cote) * 0.02f;
+    dessinerModele(&e->modele, m4mul(m4trans(p), m4mul(m4rotY(angle), m4echelle(v3(s, s * respire, s)))), &B.lect[cote], r, r, r, 1);
     dessinerOmbre(v3(pos.x, 0, pos.z), 0.55f * s);
 }
 static void combatDessiner3D(void) {
