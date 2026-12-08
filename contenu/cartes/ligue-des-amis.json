@@ -1,0 +1,725 @@
+{
+ "nom": "Ligue des Amis",
+ "largeur": 16,
+ "hauteur": 20,
+ "sol": [
+  "################",
+  "################",
+  "###cccccccccc###",
+  "###cccccccccc###",
+  "################",
+  "################",
+  "###cccccccccc###",
+  "################",
+  "################",
+  "################",
+  "###cccccccccc###",
+  "################",
+  "################",
+  "################",
+  "###cccccccccc###",
+  "################",
+  "################",
+  "################",
+  "################",
+  "################"
+ ],
+ "hauteurs": [
+  "2222222222222222",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2111111111111112",
+  "2222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "lampadaire",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "lampadaire",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "lampadaire",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "lampadaire",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "arbre": {
+   "bloque": 1
+  },
+  "lampadaire": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Champion Adrien",
+   "x": 7.0,
+   "y": 14.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Premier champion de la Ligue !",
+    "Mes Animones sont solides comme la roche."
+   ]
+  },
+  {
+   "nom": "Championne Alix",
+   "x": 8.0,
+   "y": 10.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Deuxième champion.",
+    "Mon équipe coule comme l'eau et file comme le vent."
+   ]
+  },
+  {
+   "nom": "Doyenne Garance",
+   "x": 7.0,
+   "y": 6.0,
+   "cheveux": "#ece6dc",
+   "habit": "#8c3b34",
+   "dresseur": true,
+   "texte": [
+    "Me voilà, la dernière.",
+    "Je garde la Ligue depuis plus longtemps que tu n'existes !",
+    "Montre-moi ce que vous valez, tes Animones et toi."
+   ]
+  },
+  {
+   "nom": "Doyenne Garance",
+   "x": 8.0,
+   "y": 2.0,
+   "cheveux": "#ece6dc",
+   "habit": "#8c3b34",
+   "texte": [
+    "Les trois champions t'attendent, en bas, au milieu et ici.",
+    "Soigne bien tes Animones avant de monter."
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 12.0,
+   "y": 17.0,
+   "panneau": true,
+   "texte": [
+    "Ligue des Amis.",
+    "Trois champions. Un seul chemin : vers le haut."
+   ]
+  },
+  {
+   "nom": "Docteur Ferraille",
+   "x": 10.0,
+   "y": 10.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Ha ! Le dernier Éclat de Brume était caché dans le trophée de la Ligue !",
+    "Avec lui, ma collection est complète.",
+    "Le Cœur de Brume m'attend à Brumefer..."
+   ]
+  },
+  {
+   "nom": "Rouage Rivet",
+   "x": 9.0,
+   "y": 8.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Le Docteur est occupé ! Personne ne passe !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 7,
+   "y": 19,
+   "carte": "lac-miroir",
+   "vx": 19,
+   "vy": 16
+  },
+  {
+   "x": 8,
+   "y": 19,
+   "carte": "lac-miroir",
+   "vx": 19,
+   "vy": 16
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 0,
+ "rencontres": []
+}

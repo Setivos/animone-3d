@@ -132,7 +132,7 @@ static int iconesEcrire(const char *dossier) {
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, prof);
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) { SDL_Log("icônes : framebuffer incomplet"); return 0; }
     platMkdirP(dossier); char d[600]; snprintf(d, sizeof d, "%s/", dossier); platMkdirP(d);
-    Ambiance a = ambianceDe("bourg-trefle");
+    Ambiance a = ambianceDe("bourg-trefle", "jour");
     unsigned char *px = (unsigned char *)malloc((size_t)T_ICONE * T_ICONE * 4), *ligne = (unsigned char *)malloc((size_t)T_ICONE * 4);
     int n = 0;
     for (int i = 0; i < NESP; i++) {

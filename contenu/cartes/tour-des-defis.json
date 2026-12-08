@@ -1,0 +1,287 @@
+{
+ "nom": "Tour des défis",
+ "largeur": 12,
+ "hauteur": 10,
+ "sol": [
+  "gggggggggggg",
+  "gggggccggggg",
+  "gggggccggggg",
+  "gggggccggggg",
+  "gggggccggggg",
+  "gggggccggggg",
+  "gggggccggggg",
+  "gggggccggggg",
+  "gggggccggggg",
+  "gggggggggggg"
+ ],
+ "hauteurs": [
+  "222222222222",
+  "211111111112",
+  "211111111112",
+  "211111111112",
+  "211111111112",
+  "211111111112",
+  "211111111112",
+  "211111111112",
+  "211111111112",
+  "222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "cristaux",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "cristaux",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "cristaux",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "cristaux",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "rocher": {
+   "bloque": 1
+  },
+  "stalagmite": {
+   "bloque": 1
+  },
+  "cristaux": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Veilleuse Orage",
+   "x": 7.0,
+   "y": 3.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bonjour !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 5,
+   "y": 9,
+   "carte": "chateau-des-nuages",
+   "vx": 12,
+   "vy": 1
+  }
+ ],
+ "ambiance": "grotte",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  5.0,
+  7.0
+ ]
+}

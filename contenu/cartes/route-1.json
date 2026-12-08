@@ -143,22 +143,22 @@
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 9,
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 10,
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 11,
    "y": 1
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 1
   },
@@ -173,37 +173,37 @@
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 2,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 3,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 4,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 9,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 10,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 11,
    "y": 2
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 2
   },
@@ -218,27 +218,27 @@
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 2,
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 3,
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 4,
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 10,
    "y": 3
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 11,
    "y": 3
   },
@@ -258,17 +258,17 @@
    "y": 4
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 2,
    "y": 4
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 3,
    "y": 4
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 4,
    "y": 4
   },
@@ -343,17 +343,17 @@
    "y": 7
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 5,
    "y": 7
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 6,
    "y": 7
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 7,
    "y": 7
   },
@@ -368,17 +368,17 @@
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 5,
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 6,
    "y": 8
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 7,
    "y": 8
   },
@@ -398,17 +398,17 @@
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 5,
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 6,
    "y": 9
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 7,
    "y": 9
   },
@@ -448,22 +448,22 @@
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 6,
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 7,
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 8,
    "y": 12
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 9,
    "y": 12
   },
@@ -478,22 +478,22 @@
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 6,
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 7,
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 8,
    "y": 13
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes-rares",
    "x": 9,
    "y": 13
   },
@@ -508,22 +508,22 @@
    "y": 14
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 6,
    "y": 14
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 7,
    "y": 14
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 8,
    "y": 14
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 9,
    "y": 14
   },
@@ -588,12 +588,12 @@
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 13,
    "y": 17
   },
@@ -608,22 +608,22 @@
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 10,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 11,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 13,
    "y": 18
   },
@@ -638,32 +638,32 @@
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 2,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 3,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 10,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 11,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 13,
    "y": 19
   },
@@ -678,27 +678,27 @@
    "y": 20
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 2,
    "y": 20
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 3,
    "y": 20
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 4,
    "y": 20
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 11,
    "y": 20
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 20
   },
@@ -713,17 +713,17 @@
    "y": 21
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 2,
    "y": 21
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 3,
    "y": 21
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 4,
    "y": 21
   },
@@ -738,7 +738,7 @@
    "y": 22
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 3,
    "y": 22
   },
@@ -913,8 +913,64 @@
    "y": 29
   }
  ],
+ "decors": {
+  "arbre": {
+   "bloque": 1
+  },
+  "hautes-herbes": {
+   "herbe": 1
+  },
+  "buisson": {
+   "bloque": 1
+  },
+  "fleurs-roses": {},
+  "fleurs-jaunes": {},
+  "rocher": {
+   "bloque": 1
+  },
+  "souche": {
+   "bloque": 1
+  },
+  "arbre-fleuri": {
+   "bloque": 1
+  },
+  "hautes-herbes-rares": {
+   "herbe": 1
+  },
+  "barriere": {
+   "bloque": 1
+  },
+  "panneau": {
+   "bloque": 1
+  }
+ },
  "maisons": [],
+ "entrees": [],
  "habitants": [
+  {
+   "nom": "Jules",
+   "x": 12.0,
+   "y": 5.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Hé ! Toi aussi tu cherches des Animones ?",
+    "On se fait un petit combat ?"
+   ]
+  },
+  {
+   "nom": "Inès",
+   "x": 4.0,
+   "y": 23.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Mon Mimouton est le plus câlin du monde.",
+    "Mais il sait aussi se battre, tu vas voir !"
+   ]
+  },
   {
    "nom": "Tom",
    "x": 5.0,
@@ -924,6 +980,28 @@
    "texte": [
     "J'ai cueilli trop de Baies Douces, prends-en quelques-unes !",
     "Une Baie rend des forces à un Animone fatigué."
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 6.0,
+   "y": 26.0,
+   "panneau": true,
+   "texte": [
+    "Sentier des Pâquerettes.",
+    "Au nord : le Bois des Lucioles. Au sud : Bourg-Trèfle."
+   ]
+  },
+  {
+   "nom": "Rival Kaï",
+   "x": 9.0,
+   "y": 15.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Salut ! Moi c'est Kaï. Un jour, je serai le meilleur dresseur du monde !",
+    "Et ça commence maintenant !"
    ]
   }
  ],
@@ -957,6 +1035,7 @@
    "vy": 20
   }
  ],
+ "ambiance": "jour",
  "taux": 12,
  "rencontres": [
   {

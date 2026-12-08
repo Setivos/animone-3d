@@ -1,16 +1,56 @@
 """Convertit des cartes d'Animone (format Tiled .tmj, isométrique) en cartes d'Animone 3D (contenu/cartes/*.json).
 
     python3 tools/convertir_cartes.py <dossier contenu d'Animone> bourg-trefle route-1 bois-luciole
+    python3 tools/convertir_cartes.py <dossier contenu d'Animone> --vallee      # toutes les cartes extérieures de la Vallée de Trèfle
+
+Les sols, décors et bâtiments sont repris par leur nom dans les jeux de tuiles d'Animone (tuiles/*.tsj) : le jeu 3D
+dessine chaque nom (source/decors.h) et lit dans la carte s'il bloque, s'il est une haute herbe ou s'il éclaire.
 
 Seuls les passages vers des cartes converties sont gardés, et seules les rencontres d'Animones présents dans
 contenu/animones/ (les autres sont ignorés). Les hauteurs sont calculées ici (eau en creux, bords un peu plus hauts).
 """
-import json, os, sys
+import json, os, re, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 src = sys.argv[1]
 noms = sys.argv[2:]
+if noms == ['--vallee']:      # la région 1 de monde.json : les cartes du dehors (les intérieurs ont un « parent »)
+    zones = json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))['zones']
+    noms = [z['carte'] for z in zones if z.get('region') == 1 and not z.get('parent')
+            and not z['carte'].startswith('test-') and z['carte'] != 'village-joueurs']   # le Village des Joueurs : lot 3
+
+# le sol : un caractère par nom de tuile (le même tableau dans source/carte.h, couleurSol)
+SOL_CAR = {'herbe': '.', 'herbe-fleurie': ',', 'chemin': '=', 'sable': ':', 'eau': '~', 'eau-claire': '~', 'dalles': '#',
+           'herbe-foret': 'f', 'pont': 'p', 'terre-foret': 't', 'grotte': 'g', 'cristaux-sol': 'c', 'mer': 'm', 'neige': 'n',
+           'glace': 'i', 'sable-desert': 'd', 'paves': 'P', 'terre-rouge': 'r', 'roche-volcanique': 'v', 'lave': 'l',
+           'marais': 'M', 'mousse': 'o', 'sable-ratisse': 'z', 'eau-marais': 'w', 'herbe-petales': 'h', 'pave-sombre': 'S',
+           'metal': 'x', 'rouille': 'u', 'cendre': 'e', 'herbe-morte': 'k', 'terre-noire': 'T', 'eau-sombre': 'W',
+           'neon': 'N', 'mousse-noire': 'O', 'rail': 'R'}
+EAU = set('~mwW')
+TUILES = {}
+def tuiles(source):
+    """les tuiles d'un jeu .tsj : {id: {nom, bloque, herbe, lumiere...}}"""
+    n = os.path.basename(source)
+    if n not in TUILES:
+        t = json.load(open(os.path.join(src, 'tuiles', n), encoding='utf-8'))
+        TUILES[n] = {x['id']: {q['name']: q['value'] for q in x.get('properties', [])} for x in t.get('tiles', [])}
+    return n, TUILES[n]
+def nomDecor(n):
+    """« bambou-49 » -> « bambou », « barriere-x » -> « barriere »"""
+    n = re.sub(r'(-\d+)+$', '', n)
+    return 'barriere' if n.startswith('barriere') else n
+def ambiance(nom, lignes):
+    tout = ''.join(lignes); compte = lambda cs: sum(tout.count(c) for c in cs) / max(1, len(tout))
+    if 'grotte' in nom or 'crypte' in nom or compte('gc') > .3: return 'grotte'
+    if 'volcan' in nom or compte('vle') > .3: return 'volcan'
+    if 'neige' in nom or 'gele' in nom or 'givre' in nom or compte('ni') > .3: return 'neige'
+    if 'desert' in nom or 'dune' in nom or 'oasis' in nom or compte('d') > .3: return 'desert'
+    if 'marais' in nom or compte('Mw') > .3: return 'marais'
+    if 'bois' in nom or 'foret' in nom or 'clairiere' in nom or compte('ft') > .3: return 'foret'
+    if 'plage' in nom or 'port' in nom or 'cote' in nom or compte('m') > .2: return 'mer'
+    if 'nuages' in nom: return 'nuages'
+    return 'jour'
 
 SOL = {0: '.', 1: ',', 2: '=', 3: ':', 4: '~', 5: '~', 6: '#', 7: 'f', 8: 'p', 9: 't'}   # le reste devient de l'herbe
 DECOR = {0: 'herbes', 15: 'herbes', 21: 'herbes', 1: 'arbre', 2: 'sapin', 3: 'buisson', 4: 'rocher', 5: 'fleurs-roses',
@@ -33,24 +73,36 @@ for nom in noms:
     m = json.load(open(os.path.join(src, 'cartes', nom + '.tmj'), encoding='utf-8'))
     L, H = m['width'], m['height']
     props = {p['name']: p['value'] for p in m.get('properties', [])}
+    jeux = sorted(((t['firstgid'],) + tuiles(t['source']) for t in m['tilesets']), reverse=True)
+    def tuile(g):
+        for premier, jeu, ts in jeux:
+            if g >= premier: return jeu, ts.get(g - premier, {})
+        return '', {}
     sol = m['layers'][0]['data']; dec = m['layers'][1]['data']
-    lignes = [''.join(SOL.get(sol[y * L + x] - 1, '.') if sol[y * L + x] else '.' for x in range(L)) for y in range(H)]
+    lignes = [''.join(SOL_CAR.get(tuile(sol[y * L + x])[1].get('nom'), '.') if sol[y * L + x] else '.' for x in range(L)) for y in range(H)]
     haut = []
     for y in range(H):
         r = ''
         for x in range(L):
             c = lignes[y][x]
-            r += '0' if c == '~' else ('2' if x in (0, L - 1) or y in (0, H - 1) else '1')
+            r += '0' if c in EAU else ('2' if x in (0, L - 1) or y in (0, H - 1) else '1')
         haut.append(r)
-    decor, maisons = [], []
+    decor, maisons, entrees, decors = [], [], [], {}
     for y in range(H):
         for x in range(L):
             g = dec[y * L + x]
             if not g: continue
-            if g >= 201:
-                maisons.append({'type': BATIMENTS[g - 201] if g - 201 < len(BATIMENTS) else 'maison', 'x': x - 1, 'y': y - 1})
-            elif g - 101 in DECOR:
-                decor.append({'type': DECOR[g - 101], 'x': x, 'y': y})
+            jeu, t = tuile(g)
+            if jeu == 'batiments.tsj':
+                maisons.append({'type': t.get('nom', 'maison'), 'x': x - 1, 'y': y - 1})
+            elif jeu == 'entrees.tsj':
+                entrees.append({'type': t.get('nom', 'grotte'), 'x': x, 'y': y})
+            elif jeu == 'decor.tsj' and t.get('nom'):
+                n = nomDecor(t['nom'])
+                decor.append({'type': n, 'x': x, 'y': y})
+                d = decors.setdefault(n, {})
+                for k in ('bloque', 'herbe', 'lumiere'):
+                    if t.get(k): d[k] = 1
     pnj, passages, depart = [], [], None
     for o in m['layers'][2]['objects']:
         p = {q['name']: q['value'] for q in o.get('properties', [])}
@@ -66,6 +118,12 @@ for nom in noms:
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
         elif o['type'] == 'teleport' and p.get('carte') in noms:
             passages.append({'x': int(x), 'y': int(y), 'carte': p['carte'], 'vx': p['vx'], 'vy': p['vy']})
+        elif o['type'] == 'dresseur':     # pour l'instant, un habitant qui parle (les combats de dresseurs : plus tard dans le lot 2)
+            cs = COULEURS.get(p.get('sprite', ''), ['#3a2a1a', '#c8553d'])
+            pnj.append({'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
+                        'texte': p.get('texte', 'Un combat ?').split('|')})
+        elif o['type'] == 'panneau' and p.get('texte'):
+            pnj.append({'nom': 'Panneau', 'x': x, 'y': y, 'panneau': True, 'texte': p['texte'].split('|')})
     rencontres = []
     for r in props.get('rencontres', '').split(','):
         r = r.strip().split(':')
@@ -74,7 +132,8 @@ for nom in noms:
             rencontres.append({'animone': r[0], 'min': int(a), 'max': int(b), 'poids': int(r[2])})
     rencontres += EN_PLUS.get(nom, [])
     out = {'nom': props.get('nom', nom), 'largeur': L, 'hauteur': H, 'sol': lignes, 'hauteurs': haut,
-           'decor': decor, 'maisons': maisons, 'habitants': pnj, 'passages': passages,
+           'decor': decor, 'decors': decors, 'maisons': maisons, 'entrees': entrees, 'habitants': pnj, 'passages': passages,
+           'ambiance': ambiance(nom, lignes),
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
     if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]

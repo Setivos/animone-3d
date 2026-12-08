@@ -6,9 +6,11 @@ viennent de son contenu, passés en 3D.
 
 ## Ce qu'il y a dans le prototype
 
-- **3 cartes** en 3D, reprises d'Animone : Bourg-Trèfle, Sentier des Pâquerettes (Route 1) et Bois des Lucioles.
-  Terrain en blocs avec des hauteurs, mare en creux avec de l'eau qui bouge, arbres, sapins, hautes herbes, fleurs,
-  barrières, lampadaires, maisons et laboratoire. On passe d'une carte à l'autre par les chemins.
+- **Les 31 cartes extérieures de la Vallée de Trèfle** en 3D, reprises d'Animone (lot 2) : Bourg-Trèfle, la Route 1,
+  le Bois des Lucioles, le Désert Doré, le Col des Neiges, la Grotte Scintillante, le Village Sakura, le Volcan Braise…
+  Terrain en blocs avec des hauteurs, eau (mare, mer, marais) en creux, lave, une cinquantaine de décors (arbres, cactus,
+  cristaux, bambous, statues…) et une trentaine de bâtiments dessinés d'après leur nom, entrées de grottes, panneaux à lire.
+  Chaque carte a son ambiance (forêt, grotte, neige, désert, volcan, marais, mer, nuages). On passe d'une carte à l'autre par les chemins.
 - **10 Animones** en modèles 3D (formes simples, faites en code) : Trèflin, Braisou, Bulloutre, Pioupette, Lucioly,
   Mimouton, Champichou, Zapinou, Goutelette, Galetou. Ils s'attrapent tous sur la Route 1 et au Bois des Lucioles.
 - **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte).
@@ -140,3 +142,12 @@ Le cahier des charges fixe la Porte A : **Bourg-Trèfle et 10 Animones à 30 ima
 Le scénario de test place les 10 Animones à l'image dans Bourg-Trèfle (capture `14-porte-a`) et vérifie le budget :
 environ 50 appels de dessin et 42 000 triangles, pour un budget de 300 appels et 150 000 triangles.
 Sur la console, le bouton **−** affiche les images par seconde (en vert à partir de 29) pour la mesure réelle.
+
+## Lot 2 : la Vallée de Trèfle
+
+Les cartes viennent d'Animone : `python3 tools/convertir_cartes.py <contenu d'Animone> --vallee` convertit toutes les
+cartes extérieures de la région 1 (`monde.json`). Les sols, décors et bâtiments gardent leur nom d'Animone ; la carte dit
+lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), et `source/decors.h` dessine chaque nom
+(un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 31 cartes, vérifie que chaque passage
+mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
+et prend les captures `15-desert` à `19-volcan`.

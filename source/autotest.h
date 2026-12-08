@@ -22,6 +22,20 @@ static void verifier(int ok, const char *quoi) {
 }
 static void suivante(void) { AT.etape++; AT.t = 0; }
 
+/* les cartes de la Vallée de Trèfle (lot 2), visitées une à une par les étapes 38 et 39 */
+static const char *CARTES_VALLEE[] = {"bois-des-champignons", "bois-luciole", "bourg-trefle", "champs-tournesols", "chateau-des-nuages", "clairiere-fees", "col-des-neiges", "cote-du-phare", "crypte-sables", "desert-dore", "dunebourg", "foret-de-bambous", "grotte-cristaux", "grotte-givre", "jardin-zen", "lac-cache", "lac-gele", "lac-miroir", "ligue-des-amis", "marais-brumeux", "moussebourg", "oasis-palmeraie", "plage-coquillages", "port-bleu", "route-1", "ruines-anciennes", "serres-fleuries", "tour-des-defis", "village-des-neiges", "village-sakura", "volcan-braise"};
+#define NVALLEE ((int)(sizeof CARTES_VALLEE / sizeof CARTES_VALLEE[0]))
+static struct { int i, pires[2], passagesKo; char pire[40]; } ATV;
+/* une case libre près du départ de la carte (ou de son centre) */
+static void placerLibre(void) {
+    int cx = C.aDepart ? (int)C.departX : C.L / 2, cz = C.aDepart ? (int)C.departZ : C.H / 2;
+    for (int r = 0; r < CARTE_MAX; r++) for (int dz = -r; dz <= r; dz++) for (int dx = -r; dx <= r; dx++) {
+        int x = cx + dx, z = cz + dz;
+        if ((abs(dx) != r && abs(dz) != r) || x < 0 || z < 0 || x >= C.L || z >= C.H || C.bloque[z][x] || C.herbe[z][x]) continue;
+        M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; return;
+    }
+}
+
 /* la planche des animations : une ligne par Animone, une colonne par animation (à mi-parcours) */
 static void autotestPlanche(void) {
     static const char *noms[12] = {"attente", "marche", "course", "saut-de-joie", "attaque-physique", "attaque-distance",
@@ -356,6 +370,34 @@ static int autotestMaj(float dt) {
             suivante();
         }
         break;
+    case 38: /* lot 2 : chaque carte de la Vallée se charge et tient le budget */
+        if (AT.t < dt * 1.5f) {
+            verifier(NVALLEE >= 31, "les cartes extérieures de la Vallée sont converties");
+            mondeEntrer(CARTES_VALLEE[ATV.i], 1.5f, 1.5f); placerLibre(); M.camAngle = 0.4f; CAMERA.cran = 1;
+            verifier(!strcmp(C.id, CARTES_VALLEE[ATV.i]) && C.nblocs > 0, CARTES_VALLEE[ATV.i]);
+            for (int k = 0; k < C.npass; k++) {       /* chaque passage mène à une carte qui existe */
+                char n[96]; snprintf(n, sizeof n, "cartes/%s.json", C.pass[k].carte); cJSON *j = lireJSON(n);
+                if (!j) { ATV.passagesKo++; SDL_Log("[test] %s : le passage vers « %s » ne mène nulle part", C.id, C.pass[k].carte); }
+                cJSON_Delete(j);
+            }
+        }
+        if (AT.t > 0.35f) {
+            SDL_Log("[test] %s (%dx%d, %s) : %d appels, %d triangles, %d/%d blocs", C.id, C.L, C.H, M.x > 0 ? "ok" : "?", STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs);
+            if (STATS_IMAGE.triangles > ATV.pires[1]) { ATV.pires[0] = STATS_IMAGE.appels; ATV.pires[1] = STATS_IMAGE.triangles; snprintf(ATV.pire, sizeof ATV.pire, "%s", C.id); }
+            if (STATS_IMAGE.appels > 300 || STATS_IMAGE.triangles > 150000) { char b[96]; snprintf(b, sizeof b, "budget d'une image à %s", C.id); verifier(0, b); }
+            const char *photo = !strcmp(C.id, "desert-dore") ? "15-desert" : !strcmp(C.id, "col-des-neiges") ? "16-neige" :
+                                !strcmp(C.id, "grotte-cristaux") ? "17-grotte" : !strcmp(C.id, "village-sakura") ? "18-sakura" :
+                                !strcmp(C.id, "volcan-braise") ? "19-volcan" : NULL;
+            if (photo) capture(photo);
+            if (++ATV.i < NVALLEE) AT.t = 0; else suivante();
+        }
+        break;
+    case 39:
+        SDL_Log("[test] la carte la plus lourde : %s, %d appels, %d triangles", ATV.pire, ATV.pires[0], ATV.pires[1]);
+        verifier(ATV.passagesKo == 0, "tous les passages de la Vallée mènent à une carte");
+        verifier(ATV.pires[1] <= 150000, "toutes les cartes de la Vallée tiennent le budget (150 000 triangles)");
+        mondeEntrer("bourg-trefle", 10.5f, 2.5f);
+        suivante(); break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

@@ -407,37 +407,37 @@
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 13,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 14,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 15,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 16,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 17,
    "y": 16
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 18,
    "y": 16
   },
@@ -457,37 +457,37 @@
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 13,
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 14,
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 15,
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 16,
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 17,
    "y": 17
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 18,
    "y": 17
   },
@@ -512,37 +512,37 @@
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 13,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 14,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 15,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 16,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 17,
    "y": 18
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 18,
    "y": 18
   },
@@ -567,37 +567,37 @@
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 12,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 13,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 14,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 15,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 16,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 17,
    "y": 19
   },
   {
-   "type": "herbes",
+   "type": "hautes-herbes",
    "x": 18,
    "y": 19
   },
@@ -737,6 +737,33 @@
    "y": 21
   }
  ],
+ "decors": {
+  "arbre": {
+   "bloque": 1
+  },
+  "fleurs-roses": {},
+  "panneau": {
+   "bloque": 1
+  },
+  "fleurs-jaunes": {},
+  "buisson": {
+   "bloque": 1
+  },
+  "arbre-fleuri": {
+   "bloque": 1
+  },
+  "nenuphar": {},
+  "lampadaire": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "barriere": {
+   "bloque": 1
+  },
+  "hautes-herbes": {
+   "herbe": 1
+  }
+ },
  "maisons": [
   {
    "type": "laboratoire",
@@ -759,6 +786,7 @@
    "y": 14
   }
  ],
+ "entrees": [],
  "habitants": [
   {
    "nom": "Mamie Rose",
@@ -781,6 +809,44 @@
    "texte": [
     "Tu pars à l'aventure ? Tiens, prends ces Bulles !",
     "Affaiblis un Animone sauvage avant de lui tendre une Bulle : il acceptera plus volontiers."
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 11.0,
+   "y": 1.0,
+   "panneau": true,
+   "texte": [
+    "Sentier des Pâquerettes, tout droit.",
+    "Attention aux hautes herbes : des Animones sauvages s'y cachent !"
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 3.0,
+   "y": 6.0,
+   "panneau": true,
+   "texte": [
+    "Laboratoire du Professeur Tilleul.",
+    "Entrée libre !"
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 17.0,
+   "y": 14.0,
+   "panneau": true,
+   "texte": [
+    "Nid Douillet : on y soigne les Animones fatigués."
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 3.0,
+   "y": 17.0,
+   "panneau": true,
+   "texte": [
+    "Boutique de Pistache : bulles, baies et potions."
    ]
   },
   {
@@ -820,6 +886,7 @@
    "vy": 28
   }
  ],
+ "ambiance": "jour",
  "taux": 12,
  "rencontres": [],
  "depart": [

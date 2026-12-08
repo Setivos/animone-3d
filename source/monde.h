@@ -50,9 +50,13 @@ static void parler(void) {
         Habitant *h = &C.pnj[i];
         float dx = h->x - M.x, dz = h->z - M.z, d = sqrtf(dx * dx + dz * dz);
         if (d > 1.4f || (dx * fx + dz * fz) / (d + 1e-4f) < 0.2f) continue;
-        h->angle = atan2f(-dx, -dz); M.angle = atan2f(dx, dz);
+        if (!h->panneau) h->angle = atan2f(-dx, -dz);
+        M.angle = atan2f(dx, dz);
         M.nlignes = 0; M.ligne = 0;
-        for (int k = 0; k < h->ntexte; k++) { char b[220]; snprintf(b, sizeof b, "%s : %s", h->nom, h->texte[k]); dire(b); }
+        for (int k = 0; k < h->ntexte; k++) {   /* un panneau se lit tel quel ; un habitant dit son nom */
+            char b[220]; if (h->panneau) snprintf(b, sizeof b, "%s", h->texte[k]); else snprintf(b, sizeof b, "%s : %s", h->nom, h->texte[k]);
+            dire(b);
+        }
         M.soigneApres = h->soigne;
         return;
     }

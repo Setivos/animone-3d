@@ -1,0 +1,1346 @@
+{
+ "nom": "Crypte des Sables",
+ "largeur": 22,
+ "hauteur": 22,
+ "sol": [
+  "PrPPPPPPPPP#PPPPPPPPPP",
+  "rrrPPPPPPPP#PPPPPPPPPP",
+  "rPrrPPPPPPP#PPPPPPPPPP",
+  "rrrPPPPPPPP#PPPPPPPPPP",
+  "PrPPPPPPPPP#PPPPPPPPPP",
+  "PPPPPPPPPPP#PPPPPPPPPP",
+  "PPPPPPPPPPP#PPPrPPPPPP",
+  "PPPPPPPPPPP#PPrrrPPPPP",
+  "PPPPPPPPPPP#PPPrPPPPPP",
+  "PPPrPPPPPPP#PPPPPPPPPP",
+  "PrPrPrPPPPP#PPPPPPPPPP",
+  "PrPrrrPPPPP#rPPPPPPPPP",
+  "rrrrrrrPPPrrPrPPPrrrPP",
+  "PrrrrrPPPPPrrPPPPPrPPP",
+  "PrrrrrPPPPPPrPPPPPPPPP",
+  "PPPrPPPPPPPPPPPPPPPPPP",
+  "PPPrPPPPPPPPPPPPPPPPPP",
+  "PrrrrrPPPPPPPPPPPPPrPP",
+  "PrrrPPPPPPPPPPPPPrPrPr",
+  "rPrrPrrPPPPPPPPPPPrPPr",
+  "PPrrPrPPPPPPPPPPrrrPrr",
+  "PrrrrrPPPPPPPPPPPrPrrr"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "statue",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "statue",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "stalagmite",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "statue",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "herbes-desert",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "statue",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "statue",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "herbes-desert",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "statue",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "statue",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "statue",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "herbes-desert",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "statue",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "statue",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "statue",
+   "x": 12,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "statue",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "colonne",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "colonne",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "statue",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "statue",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "colonne",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "colonne",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "statue",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "statue",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "statue",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "herbes-desert",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "statue",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "statue",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "colonne",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "colonne",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "colonne",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "colonne",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "statue",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "herbes-desert",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 21
+  }
+ ],
+ "decors": {
+  "rocher": {
+   "bloque": 1
+  },
+  "colonne": {
+   "bloque": 1
+  },
+  "herbes-desert": {
+   "herbe": 1
+  },
+  "statue": {
+   "bloque": 1
+  },
+  "stalagmite": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [
+  {
+   "type": "sortie",
+   "x": 11,
+   "y": 0
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "Dresseur Camille",
+   "x": 7.0,
+   "y": 11.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "dresseur": true,
+   "texte": [
+    "Toi aussi tu veux devenir le meilleur ?",
+    "Alors montre-moi ça !"
+   ]
+  },
+  {
+   "nom": "Botaniste Anna",
+   "x": 7.0,
+   "y": 2.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Je parie que mon équipe est plus mignonne que la tienne !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "ruines-anciennes",
+   "vx": 18,
+   "vy": 32
+  }
+ ],
+ "ambiance": "grotte",
+ "taux": 13,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  11.0
+ ]
+}
