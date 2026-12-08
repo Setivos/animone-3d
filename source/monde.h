@@ -26,8 +26,11 @@ static void dire(const char *s) {
 }
 static void infoBreve(const char *s) { snprintf(M.info, sizeof M.info, "%s", s); M.infoT = 2.5f; }
 
+static void promeneursPlacer(float jx, float jz); static void promeneursMaj(float dt); static void promeneursDessiner(void);
 static void mondeEntrer(const char *carte, float x, float z) {
+    static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
     if (strcmp(C.id, carte) && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
+    if (strcmp(promCarte, C.id)) { promeneursPlacer(x, z); snprintf(promCarte, sizeof promCarte, "%s", C.id); }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
     M.ntrace = 0; M.suiv = v3(x, hauteurSol(x, z), z + 0.8f); M.banniere = 3.0f; M.pasSansRencontre = 2;
@@ -120,6 +123,7 @@ static void mondeMaj(float dt) {
         M.marche += dt * (M.course ? 15 : 11); M.vitesse = v;
     } else { M.marche = 0; M.vitesse = 0; M.course = 0; }
     M.y = physHauteur(M.y, M.x, M.z, dt);
+    promeneursMaj(dt);
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
         int t = premierDebout(); Modele *mo = &ESP[P.equipe[t < 0 ? 0 : t].esp].modele;
         lecteurJouer(&M.suivLect, mo, M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
@@ -160,6 +164,7 @@ static void mondeDessiner3D(void) {
     scene3D(vue, proj, oeil, a);
     dessinerCarte();
     dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
+    promeneursDessiner();
     int t = premierDebout(); if (t < 0) t = 0;
     if (P.n) {
         Espece *e = &ESP[P.equipe[t].esp]; float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
@@ -225,3 +230,4 @@ static void mondeDessiner2D(void) {
         if (M.menuEquipe) texteC("A : mettre en tête    B : retour", ECR_L / 2, y + n * 64 * ECH + 2 * ECH, 18 * ECH, C4(0x6d6077, 1));
     }
 }
+#include "promeneurs.h"

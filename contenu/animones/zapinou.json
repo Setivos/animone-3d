@@ -1,0 +1,235 @@
+{
+ "numero": 13,
+ "id": "zapinou",
+ "nom": "Zapinou",
+ "types": [
+  "etincelle"
+ ],
+ "description": "Sa houppette crépite quand on le caresse. Il range des graines dans ses joues.",
+ "stats": {
+  "pv": 38,
+  "atq": 46,
+  "def": 36,
+  "vit": 66
+ },
+ "capture": 190,
+ "xp": 54,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "frisson"
+  },
+  {
+   "niveau": 6,
+   "id": "petite-decharge"
+  },
+  {
+   "niveau": 11,
+   "id": "lueur"
+  },
+  {
+   "niveau": 16,
+   "id": "eclair-petillant"
+  }
+ ],
+ "echelle": 0.9,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.25,
+    0.27,
+    0.23
+   ],
+   "couleur": "#f6d13a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0.16
+   ],
+   "taille": [
+    0.16,
+    0.19,
+    0.1
+   ],
+   "couleur": "#fff1b0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.7,
+    0.04
+   ],
+   "taille": [
+    0.27,
+    0.25,
+    0.24
+   ],
+   "couleur": "#f6d13a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.15,
+    0.64,
+    0.22
+   ],
+   "taille": [
+    0.07,
+    0.06,
+    0.04
+   ],
+   "couleur": "#ff9a76",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.1,
+    0.73,
+    0.24
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.034999999999999996
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.112,
+    0.755,
+    0.27
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.3,
+    0.82,
+    -0.02
+   ],
+   "taille": [
+    0.09,
+    0.26,
+    0.07
+   ],
+   "couleur": "#2c3e6e",
+   "rot": [
+    0,
+    0,
+    -55
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    1.0,
+    0.02
+   ],
+   "taille": [
+    0.1,
+    0.22,
+    0.1
+   ],
+   "couleur": "#ffe14d",
+   "lumineux": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.09,
+    0.95,
+    0
+   ],
+   "taille": [
+    0.07,
+    0.16,
+    0.07
+   ],
+   "couleur": "#ffe14d",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true,
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.22,
+    0.36,
+    0.12
+   ],
+   "taille": [
+    0.07,
+    0.09,
+    0.07
+   ],
+   "couleur": "#9cc8ff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.1,
+    0.06,
+    0.05
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.11
+   ],
+   "couleur": "#e0b52c",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    -0.26
+   ],
+   "taille": [
+    0.08,
+    0.16,
+    0.08
+   ],
+   "couleur": "#2c3e6e",
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  }
+ ]
+}

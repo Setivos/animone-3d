@@ -1,0 +1,228 @@
+{
+ "numero": 9,
+ "id": "mimouton",
+ "nom": "Mimouton",
+ "types": [
+  "douceur"
+ ],
+ "description": "Sa laine est si moelleuse qu'on a envie de s'y endormir. Il bêle quand il a sommeil.",
+ "stats": {
+  "pv": 54,
+  "atq": 40,
+  "def": 48,
+  "vit": 36
+ },
+ "capture": 190,
+ "xp": 52,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "calinou"
+  },
+  {
+   "niveau": 6,
+   "id": "regard-mignon"
+  },
+  {
+   "niveau": 10,
+   "id": "roule-boule"
+  },
+  {
+   "niveau": 17,
+   "id": "ronron"
+  }
+ ],
+ "echelle": 1.0,
+ "squelette": "quadrupede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    -0.02
+   ],
+   "taille": [
+    0.36,
+    0.3,
+    0.42
+   ],
+   "couleur": "#fbe3ea"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.18,
+    0.5,
+    0.12
+   ],
+   "taille": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "couleur": "#fff1f4",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.6,
+    -0.18
+   ],
+   "taille": [
+    0.24,
+    0.2,
+    0.24
+   ],
+   "couleur": "#fff1f4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.74,
+    0.36
+   ],
+   "taille": [
+    0.2,
+    0.21,
+    0.19
+   ],
+   "couleur": "#fbd2dc"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.9,
+    0.34
+   ],
+   "taille": [
+    0.18,
+    0.1,
+    0.16
+   ],
+   "couleur": "#fff1f4"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.08,
+    0.77,
+    0.51
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.034999999999999996
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.092,
+    0.795,
+    0.54
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.21,
+    0.76,
+    0.34
+   ],
+   "taille": [
+    0.13,
+    0.06,
+    0.07
+   ],
+   "couleur": "#f59bb2",
+   "rot": [
+    0,
+    20,
+    -35
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.17,
+    0.92,
+    0.3
+   ],
+   "taille": [
+    0.06,
+    0.07,
+    0.06
+   ],
+   "couleur": "#ff8fb0",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.17,
+    0.12,
+    0.22
+   ],
+   "taille": [
+    0.06,
+    0.2,
+    0.06
+   ],
+   "couleur": "#b06a7d",
+   "miroir": true
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.17,
+    0.12,
+    -0.22
+   ],
+   "taille": [
+    0.06,
+    0.2,
+    0.06
+   ],
+   "couleur": "#b06a7d",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.5,
+    -0.46
+   ],
+   "taille": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "couleur": "#fff1f4"
+  }
+ ]
+}

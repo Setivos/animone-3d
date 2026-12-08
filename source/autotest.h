@@ -1,7 +1,7 @@
 /* autotest.h — un scénario qui joue tout seul et vérifie le jeu (ANIMONE3D_TEST=base) ; captures dans ANIMONE3D_CAPTURES */
 #pragma once
 
-static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; int dansMur; float x0, z0; int vuAttaque, vuCoup, vuKo, planche; Mesh cache; } AT;
+static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; int dansMur; float x0, z0; int vuAttaque, vuCoup, vuKo, planche; Mesh cache; float prom[12][2]; } AT;
 
 /* la capture se fait à la fin de l'image (voir main.c) */
 static void capture(const char *nom) { snprintf(AT.attente, sizeof AT.attente, "%s", nom); }
@@ -28,13 +28,13 @@ static void autotestPlanche(void) {
                                    "attaque-statut", "coup-recu", "ko", "entree-combat", "sortie-bulle", "calin"};
     Ambiance a = C.amb;
     glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-    V3 oeil = v3(5.5f, 3.4f, 12.5f), cible = v3(5.5f, 2.2f, 0);
+    V3 oeil = v3(5.5f, 3.3f, 12.5f), cible = v3(5.5f, 2.9f, 0);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
-    for (int i = 0; i < NESP && i < 5; i++) for (int k = 0; k < 12; k++) {
+    for (int i = 0; i < NESP && i < 10; i++) for (int k = 0; k < 12; k++) {
         Modele *m = &ESP[i].modele; Lecteur l = lecteurNeuf(); l.anim = modeleAnimIdx(m, noms[k]);
         l.t = l.anim >= 0 ? m->anims[l.anim].duree * (k == 8 ? 1.0f : 0.4f) : 0;
-        V3 p = v3(k * 1.0f, (4 - i) * 1.15f, 0);
-        dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.62f, .62f, .62f)))), &l, 0, 1, 1, 1, 1);
+        V3 p = v3(k * 1.0f, (9 - i) * 0.62f, 0);
+        dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.36f, .36f, .36f)))), &l, 0, 1, 1, 1, 1);
     }
 }
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
@@ -321,6 +321,41 @@ static int autotestMaj(float dt) {
                  && regleXpGagnee(60, 5, 5, 1, 1) == 43 && regleCapture(10, 10, 255, 1) > 0.41f,
                  "les formules partagées donnent les mêmes nombres qu'Animone 2D");
         suivante(); break; }
+    case 36: /* Porte A : Bourg-Trèfle et ses 10 Animones en liberté */
+        if (AT.t < dt * 1.5f) {
+            verifier(NESP == 10, "les 10 Animones du prototype sont là");
+            int ok = 1; for (int i = 0; i < NESP; i++) ok &= ESP[i].modele.mesh.n > 0 && ESP[i].modele.peau && ESP[i].modele.nlod == 2 && ESP[i].image.tex;
+            verifier(ok, "chacun a son modèle 3D, son squelette, ses niveaux de détail et son image 2D");
+            mondeEntrer("route-1", 8.5f, 20.5f); mondeEntrer("bourg-trefle", 10.5f, 2.5f);   /* on revient : les promeneurs sont replacés */
+            verifier(NPROM == 10, "10 Animones se promènent à Bourg-Trèfle");
+            for (int i = 0; i < NPROM; i++) { AT.prom[i][0] = PROM[i].x; AT.prom[i][1] = PROM[i].z; }
+            M.camAngle = PI; CAMERA.cran = 2;
+        }
+        if (AT.t > 6) {
+            int bouge = 0, libres = 1;
+            for (int i = 0; i < NPROM; i++) {
+                if (fabsf(PROM[i].x - AT.prom[i][0]) + fabsf(PROM[i].z - AT.prom[i][1]) > 0.5f) bouge++;
+                libres &= !caseMur((int)floorf(PROM[i].x), (int)floorf(PROM[i].z), 0) && !C.herbe[(int)floorf(PROM[i].z)][(int)floorf(PROM[i].x)];
+            }
+            verifier(bouge >= 5, "ils se promènent (la moitié au moins a bougé en 6 s)");
+            verifier(libres, "aucun n'est dans un mur ni dans les hautes herbes");
+            /* on les range devant la caméra pour la photo et le budget : les 10 à la fois */
+            for (int i = 0; i < NPROM; i++) { PROM[i].x = 6.5f + (i % 5) * 1.6f; PROM[i].z = 5.4f + (i / 5) * 1.6f; PROM[i].pause = 10; PROM[i].angle = 0; }
+            M.x = 9.7f; M.z = 11.6f; M.y = hauteurSol(M.x, M.z); M.camAngle = 0; CAMERA.cran = 2;
+            suivante();
+        }
+        break;
+    case 37:
+        if (fabsf(AT.t - 0.2f) < dt * 0.5f) IN.mesures = 1;            /* le bouton « - » : les mesures s'affichent */
+        if (fabsf(AT.t - 0.5f) < dt * 0.5f) {
+            verifier(MESURES && IPS > 0, "les mesures (images par seconde) s'affichent avec le bouton « - »");
+            capture("14-porte-a");
+            SDL_Log("[test] Porte A, les 10 Animones à l'image : %d appels de dessin, %d triangles, %d/%d blocs",
+                    STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs);
+            verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "Porte A : budget d'une image avec les 10 Animones (300 appels, 150 000 triangles)");
+            suivante();
+        }
+        break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

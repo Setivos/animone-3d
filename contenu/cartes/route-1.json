@@ -966,6 +966,24 @@
    "poids": 35
   },
   {
+   "animone": "mimouton",
+   "min": 2,
+   "max": 4,
+   "poids": 30
+  },
+  {
+   "animone": "champichou",
+   "min": 3,
+   "max": 5,
+   "poids": 20
+  },
+  {
+   "animone": "zapinou",
+   "min": 3,
+   "max": 5,
+   "poids": 15
+  },
+  {
    "animone": "trefflin",
    "min": 3,
    "max": 4,

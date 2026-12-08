@@ -1,0 +1,218 @@
+{
+ "numero": 15,
+ "id": "champichou",
+ "nom": "Champichou",
+ "types": [
+  "feuille"
+ ],
+ "description": "Il se cache parmi les vrais champignons et se met à rire quand on le trouve.",
+ "stats": {
+  "pv": 52,
+  "atq": 44,
+  "def": 54,
+  "vit": 30
+ },
+ "capture": 190,
+ "xp": 60,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "regard-mignon"
+  },
+  {
+   "niveau": 7,
+   "id": "feuille-volante"
+  },
+  {
+   "niveau": 12,
+   "id": "goutte-venin"
+  },
+  {
+   "niveau": 16,
+   "id": "pollen-piquant"
+  },
+  {
+   "niveau": 18,
+   "id": "ronron"
+  }
+ ],
+ "echelle": 0.9,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "taille": [
+    0.22,
+    0.24,
+    0.2
+   ],
+   "couleur": "#5ea14a"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.62,
+    0.02
+   ],
+   "taille": [
+    0.24,
+    0.22,
+    0.22
+   ],
+   "couleur": "#f6dfb8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.09,
+    0.64,
+    0.2
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.034999999999999996
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.102,
+    0.665,
+    0.23
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.86,
+    0
+   ],
+   "taille": [
+    0.42,
+    0.2,
+    0.42
+   ],
+   "couleur": "#d9542e"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.2,
+    0.94,
+    0.18
+   ],
+   "taille": [
+    0.07,
+    0.04,
+    0.07
+   ],
+   "couleur": "#fff6e8",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    1.02,
+    -0.05
+   ],
+   "taille": [
+    0.08,
+    0.04,
+    0.08
+   ],
+   "couleur": "#fff6e8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.3,
+    0.86,
+    -0.12
+   ],
+   "taille": [
+    0.06,
+    0.04,
+    0.07
+   ],
+   "couleur": "#fff6e8",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.26,
+    1.0,
+    0
+   ],
+   "taille": [
+    0.14,
+    0.05,
+    0.09
+   ],
+   "couleur": "#4f9a3c",
+   "rot": [
+    0,
+    0,
+    35
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.24,
+    0.38,
+    0.06
+   ],
+   "taille": [
+    0.06,
+    0.12,
+    0.06
+   ],
+   "couleur": "#5ea14a",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.1,
+    0.06,
+    0.06
+   ],
+   "taille": [
+    0.08,
+    0.06,
+    0.11
+   ],
+   "couleur": "#3f7a33",
+   "miroir": true
+  }
+ ]
+}

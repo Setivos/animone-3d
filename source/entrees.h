@@ -5,6 +5,7 @@ typedef struct {
     float mx, my;            /* se déplacer (-1..1) */
     float cam;               /* tourner la caméra (-1..1) */
     int a, b, menu;          /* appuyés à cette image */
+    int mesures;             /* afficher/cacher les mesures (images par seconde, dessin) : bouton « - » ou F3 */
     int haut, bas, gauche, droite;   /* flèches appuyées à cette image (menus) */
     int tap; float tx, ty;   /* un toucher bref à cette image (pixels) */
     int zoom, recentrer;     /* caméra : changer de cran de zoom, revenir derrière le joueur (appuyés à cette image) */
@@ -12,6 +13,7 @@ typedef struct {
     int quitter;
 } Entrees;
 static Entrees IN;
+static int MESURES; static float IPS;     /* les mesures à l'écran (main.c, mesuresDessiner) */
 static SDL_GameController *MANETTE;
 static int AUTOTEST;         /* un scénario de test joue à la place du joueur */
 
@@ -38,6 +40,7 @@ static void entreesEvenement(SDL_Event *e) {
         case SDLK_AC_BACK: IN.b = 1; break;
         case SDLK_c: IN.recentrer = 1; break;
         case SDLK_r: IN.zoom = 1; break;
+        case SDLK_F3: IN.mesures = 1; break;
         }
         break;
     case SDL_CONTROLLERDEVICEADDED: if (!MANETTE) MANETTE = SDL_GameControllerOpen(e->cdevice.which); break;
@@ -47,6 +50,7 @@ static void entreesEvenement(SDL_Event *e) {
     case SDL_CONTROLLERBUTTONDOWN:
         switch (e->cbutton.button) {
         case SDL_CONTROLLER_BUTTON_A: IN.a = 1; break;
+        case SDL_CONTROLLER_BUTTON_BACK: IN.mesures = 1; break;
         case SDL_CONTROLLER_BUTTON_RIGHTSTICK: IN.zoom = 1; break;
         case SDL_CONTROLLER_BUTTON_B: IN.b = 1; break;
         case SDL_CONTROLLER_BUTTON_START: case SDL_CONTROLLER_BUTTON_X: IN.menu = 1; break;
@@ -100,7 +104,7 @@ static void entreesEvenement(SDL_Event *e) {
 /* au début de chaque image */
 static void entreesDebut(void) {
     IN.a = IN.b = IN.menu = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0;
-    IN.zoom = IN.recentrer = 0;
+    IN.zoom = IN.recentrer = IN.mesures = 0;
 }
 /* après les événements : les commandes « tenues » */
 static void entreesTenues(void) {

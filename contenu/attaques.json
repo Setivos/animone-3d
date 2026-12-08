@@ -164,5 +164,65 @@
   "puissance": 65,
   "precision": 100,
   "description": "Un éclair qui crépite."
+ },
+ {
+  "id": "roule-boule",
+  "nom": "Roulé-Boulé",
+  "type": "douceur",
+  "puissance": 60,
+  "precision": 95,
+  "description": "Roule en boule sur l'adversaire."
+ },
+ {
+  "id": "ronron",
+  "nom": "Ronron",
+  "type": "douceur",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un petit somme qui requinque.",
+  "effet": "soin"
+ },
+ {
+  "id": "goutte-venin",
+  "nom": "Goutte de Venin",
+  "type": "feuille",
+  "puissance": 0,
+  "precision": 90,
+  "description": "Une sève qui rend tout barbouillé.",
+  "effet": "poison"
+ },
+ {
+  "id": "pollen-piquant",
+  "nom": "Pollen Piquant",
+  "type": "feuille",
+  "puissance": 50,
+  "precision": 95,
+  "description": "Du pollen qui gratte et empoisonne un peu.",
+  "effet": "poison"
+ },
+ {
+  "id": "carapace",
+  "nom": "Carapace",
+  "type": "caillou",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Se durcit comme un galet.",
+  "effet": "def+"
+ },
+ {
+  "id": "jet-de-gravier",
+  "nom": "Jet de Gravier",
+  "type": "caillou",
+  "puissance": 45,
+  "precision": 95,
+  "description": "Lance quelques petits cailloux."
+ },
+ {
+  "id": "eboulis",
+  "nom": "Éboulis",
+  "type": "caillou",
+  "puissance": 70,
+  "precision": 90,
+  "description": "Fait dégringoler des pierres."
  }
 ]

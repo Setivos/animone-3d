@@ -1,0 +1,184 @@
+{
+ "numero": 16,
+ "id": "goutelette",
+ "nom": "Goutelette",
+ "types": [
+  "onde"
+ ],
+ "description": "Une goutte de rosée qui a pris vie un matin de printemps. Elle adore les flaques.",
+ "stats": {
+  "pv": 44,
+  "atq": 40,
+  "def": 44,
+  "vit": 54
+ },
+ "capture": 190,
+ "xp": 58,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 1,
+   "id": "calinou"
+  },
+  {
+   "niveau": 8,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 14,
+   "id": "ronron"
+  },
+  {
+   "niveau": 20,
+   "id": "plongeon"
+  }
+ ],
+ "echelle": 0.85,
+ "squelette": "bipede",
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.34,
+    0
+   ],
+   "taille": [
+    0.3,
+    0.32,
+    0.28
+   ],
+   "couleur": "#5fb4f5"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.62,
+    0
+   ],
+   "taille": [
+    0.21,
+    0.24,
+    0.2
+   ],
+   "couleur": "#5fb4f5"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.86,
+    -0.02
+   ],
+   "taille": [
+    0.09,
+    0.2,
+    0.09
+   ],
+   "couleur": "#7cc6ff",
+   "rot": [
+    -15,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.1,
+    0.72,
+    0.06
+   ],
+   "taille": [
+    0.06,
+    0.08,
+    0.05
+   ],
+   "couleur": "#d4f0ff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.3,
+    0.14
+   ],
+   "taille": [
+    0.2,
+    0.2,
+    0.15
+   ],
+   "couleur": "#a9dcff"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.09,
+    0.52,
+    0.23
+   ],
+   "taille": [
+    0.05,
+    0.06,
+    0.034999999999999996
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.102,
+    0.545,
+    0.26
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.28,
+    0.3,
+    0.06
+   ],
+   "taille": [
+    0.08,
+    0.12,
+    0.07
+   ],
+   "couleur": "#5fb4f5",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.12,
+    0.04,
+    0.04
+   ],
+   "taille": [
+    0.09,
+    0.05,
+    0.11
+   ],
+   "couleur": "#3f95db",
+   "miroir": true
+  }
+ ]
+}
