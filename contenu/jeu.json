@@ -1,0 +1,11 @@
+{
+ "_aide": "Le début de la partie : la carte de départ, les 3 Animones au choix, leur niveau, les Bulles données.",
+ "depart": {
+  "carte": "bourg-trefle",
+  "animones": ["trefflin", "braisou", "bulloutre"],
+  "niveau": 5,
+  "bulles": 10,
+  "texte": ["Bienvenue à Bourg-Trèfle !", "Les hautes herbes de la Route 1, au nord, cachent des Animones sauvages.", "Si ton équipe est fatiguée, va voir Mamie Rose près de la mare."]
+ },
+ "joueur": {"cheveux": "#6b3b1f", "habit": "#4f7d3c", "pantalon": "#4a3a2a"}
+}

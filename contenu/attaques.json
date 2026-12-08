@@ -1,0 +1,168 @@
+[
+ {
+  "id": "bousculade",
+  "nom": "Bousculade",
+  "type": "douceur",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Une petite poussée toute ronde."
+ },
+ {
+  "id": "calinou",
+  "nom": "Câlinou",
+  "type": "douceur",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un câlin qui fait baisser la garde.",
+  "effet": "def-"
+ },
+ {
+  "id": "etincelette",
+  "nom": "Étincelette",
+  "type": "flamme",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Une toute petite flammèche."
+ },
+ {
+  "id": "souffle-chaud",
+  "nom": "Souffle Chaud",
+  "type": "flamme",
+  "puissance": 60,
+  "precision": 100,
+  "description": "Un souffle tiède et piquant."
+ },
+ {
+  "id": "queue-brasier",
+  "nom": "Queue Brasier",
+  "type": "flamme",
+  "puissance": 75,
+  "precision": 95,
+  "description": "Un coup de queue enflammée."
+ },
+ {
+  "id": "regard-mignon",
+  "nom": "Regard Mignon",
+  "type": "douceur",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Si mignon que l'adversaire n'ose plus attaquer fort.",
+  "effet": "atq-"
+ },
+ {
+  "id": "feuille-volante",
+  "nom": "Feuille Volante",
+  "type": "feuille",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Lance une feuille qui tourbillonne."
+ },
+ {
+  "id": "racine-caline",
+  "nom": "Racine Câline",
+  "type": "feuille",
+  "puissance": 50,
+  "precision": 100,
+  "description": "Puise un peu d'énergie à l'adversaire.",
+  "effet": "draine"
+ },
+ {
+  "id": "pluie-de-petales",
+  "nom": "Pluie de Pétales",
+  "type": "feuille",
+  "puissance": 65,
+  "precision": 100,
+  "description": "Une averse de pétales parfumés."
+ },
+ {
+  "id": "pistolet-a-bulles",
+  "nom": "Pistolet à Bulles",
+  "type": "onde",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Des bulles qui éclatent en chatouillant."
+ },
+ {
+  "id": "vaguelette",
+  "nom": "Vaguelette",
+  "type": "onde",
+  "puissance": 60,
+  "precision": 100,
+  "description": "Une petite vague bien placée."
+ },
+ {
+  "id": "plongeon",
+  "nom": "Plongeon",
+  "type": "onde",
+  "puissance": 75,
+  "precision": 95,
+  "description": "Plonge et ressort en éclaboussant."
+ },
+ {
+  "id": "picore",
+  "nom": "Picoré",
+  "type": "brise",
+  "puissance": 35,
+  "precision": 100,
+  "description": "Un petit coup de bec."
+ },
+ {
+  "id": "rafale",
+  "nom": "Rafale",
+  "type": "brise",
+  "puissance": 55,
+  "precision": 100,
+  "description": "Un coup de vent soudain."
+ },
+ {
+  "id": "plumes-dansantes",
+  "nom": "Plumes Dansantes",
+  "type": "brise",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Une danse qui donne du courage.",
+  "effet": "atq+"
+ },
+ {
+  "id": "vol-plane",
+  "nom": "Vol Plané",
+  "type": "brise",
+  "puissance": 75,
+  "precision": 95,
+  "description": "Fond sur l'adversaire depuis le ciel."
+ },
+ {
+  "id": "petite-decharge",
+  "nom": "Petite Décharge",
+  "type": "etincelle",
+  "puissance": 40,
+  "precision": 100,
+  "description": "Un picotement électrique."
+ },
+ {
+  "id": "lueur",
+  "nom": "Lueur",
+  "type": "etincelle",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Une lumière qui éblouit l'adversaire.",
+  "effet": "atq-"
+ },
+ {
+  "id": "frisson",
+  "nom": "Frisson",
+  "type": "etincelle",
+  "puissance": 0,
+  "precision": 100,
+  "description": "Un frisson qui ralentit l'adversaire.",
+  "effet": "vit-"
+ },
+ {
+  "id": "eclair-petillant",
+  "nom": "Éclair Pétillant",
+  "type": "etincelle",
+  "puissance": 65,
+  "precision": 100,
+  "description": "Un éclair qui crépite."
+ }
+]

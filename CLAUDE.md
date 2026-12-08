@@ -1,0 +1,20 @@
+# CLAUDE.md — Animone 3D
+
+Prototype d'Animone en **3D complète** (choix de steve, 2026-12-08) pour **Switch (homebrew .nro)**, **Android (.apk)** et PC (tests).
+Tout est écrit **en français** : code, commentaires, noms de fichiers, messages de commit, textes du jeu.
+
+## Règles
+
+- C + SDL2 + **OpenGL ES 2** (le même code de dessin partout). Une seule unité de compilation : `source/main.c` inclut les `.h`.
+- Le prototype **embarque son contenu** (romfs du .nro, assets de l'APK, `contenu/` sur PC) : pas encore de NAS.
+  Le branchement au NAS d'Animone viendra quand le prototype marchera (comme dans Animone : rien dans le .nro, tout depuis le NAS).
+- Les données viennent d'Animone (`Setivos/animone`, dossier `contenu/`) : `tools/convertir_cartes.py` et `tools/modeles.py`.
+- Les modèles 3D sont des formes simples décrites en JSON (`modele` dans `contenu/animones/*.json`) : de vrais modèles pourront les remplacer.
+- Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
+- L'APK est signée avec `android/debug.keystore` (clé de test, mot de passe « android ») pour s'installer par-dessus l'ancienne.
+
+## Après une modification
+
+1. `tools/test_pc.sh base` : compile la version PC et joue le scénario (doit finir par « 0 erreur(s) ») ; regarder les captures dans `/tmp/animone3d`.
+2. Ajouter une étape au scénario (`source/autotest.h`) pour toute nouvelle fonction.
+3. Mettre à jour `README.md`.

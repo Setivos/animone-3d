@@ -1,0 +1,60 @@
+name: Tests (version PC)
+
+# Le scénario « base » joué sur la version PC, dans un écran virtuel (Xvfb + Mesa, OpenGL ES 2 sans carte graphique).
+# Lancé sur chaque pull request, et par « Compiler Animone 3D » avant le .nro et l'APK.
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: Scénario de test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils (SDL2, OpenGL ES, Xvfb)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q libsdl2-dev libgles-dev libegl-dev xvfb python3-pil
+      - name: Vérifier le contenu (JSON valide)
+        run: |
+          python3 - <<'PY'
+          import json, glob, sys
+          bad = 0
+          for f in glob.glob('contenu/**/*.json', recursive=True):
+              try: json.load(open(f, encoding='utf-8'))
+              except Exception as e: print('ERREUR', f, e); bad = 1
+          sys.exit(bad)
+          PY
+      - name: Jouer le scénario « base »
+        run: tools/test_pc.sh base
+      - name: Captures en PNG
+        if: always()
+        run: |
+          mkdir -p captures
+          python3 -c "
+          import glob, os
+          from PIL import Image
+          for f in glob.glob('/tmp/animone3d/*.bmp'): Image.open(f).save('captures/' + os.path.basename(f)[:-4] + '.png')
+          "
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: captures/
+          retention-days: 7
+
+  switch:
+    name: Le .nro se compile (Switch)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler le .nro (sans le publier)
+        run: |
+          make -j"$(nproc)" APP_VERSION=0.1.essai
+          ls -la *.nro

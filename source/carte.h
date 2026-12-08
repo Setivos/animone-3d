@@ -1,0 +1,320 @@
+/* carte.h — une carte (contenu/cartes/<nom>.json) : terrain en blocs, eau, décors, maisons, habitants, passages */
+#pragma once
+
+#define MAX_DECOR 600
+#define MAX_PNJ 16
+#define MAX_PASS 12
+#define MAX_RENC 12
+#define CARTE_MAX 64
+typedef struct { char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne; Mesh corps; } Habitant;
+typedef struct { int x, y; char carte[40]; int vx, vy; } Passage;
+typedef struct { int esp, min, max, poids; } Rencontre;
+typedef struct {
+    char id[40], nom[48];
+    int L, H; char sol[CARTE_MAX][CARTE_MAX + 1]; signed char niv[CARTE_MAX][CARTE_MAX];
+    unsigned char bloque[CARTE_MAX][CARTE_MAX], herbe[CARTE_MAX][CARTE_MAX];
+    Habitant pnj[MAX_PNJ]; int npnj;
+    Passage pass[MAX_PASS]; int npass;
+    Rencontre renc[MAX_RENC]; int nrenc; int taux;
+    float departX, departZ; int aDepart;
+    Mesh terrain, eau, decor;
+    Ambiance amb; int lucioles;
+} Carte;
+static Carte C;
+static Mesh JAMBE, LUCIOLE;
+
+static float hauteurNiv(int n) { return n <= 0 ? -0.35f : n == 1 ? 0.f : 0.3f; }
+static float hauteurSol(float x, float z) {
+    int tx = (int)floorf(x), tz = (int)floorf(z);
+    if (tx < 0 || tz < 0 || tx >= C.L || tz >= C.H) return 0;
+    return C.sol[tz][tx] == '~' ? -0.12f : hauteurNiv(C.niv[tz][tx]);
+}
+static unsigned hache(int x, int y, int k) { unsigned h = (unsigned)x * 73856093u ^ (unsigned)y * 19349663u ^ (unsigned)k * 83492791u; h ^= h >> 13; h *= 0x5bd1e995; return h ^ (h >> 15); }
+static float hachef(int x, int y, int k) { return (hache(x, y, k) & 0xffff) / 65535.f; }
+static V3 varier(V3 c, int x, int y, float k) { float f = 1 + (hachef(x, y, 7) - 0.5f) * k; return v3(c.x * f, c.y * f, c.z * f); }
+
+static V3 couleurSol(char c) {
+    switch (c) {
+    case ',': return couleurHex("#86c95a");
+    case '=': return couleurHex("#d9b571");
+    case ':': return couleurHex("#ecd69c");
+    case '~': return couleurHex("#3d7fb8");
+    case '#': return couleurHex("#bdb6a8");
+    case 'f': return couleurHex("#4e9a3e");
+    case 't': return couleurHex("#9a7448");
+    case 'p': return couleurHex("#a8794a");
+    default: return couleurHex("#7cc24f");
+    }
+}
+
+/* ---- les personnages : corps + jambes (les jambes bougent en marchant) ---- */
+static Mesh construirePerso(V3 cheveux, V3 habit) {
+    Constr c = {0}; V3 peau = couleurHex("#f2c9a0");
+    cTronc(&c, transfo(v3(0, .5f, 0), v3(0, 0, 0), v3(1, .42f, 1)), .21f, .15f, habit, 0, 10);
+    cSphere(&c, transfo(v3(.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
+    cSphere(&c, transfo(v3(-.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
+    cSphere(&c, transfo(v3(.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
+    cSphere(&c, transfo(v3(-.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
+    cSphere(&c, transfo(v3(0, .98f, 0), v3(0, 0, 0), v3(.3f, .29f, .29f)), peau, 0, 14, 10);
+    cSphere(&c, transfo(v3(0, 1.06f, -.04f), v3(0, 0, 0), v3(.32f, .27f, .3f)), cheveux, 0, 12, 8);
+    cSphere(&c, transfo(v3(0, 1.13f, .12f), v3(-15, 0, 0), v3(.27f, .11f, .17f)), cheveux, 0, 10, 6);
+    for (int s = -1; s <= 1; s += 2) {
+        cSphere(&c, transfo(v3(s * .1f, .96f, .265f), v3(0, 0, 0), v3(.042f, .055f, .03f)), couleurHex("#2a1d16"), 0, 8, 5);
+        cSphere(&c, transfo(v3(s * .17f, .89f, .24f), v3(0, 0, 0), v3(.045f, .03f, .02f)), couleurHex("#f2a0a0"), 0, 6, 4);
+    }
+    return envoyer(&c);
+}
+static void dessinerPerso(const Mesh *corps, V3 p, float angle, float marche, float tTemps) {
+    float bob = fabsf(sinf(marche)) * 0.05f * (marche != 0);
+    M4 base = m4mul(m4trans(v3(p.x, p.y + bob + sinf(tTemps * 2) * 0.008f, p.z)), m4rotY(angle));
+    dessinerM(corps, base);
+    for (int s = -1; s <= 1; s += 2) {
+        float a = marche != 0 ? sinf(marche) * 0.7f * s : 0;
+        dessinerM(&JAMBE, m4mul(base, m4mul(m4trans(v3(s * .09f, .32f, 0)), m4rotX(a))));
+    }
+    dessinerOmbre(v3(p.x, p.y, p.z), 0.33f);
+}
+
+/* ---- les décors ---- */
+static void decorArbre(Constr *c, V3 p, int x, int y, int fleuri) {
+    float k = 0.9f + hachef(x, y, 1) * 0.3f, r = hachef(x, y, 2) * 360;
+    M4 b = m4mul(m4trans(p), m4mul(m4rotY(r * PI / 180), m4echelle(v3(k, k, k))));
+    cTronc(c, m4mul(b, transfo(v3(0, .45f, 0), v3(0, 0, 0), v3(1, .9f, 1))), .13f, .09f, couleurHex("#7a4a26"), 0, 7);
+    V3 f1 = fleuri ? couleurHex("#f3a6c3") : couleurHex("#5aa83c"), f2 = fleuri ? couleurHex("#e98fb4") : couleurHex("#4c9634"), f3 = fleuri ? couleurHex("#ffc4d8") : couleurHex("#6cbb45");
+    cSphere(c, m4mul(b, transfo(v3(0, 1.15f, 0), v3(0, 0, 0), v3(.5f, .45f, .5f))), f1, 0, 7, 5);
+    cSphere(c, m4mul(b, transfo(v3(.28f, .95f, .1f), v3(0, 0, 0), v3(.34f, .3f, .34f))), f2, 0, 7, 5);
+    cSphere(c, m4mul(b, transfo(v3(-.26f, 1.0f, -.12f), v3(0, 0, 0), v3(.36f, .32f, .36f))), f3, 0, 7, 5);
+    cSphere(c, m4mul(b, transfo(v3(.04f, 1.45f, -.06f), v3(0, 0, 0), v3(.3f, .28f, .3f))), f3, 0, 7, 5);
+}
+static void decorSapin(Constr *c, V3 p, int x, int y) {
+    float k = 0.85f + hachef(x, y, 1) * 0.35f;
+    M4 b = m4mul(m4trans(p), m4echelle(v3(k, k, k)));
+    cTronc(c, m4mul(b, transfo(v3(0, .2f, 0), v3(0, 0, 0), v3(1, .4f, 1))), .1f, .08f, couleurHex("#6b4022"), 0, 6);
+    V3 v = varier(couleurHex("#2f7a46"), x, y, .2f);
+    for (int i = 0; i < 3; i++) cTronc(c, m4mul(b, transfo(v3(0, .65f + i * .38f, 0), v3(0, i * 20.f, 0), v3(1, .6f, 1))), .48f - i * .12f, 0, i ? v : vmul(v, .85f), 0, 7);
+}
+static void decorHerbes(Constr *c, V3 p, int x, int y, int foret) {
+    V3 v1 = couleurHex(foret ? "#2f6e2c" : "#3f8f2f"), v2 = couleurHex(foret ? "#3d8a36" : "#58ad3c");
+    for (int i = 0; i < 9; i++) {
+        float ox = hachef(x, y, 10 + i) - .5f, oz = hachef(x, y, 30 + i) - .5f, h = .45f + hachef(x, y, 50 + i) * .3f;
+        cTronc(c, transfo(vadd(p, v3(ox * .85f, h / 2, oz * .85f)), v3((hachef(x, y, 70 + i) - .5f) * 30, 0, (hachef(x, y, 90 + i) - .5f) * 30), v3(1, h, 1)), .09f, 0, i & 1 ? v1 : v2, 0, 4);
+    }
+}
+static void decorFleurs(Constr *c, V3 p, int x, int y, V3 col) {
+    for (int i = 0; i < 6; i++) {
+        float ox = (hachef(x, y, 10 + i) - .5f) * .8f, oz = (hachef(x, y, 30 + i) - .5f) * .8f;
+        cTronc(c, transfo(vadd(p, v3(ox, .08f, oz)), v3(0, 0, 0), v3(1, .16f, 1)), .015f, .015f, couleurHex("#3f8f2f"), 0, 4);
+        cSphere(c, transfo(vadd(p, v3(ox, .18f, oz)), v3(0, 0, 0), v3(.06f, .04f, .06f)), col, 0, 6, 3);
+        cSphere(c, transfo(vadd(p, v3(ox, .2f, oz)), v3(0, 0, 0), v3(.025f, .02f, .025f)), couleurHex("#ffe27a"), 0, 5, 3);
+    }
+}
+static int estDecor(int x, int y, const char *type, char (*types)[CARTE_MAX][16]) {
+    return x >= 0 && y >= 0 && x < C.L && y < C.H && !strcmp(types[y][x], type);
+}
+static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][16]) {
+    V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
+    if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
+    else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
+    else if (!strcmp(t, "sapin")) decorSapin(c, p, x, y);
+    else if (!strcmp(t, "herbes")) decorHerbes(c, p, x, y, C.sol[y][x] == 'f');
+    else if (!strcmp(t, "buisson")) {
+        cSphere(c, transfo(vadd(p, v3(0, .25f, 0)), v3(0, 0, 0), v3(.38f, .3f, .38f)), couleurHex("#4f9a34"), 0, 7, 5);
+        cSphere(c, transfo(vadd(p, v3(.18f, .35f, .1f)), v3(0, 0, 0), v3(.22f, .2f, .22f)), couleurHex("#62b040"), 0, 6, 4);
+    } else if (!strcmp(t, "rocher")) {
+        cSphere(c, transfo(vadd(p, v3(0, .18f, 0)), v3(0, hachef(x, y, 3) * 90, 10), v3(.4f, .3f, .34f)), varier(couleurHex("#9a958c"), x, y, .15f), 0, 6, 4);
+    } else if (!strcmp(t, "fleurs-roses")) decorFleurs(c, p, x, y, couleurHex("#f08cb4"));
+    else if (!strcmp(t, "fleurs-jaunes")) decorFleurs(c, p, x, y, couleurHex("#f7d04a"));
+    else if (!strcmp(t, "barriere")) {
+        int lelongX = estDecor(x - 1, y, "barriere", types) || estDecor(x + 1, y, "barriere", types);
+        V3 bois = couleurHex("#c9925a");
+        cBoite(c, transfo(vadd(p, v3(0, .3f, 0)), v3(0, 0, 0), v3(.07f, .3f, .07f)), bois, 0);
+        for (int r = 0; r < 2; r++)
+            cBoite(c, transfo(vadd(p, v3(0, .22f + r * .22f, 0)), v3(0, 0, 0), lelongX ? v3(.5f, .04f, .03f) : v3(.03f, .04f, .5f)), vmul(bois, .9f), 0);
+    } else if (!strcmp(t, "panneau")) {
+        cBoite(c, transfo(vadd(p, v3(0, .3f, 0)), v3(0, 0, 0), v3(.05f, .3f, .05f)), couleurHex("#7a4a26"), 0);
+        cBoite(c, transfo(vadd(p, v3(0, .62f, .03f)), v3(0, 0, 0), v3(.32f, .18f, .04f)), couleurHex("#c9925a"), 0);
+    } else if (!strcmp(t, "lampadaire")) {
+        cTronc(c, transfo(vadd(p, v3(0, .7f, 0)), v3(0, 0, 0), v3(1, 1.4f, 1)), .05f, .04f, couleurHex("#3a3f4a"), 0, 6);
+        cSphere(c, transfo(vadd(p, v3(0, 1.48f, 0)), v3(0, 0, 0), v3(.13f, .15f, .13f)), couleurHex("#ffd27a"), 1, 8, 6);
+        cTronc(c, transfo(vadd(p, v3(0, 1.66f, 0)), v3(0, 0, 0), v3(1, .14f, 1)), .16f, 0, couleurHex("#3a3f4a"), 0, 6);
+    } else if (!strcmp(t, "champignons")) {
+        for (int i = 0; i < 3; i++) {
+            V3 q = vadd(p, v3((hachef(x, y, i) - .5f) * .6f, 0, (hachef(x, y, i + 5) - .5f) * .6f)); float s = .6f + hachef(x, y, i + 9) * .5f;
+            cTronc(c, transfo(vadd(q, v3(0, .1f * s, 0)), v3(0, 0, 0), v3(s, .2f * s, s)), .05f, .06f, couleurHex("#f3ead8"), 0, 6);
+            cSphere(c, transfo(vadd(q, v3(0, .2f * s, 0)), v3(0, 0, 0), v3(.15f * s, .09f * s, .15f * s)), couleurHex(C.lucioles ? "#7fd0ff" : "#d9473a"), C.lucioles ? 1 : 0, 8, 4);
+        }
+    } else if (!strcmp(t, "souche")) {
+        cTronc(c, transfo(vadd(p, v3(0, .12f, 0)), v3(0, 0, 0), v3(1, .24f, 1)), .26f, .23f, couleurHex("#7a4a26"), 0, 8);
+        cTronc(c, transfo(vadd(p, v3(0, .245f, 0)), v3(0, 0, 0), v3(1, .01f, 1)), .22f, .22f, couleurHex("#d9b27a"), 0, 8);
+    } else if (!strcmp(t, "nenuphar")) {
+        cTronc(c, transfo(v3(p.x + .1f, -.1f, p.z), v3(0, 0, 0), v3(1, .02f, 1)), .22f, .22f, couleurHex("#4f9a34"), 0, 8);
+        cSphere(c, transfo(v3(p.x + .1f, -.06f, p.z), v3(0, 0, 0), v3(.07f, .05f, .07f)), couleurHex("#f5a3c7"), 0, 6, 3);
+    }
+}
+static void maison(Constr *c, const char *type, int cx, int cy) {
+    V3 o = v3(cx + .5f, hauteurSol(cx + .5f, cy + .5f), cy + .5f);
+    int labo = !strcmp(type, "laboratoire");
+    V3 mur = couleurHex(labo ? "#eef3f7" : !strcmp(type, "nid-douillet") ? "#f1dfba" : "#efe0c4");
+    V3 toit = couleurHex(!strcmp(type, "maison") ? "#c8553d" : !strcmp(type, "nid-douillet") ? "#e0a83a" : !strcmp(type, "maison-verte") ? "#5d8a3c" : "#cfdbe4");
+    cBoite(c, transfo(vadd(o, v3(0, .05f, 0)), v3(0, 0, 0), v3(1.45f, .06f, 1.45f)), couleurHex("#cfc6b4"), 0);
+    cBoite(c, transfo(vadd(o, v3(0, .75f, 0)), v3(0, 0, 0), v3(1.15f, .7f, 1.15f)), mur, 0);
+    if (!labo) {   /* colombages */
+        for (int s = -1; s <= 1; s += 2) cBoite(c, transfo(vadd(o, v3(s * 1.13f, .75f, 1.13f)), v3(0, 0, 0), v3(.05f, .7f, .05f)), couleurHex("#7a4f2c"), 0);
+        cBoite(c, transfo(vadd(o, v3(0, 1.42f, 1.16f)), v3(0, 0, 0), v3(1.17f, .04f, .03f)), couleurHex("#7a4f2c"), 0);
+    } else cBoite(c, transfo(vadd(o, v3(0, 1.0f, 0)), v3(0, 0, 0), v3(1.16f, .1f, 1.16f)), couleurHex("#3d8fd6"), 0);
+    cBoite(c, transfo(vadd(o, v3(0, .42f, 1.17f)), v3(0, 0, 0), v3(.22f, .37f, .03f)), couleurHex(labo ? "#2f7fc4" : "#8a5630"), 0);
+    for (int s = -1; s <= 1; s += 2) {
+        cBoite(c, transfo(vadd(o, v3(s * .62f, .85f, 1.17f)), v3(0, 0, 0), v3(.2f, .17f, .03f)), couleurHex(labo ? "#9fdcff" : "#ffd98a"), 1);
+        cBoite(c, transfo(vadd(o, v3(1.17f, .85f, s * .5f)), v3(0, 0, 0), v3(.03f, .17f, .2f)), couleurHex(labo ? "#9fdcff" : "#ffd98a"), 1);
+    }
+    if (labo) {
+        cBoite(c, transfo(vadd(o, v3(0, 1.48f, 0)), v3(0, 0, 0), v3(1.22f, .06f, 1.22f)), couleurHex("#cfdbe4"), 0);
+        cSphere(c, transfo(vadd(o, v3(-.2f, 1.5f, -.2f)), v3(0, 0, 0), v3(.75f, .7f, .75f)), couleurHex("#7fd0ff"), .5f, 14, 10);
+        cTronc(c, transfo(vadd(o, v3(.75f, 1.9f, .6f)), v3(0, 0, 0), v3(1, .8f, 1)), .2f, .2f, couleurHex("#b7c2cc"), 0, 10);
+        return;
+    }
+    float w = 1.42f, d = 1.45f, yb = 1.42f, yt = 2.45f;
+    V3 A = vadd(o, v3(-w, yb, d)), B = vadd(o, v3(w, yb, d)), T = vadd(o, v3(0, yt, d));
+    V3 A2 = vadd(o, v3(-w, yb, -d)), B2 = vadd(o, v3(w, yb, -d)), T2 = vadd(o, v3(0, yt, -d));
+    cTri(c, A, B, T, mur, 0); cTri(c, B2, A2, T2, mur, 0);
+    cQuad(c, A2, A, T, T2, toit, 0); cQuad(c, B, B2, T2, T, vmul(toit, .88f), 0);
+    cQuad(c, A, A2, B2, B, vmul(toit, .6f), 0);   /* dessous du toit */
+    cBoite(c, transfo(vadd(o, v3(.6f, 2.2f, -.5f)), v3(0, 0, 0), v3(.15f, .4f, .15f)), couleurHex("#b9a88f"), 0);
+}
+
+static Ambiance ambianceDe(const char *id) {
+    Ambiance a;
+    a.ciel = couleurHex("#bfe3ff"); a.cielHaut = couleurHex("#7cc0f2"); a.sol = couleurHex("#5d7a3a");
+    a.soleil = vnorm(v3(-0.45f, 0.8f, 0.4f)); a.soleilC = couleurHex("#fff1d6"); a.brume = couleurHex("#cfe8f7");
+    a.brumeProche = 14; a.brumeLoin = 34; a.nuit = 0;
+    if (strstr(id, "bois")) {
+        a.ciel = couleurHex("#6fa0b8"); a.cielHaut = couleurHex("#1f3a5a"); a.sol = couleurHex("#2a3d2a");
+        a.soleilC = couleurHex("#b8c8ff"); a.brume = couleurHex("#3f6a72"); a.brumeProche = 8; a.brumeLoin = 24; a.nuit = 1;
+        a.soleil = vnorm(v3(0.3f, 0.7f, -0.5f));
+    }
+    return a;
+}
+
+static int carteCharger(const char *id) {
+    char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
+    cJSON *j = lireJSON(nom); if (!j) return 0;
+    liberer(&C.terrain); liberer(&C.eau); liberer(&C.decor);
+    for (int i = 0; i < C.npnj; i++) liberer(&C.pnj[i].corps);
+    memset(&C, 0, sizeof C);
+    snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
+    C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
+    C.taux = (int)jnum(j, "taux", 12);
+    C.lucioles = strstr(id, "bois") != NULL;
+    for (int y = 0; y < C.H; y++) {
+        cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
+        for (int x = 0; x < C.L; x++) {
+            C.sol[y][x] = cJSON_IsString(l) && (int)strlen(l->valuestring) > x ? l->valuestring[x] : '.';
+            C.niv[y][x] = cJSON_IsString(h) && (int)strlen(h->valuestring) > x ? (signed char)(h->valuestring[x] - '0') : 1;
+            if (C.sol[y][x] == '~') { C.niv[y][x] = 0; C.bloque[y][x] = 1; }
+        }
+    }
+    static char types[CARTE_MAX][CARTE_MAX][16]; memset(types, 0, sizeof types);
+    cJSON *o;
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decor")) {
+        int x = (int)jnum(o, "x", -1), y = (int)jnum(o, "y", -1); const char *t = jstr(o, "type", "");
+        if (x < 0 || y < 0 || x >= C.L || y >= C.H) continue;
+        snprintf(types[y][x], 16, "%s", t);
+        if (!strcmp(t, "herbes")) C.herbe[y][x] = 1;
+        else if (strcmp(t, "fleurs-roses") && strcmp(t, "fleurs-jaunes") && strcmp(t, "champignons") && strcmp(t, "nenuphar")) C.bloque[y][x] = 1;
+    }
+    Constr cd = {0};
+    for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) decorPiece(&cd, types[y][x], x, y, types);
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
+        int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
+        maison(&cd, jstr(o, "type", "maison"), x, y);
+        for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
+            if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) C.bloque[y + dy][x + dx] = 1;
+    }
+    C.decor = envoyer(&cd);
+    /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
+    Constr ct = {0}, ce = {0}; V3 terre = couleurHex("#8a5a34");
+    for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) {
+        float h = hauteurNiv(C.niv[y][x]);
+        V3 col = varier(couleurSol(C.sol[y][x]), x, y, .08f);
+        if (((x + y) & 1) && C.sol[y][x] != '~') col = vmul(col, .97f);
+        cQuad(&ct, v3(x, h, y + 1), v3(x + 1, h, y + 1), v3(x + 1, h, y), v3(x, h, y), col, 0);
+        if (C.sol[y][x] == ',') decorFleurs(&ct, v3(x + .5f, h, y + .5f), x, y, hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a"));
+        int vx[4] = {1, -1, 0, 0}, vy[4] = {0, 0, 1, -1};
+        for (int k = 0; k < 4; k++) {
+            int nx = x + vx[k], ny = y + vy[k];
+            float nh = (nx < 0 || ny < 0 || nx >= C.L || ny >= C.H) ? -1.6f : hauteurNiv(C.niv[ny][nx]);
+            if (nh >= h) continue;
+            V3 a, b; /* le bord de la case, vu de l'extérieur, de gauche à droite */
+            if (k == 0) { a = v3(x + 1, 0, y + 1); b = v3(x + 1, 0, y); }
+            else if (k == 1) { a = v3(x, 0, y); b = v3(x, 0, y + 1); }
+            else if (k == 2) { a = v3(x, 0, y + 1); b = v3(x + 1, 0, y + 1); }
+            else { a = v3(x + 1, 0, y); b = v3(x, 0, y); }
+            V3 s = varier(terre, x + k, y, .1f), herbe = vmul(couleurSol(C.sol[y][x]), .85f);
+            float lev = h - 0.08f > nh ? h - 0.08f : nh;
+            cQuad(&ct, v3(a.x, nh, a.z), v3(b.x, nh, b.z), v3(b.x, lev, b.z), v3(a.x, lev, a.z), s, 0);
+            if (lev < h) cQuad(&ct, v3(a.x, lev, a.z), v3(b.x, lev, b.z), v3(b.x, h, b.z), v3(a.x, h, a.z), herbe, 0);
+        }
+        if (C.sol[y][x] == '~')
+            cQuad(&ce, v3(x, -.12f, y + 1), v3(x + 1, -.12f, y + 1), v3(x + 1, -.12f, y), v3(x, -.12f, y), couleurHex("#4aa3e8"), 0);
+    }
+    C.terrain = envoyer(&ct); C.eau = envoyer(&ce);
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (C.npnj < MAX_PNJ) {
+        Habitant *h = &C.pnj[C.npnj++];
+        snprintf(h->nom, sizeof h->nom, "%s", jstr(o, "nom", "Habitant"));
+        h->x = (float)jnum(o, "x", 0) + .5f; h->z = (float)jnum(o, "y", 0) + .5f; h->angle = 0.6f;
+        h->soigne = cJSON_IsTrue(cJSON_GetObjectItem(o, "soigne"));
+        cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
+        h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
+    }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "passages")) if (C.npass < MAX_PASS) {
+        Passage *p = &C.pass[C.npass++];
+        p->x = (int)jnum(o, "x", 0); p->y = (int)jnum(o, "y", 0); p->vx = (int)jnum(o, "vx", 0); p->vy = (int)jnum(o, "vy", 0);
+        snprintf(p->carte, sizeof p->carte, "%s", jstr(o, "carte", ""));
+        if (p->x >= 0 && p->y >= 0 && p->x < C.L && p->y < C.H) C.bloque[p->y][p->x] = 0;
+    }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "rencontres")) if (C.nrenc < MAX_RENC) {
+        int e = espIdx(jstr(o, "animone", "")); if (e < 0) continue;
+        Rencontre *r = &C.renc[C.nrenc++];
+        r->esp = e; r->min = (int)jnum(o, "min", 2); r->max = (int)jnum(o, "max", r->min); r->poids = (int)jnum(o, "poids", 10);
+    }
+    cJSON *dep = cJSON_GetObjectItem(j, "depart");
+    if (cJSON_IsArray(dep)) { C.aDepart = 1; C.departX = (float)cJSON_GetArrayItem(dep, 0)->valuedouble + .5f; C.departZ = (float)cJSON_GetArrayItem(dep, 1)->valuedouble + .5f; }
+    C.amb = ambianceDe(id);
+    cJSON_Delete(j);
+    SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
+    return 1;
+}
+static int caseLibre(float x, float z) {
+    int tx = (int)floorf(x), tz = (int)floorf(z);
+    if (tx < 0 || tz < 0 || tx >= C.L || tz >= C.H) return 0;
+    return !C.bloque[tz][tx];
+}
+static int positionLibre(float x, float z, float r) {
+    if (!caseLibre(x - r, z - r) || !caseLibre(x + r, z - r) || !caseLibre(x - r, z + r) || !caseLibre(x + r, z + r)) return 0;
+    for (int i = 0; i < C.npnj; i++) { float dx = C.pnj[i].x - x, dz = C.pnj[i].z - z; if (dx * dx + dz * dz < 0.5f * 0.5f) return 0; }
+    return 1;
+}
+static void dessinerCarte(void) {
+    dessinerM(&C.terrain, m4id());
+    dessinerM(&C.decor, m4id());
+    for (int i = 0; i < C.npnj; i++) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
+    if (C.lucioles) for (int i = 0; i < 40; i++) {
+        float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
+        V3 p = v3(bx + sinf(t + i) * 1.2f, .6f + sinf(t * 1.7f + i) * .4f + hachef(i, 7, 8) * 1.2f, bz + cosf(t * .8f + i) * 1.2f);
+        float a = .5f + .5f * sinf(TEMPS * 3 + i);
+        dessiner(&LUCIOLE, m4mul(m4trans(p), m4echelle(v3(.05f + .03f * a, .05f + .03f * a, .05f + .03f * a))), 1, 1, .6f + .4f * a, 1);
+    }
+}
+static void dessinerEau(void) {
+    if (!C.eau.n) return;
+    glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(GL_FALSE);
+    glUniform1f(U3.vague, 1); dessiner(&C.eau, m4id(), 1, 1, 1, .72f); glUniform1f(U3.vague, 0);
+    glDepthMask(GL_TRUE); glDisable(GL_BLEND);
+}
+static void carteInit(void) {
+    Constr c = {0};
+    cTronc(&c, transfo(v3(0, -.15f, 0), v3(0, 0, 0), v3(1, .3f, 1)), .075f, .07f, couleurHex("#4a3a2a"), 0, 8);
+    cSphere(&c, transfo(v3(0, -.3f, .03f), v3(0, 0, 0), v3(.085f, .055f, .11f)), couleurHex("#5a3a22"), 0, 8, 4);
+    JAMBE = envoyer(&c);
+    cSphere(&c, m4id(), couleurHex("#fff3a0"), 1, 6, 4); LUCIOLE = envoyer(&c);
+}

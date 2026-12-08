@@ -1,0 +1,221 @@
+{
+ "numero": 5,
+ "id": "bulloutre",
+ "nom": "Bulloutre",
+ "types": [
+  "onde"
+ ],
+ "description": "Une loutre qui ne lâche jamais sa bulle préférée. Elle s'endort en flottant sur le dos.",
+ "stats": {
+  "pv": 48,
+  "atq": 46,
+  "def": 54,
+  "vit": 46
+ },
+ "capture": 45,
+ "xp": 64,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "bousculade"
+  },
+  {
+   "niveau": 1,
+   "id": "regard-mignon"
+  },
+  {
+   "niveau": 5,
+   "id": "pistolet-a-bulles"
+  },
+  {
+   "niveau": 9,
+   "id": "vaguelette"
+  },
+  {
+   "niveau": 13,
+   "id": "plongeon"
+  }
+ ],
+ "echelle": 1.0,
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "taille": [
+    0.27,
+    0.38,
+    0.25
+   ],
+   "couleur": "#3f7fd0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.4,
+    0.14
+   ],
+   "taille": [
+    0.18,
+    0.28,
+    0.13
+   ],
+   "couleur": "#f2e6c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.9,
+    0.02
+   ],
+   "taille": [
+    0.27,
+    0.24,
+    0.24
+   ],
+   "couleur": "#3f7fd0"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.84,
+    0.22
+   ],
+   "taille": [
+    0.13,
+    0.09,
+    0.07
+   ],
+   "couleur": "#f2e6c8"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.88,
+    0.29
+   ],
+   "taille": [
+    0.04,
+    0.03,
+    0.03
+   ],
+   "couleur": "#1a2440"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.11,
+    0.94,
+    0.21
+   ],
+   "taille": [
+    0.055,
+    0.066,
+    0.0385
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.122,
+    0.965,
+    0.24
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.2,
+    1.08,
+    0
+   ],
+   "taille": [
+    0.07,
+    0.06,
+    0.04
+   ],
+   "couleur": "#3f7fd0",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.5,
+    0.33
+   ],
+   "taille": [
+    0.17,
+    0.17,
+    0.17
+   ],
+   "couleur": "#9fdcff",
+   "lumineux": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.16,
+    0.55,
+    0.28
+   ],
+   "taille": [
+    0.06,
+    0.08,
+    0.06
+   ],
+   "couleur": "#3f7fd0",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.12,
+    0.05,
+    0.08
+   ],
+   "taille": [
+    0.08,
+    0.05,
+    0.12
+   ],
+   "couleur": "#3f7fd0",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.3,
+    -0.32
+   ],
+   "taille": [
+    0.09,
+    0.4,
+    0.09
+   ],
+   "couleur": "#3f7fd0",
+   "rot": [
+    -60,
+    0,
+    0
+   ]
+  }
+ ]
+}

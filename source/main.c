@@ -1,0 +1,80 @@
+/* Animone 3D — prototype en 3D complète (Switch, Android, PC).
+   Une seule unité de compilation : tous les morceaux (les .h de source/) sont inclus ici, dans l'ordre. */
+#include <stdarg.h>
+#include <time.h>
+#include "plat.h"
+#include "maths.h"
+#include "rendu.h"
+#include "texte.h"
+#include "entrees.h"
+#include "contenu.h"
+#include "jeu.h"
+#include "carte.h"
+#include "monde.h"
+#include "combat.h"
+#include "ecrans.h"
+#include "autotest.h"
+#include "cJSON.c"
+
+int main(int argc, char **argv) {
+    (void)argc; (void)argv;
+    platInit();
+    const char *test = getenv("ANIMONE3D_TEST");
+    AUTOTEST = test && *test;
+    if (AUTOTEST) {
+        const char *d = getenv("ANIMONE3D_CAPTURES"); snprintf(AT.dossier, sizeof AT.dossier, "%s", d ? d : "/tmp/animone3d");
+        platMkdirP(AT.dossier); char p[320]; snprintf(p, sizeof p, "%s/", AT.dossier); platMkdirP(p);
+        remove("animone3d_data/sauvegarde.json");
+        char s[600]; snprintf(s, sizeof s, "%ssauvegarde.json", DATA_DIR); remove(s);
+        srand(42);
+    } else srand((unsigned)SDL_GetTicks() ^ (unsigned)time(NULL));
+    SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
+    SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
+    SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
+    SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
+    if (!platFenetre(0)) return 1;
+    renduInit(); texteInit(); carteInit(); contenuCharger();
+    cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
+    JOUEUR = construirePerso(couleurHex(jstr(jo, "cheveux", "#6b3b1f")), couleurHex(jstr(jo, "habit", "#4f7d3c")));
+    if (NESP == 0) SDL_Log("Aucun Animone : le dossier du contenu est-il là ? (%s)", CONTENU);
+    titreEntrer();
+    Uint64 avant = SDL_GetPerformanceCounter();
+    int images = 0;
+    while (!IN.quitter) {
+        entreesDebut();
+        SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e);
+        entreesTenues();
+        Uint64 maint = SDL_GetPerformanceCounter();
+        float dt = (float)(maint - avant) / SDL_GetPerformanceFrequency(); avant = maint;
+        if (dt > 0.05f || AUTOTEST) dt = AUTOTEST ? 1 / 30.f : 0.05f;
+        TEMPS += dt; images++;
+        if (AUTOTEST && autotestMaj(dt)) break;
+        SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
+        glViewport(0, 0, ECR_L, ECR_H);
+        debut2D();
+        if (ETAT == E_TITRE || ETAT == E_CHOIX) titreMaj(dt);
+        else if (ETAT == E_MONDE) mondeMaj(dt);
+        else if (ETAT == E_COMBAT) combatMaj(dt);
+        glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner3D();
+        else if (ETAT == E_MONDE) mondeDessiner3D();
+        else combatDessiner3D();
+        debut2D();
+        if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
+        else if (ETAT == E_MONDE) mondeDessiner2D();
+        else combatDessiner2D();
+        if (M.flash > 0 && ETAT == E_COMBAT) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.flash)); M.flash -= dt * 1.5f; }
+        if (M.fondu > 0 && ETAT == E_MONDE) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.fondu)); M.fondu -= dt * 2.5f; }
+        fin2D();
+        if (AUTOTEST && AT.attente[0]) { glFinish(); captureFaire(); }
+        SDL_GL_SwapWindow(WIN);
+    }
+    int erreurs = AT.erreurs;
+    if (!AUTOTEST && ETAT == E_MONDE) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); }
+    SDL_GL_DeleteContext(GLCTX); SDL_DestroyWindow(WIN); SDL_Quit();
+#ifdef __SWITCH__
+    romfsExit();
+#endif
+    return AUTOTEST && erreurs ? 2 : 0;
+}

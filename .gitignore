@@ -1,0 +1,9 @@
+build/
+build-pc/
+build-android/
+*.nro
+*.nacp
+*.elf
+*.map
+animone3d_data/
+__pycache__/

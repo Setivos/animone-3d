@@ -1,0 +1,927 @@
+{
+ "nom": "Bois des Lucioles",
+ "largeur": 20,
+ "hauteur": 22,
+ "sol": [
+  "fffffffffftfffffffff",
+  "fffffffffftff~~~~fff",
+  "fffffffffftf~~~~~~ff",
+  "fffffffffftf~~~~~~ff",
+  "fffffffffftff~~~~fff",
+  "fffffttttttfffttffff",
+  "ffffftfffftffttttfff",
+  "ffffftfffffttttfffff",
+  "ffffftffffffffffffff",
+  "ffffftffffffffffffff",
+  "ffffftffffffffffffff",
+  "ffttttffffffffffffff",
+  "fftfffffffffffffffff",
+  "fftfffffffffffffffff",
+  "fftfffffffffffffffff",
+  "ffttttttttffffffffff",
+  "ffffffffftffffffffff",
+  "ffffffffftffffffffff",
+  "ffffffffftffffffffff",
+  "ffffffff=ttfffffffff",
+  "fffffffffftfffffffff",
+  "fffffffffttfffffffff"
+ ],
+ "hauteurs": [
+  "22222222222222222222",
+  "21111111111110000112",
+  "21111111111100000012",
+  "21111111111100000012",
+  "21111111111110000112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "21111111111111111112",
+  "22222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "nenuphar",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "panneau",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "champignons",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "herbes",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "herbes",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "sapin",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "herbes",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "herbes",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "sapin",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "herbes",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "herbes",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "sapin",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "panneau",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "herbes",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "sapin",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 19,
+   "y": 21
+  }
+ ],
+ "maisons": [],
+ "habitants": [
+  {
+   "nom": "Noé",
+   "x": 12.0,
+   "y": 9.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#4f7dc8",
+   "texte": [
+    "Chut... On raconte qu'un Animone descendu de la lune se cache dans ce bois.",
+    "Il est très rare. Prends ces Super Bulles, tu en auras besoin !"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 9,
+   "y": 21,
+   "carte": "route-1",
+   "vx": 7,
+   "vy": 1
+  },
+  {
+   "x": 10,
+   "y": 21,
+   "carte": "route-1",
+   "vx": 8,
+   "vy": 1
+  }
+ ],
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "lucioly",
+   "min": 5,
+   "max": 8,
+   "poids": 38
+  },
+  {
+   "animone": "pioupette",
+   "min": 5,
+   "max": 6,
+   "poids": 15
+  },
+  {
+   "animone": "bulloutre",
+   "min": 5,
+   "max": 7,
+   "poids": 8
+  },
+  {
+   "animone": "braisou",
+   "min": 5,
+   "max": 7,
+   "poids": 6
+  }
+ ]
+}

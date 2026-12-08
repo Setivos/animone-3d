@@ -1,0 +1,163 @@
+/* rendu.h — le dessin 3D en OpenGL ES 2 : shaders, modèles faits de formes simples (style « low poly »), ombres rondes */
+#pragma once
+
+/* ---- shaders ---- */
+static const char *VS3D =
+    "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC;\n"
+    "uniform mat4 uVP; uniform mat4 uM; uniform float uTemps; uniform float uVague;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW;\n"
+    "void main(){ vec4 w = uM * vec4(aP,1.0);\n"
+    "  if (uVague > 0.0) w.y += (sin(w.x*1.7+uTemps*1.6)+sin(w.z*2.3+uTemps*1.1))*0.025;\n"
+    "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = aC; gl_Position = uVP * w; }\n";
+static const char *FS3D =
+    "precision mediump float;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW;\n"
+    "uniform vec3 uSoleil; uniform vec3 uSoleilC; uniform vec3 uCiel; uniform vec3 uSol; uniform vec3 uBrume; uniform vec2 uBrumeD;\n"
+    "uniform vec3 uCam; uniform vec4 uTeinte; uniform float uBrut; uniform float uNuit;\n"
+    "void main(){ vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb;\n"
+    "  if (uBrut > 0.5) { gl_FragColor = vec4(c, uTeinte.a); return; }\n"
+    "  float l = max(dot(n, uSoleil), 0.0); l = l > 0.6 ? 1.0 : (l > 0.2 ? 0.68 : 0.42);\n"
+    "  vec3 hemi = mix(uSol, uCiel, n.y*0.5+0.5);\n"
+    "  vec3 v = normalize(uCam - vW); float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.22;\n"
+    "  vec3 col = c * (hemi*0.55 + uSoleilC*l*0.62) + rim * uCiel;\n"
+    "  col = mix(col, c * (1.15 + uNuit*0.4), vC.a);\n"
+    "  float d = length(uCam - vW); float b = clamp((d - uBrumeD.x)/(uBrumeD.y - uBrumeD.x), 0.0, 1.0);\n"
+    "  gl_FragColor = vec4(mix(col, uBrume, b*(1.0 - vC.a*0.6)), uTeinte.a); }\n";
+static const char *VS2D =
+    "attribute vec2 aP; attribute vec2 aT; attribute vec4 aC; uniform mat4 uP;\n"
+    "varying vec2 vT; varying vec4 vC;\n"
+    "void main(){ vT = aT; vC = aC; gl_Position = uP * vec4(aP,0.0,1.0); }\n";
+static const char *FS2D =
+    "precision mediump float; varying vec2 vT; varying vec4 vC; uniform sampler2D uTex;\n"
+    "void main(){ gl_FragColor = vC * texture2D(uTex, vT); }\n";
+
+static GLuint P3, P2;
+static struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit; } U3;
+static GLint U2proj;
+
+static GLuint compiler(GLenum type, const char *src) {
+    GLuint s = glCreateShader(type); glShaderSource(s, 1, &src, NULL); glCompileShader(s);
+    GLint ok; glGetShaderiv(s, GL_COMPILE_STATUS, &ok);
+    if (!ok) { char log[1024]; glGetShaderInfoLog(s, sizeof log, NULL, log); SDL_Log("shader : %s", log); }
+    return s;
+}
+static GLuint programme(const char *vs, const char *fs, int deuxD) {
+    GLuint p = glCreateProgram();
+    glAttachShader(p, compiler(GL_VERTEX_SHADER, vs)); glAttachShader(p, compiler(GL_FRAGMENT_SHADER, fs));
+    glBindAttribLocation(p, 0, "aP"); glBindAttribLocation(p, 1, deuxD ? "aT" : "aN"); glBindAttribLocation(p, 2, "aC");
+    glLinkProgram(p);
+    GLint ok; glGetProgramiv(p, GL_LINK_STATUS, &ok);
+    if (!ok) { char log[1024]; glGetProgramInfoLog(p, sizeof log, NULL, log); SDL_Log("programme : %s", log); }
+    return p;
+}
+
+/* ---- construire un modèle : des triangles (position, normale de la face, couleur + « lumineux ») ---- */
+typedef struct { float *v; int n, cap; } Constr;        /* 10 flottants par sommet */
+typedef struct { GLuint vbo; int n; } Mesh;
+
+static void cPoint(Constr *c, V3 p, V3 nrm, V3 col, float lum) {
+    if (c->n == c->cap) { c->cap = c->cap ? c->cap * 2 : 1024; c->v = (float *)realloc(c->v, sizeof(float) * 10 * c->cap); }
+    float *d = c->v + c->n * 10; c->n++;
+    d[0] = p.x; d[1] = p.y; d[2] = p.z; d[3] = nrm.x; d[4] = nrm.y; d[5] = nrm.z; d[6] = col.x; d[7] = col.y; d[8] = col.z; d[9] = lum;
+}
+static void cTri(Constr *c, V3 a, V3 b, V3 d, V3 col, float lum) {
+    V3 n = vnorm(vcross(vsub(b, a), vsub(d, a)));
+    cPoint(c, a, n, col, lum); cPoint(c, b, n, col, lum); cPoint(c, d, n, col, lum);
+}
+static void cQuad(Constr *c, V3 a, V3 b, V3 d, V3 e, V3 col, float lum) { cTri(c, a, b, d, col, lum); cTri(c, a, d, e, col, lum); }
+
+/* formes de base, déformées par une matrice (position, rotation, taille) */
+static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
+    for (int j = 0; j < lat; j++) for (int i = 0; i < lon; i++) {
+        float t0 = PI * j / lat, t1 = PI * (j + 1) / lat, p0 = 2 * PI * i / lon, p1 = 2 * PI * (i + 1) / lon;
+#define SP(t, p) m4point(m, v3(sinf(t) * sinf(p), cosf(t), sinf(t) * cosf(p)))
+        V3 a = SP(t0, p0), b = SP(t1, p0), d = SP(t1, p1), e = SP(t0, p1);
+#undef SP
+        if (j > 0) cTri(c, a, b, e, col, lum);
+        if (j < lat - 1) cTri(c, b, d, e, col, lum);
+    }
+}
+/* tronc de cône : rayon rb en bas (y = -0.5), rt en haut (y = 0.5) */
+static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int seg) {
+    for (int i = 0; i < seg; i++) {
+        float a0 = 2 * PI * i / seg, a1 = 2 * PI * (i + 1) / seg;
+        V3 b0 = m4point(m, v3(sinf(a0) * rb, -0.5f, cosf(a0) * rb)), b1 = m4point(m, v3(sinf(a1) * rb, -0.5f, cosf(a1) * rb));
+        V3 h0 = m4point(m, v3(sinf(a0) * rt, 0.5f, cosf(a0) * rt)), h1 = m4point(m, v3(sinf(a1) * rt, 0.5f, cosf(a1) * rt));
+        V3 cb = m4point(m, v3(0, -0.5f, 0)), ch = m4point(m, v3(0, 0.5f, 0));
+        if (rt > 0) cQuad(c, b0, b1, h1, h0, col, lum); else cTri(c, b0, b1, ch, col, lum);
+        cTri(c, cb, b1, b0, col, lum);
+        if (rt > 0) cTri(c, ch, h0, h1, col, lum);
+    }
+}
+static void cBoite(Constr *c, M4 m, V3 col, float lum) {
+    V3 p[8]; for (int i = 0; i < 8; i++) p[i] = m4point(m, v3(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1));
+    cQuad(c, p[4], p[5], p[7], p[6], col, lum); cQuad(c, p[1], p[0], p[2], p[3], col, lum);   /* avant, arrière */
+    cQuad(c, p[5], p[1], p[3], p[7], col, lum); cQuad(c, p[0], p[4], p[6], p[2], col, lum);   /* droite, gauche */
+    cQuad(c, p[6], p[7], p[3], p[2], col, lum); cQuad(c, p[0], p[1], p[5], p[4], col, lum);   /* dessus, dessous */
+}
+static M4 transfo(V3 pos, V3 rotDeg, V3 taille) {
+    M4 r = m4mul(m4rotZ(rotDeg.z * PI / 180), m4mul(m4rotY(rotDeg.y * PI / 180), m4rotX(rotDeg.x * PI / 180)));
+    return m4mul(m4trans(pos), m4mul(r, m4echelle(taille)));
+}
+static Mesh envoyer(Constr *c) {
+    Mesh m = {0, c->n};
+    glGenBuffers(1, &m.vbo); glBindBuffer(GL_ARRAY_BUFFER, m.vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 10 * c->n, c->v, GL_STATIC_DRAW);
+    free(c->v); c->v = NULL; c->n = c->cap = 0;
+    return m;
+}
+static void liberer(Mesh *m) { if (m->vbo) glDeleteBuffers(1, &m->vbo); m->vbo = 0; m->n = 0; }
+
+/* ---- la scène : lumière, brume, caméra ---- */
+typedef struct { V3 ciel, cielHaut, sol, soleil, soleilC, brume; float brumeProche, brumeLoin, nuit; } Ambiance;
+static M4 VP; static V3 CAM;
+static float TEMPS;
+
+static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
+    VP = m4mul(proj, vue); CAM = cam;
+    glUseProgram(P3);
+    glUniformMatrix4fv(U3.vp, 1, GL_FALSE, VP.m);
+    glUniform3f(U3.soleil, a->soleil.x, a->soleil.y, a->soleil.z); glUniform3f(U3.soleilC, a->soleilC.x, a->soleilC.y, a->soleilC.z);
+    glUniform3f(U3.ciel, a->ciel.x, a->ciel.y, a->ciel.z); glUniform3f(U3.sol, a->sol.x, a->sol.y, a->sol.z);
+    glUniform3f(U3.brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(U3.brumeD, a->brumeProche, a->brumeLoin);
+    glUniform3f(U3.cam, cam.x, cam.y, cam.z); glUniform1f(U3.temps, TEMPS); glUniform1f(U3.nuit, a->nuit);
+    glUniform1f(U3.vague, 0); glUniform1f(U3.brut, 0);
+    glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE); glEnable(GL_CULL_FACE); glCullFace(GL_BACK); glFrontFace(GL_CCW);
+}
+static void dessiner(const Mesh *m, M4 modele, float r, float g, float b, float alpha) {
+    if (!m->vbo || !m->n) return;
+    glUseProgram(P3);
+    glUniformMatrix4fv(U3.m, 1, GL_FALSE, modele.m); glUniform4f(U3.teinte, r, g, b, alpha);
+    glBindBuffer(GL_ARRAY_BUFFER, m->vbo);
+    glEnableVertexAttribArray(0); glEnableVertexAttribArray(1); glEnableVertexAttribArray(2);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 40, (void *)0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 40, (void *)12);
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 40, (void *)24);
+    glDrawArrays(GL_TRIANGLES, 0, m->n);
+}
+static void dessinerM(const Mesh *m, M4 modele) { dessiner(m, modele, 1, 1, 1, 1); }
+
+/* l'ombre ronde sous les personnages et les Animones */
+static Mesh OMBRE;
+static void dessinerOmbre(V3 p, float r) {
+    glUseProgram(P3); glUniform1f(U3.brut, 1);
+    glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(GL_FALSE);
+    dessiner(&OMBRE, m4mul(m4trans(v3(p.x, p.y + 0.02f, p.z)), m4echelle(v3(r, 1, r))), 0.1f, 0.12f, 0.08f, 0.32f);
+    glDepthMask(GL_TRUE); glDisable(GL_BLEND); glUniform1f(U3.brut, 0);
+}
+
+static void renduInit(void) {
+    P3 = programme(VS3D, FS3D, 0); P2 = programme(VS2D, FS2D, 1);
+#define U(n) glGetUniformLocation(P3, n)
+    U3.vp = U("uVP"); U3.m = U("uM"); U3.temps = U("uTemps"); U3.vague = U("uVague"); U3.soleil = U("uSoleil"); U3.soleilC = U("uSoleilC");
+    U3.ciel = U("uCiel"); U3.sol = U("uSol"); U3.brume = U("uBrume"); U3.brumeD = U("uBrumeD"); U3.cam = U("uCam"); U3.teinte = U("uTeinte");
+    U3.brut = U("uBrut"); U3.nuit = U("uNuit");
+#undef U
+    U2proj = glGetUniformLocation(P2, "uP");
+    Constr c = {0};
+    for (int i = 0; i < 20; i++) {
+        float a0 = 2 * PI * i / 20, a1 = 2 * PI * (i + 1) / 20;
+        cTri(&c, v3(0, 0, 0), v3(sinf(a0), 0, cosf(a0)), v3(sinf(a1), 0, cosf(a1)), v3(1, 1, 1), 0);
+    }
+    OMBRE = envoyer(&c);
+}

@@ -1,0 +1,132 @@
+/* autotest.h — un scénario qui joue tout seul et vérifie le jeu (ANIMONE3D_TEST=base) ; captures dans ANIMONE3D_CAPTURES */
+#pragma once
+
+static struct { int etape; float t; int erreurs; char dossier[300]; int combats; char attente[64]; } AT;
+
+/* la capture se fait à la fin de l'image (voir main.c) */
+static void capture(const char *nom) { snprintf(AT.attente, sizeof AT.attente, "%s", nom); }
+static void captureFaire(void) {
+    const char *nom = AT.attente;
+    int w = ECR_L, h = ECR_H; unsigned char *px = (unsigned char *)malloc((size_t)w * h * 4);
+    glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px);
+    SDL_Surface *s = SDL_CreateRGBSurfaceWithFormat(0, w, h, 32, SDL_PIXELFORMAT_ABGR8888);
+    for (int y = 0; y < h; y++) memcpy((unsigned char *)s->pixels + (size_t)y * s->pitch, px + (size_t)(h - 1 - y) * w * 4, (size_t)w * 4);
+    char p[400]; snprintf(p, sizeof p, "%s/%s.bmp", AT.dossier, nom);
+    SDL_SaveBMP(s, p); SDL_FreeSurface(s); free(px);
+    SDL_Log("[test] capture %s", p);
+    AT.attente[0] = 0;
+}
+static void verifier(int ok, const char *quoi) {
+    SDL_Log("[test] %s : %s", ok ? "OK    " : "ÉCHEC ", quoi);
+    if (!ok) AT.erreurs++;
+}
+static void suivante(void) { AT.etape++; AT.t = 0; }
+
+/* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
+static int autotestMaj(float dt) {
+    AT.t += dt;
+    IN.a = IN.b = IN.menu = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
+    switch (AT.etape) {
+    case 0: if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
+    case 1: if (AT.t > 0.2f && AT.t < 0.2f + dt * 1.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
+    case 2:
+        if (AT.t < 0.3f) break;
+        verifier(ETAT == E_MONDE && P.n == 1 && !strcmp(C.id, "bourg-trefle"), "arrivée à Bourg-Trèfle avec un Animone");
+        verifier(M.nlignes > 0, "le message de bienvenue");
+        suivante(); break;
+    case 3:   /* passer le message de bienvenue */
+        if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) IN.a = 1; break; }
+        if (AT.t > 1) { M.camAngle = 0.8f; suivante(); }
+        break;
+    case 4:   /* marcher un peu, tourner la caméra */
+        IN.my = -1; IN.mx = 0.3f; IN.cam = 0.4f;
+        if (AT.t > 1.2f) { capture("3-village"); suivante(); }
+        break;
+    case 5: { /* parler à Mamie Rose (elle soigne) */
+        Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].soigne) h = &C.pnj[i];
+        verifier(h != NULL, "Mamie Rose est là");
+        if (!h) { suivante(); break; }
+        P.equipe[0].pv = 1;
+        M.x = h->x; M.z = h->z + 1.0f; M.angle = PI; M.camAngle = 0.3f;
+        IN.a = 1; suivante(); break; }
+    case 6:
+        if (AT.t < 0.3f) break;
+        if (AT.t < 0.35f) { verifier(M.nlignes > 0, "parler à un habitant"); capture("4-dialogue"); }
+        if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) IN.a = 1; break; }
+        verifier(P.equipe[0].pv == P.equipe[0].pvmax, "Mamie Rose soigne l'équipe");
+        suivante(); break;
+    case 7:   /* prendre le passage vers la Route 1 (au nord) */
+        if (AT.t < dt * 1.5f) { M.x = 10.5f; M.z = 2.5f; M.caseX = 10; M.caseZ = 2; M.camAngle = 0; }
+        IN.my = -1;
+        if (!strcmp(C.id, "route-1")) { verifier(1, "passage vers la Route 1"); suivante(); }
+        else if (AT.t > 4) { verifier(0, "passage vers la Route 1"); suivante(); }
+        break;
+    case 8: if (AT.t > 0.8f) { capture("5-route"); suivante(); } break;
+    case 9: { /* les hautes herbes : une rencontre */
+        int ok = 0;
+        for (int y = 1; y < C.H - 1 && !ok; y++) for (int x = 1; x < C.L - 1 && !ok; x++) if (C.herbe[y][x] && C.herbe[y][x + 1] && !C.bloque[y][x]) {
+            M.x = x + .5f; M.z = y + .5f; M.caseX = x; M.caseZ = y; M.camAngle = PI / 2; ok = 1;   /* caméra à droite : avancer = vers +x… */
+        }
+        verifier(ok, "des hautes herbes sur la Route 1");
+        C.taux = 100; M.pasSansRencontre = 0; suivante(); break; }
+    case 10:  /* avancer vers +x : on pousse le bâton dans ce sens, vu de la caméra */
+        { float fx = -sinf(M.camAngle), rx = cosf(M.camAngle); IN.mx = rx; IN.my = -fx; }
+        if (ETAT == E_COMBAT) { verifier(1, "rencontre dans les hautes herbes"); C.taux = 12; suivante(); }
+        else if (AT.t > 3) { verifier(0, "rencontre dans les hautes herbes"); C.taux = 12; AT.etape = 13; AT.t = 0; }
+        break;
+    case 11: /* ce premier combat : on fuit */
+        if (AT.t > 1.0f && AT.t < 1.0f + dt * 1.5f) capture("6-combat");
+        if (B.etat == B_MENU && AT.t > 1.2f) { B.sel = 3; IN.a = 1; suivante(); }
+        else if (AT.t > 12) { verifier(0, "le menu du combat"); suivante(); }
+        break;
+    case 12: if (ETAT == E_MONDE) { verifier(1, "fuir un combat"); suivante(); } else if (AT.t > 6) { verifier(0, "fuir un combat"); suivante(); } break;
+    case 13: /* un combat jusqu'au K.O. */
+        combatDemarrer(espIdx("pioupette"), 2); AT.combats = P.victoires; suivante(); break;
+    case 14:
+        MSG_DUREE = 0.4f;
+        if (ETAT != E_COMBAT) { verifier(P.victoires == AT.combats + 1 || P.equipe[0].pv == P.equipe[0].pvmax, "combat fini"); verifier(P.victoires == AT.combats + 1, "victoire et expérience"); suivante(); break; }
+        if (B.etat == B_MENU) { B.sel = 0; IN.a = 1; }
+        else if (B.etat == B_ATTAQUES) {
+            int best = 0; for (int i = 0; i < bMon(0)->natt; i++) if (ATT[bMon(0)->att[i]].puissance > ATT[bMon(0)->att[best]].puissance) best = i;
+            B.sel = best; IN.a = 1;
+            if (AT.t > 0.5f && AT.t < 3) capture("7-attaque");
+        }
+        if (B.attT > 0.4f && B.attT < 0.45f) capture("7-attaque");
+        if (AT.t > 60) { verifier(0, "combat fini"); suivante(); }
+        break;
+    case 15: /* attraper un Animone avec une Bulle */
+        combatDemarrer(espIdx("lucioly"), 3); B.sauvage.pv = 1; B.pvCible[1] = B.pvAff[1] = 1; P.bulles = 20; suivante(); break;
+    case 16:
+        if (ETAT != E_COMBAT) { verifier(P.n == 2 && P.attrapes[espIdx("lucioly")], "attraper Lucioly avec une Bulle"); suivante(); break; }
+        if (B.etat == B_MENU) { B.sauvage.pv = 1; B.pvCible[1] = 1; P.equipe[B.moi].pv = P.equipe[B.moi].pvmax; B.sel = 1; IN.a = 1; }
+        if (B.bulleVisible && B.secoue > 0.2f && B.secoue < 0.25f) capture("8-bulle");
+        if (AT.t > 60) { verifier(0, "attraper Lucioly avec une Bulle"); suivante(); }
+        break;
+    case 17: /* le Bois des Lucioles */
+        mondeEntrer("bois-luciole", 9.5f, 18.5f); M.camAngle = 2.6f; suivante(); break;
+    case 18:
+        IN.my = -0.6f;
+        if (AT.t > 1.5f) { verifier(!strcmp(C.id, "bois-luciole"), "le Bois des Lucioles"); capture("9-bois"); suivante(); }
+        break;
+    case 19: /* le menu, puis sauvegarder et recharger */
+        IN.menu = 1; suivante(); break;
+    case 20:
+        if (AT.t > 0.4f && AT.t < 0.4f + dt * 1.5f) { verifier(M.menu, "ouvrir le menu"); M.menuSel = 0; IN.a = 1; }
+        if (AT.t > 0.8f && AT.t < 0.8f + dt * 1.5f) capture("10-equipe");
+        if (AT.t > 1.0f) { IN.b = 1; suivante(); }
+        break;
+    case 21:
+        if (AT.t > 0.2f && AT.t < 0.2f + dt * 1.5f) { verifier(M.menu && !M.menuEquipe, "revenir au menu"); M.menuSel = 1; IN.a = 1; }
+        if (AT.t > 0.6f) {
+            verifier(!M.menu, "sauvegarder depuis le menu");
+            Partie avant = P; memset(&P, 0, sizeof P);
+            verifier(charger() && P.n == avant.n && !strcmp(P.carte, "bois-luciole") && P.equipe[1].esp == avant.equipe[1].esp, "recharger la sauvegarde");
+            suivante();
+        }
+        break;
+    default:
+        SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
+        return 1;
+    }
+    return 0;
+}

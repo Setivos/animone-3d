@@ -1,0 +1,145 @@
+{
+ "types": [
+  {
+   "id": "douceur",
+   "nom": "Douceur",
+   "couleur": "#f5a3c7"
+  },
+  {
+   "id": "feuille",
+   "nom": "Feuille",
+   "couleur": "#6cc46a"
+  },
+  {
+   "id": "flamme",
+   "nom": "Flamme",
+   "couleur": "#ff8a3d"
+  },
+  {
+   "id": "onde",
+   "nom": "Onde",
+   "couleur": "#4fa8f0"
+  },
+  {
+   "id": "brise",
+   "nom": "Brise",
+   "couleur": "#9fd8ff"
+  },
+  {
+   "id": "caillou",
+   "nom": "Caillou",
+   "couleur": "#b39b7a"
+  },
+  {
+   "id": "etincelle",
+   "nom": "Étincelle",
+   "couleur": "#f2c53d"
+  },
+  {
+   "id": "metal",
+   "nom": "Métal",
+   "couleur": "#9aa6b8"
+  },
+  {
+   "id": "ombre",
+   "nom": "Ombre",
+   "couleur": "#6a5a8a"
+  },
+  {
+   "id": "givre",
+   "nom": "Givre",
+   "couleur": "#8fd8f0"
+  },
+  {
+   "id": "lumiere",
+   "nom": "Lumière",
+   "couleur": "#ffe27a"
+  }
+ ],
+ "table": {
+  "feuille": {
+   "onde": 2,
+   "caillou": 2,
+   "flamme": 0.5,
+   "brise": 0.5,
+   "feuille": 0.5,
+   "metal": 0.5
+  },
+  "flamme": {
+   "feuille": 2,
+   "brise": 2,
+   "onde": 0.5,
+   "caillou": 0.5,
+   "flamme": 0.5,
+   "metal": 2,
+   "givre": 2
+  },
+  "onde": {
+   "flamme": 2,
+   "caillou": 2,
+   "feuille": 0.5,
+   "onde": 0.5,
+   "givre": 0.5
+  },
+  "brise": {
+   "feuille": 2,
+   "etincelle": 0.5,
+   "caillou": 0.5,
+   "metal": 0.5
+  },
+  "caillou": {
+   "flamme": 2,
+   "brise": 2,
+   "etincelle": 2,
+   "onde": 0.5,
+   "feuille": 0.5,
+   "metal": 2,
+   "givre": 2
+  },
+  "etincelle": {
+   "onde": 2,
+   "brise": 2,
+   "caillou": 0.5,
+   "feuille": 0.5,
+   "etincelle": 0.5,
+   "ombre": 2
+  },
+  "douceur": {
+   "metal": 0.5,
+   "ombre": 2,
+   "lumiere": 0.5
+  },
+  "metal": {
+   "caillou": 2,
+   "douceur": 2,
+   "flamme": 0.5,
+   "onde": 0.5,
+   "etincelle": 0.5,
+   "metal": 0.5,
+   "givre": 2
+  },
+  "ombre": {
+   "ombre": 2,
+   "brise": 2,
+   "douceur": 0.5,
+   "etincelle": 0.5,
+   "lumiere": 2
+  },
+  "givre": {
+   "feuille": 2,
+   "brise": 2,
+   "caillou": 2,
+   "flamme": 0.5,
+   "metal": 0.5,
+   "onde": 0.5,
+   "givre": 0.5
+  },
+  "lumiere": {
+   "ombre": 2,
+   "givre": 2,
+   "metal": 0.5,
+   "lumiere": 0.5,
+   "flamme": 0.5
+  }
+ }
+}

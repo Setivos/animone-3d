@@ -1,0 +1,207 @@
+{
+ "numero": 7,
+ "id": "pioupette",
+ "nom": "Pioupette",
+ "types": [
+  "brise"
+ ],
+ "description": "Une boule de plumes qui pépie sans arrêt. Elle ne vole pas encore très droit.",
+ "stats": {
+  "pv": 38,
+  "atq": 42,
+  "def": 38,
+  "vit": 58
+ },
+ "capture": 200,
+ "xp": 50,
+ "attaques": [
+  {
+   "niveau": 1,
+   "id": "picore"
+  },
+  {
+   "niveau": 1,
+   "id": "regard-mignon"
+  },
+  {
+   "niveau": 6,
+   "id": "rafale"
+  },
+  {
+   "niveau": 11,
+   "id": "plumes-dansantes"
+  },
+  {
+   "niveau": 15,
+   "id": "vol-plane"
+  }
+ ],
+ "echelle": 0.95,
+ "modele": [
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "taille": [
+    0.42,
+    0.42,
+    0.4
+   ],
+   "couleur": "#7fb8ef"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0,
+    0.45,
+    0.18
+   ],
+   "taille": [
+    0.3,
+    0.28,
+    0.24
+   ],
+   "couleur": "#f3f7fb"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.62,
+    0.44
+   ],
+   "taille": [
+    0.07,
+    0.16,
+    0.07
+   ],
+   "couleur": "#f2a03a",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.14,
+    0.72,
+    0.34
+   ],
+   "taille": [
+    0.06,
+    0.072,
+    0.041999999999999996
+   ],
+   "couleur": "#1d1612",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.15200000000000002,
+    0.745,
+    0.37
+   ],
+   "taille": [
+    0.018,
+    0.018,
+    0.015
+   ],
+   "couleur": "#ffffff",
+   "miroir": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.42,
+    0.5,
+    0
+   ],
+   "taille": [
+    0.09,
+    0.2,
+    0.18
+   ],
+   "couleur": "#6aa6e3",
+   "rot": [
+    0,
+    0,
+    25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    1.0,
+    -0.02
+   ],
+   "taille": [
+    0.06,
+    0.24,
+    0.06
+   ],
+   "couleur": "#7fb8ef"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.08,
+    0.95,
+    -0.04
+   ],
+   "taille": [
+    0.05,
+    0.18,
+    0.05
+   ],
+   "couleur": "#7fb8ef",
+   "rot": [
+    0,
+    0,
+    -25
+   ],
+   "miroir": true
+  },
+  {
+   "forme": "boite",
+   "pos": [
+    0.13,
+    0.04,
+    0.08
+   ],
+   "taille": [
+    0.09,
+    0.04,
+    0.14
+   ],
+   "couleur": "#f2a03a",
+   "miroir": true
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0,
+    0.45,
+    -0.42
+   ],
+   "taille": [
+    0.1,
+    0.25,
+    0.06
+   ],
+   "couleur": "#6aa6e3",
+   "rot": [
+    -110,
+    0,
+    0
+   ]
+  }
+ ]
+}

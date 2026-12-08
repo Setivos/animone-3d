@@ -1,0 +1,829 @@
+{
+ "nom": "Bourg-Trèfle",
+ "largeur": 22,
+ "hauteur": 22,
+ "sol": [
+  "..........==..........",
+  ".,........==........,.",
+  "...###....=..###......",
+  "...###....=..###......",
+  "...###....=..###......",
+  ".....=============....",
+  ".....=.........=......",
+  ".....=..~~~~...=......",
+  ".....=.~~~~~~..=..,...",
+  ".....=.~~~~~~..=......",
+  ".....=..~~~~...=.###..",
+  ".....=.........=.###..",
+  ".....==========.=###..",
+  "...###....=....=====..",
+  "...###..#=..........,.",
+  "...###...=............",
+  ".....=...=............",
+  ".....=====............",
+  "..,...................",
+  "......................",
+  ".........,..........,.",
+  "......................"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111100001111111112",
+  "2111111000000111111112",
+  "2111111000000111111112",
+  "2111111100001111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "panneau",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "buisson",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "nenuphar",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "lampadaire",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "barriere",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "barriere",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "barriere",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "barriere",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "barriere",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 21
+  }
+ ],
+ "maisons": [
+  {
+   "type": "laboratoire",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "maison",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "nid-douillet",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "maison-verte",
+   "x": 4,
+   "y": 14
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "Mamie Rose",
+   "x": 13.0,
+   "y": 8.0,
+   "cheveux": "#ece6dc",
+   "habit": "#8c3b34",
+   "texte": [
+    "Oh, tes Animones ont l'air fatigués !",
+    "Voilà, ils sont en pleine forme. Reviens quand tu veux !"
+   ],
+   "soigne": true
+  },
+  {
+   "nom": "Lili",
+   "x": 10.0,
+   "y": 18.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "texte": [
+    "Tu pars à l'aventure ? Tiens, prends ces Bulles !",
+    "Affaiblis un Animone sauvage avant de lui tendre une Bulle : il acceptera plus volontiers."
+   ]
+  },
+  {
+   "nom": "Archiviste Eloi",
+   "x": 11.0,
+   "y": 13.0,
+   "cheveux": "#f4f1ea",
+   "habit": "#6a4c9c",
+   "texte": [
+    "Bonjour !"
+   ]
+  },
+  {
+   "nom": "Facteur Émile",
+   "x": 13.0,
+   "y": 13.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Je fais un grand album. Tu as déjà attrapé 60 Animones différents ?"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 10,
+   "y": 0,
+   "carte": "route-1",
+   "vx": 7,
+   "vy": 28
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "route-1",
+   "vx": 8,
+   "vy": 28
+  }
+ ],
+ "taux": 12,
+ "rencontres": [],
+ "depart": [
+  14.0,
+  6.0
+ ]
+}
