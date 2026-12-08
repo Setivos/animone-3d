@@ -15,6 +15,7 @@
  },
  "capture": 150,
  "xp": 80,
+ "talent": "ramasseur",
  "evolution": {
   "niveau": 48,
   "vers": "cendrorage"

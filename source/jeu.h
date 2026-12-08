@@ -6,6 +6,9 @@ typedef struct {
     int att[4], natt;
     char surnom[32];
     int etat, etatT;       /* un état (ET_POISON…) qui reste après le combat ; etatT : les tours de sommeil ou de confusion */
+    char tenu[32];         /* l'objet tenu (« bandeau-force »…), vide sinon */
+    int ami; float amiReste; /* l'amitié (0 à 255, 5 cœurs) ; amiReste : ce qui dépasse, gardé pour la prochaine fois */
+    int brillant;          /* un Animone brillant, très rare, d'une autre couleur */
 } Mon;
 enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
 #define MAX_DRAP 400
@@ -58,6 +61,22 @@ static void sacAjouter(const char *id, int n) {
     if (n > 0 && P.nsac < 64) { snprintf(P.sac[P.nsac].id, 32, "%s", id); P.sac[P.nsac++].n = n; }
 }
 
+/* l'amitié grandit (deux fois plus vite avec le talent Affectueux ou le Nœud Tendresse) ; 255 au plus */
+static cJSON *OBJETS;      /* objets.json (lu par histoireInit) */
+static cJSON *objetDe(const char *id) { cJSON *o; if (!id || !id[0]) return NULL; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (!strcmp(jstr(o, "id", ""), id)) return o; return NULL; }
+/* l'objet tenu : son effet (« attaque », « restes »…) et sa force */
+static const char *tenuEffet(const Mon *m) { cJSON *o = objetDe(m->tenu); return o && !strcmp(jstr(o, "type", ""), "tenu") ? jstr(o, "effet", "") : ""; }
+static float tenuBonus(const Mon *m, const char *effet) { cJSON *o = objetDe(m->tenu); return o && !strcmp(tenuEffet(m), effet) ? (float)jnum(o, "bonus", 1.2) : 1.f; }
+static const char *tenuNom(const Mon *m) { return jstr(objetDe(m->tenu), "nom", ""); }
+static void amiGain(Mon *m, int n) {
+    if (n > 0) {
+        if (ESP[m->esp].talent == T_AFFECTUEUX) n *= 2;
+        m->amiReste += n * (tenuBonus(m, "amitie") - 1);
+        int k = (int)m->amiReste; m->amiReste -= k; n += k;
+    }
+    m->ami += n; if (m->ami > 255) m->ami = 255; if (m->ami < 0) m->ami = 0;
+}
+static int coeurs(const Mon *m) { return m->ami >= 255 ? 5 : m->ami / 51; }
 static int xpPourNiveau(int n) { return regleXpNiveau(n); }   /* regles.h : les règles d'Animone 2D */
 static void calculerStats(Mon *m) {
     Espece *e = &ESP[m->esp];
@@ -76,7 +95,7 @@ static void apprendre(Mon *m) {
 }
 static Mon nouveauMon(int esp, int niv) {
     Mon m; memset(&m, 0, sizeof m);
-    m.esp = esp; m.niv = niv; m.xp = xpPourNiveau(niv); calculerStats(&m); m.pv = m.pvmax; apprendre(&m);
+    m.esp = esp; m.niv = niv; m.xp = xpPourNiveau(niv); calculerStats(&m); m.pv = m.pvmax; apprendre(&m); m.ami = 70;
     snprintf(m.surnom, sizeof m.surnom, "%s", ESP[esp].nom);
     return m;
 }
@@ -100,6 +119,10 @@ static int sauvegarder(void) {
         cJSON_AddStringToObject(o, "animone", ESP[m->esp].id); cJSON_AddStringToObject(o, "surnom", m->surnom);
         cJSON_AddNumberToObject(o, "niveau", m->niv); cJSON_AddNumberToObject(o, "xp", m->xp); cJSON_AddNumberToObject(o, "pv", m->pv);
         if (m->etat) cJSON_AddNumberToObject(o, "etat", m->etat);
+        if (m->tenu[0]) cJSON_AddStringToObject(o, "tenu", m->tenu);
+        cJSON_AddNumberToObject(o, "amitie", m->ami);
+        if (m->brillant) cJSON_AddNumberToObject(o, "brillant", 1);
+        cJSON *at = cJSON_AddArrayToObject(o, "attaques"); for (int k = 0; k < m->natt; k++) cJSON_AddItemToArray(at, cJSON_CreateString(ATT[m->att[k]].id));
         cJSON_AddItemToArray(eq, o);
     }
     cJSON *vu = cJSON_AddArrayToObject(j, "vus"), *pris = cJSON_AddArrayToObject(j, "attrapes");
@@ -128,6 +151,11 @@ static int charger(void) {
         m.xp = (int)jnum(o, "xp", m.xp); m.pv = (int)clampf((float)jnum(o, "pv", m.pvmax), 0, (float)m.pvmax);
         m.etat = (int)clampf((float)jnum(o, "etat", 0), 0, ET_CONFUS); if (m.etat == ET_SOMMEIL || m.etat == ET_CONFUS) m.etat = 0;
         snprintf(m.surnom, sizeof m.surnom, "%s", jstr(o, "surnom", ESP[e].nom));
+        snprintf(m.tenu, sizeof m.tenu, "%s", jstr(o, "tenu", ""));
+        m.ami = (int)clampf((float)jnum(o, "amitie", 70), 0, 255); m.brillant = jnum(o, "brillant", 0) != 0;
+        { cJSON *at = cJSON_GetObjectItem(o, "attaques"), *a; int n = 0, l[4];       /* les attaques choisies (la 5e : on en oublie une) */
+          cJSON_ArrayForEach(a, at) if (cJSON_IsString(a) && n < 4) { int k = attIdx(a->valuestring); if (k >= 0) l[n++] = k; }
+          if (n) { memcpy(m.att, l, sizeof(int) * n); m.natt = n; } }
         P.equipe[P.n++] = m;
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "vus")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.vus[e] = 1; }

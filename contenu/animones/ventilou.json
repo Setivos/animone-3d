@@ -15,6 +15,7 @@
  },
  "capture": 160,
  "xp": 70,
+ "talent": "intimidant",
  "evolution": {
   "niveau": 32,
   "vers": "ventilor"

@@ -15,6 +15,7 @@
  },
  "capture": 170,
  "xp": 60,
+ "talent": "immunite",
  "evolution": {
   "niveau": 26,
   "vers": "moufflor"

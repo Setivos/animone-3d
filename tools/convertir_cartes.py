@@ -189,6 +189,9 @@ for nom in noms:
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
     if interieur: out['interieur'] = True; out['mur'] = props.get('mur', '#efe0c4')
+    for k in ('meteo', 'meteoDate'):                 # la météo : « pluie », ou « beau:60, pluie:30 » (elle change) ; à certaines dates
+        if props.get(k): out[k] = props[k]
+    if props.get('brillants'): out['brillants'] = props['brillants']     # un Animone brillant sur combien (200 par défaut)
     if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]
     elif rencontres:    # ailleurs : quelques-uns des Animones qu'on y rencontre se promènent (4 au plus)
         out['promeneurs'] = list(dict.fromkeys(r['animone'] for r in sorted(rencontres, key=lambda r: -r['poids'])))[:4]

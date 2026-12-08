@@ -14,6 +14,7 @@
  },
  "capture": 170,
  "xp": 75,
+ "talent": "sang-froid",
  "evolution": {
   "niveau": 24,
   "vers": "flochaton"

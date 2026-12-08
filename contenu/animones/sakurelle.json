@@ -15,6 +15,7 @@
  },
  "capture": 110,
  "xp": 81,
+ "talent": "specialiste",
  "evolution": {
   "niveau": 34,
   "vers": "hanamikado"

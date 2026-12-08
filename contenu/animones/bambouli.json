@@ -15,6 +15,7 @@
  },
  "capture": 190,
  "xp": 60,
+ "talent": "guerison",
  "evolution": {
   "niveau": 18,
   "vers": "bambouclier"

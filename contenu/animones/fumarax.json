@@ -15,6 +15,7 @@
  },
  "capture": 100,
  "xp": 94,
+ "talent": "guerison",
  "evolution": {
   "niveau": 40,
   "vers": "fumerion"

@@ -15,6 +15,7 @@
  },
  "capture": 160,
  "xp": 70,
+ "talent": "robuste",
  "evolution": {
   "niveau": 32,
   "vers": "toxinox"

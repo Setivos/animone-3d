@@ -15,6 +15,7 @@
  },
  "capture": 90,
  "xp": 106,
+ "talent": "adepte-meteo",
  "evolution": {
   "niveau": 56,
   "vers": "corallisse"

@@ -89,6 +89,7 @@ static Habitant *atHabitant(const char *nom) { for (int i = 0; i < C.npnj; i++) 
 /* 1 tant qu'il reste à faire : passer les textes, choisir la première réponse, gagner le combat (l'adversaire est mis K.O. d'un coup) */
 static int atJouer(float dt) {
     ATH.k += dt;
+    if (ETAT == E_EVOLUTION) return 1;          /* une évolution après le combat : elle se finit toute seule */
     if (ETAT == E_COMBAT) {
         if (B.etat == B_MENU) {
             if (!ATH.vuCombat) { ATH.vuCombat = 1; if (B.dresseur) capture("26-combat-dresseur"); return 1; }
@@ -128,7 +129,7 @@ static const struct { const char *carte, *nom, *badge; } ARENES[] = {
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
 static int autotestMaj(float dt) {
     AT.t += dt;
-    IN.a = IN.b = IN.menu = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
+    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
     IN.zoom = IN.recentrer = IN.courir = 0;
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
@@ -644,7 +645,7 @@ static int autotestMaj(float dt) {
             char *t = lireDonnee("options.json");
             verifier(!OPT.rencontres && t && strstr(t, "\"rencontres\":\t0"), "option : plus de rencontres (gardée dans options.json)");
             free(t); OPT.rencontres = 1; optionsSauver();
-            MN.sel = 4; IN.a = 1; ATH.phase = 7; AT.t = 0; break;
+            MN.sel = 5; IN.a = 1; ATH.phase = 7; AT.t = 0; break;
         }
         if (ATH.phase == 7 && AT.t > 0.3f) {
             verifier(MN.page == PG_VOYAGE && nbVoyages() >= 60, "le voyage rapide liste les cartes"); capture("38-voyage");
@@ -688,6 +689,96 @@ static int autotestMaj(float dt) {
             verifier(P.bulles == ATH.i + 3 && o && o->cache, "ramasser 3 Bulles (l'objet disparaît)");
             ATH.phase = 0; suivante(); }
         break;
+    case 57: { /* le combat complet : talents, objets tenus, météo, difficulté, 5e attaque, brillants, évolutions, amitié */
+        static int es; static float t0;
+        if (ATH.phase == 0) {
+            mondeEntrer("route-1", 3.5f, 3.5f); M.nlignes = 0;
+            verifier(ESP[espIdx("trefflin")].talent == T_REGEN && ESP[espIdx("goutelette")].evoAmi && !strcmp(ESP[espIdx("lucioly")].evoObjet, "pierre-soleil"),
+                     "les talents et les évolutions viennent des fiches d'Animone 2D");
+            /* la difficulté */
+            combatCharger(); diffRegler(DIFF_DEFI); int d = diffNiveau(10); diffRegler(DIFF_FACILE); int f = diffNiveau(10); diffRegler(DIFF_NORMAL);
+            verifier(d == 13 && f == 8 && diffNiveau(10) == 10, "la difficulté change le niveau des adversaires (Défi +3, Facile -2)");
+            /* un Intimidant sauvage : l'attaque du joueur baisse (appliquée à l'affichage) */
+            combatDemarrer(espIdx("gremlou"), 5); int intim = 0; for (int i = 0; i < B.nev; i++) if (B.ev[i].type == EV_INTIM && B.ev[i].cote == 0) intim = 1;
+            verifier(intim, "un Animone Intimidant fait baisser l'attaque d'en face");
+            /* la météo : la pluie renforce les attaques Onde */
+            snprintf(C.meteo, sizeof C.meteo, "pluie"); B.met = meteoCombat();
+            verifier(B.met && fabsf(meteoMult("onde") - 1.3f) < .01f && fabsf(meteoMult("flamme") - .7f) < .01f, "la pluie : Onde x1,3, Flamme x0,7");
+            /* Absorbe-onde */
+            B.sauvage = nouveauMon(espIdx("calmarin"), 10); int pv = B.sauvage.pv - 5; B.sauvage.pv = pv; B.nev = B.iev = 0;
+            attaquer(0, attIdx("pistolet-a-bulles"));
+            verifier(B.sauvage.pv > pv, "Absorbe-onde : une attaque Onde le soigne");
+            /* les objets tenus : Miettes (un peu de PV chaque tour), Baie de Secours (une fois) */
+            Mon *m = &P.equipe[B.moi]; snprintf(m->tenu, sizeof m->tenu, "miettes"); m->pv = m->pvmax / 3; pv = m->pv; B.nev = 0; finDeTour(0);
+            verifier(m->pv > pv && !strcmp(m->tenu, "miettes"), "Miettes de Goûter : des PV à chaque tour");
+            snprintf(m->tenu, sizeof m->tenu, "baie-secours"); m->pv = m->pvmax / 3; pv = m->pv; finDeTour(0);
+            verifier(m->pv > pv && !m->tenu[0], "Baie de Secours : mangée à moitié des PV");
+            m->pv = m->pvmax; C.meteo[0] = 0;
+            /* la 5e attaque : laquelle oublier */
+            es = espIdx("trefflin"); Espece *e = &ESP[es]; int nivApp = 0;
+            for (int i = 0; i < e->natt; i++) if (e->att[i].niveau > 5) { nivApp = e->att[i].niveau; ATH.i = e->att[i].att; break; }
+            Mon t = nouveauMon(es, nivApp - 1); t.natt = 4; for (int k = 0; k < 4; k++) t.att[k] = k == 0 ? attIdx("charge") >= 0 ? attIdx("charge") : 0 : k;
+            P.equipe[B.moi] = t; B.nev = B.iev = 0; monterNiveau(B.moi, 1); B.etat = B_SUITE; B.issue = 0;
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        if (ATH.phase == 1) {
+            if (B.etat == B_OUBLIER) { if (AT.t < .2f) break; capture("39-oublier-attaque"); ATH.phase = 2; AT.t = 0; break; }
+            if (B.etat == B_SUITE && fmodf(AT.t, .2f) < dt) IN.a = 1;
+            if (AT.t > 10) { verifier(0, "choisir l'attaque à oublier"); ATH.phase = 3; }
+            break;
+        }
+        if (ATH.phase == 2 && AT.t > .1f) { B.sel = 1; IN.a = 1; ATH.phase = 21; AT.t = 0; break; }
+        if (ATH.phase == 21 && AT.t > .1f) {
+            verifier(P.equipe[B.moi].att[1] == ATH.i, "la nouvelle attaque prend la place de celle qu'on oublie");
+            ATH.phase = 3; AT.t = 0; break;
+        }
+        if (ATH.phase == 3) {         /* un brillant, et les attaques : x2 et priorité */
+            combatDemarrer(espIdx("galetou"), 6); B.sauvage.brillant = 1; B.nev = B.iev = 0; B.etat = B_ATTAQUES; B.sel = 0; B.intro = 5;
+            Mon *m = &P.equipe[B.moi]; m->natt = 0; m->att[m->natt++] = attIdx("pistolet-a-bulles"); m->att[m->natt++] = attIdx("vaguelette");
+            verifier(attMultContre(attIdx("pistolet-a-bulles")) > 1.9f, "x2 : une attaque Onde contre un Caillou");
+            ATH.phase = 31; AT.t = 0; break;
+        }
+        if (ATH.phase == 31 && AT.t > .6f) { capture("40-brillant-x2"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .1f) {   /* une évolution au niveau voulu, après un combat gagné */
+            P.equipe[0] = nouveauMon(espIdx("braisou"), 16); B.moi = 0; B.issue = 1; B.apres = NULL; t0 = 0;
+            combatFinir(); verifier(ETAT == E_EVOLUTION, "après le combat : l'évolution commence");
+            ATH.phase = 41; AT.t = 0; break;
+        }
+        if (ATH.phase == 41) {
+            if (AT.t > 2.6f && !t0) { t0 = 1; capture("41-evolution"); }
+            if (ETAT == E_MONDE) { verifier(P.equipe[0].esp == espIdx("pyrenard") && !strcmp(P.equipe[0].surnom, "Pyrenard"), "Braisou évolue en Pyrenard au niveau 16");
+                ATH.phase = 5; AT.t = 0; }
+            else if (AT.t > 12) { verifier(0, "l'évolution se finit"); ATH.phase = 5; }
+            break;
+        }
+        if (ATH.phase == 5 && AT.t > .3f) {   /* le sac : donner un objet à tenir, une friandise, la Pierre Soleil */
+            Mon *m = &P.equipe[0]; m->tenu[0] = 0;
+            sacAjouter("plume-vive", 1); menuOuvrir(); pageOuvrir(PG_SAC); sacUtiliser("plume-vive", m);
+            verifier(!strcmp(m->tenu, "plume-vive") && !sacCompte("plume-vive"), "donner un objet à tenir (Plume Vive)");
+            int a0 = m->ami; sacAjouter("biscuit-calin", 1); sacUtiliser("biscuit-calin", m);
+            verifier(m->ami == a0 + 25, "un Biscuit Câlin : l'amitié monte");
+            if (P.n < 6) P.equipe[P.n++] = nouveauMon(espIdx("lucioly"), 8);
+            sacAjouter("pierre-soleil", 1); sacUtiliser("pierre-soleil", &P.equipe[P.n - 1]);
+            verifier(ETAT == E_EVOLUTION, "la Pierre Soleil fait évoluer Lucioly");
+            ATH.phase = 51; AT.t = 0; break;
+        }
+        if (ATH.phase == 51) {
+            if (ETAT == E_MONDE) { verifier(P.equipe[P.n - 1].esp == espIdx("solflamme"), "Lucioly devient Solflamme"); ATH.phase = 6; AT.t = 0; }
+            else if (AT.t > 12) { verifier(0, "l'évolution par objet se finit"); ATH.phase = 6; }
+            break;
+        }
+        if (ATH.phase == 6 && AT.t > .3f) {   /* la fiche : talent, objet tenu, amitié */
+            P.equipe[0].ami = 160; MN.fiche = 0; MN.page = PG_FICHE; ATH.phase = 61; AT.t = 0; break;
+        }
+        if (ATH.phase == 61 && AT.t > .4f) { capture("42-fiche-talent"); ATH.phase = 62; AT.t = 0; break; }
+        if (ATH.phase == 62 && AT.t > .1f) { IN.y = 1; ATH.phase = 63; AT.t = 0; break; }
+        if (ATH.phase == 63 && AT.t > .1f) {
+            verifier(!P.equipe[0].tenu[0] && sacCompte("plume-vive") == 1, "reprendre l'objet tenu (Y)");
+            MN.page = PG_AUCUNE; sauvegarder(); Mon avant = P.equipe[0]; charger();
+            verifier(P.equipe[0].ami == avant.ami && P.equipe[0].natt == avant.natt && P.equipe[0].att[0] == avant.att[0], "l'amitié et les attaques choisies sont gardées");
+            ATH.phase = 0; suivante();
+        }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

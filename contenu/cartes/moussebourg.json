@@ -1029,5 +1029,6 @@
  "depart": [
   11.0,
   10.0
- ]
+ ],
+ "meteo": "brume:30, pluie:30, beau:40"
 }

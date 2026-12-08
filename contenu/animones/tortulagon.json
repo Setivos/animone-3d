@@ -15,6 +15,7 @@
  },
  "capture": 90,
  "xp": 106,
+ "talent": "vif",
  "evolution": {
   "niveau": 56,
   "vers": "tortocean"

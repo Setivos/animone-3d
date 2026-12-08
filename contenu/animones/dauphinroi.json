@@ -15,6 +15,7 @@
  },
  "capture": 40,
  "xp": 141,
+ "talent": "specialiste",
  "attaques": [
   {
    "niveau": 1,

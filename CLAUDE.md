@@ -30,8 +30,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   nom de décor s'y ajoute dans `decorNom` (un meuble d'intérieur dans `mobilier`). Les intérieurs (`"interieur": true`, `mur`)
   sont trouvés par les portes ; leurs murs sont cachés côté caméra (`construireMurs`, `dessinerCarte`). Les étapes 38-39 du scénario visitent toutes les cartes (`CARTES_VALLEE`).
 - Combat (lot 2) : `source/effets.h` dessine les 21 effets (« anim » des attaques, même noms que `contenu/effets/` d'Animone 2D)
-  et les états ; `combat.h` suit `doAttack` / `peutAgir` / `finDeTour` d'Animone 2D (sans talents, objets tenus, météo ni difficulté
-  pour l'instant). `tools/modeles.py` copie les 150 attaques. Captures `22-effets` (planche) et `23-combat-desert`.
+  et les états ; `combat.h` suit `doAttack` / `peutAgir` / `finDeTour` d'Animone 2D, avec talents (`TALENTS`, contenu.h), objets tenus
+  (`tenuEffet` / `tenuBonus`, jeu.h), météo et difficulté (`combat.json`, drapeaux `diff:facile` / `diff:defi`), 5e attaque (`B_OUBLIER`),
+  brillants ; les évolutions et leur scène dans `source/evolution.h` (`E_EVOLUTION`). `tools/modeles.py` copie les 150 attaques,
+  les talents et les évolutions. Captures `22-effets`, `23-combat-desert`, `39` à `42` (étape 57).
 - Histoire (lot 2) : `source/histoire.h` (drapeaux d'Animone 2D, répliques JSON des habitants, dresseurs et leur vue, quêtes,
   badges, barrières, gardiens, coffres, arbustes) ; `tools/copier_histoire.py <contenu d'Animone>` copie quêtes, badges et objets.
   Menus : `source/menus.h` (l'état `MN`/`OPT` est déclaré dans `monde.h`). Étapes 46-56 du scénario.

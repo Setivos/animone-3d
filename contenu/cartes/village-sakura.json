@@ -1100,5 +1100,6 @@
  "depart": [
   11.0,
   10.0
- ]
+ ],
+ "meteo": "petales:60, beau:40"
 }

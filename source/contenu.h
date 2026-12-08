@@ -5,12 +5,42 @@
 #define MAX_TYPES 16
 #define MAX_ATT 256
 #define MAX_ESP 480       /* les 461 Animones d'Animone 2D */
+/* les talents : un petit pouvoir permanent par espèce (« talent » dans la fiche), comme Animone 2D */
+enum { T_AUCUN, T_COURAGE, T_ROBUSTE, T_GUERISON, T_REGEN, T_VIF, T_PIQUANT, T_CHANCEUX, T_IMMUNITE, T_AFFECTUEUX, T_RAMASSEUR, T_SPECIALISTE, T_INTIMIDANT,
+       T_ABSORBE, T_FOURRURE, T_RANCUNIER, T_EBLOUISSANT, T_SEREIN, T_PERCE, T_SANGFROID, T_METEO, T_N };
+static const struct { const char *id, *nom, *desc; } TALENTS[T_N] = {
+    {"", "Aucun", ""},
+    {"courage", "Courage", "Frappe plus fort quand il lui reste peu de PV."},
+    {"robuste", "Robuste", "En pleine forme, il tient bon avec 1 PV au lieu de tomber K.O."},
+    {"guerison", "Petit soin", "Peut guérir tout seul du poison, du sommeil, de la paralysie ou d'une brûlure."},
+    {"regeneration", "Régénération", "Récupère un peu de PV à chaque tour."},
+    {"vif", "Vif", "Plus rapide que les autres."},
+    {"piquant", "Piquant", "Celui qui le frappe se pique un peu."},
+    {"chanceux", "Chanceux", "Fait plus souvent des coups critiques."},
+    {"immunite", "Immunité", "Ne peut pas être empoisonné, endormi, paralysé ni brûlé."},
+    {"affectueux", "Affectueux", "Devient ton ami deux fois plus vite."},
+    {"ramasseur", "Ramasseur", "Trouve parfois une baie après un combat gagné."},
+    {"specialiste", "Spécialiste", "Ses attaques de son propre type sont encore plus fortes."},
+    {"intimidant", "Intimidant", "En arrivant au combat, il fait baisser l'attaque de l'adversaire."},
+    {"absorbe-onde", "Absorbe-onde", "Les attaques Onde ne lui font rien : elles le soignent."},
+    {"fourrure", "Fourrure épaisse", "Les attaques Flamme et Givre lui font deux fois moins mal."},
+    {"rancunier", "Rancunier", "Un coup critique le met en colère : son attaque monte beaucoup."},
+    {"eblouissant", "Éblouissant", "Il brille : les attaques contre lui ratent plus souvent."},
+    {"serein", "Serein", "Les effets de ses attaques arrivent deux fois plus souvent."},
+    {"perce-armure", "Perce-armure", "Ses attaques ne tiennent pas compte de la défense montée d'en face."},
+    {"sang-froid", "Sang-froid", "Il ne prend jamais de coup critique."},
+    {"adepte-meteo", "Adepte du temps", "La météo qui aide son type l'aide deux fois plus."},
+};
+static int talentIdx(const char *id) { for (int i = 1; i < T_N; i++) if (!strcmp(TALENTS[i].id, id)) return i; return 0; }
+
 typedef struct { char id[24], nom[32]; V3 couleur; } Type;
 typedef struct { char id[32], nom[40], type[24], effet[16], desc[140], anim[20]; int puissance, precision, chance, prio; } Attaque;   /* anim : l'effet visuel (effets.h) */
 typedef struct { int niveau, att; } AttNiveau;
 typedef struct {
     char id[32], nom[32], desc[200], types[2][24]; int ntypes;
     int pv, atq, def, vit, capture, xp;
+    int talent;                               /* T_COURAGE… (combat.h), « talent » de la fiche */
+    int evoNiv, evoAmi; char evoVers[32], evoObjet[32];   /* « evolution » : au niveau N, par amitié, ou avec un objet (Pierre Soleil) */
     AttNiveau att[12]; int natt;
     float echelle; Modele modele;
     Image image;            /* animones2d/<id>.png : le repli 2D si le modèle manque (et plus tard les icônes) */
@@ -174,6 +204,10 @@ static void contenuCharger(void) {
             cJSON *ty; cJSON_ArrayForEach(ty, cJSON_GetObjectItem(j, "types")) if (e->ntypes < 2) snprintf(e->types[e->ntypes++], 24, "%s", ty->valuestring);
             cJSON *s = cJSON_GetObjectItem(j, "stats");
             e->pv = (int)jnum(s, "pv", 40); e->atq = (int)jnum(s, "atq", 40); e->def = (int)jnum(s, "def", 40); e->vit = (int)jnum(s, "vit", 40);
+            { cJSON *ev = cJSON_GetObjectItem(j, "evolution");
+              e->evoNiv = (int)jnum(ev, "niveau", 0); e->evoAmi = cJSON_IsTrue(cJSON_GetObjectItem(ev, "amitie"));
+              snprintf(e->evoVers, sizeof e->evoVers, "%s", jstr(ev, "vers", "")); snprintf(e->evoObjet, sizeof e->evoObjet, "%s", jstr(ev, "objet", "")); }
+            e->talent = talentIdx(jstr(j, "talent", ""));
             e->capture = (int)jnum(j, "capture", 45); e->xp = (int)jnum(j, "xp", 60); e->echelle = (float)jnum(j, "echelle", 1);
             cJSON *a; cJSON_ArrayForEach(a, cJSON_GetObjectItem(j, "attaques")) if (e->natt < 12) {
                 int k = attIdx(jstr(a, "id", "")); if (k < 0) continue;

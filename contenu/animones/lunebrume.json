@@ -15,6 +15,7 @@
  },
  "capture": 25,
  "xp": 134,
+ "talent": "vif",
  "attaques": [
   {
    "niveau": 1,

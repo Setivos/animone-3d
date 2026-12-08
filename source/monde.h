@@ -1,7 +1,7 @@
 /* monde.h — l'exploration : le joueur, la caméra qui tourne, l'Animone qui suit, parler, les passages, les rencontres, le menu */
 #pragma once
 
-enum { E_TITRE, E_CHOIX, E_MONDE, E_COMBAT };
+enum { E_TITRE, E_CHOIX, E_MONDE, E_COMBAT, E_EVOLUTION };
 static int ETAT = E_TITRE;
 
 static struct {
@@ -85,6 +85,7 @@ static void parler(void) {
         return;
     }
 }
+static int diffNiveau(int niv);
 static void essayerRencontre(void) {
     if (!C.herbe[M.caseZ][M.caseX] || !C.nrenc || !OPT.rencontres) return;
     if (M.pasSansRencontre > 0) { M.pasSansRencontre--; return; }
@@ -95,7 +96,7 @@ static void essayerRencontre(void) {
         if ((r -= C.renc[i].poids) >= 0) continue;
         int niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
         M.versCombat = 1; M.fondu = 0; M.flash = 0.6f;
-        combatDemarrer(C.renc[i].esp, niv);
+        combatDemarrer(C.renc[i].esp, diffNiveau(niv));      /* la difficulté ajoute (ou ôte) des niveaux */
         return;
     }
 }
@@ -154,6 +155,7 @@ static void mondeMaj(float dt) {
     if (cx != M.caseX || cz != M.caseZ) {
         M.caseX = cx; M.caseZ = cz;
         histoireCase(cx, cz);
+        { static int pas = 0; if (++pas >= 60) { pas = 0; for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) amiGain(&P.equipe[i], 1); } }   /* marcher ensemble rapproche */
         for (int i = 0; i < C.npass; i++) if (C.pass[i].x == cx && C.pass[i].y == cz) {
             Passage ps = C.pass[i];
             float a = M.camAngle;

@@ -19,6 +19,7 @@
 #include "monde.h"
 #include "effets.h"
 #include "combat.h"
+#include "evolution.h"     /* les évolutions et leur petite scène */
 #include "histoire.h"      /* dresseurs, répliques, quêtes, badges (lot 2) */
 #include "menus.h"         /* équipe, sac, Animodex, options, boutiques */
 #include "ecrans.h"
@@ -118,9 +119,11 @@ int main(int argc, char **argv) {
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreMaj(dt);
         else if (ETAT == E_MONDE) mondeMaj(dt);
         else if (ETAT == E_COMBAT) combatMaj(dt);
+        else if (ETAT == E_EVOLUTION) evolutionMaj(dt);
         glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner3D();
         else if (ETAT == E_MONDE) mondeDessiner3D();
+        else if (ETAT == E_EVOLUTION) evolutionDessiner3D();
         else combatDessiner3D();
         if (AUTOTEST && AT.planche == 1) autotestPlanche();
         if (AUTOTEST && AT.planche == 2) autotestEffets();
@@ -128,8 +131,9 @@ int main(int argc, char **argv) {
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
         else if (ETAT == E_MONDE) mondeDessiner2D();
+        else if (ETAT == E_EVOLUTION) evolutionDessiner2D();
         else combatDessiner2D();
-        if (M.flash > 0 && ETAT == E_COMBAT) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.flash)); M.flash -= dt * 1.5f; }
+        if (M.flash > 0 && (ETAT == E_COMBAT || ETAT == E_EVOLUTION)) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.flash)); M.flash -= dt * 1.5f; }
         if (M.fondu > 0 && ETAT == E_MONDE) { rect(0, 0, ECR_L, ECR_H, C4(0xffffff, M.fondu)); M.fondu -= dt * 2.5f; }
         if (AUTOTEST && AT.planche == 2) autotestEffets2D();
         if (MESURES) mesuresDessiner();

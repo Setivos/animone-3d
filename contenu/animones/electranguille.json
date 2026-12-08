@@ -15,6 +15,7 @@
  },
  "capture": 60,
  "xp": 170,
+ "talent": "courage",
  "attaques": [
   {
    "niveau": 1,

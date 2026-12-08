@@ -14,6 +14,7 @@
  },
  "capture": 150,
  "xp": 80,
+ "talent": "robuste",
  "evolution": {
   "niveau": 48,
   "vers": "basaltour"

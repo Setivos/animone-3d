@@ -15,6 +15,7 @@
  },
  "capture": 90,
  "xp": 100,
+ "talent": "ramasseur",
  "evolution": {
   "niveau": 42,
   "vers": "cierglorieux"

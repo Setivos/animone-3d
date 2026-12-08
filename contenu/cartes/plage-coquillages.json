@@ -779,6 +779,7 @@
    "poids": 18
   }
  ],
+ "meteo": "beau:70, pluie:30",
  "promeneurs": [
   "galetou",
   "caillounet",

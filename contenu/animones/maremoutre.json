@@ -14,6 +14,7 @@
  },
  "capture": 30,
  "xp": 230,
+ "talent": "robuste",
  "attaques": [
   {
    "niveau": 1,

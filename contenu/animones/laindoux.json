@@ -14,6 +14,7 @@
  },
  "capture": 75,
  "xp": 128,
+ "talent": "affectueux",
  "attaques": [
   {
    "niveau": 1,

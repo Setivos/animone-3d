@@ -15,6 +15,7 @@
  },
  "capture": 60,
  "xp": 108,
+ "talent": "intimidant",
  "attaques": [
   {
    "niveau": 1,

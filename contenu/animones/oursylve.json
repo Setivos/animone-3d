@@ -14,6 +14,7 @@
  },
  "capture": 90,
  "xp": 106,
+ "talent": "immunite",
  "evolution": {
   "niveau": 56,
   "vers": "ourspolaris"

@@ -6,7 +6,8 @@
 Écrit dans contenu/ :
   - quetes.json : les quêtes, telles quelles (le jeu suit celles dont les étapes sont dans les cartes qu'il connaît) ;
   - badges.json : les badges des arènes (un badge = le drapeau « badge-<id> » posé par le champion) ;
-  - objets.json : les objets (id, nom, type, prix, soins, description), pour les récompenses, le sac et les boutiques.
+  - objets.json : les objets (id, nom, type, prix, soins, description, effets des objets tenus…), pour les récompenses, le sac et les boutiques.
+  - combat.json : la difficulté (jeu.json → difficulte) et la météo en combat (vivant.json → meteoCombat).
 """
 import json, os, sys
 
@@ -26,7 +27,10 @@ def main():
                            'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2') if k in x} for x in b['badges']]})
     o = lire('objets.json')
     ecrire('objets.json', {'_aide': "Les objets d'Animone 2D (tools/copier_histoire.py).",
-                           'objets': [{k: x[k] for k in ('id', 'nom', 'type', 'prix', 'pv', 'soigne', 'description') if k in x} for x in o['objets']]})
+                           'objets': [{k: x[k] for k in ('id', 'nom', 'type', 'prix', 'pv', 'soigne', 'description', 'effet', 'bonus', 'type_bonus',
+                                                         'bonus_type', 'amitie', 'niveaux', 'condition', 'nuit', 'couleur', 'attaque') if k in x} for x in o['objets']]})
+    ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
+                           'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
     print(len(q['quetes']), 'quêtes,', len(b['badges']), 'badges,', len(o['objets']), 'objets')
 
 

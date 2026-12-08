@@ -15,6 +15,7 @@
  },
  "capture": 170,
  "xp": 60,
+ "talent": "piquant",
  "evolution": {
   "niveau": 26,
   "vers": "coccinoble"

@@ -15,6 +15,7 @@
  },
  "capture": 150,
  "xp": 75,
+ "talent": "sang-froid",
  "evolution": {
   "niveau": 34,
   "vers": "paonstellaire"

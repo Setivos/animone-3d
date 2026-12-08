@@ -14,6 +14,7 @@
  },
  "capture": 75,
  "xp": 135,
+ "talent": "chanceux",
  "attaques": [
   {
    "niveau": 1,

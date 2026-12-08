@@ -15,6 +15,7 @@
  },
  "capture": 25,
  "xp": 134,
+ "talent": "ramasseur",
  "attaques": [
   {
    "niveau": 1,

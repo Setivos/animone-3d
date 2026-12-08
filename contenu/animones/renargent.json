@@ -15,6 +15,7 @@
  },
  "capture": 160,
  "xp": 70,
+ "talent": "regeneration",
  "evolution": {
   "niveau": 32,
   "vers": "renarmure"

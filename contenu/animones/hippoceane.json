@@ -15,6 +15,7 @@
  },
  "capture": 15,
  "xp": 192,
+ "talent": "adepte-meteo",
  "attaques": [
   {
    "niveau": 1,

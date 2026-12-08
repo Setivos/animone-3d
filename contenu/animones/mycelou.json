@@ -14,6 +14,7 @@
  },
  "capture": 190,
  "xp": 60,
+ "talent": "specialiste",
  "evolution": {
   "niveau": 18,
   "vers": "mycebel"

@@ -15,6 +15,7 @@
  },
  "capture": 170,
  "xp": 75,
+ "talent": "robuste",
  "evolution": {
   "niveau": 24,
   "vers": "minouxe"

@@ -14,6 +14,11 @@
  },
  "capture": 190,
  "xp": 52,
+ "evolution": {
+  "niveau": 15,
+  "vers": "laindoux"
+ },
+ "talent": "affectueux",
  "attaques": [
   {
    "niveau": 1,
