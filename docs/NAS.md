@@ -9,10 +9,24 @@ rangé dans le jeu).
 
 1. Télécharger `animone3d-nas.zip` dans la dernière Release du dépôt `animone-3d`.
 2. Le dézipper sur le NAS, par exemple dans `/volume1/docker/animone3d/` (le dossier contient `serveur3d.py`,
-   `docker-compose.yml` et `contenu/`).
+   `admin.html`, `docker-compose.yml` et `contenu/`).
 3. Dans **Container Manager** → **Projet** → **Créer** : nom `animone3d`, chemin `/volume1/docker/animone3d`,
    « Utiliser le docker-compose.yml existant », puis **Suivant** jusqu'à **Terminé**.
 4. Vérifier dans un navigateur : `http://192.168.1.169:8886/` affiche « Serveur d'Animone 3D » et le nombre de fichiers.
+5. Ouvrir la **page d'admin** `http://192.168.1.169:8886/admin` et choisir son mot de passe (première visite).
+
+## La page d'admin (`/admin`)
+
+- **État** : la Release installée, le nombre de fichiers, ceux changés sur le NAS, les consoles vues, les alertes (jeton manquant…).
+- **Mises à jour** : regarder sur GitHub, installer (ou réinstaller) la dernière Release, le jeton GitHub, la fréquence.
+- **Contenu** : tous les fichiers avec leur état (comme la Release, changé sur le NAS, ajouté sur le NAS) ; **envoyer** un fichier
+  (un `.glb` refait dans Blender…), **remettre** celui de la Release (copie gardée dans `release.zip`), supprimer un fichier ajouté.
+  Un JSON invalide est refusé.
+- **Consoles** : chaque jeu qui a demandé le contenu (Switch, Android, PC), son adresse, sa version et quand.
+- **Journal** et **Réglages** (changer le mot de passe).
+
+Le mot de passe est gardé haché dans `admin.json`, à côté de `serveur3d.py` ; oublié, supprimer ce fichier et la page en redemande un.
+Une fois le mot de passe choisi, les boutons de `/maj` le demandent aussi.
 
 ## Les mises à jour (toutes seules)
 
@@ -20,13 +34,14 @@ Chaque Release du dépôt contient `animone3d-nas.zip`. Le dépôt est privé : 
 
 1. Sur GitHub : **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**,
    dépôt `Setivos/animone-3d` seulement, permission **Contents : Read-only**.
-2. Ouvrir `http://192.168.1.169:8886/maj`, coller le jeton, **Enregistrer le jeton**, puis **Installer la dernière Release maintenant**.
+2. Dans la page d'admin, onglet **Mises à jour** (ou `http://192.168.1.169:8886/maj`) : coller le jeton, **Enregistrer**,
+   puis **Installer la dernière Release**.
 
 Ensuite le serveur regarde **toutes les 6 heures** s'il y a une nouvelle Release et l'installe seul (le contenu, et lui-même :
 il se relance sans qu'on touche au conteneur). Le jeton est gardé dans `maj.json`, à côté de `serveur3d.py`.
 
 Un fichier **changé à la main sur le NAS** depuis la dernière installation (un `.glb` refait dans Blender…) est **gardé** :
-la page `/maj` en donne la liste. Pour reprendre la version de la Release, supprimer le fichier puis réinstaller.
+l'onglet **Contenu** de la page d'admin en donne la liste et le bouton **Remettre la Release** reprend la version de la Release.
 
 Le jeu compare sa version avec `contenu/version.json` du NAS : si le NAS est resté sur une Release **plus ancienne** que le jeu,
 le jeu ne prend pas sa copie (sinon il aurait de vieilles cartes) et l'écran **Options** affiche « plus ancien que le jeu ».

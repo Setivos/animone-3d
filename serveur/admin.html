@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animone 3D : admin du NAS</title>
+<style>
+:root { --fond:#fffaf0; --carte:#fff; --encre:#2b2236; --doux:#7a6f86; --accent:#e8743b; --vert:#3f9d5c; --rouge:#c8553d; --bord:#eadfcf; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui, sans-serif; background:var(--fond); color:var(--encre); }
+header { background:var(--encre); color:#fff; padding:.8em 1.2em; display:flex; align-items:center; gap:1em; flex-wrap:wrap; }
+header h1 { font-size:1.15em; margin:0; flex:1; }
+nav { display:flex; gap:.3em; flex-wrap:wrap; padding:.6em 1.2em; border-bottom:1px solid var(--bord); background:#fff6e8; }
+nav button { background:none; border:none; padding:.55em .9em; border-radius:.5em; font:inherit; cursor:pointer; color:var(--encre); }
+nav button.actif { background:var(--accent); color:#fff; }
+main { max-width:980px; margin:0 auto; padding:1.2em; }
+.carte { background:var(--carte); border:1px solid var(--bord); border-radius:.8em; padding:1em 1.2em; margin-bottom:1em; }
+.carte h2 { font-size:1.05em; margin:0 0 .6em; }
+.grille { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:.8em; }
+.chiffre { font-size:1.6em; font-weight:600; }
+.leg { color:var(--doux); font-size:.9em; }
+button.b, label.b { background:var(--accent); color:#fff; border:none; border-radius:.5em; padding:.55em 1em; font:inherit; cursor:pointer; display:inline-block; }
+button.b.gris { background:#e9e2d6; color:var(--encre); }
+button.b.petit { padding:.3em .6em; font-size:.85em; }
+button.b:disabled { opacity:.5; cursor:default; }
+input[type=text], input[type=password], input[type=number], select { font:inherit; padding:.5em; border:1px solid var(--bord); border-radius:.4em; width:100%; }
+table { width:100%; border-collapse:collapse; font-size:.92em; }
+th, td { text-align:left; padding:.45em .4em; border-bottom:1px solid var(--bord); vertical-align:middle; }
+th { color:var(--doux); font-weight:500; }
+.tag { display:inline-block; padding:.1em .5em; border-radius:1em; font-size:.8em; background:#eee; }
+.tag.release { background:#e3f3e7; color:var(--vert); } .tag.change { background:#fde8dd; color:var(--accent); }
+.tag.ajoute { background:#e5ecfb; color:#3b5fb0; } .tag.inconnu { background:#eee; color:var(--doux); }
+.err { color:var(--rouge); } .ok { color:var(--vert); }
+.ligne { display:flex; gap:.6em; align-items:center; flex-wrap:wrap; margin:.5em 0; }
+.ligne > input { flex:1; min-width:180px; }
+#connexion { max-width:380px; margin:4em auto; }
+#toast { position:fixed; bottom:1em; left:50%; transform:translateX(-50%); background:var(--encre); color:#fff; padding:.6em 1.2em; border-radius:2em; display:none; }
+code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
+.cache { display:none; }
+</style>
+</head>
+<body>
+<header><h1>Animone 3D : admin du NAS</h1><span id="qui" class="leg" style="color:#ddd"></span>
+  <button class="b gris petit cache" id="sortir">Se déconnecter</button></header>
+
+<div id="connexion" class="carte cache">
+  <h2 id="cx-titre">Connexion</h2>
+  <p class="leg" id="cx-aide"></p>
+  <div class="ligne"><input type="password" id="cx-mdp" placeholder="Mot de passe" autocomplete="current-password"></div>
+  <div class="ligne cache" id="cx-2"><input type="password" id="cx-mdp2" placeholder="Encore une fois" autocomplete="new-password"></div>
+  <div class="ligne"><button class="b" id="cx-ok">Entrer</button><span id="cx-err" class="err"></span></div>
+</div>
+
+<div id="app" class="cache">
+<nav>
+  <button data-p="etat" class="actif">État</button>
+  <button data-p="maj">Mises à jour</button>
+  <button data-p="contenu">Contenu</button>
+  <button data-p="consoles">Consoles</button>
+  <button data-p="journal">Journal</button>
+  <button data-p="reglages">Réglages</button>
+</nav>
+<main>
+  <section id="p-etat">
+    <div class="grille">
+      <div class="carte"><div class="leg">Release installée</div><div class="chiffre" id="e-rel">…</div><div class="leg" id="e-rel2"></div></div>
+      <div class="carte"><div class="leg">Fichiers de contenu</div><div class="chiffre" id="e-nb">…</div><div class="leg" id="e-oct"></div></div>
+      <div class="carte"><div class="leg">Changés sur le NAS</div><div class="chiffre" id="e-chg">…</div><div class="leg">gardés aux mises à jour</div></div>
+      <div class="carte"><div class="leg">Consoles vues</div><div class="chiffre" id="e-cons">…</div><div class="leg" id="e-cons2"></div></div>
+    </div>
+    <div class="carte"><h2>Le serveur</h2><p id="e-serveur" class="leg"></p><p id="e-alerte"></p></div>
+  </section>
+
+  <section id="p-maj" class="cache">
+    <div class="carte">
+      <h2>Release</h2>
+      <p>Installée sur le NAS : <b id="m-inst"></b>. Sur GitHub : <b id="m-gh">pas encore regardé</b>.</p>
+      <p id="m-etat" class="leg"></p><p id="m-err" class="err"></p>
+      <div class="ligne">
+        <button class="b gris" id="m-verif">Regarder sur GitHub</button>
+        <button class="b" id="m-inst-b">Installer la dernière Release</button>
+        <button class="b gris" id="m-force">Réinstaller quand même</button>
+      </div>
+      <p class="leg">Un fichier du contenu changé à la main sur le NAS est gardé tel quel. Les fichiers retirés de la Release s'en vont.
+        Si <code>serveur3d.py</code> change, le serveur se relance tout seul (quelques secondes).</p>
+    </div>
+    <div class="carte">
+      <h2>Jeton GitHub</h2>
+      <p id="m-jeton"></p>
+      <p class="leg">Il faut un jeton qui peut lire le dépôt privé <code>Setivos/animone-3d</code> : GitHub → Settings → Developer settings →
+        Fine-grained tokens, dépôt animone-3d, « Contents : Read-only ». Il reste sur le NAS (<code>maj.json</code>).</p>
+      <div class="ligne"><input type="password" id="m-jeton-in" placeholder="github_pat_…" autocomplete="off">
+        <button class="b" id="m-jeton-b">Enregistrer</button><button class="b gris" id="m-jeton-x">Effacer</button></div>
+    </div>
+    <div class="carte">
+      <h2>Toute seule</h2>
+      <div class="ligne"><label><input type="checkbox" id="m-auto"> Installer les nouvelles Releases toutes les</label>
+        <input type="number" id="m-heures" min="1" max="168" style="width:5em"> heures
+        <button class="b gris" id="m-auto-b">Enregistrer</button></div>
+    </div>
+  </section>
+
+  <section id="p-contenu" class="cache">
+    <div class="carte">
+      <h2>Envoyer un fichier</h2>
+      <p class="leg">Il remplace (ou ajoute) un fichier du contenu, par exemple un <code>.glb</code> refait dans Blender.
+        Les consoles le prennent au prochain lancement. Les mises à jour le gardent tant qu'il est différent de la Release.</p>
+      <div class="ligne"><input type="text" id="c-chemin" placeholder="animones3d/treflin.glb">
+        <label class="b gris">Choisir…<input type="file" id="c-fichier" class="cache"></label>
+        <button class="b" id="c-envoyer">Envoyer</button></div>
+      <p id="c-msg"></p>
+    </div>
+    <div class="carte">
+      <div class="ligne">
+        <input type="text" id="c-filtre" placeholder="Chercher (nom, dossier)…">
+        <select id="c-etat" style="width:auto">
+          <option value="">Tous</option><option value="change">Changés sur le NAS</option>
+          <option value="ajoute">Ajoutés sur le NAS</option><option value="release">Comme la Release</option>
+        </select>
+      </div>
+      <p class="leg" id="c-compte"></p>
+      <table><thead><tr><th>Fichier</th><th>Taille</th><th>Date</th><th>État</th><th></th></tr></thead><tbody id="c-liste"></tbody></table>
+    </div>
+  </section>
+
+  <section id="p-consoles" class="cache">
+    <div class="carte">
+      <h2>Les jeux qui ont demandé le contenu</h2>
+      <table><thead><tr><th>Console</th><th>Adresse</th><th>Version du jeu</th><th>Vue</th><th>Synchros</th><th>Contenu</th><th></th></tr></thead>
+        <tbody id="k-liste"></tbody></table>
+      <p class="leg">Une console apparaît ici à chaque lancement du jeu (quand il demande la liste des fichiers).</p>
+    </div>
+  </section>
+
+  <section id="p-journal" class="cache">
+    <div class="carte"><h2>Journal (depuis le dernier démarrage)</h2><table><tbody id="j-liste"></tbody></table></div>
+  </section>
+
+  <section id="p-reglages" class="cache">
+    <div class="carte">
+      <h2>Changer le mot de passe</h2>
+      <div class="ligne"><input type="password" id="r-mdp" placeholder="Nouveau mot de passe (6 caractères au moins)" autocomplete="new-password">
+        <button class="b" id="r-mdp-b">Changer</button></div>
+      <p class="leg">Oublié ? Supprimer <code>admin.json</code> à côté de <code>serveur3d.py</code> sur le NAS : la page en redemandera un.</p>
+    </div>
+  </section>
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let ETAT = null, FICHIERS = [];
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 3000); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function octets(n) { return n > 1 << 20 ? (n / (1 << 20)).toFixed(1) + ' Mo' : n > 1024 ? Math.round(n / 1024) + ' Ko' : n + ' o'; }
+function quand(t) {
+  if (!t) return '—';
+  const s = Date.now() / 1000 - t;
+  if (s < 90) return 'à l\'instant'; if (s < 3600) return 'il y a ' + Math.round(s / 60) + ' min';
+  if (s < 86400) return 'il y a ' + Math.round(s / 3600) + ' h';
+  return new Date(t * 1000).toLocaleString('fr-FR', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+}
+async function api(quoi, corps, brut) {
+  const o = corps === undefined ? {} : {method: 'POST', body: brut ? corps : JSON.stringify(corps)};
+  const r = await fetch('/api/admin/' + quoi, o);
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  if (r.status == 401) { montrerConnexion(true); throw new Error('connexion'); }
+  if (!r.ok) throw new Error(d.erreur || ('Erreur ' + r.status));
+  return d;
+}
+const NOMS = {release: 'comme la Release', change: 'changé sur le NAS', ajoute: 'ajouté sur le NAS', inconnu: 'copie à la main'};
+
+// ---------------------------------------------------------------- connexion
+let CREER = false;
+function montrerConnexion(mdp) {
+  CREER = !mdp;
+  $('app').classList.add('cache'); $('sortir').classList.add('cache'); $('connexion').classList.remove('cache');
+  $('cx-titre').textContent = CREER ? 'Choisir le mot de passe' : 'Connexion';
+  $('cx-aide').textContent = CREER ? 'Première visite : choisissez le mot de passe de cette page (6 caractères au moins).' : '';
+  $('cx-2').classList.toggle('cache', !CREER);
+  $('cx-ok').textContent = CREER ? 'Enregistrer' : 'Entrer';
+  $('cx-mdp').focus();
+}
+$('cx-ok').onclick = async () => {
+  $('cx-err').textContent = '';
+  const mdp = $('cx-mdp').value;
+  if (CREER && mdp !== $('cx-mdp2').value) { $('cx-err').textContent = 'Les deux ne sont pas pareils.'; return; }
+  try { await api(CREER ? 'motdepasse' : 'connexion', {mdp}); $('cx-mdp').value = $('cx-mdp2').value = ''; demarrer(); }
+  catch (e) { $('cx-err').textContent = e.message; }
+};
+$('cx-mdp').onkeydown = $('cx-mdp2').onkeydown = e => { if (e.key == 'Enter') $('cx-ok').click(); };
+$('sortir').onclick = async () => { await api('deconnexion', {}); montrerConnexion(true); };
+
+// ---------------------------------------------------------------- pages
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => page(b.dataset.p));
+function page(p) {
+  if (!$('p-' + p)) p = 'etat';
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('actif', b.dataset.p == p));
+  document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
+  location.hash = p;
+  if (p == 'contenu') chargerFichiers();
+}
+
+async function rafraichir() {
+  try { ETAT = await api('etat'); } catch (e) { return; }
+  const E = ETAT, rel = E.installee ? 'v0.1.' + E.installee : 'aucune';
+  $('e-rel').textContent = rel;
+  $('e-rel2').textContent = E.installee ? 'installée ' + quand(E.date) : 'contenu copié à la main';
+  $('e-nb').textContent = E.fichiers; $('e-oct').textContent = octets(E.octets);
+  $('e-chg').textContent = (E.etats.change || 0) + (E.etats.ajoute || 0);
+  $('e-cons').textContent = E.consoles.length;
+  $('e-cons2').textContent = E.consoles.length ? 'dernière ' + quand(E.consoles[0].vu) : 'aucune pour l\'instant';
+  $('e-serveur').innerHTML = 'Port <b>' + E.port + '</b>, contenu dans <code>' + esc(E.racine) + '</code>. Version du contenu (version.json) : <b>' + (E.build || '—') + '</b>.';
+  const al = [];
+  if (!E.jeton) al.push('Le jeton GitHub n\'est pas réglé : le serveur ne peut pas se mettre à jour tout seul (onglet « Mises à jour »).');
+  if (E.erreur) al.push(E.erreur);
+  if (E.derniere && E.derniere.n > E.installee) al.push('La Release ' + E.derniere.tag + ' est disponible.');
+  $('e-alerte').innerHTML = al.map(a => '<span class="err">' + esc(a) + '</span>').join('<br>') || '<span class="ok">Tout va bien.</span>';
+  // mises à jour
+  $('m-inst').textContent = rel;
+  $('m-gh').textContent = E.derniere ? E.derniere.tag + ' (' + E.derniere.date.slice(0, 10) + ')' : 'pas encore regardé';
+  $('m-etat').textContent = E.etat ? 'En cours : ' + E.etat + '…' : (E.verifie ? 'Regardé ' + quand(E.verifie) + '.' : '');
+  $('m-err').textContent = E.erreur || '';
+  $('m-jeton').innerHTML = E.jeton ? '<span class="ok">Jeton réglé.</span>' : '<span class="err">Pas encore de jeton.</span>';
+  if (document.activeElement !== $('m-heures')) { $('m-auto').checked = E.auto; $('m-heures').value = E.heures; }
+  // consoles
+  $('k-liste').innerHTML = E.consoles.map(c => '<tr><td>' + esc(c.console) + '</td><td>' + esc(c.ip) + '</td><td>' + (c.version ? 'v0.1.' + esc(c.version) : '—') +
+    '</td><td>' + quand(c.vu) + '</td><td>' + c.synchros + '</td><td>' + (c.a_jour ? '<span class="ok">à jour</span>' : 'a pris les nouveautés') +
+    '</td><td><button class="b gris petit" data-oublier="' + esc(c.ip + ' ' + c.console) + '">Oublier</button></td></tr>').join('') ||
+    '<tr><td colspan="7" class="leg">Aucune console pour l\'instant.</td></tr>';
+  $('j-liste').innerHTML = E.journal.map(j => '<tr><td class="leg" style="white-space:nowrap">' + quand(j.t) + '</td><td>' + esc(j.m) + '</td></tr>').join('') ||
+    '<tr><td class="leg">Rien depuis le démarrage.</td></tr>';
+}
+document.addEventListener('click', async e => {
+  const k = e.target.dataset && e.target.dataset.oublier;
+  if (k) { await api('oublier', {cle: k}); rafraichir(); }
+});
+
+// ---------------------------------------------------------------- mises à jour
+async function agir(bouton, f) {
+  bouton.disabled = true;
+  try { await f(); } catch (e) { if (e.message != 'connexion') toast(e.message); }
+  bouton.disabled = false; rafraichir();
+}
+$('m-verif').onclick = () => agir($('m-verif'), () => api('verifier', {}));
+$('m-inst-b').onclick = () => agir($('m-inst-b'), async () => {
+  toast('Installation…');
+  const b = await api('installer', {});
+  toast(b.nouveau ? 'v0.1.' + b.installee + ' installée (' + b.ecrits + ' fichiers)' + (b.relance ? ', le serveur redémarre' : '') : 'Déjà à jour.');
+});
+$('m-force').onclick = () => agir($('m-force'), async () => {
+  if (!confirm('Réinstaller la dernière Release ? Les fichiers changés sur le NAS restent gardés.')) return;
+  const b = await api('installer', {force: true}); toast('v0.1.' + b.installee + ' réinstallée.');
+});
+$('m-jeton-b').onclick = () => agir($('m-jeton-b'), async () => { await api('reglages', {jeton: $('m-jeton-in').value}); $('m-jeton-in').value = ''; toast('Jeton enregistré.'); });
+$('m-jeton-x').onclick = () => agir($('m-jeton-x'), async () => { await api('reglages', {jeton: ''}); toast('Jeton effacé.'); });
+$('m-auto-b').onclick = () => agir($('m-auto-b'), async () => { await api('reglages', {auto: $('m-auto').checked, heures: +$('m-heures').value || 6}); toast('Enregistré.'); });
+
+// ---------------------------------------------------------------- contenu
+async function chargerFichiers() {
+  try { FICHIERS = (await api('fichiers')).fichiers; } catch (e) { return; }
+  dessinerFichiers();
+}
+function dessinerFichiers() {
+  const f = $('c-filtre').value.toLowerCase(), et = $('c-etat').value;
+  const l = FICHIERS.filter(x => (!f || x.chemin.toLowerCase().includes(f)) && (!et || x.etat == et));
+  $('c-compte').textContent = l.length + ' fichier(s)' + (l.length > 400 ? ' : les 400 premiers sont montrés, cherchez pour affiner.' : '.');
+  $('c-liste').innerHTML = l.slice(0, 400).map(x => '<tr><td><a href="/' + esc(x.chemin) + '" target="_blank">' + esc(x.chemin) + '</a></td><td>' + octets(x.taille) +
+    '</td><td class="leg">' + quand(x.date) + '</td><td><span class="tag ' + x.etat + '">' + NOMS[x.etat] + '</span></td><td style="white-space:nowrap">' +
+    (x.etat == 'change' ? '<button class="b gris petit" data-restaurer="' + esc(x.chemin) + '">Remettre la Release</button>' : '') +
+    (x.etat == 'ajoute' ? '<button class="b gris petit" data-supprimer="' + esc(x.chemin) + '">Supprimer</button>' : '') +
+    '<button class="b gris petit" data-remplacer="' + esc(x.chemin) + '">Remplacer</button></td></tr>').join('');
+}
+$('c-filtre').oninput = $('c-etat').onchange = dessinerFichiers;
+$('c-fichier').onchange = () => {
+  const f = $('c-fichier').files[0];
+  if (f && !$('c-chemin').value) $('c-chemin').value = f.name.endsWith('.glb') ? 'animones3d/' + f.name : f.name;
+  $('c-msg').textContent = f ? f.name + ' (' + octets(f.size) + ') choisi.' : '';
+};
+$('c-envoyer').onclick = () => agir($('c-envoyer'), async () => {
+  const f = $('c-fichier').files[0], ch = $('c-chemin').value.trim();
+  if (!f || !ch) { toast('Choisissez un fichier et son chemin.'); return; }
+  await api('envoyer?chemin=' + encodeURIComponent(ch), await f.arrayBuffer(), true);
+  toast(ch + ' envoyé.'); $('c-msg').textContent = ''; $('c-fichier').value = ''; chargerFichiers();
+});
+document.addEventListener('click', async e => {
+  const d = e.target.dataset || {};
+  if (d.restaurer && confirm('Remettre ' + d.restaurer + ' comme dans la Release ?')) {
+    try { await api('restaurer', {chemin: d.restaurer}); toast('Remis.'); } catch (x) { toast(x.message); } chargerFichiers(); rafraichir();
+  } else if (d.supprimer && confirm('Supprimer ' + d.supprimer + ' du NAS ?')) {
+    try { await api('supprimer', {chemin: d.supprimer}); toast('Supprimé.'); } catch (x) { toast(x.message); } chargerFichiers(); rafraichir();
+  } else if (d.remplacer) {
+    $('c-chemin').value = d.remplacer; $('c-fichier').click();
+  }
+});
+
+// ---------------------------------------------------------------- réglages
+$('r-mdp-b').onclick = () => agir($('r-mdp-b'), async () => { await api('motdepasse', {mdp: $('r-mdp').value}); $('r-mdp').value = ''; toast('Mot de passe changé.'); });
+
+async function demarrer() {
+  const s = await (await fetch('/api/admin/statut')).json();
+  if (!s.connecte) return montrerConnexion(s.mdp);
+  $('connexion').classList.add('cache'); $('app').classList.remove('cache'); $('sortir').classList.remove('cache');
+  page((location.hash || '#etat').slice(1));
+  await rafraichir();
+  clearInterval(window._r); window._r = setInterval(() => { if (!document.hidden && !$('app').classList.contains('cache')) rafraichir(); }, 5000);
+}
+demarrer();
+</script>
+</body>
+</html>

@@ -8,6 +8,7 @@ Il distribue le dossier du contenu au jeu :
   GET /api/etat        {"jeu": "animone3d", "fichiers": n, "tout": ...}
   GET /<chemin>        un fichier du contenu
   GET /maj             la page des mises à jour ; POST /maj/jeton (le jeton GitHub), POST /maj/verifier, POST /maj/installer
+  GET /admin           la page d'admin (admin.html, mot de passe choisi à la première visite) ; son API : /api/admin/*
 Le jeu ne télécharge que ce qui a changé et garde une copie pour jouer sans le NAS.
 
 Les mises à jour : chaque Release du dépôt animone-3d contient animone3d-nas.zip (ce serveur et le contenu). Le dépôt est privé :
@@ -16,7 +17,7 @@ s'il y a une Release plus récente et l'installe tout seul. Un fichier changé �
 installation (un .glb refait dans Blender…) est gardé tel quel. Si serveur3d.py change, le serveur se relance (os.execv).
 Rien que la bibliothèque standard de Python : il tourne dans le conteneur python:3-alpine (serveur/docker-compose.yml).
 """
-import hashlib, html, io, json, os, re, shutil, sys, threading, time, urllib.error, urllib.request, zipfile
+import collections, hashlib, hmac, html, io, json, os, re, secrets, shutil, sys, threading, time, urllib.error, urllib.request, zipfile
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
 
@@ -66,6 +67,13 @@ MAJ_DEPOT = 'Setivos/animone-3d'
 MAJ_FICHIER = os.path.join(APP_DIR, 'maj.json')
 _maj = {'etat': '', 'erreur': '', 'verifie': 0, 'derniere': None}
 _maj_seul = threading.Lock()
+RELEASE_ZIP = os.path.join(APP_DIR, 'release.zip')
+_journal = collections.deque(maxlen=300)
+
+
+def journal(msg):
+    _journal.append((int(time.time()), msg))
+    print(msg, flush=True)
 
 
 class MajErreur(Exception):
@@ -152,6 +160,12 @@ def maj_installer(force=False):
             raise MajErreur('Le téléchargement est incomplet.')
         z = zipfile.ZipFile(io.BytesIO(data))
         _maj['etat'] = 'Installation de %s' % d['tag']
+        try:                                     # gardée pour « remettre le fichier de la Release » (page d'admin)
+            with open(RELEASE_ZIP + '.tmp', 'wb') as f:
+                f.write(data)
+            os.replace(RELEASE_ZIP + '.tmp', RELEASE_ZIP)
+        except OSError:
+            pass
         avant, apres = r.get('fichiers', {}), {}
         gardes, ecrits, retires = [], 0, 0
         serveur_change = False
@@ -188,7 +202,7 @@ def maj_installer(force=False):
         r['installee'] = d['n']; r['fichiers'] = apres; r['date'] = int(time.time()); r['gardes'] = gardes
         maj_ecrire(r)
         _maj['etat'] = ''
-        print('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)), flush=True)
+        journal('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)))
         bilan = {'installee': d['n'], 'nouveau': True, 'ecrits': ecrits, 'retires': retires, 'gardes': gardes, 'relance': serveur_change}
         if serveur_change and not os.environ.get('ANIMONE3D_PAS_DE_RELANCE'):
             threading.Timer(1.0, lambda: os.execv(sys.executable, [sys.executable] + sys.argv)).start()
@@ -205,7 +219,7 @@ def maj_auto():
                 maj_installer()
             except Exception as e:
                 _maj['erreur'] = str(e); _maj['etat'] = ''
-                print('Mise à jour automatique : %s' % e, flush=True)
+                journal('Mise à jour automatique : %s' % e)
         time.sleep(max(1, float(r.get('heures', 6))) * 3600)
 
 
@@ -229,8 +243,157 @@ def page_maj():
     l.append('<form method="post" action="/maj/jeton"><input name="jeton" type="password" placeholder="github_pat_…" autocomplete="off">'
              '<button>Enregistrer le jeton</button></form>')
     l.append('<form method="post" action="/maj/installer"><button>Installer la dernière Release maintenant</button></form>')
-    l.append('<p>Avec un jeton, le serveur vérifie tout seul toutes les %s heures.</p><p><a href="/">Retour</a></p>' % r['heures'])
+    l.append('<p>Avec un jeton, le serveur vérifie tout seul toutes les %s heures.</p><p><a href="/admin">Page d\'admin</a> · <a href="/">Retour</a></p>' % r['heures'])
     return '\n'.join(l)
+
+
+# ---------------------------------------------------------------- la page d'admin (/admin)
+ADMIN_FICHIER = os.path.join(APP_DIR, 'admin.json')        # le mot de passe (salé, haché), jamais dans le dépôt
+CONSOLES_FICHIER = os.path.join(APP_DIR, 'consoles.json')
+_sessions = {}                                             # jeton de session -> date de fin
+_consoles = {}
+_cons_verrou = threading.Lock()
+TAILLE_ENVOI = 64 << 20
+
+
+def admin_lire():
+    try:
+        with open(ADMIN_FICHIER, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _hache(mdp, sel):
+    return hashlib.pbkdf2_hmac('sha256', mdp.encode('utf-8'), bytes.fromhex(sel), 200000).hex()
+
+
+def admin_mdp(mdp):
+    sel = secrets.token_hex(16)
+    a = admin_lire(); a.update({'sel': sel, 'hache': _hache(mdp, sel)})
+    with open(ADMIN_FICHIER + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(a, f)
+    os.replace(ADMIN_FICHIER + '.tmp', ADMIN_FICHIER)
+
+
+def admin_ok(mdp):
+    a = admin_lire()
+    return bool(a.get('sel')) and hmac.compare_digest(_hache(mdp, a['sel']), a.get('hache', ''))
+
+
+def nouvelle_session():
+    t = secrets.token_urlsafe(24)
+    maintenant = time.time()
+    for k in [k for k, v in _sessions.items() if v < maintenant]:
+        del _sessions[k]
+    _sessions[t] = maintenant + 30 * 86400
+    return t
+
+
+def consoles_charger():
+    try:
+        with open(CONSOLES_FICHIER, encoding='utf-8') as f:
+            _consoles.update(json.load(f))
+    except (OSError, ValueError):
+        pass
+
+
+def console_vue(ip, q, a_jour):
+    """Un jeu a demandé le manifeste : on retient qui (adresse, console, version) et quand."""
+    console = re.sub(r'[^a-z0-9-]', '', (q.get('console', [''])[0] or 'inconnue').lower())[:20] or 'inconnue'
+    cle = '%s %s' % (ip, console)
+    with _cons_verrou:
+        c = _consoles.setdefault(cle, {'ip': ip, 'console': console, 'synchros': 0, 'premiere': int(time.time())})
+        c['version'] = re.sub(r'[^0-9]', '', q.get('version', [''])[0])[:9]
+        c['vu'] = int(time.time()); c['synchros'] += 1; c['a_jour'] = a_jour
+        try:
+            with open(CONSOLES_FICHIER + '.tmp', 'w', encoding='utf-8') as f:
+                json.dump(_consoles, f)
+            os.replace(CONSOLES_FICHIER + '.tmp', CONSOLES_FICHIER)
+        except OSError:
+            pass
+
+
+def contenu_liste():
+    """Tous les fichiers du contenu, avec leur état par rapport à la Release installée."""
+    r = maj_reglages(); rel_fs = r.get('fichiers', {}); fs = fichiers(); l = []
+    for rel, emp in fs.items():
+        k = 'contenu/' + rel
+        if not r['installee']:
+            etat = 'inconnu'
+        elif k not in rel_fs:
+            etat = 'ajoute'
+        elif rel_fs[k] != emp:
+            etat = 'change'
+        else:
+            etat = 'release'
+        try:
+            st = os.stat(os.path.join(RACINE, *rel.split('/')))
+            l.append({'chemin': rel, 'taille': st.st_size, 'date': int(st.st_mtime), 'etat': etat})
+        except OSError:
+            pass
+    return l
+
+
+def chemin_contenu(rel):
+    rel = (rel or '').strip().lstrip('/').replace('\\', '/')
+    if not servi(rel):
+        raise MajErreur('Ce chemin n\'est pas un fichier de contenu (extensions : %s).' % ', '.join(sorted(EXT_OK)))
+    return rel, os.path.join(RACINE, *rel.split('/'))
+
+
+def contenu_envoyer(rel, data):
+    rel, p = chemin_contenu(rel)
+    if rel.endswith('.json'):
+        try:
+            json.loads(data.decode('utf-8'))
+        except (UnicodeDecodeError, ValueError) as e:
+            raise MajErreur('Ce JSON n\'est pas valide : %s' % e)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + '.tmp', 'wb') as f:
+        f.write(data)
+    os.replace(p + '.tmp', p)
+    journal('Admin : %s envoyé (%d octets)' % (rel, len(data)))
+
+
+def contenu_restaurer(rel):
+    rel, p = chemin_contenu(rel)
+    try:
+        with zipfile.ZipFile(RELEASE_ZIP) as z:
+            data = z.read('animone3d/contenu/' + rel)
+    except (OSError, KeyError, zipfile.BadZipFile):
+        raise MajErreur('La Release installée n\'a pas ce fichier (ou elle a été copiée à la main : installez-la depuis la page).')
+    with open(p + '.tmp', 'wb') as f:
+        f.write(data)
+    os.replace(p + '.tmp', p)
+    journal('Admin : %s remis comme dans la Release' % rel)
+
+
+def contenu_supprimer(rel):
+    rel, p = chemin_contenu(rel)
+    if rel == 'version.json':
+        raise MajErreur('version.json vient de la Release : on ne le supprime pas.')
+    try:
+        os.remove(p)
+    except OSError:
+        raise MajErreur('Fichier introuvable.')
+    journal('Admin : %s supprimé' % rel)
+
+
+def admin_etat():
+    r = maj_reglages(); fs = contenu_liste()
+    compte = collections.Counter(f['etat'] for f in fs)
+    try:
+        with open(os.path.join(RACINE, 'version.json'), encoding='utf-8') as f:
+            build = json.load(f).get('build', 0)
+    except (OSError, ValueError):
+        build = 0
+    return {'installee': r['installee'], 'build': build, 'jeton': bool(r['jeton']), 'auto': r['auto'], 'heures': r['heures'],
+            'derniere': _maj['derniere'], 'verifie': _maj['verifie'], 'etat': _maj['etat'], 'erreur': _maj['erreur'],
+            'date': r.get('date', 0), 'fichiers': len(fs), 'octets': sum(f['taille'] for f in fs), 'etats': compte,
+            'racine': RACINE, 'port': PORT, 'release_zip': os.path.exists(RELEASE_ZIP),
+            'consoles': sorted(_consoles.values(), key=lambda c: -c.get('vu', 0)),
+            'journal': [{'t': t, 'm': m} for t, m in list(_journal)[-80:]][::-1]}
 
 
 class Requete(BaseHTTPRequestHandler):
@@ -257,7 +420,9 @@ class Requete(BaseHTTPRequestHandler):
         if chemin == '/manifest.json':
             fs = fichiers()
             tout = hashlib.sha1(json.dumps(fs, sort_keys=True).encode()).hexdigest()[:16]
-            if parse_qs(u.query).get('connu', [''])[0] == tout:
+            q = parse_qs(u.query)
+            console_vue(self.client_address[0], q, q.get('connu', [''])[0] == tout)
+            if q.get('connu', [''])[0] == tout:
                 return self._json({'inchange': 1, 'tout': tout})
             return self._json({'fichiers': fs, 'tout': tout})
         if chemin == '/api/etat':
@@ -269,10 +434,18 @@ class Requete(BaseHTTPRequestHandler):
             v = 'v0.1.%d' % r['installee'] if r['installee'] else 'copie à la main'
             return self._envoie(('<!doctype html><meta charset="utf-8"><title>Animone 3D</title>'
                                  f'<h1>Serveur d\'Animone 3D</h1><p>{n} fichiers de contenu dans {RACINE}.</p>'
-                                 f'<p>Release installée : {v}. <a href="/maj">Mises à jour</a></p>').encode(),
+                                 f'<p>Release installée : {v}. <a href="/admin">Page d\'admin</a> · <a href="/maj">Mises à jour</a></p>').encode(),
                                 'text/html; charset=utf-8')
         if chemin == '/maj':
             return self._envoie(page_maj().encode(), 'text/html; charset=utf-8')
+        if chemin in ('/admin', '/admin/'):
+            try:
+                with open(os.path.join(APP_DIR, 'admin.html'), 'rb') as f:
+                    return self._envoie(f.read(), 'text/html; charset=utf-8')
+            except OSError:
+                return self._envoie('admin.html manque à côté de serveur3d.py'.encode(), 'text/plain; charset=utf-8', 404)
+        if chemin.startswith('/api/admin/'):
+            return self._admin(chemin[11:], u, b'')
         if chemin == '/api/maj':
             r = maj_reglages()
             return self._json({'installee': r['installee'], 'jeton': bool(r['jeton']), 'derniere': _maj['derniere'],
@@ -288,10 +461,93 @@ class Requete(BaseHTTPRequestHandler):
             return self._envoie(b'introuvable', 'text/plain', 404)
         return self._envoie(data, TYPES.get(os.path.splitext(rel)[1].lower(), 'application/octet-stream'))
 
+    def _session(self):
+        for morceau in (self.headers.get('Cookie') or '').split(';'):
+            k, _, v = morceau.strip().partition('=')
+            if k == 'admin3d' and _sessions.get(v, 0) > time.time():
+                return True
+        return False
+
+    def _admin(self, quoi, u, corps):
+        """L'API de la page d'admin. Sans mot de passe enregistré, seule « motdepasse » répond (première visite)."""
+        q = parse_qs(u.query)
+        try:
+            a = admin_lire()
+            if quoi == 'statut':
+                return self._json({'mdp': bool(a.get('sel')), 'connecte': self._session()})
+            if quoi in ('motdepasse', 'connexion'):
+                d = json.loads(corps or b'{}'); mdp = str(d.get('mdp', ''))
+                if quoi == 'motdepasse':
+                    if a.get('sel') and not self._session():
+                        return self._json({'erreur': 'Connectez-vous d\'abord.'}, 403)
+                    if len(mdp) < 6:
+                        return self._json({'erreur': 'Au moins 6 caractères.'}, 400)
+                    admin_mdp(mdp); journal('Admin : mot de passe %s' % ('changé' if a.get('sel') else 'choisi'))
+                elif not admin_ok(mdp):
+                    time.sleep(1)
+                    return self._json({'erreur': 'Mot de passe incorrect.'}, 403)
+                t = nouvelle_session()
+                data = b'{"ok": 1}'
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(data)))
+                self.send_header('Set-Cookie', 'admin3d=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=2592000' % t)
+                self.end_headers(); self.wfile.write(data)
+                return
+            if not self._session():
+                return self._json({'erreur': 'Connexion demandée.'}, 401)
+            if quoi == 'etat':
+                return self._json(admin_etat())
+            if quoi == 'fichiers':
+                return self._json({'fichiers': contenu_liste()})
+            if quoi == 'deconnexion':
+                for morceau in (self.headers.get('Cookie') or '').split(';'):
+                    k, _, v = morceau.strip().partition('=')
+                    if k == 'admin3d':
+                        _sessions.pop(v, None)
+                return self._json({'ok': 1})
+            if quoi == 'envoyer':
+                contenu_envoyer(q.get('chemin', [''])[0], corps); return self._json({'ok': 1})
+            d = json.loads(corps or b'{}')
+            if quoi == 'restaurer':
+                contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi == 'supprimer':
+                contenu_supprimer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi == 'reglages':
+                r = maj_reglages()
+                if 'jeton' in d:
+                    r['jeton'] = str(d['jeton']).strip(); journal('Admin : jeton GitHub %s' % ('enregistré' if r['jeton'] else 'effacé'))
+                if 'auto' in d:
+                    r['auto'] = bool(d['auto'])
+                if 'heures' in d:
+                    r['heures'] = max(1, min(168, int(d['heures'])))
+                maj_ecrire(r); _maj['erreur'] = ''
+                return self._json({'ok': 1})
+            if quoi == 'verifier':
+                return self._json(maj_verifier())
+            if quoi == 'installer':
+                return self._json(maj_installer(force=bool(d.get('force'))))
+            if quoi == 'oublier':
+                with _cons_verrou:
+                    _consoles.pop(str(d.get('cle', '')), None)
+                return self._json({'ok': 1})
+        except MajErreur as e:
+            _maj['erreur'] = str(e) if quoi in ('verifier', 'installer') else _maj['erreur']; _maj['etat'] = ''
+            return self._json({'erreur': str(e)}, 400)
+        except (ValueError, TypeError):
+            return self._json({'erreur': 'Requête mal formée.'}, 400)
+        return self._json({'erreur': 'introuvable'}, 404)
+
     def do_POST(self):
         chemin = urlparse(self.path).path
         n = int(self.headers.get('Content-Length') or 0)
+        if chemin.startswith('/api/admin/'):
+            if n > TAILLE_ENVOI:
+                return self._json({'erreur': 'Fichier trop gros (64 Mo au plus).'}, 413)
+            return self._admin(chemin[11:], urlparse(self.path), self.rfile.read(n) if n else b'')
         corps = self.rfile.read(min(n, 65536)).decode('utf-8', 'replace') if n else ''
+        if admin_lire().get('sel') and not self._session():     # une fois le mot de passe choisi, /maj/* le demande aussi
+            self.send_response(303); self.send_header('Location', '/admin'); self.send_header('Content-Length', '0'); self.end_headers()
+            return
         try:
             if chemin == '/maj/jeton':
                 j = parse_qs(corps).get('jeton', [''])[0].strip()
@@ -313,6 +569,7 @@ class Requete(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     print(f'Animone 3D : contenu {RACINE}, port {PORT} ({len(fichiers())} fichiers)', flush=True)
+    consoles_charger()
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':
         threading.Thread(target=maj_auto, daemon=True).start()
     ThreadingHTTPServer(('', PORT), Requete).serve_forever()

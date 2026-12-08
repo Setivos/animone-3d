@@ -91,7 +91,7 @@ viennent de son contenu, passés en 3D.
 | `tools/test_maj_nas.py` | Essaie la mise à jour du serveur du NAS depuis un faux GitHub |
 | `tools/gen_animone3d.py` | Écrit les modèles 3D `contenu/animones3d/<id>.glb` (glTF 2.0, avec squelette) à partir des formes simples, et les squelettes animés `contenu/squelettes3d/<famille>.glb` |
 | `tools/test_pc.sh` | Compile la version PC (`compiler` : compile seulement) ; `tools/test_pc.sh base` joue le scénario de test ; `nas` : le contenu depuis un serveur local |
-| `serveur/serveur3d.py`, `serveur/docker-compose.yml` | Le serveur d'Animone 3D sur le NAS (port 8886) ; voir `docs/NAS.md` |
+| `serveur/serveur3d.py`, `serveur/admin.html`, `serveur/docker-compose.yml` | Le serveur d'Animone 3D sur le NAS (port 8886) ; voir `docs/NAS.md` |
 | `tools/copier_regles.py` | Recopie `source/regles.h` depuis Animone 2D (GitHub avec `gh`, ou `--depuis ../animone`) ; `--verifier` dit si la copie est à jour |
 | `tools/icones.sh` | Réécrit les images 2D `contenu/animones2d/<id>.png` (256 px) en photographiant les modèles 3D |
 | `include/` | `stb_image.h` (lecture des PNG), `stb_image_write.h` (écriture, PC seulement) |
@@ -165,6 +165,8 @@ une copie et, sans NAS, joue avec elle (ou avec le contenu rangé dans le jeu). 
 Chaque Release contient `animone3d-nas.zip` (le serveur et le contenu). Avec un jeton GitHub réglé sur la page
 `http://<nas>:8886/maj`, le serveur installe tout seul chaque nouvelle Release (il garde les fichiers changés à la main sur le NAS),
 et le jeu n'utilise pas un NAS resté sur une Release plus ancienne que lui (`contenu/version.json`).
+La **page d'admin** `http://<nas>:8886/admin` (`serveur/admin.html`, mot de passe choisi à la première visite) montre l'état,
+les mises à jour, le contenu (envoyer un fichier, remettre celui de la Release), les consoles qui se connectent et le journal.
 
 ## Porte A
 
