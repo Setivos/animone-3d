@@ -916,6 +916,28 @@
    ]
   },
   {
+   "nom": "",
+   "x": 10.0,
+   "y": 2.0,
+   "message": true,
+   "unefois": false,
+   "texte": [],
+   "id": 10,
+   "si": "!lili-cadeau",
+   "appelle": 5
+  },
+  {
+   "nom": "",
+   "x": 11.0,
+   "y": 2.0,
+   "message": true,
+   "unefois": false,
+   "texte": [],
+   "id": 11,
+   "si": "!lili-cadeau",
+   "appelle": 5
+  },
+  {
    "nom": "Panneau",
    "x": 3.0,
    "y": 6.0,
@@ -942,6 +964,24 @@
    "texte": [
     "Boutique de Pistache : bulles, baies et potions."
    ]
+  },
+  {
+   "nom": "obstacle",
+   "x": 20.0,
+   "y": 15.0,
+   "obstacle": "grognon",
+   "texte": [
+    "Un petit Animone grognon boude dans le passage."
+   ],
+   "id": 19
+  },
+  {
+   "nom": "obstacle",
+   "x": 20.0,
+   "y": 19.0,
+   "obstacle": "feu",
+   "texte": [],
+   "id": 20
   },
   {
    "nom": "coffre",

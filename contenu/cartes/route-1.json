@@ -1022,6 +1022,16 @@
    "id": 9
   },
   {
+   "nom": "obstacle",
+   "x": 14.0,
+   "y": 14.0,
+   "obstacle": "ronces",
+   "texte": [
+    "Des ronces cachent un recoin. On aperçoit quelque chose derrière..."
+   ],
+   "id": 10
+  },
+  {
    "nom": "Rival Kaï",
    "x": 9.0,
    "y": 15.0,

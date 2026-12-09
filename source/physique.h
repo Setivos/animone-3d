@@ -32,7 +32,8 @@ static int physRepousser(float *x, float *z, float r, float h) {
                 bouge = touche = 1;
             }
         for (int i = 0; i < C.npnj; i++) {
-            if (C.pnj[i].cache || C.pnj[i].sorte == HB_PLAQUE || C.pnj[i].sorte == HB_BARRIERE || C.pnj[i].sorte == HB_OBJET) continue;   /* une barrière fermée bloque sa case (histoire.h) */
+            int so = C.pnj[i].sorte;      /* une barrière fermée, un obstacle, un rocher bloquent leur case (histoire.h) ; messages, scènes et lumières ne se voient pas */
+            if (C.pnj[i].cache || so == HB_PLAQUE || so == HB_BARRIERE || so == HB_OBJET || so == HB_OBSTACLE || so == HB_ROCHER || so == HB_MESSAGE || so == HB_SCENE || so == HB_LUMIERE) continue;
             float dx = *x - C.pnj[i].x, dz = *z - C.pnj[i].z, d2 = dx * dx + dz * dz, rr = r + 0.28f;
             if (d2 >= rr * rr || d2 < 1e-8f) continue;
             float d = sqrtf(d2), k = (rr - d) / d; *x += dx * k; *z += dz * k; bouge = touche = 1;

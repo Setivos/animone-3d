@@ -107,7 +107,7 @@ static int atParlerA(const char *carte, const char *nom) {
     static const int D[4][2] = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
     for (int k = 0; k < 4; k++) {
         int x = (int)floorf(h->x) + D[k][0], z = (int)floorf(h->z) + D[k][1], libre = x >= 0 && z >= 0 && x < C.L && z < C.H && !C.bloque[z][x];
-        for (int i = 0; i < C.npnj && libre; i++) if (&C.pnj[i] != h && (int)floorf(C.pnj[i].x) == x && (int)floorf(C.pnj[i].z) == z) libre = 0;
+        for (int i = 0; i < C.npnj && libre; i++) if (&C.pnj[i] != h && !C.pnj[i].cache && C.pnj[i].sorte != HB_MESSAGE && C.pnj[i].sorte != HB_SCENE && C.pnj[i].sorte != HB_LUMIERE && (int)floorf(C.pnj[i].x) == x && (int)floorf(C.pnj[i].z) == z) libre = 0;
         if (!libre) continue;
         M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z;
         M.angle = atan2f(h->x - M.x, h->z - M.z); M.camAngle = M.angle + PI + 0.5f; ATH.vuCombat = 0;
@@ -683,6 +683,7 @@ static int autotestMaj(float dt) {
             atParlerA("plage-coquillages", "arbuste"); ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3) { if (AT.t < 0.3f || atJouer(dt)) break;
             verifier(sacCompte("baie-douce") == ATH.i + 2, "pas deux fois le même jour");
+            mondeEntrer("route-1", 1.5f, 1.5f); poserDrap("degage:route-1:10"); histoireCarte();      /* les ronces devant l'objet : l'étape 59 les essaie */
             ATH.i = P.bulles; verifier(atParlerA("route-1", "objet"), "un objet par terre sur la Route 1"); ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) { if (AT.t < 0.3f || atJouer(dt)) break;
             Habitant *o = atHabitant("objet");
@@ -818,6 +819,71 @@ static int autotestMaj(float dt) {
             ETAT = E_MONDE; M.versCombat = 0;
             OPT.rencontres = 1; ATH.phase = 0; suivante();
         }
+        break; }
+    case 59: { /* les obstacles, le rocher et la dalle, la source, les messages, une scène, les lumières (comme Animone 2D) */
+        Habitant *h;
+        if (ATH.phase == 0) {
+            mondeEntrer("bourg-trefle", 1.5f, 1.5f); mondeEntrer("route-1", 1.5f, 1.5f);
+            oterDrap("degage:route-1:10"); histoireCarte();
+            h = atHabitant("obstacle"); verifier(h && !h->cache && C.bloque[14][14], "les ronces bouchent le recoin de la Route 1");
+            int f = -1; for (int i = 0; i < NESP && f < 0; i++) if (ESP[i].ntypes && !strcmp(ESP[i].types[0], "feuille")) f = i;
+            ATH.i = P.n; for (int i = 0; i < P.n; i++) for (int t = 0; t < ESP[P.equipe[i].esp].ntypes; t++) if (!strcmp(ESP[P.equipe[i].esp].types[t], "feuille")) ATH.i = -1;
+            if (ATH.i >= 0 && f >= 0) { if (P.n >= 6) P.n = 5; ATH.i = P.n; P.equipe[P.n++] = nouveauMon(f, 10); }      /* un Animone Feuille dans l'équipe */
+            verifier(atParlerA("route-1", "obstacle"), "parler aux ronces"); M.camAngle = atan2f(M.x - 14.5f, M.z - 14.5f) + .5f;
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        if (ATH.phase == 1) { if (AT.t < .3f) break; if (M.nlignes) { if (M.ligne == 0 && AT.t < .5f) break; IN.a = 1; break; }
+            if (AT.t < .6f) break; capture("49-ronces"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > 1.2f) {
+            h = atHabitant("obstacle"); verifier(h && h->cache && !C.bloque[14][14] && aDrap("degage:route-1:10"), "un Animone Feuille démêle les ronces");
+            if (ATH.i >= 0 && ATH.i < P.n) P.n = ATH.i;           /* on rend l'Animone prêté */
+            mondeEntrer("bourg-trefle", 20.5f, 17.5f); M.angle = 0; M.camAngle = atan2f(M.x - 20.5f, M.z - 19.5f) + .4f;
+            h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_OBSTACLE && !strcmp(OBST[C.pnj[i].obst].id, "feu")) h = &C.pnj[i];
+            verifier(h && !h->cache, "un feu de broussailles à Bourg-Trèfle");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { capture("50-feu-grognon"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) {       /* le rocher de la Plage : on le pousse deux fois, il tombe sur la dalle */
+            mondeEntrer("plage-coquillages", 1.5f, 1.5f); oterDrap("plage-dalle");
+            for (int d = P.ndrap - 1; d >= 0; d--) if (!strncmp(P.drap[d], "rocher:plage-coquillages:", 25)) oterDrap(P.drap[d]);
+            mondeEntrer("bourg-trefle", 1.5f, 1.5f); mondeEntrer("plage-coquillages", 13.5f, 2.5f); M.angle = PI / 2; M.camAngle = .5f;
+            h = atHabitant("rocher"); verifier(h && (int)h->x == 14 && C.bloque[2][14], "un rocher à pousser sur la Plage");
+            ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) {
+            h = atHabitant("rocher");
+            if (h && (int)h->tx < 16) { IN.mx = cosf(M.camAngle); IN.my = sinf(M.camAngle); }     /* marcher vers x+, quel que soit l'angle de la caméra */
+            else if (AT.t < 3.5f && h && !h->va) AT.t = 3.5f;
+            if (AT.t > 3.5f) {
+                verifier(h && (int)h->tx == 16 && aDrap("plage-dalle"), "le rocher poussé sur la dalle pose son drapeau");
+                ATH.phase = 6; AT.t = 0; }
+            break; }
+        if (ATH.phase == 6 && AT.t > .3f) { capture("51-rocher-dalle"); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7) {
+            sauvegarder(); mondeEntrer("bourg-trefle", 1.5f, 1.5f); mondeEntrer("plage-coquillages", 12.5f, 4.5f);
+            h = atHabitant("rocher"); verifier(h && (int)h->x == 16 && C.bloque[2][16] && !C.bloque[2][14], "le rocher garde sa place");
+            P.equipe[0].pv = 1; verifier(atParlerA("bois-luciole", "source"), "la source du Bois Luciole"); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8) { if (AT.t < .3f || atJouer(dt)) break;
+            verifier(P.equipe[0].pv == P.equipe[0].pvmax, "la source soigne l'équipe"); capture("52-source");
+            ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9) {        /* un message (une fois) dans la Grotte aux Cristaux, et ses lumières */
+            mondeEntrer("grotte-cristaux", 3.5f, 7.5f); oterDrap("vu:grotte-cristaux:6");
+            for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_MESSAGE) { char k[80]; snprintf(k, sizeof k, "vu:grotte-cristaux:%d", C.pnj[i].id); oterDrap(k); }
+            histoireCarte(); M.nlignes = 0; histoireCase(3, 8);
+            verifier(M.nlignes >= 2 && strstr(M.lignes[0], "Brrr"), "un message quand on marche dessus");
+            M.nlignes = 0; histoireCase(3, 8); verifier(M.nlignes == 0, "le message ne se lit qu'une fois");
+            int lu = 0; for (int i = 0; i < C.npnj; i++) lu += C.pnj[i].sorte == HB_LUMIERE; verifier(lu == 2, "deux lumières dans la grotte");
+            M.x = 6.5f; M.z = 6.5f; M.y = hauteurSol(M.x, M.z); M.camAngle = atan2f(M.x - 4.5f, M.z - 4.5f); ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .5f) { capture("53-grotte-lumieres"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11) {       /* la scène du laboratoire : Basile voit le joueur, vient, parle, puis retourne à sa place */
+            mondeEntrer("bourg-trefle", 1.5f, 1.5f); oterDrap("vu:laboratoire:5");
+            mondeEntrer("laboratoire", 1.5f, 6.5f); M.camAngle = .3f; ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12) {
+            if (AT.t > .2f && AT.t < .3f) verifier(SC.on, "la scène du laboratoire commence toute seule");
+            if (SC.on && M.nlignes && fmodf(AT.t, .25f) < dt) { if (!ATH.vuCombat) { capture("54-scene"); ATH.vuCombat = 1; } else IN.a = 1; }
+            if (!SC.on && AT.t > .5f) { h = atHabitant("Assistant Basile");
+                verifier(h && fabsf(h->x - 7.5f) < .05f && fabsf(h->z - 2.5f) < .05f && aDrap("vu:laboratoire:5"), "Basile est retourné à sa place");
+                ATH.vuCombat = 0; ATH.phase = 0; suivante(); }
+            else if (AT.t > 20) { verifier(0, "la scène du laboratoire se finit"); ATH.phase = 0; suivante(); }
+            break; }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

@@ -267,6 +267,16 @@
     "Bonjour !"
    ],
    "id": 1
+  },
+  {
+   "nom": "source",
+   "x": 4.0,
+   "y": 4.0,
+   "source": true,
+   "texte": [
+    "Une source fraîche : toute l'équipe reprend des forces avant la montée."
+   ],
+   "id": 5
   }
  ],
  "passages": [

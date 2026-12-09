@@ -8,7 +8,8 @@
 #define CARTE_MAX 64
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 /* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
-enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE };
+enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE,
+       HB_OBSTACLE, HB_SOURCE, HB_ROCHER, HB_MESSAGE, HB_SCENE, HB_LUMIERE };   /* les 6 derniers : comme les objets d'Animone 2D (monde.h « actionObjet ») */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
@@ -18,7 +19,28 @@ typedef struct {
     char ouverte[2][200]; int nouverte;      /* une barrière : ce qu'on lit quand elle est ouverte */
     char cle[32]; char vend[16][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
     float x0, z0; int bloqueAvant; Lecteur lect;
+    int obst, unefois, appelle, autoScene;   /* un obstacle (OBST, histoire.h) ; un message ou une scène vus une fois ; l'habitant qu'un message fait venir */
+    int va; float tx, tz, marche;            /* pendant une scène : il marche vers (tx, tz) ; va = 2 : vers le joueur */
+    char emote[4]; float emoteT;             /* sa petite bulle (« ! », « ? », cœur) */
+    V3 lum; float rayon; int vacille;        /* une lumière : sa couleur */
+    int rx0, rz0; float poussee;             /* un rocher : sa case de départ ; la poussée du joueur contre lui */
 } Habitant;
+/* les obstacles : la sorte, le type d'Animone qui sait faire (comme Animone 2D, carte.h « OBST ») */
+static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
+    {"ronces", "feuille", "Ronces", "Des ronces piquantes bouchent le passage.", "%s démêle les ronces avec ses feuilles : le chemin est libre !"},
+    {"rocher-fissure", "caillou", "Rocher fissuré", "Un gros rocher fissuré bloque le passage.", "%s fonce dedans : le rocher se casse en mille morceaux !"},
+    {"glace", "flamme", "Bloc de glace", "Un gros bloc de glace bloque le passage.", "%s souffle tout chaud : la glace fond !"},
+    {"feu", "onde", "Feu de broussailles", "Un petit feu de broussailles barre la route.", "%s arrose les flammes : le feu s'éteint !"},
+    {"feuilles", "brise", "Tas de feuilles", "Un énorme tas de feuilles cache quelque chose.", "%s souffle un grand coup : les feuilles s'envolent !"},
+    {"machine", "etincelle", "Machine éteinte", "Une vieille machine toute éteinte.", "%s envoie une petite étincelle : la machine se rallume !"},
+    {"grognon", "douceur", "Animone grognon", "Un Animone grognon boude au milieu du chemin.", "%s lui fait un gros câlin : il sourit et s'en va !"},
+    {"voile", "lumiere", "Voile d'ombre", "Un voile d'ombre si épais qu'on ne voit rien au travers.", "%s brille de toutes ses forces : l'ombre se dissipe !"},
+    {"ferraille", "metal", "Tas de ferraille", "Un tas de vieille ferraille bouche le passage.", "%s attire toute la ferraille d'un coup : le chemin est libre !"},
+    {"lave", "givre", "Coulée de lave", "Une coulée de lave bouillante coupe le chemin.", "%s souffle un vent glacé : la lave refroidit et devient de la pierre !"},
+    {"sceau", "ombre", "Sceau ancien", "Un sceau ancien brille d'une lumière dorée. Seule une ombre peut s'y glisser.", "%s se glisse dans le sceau : il s'ouvre sans un bruit !"},
+};
+#define NOBST ((int)(sizeof OBST / sizeof OBST[0]))
+static int obstSorte(const char *id) { for (int i = 0; i < NOBST; i++) if (!strcmp(OBST[i].id, id)) return i; return 0; }
 typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; } Passage;
 typedef struct { int esp, min, max, poids, moment; char date[24]; } Rencontre;   /* moment : RM_JOUR… (comme Animone 2D) ; date : « 10-25..11-02 » */
 enum { RM_TOUJOURS, RM_JOUR, RM_NUIT, RM_PLUIE, RM_NEIGE, RM_PECHE, RM_RARE, RM_DATE };
@@ -412,13 +434,19 @@ static int carteCharger(const char *id) {
         h->sorte = h->dresseur ? HB_DRESSEUR : h->panneau ? HB_PANNEAU : cJSON_GetObjectItem(o, "animone") ? HB_ANIMONE
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "barriere")) ? HB_BARRIERE : cJSON_IsTrue(cJSON_GetObjectItem(o, "interrupteur")) ? HB_INTERRUPTEUR
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "plaque")) ? HB_PLAQUE : cJSON_IsTrue(cJSON_GetObjectItem(o, "coffre")) ? HB_COFFRE
-                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "objet")) ? HB_OBJET : cJSON_IsTrue(cJSON_GetObjectItem(o, "arbuste")) ? HB_ARBUSTE : HB_PNJ;
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "objet")) ? HB_OBJET : cJSON_IsTrue(cJSON_GetObjectItem(o, "arbuste")) ? HB_ARBUSTE
+                 : cJSON_GetObjectItem(o, "obstacle") ? HB_OBSTACLE : cJSON_IsTrue(cJSON_GetObjectItem(o, "source")) ? HB_SOURCE
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "rocher")) ? HB_ROCHER : cJSON_IsTrue(cJSON_GetObjectItem(o, "message")) ? HB_MESSAGE
+                 : cJSON_GetObjectItem(o, "scene") ? HB_SCENE : cJSON_GetObjectItem(o, "lumiere") ? HB_LUMIERE : HB_PNJ;
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vaincu")) if (h->nvaincu < 4 && cJSON_IsString(t)) snprintf(h->vaincu[h->nvaincu++], 200, "%s", t->valuestring);
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "ouverte")) if (h->nouverte < 2 && cJSON_IsString(t)) snprintf(h->ouverte[h->nouverte++], 200, "%s", t->valuestring);
-        cJSON *r = cJSON_GetObjectItem(o, "repliques"); if (cJSON_IsArray(r)) h->repl = cJSON_PrintUnformatted(r);
+        cJSON *r = cJSON_GetObjectItem(o, h->sorte == HB_SCENE ? "scene" : "repliques"); if (cJSON_IsArray(r)) h->repl = cJSON_PrintUnformatted(r);   /* une scène : ses étapes */
+        h->obst = obstSorte(jstr(o, "obstacle", "")); h->unefois = !cJSON_IsFalse(cJSON_GetObjectItem(o, "unefois")); h->appelle = (int)jnum(o, "appelle", 0);
+        h->autoScene = cJSON_IsTrue(cJSON_GetObjectItem(o, "auto"));
+        if (h->sorte == HB_LUMIERE) { h->lum = couleurHex(jstr(o, "lumiere", "#ffd890")); h->rayon = (float)jnum(o, "rayon", 180); h->vacille = cJSON_IsTrue(cJSON_GetObjectItem(o, "vacille")); }
         snprintf(h->equipe, sizeof h->equipe, "%s", jstr(o, "equipe", "")); h->argent = (int)jnum(o, "argent", 0); h->vue = (int)jnum(o, "vue", 0);
         { const char *rg = jstr(o, "regard", "y+");      /* comme Animone 2D : il regarde vers le bas (y+) si rien n'est dit */
           h->rx = !strcmp(rg, "x+") ? 1 : !strcmp(rg, "x-") ? -1 : 0; h->rz = h->rx ? 0 : !strcmp(rg, "y-") ? -1 : 1; }
@@ -430,6 +458,7 @@ static int carteCharger(const char *id) {
         if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
         h->lect = lecteurNeuf();
         { int bx = (int)h->x, bz = (int)h->z; h->bloqueAvant = bx >= 0 && bz >= 0 && bx < C.L && bz < C.H ? C.bloque[bz][bx] : 1; }
+        h->rx0 = (int)h->x; h->rz0 = (int)h->z;
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "passages")) if (C.npass < MAX_PASS) {
         Passage *p = &C.pass[C.npass++];
@@ -465,7 +494,7 @@ static void dessinerCarte(void) {
         for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
     }
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
-    for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, 0, TEMPS + i);
+    for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
     if (C.lucioles) for (int i = 0; i < 40; i++) {
         float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
         V3 p = v3(bx + sinf(t + i) * 1.2f, .6f + sinf(t * 1.7f + i) * .4f + hachef(i, 7, 8) * 1.2f, bz + cosf(t * .8f + i) * 1.2f);

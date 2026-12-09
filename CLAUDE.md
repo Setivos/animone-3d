@@ -37,6 +37,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Jour, nuit, météo (lot 2) : `heureJeu` / `estNuit` / `nuitFacteur` et `ambianceMoment` (carte.h : `C.ambBase` = l'ambiance de la carte,
   `C.amb` = avec l'heure et la météo, recalculée à chaque image) ; particules `dessinerMeteo`, `etoiles`. Les rencontres ont un `moment`
   (`RM_*`, `rencOk` dans monde.h, comme Animone 2D). Tests : `heureForcee`, `meteoForcee` (étape 58), `ANIMONE_HEURE`.
+- Objets des cartes (lot 2) : `HB_OBSTACLE` (table `OBST` de carte.h = celle d'Animone 2D), `HB_SOURCE`, `HB_ROCHER` (`rocherPousser`,
+  drapeau « rocher:<carte>:<id>:x:y », `plaquesMaj` : une dalle ne réagit qu'à un rocher), `HB_MESSAGE`, `HB_SCENE` (`SC`, `sceneEtape`),
+  `HB_LUMIERE`, tous dans histoire.h ; écrits par `convertir_cartes.py`. Obstacles et rochers bloquent leur case (`C.bloque`).
 - Histoire (lot 2) : `source/histoire.h` (drapeaux d'Animone 2D, répliques JSON des habitants, dresseurs et leur vue, quêtes,
   badges, barrières, gardiens, coffres, arbustes) ; `tools/copier_histoire.py <contenu d'Animone>` copie quêtes, badges et objets.
   Menus : `source/menus.h` (l'état `MN`/`OPT` est déclaré dans `monde.h`). Étapes 46-56 du scénario.

@@ -138,6 +138,36 @@
     "Le tableau est couvert de dessins d'Animones et de flèches.",
     "« Goutelette + beaucoup d'amitié = Ondine » !"
    ]
+  },
+  {
+   "nom": "scene",
+   "x": 0.0,
+   "y": 6.0,
+   "scene": [
+    {
+     "type": "bulle",
+     "qui": 2,
+     "bulle": "!"
+    },
+    {
+     "type": "venir",
+     "qui": 2
+    },
+    {
+     "type": "dire",
+     "qui": 2,
+     "texte": "Oh, un visiteur ! Bienvenue au laboratoire !|Le professeur Tilleul est juste là, au fond. Va lui dire bonjour !"
+    },
+    {
+     "type": "marcher",
+     "qui": 2,
+     "x": 7,
+     "y": 2
+    }
+   ],
+   "auto": true,
+   "unefois": true,
+   "id": 5
   }
  ],
  "passages": [

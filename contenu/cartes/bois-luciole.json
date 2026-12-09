@@ -1007,6 +1007,17 @@
    ]
   },
   {
+   "nom": "source",
+   "x": 10.0,
+   "y": 17.0,
+   "source": true,
+   "texte": [
+    "Une petite source scintille entre les racines.",
+    "Tes Animones boivent un peu d'eau fraîche : les voilà en pleine forme !"
+   ],
+   "id": 8
+  },
+  {
    "nom": "objet",
    "x": 18.0,
    "y": 1.0,
@@ -1035,6 +1046,14 @@
    ],
    "id": 11,
    "cle": "cle-doree"
+  },
+  {
+   "nom": "obstacle",
+   "x": 18.0,
+   "y": 4.0,
+   "obstacle": "feuilles",
+   "texte": [],
+   "id": 12
   },
   {
    "nom": "sylvaroi",

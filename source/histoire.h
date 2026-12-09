@@ -131,7 +131,10 @@ static struct {
     int approche; float approcheT;                /* un dresseur qui a vu le joueur : « ! », puis il vient lui parler */
     int carnet, carnetSel;
     int marque[MAX_PNJ];                          /* au-dessus d'un habitant : 1 une quête à prendre, 2 une quête à rendre */
-} H = {.approche = -1};
+    int degage, degageQui; float degageT;         /* un obstacle qui disparaît (après le texte) */
+} H = {.approche = -1, .degage = -1};
+/* une scène (comme Animone 2D, scenes.h) : une suite d'étapes : dire, marcher, venir, bulle, attendre, tourner, actions, animone */
+static struct { int on, i, attendLignes, pnj; float attente; cJSON *racine; } SC = {.pnj = -1};
 static int VUE_DRESSEURS = 1;                     /* les dresseurs qui regardent le chemin (l'autotest les endort, sauf à son étape) */
 
 static void conversationFin(void) {
@@ -287,6 +290,118 @@ static void boutiqueOuvrir(Habitant *h);          /* menus.h */
 static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
 static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
+static void obstacleDegager(void) {
+    if (H.degage < 0 || H.degage >= C.npnj) return;
+    Habitant *h = &C.pnj[H.degage]; char k[80]; cleObjet(h, "degage", k, sizeof k);
+    poserDrap(k); if (h->drapeau[0]) poserDrap(h->drapeau);
+    if (H.degageQui >= 0 && H.degageQui < P.n) amiGain(&P.equipe[H.degageQui], 1);      /* il est fier de t'avoir aidé */
+    H.degageT = 1; histoireCarte();
+}
+/* ---------------------------------------------------------------- les rochers qu'on pousse et les dalles (comme Animone 2D) */
+static void rocherCle(const Habitant *h, char *pre, size_t n) { snprintf(pre, n, "rocher:%s:%d:", C.id, h->id); }
+static int rocherIci(int x, int z) { for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_ROCHER && (int)C.pnj[i].tx == x && (int)C.pnj[i].tz == z) return 1; return 0; }
+static void plaquesMaj(void) {           /* une dalle sous un rocher pose son drapeau (et l'enlève quand le rocher s'en va) */
+    for (int i = 0; i < C.npnj; i++) {
+        Habitant *p = &C.pnj[i]; if (p->sorte != HB_PLAQUE || !p->drapeau[0]) continue;
+        int dessus = rocherIci((int)p->x, (int)p->z);
+        if (dessus && !aDrap(p->drapeau)) { poserDrap(p->drapeau); infoBreve("Clac ! Le rocher s'enfonce dans la dalle."); }
+        if (!dessus && aDrap(p->drapeau)) oterDrap(p->drapeau);
+    }
+}
+static void rochersCharger(void) {        /* les rochers poussés gardent leur place (drapeau « rocher:<carte>:<id>:x:y ») */
+    for (int i = 0; i < C.npnj; i++) {
+        Habitant *h = &C.pnj[i]; if (h->sorte != HB_ROCHER) continue;
+        char pre[64]; rocherCle(h, pre, sizeof pre); int x = h->rx0, z = h->rz0;
+        for (int d = 0; d < P.ndrap; d++) if (!strncmp(P.drap[d], pre, strlen(pre))) sscanf(P.drap[d] + strlen(pre), "%d:%d", &x, &z);
+        if (x < 0 || z < 0 || x >= C.L || z >= C.H) { x = h->rx0; z = h->rz0; }
+        if (h->rx0 >= 0 && h->rz0 >= 0 && h->rx0 < C.L && h->rz0 < C.H) C.bloque[h->rz0][h->rx0] = (unsigned char)h->bloqueAvant;
+        h->x = h->tx = x + .5f; h->z = h->tz = z + .5f; h->va = 0;
+        h->bloqueAvant = C.bloque[z][x]; C.bloque[z][x] = 1;
+    }
+    plaquesMaj();
+}
+/* le joueur marche contre un rocher (direction dx, dz) : après un petit moment, il glisse d'une case si derrière c'est libre */
+static void rocherPousser(float dx, float dz, float dt) {
+    for (int i = 0; i < C.npnj; i++) {
+        Habitant *h = &C.pnj[i]; if (h->sorte != HB_ROCHER || h->cache || h->va) continue;
+        float rx = h->x - M.x, rz = h->z - M.z; int ax = fabsf(rx) > fabsf(rz);
+        int sx = ax ? (rx > 0 ? 1 : -1) : 0, sz = ax ? 0 : (rz > 0 ? 1 : -1);
+        if (fabsf(ax ? rx : rz) > 1.0f || fabsf(ax ? rz : rx) > .45f || dx * sx + dz * sz < .75f) { h->poussee = 0; continue; }
+        if ((h->poussee += dt) < .35f) continue;
+        h->poussee = 0;
+        int x = (int)h->tx, z = (int)h->tz, nx = x + sx, nz = z + sz;
+        if (nx < 0 || nz < 0 || nx >= C.L || nz >= C.H || C.bloque[nz][nx] || abs(C.niv[nz][nx] - C.niv[z][x]) > 0) continue;
+        int pris = 0; for (int k = 0; k < C.npnj; k++) { Habitant *o = &C.pnj[k]; if (o == h || o->cache || o->sorte == HB_PLAQUE || o->sorte == HB_MESSAGE || o->sorte == HB_SCENE || o->sorte == HB_LUMIERE) continue;
+            if ((int)o->x == nx && (int)o->z == nz) pris = 1; }
+        if (pris) continue;
+        C.bloque[z][x] = (unsigned char)h->bloqueAvant; h->bloqueAvant = C.bloque[nz][nx]; C.bloque[nz][nx] = 1;
+        h->tx = nx + .5f; h->tz = nz + .5f; h->va = 3;
+        char pre[64], k[64]; rocherCle(h, pre, sizeof pre);
+        for (int d = P.ndrap - 1; d >= 0; d--) if (!strncmp(P.drap[d], pre, strlen(pre))) oterDrap(P.drap[d]);
+        snprintf(k, sizeof k, "%s%d:%d", pre, nx, nz); poserDrap(k);
+        plaquesMaj(); histoireCarte();
+        return;
+    }
+}
+/* ---------------------------------------------------------------- les scènes */
+static int habitantId(int id) { for (int i = 0; i < C.npnj; i++) if (C.pnj[i].id == id && (C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR)) return i; return -1; }
+static void sceneFin(void) { if (SC.racine) cJSON_Delete(SC.racine); memset(&SC, 0, sizeof SC); SC.pnj = -1; histoireCarte(); }
+static void sceneEtape(void) {
+    for (;;) {
+        cJSON *e = cJSON_GetArrayItem(SC.racine, SC.i);
+        if (!e) { sceneFin(); sauvegarder(); return; }
+        const char *t = jstr(e, "type", ""); int q = habitantId((int)jnum(e, "qui", 0)); Habitant *o = q >= 0 ? &C.pnj[q] : NULL;
+        if (!strcmp(t, "dire")) {
+            const char *nom = jstr(e, "nom", ""); if (!nom[0] && o) nom = o->nom;
+            M.nlignes = 0; M.ligne = 0; direTexte(nom, jstr(e, "texte", "..."));
+            if (M.nlignes) { SC.attendLignes = 1; return; }
+        } else if (!strcmp(t, "marcher") && o) { o->va = 1; o->tx = (float)jnum(e, "x", o->x) + .5f; o->tz = (float)jnum(e, "y", o->z) + .5f; SC.pnj = q; return; }
+        else if (!strcmp(t, "venir") && o) { o->va = 2; SC.pnj = q; return; }
+        else if (!strcmp(t, "bulle") && o) { snprintf(o->emote, sizeof o->emote, "%s", jstr(e, "bulle", "!")); o->emoteT = 1.6f; SC.attente = .9f; return; }
+        else if (!strcmp(t, "attendre")) { SC.attente = (float)jnum(e, "secondes", 1); if (SC.attente <= 0) SC.attente = .1f; return; }
+        else if (!strcmp(t, "tourner")) {
+            const char *d = jstr(e, "vers", "y+"); M.angle = d[0] == 'x' ? (d[1] == '+' ? PI / 2 : -PI / 2) : (d[1] == '+' ? 0 : PI);
+        } else if (!strcmp(t, "actions")) {
+            M.nlignes = 0; M.ligne = 0; H.qui = q >= 0 ? q : 0;
+            actionsJouer(cJSON_GetObjectItem(e, "actions"));
+            if (H.finale) { sceneFin(); if (M.nlignes) M.apresLignes = lancerFinale; else lancerFinale(); return; }   /* combat, aller : la scène s'arrête là */
+            if (M.nlignes) { SC.attendLignes = 1; return; }
+        } else if (!strcmp(t, "animone")) {
+            int es = espIdx(jstr(e, "espece", ""));
+            if (es >= 0 && premierDebout() >= 0) { int niv = (int)jnum(e, "niveau", 5); sceneFin(); combatDemarrer(es, niv); return; }
+        }
+        SC.i++;
+    }
+}
+static void scenesCarte(void) { if (SC.on) sceneFin(); H.approche = -1; H.degage = -1; H.degageT = 0; }
+static void sceneLancer(Habitant *h) {
+    if (SC.on || !h->repl) return;
+    cJSON *r = cJSON_Parse(h->repl); if (!cJSON_IsArray(r)) { cJSON_Delete(r); return; }
+    char k[80]; cleObjet(h, "vu", k, sizeof k);
+    if (h->unefois) poserDrap(k);
+    if (h->drapeau[0]) poserDrap(h->drapeau);
+    memset(&SC, 0, sizeof SC); SC.on = 1; SC.racine = r; SC.pnj = -1;
+    sceneEtape();
+}
+/* les habitants qui marchent pendant une scène, et les rochers qui glissent */
+static void habitantsMaj(float dt) {
+    for (int i = 0; i < C.npnj; i++) {
+        Habitant *h = &C.pnj[i];
+        if (h->emoteT > 0) h->emoteT -= dt;
+        if (!h->va) continue;
+        float tx = h->tx, tz = h->tz, arret = .02f, v = 2.6f * dt;
+        if (h->va == 2) { tx = M.x; tz = M.z; arret = 1.1f; }
+        if (h->va == 3) v = 5.f * dt;      /* un rocher glisse vite */
+        float dx = tx - h->x, dz = tz - h->z, d = sqrtf(dx * dx + dz * dz);
+        if (d <= arret + v) {
+            if (h->va != 2) { h->x = tx; h->z = tz; }
+            if (h->va == 2) { h->angle = atan2f(dx, dz); M.angle = atan2f(-dx, -dz); }
+            h->va = 0; h->marche = 0; continue;
+        }
+        h->x += dx / d * v; h->z += dz / d * v;
+        if (h->va != 3) { h->angle = angleVers(h->angle, atan2f(dx, dz), clampf(dt * 10, 0, 1)); h->marche += dt * 11; }
+    }
+}
 static void histoireParler(Habitant *h) {
     histoireCharger();
     char b[220]; int i = (int)(h - C.pnj);
@@ -329,6 +444,27 @@ static void histoireParler(Habitant *h) {
         for (int k = 0; k < h->ntexte; k++) dire(h->texte[k]);
         if (!M.nlignes) { snprintf(b, sizeof b, "%s %s te barre la route !", h->gardien ? "Le gardien" : "Un", ESP[h->esp].nom); dire(b); }
         H.cible = i; M.apresLignes = lancerCombatCible; return;
+    case HB_OBSTACLE: {          /* un Animone du bon type le dégage (comme Animone 2D) */
+        char k[80]; cleObjet(h, "degage", k, sizeof k); int s = h->obst, qui = -1;
+        if (aDrap(k)) { dire("La machine ronronne doucement."); return; }      /* la machine, déjà rallumée */
+        for (int m = 0; m < P.n && qui < 0; m++) { if (P.equipe[m].pv <= 0) continue; Espece *e = &ESP[P.equipe[m].esp];
+            for (int t = 0; t < e->ntypes; t++) if (!strcmp(e->types[t], OBST[s].type)) qui = m; }
+        for (int n = 0; n < h->ntexte; n++) dire(h->texte[n]);
+        if (!h->ntexte) dire(OBST[s].quoi);
+        if (qui < 0) { int ty = typeIdx(OBST[s].type); snprintf(b, sizeof b, "Un Animone de type %s saurait sûrement s'en occuper...", ty >= 0 ? TYPES[ty].nom : OBST[s].type); dire(b); return; }
+        snprintf(b, sizeof b, OBST[s].verbe, P.equipe[qui].surnom); dire(b);
+        H.degage = i; H.degageQui = qui; M.apresLignes = obstacleDegager;
+        return; }
+    case HB_SOURCE:
+        soignerEquipe();
+        for (int n = 0; n < h->ntexte; n++) dire(h->texte[n]);
+        if (!h->ntexte) dire("L'eau fraîche de la source redonne des forces à tes Animones !");
+        return;
+    case HB_ROCHER:
+        for (int n = 0; n < h->ntexte; n++) dire(h->texte[n]);
+        if (!h->ntexte) { dire("Un gros rocher tout rond."); dire("En marchant dedans, on doit pouvoir le pousser."); }
+        return;
+    case HB_MESSAGE: case HB_SCENE: case HB_LUMIERE: return;
     case HB_DRESSEUR: {
         char k[80]; cleDresseur(h, k, sizeof k);
         if (aDrap(k)) { for (int n = 0; n < h->nvaincu; n++) { snprintf(b, sizeof b, "%s : %s", h->nom, h->vaincu[n]); dire(b); } return; }
@@ -370,8 +506,10 @@ static void histoireCarte(void) {
         if (h->sorte == HB_BARRIERE) h->cache = condition(h->drapeau);      /* ouverte quand sa condition est vraie */
         if (h->sorte == HB_OBJET) { char k[80]; cleObjet(h, "objet", k, sizeof k); h->cache = h->cache || aDrap(k); }
         if (h->sorte == HB_ANIMONE) { char k[80]; snprintf(k, sizeof k, "animone:%s:%d", C.id, h->id); h->cache = h->cache || aDrap(h->drapeau[0] ? h->drapeau : k); }
+        if (h->sorte == HB_OBSTACLE && strcmp(OBST[h->obst].id, "machine")) { char k[80]; cleObjet(h, "degage", k, sizeof k); h->cache = h->cache || (aDrap(k) && H.degageT <= 0); }
+        if ((h->sorte == HB_MESSAGE || h->sorte == HB_SCENE) && h->unefois) { char k[80]; cleObjet(h, "vu", k, sizeof k); h->cache = h->cache || aDrap(k); }
         int x = (int)h->x, z = (int)h->z;
-        if (h->sorte == HB_BARRIERE && x >= 0 && z >= 0 && x < C.L && z < C.H) C.bloque[z][x] = h->cache ? (unsigned char)h->bloqueAvant : 1;
+        if ((h->sorte == HB_BARRIERE || h->sorte == HB_OBSTACLE) && x >= 0 && z >= 0 && x < C.L && z < C.H) C.bloque[z][x] = h->cache ? (unsigned char)h->bloqueAvant : 1;
         if (avant != h->cache && h->sorte == HB_DRESSEUR) { h->x = h->x0; h->z = h->z0; }
         H.marque[i] = h->cache ? 0 : marqueDe(h);
     }
@@ -380,9 +518,17 @@ static void histoireCarte(void) {
 static void histoireCase(int x, int z) {
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
-        if (h->sorte != HB_PLAQUE || h->cache || (int)h->x != x || (int)h->z != z || aDrap(h->drapeau)) continue;
-        poserDrap(h->drapeau); infoBreve("Clic ! La dalle s'enfonce sous tes pieds.");
-        histoireCarte();
+        if (h->cache || (int)h->x != x || (int)h->z != z) continue;
+        if (h->sorte == HB_SCENE && !h->autoScene) { sceneLancer(h); if (SC.on) return; }
+        if (h->sorte == HB_MESSAGE) {         /* un texte, ou un habitant qui vient nous voir */
+            char k[80]; cleObjet(h, "vu", k, sizeof k);
+            if (h->unefois) poserDrap(k);
+            if (h->drapeau[0]) poserDrap(h->drapeau);
+            if (h->appelle) { int q = habitantId(h->appelle); if (q >= 0 && !C.pnj[q].cache && H.approche < 0) { H.approche = q; H.approcheT = .4f; } }
+            M.nlignes = 0; M.ligne = 0;
+            for (int n = 0; n < h->ntexte; n++) dire(h->texte[n]);
+            histoireCarte(); return;
+        }
     }
 }
 
@@ -409,6 +555,18 @@ static void carnetOuvrir(void) { H.carnet = 1; H.carnetSel = 0; }
 
 /* ---------------------------------------------------------------- chaque image */
 static int histoireMaj(float dt) {
+    habitantsMaj(dt);
+    if (H.degageT > 0 && (H.degageT -= dt * 1.4f) <= 0) { H.degage = -1; histoireCarte(); }     /* l'obstacle s'efface, puis disparaît */
+    if (SC.on) {
+        M.vitesse = 0; M.marche = 0;
+        if (SC.attendLignes) { SC.attendLignes = 0; SC.i++; sceneEtape(); return SC.on; }   /* (mondeMaj attend la fin des lignes) */
+        if (SC.attente > 0) { if ((SC.attente -= dt) <= 0) { SC.i++; sceneEtape(); } return SC.on; }
+        if (SC.pnj >= 0) { if (!C.pnj[SC.pnj].va) { SC.pnj = -1; SC.i++; sceneEtape(); } return SC.on; }
+        return 1;
+    }
+    if (!M.nlignes && !MN.page && H.approche < 0) for (int i = 0; i < C.npnj; i++) {   /* une scène qui se lance toute seule */
+        Habitant *h = &C.pnj[i]; if (h->sorte == HB_SCENE && h->autoScene && !h->cache) { sceneLancer(h); if (SC.on) return 1; }
+    }
     if (H.carnet) {
         int l[64], n = carnetListe(l, 64);
         if (IN.haut && n) H.carnetSel = (H.carnetSel + n - 1) % n;
@@ -442,6 +600,7 @@ static int histoireMaj(float dt) {
 
 /* ---------------------------------------------------------------- dessin */
 static Mesh BARRIERE_M, LEVIER_M, LEVIER_BAS_M, DALLE_M, COFFRE_M, COUVERCLE_M, OBJET_M, ARBUSTE_M, BAIES_M;
+static Mesh OBST_M[NOBST], FLAMME_M, SOURCE_M, EAU_SOURCE_M, ROCHER_M, HALO_M;
 static void histoireInit(void) {
     Constr c = {0};
     for (int k = -1; k <= 1; k++) cBoite(&c, transfo(v3(k * .32f, .45f, 0), v3(0, 0, 0), v3(.12f, .9f, .12f)), couleurHex("#7a5230"), 0);
@@ -475,6 +634,58 @@ static void histoireInit(void) {
     for (int k = 0; k < 7; k++) { float a = k * 2.4f, y = .25f + (k % 3) * .12f;
         cSphere(&c, transfo(v3(cosf(a) * .4f, y, sinf(a) * .4f), v3(0, 0, 0), v3(.06f, .06f, .06f)), couleurHex(k % 2 ? "#d8325a" : "#4a6ae0"), .15f, 6, 4); }
     BAIES_M = envoyer(&c);
+    /* les obstacles (comme les dessins d'Animone 2D) */
+    for (int k = 0; k < 7; k++) { float a = k * 0.9f, r = k ? .3f : 0;      /* ronces : des buissons sombres hérissés d'épines */
+        cSphere(&c, transfo(v3(cosf(a) * r, .3f + (k % 2) * .12f, sinf(a) * r * .7f), v3(0, 0, 0), v3(.3f, .26f, .3f)), couleurHex(k % 2 ? "#2f5a2a" : "#3c6b34"), 0, 8, 5); }
+    for (int k = 0; k < 16; k++) { float a = k * 2.4f, y = .2f + (k % 4) * .12f;
+        cTronc(&c, transfo(v3(cosf(a) * .42f, y, sinf(a) * .34f), v3(sinf(a) * 70, 0, cosf(a) * 70), v3(1, .16f, 1)), .025f, 0, couleurHex("#8a3a3a"), 0, 4); }
+    OBST_M[0] = envoyer(&c);
+    cSphere(&c, transfo(v3(0, .42f, 0), v3(0, 20, 0), v3(.52f, .44f, .48f)), couleurHex("#8d877c"), 0, 9, 6);   /* rocher fissuré */
+    cSphere(&c, transfo(v3(.2f, .7f, .1f), v3(0, 0, 0), v3(.22f, .16f, .22f)), couleurHex("#9a948a"), 0, 7, 4);
+    for (int k = 0; k < 4; k++) cBoite(&c, transfo(v3(-.05f + k * .06f, .45f + (k % 2 ? .1f : -.08f), .47f), v3(0, 0, 50 - k * 35), v3(.12f, .015f, .02f)), couleurHex("#3a332c"), 0);
+    OBST_M[1] = envoyer(&c);
+    cBoite(&c, transfo(v3(0, .45f, 0), v3(0, 15, 0), v3(.45f, .45f, .4f)), couleurHex("#bfe6f7"), .35f);         /* glace */
+    cBoite(&c, transfo(v3(.15f, .95f, .05f), v3(0, 40, 0), v3(.22f, .12f, .2f)), couleurHex("#d8f2ff"), .35f);
+    OBST_M[2] = envoyer(&c);
+    for (int k = 0; k < 3; k++) cTronc(&c, transfo(v3(0, .1f, 0), v3(90, k * 60, 0), v3(1, .8f, 1)), .07f, .07f, couleurHex("#6b4424"), 0, 6);   /* feu : des bûches */
+    cSphere(&c, transfo(v3(0, .03f, 0), v3(0, 0, 0), v3(.45f, .04f, .45f)), couleurHex("#3a2a20"), 0, 10, 3);
+    OBST_M[3] = envoyer(&c);
+    for (int k = 0; k < 5; k++) { float a = k * 1.26f;                    /* les flammes (elles dansent) */
+        cTronc(&c, transfo(v3(cosf(a) * .15f * (k > 0), .35f, sinf(a) * .15f * (k > 0)), v3(0, 0, 0), v3(1, k ? .45f : .7f, 1)), k ? .1f : .16f, 0, couleurHex(k % 2 ? "#ffb02e" : "#ff6a1e"), 1, 6); }
+    FLAMME_M = envoyer(&c);
+    for (int k = 0; k < 22; k++) { float a = k * 2.4f, r = (k % 5) * .1f, y = .12f + (4 - k % 5) * .1f;   /* un tas de feuilles */
+        cSphere(&c, transfo(v3(cosf(a) * r, y, sinf(a) * r), v3(k * 17, k * 40, 0), v3(.2f, .06f, .13f)), couleurHex(k % 3 == 0 ? "#e08a2e" : k % 3 == 1 ? "#d0632a" : "#c9a23a"), 0, 6, 3); }
+    OBST_M[4] = envoyer(&c);
+    cBoite(&c, transfo(v3(0, .45f, 0), v3(0, 0, 0), v3(.4f, .45f, .3f)), couleurHex("#6f7682"), 0);               /* machine */
+    cBoite(&c, transfo(v3(0, .6f, .31f), v3(0, 0, 0), v3(.22f, .14f, .02f)), couleurHex("#22303a"), 0);
+    cTronc(&c, transfo(v3(.25f, 1.0f, 0), v3(0, 0, 0), v3(1, .2f, 1)), .03f, .03f, couleurHex("#4a4f58"), 0, 5);
+    OBST_M[5] = envoyer(&c);
+    cSphere(&c, transfo(v3(0, .32f, 0), v3(0, 0, 0), v3(.34f, .3f, .34f)), couleurHex("#9a7cc4"), 0, 10, 6);     /* l'Animone grognon */
+    for (int k = -1; k <= 1; k += 2) {
+        cSphere(&c, transfo(v3(k * .12f, .4f, .29f), v3(0, 0, 0), v3(.06f, .05f, .03f)), couleurHex("#ffffff"), 0, 6, 4);
+        cSphere(&c, transfo(v3(k * .12f, .39f, .31f), v3(0, 0, 0), v3(.03f, .03f, .02f)), couleurHex("#1a1420"), 0, 6, 4);
+        cBoite(&c, transfo(v3(k * .12f, .48f, .3f), v3(0, 0, k * 25), v3(.08f, .015f, .015f)), couleurHex("#3a2a4a"), 0);
+        cSphere(&c, transfo(v3(k * .22f, .58f, 0), v3(0, 0, 0), v3(.07f, .12f, .07f)), couleurHex("#8a6cb4"), 0, 6, 4); }
+    cBoite(&c, transfo(v3(0, .24f, .3f), v3(0, 0, 0), v3(.07f, .012f, .01f)), couleurHex("#3a2a4a"), 0);
+    OBST_M[6] = envoyer(&c);
+    cSphere(&c, transfo(v3(0, .6f, 0), v3(0, 0, 0), v3(.55f, .6f, .55f)), couleurHex("#1a1424"), 0, 10, 6);       /* voile d'ombre */
+    OBST_M[7] = envoyer(&c);
+    for (int k = 0; k < 9; k++) cBoite(&c, transfo(v3((k % 3 - 1) * .2f, .1f + (k / 3) * .14f, ((k * 7) % 3 - 1) * .15f), v3(k * 23, k * 41, k * 11), v3(.16f, .05f, .1f)), couleurHex(k % 2 ? "#7a6a5a" : "#8a8f96"), 0);
+    OBST_M[8] = envoyer(&c);                                                                                     /* ferraille */
+    cSphere(&c, transfo(v3(0, .04f, 0), v3(0, 0, 0), v3(.5f, .08f, .5f)), couleurHex("#ff5a1e"), .9f, 10, 3);     /* lave */
+    OBST_M[9] = envoyer(&c);
+    cTronc(&c, transfo(v3(0, .03f, 0), v3(0, 0, 0), v3(1, .06f, 1)), .48f, .48f, couleurHex("#e8c24a"), .8f, 16);   /* sceau */
+    cBoite(&c, transfo(v3(0, .07f, 0), v3(0, 45, 0), v3(.22f, .02f, .22f)), couleurHex("#fff2b0"), 1);
+    OBST_M[10] = envoyer(&c);
+    for (int k = 0; k < 10; k++) { float a = k * PI / 5;                  /* la source : un cercle de pierres et l'eau qui brille */
+        cSphere(&c, transfo(v3(cosf(a) * .45f, .08f, sinf(a) * .45f), v3(0, k * 30, 0), v3(.13f, .1f, .11f)), couleurHex(k % 2 ? "#9a948a" : "#857f75"), 0, 6, 4); }
+    SOURCE_M = envoyer(&c);
+    cTronc(&c, transfo(v3(0, .06f, 0), v3(0, 0, 0), v3(1, .02f, 1)), .4f, .4f, couleurHex("#7fd6ff"), .6f, 14);
+    EAU_SOURCE_M = envoyer(&c);
+    cSphere(&c, transfo(v3(0, .4f, 0), v3(0, 0, 0), v3(.42f, .4f, .42f)), couleurHex("#a39b8d"), 0, 10, 7);       /* un rocher rond, qu'on pousse */
+    cSphere(&c, transfo(v3(-.15f, .62f, .2f), v3(0, 0, 0), v3(.12f, .08f, .1f)), couleurHex("#7f9a5a"), 0, 6, 4);   /* un peu de mousse */
+    ROCHER_M = envoyer(&c);
+    cSphere(&c, m4id(), couleurHex("#ffffff"), 1, 10, 6); HALO_M = envoyer(&c);
 }
 static void histoireDessiner3D(void) {
     for (int i = 0; i < C.npnj; i++) {
@@ -497,6 +708,33 @@ static void histoireDessiner3D(void) {
             dessinerEspece(e, m4mul(m4trans(p), m4mul(m4rotY(h->angle), m4echelle(v3(k, k, k)))), &h->lect, lodPourDistance(vlen(vsub(p, CAM))), 1, 1, 1, 1);
             dessinerOmbre(p, .45f * k);
         } break;
+        case HB_OBSTACLE: if (!h->cache) {
+            float f = H.degage == i && H.degageT > 0 ? H.degageT : 1;      /* il s'efface quand on le dégage */
+            int so = h->obst; char k[80]; cleObjet(h, "degage", k, sizeof k); int allume = so == 5 && aDrap(k);
+            M4 m = m4mul(m4trans(p), m4echelle(v3(f, f, f)));
+            if (so == 6) m = m4mul(m4trans(vadd(p, v3(0, fabsf(sinf(TEMPS * 2.5f)) * .05f, 0))), m4mul(m4rotY(atan2f(M.x - h->x, M.z - h->z)), m4echelle(v3(f, f, f))));
+            if (so == 2 || so == 7) { glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); dessiner(&OBST_M[so], m, 1, 1, 1, (so == 2 ? .8f : .9f) * f); glDisable(GL_BLEND); }
+            else dessiner(&OBST_M[so], m, 1, 1, 1, 1);
+            if (so == 3) { float t = 1 + .15f * sinf(TEMPS * 13 + i) + .08f * sinf(TEMPS * 21); dessinerM(&FLAMME_M, m4mul(m, m4echelle(v3(1, t, 1)))); }
+            if (allume) dessiner(&HALO_M, m4mul(m4trans(vadd(p, v3(0, .6f, .32f))), m4echelle(v3(.08f, .08f, .08f))), .5f, 2, .6f, 1);
+        } break;
+        case HB_SOURCE: {
+            dessinerM(&SOURCE_M, m4trans(p));
+            dessiner(&EAU_SOURCE_M, m4mul(m4trans(p), m4echelle(v3(1 + .03f * sinf(TEMPS * 2), 1, 1 + .03f * sinf(TEMPS * 2)))), 1, 1, 1, 1);
+            for (int b = 0; b < 3; b++) { float t = fmodf(TEMPS * .7f + b * .33f, 1);   /* de petites bulles brillantes qui montent */
+                dessiner(&HALO_M, m4mul(m4trans(vadd(p, v3(sinf(b * 2.1f) * .2f, .1f + t * .7f, cosf(b * 2.1f) * .2f))), m4echelle(v3(.035f, .035f, .035f))), .8f, 1, 1.2f, 1); }
+        } break;
+        case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
+        case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
+            float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;
+            float v = h->vacille ? .85f + .15f * sinf(TEMPS * 9 + i) * sinf(TEMPS * 5.3f) : 1, r = h->rayon / 260.f;
+            V3 q = vadd(p, v3(0, 1.4f, 0));
+            glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE); glDepthMask(GL_FALSE);
+            dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(r, r, r))), h->lum.x, h->lum.y, h->lum.z, .2f * n * v);
+            dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(r * .4f, r * .4f, r * .4f))), h->lum.x, h->lum.y, h->lum.z, .4f * n * v);
+            glDepthMask(GL_TRUE); glDisable(GL_BLEND);
+            dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(.1f, .1f, .1f))), h->lum.x * 1.3f, h->lum.y * 1.3f, h->lum.z * 1.3f, 1);
+        } break;
         default: break;
         }
     }
@@ -515,6 +753,11 @@ static void histoireDessiner2D(void) {
         if (!m || !versEcran(v3(h->x, hauteurSol(h->x, h->z) + 1.45f, h->z), &x, &y)) continue;
         float d = vlen(vsub(v3(h->x, 0, h->z), v3(M.x, 0, M.z))); if (d > 16) continue;
         bulleTexte(x, y - (m == 3 ? fabsf(sinf(H.approcheT * 9)) * 8 * ECH : 0), m == 2 ? "?" : "!", m == 3 ? 0xffffff : 0xffe27a, m == 3 ? 0xe0533d : 0x5a3a1c);
+    }
+    for (int i = 0; i < C.npnj; i++) {      /* la petite bulle d'une scène (« ! », « ? », cœur) */
+        Habitant *h = &C.pnj[i]; if (h->emoteT <= 0 || !versEcran(v3(h->x, hauteurSol(h->x, h->z) + 1.45f, h->z), &x, &y)) continue;
+        const char *t = h->emote; if (!strcmp(t, "<3") || !strcmp(t, "coeur") || !strcmp(t, "cœur") || !strcmp(t, "♥")) t = "<3";
+        bulleTexte(x, y - fabsf(sinf(h->emoteT * 8)) * 6 * ECH, t, 0xffffff, t[0] == '<' ? 0xe0533d : 0x5a3a1c);
     }
     if (H.noeud && H.nrep && !M.nlignes) {
         Habitant *h = &C.pnj[H.qui];
