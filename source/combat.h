@@ -600,7 +600,7 @@ static void combatMaj(float dt) {
         if (IN.bas) B.selEq = (B.selEq + 1) % P.n;
         float lw = 460 * ECH, lx = ECR_L / 2 - lw / 2, ly = 120 * ECH;
         if (IN.tap) for (int i = 0; i < P.n; i++) if (touche(lx, ly + i * 66 * ECH, lw, 60 * ECH)) { B.selEq = i; IN.a = 1; }
-        if (IN.b && !force) { B.etat = B_MENU; B.sel = 2; return; }
+        if ((IN.b || (IN.tap && !touche(lx, ly, lw, P.n * 66 * ECH))) && !force) { B.etat = B_MENU; B.sel = 2; return; }   /* au doigt : toucher à côté = retour */
         if (IN.a) {
             Mon *m = &P.equipe[B.selEq];
             if (B.selEq == B.moi || m->pv <= 0) return;

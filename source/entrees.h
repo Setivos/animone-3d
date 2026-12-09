@@ -8,6 +8,7 @@ typedef struct {
     int mesures;             /* afficher/cacher les mesures (images par seconde, dessin) : bouton « - » ou F3 */
     int haut, bas, gauche, droite;   /* flèches appuyées à cette image (menus) */
     int tap; float tx, ty;   /* un toucher bref à cette image (pixels) */
+    float glisse;            /* un doigt qui glisse vers le bas (+) ou le haut (-) à cette image (pixels) : faire défiler une liste */
     int zoom, recentrer;     /* caméra : changer de cran de zoom, revenir derrière le joueur (appuyés à cette image) */
     int courir;              /* tenu : Maj, B, stick ou doigt poussé à fond */
     int quitter;
@@ -63,7 +64,7 @@ static void entreesEvenement(SDL_Event *e) {
         }
         break;
     case SDL_FINGERDOWN: {
-        TACTILE = 1;
+        TACTILE = 1; UI_GRAND = 1;
         for (int i = 0; i < 4; i++) if (!DOIGTS[i].actif) {
             float x = e->tfinger.x * ECR_L, y = e->tfinger.y * ECR_H;
             DOIGTS[i].actif = 1; DOIGTS[i].id = e->tfinger.fingerId; DOIGTS[i].x0 = DOIGTS[i].x = x; DOIGTS[i].y0 = DOIGTS[i].y = y;
@@ -74,12 +75,13 @@ static void entreesEvenement(SDL_Event *e) {
     case SDL_FINGERMOTION:
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].id == e->tfinger.fingerId) {
             float x = e->tfinger.x * ECR_L, y = e->tfinger.y * ECR_H;
-            DOIGTS[i].bouge += fabsf(x - DOIGTS[i].x) + fabsf(y - DOIGTS[i].y); DOIGTS[i].x = x; DOIGTS[i].y = y;
+            DOIGTS[i].bouge += fabsf(x - DOIGTS[i].x) + fabsf(y - DOIGTS[i].y); IN.glisse += y - DOIGTS[i].y; DOIGTS[i].x = x; DOIGTS[i].y = y;
         }
         break;
     case SDL_FINGERUP:
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].id == e->tfinger.fingerId) {
-            if (DOIGTS[i].bouge < 24 * ECH && SDL_GetTicks() - DOIGTS[i].t0 < 450) {
+            /* un toucher : le doigt n'a presque pas bougé (5 % de la hauteur de l'écran : un doigt tremble), pas trop long */
+            if (DOIGTS[i].bouge < ECR_H * .05f && SDL_GetTicks() - DOIGTS[i].t0 < 700) {
                 IN.tap = 1; IN.tx = DOIGTS[i].x; IN.ty = DOIGTS[i].y;
                 static Uint32 dernierDroite;   /* double toucher à droite : recentrer la caméra */
                 if (DOIGTS[i].cote == 1) { if (SDL_GetTicks() - dernierDroite < 350) IN.recentrer = 1; dernierDroite = SDL_GetTicks(); }
@@ -105,7 +107,7 @@ static void entreesEvenement(SDL_Event *e) {
 }
 /* au début de chaque image */
 static void entreesDebut(void) {
-    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0;
+    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = 0;
     IN.zoom = IN.recentrer = IN.mesures = 0;
 }
 /* après les événements : les commandes « tenues » */

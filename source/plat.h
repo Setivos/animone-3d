@@ -182,8 +182,10 @@ static int platFenetre(int cache) {
 #if defined(__ANDROID__)
     fl |= SDL_WINDOW_FULLSCREEN;
 #endif
-    WIN = SDL_CreateWindow("Animone 3D", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, fl);
-    if (!WIN) { SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 16); WIN = SDL_CreateWindow("Animone 3D", 0, 0, 1280, 720, fl); }
+    int fl0 = 1280, fh0 = 720;       /* tests : ANIMONE3D_ECRAN=1600x720 (un écran de téléphone, plus allongé) */
+    { const char *e = getenv("ANIMONE3D_ECRAN"); if (e && sscanf(e, "%dx%d", &fl0, &fh0) != 2) { fl0 = 1280; fh0 = 720; } }
+    WIN = SDL_CreateWindow("Animone 3D", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, fl0, fh0, fl);
+    if (!WIN) { SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 16); WIN = SDL_CreateWindow("Animone 3D", 0, 0, fl0, fh0, fl); }
     if (!WIN) { SDL_Log("fenêtre : %s", SDL_GetError()); return 0; }
     GLCTX = SDL_GL_CreateContext(WIN);
     if (!GLCTX) { SDL_Log("OpenGL ES 2 : %s", SDL_GetError()); return 0; }
