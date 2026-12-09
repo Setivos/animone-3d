@@ -1211,6 +1211,34 @@
    "poids": 18
   },
   {
+   "animone": "glacerf",
+   "min": 42,
+   "max": 45,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "crabidou",
+   "min": 42,
+   "max": 45,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "blizzarou",
+   "min": 45,
+   "max": 47,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "libellumi",
+   "min": 45,
+   "max": 47,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
    "animone": "givrouille",
    "min": 42,
    "max": 46,
@@ -1227,6 +1255,13 @@
    "min": 42,
    "max": 46,
    "poids": 12
+  },
+  {
+   "animone": "nivolune",
+   "min": 47,
+   "max": 49,
+   "poids": 3,
+   "moment": "rare"
   }
  ],
  "depart": [
@@ -1237,7 +1272,7 @@
  "promeneurs": [
   "nevelou",
   "chauvette",
-  "libellune",
-  "chenilou"
+  "glacerf",
+  "crabidou"
  ]
 }

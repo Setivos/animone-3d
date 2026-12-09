@@ -1202,7 +1202,22 @@
  ],
  "ambiance": "jour",
  "taux": 12,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "goutelette",
+   "min": 3,
+   "max": 5,
+   "poids": 20,
+   "moment": "eau"
+  },
+  {
+   "animone": "anguillo",
+   "min": 3,
+   "max": 5,
+   "poids": 8,
+   "moment": "eau"
+  }
+ ],
  "depart": [
   14.0,
   6.0

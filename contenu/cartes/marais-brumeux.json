@@ -4515,6 +4515,27 @@
    "min": 31,
    "max": 34,
    "poids": 18
+  },
+  {
+   "animone": "bambouclier",
+   "min": 34,
+   "max": 36,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "givrapin",
+   "min": 34,
+   "max": 36,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "luciolet",
+   "min": 31,
+   "max": 35,
+   "poids": 14,
+   "moment": "nuit"
   }
  ],
  "depart": [

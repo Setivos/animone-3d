@@ -134,7 +134,7 @@ static int autotestMaj(float dt) {
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {
-    case 0: VUE_DRESSEURS = 0; OPT.rencontres = 1; OPT.inverser = 0; if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
+    case 0: VUE_DRESSEURS = 0; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj(); OPT.rencontres = 1; OPT.inverser = 0; if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
     case 1: if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
     case 2:
         if (AT.t < 0.3f) break;
@@ -777,6 +777,46 @@ static int autotestMaj(float dt) {
             MN.page = PG_AUCUNE; sauvegarder(); Mon avant = P.equipe[0]; charger();
             verifier(P.equipe[0].ami == avant.ami && P.equipe[0].natt == avant.natt && P.equipe[0].att[0] == avant.att[0], "l'amitié et les attaques choisies sont gardées");
             ATH.phase = 0; suivante();
+        }
+        break; }
+    case 58: { /* le jour et la nuit, la météo, les rencontres selon le moment (comme Animone 2D) */
+        if (ATH.phase == 0) {
+            OPT.rencontres = 0; heureForcee = 14; mondeEntrer("route-1", 1.5f, 1.5f);
+            int rx = -1, rz = -1; for (int z = 0; z < C.H && rx < 0; z++) for (int x = 0; x < C.L; x++) if (C.herbe[z][x] == 2) { rx = x; rz = z; break; }
+            verifier(rx >= 0, "des hautes herbes rares sur la Route 1");
+            if (rx >= 0) { M.x = rx + .5f; M.z = rz + 1.5f; M.y = hauteurSol(M.x, M.z); M.caseX = rx; M.caseZ = rz + 1; M.angle = PI; M.camAngle = .6f; }
+            int rare = -1, pluie = -1, nuit = -1;
+            for (int i = 0; i < C.nrenc; i++) { if (C.renc[i].moment == RM_RARE) rare = i; if (C.renc[i].moment == RM_PLUIE) pluie = i; if (C.renc[i].moment == RM_NUIT) nuit = i; }
+            verifier(rare >= 0 && !rencOk(rare, 0) && rencOk(rare, 1), "un Animone des herbes rares (seulement là)");
+            verifier(pluie >= 0 && !rencOk(pluie, 0), "un Animone de pluie (pas par beau temps)");
+            snprintf(meteoForcee, sizeof meteoForcee, "pluie"); meteoMaj();
+            verifier(pluie >= 0 && rencOk(pluie, 0), "il sort quand il pleut");
+            snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj();
+            heureForcee = 23; verifier(estNuit() && nuitFacteur() > .99f && (nuit < 0 || rencOk(nuit, 0)), "à 23 h il fait nuit");
+            heureForcee = 14; verifier(!estNuit() && nuitFacteur() == 0 && (nuit < 0 || !rencOk(nuit, 0)), "à 14 h il fait jour");
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        /* une capture part à la fin de l'image : on change l'heure ou la carte à la phase suivante */
+        if (ATH.phase == 1 && AT.t > .4f) { capture("43-jour"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { heureForcee = 20.2f; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .3f) { capture("44-crepuscule"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { heureForcee = 23; M.camAngle = .6f + PI; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .3f) {
+            verifier(C.amb.nuit > .99f && C.amb.ciel.z < C.ambBase.ciel.z, "la nuit, le ciel s'assombrit");
+            capture("45-nuit"); ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) { heureForcee = 14; M.camAngle = .6f; snprintf(meteoForcee, sizeof meteoForcee, "pluie"); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > 1.2f) { verifier(!strcmp(C.meteo, "pluie"), "la pluie sur la Route 1"); capture("46-pluie"); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8) { snprintf(meteoForcee, sizeof meteoForcee, "neige"); mondeEntrer("col-des-neiges", 1.5f, 1.5f); ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9 && AT.t > .6f) { verifier(!strcmp(C.meteo, "neige"), "la neige au Col des Neiges"); capture("47-neige"); ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10) { snprintf(meteoForcee, sizeof meteoForcee, "petales"); mondeEntrer("village-sakura", 1.5f, 1.5f); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .6f) {
+            capture("48-petales"); ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12) {
+            snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj();
+            mondeEntrer("route-1", 1.5f, 1.5f);
+            verifier(lancerRencontre(1) && ETAT == E_COMBAT, "une rencontre dans les herbes rares");
+            ETAT = E_MONDE; M.versCombat = 0;
+            OPT.rencontres = 1; ATH.phase = 0; suivante();
         }
         break; }
     default:

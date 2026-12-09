@@ -1425,6 +1425,20 @@
    "min": 34,
    "max": 37,
    "poids": 18
+  },
+  {
+   "animone": "lanternix",
+   "min": 37,
+   "max": 39,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "sphinxor",
+   "min": 37,
+   "max": 39,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [

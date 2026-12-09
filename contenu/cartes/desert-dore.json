@@ -4998,6 +4998,20 @@
    "min": 24,
    "max": 27,
    "poids": 18
+  },
+  {
+   "animone": "fennevent",
+   "min": 27,
+   "max": 29,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "pyrenard",
+   "min": 27,
+   "max": 29,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [

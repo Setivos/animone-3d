@@ -86,22 +86,47 @@ static void parler(void) {
     }
 }
 static int diffNiveau(int niv);
+/* une rencontre peut-elle sortir maintenant ? mode : 0 dans les herbes, 1 dans les herbes rares, 2 à la pêche (comme Animone 2D) */
+static int rencOk(int k, int mode) {
+    int m = C.renc[k].moment;
+    if (mode == 2) return m == RM_PECHE;
+    switch (m) {
+    case RM_TOUJOURS: return 1;
+    case RM_JOUR: return !estNuit();
+    case RM_NUIT: return estNuit();
+    case RM_PLUIE: return !strcmp(C.meteo, "pluie") || !strcmp(C.meteo, "orage");
+    case RM_NEIGE: return !strcmp(C.meteo, "neige");
+    case RM_RARE: return mode == 1;
+    case RM_DATE: return dateDans(C.renc[k].date);
+    default: return 0;
+    }
+}
+static int RENC_MODE = 0;      /* le mode de la rencontre en cours (combatDemarrer : plus de brillants dans les herbes rares) */
+/* tire un Animone et lance le combat (renvoie 1), sinon 0 */
+static int lancerRencontre(int mode) {
+    int total = 0; for (int i = 0; i < C.nrenc; i++) if (rencOk(i, mode)) total += C.renc[i].poids;
+    if (total <= 0) return 0;
+    int r = rand() % total;
+    for (int i = 0; i < C.nrenc; i++) {
+        if (!rencOk(i, mode) || (r -= C.renc[i].poids) >= 0) continue;
+        int niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
+        M.versCombat = 1; M.fondu = 0; M.flash = 0.6f; RENC_MODE = mode;
+        combatDemarrer(C.renc[i].esp, diffNiveau(niv));      /* la difficulté ajoute (ou ôte) des niveaux */
+        RENC_MODE = 0;
+        return 1;
+    }
+    return 0;
+}
 static void essayerRencontre(void) {
     if (!C.herbe[M.caseZ][M.caseX] || !C.nrenc || !OPT.rencontres) return;
     if (M.pasSansRencontre > 0) { M.pasSansRencontre--; return; }
     if (rand() % 100 >= C.taux) return;
-    int total = 0; for (int i = 0; i < C.nrenc; i++) total += C.renc[i].poids;
-    int r = rand() % (total > 0 ? total : 1);
-    for (int i = 0; i < C.nrenc; i++) {
-        if ((r -= C.renc[i].poids) >= 0) continue;
-        int niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
-        M.versCombat = 1; M.fondu = 0; M.flash = 0.6f;
-        combatDemarrer(C.renc[i].esp, diffNiveau(niv));      /* la difficulté ajoute (ou ôte) des niveaux */
-        return;
-    }
+    lancerRencontre(C.herbe[M.caseZ][M.caseX] == 2 ? 1 : 0);
 }
 
 static void mondeMaj(float dt) {
+    { static float tm = 0; if ((tm -= dt) <= 0) { tm = 1; meteoMaj(); } }      /* la météo change toutes les 3 heures (meteoMaj) */
+    C.amb = ambianceMoment(C.ambBase);                                          /* l'heure qui passe : le soir, la nuit, l'aube */
     if (M.banniere > 0) M.banniere -= dt;
     if (M.infoT > 0) M.infoT -= dt;
     if (OPT.inverser) IN.cam = -IN.cam;
@@ -171,7 +196,7 @@ static void mondeMaj(float dt) {
 static void mondeDessiner3D(void) {
     V3 cible, oeil = cameraOeil(&cible);
     Ambiance *a = &C.amb;
-    ciel(a->cielHaut, a->ciel);
+    ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());
     M4 proj = m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
     scene3D(vue, proj, oeil, a);
     dessinerCarte();
@@ -186,6 +211,7 @@ static void mondeDessiner3D(void) {
         dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);
     }
     dessinerEau();
+    dessinerMeteo();
 }
 static void boiteDialogue(const char *s) {
     float w = ECR_L - 120 * ECH, h = 130 * ECH, x = 60 * ECH, y = ECR_H - h - 24 * ECH;

@@ -1129,6 +1129,41 @@
    "min": 26,
    "max": 29,
    "poids": 18
+  },
+  {
+   "animone": "grenouillot",
+   "min": 26,
+   "max": 29,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "phoquet",
+   "min": 26,
+   "max": 29,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "pingouillet",
+   "min": 26,
+   "max": 29,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "cactarose",
+   "min": 29,
+   "max": 31,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "pyrenard",
+   "min": 29,
+   "max": 31,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [
@@ -1139,7 +1174,7 @@
  "promeneurs": [
   "cactipique",
   "braisou",
-  "salamiel",
-  "fennechou"
+  "grenouillot",
+  "phoquet"
  ]
 }

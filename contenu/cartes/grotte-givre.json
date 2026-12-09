@@ -1319,6 +1319,20 @@
    "poids": 18
   },
   {
+   "animone": "blizzarou",
+   "min": 43,
+   "max": 45,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "gemmarok",
+   "min": 43,
+   "max": 45,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
    "animone": "stalagou",
    "min": 40,
    "max": 44,

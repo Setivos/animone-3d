@@ -1083,6 +1083,27 @@
    "min": 36,
    "max": 39,
    "poids": 18
+  },
+  {
+   "animone": "koimaje",
+   "min": 36,
+   "max": 39,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "sakurelle",
+   "min": 39,
+   "max": 41,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "moufflor",
+   "min": 39,
+   "max": 41,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [
@@ -1093,7 +1114,7 @@
  "promeneurs": [
   "sakurette",
   "moufflet",
-  "pandouce",
-  "spectrou"
+  "koimaje",
+  "pandouce"
  ]
 }

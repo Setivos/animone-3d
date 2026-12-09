@@ -1096,10 +1096,21 @@
  ],
  "ambiance": "jour",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "pieuvrette",
+   "min": 32,
+   "max": 35,
+   "poids": 24,
+   "moment": "eau"
+  }
+ ],
  "depart": [
   11.0,
   10.0
  ],
- "meteo": "petales:60, beau:40"
+ "meteo": "petales:60, beau:40",
+ "promeneurs": [
+  "pieuvrette"
+ ]
 }

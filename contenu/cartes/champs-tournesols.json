@@ -4622,6 +4622,20 @@
    "poids": 18
   },
   {
+   "animone": "florapin",
+   "min": 18,
+   "max": 20,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "albatrosse",
+   "min": 18,
+   "max": 20,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
    "animone": "pissenlune",
    "min": 15,
    "max": 19,
