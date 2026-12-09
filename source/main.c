@@ -25,6 +25,7 @@
 #include "en_ligne.h"      /* jouer en ligne : la partie sur le NAS, les autres joueurs */
 #include "menus.h"         /* équipe, sac, Animodex, options, boutiques */
 #include "carte_monde.h"   /* la carte du monde (comme Animone 2D) */
+#include "vie.h"           /* la vie au village : réserve, câlins, ranch, pension, ateliers, compétences, collections */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"

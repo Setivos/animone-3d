@@ -1,0 +1,679 @@
+{
+ "_aide": "Copie de contenu/recettes.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "recettes": [
+  {
+   "id": "tarte-baies",
+   "ingredients": "baie-douce:3",
+   "donne": "tarte-baies:1"
+  },
+  {
+   "id": "soupe-douce",
+   "ingredients": "baie-douce:2, bonbon-calin:1",
+   "donne": "soupe-douce:1",
+   "niveau": 2
+  },
+  {
+   "id": "galette-doree",
+   "ingredients": "biscuit-calin:2, grande-baie:1",
+   "donne": "galette-doree:1",
+   "niveau": 4
+  },
+  {
+   "id": "salade-chance",
+   "ingredients": "grande-baie:2, baie-douce:2",
+   "donne": "salade-chance:1",
+   "niveau": 2
+  },
+  {
+   "id": "jus-vitamine",
+   "ingredients": "baie-douce:2, grande-baie:1",
+   "donne": "jus-vitamine:2",
+   "niveau": 2
+  },
+  {
+   "id": "soupe-tomate",
+   "ingredients": "tomate:2",
+   "donne": "soupe-tomate:1"
+  },
+  {
+   "id": "puree-carotte",
+   "ingredients": "carotte:2, pomme-de-terre:1",
+   "donne": "puree-carotte:1",
+   "niveau": 2
+  },
+  {
+   "id": "tarte-citrouille",
+   "ingredients": "citrouille:1, biscuit-calin:1",
+   "donne": "tarte-citrouille:2",
+   "niveau": 3
+  },
+  {
+   "id": "fraisier",
+   "ingredients": "fraise:3, biscuit-calin:1",
+   "donne": "fraisier:1",
+   "niveau": 4
+  },
+  {
+   "id": "frites",
+   "ingredients": "pomme-de-terre:2",
+   "donne": "frites:1"
+  },
+  {
+   "id": "onigiri",
+   "ingredients": "riz:2",
+   "donne": "onigiri:2"
+  },
+  {
+   "id": "risotto",
+   "ingredients": "riz:1, champignon:2",
+   "donne": "risotto:1",
+   "niveau": 3
+  },
+  {
+   "id": "soupe-givree",
+   "ingredients": "chou-givre:2",
+   "donne": "soupe-givree:1",
+   "niveau": 3
+  },
+  {
+   "id": "pop-corn",
+   "ingredients": "mais:2",
+   "donne": "pop-corn:2"
+  },
+  {
+   "id": "the-vert",
+   "ingredients": "feuille-the:2",
+   "donne": "the-vert:1"
+  },
+  {
+   "id": "chili",
+   "ingredients": "piment:1, tomate:1, mais:1",
+   "donne": "chili:1",
+   "niveau": 5
+  },
+  {
+   "id": "sorbet-pasteque",
+   "ingredients": "pasteque:1, fraise:1",
+   "donne": "sorbet-pasteque:2",
+   "niveau": 3
+  },
+  {
+   "id": "ratatouille",
+   "ingredients": "tomate:1, carotte:1, piment:1",
+   "donne": "ratatouille:1",
+   "niveau": 5
+  },
+  {
+   "id": "gratin",
+   "ingredients": "pomme-de-terre:3",
+   "donne": "gratin:1",
+   "niveau": 2
+  },
+  {
+   "id": "brochettes",
+   "ingredients": "carotte:1, tomate:1, champignon:1",
+   "donne": "brochettes:2",
+   "niveau": 4
+  },
+  {
+   "id": "etabli-bulle",
+   "ingredients": "coton:1, baie-douce:1",
+   "donne": "bulle:3",
+   "lieu": "etabli"
+  },
+  {
+   "id": "etabli-super-bulle",
+   "ingredients": "coton:2, grande-baie:1",
+   "donne": "super-bulle:2",
+   "lieu": "etabli",
+   "niveau": 2
+  },
+  {
+   "id": "etabli-hyper-bulle",
+   "ingredients": "coton:2, eclat-cristal:1",
+   "donne": "hyper-bulle:1",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-onde",
+   "ingredients": "coton:1, pasteque:1",
+   "donne": "bulle-onde:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-flamme",
+   "ingredients": "coton:1, piment:1",
+   "donne": "bulle-flamme:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-feuille",
+   "ingredients": "coton:1, carotte:1",
+   "donne": "bulle-feuille:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-brise",
+   "ingredients": "coton:1, feuille-the:1",
+   "donne": "bulle-brise:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-caillou",
+   "ingredients": "coton:1, pomme-de-terre:1",
+   "donne": "bulle-caillou:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-etincelle",
+   "ingredients": "coton:1, mais:1",
+   "donne": "bulle-etincelle:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-douceur",
+   "ingredients": "coton:1, fraise:1",
+   "donne": "bulle-douceur:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-metal",
+   "ingredients": "coton:1, ferraille:2",
+   "donne": "bulle-metal:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-ombre",
+   "ingredients": "coton:1, champignon:1",
+   "donne": "bulle-ombre:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-bulle-lune",
+   "ingredients": "coton:1, chou-givre:1",
+   "donne": "bulle-lune:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "omelette",
+   "ingredients": "oeuf-moelleux:2",
+   "donne": "omelette:1"
+  },
+  {
+   "id": "crepes-miel",
+   "ingredients": "oeuf-moelleux:1, miel-dore:1",
+   "donne": "crepes-miel:2",
+   "niveau": 2
+  },
+  {
+   "id": "soupe-champignons",
+   "ingredients": "champignon:2, goutte-rosee:1",
+   "donne": "soupe-champignons:1",
+   "niveau": 2
+  },
+  {
+   "id": "pancakes-fraise",
+   "ingredients": "oeuf-moelleux:2, miel-dore:1, fraise:1",
+   "donne": "pancakes-fraise:1",
+   "niveau": 3
+  },
+  {
+   "id": "riz-cantonais",
+   "ingredients": "riz:2, oeuf-moelleux:1, carotte:1",
+   "donne": "riz-cantonais:1",
+   "niveau": 4
+  },
+  {
+   "id": "the-miel",
+   "ingredients": "feuille-the:2, miel-dore:1",
+   "donne": "the-miel:2",
+   "niveau": 4
+  },
+  {
+   "id": "bento",
+   "ingredients": "riz:1, oeuf-moelleux:1, tomate:1, carotte:1",
+   "donne": "bento:1",
+   "niveau": 5
+  },
+  {
+   "id": "curry-doux",
+   "ingredients": "riz:1, piment:1, carotte:1, pomme-de-terre:1",
+   "donne": "curry-doux:1",
+   "niveau": 5
+  },
+  {
+   "id": "gateau-citrouille",
+   "ingredients": "citrouille:1, oeuf-moelleux:2, miel-dore:1",
+   "donne": "gateau-citrouille:2",
+   "niveau": 6
+  },
+  {
+   "id": "mochi-sakura",
+   "ingredients": "riz:2, pollen-fleuri:1, miel-dore:1",
+   "donne": "mochi-sakura:2",
+   "niveau": 7
+  },
+  {
+   "id": "festin-village",
+   "ingredients": "tomate:1, carotte:1, pomme-de-terre:1, oeuf-moelleux:2",
+   "donne": "festin-village:1",
+   "niveau": 8
+  },
+  {
+   "id": "gateau-etoile",
+   "ingredients": "oeuf-moelleux:3, miel-dore:2, fraise:2, eclat-energie:1",
+   "donne": "gateau-etoile:1",
+   "niveau": 10
+  },
+  {
+   "id": "etabli-bulle-plume",
+   "ingredients": "plume-legere:2",
+   "donne": "bulle:2",
+   "lieu": "etabli"
+  },
+  {
+   "id": "etabli-super-bulle-laine",
+   "ingredients": "laine-douce:2, perle-nacree:1",
+   "donne": "super-bulle:3",
+   "lieu": "etabli",
+   "niveau": 2
+  },
+  {
+   "id": "etabli-biscuit-calin",
+   "ingredients": "oeuf-moelleux:1, miel-dore:1",
+   "donne": "biscuit-calin:2",
+   "lieu": "etabli",
+   "niveau": 2
+  },
+  {
+   "id": "etabli-tabouret",
+   "ingredients": "tige-bambou:2",
+   "donne": "meuble-tabouret-rustique:1",
+   "lieu": "etabli",
+   "niveau": 2
+  },
+  {
+   "id": "etabli-repulsif",
+   "ingredients": "tige-bambou:1, poudre-ombre:1",
+   "donne": "repulsif:2",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-lanterne-asie",
+   "ingredients": "tige-bambou:1, fil-soie:1, braise-vive:1",
+   "donne": "meuble-lampe-asie:1",
+   "lieu": "etabli",
+   "niveau": 3
+  },
+  {
+   "id": "etabli-hyper-bulle-miel",
+   "ingredients": "laine-douce:2, miel-dore:1, eclat-cristal:1",
+   "donne": "hyper-bulle:2",
+   "lieu": "etabli",
+   "niveau": 4
+  },
+  {
+   "id": "etabli-plume-retour",
+   "ingredients": "plume-legere:3, tige-bambou:1",
+   "donne": "plume-retour:2",
+   "lieu": "etabli",
+   "niveau": 4
+  },
+  {
+   "id": "etabli-coffre-rustique",
+   "ingredients": "tige-bambou:2, ferraille:2",
+   "donne": "meuble-coffre-rustique:1",
+   "lieu": "etabli",
+   "niveau": 4
+  },
+  {
+   "id": "etabli-bulle-lune-soie",
+   "ingredients": "fil-soie:1, poudre-ombre:1, perle-nacree:1",
+   "donne": "bulle-lune:3",
+   "lieu": "etabli",
+   "niveau": 5
+  },
+  {
+   "id": "etabli-etoile-reveil",
+   "ingredients": "eclat-energie:2, plume-legere:1",
+   "donne": "etoile-reveil:1",
+   "lieu": "etabli",
+   "niveau": 5
+  },
+  {
+   "id": "etabli-pouf-asie",
+   "ingredients": "laine-douce:2, fil-soie:1",
+   "donne": "meuble-pouf-asie:1",
+   "lieu": "etabli",
+   "niveau": 5
+  },
+  {
+   "id": "etabli-lit-rustique",
+   "ingredients": "laine-douce:3, tige-bambou:3",
+   "donne": "meuble-lit-double-rustique:1",
+   "lieu": "etabli",
+   "niveau": 6
+  },
+  {
+   "id": "etabli-nectar",
+   "ingredients": "miel-dore:3, goutte-rosee:2, pollen-fleuri:1",
+   "donne": "nectar:1",
+   "lieu": "etabli",
+   "niveau": 6
+  },
+  {
+   "id": "etabli-bulle-etoile",
+   "ingredients": "laine-douce:2, eclat-energie:1, citrine:1",
+   "donne": "bulle-etoile:1",
+   "lieu": "etabli",
+   "niveau": 7
+  },
+  {
+   "id": "etabli-horloge-asie",
+   "ingredients": "ferraille:2, eclat-energie:1, tige-bambou:2",
+   "donne": "meuble-horloge-asie:1",
+   "lieu": "etabli",
+   "niveau": 7
+  },
+  {
+   "id": "etabli-lit-noel",
+   "ingredients": "laine-douce:3, fil-soie:2, pollen-fleuri:1",
+   "donne": "meuble-lit-noel:1",
+   "lieu": "etabli",
+   "niveau": 8
+  },
+  {
+   "id": "etabli-bulle-maitre",
+   "ingredients": "fil-soie:2, eclat-cristal:2, opale-arc:1",
+   "donne": "bulle-maitre:1",
+   "lieu": "etabli",
+   "niveau": 10
+  },
+  {
+   "id": "soupe-potiron",
+   "ingredients": "citrouille:2, carotte:1",
+   "donne": "soupe-potiron:1"
+  },
+  {
+   "id": "salade-fruits",
+   "ingredients": "pomme-doree:1, peche-rose:1, fraise:2",
+   "donne": "salade-fruits:1",
+   "niveau": 2
+  },
+  {
+   "id": "tarte-pommes",
+   "ingredients": "pomme-doree:3, oeuf-moelleux:1",
+   "donne": "tarte-pommes:1",
+   "niveau": 3
+  },
+  {
+   "id": "compote-poire",
+   "ingredients": "poire-lune:2, miel-dore:1",
+   "donne": "compote-poire:1",
+   "niveau": 2
+  },
+  {
+   "id": "clafoutis",
+   "ingredients": "cerise-givree:3, oeuf-moelleux:1",
+   "donne": "clafoutis:1",
+   "niveau": 4
+  },
+  {
+   "id": "curry-braise",
+   "ingredients": "piment:2, riz:1, braise-vive:1",
+   "donne": "curry-braise:1",
+   "niveau": 3
+  },
+  {
+   "id": "ragout-fer",
+   "ingredients": "pomme-de-terre:2, carotte:1, champignon:1",
+   "donne": "ragout-fer:1",
+   "niveau": 3
+  },
+  {
+   "id": "steak-champi",
+   "ingredients": "champignon:3, oeuf-moelleux:1",
+   "donne": "steak-champi:1",
+   "niveau": 2
+  },
+  {
+   "id": "soupe-givre",
+   "ingredients": "chou-givre:2, pomme-de-terre:1",
+   "donne": "soupe-givre:1",
+   "niveau": 2
+  },
+  {
+   "id": "gratin-dore",
+   "ingredients": "pomme-de-terre:3, mais:1",
+   "donne": "gratin-dore:1",
+   "niveau": 3
+  },
+  {
+   "id": "onigiri-perle",
+   "ingredients": "riz:2, perle-nacree:1",
+   "donne": "onigiri-perle:1",
+   "niveau": 3
+  },
+  {
+   "id": "the-glace",
+   "ingredients": "feuille-the:2, cristal-givre:1",
+   "donne": "the-glace:1",
+   "niveau": 4
+  },
+  {
+   "id": "tarte-tomate",
+   "ingredients": "tomate:3, oeuf-moelleux:1",
+   "donne": "tarte-tomate:1",
+   "niveau": 2
+  },
+  {
+   "id": "pizza-village",
+   "ingredients": "tomate:2, champignon:1, mais:1",
+   "donne": "pizza-village:1",
+   "niveau": 3
+  },
+  {
+   "id": "pain-miel",
+   "ingredients": "mais:2, miel-dore:1",
+   "donne": "pain-miel:1"
+  },
+  {
+   "id": "brochette-epicee",
+   "ingredients": "piment:1, tomate:1, champignon:1",
+   "donne": "brochette-epicee:1",
+   "niveau": 4
+  },
+  {
+   "id": "soupe-algues",
+   "ingredients": "goutte-rosee:2, riz:1",
+   "donne": "soupe-algues:1",
+   "niveau": 4
+  },
+  {
+   "id": "sushi-marees",
+   "ingredients": "riz:2, perle-nacree:1, goutte-rosee:1",
+   "donne": "sushi-marees:1",
+   "niveau": 5
+  },
+  {
+   "id": "mochi-lune",
+   "ingredients": "riz:2, poire-lune:1, sable-dore:1",
+   "donne": "mochi-lune:1",
+   "niveau": 5
+  },
+  {
+   "id": "sorbet-cerise",
+   "ingredients": "cerise-givree:2, cristal-givre:1",
+   "donne": "sorbet-cerise:1",
+   "niveau": 5
+  },
+  {
+   "id": "crepe-fraise",
+   "ingredients": "fraise:2, oeuf-moelleux:1, miel-dore:1",
+   "donne": "crepe-fraise:1",
+   "niveau": 2
+  },
+  {
+   "id": "chili-volcan",
+   "ingredients": "piment:3, braise-vive:1, mais:1",
+   "donne": "chili-volcan:1",
+   "niveau": 6
+  },
+  {
+   "id": "pot-au-feu",
+   "ingredients": "carotte:2, pomme-de-terre:2, chou-givre:1",
+   "donne": "pot-au-feu:1",
+   "niveau": 6
+  },
+  {
+   "id": "gateau-soleil",
+   "ingredients": "eclat-solaire:1, oeuf-moelleux:2, miel-dore:1",
+   "donne": "gateau-soleil:1",
+   "niveau": 7
+  },
+  {
+   "id": "tisane-etoile",
+   "ingredients": "feuille-the:2, pollen-fleuri:1, eclat-cristal:1",
+   "donne": "tisane-etoile:1",
+   "niveau": 7
+  },
+  {
+   "id": "bento-champion",
+   "ingredients": "riz:2, oeuf-moelleux:1, piment:1",
+   "donne": "bento-champion:1",
+   "niveau": 7
+  },
+  {
+   "id": "smoothie-peche",
+   "ingredients": "peche-rose:2, fraise:2",
+   "donne": "smoothie-peche:1",
+   "niveau": 3
+  },
+  {
+   "id": "galette-sarrasin",
+   "ingredients": "mais:2, oeuf-moelleux:1, champignon:1",
+   "donne": "galette-sarrasin:1",
+   "niveau": 5
+  },
+  {
+   "id": "festin-marees",
+   "ingredients": "perle-nacree:1, riz:2, goutte-rosee:2",
+   "donne": "festin-marees:1",
+   "niveau": 6
+  },
+  {
+   "id": "delice-givre",
+   "ingredients": "cristal-givre:2, miel-dore:1, cerise-givree:1",
+   "donne": "delice-givre:1",
+   "niveau": 8
+  },
+  {
+   "id": "couture-tissu-coton",
+   "ingredients": "coton:3",
+   "lieu": "couture",
+   "donne": "tissu-coton:1"
+  },
+  {
+   "id": "couture-pelote",
+   "ingredients": "laine-douce:2",
+   "lieu": "couture",
+   "donne": "pelote-laine:1"
+  },
+  {
+   "id": "couture-velours",
+   "ingredients": "pelote-laine:2, fil-soie:1",
+   "lieu": "couture",
+   "donne": "tissu-velours:1",
+   "niveau": 2
+  },
+  {
+   "id": "couture-etoile",
+   "ingredients": "tissu-velours:1, fil-soie:1, eclat-cristal:1",
+   "lieu": "couture",
+   "donne": "tissu-etoile:1",
+   "niveau": 4
+  },
+  {
+   "id": "couture-noeud",
+   "ingredients": "tissu-coton:1, fil-soie:1",
+   "lieu": "couture",
+   "donne": "noeud-tendresse:1",
+   "niveau": 2
+  },
+  {
+   "id": "couture-bandeau",
+   "ingredients": "tissu-velours:1, pelote-laine:2",
+   "lieu": "couture",
+   "donne": "bandeau-force:1",
+   "niveau": 3
+  },
+  {
+   "id": "couture-ceinture",
+   "ingredients": "tissu-etoile:1, tissu-velours:2",
+   "lieu": "couture",
+   "donne": "ceinture-tenace:1",
+   "niveau": 6
+  },
+  {
+   "id": "couture-kimono",
+   "ingredients": "tissu-coton:3, fil-soie:2",
+   "lieu": "couture",
+   "tenue": "haut:Kimono",
+   "niveau": 2
+  },
+  {
+   "id": "couture-cape",
+   "ingredients": "tissu-velours:3, fil-soie:2",
+   "lieu": "couture",
+   "tenue": "haut:Cape de héros",
+   "niveau": 4
+  },
+  {
+   "id": "couture-oreilles",
+   "ingredients": "pelote-laine:2, tissu-coton:1",
+   "lieu": "couture",
+   "tenue": "chapeau:Oreilles de chat",
+   "niveau": 2
+  },
+  {
+   "id": "couture-magicien",
+   "ingredients": "tissu-etoile:1, tissu-velours:2",
+   "lieu": "couture",
+   "tenue": "chapeau:Chapeau de magicien",
+   "niveau": 5
+  },
+  {
+   "id": "couture-casque",
+   "ingredients": "tissu-coton:2, minerai-fer:2",
+   "lieu": "couture",
+   "tenue": "chapeau:Casque d'explorateur",
+   "niveau": 3
+  },
+  {
+   "id": "couture-bandeau-etoile",
+   "ingredients": "tissu-etoile:1, fil-soie:1",
+   "lieu": "couture",
+   "tenue": "chapeau:Bandeau étoile",
+   "niveau": 4
+  },
+  {
+   "id": "couture-champion",
+   "ingredients": "tissu-etoile:2, tissu-velours:2, minerai-or:1",
+   "lieu": "couture",
+   "tenue": "haut:Tenue de champion",
+   "niveau": 8
+  }
+ ]
+}

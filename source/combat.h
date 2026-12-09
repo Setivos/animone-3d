@@ -191,7 +191,7 @@ static void combatDemarrer(int esp, int niv) {
     P.vus[esp] = 1; P.combats++;
     construireArene();
     B.met = meteoCombat(); B.appQui = -1;
-    { int bc = RENC_MODE == 1 ? (C.brillants + 1) / 2 : C.brillants; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (« brillants » de la carte), deux fois plus dans les herbes rares */
+    { int bc = RENC_MODE == 1 ? (C.brillants + 1) / 2 : C.brillants; bc = (int)(bc / platBonus(EP_CHANCE)); if (bc < 1) bc = 1; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (un plat porte-bonheur : plus souvent, vie.h) ; « brillants » de la carte, deux fois plus dans les herbes rares */
     char n[64]; evMsg("Un %s sauvage apparaît !", ESP[esp].nom);
     if (B.sauvage.brillant) evMsg("Oh ! Il brille de mille feux !");
     evMsg("Vas-y, %s !", bNom(0, n, sizeof n));
@@ -304,8 +304,10 @@ static int attaquer(int cote, int a) {
     evAjout(EV_ATT, cote, typeIdx(at->type), at->id);
     if (at->puissance > 0) {
         combatCharger();
-        float atq = m->atq * facteur(B.mods[cote][0]) * (m->etat == ET_BRULURE ? 0.65f : 1.f) * (talA == T_COURAGE && m->pv * 3 <= m->pvmax ? 1.5f : 1.f) * tenuBonus(m, "attaque");
-        float def = cible->def * facteur(talA == T_PERCE && B.mods[ADV(cote)][1] > 0 ? 0 : B.mods[ADV(cote)][1]) * tenuBonus(cible, "defense"); if (def < 1) def = 1;
+        float atq = m->atq * facteur(B.mods[cote][0]) * (m->etat == ET_BRULURE ? 0.65f : 1.f) * (talA == T_COURAGE && m->pv * 3 <= m->pvmax ? 1.5f : 1.f) * tenuBonus(m, "attaque")
+                    * (!B.pvp && cote == 0 ? platBonus(EP_FORCE) : 1.f);       /* un plat qui donne de la force (vie.h) */
+        float def = cible->def * facteur(talA == T_PERCE && B.mods[ADV(cote)][1] > 0 ? 0 : B.mods[ADV(cote)][1]) * tenuBonus(cible, "defense")
+                    * (!B.pvp && cote == 1 && ADV(cote) == 0 ? platBonus(EP_GARDE) : 1.f); if (def < 1) def = 1;
         Espece *ec = &ESP[cible->esp], *ea = &ESP[m->esp];
         float eff = efficacite(at->type, ec), stab = 1, mult = eff;
         for (int i = 0; i < ea->ntypes; i++) if (!strcmp(ea->types[i], at->type)) stab = talA == T_SPECIALISTE ? 1.8f : 1.5f;
@@ -388,7 +390,7 @@ static void gagnerXP(void) {
     Mon *m = &P.equipe[B.moi]; char b[64];
     combatCharger();
     if (m->niv >= diffPlafond()) { evMsg("%s a atteint le niveau maximum du mode Défi pour l'instant (gagne des badges !).", m->surnom); return; }
-    int gain = regleXpGagnee(ESP[B.sauvage.esp].xp, B.sauvage.niv, m->niv, DIFF[diffIdx()].xp * tenuBonus(m, "xp"), 1);   /* regles.h ; difficulté, Lunettes de Savant */
+    int gain = regleXpGagnee(ESP[B.sauvage.esp].xp, B.sauvage.niv, m->niv, DIFF[diffIdx()].xp * tenuBonus(m, "xp") * platBonus(EP_XP), 1);   /* regles.h ; difficulté, Lunettes de Savant */
     m->xp += gain; evMsg("%s gagne %d points d'expérience.", bNom(0, b, sizeof b), gain);
     while (m->niv < 100 && m->niv < diffPlafond() && m->xp >= xpPourNiveau(m->niv + 1)) monterNiveau(B.moi, 1);
 }
@@ -403,7 +405,7 @@ static void apresKO(void) {
             return;
         }
         P.victoires++;
-        if (B.dresseur) { evMsg("Tu as battu %s !", B.nomDr); int g = (int)(B.argent * DIFF[diffIdx()].argent); if (g > 0) { P.argent += g; evMsg("Tu gagnes %d pièces.", g); } }
+        if (B.dresseur) { evMsg("Tu as battu %s !", B.nomDr); int g = (int)(B.argent * DIFF[diffIdx()].argent * platBonus(EP_ARGENT)); if (g > 0) { P.argent += g; evMsg("Tu gagnes %d pièces.", g); } }
         evAjout(EV_FIN, 0, 1, NULL); return;
     }
     if (P.equipe[B.moi].pv <= 0) {
@@ -427,7 +429,7 @@ static void tour(int a) {
 }
 static void lancerBulle(void) {
     B.nev = B.iev = 0; B.tev = 0;
-    if (P.n >= 6) { evMsg("Ton équipe est pleine : pas de place pour un autre Animone."); B.etat = B_SUITE; return; }
+    if (P.n >= 6 && P.nres >= MAX_RESERVE) { evMsg("Ton équipe et ta réserve sont pleines : pas de place pour un autre Animone."); B.etat = B_SUITE; return; }
     P.bulles--;
     evMsg("Tu lances une Bulle !"); evAjout(EV_BULLE, 1, 0, NULL);
     Mon *s = &B.sauvage;
@@ -436,7 +438,7 @@ static void lancerBulle(void) {
     for (int i = 0; i < sec; i++) evAjout(EV_SECOUE, 1, i, NULL);
     if (ok) {
         evAjout(EV_PRIS, 1, 0, NULL); evMsg("Bravo ! %s est attrapé !", ESP[s->esp].nom);
-        evMsg("%s rejoint ton équipe.", ESP[s->esp].nom); evAjout(EV_FIN, 0, 4, NULL);
+        evMsg(P.n < 6 ? "%s rejoint ton équipe." : "Ton équipe est complète : %s part dans la réserve.", ESP[s->esp].nom); evAjout(EV_FIN, 0, 4, NULL);
     } else {
         evAjout(EV_RATE, 1, 0, NULL); evMsg("Oh non ! Il s'est échappé de la Bulle !");
         int n0 = B.nev; Ev copie[48]; memcpy(copie, B.ev, sizeof copie);
@@ -467,7 +469,7 @@ static void evoChercher(void); static int evoLancer(void);
 static void combatFinir(void) {
     if (B.pvp && !B.coop) { pvpFinir(); return; }
     if (B.coop) coopFinir();            /* à deux contre un : pièces, expérience, drapeaux ; puis comme un combat seul */
-    if (B.issue == 4 && P.n < 6) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); P.equipe[P.n++] = m; P.attrapes[m.esp] = 1; }
+    if (B.issue == 4) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); if (accueillir(&m)) P.attrapes[m.esp] = 1; }
     if (B.issue == 2) {
         soignerEquipe();
         cJSON *d = cJSON_GetObjectItem(JEU, "depart");

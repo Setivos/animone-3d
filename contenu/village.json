@@ -1,0 +1,17 @@
+{
+ "_aide": "Copie de village.json → minage d'Animone 2D (tools/copier_histoire.py).",
+ "minage": {
+  "pioche": "pioche",
+  "xp": 6,
+  "objets": [
+   "charbon:30",
+   "minerai-fer:25",
+   "minerai-cuivre:20",
+   "quartz-brut:12",
+   "minerai-argent:8",
+   "cristal-givre:5",
+   "minerai-or:4",
+   "eclat-solaire:3"
+  ]
+ }
+}

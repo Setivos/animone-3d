@@ -9,7 +9,8 @@
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 /* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
 enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE,
-       HB_OBSTACLE, HB_SOURCE, HB_ROCHER, HB_MESSAGE, HB_SCENE, HB_LUMIERE };   /* les 6 derniers : comme les objets d'Animone 2D (monde.h « actionObjet ») */
+       HB_OBSTACLE, HB_SOURCE, HB_ROCHER, HB_MESSAGE, HB_SCENE, HB_LUMIERE,     /* ces 6 : comme les objets d'Animone 2D (monde.h « actionObjet ») */
+       HB_ATELIER, HB_FILON };      /* la vie au village (vie.h) : cuisinière, établi ou machine à coudre (role) ; un filon à miner */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
@@ -17,13 +18,14 @@ typedef struct {
     char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu;   /* dresseur : son équipe, ses pièces, sa vue */
     int esp, niv, gardien; char donne[40];   /* un Animone à affronter (les gardiens) */
     char ouverte[2][200]; int nouverte;      /* une barrière : ce qu'on lit quand elle est ouverte */
-    char cle[32]; char vend[16][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
+    char cle[32]; char vend[24][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
     float x0, z0; int bloqueAvant; Lecteur lect;
     int obst, unefois, appelle, autoScene;   /* un obstacle (OBST, histoire.h) ; un message ou une scène vus une fois ; l'habitant qu'un message fait venir */
     int va; float tx, tz, marche;            /* pendant une scène : il marche vers (tx, tz) ; va = 2 : vers le joueur */
     char emote[4]; float emoteT;             /* sa petite bulle (« ! », « ? », cœur) */
     V3 lum; float rayon; int vacille;        /* une lumière : sa couleur */
     int rx0, rz0; float poussee;             /* un rocher : sa case de départ ; la poussée du joueur contre lui */
+    char role[16];                           /* « ranch » (la fermière), « pension » ; un atelier : « cuisine », « etabli », « couture » */
 } Habitant;
 /* les obstacles : la sorte, le type d'Animone qui sait faire (comme Animone 2D, carte.h « OBST ») */
 static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
@@ -60,6 +62,7 @@ typedef struct {
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
     char meteos[100], meteoDate[48], meteo[16]; int brillants;
+    int ranch;                                /* le ranch : les Animones qui y vivent s'y promènent (vie.h) */
     int sombre;                               /* une grotte toute noire : il faut un Animone Flamme ou Étincelle qui éclaire */   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
 } Carte;
 static Carte C;
@@ -354,6 +357,7 @@ static int carteCharger(const char *id) {
     snprintf(C.meteos, sizeof C.meteos, "%s", jstr(j, "meteo", "")); snprintf(C.meteoDate, sizeof C.meteoDate, "%s", jstr(j, "meteoDate", ""));
     C.brillants = (int)jnum(j, "brillants", 200); if (C.brillants < 1) C.brillants = 1;
     C.sombre = cJSON_IsTrue(cJSON_GetObjectItem(j, "sombre"));
+    C.ranch = cJSON_IsTrue(cJSON_GetObjectItem(j, "ranch"));
     meteoMaj();
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
@@ -444,7 +448,9 @@ static int carteCharger(const char *id) {
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "objet")) ? HB_OBJET : cJSON_IsTrue(cJSON_GetObjectItem(o, "arbuste")) ? HB_ARBUSTE
                  : cJSON_GetObjectItem(o, "obstacle") ? HB_OBSTACLE : cJSON_IsTrue(cJSON_GetObjectItem(o, "source")) ? HB_SOURCE
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "rocher")) ? HB_ROCHER : cJSON_IsTrue(cJSON_GetObjectItem(o, "message")) ? HB_MESSAGE
-                 : cJSON_GetObjectItem(o, "scene") ? HB_SCENE : cJSON_GetObjectItem(o, "lumiere") ? HB_LUMIERE : HB_PNJ;
+                 : cJSON_GetObjectItem(o, "scene") ? HB_SCENE : cJSON_GetObjectItem(o, "lumiere") ? HB_LUMIERE
+                 : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON : HB_PNJ;
+        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
@@ -460,7 +466,7 @@ static int carteCharger(const char *id) {
         if (h->sorte == HB_DRESSEUR) h->angle = atan2f((float)h->rx, (float)h->rz);
         h->esp = espIdx(jstr(o, "animone", "")); h->niv = (int)jnum(o, "niveau", 10); h->gardien = cJSON_IsTrue(cJSON_GetObjectItem(o, "gardien"));
         snprintf(h->donne, sizeof h->donne, "%s", jstr(o, "donne", "")); snprintf(h->cle, sizeof h->cle, "%s", jstr(o, "cle", ""));
-        cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vend")) if (h->nvend < 16 && cJSON_IsString(t)) snprintf(h->vend[h->nvend++], 32, "%s", t->valuestring);
+        cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vend")) if (h->nvend < 24 && cJSON_IsString(t)) snprintf(h->vend[h->nvend++], 32, "%s", t->valuestring);
         if (h->sorte == HB_ANIMONE && h->esp < 0) { C.npnj--; continue; }
         if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
         h->lect = lecteurNeuf();

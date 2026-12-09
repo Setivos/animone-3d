@@ -1,0 +1,654 @@
+{
+ "_aide": "Copie de contenu/collections.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "parCarte": 3,
+ "categories": [
+  {
+   "id": "insectes",
+   "nom": "Insectes",
+   "couleur": "#8fe07a",
+   "icone": 295,
+   "description": "Dans l'herbe des routes et des forêts... et certains ne sortent que la nuit !",
+   "recompense": {
+    "argent": 15000,
+    "objet": "bulle-etoile"
+   }
+  },
+  {
+   "id": "pierres",
+   "nom": "Pierres précieuses",
+   "couleur": "#c9a0ff",
+   "icone": 308,
+   "description": "Elles brillent au fond des grottes et sur les flancs des montagnes.",
+   "recompense": {
+    "argent": 20000,
+    "objet": "bulle-etoile"
+   }
+  },
+  {
+   "id": "coquillages",
+   "nom": "Coquillages",
+   "couleur": "#ffd0b0",
+   "icone": 318,
+   "description": "Sur le sable des plages et au bord des lacs.",
+   "recompense": {
+    "argent": 12000,
+    "objet": "bulle-etoile"
+   }
+  },
+  {
+   "id": "fossiles",
+   "nom": "Fossiles",
+   "couleur": "#d8c8a8",
+   "icone": 325,
+   "description": "Les souvenirs des très vieux Animones, cachés dans la roche.",
+   "recompense": {
+    "argent": 15000,
+    "objet": "bulle-etoile"
+   }
+  },
+  {
+   "id": "fleurs",
+   "nom": "Fleurs rares",
+   "couleur": "#ffb3d1",
+   "icone": 334,
+   "description": "Certaines ne fleurissent qu'à une saison, ou qu'à la lumière de la lune.",
+   "recompense": {
+    "argent": 12000,
+    "objet": "bulle-etoile"
+   }
+  },
+  {
+   "id": "collection-1",
+   "nom": "Minerais",
+   "description": "Des éclats brillent au fond des grottes et sur les sentiers de montagne : de quoi remplir l'établi !",
+   "couleur": "#c08060",
+   "icone": 452,
+   "recompense": {
+    "argent": 10000,
+    "objet": "pioche"
+   }
+  }
+ ],
+ "trouvailles": [
+  {
+   "id": "papillon-azur",
+   "categorie": "insectes",
+   "milieux": [
+    "foret",
+    "route"
+   ],
+   "moment": "jour",
+   "rarete": 1,
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "coccinelle-sept",
+   "categorie": "insectes",
+   "milieux": [
+    "route",
+    "village",
+    "foret"
+   ],
+   "moment": "jour",
+   "rarete": 1
+  },
+  {
+   "id": "luciole-doree",
+   "categorie": "insectes",
+   "milieux": [
+    "foret",
+    "lac"
+   ],
+   "moment": "nuit",
+   "rarete": 2,
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "libellule-saphir",
+   "categorie": "insectes",
+   "milieux": [
+    "lac"
+   ],
+   "moment": "jour",
+   "rarete": 2,
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "scarabee-arc",
+   "categorie": "insectes",
+   "milieux": [
+    "foret",
+    "montagne"
+   ],
+   "moment": "jour",
+   "rarete": 3
+  },
+  {
+   "id": "grillon-chanteur",
+   "categorie": "insectes",
+   "milieux": [
+    "route",
+    "village"
+   ],
+   "moment": "nuit",
+   "rarete": 1,
+   "saisons": [
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "sauterelle-menthe",
+   "categorie": "insectes",
+   "milieux": [
+    "route",
+    "foret"
+   ],
+   "moment": "jour",
+   "rarete": 1,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "abeille-velours",
+   "categorie": "insectes",
+   "milieux": [
+    "village",
+    "route",
+    "foret"
+   ],
+   "moment": "jour",
+   "rarete": 1,
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "phalene-lune",
+   "categorie": "insectes",
+   "milieux": [
+    "foret",
+    "montagne"
+   ],
+   "moment": "nuit",
+   "rarete": 3
+  },
+  {
+   "id": "papillon-givre",
+   "categorie": "insectes",
+   "milieux": [
+    "montagne",
+    "lac"
+   ],
+   "moment": "tout",
+   "rarete": 3,
+   "saisons": [
+    "hiver"
+   ]
+  },
+  {
+   "id": "mante-feuille",
+   "categorie": "insectes",
+   "milieux": [
+    "foret"
+   ],
+   "moment": "jour",
+   "rarete": 2,
+   "saisons": [
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "scarabee-etoile",
+   "categorie": "insectes",
+   "milieux": [
+    "montagne",
+    "ligue"
+   ],
+   "moment": "nuit",
+   "rarete": 5
+  },
+  {
+   "id": "quartz-rose",
+   "categorie": "pierres",
+   "milieux": [
+    "grotte",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "amethyste",
+   "categorie": "pierres",
+   "milieux": [
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "citrine",
+   "categorie": "pierres",
+   "milieux": [
+    "grotte",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "emeraude",
+   "categorie": "pierres",
+   "milieux": [
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "saphir",
+   "categorie": "pierres",
+   "milieux": [
+    "grotte",
+    "lac"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "rubis",
+   "categorie": "pierres",
+   "milieux": [
+    "montagne",
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "opale-arc",
+   "categorie": "pierres",
+   "milieux": [
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 4
+  },
+  {
+   "id": "pierre-de-lune",
+   "categorie": "pierres",
+   "milieux": [
+    "montagne",
+    "lac"
+   ],
+   "moment": "nuit",
+   "rarete": 4
+  },
+  {
+   "id": "obsidienne",
+   "categorie": "pierres",
+   "milieux": [
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "diamant-etoile",
+   "categorie": "pierres",
+   "milieux": [
+    "grotte",
+    "ligue"
+   ],
+   "moment": "tout",
+   "rarete": 5
+  },
+  {
+   "id": "coquille-rose",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "conque-sable",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "bigorneau-bleu",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage",
+    "lac"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "etoile-de-mer",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "nautile-dore",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "coquille-nacre",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage",
+    "lac"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "oursin-doux",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage"
+   ],
+   "moment": "jour",
+   "rarete": 2
+  },
+  {
+   "id": "perle-sirene",
+   "categorie": "coquillages",
+   "milieux": [
+    "plage"
+   ],
+   "moment": "nuit",
+   "rarete": 5
+  },
+  {
+   "id": "ammonite",
+   "categorie": "fossiles",
+   "milieux": [
+    "montagne",
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "feuille-fossile",
+   "categorie": "fossiles",
+   "milieux": [
+    "route",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "dent-ancienne",
+   "categorie": "fossiles",
+   "milieux": [
+    "grotte",
+    "plage"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "coquille-fossile",
+   "categorie": "fossiles",
+   "milieux": [
+    "plage",
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "plume-pierre",
+   "categorie": "fossiles",
+   "milieux": [
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "empreinte-pas",
+   "categorie": "fossiles",
+   "milieux": [
+    "route",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "ambre-insecte",
+   "categorie": "fossiles",
+   "milieux": [
+    "foret",
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 4
+  },
+  {
+   "id": "crane-ancien",
+   "categorie": "fossiles",
+   "milieux": [
+    "grotte",
+    "ligue"
+   ],
+   "moment": "tout",
+   "rarete": 5
+  },
+  {
+   "id": "edelweiss",
+   "categorie": "fleurs",
+   "milieux": [
+    "montagne"
+   ],
+   "moment": "jour",
+   "rarete": 2,
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "trefle-quatre",
+   "categorie": "fleurs",
+   "milieux": [
+    "route",
+    "village",
+    "foret"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "lotus-blanc",
+   "categorie": "fleurs",
+   "milieux": [
+    "lac"
+   ],
+   "moment": "jour",
+   "rarete": 2,
+   "saisons": [
+    "ete"
+   ]
+  },
+  {
+   "id": "rose-des-vents",
+   "categorie": "fleurs",
+   "milieux": [
+    "montagne",
+    "plage"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "clochette-bleue",
+   "categorie": "fleurs",
+   "milieux": [
+    "foret",
+    "route"
+   ],
+   "moment": "jour",
+   "rarete": 1,
+   "saisons": [
+    "printemps"
+   ]
+  },
+  {
+   "id": "orchidee-nuit",
+   "categorie": "fleurs",
+   "milieux": [
+    "foret"
+   ],
+   "moment": "nuit",
+   "rarete": 3
+  },
+  {
+   "id": "fleur-de-givre",
+   "categorie": "fleurs",
+   "milieux": [
+    "montagne",
+    "lac"
+   ],
+   "moment": "tout",
+   "rarete": 3,
+   "saisons": [
+    "hiver"
+   ]
+  },
+  {
+   "id": "mini-tournesol",
+   "categorie": "fleurs",
+   "milieux": [
+    "route",
+    "village"
+   ],
+   "moment": "jour",
+   "rarete": 1,
+   "saisons": [
+    "ete"
+   ]
+  },
+  {
+   "id": "ambre",
+   "categorie": "collection-1",
+   "milieux": [
+    "foret"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "minerai-fer",
+   "categorie": "collection-1",
+   "milieux": [
+    "grotte",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "minerai-cuivre",
+   "categorie": "collection-1",
+   "milieux": [
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "charbon",
+   "categorie": "collection-1",
+   "milieux": [
+    "grotte",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 1
+  },
+  {
+   "id": "quartz-brut",
+   "categorie": "collection-1",
+   "milieux": [
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 2
+  },
+  {
+   "id": "minerai-argent",
+   "categorie": "collection-1",
+   "milieux": [
+    "grotte",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "cristal-givre",
+   "categorie": "collection-1",
+   "milieux": [
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 3
+  },
+  {
+   "id": "eclat-solaire",
+   "categorie": "collection-1",
+   "milieux": [
+    "plage",
+    "montagne"
+   ],
+   "moment": "tout",
+   "rarete": 4
+  },
+  {
+   "id": "minerai-or",
+   "categorie": "collection-1",
+   "milieux": [
+    "grotte"
+   ],
+   "moment": "tout",
+   "rarete": 5
+  }
+ ]
+}

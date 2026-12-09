@@ -1,0 +1,25 @@
+{
+ "_aide": "Copie de boutiques.json → parBadges d'Animone 2D (tools/copier_histoire.py) : des objets en plus dans les boutiques selon les badges.",
+ "parBadges": [
+  {
+   "badges": 0,
+   "objets": "brosse-douce, tisane-chaude, pioche"
+  },
+  {
+   "badges": 2,
+   "objets": "super-soin, bulle-rapide, bulle-filet, bulle-pluie"
+  },
+  {
+   "badges": 4,
+   "objets": "remede-total, bulle-sombre, bulle-niveau, bulle-givre, bulle-lumiere"
+  },
+  {
+   "badges": 6,
+   "objets": "soin-max, baie-tonique, bulle-plomb, bulle-luxe"
+  },
+  {
+   "badges": 9,
+   "objets": "rappel-max, bulle-soin"
+  }
+ ]
+}

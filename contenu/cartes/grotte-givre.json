@@ -1280,6 +1280,20 @@
    "donne": "baie-douce:2",
    "texte": [],
    "id": 9
+  },
+  {
+   "nom": "Filon",
+   "x": 13.0,
+   "y": 3.0,
+   "id": 10,
+   "filon": true
+  },
+  {
+   "nom": "Filon",
+   "x": 8.0,
+   "y": 3.0,
+   "id": 11,
+   "filon": true
   }
  ],
  "passages": [

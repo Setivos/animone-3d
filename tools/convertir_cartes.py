@@ -138,6 +138,7 @@ for nom in noms:
                 try: pnj[-1]['repliques'] = json.loads(p['repliques'])
                 except ValueError: pass
             if p.get('vend'): pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]   # une boutique
+            if p.get('role') in ('ranch', 'pension', 'beaute'): pnj[-1]['role'] = p['role']     # la fermière, la pension (source/vie.h)
             if o['name'] in SOIGNE:
                 pnj[-1]['soigne'] = True
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
@@ -198,6 +199,12 @@ for nom in noms:
                               'unefois': p.get('unefois', True) is not False})
             if p.get('drapeau'): d['drapeau'] = str(p['drapeau'])
             pnj.append(d)
+        elif o['type'] in ('cuisine', 'etabli', 'couture', 'filon'):    # la vie au village (source/vie.h) : cuisinière, établi, machine à coudre, filon
+            d = commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y})
+            if o['type'] == 'filon': d['filon'] = True
+            else: d['atelier'] = o['type']
+            if p.get('donne'): d['donne'] = p['donne']
+            pnj.append(d)
         elif o['type'] == 'lumiere':        # une lumière qui s'allume le soir (et dans les grottes)
             pnj.append(commun(o, p, {'nom': 'lumiere', 'x': x, 'y': y, 'lumiere': p.get('couleur', '#ffd890'),
                                      'rayon': int(p.get('rayon', 180)), 'vacille': bool(p.get('vacille'))}))
@@ -218,6 +225,7 @@ for nom in noms:
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
     if interieur: out['interieur'] = True; out['mur'] = props.get('mur', '#efe0c4')
+    if str(props.get('ranch', '')).lower() in ('true', '1'): out['ranch'] = True     # les Animones du ranch s'y promènent (source/vie.h)
     for k in ('meteo', 'meteoDate'):                 # la météo : « pluie », ou « beau:60, pluie:30 » (elle change) ; à certaines dates
         if props.get(k): out[k] = props[k]
     if props.get('brillants'): out['brillants'] = props['brillants']     # un Animone brillant sur combien (200 par défaut)
