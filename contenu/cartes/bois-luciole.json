@@ -883,7 +883,8 @@
    "bloque": 1
   },
   "hautes-herbes-rares": {
-   "herbe": 1
+   "herbe": 1,
+   "rare": 1
   },
   "rocher": {
    "bloque": 1
@@ -1109,6 +1110,13 @@
    "poids": 4
   },
   {
+   "animone": "lunaton",
+   "min": 8,
+   "max": 10,
+   "poids": 14,
+   "moment": "nuit"
+  },
+  {
    "animone": "bourgeonne",
    "min": 5,
    "max": 7,
@@ -1119,6 +1127,48 @@
    "min": 6,
    "max": 8,
    "poids": 8
+  },
+  {
+   "animone": "lampionne",
+   "min": 10,
+   "max": 12,
+   "poids": 4,
+   "moment": "nuit"
+  },
+  {
+   "animone": "lampionne",
+   "min": 10,
+   "max": 12,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "chauvette",
+   "min": 9,
+   "max": 11,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "lunaton",
+   "min": 10,
+   "max": 12,
+   "poids": 4,
+   "moment": "rare"
+  },
+  {
+   "animone": "flammeche",
+   "min": 5,
+   "max": 11,
+   "poids": 10,
+   "moment": "nuit"
+  },
+  {
+   "animone": "luciolet",
+   "min": 5,
+   "max": 11,
+   "poids": 14,
+   "moment": "nuit"
   },
   {
    "animone": "pioupette",

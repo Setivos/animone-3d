@@ -211,3 +211,11 @@ maximum selon les badges). Les attaques montrent leur force contre l'adversaire 
 fait choisir laquelle oublier. Les **évolutions** (au niveau, par amitié, avec la Pierre Soleil) ont leur scène (`source/evolution.h`) ;
 l'**amitié** (5 cœurs dans la fiche) grandit en marchant, en gagnant, avec les friandises, et aide à tenir bon. Un Animone sauvage
 sur 200 est **brillant** (doré, avec des étincelles). Étape 57 du scénario, captures `39` à `42`.
+
+### Le jour, la nuit et la météo
+
+L'heure du jeu est celle de l'horloge (comme Animone 2D) : le soir le ciel rougit, la nuit tout devient bleu sombre et les étoiles
+apparaissent, les lampes et les fenêtres restent allumées. La **météo** de chaque carte (`meteo`, tirée toutes les 3 heures, ou de
+saison avec `meteoDate`) se voit : pluie, neige, brume, pétales, lucioles, aussi pendant les combats. Les **rencontres** suivent le
+moment (`moment` des rencontres : jour, nuit, pluie, neige, rare ; ou une `date`) ; les **hautes herbes rares** ont leurs Animones
+à elles et deux fois plus de brillants. Pour essayer : `ANIMONE_HEURE=23`. Étape 58 du scénario, captures `43` à `48`.

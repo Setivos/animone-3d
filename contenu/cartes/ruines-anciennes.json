@@ -4652,6 +4652,20 @@
    "min": 27,
    "max": 30,
    "poids": 18
+  },
+  {
+   "animone": "sphinxor",
+   "min": 30,
+   "max": 32,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "dragonvent",
+   "min": 30,
+   "max": 32,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [

@@ -1056,7 +1056,8 @@
    "bloque": 1
   },
   "hautes-herbes-rares": {
-   "herbe": 1
+   "herbe": 1,
+   "rare": 1
   },
   "champignons": {},
   "cerisier": {
@@ -1192,10 +1193,38 @@
    "poids": 18
   },
   {
+   "animone": "meduflou",
+   "min": 26,
+   "max": 29,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "pandarbre",
+   "min": 29,
+   "max": 31,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "cactarose",
+   "min": 29,
+   "max": 31,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
    "animone": "angelin",
    "min": 26,
    "max": 30,
    "poids": 16
+  },
+  {
+   "animone": "aubelin",
+   "min": 31,
+   "max": 33,
+   "poids": 4,
+   "moment": "rare"
   }
  ],
  "depart": [
@@ -1206,7 +1235,7 @@
  "promeneurs": [
   "pandouce",
   "cactipique",
-  "cocciboule",
-  "spectrou"
+  "meduflou",
+  "cocciboule"
  ]
 }

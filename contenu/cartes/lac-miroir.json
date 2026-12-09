@@ -823,6 +823,48 @@
    "min": 30,
    "max": 30,
    "poids": 1
+  },
+  {
+   "animone": "anguillo",
+   "min": 12,
+   "max": 15,
+   "poids": 20,
+   "moment": "eau"
+  },
+  {
+   "animone": "coquillou",
+   "min": 12,
+   "max": 14,
+   "poids": 12,
+   "moment": "eau"
+  },
+  {
+   "animone": "electranguille",
+   "min": 20,
+   "max": 22,
+   "poids": 3,
+   "moment": "eau"
+  },
+  {
+   "animone": "bulloutre",
+   "min": 12,
+   "max": 15,
+   "poids": 14,
+   "moment": "eau"
+  },
+  {
+   "animone": "goutelette",
+   "min": 12,
+   "max": 14,
+   "poids": 12,
+   "moment": "pluie"
+  },
+  {
+   "animone": "flocounet",
+   "min": 13,
+   "max": 15,
+   "poids": 10,
+   "moment": "neige"
   }
  ],
  "meteo": "brume:50, beau:25, pluie:15, neige:10",
@@ -830,6 +872,6 @@
   "chatonnet",
   "mouettine",
   "spectrou",
-  "mimouton"
+  "anguillo"
  ]
 }

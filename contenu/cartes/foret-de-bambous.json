@@ -4746,6 +4746,20 @@
    "min": 32,
    "max": 35,
    "poids": 15
+  },
+  {
+   "animone": "sakurelle",
+   "min": 35,
+   "max": 37,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "magmouflon",
+   "min": 35,
+   "max": 37,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [

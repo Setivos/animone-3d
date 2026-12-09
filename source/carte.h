@@ -20,7 +20,9 @@ typedef struct {
     float x0, z0; int bloqueAvant; Lecteur lect;
 } Habitant;
 typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; } Passage;
-typedef struct { int esp, min, max, poids; } Rencontre;
+typedef struct { int esp, min, max, poids, moment; char date[24]; } Rencontre;   /* moment : RM_JOUR… (comme Animone 2D) ; date : « 10-25..11-02 » */
+enum { RM_TOUJOURS, RM_JOUR, RM_NUIT, RM_PLUIE, RM_NEIGE, RM_PECHE, RM_RARE, RM_DATE };
+static const char *RM_NOMS[7] = {"", "jour", "nuit", "pluie", "neige", "eau", "rare"};
 typedef struct {
     char id[40], nom[48];
     int L, H; char sol[CARTE_MAX][CARTE_MAX + 1]; signed char niv[CARTE_MAX][CARTE_MAX];
@@ -33,7 +35,7 @@ typedef struct {
     float departX, departZ; int aDepart;
     Mesh eau;
     Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
-    Ambiance amb; int lucioles; char ambNom[16];   /* ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
+    Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
     char meteos[100], meteoDate[48], meteo[16]; int brillants;   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
 } Carte;
@@ -50,9 +52,54 @@ static int dateDans(const char *p) {
     dateJeu(&mo, &jo, NULL); int x = mo * 100 + jo, a = m1 * 100 + d1, b = m2 * 100 + d2;
     return a <= b ? x >= a && x <= b : x >= a || x <= b;
 }
+/* l'heure du jeu, comme Animone 2D : celle de l'horloge (ANIMONE_HEURE=23 ou heureForcee pour essayer) */
+static float heureForcee = -1;
+static float heureJeu(void) {
+    if (heureForcee >= 0) return heureForcee;
+    const char *f = getenv("ANIMONE_HEURE"); if (f && *f) return (float)atof(f);
+    time_t t = time(NULL); struct tm *lt = localtime(&t);
+    return lt ? lt->tm_hour + lt->tm_min / 60.f + lt->tm_sec / 3600.f : 12;
+}
+static int estNuit(void) { float h = heureJeu(); return h < 6.f || h >= 21.f; }
+/* 0 en plein jour, 1 en pleine nuit (avec l'aube et le crépuscule entre les deux) */
+static float nuitFacteur(void) {
+    float h = heureJeu();
+    if (h >= 21.5f || h < 5.5f) return 1;
+    if (h < 7.5f) return (7.5f - h) / 2.f;
+    if (h >= 19.f) return (h - 19.f) / 2.5f;
+    return 0;
+}
+/* la lumière du moment : la nuit (bleue, sombre ; les lampes et les fenêtres restent allumées) et la météo, dehors seulement */
+static Ambiance ambianceMoment(Ambiance a) {
+    if (C.interieur || !strcmp(C.ambNom, "grotte")) return a;
+    const char *m = C.meteo;
+    if (!strcmp(m, "pluie") || !strcmp(m, "orage")) {
+        V3 g = couleurHex(m[0] == 'o' ? "#5a6270" : "#8a96a4");
+        a.ciel = vlerp(a.ciel, g, .7f); a.cielHaut = vlerp(a.cielHaut, vmul(g, .75f), .7f); a.brume = vlerp(a.brume, g, .7f);
+        a.soleilC = vmul(a.soleilC, .72f); a.brumeProche *= .7f; a.brumeLoin *= .75f;
+    } else if (!strcmp(m, "neige")) {
+        V3 b = couleurHex("#e8eef4");
+        a.ciel = vlerp(a.ciel, b, .6f); a.cielHaut = vlerp(a.cielHaut, couleurHex("#b8c6d4"), .6f); a.brume = vlerp(a.brume, b, .7f);
+        a.brumeProche *= .8f; a.brumeLoin *= .85f;
+    } else if (!strcmp(m, "brume")) {
+        V3 b = couleurHex("#dfe6ea"); a.brume = vlerp(a.brume, b, .8f); a.ciel = vlerp(a.ciel, b, .6f);
+        a.brumeProche *= .35f; a.brumeLoin *= .5f;
+    }
+    float n = nuitFacteur(); if (n <= 0) return a;
+    float aube = 1 - fabsf(n - .5f) * 2;     /* au lever et au coucher : un ciel orangé */
+    a.cielHaut = vlerp(vlerp(a.cielHaut, couleurHex("#e07a4a"), aube * .5f), couleurHex("#0c1530"), n);
+    a.ciel = vlerp(vlerp(a.ciel, couleurHex("#f2a86a"), aube * .6f), couleurHex("#1c2a4e"), n);
+    a.brume = vlerp(vlerp(a.brume, couleurHex("#d89a78"), aube * .4f), couleurHex("#141d38"), n);
+    a.soleilC = vlerp(vlerp(a.soleilC, couleurHex("#ffb070"), aube * .5f), couleurHex("#5a6aa8"), n * .85f);
+    a.sol = vlerp(a.sol, couleurHex("#141a2a"), n * .8f);
+    if (n > a.nuit) a.nuit = n;
+    return a;
+}
 /* la météo du moment, comme Animone 2D : une de saison, sinon tirée parmi « beau:60, pluie:30 » (la même toutes les 3 heures) */
+static char meteoForcee[16];     /* pour les tests (et plus tard l'atelier) : « beau », « pluie »… à la place du tirage */
 static void meteoMaj(void) {
     C.meteo[0] = 0;
+    if (meteoForcee[0]) { snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(meteoForcee, "beau") ? meteoForcee : ""); return; }
     if (C.meteoDate[0]) {
         char p[48]; snprintf(p, sizeof p, "%s", C.meteoDate); char *c = strrchr(p, ':');
         if (c) { *c = 0; if (dateDans(p)) { snprintf(C.meteo, sizeof C.meteo, "%s", c + 1); return; } }
@@ -274,7 +321,7 @@ static int carteCharger(const char *id) {
     C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
     C.taux = (int)jnum(j, "taux", 12);
     char amb[16]; snprintf(amb, sizeof amb, "%s", jstr(j, "ambiance", strstr(id, "bois") ? "foret" : "jour"));
-    C.lucioles = !strcmp(amb, "foret"); snprintf(C.ambNom, sizeof C.ambNom, "%s", amb);
+    C.lucioles = !strcmp(amb, "foret") || strstr(jstr(j, "meteo", ""), "lucioles") != NULL; snprintf(C.ambNom, sizeof C.ambNom, "%s", amb);
     C.interieur = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); C.mur = couleurHex(jstr(j, "mur", "#efe0c4"));
     snprintf(C.meteos, sizeof C.meteos, "%s", jstr(j, "meteo", "")); snprintf(C.meteoDate, sizeof C.meteoDate, "%s", jstr(j, "meteoDate", ""));
     C.brillants = (int)jnum(j, "brillants", 200); if (C.brillants < 1) C.brillants = 1;
@@ -296,7 +343,7 @@ static int carteCharger(const char *id) {
         snprintf(types[y][x], 24, "%s", t);
         cJSON *f = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "decors"), t);   /* les propriétés des tuiles d'Animone 2D */
         if (f) {
-            if (jnum(f, "herbe", 0)) C.herbe[y][x] = 1;
+            if (jnum(f, "herbe", 0)) C.herbe[y][x] = jnum(f, "rare", 0) ? 2 : 1;      /* 2 : les hautes herbes rares */
             if (jnum(f, "bloque", 0)) C.bloque[y][x] = 1;
         } else if (!strcmp(t, "herbes") || !strncmp(t, "hautes-herbes", 13)) C.herbe[y][x] = 1;
         else if (strncmp(t, "fleurs-", 7) && strcmp(t, "champignons") && strcmp(t, "nenuphar")) C.bloque[y][x] = 1;
@@ -394,6 +441,10 @@ static int carteCharger(const char *id) {
         int e = espIdx(jstr(o, "animone", "")); if (e < 0) continue;
         Rencontre *r = &C.renc[C.nrenc++];
         r->esp = e; r->min = (int)jnum(o, "min", 2); r->max = (int)jnum(o, "max", r->min); r->poids = (int)jnum(o, "poids", 10);
+        const char *mo = jstr(o, "moment", ""), *da = jstr(o, "date", ""); r->moment = RM_TOUJOURS; r->date[0] = 0;   /* comme Animone 2D */
+        if (da[0]) { r->moment = RM_DATE; snprintf(r->date, sizeof r->date, "%s", da); }
+        else if (mo[0]) { for (int k = 1; k < 7; k++) if (strstr(mo, RM_NOMS[k])) r->moment = k;
+            if (strstr(mo, "peche") || strstr(mo, "pêche")) r->moment = RM_PECHE; }
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "promeneurs")) if (C.nprom < 12) {
         int e = espIdx(cJSON_GetStringValue(o) ? cJSON_GetStringValue(o) : ""); if (e >= 0) C.prom[C.nprom++] = e;
@@ -402,6 +453,7 @@ static int carteCharger(const char *id) {
     if (cJSON_IsArray(dep)) { C.aDepart = 1; C.departX = (float)cJSON_GetArrayItem(dep, 0)->valuedouble + .5f; C.departZ = (float)cJSON_GetArrayItem(dep, 1)->valuedouble + .5f; }
     C.amb = ambianceDe(id, amb);
     if (C.interieur) { ambianceInterieur(&C.amb, C.mur); construireMurs(); }
+    C.ambBase = C.amb; C.amb = ambianceMoment(C.ambBase);
     cJSON_Delete(j);
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
     return 1;
@@ -427,10 +479,64 @@ static void dessinerEau(void) {
     glUniform1f(U3.vague, 1); dessiner(&C.eau, m4id(), 1, 1, 1, .72f); glUniform1f(U3.vague, 0);
     glDepthMask(GL_TRUE); glDisable(GL_BLEND);
 }
+/* ---- la météo en 3D : pluie, neige, pétales (un maillage de particules fixe, posé en damier autour de la caméra et qui défile) ---- */
+#define MET_T 14.f      /* le côté d'une case de particules (en mètres) */
+#define MET_H 9.f       /* sa hauteur */
+static Mesh MET_PLUIE, MET_NEIGE, MET_PETALES;
+static void meteoInit(void) {
+    Constr c = {0};
+    for (int i = 0; i < 450; i++) {      /* la pluie : des traits fins (deux plans croisés, visibles de partout) */
+        float x = hachef(i, 11, 12) * MET_T, z = hachef(i, 13, 14) * MET_T, y = hachef(i, 15, 16) * MET_H, l = .35f + .2f * hachef(i, 17, 18), e = .012f;
+        V3 col = couleurHex("#cfe0f4");
+        cQuad(&c, v3(x - e, y, z), v3(x + e, y, z), v3(x + e - .06f, y + l, z), v3(x - e - .06f, y + l, z), col, 1);
+        cQuad(&c, v3(x, y, z - e), v3(x, y, z + e), v3(x - .06f, y + l, z + e), v3(x - .06f, y + l, z - e), col, 1);
+    }
+    MET_PLUIE = envoyer(&c);
+    for (int i = 0; i < 200; i++) {      /* la neige : de petits flocons */
+        float x = hachef(i, 21, 22) * MET_T, z = hachef(i, 23, 24) * MET_T, y = hachef(i, 25, 26) * MET_H, e = .035f + .02f * hachef(i, 27, 28);
+        V3 col = couleurHex("#ffffff");
+        cQuad(&c, v3(x - e, y - e, z), v3(x + e, y - e, z), v3(x + e, y + e, z), v3(x - e, y + e, z), col, 1);
+        cQuad(&c, v3(x, y - e, z - e), v3(x, y - e, z + e), v3(x, y + e, z + e), v3(x, y + e, z - e), col, 1);
+    }
+    MET_NEIGE = envoyer(&c);
+    for (int i = 0; i < 180; i++) {      /* les pétales roses (et quelques feuilles) */
+        float x = hachef(i, 31, 32) * MET_T, z = hachef(i, 33, 34) * MET_T, y = hachef(i, 35, 36) * MET_H, e = .09f, r = hachef(i, 37, 38) * 6.28f;
+        V3 col = couleurHex(i % 5 ? "#ffb0cc" : "#f7d36a"), a = v3(cosf(r) * e, 0, sinf(r) * e), b = v3(-sinf(r) * e * .6f, e * .5f, cosf(r) * e * .6f);
+        V3 o = v3(x, y, z);
+        cQuad(&c, vsub(o, a), vsub(o, b), vadd(o, a), vadd(o, b), col, .6f);
+    }
+    MET_PETALES = envoyer(&c);
+}
+static void dessinerMeteo(void) {
+    if (C.interieur || !C.meteo[0]) return;
+    const char *m = C.meteo; Mesh *me = NULL; float v = 0, ondule = 0, a = .55f;
+    if (!strcmp(m, "pluie") || !strcmp(m, "orage")) { me = &MET_PLUIE; v = 11; }
+    else if (!strcmp(m, "neige")) { me = &MET_NEIGE; v = 1.1f; ondule = .5f; a = .9f; }
+    else if (!strcmp(m, "petales") || !strcmp(m, "feuilles")) { me = &MET_PETALES; v = .7f; ondule = 1.2f; a = .95f; }
+    if (!me) return;
+    float dy = fmodf(TEMPS * v, MET_H), ox = sinf(TEMPS * .7f) * ondule, oz = cosf(TEMPS * .5f) * ondule * .6f;
+    float bx = floorf((CAM.x - MET_T / 2) / MET_T) * MET_T, bz = floorf((CAM.z - MET_T / 2) / MET_T) * MET_T, sol = CAM.y - 6;
+    glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(GL_FALSE); glDisable(GL_CULL_FACE);
+    for (int i = 0; i < 2; i++) for (int k = 0; k < 2; k++) for (int h = 0; h < 2; h++)
+        dessiner(me, m4trans(v3(bx + i * MET_T + ox, sol - dy + h * MET_H, bz + k * MET_T + oz)), 1, 1, 1, a);
+    glEnable(GL_CULL_FACE); glDepthMask(GL_TRUE); glDisable(GL_BLEND);
+}
+/* les étoiles, sur le ciel de la nuit (en 2D, avant la scène) */
+static void etoiles(float n) {
+    if (n < .3f || C.interieur || !strcmp(C.ambNom, "grotte") || (C.meteo[0] && strcmp(C.meteo, "lucioles"))) return;
+    debut2D();
+    for (int i = 0; i < 90; i++) {
+        float x = hachef(i, 41, 42) * ECR_L, y = hachef(i, 43, 44) * ECR_H * .55f, r = (1 + 1.6f * hachef(i, 45, 46)) * ECH;
+        float sc = .5f + .5f * sinf(TEMPS * (1 + hachef(i, 47, 48) * 2) + i);
+        rect(x - r / 2, y - r / 2, r, r, C4(0xfff6d8, (n - .3f) / .7f * (.4f + .6f * sc)));
+    }
+    fin2D();
+}
 static void carteInit(void) {
     Constr c = {0};
     cTronc(&c, transfo(v3(0, -.15f, 0), v3(0, 0, 0), v3(1, .3f, 1)), .075f, .07f, couleurHex("#4a3a2a"), 0, 8);
     cSphere(&c, transfo(v3(0, -.3f, .03f), v3(0, 0, 0), v3(.085f, .055f, .11f)), couleurHex("#5a3a22"), 0, 8, 4);
     JAMBE = envoyer(&c);
     cSphere(&c, m4id(), couleurHex("#fff3a0"), 1, 6, 4); LUCIOLE = envoyer(&c);
+    meteoInit();
 }

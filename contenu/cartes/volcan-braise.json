@@ -4923,6 +4923,20 @@
    "min": 29,
    "max": 32,
    "poids": 18
+  },
+  {
+   "animone": "salamagma",
+   "min": 32,
+   "max": 34,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "lanternix",
+   "min": 32,
+   "max": 34,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [

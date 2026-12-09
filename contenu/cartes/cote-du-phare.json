@@ -3568,6 +3568,27 @@
    "min": 30,
    "max": 33,
    "poids": 18
+  },
+  {
+   "animone": "glacouille",
+   "min": 30,
+   "max": 33,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "cocoonu",
+   "min": 33,
+   "max": 35,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "libellumi",
+   "min": 33,
+   "max": 35,
+   "poids": 8,
+   "moment": "rare"
   }
  ],
  "depart": [
@@ -3578,7 +3599,7 @@
  "promeneurs": [
   "chenilou",
   "libellune",
-  "scarabelle",
-  "abeillette"
+  "glacouille",
+  "scarabelle"
  ]
 }

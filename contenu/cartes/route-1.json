@@ -935,7 +935,8 @@
    "bloque": 1
   },
   "hautes-herbes-rares": {
-   "herbe": 1
+   "herbe": 1,
+   "rare": 1
   },
   "barriere": {
    "bloque": 1
@@ -1117,6 +1118,27 @@
    "poids": 10
   },
   {
+   "animone": "chatonnet",
+   "min": 4,
+   "max": 6,
+   "poids": 10,
+   "moment": "rare"
+  },
+  {
+   "animone": "goutelette",
+   "min": 4,
+   "max": 6,
+   "poids": 12,
+   "moment": "pluie"
+  },
+  {
+   "animone": "lampionne",
+   "min": 6,
+   "max": 9,
+   "poids": 16,
+   "date": "10-25..11-02"
+  },
+  {
    "animone": "bobinou",
    "min": 2,
    "max": 8,
@@ -1134,6 +1156,6 @@
   "pioupette",
   "mimouton",
   "champichou",
-  "zapinou"
+  "lampionne"
  ]
 }

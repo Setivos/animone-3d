@@ -955,10 +955,37 @@
  ],
  "ambiance": "mer",
  "taux": 13,
- "rencontres": [],
+ "rencontres": [
+  {
+   "animone": "hippocalin",
+   "min": 13,
+   "max": 16,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "koinou",
+   "min": 13,
+   "max": 16,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "bulloutre",
+   "min": 13,
+   "max": 16,
+   "poids": 24,
+   "moment": "eau"
+  }
+ ],
  "depart": [
   11.0,
   10.0
  ],
- "meteo": "beau:70, pluie:30"
+ "meteo": "beau:70, pluie:30",
+ "promeneurs": [
+  "hippocalin",
+  "koinou",
+  "bulloutre"
+ ]
 }

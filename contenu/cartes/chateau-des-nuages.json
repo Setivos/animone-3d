@@ -1672,6 +1672,27 @@
    "min": 44,
    "max": 47,
    "poids": 18
+  },
+  {
+   "animone": "blizzarou",
+   "min": 47,
+   "max": 49,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "cendragon",
+   "min": 47,
+   "max": 49,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "prismalion",
+   "min": 49,
+   "max": 51,
+   "poids": 3,
+   "moment": "rare"
   }
  ],
  "depart": [

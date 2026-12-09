@@ -4845,6 +4845,20 @@
    "poids": 15
   },
   {
+   "animone": "cendragon",
+   "min": 40,
+   "max": 42,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "blizzarou",
+   "min": 40,
+   "max": 42,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
    "animone": "flocheton",
    "min": 37,
    "max": 41,
@@ -4855,6 +4869,20 @@
    "min": 37,
    "max": 41,
    "poids": 18
+  },
+  {
+   "animone": "chouettivre",
+   "min": 37,
+   "max": 41,
+   "poids": 14,
+   "moment": "nuit"
+  },
+  {
+   "animone": "glaciaure",
+   "min": 42,
+   "max": 44,
+   "poids": 3,
+   "moment": "rare"
   }
  ],
  "depart": [

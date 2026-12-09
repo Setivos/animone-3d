@@ -177,7 +177,7 @@ static void combatDemarrer(int esp, int niv) {
     P.vus[esp] = 1; P.combats++;
     construireArene();
     B.met = meteoCombat(); B.appQui = -1;
-    if (rand() % C.brillants == 0) B.sauvage.brillant = 1;      /* un Animone brillant : 1 sur 200 (« brillants » de la carte) */
+    { int bc = RENC_MODE == 1 ? (C.brillants + 1) / 2 : C.brillants; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (« brillants » de la carte), deux fois plus dans les herbes rares */
     char n[64]; evMsg("Un %s sauvage apparaît !", ESP[esp].nom);
     if (B.sauvage.brillant) evMsg("Oh ! Il brille de mille feux !");
     evMsg("Vas-y, %s !", bNom(0, n, sizeof n));
@@ -613,7 +613,7 @@ static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
 }
 static void combatDessiner3D(void) {
     Ambiance a = C.amb;
-    ciel(a.cielHaut, a.ciel);
+    ciel(a.cielHaut, a.ciel); etoiles(nuitFacteur());
     V3 moi = v3(-1.4f, 0, 1.3f), lui = v3(1.5f, 0, -1.4f);
     float sw = sinf(B.t * 0.35f) * 0.6f, intro = clampf(1 - B.intro / 1.2f, 0, 1);
     V3 oeil = v3(-3.9f + sw, 2.3f + intro * 3, 5.6f + intro * 2), cible = v3(0.2f, 0.55f, -0.3f);
@@ -624,6 +624,7 @@ static void combatDessiner3D(void) {
     dessinerM(&B.arene, m4id());
     dessinerAnimone(0, moi, atan2f(lui.x - moi.x, lui.z - moi.z), 1.35f);
     dessinerAnimone(1, lui, atan2f(moi.x - lui.x, moi.z - lui.z), 1.2f);
+    dessinerMeteo();      /* la pluie ou la neige tombent aussi pendant le combat */
     /* l'attaque : son effet (effets.h), de l'un vers l'autre ou sur soi */
     if (B.attT > 0) {
         float u = 1 - B.attT / 0.9f; V3 de = vadd(B.attCote ? lui : moi, v3(0, .6f, 0)), vers = vadd(B.attCote ? moi : lui, v3(0, .6f, 0));

@@ -116,7 +116,7 @@ for nom in noms:
                 n = nomDecor(t['nom'])
                 decor.append({'type': n, 'x': x, 'y': y})
                 d = decors.setdefault(n, {})
-                for k in ('bloque', 'herbe', 'lumiere'):
+                for k in ('bloque', 'herbe', 'lumiere', 'rare'):     # rare : les hautes herbes rares (sombres)
                     if t.get(k): d[k] = 1
                 if jeu == 'interieur.tsj' and not n.startswith('tapis'): d['bloque'] = 1    # les meubles bloquent (sauf les tapis)
                 if n in ('lampe', 'cheminee', 'lanterne-papier', 'autel', 'poele'): d['lumiere'] = 1
@@ -179,9 +179,12 @@ for nom in noms:
     rencontres = []
     for r in props.get('rencontres', '').split(','):
         r = r.strip().split(':')
-        if len(r) >= 3 and r[0] in animones and len(r) == 3:
+        if len(r) >= 3 and r[0] in animones:
             a, b = r[1].split('-')
             rencontres.append({'animone': r[0], 'min': int(a), 'max': int(b), 'poids': int(r[2])})
+            if len(r) >= 4 and r[3]:      # jour, nuit, pluie, neige, eau (à la pêche), rare (herbes rares), date=12-01..12-31
+                if r[3].startswith('date='): rencontres[-1]['date'] = ':'.join(r[3:])[5:]
+                else: rencontres[-1]['moment'] = r[3]
     rencontres += EN_PLUS.get(nom, [])
     out = {'nom': props.get('nom', nom), 'largeur': L, 'hauteur': H, 'sol': lignes, 'hauteurs': haut,
            'decor': decor, 'decors': decors, 'maisons': maisons, 'entrees': entrees, 'habitants': pnj, 'passages': passages,

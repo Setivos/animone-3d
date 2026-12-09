@@ -5100,6 +5100,20 @@
    "poids": 18
   },
   {
+   "animone": "coccinoble",
+   "min": 22,
+   "max": 24,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "spectrelle",
+   "min": 22,
+   "max": 24,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
    "animone": "patissou",
    "min": 19,
    "max": 23,

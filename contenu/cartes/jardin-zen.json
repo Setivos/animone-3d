@@ -3546,6 +3546,20 @@
    "poids": 15
   },
   {
+   "animone": "dunardo",
+   "min": 36,
+   "max": 38,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "golemousse",
+   "min": 36,
+   "max": 38,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
    "animone": "paonbelle",
    "min": 33,
    "max": 37,

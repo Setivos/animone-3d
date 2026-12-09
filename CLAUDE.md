@@ -34,6 +34,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`tenuEffet` / `tenuBonus`, jeu.h), météo et difficulté (`combat.json`, drapeaux `diff:facile` / `diff:defi`), 5e attaque (`B_OUBLIER`),
   brillants ; les évolutions et leur scène dans `source/evolution.h` (`E_EVOLUTION`). `tools/modeles.py` copie les 150 attaques,
   les talents et les évolutions. Captures `22-effets`, `23-combat-desert`, `39` à `42` (étape 57).
+- Jour, nuit, météo (lot 2) : `heureJeu` / `estNuit` / `nuitFacteur` et `ambianceMoment` (carte.h : `C.ambBase` = l'ambiance de la carte,
+  `C.amb` = avec l'heure et la météo, recalculée à chaque image) ; particules `dessinerMeteo`, `etoiles`. Les rencontres ont un `moment`
+  (`RM_*`, `rencOk` dans monde.h, comme Animone 2D). Tests : `heureForcee`, `meteoForcee` (étape 58), `ANIMONE_HEURE`.
 - Histoire (lot 2) : `source/histoire.h` (drapeaux d'Animone 2D, répliques JSON des habitants, dresseurs et leur vue, quêtes,
   badges, barrières, gardiens, coffres, arbustes) ; `tools/copier_histoire.py <contenu d'Animone>` copie quêtes, badges et objets.
   Menus : `source/menus.h` (l'état `MN`/`OPT` est déclaré dans `monde.h`). Étapes 46-56 du scénario.

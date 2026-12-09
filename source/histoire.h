@@ -151,8 +151,9 @@ static int condRepl(const cJSON *si) {
         if (!strcmp(e, "etape")) return st == 1 && queteEtape(&QU[q]) == (int)jnum(s, "etape", 1) - 1;
         return !strcmp(e, "nouvelle") ? st == 0 && queteDispo(q) : !strcmp(e, "encours") ? st == 1 : !strcmp(e, "prete") ? st == 2 : !strcmp(e, "finie") ? st == 3 : 0;
     }
-    if (!strcmp(t, "nuit")) return 0;                 /* pas encore de nuit en 3D */
-    return !strcmp(t, "toujours") || !strcmp(t, "jour");
+    if (!strcmp(t, "nuit")) return estNuit();
+    if (!strcmp(t, "jour")) return !estNuit();
+    return !strcmp(t, "toujours");
 }
 static const cJSON *repliqueChoisie(const cJSON *r) {
     const cJSON *n; cJSON_ArrayForEach(n, r) if (condRepl(cJSON_GetObjectItem(n, "si"))) return n;
