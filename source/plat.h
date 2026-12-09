@@ -82,7 +82,7 @@ static int ecrireOctets(const char *nom, const void *d, size_t n) {
     remove(p); return rename(t, p) == 0;
 }
 
-/* ---- réseau : une requête GET (curl sur PC et Switch, Java sur Android : Animone3DActivity.httpGet) ---- */
+/* ---- réseau : une requête GET ou POST (curl sur PC et Switch, Java sur Android : Animone3DActivity.httpGet / httpPost) ---- */
 typedef struct { unsigned char *d; size_t n, cap; } NetBuf;
 #ifndef __ANDROID__
 static size_t netEcrire(char *ptr, size_t sz, size_t nm, void *ud) {
@@ -95,19 +95,27 @@ static size_t netEcrire(char *ptr, size_t sz, size_t nm, void *ud) {
     memcpy(b->d + b->n, ptr, n); b->n += n; b->d[b->n] = 0; return n;
 }
 #endif
-/* renvoie les données (à libérer avec free, finies par un 0) si le serveur répond 2xx, sinon NULL */
-static unsigned char *httpGet(const char *url, size_t *taille, int delai) {
+/* corps == NULL : GET ; sinon POST de ce texte (JSON). Renvoie les données (à libérer avec free, finies par un 0) si le
+   serveur répond 2xx, sinon NULL. Peut être appelée depuis un autre fil que celui du jeu (en_ligne.h). */
+static unsigned char *httpRequete(const char *url, const char *corps, size_t *taille, int delai) {
 #ifdef __ANDROID__
-    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
+    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();      /* (SDL attache le fil à Java s'il ne l'est pas encore) */
     jobject act = (jobject)SDL_AndroidGetActivity();
     if (!env || !act) return NULL;
     unsigned char *out = NULL;
     jclass cls = (*env)->GetObjectClass(env, act);
-    jmethodID mid = (*env)->GetStaticMethodID(env, cls, "httpGet", "(Ljava/lang/String;I)[B");
+    jmethodID mid = corps ? (*env)->GetStaticMethodID(env, cls, "httpPost", "(Ljava/lang/String;[BI)[B")
+                          : (*env)->GetStaticMethodID(env, cls, "httpGet", "(Ljava/lang/String;I)[B");
     if (mid) {
         jstring ju = (*env)->NewStringUTF(env, url);
-        jbyteArray arr = (jbyteArray)(*env)->CallStaticObjectMethod(env, cls, mid, ju, (jint)delai);
+        jbyteArray arr, envoi = NULL;
+        if (corps) {
+            jsize n = (jsize)strlen(corps); envoi = (*env)->NewByteArray(env, n);
+            if (envoi) (*env)->SetByteArrayRegion(env, envoi, 0, n, (const jbyte *)corps);
+            arr = (jbyteArray)(*env)->CallStaticObjectMethod(env, cls, mid, ju, envoi, (jint)delai);
+        } else arr = (jbyteArray)(*env)->CallStaticObjectMethod(env, cls, mid, ju, (jint)delai);
         if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionClear(env); arr = NULL; }
+        if (envoi) (*env)->DeleteLocalRef(env, envoi);
         if (arr) {
             jsize n = (*env)->GetArrayLength(env, arr);
             out = (unsigned char *)malloc((size_t)n + 1);
@@ -130,19 +138,27 @@ static unsigned char *httpGet(const char *url, size_t *taille, int delai) {
     curl_easy_setopt(c, CURLOPT_TIMEOUT, (long)delai);
     curl_easy_setopt(c, CURLOPT_NOSIGNAL, 1L);
     curl_easy_setopt(c, CURLOPT_USERAGENT, "Animone3D/0.1");
+    struct curl_slist *ent = NULL;
+    if (corps) {
+        ent = curl_slist_append(ent, "Content-Type: application/json");
+        curl_easy_setopt(c, CURLOPT_HTTPHEADER, ent);
+        curl_easy_setopt(c, CURLOPT_POSTFIELDS, corps);
+        curl_easy_setopt(c, CURLOPT_POSTFIELDSIZE, (long)strlen(corps));
+    }
 #ifdef __SWITCH__
     curl_easy_setopt(c, CURLOPT_SSL_VERIFYPEER, 0L);       /* pas de magasin de certificats sur la console */
     curl_easy_setopt(c, CURLOPT_SSL_VERIFYHOST, 0L);
 #endif
     CURLcode r = curl_easy_perform(c);
     long code = 0; curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &code);
-    curl_easy_cleanup(c);
+    curl_easy_cleanup(c); curl_slist_free_all(ent);
     if (r != CURLE_OK || code < 200 || code >= 300) { free(b.d); return NULL; }
     if (!b.d) { b.d = (unsigned char *)calloc(1, 1); if (!b.d) return NULL; }
     if (taille) *taille = b.n;
     return b.d;
 #endif
 }
+static unsigned char *httpGet(const char *url, size_t *taille, int delai) { return httpRequete(url, NULL, taille, delai); }
 static int ecrireDonnee(const char *nom, const char *texte) {
     char p[700], t[710]; snprintf(p, sizeof p, "%s%s", DATA_DIR, nom); snprintf(t, sizeof t, "%s.tmp", p);
     FILE *f = fopen(t, "wb"); if (!f) return 0;

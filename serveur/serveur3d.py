@@ -9,6 +9,7 @@ Il distribue le dossier du contenu au jeu :
   GET /<chemin>        un fichier du contenu
   GET /maj             la page des mises à jour ; POST /maj/jeton (le jeton GitHub), POST /maj/verifier, POST /maj/installer
   GET /admin           la page d'admin (admin.html, mot de passe choisi à la première visite) ; son API : /api/admin/*
+  POST /api/jeu/*     les parties en ligne (parties, creer, ouvrir, reprendre, sauver, presence, quitter) : donnees/parties/
 Le jeu ne télécharge que ce qui a changé et garde une copie pour jouer sans le NAS.
 
 Les mises à jour : chaque Release du dépôt animone-3d contient animone3d-nas.zip (ce serveur et le contenu). Le dépôt est privé :
@@ -396,6 +397,165 @@ def admin_etat():
             'journal': [{'t': t, 'm': m} for t, m in list(_journal)[-80:]][::-1]}
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Les parties en ligne (étape 3 de la zone 1, comme Animone 2D mais à part : ce serveur ne touche pas à celui de la 2D).
+# Une partie = donnees/parties/<id>.json : son nom, son code à 4 chiffres (salé, haché), la sauvegarde du jeu, et les
+# jetons des consoles qui l'ont ouverte (gardés : le jeu reprend sa partie sans retaper le code, même après un redémarrage).
+# La présence (qui est où) ne vit qu'en mémoire : un joueur qui ne donne plus de nouvelles depuis 15 s disparaît.
+DONNEES = os.path.abspath(os.environ.get('ANIMONE3D_DONNEES') or os.path.join(APP_DIR, 'donnees'))
+PARTIES = os.path.join(DONNEES, 'parties')
+_jeu_verrou = threading.Lock()
+_presence = {}            # id de partie -> ce que le joueur a dit de lui (carte, position, Animone qui le suit…)
+PRESENCE_DUREE = 15
+
+
+class JeuErreur(Exception):
+    pass
+
+
+def _partie_chemin(pid):
+    if not re.fullmatch(r'[a-z0-9]{8}', pid or ''):
+        raise JeuErreur('Partie inconnue.')
+    return os.path.join(PARTIES, pid + '.json')
+
+
+def partie_lire(pid):
+    try:
+        with open(_partie_chemin(pid), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        raise JeuErreur('Partie inconnue.')
+
+
+def partie_ecrire(pid, p):
+    os.makedirs(PARTIES, exist_ok=True)
+    c = _partie_chemin(pid)
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(p, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def parties_toutes():
+    r = {}
+    try:
+        noms = os.listdir(PARTIES)
+    except OSError:
+        return r
+    for n in noms:
+        if n.endswith('.json'):
+            try:
+                r[n[:-5]] = partie_lire(n[:-5])
+            except JeuErreur:
+                pass
+    return r
+
+
+def _code_hache(code, sel):
+    return hashlib.pbkdf2_hmac('sha256', code.encode(), bytes.fromhex(sel), 50000).hex()
+
+
+def _nom_propre(nom):
+    nom = ' '.join(str(nom or '').split())[:16]
+    if not nom or any(ord(ch) < 32 for ch in nom):
+        raise JeuErreur('Choisis un nom.')
+    return nom
+
+
+def _code_propre(code):
+    code = str(code or '')
+    if not re.fullmatch(r'[0-9]{4}', code):
+        raise JeuErreur('Le code a 4 chiffres.')
+    return code
+
+
+def _jeton_pour(pid, p):
+    t = secrets.token_urlsafe(24)
+    p['jetons'] = (p.get('jetons') or [])[-5:] + [t]        # les 6 dernières consoles gardent leur accès
+    return t
+
+
+def _session(d):
+    """La partie d'un jeton : (id, partie), sinon JeuErreur."""
+    pid, jeton = str(d.get('id', '')), str(d.get('jeton', ''))
+    p = partie_lire(pid)
+    if not jeton or not any(hmac.compare_digest(jeton, j) for j in p.get('jetons', [])):
+        raise JeuErreur('Reconnecte-toi à ta partie.')
+    return pid, p
+
+
+def _resume(pid, p):
+    s = p.get('partie') or {}
+    eq = s.get('equipe') or [{}]
+    return {'id': pid, 'nom': p.get('nom', '?'), 'animone': eq[0].get('animone', ''), 'niveau': eq[0].get('niveau', 0),
+            'badges': len([d for d in s.get('drapeaux', []) if str(d).startswith('badge:')]), 'vu': p.get('vu', 0)}
+
+
+def _nombre(v, a, b, defaut=0.0):
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return defaut
+    return max(a, min(b, v)) if v == v else defaut
+
+
+def jeu_api(quoi, d):
+    """Les demandes du jeu (POST /api/jeu/<quoi>, corps JSON) ; renvoie un dict, ou lève JeuErreur (message pour le joueur)."""
+    maintenant = time.time()
+    with _jeu_verrou:
+        for k in [k for k, v in _presence.items() if maintenant - v['t'] > PRESENCE_DUREE]:
+            del _presence[k]
+        if quoi == 'parties':
+            ps = parties_toutes()
+            return {'parties': sorted((_resume(k, v) for k, v in ps.items()), key=lambda r: -r['vu'])}
+        if quoi == 'creer':
+            nom, code = _nom_propre(d.get('nom')), _code_propre(d.get('code'))
+            ps = parties_toutes()
+            if any(v.get('nom', '').lower() == nom.lower() for v in ps.values()):
+                raise JeuErreur('Ce nom est déjà pris.')
+            if len(ps) >= 200:
+                raise JeuErreur('Il y a déjà trop de parties sur le NAS.')
+            pid = secrets.token_hex(4)
+            sel = secrets.token_hex(16)
+            p = {'nom': nom, 'sel': sel, 'hache': _code_hache(code, sel), 'cree': maintenant, 'vu': maintenant, 'partie': None}
+            t = _jeton_pour(pid, p); partie_ecrire(pid, p)
+            journal('Partie en ligne créée : %s' % nom)
+            return {'id': pid, 'jeton': t, 'nom': nom}
+        if quoi == 'ouvrir':
+            pid = str(d.get('id', '')); p = partie_lire(pid); code = str(d.get('code', ''))
+            if not re.fullmatch(r'[0-9]{4}', code) or not hmac.compare_digest(_code_hache(code, p['sel']), p['hache']):
+                time.sleep(1)                       # (le verrou est tenu : pas d'essais en rafale)
+                raise JeuErreur('Ce n\'est pas le bon code.')
+            t = _jeton_pour(pid, p); p['vu'] = maintenant; partie_ecrire(pid, p)
+            return {'id': pid, 'jeton': t, 'nom': p['nom'], 'partie': p.get('partie')}
+        if quoi == 'reprendre':
+            pid, p = _session(d)
+            return {'id': pid, 'nom': p['nom'], 'partie': p.get('partie')}
+        if quoi == 'sauver':
+            pid, p = _session(d)
+            s = d.get('partie')
+            if not isinstance(s, dict) or not s.get('equipe'):
+                raise JeuErreur('Sauvegarde vide.')
+            p['partie'] = s; p['vu'] = maintenant; partie_ecrire(pid, p)
+            return {'ok': 1}
+        if quoi == 'presence':
+            pid, p = _session(d)
+            moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:40],
+                   'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
+                   'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))),
+                   'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40]}
+            _presence[pid] = moi
+            autres = [v for k, v in _presence.items() if k != pid]
+            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture')}
+                   for v in autres if v['carte'] == moi['carte']]
+            tous = [{'nom': v['nom'], 'lieu': v['lieu'] or v['carte']} for v in sorted(autres, key=lambda v: v['nom'].lower())]
+            return {'ici': ici, 'tous': tous}
+        if quoi == 'quitter':
+            pid, p = _session(d)
+            _presence.pop(pid, None)
+            return {'ok': 1}
+    raise JeuErreur('introuvable')
+
+
 class Requete(BaseHTTPRequestHandler):
     server_version = 'Animone3D'
 
@@ -544,6 +704,16 @@ class Requete(BaseHTTPRequestHandler):
             if n > TAILLE_ENVOI:
                 return self._json({'erreur': 'Fichier trop gros (64 Mo au plus).'}, 413)
             return self._admin(chemin[11:], urlparse(self.path), self.rfile.read(n) if n else b'')
+        if chemin.startswith('/api/jeu/'):
+            if n > 1 << 20:
+                return self._json({'erreur': 'Trop gros.'}, 413)
+            try:
+                d = json.loads(self.rfile.read(n) or b'{}')
+                return self._json(jeu_api(chemin[9:], d if isinstance(d, dict) else {}))
+            except JeuErreur as e:
+                return self._json({'erreur': str(e)})
+            except ValueError:
+                return self._json({'erreur': 'Requête mal formée.'}, 400)
         corps = self.rfile.read(min(n, 65536)).decode('utf-8', 'replace') if n else ''
         if admin_lire().get('sel') and not self._session():     # une fois le mot de passe choisi, /maj/* le demande aussi
             self.send_response(303); self.send_header('Location', '/admin'); self.send_header('Content-Length', '0'); self.end_headers()

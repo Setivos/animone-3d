@@ -22,6 +22,7 @@
 #include "evolution.h"     /* les évolutions et leur petite scène */
 #include "histoire.h"      /* dresseurs, répliques, quêtes, badges (lot 2) */
 #include "peche.h"         /* la pêche (comme Animone 2D) */
+#include "en_ligne.h"      /* jouer en ligne : la partie sur le NAS, les autres joueurs */
 #include "menus.h"         /* équipe, sac, Animodex, options, boutiques */
 #include "carte_monde.h"   /* la carte du monde (comme Animone 2D) */
 #include "ecrans.h"
@@ -81,7 +82,7 @@ int main(int argc, char **argv) {
         platMkdirP(AT.dossier); char p[320]; snprintf(p, sizeof p, "%s/", AT.dossier); platMkdirP(p);
         remove("animone3d_data/sauvegarde.json");
         char s[600]; snprintf(s, sizeof s, "%ssauvegarde.json", DATA_DIR); remove(s);
-        srand(42);
+        srand(42); AT_ENLIGNE = !strcmp(test, "enligne");
     } else srand((unsigned)SDL_GetTicks() ^ (unsigned)time(NULL));
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
@@ -119,11 +120,12 @@ int main(int argc, char **argv) {
         glViewport(0, 0, ECR_L, ECR_H);
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreMaj(dt);
+        else if (ETAT == E_ENLIGNE) enligneEcranMaj(dt);
         else if (ETAT == E_MONDE) mondeMaj(dt);
         else if (ETAT == E_COMBAT) combatMaj(dt);
         else if (ETAT == E_EVOLUTION) evolutionMaj(dt);
         glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-        if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner3D();
+        if (ETAT == E_TITRE || ETAT == E_CHOIX || ETAT == E_ENLIGNE) titreDessiner3D();
         else if (ETAT == E_MONDE) mondeDessiner3D();
         else if (ETAT == E_EVOLUTION) evolutionDessiner3D();
         else combatDessiner3D();
@@ -132,6 +134,7 @@ int main(int argc, char **argv) {
         if (AUTOTEST && AT.planche == 3) autotestGeneres();
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
+        else if (ETAT == E_ENLIGNE) enligneEcranDessiner2D();
         else if (ETAT == E_MONDE) mondeDessiner2D();
         else if (ETAT == E_EVOLUTION) evolutionDessiner2D();
         else combatDessiner2D();
@@ -145,6 +148,7 @@ int main(int argc, char **argv) {
     }
     int erreurs = AT.erreurs;
     if (!AUTOTEST && ETAT == E_MONDE) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); }
+    enligneQuitter();                 /* en ligne : la dernière sauvegarde part au NAS */
     SDL_GL_DeleteContext(GLCTX); SDL_DestroyWindow(WIN); SDL_Quit();
 #ifdef __SWITCH__
     curl_global_cleanup(); socketExit(); romfsExit();

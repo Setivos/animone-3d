@@ -4,6 +4,7 @@
 #   tools/test_pc.sh base     compile puis joue le scénario « base » ; captures dans /tmp/animone3d
 #   tools/test_pc.sh compiler compile seulement
 #   tools/test_pc.sh nas      le contenu depuis un serveur local (serveur/serveur3d.py), puis sans serveur
+#   tools/test_pc.sh enligne  jouer en ligne : serveur local + un faux joueur (tools/faux_joueur.py)
 set -e
 cd "$(dirname "$0")/.."
 mkdir -p build-pc
@@ -36,6 +37,21 @@ PY
   ANIMONE3D_TEST=nas lancer || ok=1
   kill $SRV
   ANIMONE3D_TEST=nas-hors-ligne lancer || ok=1
+  exit $ok
+fi
+if [ "$1" = enligne ]; then
+  rm -rf /tmp/animone3d-parties
+  ANIMONE3D_DONNEES=/tmp/animone3d-parties ANIMONE3D_MAJ_AUTO=0 python3 serveur/serveur3d.py contenu 8187 > /tmp/animone3d/serveur.log 2>&1 &
+  SRV=$!
+  sleep 1
+  python3 tools/faux_joueur.py http://127.0.0.1:8187 300 > /tmp/animone3d/faux_joueur.log 2>&1 &
+  FAUX=$!
+  export ANIMONE3D_TEST=enligne ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees ANIMONE3D_NAS=http://127.0.0.1:8187
+  ok=0
+  lancer || ok=1
+  kill $FAUX $SRV 2>/dev/null
+  n=$(ls /tmp/animone3d-parties/parties | wc -l)
+  [ "$n" = 2 ] && echo "[test] OK     : 2 parties dans donnees/parties du serveur" || { echo "[test] ÉCHEC  : $n parties sur le serveur"; ok=1; }
   exit $ok
 fi
 export ANIMONE3D_TEST="$1" ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees
