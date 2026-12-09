@@ -40,6 +40,7 @@ typedef struct {
     char id[32], nom[32], desc[200], types[2][24]; int ntypes;
     int pv, atq, def, vit, capture, xp;
     int talent;                               /* T_COURAGE… (combat.h), « talent » de la fiche */
+    int monture, nage;                        /* il peut nous porter sur son dos ; sur l'eau (surf : « nage », ou un Animone Onde) */
     int evoNiv, evoAmi; char evoVers[32], evoObjet[32];   /* « evolution » : au niveau N, par amitié, ou avec un objet (Pierre Soleil) */
     AttNiveau att[12]; int natt;
     float echelle; Modele modele;
@@ -208,6 +209,9 @@ static void contenuCharger(void) {
               e->evoNiv = (int)jnum(ev, "niveau", 0); e->evoAmi = cJSON_IsTrue(cJSON_GetObjectItem(ev, "amitie"));
               snprintf(e->evoVers, sizeof e->evoVers, "%s", jstr(ev, "vers", "")); snprintf(e->evoObjet, sizeof e->evoObjet, "%s", jstr(ev, "objet", "")); }
             e->talent = talentIdx(jstr(j, "talent", ""));
+            e->monture = cJSON_IsTrue(cJSON_GetObjectItem(j, "monture"));
+            { cJSON *ng = cJSON_GetObjectItem(j, "nage"); e->nage = ng ? cJSON_IsTrue(ng) : 0;
+              if (!ng) for (int k = 0; k < e->ntypes; k++) if (!strcmp(e->types[k], "onde")) e->nage = 1; }   /* un Animone Onde nage */
             e->capture = (int)jnum(j, "capture", 45); e->xp = (int)jnum(j, "xp", 60); e->echelle = (float)jnum(j, "echelle", 1);
             cJSON *a; cJSON_ArrayForEach(a, cJSON_GetObjectItem(j, "attaques")) if (e->natt < 12) {
                 int k = attIdx(jstr(a, "id", "")); if (k < 0) continue;

@@ -115,7 +115,7 @@ garder = {}
 os.makedirs(os.path.join(RACINE, 'contenu', 'animones'), exist_ok=True)
 for n, mod in MODELES.items():
     j = json.load(open(os.path.join(src, 'creatures', n + '.json'), encoding='utf-8'))
-    out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp', 'evolution', 'talent') if k in j}
+    out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp', 'evolution', 'talent', 'monture', 'nage') if k in j}
     out['attaques'] = [a for a in j['attaques'] if a['id'] in att]
     for a in out['attaques']: garder[a['id']] = att[a['id']]
     out['echelle'] = ECHELLE[n]; out['squelette'] = SQUELETTE[n]; out['modele'] = mod
@@ -135,7 +135,7 @@ for j in fiches:
     d = j.get('dessin')
     if not d: d = dessinDevine(j, os.path.join(src, 'creatures', n + '.png'), couleursTypes); devines += 1
     mod, famille = depuisDessin(d)
-    out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp', 'evolution', 'talent') if k in j}
+    out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp', 'evolution', 'talent', 'monture', 'nage') if k in j}
     out['attaques'] = [a for a in j['attaques'] if a['id'] in att]
     out['echelle'] = d.get('echelle', 1); out['squelette'] = famille; out['modele'] = mod; out['genere'] = True
     open(os.path.join(RACINE, 'contenu', 'animones', n + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))

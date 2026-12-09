@@ -59,7 +59,8 @@ typedef struct {
     Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
-    char meteos[100], meteoDate[48], meteo[16]; int brillants;   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
+    char meteos[100], meteoDate[48], meteo[16]; int brillants;
+    int sombre;                               /* une grotte toute noire : il faut un Animone Flamme ou Étincelle qui éclaire */   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
 } Carte;
 static Carte C;
 /* la date du jeu (ANIMONE_DATE=2026-12-24 pour essayer) : mois et jour */
@@ -93,6 +94,11 @@ static float nuitFacteur(void) {
 }
 /* la lumière du moment : la nuit (bleue, sombre ; les lampes et les fenêtres restent allumées) et la météo, dehors seulement */
 static Ambiance ambianceMoment(Ambiance a) {
+    if (C.sombre) {          /* une grotte sombre : on ne voit qu'autour de soi (bien plus loin avec un Animone qui éclaire) */
+        int e = eclaireur(); a.brumeProche = e ? 3.5f : 1.2f; a.brumeLoin = e ? 9 : 4.2f; a.brume = couleurHex("#05040a");
+        a.ciel = a.cielHaut = a.brume; a.nuit = 1; a.soleilC = vmul(a.soleilC, e ? .8f : .55f);
+        return a;
+    }
     if (C.interieur || !strcmp(C.ambNom, "grotte")) return a;
     const char *m = C.meteo;
     if (!strcmp(m, "pluie") || !strcmp(m, "orage")) {
@@ -347,13 +353,14 @@ static int carteCharger(const char *id) {
     C.interieur = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); C.mur = couleurHex(jstr(j, "mur", "#efe0c4"));
     snprintf(C.meteos, sizeof C.meteos, "%s", jstr(j, "meteo", "")); snprintf(C.meteoDate, sizeof C.meteoDate, "%s", jstr(j, "meteoDate", ""));
     C.brillants = (int)jnum(j, "brillants", 200); if (C.brillants < 1) C.brillants = 1;
+    C.sombre = cJSON_IsTrue(cJSON_GetObjectItem(j, "sombre"));
     meteoMaj();
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
         for (int x = 0; x < C.L; x++) {
             C.sol[y][x] = cJSON_IsString(l) && (int)strlen(l->valuestring) > x ? l->valuestring[x] : '.';
             C.niv[y][x] = cJSON_IsString(h) && (int)strlen(h->valuestring) > x ? (signed char)(h->valuestring[x] - '0') : 1;
-            if (solEau(C.sol[y][x])) { C.niv[y][x] = 0; C.bloque[y][x] = 1; }
+            if (solEau(C.sol[y][x])) { C.niv[y][x] = 0; C.bloque[y][x] = 2; }     /* 2 : de l'eau (on peut y surfer) */
             if (C.sol[y][x] == 'l') C.bloque[y][x] = 1;     /* la lave */
         }
     }

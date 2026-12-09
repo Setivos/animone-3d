@@ -21,6 +21,7 @@ typedef struct {
     int argent;
     char drap[MAX_DRAP][48]; int ndrap;          /* les drapeaux : ce que le joueur a fait (histoire.h) */
     struct { char id[32]; int n; } sac[64]; int nsac;   /* le sac : les objets reçus (récompenses, quêtes) */
+    int repousse;                                /* les pas qui restent sans rencontre (Répulsif) */
 } Partie;
 static Partie P;
 
@@ -102,6 +103,14 @@ static Mon nouveauMon(int esp, int niv) {
 static void soignerEquipe(void) { for (int i = 0; i < P.n; i++) { P.equipe[i].pv = P.equipe[i].pvmax; P.equipe[i].etat = 0; } }
 static int premierDebout(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) return i; return -1; }
 
+/* ---- qui peut nous aider dans le monde (comme Animone 2D) ---- */
+static int aLeType(const Mon *m, const char *t) { const Espece *e = &ESP[m->esp]; for (int k = 0; k < e->ntypes; k++) if (!strcmp(e->types[k], t)) return 1; return 0; }
+/* le premier Animone en forme qui peut nous porter (sur terre / sur l'eau), sinon -1 */
+static int montureDispo(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && ESP[P.equipe[i].esp].monture) return i; return -1; }
+static int nageurDispo(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && ESP[P.equipe[i].esp].nage) return i; return -1; }
+/* un Animone Flamme ou Étincelle en forme éclaire les grottes sombres (son index + 1, 0 sinon) */
+static int eclaireur(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && (aLeType(&P.equipe[i], "flamme") || aLeType(&P.equipe[i], "etincelle"))) return i + 1; return 0; }
+
 /* ---- sauvegarde ---- */
 static int sauvegarder(void) {
     cJSON *j = cJSON_CreateObject();
@@ -111,6 +120,7 @@ static int sauvegarder(void) {
     cJSON_AddNumberToObject(j, "bulles", P.bulles);
     cJSON_AddNumberToObject(j, "combats", P.combats); cJSON_AddNumberToObject(j, "victoires", P.victoires);
     cJSON_AddNumberToObject(j, "argent", P.argent);
+    if (P.repousse > 0) cJSON_AddNumberToObject(j, "repousse", P.repousse);
     cJSON *dr = cJSON_AddArrayToObject(j, "drapeaux"); for (int i = 0; i < P.ndrap; i++) cJSON_AddItemToArray(dr, cJSON_CreateString(P.drap[i]));
     cJSON *sc = cJSON_AddObjectToObject(j, "sac"); for (int i = 0; i < P.nsac; i++) cJSON_AddNumberToObject(sc, P.sac[i].id, P.sac[i].n);
     cJSON *eq = cJSON_AddArrayToObject(j, "equipe");
@@ -141,7 +151,7 @@ static int charger(void) {
     snprintf(P.carte, sizeof P.carte, "%s", jstr(j, "carte", "bourg-trefle"));
     P.x = (float)jnum(j, "x", 10); P.z = (float)jnum(j, "z", 10); P.angle = (float)jnum(j, "angle", 0);
     P.bulles = (int)jnum(j, "bulles", 5); P.combats = (int)jnum(j, "combats", 0); P.victoires = (int)jnum(j, "victoires", 0);
-    P.argent = (int)jnum(j, "argent", 0);
+    P.argent = (int)jnum(j, "argent", 0); P.repousse = (int)jnum(j, "repousse", 0);
     cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "drapeaux")) if (cJSON_IsString(o) && P.ndrap < MAX_DRAP) snprintf(P.drap[P.ndrap++], 48, "%s", o->valuestring);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "sac")) if (cJSON_IsNumber(o) && o->string && P.nsac < 64) { snprintf(P.sac[P.nsac].id, 32, "%s", o->string); P.sac[P.nsac++].n = (int)o->valuedouble; }

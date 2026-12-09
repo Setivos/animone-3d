@@ -21,7 +21,9 @@
 #include "combat.h"
 #include "evolution.h"     /* les évolutions et leur petite scène */
 #include "histoire.h"      /* dresseurs, répliques, quêtes, badges (lot 2) */
+#include "peche.h"         /* la pêche (comme Animone 2D) */
 #include "menus.h"         /* équipe, sac, Animodex, options, boutiques */
+#include "carte_monde.h"   /* la carte du monde (comme Animone 2D) */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
