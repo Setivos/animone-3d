@@ -111,6 +111,33 @@ static int nageurDispo(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv 
 /* un Animone Flamme ou Étincelle en forme éclaire les grottes sombres (son index + 1, 0 sinon) */
 static int eclaireur(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && (aLeType(&P.equipe[i], "flamme") || aLeType(&P.equipe[i], "etincelle"))) return i + 1; return 0; }
 
+/* un Animone en JSON (sauvegarde, échanges et combats en ligne) ; etatT : aussi les tours de sommeil (combat en ligne) */
+static cJSON *monVersJSON(const Mon *m, int etatT) {
+    cJSON *o = cJSON_CreateObject();
+    cJSON_AddStringToObject(o, "animone", ESP[m->esp].id); cJSON_AddStringToObject(o, "surnom", m->surnom);
+    cJSON_AddNumberToObject(o, "niveau", m->niv); cJSON_AddNumberToObject(o, "xp", m->xp); cJSON_AddNumberToObject(o, "pv", m->pv);
+    if (m->etat) cJSON_AddNumberToObject(o, "etat", m->etat);
+    if (etatT && m->etatT) cJSON_AddNumberToObject(o, "etatT", m->etatT);
+    if (m->tenu[0]) cJSON_AddStringToObject(o, "tenu", m->tenu);
+    cJSON_AddNumberToObject(o, "amitie", m->ami);
+    if (m->brillant) cJSON_AddNumberToObject(o, "brillant", 1);
+    cJSON *at = cJSON_AddArrayToObject(o, "attaques"); for (int k = 0; k < m->natt; k++) cJSON_AddItemToArray(at, cJSON_CreateString(ATT[m->att[k]].id));
+    return o;
+}
+static int monDeJSON(cJSON *o, Mon *out, int etatT) {
+    int e = espIdx(jstr(o, "animone", "")); if (e < 0) return 0;
+    Mon m = nouveauMon(e, (int)clampf((float)jnum(o, "niveau", 5), 1, 100));
+    m.xp = (int)jnum(o, "xp", m.xp); m.pv = (int)clampf((float)jnum(o, "pv", m.pvmax), 0, (float)m.pvmax);
+    m.etat = (int)clampf((float)jnum(o, "etat", 0), 0, ET_CONFUS);
+    if (etatT) m.etatT = (int)jnum(o, "etatT", 0); else if (m.etat == ET_SOMMEIL || m.etat == ET_CONFUS) m.etat = 0;
+    snprintf(m.surnom, sizeof m.surnom, "%s", jstr(o, "surnom", ESP[e].nom));
+    snprintf(m.tenu, sizeof m.tenu, "%s", jstr(o, "tenu", ""));
+    m.ami = (int)clampf((float)jnum(o, "amitie", 70), 0, 255); m.brillant = jnum(o, "brillant", 0) != 0;
+    { cJSON *at = cJSON_GetObjectItem(o, "attaques"), *a; int n = 0, l[4];       /* les attaques choisies (la 5e : on en oublie une) */
+      cJSON_ArrayForEach(a, at) if (cJSON_IsString(a) && n < 4) { int k = attIdx(a->valuestring); if (k >= 0) l[n++] = k; }
+      if (n) { memcpy(m.att, l, sizeof(int) * n); m.natt = n; } }
+    *out = m; return 1;
+}
 /* ---- sauvegarde ----
    En solo : sauvegarde.json. En ligne (en_ligne.h) : envoyée au NAS, avec une copie dans enligne-sauvegarde.json. */
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
@@ -127,17 +154,7 @@ static char *sauvegardeTexte(void) {
     cJSON *dr = cJSON_AddArrayToObject(j, "drapeaux"); for (int i = 0; i < P.ndrap; i++) cJSON_AddItemToArray(dr, cJSON_CreateString(P.drap[i]));
     cJSON *sc = cJSON_AddObjectToObject(j, "sac"); for (int i = 0; i < P.nsac; i++) cJSON_AddNumberToObject(sc, P.sac[i].id, P.sac[i].n);
     cJSON *eq = cJSON_AddArrayToObject(j, "equipe");
-    for (int i = 0; i < P.n; i++) {
-        Mon *m = &P.equipe[i]; cJSON *o = cJSON_CreateObject();
-        cJSON_AddStringToObject(o, "animone", ESP[m->esp].id); cJSON_AddStringToObject(o, "surnom", m->surnom);
-        cJSON_AddNumberToObject(o, "niveau", m->niv); cJSON_AddNumberToObject(o, "xp", m->xp); cJSON_AddNumberToObject(o, "pv", m->pv);
-        if (m->etat) cJSON_AddNumberToObject(o, "etat", m->etat);
-        if (m->tenu[0]) cJSON_AddStringToObject(o, "tenu", m->tenu);
-        cJSON_AddNumberToObject(o, "amitie", m->ami);
-        if (m->brillant) cJSON_AddNumberToObject(o, "brillant", 1);
-        cJSON *at = cJSON_AddArrayToObject(o, "attaques"); for (int k = 0; k < m->natt; k++) cJSON_AddItemToArray(at, cJSON_CreateString(ATT[m->att[k]].id));
-        cJSON_AddItemToArray(eq, o);
-    }
+    for (int i = 0; i < P.n; i++) cJSON_AddItemToArray(eq, monVersJSON(&P.equipe[i], 0));
     cJSON *vu = cJSON_AddArrayToObject(j, "vus"), *pris = cJSON_AddArrayToObject(j, "attrapes");
     for (int i = 0; i < NESP; i++) {
         if (P.vus[i]) cJSON_AddItemToArray(vu, cJSON_CreateString(ESP[i].id));
@@ -163,19 +180,7 @@ static int chargerTexte(const char *t) {
     cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "drapeaux")) if (cJSON_IsString(o) && P.ndrap < MAX_DRAP) snprintf(P.drap[P.ndrap++], 48, "%s", o->valuestring);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "sac")) if (cJSON_IsNumber(o) && o->string && P.nsac < 64) { snprintf(P.sac[P.nsac].id, 32, "%s", o->string); P.sac[P.nsac++].n = (int)o->valuedouble; }
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) if (P.n < 6) {
-        int e = espIdx(jstr(o, "animone", "")); if (e < 0) continue;
-        Mon m = nouveauMon(e, (int)jnum(o, "niveau", 5));
-        m.xp = (int)jnum(o, "xp", m.xp); m.pv = (int)clampf((float)jnum(o, "pv", m.pvmax), 0, (float)m.pvmax);
-        m.etat = (int)clampf((float)jnum(o, "etat", 0), 0, ET_CONFUS); if (m.etat == ET_SOMMEIL || m.etat == ET_CONFUS) m.etat = 0;
-        snprintf(m.surnom, sizeof m.surnom, "%s", jstr(o, "surnom", ESP[e].nom));
-        snprintf(m.tenu, sizeof m.tenu, "%s", jstr(o, "tenu", ""));
-        m.ami = (int)clampf((float)jnum(o, "amitie", 70), 0, 255); m.brillant = jnum(o, "brillant", 0) != 0;
-        { cJSON *at = cJSON_GetObjectItem(o, "attaques"), *a; int n = 0, l[4];       /* les attaques choisies (la 5e : on en oublie une) */
-          cJSON_ArrayForEach(a, at) if (cJSON_IsString(a) && n < 4) { int k = attIdx(a->valuestring); if (k >= 0) l[n++] = k; }
-          if (n) { memcpy(m.att, l, sizeof(int) * n); m.natt = n; } }
-        P.equipe[P.n++] = m;
-    }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) if (P.n < 6 && monDeJSON(o, &P.equipe[P.n], 0)) P.n++;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "vus")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.vus[e] = 1; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "attrapes")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.attrapes[e] = 1; }
     cJSON_Delete(j);

@@ -82,7 +82,7 @@ int main(int argc, char **argv) {
         platMkdirP(AT.dossier); char p[320]; snprintf(p, sizeof p, "%s/", AT.dossier); platMkdirP(p);
         remove("animone3d_data/sauvegarde.json");
         char s[600]; snprintf(s, sizeof s, "%ssauvegarde.json", DATA_DIR); remove(s);
-        srand(42); AT_ENLIGNE = !strcmp(test, "enligne");
+        srand(42); AT_ENLIGNE = !strcmp(test, "enligne") ? 1 : !strcmp(test, "enligne-zoe") ? 2 : 0;
     } else srand((unsigned)SDL_GetTicks() ^ (unsigned)time(NULL));
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");

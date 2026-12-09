@@ -46,12 +46,26 @@ if [ "$1" = enligne ]; then
   sleep 1
   python3 tools/faux_joueur.py http://127.0.0.1:8187 300 > /tmp/animone3d/faux_joueur.log 2>&1 &
   FAUX=$!
-  export ANIMONE3D_TEST=enligne ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees ANIMONE3D_NAS=http://127.0.0.1:8187
+  # une deuxième console : Zoé (partie créée ici), qui accepte le combat et l'échange de Sam
+  python3 - <<'PY'
+import json, urllib.request
+def api(q, d):
+    r = urllib.request.Request('http://127.0.0.1:8187/api/jeu/' + q, json.dumps(d).encode(), {'Content-Type': 'application/json'})
+    return json.load(urllib.request.urlopen(r, timeout=5))
+p = api('creer', {'nom': 'Zoe', 'code': '1111'})
+api('sauver', {'id': p['id'], 'jeton': p['jeton'], 'partie': {'carte': 'bourg-trefle', 'x': 10.5, 'z': 10.5, 'argent': 100, 'bulles': 5,
+    'equipe': [{'animone': 'bulloutre', 'niveau': 6}, {'animone': 'trefflin', 'niveau': 5}]}})
+PY
+  export ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_NAS=http://127.0.0.1:8187
   ok=0
-  lancer || ok=1
+  ANIMONE3D_TEST=enligne-zoe ANIMONE3D_DATA=/tmp/animone3d/donnees-zoe lancer > /tmp/animone3d/zoe.log 2>&1 &
+  ZOE=$!
+  ANIMONE3D_TEST=enligne ANIMONE3D_DATA=/tmp/animone3d/donnees lancer || ok=1
+  wait $ZOE || { ok=1; echo "[test] ÉCHEC  : la console de Zoé (voir /tmp/animone3d/zoe.log)"; }
+  grep "\[test\]" /tmp/animone3d/zoe.log | sed 's/^/  (Zoé) /'
   kill $FAUX $SRV 2>/dev/null
   n=$(ls /tmp/animone3d-parties/parties | wc -l)
-  [ "$n" = 2 ] && echo "[test] OK     : 2 parties dans donnees/parties du serveur" || { echo "[test] ÉCHEC  : $n parties sur le serveur"; ok=1; }
+  [ "$n" = 3 ] && echo "[test] OK     : 3 parties dans donnees/parties du serveur" || { echo "[test] ÉCHEC  : $n parties sur le serveur"; ok=1; }
   exit $ok
 fi
 export ANIMONE3D_TEST="$1" ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees
