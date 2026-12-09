@@ -1,0 +1,209 @@
+{
+ "_aide": "Copie de contenu/jardin.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "plantes": [
+  {
+   "id": "baie",
+   "nom": "Plant de baies",
+   "graine": "graine-baie",
+   "recolte": "baie-douce",
+   "quantite": 3,
+   "minutes": 20,
+   "couleur": "#e8506a",
+   "saisons": []
+  },
+  {
+   "id": "grande-baie",
+   "nom": "Plant de grandes baies",
+   "graine": "graine-grande-baie",
+   "recolte": "grande-baie",
+   "quantite": 2,
+   "minutes": 45,
+   "couleur": "#ff6f3c",
+   "saisons": []
+  },
+  {
+   "id": "fleur-caline",
+   "nom": "Fleur câline",
+   "graine": "graine-calin",
+   "recolte": "bonbon-calin",
+   "quantite": 2,
+   "minutes": 40,
+   "couleur": "#ff8fc8",
+   "saisons": []
+  },
+  {
+   "id": "ble-dore",
+   "nom": "Blé doré",
+   "graine": "graine-biscuit",
+   "recolte": "biscuit-calin",
+   "quantite": 2,
+   "minutes": 30,
+   "couleur": "#f4c04a",
+   "saisons": []
+  },
+  {
+   "id": "coton",
+   "nom": "Cotonnier",
+   "graine": "graine-coton",
+   "recolte": "coton",
+   "quantite": 3,
+   "minutes": 25,
+   "couleur": "#ffffff",
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "tomate",
+   "nom": "Plant de tomates",
+   "graine": "graine-tomate",
+   "recolte": "tomate",
+   "quantite": 3,
+   "minutes": 30,
+   "couleur": "#e8443a",
+   "saisons": [
+    "ete"
+   ]
+  },
+  {
+   "id": "carotte",
+   "nom": "Carottes",
+   "graine": "graine-carotte",
+   "recolte": "carotte",
+   "quantite": 3,
+   "minutes": 25,
+   "couleur": "#ff8a3a",
+   "saisons": [
+    "printemps",
+    "automne"
+   ]
+  },
+  {
+   "id": "citrouille",
+   "nom": "Citrouille",
+   "graine": "graine-citrouille",
+   "recolte": "citrouille",
+   "quantite": 1,
+   "minutes": 60,
+   "couleur": "#ff9a3a",
+   "saisons": [
+    "automne"
+   ]
+  },
+  {
+   "id": "fraise",
+   "nom": "Fraisier",
+   "graine": "graine-fraise",
+   "recolte": "fraise",
+   "quantite": 4,
+   "minutes": 35,
+   "couleur": "#ff4a5a",
+   "saisons": [
+    "printemps"
+   ]
+  },
+  {
+   "id": "pomme-de-terre",
+   "nom": "Pommes de terre",
+   "graine": "graine-pomme-de-terre",
+   "recolte": "pomme-de-terre",
+   "quantite": 4,
+   "minutes": 40,
+   "couleur": "#c9a06a",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "riz",
+   "nom": "Rizière",
+   "graine": "graine-riz",
+   "recolte": "riz",
+   "quantite": 4,
+   "minutes": 45,
+   "couleur": "#f2e6b8",
+   "saisons": [
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "champignon",
+   "nom": "Champignonnière",
+   "graine": "graine-champignon",
+   "recolte": "champignon",
+   "quantite": 3,
+   "minutes": 35,
+   "couleur": "#b8865a",
+   "saisons": [
+    "automne",
+    "hiver"
+   ]
+  },
+  {
+   "id": "chou-givre",
+   "nom": "Chou de givre",
+   "graine": "graine-chou-givre",
+   "recolte": "chou-givre",
+   "quantite": 2,
+   "minutes": 40,
+   "couleur": "#9ad8e8",
+   "saisons": [
+    "hiver"
+   ]
+  },
+  {
+   "id": "mais",
+   "nom": "Maïs",
+   "graine": "graine-mais",
+   "recolte": "mais",
+   "quantite": 3,
+   "minutes": 40,
+   "couleur": "#ffd84a",
+   "saisons": [
+    "ete"
+   ]
+  },
+  {
+   "id": "the",
+   "nom": "Théier",
+   "graine": "graine-the",
+   "recolte": "feuille-the",
+   "quantite": 3,
+   "minutes": 30,
+   "couleur": "#5fae52",
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "piment",
+   "nom": "Piment",
+   "graine": "graine-piment",
+   "recolte": "piment",
+   "quantite": 3,
+   "minutes": 35,
+   "couleur": "#e8302a",
+   "saisons": [
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "pasteque",
+   "nom": "Pastèque",
+   "graine": "graine-pasteque",
+   "recolte": "pasteque",
+   "quantite": 1,
+   "minutes": 55,
+   "couleur": "#3f9a42",
+   "saisons": [
+    "ete"
+   ]
+  }
+ ]
+}

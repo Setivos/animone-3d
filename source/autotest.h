@@ -23,7 +23,7 @@ static void verifier(int ok, const char *quoi) {
 static void suivante(void) { AT.etape++; AT.t = 0; }
 
 /* les cartes de la Vallée de Trèfle (lot 2), visitées une à une par les étapes 38 et 39 */
-static const char *CARTES_VALLEE[] = {"arene-dunebourg", "arene-moussebourg", "arene-port-bleu", "arene-village-des-neiges", "arene-village-sakura", "bois-des-champignons", "bois-luciole", "bourg-trefle", "boutique", "boutique-dunebourg", "boutique-moussebourg", "boutique-port", "chalet-lina", "chalet-olaf", "champs-tournesols", "chateau-des-nuages", "chateau-nuages", "clairiere-fees", "col-des-neiges", "cote-du-phare", "crypte-sables", "desert-dore", "dunebourg", "foret-de-bambous", "grotte-cristaux", "grotte-givre", "jardin-zen", "laboratoire", "lac-cache", "lac-gele", "lac-miroir", "ligue-des-amis", "maison-dunebourg", "maison-moussebourg", "maison-port", "maison-rose", "maison-the", "marais-brumeux", "moulin-neiges", "moulin-tournesols", "moussebourg", "nid-douillet", "nid-dunebourg", "nid-moussebourg", "nid-neiges", "nid-port-bleu", "nid-sakura", "oasis-palmeraie", "pagode-sakura", "phare-port-bleu", "plage-coquillages", "port-bleu", "ranch", "route-1", "ruines-anciennes", "salle-dunebourg", "salle-moussebourg", "serre-est", "serre-ouest", "serres-fleuries", "temple-ruines", "tour-des-defis", "village-des-neiges", "village-sakura", "volcan-braise"};
+static const char *CARTES_VALLEE[] = {"arene-dunebourg", "arene-moussebourg", "arene-port-bleu", "arene-village-des-neiges", "arene-village-sakura", "bois-des-champignons", "bois-luciole", "bourg-trefle", "boutique", "boutique-dunebourg", "boutique-moussebourg", "boutique-port", "chalet-lina", "chalet-olaf", "champs-tournesols", "chateau-des-nuages", "chateau-nuages", "clairiere-fees", "col-des-neiges", "cote-du-phare", "crypte-sables", "desert-dore", "dunebourg", "foret-de-bambous", "grotte-cristaux", "grotte-givre", "jardin-zen", "laboratoire", "lac-cache", "lac-gele", "lac-miroir", "ligue-des-amis", "ma-maison", "ma-maison-etage", "ma-maison-sous-sol", "maison-dunebourg", "maison-moussebourg", "maison-port", "maison-rose", "maison-the", "marais-brumeux", "moulin-neiges", "moulin-tournesols", "moussebourg", "nid-douillet", "nid-dunebourg", "nid-moussebourg", "nid-neiges", "nid-port-bleu", "nid-sakura", "oasis-palmeraie", "pagode-sakura", "phare-port-bleu", "plage-coquillages", "port-bleu", "ranch", "route-1", "ruines-anciennes", "salle-dunebourg", "salle-moussebourg", "serre-du-village", "serre-est", "serre-ouest", "serres-fleuries", "temple-ruines", "tour-des-defis", "village-des-neiges", "village-joueurs", "village-sakura", "volcan-braise"};
 #define NVALLEE ((int)(sizeof CARTES_VALLEE / sizeof CARTES_VALLEE[0]))
 static struct { int i, pires[2], passagesKo, interieurs; char pire[40]; } ATV;
 /* une case libre près du départ de la carte (ou de son centre) */
@@ -277,6 +277,41 @@ static int autotestEnLigne(float dt) {
             if (atlAttendu(90000)) { verifier(0, "le combat à deux se finit"); ATL.phase = 99; }
         } else if (ETAT == E_MONDE) { verifier(B.issue == 1 && P.argent == argent0 + 120, "gagné à deux : les pièces du dresseur"); atlSuite(); }
         break; }
+    /* ---- le Village des Joueurs, avec le NAS : Zoé a le terrain 2 (tools/test_pc.sh) ; Sam prend le 1, lui écrit, reçoit sa réponse ---- */
+    case 35: if (ETAT == E_MONDE && AT.t > 1) {
+        mondeEntrer(QUARTIER, 44.5f, 5.5f);
+        verifier(!strcmp(C.id, QUARTIER) && VQ.connu && !VQ.t[2].libre && !strcmp(VQ.t[2].nom, "Zoe") && VQ.t[2].nenc == 1 && VQ.t[2].nj == 1, "au village, le NAS dit où habite Zoé (son enclos, son jardin)");
+        Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PANNEAU && C.pnj[i].terrain == 1) h = &C.pnj[i];
+        if (h) { atDevant(h); histoireParler(h); }
+        verifier(h && V.choix, "le panneau du terrain 1"); V.choixSel = 0; IN.a = 1; atlSuite(); } break;
+    case 36: { M.nlignes = 0;
+        cJSON *r = elDemande("quartier", NULL, 1), *t; int moi = 0; cJSON_ArrayForEach(t, cJSON_GetObjectItem(r, "terrains")) if (jnum(t, "n", 0) == 1) moi = (int)jnum(t, "moi", 0); cJSON_Delete(r);
+        verifier(P.terrain == 1 && moi, "Sam prend le terrain 1 : le NAS le garde");
+        Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_BOITE && C.pnj[i].terrain == 2) h = &C.pnj[i];
+        if (h) { atDevant(h); histoireParler(h); }
+        verifier(h && V.choix && V.nchoix == 4, "la boîte aux lettres de Zoé"); V.choixSel = 2; IN.a = 1; atlSuite(); break; }     /* les deux */
+    case 37: verifier(V.choix, "quel petit mot ?"); V.choixSel = 0; IN.a = 1; sacAjouter("baie-douce", 1); atlSuite(); ATL.k2 = sacCompte("baie-douce"); break;
+    case 38: { verifier(MN.page == PG_CADEAU, "puis quel cadeau ?"); int i = 0; while (i < VQ.nliste && strcmp(VQ.liste[i], "baie-douce")) i++; MN.sel = i; atlSuite(); break; }
+    case 39: if (AT.t > .3f) { capture("84-village-cadeau"); IN.a = 1; atlSuite(); } break;
+    case 40: verifier(M.nlignes && strstr(M.lignes[0], "Tu glisses ta lettre et ton cadeau") && sacCompte("baie-douce") == ATL.k2 - 1, "la lettre et le cadeau partent chez Zoé"); M.nlignes = 0;
+        { /* Zoé répond (comme si elle écrivait depuis sa console) */
+          char *z = lireFichier("/tmp/animone3d/zoe.json", NULL); cJSON *zj = z ? cJSON_Parse(z) : NULL; free(z);
+          cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "id", jstr(zj, "id", "")); cJSON_AddStringToObject(c, "jeton", jstr(zj, "jeton", ""));
+          cJSON_AddNumberToObject(c, "terrain", 1); cJSON_AddStringToObject(c, "texte", "Bienvenue, voisin !"); cJSON_AddStringToObject(c, "objet", "graine-baie");
+          cJSON *r = elDemande("quartier_lettre", c, 0); verifier(r && jnum(r, "ok", 0), "Zoé écrit à Sam"); cJSON_Delete(r); cJSON_Delete(zj); }
+        ATL.k = sacCompte("graine-baie");
+        { Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_BOITE && C.pnj[i].terrain == 1) h = &C.pnj[i];
+          if (h) { atDevant(h); histoireParler(h); } }
+        verifier(M.nlignes >= 2 && strstr(M.lignes[0], "Zoe") && strstr(M.lignes[0], "Bienvenue") && sacCompte("graine-baie") == ATL.k + 1, "Sam ouvre sa boîte : la lettre de Zoé et son cadeau");
+        atCamLibre(); atlSuite(); break;
+    case 41: if (AT.t > .4f) { capture("85-village-boite"); atlSuite(); } break;
+    case 42: { M.nlignes = 0;
+        Passage *p2 = NULL; for (int i = 0; i < C.npass; i++) if (C.pass[i].terrain == 2) p2 = &C.pass[i];
+        Passage a = p2 ? *p2 : (Passage){0};
+        verifier(p2 && villagePassage(&a) == 0 && VQ.visite, "la porte de Zoé s'ouvre");
+        mondeEntrer(a.carte, a.vx + .5f, a.vy + .5f);
+        verifier(C.maison && strstr(M.info, "Zoe"), "en visite chez Zoé");
+        mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -656,6 +691,7 @@ static int autotestMaj(float dt) {
     case 38: /* lot 2 : chaque carte de la Vallée se charge et tient le budget */
         if (AT.t < dt * 1.5f) {
             verifier(NVALLEE >= 31, "les cartes extérieures de la Vallée sont converties");
+            VQ.essai = 1;                 /* (le Village des Joueurs sans NAS : on le visite quand même) */
             mondeEntrer(CARTES_VALLEE[ATV.i], 1.5f, 1.5f); placerLibre(); M.camAngle = 0.4f; CAMERA.cran = 1;
             verifier(!strcmp(C.id, CARTES_VALLEE[ATV.i]) && C.nblocs > 0, CARTES_VALLEE[ATV.i]);
             if (C.interieur) { ATV.interieurs++; CAMERA.cran = 0; }
@@ -678,6 +714,7 @@ static int autotestMaj(float dt) {
         }
         break;
     case 39:
+        VQ.essai = 0;
         SDL_Log("[test] la carte la plus lourde : %s, %d appels, %d triangles", ATV.pire, ATV.pires[0], ATV.pires[1]);
         verifier(ATV.passagesKo == 0, "tous les passages de la Vallée mènent à une carte");
         SDL_Log("[test] %d cartes dont %d intérieurs", NVALLEE, ATV.interieurs);
@@ -1280,6 +1317,103 @@ static int autotestMaj(float dt) {
             mondeEntrer("boutique", 1.5f, 1.5f); h = atHabitant("Capucine");
             if (h) { boutiqueOuvrir(h); int v = 0; for (int k = 0; k < h->nvend; k++) v |= !strcmp(h->vend[k], "pioche"); verifier(v, "la boutique vend une pioche"); MN.page = PG_AUCUNE; }
             P = garde; NBRI = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; ATH.i = 0; suivante(); }
+        break; }
+    case 62: { /* le Village des Joueurs, sans NAS (VQ.essai) : choisir un terrain, le jardin, l'enclos, les voisins, la visite, la serre */
+        static Partie garde; Habitant *h; char k[48];
+        if (ATH.phase == 0) {
+            garde = P; P.terrain = 0; P.champs = 0; P.njardin = 0; P.nres = 0; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau");
+            mondeEntrer("village-sakura", 4.5f, 16.5f);
+            Passage *po = NULL; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, QUARTIER)) po = &C.pass[i];
+            { Passage ps = po ? *po : (Passage){0}; verifier(po && villagePassage(&ps) == 1, "hors ligne, le portail du Village des Joueurs reste fermé"); M.nlignes = 0; }
+            VQ.essai = 1; mondeEntrer(QUARTIER, 44.5f, 5.5f);
+            verifier(!strcmp(C.id, QUARTIER) && C.nparc == 300 && C.nencl == 15 && C.npass >= 16, "le Village des Joueurs : 15 terrains, 300 parcelles, 15 enclos");
+            /* le village vu du NAS : Zoé au terrain 2, avec deux Animones dans son enclos et une plante mûre */
+            Parcelle *z = NULL; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 2 && C.parc[i].rang == 1) z = &C.parc[i];
+            char js[600]; snprintf(js, sizeof js, "{\"terrains\": [{\"n\": 1, \"libre\": 1}, {\"n\": 2, \"id\": \"zoe00001\", \"nom\": \"Zoe\", \"champs\": 4,"
+                " \"enclos\": [{\"animone\": \"bulloutre\"}, {\"animone\": \"pioupette\", \"brillant\": 1}], \"jardin\": [{\"ou\": \"%s:%d\", \"plante\": \"baie\", \"etape\": 3}]}]}", QUARTIER, z ? z->id : 0);
+            cJSON *j = cJSON_Parse(js); quartierLire(j); cJSON_Delete(j); enclosPlacer();
+            verifier(VQ.connu && !VQ.t[2].libre && VQ.t[1].libre && VQ.nen == 2, "les voisins : leur terrain et leur enclos");
+            h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PANNEAU && C.pnj[i].terrain == 1) h = &C.pnj[i];
+            if (h) { atDevant(h); histoireParler(h); }
+            verifier(h && V.choix && V.nchoix == 2, "le panneau d'un terrain libre : « Je le prends ! »");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("69a-terrain"); V.choixSel = 0; IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .1f) {
+            atLignesFinir();
+            verifier(P.terrain == 1 && VQ.t[1].moi, "le terrain 1 est à moi");
+            Parcelle *q = NULL; int actives = 0; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 1) { actives += parcelleActive(&C.parc[i]); if (C.parc[i].rang == 1) q = &C.parc[i]; }
+            verifier(actives == 4, "mon jardin : 4 parcelles au départ");
+            sacAjouter("graine-baie", 2);
+            if (q) { M.x = q->x + .5f; M.z = q->y + .5f; M.y = hauteurSol(M.x, M.z); M.angle = 0; }
+            verifier(villageInteragir() && MN.page == PG_GRAINES && VQ.nliste >= 1, "A sur une parcelle : quelle graine planter ?");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .3f) { capture("69b-graines"); IN.a = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .1f) {
+            M.nlignes = 0;
+            verifier(P.njardin == 1 && !strcmp(P.jardin[0].plante, "baie") && !P.jardin[0].arrose && sacCompte("graine-baie") == 1, "une baie plantée (elle a soif)");
+            villageCase(M.caseX = (int)M.x, M.caseZ = (int)M.z);
+            verifier(P.jardin[0].arrose, "en marchant dessus, on l'arrose");
+            for (int e = 0; e < 3; e++) { P.jardin[0].t -= 3600; P.jardin[0].arrose = 1; parcellePousse(0); }
+            verifier(P.jardin[0].etape == 3, "arrosée à chaque étape, elle pousse en trois étapes");
+            /* la capture : mon jardin, et chez Zoé à côté (sa plante mûre, ses Animones) */
+            Enclos *e2 = NULL; for (int i = 0; i < C.nencl; i++) if (C.encl[i].terrain == 2) e2 = &C.encl[i];
+            if (e2) { M.x = e2->x0 + 1.5f; M.z = e2->y1 + 3.2f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.camAngle = M.angle + PI + .35f; CAMERA.cran = 2; M.suiv = v3(M.x + .8f, M.y, M.z + .5f); }
+            M.infoT = 0;
+            ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .5f) { capture("69c-village"); ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) {
+            Parcelle *z = NULL; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 2 && C.parc[i].rang == 1) z = &C.parc[i];
+            int e = 0; verifier(z && parcelleVoisine(z) && parcelleChezVoisin(z, &e) == planteDe("baie") && e == 3, "on voit ce qui pousse chez Zoé");
+            if (z) { M.x = z->x + .5f; M.z = z->y + .5f; villageInteragir(); }
+            verifier(M.nlignes && strstr(M.lignes[0], "Ici pousse"), "chez un voisin, on regarde sans toucher");
+            M.nlignes = 0;
+            Parcelle *q = NULL; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 1 && C.parc[i].rang == 1) q = &C.parc[i];
+            int avant = sacCompte("baie-douce");
+            if (q) { M.x = q->x + .5f; M.z = q->y + .5f; villageInteragir(); M.nlignes = 0; }
+            verifier(P.njardin == 0 && sacCompte("baie-douce") >= avant + 3 && compXp("jardinage") > 0, "la récolte : des baies, et de l'expérience en Jardinage");
+            /* l'enclos : un Animone de la réserve y part */
+            Mon m = nouveauMon(espIdx("mimouton"), 9); P.reserve[P.nres++] = m;
+            Enclos *e1 = NULL; for (int i = 0; i < C.nencl; i++) if (C.encl[i].terrain == 1) e1 = &C.encl[i];
+            if (e1) { M.x = e1->x - .5f; M.z = e1->y + .5f; M.y = hauteurSol(M.x, M.z); M.angle = PI / 2; villageInteragir(); atLignesFinir(); }
+            verifier(MN.page == PG_RANCH && RVAL == 2, "le portillon de mon enclos ouvre l'écran de l'enclos");
+            V.col = 1; MN.sel = 0; IN.a = 1; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .1f) { verifier(P.reserve[0].ranch == 2, "un Animone part dans mon enclos"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .3f) { capture("69d-enclos"); ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .1f) { IN.b = 1; ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .1f) {
+            int miens = 0; for (int i = 0; i < VQ.nen; i++) miens += VQ.en[i].mien;
+            verifier(!MN.page && RVAL == 1 && miens == 1 && VQ.nen == 3, "il se promène dans mon enclos, à côté de ceux de Zoé");
+            /* la boîte aux lettres de Zoé */
+            h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_BOITE && C.pnj[i].terrain == 2) h = &C.pnj[i];
+            if (h) { atDevant(h); histoireParler(h); }
+            verifier(h && V.choix && V.nchoix == 4, "la boîte aux lettres de Zoé : un mot, un cadeau, les deux, rien");
+            V.choix = 0;
+            /* les portes : un terrain libre est fermé ; chez Zoé, on entre en visite, et on ressort devant sa porte */
+            Passage *p3 = NULL, *p2 = NULL; for (int i = 0; i < C.npass; i++) { if (C.pass[i].terrain == 3) p3 = &C.pass[i]; if (C.pass[i].terrain == 2) p2 = &C.pass[i]; }
+            Passage a = p3 ? *p3 : (Passage){0}, b = p2 ? *p2 : (Passage){0};
+            verifier(p3 && villagePassage(&a) == 1, "la maison d'un terrain libre est fermée"); M.nlignes = 0;
+            verifier(p2 && villagePassage(&b) == 0 && VQ.visite && !strcmp(VQ.visiteNom, "Zoe"), "la porte de Zoé : on entre chez elle");
+            mondeEntrer(b.carte, b.vx + .5f, b.vy + .5f);
+            verifier(C.maison && strstr(M.info, "Zoe"), "« La maison de Zoe »");
+            atCamLibre(); ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9 && AT.t > .4f) { capture("69e-visite"); ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .1f) {
+            Passage *s = NULL; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, QUARTIER)) s = &C.pass[i];
+            Passage a = s ? *s : (Passage){0}; villagePassage(&a);
+            verifier(s && a.vx == VQ.sortieX && a.vy == VQ.sortieZ + 1, "on ressort devant la porte de Zoé");
+            Passage *et = NULL; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "ma-maison-etage")) et = &C.pass[i];
+            Passage e = et ? *et : (Passage){0}; verifier(et && villagePassage(&e) == 1, "l'étage n'est pas encore construit"); M.nlignes = 0;
+            /* la serre : chacun ses parcelles, tout pousse toute l'année */
+            mondeEntrer("serre-du-village", 5.5f, 6.5f);
+            verifier(C.nparc == 8 && !VQ.visite, "la serre du village : 8 parcelles");
+            sacAjouter("graine-baie", 1); M.x = C.parc[0].x + .5f; M.z = C.parc[0].y + .5f; villageInteragir(); IN.a = 1;
+            ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .1f) {
+            M.nlignes = 0; parcelleCle(&C.parc[0], k, sizeof k);
+            verifier(P.njardin == 1 && !strcmp(P.jardin[0].ou, k), "on plante aussi dans la serre");
+            char *t = sauvegardeTexte(); Partie avant = P; int ok = chargerTexte(t); free(t);
+            verifier(ok && P.terrain == avant.terrain && P.njardin == 1 && !strcmp(P.jardin[0].ou, k) && P.reserve[0].ranch == 2, "le terrain, le jardin et l'enclos sont gardés dans la sauvegarde");
+            P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

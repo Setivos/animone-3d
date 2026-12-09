@@ -35,6 +35,9 @@ typedef struct {
     char collec[128][28]; int ncollec;                     /* les trouvailles des collections déjà vues */
     char collecFini[8][24]; int ncollecFini;               /* les collections complètes (récompense reçue) */
     char collecPris[48][40]; int ncollecPris, collecJour;  /* les points brillants ramassés aujourd'hui */
+    /* le Village des Joueurs et le jardin (village.h) */
+    int terrain, champs;                                   /* mon terrain (1 à 15, 0 : aucun) ; mes parcelles achetées */
+    struct { char ou[48], plante[24]; int etape, arrose; double t; } jardin[40]; int njardin;   /* ce qui pousse : « <carte>:<id> » */
 } Partie;
 static Partie P;
 

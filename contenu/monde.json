@@ -26,6 +26,14 @@
    "region": 1
   },
   {
+   "carte": "ma-maison",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "parent": "village-joueurs",
+   "region": 1
+  },
+  {
    "carte": "boutique",
    "x": 0,
    "y": 0,
@@ -353,6 +361,20 @@
    "region": 1,
    "secret": true,
    "info": "Des lumières dansent dans cette clairière fleurie."
+  },
+  {
+   "carte": "village-joueurs",
+   "x": 1080,
+   "y": -780,
+   "icone": "village",
+   "couleur": "#ffe0f0",
+   "voyage": true,
+   "arrivee": [
+    44,
+    5
+   ],
+   "region": 1,
+   "info": "Le village des joueurs : ta maison, ton jardin et tes voisins."
   }
  ],
  "voyageType": "brise",

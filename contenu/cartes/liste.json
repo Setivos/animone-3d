@@ -160,6 +160,21 @@
   "interieur": false
  },
  {
+  "id": "ma-maison-etage",
+  "nom": "Ma maison — l'étage",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison-sous-sol",
+  "nom": "Ma maison — le sous-sol",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison",
+  "nom": "Ma maison",
+  "interieur": true
+ },
+ {
   "id": "maison-dunebourg",
   "nom": "Maison de Dunebourg",
   "interieur": true
@@ -285,6 +300,11 @@
   "interieur": true
  },
  {
+  "id": "serre-du-village",
+  "nom": "La serre du village",
+  "interieur": true
+ },
+ {
   "id": "serre-est",
   "nom": "Serre du Professeur",
   "interieur": true
@@ -312,6 +332,11 @@
  {
   "id": "village-des-neiges",
   "nom": "Village des Neiges",
+  "interieur": false
+ },
+ {
+  "id": "village-joueurs",
+  "nom": "Village des Joueurs",
   "interieur": false
  },
  {

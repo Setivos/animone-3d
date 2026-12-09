@@ -9,7 +9,8 @@
   - objets.json : les objets (id, nom, type, prix, soins, description, effets des objets tenus…), pour les récompenses, le sac et les boutiques.
   - combat.json : la difficulté (jeu.json → difficulte) et la météo en combat (vivant.json → meteoCombat) ;
   - la vie au village (source/vie.h) : competences.json, recettes.json, production.json, collections.json tels quels,
-    village.json (minage), boutiques.json (objets en plus selon les badges).
+    village.json (minage, et « terrains » : le Village des Joueurs), boutiques.json (objets en plus selon les badges) ;
+  - le jardin (source/village.h) : jardin.json tel quel.
 """
 import json, os, sys
 
@@ -33,11 +34,12 @@ def main():
                                                          'bonus_type', 'amitie', 'niveaux', 'condition', 'nuit', 'couleur', 'attaque', 'minutes', 'pas') if k in x} for x in o['objets']]})
     ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
-    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json'):
+    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json'):
         d = lire(n); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
         ecrire(n, d)
     v = lire('village.json')
-    ecrire('village.json', {'_aide': "Copie de village.json → minage d'Animone 2D (tools/copier_histoire.py).", 'minage': v.get('minage', {})})
+    ecrire('village.json', {'_aide': "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
+                            'minage': v.get('minage', {}), 'terrains': lire('jeu.json').get('village', {})})
     bo = lire('boutiques.json')
     ecrire('boutiques.json', {'_aide': "Copie de boutiques.json → parBadges d'Animone 2D (tools/copier_histoire.py) : des objets en plus dans les boutiques selon les badges.",
                               'parBadges': bo.get('parBadges', [])})

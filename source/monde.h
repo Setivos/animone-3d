@@ -21,7 +21,8 @@ static struct {
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
-       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER };   /* la vie au village (vie.h) */
+       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER,     /* la vie au village (vie.h) */
+       PG_GRAINES, PG_CADEAU };                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -44,6 +45,7 @@ static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheAc
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
+static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
 static void dire(const char *s) {
     if (M.nlignes < 16) snprintf(M.lignes[M.nlignes++], 220, "%s", s);
@@ -231,12 +233,17 @@ static void mondeMaj(float dt) {
     /* une nouvelle case : passage vers une autre carte, ou rencontre dans les hautes herbes */
     int cx = (int)floorf(M.x), cz = (int)floorf(M.z);
     if (cx != M.caseX || cz != M.caseZ) {
+        int ax = M.caseX, az = M.caseZ;
         M.caseX = cx; M.caseZ = cz;
         histoireCase(cx, cz);
         vieCase();                   /* la pension, les œufs qui éclosent */
         { static int pas = 0; if (++pas >= 60) { pas = 0; for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) amiGain(&P.equipe[i], 1); } }   /* marcher ensemble rapproche */
         for (int i = 0; i < C.npass; i++) if (C.pass[i].x == cx && C.pass[i].y == cz) {
             Passage ps = C.pass[i];
+            if (villagePassage(&ps)) {           /* fermé : on recule d'une case */
+                M.x = ax + .5f; M.z = az + .5f; M.caseX = ax; M.caseZ = az; M.y = hauteurSol(M.x, M.z);
+                return;
+            }
             float a = M.camAngle;
             mondeEntrer(ps.carte, ps.vx + .5f, ps.vy + .5f);
             M.camAngle = a;

@@ -284,3 +284,24 @@ Comme Animone 2D (`source/vie.h`) :
 - **Filons** des grottes : avec une pioche, une fois par jour. Les boutiques vendent en plus les objets de `boutiques.json`
   (selon les badges).
 Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étape 61, captures `60` à `68`.
+
+### Le Village des Joueurs (zone 1, étape 4)
+
+Comme Animone 2D (`source/village.h`) : par le portail du Village Sakura, **en ligne seulement** (le village vit sur le NAS ;
+hors ligne le portail reste fermé, et si le NAS ne répond plus on revient à Sakura). 15 terrains partagés entre les parties
+du NAS, chacun avec sa maison, son panneau, sa boîte aux lettres, son jardin, son établi et son enclos :
+- **Panneau** d'un terrain libre : on le choisit (ou on déménage, le jardin suit) ; le sien : agrandir le jardin (4 parcelles
+  au départ, puis des lots de 4 jusqu'à 20, `village.json → terrains`).
+- **Jardin** (`jardin.json`) : A sur une parcelle (celle sous les pieds ou juste devant, une étiquette dit ce que fera A) :
+  planter une graine, arroser (la pluie le fait, et on arrose en marchant dessus), trois étapes, récolter ; selon la saison
+  dehors, toute l'année dans la serre du village ; un Animone Feuille dans l'équipe les fait pousser plus vite.
+  On voit ce qui pousse chez les voisins, sans y toucher.
+- **Enclos** : au portillon, l'écran du ranch pour l'enclos (6 Animones de la réserve au plus, `Mon.ranch = 2`) ; ils s'y
+  promènent et produisent ; on voit aussi ceux des voisins.
+- **Boîte aux lettres** : la sienne (drapeau rouge levé quand une lettre attend) donne lettres et cadeaux ; celle d'un voisin :
+  un petit mot, un cadeau du sac, ou les deux.
+- **Portes** : chez soi, ou en **visite** chez un voisin (« La maison de … ») ; on ressort devant la porte. L'étage et le
+  sous-sol de « Ma maison » s'ouvrent quand l'Architecte les a construits.
+API : `POST /api/jeu/quartier|quartier_choisir|quartier_lettre|quartier_releve` (`donnees/quartier.json`, lettres dans la partie
+du destinataire). Cartes : `tools/convertir_cartes.py --vallee` (parcelles, enclos, boîtes, terrains). Scénario : étape 62
+(sans NAS, `VQ.essai`), captures `69a` à `69e` ; avec le NAS : `tools/test_pc.sh enligne`, captures `84` et `85`.

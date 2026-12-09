@@ -53,8 +53,15 @@ def api(q, d):
     r = urllib.request.Request('http://127.0.0.1:8187/api/jeu/' + q, json.dumps(d).encode(), {'Content-Type': 'application/json'})
     return json.load(urllib.request.urlopen(r, timeout=5))
 p = api('creer', {'nom': 'Zoe', 'code': '1111'})
+# au Village des Joueurs, Zoé a le terrain 2 : un Animone dans son enclos, une baie mûre dans son jardin
+v = json.load(open('contenu/cartes/village-joueurs.json', encoding='utf-8'))
+parc = [q for q in v['parcelles'] if q['terrain'] == 2 and q['rang'] == 1][0]
 api('sauver', {'id': p['id'], 'jeton': p['jeton'], 'partie': {'carte': 'bourg-trefle', 'x': 10.5, 'z': 10.5, 'argent': 100, 'bulles': 5,
-    'equipe': [{'animone': 'bulloutre', 'niveau': 6}, {'animone': 'trefflin', 'niveau': 5}]}})
+    'equipe': [{'animone': 'bulloutre', 'niveau': 6}, {'animone': 'trefflin', 'niveau': 5}],
+    'reserve': [{'animone': 'mimouton', 'niveau': 7, 'ranch': 2}], 'terrain': 2,
+    'jardin': [{'ou': 'village-joueurs:%d' % parc['id'], 'plante': 'baie', 'etape': 3, 'arrose': 1, 't': 0}]}})
+api('quartier_choisir', {'id': p['id'], 'jeton': p['jeton'], 'terrain': 2})
+json.dump({'id': p['id'], 'jeton': p['jeton']}, open('/tmp/animone3d/zoe.json', 'w'))     # (Sam écrira « comme Zoé » dans sa boîte)
 PY
   export ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_NAS=http://127.0.0.1:8187
   ok=0
@@ -64,6 +71,21 @@ PY
   wait $ZOE || { ok=1; echo "[test] ÉCHEC  : la console de Zoé (voir /tmp/animone3d/zoe.log)"; }
   grep "\[test\]" /tmp/animone3d/zoe.log | sed 's/^/  (Zoé) /'
   kill $FAUX $SRV 2>/dev/null
+  python3 - <<'PY' || ok=1
+import json, os
+d = '/tmp/animone3d-parties/parties'
+for f in os.listdir(d):
+    p = json.load(open(os.path.join(d, f), encoding='utf-8'))
+    if p.get('nom') == 'Zoe':
+        b = p.get('boite') or []
+        if len(b) == 1 and b[0]['de'] == 'Sam' and b[0]['objet'] == 'baie-douce' and b[0]['texte']:
+            print('[test] OK     : la lettre de Sam (un mot et un cadeau) attend dans la boîte de Zoé, sur le NAS')
+        else:
+            print('[test] ÉCHEC  : la boîte de Zoé sur le NAS :', b); raise SystemExit(1)
+q = json.load(open('/tmp/animone3d-parties/quartier.json', encoding='utf-8'))['terrains']
+if len(q) == 2 and '1' in q and '2' in q: print('[test] OK     : quartier.json : les terrains 1 (Sam) et 2 (Zoé)')
+else: print('[test] ÉCHEC  : quartier.json', q); raise SystemExit(1)
+PY
   n=$(ls /tmp/animone3d-parties/parties | wc -l)
   [ "$n" = 3 ] && echo "[test] OK     : 3 parties dans donnees/parties du serveur" || { echo "[test] ÉCHEC  : $n parties sur le serveur"; ok=1; }
   exit $ok

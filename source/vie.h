@@ -12,6 +12,12 @@
    Les fichiers viennent d'Animone 2D (tools/copier_histoire.py). */
 #pragma once
 
+/* le Village des Joueurs (village.h, inclus après) */
+static int RVAL = 1;          /* l'écran du ranch montre le ranch (Mon.ranch = 1) ou l'enclos de mon terrain (2) */
+static void enclosPlacer(void); static int enclosMax(void); static int villageInteragir(void); static void villageCarte(void); static void villageMaj(float dt);
+static void villageCase(int x, int z); static void villageSauver(cJSON *j); static void villageChargerPartie(cJSON *j);
+static int villageLignes(void); static int villageMajPage(int retour); static int villageDessinerPage(void); static void villageDessiner3D(void); static void villageDessiner2D(void);
+
 /* l'état des écrans de la vie au village (les pages du menu sont dans MN, menus.h) */
 enum { CA_CARESSE = 1, CA_BROSSE = 2, CA_FRIANDISE = 4 };
 static struct {
@@ -112,9 +118,9 @@ static void lotTexte(const Lot *l, int n, char *b, size_t cap) {
 }
 /* ramasser ce qu'ont produit les Animones du ranch ; renvoie le nombre d'objets */
 static int productionRamasser(char *b, size_t cap) {
-    Lot vu[24]; int nv = 0, total = 0; b[0] = 0;
+    Lot vu[24]; int nv = 0, total = 0; b[0] = 0; memset(vu, 0, sizeof vu);
     for (int i = 0; i < P.nres; i++) {
-        Mon *m = &P.reserve[i]; if (m->ranch != 1) continue;
+        Mon *m = &P.reserve[i]; if (m->ranch != RVAL) continue;
         int p = producteurDe(m), f = (int)m->prodAcc; if (p < 0 || f < 1) continue;
         m->prodAcc -= (float)f; int q = f * PRODU[p].quantite;
         sacAjouter(PRODU[p].donne, q); total += q; amiGain(m, 1); nv = lotAjout(vu, nv, 24, PRODU[p].donne, q);
@@ -131,7 +137,8 @@ static int productionPrete(const Mon *m, const char **obj) {
 /* ---------------------------------------------------------------- le ranch */
 #define RANCH_MAX 10
 static const char *RANCH_TROUVAILLES[] = {"baie-douce", "baie-douce", "graine-baie", "bulle", "biscuit-calin", "graine-biscuit", "grande-baie"};
-static int ranchNb(void) { int n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == 1) n++; return n; }
+static int ranchNb(void) { int n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == RVAL) n++; return n; }
+static int ranchCap(void) { return RVAL == 2 ? enclosMax() : RANCH_MAX; }
 static int irand(int a, int b) { return b <= a ? a : a + rand() % (b - a + 1); }
 /* le temps passé depuis la dernière visite : de l'expérience, des trouvailles, la production ; renvoie combien ont grandi */
 static int ranchMaj(void) {
@@ -140,7 +147,7 @@ static int ranchMaj(void) {
     double h = (now - P.ranchT) / 3600.0; if (h < 0.05) return 0;
     if (h > 48) h = 48;
     P.ranchT = now; int monte = 0;
-    for (int i = 0; i < P.nres; i++) { Mon *m = &P.reserve[i]; if (m->ranch != 1) continue;
+    for (int i = 0; i < P.nres; i++) { Mon *m = &P.reserve[i]; if (m->ranch < 1) continue;      /* le ranch, et l'enclos de mon terrain */
         productionAvance(m, h);
         int pas = xpPourNiveau(m->niv + 1) - xpPourNiveau(m->niv); m->xp += (int)(pas * 0.06 * h);
         int grandi = 0;
@@ -152,7 +159,7 @@ static int ranchMaj(void) {
                 if (!connu) m->att[m->natt++] = a; }
         }
         monte += grandi;
-        for (double t = 0; t + 2 <= h; t += 2) if (irand(1, 100) <= 30 && P.nranchObj < 10) {    /* une trouvaille toutes les 2 heures, parfois */
+        for (double t = 0; t + 2 <= h && m->ranch == 1; t += 2) if (irand(1, 100) <= 30 && P.nranchObj < 10) {    /* une trouvaille toutes les 2 heures, parfois */
             const char *id = RANCH_TROUVAILLES[irand(0, (int)(sizeof RANCH_TROUVAILLES / sizeof *RANCH_TROUVAILLES) - 1)];
             if (objetDe(id) || strstr(id, "bulle")) snprintf(P.ranchObj[P.nranchObj++], 28, "%s", id); }
     }
@@ -380,6 +387,7 @@ static int especeDeBase(int e) {       /* la forme de base d'une famille : on re
 static int ecranLibre(void) { return ETAT == E_MONDE && !M.nlignes && !MN.page && !V.choix && !V.calin && !H.noeud && !SC.on; }
 /* un pas de plus (à chaque nouvelle case, monde.h) : la pension trouve un œuf, un œuf éclot */
 static void vieCase(void) {
+    villageCase(M.caseX, M.caseZ);              /* le jardin : on arrose en marchant dessus (village.h) */
     if (P.npension == 2 && !P.oeufPret && ++P.pensionPas >= PENSION_PAS) { P.pensionPas = 0; P.oeufPret = 1; infoBreve("La pension a quelque chose pour toi !"); }
     for (int i = 0; i < P.noeufs; i++) {
         if (--P.oeufs[i].pas > 0) continue;
@@ -623,6 +631,7 @@ static int vieInteragir(void) {
         float dx = PROM[i].x - M.x, dz = PROM[i].z - M.z, d = sqrtf(dx * dx + dz * dz);
         if (d < 1.5f && (dx * fx + dz * fz) / (d + 1e-4f) > .3f && vieRanchSaluer(&PROM[i])) return 1;
     }
+    if (villageInteragir()) return 1;          /* une parcelle du jardin, le portillon d'un enclos (village.h) */
     if (P.n && !M.monture && !M.surf) {
         float dx = M.suiv.x - M.x, dz = M.suiv.z - M.z, d = sqrtf(dx * dx + dz * dz);
         if (d < 1.6f && (dx * fx + dz * fz) / (d + 1e-4f) > .2f) { calinOuvrir(premierDebout() < 0 ? 0 : premierDebout()); return 1; }
@@ -631,9 +640,10 @@ static int vieInteragir(void) {
 }
 
 /* ---------------------------------------------------------------- chaque image */
-static void vieCarte(void) { collectionsPlacer(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
+static void vieCarte(void) { collectionsPlacer(); villageCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
 static int vieMaj(float dt) {
     if (V.mineT > 0) V.mineT -= dt;
+    villageMaj(dt);
     if (calinMaj(dt)) return 1;
     if (V.choix) {
         if (IN.haut) V.choixSel = (V.choixSel + V.nchoix - 1) % V.nchoix;
@@ -648,7 +658,7 @@ static int vieMaj(float dt) {
 }
 
 /* ---------------------------------------------------------------- les pages du menu (menus.h les appelle) */
-static int ranchListe(int col, int *l) { int n = 0; for (int i = 0; i < P.nres; i++) if (col == 0 ? P.reserve[i].ranch == 1 : !P.reserve[i].ranch) l[n++] = i; return n; }
+static int ranchListe(int col, int *l) { int n = 0; for (int i = 0; i < P.nres; i++) if (col == 0 ? P.reserve[i].ranch == RVAL : !P.reserve[i].ranch) l[n++] = i; return n; }
 static int vieLignes(void) {
     static int l[MAX_RESERVE];
     switch (MN.page) {
@@ -660,7 +670,7 @@ static int vieLignes(void) {
     case PG_COLLEC: collectionsCharger(); return NCCAT;
     case PG_CONFIER: return P.n;
     }
-    return 0;
+    return villageLignes();
 }
 static void reserveOuvrir(int depuisEquipe) { pageOuvrir(PG_RESERVE); V.resMode = 0; V.resQui = depuisEquipe ? -2 : -1; }
 static void collRecompense(int c) {
@@ -706,7 +716,7 @@ static int vieMajPage(int retour) {
         return 1; }
     case PG_RANCH: {
         int n = ranchListe(V.col, l);
-        if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); sauvegarder(); return 1; }
+        if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); if (RVAL == 2) { RVAL = 1; enclosPlacer(); } sauvegarder(); return 1; }
         if (IN.gauche || IN.droite) { V.col ^= 1; MN.sel = 0; MN.premier = 0; return 1; }
         float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + 40 * ECH;
         if (IN.tap) for (int c = 0; c < 2; c++) { int lc[MAX_RESERVE]; int nc = ranchListe(c, lc); (void)lc;
@@ -716,9 +726,9 @@ static int vieMajPage(int retour) {
         n = ranchListe(V.col, l);
         if (!IN.a || MN.sel >= n) return 1;
         Mon *m = &P.reserve[l[MN.sel]];
-        if (!m->ranch && ranchNb() >= RANCH_MAX) { snprintf(MN.msg, sizeof MN.msg, "Le ranch est plein : %d Animones au maximum.", RANCH_MAX); MN.msgT = 2; return 1; }
-        m->ranch = m->ranch ? 0 : 1; if (P.ranchT <= 0) P.ranchT = (double)time(NULL);
-        snprintf(MN.msg, sizeof MN.msg, m->ranch ? "%s part vivre au ranch !" : "%s revient dans la réserve.", m->surnom); MN.msgT = 2;
+        if (!m->ranch && ranchNb() >= ranchCap()) { snprintf(MN.msg, sizeof MN.msg, RVAL == 2 ? "L'enclos est plein : %d Animones au maximum." : "Le ranch est plein : %d Animones au maximum.", ranchCap()); MN.msgT = 2; return 1; }
+        m->ranch = m->ranch ? 0 : RVAL; if (P.ranchT <= 0) P.ranchT = (double)time(NULL);
+        snprintf(MN.msg, sizeof MN.msg, m->ranch ? (RVAL == 2 ? "%s part dans ton enclos !" : "%s part vivre au ranch !") : "%s revient dans la réserve.", m->surnom); MN.msgT = 2;
         if (MN.sel >= ranchListe(V.col, l) && MN.sel > 0) MN.sel--;
         return 1; }
     case PG_ATELIER:
@@ -737,7 +747,7 @@ static int vieMajPage(int retour) {
         if (IN.a && MN.sel < P.n) { int i = MN.sel; MN.page = PG_AUCUNE; pensionConfier(i); }
         return 1;
     }
-    return 0;
+    return villageMajPage(retour);
 }
 /* une ligne avec la petite image d'un Animone */
 static void ligneMon(float x, float y, float w, float h, int sel, const Mon *m, const char *droite) {
@@ -779,17 +789,17 @@ static int vieDessinerPage(void) {
         cadre("Réserve");
         snprintf(b, sizeof b, "%d Animone%s", P.nres, P.nres > 1 ? "s" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < P.nres; k++) { int i = MN.premier + k; Mon *m = &P.reserve[i];
-            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
+            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
         if (!P.nres) texteBloc("La réserve est vide. Quand l'équipe est pleine (6 Animones), ceux que tu attrapes arrivent ici.", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1));
         else if (MN.sel < P.nres) ficheDessiner(&P.reserve[MN.sel], dx, ly, dw);
         aide(P.n > 1 ? (P.n < 6 ? "A : prendre dans l'équipe    Y : déposer un Animone de l'équipe    B : retour" : "A : échanger avec l'équipe    Y : déposer un Animone de l'équipe    B : retour")
                      : "A : prendre dans l'équipe    B : retour");
         return 1; }
     case PG_RANCH: {
-        cadre("Le ranch");
+        cadre(RVAL == 2 ? "Mon enclos" : "Le ranch");
         for (int c = 0; c < 2; c++) {
             int n = ranchListe(c, l); float x = c ? dx : lx, w = c ? lw * .92f : lw; int prem = c == V.col ? MN.premier : 0;
-            if (c == 0) snprintf(b, sizeof b, "Au ranch (%d / %d)", n, RANCH_MAX); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
+            if (c == 0) snprintf(b, sizeof b, RVAL == 2 ? "Dans l'enclos (%d / %d)" : "Au ranch (%d / %d)", n, ranchCap()); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
             texte(b, x, 102 * ECH, 21 * ECH, C4(V.col == c ? 0x5a3a1c : 0x8a7a6a, 1));
             if (!n) texte(c == 0 ? "Personne pour l'instant." : "La réserve est vide.", x + 10 * ECH, ly + 14 * ECH, 20 * ECH, C4(0x6d6077, 1));
             for (int k = 0; k < LIGNES_VUES && prem + k < n; k++) {
@@ -867,7 +877,7 @@ static int vieDessinerPage(void) {
         aide("A : confier    B : retour");
         return 1; }
     }
-    return 0;
+    return villageDessinerPage();
 }
 
 /* ---------------------------------------------------------------- la sauvegarde */
@@ -892,6 +902,7 @@ static void vieSauver(cJSON *j) {
         a = cJSON_AddArrayToObject(c, "pris"); for (int i = 0; i < P.ncollecPris; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.collecPris[i]));
         cJSON_AddNumberToObject(c, "jour", P.collecJour);
     }
+    villageSauver(j);
 }
 static void vieCharger(cJSON *j) {
     cJSON *o, *x;
@@ -912,6 +923,7 @@ static void vieCharger(cJSON *j) {
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "pris")) if (cJSON_IsString(o) && P.ncollecPris < 48) snprintf(P.collecPris[P.ncollecPris++], 40, "%s", o->valuestring);
         P.collecJour = (int)jnum(x, "jour", 0);
     }
+    villageChargerPartie(j);
 }
 
 /* ---------------------------------------------------------------- dessin dans le monde */
@@ -957,7 +969,7 @@ static void vieDessinerObjet(Habitant *h, V3 p) {
     }
 }
 static void vieDessiner3D(void) {
-    vieInit();
+    vieInit(); villageDessiner3D();
     for (int k = 0; k < NBRI; k++) if (!briPris(BRI[k].x, BRI[k].z)) {      /* les points brillants : un losange qui tourne et flotte, une lueur au sol */
         V3 c = CCAT[BRI[k].cat].coul, p = v3(BRI[k].x + .5f, hauteurSol(BRI[k].x + .5f, BRI[k].z + .5f), BRI[k].z + .5f);
         float t = TEMPS * 3 + k * 1.7f, pu = .5f + .5f * sinf(t);
@@ -982,6 +994,7 @@ static void vieDessiner2D(void) {
         float w = largeurTexte(b, 19 * ECH) + 30 * ECH; rectR(16 * ECH, ECR_H - 60 * ECH, w, 38 * ECH, 18 * ECH, C4(0xffe7c2, .94f));
         texte(b, 31 * ECH, ECR_H - 53 * ECH, 19 * ECH, C4(0x5a3a1c, 1));
     }
+    villageDessiner2D();
     calinDessiner();
     if (V.choix && !M.nlignes) {           /* une question : comme celles des habitants (histoire.h) */
         boiteDialogue("");

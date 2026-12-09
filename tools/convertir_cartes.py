@@ -18,15 +18,15 @@ noms = sys.argv[2:]
 if noms == ['--vallee']:      # la région 1 de monde.json : les cartes du dehors (les intérieurs ont un « parent »)
     zones = json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))['zones']
     noms = [z["carte"] for z in zones if z.get('region') == 1 and not z.get('parent')
-            and not z['carte'].startswith('test-') and z['carte'] != 'village-joueurs']   # le Village des Joueurs : lot 3
-    # puis les intérieurs : tout ce qu'on atteint par une porte (teleport) depuis ces cartes, sauf le Village des Joueurs
+            and not z['carte'].startswith('test-')]
+    # puis les intérieurs : tout ce qu'on atteint par une porte (teleport) depuis ces cartes (les maisons du Village des Joueurs aussi)
     def portes(n):
         m = json.load(open(os.path.join(src, 'cartes', n + '.tmj'), encoding='utf-8'))
         return [{q['name']: q['value'] for q in o.get('properties', [])}.get('carte') for l in m['layers'] for o in l.get('objects', []) if o['type'] == 'teleport']
     a_voir = list(noms)
     while a_voir:
         for c in portes(a_voir.pop()):
-            if c and c not in noms and c != 'village-joueurs' and os.path.exists(os.path.join(src, 'cartes', c + '.tmj')):
+            if c and c not in noms and os.path.exists(os.path.join(src, 'cartes', c + '.tmj')):
                 noms.append(c); a_voir.append(c)
 
 # le sol : un caractère par nom de tuile (le même tableau dans source/carte.h, couleurSol)
@@ -120,7 +120,7 @@ for nom in noms:
                     if t.get(k): d[k] = 1
                 if jeu == 'interieur.tsj' and not n.startswith('tapis'): d['bloque'] = 1    # les meubles bloquent (sauf les tapis)
                 if n in ('lampe', 'cheminee', 'lanterne-papier', 'autel', 'poele'): d['lumiere'] = 1
-    pnj, passages, depart = [], [], None
+    pnj, passages, depart, parcelles, enclos = [], [], None, [], []
     def commun(o, p, d):       # ce qui sert à tous : l'identifiant (pour les drapeaux « dresseur:<carte>:<id> ») et la condition « si »
         d['id'] = o['id']
         if p.get('si'): d['si'] = str(p['si'])
@@ -145,6 +145,15 @@ for nom in noms:
         elif o['type'] == 'teleport' and p.get('carte') in noms:
             passages.append({'x': int(x), 'y': int(y), 'carte': p['carte'], 'vx': p['vx'], 'vy': p['vy']})
             if interieur and p.get('porte'): passages[-1]['porte'] = p['porte']     # la porte dans le mur : y+, y-, x+, x-
+            if p.get('terrain'): passages[-1]['terrain'] = int(p['terrain'])        # la porte d'une maison du Village des Joueurs
+            if p.get('si'): passages[-1]['si'] = str(p['si'])                       # fermé tant que la condition est fausse (l'étage de ma maison)
+        elif o['type'] == 'jardin':         # une parcelle (source/village.h) ; au Village des Joueurs, celle d'un terrain (rang : 1 à 20)
+            parcelles.append({'id': o['id'], 'x': int(x), 'y': int(y), 'terrain': int(p.get('terrain', 0) or 0), 'rang': int(p.get('rang', 0) or 0)})
+        elif o['type'] == 'enclos':         # l'enclos d'un terrain : le portillon (x, y) et le pré (x0, y0)-(x1, y1)
+            enclos.append({'id': o['id'], 'x': int(x), 'y': int(y), 'terrain': int(p.get('terrain', 0) or 0),
+                           'x0': int(p.get('x0', x)), 'y0': int(p.get('y0', y)), 'x1': int(p.get('x1', x)), 'y1': int(p.get('y1', y))})
+        elif o['type'] == 'boite':          # la boîte aux lettres d'un terrain
+            pnj.append(commun(o, p, {'nom': o['name'] or 'Boîte aux lettres', 'x': x, 'y': y, 'boite': True, 'terrain': int(p.get('terrain', 0) or 0)}))
         elif o['type'] == 'dresseur':     # un dresseur : son équipe, ses pièces, ce qu'il dit une fois battu, où il regarde
             cs = COULEURS.get(p.get('sprite', ''), ['#3a2a1a', '#c8553d'])
             d = commun(o, p, {'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
@@ -154,8 +163,9 @@ for nom in noms:
                 if p.get(k): d[k] = p[k]
             if p.get('vue'): d['vue'] = int(p['vue'])
             pnj.append(d)
-        elif o['type'] == 'panneau' and p.get('texte'):
-            pnj.append({'nom': 'Panneau', 'x': x, 'y': y, 'panneau': True, 'texte': p['texte'].split('|')})
+        elif o['type'] == 'panneau' and (p.get('texte') or p.get('terrain')):
+            pnj.append({'nom': 'Panneau', 'x': x, 'y': y, 'panneau': True, 'texte': str(p.get('texte', '')).split('|')})
+            if p.get('terrain'): pnj[-1]['terrain'] = int(p['terrain'])     # le panneau d'un terrain : on le choisit, on agrandit son jardin
         elif o['type'] == 'animone' and p.get('espece') in animones:   # un Animone à affronter (les gardiens de la Vallée)
             d = commun(o, p, {'nom': o['name'] or p['espece'], 'x': x, 'y': y, 'animone': p['espece'], 'niveau': int(p.get('niveau', 10)),
                               'texte': p['texte'].split('|') if p.get('texte') else []})
@@ -204,6 +214,7 @@ for nom in noms:
             if o['type'] == 'filon': d['filon'] = True
             else: d['atelier'] = o['type']
             if p.get('donne'): d['donne'] = p['donne']
+            if p.get('terrain'): d['terrain'] = int(p['terrain'])      # l'établi d'un terrain du Village des Joueurs
             pnj.append(d)
         elif o['type'] == 'lumiere':        # une lumière qui s'allume le soir (et dans les grottes)
             pnj.append(commun(o, p, {'nom': 'lumiere', 'x': x, 'y': y, 'lumiere': p.get('couleur', '#ffd890'),
@@ -225,6 +236,9 @@ for nom in noms:
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
     if interieur: out['interieur'] = True; out['mur'] = props.get('mur', '#efe0c4')
+    if parcelles: out['parcelles'] = parcelles
+    if enclos: out['enclos'] = enclos
+    if str(props.get('maison', '')).lower() in ('true', '1'): out['maison'] = True     # une pièce de ma maison (en visite : celle d'un voisin)
     if str(props.get('ranch', '')).lower() in ('true', '1'): out['ranch'] = True     # les Animones du ranch s'y promènent (source/vie.h)
     for k in ('meteo', 'meteoDate'):                 # la météo : « pluie », ou « beau:60, pluie:30 » (elle change) ; à certaines dates
         if props.get(k): out[k] = props[k]

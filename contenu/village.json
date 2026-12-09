@@ -1,5 +1,5 @@
 {
- "_aide": "Copie de village.json → minage d'Animone 2D (tools/copier_histoire.py).",
+ "_aide": "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
  "minage": {
   "pioche": "pioche",
   "xp": 6,
@@ -13,5 +13,18 @@
    "minerai-or:4",
    "eclat-solaire:3"
   ]
+ },
+ "terrains": {
+  "parcellesDepart": 4,
+  "parcellesParLot": 4,
+  "parcellesMax": 20,
+  "prix": [
+   50000,
+   100000,
+   150000,
+   200000
+  ],
+  "enclos": 6,
+  "parcellesParJardinier": 4
  }
 }
