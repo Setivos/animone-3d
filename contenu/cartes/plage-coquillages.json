@@ -696,6 +696,14 @@
    "id": 8
   },
   {
+   "nom": "rocher",
+   "x": 14.0,
+   "y": 2.0,
+   "rocher": true,
+   "texte": [],
+   "id": 9
+  },
+  {
    "nom": "plaque",
    "x": 16.0,
    "y": 2.0,

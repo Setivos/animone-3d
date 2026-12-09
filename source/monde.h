@@ -35,6 +35,7 @@ static void combatDemarrer(int esp, int niv);
 /* histoire.h (inclus après combat.h) : parler aux habitants et aux dresseurs, les quêtes, le carnet */
 static void histoireParler(Habitant *h); static int histoireMaj(float dt); static void histoireCarte(void); static void histoireCase(int x, int z);
 static void histoireDessiner3D(void); static void histoireDessiner2D(void); static void carnetOuvrir(void);
+static void rochersCharger(void); static void scenesCarte(void); static void rocherPousser(float dx, float dz, float dt);
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 
 static void dire(const char *s) {
@@ -54,7 +55,9 @@ static void infoBreve(const char *s) { snprintf(M.info, sizeof M.info, "%s", s);
 static void promeneursPlacer(float jx, float jz); static void promeneursMaj(float dt); static void promeneursDessiner(void);
 static void mondeEntrer(const char *carte, float x, float z) {
     static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
-    if (strcmp(C.id, carte) && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
+    int neuve = strcmp(C.id, carte) != 0;
+    if (neuve && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
+    if (neuve) { rochersCharger(); scenesCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
     if (strcmp(promCarte, C.id)) { promeneursPlacer(x, z); snprintf(promCarte, sizeof promCarte, "%s", C.id); }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
@@ -75,7 +78,7 @@ static void parler(void) {
     float fx = sinf(M.angle), fz = cosf(M.angle);
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
-        if (h->cache || h->sorte == HB_PLAQUE) continue;
+        if (h->cache || h->sorte == HB_PLAQUE || h->sorte == HB_MESSAGE || h->sorte == HB_SCENE || h->sorte == HB_LUMIERE) continue;
         float dx = h->x - M.x, dz = h->z - M.z, d = sqrtf(dx * dx + dz * dz);
         if (d > (h->sorte == HB_BARRIERE ? 1.6f : 1.4f) || (dx * fx + dz * fz) / (d + 1e-4f) < 0.2f) continue;
         if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->angle = atan2f(-dx, -dz);
@@ -156,6 +159,7 @@ static void mondeMaj(float dt) {
         M.angle = angleVers(M.angle, atan2f(vx, vz), clampf(dt * 12, 0, 1));
         physDeplacer(&M.x, &M.z, vx / (l > 1 ? l : 1) * v * dt, vz / (l > 1 ? l : 1) * v * dt, 0.24f);
         M.marche += dt * (M.course ? 15 : 11); M.vitesse = v;
+        rocherPousser(vx / l, vz / l, dt);      /* contre un rocher : on le pousse */
     } else { M.marche = 0; M.vitesse = 0; M.course = 0; }
     M.y = physHauteur(M.y, M.x, M.z, dt);
     promeneursMaj(dt);

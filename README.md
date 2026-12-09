@@ -219,3 +219,12 @@ apparaissent, les lampes et les fenêtres restent allumées. La **météo** de c
 saison avec `meteoDate`) se voit : pluie, neige, brume, pétales, lucioles, aussi pendant les combats. Les **rencontres** suivent le
 moment (`moment` des rencontres : jour, nuit, pluie, neige, rare ; ou une `date`) ; les **hautes herbes rares** ont leurs Animones
 à elles et deux fois plus de brillants. Pour essayer : `ANIMONE_HEURE=23`. Étape 58 du scénario, captures `43` à `48`.
+
+### Obstacles, rochers, sources, messages et scènes
+
+Comme Animone 2D : des **obstacles** bouchent des passages (ronces, rocher fissuré, feu, tas de feuilles, Animone grognon, glace…) ;
+un Animone du bon type de l'équipe les dégage (A devant l'obstacle). Les **rochers** se poussent en marchant dedans et gardent
+leur place ; posé sur une **dalle**, un rocher pose son drapeau. Une **source** soigne l'équipe. Un **message** s'affiche quand on
+marche sur sa case (une fois, ou fait venir un habitant). Une **scène** enchaîne des étapes (dire, marcher, venir, bulle, attendre,
+actions, combat), toute seule ou sur une case : celle du laboratoire accueille le joueur. Les **lumières** s'allument le soir
+(toujours dans une grotte ou une maison). Étape 59 du scénario, captures `49` à `54`.

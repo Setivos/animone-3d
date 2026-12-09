@@ -176,6 +176,31 @@ for nom in noms:
                               'texte': (p.get('refus') or p.get('texte') or '').split('|') if (p.get('refus') or p.get('texte')) else []})
             if o['type'] == 'barriere' and p.get('refus') and p.get('texte'): d['ouverte'] = p['texte'].split('|')
             pnj.append(d)
+        elif o['type'] == 'obstacle':       # un obstacle qu'un Animone du bon type dégage (ronces, rocher fissuré, feu, grognon…)
+            d = commun(o, p, {'nom': o['name'] or 'obstacle', 'x': x, 'y': y, 'obstacle': p.get('sorte', 'ronces'),
+                              'texte': p['texte'].split('|') if p.get('texte') else []})
+            if p.get('drapeau'): d['drapeau'] = str(p['drapeau'])
+            pnj.append(d)
+        elif o['type'] in ('source', 'rocher'):      # une source qui soigne ; un rocher qu'on pousse
+            pnj.append(commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y, o['type']: True,
+                                     'texte': p['texte'].split('|') if p.get('texte') else []}))
+        elif o['type'] == 'message':        # une case invisible : un texte (ou un habitant qui vient) quand on marche dessus
+            d = commun(o, p, {'nom': o['name'] or '', 'x': x, 'y': y, 'message': True, 'unefois': p.get('unefois', True) is not False,
+                              'texte': p['texte'].split('|') if p.get('texte') else []})
+            for k in ('appelle',):
+                if p.get(k): d[k] = int(p[k])
+            if p.get('drapeau'): d['drapeau'] = str(p['drapeau'])
+            pnj.append(d)
+        elif o['type'] == 'scene':          # une scène : une suite d'étapes (dire, marcher, venir, bulle, attendre, actions…)
+            try: etapes = json.loads(p.get('etapes', '[]'))
+            except ValueError: etapes = []
+            d = commun(o, p, {'nom': o['name'] or 'scene', 'x': x, 'y': y, 'scene': etapes, 'auto': p.get('declencheur') == 'auto',
+                              'unefois': p.get('unefois', True) is not False})
+            if p.get('drapeau'): d['drapeau'] = str(p['drapeau'])
+            pnj.append(d)
+        elif o['type'] == 'lumiere':        # une lumière qui s'allume le soir (et dans les grottes)
+            pnj.append(commun(o, p, {'nom': 'lumiere', 'x': x, 'y': y, 'lumiere': p.get('couleur', '#ffd890'),
+                                     'rayon': int(p.get('rayon', 180)), 'vacille': bool(p.get('vacille'))}))
     rencontres = []
     for r in props.get('rencontres', '').split(','):
         r = r.strip().split(':')

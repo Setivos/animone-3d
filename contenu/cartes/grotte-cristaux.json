@@ -1052,6 +1052,18 @@
    "argent": 300
   },
   {
+   "nom": "",
+   "x": 3.0,
+   "y": 8.0,
+   "message": true,
+   "unefois": true,
+   "texte": [
+    "Brrr, il fait frais ici...",
+    "On raconte qu'un Animone très rare dort derrière une barrière de cristal."
+   ],
+   "id": 10
+  },
+  {
    "nom": "Panneau",
    "x": 18.0,
    "y": 3.0,
@@ -1059,6 +1071,40 @@
    "texte": [
     "→ Sortie vers le Lac Miroir."
    ]
+  },
+  {
+   "nom": "obstacle",
+   "x": 19.0,
+   "y": 14.0,
+   "obstacle": "rocher-fissure",
+   "texte": [],
+   "id": 12
+  },
+  {
+   "nom": "obstacle",
+   "x": 18.0,
+   "y": 15.0,
+   "obstacle": "rocher-fissure",
+   "texte": [],
+   "id": 13
+  },
+  {
+   "nom": "lumiere",
+   "x": 4.0,
+   "y": 4.0,
+   "lumiere": "#8fe8ff",
+   "rayon": 200,
+   "vacille": false,
+   "id": 14
+  },
+  {
+   "nom": "lumiere",
+   "x": 14.0,
+   "y": 6.0,
+   "lumiere": "#c9a8ff",
+   "rayon": 220,
+   "vacille": false,
+   "id": 15
   },
   {
    "nom": "gemmarok",
