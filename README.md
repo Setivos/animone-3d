@@ -80,6 +80,8 @@ viennent de son contenu, passés en 3D.
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
 | `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
+| `source/en_ligne.h` | Jouer en ligne : parties sur le NAS (nom + code), les autres joueurs sur la carte, « Qui joue ? » |
+| `tools/faux_joueur.py` | Un faux joueur en ligne pour le scénario `enligne` |
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
 | `source/physique.h`, `camera.h` | Collisions du joueur avec le décor (cercle contre cases, glissement, marches) ; caméra d'exploration |
@@ -107,6 +109,8 @@ viennent de son contenu, passés en 3D.
 sudo apt install libsdl2-dev libgles-dev libegl-dev libcurl4-openssl-dev xvfb
 tools/test_pc.sh          # compile et lance le jeu
 tools/test_pc.sh base     # joue le scénario de test ; captures dans /tmp/animone3d
+tools/test_pc.sh nas      # le contenu depuis un serveur local, puis sans serveur
+tools/test_pc.sh enligne  # jouer en ligne : serveur local et un faux joueur
 ```
 
 ## Un modèle 3D d'Animone
@@ -238,3 +242,14 @@ joueur sur l'eau ; on redescend sur la rive. A face à l'eau d'une carte qui a d
 rien sans un Animone Flamme ou Étincelle. Le **Répulsif** (Sac) chasse les rencontres pendant 100 pas. La **carte du monde**
 (menu) reprend `monde.json` d'Animone 2D : les zones, leurs chemins, celles qu'on a visitées, leurs Animones vus et attrapés ;
 avec un Animone Brise, A sur une escale déjà visitée : on s'y envole. Étape 60 du scénario, captures `55` à `59`.
+
+### Jouer en ligne
+
+Comme Animone 2D, mais sur le serveur d'Animone 3D (celui de la 2D ne change pas) : à l'écran titre, **Jouer en ligne** montre
+les parties du NAS. On en crée une (un nom tapé au clavier à l'écran, puis un code à 4 chiffres) ou on ouvre la sienne avec
+son code ; la console garde un jeton pour **reprendre** sans retaper le code. La partie est sauvegardée sur le NAS
+(`donnees/parties/<id>.json` à côté de `serveur3d.py`, code salé et haché) à chaque sauvegarde, avec une copie dans la console.
+Dans le monde, on **voit les autres joueurs** de la même carte (leur nom au-dessus de la tête, l'Animone qui les suit) ;
+« **Qui joue ?** » (menu) dit où est chacun. Le réseau tourne dans un fil à part (`source/en_ligne.h`) : la présence part deux
+fois par seconde sans bloquer l'image. API : `POST /api/jeu/parties|creer|ouvrir|reprendre|sauver|presence|quitter`.
+Test : `tools/test_pc.sh enligne` (serveur local et un faux joueur, `tools/faux_joueur.py`), captures `70` à `74`.

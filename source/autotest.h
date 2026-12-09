@@ -144,11 +144,87 @@ static const struct { const char *carte, *nom, *badge; } ARENES[] = {
     {"arene-dunebourg", "Champion Soraya", "badge-braise"}, {"arene-village-sakura", "Maîtresse Hanae", "badge-petale"},
     {"arene-village-des-neiges", "Championne Freya", "badge-flocon"}};
 
+/* ---- tools/test_pc.sh enligne : un serveur local (serveur3d.py) et un faux joueur, « Lina » (un petit script Python
+   qui se tient toujours à côté de nous) ; on crée une partie en ligne, on voit Lina, « Qui joue ? », la sauvegarde part
+   au NAS, puis on rouvre la partie avec son code (un mauvais code d'abord). ---- */
+static int AT_ENLIGNE;
+static struct { int phase; Uint32 t0; int k; } ATL;
+static void atlSuite(void) { ATL.phase++; ATL.k = 0; ATL.t0 = SDL_GetTicks(); AT.t = 0; }
+static int atlAttendu(int ms) { return SDL_GetTicks() - ATL.t0 > (Uint32)ms; }
+static int atlTouche(const char *t, int i) {          /* taper le i-e caractère de t au clavier du nom : 1 quand c'est fini */
+    if (!t[i]) return 1;
+    const char *c = strchr(ELU_TOUCHES, t[i] >= 'a' && t[i] <= 'z' ? t[i] - 32 : t[i]);
+    if (c) { int k = (int)(c - ELU_TOUCHES); ELU.kr = k / 10; ELU.kc = k % 10; IN.a = 1; }
+    return 0;
+}
+static int atlCode(const char *code) {                /* taper un code au pavé, puis OK */
+    if (ATL.k < 4) { int d = code[ATL.k] - '0'; int k = d ? d - 1 : 10; ELU.kr = k / 3; ELU.kc = k % 3; IN.a = 1; ATL.k++; return 0; }
+    ELU.kr = 3; ELU.kc = 2; IN.a = 1; return 1;
+}
+static int autotestEnLigne(float dt) {
+    (void)dt;
+    heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; VUE_DRESSEURS = 0;
+    switch (ATL.phase) {
+    case 0: if (AT.t > 0.5f) { verifier(ETAT == E_TITRE && !strcmp(TITRE_CHOIX[titreChoix(T.aSauvegarde ? 2 : 1)], "Jouer en ligne"), "écran titre : « Jouer en ligne »");
+                T.sel = T.aSauvegarde ? 2 : 1; IN.a = 1; atlSuite(); } break;
+    case 1: verifier(ETAT == E_ENLIGNE && cJSON_GetArraySize(ELU.parties) == 1 && !strcmp(jstr(cJSON_GetArrayItem(ELU.parties, 0), "nom", ""), "Lina"), "la liste des parties du NAS (Lina)");
+            capture("70-enligne-parties"); atlSuite(); break;
+    case 2: ELU.sel = eluLignes() - 2; IN.a = 1; atlSuite(); break;          /* Créer une partie */
+    case 3: verifier(ELU.mode == ELU_NOM, "le clavier du nom"); atlSuite(); break;
+    case 4: if (atlTouche("Sam", ATL.k)) atlSuite(); else ATL.k++; break;
+    case 5: verifier(!strcmp(ELU.nom, "Sam"), "le nom tapé au clavier"); capture("71-enligne-nom"); atlSuite(); break;
+    case 6: ELU.kr = 3; ELU.kc = 6; IN.a = 1; atlSuite(); break;            /* OK */
+    case 7: if (atlCode("1234")) atlSuite(); break;
+    case 8: verifier(EN_LIGNE && ETAT == E_CHOIX && EL.jeton[0], "la partie est créée sur le NAS, puis le choix du premier Animone"); IN.a = 1; atlSuite(); break;
+    case 9: /* dans le monde : on attend Lina (le faux joueur se met à côté de nous) */
+        if (ETAT != E_MONDE) break;
+        if (!ATL.k && !EL.nautres) {                            /* une place bien dégagée (6 m autour), pour la capture */
+            for (int z = 6; z < C.H - 6 && !ATL.k; z++) for (int x = 6; x < C.L - 6 && !ATL.k; x++) {
+                int ok = 1; for (int dz = -6; dz <= 6 && ok; dz++) for (int dx = -6; dx <= 6 && ok; dx++) ok = !C.bloque[z + dz][x + dx] && !C.haut[z + dz][x + dx] && !C.herbe[z + dz][x + dx];
+                if (ok) { M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; M.suiv = v3(M.x, 0, M.z - 1); ATL.k = -1; }
+            }
+            ATL.k = 0;
+        }
+        if (EL.nautres >= 1 && EL.vNtous >= 1) {
+            ElAutre *a = &EL.autres[0];
+            M.nlignes = 0;                                     /* (les textes du départ) */
+            M.angle = atan2f(a->x - M.x, a->z - M.z); CAMERA.cran = 2;
+            for (int k = 0; k < 9; k++) { float an = M.angle + PI + 0.9f * (k & 1 ? -1 : 1) + (k / 2) * 0.25f * (k & 1 ? -1 : 1);   /* derrière, un peu de côté, sans décor */
+                if (camLibre(cameraCible(), camDirection(an), 9) > 8.5f) { M.camAngle = an; break; } }
+            if (!ATL.k++) { verifier(!strcmp(a->r.nom, "Lina") && espIdx(a->r.suit) >= 0, "on voit Lina sur la carte, et l'Animone qui la suit"); }
+            if (ATL.k > 40 && hypotf(a->x - M.x, a->z - M.z) < 3.5f) { capture("72-enligne-lina"); atlSuite(); }
+            else if (atlAttendu(12000)) { verifier(0, "Lina vient à côté de nous"); atlSuite(); }
+        } else if (atlAttendu(10000)) { verifier(0, "on voit Lina sur la carte"); atlSuite(); }
+        break;
+    case 10: M.nlignes = 0; menuOuvrir(); MN.sel = menuIdx(MN_QUIJOUE); verifier(menuIdx(MN_QUIJOUE) > 0, "« Qui joue ? » est dans le menu"); IN.a = 1; atlSuite(); break;
+    case 11: verifier(MN.page == PG_QUIJOUE && EL.vNtous == 1 && !strcmp(EL.vTous[0][0], "Lina"), "« Qui joue ? » : Lina et son lieu"); capture("73-qui-joue"); atlSuite(); break;
+    case 12: MN.page = PG_AUCUNE; P.argent = 4321; P.x = M.x; P.z = M.z; sauvegarder(); atlSuite(); break;
+    case 13: { int vide; SDL_LockMutex(EL.mx); vide = !EL.aSauver; SDL_UnlockMutex(EL.mx);
+        if (vide || atlAttendu(8000)) {
+            cJSON *r = elDemande("reprendre", NULL, 1); cJSON *pt = cJSON_GetObjectItem(r, "partie");
+            verifier(vide && jnum(pt, "argent", 0) == 4321 && cJSON_GetArraySize(cJSON_GetObjectItem(pt, "equipe")) == P.n, "la sauvegarde est sur le NAS");
+            cJSON_Delete(r); atlSuite();
+        } break; }
+    case 14: titreEntrer(); verifier(!EN_LIGNE, "retour au titre : la partie en ligne se ferme"); memset(&P, 0, sizeof P); enligneEcran(); atlSuite(); break;
+    case 15: { verifier(!strcmp(ELU.repNom, "Sam") && cJSON_GetArraySize(ELU.parties) == 2, "la liste : « Reprendre : Sam », et 2 parties");
+        int i = 0; for (; i < cJSON_GetArraySize(ELU.parties); i++) if (!strcmp(jstr(cJSON_GetArrayItem(ELU.parties, i), "nom", ""), "Sam")) break;
+        ELU.sel = i + 1; IN.a = 1; atlSuite(); break; }
+    case 16: verifier(ELU.mode == ELU_CODE && !ELU.creer, "Sam demande son code"); atlSuite(); break;
+    case 17: if (atlCode("9999")) atlSuite(); break;
+    case 18: verifier(ETAT == E_ENLIGNE && ELU.msgT > 0 && strstr(ELU.msg, "code"), "un mauvais code est refusé"); capture("74-enligne-code"); atlSuite(); break;
+    case 19: if (atlCode("1234")) atlSuite(); break;
+    case 20: verifier(ETAT == E_MONDE && EN_LIGNE && P.argent == 4321 && P.n >= 1, "le bon code rouvre la partie, telle qu'elle était sur le NAS"); atlSuite(); break;
+    default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
+    }
+    return 0;
+}
+
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
 static int autotestMaj(float dt) {
     AT.t += dt;
     IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
     IN.zoom = IN.recentrer = IN.courir = 0;
+    if (AT_ENLIGNE) return autotestEnLigne(dt);
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {

@@ -4,6 +4,7 @@
 static struct { int sel, aSauvegarde; float t; int choix, choixAvant; Lecteur lect[3]; } T;
 
 static void titreEntrer(void) {
+    enligneQuitter();                    /* (une partie en ligne se ferme en revenant au titre) */
     if (!C.L) carteCharger("bourg-trefle");
     T.aSauvegarde = sauvegardeExiste(); T.sel = 0; T.t = 0;
     ETAT = E_TITRE;
@@ -23,12 +24,19 @@ static void commencer(int esp) {
     cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(d, "texte")) if (cJSON_IsString(t)) dire(t->valuestring);
     P.x = M.x; P.z = M.z; sauvegarder();
 }
-static void continuer(void) {
-    if (!charger()) { nouvellePartie(); return; }
+/* la partie P vient d'être chargée (sauvegarde locale ou du NAS) : on y retourne */
+static void continuerMonde(void) {
     memset(&M, 0, sizeof M); M.camAngle = 0.5f;
     C.id[0] = 0;
     mondeEntrer(P.carte, P.x, P.z); M.angle = P.angle;
 }
+static void continuer(void) {
+    if (!charger()) { nouvellePartie(); return; }
+    continuerMonde();
+}
+/* les choix de l'écran titre : Continuer (s'il y a une sauvegarde), Nouvelle partie, Jouer en ligne */
+static int titreChoix(int i) { return T.aSauvegarde ? i : i + 1; }
+static const char *TITRE_CHOIX[3] = {"Continuer", "Nouvelle partie", "Jouer en ligne"};
 
 static const char *departs(int i) {
     cJSON *a = cJSON_GetArrayItem(cJSON_GetObjectItem(cJSON_GetObjectItem(JEU, "depart"), "animones"), i);
@@ -37,12 +45,12 @@ static const char *departs(int i) {
 static void titreMaj(float dt) {
     T.t += dt;
     if (ETAT == E_TITRE) {
-        int n = T.aSauvegarde ? 2 : 1;
+        int n = T.aSauvegarde ? 3 : 2;
         if (IN.haut || IN.gauche) T.sel = (T.sel + n - 1) % n;
         if (IN.bas || IN.droite) T.sel = (T.sel + 1) % n;
-        float w = 360 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.58f;
+        float w = 360 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.52f;
         for (int i = 0; i < n; i++) if (touche(x, y0 + i * 74 * ECH, w, 62 * ECH)) { T.sel = i; IN.a = 1; }
-        if (IN.a) { if (T.aSauvegarde && T.sel == 0) continuer(); else nouvellePartie(); }
+        if (IN.a) { int c = titreChoix(T.sel); if (c == 0) continuer(); else if (c == 1) nouvellePartie(); else enligneEcran(); }
         return;
     }
     /* le choix du premier Animone */
@@ -65,7 +73,7 @@ static void titreMaj(float dt) {
 static void titreDessiner3D(void) {
     Ambiance a = C.amb;
     ciel(a.cielHaut, a.ciel);
-    if (ETAT == E_TITRE) {
+    if (ETAT != E_CHOIX) {
         float ang = T.t * 0.08f, r = 13;
         V3 cible = v3(C.L / 2.f, 0, C.H / 2.f), oeil = v3(cible.x + sinf(ang) * r, 8.5f, cible.z + cosf(ang) * r);
         scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
@@ -93,9 +101,9 @@ static void titreDessiner2D(void) {
         rectR(x, y, w, h, 30 * ECH, C4(0x8a5a2b, 1)); rectR(x + 5 * ECH, y + 5 * ECH, w - 10 * ECH, h - 10 * ECH, 26 * ECH, C4(0xf6e1b5, 1));
         texteC("Animone", ECR_L / 2, y + 16 * ECH, 74 * ECH, C4(0xe8642c, 1));
         texteC("en 3D  ·  prototype", ECR_L / 2, y + 100 * ECH, 26 * ECH, C4(0x5a3a1c, 1));
-        int n = T.aSauvegarde ? 2 : 1; float bw = 360 * ECH, bx = ECR_L / 2 - bw / 2, y0 = ECR_H * 0.58f;
+        int n = T.aSauvegarde ? 3 : 2; float bw = 360 * ECH, bx = ECR_L / 2 - bw / 2, y0 = ECR_H * 0.52f;
         for (int i = 0; i < n; i++) {
-            const char *lab = T.aSauvegarde && i == 0 ? "Continuer" : "Nouvelle partie";
+            const char *lab = TITRE_CHOIX[titreChoix(i)];
             float yy = y0 + i * 74 * ECH;
             if (i == T.sel) rectR(bx - 4 * ECH, yy - 4 * ECH, bw + 8 * ECH, 70 * ECH, 22 * ECH, C4(0xe8642c, 1));
             rectR(bx, yy, bw, 62 * ECH, 18 * ECH, C4(0xfffaf0, 1));

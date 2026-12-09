@@ -1,7 +1,7 @@
 /* monde.h — l'exploration : le joueur, la caméra qui tourne, l'Animone qui suit, parler, les passages, les rencontres, le menu */
 #pragma once
 
-enum { E_TITRE, E_CHOIX, E_MONDE, E_COMBAT, E_EVOLUTION };
+enum { E_TITRE, E_CHOIX, E_MONDE, E_COMBAT, E_EVOLUTION, E_ENLIGNE };
 static int ETAT = E_TITRE;
 
 static struct {
@@ -20,7 +20,7 @@ static struct {
 } M;
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
-enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE };
+enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE };
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -37,6 +37,7 @@ static void combatDemarrer(int esp, int niv);
 static void histoireParler(Habitant *h); static int histoireMaj(float dt); static void histoireCarte(void); static void histoireCase(int x, int z);
 static void histoireDessiner3D(void); static void histoireDessiner2D(void); static void carnetOuvrir(void);
 static void rochersCharger(void); static void scenesCarte(void);
+static void enligneMaj(float dt); static void enligneDessiner3D(void); static void enligneDessiner2D(void);   /* en_ligne.h */
 static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 
@@ -161,6 +162,7 @@ static void surfEssayer(float dx, float dz) {
 static void mondeMaj(float dt) {
     { static float tm = 0; if ((tm -= dt) <= 0) { tm = 1; meteoMaj(); } }      /* la météo change toutes les 3 heures (meteoMaj) */
     C.amb = ambianceMoment(C.ambBase);                                          /* l'heure qui passe : le soir, la nuit, l'aube */
+    enligneMaj(dt);                                                             /* en ligne : où l'on est, et les autres joueurs */
     if (M.banniere > 0) M.banniere -= dt;
     if (M.infoT > 0) M.infoT -= dt;
     if (OPT.inverser) IN.cam = -IN.cam;
@@ -253,6 +255,7 @@ static void mondeDessiner3D(void) {
         dessinerPerso(&JOUEUR, v3(M.x, y + (M.surf ? .42f : .72f) * k, M.z), M.angle, 0, TEMPS);
     } else dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
     promeneursDessiner();
+    enligneDessiner3D();
     histoireDessiner3D();
     int t = premierDebout(); if (t < 0) t = 0;
     if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
@@ -295,6 +298,7 @@ static void mondeDessiner2D(void) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
     }
+    enligneDessiner2D();
     histoireDessiner2D();
     pecheDessiner2D();
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);

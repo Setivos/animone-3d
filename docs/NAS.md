@@ -46,6 +46,12 @@ l'onglet **Contenu** de la page d'admin en donne la liste et le bouton **Remettr
 Le jeu compare sa version avec `contenu/version.json` du NAS : si le NAS est resté sur une Release **plus ancienne** que le jeu,
 le jeu ne prend pas sa copie (sinon il aurait de vieilles cartes) et l'écran **Options** affiche « plus ancien que le jeu ».
 
+## Les parties en ligne
+
+« Jouer en ligne » (écran titre du jeu) range les parties dans `donnees/parties/`, à côté de `serveur3d.py` (un fichier par
+partie : son nom, son code à 4 chiffres haché, la sauvegarde). Ce dossier n'est jamais touché par les mises à jour ; pour le
+sauvegarder, copier `/volume1/docker/animone3d/donnees/`. Une partie oubliée : supprimer son fichier.
+
 ## Changer le contenu
 
 Modifier ou remplacer les fichiers dans `/volume1/docker/animone3d/contenu/` (par exemple un `.glb` refait dans Blender) :

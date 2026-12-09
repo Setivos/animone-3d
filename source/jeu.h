@@ -111,8 +111,11 @@ static int nageurDispo(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv 
 /* un Animone Flamme ou Étincelle en forme éclaire les grottes sombres (son index + 1, 0 sinon) */
 static int eclaireur(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && (aLeType(&P.equipe[i], "flamme") || aLeType(&P.equipe[i], "etincelle"))) return i + 1; return 0; }
 
-/* ---- sauvegarde ---- */
-static int sauvegarder(void) {
+/* ---- sauvegarde ----
+   En solo : sauvegarde.json. En ligne (en_ligne.h) : envoyée au NAS, avec une copie dans enligne-sauvegarde.json. */
+static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
+static void enligneSauver(const char *texte);  /* en_ligne.h */
+static char *sauvegardeTexte(void) {
     cJSON *j = cJSON_CreateObject();
     cJSON_AddNumberToObject(j, "version", 1);
     cJSON_AddStringToObject(j, "carte", P.carte);
@@ -140,13 +143,18 @@ static int sauvegarder(void) {
         if (P.vus[i]) cJSON_AddItemToArray(vu, cJSON_CreateString(ESP[i].id));
         if (P.attrapes[i]) cJSON_AddItemToArray(pris, cJSON_CreateString(ESP[i].id));
     }
-    char *t = cJSON_Print(j); int ok = ecrireDonnee("sauvegarde.json", t);
-    free(t); cJSON_Delete(j);
-    return ok;
+    char *t = cJSON_PrintUnformatted(j); cJSON_Delete(j);
+    return t;
 }
-static int charger(void) {
-    char *t = lireDonnee("sauvegarde.json"); if (!t) return 0;
-    cJSON *j = cJSON_Parse(t); free(t); if (!j) return 0;
+static int sauvegarder(void) {
+    char *t = sauvegardeTexte(); if (!t) return 0;
+    int ok;
+    if (EN_LIGNE) { enligneSauver(t); ok = ecrireDonnee("enligne-sauvegarde.json", t); }
+    else ok = ecrireDonnee("sauvegarde.json", t);
+    free(t); return ok;
+}
+static int chargerTexte(const char *t) {
+    cJSON *j = t ? cJSON_Parse(t) : NULL; if (!j) return 0;
     memset(&P, 0, sizeof P);
     snprintf(P.carte, sizeof P.carte, "%s", jstr(j, "carte", "bourg-trefle"));
     P.x = (float)jnum(j, "x", 10); P.z = (float)jnum(j, "z", 10); P.angle = (float)jnum(j, "angle", 0);
@@ -173,4 +181,5 @@ static int charger(void) {
     cJSON_Delete(j);
     return P.n > 0;
 }
+static int charger(void) { char *t = lireDonnee("sauvegarde.json"); int ok = chargerTexte(t); free(t); return ok; }
 static int sauvegardeExiste(void) { char *t = lireDonnee("sauvegarde.json"); if (!t) return 0; free(t); return 1; }

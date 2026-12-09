@@ -96,15 +96,16 @@ static void boutiqueOuvrir(Habitant *h) { histoireCharger(); MN.marchand = h; pa
 static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
 static void voyager(const char *id);
 /* le menu : ses lignes changent (« Monter » quand un Animone de l'équipe peut nous porter, comme Animone 2D) */
-enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_MONTURE, MN_OPTIONS, MN_SAUVER, MN_FERMER };
+enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER };
 static int menuListe(int *l) {
     int n = 0; l[n++] = MN_EQUIPE; l[n++] = MN_SAC; l[n++] = MN_DEX; l[n++] = MN_CARNET; l[n++] = MN_CARTE;
     if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
+    if (EN_LIGNE) l[n++] = MN_QUIJOUE;
     l[n++] = MN_OPTIONS; l[n++] = MN_SAUVER; l[n++] = MN_FERMER; return n;
 }
 static int menuIdx(int quoi) { int l[12], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Monter", "Options", "Sauvegarder", "Fermer"};
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer"};
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[12]){0})
@@ -123,6 +124,7 @@ static int pageLignes(void) {
     case PG_DEX: return NESP;
     case PG_OPTIONS: return NOPT;
     case PG_VOYAGE: return nbVoyages();
+    case PG_QUIJOUE: return EL.vNtous + 1;
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
     default: return 0;
     }
@@ -184,6 +186,7 @@ static void menusMaj(float dt) {
         case MN_CARNET: MN.page = PG_AUCUNE; carnetOuvrir(); break;
         case MN_CARTE: carteMondeOuvrir(); break;
         case MN_MONTURE: MN.page = PG_AUCUNE; montureBascule(); break;
+        case MN_QUIJOUE: pageOuvrir(PG_QUIJOUE); break;
         case MN_OPTIONS: pageOuvrir(PG_OPTIONS); break;
         case MN_SAUVER: P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); MN.page = PG_AUCUNE; break;
         default: MN.page = PG_AUCUNE;
@@ -241,6 +244,9 @@ static void menusMaj(float dt) {
         }
         optionsAppliquer(); optionsSauver();
         return; }
+    case PG_QUIJOUE:
+        if (retour || IN.a) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_QUIJOUE); }
+        return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = 5; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -324,18 +330,18 @@ static void menusDessiner(void) {
     if (MN.page == PG_CARTE) { carteMondeDessiner(); return; }
     switch (MN.page) {
     case PG_MENU: {
-        float w = 420 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H / 2 - (NMENU * 60 * ECH) / 2 + 20 * ECH;
+        float pas = (NMENU > 9 ? 52 : 60) * ECH, w = 420 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H / 2 - (NMENU * pas) / 2 + 20 * ECH;
         rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f));
-        panneau(x - 20 * ECH, y - 96 * ECH, w + 40 * ECH, NMENU * 60 * ECH + 116 * ECH);
+        panneau(x - 20 * ECH, y - 96 * ECH, w + 40 * ECH, NMENU * pas + 116 * ECH);
         texteC("Menu", ECR_L / 2, y - 84 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
         snprintf(b, sizeof b, "%s  -  %d pièces  -  %d badge%s", C.nom, P.argent, nbBadges(), nbBadges() > 1 ? "s" : "");
         texteC(b, ECR_L / 2, y - 46 * ECH, 19 * ECH, C4(0x8a5a2b, 1));
         int ml[12]; menuListe(ml);
         for (int i = 0; i < NMENU; i++) {
-            float yy = y + i * 60 * ECH; int sel = i == MN.sel;
-            rectR(x, yy, w, 54 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
-            if (sel) rectR(x, yy, 8 * ECH, 54 * ECH, 4 * ECH, C4(0xe8642c, 1));
-            texte(menuNom(ml[i]), x + 24 * ECH, yy + 12 * ECH, 26 * ECH, C4(0x2b2236, 1));
+            float yy = y + i * pas; int sel = i == MN.sel;
+            rectR(x, yy, w, pas - 6 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+            if (sel) rectR(x, yy, 8 * ECH, pas - 6 * ECH, 4 * ECH, C4(0xe8642c, 1));
+            texte(menuNom(ml[i]), x + 24 * ECH, yy + (pas - 6 * ECH - 30 * ECH) / 2, 26 * ECH, C4(0x2b2236, 1));
         }
         break; }
     case PG_EQUIPE:
@@ -408,6 +414,19 @@ static void menusDessiner(void) {
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
         aide("A, gauche ou droite : changer    B : retour");
+        break; }
+    case PG_QUIJOUE: {
+        cadre("Qui joue ?");
+        int n = EL.vNtous + 1;
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
+            int i = MN.premier + k;
+            if (i == 0) { snprintf(b, sizeof b, "%s (toi)", EL.nom); ligneListe(k, i == MN.sel, b, C.nom); }
+            else ligneListe(k, i == MN.sel, EL.vTous[i - 1][0], EL.vTous[i - 1][1]);
+        }
+        snprintf(b, sizeof b, n > 1 ? "%d joueurs en ligne" : "Tu es seul en ligne pour l'instant", n); texte(b, dx, ly, 22 * ECH, C4(0x8a5a2b, 1));
+        texteBloc(EL.vHors ? "Le NAS ne répond pas : la liste reviendra avec lui." : "Les joueurs sur la même carte que toi se voient, avec l'Animone qui les suit.",
+                  dx, ly + 40 * ECH, dw, 20 * ECH, C4(0x6d6077, 1));
+        aide("B : retour");
         break; }
     case PG_VOYAGE: {
         cadre("Voyage rapide");
