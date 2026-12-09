@@ -40,6 +40,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Objets des cartes (lot 2) : `HB_OBSTACLE` (table `OBST` de carte.h = celle d'Animone 2D), `HB_SOURCE`, `HB_ROCHER` (`rocherPousser`,
   drapeau « rocher:<carte>:<id>:x:y », `plaquesMaj` : une dalle ne réagit qu'à un rocher), `HB_MESSAGE`, `HB_SCENE` (`SC`, `sceneEtape`),
   `HB_LUMIERE`, tous dans histoire.h ; écrits par `convertir_cartes.py`. Obstacles et rochers bloquent leur case (`C.bloque`).
+- Monde, suite (lot 2) : monture et surf (`M.monture`, `M.surf`, `montureDispo` / `nageurDispo` / `eclaireur` dans jeu.h ; l'eau a
+  `C.bloque = 2` et se traverse avec `PHYS_EAU`), pêche (`source/peche.h`), grottes `sombre`, Répulsif (`P.repousse`), carte du monde
+  (`source/carte_monde.h`, `contenu/monde.json` écrit par `convertir_cartes.py`). Le menu a des lignes variables : `menuListe` / `menuIdx(MN_…)`.
 - Histoire (lot 2) : `source/histoire.h` (drapeaux d'Animone 2D, répliques JSON des habitants, dresseurs et leur vue, quêtes,
   badges, barrières, gardiens, coffres, arbustes) ; `tools/copier_histoire.py <contenu d'Animone>` copie quêtes, badges et objets.
   Menus : `source/menus.h` (l'état `MN`/`OPT` est déclaré dans `monde.h`). Étapes 46-56 du scénario.

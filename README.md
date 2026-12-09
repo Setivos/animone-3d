@@ -228,3 +228,13 @@ leur place ; posé sur une **dalle**, un rocher pose son drapeau. Une **source**
 marche sur sa case (une fois, ou fait venir un habitant). Une **scène** enchaîne des étapes (dire, marcher, venir, bulle, attendre,
 actions, combat), toute seule ou sur une case : celle du laboratoire accueille le joueur. Les **lumières** s'allument le soir
 (toujours dans une grotte ou une maison). Étape 59 du scénario, captures `49` à `54`.
+
+### Montures, surf, pêche, grottes sombres, Répulsif et carte du monde
+
+Comme Animone 2D : un Animone de l'équipe qui sait porter (« monture » dans sa fiche) permet de **monter** sur son dos (Y, ou
+« Monter » dans le menu ; on va bien plus vite). Face à l'eau, un Animone qui **nage** (« nage », ou un Animone Onde) porte le
+joueur sur l'eau ; on redescend sur la rive. A face à l'eau d'une carte qui a des rencontres « eau » : la **pêche** (attendre que
+ça morde, puis ferrer trois fois dans la zone verte ; parfois un objet). Les **grottes sombres** (« sombre ») ne montrent presque
+rien sans un Animone Flamme ou Étincelle. Le **Répulsif** (Sac) chasse les rencontres pendant 100 pas. La **carte du monde**
+(menu) reprend `monde.json` d'Animone 2D : les zones, leurs chemins, celles qu'on a visitées, leurs Animones vus et attrapés ;
+avec un Animone Brise, A sur une escale déjà visitée : on s'y envole. Étape 60 du scénario, captures `55` à `59`.

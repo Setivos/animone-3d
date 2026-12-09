@@ -93,8 +93,21 @@ static int sacUtiliser(const char *id, Mon *m) {
 static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
 static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
 static void boutiqueOuvrir(Habitant *h) { histoireCharger(); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
-static const char *MENU_LIGNES[] = {"Équipe", "Sac", "Animodex", "Carnet", "Options", "Sauvegarder", "Fermer"};
-#define NMENU 7
+static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
+static void voyager(const char *id);
+/* le menu : ses lignes changent (« Monter » quand un Animone de l'équipe peut nous porter, comme Animone 2D) */
+enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_MONTURE, MN_OPTIONS, MN_SAUVER, MN_FERMER };
+static int menuListe(int *l) {
+    int n = 0; l[n++] = MN_EQUIPE; l[n++] = MN_SAC; l[n++] = MN_DEX; l[n++] = MN_CARNET; l[n++] = MN_CARTE;
+    if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
+    l[n++] = MN_OPTIONS; l[n++] = MN_SAUVER; l[n++] = MN_FERMER; return n;
+}
+static int menuIdx(int quoi) { int l[12], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
+static const char *menuNom(int quoi) {
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Monter", "Options", "Sauvegarder", "Fermer"};
+    return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
+}
+#define NMENU menuListe((int[12]){0})
 static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Voyage rapide (pour tester)", "Retour"};
 #define NOPT 7
 static int nbVoyages(void) {
@@ -158,22 +171,26 @@ static void menusMaj(float dt) {
         if (touchee >= 0 && touchee < n) { if (touchee == MN.sel || !grille) IN.a = 1; MN.sel = touchee; }
         else if (IN.tx < lx - 20 * ECH || IN.ty < ly - 90 * ECH || IN.ty > ECR_H - 40 * ECH) retour = 1;
     }
+    if (MN.page == PG_CARTE) { carteMondeMaj(dt); return; }
     switch (MN.page) {
     case PG_MENU:
         if (retour) { MN.page = PG_AUCUNE; return; }
         if (!IN.a) return;
-        switch (MN.sel) {
-        case 0: pageOuvrir(PG_EQUIPE); break;
-        case 1: pageOuvrir(PG_SAC); break;
-        case 2: pageOuvrir(PG_DEX); break;
-        case 3: MN.page = PG_AUCUNE; carnetOuvrir(); break;
-        case 4: pageOuvrir(PG_OPTIONS); break;
-        case 5: P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); MN.page = PG_AUCUNE; break;
+        { int l[12]; menuListe(l);
+        switch (l[MN.sel]) {
+        case MN_EQUIPE: pageOuvrir(PG_EQUIPE); break;
+        case MN_SAC: pageOuvrir(PG_SAC); break;
+        case MN_DEX: pageOuvrir(PG_DEX); break;
+        case MN_CARNET: MN.page = PG_AUCUNE; carnetOuvrir(); break;
+        case MN_CARTE: carteMondeOuvrir(); break;
+        case MN_MONTURE: MN.page = PG_AUCUNE; montureBascule(); break;
+        case MN_OPTIONS: pageOuvrir(PG_OPTIONS); break;
+        case MN_SAUVER: P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); MN.page = PG_AUCUNE; break;
         default: MN.page = PG_AUCUNE;
-        }
+        } }
         return;
     case PG_EQUIPE:
-        if (retour) { pageOuvrir(PG_MENU); MN.sel = 0; return; }
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_EQUIPE); return; }
         if (IN.a && P.n) { MN.fiche = MN.sel; MN.page = PG_FICHE; }
         return;
     case PG_FICHE:
@@ -195,19 +212,22 @@ static void menusMaj(float dt) {
                         sacUtiliser(garde, &P.equipe[MN.sel]); if (sacCompte(garde) <= 0) { MN.cible = -1; MN.sel = 0; } }
             return;
         }
-        if (retour) { pageOuvrir(PG_MENU); MN.sel = 1; return; }
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_SAC); return; }
         if (IN.a) {
             const char *id = sacId(MN.sel);
             if (MN.sel == 0) { snprintf(MN.msg, sizeof MN.msg, "Les Bulles se lancent pendant un combat."); MN.msgT = 2; }
+            else if (!strcmp(jstr(objetDe(id), "type", ""), "repousse")) {     /* le Répulsif : plus de rencontres pendant N pas */
+                int n = (int)jnum(objetDe(id), "pas", 100); P.repousse = n > 0 ? n : 100; sacAjouter(id, -1);
+                snprintf(MN.msg, sizeof MN.msg, "Plus d'Animones sauvages pendant %d pas.", P.repousse); MN.msgT = 2.5f; }
             else if (sacUtilisable(id) && P.n) { MN.cible = MN.sel; MN.sel = 0; }
             else { snprintf(MN.msg, sizeof MN.msg, "%s ne s'utilise pas ici.", objetNom(id)); MN.msgT = 2; }
         }
         return;
     case PG_DEX:
-        if (retour) { pageOuvrir(PG_MENU); MN.sel = 2; }
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_DEX); }
         return;
     case PG_OPTIONS: {
-        if (retour) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = 4; return; }
+        if (retour) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); return; }
         int change = IN.a || IN.gauche || IN.droite, sens = IN.gauche ? -1 : 1;
         if (!change) return;
         switch (MN.sel) {
@@ -217,7 +237,7 @@ static void menusMaj(float dt) {
         case 3: OPT.inverser = !OPT.inverser; break;
         case 4: diffRegler((diffIdx() + DIFF_N + sens) % DIFF_N); break;      /* la difficulté (un drapeau de la partie) */
         case 5: if (IN.a) pageOuvrir(PG_VOYAGE); return;
-        default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = 4; } return;
+        default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
         }
         optionsAppliquer(); optionsSauver();
         return; }
@@ -301,6 +321,7 @@ static void menusDessiner(void) {
     if (!MN.page) return;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); char b[160];
     float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx;     /* la colonne de droite (détails) */
+    if (MN.page == PG_CARTE) { carteMondeDessiner(); return; }
     switch (MN.page) {
     case PG_MENU: {
         float w = 420 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H / 2 - (NMENU * 60 * ECH) / 2 + 20 * ECH;
@@ -309,11 +330,12 @@ static void menusDessiner(void) {
         texteC("Menu", ECR_L / 2, y - 84 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
         snprintf(b, sizeof b, "%s  -  %d pièces  -  %d badge%s", C.nom, P.argent, nbBadges(), nbBadges() > 1 ? "s" : "");
         texteC(b, ECR_L / 2, y - 46 * ECH, 19 * ECH, C4(0x8a5a2b, 1));
+        int ml[12]; menuListe(ml);
         for (int i = 0; i < NMENU; i++) {
             float yy = y + i * 60 * ECH; int sel = i == MN.sel;
             rectR(x, yy, w, 54 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
             if (sel) rectR(x, yy, 8 * ECH, 54 * ECH, 4 * ECH, C4(0xe8642c, 1));
-            texte(MENU_LIGNES[i], x + 24 * ECH, yy + 12 * ECH, 26 * ECH, C4(0x2b2236, 1));
+            texte(menuNom(ml[i]), x + 24 * ECH, yy + 12 * ECH, 26 * ECH, C4(0x2b2236, 1));
         }
         break; }
     case PG_EQUIPE:

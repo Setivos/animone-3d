@@ -7,9 +7,10 @@
 #define PAS_MAX 0.35f       /* la marche la plus haute qu'on monte en marchant */
 
 /* on ne peut pas se tenir sur cette case en venant d'une case à la hauteur h */
+static int PHYS_EAU = 0;      /* 1 : on surfe, l'eau (bloque = 2) se traverse */
 static int caseMur(int x, int z, float h) {
     if (x < 0 || z < 0 || x >= C.L || z >= C.H) return 1;
-    if (C.bloque[z][x]) return 1;
+    if (C.bloque[z][x]) return !(PHYS_EAU && C.bloque[z][x] == 2);
     return hauteurNiv(C.niv[z][x]) - h > PAS_MAX;
 }
 /* pousse le cercle (x, z, r) hors des cases-murs autour et des habitants ; renvoie 1 s'il a touché quelque chose */

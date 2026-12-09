@@ -85,6 +85,24 @@ static void autotestEffets2D(void) {
 }
 /* ---- lot 2, l'histoire : jouer une conversation et un combat jusqu'au bout (étapes 46 et suivantes) ---- */
 static struct { int i, argent, vuCombat, phase; float k; } ATH;
+/* une case de terre libre au bord de l'eau (et la direction de l'eau) */
+static int atBordEau(int *lx, int *lz, int *dx, int *dz) {
+    static const int D[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    for (int z = 1; z < C.H - 1; z++) for (int x = 1; x < C.L - 1; x++) if (!C.bloque[z][x]) for (int k = 0; k < 4; k++) {
+        int wx = x + D[k][0], wz = z + D[k][1], wx2 = x + 2 * D[k][0], wz2 = z + 2 * D[k][1];
+        if (wx2 < 0 || wz2 < 0 || wx2 >= C.L || wz2 >= C.H || C.bloque[wz][wx] != 2 || C.bloque[wz2][wx2] != 2) continue;
+        int pris = 0; for (int i = 0; i < C.npnj; i++) if (!C.pnj[i].cache && (int)C.pnj[i].x == x && (int)C.pnj[i].z == z) pris = 1;
+        if (pris) continue;
+        *lx = x; *lz = z; *dx = D[k][0]; *dz = D[k][1]; return 1;
+    }
+    return 0;
+}
+static int atEspece(const char *quoi) {      /* une espèce qui sait : « monture », « nage » ou un type */
+    for (int i = 0; i < NESP; i++) {
+        if (!strcmp(quoi, "monture") ? ESP[i].monture : !strcmp(quoi, "nage") ? ESP[i].nage : ESP[i].ntypes && !strcmp(ESP[i].types[0], quoi)) return i;
+    }
+    return -1;
+}
 static Habitant *atHabitant(const char *nom) { for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].nom, nom)) return &C.pnj[i]; return NULL; }
 /* 1 tant qu'il reste à faire : passer les textes, choisir la première réponse, gagner le combat (l'adversaire est mis K.O. d'un coup) */
 static int atJouer(float dt) {
@@ -233,7 +251,7 @@ static int autotestMaj(float dt) {
         if (AT.t > 1.0f) { IN.b = 1; suivante(); }
         break;
     case 21:
-        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(MN.page == PG_MENU, "revenir au menu"); MN.sel = 5; IN.a = 1; }
+        if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(MN.page == PG_MENU, "revenir au menu"); MN.sel = menuIdx(MN_SAUVER); IN.a = 1; }
         if (AT.t > 0.6f) {
             verifier(!MN.page, "sauvegarder depuis le menu");
             Partie avant = P; memset(&P, 0, sizeof P);
@@ -884,6 +902,85 @@ static int autotestMaj(float dt) {
                 ATH.vuCombat = 0; ATH.phase = 0; suivante(); }
             else if (AT.t > 20) { verifier(0, "la scène du laboratoire se finit"); ATH.phase = 0; suivante(); }
             break; }
+        break; }
+    case 60: { /* monture, surf, pêche, grotte sombre, Répulsif, carte du monde (comme Animone 2D) */
+        static Partie garde; static int lx, lz, ex, ez;
+        if (ATH.phase == 0) {
+            garde = P; P.n = 1; P.equipe[0].pv = P.equipe[0].pvmax;
+            P.equipe[P.n++] = nouveauMon(atEspece("monture"), 30); P.equipe[P.n++] = nouveauMon(atEspece("nage"), 20);
+            P.equipe[P.n++] = nouveauMon(atEspece("brise"), 20);
+            mondeEntrer("bourg-trefle", 1.5f, 1.5f); mondeEntrer("route-1", 1.5f, 1.5f); voyager("route-1");
+            menuOuvrir(); int l[12], n = menuListe(l), vu = 0; for (int i = 0; i < n; i++) vu |= l[i] == MN_MONTURE;
+            verifier(vu, "« Monter » dans le menu (un Animone qui porte)");
+            MN.sel = menuIdx(MN_MONTURE); IN.a = 1; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .2f) {
+            verifier(M.monture && !MN.page, "monter sur son dos"); AT.x0 = M.x; AT.z0 = M.z; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { IN.my = -1; if (AT.t > .8f) { float d = sqrtf((M.x - AT.x0) * (M.x - AT.x0) + (M.z - AT.z0) * (M.z - AT.z0));
+            SDL_Log("[test] à dos d'Animone : %.1f m en 0,8 s", d); M.camAngle = M.angle + PI + .8f; ATH.phase = 3; AT.t = 0; } break; }
+        if (ATH.phase == 3 && AT.t > .4f) { capture("55-monture"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { IN.y = 1; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .1f) {       /* le surf : au bord du lac, on marche vers l'eau */
+            verifier(!M.monture, "descendre (Y)");
+            mondeEntrer("lac-miroir", 1.5f, 1.5f); verifier(atBordEau(&lx, &lz, &ex, &ez), "un bord de l'eau au Lac Miroir");
+            M.x = lx + .5f; M.z = lz + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = lx; M.caseZ = lz; M.angle = atan2f((float)ex, (float)ez); M.camAngle = M.angle + PI + .5f;
+            ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) {
+            float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);   /* l'entrée qui va vers (ex, ez) */
+            float det = rx * (-fz) - (-fx) * rz; IN.mx = (ex * (-fz) - (-fx) * ez) / det; IN.my = (rx * ez - rz * ex) / det;
+            if (AT.t > 1.0f) { verifier(M.surf && C.bloque[(int)M.z][(int)M.x] == 2, "un Animone qui nage te porte sur l'eau"); ATH.phase = 7; AT.t = 0; }
+            break; }
+        if (ATH.phase == 7 && AT.t > .3f) { capture("56-surf"); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8) {
+            float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
+            float det = rx * (-fz) - (-fx) * rz; IN.mx = (-ex * (-fz) - (-fx) * -ez) / det; IN.my = (rx * -ez - rz * -ex) / det;
+            if (AT.t > 1.2f) { verifier(!M.surf && !C.bloque[(int)M.z][(int)M.x], "revenu sur la rive, on descend"); ATH.phase = 9; AT.t = 0; }
+            break; }
+        if (ATH.phase == 9) {       /* la pêche, à Bourg-Trèfle */
+            mondeEntrer("bourg-trefle", 1.5f, 1.5f); verifier(atBordEau(&lx, &lz, &ex, &ez), "un bord de l'eau à Bourg-Trèfle");
+            M.x = lx + .5f; M.z = lz + .5f; M.y = hauteurSol(M.x, M.z); M.angle = atan2f((float)ex, (float)ez); M.camAngle = M.angle + PI + .6f;
+            verifier(pecheEssayer() && PE.etat == PE_ATTENTE, "lancer la ligne face à l'eau");
+            PE.attente = .05f; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && PE.etat == PE_TOUCHE) { IN.a = 1; ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11) {
+            if (AT.t < .1f) break;
+            verifier(PE.etat == PE_FERRER, "ça mord : on ferre");
+            if (PE.objet) { PE.objet = 0; PE.esp = espIdx("goutelette"); PE.niv = 4; }
+            ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .3f) { capture("57-peche"); ATH.i = 0; ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13) {
+            if (ETAT == E_COMBAT) { verifier(B.sauvage.esp == PE.esp || PE.esp < 0, "un Animone pêché : le combat"); ETAT = E_MONDE; M.versCombat = 0; ATH.phase = 14; AT.t = 0; break; }
+            if (AT.t > .15f) { PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; AT.t = 0; if (++ATH.i > 6) { verifier(0, "ferrer trois fois"); ATH.phase = 14; } }
+            break; }
+        if (ATH.phase == 14) {      /* une grotte sombre, sans puis avec un Animone qui éclaire */
+            Mon lumiere = nouveauMon(atEspece("flamme"), 10); int n0 = P.n;
+            for (int i = P.n - 1; i >= 0; i--) if (aLeType(&P.equipe[i], "flamme") || aLeType(&P.equipe[i], "etincelle")) { P.equipe[i] = P.equipe[--P.n]; }
+            mondeEntrer("grotte-givre", 1.5f, 1.5f); voyager("grotte-givre"); M.camAngle = .4f; C.amb = ambianceMoment(C.ambBase);
+            verifier(C.sombre && C.amb.brumeLoin < 5 && strstr(M.info, "tout noir"), "la Grotte de Givre est toute noire");
+            if (P.n < 6) P.equipe[P.n++] = lumiere; C.amb = ambianceMoment(C.ambBase);
+            verifier(C.amb.brumeLoin > 8 && P.n >= n0 - 1, "un Animone Flamme éclaire la grotte");
+            ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .4f) { capture("58-grotte-sombre"); ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 16) {      /* le Répulsif, depuis le sac */
+            mondeEntrer("route-1", 1.5f, 1.5f); voyager("route-1"); sacAjouter("repulsif", 1); pageOuvrir(PG_SAC);
+            for (int i = 0; i < sacLignes(); i++) if (!strcmp(sacId(i), "repulsif")) MN.sel = i;
+            IN.a = 1; ATH.phase = 17; AT.t = 0; break; }
+        if (ATH.phase == 17 && AT.t > .1f) {
+            verifier(P.repousse == 100 && sacCompte("repulsif") == 0, "le Répulsif : 100 pas sans rencontre");
+            MN.page = PG_AUCUNE; int t0 = C.taux; C.taux = 100; M.pasSansRencontre = 0;
+            for (int z = 0; z < C.H; z++) for (int x = 0; x < C.L; x++) if (C.herbe[z][x] == 1) { M.caseX = x; M.caseZ = z; }
+            OPT.rencontres = 1; essayerRencontre(); verifier(ETAT == E_MONDE && P.repousse == 99, "pas de rencontre dans les herbes");
+            C.taux = t0; P.repousse = 0;
+            menuOuvrir(); MN.sel = menuIdx(MN_CARTE); IN.a = 1; ATH.phase = 18; AT.t = 0; break; }
+        if (ATH.phase == 18 && AT.t > .3f) {
+            verifier(MN.page == PG_CARTE && CM.n >= 25 && CM.sel == cmMontree("route-1"), "la carte du monde s'ouvre sur la zone où l'on est");
+            capture("59-carte-monde"); ATH.phase = 19; AT.t = 0; break; }
+        if (ATH.phase == 19) {
+            poserDrap("visite:port-bleu"); CM.sel = cmIdx("port-bleu");
+            verifier(cmEscale(CM.sel) && cmVoleur() >= 0, "Port-Bleu est une escale, un Animone Brise vole");
+            IN.a = 1; ATH.phase = 20; AT.t = 0; break; }
+        if (ATH.phase == 20 && AT.t > .2f) {
+            verifier(!strcmp(C.id, "port-bleu") && !MN.page && !C.bloque[(int)M.z][(int)M.x], "s'envoler jusqu'à Port-Bleu");
+            P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

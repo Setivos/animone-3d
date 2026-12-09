@@ -1,0 +1,360 @@
+{
+ "regions": [
+  {
+   "id": 1,
+   "nom": "Vallée de Trèfle",
+   "couleur": "#bfe3a8"
+  },
+  {
+   "id": 2,
+   "nom": "Terres de Brumefer",
+   "couleur": "#a8b0c8"
+  },
+  {
+   "id": 3,
+   "nom": "Archipel des Marées",
+   "couleur": "#9fe0f0"
+  }
+ ],
+ "zones": [
+  {
+   "carte": "ranch",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "parent": "bourg-trefle",
+   "region": 1
+  },
+  {
+   "carte": "boutique",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "parent": "bourg-trefle",
+   "region": 1
+  },
+  {
+   "carte": "laboratoire",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "parent": "bourg-trefle",
+   "region": 1
+  },
+  {
+   "carte": "maison-rose",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "parent": "bourg-trefle",
+   "region": 1
+  },
+  {
+   "carte": "nid-douillet",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "parent": "bourg-trefle",
+   "region": 1
+  },
+  {
+   "carte": "bourg-trefle",
+   "x": 0,
+   "y": 0,
+   "icone": "village",
+   "couleur": "#ffd9e6",
+   "voyage": true,
+   "region": 1,
+   "info": "Ton village natal. Tout a commencé ici."
+  },
+  {
+   "carte": "route-1",
+   "x": 180,
+   "y": -77,
+   "icone": "route",
+   "couleur": "#f3e3c3",
+   "region": 1,
+   "info": "La première route, entre le bourg et le bois."
+  },
+  {
+   "carte": "bois-luciole",
+   "x": 362,
+   "y": -151,
+   "icone": "foret",
+   "couleur": "#bfe3a8",
+   "region": 1,
+   "info": "Un bois où brillent les lucioles."
+  },
+  {
+   "carte": "plage-coquillages",
+   "x": 550,
+   "y": -218,
+   "icone": "plage",
+   "couleur": "#fff0c2",
+   "region": 1,
+   "info": "Une plage pleine de coquillages."
+  },
+  {
+   "carte": "grotte-cristaux",
+   "x": 351,
+   "y": -265,
+   "icone": "grotte",
+   "couleur": "#d8d0c8",
+   "region": 1,
+   "info": "Une grotte aux cristaux scintillants."
+  },
+  {
+   "carte": "lac-miroir",
+   "x": 695,
+   "y": -164,
+   "icone": "lac",
+   "couleur": "#cfeaff",
+   "region": 1,
+   "info": "Un lac si calme qu'il reflète le ciel."
+  },
+  {
+   "carte": "ligue-des-amis",
+   "x": 723,
+   "y": -15,
+   "icone": "ligue",
+   "couleur": "#fff1a8",
+   "voyage": true,
+   "region": 1,
+   "info": "La Ligue des Amis : il faut les cinq badges de la Vallée pour y entrer."
+  },
+  {
+   "carte": "port-bleu",
+   "x": 860,
+   "y": -220,
+   "icone": "village",
+   "couleur": "#d8ecff",
+   "voyage": true,
+   "arrivee": [
+    1,
+    10
+   ],
+   "region": 1,
+   "arene": "vague"
+  },
+  {
+   "carte": "cote-du-phare",
+   "x": 1300,
+   "y": -220,
+   "icone": "plage",
+   "couleur": "#fff0c2",
+   "region": 1
+  },
+  {
+   "carte": "marais-brumeux",
+   "x": 1300,
+   "y": -360,
+   "icone": "foret",
+   "couleur": "#cfe3c0",
+   "region": 1
+  },
+  {
+   "carte": "foret-de-bambous",
+   "x": 1300,
+   "y": -500,
+   "icone": "foret",
+   "couleur": "#bfe3a8",
+   "region": 1
+  },
+  {
+   "carte": "village-sakura",
+   "x": 1300,
+   "y": -640,
+   "icone": "village",
+   "couleur": "#ffd9e6",
+   "voyage": true,
+   "arrivee": [
+    20,
+    10
+   ],
+   "region": 1,
+   "arene": "petale"
+  },
+  {
+   "carte": "jardin-zen",
+   "x": 1080,
+   "y": -640,
+   "icone": "foret",
+   "couleur": "#f6e7d8",
+   "region": 1
+  },
+  {
+   "carte": "col-des-neiges",
+   "x": 1300,
+   "y": -780,
+   "icone": "montagne",
+   "couleur": "#eef4ff",
+   "region": 1
+  },
+  {
+   "carte": "village-des-neiges",
+   "x": 1300,
+   "y": -920,
+   "icone": "village",
+   "couleur": "#eef4ff",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "region": 1,
+   "arene": "flocon"
+  },
+  {
+   "carte": "lac-gele",
+   "x": 1520,
+   "y": -920,
+   "icone": "lac",
+   "couleur": "#d8f0ff",
+   "region": 1
+  },
+  {
+   "carte": "desert-dore",
+   "x": 860,
+   "y": -80,
+   "icone": "plage",
+   "couleur": "#ffe2b0",
+   "region": 1
+  },
+  {
+   "carte": "oasis-palmeraie",
+   "x": 1080,
+   "y": -80,
+   "icone": "lac",
+   "couleur": "#d8f4d0",
+   "region": 1
+  },
+  {
+   "carte": "ruines-anciennes",
+   "x": 860,
+   "y": 60,
+   "icone": "montagne",
+   "couleur": "#f0e0c8",
+   "region": 1
+  },
+  {
+   "carte": "volcan-braise",
+   "x": 1080,
+   "y": 60,
+   "icone": "montagne",
+   "couleur": "#ffc0a0",
+   "region": 1
+  },
+  {
+   "carte": "champs-tournesols",
+   "x": 860,
+   "y": -360,
+   "icone": "route",
+   "couleur": "#fff1a8",
+   "region": 1
+  },
+  {
+   "carte": "serres-fleuries",
+   "x": 1080,
+   "y": -360,
+   "icone": "foret",
+   "couleur": "#e8f8d8",
+   "region": 1
+  },
+  {
+   "carte": "bois-des-champignons",
+   "x": 1080,
+   "y": -500,
+   "icone": "foret",
+   "couleur": "#e0d0f0",
+   "region": 1
+  },
+  {
+   "carte": "chateau-des-nuages",
+   "x": 1300,
+   "y": -1060,
+   "icone": "ligue",
+   "couleur": "#e8e0ff",
+   "region": 1
+  },
+  {
+   "carte": "tour-des-defis",
+   "x": 1300,
+   "y": -1200,
+   "icone": "ligue",
+   "couleur": "#d8ccff",
+   "region": 1
+  },
+  {
+   "carte": "dunebourg",
+   "x": 1300,
+   "y": -80,
+   "icone": "village",
+   "couleur": "#ffe2b0",
+   "voyage": true,
+   "arrivee": [
+    1,
+    10
+   ],
+   "region": 1,
+   "arene": "braise",
+   "info": "Ville des sables, au bout de l'oasis. Son arène brûle d'ardeur."
+  },
+  {
+   "carte": "moussebourg",
+   "x": 860,
+   "y": -500,
+   "icone": "village",
+   "couleur": "#e0d0f0",
+   "voyage": true,
+   "arrivee": [
+    20,
+    10
+   ],
+   "region": 1,
+   "arene": "spore",
+   "info": "Un village sous les champignons géants, à l'ouest du Bois."
+  },
+  {
+   "carte": "grotte-givre",
+   "x": 1520,
+   "y": -780,
+   "icone": "grotte",
+   "couleur": "#d8f0ff",
+   "region": 1,
+   "secret": true,
+   "info": "Une grotte de glace cachée derrière le col. Il y fait tout noir."
+  },
+  {
+   "carte": "lac-cache",
+   "x": 860,
+   "y": -640,
+   "icone": "lac",
+   "couleur": "#d8f4ff",
+   "region": 1,
+   "secret": true,
+   "info": "Un lac paisible, caché derrière les haies du jardin zen."
+  },
+  {
+   "carte": "crypte-sables",
+   "x": 860,
+   "y": 200,
+   "icone": "grotte",
+   "couleur": "#e8d8b8",
+   "region": 1,
+   "secret": true,
+   "info": "Sous les ruines, une crypte oubliée. Il y fait tout noir."
+  },
+  {
+   "carte": "clairiere-fees",
+   "x": 1080,
+   "y": -220,
+   "icone": "foret",
+   "couleur": "#ffe8f8",
+   "region": 1,
+   "secret": true,
+   "info": "Des lumières dansent dans cette clairière fleurie."
+  }
+ ],
+ "voyageType": "brise",
+ "voyageLibre": true
+}

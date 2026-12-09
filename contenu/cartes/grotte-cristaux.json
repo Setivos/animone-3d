@@ -1161,6 +1161,7 @@
   }
  ],
  "ambiance": "grotte",
+ "sombre": true,
  "taux": 14,
  "rencontres": [
   {

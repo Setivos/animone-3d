@@ -16,10 +16,11 @@ static struct {
     char lignes[16][220]; int nlignes, ligne; int soigneApres; void (*apresLignes)(void);   /* apresLignes : la suite (histoire.h) */
     float fondu; int versCombat; float flash;
     char info[120]; float infoT;
+    int monture, surf, montureQui; Lecteur montLect;   /* sur le dos d'un Animone (Y), ou sur l'eau (surf) : lequel, et ses animations */
 } M;
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
-enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE };
+enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE };
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -35,7 +36,8 @@ static void combatDemarrer(int esp, int niv);
 /* histoire.h (inclus après combat.h) : parler aux habitants et aux dresseurs, les quêtes, le carnet */
 static void histoireParler(Habitant *h); static int histoireMaj(float dt); static void histoireCarte(void); static void histoireCase(int x, int z);
 static void histoireDessiner3D(void); static void histoireDessiner2D(void); static void carnetOuvrir(void);
-static void rochersCharger(void); static void scenesCarte(void); static void rocherPousser(float dx, float dz, float dt);
+static void rochersCharger(void); static void scenesCarte(void);
+static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 
 static void dire(const char *s) {
@@ -62,6 +64,10 @@ static void mondeEntrer(const char *carte, float x, float z) {
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
     M.ntrace = 0; M.suiv = v3(x, hauteurSol(x, z), z + 0.8f); M.banniere = 3.0f; M.pasSansRencontre = 2;
+    M.surf = 0; PHYS_EAU = 0; if (C.interieur) M.monture = 0;
+    if (neuve && C.sombre) { int e = eclaireur(); char b[120];       /* une grotte sombre (comme Animone 2D) */
+        if (e) snprintf(b, sizeof b, "Il fait noir... %s éclaire le chemin !", P.equipe[e - 1].surnom); else snprintf(b, sizeof b, "Il fait tout noir ! Un Animone Flamme ou Étincelle t'aiderait à y voir.");
+        infoBreve(b); M.infoT = 4; }
     { char v[48]; snprintf(v, sizeof v, "visite:%s", C.id); poserDrap(v); }   /* « visite:<carte> » ouvre certaines barrières */
     histoireCarte();
     ETAT = E_MONDE;
@@ -105,26 +111,51 @@ static int rencOk(int k, int mode) {
     }
 }
 static int RENC_MODE = 0;      /* le mode de la rencontre en cours (combatDemarrer : plus de brillants dans les herbes rares) */
-/* tire un Animone et lance le combat (renvoie 1), sinon 0 */
-static int lancerRencontre(int mode) {
+/* tire un Animone (comme Animone 2D, tirerRencontre) : son espèce et son niveau ; renvoie sa part sur 100 (petite = rare), 0 si personne */
+static int tirerRencontre(int mode, int *esp, int *niv) {
     int total = 0; for (int i = 0; i < C.nrenc; i++) if (rencOk(i, mode)) total += C.renc[i].poids;
     if (total <= 0) return 0;
     int r = rand() % total;
     for (int i = 0; i < C.nrenc; i++) {
         if (!rencOk(i, mode) || (r -= C.renc[i].poids) >= 0) continue;
-        int niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
-        M.versCombat = 1; M.fondu = 0; M.flash = 0.6f; RENC_MODE = mode;
-        combatDemarrer(C.renc[i].esp, diffNiveau(niv));      /* la difficulté ajoute (ou ôte) des niveaux */
-        RENC_MODE = 0;
-        return 1;
+        *esp = C.renc[i].esp; *niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
+        int part = C.renc[i].poids * 100 / total; return part < 1 ? 1 : part;
     }
     return 0;
+}
+/* tire un Animone et lance le combat (renvoie 1), sinon 0 */
+static int lancerRencontre(int mode) {
+    int esp, niv; if (!tirerRencontre(mode, &esp, &niv)) return 0;
+    M.versCombat = 1; M.fondu = 0; M.flash = 0.6f; RENC_MODE = mode;
+    combatDemarrer(esp, diffNiveau(niv));      /* la difficulté ajoute (ou ôte) des niveaux */
+    RENC_MODE = 0;
+    return 1;
 }
 static void essayerRencontre(void) {
     if (!C.herbe[M.caseZ][M.caseX] || !C.nrenc || !OPT.rencontres) return;
     if (M.pasSansRencontre > 0) { M.pasSansRencontre--; return; }
+    if (P.repousse > 0) { if (--P.repousse == 0) infoBreve("L'effet du Répulsif s'est dissipé."); return; }
     if (rand() % 100 >= C.taux) return;
     lancerRencontre(C.herbe[M.caseZ][M.caseX] == 2 ? 1 : 0);
+}
+
+/* monter sur un Animone (Y), en descendre (comme Animone 2D : « Monter » dans le menu) */
+static void montureBascule(void) {
+    if (M.surf) return;
+    if (M.monture) { M.monture = 0; infoBreve("Tu descends."); M.ntrace = 0; M.suiv = v3(M.x, M.y, M.z + .6f); return; }
+    if (C.interieur) { infoBreve("Pas dans une maison !"); return; }
+    int m = montureDispo(); if (m < 0) { infoBreve("Aucun Animone de ton équipe ne peut te porter."); return; }
+    M.monture = 1; M.montureQui = m; M.montLect = lecteurNeuf();
+    char b[96]; snprintf(b, sizeof b, "Tu montes sur %s !", P.equipe[m].surnom); infoBreve(b);
+}
+/* le joueur marche vers (dx, dz) : une case d'eau juste devant, et un Animone qui nage ? */
+static void surfEssayer(float dx, float dz) {
+    if (M.surf) return;
+    int x = (int)floorf(M.x + dx * .55f), z = (int)floorf(M.z + dz * .55f);
+    if (x < 0 || z < 0 || x >= C.L || z >= C.H || C.bloque[z][x] != 2) return;
+    int q = nageurDispo(); if (q < 0) return;
+    M.surf = 1; PHYS_EAU = 1; M.monture = 0; M.montureQui = q; M.montLect = lecteurNeuf();
+    char b[96]; snprintf(b, sizeof b, "%s te porte sur l'eau !", P.equipe[q].surnom); infoBreve(b);
 }
 
 static void mondeMaj(float dt) {
@@ -146,22 +177,31 @@ static void mondeMaj(float dt) {
         return;
     }
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
+    if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
     if (IN.menu || (TACTILE && touche(ECR_L - 110 * ECH, 16 * ECH, 94 * ECH, 60 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(ECR_L - 150 * ECH, ECR_H - 150 * ECH, 130 * ECH, 130 * ECH))) { parler(); if (M.nlignes) return; }
+    if (IN.a || (TACTILE && touche(ECR_L - 150 * ECH, ECR_H - 150 * ECH, 130 * ECH, 130 * ECH))) { parler(); if (M.nlignes || pecheActive()) return; if (!M.nlignes && pecheEssayer()) return; }
+    if (IN.y && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
     float vx = rx * IN.mx - fx * IN.my, vz = rz * IN.mx - fz * IN.my, l = sqrtf(vx * vx + vz * vz);
     if (l > 0.05f) {
         M.course = IN.courir;
-        float v = vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f) * (l > 1 ? 1 : l);
+        float v = (M.surf ? vitesseDe("surf", 4.2f) : M.monture ? vitesseDe("monture", 7.6f) : vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f)) * (l > 1 ? 1 : l);
+        surfEssayer(vx / l, vz / l);       /* de l'eau devant, et un Animone qui nage : il nous porte */
         M.angle = angleVers(M.angle, atan2f(vx, vz), clampf(dt * 12, 0, 1));
         physDeplacer(&M.x, &M.z, vx / (l > 1 ? l : 1) * v * dt, vz / (l > 1 ? l : 1) * v * dt, 0.24f);
         M.marche += dt * (M.course ? 15 : 11); M.vitesse = v;
         rocherPousser(vx / l, vz / l, dt);      /* contre un rocher : on le pousse */
     } else { M.marche = 0; M.vitesse = 0; M.course = 0; }
     M.y = physHauteur(M.y, M.x, M.z, dt);
+    { int cx = (int)floorf(M.x), cz = (int)floorf(M.z);       /* revenu sur la terre ferme : on descend */
+      if (M.surf && cx >= 0 && cz >= 0 && cx < C.L && cz < C.H && C.bloque[cz][cx] != 2) { M.surf = 0; PHYS_EAU = 0; M.ntrace = 0; M.suiv = v3(M.x, M.y, M.z); } }
+    if ((M.monture || M.surf) && M.montureQui >= 0 && M.montureQui < P.n) {
+        lecteurJouer(&M.montLect, &espece(P.equipe[M.montureQui].esp)->modele, M.vitesse <= 0 ? "attente" : M.monture || M.vitesse > 4 ? "course" : "marche");
+        lecteurAvancer(&M.montLect, dt);
+    }
     promeneursMaj(dt);
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
         int t = premierDebout(); Modele *mo = &espece(P.equipe[t < 0 ? 0 : t].esp)->modele;
@@ -204,17 +244,25 @@ static void mondeDessiner3D(void) {
     M4 proj = m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
     scene3D(vue, proj, oeil, a);
     dessinerCarte();
-    dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
+    if ((M.monture || M.surf) && M.montureQui >= 0 && M.montureQui < P.n) {     /* sur le dos d'un Animone : lui dessous, le joueur assis dessus */
+        Espece *e = espece(P.equipe[M.montureQui].esp); float k = (M.surf ? 1.25f : 1.f) * e->echelle;
+        float y = M.surf ? -.18f + sinf(TEMPS * 2.2f) * .04f : M.y;
+        V3 s = v3(M.x, y, M.z);
+        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, 1, 1, 1, 1);
+        if (!M.surf) dessinerOmbre(s, .45f * k);
+        dessinerPerso(&JOUEUR, v3(M.x, y + (M.surf ? .42f : .72f) * k, M.z), M.angle, 0, TEMPS);
+    } else dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
     promeneursDessiner();
     histoireDessiner3D();
     int t = premierDebout(); if (t < 0) t = 0;
-    if (P.n) {
+    if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
         V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z);
         dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
         dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);
     }
     dessinerEau();
+    pecheDessiner3D();
     dessinerMeteo();
 }
 static void boiteDialogue(const char *s) {
@@ -248,6 +296,7 @@ static void mondeDessiner2D(void) {
         }
     }
     histoireDessiner2D();
+    pecheDessiner2D();
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
 }

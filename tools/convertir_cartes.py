@@ -214,6 +214,7 @@ for nom in noms:
     out = {'nom': props.get('nom', nom), 'largeur': L, 'hauteur': H, 'sol': lignes, 'hauteurs': haut,
            'decor': decor, 'decors': decors, 'maisons': maisons, 'entrees': entrees, 'habitants': pnj, 'passages': passages,
            'ambiance': 'interieur' if interieur else ambiance(nom, lignes),
+           **({'sombre': True} if str(props.get('sombre', '')).lower() in ('true', '1') else {}),   # une grotte toute noire : il faut un Animone qui éclaire
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
     if interieur: out['interieur'] = True; out['mur'] = props.get('mur', '#efe0c4')
@@ -234,3 +235,10 @@ for f in sorted(os.listdir(os.path.join(RACINE, 'contenu', 'cartes'))):
     liste.append({'id': f[:-5], 'nom': c.get('nom', f[:-5]), 'interieur': bool(c.get('interieur'))})
 open(os.path.join(RACINE, 'contenu', 'cartes', 'liste.json'), 'w', encoding='utf-8').write(json.dumps(liste, ensure_ascii=False, indent=1))
 print(len(liste), 'cartes dans cartes/liste.json')
+
+# la carte du monde (comme Animone 2D, monde.json) : les zones dont la carte existe ici, leurs régions, le voyage
+mo = json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))
+ids = {c['id'] for c in liste}
+mo['zones'] = [z for z in mo.get('zones', []) if z.get('carte') in ids]
+open(os.path.join(RACINE, 'contenu', 'monde.json'), 'w', encoding='utf-8').write(json.dumps(mo, ensure_ascii=False, indent=1))
+print(len(mo['zones']), 'zones dans monde.json')
