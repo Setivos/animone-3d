@@ -66,6 +66,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `convertir_cartes.py`), boîtes `HB_BOITE`, portes `Passage.terrain` / `Passage.si` (`villagePassage`, monde.h), jardin
   `P.jardin` (« <carte>:<id> »), enclos = écran du ranch avec `RVAL = 2`. Sans NAS : `VQ.essai` (tests). Étape 62, et
   `tools/test_pc.sh enligne` (Zoé au terrain 2).
+- Maison (zone 1, étape 4) : `source/maison.h` (inclus après village.h) : meubles `P.meubles` (sorte et style tirés de l'id,
+  maillage par sorte `meubleMesh`, `mobilier()` de decors.h), sol et murs (`maisonStyleCarte`, appelé par carte.h avant de construire
+  le terrain ; `C.mur2`, `C.murMotif`), Décorer (`DEC`, `decorMaj`), vitrines `HB_VITRINE`. En visite : `VQ.visiteT`, et
+  `maison` de chaque terrain dans `/api/jeu/quartier`. `mondeEntrer` ne relit pas la carte où l'on est : vider `C.id` d'abord.
+  Étape 63 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

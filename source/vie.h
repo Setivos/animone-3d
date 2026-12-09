@@ -640,10 +640,13 @@ static int vieInteragir(void) {
 }
 
 /* ---------------------------------------------------------------- chaque image */
-static void vieCarte(void) { collectionsPlacer(); villageCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
+static void maisonCarte(void); static int maisonMaj(float dt); static void maisonDessiner3D(void); static void maisonDessiner2D(void);   /* maison.h */
+static void maisonSauver(cJSON *j); static void maisonCharger(cJSON *j);
+static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
 static int vieMaj(float dt) {
     if (V.mineT > 0) V.mineT -= dt;
     villageMaj(dt);
+    if (maisonMaj(dt)) return 1;     /* décorer la maison */
     if (calinMaj(dt)) return 1;
     if (V.choix) {
         if (IN.haut) V.choixSel = (V.choixSel + V.nchoix - 1) % V.nchoix;
@@ -902,7 +905,7 @@ static void vieSauver(cJSON *j) {
         a = cJSON_AddArrayToObject(c, "pris"); for (int i = 0; i < P.ncollecPris; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.collecPris[i]));
         cJSON_AddNumberToObject(c, "jour", P.collecJour);
     }
-    villageSauver(j);
+    villageSauver(j); maisonSauver(j);
 }
 static void vieCharger(cJSON *j) {
     cJSON *o, *x;
@@ -923,7 +926,7 @@ static void vieCharger(cJSON *j) {
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "pris")) if (cJSON_IsString(o) && P.ncollecPris < 48) snprintf(P.collecPris[P.ncollecPris++], 40, "%s", o->valuestring);
         P.collecJour = (int)jnum(x, "jour", 0);
     }
-    villageChargerPartie(j);
+    villageChargerPartie(j); maisonCharger(j);
 }
 
 /* ---------------------------------------------------------------- dessin dans le monde */
@@ -969,7 +972,7 @@ static void vieDessinerObjet(Habitant *h, V3 p) {
     }
 }
 static void vieDessiner3D(void) {
-    vieInit(); villageDessiner3D();
+    vieInit(); villageDessiner3D(); maisonDessiner3D();
     for (int k = 0; k < NBRI; k++) if (!briPris(BRI[k].x, BRI[k].z)) {      /* les points brillants : un losange qui tourne et flotte, une lueur au sol */
         V3 c = CCAT[BRI[k].cat].coul, p = v3(BRI[k].x + .5f, hauteurSol(BRI[k].x + .5f, BRI[k].z + .5f), BRI[k].z + .5f);
         float t = TEMPS * 3 + k * 1.7f, pu = .5f + .5f * sinf(t);
@@ -994,7 +997,7 @@ static void vieDessiner2D(void) {
         float w = largeurTexte(b, 19 * ECH) + 30 * ECH; rectR(16 * ECH, ECR_H - 60 * ECH, w, 38 * ECH, 18 * ECH, C4(0xffe7c2, .94f));
         texte(b, 31 * ECH, ECR_H - 53 * ECH, 19 * ECH, C4(0x5a3a1c, 1));
     }
-    villageDessiner2D();
+    villageDessiner2D(); maisonDessiner2D();
     calinDessiner();
     if (V.choix && !M.nlignes) {           /* une question : comme celles des habitants (histoire.h) */
         boiteDialogue("");

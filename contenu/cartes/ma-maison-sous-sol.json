@@ -26,6 +26,48 @@
  "entrees": [],
  "habitants": [
   {
+   "nom": "Vitrine",
+   "x": 1.0,
+   "y": 0.0,
+   "vitrine": "insectes",
+   "id": 3
+  },
+  {
+   "nom": "Vitrine",
+   "x": 2.0,
+   "y": 0.0,
+   "vitrine": "pierres",
+   "id": 4
+  },
+  {
+   "nom": "Vitrine",
+   "x": 3.0,
+   "y": 0.0,
+   "vitrine": "coquillages",
+   "id": 5
+  },
+  {
+   "nom": "Vitrine",
+   "x": 4.0,
+   "y": 0.0,
+   "vitrine": "fossiles",
+   "id": 6
+  },
+  {
+   "nom": "Vitrine",
+   "x": 5.0,
+   "y": 0.0,
+   "vitrine": "fleurs",
+   "id": 7
+  },
+  {
+   "nom": "Vitrine",
+   "x": 6.0,
+   "y": 0.0,
+   "vitrine": "collection-1",
+   "id": 8
+  },
+  {
    "nom": "lumiere",
    "x": 4.0,
    "y": 3.0,

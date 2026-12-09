@@ -216,6 +216,8 @@ for nom in noms:
             if p.get('donne'): d['donne'] = p['donne']
             if p.get('terrain'): d['terrain'] = int(p['terrain'])      # l'établi d'un terrain du Village des Joueurs
             pnj.append(d)
+        elif o['type'] == 'vitrine':        # une vitrine de collection (source/maison.h)
+            pnj.append(commun(o, p, {'nom': o['name'] or 'Vitrine', 'x': x, 'y': y, 'vitrine': p.get('collection', '')}))
         elif o['type'] == 'lumiere':        # une lumière qui s'allume le soir (et dans les grottes)
             pnj.append(commun(o, p, {'nom': 'lumiere', 'x': x, 'y': y, 'lumiere': p.get('couleur', '#ffd890'),
                                      'rayon': int(p.get('rayon', 180)), 'vacille': bool(p.get('vacille'))}))

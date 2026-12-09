@@ -14,7 +14,9 @@
 enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE,
        HB_OBSTACLE, HB_SOURCE, HB_ROCHER, HB_MESSAGE, HB_SCENE, HB_LUMIERE,     /* ces 6 : comme les objets d'Animone 2D (monde.h « actionObjet ») */
        HB_ATELIER, HB_FILON,        /* la vie au village (vie.h) : cuisinière, établi ou machine à coudre (role) ; un filon à miner */
-       HB_BOITE };                  /* la boîte aux lettres d'un terrain du Village des Joueurs (village.h) */
+       HB_BOITE,                    /* la boîte aux lettres d'un terrain du Village des Joueurs (village.h) */
+       HB_VITRINE };                /* une vitrine de collection (maison.h) : role = la collection */
+static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
@@ -67,7 +69,7 @@ typedef struct {
     Mesh eau;
     Bloc blocs[MAX_BLOCS]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
-    int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
+    int interieur; V3 mur, mur2; int murMotif; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
     char meteos[100], meteoDate[48], meteo[16]; int brillants;
     int ranch;                                /* le ranch : les Animones qui y vivent s'y promènent (vie.h) */
     Parcelle parc[MAX_PARC]; int nparc; Enclos encl[MAX_ENCLOS]; int nencl;   /* le jardin et les enclos (village.h) */
@@ -335,7 +337,8 @@ static int estPorte(int k, int i) {
     return 0;
 }
 static void construireMurs(void) {
-    V3 plinthe = vmul(C.mur, .6f), haut = vmul(C.mur, .85f);
+    /* murMotif (la maison, maison.h) : 0 uni, 1 des rayures, 2 un lambris en bas, 3 une frise */
+    V3 plinthe = vmul(C.mur, .6f), haut = C.murMotif ? C.mur2 : vmul(C.mur, .85f);
     for (int k = 0; k < 4; k++) {
         Constr c = {0}; int n = k < 2 ? C.L : C.H;
         for (int i = -1; i <= n; i++) {
@@ -344,7 +347,13 @@ static void construireMurs(void) {
             int porte = i >= 0 && i < n && estPorte(k, i);
             #define MORCEAU(y0, y1, col) cBoite(&c, transfo(v3(centre.x, ((y0) + (y1)) / 2, centre.z), v3(0, 0, 0), v3(demi.x, ((y1) - (y0)) / 2, demi.z)), col, 0)
             if (porte) { MORCEAU(1.5f, 2.2f, C.mur); continue; }   /* au-dessus de la porte */
-            MORCEAU(-.4f, .12f, plinthe); MORCEAU(.12f, 1.9f, C.mur); MORCEAU(1.9f, 2.2f, haut);
+            MORCEAU(-.4f, .12f, plinthe); MORCEAU(1.9f, 2.2f, haut);
+            if (C.murMotif == 1) for (int b = 0; b < 4; b++) {          /* 4 bandes verticales par mètre */
+                V3 cb = k < 2 ? v3(centre.x - .375f + b * .25f, 1.01f, centre.z) : v3(centre.x, 1.01f, centre.z - .375f + b * .25f);
+                cBoite(&c, transfo(cb, v3(0, 0, 0), k < 2 ? v3(.125f, .89f, demi.z) : v3(demi.x, .89f, .125f)), b & 1 ? C.mur2 : C.mur, 0); }
+            else if (C.murMotif == 2) { MORCEAU(.12f, .9f, C.mur2); MORCEAU(.9f, 1.9f, C.mur); }
+            else if (C.murMotif == 3) { MORCEAU(.12f, 1.3f, C.mur); MORCEAU(1.3f, 1.45f, C.mur2); MORCEAU(1.45f, 1.9f, C.mur); }
+            else MORCEAU(.12f, 1.9f, C.mur);
             #undef MORCEAU
         }
         C.murs[k] = envoyer(&c);
@@ -393,6 +402,7 @@ static int carteCharger(const char *id) {
         else if (!strncmp(t, "sapin", 5) || !strcmp(t, "statue") || !strcmp(t, "colonne")) C.haut[y][x] = 45;
         else if (C.bloque[y][x]) C.haut[y][x] = 8;
     }
+    if (C.maison) maisonStyleCarte();      /* la maison : le sol et les murs choisis (maison.h) */
     Constr cd = {0};
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) decorPiece(&cd, types[y][x], x, y, types);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
@@ -459,9 +469,9 @@ static int carteCharger(const char *id) {
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "rocher")) ? HB_ROCHER : cJSON_IsTrue(cJSON_GetObjectItem(o, "message")) ? HB_MESSAGE
                  : cJSON_GetObjectItem(o, "scene") ? HB_SCENE : cJSON_GetObjectItem(o, "lumiere") ? HB_LUMIERE
                  : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON
-                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : HB_PNJ;
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE : HB_PNJ;
         h->terrain = (int)jnum(o, "terrain", 0);
-        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : "role", ""));
+        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_VITRINE ? "vitrine" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);

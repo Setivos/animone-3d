@@ -311,3 +311,16 @@ du NAS, chacun avec sa maison, son panneau, sa boîte aux lettres, son jardin, s
 API : `POST /api/jeu/quartier|quartier_choisir|quartier_lettre|quartier_releve` (`donnees/quartier.json`, lettres dans la partie
 du destinataire). Cartes : `tools/convertir_cartes.py --vallee` (parcelles, enclos, boîtes, terrains). Scénario : étape 62
 (sans NAS, `VQ.essai`), captures `69a` à `69e` ; avec le NAS : `tools/test_pc.sh enligne`, captures `84` et `85`.
+
+### Décorer sa maison (zone 1, étape 4)
+
+Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets Meubles, Sol, Murs ; Y passe de l'un à l'autre) :
+- **Meubles** : les objets « meuble » du sac (148, en 5 styles : standard, Noël, Asie, rustique, moderne) se posent sur une case
+  libre (A, ou toucher la case deux fois) et se rangent dans le sac de la même façon. Ils bloquent leur case (sauf tapis et
+  coussins), chaque étage a les siens. L'image vient du nom (`meuble-<sorte>-<style>`), dessinée par `mobilier()` (decors.h).
+- **Sol et murs** (`maison.json`, copié par `tools/copier_histoire.py`) : gratuits, sur toute la maison ; les murs ont deux
+  couleurs et un motif (uni, rayures, lambris, frise).
+- **Vitrines** du sous-sol (objets « vitrine » des cartes) : les trouvailles d'une collection, exposées.
+- En **visite**, on voit la maison d'un voisin telle qu'il l'a décorée (le NAS la donne avec le village).
+Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
+captures `71a` à `71d` (et `69e` : la maison de Zoé).

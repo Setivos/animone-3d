@@ -1,6 +1,9 @@
 /* jeu.h — la partie : l'équipe d'Animones, les Bulles, où l'on est ; la sauvegarde (sauvegarde.json) */
 #pragma once
 
+/* un meuble posé dans la maison (maison.h) : l'objet du sac, sa case, sa carte (« » : le rez-de-chaussée, comme Animone 2D) */
+#define MAX_MEUBLES 64
+typedef struct { char id[40]; int x, z; char carte[32]; } Meuble;
 typedef struct {
     int esp, niv, xp, pv, pvmax, atq, def, vit;
     int att[4], natt;
@@ -38,6 +41,9 @@ typedef struct {
     /* le Village des Joueurs et le jardin (village.h) */
     int terrain, champs;                                   /* mon terrain (1 à 15, 0 : aucun) ; mes parcelles achetées */
     struct { char ou[48], plante[24]; int etape, arrose; double t; } jardin[40]; int njardin;   /* ce qui pousse : « <carte>:<id> » */
+    /* la maison (maison.h) : les meubles posés, le sol et les murs choisis */
+    Meuble meubles[MAX_MEUBLES]; int nmeubles;
+    char maisonSol[32], maisonMur[32];
 } Partie;
 static Partie P;
 
