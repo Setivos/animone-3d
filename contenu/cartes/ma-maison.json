@@ -1,0 +1,169 @@
+{
+ "nom": "Ma maison",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "aaaaaaaa",
+  "aaaAaaaa",
+  "aaAaAaaa",
+  "aaaAaaaa",
+  "aaaaaaaa",
+  "aaaBaaaa"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 7,
+   "y": 0
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 0.0,
+   "coffre": true,
+   "donne": "meuble-plante:1",
+   "texte": [
+    "Un cadeau de bienvenue : une plante verte !",
+    "Ouvre le menu et choisis « Décorer » pour la poser où tu veux."
+   ],
+   "id": 2
+  },
+  {
+   "nom": "lumiere",
+   "x": 1.0,
+   "y": 1.0,
+   "lumiere": "#ffcf8a",
+   "rayon": 260,
+   "vacille": true,
+   "id": 3
+  },
+  {
+   "nom": "cuisine",
+   "x": 4.0,
+   "y": 0.0,
+   "id": 4,
+   "atelier": "cuisine"
+  },
+  {
+   "nom": "Architecte Bâtisse",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "..."
+   ],
+   "id": 7,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "maison-etage & maison-sous-sol"
+     },
+     "texte": "Ta maison est magnifique ! Trois étages de bonheur.|Décore-les tous : le menu, puis « Décorer »."
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Je suis l'Architecte Bâtisse. Ta maison est un peu petite, non ?",
+     "question": "Qu'est-ce qu'on construit ?",
+     "reponses": [
+      {
+       "texte": "Un étage (30 000)",
+       "dit": "Un bel étage, avec de la place pour tes meubles et ta machine à coudre !",
+       "actions": [
+        {
+         "type": "payer",
+         "nombre": 30000,
+         "refus": "Il me faut 30 000 pièces pour l'étage. Reviens quand tu les auras !"
+        },
+        {
+         "type": "drapeau",
+         "drapeau": "maison-etage"
+        }
+       ]
+      },
+      {
+       "texte": "Un sous-sol (20 000)",
+       "dit": "Un sous-sol tout en pierre, parfait pour exposer tes collections dans des vitrines !",
+       "actions": [
+        {
+         "type": "payer",
+         "nombre": 20000,
+         "refus": "Il me faut 20 000 pièces pour le sous-sol. Reviens quand tu les auras !"
+        },
+        {
+         "type": "drapeau",
+         "drapeau": "maison-sous-sol"
+        }
+       ]
+      },
+      {
+       "texte": "Rien pour l'instant",
+       "dit": "Je reste là si tu changes d'avis !"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "village-joueurs",
+   "vx": 44,
+   "vy": 5,
+   "porte": "y+"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "carte": "ma-maison-etage",
+   "vx": 1,
+   "vy": 5,
+   "si": "maison-etage"
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "carte": "ma-maison-sous-sol",
+   "vx": 7,
+   "vy": 5,
+   "si": "maison-sous-sol"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8f1ff",
+ "maison": true
+}

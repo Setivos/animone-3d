@@ -2,15 +2,19 @@
 #pragma once
 
 #define MAX_DECOR 600
-#define MAX_PNJ 24
-#define MAX_PASS 12
+#define MAX_PNJ 64
+#define MAX_PASS 24
 #define MAX_RENC 12
-#define CARTE_MAX 64
+#define CARTE_MAX 96
+#define MAX_BLOCS 160
+#define MAX_PARC 320           /* les parcelles de jardin (le Village des Joueurs en a 300) */
+#define MAX_ENCLOS 16
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 /* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
 enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE,
        HB_OBSTACLE, HB_SOURCE, HB_ROCHER, HB_MESSAGE, HB_SCENE, HB_LUMIERE,     /* ces 6 : comme les objets d'Animone 2D (monde.h « actionObjet ») */
-       HB_ATELIER, HB_FILON };      /* la vie au village (vie.h) : cuisinière, établi ou machine à coudre (role) ; un filon à miner */
+       HB_ATELIER, HB_FILON,        /* la vie au village (vie.h) : cuisinière, établi ou machine à coudre (role) ; un filon à miner */
+       HB_BOITE };                  /* la boîte aux lettres d'un terrain du Village des Joueurs (village.h) */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
@@ -26,6 +30,7 @@ typedef struct {
     V3 lum; float rayon; int vacille;        /* une lumière : sa couleur */
     int rx0, rz0; float poussee;             /* un rocher : sa case de départ ; la poussée du joueur contre lui */
     char role[16];                           /* « ranch » (la fermière), « pension » ; un atelier : « cuisine », « etabli », « couture » */
+    int terrain;                             /* au Village des Joueurs : le terrain (1 à 15) de ce panneau, de cette boîte, de cet établi */
 } Habitant;
 /* les obstacles : la sorte, le type d'Animone qui sait faire (comme Animone 2D, carte.h « OBST ») */
 static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
@@ -43,7 +48,9 @@ static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
 };
 #define NOBST ((int)(sizeof OBST / sizeof OBST[0]))
 static int obstSorte(const char *id) { for (int i = 0; i < NOBST; i++) if (!strcmp(OBST[i].id, id)) return i; return 0; }
-typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; } Passage;
+typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; int terrain; char si[48]; } Passage;   /* terrain : la porte d'une maison du village ; si : fermé tant que c'est faux */
+typedef struct { int id, x, y, terrain, rang; } Parcelle;                        /* une parcelle de jardin (village.h) */
+typedef struct { int id, x, y, terrain, x0, y0, x1, y1; } Enclos;               /* l'enclos d'un terrain : son portillon, son pré */
 typedef struct { int esp, min, max, poids, moment; char date[24]; } Rencontre;   /* moment : RM_JOUR… (comme Animone 2D) ; date : « 10-25..11-02 » */
 enum { RM_TOUJOURS, RM_JOUR, RM_NUIT, RM_PLUIE, RM_NEIGE, RM_PECHE, RM_RARE, RM_DATE };
 static const char *RM_NOMS[7] = {"", "jour", "nuit", "pluie", "neige", "eau", "rare"};
@@ -58,11 +65,13 @@ typedef struct {
     int prom[12], nprom;                 /* les Animones en liberté qui se promènent (« promeneurs », voir promeneurs.h) */
     float departX, departZ; int aDepart;
     Mesh eau;
-    Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
+    Bloc blocs[MAX_BLOCS]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
     char meteos[100], meteoDate[48], meteo[16]; int brillants;
     int ranch;                                /* le ranch : les Animones qui y vivent s'y promènent (vie.h) */
+    Parcelle parc[MAX_PARC]; int nparc; Enclos encl[MAX_ENCLOS]; int nencl;   /* le jardin et les enclos (village.h) */
+    int maison;                               /* une pièce de ma maison (en visite : celle d'un voisin) */
     int sombre;                               /* une grotte toute noire : il faut un Animone Flamme ou Étincelle qui éclaire */   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
 } Carte;
 static Carte C;
@@ -357,7 +366,7 @@ static int carteCharger(const char *id) {
     snprintf(C.meteos, sizeof C.meteos, "%s", jstr(j, "meteo", "")); snprintf(C.meteoDate, sizeof C.meteoDate, "%s", jstr(j, "meteoDate", ""));
     C.brillants = (int)jnum(j, "brillants", 200); if (C.brillants < 1) C.brillants = 1;
     C.sombre = cJSON_IsTrue(cJSON_GetObjectItem(j, "sombre"));
-    C.ranch = cJSON_IsTrue(cJSON_GetObjectItem(j, "ranch"));
+    C.ranch = cJSON_IsTrue(cJSON_GetObjectItem(j, "ranch")); C.maison = cJSON_IsTrue(cJSON_GetObjectItem(j, "maison"));
     meteoMaj();
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
@@ -434,7 +443,7 @@ static int carteCharger(const char *id) {
     /* le décor rejoint le terrain, puis tout est découpé en blocs */
     for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * 10; cPoint(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
     free(cd.v);
-    C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, 64, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
+    C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     C.eau = envoyer(&ce);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (C.npnj < MAX_PNJ) {
         Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
@@ -449,7 +458,9 @@ static int carteCharger(const char *id) {
                  : cJSON_GetObjectItem(o, "obstacle") ? HB_OBSTACLE : cJSON_IsTrue(cJSON_GetObjectItem(o, "source")) ? HB_SOURCE
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "rocher")) ? HB_ROCHER : cJSON_IsTrue(cJSON_GetObjectItem(o, "message")) ? HB_MESSAGE
                  : cJSON_GetObjectItem(o, "scene") ? HB_SCENE : cJSON_GetObjectItem(o, "lumiere") ? HB_LUMIERE
-                 : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON : HB_PNJ;
+                 : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : HB_PNJ;
+        h->terrain = (int)jnum(o, "terrain", 0);
         snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
@@ -477,7 +488,17 @@ static int carteCharger(const char *id) {
         Passage *p = &C.pass[C.npass++];
         p->x = (int)jnum(o, "x", 0); p->y = (int)jnum(o, "y", 0); p->vx = (int)jnum(o, "vx", 0); p->vy = (int)jnum(o, "vy", 0);
         snprintf(p->carte, sizeof p->carte, "%s", jstr(o, "carte", "")); snprintf(p->porte, sizeof p->porte, "%s", jstr(o, "porte", ""));
+        p->terrain = (int)jnum(o, "terrain", 0); snprintf(p->si, sizeof p->si, "%s", jstr(o, "si", ""));
         if (p->x >= 0 && p->y >= 0 && p->x < C.L && p->y < C.H) C.bloque[p->y][p->x] = 0;
+    }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "parcelles")) if (C.nparc < MAX_PARC) {
+        Parcelle *q = &C.parc[C.nparc++];
+        q->id = (int)jnum(o, "id", C.nparc); q->x = (int)jnum(o, "x", 0); q->y = (int)jnum(o, "y", 0); q->terrain = (int)jnum(o, "terrain", 0); q->rang = (int)jnum(o, "rang", 0);
+    }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "enclos")) if (C.nencl < MAX_ENCLOS) {
+        Enclos *e = &C.encl[C.nencl++];
+        e->id = (int)jnum(o, "id", 0); e->x = (int)jnum(o, "x", 0); e->y = (int)jnum(o, "y", 0); e->terrain = (int)jnum(o, "terrain", 0);
+        e->x0 = (int)jnum(o, "x0", e->x); e->y0 = (int)jnum(o, "y0", e->y); e->x1 = (int)jnum(o, "x1", e->x0); e->y1 = (int)jnum(o, "y1", e->y0);
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "rencontres")) if (C.nrenc < MAX_RENC) {
         int e = espIdx(jstr(o, "animone", "")); if (e < 0) continue;

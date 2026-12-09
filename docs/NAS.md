@@ -51,6 +51,8 @@ le jeu ne prend pas sa copie (sinon il aurait de vieilles cartes) et l'écran **
 « Jouer en ligne » (écran titre du jeu) range les parties dans `donnees/parties/`, à côté de `serveur3d.py` (un fichier par
 partie : son nom, son code à 4 chiffres haché, la sauvegarde). Ce dossier n'est jamais touché par les mises à jour ; pour le
 sauvegarder, copier `/volume1/docker/animone3d/donnees/`. Une partie oubliée : supprimer son fichier.
+Le **Village des Joueurs** garde qui habite quel terrain dans `donnees/quartier.json` (une partie supprimée libère son
+terrain) ; les lettres et cadeaux attendent dans la partie de leur destinataire jusqu'à ce qu'il ouvre sa boîte aux lettres.
 
 ## Changer le contenu
 

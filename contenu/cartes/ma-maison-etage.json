@@ -1,0 +1,74 @@
+{
+ "nom": "Ma maison — l'étage",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "aaaaaaaaa",
+  "aaaaaaaaa",
+  "aaaaaaaaa",
+  "aaaaaaaaa",
+  "aaaaaaaaa",
+  "aaaaaaaaa",
+  "aaaaaaaaa"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [],
+ "decors": {},
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Machine à coudre",
+   "x": 4.0,
+   "y": 0.0,
+   "id": 3,
+   "atelier": "couture"
+  },
+  {
+   "nom": "lumiere",
+   "x": 4.0,
+   "y": 3.0,
+   "lumiere": "#ffd8e8",
+   "rayon": 260,
+   "vacille": false,
+   "id": 4
+  },
+  {
+   "nom": "Panneau",
+   "x": 2.0,
+   "y": 5.0,
+   "panneau": true,
+   "texte": [
+    "L'étage ! Décore-le comme tu veux (menu → Décorer).",
+    "La machine à coudre fait des tenues et des objets en tissu."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 1,
+   "y": 6,
+   "carte": "ma-maison",
+   "vx": 6,
+   "vy": 2
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  1.0,
+  5.0
+ ],
+ "interieur": true,
+ "mur": "#fff0f6",
+ "maison": true
+}

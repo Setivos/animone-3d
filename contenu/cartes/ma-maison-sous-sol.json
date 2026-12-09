@@ -1,0 +1,57 @@
+{
+ "nom": "Ma maison — le sous-sol",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "AAAAAAAAA",
+  "AAAAAAAAA",
+  "AAAAAAAAA",
+  "AAAAAAAAA",
+  "AAAAAAAAA",
+  "AAAAAAAAA",
+  "AAAAAAAAA"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [],
+ "decors": {},
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "lumiere",
+   "x": 4.0,
+   "y": 3.0,
+   "lumiere": "#ffe8c0",
+   "rayon": 300,
+   "vacille": true,
+   "id": 9
+  }
+ ],
+ "passages": [
+  {
+   "x": 7,
+   "y": 6,
+   "carte": "ma-maison",
+   "vx": 2,
+   "vy": 2
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  7.0,
+  5.0
+ ],
+ "interieur": true,
+ "mur": "#d8d0c8",
+ "maison": true
+}

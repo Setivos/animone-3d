@@ -61,6 +61,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   œufs (`vieCase` à chaque case), ateliers `HB_ATELIER` et filons `HB_FILON`, plats (`platBonus(EP_…)` dans combat.h et la marche),
   compétences, collections ; pages du menu `PG_VIE`… (`vieLignes` / `vieMajPage` / `vieDessinerPage`). Rôle d'un habitant : `role`.
   Étape 61 du scénario.
+- Village des Joueurs (zone 1, étape 4) : `source/village.h` (inclus après vie.h) : terrains (`VQ.t`, vus du NAS par
+  `/api/jeu/quartier*` de serveur3d.py, `donnees/quartier.json`), parcelles `C.parc` et enclos `C.encl` des cartes (écrits par
+  `convertir_cartes.py`), boîtes `HB_BOITE`, portes `Passage.terrain` / `Passage.si` (`villagePassage`, monde.h), jardin
+  `P.jardin` (« <carte>:<id> »), enclos = écran du ranch avec `RVAL = 2`. Sans NAS : `VQ.essai` (tests). Étape 62, et
+  `tools/test_pc.sh enligne` (Zoé au terrain 2).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

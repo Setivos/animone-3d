@@ -559,11 +559,120 @@ def jeu_api(quoi, d):
                 if pid in (r['j1'], r['j2']) and r['etat'] == 'encours':
                     r['etat'] = 'annule'; r['raison'] = '%s a quitté le jeu.' % p['nom']
             return {'ok': 1}
+        if quoi.startswith('quartier'):
+            pid, p = _session(d)
+            return _quartier_api(quoi, d, pid, p)
         if quoi in ('defi', 'defi_repondre', 'combat', 'troc'):
             pid, p = _session(d)
             if pid in _presence:
                 _presence[pid]['t'] = maintenant          # pendant un combat ou un échange, il reste « en ligne »
             return _rencontre_api(quoi, d, pid, p, maintenant)
+    raise JeuErreur('introuvable')
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Le Village des Joueurs (zone 1, étape 4, comme Animone 2D) : 15 terrains partagés entre les parties de ce NAS.
+# donnees/quartier.json garde qui a quel terrain ; ce que les voisins voient (le jardin, l'enclos) vient de la sauvegarde
+# de chacun. Les lettres (un mot, un cadeau) attendent dans la partie du destinataire (« boite ») jusqu'à ce qu'il ouvre
+# sa boîte aux lettres.
+NB_TERRAINS = 15
+
+
+def quartier_lire():
+    try:
+        with open(os.path.join(DONNEES, 'quartier.json'), encoding='utf-8') as f:
+            q = json.load(f)
+    except (OSError, ValueError):
+        q = {}
+    if not isinstance(q.get('terrains'), dict):
+        q['terrains'] = {}
+    for t, pid in list(q['terrains'].items()):          # une partie effacée libère son terrain
+        if not os.path.exists(os.path.join(PARTIES, str(pid) + '.json')):
+            del q['terrains'][t]
+    return q
+
+
+def quartier_ecrire(q):
+    os.makedirs(DONNEES, exist_ok=True)
+    c = os.path.join(DONNEES, 'quartier.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(q, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def _quartier_vue(pid):
+    """Ce que le jeu voit du village : chaque terrain, qui y habite, son jardin et son enclos."""
+    q = quartier_lire(); out = []
+    for t in range(1, NB_TERRAINS + 1):
+        qui = q['terrains'].get(str(t))
+        if not qui:
+            out.append({'n': t, 'libre': 1}); continue
+        try:
+            o = partie_lire(qui)
+        except JeuErreur:
+            out.append({'n': t, 'libre': 1}); continue
+        s = o.get('partie') or {}
+        jardin = [{'ou': str(j.get('ou', ''))[:48], 'plante': str(j.get('plante', ''))[:24], 'etape': int(_nombre(j.get('etape'), 0, 3))}
+                  for j in (s.get('jardin') or []) if isinstance(j, dict) and str(j.get('ou', '')).startswith('village-joueurs:')][:24]
+        enclos = [{'animone': str(m.get('animone', ''))[:31], 'brillant': 1 if m.get('brillant') else 0}
+                  for m in (s.get('reserve') or []) if isinstance(m, dict) and m.get('ranch') == 2][:6]
+        e = {'n': t, 'id': qui, 'nom': o.get('nom', '?'), 'champs': int(_nombre(s.get('champs'), 0, 20)), 'jardin': jardin, 'enclos': enclos}
+        if qui == pid:
+            e['moi'] = 1; e['lettres'] = len(o.get('boite') or [])
+        out.append(e)
+    return {'terrains': out}
+
+
+def _objets_connus():
+    try:
+        with open(os.path.join(RACINE, 'objets.json'), encoding='utf-8') as f:
+            return {o.get('id') for o in json.load(f).get('objets', [])}
+    except (OSError, ValueError):
+        return set()
+
+
+def _quartier_api(quoi, d, pid, p):
+    if quoi == 'quartier':
+        return _quartier_vue(pid)
+    if quoi == 'quartier_choisir':        # prendre un terrain libre (on quitte l'ancien)
+        t = int(_nombre(d.get('terrain'), 0, NB_TERRAINS))
+        if not t:
+            raise JeuErreur("Ce terrain n'existe pas.")
+        q = quartier_lire(); pris = q['terrains'].get(str(t))
+        if pris and pris != pid:
+            try:
+                nom = partie_lire(pris).get('nom', '?')
+            except JeuErreur:
+                nom = '?'
+            raise JeuErreur('Ce terrain est déjà à %s.' % nom)
+        for k in [k for k, v in q['terrains'].items() if v == pid]:
+            del q['terrains'][k]
+        q['terrains'][str(t)] = pid; quartier_ecrire(q)
+        journal('Village des Joueurs : %s prend le terrain %d' % (p.get('nom', '?'), t))
+        return _quartier_vue(pid)
+    if quoi == 'quartier_lettre':         # un mot (et un cadeau, si on veut) dans la boîte d'un voisin
+        t = int(_nombre(d.get('terrain'), 0, NB_TERRAINS))
+        texte = ' '.join(str(d.get('texte', '') or '').split())[:120]
+        oid = str(d.get('objet', '') or '')[:31]
+        if oid and oid not in _objets_connus():
+            raise JeuErreur('Cadeau inconnu.')
+        if not texte and not oid:
+            raise JeuErreur('La lettre est vide.')
+        qui = quartier_lire()['terrains'].get(str(t))
+        if not qui:
+            raise JeuErreur("Personne n'habite ici.")
+        if qui == pid:
+            raise JeuErreur("C'est ta propre boîte aux lettres !")
+        o = partie_lire(qui); boite = o.setdefault('boite', [])
+        if len(boite) >= 30:
+            raise JeuErreur('Sa boîte aux lettres est pleine !')
+        boite.append({'de': p.get('nom', '?'), 'texte': texte, 'objet': oid, 'n': 1 if oid else 0, 't': int(time.time())})
+        partie_ecrire(qui, o)
+        return {'ok': 1}
+    if quoi == 'quartier_releve':         # ouvrir sa boîte : on reçoit tout, elle se vide
+        lettres = p.get('boite') or []
+        p['boite'] = []; partie_ecrire(pid, p)
+        return {'lettres': lettres}
     raise JeuErreur('introuvable')
 
 

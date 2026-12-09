@@ -1092,6 +1092,14 @@
    "carte": "arene-village-sakura",
    "vx": 4,
    "vy": 11
+  },
+  {
+   "x": 3,
+   "y": 15,
+   "carte": "village-joueurs",
+   "vx": 44,
+   "vy": 1,
+   "si": "ronchon-pagode"
   }
  ],
  "ambiance": "jour",

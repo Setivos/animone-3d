@@ -1,0 +1,170 @@
+{
+ "nom": "La serre du village",
+ "largeur": 10,
+ "hauteur": 8,
+ "sol": [
+  "aaaaaaaaaa",
+  "aaaaaaaaaa",
+  "aaaaaaaaaa",
+  "aaaaaaaaaa",
+  "aaaaaaaaaa",
+  "aaaaaaaaaa",
+  "aaaaaaaaaa",
+  "aaaaaaaaaa"
+ ],
+ "hauteurs": [
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111"
+ ],
+ "decor": [],
+ "decors": {},
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Pommier doré",
+   "x": 9.0,
+   "y": 2.0,
+   "arbuste": true,
+   "donne": "pomme-doree:2",
+   "texte": [
+    "Un arbre fruitier : il donne des fruits chaque jour."
+   ],
+   "id": 11
+  },
+  {
+   "nom": "Poirier de lune",
+   "x": 9.0,
+   "y": 4.0,
+   "arbuste": true,
+   "donne": "poire-lune:2",
+   "texte": [
+    "Un arbre fruitier : il donne des fruits chaque jour."
+   ],
+   "id": 12
+  },
+  {
+   "nom": "Pêcher rose",
+   "x": 0.0,
+   "y": 2.0,
+   "arbuste": true,
+   "donne": "peche-rose:2",
+   "texte": [
+    "Un arbre fruitier : il donne des fruits chaque jour."
+   ],
+   "id": 13
+  },
+  {
+   "nom": "Cerisier givré",
+   "x": 0.0,
+   "y": 4.0,
+   "arbuste": true,
+   "donne": "cerise-givree:2",
+   "texte": [
+    "Un arbre fruitier : il donne des fruits chaque jour."
+   ],
+   "id": 14
+  },
+  {
+   "nom": "Panneau",
+   "x": 4.0,
+   "y": 6.0,
+   "panneau": true,
+   "texte": [
+    "La serre du village : ici, tout pousse en toute saison !",
+    "Les arbres fruitiers donnent des fruits chaque jour. Chaque joueur a ses propres parcelles."
+   ]
+  },
+  {
+   "nom": "lumiere",
+   "x": 5.0,
+   "y": 3.0,
+   "lumiere": "#fff8d0",
+   "rayon": 320,
+   "vacille": false,
+   "id": 16
+  }
+ ],
+ "passages": [
+  {
+   "x": 5,
+   "y": 7,
+   "carte": "village-joueurs",
+   "vx": 41,
+   "vy": 8
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  5.0,
+  6.0
+ ],
+ "interieur": true,
+ "mur": "#e8ffe8",
+ "parcelles": [
+  {
+   "id": 3,
+   "x": 1,
+   "y": 1,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 4,
+   "x": 3,
+   "y": 1,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 5,
+   "x": 5,
+   "y": 1,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 6,
+   "x": 7,
+   "y": 1,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 7,
+   "x": 1,
+   "y": 3,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 8,
+   "x": 3,
+   "y": 3,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 9,
+   "x": 5,
+   "y": 3,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 10,
+   "x": 7,
+   "y": 3,
+   "terrain": 0,
+   "rang": 0
+  }
+ ]
+}
