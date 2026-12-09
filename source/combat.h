@@ -2,17 +2,18 @@
 #pragma once
 
 enum { B_INTRO, B_MENU, B_ATTAQUES, B_EQUIPE, B_SUITE, B_FIN, B_OUBLIER, B_ATTENTE };   /* B_ATTENTE : le coup de l'autre joueur (en ligne) */
-enum { EV_MSG, EV_ATT, EV_PV, EV_KO, EV_BULLE, EV_SECOUE, EV_PRIS, EV_RATE, EV_CHANGE, EV_FIN, EV_CHOISIR, EV_COUP, EV_ETAT, EV_ENVOI, EV_INTIM, EV_APPREND };
+enum { EV_MSG, EV_ATT, EV_PV, EV_KO, EV_BULLE, EV_SECOUE, EV_PRIS, EV_RATE, EV_CHANGE, EV_FIN, EV_CHOISIR, EV_COUP, EV_ETAT, EV_ENVOI, EV_INTIM, EV_APPREND,
+       EV_ALLIE, EV_CIBLE };   /* à deux contre un : l'allié envoie un Animone ; qui l'adversaire vise */
 typedef struct { int type, cote, val; char txt[160]; } Ev;
 static struct {
     Mon sauvage; int moi;                  /* moi = l'index dans l'équipe */
     int etat, sel, selEq;
     Ev ev[48]; int nev, iev; float tev;    /* la file des choses à montrer */
-    float pvAff[2], pvCible[2];            /* les barres de PV, qui descendent doucement */
-    int mods[2][3];                        /* attaque, défense, vitesse : crans (0 à -4, comme dans Animone 2D) */
-    float t, intro, koT[2], bulleT, secoue; int bulleVisible, pris, issue;  /* issue : 0 en cours, 1 gagné, 2 perdu, 3 fui, 4 attrapé */
+    float pvAff[3], pvCible[3];            /* les barres de PV, qui descendent doucement (côté 2 : l'allié, à deux contre un) */
+    int mods[3][3];                        /* attaque, défense, vitesse : crans (0 à -4, comme dans Animone 2D) */
+    float t, intro, koT[3], bulleT, secoue; int bulleVisible, pris, issue;  /* issue : 0 en cours, 1 gagné, 2 perdu, 3 fui, 4 attrapé */
     int attCote, attType; float attT; int coupJoue;
-    Lecteur lect[2];                       /* les animations des deux Animones */
+    Lecteur lect[3];                       /* les animations des Animones */
     Mesh arene; Mesh bulle;
     char attFx[20]; int attPuis;                        /* l'effet visuel de l'attaque en cours (effets.h) */
     float tremble;                         /* l'écran qui tremble (un coup fort) */
@@ -23,10 +24,14 @@ static struct {
     cJSON *met;                            /* la météo du combat (combat.json → meteo), NULL par beau temps */
     int appQui, appAtt;                    /* une 5e attaque à apprendre : qui (index dans l'équipe), laquelle ; B_OUBLIER pour choisir */
     int pvp;                               /* contre un autre joueur (en_ligne.h) : 1 = on calcule les tours, 2 = on rejoue ceux de l'autre */
+    int coop;                              /* à deux contre un (avec B.pvp pour qui calcule) : l'allié est le côté 2 */
+    Mon allie, allies[6]; int nallie, iallie; char allieNom[20]; int horsJeu[3];   /* son équipe, celui en jeu ; horsJeu : plus d'Animone */
+    int cible, attCible;                   /* qui l'adversaire vise (0 ou 2) : au calcul, et pour l'attaque qu'on montre */
 } B;
+#define ADV(c) ((c) == 1 ? B.cible : 1)     /* la cible de ce côté (sans allié : 0 et 1 face à face) */
 /* le combat contre un autre joueur (en_ligne.h) */
 static void pvpChoisir(int att, int chg); static void pvpAttente(float dt); static void pvpFinir(void); static void pvpApresKO(void);
-static void pvpFinEvenements(void); static void pvpAbandon(void); static const char *pvpNomJoueur(void);
+static void pvpFinEvenements(void); static void pvpAbandon(void); static const char *pvpNomJoueur(void); static void coopFinir(void);
 /* ---------------------------------------------------------------- la difficulté et la météo (combat.json, copie d'Animone 2D) */
 enum { DIFF_FACILE, DIFF_NORMAL, DIFF_DEFI, DIFF_N };
 static const char *DIFF_NOMS[DIFF_N] = {"Facile", "Normal", "Défi"};
@@ -72,9 +77,9 @@ static float vitesse(int cote) { Mon *m = bMon(cote); return m->vit * facteur(B.
 static void entree(int cote) {
     Mon *m = bMon(cote); if (m->pv <= 0 || talent(m) != T_INTIMIDANT) return;
     char a[64], b[64]; snprintf(a, sizeof a, "%s", cote ? ESP[m->esp].nom : m->surnom);
-    if (B.pvp && B.mods[!cote][0] > -4) B.mods[!cote][0]--;      /* en ligne : compté tout de suite (le tour se calcule chez un seul joueur) */
+    if (B.pvp && B.mods[ADV(cote)][0] > -4) B.mods[ADV(cote)][0]--;      /* en ligne : compté tout de suite (le tour se calcule chez un seul joueur) */
     if (B.pvp) bNom(cote, a, sizeof a);
-    evAjout(EV_INTIM, !cote, 0, NULL); evMsg("%s intimide %s : son attaque baisse !", a, bNom(!cote, b, sizeof b));
+    evAjout(EV_INTIM, ADV(cote), 0, NULL); evMsg("%s intimide %s : son attaque baisse !", a, bNom(ADV(cote), b, sizeof b));
 }
 /* l'animation d'une attaque : de statut (sans puissance), à distance (les types qui lancent quelque chose), physique */
 static const char *animAttaque(const Attaque *a) {
@@ -85,9 +90,11 @@ static const char *animAttaque(const Attaque *a) {
 }
 static Modele *bModele(int cote);
 
-static Mon *bMon(int cote) { return cote ? &B.sauvage : &P.equipe[B.moi]; }
+static Mon *bMon(int cote) { return cote == 2 ? &B.allie : cote ? &B.sauvage : &P.equipe[B.moi]; }
 static const char *bNom(int cote, char *b, int n) {
-    if (B.pvp) { if (cote) snprintf(b, n, "%s de %s", B.sauvage.surnom, B.nomDr); else snprintf(b, n, "%s de %s", P.equipe[B.moi].surnom, pvpNomJoueur()); return b; }
+    if (cote == 2) { snprintf(b, n, "%s de %s", B.allie.surnom, B.allieNom); return b; }
+    if (B.pvp && !B.coop) { if (cote) snprintf(b, n, "%s de %s", B.sauvage.surnom, B.nomDr); else snprintf(b, n, "%s de %s", P.equipe[B.moi].surnom, pvpNomJoueur()); return b; }
+    if (B.coop && !cote) { snprintf(b, n, "%s de %s", P.equipe[B.moi].surnom, pvpNomJoueur()); return b; }
     if (cote && B.dresseur) snprintf(b, n, "%s de %s", ESP[B.sauvage.esp].nom, B.nomDr);   /* l'Animone d'un dresseur n'est pas sauvage */
     else if (cote) snprintf(b, n, "%s sauvage", ESP[B.sauvage.esp].nom); else snprintf(b, n, "%s", P.equipe[B.moi].surnom);
     return b;
@@ -176,9 +183,9 @@ static void combatDemarrer(int esp, int niv) {
     memset(B.ev, 0, sizeof B.ev); B.nev = B.iev = 0; B.tev = 0;
     B.sauvage = nouveauMon(esp, niv);
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
-    B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = 0; B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
+    B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = B.koT[2] = 0; B.coop = 0; B.cible = 0; B.attCible = 0; memset(B.horsJeu, 0, sizeof B.horsJeu); B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
     memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0;
-    B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
+    B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
     P.vus[esp] = 1; P.combats++;
@@ -283,7 +290,7 @@ static void finDeTour(int cote) {
 /* une attaque de « cote » : calcule tout de suite et met dans la file ce qu'il faut montrer (comme doAttack d'Animone 2D,
    sans les talents, objets tenus ni météo) ; renvoie 1 si l'adversaire est K.O. */
 static int attaquer(int cote, int a) {
-    Mon *m = bMon(cote), *cible = bMon(!cote); Attaque *at = &ATT[a]; char n1[64], n2[64];
+    Mon *m = bMon(cote), *cible = bMon(ADV(cote)); Attaque *at = &ATT[a]; char n1[64], n2[64];
     if (m->pv <= 0) return 0;
     if (!peutAgir(cote)) return m->pv <= 0;     /* K.O. dans sa confusion : l'autre n'attaque plus */
     evMsg("%s utilise %s !", bNom(cote, n1, sizeof n1), at->nom);
@@ -291,14 +298,14 @@ static int attaquer(int cote, int a) {
     if (rand() % 100 >= at->precision - (talD == T_EBLOUISSANT && at->puissance > 0 ? 12 : 0)) { evMsg("Mais ça rate !"); return 0; }
     if (at->puissance > 0 && talD == T_ABSORBE && !strcmp(at->type, "onde")) {          /* Absorbe-onde : l'eau le soigne */
         evAjout(EV_ATT, cote, typeIdx(at->type), at->id);
-        if (cible->pv < cible->pvmax) { cible->pv += cible->pvmax / 4; if (cible->pv > cible->pvmax) cible->pv = cible->pvmax; evAjout(EV_PV, !cote, cible->pv, NULL); }
-        evMsg("%s absorbe l'eau : ça le soigne !", bNom(!cote, n2, sizeof n2)); return 0;
+        if (cible->pv < cible->pvmax) { cible->pv += cible->pvmax / 4; if (cible->pv > cible->pvmax) cible->pv = cible->pvmax; evAjout(EV_PV, ADV(cote), cible->pv, NULL); }
+        evMsg("%s absorbe l'eau : ça le soigne !", bNom(ADV(cote), n2, sizeof n2)); return 0;
     }
     evAjout(EV_ATT, cote, typeIdx(at->type), at->id);
     if (at->puissance > 0) {
         combatCharger();
         float atq = m->atq * facteur(B.mods[cote][0]) * (m->etat == ET_BRULURE ? 0.65f : 1.f) * (talA == T_COURAGE && m->pv * 3 <= m->pvmax ? 1.5f : 1.f) * tenuBonus(m, "attaque");
-        float def = cible->def * facteur(talA == T_PERCE && B.mods[!cote][1] > 0 ? 0 : B.mods[!cote][1]) * tenuBonus(cible, "defense"); if (def < 1) def = 1;
+        float def = cible->def * facteur(talA == T_PERCE && B.mods[ADV(cote)][1] > 0 ? 0 : B.mods[ADV(cote)][1]) * tenuBonus(cible, "defense"); if (def < 1) def = 1;
         Espece *ec = &ESP[cible->esp], *ea = &ESP[m->esp];
         float eff = efficacite(at->type, ec), stab = 1, mult = eff;
         for (int i = 0; i < ea->ntypes; i++) if (!strcmp(ea->types[i], at->type)) stab = talA == T_SPECIALISTE ? 1.8f : 1.5f;
@@ -307,40 +314,40 @@ static int attaquer(int cote, int a) {
         { float mm = meteoMult(at->type); mult *= mm; if (talA == T_METEO && mm > 1) mult *= mm; }        /* la météo ; Adepte du temps */
         if (!strcmp(tenuEffet(m), "type") && !strcmp(jstr(objetDe(m->tenu), "type_bonus", ""), at->type)) mult *= tenuBonus(m, "type");   /* une amulette */
         if (talD == T_FOURRURE && (!strcmp(at->type, "flamme") || !strcmp(at->type, "givre"))) mult *= .5f;
-        if (!B.pvp) mult *= cote ? DIFF[diffIdx()].recus : DIFF[diffIdx()].faits;                                   /* la difficulté */
+        if (!B.pvp) mult *= cote == 1 ? DIFF[diffIdx()].recus : DIFF[diffIdx()].faits;                                   /* la difficulté */
         int d = (int)regleDegats(m->niv, at->puissance, atq, def, stab, mult, hasard(), crit);     /* regles.h */
         if (eff == 0) d = 0; else if (d < 1) d = 1;
         if (d > cible->pv) d = cible->pv;
         int robuste = talD == T_ROBUSTE && cible->pv == cible->pvmax && d >= cible->pv && cible->pv > 1;
-        int tient = !robuste && cote && !B.pvp && d >= cible->pv && cible->pv > 1 && cible->ami >= 200 && rand() % 100 < 15;   /* l'amitié donne du courage */
+        int tient = !robuste && cote == 1 && !B.pvp && d >= cible->pv && cible->pv > 1 && cible->ami >= 200 && rand() % 100 < 15;   /* l'amitié donne du courage */
         int ceint = !robuste && !tient && d >= cible->pv && cible->pv == cible->pvmax && cible->pv > 1 && !strcmp(tenuEffet(cible), "ceinture");
         if (robuste || tient || ceint) d = cible->pv - 1;
         cible->pv -= d;
-        evAjout(EV_COUP, !cote, eff > 1.5f || crit, NULL); evAjout(EV_PV, !cote, cible->pv, NULL);
-        bNom(!cote, n2, sizeof n2);
+        evAjout(EV_COUP, ADV(cote), eff > 1.5f || crit, NULL); evAjout(EV_PV, ADV(cote), cible->pv, NULL);
+        bNom(ADV(cote), n2, sizeof n2);
         if (tient) evMsg("%s tient bon, par amitié pour toi !", n2);
         if (robuste) evMsg("%s tient bon grâce à son talent Robuste !", n2);
         if (ceint) { evMsg("%s tient bon grâce à sa %s !", n2, tenuNom(cible)); cible->tenu[0] = 0; }
         if (crit && d > 0) evMsg("Coup critique !");
-        if (crit && talD == T_RANCUNIER && cible->pv > 0 && B.mods[!cote][0] < 4) { B.mods[!cote][0] += 2; if (B.mods[!cote][0] > 4) B.mods[!cote][0] = 4; evMsg("%s est en colère : son attaque monte beaucoup !", n2); }
+        if (crit && talD == T_RANCUNIER && cible->pv > 0 && B.mods[ADV(cote)][0] < 4) { B.mods[ADV(cote)][0] += 2; if (B.mods[ADV(cote)][0] > 4) B.mods[ADV(cote)][0] = 4; evMsg("%s est en colère : son attaque monte beaucoup !", n2); }
         if (eff > 1.5f) evMsg("C'est super efficace !"); else if (eff == 0) evMsg("Ça n'a aucun effet…"); else if (eff < 0.75f) evMsg("Ce n'est pas très efficace…");
         if (talD == T_PIQUANT && d > 0 && m->pv > 0) {
             int pq = m->pvmax / 16; if (pq < 1) pq = 1; if (pq > m->pv) pq = m->pv; m->pv -= pq;
             evAjout(EV_COUP, cote, 0, NULL); evAjout(EV_PV, cote, m->pv, NULL); evMsg("%s se pique sur %s !", bNom(cote, n1, sizeof n1), n2);
             if (m->pv == 0 && cible->pv > 0) { evAjout(EV_KO, cote, 0, NULL); evMsg("%s est K.O. !", n1); return 1; }
         }
-        if (cible->etat == ET_GEL && !strcmp(at->type, "flamme") && cible->pv > 0) { cible->etat = 0; evAjout(EV_ETAT, !cote, 0, NULL); evMsg("La chaleur fait dégeler %s !", bNom(!cote, n2, sizeof n2)); }
+        if (cible->etat == ET_GEL && !strcmp(at->type, "flamme") && cible->pv > 0) { cible->etat = 0; evAjout(EV_ETAT, ADV(cote), 0, NULL); evMsg("La chaleur fait dégeler %s !", bNom(ADV(cote), n2, sizeof n2)); }
         if (!strcmp(at->effet, "draine") && d > 0 && m->pv < m->pvmax) {
             m->pv += (d + 1) / 2; if (m->pv > m->pvmax) m->pv = m->pvmax;
             evAjout(EV_PV, cote, m->pv, NULL); evMsg("%s récupère un peu d'énergie.", bNom(cote, n1, sizeof n1));
         }
-        if (cible->pv == 0) { evAjout(EV_KO, !cote, 0, NULL); evMsg("%s est K.O. !", bNom(!cote, n2, sizeof n2)); return 1; }
+        if (cible->pv == 0) { evAjout(EV_KO, ADV(cote), 0, NULL); evMsg("%s est K.O. !", bNom(ADV(cote), n2, sizeof n2)); return 1; }
     }
     const char *ef = at->effet;
     /* les forces : atq- def- vit- sur l'adversaire, atq+ def+ vit+ sur soi */
     if (ef[0] && (ef[3] == '-' || ef[3] == '+') && (!strncmp(ef, "atq", 3) || !strncmp(ef, "def", 3) || !strncmp(ef, "vit", 3))
         && (at->puissance <= 0 || rand() % 100 < at->chance)) {
-        int st = ef[0] == 'a' ? 0 : ef[0] == 'd' ? 1 : 2, haut = ef[3] == '+', qui = haut ? cote : !cote;
+        int st = ef[0] == 'a' ? 0 : ef[0] == 'd' ? 1 : 2, haut = ef[3] == '+', qui = haut ? cote : ADV(cote);
         static const char *nm[3] = {"L'attaque", "La défense", "La vitesse"};
         int *v = &B.mods[qui][st]; char wn[64]; bNom(qui, wn, sizeof wn);
         if ((haut && *v >= 4) || (!haut && *v <= -4)) evMsg("%s de %s ne peut plus %s.", nm[st], wn, haut ? "monter" : "baisser");
@@ -350,7 +357,7 @@ static int attaquer(int cote, int a) {
     static const char *etats[6] = {"poison", "sommeil", "para", "brulure", "gel", "confusion"};
     static const char *verbe[6] = {"est empoisonné", "s'endort", "est paralysé", "est brûlé", "est gelé", "est tout confus"};
     for (int k = 0; k < 6; k++) if (!strcmp(ef, etats[k]) && rand() % 100 < at->chance * (talA == T_SEREIN ? 2 : 1)) {
-        if (poserEtat(!cote, ET_POISON + k)) { evAjout(EV_ETAT, !cote, ET_POISON + k, NULL); evMsg("%s %s !", bNom(!cote, n2, sizeof n2), verbe[k]); }
+        if (poserEtat(ADV(cote), ET_POISON + k)) { evAjout(EV_ETAT, ADV(cote), ET_POISON + k, NULL); evMsg("%s %s !", bNom(ADV(cote), n2, sizeof n2), verbe[k]); }
         else if (at->puissance <= 0) evMsg("Ça n'a aucun effet de plus.");
     }
     if (!strcmp(ef, "soin")) {
@@ -458,7 +465,8 @@ static void changerPour(int i, int force) {
 }
 static void evoChercher(void); static int evoLancer(void);
 static void combatFinir(void) {
-    if (B.pvp) { pvpFinir(); return; }
+    if (B.pvp && !B.coop) { pvpFinir(); return; }
+    if (B.coop) coopFinir();            /* à deux contre un : pièces, expérience, drapeaux ; puis comme un combat seul */
     if (B.issue == 4 && P.n < 6) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); P.equipe[P.n++] = m; P.attrapes[m.esp] = 1; }
     if (B.issue == 2) {
         soignerEquipe();
@@ -485,11 +493,11 @@ static void combatMaj(float dt) {
     if (B.tremble > 0) B.tremble -= dt;
     if (B.rateT > 0) { B.rateT += dt; if (B.rateT > 0.6f) B.rateT = 0; }
     for (int k = 0; k < 6; k++) if (B.nums[k].t > 0) { B.nums[k].t += dt; if (B.nums[k].t > 1.3f) B.nums[k].t = 0; }
-    for (int k = 0; k < 2; k++) B.pvAff[k] += (B.pvCible[k] - B.pvAff[k]) * clampf(dt * 4, 0, 1);
+    for (int k = 0; k < 3; k++) B.pvAff[k] += (B.pvCible[k] - B.pvAff[k]) * clampf(dt * 4, 0, 1);
     if (B.attT > 0) B.attT -= dt;
     /* les animations : celle du coup reçu au milieu de l'attaque ; « attente » quand une animation est finie */
-    if (B.attT > 0 && 1 - B.attT / 0.9f >= 0.5f && !B.coupJoue && B.attPuis > 0) { B.coupJoue = 1; lecteurRelancer(&B.lect[!B.attCote], bModele(!B.attCote), "coup-recu"); }
-    for (int k = 0; k < 2; k++) {
+    if (B.attT > 0 && 1 - B.attT / 0.9f >= 0.5f && !B.coupJoue && B.attPuis > 0) { B.coupJoue = 1; { int c = B.attCote == 1 ? B.attCible : 1; lecteurRelancer(&B.lect[c], bModele(c), "coup-recu"); } }
+    for (int k = 0; k < (B.coop ? 3 : 2); k++) {
         lecteurAvancer(&B.lect[k], dt);
         if (lecteurFini(&B.lect[k], bModele(k)) && strcmp(lecteurNom(&B.lect[k], bModele(k)), "ko")) lecteurJouer(&B.lect[k], bModele(k), "attente");
     }
@@ -503,7 +511,11 @@ static void combatMaj(float dt) {
         float duree = e->type == EV_MSG ? MSG_DUREE : e->type == EV_ATT ? 0.9f : e->type == EV_COUP || e->type == EV_ETAT ? 0 : e->type == EV_PV ? 0.5f : e->type == EV_KO ? 0.7f :
                       e->type == EV_BULLE ? 0.9f : e->type == EV_SECOUE ? 0.7f : e->type == EV_PRIS || e->type == EV_RATE ? 0.5f : e->type == EV_ENVOI ? 0.6f : 0;
         if (B.tev < dt * 1.5f) {   /* le début de l'événement */
+            if (e->type == EV_CIBLE) B.attCible = e->cote;
+            if (e->type == EV_ALLIE) { memset(B.nums, 0, sizeof B.nums); B.iallie = e->val; B.allie = B.allies[e->val]; B.pvAff[2] = B.pvCible[2] = (float)B.allie.pv;
+                                       memset(B.mods[2], 0, sizeof B.mods[2]); B.koT[2] = 0; lecteurRelancer(&B.lect[2], bModele(2), "sortie-bulle"); }
             if (e->type == EV_ATT) {
+                if (e->cote != 1) B.attCible = 1;
                 B.attCote = e->cote; B.attType = e->val; B.attT = 0.9f; B.coupJoue = 0;
                 int a = attIdx(e->txt); lecteurRelancer(&B.lect[e->cote], bModele(e->cote), a >= 0 ? animAttaque(&ATT[a]) : "attaque-physique");
                 snprintf(B.attFx, sizeof B.attFx, "%s", a >= 0 ? effetPour(&ATT[a]) : "coup"); B.attPuis = a >= 0 ? ATT[a].puissance : 0;
@@ -539,6 +551,7 @@ static void combatMaj(float dt) {
     float w = 250 * ECH, h = 62 * ECH, x0 = ECR_L - 2 * w - 50 * ECH, y0 = ECR_H - 2 * h - 44 * ECH;
     int tapIdx = -1;
     if (IN.tap) for (int i = 0; i < 4; i++) if (touche(x0 + (i % 2) * (w + 12 * ECH), y0 + (i / 2) * (h + 10 * ECH), w, h)) tapIdx = i;
+    if (B.etat == B_MENU && B.coop && B.horsJeu[0]) { pvpChoisir(-2, -1); return; }    /* plus d'Animone : on encourage l'allié */
     if (B.etat == B_MENU || B.etat == B_ATTAQUES) {
         int n = B.etat == B_MENU ? 4 : bMon(0)->natt;
         if (IN.gauche && B.sel % 2) B.sel--;
@@ -589,12 +602,16 @@ static void combatMaj(float dt) {
         if (IN.a) {
             Mon *m = &P.equipe[B.selEq];
             if (B.selEq == B.moi || m->pv <= 0) return;
-            if (B.pvp) pvpChoisir(-1, B.selEq); else changerPour(B.selEq, force);
+            if (B.coop) { B.nev = B.iev = 0; evMsg("À deux contre un, on garde son Animone jusqu'au bout !"); B.etat = B_SUITE; }
+            else if (B.pvp) pvpChoisir(-1, B.selEq); else changerPour(B.selEq, force);
         }
     }
 }
 
 static Modele *bModele(int cote) { return &espece(bMon(cote)->esp)->modele; }
+/* où se tient chaque Animone (à deux contre un, le nôtre et celui de l'allié côte à côte) */
+static V3 bPos(int cote) { return cote == 1 ? v3(1.5f, 0, -1.4f) : !B.coop ? v3(-1.4f, 0, 1.3f) : cote ? v3(-.3f, 0, 2.0f) : v3(-2.2f, 0, .6f); }
+static int bVise(int cote) { return cote == 1 ? B.attCible : 1; }    /* qui reçoit l'attaque montrée */
 static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
     Mon *m = bMon(cote); Espece *e = espece(m->esp); int anime = e->modele.peau;
     float s = k * e->echelle, saut = 0, flash = 0;
@@ -608,8 +625,8 @@ static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
     V3 p = pos;
     if (B.attT > 0) {
         float u = 1 - B.attT / 0.9f;
-        if (B.attCote == cote && u > 0.15f && u < 0.55f && !anime) { float l = sinf((u - .15f) / .4f * PI); p = vlerp(pos, cote ? v3(-1.4f, 0, 1.3f) : v3(1.5f, 0, -1.4f), l * 0.35f); saut = l * 0.25f; }
-        if (B.attCote != cote && B.attPuis > 0 && u > 0.5f && u < 0.95f) { flash = ((int)(u * 30)) & 1; p.x += sinf(u * 70) * 0.06f; }
+        if (B.attCote == cote && u > 0.15f && u < 0.55f && !anime) { float l = sinf((u - .15f) / .4f * PI); p = vlerp(pos, bPos(bVise(cote)), l * 0.35f); saut = l * 0.25f; }
+        if (bVise(B.attCote) == cote && B.attPuis > 0 && u > 0.5f && u < 0.95f) { flash = ((int)(u * 30)) & 1; p.x += sinf(u * 70) * 0.06f; }
     }
     if (!anime) p.y += saut + sinf(TEMPS * 2.4f + cote) * 0.02f;
     float r = flash ? 3 : 1 + aspire * 4, respire = anime ? 1 : 1 + sinf(TEMPS * 2.4f + cote) * 0.02f;
@@ -627,20 +644,21 @@ static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
 static void combatDessiner3D(void) {
     Ambiance a = C.amb;
     ciel(a.cielHaut, a.ciel); etoiles(nuitFacteur());
-    V3 moi = v3(-1.4f, 0, 1.3f), lui = v3(1.5f, 0, -1.4f);
+    V3 moi = bPos(0), lui = bPos(1);
     float sw = sinf(B.t * 0.35f) * 0.6f, intro = clampf(1 - B.intro / 1.2f, 0, 1);
     V3 oeil = v3(-3.9f + sw, 2.3f + intro * 3, 5.6f + intro * 2), cible = v3(0.2f, 0.55f, -0.3f);
     if (B.tremble > 0) { float k = B.tremble * .35f; V3 d = v3(sinf(B.t * 90) * k, cosf(B.t * 70) * k * .6f, 0); oeil = vadd(oeil, d); cible = vadd(cible, d); }   /* l'écran tremble */
-    if (B.attT > 0) { float u = sinf((1 - B.attT / 0.9f) * PI); V3 vise = B.attCote ? moi : lui; cible = vlerp(cible, vadd(vise, v3(0, .5f, 0)), u * 0.25f); }
+    if (B.attT > 0) { float u = sinf((1 - B.attT / 0.9f) * PI); V3 vise = bPos(bVise(B.attCote)); cible = vlerp(cible, vadd(vise, v3(0, .5f, 0)), u * 0.25f); }
     M4 proj = m4persp(45 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
     scene3D(vue, proj, oeil, &a);
     dessinerM(&B.arene, m4id());
     dessinerAnimone(0, moi, atan2f(lui.x - moi.x, lui.z - moi.z), 1.35f);
     dessinerAnimone(1, lui, atan2f(moi.x - lui.x, moi.z - lui.z), 1.2f);
+    if (B.coop) { V3 al = bPos(2); dessinerAnimone(2, al, atan2f(lui.x - al.x, lui.z - al.z), 1.3f); }
     dessinerMeteo();      /* la pluie ou la neige tombent aussi pendant le combat */
     /* l'attaque : son effet (effets.h), de l'un vers l'autre ou sur soi */
     if (B.attT > 0) {
-        float u = 1 - B.attT / 0.9f; V3 de = vadd(B.attCote ? lui : moi, v3(0, .6f, 0)), vers = vadd(B.attCote ? moi : lui, v3(0, .6f, 0));
+        float u = 1 - B.attT / 0.9f; V3 de = vadd(bPos(B.attCote), v3(0, .6f, 0)), vers = vadd(bPos(bVise(B.attCote)), v3(0, .6f, 0));
         V3 col = B.attType >= 0 ? TYPES[B.attType].couleur : v3(1, 1, 1);
         effetDessiner(B.attFx, u, de, effetSurSoi(B.attFx) ? de : vers, col);
     }
@@ -672,13 +690,14 @@ static void combatDessiner3D(void) {
 static void boiteInfo(int cote, float x, float y) {
     Mon *m = bMon(cote); char b[64];
     float w = 330 * ECH, h = cote ? 78 * ECH : 100 * ECH;
+    if (cote == 2 && B.horsJeu[2]) return;
     panneau(x, y, w, h);
     snprintf(b, sizeof b, "Nv %d", m->niv); texte(b, x + w - 80 * ECH, y + 14 * ECH, 21 * ECH, C4(0x6d6077, 1));
     Espece *e = espece(m->esp); float gauche = x + w - 92 * ECH;     /* les types, de droite à gauche */
     for (int i = 0; i < e->ntypes; i++) { int t = typeIdx(e->types[i]); if (t < 0) continue;
         V3 c = TYPES[t].couleur; float tw = largeurTexte(TYPES[t].nom, 15 * ECH) + 16 * ECH; gauche -= tw + (i ? 6 * ECH : 0);
         rectR(gauche, y + 15 * ECH, tw, 22 * ECH, 11 * ECH, (Coul){c.x, c.y, c.z, 1}); texte(TYPES[t].nom, gauche + 8 * ECH, y + 17 * ECH, 15 * ECH, C4(0x2b2236, 1)); }
-    { const char *nm = cote ? ESP[m->esp].nom : m->surnom; float tn = 25 * ECH, lw = largeurTexte(nm, tn), place = gauche - x - 28 * ECH;   /* un long nom rapetisse */
+    { char nb[64]; const char *nm = cote == 1 ? ESP[m->esp].nom : cote == 2 ? (snprintf(nb, sizeof nb, "%s (%s)", m->surnom, B.allieNom), nb) : m->surnom; float tn = 25 * ECH, lw = largeurTexte(nm, tn), place = gauche - x - 28 * ECH;   /* un long nom rapetisse */
       if (lw > place) tn *= place / lw;
       texte(nm, x + 20 * ECH, y + 12 * ECH + (25 * ECH - tn) * .5f, tn, C4(0x2b2236, 1)); }
     barrePV(x + 20 * ECH, y + 48 * ECH, w - 40 * ECH, 12 * ECH, B.pvAff[cote] / m->pvmax);
@@ -694,7 +713,7 @@ static void boiteInfo(int cote, float x, float y) {
 }
 static void combatDessiner2D(void) {
     for (int k = 0; k < 6; k++) if (B.nums[k].t > 0) {     /* les chiffres de dégâts au-dessus des Animones */
-        float x, y, t = B.nums[k].t; V3 p = B.nums[k].cote ? v3(1.5f, 1.4f, -1.4f) : v3(-1.4f, 1.5f, 1.3f);
+        float x, y, t = B.nums[k].t; V3 p = vadd(bPos(B.nums[k].cote), v3(0, 1.45f, 0));
         if (!versEcran(vadd(p, v3(0, t * .5f, 0)), &x, &y)) continue;
         char b[16]; snprintf(b, sizeof b, "%+d", B.nums[k].val); float a = 1 - fenetre(t, .9f, 1.3f), tz = 38 * ECH * (1 + .4f * bosse(fenetre(t, 0, .25f)));
         texteC(b, x + 2 * ECH, y + 2 * ECH, tz, C4(0x2b2236, a * .6f));
@@ -707,6 +726,7 @@ static void combatDessiner2D(void) {
         if (!ko) rect(cx - 7.5f * ECH, cy - 1 * ECH, 15 * ECH, 2 * ECH, C4(0xffffff, .9f));
     }
     boiteInfo(0, ECR_L - 360 * ECH, ECR_H * 0.42f);
+    if (B.coop) boiteInfo(2, ECR_L - 360 * ECH, ECR_H * 0.42f - 92 * ECH);
     float bh = 170 * ECH, by = ECR_H - bh - 20 * ECH;
     panneau(20 * ECH, by, ECR_L - 40 * ECH, bh);
     float w = 250 * ECH, h = 62 * ECH, x0 = ECR_L - 2 * w - 50 * ECH, y0 = ECR_H - 2 * h - 44 * ECH;
@@ -778,7 +798,7 @@ static void combatDessiner2D(void) {
         texteC(b, ECR_L / 2, ly + 5 * 62 * ECH + 8 * ECH, 19 * ECH, C4(0x6d6077, 1));
     }
     if (B.etat == B_ATTENTE) {
-        char q[96]; snprintf(q, sizeof q, "En attente de %s…", B.nomDr);
+        char q[96]; snprintf(q, sizeof q, "En attente de %s…", B.coop ? B.allieNom : B.nomDr);
         texteBloc(q, 50 * ECH, by + 30 * ECH, ECR_L - 120 * ECH, 28 * ECH, C4(0x2b2236, 1));
         for (int k = 0; k < 3; k++) disque(60 * ECH + k * 24 * ECH, by + bh - 40 * ECH, 7 * ECH, C4(0xe8642c, fmodf(B.t * 2 - k * .3f, 1.5f) < .75f ? 1 : .3f));
     }

@@ -257,5 +257,8 @@ Le **combat** : celui qui invite calcule chaque tour (avec le coup que l'autre l
 résultat ; un Animone K.O. est remplacé par le suivant en forme ; « Abandon » à la place de la fuite, pas de Bulle. C'est un
 combat amical : les deux équipes reviennent comme avant (le gagnant compte une victoire). L'**échange** : chacun choisit un
 Animone, voit celui de l'autre, puis les deux valident.
+**À deux contre un** : devant un dresseur, avec un autre joueur à moins de 4 m, « Avec X / Tout seul ». Ensemble, les deux
+Animones se battent côte à côte ; le dresseur vise l'un ou l'autre ; un Animone K.O. est remplacé par le suivant, et sans
+Animone on encourage l'autre. Gagné : chacun reçoit les pièces et l'expérience, et le dresseur compte comme battu pour les deux.
 Test : `tools/test_pc.sh enligne` (serveur local, un faux joueur `tools/faux_joueur.py`, et une deuxième console qui joue
-Zoé : elle accepte le combat et l'échange de Sam), captures `70` à `81`.
+Zoé : elle accepte le combat, l'échange, puis aide Sam contre un dresseur), captures `70` à `83`.

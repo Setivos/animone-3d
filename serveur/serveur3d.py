@@ -576,7 +576,7 @@ def _vue_rencontres(pid, maintenant):
     r = {}
     for df in _defis.values():
         if df['vers'] == pid and df['etat'] == 'attente':
-            r['defi'] = {'id': df['id'], 'nom': df['nomDe'], 'genre': df['genre']}
+            r['defi'] = {'id': df['id'], 'nom': df['nomDe'], 'genre': df['genre'], 'contre': (df.get('coop') or {}).get('nom', '')}
         if df['de'] == pid and df['etat'] == 'refuse':
             r['refus'] = df['nomVers']; df['etat'] = 'vu'
     for rc in _rencontres.values():
@@ -599,9 +599,13 @@ def _rencontre_api(quoi, d, pid, p, maintenant):
             raise JeuErreur('Ce joueur est déjà occupé.')
         for k in [k for k, v in _defis.items() if v['de'] == pid or v['vers'] == pid]:
             del _defis[k]
-        genre = 'echange' if d.get('genre') == 'echange' else 'combat'
+        genre = d.get('genre') if d.get('genre') in ('echange', 'coop') else 'combat'
         df = {'id': secrets.token_hex(5), 'de': pid, 'vers': vers, 'nomDe': p['nom'], 'nomVers': a['nom'], 'genre': genre,
               'equipe': d.get('equipe') if isinstance(d.get('equipe'), list) else [], 'etat': 'attente', 't': maintenant}
+        if genre == 'coop':                # à deux contre un : contre qui (nom, son équipe calculée chez celui qui invite, pièces, drapeaux)
+            co = d.get('coop') if isinstance(d.get('coop'), dict) else {}
+            df['coop'] = {'nom': str(co.get('nom', ''))[:39], 'equipe': co.get('equipe') if isinstance(co.get('equipe'), list) else [],
+                          'argent': int(_nombre(co.get('argent'), 0, 99999)), 'drapeaux': str(co.get('drapeaux', ''))[:200]}
         _defis[df['id']] = df
         return {'id': df['id']}
     if quoi == 'defi_repondre':
@@ -615,19 +619,19 @@ def _rencontre_api(quoi, d, pid, p, maintenant):
         rc = {'id': secrets.token_hex(5), 'genre': df['genre'], 'j1': df['de'], 'j2': pid, 'etat': 'encours', 't': maintenant,
               'noms': {df['de']: df['nomDe'], pid: p['nom']}, 'raison': '',
               'equipes': {df['de']: df['equipe'], pid: d.get('equipe') if isinstance(d.get('equipe'), list) else []},
-              'actions': {}, 'resultats': {}, 'choix': {}, 'valide': {}}
+              'actions': {}, 'resultats': {}, 'choix': {}, 'valide': {}, 'coop': df.get('coop')}
         _rencontres[rc['id']] = rc
-        journal('%s : %s et %s' % ('Combat' if rc['genre'] == 'combat' else 'Échange', df['nomDe'], p['nom']))
+        journal('%s : %s et %s' % ({'combat': 'Combat', 'coop': 'À deux contre un'}.get(rc['genre'], 'Échange'), df['nomDe'], p['nom']))
         return {'id': rc['id'], 'role': 2}
     rc = _rencontres.get(str(d.get('rencontre', '')))
-    if not rc or pid not in (rc['j1'], rc['j2']) or rc['genre'] != ('combat' if quoi == 'combat' else 'echange'):
+    if not rc or pid not in (rc['j1'], rc['j2']) or (rc['genre'] == 'echange') != (quoi == 'troc'):
         raise JeuErreur('Ce combat n\'existe plus.' if quoi == 'combat' else 'Cet échange n\'existe plus.')
     autre = rc['j2'] if rc['j1'] == pid else rc['j1']
     rc['t'] = maintenant
     if d.get('annule') and rc['etat'] == 'encours':
         rc['etat'] = 'annule'; rc['raison'] = '%s a %s.' % (p['nom'], 'abandonné' if quoi == 'combat' else 'annulé l\'échange')
     base = {'etat': rc['etat'], 'raison': rc['raison'], 'nom': rc['noms'][autre], 'role': 1 if rc['j1'] == pid else 2}
-    if quoi == 'combat':
+    if quoi == 'combat':                          # (aussi « à deux contre un » : genre coop)
         tour = str(int(_nombre(d.get('tour'), 0, 9999)))
         if 'action' in d and pid == rc['j2']:
             rc['actions'][tour] = str(d['action'])[:40]
@@ -637,6 +641,8 @@ def _rencontre_api(quoi, d, pid, p, maintenant):
                 rc['etat'] = 'fini'
         if d.get('equipe'):
             base['equipe'] = rc['equipes'][autre]
+            if rc.get('coop'):
+                base['coop'] = rc['coop']
         if pid == rc['j1'] and tour in rc['actions']:
             base['action'] = rc['actions'][tour]
         if pid == rc['j2'] and tour in rc['resultats']:
