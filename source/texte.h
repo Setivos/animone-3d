@@ -119,7 +119,11 @@ static int texteBloc(const char *s, float x, float y, float largeur, float taill
     return lignes;
 }
 
-static void debut2D(void) { LOT_N = 0; ECH = ECR_H / 720.f; if (ECR_L / 1280.f < ECH) ECH = ECR_L / 1280.f; if (ECH < 0.5f) ECH = 0.5f; }
+static int UI_GRAND;      /* au doigt (téléphone) : l'interface est plus grande (comme un écran de 576 de haut au lieu de 720) */
+static void debut2D(void) {
+    float h = UI_GRAND ? 576.f : 720.f, l = UI_GRAND ? 1024.f : 1280.f;
+    LOT_N = 0; ECH = ECR_H / h; if (ECR_L / l < ECH) ECH = ECR_L / l; if (ECH < 0.5f) ECH = 0.5f;
+}
 static void fin2D(void) {
     if (!LOT_N) return;
     glDisable(GL_DEPTH_TEST); glDisable(GL_CULL_FACE); glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);

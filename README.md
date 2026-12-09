@@ -63,9 +63,14 @@ viennent de son contenu, passés en 3D.
 | Recentrer la caméra | ZR | C | double toucher à droite |
 | Zoom (3 crans) | clic du stick droit | R, molette | |
 | Parler, valider | A | Entrée, Espace | bouton A, toucher |
-| Retour | B | Échap, Retour arrière | toucher en dehors |
+| Retour | B | Échap, Retour arrière | bouton Retour (orange), toucher en dehors |
 | Menu | + ou X | M ou Tab | bouton Menu |
+| Faire défiler une liste | croix | flèches | glisser dans la liste |
 | Mesures (images par seconde, dessin) | − | F3 | |
+
+Au doigt (Android, ou dès qu'on touche l'écran de la Switch), l'interface est plus grande, le menu est en deux colonnes de gros
+boutons, et une option se choisit d'un premier toucher puis se change d'un deuxième (pour ne pas couper les rencontres sans le vouloir).
+Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu > Options > Rencontres ».
 
 ## Organisation
 
@@ -111,6 +116,7 @@ tools/test_pc.sh          # compile et lance le jeu
 tools/test_pc.sh base     # joue le scénario de test ; captures dans /tmp/animone3d
 tools/test_pc.sh nas      # le contenu depuis un serveur local, puis sans serveur
 tools/test_pc.sh enligne  # jouer en ligne : serveur local et un faux joueur
+tools/test_pc.sh tactile  # au doigt, sur un écran de téléphone (captures 90 à 97)
 ```
 
 ## Un modèle 3D d'Animone

@@ -4,6 +4,7 @@
 #   tools/test_pc.sh base     compile puis joue le scénario « base » ; captures dans /tmp/animone3d
 #   tools/test_pc.sh compiler compile seulement
 #   tools/test_pc.sh nas      le contenu depuis un serveur local (serveur/serveur3d.py), puis sans serveur
+#   tools/test_pc.sh tactile  au doigt, sur un écran de téléphone (captures 90 à 97)
 #   tools/test_pc.sh enligne  jouer en ligne : serveur local + un faux joueur (tools/faux_joueur.py)
 set -e
 cd "$(dirname "$0")/.."
@@ -15,7 +16,7 @@ echo "compilé : build-pc/animone3d"
 rm -rf /tmp/animone3d; mkdir -p /tmp/animone3d
 lancer() {
   if [ -z "$DISPLAY" ] && command -v xvfb-run >/dev/null; then
-    xvfb-run -a -s "-screen 0 1280x720x24" ./build-pc/animone3d
+    xvfb-run -a -s "-screen 0 ${ANIMONE3D_ECRAN:-1280x720}x24" ./build-pc/animone3d
   else
     ./build-pc/animone3d
   fi
@@ -90,5 +91,6 @@ PY
   [ "$n" = 3 ] && echo "[test] OK     : 3 parties dans donnees/parties du serveur" || { echo "[test] ÉCHEC  : $n parties sur le serveur"; ok=1; }
   exit $ok
 fi
+if [ "$1" = tactile ]; then export ANIMONE3D_ECRAN=1600x720 ANIMONE3D_TACTILE=1; fi
 export ANIMONE3D_TEST="$1" ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees
 lancer

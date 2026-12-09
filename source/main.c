@@ -84,12 +84,16 @@ int main(int argc, char **argv) {
         platMkdirP(AT.dossier); char p[320]; snprintf(p, sizeof p, "%s/", AT.dossier); platMkdirP(p);
         remove("animone3d_data/sauvegarde.json");
         char s[600]; snprintf(s, sizeof s, "%ssauvegarde.json", DATA_DIR); remove(s);
-        srand(42); AT_ENLIGNE = !strcmp(test, "enligne") ? 1 : !strcmp(test, "enligne-zoe") ? 2 : 0;
+        srand(42); AT_ENLIGNE = !strcmp(test, "enligne") ? 1 : !strcmp(test, "enligne-zoe") ? 2 : !strcmp(test, "tactile") ? 3 : 0;
     } else srand((unsigned)SDL_GetTicks() ^ (unsigned)time(NULL));
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
     SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
     SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
+#ifdef __ANDROID__
+    TACTILE = 1; UI_GRAND = 1;          /* un téléphone : boutons tactiles et interface plus grande dès le départ */
+#endif
+    { const char *t = getenv("ANIMONE3D_TACTILE"); if (t && *t == '1') { TACTILE = 1; UI_GRAND = 1; } }   /* tests : comme au doigt */
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1;
     renduInit(); imageInit(); texteInit();

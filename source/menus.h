@@ -133,8 +133,24 @@ static int pageLignes(void) {
     }
 }
 /* la géométrie des listes (la même pour la mise à jour et le dessin) */
-#define LIGNES_VUES 8
+/* les lignes visibles d'une liste : 8 (moins quand l'interface est plus grande, au doigt) */
+static int lignesVues(void) { int n = (int)((ECR_H / ECH - (TACTILE ? 190 : 250)) / 62);   /* au doigt, pas de ligne d'aide en bas : une ligne de plus */
+    return n < 4 ? 4 : n > 8 ? 8 : n; }
+#define LIGNES_VUES lignesVues()
+/* au doigt : le bouton « Retour » en haut à droite des pages */
+static void retourZone(float *x, float *y, float *w, float *h) { *w = 170 * ECH; *h = 62 * ECH; *x = ECR_L - 70 * ECH - *w; *y = 48 * ECH; }
 static void listeZone(float *x, float *y, float *w, float *h) { *x = 110 * ECH; *y = 130 * ECH; *w = ECR_L * .46f; *h = 56 * ECH; }
+/* le menu principal : une colonne, ou deux quand il ne tient pas (au doigt, sur un téléphone) ; i = -1 : le panneau.
+   Le même calcul sert au dessin et aux touchers. */
+static void menuCase(int i, float *x, float *y, float *w, float *h) {
+    int n = NMENU; float haut = ECR_H / ECH - 150;              /* la place pour les lignes (en unités de l'interface) */
+    int cols = (TACTILE || n * 52 > haut) ? 2 : 1, rangs = (n + cols - 1) / cols;
+    float pas = haut / rangs; if (pas > (cols == 2 ? 86 : 60)) pas = cols == 2 ? 86 : 60;
+    float bw = cols == 2 ? 330 : 420, tw = cols * bw + (cols - 1) * 16, x0 = ECR_L / 2 - tw * ECH / 2, y0 = ECR_H / 2 - (rangs * pas) * ECH / 2 + 40 * ECH;
+    if (i < 0) { *x = x0 - 20 * ECH; *y = y0 - 96 * ECH; *w = (tw + 40) * ECH; *h = (rangs * pas + 116) * ECH; return; }
+    int c = cols == 2 ? i % 2 : 0, r = cols == 2 ? i / 2 : i;
+    *x = x0 + c * (bw + 16) * ECH; *y = y0 + r * pas * ECH; *w = bw * ECH; *h = (pas - 8) * ECH;
+}
 static void voyager(const char *id) {
     mondeEntrer(id, 1.5f, 1.5f); if (strcmp(C.id, id)) return;
     int cx = C.aDepart ? (int)C.departX : C.L / 2, cz = C.aDepart ? (int)C.departZ : C.H / 2;   /* une case libre près du départ */
@@ -153,6 +169,7 @@ static void menusMaj(float dt) {
     if (MN.msgT > 0) MN.msgT -= dt;
     int n = pageLignes(), retour = IN.b || IN.menu;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
+    if (TACTILE && MN.page != PG_CARTE) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); if (touche(rx, ry, rw, rh)) { retour = 1; IN.tap = 0; } }
     int grille = MN.page == PG_DEX, col = 8;
     if (n) {
         if (grille) {
@@ -161,20 +178,32 @@ static void menusMaj(float dt) {
             if (IN.haut && MN.sel >= col) MN.sel -= col;
             if (IN.bas && MN.sel + col < n) MN.sel += col;
         } else {
+            if (MN.page == PG_MENU && (IN.gauche || IN.droite)) MN.sel = (MN.sel + (IN.droite ? 1 : n - 1)) % n;   /* (au doigt, le menu a deux colonnes) */
             if (IN.haut) MN.sel = (MN.sel + n - 1) % n;
             if (IN.bas) MN.sel = (MN.sel + 1) % n;
         }
         if (MN.sel >= n) MN.sel = n - 1;
         int vues = grille ? col * 5 : LIGNES_VUES, ligne = grille ? MN.sel / col * col : MN.sel;
+        if (TACTILE && !grille && MN.page != PG_MENU && n > vues) {     /* au doigt : glisser fait défiler la liste (la ligne choisie suit) */
+            static float acc; float pas = 62 * ECH; acc = IN.glisse ? acc + IN.glisse : 0;
+            while (acc > pas && MN.premier > 0) { MN.premier--; acc -= pas; }
+            while (acc < -pas && MN.premier + vues < n) { MN.premier++; acc += pas; }
+            if (MN.sel < MN.premier) MN.sel = MN.premier;
+            if (MN.sel >= MN.premier + vues) MN.sel = MN.premier + vues - 1;
+            ligne = MN.sel;
+        }
         if (ligne < MN.premier) MN.premier = ligne;
         if (ligne >= MN.premier + vues) MN.premier = grille ? ligne - col * 4 : ligne - vues + 1;
     }
     if (IN.tap && MN.page != PG_FICHE && MN.page != PG_RANCH) {      /* (le ranch a deux colonnes : vie.h) */      /* au doigt : une ligne (ou une case de l'Animodex) */
         int touchee = -1;
-        if (grille) { float cs = 78 * ECH; for (int k = 0; k < col * 5; k++) if (touche(lx + (k % col) * cs, ly + (k / col) * cs, cs - 6 * ECH, cs - 6 * ECH)) touchee = MN.premier + k; }
+        if (MN.page == PG_MENU) { for (int k = 0; k < n; k++) { float bx, by, bw, bh; menuCase(k, &bx, &by, &bw, &bh); if (touche(bx, by, bw, bh)) touchee = k; } }
+        else if (grille) { float cs = 78 * ECH; for (int k = 0; k < col * 5; k++) if (touche(lx + (k % col) * cs, ly + (k / col) * cs, cs - 6 * ECH, cs - 6 * ECH)) touchee = MN.premier + k; }
         else for (int k = 0; k < LIGNES_VUES; k++) if (touche(lx, ly + k * (lh + 6 * ECH), lw, lh)) touchee = MN.premier + k;
-        if (touchee >= 0 && touchee < n) { if (touchee == MN.sel || !grille) IN.a = 1; MN.sel = touchee; }
-        else if (IN.tx < lx - 20 * ECH || IN.ty < ly - 90 * ECH || IN.ty > ECR_H - 40 * ECH) retour = 1;
+        /* une ligne : on la choisit et on l'ouvre ; dans les options (et l'Animodex), un premier toucher la choisit, un deuxième la change */
+        if (touchee >= 0 && touchee < n) { if (touchee == MN.sel || (!grille && MN.page != PG_OPTIONS)) IN.a = 1; MN.sel = touchee; }
+        else if (MN.page == PG_MENU) { float bx, by, bw, bh; menuCase(-1, &bx, &by, &bw, &bh); if (!touche(bx, by, bw, bh)) retour = 1; }
+        else if (IN.tx < 60 * ECH || IN.tx > ECR_L - 60 * ECH || IN.ty < 40 * ECH || IN.ty > ECR_H - 40 * ECH) retour = 1;   /* en dehors du panneau */
     }
     if (MN.page == PG_CARTE) { carteMondeMaj(dt); return; }
     switch (MN.page) {
@@ -278,6 +307,13 @@ static void ligneListe(int k, int sel, const char *g, const char *d) {
     texte(g, lx + 24 * ECH, y + 13 * ECH, 25 * ECH, C4(0x2b2236, 1));
     if (d && d[0]) texte(d, lx + lw - largeurTexte(d, 22 * ECH) - 20 * ECH, y + 15 * ECH, 22 * ECH, C4(0x6d6077, 1));
 }
+/* une liste plus longue que l'écran : une barre à droite montre où on en est (au doigt, on la fait glisser) */
+static void defilement(int n) {
+    int vues = LIGNES_VUES; if (n <= vues) return;
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float H = vues * (lh + 6 * ECH) - 6 * ECH, x = lx + lw + 10 * ECH;
+    rectR(x, ly, 8 * ECH, H, 4 * ECH, C4(0xe2d8c8, 1));
+    rectR(x, ly + H * MN.premier / n, 8 * ECH, H * vues / n, 4 * ECH, C4(0xc98a52, 1));
+}
 static void barre(float x, float y, float w, float h, float f, unsigned c) {
     rectR(x, y, w, h, h / 2, C4(0xd9d3c5, 1)); if (f > 0) rectR(x, y, w * clampf(f, 0, 1), h, h / 2, C4(c, 1));
 }
@@ -290,10 +326,12 @@ static void cadre(const char *titre) {
     rect(0, 0, ECR_L, ECR_H, C4(0x000000, .38f));
     panneau(60 * ECH, 40 * ECH, ECR_L - 120 * ECH, ECR_H - 80 * ECH);
     texte(titre, 110 * ECH, 62 * ECH, 34 * ECH, C4(0x5a3a1c, 1));
-    char b[80]; snprintf(b, sizeof b, "%d pièces", P.argent);
-    texte(b, ECR_L - 110 * ECH - largeurTexte(b, 24 * ECH), 70 * ECH, 24 * ECH, C4(0x8a5a2b, 1));
+    char b[80]; snprintf(b, sizeof b, "%d pièces", P.argent); float px = ECR_L - 110 * ECH;
+    if (TACTILE) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); px = rx - 24 * ECH;
+        rectR(rx, ry, rw, rh, rh / 2, C4(0xe8642c, 1)); texteC("Retour", rx + rw / 2, ry + 14 * ECH, 28 * ECH, C4(0xffffff, 1)); }
+    texte(b, px - largeurTexte(b, 24 * ECH), 70 * ECH, 24 * ECH, C4(0x8a5a2b, 1));
 }
-static void aide(const char *t) { texteC(t, ECR_L / 2, ECR_H - 76 * ECH, 19 * ECH, C4(0x6d6077, 1)); }
+static void aide(const char *t) { if (TACTILE) return; texteC(t, ECR_L / 2, ECR_H - 76 * ECH, 19 * ECH, C4(0x6d6077, 1)); }
 /* la fiche d'un Animone (à droite de la liste, ou en grand) */
 static void ficheDessiner(Mon *m, float x, float y, float w) {
     Espece *e = &ESP[m->esp]; char b[120];
@@ -337,18 +375,18 @@ static void menusDessiner(void) {
     if (MN.page == PG_CARTE) { carteMondeDessiner(); return; }
     switch (MN.page) {
     case PG_MENU: {
-        float pas = (NMENU > 10 ? 46 : NMENU > 9 ? 52 : 60) * ECH, w = 420 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H / 2 - (NMENU * pas) / 2 + 20 * ECH;
+        float x0, y0, w0, h0; menuCase(-1, &x0, &y0, &w0, &h0);        /* le panneau */
         rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f));
-        panneau(x - 20 * ECH, y - 96 * ECH, w + 40 * ECH, NMENU * pas + 116 * ECH);
-        texteC("Menu", ECR_L / 2, y - 84 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
+        panneau(x0, y0, w0, h0);
+        texteC("Menu", ECR_L / 2, y0 + 12 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
         snprintf(b, sizeof b, "%s  -  %d pièces  -  %d badge%s", C.nom, P.argent, nbBadges(), nbBadges() > 1 ? "s" : "");
-        texteC(b, ECR_L / 2, y - 46 * ECH, 19 * ECH, C4(0x8a5a2b, 1));
+        texteC(b, ECR_L / 2, y0 + 50 * ECH, 19 * ECH, C4(0x8a5a2b, 1));
         int ml[12]; menuListe(ml);
         for (int i = 0; i < NMENU; i++) {
-            float yy = y + i * pas; int sel = i == MN.sel;
-            rectR(x, yy, w, pas - 6 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
-            if (sel) rectR(x, yy, 8 * ECH, pas - 6 * ECH, 4 * ECH, C4(0xe8642c, 1));
-            texte(menuNom(ml[i]), x + 24 * ECH, yy + (pas - 6 * ECH - 30 * ECH) / 2, 26 * ECH, C4(0x2b2236, 1));
+            float x, yy, w, h; menuCase(i, &x, &yy, &w, &h); int sel = i == MN.sel;
+            rectR(x, yy, w, h, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+            if (sel) rectR(x, yy, 8 * ECH, h, 4 * ECH, C4(0xe8642c, 1));
+            texte(menuNom(ml[i]), x + 24 * ECH, yy + (h - 30 * ECH) / 2, 26 * ECH, C4(0x2b2236, 1));
         }
         break; }
     case PG_EQUIPE:
@@ -412,7 +450,8 @@ static void menusDessiner(void) {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], "", ""};
-        for (int i = 0; i < NOPT; i++) ligneListe(i, i == MN.sel, OPT_NOMS[i], val[i]);
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
+        defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
             "La vitesse des messages pendant les combats.", "Non : plus aucun Animone sauvage ne surgit des hautes herbes (pratique pour visiter).",
             "Le stick droit tourne la caméra dans l'autre sens.",

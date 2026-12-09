@@ -361,6 +361,57 @@ static int autotestZoe(float dt) {
     return 0;
 }
 
+
+/* ---- tools/test_pc.sh tactile : au doigt, sur un écran de téléphone (ANIMONE3D_ECRAN=1600x720, ANIMONE3D_TACTILE=1) :
+   l'interface plus grande, les boutons Menu / A / Retour, deux touchers pour changer une option, l'astuce
+   « Rencontres désactivées », le combat au doigt. Captures 90 à 97. ---- */
+static void attTap(float x, float y) { IN.tap = 1; IN.tx = x; IN.ty = y; }
+static int autotestTactile(float dt) {
+    heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); VUE_DRESSEURS = 0;
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
+    switch (ATL.phase) {
+    case 0: OPT.rencontres = 1; if (AT.t > 0.5f) {
+            verifier(TACTILE && UI_GRAND && fabsf(ECH * 576 - ECR_H) < 2, "au doigt : l'interface est plus grande (576 de haut)");
+            capture("90-tactile-titre"); IN.a = 1; atlSuite(); } break;
+    case 1: if (AT.t > 0.5f) { IN.a = 1; atlSuite(); } break;
+    case 2: if (AT.t < 0.3f) break;
+        if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2); break; }    /* toucher l'écran fait avancer le dialogue */
+        verifier(ETAT == E_MONDE, "au doigt : le dialogue avance en touchant l'écran");
+        M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; M.y = hauteurSol(M.x, M.z); atlSuite(); break;
+    case 3: if (AT.t > 0.6f) { capture("91-tactile-monde"); atlSuite(); } break;
+    case 4: attTap(ECR_L - 90 * ECH, 50 * ECH); atlSuite(); break;                        /* le bouton Menu */
+    case 5: if (AT.t > 0.3f) { verifier(MN.page == PG_MENU, "au doigt : le bouton Menu ouvre le menu"); capture("92-tactile-menu"); atlSuite(); } break;
+    case 6: { int ml[12], k = 0, n = menuListe(ml); for (int i = 0; i < n; i++) if (ml[i] == MN_SAC) k = i;       /* toucher « Sac » */
+        float bx, by, bw, bh; menuCase(k, &bx, &by, &bw, &bh); attTap(bx + bw / 2, by + bh / 2); atlSuite(); break; }
+    case 7: if (AT.t > 0.3f && !ATL.k) { verifier(MN.page == PG_SAC, "au doigt : toucher « Sac » ouvre le sac"); capture("96-tactile-sac"); ATL.k = 1; }
+        else if (ATL.k) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); attTap(rx + rw / 2, ry + rh / 2); atlSuite(); } break;
+    case 8: verifier(MN.page == PG_MENU, "au doigt : le bouton Retour revient au menu"); attTap(20 * ECH, ECR_H / 2); ATL.phase = 30; ATL.t0 = SDL_GetTicks(); AT.t = 0; break;
+    case 30: verifier(MN.page == PG_AUCUNE, "au doigt : toucher à côté du menu le ferme"); menuOuvrir(); pageOuvrir(PG_OPTIONS); OPT.rencontres = 1; ATL.phase = 9; AT.t = 0; break;
+    case 9: attTap(lx + lw / 2, ly + 2 * (lh + 6 * ECH) + lh / 2); atlSuite(); break;         /* « Rencontres » : un premier toucher */
+    case 10: if (AT.t > 0.3f) { verifier(MN.sel == 2 && OPT.rencontres == 1, "au doigt : un premier toucher choisit l'option sans la changer"); capture("93-tactile-options"); attTap(lx + lw / 2, ly + 2 * (lh + 6 * ECH) + lh / 2); atlSuite(); } break;
+    case 11: verifier(OPT.rencontres == 0, "au doigt : un deuxième toucher la change"); MN.page = PG_AUCUNE;
+        mondeEntrer("route-1", 1.5f, 1.5f); atlSuite(); break;
+    case 12: { int ok = 0;                                                                        /* dans les herbes, rencontres coupées : l'astuce */
+        for (int y = 1; y < C.H - 1 && !ok; y++) for (int x = 1; x < C.L - 1 && !ok; x++) if (C.herbe[y][x] && !C.bloque[y][x]) {
+            M.x = x + .5f; M.z = y + .5f; M.caseX = x; M.caseZ = y; M.y = hauteurSol(M.x, M.z); ok = 1; }
+        M.pasSansRencontre = 0; essayerRencontre();
+        verifier(ETAT == E_MONDE && M.infoT > 0 && strstr(M.info, "Rencontres désactivées"), "dans les herbes, rencontres coupées : le jeu le dit");
+        atlSuite(); break; }
+    case 13: if (AT.t > 0.4f) { capture("94-tactile-astuce"); atlSuite(); } break;
+    case 14: { OPT.rencontres = 1; C.taux = 100; M.pasSansRencontre = 0; essayerRencontre(); C.taux = 12;
+            verifier(ETAT == E_COMBAT, "rencontres remises : un Animone sort des herbes"); atlSuite(); } break;
+    case 15: if (B.etat == B_MENU && AT.t > 1.2f) { capture("95-tactile-combat"); atlSuite(); } else if (AT.t > 12) { verifier(0, "le menu du combat"); ATL.phase = 17; } break;
+    case 16: { float w = 250 * ECH, h = 62 * ECH, x0 = ECR_L - 2 * w - 50 * ECH, y0 = ECR_H - 2 * h - 44 * ECH;   /* « Fuite » au doigt */
+        if (B.etat == B_MENU) attTap(x0 + w + 12 * ECH + w / 2, y0 + h + 10 * ECH + h / 2);
+        else if (B.etat == B_SUITE && fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2);
+        if (ETAT == E_MONDE) { verifier(1, "au doigt : fuir le combat"); atlSuite(); } else if (AT.t > 8) { verifier(0, "au doigt : fuir le combat"); atlSuite(); } break; }
+    case 17: if (AT.t > 0.3f) { MN.page = PG_AUCUNE; dire("Bonjour ! Au doigt, on touche l'écran pour lire la suite d'une conversation."); atlSuite(); } break;
+    case 18: if (AT.t > 0.3f) { capture("97-tactile-dialogue"); M.nlignes = 0; atlSuite(); } break;
+    default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
+    }
+    return 0;
+}
+
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
 static int autotestMaj(float dt) {
     AT.t += dt;
@@ -368,6 +419,7 @@ static int autotestMaj(float dt) {
     IN.zoom = IN.recentrer = IN.courir = 0;
     if (AT_ENLIGNE == 1) return autotestEnLigne(dt);
     if (AT_ENLIGNE == 2) return autotestZoe(dt);
+    if (AT_ENLIGNE == 3) return autotestTactile(dt);
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {

@@ -140,7 +140,11 @@ static int lancerRencontre(int mode) {
     return 1;
 }
 static void essayerRencontre(void) {
-    if (!C.herbe[M.caseZ][M.caseX] || !C.nrenc || !OPT.rencontres) return;
+    if (!C.herbe[M.caseZ][M.caseX] || !C.nrenc) return;
+    if (!OPT.rencontres) {          /* coupées dans les options (souvent sans le vouloir, au doigt) : on le dit, une fois par carte */
+        static char dit[48]; if (strcmp(dit, C.id)) { snprintf(dit, sizeof dit, "%s", C.id); infoBreve("Rencontres désactivées : Menu > Options > Rencontres"); }
+        return;
+    }
     if (M.pasSansRencontre > 0) { M.pasSansRencontre--; return; }
     if (P.repousse > 0) { if (--P.repousse == 0) infoBreve("L'effet du Répulsif s'est dissipé."); return; }
     if (rand() % 100 >= C.taux) return;
@@ -191,8 +195,8 @@ static void mondeMaj(float dt) {
     if (enligneInteraction(dt)) return;   /* en ligne : inviter un joueur, une invitation reçue, un échange */
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
-    if (IN.menu || (TACTILE && touche(ECR_L - 110 * ECH, 16 * ECH, 94 * ECH, 60 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(ECR_L - 150 * ECH, ECR_H - 150 * ECH, 130 * ECH, 130 * ECH))) { if (enligneParler()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
+    if (IN.menu || (TACTILE && touche(ECR_L - 180 * ECH, 0, 180 * ECH, 100 * ECH))) { menuOuvrir(); return; }
+    if (IN.a || (TACTILE && touche(ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (enligneParler()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
     if (IN.y && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
@@ -308,8 +312,9 @@ static void mondeDessiner2D(void) {
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
     if (TACTILE && !M.nlignes && !MN.page) {
-        disque(ECR_L - 85 * ECH, ECR_H - 85 * ECH, 52 * ECH, C4(0xf6e1b5, .85f)); texteC("A", ECR_L - 85 * ECH, ECR_H - 106 * ECH, 36 * ECH, C4(0x5a3a1c, 1));
-        rectR(ECR_L - 110 * ECH, 16 * ECH, 94 * ECH, 60 * ECH, 18 * ECH, C4(0xf6e1b5, .85f)); texteC("Menu", ECR_L - 63 * ECH, 32 * ECH, 24 * ECH, C4(0x5a3a1c, 1));
+        disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
+        texteC("A", ECR_L - 115 * ECH, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
+        rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].cote == 0) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
