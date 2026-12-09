@@ -9,7 +9,8 @@ Il distribue le dossier du contenu au jeu :
   GET /<chemin>        un fichier du contenu
   GET /maj             la page des mises à jour ; POST /maj/jeton (le jeton GitHub), POST /maj/verifier, POST /maj/installer
   GET /admin           la page d'admin (admin.html, mot de passe choisi à la première visite) ; son API : /api/admin/*
-  POST /api/jeu/*     les parties en ligne (parties, creer, ouvrir, reprendre, sauver, presence, quitter) : donnees/parties/
+  POST /api/jeu/*     les parties en ligne (parties, creer, ouvrir, reprendre, sauver, presence, quitter) : donnees/parties/ ;
+                       entre joueurs : defi, defi_repondre, combat, troc
 Le jeu ne télécharge que ce qui a changé et garde une copie pour jouer sans le NAS.
 
 Les mises à jour : chaque Release du dépôt animone-3d contient animone3d-nas.zip (ce serveur et le contenu). Le dépôt est privé :
@@ -407,6 +408,8 @@ PARTIES = os.path.join(DONNEES, 'parties')
 _jeu_verrou = threading.Lock()
 _presence = {}            # id de partie -> ce que le joueur a dit de lui (carte, position, Animone qui le suit…)
 PRESENCE_DUREE = 15
+_defis = {}               # les invitations (combat, échange) en attente : id -> {de, vers, genre, equipe, etat, t}
+_rencontres = {}          # les combats et échanges en cours entre deux joueurs : id -> {genre, j1, j2, noms, …}
 
 
 class JeuErreur(Exception):
@@ -548,12 +551,113 @@ def jeu_api(quoi, d):
             ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture')}
                    for v in autres if v['carte'] == moi['carte']]
             tous = [{'nom': v['nom'], 'lieu': v['lieu'] or v['carte']} for v in sorted(autres, key=lambda v: v['nom'].lower())]
-            return {'ici': ici, 'tous': tous}
+            return dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
         if quoi == 'quitter':
             pid, p = _session(d)
             _presence.pop(pid, None)
+            for r in _rencontres.values():
+                if pid in (r['j1'], r['j2']) and r['etat'] == 'encours':
+                    r['etat'] = 'annule'; r['raison'] = '%s a quitté le jeu.' % p['nom']
             return {'ok': 1}
+        if quoi in ('defi', 'defi_repondre', 'combat', 'troc'):
+            pid, p = _session(d)
+            if pid in _presence:
+                _presence[pid]['t'] = maintenant          # pendant un combat ou un échange, il reste « en ligne »
+            return _rencontre_api(quoi, d, pid, p, maintenant)
     raise JeuErreur('introuvable')
+
+
+def _vue_rencontres(pid, maintenant):
+    """Ce que la présence dit en plus : une invitation reçue, une réponse à la sienne, une rencontre qui commence."""
+    for k in [k for k, v in _defis.items() if maintenant - v['t'] > 30]:
+        del _defis[k]
+    for k in [k for k, v in _rencontres.items() if maintenant - v['t'] > 120]:
+        del _rencontres[k]
+    r = {}
+    for df in _defis.values():
+        if df['vers'] == pid and df['etat'] == 'attente':
+            r['defi'] = {'id': df['id'], 'nom': df['nomDe'], 'genre': df['genre']}
+        if df['de'] == pid and df['etat'] == 'refuse':
+            r['refus'] = df['nomVers']; df['etat'] = 'vu'
+    for rc in _rencontres.values():
+        if pid in (rc['j1'], rc['j2']) and rc['etat'] == 'encours':
+            r['rencontre'] = {'id': rc['id'], 'genre': rc['genre'], 'role': 1 if rc['j1'] == pid else 2,
+                              'nom': rc['noms'][rc['j2'] if rc['j1'] == pid else rc['j1']]}
+    return r
+
+
+def _rencontre_api(quoi, d, pid, p, maintenant):
+    """Combats et échanges entre deux joueurs, comme Animone 2D. Le combat : celui qui a lancé le défi (j1) calcule chaque
+    tour avec le coup que l'autre (j2) lui envoie, puis donne le résultat (ce qui s'est passé, l'état des deux équipes),
+    que l'autre rejoue chez lui. Le serveur ne fait que passer les messages."""
+    if quoi == 'defi':
+        vers = str(d.get('vers', ''))
+        a, moi = _presence.get(vers), _presence.get(pid)
+        if not a or not moi or a['carte'] != moi['carte']:
+            raise JeuErreur('Ce joueur vient de partir.')
+        if any(x in (r['j1'], r['j2']) for r in _rencontres.values() if r['etat'] == 'encours' for x in (pid, vers)):
+            raise JeuErreur('Ce joueur est déjà occupé.')
+        for k in [k for k, v in _defis.items() if v['de'] == pid or v['vers'] == pid]:
+            del _defis[k]
+        genre = 'echange' if d.get('genre') == 'echange' else 'combat'
+        df = {'id': secrets.token_hex(5), 'de': pid, 'vers': vers, 'nomDe': p['nom'], 'nomVers': a['nom'], 'genre': genre,
+              'equipe': d.get('equipe') if isinstance(d.get('equipe'), list) else [], 'etat': 'attente', 't': maintenant}
+        _defis[df['id']] = df
+        return {'id': df['id']}
+    if quoi == 'defi_repondre':
+        df = _defis.get(str(d.get('defi', '')))
+        if not df or df['vers'] != pid or df['etat'] != 'attente':
+            raise JeuErreur('Cette invitation n\'est plus valable.')
+        if not d.get('ok'):
+            df['etat'] = 'refuse'; df['t'] = maintenant
+            return {'ok': 1}
+        del _defis[df['id']]
+        rc = {'id': secrets.token_hex(5), 'genre': df['genre'], 'j1': df['de'], 'j2': pid, 'etat': 'encours', 't': maintenant,
+              'noms': {df['de']: df['nomDe'], pid: p['nom']}, 'raison': '',
+              'equipes': {df['de']: df['equipe'], pid: d.get('equipe') if isinstance(d.get('equipe'), list) else []},
+              'actions': {}, 'resultats': {}, 'choix': {}, 'valide': {}}
+        _rencontres[rc['id']] = rc
+        journal('%s : %s et %s' % ('Combat' if rc['genre'] == 'combat' else 'Échange', df['nomDe'], p['nom']))
+        return {'id': rc['id'], 'role': 2}
+    rc = _rencontres.get(str(d.get('rencontre', '')))
+    if not rc or pid not in (rc['j1'], rc['j2']) or rc['genre'] != ('combat' if quoi == 'combat' else 'echange'):
+        raise JeuErreur('Ce combat n\'existe plus.' if quoi == 'combat' else 'Cet échange n\'existe plus.')
+    autre = rc['j2'] if rc['j1'] == pid else rc['j1']
+    rc['t'] = maintenant
+    if d.get('annule') and rc['etat'] == 'encours':
+        rc['etat'] = 'annule'; rc['raison'] = '%s a %s.' % (p['nom'], 'abandonné' if quoi == 'combat' else 'annulé l\'échange')
+    base = {'etat': rc['etat'], 'raison': rc['raison'], 'nom': rc['noms'][autre], 'role': 1 if rc['j1'] == pid else 2}
+    if quoi == 'combat':
+        tour = str(int(_nombre(d.get('tour'), 0, 9999)))
+        if 'action' in d and pid == rc['j2']:
+            rc['actions'][tour] = str(d['action'])[:40]
+        if isinstance(d.get('resultat'), dict) and pid == rc['j1']:
+            rc['resultats'][tour] = d['resultat']
+            if d['resultat'].get('fin'):
+                rc['etat'] = 'fini'
+        if d.get('equipe'):
+            base['equipe'] = rc['equipes'][autre]
+        if pid == rc['j1'] and tour in rc['actions']:
+            base['action'] = rc['actions'][tour]
+        if pid == rc['j2'] and tour in rc['resultats']:
+            base['resultat'] = rc['resultats'][tour]
+            if rc['etat'] == 'fini':
+                base['etat'] = 'encours'               # le dernier résultat est bien arrivé : il se rejoue avant la fin
+        return base
+    if rc['etat'] == 'encours':
+        if 'mon' in d:
+            m = d['mon'] if isinstance(d['mon'], dict) else None
+            if m != rc['choix'].get(pid):
+                rc['choix'][pid] = m; rc['valide'] = {}          # un changement annule les validations
+        if d.get('valide') is not None:
+            rc['valide'][pid] = 1 if d.get('valide') else 0
+        if rc['choix'].get(rc['j1']) and rc['choix'].get(rc['j2']) and rc['valide'].get(rc['j1']) and rc['valide'].get(rc['j2']):
+            rc['etat'] = 'fini'
+    if rc['etat'] == 'fini':
+        rc.setdefault('recu', {})[pid] = 1
+    base.update({'etat': rc['etat'], 'sien': rc['choix'].get(autre), 'valideSien': rc['valide'].get(autre, 0),
+                 'valideMien': rc['valide'].get(pid, 0)})
+    return base
 
 
 class Requete(BaseHTTPRequestHandler):

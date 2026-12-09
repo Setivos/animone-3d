@@ -252,4 +252,10 @@ son code ; la console garde un jeton pour **reprendre** sans retaper le code. La
 Dans le monde, on **voit les autres joueurs** de la même carte (leur nom au-dessus de la tête, l'Animone qui les suit) ;
 « **Qui joue ?** » (menu) dit où est chacun. Le réseau tourne dans un fil à part (`source/en_ligne.h`) : la présence part deux
 fois par seconde sans bloquer l'image. API : `POST /api/jeu/parties|creer|ouvrir|reprendre|sauver|presence|quitter`.
-Test : `tools/test_pc.sh enligne` (serveur local et un faux joueur, `tools/faux_joueur.py`), captures `70` à `74`.
+**Entre joueurs** : A devant un autre joueur, « Combattre / Échanger / Rien » ; il reçoit l'invitation et l'accepte ou non.
+Le **combat** : celui qui invite calcule chaque tour (avec le coup que l'autre lui envoie par le NAS) et l'autre rejoue le
+résultat ; un Animone K.O. est remplacé par le suivant en forme ; « Abandon » à la place de la fuite, pas de Bulle. C'est un
+combat amical : les deux équipes reviennent comme avant (le gagnant compte une victoire). L'**échange** : chacun choisit un
+Animone, voit celui de l'autre, puis les deux valident.
+Test : `tools/test_pc.sh enligne` (serveur local, un faux joueur `tools/faux_joueur.py`, et une deuxième console qui joue
+Zoé : elle accepte le combat et l'échange de Sam), captures `70` à `81`.

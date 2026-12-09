@@ -161,13 +161,15 @@ static int atlCode(const char *code) {                /* taper un code au pavé,
     if (ATL.k < 4) { int d = code[ATL.k] - '0'; int k = d ? d - 1 : 10; ELU.kr = k / 3; ELU.kc = k % 3; IN.a = 1; ATL.k++; return 0; }
     ELU.kr = 3; ELU.kc = 2; IN.a = 1; return 1;
 }
+static int atlMeilleure(void) { Mon *m = bMon(0); int b = m->att[0]; for (int k = 1; k < m->natt; k++) if (ATT[m->att[k]].puissance > ATT[b].puissance) b = m->att[k]; return b; }
+static ElAutre *atlAutre(const char *nom) { for (int i = 0; i < EL.nautres; i++) if (!strcmp(EL.autres[i].r.nom, nom)) return &EL.autres[i]; return NULL; }
 static int autotestEnLigne(float dt) {
-    (void)dt;
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; VUE_DRESSEURS = 0;
     switch (ATL.phase) {
     case 0: if (AT.t > 0.5f) { verifier(ETAT == E_TITRE && !strcmp(TITRE_CHOIX[titreChoix(T.aSauvegarde ? 2 : 1)], "Jouer en ligne"), "écran titre : « Jouer en ligne »");
                 T.sel = T.aSauvegarde ? 2 : 1; IN.a = 1; atlSuite(); } break;
-    case 1: verifier(ETAT == E_ENLIGNE && cJSON_GetArraySize(ELU.parties) == 1 && !strcmp(jstr(cJSON_GetArrayItem(ELU.parties, 0), "nom", ""), "Lina"), "la liste des parties du NAS (Lina)");
+    case 1: { int lina = 0; cJSON *p; cJSON_ArrayForEach(p, ELU.parties) lina |= !strcmp(jstr(p, "nom", ""), "Lina");
+            verifier(ETAT == E_ENLIGNE && cJSON_GetArraySize(ELU.parties) == 2 && lina, "la liste des parties du NAS (Lina et Zoé)"); }
             capture("70-enligne-parties"); atlSuite(); break;
     case 2: ELU.sel = eluLignes() - 2; IN.a = 1; atlSuite(); break;          /* Créer une partie */
     case 3: verifier(ELU.mode == ELU_NOM, "le clavier du nom"); atlSuite(); break;
@@ -197,7 +199,7 @@ static int autotestEnLigne(float dt) {
         } else if (atlAttendu(10000)) { verifier(0, "on voit Lina sur la carte"); atlSuite(); }
         break;
     case 10: M.nlignes = 0; menuOuvrir(); MN.sel = menuIdx(MN_QUIJOUE); verifier(menuIdx(MN_QUIJOUE) > 0, "« Qui joue ? » est dans le menu"); IN.a = 1; atlSuite(); break;
-    case 11: verifier(MN.page == PG_QUIJOUE && EL.vNtous == 1 && !strcmp(EL.vTous[0][0], "Lina"), "« Qui joue ? » : Lina et son lieu"); capture("73-qui-joue"); atlSuite(); break;
+    case 11: verifier(MN.page == PG_QUIJOUE && EL.vNtous >= 1 && !strcmp(EL.vTous[0][0], "Lina"), "« Qui joue ? » : Lina et son lieu"); capture("73-qui-joue"); atlSuite(); break;
     case 12: MN.page = PG_AUCUNE; P.argent = 4321; P.x = M.x; P.z = M.z; sauvegarder(); atlSuite(); break;
     case 13: { int vide; SDL_LockMutex(EL.mx); vide = !EL.aSauver; SDL_UnlockMutex(EL.mx);
         if (vide || atlAttendu(8000)) {
@@ -206,14 +208,82 @@ static int autotestEnLigne(float dt) {
             cJSON_Delete(r); atlSuite();
         } break; }
     case 14: titreEntrer(); verifier(!EN_LIGNE, "retour au titre : la partie en ligne se ferme"); memset(&P, 0, sizeof P); enligneEcran(); atlSuite(); break;
-    case 15: { verifier(!strcmp(ELU.repNom, "Sam") && cJSON_GetArraySize(ELU.parties) == 2, "la liste : « Reprendre : Sam », et 2 parties");
+    case 15: { verifier(!strcmp(ELU.repNom, "Sam") && cJSON_GetArraySize(ELU.parties) == 3, "la liste : « Reprendre : Sam », et 3 parties");
         int i = 0; for (; i < cJSON_GetArraySize(ELU.parties); i++) if (!strcmp(jstr(cJSON_GetArrayItem(ELU.parties, i), "nom", ""), "Sam")) break;
         ELU.sel = i + 1; IN.a = 1; atlSuite(); break; }
     case 16: verifier(ELU.mode == ELU_CODE && !ELU.creer, "Sam demande son code"); atlSuite(); break;
     case 17: if (atlCode("9999")) atlSuite(); break;
     case 18: verifier(ETAT == E_ENLIGNE && ELU.msgT > 0 && strstr(ELU.msg, "code"), "un mauvais code est refusé"); capture("74-enligne-code"); atlSuite(); break;
     case 19: if (atlCode("1234")) atlSuite(); break;
-    case 20: verifier(ETAT == E_MONDE && EN_LIGNE && P.argent == 4321 && P.n >= 1, "le bon code rouvre la partie, telle qu'elle était sur le NAS"); atlSuite(); break;
+    case 20: verifier(ETAT == E_MONDE && EN_LIGNE && P.argent == 4321 && P.n >= 1, "le bon code rouvre la partie, telle qu'elle était sur le NAS");
+        P.equipe[0] = nouveauMon(espIdx("braisou"), 40); atlSuite(); break;      /* (un Animone fort : le combat sera court) */
+    /* ---- avec Zoé (une deuxième console : le scénario « enligne-zoe ») : un combat, puis un échange ---- */
+    case 21: case 25: { ElAutre *z = atlAutre("Zoe");
+        if (z && hypotf(z->x - M.x, z->z - M.z) < 2.5f && RC.etat == RC_RIEN && AT.t > 1) {
+            M.angle = atan2f(z->x - M.x, z->z - M.z); M.camAngle = M.angle + PI + 0.6f; IN.a = 1; atlSuite();
+        } else if (atlAttendu(60000)) { verifier(0, "Zoé arrive à côté de nous"); ATL.phase = 99; }
+        break; }
+    case 22: case 26: verifier(RC.etat == RC_CHOIX && !strcmp(RC.cibleNom, "Zoe"), "A devant Zoé : Combattre / Échanger / Rien");
+        if (ATL.phase == 22) capture("75-inviter");
+        RC.sel = ATL.phase == 22 ? 0 : 1; IN.a = 1; atlSuite(); break;
+    case 23: if (ETAT == E_COMBAT && B.pvp == 1) { verifier(B.nadv == 2 && !strcmp(B.nomDr, "Zoe"), "Zoé accepte : le combat commence, avec son équipe"); atlSuite(); }
+        else if (atlAttendu(20000)) { verifier(0, "Zoé accepte le combat"); ATL.phase = 99; }
+        break;
+    case 24:                                   /* le combat : toujours la première attaque */
+        if (ETAT == E_COMBAT) {
+            if (B.etat == B_MENU) { if (!ATL.k) { ATL.k = 1; capture("76-combat-en-ligne"); break; } pvpChoisir(atlMeilleure(), -1); }
+            else if (B.etat == B_ATTENTE && ATL.k == 1) { ATL.k = 2; capture("77-combat-attente"); }
+            else if ((B.etat == B_SUITE || B.etat == B_INTRO) && fmodf(AT.t, 0.2f) < dt) IN.a = 1;
+            if (atlAttendu(90000)) { verifier(0, "le combat en ligne se finit"); ATL.phase = 99; }
+        } else if (ETAT == E_MONDE) {
+            verifier(B.issue == 1 && P.equipe[0].pv == P.equipe[0].pvmax && P.victoires >= 1, "combat en ligne gagné ; l'équipe revient comme avant");
+            atlSuite();
+        }
+        break;
+    case 27: if (RC.etat == RC_ECHANGE) { verifier(!strcmp(RC.nom, "Zoe"), "Zoé accepte l'échange"); RC.sel = 0; IN.a = 1; atlSuite(); }
+        else if (atlAttendu(20000)) { verifier(0, "Zoé accepte l'échange"); ATL.phase = 99; }
+        break;
+    case 28: if (RC.sien && RC.mien == 0) { capture("78-echange"); atlSuite(); } else if (atlAttendu(20000)) { verifier(0, "Zoé propose un Animone"); ATL.phase = 99; } break;
+    case 29: RC.sel = P.n; IN.a = 1; atlSuite(); break;            /* Valider */
+    case 30: if (RC.etat == RC_RIEN) { verifier(P.equipe[0].esp == espIdx("bulloutre") && P.equipe[0].niv == 6, "échange fait : Bulloutre de Zoé arrive dans l'équipe"); atlSuite(); }
+        else if (atlAttendu(20000)) { verifier(0, "l'échange se conclut"); ATL.phase = 99; }
+        break;
+    default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
+    }
+    return 0;
+}
+/* la deuxième console (Zoé, partie créée par tools/test_pc.sh) : elle rejoint Sam, accepte son combat et son échange */
+static int autotestZoe(float dt) {
+    heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; VUE_DRESSEURS = 0;
+    if (ETAT == E_MONDE && ATL.phase >= 1 && ATL.phase < 9) {          /* toujours juste à côté de Sam */
+        ElAutre *s = atlAutre("Sam");
+        if (s && hypotf(s->x - M.x, s->z - M.z) > 2.2f) { M.x = s->x + 1.3f; M.z = s->z + .4f; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; }
+        if (s) M.angle = atan2f(s->x - M.x, s->z - M.z);
+        M.nlignes = 0;
+    }
+    if (ATL.phase && SDL_GetTicks() - ATL.t0 > 120000) { verifier(0, "Zoé : le scénario avance"); ATL.phase = 99; }
+    switch (ATL.phase) {
+    case 0: if (AT.t > 0.5f) {
+        cJSON *r = elDemande("parties", NULL, 0), *p; const char *id = "";
+        cJSON_ArrayForEach(p, cJSON_GetObjectItem(r, "parties")) if (!strcmp(jstr(p, "nom", ""), "Zoe")) id = jstr(p, "id", "");
+        cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "id", id); cJSON_AddStringToObject(c, "code", "1111");
+        cJSON *o = elDemande("ouvrir", c, 0);
+        verifier(o && jstr(o, "jeton", "")[0], "Zoé ouvre sa partie");
+        if (o && jstr(o, "jeton", "")[0]) eluOuvert(o);
+        cJSON_Delete(o); cJSON_Delete(r); atlSuite(); } break;
+    case 1: if (RC.etat == RC_RECU) { verifier(RC.defiGenre == G_COMBAT && !strcmp(RC.defiNom, "Sam"), "Zoé : Sam veut combattre"); capture("80-zoe-invitation"); atlSuite(); } break;
+    case 2: RC.sel = 0; IN.a = 1; atlSuite(); break;
+    case 3: if (ETAT == E_COMBAT && B.pvp == 2) { verifier(!strcmp(B.nomDr, "Sam"), "Zoé : le combat commence (Sam calcule les tours)"); atlSuite(); } break;
+    case 4:
+        if (ETAT == E_COMBAT) {
+            if (B.etat == B_MENU) pvpChoisir(atlMeilleure(), -1);
+            else if ((B.etat == B_SUITE || B.etat == B_INTRO) && fmodf(AT.t, 0.2f) < dt) { if (!ATL.k && B.iev > 2 && B.ev[B.iev].type == EV_MSG && strstr(B.ev[B.iev].txt, "utilise")) { ATL.k = 1; capture("81-zoe-combat"); } else IN.a = 1; }
+        } else if (ETAT == E_MONDE) { verifier(B.issue == 2 && P.equipe[0].pv == P.equipe[0].pvmax, "Zoé : combat perdu, équipe comme avant"); atlSuite(); }
+        break;
+    case 5: if (RC.etat == RC_RECU) { verifier(RC.defiGenre == G_ECHANGE, "Zoé : Sam veut échanger"); RC.sel = 0; IN.a = 1; atlSuite(); } break;
+    case 6: if (RC.etat == RC_ECHANGE) { RC.sel = 0; IN.a = 1; atlSuite(); } break;
+    case 7: if (RC.sien && RC.mien == 0 && RC.valSien) { RC.sel = P.n; IN.a = 1; atlSuite(); } break;
+    case 8: if (RC.etat == RC_RIEN) { verifier(P.equipe[0].esp == espIdx("braisou"), "Zoé : échange fait, elle reçoit l'Animone de Sam"); atlSuite(); } break;
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -224,7 +294,8 @@ static int autotestMaj(float dt) {
     AT.t += dt;
     IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
     IN.zoom = IN.recentrer = IN.courir = 0;
-    if (AT_ENLIGNE) return autotestEnLigne(dt);
+    if (AT_ENLIGNE == 1) return autotestEnLigne(dt);
+    if (AT_ENLIGNE == 2) return autotestZoe(dt);
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {

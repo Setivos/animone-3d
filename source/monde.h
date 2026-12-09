@@ -38,6 +38,7 @@ static void histoireParler(Habitant *h); static int histoireMaj(float dt); stati
 static void histoireDessiner3D(void); static void histoireDessiner2D(void); static void carnetOuvrir(void);
 static void rochersCharger(void); static void scenesCarte(void);
 static void enligneMaj(float dt); static void enligneDessiner3D(void); static void enligneDessiner2D(void);   /* en_ligne.h */
+static int enligneInteraction(float dt); static int enligneParler(void); static void enligneInteractionDessiner(void);
 static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 
@@ -180,10 +181,11 @@ static void mondeMaj(float dt) {
     }
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
+    if (enligneInteraction(dt)) return;   /* en ligne : inviter un joueur, une invitation reçue, un échange */
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
     if (IN.menu || (TACTILE && touche(ECR_L - 110 * ECH, 16 * ECH, 94 * ECH, 60 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(ECR_L - 150 * ECH, ECR_H - 150 * ECH, 130 * ECH, 130 * ECH))) { parler(); if (M.nlignes || pecheActive()) return; if (!M.nlignes && pecheEssayer()) return; }
+    if (IN.a || (TACTILE && touche(ECR_L - 150 * ECH, ECR_H - 150 * ECH, 130 * ECH, 130 * ECH))) { if (enligneParler()) return; parler(); if (M.nlignes || pecheActive()) return; if (!M.nlignes && pecheEssayer()) return; }
     if (IN.y && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
@@ -303,5 +305,6 @@ static void mondeDessiner2D(void) {
     pecheDessiner2D();
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
+    enligneInteractionDessiner();
 }
 #include "promeneurs.h"

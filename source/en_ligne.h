@@ -24,7 +24,12 @@ static struct {
     char vTous[EL_TOUS][2][44]; int vNtous, vHors;
     float tPresence;
     Mesh corps[6]; int corpsFaits;
+    /* entre joueurs (sous mx) : une invitation reçue, un refus, une rencontre (combat, échange) qui commence */
+    struct { char id[12], nom[20]; int genre; } defi; char refus[20]; struct { char id[12], nom[20]; int genre, role; } renc;
+    /* une demande qui part dans le fil (combat, échange : on demande souvent, sans bloquer l'image) */
+    char reqQuoi[16], repQuoi[16]; char *reqCorps; char *rep; int repPret, reqEnCours;
 } EL;
+enum { G_COMBAT, G_ECHANGE };
 
 /* ---- une demande au NAS (bloquante : écrans du titre, ou depuis le fil réseau) ---- */
 static cJSON *elDemandeTexte(const char *quoi, const char *corps, int delai) {
@@ -41,6 +46,28 @@ static cJSON *elDemande(const char *quoi, cJSON *corps, int avecJeton) {
     if (avecJeton) { cJSON_AddStringToObject(corps, "id", EL.id); cJSON_AddStringToObject(corps, "jeton", EL.jeton); }
     char *t = cJSON_PrintUnformatted(corps); cJSON_Delete(corps);
     cJSON *r = elDemandeTexte(quoi, t, 8); free(t);
+    return r;
+}
+/* une demande sans attendre : 0 si une autre est déjà en route ; la réponse arrive par elRecu() */
+static int elEnvoyer(const char *quoi, cJSON *corps) {
+    if (!EL.mx || EL.reqEnCours) { cJSON_Delete(corps); return 0; }
+    cJSON_AddStringToObject(corps, "id", EL.id); cJSON_AddStringToObject(corps, "jeton", EL.jeton);
+    char *t = cJSON_PrintUnformatted(corps); cJSON_Delete(corps);
+    SDL_LockMutex(EL.mx); snprintf(EL.reqQuoi, sizeof EL.reqQuoi, "%s", quoi); free(EL.reqCorps); EL.reqCorps = t; EL.reqEnCours = 1; EL.repPret = 0; SDL_UnlockMutex(EL.mx);
+    return 1;
+}
+/* la réponse de la demande quoi (à libérer), NULL si elle n'est pas encore là ; un NAS muet donne {"erreur": …}.
+   (La réponse d'une autre demande, restée en route, est jetée.) */
+static cJSON *elRecu(const char *quoi) {
+    cJSON *r = NULL;
+    if (!EL.mx) return NULL;
+    SDL_LockMutex(EL.mx);
+    if (EL.repPret && strcmp(EL.repQuoi, quoi)) { free(EL.rep); EL.rep = NULL; EL.repPret = 0; EL.reqEnCours = 0; }
+    else if (EL.repPret) {
+        r = EL.rep ? cJSON_Parse(EL.rep) : NULL; free(EL.rep); EL.rep = NULL; EL.repPret = 0; EL.reqEnCours = 0;
+        if (!r) { r = cJSON_CreateObject(); cJSON_AddStringToObject(r, "erreur", "Le NAS ne répond pas."); }
+    }
+    SDL_UnlockMutex(EL.mx);
     return r;
 }
 static const char *elErreur(cJSON *r) { return r ? cJSON_GetStringValue(cJSON_GetObjectItem(r, "erreur")) : "Le NAS ne répond pas."; }
@@ -67,6 +94,14 @@ static int elFil(void *u) {
             SDL_UnlockMutex(EL.mx);
             if (!ok) SDL_Delay(1500);
         }
+        char quoi[16], *rq = NULL;
+        SDL_LockMutex(EL.mx); if (EL.reqCorps) { rq = EL.reqCorps; EL.reqCorps = NULL; memcpy(quoi, EL.reqQuoi, sizeof quoi); } SDL_UnlockMutex(EL.mx);
+        if (rq) {
+            if (!NAS.adresse[0]) nasAdresse();
+            char url[400]; snprintf(url, sizeof url, "%s/api/jeu/%s", NAS.adresse, quoi);
+            unsigned char *r = httpRequete(url, rq, NULL, 8); free(rq);
+            SDL_LockMutex(EL.mx); free(EL.rep); EL.rep = (char *)r; EL.repPret = 1; memcpy(EL.repQuoi, quoi, sizeof quoi); SDL_UnlockMutex(EL.mx);
+        }
         if (pr[0]) {
             cJSON *r = elDemandeTexte("presence", pr, 5);
             SDL_LockMutex(EL.mx);
@@ -84,6 +119,14 @@ static int elFil(void *u) {
                 cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "tous")) if (EL.ntous < EL_TOUS) {
                     snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", "")); EL.ntous++;
                 }
+                cJSON *df = cJSON_GetObjectItem(r, "defi"), *rc = cJSON_GetObjectItem(r, "rencontre");
+                if (df) { snprintf(EL.defi.id, sizeof EL.defi.id, "%s", jstr(df, "id", "")); snprintf(EL.defi.nom, sizeof EL.defi.nom, "%s", jstr(df, "nom", "?"));
+                          EL.defi.genre = !strcmp(jstr(df, "genre", ""), "echange") ? G_ECHANGE : G_COMBAT; }
+                else EL.defi.id[0] = 0;
+                if (cJSON_GetObjectItem(r, "refus")) snprintf(EL.refus, sizeof EL.refus, "%s", jstr(r, "refus", "?"));
+                if (rc) { snprintf(EL.renc.id, sizeof EL.renc.id, "%s", jstr(rc, "id", "")); snprintf(EL.renc.nom, sizeof EL.renc.nom, "%s", jstr(rc, "nom", "?"));
+                          EL.renc.genre = !strcmp(jstr(rc, "genre", ""), "echange") ? G_ECHANGE : G_COMBAT; EL.renc.role = (int)jnum(rc, "role", 1); }
+                else EL.renc.id[0] = 0;
             } else EL.horsLigne = 1;
             SDL_UnlockMutex(EL.mx);
             cJSON_Delete(r);
@@ -117,7 +160,8 @@ static void enligneQuitter(void) {
         cJSON_Delete(elDemandeTexte("sauver", c, 6)); free(c); free(EL.aSauver); EL.aSauver = NULL;
     }
     cJSON_Delete(elDemande("quitter", NULL, 1));
-    EN_LIGNE = 0; EL.nautres = 0;
+    EN_LIGNE = 0; EL.nautres = 0; EL.reqEnCours = 0; EL.repPret = 0; free(EL.reqCorps); EL.reqCorps = NULL; free(EL.rep); EL.rep = NULL;
+    EL.defi.id[0] = EL.renc.id[0] = EL.refus[0] = 0;
 }
 static void enligneSauver(const char *texte) {
     if (!EN_LIGNE || !EL.mx) return;
@@ -125,6 +169,7 @@ static void enligneSauver(const char *texte) {
 }
 
 /* ---- dans le monde : la présence, et les autres joueurs ---- */
+static void rencontreVue(void);   /* plus bas */
 static void enligneMaj(float dt) {
     if (!EN_LIGNE || !EL.mx) return;
     EL.tPresence += dt;
@@ -157,6 +202,7 @@ static void enligneMaj(float dt) {
         memcpy(EL.vTous, EL.tous, sizeof EL.tous); EL.vNtous = EL.ntous;
     }
     SDL_UnlockMutex(EL.mx);
+    rencontreVue();
     for (int i = 0; i < EL.nautres; i++) {          /* on glisse vers la dernière position reçue */
         ElAutre *a = &EL.autres[i]; float k = clampf(dt * 8, 0, 1);
         float dx = a->r.x - a->x, dz = a->r.z - a->z;
@@ -397,4 +443,361 @@ static void enligneEcranDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, ECR_H - 110 * ECH, w, 42 * ECH, 21 * ECH, C4(0x8a2c2c, .9f * a));
         texteC(ELU.msg, ECR_L / 2, ECR_H - 102 * ECH, 22 * ECH, C4(0xffffff, a));
     }
+}
+
+/* =============================================================== entre joueurs : inviter, combattre, échanger (comme Animone 2D)
+   A devant un autre joueur : « Combattre / Échanger / Rien ». L'autre reçoit l'invitation (par la présence) et répond.
+   Le combat : celui qui invite calcule les tours (combat.h, B.pvp = 1) avec le coup que l'autre lui envoie, l'autre rejoue
+   le résultat (B.pvp = 2). Après un combat entre joueurs, les deux équipes reviennent comme avant (combat amical). */
+enum { RC_RIEN, RC_CHOIX, RC_INVITE, RC_RECU, RC_ECHANGE };
+static struct {
+    int etat, sel; float t;
+    char cible[12], cibleNom[20];                 /* le joueur devant nous (RC_CHOIX, RC_INVITE) */
+    char defiId[12], defiNom[20]; int defiGenre;  /* l'invitation reçue (RC_RECU) */
+    char id[12], nom[20]; int genre, role;        /* la rencontre en cours */
+    int mien; cJSON *sien; int valMien, valSien; float poll; char vu[12];   /* l'échange */
+} RC = {.mien = -1};
+static void pastillesTypes(Espece *e, float x, float y);   /* menus.h */
+static cJSON *equipeJSON(void) { cJSON *a = cJSON_CreateArray(); for (int i = 0; i < P.n; i++) cJSON_AddItemToArray(a, monVersJSON(&P.equipe[i], 0)); return a; }
+static void combatEnLigne(const char *id, int role, const char *nom);
+static void echangeOuvrir(const char *id, const char *nom);
+
+/* chaque image (enligneMaj) : une invitation reçue, une réponse, une rencontre qui commence */
+static void rencontreVue(void) {
+    char refus[20] = ""; int commence = 0; char rid[12] = "", rnom[20] = ""; int rgenre = 0, rrole = 0;
+    SDL_LockMutex(EL.mx);
+    if (EL.refus[0]) { memcpy(refus, EL.refus, sizeof refus); EL.refus[0] = 0; }
+    if (EL.defi.id[0] && RC.etat == RC_RIEN && !M.nlignes && !MN.page && strcmp(RC.vu, EL.defi.id)) {
+        RC.etat = RC_RECU; RC.sel = 0; memcpy(RC.defiId, EL.defi.id, sizeof RC.defiId); memcpy(RC.defiNom, EL.defi.nom, sizeof RC.defiNom); RC.defiGenre = EL.defi.genre;
+        memcpy(RC.vu, EL.defi.id, sizeof RC.vu);
+    }
+    if (EL.renc.id[0] && strcmp(EL.renc.id, RC.id)) { commence = 1; memcpy(rid, EL.renc.id, sizeof rid); memcpy(rnom, EL.renc.nom, sizeof rnom); rgenre = EL.renc.genre; rrole = EL.renc.role; }
+    SDL_UnlockMutex(EL.mx);
+    if (refus[0] && RC.etat == RC_INVITE) { char b[80]; snprintf(b, sizeof b, "%s ne veut pas pour l'instant.", refus); infoBreve(b); RC.etat = RC_RIEN; }
+    if (commence && ETAT == E_MONDE) {
+        snprintf(RC.id, sizeof RC.id, "%s", rid); snprintf(RC.nom, sizeof RC.nom, "%s", rnom); RC.genre = rgenre; RC.role = rrole;
+        RC.etat = RC_RIEN; MN.page = PG_AUCUNE; M.nlignes = 0;
+        if (rgenre == G_COMBAT) combatEnLigne(rid, rrole, rnom); else echangeOuvrir(rid, rnom);
+    }
+}
+/* A dans le monde : un autre joueur juste devant ? (1 si on s'occupe de lui) */
+static int enligneParler(void) {
+    if (!EN_LIGNE || RC.etat != RC_RIEN) return 0;
+    float fx = sinf(M.angle), fz = cosf(M.angle);
+    for (int i = 0; i < EL.nautres; i++) {
+        ElAutre *a = &EL.autres[i]; float dx = a->x - M.x, dz = a->z - M.z, d = sqrtf(dx * dx + dz * dz);
+        if (d > 1.8f || (dx * fx + dz * fz) / (d + 1e-4f) < 0.3f) continue;
+        snprintf(RC.cible, sizeof RC.cible, "%s", a->r.id); snprintf(RC.cibleNom, sizeof RC.cibleNom, "%s", a->r.nom);
+        RC.etat = RC_CHOIX; RC.sel = 0; M.angle = atan2f(dx, dz);
+        return 1;
+    }
+    return 0;
+}
+static void inviter(int genre) {
+    cJSON *c = cJSON_CreateObject();
+    cJSON_AddStringToObject(c, "vers", RC.cible); cJSON_AddStringToObject(c, "genre", genre == G_ECHANGE ? "echange" : "combat");
+    if (genre == G_COMBAT) cJSON_AddItemToObject(c, "equipe", equipeJSON());
+    cJSON *r = elDemande("defi", c, 1);
+    if (r && jstr(r, "id", "")[0]) { RC.etat = RC_INVITE; RC.t = 0; }
+    else { infoBreve(elErreur(r)); RC.etat = RC_RIEN; }
+    cJSON_Delete(r);
+}
+static void repondre(int ok) {
+    cJSON *c = cJSON_CreateObject();
+    cJSON_AddStringToObject(c, "defi", RC.defiId); cJSON_AddBoolToObject(c, "ok", ok);
+    if (ok) cJSON_AddItemToObject(c, "equipe", equipeJSON());
+    cJSON *r = elDemande("defi_repondre", c, 1);
+    RC.etat = RC_RIEN;
+    if (ok && r && jstr(r, "id", "")[0]) {            /* ça commence tout de suite, sans attendre la présence */
+        char id[12]; snprintf(id, sizeof id, "%s", jstr(r, "id", ""));
+        snprintf(RC.id, sizeof RC.id, "%s", id); snprintf(RC.nom, sizeof RC.nom, "%s", RC.defiNom); RC.genre = RC.defiGenre; RC.role = 2;
+        if (RC.genre == G_COMBAT) combatEnLigne(id, 2, RC.defiNom); else echangeOuvrir(id, RC.defiNom);
+    } else if (ok) infoBreve(elErreur(r));
+    cJSON_Delete(r);
+}
+
+/* ---- l'échange : chacun choisit un Animone de son équipe, puis les deux valident ---- */
+static void echangeOuvrir(const char *id, const char *nom) {
+    snprintf(RC.id, sizeof RC.id, "%s", id); snprintf(RC.nom, sizeof RC.nom, "%s", nom);
+    RC.etat = RC_ECHANGE; RC.sel = 0; RC.mien = -1; cJSON_Delete(RC.sien); RC.sien = NULL; RC.valMien = RC.valSien = 0; RC.poll = 0;
+}
+static void echangeFermer(const char *msg) { RC.etat = RC_RIEN; cJSON_Delete(RC.sien); RC.sien = NULL; if (msg) infoBreve(msg); }
+static void echangeEnvoyer(int quoi) {           /* 0 : juste demander ; 1 : mon choix ; 2 : valider ; 3 : annuler */
+    cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", RC.id);
+    if (quoi == 1) cJSON_AddItemToObject(c, "mon", monVersJSON(&P.equipe[RC.mien], 0));
+    if (quoi == 2) cJSON_AddNumberToObject(c, "valide", 1);
+    if (quoi == 3) cJSON_AddNumberToObject(c, "annule", 1);
+    if (quoi) { cJSON *r = elDemande("troc", c, 1); cJSON_Delete(r); }     /* (un choix : on attend que ce soit arrivé) */
+    else elEnvoyer("troc", c);
+}
+static void echangeMaj(float dt) {
+    cJSON *r = elRecu("troc");
+    if (r) {
+        const char *e = jstr(r, "etat", "");
+        if (cJSON_GetObjectItem(r, "erreur")) { echangeFermer(elErreur(r)); cJSON_Delete(r); return; }
+        if (!strcmp(e, "annule")) { echangeFermer(jstr(r, "raison", "L'échange est annulé.")); cJSON_Delete(r); return; }
+        cJSON *si = cJSON_GetObjectItem(r, "sien");
+        cJSON_Delete(RC.sien); RC.sien = cJSON_IsObject(si) ? cJSON_Duplicate(si, 1) : NULL;
+        RC.valSien = (int)jnum(r, "valideSien", 0); RC.valMien = (int)jnum(r, "valideMien", 0);
+        if (!strcmp(e, "fini") && RC.mien >= 0 && RC.sien) {
+            Mon m; char b[120];
+            if (monDeJSON(RC.sien, &m, 0)) {
+                snprintf(b, sizeof b, "Échange réussi : %s part avec %s, %s arrive !", P.equipe[RC.mien].surnom, RC.nom, m.surnom);
+                P.equipe[RC.mien] = m; P.vus[m.esp] = P.attrapes[m.esp] = 1; P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder();
+            } else snprintf(b, sizeof b, "Cet Animone est inconnu de ton jeu : échange impossible.");
+            echangeFermer(b); cJSON_Delete(r); return;
+        }
+        cJSON_Delete(r);
+    }
+    if ((RC.poll -= dt) <= 0 && !EL.reqEnCours) { RC.poll = .4f; echangeEnvoyer(0); }
+    int n = P.n + 2;                          /* l'équipe, Valider, Annuler */
+    if (IN.haut) RC.sel = (RC.sel + n - 1) % n;
+    if (IN.bas) RC.sel = (RC.sel + 1) % n;
+    float lw = 440 * ECH, lx = ECR_L / 2 - lw - 20 * ECH, ly = 150 * ECH;
+    if (IN.tap) for (int i = 0; i < n; i++) if (touche(lx, ly + i * 62 * ECH, lw, 56 * ECH)) { RC.sel = i; IN.a = 1; }
+    if (IN.b || (IN.a && RC.sel == n - 1)) { echangeEnvoyer(3); echangeFermer("Échange annulé."); return; }
+    if (!IN.a) return;
+    if (RC.sel < P.n) { RC.mien = RC.sel; RC.valMien = 0; echangeEnvoyer(1); RC.sel = P.n; }
+    else if (RC.mien >= 0 && RC.sien) { RC.valMien = 1; echangeEnvoyer(2); }
+}
+static void echangeDessiner(void) {
+    rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f));
+    panneau(60 * ECH, 40 * ECH, ECR_L - 120 * ECH, ECR_H - 80 * ECH);
+    char b[120]; snprintf(b, sizeof b, "Échange avec %s", RC.nom);
+    texteC(b, ECR_L / 2, 60 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
+    float lw = 440 * ECH, lx = ECR_L / 2 - lw - 20 * ECH, ly = 150 * ECH, rx = ECR_L / 2 + 20 * ECH;
+    texte("Ton Animone", lx, ly - 40 * ECH, 22 * ECH, C4(0x8a5a2b, 1));
+    for (int i = 0; i < P.n + 2; i++) {
+        float y = ly + i * 62 * ECH; int sel = i == RC.sel;
+        const char *g = i < P.n ? P.equipe[i].surnom : i == P.n ? "Valider l'échange" : "Annuler";
+        int actif = i != P.n || (RC.mien >= 0 && RC.sien);
+        rectR(lx, y, lw, 56 * ECH, 14 * ECH, i == RC.mien ? C4(0xd6f0c8, 1) : sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, actif ? 1 : .5f));
+        if (sel) rectR(lx, y, 8 * ECH, 56 * ECH, 4 * ECH, C4(0xe8642c, 1));
+        texte(g, lx + 22 * ECH, y + 14 * ECH, 23 * ECH, C4(0x2b2236, actif ? 1 : .45f));
+        if (i < P.n) { snprintf(b, sizeof b, "Nv %d", P.equipe[i].niv); texte(b, lx + lw - 90 * ECH, y + 17 * ECH, 19 * ECH, C4(0x6d6077, 1)); }
+    }
+    snprintf(b, sizeof b, "L'Animone de %s", RC.nom); texte(b, rx, ly - 40 * ECH, 22 * ECH, C4(0x8a5a2b, 1));
+    rectR(rx, ly, lw, 120 * ECH, 14 * ECH, C4(0xf3ead9, 1));
+    if (RC.sien) {
+        int e = espIdx(jstr(RC.sien, "animone", ""));
+        texte(jstr(RC.sien, "surnom", "?"), rx + 22 * ECH, ly + 16 * ECH, 26 * ECH, C4(0x2b2236, 1));
+        snprintf(b, sizeof b, "%s, niveau %d", e >= 0 ? ESP[e].nom : "?", (int)jnum(RC.sien, "niveau", 1)); texte(b, rx + 22 * ECH, ly + 54 * ECH, 20 * ECH, C4(0x6d6077, 1));
+        if (e >= 0) pastillesTypes(&ESP[e], rx + 22 * ECH, ly + 84 * ECH);
+    } else texte("Il choisit…", rx + 22 * ECH, ly + 40 * ECH, 22 * ECH, C4(0x6d6077, 1));
+    const char *etat = RC.valMien && RC.valSien ? "C'est fait !" : RC.valMien ? "Tu as validé : on attend l'autre." : RC.valSien ? "L'autre a validé : à toi !" :
+                       RC.mien < 0 ? "Choisis l'Animone à échanger." : "Quand les deux ont choisi : Valider.";
+    texteBloc(etat, rx, ly + 150 * ECH, lw, 21 * ECH, C4(0x5a3a1c, 1));
+    texteC("A : choisir    B : annuler", ECR_L / 2, ECR_H - 76 * ECH, 19 * ECH, C4(0x6d6077, 1));
+}
+
+/* ---- les petites fenêtres : inviter (devant un joueur), une invitation reçue, l'attente de sa réponse ---- */
+static int enligneInteraction(float dt) {
+    if (!EN_LIGNE || RC.etat == RC_RIEN) return 0;
+    RC.t += dt;
+    if (RC.etat == RC_ECHANGE) { echangeMaj(dt); return 1; }
+    if (RC.etat == RC_INVITE) {                       /* on attend sa réponse (la rencontre arrive par la présence) */
+        if (IN.b || RC.t > 30) { RC.etat = RC_RIEN; infoBreve(RC.t > 30 ? "Pas de réponse." : "Invitation annulée."); }
+        return 1;
+    }
+    int n = RC.etat == RC_CHOIX ? 3 : 2;
+    if (IN.haut) RC.sel = (RC.sel + n - 1) % n;
+    if (IN.bas) RC.sel = (RC.sel + 1) % n;
+    float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
+    if (IN.tap) for (int i = 0; i < n; i++) if (touche(x, y0 + i * 62 * ECH, w, 56 * ECH)) { RC.sel = i; IN.a = 1; }
+    if (RC.etat == RC_CHOIX) {
+        if (IN.b || (IN.a && RC.sel == 2)) { RC.etat = RC_RIEN; return 1; }
+        if (IN.a) inviter(RC.sel == 0 ? G_COMBAT : G_ECHANGE);
+        return 1;
+    }
+    if (IN.b) { repondre(0); return 1; }               /* RC_RECU */
+    if (IN.a) repondre(RC.sel == 0);
+    return 1;
+}
+static void enligneInteractionDessiner(void) {
+    if (!EN_LIGNE || RC.etat == RC_RIEN) return;
+    if (RC.etat == RC_ECHANGE) { echangeDessiner(); return; }
+    char b[120];
+    if (RC.etat == RC_INVITE) {
+        snprintf(b, sizeof b, "On attend la réponse de %s…   (B : annuler)", RC.cibleNom);
+        float w = largeurTexte(b, 22 * ECH) + 50 * ECH;
+        rectR(ECR_L / 2 - w / 2, ECR_H - 110 * ECH, w, 46 * ECH, 23 * ECH, C4(0x2a2438, .85f));
+        texteC(b, ECR_L / 2, ECR_H - 101 * ECH, 22 * ECH, C4(0xffffff, 1));
+        return;
+    }
+    int n = RC.etat == RC_CHOIX ? 3 : 2; float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
+    panneau(x - 20 * ECH, y0 - 90 * ECH, w + 40 * ECH, n * 62 * ECH + 110 * ECH);
+    if (RC.etat == RC_CHOIX) snprintf(b, sizeof b, "Avec %s :", RC.cibleNom);
+    else snprintf(b, sizeof b, RC.defiGenre == G_COMBAT ? "%s veut combattre !" : "%s veut échanger un Animone !", RC.defiNom);
+    texteC(b, ECR_L / 2, y0 - 72 * ECH, 26 * ECH, C4(0x5a3a1c, 1));
+    static const char *CH[3] = {"Combattre", "Échanger", "Rien"}, *RE[2] = {"Accepter", "Refuser"};
+    for (int i = 0; i < n; i++) {
+        float y = y0 + i * 62 * ECH; int sel = i == RC.sel;
+        rectR(x, y, w, 56 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+        if (sel) rectR(x, y, 8 * ECH, 56 * ECH, 4 * ECH, C4(0xe8642c, 1));
+        texte(RC.etat == RC_CHOIX ? CH[i] : RE[i], x + 24 * ECH, y + 13 * ECH, 25 * ECH, C4(0x2b2236, 1));
+    }
+}
+
+/* ---- le combat entre joueurs (les crochets de combat.h : pvp…) ---- */
+static struct { char id[12]; int tour; char mien[40]; float poll; Mon avant[6]; int navant; cJSON *fin; } PV;
+static const char *pvpNomJoueur(void) { return EL.nom; }
+static int advDebout(void) { for (int i = 0; i < B.nadv; i++) if (B.adv[i].pv > 0) return i; return -1; }
+static void combatEnLigne(const char *id, int role, const char *nom) {
+    cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", id); cJSON_AddNumberToObject(c, "tour", 0); cJSON_AddNumberToObject(c, "equipe", 1);
+    cJSON *r = elDemande("combat", c, 1), *o; Mon adv[6]; int n = 0;
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "equipe")) if (n < 6 && monDeJSON(o, &adv[n], 1)) n++;
+    cJSON_Delete(r);
+    if (!n || premierDebout() < 0) { infoBreve("Le combat n'a pas pu commencer."); return; }
+    memcpy(PV.avant, P.equipe, sizeof PV.avant); PV.navant = P.n;
+    snprintf(PV.id, sizeof PV.id, "%s", id); PV.tour = 1; PV.mien[0] = 0; PV.poll = 0; cJSON_Delete(PV.fin); PV.fin = NULL;
+    P.x = M.x; P.z = M.z; P.angle = M.angle;
+    int i0 = 0; while (i0 < n - 1 && adv[i0].pv <= 0) i0++;
+    combatDemarrer(adv[i0].esp, adv[i0].niv);
+    memcpy(B.adv, adv, sizeof adv); B.nadv = n; B.iadv = i0; B.sauvage = adv[i0]; B.dresseur = 1; B.argent = 0; B.pvp = role; B.met = NULL;
+    memset(B.mods, 0, sizeof B.mods);
+    snprintf(B.nomDr, sizeof B.nomDr, "%s", nom);
+    B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
+    B.nev = B.iev = 0;
+    evMsg("%s veut se battre !", nom); evMsg("%s envoie %s !", nom, B.sauvage.surnom); evMsg("Vas-y, %s !", P.equipe[B.moi].surnom);
+    entree(0); entree(1);
+    SDL_Log("en ligne : combat contre %s (%s)", nom, role == 1 ? "on calcule" : "l'autre calcule");
+}
+static void pvpChoisir(int att, int chg) {
+    if (att >= 0) snprintf(PV.mien, sizeof PV.mien, "a:%s", ATT[att].id); else snprintf(PV.mien, sizeof PV.mien, "c:%d", chg);
+    B.etat = B_ATTENTE; PV.poll = 0; B.nev = B.iev = 0;
+}
+static void pvpTerminer(const char *msg) { SDL_Log("en ligne : combat arrêté (%s)", msg ? msg : ""); B.nev = B.iev = 0; B.tev = 0; if (msg) evMsg("%s", msg); evAjout(EV_FIN, 0, 5, NULL); B.etat = B_SUITE; }
+static void pvpAbandon(void) {
+    cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", PV.id); cJSON_AddNumberToObject(c, "annule", 1);
+    cJSON_Delete(elDemande("combat", c, 1));
+    pvpTerminer("Tu abandonnes le combat.");
+}
+static int pvpDecode(const char *s, int cote) {   /* une attaque (son index), un changement -(1 + i), sinon -100 */
+    if (s[0] == 'c' && s[1] == ':') { int i = atoi(s + 2), n = cote ? B.nadv : P.n; Mon *e = cote ? B.adv : P.equipe; return i >= 0 && i < n && e[i].pv > 0 ? -(1 + i) : -100; }
+    if (s[0] == 'a' && s[1] == ':') { int a = attIdx(s + 2); Mon *m = bMon(cote); for (int k = 0; k < m->natt; k++) if (m->att[k] == a) return a; }
+    return -100;
+}
+/* un Animone entre en jeu (on calcule : B.pvp == 1) */
+static void pvpEnvoyer(int cote, int i, int retour) {
+    char b[64];
+    if (retour) evMsg("%s revient !", bNom(cote, b, sizeof b));
+    if (!cote) { B.moi = i; memset(B.mods[0], 0, sizeof B.mods[0]); evAjout(EV_CHANGE, 0, i, NULL); evMsg("%s envoie %s !", EL.nom, P.equipe[i].surnom); }
+    else { B.adv[B.iadv] = B.sauvage; B.iadv = i; B.sauvage = B.adv[i]; memset(B.mods[1], 0, sizeof B.mods[1]); evAjout(EV_ENVOI, 1, i, NULL); evMsg("%s envoie %s !", B.nomDr, B.sauvage.surnom); }
+    entree(cote);
+}
+static void pvpApresKO(void) {
+    B.adv[B.iadv] = B.sauvage;
+    int ko0 = P.equipe[B.moi].pv <= 0, ko1 = B.sauvage.pv <= 0;
+    if (!ko0 && !ko1) return;
+    int s0 = premierDebout(), s1 = advDebout();
+    if (s0 < 0 && s1 < 0) { evMsg("Plus personne n'est en forme : égalité !"); evAjout(EV_FIN, 0, 7, NULL); return; }
+    if (s1 < 0) { evMsg("%s n'a plus d'Animone en forme !", B.nomDr); evMsg("%s gagne le combat !", EL.nom); evAjout(EV_FIN, 0, 1, NULL); return; }
+    if (s0 < 0) { evMsg("%s n'a plus d'Animone en forme !", EL.nom); evMsg("%s gagne le combat !", B.nomDr); evAjout(EV_FIN, 0, 2, NULL); return; }
+    if (ko0) pvpEnvoyer(0, s0, 0);
+    if (ko1) pvpEnvoyer(1, s1, 0);
+}
+/* un tour, calculé ici : mon coup et le sien (comme tour() de combat.h) */
+static void pvpTour(const char *mien, const char *sien) {
+    B.nev = B.iev = 0; B.tev = 0;
+    int a0 = pvpDecode(mien, 0), a1 = pvpDecode(sien, 1);
+    if (a0 == -100) a0 = P.equipe[B.moi].att[0];
+    if (a1 == -100) a1 = attaqueSauvage();
+    if (a0 < 0) pvpEnvoyer(0, -a0 - 1, 1);           /* les changements d'abord */
+    if (a1 < 0) pvpEnvoyer(1, -a1 - 1, 1);
+    if (a0 >= 0 && a1 >= 0) {
+        float v0 = vitesse(0), v1 = vitesse(1); int p0 = ATT[a0].prio, p1 = ATT[a1].prio;
+        int premier = p0 != p1 ? (p0 > p1 ? 0 : 1) : v0 > v1 || (v0 == v1 && rand() % 2) ? 0 : 1;
+        if (!attaquer(premier, premier ? a1 : a0)) attaquer(!premier, premier ? a0 : a1);
+    } else if (a0 >= 0) attaquer(0, a0);
+    else if (a1 >= 0) attaquer(1, a1);
+    if (B.sauvage.pv > 0 && bMon(0)->pv > 0) { finDeTour(0); finDeTour(1); }
+    apresKO();
+    B.adv[B.iadv] = B.sauvage;
+}
+static cJSON *pvpResultat(void) {
+    cJSON *r = cJSON_CreateObject(), *ev = cJSON_AddArrayToObject(r, "ev"), *et = cJSON_AddObjectToObject(r, "etat");
+    int fin = 0;
+    for (int i = 0; i < B.nev; i++) {
+        Ev *e = &B.ev[i]; cJSON *o = cJSON_CreateArray();
+        cJSON_AddItemToArray(o, cJSON_CreateNumber(e->type)); cJSON_AddItemToArray(o, cJSON_CreateNumber(e->cote));
+        cJSON_AddItemToArray(o, cJSON_CreateNumber(e->val)); cJSON_AddItemToArray(o, cJSON_CreateString(e->txt));
+        cJSON_AddItemToArray(ev, o);
+        if (e->type == EV_FIN) fin = e->val;
+    }
+    cJSON *a = cJSON_AddArrayToObject(et, "a"), *b = cJSON_AddArrayToObject(et, "b"), *m = cJSON_AddArrayToObject(et, "m");
+    for (int i = 0; i < P.n; i++) cJSON_AddItemToArray(a, monVersJSON(&P.equipe[i], 1));
+    for (int i = 0; i < B.nadv; i++) cJSON_AddItemToArray(b, monVersJSON(&B.adv[i], 1));
+    for (int k = 0; k < 6; k++) cJSON_AddItemToArray(m, cJSON_CreateNumber(B.mods[k / 3][k % 3]));
+    cJSON_AddNumberToObject(et, "ia", B.moi); cJSON_AddNumberToObject(et, "ib", B.iadv);
+    if (fin) cJSON_AddNumberToObject(r, "fin", fin);
+    return r;
+}
+/* l'autre a calculé le tour : on le rejoue de notre côté (les côtés s'inversent) */
+static void pvpRejouer(cJSON *res) {
+    B.nev = B.iev = 0; B.tev = 0; cJSON *o;
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(res, "ev")) {
+        int t = (int)cJSON_GetNumberValue(cJSON_GetArrayItem(o, 0)), c = !(int)cJSON_GetNumberValue(cJSON_GetArrayItem(o, 1)), v = (int)cJSON_GetNumberValue(cJSON_GetArrayItem(o, 2));
+        if (t == EV_CHANGE) t = EV_ENVOI; else if (t == EV_ENVOI) t = EV_CHANGE;
+        if (t == EV_FIN) { c = 0; v = v == 1 ? 2 : v == 2 ? 1 : v; }
+        Ev *e = evAjout(t, c, v, NULL);
+        if (e) { const char *tx = cJSON_GetStringValue(cJSON_GetArrayItem(o, 3)); snprintf(e->txt, sizeof e->txt, "%s", tx ? tx : ""); }
+    }
+    cJSON_Delete(PV.fin); PV.fin = cJSON_Duplicate(cJSON_GetObjectItem(res, "etat"), 1);
+}
+/* la fin des événements du tour : l'état calculé chez l'autre (PV, états, qui est en jeu, crans) */
+static void pvpFinEvenements(void) {
+    if (B.pvp != 2 || !PV.fin) return;
+    cJSON *a = cJSON_GetObjectItem(PV.fin, "a"), *b = cJSON_GetObjectItem(PV.fin, "b"), *o; int n = 0;
+    cJSON_ArrayForEach(o, a) if (n < 6 && monDeJSON(o, &B.adv[n], 1)) n++;
+    if (n) B.nadv = n;
+    n = 0;
+    cJSON_ArrayForEach(o, b) { if (n < P.n) { Mon m; if (monDeJSON(o, &m, 1)) { P.equipe[n].pv = m.pv; P.equipe[n].etat = m.etat; P.equipe[n].etatT = m.etatT; } } n++; }
+    B.iadv = (int)clampf((float)jnum(PV.fin, "ia", 0), 0, (float)(B.nadv - 1)); B.moi = (int)clampf((float)jnum(PV.fin, "ib", 0), 0, (float)(P.n - 1));
+    B.sauvage = B.adv[B.iadv];
+    cJSON *m = cJSON_GetObjectItem(PV.fin, "m");
+    for (int k = 0; k < 6; k++) B.mods[k < 3 ? 1 : 0][k % 3] = (int)cJSON_GetNumberValue(cJSON_GetArrayItem(m, k));
+    B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
+    cJSON_Delete(PV.fin); PV.fin = NULL;
+}
+/* B_ATTENTE : on demande au NAS, toutes les 0,4 s, le coup de l'autre (on calcule) ou le résultat (l'autre calcule) */
+static void pvpAttente(float dt) {
+    cJSON *r = elRecu("combat");
+    if (r) {
+        if (cJSON_GetObjectItem(r, "erreur")) { pvpTerminer(elErreur(r)); cJSON_Delete(r); return; }
+        if (!strcmp(jstr(r, "etat", ""), "annule")) { pvpTerminer(jstr(r, "raison", "Le combat est annulé.")); cJSON_Delete(r); return; }
+        const char *act = cJSON_GetStringValue(cJSON_GetObjectItem(r, "action"));
+        cJSON *res = cJSON_GetObjectItem(r, "resultat");
+        if (B.pvp == 1 && act) {
+            char sien[40]; snprintf(sien, sizeof sien, "%s", act);
+            SDL_Log("en ligne : tour %d (%s contre %s)", PV.tour, PV.mien, sien);
+            pvpTour(PV.mien, sien);
+            cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", PV.id); cJSON_AddNumberToObject(c, "tour", PV.tour);
+            cJSON_AddItemToObject(c, "resultat", pvpResultat());
+            cJSON *ok = elDemande("combat", c, 1);
+            if (!ok || cJSON_GetObjectItem(ok, "erreur")) { pvpTerminer(elErreur(ok)); cJSON_Delete(ok); cJSON_Delete(r); return; }
+            cJSON_Delete(ok);
+            PV.tour++; B.etat = B_SUITE; cJSON_Delete(r); return;
+        }
+        if (B.pvp == 2 && cJSON_IsObject(res)) { SDL_Log("en ligne : tour %d reçu", PV.tour); pvpRejouer(res); PV.tour++; B.etat = B_SUITE; cJSON_Delete(r); return; }
+        cJSON_Delete(r);
+    }
+    if ((PV.poll -= dt) <= 0 && !EL.reqEnCours) {
+        PV.poll = .4f;
+        cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", PV.id); cJSON_AddNumberToObject(c, "tour", PV.tour);
+        if (B.pvp == 2) cJSON_AddStringToObject(c, "action", PV.mien);
+        elEnvoyer("combat", c);
+    }
+}
+static void pvpFinir(void) {
+    int issue = B.issue; char b[120];
+    SDL_Log("en ligne : fin du combat contre %s (issue %d, %d tours)", B.nomDr, issue, PV.tour - 1);
+    memcpy(P.equipe, PV.avant, sizeof PV.avant); P.n = PV.navant;       /* combat amical : les équipes reviennent comme avant */
+    if (issue == 1) { P.victoires++; snprintf(b, sizeof b, "Tu as gagné contre %s !", B.nomDr); }
+    else if (issue == 2) snprintf(b, sizeof b, "%s a gagné. Bien joué quand même !", B.nomDr);
+    else if (issue == 7) snprintf(b, sizeof b, "Égalité avec %s !", B.nomDr);
+    else snprintf(b, sizeof b, "Le combat contre %s est fini.", B.nomDr);
+    B.pvp = 0; B.dresseur = 0; RC.etat = RC_RIEN;
+    { cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", PV.id); cJSON_AddNumberToObject(c, "annule", 1); cJSON_Delete(elDemande("combat", c, 1)); }
+    ETAT = E_MONDE; M.fondu = 1; infoBreve(b);
+    P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder();
 }
