@@ -20,7 +20,8 @@ static struct {
 } M;
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
-enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE };
+enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
+       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER };   /* la vie au village (vie.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -41,6 +42,8 @@ static void enligneMaj(float dt); static void enligneDessiner3D(void); static vo
 static int enligneInteraction(float dt); static int enligneParler(void); static void enligneInteractionDessiner(void);
 static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
+static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
+static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
 
 static void dire(const char *s) {
     if (M.nlignes < 16) snprintf(M.lignes[M.nlignes++], 220, "%s", s);
@@ -61,7 +64,7 @@ static void mondeEntrer(const char *carte, float x, float z) {
     static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
     int neuve = strcmp(C.id, carte) != 0;
     if (neuve && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
-    if (neuve) { rochersCharger(); scenesCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
+    if (neuve) { rochersCharger(); scenesCarte(); vieCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
     if (strcmp(promCarte, C.id)) { promeneursPlacer(x, z); snprintf(promCarte, sizeof promCarte, "%s", C.id); }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
@@ -82,7 +85,7 @@ static V3 cameraOeil(V3 *cible) {
 }
 /* les vitesses (m/s) : jeu.json « deplacement » */
 static float vitesseDe(const char *k, float def) { return (float)jnum(cJSON_GetObjectItem(JEU, "deplacement"), k, def); }
-static void parler(void) {
+static int parler(void) {
     float fx = sinf(M.angle), fz = cosf(M.angle);
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
@@ -93,8 +96,9 @@ static void parler(void) {
         M.angle = atan2f(dx, dz);
         M.nlignes = 0; M.ligne = 0;
         histoireParler(h);
-        return;
+        return 1;
     }
+    return 0;
 }
 static int diffNiveau(int niv);
 /* une rencontre peut-elle sortir maintenant ? mode : 0 dans les herbes, 1 dans les herbes rares, 2 à la pêche (comme Animone 2D) */
@@ -179,20 +183,21 @@ static void mondeMaj(float dt) {
         }
         return;
     }
+    if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
     if (enligneInteraction(dt)) return;   /* en ligne : inviter un joueur, une invitation reçue, un échange */
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
     if (IN.menu || (TACTILE && touche(ECR_L - 110 * ECH, 16 * ECH, 94 * ECH, 60 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(ECR_L - 150 * ECH, ECR_H - 150 * ECH, 130 * ECH, 130 * ECH))) { if (enligneParler()) return; parler(); if (M.nlignes || pecheActive()) return; if (!M.nlignes && pecheEssayer()) return; }
+    if (IN.a || (TACTILE && touche(ECR_L - 150 * ECH, ECR_H - 150 * ECH, 130 * ECH, 130 * ECH))) { if (enligneParler()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
     if (IN.y && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
     float vx = rx * IN.mx - fx * IN.my, vz = rz * IN.mx - fz * IN.my, l = sqrtf(vx * vx + vz * vz);
     if (l > 0.05f) {
         M.course = IN.courir;
-        float v = (M.surf ? vitesseDe("surf", 4.2f) : M.monture ? vitesseDe("monture", 7.6f) : vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f)) * (l > 1 ? 1 : l);
+        float v = (M.surf ? vitesseDe("surf", 4.2f) : M.monture ? vitesseDe("monture", 7.6f) : vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f)) * (l > 1 ? 1 : l) * platBonus(EP_VITESSE);
         surfEssayer(vx / l, vz / l);       /* de l'eau devant, et un Animone qui nage : il nous porte */
         M.angle = angleVers(M.angle, atan2f(vx, vz), clampf(dt * 12, 0, 1));
         physDeplacer(&M.x, &M.z, vx / (l > 1 ? l : 1) * v * dt, vz / (l > 1 ? l : 1) * v * dt, 0.24f);
@@ -208,7 +213,7 @@ static void mondeMaj(float dt) {
     }
     promeneursMaj(dt);
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
-        int t = premierDebout(); Modele *mo = &espece(P.equipe[t < 0 ? 0 : t].esp)->modele;
+        int t = vieSuiveur(); Modele *mo = &espece(P.equipe[t].esp)->modele;
         lecteurJouer(&M.suivLect, mo, M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
         lecteurAvancer(&M.suivLect, dt);
     }
@@ -228,6 +233,7 @@ static void mondeMaj(float dt) {
     if (cx != M.caseX || cz != M.caseZ) {
         M.caseX = cx; M.caseZ = cz;
         histoireCase(cx, cz);
+        vieCase();                   /* la pension, les œufs qui éclosent */
         { static int pas = 0; if (++pas >= 60) { pas = 0; for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) amiGain(&P.equipe[i], 1); } }   /* marcher ensemble rapproche */
         for (int i = 0; i < C.npass; i++) if (C.pass[i].x == cx && C.pass[i].y == cz) {
             Passage ps = C.pass[i];
@@ -259,7 +265,8 @@ static void mondeDessiner3D(void) {
     promeneursDessiner();
     enligneDessiner3D();
     histoireDessiner3D();
-    int t = premierDebout(); if (t < 0) t = 0;
+    vieDessiner3D();
+    int t = vieSuiveur();
     if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
         V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z);
@@ -303,6 +310,7 @@ static void mondeDessiner2D(void) {
     enligneDessiner2D();
     histoireDessiner2D();
     pecheDessiner2D();
+    vieDessiner2D();
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
     enligneInteractionDessiner();

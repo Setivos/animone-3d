@@ -479,7 +479,8 @@
     "Bienvenue au ranch !",
     "Tes Animones peuvent vivre ici : ils grandissent en jouant, même quand tu n'es pas là."
    ],
-   "id": 1
+   "id": 1,
+   "role": "ranch"
   },
   {
    "nom": "Panneau",
@@ -500,7 +501,8 @@
    "texte": [
     "Bienvenue à la pension !"
    ],
-   "id": 5
+   "id": 5,
+   "role": "pension"
   }
  ],
  "passages": [
@@ -519,5 +521,6 @@
   11.0,
   6.0
  ],
+ "ranch": true,
  "meteo": "beau:70, pluie:30"
 }

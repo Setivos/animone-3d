@@ -182,9 +182,10 @@ static void actionsJouer(const cJSON *acts) {
         else if (!strcmp(t, "quete")) { int q = queteIdx(jstr(x, "quete", "")); if (q >= 0) queteCommencer(q); }
         else if (!strcmp(t, "finir")) { int q = queteIdx(jstr(x, "quete", "")); if (q >= 0) queteFinir(q); }
         else if (!strcmp(t, "animone")) {
-            int e = espIdx(jstr(x, "espece", "")), n = (int)jnum(x, "niveau", 5); if (e < 0 || P.n >= 6) continue;
-            P.equipe[P.n++] = nouveauMon(e, n < 1 ? 1 : n > 100 ? 100 : n); P.attrapes[e] = P.vus[e] = 1;
-            snprintf(b, sizeof b, "%s rejoint ton équipe !", ESP[e].nom); dire(b);
+            int e = espIdx(jstr(x, "espece", "")), n = (int)jnum(x, "niveau", 5); if (e < 0) continue;
+            Mon nm = nouveauMon(e, n < 1 ? 1 : n > 100 ? 100 : n); int ou = accueillir(&nm); if (!ou) continue;
+            P.attrapes[e] = P.vus[e] = 1;
+            snprintf(b, sizeof b, ou == 1 ? "%s rejoint ton équipe !" : "%s rejoint ta réserve (ton équipe est complète).", ESP[e].nom); dire(b);
         } else if (!strcmp(t, "combat") || !strcmp(t, "aller")) H.finale = a;
     }
 }
@@ -294,6 +295,7 @@ static void lancerFinale(void) {
 
 /* ---------------------------------------------------------------- parler */
 static void boutiqueOuvrir(Habitant *h);          /* menus.h */
+static void vieAtelier(Habitant *h); static void filonMiner(Habitant *h); static int vieParler(Habitant *h); static void vieDessinerObjet(Habitant *h, V3 p);   /* vie.h */
 static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
 static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
@@ -472,6 +474,8 @@ static void histoireParler(Habitant *h) {
         if (!h->ntexte) { dire("Un gros rocher tout rond."); dire("En marchant dedans, on doit pouvoir le pousser."); }
         return;
     case HB_MESSAGE: case HB_SCENE: case HB_LUMIERE: return;
+    case HB_ATELIER: vieAtelier(h); return;                 /* vie.h : cuisinière, établi */
+    case HB_FILON: filonMiner(h); return;
     case HB_DRESSEUR: {
         char k[80]; cleDresseur(h, k, sizeof k);
         if (aDrap(k)) { for (int n = 0; n < h->nvaincu; n++) { snprintf(b, sizeof b, "%s : %s", h->nom, h->vaincu[n]); dire(b); } return; }
@@ -479,6 +483,7 @@ static void histoireParler(Habitant *h) {
         H.cible = i; M.apresLignes = lancerCombatCible; return; }
     default: break;
     }
+    if (h->role[0] && vieParler(h)) return;     /* la fermière du ranch, la pension (vie.h) */
     if (h->repl) {           /* les répliques : la première dont la condition est vraie */
         cJSON *r = cJSON_Parse(h->repl); const cJSON *n = repliqueChoisie(r);
         const char *st = n ? jstr(cJSON_GetObjectItem(n, "si"), "type", "toujours") : "toujours";
@@ -731,6 +736,7 @@ static void histoireDessiner3D(void) {
             for (int b = 0; b < 3; b++) { float t = fmodf(TEMPS * .7f + b * .33f, 1);   /* de petites bulles brillantes qui montent */
                 dessiner(&HALO_M, m4mul(m4trans(vadd(p, v3(sinf(b * 2.1f) * .2f, .1f + t * .7f, cosf(b * 2.1f) * .2f))), m4echelle(v3(.035f, .035f, .035f))), .8f, 1, 1.2f, 1); }
         } break;
+        case HB_ATELIER: case HB_FILON: vieDessinerObjet(h, p); break;
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;

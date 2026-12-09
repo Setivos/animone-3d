@@ -1,0 +1,457 @@
+{
+ "_aide": "Copie de contenu/production.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "plafond": 6,
+ "producteurs": [
+  {
+   "espece": "mimouton",
+   "donne": "laine-douce",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "laindoux",
+   "donne": "laine-douce",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "moufflet",
+   "donne": "laine-douce",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "moufflor",
+   "donne": "laine-douce",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "nuagelle",
+   "donne": "laine-douce",
+   "heures": 5,
+   "quantite": 1
+  },
+  {
+   "espece": "abeillette",
+   "donne": "miel-dore",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "abeillor",
+   "donne": "miel-dore",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "reinabeille",
+   "donne": "miel-dore",
+   "heures": 2,
+   "quantite": 2
+  },
+  {
+   "espece": "plumelle",
+   "donne": "plume-legere",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "aeroplume",
+   "donne": "plume-legere",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "mouettine",
+   "donne": "plume-legere",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "albatrosse",
+   "donne": "plume-legere",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "vautournelle",
+   "donne": "plume-legere",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "pioupette",
+   "donne": "oeuf-moelleux",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "plumin",
+   "donne": "oeuf-moelleux",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "coquillou",
+   "donne": "perle-nacree",
+   "heures": 6,
+   "quantite": 1
+  },
+  {
+   "espece": "nacremon",
+   "donne": "perle-nacree",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "araignette",
+   "donne": "fil-soie",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "tisserombre",
+   "donne": "fil-soie",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "arachnuit",
+   "donne": "fil-soie",
+   "heures": 2,
+   "quantite": 2
+  },
+  {
+   "espece": "chenilou",
+   "donne": "fil-soie",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "cocoonu",
+   "donne": "fil-soie",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "braisou",
+   "donne": "braise-vive",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "tisonnet",
+   "donne": "braise-vive",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "magmoun",
+   "donne": "braise-vive",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "charbonnet",
+   "donne": "braise-vive",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "charbonnier",
+   "donne": "braise-vive",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "cendrillou",
+   "donne": "braise-vive",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "lanternou",
+   "donne": "braise-vive",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "zapinou",
+   "donne": "eclat-energie",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "foudrinou",
+   "donne": "eclat-energie",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "lucioly",
+   "donne": "eclat-energie",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "foudrille",
+   "donne": "eclat-energie",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "foudroton",
+   "donne": "eclat-energie",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "bourgeonne",
+   "donne": "pollen-fleuri",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "fleurette",
+   "donne": "pollen-fleuri",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "bouquetine",
+   "donne": "pollen-fleuri",
+   "heures": 2,
+   "quantite": 2
+  },
+  {
+   "espece": "florapin",
+   "donne": "pollen-fleuri",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "sakurette",
+   "donne": "pollen-fleuri",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "sakurelle",
+   "donne": "pollen-fleuri",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "goutelette",
+   "donne": "goutte-rosee",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "ondine",
+   "donne": "goutte-rosee",
+   "heures": 2,
+   "quantite": 2
+  },
+  {
+   "espece": "flocounet",
+   "donne": "goutte-rosee",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "grenouillot",
+   "donne": "goutte-rosee",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "pandouce",
+   "donne": "tige-bambou",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "pandarbre",
+   "donne": "tige-bambou",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "bambouli",
+   "donne": "tige-bambou",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "bambouclier",
+   "donne": "tige-bambou",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "bambourrasque",
+   "donne": "tige-bambou",
+   "heures": 2,
+   "quantite": 2
+  },
+  {
+   "espece": "scarabelle",
+   "donne": "sable-dore",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "scaradore",
+   "donne": "sable-dore",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "sablinot",
+   "donne": "sable-dore",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "dunardo",
+   "donne": "sable-dore",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "spectrel",
+   "donne": "poudre-ombre",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "spectreuil",
+   "donne": "poudre-ombre",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "fantochat",
+   "donne": "poudre-ombre",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "brumouille",
+   "donne": "poudre-ombre",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "spectrou",
+   "donne": "poudre-ombre",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "boulonnet",
+   "donne": "ferraille",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "boulonneur",
+   "donne": "ferraille",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "ferrailou",
+   "donne": "ferraille",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "ferraillon",
+   "donne": "ferraille",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "aimantin",
+   "donne": "ferraille",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "aimantor",
+   "donne": "ferraille",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "rouagette",
+   "donne": "ferraille",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "cristalin",
+   "donne": "eclat-cristal",
+   "heures": 6,
+   "quantite": 1
+  },
+  {
+   "espece": "gemmarok",
+   "donne": "eclat-cristal",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "rocamine",
+   "donne": "eclat-cristal",
+   "heures": 5,
+   "quantite": 1
+  },
+  {
+   "espece": "rocadamant",
+   "donne": "eclat-cristal",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "champichou",
+   "donne": "champignon",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "truffinet",
+   "donne": "champignon",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "truffadore",
+   "donne": "champignon",
+   "heures": 3,
+   "quantite": 1
+  },
+  {
+   "espece": "mycelou",
+   "donne": "champignon",
+   "heures": 4,
+   "quantite": 1
+  },
+  {
+   "espece": "mycebel",
+   "donne": "champignon",
+   "heures": 3,
+   "quantite": 1
+  }
+ ],
+ "jardiniers": {
+  "types": [
+   "feuille",
+   "onde"
+  ],
+  "especes": []
+ }
+}

@@ -262,3 +262,25 @@ Animones se battent côte à côte ; le dresseur vise l'un ou l'autre ; un Animo
 Animone on encourage l'autre. Gagné : chacun reçoit les pièces et l'expérience, et le dresseur compte comme battu pour les deux.
 Test : `tools/test_pc.sh enligne` (serveur local, un faux joueur `tools/faux_joueur.py`, et une deuxième console qui joue
 Zoé : elle accepte le combat, l'échange, puis aide Sam contre un dresseur), captures `70` à `83`.
+
+### La vie au village (zone 1, étape 4)
+
+Comme Animone 2D (`source/vie.h`) :
+- **Réserve** : l'équipe pleine, les nouveaux Animones (attrapés, reçus, nés d'un œuf) y vont. Menu → Vie au village →
+  Réserve (ou Y dans l'équipe) : prendre dans l'équipe, échanger, déposer.
+- **Câlins** : A devant l'Animone qui suit : caresser, brosser, donner une friandise ; de l'amitié une fois par jour, des
+  cœurs, il saute de joie. Gauche et droite : un autre Animone de l'équipe.
+- **Ranch** (Ranch des Prés) : la fermière ouvre l'écran du ranch (au ranch / dans la réserve, 10 au plus). Ils s'y promènent,
+  grandissent avec le temps (même jeu éteint), trouvent des objets et produisent (laine, miel… `production.json`) ; on les
+  salue (A) pour un peu d'amitié.
+- **Pension** : on confie deux Animones ; en marchant, ils trouvent un œuf ; l'œuf éclot en marchant (bébé de la forme de base,
+  niveau 1, parfois brillant).
+- **Cuisinière et établi** (`recettes.json`) ; les **plats** soignent ou donnent un bonus quelques minutes (expérience,
+  pièces, brillants, vitesse, force, garde), affiché en bas à gauche.
+- **Compétences** (`competences.json`) : cuisine, artisanat, élevage, pêche, exploration, minage… niveaux et titres ; certaines
+  recettes demandent un niveau.
+- **Collections** (`collections.json`) : des points brillants sur les routes, forêts, plages… (différents chaque jour) ;
+  « Fouiller » donne une trouvaille selon le milieu, l'heure et la saison ; une collection complète donne sa récompense.
+- **Filons** des grottes : avec une pioche, une fois par jour. Les boutiques vendent en plus les objets de `boutiques.json`
+  (selon les badges).
+Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étape 61, captures `60` à `68`.

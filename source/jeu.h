@@ -9,9 +9,12 @@ typedef struct {
     char tenu[32];         /* l'objet tenu (« bandeau-force »…), vide sinon */
     int ami; float amiReste; /* l'amitié (0 à 255, 5 cœurs) ; amiReste : ce qui dépasse, gardé pour la prochaine fois */
     int brillant;          /* un Animone brillant, très rare, d'une autre couleur */
+    int calinJour, calinFait;   /* les câlins du jour (vie.h : CA_CARESSE, CA_BROSSE, CA_FRIANDISE) */
+    int ranch; float prodAcc;   /* dans la réserve : 1 il vit au ranch ; ce qu'il a produit (en fournées, vie.h) */
 } Mon;
 enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
 #define MAX_DRAP 400
+#define MAX_RESERVE 600
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;
@@ -22,6 +25,16 @@ typedef struct {
     char drap[MAX_DRAP][48]; int ndrap;          /* les drapeaux : ce que le joueur a fait (histoire.h) */
     struct { char id[32]; int n; } sac[64]; int nsac;   /* le sac : les objets reçus (récompenses, quêtes) */
     int repousse;                                /* les pas qui restent sans rencontre (Répulsif) */
+    /* la vie au village (vie.h, comme Animone 2D) */
+    Mon reserve[MAX_RESERVE]; int nres;          /* la réserve : les Animones attrapés quand l'équipe est pleine */
+    double ranchT; char ranchObj[10][28]; int nranchObj;   /* le ranch : la dernière visite, les trouvailles qui attendent */
+    Mon pension[2]; int npension, pensionPas, oeufPret;    /* la pension : deux Animones qui jouent ensemble */
+    struct { char esp[32]; int pas, brillant; } oeufs[3]; int noeufs;   /* les œufs qu'on porte (ils éclosent en marchant) */
+    struct { char id[24]; int xp; } comp[12]; int ncomp;   /* les compétences : l'expérience de chacune */
+    int platEffet; float platMult; double platFin;         /* le plat mangé : son effet (EP_XP…), sa force, sa fin */
+    char collec[128][28]; int ncollec;                     /* les trouvailles des collections déjà vues */
+    char collecFini[8][24]; int ncollecFini;               /* les collections complètes (récompense reçue) */
+    char collecPris[48][40]; int ncollecPris, collecJour;  /* les points brillants ramassés aujourd'hui */
 } Partie;
 static Partie P;
 
@@ -101,6 +114,12 @@ static Mon nouveauMon(int esp, int niv) {
     return m;
 }
 static void soignerEquipe(void) { for (int i = 0; i < P.n; i++) { P.equipe[i].pv = P.equipe[i].pvmax; P.equipe[i].etat = 0; } }
+/* un nouvel Animone : dans l'équipe s'il y a de la place, sinon dans la réserve (0 si tout est plein) */
+static int accueillir(const Mon *m) {
+    if (P.n < 6) { P.equipe[P.n++] = *m; return 1; }
+    if (P.nres < MAX_RESERVE) { Mon r = *m; r.ranch = 0; P.reserve[P.nres++] = r; return 2; }
+    return 0;
+}
 static int premierDebout(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) return i; return -1; }
 
 /* ---- qui peut nous aider dans le monde (comme Animone 2D) ---- */
@@ -121,6 +140,9 @@ static cJSON *monVersJSON(const Mon *m, int etatT) {
     if (m->tenu[0]) cJSON_AddStringToObject(o, "tenu", m->tenu);
     cJSON_AddNumberToObject(o, "amitie", m->ami);
     if (m->brillant) cJSON_AddNumberToObject(o, "brillant", 1);
+    if (m->calinJour) { cJSON_AddNumberToObject(o, "calinJour", m->calinJour); cJSON_AddNumberToObject(o, "calinFait", m->calinFait); }
+    if (m->ranch) cJSON_AddNumberToObject(o, "ranch", m->ranch);
+    if (m->prodAcc > 0) cJSON_AddNumberToObject(o, "prod", m->prodAcc);
     cJSON *at = cJSON_AddArrayToObject(o, "attaques"); for (int k = 0; k < m->natt; k++) cJSON_AddItemToArray(at, cJSON_CreateString(ATT[m->att[k]].id));
     return o;
 }
@@ -133,6 +155,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
     snprintf(m.surnom, sizeof m.surnom, "%s", jstr(o, "surnom", ESP[e].nom));
     snprintf(m.tenu, sizeof m.tenu, "%s", jstr(o, "tenu", ""));
     m.ami = (int)clampf((float)jnum(o, "amitie", 70), 0, 255); m.brillant = jnum(o, "brillant", 0) != 0;
+    m.calinJour = (int)jnum(o, "calinJour", 0); m.calinFait = (int)jnum(o, "calinFait", 0); m.ranch = (int)jnum(o, "ranch", 0); m.prodAcc = (float)jnum(o, "prod", 0);
     { cJSON *at = cJSON_GetObjectItem(o, "attaques"), *a; int n = 0, l[4];       /* les attaques choisies (la 5e : on en oublie une) */
       cJSON_ArrayForEach(a, at) if (cJSON_IsString(a) && n < 4) { int k = attIdx(a->valuestring); if (k >= 0) l[n++] = k; }
       if (n) { memcpy(m.att, l, sizeof(int) * n); m.natt = n; } }
@@ -142,6 +165,10 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
    En solo : sauvegarde.json. En ligne (en_ligne.h) : envoyée au NAS, avec une copie dans enligne-sauvegarde.json. */
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
+static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
+/* les plats (vie.h, comme Animone 2D) : soigner, ou un bonus pendant quelques minutes */
+enum { EP_SOIN, EP_XP, EP_ARGENT, EP_CHANCE, EP_VITESSE, EP_FORCE, EP_GARDE, EP_N };
+static float platBonus(int effet) { return P.platEffet == effet && effet > EP_SOIN && P.platFin > (double)time(NULL) ? P.platMult : 1.f; }   /* vie.h : la réserve, le ranch, la pension, les compétences… */
 static char *sauvegardeTexte(void) {
     cJSON *j = cJSON_CreateObject();
     cJSON_AddNumberToObject(j, "version", 1);
@@ -160,6 +187,7 @@ static char *sauvegardeTexte(void) {
         if (P.vus[i]) cJSON_AddItemToArray(vu, cJSON_CreateString(ESP[i].id));
         if (P.attrapes[i]) cJSON_AddItemToArray(pris, cJSON_CreateString(ESP[i].id));
     }
+    vieSauver(j);                                  /* la vie au village (vie.h) */
     char *t = cJSON_PrintUnformatted(j); cJSON_Delete(j);
     return t;
 }
@@ -183,6 +211,7 @@ static int chargerTexte(const char *t) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) if (P.n < 6 && monDeJSON(o, &P.equipe[P.n], 0)) P.n++;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "vus")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.vus[e] = 1; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "attrapes")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.attrapes[e] = 1; }
+    vieCharger(j);
     cJSON_Delete(j);
     return P.n > 0;
 }

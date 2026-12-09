@@ -1,0 +1,405 @@
+{
+ "_aide": "Copie de contenu/competences.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "competences": [
+  {
+   "id": "artisanat",
+   "nom": "Artisanat",
+   "description": "Fabriquer des Bulles et des objets à l'établi, avec ce que produisent les Animones.",
+   "icone": 0,
+   "gain": 10,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Apprenti"
+    },
+    {
+     "xp": 30,
+     "titre": "Bricoleur"
+    },
+    {
+     "xp": 80,
+     "titre": "Artisan"
+    },
+    {
+     "xp": 160,
+     "titre": "Artisan habile"
+    },
+    {
+     "xp": 280,
+     "titre": "Compagnon"
+    },
+    {
+     "xp": 450,
+     "titre": "Expert"
+    },
+    {
+     "xp": 680,
+     "titre": "Virtuose"
+    },
+    {
+     "xp": 980,
+     "titre": "Maître artisan"
+    },
+    {
+     "xp": 1360,
+     "titre": "Grand maître"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  },
+  {
+   "id": "cuisine",
+   "nom": "Cuisine",
+   "description": "Préparer de bons plats à la cuisinière.",
+   "icone": 15,
+   "gain": 8,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Marmiton"
+    },
+    {
+     "xp": 30,
+     "titre": "Commis"
+    },
+    {
+     "xp": 80,
+     "titre": "Cuisinier"
+    },
+    {
+     "xp": 160,
+     "titre": "Bon cuisinier"
+    },
+    {
+     "xp": 280,
+     "titre": "Chef de partie"
+    },
+    {
+     "xp": 450,
+     "titre": "Chef"
+    },
+    {
+     "xp": 680,
+     "titre": "Grand chef"
+    },
+    {
+     "xp": 980,
+     "titre": "Chef étoilé"
+    },
+    {
+     "xp": 1360,
+     "titre": "Maître queux"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  },
+  {
+   "id": "jardinage",
+   "nom": "Jardinage",
+   "description": "Planter, arroser et récolter (les jardiniers de l'enclos aident aussi).",
+   "icone": 13,
+   "gain": 4,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Débutant"
+    },
+    {
+     "xp": 30,
+     "titre": "Apprenti"
+    },
+    {
+     "xp": 80,
+     "titre": "Habile"
+    },
+    {
+     "xp": 160,
+     "titre": "Doué"
+    },
+    {
+     "xp": 280,
+     "titre": "Confirmé"
+    },
+    {
+     "xp": 450,
+     "titre": "Expert"
+    },
+    {
+     "xp": 680,
+     "titre": "Virtuose"
+    },
+    {
+     "xp": 980,
+     "titre": "Maître"
+    },
+    {
+     "xp": 1360,
+     "titre": "Grand maître"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  },
+  {
+   "id": "elevage",
+   "nom": "Élevage",
+   "description": "Ramasser ce que produisent les Animones du ranch et de l'enclos.",
+   "icone": 280,
+   "gain": 2,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Débutant"
+    },
+    {
+     "xp": 30,
+     "titre": "Apprenti"
+    },
+    {
+     "xp": 80,
+     "titre": "Habile"
+    },
+    {
+     "xp": 160,
+     "titre": "Doué"
+    },
+    {
+     "xp": 280,
+     "titre": "Confirmé"
+    },
+    {
+     "xp": 450,
+     "titre": "Expert"
+    },
+    {
+     "xp": 680,
+     "titre": "Virtuose"
+    },
+    {
+     "xp": 980,
+     "titre": "Maître"
+    },
+    {
+     "xp": 1360,
+     "titre": "Grand maître"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  },
+  {
+   "id": "peche",
+   "nom": "Pêche",
+   "description": "Attraper des poissons (un poisson rare rapporte plus).",
+   "icone": 21,
+   "gain": 5,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Débutant"
+    },
+    {
+     "xp": 30,
+     "titre": "Apprenti"
+    },
+    {
+     "xp": 80,
+     "titre": "Habile"
+    },
+    {
+     "xp": 160,
+     "titre": "Doué"
+    },
+    {
+     "xp": 280,
+     "titre": "Confirmé"
+    },
+    {
+     "xp": 450,
+     "titre": "Expert"
+    },
+    {
+     "xp": 680,
+     "titre": "Virtuose"
+    },
+    {
+     "xp": 980,
+     "titre": "Maître"
+    },
+    {
+     "xp": 1360,
+     "titre": "Grand maître"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  },
+  {
+   "id": "exploration",
+   "nom": "Exploration",
+   "description": "Trouver les trésors des collections (au niveau 5, les rares se montrent plus souvent).",
+   "icone": 295,
+   "gain": 3,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Débutant"
+    },
+    {
+     "xp": 30,
+     "titre": "Apprenti"
+    },
+    {
+     "xp": 80,
+     "titre": "Habile"
+    },
+    {
+     "xp": 160,
+     "titre": "Doué"
+    },
+    {
+     "xp": 280,
+     "titre": "Confirmé"
+    },
+    {
+     "xp": 450,
+     "titre": "Expert"
+    },
+    {
+     "xp": 680,
+     "titre": "Virtuose"
+    },
+    {
+     "xp": 980,
+     "titre": "Maître"
+    },
+    {
+     "xp": 1360,
+     "titre": "Grand maître"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  },
+  {
+   "id": "minage",
+   "nom": "Minage",
+   "description": "Miner les filons des grottes avec une pioche.",
+   "icone": 0,
+   "gain": 8,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Apprenti mineur"
+    },
+    {
+     "xp": 30,
+     "titre": "Piocheur"
+    },
+    {
+     "xp": 80,
+     "titre": "Mineur"
+    },
+    {
+     "xp": 160,
+     "titre": "Bon mineur"
+    },
+    {
+     "xp": 280,
+     "titre": "Chercheur de filons"
+    },
+    {
+     "xp": 450,
+     "titre": "Expert des grottes"
+    },
+    {
+     "xp": 680,
+     "titre": "Maître mineur"
+    },
+    {
+     "xp": 980,
+     "titre": "Roi des filons"
+    },
+    {
+     "xp": 1360,
+     "titre": "Grand maître"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  },
+  {
+   "id": "couture",
+   "nom": "Couture",
+   "description": "Coudre des tenues et des objets en tissu à la machine à coudre.",
+   "icone": 0,
+   "gain": 8,
+   "nouveau": 10,
+   "niveaux": [
+    {
+     "xp": 0,
+     "titre": "Apprenti"
+    },
+    {
+     "xp": 30,
+     "titre": "Petite main"
+    },
+    {
+     "xp": 80,
+     "titre": "Couturier"
+    },
+    {
+     "xp": 160,
+     "titre": "Bon couturier"
+    },
+    {
+     "xp": 280,
+     "titre": "Styliste"
+    },
+    {
+     "xp": 450,
+     "titre": "Créateur"
+    },
+    {
+     "xp": 680,
+     "titre": "Grand créateur"
+    },
+    {
+     "xp": 980,
+     "titre": "Maître tailleur"
+    },
+    {
+     "xp": 1360,
+     "titre": "Haute couture"
+    },
+    {
+     "xp": 1850,
+     "titre": "Légende"
+    }
+   ]
+  }
+ ]
+}

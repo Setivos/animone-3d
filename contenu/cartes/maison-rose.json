@@ -153,6 +153,13 @@
    "rayon": 260,
    "vacille": true,
    "id": 4
+  },
+  {
+   "nom": "cuisine",
+   "x": 3.0,
+   "y": 0.0,
+   "id": 5,
+   "atelier": "cuisine"
   }
  ],
  "passages": [

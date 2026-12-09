@@ -976,7 +976,8 @@
    "texte": [
     "Bienvenue au concours de beauté !"
    ],
-   "id": 16
+   "id": 16,
+   "role": "beaute"
   }
  ],
  "passages": [

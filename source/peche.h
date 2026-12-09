@@ -47,8 +47,10 @@ static void pecheFerrer(void) {
     PE.etat = PE_FERRER; PE.reussis = PE.rates = 0;
     snprintf(PE.msg, sizeof PE.msg, PE.rare == 2 ? "Ça tire très fort ! Un poisson rare ?" : "Ferre-le : appuie quand l'aiguille est dans le vert !");
 }
+static void compGagner(const char *id, int xp);   /* vie.h */
 static void pecheFin(int gagne, int tard) {
     PE.etat = PE_RIEN; M.nlignes = 0; M.ligne = 0;
+    if (gagne) compGagner("peche", -1);       /* la compétence Pêche (vie.h) */
     if (!gagne) { dire(tard ? "Trop tard... le poisson a filé avec l'appât." : "Il s'est échappé ! Réessaie."); return; }
     if (PE.objet) {
         const char *id = PECHE_OBJETS[rand() % (int)(sizeof PECHE_OBJETS / sizeof *PECHE_OBJETS)];

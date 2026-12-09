@@ -1,8 +1,9 @@
 /* promeneurs.h — les Animones en liberté : ils se promènent dans la carte (« promeneurs » dans contenu/cartes/<id>.json),
    s'arrêtent, regardent autour d'eux et repartent. On les voit de loin (niveaux de détail), ils butent contre le décor
    comme le joueur (physique.h). Pour l'instant on ne fait que les croiser. */
-#define MAX_PROM 12
-typedef struct { int esp; float x, z, angle, pause, marche; V3 but; Lecteur l; } Promeneur;
+#define MAX_PROM 16
+static void vieRanchPromeneurs(float jx, float jz);
+typedef struct { int esp, res; float x, z, angle, pause, marche; V3 but; Lecteur l; } Promeneur;   /* res : un Animone du ranch (sa place dans la réserve + 1, vie.h) */
 static Promeneur PROM[MAX_PROM]; static int NPROM;
 
 static int promCaseLibre(int x, int z) { return x > 0 && z > 0 && x < C.L - 1 && z < C.H - 1 && !caseMur(x, z, 0) && !C.herbe[z][x]; }
@@ -23,11 +24,12 @@ static void promeneursPlacer(float jx, float jz) {
             int x = 1 + rand() % (C.L - 2), z = 1 + rand() % (C.H - 2);
             if (!promCaseLibre(x, z) || fabsf(x + .5f - jx) + fabsf(z + .5f - jz) < 3) continue;
             Promeneur *p = &PROM[NPROM++];
-            p->esp = C.prom[i]; p->x = x + .5f; p->z = z + .5f; p->angle = hasard() * 2 * PI;
+            p->esp = C.prom[i]; p->res = 0; p->x = x + .5f; p->z = z + .5f; p->angle = hasard() * 2 * PI;
             p->pause = hasard() * 2; p->but = v3(p->x, 0, p->z); p->marche = 0; p->l = lecteurNeuf();
             break;
         }
     }
+    vieRanchPromeneurs(jx, jz);           /* au ranch : les Animones qui y vivent (vie.h) */
 }
 static void promeneursMaj(float dt) {
     for (int i = 0; i < NPROM; i++) {

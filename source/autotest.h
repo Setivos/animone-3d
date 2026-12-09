@@ -105,6 +105,21 @@ static int atEspece(const char *quoi) {      /* une espèce qui sait : « montur
 }
 static Habitant *atHabitant(const char *nom) { for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].nom, nom)) return &C.pnj[i]; return NULL; }
 /* 1 tant qu'il reste à faire : passer les textes, choisir la première réponse, gagner le combat (l'adversaire est mis K.O. d'un coup) */
+static Habitant *atRole(const char *r) { for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].role, r) && C.pnj[i].sorte == HB_PNJ) return &C.pnj[i]; return NULL; }
+static Habitant *atSorte(int s) { for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == s) return &C.pnj[i]; return NULL; }
+static void atDevant(Habitant *h) {            /* se placer juste devant un habitant (sur une case libre), tourné vers lui */
+    static const int D[4][2] = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
+    for (int k = 0; k < 4; k++) { int x = (int)h->x + D[k][0], z = (int)h->z + D[k][1];
+        if (x < 0 || z < 0 || x >= C.L || z >= C.H || C.bloque[z][x]) continue;
+        M.x = x + .5f; M.z = z + .5f; break; }
+    M.y = hauteurSol(M.x, M.z); M.angle = atan2f(h->x - M.x, h->z - M.z); M.camAngle = M.angle + PI + .7f; M.suiv = v3(M.x - sinf(M.angle) * .9f, M.y, M.z - cosf(M.angle) * .9f);
+}
+static void atCamLibre(void) {                  /* une caméra qui ne bute pas contre un mur (pour les captures) */
+    for (int k = 0; k < 16; k++) { float an = M.angle + PI + .6f + k * PI / 8; if (camLibre(cameraCible(), camDirection(an), 9) > 6.5f) { M.camAngle = an; return; } }
+}
+static void atLignesFinir(void) {               /* lire toutes les lignes (et ce qui vient après) */
+    for (int k = 0; k < 10 && M.nlignes; k++) { M.nlignes = 0; M.ligne = 0; if (M.apresLignes) { void (*f)(void) = M.apresLignes; M.apresLignes = NULL; f(); } }
+}
 static int atJouer(float dt) {
     ATH.k += dt;
     if (ETAT == E_EVOLUTION) return 1;          /* une évolution après le combat : elle se finit toute seule */
@@ -1150,6 +1165,121 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 20 && AT.t > .2f) {
             verifier(!strcmp(C.id, "port-bleu") && !MN.page && !C.bloque[(int)M.z][(int)M.x], "s'envoler jusqu'à Port-Bleu");
             P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 61: { /* la vie au village : réserve, ranch, pension et œufs, câlins, cuisine et plats, filon, collections, compétences */
+        static Partie garde; Habitant *h;
+        if (ATH.phase == 0) {
+            garde = P; ATH.i = 0; P.nres = 0; P.npension = P.noeufs = 0; P.ncomp = 0; P.ncollec = P.ncollecPris = P.ncollecFini = 0; P.nranchObj = 0; P.ranchT = 0;
+            while (P.n < 6) P.equipe[P.n++] = nouveauMon(espIdx("trefflin"), 12);
+            Mon a = nouveauMon(espIdx("mimouton"), 10), b = nouveauMon(espIdx("mimouton"), 8);
+            verifier(accueillir(&a) == 2 && accueillir(&b) == 2 && P.nres == 2, "équipe pleine : les nouveaux vont dans la réserve");
+            mondeEntrer("ranch", 1.5f, 1.5f); voyager("ranch");
+            h = atRole("ranch"); verifier(h && C.ranch, "le ranch et sa fermière");
+            if (h) { atDevant(h); histoireParler(h); atLignesFinir(); }
+            verifier(MN.page == PG_RANCH, "la fermière ouvre l'écran du ranch");
+            V.col = 1; MN.sel = 0; IN.a = 1; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .1f) {
+            verifier(P.reserve[0].ranch == 1 && ranchNb() == 1, "un Animone part vivre au ranch");
+            MN.sel = 0; IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .1f) {
+            verifier(ranchNb() == 2, "un deuxième au ranch"); IN.b = 1; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .1f) {
+            int n = 0, k = -1; for (int i = 0; i < NPROM; i++) if (PROM[i].res) { n++; k = i; }
+            verifier(!MN.page && n == 2, "les Animones du ranch s'y promènent");
+            if (k >= 0) { M.x = PROM[k].x; M.z = PROM[k].z + 2.2f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.camAngle = M.angle + PI + .7f; PROM[k].pause = 5; PROM[k].but = v3(PROM[k].x, 0, PROM[k].z); }
+            ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .5f) { capture("60-ranch"); ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) {        /* dix heures plus tard : ils ont grandi et produit de la laine */
+            int niv = P.reserve[0].niv; P.ranchT -= 30 * 3600.0;
+            h = atRole("ranch"); if (h) { atDevant(h); histoireParler(h); atLignesFinir(); }
+            verifier(P.reserve[0].niv > niv && sacCompte("laine-douce") > 0 && compXp("elevage") > 0, "au ranch, le temps passe : niveaux, laine, Élevage");
+            MN.page = PG_AUCUNE;
+            h = atRole("pension"); verifier(h != NULL, "la pension");
+            if (h) { atDevant(h); histoireParler(h); atLignesFinir(); }
+            verifier(V.choix && V.nchoix == 2, "la pension propose de confier un Animone");
+            V.choixSel = 0; IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 && AT.t > .1f) {
+            if (ATH.i < 2) { verifier(MN.page == PG_CONFIER, "choisir l'Animone à confier"); MN.sel = 0; IN.a = 1; ATH.i++;
+                if (ATH.i < 2) { ATH.phase = 7; } AT.t = 0; break; }
+            atLignesFinir(); verifier(P.npension == 2 && P.n == 4, "deux Animones à la pension");
+            P.pensionPas = PENSION_PAS - 1; vieCase(); verifier(P.oeufPret, "en marchant, ils trouvent un œuf");
+            h = atRole("pension"); if (h) { histoireParler(h); atLignesFinir(); } V.choix = 0;
+            verifier(P.noeufs == 1, "la pension donne l'œuf");
+            int base = espIdx(P.oeufs[0].esp), n0 = P.n; P.oeufs[0].pas = 1; M.nlignes = 0; vieCase();
+            verifier(P.n == n0 + 1 && P.equipe[P.n - 1].esp == base && P.equipe[P.n - 1].niv == 1 && M.nlignes >= 2, "l'œuf éclot : un bébé au niveau 1");
+            M.ligne = 1; atCamLibre(); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .1f) { atLignesFinir(); h = atRole("pension"); if (h) { histoireParler(h); atLignesFinir(); } V.choixSel = 0; IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .6f) { capture("61-oeuf"); atLignesFinir(); ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9) {       /* un câlin à l'Animone qui suit */
+            mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.suiv = v3(M.x, M.y, M.z + 1);
+            int a0 = P.equipe[0].ami; P.equipe[0].calinJour = 0;
+            IN.a = 1; mondeMaj(1.f / 60); IN.a = 0;
+            verifier(V.calin && V.calinQui == 0, "A devant l'Animone qui suit : un câlin");
+            ATH.k = (float)a0; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .1f) { IN.a = 1; ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .1f) {
+            verifier(P.equipe[0].ami > (int)ATH.k && (P.equipe[0].calinFait & CA_CARESSE), "une caresse : de l'amitié");
+            IN.bas = 1; ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .05f) { IN.a = 1; ATH.phase = 13; AT.t = 0; M.camAngle = PI * .75f; break; }
+        if (ATH.phase == 13 && AT.t > .35f) { verifier(P.equipe[0].calinFait & CA_BROSSE, "un brossage"); capture("62-calin"); ATH.phase = 14; AT.t = 0; break; }
+        if (ATH.phase == 14) {
+            IN.b = 1; ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .1f) {        /* la réserve : prendre dans l'équipe */
+            verifier(!V.calin, "fin du câlin (B)");
+            int n0 = P.n, r0 = P.nres; reserveOuvrir(0); for (int i = 0; i < P.nres; i++) if (!P.reserve[i].ranch) MN.sel = i;
+            IN.a = 1; ATH.i = n0 * 100 + r0; ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 16 && AT.t > .1f) {
+            verifier(P.n == ATH.i / 100 + 1 && P.nres == ATH.i % 100 - 1, "prendre un Animone de la réserve");
+            capture("63-reserve"); ATH.phase = 30; AT.t = 0; break; }
+        if (ATH.phase == 30 && AT.t > .1f) {
+            MN.page = PG_AUCUNE;
+            mondeEntrer("maison-rose", 1.5f, 1.5f); voyager("maison-rose");
+            h = atSorte(HB_ATELIER); verifier(h && !strcmp(h->role, "cuisine"), "une cuisinière chez Mamie Rose");
+            sacAjouter("baie-douce", 3); ATH.i = sacCompte("baie-douce"); sacAjouter("tarte-baies", -sacCompte("tarte-baies"));
+            if (h) { atDevant(h); histoireParler(h); }
+            verifier(MN.page == PG_ATELIER && V.lieu == 0, "la cuisinière ouvre la cuisine");
+            for (int i = 0; i < V.nliste; i++) if (!strcmp(REC[V.liste[i]].donne, "tarte-baies")) MN.sel = i;
+            IN.a = 1; ATH.phase = 17; AT.t = 0; break; }
+        if (ATH.phase == 17 && AT.t > .1f) {
+            verifier(sacCompte("tarte-baies") == 1 && sacCompte("baie-douce") == ATH.i - 3 && compXp("cuisine") > 0, "cuisiner une Tarte aux baies (Cuisine)");
+            capture("64-cuisine"); ATH.phase = 31; AT.t = 0; break; }
+        if (ATH.phase == 31 && AT.t > .1f) {
+            MN.page = PG_AUCUNE; pageOuvrir(PG_SAC); for (int i = 0; i < sacLignes(); i++) if (!strcmp(sacId(i), "tarte-baies")) MN.sel = i;
+            IN.a = 1; ATH.phase = 18; AT.t = 0; break; }
+        if (ATH.phase == 18 && AT.t > .1f) {
+            verifier(P.platEffet == EP_XP && platBonus(EP_XP) > 1.2f && sacCompte("tarte-baies") == 0, "manger le plat : plus d'expérience pendant 20 minutes");
+            MN.page = PG_AUCUNE;
+            mondeEntrer("grotte-cristaux", 1.5f, 1.5f); voyager("grotte-cristaux");
+            h = atSorte(HB_FILON); verifier(h != NULL, "un filon dans la Grotte des Cristaux");
+            if (h) { atDevant(h); M.nlignes = 0; filonMiner(h); verifier(!filonMine(h) && M.nlignes, "sans pioche, on ne mine pas");
+                sacAjouter("pioche", 1); M.nlignes = 0; int s0 = P.nsac; filonMiner(h);
+                verifier(filonMine(h) && compXp("minage") > 0 && P.nsac > s0, "miner le filon avec une pioche");
+                M.nlignes = 0; filonMiner(h); verifier(strstr(M.lignes[0], "épuisé") != NULL, "une fois par jour"); M.nlignes = 0; filonMiner(h); }
+            ATH.phase = 19; AT.t = 0; break; }
+        if (ATH.phase == 19 && AT.t > .3f) { M.ligne = M.nlignes ? M.nlignes - 1 : 0; capture("65-filon"); atLignesFinir(); ATH.phase = 20; AT.t = 0; break; }
+        if (ATH.phase == 20) {      /* un point brillant sur la Route 1 */
+            mondeEntrer("route-1", 1.5f, 1.5f); voyager("route-1"); M.nlignes = 0;
+            verifier(NBRI >= 3, "des points brillants sur la Route 1");
+            if (NBRI) { M.x = BRI[0].x + .5f; M.z = BRI[0].z + 1.7f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.camAngle = M.angle + PI + .6f; M.suiv = v3(M.x + 1, M.y, M.z + .5f); }
+            ATH.phase = 21; AT.t = 0; break; }
+        if (ATH.phase == 21 && AT.t > .5f) { capture("66-collection"); ATH.phase = 22; AT.t = 0; break; }
+        if (ATH.phase == 22) {
+            int pris = P.ncollecPris; IN.a = 1; mondeMaj(1.f / 60); IN.a = 0;
+            verifier(P.ncollecPris == pris + 1 && M.nlignes, "fouiller le point brillant");
+            atLignesFinir(); pageOuvrir(PG_COMPET); MN.sel = compIdx("cuisine"); ATH.phase = 23; AT.t = 0; break; }
+        if (ATH.phase == 23 && AT.t > .3f) { capture("67-competences"); ATH.phase = 32; AT.t = 0; break; }
+        if (ATH.phase == 32 && AT.t > .1f) { pageOuvrir(PG_COLLEC); ATH.phase = 24; AT.t = 0; break; }
+        if (ATH.phase == 24 && AT.t > .3f) { capture("68-collections"); ATH.phase = 33; AT.t = 0; break; }
+        if (ATH.phase == 33 && AT.t > .1f) {
+            MN.page = PG_AUCUNE;
+            /* tout est gardé dans la sauvegarde */
+            char *t = sauvegardeTexte(); Partie avant = P; int ok = chargerTexte(t); free(t);
+            verifier(ok && P.nres == avant.nres && P.reserve[0].ranch == avant.reserve[0].ranch && P.ncomp == avant.ncomp && compXp("cuisine") == compXp("cuisine")
+                     && P.ncollecPris == avant.ncollecPris && P.platEffet == EP_XP && P.npension == avant.npension && P.n == avant.n, "la vie au village est gardée dans la sauvegarde");
+            /* une boutique vend la pioche (objets selon les badges) */
+            mondeEntrer("boutique", 1.5f, 1.5f); h = atHabitant("Capucine");
+            if (h) { boutiqueOuvrir(h); int v = 0; for (int k = 0; k < h->nvend; k++) v |= !strcmp(h->vend[k], "pioche"); verifier(v, "la boutique vend une pioche"); MN.page = PG_AUCUNE; }
+            P = garde; NBRI = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; ATH.i = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

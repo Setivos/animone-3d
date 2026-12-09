@@ -56,6 +56,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   tours avec `pvpTour`, 2 = on rejoue `pvpRejouer` côtés inversés) ; le serveur ne fait que passer `defi`, `combat`, `troc`.
   À deux contre un : `B.coop` (l'allié est le côté 2 : `bMon(2)`, `B.allies`, `ADV(c)` = la cible, `bPos`), `coopTour`,
   proposé par `combatHistoire` (histoire.h) via `enligneProposerCoop`.
+- Vie au village (zone 1, étape 4) : `source/vie.h` (inclus après carte_monde.h) : réserve (`P.reserve`, `accueillir()` pour tout nouvel
+  Animone), câlins (`V.calin`, A devant l'Animone qui suit), ranch (`C.ranch`, `Mon.ranch`, promeneurs avec `PROM[].res`), pension et
+  œufs (`vieCase` à chaque case), ateliers `HB_ATELIER` et filons `HB_FILON`, plats (`platBonus(EP_…)` dans combat.h et la marche),
+  compétences, collections ; pages du menu `PG_VIE`… (`vieLignes` / `vieMajPage` / `vieDessinerPage`). Rôle d'un habitant : `role`.
+  Étape 61 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

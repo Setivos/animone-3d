@@ -155,6 +155,13 @@
      "texte": "Le vent fait tourner le moulin, le moulin fait la farine !"
     }
    ]
+  },
+  {
+   "nom": "cuisine",
+   "x": 7.0,
+   "y": 2.0,
+   "id": 2,
+   "atelier": "cuisine"
   }
  ],
  "passages": [
