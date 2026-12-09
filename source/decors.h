@@ -434,6 +434,37 @@ static int mobilier(Constr *c, const char *t, V3 p, int x, int y, int L, int H) 
         mB(c, 0, .5f, -.2f, .45f, .5f, .2f, "#2a2228", 0); mB(c, 0, .62f, .05f, .43f, .03f, .08f, "#f4f4f4", 0);
     } else if (!strcmp(t, "tabouret")) {
         mT(c, 0, 0, 0, .35f, .04f, .04f, fonce, 0); mT(c, 0, .35f, 0, .05f, .14f, .14f, bois, 0);
+    } else if (!strcmp(t, "chaise")) {
+        mB(c, 0, .26f, 0, .2f, .03f, .2f, bois, 0); mPieds(c, .17f, .17f, .26f, fonce); mB(c, 0, .5f, -.18f, .2f, .22f, .025f, bois, 0);
+    } else if (!strcmp(t, "coussin")) {
+        mS(c, 0, .08f, 0, .26f, .08f, .26f, "#e8789a", 0); mS(c, 0, .15f, 0, .06f, .03f, .06f, "#f4d0dc", 0);
+    } else if (!strcmp(t, "chevet")) {
+        mB(c, 0, .22f, -.15f, .2f, .22f, .18f, bois, 0); mS(c, .1f, .46f, -.15f, .025f, .025f, .025f, "#e0c060", 0);
+        mT(c, -.06f, .44f, -.15f, .14f, .03f, .03f, fonce, 0); mT(c, -.06f, .58f, -.15f, .1f, .09f, .05f, "#ffe8a0", 1);
+    } else if (!strcmp(t, "lavabo") || !strcmp(t, "evier")) {
+        int ev = !strcmp(t, "evier");
+        if (ev) mB(c, 0, .38f, -.1f, .42f, .38f, .28f, bois, 0); else mT(c, 0, 0, -.2f, .55f, .08f, .1f, "#eef0f2", 0);
+        mB(c, 0, ev ? .78f : .6f, -.1f, ev ? .44f : .26f, .05f, ev ? .3f : .2f, "#eef0f2", 0);
+        mB(c, 0, ev ? .8f : .62f, -.08f, ev ? .3f : .18f, .02f, ev ? .2f : .13f, "#8fc8e8", 0);
+        mT(c, 0, ev ? .82f : .64f, -.32f, .18f, .02f, .02f, "#b8c0c8", 0);
+    } else if (!strcmp(t, "baignoire")) {
+        mB(c, 0, .22f, 0, .46f, .22f, .3f, "#f4f4f4", 0); mB(c, 0, .43f, 0, .4f, .02f, .24f, "#8fd0f0", .2f);
+        mT(c, .4f, .44f, -.26f, .2f, .02f, .02f, "#b8c0c8", 0);
+    } else if (!strcmp(t, "douche")) {
+        mB(c, 0, .03f, 0, .42f, .03f, .42f, "#e8eef2", 0); mB(c, 0, .9f, -.42f, .42f, .9f, .02f, "#b0d8ec", .2f); mB(c, -.42f, .9f, 0, .02f, .9f, .42f, "#b0d8ec", .2f);
+        mT(c, .2f, .06f, -.36f, 1.7f, .02f, .02f, "#b8c0c8", 0); mT(c, .2f, 1.7f, -.3f, .04f, .08f, .08f, "#b8c0c8", 0);
+    } else if (!strcmp(t, "toilettes")) {
+        mT(c, 0, 0, 0, .38f, .16f, .2f, "#f4f4f4", 0); mB(c, 0, .55f, -.28f, .2f, .2f, .08f, "#f4f4f4", 0); mT(c, 0, .38f, 0, .03f, .21f, .21f, "#e8e4dc", 0);
+    } else if (!strcmp(t, "miroir")) {
+        mB(c, 0, .8f, -.4f, .24f, .8f, .03f, bois, 0); mB(c, 0, .95f, -.36f, .2f, .55f, .01f, "#d8eef8", .35f);
+    } else if (!strcmp(t, "plan")) {
+        mB(c, 0, .38f, -.1f, .45f, .38f, .3f, bois, 0); mB(c, 0, .78f, -.1f, .47f, .03f, .32f, "#e8e0d0", 0);
+        mS(c, -.2f, .84f, -.1f, .08f, .04f, .08f, "#e8453a", 0); mB(c, .15f, .82f, -.1f, .12f, .02f, .08f, "#c9925a", 0);
+    } else if (!strcmp(t, "tapis")) {
+        mB(c, 0, .015f, 0, .46f, .015f, .34f, "#c8553d", 0); mB(c, 0, .032f, 0, .36f, .005f, .24f, "#e0a83a", 0);
+    } else if (!strcmp(t, "deco")) {
+        mT(c, 0, 0, 0, .2f, .1f, .13f, "#5a8ac8", 0); mT(c, 0, .2f, 0, .1f, .13f, .06f, "#5a8ac8", 0);
+        for (int i = 0; i < 3; i++) { mT(c, (i - 1) * .05f, .3f, 0, .2f, .01f, .01f, "#4f8a3a", 0); mS(c, (i - 1) * .07f, .52f + (i & 1) * .05f, 0, .05f, .05f, .05f, i == 1 ? "#ffd040" : "#f08cb4", 0); }
     } else return 0;
     return 1;
 }

@@ -601,7 +601,7 @@ def quartier_ecrire(q):
 
 
 def _quartier_vue(pid):
-    """Ce que le jeu voit du village : chaque terrain, qui y habite, son jardin et son enclos."""
+    """Ce que le jeu voit du village : chaque terrain, qui y habite, son jardin, son enclos et sa maison (meubles, sol, murs)."""
     q = quartier_lire(); out = []
     for t in range(1, NB_TERRAINS + 1):
         qui = q['terrains'].get(str(t))
@@ -616,7 +616,12 @@ def _quartier_vue(pid):
                   for j in (s.get('jardin') or []) if isinstance(j, dict) and str(j.get('ou', '')).startswith('village-joueurs:')][:24]
         enclos = [{'animone': str(m.get('animone', ''))[:31], 'brillant': 1 if m.get('brillant') else 0}
                   for m in (s.get('reserve') or []) if isinstance(m, dict) and m.get('ranch') == 2][:6]
-        e = {'n': t, 'id': qui, 'nom': o.get('nom', '?'), 'champs': int(_nombre(s.get('champs'), 0, 20)), 'jardin': jardin, 'enclos': enclos}
+        meubles = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95)),
+                    **({'c': str(m['c'])[:31]} if m.get('c') else {})}
+                   for m in (s.get('meubles') or []) if isinstance(m, dict) and m.get('id')][:64]
+        maison = {'sol': str(s.get('maisonSol', '') or '')[:31], 'mur': str(s.get('maisonMur', '') or '')[:31], 'meubles': meubles}
+        e = {'n': t, 'id': qui, 'nom': o.get('nom', '?'), 'champs': int(_nombre(s.get('champs'), 0, 20)), 'jardin': jardin, 'enclos': enclos,
+             'maison': maison}
         if qui == pid:
             e['moi'] = 1; e['lettres'] = len(o.get('boite') or [])
         out.append(e)

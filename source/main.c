@@ -27,6 +27,7 @@
 #include "carte_monde.h"   /* la carte du monde (comme Animone 2D) */
 #include "vie.h"           /* la vie au village : réserve, câlins, ranch, pension, ateliers, compétences, collections */
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
+#include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"

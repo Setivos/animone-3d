@@ -1,0 +1,309 @@
+{
+ "_aide": "Copie de contenu/maison.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "facades": [
+  {
+   "id": "maison",
+   "nom": "Maison au toit rose"
+  },
+  {
+   "id": "maison-verte",
+   "nom": "Maison verte"
+  },
+  {
+   "id": "chalet",
+   "nom": "Chalet"
+  },
+  {
+   "id": "cabane",
+   "nom": "Cabane perchée"
+  },
+  {
+   "id": "maison-sable",
+   "nom": "Maison de sable"
+  },
+  {
+   "id": "pagode",
+   "nom": "Pagode"
+  },
+  {
+   "id": "moulin",
+   "nom": "Moulin"
+  },
+  {
+   "id": "phare",
+   "nom": "Phare"
+  },
+  {
+   "id": "maison-champignon",
+   "nom": "Maison champignon"
+  },
+  {
+   "id": "igloo",
+   "nom": "Igloo"
+  },
+  {
+   "id": "maison-arbre",
+   "nom": "Maison dans l'arbre"
+  },
+  {
+   "id": "manoir",
+   "nom": "Manoir"
+  },
+  {
+   "id": "maison-moderne",
+   "nom": "Maison moderne"
+  },
+  {
+   "id": "chaumiere",
+   "nom": "Chaumière"
+  },
+  {
+   "id": "tour-magique",
+   "nom": "Tour magique"
+  }
+ ],
+ "sols": [
+  {
+   "id": "parquet",
+   "nom": "Parquet",
+   "tuile": "parquet"
+  },
+  {
+   "id": "parquet-clair",
+   "nom": "Parquet clair",
+   "tuile": "parquet-clair"
+  },
+  {
+   "id": "parquet-sombre",
+   "nom": "Parquet sombre",
+   "tuile": "parquet-sombre"
+  },
+  {
+   "id": "parquet-blanc",
+   "nom": "Parquet blanc",
+   "tuile": "parquet-blanc"
+  },
+  {
+   "id": "parquet-acajou",
+   "nom": "Parquet acajou",
+   "tuile": "parquet-acajou"
+  },
+  {
+   "id": "carrelage",
+   "nom": "Carrelage",
+   "tuile": "carrelage"
+  },
+  {
+   "id": "carrelage-bleu",
+   "nom": "Carrelage bleu",
+   "tuile": "carrelage-bleu"
+  },
+  {
+   "id": "carrelage-vert",
+   "nom": "Carrelage vert",
+   "tuile": "carrelage-vert"
+  },
+  {
+   "id": "damier",
+   "nom": "Damier",
+   "tuile": "damier"
+  },
+  {
+   "id": "tomettes",
+   "nom": "Tomettes",
+   "tuile": "tomettes"
+  },
+  {
+   "id": "marbre",
+   "nom": "Marbre",
+   "tuile": "marbre"
+  },
+  {
+   "id": "pierre",
+   "nom": "Pierre",
+   "tuile": "pierre"
+  },
+  {
+   "id": "tatami",
+   "nom": "Tatami",
+   "tuile": "tatami"
+  },
+  {
+   "id": "terre-battue",
+   "nom": "Terre battue",
+   "tuile": "terre-battue"
+  },
+  {
+   "id": "tapis-rose",
+   "nom": "Tapis rose",
+   "tuile": "tapis-rose"
+  },
+  {
+   "id": "tapis-bleu",
+   "nom": "Tapis bleu",
+   "tuile": "tapis-bleu"
+  },
+  {
+   "id": "tapis-vert",
+   "nom": "Tapis vert",
+   "tuile": "tapis-vert"
+  },
+  {
+   "id": "tapis-noel",
+   "nom": "Tapis de Noël",
+   "tuile": "tapis-noel"
+  },
+  {
+   "id": "moquette-grise",
+   "nom": "Moquette grise",
+   "tuile": "moquette-grise"
+  },
+  {
+   "id": "moquette-violette",
+   "nom": "Moquette violette",
+   "tuile": "moquette-violette"
+  }
+ ],
+ "murs": [
+  {
+   "id": "creme",
+   "nom": "Crème à rayures",
+   "couleur": "#f3e6d0",
+   "couleur2": "#e6d4b8",
+   "motif": "rayures"
+  },
+  {
+   "id": "ciel",
+   "nom": "Bleu ciel",
+   "couleur": "#e3f0ff",
+   "couleur2": "#c9def5",
+   "motif": "rayures"
+  },
+  {
+   "id": "rose",
+   "nom": "Rose bonbon",
+   "couleur": "#ffe3ee",
+   "couleur2": "#ffc6da",
+   "motif": "pois"
+  },
+  {
+   "id": "menthe",
+   "nom": "Menthe",
+   "couleur": "#e1f6ea",
+   "couleur2": "#bfe8cf",
+   "motif": "uni"
+  },
+  {
+   "id": "lavande",
+   "nom": "Lavande",
+   "couleur": "#ece3fb",
+   "couleur2": "#d4c2f2",
+   "motif": "losanges"
+  },
+  {
+   "id": "soleil",
+   "nom": "Jaune soleil",
+   "couleur": "#fff4cc",
+   "couleur2": "#ffe08a",
+   "motif": "etoiles"
+  },
+  {
+   "id": "briques",
+   "nom": "Briques",
+   "couleur": "#d98a6a",
+   "couleur2": "#b8664a",
+   "motif": "briques"
+  },
+  {
+   "id": "pierre",
+   "nom": "Pierre",
+   "couleur": "#d6d0c8",
+   "couleur2": "#b8b0a6",
+   "motif": "pierre"
+  },
+  {
+   "id": "lambris",
+   "nom": "Lambris de bois",
+   "couleur": "#e2b884",
+   "couleur2": "#c9935a",
+   "motif": "lambris"
+  },
+  {
+   "id": "rondins",
+   "nom": "Rondins",
+   "couleur": "#c9935a",
+   "couleur2": "#946338",
+   "motif": "planches"
+  },
+  {
+   "id": "fleuri",
+   "nom": "Papier fleuri",
+   "couleur": "#fff0f4",
+   "couleur2": "#ff9cc0",
+   "motif": "fleurs"
+  },
+  {
+   "id": "carreaux",
+   "nom": "Carreaux de cuisine",
+   "couleur": "#ffffff",
+   "couleur2": "#cfe3f5",
+   "motif": "carreaux"
+  },
+  {
+   "id": "shoji",
+   "nom": "Shoji",
+   "couleur": "#f6efdc",
+   "couleur2": "#8a5a3a",
+   "motif": "shoji"
+  },
+  {
+   "id": "vagues",
+   "nom": "Vagues",
+   "couleur": "#e3f4ff",
+   "couleur2": "#8fc4ff",
+   "motif": "vagues"
+  },
+  {
+   "id": "noel",
+   "nom": "Noël",
+   "couleur": "#e8f4ec",
+   "couleur2": "#d9443f",
+   "motif": "sapins"
+  },
+  {
+   "id": "nuit",
+   "nom": "Nuit étoilée",
+   "couleur": "#3d3a6a",
+   "couleur2": "#ffd86b",
+   "motif": "etoiles"
+  },
+  {
+   "id": "coeurs",
+   "nom": "Petits cœurs",
+   "couleur": "#fff3f6",
+   "couleur2": "#ff8fb8",
+   "motif": "coeurs"
+  },
+  {
+   "id": "moderne",
+   "nom": "Moderne",
+   "couleur": "#eef0f2",
+   "couleur2": "#4fb8ae",
+   "motif": "bande"
+  },
+  {
+   "id": "menthe-rayee",
+   "nom": "Menthe rayée",
+   "couleur": "#e1f6ea",
+   "couleur2": "#a8dcb8",
+   "motif": "rayures"
+  },
+  {
+   "id": "chocolat",
+   "nom": "Chocolat",
+   "couleur": "#8a5a44",
+   "couleur2": "#6e4434",
+   "motif": "uni"
+  }
+ ]
+}

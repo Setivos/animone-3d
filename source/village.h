@@ -82,12 +82,13 @@ typedef struct {
     char id[12], nom[20];
     struct { int esp, brillant; } enc[ENCLOS_CAP];                 /* son enclos */
     struct { char ou[48], plante[24]; int etape; } jar[24];        /* son jardin */
+    char sol[32], mur[32]; Meuble meub[MAX_MEUBLES]; int nmeub;     /* sa maison (maison.h : on la voit en visite) */
 } Terrain;
 typedef struct { int esp, brillant, terrain, mien; float x, z, angle, pause, x0, z0, x1, z1; V3 but; Lecteur l; } Pensionnaire;
 static struct {
     Terrain t[NB_TERRAINS + 1]; int connu;                        /* connu : le NAS a répondu */
     int sortieX, sortieZ;                                          /* devant quelle porte on ressortira de la maison */
-    int visite; char visiteNom[20];                                /* on entre (ou on est) chez un voisin */
+    int visite, visiteT; char visiteNom[20];                       /* on entre (ou on est) chez un voisin : son terrain */
     int dest, avecCadeau; char mot[100];                           /* la lettre qu'on écrit */
     char liste[64][32]; int nliste;                                /* les graines, ou les cadeaux possibles (pages du menu) */
     int parcelle;                                                  /* la parcelle où l'on plante */
@@ -116,6 +117,7 @@ static int parcelleChezVoisin(const Parcelle *q, int *etape) {
     for (int i = 0; i < t->nj; i++) if (!strcmp(t->jar[i].ou, k)) { *etape = t->jar[i].etape; return planteDe(t->jar[i].plante); }
     return -1;
 }
+static int meublesLire(cJSON *a, Meuble *L, int max);   /* maison.h */
 static int quartierLire(cJSON *j) {
     memset(VQ.t, 0, sizeof VQ.t); VQ.connu = 0;
     for (int t = 1; t <= NB_TERRAINS; t++) VQ.t[t].libre = 1;
@@ -132,6 +134,9 @@ static int quartierLire(cJSON *j) {
         cJSON_ArrayForEach(e, cJSON_GetObjectItem(it, "jardin")) if (t->nj < 24) {
             snprintf(t->jar[t->nj].ou, 48, "%s", jstr(e, "ou", "")); snprintf(t->jar[t->nj].plante, 24, "%s", jstr(e, "plante", ""));
             t->jar[t->nj].etape = (int)jnum(e, "etape", 0); t->nj++; }
+        cJSON *mo = cJSON_GetObjectItem(it, "maison");          /* sa maison : ses meubles, son sol, ses murs */
+        snprintf(t->sol, sizeof t->sol, "%s", jstr(mo, "sol", "")); snprintf(t->mur, sizeof t->mur, "%s", jstr(mo, "mur", ""));
+        t->nmeub = meublesLire(cJSON_GetObjectItem(mo, "meubles"), t->meub, MAX_MEUBLES);
         if (t->moi) mien = n;
     }
     if (mien) P.terrain = mien;
@@ -217,7 +222,7 @@ static int villagePassage(Passage *ps) {
         Terrain *t = &VQ.t[ps->terrain];
         if (t->libre) { M.nlignes = 0; M.ligne = 0; dire("La porte est fermée : cette maison n'a pas encore d'habitant."); dire("Lis le panneau du terrain pour le choisir."); return 1; }
         VQ.sortieX = ps->x; VQ.sortieZ = ps->y;
-        VQ.visite = !t->moi; snprintf(VQ.visiteNom, sizeof VQ.visiteNom, "%s", t->nom);
+        VQ.visite = !t->moi; VQ.visiteT = ps->terrain; snprintf(VQ.visiteNom, sizeof VQ.visiteNom, "%s", t->nom);
         return 0;
     }
     if (C.maison && !strcmp(ps->carte, QUARTIER) && VQ.sortieX >= 0) { ps->vx = VQ.sortieX; ps->vy = VQ.sortieZ + 1; }

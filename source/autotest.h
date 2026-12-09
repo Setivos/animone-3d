@@ -1381,7 +1381,9 @@ static int autotestMaj(float dt) {
             verifier(!strcmp(C.id, QUARTIER) && C.nparc == 300 && C.nencl == 15 && C.npass >= 16, "le Village des Joueurs : 15 terrains, 300 parcelles, 15 enclos");
             /* le village vu du NAS : Zoé au terrain 2, avec deux Animones dans son enclos et une plante mûre */
             Parcelle *z = NULL; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 2 && C.parc[i].rang == 1) z = &C.parc[i];
-            char js[600]; snprintf(js, sizeof js, "{\"terrains\": [{\"n\": 1, \"libre\": 1}, {\"n\": 2, \"id\": \"zoe00001\", \"nom\": \"Zoe\", \"champs\": 4,"
+            char js[900]; snprintf(js, sizeof js, "{\"terrains\": [{\"n\": 1, \"libre\": 1}, {\"n\": 2, \"id\": \"zoe00001\", \"nom\": \"Zoe\", \"champs\": 4,"
+                " \"maison\": {\"sol\": \"tatami\", \"mur\": \"shoji\", \"meubles\": [{\"id\": \"meuble-canape-asie\", \"x\": 2, \"y\": 1}, {\"id\": \"meuble-lampe-asie\", \"x\": 5, \"y\": 1},"
+                " {\"id\": \"meuble-tapis-asie\", \"x\": 2, \"y\": 2}, {\"id\": \"meuble-deco-asie\", \"x\": 6, \"y\": 3}]},"
                 " \"enclos\": [{\"animone\": \"bulloutre\"}, {\"animone\": \"pioupette\", \"brillant\": 1}], \"jardin\": [{\"ou\": \"%s:%d\", \"plante\": \"baie\", \"etape\": 3}]}]}", QUARTIER, z ? z->id : 0);
             cJSON *j = cJSON_Parse(js); quartierLire(j); cJSON_Delete(j); enclosPlacer();
             verifier(VQ.connu && !VQ.t[2].libre && VQ.t[1].libre && VQ.nen == 2, "les voisins : leur terrain et leur enclos");
@@ -1447,6 +1449,8 @@ static int autotestMaj(float dt) {
             verifier(p2 && villagePassage(&b) == 0 && VQ.visite && !strcmp(VQ.visiteNom, "Zoe"), "la porte de Zoé : on entre chez elle");
             mondeEntrer(b.carte, b.vx + .5f, b.vy + .5f);
             verifier(C.maison && strstr(M.info, "Zoe"), "« La maison de Zoe »");
+            verifier(meublesN() == 4 && C.sol[1][1] == 'C' && C.murMotif == 1 && C.bloque[1][2] && !C.bloque[2][2], "chez Zoé : ses meubles, son tatami, ses murs shoji (le tapis ne bloque pas)");
+            verifier(!decorPossible(), "on ne décore pas chez les autres");
             atCamLibre(); ATH.phase = 9; AT.t = 0; break; }
         if (ATH.phase == 9 && AT.t > .4f) { capture("69e-visite"); ATH.phase = 13; AT.t = 0; break; }
         if (ATH.phase == 13 && AT.t > .1f) {
@@ -1466,6 +1470,63 @@ static int autotestMaj(float dt) {
             char *t = sauvegardeTexte(); Partie avant = P; int ok = chargerTexte(t); free(t);
             verifier(ok && P.terrain == avant.terrain && P.njardin == 1 && !strcmp(P.jardin[0].ou, k) && P.reserve[0].ranch == 2, "le terrain, le jardin et l'enclos sont gardés dans la sauvegarde");
             P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 63: { /* décorer sa maison (comme Animone 2D) : poser et ranger des meubles, le sol, les murs ; les vitrines du sous-sol */
+        static Partie garde;
+        static const char *MEUBLES[] = {"meuble-canape-rustique", "meuble-tapis-standard", "meuble-lit-double-moderne", "meuble-baignoire-noel", "meuble-plante-asie",
+                                        "meuble-bibliotheque", "meuble-chevet-standard", "meuble-deco-moderne", "meuble-frigo-standard", "meuble-chaise-rustique"};
+        if (ATH.phase == 0) {
+            garde = P; P.nmeubles = 0; P.maisonSol[0] = P.maisonMur[0] = 0; VQ.visite = 0; heureForcee = 14; M.infoT = 0;
+            for (int i = 0; i < 10; i++) sacAjouter(MEUBLES[i], 1);
+            mondeEntrer("ma-maison", 3.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f;
+            int l[12], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
+            verifier(C.maison && ok, "dans ma maison, le menu propose « Décorer »");
+            decorOuvrir(); verifier(DEC.on && DEC.nliste >= 10, "Décorer : les meubles du sac");
+            /* poser les 10 meubles sur des cases libres, loin de la porte ; le premier avec le bouton A */
+            int pose = 0;
+            for (int z = 0; z < C.H && pose < 10; z++) for (int x = 0; x < C.L && pose < 10; x++) {
+                if (!decorLibre(x, z) || (z == 2 && x >= 2 && x <= 4)) continue;
+                DEC.x = x; DEC.z = z; for (int k = 0; k < DEC.nliste; k++) if (!strcmp(DEC.liste[k], MEUBLES[pose])) DEC.sel = k;
+                if (!pose) { IN.a = 1; decorMaj(); } else decorPoser();
+                pose++; }
+            verifier(P.nmeubles == 10 && sacCompte("meuble-canape-rustique") == 0, "10 meubles posés (ils quittent le sac)");
+            int bloc = 0, tapis = 0; for (int i = 0; i < P.nmeubles; i++) { Meuble *m = &P.meubles[i];
+                if (!strcmp(m->id, "meuble-tapis-standard")) tapis = !C.bloque[m->z][m->x]; else bloc += C.bloque[m->z][m->x] == 1; }
+            verifier(bloc == 9 && tapis, "les meubles bloquent leur case, pas le tapis");
+            DEC.x = 3; DEC.z = 2; DEC.sel = 0; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .5f) { capture("71a-decorer"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) {
+            Meuble m0 = P.meubles[0]; DEC.x = m0.x; DEC.z = m0.z; decorPoser();
+            verifier(P.nmeubles == 9 && sacCompte(m0.id) == 1 && !C.bloque[m0.z][m0.x], "un meuble rangé retourne dans le sac");
+            DEC.sel = 0; for (int k = 0; k < DEC.nliste; k++) if (!strcmp(DEC.liste[k], m0.id)) DEC.sel = k;
+            decorPoser(); verifier(P.nmeubles == 10, "et on le repose");
+            IN.y = 1; decorMaj(); verifier(DEC.mode == 1, "Y : le sol");
+            for (int k = 0; k < 9; k++) decorStyle(1);     /* le 9e sol : le damier */
+            verifier(!strcmp(P.maisonSol, "damier") && C.sol[1][1] == 'J' && C.bloque[P.meubles[2].z][P.meubles[2].x], "le sol change dans toute la pièce (les meubles restent)");
+            DEC.mode = 2; for (int k = 0; k < 9; k++) decorStyle(1);       /* le 9e mur : le lambris */
+            verifier(!strcmp(P.maisonMur, "lambris") && C.murMotif == 2, "les murs : couleurs et motif");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { capture("71b-sol-murs"); IN.b = 1; decorMaj(); verifier(!DEC.on, "B : fini"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) {
+            char *t = sauvegardeTexte(); Partie avant = P; int ok = chargerTexte(t); free(t);
+            verifier(ok && P.nmeubles == avant.nmeubles && !strcmp(P.meubles[3].id, avant.meubles[3].id) && P.meubles[3].x == avant.meubles[3].x
+                     && !strcmp(P.maisonSol, "damier") && !strcmp(P.maisonMur, "lambris"), "les meubles, le sol et les murs sont gardés dans la sauvegarde");
+            C.id[0] = 0; mondeEntrer("ma-maison", 3.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f;
+            verifier(C.sol[1][1] == 'J' && C.bloque[P.meubles[2].z][P.meubles[2].x], "en revenant : la maison telle qu'on l'a laissée");
+            ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .5f) { capture("71c-maison"); ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) {
+            collectionsCharger(); P.ncollec = 0;
+            for (int i = 0; i < NCITEM && P.ncollec < 40; i++) if (i % 2 == 0) snprintf(P.collec[P.ncollec++], 28, "%s", CITEM[i].id);
+            mondeEntrer("ma-maison-sous-sol", 2.5f, 2.5f); M.banniere = 0;
+            Habitant *v = NULL; int nv = 0; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_VITRINE) { nv++; if (!v) v = &C.pnj[i]; }
+            verifier(nv >= 5, "le sous-sol : les vitrines des collections");
+            if (v) { atDevant(v); M.nlignes = 0; histoireParler(v); }
+            verifier(v && M.nlignes >= 1 && strstr(M.lignes[0], "vitrine des"), "une vitrine : ce qu'on a trouvé de sa collection");
+            M.nlignes = 0; if (v) { M.angle = atan2f(v->x - M.x, v->z - M.z); } atCamLibre(); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .5f) { capture("71d-vitrines"); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8) {
+            P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

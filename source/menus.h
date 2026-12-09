@@ -99,16 +99,18 @@ static void boutiqueOuvrir(Habitant *h) { histoireCharger(); boutiqueEnPlus(h); 
 static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
 static void voyager(const char *id);
 /* le menu : ses lignes changent (« Monter » quand un Animone de l'équipe peut nous porter, comme Animone 2D) */
-enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER };
+enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER };
+static int decorPossible(void); static void decorOuvrir(void);   /* maison.h */
 static int menuListe(int *l) {
     int n = 0; l[n++] = MN_EQUIPE; l[n++] = MN_SAC; l[n++] = MN_DEX; l[n++] = MN_CARNET; l[n++] = MN_CARTE; l[n++] = MN_VIE;
+    if (decorPossible()) l[n++] = MN_DECORER;
     if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
     if (EN_LIGNE) l[n++] = MN_QUIJOUE;
     l[n++] = MN_OPTIONS; l[n++] = MN_SAUVER; l[n++] = MN_FERMER; return n;
 }
 static int menuIdx(int quoi) { int l[12], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer"};
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer"};
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[12]){0})
@@ -218,6 +220,7 @@ static void menusMaj(float dt) {
         case MN_CARNET: MN.page = PG_AUCUNE; carnetOuvrir(); break;
         case MN_CARTE: carteMondeOuvrir(); break;
         case MN_VIE: pageOuvrir(PG_VIE); break;
+        case MN_DECORER: MN.page = PG_AUCUNE; decorOuvrir(); break;
         case MN_MONTURE: MN.page = PG_AUCUNE; montureBascule(); break;
         case MN_QUIJOUE: pageOuvrir(PG_QUIJOUE); break;
         case MN_OPTIONS: pageOuvrir(PG_OPTIONS); break;
