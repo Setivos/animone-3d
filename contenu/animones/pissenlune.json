@@ -15,6 +15,7 @@
  },
  "capture": 150,
  "xp": 75,
+ "talent": "eblouissant",
  "evolution": {
   "niveau": 34,
   "vers": "pissenlux"

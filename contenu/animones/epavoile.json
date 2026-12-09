@@ -15,6 +15,7 @@
  },
  "capture": 55,
  "xp": 122,
+ "talent": "rancunier",
  "attaques": [
   {
    "niveau": 1,

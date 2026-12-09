@@ -11,7 +11,6 @@ typedef struct { char id[32], nom[64], desc[420], apres[32], recObjet[40], recDr
 static Quete *QU; static int NQU = -1;
 typedef struct { char id[24], nom[32], ville[32]; int region; V3 couleur, couleur2; } Badge;
 static Badge BADGES[24]; static int NBADGES;
-static cJSON *OBJETS;
 
 static void etapeLire(EtapeQ *e, cJSON *o, const char *carte) {
     const char *t = jstr(o, "type", "drapeau");

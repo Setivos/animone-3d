@@ -14,6 +14,7 @@
  },
  "capture": 210,
  "xp": 50,
+ "talent": "guerison",
  "evolution": {
   "niveau": 15,
   "vers": "fleurette"

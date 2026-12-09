@@ -14,6 +14,7 @@
  },
  "capture": 90,
  "xp": 100,
+ "talent": "sang-froid",
  "evolution": {
   "niveau": 42,
   "vers": "lynxivre"

@@ -14,6 +14,7 @@
  },
  "capture": 40,
  "xp": 126,
+ "talent": "immunite",
  "attaques": [
   {
    "niveau": 1,

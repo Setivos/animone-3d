@@ -15,6 +15,7 @@
  },
  "capture": 150,
  "xp": 80,
+ "talent": "sang-froid",
  "evolution": {
   "niveau": 48,
   "vers": "aurorallume"

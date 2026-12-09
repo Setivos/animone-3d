@@ -14,6 +14,7 @@
  },
  "capture": 110,
  "xp": 120,
+ "talent": "robuste",
  "evolution": {
   "niveau": 36,
   "vers": "titanroc"

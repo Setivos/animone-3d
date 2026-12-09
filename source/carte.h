@@ -35,8 +35,43 @@ typedef struct {
     Bloc blocs[64]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb; int lucioles; char ambNom[16];   /* ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     int interieur; V3 mur; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
+    char meteos[100], meteoDate[48], meteo[16]; int brillants;   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
 } Carte;
 static Carte C;
+/* la date du jeu (ANIMONE_DATE=2026-12-24 pour essayer) : mois et jour */
+static void dateJeu(int *mois, int *jour, int *heure) {
+    time_t t = time(NULL); struct tm *lt = localtime(&t); int mo = lt ? lt->tm_mon + 1 : 1, jo = lt ? lt->tm_mday : 1, he = lt ? lt->tm_hour : 12;
+    const char *f = getenv("ANIMONE_DATE"); int a, m, d; if (f && sscanf(f, "%d-%d-%d", &a, &m, &d) == 3) { mo = m; jo = d; }
+    if (mois) *mois = mo; if (jour) *jour = jo; if (heure) *heure = he;
+}
+/* « 12-01..01-15 » : aujourd'hui est-il dans cette période (elle peut passer le nouvel an) ? */
+static int dateDans(const char *p) {
+    int m1, d1, m2, d2, mo, jo; if (sscanf(p, "%d-%d..%d-%d", &m1, &d1, &m2, &d2) != 4) return 0;
+    dateJeu(&mo, &jo, NULL); int x = mo * 100 + jo, a = m1 * 100 + d1, b = m2 * 100 + d2;
+    return a <= b ? x >= a && x <= b : x >= a || x <= b;
+}
+/* la météo du moment, comme Animone 2D : une de saison, sinon tirée parmi « beau:60, pluie:30 » (la même toutes les 3 heures) */
+static void meteoMaj(void) {
+    C.meteo[0] = 0;
+    if (C.meteoDate[0]) {
+        char p[48]; snprintf(p, sizeof p, "%s", C.meteoDate); char *c = strrchr(p, ':');
+        if (c) { *c = 0; if (dateDans(p)) { snprintf(C.meteo, sizeof C.meteo, "%s", c + 1); return; } }
+    }
+    if (!strchr(C.meteos, ':')) { snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(C.meteos, "beau") ? C.meteos : ""); return; }
+    int mo, jo, he; dateJeu(&mo, &jo, &he);
+    unsigned h = 2166136261u; char cle[120]; snprintf(cle, sizeof cle, "%s|%02d-%02d|%d", C.id, mo, jo, he / 3);
+    for (const char *q = cle; *q; q++) { h ^= (unsigned char)*q; h *= 16777619u; }
+    char l[100]; snprintf(l, sizeof l, "%s", C.meteos);
+    int tot = 0; for (char *t = strtok(l, ","); t; t = strtok(NULL, ",")) { char *c = strchr(t, ':'); tot += c ? atoi(c + 1) : 1; }
+    if (tot <= 0) return;
+    int r = (int)(h % (unsigned)tot); snprintf(l, sizeof l, "%s", C.meteos);
+    for (char *t = strtok(l, ","); t; t = strtok(NULL, ",")) {
+        char *c = strchr(t, ':'); int w = c ? atoi(c + 1) : 1; if (c) *c = 0;
+        while (*t == ' ') t++;
+        if (r < w) { snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(t, "beau") ? t : ""); return; }
+        r -= w;
+    }
+}
 static Mesh JAMBE, LUCIOLE;
 
 static int solEau(char c);
@@ -241,6 +276,9 @@ static int carteCharger(const char *id) {
     char amb[16]; snprintf(amb, sizeof amb, "%s", jstr(j, "ambiance", strstr(id, "bois") ? "foret" : "jour"));
     C.lucioles = !strcmp(amb, "foret"); snprintf(C.ambNom, sizeof C.ambNom, "%s", amb);
     C.interieur = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); C.mur = couleurHex(jstr(j, "mur", "#efe0c4"));
+    snprintf(C.meteos, sizeof C.meteos, "%s", jstr(j, "meteo", "")); snprintf(C.meteoDate, sizeof C.meteoDate, "%s", jstr(j, "meteoDate", ""));
+    C.brillants = (int)jnum(j, "brillants", 200); if (C.brillants < 1) C.brillants = 1;
+    meteoMaj();
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
         for (int x = 0; x < C.L; x++) {

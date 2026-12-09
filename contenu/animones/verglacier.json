@@ -15,6 +15,7 @@
  },
  "capture": 15,
  "xp": 181,
+ "talent": "perce-armure",
  "attaques": [
   {
    "niveau": 1,

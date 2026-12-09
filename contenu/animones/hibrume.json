@@ -15,6 +15,7 @@
  },
  "capture": 180,
  "xp": 70,
+ "talent": "piquant",
  "evolution": {
   "niveau": 22,
   "vers": "hiboulune"

@@ -15,6 +15,7 @@
  },
  "capture": 180,
  "xp": 70,
+ "talent": "guerison",
  "evolution": {
   "niveau": 22,
   "vers": "roncerf"

@@ -1,0 +1,88 @@
+{
+ "_aide": "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
+ "difficulte": {
+  "choix": 1,
+  "facile": {
+   "degatsRecus": 0.7,
+   "degatsFaits": 1.15,
+   "xp": 1.25,
+   "argent": 1.2,
+   "niveaux": -2,
+   "plafond": 0,
+   "soinsDresseur": 0
+  },
+  "normal": {
+   "degatsRecus": 1,
+   "degatsFaits": 1,
+   "xp": 1,
+   "argent": 1,
+   "niveaux": 0,
+   "plafond": 0,
+   "soinsDresseur": 0
+  },
+  "defi": {
+   "degatsRecus": 1.15,
+   "degatsFaits": 0.95,
+   "xp": 0.9,
+   "argent": 1,
+   "niveaux": 3,
+   "plafond": 1,
+   "soinsDresseur": 1
+  },
+  "plafonds": [
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   90
+  ]
+ },
+ "meteo": {
+  "actif": true,
+  "meteos": [
+   {
+    "id": "pluie",
+    "texte": "Il pleut : les attaques Onde sont plus fortes, les Flamme plus faibles.",
+    "multiplicateurs": {
+     "onde": 1.3,
+     "flamme": 0.7
+    }
+   },
+   {
+    "id": "neige",
+    "texte": "Il neige : le froid pique un peu chaque tour (sauf les Caillou et les Métal).",
+    "multiplicateurs": {},
+    "degats": 6.25,
+    "immunes": [
+     "caillou",
+     "metal"
+    ]
+   },
+   {
+    "id": "orage",
+    "texte": "L'orage gronde : les attaques Étincelle sont plus fortes.",
+    "multiplicateurs": {
+     "etincelle": 1.3
+    }
+   },
+   {
+    "id": "soleil",
+    "texte": "Grand soleil : les attaques Flamme sont plus fortes, les Onde plus faibles.",
+    "multiplicateurs": {
+     "flamme": 1.3,
+     "onde": 0.7
+    }
+   }
+  ]
+ }
+}

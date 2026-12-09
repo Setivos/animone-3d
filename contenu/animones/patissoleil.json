@@ -15,6 +15,7 @@
  },
  "capture": 55,
  "xp": 115,
+ "talent": "absorbe-onde",
  "attaques": [
   {
    "niveau": 1,

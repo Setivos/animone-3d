@@ -14,6 +14,7 @@
  },
  "capture": 220,
  "xp": 48,
+ "talent": "ramasseur",
  "evolution": {
   "niveau": 16,
   "vers": "plumelle"

@@ -14,6 +14,11 @@
  },
  "capture": 180,
  "xp": 58,
+ "evolution": {
+  "objet": "pierre-soleil",
+  "vers": "solflamme"
+ },
+ "talent": "chanceux",
  "attaques": [
   {
    "niveau": 1,

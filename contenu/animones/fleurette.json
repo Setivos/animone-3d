@@ -15,6 +15,7 @@
  },
  "capture": 120,
  "xp": 115,
+ "talent": "guerison",
  "evolution": {
   "niveau": 30,
   "vers": "bouquetine"

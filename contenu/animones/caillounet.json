@@ -14,6 +14,7 @@
  },
  "capture": 200,
  "xp": 52,
+ "talent": "ramasseur",
  "evolution": {
   "niveau": 18,
   "vers": "rocaillon"

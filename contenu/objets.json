@@ -6,14 +6,16 @@
    "nom": "Bulle",
    "type": "capture",
    "prix": 120,
-   "description": "Une bulle douillette pour inviter un Animone sauvage."
+   "description": "Une bulle douillette pour inviter un Animone sauvage.",
+   "bonus": 1.0
   },
   {
    "id": "super-bulle",
    "nom": "Super Bulle",
    "type": "capture",
    "prix": 350,
-   "description": "Une bulle plus grande et plus confortable."
+   "description": "Une bulle plus grande et plus confortable.",
+   "bonus": 1.6
   },
   {
    "id": "baie-douce",
@@ -61,7 +63,8 @@
    "nom": "Bonbon d'Or",
    "type": "bonbon",
    "prix": 0,
-   "description": "Un bonbon délicieux : l'Animone gagne un niveau."
+   "description": "Un bonbon délicieux : l'Animone gagne un niveau.",
+   "niveaux": 1
   },
   {
    "id": "repulsif",
@@ -96,7 +99,8 @@
    "nom": "Biscuit Câlin",
    "type": "friandise",
    "prix": 150,
-   "description": "Un biscuit que les Animones adorent : ils t'aiment encore plus."
+   "description": "Un biscuit que les Animones adorent : ils t'aiment encore plus.",
+   "amitie": 25
   },
   {
    "id": "graine-baie",
@@ -208,35 +212,44 @@
    "nom": "Tarte aux baies",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.5
   },
   {
    "id": "soupe-douce",
    "nom": "Soupe douce",
    "type": "plat",
    "prix": 0,
-   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié.",
+   "effet": "soin"
   },
   {
    "id": "galette-doree",
    "nom": "Galette dorée",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tu gagnes plus de pièces."
+   "description": "Pendant 20 minutes, tu gagnes plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.5
   },
   {
    "id": "salade-chance",
    "nom": "Salade porte-bonheur",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant.",
+   "effet": "chance",
+   "bonus": 3
   },
   {
    "id": "jus-vitamine",
    "nom": "Jus vitaminé",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 10 minutes, tu marches plus vite."
+   "description": "Pendant 10 minutes, tu marches plus vite.",
+   "effet": "vitesse",
+   "bonus": 1.25
   },
   {
    "id": "meuble-cuisiniere",
@@ -1202,77 +1215,119 @@
    "nom": "Hyper Bulle",
    "type": "capture",
    "prix": 800,
-   "description": "Une bulle de nuit étoilée, bien plus solide que la Super Bulle."
+   "description": "Une bulle de nuit étoilée, bien plus solide que la Super Bulle.",
+   "bonus": 2.2,
+   "couleur": "#3d3a6a"
   },
   {
    "id": "bulle-onde",
    "nom": "Bulle Onde",
    "type": "capture",
    "prix": 0,
-   "description": "Fraîche comme la rivière : bien plus efficace sur les Animones Onde."
+   "description": "Fraîche comme la rivière : bien plus efficace sur les Animones Onde.",
+   "bonus": 1.0,
+   "type_bonus": "onde",
+   "bonus_type": 3.5,
+   "couleur": "#6fb8f5"
   },
   {
    "id": "bulle-flamme",
    "nom": "Bulle Flamme",
    "type": "capture",
    "prix": 0,
-   "description": "Toute chaude : bien plus efficace sur les Animones Flamme."
+   "description": "Toute chaude : bien plus efficace sur les Animones Flamme.",
+   "bonus": 1.0,
+   "type_bonus": "flamme",
+   "bonus_type": 3.5,
+   "couleur": "#ff8a4a"
   },
   {
    "id": "bulle-feuille",
    "nom": "Bulle Feuille",
    "type": "capture",
    "prix": 0,
-   "description": "Elle sent l'herbe coupée : bien plus efficace sur les Animones Feuille."
+   "description": "Elle sent l'herbe coupée : bien plus efficace sur les Animones Feuille.",
+   "bonus": 1.0,
+   "type_bonus": "feuille",
+   "bonus_type": 3.5,
+   "couleur": "#7fd06a"
   },
   {
    "id": "bulle-brise",
    "nom": "Bulle Brise",
    "type": "capture",
    "prix": 0,
-   "description": "Légère comme une plume : bien plus efficace sur les Animones Brise."
+   "description": "Légère comme une plume : bien plus efficace sur les Animones Brise.",
+   "bonus": 1.0,
+   "type_bonus": "brise",
+   "bonus_type": 3.5,
+   "couleur": "#bfe6ff"
   },
   {
    "id": "bulle-caillou",
    "nom": "Bulle Caillou",
    "type": "capture",
    "prix": 0,
-   "description": "Solide comme la roche : bien plus efficace sur les Animones Caillou."
+   "description": "Solide comme la roche : bien plus efficace sur les Animones Caillou.",
+   "bonus": 1.0,
+   "type_bonus": "caillou",
+   "bonus_type": 3.5,
+   "couleur": "#c9b08a"
   },
   {
    "id": "bulle-etincelle",
    "nom": "Bulle Étincelle",
    "type": "capture",
    "prix": 0,
-   "description": "Elle crépite un peu : bien plus efficace sur les Animones Étincelle."
+   "description": "Elle crépite un peu : bien plus efficace sur les Animones Étincelle.",
+   "bonus": 1.0,
+   "type_bonus": "etincelle",
+   "bonus_type": 3.5,
+   "couleur": "#ffd84a"
   },
   {
    "id": "bulle-douceur",
    "nom": "Bulle Douceur",
    "type": "capture",
    "prix": 0,
-   "description": "Toute rose et moelleuse : bien plus efficace sur les Animones Douceur."
+   "description": "Toute rose et moelleuse : bien plus efficace sur les Animones Douceur.",
+   "bonus": 1.0,
+   "type_bonus": "douceur",
+   "bonus_type": 3.5,
+   "couleur": "#ffb3d1"
   },
   {
    "id": "bulle-metal",
    "nom": "Bulle Métal",
    "type": "capture",
    "prix": 0,
-   "description": "Une coque d'acier poli : bien plus efficace sur les Animones Métal."
+   "description": "Une coque d'acier poli : bien plus efficace sur les Animones Métal.",
+   "bonus": 1.0,
+   "type_bonus": "metal",
+   "bonus_type": 3.5,
+   "couleur": "#a8b2c2"
   },
   {
    "id": "bulle-ombre",
    "nom": "Bulle Ombre",
    "type": "capture",
    "prix": 0,
-   "description": "On voit à peine au travers : bien plus efficace sur les Animones Ombre."
+   "description": "On voit à peine au travers : bien plus efficace sur les Animones Ombre.",
+   "bonus": 1.0,
+   "type_bonus": "ombre",
+   "bonus_type": 3.5,
+   "couleur": "#6a5a8a"
   },
   {
    "id": "bulle-lune",
    "nom": "Bulle de Lune",
    "type": "capture",
    "prix": 0,
-   "description": "Elle brille la nuit : bien plus efficace quand il fait nuit."
+   "description": "Elle brille la nuit : bien plus efficace quand il fait nuit.",
+   "bonus": 1.0,
+   "bonus_type": 3.5,
+   "nuit": true,
+   "couleur": "#5a4a8a"
   },
   {
    "id": "graine-coton",
@@ -1475,105 +1530,131 @@
    "nom": "Soupe de tomates",
    "type": "plat",
    "prix": 0,
-   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié.",
+   "effet": "soin"
   },
   {
    "id": "puree-carotte",
    "nom": "Purée de carottes",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.3
   },
   {
    "id": "tarte-citrouille",
    "nom": "Tarte à la citrouille",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 25 minutes, tu gagnes plus de pièces."
+   "description": "Pendant 25 minutes, tu gagnes plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.5
   },
   {
    "id": "fraisier",
    "nom": "Fraisier",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant.",
+   "effet": "chance",
+   "bonus": 3.0
   },
   {
    "id": "frites",
    "nom": "Frites",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 10 minutes, tu marches plus vite."
+   "description": "Pendant 10 minutes, tu marches plus vite.",
+   "effet": "vitesse",
+   "bonus": 1.3
   },
   {
    "id": "onigiri",
    "nom": "Onigiri",
    "type": "plat",
    "prix": 0,
-   "description": "Une boulette de riz qui sourit : toute l'équipe reprend des forces."
+   "description": "Une boulette de riz qui sourit : toute l'équipe reprend des forces.",
+   "effet": "soin"
   },
   {
    "id": "risotto",
    "nom": "Risotto aux champignons",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 25 minutes, tes Animones gagnent plus d'expérience."
+   "description": "Pendant 25 minutes, tes Animones gagnent plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.5
   },
   {
    "id": "soupe-givree",
    "nom": "Soupe givrée",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tu marches plus vite (et tu n'as plus chaud)."
+   "description": "Pendant 20 minutes, tu marches plus vite (et tu n'as plus chaud).",
+   "effet": "vitesse",
+   "bonus": 1.25
   },
   {
    "id": "pop-corn",
    "nom": "Pop-corn",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, un peu plus de chance de croiser un brillant."
+   "description": "Pendant 20 minutes, un peu plus de chance de croiser un brillant.",
+   "effet": "chance",
+   "bonus": 2.0
   },
   {
    "id": "the-vert",
    "nom": "Thé vert",
    "type": "plat",
    "prix": 0,
-   "description": "Une tasse bien chaude : toute l'équipe est en pleine forme."
+   "description": "Une tasse bien chaude : toute l'équipe est en pleine forme.",
+   "effet": "soin"
   },
   {
    "id": "chili",
    "nom": "Chili tout doux",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tu gagnes plus de pièces."
+   "description": "Pendant 20 minutes, tu gagnes plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.6
   },
   {
    "id": "sorbet-pasteque",
    "nom": "Sorbet pastèque",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tu marches bien plus vite."
+   "description": "Pendant 15 minutes, tu marches bien plus vite.",
+   "effet": "vitesse",
+   "bonus": 1.4
   },
   {
    "id": "ratatouille",
    "nom": "Ratatouille",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 30 minutes, tes Animones gagnent bien plus d'expérience."
+   "description": "Pendant 30 minutes, tes Animones gagnent bien plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.6
   },
   {
    "id": "gratin",
    "nom": "Gratin dauphinois",
    "type": "plat",
    "prix": 0,
-   "description": "Un gratin tout doré : l'équipe entière se régale."
+   "description": "Un gratin tout doré : l'équipe entière se régale.",
+   "effet": "soin"
   },
   {
    "id": "brochettes",
    "nom": "Brochettes de légumes",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 30 minutes, tu gagnes un peu plus de pièces."
+   "description": "Pendant 30 minutes, tu gagnes un peu plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.3
   },
   {
    "id": "grelot-partage",
@@ -1720,14 +1801,18 @@
    "nom": "Bulle Étoile",
    "type": "capture",
    "prix": 0,
-   "description": "Une Bulle fabriquée par les meilleurs artisans. Elle attrape presque tout."
+   "description": "Une Bulle fabriquée par les meilleurs artisans. Elle attrape presque tout.",
+   "bonus": 3.0,
+   "couleur": "#ffd86b"
   },
   {
    "id": "bulle-maitre",
    "nom": "Bulle Maîtresse",
    "type": "capture",
    "prix": 0,
-   "description": "Le chef-d'œuvre d'un Grand maître artisan : aucun Animone ne lui résiste."
+   "description": "Le chef-d'œuvre d'un Grand maître artisan : aucun Animone ne lui résiste.",
+   "bonus": 50,
+   "couleur": "#c9a0ff"
   },
   {
    "id": "papillon-azur",
@@ -2056,84 +2141,105 @@
    "nom": "Omelette dorée",
    "type": "plat",
    "prix": 0,
-   "description": "Deux œufs moelleux bien battus : elle soigne toute l'équipe."
+   "description": "Deux œufs moelleux bien battus : elle soigne toute l'équipe.",
+   "effet": "soin"
   },
   {
    "id": "crepes-miel",
    "nom": "Crêpes au miel",
    "type": "plat",
    "prix": 0,
-   "description": "Des crêpes fines, nappées de miel doré. On court plus vite après !"
+   "description": "Des crêpes fines, nappées de miel doré. On court plus vite après !",
+   "effet": "vitesse",
+   "bonus": 1.3
   },
   {
    "id": "pancakes-fraise",
    "nom": "Pancakes à la fraise",
    "type": "plat",
    "prix": 0,
-   "description": "Une pile de pancakes et sa fraise : les Animones rares se montrent plus souvent."
+   "description": "Une pile de pancakes et sa fraise : les Animones rares se montrent plus souvent.",
+   "effet": "chance",
+   "bonus": 3.0
   },
   {
    "id": "soupe-champignons",
    "nom": "Soupe des bois",
    "type": "plat",
    "prix": 0,
-   "description": "Une soupe aux champignons et à la rosée du matin, toute chaude."
+   "description": "Une soupe aux champignons et à la rosée du matin, toute chaude.",
+   "effet": "soin"
   },
   {
    "id": "riz-cantonais",
    "nom": "Riz cantonais",
    "type": "plat",
    "prix": 0,
-   "description": "Riz, œuf et carottes : de quoi apprendre plus vite en combat."
+   "description": "Riz, œuf et carottes : de quoi apprendre plus vite en combat.",
+   "effet": "xp",
+   "bonus": 1.6
   },
   {
    "id": "bento",
    "nom": "Bento du dresseur",
    "type": "plat",
    "prix": 0,
-   "description": "Une boîte-repas bien rangée : les combats rapportent plus de pièces."
+   "description": "Une boîte-repas bien rangée : les combats rapportent plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.6
   },
   {
    "id": "curry-doux",
    "nom": "Curry tout doux",
    "type": "plat",
    "prix": 0,
-   "description": "Un curry qui ne pique presque pas, avec plein de légumes."
+   "description": "Un curry qui ne pique presque pas, avec plein de légumes.",
+   "effet": "xp",
+   "bonus": 1.7
   },
   {
    "id": "the-miel",
    "nom": "Thé au miel",
    "type": "plat",
    "prix": 0,
-   "description": "Un thé vert adouci au miel : il redonne des forces à toute l'équipe."
+   "description": "Un thé vert adouci au miel : il redonne des forces à toute l'équipe.",
+   "effet": "soin"
   },
   {
    "id": "gateau-citrouille",
    "nom": "Gâteau citrouille",
    "type": "plat",
    "prix": 0,
-   "description": "Un gros gâteau d'automne, moelleux et doré."
+   "description": "Un gros gâteau d'automne, moelleux et doré.",
+   "effet": "argent",
+   "bonus": 1.8
   },
   {
    "id": "mochi-sakura",
    "nom": "Mochis sakura",
    "type": "plat",
    "prix": 0,
-   "description": "Trois mochis tout ronds au parfum de fleur : la chance sourit !"
+   "description": "Trois mochis tout ronds au parfum de fleur : la chance sourit !",
+   "effet": "chance",
+   "bonus": 4.0
   },
   {
    "id": "festin-village",
    "nom": "Festin du village",
    "type": "plat",
    "prix": 0,
-   "description": "Un grand plat à partager, avec tout ce que donne le jardin."
+   "description": "Un grand plat à partager, avec tout ce que donne le jardin.",
+   "effet": "xp",
+   "bonus": 2.0
   },
   {
    "id": "gateau-etoile",
    "nom": "Gâteau étoilé",
    "type": "plat",
    "prix": 0,
-   "description": "Le chef-d'œuvre du cuisinier : un gâteau qui brille comme une étoile."
+   "description": "Le chef-d'œuvre du cuisinier : un gâteau qui brille comme une étoile.",
+   "effet": "xp",
+   "bonus": 2.2
   },
   {
    "id": "super-soin",
@@ -2191,315 +2297,422 @@
    "nom": "Bulle Pluie",
    "type": "capture",
    "prix": 800,
-   "description": "Bien plus forte quand il pleut."
+   "description": "Bien plus forte quand il pleut.",
+   "bonus": 1,
+   "bonus_type": 3.5,
+   "condition": "pluie",
+   "couleur": "#5aa8ff"
   },
   {
    "id": "bulle-rapide",
    "nom": "Bulle Rapide",
    "type": "capture",
    "prix": 800,
-   "description": "Bien plus forte au tout premier tour de la rencontre."
+   "description": "Bien plus forte au tout premier tour de la rencontre.",
+   "bonus": 1,
+   "bonus_type": 3.5,
+   "condition": "rapide",
+   "couleur": "#ffd23f"
   },
   {
    "id": "bulle-niveau",
    "nom": "Bulle Niveau",
    "type": "capture",
    "prix": 800,
-   "description": "Plus ton Animone a un haut niveau par rapport au sauvage, plus elle marche."
+   "description": "Plus ton Animone a un haut niveau par rapport au sauvage, plus elle marche.",
+   "bonus": 1,
+   "bonus_type": 3.5,
+   "condition": "niveau",
+   "couleur": "#ff9a3f"
   },
   {
    "id": "bulle-sombre",
    "nom": "Bulle Sombre",
    "type": "capture",
    "prix": 800,
-   "description": "Faite pour la nuit et les grottes sombres."
+   "description": "Faite pour la nuit et les grottes sombres.",
+   "bonus": 1,
+   "bonus_type": 3.5,
+   "condition": "sombre",
+   "couleur": "#4a3a6a"
   },
   {
    "id": "bulle-luxe",
    "nom": "Bulle Luxe",
    "type": "capture",
    "prix": 1000,
-   "description": "Une Bulle douillette : celui qu'elle attrape devient vite ton ami."
+   "description": "Une Bulle douillette : celui qu'elle attrape devient vite ton ami.",
+   "bonus": 1,
+   "bonus_type": 1,
+   "condition": "luxe",
+   "couleur": "#3a3a3a"
   },
   {
    "id": "bulle-soin",
    "nom": "Bulle Soin",
    "type": "capture",
    "prix": 1000,
-   "description": "Celui qu'elle attrape est tout de suite soigné."
+   "description": "Celui qu'elle attrape est tout de suite soigné.",
+   "bonus": 1,
+   "bonus_type": 1,
+   "condition": "soin",
+   "couleur": "#ff9ad0"
   },
   {
    "id": "bulle-givre",
    "nom": "Bulle Givre",
    "type": "capture",
    "prix": 800,
-   "description": "Bien plus forte contre les Animones Givre."
+   "description": "Bien plus forte contre les Animones Givre.",
+   "bonus": 1,
+   "type_bonus": "givre",
+   "bonus_type": 3.5,
+   "couleur": "#8fd8f0"
   },
   {
    "id": "bulle-lumiere",
    "nom": "Bulle Lumière",
    "type": "capture",
    "prix": 800,
-   "description": "Bien plus forte contre les Animones Lumière."
+   "description": "Bien plus forte contre les Animones Lumière.",
+   "bonus": 1,
+   "type_bonus": "lumiere",
+   "bonus_type": 3.5,
+   "couleur": "#ffe27a"
   },
   {
    "id": "bulle-filet",
    "nom": "Bulle Filet",
    "type": "capture",
    "prix": 800,
-   "description": "Bien plus forte contre les Animones Onde."
+   "description": "Bien plus forte contre les Animones Onde.",
+   "bonus": 1,
+   "type_bonus": "onde",
+   "bonus_type": 3.5,
+   "couleur": "#4ac0a0"
   },
   {
    "id": "bulle-plomb",
    "nom": "Bulle Plomb",
    "type": "capture",
    "prix": 800,
-   "description": "Bien plus forte contre les Animones Métal."
+   "description": "Bien plus forte contre les Animones Métal.",
+   "bonus": 1,
+   "type_bonus": "metal",
+   "bonus_type": 3.5,
+   "couleur": "#8a8a96"
   },
   {
    "id": "bandeau-force",
    "nom": "Bandeau Force",
    "type": "tenu",
    "prix": 4000,
-   "description": "Ses attaques font plus mal."
+   "description": "Ses attaques font plus mal.",
+   "effet": "attaque",
+   "bonus": 1.2
   },
   {
    "id": "carapace-dure",
    "nom": "Carapace Dure",
    "type": "tenu",
    "prix": 4000,
-   "description": "Il encaisse mieux les coups."
+   "description": "Il encaisse mieux les coups.",
+   "effet": "defense",
+   "bonus": 1.2
   },
   {
    "id": "plume-vive",
    "nom": "Plume Vive",
    "type": "tenu",
    "prix": 4000,
-   "description": "Il est plus rapide."
+   "description": "Il est plus rapide.",
+   "effet": "vitesse",
+   "bonus": 1.2
   },
   {
    "id": "grelot-chance",
    "nom": "Grelot Chance",
    "type": "tenu",
    "prix": 4500,
-   "description": "Ses coups critiques arrivent deux fois plus souvent."
+   "description": "Ses coups critiques arrivent deux fois plus souvent.",
+   "effet": "critique",
+   "bonus": 2
   },
   {
    "id": "miettes",
    "nom": "Miettes de Goûter",
    "type": "tenu",
    "prix": 5000,
-   "description": "Il grignote pendant le combat : un peu de PV à chaque tour."
+   "description": "Il grignote pendant le combat : un peu de PV à chaque tour.",
+   "effet": "restes",
+   "bonus": 0.25
   },
   {
    "id": "baie-secours",
    "nom": "Baie de Secours",
    "type": "tenu",
    "prix": 800,
-   "description": "À moitié de ses PV, il la mange et récupère un quart de ses PV (une fois)."
+   "description": "À moitié de ses PV, il la mange et récupère un quart de ses PV (une fois).",
+   "effet": "baie",
+   "bonus": 0.25
   },
   {
    "id": "trefle-remede",
    "nom": "Trèfle Remède",
    "type": "tenu",
    "prix": 700,
-   "description": "Guérit son état tout seul, une fois."
+   "description": "Guérit son état tout seul, une fois.",
+   "effet": "remede",
+   "bonus": 1
   },
   {
    "id": "ceinture-tenace",
    "nom": "Ceinture Tenace",
    "type": "tenu",
    "prix": 6000,
-   "description": "En pleine forme, il tient bon avec 1 PV au lieu de tomber K.O. (une fois)."
+   "description": "En pleine forme, il tient bon avec 1 PV au lieu de tomber K.O. (une fois).",
+   "effet": "ceinture",
+   "bonus": 1
   },
   {
    "id": "lunettes-savant",
    "nom": "Lunettes de Savant",
    "type": "tenu",
    "prix": 6000,
-   "description": "Il apprend plus vite : plus d'expérience."
+   "description": "Il apprend plus vite : plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.5
   },
   {
    "id": "noeud-tendresse",
    "nom": "Nœud Tendresse",
    "type": "tenu",
    "prix": 3000,
-   "description": "Il devient ton ami plus vite."
+   "description": "Il devient ton ami plus vite.",
+   "effet": "amitie",
+   "bonus": 2
   },
   {
    "id": "amulette-douceur",
    "nom": "Amulette Douceur",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Douceur sont plus fortes."
+   "description": "Ses attaques Douceur sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "douceur"
   },
   {
    "id": "amulette-feuille",
    "nom": "Amulette Feuille",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Feuille sont plus fortes."
+   "description": "Ses attaques Feuille sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "feuille"
   },
   {
    "id": "amulette-flamme",
    "nom": "Amulette Flamme",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Flamme sont plus fortes."
+   "description": "Ses attaques Flamme sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "flamme"
   },
   {
    "id": "amulette-onde",
    "nom": "Amulette Onde",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Onde sont plus fortes."
+   "description": "Ses attaques Onde sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "onde"
   },
   {
    "id": "amulette-brise",
    "nom": "Amulette Brise",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Brise sont plus fortes."
+   "description": "Ses attaques Brise sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "brise"
   },
   {
    "id": "amulette-caillou",
    "nom": "Amulette Caillou",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Caillou sont plus fortes."
+   "description": "Ses attaques Caillou sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "caillou"
   },
   {
    "id": "amulette-etincelle",
    "nom": "Amulette Étincelle",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Étincelle sont plus fortes."
+   "description": "Ses attaques Étincelle sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "etincelle"
   },
   {
    "id": "amulette-metal",
    "nom": "Amulette Métal",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Métal sont plus fortes."
+   "description": "Ses attaques Métal sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "metal"
   },
   {
    "id": "amulette-ombre",
    "nom": "Amulette Ombre",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Ombre sont plus fortes."
+   "description": "Ses attaques Ombre sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "ombre"
   },
   {
    "id": "amulette-givre",
    "nom": "Amulette Givre",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Givre sont plus fortes."
+   "description": "Ses attaques Givre sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "givre"
   },
   {
    "id": "amulette-lumiere",
    "nom": "Amulette Lumière",
    "type": "tenu",
    "prix": 3500,
-   "description": "Ses attaques Lumière sont plus fortes."
+   "description": "Ses attaques Lumière sont plus fortes.",
+   "effet": "type",
+   "bonus": 1.2,
+   "type_bonus": "lumiere"
   },
   {
    "id": "parchemin-zero-absolu",
    "nom": "Parchemin Zéro Absolu",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Zéro Absolu » à un Animone du même type."
+   "description": "Apprend « Zéro Absolu » à un Animone du même type.",
+   "attaque": "zero-absolu"
   },
   {
    "id": "parchemin-lumiere-sacree",
    "nom": "Parchemin Lumière Sacrée",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Lumière Sacrée » à un Animone du même type."
+   "description": "Apprend « Lumière Sacrée » à un Animone du même type.",
+   "attaque": "lumiere-sacree"
   },
   {
    "id": "parchemin-hydro-canon",
    "nom": "Parchemin Hydro-Canon",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Hydro-Canon » à un Animone du même type."
+   "description": "Apprend « Hydro-Canon » à un Animone du même type.",
+   "attaque": "hydro-canon"
   },
   {
    "id": "parchemin-coeur-de-braise",
    "nom": "Parchemin Cœur de Braise",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Cœur de Braise » à un Animone du même type."
+   "description": "Apprend « Cœur de Braise » à un Animone du même type.",
+   "attaque": "coeur-de-braise"
   },
   {
    "id": "parchemin-epines-geantes",
    "nom": "Parchemin Épines Géantes",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Épines Géantes » à un Animone du même type."
+   "description": "Apprend « Épines Géantes » à un Animone du même type.",
+   "attaque": "epines-geantes"
   },
   {
    "id": "parchemin-eboulement-geant",
    "nom": "Parchemin Éboulement Géant",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Éboulement Géant » à un Animone du même type."
+   "description": "Apprend « Éboulement Géant » à un Animone du même type.",
+   "attaque": "eboulement-geant"
   },
   {
    "id": "parchemin-foudre-en-boule",
    "nom": "Parchemin Foudre en Boule",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Foudre en Boule » à un Animone du même type."
+   "description": "Apprend « Foudre en Boule » à un Animone du même type.",
+   "attaque": "foudre-en-boule"
   },
   {
    "id": "parchemin-nuee-d-etoiles",
    "nom": "Parchemin Nuée d'Étoiles",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Nuée d'Étoiles » à un Animone du même type."
+   "description": "Apprend « Nuée d'Étoiles » à un Animone du même type.",
+   "attaque": "nuee-d-etoiles"
   },
   {
    "id": "parchemin-engrenage-fou",
    "nom": "Parchemin Engrenage Fou",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Engrenage Fou » à un Animone du même type."
+   "description": "Apprend « Engrenage Fou » à un Animone du même type.",
+   "attaque": "engrenage-fou"
   },
   {
    "id": "parchemin-grand-cauchemar",
    "nom": "Parchemin Grand Cauchemar",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Grand Cauchemar » à un Animone du même type."
+   "description": "Apprend « Grand Cauchemar » à un Animone du même type.",
+   "attaque": "grand-cauchemar"
   },
   {
    "id": "parchemin-rayon-solaire",
    "nom": "Parchemin Rayon Solaire",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Rayon Solaire » à un Animone du même type."
+   "description": "Apprend « Rayon Solaire » à un Animone du même type.",
+   "attaque": "rayon-solaire"
   },
   {
    "id": "parchemin-grele",
    "nom": "Parchemin Grêle",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Grêle » à un Animone du même type."
+   "description": "Apprend « Grêle » à un Animone du même type.",
+   "attaque": "grele"
   },
   {
    "id": "parchemin-calin-reparateur",
    "nom": "Parchemin Câlin Réparateur",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Câlin Réparateur » à un Animone du même type."
+   "description": "Apprend « Câlin Réparateur » à un Animone du même type.",
+   "attaque": "calin-reparateur"
   },
   {
    "id": "parchemin-seve-vivante",
    "nom": "Parchemin Sève Vivante",
    "type": "parchemin",
    "prix": 5000,
-   "description": "Apprend « Sève Vivante » à un Animone du même type."
+   "description": "Apprend « Sève Vivante » à un Animone du même type.",
+   "attaque": "seve-vivante"
   },
   {
    "id": "jeton-exploit",
@@ -2604,7 +2817,8 @@
    "nom": "Brosse Douce",
    "type": "friandise",
    "prix": 400,
-   "description": "Un bon brossage : l'Animone est tout beau et plus proche de toi (concours de beauté)."
+   "description": "Un bon brossage : l'Animone est tout beau et plus proche de toi (concours de beauté).",
+   "amitie": 10
   },
   {
    "id": "billet-archipel",
@@ -2653,210 +2867,265 @@
    "nom": "Soupe de potiron",
    "type": "plat",
    "prix": 0,
-   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié.",
+   "effet": "soin"
   },
   {
    "id": "salade-fruits",
    "nom": "Salade de fruits",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tu marches plus vite."
+   "description": "Pendant 15 minutes, tu marches plus vite.",
+   "effet": "vitesse",
+   "bonus": 1.3
   },
   {
    "id": "tarte-pommes",
    "nom": "Tarte aux pommes dorées",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 25 minutes, tes Animones gagnent plus d'expérience."
+   "description": "Pendant 25 minutes, tes Animones gagnent plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.5
   },
   {
    "id": "compote-poire",
    "nom": "Compote de poire de lune",
    "type": "plat",
    "prix": 0,
-   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié.",
+   "effet": "soin"
   },
   {
    "id": "clafoutis",
    "nom": "Clafoutis aux cerises",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, plus de chance de croiser un Animone brillant."
+   "description": "Pendant 20 minutes, plus de chance de croiser un Animone brillant.",
+   "effet": "chance",
+   "bonus": 1.5
   },
   {
    "id": "curry-braise",
    "nom": "Curry de braise",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tes Animones frappent plus fort en combat."
+   "description": "Pendant 15 minutes, tes Animones frappent plus fort en combat.",
+   "effet": "force",
+   "bonus": 1.15
   },
   {
    "id": "ragout-fer",
    "nom": "Ragoût du mineur",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tes Animones encaissent mieux en combat."
+   "description": "Pendant 15 minutes, tes Animones encaissent mieux en combat.",
+   "effet": "garde",
+   "bonus": 1.15
   },
   {
    "id": "steak-champi",
    "nom": "Galette aux champignons",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tes Animones frappent plus fort en combat."
+   "description": "Pendant 20 minutes, tes Animones frappent plus fort en combat.",
+   "effet": "force",
+   "bonus": 1.1
   },
   {
    "id": "soupe-givre",
    "nom": "Velouté de chou givré",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tes Animones encaissent mieux en combat."
+   "description": "Pendant 20 minutes, tes Animones encaissent mieux en combat.",
+   "effet": "garde",
+   "bonus": 1.1
   },
   {
    "id": "gratin-dore",
    "nom": "Gratin doré",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tu gagnes plus de pièces."
+   "description": "Pendant 20 minutes, tu gagnes plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.5
   },
   {
    "id": "onigiri-perle",
    "nom": "Onigiri à la perle",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant.",
+   "effet": "chance",
+   "bonus": 1.3
   },
   {
    "id": "the-glace",
    "nom": "Thé glacé",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tu marches plus vite."
+   "description": "Pendant 20 minutes, tu marches plus vite.",
+   "effet": "vitesse",
+   "bonus": 1.4
   },
   {
    "id": "tarte-tomate",
    "nom": "Tarte à la tomate",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.3
   },
   {
    "id": "pizza-village",
    "nom": "Pizza du village",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 25 minutes, tu gagnes plus de pièces."
+   "description": "Pendant 25 minutes, tu gagnes plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.3
   },
   {
    "id": "pain-miel",
    "nom": "Pain au miel",
    "type": "plat",
    "prix": 0,
-   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié.",
+   "effet": "soin"
   },
   {
    "id": "brochette-epicee",
    "nom": "Brochette épicée",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 10 minutes, tes Animones frappent plus fort en combat."
+   "description": "Pendant 10 minutes, tes Animones frappent plus fort en combat.",
+   "effet": "force",
+   "bonus": 1.2
   },
   {
    "id": "soupe-algues",
    "nom": "Soupe aux algues",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 10 minutes, tes Animones encaissent mieux en combat."
+   "description": "Pendant 10 minutes, tes Animones encaissent mieux en combat.",
+   "effet": "garde",
+   "bonus": 1.2
   },
   {
    "id": "sushi-marees",
    "nom": "Sushis des marées",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience."
+   "description": "Pendant 20 minutes, tes Animones gagnent plus d'expérience.",
+   "effet": "xp",
+   "bonus": 1.6
   },
   {
    "id": "mochi-lune",
    "nom": "Mochi de lune",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant."
+   "description": "Pendant 15 minutes, plus de chance de croiser un Animone brillant.",
+   "effet": "chance",
+   "bonus": 1.6
   },
   {
    "id": "sorbet-cerise",
    "nom": "Sorbet aux cerises givrées",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tu marches plus vite."
+   "description": "Pendant 15 minutes, tu marches plus vite.",
+   "effet": "vitesse",
+   "bonus": 1.5
   },
   {
    "id": "crepe-fraise",
    "nom": "Crêpe à la fraise",
    "type": "plat",
    "prix": 0,
-   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié.",
+   "effet": "soin"
   },
   {
    "id": "chili-volcan",
    "nom": "Chili du volcan",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 10 minutes, tes Animones frappent plus fort en combat."
+   "description": "Pendant 10 minutes, tes Animones frappent plus fort en combat.",
+   "effet": "force",
+   "bonus": 1.25
   },
   {
    "id": "pot-au-feu",
    "nom": "Pot-au-feu de l'Archipel",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 10 minutes, tes Animones encaissent mieux en combat."
+   "description": "Pendant 10 minutes, tes Animones encaissent mieux en combat.",
+   "effet": "garde",
+   "bonus": 1.25
   },
   {
    "id": "gateau-soleil",
    "nom": "Gâteau soleil",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tes Animones gagnent plus d'expérience."
+   "description": "Pendant 15 minutes, tes Animones gagnent plus d'expérience.",
+   "effet": "xp",
+   "bonus": 2.0
   },
   {
    "id": "tisane-etoile",
    "nom": "Tisane étoilée",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 10 minutes, plus de chance de croiser un Animone brillant."
+   "description": "Pendant 10 minutes, plus de chance de croiser un Animone brillant.",
+   "effet": "chance",
+   "bonus": 2.0
   },
   {
    "id": "bento-champion",
    "nom": "Bento du champion",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tes Animones frappent plus fort en combat."
+   "description": "Pendant 15 minutes, tes Animones frappent plus fort en combat.",
+   "effet": "force",
+   "bonus": 1.3
   },
   {
    "id": "smoothie-peche",
    "nom": "Smoothie pêche-fraise",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 20 minutes, tu marches plus vite."
+   "description": "Pendant 20 minutes, tu marches plus vite.",
+   "effet": "vitesse",
+   "bonus": 1.6
   },
   {
    "id": "galette-sarrasin",
    "nom": "Galette du marché",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 25 minutes, tu gagnes plus de pièces."
+   "description": "Pendant 25 minutes, tu gagnes plus de pièces.",
+   "effet": "argent",
+   "bonus": 1.6
   },
   {
    "id": "festin-marees",
    "nom": "Festin des marées",
    "type": "plat",
    "prix": 0,
-   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié."
+   "description": "Toute l'équipe se régale : PV rendus et un peu d'amitié.",
+   "effet": "soin"
   },
   {
    "id": "delice-givre",
    "nom": "Délice de givre",
    "type": "plat",
    "prix": 0,
-   "description": "Pendant 15 minutes, tes Animones encaissent mieux en combat."
+   "description": "Pendant 15 minutes, tes Animones encaissent mieux en combat.",
+   "effet": "garde",
+   "bonus": 1.3
   }
  ]
 }

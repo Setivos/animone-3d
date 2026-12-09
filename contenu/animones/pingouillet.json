@@ -15,6 +15,7 @@
  },
  "capture": 170,
  "xp": 60,
+ "talent": "intimidant",
  "evolution": {
   "niveau": 26,
   "vers": "pingoustar"

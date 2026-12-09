@@ -15,6 +15,7 @@
  },
  "capture": 120,
  "xp": 110,
+ "talent": "piquant",
  "attaques": [
   {
    "niveau": 1,

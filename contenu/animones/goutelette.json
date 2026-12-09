@@ -14,6 +14,11 @@
  },
  "capture": 190,
  "xp": 58,
+ "evolution": {
+  "amitie": true,
+  "vers": "ondine"
+ },
+ "talent": "affectueux",
  "attaques": [
   {
    "niveau": 1,

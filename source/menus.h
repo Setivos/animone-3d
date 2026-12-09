@@ -31,15 +31,50 @@ static GLuint icone(int e) {
 }
 
 /* ---------------------------------------------------------------- les objets du sac */
-static cJSON *objetDe(const char *id) { cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (!strcmp(jstr(o, "id", ""), id)) return o; return NULL; }
 /* la ligne i du sac : 0 = les Bulles, puis les objets */
 static int sacLignes(void) { return 1 + P.nsac; }
 static const char *sacId(int i) { return i == 0 ? "bulle" : P.sac[i - 1].id; }
-static int sacUtilisable(const char *id) { const char *t = jstr(objetDe(id), "type", ""); return !strcmp(t, "soin") || !strcmp(t, "rappel"); }
+static int sacUtilisable(const char *id) { const char *t = jstr(objetDe(id), "type", "");
+    return !strcmp(t, "soin") || !strcmp(t, "rappel") || !strcmp(t, "bonbon") || !strcmp(t, "friandise") || !strcmp(t, "evolution") || !strcmp(t, "tenu"); }
+static void evoAjouter(int qui, int vers); static int evoCible(const Mon *m, const char *objet); static int evoLancer(void);
 /* utiliser un objet de soin sur un Animone ; 0 (et un message) si ça ne sert à rien */
 static int sacUtiliser(const char *id, Mon *m) {
     cJSON *o = objetDe(id); const char *t = jstr(o, "type", ""); int pv = (int)jnum(o, "pv", 0), tout = cJSON_IsTrue(cJSON_GetObjectItem(o, "soigne")) || pv <= 0;
-    char b[160];
+    char b[160]; int qui = (int)(m - P.equipe);
+    if (!strcmp(t, "tenu")) {             /* le donner à tenir (il rend celui qu'il avait) */
+        if (!strcmp(m->tenu, id)) { snprintf(MN.msg, sizeof MN.msg, "%s tient déjà %s.", m->surnom, objetNom(id)); MN.msgT = 2; return 0; }
+        if (m->tenu[0]) { sacAjouter(m->tenu, 1); snprintf(b, sizeof b, "%s rend %s et prend %s.", m->surnom, objetNom(m->tenu), objetNom(id)); }
+        else snprintf(b, sizeof b, "%s tient maintenant %s.", m->surnom, objetNom(id));
+        snprintf(m->tenu, sizeof m->tenu, "%s", id);
+        sacAjouter(id, -1); snprintf(MN.msg, sizeof MN.msg, "%s", b); MN.msgT = 2.5f; return 1;
+    }
+    if (!strcmp(t, "friandise")) {        /* Biscuit Câlin, Brosse Douce : l'amitié */
+        if (m->ami >= 255) { snprintf(MN.msg, sizeof MN.msg, "%s t'adore déjà !", m->surnom); MN.msgT = 2; return 0; }
+        amiGain(m, (int)jnum(o, "amitie", 10));
+        sacAjouter(id, -1); snprintf(MN.msg, sizeof MN.msg, "%s est tout content !", m->surnom); MN.msgT = 2.5f;
+        int v = evoCible(m, NULL); if (v >= 0) { evoAjouter(qui, v); MN.page = PG_AUCUNE; evoLancer(); }
+        return 1;
+    }
+    if (!strcmp(t, "evolution")) {        /* Pierre Soleil : seulement pour ceux qui évoluent avec elle */
+        int v = evoCible(m, id);
+        if (v < 0) { snprintf(MN.msg, sizeof MN.msg, "Ça n'a aucun effet sur %s.", m->surnom); MN.msgT = 2; return 0; }
+        sacAjouter(id, -1); evoAjouter(qui, v); MN.page = PG_AUCUNE; evoLancer(); return 1;
+    }
+    if (!strcmp(t, "bonbon")) {           /* Bonbon d'Or : un niveau de plus */
+        if (m->niv >= 100) { snprintf(MN.msg, sizeof MN.msg, "%s est déjà au niveau 100.", m->surnom); MN.msgT = 2; return 0; }
+        int n = (int)jnum(o, "niveaux", 1); if (n < 1) n = 1;
+        for (int k = 0; k < n && m->niv < 100; k++) {
+            int ancien = m->pvmax; m->niv++; calculerStats(m); m->pv += m->pvmax - ancien; if (m->pv > m->pvmax) m->pv = m->pvmax; amiGain(m, 2);
+            Espece *e = &ESP[m->esp];
+            for (int i = 0; i < e->natt; i++) if (e->att[i].niveau == m->niv) { int a = e->att[i].att, connu = 0;
+                for (int j = 0; j < m->natt; j++) if (m->att[j] == a) connu = 1;
+                if (!connu) { if (m->natt < 4) m->att[m->natt++] = a; else m->att[3] = a; } }   /* (sans place : il remplace la dernière) */
+        }
+        m->xp = xpPourNiveau(m->niv);
+        sacAjouter(id, -1); snprintf(MN.msg, sizeof MN.msg, "%s monte au niveau %d !", m->surnom, m->niv); MN.msgT = 2.5f;
+        int v = evoCible(m, NULL); if (v >= 0) { evoAjouter(qui, v); MN.page = PG_AUCUNE; evoLancer(); }
+        return 1;
+    }
     if (!strcmp(t, "rappel")) {
         if (m->pv > 0) { snprintf(MN.msg, sizeof MN.msg, "%s n'est pas K.O.", m->surnom); MN.msgT = 2; return 0; }
         m->pv = m->pvmax * (pv > 0 ? pv : 50) / 100; if (m->pv < 1) m->pv = 1; m->etat = 0;
@@ -60,8 +95,8 @@ static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cibl
 static void boutiqueOuvrir(Habitant *h) { histoireCharger(); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
 static const char *MENU_LIGNES[] = {"Équipe", "Sac", "Animodex", "Carnet", "Options", "Sauvegarder", "Fermer"};
 #define NMENU 7
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Voyage rapide (pour tester)", "Retour"};
-#define NOPT 6
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Voyage rapide (pour tester)", "Retour"};
+#define NOPT 7
 static int nbVoyages(void) {
     if (!MN.cartes) { char *t = lireContenu("cartes/liste.json", NULL); MN.cartes = t ? cJSON_Parse(t) : cJSON_CreateArray(); free(t); }
     return cJSON_GetArraySize(MN.cartes);
@@ -145,6 +180,9 @@ static void menusMaj(float dt) {
         if (retour || IN.tap) { MN.page = PG_EQUIPE; MN.sel = MN.fiche; return; }
         if (IN.gauche) MN.fiche = (MN.fiche + P.n - 1) % P.n;
         if (IN.droite) MN.fiche = (MN.fiche + 1) % P.n;
+        if (IN.y && P.equipe[MN.fiche].tenu[0]) {     /* reprendre l'objet tenu */
+            Mon *m = &P.equipe[MN.fiche]; sacAjouter(m->tenu, 1); snprintf(MN.msg, sizeof MN.msg, "Tu reprends %s à %s.", objetNom(m->tenu), m->surnom); MN.msgT = 2; m->tenu[0] = 0; return;
+        }
         if (IN.a && MN.fiche > 0) {     /* mettre en tête : c'est lui qui suit le joueur et qui commence les combats */
             Mon t = P.equipe[0]; P.equipe[0] = P.equipe[MN.fiche]; P.equipe[MN.fiche] = t; MN.fiche = 0;
             snprintf(MN.msg, sizeof MN.msg, "%s est en tête de l'équipe !", P.equipe[0].surnom); MN.msgT = 2;
@@ -177,13 +215,14 @@ static void menusMaj(float dt) {
         case 1: OPT.texte = (OPT.texte + 3 + sens) % 3; break;
         case 2: OPT.rencontres = !OPT.rencontres; break;
         case 3: OPT.inverser = !OPT.inverser; break;
-        case 4: if (IN.a) pageOuvrir(PG_VOYAGE); return;
+        case 4: diffRegler((diffIdx() + DIFF_N + sens) % DIFF_N); break;      /* la difficulté (un drapeau de la partie) */
+        case 5: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = 4; } return;
         }
         optionsAppliquer(); optionsSauver();
         return; }
     case PG_VOYAGE:
-        if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = 4; return; }
+        if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = 5; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
         return;
     case PG_BOUTIQUE: {
@@ -231,6 +270,12 @@ static void ficheDessiner(Mon *m, float x, float y, float w) {
     if (strcmp(m->surnom, e->nom)) texte(e->nom, x + 170 * ECH, y + 40 * ECH, 20 * ECH, C4(0x6d6077, 1));
     pastillesTypes(e, x + 170 * ECH, y + 66 * ECH);
     snprintf(b, sizeof b, "Niveau %d", m->niv); texte(b, x + 170 * ECH, y + 102 * ECH, 22 * ECH, C4(0x2b2236, 1));
+    { int c = coeurs(m); float cx = x + w - 5 * 26 * ECH;          /* l'amitié : 5 cœurs */
+      texte("Amitié", cx - 80 * ECH, y + 60 * ECH, 17 * ECH, C4(0x6d6077, 1));
+      for (int k = 0; k < 5; k++) { float hx = cx + k * 26 * ECH + 10 * ECH, hy = y + 70 * ECH; Coul cc = k < c ? C4(0xe8507a, 1) : C4(0xe2d8c8, 1);
+          disque(hx - 4.5f * ECH, hy - 2 * ECH, 6 * ECH, cc); disque(hx + 4.5f * ECH, hy - 2 * ECH, 6 * ECH, cc);
+          for (int r = 0; r < 7; r++) rect(hx - (9 - r * 1.3f) * ECH, hy + r * 1.3f * ECH, (18 - r * 2.6f) * ECH, 1.4f * ECH, cc); } }
+    if (m->brillant) { rectR(x + 6 * ECH, y + 6 * ECH, 80 * ECH, 24 * ECH, 12 * ECH, C4(0xf2c53d, 1)); texte("Brillant", x + 13 * ECH, y + 8 * ECH, 16 * ECH, C4(0x2b2236, 1)); }
     int x0 = xpPourNiveau(m->niv), x1 = xpPourNiveau(m->niv + 1);
     barre(x + 300 * ECH, y + 110 * ECH, w - 310 * ECH, 9 * ECH, x1 > x0 ? (float)(m->xp - x0) / (x1 - x0) : 1, 0x4fa8f0);
     float yy = y + 170 * ECH;
@@ -247,7 +292,9 @@ static void ficheDessiner(Mon *m, float x, float y, float w) {
         texte(a->nom, ax + 14 * ECH, ay + 9 * ECH, 20 * ECH, C4(0x2b2236, 1));
         if (a->puissance > 0) { snprintf(b, sizeof b, "%d", a->puissance); texte(b, ax + w / 2 - 54 * ECH, ay + 10 * ECH, 18 * ECH, C4(0x6d6077, 1)); }
     }
-    yy += 106 * ECH;
+    yy += 104 * ECH;
+    if (e->talent) { snprintf(b, sizeof b, "Talent %s : %s", TALENTS[e->talent].nom, TALENTS[e->talent].desc); texteBloc(b, x, yy, w, 19 * ECH, C4(0x5a3a1c, 1)); yy += 30 * ECH; }
+    if (m->tenu[0]) { snprintf(b, sizeof b, "Tient : %s", objetNom(m->tenu)); texte(b, x, yy, 19 * ECH, C4(0x6a5acd, 1)); yy += 30 * ECH; }
     texteBloc(e->desc, x, yy, w, 19 * ECH, C4(0x6d6077, 1));
 }
 static void menusDessiner(void) {
@@ -288,7 +335,8 @@ static void menusDessiner(void) {
         cadre("Fiche");
         if (P.n) ficheDessiner(&P.equipe[MN.fiche], 130 * ECH, ly, ECR_L - 260 * ECH);
         snprintf(b, sizeof b, "%d / %d", MN.fiche + 1, P.n); texte(b, ECR_L - 200 * ECH, 112 * ECH, 20 * ECH, C4(0x6d6077, 1));
-        aide(MN.fiche ? "A : mettre en tête    Gauche, droite : un autre Animone    B : retour" : "Gauche, droite : un autre Animone    B : retour");
+        { char ai[160]; snprintf(ai, sizeof ai, "%s%sGauche, droite : un autre Animone    B : retour", MN.fiche ? "A : mettre en tête    " : "",
+                                   P.n && P.equipe[MN.fiche].tenu[0] ? "Y : reprendre l'objet    " : ""); aide(ai); }
         break;
     case PG_SAC: {
         cadre(MN.cible >= 0 ? "Sur quel Animone ?" : "Sac");
@@ -328,11 +376,12 @@ static void menusDessiner(void) {
     case PG_OPTIONS: {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", "", ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], "", ""};
         for (int i = 0; i < NOPT; i++) ligneListe(i, i == MN.sel, OPT_NOMS[i], val[i]);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
             "La vitesse des messages pendant les combats.", "Non : plus aucun Animone sauvage ne surgit des hautes herbes (pratique pour visiter).",
-            "Le stick droit tourne la caméra dans l'autre sens.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
+            "Le stick droit tourne la caméra dans l'autre sens.",
+            "Facile : on reçoit moins de dégâts et on gagne plus. Défi : des adversaires plus forts et un niveau maximum selon les badges.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
         texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }

@@ -15,6 +15,7 @@
  },
  "capture": 30,
  "xp": 175,
+ "talent": "guerison",
  "attaques": [
   {
    "niveau": 1,

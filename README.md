@@ -200,3 +200,14 @@ coffres, objets, arbustes et marchands. Tout repose sur les **drapeaux** de la p
 se fait voir par un dresseur de la Route 1, bat les 5 champions (la Porte de la Ligue s'ouvre), joue l'histoire du Baron Ronchon
 jusqu'au merci de la Reine Céleste, bat un gardien, tire un levier, ouvre le carnet, utilise une baie, regarde l'Animodex et la fiche,
 change une option, voyage, achète une Bulle, ouvre un coffre, cueille des baies et ramasse un objet (captures `25` à `38`).
+
+### Le combat complet
+
+Comme Animone 2D : chaque espèce a son **talent** (Courage, Robuste, Intimidant, Absorbe-onde…, « talent » de la fiche), les
+Animones peuvent **tenir un objet** (Bandeau Force, Miettes de Goûter, Baie de Secours, amulettes… ; Sac → l'objet → l'Animone,
+Y dans la fiche pour le reprendre), la **météo** de la carte compte (la pluie renforce les Onde, la neige pique ; `meteo` des cartes,
+`combat.json` copié par `copier_histoire.py`), la **difficulté** se choisit dans les options (Facile, Normal, Défi avec un niveau
+maximum selon les badges). Les attaques montrent leur force contre l'adversaire (x2, x0,5) et leur priorité ; une **5e attaque**
+fait choisir laquelle oublier. Les **évolutions** (au niveau, par amitié, avec la Pierre Soleil) ont leur scène (`source/evolution.h`) ;
+l'**amitié** (5 cœurs dans la fiche) grandit en marchant, en gagnant, avec les friandises, et aide à tenir bon. Un Animone sauvage
+sur 200 est **brillant** (doré, avec des étincelles). Étape 57 du scénario, captures `39` à `42`.

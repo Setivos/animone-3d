@@ -825,6 +825,7 @@
    "poids": 1
   }
  ],
+ "meteo": "brume:50, beau:25, pluie:15, neige:10",
  "promeneurs": [
   "chatonnet",
   "mouettine",

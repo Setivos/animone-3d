@@ -14,6 +14,11 @@
  },
  "capture": 190,
  "xp": 56,
+ "evolution": {
+  "niveau": 18,
+  "vers": "montagnours"
+ },
+ "talent": "robuste",
  "attaques": [
   {
    "niveau": 1,
