@@ -25,11 +25,11 @@ static struct {
     float tPresence;
     Mesh corps[6]; int corpsFaits;
     /* entre joueurs (sous mx) : une invitation reçue, un refus, une rencontre (combat, échange) qui commence */
-    struct { char id[12], nom[20]; int genre; } defi; char refus[20]; struct { char id[12], nom[20]; int genre, role; } renc;
+    struct { char id[12], nom[20], contre[40]; int genre; } defi; char refus[20]; struct { char id[12], nom[20]; int genre, role; } renc;
     /* une demande qui part dans le fil (combat, échange : on demande souvent, sans bloquer l'image) */
     char reqQuoi[16], repQuoi[16]; char *reqCorps; char *rep; int repPret, reqEnCours;
 } EL;
-enum { G_COMBAT, G_ECHANGE };
+enum { G_COMBAT, G_ECHANGE, G_COOP };   /* G_COOP : à deux contre un dresseur */
 
 /* ---- une demande au NAS (bloquante : écrans du titre, ou depuis le fil réseau) ---- */
 static cJSON *elDemandeTexte(const char *quoi, const char *corps, int delai) {
@@ -121,11 +121,12 @@ static int elFil(void *u) {
                 }
                 cJSON *df = cJSON_GetObjectItem(r, "defi"), *rc = cJSON_GetObjectItem(r, "rencontre");
                 if (df) { snprintf(EL.defi.id, sizeof EL.defi.id, "%s", jstr(df, "id", "")); snprintf(EL.defi.nom, sizeof EL.defi.nom, "%s", jstr(df, "nom", "?"));
-                          EL.defi.genre = !strcmp(jstr(df, "genre", ""), "echange") ? G_ECHANGE : G_COMBAT; }
+                          const char *g = jstr(df, "genre", ""); EL.defi.genre = !strcmp(g, "echange") ? G_ECHANGE : !strcmp(g, "coop") ? G_COOP : G_COMBAT;
+                          snprintf(EL.defi.contre, sizeof EL.defi.contre, "%s", jstr(df, "contre", "")); }
                 else EL.defi.id[0] = 0;
                 if (cJSON_GetObjectItem(r, "refus")) snprintf(EL.refus, sizeof EL.refus, "%s", jstr(r, "refus", "?"));
                 if (rc) { snprintf(EL.renc.id, sizeof EL.renc.id, "%s", jstr(rc, "id", "")); snprintf(EL.renc.nom, sizeof EL.renc.nom, "%s", jstr(rc, "nom", "?"));
-                          EL.renc.genre = !strcmp(jstr(rc, "genre", ""), "echange") ? G_ECHANGE : G_COMBAT; EL.renc.role = (int)jnum(rc, "role", 1); }
+                          const char *g = jstr(rc, "genre", ""); EL.renc.genre = !strcmp(g, "echange") ? G_ECHANGE : !strcmp(g, "coop") ? G_COOP : G_COMBAT; EL.renc.role = (int)jnum(rc, "role", 1); }
                 else EL.renc.id[0] = 0;
             } else EL.horsLigne = 1;
             SDL_UnlockMutex(EL.mx);
@@ -449,17 +450,26 @@ static void enligneEcranDessiner2D(void) {
    A devant un autre joueur : « Combattre / Échanger / Rien ». L'autre reçoit l'invitation (par la présence) et répond.
    Le combat : celui qui invite calcule les tours (combat.h, B.pvp = 1) avec le coup que l'autre lui envoie, l'autre rejoue
    le résultat (B.pvp = 2). Après un combat entre joueurs, les deux équipes reviennent comme avant (combat amical). */
-enum { RC_RIEN, RC_CHOIX, RC_INVITE, RC_RECU, RC_ECHANGE };
+enum { RC_RIEN, RC_CHOIX, RC_INVITE, RC_RECU, RC_ECHANGE, RC_COOP };   /* RC_COOP : « Avec X / Tout seul » devant un dresseur */
 static struct {
     int etat, sel; float t;
     char cible[12], cibleNom[20];                 /* le joueur devant nous (RC_CHOIX, RC_INVITE) */
-    char defiId[12], defiNom[20]; int defiGenre;  /* l'invitation reçue (RC_RECU) */
+    char defiId[12], defiNom[20], defiContre[40]; int defiGenre;  /* l'invitation reçue (RC_RECU) */
+    int inviteGenre;                              /* ce qu'on a proposé (RC_INVITE) */
+    int coopH, coopArgent, coopNadv; char coopNom[40], coopEq[240]; Mon coopAdv[6];   /* à deux contre un : le dresseur, son équipe */
     char id[12], nom[20]; int genre, role;        /* la rencontre en cours */
     int mien; cJSON *sien; int valMien, valSien; float poll; char vu[12];   /* l'échange */
-} RC = {.mien = -1};
+} RC = {.mien = -1, .coopH = -1};
 static void pastillesTypes(Espece *e, float x, float y);   /* menus.h */
 static cJSON *equipeJSON(void) { cJSON *a = cJSON_CreateArray(); for (int i = 0; i < P.n; i++) cJSON_AddItemToArray(a, monVersJSON(&P.equipe[i], 0)); return a; }
 static void combatEnLigne(const char *id, int role, const char *nom);
+static void coopDebut(const char *id, int role, const char *nom);
+/* à deux contre un, sans l'autre (il refuse, ne répond pas, ou on a choisi « Tout seul ») : le combat de l'histoire, seul */
+static void coopSeul(void) {
+    RC.etat = RC_RIEN;
+    if (RC.coopH >= 0 && RC.coopH < C.npnj) combatHistoireSeul(&C.pnj[RC.coopH], RC.coopEq, RC.coopArgent);
+    RC.coopH = -1;
+}
 static void echangeOuvrir(const char *id, const char *nom);
 
 /* chaque image (enligneMaj) : une invitation reçue, une réponse, une rencontre qui commence */
@@ -469,15 +479,15 @@ static void rencontreVue(void) {
     if (EL.refus[0]) { memcpy(refus, EL.refus, sizeof refus); EL.refus[0] = 0; }
     if (EL.defi.id[0] && RC.etat == RC_RIEN && !M.nlignes && !MN.page && strcmp(RC.vu, EL.defi.id)) {
         RC.etat = RC_RECU; RC.sel = 0; memcpy(RC.defiId, EL.defi.id, sizeof RC.defiId); memcpy(RC.defiNom, EL.defi.nom, sizeof RC.defiNom); RC.defiGenre = EL.defi.genre;
-        memcpy(RC.vu, EL.defi.id, sizeof RC.vu);
+        memcpy(RC.vu, EL.defi.id, sizeof RC.vu); memcpy(RC.defiContre, EL.defi.contre, sizeof RC.defiContre);
     }
     if (EL.renc.id[0] && strcmp(EL.renc.id, RC.id)) { commence = 1; memcpy(rid, EL.renc.id, sizeof rid); memcpy(rnom, EL.renc.nom, sizeof rnom); rgenre = EL.renc.genre; rrole = EL.renc.role; }
     SDL_UnlockMutex(EL.mx);
-    if (refus[0] && RC.etat == RC_INVITE) { char b[80]; snprintf(b, sizeof b, "%s ne veut pas pour l'instant.", refus); infoBreve(b); RC.etat = RC_RIEN; }
+    if (refus[0] && RC.etat == RC_INVITE) { char b[80]; snprintf(b, sizeof b, "%s ne veut pas pour l'instant.", refus); infoBreve(b); RC.etat = RC_RIEN; if (RC.inviteGenre == G_COOP) coopSeul(); }
     if (commence && ETAT == E_MONDE) {
         snprintf(RC.id, sizeof RC.id, "%s", rid); snprintf(RC.nom, sizeof RC.nom, "%s", rnom); RC.genre = rgenre; RC.role = rrole;
         RC.etat = RC_RIEN; MN.page = PG_AUCUNE; M.nlignes = 0;
-        if (rgenre == G_COMBAT) combatEnLigne(rid, rrole, rnom); else echangeOuvrir(rid, rnom);
+        if (rgenre == G_COMBAT) combatEnLigne(rid, rrole, rnom); else if (rgenre == G_COOP) coopDebut(rid, rrole, rnom); else echangeOuvrir(rid, rnom);
     }
 }
 /* A dans le monde : un autre joueur juste devant ? (1 si on s'occupe de lui) */
@@ -495,11 +505,21 @@ static int enligneParler(void) {
 }
 static void inviter(int genre) {
     cJSON *c = cJSON_CreateObject();
-    cJSON_AddStringToObject(c, "vers", RC.cible); cJSON_AddStringToObject(c, "genre", genre == G_ECHANGE ? "echange" : "combat");
-    if (genre == G_COMBAT) cJSON_AddItemToObject(c, "equipe", equipeJSON());
+    cJSON_AddStringToObject(c, "vers", RC.cible); cJSON_AddStringToObject(c, "genre", genre == G_ECHANGE ? "echange" : genre == G_COOP ? "coop" : "combat");
+    if (genre != G_ECHANGE) cJSON_AddItemToObject(c, "equipe", equipeJSON());
+    RC.inviteGenre = genre;
+    if (genre == G_COOP) {          /* l'équipe du dresseur, calculée ici (notre difficulté) : l'autre aura la même */
+        cJSON *co = cJSON_AddObjectToObject(c, "coop"), *eq = cJSON_AddArrayToObject(co, "equipe");
+        cJSON_AddStringToObject(co, "nom", RC.coopNom); cJSON_AddNumberToObject(co, "argent", RC.coopArgent);
+        RC.coopNadv = equipeLire(RC.coopEq, RC.coopAdv);
+        for (int i = 0; i < RC.coopNadv; i++) cJSON_AddItemToArray(eq, monVersJSON(&RC.coopAdv[i], 1));
+        if (RC.coopH >= 0) { Habitant *h = &C.pnj[RC.coopH]; char d[200]; cleDresseur(h, d, 80);
+            if (h->drapeau[0]) snprintf(d + strlen(d), sizeof d - strlen(d), ",%s", h->drapeau);
+            cJSON_AddStringToObject(co, "drapeaux", d); }
+    }
     cJSON *r = elDemande("defi", c, 1);
     if (r && jstr(r, "id", "")[0]) { RC.etat = RC_INVITE; RC.t = 0; }
-    else { infoBreve(elErreur(r)); RC.etat = RC_RIEN; }
+    else { infoBreve(elErreur(r)); RC.etat = RC_RIEN; if (genre == G_COOP) coopSeul(); }
     cJSON_Delete(r);
 }
 static void repondre(int ok) {
@@ -511,7 +531,7 @@ static void repondre(int ok) {
     if (ok && r && jstr(r, "id", "")[0]) {            /* ça commence tout de suite, sans attendre la présence */
         char id[12]; snprintf(id, sizeof id, "%s", jstr(r, "id", ""));
         snprintf(RC.id, sizeof RC.id, "%s", id); snprintf(RC.nom, sizeof RC.nom, "%s", RC.defiNom); RC.genre = RC.defiGenre; RC.role = 2;
-        if (RC.genre == G_COMBAT) combatEnLigne(id, 2, RC.defiNom); else echangeOuvrir(id, RC.defiNom);
+        if (RC.genre == G_COMBAT) combatEnLigne(id, 2, RC.defiNom); else if (RC.genre == G_COOP) coopDebut(id, 2, RC.defiNom); else echangeOuvrir(id, RC.defiNom);
     } else if (ok) infoBreve(elErreur(r));
     cJSON_Delete(r);
 }
@@ -596,10 +616,18 @@ static int enligneInteraction(float dt) {
     RC.t += dt;
     if (RC.etat == RC_ECHANGE) { echangeMaj(dt); return 1; }
     if (RC.etat == RC_INVITE) {                       /* on attend sa réponse (la rencontre arrive par la présence) */
-        if (IN.b || RC.t > 30) { RC.etat = RC_RIEN; infoBreve(RC.t > 30 ? "Pas de réponse." : "Invitation annulée."); }
+        if (IN.b || RC.t > 30) { RC.etat = RC_RIEN; infoBreve(RC.t > 30 ? "Pas de réponse." : "Invitation annulée."); if (RC.inviteGenre == G_COOP) coopSeul(); }
         return 1;
     }
     int n = RC.etat == RC_CHOIX ? 3 : 2;
+    if (RC.etat == RC_COOP) {
+        if (IN.haut || IN.bas) RC.sel = !RC.sel;
+        float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
+        if (IN.tap) for (int i = 0; i < 2; i++) if (touche(x, y0 + i * 62 * ECH, w, 56 * ECH)) { RC.sel = i; IN.a = 1; }
+        if (IN.b || (IN.a && RC.sel == 1)) { coopSeul(); return 1; }
+        if (IN.a) inviter(G_COOP);
+        return 1;
+    }
     if (IN.haut) RC.sel = (RC.sel + n - 1) % n;
     if (IN.bas) RC.sel = (RC.sel + 1) % n;
     float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
@@ -627,14 +655,18 @@ static void enligneInteractionDessiner(void) {
     int n = RC.etat == RC_CHOIX ? 3 : 2; float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
     panneau(x - 20 * ECH, y0 - 90 * ECH, w + 40 * ECH, n * 62 * ECH + 110 * ECH);
     if (RC.etat == RC_CHOIX) snprintf(b, sizeof b, "Avec %s :", RC.cibleNom);
+    else if (RC.etat == RC_COOP) snprintf(b, sizeof b, "%s est tout près. Ensemble ?", RC.cibleNom);
+    else if (RC.defiGenre == G_COOP) snprintf(b, sizeof b, "%s demande ton aide contre %s !", RC.defiNom, RC.defiContre);
     else snprintf(b, sizeof b, RC.defiGenre == G_COMBAT ? "%s veut combattre !" : "%s veut échanger un Animone !", RC.defiNom);
-    texteC(b, ECR_L / 2, y0 - 72 * ECH, 26 * ECH, C4(0x5a3a1c, 1));
+    { float tz = 26 * ECH, lw = largeurTexte(b, tz); if (lw > w + 20 * ECH) tz *= (w + 20 * ECH) / lw;     /* un long texte rapetisse */
+      texteC(b, ECR_L / 2, y0 - 72 * ECH + (26 * ECH - tz) / 2, tz, C4(0x5a3a1c, 1)); }
     static const char *CH[3] = {"Combattre", "Échanger", "Rien"}, *RE[2] = {"Accepter", "Refuser"};
     for (int i = 0; i < n; i++) {
         float y = y0 + i * 62 * ECH; int sel = i == RC.sel;
         rectR(x, y, w, 56 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
         if (sel) rectR(x, y, 8 * ECH, 56 * ECH, 4 * ECH, C4(0xe8642c, 1));
-        texte(RC.etat == RC_CHOIX ? CH[i] : RE[i], x + 24 * ECH, y + 13 * ECH, 25 * ECH, C4(0x2b2236, 1));
+        char avec[40]; snprintf(avec, sizeof avec, "Avec %s", RC.cibleNom);
+        texte(RC.etat == RC_CHOIX ? CH[i] : RC.etat == RC_COOP ? (i ? "Tout seul" : avec) : RE[i], x + 24 * ECH, y + 13 * ECH, 25 * ECH, C4(0x2b2236, 1));
     }
 }
 
@@ -663,7 +695,8 @@ static void combatEnLigne(const char *id, int role, const char *nom) {
     SDL_Log("en ligne : combat contre %s (%s)", nom, role == 1 ? "on calcule" : "l'autre calcule");
 }
 static void pvpChoisir(int att, int chg) {
-    if (att >= 0) snprintf(PV.mien, sizeof PV.mien, "a:%s", ATT[att].id); else snprintf(PV.mien, sizeof PV.mien, "c:%d", chg);
+    if (att == -2) snprintf(PV.mien, sizeof PV.mien, "p");          /* (à deux contre un, sans Animone : on passe) */
+    else if (att >= 0) snprintf(PV.mien, sizeof PV.mien, "a:%s", ATT[att].id); else snprintf(PV.mien, sizeof PV.mien, "c:%d", chg);
     B.etat = B_ATTENTE; PV.poll = 0; B.nev = B.iev = 0;
 }
 static void pvpTerminer(const char *msg) { SDL_Log("en ligne : combat arrêté (%s)", msg ? msg : ""); B.nev = B.iev = 0; B.tev = 0; if (msg) evMsg("%s", msg); evAjout(EV_FIN, 0, 5, NULL); B.etat = B_SUITE; }
@@ -685,7 +718,9 @@ static void pvpEnvoyer(int cote, int i, int retour) {
     else { B.adv[B.iadv] = B.sauvage; B.iadv = i; B.sauvage = B.adv[i]; memset(B.mods[1], 0, sizeof B.mods[1]); evAjout(EV_ENVOI, 1, i, NULL); evMsg("%s envoie %s !", B.nomDr, B.sauvage.surnom); }
     entree(cote);
 }
+static void coopApresKO(void);
 static void pvpApresKO(void) {
+    if (B.coop) { coopApresKO(); return; }
     B.adv[B.iadv] = B.sauvage;
     int ko0 = P.equipe[B.moi].pv <= 0, ko1 = B.sauvage.pv <= 0;
     if (!ko0 && !ko1) return;
@@ -697,7 +732,9 @@ static void pvpApresKO(void) {
     if (ko1) pvpEnvoyer(1, s1, 0);
 }
 /* un tour, calculé ici : mon coup et le sien (comme tour() de combat.h) */
+static void coopTour(const char *mien, const char *sien);
 static void pvpTour(const char *mien, const char *sien) {
+    if (B.coop) { coopTour(mien, sien); return; }
     B.nev = B.iev = 0; B.tev = 0;
     int a0 = pvpDecode(mien, 0), a1 = pvpDecode(sien, 1);
     if (a0 == -100) a0 = P.equipe[B.moi].att[0];
@@ -729,6 +766,15 @@ static cJSON *pvpResultat(void) {
     for (int i = 0; i < B.nadv; i++) cJSON_AddItemToArray(b, monVersJSON(&B.adv[i], 1));
     for (int k = 0; k < 6; k++) cJSON_AddItemToArray(m, cJSON_CreateNumber(B.mods[k / 3][k % 3]));
     cJSON_AddNumberToObject(et, "ia", B.moi); cJSON_AddNumberToObject(et, "ib", B.iadv);
+    if (B.coop) {                     /* à deux contre un : a = notre équipe, b = celle de l'allié, f = le dresseur */
+        cJSON_DeleteItemFromObject(et, "b"); cJSON_DeleteItemFromObject(et, "m");
+        cJSON *bb = cJSON_AddArrayToObject(et, "b"), *f = cJSON_AddArrayToObject(et, "f"), *mm = cJSON_AddArrayToObject(et, "m");
+        for (int i = 0; i < B.nallie; i++) cJSON_AddItemToArray(bb, monVersJSON(&B.allies[i], 1));
+        for (int i = 0; i < B.nadv; i++) cJSON_AddItemToArray(f, monVersJSON(&B.adv[i], 1));
+        for (int k = 0; k < 9; k++) cJSON_AddItemToArray(mm, cJSON_CreateNumber(B.mods[k / 3][k % 3]));
+        cJSON_ReplaceItemInObject(et, "ib", cJSON_CreateNumber(B.iallie)); cJSON_AddNumberToObject(et, "if", B.iadv);
+        cJSON_AddNumberToObject(et, "h0", B.horsJeu[0]); cJSON_AddNumberToObject(et, "h2", B.horsJeu[2]);
+    }
     if (fin) cJSON_AddNumberToObject(r, "fin", fin);
     return r;
 }
@@ -737,16 +783,24 @@ static void pvpRejouer(cJSON *res) {
     B.nev = B.iev = 0; B.tev = 0; cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(res, "ev")) {
         int t = (int)cJSON_GetNumberValue(cJSON_GetArrayItem(o, 0)), c = !(int)cJSON_GetNumberValue(cJSON_GetArrayItem(o, 1)), v = (int)cJSON_GetNumberValue(cJSON_GetArrayItem(o, 2));
-        if (t == EV_CHANGE) t = EV_ENVOI; else if (t == EV_ENVOI) t = EV_CHANGE;
-        if (t == EV_FIN) { c = 0; v = v == 1 ? 2 : v == 2 ? 1 : v; }
+        if (B.coop) {                 /* à deux contre un : notre côté (0) et celui de l'allié (2) s'échangent, le dresseur reste */
+            c = (int)cJSON_GetNumberValue(cJSON_GetArrayItem(o, 1)); c = c == 0 ? 2 : c == 2 ? 0 : c;
+            if (t == EV_CHANGE) t = EV_ALLIE; else if (t == EV_ALLIE) t = EV_CHANGE;
+            if (t == EV_FIN) c = 0;
+        } else {
+            if (t == EV_CHANGE) t = EV_ENVOI; else if (t == EV_ENVOI) t = EV_CHANGE;
+            if (t == EV_FIN) { c = 0; v = v == 1 ? 2 : v == 2 ? 1 : v; }
+        }
         Ev *e = evAjout(t, c, v, NULL);
         if (e) { const char *tx = cJSON_GetStringValue(cJSON_GetArrayItem(o, 3)); snprintf(e->txt, sizeof e->txt, "%s", tx ? tx : ""); }
     }
     cJSON_Delete(PV.fin); PV.fin = cJSON_Duplicate(cJSON_GetObjectItem(res, "etat"), 1);
 }
 /* la fin des événements du tour : l'état calculé chez l'autre (PV, états, qui est en jeu, crans) */
+static void coopFinEvenements(void);
 static void pvpFinEvenements(void) {
     if (B.pvp != 2 || !PV.fin) return;
+    if (B.coop) { coopFinEvenements(); return; }
     cJSON *a = cJSON_GetObjectItem(PV.fin, "a"), *b = cJSON_GetObjectItem(PV.fin, "b"), *o; int n = 0;
     cJSON_ArrayForEach(o, a) if (n < 6 && monDeJSON(o, &B.adv[n], 1)) n++;
     if (n) B.nadv = n;
@@ -800,4 +854,132 @@ static void pvpFinir(void) {
     { cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", PV.id); cJSON_AddNumberToObject(c, "annule", 1); cJSON_Delete(elDemande("combat", c, 1)); }
     ETAT = E_MONDE; M.fondu = 1; infoBreve(b);
     P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder();
+}
+
+/* =============================================================== à deux contre un (comme Animone 2D)
+   Devant un dresseur, avec un autre joueur tout près (4 m) : « Avec X / Tout seul ». Celui qui propose calcule les tours (B.pvp = 1),
+   l'allié rejoue (B.pvp = 2). Le dresseur vise l'un ou l'autre au hasard ; un Animone K.O. est remplacé par le suivant ; sans
+   Animone, on encourage l'autre. Gagné : chacun reçoit les pièces et l'expérience, et le dresseur compte comme battu pour les deux. */
+static char COOP_DRAP[200];
+static int enligneProposerCoop(Habitant *h, const char *nom, const char *equipe, int argent) {
+    if (!EN_LIGNE || RC.etat != RC_RIEN) return 0;
+    int k = -1; float best = 4;
+    for (int i = 0; i < EL.nautres; i++) { float d = hypotf(EL.autres[i].x - M.x, EL.autres[i].z - M.z); if (d < best) { best = d; k = i; } }
+    if (k < 0) return 0;
+    snprintf(RC.cible, sizeof RC.cible, "%s", EL.autres[k].r.id); snprintf(RC.cibleNom, sizeof RC.cibleNom, "%s", EL.autres[k].r.nom);
+    RC.coopH = h ? (int)(h - C.pnj) : -1; snprintf(RC.coopNom, sizeof RC.coopNom, "%s", nom); snprintf(RC.coopEq, sizeof RC.coopEq, "%s", equipe); RC.coopArgent = argent;
+    RC.etat = RC_COOP; RC.sel = 0; M.nlignes = 0;
+    return 1;
+}
+static int allieDebout(void) { for (int i = 0; i < B.nallie; i++) if (B.allies[i].pv > 0) return i; return -1; }
+static int coopDispo(int c) { return !B.horsJeu[c] && bMon(c)->pv > 0; }
+static void coopDebut(const char *id, int role, const char *nom) {
+    cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", id); cJSON_AddNumberToObject(c, "tour", 0); cJSON_AddNumberToObject(c, "equipe", 1);
+    cJSON *r = elDemande("combat", c, 1), *o, *co = cJSON_GetObjectItem(r, "coop");
+    Mon al[6], adv[6]; int nal = 0, nadv = 0;
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "equipe")) if (nal < 6 && monDeJSON(o, &al[nal], 1)) nal++;
+    if (role == 1) { nadv = RC.coopNadv; memcpy(adv, RC.coopAdv, sizeof adv); }
+    else cJSON_ArrayForEach(o, cJSON_GetObjectItem(co, "equipe")) if (nadv < 6 && monDeJSON(o, &adv[nadv], 1)) nadv++;
+    char dr[40]; snprintf(dr, sizeof dr, "%s", jstr(co, "nom", RC.coopNom)); int argent = (int)jnum(co, "argent", RC.coopArgent);
+    snprintf(COOP_DRAP, sizeof COOP_DRAP, "%s", role == 2 ? jstr(co, "drapeaux", "") : "");
+    cJSON_Delete(r);
+    if (!nal || !nadv || premierDebout() < 0) { infoBreve("Le combat à deux n'a pas pu commencer."); if (role == 1) coopSeul(); return; }
+    snprintf(PV.id, sizeof PV.id, "%s", id); PV.tour = 1; PV.mien[0] = 0; PV.poll = 0; cJSON_Delete(PV.fin); PV.fin = NULL;
+    P.x = M.x; P.z = M.z; P.angle = M.angle;
+    combatDemarrer(adv[0].esp, adv[0].niv);
+    memcpy(B.adv, adv, sizeof adv); B.nadv = nadv; B.iadv = 0; B.sauvage = adv[0]; B.dresseur = 1; B.argent = argent; B.met = NULL;
+    snprintf(B.nomDr, sizeof B.nomDr, "%s", dr);
+    B.pvp = role; B.coop = 1; memset(B.mods, 0, sizeof B.mods); B.cible = 0;
+    memcpy(B.allies, al, sizeof al); B.nallie = nal; B.iallie = allieDebout(); if (B.iallie < 0) B.iallie = 0; B.allie = B.allies[B.iallie];
+    snprintf(B.allieNom, sizeof B.allieNom, "%s", nom);
+    B.horsJeu[2] = B.allie.pv <= 0;
+    B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv; B.pvAff[2] = B.pvCible[2] = (float)B.allie.pv;
+    lecteurRelancer(&B.lect[2], bModele(2), "sortie-bulle");
+    if (role == 1 && RC.coopH >= 0) B.apres = finCombatHistoire;      /* le dresseur de l'histoire : battu, drapeaux, répliques */
+    RC.coopH = -1; RC.etat = RC_RIEN;
+    B.nev = B.iev = 0;
+    evMsg("%s veut se battre contre vous deux !", dr); evMsg("%s envoie %s !", dr, ESP[B.sauvage.esp].nom);
+    evMsg("Vas-y, %s !", P.equipe[B.moi].surnom); evMsg("%s envoie %s !", nom, B.allie.surnom);
+    entree(0); entree(2); entree(1);
+    SDL_Log("en ligne : à deux contre %s, avec %s (%s)", dr, nom, role == 1 ? "on calcule" : "l'autre calcule");
+}
+/* un tour à trois : nous (0), l'allié (2), le dresseur (1) ; par priorité puis vitesse */
+static void coopTour(const char *mien, const char *sien) {
+    B.nev = B.iev = 0; B.tev = 0;
+    int att[3] = {-1, attaqueSauvage(), -1};
+    if (coopDispo(0)) { att[0] = pvpDecode(mien, 0); if (att[0] < 0) att[0] = P.equipe[B.moi].att[0]; }
+    if (coopDispo(2)) { att[2] = pvpDecode(sien, 2); if (att[2] < 0) att[2] = B.allie.att[0]; }
+    int ord[3], n = 0; float v[3];
+    for (int c = 0; c < 3; c++) if (c == 1 || coopDispo(c)) { ord[n++] = c; v[c] = vitesse(c); }
+    for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {           /* priorité, puis vitesse (égalité : au hasard) */
+        int a = ord[i], b = ord[j], pa = ATT[att[a]].prio, pb = ATT[att[b]].prio;
+        if (pb > pa || (pb == pa && (v[b] > v[a] || (v[b] == v[a] && rand() % 2)))) { ord[i] = b; ord[j] = a; }
+    }
+    B.cible = coopDispo(0) && coopDispo(2) ? (rand() % 2 ? 2 : 0) : coopDispo(0) ? 0 : 2;
+    for (int i = 0; i < n; i++) {
+        int c = ord[i];
+        if (B.sauvage.pv <= 0) break;
+        if (c == 1) {
+            if (!coopDispo(B.cible)) B.cible = B.cible ? 0 : 2;
+            if (!coopDispo(B.cible)) break;
+            evAjout(EV_CIBLE, B.cible, 0, NULL); attaquer(1, att[1]);
+        } else if (coopDispo(c)) attaquer(c, att[c]);
+    }
+    if (B.sauvage.pv > 0) for (int c = 0; c < 3; c++) if (c == 1 || coopDispo(c)) finDeTour(c);
+    apresKO();
+    B.adv[B.iadv] = B.sauvage; B.allies[B.iallie] = B.allie;
+}
+static void coopApresKO(void) {
+    B.adv[B.iadv] = B.sauvage; B.allies[B.iallie] = B.allie;
+    if (B.sauvage.pv <= 0) {
+        int s1 = advDebout();
+        if (s1 < 0) { evMsg("Vous avez battu %s !", B.nomDr); evAjout(EV_FIN, 0, 1, NULL); return; }
+        B.iadv = s1; B.sauvage = B.adv[s1]; memset(B.mods[1], 0, sizeof B.mods[1]);
+        evMsg("%s envoie %s !", B.nomDr, ESP[B.sauvage.esp].nom); evAjout(EV_ENVOI, 1, s1, NULL); entree(1);
+    }
+    if (!B.horsJeu[0] && P.equipe[B.moi].pv <= 0) {
+        int s0 = premierDebout();
+        if (s0 >= 0) { B.moi = s0; memset(B.mods[0], 0, sizeof B.mods[0]); evAjout(EV_CHANGE, 0, s0, NULL); evMsg("%s envoie %s !", EL.nom, P.equipe[s0].surnom); entree(0); }
+        else { B.horsJeu[0] = 1; evMsg("%s n'a plus d'Animone en forme : il encourage %s !", EL.nom, B.allieNom); }
+    }
+    if (!B.horsJeu[2] && B.allie.pv <= 0) {
+        int s2 = allieDebout();
+        if (s2 >= 0) { B.iallie = s2; B.allie = B.allies[s2]; memset(B.mods[2], 0, sizeof B.mods[2]); evAjout(EV_ALLIE, 2, s2, NULL); evMsg("%s envoie %s !", B.allieNom, B.allie.surnom); entree(2); }
+        else { B.horsJeu[2] = 1; evMsg("%s n'a plus d'Animone en forme : il encourage %s !", B.allieNom, EL.nom); }
+    }
+    if (B.horsJeu[0] && B.horsJeu[2]) { evMsg("Vous n'avez plus d'Animone en forme…"); evAjout(EV_FIN, 0, 2, NULL); }
+}
+/* l'allié a calculé : son côté devient le nôtre, et le nôtre le sien */
+static void coopFinEvenements(void) {
+    cJSON *a = cJSON_GetObjectItem(PV.fin, "a"), *b = cJSON_GetObjectItem(PV.fin, "b"), *f = cJSON_GetObjectItem(PV.fin, "f"), *o; int n = 0;
+    cJSON_ArrayForEach(o, a) if (n < 6 && monDeJSON(o, &B.allies[n], 1)) n++;
+    if (n) B.nallie = n;
+    n = 0; cJSON_ArrayForEach(o, f) if (n < 6 && monDeJSON(o, &B.adv[n], 1)) n++;
+    if (n) B.nadv = n;
+    n = 0;
+    cJSON_ArrayForEach(o, b) { if (n < P.n) { Mon m; if (monDeJSON(o, &m, 1)) { P.equipe[n].pv = m.pv; P.equipe[n].etat = m.etat; P.equipe[n].etatT = m.etatT; } } n++; }
+    B.iallie = (int)clampf((float)jnum(PV.fin, "ia", 0), 0, (float)(B.nallie - 1)); B.allie = B.allies[B.iallie];
+    B.moi = (int)clampf((float)jnum(PV.fin, "ib", 0), 0, (float)(P.n - 1));
+    B.iadv = (int)clampf((float)jnum(PV.fin, "if", 0), 0, (float)(B.nadv - 1)); B.sauvage = B.adv[B.iadv];
+    B.horsJeu[0] = (int)jnum(PV.fin, "h2", 0); B.horsJeu[2] = (int)jnum(PV.fin, "h0", 0);
+    cJSON *m = cJSON_GetObjectItem(PV.fin, "m");
+    for (int k = 0; k < 9; k++) { int c = k / 3; c = c == 0 ? 2 : c == 2 ? 0 : 1; B.mods[c][k % 3] = (int)cJSON_GetNumberValue(cJSON_GetArrayItem(m, k)); }
+    B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv; B.pvAff[2] = B.pvCible[2] = (float)B.allie.pv;
+    cJSON_Delete(PV.fin); PV.fin = NULL;
+}
+/* la fin (avant la suite habituelle de combatFinir) : gagné, chacun reçoit les pièces et l'expérience du dresseur */
+static void coopFinir(void) {
+    SDL_Log("en ligne : fin du combat à deux contre %s (issue %d, %d tours)", B.nomDr, B.issue, PV.tour - 1);
+    { cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "rencontre", PV.id); cJSON_AddNumberToObject(c, "annule", 1); cJSON_Delete(elDemande("combat", c, 1)); }
+    if (B.issue == 1) {
+        combatCharger();
+        int qui = P.equipe[B.moi].pv > 0 ? B.moi : premierDebout(), xp = 0, g = (int)(B.argent * DIFF[diffIdx()].argent);
+        if (qui >= 0) { Mon *m = &P.equipe[qui];
+            for (int i = 0; i < B.nadv; i++) xp += regleXpGagnee(ESP[B.adv[i].esp].xp, B.adv[i].niv, m->niv, DIFF[diffIdx()].xp * tenuBonus(m, "xp"), 1);
+            m->xp += xp; while (m->niv < 100 && m->niv < diffPlafond() && m->xp >= xpPourNiveau(m->niv + 1)) monterNiveau(qui, 0); }
+        P.argent += g; P.victoires++;
+        char b[120]; snprintf(b, sizeof b, "Gagné à deux avec %s ! +%d pièces, +%d points d'expérience", B.allieNom, g, xp); infoBreve(b);
+        if (COOP_DRAP[0]) { char d[200]; snprintf(d, sizeof d, "%s", COOP_DRAP); for (char *t = strtok(d, ","); t; t = strtok(NULL, ",")) poserDrap(t); histoireCarte(); }
+    }
+    COOP_DRAP[0] = 0; B.coop = 0; B.pvp = 0; RC.etat = RC_RIEN;
 }

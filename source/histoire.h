@@ -249,8 +249,15 @@ static void finCombatHistoire(int issue) {
     H.drapCombat[0] = 0;
     histoireCarte();
 }
+static int combatHistoireSeul(Habitant *h, const char *equipe, int argent);
+static int enligneProposerCoop(Habitant *h, const char *nom, const char *equipe, int argent);   /* en_ligne.h : à deux contre un */
 static int combatHistoire(Habitant *h, const char *equipe, int argent) {
     if (premierDebout() < 0) { M.nlignes = 0; dire("Tes Animones sont trop fatigués pour se battre. Va les soigner !"); return 0; }
+    H.cible = (int)(h - C.pnj); snprintf(H.carteCible, sizeof H.carteCible, "%s", C.id);
+    if (h->sorte == HB_DRESSEUR && enligneProposerCoop(h, h->nom, equipe, argent)) return 1;     /* un joueur tout près : ensemble ? */
+    return combatHistoireSeul(h, equipe, argent);
+}
+static int combatHistoireSeul(Habitant *h, const char *equipe, int argent) {
     H.cible = (int)(h - C.pnj); snprintf(H.carteCible, sizeof H.carteCible, "%s", C.id);
     if (h->sorte == HB_ANIMONE) { combatDemarrer(h->esp, h->niv); if (h->gardien) B.sauvage.pv = B.sauvage.pvmax; }
     else if (!combatDresseur(h->nom, equipe, argent)) return 0;

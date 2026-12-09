@@ -148,7 +148,7 @@ static const struct { const char *carte, *nom, *badge; } ARENES[] = {
    qui se tient toujours à côté de nous) ; on crée une partie en ligne, on voit Lina, « Qui joue ? », la sauvegarde part
    au NAS, puis on rouvre la partie avec son code (un mauvais code d'abord). ---- */
 static int AT_ENLIGNE;
-static struct { int phase; Uint32 t0; int k; } ATL;
+static struct { int phase; Uint32 t0; int k, k2; } ATL;
 static void atlSuite(void) { ATL.phase++; ATL.k = 0; ATL.t0 = SDL_GetTicks(); AT.t = 0; }
 static int atlAttendu(int ms) { return SDL_GetTicks() - ATL.t0 > (Uint32)ms; }
 static int atlTouche(const char *t, int i) {          /* taper le i-e caractère de t au clavier du nom : 1 quand c'est fini */
@@ -248,6 +248,20 @@ static int autotestEnLigne(float dt) {
     case 30: if (RC.etat == RC_RIEN) { verifier(P.equipe[0].esp == espIdx("bulloutre") && P.equipe[0].niv == 6, "échange fait : Bulloutre de Zoé arrive dans l'équipe"); atlSuite(); }
         else if (atlAttendu(20000)) { verifier(0, "l'échange se conclut"); ATL.phase = 99; }
         break;
+    /* ---- à deux contre un : Sam propose à Zoé de l'aider contre un dresseur ---- */
+    case 31: if (AT.t > 1) { ATL.k = P.argent; verifier(enligneProposerCoop(NULL, "Dresseur d'essai", "pioupette:3, champichou:3", 120) && RC.etat == RC_COOP, "devant un dresseur, Zoé tout près : « Avec Zoe / Tout seul »");
+        capture("79-coop-proposer"); atlSuite(); ATL.k = P.argent; } break;
+    case 32: RC.sel = 0; IN.a = 1; atlSuite(); ATL.k = P.argent; break;
+    case 33: if (ETAT == E_COMBAT && B.coop && B.pvp == 1) { verifier(!strcmp(B.allieNom, "Zoe") && B.nadv == 2, "Zoé accepte : à deux contre le dresseur"); atlSuite(); ATL.k = P.argent; }
+        else if (atlAttendu(20000)) { verifier(0, "Zoé accepte de combattre à deux"); ATL.phase = 99; }
+        break;
+    case 34: { static int argent0, vu; if (!argent0) argent0 = P.argent;
+        if (ETAT == E_COMBAT) {
+            if (B.etat == B_MENU) { if (!vu) { vu = 1; capture("79-coop-combat"); break; } pvpChoisir(atlMeilleure(), -1); }
+            else if ((B.etat == B_SUITE || B.etat == B_INTRO) && fmodf(AT.t, 0.2f) < dt) IN.a = 1;
+            if (atlAttendu(90000)) { verifier(0, "le combat à deux se finit"); ATL.phase = 99; }
+        } else if (ETAT == E_MONDE) { verifier(B.issue == 1 && P.argent == argent0 + 120, "gagné à deux : les pièces du dresseur"); atlSuite(); }
+        break; }
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -255,7 +269,7 @@ static int autotestEnLigne(float dt) {
 /* la deuxième console (Zoé, partie créée par tools/test_pc.sh) : elle rejoint Sam, accepte son combat et son échange */
 static int autotestZoe(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; VUE_DRESSEURS = 0;
-    if (ETAT == E_MONDE && ATL.phase >= 1 && ATL.phase < 9) {          /* toujours juste à côté de Sam */
+    if (ETAT == E_MONDE && ATL.phase >= 1 && ATL.phase < 12) {          /* toujours juste à côté de Sam */
         ElAutre *s = atlAutre("Sam");
         if (s && hypotf(s->x - M.x, s->z - M.z) > 2.2f) { M.x = s->x + 1.3f; M.z = s->z + .4f; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; }
         if (s) M.angle = atan2f(s->x - M.x, s->z - M.z);
@@ -284,6 +298,14 @@ static int autotestZoe(float dt) {
     case 6: if (RC.etat == RC_ECHANGE) { RC.sel = 0; IN.a = 1; atlSuite(); } break;
     case 7: if (RC.sien && RC.mien == 0 && RC.valSien) { RC.sel = P.n; IN.a = 1; atlSuite(); } break;
     case 8: if (RC.etat == RC_RIEN) { verifier(P.equipe[0].esp == espIdx("braisou"), "Zoé : échange fait, elle reçoit l'Animone de Sam"); atlSuite(); } break;
+    case 9: if (RC.etat == RC_RECU) { verifier(RC.defiGenre == G_COOP && !strcmp(RC.defiContre, "Dresseur d'essai"), "Zoé : Sam demande de l'aide contre un dresseur"); capture("82-zoe-coop-invitation"); atlSuite(); } break;
+    case 10: RC.sel = 0; IN.a = 1; ATL.k = P.argent; atlSuite(); ATL.k = P.argent; break;
+    case 11:
+        if (ETAT == E_COMBAT) {
+            if (B.etat == B_MENU) { pvpChoisir(atlMeilleure(), -1); if (!ATL.k2++) capture("83-zoe-coop-combat"); }
+            else if ((B.etat == B_SUITE || B.etat == B_INTRO) && fmodf(AT.t, 0.2f) < dt) IN.a = 1;
+        } else if (ETAT == E_MONDE && AT.t > 1) { verifier(B.issue == 1 && P.argent == ATL.k + 120, "Zoé : gagné à deux, elle aussi reçoit les pièces"); atlSuite(); }
+        break;
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;

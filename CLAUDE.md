@@ -54,6 +54,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `sauvegarder()` envoie au NAS quand `EN_LIGNE`. Scénario `tools/test_pc.sh enligne` (faux joueur `tools/faux_joueur.py`, et une
   2e console `ANIMONE3D_TEST=enligne-zoe`). Entre joueurs : `RC` (invitations, échange) et le combat `B.pvp` (1 = on calcule les
   tours avec `pvpTour`, 2 = on rejoue `pvpRejouer` côtés inversés) ; le serveur ne fait que passer `defi`, `combat`, `troc`.
+  À deux contre un : `B.coop` (l'allié est le côté 2 : `bMon(2)`, `B.allies`, `ADV(c)` = la cible, `bPos`), `coopTour`,
+  proposé par `combatHistoire` (histoire.h) via `enligneProposerCoop`.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
