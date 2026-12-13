@@ -1003,6 +1003,13 @@
    "id": 29
   },
   {
+   "nom": "Portail du raid",
+   "x": 7.0,
+   "y": 16.0,
+   "raid": true,
+   "id": 30
+  },
+  {
    "nom": "Archiviste Eloi",
    "x": 11.0,
    "y": 13.0,

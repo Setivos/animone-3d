@@ -482,6 +482,7 @@ static int vieParler(Habitant *h) {
     V.hab = h;
     if (!strcmp(h->role, "ranch")) { fermiereParler(); return 1; }
     if (!strcmp(h->role, "pension")) { pensionParler(); return 1; }
+    if (!strcmp(h->role, "tour")) { tourVeilleur(h); return 1; }      /* la veilleuse de la Tour des défis (tour.h) */
     return 0;
 }
 /* saluer un Animone du ranch : il est content de te voir (un peu d'amitié, une fois par jour) */

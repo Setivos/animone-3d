@@ -292,7 +292,7 @@ static void menusMaj(float dt) {
     case PG_BOUTIQUE: {
         if (retour) { MN.page = PG_AUCUNE; M.nlignes = 0; dire(MN.marchand ? "Merci, à bientôt !" : "À bientôt !"); return; }
         if (!IN.a || !MN.marchand) return;
-        const char *id = MN.marchand->vend[MN.sel]; int prix = (int)jnum(objetDe(id), "prix", 0);
+        const char *id = MN.marchand->vend[MN.sel]; int prix = prixBoutique(id);   /* une remise du calendrier (fetes.h) */
         if (!objetDe(id) || prix <= 0) { snprintf(MN.msg, sizeof MN.msg, "Ce n'est pas à vendre."); }
         else if (P.argent < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d pièces.", prix - P.argent);
         else { P.argent -= prix; sacAjouter(id, 1); compter("acheter", 1); snprintf(MN.msg, sizeof MN.msg, "Tu achètes 1 x %s.", objetNom(id)); }
@@ -494,7 +494,7 @@ static void menusDessiner(void) {
         cadre(MN.marchand ? MN.marchand->nom : "Boutique");
         int n = pageLignes();
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
-            const char *id = MN.marchand->vend[MN.premier + k]; snprintf(b, sizeof b, "%d pièces", (int)jnum(objetDe(id), "prix", 0));
+            const char *id = MN.marchand->vend[MN.premier + k]; snprintf(b, sizeof b, "%d pièces", prixBoutique(id));
             ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
         }
         if (n) { const char *id = MN.marchand->vend[MN.sel];

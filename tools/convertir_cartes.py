@@ -138,11 +138,11 @@ for nom in noms:
                 try: pnj[-1]['repliques'] = json.loads(p['repliques'])
                 except ValueError: pass
             if p.get('vend'): pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]   # une boutique
-            if p.get('role') in ('ranch', 'pension', 'beaute'): pnj[-1]['role'] = p['role']     # la fermière, la pension (source/vie.h)
+            if p.get('role') in ('ranch', 'pension', 'beaute', 'tour'): pnj[-1]['role'] = p['role']     # la fermière, la pension (source/vie.h)
             if o['name'] in SOIGNE:
                 pnj[-1]['soigne'] = True
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
-        elif o['type'] == 'teleport' and p.get('carte') in noms:
+        elif o['type'] == 'teleport' and (p.get('carte') in noms or str(p.get('carte', '')).startswith('tour-etage-')):   # les étages de la tour : fabriqués par le jeu (source/tour.h)
             passages.append({'x': int(x), 'y': int(y), 'carte': p['carte'], 'vx': p['vx'], 'vy': p['vy']})
             if interieur and p.get('porte'): passages[-1]['porte'] = p['porte']     # la porte dans le mur : y+, y-, x+, x-
             if p.get('terrain'): passages[-1]['terrain'] = int(p['terrain'])        # la porte d'une maison du Village des Joueurs
@@ -219,6 +219,8 @@ for nom in noms:
         elif o['type'] in ('minijeu', 'concours'):     # une borne de mini-jeu, le pupitre d'un concours (source/minijeux.h)
             pnj.append(commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y,
                                      o['type']: str(p.get('jeu' if o['type'] == 'minijeu' else 'concours', '') or '')}))
+        elif o['type'] == 'raid':           # le portail du raid du week-end (source/raid.h)
+            pnj.append(commun(o, p, {'nom': o['name'] or 'Portail du raid', 'x': x, 'y': y, 'raid': True}))
         elif o['type'] == 'missions':       # le tableau des missions du jour (source/succes.h)
             pnj.append(commun(o, p, {'nom': o['name'] or 'Tableau des missions', 'x': x, 'y': y, 'missions': True}))
         elif o['type'] == 'vitrine':        # une vitrine de collection (source/maison.h)

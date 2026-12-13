@@ -1,0 +1,19 @@
+{
+ "_aide": "Copie de contenu/raid.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "actif": true,
+ "espece": "titanroc",
+ "niveau": 20,
+ "pv": 300,
+ "jours": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "argent": 100,
+ "texte": "",
+ "recompense": "nectar:2"
+}

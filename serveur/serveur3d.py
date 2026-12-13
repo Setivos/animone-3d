@@ -568,6 +568,12 @@ def jeu_api(quoi, d):
         if quoi in ('concours_score', 'concours_classement'):
             pid, p = _session(d)
             return _concours_api(quoi, d, pid, p)
+        if quoi in ('raid', 'raid_coup', 'raid_recompense'):
+            pid, p = _session(d)
+            return _raid_api(quoi, d, pid, p)
+        if quoi == 'tour_classement':
+            pid, p = _session(d)
+            return _tour_classement(d, pid)
         if quoi in ('defi', 'defi_repondre', 'combat', 'troc'):
             pid, p = _session(d)
             if pid in _presence:
@@ -759,6 +765,107 @@ def _concours_api(quoi, d, pid, p):
         q['reclame'].setdefault(cid, []).append(pid)
         concours_ecrire(q)
     return {'classement': classement, 'prix': prix, 'semaine': q['semaine']}
+
+
+# Le raid du week-end (source/raid.h, comme Animone 2D) : un Animone géant (contenu raid.json) dont les PV sont partagés
+# par tous les joueurs ; donnees/raid.json garde la semaine, les PV, qui a combattu et qui a reçu sa récompense.
+def _contenu_json(nom):
+    try:
+        with open(os.path.join(RACINE, nom), encoding='utf-8') as f:
+            j = json.load(f)
+        return j if isinstance(j, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def calendrier_aujourdhui(sorte):
+    """Un événement de cette sorte a-t-il lieu aujourd'hui (calendrier.json : « MM-JJ » tous les ans, « AAAA-MM-JJ » une fois) ?"""
+    jour = time.strftime('%Y-%m-%d'); md = jour[5:]
+    for e in _contenu_json('calendrier.json').get('evenements', []):
+        if not isinstance(e, dict) or e.get('sorte') != sorte or e.get('actif') is False:
+            continue
+        du, au = str(e.get('du', '')), str(e.get('au', '') or e.get('du', ''))
+        if len(du) == 10:
+            if du <= jour <= (au if len(au) == 10 else du):
+                return True
+        elif len(du) == 5:
+            au = au[-5:]
+            if (du <= md <= au) if du <= au else (md >= du or md <= au):
+                return True
+    return False
+
+
+def _raid_actif(cfg):
+    if not cfg.get('actif'):
+        return False
+    jours = cfg.get('jours') or [5, 6]          # 0 = lundi ... 6 = dimanche
+    return time.localtime().tm_wday in jours or calendrier_aujourdhui('raid')
+
+
+def _raid_etat():
+    cfg = _contenu_json('raid.json')
+    semaine = time.strftime('%G-%V')
+    c = os.path.join(DONNEES, 'raid.json')
+    try:
+        with open(c, encoding='utf-8') as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        st = {}
+    pv = int(_nombre(cfg.get('pv', 3000), 100, 10000000))
+    if not isinstance(st, dict) or st.get('semaine') != semaine or st.get('espece') != cfg.get('espece'):
+        st = {'semaine': semaine, 'espece': cfg.get('espece', ''), 'pvMax': pv, 'pv': pv, 'joueurs': {}, 'recus': []}
+        _raid_ecrire(st)
+    return cfg, st
+
+
+def _raid_ecrire(st):
+    os.makedirs(DONNEES, exist_ok=True)
+    c = os.path.join(DONNEES, 'raid.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(st, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def _raid_api(quoi, d, pid, p):
+    cfg, st = _raid_etat()
+    if quoi == 'raid_coup':
+        if not _raid_actif(cfg):
+            raise JeuErreur("Le raid n'a pas lieu aujourd'hui.")
+        n = int(_nombre(d.get('degats'), 0, 100000))
+        if st['pv'] > 0 and n > 0:
+            st['pv'] = max(0, st['pv'] - n)
+            j = st['joueurs'].setdefault(pid, {'nom': p.get('nom', '?'), 'degats': 0})
+            j['degats'] += n; j['nom'] = p.get('nom', '?')
+            _raid_ecrire(st)
+            journal('Raid : %s fait %d dégâts, il reste %d PV' % (p.get('nom', '?'), n, st['pv']))
+    elif quoi == 'raid_recompense':
+        if st['pv'] > 0 or pid not in st['joueurs']:
+            raise JeuErreur("La récompense attend que l'Animone géant soit vaincu (et il faut l'avoir combattu).")
+        if pid in st['recus']:
+            raise JeuErreur('Tu as déjà reçu ta récompense cette semaine.')
+        st['recus'].append(pid); _raid_ecrire(st)
+        return {'ok': 1, 'recompense': str(cfg.get('recompense', '')), 'argent': int(_nombre(cfg.get('argent', 0), 0, 999999))}
+    jo = sorted(st['joueurs'].values(), key=lambda j: -j['degats'])[:6]
+    return {'actif': _raid_actif(cfg), 'espece': cfg.get('espece', ''), 'niveau': int(_nombre(cfg.get('niveau', 40), 1, 100)),
+            'pv': st['pv'], 'pvMax': st['pvMax'], 'texte': str(cfg.get('texte', '')), 'joueurs': jo,
+            'moi': (st['joueurs'].get(pid) or {}).get('degats', 0), 'recu': pid in st['recus'],
+            'recompense': str(cfg.get('recompense', '')), 'argent': int(_nombre(cfg.get('argent', 0), 0, 999999)), 'jours': cfg.get('jours') or [5, 6]}
+
+
+# La Tour des défis (source/tour.h) : le classement des joueurs, le meilleur étage de chacun (lu dans les parties ;
+# celui qui demande donne aussi son record, peut-être pas encore envoyé).
+def _tour_classement(d, pid):
+    liste = []
+    for k, v in parties_toutes().items():
+        sv = v.get('partie') if isinstance(v.get('partie'), dict) else {}
+        etage = int(_nombre(sv.get('tourMax', 0), 0, 100000))
+        if k == pid:
+            etage = max(etage, int(_nombre(d.get('etage'), 0, 100000)))
+        if etage > 0:
+            liste.append({'nom': v.get('nom', '?'), 'etage': etage, 'moi': k == pid})
+    liste.sort(key=lambda x: (-x['etage'], x['nom'].lower()))
+    rang = next((i + 1 for i, x in enumerate(liste) if x['moi']), 0)
+    return {'classement': liste[:10], 'rang': rang, 'joueurs': len(liste)}
 
 
 # L'élevage de couleurs (source/couleurs.h, comme Animone 2D) : les lignées baptisées par les joueurs, dans donnees/couleurs.json.

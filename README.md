@@ -362,3 +362,15 @@ Comme Animone 2D (`source/missions.h`, `source/succes.h`), dans `source/succes.h
   et titres ; A sur une médaille obtenue prend son titre.
 - Les compteurs (`compter("miner")`…, mêmes noms qu'Animone 2D) et les statistiques sont gardés dans la sauvegarde
   (`stats`, `compteurs`, `missions`, `titre`, comme Animone 2D).
+
+### Fêtes, calendrier, raid et Tour des défis (zone 1, étape 5)
+
+Comme Animone 2D :
+- **Fêtes de saison** (`contenu/fetes.json`, `source/fetes.h`) : entre deux dates, des Animones de la fête dans les herbes,
+  plus d'XP et de pièces, un cadeau une fois par an, un bandeau coloré sous le nom de la carte.
+- **Calendrier des événements** (`contenu/calendrier.json`) : jours à XP, pièces ou brillants multipliés, remise dans les
+  boutiques, raid en plus ; un petit mot le jour même.
+- **Raid du week-end** (`contenu/raid.json`, `source/raid.h`) : un Animone géant au portail de Bourg-Trèfle, PV partagés par
+  tous les joueurs sur le NAS (`/api/jeu/raid*`, `donnees/raid.json`) ; récompense pour tous quand il est vaincu.
+- **Tour des défis** (`source/tour.h`) : étages fabriqués par le jeu à chaque montée (grotte, forêt, cristaux), un coffre par
+  étage, un gardien tous les 5 étages (palier pour reprendre), record et classement des joueurs (`/api/jeu/tour_classement`).

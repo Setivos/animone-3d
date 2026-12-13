@@ -1,0 +1,124 @@
+{
+ "_aide": "Copie de contenu/fetes.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "fetes": [
+  {
+   "id": "fete-des-fleurs",
+   "nom": "Fête des Fleurs",
+   "debut": "04-01",
+   "fin": "04-14",
+   "xp": 1.2,
+   "argent": 1.2,
+   "animones": [
+    "bourgeonne",
+    "fleurette",
+    "bouquetine"
+   ],
+   "chance": 30,
+   "texte": "Les fleurs s'ouvrent partout dans la vallée : des Animones fleuris sortent dans les herbes !",
+   "cadeau": "graine-calin:3",
+   "couleur": "#ffc6dc"
+  },
+  {
+   "id": "nuit-des-lanternes",
+   "nom": "Nuit des Lanternes",
+   "debut": "10-25",
+   "fin": "11-02",
+   "xp": 1.5,
+   "argent": 1.3,
+   "animones": [
+    "lampionne",
+    "lucioly",
+    "lunaton"
+   ],
+   "chance": 30,
+   "texte": "Les lanternes s'allument : des Animones qui brillent viennent danser dans la nuit.",
+   "cadeau": "biscuit-calin:3",
+   "couleur": "#ffb36b"
+  },
+  {
+   "id": "fete-de-l-hiver",
+   "nom": "Fête de l'Hiver",
+   "debut": "12-20",
+   "fin": "01-03",
+   "xp": 1.5,
+   "argent": 1.5,
+   "animones": [
+    "flocounet",
+    "blizzardine"
+   ],
+   "chance": 25,
+   "texte": "La neige est tombée sur Bourg-Trèfle : joyeuse fête de l'hiver !",
+   "cadeau": "bonbon-dore:1",
+   "couleur": "#cfe6ff"
+  },
+  {
+   "id": "noel",
+   "nom": "Noël",
+   "debut": "12-15",
+   "fin": "12-31",
+   "xp": 1.3,
+   "argent": 1.3,
+   "animones": [
+    "flocapin",
+    "givrapin",
+    "nevelou"
+   ],
+   "chance": 30,
+   "texte": "C'est Noël ! Le Père Givre distribue des cadeaux à Bourg-Trèfle, et la neige tombe partout.",
+   "cadeau": "meuble-deco-noel:1",
+   "couleur": "#d9443f"
+  },
+  {
+   "id": "nouvel-an",
+   "nom": "Nouvel An",
+   "debut": "01-01",
+   "fin": "01-07",
+   "xp": 1.2,
+   "argent": 1.5,
+   "animones": [],
+   "chance": 20,
+   "texte": "Bonne année ! Les pièces pleuvent cette semaine.",
+   "cadeau": "bonbon-dore:1",
+   "couleur": "#ffd23f"
+  },
+  {
+   "id": "coeurs",
+   "nom": "Semaine des cœurs",
+   "debut": "02-10",
+   "fin": "02-16",
+   "xp": 1.1,
+   "argent": 1.1,
+   "animones": [],
+   "chance": 20,
+   "texte": "Les câlins comptent double d'amitié : fais plaisir à tes Animones !",
+   "cadeau": "biscuit-calin:5",
+   "couleur": "#ff8fb8"
+  },
+  {
+   "id": "ete",
+   "nom": "Festival de l'été",
+   "debut": "07-10",
+   "fin": "07-31",
+   "xp": 1.2,
+   "argent": 1.2,
+   "animones": [],
+   "chance": 25,
+   "texte": "Le festival de l'été : concours, lampions et sorbets au village !",
+   "cadeau": "sorbet-pasteque:2",
+   "couleur": "#ffb02e"
+  },
+  {
+   "id": "recolte",
+   "nom": "Fête de la récolte",
+   "debut": "09-20",
+   "fin": "10-10",
+   "xp": 1.2,
+   "argent": 1.3,
+   "animones": [],
+   "chance": 20,
+   "texte": "La fête de la récolte : les jardiniers sont à l'honneur, et le concours des baies est ouvert !",
+   "cadeau": "graine-citrouille:3",
+   "couleur": "#ff7a3a"
+  }
+ ]
+}

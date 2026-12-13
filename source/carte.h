@@ -17,7 +17,8 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_BOITE,                    /* la boîte aux lettres d'un terrain du Village des Joueurs (village.h) */
        HB_VITRINE,                  /* une vitrine de collection (maison.h) : role = la collection */
        HB_MINIJEU, HB_CONCOURS,     /* une borne de mini-jeu (role = le jeu), le pupitre d'un concours (role) : minijeux.h */
-       HB_MISSIONS };               /* le tableau des missions du jour (succes.h) */
+       HB_MISSIONS,                 /* le tableau des missions du jour (succes.h) */
+       HB_RAID };                   /* le portail du raid du week-end (raid.h) */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
@@ -362,9 +363,10 @@ static void construireMurs(void) {
         C.murs[k] = envoyer(&c);
     }
 }
+static cJSON *tourGenerer(int etage);   /* tour.h */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
-    cJSON *j = lireJSON(nom); if (!j) return 0;
+    cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
@@ -477,7 +479,7 @@ static int carteCharger(const char *id) {
                  : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE
                  : cJSON_GetObjectItem(o, "minijeu") ? HB_MINIJEU : cJSON_GetObjectItem(o, "concours") ? HB_CONCOURS
-                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : HB_PNJ;
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : HB_PNJ;
         h->terrain = (int)jnum(o, "terrain", 0);
         snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);

@@ -82,6 +82,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   d'Animone 2D), `missionEvent(MI_…)` appelé là où les choses arrivent (combat.h, peche.h, vie.h, village.h, minijeux.h), tableau
   `HB_MISSIONS` (`missionsMaj` / `missionsDessiner2D`, monde.h), médailles `succesVerifier` et page `PG_SUCCES` ; `missions.json`,
   `succes.json` copiés par `copier_histoire.py`.
+- Fêtes, calendrier, raid, tour (zone 1, étape 5) : `source/fetes.h` (`feteMult` / `calMult` dans combat.h, `prixBoutique`,
+  `feteRencontre` dans `tirerRencontre`), `source/raid.h` (`HB_RAID`, toile 2D, `B.geant`, `/api/jeu/raid*`), `source/tour.h`
+  (`tourGenerer` écrit l'étage au format des cartes 3D, lu par `carteCharger` ; un passage `vx < 0` arrive au départ de la carte).
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

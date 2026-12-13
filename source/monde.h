@@ -48,6 +48,9 @@ static void vieDessiner3D(void); static void vieDessiner2D(void); static int vie
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
 static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
 static int missionsMaj(void); static void missionsDessiner2D(void); static int missionsActif(void); static void succesVerifier(void);   /* succes.h */
+static void fetesMaj(float dt); static void feteDessiner2D(void); static void feteRencontre(int *esp);   /* fetes.h */
+static int raidMaj(void); static void raidDessiner2D(void); static int raidActif(void);   /* raid.h */
+static void tourAvantCarte(const char *carte); static void tourApresCarte(void); static void tourDessiner3D(void);   /* tour.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
 static void dire(const char *s) {
@@ -68,8 +71,10 @@ static void promeneursPlacer(float jx, float jz); static void promeneursMaj(floa
 static void mondeEntrer(const char *carte, float x, float z) {
     static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
     int neuve = strcmp(C.id, carte) != 0;
+    if (neuve) tourAvantCarte(carte);   /* la Tour des défis : une nouvelle montée (tour.h) */
     if (neuve && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
-    if (neuve) { rochersCharger(); scenesCarte(); vieCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
+    if (x < 0 && C.aDepart) { x = C.departX; z = C.departZ; }   /* un passage sans case d'arrivée : le départ de la carte */
+    if (neuve) { rochersCharger(); scenesCarte(); vieCarte(); tourApresCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
     if (strcmp(promCarte, C.id)) { promeneursPlacer(x, z); snprintf(promCarte, sizeof promCarte, "%s", C.id); }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
@@ -129,7 +134,8 @@ static int tirerRencontre(int mode, int *esp, int *niv) {
     int r = rand() % total;
     for (int i = 0; i < C.nrenc; i++) {
         if (!rencOk(i, mode) || (r -= C.renc[i].poids) >= 0) continue;
-        *esp = C.renc[i].esp; *niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
+        *esp = C.renc[i].esp; if (mode != 2) feteRencontre(esp);   /* une fête : parfois un de ses Animones (fetes.h) */
+        *niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
         int part = C.renc[i].poids * 100 / total; return part < 1 ? 1 : part;
     }
     return 0;
@@ -195,6 +201,8 @@ static void mondeMaj(float dt) {
     if (minijeuMaj(dt)) return;      /* une borne de mini-jeu (minijeux.h) */
     if (albumMaj()) return;          /* l'album photo (album.h) */
     if (missionsMaj()) return;       /* le tableau des missions (succes.h) */
+    if (raidMaj()) return;           /* le portail du raid (raid.h) */
+    fetesMaj(dt);                    /* le cadeau de la fête, les événements du calendrier (fetes.h) */
     succesVerifier();                /* une médaille atteinte ? (succes.h) */
     if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
@@ -284,6 +292,7 @@ static void mondeDessiner3D(void) {
     promeneursDessiner();
     enligneDessiner3D();
     histoireDessiner3D();
+    tourDessiner3D();
     vieDessiner3D();
     int t = vieSuiveur();
     if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
@@ -320,7 +329,7 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
-    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif()) {
+    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif()) {
         disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
         texteC("A", ECR_L - 115 * ECH, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
         rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
@@ -338,5 +347,6 @@ static void mondeDessiner2D(void) {
     minijeuDessiner2D();
     albumDessiner2D();
     missionsDessiner2D();
+    raidDessiner2D();
 }
 #include "promeneurs.h"

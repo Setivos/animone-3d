@@ -1,0 +1,50 @@
+{
+ "_aide": "Copie de contenu/calendrier.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "evenements": [
+  {
+   "id": "week-end-xp-printemps",
+   "nom": "Week-end d'entraînement",
+   "sorte": "xp",
+   "du": "03-21",
+   "au": "03-22",
+   "valeur": 2,
+   "texte": "l'XP est doublée tout le week-end !"
+  },
+  {
+   "id": "soldes-ete",
+   "nom": "Les soldes d'été",
+   "sorte": "marchand",
+   "du": "07-01",
+   "au": "07-07",
+   "valeur": 30,
+   "texte": ""
+  },
+  {
+   "id": "nuit-des-etoiles",
+   "nom": "Nuit des étoiles filantes",
+   "sorte": "brillant",
+   "du": "08-12",
+   "au": "08-13",
+   "valeur": 2,
+   "texte": "deux fois plus d'Animones brillants !"
+  },
+  {
+   "id": "raid-toussaint",
+   "nom": "Raid des vacances",
+   "sorte": "raid",
+   "du": "10-26",
+   "au": "10-30",
+   "valeur": 1,
+   "texte": ""
+  },
+  {
+   "id": "pieces-fin-annee",
+   "nom": "Étrennes",
+   "sorte": "argent",
+   "du": "12-31",
+   "au": "01-01",
+   "valeur": 1.5,
+   "texte": "les pièces rapportent 50 % de plus !"
+  }
+ ]
+}

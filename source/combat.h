@@ -19,7 +19,8 @@ static struct {
     float tremble;                         /* l'écran qui tremble (un coup fort) */
     struct { int val, cote; float t; } nums[6];   /* les chiffres de dégâts qui montent */
     float rateT;                           /* l'éclat de la Bulle qui s'ouvre */
-    int dresseur; Mon adv[6]; int nadv, iadv, argent; char nomDr[40];   /* contre un dresseur : son équipe, l'Animone en jeu, ses pièces */
+    int dresseur; Mon adv[6]; int nadv, iadv, argent; char nomDr[40];
+    int geant;             /* le géant du raid (raid.h) : pas de Bulle */   /* contre un dresseur : son équipe, l'Animone en jeu, ses pièces */
     void (*apres)(int issue);              /* ce qui se passe une fois revenu sur la carte (histoire.h : drapeaux, récompenses) */
     cJSON *met;                            /* la météo du combat (combat.json → meteo), NULL par beau temps */
     int appQui, appAtt;                    /* une 5e attaque à apprendre : qui (index dans l'équipe), laquelle ; B_OUBLIER pour choisir */
@@ -184,14 +185,14 @@ static void combatDemarrer(int esp, int niv) {
     B.sauvage = nouveauMon(esp, niv);
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = B.koT[2] = 0; B.coop = 0; B.cible = 0; B.attCible = 0; memset(B.horsJeu, 0, sizeof B.horsJeu); B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
-    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0;
+    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0;
     B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
     P.vus[esp] = 1; P.combats++;
     construireArene();
     B.met = meteoCombat(); B.appQui = -1;
-    { int bc = RENC_MODE == 1 ? (C.brillants + 1) / 2 : C.brillants; bc = (int)(bc / platBonus(EP_CHANCE)); if (bc < 1) bc = 1; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (un plat porte-bonheur : plus souvent, vie.h) ; « brillants » de la carte, deux fois plus dans les herbes rares */
+    { int bc = RENC_MODE == 1 ? (C.brillants + 1) / 2 : C.brillants; bc = (int)(bc / platBonus(EP_CHANCE) / calMult("brillant")); if (bc < 1) bc = 1; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (un plat porte-bonheur : plus souvent, vie.h) ; « brillants » de la carte, deux fois plus dans les herbes rares */
     char n[64]; evMsg("Un %s sauvage apparaît !", ESP[esp].nom);
     if (B.sauvage.brillant) evMsg("Oh ! Il brille de mille feux !");
     couleurSauvage();      /* parfois une couleur inhabituelle (couleurs.h) */
@@ -391,7 +392,7 @@ static void gagnerXP(void) {
     Mon *m = &P.equipe[B.moi]; char b[64];
     combatCharger();
     if (m->niv >= diffPlafond()) { evMsg("%s a atteint le niveau maximum du mode Défi pour l'instant (gagne des badges !).", m->surnom); return; }
-    int gain = regleXpGagnee(ESP[B.sauvage.esp].xp, B.sauvage.niv, m->niv, DIFF[diffIdx()].xp * tenuBonus(m, "xp") * platBonus(EP_XP), 1);   /* regles.h ; difficulté, Lunettes de Savant */
+    int gain = regleXpGagnee(ESP[B.sauvage.esp].xp, B.sauvage.niv, m->niv, DIFF[diffIdx()].xp * tenuBonus(m, "xp") * platBonus(EP_XP) * feteMult("xp"), 1);   /* fetes.h : la fête, le calendrier */   /* regles.h ; difficulté, Lunettes de Savant */
     m->xp += gain; evMsg("%s gagne %d points d'expérience.", bNom(0, b, sizeof b), gain);
     while (m->niv < 100 && m->niv < diffPlafond() && m->xp >= xpPourNiveau(m->niv + 1)) monterNiveau(B.moi, 1);
 }
@@ -406,7 +407,7 @@ static void apresKO(void) {
             return;
         }
         P.victoires++; missionEvent(MI_VAINCRE, "", 1);     /* les missions et les médailles (succes.h) */
-        if (B.dresseur) { evMsg("Tu as battu %s !", B.nomDr); int g = (int)(B.argent * DIFF[diffIdx()].argent * platBonus(EP_ARGENT)); if (g > 0) { P.argent += g; evMsg("Tu gagnes %d pièces.", g); } }
+        if (B.dresseur) { evMsg("Tu as battu %s !", B.nomDr); int g = (int)(B.argent * DIFF[diffIdx()].argent * platBonus(EP_ARGENT) * feteMult("argent")); if (g > 0) { P.argent += g; evMsg("Tu gagnes %d pièces.", g); } }
         evAjout(EV_FIN, 0, 1, NULL); return;
     }
     if (P.equipe[B.moi].pv <= 0) {
@@ -570,6 +571,7 @@ static void combatMaj(float dt) {
         case 1:
             if (B.pvp) { B.nev = B.iev = 0; evMsg("Pas de Bulle contre l'Animone d'un autre joueur !"); B.etat = B_SUITE; }
             else if (B.dresseur) { B.nev = B.iev = 0; evMsg("On n'attrape pas l'Animone d'un dresseur !"); B.etat = B_SUITE; }
+            else if (B.geant) { B.nev = B.iev = 0; evMsg("Le géant du raid ne veut pas entrer dans une Bulle !"); B.etat = B_SUITE; }
             else if (P.bulles <= 0) { B.nev = B.iev = 0; evMsg("Tu n'as plus de Bulles !"); B.etat = B_SUITE; }
             else lancerBulle();
             break;

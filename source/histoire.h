@@ -3,6 +3,7 @@
    les interrupteurs, les plaques et les gardiens.
    Tout repose sur les drapeaux de la partie (jeu.h), avec les mêmes noms que dans Animone 2D. */
 #pragma once
+static void tourGardienBattu(void); static void tourVeilleur(Habitant *h);   /* tour.h */
 
 /* ---------------------------------------------------------------- les quêtes (contenu/quetes.json, copié par tools/copier_histoire.py) */
 enum { QO_DRAPEAU, QO_OBJET, QO_ATTRAPER, QO_ESPECES };
@@ -245,6 +246,7 @@ static void finCombatHistoire(int issue) {
             snprintf(b, sizeof b, issue == 4 ? "Le gardien %s t'a rejoint !" : "Le gardien %s s'incline et retourne dans la nature.", ESP[h->esp].nom); dire(b);
             if (h->donne[0]) { char id[40]; int n = lireDon(h->donne, id, sizeof id); donner(id, n); }
             if (h->argent > 0) { P.argent += h->argent; snprintf(b, sizeof b, "Et %d pièces !", h->argent); dire(b); }
+            if (issue == 1) tourGardienBattu();     /* la Tour des défis : un nouveau palier (tour.h) */
         }
     } else if (H.drapCombat[0]) poserDrap(H.drapCombat);   /* un combat lancé par une réplique (le Baron Ronchon) */
     H.drapCombat[0] = 0;
@@ -300,6 +302,7 @@ static int villagePanneau(Habitant *h); static void villageBoite(Habitant *h); s
 static void vitrineVoir(Habitant *h); static void vitrineDessiner(Habitant *h);   /* maison.h */
 static void minijeuBorne(Habitant *h); static void concoursPupitre(Habitant *h); static void minijeuDessinerObjet(Habitant *h, V3 p); static void minijeuxCarte(void);   /* minijeux.h */
 static void missionsOuvrir(void); static void missionsDessinerObjet(Habitant *h, V3 p); static void missionsCarte(void);   /* succes.h */
+static void raidOuvrir(void); static void raidDessinerObjet(Habitant *h, V3 p); static void raidCarte(void);   /* raid.h */
 static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
 static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
@@ -427,6 +430,7 @@ static void histoireParler(Habitant *h) {
     case HB_MINIJEU: minijeuBorne(h); return;
     case HB_CONCOURS: concoursPupitre(h); return;
     case HB_MISSIONS: missionsOuvrir(); return;
+    case HB_RAID: raidOuvrir(); return;
     case HB_INTERRUPTEUR:
         if (aDrap(h->drapeau)) { dire("Le levier est déjà baissé."); return; }
         poserDrap(h->drapeau);
@@ -536,7 +540,7 @@ static void histoireCarte(void) {
         H.marque[i] = h->cache ? 0 : marqueDe(h);
     }
     if (H.approche >= C.npnj) H.approche = -1;
-    minijeuxCarte(); missionsCarte();
+    minijeuxCarte(); missionsCarte(); raidCarte();
 }
 static void histoireCase(int x, int z) {
     for (int i = 0; i < C.npnj; i++) {
@@ -752,6 +756,7 @@ static void histoireDessiner3D(void) {
         case HB_VITRINE: vitrineDessiner(h); break;
         case HB_MINIJEU: case HB_CONCOURS: minijeuDessinerObjet(h, p); break;
         case HB_MISSIONS: missionsDessinerObjet(h, p); break;
+        case HB_RAID: raidDessinerObjet(h, p); break;
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;

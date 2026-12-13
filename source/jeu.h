@@ -56,6 +56,7 @@ typedef struct {
     struct { char id[24]; int n; } cpt[96]; int ncpt;      /* les autres compteurs (« miner », « coudre »…, comme Animone 2D) */
     MisSlot mis[3], misS[3]; int nmis, nmisS, misJour, misSem, misReussies;   /* les missions du jour, de la semaine */
     char titre[40];                                        /* le titre choisi (une médaille) */
+    unsigned tourGraine; int tourMax, tourPalier;          /* la Tour des défis (tour.h) : la visite en cours, le record, le dernier gardien battu */
 } Partie;
 static Partie P;
 
@@ -198,6 +199,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
 static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
+static float calMult(const char *sorte); static float feteMult(const char *sorte); static int prixBoutique(const char *id);   /* fetes.h */
 static void succesSauver(cJSON *r); static void succesChargerPartie(cJSON *r);   /* succes.h */
 static void compter(const char *quoi, int n); static void missionEvent(int sorte, const char *quoi, int n);
 static void missionAttraper(int esp); static void missionVaincre(int esp);
@@ -211,6 +213,7 @@ static char *sauvegardeTexte(void) {
     cJSON_AddNumberToObject(j, "x", P.x); cJSON_AddNumberToObject(j, "z", P.z); cJSON_AddNumberToObject(j, "angle", P.angle);
     cJSON_AddNumberToObject(j, "bulles", P.bulles);
     cJSON_AddNumberToObject(j, "combats", P.combats); cJSON_AddNumberToObject(j, "victoires", P.victoires);
+    cJSON_AddNumberToObject(j, "tourGraine", P.tourGraine); cJSON_AddNumberToObject(j, "tourMax", P.tourMax); cJSON_AddNumberToObject(j, "tourPalier", P.tourPalier);
     cJSON_AddNumberToObject(j, "argent", P.argent);
     if (P.repousse > 0) cJSON_AddNumberToObject(j, "repousse", P.repousse);
     cJSON *dr = cJSON_AddArrayToObject(j, "drapeaux"); for (int i = 0; i < P.ndrap; i++) cJSON_AddItemToArray(dr, cJSON_CreateString(P.drap[i]));
@@ -239,6 +242,7 @@ static int chargerTexte(const char *t) {
     snprintf(P.carte, sizeof P.carte, "%s", jstr(j, "carte", "bourg-trefle"));
     P.x = (float)jnum(j, "x", 10); P.z = (float)jnum(j, "z", 10); P.angle = (float)jnum(j, "angle", 0);
     P.bulles = (int)jnum(j, "bulles", 5); P.combats = (int)jnum(j, "combats", 0); P.victoires = (int)jnum(j, "victoires", 0);
+    P.tourGraine = (unsigned)jnum(j, "tourGraine", 0); P.tourMax = (int)jnum(j, "tourMax", 0); P.tourPalier = (int)jnum(j, "tourPalier", P.tourMax > 5 ? (P.tourMax - 1) / 5 * 5 : 0);
     P.argent = (int)jnum(j, "argent", 0); P.repousse = (int)jnum(j, "repousse", 0);
     cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "drapeaux")) if (cJSON_IsString(o) && P.ndrap < MAX_DRAP) snprintf(P.drap[P.ndrap++], 48, "%s", o->valuestring);

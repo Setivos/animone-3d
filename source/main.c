@@ -32,6 +32,9 @@
 #include "album.h"         /* l'album photo */
 #include "couleurs.h"      /* l'élevage de couleurs */
 #include "succes.h"        /* les missions du tableau, les médailles, les compteurs */
+#include "fetes.h"         /* les fêtes de saison et le calendrier des événements */
+#include "raid.h"          /* le raid du week-end */
+#include "tour.h"          /* la Tour des défis */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
