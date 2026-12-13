@@ -350,6 +350,8 @@ static void ficheDessiner(Mon *m, float x, float y, float w) {
           disque(hx - 4.5f * ECH, hy - 2 * ECH, 6 * ECH, cc); disque(hx + 4.5f * ECH, hy - 2 * ECH, 6 * ECH, cc);
           for (int r = 0; r < 7; r++) rect(hx - (9 - r * 1.3f) * ECH, hy + r * 1.3f * ECH, (18 - r * 2.6f) * ECH, 1.4f * ECH, cc); } }
     if (m->brillant) { rectR(x + 6 * ECH, y + 6 * ECH, 80 * ECH, 24 * ECH, 12 * ECH, C4(0xf2c53d, 1)); texte("Brillant", x + 13 * ECH, y + 8 * ECH, 16 * ECH, C4(0x2b2236, 1)); }
+    if (m->teinte) { char lg[48]; snprintf(lg, sizeof lg, "%s", m->lignee[0] ? m->lignee : "Couleur rare"); float lw = largeurTexte(lg, 16 * ECH) + 34 * ECH, ly = y + (m->brillant ? 34 : 6) * ECH;   /* l'élevage de couleurs */
+        rectR(x + 6 * ECH, ly, lw, 24 * ECH, 12 * ECH, C4(0xfff6e6, 1)); disque(x + 18 * ECH, ly + 12 * ECH, 7 * ECH, C4((unsigned)m->teinte, 1)); texte(lg, x + 30 * ECH, ly + 2 * ECH, 16 * ECH, C4(0x2b2236, 1)); }
     int x0 = xpPourNiveau(m->niv), x1 = xpPourNiveau(m->niv + 1);
     barre(x + 300 * ECH, y + 110 * ECH, w - 310 * ECH, 9 * ECH, x1 > x0 ? (float)(m->xp - x0) / (x1 - x0) : 1, 0x4fa8f0);
     float yy = y + 170 * ECH;

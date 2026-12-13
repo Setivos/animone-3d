@@ -84,7 +84,7 @@ static void evolutionDessiner3D(void) {
     Espece *e = espece(forme);
     float s = 1.3f * e->echelle;
     M4 mat = m4mul(m4trans(v3(0, 0, 0)), m4mul(m4rotY(TEMPS * .5f), m4echelle(v3(s, s, s))));
-    float r = blanc, g = blanc, b = blanc; if (m->brillant && blanc <= 1.01f) { r = 1.15f; g = 1.02f; b = .62f; }
+    float r = blanc, g = blanc, b = blanc; if (blanc <= 1.01f) monTeinteRGB(m, &r, &g, &b);
     dessinerEspece(e, mat, forme == m->esp ? &EVO.lect : NULL, 0, r, g, b, 1);
     dessinerOmbre(v3(0, 0, 0), .6f * s);
     glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE); glDepthMask(GL_FALSE);    /* des éclats qui montent */

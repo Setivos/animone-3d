@@ -385,6 +385,8 @@ static int especeDeBase(int e) {       /* la forme de base d'une famille : on re
     return e;
 }
 static int ecranLibre(void) { return ETAT == E_MONDE && !M.nlignes && !MN.page && !V.choix && !V.calin && !H.noeud && !SC.on; }
+static void albumOuvrir(void); static void couleursCatalogue(void);   /* album.h, couleurs.h */
+static void couleurOeuf(int k, const Mon *a, const Mon *b); static int couleurEclosion(Mon *m, int k); static void couleurEclosionDire(const Mon *m, int bapt);   /* couleurs.h */
 /* un pas de plus (à chaque nouvelle case, monde.h) : la pension trouve un œuf, un œuf éclot */
 static void vieCase(void) {
     villageCase(M.caseX, M.caseZ);              /* le jardin : on arrose en marchant dessus (village.h) */
@@ -392,15 +394,16 @@ static void vieCase(void) {
     for (int i = 0; i < P.noeufs; i++) {
         if (--P.oeufs[i].pas > 0) continue;
         if (!ecranLibre()) { P.oeufs[i].pas = 1; continue; }      /* on attend que l'écran soit libre */
-        int e = espIdx(P.oeufs[i].esp), br = P.oeufs[i].brillant;
+        int e = espIdx(P.oeufs[i].esp), br = P.oeufs[i].brillant; Mon m = nouveauMon(e < 0 ? 0 : e, 1); int bapt = couleurEclosion(&m, i);
         memmove(&P.oeufs[i], &P.oeufs[i + 1], sizeof P.oeufs[0] * (size_t)(P.noeufs - i - 1)); P.noeufs--;
         if (e < 0) return;
-        Mon m = nouveauMon(e, 1); m.brillant = br; m.ami = OEUF_AMI;
+        m.brillant = br; m.ami = OEUF_AMI;
         char b[200]; M.nlignes = 0; M.ligne = 0;
         dire("Oh ? Un de tes œufs bouge...");
         snprintf(b, sizeof b, "Crac ! Il en sort un petit %s%s !", ESP[e].nom, br ? ", et il brille de mille feux" : ""); dire(b);
         int ou = accueillir(&m); if (ou) P.attrapes[e] = P.vus[e] = 1;
         if (ou == 2) dire("Ton équipe est complète : il t'attend dans la réserve.");
+        couleurEclosionDire(&m, bapt);
         sauvegarder();
         return;
     }
@@ -447,7 +450,8 @@ static void pensionParler(void) {
         if (P.noeufs >= 3) { direTexte(nom, "Tes Animones ont trouvé un œuf !|Mais tu en portes déjà trois : fais d'abord éclore ceux-là, je te le garde."); M.apresLignes = pensionMenu; return; }
         int e = especeDeBase(P.pension[rand() % P.npension].esp);
         int k = P.noeufs++; memset(&P.oeufs[k], 0, sizeof P.oeufs[k]); snprintf(P.oeufs[k].esp, sizeof P.oeufs[k].esp, "%s", ESP[e].id);
-        P.oeufs[k].pas = OEUF_PAS; P.oeufs[k].brillant = irand(1, OEUF_BRILLANT) == 1; P.oeufPret = 0; sauvegarder();
+        P.oeufs[k].pas = OEUF_PAS; P.oeufs[k].brillant = irand(1, OEUF_BRILLANT) == 1; P.oeufPret = 0;
+        couleurOeuf(k, &P.pension[0], P.npension > 1 ? &P.pension[1] : NULL); sauvegarder();
         direTexte(nom, "Oh, te voilà ! Tes Animones ont trouvé ça en jouant :|Un œuf tout chaud ! Garde-le bien avec toi : il éclora quand tu auras assez marché.");
         M.apresLignes = pensionMenu; return;
     }
@@ -665,7 +669,7 @@ static int ranchListe(int col, int *l) { int n = 0; for (int i = 0; i < P.nres; 
 static int vieLignes(void) {
     static int l[MAX_RESERVE];
     switch (MN.page) {
-    case PG_VIE: return 3;
+    case PG_VIE: return 5;
     case PG_RESERVE: return V.resMode ? P.n : P.nres;
     case PG_RANCH: return ranchListe(V.col, l);
     case PG_ATELIER: return V.nliste;
@@ -690,7 +694,8 @@ static int vieMajPage(int retour) {
     switch (MN.page) {
     case PG_VIE:
         if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_VIE); return 1; }
-        if (IN.a) { if (MN.sel == 0) reserveOuvrir(0); else if (MN.sel == 1) pageOuvrir(PG_COMPET); else pageOuvrir(PG_COLLEC); }
+        if (IN.a) { if (MN.sel == 0) reserveOuvrir(0); else if (MN.sel == 1) pageOuvrir(PG_COMPET); else if (MN.sel == 2) pageOuvrir(PG_COLLEC);
+            else if (MN.sel == 3) albumOuvrir(); else couleursCatalogue(); }
         return 1;
     case PG_RESERVE: {
         if (V.resMode) {
@@ -769,10 +774,14 @@ static int vieDessinerPage(void) {
         cadre("Vie au village");
         snprintf(b, sizeof b, "Réserve (%d)", P.nres); ligneListe(0, MN.sel == 0, b, P.npension ? "2 à la pension" : "");
         ligneListe(1, MN.sel == 1, "Compétences", ""); ligneListe(2, MN.sel == 2, "Collections", "");
-        static const char *AIDE[3] = {"Les Animones attrapés quand l'équipe est pleine. Au ranch de Bourg-Trèfle, ils peuvent vivre en liberté.",
+        ligneListe(3, MN.sel == 3, "Album photo", "");
+        ligneListe(4, MN.sel == 4, "Couleurs des joueurs", EN_LIGNE ? "" : "en ligne");
+        static const char *AIDE[5] = {"Les Animones attrapés quand l'équipe est pleine. Au ranch de Bourg-Trèfle, ils peuvent vivre en liberté.",
             "Cuisine, artisanat, élevage, pêche, exploration, minage : chaque action donne de l'expérience, et les niveaux ouvrent de nouvelles recettes.",
-            "Les trouvailles des points brillants, sur les routes et dans les forêts. Une collection complète donne une récompense."};
-        texteBloc(AIDE[MN.sel % 3], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+            "Les trouvailles des points brillants, sur les routes et dans les forêts. Une collection complète donne une récompense.",
+            "Tes photos du monde (24 au plus). Dans l'album : prendre une photo, la regarder en grand, la jeter.",
+            "Les lignées de couleur nées à la pension, baptisées par tous les joueurs du NAS. Deux Animones colorés à la pension peuvent en créer une nouvelle !"};
+        texteBloc(AIDE[MN.sel % 5], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         float yy = ly + 150 * ECH;
         if (P.platFin > (double)time(NULL) && P.platEffet > EP_SOIN) { static const char *N[EP_N] = {"", "Expérience", "Pièces", "Chance", "Vitesse", "Force", "Garde"};
             snprintf(b, sizeof b, "Plat : %s x%.1f, encore %d min", N[P.platEffet], P.platMult, (int)((P.platFin - (double)time(NULL)) / 60) + 1); texte(b, dx, yy, 21 * ECH, C4(0x8a5a2b, 1)); yy += 34 * ECH; }
@@ -894,7 +903,9 @@ static void vieSauver(cJSON *j) {
         cJSON_AddNumberToObject(pe, "pas", P.pensionPas); cJSON_AddNumberToObject(pe, "oeufPret", P.oeufPret);
         cJSON *oe = cJSON_AddArrayToObject(pe, "oeufs");
         for (int i = 0; i < P.noeufs; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "espece", P.oeufs[i].esp);
-            cJSON_AddNumberToObject(o, "pas", P.oeufs[i].pas); if (P.oeufs[i].brillant) cJSON_AddNumberToObject(o, "brillant", 1); cJSON_AddItemToArray(oe, o); }
+            cJSON_AddNumberToObject(o, "pas", P.oeufs[i].pas); if (P.oeufs[i].brillant) cJSON_AddNumberToObject(o, "brillant", 1);
+            if (P.oeufs[i].teinte) { cJSON_AddNumberToObject(o, "tc", P.oeufs[i].teinte); cJSON_AddStringToObject(o, "lg", P.oeufs[i].lignee); if (P.oeufs[i].nouveau) cJSON_AddNumberToObject(o, "nouveau", 1); }
+            cJSON_AddItemToArray(oe, o); }
     }
     if (P.ncomp) { cJSON *c = cJSON_AddObjectToObject(j, "competences"); for (int i = 0; i < P.ncomp; i++) cJSON_AddNumberToObject(c, P.comp[i].id, P.comp[i].xp); }
     if (P.platFin > (double)time(NULL)) { cJSON *p = cJSON_AddObjectToObject(j, "plat"); cJSON_AddNumberToObject(p, "effet", P.platEffet); cJSON_AddNumberToObject(p, "mult", P.platMult); cJSON_AddNumberToObject(p, "fin", P.platFin); }
@@ -916,7 +927,8 @@ static void vieCharger(cJSON *j) {
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "animones")) if (P.npension < 2 && monDeJSON(o, &P.pension[P.npension], 0)) P.npension++;
         P.pensionPas = (int)jnum(x, "pas", 0); P.oeufPret = (int)jnum(x, "oeufPret", 0);
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "oeufs")) if (P.noeufs < 3) { snprintf(P.oeufs[P.noeufs].esp, 32, "%s", jstr(o, "espece", ""));
-            P.oeufs[P.noeufs].pas = (int)jnum(o, "pas", OEUF_PAS); P.oeufs[P.noeufs].brillant = (int)jnum(o, "brillant", 0); P.noeufs++; }
+            P.oeufs[P.noeufs].pas = (int)jnum(o, "pas", OEUF_PAS); P.oeufs[P.noeufs].brillant = (int)jnum(o, "brillant", 0);
+            P.oeufs[P.noeufs].teinte = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(P.oeufs[P.noeufs].lignee, 20, "%s", jstr(o, "lg", "")); P.oeufs[P.noeufs].nouveau = (int)jnum(o, "nouveau", 0) != 0; P.noeufs++; }
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "competences")) if (cJSON_IsNumber(o) && o->string && P.ncomp < 12) { snprintf(P.comp[P.ncomp].id, 24, "%s", o->string); P.comp[P.ncomp++].xp = o->valueint; }
     if ((x = cJSON_GetObjectItem(j, "plat"))) { P.platEffet = (int)jnum(x, "effet", 0); P.platMult = (float)jnum(x, "mult", 1); P.platFin = jnum(x, "fin", 0); }

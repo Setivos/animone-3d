@@ -194,6 +194,7 @@ static void combatDemarrer(int esp, int niv) {
     { int bc = RENC_MODE == 1 ? (C.brillants + 1) / 2 : C.brillants; bc = (int)(bc / platBonus(EP_CHANCE)); if (bc < 1) bc = 1; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (un plat porte-bonheur : plus souvent, vie.h) ; « brillants » de la carte, deux fois plus dans les herbes rares */
     char n[64]; evMsg("Un %s sauvage apparaît !", ESP[esp].nom);
     if (B.sauvage.brillant) evMsg("Oh ! Il brille de mille feux !");
+    couleurSauvage();      /* parfois une couleur inhabituelle (couleurs.h) */
     evMsg("Vas-y, %s !", bNom(0, n, sizeof n));
     debutCombat();
     ETAT = E_COMBAT;
@@ -632,7 +633,7 @@ static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
     }
     if (!anime) p.y += saut + sinf(TEMPS * 2.4f + cote) * 0.02f;
     float r = flash ? 3 : 1 + aspire * 4, respire = anime ? 1 : 1 + sinf(TEMPS * 2.4f + cote) * 0.02f;
-    float g = r, bl = r; if (m->brillant && !flash) { r *= 1.25f; g *= 1.05f; bl *= .45f; }     /* un brillant : doré */
+    float g = r, bl = r; if (!flash) monTeinteRGB(m, &r, &g, &bl);     /* un brillant : doré ; une couleur de l'élevage (couleurs.h) */
     dessinerEspece(e, m4mul(m4trans(p), m4mul(m4rotY(angle), m4echelle(v3(s, s * respire, s)))), &B.lect[cote], 0, r, g, bl, 1);
     if (m->brillant && m->pv > 0) {     /* et des étincelles autour */
         glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE); glDepthMask(GL_FALSE);

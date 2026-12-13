@@ -41,6 +41,10 @@ def main():
     v = lire('village.json')
     ecrire('village.json', {'_aide': "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
                             'minage': v.get('minage', {}), 'terrains': lire('jeu.json').get('village', {})})
+    co = {'actif': True, 'sauvage': 80, 'heritage': 60, 'mutation': 10,
+          'palette': ['#ff9a9a', '#ffc36b', '#fff27a', '#9cf08a', '#7fe8d8', '#8ccfff', '#a59cff', '#e39cff', '#ff9cd2', '#c8c8c8', '#9a7cff', '#7cffb0']}
+    co.update(lire('vivant.json').get('couleurs') or {})        # les mêmes valeurs par défaut qu'Animone 2D (vivant_donnees.h)
+    ecrire('couleurs.json', {'_aide': "Copie de vivant.json → couleurs d'Animone 2D (tools/copier_histoire.py) : l'élevage de couleurs.", **co})
     bo = lire('boutiques.json')
     ecrire('boutiques.json', {'_aide': "Copie de boutiques.json → parBadges d'Animone 2D (tools/copier_histoire.py) : des objets en plus dans les boutiques selon les badges.",
                               'parBadges': bo.get('parBadges', [])})

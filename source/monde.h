@@ -46,6 +46,7 @@ static void menuOuvrir(void); static void menusMaj(float dt); static void menusD
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
+static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
 static void dire(const char *s) {
@@ -191,6 +192,7 @@ static void mondeMaj(float dt) {
         return;
     }
     if (minijeuMaj(dt)) return;      /* une borne de mini-jeu (minijeux.h) */
+    if (albumMaj()) return;          /* l'album photo (album.h) */
     if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
@@ -271,7 +273,8 @@ static void mondeDessiner3D(void) {
         Espece *e = espece(P.equipe[M.montureQui].esp); float k = (M.surf ? 1.25f : 1.f) * e->echelle;
         float y = M.surf ? -.18f + sinf(TEMPS * 2.2f) * .04f : M.y;
         V3 s = v3(M.x, y, M.z);
-        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, 1, 1, 1, 1);
+        float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[M.montureQui], &cr, &cg, &cb);
+        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, cr, cg, cb, 1);
         if (!M.surf) dessinerOmbre(s, .45f * k);
         dessinerPerso(&JOUEUR, v3(M.x, y + (M.surf ? .42f : .72f) * k, M.z), M.angle, 0, TEMPS);
     } else dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
@@ -282,13 +285,14 @@ static void mondeDessiner3D(void) {
     int t = vieSuiveur();
     if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
-        V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z);
-        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
+        V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z); float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[t], &cr, &cg, &cb);
+        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), cr, cg, cb, 1);
         dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);
     }
     dessinerEau();
     pecheDessiner3D();
     dessinerMeteo();
+    albumApres3D();                  /* une photo : le monde seul, avant l'interface */
 }
 static void boiteDialogue(const char *s) {
     float w = ECR_L - 120 * ECH, h = 130 * ECH, x = 60 * ECH, y = ECR_H - h - 24 * ECH;
@@ -313,7 +317,7 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
-    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif()) {
+    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif()) {
         disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
         texteC("A", ECR_L - 115 * ECH, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
         rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
@@ -329,5 +333,6 @@ static void mondeDessiner2D(void) {
     menusDessiner();
     enligneInteractionDessiner();
     minijeuDessiner2D();
+    albumDessiner2D();
 }
 #include "promeneurs.h"

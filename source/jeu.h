@@ -14,6 +14,7 @@ typedef struct {
     int brillant;          /* un Animone brillant, très rare, d'une autre couleur */
     int calinJour, calinFait;   /* les câlins du jour (vie.h : CA_CARESSE, CA_BROSSE, CA_FRIANDISE) */
     int ranch; float prodAcc;   /* dans la réserve : 1 il vit au ranch ; ce qu'il a produit (en fournées, vie.h) */
+    int teinte; char lignee[20];   /* l'élevage de couleurs (couleurs.h) : sa couleur 0xRRGGBB (0 : la sienne) et le nom de sa lignée */
 } Mon;
 enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
 #define MAX_DRAP 400
@@ -32,7 +33,7 @@ typedef struct {
     Mon reserve[MAX_RESERVE]; int nres;          /* la réserve : les Animones attrapés quand l'équipe est pleine */
     double ranchT; char ranchObj[10][28]; int nranchObj;   /* le ranch : la dernière visite, les trouvailles qui attendent */
     Mon pension[2]; int npension, pensionPas, oeufPret;    /* la pension : deux Animones qui jouent ensemble */
-    struct { char esp[32]; int pas, brillant; } oeufs[3]; int noeufs;   /* les œufs qu'on porte (ils éclosent en marchant) */
+    struct { char esp[32]; int pas, brillant, teinte, nouveau; char lignee[20]; } oeufs[3]; int noeufs;   /* les œufs qu'on porte (ils éclosent en marchant) */
     struct { char id[24]; int xp; } comp[12]; int ncomp;   /* les compétences : l'expérience de chacune */
     int platEffet; float platMult; double platFin;         /* le plat mangé : son effet (EP_XP…), sa force, sa fin */
     char collec[128][28]; int ncollec;                     /* les trouvailles des collections déjà vues */
@@ -119,6 +120,15 @@ static void apprendre(Mon *m) {
         m->att[m->natt++] = e->att[i].att;
     }
 }
+/* la couleur d'un Animone au dessin (un multiplicateur) : doré s'il est brillant, sa couleur s'il en a une (l'élevage, couleurs.h) */
+static void monTeinteRGB(const Mon *m, float *r, float *g, float *b) {
+    if (m->teinte) {
+        float c[3] = {((m->teinte >> 16) & 255) / 255.f, ((m->teinte >> 8) & 255) / 255.f, (m->teinte & 255) / 255.f};
+        if (m->brillant) { c[0] = (c[0] + 1) / 2; c[1] = (c[1] + .89f) / 2; c[2] = (c[2] + .63f) / 2; }
+        *r *= .3f + .85f * c[0]; *g *= .3f + .85f * c[1]; *b *= .3f + .85f * c[2];
+    } else if (m->brillant) { *r *= 1.25f; *g *= 1.05f; *b *= .45f; }
+}
+static void couleurSauvage(void);   /* couleurs.h */
 static Mon nouveauMon(int esp, int niv) {
     Mon m; memset(&m, 0, sizeof m);
     m.esp = esp; m.niv = niv; m.xp = xpPourNiveau(niv); calculerStats(&m); m.pv = m.pvmax; apprendre(&m); m.ami = 70;
@@ -152,6 +162,7 @@ static cJSON *monVersJSON(const Mon *m, int etatT) {
     if (m->tenu[0]) cJSON_AddStringToObject(o, "tenu", m->tenu);
     cJSON_AddNumberToObject(o, "amitie", m->ami);
     if (m->brillant) cJSON_AddNumberToObject(o, "brillant", 1);
+    if (m->teinte) { cJSON_AddNumberToObject(o, "tc", m->teinte & 0xffffff); if (m->lignee[0]) cJSON_AddStringToObject(o, "lg", m->lignee); }
     if (m->calinJour) { cJSON_AddNumberToObject(o, "calinJour", m->calinJour); cJSON_AddNumberToObject(o, "calinFait", m->calinFait); }
     if (m->ranch) cJSON_AddNumberToObject(o, "ranch", m->ranch);
     if (m->prodAcc > 0) cJSON_AddNumberToObject(o, "prod", m->prodAcc);
@@ -168,6 +179,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
     snprintf(m.tenu, sizeof m.tenu, "%s", jstr(o, "tenu", ""));
     m.ami = (int)clampf((float)jnum(o, "amitie", 70), 0, 255); m.brillant = jnum(o, "brillant", 0) != 0;
     m.calinJour = (int)jnum(o, "calinJour", 0); m.calinFait = (int)jnum(o, "calinFait", 0); m.ranch = (int)jnum(o, "ranch", 0); m.prodAcc = (float)jnum(o, "prod", 0);
+    m.teinte = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(m.lignee, sizeof m.lignee, "%s", jstr(o, "lg", ""));
     { cJSON *at = cJSON_GetObjectItem(o, "attaques"), *a; int n = 0, l[4];       /* les attaques choisies (la 5e : on en oublie une) */
       cJSON_ArrayForEach(a, at) if (cJSON_IsString(a) && n < 4) { int k = attIdx(a->valuestring); if (k >= 0) l[n++] = k; }
       if (n) { memcpy(m.att, l, sizeof(int) * n); m.natt = n; } }

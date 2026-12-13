@@ -29,6 +29,8 @@
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
 #include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */
 #include "minijeux.h"      /* les mini-jeux des salles de jeux et leurs concours */
+#include "album.h"         /* l'album photo */
+#include "couleurs.h"      /* l'élevage de couleurs */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"

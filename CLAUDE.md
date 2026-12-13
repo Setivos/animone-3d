@@ -75,6 +75,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `HB_CONCOURS` (écrits par `convertir_cartes.py`), `contenu/minijeux.json` ; l'écran du jeu est une toile 2D de 1280 x 720 (`vx`/`vy`)
   par-dessus le monde (`minijeuMaj` / `minijeuDessiner2D`, monde.h) ; deux joueurs : `JI[2]` (`mjEntrees`, 2e manette `MANETTE2`) ;
   les tests jouent par `MJT`. Concours : `/api/jeu/concours_*` de serveur3d.py. Étape 65 du scénario.
+- Album et couleurs (zone 1, étape 4) : `source/album.h` (photo prise par `albumApres3D` à la fin de mondeDessiner3D, BMP dans
+  `<données>/photos/`) et `source/couleurs.h` (`Mon.teinte` / `lignee`, dessin par `monTeinteRGB` de jeu.h, `couleurs.json`,
+  `/api/jeu/couleur_*`). Pas encore d'étape au scénario (steve, 2026-12-13 : un seul test quand tout sera fait).
+- Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
+  zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

@@ -544,11 +544,11 @@ def jeu_api(quoi, d):
             pid, p = _session(d)
             moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:40],
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
-                   'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))),
+                   'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)),
                    'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40]}
             _presence[pid] = moi
             autres = [v for k, v in _presence.items() if k != pid]
-            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture')}
+            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc')}
                    for v in autres if v['carte'] == moi['carte']]
             tous = [{'nom': v['nom'], 'lieu': v['lieu'] or v['carte']} for v in sorted(autres, key=lambda v: v['nom'].lower())]
             return dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
@@ -562,6 +562,9 @@ def jeu_api(quoi, d):
         if quoi.startswith('quartier'):
             pid, p = _session(d)
             return _quartier_api(quoi, d, pid, p)
+        if quoi in ('couleur_baptiser', 'couleur_liste'):
+            pid, p = _session(d)
+            return _couleurs_api(quoi, d, pid, p)
         if quoi in ('concours_score', 'concours_classement'):
             pid, p = _session(d)
             return _concours_api(quoi, d, pid, p)
@@ -756,6 +759,33 @@ def _concours_api(quoi, d, pid, p):
         q['reclame'].setdefault(cid, []).append(pid)
         concours_ecrire(q)
     return {'classement': classement, 'prix': prix, 'semaine': q['semaine']}
+
+
+# L'élevage de couleurs (source/couleurs.h, comme Animone 2D) : les lignées baptisées par les joueurs, dans donnees/couleurs.json.
+def _couleurs_api(quoi, d, pid, p):
+    c = os.path.join(DONNEES, 'couleurs.json')
+    try:
+        with open(c, encoding='utf-8') as f:
+            liste = json.load(f)
+        if not isinstance(liste, list):
+            liste = []
+    except (OSError, ValueError):
+        liste = []
+    if quoi == 'couleur_liste':
+        return {'couleurs': list(reversed(liste))[:100]}
+    nom = re.sub(r'[\x00-\x1f"\\]', '', str(d.get('nom', ''))).strip()[:20]
+    esp, t = str(d.get('esp', ''))[:32], int(_nombre(d.get('teinte'), 0, 0xffffff))
+    if not nom or not esp or not t:
+        raise JeuErreur('Il manque le nom ou la couleur.')
+    if any(str(x.get('nom', '')).lower() == nom.lower() for x in liste):
+        return {'ok': 1, 'deja': 1}
+    liste.append({'nom': nom, 'esp': esp, 'teinte': t, 'par': p.get('nom', '?')[:24], 'date': time.strftime('%Y-%m-%d')})
+    os.makedirs(DONNEES, exist_ok=True)
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(liste[-300:], f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+    journal('Couleurs : %s baptise la lignée %s' % (p.get('nom', '?'), nom))
+    return {'ok': 1}
 
 
 def _vue_rencontres(pid, maintenant):

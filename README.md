@@ -341,3 +341,13 @@ Des pièces selon le score, un record par jeu. Devant chaque borne, le **pupitre
 (`/api/jeu/concours_score`, `donnees/concours.json`), le pupitre montre le classement de la semaine de tous les joueurs, et les
 trois premiers de la semaine passée y reçoivent leur prix. Scénario : étape 65 (captures `73a` à `73k`) ; avec le NAS :
 `tools/test_pc.sh enligne`.
+
+### Album photo et élevage de couleurs (zone 1, étape 4)
+
+Comme Animone 2D (`source/album.h`, `source/couleurs.h`), dans **Menu → Vie au village** :
+- **Album photo** : « Prendre une photo » ferme le menu et photographie le monde sans l'interface (640 x 360, dans
+  `<données>/photos/`, 24 au plus, avec l'endroit et le jour) ; on les regarde en grand, on les jette.
+- **Couleurs** (`contenu/couleurs.json`, copié de `vivant.json → couleurs`) : 1 Animone sauvage sur 80 a une couleur
+  inhabituelle ; à la pension, l'œuf hérite de la couleur de ses parents, les mélange, ou mute en une couleur neuve qu'on
+  baptise à l'éclosion (4 noms selon la teinte). Les lignées baptisées partent au NAS (`/api/jeu/couleur_*`,
+  `donnees/couleurs.json`) : **Couleurs des joueurs** les montre ; les autres joueurs voient la couleur de l'Animone qui nous suit.
