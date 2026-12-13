@@ -256,6 +256,7 @@ static void panneauChoix(int r) {
 static int villagePanneau(Habitant *h) {
     int n = h->terrain; if (n < 1 || n > NB_TERRAINS || !quartierIci()) return 0;
     Terrain *t = &VQ.t[n]; char b[300]; panneauT = n; V.hab = NULL; panneauH = h;
+    if (t->moi) compter("ouvrir-panneau", 1);
     if (!VQ.connu) { snprintf(b, sizeof b, "Terrain %d.", n); dire(b); return 1; }
     if (t->moi) {
         int prix = champsPrix(), nf = facadeNb();

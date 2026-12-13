@@ -85,6 +85,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Fêtes, calendrier, raid, tour (zone 1, étape 5) : `source/fetes.h` (`feteMult` / `calMult` dans combat.h, `prixBoutique`,
   `feteRencontre` dans `tirerRencontre`), `source/raid.h` (`HB_RAID`, toile 2D, `B.geant`, `/api/jeu/raid*`), `source/tour.h`
   (`tourGenerer` écrit l'étage au format des cartes 3D, lu par `carteCharger` ; un passage `vx < 0` arrive au départ de la carte).
+- Progression et tutoriels (zone 1, étape 5) : `source/progression.h` (`saisonGagner`, titres `titre:<nom>` et `P.titre`
+  envoyé dans la présence, Nouvelle partie+ : `ngConfirme` garde la partie dans `NG_ANCIENNE`, `ngReprendre` après le choix du
+  compagnon dans `commencer`, `ngBonus` aux niveaux) ; `source/tutos.h` : les tutoriels sont des quêtes (`Quete.tuto`, étapes
+  `QO_COMPTEUR` = `cptVal`), chargés par `histoireCharger` ; dorment pendant les autotests sauf `tutoForce`.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

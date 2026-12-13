@@ -545,10 +545,10 @@ def jeu_api(quoi, d):
             moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:40],
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
                    'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)),
-                   'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40]}
+                   'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39]}
             _presence[pid] = moi
             autres = [v for k, v in _presence.items() if k != pid]
-            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc')}
+            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc', 'titre')}
                    for v in autres if v['carte'] == moi['carte']]
             tous = [{'nom': v['nom'], 'lieu': v['lieu'] or v['carte']} for v in sorted(autres, key=lambda v: v['nom'].lower())]
             return dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))

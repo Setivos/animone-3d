@@ -35,6 +35,8 @@
 #include "fetes.h"         /* les fêtes de saison et le calendrier des événements */
 #include "raid.h"          /* le raid du week-end */
 #include "tour.h"          /* la Tour des défis */
+#include "progression.h"   /* le carnet de saison, les titres, la Nouvelle partie+ */
+#include "tutos.h"         /* les tutoriels */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"

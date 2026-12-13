@@ -374,3 +374,14 @@ Comme Animone 2D :
   tous les joueurs sur le NAS (`/api/jeu/raid*`, `donnees/raid.json`) ; récompense pour tous quand il est vaincu.
 - **Tour des défis** (`source/tour.h`) : étages fabriqués par le jeu à chaque montée (grotte, forêt, cristaux), un coffre par
   étage, un gardien tous les 5 étages (palier pour reprendre), record et classement des joueurs (`/api/jeu/tour_classement`).
+
+### Carnet de saison, titres, Nouvelle partie+ et tutoriels (zone 1, étape 5)
+
+Comme Animone 2D, dans **Menu → Vie au village** :
+- **Carnet de saison** (`contenu/progression.json`, `source/progression.h`) : chaque mois, missions, médailles, quêtes et
+  combats donnent des points ; les paliers donnent objets, pièces ou titres.
+- **Titres** : gagnés par les médailles, la Ligue, le carnet ; celui qu'on porte s'affiche au-dessus de son nom chez les autres joueurs.
+- **Nouvelle partie+** : après la Ligue, on recommence l'histoire avec un nouveau compagnon, en gardant ses Animones (réserve),
+  son sac, ses médailles et son Animodex ; sauvages et dresseurs ont plus de niveaux.
+- **Tutoriels** (`contenu/tutoriels.json`, `source/tutos.h`) : des quêtes qui commencent et finissent seules, notées dans le carnet,
+  avec un bandeau pour l'étape en cours ; Options → Tutoriels pour les couper.

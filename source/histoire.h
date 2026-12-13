@@ -6,17 +6,23 @@
 static void tourGardienBattu(void); static void tourVeilleur(Habitant *h);   /* tour.h */
 
 /* ---------------------------------------------------------------- les quêtes (contenu/quetes.json, copié par tools/copier_histoire.py) */
-enum { QO_DRAPEAU, QO_OBJET, QO_ATTRAPER, QO_ESPECES };
+enum { QO_DRAPEAU, QO_OBJET, QO_ATTRAPER, QO_ESPECES, QO_COMPTEUR };   /* compteur : compter() / cptVal() de succes.h (les tutoriels) */
 typedef struct { int type, nombre; char id[48], texte[160], carte[40]; } EtapeQ;
-typedef struct { char id[32], nom[64], desc[420], apres[32], recObjet[40], recDrap[48]; int recArgent, prendre, net; EtapeQ et[20]; } Quete;
+typedef struct { char id[32], nom[64], desc[420], apres[32], recObjet[40], recDrap[48]; int recArgent, prendre, net, tuto; EtapeQ et[20]; } Quete;   /* tuto : 1 + le tutoriel (tutos.h) */
+/* un tutoriel (contenu/tutoriels.json, comme Animone 2D) : une quête qui commence et finit toute seule */
+#define MAXTUTOS 40
+typedef struct { char qui[40], si[200], debut[300], fin[300], cadeau[40], aide[20][200]; } Tuto;
+static Tuto TUTO[MAXTUTOS]; static int NTUTO;
+static struct { int actif, max, bandeau, passer, pause; char qui[40]; } TUTOR = {1, 3, 1, 1, 4, "Professeur Tilleul"};
+static int cptVal(const char *quoi);   /* succes.h */
 static Quete *QU; static int NQU = -1;
 typedef struct { char id[24], nom[32], ville[32]; int region; V3 couleur, couleur2; } Badge;
 static Badge BADGES[24]; static int NBADGES;
 
 static void etapeLire(EtapeQ *e, cJSON *o, const char *carte) {
     const char *t = jstr(o, "type", "drapeau");
-    e->type = !strcmp(t, "objet") ? QO_OBJET : !strcmp(t, "attraper") ? QO_ATTRAPER : !strcmp(t, "especes") ? QO_ESPECES : QO_DRAPEAU;
-    snprintf(e->id, sizeof e->id, "%s", jstr(o, e->type == QO_OBJET ? "objet" : e->type == QO_ATTRAPER ? "espece" : "drapeau", ""));
+    e->type = !strcmp(t, "objet") ? QO_OBJET : !strcmp(t, "attraper") ? QO_ATTRAPER : !strcmp(t, "especes") ? QO_ESPECES : !strcmp(t, "compteur") ? QO_COMPTEUR : QO_DRAPEAU;
+    snprintf(e->id, sizeof e->id, "%s", jstr(o, e->type == QO_OBJET ? "objet" : e->type == QO_ATTRAPER ? "espece" : e->type == QO_COMPTEUR ? "compteur" : "drapeau", ""));
     e->nombre = (int)jnum(o, "nombre", 1);
     snprintf(e->texte, sizeof e->texte, "%s", jstr(o, "texte", ""));
     snprintf(e->carte, sizeof e->carte, "%s", jstr(o, "carte", carte));
@@ -25,7 +31,8 @@ static void histoireCharger(void) {
     if (NQU >= 0) return;
     NQU = 0;
     cJSON *j = lireJSON("quetes.json"), *q;
-    int n = cJSON_GetArraySize(cJSON_GetObjectItem(j, "quetes"));
+    cJSON *jt = lireJSON("tutoriels.json");      /* les tutoriels sont des quêtes aussi (après celles de l'histoire) */
+    int n = cJSON_GetArraySize(cJSON_GetObjectItem(j, "quetes")) + cJSON_GetArraySize(cJSON_GetObjectItem(jt, "tutoriels"));
     QU = (Quete *)calloc(n > 0 ? (size_t)n : 1, sizeof(Quete));
     cJSON_ArrayForEach(q, cJSON_GetObjectItem(j, "quetes")) {
         Quete *u = &QU[NQU++];
@@ -39,6 +46,21 @@ static void histoireCharger(void) {
         if (!u->net && cJSON_GetObjectItem(q, "objectif")) etapeLire(&u->et[u->net++], cJSON_GetObjectItem(q, "objectif"), jstr(q, "carte", ""));
     }
     cJSON_Delete(j);
+    cJSON *rg = cJSON_GetObjectItem(jt, "reglages");
+    if (rg) { TUTOR.actif = !cJSON_IsFalse(cJSON_GetObjectItem(rg, "actif")); TUTOR.max = (int)jnum(rg, "en_meme_temps", 3); TUTOR.bandeau = !cJSON_IsFalse(cJSON_GetObjectItem(rg, "bandeau"));
+        TUTOR.passer = !cJSON_IsFalse(cJSON_GetObjectItem(rg, "passer")); TUTOR.pause = (int)jnum(rg, "pause", 4); snprintf(TUTOR.qui, sizeof TUTOR.qui, "%s", jstr(rg, "qui", TUTOR.qui)); }
+    cJSON_ArrayForEach(q, cJSON_GetObjectItem(jt, "tutoriels")) if (NTUTO < MAXTUTOS) {
+        Quete *u = &QU[NQU++]; Tuto *t = &TUTO[NTUTO]; u->tuto = ++NTUTO;
+        snprintf(u->id, sizeof u->id, "%s", jstr(q, "id", "")); snprintf(u->nom, sizeof u->nom, "%s", jstr(q, "nom", u->id));
+        snprintf(u->desc, sizeof u->desc, "%s", jstr(q, "description", "")); snprintf(u->apres, sizeof u->apres, "%s", jstr(q, "apres", ""));
+        cJSON *r = cJSON_GetObjectItem(q, "recompense");
+        snprintf(u->recObjet, sizeof u->recObjet, "%s", jstr(r, "objet", "")); u->recArgent = (int)jnum(r, "argent", 0);
+        snprintf(t->qui, sizeof t->qui, "%s", jstr(q, "qui", "")); snprintf(t->debut, sizeof t->debut, "%s", jstr(q, "debut", ""));
+        snprintf(t->fin, sizeof t->fin, "%s", jstr(q, "fin", "")); snprintf(t->cadeau, sizeof t->cadeau, "%s", jstr(q, "cadeau", ""));
+        cJSON *si = cJSON_GetObjectItem(q, "si"); if (cJSON_IsObject(si)) { char *x = cJSON_PrintUnformatted(si); snprintf(t->si, sizeof t->si, "%s", x); free(x); }
+        cJSON *e; cJSON_ArrayForEach(e, cJSON_GetObjectItem(q, "etapes")) if (u->net < 20) { snprintf(t->aide[u->net], 200, "%s", jstr(e, "aide", "")); etapeLire(&u->et[u->net++], e, ""); }
+    }
+    cJSON_Delete(jt);
     j = lireJSON("badges.json");
     cJSON_ArrayForEach(q, cJSON_GetObjectItem(j, "badges")) if (NBADGES < 24) {
         Badge *b = &BADGES[NBADGES++];
@@ -66,10 +88,11 @@ static int queteAvance(const EtapeQ *e) {
     case QO_OBJET: return sacCompte(e->id);
     case QO_ATTRAPER: { int k = espIdx(e->id); return k >= 0 && P.attrapes[k]; }
     case QO_ESPECES: return nbAttrapes();
+    case QO_COMPTEUR: return cptVal(e->id);
     default: return aDrap(e->id);
     }
 }
-static int queteBut(const EtapeQ *e) { return e->type == QO_OBJET || e->type == QO_ESPECES ? e->nombre : 1; }
+static int queteBut(const EtapeQ *e) { return e->type == QO_OBJET || e->type == QO_ESPECES || e->type == QO_COMPTEUR ? e->nombre : 1; }
 static int queteEtape(const Quete *q) { for (int k = 0; k < q->net; k++) if (queteAvance(&q->et[k]) < queteBut(&q->et[k])) return k; return q->net; }
 /* 0 pas encore commencée, 1 en cours, 2 tout est fait (il reste à la rendre), 3 finie — comme Animone 2D */
 static int queteEtat(int i) {
@@ -84,6 +107,7 @@ static void queteTexteEtape(const Quete *q, int k, char *b, size_t n) {
     else if (e->type == QO_OBJET) snprintf(b, n, "Avoir %d x %s (tu en as %d)", e->nombre, objetNom(e->id), sacCompte(e->id));
     else if (e->type == QO_ATTRAPER) { int s = espIdx(e->id); snprintf(b, n, "Attraper %s", s >= 0 ? ESP[s].nom : e->id); }
     else if (e->type == QO_ESPECES) snprintf(b, n, "%d Animones différents (tu en as %d)", e->nombre, nbAttrapes());
+    else if (e->type == QO_COMPTEUR) snprintf(b, n, "%s : %d / %d", e->id, cptVal(e->id), e->nombre);
     else snprintf(b, n, "Voir ce que dit le carnet");
 }
 static void queteCommencer(int i) {
@@ -102,7 +126,7 @@ static int queteFinir(int i) {
     if (q->prendre) for (int e = 0; e < q->net; e++) if (q->et[e].type == QO_OBJET) donner(q->et[e].id, -q->et[e].nombre);
     char k[64], b[160]; snprintf(k, sizeof k, "quete:%s", q->id); oterDrap(k);
     snprintf(k, sizeof k, "quete:%s:finie", q->id); poserDrap(k);
-    snprintf(b, sizeof b, "Quête réussie : %s !", q->nom); dire(b); compter("quetes", 1);
+    snprintf(b, sizeof b, q->tuto ? "Tutoriel réussi : %s !" : "Quête réussie : %s !", q->nom); dire(b); if (!q->tuto) { saisonGagner("quete", 1); compter("quetes", 1); }
     if (q->recObjet[0]) { char id[40]; int n = lireDon(q->recObjet, id, sizeof id); donner(id, n); }
     if (q->recArgent > 0) { P.argent += q->recArgent; snprintf(b, sizeof b, "Et %d pièces !", q->recArgent); dire(b); }
     if (q->recDrap[0]) poserDrap(q->recDrap);
@@ -156,6 +180,8 @@ static int condRepl(const cJSON *si) {
         return !strcmp(e, "nouvelle") ? st == 0 && queteDispo(q) : !strcmp(e, "encours") ? st == 1 : !strcmp(e, "prete") ? st == 2 : !strcmp(e, "finie") ? st == 3 : 0;
     }
     if (!strcmp(t, "nuit")) return estNuit();
+    if (!strcmp(t, "visite")) { char k[72]; snprintf(k, sizeof k, "visite:%s", jstr(s, "carte", "")); return aDrap(k); }
+    if (!strcmp(t, "studio") || !strcmp(t, "talkie")) return 0;      /* le Studio photo et le talkie-walkie : pas encore dans Animone 3D */
     if (!strcmp(t, "jour")) return !estNuit();
     return !strcmp(t, "toujours");
 }

@@ -1,0 +1,151 @@
+{
+ "_aide": "Copie de contenu/progression.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "saison": {
+  "actif": 1,
+  "nom": "Carnet de saison",
+  "points": {
+   "mission": 10,
+   "semaine": 40,
+   "succes": 25,
+   "quete": 15,
+   "vaincre": 1,
+   "attraper": 2,
+   "jouer": 2,
+   "pecher": 1,
+   "cuisiner": 2,
+   "fabriquer": 2
+  },
+  "paliers": [
+   {
+    "points": 30,
+    "recompense": "super-bulle:3",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 70,
+    "recompense": "",
+    "argent": 500,
+    "titre": ""
+   },
+   {
+    "points": 120,
+    "recompense": "grande-baie:5",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 180,
+    "recompense": "bonbon-calin:2",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 250,
+    "recompense": "",
+    "argent": 1000,
+    "titre": ""
+   },
+   {
+    "points": 330,
+    "recompense": "hyper-bulle:3",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 420,
+    "recompense": "super-soin:3",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 520,
+    "recompense": "",
+    "argent": 1500,
+    "titre": ""
+   },
+   {
+    "points": 630,
+    "recompense": "bonbon-dore:1",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 750,
+    "recompense": "bulle-etoile:2",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 880,
+    "recompense": "",
+    "argent": 2500,
+    "titre": ""
+   },
+   {
+    "points": 1020,
+    "recompense": "soin-max:3",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 1170,
+    "recompense": "bulle-luxe:3",
+    "argent": 0,
+    "titre": ""
+   },
+   {
+    "points": 1330,
+    "recompense": "",
+    "argent": 4000,
+    "titre": ""
+   },
+   {
+    "points": 1500,
+    "recompense": "bulle-maitre:1",
+    "argent": 0,
+    "titre": "Fidèle de la saison"
+   }
+  ]
+ },
+ "semaine": {
+  "nombre": 3
+ },
+ "titres": [
+  {
+   "nom": "Champion de la Ligue",
+   "drapeau": "champion"
+  },
+  {
+   "nom": "Vainqueur du Baron",
+   "drapeau": "baron-battu"
+  },
+  {
+   "nom": "Champion de cartes",
+   "drapeau": "duel-champion"
+  },
+  {
+   "nom": "Gardien des Marées",
+   "drapeau": "maree-fin"
+  }
+ ],
+ "ngplus": {
+  "drapeau": "champion",
+  "niveauSauvage": 8,
+  "niveauDresseurs": 6,
+  "maximum": 5,
+  "garderArgent": 50,
+  "garder": [
+   "tenue:",
+   "succes:",
+   "titre:",
+   "ruban-",
+   "courrier:",
+   "diff:",
+   "maison-",
+   "tuto",
+   "terrain",
+   "zone-complete:"
+  ]
+ }
+}

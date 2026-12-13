@@ -213,7 +213,7 @@ static int equipeLire(const char *equipe, Mon *adv) {
         char *dp = strchr(t, ':'); int niv = dp ? atoi(dp + 1) : 5; if (dp) *dp = 0;
         char *e = t + strlen(t); while (e > t && e[-1] == ' ') *--e = 0;
         int esp = espIdx(t); if (esp < 0) continue;
-        adv[n++] = nouveauMon(esp, diffNiveau(niv < 1 ? 1 : niv > 100 ? 100 : niv));   /* la difficulté ajoute (ou ôte) des niveaux */
+        adv[n++] = nouveauMon(esp, diffNiveau((niv < 1 ? 1 : niv > 100 ? 100 : niv) + ngBonus(0)));   /* et la Nouvelle partie+ (progression.h) */   /* la difficulté ajoute (ou ôte) des niveaux */
     }
     return n;
 }

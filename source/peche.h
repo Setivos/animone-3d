@@ -58,7 +58,7 @@ static void pecheFin(int gagne, int tard) {
         sacAjouter(id, 1); char b[120]; snprintf(b, sizeof b, "Au bout de la ligne : %s !", objetNom(id)); dire(b); return;
     }
     M.versCombat = 1; M.fondu = 0; M.flash = .6f; RENC_MODE = PE.rare == 2 ? 1 : 0;      /* un rare bien ferré : plus souvent brillant */
-    combatDemarrer(PE.esp, diffNiveau(PE.niv));
+    combatDemarrer(PE.esp, diffNiveau(PE.niv + ngBonus(1)));
     RENC_MODE = 0;
 }
 /* chaque image : renvoie 1 tant qu'on pêche */

@@ -8,7 +8,7 @@
 
 #define EL_MAX 8          /* autres joueurs vus sur la carte */
 #define EL_TOUS 24        /* lignes de « Qui joue ? » */
-typedef struct { char id[12], nom[20], suit[32]; float x, z, angle; int marche, brillant, monture, tc; } ElRecu;
+typedef struct { char id[12], nom[20], suit[32], titre[40]; float x, z, angle; int marche, brillant, monture, tc; } ElRecu;
 typedef struct {
     ElRecu r; float x, z, angle, marcheT, vu; int ok;
     V3 suiv; float suivAngle; Lecteur lect;
@@ -114,7 +114,7 @@ static int elFil(void *u) {
                     snprintf(e->id, sizeof e->id, "%s", jstr(o, "id", "")); snprintf(e->nom, sizeof e->nom, "%s", jstr(o, "nom", "?"));
                     snprintf(e->suit, sizeof e->suit, "%s", jstr(o, "suit", ""));
                     e->x = (float)jnum(o, "x", 0); e->z = (float)jnum(o, "z", 0); e->angle = (float)jnum(o, "angle", 0);
-                    e->marche = (int)jnum(o, "marche", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; e->monture = (int)jnum(o, "monture", 0);
+                    e->marche = (int)jnum(o, "marche", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); e->monture = (int)jnum(o, "monture", 0);
                 }
                 cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "tous")) if (EL.ntous < EL_TOUS) {
                     snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", "")); EL.ntous++;
@@ -182,6 +182,7 @@ static void enligneMaj(float dt) {
         cJSON_AddStringToObject(j, "carte", C.id); cJSON_AddStringToObject(j, "lieu", C.nom);
         cJSON_AddNumberToObject(j, "x", roundf(M.x * 100) / 100); cJSON_AddNumberToObject(j, "z", roundf(M.z * 100) / 100);
         cJSON_AddNumberToObject(j, "angle", roundf(M.angle * 100) / 100); cJSON_AddNumberToObject(j, "marche", M.vitesse > 0.1f);
+        if (P.titre[0]) cJSON_AddStringToObject(j, "titre", P.titre);         /* le titre porté (progression.h) */
         if (P.n && !M.monture && !M.surf) { cJSON_AddStringToObject(j, "suit", ESP[P.equipe[t].esp].id); if (P.equipe[t].brillant) cJSON_AddNumberToObject(j, "brillant", 1);
             if (P.equipe[t].teinte) cJSON_AddNumberToObject(j, "tc", P.equipe[t].teinte); }
         char *s = cJSON_PrintUnformatted(j); cJSON_Delete(j);
@@ -248,6 +249,8 @@ static void enligneDessiner2D(void) {
         float w = largeurTexte(a->r.nom, 19 * ECH) + 22 * ECH;
         rectR(x - w / 2, y - 30 * ECH, w, 28 * ECH, 14 * ECH, C4(0x2a2438, .8f));
         texteC(a->r.nom, x, y - 27 * ECH, 19 * ECH, C4(0xffffff, 1));
+        if (a->r.titre[0]) { float tw = largeurTexte(a->r.titre, 15 * ECH) + 18 * ECH;          /* son titre, au-dessus du nom */
+            rectR(x - tw / 2, y - 56 * ECH, tw, 24 * ECH, 12 * ECH, C4(0xffe9a8, .95f)); texteC(a->r.titre, x, y - 53 * ECH, 15 * ECH, C4(0x7a4a10, 1)); }
     }
     if (MN.page || M.nlignes) return;
     char b[80];                                     /* en haut à gauche : en ligne, et combien de joueurs */

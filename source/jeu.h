@@ -199,6 +199,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
 static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
+static void saisonGagner(const char *pourquoi, int n); static int ngBonus(int sauvage);   /* progression.h */
 static float calMult(const char *sorte); static float feteMult(const char *sorte); static int prixBoutique(const char *id);   /* fetes.h */
 static void succesSauver(cJSON *r); static void succesChargerPartie(cJSON *r);   /* succes.h */
 static void compter(const char *quoi, int n); static void missionEvent(int sorte, const char *quoi, int n);

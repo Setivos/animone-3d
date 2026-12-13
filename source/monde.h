@@ -21,7 +21,7 @@ static struct {
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
-       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES,     /* la vie au village (vie.h) */
+       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES,     /* la vie au village (vie.h) */
        PG_GRAINES, PG_CADEAU };                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
@@ -48,6 +48,8 @@ static void vieDessiner3D(void); static void vieDessiner2D(void); static int vie
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
 static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
 static int missionsMaj(void); static void missionsDessiner2D(void); static int missionsActif(void); static void succesVerifier(void);   /* succes.h */
+static void progressionMaj(void);   /* progression.h */
+static void tutoMaj(float dt); static void tutoDessiner2D(void);   /* tutos.h */
 static void fetesMaj(float dt); static void feteDessiner2D(void); static void feteRencontre(int *esp);   /* fetes.h */
 static int raidMaj(void); static void raidDessiner2D(void); static int raidActif(void);   /* raid.h */
 static void tourAvantCarte(const char *carte); static void tourApresCarte(void); static void tourDessiner3D(void);   /* tour.h */
@@ -144,7 +146,7 @@ static int tirerRencontre(int mode, int *esp, int *niv) {
 static int lancerRencontre(int mode) {
     int esp, niv; if (!tirerRencontre(mode, &esp, &niv)) return 0;
     M.versCombat = 1; M.fondu = 0; M.flash = 0.6f; RENC_MODE = mode;
-    combatDemarrer(esp, diffNiveau(niv));      /* la difficulté ajoute (ou ôte) des niveaux */
+    combatDemarrer(esp, diffNiveau(niv + ngBonus(1)));      /* la difficulté ajoute (ou ôte) des niveaux ; la Nouvelle partie+ aussi */
     RENC_MODE = 0;
     return 1;
 }
@@ -204,6 +206,8 @@ static void mondeMaj(float dt) {
     if (raidMaj()) return;           /* le portail du raid (raid.h) */
     fetesMaj(dt);                    /* le cadeau de la fête, les événements du calendrier (fetes.h) */
     succesVerifier();                /* une médaille atteinte ? (succes.h) */
+    progressionMaj();                /* les titres donnés par un drapeau (progression.h) */
+    tutoMaj(dt);                     /* les tutoriels commencent et finissent tout seuls (tutos.h) */
     if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
@@ -348,5 +352,6 @@ static void mondeDessiner2D(void) {
     albumDessiner2D();
     missionsDessiner2D();
     raidDessiner2D();
+    tutoDessiner2D();
 }
 #include "promeneurs.h"

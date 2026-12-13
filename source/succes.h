@@ -23,10 +23,10 @@ static int nbAttrapesTous(void) { int n = 0; for (int i = 0; i < NESP; i++) n +=
 static int nbVusTous(void) { int n = 0; for (int i = 0; i < NESP; i++) n += P.vus[i] != 0; return n; }
 static int cptVal(const char *quoi) {
     for (int k = 0; k < MI_N; k++) if (!strcmp(quoi, MI_NOMS[k])) return P.st[k];
-    if (!strcmp(quoi, "terrain")) return P.terrain > 0;
-    if (!strcmp(quoi, "champs")) return P.champs;
-    if (!strcmp(quoi, "ranch") || !strcmp(quoi, "enclos")) { int v = quoi[0] == 'r' ? 1 : 2, n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == v) n++; return n; }
     if (!strcmp(quoi, "missions")) return P.misReussies;
+    if (!strcmp(quoi, "terrain")) return P.terrain > 0;                       /* ce qui se lit dans la partie (comme Animone 2D) */
+    if (!strcmp(quoi, "champs")) return P.terrain > 0 ? mesChamps() : 0;
+    if (!strcmp(quoi, "ranch") || !strcmp(quoi, "enclos")) { int v = quoi[0] == 'r' ? 1 : 2, n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == v) n++; return n; }
     if (!strcmp(quoi, "equipe")) return P.n;
     for (int i = 0; i < P.ncpt; i++) if (!strcmp(P.cpt[i].id, quoi)) return P.cpt[i].n;
     return 0;
@@ -96,6 +96,7 @@ static void missionAvance(MisSlot *L, int nl, int sorte, const char *quoi, int n
 /* quelque chose s'est passé (quoi : les types de l'Animone, l'objet…) : les compteurs et les missions avancent */
 static void missionEvent(int sorte, const char *quoi, int n) {
     if (sorte >= 0 && sorte < MI_N) P.st[sorte] += n;
+    if (sorte == MI_VAINCRE) saisonGagner("vaincre", n); else if (sorte == MI_ATTRAPER) saisonGagner("attraper", n);   /* le carnet de saison (progression.h) */
     missionsDuJour();
     missionAvance(P.mis, P.nmis, sorte, quoi, n, 0);
     missionAvance(P.misS, P.nmisS, sorte, quoi, n, 1);
@@ -126,7 +127,7 @@ static void missionRecompense(int k) {
     L[k].fait = 1; size_t l = (size_t)snprintf(MIS.msg, sizeof MIS.msg, "Bravo ! ");
     if (MOD[m].recompense[0]) { char id[40]; int q = lireDon(MOD[m].recompense, id, sizeof id); if (objetDe(id)) { sacAjouter(id, q); l += (size_t)snprintf(MIS.msg + l, sizeof MIS.msg - l, "%d x %s ", q, objetNom(id)); } }
     if (MOD[m].argent > 0) { P.argent += MOD[m].argent; snprintf(MIS.msg + l, sizeof MIS.msg - l, "%s%d pièces", MOD[m].recompense[0] ? "et " : "", MOD[m].argent); }
-    P.misReussies++; compter(MIS.ong ? "missions-semaine" : "missions-jour", 1);
+    P.misReussies++; saisonGagner(MIS.ong ? "semaine" : "mission", 1); compter(MIS.ong ? "missions-semaine" : "missions-jour", 1);
     sauvegarder();
 }
 static float misCarteY(int k) { return 170.f + k * 130; }
@@ -250,7 +251,7 @@ static void succesVerifier(void) {
         if (s->argent > 0) P.argent += s->argent;
         if (s->titre[0]) { char tt[64]; snprintf(tt, sizeof tt, "titre:%s", s->titre); poserDrap(tt); }
         char b[200]; snprintf(b, sizeof b, s->titre[0] ? "Médaille « %s » ! Nouveau titre : %s" : "Médaille « %s » !", s->nom, s->titre);
-        infoBreve(b); sauvegarder(); return;
+        saisonGagner("succes", 1); infoBreve(b); sauvegarder(); return;
     }
 }
 /* la page des médailles (Menu → Vie au village → Médailles) : une ligne par médaille, sa progression à droite */

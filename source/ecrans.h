@@ -22,7 +22,9 @@ static void commencer(int esp) {
     carteCharger(carte);
     mondeEntrer(carte, C.aDepart ? C.departX : C.L / 2.f, C.aDepart ? C.departZ : C.H / 2.f);
     cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(d, "texte")) if (cJSON_IsString(t)) dire(t->valuestring);
-    P.x = M.x; P.z = M.z; sauvegarder();
+    P.x = M.x; P.z = M.z;
+    ngReprendre();         /* une Nouvelle partie+ : on reprend tout le reste de l'ancienne partie (progression.h) */
+    sauvegarder();
 }
 /* la partie P vient d'être chargée (sauvegarde locale ou du NAS) : on y retourne */
 static void continuerMonde(void) {

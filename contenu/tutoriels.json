@@ -1,0 +1,499 @@
+{
+ "_aide": "Copie de contenu/tutoriels.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "reglages": {
+  "actif": true,
+  "en_meme_temps": 3,
+  "bandeau": true,
+  "passer": true,
+  "pause": 4,
+  "qui": "Professeur Tilleul"
+ },
+ "tutoriels": [
+  {
+   "id": "tuto-premiers-pas",
+   "nom": "Premiers pas",
+   "description": "Le Professeur Tilleul te montre le menu : ton carnet, la carte du monde et les câlins à ton Animone.",
+   "debut": "Te voilà avec ton premier Animone ! Je vais te montrer deux ou trois choses, pas à pas.",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-carnet",
+     "nombre": 1,
+     "texte": "Ouvrir ton carnet",
+     "aide": "Ouvre le menu (bouton Menu, ou + sur la Switch), puis Carnet : tes quêtes et tes tutoriels y sont notés."
+    },
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-carte",
+     "nombre": 1,
+     "texte": "Regarder la carte du monde",
+     "aide": "Menu → Carte : elle montre où tu es et les Animones de chaque zone."
+    },
+    {
+     "type": "compteur",
+     "compteur": "calin",
+     "nombre": 1,
+     "texte": "Faire un câlin à ton Animone",
+     "aide": "Menu → Équipe → choisis ton Animone → Câlin : caresse-le, brosse-le. Un Animone ami est plus fort !"
+    }
+   ],
+   "fin": "Parfait ! Ton carnet te dira toujours quoi faire ensuite.",
+   "recompense": {
+    "objet": "biscuit-calin:3",
+    "argent": 200
+   }
+  },
+  {
+   "id": "tuto-amis",
+   "nom": "Se faire des amis",
+   "apres": "tuto-premiers-pas",
+   "description": "Gagner un combat et attraper son premier Animone sauvage.",
+   "debut": "Dans les hautes herbes, des Animones sauvages t'attendent. Affaiblis-en un, puis lance une Bulle !",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "vaincre",
+     "nombre": 1,
+     "texte": "Gagner un combat",
+     "aide": "Marche dans les hautes herbes de la route au sud du bourg : un Animone sauvage va surgir."
+    },
+    {
+     "type": "compteur",
+     "compteur": "attraper",
+     "nombre": 1,
+     "texte": "Attraper un Animone",
+     "aide": "En combat : baisse ses PV, puis Sac → Bulle. Plus il est fatigué, plus c'est facile."
+    }
+   ],
+   "fin": "Bravo, ton équipe s'agrandit ! Tiens, des Bulles pour la suite.",
+   "recompense": {
+    "objet": "bulle:5",
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-cartes",
+   "nom": "Le Duel d'Animones",
+   "apres": "tuto-amis",
+   "description": "Le jeu de cartes : son deck, un duel d'entraînement, puis une vraie victoire.",
+   "debut": "Tu connais le Duel d'Animones ? Un jeu de cartes que tout le monde adore. Ton premier deck t'attend dans le menu !",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-cartes",
+     "nombre": 1,
+     "texte": "Ouvrir les Cartes",
+     "aide": "Menu → Plus → Collection → Cartes : tu y reçois ton premier deck de 20 cartes."
+    },
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-deck",
+     "nombre": 1,
+     "texte": "Regarder ton deck",
+     "aide": "Dans les Cartes, choisis Deck : ce sont les cartes que tu joues. Tu pourras le changer avec tes nouvelles cartes."
+    },
+    {
+     "type": "compteur",
+     "compteur": "duel-joue",
+     "nombre": 1,
+     "texte": "Jouer un duel",
+     "aide": "Cartes → Entraînement, ou parle au Joueur de cartes Théo, au bourg. Pose un Animone par tour : l'énergie monte de 2 à chaque tour."
+    },
+    {
+     "type": "compteur",
+     "compteur": "duel-gagne",
+     "nombre": 1,
+     "texte": "Gagner un duel",
+     "aide": "Utilise les types : une attaque x2 fait très mal ! Les Règles sont expliquées dans le menu des Cartes."
+    }
+   ],
+   "fin": "Quel duel ! Chaque ville a son joueur de cartes et son champion. Tiens, de quoi t'offrir un booster.",
+   "recompense": {
+    "argent": 400
+   }
+  },
+  {
+   "id": "tuto-booster",
+   "nom": "Ouvrir un booster",
+   "apres": "tuto-cartes",
+   "description": "Acheter un booster et le déchirer : 5 cartes, peut-être une brillante !",
+   "debut": "Pour de nouvelles cartes, rien de tel qu'un booster !",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "booster",
+     "nombre": 1,
+     "texte": "Ouvrir un booster",
+     "aide": "Cartes → Magasin, ou chez le marchand de la boutique. Un booster Standard coûte 300 pièces. Retourne les cartes une par une !"
+    }
+   ],
+   "fin": "Les nouvelles cartes vont dans ton classeur. Un classeur complet donne une récompense !",
+   "recompense": {
+    "argent": 200
+   }
+  },
+  {
+   "id": "tuto-missions",
+   "nom": "Les missions du jour",
+   "apres": "tuto-amis",
+   "description": "Le tableau du bourg propose 3 petites missions chaque jour, avec une récompense.",
+   "debut": "Chaque jour, le tableau des missions du bourg propose trois petits défis. Va voir !",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-missions",
+     "nombre": 1,
+     "texte": "Lire le tableau des missions",
+     "aide": "Le grand tableau en bois au milieu de Bourg-Trèfle : approche-toi et appuie sur A."
+    },
+    {
+     "type": "compteur",
+     "compteur": "missions",
+     "nombre": 1,
+     "texte": "Réussir une mission du jour",
+     "aide": "Fais ce que dit une mission, puis retourne au tableau chercher ta récompense."
+    }
+   ],
+   "fin": "Reviens chaque jour : les missions changent !",
+   "recompense": {
+    "objet": "super-bulle:3",
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-ranch",
+   "nom": "Le Ranch des Prés",
+   "qui": "Fermière Margot",
+   "si": {
+    "type": "visite",
+    "carte": "ranch"
+   },
+   "description": "Installer un Animone de la réserve au ranch : il y grandit, trouve des objets et produit parfois quelque chose.",
+   "debut": "Bienvenue au ranch ! Tes Animones de la réserve peuvent vivre ici : ils grandissent même quand tu n'es pas là.",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-ranch",
+     "nombre": 1,
+     "texte": "Parler à la Fermière Margot",
+     "aide": "Parle-moi : je t'ouvre le ranch."
+    },
+    {
+     "type": "compteur",
+     "compteur": "ranch-placer",
+     "nombre": 1,
+     "texte": "Installer un Animone au ranch",
+     "aide": "Choisis un Animone de ta réserve, puis appuie pour l'installer. (Pas de réserve ? Menu → Équipe → Réserve pour y ranger un Animone.)"
+    },
+    {
+     "type": "compteur",
+     "compteur": "ranch-produit",
+     "nombre": 1,
+     "texte": "Ramasser ce qu'ils ont produit",
+     "aide": "Certains Animones produisent (laine, miel, perles...). Reviens me voir plus tard pour ramasser : plus ils sont amis, plus ça va vite."
+    }
+   ],
+   "fin": "Tes Animones sont heureux ici ! Leurs produits servent à l'établi.",
+   "recompense": {
+    "objet": "biscuit-calin:3",
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-cuisine",
+   "nom": "Aux fourneaux",
+   "apres": "tuto-amis",
+   "qui": "Mamie Rose",
+   "description": "Cuisiner un plat à la cuisinière : il soigne ou donne un bonus pour quelques minutes.",
+   "debut": "Mon petit, viens donc cuisiner avec moi ! Avec 3 Baies Douces, on fait une délicieuse tarte.",
+   "cadeau": "baie-douce:3",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-cuisine",
+     "nombre": 1,
+     "texte": "Ouvrir une cuisinière",
+     "aide": "Chez Mamie Rose (la maison au toit rouge du bourg), approche-toi de la cuisinière et appuie sur A."
+    },
+    {
+     "type": "compteur",
+     "compteur": "cuisiner",
+     "nombre": 1,
+     "texte": "Cuisiner un plat",
+     "aide": "Choisis la Tarte aux baies (3 Baies Douces). Mange-la depuis le Sac : son bonus dure quelques minutes."
+    }
+   ],
+   "fin": "Mmm, ça sent bon ! Plus tu cuisines, plus tu débloques de recettes (Menu → Compétences).",
+   "recompense": {
+    "objet": "baie-douce:3",
+    "argent": 200
+   }
+  },
+  {
+   "id": "tuto-peche",
+   "nom": "La pêche",
+   "apres": "tuto-amis",
+   "description": "Lancer sa ligne face à l'eau et ferrer au bon moment.",
+   "debut": "Tu savais qu'on peut pêcher ? Il suffit d'un peu d'eau et de patience.",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "pecher",
+     "nombre": 1,
+     "texte": "Pêcher une fois",
+     "aide": "Mets-toi face à l'eau (la mare du bourg) et appuie sur A. Quand ça mord, appuie vite, puis quand l'aiguille est dans le vert."
+    }
+   ],
+   "fin": "Belle prise ! Certains Animones ne se trouvent qu'à la pêche.",
+   "recompense": {
+    "objet": "baie-douce:3",
+    "argent": 150
+   }
+  },
+  {
+   "id": "tuto-studio",
+   "nom": "Le Studio photo",
+   "apres": "tuto-booster",
+   "si": {
+    "type": "studio"
+   },
+   "description": "Transformer un de ses Animones en carte du Duel.",
+   "debut": "Et si ton Animone devenait une carte ? Le Studio photo fait ça très bien.",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-aventures",
+     "nombre": 1,
+     "texte": "Ouvrir les Aventures",
+     "aide": "Menu → Plus → Village → Aventures."
+    },
+    {
+     "type": "compteur",
+     "compteur": "carte-photo",
+     "nombre": 1,
+     "texte": "Faire une carte au Studio photo",
+     "aide": "Aventures → Studio photo (cartes) → Photographier : choisis un Animone, regarde l'aperçu, puis Clic !"
+    }
+   ],
+   "fin": "Ta carte est dans ta collection. Tu peux l'échanger ou la jouer contre un ami !",
+   "recompense": {
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-village",
+   "nom": "Le Village des Joueurs",
+   "qui": "Hortense",
+   "si": {
+    "type": "visite",
+    "carte": "village-joueurs"
+   },
+   "description": "Choisir son terrain : une maison, un jardin, un établi et un enclos.",
+   "debut": "Bienvenue au Village des Joueurs ! Chaque terrain a sa maison, son jardin, son établi et son enclos. Choisis le tien !",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "terrain",
+     "nombre": 1,
+     "texte": "Choisir ton terrain",
+     "aide": "Les panneaux « Terrain » devant chaque maison : un terrain libre ? Lis son panneau et prends-le."
+    },
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-panneau",
+     "nombre": 1,
+     "texte": "Lire le panneau de ton terrain",
+     "aide": "Le panneau de ton terrain change la façade et agrandit le jardin."
+    }
+   ],
+   "fin": "C'est chez toi ! Entre par ta porte : ta maison se décore.",
+   "recompense": {
+    "objet": "graine-baie:3",
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-jardin",
+   "nom": "Le jardin",
+   "apres": "tuto-village",
+   "qui": "Hortense",
+   "description": "Planter, arroser et récolter dans les parcelles de son terrain.",
+   "debut": "Un jardin, ça se soigne ! Voilà quelques graines pour commencer.",
+   "cadeau": "graine-baie:2",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "planter",
+     "nombre": 1,
+     "texte": "Planter une graine",
+     "aide": "Marche sur une parcelle de ton terrain (elle est surlignée) et appuie sur A : choisis une graine. Les graines se vendent chez Capucine."
+    },
+    {
+     "type": "compteur",
+     "compteur": "arroser",
+     "nombre": 1,
+     "texte": "Arroser une plante",
+     "aide": "Une plante qui a soif s'arrose avec A, ou en marchant dessus. La pluie le fait toute seule !"
+    },
+    {
+     "type": "compteur",
+     "compteur": "recolte-jardin",
+     "nombre": 1,
+     "texte": "Faire ta première récolte",
+     "aide": "Arrose à chaque étape. Une Baie pousse en 20 minutes environ (même jeu éteint). Les saisons comptent : regarde ce qui pousse maintenant."
+    }
+   ],
+   "fin": "Ta première récolte ! Avec tes récoltes, on cuisine et on fabrique à l'établi.",
+   "recompense": {
+    "objet": "graine-grande-baie:2",
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-etabli",
+   "nom": "L'établi",
+   "apres": "tuto-village",
+   "qui": "Hortense",
+   "description": "Fabriquer ses propres Bulles à l'établi de son terrain.",
+   "debut": "Ton terrain a un établi : on y fabrique des Bulles avec ce qu'on récolte. Tiens, du coton pour ta première !",
+   "cadeau": "coton:2",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-etabli",
+     "nombre": 1,
+     "texte": "Ouvrir ton établi",
+     "aide": "L'établi est à côté de ta maison, sur ton terrain : approche-toi et appuie sur A."
+    },
+    {
+     "type": "compteur",
+     "compteur": "fabriquer",
+     "nombre": 1,
+     "texte": "Fabriquer une Bulle",
+     "aide": "Choisis la Bulle (1 Coton + 1 Baie Douce). Ton niveau d'Artisanat débloque d'autres recettes : Super Bulle, Bulles de type..."
+    }
+   ],
+   "fin": "Bien joué, artisan ! Menu → Compétences montre ton niveau d'Artisanat.",
+   "recompense": {
+    "objet": "coton:3",
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-maison",
+   "nom": "Décorer sa maison",
+   "apres": "tuto-village",
+   "description": "Poser un meuble dans sa maison (ou dehors, sur son terrain).",
+   "debut": "Une maison vide, c'est triste ! Voilà de quoi la rendre douillette.",
+   "cadeau": "meuble-plante:1",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "meuble",
+     "nombre": 1,
+     "texte": "Poser un meuble",
+     "aide": "Entre chez toi, puis Menu → Plus → Village → Décorer : choisis le meuble et la case. Capucine vend d'autres meubles."
+    }
+   ],
+   "fin": "C'est joli chez toi ! Dans Décorer, tu peux aussi changer les sols et les murs.",
+   "recompense": {
+    "argent": 300
+   }
+  },
+  {
+   "id": "tuto-enclos",
+   "nom": "L'enclos et les jardiniers",
+   "apres": "tuto-jardin",
+   "qui": "Hortense",
+   "description": "Trois Animones préférés dans son enclos : ils produisent, et les Feuille et Onde s'occupent du jardin.",
+   "debut": "Ton enclos peut accueillir tes Animones préférés. Les Animones Feuille et Onde y deviennent même jardiniers !",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "enclos-placer",
+     "nombre": 1,
+     "texte": "Installer un Animone dans ton enclos",
+     "aide": "Approche-toi du portillon de ton enclos et appuie sur A, puis choisis un Animone de ta réserve."
+    }
+   ],
+   "fin": "Tes jardiniers arrosent, récoltent et replantent pour toi, même quand tu ne joues pas !",
+   "recompense": {
+    "objet": "biscuit-calin:3",
+    "argent": 200
+   }
+  },
+  {
+   "id": "tuto-progres",
+   "nom": "Compétences et collections",
+   "apres": "tuto-etabli",
+   "description": "Où voir ses compétences (artisanat, cuisine, jardinage...) et ses collections.",
+   "debut": "Tout ce que tu fais te fait progresser. Regarde !",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-competences",
+     "nombre": 1,
+     "texte": "Ouvrir les Compétences",
+     "aide": "Menu → Plus → Village → Compétences : Artisanat, Cuisine, Jardinage, Élevage, Pêche, Exploration."
+    },
+    {
+     "type": "compteur",
+     "compteur": "ouvrir-collections",
+     "nombre": 1,
+     "texte": "Ouvrir les Collections",
+     "aide": "Menu → Plus → Collection → Collections : insectes, pierres, coquillages... ils brillent chaque jour sur les cartes."
+    }
+   ],
+   "fin": "Une collection complète donne une belle récompense !",
+   "recompense": {
+    "objet": "bonbon-dore:1",
+    "argent": 200
+   }
+  },
+  {
+   "id": "tuto-champs",
+   "nom": "Agrandir le jardin",
+   "apres": "tuto-jardin",
+   "qui": "Hortense",
+   "description": "Acheter de nouvelles parcelles au panneau de son terrain.",
+   "debut": "Ton jardin peut grandir : des lots de 4 parcelles s'achètent au panneau de ton terrain.",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "champs",
+     "nombre": 8,
+     "texte": "Avoir 8 parcelles",
+     "aide": "Panneau de ton terrain → Agrandir le jardin. Le premier lot coûte 50 000 pièces : combats, duels, marché... ça vient vite !"
+    }
+   ],
+   "fin": "Un grand jardin ! Tu peux continuer jusqu'à 20 parcelles.",
+   "recompense": {
+    "objet": "graine-grande-baie:4",
+    "argent": 1000
+   }
+  },
+  {
+   "id": "tuto-talkie",
+   "nom": "Le talkie-walkie",
+   "si": {
+    "type": "talkie"
+   },
+   "apres": "tuto-amis",
+   "description": "Envoyer un petit message vocal aux autres joueurs.",
+   "debut": "Le talkie-walkie est allumé ! Tu peux laisser un petit message vocal aux autres joueurs.",
+   "etapes": [
+    {
+     "type": "compteur",
+     "compteur": "talkie",
+     "nombre": 1,
+     "texte": "Envoyer un message vocal",
+     "aide": "D'abord : Options → Confort et accessibilité → Talkie-walkie → Tester le micro. Puis maintiens le bouton micro (L sur la Switch) pendant que tu parles, et lâche."
+    }
+   ],
+   "fin": "Message envoyé ! Options → Talkie-walkie permet de choisir à qui tu parles.",
+   "recompense": {
+    "argent": 200
+   }
+  }
+ ]
+}

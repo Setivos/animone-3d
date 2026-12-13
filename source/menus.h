@@ -114,8 +114,8 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[12]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Voyage rapide (pour tester)", "Retour"};
-#define NOPT 7
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Voyage rapide (pour tester)", "Retour"};
+#define NOPT 8
 static int nbVoyages(void) {
     if (!MN.cartes) { char *t = lireContenu("cartes/liste.json", NULL); MN.cartes = t ? cJSON_Parse(t) : cJSON_CreateArray(); free(t); }
     return cJSON_GetArraySize(MN.cartes);
@@ -214,11 +214,11 @@ static void menusMaj(float dt) {
         if (!IN.a) return;
         { int l[12]; menuListe(l);
         switch (l[MN.sel]) {
-        case MN_EQUIPE: pageOuvrir(PG_EQUIPE); break;
-        case MN_SAC: pageOuvrir(PG_SAC); break;
-        case MN_DEX: pageOuvrir(PG_DEX); break;
-        case MN_CARNET: MN.page = PG_AUCUNE; carnetOuvrir(); break;
-        case MN_CARTE: carteMondeOuvrir(); break;
+        case MN_EQUIPE: compter("ouvrir-equipe", 1); pageOuvrir(PG_EQUIPE); break;     /* les compteurs : pour les tutoriels (tutos.h) */
+        case MN_SAC: compter("ouvrir-sac", 1); pageOuvrir(PG_SAC); break;
+        case MN_DEX: compter("ouvrir-pedia", 1); pageOuvrir(PG_DEX); break;
+        case MN_CARNET: compter("ouvrir-carnet", 1); MN.page = PG_AUCUNE; carnetOuvrir(); break;
+        case MN_CARTE: compter("ouvrir-carte", 1); carteMondeOuvrir(); break;
         case MN_VIE: pageOuvrir(PG_VIE); break;
         case MN_DECORER: MN.page = PG_AUCUNE; decorOuvrir(); break;
         case MN_MONTURE: MN.page = PG_AUCUNE; montureBascule(); break;
@@ -277,7 +277,8 @@ static void menusMaj(float dt) {
         case 2: OPT.rencontres = !OPT.rencontres; break;
         case 3: OPT.inverser = !OPT.inverser; break;
         case 4: diffRegler((diffIdx() + DIFF_N + sens) % DIFF_N); break;      /* la difficulté (un drapeau de la partie) */
-        case 5: if (IN.a) pageOuvrir(PG_VOYAGE); return;
+        case 5: if (aDrap("tuto:non")) oterDrap("tuto:non"); else poserDrap("tuto:non"); break;   /* les tutoriels (tutos.h) : un drapeau de la partie */
+        case 6: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
         }
         optionsAppliquer(); optionsSauver();
@@ -286,7 +287,7 @@ static void menusMaj(float dt) {
         if (retour || IN.a) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_QUIJOUE); }
         return;
     case PG_VOYAGE:
-        if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = 5; return; }
+        if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = 6; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
         return;
     case PG_BOUTIQUE: {
@@ -454,13 +455,14 @@ static void menusDessiner(void) {
     case PG_OPTIONS: {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], "", ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", "", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
             "La vitesse des messages pendant les combats.", "Non : plus aucun Animone sauvage ne surgit des hautes herbes (pratique pour visiter).",
             "Le stick droit tourne la caméra dans l'autre sens.",
-            "Facile : on reçoit moins de dégâts et on gagne plus. Défi : des adversaires plus forts et un niveau maximum selon les badges.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
+            "Facile : on reçoit moins de dégâts et on gagne plus. Défi : des adversaires plus forts et un niveau maximum selon les badges.",
+            "Le Professeur Tilleul et les habitants t'expliquent le jeu pas à pas (notés dans ton carnet). Non : plus aucun nouveau tutoriel.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
         texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
