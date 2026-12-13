@@ -1,0 +1,667 @@
+{
+ "_aide": "Copie de contenu/vivant.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "caracteres": {
+  "actif": true,
+  "bonus": 10,
+  "liste": [
+   {
+    "id": "gourmand",
+    "nom": "Gourmand",
+    "plus": "pv",
+    "moins": "vit",
+    "aime": "friandise",
+    "repliques": [
+     "%s renifle ta poche : il sent une friandise !",
+     "%s se lèche les babines en pensant au goûter.",
+     "%s regarde les baies avec envie."
+    ]
+   },
+   {
+    "id": "peureux",
+    "nom": "Peureux",
+    "plus": "vit",
+    "moins": "atq",
+    "aime": "fuite",
+    "repliques": [
+     "%s se cache derrière toi... puis ressort, rassuré.",
+     "%s sursaute au moindre bruit.",
+     "%s te tient compagnie, tout près."
+    ]
+   },
+   {
+    "id": "fier",
+    "nom": "Fier",
+    "plus": "atq",
+    "moins": "def",
+    "aime": "victoire",
+    "repliques": [
+     "%s bombe le torse : il est sûr de gagner le prochain combat !",
+     "%s prend la pose. Il veut que tout le monde le voie.",
+     "%s marche devant, la tête haute."
+    ]
+   },
+   {
+    "id": "curieux",
+    "nom": "Curieux",
+    "plus": "vit",
+    "moins": "def",
+    "aime": "trouvaille",
+    "repliques": [
+     "%s fouille partout. Qu'est-ce qu'il a trouvé ?",
+     "%s regarde chaque fleur de très près.",
+     "%s veut aller voir ce qu'il y a là-bas !"
+    ]
+   },
+   {
+    "id": "calin",
+    "nom": "Câlin",
+    "plus": "pv",
+    "moins": "atq",
+    "aime": "calin",
+    "repliques": [
+     "%s se frotte contre ta jambe.",
+     "%s tend la tête pour une caresse.",
+     "%s ne te quitte pas d'une semelle."
+    ]
+   },
+   {
+    "id": "dormeur",
+    "nom": "Dormeur",
+    "plus": "def",
+    "moins": "vit",
+    "aime": "ranch",
+    "repliques": [
+     "%s bâille... Une petite sieste ?",
+     "%s s'est presque endormi en marchant !",
+     "%s rêve sûrement d'un bon coussin."
+    ]
+   },
+   {
+    "id": "taquin",
+    "nom": "Taquin",
+    "plus": "atq",
+    "moins": "pv",
+    "aime": "trouvaille",
+    "repliques": [
+     "%s t'a chipé ton chapeau ! Non, c'était pour rire.",
+     "%s fait des grimaces aux passants.",
+     "%s rit tout seul."
+    ]
+   },
+   {
+    "id": "calme",
+    "nom": "Calme",
+    "plus": "def",
+    "moins": "atq",
+    "aime": "calin",
+    "repliques": [
+     "%s regarde les nuages passer.",
+     "%s respire tranquillement.",
+     "%s n'est jamais pressé."
+    ]
+   },
+   {
+    "id": "hardi",
+    "nom": "Hardi",
+    "plus": "atq",
+    "moins": "vit",
+    "aime": "victoire",
+    "repliques": [
+     "%s cherche un adversaire à sa taille.",
+     "%s n'a peur de rien.",
+     "%s fonce le premier, comme toujours."
+    ]
+   },
+   {
+    "id": "malin",
+    "nom": "Malin",
+    "plus": "vit",
+    "moins": "pv",
+    "aime": "trouvaille",
+    "repliques": [
+     "%s a l'air de préparer un plan...",
+     "%s connaît un raccourci, il en est sûr.",
+     "%s te fait un clin d'œil."
+    ]
+   },
+   {
+    "id": "joueur",
+    "nom": "Joueur",
+    "plus": "vit",
+    "moins": "def",
+    "aime": "calin",
+    "repliques": [
+     "%s veut jouer à chat !",
+     "%s saute dans les flaques.",
+     "%s court en rond autour de toi."
+    ]
+   },
+   {
+    "id": "sage",
+    "nom": "Sage",
+    "plus": "def",
+    "moins": "atq",
+    "aime": "ranch",
+    "repliques": [
+     "%s écoute le vent, très sérieux.",
+     "%s a l'air de tout savoir.",
+     "%s hoche la tête doucement."
+    ]
+   },
+   {
+    "id": "reveur",
+    "nom": "Rêveur",
+    "plus": "pv",
+    "moins": "vit",
+    "aime": "ranch",
+    "repliques": [
+     "%s regarde les étoiles, même en plein jour.",
+     "%s pense à quelque chose de joli.",
+     "%s fredonne une petite chanson."
+    ]
+   },
+   {
+    "id": "vaillant",
+    "nom": "Vaillant",
+    "plus": "atq",
+    "moins": "def",
+    "aime": "victoire",
+    "repliques": [
+     "%s te protège, quoi qu'il arrive.",
+     "%s est prêt pour l'aventure !",
+     "%s ne lâche jamais rien."
+    ]
+   },
+   {
+    "id": "tetu",
+    "nom": "Têtu",
+    "plus": "pv",
+    "moins": "def",
+    "aime": "friandise",
+    "repliques": [
+     "%s refuse d'avancer... puis change d'avis.",
+     "%s n'en fait qu'à sa tête.",
+     "%s veut passer par là, et pas autrement."
+    ]
+   }
+  ]
+ },
+ "rubans": [
+  {
+   "id": "ligue",
+   "nom": "Champion de la Ligue",
+   "drapeau": "champion"
+  },
+  {
+   "id": "baron",
+   "nom": "A battu le Baron",
+   "drapeau": "baron-battu"
+  },
+  {
+   "id": "duel",
+   "nom": "Champion de cartes",
+   "drapeau": "duel-champion"
+  },
+  {
+   "id": "cent",
+   "nom": "100 victoires",
+   "victoires": 100
+  },
+  {
+   "id": "dix",
+   "nom": "10 victoires",
+   "victoires": 10
+  },
+  {
+   "id": "cinquante",
+   "nom": "50 victoires",
+   "victoires": 50
+  },
+  {
+   "id": "phare",
+   "nom": "Gardien du phare",
+   "drapeau": "phare-rallume"
+  },
+  {
+   "id": "batisseur",
+   "nom": "Bâtisseur du pont",
+   "drapeau": "chantier-pont-riviere"
+  }
+ ],
+ "evolutions": [
+  {
+   "espece": "fantochat",
+   "vers": "eclipsar",
+   "niveau": 32,
+   "condition": "nuit"
+  },
+  {
+   "espece": "chatonnet",
+   "vers": "lunaton",
+   "niveau": 20,
+   "condition": "caractere",
+   "valeur": "reveur"
+  },
+  {
+   "espece": "fleurette",
+   "vers": "solsticelle",
+   "niveau": 25,
+   "condition": "objet",
+   "valeur": "pierre-soleil"
+  },
+  {
+   "espece": "coquillou",
+   "vers": "crabidou",
+   "niveau": 18,
+   "condition": "pluie"
+  },
+  {
+   "espece": "chauvillon",
+   "vers": "zephyrelle",
+   "niveau": 22,
+   "condition": "amitie",
+   "valeur": "220"
+  },
+  {
+   "espece": "cascadoutre",
+   "vers": "ancrelame",
+   "niveau": 34,
+   "condition": "competence",
+   "valeur": "peche:3"
+  },
+  {
+   "espece": "gremlou",
+   "vers": "spectrorbe",
+   "niveau": 32,
+   "condition": "carte",
+   "valeur": "gorges-electriques"
+  },
+  {
+   "espece": "lucioly",
+   "vers": "lampionne",
+   "niveau": 15,
+   "condition": "neige"
+  }
+ ],
+ "eveil": {
+  "actif": true,
+  "amitie": 255,
+  "tours": 3,
+  "bonus": 30,
+  "puissance": 110
+ },
+ "meteoCombat": {
+  "actif": true,
+  "meteos": [
+   {
+    "id": "pluie",
+    "texte": "Il pleut : les attaques Onde sont plus fortes, les Flamme plus faibles.",
+    "multiplicateurs": {
+     "onde": 1.3,
+     "flamme": 0.7
+    }
+   },
+   {
+    "id": "neige",
+    "texte": "Il neige : le froid pique un peu chaque tour (sauf les Caillou et les Métal).",
+    "multiplicateurs": {},
+    "degats": 6.25,
+    "immunes": [
+     "caillou",
+     "metal"
+    ]
+   },
+   {
+    "id": "orage",
+    "texte": "L'orage gronde : les attaques Étincelle sont plus fortes.",
+    "multiplicateurs": {
+     "etincelle": 1.3
+    }
+   },
+   {
+    "id": "soleil",
+    "texte": "Grand soleil : les attaques Flamme sont plus fortes, les Onde plus faibles.",
+    "multiplicateurs": {
+     "flamme": 1.3,
+     "onde": 0.7
+    }
+   }
+  ]
+ },
+ "apprivoisement": {
+  "actif": true,
+  "confiance": 100,
+  "amitie": 100,
+  "gouts": {
+   "chatonnet": "biscuit-calin",
+   "abeillette": "miel-dore",
+   "bulloutre": "perle-nacree",
+   "braisou": "braise-vive",
+   "lucioly": "eclat-energie",
+   "goutelette": "goutte-rosee",
+   "bambouli": "tige-bambou",
+   "chenilou": "fil-soie",
+   "tanukipon": "mochi-sakura"
+  },
+  "goutsTypes": {
+   "feuille": "baie-douce",
+   "douceur": "biscuit-calin",
+   "flamme": "tarte-baies",
+   "onde": "perle-nacree",
+   "brise": "nectar",
+   "caillou": "sable-dore",
+   "etincelle": "eclat-energie",
+   "metal": "ferraille",
+   "ombre": "poudre-ombre"
+  },
+  "seulement": [
+   "tanukipon"
+  ]
+ },
+ "styles": {
+  "defaut": "normal",
+  "champions": "champion",
+  "dresseurs": {
+   "Rival Kaï": "fonceur",
+   "Docteur Ferraille": "ruse",
+   "Contrebandière Sarah": "ruse",
+   "Mécanicienne Malo": "fonceur",
+   "Botaniste Flora": "prudent",
+   "Garde Agathe": "prudent"
+  }
+ },
+ "expeditions": {
+  "actif": true,
+  "equipe": 3,
+  "durees": [
+   2,
+   8,
+   24
+  ],
+  "objets": [
+   "baie-douce",
+   "bulle",
+   "super-bulle",
+   "biscuit-calin",
+   "nectar"
+  ],
+  "oeuf": 8,
+  "carte": 15
+ },
+ "variantes": [
+  {
+   "carte": "bourg-trefle",
+   "drapeau": "champion",
+   "variante": "bourg-trefle-fete"
+  }
+ ],
+ "route": {
+  "actif": true,
+  "deck": 10,
+  "etapes": 15,
+  "boss": 5,
+  "pv": 20
+ },
+ "cartesPerso": {
+  "actif": true,
+  "parSemaine": 2,
+  "prix": 500,
+  "bonusMax": 4,
+  "ranch": true,
+  "renommer": true,
+  "rendu": 50
+ },
+ "scelle": {
+  "actif": true,
+  "jour": 6,
+  "boosters": 6
+ },
+ "fantomes": {
+  "actif": true,
+  "recompense": 300,
+  "cadeauProprio": 100,
+  "jours": 7
+ },
+ "marche": {
+  "actif": true,
+  "parJoueur": 5
+ },
+ "ecosysteme": {
+  "actif": true,
+  "capture": 6,
+  "relacher": 15,
+  "remontee": 3,
+  "min": 10,
+  "max": 160
+ },
+ "migrations": {
+  "actif": true,
+  "parSemaine": 2,
+  "liste": [
+   {
+    "espece": "roncerf",
+    "cartes": [
+     "tunnel-de-minebrune"
+    ],
+    "nmin": 65,
+    "nmax": 70,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Tunnel de Minebrune cette semaine !"
+   },
+   {
+    "espece": "caillounet",
+    "cartes": [
+     "cimetiere-des-engrenages"
+    ],
+    "nmin": 50,
+    "nmax": 55,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Cimetière des Engrenages cette semaine !"
+   },
+   {
+    "espece": "spectrou",
+    "cartes": [
+     "bois-luciole"
+    ],
+    "nmin": 5,
+    "nmax": 12,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Bois des Lucioles cette semaine !"
+   },
+   {
+    "espece": "magmouflon",
+    "cartes": [
+     "forge-oubliee"
+    ],
+    "nmin": 55,
+    "nmax": 60,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Forge Oubliée cette semaine !"
+   },
+   {
+    "espece": "bambouli",
+    "cartes": [
+     "falaises-du-corbeau"
+    ],
+    "nmin": 62,
+    "nmax": 67,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Falaises du Corbeau cette semaine !"
+   },
+   {
+    "espece": "bambouli",
+    "cartes": [
+     "etang-des-lanternes"
+    ],
+    "nmin": 41,
+    "nmax": 46,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Étang des Lanternes cette semaine !"
+   },
+   {
+    "espece": "cendragon",
+    "cartes": [
+     "citadelle-de-brume"
+    ],
+    "nmin": 68,
+    "nmax": 74,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Citadelle de Brume cette semaine !"
+   },
+   {
+    "espece": "electranguille",
+    "cartes": [
+     "chemin-des-epaves"
+    ],
+    "nmin": 40,
+    "nmax": 45,
+    "poids": 12,
+    "texte": "Des Animones venus d'ailleurs ont été vus à Chemin des Épaves cette semaine !"
+   },
+   {
+    "espece": "tanukipon",
+    "cartes": [
+     "foret-de-bambous"
+    ],
+    "nmin": 32,
+    "nmax": 35,
+    "poids": 8,
+    "texte": "Un Tanukipon timide se cache dans la Forêt de Bambous ! On ne peut que l'apprivoiser : apporte-lui un Mochi sakura."
+   }
+  ]
+ },
+ "evenements": {
+  "actif": true,
+  "toutesLesHeures": 3,
+  "minutes": 40,
+  "cartes": [],
+  "liste": [
+   {
+    "id": "nuee",
+    "nom": "Nuée",
+    "texte": "Des nuées d'Animones Brise tourbillonnent : ils sont partout !",
+    "types": [
+     "brise"
+    ],
+    "taux": 2
+   },
+   {
+    "id": "orage",
+    "nom": "Orage d'étincelles",
+    "texte": "L'orage gronde : les Animones Étincelle sortent, et les brillants aussi !",
+    "types": [
+     "etincelle"
+    ],
+    "brillant": 3
+   },
+   {
+    "id": "maree",
+    "nom": "Marée basse",
+    "texte": "La mer s'est retirée : seuls les Animones Onde se montrent.",
+    "types": [
+     "onde"
+    ],
+    "seul": true
+   },
+   {
+    "id": "brouillard",
+    "nom": "Brouillard",
+    "texte": "Un brouillard épais... des Animones Ombre rôdent, et on en croise plus souvent.",
+    "types": [
+     "ombre"
+    ],
+    "taux": 1.6
+   },
+   {
+    "id": "petales",
+    "nom": "Pluie de pétales",
+    "texte": "Des pétales tombent du ciel : les Animones Douceur sortent danser !",
+    "types": [
+     "douceur"
+    ],
+    "taux": 1.8
+   },
+   {
+    "id": "feux-follets",
+    "nom": "Feux follets",
+    "texte": "De petites flammes dansent dans les herbes : les Animones Flamme brillent plus souvent !",
+    "types": [
+     "flamme"
+    ],
+    "brillant": 2,
+    "taux": 1.4
+   },
+   {
+    "id": "eboulement",
+    "nom": "Éboulement",
+    "texte": "Des rochers ont roulé : seuls les Animones Caillou et Métal se montrent.",
+    "types": [
+     "caillou",
+     "metal"
+    ],
+    "seul": true
+   }
+  ]
+ },
+ "chantiers": {
+  "actif": true,
+  "liste": [
+   {
+    "id": "pont-riviere",
+    "nom": "Le pont de la rivière",
+    "texte": "Reconstruire le vieux pont, tous ensemble !",
+    "besoins": {
+     "pieces": 20000,
+     "baie-douce": 60,
+     "bulle": 30
+    },
+    "recompense": {
+     "objets": {
+      "bonbon-dore": 2
+     },
+     "argent": 1000,
+     "bonusAide": 500
+    },
+    "merci": "Le pont de la rivière est reconstruit, grâce à tous les joueurs. Merci !"
+   },
+   {
+    "id": "jardin-partage",
+    "nom": "Le jardin partagé",
+    "texte": "Planter un grand jardin pour tout le village. Il faut des graines et un peu de pollen !",
+    "besoins": {
+     "pieces": 15000,
+     "graine-baie": 40,
+     "pollen-fleuri": 20
+    },
+    "recompense": {
+     "objets": {
+      "graine-grande-baie": 3,
+      "graine-calin": 3
+     },
+     "argent": 800,
+     "bonusAide": 400
+    },
+    "merci": "Le jardin partagé est planté ! Les premières fleurs sortent déjà. Merci à tous !"
+   },
+   {
+    "id": "grande-fete",
+    "nom": "La grande fête du village",
+    "texte": "Préparer un grand banquet pour fêter tout ce qu'on a construit ensemble.",
+    "besoins": {
+     "pieces": 30000,
+     "tarte-baies": 20,
+     "crepes-miel": 10
+    },
+    "recompense": {
+     "objets": {
+      "bonbon-dore": 3,
+      "gateau-etoile": 1
+     },
+     "argent": 2000,
+     "bonusAide": 800
+    },
+    "merci": "Quelle fête ! Tous les joueurs ont mangé, chanté et dansé. Bravo et merci !"
+   }
+  ]
+ }
+}

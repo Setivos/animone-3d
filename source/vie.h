@@ -546,9 +546,11 @@ static void calinParticules(int sorte, int n) {
         V.part[i].v = sorte == 2 ? v3(hasard() * 1.6f - .8f, .4f, hasard() * 1.6f - .8f) : v3(hasard() * .4f - .2f, .8f + hasard() * .6f, hasard() * .4f - .2f);
         V.part[i].t = 1.4f; V.part[i].sorte = sorte; k++; }
 }
+static int carReplique(const Mon *m, char *out, size_t n);   /* vivant.h */
 static void calinOuvrir(int qui) {
     if (qui < 0 || qui >= P.n) return;
     V.calin = 1; V.calinQui = qui; V.calinSel = 0; V.calinT = 0; V.joie = 0; V.brosse = 0; V.calinMsg[0] = 0;
+    if (rand() % 2) carReplique(&P.equipe[qui], V.calinMsg, sizeof V.calinMsg);     /* son caractère parle (vivant.h) */
 }
 static void calinAction(int a) {
     Mon *m = &P.equipe[V.calinQui]; int j = jourDuJeu();
@@ -558,7 +560,7 @@ static void calinAction(int a) {
         sacAjouter(f, -1); snprintf(V.calinMsg, sizeof V.calinMsg, "%s croque %s : miam !", m->surnom, objetNom(f));
         if (m->pv > 0 && m->pv < m->pvmax) { m->pv += m->pvmax / 5; if (m->pv > m->pvmax) m->pv = m->pvmax; }
     } else snprintf(V.calinMsg, sizeof V.calinMsg, a == CA_CARESSE ? "%s ferme les yeux et ronronne..." : "%s adore être tout beau, tout doux !", m->surnom);
-    if (!(m->calinFait & a)) { m->calinFait |= a; amiGain(m, a == CA_FRIANDISE ? 3 : 2); missionEvent(MI_CALIN, "", 1); calinParticules(0, 8); }
+    if (!(m->calinFait & a)) { m->calinFait |= a; amiGain(m, (a == CA_FRIANDISE ? 3 : 2) * (carAime(m->car, a == CA_FRIANDISE ? AI_FRIANDISE : AI_CALIN) ? 2 : 1));   /* son caractère (vivant_donnees.h) */ missionEvent(MI_CALIN, "", 1); calinParticules(0, 8); }
     else { size_t l = strlen(V.calinMsg); snprintf(V.calinMsg + l, sizeof V.calinMsg - l, " (déjà fait aujourd'hui : il est content quand même)"); calinParticules(1, 4); }
     if (a == CA_BROSSE) { V.brosse = .9f; calinParticules(2, 10); }
     V.joie = 1.2f;
@@ -675,11 +677,12 @@ static int ranchListe(int col, int *l) { int n = 0; for (int i = 0; i < P.nres; 
 static int succesLignes(void); static int succesNbObtenues(void); static void succesLigne(int i, char *nom, size_t nn, char *info, size_t ni);
 static void succesAide(int i, char *b, size_t n); static void succesChoisirTitre(int i);   /* succes.h */
 static int progLignes(void); static int progMajPage(int retour); static int progDessinerPage(void);
+static int vivantLignes(void); static int vivantMajPage(int retour); static int vivantDessinerPage(void); static void expeditionsOuvrir(void);   /* vivant.h */
 static int saisonAttend(void); static int ngPossible(void); static void ngProposer(void);   /* progression.h */
 static int vieLignes(void) {
     static int l[MAX_RESERVE];
     switch (MN.page) {
-    case PG_VIE: return 9;
+    case PG_VIE: return 10;
     case PG_SUCCES: return succesLignes();
     case PG_RESERVE: return V.resMode ? P.n : P.nres;
     case PG_RANCH: return ranchListe(V.col, l);
@@ -688,7 +691,8 @@ static int vieLignes(void) {
     case PG_COLLEC: collectionsCharger(); return NCCAT;
     case PG_CONFIER: return P.n;
     }
-    { int n = progLignes(); if (n >= 0) return n; }     /* le carnet de saison, les titres (progression.h) */
+    { int n = progLignes(); if (n >= 0) return n; }
+    { int n = vivantLignes(); if (n >= 0) return n; }   /* les expéditions (vivant.h) */     /* le carnet de saison, les titres (progression.h) */
     return villageLignes();
 }
 static void reserveOuvrir(int depuisEquipe) { pageOuvrir(PG_RESERVE); V.resMode = 0; V.resQui = depuisEquipe ? -2 : -1; }
@@ -708,7 +712,7 @@ static int vieMajPage(int retour) {
         if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_VIE); return 1; }
         if (IN.a) { if (MN.sel == 0) reserveOuvrir(0); else if (MN.sel == 1) { compter("ouvrir-competences", 1); pageOuvrir(PG_COMPET); } else if (MN.sel == 2) { compter("ouvrir-collections", 1); pageOuvrir(PG_COLLEC); }
             else if (MN.sel == 3) albumOuvrir(); else if (MN.sel == 4) couleursCatalogue(); else if (MN.sel == 5) { compter("ouvrir-succes", 1); pageOuvrir(PG_SUCCES); }
-            else if (MN.sel == 6) pageOuvrir(PG_SAISON); else if (MN.sel == 7) pageOuvrir(PG_TITRES); else ngProposer(); }
+            else if (MN.sel == 6) pageOuvrir(PG_SAISON); else if (MN.sel == 7) pageOuvrir(PG_TITRES); else if (MN.sel == 8) ngProposer(); else expeditionsOuvrir(); }
         return 1;
     case PG_RESERVE: {
         if (V.resMode) {
@@ -729,6 +733,7 @@ static int vieMajPage(int retour) {
         if (retour) { if (V.resQui == -2) { pageOuvrir(PG_EQUIPE); } else { pageOuvrir(PG_VIE); MN.sel = 0; } return 1; }
         if (IN.y && P.n > 1) { V.resMode = 2; MN.sel = 0; MN.premier = 0; return 1; }
         if (!IN.a || MN.sel >= P.nres) return 1;
+        if (P.reserve[MN.sel].ranch == 3) { snprintf(MN.msg, sizeof MN.msg, "%s est en expédition !", P.reserve[MN.sel].surnom); MN.msgT = 2; return 1; }
         if (P.n < 6) {                                                          /* prendre dans l'équipe */
             Mon m = P.reserve[MN.sel]; m.ranch = 0; m.prodAcc = 0; P.equipe[P.n++] = m;
             memmove(&P.reserve[MN.sel], &P.reserve[MN.sel + 1], sizeof(Mon) * (size_t)(P.nres - MN.sel - 1)); P.nres--;
@@ -774,6 +779,7 @@ static int vieMajPage(int retour) {
         return 1;
     }
     { int r = progMajPage(retour); if (r >= 0) return r; }
+    { int r = vivantMajPage(retour); if (r >= 0) return r; }
     return villageMajPage(retour);
 }
 /* une ligne avec la petite image d'un Animone */
@@ -798,7 +804,8 @@ static int vieDessinerPage(void) {
         snprintf(b, sizeof b, "%d / %d", succesNbObtenues(), succesLignes()); ligneListe(5, MN.sel == 5, "Médailles", b);
         { int a = saisonAttend(); snprintf(b, sizeof b, a ? "%d à prendre !" : "", a); ligneListe(6, MN.sel == 6, "Carnet de saison", b); }
         ligneListe(7, MN.sel == 7, "Titres", P.titre); ligneListe(8, MN.sel == 8, "Nouvelle partie+", ngPossible() ? "possible !" : "");
-        static const char *AIDE[9] = {"Les Animones attrapés quand l'équipe est pleine. Au ranch de Bourg-Trèfle, ils peuvent vivre en liberté.",
+        ligneListe(9, MN.sel == 9, "Expéditions", P.expActive ? ((double)time(NULL) >= P.expFin ? "De retour !" : "En route...") : "");
+        static const char *AIDE[10] = {"Les Animones attrapés quand l'équipe est pleine. Au ranch de Bourg-Trèfle, ils peuvent vivre en liberté.",
             "Cuisine, artisanat, élevage, pêche, exploration, minage : chaque action donne de l'expérience, et les niveaux ouvrent de nouvelles recettes.",
             "Les trouvailles des points brillants, sur les routes et dans les forêts. Une collection complète donne une récompense.",
             "Tes photos du monde (24 au plus). Dans l'album : prendre une photo, la regarder en grand, la jeter.",
@@ -806,8 +813,9 @@ static int vieDessinerPage(void) {
             "Les médailles : attraper, gagner, pêcher, cuisiner, finir des missions... Certaines donnent un titre, à choisir ici.",
             "Chaque mois, des points gagnés en jouant (missions, médailles, quêtes, combats) ouvrent des paliers de récompenses.",
             "Les titres gagnés (médailles, Ligue, carnet de saison) : les autres joueurs voient celui que tu portes au-dessus de ton nom.",
-            "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts."};
-        texteBloc(AIDE[MN.sel % 9], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+            "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.",
+            "Envoie des Animones de ta réserve explorer une zone déjà visitée, quelques heures (même jeu éteint) : objets, pièces, parfois un œuf, et une carte postale."};
+        texteBloc(AIDE[MN.sel % 10], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         float yy = ly + 150 * ECH;
         if (P.platFin > (double)time(NULL) && P.platEffet > EP_SOIN) { static const char *N[EP_N] = {"", "Expérience", "Pièces", "Chance", "Vitesse", "Force", "Garde"};
             snprintf(b, sizeof b, "Plat : %s x%.1f, encore %d min", N[P.platEffet], P.platMult, (int)((P.platFin - (double)time(NULL)) / 60) + 1); texte(b, dx, yy, 21 * ECH, C4(0x8a5a2b, 1)); yy += 34 * ECH; }
@@ -827,7 +835,7 @@ static int vieDessinerPage(void) {
         cadre("Réserve");
         snprintf(b, sizeof b, "%d Animone%s", P.nres, P.nres > 1 ? "s" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < P.nres; k++) { int i = MN.premier + k; Mon *m = &P.reserve[i];
-            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
+            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : m->ranch == 3 ? "en expédition  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
         if (!P.nres) texteBloc("La réserve est vide. Quand l'équipe est pleine (6 Animones), ceux que tu attrapes arrivent ici.", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1));
         else if (MN.sel < P.nres) ficheDessiner(&P.reserve[MN.sel], dx, ly, dw);
         aide(P.n > 1 ? (P.n < 6 ? "A : prendre dans l'équipe    Y : déposer un Animone de l'équipe    B : retour" : "A : échanger avec l'équipe    Y : déposer un Animone de l'équipe    B : retour")
@@ -924,6 +932,7 @@ static int vieDessinerPage(void) {
         return 1; }
     }
     { int r = progDessinerPage(); if (r >= 0) return r; }
+    { int r = vivantDessinerPage(); if (r >= 0) return r; }
     return villageDessinerPage();
 }
 

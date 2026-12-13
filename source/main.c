@@ -12,6 +12,7 @@
 #include "nas.h"
 #include "regles.h"       /* copie automatique des règles d'Animone 2D (tools/copier_regles.py) */
 #include "contenu.h"
+#include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "jeu.h"
 #include "carte.h"
 #include "physique.h"
@@ -37,6 +38,7 @@
 #include "tour.h"          /* la Tour des défis */
 #include "progression.h"   /* le carnet de saison, les titres, la Nouvelle partie+ */
 #include "tutos.h"         /* les tutoriels */
+#include "vivant.h"        /* le monde vivant : carnet de vie, rubans, répliques, trouvailles, expéditions */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"

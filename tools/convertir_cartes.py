@@ -29,6 +29,16 @@ if noms == ['--vallee']:      # la région 1 de monde.json : les cartes du dehor
             if c and c not in noms and os.path.exists(os.path.join(src, 'cartes', c + '.tmj')):
                 noms.append(c); a_voir.append(c)
 
+# les variantes de cartes après un exploit (vivant.json d'Animone 2D : « bourg-trefle-fete » une fois la Ligue gagnée) ;
+# le jeu les charge à la place de la carte (source/vivant.h, carteVariante), elles ne vont pas dans liste.json
+VARIANTES = set()
+try:
+    for v in json.load(open(os.path.join(src, 'vivant.json'), encoding='utf-8')).get('variantes', []):
+        if v.get('carte') in noms and v.get('variante') and os.path.exists(os.path.join(src, 'cartes', v['variante'] + '.tmj')) and v['variante'] not in noms:
+            noms.append(v['variante']); VARIANTES.add(v['variante'])
+except FileNotFoundError:
+    pass
+
 # le sol : un caractère par nom de tuile (le même tableau dans source/carte.h, couleurSol)
 SOL_CAR = {'herbe': '.', 'herbe-fleurie': ',', 'chemin': '=', 'sable': ':', 'eau': '~', 'eau-claire': '~', 'dalles': '#',
            'herbe-foret': 'f', 'pont': 'p', 'terre-foret': 't', 'grotte': 'g', 'cristaux-sol': 'c', 'mer': 'm', 'neige': 'n',
@@ -261,7 +271,7 @@ for nom in noms:
 # la liste de toutes les cartes du jeu (le menu « Voyage rapide » des options s'en sert) : nom, et si c'est un intérieur
 liste = []
 for f in sorted(os.listdir(os.path.join(RACINE, 'contenu', 'cartes'))):
-    if not f.endswith('.json') or f == 'liste.json': continue
+    if not f.endswith('.json') or f == 'liste.json' or f[:-5] in VARIANTES: continue
     c = json.load(open(os.path.join(RACINE, 'contenu', 'cartes', f), encoding='utf-8'))
     liste.append({'id': f[:-5], 'nom': c.get('nom', f[:-5]), 'interieur': bool(c.get('interieur'))})
 open(os.path.join(RACINE, 'contenu', 'cartes', 'liste.json'), 'w', encoding='utf-8').write(json.dumps(liste, ensure_ascii=False, indent=1))

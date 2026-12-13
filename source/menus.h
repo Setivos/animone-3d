@@ -99,6 +99,10 @@ static void boutiqueOuvrir(Habitant *h) { histoireCharger(); boutiqueEnPlus(h); 
 static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
 static void voyager(const char *id);
 /* le menu : ses lignes changent (« Monter » quand un Animone de l'équipe peut nous porter, comme Animone 2D) */
+/* le carnet de vie (vivant.h) : dans la fiche, haut / bas ou le bouton en bas à droite */
+static int ficheCarnet;
+static void carnetDessiner(const Mon *m, float x, float y, float w);   /* vivant.h */
+static void ficheCarnetBouton(float *x, float *y, float *w, float *h) { *w = 230 * ECH; *h = 50 * ECH; *x = ECR_L - 70 * ECH - *w; *y = ECR_H - 140 * ECH; }
 enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER };
 static int decorPossible(void); static void decorOuvrir(void);   /* maison.h */
 static int menuListe(int *l) {
@@ -234,7 +238,9 @@ static void menusMaj(float dt) {
         if (IN.y) reserveOuvrir(1);          /* la réserve (vie.h) */
         return;
     case PG_FICHE:
-        if (retour || IN.tap) { MN.page = PG_EQUIPE; MN.sel = MN.fiche; return; }
+        if (IN.tap) { float bx, by, bw, bh; ficheCarnetBouton(&bx, &by, &bw, &bh); if (touche(bx, by, bw, bh)) { ficheCarnet ^= 1; return; } }
+        if (retour || IN.tap) { MN.page = PG_EQUIPE; MN.sel = MN.fiche; ficheCarnet = 0; return; }
+        if (IN.haut || IN.bas) { ficheCarnet ^= 1; return; }      /* le carnet de vie (vivant.h) */
         if (IN.gauche) MN.fiche = (MN.fiche + P.n - 1) % P.n;
         if (IN.droite) MN.fiche = (MN.fiche + 1) % P.n;
         if (IN.y && P.equipe[MN.fiche].tenu[0]) {     /* reprendre l'objet tenu */
@@ -411,10 +417,12 @@ static void menusDessiner(void) {
         aide("A : la fiche    Y : la réserve    B : retour");
         break;
     case PG_FICHE:
-        cadre("Fiche");
-        if (P.n) ficheDessiner(&P.equipe[MN.fiche], 130 * ECH, ly, ECR_L - 260 * ECH);
+        cadre(ficheCarnet ? "Carnet de vie" : "Fiche");
+        if (P.n) { if (ficheCarnet) carnetDessiner(&P.equipe[MN.fiche], 130 * ECH, ly, ECR_L - 260 * ECH); else ficheDessiner(&P.equipe[MN.fiche], 130 * ECH, ly, ECR_L - 260 * ECH); }
+        { float bx, by, bw, bh; ficheCarnetBouton(&bx, &by, &bw, &bh); rectR(bx, by, bw, bh, 14 * ECH, C4(0xffe3a3, 1));
+          texteC(ficheCarnet ? "La fiche" : "Carnet de vie", bx + bw / 2, by + 12 * ECH, 20 * ECH, C4(0x2b2236, 1)); }
         snprintf(b, sizeof b, "%d / %d", MN.fiche + 1, P.n); texte(b, ECR_L - 200 * ECH, 112 * ECH, 20 * ECH, C4(0x6d6077, 1));
-        { char ai[160]; snprintf(ai, sizeof ai, "%s%sGauche, droite : un autre Animone    B : retour", MN.fiche ? "A : mettre en tête    " : "",
+        { char ai[200]; snprintf(ai, sizeof ai, "%s%sHaut, bas : le carnet de vie    Gauche, droite : un autre Animone    B : retour", MN.fiche ? "A : mettre en tête    " : "",
                                    P.n && P.equipe[MN.fiche].tenu[0] ? "Y : reprendre l'objet    " : ""); aide(ai); }
         break;
     case PG_SAC: {

@@ -289,7 +289,8 @@ static int combatHistoire(Habitant *h, const char *equipe, int argent) {
 static int combatHistoireSeul(Habitant *h, const char *equipe, int argent) {
     H.cible = (int)(h - C.pnj); snprintf(H.carteCible, sizeof H.carteCible, "%s", C.id);
     if (h->sorte == HB_ANIMONE) { combatDemarrer(h->esp, h->niv); if (h->gardien) B.sauvage.pv = B.sauvage.pvmax; }
-    else if (!combatDresseur(h->nom, equipe, argent)) return 0;
+    else if (!combatDresseurD(h->nom, equipe, argent, h->drapeau)) return 0;
+    if (h->sorte == HB_ANIMONE && h->gardien) B.gardien = 1;   /* un gardien ne se laisse pas apprivoiser */
     B.apres = finCombatHistoire; M.versCombat = 1; M.fondu = 0; M.flash = 0.6f;
     return 1;
 }

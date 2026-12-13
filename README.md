@@ -385,3 +385,18 @@ Comme Animone 2D, dans **Menu → Vie au village** :
   son sac, ses médailles et son Animodex ; sauvages et dresseurs ont plus de niveaux.
 - **Tutoriels** (`contenu/tutoriels.json`, `source/tutos.h`) : des quêtes qui commencent et finissent seules, notées dans le carnet,
   avec un bandeau pour l'étape en cours ; Options → Tutoriels pour les couper.
+
+### Le monde vivant : caractères, carnet de vie, rubans, expéditions (zone 1, étape 5)
+
+Comme Animone 2D (`contenu/vivant.json`, `source/vivant_donnees.h` et `source/vivant.h`) :
+- Chaque Animone qui nous rejoint reçoit un **caractère** (un peu plus d'une statistique, un peu moins d'une autre, et ce qu'il aime :
+  friandises, câlins, victoires, ranch, trouvailles en marchant, fuite) et commence son **carnet de vie** (arrivé le…, à…,
+  victoires, inséparables depuis…, rubans) : Équipe → fiche → haut / bas (ou le bouton « Carnet de vie »).
+- **Rubans** : un exploit (Ligue, Baron…) en donne un à toute l'équipe ; 10, 100 victoires…
+- **Évolutions à embranchements** (la nuit, la pluie, un objet, son caractère, l'amitié, une compétence), qui passent avant l'évolution habituelle.
+- En combat : **Éveil du lien** (une fois par combat à 5 cœurs : une attaque de lien et plus de force quelques tours),
+  **Approcher** un Animone sauvage pour l'**apprivoiser** (sa friandise préférée aide ; certains ne veulent que ça),
+  **styles des dresseurs** (fonceur, rusé, prudent qui se soigne, champion).
+- **Variantes de cartes** après un exploit (Bourg-Trèfle en fête une fois la Ligue gagnée).
+- **Expéditions** (Menu → Vie au village) : des Animones de la réserve partent quelques heures dans une zone déjà visitée et
+  rapportent objets, pièces, parfois un œuf, et une carte postale.

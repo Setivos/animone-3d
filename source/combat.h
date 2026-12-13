@@ -28,6 +28,8 @@ static struct {
     int coop;                              /* à deux contre un (avec B.pvp pour qui calcule) : l'allié est le côté 2 */
     Mon allie, allies[6]; int nallie, iallie; char allieNom[20]; int horsJeu[3];   /* son équipe, celui en jeu ; horsJeu : plus d'Animone */
     int cible, attCible;                   /* qui l'adversaire vise (0 ou 2) : au calcul, et pour l'attaque qu'on montre */
+    /* le monde vivant (vivant_donnees.h, comme Animone 2D) : l'Éveil du lien, l'apprivoisement, le style du dresseur, son soin, un gardien */
+    int eveilFait, eveilT, conf, style, soinFait, gardien;
 } B;
 #define ADV(c) ((c) == 1 ? B.cible : 1)     /* la cible de ce côté (sans allié : 0 et 1 face à face) */
 /* le combat contre un autre joueur (en_ligne.h) */
@@ -185,7 +187,7 @@ static void combatDemarrer(int esp, int niv) {
     B.sauvage = nouveauMon(esp, niv);
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = B.koT[2] = 0; B.coop = 0; B.cible = 0; B.attCible = 0; memset(B.horsJeu, 0, sizeof B.horsJeu); B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
-    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0;
+    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0;
     B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
@@ -217,13 +219,25 @@ static int equipeLire(const char *equipe, Mon *adv) {
     }
     return n;
 }
-static int combatDresseur(const char *nom, const char *equipe, int argent) {
+/* le style du dresseur (fonceur, rusé, prudent, champion ; vivant.json) : d'après son nom, sinon s'il garde un badge, sinon par défaut */
+static void styleDebut(const char *drapeau) {
+    vivantCharger(); B.style = SY_NORMAL; if (!B.dresseur || B.pvp) return;
+    for (int k = 0; k < VIV.nsty; k++) if (!strcmp(VIV.sty[k].nom, B.nomDr)) { B.style = VIV.sty[k].style; return; }
+    if (drapeau && drapeau[0] && (strstr(drapeau, "badge") || strstr(drapeau, "champion"))) { B.style = VIV.styChampion; return; }
+    B.style = VIV.styDefaut;
+}
+static int combatDresseurD(const char *nom, const char *equipe, int argent, const char *drapeau);
+static int combatDresseur(const char *nom, const char *equipe, int argent) { return combatDresseurD(nom, equipe, argent, ""); }
+static int combatDresseurD(const char *nom, const char *equipe, int argent, const char *drapeau) {
     Mon adv[6]; int n = equipeLire(equipe, adv); if (!n) return 0;
     combatDemarrer(adv[0].esp, adv[0].niv);
     memcpy(B.adv, adv, sizeof adv); B.nadv = n; B.iadv = 0; B.sauvage = adv[0]; B.dresseur = 1; B.argent = argent;
     snprintf(B.nomDr, sizeof B.nomDr, "%s", nom);
     B.nev = B.iev = 0; char b[64];
-    evMsg("%s veut se battre !", nom); evMsg("%s envoie %s !", nom, ESP[adv[0].esp].nom); evMsg("Vas-y, %s !", bNom(0, b, sizeof b));
+    evMsg("%s veut se battre !", nom);
+    styleDebut(drapeau);
+    { static const char *SYT[SY_N] = {"", "%s fonce toujours tête baissée !", "%s a plus d'un tour dans son sac...", "%s joue la prudence.", "%s est un adversaire redoutable !"};
+      if (B.style > 0 && B.style < SY_N) evMsg(SYT[B.style], nom); } evMsg("%s envoie %s !", nom, ESP[adv[0].esp].nom); evMsg("Vas-y, %s !", bNom(0, b, sizeof b));
     debutCombat();
     return 1;
 }
@@ -307,9 +321,10 @@ static int attaquer(int cote, int a) {
     if (at->puissance > 0) {
         combatCharger();
         float atq = m->atq * facteur(B.mods[cote][0]) * (m->etat == ET_BRULURE ? 0.65f : 1.f) * (talA == T_COURAGE && m->pv * 3 <= m->pvmax ? 1.5f : 1.f) * tenuBonus(m, "attaque")
-                    * (!B.pvp && cote == 0 ? platBonus(EP_FORCE) : 1.f);       /* un plat qui donne de la force (vie.h) */
+                    * (!B.pvp && cote == 0 ? platBonus(EP_FORCE) : 1.f)        /* un plat qui donne de la force (vie.h) */
+                    * (B.eveilT > 0 && cote == 0 ? VIV.eveilBonus : 1.f);       /* l'Éveil du lien (vivant.json) */
         float def = cible->def * facteur(talA == T_PERCE && B.mods[ADV(cote)][1] > 0 ? 0 : B.mods[ADV(cote)][1]) * tenuBonus(cible, "defense")
-                    * (!B.pvp && cote == 1 && ADV(cote) == 0 ? platBonus(EP_GARDE) : 1.f); if (def < 1) def = 1;
+                    * (!B.pvp && cote == 1 && ADV(cote) == 0 ? platBonus(EP_GARDE) : 1.f) * (B.eveilT > 0 && ADV(cote) == 0 ? VIV.eveilBonus : 1.f); if (def < 1) def = 1;
         Espece *ec = &ESP[cible->esp], *ea = &ESP[m->esp];
         float eff = efficacite(at->type, ec), stab = 1, mult = eff;
         for (int i = 0; i < ea->ntypes; i++) if (!strcmp(ea->types[i], at->type)) stab = talA == T_SPECIALISTE ? 1.8f : 1.5f;
@@ -373,7 +388,31 @@ static int attaquer(int cote, int a) {
 static int attaqueSauvage(void) {
     Mon *s = &B.sauvage; int choix[4], n = 0;
     for (int i = 0; i < s->natt; i++) if (ATT[s->att[i]].puissance > 0 || hasard() < 0.3f) choix[n++] = s->att[i];
-    return n ? choix[rand() % n] : s->att[0];
+    int auHasard = n ? choix[rand() % n] : s->att[0];
+    /* un dresseur choisit mieux, selon son style (vivant.json, comme foeChoix d'Animone 2D) */
+    int malin = B.style == SY_FONCEUR || B.style == SY_CHAMPION ? 100 : B.style == SY_RUSE ? 85 : 70;
+    if (!B.dresseur || B.pvp || rand() % 100 >= malin) return auHasard;
+    Mon *m = bMon(B.coop ? B.cible : 0); int best = auHasard; float bestSc = -1;
+    for (int i = 0; i < s->natt; i++) {
+        int a = s->att[i]; Attaque *at = &ATT[a]; const char *fx = at->effet;
+        float sc = at->puissance * at->precision / 100.f * efficacite(at->type, &ESP[m->esp]) * meteoMult(at->type);
+        if (at->puissance <= 0) {
+            int etatFx = !strcmp(fx, "poison") || !strcmp(fx, "sommeil") || !strcmp(fx, "para") || !strcmp(fx, "brulure") || !strcmp(fx, "gel") || !strcmp(fx, "confusion");
+            int monte = !strcmp(fx, "atq+") || !strcmp(fx, "def+") || !strcmp(fx, "vit+");
+            sc = B.style == SY_FONCEUR ? 0 : B.style == SY_RUSE && !m->etat && etatFx ? 400 : B.style == SY_PRUDENT && (monte || !strcmp(fx, "soin")) ? 60 : 12;
+            if (etatFx && !m->etat && m->pv * 2 > m->pvmax && sc < 70) sc = 70;
+            if (!strcmp(fx, "soin")) sc = s->pv * 3 < s->pvmax ? 300 : 0;
+        }
+        if (sc > bestSc) { bestSc = sc; best = a; }
+    }
+    return best;
+}
+/* un dresseur prudent (ou un champion) se soigne une fois quand ça va mal (1 : son tour est passé) */
+static int dresseurSoin(void) {
+    if (!B.dresseur || B.pvp || B.soinFait || (B.style != SY_PRUDENT && B.style != SY_CHAMPION && !DIFF[diffIdx()].soinsDresseur) || B.sauvage.pv * 10 > B.sauvage.pvmax * 3 || B.sauvage.pv <= 0) return 0;
+    B.soinFait = 1; B.sauvage.pv += B.sauvage.pvmax / 2; if (B.sauvage.pv > B.sauvage.pvmax) B.sauvage.pv = B.sauvage.pvmax;
+    if (B.dresseur && B.iadv < B.nadv) B.adv[B.iadv].pv = B.sauvage.pv;
+    evAjout(EV_PV, 1, B.sauvage.pv, NULL); evMsg("%s soigne %s avec une potion !", B.nomDr, ESP[B.sauvage.esp].nom); return 1;
 }
 /* un niveau de plus : les attaques de ce niveau (une 5e : EV_APPREND, le joueur choisit laquelle oublier) */
 static void monterNiveau(int qui, int enCombat) {
@@ -416,6 +455,7 @@ static void apresKO(void) {
     }
 }
 /* un tour : l'action du joueur (attaque a, ou -1 si son action est déjà dans la file), puis l'Animone sauvage */
+static int agir(int cote, int a) { if (cote == 1 && dresseurSoin()) return 0; return attaquer(cote, a); }   /* un dresseur prudent se soigne au lieu d'attaquer */
 static void tour(int a) {
     B.nev = B.iev = 0; B.tev = 0;
     int as = attaqueSauvage();
@@ -423,12 +463,71 @@ static void tour(int a) {
         float v0 = vitesse(0), v1 = vitesse(1);     /* Vif, Plume Vive */
         int p0 = ATT[a].prio, p1 = ATT[as].prio;
         int premier = p0 != p1 ? (p0 > p1 ? 0 : 1) : v0 > v1 || (v0 == v1 && rand() % 2) ? 0 : 1;
-        if (!attaquer(premier, premier ? as : a)) attaquer(!premier, premier ? a : as);
-    } else attaquer(1, as);
+        if (!agir(premier, premier ? as : a)) agir(!premier, premier ? a : as);
+    } else agir(1, as);
     if (B.sauvage.pv > 0 && bMon(0)->pv > 0) { finDeTour(0); finDeTour(1); }
+    if (B.eveilT > 0 && --B.eveilT == 0) evMsg("L'Éveil du lien s'apaise.");
     apresKO();
     B.etat = B_SUITE;
 }
+/* ---- le monde vivant en combat (vivant.json, comme Animone 2D) ---- */
+/* l'Éveil du lien : une fois par combat, quand on est inséparables ; une attaque de lien, et plus fort pendant quelques tours */
+static int attaqueLien(const Mon *m) {
+    if (NATT >= MAX_ATT) return m->att[0];
+    Attaque *a = &ATT[MAX_ATT - 1]; memset(a, 0, sizeof *a);          /* une place réservée au bout du tableau des attaques */
+    snprintf(a->id, sizeof a->id, "lien"); snprintf(a->nom, sizeof a->nom, "Élan du lien"); snprintf(a->desc, sizeof a->desc, "Toute la force de votre amitié.");
+    snprintf(a->type, sizeof a->type, "%s", ESP[m->esp].ntypes ? ESP[m->esp].types[0] : "normal"); snprintf(a->anim, sizeof a->anim, "lumiere");
+    a->puissance = VIV.eveilPuis; a->precision = 100; a->prio = 1;
+    return MAX_ATT - 1;
+}
+static int eveilPossible(void) {
+    vivantCharger(); if (!VIV.eveilActif || B.pvp || B.coop || B.eveilFait || B.issue) return 0;
+    Mon *m = &P.equipe[B.moi]; return m->pv > 0 && m->ami >= VIV.eveilAmi;
+}
+static void actEveil(void) {
+    Mon *m = &P.equipe[B.moi]; char n[64];
+    B.eveilFait = 1; B.eveilT = VIV.eveilTours + 1;
+    int a = attaqueLien(m);
+    tour(a);
+    /* le message d'abord : on insère en tête de la file */
+    if (B.nev < 48) { memmove(B.ev + 1, B.ev, sizeof(Ev) * (size_t)B.nev); B.nev++; memset(&B.ev[0], 0, sizeof B.ev[0]); B.ev[0].type = EV_MSG;
+        snprintf(B.ev[0].txt, sizeof B.ev[0].txt, "%s et toi ne faites plus qu'un : l'Éveil du lien !", bNom(0, n, sizeof n)); }
+}
+/* apprivoiser : un Animone sauvage qu'on approche doucement (avec sa friandise préférée, c'est plus facile) */
+static int apprivoisable(void) { vivantCharger(); return VIV.apActif && !B.pvp && !B.coop && !B.dresseur && !B.gardien && !B.geant && !B.issue; }
+static int seulementApprivoise(int e) { vivantCharger(); if (e < 0) return 0; for (int k = 0; k < VIV.nseul; k++) if (!strcmp(VIV.seul[k], ESP[e].id)) return 1; return 0; }
+static const char *goutDe(const Mon *m) {
+    for (int k = 0; k < VIV.ngout; k++) if (!strcmp(VIV.gout[k].esp, ESP[m->esp].id)) return VIV.gout[k].obj;
+    for (int q = 0; q < ESP[m->esp].ntypes; q++) { int t = typeIdx(ESP[m->esp].types[q]); if (t >= 0 && t < MAX_TYPES && VIV.goutType[t][0]) return VIV.goutType[t]; }
+    return NULL;
+}
+static void actApprocher(void) {
+    B.nev = B.iev = 0; B.tev = 0;
+    Mon *m = &P.equipe[B.moi], *f = &B.sauvage; const char *g = goutDe(f); int gain; const char *fn = ESP[f->esp].nom;
+    if (g && sacCompte(g) > 0) { sacAjouter(g, -1); gain = 45; evMsg("Tu tends %s à %s... C'est son préféré !", jstr(objetDe(g), "nom", g), fn); }
+    else { const char *fr = NULL; for (int i = 0; i < P.nsac && !fr; i++) if (!strcmp(jstr(objetDe(P.sac[i].id), "type", ""), "friandise")) fr = P.sac[i].id;
+        if (fr) { char id[32]; snprintf(id, sizeof id, "%s", fr); evMsg("Tu tends %s à %s. Il renifle, intéressé.", jstr(objetDe(id), "nom", id), fn); sacAjouter(id, -1); gain = 25; }
+        else { gain = 12; evMsg("Tu t'approches doucement de %s, la main tendue...", fn); } }
+    if (carAime(m->car, AI_CALIN)) gain += 5;
+    gain = gain * (80 + rand() % 41) / 100; B.conf += gain;
+    int pct = B.conf * 100 / (VIV.apMax > 0 ? VIV.apMax : 100); if (pct > 100) pct = 100;
+    if (B.conf >= VIV.apMax) {
+        evMsg("%s vient se blottir contre toi : il te fait confiance !", fn);
+        if (f->ami < VIV.apAmi) f->ami = VIV.apAmi;
+        evMsg(P.n < 6 ? "%s rejoint ton équipe." : "Ton équipe est complète : %s part dans la réserve.", fn);
+        evAjout(EV_FIN, 0, 4, NULL); B.etat = B_SUITE; return;
+    }
+    evMsg(pct >= 70 ? "%s n'a presque plus peur (confiance %d %%)." : pct >= 35 ? "%s hésite... (confiance %d %%)" : "%s reste méfiant (confiance %d %%).", fn, pct);
+    if (rand() % 100 < 40) {
+        evMsg("%s se défend !", fn);
+        int n0 = B.nev; Ev copie[48]; memcpy(copie, B.ev, sizeof copie);
+        tour(-1);
+        memmove(B.ev + n0, B.ev, sizeof(Ev) * B.nev); memcpy(B.ev, copie, sizeof(Ev) * n0); B.nev += n0; if (B.nev > 48) B.nev = 48;
+    } else evMsg("%s te regarde sans bouger.", fn);
+    B.etat = B_SUITE;
+}
+/* les boutons en plus, au-dessus des 4 cases : l'Éveil du lien (4), Approcher (5) */
+static int menuPlus(int *ids) { int n = 0; if (eveilPossible()) ids[n++] = 4; if (apprivoisable()) ids[n++] = 5; return n; }
 static void lancerBulle(void) {
     B.nev = B.iev = 0; B.tev = 0;
     if (P.n >= 6 && P.nres >= MAX_RESERVE) { evMsg("Ton équipe et ta réserve sont pleines : pas de place pour un autre Animone."); B.etat = B_SUITE; return; }
@@ -478,6 +577,7 @@ static void combatFinir(void) {
         mondeEntrer(jstr(d, "carte", "bourg-trefle"), 0, 0);
         if (C.aDepart) { M.x = C.departX; M.z = C.departZ; M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x, 0, M.z + .8f); }
     }
+    if (!B.pvp) vivantApresCombat(B.issue);      /* les victoires, les rubans, le carnet du nouveau (vivant.h) */
     if (B.issue == 1 || B.issue == 4) {           /* une victoire, ça rapproche ; Ramasseur trouve parfois une baie */
         for (int i = 0; i < P.n; i++) { Mon *m = &P.equipe[i]; if (m->pv <= 0) continue;
             amiGain(m, i == B.moi ? 4 : 1);
@@ -556,6 +656,22 @@ static void combatMaj(float dt) {
     int tapIdx = -1;
     if (IN.tap) for (int i = 0; i < 4; i++) if (touche(x0 + (i % 2) * (w + 12 * ECH), y0 + (i / 2) * (h + 10 * ECH), w, h)) tapIdx = i;
     if (B.etat == B_MENU && B.coop && B.horsJeu[0]) { pvpChoisir(-2, -1); return; }    /* plus d'Animone : on encourage l'allié */
+    if (B.etat == B_MENU) {                  /* les boutons en plus (Éveil, Approcher) : au-dessus, ou Y */
+        int ids[2], nx = menuPlus(ids);
+        if (IN.tap) for (int k = 0; k < nx; k++) if (touche(x0 + k * (w + 12 * ECH), y0 - h - 22 * ECH, w, h)) { B.sel = ids[k]; IN.a = 1; }
+        if (IN.y && nx) { B.sel = ids[nx - 1]; IN.a = 1; }
+        if (B.sel >= 4) {
+            int k = 0; for (int i = 0; i < nx; i++) if (ids[i] == B.sel) k = i;
+            if (!nx) { B.sel = 0; return; }
+            if (IN.gauche && k > 0) B.sel = ids[k - 1];
+            if (IN.droite && k + 1 < nx) B.sel = ids[k + 1];
+            if (IN.bas) { B.sel = k < 2 ? k : 0; return; }
+            if (!IN.a) return;
+            if (B.sel == 4 && eveilPossible()) actEveil(); else if (B.sel == 5 && apprivoisable()) actApprocher();
+            B.sel = 0; return;
+        }
+        if (IN.haut && B.sel < 2 && nx) { B.sel = ids[B.sel < nx ? B.sel : nx - 1]; return; }
+    }
     if (B.etat == B_MENU || B.etat == B_ATTAQUES) {
         int n = B.etat == B_MENU ? 4 : bMon(0)->natt;
         if (IN.gauche && B.sel % 2) B.sel--;
@@ -572,13 +688,14 @@ static void combatMaj(float dt) {
             if (B.pvp) { B.nev = B.iev = 0; evMsg("Pas de Bulle contre l'Animone d'un autre joueur !"); B.etat = B_SUITE; }
             else if (B.dresseur) { B.nev = B.iev = 0; evMsg("On n'attrape pas l'Animone d'un dresseur !"); B.etat = B_SUITE; }
             else if (B.geant) { B.nev = B.iev = 0; evMsg("Le géant du raid ne veut pas entrer dans une Bulle !"); B.etat = B_SUITE; }
+            else if (seulementApprivoise(B.sauvage.esp)) { B.nev = B.iev = 0; evMsg("%s ne veut pas entrer dans une Bulle... Essaie plutôt de l'approcher doucement !", ESP[B.sauvage.esp].nom); B.etat = B_SUITE; }
             else if (P.bulles <= 0) { B.nev = B.iev = 0; evMsg("Tu n'as plus de Bulles !"); B.etat = B_SUITE; }
             else lancerBulle();
             break;
         case 2: B.etat = B_EQUIPE; B.selEq = B.moi; break;
         case 3: if (B.pvp) { pvpAbandon(); break; }
             if (B.dresseur) { B.nev = B.iev = 0; evMsg("Impossible de fuir un combat de dresseur !"); B.etat = B_SUITE; break; }
-            B.nev = B.iev = 0; evMsg("Tu prends la fuite !"); evAjout(EV_FIN, 0, 3, NULL); B.etat = B_SUITE; break;
+            B.nev = B.iev = 0; if (carAime(P.equipe[B.moi].car, AI_FUITE)) evMsg("%s connaît un passage : vous filez sans bruit !", P.equipe[B.moi].surnom); else evMsg("Tu prends la fuite !"); evAjout(EV_FIN, 0, 3, NULL); B.etat = B_SUITE; break;
         }
         return;
     }
@@ -706,6 +823,8 @@ static void boiteInfo(int cote, float x, float y) {
       if (lw > place) tn *= place / lw;
       texte(nm, x + 20 * ECH, y + 12 * ECH + (25 * ECH - tn) * .5f, tn, C4(0x2b2236, 1)); }
     barrePV(x + 20 * ECH, y + 48 * ECH, w - 40 * ECH, 12 * ECH, B.pvAff[cote] / m->pvmax);
+    if (cote == 1 && B.conf > 0 && VIV.apMax > 0) { float c = fminf(1.f, B.conf / (float)VIV.apMax);     /* la confiance (apprivoisement) */
+        rectR(x + 20 * ECH, y + 64 * ECH, w - 40 * ECH, 7 * ECH, 3.5f * ECH, C4(0xf3dde6, 1)); rectR(x + 20 * ECH, y + 64 * ECH, (w - 40 * ECH) * c, 7 * ECH, 3.5f * ECH, C4(0xff7fae, 1)); }
     if (m->etat && m->pv > 0) {     /* l'état (poison, sommeil…) */
         float tw = largeurTexte(ETATS_NOM[m->etat], 15 * ECH) + 16 * ECH;
         rectR(x + 20 * ECH, y - 12 * ECH, tw, 22 * ECH, 11 * ECH, C4(ETATS_COUL[m->etat], 1)); texte(ETATS_NOM[m->etat], x + 28 * ECH, y - 10 * ECH, 15 * ECH, C4(0x2b2236, 1));
@@ -741,6 +860,12 @@ static void combatDessiner2D(void) {
         char q[96]; snprintf(q, sizeof q, B.etat == B_MENU ? "Que doit faire %s ?" : "Quelle attaque ?", P.equipe[B.moi].surnom);
         texteBloc(q, 50 * ECH, by + 30 * ECH, x0 - 80 * ECH, 28 * ECH, C4(0x2b2236, 1));
         int n = B.etat == B_MENU ? 4 : bMon(0)->natt;
+        if (B.etat == B_MENU) { int ids[2], nx = menuPlus(ids);          /* l'Éveil du lien, Approcher (vivant.json) */
+            for (int k = 0; k < nx; k++) { float x = x0 + k * (w + 12 * ECH), y = y0 - h - 22 * ECH; unsigned fond = ids[k] == 4 ? 0xffd86b : 0xffc6dc; char lab[64];
+                if (ids[k] == 5) snprintf(lab, sizeof lab, B.conf > 0 ? "Approcher (en cours)" : "Approcher"); else snprintf(lab, sizeof lab, "Éveil du lien");
+                rectR(x, y + 4 * ECH, w, h, 14 * ECH, C4(0x000000, .18f));
+                if (B.sel == ids[k]) rectR(x - 3 * ECH, y - 3 * ECH, w + 6 * ECH, h + 6 * ECH, 16 * ECH, C4(0xe8642c, 1));
+                rectR(x, y, w, h, 14 * ECH, C4(fond, 1)); texteC(lab, x + w / 2, y + 18 * ECH, 22 * ECH, C4(0x2b2236, 1)); } }
         for (int i = 0; i < n; i++) {
             float x = x0 + (i % 2) * (w + 12 * ECH), y = y0 + (i / 2) * (h + 10 * ECH); char lab[64]; unsigned fond;
             if (B.etat == B_MENU) {

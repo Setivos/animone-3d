@@ -21,7 +21,7 @@ static struct {
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
-       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES,     /* la vie au village (vie.h) */
+       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED,     /* la vie au village (vie.h) */
        PG_GRAINES, PG_CADEAU };                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
@@ -52,6 +52,7 @@ static void progressionMaj(void);   /* progression.h */
 static void tutoMaj(float dt); static void tutoDessiner2D(void);   /* tutos.h */
 static void fetesMaj(float dt); static void feteDessiner2D(void); static void feteRencontre(int *esp);   /* fetes.h */
 static int raidMaj(void); static void raidDessiner2D(void); static int raidActif(void);   /* raid.h */
+static void vivantMaj(float dt); static void vivantPas(void); static void vivantApresCombat(int issue);   /* vivant.h */
 static void tourAvantCarte(const char *carte); static void tourApresCarte(void); static void tourDessiner3D(void);   /* tour.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
@@ -205,6 +206,7 @@ static void mondeMaj(float dt) {
     if (missionsMaj()) return;       /* le tableau des missions (succes.h) */
     if (raidMaj()) return;           /* le portail du raid (raid.h) */
     fetesMaj(dt);                    /* le cadeau de la fête, les événements du calendrier (fetes.h) */
+    vivantMaj(dt);                   /* le monde vivant : le carnet des nouveaux, le retour des expéditions (vivant.h) */
     succesVerifier();                /* une médaille atteinte ? (succes.h) */
     progressionMaj();                /* les titres donnés par un drapeau (progression.h) */
     tutoMaj(dt);                     /* les tutoriels commencent et finissent tout seuls (tutos.h) */
@@ -260,6 +262,7 @@ static void mondeMaj(float dt) {
         M.caseX = cx; M.caseZ = cz;
         histoireCase(cx, cz);
         vieCase();                   /* la pension, les œufs qui éclosent */
+        vivantPas();                 /* le caractère « trouvaille » (vivant.h) */
         { static int pas = 0; if (++pas >= 60) { pas = 0; for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) amiGain(&P.equipe[i], 1); } }   /* marcher ensemble rapproche */
         for (int i = 0; i < C.npass; i++) if (C.pass[i].x == cx && C.pass[i].y == cz) {
             Passage ps = C.pass[i];
@@ -341,6 +344,7 @@ static void mondeDessiner2D(void) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
     }
+    feteDessiner2D();                /* le bandeau de la fête du moment (fetes.h) */
     enligneDessiner2D();
     histoireDessiner2D();
     pecheDessiner2D();

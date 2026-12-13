@@ -89,6 +89,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   envoyé dans la présence, Nouvelle partie+ : `ngConfirme` garde la partie dans `NG_ANCIENNE`, `ngReprendre` après le choix du
   compagnon dans `commencer`, `ngBonus` aux niveaux) ; `source/tutos.h` : les tutoriels sont des quêtes (`Quete.tuto`, étapes
   `QO_COMPTEUR` = `cptVal`), chargés par `histoireCharger` ; dorment pendant les autotests sauf `tutoForce`.
+- Monde vivant (zone 1, étape 5) : `source/vivant_donnees.h` (après contenu.h : `VIV`, `carStat` dans `calculerStats`) et
+  `source/vivant.h` (après tutos.h) : `Mon.car` / `vict` / `nee` / `lieu` / `ami5` / `rub` (clés car, vic, nee, lieu, ami5, rub
+  comme Animone 2D), `monArriveTous` chaque seconde, `rubansDrapeau` dans `poserDrap`, `vivantApresCombat`, `carnetDessiner`
+  (fiche), `evoBranche` dans `evoCible` (evolution.h), Éveil / Approcher / `styleDebut` / `dresseurSoin` dans combat.h,
+  `carteVariante` dans `carteCharger` (variantes converties par `convertir_cartes.py`, hors liste.json), expéditions `PG_EXPED`
+  (réserve `ranch = 3`). Le monde partagé (écosystème, événements, fantômes, marché, chantier, trésors, Légendaire) reste à faire.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
