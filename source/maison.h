@@ -217,7 +217,7 @@ static void decorPoser(void) {
     snprintf(k->id, sizeof k->id, "%s", id); k->x = DEC.x; k->z = DEC.z; snprintf(k->carte, sizeof k->carte, "%s", DEC.dehors ? QUARTIER : carteMeuble());
     char sorte[28]; int st; meubleSorte(id, sorte, sizeof sorte, &st);
     if (!meublePlat(sorte)) { C.bloque[DEC.z][DEC.x] = 1; C.haut[DEC.z][DEC.x] = 10; }
-    sacAjouter(id, -1); snprintf(DEC.msg, sizeof DEC.msg, "%s posé !", nomObjet(id));
+    sacAjouter(id, -1); compter("meuble", 1); snprintf(DEC.msg, sizeof DEC.msg, "%s posé !", nomObjet(id));
     decorListe(); sauvegarder();
 }
 static void decorStyle(int d) {

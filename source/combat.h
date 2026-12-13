@@ -405,7 +405,7 @@ static void apresKO(void) {
             if (P.equipe[B.moi].pv <= 0) { if (premierDebout() >= 0) evAjout(EV_CHOISIR, 0, 0, NULL); else { evMsg("Tu n'as plus d'Animone en forme…"); evMsg("Tu cours te reposer à Bourg-Trèfle."); evAjout(EV_FIN, 0, 2, NULL); } }
             return;
         }
-        P.victoires++;
+        P.victoires++; missionEvent(MI_VAINCRE, "", 1);     /* les missions et les médailles (succes.h) */
         if (B.dresseur) { evMsg("Tu as battu %s !", B.nomDr); int g = (int)(B.argent * DIFF[diffIdx()].argent * platBonus(EP_ARGENT)); if (g > 0) { P.argent += g; evMsg("Tu gagnes %d pièces.", g); } }
         evAjout(EV_FIN, 0, 1, NULL); return;
     }
@@ -470,7 +470,7 @@ static void evoChercher(void); static int evoLancer(void);
 static void combatFinir(void) {
     if (B.pvp && !B.coop) { pvpFinir(); return; }
     if (B.coop) coopFinir();            /* à deux contre un : pièces, expérience, drapeaux ; puis comme un combat seul */
-    if (B.issue == 4) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); if (accueillir(&m)) P.attrapes[m.esp] = 1; }
+    if (B.issue == 4) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); if (accueillir(&m)) P.attrapes[m.esp] = 1; missionAttraper(m.esp); }
     if (B.issue == 2) {
         soignerEquipe();
         cJSON *d = cJSON_GetObjectItem(JEU, "depart");

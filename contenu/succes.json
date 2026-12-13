@@ -1,0 +1,478 @@
+{
+ "_aide": "Copie de contenu/succes.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "succes": [
+  {
+   "id": "premiers-amis",
+   "nom": "Premiers amis",
+   "description": "Deviens l'ami de 10 Animones.",
+   "sorte": "pris",
+   "but": 10,
+   "recompense": "super-bulle:3",
+   "argent": 200
+  },
+  {
+   "id": "collectionneur",
+   "nom": "Collectionneur",
+   "description": "Deviens l'ami de 40 Animones.",
+   "sorte": "pris",
+   "but": 40,
+   "argent": 1000
+  },
+  {
+   "id": "combattant",
+   "nom": "Petit combattant",
+   "description": "Gagne 30 combats.",
+   "sorte": "vaincre",
+   "but": 30,
+   "recompense": "grande-baie:3"
+  },
+  {
+   "id": "pecheur",
+   "nom": "Pêcheur du lac",
+   "description": "Pêche 15 fois.",
+   "sorte": "pecher",
+   "but": 15,
+   "recompense": "biscuit-calin:3"
+  },
+  {
+   "id": "cuisinier",
+   "nom": "Grand chef",
+   "description": "Cuisine 10 plats.",
+   "sorte": "cuisiner",
+   "but": 10,
+   "argent": 300
+  },
+  {
+   "id": "jardinier",
+   "nom": "Main verte",
+   "description": "Récolte 30 fruits au jardin.",
+   "sorte": "recolter",
+   "but": 30,
+   "recompense": "graine-grande-baie:3"
+  },
+  {
+   "id": "tendresse",
+   "nom": "Plein de tendresse",
+   "description": "Fais 25 câlins à tes Animones.",
+   "sorte": "calin",
+   "but": 25
+  },
+  {
+   "id": "randonneur",
+   "nom": "Randonneur",
+   "description": "Fais 5000 pas.",
+   "sorte": "marcher",
+   "but": 5000,
+   "recompense": "repulsif:2"
+  },
+  {
+   "id": "explorateur",
+   "nom": "Explorateur",
+   "description": "Complète 2 zones de la carte du monde.",
+   "sorte": "zones",
+   "but": 2,
+   "argent": 500
+  },
+  {
+   "id": "heros",
+   "nom": "Héros des gardiens",
+   "description": "Bats 2 gardiens de zone.",
+   "sorte": "gardiens",
+   "but": 2,
+   "argent": 800
+  },
+  {
+   "id": "serviable",
+   "nom": "Toujours prêt",
+   "description": "Réussis 10 missions du jour.",
+   "sorte": "missions",
+   "but": 10,
+   "argent": 600
+  },
+  {
+   "id": "champion",
+   "nom": "Champion de la Ligue",
+   "description": "Gagne la Ligue des Amis.",
+   "sorte": "drapeau",
+   "cible": "champion",
+   "but": 1,
+   "argent": 2000
+  },
+  {
+   "id": "amis-100",
+   "nom": "Grand ami des Animones",
+   "description": "Deviens l'ami de 100 Animones.",
+   "sorte": "pris",
+   "but": 100,
+   "argent": 2500,
+   "titre": "Ami des Animones"
+  },
+  {
+   "id": "amis-200",
+   "nom": "Encyclopédie vivante",
+   "description": "Deviens l'ami de 200 Animones.",
+   "sorte": "pris",
+   "but": 200,
+   "argent": 5000,
+   "titre": "Encyclopédie vivante",
+   "tenue": "chapeau:Casque d'explorateur"
+  },
+  {
+   "id": "amis-300",
+   "nom": "Tous amis !",
+   "description": "Deviens l'ami de 300 Animones.",
+   "sorte": "pris",
+   "but": 300,
+   "recompense": "bulle-maitre:1",
+   "argent": 10000,
+   "titre": "Maître de l'Animodex"
+  },
+  {
+   "id": "vus-150",
+   "nom": "Œil de lynx",
+   "description": "Vois 150 Animones différents.",
+   "sorte": "vus",
+   "but": 150,
+   "recompense": "hyper-bulle:5",
+   "titre": "Œil de lynx"
+  },
+  {
+   "id": "vus-400",
+   "nom": "Observateur",
+   "description": "Vois 400 Animones différents.",
+   "sorte": "vus",
+   "but": 400,
+   "recompense": "bulle-etoile:3",
+   "argent": 3000
+  },
+  {
+   "id": "combats-100",
+   "nom": "Combattant aguerri",
+   "description": "Gagne 100 combats.",
+   "sorte": "vaincre",
+   "but": 100,
+   "recompense": "super-soin:5",
+   "titre": "Combattant"
+  },
+  {
+   "id": "combats-500",
+   "nom": "Légende des combats",
+   "description": "Gagne 500 combats.",
+   "sorte": "vaincre",
+   "but": 500,
+   "recompense": "soin-max:5",
+   "argent": 5000,
+   "titre": "Légende des combats",
+   "tenue": "haut:Cape de héros"
+  },
+  {
+   "id": "attraper-50",
+   "nom": "Main sûre",
+   "description": "Attrape 50 Animones.",
+   "sorte": "attraper",
+   "but": 50,
+   "recompense": "super-bulle:10"
+  },
+  {
+   "id": "attraper-250",
+   "nom": "Lanceur d'élite",
+   "description": "Attrape 250 Animones.",
+   "sorte": "attraper",
+   "but": 250,
+   "recompense": "hyper-bulle:10",
+   "titre": "Lanceur d'élite"
+  },
+  {
+   "id": "badges-4",
+   "nom": "Mi-parcours",
+   "description": "Gagne 4 badges d'arène.",
+   "sorte": "badges",
+   "but": 4,
+   "recompense": "grande-baie:5",
+   "argent": 800
+  },
+  {
+   "id": "badges-8",
+   "nom": "Huit badges",
+   "description": "Gagne 8 badges d'arène.",
+   "sorte": "badges",
+   "but": 8,
+   "argent": 2000,
+   "titre": "Dresseur confirmé"
+  },
+  {
+   "id": "badges-16",
+   "nom": "Deux régions",
+   "description": "Gagne 16 badges d'arène.",
+   "sorte": "badges",
+   "but": 16,
+   "argent": 5000,
+   "titre": "As des arènes"
+  },
+  {
+   "id": "badges-20",
+   "nom": "Collection complète",
+   "description": "Gagne 20 badges d'arène.",
+   "sorte": "badges",
+   "but": 20,
+   "argent": 8000,
+   "titre": "Roi des badges",
+   "tenue": "chapeau:Couronne"
+  },
+  {
+   "id": "archipel",
+   "nom": "Marin de l'Archipel",
+   "description": "Rencontre la vieille Maréonne, à Port-Marée.",
+   "sorte": "drapeau",
+   "but": 1,
+   "cible": "maree-mareonne",
+   "argent": 1000,
+   "titre": "Marin"
+  },
+  {
+   "id": "maree-noire",
+   "nom": "Calme des flots",
+   "description": "Viens à bout de la Marée Noire.",
+   "sorte": "drapeau",
+   "but": 1,
+   "cible": "maree-fin",
+   "argent": 4000,
+   "titre": "Gardien des Marées"
+  },
+  {
+   "id": "niveau-50",
+   "nom": "Force tranquille",
+   "description": "Fais monter un Animone au niveau 50.",
+   "sorte": "niveau",
+   "but": 50,
+   "recompense": "bonbon-dore:2"
+  },
+  {
+   "id": "niveau-100",
+   "nom": "Sommet",
+   "description": "Fais monter un Animone au niveau 100.",
+   "sorte": "niveau",
+   "but": 100,
+   "argent": 10000,
+   "titre": "Au sommet"
+  },
+  {
+   "id": "peche-100",
+   "nom": "Loup de mer",
+   "description": "Pêche 100 fois.",
+   "sorte": "pecher",
+   "but": 100,
+   "recompense": "bulle-onde:5",
+   "titre": "Loup de mer",
+   "tenue": "chapeau:Chapeau de paille"
+  },
+  {
+   "id": "cuisine-50",
+   "nom": "Cordon bleu",
+   "description": "Cuisine 50 plats.",
+   "sorte": "cuisiner",
+   "but": 50,
+   "argent": 2000,
+   "titre": "Cordon bleu",
+   "tenue": "haut:Kimono"
+  },
+  {
+   "id": "jardin-200",
+   "nom": "Pouce vert",
+   "description": "Récolte 200 fois.",
+   "sorte": "recolter",
+   "but": 200,
+   "recompense": "graine-pasteque:5",
+   "titre": "Pouce vert"
+  },
+  {
+   "id": "pas-50000",
+   "nom": "Grand voyageur",
+   "description": "Fais 50 000 pas.",
+   "sorte": "marcher",
+   "but": 50000,
+   "recompense": "repulsif:5",
+   "titre": "Grand voyageur",
+   "tenue": "bas:Bottes"
+  },
+  {
+   "id": "calins-200",
+   "nom": "Câlins à volonté",
+   "description": "Fais 200 câlins à tes Animones.",
+   "sorte": "calin",
+   "but": 200,
+   "recompense": "biscuit-calin:10",
+   "titre": "Tout doux"
+  },
+  {
+   "id": "jouer-50",
+   "nom": "Joueur de bornes",
+   "description": "Joue 50 parties (duels, mini-jeux).",
+   "sorte": "jouer",
+   "but": 50,
+   "argent": 1500,
+   "titre": "Joueur"
+  },
+  {
+   "id": "fabriquer-30",
+   "nom": "Bricoleur",
+   "description": "Fabrique 30 objets à l'établi.",
+   "sorte": "fabriquer",
+   "but": 30,
+   "argent": 1200,
+   "titre": "Bricoleur"
+  },
+  {
+   "id": "miner-50",
+   "nom": "Mineur",
+   "description": "Mine 50 fois dans les filons des grottes.",
+   "sorte": "compteur",
+   "but": 50,
+   "cible": "miner",
+   "argent": 1500,
+   "titre": "Mineur"
+  },
+  {
+   "id": "coudre-10",
+   "nom": "Petites mains",
+   "description": "Couds 10 fois à la machine.",
+   "sorte": "compteur",
+   "but": 10,
+   "cible": "coudre",
+   "argent": 1500,
+   "titre": "Couturier"
+  },
+  {
+   "id": "beaute-5",
+   "nom": "Star des concours",
+   "description": "Présente 5 fois un Animone au concours de beauté.",
+   "sorte": "compteur",
+   "but": 5,
+   "cible": "beaute",
+   "argent": 1500,
+   "titre": "Star des concours"
+  },
+  {
+   "id": "ruban-maitre",
+   "nom": "Ruban de maître",
+   "description": "Gagne le concours de beauté au rang Maître.",
+   "sorte": "drapeau",
+   "but": 1,
+   "cible": "ruban-beaute-3",
+   "argent": 2500,
+   "tenue": "chapeau:Bandeau étoile"
+  },
+  {
+   "id": "duel-25",
+   "nom": "Joueur de cartes",
+   "description": "Gagne 25 duels de cartes.",
+   "sorte": "compteur",
+   "but": 25,
+   "cible": "duel-gagne",
+   "argent": 1500,
+   "titre": "Duelliste"
+  },
+  {
+   "id": "boosters-30",
+   "nom": "Collectionneur de cartes",
+   "description": "Ouvre 30 boosters.",
+   "sorte": "compteur",
+   "but": 30,
+   "cible": "booster",
+   "argent": 1000
+  },
+  {
+   "id": "quetes-20",
+   "nom": "Toujours là pour aider",
+   "description": "Réussis 20 quêtes.",
+   "sorte": "compteur",
+   "but": 20,
+   "cible": "quetes",
+   "argent": 2000,
+   "titre": "Bon samaritain"
+  },
+  {
+   "id": "quetes-50",
+   "nom": "Héros du quotidien",
+   "description": "Réussis 50 quêtes.",
+   "sorte": "compteur",
+   "but": 50,
+   "cible": "quetes",
+   "argent": 5000,
+   "titre": "Héros du quotidien"
+  },
+  {
+   "id": "missions-50",
+   "nom": "Fidèle au tableau",
+   "description": "Réussis 50 missions.",
+   "sorte": "missions",
+   "but": 50,
+   "argent": 2500
+  },
+  {
+   "id": "semaine-10",
+   "nom": "Semaine après semaine",
+   "description": "Réussis 10 missions de la semaine.",
+   "sorte": "compteur",
+   "but": 10,
+   "cible": "missions-semaine",
+   "argent": 3000,
+   "titre": "Régulier"
+  },
+  {
+   "id": "meubles-30",
+   "nom": "Décorateur",
+   "description": "Pose 30 meubles.",
+   "sorte": "compteur",
+   "but": 30,
+   "cible": "meuble",
+   "argent": 1500,
+   "titre": "Décorateur"
+  },
+  {
+   "id": "expeditions-10",
+   "nom": "Chef d'expédition",
+   "description": "Lance 10 expéditions.",
+   "sorte": "compteur",
+   "but": 10,
+   "cible": "expedition",
+   "argent": 1500
+  },
+  {
+   "id": "riche",
+   "nom": "Tirelire pleine",
+   "description": "Aie 100 000 pièces en poche.",
+   "sorte": "argent",
+   "but": 100000,
+   "titre": "Fortuné"
+  },
+  {
+   "id": "zones-20",
+   "nom": "Cartographe",
+   "description": "Complète 20 zones de la carte du monde.",
+   "sorte": "zones",
+   "but": 20,
+   "argent": 4000,
+   "titre": "Cartographe"
+  },
+  {
+   "id": "gardiens-10",
+   "nom": "Briseur de gardiens",
+   "description": "Bats 10 gardiens de zone.",
+   "sorte": "gardiens",
+   "but": 10,
+   "argent": 4000,
+   "titre": "Briseur de gardiens"
+  },
+  {
+   "id": "ngplus",
+   "nom": "Encore une fois !",
+   "description": "Commence une Nouvelle partie+.",
+   "sorte": "compteur",
+   "but": 1,
+   "cible": "ngplus",
+   "argent": 1000,
+   "titre": "Éternel recommenceur"
+  }
+ ]
+}

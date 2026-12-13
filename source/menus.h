@@ -295,7 +295,7 @@ static void menusMaj(float dt) {
         const char *id = MN.marchand->vend[MN.sel]; int prix = (int)jnum(objetDe(id), "prix", 0);
         if (!objetDe(id) || prix <= 0) { snprintf(MN.msg, sizeof MN.msg, "Ce n'est pas à vendre."); }
         else if (P.argent < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d pièces.", prix - P.argent);
-        else { P.argent -= prix; sacAjouter(id, 1); snprintf(MN.msg, sizeof MN.msg, "Tu achètes 1 x %s.", objetNom(id)); }
+        else { P.argent -= prix; sacAjouter(id, 1); compter("acheter", 1); snprintf(MN.msg, sizeof MN.msg, "Tu achètes 1 x %s.", objetNom(id)); }
         MN.msgT = 2;
         return; }
     default: vieMajPage(retour); return;

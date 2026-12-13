@@ -21,7 +21,7 @@ static struct {
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
-       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER,     /* la vie au village (vie.h) */
+       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES,     /* la vie au village (vie.h) */
        PG_GRAINES, PG_CADEAU };                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
@@ -47,6 +47,7 @@ static int vieMaj(float dt); static void vieCase(void); static void vieCarte(voi
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
 static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
+static int missionsMaj(void); static void missionsDessiner2D(void); static int missionsActif(void); static void succesVerifier(void);   /* succes.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
 static void dire(const char *s) {
@@ -193,6 +194,8 @@ static void mondeMaj(float dt) {
     }
     if (minijeuMaj(dt)) return;      /* une borne de mini-jeu (minijeux.h) */
     if (albumMaj()) return;          /* l'album photo (album.h) */
+    if (missionsMaj()) return;       /* le tableau des missions (succes.h) */
+    succesVerifier();                /* une médaille atteinte ? (succes.h) */
     if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
@@ -317,7 +320,7 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
-    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif()) {
+    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif()) {
         disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
         texteC("A", ECR_L - 115 * ECH, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
         rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
@@ -334,5 +337,6 @@ static void mondeDessiner2D(void) {
     enligneInteractionDessiner();
     minijeuDessiner2D();
     albumDessiner2D();
+    missionsDessiner2D();
 }
 #include "promeneurs.h"

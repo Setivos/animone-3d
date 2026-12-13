@@ -78,6 +78,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Album et couleurs (zone 1, étape 4) : `source/album.h` (photo prise par `albumApres3D` à la fin de mondeDessiner3D, BMP dans
   `<données>/photos/`) et `source/couleurs.h` (`Mon.teinte` / `lignee`, dessin par `monTeinteRGB` de jeu.h, `couleurs.json`,
   `/api/jeu/couleur_*`). Pas encore d'étape au scénario (steve, 2026-12-13 : un seul test quand tout sera fait).
+- Missions et médailles (zone 1, étape 5) : `source/succes.h` (inclus après couleurs.h) : `compter()` / `cptVal()` (noms `CPT_NOMS`
+  d'Animone 2D), `missionEvent(MI_…)` appelé là où les choses arrivent (combat.h, peche.h, vie.h, village.h, minijeux.h), tableau
+  `HB_MISSIONS` (`missionsMaj` / `missionsDessiner2D`, monde.h), médailles `succesVerifier` et page `PG_SUCCES` ; `missions.json`,
+  `succes.json` copiés par `copier_histoire.py`.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

@@ -351,3 +351,14 @@ Comme Animone 2D (`source/album.h`, `source/couleurs.h`), dans **Menu → Vie au
   inhabituelle ; à la pension, l'œuf hérite de la couleur de ses parents, les mélange, ou mute en une couleur neuve qu'on
   baptise à l'éclosion (4 noms selon la teinte). Les lignées baptisées partent au NAS (`/api/jeu/couleur_*`,
   `donnees/couleurs.json`) : **Couleurs des joueurs** les montre ; les autres joueurs voient la couleur de l'Animone qui nous suit.
+
+### Missions du jour et médailles (zone 1, étape 5)
+
+Comme Animone 2D (`source/missions.h`, `source/succes.h`), dans `source/succes.h` :
+- **Tableau des missions** à Bourg-Trèfle (objet `missions` des cartes) : 3 missions du jour et 3 de la semaine, tirées de
+  `contenu/missions.json` (attraper, vaincre, récolter, pêcher, cuisiner, fabriquer, marcher, câlins, mini-jeux, ou un compteur) ;
+  un « ! » doré flotte au-dessus quand une récompense attend.
+- **Médailles** (`contenu/succes.json`, **Menu → Vie au village → Médailles**) : vérifiées chaque seconde, avec objets, pièces
+  et titres ; A sur une médaille obtenue prend son titre.
+- Les compteurs (`compter("miner")`…, mêmes noms qu'Animone 2D) et les statistiques sont gardés dans la sauvegarde
+  (`stats`, `compteurs`, `missions`, `titre`, comme Animone 2D).

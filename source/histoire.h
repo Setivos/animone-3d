@@ -101,7 +101,7 @@ static int queteFinir(int i) {
     if (q->prendre) for (int e = 0; e < q->net; e++) if (q->et[e].type == QO_OBJET) donner(q->et[e].id, -q->et[e].nombre);
     char k[64], b[160]; snprintf(k, sizeof k, "quete:%s", q->id); oterDrap(k);
     snprintf(k, sizeof k, "quete:%s:finie", q->id); poserDrap(k);
-    snprintf(b, sizeof b, "Quête réussie : %s !", q->nom); dire(b);
+    snprintf(b, sizeof b, "Quête réussie : %s !", q->nom); dire(b); compter("quetes", 1);
     if (q->recObjet[0]) { char id[40]; int n = lireDon(q->recObjet, id, sizeof id); donner(id, n); }
     if (q->recArgent > 0) { P.argent += q->recArgent; snprintf(b, sizeof b, "Et %d pièces !", q->recArgent); dire(b); }
     if (q->recDrap[0]) poserDrap(q->recDrap);
@@ -299,6 +299,7 @@ static void vieAtelier(Habitant *h); static void filonMiner(Habitant *h); static
 static int villagePanneau(Habitant *h); static void villageBoite(Habitant *h); static int villageEtabli(Habitant *h); static void villageDessinerBoite(Habitant *h, V3 p);   /* village.h */
 static void vitrineVoir(Habitant *h); static void vitrineDessiner(Habitant *h);   /* maison.h */
 static void minijeuBorne(Habitant *h); static void concoursPupitre(Habitant *h); static void minijeuDessinerObjet(Habitant *h, V3 p); static void minijeuxCarte(void);   /* minijeux.h */
+static void missionsOuvrir(void); static void missionsDessinerObjet(Habitant *h, V3 p); static void missionsCarte(void);   /* succes.h */
 static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
 static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
@@ -425,6 +426,7 @@ static void histoireParler(Habitant *h) {
     case HB_VITRINE: vitrineVoir(h); return;
     case HB_MINIJEU: minijeuBorne(h); return;
     case HB_CONCOURS: concoursPupitre(h); return;
+    case HB_MISSIONS: missionsOuvrir(); return;
     case HB_INTERRUPTEUR:
         if (aDrap(h->drapeau)) { dire("Le levier est déjà baissé."); return; }
         poserDrap(h->drapeau);
@@ -534,7 +536,7 @@ static void histoireCarte(void) {
         H.marque[i] = h->cache ? 0 : marqueDe(h);
     }
     if (H.approche >= C.npnj) H.approche = -1;
-    minijeuxCarte();
+    minijeuxCarte(); missionsCarte();
 }
 static void histoireCase(int x, int z) {
     for (int i = 0; i < C.npnj; i++) {
@@ -749,6 +751,7 @@ static void histoireDessiner3D(void) {
         case HB_BOITE: villageDessinerBoite(h, p); break;
         case HB_VITRINE: vitrineDessiner(h); break;
         case HB_MINIJEU: case HB_CONCOURS: minijeuDessinerObjet(h, p); break;
+        case HB_MISSIONS: missionsDessinerObjet(h, p); break;
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;

@@ -205,6 +205,7 @@ static void mjTerminer(void) {
     const char *id = MJ[MG.jeu].id; int best = MG.score[0] > MG.score[1] || !MG.deux ? MG.score[0] : MG.score[1];
     MG.pieces = best * MJ[MG.jeu].pieces; if (MG.pieces > 2000) MG.pieces = 2000;
     P.argent += MG.pieces;
+    if (!MG.deux) missionEvent(MI_JOUER, id, 1);      /* les missions (succes.h) */
     MG.record = best > mjRecord(id); if (MG.record) mjRecordPoser(id, best);
     /* le concours : seul, on envoie son score (le NAS garde le meilleur de la semaine) */
     MG.concours = concoursDe(id); MG.envoye = 0;

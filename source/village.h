@@ -395,7 +395,7 @@ static void planter(int pl) {
     int k = P.njardin++; memset(&P.jardin[k], 0, sizeof P.jardin[k]);
     parcelleCle(q, P.jardin[k].ou, sizeof P.jardin[k].ou); snprintf(P.jardin[k].plante, sizeof P.jardin[k].plante, "%s", p->id);
     P.jardin[k].t = (double)time(NULL); P.jardin[k].arrose = pluieIci();
-    sacAjouter(p->graine, -1); sauvegarder();
+    sacAjouter(p->graine, -1); compter("planter", 1); sauvegarder();
     snprintf(b, sizeof b, "Tu plantes : %s. %s", p->nom, P.jardin[k].arrose ? "La pluie l'arrose déjà !" : "N'oublie pas de l'arroser !"); dire(b);
 }
 static void jardinAction(int i) {
@@ -419,13 +419,13 @@ static void jardinAction(int i) {
     Plante *p = &PLANTES[planteDe(P.jardin[k].plante)];
     if (P.jardin[k].etape >= 3) {                                                    /* la récolte */
         int n = p->quantite + (rand() % 3 == 0);
-        sacAjouter(p->recolte, n); jardinOter(k); compGagner("jardinage", -1);
+        sacAjouter(p->recolte, n); jardinOter(k); compGagner("jardinage", -1); missionEvent(MI_RECOLTER, p->recolte, n); compter("recolte-jardin", 1);
         int f = premierDebout(); if (f >= 0) amiGain(&P.equipe[f], 1);
         snprintf(b, sizeof b, "Tu récoltes %d x %s ! La parcelle est libre : tu peux replanter.", n, objetNom(p->recolte)); dire(b);
         sauvegarder(); return;
     }
     if (!P.jardin[k].arrose) {                                                       /* arroser */
-        P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); int a = jardinAide();
+        P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); int a = jardinAide(); compter("arroser", 1);
         if (a >= 0) snprintf(b, sizeof b, "Tu arroses : %s. %s chante doucement pour elle : elle poussera plus vite !", p->nom, P.equipe[a].surnom);
         else snprintf(b, sizeof b, "Tu arroses : %s. Elle va pouvoir pousser.", p->nom);
         dire(b); sauvegarder(); return;
@@ -450,7 +450,7 @@ static void jardinEtiquette(int i, char *b, size_t n) {
 static void villageCase(int x, int z) {
     for (int i = 0; i < C.nparc; i++) { Parcelle *q = &C.parc[i]; if (q->x != x || q->y != z || !parcelleActive(q) || parcelleVoisine(q)) continue;
         int k = jardinDe(q), pl = k >= 0 ? planteDe(P.jardin[k].plante) : -1; if (pl < 0 || P.jardin[k].arrose || P.jardin[k].etape >= 3) return;
-        parcellePousse(k); P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL);
+        parcellePousse(k); P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); compter("arroser", 1);
         char b[120]; snprintf(b, sizeof b, "Tu arroses %s au passage.", PLANTES[pl].nom); infoBreve(b); return; }
 }
 

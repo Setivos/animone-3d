@@ -219,6 +219,8 @@ for nom in noms:
         elif o['type'] in ('minijeu', 'concours'):     # une borne de mini-jeu, le pupitre d'un concours (source/minijeux.h)
             pnj.append(commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y,
                                      o['type']: str(p.get('jeu' if o['type'] == 'minijeu' else 'concours', '') or '')}))
+        elif o['type'] == 'missions':       # le tableau des missions du jour (source/succes.h)
+            pnj.append(commun(o, p, {'nom': o['name'] or 'Tableau des missions', 'x': x, 'y': y, 'missions': True}))
         elif o['type'] == 'vitrine':        # une vitrine de collection (source/maison.h)
             pnj.append(commun(o, p, {'nom': o['name'] or 'Vitrine', 'x': x, 'y': y, 'vitrine': p.get('collection', '')}))
         elif o['type'] == 'lumiere':        # une lumière qui s'allume le soir (et dans les grottes)

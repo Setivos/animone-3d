@@ -4,6 +4,9 @@
 /* un meuble posé dans la maison (maison.h) : l'objet du sac, sa case, sa carte (« » : le rez-de-chaussée, comme Animone 2D) */
 #define MAX_MEUBLES 64
 typedef struct { char id[40]; int x, z; char carte[32]; } Meuble;
+/* les missions et les médailles (succes.h) : les sortes de choses que l'on compte, une mission du tableau */
+enum { MI_ATTRAPER, MI_VAINCRE, MI_RECOLTER, MI_PECHER, MI_CUISINER, MI_MARCHER, MI_CALIN, MI_JOUER, MI_FABRIQUER, MI_N };
+typedef struct { char id[28]; int but, prog, fait; } MisSlot;
 typedef struct {
     int esp, niv, xp, pv, pvmax, atq, def, vit;
     int att[4], natt;
@@ -48,6 +51,11 @@ typedef struct {
     int facade;                                            /* la façade de ma maison au Village des Joueurs (maison.json → facades) */
     Meuble dehors[24]; int ndehors;                        /* les décorations posées sur mon terrain */
     double champsT; struct { char id[32]; int n; } panier[16]; int npanier;   /* les jardiniers : leur dernier passage, leurs récoltes */
+    /* les missions et les médailles (succes.h) */
+    int st[MI_N];                                          /* ce que l'on a fait en tout (attrapé, vaincu, pêché…) */
+    struct { char id[24]; int n; } cpt[96]; int ncpt;      /* les autres compteurs (« miner », « coudre »…, comme Animone 2D) */
+    MisSlot mis[3], misS[3]; int nmis, nmisS, misJour, misSem, misReussies;   /* les missions du jour, de la semaine */
+    char titre[40];                                        /* le titre choisi (une médaille) */
 } Partie;
 static Partie P;
 
@@ -190,6 +198,9 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
 static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
+static void succesSauver(cJSON *r); static void succesChargerPartie(cJSON *r);   /* succes.h */
+static void compter(const char *quoi, int n); static void missionEvent(int sorte, const char *quoi, int n);
+static void missionAttraper(int esp); static void missionVaincre(int esp);
 /* les plats (vie.h, comme Animone 2D) : soigner, ou un bonus pendant quelques minutes */
 enum { EP_SOIN, EP_XP, EP_ARGENT, EP_CHANCE, EP_VITESSE, EP_FORCE, EP_GARDE, EP_N };
 static float platBonus(int effet) { return P.platEffet == effet && effet > EP_SOIN && P.platFin > (double)time(NULL) ? P.platMult : 1.f; }   /* vie.h : la réserve, le ranch, la pension, les compétences… */
