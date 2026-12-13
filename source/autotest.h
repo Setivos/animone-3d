@@ -1528,6 +1528,60 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 8) {
             P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 64: { /* au Village des Joueurs (sans NAS, VQ.essai) : la façade, les décorations du terrain, les jardiniers de l'enclos */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.infoT = 0;
+            P.terrain = 1; P.facade = 0; P.ndehors = 0; P.npanier = 0; P.njardin = 0; P.nres = 0; VQ.essai = 1;
+            stylesCharger();
+            char js[700]; snprintf(js, sizeof js, "{\"terrains\": [{\"n\": 1, \"id\": \"moi00001\", \"nom\": \"Toi\", \"moi\": 1, \"champs\": 4},"
+                " {\"n\": 2, \"id\": \"zoe00001\", \"nom\": \"Zoe\", \"champs\": 4, \"facade\": 9, \"dehors\": [{\"id\": \"meuble-plante-asie\", \"x\": 18, \"y\": 13}, {\"id\": \"meuble-lampe-moderne\", \"x\": 25, \"y\": 13}]}]}");
+            cJSON *j = cJSON_Parse(js); quartierLire(j); cJSON_Delete(j);
+            mondeEntrer(QUARTIER, 6.5f, 14.5f); M.angle = PI; M.camAngle = 0.5f;
+            /* la façade : au panneau de mon terrain, « Façade suivante » */
+            Habitant *pa = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PANNEAU && C.pnj[i].terrain == 1) pa = &C.pnj[i];
+            if (pa) { atDevant(pa); histoireParler(pa); }
+            verifier(pa && V.choix && V.nchoix == 4 && !strcmp(V.choixL[0], "Façade suivante"), "le panneau de mon terrain : changer de façade");
+            V.choix = 0; panneauChoix(0); V.choix = 0; M.nlignes = 0;
+            int k1 = -1, k2 = -1; for (int k = 0; k < C.nfac; k++) { if (C.fac[k].terrain == 1) k1 = k; if (C.fac[k].terrain == 2) k2 = k; }
+            verifier(C.nfac == 15 && P.facade == 1 && k1 >= 0 && !strcmp(facadeDe(k1), FACS[1].id), "ma maison prend la façade suivante (Maison verte)");
+            verifier(k2 >= 0 && !strcmp(facadeDe(k2), FACS[9].id), "chez Zoé : la façade qu'elle a choisie (Igloo)");
+            /* les décorations dehors : seulement sur mon terrain, ni dans l'enclos ni sur le jardin */
+            static const char *D[3] = {"meuble-plante-standard", "meuble-deco-noel", "meuble-lampe-rustique"};
+            for (int i = 0; i < 3; i++) sacAjouter(D[i], 1);
+            verifier(decorPossible(), "sur mon terrain, on peut décorer");
+            decorOuvrir(); verifier(DEC.on && DEC.dehors, "Décorer : mon terrain");
+            int x0, z0, x1, z1, pose = 0; terrainRect(1, &x0, &z0, &x1, &z1);
+            for (int z = z0; z <= z1 && pose < 3; z++) for (int x = x0; x <= x1 && pose < 3; x++) if (decorLibre(x, z) && (x + z) % 3 == 0) {
+                DEC.x = x; DEC.z = z; for (int k = 0; k < DEC.nliste; k++) if (!strcmp(DEC.liste[k], D[pose])) DEC.sel = k; decorPoser(); pose++; }
+            verifier(P.ndehors == 3 && !strcmp(P.dehors[0].carte, QUARTIER), "3 décorations posées sur mon terrain");
+            sacAjouter("meuble-tapis-standard", 1); decorListe(); DEC.x = 30; DEC.z = 20; decorPoser();
+            verifier(P.ndehors == 3 && strstr(DEC.msg, "pas ton terrain"), "pas en dehors de mon terrain");
+            decorFermer();
+            /* les jardiniers : un Animone Feuille dans mon enclos ; une baie plantée il y a 10 heures */
+            int feu = -1; for (int e = 0; e < NESP && feu < 0; e++) { Mon m = nouveauMon(e, 5); if (jardinierEst(&m)) feu = e; }
+            if (feu >= 0) { P.reserve[0] = nouveauMon(feu, 5); P.reserve[0].ranch = 2; P.nres = 1; }
+            Parcelle *q = NULL; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 1 && C.parc[i].rang == 1) { q = &C.parc[i]; break; }
+            int pl = planteDe("baie"); double now = (double)time(NULL);
+            if (q && pl >= 0) { parcelleCle(q, P.jardin[0].ou, sizeof P.jardin[0].ou); snprintf(P.jardin[0].plante, 24, "baie"); P.jardin[0].etape = 0; P.jardin[0].arrose = 1; P.jardin[0].t = now - 10 * 3600; P.njardin = 1;
+                sacAjouter(PLANTES[pl].graine, 1); }
+            P.champsT = now - 10 * 3600;
+            int rec = jardiniersMaj();
+            verifier(feu >= 0 && jardiniersNb() == 1, "un Animone Feuille de l'enclos jardine");
+            verifier(rec >= 2 && P.npanier >= 1, "les jardiniers ont arrosé, récolté et replanté pendant mon absence");
+            Enclos *e = NULL; for (int i = 0; i < C.nencl; i++) if (C.encl[i].terrain == 1) e = &C.encl[i];
+            int avant = sacCompte(PLANTES[pl >= 0 ? pl : 0].recolte);
+            if (e) enclosParler(e);
+            verifier(M.nlignes >= 1 && strstr(M.lignes[0], "jardiniers") && P.npanier == 0 && sacCompte(PLANTES[pl >= 0 ? pl : 0].recolte) > avant, "au portillon, le panier des jardiniers");
+            M.nlignes = 0; M.apresLignes = NULL; MN.page = PG_AUCUNE; RVAL = 1;
+            char *t = sauvegardeTexte(); Partie av = P; int ok = chargerTexte(t); free(t);
+            verifier(ok && P.facade == 1 && P.ndehors == 3 && !strcmp(P.dehors[2].id, av.dehors[2].id) && P.champsT == av.champsT, "la façade, les décorations et les jardiniers sont gardés dans la sauvegarde");
+            C.id[0] = 0; mondeEntrer(QUARTIER, 6.5f, 15.5f); M.angle = PI; M.camAngle = 0.55f; M.banniere = 0;
+            verifier(C.bloque[P.dehors[0].z][P.dehors[0].x] == 1, "les décorations bloquent leur case");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("72a-terrain"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

@@ -17,15 +17,15 @@
 #define MAX_PLANTES 48
 
 /* ---------------------------------------------------------------- les réglages (village.json → terrains) */
-static struct { int charge, depart, pack, max, nprix, enclos; int prix[8]; } VIL;
+static struct { int charge, depart, pack, max, nprix, enclos, parJardinier; int prix[8]; } VIL;
 static void villageCharger(void) {
     if (VIL.charge) return;
-    VIL.charge = 1; VIL.depart = 4; VIL.pack = 4; VIL.max = 20; VIL.enclos = 6;
+    VIL.charge = 1; VIL.depart = 4; VIL.pack = 4; VIL.max = 20; VIL.enclos = 6; VIL.parJardinier = 4;
     VIL.nprix = 4; VIL.prix[0] = 50000; VIL.prix[1] = 100000; VIL.prix[2] = 150000; VIL.prix[3] = 200000;
     cJSON *j = lireJSON("village.json"), *v = cJSON_GetObjectItem(j, "terrains");
     if (cJSON_IsObject(v)) {
         VIL.depart = (int)jnum(v, "parcellesDepart", 4); VIL.pack = (int)jnum(v, "parcellesParLot", 4); VIL.max = (int)jnum(v, "parcellesMax", 20);
-        VIL.enclos = (int)jnum(v, "enclos", 6);
+        VIL.enclos = (int)jnum(v, "enclos", 6); VIL.parJardinier = (int)jnum(v, "parcellesParJardinier", 4);
         cJSON *it; int n = 0; cJSON_ArrayForEach(it, cJSON_GetObjectItem(v, "prix")) if (cJSON_IsNumber(it) && n < 8) VIL.prix[n++] = it->valueint;
         if (n) VIL.nprix = n;
     }
@@ -83,6 +83,7 @@ typedef struct {
     struct { int esp, brillant; } enc[ENCLOS_CAP];                 /* son enclos */
     struct { char ou[48], plante[24]; int etape; } jar[24];        /* son jardin */
     char sol[32], mur[32]; Meuble meub[MAX_MEUBLES]; int nmeub;     /* sa maison (maison.h : on la voit en visite) */
+    int facade; Meuble deh[24]; int ndeh;                           /* sa façade (-1 : celle de la carte), ses décorations dehors */
 } Terrain;
 typedef struct { int esp, brillant, terrain, mien; float x, z, angle, pause, x0, z0, x1, z1; V3 but; Lecteur l; } Pensionnaire;
 static struct {
@@ -99,6 +100,7 @@ static struct {
 } VQ = {.sortieX = -1};
 
 static int quartierIci(void) { return !strcmp(C.id, QUARTIER); }
+static int jardiniersMaj(void);   /* les jardiniers de l'enclos (plus bas) */
 static int champsTerrain(int t) {
     if (t == P.terrain) return mesChamps();
     villageCharger(); int c = t >= 1 && t <= NB_TERRAINS ? VQ.t[t].champs : 0; return c < VIL.depart ? VIL.depart : c;
@@ -117,7 +119,7 @@ static int parcelleChezVoisin(const Parcelle *q, int *etape) {
     for (int i = 0; i < t->nj; i++) if (!strcmp(t->jar[i].ou, k)) { *etape = t->jar[i].etape; return planteDe(t->jar[i].plante); }
     return -1;
 }
-static int meublesLire(cJSON *a, Meuble *L, int max);   /* maison.h */
+static int meublesLire(cJSON *a, Meuble *L, int max); static int facadeNb(void);   /* maison.h */
 static int quartierLire(cJSON *j) {
     memset(VQ.t, 0, sizeof VQ.t); VQ.connu = 0;
     for (int t = 1; t <= NB_TERRAINS; t++) VQ.t[t].libre = 1;
@@ -137,6 +139,7 @@ static int quartierLire(cJSON *j) {
         cJSON *mo = cJSON_GetObjectItem(it, "maison");          /* sa maison : ses meubles, son sol, ses murs */
         snprintf(t->sol, sizeof t->sol, "%s", jstr(mo, "sol", "")); snprintf(t->mur, sizeof t->mur, "%s", jstr(mo, "mur", ""));
         t->nmeub = meublesLire(cJSON_GetObjectItem(mo, "meubles"), t->meub, MAX_MEUBLES);
+        t->facade = (int)jnum(it, "facade", -1); t->ndeh = meublesLire(cJSON_GetObjectItem(it, "dehors"), t->deh, 24);
         if (t->moi) mien = n;
     }
     if (mien) P.terrain = mien;
@@ -193,6 +196,7 @@ static void villageArrivee(void) {
     if (P.terrain && VQ.connu && !VQ.t[P.terrain].moi) P.terrain = 0;      /* (pris par quelqu'un d'autre entre-temps) */
     ranchMaj();
     enclosPlacer();
+    if (jardiniersMaj()) { infoBreve("Tes jardiniers ont travaillé : un panier t'attend au portillon de l'enclos !"); M.infoT = 4; }
     if (P.terrain && VQ.t[P.terrain].lettres > 0) { char b[96]; int n = VQ.t[P.terrain].lettres;
         snprintf(b, sizeof b, "Tu as %d lettre%s dans ta boîte aux lettres !", n, n > 1 ? "s" : ""); infoBreve(b); M.infoT = 4; }
 }
@@ -239,21 +243,26 @@ static void champsAcheter(void) {
     P.argent -= prix; P.champs = mesChamps() + lot; sauvegarder();
     snprintf(b, sizeof b, "Ton jardin s'agrandit : %d parcelles en plus, %d en tout !", lot, mesChamps()); dire(b);
 }
+static int villagePanneau(Habitant *h); static Habitant *panneauH;
+static void dehorsRanger(void); static const char *facadeNom(int f);   /* maison.h */
 static void panneauChoix(int r) {
     Terrain *t = &VQ.t[panneauT];
-    if (t->moi) { if (r == 0 && champsPrix()) champsAcheter(); return; }
+    if (t->moi) {
+        if (r == 0 || r == 1) { int n = facadeNb(); if (n) P.facade = (P.facade + (r == 0 ? 1 : n - 1)) % n; sauvegarder(); if (panneauH) villagePanneau(panneauH); return; }
+        if (r == 2 && champsPrix()) champsAcheter();
+        return; }
     if (t->libre && r == 0) quartierChoisir(panneauT);
 }
 static int villagePanneau(Habitant *h) {
     int n = h->terrain; if (n < 1 || n > NB_TERRAINS || !quartierIci()) return 0;
-    Terrain *t = &VQ.t[n]; char b[300]; panneauT = n; V.hab = NULL;
+    Terrain *t = &VQ.t[n]; char b[300]; panneauT = n; V.hab = NULL; panneauH = h;
     if (!VQ.connu) { snprintf(b, sizeof b, "Terrain %d.", n); dire(b); return 1; }
     if (t->moi) {
-        int prix = champsPrix();
-        snprintf(b, sizeof b, "Terrain %d : ta maison ! Ton jardin a %d parcelles%s", n, mesChamps(), prix ? "." : " (toutes !).");
-        char l0[48]; snprintf(l0, sizeof l0, "Agrandir le jardin (%d)", prix);
-        const char *L[2] = {l0, "C'est parfait"}, *L1[1] = {"C'est parfait"};
-        if (prix) vieQuestion(b, L, 2, panneauChoix); else vieQuestion(b, L1, 1, panneauChoix);
+        int prix = champsPrix(), nf = facadeNb();
+        snprintf(b, sizeof b, "Terrain %d : ta maison ! Façade : %s (%d sur %d). Ton jardin a %d parcelles%s", n, facadeNom(P.facade), P.facade % (nf ? nf : 1) + 1, nf, mesChamps(), prix ? "." : " (toutes !).");
+        char l2[48]; snprintf(l2, sizeof l2, prix ? "Agrandir le jardin (%d)" : "C'est parfait", prix);
+        const char *L[4] = {"Façade suivante", "Façade d'avant", l2, "C'est parfait"};
+        vieQuestion(b, L, prix ? 4 : 3, panneauChoix);
         return 1;
     }
     if (t->libre) {
@@ -269,6 +278,7 @@ static int villagePanneau(Habitant *h) {
 }
 static void quartierChoisir(int n) {
     M.nlignes = 0; M.ligne = 0;
+    if (P.terrain && P.terrain != n && P.ndehors) dehorsRanger();      /* on déménage : les décorations du terrain reviennent dans le sac */
     if (VQ.essai) {                     /* (les tests sans NAS) */
         for (int t = 1; t <= NB_TERRAINS; t++) if (VQ.t[t].moi) { VQ.t[t].moi = 0; VQ.t[t].libre = 1; }
         VQ.t[n].libre = 0; VQ.t[n].moi = 1; snprintf(VQ.t[n].nom, sizeof VQ.t[n].nom, "Toi");
@@ -444,13 +454,70 @@ static void villageCase(int x, int z) {
         char b[120]; snprintf(b, sizeof b, "Tu arroses %s au passage.", PLANTES[pl].nom); infoBreve(b); return; }
 }
 
+
+/* ---------------------------------------------------------------- les jardiniers de l'enclos (comme Animone 2D) :
+   les Animones de mon enclos d'un type jardinier (production.json → jardiniers : Feuille, Onde) s'occupent de mon jardin
+   du village pendant que je n'y suis pas : ils arrosent, récoltent ce qui est mûr (dans un panier, au portillon) et
+   replantent la même graine si le sac en a. Chacun s'occupe de « parcellesParJardinier » parcelles (village.json). */
+static struct { int charge, ntypes, nesp; char types[8][16], esp[16][32]; } JARD;
+static int jardinierEst(const Mon *m) {
+    if (!JARD.charge) { JARD.charge = 1; cJSON *j = lireJSON("production.json"), *g = cJSON_GetObjectItem(j, "jardiniers"), *it;
+        cJSON_ArrayForEach(it, cJSON_GetObjectItem(g, "types")) if (cJSON_IsString(it) && JARD.ntypes < 8) snprintf(JARD.types[JARD.ntypes++], 16, "%s", it->valuestring);
+        cJSON_ArrayForEach(it, cJSON_GetObjectItem(g, "especes")) if (cJSON_IsString(it) && JARD.nesp < 16) snprintf(JARD.esp[JARD.nesp++], 32, "%s", it->valuestring);
+        cJSON_Delete(j); }
+    for (int i = 0; i < JARD.nesp; i++) if (!strcmp(JARD.esp[i], ESP[m->esp].id)) return 1;
+    for (int i = 0; i < JARD.ntypes; i++) if (aLeType(m, JARD.types[i])) return 1;
+    return 0;
+}
+static int jardiniersNb(void) { int n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == 2 && jardinierEst(&P.reserve[i])) n++; return n; }
+static void panierAjout(const char *id, int n) {
+    for (int i = 0; i < P.npanier; i++) if (!strcmp(P.panier[i].id, id)) { P.panier[i].n += n; return; }
+    if (P.npanier < 16) { snprintf(P.panier[P.npanier].id, 32, "%s", id); P.panier[P.npanier++].n = n; }
+}
+/* les jardiniers passent (à l'arrivée au village) : renvoie le nombre de récoltes */
+static int jardiniersMaj(void) {
+    double now = (double)time(NULL);
+    if (P.champsT <= 0 || P.champsT > now) { P.champsT = now; return 0; }
+    int nj = jardiniersNb(); double depuis = P.champsT; P.champsT = now;
+    if (!nj || !P.terrain) return 0;
+    villageCharger(); plantesCharger();
+    int capa = nj * VIL.parJardinier, vu = 0, recoltes = 0;
+    for (int k = 0; k < P.njardin && vu < capa; k++) {
+        if (strncmp(P.jardin[k].ou, QUARTIER ":", sizeof QUARTIER)) continue;
+        vu++;
+        for (int tour = 0; tour < 200; tour++) {
+            int pl = planteDe(P.jardin[k].plante); if (pl < 0) break;
+            Plante *p = &PLANTES[pl]; double d = p->minutes * 60.0 / 3.0;
+            if (P.jardin[k].etape >= 3) {                                   /* mûre : ils récoltent, et replantent si le sac a la graine */
+                panierAjout(p->recolte, p->quantite); recoltes++;
+                if (sacCompte(p->graine) > 0 && (!p->saisons || (p->saisons >> saisonIdx() & 1))) {
+                    sacAjouter(p->graine, -1); P.jardin[k].etape = 0; P.jardin[k].arrose = 1; continue; }
+                jardinOter(k); k--; break;
+            }
+            if (!P.jardin[k].arrose) { P.jardin[k].arrose = 1; if (P.jardin[k].t < depuis) P.jardin[k].t = depuis; }
+            if (now - P.jardin[k].t >= d) { P.jardin[k].etape++; P.jardin[k].arrose = 0; P.jardin[k].t += d; }
+            else break;
+        }
+    }
+    return recoltes;
+}
+/* le panier du portillon : tout va dans le sac ; le texte « 3 x Baie, 2 x Pomme » dans b */
+static int panierRamasser(char *b, size_t n) {
+    size_t l = 0; int tot = 0; b[0] = 0;
+    for (int i = 0; i < P.npanier; i++) { sacAjouter(P.panier[i].id, P.panier[i].n); tot += P.panier[i].n;
+        if (l + 50 < n) l += (size_t)snprintf(b + l, n - l, "%s%d x %s", i ? ", " : "", P.panier[i].n, nomObjet(P.panier[i].id)); }
+    P.npanier = 0; return tot;
+}
+
 /* ---------------------------------------------------------------- l'enclos (le portillon) */
 static void enclosParler(Enclos *e) {
     Terrain *t = &VQ.t[e->terrain]; char b[300];
     M.nlignes = 0; M.ligne = 0;
     if (e->terrain == P.terrain && P.terrain) {          /* mon enclos : l'écran du ranch, pour l'enclos (RVAL = 2 jusqu'à sa fermeture) */
         RVAL = 2; ranchMaj();
-        char l[300]; if (productionRamasser(l, sizeof l)) { snprintf(b, sizeof b, "Tes Animones t'attendaient au portillon avec un panier : %s !", l); dire(b); sauvegarder(); M.apresLignes = ranchOuvrir; return; }
+        char l[300];
+        if (P.npanier) { char j[300]; panierRamasser(j, sizeof j); snprintf(b, sizeof b, "Tes jardiniers ont récolté pendant ton absence : %s !", j); dire(b); sauvegarder(); }
+        if (productionRamasser(l, sizeof l)) { snprintf(b, sizeof b, "Tes Animones t'attendaient au portillon avec un panier : %s !", l); dire(b); sauvegarder(); M.apresLignes = ranchOuvrir; return; }
         ranchOuvrir(); return;
     }
     if (t->libre) { dire("Un petit enclos tout vide : il attend les Animones du futur voisin."); return; }
@@ -535,6 +602,9 @@ static int villageDessinerPage(void) {
 /* ---------------------------------------------------------------- la sauvegarde */
 static void villageSauver(cJSON *j) {
     if (P.terrain) cJSON_AddNumberToObject(j, "terrain", P.terrain);
+    if (P.champsT > 0) cJSON_AddNumberToObject(j, "champsT", P.champsT);
+    if (P.npanier) { cJSON *a = cJSON_AddArrayToObject(j, "panier");
+        for (int i = 0; i < P.npanier; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "id", P.panier[i].id); cJSON_AddNumberToObject(o, "n", P.panier[i].n); cJSON_AddItemToArray(a, o); } }
     if (P.champs) cJSON_AddNumberToObject(j, "champs", P.champs);
     if (P.njardin) { cJSON *a = cJSON_AddArrayToObject(j, "jardin");
         for (int i = 0; i < P.njardin; i++) { cJSON *o = cJSON_CreateObject();
@@ -544,6 +614,9 @@ static void villageSauver(cJSON *j) {
 }
 static void villageChargerPartie(cJSON *j) {
     P.terrain = (int)jnum(j, "terrain", 0); P.champs = (int)jnum(j, "champs", 0); cJSON *o;
+    P.champsT = jnum(j, "champsT", 0);
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "panier")) if (P.npanier < 16 && objetDe(jstr(o, "id", ""))) {
+        snprintf(P.panier[P.npanier].id, 32, "%s", jstr(o, "id", "")); P.panier[P.npanier].n = (int)jnum(o, "n", 1); P.npanier++; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "jardin")) if (P.njardin < 40) {
         snprintf(P.jardin[P.njardin].ou, 48, "%s", jstr(o, "ou", "")); snprintf(P.jardin[P.njardin].plante, 24, "%s", jstr(o, "plante", ""));
         P.jardin[P.njardin].etape = (int)jnum(o, "etape", 0); P.jardin[P.njardin].arrose = (int)jnum(o, "arrose", 0); P.jardin[P.njardin].t = jnum(o, "t", 0);

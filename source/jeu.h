@@ -44,6 +44,9 @@ typedef struct {
     /* la maison (maison.h) : les meubles posés, le sol et les murs choisis */
     Meuble meubles[MAX_MEUBLES]; int nmeubles;
     char maisonSol[32], maisonMur[32];
+    int facade;                                            /* la façade de ma maison au Village des Joueurs (maison.json → facades) */
+    Meuble dehors[24]; int ndehors;                        /* les décorations posées sur mon terrain */
+    double champsT; struct { char id[32]; int n; } panier[16]; int npanier;   /* les jardiniers : leur dernier passage, leurs récoltes */
 } Partie;
 static Partie P;
 

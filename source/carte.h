@@ -69,6 +69,7 @@ typedef struct {
     Mesh eau;
     Bloc blocs[MAX_BLOCS]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
+    struct { int x, y, terrain; char orig[24], type[24]; Mesh m; } fac[16]; int nfac;   /* le Village des Joueurs : la maison de chaque terrain (sa façade, maison.h) */
     int interieur; V3 mur, mur2; int murMotif; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
     char meteos[100], meteoDate[48], meteo[16]; int brillants;
     int ranch;                                /* le ranch : les Animones qui y vivent s'y promènent (vie.h) */
@@ -364,6 +365,7 @@ static int carteCharger(const char *id) {
     cJSON *j = lireJSON(nom); if (!j) return 0;
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
+    for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
     for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
@@ -408,7 +410,9 @@ static int carteCharger(const char *id) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         const char *ty = jstr(o, "type", "maison");
-        if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
+        if (!strcmp(id, "village-joueurs") && strcmp(ty, "serre") && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
+            C.fac[C.nfac].x = x; C.fac[C.nfac].y = y; snprintf(C.fac[C.nfac].orig, 24, "%s", ty); C.nfac++; }
+        else if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
         else batiment(&cd, ty, x, y);
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
@@ -501,6 +505,8 @@ static int carteCharger(const char *id) {
         p->terrain = (int)jnum(o, "terrain", 0); snprintf(p->si, sizeof p->si, "%s", jstr(o, "si", ""));
         if (p->x >= 0 && p->y >= 0 && p->x < C.L && p->y < C.H) C.bloque[p->y][p->x] = 0;
     }
+    for (int k = 0; k < C.nfac; k++) for (int i = 0; i < C.npass; i++)     /* la maison d'un terrain : celle juste derrière sa porte */
+        if (C.pass[i].terrain && abs(C.pass[i].x - C.fac[k].x) <= 1 && C.pass[i].y - C.fac[k].y >= 1 && C.pass[i].y - C.fac[k].y <= 3) C.fac[k].terrain = C.pass[i].terrain;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "parcelles")) if (C.nparc < MAX_PARC) {
         Parcelle *q = &C.parc[C.nparc++];
         q->id = (int)jnum(o, "id", C.nparc); q->x = (int)jnum(o, "x", 0); q->y = (int)jnum(o, "y", 0); q->terrain = (int)jnum(o, "terrain", 0); q->rang = (int)jnum(o, "rang", 0);
