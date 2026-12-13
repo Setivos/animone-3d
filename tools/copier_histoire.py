@@ -35,7 +35,7 @@ def main():
                                                          'bonus_type', 'amitie', 'niveaux', 'condition', 'nuit', 'couleur', 'attaque', 'minutes', 'pas') if k in x} for x in o['objets']]})
     ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
-    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json'):
+    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json'):
         d = lire(n); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
         ecrire(n, d)
     v = lire('village.json')

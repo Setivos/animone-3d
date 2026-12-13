@@ -298,6 +298,7 @@ static void boutiqueOuvrir(Habitant *h);          /* menus.h */
 static void vieAtelier(Habitant *h); static void filonMiner(Habitant *h); static int vieParler(Habitant *h); static void vieDessinerObjet(Habitant *h, V3 p);   /* vie.h */
 static int villagePanneau(Habitant *h); static void villageBoite(Habitant *h); static int villageEtabli(Habitant *h); static void villageDessinerBoite(Habitant *h, V3 p);   /* village.h */
 static void vitrineVoir(Habitant *h); static void vitrineDessiner(Habitant *h);   /* maison.h */
+static void minijeuBorne(Habitant *h); static void concoursPupitre(Habitant *h); static void minijeuDessinerObjet(Habitant *h, V3 p); static void minijeuxCarte(void);   /* minijeux.h */
 static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
 static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
@@ -422,6 +423,8 @@ static void histoireParler(Habitant *h) {
         for (int k = 0; k < h->ntexte; k++) dire(h->texte[k]); return;
     case HB_BOITE: villageBoite(h); return;
     case HB_VITRINE: vitrineVoir(h); return;
+    case HB_MINIJEU: minijeuBorne(h); return;
+    case HB_CONCOURS: concoursPupitre(h); return;
     case HB_INTERRUPTEUR:
         if (aDrap(h->drapeau)) { dire("Le levier est déjà baissé."); return; }
         poserDrap(h->drapeau);
@@ -531,6 +534,7 @@ static void histoireCarte(void) {
         H.marque[i] = h->cache ? 0 : marqueDe(h);
     }
     if (H.approche >= C.npnj) H.approche = -1;
+    minijeuxCarte();
 }
 static void histoireCase(int x, int z) {
     for (int i = 0; i < C.npnj; i++) {
@@ -744,6 +748,7 @@ static void histoireDessiner3D(void) {
         case HB_ATELIER: case HB_FILON: vieDessinerObjet(h, p); break;
         case HB_BOITE: villageDessinerBoite(h, p); break;
         case HB_VITRINE: vitrineDessiner(h); break;
+        case HB_MINIJEU: case HB_CONCOURS: minijeuDessinerObjet(h, p); break;
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;

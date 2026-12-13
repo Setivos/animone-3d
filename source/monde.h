@@ -45,6 +45,7 @@ static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheAc
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
+static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
 static void dire(const char *s) {
@@ -189,6 +190,7 @@ static void mondeMaj(float dt) {
         }
         return;
     }
+    if (minijeuMaj(dt)) return;      /* une borne de mini-jeu (minijeux.h) */
     if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
@@ -311,7 +313,7 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
-    if (TACTILE && !M.nlignes && !MN.page) {
+    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif()) {
         disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
         texteC("A", ECR_L - 115 * ECH, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
         rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
@@ -326,5 +328,6 @@ static void mondeDessiner2D(void) {
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
     enligneInteractionDessiner();
+    minijeuDessiner2D();
 }
 #include "promeneurs.h"

@@ -312,6 +312,19 @@ static int autotestEnLigne(float dt) {
         mondeEntrer(a.carte, a.vx + .5f, a.vy + .5f);
         verifier(C.maison && strstr(M.info, "Zoe"), "en visite chez Zoé");
         mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
+    /* ---- les concours des mini-jeux : le score part au NAS, le pupitre montre le classement de la semaine ---- */
+    case 43: { int avant = P.argent; mondeEntrer("salle-dunebourg", 4.5f, 5.5f);
+        Habitant *b = NULL, *pu = NULL; for (int i = 0; i < C.npnj; i++) { if (C.pnj[i].sorte == HB_MINIJEU && !strcmp(C.pnj[i].role, "course")) b = &C.pnj[i];
+            if (C.pnj[i].sorte == HB_CONCOURS && !strcmp(C.pnj[i].role, "jeu:course")) pu = &C.pnj[i]; }
+        if (b) { atDevant(b); histoireParler(b); }
+        verifier(b && minijeuActif(), "la borne de la course");
+        mjDemarrer(0); MG.pos[0] = 99; MG.t = 5; MJT.force = 1; MJT.a[0] = 1; minijeuMaj(1 / 30.f); MJT.force = 0;
+        verifier(MG.etat == MJE_FIN && MG.score[0] == 55 && MG.envoye && P.argent > avant, "la course gagnée en 5 s : 55 points, le score part au concours");
+        MG.etat = MJE_AUCUN;
+        if (pu) { atDevant(pu); histoireParler(pu); }
+        int vu = 0; for (int k = 0; k < M.nlignes; k++) if (strstr(M.lignes[k], "1. Sam : 55")) vu = 1;
+        verifier(pu && vu, "au pupitre : Sam est premier de la semaine avec 55");
+        M.nlignes = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -1581,6 +1594,53 @@ static int autotestMaj(float dt) {
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("72a-terrain"); ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) { P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 65: { /* les mini-jeux des salles de jeux (sans NAS) : les huit bornes, la mémoire résolue, deux joueurs, le pupitre */
+        static Partie garde; static const char *JEUX[8] = {"baies", "bulles", "memoire", "course", "rythme", "peche", "cache", "puzzle"};
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.infoT = 0; srand(65);
+            mondeEntrer("salle-dunebourg", 4.5f, 5.5f); M.angle = PI; M.camAngle = 0; M.banniere = 0;
+            int nb = 0, np = 0; for (int i = 0; i < C.npnj; i++) { nb += C.pnj[i].sorte == HB_MINIJEU; np += C.pnj[i].sorte == HB_CONCOURS; }
+            verifier(nb == 8 && np == 4, "la salle de jeux : 8 bornes et 4 pupitres");
+            Habitant *b = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_MINIJEU && !strcmp(C.pnj[i].role, "memoire")) b = &C.pnj[i];
+            verifier(b && C.bloque[(int)b->z][(int)b->x], "une borne bloque sa case");
+            if (b) { atDevant(b); histoireParler(b); }
+            verifier(minijeuActif() && MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "memoire"), "devant la borne : le menu de la Mémoire des Animones");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("73a-borne-menu"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) {       /* la mémoire, résolue sans erreur : 8 coups, 100 points, un record */
+            int avant = P.argent; mjDemarrer(0);
+            for (int k = 0; k < 16 && MG.etat == MJE_JEU; k++) if (!MG.prise[k]) { int j = 0; while (j < 16 && (j == k || MG.carte[j] != MG.carte[k])) j++;
+                memset(JI, 0, sizeof JI); JI[0].a = 1; MG.curseur[0] = k; mjMemoire(0); memset(JI, 0, sizeof JI); JI[0].a = 1; MG.curseur[0] = j; mjMemoire(0); }
+            verifier(MG.etat == MJE_FIN && MG.coups == 8 && MG.score[0] == 100 && MG.record && mjRecord("memoire") == 100 && P.argent == avant + 300, "la mémoire sans erreur : 100 points, 300 pièces, un record");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .3f) { capture("73b-memoire-fin"); ATH.phase = 4; ATH.i = 0; AT.t = 0; break; }
+        if (ATH.phase == 4) {       /* chaque jeu : on joue un peu (au hasard), une capture, puis la fin */
+            if (ATH.i >= 8) { ATH.phase = 6; AT.t = 0; break; }
+            if (MG.etat != MJE_JEU) { MG.jeu = mjIdx(JEUX[ATH.i]); mjDemarrer(ATH.i == 4 || ATH.i == 7); MJT.force = 1; AT.t = 1 / 60.f; }
+            MJT.mx[0] = sinf(AT.t * 3); MJT.my[0] = cosf(AT.t * 2.3f) * .6f; MJT.mx[1] = -MJT.mx[0]; MJT.my[1] = MJT.my[0];
+            if (fmodf(AT.t, .2f) < 1 / 30.f) { MJT.a[0] = 1; MJT.a[1] = 1; }
+            if (!strcmp(JEUX[ATH.i], "peche") && MG.pqMord[0] > 0) MJT.a[0] = 1;
+            if (AT.t > 2.f) { char n[40]; snprintf(n, sizeof n, "73%c-%s", 'c' + ATH.i, JEUX[ATH.i]); capture(n); ATH.phase = 5; }
+            break; }
+        if (ATH.phase == 5) {
+            int avant = P.argent; const char *id = JEUX[ATH.i];
+            if (MG.etat == MJE_JEU) mjTerminer();
+            verifier(MG.etat == MJE_FIN && P.argent >= avant && MG.score[0] >= 0, id);
+            if (!strcmp(id, "course")) verifier(MG.pos[0] > 10, "la course : on avance en appuyant");
+            if (!strcmp(id, "bulles") || !strcmp(id, "baies") || !strcmp(id, "cache")) verifier(MG.t > 1.5f, "le jeu tourne");
+            MJT.force = 0; ATH.i++; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 6) {       /* le taquin : remis dans l'ordre, il finit ; puis le pupitre, sans NAS */
+            MG.jeu = mjIdx("puzzle"); mjDemarrer(0); for (int k = 0; k < 9; k++) MG.tq[0][k] = k; MG.tq[0][7] = 8; MG.tq[0][8] = 7; MG.tqCoups[0] = 4;
+            memset(JI, 0, sizeof JI); JI[0].mx = -1; mjPuzzle(1);
+            verifier(MG.etat == MJE_FIN && MG.score[0] == 100, "le taquin rangé en 5 coups : 100 points");
+            MG.etat = MJE_AUCUN;
+            Habitant *pu = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CONCOURS && !strcmp(C.pnj[i].role, "jeu:baies")) pu = &C.pnj[i];
+            if (pu) { atDevant(pu); histoireParler(pu); }
+            verifier(pu && M.nlignes >= 3 && strstr(M.lignes[0], "Coupe des baies") && strstr(M.lignes[1], "NAS"), "le pupitre de la Coupe des baies (sans NAS : pas de classement)");
+            M.nlignes = 0; M.x = 4.5f; M.z = 5.2f; M.angle = PI; M.camAngle = 0; atCamLibre(); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .5f) { capture("73k-salle-de-jeux"); ATH.phase = 8; break; }
+        if (ATH.phase == 8) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

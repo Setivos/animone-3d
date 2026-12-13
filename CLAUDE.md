@@ -71,6 +71,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   le terrain ; `C.mur2`, `C.murMotif`), Décorer (`DEC`, `decorMaj`), vitrines `HB_VITRINE`. En visite : `VQ.visiteT`, et
   `maison` de chaque terrain dans `/api/jeu/quartier`. `mondeEntrer` ne relit pas la carte où l'on est : vider `C.id` d'abord.
   Étape 63 du scénario.
+- Mini-jeux (zone 1, étape 4) : `source/minijeux.h` (inclus après maison.h) : bornes `HB_MINIJEU` (role = le jeu) et pupitres
+  `HB_CONCOURS` (écrits par `convertir_cartes.py`), `contenu/minijeux.json` ; l'écran du jeu est une toile 2D de 1280 x 720 (`vx`/`vy`)
+  par-dessus le monde (`minijeuMaj` / `minijeuDessiner2D`, monde.h) ; deux joueurs : `JI[2]` (`mjEntrees`, 2e manette `MANETTE2`) ;
+  les tests jouent par `MJT`. Concours : `/api/jeu/concours_*` de serveur3d.py. Étape 65 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

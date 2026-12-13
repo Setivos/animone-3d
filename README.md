@@ -324,3 +324,20 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 - En **visite**, on voit la maison d'un voisin telle qu'il l'a décorée (le NAS la donne avec le village).
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71d` (et `69e` : la maison de Zoé).
+
+### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
+
+Au Village des Joueurs : au panneau de son terrain, **Façade suivante / d'avant** (la maison change d'allure, les voisins la voient) ;
+**Menu → Décorer** sur son terrain pose des meubles dehors (pas dans l'enclos ni sur le jardin) ; les Animones Feuille de l'enclos
+**jardinent** pendant qu'on n'est pas là (arroser, récolter, replanter) et laissent la récolte dans un panier, au portillon.
+Scénario : étape 64, capture `72a`.
+
+### Mini-jeux et concours (zone 1, étape 4)
+
+Comme Animone 2D (`source/minijeux.h`, `contenu/minijeux.json` copié par `tools/copier_histoire.py`) : dans les **salles de jeux**
+de Dunebourg et de Moussebourg, **8 bornes** (Attrape-baies, Tir aux bulles, Mémoire, Course, Danse, Pêche éclair, Cache-cache,
+Taquin), à **1 ou 2 joueurs** sur la même console (deux manettes, le clavier coupé en deux, ou au doigt chacun sa moitié d'écran).
+Des pièces selon le score, un record par jeu. Devant chaque borne, le **pupitre** de son concours : seul, le score part au NAS
+(`/api/jeu/concours_score`, `donnees/concours.json`), le pupitre montre le classement de la semaine de tous les joueurs, et les
+trois premiers de la semaine passée y reçoivent leur prix. Scénario : étape 65 (captures `73a` à `73k`) ; avec le NAS :
+`tools/test_pc.sh enligne`.

@@ -19,7 +19,7 @@ s'il y a une Release plus récente et l'installe tout seul. Un fichier changé �
 installation (un .glb refait dans Blender…) est gardé tel quel. Si serveur3d.py change, le serveur se relance (os.execv).
 Rien que la bibliothèque standard de Python : il tourne dans le conteneur python:3-alpine (serveur/docker-compose.yml).
 """
-import collections, hashlib, hmac, html, io, json, os, re, secrets, shutil, sys, threading, time, urllib.error, urllib.request, zipfile
+import collections, datetime, hashlib, hmac, html, io, json, os, re, secrets, shutil, sys, threading, time, urllib.error, urllib.request, zipfile
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
 
@@ -562,6 +562,9 @@ def jeu_api(quoi, d):
         if quoi.startswith('quartier'):
             pid, p = _session(d)
             return _quartier_api(quoi, d, pid, p)
+        if quoi in ('concours_score', 'concours_classement'):
+            pid, p = _session(d)
+            return _concours_api(quoi, d, pid, p)
         if quoi in ('defi', 'defi_repondre', 'combat', 'troc'):
             pid, p = _session(d)
             if pid in _presence:
@@ -682,6 +685,77 @@ def _quartier_api(quoi, d, pid, p):
         p['boite'] = []; partie_ecrire(pid, p)
         return {'lettres': lettres}
     raise JeuErreur('introuvable')
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Les concours des mini-jeux (source/minijeux.h, comme Animone 2D) : donnees/concours.json garde le meilleur score de chaque
+# joueur pour la semaine ; en changeant de semaine, les trois premiers passent dans « precedent » et reçoivent leur prix
+# (une fois) en allant voir le pupitre.
+def _semaine():
+    a, sem, _ = datetime.date.today().isocalendar()
+    return '%d-S%02d' % (a, sem)
+
+
+def concours_lire():
+    try:
+        with open(os.path.join(DONNEES, 'concours.json'), encoding='utf-8') as f:
+            q = json.load(f)
+    except (OSError, ValueError):
+        q = {}
+    for k in ('scores', 'precedent', 'reclame'):
+        if not isinstance(q.get(k), dict):
+            q[k] = {}
+    q.setdefault('semaine', _semaine())
+    if q['semaine'] != _semaine():
+        q['precedent'] = {c: [pid for pid, _ in sorted(sc.items(), key=lambda x: -x[1])[:3]] for c, sc in q['scores'].items()}
+        q['scores'] = {}; q['reclame'] = {}; q['semaine'] = _semaine()
+    return q
+
+
+def concours_ecrire(q):
+    os.makedirs(DONNEES, exist_ok=True)
+    c = os.path.join(DONNEES, 'concours.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(q, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def _concours_connus():
+    try:
+        with open(os.path.join(RACINE, 'minijeux.json'), encoding='utf-8') as f:
+            return {c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)}
+    except (OSError, ValueError):
+        return {}
+
+
+def _concours_api(quoi, d, pid, p):
+    cid = str(d.get('concours', ''))[:24]
+    co = _concours_connus()
+    if cid not in co:
+        raise JeuErreur("Ce concours n'existe pas.")
+    q = concours_lire()
+    if quoi == 'concours_score':          # on garde le meilleur score de la semaine de chaque joueur
+        score = int(_nombre(d.get('score'), 0, 100000))
+        sc = q['scores'].setdefault(cid, {})
+        if score > sc.get(pid, -1):
+            sc[pid] = score
+        concours_ecrire(q)
+        return {'ok': 1}
+    sc = q['scores'].get(cid, {}); classement = []          # concours_classement : les 10 premiers ; mon prix, une fois
+    for qui, v in sorted(sc.items(), key=lambda x: -x[1])[:10]:
+        try:
+            nom = partie_lire(qui).get('nom', '?')
+        except JeuErreur:
+            nom = '?'
+        classement.append({'nom': nom, 'score': v})
+    prix = ''; podium = q['precedent'].get(cid, [])
+    if pid in podium and pid not in q['reclame'].get(cid, []):
+        rang = podium.index(pid); lots = co[cid].get('prix') or []
+        if rang < len(lots):
+            prix = str(lots[rang])
+        q['reclame'].setdefault(cid, []).append(pid)
+        concours_ecrire(q)
+    return {'classement': classement, 'prix': prix, 'semaine': q['semaine']}
 
 
 def _vue_rencontres(pid, maintenant):
