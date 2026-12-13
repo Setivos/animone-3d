@@ -171,8 +171,10 @@ static void voyager(const char *id) {
 }
 
 /* ---------------------------------------------------------------- chaque image */
+static int aventuresTouches(void);   /* vivant.h : le code trésor */
 static void menusMaj(float dt) {
     if (MN.msgT > 0) MN.msgT -= dt;
+    if (!(IN.b || IN.menu) && aventuresTouches()) return;
     int n = pageLignes(), retour = IN.b || IN.menu;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
     if (TACTILE && MN.page != PG_CARTE) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); if (touche(rx, ry, rw, rh)) { retour = 1; IN.tap = 0; } }
@@ -201,7 +203,7 @@ static void menusMaj(float dt) {
         if (ligne < MN.premier) MN.premier = ligne;
         if (ligne >= MN.premier + vues) MN.premier = grille ? ligne - col * 4 : ligne - vues + 1;
     }
-    if (IN.tap && MN.page != PG_FICHE && MN.page != PG_RANCH) {      /* (le ranch a deux colonnes : vie.h) */      /* au doigt : une ligne (ou une case de l'Animodex) */
+    if (IN.tap && MN.page != PG_FICHE && MN.page != PG_RANCH && MN.page != PG_TRESOR) {      /* (le ranch a deux colonnes : vie.h) */      /* au doigt : une ligne (ou une case de l'Animodex) */
         int touchee = -1;
         if (MN.page == PG_MENU) { for (int k = 0; k < n; k++) { float bx, by, bw, bh; menuCase(k, &bx, &by, &bw, &bh); if (touche(bx, by, bw, bh)) touchee = k; } }
         else if (grille) { float cs = 78 * ECH; for (int k = 0; k < col * 5; k++) if (touche(lx + (k % col) * cs, ly + (k / col) * cs, cs - 6 * ECH, cs - 6 * ECH)) touchee = MN.premier + k; }

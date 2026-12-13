@@ -94,7 +94,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   comme Animone 2D), `monArriveTous` chaque seconde, `rubansDrapeau` dans `poserDrap`, `vivantApresCombat`, `carnetDessiner`
   (fiche), `evoBranche` dans `evoCible` (evolution.h), Éveil / Approcher / `styleDebut` / `dresseurSoin` dans combat.h,
   `carteVariante` dans `carteCharger` (variantes converties par `convertir_cartes.py`, hors liste.json), expéditions `PG_EXPED`
-  (réserve `ranch = 3`). Le monde partagé (écosystème, événements, fantômes, marché, chantier, trésors, Légendaire) reste à faire.
+  (réserve `ranch = 3`). Le monde partagé : serveur3d.py « le monde vivant partagé » (`donnees/vivant-etat.json`, `vivant_vue` dans la
+  présence, `courrier` des parties, `/api/jeu/` courrier_lu, vivant_*, chantier_*, marche_*, tresor_code, legendaire_*, page `/tresor/<code>`) ;
+  côté jeu (vivant.h) `EL.vivTxt` / `EL.courTxt` (en_ligne.h) lus par `vsLire` / `courrierMaj`, `rencPoids` / `tauxIci` / `brillantsIci`
+  (monde.h, combat.h), fantômes = habitants `HB_DRESSEUR` de rôle « fantome », Légendaire `B.leg` (`legRencontre`, `legFuite`),
+  page Aventures `PG_AVENTURES` (marché `PG_MARCHE`, code trésor `PG_TRESOR`, `PG_RELACHER`), petites demandes sans attendre `vivPousser`.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

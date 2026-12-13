@@ -27,7 +27,9 @@ static struct {
     /* entre joueurs (sous mx) : une invitation reçue, un refus, une rencontre (combat, échange) qui commence */
     struct { char id[12], nom[20], contre[40]; int genre; } defi; char refus[20]; struct { char id[12], nom[20]; int genre, role; } renc;
     /* une demande qui part dans le fil (combat, échange : on demande souvent, sans bloquer l'image) */
-    char reqQuoi[16], repQuoi[16]; char *reqCorps; char *rep; int repPret, reqEnCours;
+    char reqQuoi[20], repQuoi[20]; char *reqCorps; char *rep; int repPret, reqEnCours;
+    /* le monde vivant (vivant.h) : ce que le NAS en dit avec la présence, et le courrier (le texte JSON, sous mx) */
+    char *vivTxt, *courTxt; int vivN, courN;
 } EL;
 enum { G_COMBAT, G_ECHANGE, G_COOP };   /* G_COOP : à deux contre un dresseur */
 
@@ -94,7 +96,7 @@ static int elFil(void *u) {
             SDL_UnlockMutex(EL.mx);
             if (!ok) SDL_Delay(1500);
         }
-        char quoi[16], *rq = NULL;
+        char quoi[20], *rq = NULL;
         SDL_LockMutex(EL.mx); if (EL.reqCorps) { rq = EL.reqCorps; EL.reqCorps = NULL; memcpy(quoi, EL.reqQuoi, sizeof quoi); } SDL_UnlockMutex(EL.mx);
         if (rq) {
             if (!NAS.adresse[0]) nasAdresse();
@@ -125,6 +127,9 @@ static int elFil(void *u) {
                           snprintf(EL.defi.contre, sizeof EL.defi.contre, "%s", jstr(df, "contre", "")); }
                 else EL.defi.id[0] = 0;
                 if (cJSON_GetObjectItem(r, "refus")) snprintf(EL.refus, sizeof EL.refus, "%s", jstr(r, "refus", "?"));
+                { cJSON *v = cJSON_GetObjectItem(r, "vivant"), *co = cJSON_GetObjectItem(r, "courrier");     /* le monde vivant (vivant.h) */
+                  char *t = v ? cJSON_PrintUnformatted(v) : NULL; if (t && (!EL.vivTxt || strcmp(t, EL.vivTxt))) { free(EL.vivTxt); EL.vivTxt = t; EL.vivN++; } else free(t);
+                  t = co ? cJSON_PrintUnformatted(co) : strdup("[]"); if (t && (!EL.courTxt || strcmp(t, EL.courTxt))) { free(EL.courTxt); EL.courTxt = t; EL.courN++; } else free(t); }
                 if (rc) { snprintf(EL.renc.id, sizeof EL.renc.id, "%s", jstr(rc, "id", "")); snprintf(EL.renc.nom, sizeof EL.renc.nom, "%s", jstr(rc, "nom", "?"));
                           const char *g = jstr(rc, "genre", ""); EL.renc.genre = !strcmp(g, "echange") ? G_ECHANGE : !strcmp(g, "coop") ? G_COOP : G_COMBAT; EL.renc.role = (int)jnum(rc, "role", 1); }
                 else EL.renc.id[0] = 0;

@@ -253,11 +253,13 @@ static void replChoisir(int i) {
 }
 
 /* ---------------------------------------------------------------- les combats de l'histoire */
+static int fantomeCache(const Habitant *h); static void fantomeBattu(Habitant *h);   /* vivant.h : les fantômes des autres joueurs */
 static void cleDresseur(const Habitant *h, char *k, size_t n) { snprintf(k, n, "dresseur:%s:%d", C.id, h->id); }
 static void finCombatHistoire(int issue) {
     if (issue != 1 && issue != 4) return;             /* perdu ou fui : rien ne change, on peut revenir */
     Habitant *h = strcmp(H.carteCible, C.id) || H.cible < 0 || H.cible >= C.npnj ? NULL : &C.pnj[H.cible];
     M.nlignes = 0; M.ligne = 0; char b[200];
+    if (h && issue == 1 && !strcmp(h->role, "fantome")) { fantomeBattu(h); H.drapCombat[0] = 0; histoireCarte(); return; }   /* un fantôme (vivant.h) */
     if (h && h->sorte == HB_DRESSEUR && !H.drapCombat[0]) {   /* un dresseur de la carte */
         char k[80]; cleDresseur(h, k, sizeof k); poserDrap(k);
         for (int i = 0; i < h->nvaincu; i++) { snprintf(b, sizeof b, "%s : %s", h->nom, h->vaincu[i]); dire(b); }
@@ -557,6 +559,7 @@ static void histoireCarte(void) {
         Habitant *h = &C.pnj[i]; int avant = h->cache;
         h->cache = !condition(h->si);
         if (h->sorte == HB_BARRIERE) h->cache = condition(h->drapeau);      /* ouverte quand sa condition est vraie */
+        if (fantomeCache(h)) h->cache = 1;                                  /* un fantôme déjà battu (vivant.h) */
         if (h->sorte == HB_OBJET) { char k[80]; cleObjet(h, "objet", k, sizeof k); h->cache = h->cache || aDrap(k); }
         if (h->sorte == HB_ANIMONE) { char k[80]; snprintf(k, sizeof k, "animone:%s:%d", C.id, h->id); h->cache = h->cache || aDrap(h->drapeau[0] ? h->drapeau : k); }
         if (h->sorte == HB_OBSTACLE && strcmp(OBST[h->obst].id, "machine")) { char k[80]; cleObjet(h, "degage", k, sizeof k); h->cache = h->cache || (aDrap(k) && H.degageT <= 0); }

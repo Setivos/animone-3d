@@ -712,7 +712,7 @@ static int vieMajPage(int retour) {
         if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_VIE); return 1; }
         if (IN.a) { if (MN.sel == 0) reserveOuvrir(0); else if (MN.sel == 1) { compter("ouvrir-competences", 1); pageOuvrir(PG_COMPET); } else if (MN.sel == 2) { compter("ouvrir-collections", 1); pageOuvrir(PG_COLLEC); }
             else if (MN.sel == 3) albumOuvrir(); else if (MN.sel == 4) couleursCatalogue(); else if (MN.sel == 5) { compter("ouvrir-succes", 1); pageOuvrir(PG_SUCCES); }
-            else if (MN.sel == 6) pageOuvrir(PG_SAISON); else if (MN.sel == 7) pageOuvrir(PG_TITRES); else if (MN.sel == 8) ngProposer(); else expeditionsOuvrir(); }
+            else if (MN.sel == 6) pageOuvrir(PG_SAISON); else if (MN.sel == 7) pageOuvrir(PG_TITRES); else if (MN.sel == 8) ngProposer(); else pageOuvrir(PG_AVENTURES); }
         return 1;
     case PG_RESERVE: {
         if (V.resMode) {
@@ -804,7 +804,7 @@ static int vieDessinerPage(void) {
         snprintf(b, sizeof b, "%d / %d", succesNbObtenues(), succesLignes()); ligneListe(5, MN.sel == 5, "Médailles", b);
         { int a = saisonAttend(); snprintf(b, sizeof b, a ? "%d à prendre !" : "", a); ligneListe(6, MN.sel == 6, "Carnet de saison", b); }
         ligneListe(7, MN.sel == 7, "Titres", P.titre); ligneListe(8, MN.sel == 8, "Nouvelle partie+", ngPossible() ? "possible !" : "");
-        ligneListe(9, MN.sel == 9, "Expéditions", P.expActive ? ((double)time(NULL) >= P.expFin ? "De retour !" : "En route...") : "");
+        ligneListe(9, MN.sel == 9, "Aventures", P.expActive && (double)time(NULL) >= P.expFin ? "Expédition de retour !" : "");
         static const char *AIDE[10] = {"Les Animones attrapés quand l'équipe est pleine. Au ranch de Bourg-Trèfle, ils peuvent vivre en liberté.",
             "Cuisine, artisanat, élevage, pêche, exploration, minage : chaque action donne de l'expérience, et les niveaux ouvrent de nouvelles recettes.",
             "Les trouvailles des points brillants, sur les routes et dans les forêts. Une collection complète donne une récompense.",
@@ -814,7 +814,7 @@ static int vieDessinerPage(void) {
             "Chaque mois, des points gagnés en jouant (missions, médailles, quêtes, combats) ouvrent des paliers de récompenses.",
             "Les titres gagnés (médailles, Ligue, carnet de saison) : les autres joueurs voient celui que tu portes au-dessus de ton nom.",
             "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.",
-            "Envoie des Animones de ta réserve explorer une zone déjà visitée, quelques heures (même jeu éteint) : objets, pièces, parfois un œuf, et une carte postale."};
+            "Le monde vivant, avec tous les joueurs : les nouvelles de la vallée, le Légendaire errant, les expéditions, le Grand Chantier, la place du marché, les codes trésor."};
         texteBloc(AIDE[MN.sel % 10], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         float yy = ly + 150 * ECH;
         if (P.platFin > (double)time(NULL) && P.platEffet > EP_SOIN) { static const char *N[EP_N] = {"", "Expérience", "Pièces", "Chance", "Vitesse", "Force", "Garde"};

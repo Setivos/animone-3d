@@ -398,5 +398,12 @@ Comme Animone 2D (`contenu/vivant.json`, `source/vivant_donnees.h` et `source/vi
   **Approcher** un Animone sauvage pour l'**apprivoiser** (sa friandise préférée aide ; certains ne veulent que ça),
   **styles des dresseurs** (fonceur, rusé, prudent qui se soigne, champion).
 - **Variantes de cartes** après un exploit (Bourg-Trèfle en fête une fois la Ligue gagnée).
-- **Expéditions** (Menu → Vie au village) : des Animones de la réserve partent quelques heures dans une zone déjà visitée et
-  rapportent objets, pièces, parfois un œuf, et une carte postale.
+- **Aventures** (Menu → Vie au village), en ligne avec tous les joueurs du NAS :
+  - **Nouvelles du monde** : un **événement de zone** (nuée, orage d'étincelles…), les **Animones de passage** de la semaine,
+    l'**écosystème** (les Animones beaucoup attrapés se font rares ; en relâcher ici les aide) ; flèches sur la carte du monde ;
+  - le **Légendaire errant** : un seul pour tous, il change de zone ; le premier qui l'attrape entre au **Panthéon** ;
+  - les **Expéditions** : des Animones de la réserve partent quelques heures dans une zone déjà visitée et rapportent objets,
+    pièces, parfois un œuf, et une carte postale ;
+  - le **Grand Chantier**, la **place du marché**, les **codes trésor** (page `/tresor/<code>` du NAS pour les QR codes),
+    **relâcher un Animone** ;
+  - et sur les cartes, les **fantômes** des autres joueurs à défier ; le **courrier** (lettres et cadeaux) arrive tout seul.

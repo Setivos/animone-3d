@@ -4,6 +4,7 @@
    leurs niveaux, son arène. Avec un Animone Brise dans l'équipe, A sur une zone déjà visitée : on s'y envole.
    Une zone « parent » (une maison dans un village) n'est pas dessinée : elle compte pour son village. */
 #pragma once
+static int vsTendance(const char *carte);   /* vivant.h : la tendance des Animones d'une zone (le monde vivant) */
 
 #define CM_MAX 64
 typedef struct {
@@ -149,6 +150,10 @@ static void carteMondeDessiner(void) {
         disque(x, y, r, vu ? C4(((int)(CM.z[i].coul.x * 255) << 16) | ((int)(CM.z[i].coul.y * 255) << 8) | (int)(CM.z[i].coul.z * 255), 1) : C4(0xb8b0a4, 1));
         if (vu) cmIcone(CM.z[i].icone, x, y, r, C4(0, 1)); else texteC("?", x, y - 14 * ECH, 26 * ECH, C4(0x5a3a1c, 1));
         if (cmEscale(i)) disque(x + r * .75f, y - r * .75f, 6 * ECH, C4(0x4cbf7a, 1));    /* une escale (on peut s'y envoler) */
+        { int td = vsTendance(CM.z[i].carte); float tx = x - r * .8f, ty = y - r * .8f;    /* le monde vivant : rares, nombreux, un événement */
+          if (td == 2) { disque(tx, ty, 8 * ECH, C4(0xf2c53d, 1)); texteC("!", tx, ty - 9 * ECH, 16 * ECH, C4(0x2b2236, 1)); }
+          else if (td) { Coul c = C4(td > 0 ? 0x4cbf7a : 0xe0533d, 1); float d = td > 0 ? -1 : 1;
+              lotTri(tx - 7 * ECH, ty - d * 4 * ECH, tx + 7 * ECH, ty - d * 4 * ECH, tx, ty + d * 6 * ECH, c); } }
         if (i == ici) { float s = fabsf(sinf(CM.t * 4)) * 6 * ECH; disque(x, y - r - 12 * ECH - s, 9 * ECH, C4(0xe0533d, 1)); lotTri(x - 7 * ECH, y - r - 10 * ECH - s, x + 7 * ECH, y - r - 10 * ECH - s, x, y - r - s, C4(0xe0533d, 1)); }
     }
     /* la fiche de la zone choisie */

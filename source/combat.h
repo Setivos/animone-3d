@@ -30,7 +30,9 @@ static struct {
     int cible, attCible;                   /* qui l'adversaire vise (0 ou 2) : au calcul, et pour l'attaque qu'on montre */
     /* le monde vivant (vivant_donnees.h, comme Animone 2D) : l'Éveil du lien, l'apprivoisement, le style du dresseur, son soin, un gardien */
     int eveilFait, eveilT, conf, style, soinFait, gardien;
+    int leg;                               /* le Légendaire errant (vivant.h) : la Bulle marche moins bien, il s'enfuit vite */
 } B;
+static int brillantsIci(void); static int legFuite(void); static void legDebut(void);   /* vivant.h */
 #define ADV(c) ((c) == 1 ? B.cible : 1)     /* la cible de ce côté (sans allié : 0 et 1 face à face) */
 /* le combat contre un autre joueur (en_ligne.h) */
 static void pvpChoisir(int att, int chg); static void pvpAttente(float dt); static void pvpFinir(void); static void pvpApresKO(void);
@@ -187,14 +189,14 @@ static void combatDemarrer(int esp, int niv) {
     B.sauvage = nouveauMon(esp, niv);
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = B.koT[2] = 0; B.coop = 0; B.cible = 0; B.attCible = 0; memset(B.horsJeu, 0, sizeof B.horsJeu); B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
-    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0;
+    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = B.leg = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0;
     B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
     P.vus[esp] = 1; P.combats++;
     construireArene();
     B.met = meteoCombat(); B.appQui = -1;
-    { int bc = RENC_MODE == 1 ? (C.brillants + 1) / 2 : C.brillants; bc = (int)(bc / platBonus(EP_CHANCE) / calMult("brillant")); if (bc < 1) bc = 1; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (un plat porte-bonheur : plus souvent, vie.h) ; « brillants » de la carte, deux fois plus dans les herbes rares */
+    { int bc = RENC_MODE == 1 ? (brillantsIci() + 1) / 2 : brillantsIci(); bc = (int)(bc / platBonus(EP_CHANCE) / calMult("brillant")); if (bc < 1) bc = 1; if (rand() % bc == 0) B.sauvage.brillant = 1; }   /* un brillant : 1 sur 200 (un plat porte-bonheur : plus souvent, vie.h) ; « brillants » de la carte, deux fois plus dans les herbes rares */
     char n[64]; evMsg("Un %s sauvage apparaît !", ESP[esp].nom);
     if (B.sauvage.brillant) evMsg("Oh ! Il brille de mille feux !");
     couleurSauvage();      /* parfois une couleur inhabituelle (couleurs.h) */
@@ -467,6 +469,7 @@ static void tour(int a) {
     } else agir(1, as);
     if (B.sauvage.pv > 0 && bMon(0)->pv > 0) { finDeTour(0); finDeTour(1); }
     if (B.eveilT > 0 && --B.eveilT == 0) evMsg("L'Éveil du lien s'apaise.");
+    if (legFuite()) { B.etat = B_SUITE; return; }            /* le Légendaire errant ne reste pas (vivant.h) */
     apresKO();
     B.etat = B_SUITE;
 }
@@ -494,7 +497,7 @@ static void actEveil(void) {
         snprintf(B.ev[0].txt, sizeof B.ev[0].txt, "%s et toi ne faites plus qu'un : l'Éveil du lien !", bNom(0, n, sizeof n)); }
 }
 /* apprivoiser : un Animone sauvage qu'on approche doucement (avec sa friandise préférée, c'est plus facile) */
-static int apprivoisable(void) { vivantCharger(); return VIV.apActif && !B.pvp && !B.coop && !B.dresseur && !B.gardien && !B.geant && !B.issue; }
+static int apprivoisable(void) { vivantCharger(); return VIV.apActif && !B.pvp && !B.coop && !B.dresseur && !B.gardien && !B.geant && !B.leg && !B.issue; }
 static int seulementApprivoise(int e) { vivantCharger(); if (e < 0) return 0; for (int k = 0; k < VIV.nseul; k++) if (!strcmp(VIV.seul[k], ESP[e].id)) return 1; return 0; }
 static const char *goutDe(const Mon *m) {
     for (int k = 0; k < VIV.ngout; k++) if (!strcmp(VIV.gout[k].esp, ESP[m->esp].id)) return VIV.gout[k].obj;
@@ -535,6 +538,7 @@ static void lancerBulle(void) {
     evMsg("Tu lances une Bulle !"); evAjout(EV_BULLE, 1, 0, NULL);
     Mon *s = &B.sauvage;
     float p = clampf(regleCapture(s->pv, s->pvmax, ESP[s->esp].capture, 1), 0.03f, 1);   /* regles.h ; Bulle simple : bonus 1 */
+    if (B.leg) p = clampf(p * LG.capture, 0.01f, 1);       /* le Légendaire errant se laisse moins faire */
     int ok = hasard() < p, sec = ok ? 3 : rand() % 3;
     for (int i = 0; i < sec; i++) evAjout(EV_SECOUE, 1, i, NULL);
     if (ok) {

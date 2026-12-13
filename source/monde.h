@@ -21,7 +21,7 @@ static struct {
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
-       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED,     /* la vie au village (vie.h) */
+       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED, PG_AVENTURES, PG_MARCHE, PG_TRESOR, PG_RELACHER,     /* la vie au village (vie.h) */
        PG_GRAINES, PG_CADEAU };                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
@@ -131,23 +131,26 @@ static int rencOk(int k, int mode) {
 }
 static int RENC_MODE = 0;      /* le mode de la rencontre en cours (combatDemarrer : plus de brillants dans les herbes rares) */
 /* tire un Animone (comme Animone 2D, tirerRencontre) : son espèce et son niveau ; renvoie sa part sur 100 (petite = rare), 0 si personne */
+static int rencPoids(int k); static int tauxIci(void); static int legRencontre(int mode, int *esp, int *niv); static void legDebut(void);   /* vivant.h */
 static int tirerRencontre(int mode, int *esp, int *niv) {
-    int total = 0; for (int i = 0; i < C.nrenc; i++) if (rencOk(i, mode)) total += C.renc[i].poids;
+    int total = 0; for (int i = 0; i < C.nrenc; i++) if (rencOk(i, mode)) total += rencPoids(i);     /* l'écosystème, l'événement en cours (vivant.h) */
     if (total <= 0) return 0;
     int r = rand() % total;
     for (int i = 0; i < C.nrenc; i++) {
-        if (!rencOk(i, mode) || (r -= C.renc[i].poids) >= 0) continue;
+        if (!rencOk(i, mode) || (r -= rencPoids(i)) >= 0) continue;
         *esp = C.renc[i].esp; if (mode != 2) feteRencontre(esp);   /* une fête : parfois un de ses Animones (fetes.h) */
         *niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
-        int part = C.renc[i].poids * 100 / total; return part < 1 ? 1 : part;
+        int part = rencPoids(i) * 100 / total; return part < 1 ? 1 : part;
     }
     return 0;
 }
 /* tire un Animone et lance le combat (renvoie 1), sinon 0 */
 static int lancerRencontre(int mode) {
-    int esp, niv; if (!tirerRencontre(mode, &esp, &niv)) return 0;
+    int esp, niv, leg = legRencontre(mode, &esp, &niv);     /* le Légendaire errant, dans sa zone (vivant.h) */
+    if (!leg && !tirerRencontre(mode, &esp, &niv)) return 0;
     M.versCombat = 1; M.fondu = 0; M.flash = 0.6f; RENC_MODE = mode;
-    combatDemarrer(esp, diffNiveau(niv + ngBonus(1)));      /* la difficulté ajoute (ou ôte) des niveaux ; la Nouvelle partie+ aussi */
+    combatDemarrer(esp, leg ? niv : diffNiveau(niv + ngBonus(1)));      /* la difficulté ajoute (ou ôte) des niveaux ; la Nouvelle partie+ aussi */
+    if (leg) legDebut();
     RENC_MODE = 0;
     return 1;
 }
@@ -159,7 +162,7 @@ static void essayerRencontre(void) {
     }
     if (M.pasSansRencontre > 0) { M.pasSansRencontre--; return; }
     if (P.repousse > 0) { if (--P.repousse == 0) infoBreve("L'effet du Répulsif s'est dissipé."); return; }
-    if (rand() % 100 >= C.taux) return;
+    if (rand() % 100 >= tauxIci()) return;
     lancerRencontre(C.herbe[M.caseZ][M.caseX] == 2 ? 1 : 0);
 }
 

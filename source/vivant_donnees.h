@@ -183,3 +183,11 @@ static int carStat(int car, int st, int v) {
     return v < 1 ? 1 : v;
 }
 
+
+/* ---------------------------------------------------------------- le Légendaire errant (vivant.h), reçu du NAS avec la présence
+   Déclaré ici pour que les combats (combat.h) connaissent ses règles : la bulle marche moins bien, il s'enfuit au bout de quelques tours. */
+static struct {
+    int ok, cycle, esp, niv, ici, chance, tours, reste, retour, vuIl;
+    float capture;
+    char espId[32], indice[200], region[48], pris[28], vuNom[28], vuLieu[48];
+} LG;

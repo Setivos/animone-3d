@@ -92,10 +92,16 @@ static void vivantPas(void) {
 }
 
 /* ---------------------------------------------------------------- après chaque combat (combat.h, combatFinir) */
+static void legApresCombat(int issue); static void vivPousser(const char *quoi, cJSON *corps);
 static void vivantApresCombat(int issue) {
     Mon *m = B.moi >= 0 && B.moi < P.n ? &P.equipe[B.moi] : NULL;
     if (m && issue == 1) { m->vict++; rubansVictoire(m); if (carAime(m->car, AI_VICTOIRE)) amiGain(m, 4); }
-    if (issue == 4) monArriveTous();
+    if (issue == 4) {
+        monArriveTous();
+        if (!B.leg && !B.dresseur) { cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "carte", C.id); cJSON_AddStringToObject(c, "esp", ESP[B.sauvage.esp].id);
+            vivPousser("vivant_capture", c); }       /* l'écosystème : il se fait un peu plus rare ici */
+    }
+    legApresCombat(issue);                           /* le Légendaire errant */
 }
 
 /* ---------------------------------------------------------------- une variante de carte (après un exploit) : cartes/<variante>.json, si elle existe (carte.h) */
@@ -206,16 +212,20 @@ static void expPartir(void) {
 static int expCochees(void) { int n = 0; for (int k = 0; k < EXP.n; k++) n += EXP.coche[k]; return n; }
 
 /* la page des expéditions : d'abord la zone, puis qui part (plusieurs à cocher) ; X / + : partir */
+enum { AV_NOUVELLES, AV_LEGENDE, AV_EXPEDITION, AV_CHANTIER, AV_MARCHE, AV_TRESOR, AV_RELACHER, AV_N };
+static int aventuresLignes(void); static int aventuresMaj(int retour); static int aventuresDessiner(void);
 static int vivantLignes(void) {
+    { int n = aventuresLignes(); if (n >= 0) return n; }
     if (MN.page != PG_EXPED) return -1;
     if (EXP.zone < 0) { int l[CM_MAX]; return expZones(l); }
     return EXP.n + 1;          /* la dernière ligne : « Partir » */
 }
 static int vivantMajPage(int retour) {
+    { int r = aventuresMaj(retour); if (r >= 0) return r; }
     if (MN.page != PG_EXPED) return -1;
     if (EXP.zone < 0) {
         int l[CM_MAX], n = expZones(l);
-        if (retour) { pageOuvrir(PG_VIE); MN.sel = 9; return 1; }
+        if (retour) { pageOuvrir(PG_AVENTURES); MN.sel = AV_EXPEDITION; return 1; }
         if (IN.a && MN.sel < n) {
             EXP.zone = l[MN.sel]; EXP.n = 0; memset(EXP.coche, 0, sizeof EXP.coche);
             for (int i = 0; i < P.nres && EXP.n < MAX_RESERVE; i++) if (!P.reserve[i].ranch) EXP.liste[EXP.n++] = i;
@@ -234,6 +244,7 @@ static int vivantMajPage(int retour) {
     return 1;
 }
 static int vivantDessinerPage(void) {
+    { int r = aventuresDessiner(); if (r >= 0) return r; }
     if (MN.page != PG_EXPED) return -1;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx; char b[160];
     if (EXP.zone < 0) {
@@ -256,9 +267,554 @@ static int vivantDessinerPage(void) {
     return 1;
 }
 
+/* =====================================================================================================================
+   Le monde partagé (reçu du NAS avec la présence, serveur3d.py « le monde vivant partagé ») : l'écosystème des zones,
+   les migrations de la semaine, les événements de zone, la météo du Maître du jeu, les fantômes des autres joueurs,
+   les chantiers finis, le Légendaire errant ; et le courrier (lettres et cadeaux). Hors ligne : rien de tout ça. */
+#define VS_ESP 40
+#define VS_FANT 3
+static struct {
+    char carte[48];
+    int neco; short ecoEsp[VS_ESP]; unsigned char ecoPop[VS_ESP];
+    int nmig; struct { short esp; int nmin, nmax, poids; } mig[6]; char migTxt[160];
+    int evt; char evtId[24], evtNom[48], evtTexte[200], evtCarte[48], evtCarteNom[48]; double evtFin; int evtTypes[MAX_TYPES], evtSeul; float evtBrillant, evtTaux;
+    char meteoCarte[48], meteo[16]; double meteoFin;
+    int nfant; struct { char id[24], nom[28], equipe[200]; } fant[VS_FANT];
+    char annonceVue[200];
+    int nzt; char zt[40][48]; signed char ztT[40];       /* la tendance des Animones de chaque zone */
+    char battus[16][24]; int nbattus;                    /* les fantômes battus (cette fois-ci) */
+    int legPend, legTour;                                /* la prochaine rencontre est le Légendaire ; ses tours en combat */
+} VS;
+static int vivVuN = -1, courVuN = -1;
+/* -1 : les Animones se font rares, 1 : nombreux, 2 : un événement (carte du monde), 0 sinon */
+static int vsTendance(const char *carte) {
+    if (VS.evt && VS.evtFin > (double)time(NULL) && !strcmp(VS.evtCarte, carte)) return 2;
+    for (int i = 0; i < VS.nzt; i++) if (!strcmp(VS.zt[i], carte)) return VS.ztT[i];
+    return 0;
+}
+static int vsEcoPop(int esp) { if (strcmp(VS.carte, C.id)) return -1; for (int i = 0; i < VS.neco; i++) if (VS.ecoEsp[i] == esp) return VS.ecoPop[i]; return -1; }
+/* le poids d'une rencontre, selon l'écosystème et l'événement en cours (monde.h, tirerRencontre) */
+static int rencPoids(int k) {
+    int p = C.renc[k].poids, e = C.renc[k].esp; float f = 1;
+    int pop = vsEcoPop(e); if (pop >= 0) f *= vivBorne(pop / 100.f, 0.08f, 1.6f);
+    if (VS.evt && VS.evtFin > (double)time(NULL) && !strcmp(VS.evtCarte, C.id) && e >= 0) {
+        int bon = 0, untype = 0;
+        for (int t = 0; t < MAX_TYPES; t++) if (VS.evtTypes[t]) { untype = 1; for (int q = 0; q < ESP[e].ntypes; q++) if (typeIdx(ESP[e].types[q]) == t) bon = 1; }
+        if (untype && bon) f *= 4; else if (untype && VS.evtSeul) f = 0;
+    }
+    int r = (int)(p * f + 0.5f); return p > 0 && f > 0 && r < 1 ? 1 : r;
+}
+static int evtIci(void) { return VS.evt && VS.evtFin > (double)time(NULL) && !strcmp(VS.evtCarte, C.id); }
+static int brillantsIci(void) { int b = C.brillants; if (evtIci() && VS.evtBrillant > 1) b = (int)(b / VS.evtBrillant); return b < 1 ? 1 : b; }
+static int tauxIci(void) { int t = C.taux; if (evtIci() && VS.evtTaux > 0) t = (int)(t * VS.evtTaux + 0.5f); return t; }
+/* les Animones de passage (la migration de la semaine) rejoignent les rencontres de la carte */
+static void vsMigrationsAppliquer(void) {
+    if (strcmp(VS.carte, C.id)) return;
+    for (int i = 0; i < VS.nmig && C.nrenc < MAX_RENC; i++) {
+        int deja = 0; for (int k = 0; k < C.nrenc; k++) if (C.renc[k].esp == VS.mig[i].esp && C.renc[k].moment == RM_TOUJOURS) deja = 1;
+        if (deja || VS.mig[i].esp < 0) continue;
+        Rencontre *r = &C.renc[C.nrenc++]; memset(r, 0, sizeof *r); r->esp = VS.mig[i].esp; r->min = VS.mig[i].nmin; r->max = VS.mig[i].nmax; r->poids = VS.mig[i].poids; r->moment = RM_TOUJOURS;
+    }
+}
+
+/* ---- le Légendaire errant : un seul pour tous ; dans sa zone, une rencontre sur LG.chance est lui ---- */
+static void legLire(cJSON *o) {
+    memset(&LG, 0, sizeof LG); LG.esp = -1;
+    if (!cJSON_IsObject(o)) return;
+    LG.cycle = (int)jnum(o, "cycle", 0); snprintf(LG.espId, sizeof LG.espId, "%s", jstr(o, "esp", "")); LG.esp = espIdx(LG.espId);
+    LG.niv = (int)vivBorne((float)jnum(o, "niv", 45), 1, 100); LG.ici = vivOui(o, "ici", 0);
+    LG.chance = (int)vivBorne((float)jnum(o, "chance", 12), 1, 1000); LG.tours = (int)vivBorne((float)jnum(o, "tours", 8), 2, 50);
+    LG.capture = vivBorne((float)jnum(o, "capture", 0.4), 0.01f, 5); LG.reste = (int)jnum(o, "reste", 0); LG.retour = (int)jnum(o, "retour", 0);
+    snprintf(LG.indice, sizeof LG.indice, "%s", jstr(o, "indice", "")); snprintf(LG.region, sizeof LG.region, "%s", jstr(o, "region", ""));
+    snprintf(LG.pris, sizeof LG.pris, "%s", jstr(o, "pris", ""));
+    cJSON *v = cJSON_GetObjectItem(o, "vu");
+    if (cJSON_IsObject(v)) { snprintf(LG.vuNom, sizeof LG.vuNom, "%s", jstr(v, "nom", "")); snprintf(LG.vuLieu, sizeof LG.vuLieu, "%s", jstr(v, "lieu", "")); LG.vuIl = (int)jnum(v, "il", 0); }
+    LG.ok = LG.esp >= 0;
+}
+static int legIci(void) { return EN_LIGNE && LG.ok && LG.ici && !LG.pris[0] && !C.interieur; }
+/* monde.h, lancerRencontre : est-ce lui ? */
+static int legRencontre(int mode, int *esp, int *niv) {
+    if (mode == 2 || !legIci() || rand() % LG.chance) return 0;
+    *esp = LG.esp; *niv = LG.niv; VS.legPend = 1; return 1;
+}
+
+/* ---- les petites demandes au NAS, sans attendre (une à la fois, la réponse est jetée) ---- */
+static struct { char quoi[8][20]; cJSON *corps[8]; int n; char enCours[20]; } VPOUSSE;
+static void vivPousser(const char *quoi, cJSON *corps) {
+    if (!EN_LIGNE || VPOUSSE.n >= 8) { cJSON_Delete(corps); return; }
+    snprintf(VPOUSSE.quoi[VPOUSSE.n], 20, "%s", quoi); VPOUSSE.corps[VPOUSSE.n++] = corps;
+}
+static void vivPousserMaj(void) {
+    if (VPOUSSE.enCours[0]) { cJSON *r = elRecu(VPOUSSE.enCours); if (!r && EL.reqEnCours) return; cJSON_Delete(r); VPOUSSE.enCours[0] = 0; }
+    if (!VPOUSSE.n || !EN_LIGNE || EL.reqEnCours) return;
+    if (!elEnvoyer(VPOUSSE.quoi[0], VPOUSSE.corps[0])) return;
+    snprintf(VPOUSSE.enCours, sizeof VPOUSSE.enCours, "%s", VPOUSSE.quoi[0]);
+    memmove(VPOUSSE.quoi, VPOUSSE.quoi + 1, sizeof VPOUSSE.quoi[0] * (size_t)(VPOUSSE.n - 1)); memmove(VPOUSSE.corps, VPOUSSE.corps + 1, sizeof VPOUSSE.corps[0] * (size_t)(VPOUSSE.n - 1)); VPOUSSE.n--;
+}
+
+/* ---- les fantômes des autres joueurs : l'équipe d'un joueur, restée sur la carte qu'il a quittée ---- */
+static int fantomeBattuIci(const char *fid) { for (int i = 0; i < VS.nbattus; i++) if (!strcmp(VS.battus[i], fid)) return 1; return 0; }
+static int fantomeCache(const Habitant *h) { return !strcmp(h->role, "fantome") && fantomeBattuIci(h->donne); }
+static void fantomesPlacer(void) {
+    vivantCharger(); if (!VIV.faActif || !EN_LIGNE || strcmp(VS.carte, C.id) || C.interieur) return;
+    for (int k = 0; k < VS.nfant && C.npnj < MAX_PNJ; k++) {
+        int deja = 0; for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].role, "fantome") && !strcmp(C.pnj[i].donne, VS.fant[k].id)) deja = 1;
+        if (deja || fantomeBattuIci(VS.fant[k].id)) continue;
+        int cx = C.aDepart ? (int)C.departX : C.L / 2, cz = C.aDepart ? (int)C.departZ : C.H / 2, fx = -1, fz = -1;   /* une case libre, pas trop loin de l'arrivée */
+        for (int r = 3 + k * 2; r < 20 && fx < 0; r++) for (int t = 0; t < 16 && fx < 0; t++) {
+            int x = cx + (int)lroundf(cosf(t * 0.3927f + k) * r), z = cz + (int)lroundf(sinf(t * 0.3927f + k) * r);
+            if (x < 1 || z < 1 || x >= C.L - 1 || z >= C.H - 1 || C.bloque[z][x]) continue;
+            int pris = 0; for (int i = 0; i < C.npnj; i++) if ((int)C.pnj[i].x == x && (int)C.pnj[i].z == z) pris = 1;
+            if (!pris) { fx = x; fz = z; }
+        }
+        if (fx < 0) continue;
+        Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
+        h->sorte = HB_DRESSEUR; h->id = 95000 + k; snprintf(h->role, sizeof h->role, "fantome"); snprintf(h->donne, sizeof h->donne, "%s", VS.fant[k].id);
+        snprintf(h->nom, sizeof h->nom, "Fantôme de %s", VS.fant[k].nom); snprintf(h->equipe, sizeof h->equipe, "%s", VS.fant[k].equipe);
+        h->argent = VIV.faRecompense; h->x = h->x0 = fx + .5f; h->z = h->z0 = fz + .5f; h->angle = 0; h->rx0 = fx; h->rz0 = fz;
+        snprintf(h->texte[0], 200, "Une silhouette un peu transparente... C'est le souvenir de %s, passé par ici avec son équipe.", VS.fant[k].nom);
+        snprintf(h->texte[1], 200, "Si tu le bats, %s le saura en lisant son courrier !", VS.fant[k].nom); h->ntexte = 2;
+        h->corps = construirePerso(couleurHex("#c9c3e6"), couleurHex("#9a92c8")); h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[fz][fx];
+    }
+}
+/* un fantôme battu (histoire.h, finCombatHistoire) : son joueur reçoit un mot */
+static void fantomeBattu(Habitant *h) {
+    if (VS.nbattus < 16) snprintf(VS.battus[VS.nbattus++], 24, "%s", h->donne);
+    h->cache = 1;
+    cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "fantome", h->donne); vivPousser("vivant_fantome", c);
+    M.nlignes = 0; M.ligne = 0; dire("Le fantôme s'efface en souriant. Son joueur recevra un mot !");
+}
+
+/* ---- ce que le NAS dit du monde (à chaque changement) ---- */
+static void vsLire(const char *txt) {
+    cJSON *j = cJSON_Parse(txt); if (!j) return;
+    char vue[200], battus[16][24]; int nb = VS.nbattus, lp = VS.legPend, lt = VS.legTour;
+    snprintf(vue, sizeof vue, "%s", VS.annonceVue); memcpy(battus, VS.battus, sizeof battus);
+    memset(&VS, 0, sizeof VS); snprintf(VS.annonceVue, sizeof VS.annonceVue, "%s", vue); memcpy(VS.battus, battus, sizeof battus); VS.nbattus = nb; VS.legPend = lp; VS.legTour = lt;
+    snprintf(VS.carte, sizeof VS.carte, "%s", jstr(j, "carte", ""));
+    cJSON *e = cJSON_GetObjectItem(j, "eco"), *it;
+    if (cJSON_IsObject(e)) for (cJSON *x = e->child; x && VS.neco < VS_ESP; x = x->next) { int es = espIdx(x->string); if (es < 0 || !cJSON_IsNumber(x)) continue;
+        VS.ecoEsp[VS.neco] = (short)es; VS.ecoPop[VS.neco] = (unsigned char)vivBorne((float)x->valuedouble, 0, 200); VS.neco++; }
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "migr")) if (VS.nmig < 6) { int es = espIdx(jstr(it, "esp", "")); if (es < 0) continue;
+        int k = VS.nmig++; VS.mig[k].esp = (short)es; VS.mig[k].nmin = (int)jnum(it, "nmin", 5); VS.mig[k].nmax = (int)jnum(it, "nmax", VS.mig[k].nmin + 3); VS.mig[k].poids = (int)jnum(it, "poids", 12); }
+    snprintf(VS.migTxt, sizeof VS.migTxt, "%s", jstr(j, "migrTexte", ""));
+    { cJSON *z = cJSON_GetObjectItem(j, "zones"); if (cJSON_IsObject(z)) for (cJSON *x = z->child; x && VS.nzt < 40; x = x->next) if (cJSON_IsNumber(x) && x->valueint) {
+        snprintf(VS.zt[VS.nzt], 48, "%s", x->string); VS.ztT[VS.nzt++] = (signed char)(x->valueint > 0 ? 1 : -1); } }
+    cJSON *ev = cJSON_GetObjectItem(j, "evt");
+    if (cJSON_IsObject(ev)) { VS.evt = 1; snprintf(VS.evtId, sizeof VS.evtId, "%s", jstr(ev, "id", "")); snprintf(VS.evtNom, sizeof VS.evtNom, "%s", jstr(ev, "nom", "Événement"));
+        snprintf(VS.evtTexte, sizeof VS.evtTexte, "%s", jstr(ev, "texte", "")); snprintf(VS.evtCarte, sizeof VS.evtCarte, "%s", jstr(ev, "carte", ""));
+        snprintf(VS.evtCarteNom, sizeof VS.evtCarteNom, "%s", jstr(ev, "carteNom", VS.evtCarte)); VS.evtFin = (double)time(NULL) + jnum(ev, "reste", 0);
+        cJSON_ArrayForEach(it, cJSON_GetObjectItem(ev, "types")) if (cJSON_IsString(it)) { int t = typeIdx(it->valuestring); if (t >= 0) VS.evtTypes[t] = 1; }
+        VS.evtSeul = vivOui(ev, "seul", 0); VS.evtBrillant = (float)jnum(ev, "brillant", 1); VS.evtTaux = (float)jnum(ev, "taux", 1); }
+    cJSON *me = cJSON_GetObjectItem(j, "meteo");
+    if (cJSON_IsObject(me)) { snprintf(VS.meteoCarte, sizeof VS.meteoCarte, "%s", jstr(me, "carte", "")); snprintf(VS.meteo, sizeof VS.meteo, "%s", jstr(me, "meteo", ""));
+        VS.meteoFin = (double)time(NULL) + jnum(me, "reste", 0); }
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "fant")) if (VS.nfant < VS_FANT) { int k = VS.nfant++;
+        snprintf(VS.fant[k].id, 24, "%s", jstr(it, "id", "")); snprintf(VS.fant[k].nom, 28, "%s", jstr(it, "nom", "?")); snprintf(VS.fant[k].equipe, 200, "%s", jstr(it, "equipe", "")); }
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "chFinis")) if (cJSON_IsString(it)) { char d[64]; snprintf(d, sizeof d, "chantier:%s", it->valuestring); poserDrap(d); }
+    legLire(cJSON_GetObjectItem(j, "leg"));
+    cJSON_Delete(j);
+    if (!strcmp(VS.carte, C.id)) { vsMigrationsAppliquer(); fantomesPlacer(); }
+}
+/* le bandeau des nouvelles (un événement, le Légendaire ici, une migration ici) */
+static void vsAnnonces(void) {
+    if (!ecranLibre()) return;
+    char cle[200] = "", b[300];
+    if (VS.evt && VS.evtFin > (double)time(NULL)) {
+        snprintf(cle, sizeof cle, "evt:%s:%s", VS.evtId, VS.evtCarte);
+        if (strcmp(cle, VS.annonceVue)) { snprintf(VS.annonceVue, sizeof VS.annonceVue, "%s", cle);
+            snprintf(b, sizeof b, "%s : %s", VS.evtNom, VS.evtTexte[0] ? VS.evtTexte : VS.evtCarteNom); infoBreve(b); return; }
+    }
+    if (legIci()) { static char vue[80] = ""; snprintf(cle, sizeof cle, "leg:%d:%s:%d", LG.cycle, C.id, LG.reste / 600);
+        if (strcmp(cle, vue)) { snprintf(vue, sizeof vue, "%s", cle); infoBreve("Des traces immenses dans l'herbe... Le Légendaire errant rôde ici ! Cherche-le dans les herbes."); return; } }
+    if (VS.nmig && !strcmp(VS.carte, C.id) && VS.migTxt[0]) {
+        snprintf(cle, sizeof cle, "migr:%s:%d", C.id, semaineNo());
+        if (!aDrap(cle)) { poserDrap(cle); infoBreve(VS.migTxt); }
+    }
+}
+
+/* ---- le courrier : une lettre (et ses cadeaux) arrive dès que l'écran est libre ; « courrier:<id> » : pas deux fois ---- */
+static int courrierMaj(void) {
+    if (!EN_LIGNE || !EL.mx || !ecranLibre()) return 0;
+    char *txt = NULL; int n;
+    SDL_LockMutex(EL.mx); n = EL.courN; if (n != courVuN && EL.courTxt) txt = strdup(EL.courTxt); SDL_UnlockMutex(EL.mx);
+    if (!txt) return 0;
+    cJSON *arr = cJSON_Parse(txt), *m; free(txt);
+    cJSON *lus = cJSON_CreateArray(); int lance = 0;
+    cJSON_ArrayForEach(m, arr) {
+        const char *id = jstr(m, "id", ""); char dr[64]; if (!id[0]) continue;
+        snprintf(dr, sizeof dr, "courrier:%s", id);
+        if (!aDrap(dr) && !lance) {
+            char msg[1600]; size_t l = 0;
+            #define AJ(...) do { if (l < sizeof msg) l += (size_t)snprintf(msg + l, sizeof msg - l, __VA_ARGS__); } while (0)
+            AJ("Une lettre de %s !|%s", jstr(m, "de", "La Poste"), jstr(m, "texte", ""));
+            cJSON *o;
+            cJSON_ArrayForEach(o, cJSON_GetObjectItem(m, "objets")) if (o->string && cJSON_IsNumber(o)) { int q = o->valueint > 0 ? o->valueint : 1; char qx[16] = "";
+                if (q > 1) snprintf(qx, sizeof qx, " x%d", q);
+                sacAjouter(o->string, q); AJ("|Tu reçois %s%s !", nomObjet(o->string), qx); }
+            int ar = (int)jnum(m, "argent", 0); if (ar > 0) { P.argent += ar; AJ("|Et %d pièces !", ar); }
+            cJSON *an = cJSON_GetObjectItem(m, "animone");
+            if (cJSON_IsObject(an)) { int e = espIdx(jstr(an, "espece", ""));
+                if (e >= 0) { Mon nm = nouveauMon(e, (int)vivBorne((float)jnum(an, "niveau", 5), 1, 100)); nm.brillant = (int)jnum(an, "brillant", 0) != 0;
+                    const char *sn = jstr(an, "surnom", ""); if (sn[0]) snprintf(nm.surnom, sizeof nm.surnom, "%s", sn);
+                    if (accueillir(&nm)) { P.vus[e] = P.attrapes[e] = 1; AJ("|%s te rejoint !", nm.surnom); } } }
+            cJSON *mo = cJSON_GetObjectItem(m, "mon");
+            if (cJSON_IsObject(mo)) { Mon nm; if (monDeJSON(mo, &nm, 0)) { nm.ranch = 0; if (accueillir(&nm)) { P.vus[nm.esp] = P.attrapes[nm.esp] = 1; AJ("|%s te rejoint !", nm.surnom); } } }
+            const char *oe = jstr(m, "oeuf", "");
+            if (oe[0] && P.noeufs < 3) { int e = espIdx(oe); if (e >= 0) { e = especeDeBase(e); int k = P.noeufs++; memset(&P.oeufs[k], 0, sizeof P.oeufs[k]);
+                snprintf(P.oeufs[k].esp, sizeof P.oeufs[k].esp, "%s", ESP[e].id); P.oeufs[k].pas = OEUF_PAS; P.oeufs[k].brillant = rand() % OEUF_BRILLANT == 0;
+                AJ("|Il y a aussi un œuf ! Il éclora quand tu auras assez marché."); } }
+            const char *ti = jstr(m, "titre", "");
+            if (ti[0]) { char t[64]; snprintf(t, sizeof t, "titre:%s", ti); poserDrap(t); AJ("|Nouveau titre : « %s » (menu, Vie au village, Titres).", ti); }
+            #undef AJ
+            poserDrap(dr); sauvegarder();
+            M.nlignes = 0; M.ligne = 0; direTexte("", msg);
+            lance = 1;
+        }
+        if (aDrap(dr)) cJSON_AddItemToArray(lus, cJSON_CreateString(id));
+    }
+    cJSON_Delete(arr);
+    if (cJSON_GetArraySize(lus)) { cJSON *c = cJSON_CreateObject(); cJSON_AddItemToObject(c, "ids", lus); vivPousser("courrier_lu", c); } else cJSON_Delete(lus);
+    if (!lance) courVuN = n;      /* une autre lettre attend peut-être : on y revient après celle-ci */
+    return lance;
+}
+
+/* ---- le combat contre le Légendaire, et après chaque combat ---- */
+static void legDebut(void) {
+    if (!VS.legPend) return;
+    VS.legPend = 0; B.leg = 1; VS.legTour = 0;
+    evMsg("C'est le Légendaire errant ! Il ne restera pas longtemps : à toi de jouer !");
+    vivPousser("legendaire_vu", cJSON_CreateObject());
+}
+static int legFuite(void) {
+    if (!B.leg || B.sauvage.pv <= 0 || ++VS.legTour < LG.tours) return 0;
+    evMsg("%s s'élance dans le ciel et disparaît !", ESP[B.sauvage.esp].nom); evAjout(EV_FIN, 0, 3, NULL); return 1;
+}
+static void legApresCombat(int issue) {
+    if (!B.leg) return;
+    B.leg = 0; if (!EN_LIGNE) return;
+    if (issue != 4) {         /* il a filé (ou il est K.O.) : il part tout de suite ailleurs */
+        cJSON *c = cJSON_CreateObject(); cJSON_AddNumberToObject(c, "cycle", LG.cycle); vivPousser("legendaire_fuite", c); LG.ici = 0;
+        infoBreve("Le Légendaire errant s'est envolé vers une autre zone... La chasse continue !"); return;
+    }
+    cJSON *c = cJSON_CreateObject(); cJSON_AddNumberToObject(c, "cycle", LG.cycle);
+    cJSON *r = quartierAppel("legendaire_capture", c);
+    if (r && (int)jnum(r, "ok", 0)) { snprintf(LG.pris, sizeof LG.pris, "%s", EL.nom); LG.ici = 0; infoBreve("Ton nom est gravé au Panthéon ! Une récompense t'attend dans ton courrier."); }
+    else if (r) {               /* quelqu'un l'a attrapé juste avant : il s'évapore de la bulle */
+        int fait = 0;
+        for (int i = P.n - 1; i >= 0 && !fait; i--) if (P.equipe[i].esp == LG.esp && P.equipe[i].niv == LG.niv) { memmove(&P.equipe[i], &P.equipe[i + 1], sizeof(Mon) * (size_t)(P.n - i - 1)); P.n--; fait = 1; }
+        for (int i = P.nres - 1; i >= 0 && !fait; i--) if (P.reserve[i].esp == LG.esp && P.reserve[i].niv == LG.niv) { memmove(&P.reserve[i], &P.reserve[i + 1], sizeof(Mon) * (size_t)(P.nres - i - 1)); P.nres--; fait = 1; }
+        if (P.n == 0 && P.nres > 0) { P.equipe[P.n++] = P.reserve[0]; memmove(&P.reserve[0], &P.reserve[1], sizeof(Mon) * (size_t)(P.nres - 1)); P.nres--; }
+        M.nlignes = 0; M.ligne = 0; dire("La bulle s'est mise à briller... et le Légendaire s'est évaporé !"); dire(jstr(r, "message", "")); sauvegarder();
+    }
+    cJSON_Delete(r);
+}
+
+/* =====================================================================================================================
+   Aventures (menu → Vie au village → Aventures), comme Animone 2D : tout le monde vivant en une liste. */
+static void vivDuree(int s, char *b, size_t n) {
+    if (s >= 86400) snprintf(b, n, "%d jour%s", s / 86400, s >= 2 * 86400 ? "s" : "");
+    else if (s >= 3600) snprintf(b, n, "%d h %02d", s / 3600, (s % 3600) / 60);
+    else snprintf(b, n, "%d min", s / 60 > 0 ? s / 60 : 1);
+}
+static void vivFermerMenu(void) { MN.page = PG_AUCUNE; M.nlignes = 0; M.ligne = 0; }
+static void vivantNouvelles(void) {
+    char b[1200]; size_t l = 0;
+    #define AJ(...) do { if (l < sizeof b) l += (size_t)snprintf(b + l, sizeof b - l, __VA_ARGS__); } while (0)
+    if (VS.evt && VS.evtFin > (double)time(NULL)) AJ("%s à %s : %s (encore %d min).", VS.evtNom, VS.evtCarteNom, VS.evtTexte, (int)(VS.evtFin - (double)time(NULL)) / 60);
+    if (VS.nmig) { AJ("%sCette semaine, de passage ici :", l ? "|" : ""); for (int i = 0; i < VS.nmig; i++) AJ("%s %s", i ? "," : "", ESP[VS.mig[i].esp].nom); AJ("."); }
+    if (VS.neco && !strcmp(VS.carte, C.id)) { int peu = -1, bcp = -1;
+        for (int i = 0; i < VS.neco; i++) { if (VS.ecoPop[i] < 50 && (peu < 0 || VS.ecoPop[i] < VS.ecoPop[peu])) peu = i; if (VS.ecoPop[i] > 120 && (bcp < 0 || VS.ecoPop[i] > VS.ecoPop[bcp])) bcp = i; }
+        if (peu >= 0) AJ("%sIci, les %s se font rares : les joueurs en ont beaucoup attrapé. Relâcher les leurs ici les aide.", l ? "|" : "", ESP[VS.ecoEsp[peu]].nom);
+        if (bcp >= 0) AJ("%sLes %s sont nombreux par ici en ce moment !", l ? "|" : "", ESP[VS.ecoEsp[bcp]].nom); }
+    if (LG.ok && !LG.pris[0]) AJ("%sLe Légendaire errant rôde %s%s%s", l ? "|" : "", LG.region[0] ? "dans la région : " : "dans la vallée", LG.region, LG.ici ? ". Il est ICI, dans cette zone !" : ".");
+    if (!l) AJ("%s", EN_LIGNE ? "Rien de spécial dans la vallée pour le moment." : "Les nouvelles du monde arrivent par le NAS : joue en ligne pour les recevoir.");
+    #undef AJ
+    vivFermerMenu(); direTexte("", b);
+}
+static void legOuvrir(void) {
+    vivFermerMenu();
+    if (!EN_LIGNE) { dire("Le Légendaire errant se traque avec tous les joueurs : il faut jouer en ligne."); return; }
+    cJSON *r = quartierAppel("legendaire_etat", cJSON_CreateObject());
+    if (!r || cJSON_GetObjectItem(r, "erreur")) { dire(r ? jstr(r, "erreur", "Le NAS ne répond pas.") : "Le NAS ne répond pas."); cJSON_Delete(r); return; }
+    legLire(r);
+    char b[1600], d[40]; size_t l = 0;
+    #define AJ(...) do { if (l < sizeof b) l += (size_t)snprintf(b + l, sizeof b - l, __VA_ARGS__); } while (0)
+    if (!LG.ok) AJ("Aucun Légendaire ne rôde dans la vallée pour le moment.");
+    else if (LG.pris[0]) { vivDuree(LG.retour, d, sizeof d); AJ("%s a attrapé le Légendaire ! Un autre reviendra rôder dans environ %s.", LG.pris, d); }
+    else {
+        vivDuree(LG.reste, d, sizeof d);
+        AJ("Un seul pour tous les joueurs : %s, niveau %d.", P.vus[LG.esp] ? ESP[LG.esp].nom : "un Animone légendaire encore inconnu", LG.niv);
+        AJ("|%s%s%s", LG.region[0] ? "Il rôde dans la région : " : "Il rôde quelque part dans la vallée.", LG.region, LG.region[0] ? "." : "");
+        if (LG.indice[0]) AJ(" Indice : %s", LG.indice);
+        AJ("|%s Il changera de place dans %s.", LG.ici ? "Il est ICI, dans cette zone ! Fouille les herbes." : "Il n'est pas dans cette zone.", d);
+        if (LG.vuNom[0]) { vivDuree(LG.vuIl, d, sizeof d); AJ("|Dernière piste : %s l'a croisé à %s, il y a %s.", LG.vuNom, LG.vuLieu, d); }
+        AJ("|Attention : il se laisse mal attraper et s'enfuit vite. Le premier qui l'attrape entre au Panthéon !");
+    }
+    cJSON *it; int n = 0;
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(r, "pantheon")) { if (n >= 6) break; int e = espIdx(jstr(it, "esp", ""));
+        AJ("%s%s : %s (%s, %s)", n ? "|" : "|Le Panthéon :|", jstr(it, "nom", "?"), e >= 0 ? ESP[e].nom : "?", jstr(it, "lieu", ""), jstr(it, "date", "")); n++; }
+    #undef AJ
+    cJSON_Delete(r); direTexte("", b);
+}
+
+/* ---- le Grand Chantier : tous les joueurs apportent pièces et objets ; fini, chacun reçoit sa récompense par courrier ---- */
+static struct { char obj[4][32]; int n; } CHV;
+static void chantierChoisi(int c) {
+    if (c < 0 || c >= CHV.n) return;
+    const char *k = CHV.obj[c]; int ai = !strcmp(k, "pieces") ? P.argent : sacCompte(k);
+    cJSON *co = cJSON_CreateObject(); cJSON_AddStringToObject(co, "objet", k); cJSON_AddNumberToObject(co, "nombre", ai);
+    cJSON *r = quartierAppel("chantier_deposer", co);
+    M.nlignes = 0; M.ligne = 0;
+    if (!r || cJSON_GetObjectItem(r, "erreur")) { dire(r ? jstr(r, "erreur", "Le NAS ne répond pas.") : "Le NAS ne répond pas."); cJSON_Delete(r); return; }
+    int pris = (int)jnum(r, "pris", 0);
+    if (pris > 0) { if (!strcmp(k, "pieces")) P.argent -= pris; else sacAjouter(k, -pris); compter("chantier", pris); sauvegarder(); }
+    direTexte("Grand Chantier", jstr(r, "message", "Merci !")); cJSON_Delete(r);
+}
+static void chantierOuvrir(void) {
+    vivFermerMenu();
+    if (!EN_LIGNE) { dire("Le Grand Chantier se construit avec tous les joueurs : il faut jouer en ligne."); return; }
+    cJSON *r = quartierAppel("chantier_etat", cJSON_CreateObject());
+    if (!r || cJSON_GetObjectItem(r, "erreur")) { dire(r ? jstr(r, "erreur", "Le NAS ne répond pas.") : "Le NAS ne répond pas."); cJSON_Delete(r); return; }
+    cJSON *ch = cJSON_GetObjectItem(r, "chantier");
+    if (!ch) { direTexte("Grand Chantier", jstr(r, "message", "Pas de chantier en ce moment.")); cJSON_Delete(r); return; }
+    char b[900]; size_t l = 0; cJSON *it;
+    l += (size_t)snprintf(b + l, sizeof b - l, "%s : %s|Avancement : %d %%.", jstr(ch, "nom", "Grand Chantier"), jstr(ch, "texte", ""), (int)jnum(ch, "avance", 0));
+    CHV.n = 0; static char lig[4][48]; static const char *L[4];
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(r, "besoins")) {
+        const char *k = jstr(it, "objet", ""); int manque = (int)jnum(it, "manque", 0), ai = !strcmp(k, "pieces") ? P.argent : sacCompte(k);
+        if (l < sizeof b) l += (size_t)snprintf(b + l, sizeof b - l, "|%s : %d / %d (tu en as %d)", !strcmp(k, "pieces") ? "Pièces" : nomObjet(k), (int)jnum(it, "donne", 0), (int)jnum(it, "total", 0), ai);
+        if (manque > 0 && ai > 0 && CHV.n < 3) { snprintf(CHV.obj[CHV.n], 32, "%s", k); snprintf(lig[CHV.n], 48, "Donner : %s", !strcmp(k, "pieces") ? "des pièces" : nomObjet(k)); L[CHV.n] = lig[CHV.n]; CHV.n++; }
+    }
+    cJSON_Delete(r);
+    direTexte("Grand Chantier", b);
+    if (CHV.n) { snprintf(lig[CHV.n], 48, "Rien pour l'instant"); L[CHV.n] = lig[CHV.n]; vieQuestion("Qu'apportes-tu ?", L, CHV.n + 1, chantierChoisi); }
+}
+
+/* ---- la place du marché : une annonce (ce que je donne, ce que je veux) ; qui l'accepte paie, et chacun reçoit par courrier ---- */
+static struct { cJSON *liste; int mode, idx; char id[32]; } MAR;      /* mode 0 : les annonces ; 1 : un objet à proposer ; 2 : un Animone */
+static int marcheNb(void) { return cJSON_GetArraySize(cJSON_GetObjectItem(MAR.liste, "annonces")); }
+static void marcheCharger(void) {
+    cJSON_Delete(MAR.liste); MAR.liste = quartierAppel("marche_liste", cJSON_CreateObject());
+    if (MAR.liste && cJSON_GetObjectItem(MAR.liste, "erreur")) { snprintf(MN.msg, sizeof MN.msg, "%s", jstr(MAR.liste, "erreur", "")); MN.msgT = 2.5f; }
+}
+static void marcheOuvrir(void) {
+    if (!EN_LIGNE) { vivFermerMenu(); dire("La place du marché réunit tous les joueurs : il faut jouer en ligne."); return; }
+    MAR.mode = 0; marcheCharger(); pageOuvrir(PG_MARCHE);
+}
+static void marchePrix(int c) {
+    static const int PRIX[4] = {100, 500, 1000, 5000};
+    if (c < 0 || c > 3) { menuOuvrir(); pageOuvrir(PG_MARCHE); MAR.mode = 0; return; }
+    cJSON *co = cJSON_CreateObject(), *d = cJSON_AddObjectToObject(co, "donne"), *v = cJSON_AddObjectToObject(co, "veut"); char t[64];
+    cJSON_AddStringToObject(v, "genre", "pieces"); cJSON_AddNumberToObject(v, "nombre", PRIX[c]);
+    Mon garde; int estMon = MAR.mode == 2 && MAR.idx >= 0 && MAR.idx < P.nres;
+    if (estMon) { garde = P.reserve[MAR.idx]; snprintf(t, sizeof t, "%s, Nv %d", garde.surnom, garde.niv);
+        cJSON_AddStringToObject(d, "genre", "animone"); cJSON_AddItemToObject(d, "mon", monVersJSON(&garde, 0)); }
+    else { snprintf(t, sizeof t, "%s", nomObjet(MAR.id)); cJSON_AddStringToObject(d, "genre", "objet"); cJSON_AddStringToObject(d, "id", MAR.id); cJSON_AddNumberToObject(d, "nombre", 1); }
+    cJSON_AddStringToObject(d, "texte", t);
+    cJSON *r = quartierAppel("marche_poster", co);
+    if (r && !cJSON_GetObjectItem(r, "erreur")) {
+        if (estMon) { memmove(&P.reserve[MAR.idx], &P.reserve[MAR.idx + 1], sizeof(Mon) * (size_t)(P.nres - MAR.idx - 1)); P.nres--; } else sacAjouter(MAR.id, -1);
+        sauvegarder(); snprintf(MN.msg, sizeof MN.msg, "Ton annonce est au tableau : %s contre %d pièces.", t, PRIX[c]);
+    } else snprintf(MN.msg, sizeof MN.msg, "%s", r ? jstr(r, "erreur", "") : "Le NAS ne répond pas.");
+    cJSON_Delete(r); MN.msgT = 3;
+    menuOuvrir(); pageOuvrir(PG_MARCHE); MAR.mode = 0; marcheCharger();
+}
+static void marcheGenre(int c) {
+    menuOuvrir(); pageOuvrir(PG_MARCHE);
+    if (c == 0) MAR.mode = 1; else if (c == 1) MAR.mode = 2; else MAR.mode = 0;
+}
+static int marcheSacObjet(int i) { int n = 0; for (int k = 0; k < P.nsac; k++) { cJSON *o = objetDe(P.sac[k].id); if (!o || !strcmp(jstr(o, "type", ""), "cle")) continue; if (n++ == i) return k; } return -1; }
+static int marcheSacNb(void) { int n = 0; while (marcheSacObjet(n) >= 0) n++; return n; }
+static int marcheResIdx(int i) { int n = 0; for (int k = 0; k < P.nres; k++) { if (P.reserve[k].ranch) continue; if (n++ == i) return k; } return -1; }
+static int marcheResNb(void) { int n = 0; while (marcheResIdx(n) >= 0) n++; return n; }
+static void marcheAccepter(cJSON *a) {
+    cJSON *v = cJSON_GetObjectItem(a, "veut"); const char *g = jstr(v, "genre", ""); int n = (int)jnum(v, "nombre", 1); const char *id = jstr(v, "id", "");
+    if (!strcmp(g, "pieces") ? P.argent < n : sacCompte(id) < n) { snprintf(MN.msg, sizeof MN.msg, "Il te faut %s.", jstr(a, "veutTexte", "")); MN.msgT = 2.5f; return; }
+    cJSON *co = cJSON_CreateObject(); cJSON_AddStringToObject(co, "id", jstr(a, "id", ""));
+    cJSON *r = quartierAppel("marche_accepter", co);
+    if (!r || cJSON_GetObjectItem(r, "erreur")) { snprintf(MN.msg, sizeof MN.msg, "%s", r ? jstr(r, "erreur", "") : "Le NAS ne répond pas."); MN.msgT = 2.5f; cJSON_Delete(r); marcheCharger(); return; }
+    if (!strcmp(g, "pieces")) P.argent -= n; else sacAjouter(id, -n);
+    cJSON *d = cJSON_GetObjectItem(r, "donne"); char b[200];
+    if (!strcmp(jstr(d, "genre", ""), "animone")) { Mon nm; if (monDeJSON(cJSON_GetObjectItem(d, "mon"), &nm, 0)) { nm.ranch = 0; accueillir(&nm); P.vus[nm.esp] = P.attrapes[nm.esp] = 1; } }
+    else sacAjouter(jstr(d, "id", ""), (int)jnum(d, "nombre", 1));
+    compter("marche", 1); sauvegarder();
+    snprintf(b, sizeof b, "Marché conclu ! Tu reçois %s.", jstr(d, "texte", "?")); snprintf(MN.msg, sizeof MN.msg, "%s", b); MN.msgT = 3;
+    cJSON_Delete(r); marcheCharger();
+}
+
+/* ---- un code trésor (écrit sur un papier, ou sous le QR code) : 9 cases, lettres et chiffres ---- */
+static const char TR_CAR[] = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+static struct { int c[9]; } TRE;
+static void tresorEnvoyer(void) {
+    char code[12]; int n = 0; for (int i = 0; i < 9; i++) if (TRE.c[i]) code[n++] = TR_CAR[TRE.c[i]]; code[n] = 0;
+    if (n < 3) { snprintf(MN.msg, sizeof MN.msg, "Écris le code du trésor."); MN.msgT = 2; return; }
+    cJSON *co = cJSON_CreateObject(); cJSON_AddStringToObject(co, "code", code);
+    cJSON *r = quartierAppel("tresor_code", co);
+    vivFermerMenu();
+    dire(!r ? "Le NAS ne répond pas." : cJSON_GetObjectItem(r, "erreur") ? jstr(r, "erreur", "") : jstr(r, "message", "Bravo !"));
+    if (r && !cJSON_GetObjectItem(r, "erreur")) compter("tresor", 1);
+    cJSON_Delete(r);
+}
+/* ---- relâcher un Animone de la réserve, ici : l'écosystème de la zone s'en porte mieux ---- */
+static int relQui = -1;
+static void relacherChoisi(int c) {
+    if (c != 0 || relQui < 0 || relQui >= P.nres) return;
+    Mon m = P.reserve[relQui];
+    memmove(&P.reserve[relQui], &P.reserve[relQui + 1], sizeof(Mon) * (size_t)(P.nres - relQui - 1)); P.nres--;
+    cJSON *co = cJSON_CreateObject(); cJSON_AddStringToObject(co, "carte", C.id); cJSON_AddStringToObject(co, "esp", ESP[m.esp].id); vivPousser("vivant_relacher", co);
+    compter("relacher", 1); sauvegarder();
+    char b[160]; snprintf(b, sizeof b, "%s retourne vivre en liberté, ici à %s. Au revoir, et merci !", m.surnom, C.nom); M.nlignes = 0; M.ligne = 0; dire(b);
+}
+
+static const char *AV_NOMS[AV_N] = {"Nouvelles du monde", "Légendaire errant", "Expéditions", "Grand Chantier", "Place du marché", "Code trésor", "Relâcher un Animone"};
+static const char *AV_AIDE[AV_N] = {
+    "Ce qui se passe dans la vallée : un événement, les Animones de passage, ceux qui se font rares ici.",
+    "Un seul Légendaire pour tous les joueurs : il change de zone souvent. Le premier qui l'attrape entre au Panthéon !",
+    "Envoie des Animones de ta réserve explorer une zone déjà visitée, quelques heures (même jeu éteint) : objets, pièces, parfois un œuf, et une carte postale.",
+    "Un grand projet pour toute la vallée : chacun apporte des pièces et des objets. Fini, tout le monde reçoit une récompense.",
+    "Propose un objet ou un Animone de ta réserve contre des pièces, ou accepte l'annonce d'un autre joueur.",
+    "Un code trouvé sur un papier (ou sous un QR code caché dans la maison) : le trésor arrive dans ton courrier.",
+    "Un Animone de ta réserve retourne vivre en liberté, ici. Là où les joueurs en ont trop attrapé, ça aide les autres à revenir."};
+static int aventuresLignes(void) {
+    switch (MN.page) {
+    case PG_AVENTURES: return AV_N;
+    case PG_MARCHE: return MAR.mode == 1 ? marcheSacNb() : MAR.mode == 2 ? marcheResNb() : marcheNb() + 1;
+    case PG_TRESOR: return 10;
+    case PG_RELACHER: return marcheResNb();
+    default: return -1;
+    }
+}
+static int aventuresMaj(int retour) {
+    switch (MN.page) {
+    case PG_AVENTURES:
+        if (retour) { pageOuvrir(PG_VIE); MN.sel = 9; return 1; }
+        if (!IN.a) return 1;
+        compter("ouvrir-aventures", 1);
+        switch (MN.sel) {
+        case AV_NOUVELLES: vivantNouvelles(); break;
+        case AV_LEGENDE: legOuvrir(); break;
+        case AV_EXPEDITION: expeditionsOuvrir(); break;
+        case AV_CHANTIER: chantierOuvrir(); break;
+        case AV_MARCHE: marcheOuvrir(); break;
+        case AV_TRESOR: if (!EN_LIGNE) { vivFermerMenu(); dire("Les trésors arrivent par le NAS : il faut jouer en ligne."); break; }
+            memset(&TRE, 0, sizeof TRE); pageOuvrir(PG_TRESOR); break;
+        case AV_RELACHER: pageOuvrir(PG_RELACHER); break;
+        }
+        return 1;
+    case PG_MARCHE: {
+        if (retour) { if (MAR.mode) { MAR.mode = 0; MN.sel = 0; MN.premier = 0; } else { cJSON_Delete(MAR.liste); MAR.liste = NULL; pageOuvrir(PG_AVENTURES); MN.sel = AV_MARCHE; } return 1; }
+        if (!IN.a) return 1;
+        if (MAR.mode == 1) { int k = marcheSacObjet(MN.sel); if (k < 0) return 1; snprintf(MAR.id, sizeof MAR.id, "%s", P.sac[k].id); MAR.idx = -1; }
+        else if (MAR.mode == 2) { MAR.idx = marcheResIdx(MN.sel); if (MAR.idx < 0) return 1; }
+        if (MAR.mode) { static const char *L[4] = {"100 pièces", "500 pièces", "1000 pièces", "5000 pièces"}; vivFermerMenu(); vieQuestion("Contre combien de pièces ?", L, 4, marchePrix); return 1; }
+        if (MN.sel >= marcheNb()) { static const char *L[3] = {"Un objet du sac", "Un Animone de la réserve", "Rien"}; vivFermerMenu(); vieQuestion("Que proposes-tu ?", L, 3, marcheGenre); return 1; }
+        cJSON *a = cJSON_GetArrayItem(cJSON_GetObjectItem(MAR.liste, "annonces"), MN.sel); if (!a) return 1;
+        if ((int)jnum(a, "mienne", 0)) {
+            cJSON *co = cJSON_CreateObject(); cJSON_AddStringToObject(co, "id", jstr(a, "id", ""));
+            cJSON *r = quartierAppel("marche_retirer", co);
+            snprintf(MN.msg, sizeof MN.msg, "%s", r && !cJSON_GetObjectItem(r, "erreur") ? "Annonce retirée : ce que tu proposais revient par courrier." : r ? jstr(r, "erreur", "") : "Le NAS ne répond pas.");
+            MN.msgT = 3; cJSON_Delete(r); marcheCharger(); if (MN.sel > 0 && MN.sel >= marcheNb()) MN.sel--;
+        } else marcheAccepter(a);
+        return 1; }
+    case PG_TRESOR:
+        if (retour) { pageOuvrir(PG_AVENTURES); MN.sel = AV_TRESOR; return 1; }
+        if (IN.tap) { float x0 = ECR_L / 2 - 9 * 74 * ECH / 2, y0 = 250 * ECH;
+            for (int i = 0; i < 9; i++) { if (touche(x0 + i * 74 * ECH, y0 - 60 * ECH, 64 * ECH, 50 * ECH)) { MN.sel = i; TRE.c[i] = (TRE.c[i] + (int)sizeof TR_CAR - 2) % ((int)sizeof TR_CAR - 1); }
+                if (touche(x0 + i * 74 * ECH, y0 + 90 * ECH, 64 * ECH, 50 * ECH)) { MN.sel = i; TRE.c[i] = (TRE.c[i] + 1) % ((int)sizeof TR_CAR - 1); } }
+            if (touche(ECR_L / 2 - 150 * ECH, y0 + 180 * ECH, 300 * ECH, 64 * ECH)) tresorEnvoyer(); return 1; }
+        if (MN.sel > 8) MN.sel = 8;
+        if (IN.gauche && MN.sel > 0) MN.sel--;
+        if (IN.droite && MN.sel < 8) MN.sel++;
+        return 1;
+    case PG_RELACHER: {
+        if (retour) { pageOuvrir(PG_AVENTURES); MN.sel = AV_RELACHER; return 1; }
+        if (!IN.a) return 1;
+        relQui = marcheResIdx(MN.sel); if (relQui < 0) return 1;
+        static char q[120]; snprintf(q, sizeof q, "Relâcher %s ici ? Il ne reviendra pas.", P.reserve[relQui].surnom);
+        static const char *L[2] = {"Oui, le relâcher", "Non"}; vivFermerMenu(); vieQuestion(q, L, 2, relacherChoisi);
+        return 1; }
+    default: return -1;
+    }
+}
+/* le code trésor : haut / bas changent la lettre (la page les reçoit avant la liste) */
+static int aventuresTouches(void) {
+    if (MN.page != PG_TRESOR) return 0;
+    int nc = (int)sizeof TR_CAR - 1;
+    if (IN.haut) { TRE.c[MN.sel] = (TRE.c[MN.sel] + nc - 1) % nc; IN.haut = 0; }
+    if (IN.bas) { TRE.c[MN.sel] = (TRE.c[MN.sel] + 1) % nc; IN.bas = 0; }
+    if (IN.a) { IN.a = 0; tresorEnvoyer(); return 1; }
+    return 0;
+}
+static int aventuresDessiner(void) {
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx; char b[200];
+    switch (MN.page) {
+    case PG_AVENTURES: {
+        cadre("Aventures");
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < AV_N; k++) { int i = MN.premier + k; const char *info = "";
+            if (i == AV_NOUVELLES && VS.evt && VS.evtFin > (double)time(NULL)) info = VS.evtNom;
+            if (i == AV_LEGENDE) info = !LG.ok ? "" : LG.pris[0] ? "Attrapé !" : LG.ici ? "Il est ICI !" : LG.region[0] ? LG.region : "Il rôde...";
+            if (i == AV_EXPEDITION) info = P.expActive ? ((double)time(NULL) >= P.expFin ? "De retour !" : "En route...") : "";
+            if (!EN_LIGNE && (i == AV_LEGENDE || i == AV_CHANTIER || i == AV_MARCHE || i == AV_TRESOR)) info = "en ligne";
+            ligneListe(k, i == MN.sel, AV_NOMS[i], info); }
+        texteBloc(AV_AIDE[MN.sel % AV_N], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        aide("A : ouvrir    B : retour");
+        return 1; }
+    case PG_MARCHE: {
+        if (MAR.mode == 1) { cadre("Quel objet proposer ?"); int n = marcheSacNb();
+            for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, s = marcheSacObjet(i); snprintf(b, sizeof b, "x %d", P.sac[s].n); ligneListe(k, i == MN.sel, nomObjet(P.sac[s].id), b); }
+            if (!n) texte("Ton sac est vide.", lx, ly + 20 * ECH, 21 * ECH, C4(0x6d6077, 1)); }
+        else if (MAR.mode == 2) { cadre("Quel Animone proposer ?"); int n = marcheResNb();
+            for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, r = marcheResIdx(i); snprintf(b, sizeof b, "Nv %d", P.reserve[r].niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, &P.reserve[r], b); }
+            if (!n) texteBloc("Ta réserve est vide (ceux du ranch et de l'enclos ne se vendent pas).", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1)); }
+        else { cadre("Place du marché"); int n = marcheNb(); cJSON *an = cJSON_GetObjectItem(MAR.liste, "annonces");
+            for (int k = 0; k < LIGNES_VUES && MN.premier + k < n + 1; k++) { int i = MN.premier + k;
+                if (i == n) { ligneListe(k, i == MN.sel, "Poster une annonce", ""); continue; }
+                cJSON *a = cJSON_GetArrayItem(an, i); char t[120]; snprintf(t, sizeof t, "%s : %s", jstr(a, "nom", "?"), jstr(a, "donneTexte", "?"));
+                ligneListe(k, i == MN.sel, t, (int)jnum(a, "mienne", 0) ? "la tienne" : jstr(a, "veutTexte", "")); }
+            cJSON *a = MN.sel < n ? cJSON_GetArrayItem(an, MN.sel) : NULL;
+            if (a) snprintf(b, sizeof b, (int)jnum(a, "mienne", 0) ? "Ton annonce : %s contre %s. A : la retirer (ce que tu proposais revient par courrier)." : "%s contre %s. A : accepter (tu paies, et tu reçois tout de suite).",
+                            jstr(a, "donneTexte", "?"), jstr(a, "veutTexte", "?"));
+            else snprintf(b, sizeof b, "Propose un objet de ton sac ou un Animone de ta réserve, contre des pièces. Tu es payé par courrier quand quelqu'un accepte.");
+            texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1)); }
+        aide("A : choisir    B : retour");
+        return 1; }
+    case PG_TRESOR: {
+        cadre("Code trésor");
+        float x0 = ECR_L / 2 - 9 * 74 * ECH / 2, y0 = 250 * ECH;
+        texteC("Le code écrit sur le papier du trésor (les cases vides ne comptent pas)", ECR_L / 2, 150 * ECH, 22 * ECH, C4(0x6d6077, 1));
+        for (int i = 0; i < 9; i++) { float x = x0 + i * 74 * ECH; char c[4] = {TR_CAR[TRE.c[i]], 0};
+            rectR(x, y0 - 60 * ECH, 64 * ECH, 50 * ECH, 12 * ECH, C4(0xf3ead9, 1)); texteC("+", x + 32 * ECH, y0 - 52 * ECH, 26 * ECH, C4(0x8a5a2b, 1));
+            rectR(x, y0, 64 * ECH, 80 * ECH, 14 * ECH, i == MN.sel ? C4(0xffd6b8, 1) : C4(0xfff6e6, 1));
+            if (i == MN.sel) rectR(x, y0 + 72 * ECH, 64 * ECH, 8 * ECH, 4 * ECH, C4(0xe8642c, 1));
+            texteC(c, x + 32 * ECH, y0 + 18 * ECH, 40 * ECH, C4(0x2b2236, 1));
+            rectR(x, y0 + 90 * ECH, 64 * ECH, 50 * ECH, 12 * ECH, C4(0xf3ead9, 1)); texteC("-", x + 32 * ECH, y0 + 98 * ECH, 26 * ECH, C4(0x8a5a2b, 1)); }
+        rectR(ECR_L / 2 - 150 * ECH, y0 + 180 * ECH, 300 * ECH, 64 * ECH, 16 * ECH, C4(0xc5ecd0, 1)); texteC("Chercher le trésor", ECR_L / 2, y0 + 196 * ECH, 25 * ECH, C4(0x2b2236, 1));
+        aide("Gauche, droite : la case    Haut, bas : la lettre    A : chercher    B : retour");
+        return 1; }
+    case PG_RELACHER: {
+        cadre("Relâcher un Animone"); int n = marcheResNb();
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, r = marcheResIdx(i); snprintf(b, sizeof b, "Nv %d", P.reserve[r].niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, &P.reserve[r], b); }
+        if (!n) texteBloc("Ta réserve est vide (ceux du ranch et de l'enclos restent où ils sont).", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1));
+        snprintf(b, sizeof b, "Il retournera vivre en liberté ici, à %s.", C.nom); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        aide("A : relâcher    B : retour");
+        return 1; }
+    default: return -1;
+    }
+}
 /* ---------------------------------------------------------------- chaque image, dans le monde (monde.h) */
 static void vivantMaj(float dt) {
+    vivPousserMaj();
+    if (EN_LIGNE && EL.mx) {                          /* ce que le NAS dit du monde */
+        char *v = NULL; SDL_LockMutex(EL.mx); if (EL.vivN != vivVuN && EL.vivTxt) { v = strdup(EL.vivTxt); vivVuN = EL.vivN; } SDL_UnlockMutex(EL.mx);
+        if (v) { vsLire(v); free(v); }
+        if (VS.meteo[0] && !strcmp(VS.meteoCarte, C.id) && VS.meteoFin > (double)time(NULL)) snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(VS.meteo, "beau") ? VS.meteo : "");
+        if (courrierMaj()) return;
+        vsAnnonces();
+    }
+    { static char vuCarte[40] = ""; if (strcmp(vuCarte, C.id)) { snprintf(vuCarte, sizeof vuCarte, "%s", C.id); vsMigrationsAppliquer(); fantomesPlacer(); } }   /* une nouvelle carte */
     static float ta = 0; if ((ta += dt) < 1) return; ta = 0;
     monArriveTous();                                 /* un nouvel Animone (œuf, cadeau, échange) : son carnet commence */
     if (expTerminee() && !EXP.annonce && ecranLibre()) { EXP.annonce = 1; infoBreve("Ton équipe est rentrée d'expédition ! (menu, Vie au village)"); }
 }
+

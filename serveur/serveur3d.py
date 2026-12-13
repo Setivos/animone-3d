@@ -10,7 +10,8 @@ Il distribue le dossier du contenu au jeu :
   GET /maj             la page des mises à jour ; POST /maj/jeton (le jeton GitHub), POST /maj/verifier, POST /maj/installer
   GET /admin           la page d'admin (admin.html, mot de passe choisi à la première visite) ; son API : /api/admin/*
   POST /api/jeu/*     les parties en ligne (parties, creer, ouvrir, reprendre, sauver, presence, quitter) : donnees/parties/ ;
-                       entre joueurs : defi, defi_repondre, combat, troc
+                       entre joueurs : defi, defi_repondre, combat, troc ; le monde vivant : courrier_lu, vivant_*, chantier_*,
+                       marche_*, tresor_code, legendaire_* (et la page /tresor/<code> des QR codes)
 Le jeu ne télécharge que ce qui a changé et garde une copie pour jouer sans le NAS.
 
 Les mises à jour : chaque Release du dépôt animone-3d contient animone3d-nas.zip (ce serveur et le contenu). Le dépôt est privé :
@@ -546,12 +547,26 @@ def jeu_api(quoi, d):
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
                    'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)),
                    'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39]}
+            ancienne = (_presence.get(pid) or {}).get('carte', '')
+            if ancienne and ancienne != moi['carte']:
+                try:
+                    fantome_noter(pid, p, ancienne)          # son fantôme reste sur la carte qu'il quitte (le monde vivant)
+                except Exception as e:      # noqa: BLE001
+                    journal('fantôme : %r' % e)
             _presence[pid] = moi
             autres = [v for k, v in _presence.items() if k != pid]
             ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc', 'titre')}
                    for v in autres if v['carte'] == moi['carte']]
             tous = [{'nom': v['nom'], 'lieu': v['lieu'] or v['carte']} for v in sorted(autres, key=lambda v: v['nom'].lower())]
-            return dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
+            r = dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
+            if p.get('courrier'):                     # des lettres et des cadeaux (monde vivant, admin)
+                r['courrier'] = p['courrier'][:5]
+            if moi['carte']:
+                try:
+                    r['vivant'] = vivant_vue(pid, moi['carte'])
+                except Exception as e:      # noqa: BLE001
+                    journal('vivant : %r' % e)
+            return r
         if quoi == 'quitter':
             pid, p = _session(d)
             _presence.pop(pid, None)
@@ -571,6 +586,9 @@ def jeu_api(quoi, d):
         if quoi in ('raid', 'raid_coup', 'raid_recompense'):
             pid, p = _session(d)
             return _raid_api(quoi, d, pid, p)
+        if quoi in VIVANT_QUOI:
+            pid, p = _session(d)
+            return _vivant_api(quoi, d, pid, p)
         if quoi == 'tour_classement':
             pid, p = _session(d)
             return _tour_classement(d, pid)
@@ -867,6 +885,530 @@ def _tour_classement(d, pid):
     rang = next((i + 1 for i, x in enumerate(liste) if x['moi']), 0)
     return {'classement': liste[:10], 'rang': rang, 'joueurs': len(liste)}
 
+# ---------------------------------------------------------------------------------------------------------------
+# Le monde vivant partagé (source/vivant.h, comme Animone 2D) : contenu/vivant.json (copié d'Animone 2D) ; l'état dans
+# donnees/vivant-etat.json. L'écosystème des zones (les Animones attrapés se font rares, les relâchés reviennent), les
+# migrations de la semaine, les événements de zone, les fantômes des autres joueurs, le Grand Chantier, la place du marché,
+# les codes trésor (/tresor/<code> : la page du QR code) et le Légendaire errant. Le jeu reçoit le résultat avec la présence
+# (« vivant ») et son courrier (« courrier » : lettres et cadeaux, effacés par courrier_lu).
+# (les mêmes valeurs par défaut qu'Animone 2D, serveur.py VIVANT_DEFAUT)
+VIVANT_DEFAUT = {
+    'ecosysteme': {'actif': True, 'capture': 6, 'relacher': 15, 'remontee': 3, 'min': 10, 'max': 160},
+    'migrations': {'actif': True, 'parSemaine': 2, 'liste': []},
+    'evenements': {'actif': True, 'toutesLesHeures': 3, 'minutes': 40, 'cartes': [], 'liste': [
+        {'id': 'nuee', 'nom': 'Nuée', 'texte': "Des nuées d'Animones Brise tourbillonnent : ils sont partout !", 'types': ['brise'], 'taux': 2},
+        {'id': 'orage', 'nom': "Orage d'étincelles", 'texte': "L'orage gronde : les Animones Étincelle sortent, et les brillants aussi !", 'types': ['etincelle'], 'brillant': 3},
+        {'id': 'maree', 'nom': 'Marée basse', 'texte': "La mer s'est retirée : seuls les Animones Onde se montrent.", 'types': ['onde'], 'seul': True},
+        {'id': 'brouillard', 'nom': 'Brouillard', 'texte': 'Un brouillard épais... des Animones Ombre rôdent, et on en croise plus souvent.', 'types': ['ombre'], 'taux': 1.6}]},
+    'chantiers': {'actif': True, 'liste': []},
+    'fantomes': {'actif': True, 'recompense': 300, 'cadeauProprio': 100, 'jours': 7},
+    'marche': {'actif': True, 'parJoueur': 5},
+    'legendaire': {'actif': True, 'minutes': 60, 'chance': 12, 'capture': 0.4, 'tours': 8, 'pauseJours': 7, 'recompense': 2000, 'cartes': [], 'liste': [
+        {'esp': 'arcanciel', 'niveau': 45, 'indice': "Des arcs-en-ciel apparaissent sans pluie, là où il passe."},
+        {'esp': 'eclipsar', 'niveau': 48, 'indice': "Le ciel s'assombrit en plein jour : les habitants parlent d'une éclipse qui marche."},
+        {'esp': 'solflamme', 'niveau': 50, 'indice': "L'herbe est roussie en longues traînées, et il fait trop chaud pour la saison."},
+        {'esp': 'lunombre', 'niveau': 50, 'indice': "La nuit, une deuxième lune glisse au ras des arbres..."}]},
+}
+_viv = {'etat': None}
+
+
+def _borne(v, a, b, defaut):
+    return int(_nombre(v, a, b, defaut))
+
+
+def vivant_cfg():
+    cfg = json.loads(json.dumps(VIVANT_DEFAUT))
+    for k, v in _contenu_json('vivant.json').items():
+        if isinstance(v, dict) and isinstance(cfg.get(k), dict):
+            cfg[k].update(v)
+        else:
+            cfg[k] = v
+    return cfg
+
+
+def vivant_etat():
+    if _viv['etat'] is None:
+        try:
+            with open(os.path.join(DONNEES, 'vivant-etat.json'), encoding='utf-8') as f:
+                _viv['etat'] = json.load(f)
+        except (OSError, ValueError):
+            _viv['etat'] = {}
+        for k, d in (('eco', {}), ('ecoT', {}), ('fant', []), ('battus', {}), ('chantiers', {}), ('marche', []), ('tresors', {}),
+                     ('meteo', {}), ('leg', {}), ('pantheon', [])):
+            _viv['etat'].setdefault(k, d)
+    return _viv['etat']
+
+
+def vivant_ecrire():
+    os.makedirs(DONNEES, exist_ok=True)
+    c = os.path.join(DONNEES, 'vivant-etat.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(vivant_etat(), f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def carte_info(cid):
+    """(nom, [espèces des rencontres]) d'une carte 3D (contenu/cartes/<id>.json)."""
+    j = _contenu_json(os.path.join('cartes', re.sub(r'[^a-z0-9-]', '', str(cid)) + '.json'))
+    return str(j.get('nom') or cid), [str(r.get('animone')) for r in (j.get('rencontres') or []) if isinstance(r, dict) and r.get('animone')]
+
+
+def cartes_dehors():
+    zones = _contenu_json('monde.json').get('zones', [])
+    return [z['carte'] for z in zones if isinstance(z, dict) and z.get('carte') and not z.get('parent') and carte_info(z['carte'])[1]]
+
+
+def courrier_ajouter(pid, p, m):
+    m.setdefault('id', secrets.token_hex(5))
+    m.setdefault('t', int(time.time()))
+    p.setdefault('courrier', []).append(m)
+    p['courrier'] = p['courrier'][-20:]
+    partie_ecrire(pid, p)
+
+
+# --- l'écosystème
+def eco_pop(st, carte, esp, cfg):
+    v = st['eco'].setdefault(carte, {}).get(esp)
+    if v is None:
+        return 100.0
+    h = max(0.0, (time.time() - st['ecoT'].get(carte, time.time())) / 3600.0)
+    r = float(cfg.get('remontee', 3)) * h
+    return min(v + r, 100.0) if v < 100 else max(v - r, 100.0)
+
+
+def eco_changer(carte, esp, delta):
+    cfg = vivant_cfg().get('ecosysteme', {})
+    if not cfg.get('actif', True) or not carte or not esp:
+        return
+    st = vivant_etat()
+    for e in list(st['eco'].get(carte, {})):
+        st['eco'][carte][e] = round(eco_pop(st, carte, e, cfg), 1)
+    v = eco_pop(st, carte, esp, cfg) + delta
+    st['eco'].setdefault(carte, {})[esp] = round(max(float(cfg.get('min', 10)), min(float(cfg.get('max', 160)), v)), 1)
+    st['ecoT'][carte] = time.time()
+    vivant_ecrire()
+
+
+def eco_vue(carte):
+    cfg = vivant_cfg().get('ecosysteme', {})
+    if not cfg.get('actif', True):
+        return {}, {}
+    st = vivant_etat()
+    ici = {e: int(eco_pop(st, carte, e, cfg)) for e in st['eco'].get(carte, {})}
+    ici = {e: v for e, v in ici.items() if abs(v - 100) >= 3}
+    zones = {}
+    for c in st['eco']:
+        pops = [eco_pop(st, c, e, cfg) for e in st['eco'][c]]
+        if any(x < 60 for x in pops):
+            zones[c] = -1
+        elif any(x > 130 for x in pops):
+            zones[c] = 1
+    return ici, zones
+
+
+# --- les migrations de la semaine (les mêmes pour tous)
+def migrations_semaine():
+    import random
+    cfg = vivant_cfg().get('migrations', {})
+    liste = [m for m in (cfg.get('liste') or []) if isinstance(m, dict) and m.get('espece') and m.get('cartes')]
+    if not cfg.get('actif', True) or not liste:
+        return []
+    rnd = random.Random('migr' + time.strftime('%G-%V'))
+    out = []
+    for m in rnd.sample(liste, min(len(liste), _borne(cfg.get('parSemaine'), 0, 10, 2))):
+        out.append({'esp': m['espece'], 'carte': rnd.choice(m['cartes']), 'nmin': _borne(m.get('nmin'), 1, 100, 5), 'nmax': _borne(m.get('nmax'), 1, 100, 10),
+                    'poids': _borne(m.get('poids'), 1, 200, 12), 'texte': str(m.get('texte', ''))[:120]})
+    return out
+
+
+# --- les événements de zone : un créneau toutes les N heures, tiré au sort (le même pour tous)
+def evenement_actuel():
+    import random
+    st, cfg = vivant_etat(), vivant_cfg().get('evenements', {})
+    f = st.get('evtForce')
+    if f and f.get('fin', 0) > time.time():
+        return f
+    if not cfg.get('actif', True):
+        return None
+    liste = [e for e in (cfg.get('liste') or []) if isinstance(e, dict) and e.get('id')]
+    cartes = [c for c in (cfg.get('cartes') or []) if c] or cartes_dehors()
+    if not liste or not cartes:
+        return None
+    per = max(0.5, float(cfg.get('toutesLesHeures', 3) or 3)) * 3600
+    duree = _borne(cfg.get('minutes'), 5, 600, 40) * 60
+    creneau = int(time.time() // per)
+    rnd = random.Random('evt%d' % creneau)
+    debut = creneau * per + rnd.random() * max(0, per - duree)
+    if not debut <= time.time() < debut + duree:
+        return None
+    e = dict(rnd.choice(liste))
+    e['carte'] = e.get('carte') or rnd.choice(e.get('cartes') or cartes)
+    e['fin'] = debut + duree
+    return e
+
+
+def evenement_public(e):
+    if not e:
+        return None
+    return {'id': str(e.get('id', '')), 'nom': str(e.get('nom', 'Événement'))[:40], 'texte': str(e.get('texte', ''))[:190],
+            'carte': e['carte'], 'carteNom': carte_info(e['carte'])[0][:40], 'reste': int(e['fin'] - time.time()),
+            'types': [str(t) for t in (e.get('types') or [])][:6], 'seul': bool(e.get('seul')),
+            'brillant': float(e.get('brillant', 1) or 1), 'taux': float(e.get('taux', 1) or 1)}
+
+
+# --- les fantômes : l'équipe d'un joueur, laissée sur la carte qu'il vient de quitter
+def fantome_noter(pid, p, carte):
+    cfg = vivant_cfg().get('fantomes', {})
+    if not cfg.get('actif', True) or not carte or not carte_info(carte)[1]:
+        return
+    eq = [m for m in ((p.get('partie') or {}).get('equipe') or []) if isinstance(m, dict) and m.get('animone')][:6]
+    if not eq:
+        return
+    st = vivant_etat()
+    jours = 86400 * _borne(cfg.get('jours'), 1, 60, 7)
+    st['fant'] = [f for f in st['fant'] if not (f['pid'] == pid and f['carte'] == carte) and time.time() - f['t'] < jours]
+    st['fant'].append({'id': secrets.token_hex(4), 'pid': pid, 'nom': p.get('nom', '?')[:24], 'carte': carte,
+                       'equipe': ', '.join('%s:%d' % (m['animone'], _borne(m.get('niveau'), 1, 100, 5)) for m in eq), 't': time.time()})
+    st['fant'] = st['fant'][-80:]
+    vivant_ecrire()
+
+
+def fantomes_vue(pid, carte):
+    if not vivant_cfg().get('fantomes', {}).get('actif', True):
+        return []
+    st, jour = vivant_etat(), time.strftime('%Y-%m-%d')
+    battus = st['battus'].get(pid, {})
+    return [{'id': f['id'], 'nom': f['nom'], 'equipe': f['equipe']}
+            for f in reversed(st['fant']) if f['carte'] == carte and f['pid'] != pid and battus.get(f['id']) != jour][:3]
+
+
+# --- le Grand Chantier
+def chantier_courant():
+    cfg = vivant_cfg().get('chantiers', {})
+    if not cfg.get('actif', True):
+        return None, None
+    st = vivant_etat()
+    for ch in cfg.get('liste') or []:
+        if isinstance(ch, dict) and ch.get('id') and not st['chantiers'].get(ch['id'], {}).get('fini'):
+            return ch, st['chantiers'].setdefault(ch['id'], {'donne': {}, 'qui': {}})
+    return None, None
+
+
+# --- le Légendaire errant : un seul pour tous ; il change de zone toutes les N minutes ; le premier qui l'attrape entre au Panthéon
+def _leg_region(carte):
+    m = _contenu_json('monde.json')
+    zr = next((z.get('region') for z in m.get('zones', []) if z.get('carte') == carte), None)
+    return next((str(r.get('nom', '')) for r in m.get('regions', []) if isinstance(r, dict) and r.get('id') == zr), '')
+
+
+def legendaire_maj(forcer_depart=False):
+    import random
+    cfg = vivant_cfg().get('legendaire', {})
+    if not cfg.get('actif', True):
+        return None, cfg
+    liste = [x for x in (cfg.get('liste') or []) if isinstance(x, dict) and x.get('esp')]
+    zones = [str(c) for c in (cfg.get('cartes') or []) if str(c).strip()] or cartes_dehors()
+    if not liste or not zones:
+        return None, cfg
+    lg, now, change = vivant_etat()['leg'], time.time(), False
+    pause = _borne(cfg.get('pauseJours'), 0, 60, 7) * 86400
+    if not lg.get('esp') or (lg.get('pris') and now - lg['pris'].get('t', now) >= pause):
+        n = int(lg.get('cycle', 0)) + 1
+        x = liste[(n - 1) % len(liste)]
+        lg.clear()
+        lg.update(cycle=n, esp=str(x['esp']), niveau=_borne(x.get('niveau'), 1, 100, 45), indice=str(x.get('indice', '')),
+                  zone=random.choice(zones), prochain=0, debut=now, vu=None, pris=None)
+        change = True
+    if not lg.get('pris') and (forcer_depart or now >= lg.get('prochain', 0) or lg.get('zone') not in zones):
+        lg['zone'] = random.choice([z for z in zones if z != lg.get('zone')] or zones)
+        lg['prochain'] = now + _borne(cfg.get('minutes'), 5, 1440, 60) * 60
+        change = True
+    if change:
+        vivant_ecrire()
+    return lg, cfg
+
+
+def legendaire_vue(carte):
+    lg, cfg = legendaire_maj()
+    if not lg:
+        return None
+    r = {'cycle': lg['cycle'], 'esp': lg['esp'], 'niv': lg['niveau'], 'indice': lg.get('indice', ''), 'region': _leg_region(lg['zone']),
+         'chance': _borne(cfg.get('chance'), 1, 1000, 12), 'capture': float(cfg.get('capture', 0.4) or 0.4), 'tours': _borne(cfg.get('tours'), 2, 50, 8)}
+    if lg.get('pris'):
+        r['pris'] = lg['pris'].get('nom', '?')
+        r['retour'] = int(max(0, lg['pris'].get('t', 0) + _borne(cfg.get('pauseJours'), 0, 60, 7) * 86400 - time.time()))
+    else:
+        r['reste'] = int(max(0, lg.get('prochain', 0) - time.time()))
+        if carte == lg['zone']:
+            r['ici'] = 1
+    if lg.get('vu'):
+        r['vu'] = {'nom': lg['vu'].get('nom', '?'), 'lieu': lg['vu'].get('lieu', ''), 'il': int(time.time() - lg['vu'].get('t', time.time()))}
+    return r
+
+
+def vivant_vue(pid, carte):
+    """Ce que le jeu reçoit du monde vivant avec sa présence."""
+    eco, zones = eco_vue(carte)
+    migr = [m for m in migrations_semaine() if m['carte'] == carte]
+    r = {'carte': carte, 'eco': eco, 'zones': zones, 'migr': [{k: m[k] for k in ('esp', 'nmin', 'nmax', 'poids')} for m in migr]}
+    if migr:
+        r['migrTexte'] = migr[0]['texte'] or 'Des Animones de passage ont été vus par ici cette semaine !'
+    e = evenement_public(evenement_actuel())
+    if e:
+        r['evt'] = e
+    mt = vivant_etat()['meteo'].get(carte)
+    if mt and mt.get('fin', 0) > time.time():
+        r['meteo'] = {'carte': carte, 'meteo': mt['meteo'], 'reste': int(mt['fin'] - time.time())}
+    f = fantomes_vue(pid, carte)
+    if f:
+        r['fant'] = f
+    fin = [k for k, v in vivant_etat()['chantiers'].items() if v.get('fini')]
+    if fin:
+        r['chFinis'] = fin
+    lg = legendaire_vue(carte)
+    if lg:
+        r['leg'] = lg
+    return r
+
+
+# --- les codes trésor (un QR code imprimé et caché dans la maison ; créés dans l'admin)
+def tresor_donner(t, qpid, q):
+    if not t.get('actif', True):
+        return None, "Ce trésor n'est plus actif."
+    if qpid in t.setdefault('trouve', {}):
+        return None, "%s a déjà trouvé ce trésor !" % q.get('nom', '?')
+    if t.get('max') and len(t['trouve']) >= int(t['max']):
+        return None, "Ce trésor a déjà été trouvé par tout le monde !"
+    t['trouve'][qpid] = time.time()
+    m = {'de': 'Chasse au trésor', 'texte': str(t.get('texte') or "Bravo, tu as trouvé le trésor « %s » !" % t.get('nom', ''))[:300]}
+    if isinstance(t.get('objets'), dict) and t['objets']:
+        m['objets'] = {o: _borne(n, 1, 99, 1) for o, n in t['objets'].items()}
+    if _borne(t.get('argent'), 0, 10 ** 6, 0):
+        m['argent'] = _borne(t.get('argent'), 0, 10 ** 6, 0)
+    if isinstance(t.get('animone'), dict) and t['animone'].get('espece'):
+        m['animone'] = {'espece': t['animone']['espece'], 'niveau': _borne(t['animone'].get('niveau'), 1, 100, 5), 'brillant': int(bool(t['animone'].get('brillant')))}
+    if t.get('oeuf'):
+        m['oeuf'] = str(t['oeuf'])[:32]
+    courrier_ajouter(qpid, q, m)
+    vivant_ecrire()
+    journal('Trésor : %s trouve %s' % (q.get('nom', '?'), t.get('nom', '')))
+    return "Bravo ! Le trésor « %s » t'attend dans ton courrier." % t.get('nom', ''), None
+
+
+def page_tresor(code, choix=None):
+    """La page qu'ouvre le QR code : on choisit qui a trouvé le trésor."""
+    with _jeu_verrou:
+        t = vivant_etat()['tresors'].get(code)
+        css = ('<style>body{font-family:system-ui,sans-serif;background:#fff6ea;color:#4a3550;text-align:center;padding:24px}'
+               'h1{font-size:2em}button{font-size:1.3em;margin:8px;padding:14px 26px;border-radius:18px;border:0;background:#ffb3d1;color:#4a3550}'
+               '.ok{background:#c8f0c8;padding:18px;border-radius:18px;font-size:1.3em}</style>')
+        ps = parties_toutes()
+        if not t or not t.get('actif', True):
+            corps = '<h1>🗝️</h1><p>Ce trésor est introuvable... ou il a déjà été rangé.</p>'
+        elif choix:
+            q = ps.get(choix)
+            msg, err = tresor_donner(t, choix, q) if q else (None, 'Partie introuvable.')
+            corps = '<h1>🎉</h1><p class="ok">%s</p><p>Ouvre le jeu : la récompense arrive dans le courrier.</p>' % html.escape(msg or err)
+        else:
+            deja = t.get('trouve', {})
+            boutons = ''.join('<form method="post" style="display:inline"><input type="hidden" name="partie" value="%s"><button%s>%s%s</button></form>' % (
+                html.escape(k), ' disabled' if k in deja else '', html.escape(q.get('nom', '?')), ' ✓' if k in deja else '')
+                for k, q in sorted(ps.items(), key=lambda z: z[1].get('nom', '').lower()))
+            corps = '<h1>💎 %s</h1><p>%s</p><p><b>Qui a trouvé le trésor ?</b></p>%s' % (
+                html.escape(t.get('nom', 'Trésor')), html.escape(t.get('indice', '')), boutons or '<p>Aucune partie sur le NAS.</p>')
+    return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Trésor</title>%s</head><body>%s</body></html>' % (css, corps)).encode('utf-8')
+
+
+def _texte_veut(v):
+    if v.get('genre') == 'pieces':
+        return '%d pièces' % v.get('nombre', 0)
+    noms = {o.get('id'): o.get('nom', o.get('id')) for o in _contenu_json('objets.json').get('objets', []) if isinstance(o, dict)}
+    return '%s%s' % (noms.get(v.get('id'), v.get('id', '?')), ' x%d' % v['nombre'] if v.get('nombre', 1) > 1 else '')
+
+
+def _courrier_don(qpid, q, don, texte):
+    m = {'de': 'La place du marché', 'texte': texte}
+    g = don.get('genre')
+    if g == 'animone' and isinstance(don.get('mon'), dict):
+        m['mon'] = don['mon']
+    elif g == 'objet':
+        m['objets'] = {don.get('id', ''): _borne(don.get('nombre'), 1, 99, 1)}
+    elif g == 'pieces':
+        m['argent'] = _borne(don.get('nombre'), 1, 10 ** 7, 1)
+    courrier_ajouter(qpid, q, m)
+
+
+def _vivant_api(quoi, d, pid, p):
+    st = vivant_etat()
+    if quoi == 'courrier_lu':                 # le jeu a ouvert ses lettres (et donné les cadeaux) : on les retire
+        lus = {str(x) for x in (d.get('ids') or [])}
+        avant = len(p.get('courrier') or [])
+        p['courrier'] = [m for m in (p.get('courrier') or []) if m.get('id') not in lus]
+        if len(p['courrier']) != avant:
+            partie_ecrire(pid, p)
+        return {'ok': 1}
+    if quoi == 'vivant_capture':
+        eco_changer(str(d.get('carte', ''))[:48], str(d.get('esp', ''))[:32], -float(vivant_cfg()['ecosysteme'].get('capture', 6)))
+        return {'ok': 1}
+    if quoi == 'vivant_relacher':
+        eco_changer(str(d.get('carte', ''))[:48], str(d.get('esp', ''))[:32], float(vivant_cfg()['ecosysteme'].get('relacher', 15)))
+        journal('Monde vivant : %s relâche %s à %s' % (p.get('nom', '?'), d.get('esp'), d.get('carte')))
+        return {'ok': 1}
+    if quoi == 'vivant_fantome':              # un fantôme battu : un mot (et un petit cadeau) pour son joueur
+        cfg = vivant_cfg().get('fantomes', {})
+        f = next((x for x in st['fant'] if x['id'] == str(d.get('fantome', ''))), None)
+        if not f:
+            return {'ok': 1}
+        st['battus'].setdefault(pid, {})[f['id']] = time.strftime('%Y-%m-%d')
+        try:
+            q = partie_lire(f['pid'])
+            m = {'de': p.get('nom', '?')[:24], 'texte': "%s a croisé ton fantôme à %s, et l'a battu ! Ton équipe a bien résisté." % (p.get('nom', '?'), carte_info(f['carte'])[0])}
+            if _borne(cfg.get('cadeauProprio'), 0, 99999, 100):
+                m['argent'] = _borne(cfg.get('cadeauProprio'), 0, 99999, 100)
+            courrier_ajouter(f['pid'], q, m)
+        except JeuErreur:
+            pass
+        vivant_ecrire()
+        return {'ok': 1, 'recompense': _borne(cfg.get('recompense'), 0, 100000, 300)}
+    if quoi == 'chantier_etat':
+        ch, cst = chantier_courant()
+        if not ch:
+            return {'message': "Pas de chantier en ce moment. Reviens plus tard !"}
+        besoins, tot, don = [], 0, 0
+        for k, n in (ch.get('besoins') or {}).items():
+            n = _borne(n, 1, 10 ** 7, 1); dd = min(n, int(cst['donne'].get(k, 0)))
+            besoins.append({'objet': k, 'total': n, 'donne': dd, 'manque': n - dd}); tot += n; don += dd
+        return {'chantier': {'id': ch['id'], 'nom': str(ch.get('nom', 'Grand Chantier'))[:40], 'texte': str(ch.get('texte', ''))[:120],
+                             'avance': int(100 * don / tot) if tot else 0}, 'besoins': besoins}
+    if quoi == 'chantier_deposer':
+        ch, cst = chantier_courant()
+        if not ch:
+            raise JeuErreur("Pas de chantier en ce moment.")
+        k = str(d.get('objet', ''))
+        besoin = _borne((ch.get('besoins') or {}).get(k), 0, 10 ** 7, 0)
+        pris = max(0, min(_borne(d.get('nombre'), 0, 10 ** 7, 0), besoin - int(cst['donne'].get(k, 0))))
+        if not pris:
+            return {'pris': 0, 'message': "Le chantier n'en a plus besoin."}
+        cst['donne'][k] = int(cst['donne'].get(k, 0)) + pris
+        cst['qui'][pid] = int(cst['qui'].get(pid, 0)) + pris
+        msg = "Merci ! Tu as apporté %d %s." % (pris, 'pièces' if k == 'pieces' else 'x ' + k)
+        if all(int(cst['donne'].get(b, 0)) >= _borne(n, 1, 10 ** 7, 1) for b, n in (ch.get('besoins') or {}).items()):
+            cst['fini'] = time.time()
+            msg += "|Le chantier « %s » est terminé ! Tous les joueurs vont recevoir leur récompense." % ch.get('nom', '')
+            rec = ch.get('recompense') or {}
+            for qpid, q in parties_toutes().items():
+                if qpid == pid:
+                    q = p
+                m = {'de': 'Le Grand Chantier', 'texte': str(ch.get('merci') or "Le chantier « %s » est fini, grâce à tous les joueurs. Merci !" % ch.get('nom', ''))[:300]}
+                if isinstance(rec.get('objets'), dict):
+                    m['objets'] = {o: _borne(n, 1, 99, 1) for o, n in rec['objets'].items()}
+                if _borne(rec.get('argent'), 0, 999999, 0):
+                    m['argent'] = _borne(rec.get('argent'), 0, 999999, 0)
+                if qpid in cst['qui'] and _borne(rec.get('bonusAide'), 0, 999999, 0):
+                    m['argent'] = m.get('argent', 0) + _borne(rec.get('bonusAide'), 0, 999999, 0)
+                courrier_ajouter(qpid, q, m)
+            journal('Monde vivant : chantier fini : %s' % ch.get('nom'))
+        vivant_ecrire()
+        return {'pris': pris, 'message': msg}
+    if quoi == 'marche_liste':
+        if not vivant_cfg().get('marche', {}).get('actif', True):
+            raise JeuErreur("La place du marché est fermée.")
+        out = [{'id': a['id'], 'nom': a['nom'], 'donneTexte': a['donne'].get('texte', '?')[:60], 'veutTexte': _texte_veut(a['veut']),
+                'veut': a['veut'], 'mienne': int(a['pid'] == pid)} for a in st['marche']]
+        return {'annonces': out[-40:]}
+    if quoi == 'marche_poster':
+        if sum(1 for a in st['marche'] if a['pid'] == pid) >= _borne(vivant_cfg().get('marche', {}).get('parJoueur'), 1, 50, 5):
+            raise JeuErreur("Tu as déjà trop d'annonces au tableau.")
+        dn, v = d.get('donne') or {}, d.get('veut') or {}
+        if dn.get('genre') not in ('animone', 'objet') or v.get('genre') not in ('pieces', 'objet'):
+            raise JeuErreur("Annonce incomplète.")
+        don = {'genre': dn['genre'], 'texte': str(dn.get('texte', '?'))[:60]}
+        if dn['genre'] == 'animone':
+            if not isinstance(dn.get('mon'), dict) or not dn['mon'].get('animone'):
+                raise JeuErreur("Animone inconnu.")
+            don['mon'] = dn['mon']
+        else:
+            don['id'] = str(dn.get('id', ''))[:32]; don['nombre'] = _borne(dn.get('nombre'), 1, 99, 1)
+        veut = {'genre': v['genre'], 'nombre': _borne(v.get('nombre'), 1, 10 ** 6, 1)}
+        if v['genre'] == 'objet':
+            veut['id'] = str(v.get('id', ''))[:32]
+        st['marche'].append({'id': secrets.token_hex(4), 'pid': pid, 'nom': p.get('nom', '?')[:24], 'donne': don, 'veut': veut, 't': time.time()})
+        st['marche'] = st['marche'][-60:]
+        vivant_ecrire()
+        journal('Marché : %s propose %s' % (p.get('nom', '?'), don['texte']))
+        return {'ok': 1}
+    if quoi == 'marche_accepter':
+        a = next((x for x in st['marche'] if x['id'] == str(d.get('id', ''))), None)
+        if not a:
+            raise JeuErreur("Cette annonce n'est plus au tableau.")
+        if a['pid'] == pid:
+            raise JeuErreur("C'est ta propre annonce !")
+        st['marche'].remove(a)
+        try:
+            _courrier_don(a['pid'], partie_lire(a['pid']), a['veut'], "%s a accepté ton annonce (%s) ! Voici ce que tu demandais." % (p.get('nom', '?'), a['donne'].get('texte', '')))
+        except JeuErreur:
+            pass
+        vivant_ecrire()
+        return {'ok': 1, 'donne': a['donne']}
+    if quoi == 'marche_retirer':
+        a = next((x for x in st['marche'] if x['id'] == str(d.get('id', '')) and x['pid'] == pid), None)
+        if not a:
+            raise JeuErreur("Cette annonce n'est plus au tableau.")
+        st['marche'].remove(a)
+        _courrier_don(pid, p, a['donne'], "Ton annonce est retirée du tableau : voici ce que tu proposais.")
+        vivant_ecrire()
+        return {'ok': 1}
+    if quoi == 'tresor_code':
+        t = st['tresors'].get(re.sub(r'[^A-Z0-9]', '', str(d.get('code', '')).upper())[:12])
+        if not t:
+            raise JeuErreur("Ce code ne dit rien au NAS...")
+        msg, err = tresor_donner(t, pid, p)
+        if err:
+            raise JeuErreur(err)
+        return {'message': msg}
+    if quoi == 'legendaire_vu':
+        lg, _ = legendaire_maj()
+        if lg and not lg.get('pris'):
+            lg['vu'] = {'nom': p.get('nom', '?')[:24], 'lieu': carte_info(lg['zone'])[0], 't': time.time()}
+            vivant_ecrire()
+        return {'ok': 1}
+    if quoi == 'legendaire_fuite':
+        lg, _ = legendaire_maj()
+        if lg and not lg.get('pris') and int(_nombre(d.get('cycle'), 0, 10 ** 6)) == lg['cycle']:
+            legendaire_maj(forcer_depart=True)
+        return {'ok': 1}
+    if quoi == 'legendaire_capture':
+        lg, cfg = legendaire_maj()
+        if not lg or int(_nombre(d.get('cycle'), 0, 10 ** 6)) != lg['cycle']:
+            return {'ok': 0, 'message': "Ce Légendaire n'est plus le même..."}
+        if lg.get('pris'):
+            return {'ok': 0, 'message': "%s l'a attrapé juste avant toi !" % lg['pris'].get('nom', 'Quelqu’un')}
+        lieu = carte_info(lg['zone'])[0]
+        lg['pris'] = {'nom': p.get('nom', '?')[:24], 'pid': pid, 't': time.time()}
+        st['pantheon'].append({'nom': p.get('nom', '?')[:24], 'esp': lg['esp'], 'lieu': lieu, 'date': time.strftime('%Y-%m-%d'), 'cycle': lg['cycle']})
+        st['pantheon'] = st['pantheon'][-50:]
+        vivant_ecrire()
+        rec = _borne(cfg.get('recompense'), 0, 10 ** 6, 2000)
+        if rec:
+            courrier_ajouter(pid, p, {'de': 'Le Panthéon', 'texte': "Ton nom est gravé au Panthéon : tu as attrapé le Légendaire errant ! Voici ta récompense.",
+                                      'argent': rec, 'titre': str(cfg.get('titre') or 'Héros du Panthéon')[:39]})
+        for qpid, q in parties_toutes().items():
+            if qpid != pid:
+                courrier_ajouter(qpid, q, {'de': 'Le Panthéon', 'texte': "%s a attrapé le Légendaire errant à %s ! Un autre reviendra bientôt rôder dans la vallée..." % (p.get('nom', '?'), lieu)})
+        journal('Légendaire : %s a attrapé %s' % (p.get('nom', '?'), lg['esp']))
+        return {'ok': 1}
+    if quoi == 'legendaire_etat':
+        r = legendaire_vue((_presence.get(pid) or {}).get('carte', '')) or {}
+        r['pantheon'] = list(reversed(st['pantheon']))[:20]
+        return r
+    raise JeuErreur('introuvable')
+
+
+VIVANT_QUOI = {'courrier_lu', 'vivant_capture', 'vivant_relacher', 'vivant_fantome', 'chantier_etat', 'chantier_deposer', 'marche_liste',
+               'marche_poster', 'marche_accepter', 'marche_retirer', 'tresor_code', 'legendaire_vu', 'legendaire_fuite', 'legendaire_capture', 'legendaire_etat'}
+
+
 
 # L'élevage de couleurs (source/couleurs.h, comme Animone 2D) : les lignées baptisées par les joueurs, dans donnees/couleurs.json.
 def _couleurs_api(quoi, d, pid, p):
@@ -1044,6 +1586,8 @@ class Requete(BaseHTTPRequestHandler):
                 return self._envoie('admin.html manque à côté de serveur3d.py'.encode(), 'text/plain; charset=utf-8', 404)
         if chemin.startswith('/api/admin/'):
             return self._admin(chemin[11:], u, b'')
+        if chemin.startswith('/tresor/'):          # la page du QR code d'un trésor (monde vivant)
+            return self._envoie(page_tresor(re.sub(r'[^A-Z0-9]', '', chemin[8:].upper())[:12]), 'text/html; charset=utf-8')
         if chemin == '/api/maj':
             r = maj_reglages()
             return self._json({'installee': r['installee'], 'jeton': bool(r['jeton']), 'derniere': _maj['derniere'],
@@ -1153,6 +1697,9 @@ class Requete(BaseHTTPRequestHandler):
             except ValueError:
                 return self._json({'erreur': 'Requête mal formée.'}, 400)
         corps = self.rfile.read(min(n, 65536)).decode('utf-8', 'replace') if n else ''
+        if chemin.startswith('/tresor/'):          # « c'est moi qui l'ai trouvé ! » (sans mot de passe : c'est la famille)
+            choix = parse_qs(corps).get('partie', [''])[0]
+            return self._envoie(page_tresor(re.sub(r'[^A-Z0-9]', '', chemin[8:].upper())[:12], choix if re.fullmatch(r'[a-z0-9]{8}', choix) else None), 'text/html; charset=utf-8')
         if admin_lire().get('sel') and not self._session():     # une fois le mot de passe choisi, /maj/* le demande aussi
             self.send_response(303); self.send_header('Location', '/admin'); self.send_header('Content-Length', '0'); self.end_headers()
             return
