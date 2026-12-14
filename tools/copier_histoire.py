@@ -44,6 +44,15 @@ def main():
     for f in ('persos/cartes-duel.png', 'fonds/tapis-duel.png', 'persos/cartes-brillantes.png', 'persos/symboles-editions.png',
               'persos/boosters-duel.png', 'persos/icones-ui-pxl.png'):
         if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), os.path.join(RACINE, 'contenu', 'duel', os.path.basename(f)))
+    # les sons et musiques de l'atelier (sons/*.wav|ogg, sons/cris/, musiques/*.ogg), et les musiques choisies pour chaque moment (jeu.json)
+    for d in ('sons', 'musiques'):
+        if os.path.isdir(os.path.join(src, d)):
+            shutil.copytree(os.path.join(src, d), os.path.join(RACINE, 'contenu', d), dirs_exist_ok=True)
+    jeu3d = json.load(open(os.path.join(RACINE, 'contenu', 'jeu.json'), encoding='utf-8'))
+    if jeu3d.get('musiques') != lire('jeu.json').get('musiques'):
+        if lire('jeu.json').get('musiques'): jeu3d['musiques'] = lire('jeu.json')['musiques']
+        else: jeu3d.pop('musiques', None)
+        open(os.path.join(RACINE, 'contenu', 'jeu.json'), 'w', encoding='utf-8').write(json.dumps(jeu3d, ensure_ascii=False, indent=1) + '\n')
     v = lire('village.json')
     ecrire('village.json', {'_aide': "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
                             'minage': v.get('minage', {}), 'terrains': lire('jeu.json').get('village', {})})

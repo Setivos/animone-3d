@@ -184,6 +184,7 @@ static void construireArene(void) {
 }
 
 static void debutCombat(void);
+static void combatSon(const Ev *e);   /* sons3d.h */
 static void combatDemarrer(int esp, int niv) {
     memset(B.ev, 0, sizeof B.ev); B.nev = B.iev = 0; B.tev = 0;
     B.sauvage = nouveauMon(esp, niv);
@@ -622,6 +623,7 @@ static void combatMaj(float dt) {
         float duree = e->type == EV_MSG ? MSG_DUREE : e->type == EV_ATT ? 0.9f : e->type == EV_COUP || e->type == EV_ETAT ? 0 : e->type == EV_PV ? 0.5f : e->type == EV_KO ? 0.7f :
                       e->type == EV_BULLE ? 0.9f : e->type == EV_SECOUE ? 0.7f : e->type == EV_PRIS || e->type == EV_RATE ? 0.5f : e->type == EV_ENVOI ? 0.6f : 0;
         if (B.tev < dt * 1.5f) {   /* le début de l'événement */
+            combatSon(e);             /* les bruitages d'Animone 2D (sons3d.h) */
             if (e->type == EV_CIBLE) B.attCible = e->cote;
             if (e->type == EV_ALLIE) { memset(B.nums, 0, sizeof B.nums); B.iallie = e->val; B.allie = B.allies[e->val]; B.pvAff[2] = B.pvCible[2] = (float)B.allie.pv;
                                        memset(B.mods[2], 0, sizeof B.mods[2]); B.koT[2] = 0; lecteurRelancer(&B.lect[2], bModele(2), "sortie-bulle"); }

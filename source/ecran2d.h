@@ -5,7 +5,7 @@
    On dessine sur une toile de 1280 x 720 (plus large sur un écran plus large, comme Animone 2D : W), mise à l'échelle,
    par-dessus le monde 3D (le lot 2D de texte.h). Les commandes d'Animone 2D (IN.ok, IN.back…) sont dans DIN, recopiées
    des commandes du jeu 3D (entrees.h) au début de chaque image ; les touchers sont ramenés aux points de la toile.
-   Les sons d'Animone 2D (sfx_*) attendent l'étape des sons : ils ne font rien pour le moment. */
+   Les sons d'Animone 2D (sfx_*) viennent de source/audio.h (recopié d'Animone 2D). */
 #pragma once
 
 /* ---------------------------------------------------------------- la toile */
@@ -15,7 +15,6 @@ static float K2 = 1, X2 = 0, Y2 = 0; /* l'échelle et le décalage de la toile �
 static float GA = 1.f;               /* l'alpha global (comme Animone 2D) */
 static float gTime = 0;              /* le temps qui passe (les animations) */
 static int touchMode = 0;            /* au doigt : pas de pointeur de manette, pas de « A : … » */
-static int contenuGen = 0;           /* le contenu a changé (relu) : les images du duel se rechargent */
 static void e2Toile(void) {
     K2 = ECR_H / (float)DH; W = (int)(ECR_L / K2 + 0.5f); X2 = 0; Y2 = 0;
     if (W < 1280) { W = 1280; K2 = ECR_L / 1280.f; Y2 = (ECR_H - DH * K2) / 2; }
@@ -23,7 +22,9 @@ static void e2Toile(void) {
 }
 
 /* ---------------------------------------------------------------- les couleurs (gfx.h et ui.h d'Animone 2D) */
+#ifndef TAU
 #define TAU 6.28318530717958f
+#endif
 typedef struct { unsigned char r, g, b, a; } Col;
 static inline Col HEX(unsigned int h) { Col c = {(h >> 16) & 255, (h >> 8) & 255, h & 255, 255}; return c; }
 static inline Col HEXA(unsigned int h, float a) { Col c = HEX(h); c.a = (unsigned char)(a < 0 ? 0 : a > 1 ? 255 : a * 255); return c; }
@@ -273,17 +274,8 @@ static void typeBadge(int t, float x, float y, float w) {
     text(TYPES[t].nom, x + w / 2, y + 13, 20, INK, 1, 0, INK);
 }
 
-/* ---------------------------------------------------------------- les sons d'Animone 2D : ils attendent l'étape des sons */
-static void sfx_move(void) {} static void sfx_ok(void) {} static void sfx_back(void) {} static void sfx_text(void) {}
-static void sfx_hit(int fort) { (void)fort; } static void sfx_stat(int up) { (void)up; } static void sfx_heal(void) {}
-static void sfx_faint(void) {} static void sfx_capture(void) {} static void sfx_level(void) {} static void sfx_encounter(void) {}
-static void sfx_item(void) {} static void sfx_cri(const char *id, const char *type) { (void)id; (void)type; }
-static int sonPerso(int k) { (void)k; return 0; }
-enum { SN_DUEL_PIOCHE = 100, SN_DUEL_POSER, SN_DUEL_ATTAQUE, SN_DUEL_SUPER, SN_DUEL_SORT, SN_DUEL_RARE, SN_DUEL_BOOSTER, SN_DUEL_OUVRIR,
-       SN_DUEL_BRILLANTE, SN_DUEL_VICTOIRE, SN_DUEL_DEFAITE, SN_DUEL_CLASSEUR };
-enum { SONG_COMBAT };
-static void setSong(int s) { (void)s; }
-static void toWorldSong(void) {}
+/* ---------------------------------------------------------------- les sons : audio.h (sfx_*, setSong) et audio3d.h (la musique de la carte) */
+static void toWorldSong(void);       /* audio3d.h : la musique de la carte */
 
 /* ---------------------------------------------------------------- les commandes (comme IN d'Animone 2D) */
 static struct { int ok, back, menu, y, up, down, left, right, lb, rb, tap, held; float tx, ty, hx, hy, glisseY; } DIN;

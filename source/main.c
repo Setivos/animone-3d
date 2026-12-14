@@ -12,9 +12,11 @@
 #include "nas.h"
 #include "regles.h"       /* copie automatique des règles d'Animone 2D (tools/copier_regles.py) */
 #include "contenu.h"
+#include "audio.h"         /* les musiques et bruitages d'Animone 2D (synthétiseur, fichiers de l'atelier) */
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "jeu.h"
 #include "carte.h"
+#include "audio3d.h"       /* la musique de chaque carte */
 #include "physique.h"
 #include "camera.h"
 #include "monde.h"
@@ -47,6 +49,7 @@
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
+#include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
@@ -114,10 +117,11 @@ int main(int argc, char **argv) {
     TACTILE = 1; UI_GRAND = 1;          /* un téléphone : boutons tactiles et interface plus grande dès le départ */
 #endif
     { const char *t = getenv("ANIMONE3D_TACTILE"); if (t && *t == '1') { TACTILE = 1; UI_GRAND = 1; } }   /* tests : comme au doigt */
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1;
     renduInit(); imageInit(); texteInit();
     santeInit();
+    audioInit();
     { Uint32 t0 = SDL_GetTicks(); nasSynchro(AUTOTEST ? NULL : nasEcran); nasVerifierVersion(); santeApresSynchro(SDL_GetTicks() - t0); }
     majVerifier();                    /* une nouvelle version du jeu sur le NAS ? (proposée à l'écran titre) */
     carteInit(); effetsInit(); histoireInit(); contenuCharger(); optionsCharger();
@@ -148,11 +152,13 @@ int main(int argc, char **argv) {
         SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
         glViewport(0, 0, ECR_L, ECR_H);
         debut2D();
+        sonsInterface();               /* une touche dans un menu : son petit bruit (sons3d.h) */
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreMaj(dt);
         else if (ETAT == E_ENLIGNE) enligneEcranMaj(dt);
         else if (ETAT == E_MONDE) mondeMaj(dt);
         else if (ETAT == E_COMBAT) combatMaj(dt);
         else if (ETAT == E_EVOLUTION) evolutionMaj(dt);
+        sonsApres(dt); vibreMaj(dt);   /* musiques, porte, pas, herbes (sons3d.h) ; la vibration qui s'arrête */
         glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         if (ETAT == E_TITRE || ETAT == E_CHOIX || ETAT == E_ENLIGNE) titreDessiner3D();
         else if (ETAT == E_MONDE) mondeDessiner3D();

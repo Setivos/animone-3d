@@ -120,6 +120,13 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   l'écran titre propose (`majTitreMaj` / `majTitreDessiner`, ecrans.h) ; Switch : `/jeu/animone3d.nro` remplace le .nro (argv[0]) puis
   `envSetNextLoad` ; Android : `Animone3DActivity.majApk` + `MajFichiers` (installeur, manifeste par `android/preparer.py`). NAS : `maj_jeux`
   (serveur3d.py) garde le .nro et l'APK de la dernière Release dans `donnees/mises-a-jour/` (l'APK arrive après : nouvel essai 15 min plus tard).
+- Sons et musiques (comme Animone 2D) : `source/audio.h` est **recopié d'Animone 2D** (synthétiseur, `sfx_*`, `setSong`, fichiers
+  `sons/`, `sons/cris/`, `musiques/` de l'atelier, `jeu.json` → `musiques`, copiés par `copier_histoire.py` ; seuls changements :
+  `lireContenu`/`lireJSON`, `V` → `AV`). `source/audio3d.h` : musique de la carte (`toWorldSong`, champ `musique` des cartes écrit
+  par `convertir_cartes.py`), vibrations (`vibrer`). `source/sons3d.h` (le dernier inclus) branche les sons sans toucher à chaque
+  écran : `sonsInterface` (touches dans un menu ouvert, `uiOuverte`), `sonsApres` (porte, musique, combat, victoire, pas, herbes),
+  `combatSon` (événements du combat), `sonDrapeau` (appelé par `poserDrap` : quête, médaille, coffre, objet). Volumes, pas et
+  vibrations dans les options (`options.json`). Les écrans recopiés d'Animone 2D (Duel, `ecran2d.h`) jouent leurs sons eux-mêmes.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

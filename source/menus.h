@@ -10,17 +10,21 @@ static int duelNbBoosters(void); static void duelBoosterInfo(int e, char *nom, s
 enum { SUB_NONE_, SUB_MENU_, SUB_BOUTIQUE_ };     /* = SUB_NONE, SUB_MENU, SUB_BOUTIQUE (ecran2d.h) : où revenir en quittant le Duel */
 
 /* ---------------------------------------------------------------- les options (options.json, dans les données) */
-static void optionsAppliquer(void) { MESURES = OPT.ips; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
+static void optionsAppliquer(void) { MESURES = OPT.ips; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
 static void optionsCharger(void) {
     char *t = lireDonnee("options.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
     if (j) { OPT.ips = (int)jnum(j, "ips", 0); OPT.texte = (int)clampf((float)jnum(j, "texte", 1), 0, 2);
-             OPT.rencontres = (int)jnum(j, "rencontres", 1); OPT.inverser = (int)jnum(j, "inverser", 0); cJSON_Delete(j); }
+             OPT.rencontres = (int)jnum(j, "rencontres", 1); OPT.inverser = (int)jnum(j, "inverser", 0);
+             OPT.mus = (int)clampf((float)jnum(j, "musique", 5), 0, 10); OPT.fx = (int)clampf((float)jnum(j, "bruitages", 8), 0, 10);   /* comme Animone 2D : 0,5 et 0,8 */
+             sonsPas = jnum(j, "pas", 1) != 0; vibreOn = jnum(j, "vibre", 1) != 0; vibreForce = clampf((float)jnum(j, "vibreForce", 0.7), 0.1f, 1); cJSON_Delete(j); }
     optionsAppliquer();
 }
 static void optionsSauver(void) {
     cJSON *j = cJSON_CreateObject();
     cJSON_AddNumberToObject(j, "ips", OPT.ips); cJSON_AddNumberToObject(j, "texte", OPT.texte);
     cJSON_AddNumberToObject(j, "rencontres", OPT.rencontres); cJSON_AddNumberToObject(j, "inverser", OPT.inverser);
+    cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas);
+    cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     char *s = cJSON_Print(j); ecrireDonnee("options.json", s); free(s); cJSON_Delete(j);
 }
 
@@ -121,8 +125,9 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[16]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Voyage rapide (pour tester)", "Retour"};
-#define NOPT 8
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Voyage rapide (pour tester)", "Retour"};
+#define NOPT 13
+#define OPT_VOYAGE 11
 static int nbVoyages(void) {
     if (!MN.cartes) { char *t = lireContenu("cartes/liste.json", NULL); MN.cartes = t ? cJSON_Parse(t) : cJSON_CreateArray(); free(t); }
     return cJSON_GetArraySize(MN.cartes);
@@ -290,7 +295,12 @@ static void menusMaj(float dt) {
         case 3: OPT.inverser = !OPT.inverser; break;
         case 4: diffRegler((diffIdx() + DIFF_N + sens) % DIFF_N); break;      /* la difficulté (un drapeau de la partie) */
         case 5: if (aDrap("tuto:non")) oterDrap("tuto:non"); else poserDrap("tuto:non"); break;   /* les tutoriels (tutos.h) : un drapeau de la partie */
-        case 6: if (IN.a) pageOuvrir(PG_VOYAGE); return;
+        case 6: OPT.mus = (int)clampf((float)(OPT.mus + (IN.a ? (OPT.mus >= 10 ? -10 : 1) : sens)), 0, 10); optionsAppliquer(); break;
+        case 7: OPT.fx = (int)clampf((float)(OPT.fx + (IN.a ? (OPT.fx >= 10 ? -10 : 1) : sens)), 0, 10); optionsAppliquer(); sfx_ok(); break;
+        case 8: sonsPas = !sonsPas; if (sonsPas) sfx_pas(0); break;
+        case 9: vibreOn = !vibreOn; if (vibreOn) vibrer(0.6f, 0.2f); break;
+        case 10: vibreForce = clampf(vibreForce + (IN.a ? (vibreForce >= .99f ? -0.9f : 0.1f) : sens * 0.1f), 0.1f, 1); vibrer(0.6f, 0.2f); break;
+        case OPT_VOYAGE: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
         }
         optionsAppliquer(); optionsSauver();
@@ -299,7 +309,7 @@ static void menusMaj(float dt) {
         if (retour || IN.a) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_QUIJOUE); }
         return;
     case PG_VOYAGE:
-        if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = 6; return; }
+        if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
         return;
     case PG_BOUTIQUE: {
@@ -310,9 +320,9 @@ static void menusMaj(float dt) {
         if (!strcmp(id, "booster-duel")) { MN.page = PG_AUCUNE; duelMagasin(SUB_BOUTIQUE_); return; }   /* le magasin de boosters du Duel (duel.h) */
         if (!objetDe(id) || prix <= 0) { snprintf(MN.msg, sizeof MN.msg, "Ce n'est pas à vendre."); }
         else if (jt && sacCompte(jt) < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d %s.", prix - sacCompte(jt), objetNom(jt));
-        else if (jt) { sacAjouter(jt, -prix); sacAjouter(id, 1); compter("acheter", 1); snprintf(MN.msg, sizeof MN.msg, "Tu échanges 1 x %s.", objetNom(id)); }
+        else if (jt) { sfx_achat(); sacAjouter(jt, -prix); sacAjouter(id, 1); compter("acheter", 1); snprintf(MN.msg, sizeof MN.msg, "Tu échanges 1 x %s.", objetNom(id)); }
         else if (P.argent < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d pièces.", prix - P.argent);
-        else { P.argent -= prix; sacAjouter(id, 1); compter("acheter", 1); snprintf(MN.msg, sizeof MN.msg, "Tu achètes 1 x %s.", objetNom(id)); }
+        else { sfx_achat(); P.argent -= prix; sacAjouter(id, 1); compter("acheter", 1); snprintf(MN.msg, sizeof MN.msg, "Tu achètes 1 x %s.", objetNom(id)); }
         MN.msgT = 2;
         return; }
     default: vieMajPage(retour); return;
@@ -473,14 +483,17 @@ static void menusDessiner(void) {
     case PG_OPTIONS: {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", "", ""};
+        char vMus[8], vFx[8], vVib[8]; snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, "", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
             "La vitesse des messages pendant les combats.", "Non : plus aucun Animone sauvage ne surgit des hautes herbes (pratique pour visiter).",
             "Le stick droit tourne la caméra dans l'autre sens.",
             "Facile : on reçoit moins de dégâts et on gagne plus. Défi : des adversaires plus forts et un niveau maximum selon les badges.",
-            "Le Professeur Tilleul et les habitants t'expliquent le jeu pas à pas (notés dans ton carnet). Non : plus aucun nouveau tutoriel.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
+            "Le Professeur Tilleul et les habitants t'expliquent le jeu pas à pas (notés dans ton carnet). Non : plus aucun nouveau tutoriel.", 
+            "Le volume de la musique (0 : coupée).", "Le volume des bruitages et des cris des Animones (0 : coupés).", "Le bruit des pas quand on marche.",
+            "La manette (ou le téléphone) vibre aux coups forts, aux captures, aux niveaux gagnés.", "La force des vibrations.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
         texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }

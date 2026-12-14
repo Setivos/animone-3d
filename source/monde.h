@@ -31,7 +31,7 @@ static struct {
     char msg[160]; float msgT;
     cJSON *cartes;                   /* cartes/liste.json */
 } MN = {.cible = -1};
-static struct { int ips, texte, rencontres, inverser; } OPT = {0, 1, 1, 0};   /* texte : 0 lent, 1 normal, 2 rapide */
+static struct { int ips, texte, rencontres, inverser, mus, fx; } OPT = {0, 1, 1, 0, 5, 8};   /* mus, fx : volumes sur 10 (audio.h) */   /* texte : 0 lent, 1 normal, 2 rapide */
 
 
 static void combatDemarrer(int esp, int niv);

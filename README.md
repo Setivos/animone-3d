@@ -421,6 +421,14 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
   (ses propres cartes) ;
 - en ligne : devant un autre joueur, **Duel de cartes** et **Échanger des cartes** (aussi depuis l'écran « Amis » du Duel).
 
+### Sons, musiques et vibrations (comme Animone 2D)
+
+Les mêmes musiques et bruitages qu'Animone 2D (petit synthétiseur, ou les fichiers de l'atelier : `sons/`, `sons/cris/`,
+`musiques/`) : musique du titre, des villages, des routes, des bois, de la nuit, des combats et de la victoire, ou celle choisie
+pour une carte ; bruits des menus, des dialogues, des coups, des Bulles, des captures, des niveaux, des évolutions, des portes,
+des herbes, des pas, de l'eau, des coffres, des achats, des quêtes et médailles ; le cri de chaque Animone. La manette (ou le
+téléphone) vibre aux coups forts et aux captures. **Options** : volume de la musique et des bruitages, bruits de pas, vibrations.
+
 ### Les boutiques des exploits et le marchand ambulant (zone 1, étape 5)
 
 Comme Animone 2D (`contenu/boutiques.json`) : la **Boutique des Exploits** à la Tour des défis, qui se paie en **Jetons d'Exploit**

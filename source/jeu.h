@@ -78,11 +78,13 @@ static Partie P;
 static int aDrap(const char *d) { for (int i = 0; i < P.ndrap; i++) if (!strcmp(P.drap[i], d)) return 1; return 0; }
 static void badgesCompter(const char *d);    /* histoire.h : « badges-r<région>-<n> » */
 static void rubansDrapeau(const char *d);      /* vivant.h */
+static void sonDrapeau(const char *d);         /* sons3d.h */
 static void poserDrap(const char *d) {
     if (!d[0] || aDrap(d) || P.ndrap >= MAX_DRAP) return;
     snprintf(P.drap[P.ndrap++], 48, "%s", d);
     if (!strncmp(d, "badge-", 6)) badgesCompter(d);
     rubansDrapeau(d);                     /* un ruban pour l'équipe (vivant.h) */
+    sonDrapeau(d);                        /* quête finie, médaille, coffre… : son bruitage (sons3d.h) */
 }
 static void oterDrap(const char *d) { for (int i = 0; i < P.ndrap; i++) if (!strcmp(P.drap[i], d)) { memmove(P.drap[i], P.drap[i + 1], (size_t)(P.ndrap - i - 1) * 48); P.ndrap--; return; } }
 /* une condition d'Animone 2D : « a & b | c », « !a » (« | » : l'une ou l'autre ; « & » : toutes) ; vide = vraie */

@@ -63,6 +63,7 @@ enum { RM_TOUJOURS, RM_JOUR, RM_NUIT, RM_PLUIE, RM_NEIGE, RM_PECHE, RM_RARE, RM_
 static const char *RM_NOMS[7] = {"", "jour", "nuit", "pluie", "neige", "eau", "rare"};
 typedef struct {
     char id[40], nom[48];
+    char musique[48];          /* sa musique (musiques/<nom>.ogg de l'atelier), sinon celle du moment (audio3d.h) */
     int L, H; char sol[CARTE_MAX][CARTE_MAX + 1]; signed char niv[CARTE_MAX][CARTE_MAX];
     unsigned char bloque[CARTE_MAX][CARTE_MAX], herbe[CARTE_MAX][CARTE_MAX];
     unsigned char haut[CARTE_MAX][CARTE_MAX];     /* hauteur du décor en décimètres (la caméra s'en écarte) */
@@ -377,6 +378,7 @@ static int carteCharger(const char *id) {
     for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
+    snprintf(C.musique, sizeof C.musique, "%s", jstr(j, "musique", ""));
     C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
     C.taux = (int)jnum(j, "taux", 12);
     char amb[16]; snprintf(amb, sizeof amb, "%s", jstr(j, "ambiance", strstr(id, "bois") ? "foret" : "jour"));

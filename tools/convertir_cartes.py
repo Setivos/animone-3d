@@ -261,6 +261,7 @@ for nom in noms:
     if str(props.get('ranch', '')).lower() in ('true', '1'): out['ranch'] = True     # les Animones du ranch s'y promènent (source/vie.h)
     for k in ('meteo', 'meteoDate'):                 # la météo : « pluie », ou « beau:60, pluie:30 » (elle change) ; à certaines dates
         if props.get(k): out[k] = props[k]
+    if props.get('musique'): out['musique'] = props['musique']        # sa propre musique (musiques/<nom>.ogg de l'atelier)
     if props.get('brillants'): out['brillants'] = props['brillants']     # un Animone brillant sur combien (200 par défaut)
     if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]
     elif rencontres:    # ailleurs : quelques-uns des Animones qu'on y rencontre se promènent (4 au plus)

@@ -551,7 +551,7 @@ static void calinParticules(int sorte, int n) {
 static int carReplique(const Mon *m, char *out, size_t n);   /* vivant.h */
 static void calinOuvrir(int qui) {
     if (qui < 0 || qui >= P.n) return;
-    V.calin = 1; V.calinQui = qui; V.calinSel = 0; V.calinT = 0; V.joie = 0; V.brosse = 0; V.calinMsg[0] = 0;
+    V.calin = 1; V.calinQui = qui; { const Espece *ce = &ESP[P.equipe[qui].esp]; sfx_cri(ce->id, ce->ntypes ? ce->types[0] : ""); } V.calinSel = 0; V.calinT = 0; V.joie = 0; V.brosse = 0; V.calinMsg[0] = 0;
     if (rand() % 2) carReplique(&P.equipe[qui], V.calinMsg, sizeof V.calinMsg);     /* son caractère parle (vivant.h) */
 }
 static void calinAction(int a) {
