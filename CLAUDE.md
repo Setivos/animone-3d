@@ -69,7 +69,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `VFOS` 21 avec les os ; `CTEX` / `CREP` / `cPointT`, UV en mètres dans cBoite/cTronc/cSphere/cPrisme. Admin : `serveur/textures3d.js`
   (page Textures, `texChamp` / `texBrancher` dans les fiches), `TEX3D` / `apProgramme` / `glbTriangles` de formes3d.js, `/api/admin/textures`.
   « glb » d'un meuble ou décor (`glbAjouter`, decors.h ; bouton « Importer un .glb » de meubles3d.js, `glb_propre` de serveur3d.py).
-  Étape 71 du scénario (`tools/glb_essai.py`, posé sur le « NAS » par test_pc.sh).
+  Étape 72 du scénario (`tools/glb_essai.py`, posé sur le « NAS » par test_pc.sh).
 - Atelier 3D (choix de steve, 2026-12-14 : réécrit pour la 3D, pas une copie de l'atelier 2D) : `http://<nas>:8886/atelier`,
   pages dans `serveur/atelier3d/` (copiées par build.yml), même mot de passe que `/admin`. `/api/admin/atelier/*` de serveur3d.py :
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
@@ -195,6 +195,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Corps de base et visage (steve, 2026-12-14) : parties `AP_VISAGE`, `AP_YEUX`, `AP_NEZ`, `AP_JOUES` (jeu.h, juste après la peau) ; le corps commun
   = la pièce de partie « corps » d'apparence3d.json (`AP_CORPS`, couleurs « haut » / « peau ») ; sans pièce « visage », l'ancienne tête (`AP_AVEC_VISAGE`).
   `habFormes(AP, l)` de habitants.js fait le même dessin (sert aussi à carte3d.js). Étape 70 du scénario.
+  Taille (steve, 2026-12-14) : `Look.taille` (%, 0 = 100 ; `taille:NN` dans `lookTexte`, `lookEchelle`), ligne `GR_TAILLE` de garde_robe.h,
+  `habTailleChamp` (habitants.js, aussi dans « Sa tenue » de cartes.js). Bras qui bougent : `PersoM` (c, j, b[2], e) fait par `persoConstruire`
+  (`apSurBras` : clé `bras` ou la place), dessiné par `dessinerPersoM` ; toujours passer par `PersoM` pour un personnage. Étape 71 du scénario.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

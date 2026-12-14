@@ -513,7 +513,7 @@ couleur, lumière, u, v, case). `gen_animone3d.py` écrit la texture dans le `.g
 envoyé dans `meubles3d/<sorte>.glb` ou `decors3d/<nom>.glb` et noté dans « glb » de la fiche ; les formes de la liste s'ajoutent
 par-dessus (aucune forme permise). Le jeu (`glbAjouter` de decors.h) garde ses nœuds, couleurs, couleurs des sommets et textures (images dans
 le .glb). 1 unité = 1 m, posé sur le sol, l'avant de Blender vers +z. 20 000 triangles au plus. `tools/glb_essai.py` écrit un petit .glb
-« comme Blender » (étape 71 du scénario, capture `77-textures`). Les Animones faits dans Blender passent toujours par Contenu → `animones3d/<id>.glb`.
+« comme Blender » (étape 72 du scénario, capture `78-textures`). Les Animones faits dans Blender passent toujours par Contenu → `animones3d/<id>.glb`.
 
 ### Mon apparence : la garde-robe du héros (comme Animone 2D)
 
@@ -543,6 +543,13 @@ est la pièce `corps` d'`apparence3d.json`, et le visage se choisit comme une te
 yeux (et leur couleur), nez (ou aucun), joues (rougeurs, taches de rousseur…). Tout se change dans Admin → Modèles 3D → Personnages
 (groupe « Corps de base » en tête de la liste), se choisit dans Mon apparence et dans l'atelier → Habitants. Étape 70 du scénario
 (capture `76-visage`).
+
+**Taille et bras qui bougent** (demande de steve, 2026-12-14) : chaque personnage a une taille, de 55 % (un petit enfant) à 130 %
+(`taille:NN` dans le texte de l'apparence ; `lookEchelle` de `source/apparence.h` grandit ou rapetisse tout le personnage depuis ses pieds).
+Elle se choisit dans Mon apparence (ligne « Taille », par 5 %), dans l'atelier → Habitants et dans « Sa tenue » de l'éditeur de cartes
+(curseur, boutons Enfant / Adulte). Les bras sont des maillages à part (`PersoM` : corps, jambe, bras droit, bras gauche) qui se balancent
+en marchant, à l'opposé des jambes (`dessinerPersoM`) ; une forme est sur un bras si elle est à hauteur des bras et sur le côté, ou si
+« sur le bras » est coché dans Admin → Personnages (`bras` dans `apparence3d.json`). Étape 71 du scénario (capture `77-taille-bras`).
 
 ### Autres options (comme Animone 2D)
 
