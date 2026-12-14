@@ -1,5 +1,5 @@
 {
- "_aide": "Les décors des cartes (arbres, rochers, lanternes…) en formes simples (page d'admin du NAS → Modèles 3D → Décors). Mêmes formes que meubles3d.json, au centre de la case ; tourner : chaque case le tourne au hasard ; varier : sa taille change au hasard (± cette part) ; surleau : posé à la surface de l'eau. aligner : fait le long de x, tourné quand ses voisins sont en haut ou en bas (barrière). Un nom absent garde son dessin en C (decors.h, carte.h).",
+ "_aide": "Les décors des cartes (arbres, rochers, lanternes…) en formes simples (page d'admin du NAS → Modèles 3D → Décors). Mêmes formes que meubles3d.json, au centre de la case ; tourner : chaque case le tourne au hasard ; varier : sa taille change au hasard (± cette part) ; surleau : posé à la surface de l'eau. aligner : fait le long de x, tourné quand ses voisins sont en haut ou en bas (barrière). Variantes : « <nom>@lucioles » sert dans les bois à lucioles, « <nom>@foret » sur un sol de forêt. Bâtiments (maison, laboratoire…) : même chose, leur place de 3 x 3 cases ne change pas. Un nom absent garde son dessin en C (decors.h, carte.h).",
  "decors": [
   {"nom": "arbre", "titre": "Arbre", "tourner": true, "varier": 0.15, "formes": [
    {"forme": "cylindre", "pos": [0, 0.5295, 0], "taille": [0.153, 1.059, 0.153], "rot": [0, -103.4543, 0], "couleur": "#7a4a26", "haut": 0.6923, "seg": 7},
@@ -497,6 +497,384 @@
    {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.08, 0.5652, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#8a5a3a", "haut": 0, "seg": 4},
    {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.08, 0.6058, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#5a4a3e", "haut": 0, "seg": 4},
    {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.08, 0.5991, 0.08], "rot": [8.3033, 0, 7.4688], "couleur": "#8a5a3a", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "herbes", "titre": "Herbes", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.09, 0.621, 0.09], "rot": [0.6333, 0, 0.4649], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.09, 0.6046, 0.09], "rot": [-1.9435, 0, -12.1133], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.09, 0.5356, 0.09], "rot": [4.9377, 0, 10.6004], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.09, 0.7246, 0.09], "rot": [14.924, 0, -2.1339], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.09, 0.5801, 0.09], "rot": [-8.4722, 0, 9.0142], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.09, 0.7425, 0.09], "rot": [-13.092, 0, 4.5985], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.09, 0.5652, 0.09], "rot": [14.0158, 0, 14.9881], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.09, 0.6058, 0.09], "rot": [-14.0556, 0, 8.7116], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.09, 0.5991, 0.09], "rot": [8.3033, 0, 7.4688], "couleur": "#58ad3c", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "herbes@foret", "titre": "Herbes (sol de forêt)", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.09, 0.621, 0.09], "rot": [0.6333, 0, 0.4649], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.09, 0.6046, 0.09], "rot": [-1.9435, 0, -12.1133], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.09, 0.5356, 0.09], "rot": [4.9377, 0, 10.6004], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.09, 0.7246, 0.09], "rot": [14.924, 0, -2.1339], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.09, 0.5801, 0.09], "rot": [-8.4722, 0, 9.0142], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.09, 0.7425, 0.09], "rot": [-13.092, 0, 4.5985], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.09, 0.5652, 0.09], "rot": [14.0158, 0, 14.9881], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.09, 0.6058, 0.09], "rot": [-14.0556, 0, 8.7116], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.09, 0.5991, 0.09], "rot": [8.3033, 0, 7.4688], "couleur": "#3d8a36", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "champignons", "titre": "Champignons", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1402, 0.0641, 0.2602], "taille": [0.0385, 0.1283, 0.0385], "couleur": "#f3ead8", "bas": 0.8333, "seg": 6},
+   {"forme": "sphere", "pos": [-0.1402, 0.1283, 0.2602], "taille": [0.0962, 0.0577, 0.0962], "couleur": "#d9473a", "seg": 8, "lat": 4},
+   {"forme": "cylindre", "pos": [0.2533, 0.0967, 0.1674], "taille": [0.058, 0.1934, 0.058], "couleur": "#f3ead8", "bas": 0.8333, "seg": 6},
+   {"forme": "sphere", "pos": [0.2533, 0.1934, 0.1674], "taille": [0.1451, 0.087, 0.1451], "couleur": "#d9473a", "seg": 8, "lat": 4},
+   {"forme": "cylindre", "pos": [0.1276, 0.0783, 0.2173], "taille": [0.047, 0.1567, 0.047], "couleur": "#f3ead8", "bas": 0.8333, "seg": 6},
+   {"forme": "sphere", "pos": [0.1276, 0.1567, 0.2173], "taille": [0.1175, 0.0705, 0.1175], "couleur": "#d9473a", "seg": 8, "lat": 4}
+  ]},
+  {"nom": "champignons@lucioles", "titre": "Champignons (bois à lucioles, ils brillent)", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1402, 0.0641, 0.2602], "taille": [0.0385, 0.1283, 0.0385], "couleur": "#f3ead8", "bas": 0.8333, "seg": 6},
+   {"forme": "sphere", "pos": [-0.1402, 0.1283, 0.2602], "taille": [0.0962, 0.0577, 0.0962], "couleur": "#7fd0ff", "lum": 1, "seg": 8, "lat": 4},
+   {"forme": "cylindre", "pos": [0.2533, 0.0967, 0.1674], "taille": [0.058, 0.1934, 0.058], "couleur": "#f3ead8", "bas": 0.8333, "seg": 6},
+   {"forme": "sphere", "pos": [0.2533, 0.1934, 0.1674], "taille": [0.1451, 0.087, 0.1451], "couleur": "#7fd0ff", "lum": 1, "seg": 8, "lat": 4},
+   {"forme": "cylindre", "pos": [0.1276, 0.0783, 0.2173], "taille": [0.047, 0.1567, 0.047], "couleur": "#f3ead8", "bas": 0.8333, "seg": 6},
+   {"forme": "sphere", "pos": [0.1276, 0.1567, 0.2173], "taille": [0.1175, 0.0705, 0.1175], "couleur": "#7fd0ff", "lum": 1, "seg": 8, "lat": 4}
+  ]},
+  {"nom": "tente", "titre": "Tente", "formes": [
+   {"forme": "prisme", "pos": [0, 0.4, 0], "taille": [0.5, 0.4, 0.49], "couleur": "#d9553d"},
+   {"forme": "prisme", "pos": [0, 0.4, -0.495], "taille": [0.5, 0.4, 0.005], "couleur": "#e8d6a8"},
+   {"forme": "prisme", "pos": [0, 0.4, 0.495], "taille": [0.5, 0.4, 0.005], "couleur": "#e8d6a8"}
+  ]},
+  {"nom": "maison", "titre": "Maison (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [-1.13, 0.75, 1.13], "taille": [0.05, 0.7, 0.05], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [1.13, 0.75, 1.13], "taille": [0.05, 0.7, 0.05], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [0, 1.42, 1.16], "taille": [1.17, 0.04, 0.03], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.935, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#c8553d"},
+   {"forme": "prisme", "pos": [0, 1.935, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "prisme", "pos": [0, 1.935, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [0.6, 2.2, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "nid-douillet", "titre": "Nid douillet (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#f1dfba"},
+   {"forme": "boite", "pos": [-1.13, 0.75, 1.13], "taille": [0.05, 0.7, 0.05], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [1.13, 0.75, 1.13], "taille": [0.05, 0.7, 0.05], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [0, 1.42, 1.16], "taille": [1.17, 0.04, 0.03], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.935, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#e0a83a"},
+   {"forme": "prisme", "pos": [0, 1.935, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#f1dfba"},
+   {"forme": "prisme", "pos": [0, 1.935, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#f1dfba"},
+   {"forme": "boite", "pos": [0.6, 2.2, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "maison-verte", "titre": "Maison verte (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [-1.13, 0.75, 1.13], "taille": [0.05, 0.7, 0.05], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [1.13, 0.75, 1.13], "taille": [0.05, 0.7, 0.05], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [0, 1.42, 1.16], "taille": [1.17, 0.04, 0.03], "couleur": "#7a4f2c"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.935, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#5d8a3c"},
+   {"forme": "prisme", "pos": [0, 1.935, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "prisme", "pos": [0, 1.935, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [0.6, 2.2, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "laboratoire", "titre": "Laboratoire (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#eef3f7"},
+   {"forme": "boite", "pos": [0, 1, 0], "taille": [1.16, 0.1, 1.16], "couleur": "#3d8fd6"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#2f7fc4"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#9fdcff", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#9fdcff", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#9fdcff", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#9fdcff", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.48, 0], "taille": [1.22, 0.06, 1.22], "couleur": "#cfdbe4"},
+   {"forme": "sphere", "pos": [-0.2, 1.5, -0.2], "taille": [0.75, 0.7, 0.75], "couleur": "#7fd0ff", "lum": 0.5, "seg": 14, "lat": 10},
+   {"forme": "cylindre", "pos": [0.75, 1.9, 0.6], "taille": [0.2, 0.8, 0.2], "couleur": "#b7c2cc", "seg": 10}
+  ]},
+  {"nom": "pagode", "titre": "Pagode (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#f4e8d8"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.8, 0], "taille": [1.42, 0.35, 1.44], "couleur": "#a83a3a"},
+   {"forme": "prisme", "pos": [0, 1.8, -1.445], "taille": [1.42, 0.35, 0.005], "couleur": "#f4e8d8"},
+   {"forme": "prisme", "pos": [0, 1.8, 1.445], "taille": [1.42, 0.35, 0.005], "couleur": "#f4e8d8"},
+   {"forme": "boite", "pos": [0.6, 1.9, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "moulin", "titre": "Moulin (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.95, 2.8, 0.95], "couleur": "#f1e6d0", "haut": 0.7895, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 3, 0], "taille": [0.55, 0.4, 0.55], "couleur": "#ffd98a", "lum": 1, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 3.6, 0], "taille": [0.85, 0.9, 0.85], "couleur": "#8a5a34", "haut": 0, "seg": 12},
+   {"forme": "boite", "pos": [0, 2.2, 1], "taille": [0.12, 1.1, 0.02], "rot": [0, 0, 20], "couleur": "#f4ead8"},
+   {"forme": "boite", "pos": [0, 2.2, 1], "taille": [0.12, 1.1, 0.02], "rot": [0, 0, 110], "couleur": "#f4ead8"},
+   {"forme": "boite", "pos": [0, 2.2, 1], "taille": [0.12, 1.1, 0.02], "rot": [0, 0, -160], "couleur": "#f4ead8"},
+   {"forme": "boite", "pos": [0, 2.2, 1], "taille": [0.12, 1.1, 0.02], "rot": [0, 0, -70], "couleur": "#f4ead8"},
+   {"forme": "boite", "pos": [0, 0.4, 0.88], "taille": [0.22, 0.37, 0.05], "couleur": "#8a5630"}
+  ]},
+  {"nom": "serre", "titre": "Serre (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#cfeee0"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#9fe0c8"},
+   {"forme": "sphere", "pos": [0, 1.7, 0], "taille": [1.1, 0.6, 1.1], "couleur": "#bff0e0", "lum": 0.3, "seg": 12, "lat": 6}
+  ]},
+  {"nom": "phare", "titre": "Phare (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.95, 2.8, 0.95], "couleur": "#f4f4f4", "haut": 0.7895, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 0.4, 0], "taille": [0.93, 0.3, 0.93], "couleur": "#d9473a", "haut": 0.9677, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 1.3, 0], "taille": [0.86, 0.3, 0.86], "couleur": "#d9473a", "haut": 0.9651, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 2.2, 0], "taille": [0.79, 0.3, 0.79], "couleur": "#d9473a", "haut": 0.962, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 3, 0], "taille": [0.55, 0.4, 0.55], "couleur": "#ffd98a", "lum": 1, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 3.6, 0], "taille": [0.85, 0.9, 0.85], "couleur": "#d9473a", "haut": 0, "seg": 12},
+   {"forme": "boite", "pos": [0, 0.4, 0.88], "taille": [0.22, 0.37, 0.05], "couleur": "#8a5630"}
+  ]},
+  {"nom": "chalet", "titre": "Chalet (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#b98a5a"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.965, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#5a3e2e"},
+   {"forme": "prisme", "pos": [0, 1.965, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#b98a5a"},
+   {"forme": "prisme", "pos": [0, 1.965, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#b98a5a"},
+   {"forme": "boite", "pos": [0.6, 2.23, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "maison-sable", "titre": "Maison de sable (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#e8d2a0"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#d9b571"}
+  ]},
+  {"nom": "temple", "titre": "Temple (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#e8e0d0"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#8a7a6a"}
+  ]},
+  {"nom": "chateau", "titre": "Château (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.95, 2.8, 0.95], "couleur": "#d6d0c8", "haut": 0.7895, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 3, 0], "taille": [0.55, 0.4, 0.55], "couleur": "#ffd98a", "lum": 1, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 3.6, 0], "taille": [0.85, 0.9, 0.85], "couleur": "#4f6fa8", "haut": 0, "seg": 12},
+   {"forme": "boite", "pos": [0, 0.4, 0.88], "taille": [0.22, 0.37, 0.05], "couleur": "#8a5630"}
+  ]},
+  {"nom": "cabane", "titre": "Cabane (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#a8794a"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.965, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#6a4a2e"},
+   {"forme": "prisme", "pos": [0, 1.965, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#a8794a"},
+   {"forme": "prisme", "pos": [0, 1.965, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#a8794a"},
+   {"forme": "boite", "pos": [0.6, 2.23, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "tour-defis", "titre": "Tour des défis (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.95, 2.8, 0.95], "couleur": "#d6d0e8", "haut": 0.7895, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 3, 0], "taille": [0.55, 0.4, 0.55], "couleur": "#ffd98a", "lum": 1, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 3.6, 0], "taille": [0.85, 0.9, 0.85], "couleur": "#6a5ac8", "haut": 0, "seg": 12},
+   {"forme": "boite", "pos": [0, 0.4, 0.88], "taille": [0.22, 0.37, 0.05], "couleur": "#8a5630"}
+  ]},
+  {"nom": "maison-champignon", "titre": "Maison champignon (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "sphere", "pos": [0, 0.1, 0], "taille": [1.3, 1.3, 1.3], "couleur": "#f3ead8", "seg": 14, "lat": 8},
+   {"forme": "sphere", "pos": [0, 1.5, 0], "taille": [1.55, 0.7, 1.55], "couleur": "#d9473a", "seg": 14, "lat": 7},
+   {"forme": "boite", "pos": [0, 0.4, 1.25], "taille": [0.25, 0.35, 0.12], "couleur": "#8a5630"}
+  ]},
+  {"nom": "igloo", "titre": "Igloo (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "sphere", "pos": [0, 0.1, 0], "taille": [1.3, 1.3, 1.3], "couleur": "#f4f8fb", "seg": 14, "lat": 8},
+   {"forme": "boite", "pos": [0, 0.4, 1.25], "taille": [0.25, 0.35, 0.12], "couleur": "#8a5630"}
+  ]},
+  {"nom": "maison-arbre", "titre": "Maison dans l'arbre (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#a8794a"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.965, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#4f9a34"},
+   {"forme": "prisme", "pos": [0, 1.965, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#a8794a"},
+   {"forme": "prisme", "pos": [0, 1.965, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#a8794a"},
+   {"forme": "boite", "pos": [0.6, 2.23, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "manoir", "titre": "Manoir (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#8a7a8a"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#4a3a5a"}
+  ]},
+  {"nom": "maison-moderne", "titre": "Maison moderne (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#f4f4f4"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#5a6a7a"}
+  ]},
+  {"nom": "chaumiere", "titre": "Chaumière (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.965, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#c9a85a"},
+   {"forme": "prisme", "pos": [0, 1.965, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "prisme", "pos": [0, 1.965, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [0.6, 2.23, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "tour-magique", "titre": "Tour magique (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.95, 2.8, 0.95], "couleur": "#b8a8e0", "haut": 0.7895, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 3, 0], "taille": [0.55, 0.4, 0.55], "couleur": "#ffd98a", "lum": 1, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 3.6, 0], "taille": [0.85, 0.9, 0.85], "couleur": "#5a3a9a", "haut": 0, "seg": 12},
+   {"forme": "boite", "pos": [0, 0.4, 0.88], "taille": [0.22, 0.37, 0.05], "couleur": "#8a5630"}
+  ]},
+  {"nom": "arene", "titre": "Arène (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "sphere", "pos": [0, 0.1, 0], "taille": [1.3, 1.3, 1.3], "couleur": "#e8d8c0", "seg": 14, "lat": 8},
+   {"forme": "cylindre", "pos": [0, 1.3, 0], "taille": [1.35, 0.25, 1.35], "couleur": "#d9473a", "seg": 14},
+   {"forme": "boite", "pos": [0, 0.4, 1.25], "taille": [0.25, 0.35, 0.12], "couleur": "#8a5630"}
+  ]},
+  {"nom": "bateau", "titre": "Bateau (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.35, 0], "taille": [0.8, 0.3, 1.4], "couleur": "#8a5a34"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.06, 2, 0.06], "couleur": "#5a3e26", "haut": 0.8333, "seg": 6},
+   {"forme": "boite", "pos": [0, 1.5, 0.05], "taille": [0.03, 0.6, 0.7], "couleur": "#f4f4f4"}
+  ]},
+  {"nom": "usine", "titre": "Usine (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#9a8a7a"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#5a5a5a"}
+  ]},
+  {"nom": "maison-brique", "titre": "Maison en brique (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#b8603e"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.965, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#5a3e2e"},
+   {"forme": "prisme", "pos": [0, 1.965, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#b8603e"},
+   {"forme": "prisme", "pos": [0, 1.965, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#b8603e"},
+   {"forme": "boite", "pos": [0.6, 2.23, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "maison-sombre", "titre": "Maison sombre (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#5a5068"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.965, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#3a2e40"},
+   {"forme": "prisme", "pos": [0, 1.965, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#5a5068"},
+   {"forme": "prisme", "pos": [0, 1.965, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#5a5068"},
+   {"forme": "boite", "pos": [0.6, 2.23, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "tour-metal", "titre": "Tour de métal (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.95, 2.8, 0.95], "couleur": "#8f99a3", "haut": 0.7895, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 3, 0], "taille": [0.55, 0.4, 0.55], "couleur": "#ffd98a", "lum": 1, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 3.6, 0], "taille": [0.85, 0.9, 0.85], "couleur": "#5a6470", "haut": 0, "seg": 12},
+   {"forme": "boite", "pos": [0, 0.4, 0.88], "taille": [0.22, 0.37, 0.05], "couleur": "#8a5630"}
+  ]},
+  {"nom": "entrepot", "titre": "Entrepôt (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#a89a8a"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#6a7a8a"}
+  ]},
+  {"nom": "chapelle", "titre": "Chapelle (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "cylindre", "pos": [0, 1.4, 0], "taille": [0.95, 2.8, 0.95], "couleur": "#f0ece4", "haut": 0.7895, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 3, 0], "taille": [0.55, 0.4, 0.55], "couleur": "#ffd98a", "lum": 1, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 3.6, 0], "taille": [0.85, 0.9, 0.85], "couleur": "#6a7aa8", "haut": 0, "seg": 12},
+   {"forme": "boite", "pos": [0, 0.4, 0.88], "taille": [0.22, 0.37, 0.05], "couleur": "#8a5630"}
+  ]},
+  {"nom": "gare", "titre": "Gare (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#e0c8a8"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#4f6a8a"}
+  ]},
+  {"nom": "auberge", "titre": "Auberge (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.75, 0], "taille": [1.15, 0.7, 1.15], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "prisme", "pos": [0, 1.965, 0], "taille": [1.42, 0.515, 1.44], "couleur": "#8a4a2e"},
+   {"forme": "prisme", "pos": [0, 1.965, -1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "prisme", "pos": [0, 1.965, 1.445], "taille": [1.42, 0.515, 0.005], "couleur": "#efe0c4"},
+   {"forme": "boite", "pos": [0.6, 2.23, -0.5], "taille": [0.15, 0.4, 0.15], "couleur": "#b9a88f"}
+  ]},
+  {"nom": "boutique", "titre": "Boutique (bâtiment)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [1.45, 0.06, 1.45], "couleur": "#cfc6b4"},
+   {"forme": "boite", "pos": [0, 0.9, 0], "taille": [1.15, 0.85, 1.15], "couleur": "#eef3f7"},
+   {"forme": "boite", "pos": [0, 0.42, 1.17], "taille": [0.22, 0.37, 0.03], "couleur": "#8a5630"},
+   {"forme": "boite", "pos": [-0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, -0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0.62, 0.85, 1.17], "taille": [0.2, 0.17, 0.03], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [1.17, 0.85, 0.5], "taille": [0.03, 0.17, 0.2], "couleur": "#ffd98a", "lum": 1},
+   {"forme": "boite", "pos": [0, 1.8, 0], "taille": [1.22, 0.08, 1.22], "couleur": "#3d8fd6"}
   ]}
  ]
 }

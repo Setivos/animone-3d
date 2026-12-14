@@ -119,6 +119,15 @@ static void cBoite(Constr *c, M4 m, V3 col, float lum) {
     cQuad(c, p[5], p[1], p[3], p[7], col, lum); cQuad(c, p[0], p[4], p[6], p[2], col, lum);   /* droite, gauche */
     cQuad(c, p[6], p[7], p[3], p[2], col, lum); cQuad(c, p[0], p[1], p[5], p[4], col, lum);   /* dessus, dessous */
 }
+/* prisme (toit, tente) : arête en haut (y = 1) le long de z, base de x = −1 à 1 en y = −1, de z = −1 à 1 */
+static void cPrisme(Constr *c, M4 m, V3 col, float lum) {
+    if (CREC) { CREC("prisme", m, 1, 1, col, lum, 0, 0); return; }
+    V3 a = m4point(m, v3(-1, -1, 1)), b = m4point(m, v3(1, -1, 1)), h = m4point(m, v3(0, 1, 1));
+    V3 a2 = m4point(m, v3(-1, -1, -1)), b2 = m4point(m, v3(1, -1, -1)), h2 = m4point(m, v3(0, 1, -1));
+    cTri(c, a, b, h, col, lum); cTri(c, b2, a2, h2, col, lum);                       /* les deux bouts */
+    cQuad(c, a2, a, h, h2, col, lum); cQuad(c, b, b2, h2, h, col, lum);              /* les deux pentes */
+    cQuad(c, a, a2, b2, b, col, lum);                                                /* le dessous */
+}
 static M4 transfo(V3 pos, V3 rotDeg, V3 taille) {
     M4 r = m4mul(m4rotZ(rotDeg.z * PI / 180), m4mul(m4rotY(rotDeg.y * PI / 180), m4rotX(rotDeg.x * PI / 180)));
     return m4mul(m4trans(pos), m4mul(r, m4echelle(taille)));

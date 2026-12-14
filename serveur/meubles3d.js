@@ -116,6 +116,11 @@ async function meubleOuvrir(sorte, force) {
   const j = DEC() ? mbDecor(await api('decor', {nom: sorte})) : await api('meuble', {sorte}), l = MB.liste.find(m => m.sorte === sorte) || {objets: [], cartes: []};
   MB.fiche = j; MB.version = j.version; MB.formes = JSON.parse(JSON.stringify(j.formes || [])); MB.objets = JSON.parse(JSON.stringify(l.objets));
   MB.vendu = l.vendu; MB.sel = -1; MB.hist = []; MB.futur = []; MB.change = false;
+  if (DEC()) {   // la caméra s'éloigne pour un grand décor (bâtiment : 3 x 3 cases)
+    let h = 0.5, r = 0.5;
+    for (const s of MB.formes) { const p = s.pos || [0, 0, 0], t = s.taille || [.1, .1, .1];
+      h = Math.max(h, p[1] + t[1]); r = Math.max(r, Math.abs(p[0]) + t[0], Math.abs(p[2]) + t[2]); }
+    MB.cible = [0, h / 2, 0]; MB.dist = Math.max(2.4, Math.max(h, r * 2) * 1.9); }
   $('mb-titre').textContent = j.nom + ' (' + j.sorte + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
   $('mb-nom').value = j.nom || '';
   $('mb-vendu').checked = !!l.vendu; $('mb-vendu').disabled = !l.objets.length;
@@ -156,7 +161,7 @@ function mbFiche() {
   z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="mb-forme">${MB.FORMES.map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
       <b>Couleur</b><input type="color" id="mb-coul" value="${esc(s.couleur)}">
       <label><input type="checkbox" id="mb-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label></div>
-    ${mbChamp3('pos', 'Place', s.pos, 0.005, DEC() ? -2.5 : -1, DEC() ? 2.5 : 1)}${mbChamp3('taille', s.forme === 'boite' ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, DEC() ? 2.5 : 1.5)}${mbChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
+    ${mbChamp3('pos', 'Place', s.pos, 0.005, DEC() ? -2.5 : -1, DEC() ? 2.5 : 1)}${mbChamp3('taille', (s.forme === 'boite' || s.forme === 'prisme') ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, DEC() ? 2.5 : 1.5)}${mbChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
     <div class="m3-l"><b>Brille</b><input type="range" id="mb-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'} (lampes, feu, verre)</span></div>
     ${cyl ? `<div class="m3-l"><b>Rayon du bas</b><input type="number" id="mb-bas" min="0" max="2" step="0.05" value="${s.bas ?? 1}">
       <b>du haut</b><input type="number" id="mb-haut" min="0" max="2" step="0.05" value="${s.haut ?? (s.forme === 'cone' ? 0 : 1)}">

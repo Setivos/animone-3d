@@ -570,7 +570,7 @@ def modele_remettre(i):
 # source/decors.h (meubleJSON). Un meuble du jeu = une « sorte » (lit, chaise…) + ses objets « meuble-<sorte>[-<style>] » de
 # objets.json (le style ne fait que teinter). La page change la recette avec un aperçu, ajoute ou supprime un meuble (sa recette,
 # son objet, sa place à la boutique) ; les fichiers passent par atelier_ecrire (historique, garde contre les conflits).
-MEUB_FORMES = ('boite', 'sphere', 'cylindre', 'cone')
+MEUB_FORMES = ('boite', 'sphere', 'cylindre', 'cone', 'prisme')
 MEUB_STYLES = ('standard', 'noel', 'asie', 'rustique', 'moderne')
 MEUB_BOUTIQUE = 'cartes/boutique.json'
 _meub_verrou = threading.Lock()
@@ -630,7 +630,8 @@ def meubles_liste():
     cartes = {}
     for c in _lj('cartes/liste.json', []):
         cid = c.get('id') if isinstance(c, dict) else c
-        for x in _lj('cartes/%s.json' % cid, {}).get('decor', []):
+        cj = _lj('cartes/%s.json' % cid, {})
+        for x in (cj.get('decor') or []) + (cj.get('maisons') or []):     # les bâtiments (maisons) aussi
             if isinstance(x, dict) and x.get('type'):
                 cartes.setdefault(x['type'], set()).add(cid)
     l = []
@@ -1033,7 +1034,8 @@ def _dec_cartes():
     cartes = {}
     for c in _lj('cartes/liste.json', []):
         cid = c.get('id') if isinstance(c, dict) else c
-        for x in _lj('cartes/%s.json' % cid, {}).get('decor', []):
+        cj = _lj('cartes/%s.json' % cid, {})
+        for x in (cj.get('decor') or []) + (cj.get('maisons') or []):     # les bâtiments (maisons) aussi
             if isinstance(x, dict) and x.get('type'):
                 cartes.setdefault(x['type'], {}).setdefault(cid, 0)
                 cartes[x['type']][cid] += 1
@@ -1043,7 +1045,7 @@ def _dec_cartes():
 def decors_liste():
     d, version = _dec_fichier(); rel = _dec_release(); cartes = _dec_cartes()
     l = [{'nom': x.get('nom', ''), 'titre': x.get('titre') or x.get('nom', ''), 'formes': len(x.get('formes') or []),
-          'cartes': sorted(cartes.get(x.get('nom'), {})), 'poses': sum(cartes.get(x.get('nom'), {}).values()),
+          'cartes': sorted(cartes.get(x.get('nom', '').split('@')[0], {})), 'poses': sum(cartes.get(x.get('nom', '').split('@')[0], {}).values()),
           'etat': 'ajoute' if rel is not None and x.get('nom') not in rel else 'change' if rel is not None and rel[x.get('nom')] != x else 'release'}
          for x in d['decors']]
     return {'decors': l, 'version': version, 'formes': MEUB_FORMES, 'release': rel is not None,
@@ -1090,8 +1092,9 @@ def decor_ecrire(d):
 def decor_nouveau(d):
     with _meub_verrou:
         nom = str(d.get('nom') or '').strip().lower()
-        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,22}', nom):
-            raise MajErreur('Nom : 2 à 23 lettres sans accent, chiffres ou tirets (c\'est le nom posé dans les cartes).')
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,22}(@(lucioles|foret))?', nom):
+            raise MajErreur('Nom : 2 à 23 lettres sans accent, chiffres ou tirets (c\'est le nom posé dans les cartes), '
+                            'puis « @lucioles » ou « @foret » pour une variante.')
         f, version = _dec_fichier()
         if any(x.get('nom') == nom for x in f['decors']):
             raise MajErreur('Ce décor existe déjà.')

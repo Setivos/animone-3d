@@ -26,7 +26,7 @@ rangé dans le jeu).
 - **Modèles 3D** : changer les formes de chaque Animone avec l'aperçu 3D en direct ; « Enregistrer » refait le `.glb` et l'image 2D.
 - **Modèles 3D → Meubles** : changer les formes des meubles (maisons et intérieurs) avec un aperçu 3D, leur nom, leur prix, leur vente à la
   boutique ; en créer un nouveau, en supprimer un (`meubles3d.json`, `objets.json`, `cartes/boutique.json`).
-- **Modèles 3D → Décors des cartes** : pareil pour les arbres, rochers, fleurs, lanternes… des cartes (`decors3d.json`).
+- **Modèles 3D → Décors des cartes** : pareil pour les arbres, rochers, fleurs, champignons, lanternes… et les bâtiments des cartes (`decors3d.json`).
 - **Journal** et **Réglages** (changer le mot de passe).
 
 ## L'atelier (`/atelier`)

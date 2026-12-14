@@ -300,6 +300,7 @@ static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*typ
 }
 static void maison(Constr *c, const char *type, int cx, int cy) {
     V3 o = v3(cx + .5f, hauteurSol(cx + .5f, cy + .5f), cy + .5f);
+    if (decorJSONDessiner(c, type, o, cx, cy, 1)) return;       /* contenu/decors3d.json (decors.h) */
     int labo = !strcmp(type, "laboratoire");
     V3 mur = couleurHex(labo ? "#eef3f7" : !strcmp(type, "nid-douillet") ? "#f1dfba" : "#efe0c4");
     V3 toit = couleurHex(!strcmp(type, "maison") ? "#c8553d" : !strcmp(type, "nid-douillet") ? "#e0a83a" : !strcmp(type, "maison-verte") ? "#5d8a3c" : "#cfdbe4");
@@ -320,12 +321,9 @@ static void maison(Constr *c, const char *type, int cx, int cy) {
         cTronc(c, transfo(vadd(o, v3(.75f, 1.9f, .6f)), v3(0, 0, 0), v3(1, .8f, 1)), .2f, .2f, couleurHex("#b7c2cc"), 0, 10);
         return;
     }
-    float w = 1.42f, d = 1.45f, yb = 1.42f, yt = 2.45f;
-    V3 A = vadd(o, v3(-w, yb, d)), B = vadd(o, v3(w, yb, d)), T = vadd(o, v3(0, yt, d));
-    V3 A2 = vadd(o, v3(-w, yb, -d)), B2 = vadd(o, v3(w, yb, -d)), T2 = vadd(o, v3(0, yt, -d));
-    cTri(c, A, B, T, mur, 0); cTri(c, B2, A2, T2, mur, 0);
-    cQuad(c, A2, A, T, T2, toit, 0); cQuad(c, B, B2, T2, T, vmul(toit, .88f), 0);
-    cQuad(c, A, A2, B2, B, vmul(toit, .6f), 0);   /* dessous du toit */
+    cPrisme(c, transfo(vadd(o, v3(0, 1.935f, 0)), v3(0, 0, 0), v3(1.42f, .515f, 1.44f)), toit, 0);           /* le toit */
+    for (int s = -1; s <= 1; s += 2)                                                                              /* ses pignons */
+        cPrisme(c, transfo(vadd(o, v3(0, 1.935f, s * 1.445f)), v3(0, 0, 0), v3(1.42f, .515f, .005f)), mur, 0);
     cBoite(c, transfo(vadd(o, v3(.6f, 2.2f, -.5f)), v3(0, 0, 0), v3(.15f, .4f, .15f)), couleurHex("#b9a88f"), 0);
 }
 

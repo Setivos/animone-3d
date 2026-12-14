@@ -469,12 +469,14 @@ vérifie que chaque meuble du jeu a ses formes, et qu'elles dessinent les mêmes
 
 ### Éditeur des décors 3D des cartes (page d'admin du NAS)
 
-**Modèles 3D → Décors des cartes** : les 68 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, lanternes, statues,
-puits, cristaux…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
+**Modèles 3D → Décors des cartes** : les 105 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, champignons, tente,
+lanternes, statues, puits, cristaux… et les 32 bâtiments : maison, moulin, phare, château, arène…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
 (`decorJSON` de `source/decors.h`, appelé par `decorPiece` de carte.h et par le décor des combats). « Tourné au hasard » et
 « taille au hasard ± » font varier chaque case. Changer, créer (copié d'un autre ; on le pose ensuite dans une carte avec
 l'atelier → Cartes → Décor), supprimer (la carte reprend le dessin écrit dans le jeu), remettre comme dans la Release.
-« Suit ses voisins » tourne la barrière comme la ligne qu'elle forme. Les champignons (qui brillent dans les bois à lucioles) restent dessinés par le jeu.
+« Suit ses voisins » tourne la barrière comme la ligne qu'elle forme. Variantes : `<nom>@lucioles` sert dans les bois à lucioles (les champignons
+qui brillent), `<nom>@foret` sur un sol de forêt (herbes plus sombres). Les bâtiments (`maison()` de carte.h, `batiment()` de decors.h) aussi :
+leur place de 3 x 3 cases ne change pas. Forme « prisme » (toits, tente : `cPrisme` de rendu.h).
 `ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
 l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
 

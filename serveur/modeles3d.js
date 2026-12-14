@@ -53,6 +53,11 @@ function formesTriangles(modele, sel, osCouleurs) {
           if (rb > 0) tri(cb, b1, b0, col);
           if (rt > 0) tri(ch, h0, h1, col);
         }
+      } else if (forme === 'prisme') {         // toit, tente : arête en haut le long de z (cPrisme de rendu.h)
+        const a = pt(m, [-1, -1, 1]), b = pt(m, [1, -1, 1]), h = pt(m, [0, 1, 1]), a2 = pt(m, [-1, -1, -1]), b2 = pt(m, [1, -1, -1]), h2 = pt(m, [0, 1, -1]);
+        tri(a, b, h, col); tri(b2, a2, h2, col);
+        tri(a2, a, h, col); tri(a2, h, h2, col); tri(b, b2, h2, col); tri(b, h2, h, col);
+        tri(a, a2, b2, col); tri(a, b2, b, col);
       } else if (forme === 'boite') {
         const q = []; for (let j = 0; j < 8; j++) q.push(pt(m, [j & 1 ? 1 : -1, j & 2 ? 1 : -1, j & 4 ? 1 : -1]));
         const quad = (a, b, c, d) => { tri(q[a], q[b], q[c], col); tri(q[a], q[c], q[d], col); };

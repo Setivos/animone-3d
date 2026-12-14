@@ -187,7 +187,7 @@ function pjFiche() {
       <label><input type="checkbox" id="pj-jambe"${s.jambe ? ' checked' : ''}> sur la jambe</label></div>
     <div class="m3-l"><b>Couleur</b><select id="pj-cmode">${PJ.jetons.map(t => `<option value="${t}"${t === s.couleur ? ' selected' : ''}>${t === 'teinte' ? 'la couleur choisie (teinte)' : t === 'teinte-sombre' ? 'la couleur choisie, plus sombre' : t === 'teinte-claire' ? 'la couleur choisie, plus claire' : 'la couleur : ' + PJ_NOMS[t]}</option>`).join('')}
       <option value="#"${perso ? ' selected' : ''}>une couleur fixe</option></select>${perso ? `<input type="color" id="pj-coul" value="${esc(s.couleur)}">` : ''}</div>
-    ${pjChamp3('pos', 'Place', s.pos, 0.005, -1.5, 2)}${pjChamp3('taille', s.forme === 'boite' ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1)}${pjChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
+    ${pjChamp3('pos', 'Place', s.pos, 0.005, -1.5, 2)}${pjChamp3('taille', (s.forme === 'boite' || s.forme === 'prisme') ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1)}${pjChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
     <div class="m3-l"><b>Brille</b><input type="range" id="pj-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'}</span></div>
     ${cyl ? `<div class="m3-l"><b>Rayon du bas</b><input type="number" id="pj-bas" min="0" max="2" step="0.05" value="${s.bas ?? 1}">
       <b>du haut</b><input type="number" id="pj-haut" min="0" max="2" step="0.05" value="${s.haut ?? (s.forme === 'cone' ? 0 : 1)}">
