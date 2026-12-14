@@ -1776,7 +1776,46 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 1 && AT.t > .6f) { capture("75-habitants"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
-    case 69: suivante(); break;          /* (l'étape 69 : celle de l'éditeur de cartes) */
+    case 69: { /* l'éditeur de cartes (atelier, demande de steve) : décors tournés, habitants qui marchent au hasard ou suivent un trajet, qui donnent un objet */
+        mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+        { Constr c1 = {0}, c2 = {0};      /* « angle » d'un décor : DECOR_ANGLE remplace le hasard de « tourner » */
+          DECOR_ANGLE = 0; decorJSONDessiner(&c1, "barriere", v3(5.5f, 0, 5.5f), 5, 5, 1);
+          DECOR_ANGLE = PI / 2; decorJSONDessiner(&c2, "barriere", v3(5.5f, 0, 5.5f), 5, 5, 1); DECOR_ANGLE = DECOR_SANS_ANGLE;
+          verifier(c1.n > 0 && c1.n == c2.n && (fabsf(c1.v[0] - c2.v[0]) > 1e-3f || fabsf(c1.v[2] - c2.v[2]) > 1e-3f), "un décor tourné dans l'atelier est dessiné tourné");
+          free(c1.v); free(c2.v); }
+        Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].cache) { h = &C.pnj[i]; break; }
+        verifier(h != NULL, "un habitant ordinaire à Bourg-Trèfle");
+        if (h) {
+            float gx = M.x, gz = M.z; M.x = 1.5f; M.z = 1.5f; M.nlignes = 0;     /* le joueur loin de lui */
+            float x0 = h->x, z0 = h->z;
+            h->action = PA_HASARD; h->zone = 2; h->attT = 0; h->rx0 = (int)x0; h->rz0 = (int)z0;
+            int bouge = 0, dedans = 1;
+            for (int k = 0; k < 900; k++) { habitantAgir(h, 1.f / 30); if (fabsf(h->x - x0) + fabsf(h->z - z0) > .5f) bouge = 1;
+                if (fabsf(floorf(h->x) - h->rx0) > 2 || fabsf(floorf(h->z) - h->rz0) > 2) dedans = 0; }
+            verifier(bouge && dedans, "« marche au hasard » : il bouge sans aller plus loin que son rayon");
+            /* un trajet : il arrive au point demandé */
+            h->x = x0; h->z = z0; h->enRoute = 0; h->action = PA_TRAJET; h->npts = 2; h->ipt = 0; h->sens = 1; h->boucle = 1; h->attT = 0;
+            h->pts[0][0] = (signed char)x0; h->pts[0][1] = (signed char)z0; int ax = -1, az = -1;
+            for (int d = 3; d >= 1 && ax < 0; d--) for (int s = -1; s <= 1 && ax < 0; s += 2) {
+                int cx = (int)x0 + s * d, ok = 1; for (int q = 1; q <= d; q++) if (!pnjCaseLibre(h, (int)x0 + s * q, (int)z0)) ok = 0;
+                if (ok) { ax = cx; az = (int)z0; } }
+            verifier(ax >= 0, "une case libre sur sa ligne pour le trajet");
+            if (ax >= 0) { h->pts[1][0] = (signed char)ax; h->pts[1][1] = (signed char)az; int arrive = 0;
+                for (int k = 0; k < 600 && !arrive; k++) { habitantAgir(h, 1.f / 30); if ((int)floorf(h->x) == ax && (int)floorf(h->z) == az) arrive = 1; }
+                verifier(arrive, "« suit un trajet » : il marche jusqu'au point suivant"); }
+            M.x = h->x + .5f; M.z = h->z; float xa = h->x; habitantAgir(h, .5f);
+            verifier(h->x == xa, "il s'arrête quand le joueur est tout près");
+            h->action = PA_IMMOBILE; h->x = x0; h->z = z0; h->enRoute = 0; M.x = gx; M.z = gz;
+            /* « donne un objet » : une fois */
+            snprintf(h->cadeau, sizeof h->cadeau, "baie-douce"); h->cadeauN = 2; free(h->repl); h->repl = NULL;
+            char k[80]; cleObjet(h, "cadeau", k, sizeof k); oterDrap(k);
+            int avant = sacCompte("baie-douce"); histoireParler(h); int apres = sacCompte("baie-douce"); M.nlignes = 0; M.apresLignes = NULL;
+            histoireParler(h); M.nlignes = 0; M.apresLignes = NULL;
+            verifier(apres == avant + 2 && sacCompte("baie-douce") == apres, "« donne un objet » : deux baies, une seule fois");
+            donner("baie-douce", -2); oterDrap(k); M.nlignes = 0; h->cadeau[0] = 0;
+        }
+        C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.nlignes = 0;
+        suivante(); break; }
     case 70: { /* le corps de base et le visage (admin → Personnages : corps, visage, yeux, nez, joues), pour le héros et les habitants */
         static Partie garde;
         if (ATH.phase == 0) {

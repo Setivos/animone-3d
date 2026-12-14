@@ -18,9 +18,44 @@ const SOLC = Object.fromEntries(SOLS.map(s => [s[0], s[2]]));
 const OUTILS = [['camera', '🎥 Vue'], ['sol', '🖌 Sol'], ['haut', '⛰ Hauteur'], ['decor', '🌳 Décor'], ['maison', '🏠 Bâtiment'], ['habitant', '🧑 Habitant'], ['passage', '🚪 Passage'],
   ['depart', '⭐ Départ'], ['choisir', '👆 Choisir'], ['gomme', '🧽 Gomme']];
 
+// les sortes d'habitants que l'éditeur sait poser (champs de contenu/cartes/<id>.json lus par carteCharger, histoire.h, cartes.h, vie.h, boutiques.h)
+const HAB_TYPES = [
+  ['parle', '💬 Parle', {}], ['soigne', '❤ Soigne les Animones', {soigne: true}],
+  ['marchand', '🛒 Marchand (boutique)', {vend: ['bulle', 'baie-douce']}], ['donne', '🎁 Donne un objet (une fois)', {cadeau: 'baie-douce', cadeauNombre: 1}],
+  ['cartes', '🃏 Joueur de cartes', {role: 'cartes', niveau: 5, argent: 200}], ['cartes-champion', '🏆 Champion de cartes', {role: 'cartes-champion', niveau: 20, argent: 1000}],
+  ['dresseur', '⚔ Dresseur (combat)', {dresseur: true, equipe: '', argent: 300, vue: 3, vaincu: ['Bien joué !']}],
+  ['exploits', '🎖 Boutique des Exploits', {role: 'exploits'}], ['ranch', '🐄 Fermière du ranch', {role: 'ranch'}], ['pension', '🥚 Pension', {role: 'pension'}],
+  ['panneau', '🪧 Panneau', {panneau: true}]];
+const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard'];
+const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension'];
+// les objets spéciaux (ils ont leur propre fiche dans le formulaire)
+const HAB_SPECIAUX = ['coffre', 'objet', 'animone', 'barriere', 'interrupteur', 'plaque', 'arbuste', 'obstacle', 'source', 'rocher', 'message', 'scene', 'lumiere',
+  'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid'];
+const HAB_ACTIONS = [['immobile', '🧍 Reste sur place'], ['regarde', '👀 Regarde autour de lui'], ['hasard', '🎲 Marche au hasard'], ['trajet', '🛤 Suit un trajet']];
+function habTypeDe(h) {
+  if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';
+  if (HAB_ROLES.includes(h.role)) return h.role;
+  if (Array.isArray(h.vend) && h.vend.length) return 'marchand'; if (h.cadeau) return 'donne'; if (h.soigne) return 'soigne';
+  return 'parle';
+}
+
 PAGES.cartes = async z => {
   let id = location.hash.split('/')[1] || (IDX.cartes.find(c => c.id === 'bourg-trefle') || IDX.cartes[0] || {}).id, f = null, chemin = '';
-  let vue = localStorage.getItem('atelier-vue-cartes') || '3d', v3d = null, survolXY = null;
+  let vue = localStorage.getItem('atelier-vue-cartes') || '3d', v3d = null, survolXY = null, traceTrajet = false;
+  // les tenues des habitants : apparence3d.json (les pièces) et pnj3d.json (l'apparence de chacun, enregistrée avec la carte)
+  let AP = {}, pnj = null;
+  try { AP = (await api('atelier/lire', {chemin: 'apparence3d.json'})).donnees || {}; } catch (e) {}
+  try { pnj = await ouvrir('pnj3d.json'); } catch (e) { pnj = OUVERTS['pnj3d.json'] = {donnees: {}, version: '', change: false}; }
+  const PNJ = () => { const d = pnj.donnees; d.habitants = d.habitants || {}; d.noms = d.noms || {}; return d; };
+  const cleHab = h => id + ':' + h.id;
+  const lookTexteDe = h => PNJ().habitants[cleHab(h)] || PNJ().noms[h.nom] || '';
+  const lookDe = h => { const t = lookTexteDe(h); return t ? habLire(t) : {cheveux: {piece: '', coul: h.cheveux || '#6b3b1f'}, haut: {piece: '', coul: h.habit || '#4f7d3c'}}; };
+  const lookCache = {};
+  function lookTriangles(h) {
+    if (typeof habFormes !== 'function' || !AP.pieces) return null;
+    const k = lookTexteDe(h) || ('defaut:' + h.cheveux + h.habit);
+    return lookCache[k] || (lookCache[k] = habTriangles(habFormes(AP, lookDe(h))));
+  }
   let outil = 'sol', solC = '.', hautV = '+', decorT = 'arbre', maisonT = 'maison', pinceau = 1, zoom = 26, choix = null, hist = [], futur = [];
   const cv = el('canvas', {style: 'display:block;cursor:crosshair;touch-action:none;border-radius:.4em'});
   const zone = el('div', {style: 'overflow:auto;max-height:calc(100vh - 250px);background:#2b2236;border-radius:.5em;padding:6px'});
@@ -73,6 +108,13 @@ PAGES.cartes = async z => {
       g.beginPath(); g.arc(cx, cy, Z * .36, 0, 7); g.fill();
       g.strokeStyle = choix && choix.l === 'habitants' && c.habitants[choix.i] === h ? '#fff' : '#0006'; g.lineWidth = choix && c.habitants[choix.i] === h ? 3 : 1; g.stroke();
       if (Z >= 16) { g.fillStyle = '#fff'; g.font = 'bold ' + (Z * .4) + 'px sans-serif'; g.fillText(h.panneau ? '!' : h.coffre ? '◆' : (h.nom || '?')[0], cx - Z * .13, cy + Z * .14); }
+    }
+    const hs = choix && choix.l === 'habitants' && c.habitants[choix.i];      // le trajet de l'habitant choisi
+    if (hs && Array.isArray(hs.trajet) && hs.trajet.length) {
+      g.strokeStyle = '#e8743b'; g.lineWidth = 3; g.beginPath();
+      hs.trajet.forEach((q, i) => { const px = (q[0] + .5) * Z, py = (q[1] + .5) * Z; if (i) g.lineTo(px, py); else g.moveTo(px, py); });
+      if (hs.boucle !== false && hs.trajet.length > 2) g.closePath(); g.stroke();
+      g.fillStyle = '#e8743b'; for (const q of hs.trajet) { g.beginPath(); g.arc((q[0] + .5) * Z, (q[1] + .5) * Z, Z * .15, 0, 7); g.fill(); }
     }
     if (Array.isArray(c.depart)) { g.fillStyle = '#ffd84a'; g.font = 'bold ' + Z * .8 + 'px sans-serif'; g.fillText('★', c.depart[0] * Z + Z * .1, c.depart[1] * Z + Z * .8); }
   }
@@ -143,7 +185,7 @@ PAGES.cartes = async z => {
     const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / zoom), y = Math.floor((e.clientY - r.top) / zoom);
     return dans(x, y) ? [x, y] : null;
   };
-  function choisirIci(x, y) { choisirCase(x, y); appui = {deplacer: choix && ['habitants', 'passages', 'decor', 'maisons'].includes(choix.l), x, y, memo: false}; dessiner(); fiche(); }
+  function choisirIci(x, y) { traceTrajet = false; choisirCase(x, y); appui = {deplacer: choix && ['habitants', 'passages', 'decor', 'maisons'].includes(choix.l), x, y, memo: false}; dessiner(); fiche(); }
   function appuyer(e, cible) {
     if (vue === '3d' && v3d && (outil === 'camera' || e.button === 1 || e.button === 2 || e.shiftKey)) {   // tourner (clic droit), déplacer (Maj, clic du milieu)
       cible.setPointerCapture(e.pointerId);
@@ -152,6 +194,11 @@ PAGES.cartes = async z => {
     }
     const xy = caseDe(e); if (!xy) return; const [x, y] = xy;
     cible.setPointerCapture(e.pointerId);
+    if (traceTrajet && choix && choix.l === 'habitants' && C().habitants[choix.i] && e.button === 0) {   // tracer le trajet de l'habitant choisi
+      memo(); const h = C().habitants[choix.i]; if (!Array.isArray(h.trajet)) h.trajet = [];
+      const der = h.trajet[h.trajet.length - 1]; if (!der || der[0] !== x || der[1] !== y) h.trajet.push([x, y]);
+      ch(); dessiner(); fiche(); return;
+    }
     if (outil === 'choisir' || e.button === 2) { choisirIci(x, y); return; }
     const avant = JSON.stringify(C());
     // le pinceau des hauteurs glisse sur le plan de la première case (sinon la case sous la souris change quand le sol monte)
@@ -184,7 +231,7 @@ PAGES.cartes = async z => {
     vue = v; localStorage.setItem('atelier-vue-cartes', v); zone.innerHTML = ''; survolXY = null;
     if (v === '3d') {
       await formes3dCharger();
-      v3d = carte3d(zone, {carte: C, choix: () => choix, sol: s => SOLC[s] || '#7cc24f'});
+      v3d = carte3d(zone, {carte: C, choix: () => choix, sol: s => SOLC[s] || '#7cc24f', look: lookTriangles});
       if (!v3d) { vue = 'dessus'; zone.append(cv); }
       else {
         zone.style.overflow = 'hidden';
@@ -239,10 +286,100 @@ PAGES.cartes = async z => {
     if (!choix || !C()[choix.l] || !C()[choix.l][choix.i]) { zFiche.append(el('p', {class: 'aide'}, 'Outil « Choisir » ou clic droit sur un élément pour voir sa fiche.')); return; }
     const o = C()[choix.l][choix.i];
     zFiche.append(el('h3', {style: 'margin:.2em 0'}, {habitants: 'Habitant', passages: 'Passage', decor: 'Décor', maisons: 'Bâtiment', entrees: 'Entrée'}[choix.l] + ' (' + o.x + ', ' + o.y + ')'),
-      objet(o, {change: () => { ch(); dessiner(); }, redessiner: fiche}, 0),
+      ['decor', 'maisons', 'habitants'].includes(choix.l) ? ficheTourner(o) : '',
+      choix.l === 'habitants' ? ficheHabitant(o) : '',
+      el('details', {open: choix.l !== 'habitants'}, el('summary', {class: 'aide', style: 'cursor:pointer'}, 'Tous les champs'),
+      objet(o, {change: () => { ch(); dessiner(); }, redessiner: fiche}, 0)),
       el('div', {class: 'outils'}, el('button', {class: 'b gris petit', onclick: () => { memo(); C()[choix.l].splice(choix.i, 1); choix = null; ch(); dessiner(); fiche(); }}, 'Enlever'),
         choix.l === 'habitants' ? el('button', {class: 'b gris petit', onclick: () => { memo(); const c = copie(o); c.x = +o.x + 1; c.id = Math.max(0, ...C().habitants.map(h => h.id || 0)) + 1; C().habitants.push(c); choix = {l: 'habitants', i: C().habitants.length - 1}; ch(); dessiner(); fiche(); }}, 'Dupliquer') : '',
         choix.l === 'passages' && IDX.cartes.some(c => c.id === o.carte) ? el('button', {class: 'b gris petit', onclick: () => choisirCarte(o.carte)}, 'Aller à ' + o.carte) : ''));
+  }
+  // ---------------------------------------------------------------- tourner un décor, un bâtiment, un habitant (« angle » en degrés)
+  const pasAngle = () => choix && choix.l === 'maisons' ? 90 : 45;
+  function tourner(o, sens) {
+    if (!o) return; memo();
+    const a = typeof o.angle === 'number' ? o.angle : choix.l === 'habitants' ? Math.round(habAngle(o) * 180 / Math.PI / 45) * 45 : 0;
+    o.angle = ((a + sens * pasAngle()) % 360 + 360) % 360; ch(); dessiner(); fiche();
+  }
+  function ficheTourner(o) {
+    const a = typeof o.angle === 'number' ? o.angle + '°' : choix.l === 'decor' ? 'au hasard (comme le jeu)' : choix.l === 'maisons' ? '0°' : 'de départ';
+    return el('div', {class: 'outils'}, el('b', {}, 'Sens : '), el('span', {}, a),
+      el('button', {class: 'b gris petit', title: 'Touche R', onclick: () => tourner(o, -1)}, '↺'), el('button', {class: 'b gris petit', title: 'Touche Maj + R', onclick: () => tourner(o, 1)}, '↻'),
+      typeof o.angle === 'number' ? el('button', {class: 'b gris petit', onclick: () => { memo(); delete o.angle; ch(); dessiner(); fiche(); }}, 'Sens de départ') : '',
+      el('span', {class: 'aide'}, choix.l === 'maisons' ? 'quart de tour' : '45° par clic'));
+  }
+  // ---------------------------------------------------------------- un habitant : son type, ce qu'il fait, sa tenue
+  function ficheHabitant(h) {
+    const boite = el('div', {class: 'f-tab'});
+    const special = HAB_SPECIAUX.find(k => h[k] !== undefined && h[k] !== false);
+    const majH = () => { ch(); dessiner(); fiche(); };
+    if (special) { boite.append(el('p', {class: 'aide'}, 'Objet spécial : « ' + special + ' » (ses champs sont plus bas).')); return boite; }
+    // le type
+    const t = habTypeDe(h);
+    boite.append(el('div', {class: 'f-ligne'}, el('label', {}, 'Type'), el('select', {onchange: e => {
+      memo();
+      for (const k of HAB_CHAMPS) delete h[k]; if (HAB_ROLES.includes(h.role)) delete h.role;
+      const def = copie((HAB_TYPES.find(x => x[0] === e.target.value) || [0, 0, {}])[2]);
+      if (e.target.value === 'dresseur' && !def.equipe) def.equipe = ((IDX.animones[0] || {}).id || 'animone') + ':5';
+      Object.assign(h, def);
+      if (['dresseur', 'panneau'].includes(e.target.value)) { delete h.action; delete h.trajet; delete h.rayon; }
+      majH(); }}, ...HAB_TYPES.map(([k, n]) => el('option', {value: k, selected: k === t}, n)))));
+    const champ = (titre, cle, type, aide) => el('div', {class: 'f-ligne'}, el('label', {}, titre), el('div', {},
+      type === 'liste' ? el('input', {type: 'text', value: (h[cle] || []).join(', '), oninput: e => { h[cle] = e.target.value.split(',').map(s => s.trim()).filter(Boolean); ch(); }})
+      : el('input', {type: type === 'nombre' ? 'number' : 'text', list: type === 'objet' ? 'dl-objets' : undefined, value: h[cle] ?? '',
+          oninput: e => { h[cle] = type === 'nombre' ? +e.target.value : e.target.value; ch(); }}),
+      aide ? el('div', {class: 'f-aide'}, aide) : ''));
+    if (t === 'marchand') boite.append(champ('Il vend', 'vend', 'liste', 'Les ids des objets, séparés par des virgules.'));
+    if (t === 'donne') boite.append(champ('Objet donné', 'cadeau', 'objet'), champ('Combien', 'cadeauNombre', 'nombre', 'Une seule fois, après ce qu\'il dit.'));
+    if (t === 'cartes' || t === 'cartes-champion') boite.append(champ('Niveau', 'niveau', 'nombre', 'Son deck est choisi selon son niveau.'), champ('Pièces gagnées', 'argent', 'nombre'));
+    if (t === 'dresseur') boite.append(champ('Équipe', 'equipe', 'texte', '« animone:niveau », séparés par des virgules (ex. pyrenard:12, salamagma:13).'),
+      champ('Pièces gagnées', 'argent', 'nombre'), champ('Vue (cases)', 'vue', 'nombre', 'Il vous voit dans le sens où il est tourné.'));
+    if (t !== 'panneau') boite.append(el('div', {class: 'f-ligne'}, el('label', {}, 'Ce qu\'il dit'), el('textarea', {rows: 2, oninput: e => { h.texte = e.target.value.split('\n').filter(Boolean); ch(); }}, (h.texte || []).join('\n'))));
+    // l'action (les habitants ordinaires seulement : un dresseur garde sa place pour sa vue)
+    if (t !== 'dresseur' && t !== 'panneau') {
+      const a = h.action || 'immobile';
+      boite.append(el('div', {class: 'f-ligne'}, el('label', {}, 'Ce qu\'il fait'), el('div', {},
+        el('select', {onchange: e => { memo(); h.action = e.target.value; if (h.action === 'immobile') delete h.action;
+          if (h.action === 'hasard' && !h.rayon) h.rayon = 3; if (h.action !== 'hasard') delete h.rayon;
+          if (h.action === 'trajet') { if (!Array.isArray(h.trajet) || !h.trajet.length) h.trajet = [[Math.floor(+h.x), Math.floor(+h.y)]]; traceTrajet = true; } else { delete h.trajet; delete h.boucle; traceTrajet = false; }
+          majH(); }}, ...HAB_ACTIONS.map(([k, n]) => el('option', {value: k, selected: k === a}, n))),
+        a === 'hasard' ? el('div', {class: 'outils'}, 'à', el('input', {type: 'number', min: 1, max: 12, value: h.rayon || 3, style: 'width:4em', oninput: e => { h.rayon = Math.max(1, +e.target.value || 1); ch(); }}), 'cases au plus de sa place') : '',
+        a === 'trajet' ? el('div', {}, el('div', {class: 'outils'},
+          el('button', {class: 'b petit' + (traceTrajet ? '' : ' gris'), onclick: () => { traceTrajet = !traceTrajet; fiche(); }}, traceTrajet ? '✓ Clic sur la carte : ajouter un point' : '✎ Ajouter des points'),
+          el('button', {class: 'b gris petit', onclick: () => { memo(); (h.trajet || []).pop(); ch(); dessiner(); fiche(); }}, 'Enlever le dernier'),
+          el('button', {class: 'b gris petit', onclick: () => { memo(); h.trajet = [[Math.floor(+h.x), Math.floor(+h.y)]]; ch(); dessiner(); fiche(); }}, 'Recommencer')),
+          el('label', {}, el('input', {type: 'checkbox', checked: h.boucle !== false, onchange: e => { h.boucle = e.target.checked; ch(); }}), ' en boucle (sinon aller-retour)'),
+          el('div', {class: 'f-aide'}, (h.trajet || []).length + ' point(s) : ' + (h.trajet || []).map(q => '(' + q[0] + ', ' + q[1] + ')').join(' → ') + '. Il marche case par case d\'un point à l\'autre et s\'arrête quand on lui parle.')) : '')));
+    }
+    if (t !== 'panneau') boite.append(ficheTenue(h));
+    return boite;
+  }
+  // la tenue : comme l'onglet Habitants (pnj3d.json), pour cet habitant
+  function ficheTenue(h) {
+    const z = el('details', {}, el('summary', {style: 'cursor:pointer;font-weight:bold;margin:.4em 0'}, '👕 Sa tenue'));
+    if (typeof habFormes !== 'function' || !AP.pieces) { z.append(el('p', {class: 'aide'}, 'Les pièces (apparence3d.json) ne sont pas lisibles.')); return z; }
+    if (h.id === undefined) { z.append(el('p', {class: 'aide'}, 'Il lui faut un « id » pour avoir une tenue.')); return z; }
+    const l = lookDe(h), propre = !!PNJ().habitants[cleHab(h)], parNom = !propre && !!PNJ().noms[h.nom];
+    const complet = () => { const r = {}; for (const k of HAB_PARTIES) { const p = k === 'peau' ? null : habPiece(AP, l, k); r[k] = {piece: k === 'peau' ? '' : p ? p.id : '-', coul: habCoul(AP, l, k)}; } return r; };
+    const ecrireLook = nl => { PNJ().habitants[cleHab(h)] = habTexte(nl); changer('pnj3d.json'); dessiner(); fiche(); };
+    const changerP = (k, quoi, v) => { const nl = complet(); nl[k][quoi] = v; ecrireLook(nl); };
+    z.open = true;
+    z.append(el('p', {class: 'aide'}, propre ? 'Tenue à lui (pnj3d.json, enregistrée avec la carte).' : parNom ? 'Tenue de tous les « ' + h.nom + ' » (onglet Habitants). La changer ici la lui donne à lui seul.' : 'Tenue de départ. Changez une pièce pour lui en donner une.'));
+    for (const k of HAB_PARTIES) {
+      const p = k === 'peau' ? null : habPiece(AP, l, k), c = habCoul(AP, l, k);
+      const pieces = (AP.pieces || []).filter(x => x.partie === k);
+      z.append(el('div', {class: 'f-ligne'}, el('label', {}, HAB_NOMS[k] || k), el('div', {class: 'outils', style: 'margin:0'},
+        k === 'peau' || !pieces.length ? '' : el('select', {onchange: e => changerP(k, 'piece', e.target.value)},
+          HAB_AUCUN[k] ? el('option', {value: '-', selected: !p}, '(aucun)') : '', ...pieces.map(x => el('option', {value: x.id, selected: p && p.id === x.id}, x.nom + (x.verrou ? ' 🔒' : '')))),
+        el('input', {type: 'color', value: c, style: 'width:2.4em;height:1.7em;padding:0;border:none;background:none', onchange: e => changerP(k, 'coul', e.target.value)}))));
+    }
+    z.append(el('div', {class: 'outils'},
+      el('button', {class: 'b gris petit', onclick: () => { const nl = {}; for (const k of HAB_PARTIES) { const cs = (AP.couleurs || {})[k] || ['#888888'], ps = (AP.pieces || []).filter(x => x.partie === k && !x.verrou);
+        let pc = k === 'peau' ? '' : ps.length ? ps[Math.floor(Math.random() * ps.length)].id : '-'; if (HAB_AUCUN[k] && Math.random() < .5) pc = '-';
+        nl[k] = {piece: pc, coul: cs[Math.floor(Math.random() * cs.length)]}; } ecrireLook(nl); }}, '🎲 Au hasard'),
+      propre ? el('button', {class: 'b gris petit', onclick: () => { delete PNJ().habitants[cleHab(h)]; changer('pnj3d.json'); dessiner(); fiche(); }}, 'Tenue de départ') : '',
+      el('a', {class: 'b gris petit', href: '#habitants/' + cleHab(h)}, 'Ouvrir dans Habitants')));
+    return z;
   }
   function reglages() {
     zReg.innerHTML = '';
@@ -267,7 +404,7 @@ PAGES.cartes = async z => {
   const remplirSel = () => { sel.innerHTML = ''; for (const c of IDX.cartes) sel.append(el('option', {value: c.id, selected: c.id === id}, (c.interieur ? '🏠 ' : '') + (c.nom || c.id))); };
   async function choisirCarte(n) {
     if (f && f.change && !confirm('Les changements de ' + C().nom + ' ne sont pas enregistrés. Les oublier ?')) { remplirSel(); return; }
-    if (chemin) delete OUVERTS[chemin];
+    if (chemin) delete OUVERTS[chemin]; traceTrajet = false;
     id = n; chemin = 'cartes/' + id + '.json'; f = await ouvrir(chemin); majEtat();
     for (const k of ['decor', 'maisons', 'habitants', 'passages', 'entrees']) if (!Array.isArray(f.donnees[k])) f.donnees[k] = [];
     if (!f.donnees.decors) f.donnees.decors = {};
@@ -284,6 +421,8 @@ PAGES.cartes = async z => {
     if (ongletCourant !== 'cartes') { document.removeEventListener('keydown', cle); return; }
     if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
     if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); annuler(); } else if ((e.ctrlKey || e.metaKey) && e.key === 'y') { e.preventDefault(); refaire(); }
+    else if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && choix && ['decor', 'maisons', 'habitants'].includes(choix.l)) tourner(C()[choix.l][choix.i], e.shiftKey ? 1 : -1);
+    else if (e.key === 'Escape' && traceTrajet) { traceTrajet = false; fiche(); }
   });
   const dl = (i, l) => { let d = $(i); if (!d) { d = el('datalist', {id: i}); document.body.append(d); } d.innerHTML = l.map(x => `<option value="${esc(x)}">`).join(''); };
   dl('dl-decors', IDX.decors || []); dl('dl-maisons', IDX.maisons || []);

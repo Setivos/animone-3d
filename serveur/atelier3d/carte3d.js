@@ -17,6 +17,12 @@ function hache(x, y, k) {
 const hachef = (x, y, k) => (hache(x, y, k) & 0xffff) / 65535;
 const EAUX = '~mwW';
 const COUL_EAU = {m: '#2f86d8', w: '#5a8a6a', W: '#2a4a6a'};
+// le sens d'un habitant (comme carteCharger) : « angle » en degrés, sinon un dresseur regarde selon « regard », les autres 0,6 rad
+function habAngle(h) {
+  if (typeof h.angle === 'number') return h.angle * Math.PI / 180;
+  if (!h.dresseur) return 0.6;
+  const r = h.regard || 'y+'; return r === 'x+' ? Math.PI / 2 : r === 'x-' ? -Math.PI / 2 : r === 'y-' ? Math.PI : 0;
+}
 let FORMES3D = null;     // {decors: nom -> fiche, meubles: sorte -> fiche} (lus une fois sur le NAS)
 async function formes3dCharger() {
   if (FORMES3D) return FORMES3D;
@@ -75,6 +81,8 @@ function carte3d(zone, o) {
     let T = cle && V.cache[cle]; if (!T) { T = formesTriangles(liste, -1, false); if (cle) V.cache[cle] = T; }
     for (const [a, b, c, col] of T) tri(pt(m, a), pt(m, b), pt(m, c), clair ? col.map(v => Math.min(1, v * .55 + .45)) : col);
   }
+  // des triangles déjà faits (un habitant avec sa tenue : habFormes / habTriangles de habitants.js)
+  function poser(T, m, clair) { for (const [a, b, c, col] of T) tri(pt(m, a), pt(m, b), pt(m, c), clair ? col.map(v => Math.min(1, v * .55 + .45)) : col); }
   const fiche = f => { if (f && f.formes && !f.formes.__cle) f.formes.__cle = (f.nom || f.sorte) + '#' + Math.random(); return f ? f.formes : null; };
   const varier = (col, x, y, k) => { const f = 1 + (hachef(x, y, 7) - .5) * k; return col.map(v => v * f); };
 
@@ -119,12 +127,14 @@ function carte3d(zone, o) {
       if (m) {      // mobilier() : dos au mur le plus proche
         const dh = y, db = H - 1 - y, dg = x, dd = L - 1 - x; let mm = dh, a = 0;
         if (db < mm) { mm = db; a = Math.PI; } if (dg < mm) { mm = dg; a = Math.PI / 2; } if (dd < mm) { mm = dd; a = -Math.PI / 2; }
+        if (typeof d.angle === 'number') a = d.angle * Math.PI / 180;
         formes(fiche(m), mmul(trans(p), rotY(a)), clair); continue;
       }
       const f = ficheDecor(d.type, x, y);
       if (f) {
         let a = f.tourner ? hachef(x, y, 61) * 2 * Math.PI : 0;
         if (f.aligner && !(types[(x - 1) + ',' + y] === d.type || types[(x + 1) + ',' + y] === d.type)) a += Math.PI / 2;
+        if (typeof d.angle === 'number') a = d.angle * Math.PI / 180;      // tourné dans l'éditeur (decorJSONDessiner : DECOR_ANGLE)
         const k = 1 + (hachef(x, y, 62) - .5) * 2 * (+f.varier || 0);
         if (f.surleau) p[1] = 0;
         formes(fiche(f), mmul(trans(p), mmul(rotY(a), ech([k, k, k]))), clair);
@@ -138,7 +148,7 @@ function carte3d(zone, o) {
       const x = Math.floor(+b.x), y = Math.floor(+b.y); if (x < 0 || y < 0 || x >= L || y >= H) continue;
       caseId = idDe(x, y, L);
       const f = F.decors[b.type] || F.decors.maison, p = [x + .5, h(x, y), y + .5];
-      if (f) formes(fiche(f), trans(p), b === sel);
+      if (f) formes(fiche(f), mmul(trans(p), rotY(typeof b.angle === 'number' ? b.angle * Math.PI / 180 : 0)), b === sel);
     }
     // les entrées de grotte
     for (const e of c.entrees || []) {
@@ -153,13 +163,24 @@ function carte3d(zone, o) {
       const p = [+hb.x + .5, h(x, y), +hb.y + .5], clair = hb === sel;
       if (hb.panneau && F.decors.panneau) { formes(fiche(F.decors.panneau), trans(p), clair); continue; }
       if (hb.coffre) { formes([{forme: 'boite', pos: [0, .2, 0], taille: [.3, .2, .22], couleur: '#b87a2a'}, {forme: 'boite', pos: [0, .41, 0], taille: [.31, .03, .23], couleur: '#d9a520'}], trans(p), clair); continue; }
+      const m = mmul(trans(p), rotY(habAngle(hb)));
+      const T = o.look ? o.look(hb) : null;
+      if (T) { poser(T, m, clair); if (hb.dresseur) formes([{forme: 'cylindre', pos: [0, .02, 0], taille: [.42, .03, .42], couleur: '#c8553d'}], trans(p), clair); }
+      else {
       const habit = hb.habit || '#3b5fb0', cheveux = hb.cheveux || '#3a2a1a';
       formes([
         {forme: 'cylindre', pos: [-.09, .16, 0], taille: [.06, .32, .06], couleur: '#3a3340'}, {forme: 'cylindre', pos: [.09, .16, 0], taille: [.06, .32, .06], couleur: '#3a3340'},
         {forme: 'cylindre', pos: [0, .5, 0], taille: [.21, .42, .21], haut: .71, couleur: habit},
         {forme: 'sphere', pos: [0, .98, 0], taille: [.3, .29, .29], couleur: '#f2c9a0'},
         {forme: 'sphere', pos: [0, 1.06, -.04], taille: [.32, .27, .3], couleur: cheveux},
-        ...(hb.dresseur ? [{forme: 'cylindre', pos: [0, .02, 0], taille: [.42, .03, .42], couleur: '#c8553d'}] : [])], trans(p), clair);
+        ...(hb.dresseur ? [{forme: 'cylindre', pos: [0, .02, 0], taille: [.42, .03, .42], couleur: '#c8553d'}] : [])], m, clair);
+      }
+    }
+    // le trajet de l'habitant choisi : un plot orange par point (numérotés par etiquettes())
+    if (sel && ch.l === 'habitants' && Array.isArray(sel.trajet)) for (const q of sel.trajet) {
+      const x = Math.floor(+q[0]), y = Math.floor(+q[1]); if (!(x >= 0 && y >= 0 && x < L && y < H)) continue;
+      caseId = idDe(x, y, L);
+      formes([{forme: 'cylindre', pos: [0, .05, 0], taille: [.3, .05, .3], couleur: '#e8743b'}, {forme: 'cylindre', pos: [0, .35, 0], taille: [.04, .6, .04], couleur: '#e8743b'}], trans([x + .5, h(x, y), y + .5]), false);
     }
     // les passages (bleu) et le départ (étoile jaune) : des marques sur le sol
     for (const ps of c.passages) {
@@ -242,6 +263,8 @@ function carte3d(zone, o) {
       g.font = 'bold ' + t2 + 'px system-ui, sans-serif'; g.lineWidth = 3 * dpr; g.strokeStyle = '#000a'; g.strokeText(t, e[0], e[1]); g.fillStyle = col; g.fillText(t, e[0], e[1]); };
     const vus = new Set();
     for (const p of c.passages) { if (vus.has(p.carte)) continue; vus.add(p.carte); const x = Math.floor(+p.x), y = Math.floor(+p.y); if (x >= 0 && y >= 0 && x < L && y < H) ecrire('→ ' + (p.carte || '?'), [x + .5, hc(x, y) + 1.1, y + .5], '#cfe0ff'); }
+    const ch = o.choix(), sel = ch && ch.l === 'habitants' && c.habitants[ch.i];
+    if (sel && Array.isArray(sel.trajet)) sel.trajet.forEach((q, i) => { const x = Math.floor(+q[0]), y = Math.floor(+q[1]); if (x >= 0 && y >= 0 && x < L && y < H) ecrire(String(i + 1), [x + .5, hc(x, y) + .85, y + .5], '#ffd2b8'); });
     if (V.dist < 28) for (const h of c.habitants) { const x = Math.floor(+h.x), y = Math.floor(+h.y); if (!h.panneau && !h.coffre && x >= 0 && y >= 0 && x < L && y < H) ecrire(h.nom || '?', [+h.x + .5, hc(x, y) + 1.55, +h.y + .5], '#fff'); }
   }
   let rafId = 0;
