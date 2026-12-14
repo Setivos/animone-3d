@@ -172,6 +172,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
   par `apTenueDonner` (médailles, couture de vie.h) ou achat) et `source/garde_robe.h` (après menus2d.h : page `PG_APPARENCE`, menu
   `MN_APPARENCE`). Admin → Modèles 3D → Personnages : `serveur/personnages3d.js`, `/api/admin/apparence*`. Étape 66 du scénario.
+- Apparence des habitants (demande de steve, 2026-12-14) : atelier → Habitants (`serveur/atelier3d/habitants.js`, `/api/admin/atelier/habitants`),
+  `contenu/pnj3d.json` (`habitants` : "<carte>:<id>", `noms` : "<nom>" -> texte de `lookTexte`) ; `pnjApparence` / `pnjSiNomme` (apparence.h)
+  donnent à `Habitant.corps` + `Habitant.jambe` le dessin du héros (`dessinerPersoJ`). Étape 67 du scénario.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

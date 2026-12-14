@@ -30,6 +30,7 @@ static Habitant *cartesHabitant(int id, int x, int z, const char *nom, const cha
     /* une tenue qui se reconnaît : violet (joueur de cartes), or (champion), nuit étoilée (le Grand Maître) */
     h->corps = !strcmp(role, "cartes-maitre") ? construirePerso(couleurHex("#e8e0ff"), couleurHex("#3b2a6b"))
              : champion ? construirePerso(couleurHex("#5a3a1c"), couleurHex("#e0a92a")) : construirePerso(couleurHex("#2b2236"), couleurHex("#8a5ad6"));
+    pnjSiNomme(h);
     h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
     return h;
 }

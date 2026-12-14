@@ -497,6 +497,12 @@ les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).
 
+**Atelier → Habitants (apparence)** (`serveur/atelier3d/habitants.js`) : l'apparence de chaque habitant et dresseur des cartes, comme
+celle du héros (mêmes pièces et couleurs), avec un aperçu 3D qui tourne. On la donne à un habitant (`"<carte>:<id>"`) ou à tous ceux
+du même nom (`noms`, utile pour un personnage présent sur plusieurs cartes). Écrit dans `contenu/pnj3d.json` (au format de `lookTexte`),
+lu par `pnjApparence()` de `source/apparence.h` ; sans rien, un habitant garde les pièces de départ avec les couleurs `cheveux` et
+`habit` de sa carte. Étape 67 du scénario (capture `75-habitants`).
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

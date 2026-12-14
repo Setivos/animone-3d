@@ -1736,6 +1736,32 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 5 && AT.t > .6f) { capture("74c-heros-habille"); ATH.phase = 6; break; }
         if (ATH.phase == 6) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 67: { /* l'apparence des habitants (atelier → Habitants, pnj3d.json) : par habitant ("<carte>:<id>") et par nom */
+        if (ATH.phase == 0) {
+            heureForcee = 14; M.infoT = 0;
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 10.5f);
+            int mr = habitantId(4), n0 = 0, tous = 1;      /* ceux de la carte (pas ceux que le jeu ajoute : joueurs de cartes, marchands, fantômes) */
+            for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].jambe.vbo) tous = 0;
+            verifier(tous, "sans pnj3d.json : chaque habitant a un corps et des jambes (les pièces du héros de départ)");
+            if (mr >= 0) n0 = C.pnj[mr].corps.n;
+            /* ce qu'écrirait l'atelier : Mamie Rose (bourg-trefle:4) en robe et chapeau de paille ; tous les « Archiviste Eloi » à lunettes */
+            if (PNJ_J) cJSON_Delete(PNJ_J);
+            PNJ_J = cJSON_Parse("{\"habitants\":{\"bourg-trefle:4\":\"peau::e0a87a,cheveux:chignon:e2e2e6,haut:robe:b49bff,bas:-:3d4f7a,chaussures:sandales:6b4426,chapeau:paille:d9c08a,accessoire:echarpe:e5544b\"},"
+                                "\"noms\":{\"Archiviste Eloi\":\"cheveux:carre:4a3328,haut:veste:3b4b6b,bas:pantalon:2f3a4a,chaussures:bottes:2f3a4a,chapeau:haut-de-forme:2a2a33,accessoire:lunettes:2a2a33\"}}");
+            PNJ_LU = 1;
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.3f, 10.6f);
+            mr = habitantId(4); int el = habitantId(31);
+            verifier(mr >= 0 && C.pnj[mr].corps.n != n0 && C.pnj[mr].jambe.vbo, "Mamie Rose a l'apparence choisie dans l'atelier");
+            { Look l; pnjLook(&C.pnj[mr], "#000000", "#000000", &l); verifier(lookPiece(&l, AP_CHAPEAU) == apIdx("paille") && lookPiece(&l, AP_BAS) < 0, "son chapeau de paille, sans bas (robe)"); }
+            { Look l; verifier(el >= 0, "l'Archiviste Eloi est là"); if (el >= 0) { pnjLook(&C.pnj[el], "#000000", "#000000", &l);
+              verifier(lookPiece(&l, AP_ACCESSOIRE) == apIdx("lunettes"), "l'apparence par le nom : l'Archiviste Eloi a ses lunettes"); } }
+            { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Archiviste Eloi"); h.id = 999; h.corps = construirePerso(couleurHex("#000000"), couleurHex("#000000"));
+              pnjSiNomme(&h); verifier(h.jambe.vbo != 0, "un habitant ajouté par le jeu prend l'apparence de son nom"); liberer(&h.corps); liberer(&h.jambe); }
+            M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("75-habitants"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
