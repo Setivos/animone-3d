@@ -3,6 +3,10 @@
    Tout est fait de formes simples (cSphere, cTronc, cBoite) assemblées dans les blocs de terrain (carte.h).
    Un nom inconnu reçoit une forme de repli : un rocher s'il bloque, une touffe sinon. */
 
+/* l'angle choisi dans l'éditeur de cartes de l'atelier (« angle » en degrés d'un décor ou d'un bâtiment, demande de steve
+   2026-12-14) ; DECOR_SANS_ANGLE : le décor tourne comme avant (« tourner », « aligner », dos au mur pour un meuble) */
+#define DECOR_SANS_ANGLE -1000.f
+static float DECOR_ANGLE = DECOR_SANS_ANGLE;
 /* le sol : un caractère par nom de tuile (le même tableau que SOL_CAR dans tools/convertir_cartes.py) */
 static int solEau(char c) { return c == '~' || c == 'm' || c == 'w' || c == 'W'; }
 static V3 couleurSolNom(char c) {
@@ -408,6 +412,7 @@ static int mobilier(Constr *c, const char *t, V3 p, int x, int y, int L, int H) 
     if (db < m) { m = db; a = PI; }
     if (dg < m) { m = dg; a = PI / 2; }
     if (dd < m) { m = dd; a = -PI / 2; }
+    if (DECOR_ANGLE > DECOR_SANS_ANGLE) a = DECOR_ANGLE;
     MB = m4mul(m4trans(p), m4rotY(a));
     { cJSON *mj = meubleJSON(t); if (mj) return meubleFormes(c, mj) >= 0; }
     const char *bois = "#a8743e", *fonce = "#6b4426";
@@ -581,6 +586,7 @@ static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y, int l
     cJSON *d = decorJSONIci(t, x, y); if (!d) return 0;
     float a = cJSON_IsTrue(cJSON_GetObjectItem(d, "tourner")) ? hachef(x, y, 61) * 2 * PI : 0;
     if (cJSON_IsTrue(cJSON_GetObjectItem(d, "aligner")) && !lelongX) a += PI / 2;
+    if (DECOR_ANGLE > DECOR_SANS_ANGLE) a = DECOR_ANGLE;
     float k = 1 + (hachef(x, y, 62) - .5f) * 2 * (float)jnum(d, "varier", 0);
     if (cJSON_IsTrue(cJSON_GetObjectItem(d, "surleau"))) p.y = 0;          /* nénuphar, lotus : à la surface de l'eau */
     MB = m4mul(m4trans(p), m4mul(m4rotY(a), m4echelle(v3(k, k, k))));
