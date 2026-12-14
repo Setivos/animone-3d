@@ -1323,6 +1323,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 8 && AT.t > .6f) { capture("61-oeuf"); atLignesFinir(); ATH.phase = 9; AT.t = 0; break; }
         if (ATH.phase == 9) {       /* un câlin à l'Animone qui suit */
             mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.suiv = v3(M.x, M.y, M.z + 1);
+            NBRI = 0;               /* les points brillants changent chaque jour : l'un d'eux devant nous prendrait le A */
             int a0 = P.equipe[0].ami; P.equipe[0].calinJour = 0;
             IN.a = 1; mondeMaj(1.f / 60); IN.a = 0;
             verifier(V.calin && V.calinQui == 0, "A devant l'Animone qui suit : un câlin");
