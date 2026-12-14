@@ -1689,9 +1689,9 @@ static int autotestMaj(float dt) {
             for (int k = 0; k < AP_N; k++) verifier(APNC[k] >= 6, AP_CLE[k]);
             memset(&P.look, 0, sizeof P.look);
             verifier(lookPiece(&P.look, AP_CHEVEUX) == apIdx("courts") && lookPiece(&P.look, AP_CHAPEAU) < 0 && lookPiece(&P.look, AP_CHAUSSURES) == apIdx("chaussures"), "le héros de départ : cheveux courts, sans chapeau");
-            joueurMaillage(); int avant = JOUEUR_C.n;
+            joueurMaillage(); int avant = JOUEUR.c.n;
             snprintf(P.look.piece[AP_CHAPEAU], 24, "casquette"); snprintf(P.look.piece[AP_ACCESSOIRE], 24, "sac-a-dos"); P.look.coul[AP_CHAPEAU] = APC[AP_CHAPEAU][2];
-            joueurMaillage(); verifier(JOUEUR_C.n > avant, "une casquette et un sac à dos : le héros change");
+            joueurMaillage(); verifier(JOUEUR.c.n > avant, "une casquette et un sac à dos : le héros change");
             /* les tenues fermées : par une médaille, par son nom d'Animone 2D, en les achetant */
             int oreilles = apIdx("oreilles"), bandeau = apIdx("bandeau"), bottes = apTenueTrouver("bas:Bottes"), kimono = apTenueTrouver("haut:Kimono");
             verifier(oreilles >= 0 && !apLibre(oreilles), "les oreilles de chat sont fermées au début");
@@ -1717,7 +1717,7 @@ static int autotestMaj(float dt) {
               verifier(!memcmp(&P.look, &copie.look, sizeof P.look), "l'apparence est gardée dans la sauvegarde"); P = copie; }
             { Look r, l2; char t1[400], t2[400]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
               verifier(!strcmp(t1, t2) && strstr(t1, "chapeau:magicien:") && strstr(t1, "bas:-:"), "l'apparence envoyée aux autres joueurs se relit");
-              const Mesh *mc, *mj; verifier(apMaillageDe(t1, &mc, &mj) && mc->n > 0 && mj->n > 0, "un autre joueur se dessine avec son apparence"); }
+              const PersoM *pm = apMaillageDe(t1); verifier(pm && pm->c.n > 0 && pm->j.n > 0 && pm->b[0].n > 0, "un autre joueur se dessine avec son apparence"); }
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .4f) { capture("74a-mon-apparence"); ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) {       /* une autre tenue, la ligne d'une pièce fermée */
@@ -1756,9 +1756,9 @@ static int autotestMaj(float dt) {
             heureForcee = 14; M.infoT = 0;
             C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 10.5f);
             int mr = habitantId(4), n0 = 0, tous = 1;      /* ceux de la carte (pas ceux que le jeu ajoute : joueurs de cartes, marchands, fantômes) */
-            for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].jambe.vbo) tous = 0;
+            for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].pm.c.vbo) tous = 0;
             verifier(tous, "sans pnj3d.json : chaque habitant a un corps et des jambes (les pièces du héros de départ)");
-            if (mr >= 0) n0 = C.pnj[mr].corps.n;
+            if (mr >= 0) n0 = C.pnj[mr].pm.c.n;
             /* ce qu'écrirait l'atelier : Mamie Rose (bourg-trefle:4) en robe et chapeau de paille ; tous les « Archiviste Eloi » à lunettes */
             if (PNJ_J) cJSON_Delete(PNJ_J);
             PNJ_J = cJSON_Parse("{\"habitants\":{\"bourg-trefle:4\":\"peau::e0a87a,cheveux:chignon:e2e2e6,haut:robe:b49bff,bas:-:3d4f7a,chaussures:sandales:6b4426,chapeau:paille:d9c08a,accessoire:echarpe:e5544b\"},"
@@ -1766,12 +1766,12 @@ static int autotestMaj(float dt) {
             PNJ_LU = 1;
             C.id[0] = 0; mondeEntrer("bourg-trefle", 14.3f, 10.6f);
             mr = habitantId(4); int el = habitantId(31);
-            verifier(mr >= 0 && C.pnj[mr].corps.n != n0 && C.pnj[mr].jambe.vbo, "Mamie Rose a l'apparence choisie dans l'atelier");
+            verifier(mr >= 0 && C.pnj[mr].pm.c.n != n0 && C.pnj[mr].pm.c.vbo, "Mamie Rose a l'apparence choisie dans l'atelier");
             { Look l; pnjLook(&C.pnj[mr], "#000000", "#000000", &l); verifier(lookPiece(&l, AP_CHAPEAU) == apIdx("paille") && lookPiece(&l, AP_BAS) < 0, "son chapeau de paille, sans bas (robe)"); }
             { Look l; verifier(el >= 0, "l'Archiviste Eloi est là"); if (el >= 0) { pnjLook(&C.pnj[el], "#000000", "#000000", &l);
               verifier(lookPiece(&l, AP_ACCESSOIRE) == apIdx("lunettes"), "l'apparence par le nom : l'Archiviste Eloi a ses lunettes"); } }
             { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Archiviste Eloi"); h.id = 999; h.corps = construirePerso(couleurHex("#000000"), couleurHex("#000000"));
-              pnjSiNomme(&h); verifier(h.jambe.vbo != 0, "un habitant ajouté par le jeu prend l'apparence de son nom"); liberer(&h.corps); liberer(&h.jambe); }
+              pnjSiNomme(&h); verifier(h.pm.c.vbo != 0, "un habitant ajouté par le jeu prend l'apparence de son nom"); liberer(&h.corps); persoLiberer(&h.pm); }
             M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("75-habitants"); ATH.phase = 2; break; }
@@ -1833,21 +1833,50 @@ static int autotestMaj(float dt) {
             memset(&P.look, 0, sizeof P.look);
             verifier(lookPiece(&P.look, AP_VISAGE) == apIdx("rond") && lookPiece(&P.look, AP_YEUX) == apIdx("ronds") && lookPiece(&P.look, AP_NEZ) < 0
                      && lookPiece(&P.look, AP_JOUES) == apIdx("roses"), "au départ : visage rond, yeux ronds, pas de nez, des rougeurs (comme avant)");
-            joueurMaillage(); int n0 = JOUEUR_C.n;
-            snprintf(P.look.piece[AP_NEZ], 24, "nez-rond"); joueurMaillage(); verifier(JOUEUR_C.n > n0, "un nez rond : le héros change");
-            int n1 = JOUEUR_C.n; snprintf(P.look.piece[AP_JOUES], 24, "rousseur"); P.look.coul[AP_JOUES] = APC[AP_JOUES][4];
-            joueurMaillage(); verifier(JOUEUR_C.n != n1, "des taches de rousseur");
+            joueurMaillage(); int n0 = JOUEUR.c.n;
+            snprintf(P.look.piece[AP_NEZ], 24, "nez-rond"); joueurMaillage(); verifier(JOUEUR.c.n > n0, "un nez rond : le héros change");
+            int n1 = JOUEUR.c.n; snprintf(P.look.piece[AP_JOUES], 24, "rousseur"); P.look.coul[AP_JOUES] = APC[AP_JOUES][4];
+            joueurMaillage(); verifier(JOUEUR.c.n != n1, "des taches de rousseur");
             snprintf(P.look.piece[AP_YEUX], 24, "grands"); P.look.coul[AP_YEUX] = APC[AP_YEUX][1]; snprintf(P.look.piece[AP_VISAGE], 24, "menton");
             snprintf(P.look.piece[AP_CHEVEUX], 24, "couettes"); P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][3];
             { Look r, l2; char t1[400], t2[400]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
               verifier(!strcmp(t1, t2) && strstr(t1, "yeux:grands:") && strstr(t1, "nez:nez-rond:"), "le visage part avec l'apparence (autres joueurs, habitants)"); }
             { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Essai"); pnjApparence(&h, "#6b3b1f", "#4f7d3c");
-              Look l; pnjLook(&h, "#6b3b1f", "#4f7d3c", &l); verifier(h.jambe.vbo && lookPiece(&l, AP_YEUX) == apIdx("ronds"), "un habitant a le visage de départ");
-              liberer(&h.corps); liberer(&h.jambe); }
+              Look l; pnjLook(&h, "#6b3b1f", "#4f7d3c", &l); verifier(h.pm.c.vbo && lookPiece(&l, AP_YEUX) == apIdx("ronds"), "un habitant a le visage de départ");
+              liberer(&h.corps); persoLiberer(&h.pm); }
             grOuvrir(); MN.sel = 2 * AP_YEUX - 1; MN.premier = 0;
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .4f) { capture("76-visage"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { MN.page = PG_AUCUNE; P = garde; heureForcee = -1; ATH.phase = 0; suivante(); }
+        break; }
+    case 71: { /* la taille des personnages (Mon apparence → Taille, atelier → Habitants) et les bras qui bougent en marchant */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.infoT = 0; apCharger();
+            { Look l; memset(&l, 0, sizeof l); char t[600]; lookTexte(&l, t, sizeof t);
+              verifier(lookEchelle(&l) == 1 && !strstr(t, "taille"), "sans taille : 100 %, rien de plus dans le texte");
+              lookLire(&l, "peau::e0a87a,taille:65"); lookTexte(&l, t, sizeof t);
+              verifier(fabsf(lookEchelle(&l) - .65f) < 1e-3f && strstr(t, "taille:65"), "taille:65 : un enfant (lu et réécrit)");
+              lookLire(&l, "taille:10"); verifier(lookTaillePct(&l) == AP_TAILLE_MIN, "une taille trop petite est ramenée au minimum"); }
+            memset(&P.look, 0, sizeof P.look);
+            grOuvrir(); MN.sel = GR_TAILLE; memset(&IN, 0, sizeof IN); IN.gauche = 1; grPageMaj(0); memset(&IN, 0, sizeof IN);
+            verifier(lookTaillePct(&P.look) == 95, "Mon apparence → Taille : gauche = 5 % de moins");
+            joueurMaillage(); verifier(fabsf(JOUEUR.e - .95f) < 1e-3f, "le héros est dessiné plus petit");
+            verifier(JOUEUR.b[0].n > 0 && JOUEUR.b[1].n > 0 && JOUEUR.c.n > 0, "les bras sont à part du corps (ils bougent en marchant)");
+            MN.page = PG_AUCUNE; P.look.taille = 0;
+            if (PNJ_J) cJSON_Delete(PNJ_J);
+            PNJ_J = cJSON_Parse("{\"habitants\":{\"bourg-trefle:4\":\"cheveux:couettes:e5b94a,haut:t-shirt:e5544b,bas:short:3d4f7a,taille:62\"}}"); PNJ_LU = 1;
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.3f, 10.6f);
+            int mr = habitantId(4);
+            verifier(mr >= 0 && fabsf(C.pnj[mr].pm.e - .62f) < 1e-3f && C.pnj[mr].pm.b[0].n > 0, "un habitant enfant (taille 62 %, atelier → Habitants)");
+            if (mr >= 0) atDevant(&C.pnj[mr]);
+            CAMERA.cran = 0; atCamLibre();
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1) {         /* marcher vers l'enfant (il bloque) : les jambes et les bras bougent sur place */
+            float d = M.angle - M.camAngle; IN.mx = sinf(d); IN.my = cosf(d);    /* droit devant (le sens de monde.h) */
+            if (AT.t > .45f) { verifier(M.marche > 0, "le héros marche"); capture("77-taille-bras"); ATH.phase = 2; }
+            break; }
+        if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; P = garde; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

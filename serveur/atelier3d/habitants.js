@@ -13,13 +13,31 @@ const HAB_AUCUN = {bas: 1, chapeau: 1, accessoire: 1, nez: 1, joues: 1};
 function habLire(t) {
   const l = {};
   for (const s of String(t || '').split(',')) {
-    const [k, p, c] = s.split(':'); if (!HAB_PARTIES.includes(k)) continue;
+    const [k, p, c] = s.split(':');
+    if (k === 'taille') { const v = parseInt(p, 10); if (v) l.taille = Math.max(HAB_TAILLE_MIN, Math.min(HAB_TAILLE_MAX, v)); continue; }
+    if (!HAB_PARTIES.includes(k)) continue;
     l[k] = {piece: p || '', coul: c && /^[0-9a-f]{6}$/i.test(c) ? '#' + c.toLowerCase() : ''};
   }
   return l;
 }
 function habTexte(l) {
-  return HAB_PARTIES.filter(k => l[k]).map(k => k + ':' + (k === 'peau' ? '' : l[k].piece || '') + ':' + (l[k].coul ? l[k].coul.slice(1) : '')).join(',');
+  const t = HAB_PARTIES.filter(k => l[k]).map(k => k + ':' + (k === 'peau' ? '' : l[k].piece || '') + ':' + (l[k].coul ? l[k].coul.slice(1) : ''));
+  if (l.taille && l.taille !== 100) t.push('taille:' + l.taille);
+  return t.join(',');
+}
+// la taille (en %, comme lookEchelle de apparence.h) : 55 = un petit enfant, 100 = un adulte, 130 = un géant
+const HAB_TAILLE_MIN = 55, HAB_TAILLE_MAX = 130;
+function habTaille(l) { return l && l.taille ? l.taille : 100; }
+// la ligne « Taille » d'une fiche (onglet Habitants, et « Sa tenue » de l'éditeur de cartes) ; change(v) reçoit la nouvelle taille
+function habTailleChamp(l, change) {
+  const t = habTaille(l), vu = el('b', {style: 'min-width:3.5em;display:inline-block'}, t + ' %');
+  const nom = v => v <= 65 ? 'petit enfant' : v <= 85 ? 'enfant' : v < 95 ? 'ado' : v <= 105 ? 'adulte' : 'grand';
+  vu.textContent = t + ' % (' + nom(t) + ')';
+  return el('div', {class: 'f-ligne'}, el('label', {}, 'Taille'), el('div', {class: 'outils', style: 'margin:0;align-items:center'},
+    el('input', {type: 'range', min: HAB_TAILLE_MIN, max: HAB_TAILLE_MAX, step: 5, value: t, style: 'width:11em',
+      oninput: e => { vu.textContent = e.target.value + ' % (' + nom(+e.target.value) + ')'; }, onchange: e => change(+e.target.value)}), vu,
+    el('button', {class: 'b gris petit', onclick: () => change(70)}, 'Enfant'),
+    el('button', {class: 'b gris petit', onclick: () => change(100)}, 'Adulte')));
 }
 
 // ---------------------------------------------------------------- les formes en triangles (comme cSphere / cTronc / cBoite / cPrisme de rendu.h)
@@ -109,6 +127,8 @@ function habFormes(AP, l) {
   poser(corps ? corps.formes : HAB_CORPS_ANCIEN, 'peau');
   if (!PIECES.some(x => x.partie === 'visage')) poser(HAB_VISAGE_ANCIEN, 'peau');
   for (const k of HAB_PARTIES.slice(1)) { const p = habPiece(AP, l, k); if (p) poser(p.formes, k); }
+  const e = habTaille(l) / 100;            // toute la personne, depuis les pieds (m4echelle de dessinerPersoM)
+  if (e !== 1) for (const g of out) { g.pos = g.pos.map(v => v * e); g.taille = (g.taille || [.1, .1, .1]).map(v => v * e); }
   return out;
 }
 
@@ -216,10 +236,11 @@ PAGES.habitants = async z => {
   function complet(l) {
     const r = {};
     for (const k of HAB_PARTIES) { const p = k === 'peau' ? null : piece(l, k); r[k] = {piece: k === 'peau' ? '' : p ? p.id : '-', coul: coul(l, k)}; }
+    if (l.taille) r.taille = l.taille;
     return r;
   }
   function changerPartie(k, quoi, v) {
-    const l = complet(lookDe(sel)); l[k][quoi] = v;
+    const l = complet(lookDe(sel)); if (k === 'taille') l.taille = v; else l[k][quoi] = v;
     ecrire(l, source(sel) || 'habitant');
   }
   function auHasard() {
@@ -230,6 +251,7 @@ PAGES.habitants = async z => {
       if (HAB_AUCUN[k] && Math.random() < (k === 'bas' ? .15 : .55)) p = '-';
       l[k] = {piece: p, coul: c[Math.floor(Math.random() * c.length)]};
     }
+    const t0 = lookDe(sel).taille; if (t0) l.taille = t0;      // le hasard garde la taille
     ecrire(l, source(sel) || 'habitant');
   }
   let pressePapier = '';
@@ -257,6 +279,7 @@ PAGES.habitants = async z => {
         'Apparence de départ : les pièces du héros de départ, avec les couleurs de la carte. Changez une pièce ou une couleur pour lui en donner une.'),
       el('div', {class: 'outils'}, 'Changer l\'apparence de :', radio('habitant', 'cet habitant seulement'), radio('nom', 'tous les « ' + sel.nom + ' » (' + n + ')', false)),
       ...HAB_PARTIES.map(partie),
+      habTailleChamp(l, v => changerPartie('taille', '', v)),
       el('div', {class: 'outils'},
         el('button', {class: 'b gris petit', onclick: auHasard}, '🎲 Au hasard'),
         el('button', {class: 'b gris petit', onclick: () => { pressePapier = habTexte(complet(l)); dire('Apparence copiée.', true); }}, 'Copier'),

@@ -168,13 +168,17 @@ function pjChamp3(nom, titre, v, pas, min, max) {
   return `<div class="m3-l"><b>${titre}</b>` + ['x', 'y', 'z'].map((a, k) => `<label>${a}<input type="number" step="${pas}" min="${min}" max="${max}" data-c="${nom}" data-k="${k}" value="${(v || [0, 0, 0])[k]}">` +
     `<input type="range" step="${pas}" min="${min}" max="${max}" data-c="${nom}" data-k="${k}" value="${(v || [0, 0, 0])[k]}"></label>`).join('') + '</div>';
 }
+// une forme sur un bras (elle tourne avec lui en marchant) : comme apSurBras de source/apparence.h
+function pjSurBras(s) { return typeof s.bras === 'boolean' ? s.bras : Math.abs(s.pos[0]) >= .19 && s.pos[1] >= .38 && s.pos[1] <= .62; }
 function pjFiche() {
   const s = PJ.formes[PJ.sel], z = $('pj-fiche');
   if (!s) { z.innerHTML = '<p class="leg">Choisis une forme (elle s\'éclaire dans l\'aperçu), ou ajoutes-en une. Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1 (yeux à z = 0,27). « Sur la jambe » : la forme est posée sur chaque jambe, dans le repère de la hanche (y = 0 : la hanche, y = −0,35 : le sol).</p>'; return; }
   const cyl = s.forme === 'cylindre' || s.forme === 'cone', perso = s.couleur[0] === '#';
   z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="pj-forme">${PJ.FORMES.map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
       <label><input type="checkbox" id="pj-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label>
-      <label><input type="checkbox" id="pj-jambe"${s.jambe ? ' checked' : ''}> sur la jambe</label></div>
+      <label><input type="checkbox" id="pj-jambe"${s.jambe ? ' checked' : ''}> sur la jambe</label>
+      ${s.jambe ? '' : `<label title="Une forme sur un bras bouge avec lui quand on marche. Sans choix : à hauteur des bras (y de 0,38 à 0,62) et sur le côté (x ≥ 0,19 ou ≤ −0,19).">
+        <input type="checkbox" id="pj-bras"${pjSurBras(s) ? ' checked' : ''}> sur le bras${typeof s.bras === 'boolean' ? '' : ' (deviné)'}</label>`}</div>
     <div class="m3-l"><b>Couleur</b><select id="pj-cmode">${PJ.jetons.map(t => `<option value="${t}"${t === s.couleur ? ' selected' : ''}>${t === 'teinte' ? 'la couleur choisie (teinte)' : t === 'teinte-sombre' ? 'la couleur choisie, plus sombre' : t === 'teinte-claire' ? 'la couleur choisie, plus claire' : 'la couleur : ' + PJ_NOMS[t]}</option>`).join('')}
       <option value="#"${perso ? ' selected' : ''}>une couleur fixe</option></select>${perso ? `<input type="color" id="pj-coul" value="${esc(s.couleur)}">` : ''}</div>
     ${pjChamp3('pos', 'Place', s.pos, 0.005, -1.5, 2)}${pjChamp3('taille', (s.forme === 'boite' || s.forme === 'prisme') ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1)}${pjChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
@@ -188,6 +192,7 @@ function pjFiche() {
   $('pj-jambe').onchange = e => maj(() => {       // on garde la place à l'écran : on passe d'un repère à l'autre
     if (e.target.checked) { s.jambe = true; s.pos = [Math.abs(s.pos[0]) > .05 ? s.pos[0] - Math.sign(s.pos[0]) * .09 : s.pos[0], s.pos[1] - .32, s.pos[2]]; }
     else { delete s.jambe; s.pos = [s.pos[0], s.pos[1] + .32, s.pos[2]]; } pjFiche(); });
+  if ($('pj-bras')) $('pj-bras').onchange = e => maj(() => { s.bras = e.target.checked; pjFiche(); });
   $('pj-cmode').onchange = e => maj(() => { s.couleur = e.target.value === '#' ? pjCouleur(s.couleur, PJ.fiche.partie) : e.target.value; pjFiche(); });
   if ($('pj-coul')) { $('pj-coul').oninput = e => { if (!$('pj-coul')._m) { pjMemo(); $('pj-coul')._m = 1; } s.couleur = e.target.value; pjFormesListe(); pjGlMaj(); };
     $('pj-coul').onchange = () => { $('pj-coul')._m = 0; }; }
