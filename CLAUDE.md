@@ -112,6 +112,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Jetons d'Exploit : `jetonsGagner` aux missions, au raid, aux gardiens de la tour ; macros `BTQ_J…` déclarées en tête de succes.h) et
   marchand ambulant (rôle « ambulant », une carte par jour) ; posés par `boutiquesPlacer` dans `carteCharger` ; prix et monnaie de la
   page Boutique par `btqPrix` / `btqJeton` (menus.h). `boutiques.json` copié en entier par `copier_histoire.py`.
+- Boîte noire et santé (comme Animone 2D) : `source/sante.h` (après boutiques.h) : `santeInit` / `santeApresSynchro` / `santeImage`
+  (main.c), plantage → `<données>/plantage.txt` (signaux sur PC/Android, `__libnx_exception_handler` sur Switch : « jeu+0x… » à lire
+  avec addr2line sur l'elf de la même Release), envoyé au lancement suivant ; bilans toutes les 5 min. NAS : `/api/jeu/sante_rapport`,
+  `sante_plantage` (sans partie), `donnees/sante.json`, lu par `/api/admin/sante`. `ANIMONE_PLANTER=<n>` : un vrai plantage (essais).
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

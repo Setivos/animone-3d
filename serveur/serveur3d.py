@@ -502,12 +502,58 @@ def _nombre(v, a, b, defaut=0.0):
     return max(a, min(b, v)) if v == v else defaut
 
 
+# --- la santé du jeu (source/sante.h) : les bilans (images par seconde, à-coups…) et les plantages, vus dans l'admin
+_sante = {'etat': None}
+
+
+def sante_etat():
+    if _sante['etat'] is None:
+        try:
+            with open(os.path.join(DONNEES, 'sante.json'), encoding='utf-8') as f:
+                _sante['etat'] = json.load(f)
+        except (OSError, ValueError):
+            _sante['etat'] = {}
+        for k, v in (('appareils', {}), ('plantages', [])):
+            _sante['etat'].setdefault(k, v)
+    return _sante['etat']
+
+
+def sante_recevoir(sorte, d):
+    st = sante_etat(); maintenant = int(time.time())
+    app = re.sub(r'[^a-z0-9]', '', str(d.get('appareil', '')))[:20] or 'inconnu'
+    base = {'appareil': app, 'plateforme': str(d.get('plateforme', '?'))[:12], 'version': int(_nombre(d.get('version'), 0, 10 ** 6)), 't': maintenant}
+    if sorte == 'plantage':
+        st['plantages'] = (st['plantages'] + [dict(base, rapport=str(d.get('rapport', ''))[:4000])])[-60:]
+        journal('Plantage reçu (%s, %s, version %d)' % (base['plateforme'], app, base['version']))
+    else:
+        r = dict(base)
+        for k in ('fps', 'fpsLent'):
+            r[k] = round(_nombre(d.get(k), 0, 1000), 1)
+        for k in ('acoups', 'pire', 'images', 'duree', 'demarrage', 'synchro'):
+            r[k] = int(_nombre(d.get(k), 0, 10 ** 9))
+        for k in ('joueur', 'quand', 'carte'):
+            r[k] = str(d.get(k, ''))[:40]
+        a = st['appareils'].setdefault(app, {'plateforme': base['plateforme'], 'bilans': []})
+        a.update({'plateforme': base['plateforme'], 'version': base['version'], 'vu': maintenant, 'joueur': r['joueur']})
+        a['bilans'] = (a['bilans'] + [r])[-48:]
+        for k in [k for k, v in st['appareils'].items() if maintenant - v.get('vu', 0) > 30 * 86400]:
+            del st['appareils'][k]
+    os.makedirs(DONNEES, exist_ok=True)
+    c = os.path.join(DONNEES, 'sante.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(st, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+    return {'ok': 1}
+
+
 def jeu_api(quoi, d):
     """Les demandes du jeu (POST /api/jeu/<quoi>, corps JSON) ; renvoie un dict, ou lève JeuErreur (message pour le joueur)."""
     maintenant = time.time()
     with _jeu_verrou:
         for k in [k for k, v in _presence.items() if maintenant - v['t'] > PRESENCE_DUREE]:
             del _presence[k]
+        if quoi in ('sante_rapport', 'sante_plantage'):     # la santé du jeu et la boîte noire (source/sante.h), sans partie
+            return sante_recevoir(quoi[6:], d)
         if quoi == 'parties':
             ps = parties_toutes()
             return {'parties': sorted((_resume(k, v) for k, v in ps.items()), key=lambda r: -r['vu'])}
@@ -2579,6 +2625,9 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(admin_etat())
             if quoi == 'fichiers':
                 return self._json({'fichiers': contenu_liste()})
+            if quoi == 'sante':
+                with _jeu_verrou:
+                    return self._json(sante_etat())
             if quoi == 'deconnexion':
                 for morceau in (self.headers.get('Cookie') or '').split(';'):
                     k, _, v = morceau.strip().partition('=')

@@ -45,6 +45,7 @@
 #include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */
 #include "cartes.h"        /* le Duel dans le monde 3D : joueurs de cartes, menu, boutiques */
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
+#include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
@@ -115,7 +116,8 @@ int main(int argc, char **argv) {
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1;
     renduInit(); imageInit(); texteInit();
-    nasSynchro(AUTOTEST ? NULL : nasEcran); nasVerifierVersion();
+    santeInit();
+    { Uint32 t0 = SDL_GetTicks(); nasSynchro(AUTOTEST ? NULL : nasEcran); nasVerifierVersion(); santeApresSynchro(SDL_GetTicks() - t0); }
     carteInit(); effetsInit(); histoireInit(); contenuCharger(); optionsCharger();
     if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
     cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
@@ -136,6 +138,7 @@ int main(int argc, char **argv) {
         float dt = (float)(maint - avant) / SDL_GetPerformanceFrequency(); avant = maint;
         if (dt > 0.05f || AUTOTEST) dt = AUTOTEST ? 1 / 30.f : 0.05f;
         TEMPS += dt; images++;
+        { float vraiDt = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); santeImage(AUTOTEST ? 0 : vraiDt); }
         { float vrai = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); avant0 = maint; if (vrai > 0) IPS = IPS ? IPS * 0.9f + 0.1f / vrai : 1 / vrai; }
         STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS); IMAGE_NO++;
         if (AUTOTEST && autotestMaj(dt)) break;
