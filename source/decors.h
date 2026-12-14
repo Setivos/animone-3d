@@ -371,7 +371,8 @@ static void mPieds(Constr *c, float lx, float lz, float h, const char *col) {
 /* ---- les meubles en formes simples : contenu/meubles3d.json (page d'admin → Meubles 3D, la copie du NAS d'abord) ----
    « formes » : boite (taille = demi-côtés), sphere (taille = rayons), cylindre / cone (taille = rayon, hauteur, rayon ;
    « bas » / « haut » : rayons du bas et du haut, 1 = le rayon), pos, rot (degrés, Z·Y·X comme les Animones), couleur, lum (0 à 1 :
-   brille), miroir (une copie en x → −x), seg (côtés d'un cylindre), prisme (toit, tente : taille = demi-côtés, arête en haut le long de z). Face à +z, posé sur y = 0.
+   brille), miroir (une copie en x → −x), seg (côtés d'un cylindre), prisme (toit, tente : taille = demi-côtés, arête en haut le long de z),
+   texture (contenu/textures/<nom>.png, textures.h) et rep (répétitions par mètre). « glb » : un modèle fait dans Blender, en plus des formes. Face à +z, posé sur y = 0.
    Une sorte absente du fichier garde le dessin écrit plus bas (mobilier), une sorte inconnue partout est une caisse (maison.h). */
 static cJSON *MEUBLES_J; static int MEUBLES_LU, MEUBLES_C;      /* MEUBLES_C : le dessin écrit en C (tests) */
 static cJSON *meubleJSON(const char *sorte) {
@@ -380,9 +381,35 @@ static cJSON *meubleJSON(const char *sorte) {
     cJSON *it; cJSON_ArrayForEach(it, cJSON_GetObjectItem(MEUBLES_J, "meubles")) if (!strcmp(jstr(it, "sorte", ""), sorte)) return it;
     return NULL;
 }
+/* un modèle .glb (fait dans Blender, importé par la page d'admin : « glb » d'un meuble ou d'un décor), ajouté à c par la
+   matrice m ; ses sommets sont gardés en mémoire (lus une fois). Renvoie 0 s'il n'est pas lisible. */
+typedef struct { char nom[96]; Constr c; } GlbGarde;
+static GlbGarde GLBG[48]; static int GLBGN;
+static int glbAjouter(Constr *c, const char *nom, M4 m) {
+    GlbGarde *k = NULL;
+    for (int i = 0; i < GLBGN; i++) if (!strcmp(GLBG[i].nom, nom)) k = &GLBG[i];
+    if (!k) {
+        if (GLBGN >= 48 || !P3) return 0;
+        k = &GLBG[GLBGN++]; memset(k, 0, sizeof *k); snprintf(k->nom, sizeof k->nom, "%s", nom);
+        float t = CTEX; CTEX = -1; glbLireModele(nom, &k->c); CTEX = t;
+    }
+    if (!k->c.n) return 0;
+    float *col = COL_NOTE ? (float *)malloc(sizeof(float) * 3 * k->c.n) : NULL;     /* les collisions : l'empreinte du .glb (rendu.h) */
+    for (int i = 0; i < k->c.n; i++) {
+        const float *d = k->c.v + (size_t)i * VF;
+        if (col) { V3 q = m4point(m, v3(d[0], d[1], d[2])); col[i * 3] = q.x; col[i * 3 + 1] = q.y; col[i * 3 + 2] = q.z; }
+        V3 n = vnorm(v3(m.m[0] * d[3] + m.m[4] * d[4] + m.m[8] * d[5], m.m[1] * d[3] + m.m[5] * d[4] + m.m[9] * d[5], m.m[2] * d[3] + m.m[6] * d[4] + m.m[10] * d[5]));
+        cPointT(c, m4point(m, v3(d[0], d[1], d[2])), n, v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]);
+    }
+    if (col) { colNoterSommets(col, k->c.n, m4point(m, v3(0, 0, 0))); free(col); }
+    return k->c.n / 3;
+}
 static int meubleFormes(Constr *c, cJSON *m) {
     cJSON *f; int n = 0;
+    const char *glb = jstr(m, "glb", "");
+    if (glb[0] && !CREC && glbAjouter(c, glb, MB)) n++;
     cJSON_ArrayForEach(f, cJSON_GetObjectItem(m, "formes")) {
+        texForme(f);
         const char *forme = jstr(f, "forme", "boite");
         V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
         V3 col = couleurHex(jstr(f, "couleur", "#888888")); float lum = (float)jnum(f, "lum", 0);
@@ -398,6 +425,7 @@ static int meubleFormes(Constr *c, cJSON *m) {
             n++;
         }
     }
+    texFin();
     return n;
 }
 /* toutes les sortes dessinées par mobilier() (pour l'export) */

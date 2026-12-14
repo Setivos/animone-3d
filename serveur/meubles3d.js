@@ -15,12 +15,7 @@ const MB_TEINTES = {standard: [1, 1, 1], noel: [1.12, .86, .86], asie: [1.08, .9
 function mbGlInit(cv) {
   const gl = cv.getContext('webgl', {preserveDrawingBuffer: true, antialias: true});
   if (!gl) { cv.replaceWith(Object.assign(document.createElement('p'), {textContent: 'Ce navigateur ne sait pas faire de WebGL : pas d\'aperçu.'})); return; }
-  const vs = 'attribute vec3 p; attribute vec3 n; attribute vec3 c; uniform mat4 mvp; varying vec3 vc;' +
-             'void main(){ vec3 l = normalize(vec3(0.4, 0.8, 0.6)); float d = max(dot(normalize(n), l), 0.0);' +
-             ' vc = c * (0.45 + 0.6 * d); gl_Position = mvp * vec4(p, 1.0); }';
-  const fs = 'precision mediump float; varying vec3 vc; void main(){ gl_FragColor = vec4(min(vc, 1.0), 1.0); }';
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  const pr = apProgramme(gl, true);
   MB.gl = gl; MB.prog = pr; MB.buf = gl.createBuffer(); MB.sol = gl.createBuffer();
   // le sol : la case du meuble (1 m) en clair, les cases voisines plus foncées ; un carreau = 25 cm
   const s = [];
@@ -29,7 +24,8 @@ function mbGlInit(cv) {
     const c = dedans ? (f ? [.95, .91, .84] : [.89, .84, .76]) : (f ? [.8, .76, .7] : [.74, .7, .64]), a = i * .25, b = j * .25;
     for (const [x, z] of [[a, b], [a, b + .25], [a + .25, b + .25], [a, b], [a + .25, b + .25], [a + .25, b]]) s.push(x, 0, z, 0, 1, 0, ...c);
   }
-  gl.bindBuffer(gl.ARRAY_BUFFER, MB.sol); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s), gl.STATIC_DRAW); MB.nsol = s.length / 9;
+  gl.bindBuffer(gl.ARRAY_BUFFER, MB.sol); gl.bufferData(gl.ARRAY_BUFFER, apSol(s), gl.STATIC_DRAW); MB.nsol = s.length / 9;
+  TEX3D.abonnes.push(() => mbGlDessiner());
 }
 function mbTeinte(hex) {
   const t = MB_TEINTES[MB.style] || [1, 1, 1], c = hexRGB(hex);
@@ -38,12 +34,9 @@ function mbTeinte(hex) {
 function mbGlMaj() {
   if (!MB.gl) return;
   const vue = MB.formes.map(f => Object.assign({}, f, {couleur: mbTeinte(f.couleur)}));
-  const T = formesTriangles(vue, MB.sel, false), v = new Float32Array(T.length * 27); let k = 0;
-  for (const [a, b, c, col] of T) {
-    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-    for (const p of [a, b, c]) { v.set(p, k); v.set(n, k + 3); v.set(col, k + 6); k += 9; }
-  }
+  let T = formesTriangles(vue, MB.sel, false);
+  if (MB.glbT) T = MB.glbT.concat(T);              // le modèle .glb importé (Blender), sous les formes
+  const v = apSommets(T);
   MB.gl.bindBuffer(MB.gl.ARRAY_BUFFER, MB.buf); MB.gl.bufferData(MB.gl.ARRAY_BUFFER, v, MB.gl.DYNAMIC_DRAW); MB.n = T.length * 3;
   $('mb-tris').textContent = T.length + ' triangles (aperçu)';
   mbGlDessiner();
@@ -55,11 +48,8 @@ function mbGlDessiner() {
   gl.clearColor(1, 0.98, 0.94, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const c = MB.cible, oeil = [c[0] + Math.sin(MB.yaw) * Math.cos(MB.pitch) * MB.dist, c[1] + Math.sin(MB.pitch) * MB.dist, c[2] + Math.cos(MB.yaw) * Math.cos(MB.pitch) * MB.dist];
   const vp = mmul(perspective(0.75, cv.width / cv.height, 0.05, 50), regarder(oeil, c));
-  gl.useProgram(MB.prog); gl.uniformMatrix4fv(gl.getUniformLocation(MB.prog, 'mvp'), false, vp);
-  const lier = (buf) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    for (const [nom, off] of [['p', 0], ['n', 12], ['c', 24]]) { const l = gl.getAttribLocation(MB.prog, nom); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, off); } };
-  lier(MB.sol); gl.drawArrays(gl.TRIANGLES, 0, MB.nsol);
-  lier(MB.buf); gl.drawArrays(gl.TRIANGLES, 0, MB.n);
+  apDessiner(gl, MB.prog, MB.sol, MB.nsol, vp);
+  apDessiner(gl, MB.prog, MB.buf, MB.n, vp);
 }
 function mbSouris(cv) {
   let bas = null;
@@ -116,6 +106,7 @@ async function meubleOuvrir(sorte, force) {
   const j = DEC() ? mbDecor(await api('decor', {nom: sorte})) : await api('meuble', {sorte}), l = MB.liste.find(m => m.sorte === sorte) || {objets: [], cartes: []};
   MB.fiche = j; MB.version = j.version; MB.formes = JSON.parse(JSON.stringify(j.formes || [])); MB.objets = JSON.parse(JSON.stringify(l.objets));
   MB.vendu = l.vendu; MB.sel = -1; MB.hist = []; MB.futur = []; MB.change = false;
+  await mbGlbPrendre(j.glb || '');
   if (DEC()) {   // la caméra s'éloigne pour un grand décor (bâtiment : 3 x 3 cases)
     let h = 0.5, r = 0.5;
     for (const s of MB.formes) { const p = s.pos || [0, 0, 0], t = s.taille || [.1, .1, .1];
@@ -145,7 +136,7 @@ function mbObjets() {
 function mbTout() { mbFormesListe(); mbFiche(); mbGlMaj(); mbEtat(); }
 function mbFormesListe() {
   $('mb-formes').innerHTML = MB.formes.map((s, i) => `<div class="m3-f${i === MB.sel ? ' sel' : ''}" data-i="${i}">
-    <span class="pastille" style="background:${esc(s.couleur)}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.miroir ? ' ×2' : ''}${s.lum ? ' · brille' : ''}</span></div>`).join('');
+    <span class="pastille" style="background:${esc(s.couleur)}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.miroir ? ' ×2' : ''}${s.lum ? ' · brille' : ''}${s.texture ? ' · ' + esc(s.texture) : ''}</span></div>`).join('');
   document.querySelectorAll('#mb-formes .m3-f').forEach(e => e.onclick = () => { MB.sel = +e.dataset.i === MB.sel ? -1 : +e.dataset.i; mbFormesListe(); mbFiche(); mbGlMaj(); });
   $('mb-nb').textContent = MB.formes.length + ' formes';
 }
@@ -163,12 +154,14 @@ function mbFiche() {
       <label><input type="checkbox" id="mb-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label></div>
     ${mbChamp3('pos', 'Place', s.pos, 0.005, DEC() ? -2.5 : -1, DEC() ? 2.5 : 1)}${mbChamp3('taille', (s.forme === 'boite' || s.forme === 'prisme') ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, DEC() ? 2.5 : 1.5)}${mbChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
     <div class="m3-l"><b>Brille</b><input type="range" id="mb-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'} (lampes, feu, verre)</span></div>
+    ${texChamp(s, 'mb', () => mbFiche())}
     ${cyl ? `<div class="m3-l"><b>Rayon du bas</b><input type="number" id="mb-bas" min="0" max="2" step="0.05" value="${s.bas ?? 1}">
       <b>du haut</b><input type="number" id="mb-haut" min="0" max="2" step="0.05" value="${s.haut ?? (s.forme === 'cone' ? 0 : 1)}">
       <b>Côtés</b><input type="number" id="mb-seg" min="3" max="32" step="1" value="${s.seg || 8}"></div>` : ''}
     ${sph ? `<div class="m3-l"><b>Côtés</b><input type="number" id="mb-seg" min="3" max="32" step="1" value="${s.seg || 8}">
       <b>Étages</b><input type="number" id="mb-lat" min="2" max="16" step="1" value="${s.lat || 5}"><span class="leg">(plus = plus rond, plus de triangles)</span></div>` : ''}`;
   const maj = f => { mbMemo(); f(); mbFormesListe(); mbGlMaj(); };
+  texBrancher(s, 'mb', maj, () => mbFiche());
   $('mb-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; delete s.lat; mbFiche(); });
   $('mb-coul').oninput = e => { if (!$('mb-coul')._m) { mbMemo(); $('mb-coul')._m = 1; } s.couleur = e.target.value; mbFormesListe(); mbGlMaj(); };
   $('mb-coul').onchange = () => { $('mb-coul')._m = 0; };
@@ -187,6 +180,26 @@ function mbFiche() {
   });
 }
 
+// ---------------------------------------------------------------- le modèle .glb importé (Blender)
+// Envoyé dans decors3d/<nom>.glb ou meubles3d/<sorte>.glb (« envoyer » du Contenu), puis noté dans « glb » à l'enregistrement.
+const mbGlbChemin = () => (DEC() ? 'decors3d/' : 'meubles3d/') + MB.fiche.sorte.replace('@', '-') + '.glb';
+async function mbGlbPrendre(chemin) {
+  MB.glb = chemin; MB.glbT = null;
+  if (chemin) try { MB.glbT = await glbCharger(chemin); } catch (e) { toast(chemin + ' : ' + e.message); }
+  $('mb-glb').textContent = chemin ? chemin + (MB.glbT ? ' (' + MB.glbT.length + ' triangles)' : ' (illisible)') : 'aucun';
+  $('mb-glb-enlever').disabled = !chemin;
+}
+async function mbGlbImporter(f) {
+  if (f.size > 8 << 20) throw new Error('Fichier trop gros (8 Mo au plus) : simplifie le modèle dans Blender (Décimer).');
+  const buf = await f.arrayBuffer(), chemin = mbGlbChemin();
+  const T = glbTriangles(buf, chemin + '@' + Date.now());           // lisible ? (lève une erreur claire sinon ; nouvelle clé : images neuves)
+  if (T.length > 20000) throw new Error(T.length + ' triangles : c\'est trop pour la Switch (20 000 au plus, 2 000 conseillés pour un décor répété).');
+  await api('envoyer?chemin=' + encodeURIComponent(chemin), buf, true);
+  GLB3D[chemin] = Promise.resolve(T); await mbGlbPrendre(chemin); MB.change = true; mbEtat(); mbGlMaj();
+  let b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const t of T) for (const p of t.slice(0, 3)) for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], p[k]); b[k + 3] = Math.max(b[k + 3], p[k]); }
+  toast('Importé : ' + T.length + ' triangles, ' + (b[3] - b[0]).toFixed(2) + ' × ' + (b[4] - b[1]).toFixed(2) + ' × ' + (b[5] - b[2]).toFixed(2) + ' m. Enregistre pour l\'utiliser dans le jeu.');
+}
+
 // ---------------------------------------------------------------- les boutons
 function mbBoutons() {
   $('mb-chercher').oninput = e => { MB.filtre = e.target.value; meublesListe(); };
@@ -197,7 +210,7 @@ function mbBoutons() {
   $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-traversable').onchange = $('mb-aligner').onchange = $('mb-varier').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-ajouter').onclick = () => { mbMemo(); MB.formes.push({forme: 'boite', pos: [0, 0.3, 0], taille: [0.1, 0.1, 0.1], couleur: '#a8743e'}); MB.sel = MB.formes.length - 1; mbTout(); };
   $('mb-dupliquer').onclick = () => { if (MB.sel < 0) return; mbMemo(); const c = JSON.parse(JSON.stringify(MB.formes[MB.sel])); c.pos[0] += 0.05; MB.formes.splice(MB.sel + 1, 0, c); MB.sel++; mbTout(); };
-  $('mb-enlever').onclick = () => { if (MB.sel < 0 || MB.formes.length <= 1) return; mbMemo(); MB.formes.splice(MB.sel, 1); MB.sel = Math.min(MB.sel, MB.formes.length - 1); mbTout(); };
+  $('mb-enlever').onclick = () => { if (MB.sel < 0 || MB.formes.length <= (MB.glb ? 0 : 1)) return; mbMemo(); MB.formes.splice(MB.sel, 1); MB.sel = Math.min(MB.sel, MB.formes.length - 1); mbTout(); };
   $('mb-monter').onclick = () => { const i = MB.sel; if (i < 1) return; mbMemo(); [MB.formes[i - 1], MB.formes[i]] = [MB.formes[i], MB.formes[i - 1]]; MB.sel--; mbTout(); };
   $('mb-descendre').onclick = () => { const i = MB.sel; if (i < 0 || i >= MB.formes.length - 1) return; mbMemo(); [MB.formes[i + 1], MB.formes[i]] = [MB.formes[i], MB.formes[i + 1]]; MB.sel++; mbTout(); };
   $('mb-annuler').onclick = mbAnnuler; $('mb-refaire').onclick = mbRefaire;
@@ -205,11 +218,11 @@ function mbBoutons() {
   $('mb-cote').onclick = () => { MB.yaw = Math.PI / 2; MB.pitch = 0.1; mbGlDessiner(); };
   $('mb-dessus').onclick = () => { MB.yaw = 0; MB.pitch = 1.35; mbGlDessiner(); };
   $('mb-json').onclick = () => { const t = prompt('Les formes en JSON (copier, ou coller d\'autres formes) :', JSON.stringify(MB.formes));
-    if (t && t !== JSON.stringify(MB.formes)) { try { const m = JSON.parse(t); if (!Array.isArray(m) || !m.length) throw 0; mbMemo(); MB.formes = m; MB.sel = -1; mbTout(); } catch (e) { toast('JSON mal écrit.'); } } };
+    if (t && t !== JSON.stringify(MB.formes)) { try { const m = JSON.parse(t); if (!Array.isArray(m) || (!m.length && !MB.glb)) throw 0; mbMemo(); MB.formes = m; MB.sel = -1; mbTout(); } catch (e) { toast('JSON mal écrit.'); } } };
   $('mb-enregistrer').onclick = () => agir($('mb-enregistrer'), async () => {
-    const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: MB.formes,
+    const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: MB.formes, glb: MB.glb,
                                                  tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, traversable: $('mb-traversable').checked, aligner: $('mb-aligner').checked, varier: +$('mb-varier').value || 0})
-      : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: MB.formes, objets: MB.objets,
+      : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: MB.formes, glb: MB.glb, objets: MB.objets,
                                     vendu: MB.objets.length ? $('mb-vendu').checked : undefined});
     MB.version = r.version; MB.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
     await meublesCharger(MB.fiche.sorte);
@@ -241,6 +254,13 @@ function mbBoutons() {
     $('mb-n-id').value = $('mb-n-nom').value = ''; MB.change = false; await meublesCharger(r.sorte || r.nom);
     toast(DEC() ? 'Décor créé : à poser dans une carte avec l\'atelier (Cartes → Décor).' : 'Meuble créé : on peut maintenant changer ses formes.');
   });
+  $('mb-glb-importer').onclick = () => $('mb-glb-fichier').click();
+  $('mb-glb-fichier').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) agir($('mb-glb-importer'), () => mbGlbImporter(f)); };
+  $('mb-glb-enlever').onclick = async () => {
+    if (!MB.glb) return;
+    if (!MB.formes.length) { toast('Ajoute d\'abord au moins une forme : sinon il ne resterait rien.'); return; }
+    await mbGlbPrendre(''); MB.change = true; mbEtat(); mbGlMaj(); toast('Le .glb n\'est plus utilisé (enregistre pour le garder ainsi).');
+  };
   document.addEventListener('keydown', e => {
     if ($('p-meubles').classList.contains('cache') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
     if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); mbAnnuler(); }

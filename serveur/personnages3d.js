@@ -47,19 +47,15 @@ function pjCorps() {
 function pjGlInit(cv) {
   const gl = cv.getContext('webgl', {preserveDrawingBuffer: true, antialias: true});
   if (!gl) { cv.replaceWith(Object.assign(document.createElement('p'), {textContent: 'Ce navigateur ne sait pas faire de WebGL : pas d\'aperçu.'})); return; }
-  const vs = 'attribute vec3 p; attribute vec3 n; attribute vec3 c; uniform mat4 mvp; varying vec3 vc;' +
-             'void main(){ vec3 l = normalize(vec3(0.4, 0.8, 0.6)); float d = max(dot(normalize(n), l), 0.0);' +
-             ' vc = c * (0.45 + 0.6 * d); gl_Position = mvp * vec4(p, 1.0); }';
-  const fs = 'precision mediump float; varying vec3 vc; void main(){ gl_FragColor = vec4(min(vc, 1.0), 1.0); }';
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  const pr = apProgramme(gl, true);
   PJ.gl = gl; PJ.prog = pr; PJ.buf = gl.createBuffer(); PJ.sol = gl.createBuffer();
   const s = [];
   for (let i = -4; i < 4; i++) for (let j = -4; j < 4; j++) {
     const c = (i + j) & 1 ? [.9, .87, .8] : [.84, .8, .72], a = i * .25, b = j * .25;
     for (const [x, z] of [[a, b], [a, b + .25], [a + .25, b + .25], [a, b], [a + .25, b + .25], [a + .25, b]]) s.push(x, 0, z, 0, 1, 0, ...c);
   }
-  gl.bindBuffer(gl.ARRAY_BUFFER, PJ.sol); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s), gl.STATIC_DRAW); PJ.nsol = s.length / 9;
+  gl.bindBuffer(gl.ARRAY_BUFFER, PJ.sol); gl.bufferData(gl.ARRAY_BUFFER, apSol(s), gl.STATIC_DRAW); PJ.nsol = s.length / 9;
+  TEX3D.abonnes.push(() => pjGlDessiner());
 }
 function pjGlMaj() {
   if (!PJ.gl) return;
@@ -71,12 +67,7 @@ function pjGlMaj() {
     const id = PJ.essai[k]; const p = id && PJ.cache[id];
     if (p) vue = vue.concat(pjConcret(p.formes || [], k, -1));
   }
-  const T = formesTriangles(vue, -1, false), v = new Float32Array(T.length * 27); let k = 0;
-  for (const [a, b, c, col] of T) {
-    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-    for (const p of [a, b, c]) { v.set(p, k); v.set(n, k + 3); v.set(col, k + 6); k += 9; }
-  }
+  const T = formesTriangles(vue, -1, false), v = apSommets(T);
   PJ.gl.bindBuffer(PJ.gl.ARRAY_BUFFER, PJ.buf); PJ.gl.bufferData(PJ.gl.ARRAY_BUFFER, v, PJ.gl.DYNAMIC_DRAW); PJ.n = T.length * 3;
   $('pj-tris').textContent = T.length + ' triangles (héros entier)';
   pjGlDessiner();
@@ -88,11 +79,8 @@ function pjGlDessiner() {
   gl.clearColor(1, 0.98, 0.94, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const c = PJ.cible, oeil = [c[0] + Math.sin(PJ.yaw) * Math.cos(PJ.pitch) * PJ.dist, c[1] + Math.sin(PJ.pitch) * PJ.dist, c[2] + Math.cos(PJ.yaw) * Math.cos(PJ.pitch) * PJ.dist];
   const vp = mmul(perspective(0.75, cv.width / cv.height, 0.05, 50), regarder(oeil, c));
-  gl.useProgram(PJ.prog); gl.uniformMatrix4fv(gl.getUniformLocation(PJ.prog, 'mvp'), false, vp);
-  const lier = buf => { gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    for (const [nom, off] of [['p', 0], ['n', 12], ['c', 24]]) { const l = gl.getAttribLocation(PJ.prog, nom); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, off); } };
-  lier(PJ.sol); gl.drawArrays(gl.TRIANGLES, 0, PJ.nsol);
-  lier(PJ.buf); gl.drawArrays(gl.TRIANGLES, 0, PJ.n);
+  apDessiner(gl, PJ.prog, PJ.sol, PJ.nsol, vp);
+  apDessiner(gl, PJ.prog, PJ.buf, PJ.n, vp);
 }
 function pjSouris(cv) {
   let bas = null;
@@ -183,10 +171,12 @@ function pjFiche() {
       <option value="#"${perso ? ' selected' : ''}>une couleur fixe</option></select>${perso ? `<input type="color" id="pj-coul" value="${esc(s.couleur)}">` : ''}</div>
     ${pjChamp3('pos', 'Place', s.pos, 0.005, -1.5, 2)}${pjChamp3('taille', (s.forme === 'boite' || s.forme === 'prisme') ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1)}${pjChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
     <div class="m3-l"><b>Brille</b><input type="range" id="pj-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'}</span></div>
+    ${texChamp(s, 'pj', () => pjFiche())}
     ${cyl ? `<div class="m3-l"><b>Rayon du bas</b><input type="number" id="pj-bas" min="0" max="2" step="0.05" value="${s.bas ?? 1}">
       <b>du haut</b><input type="number" id="pj-haut" min="0" max="2" step="0.05" value="${s.haut ?? (s.forme === 'cone' ? 0 : 1)}">
       <b>Côtés</b><input type="number" id="pj-seg" min="3" max="32" step="1" value="${s.seg || 8}"></div>` : ''}`;
   const maj = f => { pjMemo(); f(); pjFormesListe(); pjGlMaj(); };
+  texBrancher(s, 'pj', maj, () => pjFiche());
   $('pj-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; pjFiche(); });
   $('pj-miroir').onchange = e => maj(() => { if (e.target.checked) s.miroir = true; else delete s.miroir; });
   $('pj-jambe').onchange = e => maj(() => {       // on garde la place à l'écran : on passe d'un repère à l'autre

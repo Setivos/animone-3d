@@ -38,8 +38,15 @@ th { color:var(--doux); font-weight:500; }
 code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
 .cache { display:none !important; }
 main.large { max-width:1400px; }
-#p-modeles .m3, #p-meubles .m3, #p-persos .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
-@media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3, #p-persos .m3 { grid-template-columns:1fr; } }
+#p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
+@media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3 { grid-template-columns:1fr; } }
+.tx-grille { display:grid; grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:.4em; max-height:430px; overflow:auto; }
+.tx-c { border:2px solid transparent; border-radius:.4em; padding:2px; text-align:center; font-size:.75em; cursor:pointer; word-break:break-all; }
+.tx-c.sel { border-color:var(--accent, #e8743b); } .tx-c img { width:56px; height:56px; image-rendering:pixelated; display:block; margin:auto; background:repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/12px 12px; }
+.tx-zone { display:flex; gap:1em; flex-wrap:wrap; } #tx-toile { width:512px; height:512px; max-width:100%; image-rendering:pixelated; cursor:crosshair; touch-action:none; }
+#tx-rep, #tx-cube { width:192px; height:192px; image-rendering:pixelated; border:1px solid var(--bord); }
+.tx-p { width:22px; height:22px; border-radius:4px; border:1px solid #0003; cursor:pointer; }
+.tx-mini { width:22px; height:22px; image-rendering:pixelated; vertical-align:middle; border:1px solid #0002; }
 #mb-liste { width:100%; height:360px; }
 #mb-vue, #pj-vue { width:100%; height:520px; border-radius:.6em; background:#fff8ec; touch-action:none; cursor:grab; display:block; }
 #mb-formes { max-height:220px; overflow:auto; border:1px solid var(--bord); border-radius:.4em; }
@@ -143,7 +150,7 @@ main.large { max-width:1400px; }
 
   <section id="p-modeles" class="cache">
     <div class="ligne sous3d"><button class="b petit" data-sous="modeles">Animones</button><button class="b petit gris" data-sous="meubles">Meubles</button>
-      <button class="b petit gris" data-sous="decors">Décors des cartes</button><button class="b petit gris" data-sous="persos">Personnages</button></div>
+      <button class="b petit gris" data-sous="decors">Décors des cartes</button><button class="b petit gris" data-sous="persos">Personnages</button><button class="b petit gris" data-sous="textures">Textures</button></div>
     <div class="m3">
       <div class="carte"><h2>Animones</h2>
         <input type="text" id="m3-chercher" placeholder="Chercher (nom, numéro)">
@@ -177,7 +184,7 @@ main.large { max-width:1400px; }
 
   <section id="p-meubles" class="cache">
     <div class="ligne sous3d"><button class="b petit" data-sous="modeles">Animones</button><button class="b petit gris" data-sous="meubles">Meubles</button>
-      <button class="b petit gris" data-sous="decors">Décors des cartes</button><button class="b petit gris" data-sous="persos">Personnages</button></div>
+      <button class="b petit gris" data-sous="decors">Décors des cartes</button><button class="b petit gris" data-sous="persos">Personnages</button><button class="b petit gris" data-sous="textures">Textures</button></div>
     <div class="m3">
       <div>
         <div class="carte"><h2 id="mb-liste-titre">Meubles</h2>
@@ -216,7 +223,13 @@ main.large { max-width:1400px; }
           <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-traversable"> traversable (sinon on bute contre ses formes)</label></div>
           <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-aligner"> suit ses voisins (barrière : fait le long de x, tourné quand les voisins sont en haut ou en bas)</label></div>
           <div class="m3-l mb-decor"><b>Taille au hasard ±</b><input type="number" id="mb-varier" min="0" max="0.5" step="0.05" style="width:5em">
-            <span class="leg">(0,15 = ± 15 %)</span></div></div>
+            <span class="leg">(0,15 = ± 15 %)</span></div>
+          <div class="m3-l"><b>Modèle Blender</b><span id="mb-glb" class="leg">aucun</span>
+            <button class="b gris petit" id="mb-glb-importer">Importer un .glb</button><button class="b gris petit" id="mb-glb-enlever">Enlever le .glb</button>
+            <input type="file" id="mb-glb-fichier" accept=".glb" class="cache"></div>
+          <p class="leg">Dans Blender : Fichier → Exporter → glTF 2.0, format « glTF Binary (.glb) ». 1 unité = 1 mètre, posé sur le sol (z = 0 dans Blender),
+            l'avant (vue de face de Blender) regarde vers +z ici. Couleurs, couleurs des sommets et textures (images dans le .glb) sont gardées ;
+            les formes de la liste s'ajoutent par-dessus (on peut les enlever toutes).</p></div>
         <div class="carte"><h2>Formes</h2>
           <div class="ligne"><b id="mb-nb"></b><button class="b petit" id="mb-ajouter">+ Forme</button><button class="b gris petit" id="mb-dupliquer">Dupliquer</button>
             <button class="b gris petit" id="mb-enlever">Enlever</button><button class="b gris petit" id="mb-monter">↑</button><button class="b gris petit" id="mb-descendre">↓</button></div>
@@ -237,7 +250,7 @@ main.large { max-width:1400px; }
 
   <section id="p-persos" class="cache">
     <div class="ligne sous3d"><button class="b petit gris" data-sous="modeles">Animones</button><button class="b petit gris" data-sous="meubles">Meubles</button>
-      <button class="b petit gris" data-sous="decors">Décors des cartes</button><button class="b petit" data-sous="persos">Personnages</button></div>
+      <button class="b petit gris" data-sous="decors">Décors des cartes</button><button class="b petit" data-sous="persos">Personnages</button><button class="b petit gris" data-sous="textures">Textures</button></div>
     <div class="m3">
       <div>
         <div class="carte"><h2>Pièces</h2>
@@ -285,6 +298,54 @@ main.large { max-width:1400px; }
             <button class="b gris petit" id="pj-remettre">Remettre comme dans la Release</button>
             <button class="b gris petit" id="pj-supprimer" style="color:var(--rouge)">Supprimer cette pièce</button></div>
           <p class="leg">Les consoles prennent les changements au prochain lancement (<code>apparence3d.json</code>, gardé aux mises à jour ; chaque version est aussi dans l'historique de l'atelier).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="p-textures" class="cache">
+    <div class="ligne sous3d"><button class="b petit gris" data-sous="modeles">Animones</button><button class="b petit gris" data-sous="meubles">Meubles</button>
+      <button class="b petit gris" data-sous="decors">Décors des cartes</button><button class="b petit gris" data-sous="persos">Personnages</button><button class="b petit" data-sous="textures">Textures</button></div>
+    <div class="m3">
+      <div>
+        <div class="carte"><h2>Textures</h2>
+          <div id="tx-liste" class="tx-grille"></div>
+          <p class="leg">✎ : changée sur le NAS · ★ : ajoutée sur le NAS. Une texture se pose sur une forme (Animones, meubles, décors, personnages : « Texture » dans la fiche de la forme).</p></div>
+        <div class="carte"><h2>Nouvelle texture</h2>
+          <div class="ligne"><input type="text" id="tx-n-nom" placeholder="Nom (ex. bois-clair)"></div>
+          <div class="m3-l"><b>Taille</b><select id="tx-n-taille"><option>16</option><option>32</option><option selected>64</option><option>128</option></select>
+            <b>Fond</b><input type="color" id="tx-n-coul" value="#c9925a"></div>
+          <div class="m3-l"><b>Copiée de</b><select id="tx-n-depuis"></select></div>
+          <div class="ligne"><button class="b" id="tx-creer">Créer</button></div>
+          <div class="ligne"><label class="b gris petit">Importer une image (PNG, JPEG)…<input type="file" id="tx-importer" accept="image/png,image/jpeg,image/webp" class="cache"></label></div>
+          <p class="leg">Une image importée est réduite à 128 x 128 au plus (le jeu range chaque texture dans une case de 128 px). Pour qu'elle se répète sans couture, ses bords doivent se raccorder.</p></div>
+      </div>
+      <div class="carte"><h2 id="tx-titre">Choisis une texture</h2>
+        <div class="tx-zone"><canvas id="tx-toile" width="512" height="512"></canvas>
+          <div><p class="leg">Répétée (3 x 3) :</p><canvas id="tx-rep" width="192" height="192"></canvas>
+            <p class="leg">Sur un cube :</p><canvas id="tx-cube" width="192" height="192"></canvas></div></div>
+        <div class="m3-l"><b>Outil</b>
+          <label><input type="radio" name="tx-outil" value="crayon" checked> crayon</label>
+          <label><input type="radio" name="tx-outil" value="seau"> pot de peinture</label>
+          <label><input type="radio" name="tx-outil" value="pipette"> pipette</label>
+          <label><input type="radio" name="tx-outil" value="gomme"> gomme (transparent)</label>
+          <b>Pinceau</b><select id="tx-pinceau"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>
+          <b>Couleur</b><input type="color" id="tx-coul" value="#7a4a26"></div>
+        <div class="m3-l" id="tx-palette"></div>
+        <div class="m3-l"><label><input type="checkbox" id="tx-grille" checked> grille</label>
+          <label><input type="checkbox" id="tx-bord"> peindre en boucle (les bords se raccordent)</label>
+          <button class="b gris petit" id="tx-bruit">Grain</button><button class="b gris petit" id="tx-eclaircir">Plus clair</button>
+          <button class="b gris petit" id="tx-assombrir">Plus sombre</button><button class="b gris petit" id="tx-teinter">Teinter avec la couleur</button>
+          <button class="b gris petit" id="tx-miroirh">Retourner ↔</button><button class="b gris petit" id="tx-decaler">Décaler d'une demi-image</button></div>
+        <p class="leg">Clic : peindre · clic droit : pipette · Ctrl+Z / Ctrl+Y : annuler / refaire. « Décaler » montre les raccords au milieu pour les corriger.</p>
+      </div>
+      <div>
+        <div class="carte"><h2>Texture</h2>
+          <p id="tx-info" class="leg"></p>
+          <div class="ligne"><button class="b" id="tx-enregistrer">Enregistrer sur le NAS</button> <button class="b gris petit" id="tx-annuler">↶ Annuler</button> <button class="b gris petit" id="tx-refaire">↷ Refaire</button></div>
+          <div class="ligne"><button class="b gris petit" id="tx-telecharger">Télécharger le PNG</button>
+            <label class="b gris petit">Remplacer par une image…<input type="file" id="tx-remplacer" accept="image/png,image/jpeg,image/webp" class="cache"></label></div>
+          <div class="ligne"><button class="b gris petit" id="tx-remettre">Remettre comme dans la Release</button> <button class="b gris petit" id="tx-supprimer">Supprimer</button></div>
+          <p class="leg" id="tx-utilise"></p></div>
       </div>
     </div>
   </section>
@@ -364,7 +425,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => page(b.da
 // Modèles 3D a trois sous-pages : les Animones (p-modeles), les meubles et les décors des cartes (p-meubles, meubles3d.js)
 let sous3d = 'meubles';
 document.querySelectorAll('[data-sous]').forEach(b => b.onclick = () => { const q = b.dataset.sous;
-  if (q == 'meubles' || q == 'decors') sous3d = q; page(q == 'modeles' || q == 'persos' ? q : 'meubles'); });
+  if (q == 'meubles' || q == 'decors') sous3d = q; page(q == 'modeles' || q == 'persos' || q == 'textures' ? q : 'meubles'); });
 function page(p) {
   if (p == 'decors') { sous3d = 'decors'; p = 'meubles'; }
   if (!$('p-' + p)) p = 'etat';
@@ -372,10 +433,11 @@ function page(p) {
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
   location.hash = p;
   if (p == 'contenu') chargerFichiers();
-  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos');
+  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures');
   if (p == 'modeles') modelesCharger().catch(e => toast(e.message));
   if (p == 'meubles') meublesCharger(null, sous3d == 'decors' ? 'decors' : 'meubles').catch(e => toast(e.message));
-  document.querySelectorAll('nav button').forEach(b => { if (b.dataset.p == 'modeles' && (p == 'meubles' || p == 'persos')) b.classList.add('actif'); });
+  document.querySelectorAll('nav button').forEach(b => { if (b.dataset.p == 'modeles' && (p == 'meubles' || p == 'persos' || p == 'textures')) b.classList.add('actif'); });
+  if (p == 'textures') texturesCharger().catch(e => toast(e.message));
   document.querySelectorAll('[data-sous]').forEach(b => b.classList.toggle('gris', b.dataset.sous != (p == 'meubles' ? sous3d : p)));
   if (p == 'meubles') location.hash = sous3d;
   if (p == 'persos') personnagesCharger().catch(e => toast(e.message));
@@ -491,5 +553,6 @@ demarrer();
 <script src="/admin/modeles3d.js"></script>
 <script src="/admin/meubles3d.js"></script>
 <script src="/admin/personnages3d.js"></script>
+<script src="/admin/textures3d.js"></script>
 </body>
 </html>

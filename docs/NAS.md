@@ -27,6 +27,8 @@ rangé dans le jeu).
 - **Modèles 3D → Meubles** : changer les formes des meubles (maisons et intérieurs) avec un aperçu 3D, leur nom, leur prix, leur vente à la
   boutique ; en créer un nouveau, en supprimer un (`meubles3d.json`, `objets.json`, `cartes/boutique.json`).
 - **Modèles 3D → Décors des cartes** : pareil pour les arbres, rochers, fleurs, champignons, lanternes… et les bâtiments des cartes (`decors3d.json`).
+- **Modèles 3D → Textures** : créer, importer et peindre les textures (`textures/*.png`), puis les poser sur les formes (« Texture » dans la
+  fiche d'une forme des Animones, meubles, décors, personnages). Meubles et décors : **Importer un .glb** fait dans Blender (glTF Binary).
 - **Journal** et **Réglages** (changer le mot de passe).
 
 ## L'atelier (`/atelier`)

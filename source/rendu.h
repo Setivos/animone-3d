@@ -3,18 +3,21 @@
 
 /* ---- shaders ---- */
 static const char *VS3D =
-    "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC;\n"
+    "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec3 aU;\n"
     "uniform mat4 uVP; uniform mat4 uM; uniform float uTemps; uniform float uVague;\n"
-    "varying vec3 vN; varying vec4 vC; varying vec3 vW;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU;\n"
     "void main(){ vec4 w = uM * vec4(aP,1.0);\n"
     "  if (uVague > 0.0) w.y += (sin(w.x*1.7+uTemps*1.6)+sin(w.z*2.3+uTemps*1.1))*0.025;\n"
-    "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = aC; gl_Position = uVP * w; }\n";
+    "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = aC; vU = aU; gl_Position = uVP * w; }\n";
+/* vU : coordonnées de texture (en répétitions) et case de l'atlas des textures (TEX_ATLAS, textures.h), −1 : sans texture */
 static const char *FS3D =
-    "precision mediump float;\n"
-    "varying vec3 vN; varying vec4 vC; varying vec3 vW;\n"
+    "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; uniform sampler2D uAtlas;\n"
     "uniform vec3 uSoleil; uniform vec3 uSoleilC; uniform vec3 uCiel; uniform vec3 uSol; uniform vec3 uBrume; uniform vec2 uBrumeD;\n"
     "uniform vec3 uCam; uniform vec4 uTeinte; uniform float uBrut; uniform float uNuit;\n"
     "void main(){ vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb;\n"
+    "  if (vU.z > -0.5) { float t = floor(vU.z + 0.5); vec2 o = vec2(mod(t, 16.0), floor(t / 16.0)) * 128.0;\n"
+    "    vec4 x = texture2D(uAtlas, (o + 0.5 + fract(vU.xy) * 127.0) / 2048.0); if (x.a < 0.5) discard; c *= x.rgb; }\n"
     "  if (uBrut > 0.5) { gl_FragColor = vec4(c, uTeinte.a); return; }\n"
     "  float l = max(dot(n, uSoleil), 0.0); l = l > 0.6 ? 1.0 : (l > 0.2 ? 0.68 : 0.42);\n"
     "  vec3 hemi = mix(uSol, uCiel, n.y*0.5+0.5);\n"
@@ -26,15 +29,15 @@ static const char *FS3D =
 /* le même, pour un modèle avec squelette : chaque sommet suit jusqu'à 4 os (32 os au plus, 3 lignes de matrice par os) */
 #define OS_MAX 32
 static const char *VS3D_OS =
-    "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec4 aJ; attribute vec4 aW;\n"
+    "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec4 aJ; attribute vec4 aW; attribute vec3 aU;\n"
     "uniform mat4 uVP; uniform mat4 uM; uniform vec4 uOs[96];\n"
-    "varying vec3 vN; varying vec4 vC; varying vec3 vW;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU;\n"
     "mat4 os(float j){ int i = int(j + 0.5) * 3; vec4 a = uOs[i]; vec4 b = uOs[i+1]; vec4 c = uOs[i+2];\n"
     "  return mat4(a.x,b.x,c.x,0.0, a.y,b.y,c.y,0.0, a.z,b.z,c.z,0.0, a.w,b.w,c.w,1.0); }\n"
     "void main(){ float t = aW.x + aW.y + aW.z + aW.w;\n"
     "  mat4 k = t < 0.01 ? mat4(1.0) : (aW.x*os(aJ.x) + aW.y*os(aJ.y) + aW.z*os(aJ.z) + aW.w*os(aJ.w)) / t;\n"
     "  vec4 w = uM * k * vec4(aP,1.0);\n"
-    "  vW = w.xyz; vN = normalize(mat3(uM) * mat3(k) * aN); vC = aC; gl_Position = uVP * w; }\n";
+    "  vW = w.xyz; vN = normalize(mat3(uM) * mat3(k) * aN); vC = aC; vU = aU; gl_Position = uVP * w; }\n";
 static const char *VS2D =
     "attribute vec2 aP; attribute vec2 aT; attribute vec4 aC; uniform mat4 uP;\n"
     "varying vec2 vT; varying vec4 vC;\n"
@@ -44,6 +47,7 @@ static const char *FS2D =
     "void main(){ gl_FragColor = vC * texture2D(uTex, vT); }\n";
 
 static GLuint P3, P3OS, P2;
+static GLuint TEX_ATLAS;     /* l'atlas des textures des modèles (textures.h) : 16 x 16 cases de 128 px */
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
 typedef struct { int appels, triangles, blocs, blocsVus, panneaux; } Stats;
 static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
@@ -61,7 +65,7 @@ static GLuint programme(const char *vs, const char *fs, int deuxD) {
     GLuint p = glCreateProgram();
     glAttachShader(p, compiler(GL_VERTEX_SHADER, vs)); glAttachShader(p, compiler(GL_FRAGMENT_SHADER, fs));
     glBindAttribLocation(p, 0, "aP"); glBindAttribLocation(p, 1, deuxD ? "aT" : "aN"); glBindAttribLocation(p, 2, "aC");
-    if (!deuxD) { glBindAttribLocation(p, 3, "aJ"); glBindAttribLocation(p, 4, "aW"); }
+    if (!deuxD) { glBindAttribLocation(p, 3, "aJ"); glBindAttribLocation(p, 4, "aW"); glBindAttribLocation(p, 5, "aU"); }
     glLinkProgram(p);
     GLint ok; glGetProgramiv(p, GL_LINK_STATUS, &ok);
     if (!ok) { char log[1024]; glGetProgramInfoLog(p, sizeof log, NULL, log); SDL_Log("programme : %s", log); }
@@ -69,13 +73,27 @@ static GLuint programme(const char *vs, const char *fs, int deuxD) {
 }
 
 /* ---- construire un modèle : des triangles (position, normale de la face, couleur + « lumineux ») ---- */
-typedef struct { float *v; int n, cap; } Constr;        /* 10 flottants par sommet */
+/* VF flottants par sommet : position, normale, couleur, lumineux, puis la texture : u, v (en répétitions) et la case de l'atlas
+   (−1 : sans texture). Avec squelette (modele.h) : VF + 4 os + 4 poids = VFOS. */
+#define VF 13
+#define VFOS 21
+typedef struct { float *v; int n, cap; } Constr;
 typedef struct { GLuint vbo; int n; } Mesh;
+/* la texture des formes qu'on construit : CTEX = la case de l'atlas (textures.h, −1 : aucune), CREP = répétitions par mètre ;
+   CU, CV : les coordonnées du prochain sommet (posées par les formes de base) */
+static float CTEX = -1, CREP = 1, CU, CV;
+static int texTuile(const char *nom);
+static int texTuilePNG(const char *cle, const unsigned char *png, size_t n);
 
 static void cPoint(Constr *c, V3 p, V3 nrm, V3 col, float lum) {
-    if (c->n == c->cap) { c->cap = c->cap ? c->cap * 2 : 1024; c->v = (float *)realloc(c->v, sizeof(float) * 10 * c->cap); }
-    float *d = c->v + c->n * 10; c->n++;
+    if (c->n == c->cap) { c->cap = c->cap ? c->cap * 2 : 1024; c->v = (float *)realloc(c->v, sizeof(float) * VF * c->cap); }
+    float *d = c->v + (size_t)c->n * VF; c->n++;
     d[0] = p.x; d[1] = p.y; d[2] = p.z; d[3] = nrm.x; d[4] = nrm.y; d[5] = nrm.z; d[6] = col.x; d[7] = col.y; d[8] = col.z; d[9] = lum;
+    d[10] = CU; d[11] = CV; d[12] = CTEX;
+}
+/* un sommet avec sa texture (u, v, case) */
+static void cPointT(Constr *c, V3 p, V3 nrm, V3 col, float lum, float u, float v, float tex) {
+    float t = CTEX; CU = u; CV = v; CTEX = tex; cPoint(c, p, nrm, col, lum); CTEX = t; CU = CV = 0;
 }
 /* l'export des décors en formes simples (decors.h, ANIMONE3D_DECORS_EXPORT) : cBoite, cTronc, cSphere sont notées au lieu
    d'être dessinées ; un triangle posé à la main (cTri, cQuad) ne peut pas l'être : CREC_AUTRE le compte */
@@ -127,52 +145,75 @@ static void colNoterSommets(const float *xyz, int n, V3 p) {
 /* tourner autour de l'axe vertical passant par p les sommets ajoutés depuis n0 (positions et normales), et les empreintes notées */
 static void cTourner(Constr *c, int n0, V3 p, float a) {
     float s = sinf(a), k = cosf(a);
-    for (int i = n0; i < c->n; i++) { float *d = c->v + i * 10, x = d[0] - p.x, z = d[2] - p.z, nx = d[3], nz = d[5];
+    for (int i = n0; i < c->n; i++) { float *d = c->v + (size_t)i * VF, x = d[0] - p.x, z = d[2] - p.z, nx = d[3], nz = d[5];
         d[0] = p.x + x * k + z * s; d[2] = p.z - x * s + z * k; d[3] = nx * k + nz * s; d[5] = -nx * s + nz * k; }
     if (COL_NOTE) for (int i = COL_K0; i < NCOLF; i++) { ColForme *f = &COLF[i]; float x = f->cx - p.x, z = f->cz - p.z, ux = f->ux, uz = f->uz;
         f->cx = p.x + x * k + z * s; f->cz = p.z - x * s + z * k; f->ux = ux * k + uz * s; f->uz = -ux * s + uz * k; }
 }
+/* un triangle posé à la main : sans texture */
 static void cTri(Constr *c, V3 a, V3 b, V3 d, V3 col, float lum) {
     if (CREC) { CREC_AUTRE++; return; }
     V3 n = vnorm(vcross(vsub(b, a), vsub(d, a)));
-    cPoint(c, a, n, col, lum); cPoint(c, b, n, col, lum); cPoint(c, d, n, col, lum);
+    cPointT(c, a, n, col, lum, 0, 0, -1); cPointT(c, b, n, col, lum, 0, 0, -1); cPointT(c, d, n, col, lum, 0, 0, -1);
 }
 static void cQuad(Constr *c, V3 a, V3 b, V3 d, V3 e, V3 col, float lum) { cTri(c, a, b, d, col, lum); cTri(c, a, d, e, col, lum); }
+/* un triangle des formes de base, avec les coordonnées de texture de ses coins (uv[6] : u, v de a, b, d), CTEX, CREP */
+static void cTriUV(Constr *c, V3 a, V3 b, V3 d, V3 col, float lum, const float *uv) {
+    V3 n = vnorm(vcross(vsub(b, a), vsub(d, a)));
+    float r = CREP;
+    cPointT(c, a, n, col, lum, uv[0] * r, uv[1] * r, CTEX); cPointT(c, b, n, col, lum, uv[2] * r, uv[3] * r, CTEX);
+    cPointT(c, d, n, col, lum, uv[4] * r, uv[5] * r, CTEX);
+}
+static void cQuadUV(Constr *c, V3 a, V3 b, V3 d, V3 e, V3 col, float lum, const float *uv) {   /* uv[8] : a, b, d, e */
+    float t1[6] = {uv[0], uv[1], uv[2], uv[3], uv[4], uv[5]}, t2[6] = {uv[0], uv[1], uv[4], uv[5], uv[6], uv[7]};
+    cTriUV(c, a, b, d, col, lum, t1); cTriUV(c, a, d, e, col, lum, t2);
+}
+/* les longueurs des axes d'une matrice (la texture garde sa taille en mètres) */
+static V3 m4axes(M4 m) { return v3(vlen(v3(m.m[0], m.m[1], m.m[2])), vlen(v3(m.m[4], m.m[5], m.m[6])), vlen(v3(m.m[8], m.m[9], m.m[10]))); }
 
 /* formes de base, déformées par une matrice (position, rotation, taille) */
 static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
     colNoter(m, 1, 1, 2);
     if (CREC) { CREC("sphere", m, 1, 1, col, lum, lon, lat); return; }
+    V3 L = m4axes(m); float tour = PI * (L.x + L.z), haut = PI * L.y;     /* u : autour, v : du haut vers le bas */
     for (int j = 0; j < lat; j++) for (int i = 0; i < lon; i++) {
         float t0 = PI * j / lat, t1 = PI * (j + 1) / lat, p0 = 2 * PI * i / lon, p1 = 2 * PI * (i + 1) / lon;
 #define SP(t, p) m4point(m, v3(sinf(t) * sinf(p), cosf(t), sinf(t) * cosf(p)))
         V3 a = SP(t0, p0), b = SP(t1, p0), d = SP(t1, p1), e = SP(t0, p1);
 #undef SP
-        if (j > 0) cTri(c, a, b, e, col, lum);
-        if (j < lat - 1) cTri(c, b, d, e, col, lum);
+        float u0 = (float)i / lon * tour, u1 = (float)(i + 1) / lon * tour, v0 = (float)j / lat * haut, v1 = (float)(j + 1) / lat * haut;
+        if (j > 0) { float uv[6] = {u0, v0, u0, v1, u1, v0}; cTriUV(c, a, b, e, col, lum, uv); }
+        if (j < lat - 1) { float uv[6] = {u0, v1, u1, v1, u1, v0}; cTriUV(c, b, d, e, col, lum, uv); }
     }
 }
 /* tronc de cône : rayon rb en bas (y = -0.5), rt en haut (y = 0.5) */
 static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int seg) {
     colNoter(m, fmaxf(rb, rt), .5f, 1);
     if (CREC) { CREC("cylindre", m, rb, rt, col, lum, seg, 0); return; }
+    V3 L = m4axes(m); float tour = PI * (L.x + L.z) * fmaxf(rb, rt), haut = L.y;      /* côté : u autour, v de haut en bas ; fonds : à plat */
     for (int i = 0; i < seg; i++) {
-        float a0 = 2 * PI * i / seg, a1 = 2 * PI * (i + 1) / seg;
-        V3 b0 = m4point(m, v3(sinf(a0) * rb, -0.5f, cosf(a0) * rb)), b1 = m4point(m, v3(sinf(a1) * rb, -0.5f, cosf(a1) * rb));
-        V3 h0 = m4point(m, v3(sinf(a0) * rt, 0.5f, cosf(a0) * rt)), h1 = m4point(m, v3(sinf(a1) * rt, 0.5f, cosf(a1) * rt));
+        float a0 = 2 * PI * i / seg, a1 = 2 * PI * (i + 1) / seg, u0 = (float)i / seg * tour, u1 = (float)(i + 1) / seg * tour;
+        float s0 = sinf(a0), c0 = cosf(a0), s1 = sinf(a1), c1 = cosf(a1);
+        V3 b0 = m4point(m, v3(s0 * rb, -0.5f, c0 * rb)), b1 = m4point(m, v3(s1 * rb, -0.5f, c1 * rb));
+        V3 h0 = m4point(m, v3(s0 * rt, 0.5f, c0 * rt)), h1 = m4point(m, v3(s1 * rt, 0.5f, c1 * rt));
         V3 cb = m4point(m, v3(0, -0.5f, 0)), ch = m4point(m, v3(0, 0.5f, 0));
-        if (rt > 0) cQuad(c, b0, b1, h1, h0, col, lum); else cTri(c, b0, b1, ch, col, lum);
-        cTri(c, cb, b1, b0, col, lum);
-        if (rt > 0) cTri(c, ch, h0, h1, col, lum);
+        if (rt > 0) { float uv[8] = {u0, haut, u1, haut, u1, 0, u0, 0}; cQuadUV(c, b0, b1, h1, h0, col, lum, uv); }
+        else { float uv[6] = {u0, haut, u1, haut, (u0 + u1) / 2, 0}; cTriUV(c, b0, b1, ch, col, lum, uv); }
+        { float uv[6] = {0, 0, s1 * rb * L.x, c1 * rb * L.z, s0 * rb * L.x, c0 * rb * L.z}; cTriUV(c, cb, b1, b0, col, lum, uv); }
+        if (rt > 0) { float uv[6] = {0, 0, s0 * rt * L.x, c0 * rt * L.z, s1 * rt * L.x, c1 * rt * L.z}; cTriUV(c, ch, h0, h1, col, lum, uv); }
     }
 }
 static void cBoite(Constr *c, M4 m, V3 col, float lum) {
     colNoter(m, 1, 1, 0);
     if (CREC) { CREC("boite", m, 1, 1, col, lum, 0, 0); return; }
     V3 p[8]; for (int i = 0; i < 8; i++) p[i] = m4point(m, v3(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1));
-    cQuad(c, p[4], p[5], p[7], p[6], col, lum); cQuad(c, p[1], p[0], p[2], p[3], col, lum);   /* avant, arrière */
-    cQuad(c, p[5], p[1], p[3], p[7], col, lum); cQuad(c, p[0], p[4], p[6], p[2], col, lum);   /* droite, gauche */
-    cQuad(c, p[6], p[7], p[3], p[2], col, lum); cQuad(c, p[0], p[1], p[5], p[4], col, lum);   /* dessus, dessous */
+    V3 L = vmul(m4axes(m), 2); float X = L.x, Y = L.y, Z = L.z;     /* chaque face : u le long, v du haut vers le bas */
+    { float uv[8] = {0, Y, X, Y, X, 0, 0, 0}; cQuadUV(c, p[4], p[5], p[7], p[6], col, lum, uv); }
+    { float uv[8] = {0, Y, X, Y, X, 0, 0, 0}; cQuadUV(c, p[1], p[0], p[2], p[3], col, lum, uv); }
+    { float uv[8] = {0, Y, Z, Y, Z, 0, 0, 0}; cQuadUV(c, p[5], p[1], p[3], p[7], col, lum, uv); }
+    { float uv[8] = {0, Y, Z, Y, Z, 0, 0, 0}; cQuadUV(c, p[0], p[4], p[6], p[2], col, lum, uv); }
+    { float uv[8] = {0, Z, X, Z, X, 0, 0, 0}; cQuadUV(c, p[6], p[7], p[3], p[2], col, lum, uv); }
+    { float uv[8] = {0, 0, X, 0, X, Z, 0, Z}; cQuadUV(c, p[0], p[1], p[5], p[4], col, lum, uv); }
 }
 /* prisme (toit, tente) : arête en haut (y = 1) le long de z, base de x = −1 à 1 en y = −1, de z = −1 à 1 */
 static void cPrisme(Constr *c, M4 m, V3 col, float lum) {
@@ -180,9 +221,10 @@ static void cPrisme(Constr *c, M4 m, V3 col, float lum) {
     if (CREC) { CREC("prisme", m, 1, 1, col, lum, 0, 0); return; }
     V3 a = m4point(m, v3(-1, -1, 1)), b = m4point(m, v3(1, -1, 1)), h = m4point(m, v3(0, 1, 1));
     V3 a2 = m4point(m, v3(-1, -1, -1)), b2 = m4point(m, v3(1, -1, -1)), h2 = m4point(m, v3(0, 1, -1));
-    cTri(c, a, b, h, col, lum); cTri(c, b2, a2, h2, col, lum);                       /* les deux bouts */
-    cQuad(c, a2, a, h, h2, col, lum); cQuad(c, b, b2, h2, h, col, lum);              /* les deux pentes */
-    cQuad(c, a, a2, b2, b, col, lum);                                                /* le dessous */
+    V3 L = vmul(m4axes(m), 2); float X = L.x, Y = L.y, Z = L.z, P = vlen(vsub(h, a));     /* P : la longueur d'une pente */
+    { float uv[6] = {0, Y, X, Y, X / 2, 0}; cTriUV(c, a, b, h, col, lum, uv); cTriUV(c, b2, a2, h2, col, lum, uv); }  /* les deux bouts */
+    { float uv[8] = {0, P, Z, P, Z, 0, 0, 0}; cQuadUV(c, a2, a, h, h2, col, lum, uv); cQuadUV(c, b, b2, h2, h, col, lum, uv); }   /* les pentes */
+    { float uv[8] = {0, 0, Z, 0, Z, X, 0, X}; cQuadUV(c, a, a2, b2, b, col, lum, uv); }                                    /* le dessous */
 }
 static M4 transfo(V3 pos, V3 rotDeg, V3 taille) {
     M4 r = m4mul(m4rotZ(rotDeg.z * PI / 180), m4mul(m4rotY(rotDeg.y * PI / 180), m4rotX(rotDeg.x * PI / 180)));
@@ -191,7 +233,7 @@ static M4 transfo(V3 pos, V3 rotDeg, V3 taille) {
 static Mesh envoyer(Constr *c) {
     Mesh m = {0, c->n};
     glGenBuffers(1, &m.vbo); glBindBuffer(GL_ARRAY_BUFFER, m.vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * 10 * c->n, c->v, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * VF * c->n, c->v, GL_STATIC_DRAW);
     free(c->v); c->v = NULL; c->n = c->cap = 0;
     return m;
 }
@@ -227,18 +269,18 @@ static int decouperEnBlocs(Constr *c, float taille, Bloc *blocs, int max, int nx
     int n = nx * nz; if (n > max) n = max;
     Constr *parts = (Constr *)calloc((size_t)n, sizeof(Constr));
     for (int t = 0; t + 2 < c->n; t += 3) {
-        float *v = c->v + (size_t)t * 10;
-        float cx = (v[0] + v[10] + v[20]) / 3, cz = (v[2] + v[12] + v[22]) / 3;
+        float *v = c->v + (size_t)t * VF;
+        float cx = (v[0] + v[VF] + v[2 * VF]) / 3, cz = (v[2] + v[VF + 2] + v[2 * VF + 2]) / 3;
         int bx = (int)clampf(floorf(cx / taille), 0, nx - 1), bz = (int)clampf(floorf(cz / taille), 0, nz - 1), b = bz * nx + bx;
         if (b >= n) b = n - 1;
-        for (int k = 0; k < 3; k++) { float *d = v + k * 10; cPoint(&parts[b], v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
+        for (int k = 0; k < 3; k++) { float *d = v + k * VF; cPointT(&parts[b], v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
     }
     int nb = 0;
     for (int b = 0; b < n; b++) {
         if (!parts[b].n) continue;
         Bloc *bl = &blocs[nb++]; bl->mn = v3(1e9f, 1e9f, 1e9f); bl->mx = v3(-1e9f, -1e9f, -1e9f);
         for (int i = 0; i < parts[b].n; i++) {
-            float *d = parts[b].v + (size_t)i * 10;
+            float *d = parts[b].v + (size_t)i * VF;
             bl->mn = v3(fminf(bl->mn.x, d[0]), fminf(bl->mn.y, d[1]), fminf(bl->mn.z, d[2]));
             bl->mx = v3(fmaxf(bl->mx.x, d[0]), fmaxf(bl->mx.y, d[1]), fmaxf(bl->mx.z, d[2]));
         }
@@ -270,30 +312,35 @@ static void dessiner(const Mesh *m, M4 modele, float r, float g, float b, float 
     glUseProgram(P3);
     glUniformMatrix4fv(U3.m, 1, GL_FALSE, modele.m); glUniform4f(U3.teinte, r, g, b, alpha);
     glBindBuffer(GL_ARRAY_BUFFER, m->vbo);
-    glEnableVertexAttribArray(0); glEnableVertexAttribArray(1); glEnableVertexAttribArray(2);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 40, (void *)0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 40, (void *)12);
-    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 40, (void *)24);
+    glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, TEX_ATLAS);
+    glEnableVertexAttribArray(0); glEnableVertexAttribArray(1); glEnableVertexAttribArray(2); glEnableVertexAttribArray(5);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, VF * 4, (void *)0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, VF * 4, (void *)12);
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, VF * 4, (void *)24);
+    glVertexAttribPointer(5, 3, GL_FLOAT, GL_FALSE, VF * 4, (void *)40);
     glDrawArrays(GL_TRIANGLES, 0, m->n);
+    glDisableVertexAttribArray(5);
     STATS.appels++; STATS.triangles += m->n / 3;
 }
 static void dessinerM(const Mesh *m, M4 modele) { dessiner(m, modele, 1, 1, 1, 1); }
-/* un maillage avec squelette (18 flottants par sommet : ceux de dessiner + 4 os + 4 poids) ; os : 12 flottants par os */
+/* un maillage avec squelette (VFOS flottants par sommet : ceux de dessiner + 4 os + 4 poids) ; os : 12 flottants par os */
 static void dessinerOs(const Mesh *m, M4 modele, const float *os, int nos, float r, float g, float b, float alpha) {
     if (!m->vbo || !m->n) return;
     glUseProgram(P3OS);
     glUniformMatrix4fv(U3OS.m, 1, GL_FALSE, modele.m); glUniform4f(U3OS.teinte, r, g, b, alpha);
     glUniform4fv(U3OS.os, nos * 3, os);
     glBindBuffer(GL_ARRAY_BUFFER, m->vbo);
-    for (int i = 0; i < 5; i++) glEnableVertexAttribArray(i);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 72, (void *)0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 72, (void *)12);
-    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, 72, (void *)24);
-    glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, 72, (void *)40);
-    glVertexAttribPointer(4, 4, GL_FLOAT, GL_FALSE, 72, (void *)56);
+    glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, TEX_ATLAS);
+    for (int i = 0; i < 6; i++) glEnableVertexAttribArray(i);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)12);
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)24);
+    glVertexAttribPointer(5, 3, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)40);
+    glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)52);
+    glVertexAttribPointer(4, 4, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)68);
     glDrawArrays(GL_TRIANGLES, 0, m->n);
     STATS.appels++; STATS.triangles += m->n / 3;
-    glDisableVertexAttribArray(3); glDisableVertexAttribArray(4);
+    glDisableVertexAttribArray(3); glDisableVertexAttribArray(4); glDisableVertexAttribArray(5);
     glUseProgram(P3);
 }
 
@@ -314,6 +361,7 @@ static void renduInit(void) {
         u->vp = U("uVP"); u->m = U("uM"); u->temps = U("uTemps"); u->vague = U("uVague"); u->soleil = U("uSoleil"); u->soleilC = U("uSoleilC");
         u->ciel = U("uCiel"); u->sol = U("uSol"); u->brume = U("uBrume"); u->brumeD = U("uBrumeD"); u->cam = U("uCam"); u->teinte = U("uTeinte");
         u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs");
+        glUseProgram(p); glUniform1i(U("uAtlas"), 0);
 #undef U
     }
     U2proj = glGetUniformLocation(P2, "uP");
