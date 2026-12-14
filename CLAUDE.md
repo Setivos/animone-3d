@@ -132,6 +132,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (« Qui joue ? » → `/api/jeu/rejoindre`), renfort (`B.rf`, `B_RENFORT`, `renfortTour` dans `tour()`, `/api/jeu/renfort_liste|renfort_appel`,
   cadeau par courrier), à deux sur la même console (`DUO`, `duoMon` hors de l'équipe, rangé dans la réserve à la sauvegarde ; 2e manette
   `MANETTE2` ou I J K L + O ; combat `B.duo` = `B.coop` sans réseau : `coopTour`, `B_DUO`, `duoApresKO`). Page `PG_DUO` (menu « Jouer à deux »).
+- Talkie-walkie (comme vocal.h d'Animone 2D) : `source/vocal.h` (après multi.h ; micro SDL sur PC/Android, service `audin:u` sur
+  Switch, mu-law 8 kHz, test du micro dans les options → `<données>/micro.txt`). Parler : V, ZL, ou le bouton micro au doigt
+  (`vocAppui`). Le fil d'en_ligne.h envoie `EL.vocEnvoi` (`/api/jeu/vocal_envoyer`) et va chercher `EL.vocDemande`
+  (`vocal_ecouter`) ; `vocal` / `vocaux` arrivent avec la présence. NAS : `donnees/vocal/`, `/api/admin/vocal` (et `/api/admin/multi`).
+  Android : RECORD_AUDIO (preparer.py). `ANIMONE_MICRO_FAUX=1` : un micro imaginaire (essais).
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

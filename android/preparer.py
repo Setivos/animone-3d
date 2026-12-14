@@ -70,7 +70,7 @@ s = s.replace('android:hardwareAccelerated="true"', 'android:hardwareAccelerated
 assert 'usesCleartextTraffic' in s
 # la mise à jour du jeu (source/maj.h) : installer la nouvelle APK téléchargée depuis le NAS
 s = s.replace('<uses-permission android:name="android.permission.INTERNET" />',
-              '<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />', 1)
+              '<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />', 1)   # le talkie-walkie (vocal.h)
 s = s.replace('</application>', '''    <provider android:name="fr.setivos.animone3d.MajFichiers"
             android:authorities="fr.setivos.animone3d.maj"
             android:exported="false"

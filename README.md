@@ -430,6 +430,12 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
 - **Renfort** : pendant un combat difficile, une fois par jour, on appelle l'Animone d'un ami, qui aide quelques tours ; l'ami
   reçoit un petit cadeau par courrier. Tout se règle sur le NAS (`donnees/multijoueur/reglages.json`).
 
+### Talkie-walkie (comme Animone 2D)
+
+On garde **V** (ZL à la manette, le bouton micro au doigt) pour parler aux joueurs de sa carte (ou à un seul : Options → Parler à) ;
+le message passe par le NAS (8 kHz, 10 secondes au plus, réglable). Options : tester le micro (obligatoire une fois), couper les
+messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack ou en USB (pas en Bluetooth).
+
 ### Sons, musiques et vibrations (comme Animone 2D)
 
 Les mêmes musiques et bruitages qu'Animone 2D (petit synthétiseur, ou les fichiers de l'atelier : `sons/`, `sons/cris/`,

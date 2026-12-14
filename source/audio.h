@@ -25,6 +25,8 @@
 #define SR 48000
 #define TAU 6.28318530717958f
 static int sonsPas = 1;              /* Options : les bruits de pas */
+static int voixEcoute = 1; static float voixVol = 0.9f;   /* Options : écouter les messages vocaux, leur volume (vocal.h) */
+static int micOK, micTest; static char vocVersNom[44]; static short *vocDernier; static char vocDernierNom[28];   /* vocal.h */
 static int vibreOn = 1; static float vibreForce = 0.7f;   /* Options : les vibrations (sons3d.h) */
 static float frand(void) { return (float)rand() / (float)RAND_MAX; }
 static int contenuGen = 0;           /* le contenu a changé (relu) : les sons et les images du duel se rechargent */

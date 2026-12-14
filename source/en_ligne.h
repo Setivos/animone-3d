@@ -33,7 +33,32 @@ static struct {
     char reqQuoi[20], repQuoi[20]; char *reqCorps; char *rep; int repPret, reqEnCours;
     /* le monde vivant (vivant.h) : ce que le NAS en dit avec la présence, et le courrier (le texte JSON, sous mx) */
     char *vivTxt, *courTxt; int vivN, courN;
+    /* le talkie-walkie (vocal.h, sous mx) : le droit de parler, les messages qui attendent, celui à aller chercher, celui à envoyer */
+    int vocOk, vocMax, vocPrive, vocReecoute; char vocQ[4][12]; int nvocQ;
+    char vocDemande[12]; unsigned char *vocSon; int vocLen; char vocNom[28]; int vocPriveRecu;
+    char *vocEnvoi; char vocRep[160]; int vocRepN;
 } EL;
+/* base64 (les messages vocaux voyagent dans du JSON) */
+static size_t b64Encoder(const unsigned char *d, size_t n, char *o) {
+    static const char T[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    size_t k = 0;
+    for (size_t i = 0; i < n; i += 3) {
+        unsigned v = (unsigned)d[i] << 16 | (i + 1 < n ? (unsigned)d[i + 1] << 8 : 0) | (i + 2 < n ? d[i + 2] : 0);
+        o[k++] = T[v >> 18 & 63]; o[k++] = T[v >> 12 & 63]; o[k++] = i + 1 < n ? T[v >> 6 & 63] : '='; o[k++] = i + 2 < n ? T[v & 63] : '=';
+    }
+    o[k] = 0; return k;
+}
+static unsigned char *b64Decoder(const char *s, int *n) {
+    size_t l = strlen(s); unsigned char *o = (unsigned char *)malloc(l / 4 * 3 + 3); if (!o) return NULL;
+    int k = 0; unsigned v = 0; int b = 0;
+    for (size_t i = 0; i < l; i++) {
+        char c = s[i]; int x = c >= 'A' && c <= 'Z' ? c - 'A' : c >= 'a' && c <= 'z' ? c - 'a' + 26 : c >= '0' && c <= '9' ? c - '0' + 52 : c == '+' ? 62 : c == '/' ? 63 : -1;
+        if (x < 0) continue;
+        v = v << 6 | (unsigned)x; b += 6;
+        if (b >= 8) { b -= 8; o[k++] = (unsigned char)(v >> b & 255); }
+    }
+    *n = k; return o;
+}
 enum { G_COMBAT, G_ECHANGE, G_COOP, G_DUEL, G_TROC_CARTES };   /* G_COOP : à deux contre un dresseur ; G_DUEL, G_TROC_CARTES : le Duel d'Animones (cartes.h) */
 static const char *G_NOMS[5] = {"combat", "echange", "coop", "cartes", "echange-cartes"};
 static int genreLire(const char *g) { for (int i = 0; i < 5; i++) if (!strcmp(g, G_NOMS[i])) return i; return G_COMBAT; }
@@ -103,6 +128,27 @@ static int elFil(void *u) {
         }
         char quoi[20], *rq = NULL;
         SDL_LockMutex(EL.mx); if (EL.reqCorps) { rq = EL.reqCorps; EL.reqCorps = NULL; memcpy(quoi, EL.reqQuoi, sizeof quoi); } SDL_UnlockMutex(EL.mx);
+        /* le talkie-walkie : un message à envoyer, un message à aller chercher (vocal.h) */
+        char *ve = NULL, vid[12] = "";
+        SDL_LockMutex(EL.mx); ve = EL.vocEnvoi; EL.vocEnvoi = NULL; snprintf(vid, sizeof vid, "%s", EL.vocDemande); SDL_UnlockMutex(EL.mx);
+        if (ve) {
+            cJSON *r = elDemandeTexte("vocal_envoyer", ve, 15); free(ve);
+            SDL_LockMutex(EL.mx);
+            if (r && cJSON_GetObjectItem(r, "ok")) snprintf(EL.vocRep, sizeof EL.vocRep, "%s", jnum(r, "attente", 0) ? "Message vocal envoyé : un parent l'écoute d'abord." : "");
+            else snprintf(EL.vocRep, sizeof EL.vocRep, "%s", elErreur(r) ? elErreur(r) : "Le NAS ne répond pas.");
+            if (EL.vocRep[0]) EL.vocRepN++;
+            SDL_UnlockMutex(EL.mx); cJSON_Delete(r);
+        }
+        if (vid[0]) {
+            char c[160]; snprintf(c, sizeof c, "{\"id\":\"%s\",\"jeton\":\"%s\",\"message\":\"%s\"}", EL.id, EL.jeton, vid);
+            cJSON *r = elDemandeTexte("vocal_ecouter", c, 15); int n = 0;
+            unsigned char *son = r && cJSON_GetObjectItem(r, "audio") ? b64Decoder(jstr(r, "audio", ""), &n) : NULL;
+            SDL_LockMutex(EL.mx);
+            free(EL.vocSon); EL.vocSon = son; EL.vocLen = son ? n : 0;
+            snprintf(EL.vocNom, sizeof EL.vocNom, "%s", r ? jstr(r, "nom", "Quelqu'un") : ""); EL.vocPriveRecu = r ? (int)jnum(r, "prive", 0) : 0;
+            EL.vocDemande[0] = 0;
+            SDL_UnlockMutex(EL.mx); cJSON_Delete(r);
+        }
         if (rq) {
             if (!NAS.adresse[0]) nasAdresse();
             char url[400]; snprintf(url, sizeof url, "%s/api/jeu/%s", NAS.adresse, quoi);
@@ -134,6 +180,11 @@ static int elFil(void *u) {
                           EL.defi.genre = genreLire(jstr(df, "genre", ""));
                           snprintf(EL.defi.contre, sizeof EL.defi.contre, "%s", jstr(df, "contre", "")); }
                 else EL.defi.id[0] = 0;
+                { cJSON *vo = cJSON_GetObjectItem(r, "vocal"), *o2;     /* le talkie-walkie (vocal.h) */
+                  EL.vocOk = cJSON_IsObject(vo) && (int)jnum(vo, "ok", 0); EL.vocMax = cJSON_IsObject(vo) ? (int)jnum(vo, "max", 10) : 0;
+                  EL.vocPrive = cJSON_IsObject(vo) && (int)jnum(vo, "prive", 0); EL.vocReecoute = cJSON_IsObject(vo) && (int)jnum(vo, "reecoute", 0);
+                  EL.nvocQ = 0;
+                  cJSON_ArrayForEach(o2, cJSON_GetObjectItem(r, "vocaux")) if (EL.nvocQ < 4) snprintf(EL.vocQ[EL.nvocQ++], sizeof EL.vocQ[0], "%s", jstr(o2, "id", "")); }
                 if (cJSON_GetObjectItem(r, "refus")) snprintf(EL.refus, sizeof EL.refus, "%s", jstr(r, "refus", "?"));
                 { cJSON *v = cJSON_GetObjectItem(r, "vivant"), *co = cJSON_GetObjectItem(r, "courrier");     /* le monde vivant (vivant.h) */
                   char *t = v ? cJSON_PrintUnformatted(v) : NULL; if (t && (!EL.vivTxt || strcmp(t, EL.vivTxt))) { free(EL.vivTxt); EL.vivTxt = t; EL.vivN++; } else free(t);
