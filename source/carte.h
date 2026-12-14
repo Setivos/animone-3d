@@ -40,8 +40,8 @@ typedef struct {
     char role[16];                           /* « ranch » (la fermière), « pension » ; un atelier : « cuisine », « etabli », « couture » */
     int terrain;                             /* au Village des Joueurs : le terrain (1 à 15) de ce panneau, de cette boîte, de cet établi */
     /* ce qu'il fait tout seul (éditeur de cartes de l'atelier, demande de steve 2026-12-14) : PA_IMMOBILE, PA_HASARD (dans un rayon
-       autour de sa case), PA_TRAJET (suit ses points, en boucle ou aller-retour), PA_REGARDE (tourne la tête de temps en temps) */
-    int action, rayon, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2];
+       autour de sa case : « rayon » des cartes, gardé dans zone), PA_TRAJET (suit ses points, en boucle ou aller-retour), PA_REGARDE (tourne la tête de temps en temps) */
+    int action, zone, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2];
     char cadeau[32]; int cadeauN;            /* « donne un objet » : une fois, après ses répliques */
 } Habitant;
 enum { PA_IMMOBILE, PA_HASARD, PA_TRAJET, PA_REGARDE };
@@ -525,7 +525,7 @@ static int carteCharger(const char *id) {
         h->angle0 = h->angle;
         { const char *ac = jstr(o, "action", "");
           h->action = !strcmp(ac, "hasard") ? PA_HASARD : !strcmp(ac, "trajet") ? PA_TRAJET : !strcmp(ac, "regarde") ? PA_REGARDE : PA_IMMOBILE;
-          h->rayon = (int)jnum(o, "rayon", 3); h->boucle = !cJSON_IsFalse(cJSON_GetObjectItem(o, "boucle")); h->sens = 1;
+          h->zone = (int)jnum(o, "rayon", 3); h->boucle = !cJSON_IsFalse(cJSON_GetObjectItem(o, "boucle")); h->sens = 1;
           cJSON *pt; cJSON_ArrayForEach(pt, cJSON_GetObjectItem(o, "trajet")) if (h->npts < 16 && cJSON_GetArraySize(pt) >= 2) {
               h->pts[h->npts][0] = (signed char)cJSON_GetArrayItem(pt, 0)->valuedouble; h->pts[h->npts][1] = (signed char)cJSON_GetArrayItem(pt, 1)->valuedouble; h->npts++; }
           if (h->action == PA_TRAJET && !h->npts) h->action = PA_IMMOBILE;

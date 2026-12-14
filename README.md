@@ -455,6 +455,15 @@ zoomer, outil « Vue » pour le doigt. Hauteurs : « Monter » / « Descendre »
 1 = le sol, chaque cran en plus = 30 cm jusqu'à 9 (2,40 m), 0 = un creux. Un cran se monte à pied, deux d'un coup font une falaise
 (`hauteurNiv` de carte.h ; le jeu s'arrêtait avant à 2). Les aperçus 3D partagent `serveur/formes3d.js` (formesTriangles).
 
+Dans la fiche d'un objet choisi sur la carte : **Tourner** (↺ ↻ par 45°, 90° pour un bâtiment ; touche R, Maj+R dans l'autre sens)
+écrit `"angle"` (degrés) sur le décor, la maison ou l'habitant (`DECOR_ANGLE` de decors.h, lu par `carteCharger`). Pour un habitant :
+**Type** (parle, soigne, marchand, donne un objet `cadeau` / `cadeauNombre` une seule fois, joueur de cartes, champion de cartes,
+dresseur, Boutique des Exploits, ranch, pension, panneau), **Ce qu'il fait** (`"action"` : immobile, `hasard` dans un `rayon` de cases,
+`trajet` = suite de cases `[[x,y],…]` posées en cliquant sur la carte, en boucle ou en aller-retour avec `boucle`, `regarde` autour de
+lui ; `habitantAgir` de histoire.h, il s'arrête quand on est près de lui ou qu'il parle) et **Sa tenue** (une pièce et une couleur par
+partie, au hasard ou de départ ; écrite dans `pnj3d.json` avec la carte). Un habitant de rôle « cartes… » posé sur la carte est un
+joueur de cartes (`cartesEstJoueur`). Étape 69 du scénario.
+
 ### Éditeur des modèles 3D (page d'admin du NAS)
 
 Onglet **Modèles 3D** de `http://<nas>:8886/admin` : choisir un Animone, changer ses formes (forme, place, taille, rotation, couleur,

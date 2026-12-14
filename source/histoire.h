@@ -453,7 +453,7 @@ static void habitantAgir(Habitant *h, float dt) {
         if (h->action == PA_HASARD) {         /* une case voisine, sans s'éloigner de plus de « rayon » de sa case de départ */
             static const int D[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}; int k = rand() % 4;
             nx += D[k][0]; nz += D[k][1];
-            if (abs(nx - h->rx0) > h->rayon || abs(nz - h->rz0) > h->rayon || !pnjCaseLibre(h, nx, nz)) { h->attT = .5f; return; }
+            if (abs(nx - h->rx0) > h->zone || abs(nz - h->rz0) > h->zone || !pnjCaseLibre(h, nx, nz)) { h->attT = .5f; return; }
             h->attT = 1 + (rand() % 25) / 10.f;
         } else {                              /* le trajet : le point suivant, en boucle ou aller-retour */
             int s = h->ipt + h->sens;
