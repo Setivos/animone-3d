@@ -252,7 +252,7 @@ static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*typ
 static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][24]) {
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
-    if (decorJSONDessiner(c, t, p, x, y)) return;          /* contenu/decors3d.json (decors.h) */
+    if (decorJSONDessiner(c, t, p, x, y, !types || estDecor(x - 1, y, t, types) || estDecor(x + 1, y, t, types))) return;   /* contenu/decors3d.json (decors.h) */
     if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
     else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
     else if (!strcmp(t, "sapin")) decorSapin(c, p, x, y);
@@ -272,7 +272,7 @@ static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*typ
     else if (!strcmp(t, "fleurs-bleues")) decorFleurs(c, p, x, y, couleurHex("#6fa8f0"));
     else if (!strcmp(t, "fleurs-jaunes")) decorFleurs(c, p, x, y, couleurHex("#f7d04a"));
     else if (!strcmp(t, "barriere")) {
-        int lelongX = estDecor(x - 1, y, "barriere", types) || estDecor(x + 1, y, "barriere", types);
+        int lelongX = !types || estDecor(x - 1, y, "barriere", types) || estDecor(x + 1, y, "barriere", types);
         V3 bois = couleurHex("#c9925a");
         cBoite(c, transfo(vadd(p, v3(0, .3f, 0)), v3(0, 0, 0), v3(.07f, .3f, .07f)), bois, 0);
         for (int r = 0; r < 2; r++)

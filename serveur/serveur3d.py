@@ -824,6 +824,193 @@ def meuble_remettre(sorte):
         return {'ok': 1}
 
 
+
+# ---------------------------------------------------------------- les personnages 3D (page d'admin → Personnages 3D, demande de steve 2026-12-14)
+# L'apparence du héros : contenu/apparence3d.json, lu par source/apparence.h. Des pièces (coiffures, hauts, bas, chaussures, chapeaux,
+# accessoires) en formes simples comme les meubles (+ « jambe » : sur chaque jambe ; couleur « teinte » = la couleur choisie par le joueur),
+# et les couleurs proposées pour chaque partie. La page change une pièce avec un aperçu du héros entier, en ajoute, en supprime.
+AP_PARTIES = ('peau', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')
+AP_JETONS = ('teinte', 'teinte-sombre', 'teinte-claire') + AP_PARTIES
+_ap_verrou = threading.Lock()
+
+
+def _ap_fichier():
+    l = atelier_lire('apparence3d.json')
+    d = l['donnees'] if isinstance(l['donnees'], dict) else {}
+    d.setdefault('pieces', []); d.setdefault('couleurs', {}); d.setdefault('depart', {})
+    return d, l['version']
+
+
+def _ap_release():
+    try:
+        with zipfile.ZipFile(RELEASE_ZIP) as z:
+            return {p.get('id'): p for p in json.loads(z.read('animone3d/contenu/apparence3d.json').decode('utf-8')).get('pieces', [])}
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+        return None
+
+
+def apparence_liste():
+    d, version = _ap_fichier()
+    rel = _ap_release()
+    l = [{'id': p.get('id', ''), 'partie': p.get('partie', ''), 'nom': p.get('nom', p.get('id', '')), 'formes': len(p.get('formes') or []),
+          'verrou': bool(p.get('verrou')), 'prix': p.get('prix', 0), 'succes': p.get('succes', ''), 'aussi': p.get('aussi', ''),
+          'etat': 'ajoute' if rel is not None and p.get('id') not in rel else 'change' if rel is not None and rel[p.get('id')] != p else 'release'}
+         for p in d['pieces']]
+    succes = [{'id': x.get('id'), 'nom': x.get('nom', '')} for x in (_lj('succes.json', {}) or {}).get('succes', []) if isinstance(x, dict)]
+    return {'pieces': l, 'couleurs': d['couleurs'], 'depart': d['depart'], 'parties': AP_PARTIES, 'jetons': AP_JETONS,
+            'formes': MEUB_FORMES, 'succes': succes, 'version': version, 'release': rel is not None}
+
+
+def apparence_piece(pid):
+    d, version = _ap_fichier()
+    for p in d['pieces']:
+        if p.get('id') == pid:
+            r = dict(p); r['version'] = version
+            return r
+    raise MajErreur('Pièce inconnue : %s' % str(pid)[:30])
+
+
+def apparence_formes_propres(m):
+    """Les formes d'une pièce, vérifiées (ce que lit apFormes() de source/apparence.h)."""
+    if not isinstance(m, list) or not 1 <= len(m) <= 120:
+        raise MajErreur('Il faut entre 1 et 120 formes.')
+    out = []
+    for s in m:
+        if not isinstance(s, dict):
+            raise MajErreur('Forme mal écrite.')
+        c = str(s.get('couleur', 'teinte'))
+        if c not in AP_JETONS and not re.fullmatch(r'#[0-9a-fA-F]{6}', c):
+            raise MajErreur('Couleur invalide : %s' % c[:20])
+        s = dict(s, couleur='#888888')
+        o = meuble_formes_propres([s])[0]
+        o['couleur'] = c.lower()
+        if s.get('jambe'):
+            o['jambe'] = True
+        out.append(o)
+    return out
+
+
+def _ap_id_valide(s):
+    s = str(s or '').strip().lower()
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,22}', s):
+        raise MajErreur('Identifiant : 2 à 23 lettres sans accent, chiffres ou tirets.')
+    return s
+
+
+def _ap_champs(p, d):
+    p['nom'] = str(d.get('nom') or p.get('nom') or p['id']).strip()[:39]
+    for k, n in (('aussi', 39), ('succes', 27)):
+        v = str(d.get(k) or '').strip()[:n]
+        if v:
+            p[k] = v
+        else:
+            p.pop(k, None)
+    if d.get('verrou'):
+        p['verrou'] = True
+    else:
+        p.pop('verrou', None)
+    prix = int(_nombre(d.get('prix'), 0, 999999, 0))
+    if prix:
+        p['prix'] = prix
+    else:
+        p.pop('prix', None)
+
+
+def apparence_ecrire(d):
+    with _ap_verrou:
+        f, version = _ap_fichier()
+        if d.get('version') and d['version'] != version:
+            raise MajErreur('Les personnages ont changé depuis que vous les avez ouverts (autre onglet ?). Rechargez la page.')
+        p = next((x for x in f['pieces'] if x.get('id') == d.get('id')), None)
+        if not p:
+            raise MajErreur('Pièce inconnue.')
+        _ap_champs(p, d)
+        formes = apparence_formes_propres(d.get('formes'))
+        p.pop('formes', None); p['formes'] = formes                 # (les formes à la fin, plus lisible)
+        r = atelier_ecrire('apparence3d.json', f, version, 'pièce %s' % p['id'])
+        journal('Admin : pièce %s changée (%d formes)' % (p['id'], len(formes)))
+        return {'ok': 1, 'version': r['version']}
+
+
+def apparence_nouvelle(d):
+    with _ap_verrou:
+        pid = _ap_id_valide(d.get('id'))
+        f, version = _ap_fichier()
+        if any(x.get('id') == pid for x in f['pieces']):
+            raise MajErreur('Cette pièce existe déjà.')
+        partie = d.get('partie')
+        if partie not in AP_PARTIES[1:]:
+            raise MajErreur('Partie inconnue.')
+        base = next((x for x in f['pieces'] if x.get('id') == d.get('depuis')), None)
+        formes = json.loads(json.dumps(base['formes'])) if base else [
+            {'forme': 'sphere', 'pos': [0, 1.25, 0], 'taille': [.2, .1, .2], 'couleur': 'teinte'}]
+        p = {'id': pid, 'partie': partie}
+        _ap_champs(p, d)
+        p['formes'] = apparence_formes_propres(formes)
+        f['pieces'].append(p)
+        atelier_ecrire('apparence3d.json', f, version, '+ pièce %s' % pid)
+        journal('Admin : nouvelle pièce %s (%s)' % (pid, partie))
+        return {'ok': 1, 'id': pid}
+
+
+def apparence_supprimer(d):
+    with _ap_verrou:
+        f, version = _ap_fichier()
+        pid = str(d.get('id', ''))
+        p = next((x for x in f['pieces'] if x.get('id') == pid), None)
+        if not p:
+            raise MajErreur('Pièce inconnue.')
+        if sum(1 for x in f['pieces'] if x.get('partie') == p.get('partie')) <= 1:
+            raise MajErreur('C\'est la dernière pièce de cette partie : on la garde.')
+        f['pieces'] = [x for x in f['pieces'] if x.get('id') != pid]
+        if f['depart'].get(p.get('partie')) == pid:
+            f['depart'][p['partie']] = ''
+        atelier_ecrire('apparence3d.json', f, version, '− pièce %s' % pid)
+        journal('Admin : pièce %s supprimée' % pid)
+        return {'ok': 1}
+
+
+def apparence_remettre(pid):
+    with _ap_verrou:
+        rel = _ap_release()
+        if rel is None or pid not in rel:
+            raise MajErreur('La Release installée n\'a pas cette pièce.')
+        f, version = _ap_fichier()
+        for i, x in enumerate(f['pieces']):
+            if x.get('id') == pid:
+                f['pieces'][i] = rel[pid]
+                break
+        else:
+            f['pieces'].append(rel[pid])
+        atelier_ecrire('apparence3d.json', f, version, 'pièce %s remise comme dans la Release' % pid)
+        return {'ok': 1}
+
+
+def apparence_couleurs(d):
+    """Les couleurs proposées pour chaque partie et les pièces de départ."""
+    with _ap_verrou:
+        f, version = _ap_fichier()
+        if d.get('version') and d['version'] != version:
+            raise MajErreur('Les personnages ont changé depuis que vous les avez ouverts (autre onglet ?). Rechargez la page.')
+        c = d.get('couleurs') or {}
+        out = {}
+        for k in AP_PARTIES:
+            l = [str(x).lower() for x in (c.get(k) or []) if re.fullmatch(r'#[0-9a-fA-F]{6}', str(x))][:24]
+            if not l:
+                raise MajErreur('Il faut au moins une couleur pour « %s ».' % k)
+            out[k] = l
+        f['couleurs'] = out
+        ids = {x.get('id'): x.get('partie') for x in f['pieces']}
+        dep = d.get('depart') or {}
+        for k in AP_PARTIES[1:]:
+            v = str(dep.get(k) or '')
+            if v and ids.get(v) != k:
+                raise MajErreur('Pièce de départ inconnue pour « %s ».' % k)
+            f['depart'][k] = v
+        r = atelier_ecrire('apparence3d.json', f, version, 'couleurs des personnages')
+        journal('Admin : couleurs des personnages changées')
+        return {'ok': 1, 'version': r['version']}
+
 # ---------------------------------------------------------------- les décors 3D des cartes (page d'admin → Modèles 3D → Décors)
 # Arbres, rochers, lanternes… en formes simples dans contenu/decors3d.json (decorJSON de source/decors.h), comme les meubles.
 # Un décor = un nom (celui des cartes : « decor » de cartes/<id>.json), « tourner » / « varier » d'une case à l'autre.
@@ -888,6 +1075,8 @@ def decor_ecrire(d):
             n['tourner'] = True
         if d.get('surleau', x.get('surleau')):
             n['surleau'] = True
+        if d.get('aligner', x.get('aligner')):
+            n['aligner'] = True
         v = round(_nombre(d.get('varier'), 0, 0.5, 0), 3)
         if v:
             n['varier'] = v
@@ -909,7 +1098,7 @@ def decor_nouveau(d):
         base = next((x for x in f['decors'] if x.get('nom') == d.get('depuis')), None)
         x = {'nom': nom, 'titre': str(d.get('titre') or nom).strip()[:40]}
         if base:
-            for k in ('tourner', 'varier', 'surleau'):
+            for k in ('tourner', 'varier', 'surleau', 'aligner'):
                 if base.get(k):
                     x[k] = base[k]
         x['formes'] = meuble_formes_propres(json.loads(json.dumps(base['formes'])) if base else
@@ -1313,7 +1502,8 @@ def jeu_api(quoi, d):
             moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:40],
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
                    'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)),
-                   'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39]}
+                   'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39],
+                   'look': re.sub(r'[^a-z0-9:,#-]', '', str(d.get('look', '')))[:300]}     # l'apparence du héros (source/apparence.h)
             ancienne = (_presence.get(pid) or {}).get('carte', '')
             if ancienne and ancienne != moi['carte']:
                 try:
@@ -1322,7 +1512,7 @@ def jeu_api(quoi, d):
                     journal('fantôme : %r' % e)
             _presence[pid] = moi
             autres = [v for k, v in _presence.items() if k != pid]
-            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc', 'titre')}
+            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc', 'titre', 'look')}
                    for v in autres if v['carte'] == moi['carte']]
             mreg = multi_reglages()
             tous = [{'id': v['id'], 'nom': v['nom'], 'lieu': v['lieu'] or v['carte'], 'ici': int(v['carte'] == moi['carte']),
@@ -3869,7 +4059,7 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/modeles3d.js', '/admin/meubles3d.js'):   # les éditeurs des modèles 3D et des meubles 3D
+        if chemin in ('/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js'):   # les éditeurs des modèles, meubles et personnages 3D
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')
@@ -3991,6 +4181,20 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(decor_supprimer(str(d.get('nom', ''))))
             if quoi == 'decor_remettre':
                 return self._json(decor_remettre(str(d.get('nom', ''))))
+            if quoi == 'apparence':                  # l'éditeur des personnages 3D
+                return self._json(apparence_liste())
+            if quoi == 'apparence_piece':
+                return self._json(apparence_piece(d.get('id')))
+            if quoi == 'apparence_ecrire':
+                return self._json(apparence_ecrire(d))
+            if quoi == 'apparence_nouvelle':
+                return self._json(apparence_nouvelle(d))
+            if quoi == 'apparence_supprimer':
+                return self._json(apparence_supprimer(d))
+            if quoi == 'apparence_remettre':
+                return self._json(apparence_remettre(str(d.get('id', ''))))
+            if quoi == 'apparence_couleurs':
+                return self._json(apparence_couleurs(d))
             if quoi == 'supprimer':
                 contenu_supprimer(d.get('chemin')); return self._json({'ok': 1})
             if quoi == 'reglages':

@@ -8,7 +8,7 @@
 
 #define EL_MAX 8          /* autres joueurs vus sur la carte */
 #define EL_TOUS 24        /* lignes de « Qui joue ? » */
-typedef struct { char id[12], nom[20], suit[32], titre[40]; float x, z, angle; int marche, brillant, monture, tc; } ElRecu;
+typedef struct { char id[12], nom[20], suit[32], titre[40], look[300]; float x, z, angle; int marche, brillant, monture, tc; } ElRecu;   /* look : son apparence (apparence.h) */
 typedef struct {
     ElRecu r; float x, z, angle, marcheT, vu; int ok;
     V3 suiv; float suivAngle; Lecteur lect;
@@ -16,7 +16,7 @@ typedef struct {
 static struct {
     char id[12], jeton[48], nom[20];
     SDL_Thread *fil; SDL_mutex *mx; SDL_atomic_t arret;
-    char *aSauver; char presence[700]; int presenceNeuve;       /* à envoyer (sous mx) */
+    char *aSauver; char presence[1100]; int presenceNeuve;       /* à envoyer (sous mx) */
     ElRecu recu[EL_MAX]; int nrecu, recuNeuf;                    /* reçu (sous mx) */
     char tous[EL_TOUS][2][44]; int ntous;                        /* « Qui joue ? » : nom, lieu (sous mx) */
     char tousId[EL_TOUS][12]; int tousIci[EL_TOUS], tousRj[EL_TOUS];   /* son id, sur ma carte, on peut le rejoindre (multi.h) */
@@ -167,7 +167,7 @@ static int elFil(void *u) {
                     snprintf(e->id, sizeof e->id, "%s", jstr(o, "id", "")); snprintf(e->nom, sizeof e->nom, "%s", jstr(o, "nom", "?"));
                     snprintf(e->suit, sizeof e->suit, "%s", jstr(o, "suit", ""));
                     e->x = (float)jnum(o, "x", 0); e->z = (float)jnum(o, "z", 0); e->angle = (float)jnum(o, "angle", 0);
-                    e->marche = (int)jnum(o, "marche", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); e->monture = (int)jnum(o, "monture", 0);
+                    e->marche = (int)jnum(o, "marche", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); snprintf(e->look, sizeof e->look, "%s", jstr(o, "look", "")); e->monture = (int)jnum(o, "monture", 0);
                 }
                 cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "tous")) if (EL.ntous < EL_TOUS) {
                     snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", ""));
@@ -247,6 +247,7 @@ static void enligneMaj(float dt) {
         cJSON_AddNumberToObject(j, "x", roundf(M.x * 100) / 100); cJSON_AddNumberToObject(j, "z", roundf(M.z * 100) / 100);
         cJSON_AddNumberToObject(j, "angle", roundf(M.angle * 100) / 100); cJSON_AddNumberToObject(j, "marche", M.vitesse > 0.1f);
         if (P.titre[0]) cJSON_AddStringToObject(j, "titre", P.titre);         /* le titre porté (progression.h) */
+        { Look r; char lk[400]; lookResolu(&P.look, &r); lookTexte(&r, lk, sizeof lk); cJSON_AddStringToObject(j, "look", lk); }   /* mon apparence (apparence.h) */
         if (P.n && !M.monture && !M.surf) { cJSON_AddStringToObject(j, "suit", ESP[P.equipe[t].esp].id); if (P.equipe[t].brillant) cJSON_AddNumberToObject(j, "brillant", 1);
             if (P.equipe[t].teinte) cJSON_AddNumberToObject(j, "tc", P.equipe[t].teinte); }
         char *s = cJSON_PrintUnformatted(j); cJSON_Delete(j);
@@ -298,7 +299,9 @@ static void enligneDessiner3D(void) {
     }
     for (int i = 0; i < EL.nautres; i++) {
         ElAutre *a = &EL.autres[i];
-        dessinerPerso(&EL.corps[elHash(a->r.nom) % 6], v3(a->x, hauteurSol(a->x, a->z), a->z), a->angle, a->r.marche ? a->marcheT : 0, TEMPS);
+        { const Mesh *lc, *lj; V3 ap = v3(a->x, hauteurSol(a->x, a->z), a->z); float am = a->r.marche ? a->marcheT : 0;
+          if (apMaillageDe(a->r.look, &lc, &lj)) dessinerPersoJ(lc, lj, ap, a->angle, am, TEMPS);   /* avec son apparence (apparence.h) */
+          else dessinerPerso(&EL.corps[elHash(a->r.nom) % 6], ap, a->angle, am, TEMPS); }
         int e = espIdx(a->r.suit); if (e < 0) continue;
         Espece *s = espece(e); float k = 0.62f * s->echelle; V3 p = v3(a->suiv.x, hauteurSol(a->suiv.x, a->suiv.z), a->suiv.z);
         Mon sm; memset(&sm, 0, sizeof sm); sm.brillant = a->r.brillant; sm.teinte = a->r.tc; float cr = 1, cg = 1, cb = 1; monTeinteRGB(&sm, &cr, &cg, &cb);

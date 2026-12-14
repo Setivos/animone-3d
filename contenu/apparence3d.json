@@ -1,0 +1,2570 @@
+{
+ "_aide": "L'apparence du héros en 3D (page d'admin du NAS → Personnages 3D ; dans le jeu : Menu → Plus → Système → Mon apparence). « couleurs » : les couleurs proposées pour chaque partie (la première = celle de départ). « pieces » : coiffures, hauts, bas, chaussures, chapeaux et accessoires, en formes simples comme meubles3d.json (boite, sphere, cylindre, cone ; pos, taille, rot, bas, haut, seg, lum, miroir). Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1. « jambe » : la forme est sur chaque jambe (repère de la hanche, qui bouge en marchant). Couleur : un code #rrggbb, ou « teinte » (la couleur choisie pour cette partie), « teinte-sombre », « teinte-claire », ou le nom d'une autre partie (peau, cheveux, haut, bas, chaussures, chapeau, accessoire). « verrou » : à gagner (médaille « succes », couture) ou à acheter (« prix »). « aussi » : un autre nom reconnu (les tenues des médailles d'Animone 2D). Voir source/apparence.h.",
+ "couleurs": {
+  "peau": [
+   "#ffdcc4",
+   "#f6c9a4",
+   "#e0a87a",
+   "#c08552",
+   "#8d5a37",
+   "#5e3a22"
+  ],
+  "cheveux": [
+   "#6b3b1f",
+   "#4a3328",
+   "#8a5a30",
+   "#d9a441",
+   "#e2e2e6",
+   "#e05a4a",
+   "#5fa8d9",
+   "#b06fd0",
+   "#7fd6b0",
+   "#2b1d14"
+  ],
+  "haut": [
+   "#4f7d3c",
+   "#4f8fe8",
+   "#e5544b",
+   "#5fc46a",
+   "#ffb347",
+   "#b49bff",
+   "#ff8fb8",
+   "#fff0d0",
+   "#3b4b6b"
+  ],
+  "bas": [
+   "#3d4f7a",
+   "#6b5b4a",
+   "#2f3a4a",
+   "#8a6de0",
+   "#d9566b",
+   "#3fa37a",
+   "#c9a24a",
+   "#e9e4ee"
+  ],
+  "chaussures": [
+   "#6b4426",
+   "#2f3a4a",
+   "#e5544b",
+   "#f4f1ee",
+   "#4f8fe8",
+   "#3fa37a",
+   "#c9a24a",
+   "#8a6de0"
+  ],
+  "chapeau": [
+   "#e5544b",
+   "#3fbf9f",
+   "#ffd23f",
+   "#6f8fe8",
+   "#ff8fb8",
+   "#f4f1ee",
+   "#4a3550",
+   "#d9c08a"
+  ],
+  "accessoire": [
+   "#2a2a33",
+   "#e5544b",
+   "#4f8fe8",
+   "#ffd23f",
+   "#3fa37a",
+   "#ff8fb8",
+   "#f4f1ee",
+   "#8a6de0"
+  ]
+ },
+ "depart": {
+  "cheveux": "courts",
+  "haut": "tshirt",
+  "bas": "pantalon",
+  "chaussures": "chaussures",
+  "chapeau": "",
+  "accessoire": ""
+ },
+ "pieces": [
+  {
+   "id": "courts",
+   "partie": "cheveux",
+   "nom": "Courts",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.13,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.11,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "petard",
+   "partie": "cheveux",
+   "nom": "En pétard",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.05,
+      -0.04
+     ],
+     "taille": [
+      0.31,
+      0.26,
+      0.29
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      1.33,
+      -0.02
+     ],
+     "taille": [
+      0.09,
+      0.2,
+      0.09
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0.15,
+      1.28,
+      -0.04
+     ],
+     "taille": [
+      0.08,
+      0.18,
+      0.08
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      -32
+     ],
+     "miroir": true
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      1.24,
+      -0.22
+     ],
+     "taille": [
+      0.08,
+      0.18,
+      0.08
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -45,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0.13,
+      1.2,
+      -0.2
+     ],
+     "taille": [
+      0.07,
+      0.16,
+      0.07
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -35,
+      0,
+      -30
+     ],
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.14,
+      0.13
+     ],
+     "taille": [
+      0.26,
+      0.1,
+      0.16
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "milongs",
+   "partie": "cheveux",
+   "nom": "Mi-longs",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.13,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.11,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.93,
+      -0.12
+     ],
+     "taille": [
+      0.33,
+      0.3,
+      0.22
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.26,
+      0.9,
+      0.02
+     ],
+     "taille": [
+      0.07,
+      0.16,
+      0.1
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "boucles",
+   "partie": "cheveux",
+   "nom": "Bouclés",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.31,
+      0.26,
+      0.29
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.16,
+      1.25,
+      0.06
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      -0.16,
+      1.25,
+      0.06
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.22,
+      1.12,
+      -0.1
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      -0.22,
+      1.12,
+      -0.1
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.22,
+      -0.2
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.13,
+      1.16,
+      0.2
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      -0.13,
+      1.16,
+      0.2
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.22,
+      0.18
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.12,
+      1.05,
+      -0.24
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      -0.12,
+      1.05,
+      -0.24
+     ],
+     "taille": [
+      0.11,
+      0.11,
+      0.11
+     ],
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "chignon",
+   "partie": "cheveux",
+   "nom": "Chignon",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.13,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.11,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.24,
+      -0.2
+     ],
+     "taille": [
+      0.13,
+      0.13,
+      0.13
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.17,
+      -0.17
+     ],
+     "taille": [
+      0.08,
+      0.04,
+      0.08
+     ],
+     "couleur": "teinte-sombre",
+     "rot": [
+      -40,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "longs",
+   "partie": "cheveux",
+   "nom": "Longs",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.13,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.11,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.8,
+      -0.14
+     ],
+     "taille": [
+      0.3,
+      0.4,
+      0.16
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.27,
+      0.84,
+      0.02
+     ],
+     "taille": [
+      0.07,
+      0.22,
+      0.1
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "couettes",
+   "partie": "cheveux",
+   "nom": "Couettes",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.13,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.11,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.36,
+      0.95,
+      -0.08
+     ],
+     "taille": [
+      0.09,
+      0.17,
+      0.09
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      -15
+     ],
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.31,
+      1.06,
+      -0.06
+     ],
+     "taille": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "couleur": "#e8789a",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "carre",
+   "partie": "cheveux",
+   "nom": "Carré",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.13,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.11,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.95,
+      -0.05
+     ],
+     "taille": [
+      0.345,
+      0.2,
+      0.315
+     ],
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "queue",
+   "partie": "cheveux",
+   "nom": "Queue de cheval",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.13,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.11,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.9,
+      -0.33
+     ],
+     "taille": [
+      0.08,
+      0.24,
+      0.08
+     ],
+     "couleur": "teinte",
+     "rot": [
+      20,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.08,
+      -0.29
+     ],
+     "taille": [
+      0.045,
+      0.045,
+      0.045
+     ],
+     "couleur": "teinte-sombre"
+    }
+   ]
+  },
+  {
+   "id": "tshirt",
+   "partie": "haut",
+   "nom": "T-shirt",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.705,
+      0
+     ],
+     "taille": [
+      0.16,
+      0.03,
+      0.16
+     ],
+     "couleur": "teinte-sombre"
+    }
+   ]
+  },
+  {
+   "id": "sweat",
+   "partie": "haut",
+   "nom": "Sweat",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.76,
+      -0.13
+     ],
+     "taille": [
+      0.17,
+      0.1,
+      0.1
+     ],
+     "couleur": "teinte-sombre"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.4,
+      0.19
+     ],
+     "taille": [
+      0.1,
+      0.045,
+      0.02
+     ],
+     "couleur": "teinte-sombre"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.23,
+      0.45,
+      0
+     ],
+     "taille": [
+      0.068,
+      0.03,
+      0.068
+     ],
+     "couleur": "teinte-sombre",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "veste",
+   "partie": "haut",
+   "nom": "Veste",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0.075,
+      0.5,
+      0.175
+     ],
+     "taille": [
+      0.07,
+      0.2,
+      0.02
+     ],
+     "couleur": "teinte-sombre",
+     "rot": [
+      0,
+      12,
+      0
+     ],
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.52,
+      0.178
+     ],
+     "taille": [
+      0.03,
+      0.18,
+      0.015
+     ],
+     "couleur": "#f4f0e8"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.23,
+      0.45,
+      0
+     ],
+     "taille": [
+      0.068,
+      0.03,
+      0.068
+     ],
+     "couleur": "teinte-sombre",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "mariniere",
+   "partie": "haut",
+   "nom": "Marinière",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.36,
+      0
+     ],
+     "taille": [
+      0.206,
+      0.025,
+      0.206
+     ],
+     "couleur": "#ffffff"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.46,
+      0
+     ],
+     "taille": [
+      0.192,
+      0.025,
+      0.192
+     ],
+     "couleur": "#ffffff"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.56,
+      0
+     ],
+     "taille": [
+      0.177,
+      0.025,
+      0.177
+     ],
+     "couleur": "#ffffff"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.65,
+      0
+     ],
+     "taille": [
+      0.165,
+      0.025,
+      0.165
+     ],
+     "couleur": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "salopette",
+   "partie": "haut",
+   "nom": "Salopette",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.34,
+      0
+     ],
+     "taille": [
+      0.218,
+      0.1,
+      0.218
+     ],
+     "couleur": "bas"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.5,
+      0.17
+     ],
+     "taille": [
+      0.11,
+      0.1,
+      0.02
+     ],
+     "couleur": "bas"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.09,
+      0.63,
+      0.15
+     ],
+     "taille": [
+      0.02,
+      0.08,
+      0.02
+     ],
+     "couleur": "bas",
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.09,
+      0.58,
+      0.19
+     ],
+     "taille": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "couleur": "#ffd23f",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "robe",
+   "partie": "haut",
+   "nom": "Robe",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.26,
+      0
+     ],
+     "taille": [
+      0.2,
+      0.3,
+      0.2
+     ],
+     "couleur": "teinte",
+     "bas": 1.5,
+     "haut": 1
+    }
+   ]
+  },
+  {
+   "id": "robe-volants",
+   "partie": "haut",
+   "nom": "Robe à volants",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.26,
+      0
+     ],
+     "taille": [
+      0.2,
+      0.3,
+      0.2
+     ],
+     "couleur": "teinte",
+     "bas": 1.5,
+     "haut": 1
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.13,
+      0
+     ],
+     "taille": [
+      0.31,
+      0.05,
+      0.31
+     ],
+     "couleur": "teinte-claire"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.27,
+      0
+     ],
+     "taille": [
+      0.26,
+      0.05,
+      0.26
+     ],
+     "couleur": "teinte-claire"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.23,
+      0.56,
+      0
+     ],
+     "taille": [
+      0.09,
+      0.06,
+      0.09
+     ],
+     "couleur": "teinte-claire",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "cape",
+   "partie": "haut",
+   "nom": "Cape de héros",
+   "verrou": true,
+   "succes": "heros",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.47,
+      -0.21
+     ],
+     "taille": [
+      0.21,
+      0.27,
+      0.02
+     ],
+     "couleur": "teinte-sombre",
+     "rot": [
+      8,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.73,
+      0
+     ],
+     "taille": [
+      0.17,
+      0.05,
+      0.17
+     ],
+     "couleur": "#ffd23f",
+     "haut": 0.8
+    }
+   ]
+  },
+  {
+   "id": "kimono",
+   "partie": "haut",
+   "nom": "Kimono",
+   "verrou": true,
+   "succes": "cuisinier",
+   "prix": 2000,
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0.26,
+      0.5,
+      0
+     ],
+     "taille": [
+      0.1,
+      0.2,
+      0.1
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      22
+     ],
+     "bas": 1.3,
+     "miroir": true
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.43,
+      0
+     ],
+     "taille": [
+      0.208,
+      0.07,
+      0.208
+     ],
+     "couleur": "teinte-sombre"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.05,
+      0.61,
+      0.165
+     ],
+     "taille": [
+      0.02,
+      0.1,
+      0.02
+     ],
+     "couleur": "#f4f0e8",
+     "rot": [
+      0,
+      0,
+      28
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "champion",
+   "partie": "haut",
+   "nom": "Tenue de champion",
+   "verrou": true,
+   "succes": "champion",
+   "aussi": "Tenue de championne",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.19,
+      0.69,
+      0
+     ],
+     "taille": [
+      0.085,
+      0.04,
+      0.085
+     ],
+     "couleur": "#ffd23f",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.5,
+      0.17
+     ],
+     "taille": [
+      0.03,
+      0.21,
+      0.02
+     ],
+     "couleur": "#ffd23f",
+     "rot": [
+      0,
+      0,
+      35
+     ]
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.705,
+      0
+     ],
+     "taille": [
+      0.16,
+      0.03,
+      0.16
+     ],
+     "couleur": "#ffd23f"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.62,
+      0.175
+     ],
+     "taille": [
+      0.04,
+      0.04,
+      0.015
+     ],
+     "couleur": "#e5544b",
+     "lum": 0.2
+    }
+   ]
+  },
+  {
+   "id": "pantalon",
+   "partie": "bas",
+   "nom": "Pantalon",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      -0.13,
+      0
+     ],
+     "taille": [
+      0.078,
+      0.27,
+      0.078
+     ],
+     "couleur": "teinte",
+     "bas": 0.95,
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "partie": "bas",
+   "nom": "Short",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      -0.06,
+      0
+     ],
+     "taille": [
+      0.082,
+      0.13,
+      0.082
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "pantalon-large",
+   "partie": "bas",
+   "nom": "Pantalon large",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      -0.13,
+      0
+     ],
+     "taille": [
+      0.085,
+      0.27,
+      0.085
+     ],
+     "couleur": "teinte",
+     "bas": 1.25,
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "jupe",
+   "partie": "bas",
+   "nom": "Jupe",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.25,
+      0
+     ],
+     "taille": [
+      0.2,
+      0.18,
+      0.2
+     ],
+     "couleur": "teinte",
+     "bas": 1.3
+    }
+   ]
+  },
+  {
+   "id": "chaussures",
+   "partie": "chaussures",
+   "nom": "Chaussures",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      -0.3,
+      0.03
+     ],
+     "taille": [
+      0.085,
+      0.055,
+      0.11
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "bottes",
+   "partie": "chaussures",
+   "nom": "Bottes",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "taille": [
+      0.082,
+      0.2,
+      0.082
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      -0.3,
+      0.035
+     ],
+     "taille": [
+      0.09,
+      0.06,
+      0.12
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "baskets",
+   "partie": "chaussures",
+   "nom": "Baskets",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      -0.3,
+      0.03
+     ],
+     "taille": [
+      0.088,
+      0.058,
+      0.115
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      -0.345,
+      0.03
+     ],
+     "taille": [
+      0.08,
+      0.012,
+      0.105
+     ],
+     "couleur": "#ffffff",
+     "jambe": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      -0.265,
+      0.075
+     ],
+     "taille": [
+      0.04,
+      0.02,
+      0.035
+     ],
+     "couleur": "#ffffff",
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "sandales",
+   "partie": "chaussures",
+   "nom": "Sandales",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      -0.31,
+      0.03
+     ],
+     "taille": [
+      0.07,
+      0.04,
+      0.095
+     ],
+     "couleur": "peau",
+     "jambe": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      -0.345,
+      0.03
+     ],
+     "taille": [
+      0.075,
+      0.012,
+      0.1
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      -0.305,
+      0.06
+     ],
+     "taille": [
+      0.072,
+      0.014,
+      0.02
+     ],
+     "couleur": "teinte-sombre",
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "bottes-champion",
+   "partie": "chaussures",
+   "nom": "Bottes de champion",
+   "verrou": true,
+   "succes": "champion",
+   "aussi": "Bottes de championne",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "taille": [
+      0.082,
+      0.2,
+      0.082
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      -0.3,
+      0.035
+     ],
+     "taille": [
+      0.09,
+      0.06,
+      0.12
+     ],
+     "couleur": "teinte",
+     "jambe": true
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "taille": [
+      0.09,
+      0.03,
+      0.09
+     ],
+     "couleur": "#ffd23f",
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "casquette",
+   "partie": "chapeau",
+   "nom": "Casquette",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.17,
+      0
+     ],
+     "taille": [
+      0.315,
+      0.18,
+      0.305
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      1.13,
+      0.3
+     ],
+     "taille": [
+      0.2,
+      0.015,
+      0.12
+     ],
+     "couleur": "teinte-sombre",
+     "rot": [
+      10,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bonnet",
+   "partie": "chapeau",
+   "nom": "Bonnet",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.15,
+      -0.02
+     ],
+     "taille": [
+      0.335,
+      0.23,
+      0.325
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.04,
+      -0.02
+     ],
+     "taille": [
+      0.33,
+      0.06,
+      0.33
+     ],
+     "couleur": "teinte-sombre"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.39,
+      -0.02
+     ],
+     "taille": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "couleur": "#ffffff"
+    }
+   ]
+  },
+  {
+   "id": "paille",
+   "partie": "chapeau",
+   "nom": "Chapeau de paille",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.18,
+      0
+     ],
+     "taille": [
+      0.5,
+      0.02,
+      0.5
+     ],
+     "couleur": "#e8c872",
+     "seg": 16
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.27,
+      0
+     ],
+     "taille": [
+      0.24,
+      0.16,
+      0.24
+     ],
+     "couleur": "#e8c872",
+     "haut": 0.9,
+     "seg": 14
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.21,
+      0
+     ],
+     "taille": [
+      0.245,
+      0.035,
+      0.245
+     ],
+     "couleur": "teinte",
+     "seg": 14
+    }
+   ]
+  },
+  {
+   "id": "couronne",
+   "partie": "chapeau",
+   "nom": "Couronne",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "taille": [
+      0.17,
+      0.1,
+      0.17
+     ],
+     "couleur": "#ffd23f",
+     "seg": 10,
+     "lum": 0.15
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      1.4,
+      0.16
+     ],
+     "taille": [
+      0.035,
+      0.08,
+      0.035
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.15
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0.15,
+      1.4,
+      0.05
+     ],
+     "taille": [
+      0.035,
+      0.08,
+      0.035
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.15
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      -0.15,
+      1.4,
+      0.05
+     ],
+     "taille": [
+      0.035,
+      0.08,
+      0.035
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.15
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0.1,
+      1.4,
+      -0.13
+     ],
+     "taille": [
+      0.035,
+      0.08,
+      0.035
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.15
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      -0.1,
+      1.4,
+      -0.13
+     ],
+     "taille": [
+      0.035,
+      0.08,
+      0.035
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.15
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.3,
+      0.17
+     ],
+     "taille": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "couleur": "teinte",
+     "lum": 0.3
+    }
+   ]
+  },
+  {
+   "id": "oreilles",
+   "partie": "chapeau",
+   "nom": "Oreilles de chat",
+   "verrou": true,
+   "succes": "tendresse",
+   "prix": 1200,
+   "formes": [
+    {
+     "forme": "cone",
+     "pos": [
+      0.17,
+      1.3,
+      0
+     ],
+     "taille": [
+      0.09,
+      0.16,
+      0.05
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      -20
+     ],
+     "miroir": true
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0.17,
+      1.29,
+      0.025
+     ],
+     "taille": [
+      0.05,
+      0.1,
+      0.03
+     ],
+     "couleur": "#ff8fb8",
+     "rot": [
+      0,
+      0,
+      -20
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "magicien",
+   "partie": "chapeau",
+   "nom": "Chapeau de magicien",
+   "verrou": true,
+   "succes": "collectionneur",
+   "formes": [
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      1.45,
+      -0.02
+     ],
+     "taille": [
+      0.26,
+      0.5,
+      0.26
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -8,
+      0,
+      0
+     ],
+     "seg": 12
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "taille": [
+      0.42,
+      0.02,
+      0.42
+     ],
+     "couleur": "teinte",
+     "seg": 14
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.1,
+      1.45,
+      0.14
+     ],
+     "taille": [
+      0.035,
+      0.035,
+      0.035
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.3
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      -0.07,
+      1.6,
+      0.07
+     ],
+     "taille": [
+      0.025,
+      0.025,
+      0.025
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.3
+    }
+   ]
+  },
+  {
+   "id": "casque",
+   "partie": "chapeau",
+   "nom": "Casque d'explorateur",
+   "verrou": true,
+   "succes": "explorateur",
+   "prix": 1500,
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "taille": [
+      0.33,
+      0.2,
+      0.33
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.13,
+      0
+     ],
+     "taille": [
+      0.42,
+      0.02,
+      0.42
+     ],
+     "couleur": "teinte-sombre",
+     "seg": 14
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.16,
+      0
+     ],
+     "taille": [
+      0.335,
+      0.03,
+      0.335
+     ],
+     "couleur": "#6b4426",
+     "seg": 14
+    }
+   ]
+  },
+  {
+   "id": "bandeau",
+   "partie": "chapeau",
+   "nom": "Bandeau étoile",
+   "verrou": true,
+   "prix": 600,
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "taille": [
+      0.305,
+      0.05,
+      0.305
+     ],
+     "couleur": "teinte",
+     "haut": 0.98,
+     "seg": 14
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.12,
+      0.3
+     ],
+     "taille": [
+      0.06,
+      0.06,
+      0.02
+     ],
+     "couleur": "#ffd23f",
+     "lum": 0.3
+    }
+   ]
+  },
+  {
+   "id": "noeud",
+   "partie": "chapeau",
+   "nom": "Nœud",
+   "aussi": "Noeud",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.12,
+      1.27,
+      -0.06
+     ],
+     "taille": [
+      0.1,
+      0.06,
+      0.05
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      20
+     ],
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.26,
+      -0.04
+     ],
+     "taille": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "couleur": "teinte-sombre"
+    }
+   ]
+  },
+  {
+   "id": "haut-de-forme",
+   "partie": "chapeau",
+   "nom": "Haut-de-forme",
+   "prix": 800,
+   "verrou": true,
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "taille": [
+      0.2,
+      0.32,
+      0.2
+     ],
+     "couleur": "teinte",
+     "seg": 14
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.24,
+      0
+     ],
+     "taille": [
+      0.32,
+      0.02,
+      0.32
+     ],
+     "couleur": "teinte",
+     "seg": 14
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.29,
+      0
+     ],
+     "taille": [
+      0.205,
+      0.04,
+      0.205
+     ],
+     "couleur": "teinte-claire",
+     "seg": 14
+    }
+   ]
+  },
+  {
+   "id": "lunettes",
+   "partie": "accessoire",
+   "nom": "Lunettes",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0.1,
+      1.02,
+      0.292
+     ],
+     "taille": [
+      0.065,
+      0.01,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.1,
+      0.9,
+      0.292
+     ],
+     "taille": [
+      0.065,
+      0.01,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.165,
+      0.96,
+      0.29
+     ],
+     "taille": [
+      0.01,
+      0.065,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.035,
+      0.96,
+      0.292
+     ],
+     "taille": [
+      0.01,
+      0.065,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.98,
+      0.295
+     ],
+     "taille": [
+      0.035,
+      0.008,
+      0.008
+     ],
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "lunettes-soleil",
+   "partie": "accessoire",
+   "nom": "Lunettes de soleil",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0.1,
+      0.965,
+      0.295
+     ],
+     "taille": [
+      0.075,
+      0.045,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.98,
+      0.296
+     ],
+     "taille": [
+      0.03,
+      0.008,
+      0.008
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.18,
+      0.97,
+      0.2
+     ],
+     "taille": [
+      0.008,
+      0.008,
+      0.09
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "echarpe",
+   "partie": "accessoire",
+   "nom": "Écharpe",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.73,
+      0
+     ],
+     "taille": [
+      0.17,
+      0.07,
+      0.17
+     ],
+     "couleur": "teinte",
+     "seg": 12
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.08,
+      0.6,
+      0.17
+     ],
+     "taille": [
+      0.045,
+      0.1,
+      0.02
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sac-a-dos",
+   "partie": "accessoire",
+   "nom": "Sac à dos",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.5,
+      -0.22
+     ],
+     "taille": [
+      0.14,
+      0.15,
+      0.07
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.43,
+      -0.295
+     ],
+     "taille": [
+      0.09,
+      0.06,
+      0.02
+     ],
+     "couleur": "teinte-sombre"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.1,
+      0.58,
+      0.165
+     ],
+     "taille": [
+      0.02,
+      0.11,
+      0.015
+     ],
+     "couleur": "teinte-sombre",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "papillon",
+   "partie": "accessoire",
+   "nom": "Nœud papillon",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.05,
+      0.72,
+      0.165
+     ],
+     "taille": [
+      0.05,
+      0.035,
+      0.02
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.72,
+      0.175
+     ],
+     "taille": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "couleur": "teinte-sombre"
+    }
+   ]
+  },
+  {
+   "id": "medaillon",
+   "partie": "accessoire",
+   "nom": "Médaillon",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.715,
+      0
+     ],
+     "taille": [
+      0.16,
+      0.01,
+      0.16
+     ],
+     "couleur": "#ffd23f",
+     "seg": 12
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.6,
+      0.178
+     ],
+     "taille": [
+      0.035,
+      0.04,
+      0.015
+     ],
+     "couleur": "teinte",
+     "lum": 0.2
+    }
+   ]
+  },
+  {
+   "id": "sacoche",
+   "partie": "accessoire",
+   "nom": "Sacoche",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0.23,
+      0.36,
+      0.04
+     ],
+     "taille": [
+      0.04,
+      0.08,
+      0.09
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.55,
+      0.165
+     ],
+     "taille": [
+      0.02,
+      0.25,
+      0.01
+     ],
+     "couleur": "teinte-sombre",
+     "rot": [
+      0,
+      0,
+      38
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -16,6 +16,7 @@
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "jeu.h"
 #include "carte.h"
+#include "apparence.h"     /* l'apparence du héros : coiffure, vêtements, chaussures, chapeau, accessoire, couleurs */
 #include "audio3d.h"       /* la musique de chaque carte */
 #include "physique.h"
 #include "camera.h"
@@ -44,6 +45,7 @@
 #include "ecran2d.h"       /* les écrans d'Animone 2D par-dessus le monde (dessin, dialogues, listes, saisie) */
 #include "options3d.h"     /* options : touches de la manette, adresse du NAS */
 #include "menus2d.h"       /* les menus en jeu dessinés comme Animone 2D : barre, tiroir « Plus », pages */
+#include "garde_robe.h"    /* Mon apparence : la garde-robe du héros (apparence.h) */
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
 #include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */
 #include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */
@@ -136,8 +138,6 @@ int main(int argc, char **argv) {
     majVerifier();                    /* une nouvelle version du jeu sur le NAS ? (proposée à l'écran titre) */
     carteInit(); effetsInit(); histoireInit(); contenuCharger(); optionsCharger();
     if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
-    cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
-    JOUEUR = construirePerso(couleurHex(jstr(jo, "cheveux", "#6b3b1f")), couleurHex(jstr(jo, "habit", "#4f7d3c")));
     if (NESP == 0) SDL_Log("Aucun Animone : le dossier du contenu est-il là ? (%s)", CONTENU);
 #if !defined(__SWITCH__) && !defined(__ANDROID__)
     const char *icones = getenv("ANIMONE3D_ICONES");   /* tools/icones.sh : les images 2D rendues depuis les modèles */

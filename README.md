@@ -469,14 +469,31 @@ vérifie que chaque meuble du jeu a ses formes, et qu'elles dessinent les mêmes
 
 ### Éditeur des décors 3D des cartes (page d'admin du NAS)
 
-**Modèles 3D → Décors des cartes** : les 67 décors des cartes (arbres, sapins, palmiers, rochers, fleurs, herbes, lanternes, statues,
+**Modèles 3D → Décors des cartes** : les 68 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, lanternes, statues,
 puits, cristaux…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
 (`decorJSON` de `source/decors.h`, appelé par `decorPiece` de carte.h et par le décor des combats). « Tourné au hasard » et
 « taille au hasard ± » font varier chaque case. Changer, créer (copié d'un autre ; on le pose ensuite dans une carte avec
 l'atelier → Cartes → Décor), supprimer (la carte reprend le dessin écrit dans le jeu), remettre comme dans la Release.
-La barrière (qui suit ses voisines) et les champignons (qui brillent dans les bois à lucioles) restent dessinés par le jeu.
+« Suit ses voisins » tourne la barrière comme la ligne qu'elle forme. Les champignons (qui brillent dans les bois à lucioles) restent dessinés par le jeu.
 `ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
 l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
+
+### Mon apparence : la garde-robe du héros (comme Animone 2D)
+
+**Menu → Plus → Système → Mon apparence** : la couleur de peau, puis pour la coiffure, le haut, le bas, les chaussures, le chapeau
+et l'accessoire une pièce et une couleur (gauche / droite ou A ; « Au hasard » ; Y ou toucher le héros : le voir de dos). À droite,
+le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` (45 pièces : 9 coiffures, 10 hauts, 4 bas,
+5 chaussures, 10 chapeaux, 7 accessoires ; les couleurs proposées pour chaque partie), dessinées par `source/apparence.h` sur un corps
+de base (« jambe » : sur chaque jambe, qui bouge en marchant ; couleur « teinte » = la couleur choisie). Les tenues fermées (cape,
+kimono, oreilles de chat…) s'ouvrent comme dans Animone 2D : une médaille (`tenue` de `succes.json`, ou `succes` de la pièce), la
+machine à coudre (`tenue` de `recettes.json`) ou en les achetant (`prix`) ; drapeau « tenue:<id> ». L'apparence est dans la sauvegarde
+(« apparence ») et part avec la présence en ligne (« look ») : les autres joueurs nous voient habillés pareil. Page : `source/garde_robe.h` ;
+étape 66 du scénario (captures `74a` à `74c`).
+
+**Modèles 3D → Personnages** de la page d'admin du NAS : changer les formes d'une pièce avec un aperçu du héros entier (essayer avec
+les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille ; créer une pièce (copiée d'une autre), la supprimer, la
+remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
+`/api/admin/apparence*` de `serveur3d.py`).
 
 ### Autres options (comme Animone 2D)
 

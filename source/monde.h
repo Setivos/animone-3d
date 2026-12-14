@@ -18,11 +18,10 @@ static struct {
     char info[120]; float infoT;
     int monture, surf, montureQui; Lecteur montLect;   /* sur le dos d'un Animone (Y), ou sur l'eau (surf) : lequel, et ses animations */
 } M;
-static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
        PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED, PG_AVENTURES, PG_MARCHE, PG_TRESOR, PG_RELACHER,     /* la vie au village (vie.h) */
-       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS, PG_BADGES };   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
+       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS, PG_BADGES, PG_APPARENCE };   /* PG_APPARENCE : Mon apparence (garde_robe.h) */   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -303,8 +302,8 @@ static void mondeDessiner3D(void) {
         float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[M.montureQui], &cr, &cg, &cb);
         dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, cr, cg, cb, 1);
         if (!M.surf) dessinerOmbre(s, .45f * k);
-        dessinerPerso(&JOUEUR, v3(M.x, y + (M.surf ? .42f : .72f) * k, M.z), M.angle, 0, TEMPS);
-    } else dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
+        joueurDessiner(v3(M.x, y + (M.surf ? .42f : .72f) * k, M.z), M.angle, 0);   /* (apparence.h) */
+    } else joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
     promeneursDessiner();
     enligneDessiner3D();
     duoDessiner3D();

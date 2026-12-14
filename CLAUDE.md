@@ -60,7 +60,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Décors 3D des cartes (Modèles 3D → Décors, demande de steve 2026-12-14) : `contenu/decors3d.json` (nom = celui des cartes, titre,
   `tourner`, `varier`, formes comme les meubles), `decorJSON` / `decorJSONDessiner` (decors.h ; appelés par `decorPiece` de carte.h et
   `decorNom`) ; export `ANIMONE3D_DECORS_EXPORT` (hook `CREC` de rendu.h qui note cBoite/cTronc/cSphere) ; `/api/admin/decors|decor|
-  decor_ecrire|decor_nouveau|decor_supprimer|decor_remettre`. Barrière et champignons restent en C. Même page que les meubles (`MB.genre`).
+  decor_ecrire|decor_nouveau|decor_supprimer|decor_remettre`. `aligner` (barrière : tournée selon ses voisins, `estDecor`), `surleau`. Les champignons restent en C. Même page que les meubles (`MB.genre`).
 - Atelier 3D (choix de steve, 2026-12-14 : réécrit pour la 3D, pas une copie de l'atelier 2D) : `http://<nas>:8886/atelier`,
   pages dans `serveur/atelier3d/` (copiées par build.yml), même mot de passe que `/admin`. `/api/admin/atelier/*` de serveur3d.py :
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
@@ -167,6 +167,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Sac : poches `SAC_CATS` (`sacCat`, `sacCatDe`, `sacOngletsMaj` ; MN.sel reste la ligne du sac), capture `32b-sac-soins`.
   `ecran2d.h` a le thème (`theme.json`) et l'habillage pixel art (`duel/habillage-ui.png`) d'Animone 2D, copiés par `copier_histoire.py`.
   PG_VIE n'est plus une page : `menuDepuisVie` renvoie au menu ; Saison et Titres : L/R depuis Succès ; NG+ dans les options.
+- Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
+  `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
+  la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
+  par `apTenueDonner` (médailles, couture de vie.h) ou achat) et `source/garde_robe.h` (après menus2d.h : page `PG_APPARENCE`, menu
+  `MN_APPARENCE`). Admin → Modèles 3D → Personnages : `serveur/personnages3d.js`, `/api/admin/apparence*`. Étape 66 du scénario.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

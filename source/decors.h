@@ -68,9 +68,9 @@ static void dLampe(Constr *c, V3 p, V3 pied, V3 lumiere, float h) {
 }
 
 /* ---- un décor d'après son nom ; renvoie 0 s'il ne le connaît pas ---- */
-static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y);
+static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y, int lelongX);
 static int decorNom(Constr *c, const char *t, V3 p, int x, int y, int bloque) {
-    if (decorJSONDessiner(c, t, p, x, y)) return 1;
+    if (decorJSONDessiner(c, t, p, x, y, 1)) return 1;
     V3 bois = couleurHex("#7a4a26");
     if (!strcmp(t, "cerisier")) dArbreRond(c, p, x, y, couleurHex("#6b3a2a"), couleurHex("#f6b3cd"), couleurHex("#ef9cbf"), couleurHex("#ffd0e0"), 1.05f);
     else if (!strcmp(t, "arbre-fruitier")) {
@@ -556,8 +556,9 @@ static int meublesExporter(const char *chemin) {
 }
 /* ---- les décors des cartes en formes simples : contenu/decors3d.json (page d'admin → Modèles 3D → Décors), la copie du NAS d'abord ----
    Mêmes formes que les meubles (meubleFormes), posées au centre de la case ; « tourner » : chaque case le tourne au hasard,
-   « varier » : sa taille change au hasard de ± cette part (0,15 = ± 15 %) ; « surleau » : posé à la hauteur 0 (la surface de l'eau). Un nom absent du fichier garde son dessin écrit en C
-   (decorNom, decorPiece de carte.h : la barrière suit ses voisines, les champignons brillent dans les bois à lucioles). */
+   « varier » : sa taille change au hasard de ± cette part (0,15 = ± 15 %) ; « aligner » : fait le long de x, tourné quand ses voisins
+   du même nom sont en haut ou en bas (barrière) ; « surleau » : posé à la hauteur 0 (la surface de l'eau). Un nom absent du fichier garde son dessin écrit en C
+   (decorNom, decorPiece de carte.h ; les champignons, qui brillent dans les bois à lucioles, restent en C). */
 static cJSON *DECORS_J; static int DECORS_LU, DECORS_C;
 static cJSON *decorJSON(const char *nom) {
     if (CREC || DECORS_C) return NULL;
@@ -565,9 +566,12 @@ static cJSON *decorJSON(const char *nom) {
     cJSON *it; cJSON_ArrayForEach(it, cJSON_GetObjectItem(DECORS_J, "decors")) if (!strcmp(jstr(it, "nom", ""), nom)) return it;
     return NULL;
 }
-static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y) {
+/* lelongX : un voisin du même nom à gauche ou à droite (carte.h) ; « aligner » : le décor est fait le long de x (barrière, clôture)
+   et tourne d'un quart de tour quand ses voisins sont en haut ou en bas */
+static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y, int lelongX) {
     cJSON *d = decorJSON(t); if (!d) return 0;
     float a = cJSON_IsTrue(cJSON_GetObjectItem(d, "tourner")) ? hachef(x, y, 61) * 2 * PI : 0;
+    if (cJSON_IsTrue(cJSON_GetObjectItem(d, "aligner")) && !lelongX) a += PI / 2;
     float k = 1 + (hachef(x, y, 62) - .5f) * 2 * (float)jnum(d, "varier", 0);
     if (cJSON_IsTrue(cJSON_GetObjectItem(d, "surleau"))) p.y = 0;          /* nénuphar, lotus : à la surface de l'eau */
     MB = m4mul(m4trans(p), m4mul(m4rotY(a), m4echelle(v3(k, k, k))));
@@ -576,7 +580,7 @@ static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y) {
 }
 /* les noms exportés (ANIMONE3D_DECORS_EXPORT) : ceux de decorNom et de decorPiece (carte.h), sauf les meubles d'intérieur */
 static const char *DECORS_NOMS[] = {"arbre", "arbre-fleuri", "sapin", "buisson", "rocher", "fleurs-roses", "fleurs-bleues", "fleurs-jaunes",
-    "souche", "nenuphar", "lampadaire", "panneau", "cerisier", "arbre-fruitier", "arbre-a-bonbons", "saule", "arbre-mort", "sapin-enneige",
+    "souche", "nenuphar", "barriere", "lampadaire", "panneau", "cerisier", "arbre-fruitier", "arbre-a-bonbons", "saule", "arbre-mort", "sapin-enneige",
     "palmier", "arbre-tropical", "bambou", "cactus", "champignon-geant", "champi-lumineux", "cristaux", "cristal-noir", "glacons", "stalagmite",
     "rocher-zen", "rocher-noir", "rocher-fumant", "colonne", "stele", "statue", "lanterne-pierre", "lampadaire-gaz", "tonneau", "caisse", "puits",
     "haie", "ronces", "buisson-fleuri", "touffe-de-fleurs", "tournesols", "lotus", "roseaux", "algues", "fougere", "plante-grimpante-sur-u",
@@ -630,6 +634,7 @@ static int decorsExporter(const char *chemin) {
         cJSON *d = cJSON_CreateObject(); cJSON_AddStringToObject(d, "nom", DECORS_NOMS[i]);
         if (varie) { cJSON_AddTrueToObject(d, "tourner"); cJSON_AddNumberToObject(d, "varier", .15); }
         if (!strcmp(DECORS_NOMS[i], "nenuphar") || !strcmp(DECORS_NOMS[i], "lotus")) cJSON_AddTrueToObject(d, "surleau");
+        if (!strcmp(DECORS_NOMS[i], "barriere")) cJSON_AddTrueToObject(d, "aligner");
         cJSON_AddItemToObject(d, "formes", f[0]); cJSON_AddItemToArray(L, d); n++;
     }
     DECORS_C = 0;

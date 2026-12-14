@@ -1,5 +1,5 @@
 {
- "_aide": "Les décors des cartes (arbres, rochers, lanternes…) en formes simples (page d'admin du NAS → Modèles 3D → Décors). Mêmes formes que meubles3d.json, au centre de la case ; tourner : chaque case le tourne au hasard ; varier : sa taille change au hasard (± cette part) ; surleau : posé à la surface de l'eau. Un nom absent garde son dessin en C (decors.h, carte.h).",
+ "_aide": "Les décors des cartes (arbres, rochers, lanternes…) en formes simples (page d'admin du NAS → Modèles 3D → Décors). Mêmes formes que meubles3d.json, au centre de la case ; tourner : chaque case le tourne au hasard ; varier : sa taille change au hasard (± cette part) ; surleau : posé à la surface de l'eau. aligner : fait le long de x, tourné quand ses voisins sont en haut ou en bas (barrière). Un nom absent garde son dessin en C (decors.h, carte.h).",
  "decors": [
   {"nom": "arbre", "titre": "Arbre", "tourner": true, "varier": 0.15, "formes": [
    {"forme": "cylindre", "pos": [0, 0.5295, 0], "taille": [0.153, 1.059, 0.153], "rot": [0, -103.4543, 0], "couleur": "#7a4a26", "haut": 0.6923, "seg": 7},
@@ -95,6 +95,11 @@
   {"nom": "nenuphar", "titre": "Nénuphar", "surleau": true, "formes": [
    {"forme": "cylindre", "pos": [0.1, -0.1, 0], "taille": [0.22, 0.02, 0.22], "couleur": "#4f9a34"},
    {"forme": "sphere", "pos": [0.1, -0.06, 0], "taille": [0.07, 0.05, 0.07], "couleur": "#f5a3c7", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "barriere", "titre": "Barrière (clôture)", "aligner": true, "formes": [
+   {"forme": "boite", "pos": [0, 0.3, 0], "taille": [0.07, 0.3, 0.07], "couleur": "#c9925a"},
+   {"forme": "boite", "pos": [0, 0.22, 0], "taille": [0.5, 0.04, 0.03], "couleur": "#b58351"},
+   {"forme": "boite", "pos": [0, 0.44, 0], "taille": [0.5, 0.04, 0.03], "couleur": "#b58351"}
   ]},
   {"nom": "lampadaire", "titre": "Lampadaire", "formes": [
    {"forme": "cylindre", "pos": [0, 0.7, 0], "taille": [0.05, 1.4, 0.05], "couleur": "#3a3f4a", "haut": 0.8, "seg": 6},
