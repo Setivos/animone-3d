@@ -246,6 +246,10 @@ def maj_installer(force=False):
                 os.remove(dest); retires += 1
         r['installee'] = d['n']; r['fichiers'] = apres; r['date'] = int(time.time()); r['gardes'] = gardes
         maj_ecrire(r)
+        try:
+            fusionner_gardes(gardes)
+        except Exception as e:                   # (jamais bloquant)
+            journal('Fusion des fichiers gardés : %s' % e)
         _maj['etat'] = ''
         journal('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)))
         bilan = {'installee': d['n'], 'nouveau': True, 'ecrits': ecrits, 'retires': retires, 'gardes': gardes, 'relance': serveur_change}
@@ -256,6 +260,64 @@ def maj_installer(force=False):
         if serveur_change and not os.environ.get('ANIMONE3D_PAS_DE_RELANCE'):
             threading.Timer(1.0, lambda: os.execv(sys.executable, [sys.executable] + sys.argv)).start()
         return bilan
+
+
+# Les fichiers changés sur le NAS sont gardés à chaque Release ; ceux-ci reçoivent quand même ce que la Release ajoute
+# (nouvelles pièces, nouveaux meubles, nouveaux décors, nouvelles clés), sans toucher à ce qui a été changé ici.
+# (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
+FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
+                 'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None)}
+
+
+def fusionner_json(ici, neuf, liste, cle):
+    """Ajoute à ici ce que neuf a en plus : les éléments de la liste (par leur clé), les clés manquantes (sur deux niveaux)."""
+    ajouts = 0
+    if not isinstance(ici, dict) or not isinstance(neuf, dict):
+        return 0
+    for k, v in neuf.items():
+        if k == liste:
+            continue
+        if k not in ici:
+            ici[k] = v; ajouts += 1
+        elif isinstance(v, dict) and isinstance(ici[k], dict):
+            for k2, v2 in v.items():
+                if k2 not in ici[k]:
+                    ici[k][k2] = v2; ajouts += 1
+    if liste and isinstance(neuf.get(liste), list):
+        l = ici.setdefault(liste, [])
+        if isinstance(l, list):
+            deja = {x.get(cle) for x in l if isinstance(x, dict)}
+            for i, x in enumerate(neuf[liste]):
+                if isinstance(x, dict) and x.get(cle) not in deja:
+                    l.insert(min(i, len(l)), x); deja.add(x.get(cle)); ajouts += 1
+    return ajouts
+
+
+def fusionner_gardes(gardes=None):
+    """Pour les fichiers gardés (changés sur le NAS) : y ajouter ce que la Release installée a de nouveau."""
+    if gardes is None:
+        gardes = maj_reglages().get('gardes', [])
+    try:
+        z = zipfile.ZipFile(RELEASE_ZIP)
+    except (OSError, zipfile.BadZipFile):
+        return 0
+    total = 0
+    with z:
+        for rel in gardes:
+            if rel not in FUSION_LISTES:
+                continue
+            liste, cle = FUSION_LISTES[rel]
+            try:
+                neuf = json.loads(z.read('animone3d/' + rel).decode('utf-8'))
+                l = atelier_lire(rel[len('contenu/'):])
+            except (KeyError, ValueError, MajErreur):
+                continue
+            ici = l['donnees']
+            n = fusionner_json(ici, neuf, liste, cle)
+            if n:
+                atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
+                total += n
+    return total
 
 
 def maj_auto():
@@ -4297,6 +4359,10 @@ class Requete(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     print(f'Animone 3D : contenu {RACINE}, port {PORT} ({len(fichiers())} fichiers)', flush=True)
     consoles_charger()
+    try:
+        fusionner_gardes()                     # après une Release installée par l'ancien serveur
+    except Exception as e:
+        journal('Fusion des fichiers gardés : %s' % e)
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':
         threading.Thread(target=maj_auto, daemon=True).start()
     ThreadingHTTPServer(('', PORT), Requete).serve_forever()
