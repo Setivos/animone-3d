@@ -455,6 +455,18 @@ os, miroir, détail), en ajouter, dupliquer, supprimer, annuler (Ctrl+Z), avec l
 face, de côté, de dessus, couleurs des os). **Enregistrer** refait le modèle 3D et son image 2D sur le NAS ; les consoles les
 prennent au prochain lancement, et une nouvelle Release ne les écrase pas.
 
+### Éditeur des meubles 3D (page d'admin du NAS)
+
+Onglet **Meubles 3D** de `http://<nas>:8886/admin` : les meubles des maisons (et des intérieurs des cartes) sont des formes simples
+dans `contenu/meubles3d.json` (boîtes, sphères, cylindres, cônes ; place, taille, rotation, couleur, « brille », miroir), lues par
+`meubleJSON()` de `source/decors.h` (une sorte absente du fichier garde le dessin écrit dans `mobilier()`). L'onglet change les formes
+avec un aperçu 3D (vues de face, de côté, de dessus, teinte de chaque style), le nom et le prix de ses objets (`meuble-<sorte>[-<style>]`
+d'`objets.json`) et sa vente à la boutique de Capucine ; **Nouveau meuble** en crée un (copié d'un autre, avec son objet) ;
+**Supprimer** retire ses formes, ses objets et sa place à la boutique ; **Remettre comme dans la Release**. Chaque enregistrement
+garde l'ancienne version (historique de l'atelier) ; les consoles prennent les meubles au prochain lancement.
+`ANIMONE3D_MEUBLES_EXPORT=<fichier> ./build-pc/animone3d` réécrit le fichier depuis le dessin de `decors.h` ; l'étape 63 du scénario
+vérifie que chaque meuble du jeu a ses formes, et qu'elles dessinent les mêmes triangles que `decors.h`.
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

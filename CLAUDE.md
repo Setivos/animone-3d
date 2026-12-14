@@ -52,6 +52,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Éditeur des modèles 3D (page d'admin → Modèles 3D, demande de steve) : `serveur/modeles3d.js` (aperçu WebGL avec les mêmes formes
   que `gen_animone3d.py`) et `/api/admin/modeles|modele|modele_ecrire|modele_remettre` de serveur3d.py : la fiche est écrite sur le NAS
   (`genere: false`), le .glb refait par `gen_animone3d.py` (copié à côté du serveur par build.yml), l'image de repli 2D vient de l'aperçu.
+- Meubles 3D (page d'admin → Meubles 3D, demande de steve 2026-12-14) : `contenu/meubles3d.json` (formes simples par « sorte »,
+  lu par `meubleJSON` / `meubleFormes` de decors.h avant le dessin C de `mobilier()` ; maisons et intérieurs), `serveur/meubles3d.js`,
+  `/api/admin/meubles|meuble|meuble_ecrire|meuble_nouveau|meuble_supprimer|meuble_remettre` (objets `meuble-<sorte>` d'objets.json,
+  vente chez Capucine dans `cartes/boutique.json`, `meuble_sorte` = `meubleSorte` de maison.h). `ANIMONE3D_MEUBLES_EXPORT=<fichier>`
+  réécrit le fichier depuis decors.h ; étape 63 du scénario : même dessin.
 - Atelier 3D (choix de steve, 2026-12-14 : réécrit pour la 3D, pas une copie de l'atelier 2D) : `http://<nas>:8886/atelier`,
   pages dans `serveur/atelier3d/` (copiées par build.yml), même mot de passe que `/admin`. `/api/admin/atelier/*` de serveur3d.py :
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
