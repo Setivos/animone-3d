@@ -510,6 +510,12 @@ du même nom (`noms`, utile pour un personnage présent sur plusieurs cartes). �
 lu par `pnjApparence()` de `source/apparence.h` ; sans rien, un habitant garde les pièces de départ avec les couleurs `cheveux` et
 `habit` de sa carte. Étape 68 du scénario (capture `75-habitants`).
 
+**Corps de base et visage** (demande de steve, 2026-12-14) : le corps commun à tous les personnages (torse, bras, mains, cou, jambe nue)
+est la pièce `corps` d'`apparence3d.json`, et le visage se choisit comme une tenue : visage (forme de la tête, couleur de la bouche),
+yeux (et leur couleur), nez (ou aucun), joues (rougeurs, taches de rousseur…). Tout se change dans Admin → Modèles 3D → Personnages
+(groupe « Corps de base » en tête de la liste), se choisit dans Mon apparence et dans l'atelier → Habitants. Étape 70 du scénario
+(capture `76-visage`).
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

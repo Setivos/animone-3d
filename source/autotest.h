@@ -1776,6 +1776,33 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 1 && AT.t > .6f) { capture("75-habitants"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 69: suivante(); break;          /* (l'étape 69 : celle de l'éditeur de cartes) */
+    case 70: { /* le corps de base et le visage (admin → Personnages : corps, visage, yeux, nez, joues), pour le héros et les habitants */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.infoT = 0; apCharger();
+            int np[AP_N] = {0}; for (int i = 0; i < APN; i++) np[APP[i].partie]++;
+            verifier(AP_CORPS && cJSON_GetArraySize(AP_CORPS) >= 4, "apparence3d.json : le corps de base (pièce « corps »)");
+            verifier(AP_AVEC_VISAGE && np[AP_VISAGE] >= 4 && np[AP_YEUX] >= 4 && np[AP_NEZ] >= 3 && np[AP_JOUES] >= 3, "des visages, des yeux, des nez et des joues");
+            memset(&P.look, 0, sizeof P.look);
+            verifier(lookPiece(&P.look, AP_VISAGE) == apIdx("rond") && lookPiece(&P.look, AP_YEUX) == apIdx("ronds") && lookPiece(&P.look, AP_NEZ) < 0
+                     && lookPiece(&P.look, AP_JOUES) == apIdx("roses"), "au départ : visage rond, yeux ronds, pas de nez, des rougeurs (comme avant)");
+            joueurMaillage(); int n0 = JOUEUR_C.n;
+            snprintf(P.look.piece[AP_NEZ], 24, "nez-rond"); joueurMaillage(); verifier(JOUEUR_C.n > n0, "un nez rond : le héros change");
+            int n1 = JOUEUR_C.n; snprintf(P.look.piece[AP_JOUES], 24, "rousseur"); P.look.coul[AP_JOUES] = APC[AP_JOUES][4];
+            joueurMaillage(); verifier(JOUEUR_C.n != n1, "des taches de rousseur");
+            snprintf(P.look.piece[AP_YEUX], 24, "grands"); P.look.coul[AP_YEUX] = APC[AP_YEUX][1]; snprintf(P.look.piece[AP_VISAGE], 24, "menton");
+            snprintf(P.look.piece[AP_CHEVEUX], 24, "couettes"); P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][3];
+            { Look r, l2; char t1[400], t2[400]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
+              verifier(!strcmp(t1, t2) && strstr(t1, "yeux:grands:") && strstr(t1, "nez:nez-rond:"), "le visage part avec l'apparence (autres joueurs, habitants)"); }
+            { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Essai"); pnjApparence(&h, "#6b3b1f", "#4f7d3c");
+              Look l; pnjLook(&h, "#6b3b1f", "#4f7d3c", &l); verifier(h.jambe.vbo && lookPiece(&l, AP_YEUX) == apIdx("ronds"), "un habitant a le visage de départ");
+              liberer(&h.corps); liberer(&h.jambe); }
+            grOuvrir(); MN.sel = 2 * AP_YEUX - 1; MN.premier = 0;
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .4f) { capture("76-visage"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { MN.page = PG_AUCUNE; P = garde; heureForcee = -1; ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

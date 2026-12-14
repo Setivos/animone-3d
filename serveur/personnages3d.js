@@ -6,8 +6,8 @@
 'use strict';
 const PJ = {liste: [], couleurs: {}, depart: {}, parties: [], jetons: [], version: '', fiche: null, formes: [], sel: -1, hist: [], futur: [], change: false,
             essai: {}, coul: {}, yaw: 0.5, pitch: 0.2, dist: 3.2, cible: [0, 0.62, 0], gl: null, filtre: ''};
-const PJ_NOMS = {peau: 'Peau', cheveux: 'Coiffure', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
-const PJ_AUCUN = {bas: 1, chapeau: 1, accessoire: 1};
+const PJ_NOMS = {corps: 'Corps de base', peau: 'Peau', visage: 'Visage', yeux: 'Yeux', nez: 'Nez', joues: 'Joues', cheveux: 'Coiffure', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
+const PJ_AUCUN = {bas: 1, chapeau: 1, accessoire: 1, nez: 1, joues: 1};
 
 // ---------------------------------------------------------------- les couleurs, comme apCouleur() de source/apparence.h
 function pjHex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, '0')).join(''); }
@@ -36,21 +36,11 @@ function pjConcret(formes, partie, selIdx) {
   });
   return out;
 }
-// le corps de base (persoConstruire)
+// le corps de base (persoConstruire) : la pièce « corps » d'apparence3d.json (celle qu'on change, si c'est elle qui est ouverte)
 function pjCorps() {
-  const peau = pjCouleur('peau'), habit = pjCouleur('haut');
-  const f = [
-    {forme: 'cylindre', pos: [0, .5, 0], taille: [1, .42, 1], bas: .21, haut: .15, couleur: habit},
-    {forme: 'sphere', pos: [.22, .55, 0], taille: [.07, .14, .07], couleur: habit}, {forme: 'sphere', pos: [-.22, .55, 0], taille: [.07, .14, .07], couleur: habit},
-    {forme: 'sphere', pos: [.23, .41, 0], taille: [.06, .06, .06], couleur: peau}, {forme: 'sphere', pos: [-.23, .41, 0], taille: [.06, .06, .06], couleur: peau},
-    {forme: 'cylindre', pos: [0, .74, 0], taille: [1, .08, 1], bas: .08, haut: .08, couleur: peau},
-    {forme: 'sphere', pos: [0, .98, 0], taille: [.3, .29, .29], couleur: peau}];
-  for (const s of [-1, 1]) {
-    f.push({forme: 'sphere', pos: [s * .1, .96, .265], taille: [.042, .055, .03], couleur: '#2a1d16'});
-    f.push({forme: 'sphere', pos: [s * .17, .89, .24], taille: [.045, .03, .02], couleur: '#f2a0a0'});
-    f.push({forme: 'cylindre', pos: [s * .09, .32 - .15, 0], taille: [1, .3, 1], bas: .06, haut: .06, couleur: peau});
-  }
-  return f;
+  if (PJ.fiche && PJ.fiche.partie === 'corps') return pjConcret(PJ.formes, 'peau', PJ.sel);
+  const c = PJ.liste.find(p => p.partie === 'corps'), p = c && PJ.cache[c.id];
+  return p ? pjConcret(p.formes || [], 'peau', -1) : [];
 }
 
 // ---------------------------------------------------------------- WebGL (comme meubles3d.js)
@@ -142,7 +132,7 @@ async function personnagesCharger(garder) {
 }
 function pjListe() {
   const f = PJ.filtre.toLowerCase();
-  $('pj-liste').innerHTML = PJ.parties.filter(k => k !== 'peau').map(k => `<optgroup label="${PJ_NOMS[k]}">` +
+  $('pj-liste').innerHTML = ['corps'].concat(PJ.parties.filter(k => k !== 'peau')).map(k => `<optgroup label="${PJ_NOMS[k]}">` +
     PJ.liste.filter(p => p.partie === k && (!f || p.nom.toLowerCase().includes(f) || p.id.includes(f)))
       .map(p => `<option value="${esc(p.id)}"${PJ.fiche && PJ.fiche.id === p.id ? ' selected' : ''}>${esc(p.nom)}${p.verrou ? ' 🔒' : ''}${p.prix ? ' · ' + p.prix + ' p.' : ''}${PJ.depart[k] === p.id ? ' · départ' : ''}${PJ_ETATS[p.etat] || ''}</option>`).join('') +
     '</optgroup>').join('');

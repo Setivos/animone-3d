@@ -830,7 +830,7 @@ def meuble_remettre(sorte):
 # L'apparence du héros : contenu/apparence3d.json, lu par source/apparence.h. Des pièces (coiffures, hauts, bas, chaussures, chapeaux,
 # accessoires) en formes simples comme les meubles (+ « jambe » : sur chaque jambe ; couleur « teinte » = la couleur choisie par le joueur),
 # et les couleurs proposées pour chaque partie. La page change une pièce avec un aperçu du héros entier, en ajoute, en supprime.
-AP_PARTIES = ('peau', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')
+AP_PARTIES = ('peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')   # + la pièce « corps » (le corps de base)
 AP_JETONS = ('teinte', 'teinte-sombre', 'teinte-claire') + AP_PARTIES
 _ap_verrou = threading.Lock()
 
@@ -885,6 +885,8 @@ def apparence_formes_propres(m):
         s = dict(s, couleur='#888888')
         o = meuble_formes_propres([s])[0]
         o['couleur'] = c.lower()
+        if o['forme'] == 'sphere':       # (apFormes : 10 x 6 par défaut, pas 8 x 5 comme les meubles : on l'écrit toujours)
+            o['seg'] = int(_nombre(s.get('seg'), 3, 32, 10)); o['lat'] = int(_nombre(s.get('lat'), 2, 16, 6))
         if s.get('jambe'):
             o['jambe'] = True
         out.append(o)
