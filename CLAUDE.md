@@ -105,7 +105,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `netCall` vers `/api/jeu/cartes/<chemin>`, `sub = SUB_…`). `source/cartes.h` les branche au monde : `cartesMaj` / `cartesDessiner2D`
   (monde.h), joueurs de cartes = habitants `HB_PNJ` de rôle « cartes… », id 90000 + n (`duelPnjAjouter` dans `carteCharger`,
   `duelDresseur` dans `histoireParler`). En ligne : genres `G_DUEL` / `G_TROC_CARTES` des invitations (en_ligne.h) et `_cartes_api`
-  de serveur3d.py (cartes/combat/<id>, cartes/troc/<id> comme Animone 2D). Sauvegarde : `cartesDuel`, `deckDuel`, `decksDuel` et `vivant`
+  de serveur3d.py (cartes/combat/<id>, cartes/troc/<id> comme Animone 2D) ; tournoi scellé, draft et classements : `CARTES_NAS`
+  (recopiés du serveur d'Animone 2D avec des raccords : `session`, `_parties`, `_c_courrier` ; `donnees/tournoi/` sur le NAS). Sauvegarde : `cartesDuel`, `deckDuel`, `decksDuel` et `vivant`
   (vie.h). Images : `contenu/duel/`.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).

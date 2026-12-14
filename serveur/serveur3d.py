@@ -1455,7 +1455,7 @@ def _vue_rencontres(pid, maintenant):
         if df['de'] == pid and df['etat'] == 'refuse':
             r['refus'] = df['nomVers']; df['etat'] = 'vu'
     for rc in _rencontres.values():
-        if pid in (rc['j1'], rc['j2']) and rc['etat'] == 'encours':
+        if pid in (rc['j1'], rc['j2']) and rc['etat'] == 'encours' and not rc.get('tournoi'):
             r['rencontre'] = {'id': rc['id'], 'genre': rc['genre'], 'role': 1 if rc['j1'] == pid else 2,
                               'nom': rc['noms'][rc['j2'] if rc['j1'] == pid else rc['j1']]}
     return r
@@ -1589,8 +1589,889 @@ def _cartes_api(quoi, d, pid, p, maintenant):
 
 
 def _cartes_nas(quoi, d, pid, p, maintenant):
-    """Ce que le NAS décide pour le Duel : le tournoi scellé, le draft, le classement de la Route des Cartes (à venir)."""
-    raise JeuErreur('Pas encore sur le serveur 3D.')
+    """Ce que le NAS décide pour le Duel : le tournoi scellé, le draft, les classements (CARTES_NAS, plus bas)."""
+    f = CARTES_NAS.get(quoi)
+    if not f:
+        raise JeuErreur('introuvable')
+    _cartes_ctx.p = dict(p, id=pid)
+    try:
+        return f(None, d)
+    finally:
+        _cartes_ctx.p = None
+
+
+# ---------------------------------------------------------------- le Duel d'Animones côté NAS : tournoi scellé, draft, classements
+# Recopié du serveur d'Animone 2D (serveur.py : « le tournoi scellé », « le draft entre amis », les classements de la Route
+# et du scellé), avec ces raccords : les parties sont des fichiers (partie_lire), la session vient de _cartes_api, le courrier
+# passe par courrier_ajouter(pid, partie, m), et une ronde en direct est un duel de cartes de _rencontres (genre « cartes »).
+import random  # noqa: E402
+_TN_ESSAIS = os.environ.get('ANIMONE3D_ESSAIS') == '1'     # les essais automatiques : « date_essai » (faire comme si on était ce jour-là)
+_cartes_ctx = threading.local()
+
+
+def session(jeton):
+    """La partie de la demande en cours (déjà vérifiée par _cartes_api), avec son id, comme Animone 2D."""
+    return getattr(_cartes_ctx, 'p', None)
+
+
+class _PartiesVue:
+    """_parties d'Animone 2D : les parties, lues dans leurs fichiers à la demande (avec leur id)."""
+    def get(self, pid, defaut=None):
+        try:
+            p = partie_lire(str(pid))
+        except JeuErreur:
+            return defaut
+        p['id'] = str(pid)
+        return p
+
+    def __contains__(self, pid):
+        return self.get(pid) is not None
+
+    def __getitem__(self, pid):
+        p = self.get(pid)
+        if p is None:
+            raise KeyError(pid)
+        return p
+
+
+_parties = _PartiesVue()
+
+
+def _c_courrier(q, m):
+    """Une lettre (et ses cadeaux) pour la partie q : relue juste avant, pour ne rien écraser."""
+    pid = q.get('id')
+    try:
+        p = partie_lire(pid)
+    except JeuErreur:
+        return
+    courrier_ajouter(pid, p, m)
+
+
+TOURNOI_JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+TOURNOI_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+TOURNOI_DEFAUT = {
+    'actif': True, 'jour': 6, 'boosters': 6, 'rondes': 4, 'tarif': 200, 'joueursMin': 10, 'joueursMax': 32, 'humainsMin': 1,
+    'inscriptionJourJ': False, 'iaMin': 2, 'iaMax': 5, 'niveauFantome': 4, 'parVictoire': 50,
+    'rembourseAbsents': 50, 'cagnotte': 100, 'partage': [50, 30, 20], 'lotsAuxIA': False,
+    'participation': {'argent': 50, 'boosters': 0, 'objets': {}, 'cartes': {}},
+    'lots': [{'de': 1, 'a': 1, 'titre': 'Champion du tournoi', 'argent': 1500, 'boosters': 3, 'objets': {}, 'cartes': {}},
+             {'de': 2, 'a': 2, 'titre': 'Finaliste', 'argent': 800, 'boosters': 2, 'objets': {}, 'cartes': {}},
+             {'de': 3, 'a': 3, 'titre': 'Troisième place', 'argent': 400, 'boosters': 1, 'objets': {}, 'cartes': {}},
+             {'de': 4, 'a': 8, 'titre': 'Dans les huit premiers', 'argent': 150, 'boosters': 0, 'objets': {}, 'cartes': {}}],
+    'nomsIA': ['Camille', 'Hugo', 'Léa', 'Malo', 'Inès', 'Jules', 'Zoé', 'Tom', 'Manon', 'Sacha', 'Lou', 'Nino', 'Jade', 'Robin',
+               'Elsa', 'Gaspard', 'Romy', 'Axel', 'Lila', 'Basile', 'Mila', 'Oscar', 'Nora', 'Victor', 'Alma', 'Léon', 'Iris', 'Marius',
+               'Rose', 'Arthur', 'Margaux', 'Félix'],
+    'date_essai': '',
+}
+_tn = {'etat': None}
+
+
+def _tn_fichier(nom):
+    return os.path.join(DONNEES, 'tournoi', nom)
+
+
+def _tn_ecrire(nom, j):
+    os.makedirs(_tn_fichier(''), exist_ok=True)
+    with open(_tn_fichier(nom + '.tmp'), 'w', encoding='utf-8') as f:
+        json.dump(j, f, ensure_ascii=False, indent=1)
+    os.replace(_tn_fichier(nom + '.tmp'), _tn_fichier(nom))
+
+
+def _tn_don(d):
+    """Un lot propre : pièces, boosters, objets {id: n}, cartes {id: n}, titre."""
+    d = d if isinstance(d, dict) else {}
+    out = {'argent': _borne(d.get('argent'), 0, 10 ** 6, 0), 'boosters': _borne(d.get('boosters'), 0, 20, 0),
+           'objets': {}, 'cartes': {}}
+    for k in ('objets', 'cartes'):
+        for i, n in (d.get(k) or {}).items() if isinstance(d.get(k), dict) else []:
+            i = str(i).strip()[:48]
+            if i and _borne(n, 0, 99, 0) > 0:
+                out[k][i] = _borne(n, 1, 99, 1)
+    if str(d.get('titre') or '').strip():
+        out['titre'] = str(d['titre']).strip()[:48]
+    return out
+
+
+def tournoi_reglages():
+    try:
+        with open(_tn_fichier('reglages.json'), encoding='utf-8') as f:
+            r = json.load(f)
+    except (OSError, ValueError):
+        r = {}
+    if not isinstance(r, dict):
+        r = {}
+    for k, v in TOURNOI_DEFAUT.items():
+        r.setdefault(k, json.loads(json.dumps(v)))
+    return r
+
+
+def _tn_regler(reg, c):
+    """Les réglages envoyés par l'atelier, bornés."""
+    for k in ('actif', 'inscriptionJourJ', 'lotsAuxIA'):
+        if k in c:
+            reg[k] = bool(c[k])
+    for k, a_, b_ in (('jour', 0, 6), ('boosters', 2, 12), ('rondes', 1, 7), ('tarif', 0, 100000), ('joueursMin', 2, 64),
+                      ('joueursMax', 2, 64), ('humainsMin', 1, 64), ('iaMin', 1, 5), ('iaMax', 1, 5), ('niveauFantome', 1, 5),
+                      ('parVictoire', 0, 100000), ('rembourseAbsents', 0, 100), ('cagnotte', 0, 100)):
+        if k in c:
+            reg[k] = _borne(c[k], a_, b_, TOURNOI_DEFAUT[k])
+    reg['iaMax'] = max(reg['iaMin'], reg['iaMax'])
+    reg['joueursMax'] = max(reg['joueursMin'], reg['joueursMax'])
+    if isinstance(c.get('partage'), list):
+        reg['partage'] = [_borne(x, 0, 100, 0) for x in c['partage']][:16]
+    if 'participation' in c:
+        reg['participation'] = _tn_don(c['participation'])
+    if isinstance(c.get('lots'), list):
+        lots = []
+        for l in c['lots'][:30]:
+            if not isinstance(l, dict):
+                continue
+            x = _tn_don(l)
+            x['de'] = _borne(l.get('de'), 1, 64, 1)
+            x['a'] = max(x['de'], _borne(l.get('a'), 1, 64, x['de']))
+            lots.append(x)
+        reg['lots'] = sorted(lots, key=lambda x: x['de'])
+    if isinstance(c.get('nomsIA'), list):
+        noms = [str(x).strip()[:16] for x in c['nomsIA'] if str(x).strip()][:100]
+        reg['nomsIA'] = noms or list(TOURNOI_DEFAUT['nomsIA'])
+    if 'date_essai' in c and _TN_ESSAIS:      # les essais automatiques seulement : faire comme si on était ce jour-là
+        reg['date_essai'] = str(c['date_essai'] or '')[:10] if re.fullmatch(r'(\d{4}-\d\d-\d\d)?', str(c['date_essai'] or '')) else ''
+    return reg
+
+
+def _tn_auj(reg=None):
+    reg = reg or tournoi_reglages()
+    for s in ((reg.get('date_essai') if _TN_ESSAIS else ''), os.environ.get('ANIMONE_DATE', '')):
+        try:
+            if s:
+                return datetime.date.fromisoformat(s)
+        except ValueError:
+            pass
+    return datetime.date.today()
+
+
+def _tn_jour_py(reg):
+    return (reg['jour'] + 6) % 7          # 0 dimanche … 6 samedi  →  0 lundi … 6 dimanche
+
+
+def _tn_date_txt(cle):
+    try:
+        d = datetime.date.fromisoformat(cle)
+    except (TypeError, ValueError):
+        return str(cle)
+    return '%s %d %s' % (TOURNOI_JOURS[(d.weekday() + 1) % 7], d.day, TOURNOI_MOIS[d.month - 1])
+
+
+def tournoi_etat():
+    if _tn['etat'] is None:
+        try:
+            with open(_tn_fichier('tournois.json'), encoding='utf-8') as f:
+                _tn['etat'] = json.load(f)
+        except (OSError, ValueError):
+            _tn['etat'] = {}
+        if not isinstance(_tn['etat'], dict):
+            _tn['etat'] = {}
+    return _tn['etat']
+
+
+def tournoi_sauver():
+    st = tournoi_etat()
+    for k in sorted(st)[:-12]:              # on garde les 12 derniers tournois
+        st.pop(k, None)
+    _tn_ecrire('tournois.json', st)
+
+
+def _tn_courant(reg):
+    """(clé du tournoi en cours ou à venir, phase) ; « jeu » le jour du tournoi, « inscriptions » avant."""
+    auj = _tn_auj(reg)
+    ecart = (_tn_jour_py(reg) - auj.weekday()) % 7
+    d = auj + datetime.timedelta(days=ecart)
+    return d.isoformat(), ('jeu' if ecart == 0 else 'inscriptions')
+
+
+def _tn_tournoi(cle, creer=True):
+    st = tournoi_etat()
+    if cle not in st and creer:
+        st[cle] = {'date': cle, 'etat': 'ouvert', 'inscrits': {}, 'joueurs': {}, 'ia': []}
+    return st.get(cle)
+
+
+def _tn_nom(t, pid):
+    if pid.startswith('ia'):
+        for b in t['ia']:
+            if b['id'] == pid:
+                return b['nom']
+        return 'IA'
+    q = _parties.get(pid)
+    return q['nom'] if q else (t['inscrits'].get(pid) or {}).get('nom', '?')
+
+
+def _tn_ouvrir_jeu(t, reg):
+    """Le jour du tournoi, à la première demande : les inscriptions se ferment (sauf « inscriptionJourJ »), les IA complètent."""
+    if t['etat'] != 'ouvert' or t.get('ia_faites'):
+        return
+    humains = len(t['inscrits'])
+    if humains < reg['humainsMin']:
+        _tn_annuler(t, "il n'y avait pas assez de joueurs inscrits")
+        return
+    rnd = random.Random('tournoi-ia-' + t['date'])
+    noms = [n for n in reg['nomsIA'] if n.lower() not in {_tn_nom(t, p).lower() for p in t['inscrits']}] or ['Joueur']
+    rnd.shuffle(noms)
+    nb = max(0, reg['joueursMin'] - humains)
+    for i in range(nb):
+        niv = rnd.randint(reg['iaMin'], reg['iaMax'])
+        b = {'id': 'ia%d' % (i + 1), 'nom': noms[i % len(noms)] + ('' if i < len(noms) else ' %d' % (i // len(noms) + 1)),
+             'niveau': niv, 'graine': rnd.randint(1, 996), 'res': [], 'pv': []}
+        for _ in range(7):                    # ses résultats « joués » : plus fort, plus souvent gagnant
+            g = int(rnd.random() < 0.25 + 0.1 * niv)
+            b['res'].append(g)
+            b['pv'].append(rnd.randint(2, 18) if g else 0)
+        t['ia'].append(b)
+    t['ia_faites'] = 1
+    t['rondes'] = reg['rondes']
+    t['boosters'] = reg['boosters']
+    tournoi_sauver()
+
+
+def _tn_score(t, pid, jusqua=None):
+    """(victoires, PV restants, duels joués) d'un participant, sur les « jusqua » premières rondes."""
+    n = t.get('rondes', 4) if jusqua is None else jusqua
+    if pid.startswith('ia'):
+        b = next((x for x in t['ia'] if x['id'] == pid), None)
+        if not b:
+            return 0, 0, 0
+        return sum(b['res'][:n]), sum(b['pv'][:n]), n
+    j = t['joueurs'].get(pid) or {}
+    res, pv = (j.get('res') or [])[:n], (j.get('pv') or [])[:n]
+    return sum(res), sum(pv), len(res)
+
+
+def _tn_classement(t):
+    lignes = []
+    for pid in list(t['inscrits']) + [b['id'] for b in t['ia']]:
+        v, pv, nj = _tn_score(t, pid)
+        ia = pid.startswith('ia')
+        lignes.append({'id': pid, 'nom': _tn_nom(t, pid), 'v': v, 'pv': pv, 'j': nj, 'ia': int(ia),
+                       'absent': int(not ia and not (t['joueurs'].get(pid) or {}).get('debut'))})
+    lignes.sort(key=lambda x: (x['absent'], -x['v'], -x['pv'], x['nom'].lower()))
+    for i, l in enumerate(lignes):
+        l['place'] = i + 1
+    return lignes
+
+
+def _tn_lettre(q, texte, don=None, de='Tournoi scellé'):
+    m = {'de': de, 'texte': texte[:400]}
+    don = don or {}
+    if don.get('argent'):
+        m['argent'] = don['argent']
+    if don.get('objets'):
+        m['objets'] = dict(don['objets'])
+    if don.get('cartes'):
+        m['cartes'] = dict(don['cartes'])
+    if don.get('boosters'):
+        m['boosters'] = don['boosters']
+    if don.get('titre'):
+        m['titre'] = str(don['titre'])[:39]          # le jeu le donne comme titre de joueur (progression.h)
+    _c_courrier(q, m)
+
+
+def _tn_don_txt(d):
+    p = []
+    if d.get('argent'):
+        p.append('%d pièces' % d['argent'])
+    if d.get('boosters'):
+        p.append('%d booster%s' % (d['boosters'], 's' if d['boosters'] > 1 else ''))
+    n = sum((d.get('objets') or {}).values())
+    if n:
+        p.append('%d objet%s' % (n, 's' if n > 1 else ''))
+    n = sum((d.get('cartes') or {}).values())
+    if n:
+        p.append('%d carte%s' % (n, 's' if n > 1 else ''))
+    return ' + '.join(p)
+
+
+def _tn_annuler(t, raison):
+    """Annulé : chacun récupère toute son inscription par courrier."""
+    for pid, ins in t['inscrits'].items():
+        q = _parties.get(pid)
+        if q and ins.get('paye'):
+            _tn_lettre(q, "Le tournoi scellé du %s est annulé (%s). Voici ton inscription : %d pièces." % (_tn_date_txt(t['date']), raison, ins['paye']),
+                       {'argent': ins['paye']})
+    t['etat'] = 'annule'
+    t['raison'] = raison
+    tournoi_sauver()
+
+
+def _tn_ajouter(a, b):
+    out = {'argent': a.get('argent', 0) + b.get('argent', 0), 'boosters': a.get('boosters', 0) + b.get('boosters', 0), 'objets': {}, 'cartes': {}}
+    for k in ('objets', 'cartes'):
+        for d in (a, b):
+            for i, n in (d.get(k) or {}).items():
+                out[k][i] = min(99, out[k].get(i, 0) + n)
+    return out
+
+
+def _tn_clore(t, reg):
+    """Le lendemain du tournoi (ou « Clore maintenant ») : le classement final, les lots et la cagnotte par courrier."""
+    if t['etat'] != 'ouvert':
+        return
+    if not t.get('ia_faites'):
+        _tn_ouvrir_jeu(t, reg)
+        if t['etat'] != 'ouvert':
+            return
+    n = t.get('rondes', reg['rondes'])
+    joues = {pid: len(j.get('res') or []) for pid, j in t['joueurs'].items()}
+    for pid, j in t['joueurs'].items():           # les rondes pas jouées sont perdues (forfait)
+        if j.get('debut'):
+            j['res'] = (j.get('res') or [])[:n] + [0] * max(0, n - len(j.get('res') or []))
+            j['pv'] = (j.get('pv') or [])[:n] + [0] * max(0, n - len(j.get('pv') or []))
+    cl = _tn_classement(t)
+    joueurs = [l for l in cl if not l['absent']]
+    total = sum(ins.get('paye', 0) for pid, ins in t['inscrits'].items() if not any(l['id'] == pid and l['absent'] for l in cl))
+    pot = total * reg['cagnotte'] // 100
+    place = 0
+    lots = {}
+    for l in joueurs:
+        if l['ia'] and not reg['lotsAuxIA']:
+            continue                               # les IA ne prennent pas de lot : il passe au joueur suivant
+        if not l['ia'] and not joues.get(l['id']):
+            continue                               # boosters ouverts mais aucune ronde jouée : pas de lot
+        place += 1
+        if l['ia']:
+            continue
+        don = {'argent': 0, 'boosters': 0, 'objets': {}, 'cartes': {}}
+        titre = ''
+        for lot in reg['lots']:
+            if lot['de'] <= place <= lot['a']:
+                don = _tn_ajouter(don, lot)
+                titre = lot.get('titre', '')
+                break
+        if place <= len(reg['partage']) and pot:
+            don['argent'] += pot * reg['partage'][place - 1] // 100
+        if joues.get(l['id'], 0) >= n:           # la participation : seulement pour qui a joué toutes ses rondes
+            don = _tn_ajouter(don, reg['participation'])
+        lots[l['id']] = dict(don, place=l['place'], titre=titre)
+    for l in cl:
+        q = _parties.get(l['id'])
+        if l['ia'] or not q:
+            continue
+        ins = t['inscrits'].get(l['id']) or {}
+        if l['absent']:
+            rendu = ins.get('paye', 0) * reg['rembourseAbsents'] // 100
+            if rendu:
+                lots[l['id']] = {'argent': rendu, 'place': l['place'], 'absent': 1}
+                _tn_lettre(q, "Tu n'as pas joué le tournoi scellé du %s. Voici une partie de ton inscription : %d pièces. À la prochaine !" % (_tn_date_txt(t['date']), rendu), {'argent': rendu})
+            continue
+        don = lots.get(l['id']) or {}
+        txt = "Tournoi scellé du %s : tu finis %d%s sur %d avec %d victoire%s !" % (
+            _tn_date_txt(t['date']), l['place'], 'er' if l['place'] == 1 else 'e', len(cl), l['v'], 's' if l['v'] > 1 else '')
+        if don.get('titre'):
+            txt += ' « %s »' % don['titre']
+        dt = _tn_don_txt(don)
+        txt += (" Voici ton lot : %s." % dt) if dt else " Merci d'avoir joué, à la semaine prochaine !"
+        _tn_lettre(q, txt, don)
+    t['classement'] = [{k: l[k] for k in ('nom', 'v', 'pv', 'j', 'ia', 'absent', 'place')} for l in cl]
+    t['lots'] = {_tn_nom(t, pid): d for pid, d in lots.items()}
+    t['cagnotte'] = pot
+    t['etat'] = 'clos'
+    t['clos'] = int(time.time())
+    tournoi_sauver()
+    journal('Tournoi scellé du %s clos : %d joueurs, %d IA' % (t['date'], len(t['inscrits']), len(t['ia'])))
+
+
+def tournoi_verifier(reg=None):
+    """Clôt les tournois passés, et fait les IA le jour du tournoi (à chaque demande : il n'y a pas de minuterie)."""
+    reg = reg or tournoi_reglages()
+    cle, phase = _tn_courant(reg)
+    for k, t in list(tournoi_etat().items()):
+        if t.get('etat') == 'ouvert' and k < cle:
+            _tn_clore(t, reg)
+    if phase == 'jeu' and cle in tournoi_etat():
+        _tn_ouvrir_jeu(tournoi_etat()[cle], reg)
+    return cle, phase
+
+
+def _tn_lots_txt(reg, nb):
+    out = []
+    for l in reg['lots']:
+        p = '%d%s' % (l['de'], 'er' if l['de'] == 1 else 'e') if l['de'] == l['a'] else '%de à %de' % (l['de'], l['a'])
+        d = _tn_don_txt(l)
+        if d:
+            out.append('%s : %s' % (p, d))
+    pot = nb * reg['tarif'] * reg['cagnotte'] // 100
+    if pot and reg['partage']:
+        out.append('Cagnotte des joueurs : %d pièces (%s)' % (pot, ', '.join('%d %%' % x for x in reg['partage'] if x)))
+    pa = _tn_don_txt(reg['participation'])
+    if pa:
+        out.append('Chaque joueur qui finit ses rondes : %s' % pa)
+    return out
+
+
+def _tn_vue(p, reg, cle, phase):
+    t = _tn_tournoi(cle, creer=False) or {'date': cle, 'etat': 'ouvert', 'inscrits': {}, 'joueurs': {}, 'ia': []}
+    ins = t['inscrits'].get(p['id'])
+    j = t['joueurs'].get(p['id']) or {}
+    v, pv, nj = _tn_score(t, p['id'])
+    r = {'actif': int(bool(reg['actif'])), 'phase': phase if t['etat'] == 'ouvert' else t['etat'], 'cle': cle,
+         'date': _tn_date_txt(cle), 'jour': TOURNOI_JOURS[reg['jour']], 'tarif': reg['tarif'], 'min': reg['joueursMin'],
+         'max': reg['joueursMax'], 'inscrits': len(t['inscrits']), 'ia': len(t['ia']), 'rondes': t.get('rondes', reg['rondes']),
+         'boosters': t.get('boosters', reg['boosters']), 'parVictoire': reg['parVictoire'], 'jourJ': int(bool(reg['inscriptionJourJ'])),
+         'inscrit': int(bool(ins)), 'paye': (ins or {}).get('paye', 0), 'commence': int(bool(j.get('debut'))), 'deck': int(bool(j.get('deck'))),
+         'joues': nj, 'victoires': v, 'raison': t.get('raison', ''),
+         'lots': '|'.join(_tn_lots_txt(reg, max(len(t['inscrits']), 1)))}
+    if phase == 'jeu' or t.get('ia'):
+        cl = _tn_classement(t)
+        r['classement'] = [{'nom': l['nom'] + (' (IA)' if l['ia'] else ''), 'v': l['v'], 'j': l['j'], 'moi': int(l['id'] == p['id'])} for l in cl[:10]]
+        r['place'] = next((l['place'] for l in cl if l['id'] == p['id']), 0)
+        r['participants'] = len(cl)
+    else:
+        r['noms'] = [_tn_nom(t, pid) for pid in list(t['inscrits'])[:20]]
+    dern = [x for k, x in sorted(tournoi_etat().items()) if k < cle and x.get('etat') == 'clos']
+    if dern:
+        d = dern[-1]
+        r['dernier'] = 'Dernier tournoi (%s) : ' % _tn_date_txt(d['date']) + ', '.join(
+            '%d. %s (%d v.)' % (l['place'], l['nom'] + (' (IA)' if l['ia'] else ''), l['v']) for l in d.get('classement', [])[:3])
+    return r
+
+
+def _api_tournoi_etat(self, c):
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    reg = tournoi_reglages()
+    cle, phase = tournoi_verifier(reg)
+    if not reg['actif']:
+        return {'actif': 0, 'phase': 'off'}
+    return _tn_vue(p, reg, cle, phase)
+
+
+def _api_tournoi_inscrire(self, c):
+    """S'inscrire (le jeu enlève lui-même les pièces quand le NAS dit oui), ou se désinscrire (« quitter » : tout est rendu)."""
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    reg = tournoi_reglages()
+    cle, phase = tournoi_verifier(reg)
+    if not reg['actif']:
+        return {'erreur': "Le tournoi scellé n'a pas lieu en ce moment."}
+    t = _tn_tournoi(cle)
+    if t['etat'] != 'ouvert':
+        return {'erreur': "Ce tournoi est annulé. Rendez-vous la semaine prochaine !"}
+    ouvert = phase == 'inscriptions' or (reg['inscriptionJourJ'] and not (t['joueurs'].get(p['id']) or {}).get('debut'))
+    if c.get('quitter'):
+        ins = t['inscrits'].get(p['id'])
+        if not ins:
+            return {'erreur': "Tu n'es pas inscrit."}
+        if not ouvert or (t['joueurs'].get(p['id']) or {}).get('debut'):
+            return {'erreur': "Le tournoi a commencé : on ne peut plus se désinscrire."}
+        del t['inscrits'][p['id']]
+        tournoi_sauver()
+        return {'ok': 1, 'rendu': ins.get('paye', 0), 'vue': _tn_vue(p, reg, cle, phase)}
+    if p['id'] in t['inscrits']:
+        return {'erreur': "Tu es déjà inscrit !"}
+    if not ouvert:
+        return {'erreur': "Les inscriptions sont fermées : le tournoi a lieu aujourd'hui. Inscris-toi dès demain pour le prochain !"}
+    if len(t['inscrits']) >= reg['joueursMax']:
+        return {'erreur': "Le tournoi est complet (%d joueurs)." % reg['joueursMax']}
+    if _borne(c.get('argent'), 0, 10 ** 9, 0) < reg['tarif']:
+        return {'erreur': "Il faut %d pièces pour s'inscrire." % reg['tarif']}
+    t['inscrits'][p['id']] = {'nom': p['nom'], 'paye': reg['tarif'], 't': int(time.time())}
+    if phase == 'jeu' and t.get('ia_faites') and len(t['inscrits']) + len(t['ia']) > reg['joueursMin']:
+        vues = {x for j in t['joueurs'].values() for x in (j.get('adv') or [])}
+        libre = next((b for b in reversed(t['ia']) if b['id'] not in vues), None)
+        if libre:                                  # un vrai joueur de plus le jour J : une IA de moins (si personne ne l'a affrontée)
+            t['ia'].remove(libre)
+    tournoi_sauver()
+    return {'ok': 1, 'paye': reg['tarif'], 'vue': _tn_vue(p, reg, cle, phase)}
+
+
+def _tn_cartes(l):
+    return [str(x)[:48] for x in (l if isinstance(l, list) else []) if re.fullmatch(r'[\w.-]{1,48}', str(x))][:48]
+
+
+def _api_tournoi_ronde(self, c):
+    """Le jour du tournoi. « commencer » : on ouvre ses boosters (une seule fois). Sinon : le jeu envoie son deck et ses résultats
+    (la liste entière, à chaque fois : rien ne se perd si le Wi-Fi coupe), et avec « suivante », reçoit l'adversaire de la ronde."""
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    reg = tournoi_reglages()
+    cle, phase = tournoi_verifier(reg)
+    if str(c.get('cle') or cle) != cle:
+        return {'erreur': "Ce tournoi est terminé : les résultats arrivent par courrier.", 'fini': 1}
+    if not reg['actif'] or phase != 'jeu':
+        return {'erreur': "Le tournoi a lieu le %s." % _tn_date_txt(cle)}
+    t = _tn_tournoi(cle)
+    if t['etat'] != 'ouvert':
+        return {'erreur': "Ce tournoi est annulé (%s)." % t.get('raison', ''), 'fini': 1}
+    if p['id'] not in t['inscrits']:
+        return {'erreur': "Tu n'es pas inscrit à ce tournoi."}
+    _tn_ouvrir_jeu(t, reg)
+    j = t['joueurs'].setdefault(p['id'], {'res': [], 'pv': [], 'adv': []})
+    n = t.get('rondes', reg['rondes'])
+    if c.get('commencer'):
+        if j.get('debut'):
+            return {'erreur': "Tu as déjà ouvert tes boosters pour ce tournoi."}
+        j['debut'] = int(time.time())
+        tournoi_sauver()
+        return {'ok': 1, 'rondes': n, 'boosters': t.get('boosters', reg['boosters']), 'graine': random.randint(1, 10 ** 6)}
+    if not j.get('debut'):
+        return {'erreur': "Ouvre d'abord tes boosters."}
+    if not j.get('deck') and _tn_cartes(c.get('deck')):
+        j['deck'] = _tn_cartes(c.get('deck'))
+    res, pv = c.get('res') if isinstance(c.get('res'), list) else [], c.get('pv') if isinstance(c.get('pv'), list) else []
+    for i in range(len(j['res']), min(len(res), len(j['adv']), n)):    # un résultat déjà donné ne change plus
+        g = int(bool(res[i]))
+        j['res'].append(g)
+        j['pv'].append(_borne(pv[i] if i < len(pv) else 0, 0, 99, 0) if g else 0)
+    r = {'ok': 1, 'joues': len(j['res']), 'victoires': sum(j['res'])}
+    _tn_vu[p['id']] = time.time()
+    if c.get('suivante'):
+        k = len(j['res'])
+        direct = j.setdefault('direct', {})
+        if k < n and c.get('direct_rate') and str(k) in direct:      # la ronde en direct n'a pas pu commencer : un autre adversaire
+            del direct[str(k)]
+            if len(j['adv']) > k:
+                del j['adv'][k:]
+        if k >= n:
+            r['fini'] = 1
+            _tn_attente.pop(p['id'], None)
+        else:
+            if len(j['adv']) <= k and not c.get('seul'):
+                att = _tn_direct(t, p, j, k, _tn_cartes(c.get('deck')) or j.get('deck') or [], n)
+                if att:
+                    r.update(att)
+                    tournoi_sauver()
+                    return r
+            _tn_attente.pop(p['id'], None)
+            if len(j['adv']) <= k:
+                moi = sum(j['res'][:k])
+                deja = set(j['adv'])
+                cand = [pid for pid, x in t['joueurs'].items() if pid != p['id'] and x.get('deck')] + [b['id'] for b in t['ia']]
+                libres = [x for x in cand if x not in deja] or cand
+                if not libres:
+                    _tn_ouvrir_jeu(t, dict(reg, joueursMin=len(t['inscrits']) + 1))
+                    libres = [b['id'] for b in t['ia']]
+                rnd = random.Random('%s-%s-%d' % (cle, p['id'], k))
+                rnd.shuffle(libres)
+                libres.sort(key=lambda x: abs(_tn_score(t, x, k)[0] - moi))
+                j['adv'].append(libres[0] if libres else 'ia1')
+            a = j['adv'][k]
+            r['ronde'] = k + 1
+            if a.startswith('ia'):
+                b = next((x for x in t['ia'] if x['id'] == a), {'nom': 'Joueur', 'niveau': 3, 'graine': 7})
+                r['adversaire'] = {'nom': b['nom'] + ' (IA)', 'niveau': b['niveau'], 'graine': b['graine'], 'ia': 1}
+            else:
+                q = t['joueurs'].get(a) or {}
+                r['adversaire'] = {'nom': _tn_nom(t, a), 'niveau': reg['niveauFantome'], 'graine': sum(map(ord, a)) % 997,
+                                   'deck': q.get('deck') or [], 'ia': 0}
+                d = direct.get(str(k))
+                if d and d.get('combat') in _rencontres:   # en direct : l'autre joueur joue lui-même, chez lui (duel en ligne)
+                    _rencontres[d['combat']].setdefault('vu', {})[p['id']] = time.time()   # il est là : son duel ne se ferme pas avant qu'il le rejoigne
+                    r['adversaire'].update({'direct': 1, 'combat': d['combat'], 'deckMoi': d.get('moi', ''), 'nom': _tn_nom(t, a)})
+    tournoi_sauver()
+    return r
+
+
+# Les rondes en direct : quand deux joueurs du tournoi cherchent leur adversaire en même temps, ils s'affrontent pour de vrai
+# (le duel en ligne du Duel d'Animones, comme « Jouer contre un ami ») au lieu de jouer contre le deck de l'autre mené par l'ordi.
+# Un joueur attend au plus TN_ATTENTE secondes un autre joueur encore en train de jouer le tournoi ; sinon (ou s'il choisit
+# « Jouer contre l'ordi ») il a un adversaire comme avant.
+TN_ATTENTE = 30          # secondes d'attente au plus pour un adversaire en direct
+TN_ACTIF = 120           # un joueur qui a parlé au NAS depuis moins de 2 minutes joue encore le tournoi
+_tn_attente = {}         # id de partie -> {'t', 'depuis', 'k', 'deck', 'cle'} : ceux qui attendent un adversaire en direct
+_tn_vu = {}              # id de partie -> dernière demande au tournoi
+
+
+def _tn_direct(t, p, j, k, deck, n):
+    """Cherche un adversaire en direct pour la ronde k. Renvoie la réponse « on attend » (dict), ou None : adversaire habituel."""
+    maintenant = time.time()
+    moi = p['id']
+    for pid in [x for x, a in _tn_attente.items() if maintenant - a['t'] > 8 or a.get('cle') != t['date']]:
+        del _tn_attente[pid]                       # parti sans prévenir (ou un autre tournoi)
+    if len(deck) < 8:
+        return None
+    mes_v = sum(j['res'][:k])
+    libres = []
+    for pid, a in _tn_attente.items():
+        q = t['joueurs'].get(pid) or {}
+        if pid == moi or pid not in t['inscrits'] or len(q.get('adv', [])) > a['k']:
+            continue
+        libres.append((pid in j['adv'], abs(sum(q.get('res', [])[:a['k']]) - mes_v), a['depuis'], pid))
+    if libres:
+        libres.sort()
+        b = libres[0][3]
+        a = _tn_attente.pop(b)
+        q = t['joueurs'][b]
+        mien, sien = ','.join(deck), ','.join(a['deck'])
+        cb = {'id': secrets.token_hex(6), 'j1': b, 'j2': moi, 'etat': 'encours',
+              'graine': secrets.randbelow(2 ** 30) + 1, 'actions': {b: {}, moi: {}},
+              'equipes': {b: sien, moi: mien},
+              'noms': {b: _tn_nom(t, b), moi: _tn_nom(t, moi)},
+              'abandon': 0, 't': maintenant, 'vu': {b: maintenant, moi: maintenant}, 'tournoi': t['date']}
+        cb.update({'genre': 'cartes', 'raison': '', 'choix': {}, 'valide': {}})   # un duel de cartes de serveur3d.py (_cartes_api)
+        _rencontres[cb['id']] = cb
+        q['adv'] = q['adv'][:a['k']] + [moi]
+        q.setdefault('direct', {})[str(a['k'])] = {'combat': cb['id'], 'moi': sien}
+        j['adv'] = j['adv'][:k] + [b]
+        j.setdefault('direct', {})[str(k)] = {'combat': cb['id'], 'moi': mien}
+        journal('Tournoi scellé : ronde en direct entre %s et %s' % (cb['noms'][b], cb['noms'][moi]))
+        return None                                # la suite de _api_tournoi_ronde donne l'adversaire (en direct)
+    a = _tn_attente.get(moi)
+    depuis = a['depuis'] if a and a['k'] == k else maintenant
+    if maintenant - depuis >= TN_ATTENTE:
+        return None
+    autres = [pid for pid in t['inscrits'] if pid != moi and maintenant - _tn_vu.get(pid, 0) < TN_ACTIF
+              and (t['joueurs'].get(pid) or {}).get('debut') and len((t['joueurs'].get(pid) or {}).get('res', [])) < n]
+    if not autres:
+        return None
+    _tn_attente[moi] = {'t': maintenant, 'depuis': depuis, 'k': k, 'deck': deck, 'cle': t['date']}
+    return {'attente': 1, 'ronde': k + 1, 'reste': int(TN_ATTENTE - (maintenant - depuis)),
+            'avec': [_tn_nom(t, pid) for pid in autres][:4]}
+
+
+_drafts = {}
+_draft_verrou = threading.Lock()
+
+
+def draft_reglages():
+    try:
+        d = _contenu_json('duel-ligue.json').get('draft') or {}
+    except Exception:      # noqa: BLE001
+        d = {}
+    return {'boosters': _borne(d.get('boosters'), 1, 6, 3), 'cartes': _borne(d.get('cartes'), 3, 15, 8)}
+
+
+def _draft_cartes():
+    """Les cartes des éditions actives, par rareté."""
+    try:
+        duel = _contenu_json('duel.json')
+    except Exception:      # noqa: BLE001
+        return {}
+    par = {'commune': [], 'rare': [], 'legendaire': []}
+    for e in duel.get('extensions', []):
+        if e.get('active', True) is False:
+            continue
+        for c in e.get('cartes', []):
+            if c.get('id'):
+                par.get(c.get('rarete', 'commune'), par['commune']).append(c['id'])
+    return par
+
+
+def _draft_paquet(par, n):
+    out = []
+    if par.get('legendaire') and random.random() < 0.15:
+        out.append(random.choice(par['legendaire']))
+    elif par.get('rare'):
+        out.append(random.choice(par['rare']))
+    if n > 4 and par.get('rare'):
+        out.append(random.choice(par['rare']))
+    while len(out) < n and par.get('commune'):
+        out.append(random.choice(par['commune']))
+    return out[:n]
+
+
+def _draft_menage():
+    for k in [k for k, d in _drafts.items() if time.time() - d['t'] > 7200]:
+        del _drafts[k]
+
+
+def _draft_vue(d, p):
+    pid = p['id']
+    joueurs = []
+    for j in d['joueurs']:
+        v = sum(1 for r in d['resultats'] if r['g'] == j)
+        df = sum(1 for r in d['resultats'] if j in (r['a'], r['b']) and r['g'] != j)
+        contre = any({r['a'], r['b']} == {pid, j} and r['par'] == pid for r in d['resultats'])
+        joueurs.append({'id': j, 'nom': d['noms'].get(j, '?'), 'v': v, 'd': df, 'contreMoi': int(contre)})
+    r = {'code': d['code'], 'etat': d['etat'], 'hote': int(d['hote'] == pid), 'joueurs': joueurs,
+         'tour': d['tour'], 'total': d['reg']['boosters'] * d['reg']['cartes'], 'pool': d['pools'].get(pid, [])}
+    if d['etat'] == 'choix':
+        r['paquet'] = d['paquets'].get(pid, [])
+        r['attend'] = int(pid in d['choisi'])
+    return r
+
+
+def _draft_salle(c):
+    p = session(c.get('jeton'))
+    if not p:
+        return None, None, {'erreur': "Reconnecte-toi à ta partie."}
+    d = _drafts.get(str(c.get('code', ''))[:4])
+    if not d or p['id'] not in d['joueurs']:
+        return p, None, {'erreur': "Cette salle n'existe plus."}
+    d['t'] = time.time()
+    return p, d, None
+
+
+def _api_draft_creer(self, c):
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    with _draft_verrou:
+        _draft_menage()
+        for _ in range(50):
+            code = '%04d' % random.randint(0, 9999)
+            if code not in _drafts:
+                break
+        d = {'code': code, 'hote': p['id'], 'joueurs': [p['id']], 'noms': {p['id']: p['nom']}, 'etat': 'attente', 't': time.time(),
+             'reg': draft_reglages(), 'paquets': {}, 'pools': {}, 'choisi': set(), 'tour': 0, 'resultats': []}
+        _drafts[code] = d
+        journal('Draft : salle %s créée par %s' % (code, p['nom']))
+        return _draft_vue(d, p)
+
+
+def _api_draft_rejoindre(self, c):
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    with _draft_verrou:
+        d = _drafts.get(str(c.get('code', ''))[:4])
+        if not d:
+            return {'erreur': "Pas de salle avec ce code."}
+        if p['id'] not in d['joueurs']:
+            if d['etat'] != 'attente':
+                return {'erreur': "Ce draft a déjà commencé."}
+            if len(d['joueurs']) >= 8:
+                return {'erreur': "La salle est pleine (8 joueurs)."}
+            d['joueurs'].append(p['id']); d['noms'][p['id']] = p['nom']
+        d['t'] = time.time()
+        return _draft_vue(d, p)
+
+
+def _api_draft_etat(self, c):
+    with _draft_verrou:
+        p, d, err = _draft_salle(c)
+        return err or _draft_vue(d, p)
+
+
+def _api_draft_quitter(self, c):
+    with _draft_verrou:
+        p, d, err = _draft_salle(c)
+        if err:
+            return err
+        if d['etat'] == 'attente':
+            d['joueurs'].remove(p['id'])
+            if not d['joueurs']:
+                del _drafts[d['code']]
+            elif d['hote'] == p['id']:
+                d['hote'] = d['joueurs'][0]
+        return {'ok': 1}
+
+
+def _draft_distribuer(d):
+    par = _draft_cartes()
+    for j in d['joueurs']:
+        d['paquets'][j] = _draft_paquet(par, d['reg']['cartes'])
+    d['choisi'] = set()
+
+
+def _api_draft_lancer(self, c):
+    with _draft_verrou:
+        p, d, err = _draft_salle(c)
+        if err:
+            return err
+        if d['hote'] != p['id'] or d['etat'] != 'attente':
+            return _draft_vue(d, p)
+        if len(d['joueurs']) < 2:
+            return {'erreur': "Il faut au moins 2 joueurs."}
+        d['etat'] = 'choix'; d['tour'] = 0; d['pools'] = {j: [] for j in d['joueurs']}
+        _draft_distribuer(d)
+        return _draft_vue(d, p)
+
+
+def _api_draft_choisir(self, c):
+    with _draft_verrou:
+        p, d, err = _draft_salle(c)
+        if err:
+            return err
+        pid, carte = p['id'], str(c.get('carte', ''))
+        if d['etat'] != 'choix' or pid in d['choisi'] or carte not in d['paquets'].get(pid, []):
+            return _draft_vue(d, p)
+        d['paquets'][pid].remove(carte); d['pools'][pid].append(carte); d['choisi'].add(pid)
+        if len(d['choisi']) == len(d['joueurs']):          # tout le monde a pris : on passe les paquets au voisin
+            d['tour'] += 1
+            n, js = d['reg']['cartes'], d['joueurs']
+            if d['tour'] >= d['reg']['boosters'] * n:
+                d['etat'] = 'duels'; d['paquets'] = {}
+            elif d['tour'] % n == 0:
+                _draft_distribuer(d)                       # un nouveau booster pour chacun
+            else:
+                sens = 1 if (d['tour'] // n) % 2 == 0 else -1
+                d['paquets'] = {js[(i + sens) % len(js)]: d['paquets'][j] for i, j in enumerate(js)}
+                d['choisi'] = set()
+        return _draft_vue(d, p)
+
+
+def _api_draft_deck(self, c):
+    with _draft_verrou:
+        p, d, err = _draft_salle(c)
+        if err:
+            return err
+        return {'deck': d['pools'].get(str(c.get('contre', '')), [])}
+
+
+def _api_draft_resultat(self, c):
+    with _draft_verrou:
+        p, d, err = _draft_salle(c)
+        if err:
+            return err
+        adv = str(c.get('contre', ''))
+        if d['etat'] in ('duels', 'fini') and adv in d['joueurs'] and adv != p['id']:
+            if not any(r['par'] == p['id'] and r['b'] == adv for r in d['resultats']):
+                d['resultats'].append({'a': p['id'], 'b': adv, 'par': p['id'], 'g': p['id'] if c.get('gagne') else adv})
+            n = len(d['joueurs'])
+            if len(d['resultats']) >= n * (n - 1):
+                d['etat'] = 'fini'
+        return _draft_vue(d, p)
+
+
+def _classement(table, cle, p, val):
+    st = vivant_etat()
+    t = st.setdefault(table, {}).setdefault(str(cle), {})
+    if p and val is not None:
+        t[p['id']] = max(int(t.get(p['id'], 0)), int(val))
+        for k in sorted(st[table])[:-14]:           # on garde les 14 derniers jours / semaines
+            st[table].pop(k, None)
+        vivant_ecrire()
+    liste = [{'nom': _parties[i]['nom'], 'score': s, 'moi': int(bool(p) and i == p['id'])} for i, s in t.items() if i in _parties]
+    liste.sort(key=lambda x: (-x['score'], x['nom'].lower()))
+    return liste[:10]
+
+
+def _api_route_score(self, c):
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    return {'classement': _classement('route', _borne(c.get('jour'), 0, 99999999, 0), p, _borne(c.get('score'), 0, 10 ** 7, 0))}
+
+
+def _api_route_classement(self, c):
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    return {'classement': _classement('route', _borne(c.get('jour'), 0, 99999999, 0), p, None)}
+
+
+def _api_scelle_score(self, c):
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    return {'classement': _classement('scelle', _borne(c.get('semaine'), 0, 10 ** 7, 0), p, _borne(c.get('victoires'), 0, 99, 0))}
+
+
+def _api_scelle_classement(self, c):
+    p = session(c.get('jeton'))
+    if not p:
+        return {'erreur': "Reconnecte-toi à ta partie."}
+    return {'classement': _classement('scelle', _borne(c.get('semaine'), 0, 10 ** 7, 0), p, None)}
+
+
+CARTES_NAS = {'tournoi/etat': _api_tournoi_etat, 'tournoi/inscrire': _api_tournoi_inscrire, 'tournoi/ronde': _api_tournoi_ronde,
+              'draft/creer': _api_draft_creer, 'draft/rejoindre': _api_draft_rejoindre, 'draft/etat': _api_draft_etat,
+              'draft/quitter': _api_draft_quitter, 'draft/lancer': _api_draft_lancer, 'draft/choisir': _api_draft_choisir,
+              'draft/deck': _api_draft_deck, 'draft/resultat': _api_draft_resultat,
+              'route/score': _api_route_score, 'route/classement': _api_route_classement,
+              'scelle/score': _api_scelle_score, 'scelle/classement': _api_scelle_classement}
 
 
 class Requete(BaseHTTPRequestHandler):
