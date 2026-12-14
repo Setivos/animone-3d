@@ -565,6 +565,260 @@ def modele_remettre(i):
     return {'ok': 1}
 
 
+# ---------------------------------------------------------------- les meubles 3D (page d'admin → Meubles 3D, demande de steve)
+# Les meubles des maisons (et des intérieurs des cartes) sont des formes simples dans contenu/meubles3d.json, dessinées par
+# source/decors.h (meubleJSON). Un meuble du jeu = une « sorte » (lit, chaise…) + ses objets « meuble-<sorte>[-<style>] » de
+# objets.json (le style ne fait que teinter). La page change la recette avec un aperçu, ajoute ou supprime un meuble (sa recette,
+# son objet, sa place à la boutique) ; les fichiers passent par atelier_ecrire (historique, garde contre les conflits).
+MEUB_FORMES = ('boite', 'sphere', 'cylindre', 'cone')
+MEUB_STYLES = ('standard', 'noel', 'asie', 'rustique', 'moderne')
+MEUB_BOUTIQUE = 'cartes/boutique.json'
+_meub_verrou = threading.Lock()
+
+
+def meuble_sorte(oid):
+    """La sorte d'un objet meuble, comme meubleSorte() de source/maison.h."""
+    s = oid[7:] if oid.startswith('meuble-') else oid
+    style = 'standard'
+    for st in MEUB_STYLES:
+        if s.endswith('-' + st) and len(s) > len(st) + 1:
+            s, style = s[:-len(st) - 1], st
+    if s == 'etagere' and oid in ('meuble-etagere', 'etagere'):
+        s = 'etagere-pots'
+    if s == 'lampe' and style == 'asie':
+        s = 'lanterne-papier'
+    if s == 'etabli':
+        s = 'comptoir'
+    return s
+
+
+def _lj(rel, defaut):
+    try:
+        return json.load(open(os.path.join(RACINE, *rel.split('/')), encoding='utf-8'))
+    except (OSError, ValueError):
+        return defaut
+
+
+def _meub_fichier():
+    l = atelier_lire('meubles3d.json')
+    d = l['donnees'] if isinstance(l['donnees'], dict) else {}
+    d.setdefault('meubles', [])
+    return d, l['version']
+
+
+def _meub_vendeur(b):
+    """Dans cartes/boutique.json : l'habitant qui vend des meubles (Capucine)."""
+    for h in b.get('habitants', []) if isinstance(b, dict) else []:
+        if any(str(v).startswith('meuble-') for v in h.get('vend', [])):
+            return h
+    return None
+
+
+def _meub_release():
+    try:
+        with zipfile.ZipFile(RELEASE_ZIP) as z:
+            return {m.get('sorte'): m for m in json.loads(z.read('animone3d/contenu/meubles3d.json').decode('utf-8')).get('meubles', [])}
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+        return None
+
+
+def meubles_liste():
+    d, version = _meub_fichier()
+    obj = _lj('objets.json', {}).get('objets', [])
+    vend = set((_meub_vendeur(_lj(MEUB_BOUTIQUE, {})) or {}).get('vend', []))
+    rel = _meub_release()
+    cartes = {}
+    for c in _lj('cartes/liste.json', []):
+        cid = c.get('id') if isinstance(c, dict) else c
+        for x in _lj('cartes/%s.json' % cid, {}).get('decor', []):
+            if isinstance(x, dict) and x.get('type'):
+                cartes.setdefault(x['type'], set()).add(cid)
+    l = []
+    for m in d['meubles']:
+        s = m.get('sorte', '')
+        objs = [{'id': o.get('id'), 'nom': o.get('nom', ''), 'prix': o.get('prix', 0)} for o in obj
+                if o.get('type') == 'meuble' and meuble_sorte(o.get('id', '')) == s]
+        l.append({'sorte': s, 'nom': m.get('nom', s), 'formes': len(m.get('formes') or []), 'objets': objs,
+                  'vendu': any(o['id'] in vend for o in objs), 'cartes': sorted(cartes.get(s, ())),
+                  'etat': 'ajoute' if rel is not None and s not in rel else 'change' if rel is not None and rel[s] != m else 'release'})
+    return {'meubles': l, 'version': version, 'formes': MEUB_FORMES, 'styles': MEUB_STYLES, 'release': rel is not None}
+
+
+def meuble_lire(sorte):
+    d, version = _meub_fichier()
+    for m in d['meubles']:
+        if m.get('sorte') == sorte:
+            r = dict(m); r['version'] = version
+            # là où l'on parle de ses objets, en dehors d'objets.json (recettes, quêtes, fêtes, mini-jeux…)
+            ids = {o.get('id') for o in _lj('objets.json', {}).get('objets', []) if o.get('type') == 'meuble' and meuble_sorte(o.get('id', '')) == sorte}
+            refs = []
+            tous = sorted(os.path.relpath(os.path.join(dd, n), RACINE).replace(os.sep, '/') for dd, sous, noms in os.walk(RACINE)
+                          if not os.path.basename(dd).startswith(('.', '@', '#')) for n in noms if n.endswith('.json'))
+            for f in tous:
+                if f not in ('objets.json', 'meubles3d.json', MEUB_BOUTIQUE):
+                    try:
+                        t = open(os.path.join(RACINE, *f.split('/')), encoding='utf-8').read()
+                    except OSError:
+                        continue
+                    if any(re.search(r'"%s(:\d+)?"' % re.escape(i), t) for i in ids):
+                        refs.append(f)
+            r['references'] = refs
+            return r
+    raise MajErreur('Meuble inconnu : %s' % str(sorte)[:30])
+
+
+def meuble_formes_propres(m):
+    """La recette envoyée par la page, vérifiée forme par forme (ce que lit meubleFormes() de source/decors.h)."""
+    if not isinstance(m, list) or not 1 <= len(m) <= 200:
+        raise MajErreur('Il faut entre 1 et 200 formes.')
+    out = []
+    for s in m:
+        if not isinstance(s, dict):
+            raise MajErreur('Forme mal écrite.')
+        f = s.get('forme') if s.get('forme') in MEUB_FORMES else 'boite'
+        c = str(s.get('couleur', '#888888'))
+        if not re.fullmatch(r'#[0-9a-fA-F]{6}', c):
+            raise MajErreur('Couleur invalide : %s' % c[:20])
+        o = {'forme': f, 'pos': _nb3(s.get('pos'), -3, 3, (0, 0, 0)), 'taille': _nb3(s.get('taille'), 0.001, 3, (.1, .1, .1))}
+        r = _nb3(s.get('rot'), -360, 360, (0, 0, 0))
+        if any(r):
+            o['rot'] = r
+        o['couleur'] = c.lower()
+        lum = round(_nombre(s.get('lum'), 0, 1, 0), 3)
+        if lum:
+            o['lum'] = lum
+        if f in ('cylindre', 'cone'):
+            for k, defaut in (('bas', 1), ('haut', 0 if f == 'cone' else 1)):
+                v = round(_nombre(s.get(k), 0, 2, defaut), 4)
+                if v != defaut:
+                    o[k] = v
+            seg = int(_nombre(s.get('seg'), 3, 32, 8))
+            if seg != 8:
+                o['seg'] = seg
+        if s.get('miroir'):
+            o['miroir'] = True
+        out.append(o)
+    return out
+
+
+def _sorte_valide(s):
+    s = str(s or '').strip().lower()
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,23}', s) or s.endswith(tuple('-' + x for x in MEUB_STYLES)) or s in ('etabli',):
+        raise MajErreur('Identifiant : 2 à 24 lettres sans accent, chiffres ou tirets (pas de fin en -noel, -asie…).')
+    return s
+
+
+def _objets_ecrire(maj, quoi):
+    """maj(liste des objets) change la liste ; objets.json est réécrit si elle a changé."""
+    l = atelier_lire('objets.json'); o = l['donnees']; avant = json.dumps(o, sort_keys=True)
+    maj(o.setdefault('objets', []))
+    if json.dumps(o, sort_keys=True) != avant:
+        atelier_ecrire('objets.json', o, l['version'], quoi)
+
+
+def _vendre(ids, oui, quoi):
+    l = atelier_lire(MEUB_BOUTIQUE); b = l['donnees']; h = _meub_vendeur(b)
+    if not h:
+        if oui:
+            raise MajErreur('Personne ne vend de meubles dans %s.' % MEUB_BOUTIQUE)
+        return
+    v = h.setdefault('vend', []); avant = list(v)
+    for i in ids:
+        if oui and i not in v:
+            v.append(i)
+        if not oui and i in v:
+            v.remove(i)
+    if v != avant:
+        atelier_ecrire(MEUB_BOUTIQUE, b, l['version'], quoi)
+
+
+def meuble_ecrire(d):
+    with _meub_verrou:
+        sorte = str(d.get('sorte', ''))
+        f, version = _meub_fichier()
+        if d.get('version') and d['version'] != version:
+            raise MajErreur('Les meubles ont changé depuis que vous les avez ouverts (autre onglet ?). Rechargez la page.')
+        m = next((x for x in f['meubles'] if x.get('sorte') == sorte), None)
+        if not m:
+            raise MajErreur('Meuble inconnu.')
+        m['nom'] = str(d.get('nom') or m.get('nom') or sorte)[:40]
+        m['formes'] = meuble_formes_propres(d.get('formes'))
+        r = atelier_ecrire('meubles3d.json', f, version, 'meuble %s' % sorte)
+        objs = {str(o.get('id')): o for o in d.get('objets') or [] if isinstance(o, dict)}
+
+        def maj(liste):
+            for o in liste:
+                n = objs.get(o.get('id'))
+                if n and o.get('type') == 'meuble' and meuble_sorte(o['id']) == sorte:
+                    o['nom'] = str(n.get('nom') or o.get('nom'))[:40]
+                    o['prix'] = int(_nombre(n.get('prix'), 0, 999999, o.get('prix', 0)))
+        _objets_ecrire(maj, 'meuble %s (nom, prix)' % sorte)
+        if 'vendu' in d:
+            principal = [i for i in objs if i in ('meuble-' + sorte, 'meuble-%s-standard' % sorte)][:1] or list(objs)[:1]
+            _vendre(principal if d['vendu'] else list(objs), bool(d['vendu']), 'meuble %s %s' % (sorte, 'en vente' if d['vendu'] else 'retiré de la vente'))
+        journal('Admin : meuble %s changé (%d formes)' % (sorte, len(m['formes'])))
+        return {'ok': 1, 'version': r['version']}
+
+
+def meuble_nouveau(d):
+    with _meub_verrou:
+        sorte = _sorte_valide(d.get('sorte'))
+        f, version = _meub_fichier()
+        if any(x.get('sorte') == sorte for x in f['meubles']):
+            raise MajErreur('Ce meuble existe déjà.')
+        oid = 'meuble-' + sorte
+        if any(o.get('id') == oid for o in _lj('objets.json', {}).get('objets', [])):
+            raise MajErreur('L\'objet %s existe déjà.' % oid)
+        nom = str(d.get('nom') or sorte).strip()[:40]
+        base = next((x for x in f['meubles'] if x.get('sorte') == d.get('depuis')), None)
+        formes = json.loads(json.dumps(base['formes'])) if base else [
+            {'forme': 'boite', 'pos': [0, 0.25, 0], 'taille': [0.3, 0.25, 0.3], 'couleur': '#a8743e'}]
+        f['meubles'].append({'sorte': sorte, 'nom': nom, 'formes': meuble_formes_propres(formes)})
+        atelier_ecrire('meubles3d.json', f, version, '+ meuble %s' % sorte)
+        prix = int(_nombre(d.get('prix'), 0, 999999, 500))
+        _objets_ecrire(lambda l: l.append({'id': oid, 'nom': nom, 'type': 'meuble', 'prix': prix,
+                                           'description': str(d.get('description') or 'Un meuble pour décorer ta maison.')[:120]}), '+ ' + oid)
+        if d.get('vendu'):
+            _vendre([oid], True, '+ %s en vente' % oid)
+        journal('Admin : nouveau meuble %s (%s)' % (sorte, nom))
+        return {'ok': 1, 'sorte': sorte}
+
+
+def meuble_supprimer(d):
+    """Retire le meuble : sa recette, ses objets et sa place à la boutique. Ceux déjà posés deviennent des caisses
+    (ou gardent le dessin de decors.h s'il en a un), comme les décors des intérieurs qui portent ce nom."""
+    with _meub_verrou:
+        sorte = str(d.get('sorte', ''))
+        f, version = _meub_fichier()
+        if not any(x.get('sorte') == sorte for x in f['meubles']):
+            raise MajErreur('Meuble inconnu.')
+        f['meubles'] = [x for x in f['meubles'] if x.get('sorte') != sorte]
+        atelier_ecrire('meubles3d.json', f, version, '− meuble %s' % sorte)
+        ids = [o.get('id') for o in _lj('objets.json', {}).get('objets', []) if o.get('type') == 'meuble' and meuble_sorte(o.get('id', '')) == sorte]
+        if d.get('objets', True):
+            _objets_ecrire(lambda l: l.__setitem__(slice(None), [o for o in l if o.get('id') not in ids]), '− objets du meuble %s' % sorte)
+        _vendre(ids, False, '− meuble %s de la boutique' % sorte)
+        journal('Admin : meuble %s supprimé (%d objet(s))' % (sorte, len(ids)))
+        return {'ok': 1, 'objets': ids}
+
+
+def meuble_remettre(sorte):
+    """Remet la recette d'un meuble comme dans la Release (ses objets ne bougent pas)."""
+    with _meub_verrou:
+        rel = _meub_release()
+        if rel is None or sorte not in rel:
+            raise MajErreur('La Release installée n\'a pas ce meuble.')
+        f, version = _meub_fichier()
+        for i, x in enumerate(f['meubles']):
+            if x.get('sorte') == sorte:
+                f['meubles'][i] = rel[sorte]
+                break
+        else:
+            f['meubles'].append(rel[sorte])
+        atelier_ecrire('meubles3d.json', f, version, 'meuble %s remis comme dans la Release' % sorte)
+        return {'ok': 1}
+
+
 # ---------------------------------------------------------------- l'atelier 3D (http://<nas>:8886/atelier, choix de steve : réécrit pour la 3D)
 # Les pages sont dans atelier3d/ (à côté de ce serveur) ; on y entre avec le mot de passe de la page d'admin.
 # Chaque fichier de contenu changé ici est gardé d'abord dans donnees/historique/ (20 versions par fichier),
@@ -3485,9 +3739,9 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin == '/admin/modeles3d.js':          # l'éditeur des modèles 3D de la page d'admin
+        if chemin in ('/admin/modeles3d.js', '/admin/meubles3d.js'):   # les éditeurs des modèles 3D et des meubles 3D
             try:
-                with open(os.path.join(APP_DIR, 'modeles3d.js'), 'rb') as f:
+                with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')
             except OSError:
                 return self._envoie(b'', 'text/javascript; charset=utf-8', 404)
@@ -3583,6 +3837,18 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(modele_ecrire(d))
             if quoi == 'modele_remettre':
                 return self._json(modele_remettre(d.get('id')))
+            if quoi == 'meubles':                    # l'éditeur des meubles 3D
+                return self._json(meubles_liste())
+            if quoi == 'meuble':
+                return self._json(meuble_lire(d.get('sorte')))
+            if quoi == 'meuble_ecrire':
+                return self._json(meuble_ecrire(d))
+            if quoi == 'meuble_nouveau':
+                return self._json(meuble_nouveau(d))
+            if quoi == 'meuble_supprimer':
+                return self._json(meuble_supprimer(d))
+            if quoi == 'meuble_remettre':
+                return self._json(meuble_remettre(str(d.get('sorte', ''))))
             if quoi == 'supprimer':
                 contenu_supprimer(d.get('chemin')); return self._json({'ok': 1})
             if quoi == 'reglages':

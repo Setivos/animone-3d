@@ -1,0 +1,214 @@
+// L'éditeur des meubles 3D (page d'admin → Meubles 3D, demande de steve).
+// Un meuble = des formes simples (contenu/meubles3d.json, lu par meubleJSON() de source/decors.h) : boite, sphere, cylindre, cone.
+// L'aperçu les dessine avec formesTriangles() de modeles3d.js (mêmes calculs que le jeu). Un meuble du jeu a aussi ses objets
+// « meuble-<sorte>[-<style>] » (objets.json : nom, prix ; le style ne fait que teinter) et peut être vendu à la boutique de Capucine.
+// On peut changer un meuble, en ajouter un (copié d'un autre), en supprimer un, ou le remettre comme dans la Release.
+'use strict';
+const MB = {liste: [], version: '', fiche: null, formes: [], objets: [], vendu: false, sel: -1, hist: [], futur: [], change: false,
+            yaw: 0.7, pitch: 0.35, dist: 2.4, cible: [0, 0.45, 0], gl: null, prog: null, buf: null, n: 0, filtre: '', style: 'standard'};
+// les teintes des styles (TEINTES de source/maison.h)
+const MB_TEINTES = {standard: [1, 1, 1], noel: [1.12, .86, .86], asie: [1.08, .9, .8], rustique: [.86, .76, .66], moderne: [.9, .97, 1.08]};
+
+// ---------------------------------------------------------------- WebGL (comme modeles3d.js, sur son propre canevas)
+function mbGlInit(cv) {
+  const gl = cv.getContext('webgl', {preserveDrawingBuffer: true, antialias: true});
+  if (!gl) { cv.replaceWith(Object.assign(document.createElement('p'), {textContent: 'Ce navigateur ne sait pas faire de WebGL : pas d\'aperçu.'})); return; }
+  const vs = 'attribute vec3 p; attribute vec3 n; attribute vec3 c; uniform mat4 mvp; varying vec3 vc;' +
+             'void main(){ vec3 l = normalize(vec3(0.4, 0.8, 0.6)); float d = max(dot(normalize(n), l), 0.0);' +
+             ' vc = c * (0.45 + 0.6 * d); gl_Position = mvp * vec4(p, 1.0); }';
+  const fs = 'precision mediump float; varying vec3 vc; void main(){ gl_FragColor = vec4(min(vc, 1.0), 1.0); }';
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  MB.gl = gl; MB.prog = pr; MB.buf = gl.createBuffer(); MB.sol = gl.createBuffer();
+  // le sol : la case du meuble (1 m) en clair, les cases voisines plus foncées ; un carreau = 25 cm
+  const s = [];
+  for (let i = -6; i < 6; i++) for (let j = -6; j < 6; j++) {
+    const dedans = i >= -2 && i < 2 && j >= -2 && j < 2, f = (i + j) & 1;
+    const c = dedans ? (f ? [.95, .91, .84] : [.89, .84, .76]) : (f ? [.8, .76, .7] : [.74, .7, .64]), a = i * .25, b = j * .25;
+    for (const [x, z] of [[a, b], [a, b + .25], [a + .25, b + .25], [a, b], [a + .25, b + .25], [a + .25, b]]) s.push(x, 0, z, 0, 1, 0, ...c);
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, MB.sol); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s), gl.STATIC_DRAW); MB.nsol = s.length / 9;
+}
+function mbTeinte(hex) {
+  const t = MB_TEINTES[MB.style] || [1, 1, 1], c = hexRGB(hex);
+  return '#' + c.map((v, k) => Math.max(0, Math.min(255, Math.round(v * t[k] * 255))).toString(16).padStart(2, '0')).join('');
+}
+function mbGlMaj() {
+  if (!MB.gl) return;
+  const vue = MB.formes.map(f => Object.assign({}, f, {couleur: mbTeinte(f.couleur)}));
+  const T = formesTriangles(vue, MB.sel, false), v = new Float32Array(T.length * 27); let k = 0;
+  for (const [a, b, c, col] of T) {
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    for (const p of [a, b, c]) { v.set(p, k); v.set(n, k + 3); v.set(col, k + 6); k += 9; }
+  }
+  MB.gl.bindBuffer(MB.gl.ARRAY_BUFFER, MB.buf); MB.gl.bufferData(MB.gl.ARRAY_BUFFER, v, MB.gl.DYNAMIC_DRAW); MB.n = T.length * 3;
+  $('mb-tris').textContent = T.length + ' triangles (aperçu)';
+  mbGlDessiner();
+}
+function mbGlDessiner() {
+  const gl = MB.gl; if (!gl) return;
+  const cv = gl.canvas; cv.width = cv.clientWidth || 600; cv.height = cv.clientHeight || 480;
+  gl.viewport(0, 0, cv.width, cv.height); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(1, 0.98, 0.94, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const c = MB.cible, oeil = [c[0] + Math.sin(MB.yaw) * Math.cos(MB.pitch) * MB.dist, c[1] + Math.sin(MB.pitch) * MB.dist, c[2] + Math.cos(MB.yaw) * Math.cos(MB.pitch) * MB.dist];
+  const vp = mmul(perspective(0.75, cv.width / cv.height, 0.05, 50), regarder(oeil, c));
+  gl.useProgram(MB.prog); gl.uniformMatrix4fv(gl.getUniformLocation(MB.prog, 'mvp'), false, vp);
+  const lier = (buf) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    for (const [nom, off] of [['p', 0], ['n', 12], ['c', 24]]) { const l = gl.getAttribLocation(MB.prog, nom); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, off); } };
+  lier(MB.sol); gl.drawArrays(gl.TRIANGLES, 0, MB.nsol);
+  lier(MB.buf); gl.drawArrays(gl.TRIANGLES, 0, MB.n);
+}
+function mbSouris(cv) {
+  let bas = null;
+  cv.onpointerdown = e => { bas = {x: e.clientX, y: e.clientY, yaw: MB.yaw, pitch: MB.pitch, pan: e.button === 2 || e.shiftKey, c: MB.cible.slice()}; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (!bas) return; const dx = e.clientX - bas.x, dy = e.clientY - bas.y;
+    if (bas.pan) { const k = MB.dist / 500; MB.cible = [bas.c[0] - Math.cos(MB.yaw) * dx * k, bas.c[1] + dy * k, bas.c[2] + Math.sin(MB.yaw) * dx * k]; }
+    else { MB.yaw = bas.yaw - dx * 0.01; MB.pitch = Math.max(-1.4, Math.min(1.4, bas.pitch + dy * 0.01)); }
+    mbGlDessiner(); };
+  cv.onpointerup = () => { bas = null; };
+  cv.oncontextmenu = e => e.preventDefault();
+  cv.onwheel = e => { e.preventDefault(); MB.dist = Math.max(0.5, Math.min(10, MB.dist * (e.deltaY > 0 ? 1.1 : 0.9))); mbGlDessiner(); };
+}
+
+// ---------------------------------------------------------------- annuler / refaire
+function mbMemo() { MB.hist.push(JSON.stringify(MB.formes)); if (MB.hist.length > 200) MB.hist.shift(); MB.futur = []; MB.change = true; mbEtat(); }
+function mbAnnuler() { if (!MB.hist.length) return; MB.futur.push(JSON.stringify(MB.formes)); MB.formes = JSON.parse(MB.hist.pop()); MB.sel = Math.min(MB.sel, MB.formes.length - 1); mbTout(); }
+function mbRefaire() { if (!MB.futur.length) return; MB.hist.push(JSON.stringify(MB.formes)); MB.formes = JSON.parse(MB.futur.pop()); mbTout(); }
+function mbEtat() { $('mb-annuler').disabled = !MB.hist.length; $('mb-refaire').disabled = !MB.futur.length; $('mb-etat').textContent = MB.change ? 'Pas encore enregistré' : ''; }
+
+// ---------------------------------------------------------------- la liste des meubles
+const MB_ETATS = {release: '', change: ' ✎', ajoute: ' ★'};
+async function meublesCharger(garder) {
+  if (!MB.gl) { mbGlInit($('mb-vue')); mbSouris($('mb-vue')); }
+  const d = await api('meubles', {}); MB.liste = d.meubles; MB.version = d.version; MB.FORMES = d.formes; MB.STYLES = d.styles;
+  $('mb-style').innerHTML = d.styles.map(s => `<option${s === MB.style ? ' selected' : ''}>${s}</option>`).join('');
+  $('mb-depuis').innerHTML = '<option value="">(une simple caisse)</option>' + MB.liste.map(m => `<option value="${esc(m.sorte)}">${esc(m.nom)}</option>`).join('');
+  meublesListe();
+  const s = garder || (MB.fiche && MB.fiche.sorte);
+  if (s && MB.liste.some(m => m.sorte === s)) await meubleOuvrir(s, true);
+  else if (MB.liste.length) await meubleOuvrir(MB.liste[0].sorte, true);
+}
+function meublesListe() {
+  const f = MB.filtre.toLowerCase();
+  $('mb-liste').innerHTML = MB.liste.filter(m => !f || m.nom.toLowerCase().includes(f) || m.sorte.includes(f))
+    .map(m => `<option value="${esc(m.sorte)}"${MB.fiche && MB.fiche.sorte === m.sorte ? ' selected' : ''}>${esc(m.nom)} (${esc(m.sorte)})${m.objets.length ? '' : ' · décor'}${MB_ETATS[m.etat] || ''}</option>`).join('');
+}
+async function meubleOuvrir(sorte, force) {
+  if (!force && MB.change && !confirm('Les changements de ' + MB.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) { meublesListe(); return; }
+  const j = await api('meuble', {sorte}), l = MB.liste.find(m => m.sorte === sorte) || {objets: [], cartes: []};
+  MB.fiche = j; MB.version = j.version; MB.formes = JSON.parse(JSON.stringify(j.formes || [])); MB.objets = JSON.parse(JSON.stringify(l.objets));
+  MB.vendu = l.vendu; MB.sel = -1; MB.hist = []; MB.futur = []; MB.change = false;
+  $('mb-titre').textContent = j.nom + ' (' + j.sorte + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
+  $('mb-nom').value = j.nom || '';
+  $('mb-vendu').checked = !!l.vendu; $('mb-vendu').disabled = !l.objets.length;
+  $('mb-ou').innerHTML = (l.objets.length ? l.objets.length + ' objet(s) dans le jeu' : 'Pas d\'objet : seulement un décor des intérieurs') +
+    (l.cartes.length ? ' · posé dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 6).map(esc).join(', ') + (l.cartes.length > 6 ? '…' : '') : '') +
+    (j.references.length ? ' · donné par : ' + j.references.map(esc).join(', ') : '');
+  $('mb-remettre').disabled = l.etat !== 'change';
+  mbObjets(); mbTout(); mbEtat();
+}
+function mbObjets() {
+  $('mb-objets').innerHTML = MB.objets.map((o, i) => `<tr><td><code>${esc(o.id)}</code></td>
+    <td><input type="text" data-o="${i}" data-k="nom" value="${esc(o.nom)}"></td>
+    <td><input type="number" min="0" step="10" data-o="${i}" data-k="prix" value="${o.prix}" style="width:6em"></td></tr>`).join('') ||
+    '<tr><td class="leg" colspan="3">Aucun objet : on ne peut pas l\'acheter. (« Nouveau meuble » en crée un.)</td></tr>';
+  document.querySelectorAll('#mb-objets input').forEach(e => e.oninput = () => {
+    const o = MB.objets[+e.dataset.o]; o[e.dataset.k] = e.dataset.k === 'prix' ? (+e.value || 0) : e.value; MB.change = true; mbEtat(); });
+}
+
+// ---------------------------------------------------------------- les formes
+function mbTout() { mbFormesListe(); mbFiche(); mbGlMaj(); mbEtat(); }
+function mbFormesListe() {
+  $('mb-formes').innerHTML = MB.formes.map((s, i) => `<div class="m3-f${i === MB.sel ? ' sel' : ''}" data-i="${i}">
+    <span class="pastille" style="background:${esc(s.couleur)}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.miroir ? ' ×2' : ''}${s.lum ? ' · brille' : ''}</span></div>`).join('');
+  document.querySelectorAll('#mb-formes .m3-f').forEach(e => e.onclick = () => { MB.sel = +e.dataset.i === MB.sel ? -1 : +e.dataset.i; mbFormesListe(); mbFiche(); mbGlMaj(); });
+  $('mb-nb').textContent = MB.formes.length + ' formes';
+}
+function mbChamp3(nom, titre, v, pas, min, max) {
+  return `<div class="m3-l"><b>${titre}</b>` + ['x', 'y', 'z'].map((a, k) => `<label>${a}<input type="number" step="${pas}" min="${min}" max="${max}" data-c="${nom}" data-k="${k}" value="${(v || [0, 0, 0])[k]}">` +
+    `<input type="range" step="${pas}" min="${min}" max="${max}" data-c="${nom}" data-k="${k}" value="${(v || [0, 0, 0])[k]}"></label>`).join('') + '</div>';
+}
+function mbFiche() {
+  const s = MB.formes[MB.sel], z = $('mb-fiche');
+  if (!s) { z.innerHTML = '<p class="leg">Choisis une forme dans la liste (elle s\'éclaire dans l\'aperçu), ou ajoutes-en une. Le meuble regarde vers +z (vers toi dans la vue « face ») et tient dans sa case (de −0,5 à 0,5).</p>'; return; }
+  const cyl = s.forme === 'cylindre' || s.forme === 'cone';
+  z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="mb-forme">${MB.FORMES.map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
+      <b>Couleur</b><input type="color" id="mb-coul" value="${esc(s.couleur)}">
+      <label><input type="checkbox" id="mb-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label></div>
+    ${mbChamp3('pos', 'Place', s.pos, 0.005, -1, 1)}${mbChamp3('taille', s.forme === 'boite' ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1.5)}${mbChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
+    <div class="m3-l"><b>Brille</b><input type="range" id="mb-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'} (lampes, feu, verre)</span></div>
+    ${cyl ? `<div class="m3-l"><b>Rayon du bas</b><input type="number" id="mb-bas" min="0" max="2" step="0.05" value="${s.bas ?? 1}">
+      <b>du haut</b><input type="number" id="mb-haut" min="0" max="2" step="0.05" value="${s.haut ?? (s.forme === 'cone' ? 0 : 1)}">
+      <b>Côtés</b><input type="number" id="mb-seg" min="3" max="32" step="1" value="${s.seg || 8}"></div>` : ''}`;
+  const maj = f => { mbMemo(); f(); mbFormesListe(); mbGlMaj(); };
+  $('mb-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; mbFiche(); });
+  $('mb-coul').oninput = e => { if (!$('mb-coul')._m) { mbMemo(); $('mb-coul')._m = 1; } s.couleur = e.target.value; mbFormesListe(); mbGlMaj(); };
+  $('mb-coul').onchange = () => { $('mb-coul')._m = 0; };
+  $('mb-miroir').onchange = e => maj(() => { if (e.target.checked) s.miroir = true; else delete s.miroir; });
+  $('mb-lum').onchange = e => maj(() => { const v = +e.target.value; if (v) s.lum = v; else delete s.lum; mbFiche(); });
+  for (const k of ['bas', 'haut', 'seg']) if ($('mb-' + k)) $('mb-' + k).onchange = e => maj(() => { s[k] = +e.target.value; });
+  z.querySelectorAll('input[data-c]').forEach(inp => {
+    inp.onpointerdown = inp.onfocus = () => { inp._m = 0; };
+    inp.oninput = () => {
+      if (!inp._m) { mbMemo(); inp._m = 1; }
+      const c = inp.dataset.c, k = +inp.dataset.k, v = parseFloat(inp.value); if (isNaN(v)) return;
+      if (!s[c]) s[c] = [0, 0, 0]; s[c][k] = v;
+      z.querySelectorAll(`input[data-c="${c}"][data-k="${k}"]`).forEach(o => { if (o !== inp) o.value = v; });
+      mbGlMaj();
+    };
+  });
+}
+
+// ---------------------------------------------------------------- les boutons
+function mbBoutons() {
+  $('mb-chercher').oninput = e => { MB.filtre = e.target.value; meublesListe(); };
+  $('mb-liste').onchange = e => meubleOuvrir(e.target.value).catch(x => toast(x.message));
+  $('mb-style').onchange = e => { MB.style = e.target.value; mbGlMaj(); };
+  $('mb-nom').oninput = () => { MB.change = true; mbEtat(); };
+  $('mb-vendu').onchange = () => { MB.change = true; mbEtat(); };
+  $('mb-ajouter').onclick = () => { mbMemo(); MB.formes.push({forme: 'boite', pos: [0, 0.3, 0], taille: [0.1, 0.1, 0.1], couleur: '#a8743e'}); MB.sel = MB.formes.length - 1; mbTout(); };
+  $('mb-dupliquer').onclick = () => { if (MB.sel < 0) return; mbMemo(); const c = JSON.parse(JSON.stringify(MB.formes[MB.sel])); c.pos[0] += 0.05; MB.formes.splice(MB.sel + 1, 0, c); MB.sel++; mbTout(); };
+  $('mb-enlever').onclick = () => { if (MB.sel < 0 || MB.formes.length <= 1) return; mbMemo(); MB.formes.splice(MB.sel, 1); MB.sel = Math.min(MB.sel, MB.formes.length - 1); mbTout(); };
+  $('mb-monter').onclick = () => { const i = MB.sel; if (i < 1) return; mbMemo(); [MB.formes[i - 1], MB.formes[i]] = [MB.formes[i], MB.formes[i - 1]]; MB.sel--; mbTout(); };
+  $('mb-descendre').onclick = () => { const i = MB.sel; if (i < 0 || i >= MB.formes.length - 1) return; mbMemo(); [MB.formes[i + 1], MB.formes[i]] = [MB.formes[i], MB.formes[i + 1]]; MB.sel++; mbTout(); };
+  $('mb-annuler').onclick = mbAnnuler; $('mb-refaire').onclick = mbRefaire;
+  $('mb-face').onclick = () => { MB.yaw = 0; MB.pitch = 0.1; mbGlDessiner(); };
+  $('mb-cote').onclick = () => { MB.yaw = Math.PI / 2; MB.pitch = 0.1; mbGlDessiner(); };
+  $('mb-dessus').onclick = () => { MB.yaw = 0; MB.pitch = 1.35; mbGlDessiner(); };
+  $('mb-json').onclick = () => { const t = prompt('Les formes en JSON (copier, ou coller d\'autres formes) :', JSON.stringify(MB.formes));
+    if (t && t !== JSON.stringify(MB.formes)) { try { const m = JSON.parse(t); if (!Array.isArray(m) || !m.length) throw 0; mbMemo(); MB.formes = m; MB.sel = -1; mbTout(); } catch (e) { toast('JSON mal écrit.'); } } };
+  $('mb-enregistrer').onclick = () => agir($('mb-enregistrer'), async () => {
+    const r = await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: MB.formes, objets: MB.objets,
+                                           vendu: MB.objets.length ? $('mb-vendu').checked : undefined});
+    MB.version = r.version; MB.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
+    await meublesCharger(MB.fiche.sorte);
+  });
+  $('mb-remettre').onclick = () => { if (!confirm('Remettre les formes de ' + MB.fiche.nom + ' comme dans la Release ?')) return;
+    agir($('mb-remettre'), async () => { await api('meuble_remettre', {sorte: MB.fiche.sorte}); MB.change = false; await meublesCharger(MB.fiche.sorte); toast('Remis comme dans la Release.'); }); };
+  $('mb-supprimer').onclick = () => {
+    const l = MB.liste.find(m => m.sorte === MB.fiche.sorte) || {objets: [], cartes: []};
+    const msg = 'Supprimer le meuble « ' + MB.fiche.nom + ' » ?\n\n' +
+      (l.objets.length ? 'Ses objets (' + l.objets.map(o => o.id).join(', ') + ') quittent le jeu et la boutique ; ceux déjà posés chez les joueurs deviennent des caisses.\n' : '') +
+      (l.cartes.length ? 'Il est posé comme décor dans ' + l.cartes.length + ' carte(s) : il y gardera son ancien dessin (ou une caisse).\n' : '') +
+      (MB.fiche.references.length ? 'Attention : ' + MB.fiche.references.join(', ') + ' parle(nt) encore de ses objets.\n' : '') +
+      '\nOn peut le retrouver : Contenu → objets.json / meubles3d.json, ou l\'historique de l\'atelier.';
+    if (!confirm(msg)) return;
+    agir($('mb-supprimer'), async () => { await api('meuble_supprimer', {sorte: MB.fiche.sorte}); MB.change = false; MB.fiche = null; await meublesCharger(); toast('Meuble supprimé.'); });
+  };
+  $('mb-creer').onclick = () => agir($('mb-creer'), async () => {
+    if (MB.change && !confirm('Les changements de ' + MB.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
+    const r = await api('meuble_nouveau', {sorte: $('mb-n-id').value, nom: $('mb-n-nom').value, prix: +$('mb-n-prix').value || 500,
+                                            depuis: $('mb-depuis').value, vendu: $('mb-n-vendu').checked});
+    $('mb-n-id').value = $('mb-n-nom').value = ''; MB.change = false; await meublesCharger(r.sorte); toast('Meuble créé : on peut maintenant changer ses formes.');
+  });
+  document.addEventListener('keydown', e => {
+    if ($('p-meubles').classList.contains('cache') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); mbAnnuler(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key === 'y') { e.preventDefault(); mbRefaire(); }
+    else if (e.key === 'Delete') $('mb-enlever').click();
+  });
+  window.addEventListener('beforeunload', e => { if (MB.change) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('resize', () => { if (!$('p-meubles').classList.contains('cache')) mbGlDessiner(); });
+}
+mbBoutons();

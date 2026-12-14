@@ -87,10 +87,10 @@ static float meubleAngle(int x, int z) {
 }
 
 /* les maillages des meubles : un par sorte, faits à la demande */
-static struct { char sorte[28]; Mesh m; } MEUB[48]; static int NMEUB;
+static struct { char sorte[28]; Mesh m; } MEUB[96]; static int NMEUB;
 static Mesh *meubleMesh(const char *sorte) {
     for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte)) return &MEUB[i].m;
-    if (NMEUB >= 48) return &MEUB[0].m;
+    if (NMEUB >= 96) return &MEUB[0].m;
     Constr c = {0};
     if (!mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3))       /* une sorte inconnue : une caisse en bois */
         { cBoite(&c, transfo(v3(0, .25f, 0), v3(0, 0, 0), v3(.3f, .25f, .3f)), couleurHex("#a8743e"), 0);
