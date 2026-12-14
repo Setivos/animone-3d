@@ -116,6 +116,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (main.c), plantage → `<données>/plantage.txt` (signaux sur PC/Android, `__libnx_exception_handler` sur Switch : « jeu+0x… » à lire
   avec addr2line sur l'elf de la même Release), envoyé au lancement suivant ; bilans toutes les 5 min. NAS : `/api/jeu/sante_rapport`,
   `sante_plantage` (sans partie), `donnees/sante.json`, lu par `/api/admin/sante`. `ANIMONE_PLANTER=<n>` : un vrai plantage (essais).
+- Mise à jour du jeu (comme Animone 2D) : `source/maj.h` (après sante.h) : `majVerifier` après la synchro demande `/api/maj` au NAS,
+  l'écran titre propose (`majTitreMaj` / `majTitreDessiner`, ecrans.h) ; Switch : `/jeu/animone3d.nro` remplace le .nro (argv[0]) puis
+  `envSetNextLoad` ; Android : `Animone3DActivity.majApk` + `MajFichiers` (installeur, manifeste par `android/preparer.py`). NAS : `maj_jeux`
+  (serveur3d.py) garde le .nro et l'APK de la dernière Release dans `donnees/mises-a-jour/` (l'APK arrive après : nouvel essai 15 min plus tard).
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

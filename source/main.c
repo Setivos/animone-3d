@@ -46,6 +46,7 @@
 #include "cartes.h"        /* le Duel dans le monde 3D : joueurs de cartes, menu, boutiques */
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
+#include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
@@ -94,7 +95,7 @@ static int autotestNas(const char *test) {
 }
 
 int main(int argc, char **argv) {
-    (void)argc; (void)argv;
+    (void)argc; majNoterChemin(argc > 0 ? argv[0] : NULL);
     platInit();
     const char *test = getenv("ANIMONE3D_TEST");
     AUTOTEST = test && *test;
@@ -118,6 +119,7 @@ int main(int argc, char **argv) {
     renduInit(); imageInit(); texteInit();
     santeInit();
     { Uint32 t0 = SDL_GetTicks(); nasSynchro(AUTOTEST ? NULL : nasEcran); nasVerifierVersion(); santeApresSynchro(SDL_GetTicks() - t0); }
+    majVerifier();                    /* une nouvelle version du jeu sur le NAS ? (proposée à l'écran titre) */
     carteInit(); effetsInit(); histoireInit(); contenuCharger(); optionsCharger();
     if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
     cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");

@@ -137,9 +137,51 @@ def maj_verifier():
     rel = json.loads(_gh('/repos/%s/releases/latest' % MAJ_DEPOT).decode('utf-8'))
     a = [x for x in rel.get('assets', []) if x.get('name') == 'animone3d-nas.zip']
     _maj['derniere'] = {'tag': rel.get('tag_name', ''), 'n': _numero(rel.get('tag_name')), 'date': rel.get('published_at', ''),
-                        'asset': a[0]['id'] if a else 0, 'taille': a[0].get('size', 0) if a else 0}
+                        'asset': a[0]['id'] if a else 0, 'taille': a[0].get('size', 0) if a else 0,
+                        'jeux': {x['name']: {'id': x['id'], 'taille': x.get('size', 0)} for x in rel.get('assets', []) if x.get('name') in JEUX}}
     _maj['verifie'] = int(time.time())
     return _maj['derniere']
+
+
+# --- le jeu lui-même (source/maj.h) : le .nro et l'APK de la dernière Release, gardés ici pour les consoles et les téléphones
+JEUX = {'animone3d.nro': 'nro', 'animone3d.apk': 'apk'}
+JEUX_DOSSIER = os.path.join(os.path.abspath(os.environ.get('ANIMONE3D_DONNEES') or os.path.join(APP_DIR, 'donnees')), 'mises-a-jour')   # = DONNEES/mises-a-jour
+
+
+def jeux_etat():
+    try:
+        with open(os.path.join(JEUX_DOSSIER, 'jeux.json'), encoding='utf-8') as f:
+            j = json.load(f)
+        return j if isinstance(j, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def maj_jeux(d):
+    """Télécharge le .nro et l'APK de la Release d (s'ils n'y sont pas déjà). Renvoie 1 s'il en manque encore (l'APK arrive après)."""
+    etat, manque = jeux_etat(), 0
+    for nom, cle in JEUX.items():
+        a = (d.get('jeux') or {}).get(nom)
+        if not a:
+            manque = 1
+            continue
+        if etat.get(cle) == d['n'] and os.path.exists(os.path.join(JEUX_DOSSIER, nom)):
+            continue
+        _maj['etat'] = 'Téléchargement de %s (%s)' % (nom, d['tag'])
+        data = _gh('/repos/%s/releases/assets/%d' % (MAJ_DEPOT, a['id']), binaire=True)
+        if a['taille'] and len(data) != a['taille']:
+            raise MajErreur('Le téléchargement de %s est incomplet.' % nom)
+        os.makedirs(JEUX_DOSSIER, exist_ok=True)
+        with open(os.path.join(JEUX_DOSSIER, nom + '.tmp'), 'wb') as f:
+            f.write(data)
+        os.replace(os.path.join(JEUX_DOSSIER, nom + '.tmp'), os.path.join(JEUX_DOSSIER, nom))
+        etat[cle] = d['n']; etat[cle + '_taille'] = len(data)
+        with open(os.path.join(JEUX_DOSSIER, 'jeux.json.tmp'), 'w', encoding='utf-8') as f:
+            json.dump(etat, f)
+        os.replace(os.path.join(JEUX_DOSSIER, 'jeux.json.tmp'), os.path.join(JEUX_DOSSIER, 'jeux.json'))
+        journal('Mise à jour du jeu : %s de %s gardé pour les consoles' % (nom, d['tag']))
+    _maj['etat'] = ''
+    return manque
 
 
 def _sha(chemin):
@@ -156,7 +198,7 @@ def maj_installer(force=False):
             raise MajErreur("La dernière Release (%s) n'a pas d'animone3d-nas.zip." % d['tag'])
         if d['n'] <= r['installee'] and not force:
             _maj['etat'] = ''
-            return {'installee': r['installee'], 'nouveau': False}
+            return {'installee': r['installee'], 'nouveau': False, 'manque': maj_jeux(d)}
         _maj['etat'] = 'Téléchargement de %s' % d['tag']
         data = _gh('/repos/%s/releases/assets/%d' % (MAJ_DEPOT, d['asset']), binaire=True)
         if d['taille'] and len(data) != d['taille']:
@@ -207,6 +249,10 @@ def maj_installer(force=False):
         _maj['etat'] = ''
         journal('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)))
         bilan = {'installee': d['n'], 'nouveau': True, 'ecrits': ecrits, 'retires': retires, 'gardes': gardes, 'relance': serveur_change}
+        try:
+            bilan['manque'] = maj_jeux(d)
+        except MajErreur as e:
+            journal('Mise à jour du jeu : %s' % e); bilan['manque'] = 1
         if serveur_change and not os.environ.get('ANIMONE3D_PAS_DE_RELANCE'):
             threading.Timer(1.0, lambda: os.execv(sys.executable, [sys.executable] + sys.argv)).start()
         return bilan
@@ -216,14 +262,15 @@ def maj_auto():
     """Toutes les quelques heures : installer la nouvelle Release s'il y en a une (avec un jeton)."""
     time.sleep(20)
     while True:
-        r = maj_reglages()
+        r = maj_reglages(); manque = 0
         if r['jeton'] and r['auto']:
             try:
-                maj_installer()
+                manque = maj_installer().get('manque', 0)
             except Exception as e:
                 _maj['erreur'] = str(e); _maj['etat'] = ''
                 journal('Mise à jour automatique : %s' % e)
-        time.sleep(max(1, float(r.get('heures', 6))) * 3600)
+        # l'APK arrive quelques minutes après le reste de la Release : on revient la chercher bientôt
+        time.sleep(900 if manque else max(1, float(r.get('heures', 6))) * 3600)
 
 
 def page_maj():
@@ -2560,6 +2607,18 @@ class Requete(BaseHTTPRequestHandler):
                                  f'<h1>Serveur d\'Animone 3D</h1><p>{n} fichiers de contenu dans {RACINE}.</p>'
                                  f'<p>Release installée : {v}. <a href="/admin">Page d\'admin</a> · <a href="/maj">Mises à jour</a></p>').encode(),
                                 'text/html; charset=utf-8')
+        if chemin == '/api/maj':                     # le jeu (source/maj.h) : quelle version du jeu le NAS peut donner
+            return self._json(jeux_etat())
+        if chemin.startswith('/jeu/') and chemin[5:] in JEUX:   # le .nro ou l'APK, pour la mise à jour du jeu
+            f = os.path.join(JEUX_DOSSIER, chemin[5:])
+            if not os.path.exists(f):
+                return self._json({'erreur': 'introuvable'}, 404)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/octet-stream'); self.send_header('Content-Length', str(os.path.getsize(f)))
+            self.end_headers()
+            with open(f, 'rb') as src:
+                shutil.copyfileobj(src, self.wfile, 1 << 16)
+            return
         if chemin == '/maj':
             return self._envoie(page_maj().encode(), 'text/html; charset=utf-8')
         if chemin in ('/admin', '/admin/'):
