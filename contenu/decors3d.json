@@ -1,0 +1,497 @@
+{
+ "_aide": "Les décors des cartes (arbres, rochers, lanternes…) en formes simples (page d'admin du NAS → Modèles 3D → Décors). Mêmes formes que meubles3d.json, au centre de la case ; tourner : chaque case le tourne au hasard ; varier : sa taille change au hasard (± cette part) ; surleau : posé à la surface de l'eau. Un nom absent garde son dessin en C (decors.h, carte.h).",
+ "decors": [
+  {"nom": "arbre", "titre": "Arbre", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5295, 0], "taille": [0.153, 1.059, 0.153], "rot": [0, -103.4543, 0], "couleur": "#7a4a26", "haut": 0.6923, "seg": 7},
+   {"forme": "sphere", "pos": [0, 1.3532, 0], "taille": [0.5883, 0.5295, 0.5883], "rot": [0, -103.4543, 0], "couleur": "#5aa83c", "seg": 7},
+   {"forme": "sphere", "pos": [-0.1911, 1.1178, 0.293], "taille": [0.4001, 0.353, 0.4001], "rot": [0, -103.4543, 0], "couleur": "#4c9634", "seg": 7},
+   {"forme": "sphere", "pos": [0.2085, 1.1767, -0.2647], "taille": [0.4236, 0.3765, 0.4236], "rot": [0, -103.4543, 0], "couleur": "#6cbb45", "seg": 7},
+   {"forme": "sphere", "pos": [0.0577, 1.7062, 0.0622], "taille": [0.353, 0.3295, 0.353], "rot": [0, -103.4543, 0], "couleur": "#6cbb45", "seg": 7}
+  ]},
+  {"nom": "arbre-fleuri", "titre": "Arbre fleuri", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5295, 0], "taille": [0.153, 1.059, 0.153], "rot": [0, -103.4543, 0], "couleur": "#7a4a26", "haut": 0.6923, "seg": 7},
+   {"forme": "sphere", "pos": [0, 1.3532, 0], "taille": [0.5883, 0.5295, 0.5883], "rot": [0, -103.4543, 0], "couleur": "#f3a6c3", "seg": 7},
+   {"forme": "sphere", "pos": [-0.1911, 1.1178, 0.293], "taille": [0.4001, 0.353, 0.4001], "rot": [0, -103.4543, 0], "couleur": "#e98fb4", "seg": 7},
+   {"forme": "sphere", "pos": [0.2085, 1.1767, -0.2647], "taille": [0.4236, 0.3765, 0.4236], "rot": [0, -103.4543, 0], "couleur": "#ffc4d8", "seg": 7},
+   {"forme": "sphere", "pos": [0.0577, 1.7062, 0.0622], "taille": [0.353, 0.3295, 0.353], "rot": [0, -103.4543, 0], "couleur": "#ffc4d8", "seg": 7}
+  ]},
+  {"nom": "sapin", "titre": "Sapin", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.2346, 0], "taille": [0.1173, 0.4691, 0.1173], "couleur": "#6b4022", "haut": 0.8, "seg": 6},
+   {"forme": "cylindre", "pos": [0, 0.7623, 0], "taille": [0.5629, 0.7037, 0.5629], "couleur": "#2b6f40", "haut": 0, "seg": 7},
+   {"forme": "cylindre", "pos": [0, 1.208, 0], "taille": [0.4222, 0.7037, 0.4222], "rot": [0, 20, 0], "couleur": "#32834b", "haut": 0, "seg": 7},
+   {"forme": "cylindre", "pos": [0, 1.6536, 0], "taille": [0.2815, 0.7037, 0.2815], "rot": [0, 40, 0], "couleur": "#32834b", "haut": 0, "seg": 7}
+  ]},
+  {"nom": "buisson", "titre": "Buisson", "formes": [
+   {"forme": "sphere", "pos": [0, 0.25, 0], "taille": [0.38, 0.3, 0.38], "couleur": "#4f9a34", "seg": 7},
+   {"forme": "sphere", "pos": [0.18, 0.35, 0.1], "taille": [0.22, 0.2, 0.22], "couleur": "#62b040", "seg": 6, "lat": 4}
+  ]},
+  {"nom": "rocher", "titre": "Rocher", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "sphere", "pos": [0, 0.18, 0], "taille": [0.4, 0.3, 0.34], "rot": [0, 44.1204, 10], "couleur": "#a29d94", "seg": 6, "lat": 4}
+  ]},
+  {"nom": "fleurs-roses", "titre": "Fleurs roses", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1872, 0.08, 0.2546], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.1872, 0.18, 0.2546], "taille": [0.06, 0.04, 0.06], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.1872, 0.2, 0.2546], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.1066, 0.08, 0.1469], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.1066, 0.18, 0.1469], "taille": [0.06, 0.04, 0.06], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.1066, 0.2, 0.1469], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3584, 0.08, -0.008], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3584, 0.18, -0.008], "taille": [0.06, 0.04, 0.06], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.3584, 0.2, -0.008], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3977, 0.08, -0.1856], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3977, 0.18, -0.1856], "taille": [0.06, 0.04, 0.06], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.3977, 0.2, -0.1856], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.2739, 0.08, 0.104], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.2739, 0.18, 0.104], "taille": [0.06, 0.04, 0.06], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2739, 0.2, 0.104], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.0092, 0.08, 0.1814], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.0092, 0.18, 0.1814], "taille": [0.06, 0.04, 0.06], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.0092, 0.2, 0.1814], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3}
+  ]},
+  {"nom": "fleurs-bleues", "titre": "Fleurs bleues", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1872, 0.08, 0.2546], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.1872, 0.18, 0.2546], "taille": [0.06, 0.04, 0.06], "couleur": "#6fa8f0", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.1872, 0.2, 0.2546], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.1066, 0.08, 0.1469], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.1066, 0.18, 0.1469], "taille": [0.06, 0.04, 0.06], "couleur": "#6fa8f0", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.1066, 0.2, 0.1469], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3584, 0.08, -0.008], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3584, 0.18, -0.008], "taille": [0.06, 0.04, 0.06], "couleur": "#6fa8f0", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.3584, 0.2, -0.008], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3977, 0.08, -0.1856], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3977, 0.18, -0.1856], "taille": [0.06, 0.04, 0.06], "couleur": "#6fa8f0", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.3977, 0.2, -0.1856], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.2739, 0.08, 0.104], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.2739, 0.18, 0.104], "taille": [0.06, 0.04, 0.06], "couleur": "#6fa8f0", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2739, 0.2, 0.104], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.0092, 0.08, 0.1814], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.0092, 0.18, 0.1814], "taille": [0.06, 0.04, 0.06], "couleur": "#6fa8f0", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.0092, 0.2, 0.1814], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3}
+  ]},
+  {"nom": "fleurs-jaunes", "titre": "Fleurs jaunes", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1872, 0.08, 0.2546], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.1872, 0.18, 0.2546], "taille": [0.06, 0.04, 0.06], "couleur": "#f7d04a", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.1872, 0.2, 0.2546], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.1066, 0.08, 0.1469], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.1066, 0.18, 0.1469], "taille": [0.06, 0.04, 0.06], "couleur": "#f7d04a", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.1066, 0.2, 0.1469], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3584, 0.08, -0.008], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3584, 0.18, -0.008], "taille": [0.06, 0.04, 0.06], "couleur": "#f7d04a", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.3584, 0.2, -0.008], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3977, 0.08, -0.1856], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3977, 0.18, -0.1856], "taille": [0.06, 0.04, 0.06], "couleur": "#f7d04a", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.3977, 0.2, -0.1856], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.2739, 0.08, 0.104], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.2739, 0.18, 0.104], "taille": [0.06, 0.04, 0.06], "couleur": "#f7d04a", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2739, 0.2, 0.104], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.0092, 0.08, 0.1814], "taille": [0.015, 0.16, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.0092, 0.18, 0.1814], "taille": [0.06, 0.04, 0.06], "couleur": "#f7d04a", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.0092, 0.2, 0.1814], "taille": [0.025, 0.02, 0.025], "couleur": "#ffe27a", "seg": 5, "lat": 3}
+  ]},
+  {"nom": "souche", "titre": "Souche", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.12, 0], "taille": [0.26, 0.24, 0.26], "couleur": "#7a4a26", "haut": 0.8846},
+   {"forme": "cylindre", "pos": [0, 0.245, 0], "taille": [0.22, 0.01, 0.22], "couleur": "#d9b27a"}
+  ]},
+  {"nom": "nenuphar", "titre": "Nénuphar", "surleau": true, "formes": [
+   {"forme": "cylindre", "pos": [0.1, -0.1, 0], "taille": [0.22, 0.02, 0.22], "couleur": "#4f9a34"},
+   {"forme": "sphere", "pos": [0.1, -0.06, 0], "taille": [0.07, 0.05, 0.07], "couleur": "#f5a3c7", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "lampadaire", "titre": "Lampadaire", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.7, 0], "taille": [0.05, 1.4, 0.05], "couleur": "#3a3f4a", "haut": 0.8, "seg": 6},
+   {"forme": "sphere", "pos": [0, 1.48, 0], "taille": [0.13, 0.15, 0.13], "couleur": "#ffd27a", "lum": 1, "seg": 8, "lat": 6},
+   {"forme": "cylindre", "pos": [0, 1.66, 0], "taille": [0.16, 0.14, 0.16], "couleur": "#3a3f4a", "haut": 0, "seg": 6}
+  ]},
+  {"nom": "panneau", "titre": "Panneau", "formes": [
+   {"forme": "boite", "pos": [0, 0.3, 0], "taille": [0.05, 0.3, 0.05], "couleur": "#7a4a26"},
+   {"forme": "boite", "pos": [0, 0.62, 0.03], "taille": [0.32, 0.18, 0.04], "couleur": "#c9925a"}
+  ]},
+  {"nom": "cerisier", "titre": "Cerisier", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.556, 0], "taille": [0.1606, 1.1119, 0.1606], "rot": [0, -103.4543, 0], "couleur": "#6b3a2a", "haut": 0.6923, "seg": 6},
+   {"forme": "sphere", "pos": [0, 1.4208, 0], "taille": [0.6177, 0.556, 0.6177], "rot": [0, -103.4543, 0], "couleur": "#f6b3cd", "seg": 7, "lat": 4},
+   {"forme": "sphere", "pos": [-0.2006, 1.1737, 0.3077], "taille": [0.4201, 0.3706, 0.4201], "rot": [0, -103.4543, 0], "couleur": "#ef9cbf", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.2189, 1.2355, -0.2779], "taille": [0.4448, 0.3954, 0.4448], "rot": [0, -103.4543, 0], "couleur": "#ffd0e0", "seg": 6, "lat": 4}
+  ]},
+  {"nom": "arbre-fruitier", "titre": "Arbre fruitier", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5295, 0], "taille": [0.153, 1.059, 0.153], "rot": [0, -103.4543, 0], "couleur": "#7a4a26", "haut": 0.6923, "seg": 6},
+   {"forme": "sphere", "pos": [0, 1.3532, 0], "taille": [0.5883, 0.5295, 0.5883], "rot": [0, -103.4543, 0], "couleur": "#5aa83c", "seg": 7, "lat": 4},
+   {"forme": "sphere", "pos": [-0.1911, 1.1178, 0.293], "taille": [0.4001, 0.353, 0.4001], "rot": [0, -103.4543, 0], "couleur": "#4c9634", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.2085, 1.1767, -0.2647], "taille": [0.4236, 0.3765, 0.4236], "rot": [0, -103.4543, 0], "couleur": "#6cbb45", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.4, 1.0799, 0], "taille": [0.07, 0.07, 0.07], "couleur": "#e8453a", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [-0.0117, 1.2767, 0.3998], "taille": [0.07, 0.07, 0.07], "couleur": "#e8453a", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [-0.3993, 1.2138, -0.0233], "taille": [0.07, 0.07, 0.07], "couleur": "#e8453a", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.035, 1.1471, -0.3985], "taille": [0.07, 0.07, 0.07], "couleur": "#e8453a", "seg": 6, "lat": 4}
+  ]},
+  {"nom": "arbre-a-bonbons", "titre": "Arbre à bonbons", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5295, 0], "taille": [0.153, 1.059, 0.153], "rot": [0, -103.4543, 0], "couleur": "#f2e6d0", "haut": 0.6923, "seg": 6},
+   {"forme": "sphere", "pos": [0, 1.3532, 0], "taille": [0.5883, 0.5295, 0.5883], "rot": [0, -103.4543, 0], "couleur": "#ff9ad0", "seg": 7, "lat": 4},
+   {"forme": "sphere", "pos": [-0.1911, 1.1178, 0.293], "taille": [0.4001, 0.353, 0.4001], "rot": [0, -103.4543, 0], "couleur": "#9ad8ff", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.2085, 1.1767, -0.2647], "taille": [0.4236, 0.3765, 0.4236], "rot": [0, -103.4543, 0], "couleur": "#fff09a", "seg": 6, "lat": 4}
+  ]},
+  {"nom": "saule", "titre": "Saule", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5824, 0], "taille": [0.1683, 1.1649, 0.1683], "rot": [0, -103.4543, 0], "couleur": "#6b4a2a", "haut": 0.6923, "seg": 6},
+   {"forme": "sphere", "pos": [0, 1.4885, 0], "taille": [0.6472, 0.5824, 0.6472], "rot": [0, -103.4543, 0], "couleur": "#7fb84a", "seg": 7, "lat": 4},
+   {"forme": "sphere", "pos": [-0.2102, 1.2296, 0.3224], "taille": [0.4401, 0.3883, 0.4401], "rot": [0, -103.4543, 0], "couleur": "#6aa83c", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.2294, 1.2943, -0.2912], "taille": [0.466, 0.4142, 0.466], "rot": [0, -103.4543, 0], "couleur": "#8fc85a", "seg": 6, "lat": 4},
+   {"forme": "cylindre", "pos": [0.5, 0.75, 0], "taille": [0.1, 0.7, 0.1], "couleur": "#8fc85a", "bas": 0.6, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2488, 0.75, 0.4337], "taille": [0.1, 0.7, 0.1], "couleur": "#8fc85a", "bas": 0.6, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.2524, 0.75, 0.4316], "taille": [0.1, 0.7, 0.1], "couleur": "#8fc85a", "bas": 0.6, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.5, 0.75, -0.0042], "taille": [0.1, 0.7, 0.1], "couleur": "#8fc85a", "bas": 0.6, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.2451, 0.75, -0.4358], "taille": [0.1, 0.7, 0.1], "couleur": "#8fc85a", "bas": 0.6, "seg": 4},
+   {"forme": "cylindre", "pos": [0.256, 0.75, -0.4295], "taille": [0.1, 0.7, 0.1], "couleur": "#8fc85a", "bas": 0.6, "seg": 4}
+  ]},
+  {"nom": "arbre-mort", "titre": "Arbre mort", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.6, 0], "taille": [0.12, 1.2, 0.12], "rot": [0, 0, 4], "couleur": "#5a4a3e", "haut": 0.4167, "seg": 6},
+   {"forme": "cylindre", "pos": [0.2, 1, 0], "taille": [0.04, 0.5, 0.04], "rot": [0, 0, -40], "couleur": "#5a4a3e", "haut": 0.375, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.101, 1.12, 0.1726], "taille": [0.04, 0.5, 0.04], "rot": [34.5284, 0, 20.1938], "couleur": "#5a4a3e", "haut": 0.375, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0981, 1.24, -0.1743], "taille": [0.04, 0.5, 0.04], "rot": [-34.863, 0, 19.6104], "couleur": "#5a4a3e", "haut": 0.375, "seg": 4}
+  ]},
+  {"nom": "sapin-enneige", "titre": "Sapin enneigé", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.2346, 0], "taille": [0.1173, 0.4691, 0.1173], "couleur": "#6b4022", "haut": 0.8, "seg": 6},
+   {"forme": "cylindre", "pos": [0, 0.7623, 0], "taille": [0.5629, 0.7037, 0.5629], "couleur": "#2f6a46", "haut": 0, "seg": 7},
+   {"forme": "cylindre", "pos": [0, 0.9382, 0], "taille": [0.3518, 0.3518, 0.3518], "couleur": "#f4f8fb", "haut": 0, "seg": 7},
+   {"forme": "cylindre", "pos": [0, 1.208, 0], "taille": [0.4222, 0.7037, 0.4222], "rot": [0, 20, 0], "couleur": "#2f6a46", "haut": 0, "seg": 7},
+   {"forme": "cylindre", "pos": [0, 1.3839, 0], "taille": [0.258, 0.3518, 0.258], "rot": [0, 20, 0], "couleur": "#f4f8fb", "haut": 0, "seg": 7},
+   {"forme": "cylindre", "pos": [0, 1.6536, 0], "taille": [0.2815, 0.7037, 0.2815], "rot": [0, 40, 0], "couleur": "#2f6a46", "haut": 0, "seg": 7},
+   {"forme": "cylindre", "pos": [0, 1.8295, 0], "taille": [0.1642, 0.3518, 0.1642], "rot": [0, 40, 0], "couleur": "#f4f8fb", "haut": 0, "seg": 7}
+  ]},
+  {"nom": "palmier", "titre": "Palmier", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.25, 0], "taille": [0.1, 0.42, 0.1], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#8a6a3e", "haut": 0.9, "seg": 6},
+   {"forme": "cylindre", "pos": [-0.0399, 0.67, -0.0025], "taille": [0.09, 0.42, 0.09], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#a07a4a", "haut": 0.8889, "seg": 6},
+   {"forme": "cylindre", "pos": [-0.0798, 1.09, -0.0049], "taille": [0.08, 0.42, 0.08], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#8a6a3e", "haut": 0.875, "seg": 6},
+   {"forme": "cylindre", "pos": [-0.1198, 1.51, -0.0074], "taille": [0.07, 0.42, 0.07], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#a07a4a", "haut": 0.8571, "seg": 6},
+   {"forme": "sphere", "pos": [-0.5589, 1.75, -0.0344], "taille": [0.5, 0.05, 0.14], "rot": [-1.4885, 176.8116, -25.0414], "couleur": "#62b040", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.3371, 1.75, -0.3683], "taille": [0.5, 0.05, 0.14], "rot": [-3.2921, 116.8486, -27.8965], "couleur": "#4f9a34", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.063, 1.75, -0.3421], "taille": [0.5, 0.05, 0.14], "rot": [2.7135, 56.7811, -22.688], "couleur": "#62b040", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.2393, 1.75, 0.0181], "taille": [0.5, 0.05, 0.14], "rot": [1.4885, -3.1884, -25.0414], "couleur": "#4f9a34", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.0146, 1.75, 0.3502], "taille": [0.5, 0.05, 0.14], "rot": [3.2921, -63.1514, -27.8965], "couleur": "#62b040", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.3852, 1.75, 0.3205], "taille": [0.5, 0.05, 0.14], "rot": [-2.7135, -123.219, -22.688], "couleur": "#4f9a34", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "arbre-tropical", "titre": "Arbre tropical", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0, 0.25, 0], "taille": [0.1, 0.336, 0.1], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#8a6a3e", "haut": 0.9, "seg": 6},
+   {"forme": "cylindre", "pos": [-0.0399, 0.586, -0.0025], "taille": [0.09, 0.336, 0.09], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#a07a4a", "haut": 0.8889, "seg": 6},
+   {"forme": "cylindre", "pos": [-0.0798, 0.922, -0.0049], "taille": [0.08, 0.336, 0.08], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#8a6a3e", "haut": 0.875, "seg": 6},
+   {"forme": "cylindre", "pos": [-0.1198, 1.258, -0.0074], "taille": [0.07, 0.336, 0.07], "rot": [0.2458, 176.4902, 4.0075], "couleur": "#a07a4a", "haut": 0.8571, "seg": 6},
+   {"forme": "sphere", "pos": [-0.5589, 1.41, -0.0344], "taille": [0.5, 0.05, 0.14], "rot": [-1.4885, 176.8116, -25.0414], "couleur": "#62b040", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.3371, 1.41, -0.3683], "taille": [0.5, 0.05, 0.14], "rot": [-3.2921, 116.8486, -27.8965], "couleur": "#4f9a34", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.063, 1.41, -0.3421], "taille": [0.5, 0.05, 0.14], "rot": [2.7135, 56.7811, -22.688], "couleur": "#62b040", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.2393, 1.41, 0.0181], "taille": [0.5, 0.05, 0.14], "rot": [1.4885, -3.1884, -25.0414], "couleur": "#4f9a34", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.0146, 1.41, 0.3502], "taille": [0.5, 0.05, 0.14], "rot": [3.2921, -63.1514, -27.8965], "couleur": "#62b040", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.3852, 1.41, 0.3205], "taille": [0.5, 0.05, 0.14], "rot": [-2.7135, -123.219, -22.688], "couleur": "#4f9a34", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "bambou", "titre": "Bambous", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1402, 0.9862, 0.1657], "taille": [0.05, 1.9725, 0.05], "couleur": "#6aa83c", "haut": 0.9, "seg": 5},
+   {"forme": "sphere", "pos": [-0.0402, 1.578, 0.1657], "taille": [0.2, 0.03, 0.07], "rot": [0, 0, 30], "couleur": "#5a9a34", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.2533, 0.8373, 0.2602], "taille": [0.05, 1.6746, 0.05], "couleur": "#7cb84a", "haut": 0.9, "seg": 5},
+   {"forme": "sphere", "pos": [0.3533, 1.3396, 0.2602], "taille": [0.2, 0.03, 0.07], "rot": [0, 0, 30], "couleur": "#5a9a34", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [0.1276, 1.1303, 0.1674], "taille": [0.05, 2.2606, 0.05], "couleur": "#6aa83c", "haut": 0.9, "seg": 5},
+   {"forme": "sphere", "pos": [0.2276, 1.8085, 0.1674], "taille": [0.2, 0.03, 0.07], "rot": [0, 0, 30], "couleur": "#5a9a34", "seg": 5, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.0059, 0.965, 0.2173], "taille": [0.05, 1.9301, 0.05], "couleur": "#7cb84a", "haut": 0.9, "seg": 5},
+   {"forme": "sphere", "pos": [0.0941, 1.544, 0.2173], "taille": [0.2, 0.03, 0.07], "rot": [0, 0, 30], "couleur": "#5a9a34", "seg": 5, "lat": 3}
+  ]},
+  {"nom": "cactus", "titre": "Cactus", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5, 0], "taille": [0.16, 1, 0.16], "couleur": "#4f9a4a", "haut": 0.875, "seg": 7},
+   {"forme": "sphere", "pos": [0, 1, 0], "taille": [0.14, 0.1, 0.14], "couleur": "#4f9a4a", "seg": 7, "lat": 4},
+   {"forme": "cylindre", "pos": [-0.22, 0.65, 0], "taille": [0.07, 0.35, 0.07], "couleur": "#5aa84f", "seg": 5},
+   {"forme": "cylindre", "pos": [0.22, 0.65, 0], "taille": [0.07, 0.35, 0.07], "couleur": "#5aa84f", "seg": 5},
+   {"forme": "sphere", "pos": [0, 1.1, 0], "taille": [0.06, 0.05, 0.06], "couleur": "#ff8fb0", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "champignon-geant", "titre": "Champignon géant", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5, 0], "taille": [0.2, 1, 0.2], "couleur": "#f3ead8", "bas": 0.9},
+   {"forme": "sphere", "pos": [0, 1.1, 0], "taille": [0.65, 0.35, 0.65], "couleur": "#d9473a", "seg": 10},
+   {"forme": "sphere", "pos": [0.35, 1.32, 0], "taille": [0.08, 0.04, 0.08], "couleur": "#fff6e8", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.0102, 1.32, 0.3499], "taille": [0.08, 0.04, 0.08], "couleur": "#fff6e8", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.3494, 1.32, -0.0204], "taille": [0.08, 0.04, 0.08], "couleur": "#fff6e8", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.0306, 1.32, -0.3487], "taille": [0.08, 0.04, 0.08], "couleur": "#fff6e8", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "champi-lumineux", "titre": "Champignons lumineux", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1168, 0.08, 0.2168], "taille": [0.05, 0.16, 0.05], "couleur": "#e8f4ff", "bas": 0.8, "seg": 5},
+   {"forme": "sphere", "pos": [-0.1168, 0.17, 0.2168], "taille": [0.12, 0.07, 0.12], "couleur": "#7fd0ff", "lum": 1, "seg": 7, "lat": 4},
+   {"forme": "cylindre", "pos": [0.2111, 0.08, 0.1395], "taille": [0.05, 0.16, 0.05], "couleur": "#e8f4ff", "bas": 0.8, "seg": 5},
+   {"forme": "sphere", "pos": [0.2111, 0.17, 0.1395], "taille": [0.12, 0.07, 0.12], "couleur": "#7fd0ff", "lum": 1, "seg": 7, "lat": 4},
+   {"forme": "cylindre", "pos": [0.1063, 0.08, 0.1811], "taille": [0.05, 0.16, 0.05], "couleur": "#e8f4ff", "bas": 0.8, "seg": 5},
+   {"forme": "sphere", "pos": [0.1063, 0.17, 0.1811], "taille": [0.12, 0.07, 0.12], "couleur": "#7fd0ff", "lum": 1, "seg": 7, "lat": 4}
+  ]},
+  {"nom": "cristaux", "titre": "Cristaux", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1168, 0.3949, 0.1381], "taille": [0.14, 0.7897, 0.14], "rot": [13.4413, 0, 9.033], "couleur": "#9a85cc", "lum": 0.6, "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.2111, 0.279, 0.2168], "taille": [0.14, 0.558, 0.14], "rot": [14.9139, 0, 3.4358], "couleur": "#b59cf0", "lum": 0.6, "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.1063, 0.5069, 0.1395], "taille": [0.14, 1.0138, 0.14], "rot": [-10.2712, 0, -1.8309], "couleur": "#b59cf0", "lum": 0.6, "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [-0.0049, 0.3784, 0.1811], "taille": [0.14, 0.7567, 0.14], "rot": [0.3468, 0, 3.6445], "couleur": "#b59cf0", "lum": 0.6, "haut": 0, "seg": 5}
+  ]},
+  {"nom": "cristal-noir", "titre": "Cristal noir", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1168, 0.3949, 0.1381], "taille": [0.14, 0.7897, 0.14], "rot": [13.4413, 0, 9.033], "couleur": "#3f315a", "lum": 0.6, "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.2111, 0.279, 0.2168], "taille": [0.14, 0.558, 0.14], "rot": [14.9139, 0, 3.4358], "couleur": "#4a3a6a", "lum": 0.6, "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.1063, 0.5069, 0.1395], "taille": [0.14, 1.0138, 0.14], "rot": [-10.2712, 0, -1.8309], "couleur": "#4a3a6a", "lum": 0.6, "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [-0.0049, 0.3784, 0.1811], "taille": [0.14, 0.7567, 0.14], "rot": [0.3468, 0, 3.6445], "couleur": "#4a3a6a", "lum": 0.6, "haut": 0, "seg": 5}
+  ]},
+  {"nom": "glacons", "titre": "Glaçons", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1168, 0.3949, 0.1381], "taille": [0.14, 0.7897, 0.14], "rot": [13.4413, 0, 9.033], "couleur": "#aecad5", "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.2111, 0.279, 0.2168], "taille": [0.14, 0.558, 0.14], "rot": [14.9139, 0, 3.4358], "couleur": "#cdeefa", "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.1063, 0.5069, 0.1395], "taille": [0.14, 1.0138, 0.14], "rot": [-10.2712, 0, -1.8309], "couleur": "#cdeefa", "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [-0.0049, 0.3784, 0.1811], "taille": [0.14, 0.7567, 0.14], "rot": [0.3468, 0, 3.6445], "couleur": "#cdeefa", "haut": 0, "seg": 5}
+  ]},
+  {"nom": "stalagmite", "titre": "Stalagmites", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1168, 0.3949, 0.1381], "taille": [0.14, 0.7897, 0.14], "rot": [13.4413, 0, 9.033], "couleur": "#756d66", "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.2111, 0.279, 0.2168], "taille": [0.14, 0.558, 0.14], "rot": [14.9139, 0, 3.4358], "couleur": "#8a8078", "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [0.1063, 0.5069, 0.1395], "taille": [0.14, 1.0138, 0.14], "rot": [-10.2712, 0, -1.8309], "couleur": "#8a8078", "haut": 0, "seg": 5},
+   {"forme": "cylindre", "pos": [-0.0049, 0.3784, 0.1811], "taille": [0.14, 0.7567, 0.14], "rot": [0.3468, 0, 3.6445], "couleur": "#8a8078", "haut": 0, "seg": 5}
+  ]},
+  {"nom": "rocher-zen", "titre": "Rocher zen", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "sphere", "pos": [0, 0.198, 0], "taille": [0.44, 0.33, 0.374], "rot": [0, 44.1204, 10], "couleur": "#b1aba2", "seg": 6, "lat": 4}
+  ]},
+  {"nom": "rocher-noir", "titre": "Rocher noir", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "sphere", "pos": [0, 0.198, 0], "taille": [0.44, 0.33, 0.374], "rot": [0, 44.1204, 10], "couleur": "#423d3d", "seg": 6, "lat": 4}
+  ]},
+  {"nom": "rocher-fumant", "titre": "Rocher fumant", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "sphere", "pos": [0, 0.198, 0], "taille": [0.44, 0.33, 0.374], "rot": [0, 44.1204, 10], "couleur": "#5f4e48", "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0, 0.45, 0], "taille": [0.12, 0.06, 0.12], "couleur": "#ff8a3a", "lum": 1, "seg": 6, "lat": 3}
+  ]},
+  {"nom": "colonne", "titre": "Colonne", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.9, 0], "taille": [0.2, 1.8, 0.2], "couleur": "#d6cfc2", "haut": 0.9},
+   {"forme": "boite", "pos": [0, 1.82, 0], "taille": [0.28, 0.06, 0.28], "couleur": "#d6cfc2"}
+  ]},
+  {"nom": "stele", "titre": "Stèle", "formes": [
+   {"forme": "boite", "pos": [0, 0.55, 0], "taille": [0.3, 0.55, 0.1], "couleur": "#9a948a"}
+  ]},
+  {"nom": "statue", "titre": "Statue", "formes": [
+   {"forme": "boite", "pos": [0, 0.25, 0], "taille": [0.3, 0.25, 0.3], "couleur": "#d6cfc2"},
+   {"forme": "sphere", "pos": [0, 0.85, 0], "taille": [0.22, 0.35, 0.2], "couleur": "#d6cfc2", "seg": 8},
+   {"forme": "sphere", "pos": [0, 1.3, 0], "taille": [0.15, 0.15, 0.15], "couleur": "#d6cfc2", "seg": 7, "lat": 4}
+  ]},
+  {"nom": "lanterne-pierre", "titre": "Lanterne de pierre", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.3, 0], "taille": [0.08, 0.6, 0.08], "couleur": "#b8b2a6", "seg": 6},
+   {"forme": "boite", "pos": [0, 0.7, 0], "taille": [0.15, 0.12, 0.15], "couleur": "#ffd27a", "lum": 1},
+   {"forme": "cylindre", "pos": [0, 0.9, 0], "taille": [0.26, 0.15, 0.26], "rot": [0, 45, 0], "couleur": "#b8b2a6", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "lampadaire-gaz", "titre": "Lampadaire à gaz", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.7, 0], "taille": [0.05, 1.4, 0.05], "couleur": "#2a2a2a", "haut": 0.8, "seg": 6},
+   {"forme": "sphere", "pos": [0, 1.48, 0], "taille": [0.13, 0.15, 0.13], "couleur": "#ffb84a", "lum": 1, "seg": 8}
+  ]},
+  {"nom": "tonneau", "titre": "Tonneau", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.3, 0], "taille": [0.22, 0.6, 0.22], "couleur": "#9a6a3a"}
+  ]},
+  {"nom": "caisse", "titre": "Caisse", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "boite", "pos": [0, 0.3, 0], "taille": [0.3, 0.3, 0.3], "rot": [0, 27.6663, 0], "couleur": "#b98a52"}
+  ]},
+  {"nom": "puits", "titre": "Puits", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.25, 0], "taille": [0.4, 0.5, 0.4], "couleur": "#a8a29a", "seg": 10},
+   {"forme": "cylindre", "pos": [0, 0.51, 0], "taille": [0.32, 0.01, 0.32], "couleur": "#2f5f8f", "seg": 10},
+   {"forme": "boite", "pos": [-0.35, 0.8, 0], "taille": [0.04, 0.35, 0.04], "couleur": "#7a4a26"},
+   {"forme": "boite", "pos": [0.35, 0.8, 0], "taille": [0.04, 0.35, 0.04], "couleur": "#7a4a26"},
+   {"forme": "cylindre", "pos": [0, 1.25, 0], "taille": [0.5, 0.25, 0.5], "couleur": "#c8553d", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "haie", "titre": "Haie", "formes": [
+   {"forme": "boite", "pos": [0, 0.35, 0], "taille": [0.5, 0.35, 0.4], "couleur": "#418f36"}
+  ]},
+  {"nom": "ronces", "titre": "Ronces", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.314, 0.2705], "taille": [0.08, 0.6281, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#3f5a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3031, 0.1561], "taille": [0.08, 0.6061, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#4a3a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2571, -0.0085], "taille": [0.08, 0.5142, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#3f5a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3831, -0.1972], "taille": [0.08, 0.7662, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#4a3a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.2867, 0.1105], "taille": [0.08, 0.5734, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#3f5a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.395, 0.1928], "taille": [0.08, 0.79, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#4a3a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2768, -0.2932], "taille": [0.08, 0.5535, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#3f5a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3039, 0.2294], "taille": [0.08, 0.6077, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#4a3a2e", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "buisson-fleuri", "titre": "Buisson fleuri", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "sphere", "pos": [0, 0.25, 0], "taille": [0.38, 0.3, 0.38], "couleur": "#4f9a34", "seg": 7, "lat": 4},
+   {"forme": "sphere", "pos": [0.3, 0.39, 0], "taille": [0.06, 0.06, 0.06], "couleur": "#ff8fb0", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.0802, 0.4883, 0.2891], "taille": [0.06, 0.06, 0.06], "couleur": "#ff8fb0", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2571, 0.4569, 0.1547], "taille": [0.06, 0.06, 0.06], "couleur": "#ff8fb0", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2178, 0.4235, -0.2063], "taille": [0.06, 0.06, 0.06], "couleur": "#ff8fb0", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.1406, 0.4664, -0.265], "taille": [0.06, 0.06, 0.06], "couleur": "#ff8fb0", "seg": 5, "lat": 3}
+  ]},
+  {"nom": "touffe-de-fleurs", "titre": "Touffe de fleurs", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1872, 0.1, 0.2546], "taille": [0.015, 0.2, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.1872, 0.22, 0.2546], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.1066, 0.1, 0.1469], "taille": [0.015, 0.2, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.1066, 0.22, 0.1469], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3584, 0.1, -0.008], "taille": [0.015, 0.2, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3584, 0.22, -0.008], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [0.3977, 0.1, -0.1856], "taille": [0.015, 0.2, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.3977, 0.22, -0.1856], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.2739, 0.1, 0.104], "taille": [0.015, 0.2, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.2739, 0.22, 0.104], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [0.0092, 0.1, 0.1814], "taille": [0.015, 0.2, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.0092, 0.22, 0.1814], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [0.2409, 0.1, -0.276], "taille": [0.015, 0.2, 0.015], "couleur": "#3f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.2409, 0.22, -0.276], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "tournesols", "titre": "Tournesols", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [-0.1402, 0.5, 0.2602], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [-0.1402, 1.02, 0.2902], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 8, "lat": 3},
+   {"forme": "sphere", "pos": [-0.1402, 1.02, 0.3302], "taille": [0.09, 0.09, 0.03], "rot": [20, 0, 0], "couleur": "#6a3a1a", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [0.2533, 0.5, 0.1674], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.2533, 1.02, 0.1974], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 8, "lat": 3},
+   {"forme": "sphere", "pos": [0.2533, 1.02, 0.2374], "taille": [0.09, 0.09, 0.03], "rot": [20, 0, 0], "couleur": "#6a3a1a", "seg": 6, "lat": 3},
+   {"forme": "cylindre", "pos": [0.1276, 0.5, 0.2173], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 4},
+   {"forme": "sphere", "pos": [0.1276, 1.02, 0.2473], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 8, "lat": 3},
+   {"forme": "sphere", "pos": [0.1276, 1.02, 0.2873], "taille": [0.09, 0.09, 0.03], "rot": [20, 0, 0], "couleur": "#6a3a1a", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "lotus", "titre": "Lotus", "surleau": true, "formes": [
+   {"forme": "cylindre", "pos": [0, -0.1, 0], "taille": [0.22, 0.02, 0.22], "couleur": "#4f9a34"},
+   {"forme": "sphere", "pos": [0, -0.02, 0], "taille": [0.12, 0.08, 0.12], "couleur": "#ffb3d0", "seg": 7, "lat": 4}
+  ]},
+  {"nom": "roseaux", "titre": "Roseaux", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.4425, 0.2705], "taille": [0.08, 0.8851, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#5a7a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.4288, 0.1561], "taille": [0.08, 0.8577, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#7a8a3a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.3714, -0.0085], "taille": [0.08, 0.7427, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#5a7a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.5288, -0.1972], "taille": [0.08, 1.0577, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#7a8a3a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.4084, 0.1105], "taille": [0.08, 0.8168, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#5a7a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.5437, 0.1928], "taille": [0.08, 1.0875, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#7a8a3a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.396, -0.2932], "taille": [0.08, 0.7919, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#5a7a2e", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "algues", "titre": "Algues", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.4425, 0.2705], "taille": [0.08, 0.8851, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#5a7a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.4288, 0.1561], "taille": [0.08, 0.8577, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#2f7a5a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.3714, -0.0085], "taille": [0.08, 0.7427, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#5a7a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.5288, -0.1972], "taille": [0.08, 1.0577, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#2f7a5a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.4084, 0.1105], "taille": [0.08, 0.8168, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#5a7a2e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.5437, 0.1928], "taille": [0.08, 1.0875, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#2f7a5a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.396, -0.2932], "taille": [0.08, 0.7919, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#5a7a2e", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "fougere", "titre": "Fougère", "formes": [
+   {"forme": "sphere", "pos": [0.2, 0.2, 0], "taille": [0.28, 0.03, 0.09], "rot": [0, 0, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.0995, 0.2, 0.1735], "taille": [0.28, 0.03, 0.09], "rot": [0, -60, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.101, 0.2, 0.1726], "taille": [0.28, 0.03, 0.09], "rot": [0, -120, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2, 0.2, -0.0017], "taille": [0.28, 0.03, 0.09], "rot": [0, 180, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.0981, 0.2, -0.1743], "taille": [0.28, 0.03, 0.09], "rot": [0, 120, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.1024, 0.2, -0.1718], "taille": [0.28, 0.03, 0.09], "rot": [0, 60, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3}
+  ]},
+  {"nom": "plante-grimpante-sur-u", "titre": "Plante grimpante", "formes": [
+   {"forme": "sphere", "pos": [0.2, 0.2, 0], "taille": [0.28, 0.03, 0.09], "rot": [0, 0, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.0995, 0.2, 0.1735], "taille": [0.28, 0.03, 0.09], "rot": [0, -60, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.101, 0.2, 0.1726], "taille": [0.28, 0.03, 0.09], "rot": [0, -120, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2, 0.2, -0.0017], "taille": [0.28, 0.03, 0.09], "rot": [0, 180, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.0981, 0.2, -0.1743], "taille": [0.28, 0.03, 0.09], "rot": [0, 120, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.1024, 0.2, -0.1718], "taille": [0.28, 0.03, 0.09], "rot": [0, 60, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3}
+  ]},
+  {"nom": "plante-carnivore-rigol", "titre": "Plante carnivore", "formes": [
+   {"forme": "sphere", "pos": [0.2, 0.2, 0], "taille": [0.28, 0.03, 0.09], "rot": [0, 0, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.0995, 0.2, 0.1735], "taille": [0.28, 0.03, 0.09], "rot": [0, -60, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.101, 0.2, 0.1726], "taille": [0.28, 0.03, 0.09], "rot": [0, -120, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.2, 0.2, -0.0017], "taille": [0.28, 0.03, 0.09], "rot": [0, 180, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [-0.0981, 0.2, -0.1743], "taille": [0.28, 0.03, 0.09], "rot": [0, 120, 35], "couleur": "#58ad3c", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0.1024, 0.2, -0.1718], "taille": [0.28, 0.03, 0.09], "rot": [0, 60, 35], "couleur": "#3f8f2f", "seg": 5, "lat": 3},
+   {"forme": "sphere", "pos": [0, 0.45, 0], "taille": [0.16, 0.12, 0.16], "couleur": "#d94a6a", "seg": 7, "lat": 4}
+  ]},
+  {"nom": "coquillages", "titre": "Coquillages", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "sphere", "pos": [-0.1635, 0.03, 0.1934], "taille": [0.07, 0.035, 0.05], "rot": [0, 74.4994, 0], "couleur": "#f4ead8", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.2955, 0.03, 0.3035], "taille": [0.07, 0.035, 0.05], "rot": [0, 14.9114, 0], "couleur": "#ffd8c8", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [0.1488, 0.03, 0.1953], "taille": [0.07, 0.035, 0.05], "rot": [0, 132.1263, 0], "couleur": "#f4ead8", "seg": 6, "lat": 3},
+   {"forme": "sphere", "pos": [-0.0068, 0.03, 0.2535], "taille": [0.07, 0.035, 0.05], "rot": [0, 66.0124, 0], "couleur": "#ffd8c8", "seg": 6, "lat": 3}
+  ]},
+  {"nom": "citrouille", "titre": "Citrouille", "formes": [
+   {"forme": "sphere", "pos": [0, 0.18, 0], "taille": [0.26, 0.18, 0.26], "couleur": "#f08a2a", "seg": 8},
+   {"forme": "cylindre", "pos": [0, 0.4, 0], "taille": [0.03, 0.1, 0.03], "couleur": "#4f7a2f", "haut": 0.6667, "seg": 4}
+  ]},
+  {"nom": "citrouille-lanterne", "titre": "Citrouille lanterne", "formes": [
+   {"forme": "sphere", "pos": [0, 0.18, 0], "taille": [0.26, 0.18, 0.26], "couleur": "#f08a2a", "lum": 0.5, "seg": 8},
+   {"forme": "cylindre", "pos": [0, 0.4, 0], "taille": [0.03, 0.1, 0.03], "couleur": "#4f7a2f", "haut": 0.6667, "seg": 4}
+  ]},
+  {"nom": "bonhomme-de-neige", "titre": "Bonhomme de neige", "formes": [
+   {"forme": "sphere", "pos": [0, 0.3, 0], "taille": [0.32, 0.3, 0.32], "couleur": "#f4f8fb", "seg": 8},
+   {"forme": "sphere", "pos": [0, 0.78, 0], "taille": [0.22, 0.2, 0.22], "couleur": "#f4f8fb", "seg": 8},
+   {"forme": "cylindre", "pos": [0, 0.8, 0.26], "taille": [0.035, 0.14, 0.035], "rot": [90, 0, 0], "couleur": "#f08a2a", "haut": 0, "seg": 5}
+  ]},
+  {"nom": "epave", "titre": "Épave", "formes": [
+   {"forme": "boite", "pos": [0, 0.2, 0], "taille": [0.5, 0.2, 0.25], "rot": [0, 30, 12], "couleur": "#6a4a2e"},
+   {"forme": "cylindre", "pos": [0.1, 0.7, 0], "taille": [0.04, 0.9, 0.04], "rot": [0, 0, 18], "couleur": "#5a3e26", "haut": 0.75, "seg": 4}
+  ]},
+  {"nom": "grille", "titre": "Grille", "formes": [
+   {"forme": "boite", "pos": [-0.4, 0.45, 0], "taille": [0.025, 0.45, 0.025], "couleur": "#6f7780"},
+   {"forme": "boite", "pos": [-0.2, 0.45, 0], "taille": [0.025, 0.45, 0.025], "couleur": "#6f7780"},
+   {"forme": "boite", "pos": [0, 0.45, 0], "taille": [0.025, 0.45, 0.025], "couleur": "#6f7780"},
+   {"forme": "boite", "pos": [0.2, 0.45, 0], "taille": [0.025, 0.45, 0.025], "couleur": "#6f7780"},
+   {"forme": "boite", "pos": [0.4, 0.45, 0], "taille": [0.025, 0.45, 0.025], "couleur": "#6f7780"}
+  ]},
+  {"nom": "tuyau", "titre": "Tuyau", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.3, 0], "taille": [0.18, 1, 0.18], "rot": [0, 0, 90], "couleur": "#8a6a4a"}
+  ]},
+  {"nom": "engrenage-geant", "titre": "Engrenage géant", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.6, 0], "taille": [0.6, 0.15, 0.6], "rot": [90, 0, 0], "couleur": "#6f7780", "seg": 12}
+  ]},
+  {"nom": "epouvantail", "titre": "Épouvantail", "formes": [
+   {"forme": "boite", "pos": [0, 0.6, 0], "taille": [0.04, 0.6, 0.04], "couleur": "#7a4a26"},
+   {"forme": "boite", "pos": [0, 0.85, 0], "taille": [0.45, 0.04, 0.04], "couleur": "#7a4a26"},
+   {"forme": "boite", "pos": [0, 0.8, 0], "taille": [0.22, 0.22, 0.1], "couleur": "#4f7dc8"},
+   {"forme": "sphere", "pos": [0, 1.18, 0], "taille": [0.14, 0.14, 0.14], "couleur": "#e8d6a8", "seg": 7, "lat": 4},
+   {"forme": "cylindre", "pos": [0, 1.32, 0], "taille": [0.26, 0.2, 0.26], "couleur": "#c9a04a", "haut": 0, "seg": 7}
+  ]},
+  {"nom": "feu-de-camp", "titre": "Feu de camp", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.06, 0], "taille": [0.04, 0.5, 0.04], "rot": [0, 0, 80], "couleur": "#7a4a26", "seg": 4},
+   {"forme": "cylindre", "pos": [0, 0.06, 0], "taille": [0.04, 0.5, 0.04], "rot": [0, 45, 80], "couleur": "#7a4a26", "seg": 4},
+   {"forme": "cylindre", "pos": [0, 0.06, 0], "taille": [0.04, 0.5, 0.04], "rot": [-80, 90, 0], "couleur": "#7a4a26", "seg": 4},
+   {"forme": "cylindre", "pos": [0, 0.06, 0], "taille": [0.04, 0.5, 0.04], "rot": [0, 135, 80], "couleur": "#7a4a26", "seg": 4},
+   {"forme": "cylindre", "pos": [0, 0.25, 0], "taille": [0.16, 0.4, 0.16], "couleur": "#ff8a2a", "lum": 1, "haut": 0, "seg": 6}
+  ]},
+  {"nom": "escalier-ne", "titre": "Marche (escalier)", "formes": [
+   {"forme": "boite", "pos": [0, 0.05, 0], "taille": [0.45, 0.05, 0.45], "couleur": "#b8b2a6"}
+  ]},
+  {"nom": "hautes-herbes", "titre": "Hautes herbes", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.08, 0.621, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.08, 0.6046, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.08, 0.5356, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.08, 0.7246, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.08, 0.5801, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.08, 0.7425, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.08, 0.5652, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#58ad3c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.08, 0.6058, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#3f8f2f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.08, 0.5991, 0.08], "rot": [8.3033, 0, 7.4688], "couleur": "#58ad3c", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "hautes-herbes-foret", "titre": "Hautes herbes (forêt)", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.08, 0.621, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.08, 0.6046, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.08, 0.5356, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.08, 0.7246, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.08, 0.5801, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.08, 0.7425, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.08, 0.5652, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#3d8a36", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.08, 0.6058, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#2f6e2c", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.08, 0.5991, 0.08], "rot": [8.3033, 0, 7.4688], "couleur": "#3d8a36", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "hautes-herbes-rares", "titre": "Hautes herbes rares", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.08, 0.621, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#6ac89a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.08, 0.6046, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#3f8f6f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.08, 0.5356, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#6ac89a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.08, 0.7246, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#3f8f6f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.08, 0.5801, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#6ac89a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.08, 0.7425, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#3f8f6f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.08, 0.5652, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#6ac89a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.08, 0.6058, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#3f8f6f", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.08, 0.5991, 0.08], "rot": [8.3033, 0, 7.4688], "couleur": "#6ac89a", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "herbes-desert", "titre": "Herbes du désert", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.08, 0.621, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#d9bf72", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.08, 0.6046, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#c8a85a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.08, 0.5356, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#d9bf72", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.08, 0.7246, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#c8a85a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.08, 0.5801, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#d9bf72", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.08, 0.7425, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#c8a85a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.08, 0.5652, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#d9bf72", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.08, 0.6058, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#c8a85a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.08, 0.5991, 0.08], "rot": [8.3033, 0, 7.4688], "couleur": "#d9bf72", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "herbes-neige", "titre": "Herbes des neiges", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.08, 0.621, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#e8f2ee", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.08, 0.6046, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#c8dcd0", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.08, 0.5356, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#e8f2ee", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.08, 0.7246, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#c8dcd0", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.08, 0.5801, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#e8f2ee", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.08, 0.7425, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#c8dcd0", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.08, 0.5652, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#e8f2ee", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.08, 0.6058, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#c8dcd0", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.08, 0.5991, 0.08], "rot": [8.3033, 0, 7.4688], "couleur": "#e8f2ee", "haut": 0, "seg": 4}
+  ]},
+  {"nom": "herbes-volcan", "titre": "Herbes du volcan", "tourner": true, "varier": 0.15, "formes": [
+   {"forme": "cylindre", "pos": [0.1989, 0.3105, 0.2705], "taille": [0.08, 0.621, 0.08], "rot": [0.6333, 0, 0.4649], "couleur": "#8a5a3a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.1133, 0.3023, 0.1561], "taille": [0.08, 0.6046, 0.08], "rot": [-1.9435, 0, -12.1133], "couleur": "#5a4a3e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.3808, 0.2678, -0.0085], "taille": [0.08, 0.5356, 0.08], "rot": [4.9377, 0, 10.6004], "couleur": "#8a5a3a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.4226, 0.3623, -0.1972], "taille": [0.08, 0.7246, 0.08], "rot": [14.924, 0, -2.1339], "couleur": "#5a4a3e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.291, 0.29, 0.1105], "taille": [0.08, 0.5801, 0.08], "rot": [-8.4722, 0, 9.0142], "couleur": "#8a5a3a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0098, 0.3712, 0.1928], "taille": [0.08, 0.7425, 0.08], "rot": [-13.092, 0, 4.5985], "couleur": "#5a4a3e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.2559, 0.2826, -0.2932], "taille": [0.08, 0.5652, 0.08], "rot": [14.0158, 0, 14.9881], "couleur": "#8a5a3a", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [0.0973, 0.3029, 0.2294], "taille": [0.08, 0.6058, 0.08], "rot": [-14.0556, 0, 8.7116], "couleur": "#5a4a3e", "haut": 0, "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0519, 0.2996, -0.0394], "taille": [0.08, 0.5991, 0.08], "rot": [8.3033, 0, 7.4688], "couleur": "#8a5a3a", "haut": 0, "seg": 4}
+  ]}
+ ]
+}

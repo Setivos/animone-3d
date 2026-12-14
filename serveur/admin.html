@@ -36,7 +36,7 @@ th { color:var(--doux); font-weight:500; }
 #connexion { max-width:380px; margin:4em auto; }
 #toast { position:fixed; bottom:1em; left:50%; transform:translateX(-50%); background:var(--encre); color:#fff; padding:.6em 1.2em; border-radius:2em; display:none; }
 code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
-.cache { display:none; }
+.cache { display:none !important; }
 main.large { max-width:1400px; }
 #p-modeles .m3, #p-meubles .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
 @media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3 { grid-template-columns:1fr; } }
@@ -73,7 +73,6 @@ main.large { max-width:1400px; }
   <button data-p="maj">Mises à jour</button>
   <button data-p="contenu">Contenu</button>
   <button data-p="modeles">Modèles 3D</button>
-  <button data-p="meubles">Meubles 3D</button>
   <button data-p="consoles">Consoles</button>
   <button data-p="journal">Journal</button>
   <button data-p="reglages">Réglages</button>
@@ -142,6 +141,8 @@ main.large { max-width:1400px; }
   </section>
 
   <section id="p-modeles" class="cache">
+    <div class="ligne sous3d"><button class="b petit" data-sous="modeles">Animones</button><button class="b petit gris" data-sous="meubles">Meubles</button>
+      <button class="b petit gris" data-sous="decors">Décors des cartes</button></div>
     <div class="m3">
       <div class="carte"><h2>Animones</h2>
         <input type="text" id="m3-chercher" placeholder="Chercher (nom, numéro)">
@@ -174,34 +175,43 @@ main.large { max-width:1400px; }
   </section>
 
   <section id="p-meubles" class="cache">
+    <div class="ligne sous3d"><button class="b petit" data-sous="modeles">Animones</button><button class="b petit gris" data-sous="meubles">Meubles</button>
+      <button class="b petit gris" data-sous="decors">Décors des cartes</button></div>
     <div class="m3">
       <div>
-        <div class="carte"><h2>Meubles</h2>
+        <div class="carte"><h2 id="mb-liste-titre">Meubles</h2>
           <input type="text" id="mb-chercher" placeholder="Chercher">
           <select id="mb-liste" size="16"></select>
-          <p class="leg">✎ : changé sur le NAS · ★ : ajouté sur le NAS · « décor » : sans objet, posé seulement dans les intérieurs des cartes.</p></div>
-        <div class="carte"><h2>Nouveau meuble</h2>
+          <p class="leg">✎ : changé sur le NAS · ★ : ajouté sur le NAS<span class="mb-meuble"> · « décor » : sans objet, posé seulement dans les intérieurs des cartes</span>.</p>
+          <p class="leg mb-decor" id="mb-sans"></p></div>
+        <div class="carte"><h2 id="mb-n-titre">Nouveau meuble</h2>
           <div class="ligne"><input type="text" id="mb-n-id" placeholder="Identifiant (ex. bain-a-bulles)"></div>
-          <div class="ligne"><input type="text" id="mb-n-nom" placeholder="Nom dans le jeu (ex. Bain à bulles)"></div>
-          <div class="m3-l"><b>Prix</b><input type="number" id="mb-n-prix" value="500" min="0" step="50" style="width:6em"></div>
+          <div class="ligne"><input type="text" id="mb-n-nom" placeholder="Nom (ex. Bain à bulles)"></div>
+          <div class="m3-l mb-meuble"><b>Prix</b><input type="number" id="mb-n-prix" value="500" min="0" step="50" style="width:6em"></div>
           <div class="m3-l"><b>Copié de</b><select id="mb-depuis"></select></div>
-          <div class="m3-l"><label><input type="checkbox" id="mb-n-vendu" checked> vendu à la boutique (Capucine)</label></div>
+          <div class="m3-l mb-meuble"><label><input type="checkbox" id="mb-n-vendu" checked> vendu à la boutique (Capucine)</label></div>
           <button class="b" id="mb-creer">Créer</button>
-          <p class="leg">Crée ses formes (copiées d'un autre meuble) et l'objet <code>meuble-&lt;identifiant&gt;</code> d'objets.json.</p></div>
+          <p class="leg mb-meuble">Crée ses formes (copiées d'un autre meuble) et l'objet <code>meuble-&lt;identifiant&gt;</code> d'objets.json.</p>
+          <p class="leg mb-decor">Crée ses formes (copiées d'un autre décor). On le pose ensuite dans une carte avec l'atelier (Cartes → Décor : son identifiant).</p></div>
       </div>
       <div class="carte"><h2 id="mb-titre">…</h2>
         <canvas id="mb-vue"></canvas>
         <div class="ligne"><button class="b gris petit" id="mb-face">De face</button><button class="b gris petit" id="mb-cote">De côté</button>
-          <button class="b gris petit" id="mb-dessus">De dessus</button><span class="leg">Style</span><select id="mb-style" style="width:auto"></select>
+          <button class="b gris petit" id="mb-dessus">De dessus</button><span class="leg mb-meuble">Style</span><select id="mb-style" class="mb-meuble" style="width:auto"></select>
           <span class="leg" id="mb-tris"></span></div>
-        <p class="leg">Glisser : tourner · Maj + glisser ou clic droit : déplacer · molette : zoomer. Les carreaux clairs = la case du meuble (1 m) ;
-          un carreau = 25 cm. Dans le jeu, le meuble se met dos au mur le plus proche. Le style (objets « -noel », « -asie »…) ne fait que teinter.</p>
+        <p class="leg">Glisser : tourner · Maj + glisser ou clic droit : déplacer · molette : zoomer. Les carreaux clairs = la case (1 m) ; un carreau = 25 cm.
+          <span class="mb-meuble">Dans le jeu, le meuble se met dos au mur le plus proche. Le style (objets « -noel », « -asie »…) ne fait que teinter.</span>
+          <span class="mb-decor">Un décor peut dépasser de sa case (arbres) ; dans le jeu, il est posé au centre de la case.</span></p>
         <p class="leg" id="mb-ou"></p></div>
       <div>
-        <div class="carte"><h2>Meuble</h2>
+        <div class="carte"><h2 class="mb-meuble">Meuble</h2><h2 class="mb-decor">Décor</h2>
           <div class="m3-l"><b>Nom (dans l'admin)</b><input type="text" id="mb-nom" style="flex:1"></div>
-          <table><thead><tr><th>Objet</th><th>Nom</th><th>Prix</th></tr></thead><tbody id="mb-objets"></tbody></table>
-          <div class="m3-l"><label><input type="checkbox" id="mb-vendu"> vendu à la boutique (Capucine)</label></div></div>
+          <table class="mb-meuble"><thead><tr><th>Objet</th><th>Nom</th><th>Prix</th></tr></thead><tbody id="mb-objets"></tbody></table>
+          <div class="m3-l mb-meuble"><label><input type="checkbox" id="mb-vendu"> vendu à la boutique (Capucine)</label></div>
+          <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-tourner"> tourné au hasard sur chaque case</label></div>
+          <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-surleau"> à la surface de l'eau (nénuphar)</label></div>
+          <div class="m3-l mb-decor"><b>Taille au hasard ±</b><input type="number" id="mb-varier" min="0" max="0.5" step="0.05" style="width:5em">
+            <span class="leg">(0,15 = ± 15 %)</span></div></div>
         <div class="carte"><h2>Formes</h2>
           <div class="ligne"><b id="mb-nb"></b><button class="b petit" id="mb-ajouter">+ Forme</button><button class="b gris petit" id="mb-dupliquer">Dupliquer</button>
             <button class="b gris petit" id="mb-enlever">Enlever</button><button class="b gris petit" id="mb-monter">↑</button><button class="b gris petit" id="mb-descendre">↓</button></div>
@@ -214,8 +224,8 @@ main.large { max-width:1400px; }
           <div class="ligne"><button class="b gris petit" id="mb-json">Formes en JSON</button>
             <button class="b gris petit" id="mb-remettre">Remettre comme dans la Release</button>
             <button class="b gris petit" id="mb-supprimer" style="color:var(--rouge)">Supprimer ce meuble</button></div>
-          <p class="leg">Les consoles prennent les meubles au prochain lancement (<code>meubles3d.json</code>, <code>objets.json</code> et la boutique,
-            gardés aux mises à jour ; chaque version est aussi dans l'historique de l'atelier).</p></div>
+          <p class="leg">Les consoles les prennent au prochain lancement (<code>meubles3d.json</code>, <code>objets.json</code> et la boutique ;
+            <code>decors3d.json</code> pour les décors), gardés aux mises à jour ; chaque version est aussi dans l'historique de l'atelier.</p></div>
       </div>
     </div>
   </section>
@@ -292,7 +302,11 @@ $('sortir').onclick = async () => { await api('deconnexion', {}); montrerConnexi
 
 // ---------------------------------------------------------------- pages
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => page(b.dataset.p));
+// Modèles 3D a trois sous-pages : les Animones (p-modeles), les meubles et les décors des cartes (p-meubles, meubles3d.js)
+let sous3d = 'meubles';
+document.querySelectorAll('[data-sous]').forEach(b => b.onclick = () => { if (b.dataset.sous != 'modeles') sous3d = b.dataset.sous; page(b.dataset.sous == 'modeles' ? 'modeles' : 'meubles'); });
 function page(p) {
+  if (p == 'decors') { sous3d = 'decors'; p = 'meubles'; }
   if (!$('p-' + p)) p = 'etat';
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('actif', b.dataset.p == p));
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
@@ -300,7 +314,10 @@ function page(p) {
   if (p == 'contenu') chargerFichiers();
   document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles');
   if (p == 'modeles') modelesCharger().catch(e => toast(e.message));
-  if (p == 'meubles') meublesCharger().catch(e => toast(e.message));
+  if (p == 'meubles') meublesCharger(null, sous3d == 'decors' ? 'decors' : 'meubles').catch(e => toast(e.message));
+  document.querySelectorAll('nav button').forEach(b => { if (b.dataset.p == 'modeles' && (p == 'meubles')) b.classList.add('actif'); });
+  document.querySelectorAll('[data-sous]').forEach(b => b.classList.toggle('gris', b.dataset.sous != (p == 'meubles' ? sous3d : 'modeles')));
+  if (p == 'meubles') location.hash = sous3d;
 }
 
 async function rafraichir() {

@@ -71,11 +71,12 @@ function formesTriangles(modele, sel, osCouleurs) {
         if (pr[z][1] > 1e-4) { const c = pt(m, [0, pr[z][0], 0]); for (let j = 0; j < L; j++) tri(c, an[z][j], an[z][(j + 1) % L], col); }
       } else {
         const sp = (t, ph) => pt(m, [Math.sin(t) * Math.sin(ph), Math.cos(t), Math.sin(t) * Math.cos(ph)]);
-        for (let j = 0; j < lat; j++) for (let ii = 0; ii < lon; ii++) {
-          const t0 = Math.PI * j / lat, t1 = Math.PI * (j + 1) / lat, p0 = 2 * Math.PI * ii / lon, p1 = 2 * Math.PI * (ii + 1) / lon;
+        const sl = s.lat || lat, so = s.seg || lon;      // seg / lat : les sphères des meubles et des décors
+        for (let j = 0; j < sl; j++) for (let ii = 0; ii < so; ii++) {
+          const t0 = Math.PI * j / sl, t1 = Math.PI * (j + 1) / sl, p0 = 2 * Math.PI * ii / so, p1 = 2 * Math.PI * (ii + 1) / so;
           const a = sp(t0, p0), b = sp(t1, p0), d = sp(t1, p1), e = sp(t0, p1);
           if (j > 0) tri(a, b, e, col);
-          if (j < lat - 1) tri(b, d, e, col);
+          if (j < sl - 1) tri(b, d, e, col);
         }
       }
     }

@@ -1,10 +1,12 @@
-// L'éditeur des meubles 3D (page d'admin → Meubles 3D, demande de steve).
+// L'éditeur des meubles et des décors 3D (page d'admin → Modèles 3D → Meubles / Décors, demandes de steve).
+// Les décors des cartes (arbres, rochers, lanternes… : contenu/decors3d.json, decorJSON de source/decors.h) ont les mêmes formes ;
+// ils n'ont pas d'objet ni de boutique, mais « tourner » et « varier » (chaque case les tourne et change leur taille au hasard).
 // Un meuble = des formes simples (contenu/meubles3d.json, lu par meubleJSON() de source/decors.h) : boite, sphere, cylindre, cone.
 // L'aperçu les dessine avec formesTriangles() de modeles3d.js (mêmes calculs que le jeu). Un meuble du jeu a aussi ses objets
 // « meuble-<sorte>[-<style>] » (objets.json : nom, prix ; le style ne fait que teinter) et peut être vendu à la boutique de Capucine.
 // On peut changer un meuble, en ajouter un (copié d'un autre), en supprimer un, ou le remettre comme dans la Release.
 'use strict';
-const MB = {liste: [], version: '', fiche: null, formes: [], objets: [], vendu: false, sel: -1, hist: [], futur: [], change: false,
+const MB = {genre: 'meubles', liste: [], version: '', fiche: null, formes: [], objets: [], vendu: false, sel: -1, hist: [], futur: [], change: false,
             yaw: 0.7, pitch: 0.35, dist: 2.4, cible: [0, 0.45, 0], gl: null, prog: null, buf: null, n: 0, filtre: '', style: 'standard'};
 // les teintes des styles (TEINTES de source/maison.h)
 const MB_TEINTES = {standard: [1, 1, 1], noel: [1.12, .86, .86], asie: [1.08, .9, .8], rustique: [.86, .76, .66], moderne: [.9, .97, 1.08]};
@@ -79,11 +81,26 @@ function mbEtat() { $('mb-annuler').disabled = !MB.hist.length; $('mb-refaire').
 
 // ---------------------------------------------------------------- la liste des meubles
 const MB_ETATS = {release: '', change: ' ✎', ajoute: ' ★'};
-async function meublesCharger(garder) {
+const DEC = () => MB.genre === 'decors';
+// un décor a « nom » (son identifiant dans les cartes) et « titre » ; on les ramène à « sorte » et « nom » comme un meuble
+const mbDecor = x => Object.assign({}, x, {sorte: x.nom, nom: x.titre || x.nom, objets: [], vendu: false, references: []});
+async function meublesCharger(garder, genre) {
   if (!MB.gl) { mbGlInit($('mb-vue')); mbSouris($('mb-vue')); }
-  const d = await api('meubles', {}); MB.liste = d.meubles; MB.version = d.version; MB.FORMES = d.formes; MB.STYLES = d.styles;
-  $('mb-style').innerHTML = d.styles.map(s => `<option${s === MB.style ? ' selected' : ''}>${s}</option>`).join('');
-  $('mb-depuis').innerHTML = '<option value="">(une simple caisse)</option>' + MB.liste.map(m => `<option value="${esc(m.sorte)}">${esc(m.nom)}</option>`).join('');
+  if (genre && genre !== MB.genre) {
+    if (MB.change && !confirm('Les changements de ' + MB.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
+    MB.genre = genre; MB.fiche = null; MB.change = false; MB.filtre = ''; $('mb-chercher').value = '';
+    MB.cible = DEC() ? [0, 0.9, 0] : [0, 0.45, 0]; MB.dist = DEC() ? 4.2 : 2.4; }
+  document.querySelectorAll('.mb-meuble').forEach(e => e.classList.toggle('cache', DEC()));
+  document.querySelectorAll('.mb-decor').forEach(e => e.classList.toggle('cache', !DEC()));
+  $('mb-liste-titre').textContent = DEC() ? 'Décors des cartes' : 'Meubles';
+  $('mb-n-titre').textContent = DEC() ? 'Nouveau décor' : 'Nouveau meuble';
+  $('mb-supprimer').textContent = DEC() ? 'Supprimer ce décor' : 'Supprimer ce meuble';
+  const d = await api(DEC() ? 'decors' : 'meubles', {});
+  MB.liste = DEC() ? d.decors.map(mbDecor) : d.meubles; MB.version = d.version; MB.FORMES = d.formes; MB.STYLES = d.styles || ['standard'];
+  if (DEC()) MB.style = 'standard';
+  $('mb-style').innerHTML = MB.STYLES.map(s => `<option${s === MB.style ? ' selected' : ''}>${s}</option>`).join('');
+  $('mb-depuis').innerHTML = '<option value="">(' + (DEC() ? 'une simple boule' : 'une simple caisse') + ')</option>' + MB.liste.map(m => `<option value="${esc(m.sorte)}">${esc(m.nom)}</option>`).join('');
+  $('mb-sans').textContent = DEC() && d.sans.length ? 'Gardés dans le jeu (ils dépendent de leurs voisins ou de la carte) : ' + d.sans.join(', ') + '.' : '';
   meublesListe();
   const s = garder || (MB.fiche && MB.fiche.sorte);
   if (s && MB.liste.some(m => m.sorte === s)) await meubleOuvrir(s, true);
@@ -92,17 +109,19 @@ async function meublesCharger(garder) {
 function meublesListe() {
   const f = MB.filtre.toLowerCase();
   $('mb-liste').innerHTML = MB.liste.filter(m => !f || m.nom.toLowerCase().includes(f) || m.sorte.includes(f))
-    .map(m => `<option value="${esc(m.sorte)}"${MB.fiche && MB.fiche.sorte === m.sorte ? ' selected' : ''}>${esc(m.nom)} (${esc(m.sorte)})${m.objets.length ? '' : ' · décor'}${MB_ETATS[m.etat] || ''}</option>`).join('');
+    .map(m => `<option value="${esc(m.sorte)}"${MB.fiche && MB.fiche.sorte === m.sorte ? ' selected' : ''}>${esc(m.nom)} (${esc(m.sorte)})${m.objets.length || DEC() ? '' : ' · décor'}${MB_ETATS[m.etat] || ''}</option>`).join('');
 }
 async function meubleOuvrir(sorte, force) {
   if (!force && MB.change && !confirm('Les changements de ' + MB.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) { meublesListe(); return; }
-  const j = await api('meuble', {sorte}), l = MB.liste.find(m => m.sorte === sorte) || {objets: [], cartes: []};
+  const j = DEC() ? mbDecor(await api('decor', {nom: sorte})) : await api('meuble', {sorte}), l = MB.liste.find(m => m.sorte === sorte) || {objets: [], cartes: []};
   MB.fiche = j; MB.version = j.version; MB.formes = JSON.parse(JSON.stringify(j.formes || [])); MB.objets = JSON.parse(JSON.stringify(l.objets));
   MB.vendu = l.vendu; MB.sel = -1; MB.hist = []; MB.futur = []; MB.change = false;
   $('mb-titre').textContent = j.nom + ' (' + j.sorte + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
   $('mb-nom').value = j.nom || '';
   $('mb-vendu').checked = !!l.vendu; $('mb-vendu').disabled = !l.objets.length;
-  $('mb-ou').innerHTML = (l.objets.length ? l.objets.length + ' objet(s) dans le jeu' : 'Pas d\'objet : seulement un décor des intérieurs') +
+  $('mb-tourner').checked = !!j.tourner; $('mb-surleau').checked = !!j.surleau; $('mb-varier').value = j.varier || 0;
+  $('mb-ou').innerHTML = DEC() ? (l.cartes.length ? 'Posé ' + l.poses + ' fois dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 8).map(esc).join(', ') + (l.cartes.length > 8 ? '…' : '') : 'Posé dans aucune carte (l\'atelier → Cartes le propose dans la liste des décors).') :
+    (l.objets.length ? l.objets.length + ' objet(s) dans le jeu' : 'Pas d\'objet : seulement un décor des intérieurs') +
     (l.cartes.length ? ' · posé dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 6).map(esc).join(', ') + (l.cartes.length > 6 ? '…' : '') : '') +
     (j.references.length ? ' · donné par : ' + j.references.map(esc).join(', ') : '');
   $('mb-remettre').disabled = l.etat !== 'change';
@@ -133,21 +152,24 @@ function mbFiche() {
   const s = MB.formes[MB.sel], z = $('mb-fiche');
   if (!s) { z.innerHTML = '<p class="leg">Choisis une forme dans la liste (elle s\'éclaire dans l\'aperçu), ou ajoutes-en une. Le meuble regarde vers +z (vers toi dans la vue « face ») et tient dans sa case (de −0,5 à 0,5).</p>'; return; }
   const cyl = s.forme === 'cylindre' || s.forme === 'cone';
+  const sph = s.forme === 'sphere';
   z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="mb-forme">${MB.FORMES.map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
       <b>Couleur</b><input type="color" id="mb-coul" value="${esc(s.couleur)}">
       <label><input type="checkbox" id="mb-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label></div>
-    ${mbChamp3('pos', 'Place', s.pos, 0.005, -1, 1)}${mbChamp3('taille', s.forme === 'boite' ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1.5)}${mbChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
+    ${mbChamp3('pos', 'Place', s.pos, 0.005, DEC() ? -2.5 : -1, DEC() ? 2.5 : 1)}${mbChamp3('taille', s.forme === 'boite' ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, DEC() ? 2.5 : 1.5)}${mbChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
     <div class="m3-l"><b>Brille</b><input type="range" id="mb-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'} (lampes, feu, verre)</span></div>
     ${cyl ? `<div class="m3-l"><b>Rayon du bas</b><input type="number" id="mb-bas" min="0" max="2" step="0.05" value="${s.bas ?? 1}">
       <b>du haut</b><input type="number" id="mb-haut" min="0" max="2" step="0.05" value="${s.haut ?? (s.forme === 'cone' ? 0 : 1)}">
-      <b>Côtés</b><input type="number" id="mb-seg" min="3" max="32" step="1" value="${s.seg || 8}"></div>` : ''}`;
+      <b>Côtés</b><input type="number" id="mb-seg" min="3" max="32" step="1" value="${s.seg || 8}"></div>` : ''}
+    ${sph ? `<div class="m3-l"><b>Côtés</b><input type="number" id="mb-seg" min="3" max="32" step="1" value="${s.seg || 8}">
+      <b>Étages</b><input type="number" id="mb-lat" min="2" max="16" step="1" value="${s.lat || 5}"><span class="leg">(plus = plus rond, plus de triangles)</span></div>` : ''}`;
   const maj = f => { mbMemo(); f(); mbFormesListe(); mbGlMaj(); };
-  $('mb-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; mbFiche(); });
+  $('mb-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; delete s.lat; mbFiche(); });
   $('mb-coul').oninput = e => { if (!$('mb-coul')._m) { mbMemo(); $('mb-coul')._m = 1; } s.couleur = e.target.value; mbFormesListe(); mbGlMaj(); };
   $('mb-coul').onchange = () => { $('mb-coul')._m = 0; };
   $('mb-miroir').onchange = e => maj(() => { if (e.target.checked) s.miroir = true; else delete s.miroir; });
   $('mb-lum').onchange = e => maj(() => { const v = +e.target.value; if (v) s.lum = v; else delete s.lum; mbFiche(); });
-  for (const k of ['bas', 'haut', 'seg']) if ($('mb-' + k)) $('mb-' + k).onchange = e => maj(() => { s[k] = +e.target.value; });
+  for (const k of ['bas', 'haut', 'seg', 'lat']) if ($('mb-' + k)) $('mb-' + k).onchange = e => maj(() => { s[k] = +e.target.value; });
   z.querySelectorAll('input[data-c]').forEach(inp => {
     inp.onpointerdown = inp.onfocus = () => { inp._m = 0; };
     inp.oninput = () => {
@@ -167,6 +189,7 @@ function mbBoutons() {
   $('mb-style').onchange = e => { MB.style = e.target.value; mbGlMaj(); };
   $('mb-nom').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-vendu').onchange = () => { MB.change = true; mbEtat(); };
+  $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-varier').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-ajouter').onclick = () => { mbMemo(); MB.formes.push({forme: 'boite', pos: [0, 0.3, 0], taille: [0.1, 0.1, 0.1], couleur: '#a8743e'}); MB.sel = MB.formes.length - 1; mbTout(); };
   $('mb-dupliquer').onclick = () => { if (MB.sel < 0) return; mbMemo(); const c = JSON.parse(JSON.stringify(MB.formes[MB.sel])); c.pos[0] += 0.05; MB.formes.splice(MB.sel + 1, 0, c); MB.sel++; mbTout(); };
   $('mb-enlever').onclick = () => { if (MB.sel < 0 || MB.formes.length <= 1) return; mbMemo(); MB.formes.splice(MB.sel, 1); MB.sel = Math.min(MB.sel, MB.formes.length - 1); mbTout(); };
@@ -179,15 +202,24 @@ function mbBoutons() {
   $('mb-json').onclick = () => { const t = prompt('Les formes en JSON (copier, ou coller d\'autres formes) :', JSON.stringify(MB.formes));
     if (t && t !== JSON.stringify(MB.formes)) { try { const m = JSON.parse(t); if (!Array.isArray(m) || !m.length) throw 0; mbMemo(); MB.formes = m; MB.sel = -1; mbTout(); } catch (e) { toast('JSON mal écrit.'); } } };
   $('mb-enregistrer').onclick = () => agir($('mb-enregistrer'), async () => {
-    const r = await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: MB.formes, objets: MB.objets,
-                                           vendu: MB.objets.length ? $('mb-vendu').checked : undefined});
+    const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: MB.formes,
+                                                 tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, varier: +$('mb-varier').value || 0})
+      : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: MB.formes, objets: MB.objets,
+                                    vendu: MB.objets.length ? $('mb-vendu').checked : undefined});
     MB.version = r.version; MB.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
     await meublesCharger(MB.fiche.sorte);
   });
   $('mb-remettre').onclick = () => { if (!confirm('Remettre les formes de ' + MB.fiche.nom + ' comme dans la Release ?')) return;
-    agir($('mb-remettre'), async () => { await api('meuble_remettre', {sorte: MB.fiche.sorte}); MB.change = false; await meublesCharger(MB.fiche.sorte); toast('Remis comme dans la Release.'); }); };
+    agir($('mb-remettre'), async () => { await api(DEC() ? 'decor_remettre' : 'meuble_remettre', DEC() ? {nom: MB.fiche.sorte} : {sorte: MB.fiche.sorte}); MB.change = false; await meublesCharger(MB.fiche.sorte); toast('Remis comme dans la Release.'); }); };
   $('mb-supprimer').onclick = () => {
     const l = MB.liste.find(m => m.sorte === MB.fiche.sorte) || {objets: [], cartes: []};
+    if (DEC()) {
+      if (!confirm('Supprimer les formes du décor « ' + MB.fiche.nom + ' » ?\n\n' + (l.cartes.length ? 'Il est posé dans ' + l.cartes.length +
+          ' carte(s) : il y reprendra son dessin d\'origine écrit dans le jeu, ou une forme de repli (rocher, touffe).\n' : '') +
+          '\nOn peut le retrouver : « Remettre comme dans la Release », ou l\'historique de l\'atelier (decors3d.json).')) return;
+      agir($('mb-supprimer'), async () => { await api('decor_supprimer', {nom: MB.fiche.sorte}); MB.change = false; MB.fiche = null; await meublesCharger(); toast('Décor supprimé.'); });
+      return;
+    }
     const msg = 'Supprimer le meuble « ' + MB.fiche.nom + ' » ?\n\n' +
       (l.objets.length ? 'Ses objets (' + l.objets.map(o => o.id).join(', ') + ') quittent le jeu et la boutique ; ceux déjà posés chez les joueurs deviennent des caisses.\n' : '') +
       (l.cartes.length ? 'Il est posé comme décor dans ' + l.cartes.length + ' carte(s) : il y gardera son ancien dessin (ou une caisse).\n' : '') +
@@ -198,9 +230,11 @@ function mbBoutons() {
   };
   $('mb-creer').onclick = () => agir($('mb-creer'), async () => {
     if (MB.change && !confirm('Les changements de ' + MB.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
-    const r = await api('meuble_nouveau', {sorte: $('mb-n-id').value, nom: $('mb-n-nom').value, prix: +$('mb-n-prix').value || 500,
-                                            depuis: $('mb-depuis').value, vendu: $('mb-n-vendu').checked});
-    $('mb-n-id').value = $('mb-n-nom').value = ''; MB.change = false; await meublesCharger(r.sorte); toast('Meuble créé : on peut maintenant changer ses formes.');
+    const r = DEC() ? await api('decor_nouveau', {nom: $('mb-n-id').value, titre: $('mb-n-nom').value, depuis: $('mb-depuis').value})
+      : await api('meuble_nouveau', {sorte: $('mb-n-id').value, nom: $('mb-n-nom').value, prix: +$('mb-n-prix').value || 500,
+                                     depuis: $('mb-depuis').value, vendu: $('mb-n-vendu').checked});
+    $('mb-n-id').value = $('mb-n-nom').value = ''; MB.change = false; await meublesCharger(r.sorte || r.nom);
+    toast(DEC() ? 'Décor créé : à poser dans une carte avec l\'atelier (Cartes → Décor).' : 'Meuble créé : on peut maintenant changer ses formes.');
   });
   document.addEventListener('keydown', e => {
     if ($('p-meubles').classList.contains('cache') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;

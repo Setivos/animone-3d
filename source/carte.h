@@ -252,6 +252,7 @@ static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*typ
 static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][24]) {
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
+    if (decorJSONDessiner(c, t, p, x, y)) return;          /* contenu/decors3d.json (decors.h) */
     if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
     else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
     else if (!strcmp(t, "sapin")) decorSapin(c, p, x, y);

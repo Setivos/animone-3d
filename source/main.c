@@ -122,7 +122,9 @@ int main(int argc, char **argv) {
 #endif
 #if !defined(__SWITCH__) && !defined(__ANDROID__)
     { const char *e = getenv("ANIMONE3D_MEUBLES_EXPORT");     /* les meubles de decors.h → contenu/meubles3d.json */
-      if (e && *e) { int n = meublesExporter(e); SDL_Log("%d meuble(s) écrit(s) dans %s", n, e); return n ? 0 : 1; } }
+      if (e && *e) { int n = meublesExporter(e); SDL_Log("%d meuble(s) écrit(s) dans %s", n, e); return n ? 0 : 1; }
+      e = getenv("ANIMONE3D_DECORS_EXPORT");                    /* les décors de decors.h et carte.h → contenu/decors3d.json */
+      if (e && *e) { int n = decorsExporter(e); SDL_Log("%d décor(s) écrit(s) dans %s", n, e); return n ? 0 : 1; } }
 #endif
     { const char *t = getenv("ANIMONE3D_TACTILE"); if (t && *t == '1') { TACTILE = 1; UI_GRAND = 1; } }   /* tests : comme au doigt */
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }

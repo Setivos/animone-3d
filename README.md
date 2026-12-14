@@ -457,7 +457,7 @@ prennent au prochain lancement, et une nouvelle Release ne les écrase pas.
 
 ### Éditeur des meubles 3D (page d'admin du NAS)
 
-Onglet **Meubles 3D** de `http://<nas>:8886/admin` : les meubles des maisons (et des intérieurs des cartes) sont des formes simples
+**Modèles 3D → Meubles** de `http://<nas>:8886/admin` : les meubles des maisons (et des intérieurs des cartes) sont des formes simples
 dans `contenu/meubles3d.json` (boîtes, sphères, cylindres, cônes ; place, taille, rotation, couleur, « brille », miroir), lues par
 `meubleJSON()` de `source/decors.h` (une sorte absente du fichier garde le dessin écrit dans `mobilier()`). L'onglet change les formes
 avec un aperçu 3D (vues de face, de côté, de dessus, teinte de chaque style), le nom et le prix de ses objets (`meuble-<sorte>[-<style>]`
@@ -466,6 +466,17 @@ d'`objets.json`) et sa vente à la boutique de Capucine ; **Nouveau meuble** en 
 garde l'ancienne version (historique de l'atelier) ; les consoles prennent les meubles au prochain lancement.
 `ANIMONE3D_MEUBLES_EXPORT=<fichier> ./build-pc/animone3d` réécrit le fichier depuis le dessin de `decors.h` ; l'étape 63 du scénario
 vérifie que chaque meuble du jeu a ses formes, et qu'elles dessinent les mêmes triangles que `decors.h`.
+
+### Éditeur des décors 3D des cartes (page d'admin du NAS)
+
+**Modèles 3D → Décors des cartes** : les 67 décors des cartes (arbres, sapins, palmiers, rochers, fleurs, herbes, lanternes, statues,
+puits, cristaux…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
+(`decorJSON` de `source/decors.h`, appelé par `decorPiece` de carte.h et par le décor des combats). « Tourné au hasard » et
+« taille au hasard ± » font varier chaque case. Changer, créer (copié d'un autre ; on le pose ensuite dans une carte avec
+l'atelier → Cartes → Décor), supprimer (la carte reprend le dessin écrit dans le jeu), remettre comme dans la Release.
+La barrière (qui suit ses voisines) et les champignons (qui brillent dans les bois à lucioles) restent dessinés par le jeu.
+`ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
+l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
 
 ### Autres options (comme Animone 2D)
 
