@@ -653,6 +653,8 @@ def atelier_index():
             'types': [t.get('id') if isinstance(t, dict) else t for t in lj('types.json', {}).get('types', [])],
             'typesCouleurs': {t.get('id'): t.get('couleur') for t in lj('types.json', {}).get('types', []) if isinstance(t, dict)},
             'quetes': [q.get('id') for q in lj('quetes.json', {}).get('quetes', [])],
+            'decors': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('decor', []) if x.get('type')}),
+            'maisons': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('maisons', []) if x.get('type')}),
             'fichiers': sorted(r for r in fichiers() if r.endswith('.json') and '/' not in r)}
 
 
@@ -669,9 +671,36 @@ def atelier_api(quoi, d):
         return atelier_restaurer(d.get('chemin'), d.get('id'))
     if quoi == 'release':          # « remettre comme dans la Release »
         contenu_restaurer(d.get('chemin')); return {'ok': 1}
+    if quoi == 'carte_nouvelle':
+        return carte_nouvelle(d)
     if quoi == 'animone_nouveau':
         return animone_nouveau(d)
     raise MajErreur('introuvable')
+
+
+def carte_nouvelle(d):
+    """Une nouvelle carte (vide, ou copiée d'une autre), ajoutée à cartes/liste.json."""
+    i = str(d.get('id', '')).strip().lower()
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,40}', i):
+        raise MajErreur('Identifiant : des lettres sans accent, des chiffres et des tirets.')
+    if os.path.exists(os.path.join(RACINE, 'cartes', i + '.json')):
+        raise MajErreur('Cette carte existe déjà.')
+    nom = str(d.get('nom') or i)[:60]; inter = bool(d.get('interieur'))
+    if d.get('depuis'):
+        c = json.load(open(chemin_contenu('cartes/%s.json' % d['depuis'])[1], encoding='utf-8'))
+        c['nom'] = nom; inter = bool(c.get('interieur'))
+    else:
+        L, H = int(_nombre(d.get('largeur'), 6, 80, 20)), int(_nombre(d.get('hauteur'), 6, 80, 20))
+        c = {'nom': nom, 'largeur': L, 'hauteur': H, 'sol': [('a' if inter else '.') * L for _ in range(H)],
+             'hauteurs': [''.join('2' if (x in (0, L - 1) or y in (0, H - 1)) and not inter else '1' for x in range(L)) for y in range(H)],
+             'decor': [], 'decors': {}, 'maisons': [], 'entrees': [], 'habitants': [], 'passages': [], 'ambiance': 'interieur' if inter else 'jour',
+             'taux': 0 if inter else 12, 'rencontres': [], 'depart': [L // 2, H // 2]}
+        if inter:
+            c['interieur'] = True; c['mur'] = '#efe0c4'
+    atelier_ecrire('cartes/%s.json' % i, c, quoi='créée')
+    liste = json.load(open(os.path.join(RACINE, 'cartes', 'liste.json'), encoding='utf-8'))
+    atelier_ecrire('cartes/liste.json', liste + [{'id': i, 'nom': nom, 'interieur': inter}], quoi='+ ' + i)
+    return {'ok': 1, 'id': i}
 
 
 def animone_nouveau(d):

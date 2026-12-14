@@ -73,7 +73,7 @@ async function onglet(nom) {
   if (aChanger().length && nom !== ongletCourant && !confirm('Des changements ne sont pas enregistrés. Les oublier ?')) { location.hash = ongletCourant; return; }
   for (const c in OUVERTS) delete OUVERTS[c];
   avantEnregistrer = apresEnregistrer = null; majEtat();
-  ongletCourant = nom; location.hash = nom;
+  ongletCourant = nom; if (location.hash.slice(1).split('/')[0] !== nom) location.hash = nom;
   document.querySelectorAll('.nav button[data-o]').forEach(b => b.classList.toggle('actif', b.dataset.o === nom));
   $('nav').classList.remove('ouvert');
   const z = $('page'); z.innerHTML = '<p class="aide">Chargement…</p>';
@@ -105,7 +105,7 @@ async function demarrer() {
     document.querySelectorAll('.nav button[data-o]').forEach(b => { b.style.display = !t || b.textContent.toLowerCase().includes(t) ? '' : 'none'; }); };
   document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (aChanger().length) enregistrer(); } });
   window.addEventListener('beforeunload', e => { if (aChanger().length) { e.preventDefault(); e.returnValue = ''; } });
-  window.addEventListener('hashchange', () => { const x = location.hash.slice(1); if (x !== ongletCourant) onglet(x); });
+  window.addEventListener('hashchange', () => { const x = location.hash.slice(1).split('/')[0]; if (x !== ongletCourant) onglet(x); });
   try { await chargerIndex(); } catch (e) { if (e.message === 'Connexion demandée.') return; dire(e.message, false); }
   onglet(location.hash.slice(1) || 'accueil');
 }
