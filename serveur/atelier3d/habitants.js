@@ -5,9 +5,9 @@
    L'apparence est le texte de lookTexte() de source/apparence.h : « cheveux:courts:6b3b1f,haut:robe:e5544b,bas:-:3d4f7a,… »
    (« - » = aucune pièce). Le jeu la lit dans pnjApparence(). L'aperçu dessine le personnage comme persoConstruire(). */
 'use strict';
-const HAB_PARTIES = ['peau', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire'];
-const HAB_NOMS = {peau: 'Peau', cheveux: 'Coiffure', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
-const HAB_AUCUN = {bas: 1, chapeau: 1, accessoire: 1};
+const HAB_PARTIES = ['peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire'];
+const HAB_NOMS = {peau: 'Peau', visage: 'Visage', yeux: 'Yeux', nez: 'Nez', joues: 'Joues', cheveux: 'Coiffure', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
+const HAB_AUCUN = {bas: 1, chapeau: 1, accessoire: 1, nez: 1, joues: 1};
 
 // ---------------------------------------------------------------- l'apparence : texte <-> objet {partie: {piece, coul}}
 function habLire(t) {
@@ -53,7 +53,7 @@ function habTriangles(formes) {
       const a = m([-1, -1, 1]), b = m([1, -1, 1]), h = m([0, 1, 1]), a2 = m([-1, -1, -1]), b2 = m([1, -1, -1]), h2 = m([0, 1, -1]);
       tri(a, b, h); tri(b2, a2, h2); tri(a2, a, h); tri(a2, h, h2); tri(b, b2, h2); tri(b, h2, h); tri(a, a2, b2); tri(a, b2, b);
     } else {
-      const sp = (t, p) => m([Math.sin(t) * Math.sin(p), Math.cos(t), Math.sin(t) * Math.cos(p)]), L = 8, S = 12;
+      const sp = (t, p) => m([Math.sin(t) * Math.sin(p), Math.cos(t), Math.sin(t) * Math.cos(p)]), L = f.lat || 8, S = f.seg || 12;
       for (let j = 0; j < L; j++) for (let i = 0; i < S; i++) {
         const t0 = Math.PI * j / L, t1 = Math.PI * (j + 1) / L, p0 = 2 * Math.PI * i / S, p1 = 2 * Math.PI * (i + 1) / S;
         const a = sp(t0, p0), b = sp(t1, p0), d = sp(t1, p1), e = sp(t0, p1);
@@ -62,6 +62,54 @@ function habTriangles(formes) {
     }
   }
   return T;
+}
+
+// ---------------------------------------------------------------- l'apparence vue (comme lookPiece / lookCoul / persoConstruire de apparence.h)
+// AP = le JSON de apparence3d.json ; l = {partie: {piece, coul}} (habLire). Aussi pour la vue 3D des cartes (carte3d.js).
+function habPiece(AP, l, k) {
+  const PIECES = AP.pieces || [], DEPART = AP.depart || {}, p = (l[k] || {}).piece || '';
+  if (k === 'peau') return null;
+  if (p === '-') return HAB_AUCUN[k] ? null : PIECES.find(x => x.id === DEPART[k]) || null;
+  return PIECES.find(x => x.id === p && x.partie === k) || (HAB_AUCUN[k] && !DEPART[k] ? null : PIECES.find(x => x.id === DEPART[k]) || null);
+}
+function habCoul(AP, l, k) { return (l[k] || {}).coul || ((AP.couleurs || {})[k] || ['#888888'])[0]; }
+// le corps de base d'avant (s'il n'y a pas de pièce « corps » dans apparence3d.json) ; la tête, les yeux et les joues s'il n'y a pas de visage
+const HAB_CORPS_ANCIEN = [
+  {forme: 'cylindre', pos: [0, .5, 0], taille: [1, .42, 1], bas: .21, haut: .15, seg: 10, couleur: 'haut'},
+  {forme: 'sphere', pos: [.22, .55, 0], taille: [.07, .14, .07], couleur: 'haut', miroir: true},
+  {forme: 'sphere', pos: [.23, .41, 0], taille: [.06, .06, .06], couleur: 'peau', miroir: true},
+  {forme: 'cylindre', pos: [0, .74, 0], taille: [1, .08, 1], bas: .08, haut: .08, couleur: 'peau'},
+  {forme: 'cylindre', pos: [0, -.15, 0], taille: [1, .3, 1], bas: .06, haut: .06, couleur: 'peau', jambe: true}];
+const HAB_VISAGE_ANCIEN = [
+  {forme: 'sphere', pos: [0, .98, 0], taille: [.3, .29, .29], seg: 14, lat: 10, couleur: 'peau'},
+  {forme: 'sphere', pos: [.1, .96, .265], taille: [.042, .055, .03], couleur: '#2a1d16', miroir: true},
+  {forme: 'sphere', pos: [.17, .89, .24], taille: [.045, .03, .02], couleur: '#f2a0a0', miroir: true}];
+function habFormes(AP, l) {
+  const PIECES = AP.pieces || [], out = [];
+  const teinte = (c, k) => {
+    if (c && c[0] === '#') return c;
+    const t = habCoul(AP, l, k);
+    if (c === 'teinte') return t;
+    const v = habRGB(t), hx = a => '#' + a.map(x => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, '0')).join('');
+    if (c === 'teinte-sombre') return hx(v.map(x => x * .68));
+    if (c === 'teinte-claire') return hx(v.map(x => x + (1 - x) * .45));
+    if (HAB_PARTIES.includes(c)) return habCoul(AP, l, c);
+    return '#888888';
+  };
+  const poser = (formes, k) => {
+    for (const s of formes || []) for (const m of s.miroir ? [1, -1] : [1]) {
+      const g = Object.assign({}, s, {couleur: teinte(s.couleur, k), pos: (s.pos || [0, 0, 0]).slice(), rot: (s.rot || [0, 0, 0]).slice()});
+      delete g.miroir;
+      if (m < 0) { g.pos[0] = -g.pos[0]; g.rot[1] = -g.rot[1]; g.rot[2] = -g.rot[2]; }
+      if (s.jambe) for (const c of [1, -1]) out.push(Object.assign({}, g, {pos: [g.pos[0] + c * .09, g.pos[1] + .32, g.pos[2]]}));
+      else out.push(g);
+    }
+  };
+  const corps = PIECES.find(x => x.partie === 'corps');
+  poser(corps ? corps.formes : HAB_CORPS_ANCIEN, 'peau');
+  if (!PIECES.some(x => x.partie === 'visage')) poser(HAB_VISAGE_ANCIEN, 'peau');
+  for (const k of HAB_PARTIES.slice(1)) { const p = habPiece(AP, l, k); if (p) poser(p.formes, k); }
+  return out;
 }
 
 PAGES.habitants = async z => {
@@ -85,44 +133,7 @@ PAGES.habitants = async z => {
     if (t) return habLire(t);
     return {cheveux: {piece: '', coul: h.cheveux}, haut: {piece: '', coul: h.habit}};
   }
-  // la pièce et la couleur vues (comme lookPiece / lookCoul de apparence.h)
-  const piece = (l, k) => { const p = (l[k] || {}).piece || ''; if (p === '-') return HAB_AUCUN[k] ? null : PIECES.find(x => x.id === DEPART[k]);
-    return PIECES.find(x => x.id === p && x.partie === k) || (HAB_AUCUN[k] && !DEPART[k] ? null : PIECES.find(x => x.id === DEPART[k]) || null); };
-  const coul = (l, k) => (l[k] || {}).coul || (COUL[k] || ['#888888'])[0];
-  function formesDe(l) {
-    const peau = coul(l, 'peau'), habit = coul(l, 'haut');
-    const f = [
-      {forme: 'cylindre', pos: [0, .5, 0], taille: [1, .42, 1], bas: .21, haut: .15, seg: 10, couleur: habit},
-      {forme: 'sphere', pos: [.22, .55, 0], taille: [.07, .14, .07], couleur: habit}, {forme: 'sphere', pos: [-.22, .55, 0], taille: [.07, .14, .07], couleur: habit},
-      {forme: 'sphere', pos: [.23, .41, 0], taille: [.06, .06, .06], couleur: peau}, {forme: 'sphere', pos: [-.23, .41, 0], taille: [.06, .06, .06], couleur: peau},
-      {forme: 'cylindre', pos: [0, .74, 0], taille: [1, .08, 1], bas: .08, haut: .08, couleur: peau},
-      {forme: 'sphere', pos: [0, .98, 0], taille: [.3, .29, .29], couleur: peau}];
-    for (const s of [-1, 1]) {
-      f.push({forme: 'sphere', pos: [s * .1, .96, .265], taille: [.042, .055, .03], couleur: '#2a1d16'});
-      f.push({forme: 'sphere', pos: [s * .17, .89, .24], taille: [.045, .03, .02], couleur: '#f2a0a0'});
-      f.push({forme: 'cylindre', pos: [s * .09, .32 - .15, 0], taille: [1, .3, 1], bas: .06, haut: .06, couleur: peau});
-    }
-    const teinte = (c, k) => {
-      if (c && c[0] === '#') return c;
-      const t = coul(l, k);
-      if (c === 'teinte') return t;
-      const v = habRGB(t), hx = a => '#' + a.map(x => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, '0')).join('');
-      if (c === 'teinte-sombre') return hx(v.map(x => x * .68));
-      if (c === 'teinte-claire') return hx(v.map(x => x + (1 - x) * .45));
-      if (HAB_PARTIES.includes(c)) return coul(l, c);
-      return '#888888';
-    };
-    for (const k of HAB_PARTIES.slice(1)) {
-      const p = piece(l, k); if (!p) continue;
-      for (const s of p.formes || []) for (const m of s.miroir ? [1, -1] : [1]) {
-        const g = Object.assign({}, s, {couleur: teinte(s.couleur, k), pos: (s.pos || [0, 0, 0]).slice(), rot: (s.rot || [0, 0, 0]).slice()});
-        if (m < 0) { g.pos[0] = -g.pos[0]; g.rot[1] = -g.rot[1]; g.rot[2] = -g.rot[2]; }
-        if (s.jambe) for (const c of [1, -1]) f.push(Object.assign({}, g, {pos: [g.pos[0] + c * .09, g.pos[1] + .32, g.pos[2]]}));
-        else f.push(g);
-      }
-    }
-    return f;
-  }
+  const piece = (l, k) => habPiece(AP, l, k), coul = (l, k) => habCoul(AP, l, k), formesDe = l => habFormes(AP, l);
 
   // ---------------------------------------------------------------- l'aperçu WebGL
   const cv = el('canvas', {style: 'width:100%;height:440px;display:block;border-radius:.6em;background:#fffaf0;touch-action:none;cursor:grab'});
