@@ -11,7 +11,7 @@ static void jetonsGagner(int n, char *msg, size_t cap); static int btqJetons(int
    - les missions (contenu/missions.json, copié par tools/copier_histoire.py) : le tableau de Bourg-Trèfle (objet « missions »
      des cartes, HB_MISSIONS) propose chaque jour 3 missions et chaque semaine 3 plus longues ; on y prend la récompense ;
    - les médailles (contenu/succes.json) : vérifiées chaque seconde dans le monde (succesVerifier) ; récompense, pièces, titre.
-     Menu → Vie au village → Médailles. (Les tenues de la garde-robe d'Animone 2D n'existent pas encore en 3D.)
+     Menu → Vie au village → Médailles. Une médaille peut donner une tenue (« tenue », apparence.h : la garde-robe).
    Sauvegarde : « stats », « compteurs », « missions », « titre », comme Animone 2D. */
 #pragma once
 
@@ -215,7 +215,7 @@ static void missionsCarte(void) {
 enum { SU_PRIS = MI_N, SU_ZONES, SU_GARDIENS, SU_MISSIONS, SU_NIVEAU, SU_DRAPEAU, SU_COMPTEUR, SU_BADGES, SU_VUS, SU_ARGENT, SU_N };
 static const char *SU_NOMS[SU_N] = {"attraper", "vaincre", "recolter", "pecher", "cuisiner", "marcher", "calin", "jouer", "fabriquer", "pris", "zones", "gardiens", "missions", "niveau", "drapeau", "compteur", "badges", "vus", "argent"};
 #define MAXSUCCES 80
-typedef struct { char id[28], nom[40], desc[100], cible[40], recompense[40], titre[40]; int sorte, but, argent; } Succes;
+typedef struct { char id[28], nom[40], desc[100], cible[40], recompense[40], titre[40], tenue[40]; int sorte, but, argent; } Succes;   /* tenue : « chapeau:Couronne » (apparence.h) */
 static Succes SU[MAXSUCCES]; static int nsu = -1;
 static void succesCharger(void) {
     if (nsu >= 0) return;
@@ -224,7 +224,7 @@ static void succesCharger(void) {
         Succes *s = &SU[nsu]; memset(s, 0, sizeof *s);
         snprintf(s->id, sizeof s->id, "%s", jstr(it, "id", "")); snprintf(s->nom, sizeof s->nom, "%s", jstr(it, "nom", s->id));
         snprintf(s->desc, sizeof s->desc, "%s", jstr(it, "description", "")); snprintf(s->cible, sizeof s->cible, "%s", jstr(it, "cible", ""));
-        snprintf(s->recompense, sizeof s->recompense, "%s", jstr(it, "recompense", "")); snprintf(s->titre, sizeof s->titre, "%s", jstr(it, "titre", ""));
+        snprintf(s->recompense, sizeof s->recompense, "%s", jstr(it, "recompense", "")); snprintf(s->titre, sizeof s->titre, "%s", jstr(it, "titre", "")); snprintf(s->tenue, sizeof s->tenue, "%s", jstr(it, "tenue", ""));
         s->sorte = -1; for (int k = 0; k < SU_N; k++) if (!strcmp(jstr(it, "sorte", ""), SU_NOMS[k])) s->sorte = k;
         s->but = (int)jnum(it, "but", 1); if (s->but < 1) s->but = 1; s->argent = (int)jnum(it, "argent", 0);
         if (s->id[0] && s->sorte >= 0) nsu++; }
@@ -257,7 +257,9 @@ static void succesVerifier(void) {
         if (s->recompense[0]) { char id[40]; int q = lireDon(s->recompense, id, sizeof id); if (objetDe(id)) sacAjouter(id, q); }
         if (s->argent > 0) P.argent += s->argent;
         if (s->titre[0]) { char tt[64]; snprintf(tt, sizeof tt, "titre:%s", s->titre); poserDrap(tt); }
+        int ti = s->tenue[0] ? apTenueDonner(s->tenue) : -1;       /* une tenue pour la garde-robe (apparence.h) */
         char b[200]; snprintf(b, sizeof b, s->titre[0] ? "Médaille « %s » ! Nouveau titre : %s" : "Médaille « %s » !", s->nom, s->titre);
+        if (ti >= 0) snprintf(b + strlen(b), sizeof b - strlen(b), " Nouvelle tenue : %s", APP[ti].nom);
         saisonGagner("succes", 1); infoBreve(b); sauvegarder(); return;
     }
 }
@@ -282,7 +284,8 @@ static void succesAide(int i, char *b, size_t n) {
     Succes *s = &SU[i]; size_t l = (size_t)snprintf(b, n, "%s", s->desc);
     if (s->recompense[0]) { char id[40]; int q = lireDon(s->recompense, id, sizeof id); if (objetDe(id)) l += (size_t)snprintf(b + l, n - l, " Récompense : %d x %s.", q, objetNom(id)); }
     if (s->argent > 0) l += (size_t)snprintf(b + l, n - l, " %d pièces.", s->argent);
-    if (s->titre[0]) snprintf(b + l, n - l, " Titre : %s.", s->titre);
+    if (s->titre[0]) l += (size_t)snprintf(b + l, n - l, " Titre : %s.", s->titre);
+    { int ti = s->tenue[0] ? apTenueTrouver(s->tenue) : -1; if (ti >= 0 && l < n) snprintf(b + l, n - l, " Tenue : %s.", APP[ti].nom); }
 }
 
 /* ---------------------------------------------------------------- la sauvegarde (comme Animone 2D) */

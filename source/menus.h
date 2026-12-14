@@ -119,7 +119,8 @@ static int ficheCarnet;
 static void carnetDessiner(const Mon *m, float x, float y, float w);   /* vivant.h */
 static void ficheCarnetBouton(float *x, float *y, float *w, float *h);   /* menus2d.h : sous la fiche, à droite */
 enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER, MN_CARTES, MN_DUO,
-       MN_VIVANT, MN_COMPET, MN_BADGES, MN_COLLEC, MN_SUCCES, MN_ALBUM };
+       MN_VIVANT, MN_COMPET, MN_BADGES, MN_COLLEC, MN_SUCCES, MN_ALBUM, MN_APPARENCE };
+static void grOuvrir(void); static int grLignes(void); static void grPageMaj(int retour); static void grPageDessiner(void);   /* garde_robe.h : Mon apparence */
 static int duoMenuVisible(void); static void duoOuvrir(void); static int duoLignes(void); static void duoPageMaj(int retour); static void duoPageDessiner(void);   /* multi.h */
 static void multiRejoindre(int i); static int multiRejoignable(int i);
 static int decorPossible(void); static void decorOuvrir(void);   /* maison.h */
@@ -135,7 +136,7 @@ static int menuOngletListe(int t, int *l) {
         if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
         if (EN_LIGNE) l[n++] = MN_QUIJOUE;
     } else if (t == 1) { l[n++] = MN_DEX; l[n++] = MN_BADGES; l[n++] = MN_COLLEC; l[n++] = MN_CARTES; l[n++] = MN_SUCCES; l[n++] = MN_ALBUM; }
-    else { l[n++] = MN_SAUVER; l[n++] = MN_OPTIONS; if (duoMenuVisible()) l[n++] = MN_DUO; }
+    else { l[n++] = MN_SAUVER; l[n++] = MN_APPARENCE; l[n++] = MN_OPTIONS; if (duoMenuVisible()) l[n++] = MN_DUO; }
     return n;
 }
 /* tout ce que propose le menu (la barre puis les onglets) : MN.sel est une ligne de cette liste (pour revenir au menu, et les essais) */
@@ -146,7 +147,7 @@ static int menuListe(int *l) {
 }
 static int menuIdx(int quoi) { int l[24], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux"};
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux", "Aventures", "Compétences", "Badges", "Collections", "Succès", "Album photo", "Mon apparence"};
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
@@ -216,6 +217,7 @@ static int pageLignes(void) {
     case PG_BADGES: histoireCharger(); return NBADGES;
     case PG_TOUCHES: return ACT_N + 1;
     case PG_NAS: return 1;
+    case PG_APPARENCE: return grLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
     default: return vieLignes();
     }
@@ -257,6 +259,7 @@ static void menuChoisir(int quoi) {
     case MN_QUIJOUE: pageOuvrir(PG_QUIJOUE); break;
     case MN_DUO: duoOuvrir(); break;
     case MN_OPTIONS: pageOuvrir(PG_OPTIONS); break;
+    case MN_APPARENCE: grOuvrir(); break;               /* coiffure, vêtements, chaussures, chapeau, accessoire, couleurs (garde_robe.h) */
     case MN_SAUVER: P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); MN.page = PG_AUCUNE; break;
     case MN_VIVANT: pageOuvrir(PG_AVENTURES); break;                        /* le monde vivant (vivant.h) */
     case MN_COMPET: compter("ouvrir-competences", 1); pageOuvrir(PG_COMPET); break;
@@ -317,7 +320,7 @@ static void menusMaj(float dt) {
         if (grille) { for (int k = 0; k < col * 4; k++) { float bx, by, bw, bh; dexCase(k, &bx, &by, &bw, &bh); if (touche(bx, by, bw, bh)) touchee = MN.premier + k; } }
         else for (int k = 0; k < LIGNES_VUES; k++) if (touche(lx, ly + k * (lh + 6 * ECH), lw, lh)) touchee = MN.premier + k;
         /* une ligne : on la choisit et on l'ouvre ; dans les options (et l'Animodex), un premier toucher la choisit, un deuxième la change */
-        if (touchee >= 0 && touchee < n) { if (touchee == MN.sel || (!grille && MN.page != PG_OPTIONS)) IN.a = 1; MN.sel = touchee; }
+        if (touchee >= 0 && touchee < n) { if (touchee == MN.sel || (!grille && MN.page != PG_OPTIONS && MN.page != PG_APPARENCE)) IN.a = 1; MN.sel = touchee; }
         else if (IN.tx < 60 * ECH || IN.tx > ECR_L - 60 * ECH || IN.ty < 40 * ECH || IN.ty > ECR_H - 40 * ECH) retour = 1;   /* en dehors du panneau */
     }
     if (MN.page == PG_CARTE) { carteMondeMaj(dt); return; }
@@ -408,6 +411,7 @@ static void menusMaj(float dt) {
     case PG_GUIDE: guidePageMaj(retour); return;
     case PG_TOUCHES: touchesPageMaj(retour); return;
     case PG_NAS: nasPageMaj(retour); return;
+    case PG_APPARENCE: grPageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -514,6 +518,7 @@ static void menusDessiner(void) {
     case PG_GUIDE: guidePageDessiner(); break;
     case PG_TOUCHES: touchesPageDessiner(); break;
     case PG_NAS: nasPageDessiner(); break;
+    case PG_APPARENCE: grPageDessiner(); break;
     case PG_VOYAGE: {
         cadre("Voyage rapide");
         int n = nbVoyages();

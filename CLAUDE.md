@@ -163,6 +163,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Sac : poches `SAC_CATS` (`sacCat`, `sacCatDe`, `sacOngletsMaj` ; MN.sel reste la ligne du sac), capture `32b-sac-soins`.
   `ecran2d.h` a le thème (`theme.json`) et l'habillage pixel art (`duel/habillage-ui.png`) d'Animone 2D, copiés par `copier_histoire.py`.
   PG_VIE n'est plus une page : `menuDepuisVie` renvoie au menu ; Saison et Titres : L/R depuis Succès ; NG+ dans les options.
+- Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
+  `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
+  la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
+  par `apTenueDonner` (médailles, couture de vie.h) ou achat) et `source/garde_robe.h` (après menus2d.h : page `PG_APPARENCE`, menu
+  `MN_APPARENCE`). Admin → Personnages 3D : `serveur/personnages3d.js`, `/api/admin/apparence*`. Étape 66 du scénario.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

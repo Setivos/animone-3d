@@ -150,14 +150,14 @@ static int menuIco(int m) {
     case MN_CARTE: return UI_CARTE; case MN_MONTURE: return UI_MONTURE; case MN_QUIJOUE: return UI_JOUEURS; case MN_SAUVER: return UI_SAUVER;
     case MN_OPTIONS: return UI_OPTIONS; case MN_DECORER: return UI_DECORER; case MN_ALBUM: return UI_ALBUM; case MN_SUCCES: return UI_SUCCES;
     case MN_BADGES: return UI_BADGES; case MN_COLLEC: return UI_ALBUM; case MN_COMPET: return UI_ETABLI; case MN_CARTES: return UI_MINIJEU;
-    case MN_VIVANT: return UI_CARTE; case MN_DUO: return UI_EQUIPE; default: return -1; }
+    case MN_VIVANT: return UI_CARTE; case MN_DUO: return UI_EQUIPE; case MN_APPARENCE: return UI_COEUR; default: return -1; }
 }
 static Col menuCoul(int m) {
     int c = 7;
     switch (m) { case MN_EQUIPE: c = 0; break; case MN_SAC: c = 1; break; case MN_DEX: c = 2; break; case MN_CARNET: c = 3; break; case MN_CARTE: c = 4; break;
     case MN_MONTURE: c = 5; break; case MN_QUIJOUE: c = 4; break; case MN_SAUVER: c = 5; break; case MN_OPTIONS: c = 6; break; case MN_DECORER: c = 3; break;
     case MN_ALBUM: c = 2; break; case MN_SUCCES: c = 1; break; case MN_BADGES: c = 6; break; case MN_COLLEC: c = 2; break; case MN_COMPET: c = 3; break;
-    case MN_CARTES: c = 1; break; case MN_VIVANT: c = 5; break; case MN_DUO: c = 2; break; }
+    case MN_CARTES: c = 1; break; case MN_VIVANT: c = 5; break; case MN_DUO: c = 2; break; case MN_APPARENCE: c = 4; break; }
     return THEME.menu[c & 7];
 }
 static void menuPrincipalMaj(void) {

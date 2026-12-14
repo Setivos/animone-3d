@@ -1,0 +1,282 @@
+// L'éditeur des personnages 3D (page d'admin → Personnages 3D, demande de steve 2026-12-14).
+// L'apparence du héros : contenu/apparence3d.json, lu par source/apparence.h. Une pièce (coiffure, haut, bas, chaussures, chapeau,
+// accessoire) = des formes simples comme les meubles, + « jambe » (sur chaque jambe, repère de la hanche) ; la couleur d'une forme
+// peut être « teinte » (la couleur que choisit le joueur pour cette partie), « teinte-sombre », « teinte-claire » ou une autre partie.
+// L'aperçu dessine le héros entier (le corps de base de persoConstruire(), les pièces essayées) avec formesTriangles() de modeles3d.js.
+'use strict';
+const PJ = {liste: [], couleurs: {}, depart: {}, parties: [], jetons: [], version: '', fiche: null, formes: [], sel: -1, hist: [], futur: [], change: false,
+            essai: {}, coul: {}, yaw: 0.5, pitch: 0.2, dist: 3.2, cible: [0, 0.62, 0], gl: null, filtre: ''};
+const PJ_NOMS = {peau: 'Peau', cheveux: 'Coiffure', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
+const PJ_AUCUN = {bas: 1, chapeau: 1, accessoire: 1};
+
+// ---------------------------------------------------------------- les couleurs, comme apCouleur() de source/apparence.h
+function pjHex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, '0')).join(''); }
+function pjCouleur(c, partie) {
+  if (c && c[0] === '#') return c;
+  const t = k => PJ.coul[k] || ((PJ.couleurs[k] || [])[0]) || '#888888';
+  if (c === 'teinte') return t(partie);
+  if (c === 'teinte-sombre') return pjHex(hexRGB(t(partie)).map(v => v * 0.68));
+  if (c === 'teinte-claire') return pjHex(hexRGB(t(partie)).map(v => v + (1 - v) * 0.45));
+  if (PJ.parties.includes(c)) return t(c);
+  return '#888888';
+}
+// les formes d'une pièce, prêtes à dessiner : miroirs faits, couleurs trouvées, celles de la jambe posées sur les deux hanches
+function pjConcret(formes, partie, selIdx) {
+  const out = [];
+  formes.forEach((f, i) => {
+    let col = pjCouleur(f.couleur, partie);
+    if (i === selIdx) col = pjHex(hexRGB(col).map(v => v * 0.55 + 0.45));
+    const copies = f.miroir ? [1, -1] : [1];
+    for (const m of copies) {
+      const g = Object.assign({}, f, {couleur: col, pos: (f.pos || [0, 0, 0]).slice(), rot: (f.rot || [0, 0, 0]).slice()}); delete g.miroir;
+      if (m < 0) { g.pos[0] = -g.pos[0]; g.rot[1] = -g.rot[1]; g.rot[2] = -g.rot[2]; }
+      if (f.jambe) for (const s of [1, -1]) { const h = Object.assign({}, g, {pos: [g.pos[0] + s * 0.09, g.pos[1] + 0.32, g.pos[2]]}); out.push(h); }
+      else out.push(g);
+    }
+  });
+  return out;
+}
+// le corps de base (persoConstruire)
+function pjCorps() {
+  const peau = pjCouleur('peau'), habit = pjCouleur('haut');
+  const f = [
+    {forme: 'cylindre', pos: [0, .5, 0], taille: [1, .42, 1], bas: .21, haut: .15, couleur: habit},
+    {forme: 'sphere', pos: [.22, .55, 0], taille: [.07, .14, .07], couleur: habit}, {forme: 'sphere', pos: [-.22, .55, 0], taille: [.07, .14, .07], couleur: habit},
+    {forme: 'sphere', pos: [.23, .41, 0], taille: [.06, .06, .06], couleur: peau}, {forme: 'sphere', pos: [-.23, .41, 0], taille: [.06, .06, .06], couleur: peau},
+    {forme: 'cylindre', pos: [0, .74, 0], taille: [1, .08, 1], bas: .08, haut: .08, couleur: peau},
+    {forme: 'sphere', pos: [0, .98, 0], taille: [.3, .29, .29], couleur: peau}];
+  for (const s of [-1, 1]) {
+    f.push({forme: 'sphere', pos: [s * .1, .96, .265], taille: [.042, .055, .03], couleur: '#2a1d16'});
+    f.push({forme: 'sphere', pos: [s * .17, .89, .24], taille: [.045, .03, .02], couleur: '#f2a0a0'});
+    f.push({forme: 'cylindre', pos: [s * .09, .32 - .15, 0], taille: [1, .3, 1], bas: .06, haut: .06, couleur: peau});
+  }
+  return f;
+}
+
+// ---------------------------------------------------------------- WebGL (comme meubles3d.js)
+function pjGlInit(cv) {
+  const gl = cv.getContext('webgl', {preserveDrawingBuffer: true, antialias: true});
+  if (!gl) { cv.replaceWith(Object.assign(document.createElement('p'), {textContent: 'Ce navigateur ne sait pas faire de WebGL : pas d\'aperçu.'})); return; }
+  const vs = 'attribute vec3 p; attribute vec3 n; attribute vec3 c; uniform mat4 mvp; varying vec3 vc;' +
+             'void main(){ vec3 l = normalize(vec3(0.4, 0.8, 0.6)); float d = max(dot(normalize(n), l), 0.0);' +
+             ' vc = c * (0.45 + 0.6 * d); gl_Position = mvp * vec4(p, 1.0); }';
+  const fs = 'precision mediump float; varying vec3 vc; void main(){ gl_FragColor = vec4(min(vc, 1.0), 1.0); }';
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  PJ.gl = gl; PJ.prog = pr; PJ.buf = gl.createBuffer(); PJ.sol = gl.createBuffer();
+  const s = [];
+  for (let i = -4; i < 4; i++) for (let j = -4; j < 4; j++) {
+    const c = (i + j) & 1 ? [.9, .87, .8] : [.84, .8, .72], a = i * .25, b = j * .25;
+    for (const [x, z] of [[a, b], [a, b + .25], [a + .25, b + .25], [a, b], [a + .25, b + .25], [a + .25, b]]) s.push(x, 0, z, 0, 1, 0, ...c);
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, PJ.sol); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s), gl.STATIC_DRAW); PJ.nsol = s.length / 9;
+}
+function pjGlMaj() {
+  if (!PJ.gl) return;
+  let vue = pjCorps();
+  const cur = PJ.fiche && PJ.fiche.partie;
+  for (const k of PJ.parties) {
+    if (k === 'peau') continue;
+    if (k === cur) { vue = vue.concat(pjConcret(PJ.formes, k, PJ.sel)); continue; }
+    const id = PJ.essai[k]; const p = id && PJ.cache[id];
+    if (p) vue = vue.concat(pjConcret(p.formes || [], k, -1));
+  }
+  const T = formesTriangles(vue, -1, false), v = new Float32Array(T.length * 27); let k = 0;
+  for (const [a, b, c, col] of T) {
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    for (const p of [a, b, c]) { v.set(p, k); v.set(n, k + 3); v.set(col, k + 6); k += 9; }
+  }
+  PJ.gl.bindBuffer(PJ.gl.ARRAY_BUFFER, PJ.buf); PJ.gl.bufferData(PJ.gl.ARRAY_BUFFER, v, PJ.gl.DYNAMIC_DRAW); PJ.n = T.length * 3;
+  $('pj-tris').textContent = T.length + ' triangles (héros entier)';
+  pjGlDessiner();
+}
+function pjGlDessiner() {
+  const gl = PJ.gl; if (!gl) return;
+  const cv = gl.canvas; cv.width = cv.clientWidth || 600; cv.height = cv.clientHeight || 480;
+  gl.viewport(0, 0, cv.width, cv.height); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.clearColor(1, 0.98, 0.94, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const c = PJ.cible, oeil = [c[0] + Math.sin(PJ.yaw) * Math.cos(PJ.pitch) * PJ.dist, c[1] + Math.sin(PJ.pitch) * PJ.dist, c[2] + Math.cos(PJ.yaw) * Math.cos(PJ.pitch) * PJ.dist];
+  const vp = mmul(perspective(0.75, cv.width / cv.height, 0.05, 50), regarder(oeil, c));
+  gl.useProgram(PJ.prog); gl.uniformMatrix4fv(gl.getUniformLocation(PJ.prog, 'mvp'), false, vp);
+  const lier = buf => { gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    for (const [nom, off] of [['p', 0], ['n', 12], ['c', 24]]) { const l = gl.getAttribLocation(PJ.prog, nom); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, off); } };
+  lier(PJ.sol); gl.drawArrays(gl.TRIANGLES, 0, PJ.nsol);
+  lier(PJ.buf); gl.drawArrays(gl.TRIANGLES, 0, PJ.n);
+}
+function pjSouris(cv) {
+  let bas = null;
+  cv.onpointerdown = e => { bas = {x: e.clientX, y: e.clientY, yaw: PJ.yaw, pitch: PJ.pitch, pan: e.button === 2 || e.shiftKey, c: PJ.cible.slice()}; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => { if (!bas) return; const dx = e.clientX - bas.x, dy = e.clientY - bas.y;
+    if (bas.pan) { const k = PJ.dist / 500; PJ.cible = [bas.c[0] - Math.cos(PJ.yaw) * dx * k, bas.c[1] + dy * k, bas.c[2] + Math.sin(PJ.yaw) * dx * k]; }
+    else { PJ.yaw = bas.yaw - dx * 0.01; PJ.pitch = Math.max(-1.4, Math.min(1.4, bas.pitch + dy * 0.01)); }
+    pjGlDessiner(); };
+  cv.onpointerup = () => { bas = null; };
+  cv.oncontextmenu = e => e.preventDefault();
+  cv.onwheel = e => { e.preventDefault(); PJ.dist = Math.max(0.6, Math.min(10, PJ.dist * (e.deltaY > 0 ? 1.1 : 0.9))); pjGlDessiner(); };
+}
+
+// ---------------------------------------------------------------- annuler / refaire
+function pjMemo() { PJ.hist.push(JSON.stringify(PJ.formes)); if (PJ.hist.length > 200) PJ.hist.shift(); PJ.futur = []; PJ.change = true; pjEtat(); }
+function pjAnnuler() { if (!PJ.hist.length) return; PJ.futur.push(JSON.stringify(PJ.formes)); PJ.formes = JSON.parse(PJ.hist.pop()); PJ.sel = Math.min(PJ.sel, PJ.formes.length - 1); pjTout(); }
+function pjRefaire() { if (!PJ.futur.length) return; PJ.hist.push(JSON.stringify(PJ.formes)); PJ.formes = JSON.parse(PJ.futur.pop()); pjTout(); }
+function pjEtat() { $('pj-annuler').disabled = !PJ.hist.length; $('pj-refaire').disabled = !PJ.futur.length; $('pj-etat').textContent = PJ.change ? 'Pas encore enregistré' : ''; }
+
+// ---------------------------------------------------------------- la liste des pièces, l'essayage
+const PJ_ETATS = {release: '', change: ' ✎', ajoute: ' ★'};
+async function personnagesCharger(garder) {
+  if (!PJ.gl) { pjGlInit($('pj-vue')); pjSouris($('pj-vue')); }
+  const d = await api('apparence', {});
+  Object.assign(PJ, {liste: d.pieces, couleurs: d.couleurs, depart: d.depart, parties: d.parties, jetons: d.jetons, version: d.version, FORMES: d.formes, succes: d.succes});
+  PJ.cache = PJ.cache || {};
+  for (const p of PJ.liste) if (!PJ.cache[p.id] || PJ.cache[p.id]._v !== d.version) PJ.cache[p.id] = null;
+  await Promise.all(PJ.liste.filter(p => !PJ.cache[p.id]).map(async p => { PJ.cache[p.id] = await api('apparence_piece', {id: p.id}); PJ.cache[p.id]._v = d.version; }));
+  for (const k of PJ.parties) { if (!(k in PJ.essai)) PJ.essai[k] = d.depart[k] || ''; if (!PJ.coul[k]) PJ.coul[k] = (d.couleurs[k] || ['#888888'])[0]; }
+  $('pj-n-partie').innerHTML = PJ.parties.filter(k => k !== 'peau').map(k => `<option value="${k}">${PJ_NOMS[k]}</option>`).join('');
+  $('pj-depuis').innerHTML = '<option value="">(une simple forme)</option>' + PJ.liste.map(p => `<option value="${esc(p.id)}">${esc(PJ_NOMS[p.partie] + ' · ' + p.nom)}</option>`).join('');
+  $('pj-succes').innerHTML = '<option value="">(aucune)</option>' + PJ.succes.map(s => `<option value="${esc(s.id)}">${esc(s.nom)} (${esc(s.id)})</option>`).join('');
+  pjListe(); pjEssai(); pjCouleurs();
+  const id = garder || (PJ.fiche && PJ.fiche.id);
+  if (id && PJ.liste.some(p => p.id === id)) await pjOuvrir(id, true);
+  else if (PJ.liste.length) await pjOuvrir(PJ.liste[0].id, true);
+}
+function pjListe() {
+  const f = PJ.filtre.toLowerCase();
+  $('pj-liste').innerHTML = PJ.parties.filter(k => k !== 'peau').map(k => `<optgroup label="${PJ_NOMS[k]}">` +
+    PJ.liste.filter(p => p.partie === k && (!f || p.nom.toLowerCase().includes(f) || p.id.includes(f)))
+      .map(p => `<option value="${esc(p.id)}"${PJ.fiche && PJ.fiche.id === p.id ? ' selected' : ''}>${esc(p.nom)}${p.verrou ? ' 🔒' : ''}${p.prix ? ' · ' + p.prix + ' p.' : ''}${PJ.depart[k] === p.id ? ' · départ' : ''}${PJ_ETATS[p.etat] || ''}</option>`).join('') +
+    '</optgroup>').join('');
+}
+// « Essayer avec » : la pièce et la couleur de chaque partie dans l'aperçu
+function pjEssai() {
+  $('pj-essai').innerHTML = PJ.parties.map(k => `<div class="m3-l"><b style="min-width:6.5em">${PJ_NOMS[k]}</b>` +
+    (k === 'peau' ? '' : `<select data-e="${k}"${PJ.fiche && PJ.fiche.partie === k ? ' disabled' : ''}>${PJ_AUCUN[k] ? '<option value="">(aucun)</option>' : ''}` +
+      PJ.liste.filter(p => p.partie === k).map(p => `<option value="${esc(p.id)}"${(PJ.fiche && PJ.fiche.partie === k ? PJ.fiche.id : PJ.essai[k]) === p.id ? ' selected' : ''}>${esc(p.nom)}</option>`).join('') + '</select>') +
+    `<span class="pj-pal">${(PJ.couleurs[k] || []).map(c => `<span class="pastille${c === PJ.coul[k] ? ' sel' : ''}" data-k="${k}" data-c="${c}" style="background:${c}" title="${c}"></span>`).join('')}</span></div>`).join('');
+  document.querySelectorAll('#pj-essai select').forEach(e => e.onchange = () => { PJ.essai[e.dataset.e] = e.value; pjGlMaj(); });
+  document.querySelectorAll('#pj-essai .pastille').forEach(e => e.onclick = () => { PJ.coul[e.dataset.k] = e.dataset.c; pjEssai(); pjGlMaj(); });
+}
+async function pjOuvrir(id, force) {
+  if (!force && PJ.change && !confirm('Les changements de ' + PJ.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) { pjListe(); return; }
+  const j = await api('apparence_piece', {id}), l = PJ.liste.find(p => p.id === id) || {};
+  PJ.fiche = j; PJ.formes = JSON.parse(JSON.stringify(j.formes || [])); PJ.sel = -1; PJ.hist = []; PJ.futur = []; PJ.change = false;
+  $('pj-titre').textContent = PJ_NOMS[j.partie] + ' · ' + j.nom + ' (' + j.id + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
+  $('pj-nom').value = j.nom || ''; $('pj-aussi').value = j.aussi || ''; $('pj-verrou').checked = !!j.verrou; $('pj-prix').value = j.prix || 0;
+  $('pj-succes').value = j.succes || ''; $('pj-remettre').disabled = l.etat !== 'change';
+  pjListe(); pjEssai(); pjTout();
+}
+
+// ---------------------------------------------------------------- les formes de la pièce
+function pjTout() { pjFormesListe(); pjFiche(); pjGlMaj(); pjEtat(); }
+function pjFormesListe() {
+  $('pj-formes').innerHTML = PJ.formes.map((s, i) => `<div class="m3-f${i === PJ.sel ? ' sel' : ''}" data-i="${i}">
+    <span class="pastille" style="background:${esc(pjCouleur(s.couleur, PJ.fiche.partie))}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.jambe ? ' · jambe' : ''}${s.miroir ? ' ×2' : ''}${s.couleur[0] === '#' ? '' : ' · ' + esc(s.couleur)}</span></div>`).join('');
+  document.querySelectorAll('#pj-formes .m3-f').forEach(e => e.onclick = () => { PJ.sel = +e.dataset.i === PJ.sel ? -1 : +e.dataset.i; pjFormesListe(); pjFiche(); pjGlMaj(); });
+  $('pj-nb').textContent = PJ.formes.length + ' formes';
+}
+function pjChamp3(nom, titre, v, pas, min, max) {
+  return `<div class="m3-l"><b>${titre}</b>` + ['x', 'y', 'z'].map((a, k) => `<label>${a}<input type="number" step="${pas}" min="${min}" max="${max}" data-c="${nom}" data-k="${k}" value="${(v || [0, 0, 0])[k]}">` +
+    `<input type="range" step="${pas}" min="${min}" max="${max}" data-c="${nom}" data-k="${k}" value="${(v || [0, 0, 0])[k]}"></label>`).join('') + '</div>';
+}
+function pjFiche() {
+  const s = PJ.formes[PJ.sel], z = $('pj-fiche');
+  if (!s) { z.innerHTML = '<p class="leg">Choisis une forme (elle s\'éclaire dans l\'aperçu), ou ajoutes-en une. Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1 (yeux à z = 0,27). « Sur la jambe » : la forme est posée sur chaque jambe, dans le repère de la hanche (y = 0 : la hanche, y = −0,35 : le sol).</p>'; return; }
+  const cyl = s.forme === 'cylindre' || s.forme === 'cone', perso = s.couleur[0] === '#';
+  z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="pj-forme">${PJ.FORMES.map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
+      <label><input type="checkbox" id="pj-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label>
+      <label><input type="checkbox" id="pj-jambe"${s.jambe ? ' checked' : ''}> sur la jambe</label></div>
+    <div class="m3-l"><b>Couleur</b><select id="pj-cmode">${PJ.jetons.map(t => `<option value="${t}"${t === s.couleur ? ' selected' : ''}>${t === 'teinte' ? 'la couleur choisie (teinte)' : t === 'teinte-sombre' ? 'la couleur choisie, plus sombre' : t === 'teinte-claire' ? 'la couleur choisie, plus claire' : 'la couleur : ' + PJ_NOMS[t]}</option>`).join('')}
+      <option value="#"${perso ? ' selected' : ''}>une couleur fixe</option></select>${perso ? `<input type="color" id="pj-coul" value="${esc(s.couleur)}">` : ''}</div>
+    ${pjChamp3('pos', 'Place', s.pos, 0.005, -1.5, 2)}${pjChamp3('taille', s.forme === 'boite' ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1)}${pjChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
+    <div class="m3-l"><b>Brille</b><input type="range" id="pj-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'}</span></div>
+    ${cyl ? `<div class="m3-l"><b>Rayon du bas</b><input type="number" id="pj-bas" min="0" max="2" step="0.05" value="${s.bas ?? 1}">
+      <b>du haut</b><input type="number" id="pj-haut" min="0" max="2" step="0.05" value="${s.haut ?? (s.forme === 'cone' ? 0 : 1)}">
+      <b>Côtés</b><input type="number" id="pj-seg" min="3" max="32" step="1" value="${s.seg || 8}"></div>` : ''}`;
+  const maj = f => { pjMemo(); f(); pjFormesListe(); pjGlMaj(); };
+  $('pj-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; pjFiche(); });
+  $('pj-miroir').onchange = e => maj(() => { if (e.target.checked) s.miroir = true; else delete s.miroir; });
+  $('pj-jambe').onchange = e => maj(() => {       // on garde la place à l'écran : on passe d'un repère à l'autre
+    if (e.target.checked) { s.jambe = true; s.pos = [Math.abs(s.pos[0]) > .05 ? s.pos[0] - Math.sign(s.pos[0]) * .09 : s.pos[0], s.pos[1] - .32, s.pos[2]]; }
+    else { delete s.jambe; s.pos = [s.pos[0], s.pos[1] + .32, s.pos[2]]; } pjFiche(); });
+  $('pj-cmode').onchange = e => maj(() => { s.couleur = e.target.value === '#' ? pjCouleur(s.couleur, PJ.fiche.partie) : e.target.value; pjFiche(); });
+  if ($('pj-coul')) { $('pj-coul').oninput = e => { if (!$('pj-coul')._m) { pjMemo(); $('pj-coul')._m = 1; } s.couleur = e.target.value; pjFormesListe(); pjGlMaj(); };
+    $('pj-coul').onchange = () => { $('pj-coul')._m = 0; }; }
+  $('pj-lum').onchange = e => maj(() => { const v = +e.target.value; if (v) s.lum = v; else delete s.lum; pjFiche(); });
+  for (const k of ['bas', 'haut', 'seg']) if ($('pj-' + k)) $('pj-' + k).onchange = e => maj(() => { s[k] = +e.target.value; });
+  z.querySelectorAll('input[data-c]').forEach(inp => {
+    inp.onpointerdown = inp.onfocus = () => { inp._m = 0; };
+    inp.oninput = () => {
+      if (!inp._m) { pjMemo(); inp._m = 1; }
+      const c = inp.dataset.c, k = +inp.dataset.k, v = parseFloat(inp.value); if (isNaN(v)) return;
+      if (!s[c]) s[c] = [0, 0, 0]; s[c][k] = v;
+      z.querySelectorAll(`input[data-c="${c}"][data-k="${k}"]`).forEach(o => { if (o !== inp) o.value = v; });
+      pjGlMaj();
+    };
+  });
+}
+
+// ---------------------------------------------------------------- les couleurs proposées et les pièces de départ
+function pjCouleurs() {
+  $('pj-pals').innerHTML = PJ.parties.map(k => `<div class="m3-l" data-pal="${k}"><b style="min-width:6.5em">${PJ_NOMS[k]}</b>` +
+    (PJ.couleurs[k] || []).map((c, i) => `<input type="color" data-k="${k}" data-i="${i}" value="${esc(c)}" style="width:2.2em">`).join('') +
+    `<button class="b gris petit" data-plus="${k}">+</button><button class="b gris petit" data-moins="${k}">−</button>` +
+    (k === 'peau' ? '' : `<span class="leg">départ</span><select data-dep="${k}">${PJ_AUCUN[k] ? '<option value="">(aucun)</option>' : ''}` +
+      PJ.liste.filter(p => p.partie === k).map(p => `<option value="${esc(p.id)}"${PJ.depart[k] === p.id ? ' selected' : ''}>${esc(p.nom)}</option>`).join('') + '</select>') + '</div>').join('');
+  const ch = () => { $('pj-pals-etat').textContent = 'Pas encore enregistré'; };
+  document.querySelectorAll('#pj-pals input[type=color]').forEach(e => e.oninput = () => { PJ.couleurs[e.dataset.k][+e.dataset.i] = e.value; ch(); pjEssai(); pjGlMaj(); });
+  document.querySelectorAll('#pj-pals [data-plus]').forEach(e => e.onclick = () => { const l = PJ.couleurs[e.dataset.plus]; if (l.length < 24) l.push(l[l.length - 1] || '#888888'); ch(); pjCouleurs(); pjEssai(); });
+  document.querySelectorAll('#pj-pals [data-moins]').forEach(e => e.onclick = () => { const l = PJ.couleurs[e.dataset.moins]; if (l.length > 1) l.pop(); ch(); pjCouleurs(); pjEssai(); });
+  document.querySelectorAll('#pj-pals select').forEach(e => e.onchange = () => { PJ.depart[e.dataset.dep] = e.value; ch(); });
+}
+
+// ---------------------------------------------------------------- les boutons
+function pjBoutons() {
+  $('pj-chercher').oninput = e => { PJ.filtre = e.target.value; pjListe(); };
+  $('pj-liste').onchange = e => pjOuvrir(e.target.value).catch(x => toast(x.message));
+  for (const k of ['nom', 'aussi', 'prix']) $('pj-' + k).oninput = () => { PJ.change = true; pjEtat(); };
+  $('pj-verrou').onchange = $('pj-succes').onchange = () => { PJ.change = true; pjEtat(); };
+  $('pj-ajouter').onclick = () => { pjMemo(); PJ.formes.push({forme: 'sphere', pos: [0, 1.2, 0], taille: [.1, .1, .1], couleur: 'teinte'}); PJ.sel = PJ.formes.length - 1; pjTout(); };
+  $('pj-dupliquer').onclick = () => { if (PJ.sel < 0) return; pjMemo(); const c = JSON.parse(JSON.stringify(PJ.formes[PJ.sel])); c.pos[0] += 0.03; PJ.formes.splice(PJ.sel + 1, 0, c); PJ.sel++; pjTout(); };
+  $('pj-enlever').onclick = () => { if (PJ.sel < 0 || PJ.formes.length <= 1) return; pjMemo(); PJ.formes.splice(PJ.sel, 1); PJ.sel = Math.min(PJ.sel, PJ.formes.length - 1); pjTout(); };
+  $('pj-monter').onclick = () => { const i = PJ.sel; if (i < 1) return; pjMemo(); [PJ.formes[i - 1], PJ.formes[i]] = [PJ.formes[i], PJ.formes[i - 1]]; PJ.sel--; pjTout(); };
+  $('pj-descendre').onclick = () => { const i = PJ.sel; if (i < 0 || i >= PJ.formes.length - 1) return; pjMemo(); [PJ.formes[i + 1], PJ.formes[i]] = [PJ.formes[i], PJ.formes[i + 1]]; PJ.sel++; pjTout(); };
+  $('pj-annuler').onclick = pjAnnuler; $('pj-refaire').onclick = pjRefaire;
+  $('pj-face').onclick = () => { PJ.yaw = 0; PJ.pitch = 0.1; pjGlDessiner(); };
+  $('pj-cote').onclick = () => { PJ.yaw = Math.PI / 2; PJ.pitch = 0.1; pjGlDessiner(); };
+  $('pj-dos').onclick = () => { PJ.yaw = Math.PI; PJ.pitch = 0.1; pjGlDessiner(); };
+  $('pj-tete').onclick = () => { PJ.cible = [0, 1.05, 0]; PJ.dist = 1.6; pjGlDessiner(); };
+  $('pj-entier').onclick = () => { PJ.cible = [0, 0.62, 0]; PJ.dist = 3.2; pjGlDessiner(); };
+  $('pj-json').onclick = () => { const t = prompt('Les formes en JSON (copier, ou coller d\'autres formes) :', JSON.stringify(PJ.formes));
+    if (t && t !== JSON.stringify(PJ.formes)) { try { const m = JSON.parse(t); if (!Array.isArray(m) || !m.length) throw 0; pjMemo(); PJ.formes = m; PJ.sel = -1; pjTout(); } catch (e) { toast('JSON mal écrit.'); } } };
+  $('pj-enregistrer').onclick = () => agir($('pj-enregistrer'), async () => {
+    await api('apparence_ecrire', {id: PJ.fiche.id, version: PJ.version, nom: $('pj-nom').value, aussi: $('pj-aussi').value, verrou: $('pj-verrou').checked,
+                                   prix: +$('pj-prix').value || 0, succes: $('pj-succes').value, formes: PJ.formes});
+    PJ.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
+    await personnagesCharger(PJ.fiche.id);
+  });
+  $('pj-remettre').onclick = () => { if (!confirm('Remettre ' + PJ.fiche.nom + ' comme dans la Release ?')) return;
+    agir($('pj-remettre'), async () => { await api('apparence_remettre', {id: PJ.fiche.id}); PJ.change = false; await personnagesCharger(PJ.fiche.id); toast('Remis comme dans la Release.'); }); };
+  $('pj-supprimer').onclick = () => {
+    if (!confirm('Supprimer « ' + PJ.fiche.nom + ' » ?\n\nLes joueurs qui la portent reprennent la pièce de départ. On peut la retrouver dans l\'historique de l\'atelier (apparence3d.json).')) return;
+    agir($('pj-supprimer'), async () => { await api('apparence_supprimer', {id: PJ.fiche.id}); PJ.change = false; PJ.fiche = null; await personnagesCharger(); toast('Pièce supprimée.'); });
+  };
+  $('pj-creer').onclick = () => agir($('pj-creer'), async () => {
+    if (PJ.change && !confirm('Les changements de ' + PJ.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
+    const r = await api('apparence_nouvelle', {id: $('pj-n-id').value, nom: $('pj-n-nom').value, partie: $('pj-n-partie').value, depuis: $('pj-depuis').value,
+                                                verrou: $('pj-n-verrou').checked, prix: +$('pj-n-prix').value || 0});
+    $('pj-n-id').value = $('pj-n-nom').value = ''; PJ.change = false; await personnagesCharger(r.id); toast('Pièce créée : on peut maintenant changer ses formes.');
+  });
+  $('pj-pals-ok').onclick = () => agir($('pj-pals-ok'), async () => {
+    await api('apparence_couleurs', {version: PJ.version, couleurs: PJ.couleurs, depart: PJ.depart});
+    $('pj-pals-etat').textContent = ''; toast('Couleurs enregistrées.'); await personnagesCharger();
+  });
+  document.addEventListener('keydown', e => {
+    if ($('p-persos').classList.contains('cache') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); pjAnnuler(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key === 'y') { e.preventDefault(); pjRefaire(); }
+    else if (e.key === 'Delete') $('pj-enlever').click();
+  });
+  window.addEventListener('beforeunload', e => { if (PJ.change) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('resize', () => { if (!$('p-persos').classList.contains('cache')) pjGlDessiner(); });
+}
+pjBoutons();
