@@ -436,6 +436,14 @@ On garde **V** (ZL à la manette, le bouton micro au doigt) pour parler aux joue
 le message passe par le NAS (8 kHz, 10 secondes au plus, réglable). Options : tester le micro (obligatoire une fois), couper les
 messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack ou en USB (pas en Bluetooth).
 
+### L'atelier 3D (sur le NAS)
+
+`http://<nas>:8886/atelier` (même mot de passe que la page d'admin) : les fiches des Animones (stats, types, talent, évolution,
+attaques), les attaques, objets, quêtes, badges, boutiques, missions, médailles, fêtes, calendrier, village, mini-jeux, Duel…
+(un formulaire par fichier), un **éditeur de cartes** (vue de dessus : sol, hauteurs, décors, bâtiments, habitants, passages,
+départ, rencontres), et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
+événement), codes trésor, tournoi scellé, jouer ensemble, santé du jeu. Chaque enregistrement garde l'ancienne version.
+
 ### Éditeur des modèles 3D (page d'admin du NAS)
 
 Onglet **Modèles 3D** de `http://<nas>:8886/admin` : choisir un Animone, changer ses formes (forme, place, taille, rotation, couleur,

@@ -3272,6 +3272,156 @@ CARTES_NAS = {'tournoi/etat': _api_tournoi_etat, 'tournoi/inscrire': _api_tourno
               'scelle/score': _api_scelle_score, 'scelle/classement': _api_scelle_classement}
 
 
+
+# ---------------------------------------------------------------- l'atelier 3D : les pages en direct (parties, Maître du jeu, trésors, tournoi)
+def _en_ligne():
+    t = time.time() - PRESENCE_DUREE
+    return {k: v for k, v in list(_presence.items()) if v.get('t', 0) > t}
+
+
+def atelier_direct(d):
+    """Les parties, le Maître du jeu (météo, événement), les codes trésor et le tournoi scellé (comme l'atelier d'Animone 2D)."""
+    q = d.get('quoi')
+    with _jeu_verrou:
+        if q == 'parties':
+            enl = _en_ligne(); out = []
+            for pid, p in sorted(parties_toutes().items(), key=lambda x: -x[1].get('vu', 0)):
+                s = p.get('partie') or {}
+                out.append(dict(_resume(pid, p), cree=p.get('cree', 0), enligne=(enl.get(pid) or {}).get('lieu') or (enl.get(pid) or {}).get('carte', ''),
+                                argent=s.get('argent', 0), equipe=[{'animone': m.get('animone', ''), 'niveau': m.get('niveau', 0), 'surnom': m.get('surnom', '')}
+                                                                   for m in (s.get('equipe') or [])][:6], courrier=len(p.get('courrier') or [])))
+            return {'parties': out}
+        if q == 'partie_lire':
+            pid = str(d.get('id', '')); p = partie_lire(pid)
+            return {'id': pid, 'nom': p.get('nom'), 'partie': p.get('partie'), 'courrier': p.get('courrier') or [], 'enligne': pid in _en_ligne()}
+        if q == 'partie_modifier':
+            pid = str(d.get('id', '')); p = partie_lire(pid)
+            if not isinstance(d.get('partie'), dict):
+                raise MajErreur('Sauvegarde mal formée.')
+            if pid in _en_ligne() and not d.get('forcer'):
+                raise MajErreur('Ce joueur est en train de jouer : sa prochaine sauvegarde effacerait le changement. Attendez qu\'il quitte le jeu.')
+            ancien = os.path.join(DONNEES, 'historique', 'parties', pid); os.makedirs(ancien, exist_ok=True)
+            with open(os.path.join(ancien, '%d.json' % int(time.time() * 1000)), 'w', encoding='utf-8') as f:
+                json.dump(p, f, ensure_ascii=False)
+            p['partie'] = d['partie']; partie_ecrire(pid, p)
+            journal('Atelier : partie de %s changée' % p.get('nom'))
+            return {'ok': 1}
+        if q == 'partie_code':
+            pid = str(d.get('id', '')); p = partie_lire(pid); code = str(d.get('code', ''))
+            if not re.fullmatch(r'[0-9]{4}', code):
+                raise MajErreur('Le code : 4 chiffres.')
+            p['sel'] = secrets.token_hex(8); p['hache'] = _code_hache(code, p['sel']); partie_ecrire(pid, p)
+            journal('Atelier : code de %s changé' % p.get('nom'))
+            return {'ok': 1}
+        if q == 'partie_supprimer':
+            pid = str(d.get('id', '')); p = partie_lire(pid)
+            if str(d.get('nom', '')).strip().lower() != str(p.get('nom', '')).lower():
+                raise MajErreur('Tapez le nom de la partie pour confirmer.')
+            corb = os.path.join(DONNEES, 'corbeille'); os.makedirs(corb, exist_ok=True)
+            os.replace(_partie_chemin(pid), os.path.join(corb, '%s-%s.json' % (time.strftime('%Y%m%d-%H%M%S'), pid)))
+            _presence.pop(pid, None)
+            journal('Atelier : partie de %s mise à la corbeille' % p.get('nom'))
+            return {'ok': 1}
+        if q == 'courrier':
+            ids = d.get('ids'); toutes = parties_toutes()
+            cibles = list(toutes) if ids == 'tous' else [i for i in (ids or []) if i in toutes]
+            if not cibles:
+                raise MajErreur('Choisissez au moins une partie.')
+            m = {'de': str(d.get('de') or 'La Poste')[:40], 'texte': str(d.get('texte', ''))[:400]}
+            ob = {str(k)[:40]: int(_nombre(v, 1, 99, 1)) for k, v in (d.get('objets') or {}).items() if k}
+            if ob:
+                m['objets'] = ob
+            if _nombre(d.get('argent'), 0, 10 ** 6, 0):
+                m['argent'] = int(_nombre(d.get('argent'), 0, 10 ** 6, 0))
+            for i in cibles:
+                courrier_ajouter(i, toutes[i], dict(m))
+            journal('Atelier : une lettre pour %d partie(s)' % len(cibles))
+            return {'ok': 1, 'n': len(cibles)}
+        if q == 'mj':
+            st = vivant_etat(); act = d.get('action', 'etat')
+            if act == 'meteo':
+                carte = str(d.get('carte', ''))[:48]
+                if not carte:
+                    raise MajErreur('Choisissez une carte.')
+                if d.get('meteo') in (None, '', 'aucune'):
+                    st['meteo'].pop(carte, None)
+                else:
+                    st['meteo'][carte] = {'meteo': str(d['meteo'])[:15], 'fin': time.time() + 60 * _nombre(d.get('minutes'), 1, 1440, 30)}
+                vivant_ecrire()
+            elif act == 'evenement':
+                if d.get('arreter'):
+                    st.pop('evtForce', None)
+                else:
+                    e = next((x for x in vivant_cfg().get('evenements', {}).get('liste', []) if x.get('id') == d.get('id')), None)
+                    carte = str(d.get('carte', ''))[:48]
+                    if not e or not carte:
+                        raise MajErreur('Choisissez un événement et une carte.')
+                    st['evtForce'] = dict(e, carte=carte, fin=time.time() + 60 * _nombre(d.get('minutes'), 1, 600, 30))
+                vivant_ecrire()
+            return {'joueurs': [{'id': a['id'], 'nom': a['nom'], 'carte': a.get('carte', ''), 'lieu': a.get('lieu', '')} for a in sorted(_en_ligne().values(), key=lambda z: z['nom'])],
+                    'evenement': evenement_public(evenement_actuel()), 'evenements': vivant_cfg().get('evenements', {}).get('liste', []),
+                    'meteos': {k: {'meteo': v['meteo'], 'reste': int(v['fin'] - time.time())} for k, v in st['meteo'].items() if v.get('fin', 0) > time.time()}}
+        if q == 'tresors':
+            st = vivant_etat(); act = d.get('action', 'liste')
+            if act == 'creer':
+                t = d.get('tresor') or {}
+                code = re.sub(r'[^A-Z0-9]', '', str(t.get('code', '')).upper())[:8] or ''.join(secrets.choice('ABCDEFGHJKLMNPQRSTUVWXYZ') for _ in range(6))
+                old = st['tresors'].get(code, {})
+                st['tresors'][code] = {'nom': str(t.get('nom', 'Trésor'))[:40], 'indice': str(t.get('indice', ''))[:200], 'texte': str(t.get('texte', ''))[:300],
+                                       'objets': {k: int(_nombre(v, 1, 99, 1)) for k, v in (t.get('objets') or {}).items() if k},
+                                       'cartes': {k: int(_nombre(v, 1, 99, 1)) for k, v in (t.get('cartes') or {}).items() if k},
+                                       'argent': int(_nombre(t.get('argent'), 0, 10 ** 6, 0)), 'oeuf': str(t.get('oeuf', ''))[:32],
+                                       'animone': t.get('animone') if isinstance(t.get('animone'), dict) else None,
+                                       'max': int(_nombre(t.get('max'), 0, 1000, 0)), 'actif': bool(t.get('actif', True)), 'trouve': old.get('trouve', {})}
+                vivant_ecrire()
+            elif act == 'supprimer':
+                st['tresors'].pop(str(d.get('code', '')), None); vivant_ecrire()
+            elif act == 'remettre':
+                t = st['tresors'].get(str(d.get('code', '')))
+                if t:
+                    t['trouve'] = {}; vivant_ecrire()
+            noms = {k: v.get('nom', '?') for k, v in parties_toutes().items()}
+            return {'tresors': [dict(v, code=k, trouve=[noms[i] for i in v.get('trouve', {}) if i in noms]) for k, v in sorted(st['tresors'].items())]}
+        if q == 'tournoi':
+            return atelier_tournoi(d)
+    raise MajErreur('introuvable')
+
+
+def atelier_tournoi(c):
+    """Le tournoi scellé : réglages, tournoi en cours (inscrits, classement), tournois passés (comme l'atelier d'Animone 2D)."""
+    reg = tournoi_reglages(); a = c.get('action')
+    if a == 'reglages':
+        _tn_ecrire('reglages.json', _tn_regler(reg, c)); reg = tournoi_reglages()
+    cle, phase = tournoi_verifier(reg)
+    t = _tn_tournoi(cle, creer=False)
+    if a == 'annuler':
+        if not t or t['etat'] != 'ouvert':
+            raise MajErreur("Il n'y a pas de tournoi ouvert à annuler.")
+        _tn_annuler(t, str(c.get('raison') or 'annulé depuis l\'atelier')[:80])
+    elif a == 'clore':
+        if not t or t['etat'] != 'ouvert' or phase != 'jeu':
+            raise MajErreur('On ne peut clore le tournoi que le jour où il se joue.')
+        _tn_clore(t, reg)
+    elif a == 'retirer':
+        pid = str(c.get('id', ''))
+        if not t or t['etat'] != 'ouvert' or pid not in t['inscrits']:
+            raise MajErreur("Ce joueur n'est pas inscrit.")
+        ins = t['inscrits'].pop(pid); t['joueurs'].pop(pid, None)
+        q = _parties.get(pid)
+        if q and ins.get('paye'):
+            _tn_lettre(q, "Un parent t'a retiré du tournoi scellé du %s. Voici ton inscription : %d pièces." % (_tn_date_txt(cle), ins['paye']), {'argent': ins['paye']})
+        tournoi_sauver()
+    t = _tn_tournoi(cle, creer=False); cours = None
+    if t:
+        cours = {'date': _tn_date_txt(cle), 'phase': phase if t['etat'] == 'ouvert' else t['etat'], 'raison': t.get('raison', ''),
+                 'inscrits': [{'id': pid, 'nom': _tn_nom(t, pid), 'paye': x.get('paye', 0)} for pid, x in t['inscrits'].items()],
+                 'classement': _tn_classement(t) if t.get('ia_faites') else [], 'lots': t.get('lots', {}),
+                 'cagnotte': sum(x.get('paye', 0) for x in t['inscrits'].values()) * reg['cagnotte'] // 100}
+    hist = [{'date': _tn_date_txt(k), 'etat': x.get('etat'), 'raison': x.get('raison', ''), 'classement': x.get('classement', []), 'inscrits': len(x.get('inscrits', {}))}
+            for k, x in sorted(tournoi_etat().items(), reverse=True) if k != cle]
+    return {'reglages': reg, 'phase': phase, 'date': _tn_date_txt(cle), 'cours': cours, 'historique': hist, 'jours': TOURNOI_JOURS}
+
+
 class Requete(BaseHTTPRequestHandler):
     server_version = 'Animone3D'
 
@@ -3421,6 +3571,8 @@ class Requete(BaseHTTPRequestHandler):
                     return self._json(vocal_admin(d) if quoi == 'vocal' else multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi.startswith('atelier/direct'):   # l'atelier 3D : les pages en direct
+                return self._json(atelier_direct(d))
             if quoi.startswith('atelier/'):          # l'atelier 3D
                 return self._json(atelier_api(quoi[8:], d))
             if quoi == 'modeles':                    # l'éditeur des modèles 3D
@@ -3453,6 +3605,8 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json({'ok': 1})
         except MajErreur as e:
             _maj['erreur'] = str(e) if quoi in ('verifier', 'installer') else _maj['erreur']; _maj['etat'] = ''
+            return self._json({'erreur': str(e)}, 400)
+        except JeuErreur as e:
             return self._json({'erreur': str(e)}, 400)
         except (ValueError, TypeError):
             return self._json({'erreur': 'Requête mal formée.'}, 400)
