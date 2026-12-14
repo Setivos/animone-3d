@@ -430,6 +430,141 @@ def contenu_supprimer(rel):
     journal('Admin : %s supprimé' % rel)
 
 
+# ---------------------------------------------------------------- l'éditeur des modèles 3D (page d'admin → Modèles 3D)
+# La « recette » d'un Animone = la liste de formes simples (« modele » de contenu/animones/<id>.json, tools/dessin3d.py).
+# La page la change avec un aperçu 3D en direct ; ici on la vérifie, on l'écrit sur le NAS et on refait le .glb avec
+# gen_animone3d.py (copié à côté de ce serveur par la CI) ; l'image de repli 2D vient de l'aperçu de la page.
+# Comme tout fichier changé sur le NAS, une nouvelle Release ne l'écrase pas (« remettre comme dans la Release » : onglet Contenu).
+MOD_FORMES = ('sphere', 'cone', 'cylindre', 'boite', 'tour')
+MOD_OS = ('corps', 'tete', 'bras', 'jambe', 'patte', 'aile', 'queue')
+MOD_FAMILLES = ('bipede', 'quadrupede', 'oiseau')
+_gen_mod = None
+
+
+def _gen_animone3d():
+    """gen_animone3d.py : à côté du serveur (NAS) ou dans tools/ (dépôt) ; il écrit dans RACINE."""
+    global _gen_mod
+    if _gen_mod is None:
+        import importlib.util
+        for c in (os.path.join(APP_DIR, 'gen_animone3d.py'), os.path.join(APP_DIR, '..', 'tools', 'gen_animone3d.py')):
+            if os.path.exists(c):
+                spec = importlib.util.spec_from_file_location('gen_animone3d', c)
+                _gen_mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(_gen_mod)
+                break
+        else:
+            raise MajErreur('gen_animone3d.py manque à côté du serveur : installez une Release récente.')
+    _gen_mod.CONTENU = RACINE
+    return _gen_mod
+
+
+def _modele_id(i):
+    i = str(i or '')
+    if not re.fullmatch(r'[a-z0-9_-]{1,40}', i) or not os.path.exists(os.path.join(RACINE, 'animones', i + '.json')):
+        raise MajErreur('Animone inconnu.')
+    return i
+
+
+def modeles_liste():
+    try:
+        ids = json.load(open(os.path.join(RACINE, 'animones', 'liste.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        ids = []
+    r = maj_reglages().get('fichiers', {}); l = []
+    for i in ids:
+        try:
+            j = json.load(open(os.path.join(RACINE, 'animones', i + '.json'), encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        rel = 'contenu/animones/%s.json' % i
+        change = rel in r and _sha(os.path.join(RACINE, 'animones', i + '.json')) != r[rel]
+        l.append({'id': i, 'nom': j.get('nom', i), 'numero': j.get('numero', 0), 'squelette': j.get('squelette', ''),
+                  'formes': len(j.get('modele') or []), 'change': change})
+    return l
+
+
+def _nb3(v, a, b, defaut):
+    if not isinstance(v, list) or len(v) != 3:
+        return list(defaut)
+    return [round(_nombre(x, a, b, d), 4) for x, d in zip(v, defaut)]
+
+
+def modele_propre(m):
+    """La recette envoyée par la page, vérifiée forme par forme (les mêmes champs que tools/dessin3d.py)."""
+    if not isinstance(m, list) or not 1 <= len(m) <= 400:
+        raise MajErreur('Il faut entre 1 et 400 formes.')
+    out = []
+    for s in m:
+        if not isinstance(s, dict):
+            raise MajErreur('Forme mal écrite.')
+        f = s.get('forme') if s.get('forme') in MOD_FORMES else 'sphere'
+        c = str(s.get('couleur', '#888888'))
+        if not re.fullmatch(r'#[0-9a-fA-F]{6}', c):
+            raise MajErreur('Couleur invalide : %s' % c[:20])
+        o = {'forme': f, 'pos': _nb3(s.get('pos'), -5, 5, (0, 0, 0)), 'taille': _nb3(s.get('taille'), 0.001, 5, (.1, .1, .1)), 'couleur': c.lower()}
+        r = _nb3(s.get('rot'), -360, 360, (0, 0, 0))
+        if any(r):
+            o['rot'] = r
+        if s.get('os') in MOD_OS:
+            o['os'] = s['os']
+        if s.get('detail') in ('fin', 'petit'):
+            o['detail'] = s['detail']
+        for k in ('miroir', 'lumineux', 'tete'):
+            if s.get(k):
+                o[k] = True
+        if f == 'tour':
+            pr = s.get('profil')
+            if not isinstance(pr, list) or not 2 <= len(pr) <= 40:
+                raise MajErreur('Une forme « tour » demande un profil de 2 à 40 points.')
+            o['profil'] = [[round(_nombre(a[0], -1, 1, 0), 3), round(_nombre(a[1], 0, 2, 0), 3)] for a in pr if isinstance(a, list) and len(a) == 2]
+        out.append(o)
+    return out
+
+
+def modele_lire(i):
+    i = _modele_id(i)
+    j = json.load(open(os.path.join(RACINE, 'animones', i + '.json'), encoding='utf-8'))
+    r = maj_reglages().get('fichiers', {}); rel = 'contenu/animones/%s.json' % i
+    j['_change'] = rel in r and _sha(os.path.join(RACINE, 'animones', i + '.json')) != r[rel]
+    return j
+
+
+def modele_ecrire(d):
+    i = _modele_id(d.get('id')); chemin = os.path.join(RACINE, 'animones', i + '.json')
+    j = json.load(open(chemin, encoding='utf-8'))
+    j['modele'] = modele_propre(d.get('modele'))
+    if 'echelle' in d:
+        j['echelle'] = round(_nombre(d.get('echelle'), 0.1, 5, 1), 3)
+    if d.get('squelette') in MOD_FAMILLES:
+        j['squelette'] = d['squelette']
+    j['genere'] = False                  # fait à la main : tools/modeles.py ne doit plus le refaire
+    with open(chemin + '.tmp', 'w', encoding='utf-8') as f:
+        f.write(json.dumps(j, ensure_ascii=False, indent=1))
+    os.replace(chemin + '.tmp', chemin)
+    tris, taille, _ = _gen_animone3d().generer(i)
+    img = d.get('icone') or ''
+    if img.startswith('data:image/png;base64,'):
+        data = base64.b64decode(img.split(',', 1)[1])
+        if data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) < 2 << 20:
+            p = os.path.join(RACINE, 'animones2d', i + '.png'); os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p + '.tmp', 'wb') as f:
+                f.write(data)
+            os.replace(p + '.tmp', p)
+    journal('Admin : modèle 3D de %s changé (%d formes, %s triangles)' % (i, len(j['modele']), ' / '.join(map(str, tris))))
+    return {'ok': 1, 'triangles': tris, 'octets': taille}
+
+
+def modele_remettre(i):
+    """Remet la fiche, le .glb et l'image 2D comme dans la Release installée."""
+    i = _modele_id(i)
+    for rel in ('animones/%s.json' % i, 'animones3d/%s.glb' % i, 'animones2d/%s.png' % i):
+        try:
+            contenu_restaurer(rel)
+        except MajErreur:
+            if rel.endswith('.json'):
+                raise
+    return {'ok': 1}
+
+
 def admin_etat():
     r = maj_reglages(); fs = contenu_liste()
     compte = collections.Counter(f['etat'] for f in fs)
@@ -3036,6 +3171,12 @@ class Requete(BaseHTTPRequestHandler):
             return
         if chemin == '/maj':
             return self._envoie(page_maj().encode(), 'text/html; charset=utf-8')
+        if chemin == '/admin/modeles3d.js':          # l'éditeur des modèles 3D de la page d'admin
+            try:
+                with open(os.path.join(APP_DIR, 'modeles3d.js'), 'rb') as f:
+                    return self._envoie(f.read(), 'text/javascript; charset=utf-8')
+            except OSError:
+                return self._envoie(b'', 'text/javascript; charset=utf-8', 404)
         if chemin in ('/admin', '/admin/'):
             try:
                 with open(os.path.join(APP_DIR, 'admin.html'), 'rb') as f:
@@ -3116,6 +3257,14 @@ class Requete(BaseHTTPRequestHandler):
                     return self._json(vocal_admin(d) if quoi == 'vocal' else multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi == 'modeles':                    # l'éditeur des modèles 3D
+                return self._json({'animones': modeles_liste(), 'formes': MOD_FORMES, 'os': MOD_OS, 'familles': MOD_FAMILLES})
+            if quoi == 'modele':
+                return self._json(modele_lire(d.get('id')))
+            if quoi == 'modele_ecrire':
+                return self._json(modele_ecrire(d))
+            if quoi == 'modele_remettre':
+                return self._json(modele_remettre(d.get('id')))
             if quoi == 'supprimer':
                 contenu_supprimer(d.get('chemin')); return self._json({'ok': 1})
             if quoi == 'reglages':

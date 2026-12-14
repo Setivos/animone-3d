@@ -436,6 +436,13 @@ On garde **V** (ZL à la manette, le bouton micro au doigt) pour parler aux joue
 le message passe par le NAS (8 kHz, 10 secondes au plus, réglable). Options : tester le micro (obligatoire une fois), couper les
 messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack ou en USB (pas en Bluetooth).
 
+### Éditeur des modèles 3D (page d'admin du NAS)
+
+Onglet **Modèles 3D** de `http://<nas>:8886/admin` : choisir un Animone, changer ses formes (forme, place, taille, rotation, couleur,
+os, miroir, détail), en ajouter, dupliquer, supprimer, annuler (Ctrl+Z), avec l'aperçu 3D en direct (tourner, zoomer, vues de
+face, de côté, de dessus, couleurs des os). **Enregistrer** refait le modèle 3D et son image 2D sur le NAS ; les consoles les
+prennent au prochain lancement, et une nouvelle Release ne les écrase pas.
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

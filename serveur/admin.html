@@ -37,6 +37,18 @@ th { color:var(--doux); font-weight:500; }
 #toast { position:fixed; bottom:1em; left:50%; transform:translateX(-50%); background:var(--encre); color:#fff; padding:.6em 1.2em; border-radius:2em; display:none; }
 code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
 .cache { display:none; }
+main.large { max-width:1400px; }
+#p-modeles .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
+@media (max-width:1000px) { #p-modeles .m3 { grid-template-columns:1fr; } }
+#m3-liste { width:100%; height:420px; }
+#m3-vue { width:100%; height:520px; border-radius:.6em; background:#fff8ec; touch-action:none; cursor:grab; display:block; }
+#m3-formes { max-height:240px; overflow:auto; border:1px solid var(--bord); border-radius:.4em; }
+.m3-f { padding:.25em .5em; cursor:pointer; font-size:.9em; } .m3-f:hover { background:#fff3e0; } .m3-f.sel { background:#fde8dd; }
+.pastille { display:inline-block; width:.9em; height:.9em; border-radius:50%; margin-right:.4em; vertical-align:middle; border:1px solid #0002; }
+.m3-l { display:flex; gap:.4em; align-items:center; flex-wrap:wrap; margin:.4em 0; font-size:.9em; }
+.m3-l label { display:flex; align-items:center; gap:.2em; } .m3-l input[type=number] { width:5.2em; padding:.2em; }
+.m3-l input[type=range] { width:5.5em; } .m3-l select { width:auto; } .m3-l textarea { width:100%; font-family:monospace; font-size:.85em; }
+#m3-avant { width:96px; height:96px; object-fit:contain; background:#fff8ec; border-radius:.4em; }
 </style>
 </head>
 <body>
@@ -56,6 +68,7 @@ code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
   <button data-p="etat" class="actif">État</button>
   <button data-p="maj">Mises à jour</button>
   <button data-p="contenu">Contenu</button>
+  <button data-p="modeles">Modèles 3D</button>
   <button data-p="consoles">Consoles</button>
   <button data-p="journal">Journal</button>
   <button data-p="reglages">Réglages</button>
@@ -120,6 +133,38 @@ code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
       </div>
       <p class="leg" id="c-compte"></p>
       <table><thead><tr><th>Fichier</th><th>Taille</th><th>Date</th><th>État</th><th></th></tr></thead><tbody id="c-liste"></tbody></table>
+    </div>
+  </section>
+
+  <section id="p-modeles" class="cache">
+    <div class="m3">
+      <div class="carte"><h2>Animones</h2>
+        <input type="text" id="m3-chercher" placeholder="Chercher (nom, numéro)">
+        <select id="m3-liste" size="18"></select>
+        <p class="leg">✎ : changé sur le NAS (gardé aux mises à jour).</p></div>
+      <div class="carte"><h2 id="m3-titre">…</h2>
+        <canvas id="m3-vue" width="900" height="720"></canvas>
+        <div class="ligne"><button class="b gris petit" id="m3-face">De face</button><button class="b gris petit" id="m3-cote">De côté</button>
+          <button class="b gris petit" id="m3-dessus">De dessus</button><label class="leg"><input type="checkbox" id="m3-osvue"> couleurs des os</label>
+          <span class="leg" id="m3-tris"></span></div>
+        <p class="leg">Glisser : tourner · Maj + glisser ou clic droit : déplacer · molette : zoomer. Une case du sol = 25 cm ; l'Animone fait environ 1 m (× l'échelle).</p></div>
+      <div>
+        <div class="carte"><h2>Recette</h2>
+          <div class="m3-l"><b>Échelle</b><input type="number" id="m3-echelle" step="0.05" min="0.1" max="5" style="width:5em">
+            <b>Squelette</b><select id="m3-squelette" style="width:auto"></select></div>
+          <div class="ligne"><b id="m3-nb"></b><button class="b petit" id="m3-ajouter">+ Forme</button><button class="b gris petit" id="m3-dupliquer">Dupliquer</button>
+            <button class="b gris petit" id="m3-supprimer">Supprimer</button><button class="b gris petit" id="m3-monter">↑</button><button class="b gris petit" id="m3-descendre">↓</button></div>
+          <div id="m3-formes"></div>
+          <div id="m3-fiche"></div></div>
+        <div class="carte">
+          <div class="ligne"><button class="b" id="m3-enregistrer">Enregistrer sur le NAS</button>
+            <button class="b gris petit" id="m3-annuler">↶ Annuler</button><button class="b gris petit" id="m3-refaire">↷ Refaire</button></div>
+          <p class="err" id="m3-etat"></p>
+          <div class="ligne"><img id="m3-avant" alt=""><span class="leg">L'image de repli 2D actuelle. « Enregistrer » refait le modèle 3D (.glb) et cette image ; les consoles les prennent au prochain lancement.</span></div>
+          <div class="ligne"><button class="b gris petit" id="m3-json">Recette en JSON</button><button class="b gris petit" id="m3-telecharger">Télécharger la fiche</button>
+            <button class="b gris petit" id="m3-remettre">Remettre comme dans la Release</button></div>
+          <p class="leg">Pour garder un changement dans le dépôt : télécharger la fiche et la mettre dans <code>contenu/animones/</code>.</p></div>
+      </div>
     </div>
   </section>
 
@@ -201,6 +246,8 @@ function page(p) {
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
   location.hash = p;
   if (p == 'contenu') chargerFichiers();
+  document.querySelector('main').classList.toggle('large', p == 'modeles');
+  if (p == 'modeles') modelesCharger().catch(e => toast(e.message));
 }
 
 async function rafraichir() {
@@ -309,5 +356,6 @@ async function demarrer() {
 }
 demarrer();
 </script>
+<script src="/admin/modeles3d.js"></script>
 </body>
 </html>
