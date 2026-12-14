@@ -761,8 +761,8 @@ static int autotestMaj(float dt) {
             verifier(!strcmp(C.id, CARTES_VALLEE[ATV.i]) && C.nblocs > 0, CARTES_VALLEE[ATV.i]);
             if (C.interieur) { ATV.interieurs++; CAMERA.cran = 0; }
             for (int k = 0; k < C.npass; k++) {       /* chaque passage mène à une carte qui existe */
-                char n[96]; snprintf(n, sizeof n, "cartes/%s.json", C.pass[k].carte); cJSON *j = lireJSON(n);
-                if (!j) { ATV.passagesKo++; SDL_Log("[test] %s : le passage vers « %s » ne mène nulle part", C.id, C.pass[k].carte); }
+                char n[96]; snprintf(n, sizeof n, "cartes/%s.json", C.pass[k].carte); cJSON *j = lireJSON(n);   /* (les étages de la tour sont faits par tourGenerer) */
+                if (!j && strncmp(C.pass[k].carte, "tour-etage-", 11)) { ATV.passagesKo++; SDL_Log("[test] %s : le passage vers « %s » ne mène nulle part", C.id, C.pass[k].carte); }
                 cJSON_Delete(j);
             }
         }
@@ -949,7 +949,7 @@ static int autotestMaj(float dt) {
             char *t = lireDonnee("options.json");
             verifier(!OPT.rencontres && t && strstr(t, "\"rencontres\":\t0"), "option : plus de rencontres (gardée dans options.json)");
             free(t); OPT.rencontres = 1; optionsSauver();
-            MN.sel = 5; IN.a = 1; ATH.phase = 7; AT.t = 0; break;
+            MN.sel = OPT_VOYAGE; IN.a = 1; ATH.phase = 7; AT.t = 0; break;
         }
         if (ATH.phase == 7 && AT.t > 0.3f) {
             verifier(MN.page == PG_VOYAGE && nbVoyages() >= 60, "le voyage rapide liste les cartes"); capture("38-voyage");
