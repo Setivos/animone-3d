@@ -46,12 +46,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Histoire (lot 2) : `source/histoire.h` (drapeaux d'Animone 2D, répliques JSON des habitants, dresseurs et leur vue, quêtes,
   badges, barrières, gardiens, coffres, arbustes) ; `tools/copier_histoire.py <contenu d'Animone>` copie quêtes, badges et objets.
   Menus : `source/menus.h` (l'état `MN`/`OPT` est déclaré dans `monde.h`). Étapes 46-56 du scénario.
-- Fichiers de contenu changés sur le NAS : gardés à la mise à jour, puis complétés avec ce que la Release ajoute (`contenu_completer`
-  de serveur3d.py, au lancement et après chaque installation ; clés et éléments à `id`), sauf ce qui a été enlevé à la main
-  (`donnees/enleves.json`, noté par `atelier_ecrire`).
 - NAS : page d'admin `/admin` (`serveur/admin.html` + `/api/admin/*` dans serveur3d.py, mot de passe haché dans `admin.json` sur le NAS ;
   le jeu envoie `console` et `version` avec le manifeste). Le serveur s'installe tout seul les nouvelles Releases (jeton sur `/maj` ou `/admin`, `tools/test_maj_nas.py`) ; la CI écrit
   `contenu/version.json` dans `animone3d-nas.zip` et le jeu ignore un NAS plus ancien que lui (`nasVerifierVersion`).
+  Un fichier changé sur le NAS est gardé à chaque Release ; `apparence3d.json`, `meubles3d.json`, `decors3d.json` et `pnj3d.json` reçoivent
+  quand même les pièces / meubles / décors / clés que la Release ajoute (`fusionner_gardes`, aussi au démarrage du serveur).
 - Éditeur des modèles 3D (page d'admin → Modèles 3D, demande de steve) : `serveur/modeles3d.js` (aperçu WebGL avec les mêmes formes
   que `gen_animone3d.py`) et `/api/admin/modeles|modele|modele_ecrire|modele_remettre` de serveur3d.py : la fiche est écrite sur le NAS
   (`genere: false`), le .glb refait par `gen_animone3d.py` (copié à côté du serveur par build.yml), l'image de repli 2D vient de l'aperçu.

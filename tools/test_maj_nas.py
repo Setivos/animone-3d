@@ -91,11 +91,11 @@ def admin(base, d, lire):
     except urllib.error.HTTPError:
         pass
     verifier(json.load(open(os.path.join(d, 'maj.json'))).get('jeton', 'jeton-essai') != 'vole', '/maj/jeton demande la connexion une fois le mot de passe choisi')
-    urllib.request.urlopen(base + '/manifest.json?connu=&console=switch&version=7').read()
+    urllib.request.urlopen(base + '/manifest.json?connu=&console=switch&version=10').read()
     code, e = api('etat')
-    verifier(code == 200 and e['installee'] == 7 and e['build'] == 7, 'l\'état dit la Release installée')
+    verifier(code == 200 and e['installee'] == 10 and e['build'] == 10, 'l\'état dit la Release installée')
     verifier(e['etats'].get('change') == 1, 'l\'état compte le fichier changé sur le NAS (a.json)')
-    verifier(any(c['console'] == 'switch' and c['version'] == '7' for c in e['consoles']), 'la console qui a demandé le contenu est listée')
+    verifier(any(c['console'] == 'switch' and c['version'] == '10' for c in e['consoles']), 'la console qui a demandé le contenu est listée')
     verifier(api('envoyer?chemin=animones3d/x.glb', b'glTF-essai', brut=True)[0] == 200 and lire('animones3d/x.glb') == 'glTF-essai', 'envoyer un .glb')
     verifier(api('envoyer?chemin=a.json', b'{pas du json', brut=True)[0] == 400, 'un JSON invalide est refusé')
     verifier(api('envoyer?chemin=../serveur3d.py', b'x', brut=True)[0] == 400, 'on ne peut pas écrire hors du contenu')
@@ -144,6 +144,19 @@ def main():
         b = installer(base)
         verifier(b.get('retires') == 1 and not os.path.exists(os.path.join(d, 'contenu', 'c.json')), 'un fichier retiré de la Release s\'en va')
         verifier(json.loads(lire('version.json'))['build'] == 7, 'version.json dit la Release installée')
+        # 3b. apparence3d.json changé sur le NAS : gardé, mais reçoit les nouvelles pièces et couleurs de la Release
+        ap = lambda pieces, coul: json.dumps({'couleurs': coul, 'depart': {}, 'pieces': pieces})
+        paquet(8, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}', 'apparence3d.json': ap([{'id': 'courts', 'partie': 'cheveux', 'nom': 'Courts'}], {'peau': ['#ffffff']})})
+        installer(base)
+        open(os.path.join(d, 'contenu', 'apparence3d.json'), 'w').write(ap([{'id': 'courts', 'partie': 'cheveux', 'nom': 'Courts de steve'}], {'peau': ['#000000']}))
+        paquet(9, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}', 'apparence3d.json': ap([{'id': 'corps', 'partie': 'corps', 'nom': 'Corps'},
+                   {'id': 'courts', 'partie': 'cheveux', 'nom': 'Courts'}, {'id': 'nez-rond', 'partie': 'nez', 'nom': 'Rond'}], {'peau': ['#ffffff'], 'nez': ['#e8a07a']})})
+        b = installer(base); a = json.loads(lire('apparence3d.json'))
+        verifier('contenu/apparence3d.json' in b.get('gardes', []) and [x['id'] for x in a['pieces']] == ['corps', 'courts', 'nez-rond'],
+                 'apparence3d.json gardé reçoit les nouvelles pièces de la Release')
+        verifier(a['pieces'][1]['nom'] == 'Courts de steve' and a['couleurs'] == {'peau': ['#000000'], 'nez': ['#e8a07a']}, '... sans perdre ce qui a été changé sur le NAS')
+        paquet(10, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}'})
+        installer(base)
         # 4. déjà à jour
         b = installer(base)
         verifier(b.get('nouveau') is False, 'une Release déjà installée ne change rien')

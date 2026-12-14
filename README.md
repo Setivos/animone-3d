@@ -465,9 +465,6 @@ partie, au hasard ou de départ ; écrite dans `pnj3d.json` avec la carte). Un h
 joueur de cartes (`cartesEstJoueur`). Étape 69 du scénario.
 Les décors dessinés par le code (pas dans `decors3d.json`) et les objets posés (coffres, obstacles, sources…) se tournent aussi.
 
-Un fichier de contenu changé sur le NAS (par l'admin ou l'atelier) est gardé quand une Release s'installe ; le serveur y ajoute
-alors ce que la Release apporte de nouveau (pièces, clés), sauf ce qu'on a enlevé à la main (`donnees/enleves.json`).
-
 ### Éditeur des modèles 3D (page d'admin du NAS)
 
 Onglet **Modèles 3D** de `http://<nas>:8886/admin` : choisir un Animone, changer ses formes (forme, place, taille, rotation, couleur,

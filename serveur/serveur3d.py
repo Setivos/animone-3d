@@ -244,10 +244,12 @@ def maj_installer(force=False):
             dest = os.path.join(APP_DIR, *rel.split('/'))
             if rel not in apres and rel.startswith('contenu/') and os.path.exists(dest) and _sha(dest) == emp:
                 os.remove(dest); retires += 1
-        if gardes:
-            contenu_completer(data)
         r['installee'] = d['n']; r['fichiers'] = apres; r['date'] = int(time.time()); r['gardes'] = gardes
         maj_ecrire(r)
+        try:
+            fusionner_gardes(gardes)
+        except Exception as e:                   # (jamais bloquant)
+            journal('Fusion des fichiers gardés : %s' % e)
         _maj['etat'] = ''
         journal('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)))
         bilan = {'installee': d['n'], 'nouveau': True, 'ecrits': ecrits, 'retires': retires, 'gardes': gardes, 'relance': serveur_change}
@@ -258,6 +260,64 @@ def maj_installer(force=False):
         if serveur_change and not os.environ.get('ANIMONE3D_PAS_DE_RELANCE'):
             threading.Timer(1.0, lambda: os.execv(sys.executable, [sys.executable] + sys.argv)).start()
         return bilan
+
+
+# Les fichiers changés sur le NAS sont gardés à chaque Release ; ceux-ci reçoivent quand même ce que la Release ajoute
+# (nouvelles pièces, nouveaux meubles, nouveaux décors, nouvelles clés), sans toucher à ce qui a été changé ici.
+# (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
+FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
+                 'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None)}
+
+
+def fusionner_json(ici, neuf, liste, cle):
+    """Ajoute à ici ce que neuf a en plus : les éléments de la liste (par leur clé), les clés manquantes (sur deux niveaux)."""
+    ajouts = 0
+    if not isinstance(ici, dict) or not isinstance(neuf, dict):
+        return 0
+    for k, v in neuf.items():
+        if k == liste:
+            continue
+        if k not in ici:
+            ici[k] = v; ajouts += 1
+        elif isinstance(v, dict) and isinstance(ici[k], dict):
+            for k2, v2 in v.items():
+                if k2 not in ici[k]:
+                    ici[k][k2] = v2; ajouts += 1
+    if liste and isinstance(neuf.get(liste), list):
+        l = ici.setdefault(liste, [])
+        if isinstance(l, list):
+            deja = {x.get(cle) for x in l if isinstance(x, dict)}
+            for i, x in enumerate(neuf[liste]):
+                if isinstance(x, dict) and x.get(cle) not in deja:
+                    l.insert(min(i, len(l)), x); deja.add(x.get(cle)); ajouts += 1
+    return ajouts
+
+
+def fusionner_gardes(gardes=None):
+    """Pour les fichiers gardés (changés sur le NAS) : y ajouter ce que la Release installée a de nouveau."""
+    if gardes is None:
+        gardes = maj_reglages().get('gardes', [])
+    try:
+        z = zipfile.ZipFile(RELEASE_ZIP)
+    except (OSError, zipfile.BadZipFile):
+        return 0
+    total = 0
+    with z:
+        for rel in gardes:
+            if rel not in FUSION_LISTES:
+                continue
+            liste, cle = FUSION_LISTES[rel]
+            try:
+                neuf = json.loads(z.read('animone3d/' + rel).decode('utf-8'))
+                l = atelier_lire(rel[len('contenu/'):])
+            except (KeyError, ValueError, MajErreur):
+                continue
+            ici = l['donnees']
+            n = fusionner_json(ici, neuf, liste, cle)
+            if n:
+                atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
+                total += n
+    return total
 
 
 def maj_auto():
@@ -1177,10 +1237,6 @@ def atelier_ecrire(rel, donnees, version=None, quoi=''):
             raise MajErreur('Ce fichier a changé depuis que vous l\'avez ouvert (autre onglet ?). Rechargez la page.')
     data = json.dumps(donnees, ensure_ascii=False, indent=1).encode('utf-8')
     if ancien:
-        try:
-            _enleves_noter(rel, json.loads(ancien.decode('utf-8')), donnees)
-        except (UnicodeDecodeError, ValueError):
-            pass
         d = _histo_dossier(rel); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, '%d.json' % int(time.time() * 1000)), 'wb') as f:
             f.write(ancien)
@@ -1196,94 +1252,6 @@ def atelier_ecrire(rel, donnees, version=None, quoi=''):
     os.replace(p + '.tmp', p)
     journal('Atelier : %s %s' % (rel, quoi or 'changé'))
     return {'ok': 1, 'version': hashlib.sha1(data).hexdigest()[:12]}
-
-
-# ---------------------------------------------------------------- les nouveautés d'une Release dans un fichier changé sur le NAS
-# Un fichier de contenu changé ici est gardé à la mise à jour (maj_installer) : sans ceci, il ne recevrait jamais ce qu'une
-# Release ajoute (ex. : les pièces visage, yeux, nez, joues d'apparence3d.json). On y ajoute donc les clés et les éléments
-# (listes d'objets à « id ») de la Release qu'il n'a pas, sauf ceux enlevés à la main (notés dans donnees/enleves.json).
-def _chemins(d, base=''):
-    """Les clés (« a/b ») et les éléments à id (« a/#id ») d'un JSON."""
-    out = set()
-    if isinstance(d, dict):
-        for k, v in d.items():
-            c = base + '/' + str(k); out.add(c); out |= _chemins(v, c)
-    elif isinstance(d, list):
-        for x in d:
-            if isinstance(x, dict) and isinstance(x.get('id'), str):
-                out.add(base + '/#' + x['id'])
-    return out
-
-
-def _enleves_lire():
-    try:
-        with open(os.path.join(DONNEES, 'enleves.json'), encoding='utf-8') as f:
-            d = json.load(f)
-        return d if isinstance(d, dict) else {}
-    except (OSError, ValueError):
-        return {}
-
-
-def _enleves_noter(rel, ancien, neuf):
-    a, n = _chemins(ancien), _chemins(neuf)
-    moins, plus = a - n, n & set(_enleves_lire().get(rel, []))
-    if not moins and not plus:
-        return
-    e = _enleves_lire(); l = (set(e.get(rel, [])) | moins) - n
-    e[rel] = sorted(l)[-2000:]
-    os.makedirs(DONNEES, exist_ok=True)
-    with open(os.path.join(DONNEES, 'enleves.json') + '.tmp', 'w', encoding='utf-8') as f:
-        json.dump(e, f, ensure_ascii=False)
-    os.replace(os.path.join(DONNEES, 'enleves.json') + '.tmp', os.path.join(DONNEES, 'enleves.json'))
-
-
-def contenu_fusion(ici, rel_d, enleves, base=''):
-    """ici + ce que la Release (rel_d) a en plus ; renvoie (fusion, nombre d'ajouts)."""
-    n = 0
-    if isinstance(ici, dict) and isinstance(rel_d, dict):
-        for k, v in rel_d.items():
-            c = base + '/' + str(k)
-            if k not in ici:
-                if c not in enleves:
-                    ici[k] = v; n += 1
-            else:
-                ici[k], m = contenu_fusion(ici[k], v, enleves, c); n += m
-    elif isinstance(ici, list) and isinstance(rel_d, list):
-        ids = {x.get('id') for x in ici if isinstance(x, dict)}
-        for x in rel_d:
-            if isinstance(x, dict) and isinstance(x.get('id'), str) and x['id'] not in ids and base + '/#' + x['id'] not in enleves:
-                ici.append(x); n += 1
-    return ici, n
-
-
-def contenu_completer(zbytes=None):
-    """Complète les fichiers JSON du contenu changés sur le NAS avec les nouveautés de la Release installée."""
-    try:
-        z = zipfile.ZipFile(io.BytesIO(zbytes) if zbytes else RELEASE_ZIP)
-    except (OSError, zipfile.BadZipFile):
-        return []
-    enl, faits = _enleves_lire(), []
-    with z:
-        for info in z.infolist():
-            nom = info.filename
-            if not nom.startswith('animone3d/contenu/') or not nom.endswith('.json') or '..' in nom.split('/'):
-                continue
-            rel = nom[len('animone3d/contenu/'):]
-            p = os.path.join(RACINE, *rel.split('/'))
-            try:
-                data = z.read(info); ici_b = open(p, 'rb').read()
-                if ici_b == data:
-                    continue
-                ici, rd = json.loads(ici_b.decode('utf-8')), json.loads(data.decode('utf-8'))
-            except (OSError, KeyError, UnicodeDecodeError, ValueError):
-                continue
-            ici, n = contenu_fusion(ici, rd, set(enl.get(rel, [])))
-            if n:
-                try:
-                    atelier_ecrire(rel, ici, None, '+ %d nouveauté(s) de la Release' % n); faits.append(rel)
-                except MajErreur:
-                    pass
-    return faits
 
 
 def atelier_historique(rel):
@@ -4391,8 +4359,10 @@ class Requete(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     print(f'Animone 3D : contenu {RACINE}, port {PORT} ({len(fichiers())} fichiers)', flush=True)
     consoles_charger()
-    if os.path.exists(RELEASE_ZIP):
-        contenu_completer()
+    try:
+        fusionner_gardes()                     # après une Release installée par l'ancien serveur
+    except Exception as e:
+        journal('Fusion des fichiers gardés : %s' % e)
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':
         threading.Thread(target=maj_auto, daemon=True).start()
     ThreadingHTTPServer(('', PORT), Requete).serve_forever()
