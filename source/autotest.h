@@ -557,8 +557,8 @@ static int autotestMaj(float dt) {
             int t = glbLireModele(nom, &g);
             /* même nombre de triangles, même boîte englobante, mêmes couleurs (à l'arrondi sRGB près) */
             float bf[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, bg[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, cf = 0, cg = 0;
-            for (int k = 0; k < f.n; k++) for (int a = 0; a < 3; a++) { bf[a] = fminf(bf[a], f.v[k * 10 + a]); bf[a + 3] = fmaxf(bf[a + 3], f.v[k * 10 + a]); cf += f.v[k * 10 + 6 + a] + f.v[k * 10 + 9]; }
-            for (int k = 0; k < g.n; k++) for (int a = 0; a < 3; a++) { bg[a] = fminf(bg[a], g.v[k * 10 + a]); bg[a + 3] = fmaxf(bg[a + 3], g.v[k * 10 + a]); cg += g.v[k * 10 + 6 + a] + g.v[k * 10 + 9]; }
+            for (int k = 0; k < f.n; k++) for (int a = 0; a < 3; a++) { bf[a] = fminf(bf[a], f.v[k * VF + a]); bf[a + 3] = fmaxf(bf[a + 3], f.v[k * VF + a]); cf += f.v[k * VF + 6 + a] + f.v[k * VF + 9]; }
+            for (int k = 0; k < g.n; k++) for (int a = 0; a < 3; a++) { bg[a] = fminf(bg[a], g.v[k * VF + a]); bg[a + 3] = fmaxf(bg[a + 3], g.v[k * VF + a]); cg += g.v[k * VF + 6 + a] + g.v[k * VF + 9]; }
             int ok = f.n > 0 && f.n == g.n && t * 3 == g.n && fabsf(cf - cg) < 0.01f * f.n;
             for (int a = 0; a < 6; a++) ok &= fabsf(bf[a] - bg[a]) < 1e-3f;
             if (!ok) SDL_Log("[test] %s : formes %d sommets, .glb %d sommets", ESP[i].id, f.n, g.n);
@@ -1514,7 +1514,7 @@ static int autotestMaj(float dt) {
               for (size_t i = 0; i < sizeof MOBILIER_SORTES / sizeof *MOBILIER_SORTES; i++) {
                   Constr a = {0}, b = {0}; mobilier(&a, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3);
                   MEUBLES_C = 1; mobilier(&b, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3); MEUBLES_C = 0;
-                  int d = a.n != b.n; for (int k = 0; !d && k < a.n * 10; k++) d = fabsf(a.v[k] - b.v[k]) > 2e-3f;
+                  int d = a.n != b.n; for (int k = 0; !d && k < a.n * VF; k++) d = fabsf(a.v[k] - b.v[k]) > 2e-3f;
                   if (d) { diff++; SDL_Log("[test] meuble différent de decors.h : %s (%d / %d sommets)", MOBILIER_SORTES[i], a.n, b.n); }
                   free(a.v); free(b.v); }
               verifier(!manque && !diff, "les meubles de meubles3d.json : tous là, comme dans decors.h"); }
@@ -1525,7 +1525,7 @@ static int autotestMaj(float dt) {
                   const char *nom = jstr(d, "nom", ""); int x = 7, y = 5; nd++;
                   Constr a = {0}, b = {0}; decorEssai(&a, nom, x, y); DECORS_C = 1; decorEssai(&b, nom, x, y); DECORS_C = 0;
                   int dd = a.n != b.n;
-                  if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * 10; k++) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f;
+                  if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * VF; k++) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f;
                   if (dd) { diff++; SDL_Log("[test] décor différent du dessin en C : %s (%d / %d sommets)", nom, a.n, b.n); }
                   free(a.v); free(b.v); }
               C.L = L0; C.H = H0; C.interieur = in0;
@@ -1787,7 +1787,7 @@ static int autotestMaj(float dt) {
         { Constr c1 = {0}, c2 = {0};      /* un décor dessiné en C (pas dans decors3d.json) : ses sommets sont tournés (cTourner) */
           decorPiece(&c1, "decor-inconnu-essai", 5, 5, NULL);
           DECOR_ANGLE = PI / 4; decorPiece(&c2, "decor-inconnu-essai", 5, 5, NULL); DECOR_ANGLE = DECOR_SANS_ANGLE;
-          int diff = 0; for (int i = 0; i < c1.n && i < c2.n; i++) if (fabsf(c1.v[i * 10] - c2.v[i * 10]) > 1e-3f) diff = 1;
+          int diff = 0; for (int i = 0; i < c1.n && i < c2.n; i++) if (fabsf(c1.v[i * VF] - c2.v[i * VF]) > 1e-3f) diff = 1;
           verifier(c1.n > 0 && c1.n == c2.n && diff, "un décor dessiné en C est tourné aussi");
           free(c1.v); free(c2.v); }
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].cache) { h = &C.pnj[i]; break; }
@@ -1877,6 +1877,48 @@ static int autotestMaj(float dt) {
             if (AT.t > .45f) { verifier(M.marche > 0, "le héros marche"); capture("77-taille-bras"); ATH.phase = 2; }
             break; }
         if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; P = garde; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 72: { /* les textures (admin → Modèles 3D → Textures, demande de steve) : l'atlas, les formes texturées, les .glb importés */
+        if (ATH.phase == 0) {
+            int bois = texTuile("bois"), brique = texTuile("brique");
+            verifier(bois >= 0 && brique >= 0 && bois != brique && texTuile("bois") == bois, "textures/bois.png et brique.png : une case de l'atlas chacune");
+            verifier(texTuile("texture-qui-n-existe-pas") < 0, "une texture absente : pas de case (la forme garde sa couleur)");
+            cJSON *m = cJSON_Parse("{\"formes\":[{\"forme\":\"boite\",\"pos\":[0,0.5,0],\"taille\":[0.5,0.5,0.5],\"couleur\":\"#ffffff\",\"texture\":\"bois\",\"rep\":2},"
+                                   "{\"forme\":\"sphere\",\"pos\":[0,1.5,0],\"taille\":[0.2,0.2,0.2],\"couleur\":\"#ff0000\"}]}");
+            Constr c = {0}; MB = m4id(); meubleFormes(&c, m); cJSON_Delete(m);
+            int texOk = 1, sansOk = 1; float umax = 0;
+            for (int k = 0; k < c.n; k++) { float *d = c.v + (size_t)k * VF;
+                if (d[1] < 1.1f) { if ((int)d[12] != bois) texOk = 0; umax = fmaxf(umax, d[10]); } else if (d[12] > -.5f) sansOk = 0; }
+            verifier(c.n == 36 + 8 * 5 * 2 * 3 - 8 * 2 * 3 && texOk && fabsf(umax - 2) < 1e-3f, "une boîte en bois : texture sur chaque sommet, répétée 2 fois par mètre");
+            verifier(sansOk && CTEX < -.5f, "la forme suivante, sans texture, reste en couleur");
+            free(c.v);
+            Constr g = {0}; char gl[64]; snprintf(gl, sizeof gl, "animones3d/%s.glb", ESP[0].id);
+            verifier(glbAjouter(&g, gl, m4trans(v3(3, 0, 3))) > 0 && g.n > 0 && g.v[0] > 2, "un modèle .glb ajouté comme décor (placé, tourné)");
+            free(g.v);
+            /* un .glb exporté de Blender (tools/glb_essai.py, posé sur le « NAS » par test_pc.sh) : nœud tourné, image dans le .glb */
+            int nasAvant = CONTENU_NAS; CONTENU_NAS = 1; Constr b = {0};
+            int tb = glbAjouter(&b, "decors3d/essai-blender.glb", m4id()); CONTENU_NAS = nasAvant;
+            if (tb > 0) {
+                float ymin = 1e9f, ymax = -1e9f; int tx = 1;
+                for (int k = 0; k < b.n; k++) { float *d = b.v + (size_t)k * VF; ymin = fminf(ymin, d[1]); ymax = fmaxf(ymax, d[1]); if (d[12] < 0) tx = 0; }
+                verifier(tb == 12 && fabsf(ymin) < 1e-3f && fabsf(ymax - 1.2f) < 1e-3f && tx, "un .glb de Blender : 12 triangles, nœud agrandi (1,2 m de haut), texture de son image");
+            } else verifier(0, "un .glb de Blender : decors3d/essai-blender.glb lu (tools/test_pc.sh le prépare)");
+            free(b.v);
+            size_t n = 0; unsigned char *png = (unsigned char *)lireContenu("textures/tuiles.png", &n);
+            int t = png ? texTuilePNG("essai.glb#0", png, n) : -1; free(png);
+            verifier(t >= 0 && t != bois && texTuilePNG("essai.glb#0", NULL, 0) == t, "une image dans un .glb : rangée dans l'atlas une seule fois");
+            /* la maison de Bourg-Trèfle en briques et en tuiles (ce que ferait la page d'admin) */
+            cJSON *d; cJSON_ArrayForEach(d, cJSON_GetObjectItem(decorJSON("arbre") ? DECORS_J : NULL, "decors")) if (!strcmp(jstr(d, "nom", ""), "maison")) {
+                int i = 0; cJSON *f; cJSON_ArrayForEach(f, cJSON_GetObjectItem(d, "formes")) {
+                    if (i == 1) cJSON_AddStringToObject(f, "texture", "brique");
+                    if (i == 10) { cJSON_AddStringToObject(f, "texture", "tuiles"); cJSON_ReplaceItemInObject(f, "couleur", cJSON_CreateString("#ffffff")); }
+                    i++; } }
+            heureForcee = 14; M.infoT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 7.8f);
+            M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("78-textures"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+            ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

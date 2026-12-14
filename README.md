@@ -497,6 +497,24 @@ leur place de 3 x 3 cases ne change pas. Forme « prisme » (toits, tente : `cPr
 `ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
 l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
 
+### Textures et modèles faits dans Blender (page d'admin du NAS, demande de steve)
+
+**Modèles 3D → Textures** : les images de `contenu/textures/<nom>.png` (carrées, 16 à 128 points ; 10 de départ écrites par
+`python3 tools/textures_depart.py` : bois, pierre, brique, herbe, tuiles, tissu, métal, sable, feuillage, neige). On en crée (unie ou
+copiée d'une autre), on en importe (PNG ou JPEG, réduite à 128 x 128), on les peint au pixel (crayon, pot de peinture, pipette, gomme =
+trous transparents, peinture « en boucle » pour des bords qui se raccordent, grain, plus clair / sombre, teinter, retourner, décaler),
+avec l'aperçu répété et sur un cube ; la page dit quels modèles s'en servent (`/api/admin/textures`).
+Chaque forme d'un Animone, d'un meuble, d'un décor ou d'une pièce des personnages peut prendre une **texture** et un nombre de
+**répétitions par mètre** (« texture », « rep » ; la couleur de la forme la teinte : blanc = telle quelle). Le jeu range toutes les textures
+dans un atlas de 2048 x 2048 (16 x 16 cases de 128 ; `source/textures.h`) ; un sommet a 13 flottants (`VF` de rendu.h : position, normale,
+couleur, lumière, u, v, case). `gen_animone3d.py` écrit la texture dans le `.glb` (image `../textures/<nom>.png`).
+
+**Importer un .glb** (Modèles 3D → Meubles ou Décors des cartes) : un modèle fait dans Blender (Fichier → Exporter → glTF 2.0, « glTF Binary »),
+envoyé dans `meubles3d/<sorte>.glb` ou `decors3d/<nom>.glb` et noté dans « glb » de la fiche ; les formes de la liste s'ajoutent
+par-dessus (aucune forme permise). Le jeu (`glbAjouter` de decors.h) garde ses nœuds, couleurs, couleurs des sommets et textures (images dans
+le .glb). 1 unité = 1 m, posé sur le sol, l'avant de Blender vers +z. 20 000 triangles au plus. `tools/glb_essai.py` écrit un petit .glb
+« comme Blender » (étape 72 du scénario, capture `78-textures`). Les Animones faits dans Blender passent toujours par Contenu → `animones3d/<id>.glb`.
+
 ### Mon apparence : la garde-robe du héros (comme Animone 2D)
 
 **Menu → Plus → Système → Mon apparence** : la couleur de peau, puis pour la coiffure, le haut, le bas, les chaussures, le chapeau

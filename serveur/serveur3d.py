@@ -461,6 +461,10 @@ def contenu_envoyer(rel, data):
             json.loads(data.decode('utf-8'))
         except (UnicodeDecodeError, ValueError) as e:
             raise MajErreur('Ce JSON n\'est pas valide : %s' % e)
+    if rel.endswith('.png') and data[:8] != b'\x89PNG\r\n\x1a\n':
+        raise MajErreur('Ce fichier n\'est pas une image PNG.')
+    if rel.endswith('.glb') and data[:4] != b'glTF':
+        raise MajErreur('Ce fichier n\'est pas un .glb (glTF binaire) : dans Blender, Fichier → Exporter → glTF 2.0, format « glTF Binary ».')
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p + '.tmp', 'wb') as f:
         f.write(data)
@@ -497,7 +501,7 @@ def contenu_supprimer(rel):
 # La page la change avec un aperçu 3D en direct ; ici on la vérifie, on l'écrit sur le NAS et on refait le .glb avec
 # gen_animone3d.py (copié à côté de ce serveur par la CI) ; l'image de repli 2D vient de l'aperçu de la page.
 # Comme tout fichier changé sur le NAS, une nouvelle Release ne l'écrase pas (« remettre comme dans la Release » : onglet Contenu).
-MOD_FORMES = ('sphere', 'cone', 'cylindre', 'boite', 'tour')
+MOD_FORMES = ('sphere', 'cone', 'cylindre', 'boite', 'tour', 'prisme')
 MOD_OS = ('corps', 'tete', 'bras', 'jambe', 'patte', 'aile', 'queue')
 MOD_FAMILLES = ('bipede', 'quadrupede', 'oiseau')
 _gen_mod = None
@@ -550,6 +554,19 @@ def _nb3(v, a, b, defaut):
     return [round(_nombre(x, a, b, d), 4) for x, d in zip(v, defaut)]
 
 
+def forme_texture(s, o):
+    """« texture » (une image de contenu/textures/, page Textures) et « rep » (répétitions par mètre) d'une forme."""
+    t = str(s.get('texture') or '').strip().lower()
+    if t:
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,39}', t):
+            raise MajErreur('Nom de texture invalide : %s' % t[:40])
+        o['texture'] = t
+        rep = round(_nombre(s.get('rep'), 0.05, 20, 1), 3)
+        if rep != 1:
+            o['rep'] = rep
+    return o
+
+
 def modele_propre(m):
     """La recette envoyée par la page, vérifiée forme par forme (les mêmes champs que tools/dessin3d.py)."""
     if not isinstance(m, list) or not 1 <= len(m) <= 400:
@@ -578,7 +595,7 @@ def modele_propre(m):
             if not isinstance(pr, list) or not 2 <= len(pr) <= 40:
                 raise MajErreur('Une forme « tour » demande un profil de 2 à 40 points.')
             o['profil'] = [[round(_nombre(a[0], -1, 1, 0), 3), round(_nombre(a[1], 0, 2, 0), 3)] for a in pr if isinstance(a, list) and len(a) == 2]
-        out.append(o)
+        out.append(forme_texture(s, o))
     return out
 
 
@@ -625,6 +642,39 @@ def modele_remettre(i):
             if rel.endswith('.json'):
                 raise
     return {'ok': 1}
+
+
+# ---------------------------------------------------------------- les textures (page d'admin → Modèles 3D → Textures)
+# Les images de contenu/textures/<nom>.png (carrées, 16 à 128 points) se posent sur les formes (« texture », « rep ») des
+# Animones, meubles, décors et pièces des personnages ; le jeu les range dans un atlas (source/textures.h). La page les dessine
+# et les envoie par « envoyer » ; ici on les liste avec les modèles qui s'en servent.
+def textures_liste():
+    dos = os.path.join(RACINE, 'textures'); r = maj_reglages().get('fichiers', {}); l = {}
+    try:
+        noms = sorted(n for n in os.listdir(dos) if n.endswith('.png') and re.fullmatch(r'[a-z0-9][a-z0-9-]{0,39}\.png', n))
+    except OSError:
+        noms = []
+    for n in noms:
+        rel = 'textures/' + n; p = os.path.join(dos, n); cle = 'contenu/' + rel
+        etat = 'ajoute' if cle not in r else 'change' if _sha(p) != r[cle] else 'release'
+        l[n[:-4]] = {'nom': n[:-4], 'chemin': rel, 'date': int(os.path.getmtime(p)), 'etat': etat, 'utilise': []}
+
+    def noter(formes, qui):
+        for f in formes or []:
+            t = isinstance(f, dict) and f.get('texture')
+            if t:
+                e = l.get(t) or l.setdefault(t, {'nom': t, 'chemin': '', 'date': 0, 'etat': 'absente', 'utilise': []})
+                if qui not in e['utilise']:
+                    e['utilise'].append(qui)
+    for m in _lj('meubles3d.json', {}).get('meubles', []):
+        noter(m.get('formes'), 'meuble %s' % m.get('sorte'))
+    for x in _lj('decors3d.json', {}).get('decors', []):
+        noter(x.get('formes'), 'décor %s' % x.get('nom'))
+    for x in _lj('apparence3d.json', {}).get('pieces', []):
+        noter(x.get('formes'), 'pièce %s' % x.get('id'))
+    for i in _lj('animones/liste.json', []):
+        noter(_lj('animones/%s.json' % i, {}).get('modele'), 'Animone %s' % i)
+    return {'textures': sorted(l.values(), key=lambda e: e['nom'])}
 
 
 # ---------------------------------------------------------------- les meubles 3D (page d'admin → Meubles 3D, demande de steve)
@@ -730,9 +780,10 @@ def meuble_lire(sorte):
     raise MajErreur('Meuble inconnu : %s' % str(sorte)[:30])
 
 
-def meuble_formes_propres(m):
-    """La recette envoyée par la page, vérifiée forme par forme (ce que lit meubleFormes() de source/decors.h)."""
-    if not isinstance(m, list) or not 1 <= len(m) <= 200:
+def meuble_formes_propres(m, vide=False):
+    """La recette envoyée par la page, vérifiée forme par forme (ce que lit meubleFormes() de source/decors.h).
+    vide : aucune forme permise (le meuble ou le décor a un modèle .glb importé)."""
+    if not isinstance(m, list) or not (0 if vide else 1) <= len(m) <= 200:
         raise MajErreur('Il faut entre 1 et 200 formes.')
     out = []
     for s in m:
@@ -765,8 +816,24 @@ def meuble_formes_propres(m):
                 o['lat'] = lat
         if s.get('miroir'):
             o['miroir'] = True
-        out.append(o)
+        out.append(forme_texture(s, o))
     return out
+
+
+def glb_propre(v, dossier, nom):
+    """« glb » d'un meuble ou d'un décor : un .glb envoyé par la page (bouton « Importer un .glb ») dans <dossier>/<nom>.glb."""
+    v = str(v or '').strip()
+    if not v:
+        return ''
+    if v != '%s/%s.glb' % (dossier, nom.replace('@', '-')):
+        raise MajErreur('Modèle .glb mal nommé : %s' % v[:60])
+    try:
+        with open(os.path.join(RACINE, *v.split('/')), 'rb') as f:
+            if f.read(4) != b'glTF':
+                raise MajErreur('%s n\'est pas un fichier .glb (glTF binaire).' % v)
+    except OSError:
+        raise MajErreur('Le modèle %s n\'est pas sur le NAS : importez-le d\'abord.' % v)
+    return v
 
 
 def _sorte_valide(s):
@@ -810,7 +877,12 @@ def meuble_ecrire(d):
         if not m:
             raise MajErreur('Meuble inconnu.')
         m['nom'] = str(d.get('nom') or m.get('nom') or sorte)[:40]
-        m['formes'] = meuble_formes_propres(d.get('formes'))
+        glb = glb_propre(d.get('glb'), 'meubles3d', sorte)
+        formes = meuble_formes_propres(d.get('formes'), vide=bool(glb))
+        m.pop('glb', None); m.pop('formes', None)
+        if glb:
+            m['glb'] = glb
+        m['formes'] = formes
         r = atelier_ecrire('meubles3d.json', f, version, 'meuble %s' % sorte)
         objs = {str(o.get('id')): o for o in d.get('objets') or [] if isinstance(o, dict)}
 
@@ -1137,8 +1209,11 @@ def decor_ecrire(d):
         x = next((e for e in f['decors'] if e.get('nom') == nom), None)
         if not x:
             raise MajErreur('Décor inconnu.')
-        formes = meuble_formes_propres(d.get('formes'))
+        glb = glb_propre(d.get('glb'), 'decors3d', nom)
+        formes = meuble_formes_propres(d.get('formes'), vide=bool(glb))
         n = {'nom': nom, 'titre': str(d.get('titre') or x.get('titre') or nom)[:40]}
+        if glb:
+            n['glb'] = glb
         if d.get('tourner'):
             n['tourner'] = True
         if d.get('surleau', x.get('surleau')):
@@ -4150,7 +4225,7 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
+        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js', '/admin/textures3d.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')
@@ -4260,6 +4335,8 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(meuble_supprimer(d))
             if quoi == 'meuble_remettre':
                 return self._json(meuble_remettre(str(d.get('sorte', ''))))
+            if quoi == 'textures':                   # les textures des modèles
+                return self._json(textures_liste())
             if quoi == 'decors':                     # l'éditeur des décors 3D des cartes
                 return self._json(decors_liste())
             if quoi == 'decor':

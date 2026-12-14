@@ -483,7 +483,7 @@ static int carteCharger(const char *id) {
                   couleurHex(C.sol[y][x] == 'm' ? "#2f86d8" : C.sol[y][x] == 'w' ? "#5a8a6a" : C.sol[y][x] == 'W' ? "#2a4a6a" : "#4aa3e8"), 0);
     }
     /* le décor rejoint le terrain, puis tout est découpé en blocs */
-    for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * 10; cPoint(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
+    for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * VF; cPointT(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
     free(cd.v);
     C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     C.eau = envoyer(&ce);

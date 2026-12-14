@@ -13,26 +13,17 @@ const M3 = {liste: [], fiche: null, modele: [], sel: -1, hist: [], futur: [], ch
 function glInit(canvas) {
   const gl = canvas.getContext('webgl', {preserveDrawingBuffer: true, premultipliedAlpha: false, alpha: true, antialias: true});
   if (!gl) { canvas.replaceWith(Object.assign(document.createElement('p'), {textContent: 'Ce navigateur ne sait pas faire de WebGL : pas d\'aperçu.'})); return; }
-  const vs = 'attribute vec3 p; attribute vec3 n; attribute vec3 c; uniform mat4 mvp; varying vec3 vc;' +
-             'void main(){ vec3 l = normalize(vec3(0.4, 0.8, 0.6)); float d = max(dot(normalize(n), l), 0.0);' +
-             ' vc = c * (0.45 + 0.6 * d); gl_Position = mvp * vec4(p, 1.0); }';
-  const fs = 'precision mediump float; varying vec3 vc; void main(){ gl_FragColor = vec4(vc, 1.0); }';
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  const pr = apProgramme(gl, false);
   M3.gl = gl; M3.prog = pr; M3.buf = gl.createBuffer(); M3.sol = gl.createBuffer();
   // un petit sol en damier (repère : 1 case = 25 cm)
   const s = []; for (let i = -4; i < 4; i++) for (let j = -4; j < 4; j++) { const c = (i + j) & 1 ? [.93, .89, .82] : [.86, .81, .73], a = i * .25, b = j * .25;
     for (const [x, z] of [[a, b], [a, b + .25], [a + .25, b + .25], [a, b], [a + .25, b + .25], [a + .25, b]]) s.push(x, 0, z, 0, 1, 0, ...c); }
-  gl.bindBuffer(gl.ARRAY_BUFFER, M3.sol); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(s), gl.STATIC_DRAW); M3.nsol = s.length / 9;
+  gl.bindBuffer(gl.ARRAY_BUFFER, M3.sol); gl.bufferData(gl.ARRAY_BUFFER, apSol(s), gl.STATIC_DRAW); M3.nsol = s.length / 9;
+  TEX3D.abonnes.push(() => glDessiner());
 }
 function glMaj() {
   if (!M3.gl) return;
-  const T = formesTriangles(M3.modele, M3.sel, M3.os), v = new Float32Array(T.length * 27); let k = 0;
-  for (const [a, b, c, col] of T) {
-    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-    for (const p of [a, b, c]) { v.set(p, k); v.set(n, k + 3); v.set(col, k + 6); k += 9; }
-  }
+  const T = formesTriangles(M3.modele, M3.sel, M3.os), v = apSommets(T);
   M3.gl.bindBuffer(M3.gl.ARRAY_BUFFER, M3.buf); M3.gl.bufferData(M3.gl.ARRAY_BUFFER, v, M3.gl.DYNAMIC_DRAW); M3.n = T.length * 3;
   $('m3-tris').textContent = T.length + ' triangles (de près)';
   glDessiner();
@@ -46,12 +37,8 @@ function glDessiner(icone) {
   const yaw = icone ? 0.45 : M3.yaw, pitch = icone ? 0.18 : M3.pitch, dist = icone ? 2.3 : M3.dist, c = icone ? [0, 0.5, 0] : M3.cible;
   const oeil = [c[0] + Math.sin(yaw) * Math.cos(pitch) * dist, c[1] + Math.sin(pitch) * dist, c[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
   const vp = mmul(perspective(0.75, w / h, 0.05, 50), regarder(oeil, c));
-  gl.useProgram(M3.prog);
-  const lier = (buf) => { gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    for (const [nom, off] of [['p', 0], ['n', 12], ['c', 24]]) { const l = gl.getAttribLocation(M3.prog, nom); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 36, off); } };
-  const mvp = gl.getUniformLocation(M3.prog, 'mvp');
-  if (!icone) { gl.uniformMatrix4fv(mvp, false, vp); lier(M3.sol); gl.drawArrays(gl.TRIANGLES, 0, M3.nsol); }
-  gl.uniformMatrix4fv(mvp, false, mmul(vp, ech([e, e, e]))); lier(M3.buf); gl.drawArrays(gl.TRIANGLES, 0, M3.n);
+  if (!icone) apDessiner(gl, M3.prog, M3.sol, M3.nsol, vp);
+  apDessiner(gl, M3.prog, M3.buf, M3.n, mmul(vp, ech([e, e, e])));
 }
 function iconePNG() {
   // l'image de repli 2D (256 x 256, fond transparent) : l'aperçu de trois quarts, sans le sol ni la forme choisie en clair
@@ -126,8 +113,10 @@ function formeFiche() {
     <div class="m3-l"><label><input type="checkbox" id="m3-miroir"${s.miroir ? ' checked' : ''}> miroir (une copie de l'autre côté, x → −x)</label>
       <label><input type="checkbox" id="m3-lum"${s.lumineux ? ' checked' : ''}> brille dans le noir</label>
       <label><input type="checkbox" id="m3-tete"${s.tete ? ' checked' : ''}> c'est la tête</label></div>
+    ${texChamp(s, 'm3', () => formeFiche())}
     ${s.forme === 'tour' ? `<div class="m3-l"><b>Profil</b> <span class="leg">[[y de -1 à 1, rayon], …] du bas vers le haut</span><textarea id="m3-profil" rows="3">${esc(JSON.stringify(s.profil || [[-1, 0], [0, 1], [1, 0]]))}</textarea></div>` : ''}`;
   const maj = (f) => { memo(); f(); formesListe(); glMaj(); };
+  texBrancher(s, 'm3', maj, () => formeFiche());
   $('m3-forme').onchange = e => maj(() => { s.forme = e.target.value; if (s.forme === 'tour' && !s.profil) s.profil = [[-1, 0], [-0.5, 0.9], [0.3, 0.8], [1, 0]]; formeFiche(); });
   $('m3-coul').oninput = e => { if (!$('m3-coul')._m) { memo(); $('m3-coul')._m = 1; } s.couleur = e.target.value; formesListe(); glMaj(); };
   $('m3-coul').onchange = () => { $('m3-coul')._m = 0; };
