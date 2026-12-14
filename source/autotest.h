@@ -434,7 +434,7 @@ static int autotestMaj(float dt) {
     if (AT_ENLIGNE == 2) return autotestZoe(dt);
     if (AT_ENLIGNE == 3) return autotestTactile(dt);
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
-    if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)]) { if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
+    if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)] % 3) {   /* (un décor à formes : on peut être dans sa case) */ if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {
     case 0: VUE_DRESSEURS = 0; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj(); OPT.rencontres = 1; OPT.inverser = 0; if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
     case 1: if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
@@ -608,7 +608,7 @@ static int autotestMaj(float dt) {
     case 26: { /* les collisions : on glisse le long d'un mur sans y entrer */
         int ok = 0, cx = 0, cz = 0;
         for (int z = 1; z + 1 < C.H && !ok; z++) for (int x = 1; x + 1 < C.L && !ok; x++)
-            if (C.bloque[z][x] && !caseMur(x, z + 1, hauteurNiv(C.niv[z + 1][x])) && !caseMur(x + 1, z + 1, hauteurNiv(C.niv[z + 1][x])) && C.niv[z + 1][x] == C.niv[z + 1][x + 1]) { cx = x; cz = z; ok = 1; }
+            if (C.bloque[z][x] && C.bloque[z][x] != 3 && !caseMur(x, z + 1, hauteurNiv(C.niv[z + 1][x])) && !caseMur(x + 1, z + 1, hauteurNiv(C.niv[z + 1][x])) && C.niv[z + 1][x] == C.niv[z + 1][x + 1]) { cx = x; cz = z; ok = 1; }
         verifier(ok, "un mur pour les collisions");
         if (ok) {
             float x = cx + .5f, z = cz + 1.5f;
@@ -1209,7 +1209,7 @@ static int autotestMaj(float dt) {
             verifier(vu, "« Monter » dans le menu (un Animone qui porte)");
             MN.sel = menuIdx(MN_MONTURE); IN.a = 1; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .2f) {
-            verifier(M.monture && !MN.page, "monter sur son dos"); AT.x0 = M.x; AT.z0 = M.z; ATH.phase = 2; AT.t = 0; break; }
+            verifier(M.monture && !MN.page, "monter sur son dos"); AT.x0 = M.x; AT.z0 = M.z; M.pasSansRencontre = 60; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) { IN.my = -1; if (AT.t > .8f) { float d = sqrtf((M.x - AT.x0) * (M.x - AT.x0) + (M.z - AT.z0) * (M.z - AT.z0));
             SDL_Log("[test] à dos d'Animone : %.1f m en 0,8 s", d); M.camAngle = M.angle + PI + .8f; ATH.phase = 3; AT.t = 0; } break; }
         if (ATH.phase == 3 && AT.t > .4f) { capture("55-monture"); ATH.phase = 4; AT.t = 0; break; }
@@ -1779,6 +1779,22 @@ static int autotestMaj(float dt) {
         break; }
     case 69: { /* l'éditeur de cartes (atelier, demande de steve) : décors tournés, habitants qui marchent au hasard ou suivent un trajet, qui donnent un objet */
         mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+        {   /* collisions à la forme des modèles (steve) : on tourne autour du lampadaire (8, 14) ; on bute contre son poteau */
+            int lx = 8, lz = 14, n = COLNB[lz][lx]; float r = 1;
+            for (int k = COLDEB[lz][lx]; k < COLDEB[lz][lx] + n; k++) r = fminf(r, COLF[k].rond ? COLF[k].ex : 1);
+            verifier(C.bloque[lz][lx] == 3 && n >= 1 && r < .15f, "le lampadaire ne bloque que son poteau");
+            float x = lx - .1f, z = lz + .5f; physDeplacer(&x, &z, 1.2f, 0, .24f);
+            verifier(x > lx + .15f && x < lx + .3f, "on bute contre le poteau");
+            x = lx - .1f; z = lz + .15f; physDeplacer(&x, &z, 1.2f, 0, .24f);
+            verifier(x > lx + 1 && fabsf(z - (lz + .15f)) < .02f, "on passe à côté du poteau, dans sa case");
+            int dehors = 0, tot = 0; char quoi[64] = "";
+            for (int cz = 0; cz < C.H; cz++) for (int cx = 0; cx < C.L; cx++) if (C.bloque[cz][cx] == 3)
+                for (int k = COLDEB[cz][cx]; k < COLDEB[cz][cx] + COLNB[cz][cx]; k++) { const ColForme *f = &COLF[k]; tot++;
+                    float e = f->rond ? f->ex : fabsf(f->ux) * f->ex + fabsf(f->uz) * f->ez, ez = f->rond ? f->ex : fabsf(f->uz) * f->ex + fabsf(f->ux) * f->ez;
+                    if (f->cx - e < cx - .2f || f->cx + e > cx + 1.2f || f->cz - ez < cz - .2f || f->cz + ez > cz + 1.2f) { dehors++; snprintf(quoi, sizeof quoi, "%d,%d", cx, cz); } }
+            SDL_Log("[test] %d empreintes à Bourg-Trèfle, %d débordent (%s)", tot, dehors, quoi);
+            verifier(tot > 10 && dehors == 0, "les empreintes restent dans leur case");
+        }
         { Constr c1 = {0}, c2 = {0};      /* « angle » d'un décor : DECOR_ANGLE remplace le hasard de « tourner » */
           DECOR_ANGLE = 0; decorJSONDessiner(&c1, "barriere", v3(5.5f, 0, 5.5f), 5, 5, 1);
           DECOR_ANGLE = PI / 2; decorJSONDessiner(&c2, "barriere", v3(5.5f, 0, 5.5f), 5, 5, 1); DECOR_ANGLE = DECOR_SANS_ANGLE;

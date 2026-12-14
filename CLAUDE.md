@@ -83,6 +83,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`habitantAgir` de histoire.h), `"cadeau"` / `"cadeauNombre"` ; types et tenue dans `cartes.js` (`HAB_TYPES`, `ficheTenue` → pnj3d.json).
   Un décor dessiné en C est tourné après coup (`cTourner`, rendu.h) ; un objet posé (coffre, obstacle…) avec `Habitant.tourne` est
   dessiné tourné autour de sa case (`DESSIN_AUTOUR`, appliqué par `dessiner()`).
+  Collisions à la forme des modèles (steve, 2026-12-14) : pendant `decorPiece` (carteCharger, `COL_NOTE`), cBoite/cTronc/cSphere/cPrisme
+  notent l'empreinte au sol de ce qui touche la hauteur du corps (`COLF`, rendu.h ; sphère coupée à `COL_HAUT`) ; la case vaut alors
+  `C.bloque = 3` (bloquée pour les habitants, mais le joueur ne bute que contre `COLDEB`/`COLNB` : `physForme`, physique.h). Sans forme
+  notée, toute la case bloque. `"traversable"` : sur le modèle (decors3d.json, admin) ou sur l'objet de la carte (atelier) ;
+  `colNoterSommets` pour un modèle fait de sommets (.glb).
   Étape 69 du scénario.
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).

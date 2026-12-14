@@ -394,11 +394,14 @@ static int glbAjouter(Constr *c, const char *nom, M4 m) {
         float t = CTEX; CTEX = -1; glbLireModele(nom, &k->c); CTEX = t;
     }
     if (!k->c.n) return 0;
+    float *col = COL_NOTE ? (float *)malloc(sizeof(float) * 3 * k->c.n) : NULL;     /* les collisions : l'empreinte du .glb (rendu.h) */
     for (int i = 0; i < k->c.n; i++) {
         const float *d = k->c.v + (size_t)i * VF;
+        if (col) { V3 q = m4point(m, v3(d[0], d[1], d[2])); col[i * 3] = q.x; col[i * 3 + 1] = q.y; col[i * 3 + 2] = q.z; }
         V3 n = vnorm(v3(m.m[0] * d[3] + m.m[4] * d[4] + m.m[8] * d[5], m.m[1] * d[3] + m.m[5] * d[4] + m.m[9] * d[5], m.m[2] * d[3] + m.m[6] * d[4] + m.m[10] * d[5]));
         cPointT(c, m4point(m, v3(d[0], d[1], d[2])), n, v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]);
     }
+    if (col) { colNoterSommets(col, k->c.n, m4point(m, v3(0, 0, 0))); free(col); }
     return k->c.n / 3;
 }
 static int meubleFormes(Constr *c, cJSON *m) {
@@ -695,6 +698,7 @@ static int decorsExporter(const char *chemin) {
         if (varie) { cJSON_AddTrueToObject(d, "tourner"); cJSON_AddNumberToObject(d, "varier", .15); }
         if (!strcmp(nom, "nenuphar") || !strcmp(nom, "lotus")) cJSON_AddTrueToObject(d, "surleau");
         if (!strcmp(nom, "barriere")) cJSON_AddTrueToObject(d, "aligner");
+        if (!strncmp(nom, "fleurs-", 7) || !strncmp(nom, "champignons", 11) || !strcmp(nom, "nenuphar") || !strncmp(nom, "herbes", 6) || !strncmp(nom, "hautes-herbes", 13)) cJSON_AddTrueToObject(d, "traversable");
         cJSON_AddItemToObject(d, "formes", f[0]); cJSON_AddItemToArray(L, d); n++;
     }
     DECORS_C = 0;
