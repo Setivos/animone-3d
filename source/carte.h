@@ -174,7 +174,10 @@ static void meteoMaj(void) {
 static Mesh JAMBE, LUCIOLE;
 
 static int solEau(char c);
-static float hauteurNiv(int n) { return n <= 0 ? -0.35f : n == 1 ? 0.f : 0.3f; }
+/* la hauteur d'une case : 0 = un creux (eau), 1 = le sol, puis un cran de 30 cm par chiffre (2 = 30 cm … 9 = 2,40 m).
+   Un cran se monte en marchant (PAS_MAX de physique.h) ; deux crans d'un coup font une falaise. */
+#define NIV_CRAN 0.3f
+static float hauteurNiv(int n) { return n <= 0 ? -0.35f : (n > 9 ? 8 : n - 1) * NIV_CRAN; }
 static float hauteurSol(float x, float z) {
     int tx = (int)floorf(x), tz = (int)floorf(z);
     if (tx < 0 || tz < 0 || tx >= C.L || tz >= C.H) return 0;

@@ -4084,7 +4084,7 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js'):   # les éditeurs des modèles, meubles et personnages 3D
+        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')

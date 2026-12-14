@@ -444,9 +444,16 @@ messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack
 
 `http://<nas>:8886/atelier` (même mot de passe que la page d'admin) : les fiches des Animones (stats, types, talent, évolution,
 attaques), les attaques, objets, quêtes, badges, boutiques, missions, médailles, fêtes, calendrier, village, mini-jeux, Duel…
-(un formulaire par fichier), un **éditeur de cartes** (vue de dessus : sol, hauteurs, décors, bâtiments, habitants, passages,
-départ, rencontres), et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
+(un formulaire par fichier), un **éditeur de cartes** (sol, hauteurs, décors, bâtiments, habitants, passages, départ, rencontres),
+et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
 événement), codes trésor, tournoi scellé, jouer ensemble, santé du jeu. Chaque enregistrement garde l'ancienne version.
+
+L'éditeur de cartes montre la carte **en 3D comme dans le jeu** (`serveur/atelier3d/carte3d.js` : même terrain que `carteCharger`,
+décors et bâtiments de `decors3d.json`, meubles de `meubles3d.json`, murs des intérieurs) et l'on y peint directement ; le bouton
+« Dessus » garde la vue case par case. Vue 3D : clic droit glissé = tourner, Maj + glisser (ou clic du milieu) = déplacer, molette =
+zoomer, outil « Vue » pour le doigt. Hauteurs : « Monter » / « Descendre » (un cran par case et par coup de pinceau) ou un chiffre ;
+1 = le sol, chaque cran en plus = 30 cm jusqu'à 9 (2,40 m), 0 = un creux. Un cran se monte à pied, deux d'un coup font une falaise
+(`hauteurNiv` de carte.h ; le jeu s'arrêtait avant à 2). Les aperçus 3D partagent `serveur/formes3d.js` (formesTriangles).
 
 ### Éditeur des modèles 3D (page d'admin du NAS)
 
@@ -501,7 +508,7 @@ remettre comme dans la Release ; changer les couleurs proposées et les pièces 
 celle du héros (mêmes pièces et couleurs), avec un aperçu 3D qui tourne. On la donne à un habitant (`"<carte>:<id>"`) ou à tous ceux
 du même nom (`noms`, utile pour un personnage présent sur plusieurs cartes). Écrit dans `contenu/pnj3d.json` (au format de `lookTexte`),
 lu par `pnjApparence()` de `source/apparence.h` ; sans rien, un habitant garde les pièces de départ avec les couleurs `cheveux` et
-`habit` de sa carte. Étape 67 du scénario (capture `75-habitants`).
+`habit` de sa carte. Étape 68 du scénario (capture `75-habitants`).
 
 ### Autres options (comme Animone 2D)
 
