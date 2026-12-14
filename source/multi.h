@@ -199,13 +199,13 @@ static void renfortDessiner(void) {
         RfAmi *a = &RFA[i]; float yy = ly + i * 70 * ECH;
         rectR(lx, yy, lw, 64 * ECH, 14 * ECH, i == rfSel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
         if (i == rfSel) rectR(lx, yy, 8 * ECH, 64 * ECH, 4 * ECH, C4(0xe8642c, 1));
-        texte(a->nom, lx + 22 * ECH, yy + 6 * ECH, 24 * ECH, C4(0x2b2236, 1));
+        texte(a->nom, lx + 22 * ECH, yy + 6 * ECH, 24 * ECH, C4(0x2f4030, 1));
         if (a->enligne) { float tw = largeurTexte(a->nom, 24 * ECH); rectR(lx + 34 * ECH + tw, yy + 10 * ECH, 86 * ECH, 24 * ECH, 12 * ECH, C4(0x5ad06a, 1)); texte("en ligne", lx + 44 * ECH + tw, yy + 12 * ECH, 16 * ECH, C4(0xffffff, 1)); }
-        snprintf(b, sizeof b, "%s   Nv %d", a->mon.surnom, a->mon.niv); texte(b, lx + 22 * ECH, yy + 36 * ECH, 19 * ECH, C4(0x6d6077, 1));
+        snprintf(b, sizeof b, "%s   Nv %d", a->mon.surnom, a->mon.niv); texte(b, lx + 22 * ECH, yy + 36 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
         image2D(icone(a->mon.esp), lx + lw - 70 * ECH, yy + 2 * ECH, 60 * ECH, 60 * ECH, 1);
     }
     texteC("Son Animone t'aide quelques tours sans se faire toucher. Ton ami reçoit un petit cadeau pour le coup de main.",
-           ECR_L / 2, ly + nrfa * 70 * ECH + 14 * ECH, 18 * ECH, C4(0x6d6077, 1));
+           ECR_L / 2, ly + nrfa * 70 * ECH + 14 * ECH, 18 * ECH, C4(0x6c7f5f, 1));
 }
 
 /* ---------------------------------------------------------------- à deux sur la même console : la manette du joueur 2 */
@@ -289,7 +289,7 @@ static void duoDessiner2D(void) {
     texteC(DUO.nom, x, y - 27 * ECH, 19 * ECH, C4(0xffffff, 1));
     if (DUO.emoT > 0 && DUO.emo > 0 && DUO.emo <= 4) {
         const char *m = DUO_MOTS[DUO.emo]; float ew = largeurTexte(m, 21 * ECH) + 30 * ECH, b = sinf(TEMPS * 6) * 3 * ECH;
-        rectR(x - ew / 2, y - 72 * ECH + b, ew, 36 * ECH, 16 * ECH, C4(0xfff0a8, 1)); texteC(m, x, y - 66 * ECH + b, 21 * ECH, C4(0x2b2236, 1));
+        rectR(x - ew / 2, y - 72 * ECH + b, ew, 36 * ECH, 16 * ECH, C4(0xfff0a8, 1)); texteC(m, x, y - 66 * ECH + b, 21 * ECH, C4(0x2f4030, 1));
     }
 }
 
@@ -447,7 +447,7 @@ static void duoPageMaj(int retour) {
 }
 static void duoPageDessiner(void) {
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); char b[160];
-    float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx;
+    float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx;
     cadre("Jouer à deux");
     int on = duoActif(); Mon *m = on ? &duoMon : duoCandMon(dcaSel); int k = 0;
     if (!on) { if (m) snprintf(b, sizeof b, "%s  Nv %d  (%d / %d, %s)", m->surnom, m->niv, dcaSel + 1, ndca, DCA[dcaSel].equipe ? "équipe" : "réserve");
@@ -461,7 +461,7 @@ static void duoPageDessiner(void) {
              texteC(b, dx + dw / 2, ly + 170 * ECH, 20 * ECH, C4(0x5a3a1c, 1)); }
     texteBloc("Un deuxième joueur prend une autre manette (sur la Switch, un Joy-Con suffit). Il se promène à côté de toi et combat à tes côtés avec son Animone : "
               "à chaque tour, chacun choisit son attaque. Les captures et les pièces vont dans ta partie. Joueur 2 : stick pour marcher, A pour dire un petit mot "
-              "(au clavier : I J K L et O).", dx, ly + 210 * ECH, dw, 19 * ECH, C4(0x6d6077, 1));
+              "(au clavier : I J K L et O).", dx, ly + 210 * ECH, dw, 19 * ECH, C4(0x6c7f5f, 1));
     aide("A, gauche ou droite : changer    B : retour");
 }
 

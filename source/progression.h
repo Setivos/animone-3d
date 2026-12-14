@@ -165,23 +165,23 @@ static int progMajPage(int retour) {
 }
 static int progDessinerPage(void) {
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); char b[220];
-    float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx;
+    float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx;
     if (MN.page == PG_SAISON) {
         progressionCharger();
         int pts = saisonPts(), m = saisonMois() % 100;
         snprintf(b, sizeof b, "%s de %s", PRG.nom, MOIS_NOMS[(m + 11) % 12]); cadre(b);
-        if (!PRG.actif || !PRG.npal) { texteBloc("Pas de carnet de saison en ce moment.", dx, ly, dw, 22 * ECH, C4(0x6d6077, 1)); aide("B : retour"); return 1; }
+        if (!PRG.actif || !PRG.npal) { texteBloc("Pas de carnet de saison en ce moment.", dx, ly, dw, 22 * ECH, C4(0x6c7f5f, 1)); aide("B : retour"); return 1; }
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < PRG.npal; k++) { int i = MN.premier + k;
             snprintf(b, sizeof b, "Palier %d : %d points", i + 1, PRG.pal[i].points);
             ligneListe(k, i == MN.sel, b, saisonPris(i) ? "reçu" : pts >= PRG.pal[i].points ? "à prendre !" : ""); }
-        snprintf(b, sizeof b, "%d points ce mois-ci", pts); texte(b, dx, ly, 26 * ECH, C4(0x2b2236, 1));
+        snprintf(b, sizeof b, "%d points ce mois-ci", pts); texte(b, dx, ly, 26 * ECH, C4(0x2f4030, 1));
         int maxp = PRG.pal[PRG.npal - 1].points; barre(dx, ly + 44 * ECH, dw, 14 * ECH, maxp > 0 ? fmaxf(.02f, fminf(1, (float)pts / maxp)) : 0, 0xffc93f);
         if (MN.sel < PRG.npal) { int i = MN.sel; char r[160] = ""; size_t l = 0;
             if (PRG.pal[i].recompense[0]) { char id[40]; int q = lireDon(PRG.pal[i].recompense, id, sizeof id); if (objetDe(id)) l += (size_t)snprintf(r + l, sizeof r - l, "%d x %s", q, objetNom(id)); }
             if (PRG.pal[i].argent > 0) l += (size_t)snprintf(r + l, sizeof r - l, "%s%d pièces", l ? " + " : "", PRG.pal[i].argent);
             if (PRG.pal[i].titre[0]) snprintf(r + l, sizeof r - l, "%stitre « %s »", l ? " + " : "", PRG.pal[i].titre);
             snprintf(b, sizeof b, "Récompense : %s", r); texteBloc(b, dx, ly + 80 * ECH, dw, 22 * ECH, C4(0x8a5a2b, 1)); }
-        texteBloc("Missions, médailles, quêtes et combats donnent des points. Les paliers repartent à zéro chaque mois.", dx, ly + 170 * ECH, dw, 19 * ECH, C4(0x6d6077, 1));
+        texteBloc("Missions, médailles, quêtes et combats donnent des points. Les paliers repartent à zéro chaque mois.", dx, ly + 170 * ECH, dw, 19 * ECH, C4(0x6c7f5f, 1));
         aide("A : prendre    B : retour");
         return 1;
     }
@@ -190,7 +190,7 @@ static int progDessinerPage(void) {
         const char *L[64]; int n = titresListe(L, 64) + 1;
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k; const char *t = i == 0 ? "Aucun titre" : L[i - 1];
             int porte = i == 0 ? !P.titre[0] : !strcmp(P.titre, t); ligneListe(k, i == MN.sel, t, porte ? "porté" : ""); }
-        texteBloc(n == 1 ? "Gagne des titres avec les médailles, la Ligue ou le carnet de saison." : "Ton titre s'affiche au-dessus de ton nom, chez les autres joueurs.", dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        texteBloc(n == 1 ? "Gagne des titres avec les médailles, la Ligue ou le carnet de saison." : "Ton titre s'affiche au-dessus de ton nom, chez les autres joueurs.", dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         aide("A : porter ce titre    B : retour");
         return 1;
     }

@@ -1,0 +1,54 @@
+{
+ "couleurs": {
+  "encre": "#2f4030",
+  "creme": "#f7f9ee",
+  "rose": "#e9a35b",
+  "menthe": "#8fd18a",
+  "ciel": "#9fd4c6",
+  "soleil": "#f4cf62",
+  "focus": "#e07b39",
+  "gris": "#dfe4d6",
+  "doux": "#6c7f5f",
+  "doux2": "#4f6146",
+  "clair": "#eef6e4"
+ },
+ "coins": 0.4,
+ "ombres": true,
+ "hud": {
+  "heure": true,
+  "argent": true,
+  "quete": true
+ },
+ "transitions": {
+  "porte": "rond",
+  "sauvage": "eclair",
+  "dresseur": "tourbillon",
+  "autre": "fondu"
+ },
+ "ombresPortees": false,
+ "pixel": true,
+ "visuel": {
+  "solFondu": true,
+  "solVariantes": true,
+  "combatVivant": true,
+  "degats": true,
+  "secousse": true,
+  "papillons": true,
+  "feuilles": true,
+  "poussiere": true,
+  "herbeBouge": true,
+  "carteIllustree": true,
+  "echelleDecor": true,
+  "hudTaille": 0
+ },
+ "menu": [
+  "#b9e4a8",
+  "#f4dc8a",
+  "#f2c09a",
+  "#e8d3a2",
+  "#c4e3d3",
+  "#bcd9c0",
+  "#d9e2b8",
+  "#dfe4d6"
+ ]
+}

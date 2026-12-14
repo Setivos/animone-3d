@@ -394,8 +394,8 @@ static int autotestTactile(float dt) {
     case 3: if (AT.t > 0.6f) { capture("91-tactile-monde"); atlSuite(); } break;
     case 4: attTap(ECR_L - 90 * ECH, 50 * ECH); atlSuite(); break;                        /* le bouton Menu */
     case 5: if (AT.t > 0.3f) { verifier(MN.page == PG_MENU, "au doigt : le bouton Menu ouvre le menu"); capture("92-tactile-menu"); atlSuite(); } break;
-    case 6: { int ml[16], k = 0, n = menuListe(ml); for (int i = 0; i < n; i++) if (ml[i] == MN_SAC) k = i;       /* toucher « Sac » */
-        float bx, by, bw, bh; menuCase(k, &bx, &by, &bw, &bh); attTap(bx + bw / 2, by + bh / 2); atlSuite(); break; }
+    case 6: { float bx, by, bw, bh; menuBarreRect(1, &bx, &by, &bw, &bh);       /* toucher « Sac » (la barre du bas) */
+        attTap(SXv(bx + bw / 2), SYv(by + bh / 2)); atlSuite(); break; }
     case 7: if (AT.t > 0.3f && !ATL.k) { verifier(MN.page == PG_SAC, "au doigt : toucher « Sac » ouvre le sac"); capture("96-tactile-sac"); ATL.k = 1; }
         else if (ATL.k) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); attTap(rx + rw / 2, ry + rh / 2); atlSuite(); } break;
     case 8: verifier(MN.page == PG_MENU, "au doigt : le bouton Retour revient au menu"); attTap(20 * ECH, ECR_H / 2); ATL.phase = 30; ATL.t0 = SDL_GetTicks(); AT.t = 0; break;
@@ -530,7 +530,10 @@ static int autotestMaj(float dt) {
     case 19: /* le menu, puis sauvegarder et recharger */
         IN.menu = 1; suivante(); break;
     case 20:
-        if (fabsf(AT.t - 0.4f) < dt * 0.5f) { verifier(MN.page == PG_MENU, "ouvrir le menu"); MN.sel = 0; IN.a = 1; }
+        if (AT.t > 0.12f && AT.t < 0.12f + dt * 1.5f) { verifier(MN.page == PG_MENU && !menuTiroir, "le menu : la barre du bas (comme Animone 2D)"); capture("9b-menu"); }
+        if (fabsf(AT.t - 0.3f) < dt * 0.5f) MN.sel = menuIdx(MN_SUCCES);          /* une case du tiroir : il s'ouvre sur son onglet */
+        if (AT.t > 0.42f && AT.t < 0.42f + dt * 1.5f) { verifier(menuTiroir && menuOnglet == 1 && menuIdx(MN_BADGES) > 4, "le tiroir « Plus » s'ouvre sur l'onglet Collection"); capture("9c-menu-tiroir"); }
+        if (fabsf(AT.t - 0.55f) < dt * 0.5f) { verifier(MN.page == PG_MENU, "ouvrir le menu"); MN.sel = 0; IN.a = 1; }
         if (AT.t > 0.8f && AT.t < 0.8f + dt * 1.5f) capture("10-equipe");
         if (AT.t > 1.0f) { IN.b = 1; suivante(); }
         break;
@@ -931,7 +934,13 @@ static int autotestMaj(float dt) {
             for (int i = 0; i < sacLignes(); i++) if (!strcmp(sacId(i), "baie-douce")) MN.sel = i;
             ATH.phase = 1; AT.t = 0; break;
         }
-        if (ATH.phase == 1 && AT.t > 0.3f) { capture("32-sac"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > 0.3f) { capture("32-sac"); IN.rb = 1; ATH.phase = 12; AT.t = 0; break; }      /* R : la poche suivante (Soins) */
+        if (ATH.phase == 12 && AT.t > 0.3f) {
+            int l[72], n = sacListe(l), ok = n > 0; for (int i = 0; i < n; i++) ok &= sacCatDe(l[i]) == 1;
+            verifier(sacCat == 1 && ok && sacCatDe(MN.sel) == 1, "le sac : la poche Soins ne montre que les soins (comme Animone 2D)");
+            capture("32b-sac-soins");
+            for (int i = 0; i < n; i++) if (!strcmp(sacId(l[i]), "baie-douce")) MN.sel = l[i];
+            ATH.phase = 11; AT.t = 0; break; }
         if (ATH.phase == 11 && AT.t > 0.1f) { IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > 0.2f) { verifier(MN.cible >= 0, "choisir l'Animone à soigner"); MN.sel = 0; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3 && AT.t > 0.2f) {
@@ -1196,7 +1205,7 @@ static int autotestMaj(float dt) {
             P.equipe[P.n++] = nouveauMon(atEspece("monture"), 30); P.equipe[P.n++] = nouveauMon(atEspece("nage"), 20);
             P.equipe[P.n++] = nouveauMon(atEspece("brise"), 20);
             mondeEntrer("bourg-trefle", 1.5f, 1.5f); mondeEntrer("route-1", 1.5f, 1.5f); voyager("route-1");
-            menuOuvrir(); int l[16], n = menuListe(l), vu = 0; for (int i = 0; i < n; i++) vu |= l[i] == MN_MONTURE;
+            menuOuvrir(); int l[24], n = menuListe(l), vu = 0; for (int i = 0; i < n; i++) vu |= l[i] == MN_MONTURE;
             verifier(vu, "« Monter » dans le menu (un Animone qui porte)");
             MN.sel = menuIdx(MN_MONTURE); IN.a = 1; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .2f) {
@@ -1492,7 +1501,7 @@ static int autotestMaj(float dt) {
             garde = P; P.nmeubles = 0; P.maisonSol[0] = P.maisonMur[0] = 0; VQ.visite = 0; heureForcee = 14; M.infoT = 0;
             for (int i = 0; i < 10; i++) sacAjouter(MEUBLES[i], 1);
             mondeEntrer("ma-maison", 3.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f;
-            int l[16], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
+            int l[24], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
             verifier(C.maison && ok, "dans ma maison, le menu propose « Décorer »");
             { /* les meubles viennent de contenu/meubles3d.json (page d'admin → Meubles 3D) : chaque meuble du jeu y a son modèle,
                  et ce fichier dessine les mêmes triangles que le dessin écrit dans decors.h */

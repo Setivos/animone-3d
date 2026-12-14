@@ -47,7 +47,10 @@ viennent de son contenu, passés en 3D.
   chiffres de dégâts, écran qui tremble sur un coup fort. L'**arène** est tirée du lieu (prairie, forêt, grotte, neige,
   désert, volcan, marais, plage, nuages, maison, arène de ville). **Bulle** lancée en arc : l'Animone y est aspiré en
   lumière, 3 secousses, puis des étoiles (attrapé) ou un éclat (raté). Changer d'Animone, fuir, expérience et niveaux, nouvelles attaques.
-- **Menu** : l'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
+- **Menu** (le même qu'Animone 2D, `source/menus2d.h`) : une barre de 5 gros boutons en bas (Équipe, Sac, Carte, Carnet, Plus) et un
+  tiroir à onglets qu'ouvre « Plus » (Village : Aventures, Compétences, Décorer, Monter, Qui joue ? ; Collection : Animopédia, Badges,
+  Collections, Cartes, Succès, Album photo ; Système : Sauvegarder, Options, Jouer à deux), avec la carte du joueur à gauche ; le **sac** a ses poches (Tout, Soins, Bulles, Divers, Jardin, Maison, Trésors ; L / R) ;
+  les pages ont le thème et l'habillage en pixel art d'Animone 2D (`contenu/theme.json`, `contenu/duel/habillage-ui.png`). L'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
   avec une baie, relever un Animone K.O.), l'**Animodex** (les 461, vus et attrapés), le **carnet** (quêtes en cours, badges,
   pièces), les **options** (images par seconde, vitesse du texte, rencontres dans les herbes, caméra inversée, gardées dans
   `options.json`), le **voyage rapide** vers n'importe quelle carte (pour tester), sauvegarder. Sauvegarde automatique en
@@ -68,8 +71,8 @@ viennent de son contenu, passés en 3D.
 | Faire défiler une liste | croix | flèches | glisser dans la liste |
 | Mesures (images par seconde, dessin) | − | F3 | |
 
-Au doigt (Android, ou dès qu'on touche l'écran de la Switch), l'interface est plus grande, le menu est en deux colonnes de gros
-boutons, et une option se choisit d'un premier toucher puis se change d'un deuxième (pour ne pas couper les rencontres sans le vouloir).
+Au doigt (Android, ou dès qu'on touche l'écran de la Switch), l'interface est plus grande (le menu a de gros boutons, comme Animone 2D),
+et une option se choisit d'un premier toucher puis se change d'un deuxième (pour ne pas couper les rencontres sans le vouloir).
 Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu > Options > Rencontres ».
 
 ## Organisation
@@ -93,6 +96,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/combat.h`, `ecrans.h` | Les combats (sauvages et dresseurs), l'écran titre et le choix du premier Animone |
 | `source/histoire.h` | Drapeaux, répliques des habitants, dresseurs, quêtes et carnet, badges, barrières, gardiens, coffres, arbustes |
 | `source/menus.h` | Les menus : équipe, fiche, sac, Animodex, options, voyage rapide, boutiques |
+| `source/menus2d.h` | Le dessin des menus comme Animone 2D : barre, tiroir « Plus », pages, équipe, fiche, Animopédia, badges, carnet |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
 | `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `animones2d/*.png` (images du repli 2D), `squelettes3d/*.glb` (os et animations par famille), `cartes/*.json`, `police/` |
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |

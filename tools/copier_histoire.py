@@ -38,11 +38,13 @@ def main():
     for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json', 'duel.json', 'duel-ligue.json', 'guide.json'):
         d = lire(n); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
         ecrire(n, d)
+    # le thème de l'interface (couleurs, coins, ombres, pixel art) : les menus et les écrans 2D comme Animone 2D (ecran2d.h)
+    ecrire('theme.json', lire('theme.json'))
     # les images du Duel d'Animones (planche des cartes, tapis, reflets, symboles, sachets, icônes d'interface) : contenu/duel/
     import shutil
     os.makedirs(os.path.join(RACINE, 'contenu', 'duel'), exist_ok=True)
     for f in ('persos/cartes-duel.png', 'fonds/tapis-duel.png', 'persos/cartes-brillantes.png', 'persos/symboles-editions.png',
-              'persos/boosters-duel.png', 'persos/icones-ui-pxl.png'):
+              'persos/boosters-duel.png', 'persos/icones-ui-pxl.png', 'persos/habillage-ui.png'):
         if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), os.path.join(RACINE, 'contenu', 'duel', os.path.basename(f)))
     # les sons et musiques de l'atelier (sons/*.wav|ogg, sons/cris/, musiques/*.ogg), et les musiques choisies pour chaque moment (jeu.json)
     for d in ('sons', 'musiques'):

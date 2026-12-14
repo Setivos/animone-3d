@@ -610,10 +610,12 @@ static int dresseurVoit(const Habitant *h) {
 /* ---------------------------------------------------------------- le carnet (menu) : quêtes en cours, badges, pièces */
 static int carnetListe(int *l, int max) {
     histoireCharger(); int n = 0;
-    for (int i = 0; i < NQU && n < max; i++) { int e = queteEtat(i); if (e == 1 || e == 2) l[n++] = i; }
+    for (int pass = 0; pass < 2; pass++)             /* en cours d'abord, puis réussies (comme Animone 2D) */
+        for (int i = 0; i < NQU && n < max; i++) { int e = queteEtat(i); if (pass == 0 ? (e == 1 || e == 2) : e == 3) l[n++] = i; }
     return n;
 }
 static void carnetOuvrir(void) { H.carnet = 1; H.carnetSel = 0; }
+static void carnetDessiner2D(void); static void carnetToile(float x, float y, float *tx, float *ty);   /* menus2d.h */
 
 /* ---------------------------------------------------------------- chaque image */
 static int histoireMaj(float dt) {
@@ -633,6 +635,9 @@ static int histoireMaj(float dt) {
         int l[64], n = carnetListe(l, 64);
         if (IN.haut && n) H.carnetSel = (H.carnetSel + n - 1) % n;
         if (IN.bas && n) H.carnetSel = (H.carnetSel + 1) % n;
+        if (IN.tap) { float tx, ty; carnetToile(IN.tx, IN.ty, &tx, &ty);     /* au doigt : toucher une quête la choisit */
+            int top = H.carnetSel >= 7 ? H.carnetSel - 6 : 0, k = (int)((ty - 110) / 78);
+            if (tx >= 50 && tx <= 570 && ty >= 110 && k >= 0 && k < 7 && top + k < n) { H.carnetSel = top + k; return 1; } }
         if (IN.b || IN.menu || IN.a || IN.tap) H.carnet = 0;
         return 1;
     }
@@ -841,37 +846,5 @@ static void histoireDessiner2D(void) {
             texte(jstr((cJSON *)r, "texte", "?"), qx + 24 * ECH, qy + i * 58 * ECH + 12 * ECH, 25 * ECH, C4(0x2b2236, 1));
         }
     }
-    if (H.carnet) {
-        int l[64], n = carnetListe(l, 64); char b[200];
-        rect(0, 0, ECR_L, ECR_H, C4(0x000000, .35f));
-        float w = ECR_L - 200 * ECH, px = 100 * ECH, py = 60 * ECH, ph = ECR_H - 120 * ECH;
-        panneau(px, py, w, ph);
-        texteC("Carnet", ECR_L / 2, py + 16 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
-        snprintf(b, sizeof b, "%d pièces   -   %d badge%s", P.argent, nbBadges(), nbBadges() > 1 ? "s" : "");
-        texte(b, px + 30 * ECH, py + 62 * ECH, 22 * ECH, C4(0x6d6077, 1));
-        for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == 1) {    /* les badges de la Vallée, en couleur quand on les a */
-            char k[48]; snprintf(k, sizeof k, "badge-%s", BADGES[i].id); int a = aDrap(k); float cx = px + w - 50 * ECH - (4 - i) * 40 * ECH, cy = py + 74 * ECH;
-            disque(cx, cy, 16 * ECH, C4(0x2b2236, .5f));
-            disque(cx, cy, 13 * ECH, a ? (Coul){BADGES[i].couleur.x, BADGES[i].couleur.y, BADGES[i].couleur.z, 1} : C4(0xd9d3c5, 1));
-            if (a) disque(cx - 4 * ECH, cy - 4 * ECH, 4 * ECH, C4(0xffffff, .8f));
-        }
-        if (!n) texteC("Aucune quête en cours. Parle aux habitants marqués d'un « ! ».", ECR_L / 2, py + 130 * ECH, 24 * ECH, C4(0x2b2236, 1));
-        if (H.carnetSel >= n) H.carnetSel = 0;
-        int premier = H.carnetSel > 4 ? H.carnetSel - 4 : 0;
-        for (int k = premier; k < n && k < premier + 5; k++) {
-            Quete *q = &QU[l[k]]; float yy = py + 110 * ECH + (k - premier) * 52 * ECH; int sel = k == H.carnetSel;
-            rectR(px + 24 * ECH, yy, w * .42f, 46 * ECH, 12 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
-            texte(q->nom, px + 40 * ECH, yy + 10 * ECH, 23 * ECH, C4(0x2b2236, 1));
-            if (queteEtat(l[k]) == 2) texte("fini", px + w * .42f - 40 * ECH, yy + 8 * ECH, 26 * ECH, C4(0x4cbf7a, 1));
-        }
-        if (n) {
-            Quete *q = &QU[l[H.carnetSel]]; float dx = px + w * .42f + 50 * ECH, dw = w - (dx - px) - 30 * ECH;
-            texte(q->nom, dx, py + 112 * ECH, 26 * ECH, C4(0x5a3a1c, 1));
-            texteBloc(q->desc, dx, py + 150 * ECH, dw, 21 * ECH, C4(0x2b2236, 1));
-            int e = queteEtape(q);
-            if (e < q->net) { queteTexteEtape(q, e, b, sizeof b); char t[240]; snprintf(t, sizeof t, "À faire : %s", b); texteBloc(t, dx, py + ph - 120 * ECH, dw, 22 * ECH, C4(0xc8553d, 1)); }
-            else texteBloc("Tout est fait : va la rendre !", dx, py + ph - 120 * ECH, dw, 22 * ECH, C4(0x4cbf7a, 1));
-        }
-        texteC("B : fermer", ECR_L / 2, py + ph - 36 * ECH, 18 * ECH, C4(0x6d6077, 1));
-    }
+    if (H.carnet) carnetDessiner2D();       /* le carnet d'Animone 2D (menus2d.h) */
 }
