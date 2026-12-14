@@ -324,3 +324,148 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 - En **visite**, on voit la maison d'un voisin telle qu'il l'a décorée (le NAS la donne avec le village).
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71d` (et `69e` : la maison de Zoé).
+
+### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
+
+Au Village des Joueurs : au panneau de son terrain, **Façade suivante / d'avant** (la maison change d'allure, les voisins la voient) ;
+**Menu → Décorer** sur son terrain pose des meubles dehors (pas dans l'enclos ni sur le jardin) ; les Animones Feuille de l'enclos
+**jardinent** pendant qu'on n'est pas là (arroser, récolter, replanter) et laissent la récolte dans un panier, au portillon.
+Scénario : étape 64, capture `72a`.
+
+### Mini-jeux et concours (zone 1, étape 4)
+
+Comme Animone 2D (`source/minijeux.h`, `contenu/minijeux.json` copié par `tools/copier_histoire.py`) : dans les **salles de jeux**
+de Dunebourg et de Moussebourg, **8 bornes** (Attrape-baies, Tir aux bulles, Mémoire, Course, Danse, Pêche éclair, Cache-cache,
+Taquin), à **1 ou 2 joueurs** sur la même console (deux manettes, le clavier coupé en deux, ou au doigt chacun sa moitié d'écran).
+Des pièces selon le score, un record par jeu. Devant chaque borne, le **pupitre** de son concours : seul, le score part au NAS
+(`/api/jeu/concours_score`, `donnees/concours.json`), le pupitre montre le classement de la semaine de tous les joueurs, et les
+trois premiers de la semaine passée y reçoivent leur prix. Scénario : étape 65 (captures `73a` à `73k`) ; avec le NAS :
+`tools/test_pc.sh enligne`.
+
+### Album photo et élevage de couleurs (zone 1, étape 4)
+
+Comme Animone 2D (`source/album.h`, `source/couleurs.h`), dans **Menu → Vie au village** :
+- **Album photo** : « Prendre une photo » ferme le menu et photographie le monde sans l'interface (640 x 360, dans
+  `<données>/photos/`, 24 au plus, avec l'endroit et le jour) ; on les regarde en grand, on les jette.
+- **Couleurs** (`contenu/couleurs.json`, copié de `vivant.json → couleurs`) : 1 Animone sauvage sur 80 a une couleur
+  inhabituelle ; à la pension, l'œuf hérite de la couleur de ses parents, les mélange, ou mute en une couleur neuve qu'on
+  baptise à l'éclosion (4 noms selon la teinte). Les lignées baptisées partent au NAS (`/api/jeu/couleur_*`,
+  `donnees/couleurs.json`) : **Couleurs des joueurs** les montre ; les autres joueurs voient la couleur de l'Animone qui nous suit.
+
+### Missions du jour et médailles (zone 1, étape 5)
+
+Comme Animone 2D (`source/missions.h`, `source/succes.h`), dans `source/succes.h` :
+- **Tableau des missions** à Bourg-Trèfle (objet `missions` des cartes) : 3 missions du jour et 3 de la semaine, tirées de
+  `contenu/missions.json` (attraper, vaincre, récolter, pêcher, cuisiner, fabriquer, marcher, câlins, mini-jeux, ou un compteur) ;
+  un « ! » doré flotte au-dessus quand une récompense attend.
+- **Médailles** (`contenu/succes.json`, **Menu → Vie au village → Médailles**) : vérifiées chaque seconde, avec objets, pièces
+  et titres ; A sur une médaille obtenue prend son titre.
+- Les compteurs (`compter("miner")`…, mêmes noms qu'Animone 2D) et les statistiques sont gardés dans la sauvegarde
+  (`stats`, `compteurs`, `missions`, `titre`, comme Animone 2D).
+
+### Fêtes, calendrier, raid et Tour des défis (zone 1, étape 5)
+
+Comme Animone 2D :
+- **Fêtes de saison** (`contenu/fetes.json`, `source/fetes.h`) : entre deux dates, des Animones de la fête dans les herbes,
+  plus d'XP et de pièces, un cadeau une fois par an, un bandeau coloré sous le nom de la carte.
+- **Calendrier des événements** (`contenu/calendrier.json`) : jours à XP, pièces ou brillants multipliés, remise dans les
+  boutiques, raid en plus ; un petit mot le jour même.
+- **Raid du week-end** (`contenu/raid.json`, `source/raid.h`) : un Animone géant au portail de Bourg-Trèfle, PV partagés par
+  tous les joueurs sur le NAS (`/api/jeu/raid*`, `donnees/raid.json`) ; récompense pour tous quand il est vaincu.
+- **Tour des défis** (`source/tour.h`) : étages fabriqués par le jeu à chaque montée (grotte, forêt, cristaux), un coffre par
+  étage, un gardien tous les 5 étages (palier pour reprendre), record et classement des joueurs (`/api/jeu/tour_classement`).
+
+### Carnet de saison, titres, Nouvelle partie+ et tutoriels (zone 1, étape 5)
+
+Comme Animone 2D, dans **Menu → Vie au village** :
+- **Carnet de saison** (`contenu/progression.json`, `source/progression.h`) : chaque mois, missions, médailles, quêtes et
+  combats donnent des points ; les paliers donnent objets, pièces ou titres.
+- **Titres** : gagnés par les médailles, la Ligue, le carnet ; celui qu'on porte s'affiche au-dessus de son nom chez les autres joueurs.
+- **Nouvelle partie+** : après la Ligue, on recommence l'histoire avec un nouveau compagnon, en gardant ses Animones (réserve),
+  son sac, ses médailles et son Animodex ; sauvages et dresseurs ont plus de niveaux.
+- **Tutoriels** (`contenu/tutoriels.json`, `source/tutos.h`) : des quêtes qui commencent et finissent seules, notées dans le carnet,
+  avec un bandeau pour l'étape en cours ; Options → Tutoriels pour les couper.
+
+### Le monde vivant : caractères, carnet de vie, rubans, expéditions (zone 1, étape 5)
+
+Comme Animone 2D (`contenu/vivant.json`, `source/vivant_donnees.h` et `source/vivant.h`) :
+- Chaque Animone qui nous rejoint reçoit un **caractère** (un peu plus d'une statistique, un peu moins d'une autre, et ce qu'il aime :
+  friandises, câlins, victoires, ranch, trouvailles en marchant, fuite) et commence son **carnet de vie** (arrivé le…, à…,
+  victoires, inséparables depuis…, rubans) : Équipe → fiche → haut / bas (ou le bouton « Carnet de vie »).
+- **Rubans** : un exploit (Ligue, Baron…) en donne un à toute l'équipe ; 10, 100 victoires…
+- **Évolutions à embranchements** (la nuit, la pluie, un objet, son caractère, l'amitié, une compétence), qui passent avant l'évolution habituelle.
+- En combat : **Éveil du lien** (une fois par combat à 5 cœurs : une attaque de lien et plus de force quelques tours),
+  **Approcher** un Animone sauvage pour l'**apprivoiser** (sa friandise préférée aide ; certains ne veulent que ça),
+  **styles des dresseurs** (fonceur, rusé, prudent qui se soigne, champion).
+- **Variantes de cartes** après un exploit (Bourg-Trèfle en fête une fois la Ligue gagnée).
+- **Aventures** (Menu → Vie au village), en ligne avec tous les joueurs du NAS :
+  - **Nouvelles du monde** : un **événement de zone** (nuée, orage d'étincelles…), les **Animones de passage** de la semaine,
+    l'**écosystème** (les Animones beaucoup attrapés se font rares ; en relâcher ici les aide) ; flèches sur la carte du monde ;
+  - le **Légendaire errant** : un seul pour tous, il change de zone ; le premier qui l'attrape entre au **Panthéon** ;
+  - les **Expéditions** : des Animones de la réserve partent quelques heures dans une zone déjà visitée et rapportent objets,
+    pièces, parfois un œuf, et une carte postale ;
+  - le **Grand Chantier**, la **place du marché**, les **codes trésor** (page `/tresor/<code>` du NAS pour les QR codes),
+    **relâcher un Animone** ;
+  - et sur les cartes, les **fantômes** des autres joueurs à défier ; le **courrier** (lettres et cadeaux) arrive tout seul.
+
+### Le Duel d'Animones, le jeu de cartes (zone 1, étape 5)
+
+Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `duel_ligue.h`) et dessinés par-dessus le monde 3D
+(`source/ecran2d.h`, une toile de 1280 x 720) ; leurs images dans `contenu/duel/` et leurs données dans `contenu/duel.json`,
+`contenu/duel-ligue.json` (copiés par `tools/copier_histoire.py`) :
+- **Menu → Cartes** : collection (classeur, filtres), decks (10 decks nommés), duels d'entraînement, défi du jour, éditions ;
+- les **boosters** à la boutique (« Boosters de cartes »), une **carte offerte** à la première capture de chaque Animone,
+  une carte parfois rapportée d'**expédition** ;
+- les **joueurs de cartes** et les **champions** des villes sur les cartes, la **ligue des cartes** (badges) et le **Grand Maître** ;
+- Aventures : la **Route des Cartes** (une course de duels, record), le **Tournoi scellé** du samedi, le **Studio photo**
+  (ses propres cartes) ;
+- en ligne : devant un autre joueur, **Duel de cartes** et **Échanger des cartes** (aussi depuis l'écran « Amis » du Duel).
+
+### Jouer ensemble (comme Animone 2D)
+
+- **Rejoindre un ami** : dans « Qui joue ? », A sur un joueur en ligne nous emmène à côté de lui (sur une carte déjà visitée).
+- **Arrivées** : un petit message quand un joueur se connecte ou s'en va.
+- **Jouer à deux** (Menu → Jouer à deux) : une 2e manette (un Joy-Con suffit) mène un 2e héros avec son Animone, qui combat à nos
+  côtés (chacun choisit son attaque).
+- **Renfort** : pendant un combat difficile, une fois par jour, on appelle l'Animone d'un ami, qui aide quelques tours ; l'ami
+  reçoit un petit cadeau par courrier. Tout se règle sur le NAS (`donnees/multijoueur/reglages.json`).
+
+### Talkie-walkie (comme Animone 2D)
+
+On garde **V** (ZL à la manette, le bouton micro au doigt) pour parler aux joueurs de sa carte (ou à un seul : Options → Parler à) ;
+le message passe par le NAS (8 kHz, 10 secondes au plus, réglable). Options : tester le micro (obligatoire une fois), couper les
+messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack ou en USB (pas en Bluetooth).
+
+### L'atelier 3D (sur le NAS)
+
+`http://<nas>:8886/atelier` (même mot de passe que la page d'admin) : les fiches des Animones (stats, types, talent, évolution,
+attaques), les attaques, objets, quêtes, badges, boutiques, missions, médailles, fêtes, calendrier, village, mini-jeux, Duel…
+(un formulaire par fichier), un **éditeur de cartes** (vue de dessus : sol, hauteurs, décors, bâtiments, habitants, passages,
+départ, rencontres), et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
+événement), codes trésor, tournoi scellé, jouer ensemble, santé du jeu. Chaque enregistrement garde l'ancienne version.
+
+### Éditeur des modèles 3D (page d'admin du NAS)
+
+Onglet **Modèles 3D** de `http://<nas>:8886/admin` : choisir un Animone, changer ses formes (forme, place, taille, rotation, couleur,
+os, miroir, détail), en ajouter, dupliquer, supprimer, annuler (Ctrl+Z), avec l'aperçu 3D en direct (tourner, zoomer, vues de
+face, de côté, de dessus, couleurs des os). **Enregistrer** refait le modèle 3D et son image 2D sur le NAS ; les consoles les
+prennent au prochain lancement, et une nouvelle Release ne les écrase pas.
+
+### Autres options (comme Animone 2D)
+
+Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à
+droite), **touches de la manette** (chaque action sur le bouton de son choix), **adresse du NAS**, **Guide du joueur** (les rubriques de `contenu/guide.json`, copié d'Animone 2D) et revenir à l'écran titre. Un dresseur avec un partenaire (« duo ») se bat en **duo** : tes deux premiers Animones contre eux deux.
+
+### Sons, musiques et vibrations (comme Animone 2D)
+
+Les mêmes musiques et bruitages qu'Animone 2D (petit synthétiseur, ou les fichiers de l'atelier : `sons/`, `sons/cris/`,
+`musiques/`) : musique du titre, des villages, des routes, des bois, de la nuit, des combats et de la victoire, ou celle choisie
+pour une carte ; bruits des menus, des dialogues, des coups, des Bulles, des captures, des niveaux, des évolutions, des portes,
+des herbes, des pas, de l'eau, des coffres, des achats, des quêtes et médailles ; le cri de chaque Animone. La manette (ou le
+téléphone) vibre aux coups forts et aux captures. **Options** : volume de la musique et des bruitages, bruits de pas, vibrations.
+
+### Les boutiques des exploits et le marchand ambulant (zone 1, étape 5)
+
+Comme Animone 2D (`contenu/boutiques.json`) : la **Boutique des Exploits** à la Tour des défis, qui se paie en **Jetons d'Exploit**
+(gagnés aux missions du jour, au raid du week-end et aux gardiens de la tour), et le **marchand ambulant**, chaque jour dans un
+autre village avec quelques objets rares du jour.

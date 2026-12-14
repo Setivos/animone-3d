@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Animone 3D</title>
+<link rel="stylesheet" href="/atelier/atelier.css">
+</head>
+<body>
+<header id="haut">
+  <button id="menu_bouton" class="menu-bouton" title="Le menu">☰</button>
+  <h1>Atelier Animone 3D</h1>
+  <span id="etat_page" class="etat-page"></span>
+  <div class="haut-droite">
+    <button id="enregistrer" class="b" disabled title="Ctrl+S">Enregistrer</button>
+    <a class="lien-haut" href="/admin">Admin du NAS</a>
+  </div>
+</header>
+<div class="corps">
+  <aside id="nav" class="nav">
+    <input id="nav_cherche" type="search" placeholder="Chercher un onglet…">
+    <div class="groupe"><button data-o="accueil">🏠 Accueil</button></div>
+    <div class="g-titre">Animones et combats</div>
+    <div class="groupe">
+      <button data-o="animones">Animones</button>
+      <button data-o="modeles">🧊 Modèles 3D</button>
+      <button data-o="attaques">Attaques</button>
+      <button data-o="objets">Objets</button>
+      <button data-o="types">Types</button>
+      <button data-o="combat">Difficulté et météo</button>
+      <button data-o="boutiques">Boutiques</button>
+    </div>
+    <div class="g-titre">Monde et aventure</div>
+    <div class="groupe">
+      <button data-o="cartes">🗺 Cartes</button>
+      <button data-o="monde">Carte du monde</button>
+      <button data-o="quetes">Quêtes</button>
+      <button data-o="badges">Arènes et badges</button>
+      <button data-o="tutoriels">Tutoriels</button>
+      <button data-o="guide">📗 Guide du joueur</button>
+      <button data-o="jeu">Départ et règles</button>
+    </div>
+    <div class="g-titre">Vie au village</div>
+    <div class="groupe">
+      <button data-o="village">Village des Joueurs</button>
+      <button data-o="production">Ranch et production</button>
+      <button data-o="jardin">Jardin</button>
+      <button data-o="recettes">Cuisine et établi</button>
+      <button data-o="competences">Compétences</button>
+      <button data-o="collections">Collections</button>
+      <button data-o="maison">Maison</button>
+      <button data-o="couleurs">Couleurs (élevage)</button>
+    </div>
+    <div class="g-titre">Activités</div>
+    <div class="groupe">
+      <button data-o="minijeux">Mini-jeux et concours</button>
+      <button data-o="duel">Duel d'Animones</button>
+      <button data-o="duelligue">Ligue et draft du Duel</button>
+      <button data-o="fetes">Fêtes</button>
+      <button data-o="calendrier">📅 Calendrier</button>
+      <button data-o="missions">Missions</button>
+      <button data-o="succes">Médailles</button>
+      <button data-o="raid">Raid</button>
+      <button data-o="progression">Saison, titres, NG+</button>
+      <button data-o="vivant">Monde vivant</button>
+    </div>
+    <div class="g-titre">Joueurs (en direct)</div>
+    <div class="groupe">
+      <button data-o="parties">👪 Parties</button>
+      <button data-o="mj">🎲 Maître du jeu</button>
+      <button data-o="tresors">🗝 Codes trésor</button>
+      <button data-o="tournoi">🏆 Tournoi scellé</button>
+      <button data-o="multi">👥 Jouer ensemble</button>
+      <button data-o="sante">🩺 Santé du jeu</button>
+    </div>
+    <div class="g-titre">Avancé</div>
+    <div class="groupe">
+      <button data-o="fichiers">Tous les fichiers JSON</button>
+    </div>
+  </aside>
+  <main class="principal">
+    <div id="msg" class="msg"></div>
+    <div id="page"></div>
+  </main>
+</div>
+<script src="/atelier/commun.js"></script>
+<script src="/atelier/formulaire.js"></script>
+<script src="/atelier/donnees.js"></script>
+<script src="/atelier/animones.js"></script>
+<script src="/atelier/cartes.js"></script>
+<script src="/atelier/direct.js"></script>
+<script>demarrer();</script>
+</body>
+</html>

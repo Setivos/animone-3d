@@ -50,7 +50,7 @@ static void pecheFerrer(void) {
 static void compGagner(const char *id, int xp);   /* vie.h */
 static void pecheFin(int gagne, int tard) {
     PE.etat = PE_RIEN; M.nlignes = 0; M.ligne = 0;
-    if (gagne) compGagner("peche", -1);       /* la compétence Pêche (vie.h) */
+    if (gagne) { compGagner("peche", -1); missionEvent(MI_PECHER, "", 1); }      /* la compétence Pêche (vie.h), les missions (succes.h) */
     if (!gagne) { dire(tard ? "Trop tard... le poisson a filé avec l'appât." : "Il s'est échappé ! Réessaie."); return; }
     if (PE.objet) {
         const char *id = PECHE_OBJETS[rand() % (int)(sizeof PECHE_OBJETS / sizeof *PECHE_OBJETS)];
@@ -58,7 +58,7 @@ static void pecheFin(int gagne, int tard) {
         sacAjouter(id, 1); char b[120]; snprintf(b, sizeof b, "Au bout de la ligne : %s !", objetNom(id)); dire(b); return;
     }
     M.versCombat = 1; M.fondu = 0; M.flash = .6f; RENC_MODE = PE.rare == 2 ? 1 : 0;      /* un rare bien ferré : plus souvent brillant */
-    combatDemarrer(PE.esp, diffNiveau(PE.niv));
+    combatDemarrer(PE.esp, diffNiveau(PE.niv + ngBonus(1)));
     RENC_MODE = 0;
 }
 /* chaque image : renvoie 1 tant qu'on pêche */

@@ -49,6 +49,15 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - NAS : page d'admin `/admin` (`serveur/admin.html` + `/api/admin/*` dans serveur3d.py, mot de passe haché dans `admin.json` sur le NAS ;
   le jeu envoie `console` et `version` avec le manifeste). Le serveur s'installe tout seul les nouvelles Releases (jeton sur `/maj` ou `/admin`, `tools/test_maj_nas.py`) ; la CI écrit
   `contenu/version.json` dans `animone3d-nas.zip` et le jeu ignore un NAS plus ancien que lui (`nasVerifierVersion`).
+- Éditeur des modèles 3D (page d'admin → Modèles 3D, demande de steve) : `serveur/modeles3d.js` (aperçu WebGL avec les mêmes formes
+  que `gen_animone3d.py`) et `/api/admin/modeles|modele|modele_ecrire|modele_remettre` de serveur3d.py : la fiche est écrite sur le NAS
+  (`genere: false`), le .glb refait par `gen_animone3d.py` (copié à côté du serveur par build.yml), l'image de repli 2D vient de l'aperçu.
+- Atelier 3D (choix de steve, 2026-12-14 : réécrit pour la 3D, pas une copie de l'atelier 2D) : `http://<nas>:8886/atelier`,
+  pages dans `serveur/atelier3d/` (copiées par build.yml), même mot de passe que `/admin`. `/api/admin/atelier/*` de serveur3d.py :
+  `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
+  (listes proposées), `carte_nouvelle`, `animone_nouveau` ; `/api/admin/atelier/direct` (`atelier_direct`) : parties, courrier, Maître du jeu
+  (météo, événement), codes trésor, tournoi. `formulaire.js` fait un formulaire de n'importe quel JSON (`pageListe`, `pageFichier`) ;
+  onglets à part : `animones.js`, `cartes.js` (vue de dessus, pinceaux), `direct.js`. Pas de page talkie-walkie (steve).
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).
   `sauvegarder()` envoie au NAS quand `EN_LIGNE`. Scénario `tools/test_pc.sh enligne` (faux joueur `tools/faux_joueur.py`, et une
@@ -71,6 +80,80 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   le terrain ; `C.mur2`, `C.murMotif`), Décorer (`DEC`, `decorMaj`), vitrines `HB_VITRINE`. En visite : `VQ.visiteT`, et
   `maison` de chaque terrain dans `/api/jeu/quartier`. `mondeEntrer` ne relit pas la carte où l'on est : vider `C.id` d'abord.
   Étape 63 du scénario.
+- Mini-jeux (zone 1, étape 4) : `source/minijeux.h` (inclus après maison.h) : bornes `HB_MINIJEU` (role = le jeu) et pupitres
+  `HB_CONCOURS` (écrits par `convertir_cartes.py`), `contenu/minijeux.json` ; l'écran du jeu est une toile 2D de 1280 x 720 (`vx`/`vy`)
+  par-dessus le monde (`minijeuMaj` / `minijeuDessiner2D`, monde.h) ; deux joueurs : `JI[2]` (`mjEntrees`, 2e manette `MANETTE2`) ;
+  les tests jouent par `MJT`. Concours : `/api/jeu/concours_*` de serveur3d.py. Étape 65 du scénario.
+- Album et couleurs (zone 1, étape 4) : `source/album.h` (photo prise par `albumApres3D` à la fin de mondeDessiner3D, BMP dans
+  `<données>/photos/`) et `source/couleurs.h` (`Mon.teinte` / `lignee`, dessin par `monTeinteRGB` de jeu.h, `couleurs.json`,
+  `/api/jeu/couleur_*`). Pas encore d'étape au scénario (steve, 2026-12-13 : un seul test quand tout sera fait).
+- Missions et médailles (zone 1, étape 5) : `source/succes.h` (inclus après couleurs.h) : `compter()` / `cptVal()` (noms `CPT_NOMS`
+  d'Animone 2D), `missionEvent(MI_…)` appelé là où les choses arrivent (combat.h, peche.h, vie.h, village.h, minijeux.h), tableau
+  `HB_MISSIONS` (`missionsMaj` / `missionsDessiner2D`, monde.h), médailles `succesVerifier` et page `PG_SUCCES` ; `missions.json`,
+  `succes.json` copiés par `copier_histoire.py`.
+- Fêtes, calendrier, raid, tour (zone 1, étape 5) : `source/fetes.h` (`feteMult` / `calMult` dans combat.h, `prixBoutique`,
+  `feteRencontre` dans `tirerRencontre`), `source/raid.h` (`HB_RAID`, toile 2D, `B.geant`, `/api/jeu/raid*`), `source/tour.h`
+  (`tourGenerer` écrit l'étage au format des cartes 3D, lu par `carteCharger` ; un passage `vx < 0` arrive au départ de la carte).
+- Progression et tutoriels (zone 1, étape 5) : `source/progression.h` (`saisonGagner`, titres `titre:<nom>` et `P.titre`
+  envoyé dans la présence, Nouvelle partie+ : `ngConfirme` garde la partie dans `NG_ANCIENNE`, `ngReprendre` après le choix du
+  compagnon dans `commencer`, `ngBonus` aux niveaux) ; `source/tutos.h` : les tutoriels sont des quêtes (`Quete.tuto`, étapes
+  `QO_COMPTEUR` = `cptVal`), chargés par `histoireCharger` ; dorment pendant les autotests sauf `tutoForce`.
+- Monde vivant (zone 1, étape 5) : `source/vivant_donnees.h` (après contenu.h : `VIV`, `carStat` dans `calculerStats`) et
+  `source/vivant.h` (après tutos.h) : `Mon.car` / `vict` / `nee` / `lieu` / `ami5` / `rub` (clés car, vic, nee, lieu, ami5, rub
+  comme Animone 2D), `monArriveTous` chaque seconde, `rubansDrapeau` dans `poserDrap`, `vivantApresCombat`, `carnetDessiner`
+  (fiche), `evoBranche` dans `evoCible` (evolution.h), Éveil / Approcher / `styleDebut` / `dresseurSoin` dans combat.h,
+  `carteVariante` dans `carteCharger` (variantes converties par `convertir_cartes.py`, hors liste.json), expéditions `PG_EXPED`
+  (réserve `ranch = 3`). Le monde partagé : serveur3d.py « le monde vivant partagé » (`donnees/vivant-etat.json`, `vivant_vue` dans la
+  présence, `courrier` des parties, `/api/jeu/` courrier_lu, vivant_*, chantier_*, marche_*, tresor_code, legendaire_*, page `/tresor/<code>`) ;
+  côté jeu (vivant.h) `EL.vivTxt` / `EL.courTxt` (en_ligne.h) lus par `vsLire` / `courrierMaj`, `rencPoids` / `tauxIci` / `brillantsIci`
+  (monde.h, combat.h), fantômes = habitants `HB_DRESSEUR` de rôle « fantome », Légendaire `B.leg` (`legRencontre`, `legFuite`),
+  page Aventures `PG_AVENTURES` (marché `PG_MARCHE`, code trésor `PG_TRESOR`, `PG_RELACHER`), petites demandes sans attendre `vivPousser`.
+- Duel d'Animones (zone 1, étape 5) : `duel.h`, `route.h`, `duel_ligue.h` sont **recopiés d'Animone 2D** (renommés : `IN.`→`DIN.`,
+  `H`→`DH`, `Pose`→`PoseD`, `TYP[x].col`→`typeCol(x)`, `P.nequipe`→`P.n`, `P.nasJeton`→`EL.jeton`…) et tournent sur `source/ecran2d.h`
+  (l'API de dessin 2D d'Animone 2D sur une toile de 1280 x 720 : `e2Toile`, `DIN`, `dlgStart`, `listeOuvrir`, `saisieStart`, `toast`,
+  `netCall` vers `/api/jeu/cartes/<chemin>`, `sub = SUB_…`). `source/cartes.h` les branche au monde : `cartesMaj` / `cartesDessiner2D`
+  (monde.h), joueurs de cartes = habitants `HB_PNJ` de rôle « cartes… », id 90000 + n (`duelPnjAjouter` dans `carteCharger`,
+  `duelDresseur` dans `histoireParler`). En ligne : genres `G_DUEL` / `G_TROC_CARTES` des invitations (en_ligne.h) et `_cartes_api`
+  de serveur3d.py (cartes/combat/<id>, cartes/troc/<id> comme Animone 2D) ; tournoi scellé, draft et classements : `CARTES_NAS`
+  (recopiés du serveur d'Animone 2D avec des raccords : `session`, `_parties`, `_c_courrier` ; `donnees/tournoi/` sur le NAS). Sauvegarde : `cartesDuel`, `deckDuel`, `decksDuel` et `vivant`
+  (vie.h). Images : `contenu/duel/`.
+- Boutiques (zone 1, étape 5) : `source/boutiques.h` (après cartes.h) : Boutique des Exploits (habitant rôle « exploits », payée en
+  Jetons d'Exploit : `jetonsGagner` aux missions, au raid, aux gardiens de la tour ; macros `BTQ_J…` déclarées en tête de succes.h) et
+  marchand ambulant (rôle « ambulant », une carte par jour) ; posés par `boutiquesPlacer` dans `carteCharger` ; prix et monnaie de la
+  page Boutique par `btqPrix` / `btqJeton` (menus.h). `boutiques.json` copié en entier par `copier_histoire.py`.
+- Boîte noire et santé (comme Animone 2D) : `source/sante.h` (après boutiques.h) : `santeInit` / `santeApresSynchro` / `santeImage`
+  (main.c), plantage → `<données>/plantage.txt` (signaux sur PC/Android, `__libnx_exception_handler` sur Switch : « jeu+0x… » à lire
+  avec addr2line sur l'elf de la même Release), envoyé au lancement suivant ; bilans toutes les 5 min. NAS : `/api/jeu/sante_rapport`,
+  `sante_plantage` (sans partie), `donnees/sante.json`, lu par `/api/admin/sante`. `ANIMONE_PLANTER=<n>` : un vrai plantage (essais).
+- Mise à jour du jeu (comme Animone 2D) : `source/maj.h` (après sante.h) : `majVerifier` après la synchro demande `/api/maj` au NAS,
+  l'écran titre propose (`majTitreMaj` / `majTitreDessiner`, ecrans.h) ; Switch : `/jeu/animone3d.nro` remplace le .nro (argv[0]) puis
+  `envSetNextLoad` ; Android : `Animone3DActivity.majApk` + `MajFichiers` (installeur, manifeste par `android/preparer.py`). NAS : `maj_jeux`
+  (serveur3d.py) garde le .nro et l'APK de la dernière Release dans `donnees/mises-a-jour/` (l'APK arrive après : nouvel essai 15 min plus tard).
+- Sons et musiques (comme Animone 2D) : `source/audio.h` est **recopié d'Animone 2D** (synthétiseur, `sfx_*`, `setSong`, fichiers
+  `sons/`, `sons/cris/`, `musiques/` de l'atelier, `jeu.json` → `musiques`, copiés par `copier_histoire.py` ; seuls changements :
+  `lireContenu`/`lireJSON`, `V` → `AV`). `source/audio3d.h` : musique de la carte (`toWorldSong`, champ `musique` des cartes écrit
+  par `convertir_cartes.py`), vibrations (`vibrer`). `source/sons3d.h` (le dernier inclus) branche les sons sans toucher à chaque
+  écran : `sonsInterface` (touches dans un menu ouvert, `uiOuverte`), `sonsApres` (porte, musique, combat, victoire, pas, herbes),
+  `combatSon` (événements du combat), `sonDrapeau` (appelé par `poserDrap` : quête, médaille, coffre, objet). Volumes, pas et
+  vibrations dans les options (`options.json`). Les écrans recopiés d'Animone 2D (Duel, `ecran2d.h`) jouent leurs sons eux-mêmes.
+- Jouer ensemble (comme multi.h d'Animone 2D) : `source/multi.h` (après maj.h) : réglages `MU` reçus avec la présence (`EL.multi`,
+  `multi` de serveur3d.py, `donnees/multijoueur/reglages.json`), arrivées (`multiArrivees`, ids `EL.vTousId`), rejoindre un ami
+  (« Qui joue ? » → `/api/jeu/rejoindre`), renfort (`B.rf`, `B_RENFORT`, `renfortTour` dans `tour()`, `/api/jeu/renfort_liste|renfort_appel`,
+  cadeau par courrier), à deux sur la même console (`DUO`, `duoMon` hors de l'équipe, rangé dans la réserve à la sauvegarde ; 2e manette
+  `MANETTE2` ou I J K L + O ; combat `B.duo` = `B.coop` sans réseau : `coopTour`, `B_DUO`, `duoApresKO`). Page `PG_DUO` (menu « Jouer à deux »).
+- Talkie-walkie (comme vocal.h d'Animone 2D) : `source/vocal.h` (après multi.h ; micro SDL sur PC/Android, service `audin:u` sur
+  Switch, mu-law 8 kHz, test du micro dans les options → `<données>/micro.txt`). Parler : V, ZL, ou le bouton micro au doigt
+  (`vocAppui`). Le fil d'en_ligne.h envoie `EL.vocEnvoi` (`/api/jeu/vocal_envoyer`) et va chercher `EL.vocDemande`
+  (`vocal_ecouter`) ; `vocal` / `vocaux` arrivent avec la présence. NAS : `donnees/vocal/`, `/api/admin/vocal` (et `/api/admin/multi`).
+  Android : RECORD_AUDIO (preparer.py). `ANIMONE_MICRO_FAUX=1` : un micro imaginaire (essais).
+- Options en plus (comme Animone 2D) : `OPT.rapide` (combat.h double `dt`), `OPT.grand` → `UI_GRAND`, `GAUCHER_OPT` → `GAUCHER`
+  (entrees.h, bouton A de monde.h), guide du joueur `PG_GUIDE` (`guideCharger`, `contenu/guide.json` copié par `copier_histoire.py`).
+  Touches de la manette : `touches[ACT_…]` / `BT_…` (entrees.h : `entreesBouton`, `btTenu` ; `padLab` d'ecran2d.h), page `PG_TOUCHES`,
+  et adresse du NAS `PG_NAS` (`<données>/serveur.txt`) dans `source/options3d.h` (après ecran2d.h : la saisie `SAI`).
+  Combat en duo contre deux dresseurs (`duo` d'un dresseur, copié par `convertir_cartes.py`) : `combatEnDuo` (multi.h) = `B.coop`/`B.duo`
+  avec mon 2e Animone (`B.duoEquipe`), et `B.foeDouble` : le dresseur attaque deux fois par tour (`coopTour`).
+- Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
+  zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.

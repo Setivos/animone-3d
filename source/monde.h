@@ -21,8 +21,8 @@ static struct {
 static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
-       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER,     /* la vie au village (vie.h) */
-       PG_GRAINES, PG_CADEAU };                                                         /* le jardin, la boîte aux lettres (village.h) */
+       PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED, PG_AVENTURES, PG_MARCHE, PG_TRESOR, PG_RELACHER,     /* la vie au village (vie.h) */
+       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS };   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -31,7 +31,7 @@ static struct {
     char msg[160]; float msgT;
     cJSON *cartes;                   /* cartes/liste.json */
 } MN = {.cible = -1};
-static struct { int ips, texte, rencontres, inverser; } OPT = {0, 1, 1, 0};   /* texte : 0 lent, 1 normal, 2 rapide */
+static struct { int ips, texte, rencontres, inverser, mus, fx, rapide, grand; } OPT = {0, 1, 1, 0, 5, 8, 0, -1};   /* rapide : combats x2 ; grand : interface plus grande (-1 : selon l'appareil) */   /* mus, fx : volumes sur 10 (audio.h) */   /* texte : 0 lent, 1 normal, 2 rapide */
 
 
 static void combatDemarrer(int esp, int niv);
@@ -45,6 +45,19 @@ static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheAc
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
+static Mon duoMon; static int duoMonOn;     /* à deux sur la même console : l'Animone du joueur 2, hors de l'équipe (multi.h) */
+static void vocalDessiner2D(void);   /* vocal.h */
+static void duoMaj(float dt); static void duoDessiner3D(void); static void duoDessiner2D(void);   /* multi.h */
+static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
+static int cartesMaj(float dt); static void cartesDessiner2D(void); static int cartesActif(void);   /* cartes.h */
+static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
+static int missionsMaj(void); static void missionsDessiner2D(void); static int missionsActif(void); static void succesVerifier(void);   /* succes.h */
+static void progressionMaj(void);   /* progression.h */
+static void tutoMaj(float dt); static void tutoDessiner2D(void);   /* tutos.h */
+static void fetesMaj(float dt); static void feteDessiner2D(void); static void feteRencontre(int *esp);   /* fetes.h */
+static int raidMaj(void); static void raidDessiner2D(void); static int raidActif(void);   /* raid.h */
+static void vivantMaj(float dt); static void vivantPas(void); static void vivantApresCombat(int issue);   /* vivant.h */
+static void tourAvantCarte(const char *carte); static void tourApresCarte(void); static void tourDessiner3D(void);   /* tour.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
 static void dire(const char *s) {
@@ -65,8 +78,10 @@ static void promeneursPlacer(float jx, float jz); static void promeneursMaj(floa
 static void mondeEntrer(const char *carte, float x, float z) {
     static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
     int neuve = strcmp(C.id, carte) != 0;
+    if (neuve) tourAvantCarte(carte);   /* la Tour des défis : une nouvelle montée (tour.h) */
     if (neuve && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
-    if (neuve) { rochersCharger(); scenesCarte(); vieCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
+    if (x < 0 && C.aDepart) { x = C.departX; z = C.departZ; }   /* un passage sans case d'arrivée : le départ de la carte */
+    if (neuve) { rochersCharger(); scenesCarte(); vieCarte(); tourApresCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
     if (strcmp(promCarte, C.id)) { promeneursPlacer(x, z); snprintf(promCarte, sizeof promCarte, "%s", C.id); }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
@@ -120,22 +135,26 @@ static int rencOk(int k, int mode) {
 }
 static int RENC_MODE = 0;      /* le mode de la rencontre en cours (combatDemarrer : plus de brillants dans les herbes rares) */
 /* tire un Animone (comme Animone 2D, tirerRencontre) : son espèce et son niveau ; renvoie sa part sur 100 (petite = rare), 0 si personne */
+static int rencPoids(int k); static int tauxIci(void); static int legRencontre(int mode, int *esp, int *niv); static void legDebut(void);   /* vivant.h */
 static int tirerRencontre(int mode, int *esp, int *niv) {
-    int total = 0; for (int i = 0; i < C.nrenc; i++) if (rencOk(i, mode)) total += C.renc[i].poids;
+    int total = 0; for (int i = 0; i < C.nrenc; i++) if (rencOk(i, mode)) total += rencPoids(i);     /* l'écosystème, l'événement en cours (vivant.h) */
     if (total <= 0) return 0;
     int r = rand() % total;
     for (int i = 0; i < C.nrenc; i++) {
-        if (!rencOk(i, mode) || (r -= C.renc[i].poids) >= 0) continue;
-        *esp = C.renc[i].esp; *niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
-        int part = C.renc[i].poids * 100 / total; return part < 1 ? 1 : part;
+        if (!rencOk(i, mode) || (r -= rencPoids(i)) >= 0) continue;
+        *esp = C.renc[i].esp; if (mode != 2) feteRencontre(esp);   /* une fête : parfois un de ses Animones (fetes.h) */
+        *niv = C.renc[i].min + (C.renc[i].max > C.renc[i].min ? rand() % (C.renc[i].max - C.renc[i].min + 1) : 0);
+        int part = rencPoids(i) * 100 / total; return part < 1 ? 1 : part;
     }
     return 0;
 }
 /* tire un Animone et lance le combat (renvoie 1), sinon 0 */
 static int lancerRencontre(int mode) {
-    int esp, niv; if (!tirerRencontre(mode, &esp, &niv)) return 0;
+    int esp, niv, leg = legRencontre(mode, &esp, &niv);     /* le Légendaire errant, dans sa zone (vivant.h) */
+    if (!leg && !tirerRencontre(mode, &esp, &niv)) return 0;
     M.versCombat = 1; M.fondu = 0; M.flash = 0.6f; RENC_MODE = mode;
-    combatDemarrer(esp, diffNiveau(niv));      /* la difficulté ajoute (ou ôte) des niveaux */
+    combatDemarrer(esp, leg ? niv : diffNiveau(niv + ngBonus(1)));      /* la difficulté ajoute (ou ôte) des niveaux ; la Nouvelle partie+ aussi */
+    if (leg) legDebut();
     RENC_MODE = 0;
     return 1;
 }
@@ -147,7 +166,7 @@ static void essayerRencontre(void) {
     }
     if (M.pasSansRencontre > 0) { M.pasSansRencontre--; return; }
     if (P.repousse > 0) { if (--P.repousse == 0) infoBreve("L'effet du Répulsif s'est dissipé."); return; }
-    if (rand() % 100 >= C.taux) return;
+    if (rand() % 100 >= tauxIci()) return;
     lancerRencontre(C.herbe[M.caseZ][M.caseX] == 2 ? 1 : 0);
 }
 
@@ -178,6 +197,7 @@ static void mondeMaj(float dt) {
     if (M.infoT > 0) M.infoT -= dt;
     if (OPT.inverser) IN.cam = -IN.cam;
     cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
+    if (cartesMaj(dt)) return;       /* le Duel d'Animones, par-dessus le monde (cartes.h) */
     /* une conversation en cours */
     if (M.nlignes) {
         if (IN.a || IN.tap) {
@@ -189,6 +209,15 @@ static void mondeMaj(float dt) {
         }
         return;
     }
+    if (minijeuMaj(dt)) return;      /* une borne de mini-jeu (minijeux.h) */
+    if (albumMaj()) return;          /* l'album photo (album.h) */
+    if (missionsMaj()) return;       /* le tableau des missions (succes.h) */
+    if (raidMaj()) return;           /* le portail du raid (raid.h) */
+    fetesMaj(dt);                    /* le cadeau de la fête, les événements du calendrier (fetes.h) */
+    vivantMaj(dt);                   /* le monde vivant : le carnet des nouveaux, le retour des expéditions (vivant.h) */
+    succesVerifier();                /* une médaille atteinte ? (succes.h) */
+    progressionMaj();                /* les titres donnés par un drapeau (progression.h) */
+    tutoMaj(dt);                     /* les tutoriels commencent et finissent tout seuls (tutos.h) */
     if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
@@ -196,7 +225,7 @@ static void mondeMaj(float dt) {
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
     if (IN.menu || (TACTILE && touche(ECR_L - 180 * ECH, 0, 180 * ECH, 100 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (enligneParler()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
+    if (IN.a || (TACTILE && touche(GAUCHER ? 0 : ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (enligneParler()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
     if (IN.y && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
@@ -218,6 +247,7 @@ static void mondeMaj(float dt) {
         lecteurAvancer(&M.montLect, dt);
     }
     promeneursMaj(dt);
+    duoMaj(dt);                      /* le joueur 2, à deux sur la même console (multi.h) */
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
         int t = vieSuiveur(); Modele *mo = &espece(P.equipe[t].esp)->modele;
         lecteurJouer(&M.suivLect, mo, M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
@@ -241,6 +271,7 @@ static void mondeMaj(float dt) {
         M.caseX = cx; M.caseZ = cz;
         histoireCase(cx, cz);
         vieCase();                   /* la pension, les œufs qui éclosent */
+        vivantPas();                 /* le caractère « trouvaille » (vivant.h) */
         { static int pas = 0; if (++pas >= 60) { pas = 0; for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) amiGain(&P.equipe[i], 1); } }   /* marcher ensemble rapproche */
         for (int i = 0; i < C.npass; i++) if (C.pass[i].x == cx && C.pass[i].y == cz) {
             Passage ps = C.pass[i];
@@ -269,24 +300,28 @@ static void mondeDessiner3D(void) {
         Espece *e = espece(P.equipe[M.montureQui].esp); float k = (M.surf ? 1.25f : 1.f) * e->echelle;
         float y = M.surf ? -.18f + sinf(TEMPS * 2.2f) * .04f : M.y;
         V3 s = v3(M.x, y, M.z);
-        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, 1, 1, 1, 1);
+        float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[M.montureQui], &cr, &cg, &cb);
+        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, cr, cg, cb, 1);
         if (!M.surf) dessinerOmbre(s, .45f * k);
         dessinerPerso(&JOUEUR, v3(M.x, y + (M.surf ? .42f : .72f) * k, M.z), M.angle, 0, TEMPS);
     } else dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
     promeneursDessiner();
     enligneDessiner3D();
+    duoDessiner3D();
     histoireDessiner3D();
+    tourDessiner3D();
     vieDessiner3D();
     int t = vieSuiveur();
     if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
-        V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z);
-        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
+        V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z); float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[t], &cr, &cg, &cb);
+        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), cr, cg, cb, 1);
         dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);
     }
     dessinerEau();
     pecheDessiner3D();
     dessinerMeteo();
+    albumApres3D();                  /* une photo : le monde seul, avant l'interface */
 }
 static void boiteDialogue(const char *s) {
     float w = ECR_L - 120 * ECH, h = 130 * ECH, x = 60 * ECH, y = ECR_H - h - 24 * ECH;
@@ -311,20 +346,30 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
-    if (TACTILE && !M.nlignes && !MN.page) {
-        disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
-        texteC("A", ECR_L - 115 * ECH, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
+    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif()) {
+        float ax = GAUCHER ? 115 * ECH : ECR_L - 115 * ECH;     /* gaucher : le bouton A à gauche, le bâton à droite */
+        disque(ax, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ax, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
+        texteC("A", ax, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
         rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].cote == 0) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
     }
+    feteDessiner2D();                /* le bandeau de la fête du moment (fetes.h) */
     enligneDessiner2D();
+    duoDessiner2D();
     histoireDessiner2D();
     pecheDessiner2D();
     vieDessiner2D();
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
     enligneInteractionDessiner();
+    minijeuDessiner2D();
+    albumDessiner2D();
+    missionsDessiner2D();
+    raidDessiner2D();
+    tutoDessiner2D();
+    vocalDessiner2D();               /* le talkie-walkie : on parle, quelqu'un parle, le bouton micro (vocal.h) */
+    cartesDessiner2D();              /* le Duel d'Animones (cartes.h) : par-dessus tout */
 }
 #include "promeneurs.h"

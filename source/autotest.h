@@ -312,6 +312,19 @@ static int autotestEnLigne(float dt) {
         mondeEntrer(a.carte, a.vx + .5f, a.vy + .5f);
         verifier(C.maison && strstr(M.info, "Zoe"), "en visite chez Zoé");
         mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
+    /* ---- les concours des mini-jeux : le score part au NAS, le pupitre montre le classement de la semaine ---- */
+    case 43: { int avant = P.argent; mondeEntrer("salle-dunebourg", 4.5f, 5.5f);
+        Habitant *b = NULL, *pu = NULL; for (int i = 0; i < C.npnj; i++) { if (C.pnj[i].sorte == HB_MINIJEU && !strcmp(C.pnj[i].role, "course")) b = &C.pnj[i];
+            if (C.pnj[i].sorte == HB_CONCOURS && !strcmp(C.pnj[i].role, "jeu:course")) pu = &C.pnj[i]; }
+        if (b) { atDevant(b); histoireParler(b); }
+        verifier(b && minijeuActif(), "la borne de la course");
+        mjDemarrer(0); MG.pos[0] = 99; MG.t = 5; MJT.force = 1; MJT.a[0] = 1; minijeuMaj(1 / 30.f); MJT.force = 0;
+        verifier(MG.etat == MJE_FIN && MG.score[0] == 55 && MG.envoye && P.argent > avant, "la course gagnée en 5 s : 55 points, le score part au concours");
+        MG.etat = MJE_AUCUN;
+        if (pu) { atDevant(pu); histoireParler(pu); }
+        int vu = 0; for (int k = 0; k < M.nlignes; k++) if (strstr(M.lignes[k], "1. Sam : 55")) vu = 1;
+        verifier(pu && vu, "au pupitre : Sam est premier de la semaine avec 55");
+        M.nlignes = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -381,7 +394,7 @@ static int autotestTactile(float dt) {
     case 3: if (AT.t > 0.6f) { capture("91-tactile-monde"); atlSuite(); } break;
     case 4: attTap(ECR_L - 90 * ECH, 50 * ECH); atlSuite(); break;                        /* le bouton Menu */
     case 5: if (AT.t > 0.3f) { verifier(MN.page == PG_MENU, "au doigt : le bouton Menu ouvre le menu"); capture("92-tactile-menu"); atlSuite(); } break;
-    case 6: { int ml[12], k = 0, n = menuListe(ml); for (int i = 0; i < n; i++) if (ml[i] == MN_SAC) k = i;       /* toucher « Sac » */
+    case 6: { int ml[16], k = 0, n = menuListe(ml); for (int i = 0; i < n; i++) if (ml[i] == MN_SAC) k = i;       /* toucher « Sac » */
         float bx, by, bw, bh; menuCase(k, &bx, &by, &bw, &bh); attTap(bx + bw / 2, by + bh / 2); atlSuite(); break; }
     case 7: if (AT.t > 0.3f && !ATL.k) { verifier(MN.page == PG_SAC, "au doigt : toucher « Sac » ouvre le sac"); capture("96-tactile-sac"); ATL.k = 1; }
         else if (ATL.k) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); attTap(rx + rw / 2, ry + rh / 2); atlSuite(); } break;
@@ -748,8 +761,8 @@ static int autotestMaj(float dt) {
             verifier(!strcmp(C.id, CARTES_VALLEE[ATV.i]) && C.nblocs > 0, CARTES_VALLEE[ATV.i]);
             if (C.interieur) { ATV.interieurs++; CAMERA.cran = 0; }
             for (int k = 0; k < C.npass; k++) {       /* chaque passage mène à une carte qui existe */
-                char n[96]; snprintf(n, sizeof n, "cartes/%s.json", C.pass[k].carte); cJSON *j = lireJSON(n);
-                if (!j) { ATV.passagesKo++; SDL_Log("[test] %s : le passage vers « %s » ne mène nulle part", C.id, C.pass[k].carte); }
+                char n[96]; snprintf(n, sizeof n, "cartes/%s.json", C.pass[k].carte); cJSON *j = lireJSON(n);   /* (les étages de la tour sont faits par tourGenerer) */
+                if (!j && strncmp(C.pass[k].carte, "tour-etage-", 11)) { ATV.passagesKo++; SDL_Log("[test] %s : le passage vers « %s » ne mène nulle part", C.id, C.pass[k].carte); }
                 cJSON_Delete(j);
             }
         }
@@ -936,7 +949,7 @@ static int autotestMaj(float dt) {
             char *t = lireDonnee("options.json");
             verifier(!OPT.rencontres && t && strstr(t, "\"rencontres\":\t0"), "option : plus de rencontres (gardée dans options.json)");
             free(t); OPT.rencontres = 1; optionsSauver();
-            MN.sel = 5; IN.a = 1; ATH.phase = 7; AT.t = 0; break;
+            MN.sel = OPT_VOYAGE; IN.a = 1; ATH.phase = 7; AT.t = 0; break;
         }
         if (ATH.phase == 7 && AT.t > 0.3f) {
             verifier(MN.page == PG_VOYAGE && nbVoyages() >= 60, "le voyage rapide liste les cartes"); capture("38-voyage");
@@ -1183,7 +1196,7 @@ static int autotestMaj(float dt) {
             P.equipe[P.n++] = nouveauMon(atEspece("monture"), 30); P.equipe[P.n++] = nouveauMon(atEspece("nage"), 20);
             P.equipe[P.n++] = nouveauMon(atEspece("brise"), 20);
             mondeEntrer("bourg-trefle", 1.5f, 1.5f); mondeEntrer("route-1", 1.5f, 1.5f); voyager("route-1");
-            menuOuvrir(); int l[12], n = menuListe(l), vu = 0; for (int i = 0; i < n; i++) vu |= l[i] == MN_MONTURE;
+            menuOuvrir(); int l[16], n = menuListe(l), vu = 0; for (int i = 0; i < n; i++) vu |= l[i] == MN_MONTURE;
             verifier(vu, "« Monter » dans le menu (un Animone qui porte)");
             MN.sel = menuIdx(MN_MONTURE); IN.a = 1; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .2f) {
@@ -1479,7 +1492,7 @@ static int autotestMaj(float dt) {
             garde = P; P.nmeubles = 0; P.maisonSol[0] = P.maisonMur[0] = 0; VQ.visite = 0; heureForcee = 14; M.infoT = 0;
             for (int i = 0; i < 10; i++) sacAjouter(MEUBLES[i], 1);
             mondeEntrer("ma-maison", 3.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f;
-            int l[12], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
+            int l[16], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
             verifier(C.maison && ok, "dans ma maison, le menu propose « Décorer »");
             decorOuvrir(); verifier(DEC.on && DEC.nliste >= 10, "Décorer : les meubles du sac");
             /* poser les 10 meubles sur des cases libres, loin de la porte ; le premier avec le bouton A */
@@ -1527,6 +1540,107 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 7 && AT.t > .5f) { capture("71d-vitrines"); ATH.phase = 8; AT.t = 0; break; }
         if (ATH.phase == 8) {
             P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 64: { /* au Village des Joueurs (sans NAS, VQ.essai) : la façade, les décorations du terrain, les jardiniers de l'enclos */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.infoT = 0;
+            P.terrain = 1; P.facade = 0; P.ndehors = 0; P.npanier = 0; P.njardin = 0; P.nres = 0; VQ.essai = 1;
+            stylesCharger();
+            char js[700]; snprintf(js, sizeof js, "{\"terrains\": [{\"n\": 1, \"id\": \"moi00001\", \"nom\": \"Toi\", \"moi\": 1, \"champs\": 4},"
+                " {\"n\": 2, \"id\": \"zoe00001\", \"nom\": \"Zoe\", \"champs\": 4, \"facade\": 9, \"dehors\": [{\"id\": \"meuble-plante-asie\", \"x\": 18, \"y\": 13}, {\"id\": \"meuble-lampe-moderne\", \"x\": 25, \"y\": 13}]}]}");
+            cJSON *j = cJSON_Parse(js); quartierLire(j); cJSON_Delete(j);
+            mondeEntrer(QUARTIER, 6.5f, 14.5f); M.angle = PI; M.camAngle = 0.5f;
+            /* la façade : au panneau de mon terrain, « Façade suivante » */
+            Habitant *pa = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PANNEAU && C.pnj[i].terrain == 1) pa = &C.pnj[i];
+            if (pa) { atDevant(pa); histoireParler(pa); }
+            verifier(pa && V.choix && V.nchoix == 4 && !strcmp(V.choixL[0], "Façade suivante"), "le panneau de mon terrain : changer de façade");
+            V.choix = 0; panneauChoix(0); V.choix = 0; M.nlignes = 0;
+            int k1 = -1, k2 = -1; for (int k = 0; k < C.nfac; k++) { if (C.fac[k].terrain == 1) k1 = k; if (C.fac[k].terrain == 2) k2 = k; }
+            verifier(C.nfac == 15 && P.facade == 1 && k1 >= 0 && !strcmp(facadeDe(k1), FACS[1].id), "ma maison prend la façade suivante (Maison verte)");
+            verifier(k2 >= 0 && !strcmp(facadeDe(k2), FACS[9].id), "chez Zoé : la façade qu'elle a choisie (Igloo)");
+            /* les décorations dehors : seulement sur mon terrain, ni dans l'enclos ni sur le jardin */
+            static const char *D[3] = {"meuble-plante-standard", "meuble-deco-noel", "meuble-lampe-rustique"};
+            for (int i = 0; i < 3; i++) sacAjouter(D[i], 1);
+            verifier(decorPossible(), "sur mon terrain, on peut décorer");
+            decorOuvrir(); verifier(DEC.on && DEC.dehors, "Décorer : mon terrain");
+            int x0, z0, x1, z1, pose = 0; terrainRect(1, &x0, &z0, &x1, &z1);
+            for (int z = z0; z <= z1 && pose < 3; z++) for (int x = x0; x <= x1 && pose < 3; x++) if (decorLibre(x, z) && (x + z) % 3 == 0) {
+                DEC.x = x; DEC.z = z; for (int k = 0; k < DEC.nliste; k++) if (!strcmp(DEC.liste[k], D[pose])) DEC.sel = k; decorPoser(); pose++; }
+            verifier(P.ndehors == 3 && !strcmp(P.dehors[0].carte, QUARTIER), "3 décorations posées sur mon terrain");
+            sacAjouter("meuble-tapis-standard", 1); decorListe(); DEC.x = 30; DEC.z = 20; decorPoser();
+            verifier(P.ndehors == 3 && strstr(DEC.msg, "pas ton terrain"), "pas en dehors de mon terrain");
+            decorFermer();
+            /* les jardiniers : un Animone Feuille dans mon enclos ; une baie plantée il y a 10 heures */
+            int feu = -1; for (int e = 0; e < NESP && feu < 0; e++) { Mon m = nouveauMon(e, 5); if (jardinierEst(&m)) feu = e; }
+            if (feu >= 0) { P.reserve[0] = nouveauMon(feu, 5); P.reserve[0].ranch = 2; P.nres = 1; }
+            Parcelle *q = NULL; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 1 && C.parc[i].rang == 1) { q = &C.parc[i]; break; }
+            int pl = planteDe("baie"); double now = (double)time(NULL);
+            if (q && pl >= 0) { parcelleCle(q, P.jardin[0].ou, sizeof P.jardin[0].ou); snprintf(P.jardin[0].plante, 24, "baie"); P.jardin[0].etape = 0; P.jardin[0].arrose = 1; P.jardin[0].t = now - 10 * 3600; P.njardin = 1;
+                sacAjouter(PLANTES[pl].graine, 1); }
+            P.champsT = now - 10 * 3600;
+            int rec = jardiniersMaj();
+            verifier(feu >= 0 && jardiniersNb() == 1, "un Animone Feuille de l'enclos jardine");
+            verifier(rec >= 2 && P.npanier >= 1, "les jardiniers ont arrosé, récolté et replanté pendant mon absence");
+            Enclos *e = NULL; for (int i = 0; i < C.nencl; i++) if (C.encl[i].terrain == 1) e = &C.encl[i];
+            int avant = sacCompte(PLANTES[pl >= 0 ? pl : 0].recolte);
+            if (e) enclosParler(e);
+            verifier(M.nlignes >= 1 && strstr(M.lignes[0], "jardiniers") && P.npanier == 0 && sacCompte(PLANTES[pl >= 0 ? pl : 0].recolte) > avant, "au portillon, le panier des jardiniers");
+            M.nlignes = 0; M.apresLignes = NULL; MN.page = PG_AUCUNE; RVAL = 1;
+            char *t = sauvegardeTexte(); Partie av = P; int ok = chargerTexte(t); free(t);
+            verifier(ok && P.facade == 1 && P.ndehors == 3 && !strcmp(P.dehors[2].id, av.dehors[2].id) && P.champsT == av.champsT, "la façade, les décorations et les jardiniers sont gardés dans la sauvegarde");
+            C.id[0] = 0; mondeEntrer(QUARTIER, 6.5f, 15.5f); M.angle = PI; M.camAngle = 0.55f; M.banniere = 0;
+            verifier(C.bloque[P.dehors[0].z][P.dehors[0].x] == 1, "les décorations bloquent leur case");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("72a-terrain"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 65: { /* les mini-jeux des salles de jeux (sans NAS) : les huit bornes, la mémoire résolue, deux joueurs, le pupitre */
+        static Partie garde; static const char *JEUX[8] = {"baies", "bulles", "memoire", "course", "rythme", "peche", "cache", "puzzle"};
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.infoT = 0; srand(65);
+            mondeEntrer("salle-dunebourg", 4.5f, 5.5f); M.angle = PI; M.camAngle = 0; M.banniere = 0;
+            int nb = 0, np = 0; for (int i = 0; i < C.npnj; i++) { nb += C.pnj[i].sorte == HB_MINIJEU; np += C.pnj[i].sorte == HB_CONCOURS; }
+            verifier(nb == 8 && np == 4, "la salle de jeux : 8 bornes et 4 pupitres");
+            Habitant *b = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_MINIJEU && !strcmp(C.pnj[i].role, "memoire")) b = &C.pnj[i];
+            verifier(b && C.bloque[(int)b->z][(int)b->x], "une borne bloque sa case");
+            if (b) { atDevant(b); histoireParler(b); }
+            verifier(minijeuActif() && MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "memoire"), "devant la borne : le menu de la Mémoire des Animones");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("73a-borne-menu"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) {       /* la mémoire, résolue sans erreur : 8 coups, 100 points, un record */
+            int avant = P.argent; mjDemarrer(0);
+            for (int k = 0; k < 16 && MG.etat == MJE_JEU; k++) if (!MG.prise[k]) { int j = 0; while (j < 16 && (j == k || MG.carte[j] != MG.carte[k])) j++;
+                memset(JI, 0, sizeof JI); JI[0].a = 1; MG.curseur[0] = k; mjMemoire(0); memset(JI, 0, sizeof JI); JI[0].a = 1; MG.curseur[0] = j; mjMemoire(0); }
+            verifier(MG.etat == MJE_FIN && MG.coups == 8 && MG.score[0] == 100 && MG.record && mjRecord("memoire") == 100 && P.argent == avant + 300, "la mémoire sans erreur : 100 points, 300 pièces, un record");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .3f) { capture("73b-memoire-fin"); ATH.phase = 4; ATH.i = 0; AT.t = 0; break; }
+        if (ATH.phase == 4) {       /* chaque jeu : on joue un peu (au hasard), une capture, puis la fin */
+            if (ATH.i >= 8) { ATH.phase = 6; AT.t = 0; break; }
+            if (MG.etat != MJE_JEU) { MG.jeu = mjIdx(JEUX[ATH.i]); mjDemarrer(ATH.i == 4 || ATH.i == 7); MJT.force = 1; AT.t = 1 / 60.f; }
+            MJT.mx[0] = sinf(AT.t * 3); MJT.my[0] = cosf(AT.t * 2.3f) * .6f; MJT.mx[1] = -MJT.mx[0]; MJT.my[1] = MJT.my[0];
+            if (fmodf(AT.t, .2f) < 1 / 30.f) { MJT.a[0] = 1; MJT.a[1] = 1; }
+            if (!strcmp(JEUX[ATH.i], "peche") && MG.pqMord[0] > 0) MJT.a[0] = 1;
+            if (AT.t > 2.f) { char n[40]; snprintf(n, sizeof n, "73%c-%s", 'c' + ATH.i, JEUX[ATH.i]); capture(n); ATH.phase = 5; }
+            break; }
+        if (ATH.phase == 5) {
+            int avant = P.argent; const char *id = JEUX[ATH.i];
+            if (MG.etat == MJE_JEU) mjTerminer();
+            verifier(MG.etat == MJE_FIN && P.argent >= avant && MG.score[0] >= 0, id);
+            if (!strcmp(id, "course")) verifier(MG.pos[0] > 10, "la course : on avance en appuyant");
+            if (!strcmp(id, "bulles") || !strcmp(id, "baies") || !strcmp(id, "cache")) verifier(MG.t > 1.5f, "le jeu tourne");
+            MJT.force = 0; ATH.i++; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 6) {       /* le taquin : remis dans l'ordre, il finit ; puis le pupitre, sans NAS */
+            MG.jeu = mjIdx("puzzle"); mjDemarrer(0); for (int k = 0; k < 9; k++) MG.tq[0][k] = k; MG.tq[0][7] = 8; MG.tq[0][8] = 7; MG.tqCoups[0] = 4;
+            memset(JI, 0, sizeof JI); JI[0].mx = -1; mjPuzzle(1);
+            verifier(MG.etat == MJE_FIN && MG.score[0] == 100, "le taquin rangé en 5 coups : 100 points");
+            MG.etat = MJE_AUCUN;
+            Habitant *pu = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CONCOURS && !strcmp(C.pnj[i].role, "jeu:baies")) pu = &C.pnj[i];
+            if (pu) { atDevant(pu); histoireParler(pu); }
+            verifier(pu && M.nlignes >= 3 && strstr(M.lignes[0], "Coupe des baies") && strstr(M.lignes[1], "NAS"), "le pupitre de la Coupe des baies (sans NAS : pas de classement)");
+            M.nlignes = 0; M.x = 4.5f; M.z = 5.2f; M.angle = PI; M.camAngle = 0; atCamLibre(); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .5f) { capture("73k-salle-de-jeux"); ATH.phase = 8; break; }
+        if (ATH.phase == 8) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

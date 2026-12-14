@@ -12,8 +12,11 @@
 #include "nas.h"
 #include "regles.h"       /* copie automatique des règles d'Animone 2D (tools/copier_regles.py) */
 #include "contenu.h"
+#include "audio.h"         /* les musiques et bruitages d'Animone 2D (synthétiseur, fichiers de l'atelier) */
+#include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "jeu.h"
 #include "carte.h"
+#include "audio3d.h"       /* la musique de chaque carte */
 #include "physique.h"
 #include "camera.h"
 #include "monde.h"
@@ -28,6 +31,28 @@
 #include "vie.h"           /* la vie au village : réserve, câlins, ranch, pension, ateliers, compétences, collections */
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
 #include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */
+#include "minijeux.h"      /* les mini-jeux des salles de jeux et leurs concours */
+#include "album.h"         /* l'album photo */
+#include "couleurs.h"      /* l'élevage de couleurs */
+#include "succes.h"        /* les missions du tableau, les médailles, les compteurs */
+#include "fetes.h"         /* les fêtes de saison et le calendrier des événements */
+#include "raid.h"          /* le raid du week-end */
+#include "tour.h"          /* la Tour des défis */
+#include "progression.h"   /* le carnet de saison, les titres, la Nouvelle partie+ */
+#include "tutos.h"         /* les tutoriels */
+#include "vivant.h"        /* le monde vivant : carnet de vie, rubans, répliques, trouvailles, expéditions */
+#include "ecran2d.h"       /* les écrans d'Animone 2D par-dessus le monde (dessin, dialogues, listes, saisie) */
+#include "options3d.h"     /* options : touches de la manette, adresse du NAS */
+#include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
+#include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */
+#include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */
+#include "cartes.h"        /* le Duel dans le monde 3D : joueurs de cartes, menu, boutiques */
+#include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
+#include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
+#include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
+#include "multi.h"         /* jouer ensemble : rejoindre un ami, arrivées, à deux sur la même console, renfort */
+#include "vocal.h"         /* le talkie-walkie : messages vocaux entre joueurs, par le NAS */
+#include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"
@@ -76,7 +101,7 @@ static int autotestNas(const char *test) {
 }
 
 int main(int argc, char **argv) {
-    (void)argc; (void)argv;
+    (void)argc; majNoterChemin(argc > 0 ? argv[0] : NULL);
     platInit();
     const char *test = getenv("ANIMONE3D_TEST");
     AUTOTEST = test && *test;
@@ -95,10 +120,13 @@ int main(int argc, char **argv) {
     TACTILE = 1; UI_GRAND = 1;          /* un téléphone : boutons tactiles et interface plus grande dès le départ */
 #endif
     { const char *t = getenv("ANIMONE3D_TACTILE"); if (t && *t == '1') { TACTILE = 1; UI_GRAND = 1; } }   /* tests : comme au doigt */
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1;
     renduInit(); imageInit(); texteInit();
-    nasSynchro(AUTOTEST ? NULL : nasEcran); nasVerifierVersion();
+    santeInit();
+    audioInit();
+    { Uint32 t0 = SDL_GetTicks(); nasSynchro(AUTOTEST ? NULL : nasEcran); nasVerifierVersion(); santeApresSynchro(SDL_GetTicks() - t0); }
+    majVerifier();                    /* une nouvelle version du jeu sur le NAS ? (proposée à l'écran titre) */
     carteInit(); effetsInit(); histoireInit(); contenuCharger(); optionsCharger();
     if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
     cJSON *jo = cJSON_GetObjectItem(JEU, "joueur");
@@ -119,6 +147,7 @@ int main(int argc, char **argv) {
         float dt = (float)(maint - avant) / SDL_GetPerformanceFrequency(); avant = maint;
         if (dt > 0.05f || AUTOTEST) dt = AUTOTEST ? 1 / 30.f : 0.05f;
         TEMPS += dt; images++;
+        { float vraiDt = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); santeImage(AUTOTEST ? 0 : vraiDt); }
         { float vrai = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); avant0 = maint; if (vrai > 0) IPS = IPS ? IPS * 0.9f + 0.1f / vrai : 1 / vrai; }
         STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS); IMAGE_NO++;
         if (AUTOTEST && autotestMaj(dt)) break;
@@ -126,11 +155,13 @@ int main(int argc, char **argv) {
         SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
         glViewport(0, 0, ECR_L, ECR_H);
         debut2D();
+        sonsInterface();               /* une touche dans un menu : son petit bruit (sons3d.h) */
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreMaj(dt);
         else if (ETAT == E_ENLIGNE) enligneEcranMaj(dt);
         else if (ETAT == E_MONDE) mondeMaj(dt);
         else if (ETAT == E_COMBAT) combatMaj(dt);
         else if (ETAT == E_EVOLUTION) evolutionMaj(dt);
+        sonsApres(dt); vibreMaj(dt); multiMaj(dt); vocalMaj(dt);   /* musiques, porte, pas, herbes (sons3d.h) ; la vibration qui s'arrête */
         glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         if (ETAT == E_TITRE || ETAT == E_CHOIX || ETAT == E_ENLIGNE) titreDessiner3D();
         else if (ETAT == E_MONDE) mondeDessiner3D();

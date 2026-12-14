@@ -1,0 +1,167 @@
+{
+ "jeux": [
+  {
+   "id": "baies",
+   "nom": "Attrape-baies",
+   "aide": "Attrape les baies avec ton panier. Les étoiles valent 5, attention aux cailloux !",
+   "secondes": 45,
+   "pieces": 4
+  },
+  {
+   "id": "bulles",
+   "nom": "Tir aux bulles",
+   "aide": "Éclate les bulles qui montent. Les bulles dorées valent 3 points.",
+   "secondes": 40,
+   "pieces": 5
+  },
+  {
+   "id": "memoire",
+   "nom": "Mémoire des Animones",
+   "aide": "Retrouve les paires d'Animones en un minimum de coups.",
+   "secondes": 300,
+   "pieces": 3
+  },
+  {
+   "id": "course",
+   "nom": "Course des Animones",
+   "aide": "Appuie très vite pour faire courir ton Animone jusqu'à l'arrivée !",
+   "secondes": 60,
+   "pieces": 6
+  },
+  {
+   "id": "rythme",
+   "nom": "Danse des Animones",
+   "aide": "Appuie quand la note arrive dans le cercle : parfait = 3 points, et les combos rapportent plus.",
+   "secondes": 45,
+   "pieces": 3
+  },
+  {
+   "id": "peche",
+   "nom": "Pêche éclair",
+   "aide": "Ferre dès que le bouchon plonge (le « ! »), mais pas avant : le poisson aurait peur.",
+   "secondes": 45,
+   "pieces": 4
+  },
+  {
+   "id": "cache",
+   "nom": "Cache-cache",
+   "aide": "Un Animone se cache dans un buisson qui frémit. Trouve-le, et ne te trompe pas de buisson !",
+   "secondes": 45,
+   "pieces": 6
+  },
+  {
+   "id": "puzzle",
+   "nom": "Taquin des Animones",
+   "aide": "Range les cases de 1 à 8 en faisant glisser les cases dans le trou, en un minimum de coups.",
+   "secondes": 300,
+   "pieces": 3
+  }
+ ],
+ "concours": [
+  {
+   "id": "concours-baies",
+   "nom": "Coupe des baies",
+   "jeu": "baies",
+   "prix": [
+    "hyper-bulle:3",
+    "super-bulle:4",
+    "bulle:6"
+   ]
+  },
+  {
+   "id": "concours-bulles",
+   "nom": "Trophée des bulles",
+   "jeu": "bulles",
+   "prix": [
+    "bonbon-dore:1",
+    "nectar:2",
+    "grande-baie:3"
+   ]
+  },
+  {
+   "id": "concours-memoire",
+   "nom": "Grand prix de la mémoire",
+   "jeu": "memoire",
+   "prix": [
+    "meuble-horloge-moderne:1",
+    "biscuit-calin:4",
+    "baie-douce:5"
+   ]
+  },
+  {
+   "id": "concours-course",
+   "nom": "Course de la semaine",
+   "jeu": "course",
+   "prix": [
+    "bonbon-dore:2",
+    "super-bulle:3",
+    "grande-baie:2"
+   ]
+  },
+  {
+   "id": "concours-noel",
+   "nom": "Course de Noël",
+   "jeu": "course",
+   "du": "12-15",
+   "au": "12-31",
+   "prix": [
+    "meuble-deco-noel:1",
+    "meuble-lit-noel:1",
+    "meuble-coussin-noel:1"
+   ]
+  },
+  {
+   "id": "concours-recolte",
+   "nom": "Fête de la récolte",
+   "jeu": "baies",
+   "du": "09-20",
+   "au": "10-10",
+   "prix": [
+    "graine-citrouille:5",
+    "graine-champignon:5",
+    "graine-carotte:5"
+   ]
+  },
+  {
+   "id": "concours-rythme",
+   "nom": "Bal des Animones",
+   "jeu": "rythme",
+   "prix": [
+    "noeud-tendresse:1",
+    "brosse-douce:3",
+    "biscuit-calin:4"
+   ]
+  },
+  {
+   "id": "concours-peche",
+   "nom": "Coupe de la pêche éclair",
+   "jeu": "peche",
+   "prix": [
+    "bulle-filet:5",
+    "super-soin:3",
+    "grande-baie:3"
+   ]
+  },
+  {
+   "id": "concours-cache",
+   "nom": "Grand cache-cache",
+   "jeu": "cache",
+   "prix": [
+    "bonbon-dore:1",
+    "grelot-chance:1",
+    "super-bulle:3"
+   ]
+  },
+  {
+   "id": "concours-puzzle",
+   "nom": "Trophée du taquin",
+   "jeu": "puzzle",
+   "prix": [
+    "lunettes-savant:1",
+    "parchemin-seve-vivante:1",
+    "nectar:2"
+   ]
+  }
+ ],
+ "_aide": "Copie de contenu/minijeux.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici."
+}

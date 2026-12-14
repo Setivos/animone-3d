@@ -345,7 +345,7 @@ static void filonMiner(Habitant *h) {
     { char pre[64]; snprintf(pre, sizeof pre, "mine:%s:%d:", C.id, h->id);        /* le minage d'hier s'oublie */
       for (int i = P.ndrap - 1; i >= 0; i--) if (!strncmp(P.drap[i], pre, strlen(pre))) oterDrap(P.drap[i]); }
     { char k[96]; filonCle(h, k, sizeof k); poserDrap(k); }
-    sacAjouter(ids[c], q); compGagner("minage", MINE.xp);
+    sacAjouter(ids[c], q); compGagner("minage", MINE.xp); compter("miner", 1);
     if (q > 1) snprintf(b, sizeof b, "Tchac, tchac ! Tu mines %d x %s !", q, objetNom(ids[c])); else snprintf(b, sizeof b, "Tchac, tchac ! Tu mines : %s !", objetNom(ids[c]));
     dire(b); V.mineT = 0.8f; V.mineQui = (int)(h - C.pnj);
 }
@@ -361,6 +361,8 @@ static void boutiqueEnPlus(Habitant *h) {
             if (!deja) snprintf(h->vend[h->nvend++], 32, "%s", id); }
     }
     cJSON_Delete(j);
+    if (duelNbBoosters() && h->nvend < 24) { int deja = 0; for (int k = 0; k < h->nvend; k++) if (!strcmp(h->vend[k], "booster-duel")) deja = 1;   /* duel.h */
+        if (!deja) snprintf(h->vend[h->nvend++], 32, "booster-duel"); }
 }
 
 /* ---------------------------------------------------------------- une question à choix (la pension) */
@@ -385,22 +387,26 @@ static int especeDeBase(int e) {       /* la forme de base d'une famille : on re
     return e;
 }
 static int ecranLibre(void) { return ETAT == E_MONDE && !M.nlignes && !MN.page && !V.choix && !V.calin && !H.noeud && !SC.on; }
+static void albumOuvrir(void); static void couleursCatalogue(void);   /* album.h, couleurs.h */
+static void couleurOeuf(int k, const Mon *a, const Mon *b); static int couleurEclosion(Mon *m, int k); static void couleurEclosionDire(const Mon *m, int bapt);   /* couleurs.h */
 /* un pas de plus (à chaque nouvelle case, monde.h) : la pension trouve un œuf, un œuf éclot */
 static void vieCase(void) {
+    missionEvent(MI_MARCHER, "", 1);           /* les missions « marcher » (succes.h) */
     villageCase(M.caseX, M.caseZ);              /* le jardin : on arrose en marchant dessus (village.h) */
     if (P.npension == 2 && !P.oeufPret && ++P.pensionPas >= PENSION_PAS) { P.pensionPas = 0; P.oeufPret = 1; infoBreve("La pension a quelque chose pour toi !"); }
     for (int i = 0; i < P.noeufs; i++) {
         if (--P.oeufs[i].pas > 0) continue;
         if (!ecranLibre()) { P.oeufs[i].pas = 1; continue; }      /* on attend que l'écran soit libre */
-        int e = espIdx(P.oeufs[i].esp), br = P.oeufs[i].brillant;
+        int e = espIdx(P.oeufs[i].esp), br = P.oeufs[i].brillant; Mon m = nouveauMon(e < 0 ? 0 : e, 1); int bapt = couleurEclosion(&m, i);
         memmove(&P.oeufs[i], &P.oeufs[i + 1], sizeof P.oeufs[0] * (size_t)(P.noeufs - i - 1)); P.noeufs--;
         if (e < 0) return;
-        Mon m = nouveauMon(e, 1); m.brillant = br; m.ami = OEUF_AMI;
+        m.brillant = br; m.ami = OEUF_AMI;
         char b[200]; M.nlignes = 0; M.ligne = 0;
         dire("Oh ? Un de tes œufs bouge...");
         snprintf(b, sizeof b, "Crac ! Il en sort un petit %s%s !", ESP[e].nom, br ? ", et il brille de mille feux" : ""); dire(b);
         int ou = accueillir(&m); if (ou) P.attrapes[e] = P.vus[e] = 1;
         if (ou == 2) dire("Ton équipe est complète : il t'attend dans la réserve.");
+        couleurEclosionDire(&m, bapt);
         sauvegarder();
         return;
     }
@@ -447,7 +453,8 @@ static void pensionParler(void) {
         if (P.noeufs >= 3) { direTexte(nom, "Tes Animones ont trouvé un œuf !|Mais tu en portes déjà trois : fais d'abord éclore ceux-là, je te le garde."); M.apresLignes = pensionMenu; return; }
         int e = especeDeBase(P.pension[rand() % P.npension].esp);
         int k = P.noeufs++; memset(&P.oeufs[k], 0, sizeof P.oeufs[k]); snprintf(P.oeufs[k].esp, sizeof P.oeufs[k].esp, "%s", ESP[e].id);
-        P.oeufs[k].pas = OEUF_PAS; P.oeufs[k].brillant = irand(1, OEUF_BRILLANT) == 1; P.oeufPret = 0; sauvegarder();
+        P.oeufs[k].pas = OEUF_PAS; P.oeufs[k].brillant = irand(1, OEUF_BRILLANT) == 1; P.oeufPret = 0;
+        couleurOeuf(k, &P.pension[0], P.npension > 1 ? &P.pension[1] : NULL); sauvegarder();
         direTexte(nom, "Oh, te voilà ! Tes Animones ont trouvé ça en jouant :|Un œuf tout chaud ! Garde-le bien avec toi : il éclora quand tu auras assez marché.");
         M.apresLignes = pensionMenu; return;
     }
@@ -455,10 +462,11 @@ static void pensionParler(void) {
 }
 
 /* ---------------------------------------------------------------- la fermière du ranch */
-static void ranchOuvrir(void) { V.col = 0; pageOuvrir(PG_RANCH); }
+static void ranchOuvrir(void) { if (RVAL == 1) compter("ouvrir-ranch", 1); V.col = 0; pageOuvrir(PG_RANCH); }
 static void fermiereParler(void) {
     int monte = ranchMaj(); const char *nom = V.hab ? V.hab->nom : "";
     char prod[300], b[700]; int np = productionRamasser(prod, sizeof prod);
+    if (np) { missionEvent(MI_RECOLTER, "", np); compter("ranch-produit", np); }
     M.nlignes = 0; M.ligne = 0;
     if (P.nranchObj > 0) {               /* d'abord, les trouvailles */
         Lot l[10]; int n = 0; for (int i = 0; i < P.nranchObj; i++) { n = lotAjout(l, n, 10, P.ranchObj[i], 1); sacAjouter(P.ranchObj[i], 1); }
@@ -476,6 +484,7 @@ static int vieParler(Habitant *h) {
     V.hab = h;
     if (!strcmp(h->role, "ranch")) { fermiereParler(); return 1; }
     if (!strcmp(h->role, "pension")) { pensionParler(); return 1; }
+    if (!strcmp(h->role, "tour")) { tourVeilleur(h); return 1; }      /* la veilleuse de la Tour des défis (tour.h) */
     return 0;
 }
 /* saluer un Animone du ranch : il est content de te voir (un peu d'amitié, une fois par jour) */
@@ -492,6 +501,7 @@ static int vieRanchSaluer(Promeneur *p) {
 
 /* ---------------------------------------------------------------- les ateliers : cuisinière, établi */
 static void atelierOuvrir(int lieu) {
+    if (lieu < 2) compter(lieu ? "ouvrir-etabli" : "ouvrir-cuisine", 1);
     recettesCharger(); V.lieu = lieu; V.nliste = 0;
     for (int nv = 1; nv <= 20; nv++) for (int i = 0; i < NREC; i++) if (REC[i].lieu == lieu && (REC[i].niveau == nv || (nv == 20 && REC[i].niveau > 20))) V.liste[V.nliste++] = i;
     if (!V.nliste) { dire(lieu == 2 ? "Une machine à coudre." : lieu ? "Un bel établi." : "Une jolie cuisinière."); return; }
@@ -504,6 +514,8 @@ static void cuisiner(int k) {
     if (!recettePossible(r)) { snprintf(MN.msg, sizeof MN.msg, "Il manque des ingrédients."); MN.msgT = 2; return; }
     for (int i = 0; i < r->ning; i++) sacAjouter(r->ing[i], -r->q[i]);
     sacAjouter(r->donne, r->nd); compGagner(LIEU_COMP[r->lieu], r->xp);
+    if (r->lieu == 2) compter("coudre", 1);
+    missionEvent(r->lieu ? MI_FABRIQUER : MI_CUISINER, r->donne, 1);
     snprintf(MN.msg, sizeof MN.msg, r->lieu ? "Et voilà ! Tu as fabriqué %d x %s." : "Miam ! Tu as préparé %d x %s.", r->nd, nomObjet(r->donne)); MN.msgT = 2.5f;
 }
 /* manger un plat (depuis le sac) */
@@ -536,9 +548,11 @@ static void calinParticules(int sorte, int n) {
         V.part[i].v = sorte == 2 ? v3(hasard() * 1.6f - .8f, .4f, hasard() * 1.6f - .8f) : v3(hasard() * .4f - .2f, .8f + hasard() * .6f, hasard() * .4f - .2f);
         V.part[i].t = 1.4f; V.part[i].sorte = sorte; k++; }
 }
+static int carReplique(const Mon *m, char *out, size_t n);   /* vivant.h */
 static void calinOuvrir(int qui) {
     if (qui < 0 || qui >= P.n) return;
-    V.calin = 1; V.calinQui = qui; V.calinSel = 0; V.calinT = 0; V.joie = 0; V.brosse = 0; V.calinMsg[0] = 0;
+    V.calin = 1; V.calinQui = qui; { const Espece *ce = &ESP[P.equipe[qui].esp]; sfx_cri(ce->id, ce->ntypes ? ce->types[0] : ""); } V.calinSel = 0; V.calinT = 0; V.joie = 0; V.brosse = 0; V.calinMsg[0] = 0;
+    if (rand() % 2) carReplique(&P.equipe[qui], V.calinMsg, sizeof V.calinMsg);     /* son caractère parle (vivant.h) */
 }
 static void calinAction(int a) {
     Mon *m = &P.equipe[V.calinQui]; int j = jourDuJeu();
@@ -548,7 +562,7 @@ static void calinAction(int a) {
         sacAjouter(f, -1); snprintf(V.calinMsg, sizeof V.calinMsg, "%s croque %s : miam !", m->surnom, objetNom(f));
         if (m->pv > 0 && m->pv < m->pvmax) { m->pv += m->pvmax / 5; if (m->pv > m->pvmax) m->pv = m->pvmax; }
     } else snprintf(V.calinMsg, sizeof V.calinMsg, a == CA_CARESSE ? "%s ferme les yeux et ronronne..." : "%s adore être tout beau, tout doux !", m->surnom);
-    if (!(m->calinFait & a)) { m->calinFait |= a; amiGain(m, a == CA_FRIANDISE ? 3 : 2); calinParticules(0, 8); }
+    if (!(m->calinFait & a)) { m->calinFait |= a; amiGain(m, (a == CA_FRIANDISE ? 3 : 2) * (carAime(m->car, a == CA_FRIANDISE ? AI_FRIANDISE : AI_CALIN) ? 2 : 1));   /* son caractère (vivant_donnees.h) */ missionEvent(MI_CALIN, "", 1); calinParticules(0, 8); }
     else { size_t l = strlen(V.calinMsg); snprintf(V.calinMsg + l, sizeof V.calinMsg - l, " (déjà fait aujourd'hui : il est content quand même)"); calinParticules(1, 4); }
     if (a == CA_BROSSE) { V.brosse = .9f; calinParticules(2, 10); }
     V.joie = 1.2f;
@@ -662,10 +676,16 @@ static int vieMaj(float dt) {
 
 /* ---------------------------------------------------------------- les pages du menu (menus.h les appelle) */
 static int ranchListe(int col, int *l) { int n = 0; for (int i = 0; i < P.nres; i++) if (col == 0 ? P.reserve[i].ranch == RVAL : !P.reserve[i].ranch) l[n++] = i; return n; }
+static int succesLignes(void); static int succesNbObtenues(void); static void succesLigne(int i, char *nom, size_t nn, char *info, size_t ni);
+static void succesAide(int i, char *b, size_t n); static void succesChoisirTitre(int i);   /* succes.h */
+static int progLignes(void); static int progMajPage(int retour); static int progDessinerPage(void);
+static int vivantLignes(void); static int vivantMajPage(int retour); static int vivantDessinerPage(void); static void expeditionsOuvrir(void);   /* vivant.h */
+static int saisonAttend(void); static int ngPossible(void); static void ngProposer(void);   /* progression.h */
 static int vieLignes(void) {
     static int l[MAX_RESERVE];
     switch (MN.page) {
-    case PG_VIE: return 3;
+    case PG_VIE: return 10;
+    case PG_SUCCES: return succesLignes();
     case PG_RESERVE: return V.resMode ? P.n : P.nres;
     case PG_RANCH: return ranchListe(V.col, l);
     case PG_ATELIER: return V.nliste;
@@ -673,6 +693,8 @@ static int vieLignes(void) {
     case PG_COLLEC: collectionsCharger(); return NCCAT;
     case PG_CONFIER: return P.n;
     }
+    { int n = progLignes(); if (n >= 0) return n; }
+    { int n = vivantLignes(); if (n >= 0) return n; }   /* les expéditions (vivant.h) */     /* le carnet de saison, les titres (progression.h) */
     return villageLignes();
 }
 static void reserveOuvrir(int depuisEquipe) { pageOuvrir(PG_RESERVE); V.resMode = 0; V.resQui = depuisEquipe ? -2 : -1; }
@@ -690,7 +712,9 @@ static int vieMajPage(int retour) {
     switch (MN.page) {
     case PG_VIE:
         if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_VIE); return 1; }
-        if (IN.a) { if (MN.sel == 0) reserveOuvrir(0); else if (MN.sel == 1) pageOuvrir(PG_COMPET); else pageOuvrir(PG_COLLEC); }
+        if (IN.a) { if (MN.sel == 0) reserveOuvrir(0); else if (MN.sel == 1) { compter("ouvrir-competences", 1); pageOuvrir(PG_COMPET); } else if (MN.sel == 2) { compter("ouvrir-collections", 1); pageOuvrir(PG_COLLEC); }
+            else if (MN.sel == 3) albumOuvrir(); else if (MN.sel == 4) couleursCatalogue(); else if (MN.sel == 5) { compter("ouvrir-succes", 1); pageOuvrir(PG_SUCCES); }
+            else if (MN.sel == 6) pageOuvrir(PG_SAISON); else if (MN.sel == 7) pageOuvrir(PG_TITRES); else if (MN.sel == 8) ngProposer(); else pageOuvrir(PG_AVENTURES); }
         return 1;
     case PG_RESERVE: {
         if (V.resMode) {
@@ -711,6 +735,7 @@ static int vieMajPage(int retour) {
         if (retour) { if (V.resQui == -2) { pageOuvrir(PG_EQUIPE); } else { pageOuvrir(PG_VIE); MN.sel = 0; } return 1; }
         if (IN.y && P.n > 1) { V.resMode = 2; MN.sel = 0; MN.premier = 0; return 1; }
         if (!IN.a || MN.sel >= P.nres) return 1;
+        if (P.reserve[MN.sel].ranch == 3) { snprintf(MN.msg, sizeof MN.msg, "%s est en expédition !", P.reserve[MN.sel].surnom); MN.msgT = 2; return 1; }
         if (P.n < 6) {                                                          /* prendre dans l'équipe */
             Mon m = P.reserve[MN.sel]; m.ranch = 0; m.prodAcc = 0; P.equipe[P.n++] = m;
             memmove(&P.reserve[MN.sel], &P.reserve[MN.sel + 1], sizeof(Mon) * (size_t)(P.nres - MN.sel - 1)); P.nres--;
@@ -731,6 +756,7 @@ static int vieMajPage(int retour) {
         Mon *m = &P.reserve[l[MN.sel]];
         if (!m->ranch && ranchNb() >= ranchCap()) { snprintf(MN.msg, sizeof MN.msg, RVAL == 2 ? "L'enclos est plein : %d Animones au maximum." : "Le ranch est plein : %d Animones au maximum.", ranchCap()); MN.msgT = 2; return 1; }
         m->ranch = m->ranch ? 0 : RVAL; if (P.ranchT <= 0) P.ranchT = (double)time(NULL);
+        if (m->ranch) compter(RVAL == 1 ? "ranch-placer" : "enclos-placer", 1);
         snprintf(MN.msg, sizeof MN.msg, m->ranch ? (RVAL == 2 ? "%s part dans ton enclos !" : "%s part vivre au ranch !") : "%s revient dans la réserve.", m->surnom); MN.msgT = 2;
         if (MN.sel >= ranchListe(V.col, l) && MN.sel > 0) MN.sel--;
         return 1; }
@@ -741,6 +767,10 @@ static int vieMajPage(int retour) {
     case PG_COMPET:
         if (retour) { pageOuvrir(PG_VIE); MN.sel = 1; }
         return 1;
+    case PG_SUCCES:
+        if (retour) { pageOuvrir(PG_VIE); MN.sel = 5; return 1; }
+        if (IN.a) succesChoisirTitre(MN.sel);
+        return 1;
     case PG_COLLEC:
         if (retour) { pageOuvrir(PG_VIE); MN.sel = 2; return 1; }
         if (IN.a && MN.sel < NCCAT) collRecompense(MN.sel);
@@ -750,6 +780,8 @@ static int vieMajPage(int retour) {
         if (IN.a && MN.sel < P.n) { int i = MN.sel; MN.page = PG_AUCUNE; pensionConfier(i); }
         return 1;
     }
+    { int r = progMajPage(retour); if (r >= 0) return r; }
+    { int r = vivantMajPage(retour); if (r >= 0) return r; }
     return villageMajPage(retour);
 }
 /* une ligne avec la petite image d'un Animone */
@@ -769,10 +801,23 @@ static int vieDessinerPage(void) {
         cadre("Vie au village");
         snprintf(b, sizeof b, "Réserve (%d)", P.nres); ligneListe(0, MN.sel == 0, b, P.npension ? "2 à la pension" : "");
         ligneListe(1, MN.sel == 1, "Compétences", ""); ligneListe(2, MN.sel == 2, "Collections", "");
-        static const char *AIDE[3] = {"Les Animones attrapés quand l'équipe est pleine. Au ranch de Bourg-Trèfle, ils peuvent vivre en liberté.",
+        ligneListe(3, MN.sel == 3, "Album photo", "");
+        ligneListe(4, MN.sel == 4, "Couleurs des joueurs", EN_LIGNE ? "" : "en ligne");
+        snprintf(b, sizeof b, "%d / %d", succesNbObtenues(), succesLignes()); ligneListe(5, MN.sel == 5, "Médailles", b);
+        { int a = saisonAttend(); snprintf(b, sizeof b, a ? "%d à prendre !" : "", a); ligneListe(6, MN.sel == 6, "Carnet de saison", b); }
+        ligneListe(7, MN.sel == 7, "Titres", P.titre); ligneListe(8, MN.sel == 8, "Nouvelle partie+", ngPossible() ? "possible !" : "");
+        ligneListe(9, MN.sel == 9, "Aventures", P.expActive && (double)time(NULL) >= P.expFin ? "Expédition de retour !" : "");
+        static const char *AIDE[10] = {"Les Animones attrapés quand l'équipe est pleine. Au ranch de Bourg-Trèfle, ils peuvent vivre en liberté.",
             "Cuisine, artisanat, élevage, pêche, exploration, minage : chaque action donne de l'expérience, et les niveaux ouvrent de nouvelles recettes.",
-            "Les trouvailles des points brillants, sur les routes et dans les forêts. Une collection complète donne une récompense."};
-        texteBloc(AIDE[MN.sel % 3], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+            "Les trouvailles des points brillants, sur les routes et dans les forêts. Une collection complète donne une récompense.",
+            "Tes photos du monde (24 au plus). Dans l'album : prendre une photo, la regarder en grand, la jeter.",
+            "Les lignées de couleur nées à la pension, baptisées par tous les joueurs du NAS. Deux Animones colorés à la pension peuvent en créer une nouvelle !",
+            "Les médailles : attraper, gagner, pêcher, cuisiner, finir des missions... Certaines donnent un titre, à choisir ici.",
+            "Chaque mois, des points gagnés en jouant (missions, médailles, quêtes, combats) ouvrent des paliers de récompenses.",
+            "Les titres gagnés (médailles, Ligue, carnet de saison) : les autres joueurs voient celui que tu portes au-dessus de ton nom.",
+            "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.",
+            "Le monde vivant, avec tous les joueurs : les nouvelles de la vallée, le Légendaire errant, les expéditions, le Grand Chantier, la place du marché, les codes trésor."};
+        texteBloc(AIDE[MN.sel % 10], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         float yy = ly + 150 * ECH;
         if (P.platFin > (double)time(NULL) && P.platEffet > EP_SOIN) { static const char *N[EP_N] = {"", "Expérience", "Pièces", "Chance", "Vitesse", "Force", "Garde"};
             snprintf(b, sizeof b, "Plat : %s x%.1f, encore %d min", N[P.platEffet], P.platMult, (int)((P.platFin - (double)time(NULL)) / 60) + 1); texte(b, dx, yy, 21 * ECH, C4(0x8a5a2b, 1)); yy += 34 * ECH; }
@@ -792,7 +837,7 @@ static int vieDessinerPage(void) {
         cadre("Réserve");
         snprintf(b, sizeof b, "%d Animone%s", P.nres, P.nres > 1 ? "s" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < P.nres; k++) { int i = MN.premier + k; Mon *m = &P.reserve[i];
-            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
+            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : m->ranch == 3 ? "en expédition  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
         if (!P.nres) texteBloc("La réserve est vide. Quand l'équipe est pleine (6 Animones), ceux que tu attrapes arrivent ici.", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1));
         else if (MN.sel < P.nres) ficheDessiner(&P.reserve[MN.sel], dx, ly, dw);
         aide(P.n > 1 ? (P.n < 6 ? "A : prendre dans l'équipe    Y : déposer un Animone de l'équipe    B : retour" : "A : échanger avec l'équipe    Y : déposer un Animone de l'équipe    B : retour")
@@ -851,6 +896,14 @@ static int vieDessinerPage(void) {
         }
         aide("B : retour");
         return 1; }
+    case PG_SUCCES: {
+        cadre("Médailles");
+        int ns = succesLignes(); char nom[80], info[40];
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < ns; k++) { succesLigne(MN.premier + k, nom, sizeof nom, info, sizeof info); ligneListe(k, MN.premier + k == MN.sel, nom, info); }
+        if (MN.sel < ns) { succesAide(MN.sel, b, sizeof b); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1)); }
+        if (P.titre[0]) { snprintf(b, sizeof b, "Ton titre : %s", P.titre); texte(b, dx, ECR_H - 170 * ECH, 22 * ECH, C4(0x8a5a2b, 1)); }
+        aide("A : prendre ce titre    B : retour");
+        return 1; }
     case PG_COLLEC: {
         cadre("Collections");
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NCCAT; k++) {
@@ -880,12 +933,15 @@ static int vieDessinerPage(void) {
         aide("A : confier    B : retour");
         return 1; }
     }
+    { int r = progDessinerPage(); if (r >= 0) return r; }
+    { int r = vivantDessinerPage(); if (r >= 0) return r; }
     return villageDessinerPage();
 }
 
 /* ---------------------------------------------------------------- la sauvegarde */
 static void vieSauver(cJSON *j) {
-    if (P.nres) { cJSON *a = cJSON_AddArrayToObject(j, "reserve"); for (int i = 0; i < P.nres; i++) cJSON_AddItemToArray(a, monVersJSON(&P.reserve[i], 0)); }
+    if (P.nres || duoMonOn) { cJSON *a = cJSON_AddArrayToObject(j, "reserve"); for (int i = 0; i < P.nres; i++) cJSON_AddItemToArray(a, monVersJSON(&P.reserve[i], 0));
+                              if (duoMonOn) cJSON_AddItemToArray(a, monVersJSON(&duoMon, 0)); }   /* l'Animone du joueur 2 est rangé dans la réserve (multi.h) */
     if (P.ranchT > 0) cJSON_AddNumberToObject(j, "ranchT", P.ranchT);
     if (P.nranchObj) { cJSON *a = cJSON_AddArrayToObject(j, "ranchObj"); for (int i = 0; i < P.nranchObj; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.ranchObj[i])); }
     if (P.npension || P.noeufs) {
@@ -894,7 +950,9 @@ static void vieSauver(cJSON *j) {
         cJSON_AddNumberToObject(pe, "pas", P.pensionPas); cJSON_AddNumberToObject(pe, "oeufPret", P.oeufPret);
         cJSON *oe = cJSON_AddArrayToObject(pe, "oeufs");
         for (int i = 0; i < P.noeufs; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "espece", P.oeufs[i].esp);
-            cJSON_AddNumberToObject(o, "pas", P.oeufs[i].pas); if (P.oeufs[i].brillant) cJSON_AddNumberToObject(o, "brillant", 1); cJSON_AddItemToArray(oe, o); }
+            cJSON_AddNumberToObject(o, "pas", P.oeufs[i].pas); if (P.oeufs[i].brillant) cJSON_AddNumberToObject(o, "brillant", 1);
+            if (P.oeufs[i].teinte) { cJSON_AddNumberToObject(o, "tc", P.oeufs[i].teinte); cJSON_AddStringToObject(o, "lg", P.oeufs[i].lignee); if (P.oeufs[i].nouveau) cJSON_AddNumberToObject(o, "nouveau", 1); }
+            cJSON_AddItemToArray(oe, o); }
     }
     if (P.ncomp) { cJSON *c = cJSON_AddObjectToObject(j, "competences"); for (int i = 0; i < P.ncomp; i++) cJSON_AddNumberToObject(c, P.comp[i].id, P.comp[i].xp); }
     if (P.platFin > (double)time(NULL)) { cJSON *p = cJSON_AddObjectToObject(j, "plat"); cJSON_AddNumberToObject(p, "effet", P.platEffet); cJSON_AddNumberToObject(p, "mult", P.platMult); cJSON_AddNumberToObject(p, "fin", P.platFin); }
@@ -905,7 +963,19 @@ static void vieSauver(cJSON *j) {
         a = cJSON_AddArrayToObject(c, "pris"); for (int i = 0; i < P.ncollecPris; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.collecPris[i]));
         cJSON_AddNumberToObject(c, "jour", P.collecJour);
     }
-    villageSauver(j); maisonSauver(j);
+    { cJSON *vi = cJSON_AddObjectToObject(j, "vivant");       /* vivant.h : l'expédition en cours, comme Animone 2D */
+      if (P.expActive) { cJSON *e = cJSON_AddObjectToObject(vi, "expedition"); cJSON_AddNumberToObject(e, "duree", P.expDuree); cJSON_AddNumberToObject(e, "debut", P.expDebut);
+          cJSON_AddNumberToObject(e, "fin", P.expFin); cJSON_AddStringToObject(e, "carte", P.expCarte); cJSON_AddStringToObject(e, "nom", P.expNom); }
+      if (P.route[0]) { cJSON *ro = cJSON_Parse(P.route); if (ro) cJSON_AddItemToObject(vi, "route", ro); }        /* route.h */
+      cJSON_AddNumberToObject(vi, "routeMeilleur", P.routeMeilleur); cJSON_AddNumberToObject(vi, "routeJour", P.routeJourFait);
+      cJSON_AddNumberToObject(vi, "cpSemaine", P.cpSemaine); cJSON_AddNumberToObject(vi, "cpNb", P.cpNb); cJSON_AddNumberToObject(vi, "scelleSem", P.scelleSem);
+      if (P.cpDefs[0]) { cJSON *cp = cJSON_Parse(P.cpDefs); if (cp) cJSON_AddItemToObject(vi, "cartesPerso", cp); } }
+    if (P.ncartes) { cJSON *cj = cJSON_AddObjectToObject(j, "cartesDuel"), *a; for (int i = 0; i < P.ncartes; i++) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].n);   /* duel.h */
+        cj = cJSON_AddObjectToObject(j, "cartesBrillantes"); for (int i = 0; i < P.ncartes; i++) if (P.cartes[i].b > 0) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].b);
+        a = cJSON_AddArrayToObject(j, "deckDuel"); for (int i = 0; i < P.ndeck; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.deck[i]));
+        a = cJSON_AddArrayToObject(j, "decksDuel"); for (int i = 0; i < 10; i++) { cJSON *o = cJSON_CreateObject();
+            cJSON_AddStringToObject(o, "nom", P.dkNom[i]); cJSON_AddStringToObject(o, "cartes", P.dkCartes[i]); cJSON_AddItemToArray(a, o); } }
+    villageSauver(j); maisonSauver(j); succesSauver(j);
 }
 static void vieCharger(cJSON *j) {
     cJSON *o, *x;
@@ -916,7 +986,8 @@ static void vieCharger(cJSON *j) {
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "animones")) if (P.npension < 2 && monDeJSON(o, &P.pension[P.npension], 0)) P.npension++;
         P.pensionPas = (int)jnum(x, "pas", 0); P.oeufPret = (int)jnum(x, "oeufPret", 0);
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "oeufs")) if (P.noeufs < 3) { snprintf(P.oeufs[P.noeufs].esp, 32, "%s", jstr(o, "espece", ""));
-            P.oeufs[P.noeufs].pas = (int)jnum(o, "pas", OEUF_PAS); P.oeufs[P.noeufs].brillant = (int)jnum(o, "brillant", 0); P.noeufs++; }
+            P.oeufs[P.noeufs].pas = (int)jnum(o, "pas", OEUF_PAS); P.oeufs[P.noeufs].brillant = (int)jnum(o, "brillant", 0);
+            P.oeufs[P.noeufs].teinte = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(P.oeufs[P.noeufs].lignee, 20, "%s", jstr(o, "lg", "")); P.oeufs[P.noeufs].nouveau = (int)jnum(o, "nouveau", 0) != 0; P.noeufs++; }
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "competences")) if (cJSON_IsNumber(o) && o->string && P.ncomp < 12) { snprintf(P.comp[P.ncomp].id, 24, "%s", o->string); P.comp[P.ncomp++].xp = o->valueint; }
     if ((x = cJSON_GetObjectItem(j, "plat"))) { P.platEffet = (int)jnum(x, "effet", 0); P.platMult = (float)jnum(x, "mult", 1); P.platFin = jnum(x, "fin", 0); }
@@ -926,7 +997,22 @@ static void vieCharger(cJSON *j) {
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "pris")) if (cJSON_IsString(o) && P.ncollecPris < 48) snprintf(P.collecPris[P.ncollecPris++], 40, "%s", o->valuestring);
         P.collecJour = (int)jnum(x, "jour", 0);
     }
-    villageChargerPartie(j); maisonCharger(j);
+    { cJSON *e = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "vivant"), "expedition");
+      if (cJSON_IsObject(e)) { P.expActive = 1; P.expDuree = (int)jnum(e, "duree", 2); P.expDebut = jnum(e, "debut", 0); P.expFin = jnum(e, "fin", 0);
+          snprintf(P.expCarte, sizeof P.expCarte, "%s", jstr(e, "carte", "")); snprintf(P.expNom, sizeof P.expNom, "%s", jstr(e, "nom", "")); }
+      cJSON *vi = cJSON_GetObjectItem(j, "vivant"), *ro = cJSON_GetObjectItem(vi, "route");
+      if (cJSON_IsObject(ro)) { char *t = cJSON_PrintUnformatted(ro); if (t && strlen(t) < sizeof P.route) snprintf(P.route, sizeof P.route, "%s", t); free(t); }
+      P.routeMeilleur = (int)jnum(vi, "routeMeilleur", 0); P.routeJourFait = (int)jnum(vi, "routeJour", 0);
+      P.cpSemaine = (int)jnum(vi, "cpSemaine", 0); P.cpNb = (int)jnum(vi, "cpNb", 0); P.scelleSem = (int)jnum(vi, "scelleSem", 0);
+      cJSON *cp = cJSON_GetObjectItem(vi, "cartesPerso"); if (cJSON_IsArray(cp)) { char *t = cJSON_PrintUnformatted(cp); if (t && strlen(t) < sizeof P.cpDefs) snprintf(P.cpDefs, sizeof P.cpDefs, "%s", t); free(t); } }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesDuel")) if (cJSON_IsNumber(o) && o->string && o->valueint > 0 && P.ncartes < MAXCARTES) {
+        snprintf(P.cartes[P.ncartes].id, sizeof P.cartes[0].id, "%s", o->string); P.cartes[P.ncartes].b = 0; P.cartes[P.ncartes++].n = o->valueint; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesBrillantes")) if (cJSON_IsNumber(o) && o->string && o->valueint > 0)
+        for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, o->string)) { P.cartes[i].b = o->valueint > P.cartes[i].n ? P.cartes[i].n : o->valueint; break; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "deckDuel")) if (cJSON_IsString(o) && P.ndeck < 40) snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", o->valuestring);
+    { int dk = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decksDuel")) if (dk < 10) { snprintf(P.dkNom[dk], sizeof P.dkNom[0], "%s", jstr(o, "nom", ""));
+          snprintf(P.dkCartes[dk], sizeof P.dkCartes[0], "%s", jstr(o, "cartes", "")); dk++; } }
+    villageChargerPartie(j); maisonCharger(j); succesChargerPartie(j);
 }
 
 /* ---------------------------------------------------------------- dessin dans le monde */

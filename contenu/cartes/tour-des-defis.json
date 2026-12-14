@@ -266,7 +266,8 @@
    "texte": [
     "Bonjour !"
    ],
-   "id": 1
+   "id": 1,
+   "role": "tour"
   },
   {
    "nom": "source",
@@ -280,6 +281,13 @@
   }
  ],
  "passages": [
+  {
+   "x": 5,
+   "y": 0,
+   "carte": "tour-etage-1",
+   "vx": -1,
+   "vy": -1
+  },
   {
    "x": 5,
    "y": 9,

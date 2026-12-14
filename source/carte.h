@@ -15,13 +15,18 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_OBSTACLE, HB_SOURCE, HB_ROCHER, HB_MESSAGE, HB_SCENE, HB_LUMIERE,     /* ces 6 : comme les objets d'Animone 2D (monde.h « actionObjet ») */
        HB_ATELIER, HB_FILON,        /* la vie au village (vie.h) : cuisinière, établi ou machine à coudre (role) ; un filon à miner */
        HB_BOITE,                    /* la boîte aux lettres d'un terrain du Village des Joueurs (village.h) */
-       HB_VITRINE };                /* une vitrine de collection (maison.h) : role = la collection */
+       HB_VITRINE,                  /* une vitrine de collection (maison.h) : role = la collection */
+       HB_MINIJEU, HB_CONCOURS,     /* une borne de mini-jeu (role = le jeu), le pupitre d'un concours (role) : minijeux.h */
+       HB_MISSIONS,                 /* le tableau des missions du jour (succes.h) */
+       HB_RAID };                   /* le portail du raid du week-end (raid.h) */
+static void boutiquesPlacer(void);    /* boutiques.h */
+static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
     char si[96], drapeau[96]; char *repl;    /* repl : ses répliques (le JSON d'Animone 2D), alloué */
-    char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu;   /* dresseur : son équipe, ses pièces, sa vue */
+    char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu; char duo[40];   /* duo : le nom de son partenaire (combat en duo, multi.h) */   /* dresseur : son équipe, ses pièces, sa vue */
     int esp, niv, gardien; char donne[40];   /* un Animone à affronter (les gardiens) */
     char ouverte[2][200]; int nouverte;      /* une barrière : ce qu'on lit quand elle est ouverte */
     char cle[32]; char vend[24][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
@@ -58,6 +63,7 @@ enum { RM_TOUJOURS, RM_JOUR, RM_NUIT, RM_PLUIE, RM_NEIGE, RM_PECHE, RM_RARE, RM_
 static const char *RM_NOMS[7] = {"", "jour", "nuit", "pluie", "neige", "eau", "rare"};
 typedef struct {
     char id[40], nom[48];
+    char musique[48];          /* sa musique (musiques/<nom>.ogg de l'atelier), sinon celle du moment (audio3d.h) */
     int L, H; char sol[CARTE_MAX][CARTE_MAX + 1]; signed char niv[CARTE_MAX][CARTE_MAX];
     unsigned char bloque[CARTE_MAX][CARTE_MAX], herbe[CARTE_MAX][CARTE_MAX];
     unsigned char haut[CARTE_MAX][CARTE_MAX];     /* hauteur du décor en décimètres (la caméra s'en écarte) */
@@ -69,6 +75,7 @@ typedef struct {
     Mesh eau;
     Bloc blocs[MAX_BLOCS]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
+    struct { int x, y, terrain; char orig[24], type[24]; Mesh m; } fac[16]; int nfac;   /* le Village des Joueurs : la maison de chaque terrain (sa façade, maison.h) */
     int interieur; V3 mur, mur2; int murMotif; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
     char meteos[100], meteoDate[48], meteo[16]; int brillants;
     int ranch;                                /* le ranch : les Animones qui y vivent s'y promènent (vie.h) */
@@ -359,14 +366,19 @@ static void construireMurs(void) {
         C.murs[k] = envoyer(&c);
     }
 }
+static cJSON *tourGenerer(int etage);   /* tour.h */
+static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
-    cJSON *j = lireJSON(nom); if (!j) return 0;
+    carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
+    cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
+    for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
     for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
+    snprintf(C.musique, sizeof C.musique, "%s", jstr(j, "musique", ""));
     C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
     C.taux = (int)jnum(j, "taux", 12);
     char amb[16]; snprintf(amb, sizeof amb, "%s", jstr(j, "ambiance", strstr(id, "bois") ? "foret" : "jour"));
@@ -408,7 +420,9 @@ static int carteCharger(const char *id) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         const char *ty = jstr(o, "type", "maison");
-        if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
+        if (!strcmp(id, "village-joueurs") && strcmp(ty, "serre") && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
+            C.fac[C.nfac].x = x; C.fac[C.nfac].y = y; snprintf(C.fac[C.nfac].orig, 24, "%s", ty); C.nfac++; }
+        else if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
         else batiment(&cd, ty, x, y);
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
@@ -469,13 +483,16 @@ static int carteCharger(const char *id) {
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "rocher")) ? HB_ROCHER : cJSON_IsTrue(cJSON_GetObjectItem(o, "message")) ? HB_MESSAGE
                  : cJSON_GetObjectItem(o, "scene") ? HB_SCENE : cJSON_GetObjectItem(o, "lumiere") ? HB_LUMIERE
                  : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON
-                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE : HB_PNJ;
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE
+                 : cJSON_GetObjectItem(o, "minijeu") ? HB_MINIJEU : cJSON_GetObjectItem(o, "concours") ? HB_CONCOURS
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : HB_PNJ;
         h->terrain = (int)jnum(o, "terrain", 0);
-        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_VITRINE ? "vitrine" : "role", ""));
+        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vaincu")) if (h->nvaincu < 4 && cJSON_IsString(t)) snprintf(h->vaincu[h->nvaincu++], 200, "%s", t->valuestring);
+        snprintf(h->duo, sizeof h->duo, "%s", jstr(o, "duo", ""));
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "ouverte")) if (h->nouverte < 2 && cJSON_IsString(t)) snprintf(h->ouverte[h->nouverte++], 200, "%s", t->valuestring);
         cJSON *r = cJSON_GetObjectItem(o, h->sorte == HB_SCENE ? "scene" : "repliques"); if (cJSON_IsArray(r)) h->repl = cJSON_PrintUnformatted(r);   /* une scène : ses étapes */
         h->obst = obstSorte(jstr(o, "obstacle", "")); h->unefois = !cJSON_IsFalse(cJSON_GetObjectItem(o, "unefois")); h->appelle = (int)jnum(o, "appelle", 0);
@@ -501,6 +518,8 @@ static int carteCharger(const char *id) {
         p->terrain = (int)jnum(o, "terrain", 0); snprintf(p->si, sizeof p->si, "%s", jstr(o, "si", ""));
         if (p->x >= 0 && p->y >= 0 && p->x < C.L && p->y < C.H) C.bloque[p->y][p->x] = 0;
     }
+    for (int k = 0; k < C.nfac; k++) for (int i = 0; i < C.npass; i++)     /* la maison d'un terrain : celle juste derrière sa porte */
+        if (C.pass[i].terrain && abs(C.pass[i].x - C.fac[k].x) <= 1 && C.pass[i].y - C.fac[k].y >= 1 && C.pass[i].y - C.fac[k].y <= 3) C.fac[k].terrain = C.pass[i].terrain;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "parcelles")) if (C.nparc < MAX_PARC) {
         Parcelle *q = &C.parc[C.nparc++];
         q->id = (int)jnum(o, "id", C.nparc); q->x = (int)jnum(o, "x", 0); q->y = (int)jnum(o, "y", 0); q->terrain = (int)jnum(o, "terrain", 0); q->rang = (int)jnum(o, "rang", 0);
@@ -528,6 +547,7 @@ static int carteCharger(const char *id) {
     if (C.interieur) { ambianceInterieur(&C.amb, C.mur); construireMurs(); }
     C.ambBase = C.amb; C.amb = ambianceMoment(C.ambBase);
     cJSON_Delete(j);
+    duelPnjAjouter(); boutiquesPlacer();      /* les joueurs de cartes (cartes.h), les vendeurs des Exploits et le marchand ambulant (boutiques.h) */
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
     return 1;
 }

@@ -10,8 +10,38 @@ static struct {
     Lecteur lect;
 } EVO;
 
+/* les évolutions à embranchements (vivant.json, comme Animone 2D) : la nuit, la pluie, une carte, un objet, son caractère,
+   l'amitié, une compétence. Un embranchement qui marche passe avant l'évolution habituelle. */
+static int compNiveau(const char *id);   /* vie.h */
+static int evoCondOk(const Mon *m, int k, const char *obj) {
+    const char *v = VIV.evo[k].val; int sans = !obj;
+    switch (VIV.evo[k].cond) {
+    case EC_AUCUNE: return sans;
+    case EC_JOUR: return sans && !estNuit();
+    case EC_NUIT: return sans && estNuit();
+    case EC_PLUIE: return sans && !strcmp(C.meteo, "pluie");
+    case EC_NEIGE: return sans && !strcmp(C.meteo, "neige");
+    case EC_CARTE: return sans && !strcmp(C.id, v);
+    case EC_OBJET: return obj && !strcmp(obj, v);
+    case EC_CARACTERE: { const Caractere *c = carDe(m->car); return sans && c && !strcmp(c->id, v); }
+    case EC_AMITIE: return sans && m->ami >= (atoi(v) > 0 ? atoi(v) : 220);
+    case EC_COMPETENCE: { char id[24] = ""; int n = 1; sscanf(v, "%23[^:]:%d", id, &n); return sans && compNiveau(id) >= n; }
+    }
+    return 0;
+}
+static int evoBranche(const Mon *m, const char *obj) {
+    vivantCharger();
+    for (int k = 0; k < VIV.nevo; k++) {
+        if (strcmp(VIV.evo[k].esp, ESP[m->esp].id)) continue;
+        if (VIV.evo[k].niveau > 0 && m->niv < VIV.evo[k].niveau) continue;
+        if (!evoCondOk(m, k, obj)) continue;
+        int ne = espIdx(VIV.evo[k].vers); if (ne >= 0 && ne != m->esp) return ne;
+    }
+    return -1;
+}
 /* l'espèce vers laquelle cet Animone évolue maintenant (objet : celui qu'on lui donne, ou NULL), sinon -1 */
 static int evoCible(const Mon *m, const char *objet) {
+    { int br = evoBranche(m, objet); if (br >= 0) return br; }
     const Espece *e = &ESP[m->esp];
     if (!e->evoVers[0]) return -1;
     int v = espIdx(e->evoVers); if (v < 0 || v == m->esp) return -1;
@@ -84,7 +114,7 @@ static void evolutionDessiner3D(void) {
     Espece *e = espece(forme);
     float s = 1.3f * e->echelle;
     M4 mat = m4mul(m4trans(v3(0, 0, 0)), m4mul(m4rotY(TEMPS * .5f), m4echelle(v3(s, s, s))));
-    float r = blanc, g = blanc, b = blanc; if (m->brillant && blanc <= 1.01f) { r = 1.15f; g = 1.02f; b = .62f; }
+    float r = blanc, g = blanc, b = blanc; if (blanc <= 1.01f) monTeinteRGB(m, &r, &g, &b);
     dessinerEspece(e, mat, forme == m->esp ? &EVO.lect : NULL, 0, r, g, b, 1);
     dessinerOmbre(v3(0, 0, 0), .6f * s);
     glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE); glDepthMask(GL_FALSE);    /* des éclats qui montent */

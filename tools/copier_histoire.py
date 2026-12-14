@@ -35,15 +35,35 @@ def main():
                                                          'bonus_type', 'amitie', 'niveaux', 'condition', 'nuit', 'couleur', 'attaque', 'minutes', 'pas') if k in x} for x in o['objets']]})
     ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
-    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json'):
+    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json', 'duel.json', 'duel-ligue.json', 'guide.json'):
         d = lire(n); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
         ecrire(n, d)
+    # les images du Duel d'Animones (planche des cartes, tapis, reflets, symboles, sachets, icônes d'interface) : contenu/duel/
+    import shutil
+    os.makedirs(os.path.join(RACINE, 'contenu', 'duel'), exist_ok=True)
+    for f in ('persos/cartes-duel.png', 'fonds/tapis-duel.png', 'persos/cartes-brillantes.png', 'persos/symboles-editions.png',
+              'persos/boosters-duel.png', 'persos/icones-ui-pxl.png'):
+        if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), os.path.join(RACINE, 'contenu', 'duel', os.path.basename(f)))
+    # les sons et musiques de l'atelier (sons/*.wav|ogg, sons/cris/, musiques/*.ogg), et les musiques choisies pour chaque moment (jeu.json)
+    for d in ('sons', 'musiques'):
+        if os.path.isdir(os.path.join(src, d)):
+            shutil.copytree(os.path.join(src, d), os.path.join(RACINE, 'contenu', d), dirs_exist_ok=True)
+    jeu3d = json.load(open(os.path.join(RACINE, 'contenu', 'jeu.json'), encoding='utf-8'))
+    if jeu3d.get('musiques') != lire('jeu.json').get('musiques'):
+        if lire('jeu.json').get('musiques'): jeu3d['musiques'] = lire('jeu.json')['musiques']
+        else: jeu3d.pop('musiques', None)
+        open(os.path.join(RACINE, 'contenu', 'jeu.json'), 'w', encoding='utf-8').write(json.dumps(jeu3d, ensure_ascii=False, indent=1) + '\n')
     v = lire('village.json')
     ecrire('village.json', {'_aide': "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
                             'minage': v.get('minage', {}), 'terrains': lire('jeu.json').get('village', {})})
+    co = {'actif': True, 'sauvage': 80, 'heritage': 60, 'mutation': 10,
+          'palette': ['#ff9a9a', '#ffc36b', '#fff27a', '#9cf08a', '#7fe8d8', '#8ccfff', '#a59cff', '#e39cff', '#ff9cd2', '#c8c8c8', '#9a7cff', '#7cffb0']}
+    co.update(lire('vivant.json').get('couleurs') or {})        # les mêmes valeurs par défaut qu'Animone 2D (vivant_donnees.h)
+    ecrire('couleurs.json', {'_aide': "Copie de vivant.json → couleurs d'Animone 2D (tools/copier_histoire.py) : l'élevage de couleurs.", **co})
     bo = lire('boutiques.json')
-    ecrire('boutiques.json', {'_aide': "Copie de boutiques.json → parBadges d'Animone 2D (tools/copier_histoire.py) : des objets en plus dans les boutiques selon les badges.",
-                              'parBadges': bo.get('parBadges', [])})
+    ecrire('boutiques.json', {'_aide': "Copie de boutiques.json d'Animone 2D (tools/copier_histoire.py) : objets en plus selon les badges, "
+                                       "Boutique des Exploits (Jetons d'Exploit), marchand ambulant.",
+                              **{k: v for k, v in bo.items() if k != '_aide'}})
     print(len(q['quetes']), 'quêtes,', len(b['badges']), 'badges,', len(o['objets']), 'objets')
 
 

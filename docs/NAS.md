@@ -23,7 +23,14 @@ rangé dans le jeu).
   (un `.glb` refait dans Blender…), **remettre** celui de la Release (copie gardée dans `release.zip`), supprimer un fichier ajouté.
   Un JSON invalide est refusé.
 - **Consoles** : chaque jeu qui a demandé le contenu (Switch, Android, PC), son adresse, sa version et quand.
+- **Modèles 3D** : changer les formes de chaque Animone avec l'aperçu 3D en direct ; « Enregistrer » refait le `.glb` et l'image 2D.
 - **Journal** et **Réglages** (changer le mot de passe).
+
+## L'atelier (`/atelier`)
+
+Avec le même mot de passe : les fiches des Animones, toutes les données du jeu (attaques, objets, quêtes, boutiques, fêtes…),
+l'éditeur de cartes, et les pages en direct (parties, Maître du jeu, codes trésor, tournoi, jouer ensemble, santé).
+Chaque fichier enregistré garde ses 20 versions précédentes dans `donnees/historique/` (bouton « Versions »).
 
 Le mot de passe est gardé haché dans `admin.json`, à côté de `serveur3d.py` ; oublié, supprimer ce fichier et la page en redemande un.
 Une fois le mot de passe choisi, les boutons de `/maj` le demandent aussi.

@@ -1,0 +1,427 @@
+{
+ "_aide": "Copie de contenu/missions.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "missions": [
+  {
+   "id": "attraper",
+   "texte": "Attrape {n} Animones",
+   "sorte": "attraper",
+   "cible": "",
+   "min": 1,
+   "max": 3,
+   "recompense": "bulle:3",
+   "argent": 100
+  },
+  {
+   "id": "attraper-feuille",
+   "texte": "Attrape {n} Animone de type {cible}",
+   "sorte": "attraper",
+   "cible": "feuille",
+   "min": 1,
+   "max": 1,
+   "recompense": "super-bulle:1",
+   "argent": 150
+  },
+  {
+   "id": "attraper-onde",
+   "texte": "Attrape {n} Animone de type {cible}",
+   "sorte": "attraper",
+   "cible": "onde",
+   "min": 1,
+   "max": 1,
+   "recompense": "super-bulle:1",
+   "argent": 150
+  },
+  {
+   "id": "vaincre",
+   "texte": "Gagne {n} combats",
+   "sorte": "vaincre",
+   "cible": "",
+   "min": 3,
+   "max": 6,
+   "recompense": "grande-baie:2",
+   "argent": 150
+  },
+  {
+   "id": "recolter",
+   "texte": "Récolte {n} fruits au jardin",
+   "sorte": "recolter",
+   "cible": "",
+   "min": 3,
+   "max": 6,
+   "recompense": "graine-grande-baie:1",
+   "argent": 100
+  },
+  {
+   "id": "pecher",
+   "texte": "Pêche {n} fois",
+   "sorte": "pecher",
+   "cible": "",
+   "min": 2,
+   "max": 4,
+   "recompense": "biscuit-calin:2",
+   "argent": 120
+  },
+  {
+   "id": "cuisiner",
+   "texte": "Cuisine {n} plats",
+   "sorte": "cuisiner",
+   "cible": "",
+   "min": 1,
+   "max": 2,
+   "recompense": "graine-calin:2",
+   "argent": 120
+  },
+  {
+   "id": "marcher",
+   "texte": "Fais {n} pas",
+   "sorte": "marcher",
+   "cible": "",
+   "min": 200,
+   "max": 500,
+   "recompense": "repulsif:1",
+   "argent": 80
+  },
+  {
+   "id": "calins",
+   "texte": "Fais {n} câlins à tes Animones",
+   "sorte": "calin",
+   "cible": "",
+   "min": 2,
+   "max": 4,
+   "recompense": "biscuit-calin:1",
+   "argent": 60
+  },
+  {
+   "id": "attraper-flamme",
+   "texte": "Attrape {n} Animone de type {cible}",
+   "sorte": "attraper",
+   "cible": "flamme",
+   "min": 1,
+   "max": 1,
+   "recompense": "super-bulle:1",
+   "argent": 150
+  },
+  {
+   "id": "attraper-givre",
+   "texte": "Attrape {n} Animone de type {cible}",
+   "sorte": "attraper",
+   "cible": "givre",
+   "min": 1,
+   "max": 1,
+   "recompense": "bulle-givre:2",
+   "argent": 180
+  },
+  {
+   "id": "attraper-lumiere",
+   "texte": "Attrape {n} Animone de type {cible}",
+   "sorte": "attraper",
+   "cible": "lumiere",
+   "min": 1,
+   "max": 1,
+   "recompense": "bulle-lumiere:2",
+   "argent": 180
+  },
+  {
+   "id": "attraper-ombre",
+   "texte": "Attrape {n} Animone de type {cible}",
+   "sorte": "attraper",
+   "cible": "ombre",
+   "min": 1,
+   "max": 1,
+   "recompense": "bulle-ombre:2",
+   "argent": 150
+  },
+  {
+   "id": "attraper-brise",
+   "texte": "Attrape {n} Animone de type {cible}",
+   "sorte": "attraper",
+   "cible": "brise",
+   "min": 1,
+   "max": 2,
+   "recompense": "bulle-brise:2",
+   "argent": 150
+  },
+  {
+   "id": "vaincre-gros",
+   "texte": "Gagne {n} combats",
+   "sorte": "vaincre",
+   "cible": "",
+   "min": 8,
+   "max": 12,
+   "recompense": "super-soin:2",
+   "argent": 250
+  },
+  {
+   "id": "jouer",
+   "texte": "Joue {n} partie(s) à une borne ou au Duel",
+   "sorte": "jouer",
+   "cible": "",
+   "min": 1,
+   "max": 3,
+   "recompense": "bonbon-calin:1",
+   "argent": 120
+  },
+  {
+   "id": "fabriquer",
+   "texte": "Fabrique {n} objet(s) à l'établi",
+   "sorte": "fabriquer",
+   "cible": "",
+   "min": 1,
+   "max": 2,
+   "recompense": "",
+   "argent": 150
+  },
+  {
+   "id": "miner",
+   "texte": "Mine {n} fois dans un filon",
+   "sorte": "compteur",
+   "cible": "miner",
+   "min": 2,
+   "max": 4,
+   "recompense": "",
+   "argent": 150
+  },
+  {
+   "id": "planter",
+   "texte": "Plante {n} graines",
+   "sorte": "compteur",
+   "cible": "planter",
+   "min": 3,
+   "max": 6,
+   "recompense": "graine-tomate:2",
+   "argent": 100
+  },
+  {
+   "id": "arroser",
+   "texte": "Arrose {n} plantes",
+   "sorte": "compteur",
+   "cible": "arroser",
+   "min": 4,
+   "max": 8,
+   "recompense": "",
+   "argent": 100
+  },
+  {
+   "id": "duel",
+   "texte": "Joue {n} duel(s) de cartes",
+   "sorte": "compteur",
+   "cible": "duel-joue",
+   "min": 1,
+   "max": 2,
+   "recompense": "",
+   "argent": 150
+  },
+  {
+   "id": "booster",
+   "texte": "Ouvre {n} booster",
+   "sorte": "compteur",
+   "cible": "booster",
+   "min": 1,
+   "max": 1,
+   "recompense": "",
+   "argent": 100
+  },
+  {
+   "id": "ranch",
+   "texte": "Ramasse {n} produit(s) du ranch",
+   "sorte": "compteur",
+   "cible": "ranch-produit",
+   "min": 2,
+   "max": 4,
+   "recompense": "",
+   "argent": 120
+  },
+  {
+   "id": "acheter",
+   "texte": "Achète {n} objets en boutique",
+   "sorte": "compteur",
+   "cible": "acheter",
+   "min": 2,
+   "max": 5,
+   "recompense": "bulle:2",
+   "argent": 80
+  },
+  {
+   "id": "coudre",
+   "texte": "Couds {n} fois à la machine",
+   "sorte": "compteur",
+   "cible": "coudre",
+   "min": 1,
+   "max": 1,
+   "recompense": "",
+   "argent": 200
+  },
+  {
+   "id": "calins-gros",
+   "texte": "Fais {n} câlins",
+   "sorte": "calin",
+   "cible": "",
+   "min": 6,
+   "max": 10,
+   "recompense": "biscuit-calin:2",
+   "argent": 120
+  },
+  {
+   "id": "marcher-gros",
+   "texte": "Fais {n} pas",
+   "sorte": "marcher",
+   "cible": "",
+   "min": 800,
+   "max": 1500,
+   "recompense": "repulsif:1",
+   "argent": 150
+  },
+  {
+   "id": "pecher-gros",
+   "texte": "Pêche {n} fois",
+   "sorte": "pecher",
+   "cible": "",
+   "min": 5,
+   "max": 8,
+   "recompense": "bulle-onde:2",
+   "argent": 180
+  },
+  {
+   "id": "cuisiner-gros",
+   "texte": "Cuisine {n} plats",
+   "sorte": "cuisiner",
+   "cible": "",
+   "min": 3,
+   "max": 4,
+   "recompense": "grande-baie:2",
+   "argent": 180
+  },
+  {
+   "id": "s-attraper",
+   "texte": "Attrape {n} Animones cette semaine",
+   "sorte": "attraper",
+   "cible": "",
+   "min": 15,
+   "max": 25,
+   "recompense": "hyper-bulle:3",
+   "argent": 1200,
+   "semaine": true
+  },
+  {
+   "id": "s-vaincre",
+   "texte": "Gagne {n} combats cette semaine",
+   "sorte": "vaincre",
+   "cible": "",
+   "min": 30,
+   "max": 50,
+   "recompense": "soin-max:2",
+   "argent": 1200,
+   "semaine": true
+  },
+  {
+   "id": "s-marcher",
+   "texte": "Fais {n} pas cette semaine",
+   "sorte": "marcher",
+   "cible": "",
+   "min": 6000,
+   "max": 10000,
+   "recompense": "bonbon-dore:1",
+   "argent": 1000,
+   "semaine": true
+  },
+  {
+   "id": "s-cuisiner",
+   "texte": "Cuisine {n} plats cette semaine",
+   "sorte": "cuisiner",
+   "cible": "",
+   "min": 8,
+   "max": 12,
+   "recompense": "grande-baie:5",
+   "argent": 1000,
+   "semaine": true
+  },
+  {
+   "id": "s-pecher",
+   "texte": "Pêche {n} fois cette semaine",
+   "sorte": "pecher",
+   "cible": "",
+   "min": 15,
+   "max": 25,
+   "recompense": "bulle-onde:5",
+   "argent": 1000,
+   "semaine": true
+  },
+  {
+   "id": "s-recolter",
+   "texte": "Récolte {n} fois cette semaine",
+   "sorte": "recolter",
+   "cible": "",
+   "min": 20,
+   "max": 30,
+   "recompense": "graine-pasteque:3",
+   "argent": 900,
+   "semaine": true
+  },
+  {
+   "id": "s-miner",
+   "texte": "Mine {n} fois cette semaine",
+   "sorte": "compteur",
+   "cible": "miner",
+   "min": 10,
+   "max": 15,
+   "recompense": "",
+   "argent": 1200,
+   "semaine": true
+  },
+  {
+   "id": "s-duel",
+   "texte": "Gagne {n} duels de cartes cette semaine",
+   "sorte": "compteur",
+   "cible": "duel-gagne",
+   "min": 4,
+   "max": 6,
+   "recompense": "",
+   "argent": 1200,
+   "semaine": true
+  },
+  {
+   "id": "s-jouer",
+   "texte": "Joue {n} parties aux bornes cette semaine",
+   "sorte": "jouer",
+   "cible": "",
+   "min": 8,
+   "max": 12,
+   "recompense": "bonbon-calin:3",
+   "argent": 900,
+   "semaine": true
+  },
+  {
+   "id": "s-quetes",
+   "texte": "Réussis {n} quêtes cette semaine",
+   "sorte": "compteur",
+   "cible": "quetes",
+   "min": 2,
+   "max": 3,
+   "recompense": "",
+   "argent": 1500,
+   "semaine": true
+  },
+  {
+   "id": "s-calins",
+   "texte": "Fais {n} câlins cette semaine",
+   "sorte": "calin",
+   "cible": "",
+   "min": 30,
+   "max": 50,
+   "recompense": "biscuit-calin:5",
+   "argent": 900,
+   "semaine": true
+  },
+  {
+   "id": "s-missions",
+   "texte": "Réussis {n} missions du jour cette semaine",
+   "sorte": "compteur",
+   "cible": "missions-jour",
+   "min": 8,
+   "max": 12,
+   "recompense": "bulle-etoile:1",
+   "argent": 1500,
+   "semaine": true
+  }
+ ]
+}

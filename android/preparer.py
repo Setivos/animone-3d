@@ -55,7 +55,8 @@ shutil.copytree(os.path.join(RACINE, 'contenu'), os.path.join(app, 'src', 'main'
 # l'activité Java (le téléchargement depuis le NAS)
 jd = os.path.join(app, 'src', 'main', 'java', 'fr', 'setivos', 'animone3d')
 os.makedirs(jd)
-shutil.copy(os.path.join(ICI, 'java', 'fr', 'setivos', 'animone3d', 'Animone3DActivity.java'), jd)
+for n in ('Animone3DActivity.java', 'MajFichiers.java'):          # l'activité, et MajFichiers (la mise à jour du jeu, source/maj.h)
+    shutil.copy(os.path.join(ICI, 'java', 'fr', 'setivos', 'animone3d', n), jd)
 
 p = os.path.join(app, 'src', 'main', 'AndroidManifest.xml')
 s = open(p).read()
@@ -67,6 +68,15 @@ if 'android.permission.INTERNET' not in s:
 assert 'android.permission.INTERNET' in s
 s = s.replace('android:hardwareAccelerated="true"', 'android:hardwareAccelerated="true"\n        android:usesCleartextTraffic="true"')   # le NAS en http://
 assert 'usesCleartextTraffic' in s
+# la mise à jour du jeu (source/maj.h) : installer la nouvelle APK téléchargée depuis le NAS
+s = s.replace('<uses-permission android:name="android.permission.INTERNET" />',
+              '<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />', 1)   # le talkie-walkie (vocal.h)
+s = s.replace('</application>', '''    <provider android:name="fr.setivos.animone3d.MajFichiers"
+            android:authorities="fr.setivos.animone3d.maj"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>''', 1)
+assert 'REQUEST_INSTALL_PACKAGES' in s and 'MajFichiers' in s
 open(p, 'w').write(s)
 p = os.path.join(app, 'src', 'main', 'res', 'values', 'strings.xml')
 s = open(p).read()

@@ -4,6 +4,9 @@
 /* un meuble posé dans la maison (maison.h) : l'objet du sac, sa case, sa carte (« » : le rez-de-chaussée, comme Animone 2D) */
 #define MAX_MEUBLES 64
 typedef struct { char id[40]; int x, z; char carte[32]; } Meuble;
+/* les missions et les médailles (succes.h) : les sortes de choses que l'on compte, une mission du tableau */
+enum { MI_ATTRAPER, MI_VAINCRE, MI_RECOLTER, MI_PECHER, MI_CUISINER, MI_MARCHER, MI_CALIN, MI_JOUER, MI_FABRIQUER, MI_N };
+typedef struct { char id[28]; int but, prog, fait; } MisSlot;
 typedef struct {
     int esp, niv, xp, pv, pvmax, atq, def, vit;
     int att[4], natt;
@@ -14,10 +17,15 @@ typedef struct {
     int brillant;          /* un Animone brillant, très rare, d'une autre couleur */
     int calinJour, calinFait;   /* les câlins du jour (vie.h : CA_CARESSE, CA_BROSSE, CA_FRIANDISE) */
     int ranch; float prodAcc;   /* dans la réserve : 1 il vit au ranch ; ce qu'il a produit (en fournées, vie.h) */
+    int teinte; char lignee[20];   /* l'élevage de couleurs (couleurs.h) : sa couleur 0xRRGGBB (0 : la sienne) et le nom de sa lignée */
+    /* le monde vivant (vivant.h, comme Animone 2D) : son caractère (1 + index dans VIV.car, 0 : aucun), ses victoires,
+       son carnet de vie (arrivé le AAAAMMJJ, à tel endroit ; inséparables depuis le AAAAMMJJ), ses rubans (« ligue,cent ») */
+    int car, vict, nee, ami5; char lieu[40], rub[130];
 } Mon;
 enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
 #define MAX_DRAP 400
 #define MAX_RESERVE 600
+#define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;
@@ -32,7 +40,7 @@ typedef struct {
     Mon reserve[MAX_RESERVE]; int nres;          /* la réserve : les Animones attrapés quand l'équipe est pleine */
     double ranchT; char ranchObj[10][28]; int nranchObj;   /* le ranch : la dernière visite, les trouvailles qui attendent */
     Mon pension[2]; int npension, pensionPas, oeufPret;    /* la pension : deux Animones qui jouent ensemble */
-    struct { char esp[32]; int pas, brillant; } oeufs[3]; int noeufs;   /* les œufs qu'on porte (ils éclosent en marchant) */
+    struct { char esp[32]; int pas, brillant, teinte, nouveau; char lignee[20]; } oeufs[3]; int noeufs;   /* les œufs qu'on porte (ils éclosent en marchant) */
     struct { char id[24]; int xp; } comp[12]; int ncomp;   /* les compétences : l'expérience de chacune */
     int platEffet; float platMult; double platFin;         /* le plat mangé : son effet (EP_XP…), sa force, sa fin */
     char collec[128][28]; int ncollec;                     /* les trouvailles des collections déjà vues */
@@ -44,16 +52,39 @@ typedef struct {
     /* la maison (maison.h) : les meubles posés, le sol et les murs choisis */
     Meuble meubles[MAX_MEUBLES]; int nmeubles;
     char maisonSol[32], maisonMur[32];
+    int facade;                                            /* la façade de ma maison au Village des Joueurs (maison.json → facades) */
+    Meuble dehors[24]; int ndehors;                        /* les décorations posées sur mon terrain */
+    double champsT; struct { char id[32]; int n; } panier[16]; int npanier;   /* les jardiniers : leur dernier passage, leurs récoltes */
+    /* les missions et les médailles (succes.h) */
+    int st[MI_N];                                          /* ce que l'on a fait en tout (attrapé, vaincu, pêché…) */
+    struct { char id[24]; int n; } cpt[96]; int ncpt;      /* les autres compteurs (« miner », « coudre »…, comme Animone 2D) */
+    MisSlot mis[3], misS[3]; int nmis, nmisS, misJour, misSem, misReussies;   /* les missions du jour, de la semaine */
+    char titre[40];                                        /* le titre choisi (une médaille) */
+    /* les expéditions (vivant.h) : l'équipe partie (réserve, ranch = 3), où, combien d'heures, le départ et le retour */
+    int expActive, expDuree; double expDebut, expFin; char expCarte[40], expNom[48];
+    /* le Duel d'Animones (duel.h, route.h) : la collection (b : dont brillantes), le deck, les decks enregistrés, la Route des Cartes,
+       les cartes de mes Animones et le tournoi scellé (mêmes clés qu'Animone 2D : cartesDuel, deckDuel, decksDuel, vivant.route…) */
+    struct { char id[32]; int n, b; } cartes[MAXCARTES]; int ncartes;
+    char deck[40][32]; int ndeck;
+    char dkNom[10][24], dkCartes[10][1400];
+    char route[6000]; int routeMeilleur, routeJourFait;
+    int cpSemaine, cpNb; char cpDefs[16000];
+    int scelleSem;
+    unsigned tourGraine; int tourMax, tourPalier;          /* la Tour des défis (tour.h) : la visite en cours, le record, le dernier gardien battu */
 } Partie;
 static Partie P;
 
 /* ---- les drapeaux (les mêmes noms qu'Animone 2D : « badge-vague », « quete:<id> », « dresseur:<carte>:<id> »…) ---- */
 static int aDrap(const char *d) { for (int i = 0; i < P.ndrap; i++) if (!strcmp(P.drap[i], d)) return 1; return 0; }
 static void badgesCompter(const char *d);    /* histoire.h : « badges-r<région>-<n> » */
+static void rubansDrapeau(const char *d);      /* vivant.h */
+static void sonDrapeau(const char *d);         /* sons3d.h */
 static void poserDrap(const char *d) {
     if (!d[0] || aDrap(d) || P.ndrap >= MAX_DRAP) return;
     snprintf(P.drap[P.ndrap++], 48, "%s", d);
     if (!strncmp(d, "badge-", 6)) badgesCompter(d);
+    rubansDrapeau(d);                     /* un ruban pour l'équipe (vivant.h) */
+    sonDrapeau(d);                        /* quête finie, médaille, coffre… : son bruitage (sons3d.h) */
 }
 static void oterDrap(const char *d) { for (int i = 0; i < P.ndrap; i++) if (!strcmp(P.drap[i], d)) { memmove(P.drap[i], P.drap[i + 1], (size_t)(P.ndrap - i - 1) * 48); P.ndrap--; return; } }
 /* une condition d'Animone 2D : « a & b | c », « !a » (« | » : l'une ou l'autre ; « & » : toutes) ; vide = vraie */
@@ -97,7 +128,9 @@ static void amiGain(Mon *m, int n) {
         m->amiReste += n * (tenuBonus(m, "amitie") - 1);
         int k = (int)m->amiReste; m->amiReste -= k; n += k;
     }
+    int avant = m->ami;
     m->ami += n; if (m->ami > 255) m->ami = 255; if (m->ami < 0) m->ami = 0;
+    if (m->ami >= 255 && avant < 255 && !m->ami5) { time_t t = time(NULL); struct tm *lt = localtime(&t); if (lt) m->ami5 = (lt->tm_year + 1900) * 10000 + (lt->tm_mon + 1) * 100 + lt->tm_mday; }   /* le carnet de vie */
 }
 static int coeurs(const Mon *m) { return m->ami >= 255 ? 5 : m->ami / 51; }
 static int xpPourNiveau(int n) { return regleXpNiveau(n); }   /* regles.h : les règles d'Animone 2D */
@@ -106,6 +139,8 @@ static void calculerStats(Mon *m) {
     int ancien = m->pvmax;
     m->pvmax = reglePv(e->pv, m->niv);
     m->atq = regleStat(e->atq, m->niv); m->def = regleStat(e->def, m->niv); m->vit = regleStat(e->vit, m->niv);
+    m->pvmax = carStat(m->car, ST_PV, m->pvmax); m->atq = carStat(m->car, ST_ATQ, m->atq);       /* son caractère (vivant_donnees.h) */
+    m->def = carStat(m->car, ST_DEF, m->def); m->vit = carStat(m->car, ST_VIT, m->vit);
     m->pv += m->pvmax - ancien; if (m->pv > m->pvmax) m->pv = m->pvmax; if (m->pv < 0) m->pv = 0;
 }
 /* les 4 dernières attaques apprises à ce niveau */
@@ -116,6 +151,15 @@ static void apprendre(Mon *m) {
         m->att[m->natt++] = e->att[i].att;
     }
 }
+/* la couleur d'un Animone au dessin (un multiplicateur) : doré s'il est brillant, sa couleur s'il en a une (l'élevage, couleurs.h) */
+static void monTeinteRGB(const Mon *m, float *r, float *g, float *b) {
+    if (m->teinte) {
+        float c[3] = {((m->teinte >> 16) & 255) / 255.f, ((m->teinte >> 8) & 255) / 255.f, (m->teinte & 255) / 255.f};
+        if (m->brillant) { c[0] = (c[0] + 1) / 2; c[1] = (c[1] + .89f) / 2; c[2] = (c[2] + .63f) / 2; }
+        *r *= .3f + .85f * c[0]; *g *= .3f + .85f * c[1]; *b *= .3f + .85f * c[2];
+    } else if (m->brillant) { *r *= 1.25f; *g *= 1.05f; *b *= .45f; }
+}
+static void couleurSauvage(void);   /* couleurs.h */
 static Mon nouveauMon(int esp, int niv) {
     Mon m; memset(&m, 0, sizeof m);
     m.esp = esp; m.niv = niv; m.xp = xpPourNiveau(niv); calculerStats(&m); m.pv = m.pvmax; apprendre(&m); m.ami = 70;
@@ -149,9 +193,15 @@ static cJSON *monVersJSON(const Mon *m, int etatT) {
     if (m->tenu[0]) cJSON_AddStringToObject(o, "tenu", m->tenu);
     cJSON_AddNumberToObject(o, "amitie", m->ami);
     if (m->brillant) cJSON_AddNumberToObject(o, "brillant", 1);
+    if (m->teinte) { cJSON_AddNumberToObject(o, "tc", m->teinte & 0xffffff); if (m->lignee[0]) cJSON_AddStringToObject(o, "lg", m->lignee); }
     if (m->calinJour) { cJSON_AddNumberToObject(o, "calinJour", m->calinJour); cJSON_AddNumberToObject(o, "calinFait", m->calinFait); }
     if (m->ranch) cJSON_AddNumberToObject(o, "ranch", m->ranch);
     if (m->prodAcc > 0) cJSON_AddNumberToObject(o, "prod", m->prodAcc);
+    { vivantCharger(); const Caractere *c = m->car > 0 && m->car <= VIV.ncar ? &VIV.car[m->car - 1] : NULL; if (c) cJSON_AddStringToObject(o, "car", c->id); }   /* le monde vivant (mêmes clés qu'Animone 2D) */
+    if (m->nee) { cJSON_AddNumberToObject(o, "nee", m->nee); cJSON_AddStringToObject(o, "lieu", m->lieu); }
+    if (m->vict) cJSON_AddNumberToObject(o, "vic", m->vict);
+    if (m->ami5) cJSON_AddNumberToObject(o, "ami5", m->ami5);
+    if (m->rub[0]) cJSON_AddStringToObject(o, "rub", m->rub);
     cJSON *at = cJSON_AddArrayToObject(o, "attaques"); for (int k = 0; k < m->natt; k++) cJSON_AddItemToArray(at, cJSON_CreateString(ATT[m->att[k]].id));
     return o;
 }
@@ -165,6 +215,10 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
     snprintf(m.tenu, sizeof m.tenu, "%s", jstr(o, "tenu", ""));
     m.ami = (int)clampf((float)jnum(o, "amitie", 70), 0, 255); m.brillant = jnum(o, "brillant", 0) != 0;
     m.calinJour = (int)jnum(o, "calinJour", 0); m.calinFait = (int)jnum(o, "calinFait", 0); m.ranch = (int)jnum(o, "ranch", 0); m.prodAcc = (float)jnum(o, "prod", 0);
+    m.teinte = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(m.lignee, sizeof m.lignee, "%s", jstr(o, "lg", ""));
+    m.car = carIdx(jstr(o, "car", "")); m.nee = (int)jnum(o, "nee", 0); m.vict = (int)jnum(o, "vic", 0); m.ami5 = (int)jnum(o, "ami5", 0);
+    snprintf(m.lieu, sizeof m.lieu, "%s", jstr(o, "lieu", "")); snprintf(m.rub, sizeof m.rub, "%s", jstr(o, "rub", ""));
+    if (m.car) { int pv = m.pv; calculerStats(&m); m.pv = pv < m.pvmax ? pv : m.pvmax; }   /* le caractère change les statistiques */
     { cJSON *at = cJSON_GetObjectItem(o, "attaques"), *a; int n = 0, l[4];       /* les attaques choisies (la 5e : on en oublie une) */
       cJSON_ArrayForEach(a, at) if (cJSON_IsString(a) && n < 4) { int k = attIdx(a->valuestring); if (k >= 0) l[n++] = k; }
       if (n) { memcpy(m.att, l, sizeof(int) * n); m.natt = n; } }
@@ -175,6 +229,11 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
 static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
+static void saisonGagner(const char *pourquoi, int n); static int ngBonus(int sauvage);   /* progression.h */
+static float calMult(const char *sorte); static float feteMult(const char *sorte); static int prixBoutique(const char *id);   /* fetes.h */
+static void succesSauver(cJSON *r); static void succesChargerPartie(cJSON *r);   /* succes.h */
+static void compter(const char *quoi, int n); static void missionEvent(int sorte, const char *quoi, int n);
+static void missionAttraper(int esp); static void missionVaincre(int esp);
 /* les plats (vie.h, comme Animone 2D) : soigner, ou un bonus pendant quelques minutes */
 enum { EP_SOIN, EP_XP, EP_ARGENT, EP_CHANCE, EP_VITESSE, EP_FORCE, EP_GARDE, EP_N };
 static float platBonus(int effet) { return P.platEffet == effet && effet > EP_SOIN && P.platFin > (double)time(NULL) ? P.platMult : 1.f; }   /* vie.h : la réserve, le ranch, la pension, les compétences… */
@@ -185,6 +244,7 @@ static char *sauvegardeTexte(void) {
     cJSON_AddNumberToObject(j, "x", P.x); cJSON_AddNumberToObject(j, "z", P.z); cJSON_AddNumberToObject(j, "angle", P.angle);
     cJSON_AddNumberToObject(j, "bulles", P.bulles);
     cJSON_AddNumberToObject(j, "combats", P.combats); cJSON_AddNumberToObject(j, "victoires", P.victoires);
+    cJSON_AddNumberToObject(j, "tourGraine", P.tourGraine); cJSON_AddNumberToObject(j, "tourMax", P.tourMax); cJSON_AddNumberToObject(j, "tourPalier", P.tourPalier);
     cJSON_AddNumberToObject(j, "argent", P.argent);
     if (P.repousse > 0) cJSON_AddNumberToObject(j, "repousse", P.repousse);
     cJSON *dr = cJSON_AddArrayToObject(j, "drapeaux"); for (int i = 0; i < P.ndrap; i++) cJSON_AddItemToArray(dr, cJSON_CreateString(P.drap[i]));
@@ -213,6 +273,7 @@ static int chargerTexte(const char *t) {
     snprintf(P.carte, sizeof P.carte, "%s", jstr(j, "carte", "bourg-trefle"));
     P.x = (float)jnum(j, "x", 10); P.z = (float)jnum(j, "z", 10); P.angle = (float)jnum(j, "angle", 0);
     P.bulles = (int)jnum(j, "bulles", 5); P.combats = (int)jnum(j, "combats", 0); P.victoires = (int)jnum(j, "victoires", 0);
+    P.tourGraine = (unsigned)jnum(j, "tourGraine", 0); P.tourMax = (int)jnum(j, "tourMax", 0); P.tourPalier = (int)jnum(j, "tourPalier", P.tourMax > 5 ? (P.tourMax - 1) / 5 * 5 : 0);
     P.argent = (int)jnum(j, "argent", 0); P.repousse = (int)jnum(j, "repousse", 0);
     cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "drapeaux")) if (cJSON_IsString(o) && P.ndrap < MAX_DRAP) snprintf(P.drap[P.ndrap++], 48, "%s", o->valuestring);

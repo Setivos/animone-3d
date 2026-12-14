@@ -1,0 +1,9022 @@
+{
+ "_aide": "Copie de contenu/duel.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "regles": {
+  "pv": 20,
+  "main": 4,
+  "deck": 20,
+  "copies": 2,
+  "energieMax": 7,
+  "energieTour": 2,
+  "posesParTour": 1,
+  "animonesMax": 12
+ },
+ "booster": {
+  "prix": 300,
+  "cartes": 5
+ },
+ "extensions": [
+  {
+   "id": "pack-1",
+   "nom": "Origines",
+   "cartes": [
+    {
+     "id": "trefflin",
+     "sorte": "animone",
+     "espece": "trefflin",
+     "type": "feuille",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "florapin",
+     "sorte": "animone",
+     "espece": "florapin",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "evolueDe": "trefflin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "braisou",
+     "sorte": "animone",
+     "espece": "braisou",
+     "type": "flamme",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pyrenard",
+     "sorte": "animone",
+     "espece": "pyrenard",
+     "type": "flamme",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "rare",
+     "evolueDe": "braisou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "bulloutre",
+     "sorte": "animone",
+     "espece": "bulloutre",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cascadoutre",
+     "sorte": "animone",
+     "espece": "cascadoutre",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "bulloutre",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pioupette",
+     "sorte": "animone",
+     "espece": "pioupette",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "nuagelle",
+     "sorte": "animone",
+     "espece": "nuagelle",
+     "type": "brise",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "evolueDe": "pioupette",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "mimouton",
+     "sorte": "animone",
+     "espece": "mimouton",
+     "type": "douceur",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "laindoux",
+     "sorte": "animone",
+     "espece": "laindoux",
+     "type": "douceur",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 6,
+     "rarete": "commune",
+     "evolueDe": "mimouton",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "galetou",
+     "sorte": "animone",
+     "espece": "galetou",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "montagnours",
+     "sorte": "animone",
+     "espece": "montagnours",
+     "type": "caillou",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "evolueDe": "galetou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Granite",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "zapinou",
+     "sorte": "animone",
+     "espece": "zapinou",
+     "type": "etincelle",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "foudrinou",
+     "sorte": "animone",
+     "espece": "foudrinou",
+     "type": "etincelle",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "zapinou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "champichou",
+     "sorte": "animone",
+     "espece": "champichou",
+     "type": "feuille",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "goutelette",
+     "sorte": "animone",
+     "espece": "goutelette",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lucioly",
+     "sorte": "animone",
+     "espece": "lucioly",
+     "type": "etincelle",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lunaton",
+     "sorte": "animone",
+     "espece": "lunaton",
+     "type": "douceur",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "rare",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bond Joyeux",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "coquillou",
+     "sorte": "animone",
+     "espece": "coquillou",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "nacremon",
+     "sorte": "animone",
+     "espece": "nacremon",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "coquillou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "crabidou",
+     "sorte": "animone",
+     "espece": "crabidou",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cristalin",
+     "sorte": "animone",
+     "espece": "cristalin",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "gemmarok",
+     "sorte": "animone",
+     "espece": "gemmarok",
+     "type": "caillou",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "cristalin",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Granite",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "chauvette",
+     "sorte": "animone",
+     "espece": "chauvette",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ondine",
+     "sorte": "animone",
+     "espece": "ondine",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "goutelette",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Berceuse",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "solflamme",
+     "sorte": "animone",
+     "espece": "solflamme",
+     "type": "flamme",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "lucioly",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Statique",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "sylvaroi",
+     "sorte": "animone",
+     "espece": "sylvaroi",
+     "type": "feuille",
+     "cout": 5,
+     "attaque": 7,
+     "pv": 8,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "florapin",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Feuille Volante",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Racine Câline",
+       "cout": 3,
+       "degats": 3,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "solarenard",
+     "sorte": "animone",
+     "espece": "solarenard",
+     "type": "flamme",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "pyrenard",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Souffle Chaud",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Feu de Joie",
+       "cout": 3,
+       "degats": 4
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "plumin",
+     "sorte": "animone",
+     "espece": "plumin",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "plumelle",
+     "sorte": "animone",
+     "espece": "plumelle",
+     "type": "brise",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "evolueDe": "plumin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "aeroplume",
+     "sorte": "animone",
+     "espece": "aeroplume",
+     "type": "brise",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "plumelle",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Rafale",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Ciel Étoilé",
+       "cout": 2,
+       "degats": 1,
+       "effet": "double",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "caillounet",
+     "sorte": "animone",
+     "espece": "caillounet",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "rocaillon",
+     "sorte": "animone",
+     "espece": "rocaillon",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "caillounet",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "titanroc",
+     "sorte": "animone",
+     "espece": "titanroc",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 7,
+     "pv": 8,
+     "rarete": "legendaire",
+     "capacite": "intimidant",
+     "evolueDe": "rocaillon",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Éboulis",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Cristaux Éclatants",
+       "cout": 3,
+       "degats": 2,
+       "effet": "double",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "bourgeonne",
+     "sorte": "animone",
+     "espece": "bourgeonne",
+     "type": "feuille",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Feuille Volante",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "fleurette",
+     "sorte": "animone",
+     "espece": "fleurette",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "evolueDe": "bourgeonne",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Feuille Volante",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "bouquetine",
+     "sorte": "animone",
+     "espece": "bouquetine",
+     "type": "feuille",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "fleurette",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Bisou Fleuri",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "guerisseur"
+    },
+    {
+     "id": "tisonnet",
+     "sorte": "animone",
+     "espece": "tisonnet",
+     "type": "flamme",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "fumerolle",
+     "sorte": "animone",
+     "espece": "fumerolle",
+     "type": "flamme",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "piquant",
+     "evolueDe": "tisonnet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Feu de Joie",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "chatonnet",
+     "sorte": "animone",
+     "espece": "chatonnet",
+     "type": "douceur",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "matoudoux",
+     "sorte": "animone",
+     "espece": "matoudoux",
+     "type": "douceur",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "chatonnet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Roulé-Boulé",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Ronron",
+       "cout": 2,
+       "degats": 2,
+       "effet": "soin",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "mouettine",
+     "sorte": "animone",
+     "espece": "mouettine",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lampionne",
+     "sorte": "animone",
+     "espece": "lampionne",
+     "type": "etincelle",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Patte de Velours",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "arcanciel",
+     "sorte": "animone",
+     "espece": "arcanciel",
+     "type": "douceur",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 8,
+     "rarete": "legendaire",
+     "attaques": [
+      {
+       "nom": "Rafale",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Câlinou",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "flocapin",
+     "sorte": "animone",
+     "espece": "flocapin",
+     "type": "feuille",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "givrapin",
+     "sorte": "animone",
+     "espece": "givrapin",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "flocapin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "moufflet",
+     "sorte": "animone",
+     "espece": "moufflet",
+     "type": "douceur",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "moufflor",
+     "sorte": "animone",
+     "espece": "moufflor",
+     "type": "douceur",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "evolueDe": "moufflet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Arc-en-ciel",
+       "cout": 2,
+       "degats": 2,
+       "effet": "percer",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "scarabelle",
+     "sorte": "animone",
+     "espece": "scarabelle",
+     "type": "etincelle",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "scaradore",
+     "sorte": "animone",
+     "espece": "scaradore",
+     "type": "etincelle",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "evolueDe": "scarabelle",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Boule Plasma",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "fennechou",
+     "sorte": "animone",
+     "espece": "fennechou",
+     "type": "flamme",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 4,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "fennevent",
+     "sorte": "animone",
+     "espece": "fennevent",
+     "type": "flamme",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "fennechou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "simoufen",
+     "sorte": "animone",
+     "espece": "simoufen",
+     "type": "flamme",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 8,
+     "rarete": "rare",
+     "evolueDe": "fennevent",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Soleil Ardent",
+       "cout": 3,
+       "degats": 4
+      }
+     ]
+    },
+    {
+     "id": "mirajou",
+     "sorte": "animone",
+     "espece": "mirajou",
+     "type": "douceur",
+     "cout": 4,
+     "attaque": 8,
+     "pv": 5,
+     "rarete": "rare",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "pandouce",
+     "sorte": "animone",
+     "espece": "pandouce",
+     "type": "douceur",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lanternou",
+     "sorte": "animone",
+     "espece": "lanternou",
+     "type": "flamme",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 4,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "boulonnet",
+     "sorte": "animone",
+     "espece": "boulonnet",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "boulonneur",
+     "sorte": "animone",
+     "espece": "boulonneur",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "boulonnet",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "boulonator",
+     "sorte": "animone",
+     "espece": "boulonator",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 8,
+     "rarete": "legendaire",
+     "evolueDe": "boulonneur",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Métallique",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "rouillot",
+     "sorte": "animone",
+     "espece": "rouillot",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "rouillard",
+     "sorte": "animone",
+     "espece": "rouillard",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "piquant",
+     "evolueDe": "rouillot",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Métallique",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "corrodor",
+     "sorte": "animone",
+     "espece": "corrodor",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 9,
+     "rarete": "legendaire",
+     "capacite": "piquant",
+     "evolueDe": "rouillard",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Vapeur Brûlante",
+       "cout": 3,
+       "degats": 3,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "clouchat",
+     "sorte": "animone",
+     "espece": "clouchat",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "spectrel",
+     "sorte": "animone",
+     "espece": "spectrel",
+     "type": "ombre",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "spectreuil",
+     "sorte": "animone",
+     "espece": "spectreuil",
+     "type": "ombre",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "evolueDe": "spectrel",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Nuit sans Fin",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "spectrogne",
+     "sorte": "animone",
+     "espece": "spectrogne",
+     "type": "ombre",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 6,
+     "rarete": "legendaire",
+     "capacite": "bouclier",
+     "evolueDe": "spectreuil",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Nuit sans Fin",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "corbouille",
+     "sorte": "animone",
+     "espece": "corbouille",
+     "type": "ombre",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "corbrume",
+     "sorte": "animone",
+     "espece": "corbrume",
+     "type": "ombre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "corbouille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "corbeaunoir",
+     "sorte": "animone",
+     "espece": "corbeaunoir",
+     "type": "ombre",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 6,
+     "rarete": "legendaire",
+     "capacite": "bouclier",
+     "evolueDe": "corbrume",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Nuit sans Fin",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "chauvillon",
+     "sorte": "animone",
+     "espece": "chauvillon",
+     "type": "ombre",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sort-baie-de-soin",
+     "sorte": "sort",
+     "nom": "Baie de soin",
+     "cout": 1,
+     "effet": "soin",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "Tu regagnes 4 PV."
+    },
+    {
+     "id": "sort-petit-eclair",
+     "sorte": "sort",
+     "nom": "Petit éclair",
+     "cout": 1,
+     "effet": "degats",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "2 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-eclair",
+     "sorte": "sort",
+     "nom": "Éclair",
+     "cout": 3,
+     "effet": "degats",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "4 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-carte-au-tresor",
+     "sorte": "sort",
+     "nom": "Repli",
+     "cout": 2,
+     "effet": "pioche",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tu pioches 2 cartes."
+    },
+    {
+     "id": "sort-calin-general",
+     "sorte": "sort",
+     "nom": "Câlin général",
+     "cout": 2,
+     "effet": "soin-animones",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 3 PV."
+    },
+    {
+     "id": "sort-echange",
+     "sorte": "sort",
+     "nom": "Échange",
+     "cout": 1,
+     "effet": "echange",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une de tes Animones revient dans ta main, toute soignée."
+    },
+    {
+     "id": "sort-cri-de-ralliement",
+     "sorte": "sort",
+     "nom": "Cri de ralliement",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "+1 attaque à toutes tes Animones."
+    },
+    {
+     "id": "sort-bourrasque",
+     "sorte": "sort",
+     "nom": "Bourrasque",
+     "cout": 3,
+     "effet": "degats-tous",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "1 dégât à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-capture",
+     "sorte": "sort",
+     "nom": "Capture",
+     "cout": 4,
+     "effet": "capture",
+     "valeur": 3,
+     "rarete": "rare",
+     "texte": "Vole une Animone adverse qui a 3 PV ou moins."
+    },
+    {
+     "id": "sort-grand-festin",
+     "sorte": "sort",
+     "nom": "Grand festin",
+     "cout": 4,
+     "effet": "pioche",
+     "valeur": 3,
+     "rarete": "rare",
+     "texte": "Tu pioches 3 cartes."
+    },
+    {
+     "id": "sort-tempete",
+     "sorte": "sort",
+     "nom": "Tempête",
+     "cout": 5,
+     "effet": "degats-tous",
+     "valeur": 3,
+     "rarete": "legendaire",
+     "texte": "3 dégâts à toutes les Animones adverses."
+    },
+    {
+     "id": "objet-baie-geante",
+     "sorte": "objet",
+     "nom": "Baie géante",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "+3 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-griffe",
+     "sorte": "objet",
+     "nom": "Griffe",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-cape",
+     "sorte": "objet",
+     "nom": "Cape",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "objet-plume",
+     "sorte": "objet",
+     "nom": "Plume légère",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "objet-carapace",
+     "sorte": "objet",
+     "nom": "Carapace",
+     "cout": 3,
+     "effet": "pv",
+     "valeur": 5,
+     "rarete": "rare",
+     "texte": "+5 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-couronne",
+     "sorte": "objet",
+     "nom": "Couronne",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "piege-filet",
+     "sorte": "piege",
+     "nom": "Filet",
+     "cout": 2,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-contre-attaque",
+     "sorte": "piege",
+     "nom": "Contre-attaque",
+     "cout": 2,
+     "effet": "contre",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone qui attaque perd 3 PV."
+    },
+    {
+     "id": "piege-embuscade",
+     "sorte": "piege",
+     "nom": "Embuscade",
+     "cout": 1,
+     "effet": "embuscade",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 2 PV."
+    },
+    {
+     "id": "piege-miroir",
+     "sorte": "piege",
+     "nom": "Miroir",
+     "cout": 3,
+     "effet": "miroir",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine attaque adverse se retourne contre l'attaquant."
+    },
+    {
+     "id": "terrain-douceur",
+     "sorte": "terrain",
+     "nom": "Pays des bonbons",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Douceur.",
+     "type": "douceur"
+    },
+    {
+     "id": "terrain-feuille",
+     "sorte": "terrain",
+     "nom": "Prairie",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Feuille.",
+     "type": "feuille"
+    },
+    {
+     "id": "terrain-flamme",
+     "sorte": "terrain",
+     "nom": "Volcan",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Flamme.",
+     "type": "flamme"
+    },
+    {
+     "id": "terrain-onde",
+     "sorte": "terrain",
+     "nom": "Lagon",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Onde.",
+     "type": "onde"
+    },
+    {
+     "id": "terrain-brise",
+     "sorte": "terrain",
+     "nom": "Falaise venteuse",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Brise.",
+     "type": "brise"
+    },
+    {
+     "id": "terrain-caillou",
+     "sorte": "terrain",
+     "nom": "Carrière",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Caillou.",
+     "type": "caillou"
+    },
+    {
+     "id": "terrain-etincelle",
+     "sorte": "terrain",
+     "nom": "Ciel d'orage",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Étincelle.",
+     "type": "etincelle"
+    },
+    {
+     "id": "terrain-metal",
+     "sorte": "terrain",
+     "nom": "Forge",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Métal.",
+     "type": "metal"
+    },
+    {
+     "id": "terrain-ombre",
+     "sorte": "terrain",
+     "nom": "Nuit sans lune",
+     "cout": 1,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Ombre.",
+     "type": "ombre"
+    }
+   ],
+   "symbole": 0,
+   "couleur": "#e0a92a",
+   "theme": "Les premiers Animones de la région.",
+   "mecanique": "Évolutions, objets, pièges et terrains."
+  },
+  {
+   "id": "pack-2",
+   "nom": "Ombres et Tempêtes",
+   "cartes": [
+    {
+     "id": "nevelou",
+     "sorte": "animone",
+     "espece": "nevelou",
+     "type": "brise",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "blizzarou",
+     "sorte": "animone",
+     "espece": "blizzarou",
+     "type": "brise",
+     "cout": 5,
+     "attaque": 7,
+     "pv": 8,
+     "rarete": "legendaire",
+     "capacite": "regeneration",
+     "evolueDe": "nevelou",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Blizzard",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "guerisseur"
+    },
+    {
+     "id": "libellune",
+     "sorte": "animone",
+     "espece": "libellune",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "libellumi",
+     "sorte": "animone",
+     "espece": "libellumi",
+     "type": "brise",
+     "cout": 5,
+     "attaque": 10,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "libellune",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Ciel Étoilé",
+       "cout": 3,
+       "degats": 2,
+       "effet": "double",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "abeillette",
+     "sorte": "animone",
+     "espece": "abeillette",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "abeillor",
+     "sorte": "animone",
+     "espece": "abeillor",
+     "type": "brise",
+     "cout": 3,
+     "attaque": 3,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "premier-coup",
+     "evolueDe": "abeillette",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Ciel Étoilé",
+       "cout": 2,
+       "degats": 1,
+       "effet": "double",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "chenilou",
+     "sorte": "animone",
+     "espece": "chenilou",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cocoonu",
+     "sorte": "animone",
+     "espece": "cocoonu",
+     "type": "brise",
+     "cout": 4,
+     "attaque": 5,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "chenilou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Blizzard",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "griffonnet",
+     "sorte": "animone",
+     "espece": "griffonnet",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "griffoleil",
+     "sorte": "animone",
+     "espece": "griffoleil",
+     "type": "brise",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "griffonnet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Ciel Étoilé",
+       "cout": 2,
+       "degats": 1,
+       "effet": "double",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "dragonneau",
+     "sorte": "animone",
+     "espece": "dragonneau",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "dragonvent",
+     "sorte": "animone",
+     "espece": "dragonvent",
+     "type": "brise",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "evolueDe": "dragonneau",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "chauvombre",
+     "sorte": "animone",
+     "espece": "chauvombre",
+     "type": "ombre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "nyctaile",
+     "sorte": "animone",
+     "espece": "nyctaile",
+     "type": "ombre",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "chauvombre",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Feu Follet",
+       "cout": 3,
+       "degats": 3,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "lanterlou",
+     "sorte": "animone",
+     "espece": "lanterlou",
+     "type": "ombre",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lanterloup",
+     "sorte": "animone",
+     "espece": "lanterloup",
+     "type": "ombre",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "lanterlou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "brumouille",
+     "sorte": "animone",
+     "espece": "brumouille",
+     "type": "ombre",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "brumelin",
+     "sorte": "animone",
+     "espece": "brumelin",
+     "type": "ombre",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "evolueDe": "brumouille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "araignette",
+     "sorte": "animone",
+     "espece": "araignette",
+     "type": "ombre",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "tisserombre",
+     "sorte": "animone",
+     "espece": "tisserombre",
+     "type": "ombre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "evolueDe": "araignette",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "hibrume",
+     "sorte": "animone",
+     "espece": "hibrume",
+     "type": "ombre",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "hiboulune",
+     "sorte": "animone",
+     "espece": "hiboulune",
+     "type": "ombre",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "piquant",
+     "evolueDe": "hibrume",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "pantinou",
+     "sorte": "animone",
+     "espece": "pantinou",
+     "type": "ombre",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pantinoir",
+     "sorte": "animone",
+     "espece": "pantinoir",
+     "type": "ombre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "evolueDe": "pantinou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "foudrille",
+     "sorte": "animone",
+     "espece": "foudrille",
+     "type": "etincelle",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "foudroton",
+     "sorte": "animone",
+     "espece": "foudroton",
+     "type": "etincelle",
+     "cout": 3,
+     "attaque": 3,
+     "pv": 6,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "foudrille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "neonette",
+     "sorte": "animone",
+     "espece": "neonette",
+     "type": "etincelle",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "neonard",
+     "sorte": "animone",
+     "espece": "neonard",
+     "type": "etincelle",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "neonette",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Tonnerre Roulant",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "veillon",
+     "sorte": "animone",
+     "espece": "veillon",
+     "type": "etincelle",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "veillumen",
+     "sorte": "animone",
+     "espece": "veillumen",
+     "type": "etincelle",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "evolueDe": "veillon",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "fantochat",
+     "sorte": "animone",
+     "espece": "fantochat",
+     "type": "ombre",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "fantomiaou",
+     "sorte": "animone",
+     "espece": "fantomiaou",
+     "type": "ombre",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "evolueDe": "fantochat",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Ombre Furtive",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Nuit sans Fin",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "vautournelle",
+     "sorte": "animone",
+     "espece": "vautournelle",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "vautoracier",
+     "sorte": "animone",
+     "espece": "vautoracier",
+     "type": "brise",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "vautournelle",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Aimantation",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "gremlou",
+     "sorte": "animone",
+     "espece": "gremlou",
+     "type": "etincelle",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "gremlinox",
+     "sorte": "animone",
+     "espece": "gremlinox",
+     "type": "etincelle",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "evolueDe": "gremlou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Statique",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "meteo-orage",
+     "sorte": "meteo",
+     "nom": "Orage",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Étincelle, -1 aux Animones Onde.",
+     "type": "etincelle",
+     "malus": "onde"
+    },
+    {
+     "id": "meteo-grand-vent",
+     "sorte": "meteo",
+     "nom": "Grand vent",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Brise, -1 aux Animones Flamme.",
+     "type": "brise",
+     "malus": "flamme"
+    },
+    {
+     "id": "meteo-nuit-noire",
+     "sorte": "meteo",
+     "nom": "Nuit noire",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Ombre, -1 aux Animones Douceur.",
+     "type": "ombre",
+     "malus": "douceur"
+    },
+    {
+     "id": "meteo-pluie",
+     "sorte": "meteo",
+     "nom": "Pluie battante",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Onde, -1 aux Animones Flamme.",
+     "type": "onde",
+     "malus": "flamme"
+    },
+    {
+     "id": "meteo-canicule",
+     "sorte": "meteo",
+     "nom": "Canicule",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Flamme, -1 aux Animones Feuille.",
+     "type": "flamme",
+     "malus": "feuille"
+    },
+    {
+     "id": "meteo-grand-soleil",
+     "sorte": "meteo",
+     "nom": "Grand soleil",
+     "cout": 2,
+     "effet": "meteo",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "Météo : +2 attaque aux Animones Feuille, -1 aux Animones Ombre.",
+     "type": "feuille",
+     "malus": "ombre"
+    },
+    {
+     "id": "meteo-tempete",
+     "sorte": "meteo",
+     "nom": "Super tempête",
+     "cout": 3,
+     "effet": "meteo",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "Météo : +2 attaque aux Animones Brise, -1 aux Animones Caillou.",
+     "type": "brise",
+     "malus": "caillou"
+    },
+    {
+     "id": "sort-berceuse-noire",
+     "sorte": "sort",
+     "nom": "Berceuse noire",
+     "cout": 2,
+     "effet": "endormir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une Animone adverse s'endort : elle n'attaque pas à son prochain tour."
+    },
+    {
+     "id": "sort-coup-de-tonnerre",
+     "sorte": "sort",
+     "nom": "Coup de tonnerre",
+     "cout": 2,
+     "effet": "degats",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "3 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-rafale",
+     "sorte": "sort",
+     "nom": "Rafale",
+     "cout": 3,
+     "effet": "degats-tous",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "1 dégât à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-eclair-noir",
+     "sorte": "sort",
+     "nom": "Éclair noir",
+     "cout": 5,
+     "effet": "degats",
+     "valeur": 6,
+     "rarete": "rare",
+     "texte": "6 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-oeil-du-cyclone",
+     "sorte": "sort",
+     "nom": "Œil du cyclone",
+     "cout": 2,
+     "effet": "bouclier",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tes Animones esquivent la prochaine attaque."
+    },
+    {
+     "id": "sort-presage",
+     "sorte": "sort",
+     "nom": "Présage",
+     "cout": 1,
+     "effet": "pioche",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tu pioches 1 carte."
+    },
+    {
+     "id": "objet-paratonnerre",
+     "sorte": "objet",
+     "nom": "Paratonnerre",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "objet-cape-d-ombre",
+     "sorte": "objet",
+     "nom": "Cape d'ombre",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-plume-d-orage",
+     "sorte": "objet",
+     "nom": "Plume d'orage",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "objet-girouette",
+     "sorte": "objet",
+     "nom": "Girouette",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-oeil-de-nuit",
+     "sorte": "objet",
+     "nom": "Œil de nuit",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "piege-nuage-noir",
+     "sorte": "piege",
+     "nom": "Nuage noir",
+     "cout": 2,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-foudre",
+     "sorte": "piege",
+     "nom": "Foudre cachée",
+     "cout": 2,
+     "effet": "embuscade",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 3 PV."
+    },
+    {
+     "id": "piege-reflet",
+     "sorte": "piege",
+     "nom": "Reflet sombre",
+     "cout": 3,
+     "effet": "miroir",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine attaque adverse se retourne contre l'attaquant."
+    },
+    {
+     "id": "terrain-e2-ombre",
+     "sorte": "terrain",
+     "nom": "Ruines hantées",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Ombre.",
+     "type": "ombre"
+    },
+    {
+     "id": "terrain-e2-brise",
+     "sorte": "terrain",
+     "nom": "Col des vents",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Brise.",
+     "type": "brise"
+    },
+    {
+     "id": "terrain-e2-etincelle",
+     "sorte": "terrain",
+     "nom": "Tour d'orage",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Étincelle.",
+     "type": "etincelle"
+    }
+   ],
+   "symbole": 1,
+   "couleur": "#6a5acd",
+   "theme": "Quand l'orage gronde, les Animones de l'ombre sortent.",
+   "mecanique": "Météo : une carte qui change le temps pour les deux joueurs (un seul temps à la fois). Elle renforce un type et en affaiblit un autre."
+  },
+  {
+   "id": "pack-3",
+   "nom": "Forêt Éternelle",
+   "cartes": [
+    {
+     "id": "maremoutre",
+     "sorte": "animone",
+     "espece": "maremoutre",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 7,
+     "pv": 8,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Vaguelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "anguillo",
+     "sorte": "animone",
+     "espece": "anguillo",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "electranguille",
+     "sorte": "animone",
+     "espece": "electranguille",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "anguillo",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Choc Statique",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "flocounet",
+     "sorte": "animone",
+     "espece": "flocounet",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "blizzardine",
+     "sorte": "animone",
+     "espece": "blizzardine",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "flocounet",
+     "coutEvo": 1,
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Bulle Gelée",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "moussaille",
+     "sorte": "animone",
+     "espece": "moussaille",
+     "type": "feuille",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Racine Câline",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sapinoble",
+     "sorte": "animone",
+     "espece": "sapinoble",
+     "type": "feuille",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "cactipique",
+     "sorte": "animone",
+     "espece": "cactipique",
+     "type": "feuille",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cactarose",
+     "sorte": "animone",
+     "espece": "cactarose",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "evolueDe": "cactipique",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pandarbre",
+     "sorte": "animone",
+     "espece": "pandarbre",
+     "type": "douceur",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "bambouli",
+     "sorte": "animone",
+     "espece": "bambouli",
+     "type": "feuille",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "bambouclier",
+     "sorte": "animone",
+     "espece": "bambouclier",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 3,
+     "pv": 6,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "evolueDe": "bambouli",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "bambourrasque",
+     "sorte": "animone",
+     "espece": "bambourrasque",
+     "type": "feuille",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 9,
+     "rarete": "legendaire",
+     "capacite": "regeneration",
+     "evolueDe": "bambouclier",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Forêt Géante",
+       "cout": 3,
+       "degats": 4
+      }
+     ],
+     "pouvoir": "guerisseur"
+    },
+    {
+     "id": "sakurette",
+     "sorte": "animone",
+     "espece": "sakurette",
+     "type": "douceur",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sakurelle",
+     "sorte": "animone",
+     "espece": "sakurelle",
+     "type": "douceur",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "sakurette",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "hanamikado",
+     "sorte": "animone",
+     "espece": "hanamikado",
+     "type": "douceur",
+     "cout": 5,
+     "attaque": 10,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "sakurelle",
+     "coutEvo": 3,
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Parfum Sakura",
+       "cout": 3,
+       "degats": 2,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "tortumousse",
+     "sorte": "animone",
+     "espece": "tortumousse",
+     "type": "feuille",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "tortuforet",
+     "sorte": "animone",
+     "espece": "tortuforet",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "tortumousse",
+     "coutEvo": 1,
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "tortarbre",
+     "sorte": "animone",
+     "espece": "tortarbre",
+     "type": "feuille",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "tortuforet",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Forêt Géante",
+       "cout": 3,
+       "degats": 4
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "tournesouris",
+     "sorte": "animone",
+     "espece": "tournesouris",
+     "type": "feuille",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "tournesolar",
+     "sorte": "animone",
+     "espece": "tournesolar",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "tournesouris",
+     "coutEvo": 1,
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cocciboule",
+     "sorte": "animone",
+     "espece": "cocciboule",
+     "type": "feuille",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "coccinoble",
+     "sorte": "animone",
+     "espece": "coccinoble",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "rare",
+     "capacite": "piquant",
+     "evolueDe": "cocciboule",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Ronron",
+       "cout": 2,
+       "degats": 2,
+       "effet": "soin",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "mycelou",
+     "sorte": "animone",
+     "espece": "mycelou",
+     "type": "feuille",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "mycebel",
+     "sorte": "animone",
+     "espece": "mycebel",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "mycelou",
+     "coutEvo": 1,
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "mycorhizon",
+     "sorte": "animone",
+     "espece": "mycorhizon",
+     "type": "feuille",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "mycebel",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Berceuse",
+       "cout": 3,
+       "degats": 2,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "spectrou",
+     "sorte": "animone",
+     "espece": "spectrou",
+     "type": "douceur",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "spectrelle",
+     "sorte": "animone",
+     "espece": "spectrelle",
+     "type": "douceur",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "spectrou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bisou Fleuri",
+       "cout": 2,
+       "degats": 2,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "tanukipon",
+     "sorte": "animone",
+     "espece": "tanukipon",
+     "type": "douceur",
+     "cout": 4,
+     "attaque": 5,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "ronceau",
+     "sorte": "animone",
+     "espece": "ronceau",
+     "type": "feuille",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "roncerf",
+     "sorte": "animone",
+     "espece": "roncerf",
+     "type": "feuille",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "evolueDe": "ronceau",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "roncedent",
+     "sorte": "animone",
+     "espece": "roncedent",
+     "type": "feuille",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "roncerf",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Racine Câline",
+       "cout": 2,
+       "degats": 2,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "brindilouche",
+     "sorte": "animone",
+     "espece": "brindilouche",
+     "type": "feuille",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "brindisinistre",
+     "sorte": "animone",
+     "espece": "brindisinistre",
+     "type": "feuille",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "brindilouche",
+     "coutEvo": 2,
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Colère de la Forêt",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "chardonnet",
+     "sorte": "animone",
+     "espece": "chardonnet",
+     "type": "feuille",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "chardombre",
+     "sorte": "animone",
+     "espece": "chardombre",
+     "type": "feuille",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "evolueDe": "chardonnet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Spores Pétillantes",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Racine Câline",
+       "cout": 2,
+       "degats": 2,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "sort-pluie-de-printemps",
+     "sorte": "sort",
+     "nom": "Pluie de printemps",
+     "cout": 3,
+     "effet": "grandir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones gagnent +1 attaque et +1 PV."
+    },
+    {
+     "id": "sort-floraison",
+     "sorte": "sort",
+     "nom": "Floraison",
+     "cout": 5,
+     "effet": "grandir",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "Tes Animones gagnent +2 attaque et +2 PV."
+    },
+    {
+     "id": "sort-tisane",
+     "sorte": "sort",
+     "nom": "Tisane",
+     "cout": 1,
+     "effet": "soin",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "Tu regagnes 3 PV."
+    },
+    {
+     "id": "sort-sieste-au-soleil",
+     "sorte": "sort",
+     "nom": "Sieste au soleil",
+     "cout": 2,
+     "effet": "soin-animones",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 2 PV."
+    },
+    {
+     "id": "sort-pollen",
+     "sorte": "sort",
+     "nom": "Nuage de pollen",
+     "cout": 2,
+     "effet": "endormir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une Animone adverse s'endort : elle n'attaque pas à son prochain tour."
+    },
+    {
+     "id": "sort-cueillette",
+     "sorte": "sort",
+     "nom": "Cueillette",
+     "cout": 3,
+     "effet": "pioche",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tu pioches 2 cartes."
+    },
+    {
+     "id": "sort-sous-bois",
+     "sorte": "sort",
+     "nom": "Retour au terrier",
+     "cout": 1,
+     "effet": "echange",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une de tes Animones revient dans ta main, toute soignée."
+    },
+    {
+     "id": "sort-arbre-ancien",
+     "sorte": "sort",
+     "nom": "Sève de l'arbre ancien",
+     "cout": 4,
+     "effet": "soin",
+     "valeur": 8,
+     "rarete": "rare",
+     "texte": "Tu regagnes 8 PV."
+    },
+    {
+     "id": "sort-chant-de-la-foret",
+     "sorte": "sort",
+     "nom": "Chant de la forêt",
+     "cout": 3,
+     "effet": "attaque",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "+1 attaque à toutes tes Animones."
+    },
+    {
+     "id": "objet-engrais",
+     "sorte": "objet",
+     "nom": "Engrais",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-epine",
+     "sorte": "objet",
+     "nom": "Épine de ronce",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-feuille-parapluie",
+     "sorte": "objet",
+     "nom": "Feuille parapluie",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "objet-ecorce",
+     "sorte": "objet",
+     "nom": "Écorce",
+     "cout": 3,
+     "effet": "pv",
+     "valeur": 5,
+     "rarete": "rare",
+     "texte": "+5 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-couronne-de-fleurs",
+     "sorte": "objet",
+     "nom": "Couronne de fleurs",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-graine-dore",
+     "sorte": "objet",
+     "nom": "Graine dorée",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "piege-ronces",
+     "sorte": "piege",
+     "nom": "Ronces",
+     "cout": 2,
+     "effet": "contre",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone qui attaque perd 3 PV."
+    },
+    {
+     "id": "piege-lianes",
+     "sorte": "piege",
+     "nom": "Lianes",
+     "cout": 2,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-champignon",
+     "sorte": "piege",
+     "nom": "Champignon dodo",
+     "cout": 1,
+     "effet": "embuscade",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 2 PV."
+    },
+    {
+     "id": "piege-fleur-miroir",
+     "sorte": "piege",
+     "nom": "Fleur miroir",
+     "cout": 3,
+     "effet": "miroir",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine attaque adverse se retourne contre l'attaquant."
+    },
+    {
+     "id": "sort-tempete-de-feuilles",
+     "sorte": "sort",
+     "nom": "Tempête de feuilles",
+     "cout": 4,
+     "effet": "degats-tous",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "2 dégâts à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-gland",
+     "sorte": "sort",
+     "nom": "Lancer de glands",
+     "cout": 1,
+     "effet": "degats",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "2 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-mille-saisons",
+     "sorte": "sort",
+     "nom": "Mille saisons",
+     "cout": 6,
+     "effet": "grandir",
+     "valeur": 3,
+     "rarete": "legendaire",
+     "texte": "Tes Animones gagnent +3 attaque et +3 PV."
+    },
+    {
+     "id": "terrain-e3-feuille",
+     "sorte": "terrain",
+     "nom": "Clairière",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Feuille.",
+     "type": "feuille"
+    },
+    {
+     "id": "terrain-e3-douceur",
+     "sorte": "terrain",
+     "nom": "Verger",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Douceur.",
+     "type": "douceur"
+    }
+   ],
+   "symbole": 2,
+   "couleur": "#3f9a52",
+   "theme": "Au cœur de la forêt, les Animones grandissent avec les saisons.",
+   "mecanique": "Croissance : au début de chacun de tes tours, l'Animone gagne +1 attaque et +1 PV (3 fois au plus)."
+  },
+  {
+   "id": "pack-4",
+   "nom": "Cœur de Volcan",
+   "cartes": [
+    {
+     "id": "sablinot",
+     "sorte": "animone",
+     "espece": "sablinot",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "dunardo",
+     "sorte": "animone",
+     "espece": "dunardo",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 6,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "evolueDe": "sablinot",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pharaodune",
+     "sorte": "animone",
+     "espece": "pharaodune",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 9,
+     "rarete": "legendaire",
+     "capacite": "bouclier",
+     "evolueDe": "dunardo",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Météore",
+       "cout": 3,
+       "degats": 4
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "lanternix",
+     "sorte": "animone",
+     "espece": "lanternix",
+     "type": "flamme",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 7,
+     "rarete": "rare",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Soleil Ardent",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "zenkaillou",
+     "sorte": "animone",
+     "espece": "zenkaillou",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "zengardien",
+     "sorte": "animone",
+     "espece": "zengardien",
+     "type": "caillou",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 7,
+     "rarete": "rare",
+     "evolueDe": "zenkaillou",
+     "coutEvo": 2,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Parfum Sakura",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "magmoun",
+     "sorte": "animone",
+     "espece": "magmoun",
+     "type": "flamme",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "magmouflon",
+     "sorte": "animone",
+     "espece": "magmouflon",
+     "type": "flamme",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "magmoun",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "volcanours",
+     "sorte": "animone",
+     "espece": "volcanours",
+     "type": "flamme",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "magmouflon",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Soleil Ardent",
+       "cout": 3,
+       "degats": 4
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "salamiel",
+     "sorte": "animone",
+     "espece": "salamiel",
+     "type": "flamme",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "salamagma",
+     "sorte": "animone",
+     "espece": "salamagma",
+     "type": "flamme",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 6,
+     "rarete": "commune",
+     "evolueDe": "salamiel",
+     "coutEvo": 1,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "salamajeste",
+     "sorte": "animone",
+     "espece": "salamajeste",
+     "type": "flamme",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 8,
+     "rarete": "rare",
+     "evolueDe": "salamagma",
+     "coutEvo": 3,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "cendrillou",
+     "sorte": "animone",
+     "espece": "cendrillou",
+     "type": "flamme",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cendragon",
+     "sorte": "animone",
+     "espece": "cendragon",
+     "type": "flamme",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "cendrillou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "obsidou",
+     "sorte": "animone",
+     "espece": "obsidou",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "truffinet",
+     "sorte": "animone",
+     "espece": "truffinet",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "truffadore",
+     "sorte": "animone",
+     "espece": "truffadore",
+     "type": "caillou",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "truffinet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "armurin",
+     "sorte": "animone",
+     "espece": "armurin",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "armurex",
+     "sorte": "animone",
+     "espece": "armurex",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "armurin",
+     "coutEvo": 1,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Météore",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "golemou",
+     "sorte": "animone",
+     "espece": "golemou",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "golemousse",
+     "sorte": "animone",
+     "espece": "golemousse",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 6,
+     "rarete": "commune",
+     "evolueDe": "golemou",
+     "coutEvo": 1,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "golemythe",
+     "sorte": "animone",
+     "espece": "golemythe",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 9,
+     "rarete": "legendaire",
+     "evolueDe": "golemousse",
+     "coutEvo": 3,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Météore",
+       "cout": 3,
+       "degats": 4
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "sphinxou",
+     "sorte": "animone",
+     "espece": "sphinxou",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sphinxor",
+     "sorte": "animone",
+     "espece": "sphinxor",
+     "type": "caillou",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "fureur",
+     "evolueDe": "sphinxou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Mirage",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "taupinox",
+     "sorte": "animone",
+     "espece": "taupinox",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 4,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "taupiforet",
+     "sorte": "animone",
+     "espece": "taupiforet",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 7,
+     "rarete": "commune",
+     "evolueDe": "taupinox",
+     "coutEvo": 1,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "fumichon",
+     "sorte": "animone",
+     "espece": "fumichon",
+     "type": "flamme",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "fumarax",
+     "sorte": "animone",
+     "espece": "fumarax",
+     "type": "flamme",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 6,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "evolueDe": "fumichon",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "gargouillon",
+     "sorte": "animone",
+     "espece": "gargouillon",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "gargouillard",
+     "sorte": "animone",
+     "espece": "gargouillard",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "gargouillon",
+     "coutEvo": 1,
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cendrelin",
+     "sorte": "animone",
+     "espece": "cendrelin",
+     "type": "flamme",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cendraile",
+     "sorte": "animone",
+     "espece": "cendraile",
+     "type": "flamme",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "cendrelin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Étincelette",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "charbonnet",
+     "sorte": "animone",
+     "espece": "charbonnet",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "charbonnier",
+     "sorte": "animone",
+     "espece": "charbonnier",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "evolueDe": "charbonnet",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "rocamine",
+     "sorte": "animone",
+     "espece": "rocamine",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "rocadamant",
+     "sorte": "animone",
+     "espece": "rocadamant",
+     "type": "caillou",
+     "cout": 4,
+     "attaque": 5,
+     "pv": 8,
+     "rarete": "rare",
+     "capacite": "fureur",
+     "evolueDe": "rocamine",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Statique",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "sort-pluie-de-cendres",
+     "sorte": "sort",
+     "nom": "Pluie de cendres",
+     "cout": 3,
+     "effet": "bruler-tous",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Les Animones adverses sont brûlées : -1 PV au début de leurs 2 prochains tours."
+    },
+    {
+     "id": "sort-coulee-de-lave",
+     "sorte": "sort",
+     "nom": "Coulée de lave",
+     "cout": 5,
+     "effet": "degats-tous",
+     "valeur": 3,
+     "rarete": "legendaire",
+     "texte": "3 dégâts à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-boule-de-feu",
+     "sorte": "sort",
+     "nom": "Boule de feu",
+     "cout": 2,
+     "effet": "degats",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "3 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-eboulement",
+     "sorte": "sort",
+     "nom": "Éboulement",
+     "cout": 4,
+     "effet": "degats",
+     "valeur": 5,
+     "rarete": "rare",
+     "texte": "5 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-source-chaude",
+     "sorte": "sort",
+     "nom": "Source chaude",
+     "cout": 2,
+     "effet": "soin",
+     "valeur": 5,
+     "rarete": "commune",
+     "texte": "Tu regagnes 5 PV."
+    },
+    {
+     "id": "sort-cri-du-volcan",
+     "sorte": "sort",
+     "nom": "Cri du volcan",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à toutes tes Animones."
+    },
+    {
+     "id": "sort-forge",
+     "sorte": "sort",
+     "nom": "Coup de forge",
+     "cout": 2,
+     "effet": "pioche",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tu pioches 2 cartes."
+    },
+    {
+     "id": "sort-pepite",
+     "sorte": "sort",
+     "nom": "Pépite de feu",
+     "cout": 0,
+     "effet": "energie",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tu gagnes 1 énergie."
+    },
+    {
+     "id": "objet-gant-de-lave",
+     "sorte": "objet",
+     "nom": "Gant de lave",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-armure-de-roc",
+     "sorte": "objet",
+     "nom": "Armure de roc",
+     "cout": 3,
+     "effet": "pv",
+     "valeur": 5,
+     "rarete": "rare",
+     "texte": "+5 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-casque",
+     "sorte": "objet",
+     "nom": "Casque de mineur",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "+3 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-cristal-ardent",
+     "sorte": "objet",
+     "nom": "Cristal ardent",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "objet-coeur-de-magma",
+     "sorte": "objet",
+     "nom": "Cœur de magma",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-bouclier-obsidienne",
+     "sorte": "objet",
+     "nom": "Bouclier d'obsidienne",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "piege-geyser",
+     "sorte": "piege",
+     "nom": "Geyser brûlant",
+     "cout": 2,
+     "effet": "contre",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone qui attaque perd 3 PV."
+    },
+    {
+     "id": "piege-faille",
+     "sorte": "piege",
+     "nom": "Faille",
+     "cout": 1,
+     "effet": "embuscade",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 2 PV."
+    },
+    {
+     "id": "piege-mur-de-roc",
+     "sorte": "piege",
+     "nom": "Mur de roc",
+     "cout": 2,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-lave-cachee",
+     "sorte": "piege",
+     "nom": "Lave cachée",
+     "cout": 3,
+     "effet": "embuscade",
+     "valeur": 4,
+     "rarete": "rare",
+     "texte": "La prochaine Animone que pose l'adversaire perd 4 PV."
+    },
+    {
+     "id": "sort-explosion",
+     "sorte": "sort",
+     "nom": "Grande explosion",
+     "cout": 3,
+     "effet": "degats-tous",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "1 dégât à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-roche-chaude",
+     "sorte": "sort",
+     "nom": "Roche chaude",
+     "cout": 1,
+     "effet": "degats",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "2 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-capture-de-lave",
+     "sorte": "sort",
+     "nom": "Piège de lave",
+     "cout": 4,
+     "effet": "capture",
+     "valeur": 3,
+     "rarete": "rare",
+     "texte": "Vole une Animone adverse qui a 3 PV ou moins."
+    },
+    {
+     "id": "sort-brasier",
+     "sorte": "sort",
+     "nom": "Brasier",
+     "cout": 2,
+     "effet": "endormir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une Animone adverse est étourdie : elle n'attaque pas à son prochain tour."
+    },
+    {
+     "id": "terrain-e4-flamme",
+     "sorte": "terrain",
+     "nom": "Lac de lave",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Flamme.",
+     "type": "flamme"
+    },
+    {
+     "id": "terrain-e4-caillou",
+     "sorte": "terrain",
+     "nom": "Grotte de cristal",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Caillou.",
+     "type": "caillou"
+    }
+   ],
+   "symbole": 3,
+   "couleur": "#e0612f",
+   "theme": "Sous la montagne, la lave réveille des Animones brûlants.",
+   "mecanique": "Fureur : l'Animone a +3 attaque tant qu'il lui reste la moitié de ses PV ou moins. Et la brûlure fait perdre des PV à chaque tour."
+  },
+  {
+   "id": "pack-5",
+   "nom": "Abysses",
+   "cartes": [
+    {
+     "id": "pingouillet",
+     "sorte": "animone",
+     "espece": "pingouillet",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pingoustar",
+     "sorte": "animone",
+     "espece": "pingoustar",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "evolueDe": "pingouillet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Berceuse",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "glacouille",
+     "sorte": "animone",
+     "espece": "glacouille",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "glacerf",
+     "sorte": "animone",
+     "espece": "glacerf",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 3,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "glacouille",
+     "coutEvo": 1,
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cristalcerf",
+     "sorte": "animone",
+     "espece": "cristalcerf",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 8,
+     "rarete": "legendaire",
+     "evolueDe": "glacerf",
+     "coutEvo": 3,
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Blizzard",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "koinou",
+     "sorte": "animone",
+     "espece": "koinou",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "koimaje",
+     "sorte": "animone",
+     "espece": "koimaje",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 4,
+     "pv": 8,
+     "rarete": "rare",
+     "capacite": "plongee",
+     "evolueDe": "koinou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "grenouillot",
+     "sorte": "animone",
+     "espece": "grenouillot",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "grenouillard",
+     "sorte": "animone",
+     "espece": "grenouillard",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "evolueDe": "grenouillot",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "roigrenouille",
+     "sorte": "animone",
+     "espece": "roigrenouille",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "premier-coup",
+     "evolueDe": "grenouillard",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Goutte de Venin",
+       "cout": 3,
+       "degats": 2,
+       "effet": "poison",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "hippocalin",
+     "sorte": "animone",
+     "espece": "hippocalin",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "hippocharme",
+     "sorte": "animone",
+     "espece": "hippocharme",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 9,
+     "rarete": "rare",
+     "capacite": "piquant",
+     "evolueDe": "hippocalin",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "meduflou",
+     "sorte": "animone",
+     "espece": "meduflou",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "medulumi",
+     "sorte": "animone",
+     "espece": "medulumi",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "meduflou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Boule Plasma",
+       "cout": 2,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "pieuvrette",
+     "sorte": "animone",
+     "espece": "pieuvrette",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pieuvrange",
+     "sorte": "animone",
+     "espece": "pieuvrange",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 3,
+     "pv": 6,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "evolueDe": "pieuvrette",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "krakadoux",
+     "sorte": "animone",
+     "espece": "krakadoux",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 9,
+     "rarete": "legendaire",
+     "capacite": "plongee",
+     "evolueDe": "pieuvrange",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Berceuse",
+       "cout": 3,
+       "degats": 2,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "phoquet",
+     "sorte": "animone",
+     "espece": "phoquet",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "phocalin",
+     "sorte": "animone",
+     "espece": "phocalin",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "phoquet",
+     "coutEvo": 1,
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "phocapitaine",
+     "sorte": "animone",
+     "espece": "phocapitaine",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "phocalin",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Raz-de-Marée",
+       "cout": 3,
+       "degats": 2,
+       "effet": "double",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "squalame",
+     "sorte": "animone",
+     "espece": "squalame",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "squalacier",
+     "sorte": "animone",
+     "espece": "squalacier",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "evolueDe": "squalame",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "vasouille",
+     "sorte": "animone",
+     "espece": "vasouille",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "vasmouille",
+     "sorte": "animone",
+     "espece": "vasmouille",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "evolueDe": "vasouille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "crocrouille",
+     "sorte": "animone",
+     "espece": "crocrouille",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "crocaille",
+     "sorte": "animone",
+     "espece": "crocaille",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "crocrouille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lampronce",
+     "sorte": "animone",
+     "espece": "lampronce",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lamprombre",
+     "sorte": "animone",
+     "espece": "lamprombre",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "evolueDe": "lampronce",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "gouttox",
+     "sorte": "animone",
+     "espece": "gouttox",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "toxinox",
+     "sorte": "animone",
+     "espece": "toxinox",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "plongee",
+     "evolueDe": "gouttox",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bulle Gelée",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "bouillou",
+     "sorte": "animone",
+     "espece": "bouillou",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "bouillardeur",
+     "sorte": "animone",
+     "espece": "bouillardeur",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 3,
+     "pv": 5,
+     "rarete": "rare",
+     "evolueDe": "bouillou",
+     "coutEvo": 1,
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Flammèche Vive",
+       "cout": 2,
+       "degats": 2,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "coraillon",
+     "sorte": "animone",
+     "espece": "coraillon",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "corailnuit",
+     "sorte": "animone",
+     "espece": "corailnuit",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "coraillon",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Raz-de-Marée",
+       "cout": 2,
+       "degats": 1,
+       "effet": "double",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "heronce",
+     "sorte": "animone",
+     "espece": "heronce",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "heronbrume",
+     "sorte": "animone",
+     "espece": "heronbrume",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "plongee",
+     "evolueDe": "heronce",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bulle Gelée",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "sort-encre-toxique",
+     "sorte": "sort",
+     "nom": "Encre toxique",
+     "cout": 2,
+     "effet": "empoisonner",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une Animone adverse est empoisonnée : -1 PV au début de chacun de ses tours."
+    },
+    {
+     "id": "sort-tourbillon",
+     "sorte": "sort",
+     "nom": "Grand tourbillon",
+     "cout": 3,
+     "effet": "degats-tous",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "1 dégât à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-trident",
+     "sorte": "sort",
+     "nom": "Trident",
+     "cout": 3,
+     "effet": "degats",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "4 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-perle",
+     "sorte": "sort",
+     "nom": "Perle de soin",
+     "cout": 1,
+     "effet": "soin",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "Tu regagnes 4 PV."
+    },
+    {
+     "id": "sort-maree-haute",
+     "sorte": "sort",
+     "nom": "Marée haute",
+     "cout": 3,
+     "effet": "soin-animones",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 3 PV."
+    },
+    {
+     "id": "sort-bouteille",
+     "sorte": "sort",
+     "nom": "Bouteille à la mer",
+     "cout": 2,
+     "effet": "pioche",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tu pioches 2 cartes."
+    },
+    {
+     "id": "sort-filet-de-peche",
+     "sorte": "sort",
+     "nom": "Filet de pêche",
+     "cout": 4,
+     "effet": "capture",
+     "valeur": 3,
+     "rarete": "rare",
+     "texte": "Vole une Animone adverse qui a 3 PV ou moins."
+    },
+    {
+     "id": "sort-chant-des-baleines",
+     "sorte": "sort",
+     "nom": "Chant des baleines",
+     "cout": 3,
+     "effet": "endormir",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "Une Animone adverse s'endort pour ses 2 prochains tours."
+    },
+    {
+     "id": "sort-leviathan",
+     "sorte": "sort",
+     "nom": "Colère du léviathan",
+     "cout": 6,
+     "effet": "degats-tous",
+     "valeur": 3,
+     "rarete": "legendaire",
+     "texte": "3 dégâts à toutes les Animones adverses."
+    },
+    {
+     "id": "objet-coquillage",
+     "sorte": "objet",
+     "nom": "Coquillage",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "+3 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-dent-de-requin",
+     "sorte": "objet",
+     "nom": "Dent de requin",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-bulle-d-air",
+     "sorte": "objet",
+     "nom": "Bulle d'air",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "objet-nageoire",
+     "sorte": "objet",
+     "nom": "Nageoire",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "objet-perle-noire",
+     "sorte": "objet",
+     "nom": "Perle noire",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-carapace-nacre",
+     "sorte": "objet",
+     "nom": "Carapace de nacre",
+     "cout": 3,
+     "effet": "pv",
+     "valeur": 5,
+     "rarete": "rare",
+     "texte": "+5 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "piege-remous",
+     "sorte": "piege",
+     "nom": "Remous",
+     "cout": 2,
+     "effet": "tourbillon",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine Animone que pose l'adversaire retourne dans sa main."
+    },
+    {
+     "id": "piege-meduse",
+     "sorte": "piege",
+     "nom": "Méduse",
+     "cout": 2,
+     "effet": "contre",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone qui attaque perd 3 PV."
+    },
+    {
+     "id": "piege-algues",
+     "sorte": "piege",
+     "nom": "Algues",
+     "cout": 2,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-oursin",
+     "sorte": "piege",
+     "nom": "Oursin",
+     "cout": 1,
+     "effet": "embuscade",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 2 PV."
+    },
+    {
+     "id": "sort-courant",
+     "sorte": "sort",
+     "nom": "Courant",
+     "cout": 1,
+     "effet": "echange",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une de tes Animones revient dans ta main, toute soignée."
+    },
+    {
+     "id": "sort-jet-d-eau",
+     "sorte": "sort",
+     "nom": "Jet d'eau",
+     "cout": 1,
+     "effet": "degats",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "2 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-banc-de-poissons",
+     "sorte": "sort",
+     "nom": "Banc de poissons",
+     "cout": 2,
+     "effet": "bouclier",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tes Animones esquivent la prochaine attaque."
+    },
+    {
+     "id": "terrain-e5-onde",
+     "sorte": "terrain",
+     "nom": "Récif de corail",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Onde.",
+     "type": "onde"
+    },
+    {
+     "id": "terrain-e5-ombre",
+     "sorte": "terrain",
+     "nom": "Fosse obscure",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Ombre.",
+     "type": "ombre"
+    }
+   ],
+   "symbole": 4,
+   "couleur": "#2f6fb0",
+   "theme": "Tout au fond de l'océan, des Animones jamais vus.",
+   "mecanique": "Plongée : tant qu'elle n'a pas attaqué, l'Animone est sous l'eau. On ne peut ni la viser ni l'attaquer (celle d'en face attaque directement le joueur). Et le poison."
+  },
+  {
+   "id": "pack-6",
+   "nom": "Rouages et Étincelles",
+   "cartes": [
+    {
+     "id": "clouchaton",
+     "sorte": "animone",
+     "espece": "clouchaton",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bisou Fleuri",
+       "cout": 2,
+       "degats": 2,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "griffacier",
+     "sorte": "animone",
+     "espece": "griffacier",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 6,
+     "rarete": "legendaire",
+     "capacite": "premier-coup",
+     "evolueDe": "clouchaton",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bisou Fleuri",
+       "cout": 3,
+       "degats": 3,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "engrenou",
+     "sorte": "animone",
+     "espece": "engrenou",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "engrenaud",
+     "sorte": "animone",
+     "espece": "engrenaud",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "engrenou",
+     "coutEvo": 1,
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ferrapin",
+     "sorte": "animone",
+     "espece": "ferrapin",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ferrapon",
+     "sorte": "animone",
+     "espece": "ferrapon",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "ferrapin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pistonnet",
+     "sorte": "animone",
+     "espece": "pistonnet",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pistonaur",
+     "sorte": "animone",
+     "espece": "pistonaur",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "evolueDe": "pistonnet",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "aimantin",
+     "sorte": "animone",
+     "espece": "aimantin",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "aimantor",
+     "sorte": "animone",
+     "espece": "aimantor",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "batterie",
+     "evolueDe": "aimantin",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Métallique",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "ferrailou",
+     "sorte": "animone",
+     "espece": "ferrailou",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ferraillon",
+     "sorte": "animone",
+     "espece": "ferraillon",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "rare",
+     "evolueDe": "ferrailou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Vapeur Brûlante",
+       "cout": 2,
+       "degats": 2,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "escargrin",
+     "sorte": "animone",
+     "espece": "escargrin",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "escargacier",
+     "sorte": "animone",
+     "espece": "escargacier",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "evolueDe": "escargrin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "toutacier",
+     "sorte": "animone",
+     "espece": "toutacier",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "chienfer",
+     "sorte": "animone",
+     "espece": "chienfer",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "piquant",
+     "evolueDe": "toutacier",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bisou Fleuri",
+       "cout": 2,
+       "degats": 2,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "scorpinox",
+     "sorte": "animone",
+     "espece": "scorpinox",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "scorpacier",
+     "sorte": "animone",
+     "espece": "scorpacier",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "evolueDe": "scorpinox",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lezarouille",
+     "sorte": "animone",
+     "espece": "lezarouille",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lezarmure",
+     "sorte": "animone",
+     "espece": "lezarmure",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "lezarouille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ourclou",
+     "sorte": "animone",
+     "espece": "ourclou",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "oursinox",
+     "sorte": "animone",
+     "espece": "oursinox",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "evolueDe": "ourclou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "clefinou",
+     "sorte": "animone",
+     "espece": "clefinou",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "clefroi",
+     "sorte": "animone",
+     "espece": "clefroi",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "clefinou",
+     "coutEvo": 2,
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "horloguet",
+     "sorte": "animone",
+     "espece": "horloguet",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "horlogrand",
+     "sorte": "animone",
+     "espece": "horlogrand",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "legendaire",
+     "capacite": "premier-coup",
+     "evolueDe": "horloguet",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Métallique",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "ventilou",
+     "sorte": "animone",
+     "espece": "ventilou",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ventilor",
+     "sorte": "animone",
+     "espece": "ventilor",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "batterie",
+     "evolueDe": "ventilou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Vapeur Brûlante",
+       "cout": 2,
+       "degats": 2,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "rouagette",
+     "sorte": "animone",
+     "espece": "rouagette",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "rouagor",
+     "sorte": "animone",
+     "espece": "rouagor",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "legendaire",
+     "capacite": "bouclier",
+     "evolueDe": "rouagette",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bisou Fleuri",
+       "cout": 3,
+       "degats": 3,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "ronflon",
+     "sorte": "animone",
+     "espece": "ronflon",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ronflacier",
+     "sorte": "animone",
+     "espece": "ronflacier",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "batterie",
+     "evolueDe": "ronflon",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Vapeur Brûlante",
+       "cout": 3,
+       "degats": 3,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "bouletin",
+     "sorte": "animone",
+     "espece": "bouletin",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "boulecanon",
+     "sorte": "animone",
+     "espece": "boulecanon",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 8,
+     "rarete": "rare",
+     "evolueDe": "bouletin",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Flammèche Vive",
+       "cout": 3,
+       "degats": 3,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "pylonet",
+     "sorte": "animone",
+     "espece": "pylonet",
+     "type": "etincelle",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "batterie",
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pylonaute",
+     "sorte": "animone",
+     "espece": "pylonaute",
+     "type": "etincelle",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "pylonet",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Petite Décharge",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Tonnerre Roulant",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "sort-pile",
+     "sorte": "sort",
+     "nom": "Pile",
+     "cout": 0,
+     "effet": "energie",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tu gagnes 1 énergie."
+    },
+    {
+     "id": "sort-generateur",
+     "sorte": "sort",
+     "nom": "Générateur",
+     "cout": 1,
+     "effet": "energie",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "Tu gagnes 2 énergies."
+    },
+    {
+     "id": "sort-court-circuit",
+     "sorte": "sort",
+     "nom": "Court-circuit",
+     "cout": 2,
+     "effet": "endormir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une Animone adverse est paralysée : elle n'attaque pas à son prochain tour."
+    },
+    {
+     "id": "sort-arc-electrique",
+     "sorte": "sort",
+     "nom": "Arc électrique",
+     "cout": 2,
+     "effet": "degats",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "3 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-surtension",
+     "sorte": "sort",
+     "nom": "Surtension",
+     "cout": 4,
+     "effet": "degats-tous",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "2 dégâts à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-reparation",
+     "sorte": "sort",
+     "nom": "Réparation",
+     "cout": 2,
+     "effet": "soin-animones",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 3 PV."
+    },
+    {
+     "id": "sort-plan",
+     "sorte": "sort",
+     "nom": "Plan de montage",
+     "cout": 2,
+     "effet": "pioche",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tu pioches 2 cartes."
+    },
+    {
+     "id": "sort-turbo",
+     "sorte": "sort",
+     "nom": "Turbo",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à toutes tes Animones."
+    },
+    {
+     "id": "sort-aimant-geant",
+     "sorte": "sort",
+     "nom": "Aimant géant",
+     "cout": 4,
+     "effet": "capture",
+     "valeur": 3,
+     "rarete": "rare",
+     "texte": "Vole une Animone adverse qui a 3 PV ou moins."
+    },
+    {
+     "id": "objet-boulon",
+     "sorte": "objet",
+     "nom": "Boulon",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-cle-a-molette",
+     "sorte": "objet",
+     "nom": "Clé à molette",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-ressort",
+     "sorte": "objet",
+     "nom": "Ressort",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "objet-blindage",
+     "sorte": "objet",
+     "nom": "Blindage",
+     "cout": 3,
+     "effet": "pv",
+     "valeur": 5,
+     "rarete": "rare",
+     "texte": "+5 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-champ-de-force",
+     "sorte": "objet",
+     "nom": "Champ de force",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "objet-moteur-d-or",
+     "sorte": "objet",
+     "nom": "Moteur d'or",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "piege-mine",
+     "sorte": "piege",
+     "nom": "Mine",
+     "cout": 1,
+     "effet": "embuscade",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 2 PV."
+    },
+    {
+     "id": "piege-cage",
+     "sorte": "piege",
+     "nom": "Cage",
+     "cout": 2,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-cloture",
+     "sorte": "piege",
+     "nom": "Clôture électrique",
+     "cout": 2,
+     "effet": "contre",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone qui attaque perd 3 PV."
+    },
+    {
+     "id": "piege-miroir-d-acier",
+     "sorte": "piege",
+     "nom": "Miroir d'acier",
+     "cout": 3,
+     "effet": "miroir",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine attaque adverse se retourne contre l'attaquant."
+    },
+    {
+     "id": "sort-rivet",
+     "sorte": "sort",
+     "nom": "Rivet",
+     "cout": 1,
+     "effet": "degats",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "2 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-soudure",
+     "sorte": "sort",
+     "nom": "Soudure",
+     "cout": 1,
+     "effet": "soin",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "Tu regagnes 4 PV."
+    },
+    {
+     "id": "sort-grande-machine",
+     "sorte": "sort",
+     "nom": "Grande machine",
+     "cout": 6,
+     "effet": "grandir",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "Tes Animones gagnent +2 attaque et +2 PV."
+    },
+    {
+     "id": "terrain-e6-metal",
+     "sorte": "terrain",
+     "nom": "Usine",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Métal.",
+     "type": "metal"
+    },
+    {
+     "id": "terrain-e6-etincelle",
+     "sorte": "terrain",
+     "nom": "Centrale",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Étincelle.",
+     "type": "etincelle"
+    }
+   ],
+   "symbole": 5,
+   "couleur": "#8a97a8",
+   "theme": "Dans la ville des machines, les Animones font tourner les engrenages.",
+   "mecanique": "Batterie : à la fin de ton tour, si tu as gardé de l'énergie, l'Animone gagne +1 attaque et +1 PV (3 fois au plus). Et des cartes qui donnent de l'énergie."
+  },
+  {
+   "id": "pack-7",
+   "nom": "Festival des Étoiles",
+   "cartes": [
+    {
+     "id": "albatrosse",
+     "sorte": "animone",
+     "espece": "albatrosse",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Rafale",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "reinabeille",
+     "sorte": "animone",
+     "espece": "reinabeille",
+     "type": "brise",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "papillonette",
+     "sorte": "animone",
+     "espece": "papillonette",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "griffonroi",
+     "sorte": "animone",
+     "espece": "griffonroi",
+     "type": "brise",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "dragonarc",
+     "sorte": "animone",
+     "espece": "dragonarc",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lunebrume",
+     "sorte": "animone",
+     "espece": "lunebrume",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "gaiadon",
+     "sorte": "animone",
+     "espece": "gaiadon",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "zephyrelle",
+     "sorte": "animone",
+     "espece": "zephyrelle",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "mecanorus",
+     "sorte": "animone",
+     "espece": "mecanorus",
+     "type": "metal",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 8,
+     "rarete": "legendaire",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Statique",
+       "cout": 3,
+       "degats": 2,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "lapacier",
+     "sorte": "animone",
+     "espece": "lapacier",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "vaporex",
+     "sorte": "animone",
+     "espece": "vaporex",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "magnetitan",
+     "sorte": "animone",
+     "espece": "magnetitan",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Métallique",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "ferrailosaure",
+     "sorte": "animone",
+     "espece": "ferrailosaure",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 8,
+     "pv": 5,
+     "rarete": "rare",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Vapeur Brûlante",
+       "cout": 2,
+       "degats": 2,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "blindargot",
+     "sorte": "animone",
+     "espece": "blindargot",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "molossacier",
+     "sorte": "animone",
+     "espece": "molossacier",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "megascie",
+     "sorte": "animone",
+     "espece": "megascie",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 10,
+     "rarete": "rare",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bulle Gelée",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "scorpiotron",
+     "sorte": "animone",
+     "espece": "scorpiotron",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "dracolezard",
+     "sorte": "animone",
+     "espece": "dracolezard",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Flammèche Vive",
+       "cout": 2,
+       "degats": 2,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "ursiacier",
+     "sorte": "animone",
+     "espece": "ursiacier",
+     "type": "metal",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Métallique",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "perfortaupe",
+     "sorte": "animone",
+     "espece": "perfortaupe",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 11,
+     "rarete": "rare",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Météore",
+       "cout": 3,
+       "degats": 4
+      }
+     ]
+    },
+    {
+     "id": "marecrapaud",
+     "sorte": "animone",
+     "espece": "marecrapaud",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 8,
+     "rarete": "legendaire",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Raz-de-Marée",
+       "cout": 3,
+       "degats": 2,
+       "effet": "double",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "crocabyss",
+     "sorte": "animone",
+     "espece": "crocabyss",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "gargolithe",
+     "sorte": "animone",
+     "espece": "gargolithe",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lampreviathan",
+     "sorte": "animone",
+     "espece": "lampreviathan",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "anthracor",
+     "sorte": "animone",
+     "espece": "anthracor",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 7,
+     "pv": 8,
+     "rarete": "legendaire",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Flammèche Vive",
+       "cout": 3,
+       "degats": 3,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "guerisseur"
+    },
+    {
+     "id": "moucherouille",
+     "sorte": "animone",
+     "espece": "moucherouille",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "moucherombre",
+     "sorte": "animone",
+     "espece": "moucherombre",
+     "type": "brise",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "evolueDe": "moucherouille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "limaillou",
+     "sorte": "animone",
+     "espece": "limaillou",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "limaillor",
+     "sorte": "animone",
+     "espece": "limaillor",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "evolueDe": "limaillou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "renargent",
+     "sorte": "animone",
+     "espece": "renargent",
+     "type": "metal",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "renarmure",
+     "sorte": "animone",
+     "espece": "renarmure",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "evolueDe": "renargent",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "ferronoir",
+     "sorte": "animone",
+     "espece": "ferronoir",
+     "type": "metal",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "titanacier",
+     "sorte": "animone",
+     "espece": "titanacier",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "phoenoxyde",
+     "sorte": "animone",
+     "espece": "phoenoxyde",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "rare",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Choc Métallique",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "gyrocompas",
+     "sorte": "animone",
+     "espece": "gyrocompas",
+     "type": "metal",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Coup de Boulon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cristanuit",
+     "sorte": "animone",
+     "espece": "cristanuit",
+     "type": "caillou",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "sort-feu-d-artifice",
+     "sorte": "sort",
+     "nom": "Feu d'artifice",
+     "cout": 3,
+     "effet": "degats-tous",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "1 dégât à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-pluie-d-etoiles",
+     "sorte": "sort",
+     "nom": "Pluie d'étoiles",
+     "cout": 5,
+     "effet": "degats-tous",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "2 dégâts à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-danse",
+     "sorte": "sort",
+     "nom": "Grande danse",
+     "cout": 3,
+     "effet": "attaque",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à toutes tes Animones."
+    },
+    {
+     "id": "sort-banquet",
+     "sorte": "sort",
+     "nom": "Banquet",
+     "cout": 2,
+     "effet": "soin-animones",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 3 PV."
+    },
+    {
+     "id": "sort-gateau",
+     "sorte": "sort",
+     "nom": "Gâteau de fête",
+     "cout": 1,
+     "effet": "soin",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "Tu regagnes 4 PV."
+    },
+    {
+     "id": "sort-lettre",
+     "sorte": "sort",
+     "nom": "Invitation",
+     "cout": 2,
+     "effet": "pioche",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tu pioches 2 cartes."
+    },
+    {
+     "id": "sort-lanterne",
+     "sorte": "sort",
+     "nom": "Lanterne",
+     "cout": 0,
+     "effet": "energie",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tu gagnes 1 énergie."
+    },
+    {
+     "id": "sort-confettis",
+     "sorte": "sort",
+     "nom": "Confettis",
+     "cout": 1,
+     "effet": "degats",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "2 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-voeu",
+     "sorte": "sort",
+     "nom": "Vœu d'étoile",
+     "cout": 6,
+     "effet": "grandir",
+     "valeur": 3,
+     "rarete": "legendaire",
+     "texte": "Tes Animones gagnent +3 attaque et +3 PV."
+    },
+    {
+     "id": "sort-tous-ensemble",
+     "sorte": "sort",
+     "nom": "Tous ensemble",
+     "cout": 3,
+     "effet": "grandir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones gagnent +1 attaque et +1 PV."
+    },
+    {
+     "id": "objet-ruban",
+     "sorte": "objet",
+     "nom": "Ruban",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "+3 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-masque",
+     "sorte": "objet",
+     "nom": "Masque de fête",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "objet-baguette",
+     "sorte": "objet",
+     "nom": "Baguette étoilée",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-ballon",
+     "sorte": "objet",
+     "nom": "Ballon",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "objet-etoile-filante",
+     "sorte": "objet",
+     "nom": "Étoile filante",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-costume",
+     "sorte": "objet",
+     "nom": "Costume",
+     "cout": 3,
+     "effet": "pv",
+     "valeur": 5,
+     "rarete": "rare",
+     "texte": "+5 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "piege-surprise",
+     "sorte": "piege",
+     "nom": "Boîte à surprise",
+     "cout": 1,
+     "effet": "embuscade",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 2 PV."
+    },
+    {
+     "id": "piege-serpentins",
+     "sorte": "piege",
+     "nom": "Serpentins",
+     "cout": 2,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-petards",
+     "sorte": "piege",
+     "nom": "Pétards",
+     "cout": 2,
+     "effet": "contre",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone qui attaque perd 3 PV."
+    },
+    {
+     "id": "piege-manege",
+     "sorte": "piege",
+     "nom": "Manège",
+     "cout": 2,
+     "effet": "tourbillon",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine Animone que pose l'adversaire retourne dans sa main."
+    },
+    {
+     "id": "sort-tombola",
+     "sorte": "sort",
+     "nom": "Tombola",
+     "cout": 4,
+     "effet": "capture",
+     "valeur": 3,
+     "rarete": "rare",
+     "texte": "Vole une Animone adverse qui a 3 PV ou moins."
+    },
+    {
+     "id": "sort-berceuse-etoilee",
+     "sorte": "sort",
+     "nom": "Berceuse étoilée",
+     "cout": 2,
+     "effet": "endormir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une Animone adverse s'endort : elle n'attaque pas à son prochain tour."
+    },
+    {
+     "id": "terrain-e7-douceur",
+     "sorte": "terrain",
+     "nom": "Place de la fête",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Douceur.",
+     "type": "douceur"
+    },
+    {
+     "id": "terrain-e7-brise",
+     "sorte": "terrain",
+     "nom": "Ciel étoilé",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Brise.",
+     "type": "brise"
+    }
+   ],
+   "symbole": 6,
+   "couleur": "#e85d9a",
+   "theme": "Une fois par an, toutes les Animones se retrouvent pour la grande fête.",
+   "mecanique": "Harmonie : l'Animone a +1 attaque pour chaque autre Animone sur ton tapis."
+  },
+  {
+   "id": "pack-8",
+   "nom": "Marées",
+   "cartes": [
+    {
+     "id": "crabouille",
+     "sorte": "animone",
+     "espece": "crabouille",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "crabastion",
+     "sorte": "animone",
+     "espece": "crabastion",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "crabouille",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bulle Gelée",
+       "cout": 2,
+       "degats": 2,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "mouettin",
+     "sorte": "animone",
+     "espece": "mouettin",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "mouettard",
+     "sorte": "animone",
+     "espece": "mouettard",
+     "type": "brise",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "evolueDe": "mouettin",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "phareau",
+     "sorte": "animone",
+     "espece": "phareau",
+     "type": "lumiere",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pharelune",
+     "sorte": "animone",
+     "espece": "pharelune",
+     "type": "lumiere",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 4,
+     "rarete": "commune",
+     "evolueDe": "phareau",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "conquillou",
+     "sorte": "animone",
+     "espece": "conquillou",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "conquillord",
+     "sorte": "animone",
+     "espece": "conquillord",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "maree",
+     "evolueDe": "conquillou",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bisou Fleuri",
+       "cout": 3,
+       "degats": 3,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "tortuplage",
+     "sorte": "animone",
+     "espece": "tortuplage",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "tortulagon",
+     "sorte": "animone",
+     "espece": "tortulagon",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "evolueDe": "tortuplage",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sablou",
+     "sorte": "animone",
+     "espece": "sablou",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 6,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sablondin",
+     "sorte": "animone",
+     "espece": "sablondin",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 10,
+     "rarete": "legendaire",
+     "evolueDe": "sablou",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Halo",
+       "cout": 3,
+       "degats": 3,
+       "effet": "draine",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "corallin",
+     "sorte": "animone",
+     "espece": "corallin",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "corallume",
+     "sorte": "animone",
+     "espece": "corallume",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "corallin",
+     "coutEvo": 1,
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "poisclown",
+     "sorte": "animone",
+     "espece": "poisclown",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "poisfarceur",
+     "sorte": "animone",
+     "espece": "poisfarceur",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "bouclier",
+     "evolueDe": "poisclown",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Hydro-Canon",
+       "cout": 2,
+       "degats": 1,
+       "effet": "double",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "raiette",
+     "sorte": "animone",
+     "espece": "raiette",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "raiemanta",
+     "sorte": "animone",
+     "espece": "raiemanta",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 6,
+     "rarete": "commune",
+     "evolueDe": "raiette",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "anemouille",
+     "sorte": "animone",
+     "espece": "anemouille",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "anemonarque",
+     "sorte": "animone",
+     "espece": "anemonarque",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "anemouille",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Sève Vivante",
+       "cout": 2,
+       "degats": 2,
+       "effet": "soin",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "oursinet",
+     "sorte": "animone",
+     "espece": "oursinet",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "oursipique",
+     "sorte": "animone",
+     "espece": "oursipique",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "oursinet",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Bulle Gelée",
+       "cout": 3,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "dauphinou",
+     "sorte": "animone",
+     "espece": "dauphinou",
+     "type": "onde",
+     "cout": 2,
+     "attaque": 4,
+     "pv": 3,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "dauphinade",
+     "sorte": "animone",
+     "espece": "dauphinade",
+     "type": "onde",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "dauphinou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "perlinou",
+     "sorte": "animone",
+     "espece": "perlinou",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "perlamour",
+     "sorte": "animone",
+     "espece": "perlamour",
+     "type": "onde",
+     "cout": 4,
+     "attaque": 7,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "perlinou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "geyseron",
+     "sorte": "animone",
+     "espece": "geyseron",
+     "type": "onde",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "geyserex",
+     "sorte": "animone",
+     "espece": "geyserex",
+     "type": "onde",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "evolueDe": "geyseron",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Pistolet à Bulles",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Hydro-Canon",
+       "cout": 3,
+       "degats": 2,
+       "effet": "double",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "sage"
+    },
+    {
+     "id": "basaltin",
+     "sorte": "animone",
+     "espece": "basaltin",
+     "type": "caillou",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "basaltour",
+     "sorte": "animone",
+     "espece": "basaltour",
+     "type": "caillou",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "maree",
+     "evolueDe": "basaltin",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "pingoulin",
+     "sorte": "animone",
+     "espece": "pingoulin",
+     "type": "givre",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pingoufle",
+     "sorte": "animone",
+     "espece": "pingoufle",
+     "type": "givre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "rare",
+     "evolueDe": "pingoulin",
+     "coutEvo": 1,
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "phoquiflo",
+     "sorte": "animone",
+     "espece": "phoquiflo",
+     "type": "givre",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "phoquiglace",
+     "sorte": "animone",
+     "espece": "phoquiglace",
+     "type": "givre",
+     "cout": 4,
+     "attaque": 4,
+     "pv": 8,
+     "rarete": "rare",
+     "evolueDe": "phoquiflo",
+     "coutEvo": 2,
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Zéro Absolu",
+       "cout": 2,
+       "degats": 3
+      }
+     ]
+    },
+    {
+     "id": "morsaille",
+     "sorte": "animone",
+     "espece": "morsaille",
+     "type": "givre",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "maree",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "morsacier",
+     "sorte": "animone",
+     "espece": "morsacier",
+     "type": "givre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "morsaille",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sort-vague",
+     "sorte": "sort",
+     "nom": "Grosse vague",
+     "cout": 3,
+     "effet": "degats-tous",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "1 dégât à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-raz-de-maree",
+     "sorte": "sort",
+     "nom": "Raz-de-marée",
+     "cout": 6,
+     "effet": "degats-tous",
+     "valeur": 3,
+     "rarete": "legendaire",
+     "texte": "3 dégâts à toutes les Animones adverses."
+    },
+    {
+     "id": "sort-embruns",
+     "sorte": "sort",
+     "nom": "Embruns",
+     "cout": 1,
+     "effet": "degats",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "2 dégâts à l'Animone adverse de ton choix (sinon à l'adversaire)."
+    },
+    {
+     "id": "sort-coquillage",
+     "sorte": "sort",
+     "nom": "Coquillage chantant",
+     "cout": 2,
+     "effet": "pioche",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tu pioches 2 cartes."
+    },
+    {
+     "id": "sort-maree-haute-e8",
+     "sorte": "sort",
+     "nom": "Marée haute",
+     "cout": 3,
+     "effet": "grandir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones gagnent +1 attaque et +1 PV."
+    },
+    {
+     "id": "sort-source-chaude-e8",
+     "sorte": "sort",
+     "nom": "Source chaude",
+     "cout": 2,
+     "effet": "soin-animones",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 3 PV."
+    },
+    {
+     "id": "sort-perle-e8",
+     "sorte": "sort",
+     "nom": "Perle des Marées",
+     "cout": 0,
+     "effet": "energie",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tu gagnes 1 énergie."
+    },
+    {
+     "id": "sort-givre",
+     "sorte": "sort",
+     "nom": "Souffle de givre",
+     "cout": 2,
+     "effet": "endormir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Une Animone adverse gèle : elle n'attaque pas à son prochain tour."
+    },
+    {
+     "id": "sort-filet-de-peche-e8",
+     "sorte": "sort",
+     "nom": "Filet de pêche",
+     "cout": 4,
+     "effet": "capture",
+     "valeur": 3,
+     "rarete": "rare",
+     "texte": "Vole une Animone adverse qui a 3 PV ou moins."
+    },
+    {
+     "id": "sort-lumiere-du-phare",
+     "sorte": "sort",
+     "nom": "Lumière du phare",
+     "cout": 1,
+     "effet": "soin",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "Tu regagnes 4 PV."
+    },
+    {
+     "id": "objet-bouee",
+     "sorte": "objet",
+     "nom": "Bouée",
+     "cout": 1,
+     "effet": "pv",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "+3 PV à l'Animone qui la porte."
+    },
+    {
+     "id": "objet-harpon",
+     "sorte": "objet",
+     "nom": "Harpon de corail",
+     "cout": 2,
+     "effet": "attaque",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "+2 attaque à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-palmes",
+     "sorte": "objet",
+     "nom": "Palmes",
+     "cout": 1,
+     "effet": "plume",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone peut attaquer tout de suite."
+    },
+    {
+     "id": "objet-scaphandre",
+     "sorte": "objet",
+     "nom": "Scaphandre",
+     "cout": 2,
+     "effet": "cape",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "L'Animone esquive la prochaine attaque."
+    },
+    {
+     "id": "objet-trident",
+     "sorte": "objet",
+     "nom": "Trident des abysses",
+     "cout": 4,
+     "effet": "couronne",
+     "valeur": 2,
+     "rarete": "legendaire",
+     "texte": "+2 attaque et +2 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "piege-courant",
+     "sorte": "piege",
+     "nom": "Courant traître",
+     "cout": 2,
+     "effet": "tourbillon",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine Animone que pose l'adversaire retourne dans sa main."
+    },
+    {
+     "id": "piege-oursins",
+     "sorte": "piege",
+     "nom": "Oursins",
+     "cout": 2,
+     "effet": "contre",
+     "valeur": 3,
+     "rarete": "commune",
+     "texte": "La prochaine Animone qui attaque perd 3 PV."
+    },
+    {
+     "id": "piege-algues-e8",
+     "sorte": "piege",
+     "nom": "Algues",
+     "cout": 1,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-ecueil",
+     "sorte": "piege",
+     "nom": "Écueil",
+     "cout": 1,
+     "effet": "embuscade",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "La prochaine Animone que pose l'adversaire perd 2 PV."
+    },
+    {
+     "id": "meteo-brume-marine",
+     "sorte": "meteo",
+     "nom": "Brume marine",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Onde, -1 aux Animones Flamme.",
+     "type": "onde",
+     "malus": "flamme"
+    },
+    {
+     "id": "meteo-aurore",
+     "sorte": "meteo",
+     "nom": "Aurore boréale",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Lumière, -1 aux Animones Ombre.",
+     "type": "lumiere",
+     "malus": "ombre"
+    },
+    {
+     "id": "terrain-e8-onde",
+     "sorte": "terrain",
+     "nom": "Lagon",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Onde.",
+     "type": "onde"
+    },
+    {
+     "id": "terrain-e8-givre",
+     "sorte": "terrain",
+     "nom": "Banquise",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Givre.",
+     "type": "givre"
+    },
+    {
+     "id": "terrain-e8-lumiere",
+     "sorte": "terrain",
+     "nom": "Plage du soleil",
+     "cout": 2,
+     "effet": "terrain",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à tes Animones Lumière.",
+     "type": "lumiere"
+    }
+   ],
+   "symbole": 7,
+   "couleur": "#3fb6d8",
+   "theme": "Dans l'Archipel, la mer monte et descend, et chaque marée apporte ses Animones.",
+   "mecanique": "La marée porte un type par tour (Onde, Givre, Lumière, Brise) : ses Animones ont +1 attaque. Enfant des marées : +2 au lieu de +1, et 1 PV regagné à chaque tour.",
+   "maree": [
+    "onde",
+    "givre",
+    "lumiere",
+    "brise"
+   ]
+  }
+ ],
+ "dresseurs": [
+  {
+   "carte": "bourg-trefle",
+   "nom": "Joueur de cartes Théo",
+   "sprite": "pnj-petit-dresseur-d-ani",
+   "niveau": 1,
+   "texte": "Tu connais le Duel d'Animones ? On pose ses cartes, et chaque Animone attaque celui d'en face !",
+   "argent": 60
+  },
+  {
+   "carte": "bourg-trefle",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 2,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Bourg-Trèfle. Bats-moi et tu auras une carte légendaire !",
+   "argent": 300
+  },
+  {
+   "carte": "port-bleu",
+   "nom": "Joueur de cartes Margot",
+   "sprite": "ecoliere-2",
+   "niveau": 1,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 60
+  },
+  {
+   "carte": "port-bleu",
+   "nom": "Champion des cartes",
+   "sprite": "pnj-vieux-sage",
+   "niveau": 2,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Port-Bleu. Bats-moi et tu auras une carte légendaire !",
+   "argent": 300
+  },
+  {
+   "carte": "moussebourg",
+   "nom": "Joueur de cartes Nino",
+   "sprite": "pnj-campeur",
+   "niveau": 1,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 60
+  },
+  {
+   "carte": "moussebourg",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 2,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Moussebourg. Bats-moi et tu auras une carte légendaire !",
+   "argent": 300
+  },
+  {
+   "carte": "dunebourg",
+   "nom": "Joueur de cartes Capucine",
+   "sprite": "pnj-dresseur-d-animones",
+   "niveau": 2,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 120
+  },
+  {
+   "carte": "dunebourg",
+   "nom": "Champion des cartes",
+   "sprite": "pnj-vieux-sage",
+   "niveau": 3,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Dunebourg. Bats-moi et tu auras une carte légendaire !",
+   "argent": 450
+  },
+  {
+   "carte": "village-sakura",
+   "nom": "Joueur de cartes Sacha",
+   "sprite": "pnj-joueur-de-ballon",
+   "niveau": 2,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 120
+  },
+  {
+   "carte": "village-sakura",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 3,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Village Sakura. Bats-moi et tu auras une carte légendaire !",
+   "argent": 450
+  },
+  {
+   "carte": "village-des-neiges",
+   "nom": "Joueur de cartes Romane",
+   "sprite": "pnj-petit-dresseur-d-ani",
+   "niveau": 2,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 120
+  },
+  {
+   "carte": "village-des-neiges",
+   "nom": "Champion des cartes",
+   "sprite": "pnj-vieux-sage",
+   "niveau": 3,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Village des Neiges. Bats-moi et tu auras une carte légendaire !",
+   "argent": 450
+  },
+  {
+   "carte": "bourg-lanterne",
+   "nom": "Joueur de cartes Léon",
+   "sprite": "ecoliere-2",
+   "niveau": 3,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 180
+  },
+  {
+   "carte": "bourg-lanterne",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 4,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Bourg-Lanterne. Bats-moi et tu auras une carte légendaire !",
+   "argent": 600
+  },
+  {
+   "carte": "cite-engrenage",
+   "nom": "Joueur de cartes Jade",
+   "sprite": "pnj-campeur",
+   "niveau": 3,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 180
+  },
+  {
+   "carte": "cite-engrenage",
+   "nom": "Champion des cartes",
+   "sprite": "pnj-vieux-sage",
+   "niveau": 4,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Cité Engrenage. Bats-moi et tu auras une carte légendaire !",
+   "argent": 600
+  },
+  {
+   "carte": "fumebourg",
+   "nom": "Joueur de cartes Basile",
+   "sprite": "pnj-dresseur-d-animones",
+   "niveau": 3,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 180
+  },
+  {
+   "carte": "fumebourg",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 4,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Fumebourg. Bats-moi et tu auras une carte légendaire !",
+   "argent": 600
+  },
+  {
+   "carte": "noirmarais",
+   "nom": "Joueur de cartes Zoé",
+   "sprite": "pnj-joueur-de-ballon",
+   "niveau": 4,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 240
+  },
+  {
+   "carte": "noirmarais",
+   "nom": "Champion des cartes",
+   "sprite": "pnj-vieux-sage",
+   "niveau": 5,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Noirmarais. Bats-moi et tu auras une carte légendaire !",
+   "argent": 750
+  },
+  {
+   "carte": "ronceval",
+   "nom": "Joueur de cartes Gaspard",
+   "sprite": "pnj-petit-dresseur-d-ani",
+   "niveau": 4,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 240
+  },
+  {
+   "carte": "ronceval",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 5,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Ronceval. Bats-moi et tu auras une carte légendaire !",
+   "argent": 750
+  },
+  {
+   "carte": "voltaville",
+   "nom": "Joueur de cartes Lou",
+   "sprite": "ecoliere-2",
+   "niveau": 4,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 240
+  },
+  {
+   "carte": "voltaville",
+   "nom": "Champion des cartes",
+   "sprite": "pnj-vieux-sage",
+   "niveau": 5,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Voltaville. Bats-moi et tu auras une carte légendaire !",
+   "argent": 750
+  },
+  {
+   "carte": "pic-corbeau",
+   "nom": "Joueur de cartes Elio",
+   "sprite": "pnj-campeur",
+   "niveau": 5,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 300
+  },
+  {
+   "carte": "pic-corbeau",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 5,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Pic-Corbeau. Bats-moi et tu auras une carte légendaire !",
+   "argent": 750
+  },
+  {
+   "carte": "minebrune",
+   "nom": "Joueur de cartes Maëlle",
+   "sprite": "pnj-dresseur-d-animones",
+   "niveau": 5,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 300
+  },
+  {
+   "carte": "minebrune",
+   "nom": "Champion des cartes",
+   "sprite": "pnj-vieux-sage",
+   "niveau": 5,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Minebrune. Bats-moi et tu auras une carte légendaire !",
+   "argent": 750
+  },
+  {
+   "carte": "hautebrume",
+   "nom": "Joueur de cartes Anatole",
+   "sprite": "pnj-joueur-de-ballon",
+   "niveau": 5,
+   "texte": "Mes cartes sont prêtes. Et les tiennes ?",
+   "argent": 300
+  },
+  {
+   "carte": "hautebrume",
+   "nom": "Champion des cartes",
+   "sprite": "rival",
+   "niveau": 5,
+   "champion": true,
+   "texte": "Je suis le champion de cartes de Hautebrume. Bats-moi et tu auras une carte légendaire !",
+   "argent": 750
+  }
+ ],
+ "boosters": {
+  "standard": {
+   "prix": 300,
+   "cartes": 5
+  },
+  "elementaire": {
+   "prix": 450,
+   "cartes": 5
+  },
+  "premium": {
+   "prix": 800,
+   "cartes": 5
+  },
+  "brillante": 20,
+  "recompense": 50
+ }
+}

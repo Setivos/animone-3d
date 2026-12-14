@@ -29,6 +29,16 @@ if noms == ['--vallee']:      # la région 1 de monde.json : les cartes du dehor
             if c and c not in noms and os.path.exists(os.path.join(src, 'cartes', c + '.tmj')):
                 noms.append(c); a_voir.append(c)
 
+# les variantes de cartes après un exploit (vivant.json d'Animone 2D : « bourg-trefle-fete » une fois la Ligue gagnée) ;
+# le jeu les charge à la place de la carte (source/vivant.h, carteVariante), elles ne vont pas dans liste.json
+VARIANTES = set()
+try:
+    for v in json.load(open(os.path.join(src, 'vivant.json'), encoding='utf-8')).get('variantes', []):
+        if v.get('carte') in noms and v.get('variante') and os.path.exists(os.path.join(src, 'cartes', v['variante'] + '.tmj')) and v['variante'] not in noms:
+            noms.append(v['variante']); VARIANTES.add(v['variante'])
+except FileNotFoundError:
+    pass
+
 # le sol : un caractère par nom de tuile (le même tableau dans source/carte.h, couleurSol)
 SOL_CAR = {'herbe': '.', 'herbe-fleurie': ',', 'chemin': '=', 'sable': ':', 'eau': '~', 'eau-claire': '~', 'dalles': '#',
            'herbe-foret': 'f', 'pont': 'p', 'terre-foret': 't', 'grotte': 'g', 'cristaux-sol': 'c', 'mer': 'm', 'neige': 'n',
@@ -138,11 +148,11 @@ for nom in noms:
                 try: pnj[-1]['repliques'] = json.loads(p['repliques'])
                 except ValueError: pass
             if p.get('vend'): pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]   # une boutique
-            if p.get('role') in ('ranch', 'pension', 'beaute'): pnj[-1]['role'] = p['role']     # la fermière, la pension (source/vie.h)
+            if p.get('role') in ('ranch', 'pension', 'beaute', 'tour'): pnj[-1]['role'] = p['role']     # la fermière, la pension (source/vie.h)
             if o['name'] in SOIGNE:
                 pnj[-1]['soigne'] = True
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
-        elif o['type'] == 'teleport' and p.get('carte') in noms:
+        elif o['type'] == 'teleport' and (p.get('carte') in noms or str(p.get('carte', '')).startswith('tour-etage-')):   # les étages de la tour : fabriqués par le jeu (source/tour.h)
             passages.append({'x': int(x), 'y': int(y), 'carte': p['carte'], 'vx': p['vx'], 'vy': p['vy']})
             if interieur and p.get('porte'): passages[-1]['porte'] = p['porte']     # la porte dans le mur : y+, y-, x+, x-
             if p.get('terrain'): passages[-1]['terrain'] = int(p['terrain'])        # la porte d'une maison du Village des Joueurs
@@ -159,7 +169,7 @@ for nom in noms:
             d = commun(o, p, {'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
                               'texte': p.get('texte', 'Un combat ?').split('|'), 'equipe': p.get('equipe', ''),
                               'argent': int(p.get('argent', 0) or 0), 'vaincu': p.get('vaincu', 'Bien joué !').split('|')})
-            for k in ('drapeau', 'regard'):
+            for k in ('drapeau', 'regard', 'duo'):      # duo : le nom de son partenaire (combat en duo, multi.h)
                 if p.get(k): d[k] = p[k]
             if p.get('vue'): d['vue'] = int(p['vue'])
             pnj.append(d)
@@ -216,6 +226,13 @@ for nom in noms:
             if p.get('donne'): d['donne'] = p['donne']
             if p.get('terrain'): d['terrain'] = int(p['terrain'])      # l'établi d'un terrain du Village des Joueurs
             pnj.append(d)
+        elif o['type'] in ('minijeu', 'concours'):     # une borne de mini-jeu, le pupitre d'un concours (source/minijeux.h)
+            pnj.append(commun(o, p, {'nom': o['name'] or o['type'], 'x': x, 'y': y,
+                                     o['type']: str(p.get('jeu' if o['type'] == 'minijeu' else 'concours', '') or '')}))
+        elif o['type'] == 'raid':           # le portail du raid du week-end (source/raid.h)
+            pnj.append(commun(o, p, {'nom': o['name'] or 'Portail du raid', 'x': x, 'y': y, 'raid': True}))
+        elif o['type'] == 'missions':       # le tableau des missions du jour (source/succes.h)
+            pnj.append(commun(o, p, {'nom': o['name'] or 'Tableau des missions', 'x': x, 'y': y, 'missions': True}))
         elif o['type'] == 'vitrine':        # une vitrine de collection (source/maison.h)
             pnj.append(commun(o, p, {'nom': o['name'] or 'Vitrine', 'x': x, 'y': y, 'vitrine': p.get('collection', '')}))
         elif o['type'] == 'lumiere':        # une lumière qui s'allume le soir (et dans les grottes)
@@ -244,6 +261,7 @@ for nom in noms:
     if str(props.get('ranch', '')).lower() in ('true', '1'): out['ranch'] = True     # les Animones du ranch s'y promènent (source/vie.h)
     for k in ('meteo', 'meteoDate'):                 # la météo : « pluie », ou « beau:60, pluie:30 » (elle change) ; à certaines dates
         if props.get(k): out[k] = props[k]
+    if props.get('musique'): out['musique'] = props['musique']        # sa propre musique (musiques/<nom>.ogg de l'atelier)
     if props.get('brillants'): out['brillants'] = props['brillants']     # un Animone brillant sur combien (200 par défaut)
     if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]
     elif rencontres:    # ailleurs : quelques-uns des Animones qu'on y rencontre se promènent (4 au plus)
@@ -254,7 +272,7 @@ for nom in noms:
 # la liste de toutes les cartes du jeu (le menu « Voyage rapide » des options s'en sert) : nom, et si c'est un intérieur
 liste = []
 for f in sorted(os.listdir(os.path.join(RACINE, 'contenu', 'cartes'))):
-    if not f.endswith('.json') or f == 'liste.json': continue
+    if not f.endswith('.json') or f == 'liste.json' or f[:-5] in VARIANTES: continue
     c = json.load(open(os.path.join(RACINE, 'contenu', 'cartes', f), encoding='utf-8'))
     liste.append({'id': f[:-5], 'nom': c.get('nom', f[:-5]), 'interieur': bool(c.get('interieur'))})
 open(os.path.join(RACINE, 'contenu', 'cartes', 'liste.json'), 'w', encoding='utf-8').write(json.dumps(liste, ensure_ascii=False, indent=1))

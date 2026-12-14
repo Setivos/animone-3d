@@ -22,7 +22,9 @@ static void commencer(int esp) {
     carteCharger(carte);
     mondeEntrer(carte, C.aDepart ? C.departX : C.L / 2.f, C.aDepart ? C.departZ : C.H / 2.f);
     cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(d, "texte")) if (cJSON_IsString(t)) dire(t->valuestring);
-    P.x = M.x; P.z = M.z; sauvegarder();
+    P.x = M.x; P.z = M.z;
+    ngReprendre();         /* une Nouvelle partie+ : on reprend tout le reste de l'ancienne partie (progression.h) */
+    sauvegarder();
 }
 /* la partie P vient d'être chargée (sauvegarde locale ou du NAS) : on y retourne */
 static void continuerMonde(void) {
@@ -44,6 +46,7 @@ static const char *departs(int i) {
 }
 static void titreMaj(float dt) {
     T.t += dt;
+    if (ETAT == E_TITRE && majTitreMaj(dt)) return;     /* une nouvelle version du jeu (maj.h) */
     if (ETAT == E_TITRE) {
         int n = T.aSauvegarde ? 3 : 2;
         if (IN.haut || IN.gauche) T.sel = (T.sel + n - 1) % n;
@@ -110,6 +113,7 @@ static void titreDessiner2D(void) {
             texteC(lab, ECR_L / 2, yy + 15 * ECH, 30 * ECH, C4(0x2b2236, 1));
         }
         texteC("A ou Entrée : choisir", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
+        majTitreDessiner();          /* la fenêtre de mise à jour (maj.h) */
         return;
     }
     texteC("Choisis ton premier Animone", ECR_L / 2, 26 * ECH, 38 * ECH, C4(0xffffff, 1));

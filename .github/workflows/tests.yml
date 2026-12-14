@@ -1,9 +1,9 @@
 name: Tests (version PC)
 
 # Le scénario « base » joué sur la version PC, dans un écran virtuel (Xvfb + Mesa, OpenGL ES 2 sans carte graphique).
-# Lancé sur chaque pull request, et par « Compiler Animone 3D » avant le .nro et l'APK.
+# Lancé par « Compiler Animone 3D » avant le .nro et l'APK, ou à la main. Plus sur chaque pull request (demande de steve,
+# 2026-12-13 : économiser les minutes de GitHub Actions) : les tests se jouent d'abord sur la version PC, avant la PR.
 on:
-  pull_request:
   workflow_call:
   workflow_dispatch:
 
