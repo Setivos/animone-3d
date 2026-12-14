@@ -66,7 +66,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
   (listes proposées), `carte_nouvelle`, `animone_nouveau` ; `/api/admin/atelier/direct` (`atelier_direct`) : parties, courrier, Maître du jeu
   (météo, événement), codes trésor, tournoi. `formulaire.js` fait un formulaire de n'importe quel JSON (`pageListe`, `pageFichier`) ;
-  onglets à part : `animones.js`, `cartes.js` (vue de dessus, pinceaux), `direct.js`. Pas de page talkie-walkie (steve).
+  onglets à part : `animones.js`, `cartes.js` (pinceaux ; vue 3D `carte3d.js` par défaut, demande de steve 2026-12-14, ou vue de dessus),
+  `direct.js`. Pas de page talkie-walkie (steve). `serveur/formes3d.js` (maths + `formesTriangles`) sert à l'admin et à l'atelier.
+  Hauteurs des cartes : `hauteurNiv` (carte.h) = 30 cm par chiffre au-dessus de 1, jusqu'à 9 ; `carte3d.js` a la même formule.
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).
   `sauvegarder()` envoie au NAS quand `EN_LIGNE`. Scénario `tools/test_pc.sh enligne` (faux joueur `tools/faux_joueur.py`, et une

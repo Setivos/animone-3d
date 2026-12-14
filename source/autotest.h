@@ -1736,6 +1736,20 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 5 && AT.t > .6f) { capture("74c-heros-habille"); ATH.phase = 6; break; }
         if (ATH.phase == 6) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 67: { /* les hauteurs du sol (atelier → Cartes, demande de steve) : chaque chiffre = un cran de 30 cm, plus seulement 0, 1 et 2 */
+        verifier(hauteurNiv(1) == 0 && fabsf(hauteurNiv(2) - .3f) < 1e-4f && fabsf(hauteurNiv(3) - .6f) < 1e-4f && fabsf(hauteurNiv(9) - 2.4f) < 1e-4f && hauteurNiv(0) < 0,
+                 "hauteurs : 1 = le sol, puis 30 cm par cran jusqu'à 9");
+        int cx = -1, cz = -1;
+        for (int z = 2; z < C.H - 2 && cx < 0; z++) for (int x = 2; x < C.L - 2; x++) if (!C.bloque[z][x] && C.niv[z][x] == 1) { cx = x; cz = z; break; }
+        verifier(cx >= 0, "une case libre au sol");
+        if (cx >= 0) {
+            signed char avant = C.niv[cz][cx];
+            C.niv[cz][cx] = 2; verifier(!caseMur(cx, cz, 0), "un cran (30 cm) : une marche qu'on monte à pied");
+            C.niv[cz][cx] = 3; verifier(caseMur(cx, cz, 0) && !caseMur(cx, cz, hauteurNiv(2)), "deux crans d'un coup : une falaise ; depuis une marche, on monte");
+            C.niv[cz][cx] = 6; verifier(fabsf(hauteurSol(cx + .5f, cz + .5f) - 1.5f) < 1e-4f, "le sol d'une case à 6 est à 1,50 m");
+            C.niv[cz][cx] = avant;
+        }
+        suivante(); break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
