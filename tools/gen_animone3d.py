@@ -64,41 +64,56 @@ def lineaire(hexa):
 
 # ---- les formes simples, triangle par triangle (comme cSphere, cTronc, cBoite de source/rendu.h) ----
 class Faces:
-    def __init__(self): self.groupes = {}; self.os = 0   # (lumineux, couleur) -> triangles ; os : l'os des formes en cours
-    def tri(self, a, b, c, col, lum):
-        self.groupes.setdefault((lum, col if lum else None), []).append((a, b, c, col, self.os))
-    def quad(self, a, b, c, d, col, lum): self.tri(a, b, c, col, lum); self.tri(a, c, d, col, lum)
+    """(lumineux, couleur, texture) -> triangles ; os : l'os des formes en cours ; tex, rep : la texture des formes en cours
+    (contenu/textures/<nom>.png, rep = répétitions par mètre ; mêmes coordonnées que cTriUV de source/rendu.h)"""
+    def __init__(self): self.groupes = {}; self.os = 0; self.tex = None; self.rep = 1.0
+    def tri(self, a, b, c, col, lum, uv=None):
+        r = self.rep
+        uv = tuple(x * r for x in uv) if (uv and self.tex) else None
+        self.groupes.setdefault((lum, col if lum else None, self.tex or ''), []).append((a, b, c, col, self.os, uv))
+    def quad(self, a, b, c, d, col, lum, uv=None):
+        self.tri(a, b, c, col, lum, uv and uv[0:6]); self.tri(a, c, d, col, lum, uv and (uv[0], uv[1], uv[4], uv[5], uv[6], uv[7]))
+
+def axes(m):   # les longueurs des axes de la matrice (m4axes de rendu.h)
+    return tuple(math.sqrt(m[4 * k] ** 2 + m[4 * k + 1] ** 2 + m[4 * k + 2] ** 2) for k in range(3))
 
 def sphere(f, m, col, lum, lon=12, lat=8):
     def sp(t, p): return point(m, (math.sin(t) * math.sin(p), math.cos(t), math.sin(t) * math.cos(p)))
+    L = axes(m); tour_, haut = math.pi * (L[0] + L[2]), math.pi * L[1]
     for j in range(lat):
         for i in range(lon):
             t0, t1 = math.pi * j / lat, math.pi * (j + 1) / lat
             p0, p1 = 2 * math.pi * i / lon, 2 * math.pi * (i + 1) / lon
             a, b, d, e = sp(t0, p0), sp(t1, p0), sp(t1, p1), sp(t0, p1)
-            if j > 0: f.tri(a, b, e, col, lum)
-            if j < lat - 1: f.tri(b, d, e, col, lum)
+            u0, u1, v0, v1 = i / lon * tour_, (i + 1) / lon * tour_, j / lat * haut, (j + 1) / lat * haut
+            if j > 0: f.tri(a, b, e, col, lum, (u0, v0, u0, v1, u1, v0))
+            if j < lat - 1: f.tri(b, d, e, col, lum, (u0, v1, u1, v1, u1, v0))
 
 def tronc(f, m, rb, rt, col, lum, seg=10):
+    L = axes(m); tour_, haut = math.pi * (L[0] + L[2]) * max(rb, rt), L[1]
     for i in range(seg):
         a0, a1 = 2 * math.pi * i / seg, 2 * math.pi * (i + 1) / seg
-        b0 = point(m, (math.sin(a0) * rb, -.5, math.cos(a0) * rb)); b1 = point(m, (math.sin(a1) * rb, -.5, math.cos(a1) * rb))
-        h0 = point(m, (math.sin(a0) * rt, .5, math.cos(a0) * rt)); h1 = point(m, (math.sin(a1) * rt, .5, math.cos(a1) * rt))
+        s0, c0, s1, c1 = math.sin(a0), math.cos(a0), math.sin(a1), math.cos(a1)
+        u0, u1 = i / seg * tour_, (i + 1) / seg * tour_
+        b0 = point(m, (s0 * rb, -.5, c0 * rb)); b1 = point(m, (s1 * rb, -.5, c1 * rb))
+        h0 = point(m, (s0 * rt, .5, c0 * rt)); h1 = point(m, (s1 * rt, .5, c1 * rt))
         cb, ch = point(m, (0, -.5, 0)), point(m, (0, .5, 0))
-        if rt > 0: f.quad(b0, b1, h1, h0, col, lum)
-        else: f.tri(b0, b1, ch, col, lum)
-        f.tri(cb, b1, b0, col, lum)
-        if rt > 0: f.tri(ch, h0, h1, col, lum)
+        if rt > 0: f.quad(b0, b1, h1, h0, col, lum, (u0, haut, u1, haut, u1, 0, u0, 0))
+        else: f.tri(b0, b1, ch, col, lum, (u0, haut, u1, haut, (u0 + u1) / 2, 0))
+        f.tri(cb, b1, b0, col, lum, (0, 0, s1 * rb * L[0], c1 * rb * L[2], s0 * rb * L[0], c0 * rb * L[2]))
+        if rt > 0: f.tri(ch, h0, h1, col, lum, (0, 0, s0 * rt * L[0], c0 * rt * L[2], s1 * rt * L[0], c1 * rt * L[2]))
 
 def tour(f, m, profil, col, lum, lon=12):
     """une forme de révolution (une goutte, une poire) : profil = [[y, r], ...] du bas (y = -1) vers le haut (y = 1),
     r = rayon (1 = la taille de la forme en x et en z)"""
     anneaux = [[point(m, (math.sin(2 * math.pi * i / lon) * r, y, math.cos(2 * math.pi * i / lon) * r)) for i in range(lon)] for y, r in profil]
-    for a, b, (_, ra), (_, rb) in zip(anneaux, anneaux[1:], profil, profil[1:]):
+    L = axes(m); tour_ = math.pi * (L[0] + L[2]) * max(r for _, r in profil)
+    for a, b, (ya, ra), (yb, rb) in zip(anneaux, anneaux[1:], profil, profil[1:]):
+        va, vb = (1 - ya) * L[1], (1 - yb) * L[1]
         for i in range(lon):
-            j = (i + 1) % lon
-            if ra > 1e-4: f.tri(a[i], a[j], b[j] if rb > 1e-4 else b[0], col, lum)
-            if rb > 1e-4: f.tri(a[i], b[j], b[i], col, lum)
+            j = (i + 1) % lon; u0, u1 = i / lon * tour_, (i + 1) / lon * tour_
+            if ra > 1e-4: f.tri(a[i], a[j], b[j] if rb > 1e-4 else b[0], col, lum, (u0, va, u1, va, u1, vb))
+            if rb > 1e-4: f.tri(a[i], b[j], b[i], col, lum, (u0, va, u1, vb, u0, vb))
     if profil[0][1] > 1e-4:                                            # un fond plat en bas, et en haut
         c = point(m, (0, profil[0][0], 0))
         for i in range(lon): f.tri(c, anneaux[0][(i + 1) % lon], anneaux[0][i], col, lum)
@@ -108,9 +123,18 @@ def tour(f, m, profil, col, lum, lon=12):
 
 def boite(f, m, col, lum):
     p = [point(m, (1 if i & 1 else -1, 1 if i & 2 else -1, 1 if i & 4 else -1)) for i in range(8)]
-    f.quad(p[4], p[5], p[7], p[6], col, lum); f.quad(p[1], p[0], p[2], p[3], col, lum)
-    f.quad(p[5], p[1], p[3], p[7], col, lum); f.quad(p[0], p[4], p[6], p[2], col, lum)
-    f.quad(p[6], p[7], p[3], p[2], col, lum); f.quad(p[0], p[1], p[5], p[4], col, lum)
+    X, Y, Z = (2 * x for x in axes(m))
+    f.quad(p[4], p[5], p[7], p[6], col, lum, (0, Y, X, Y, X, 0, 0, 0)); f.quad(p[1], p[0], p[2], p[3], col, lum, (0, Y, X, Y, X, 0, 0, 0))
+    f.quad(p[5], p[1], p[3], p[7], col, lum, (0, Y, Z, Y, Z, 0, 0, 0)); f.quad(p[0], p[4], p[6], p[2], col, lum, (0, Y, Z, Y, Z, 0, 0, 0))
+    f.quad(p[6], p[7], p[3], p[2], col, lum, (0, Z, X, Z, X, 0, 0, 0)); f.quad(p[0], p[1], p[5], p[4], col, lum, (0, 0, X, 0, X, Z, 0, Z))
+
+def prisme(f, m, col, lum):   # cPrisme de rendu.h
+    a, b, h = point(m, (-1, -1, 1)), point(m, (1, -1, 1)), point(m, (0, 1, 1))
+    a2, b2, h2 = point(m, (-1, -1, -1)), point(m, (1, -1, -1)), point(m, (0, 1, -1))
+    X, Y, Z = (2 * x for x in axes(m)); P = math.dist(h, a)
+    f.tri(a, b, h, col, lum, (0, Y, X, Y, X / 2, 0)); f.tri(b2, a2, h2, col, lum, (0, Y, X, Y, X / 2, 0))
+    f.quad(a2, a, h, h2, col, lum, (0, P, Z, P, Z, 0, 0, 0)); f.quad(b, b2, h2, h, col, lum, (0, P, Z, P, Z, 0, 0, 0))
+    f.quad(a, a2, b2, b, col, lum, (0, 0, Z, 0, Z, X, 0, X))
 
 # les niveaux de détail (cahier des charges) : LOD 0 combat et Animopédia, LOD 1 sur la carte, LOD 2 de loin
 LODS = [{'lon': 12, 'lat': 8, 'seg': 10}, {'lon': 8, 'lat': 6, 'seg': 7}, {'lon': 5, 'lat': 3, 'seg': 5}]
@@ -141,9 +165,11 @@ def formes(modele, sq=None, lod=0, L=None):
             m = transfo(p, r, taille)
             L2 = DETAIL[s['detail']](L, lod) if s.get('detail') in DETAIL else L
             if sq: f.os = sq['os_de'](p, s.get('os'))
+            f.tex = s.get('texture') or None; f.rep = float(s.get('rep') or 1)
             if forme == 'cone': tronc(f, m, 1, 0, col, lum, L2['seg'])
             elif forme == 'cylindre': tronc(f, m, 1, 1, col, lum, L2['seg'])
             elif forme == 'boite': boite(f, m, col, lum)
+            elif forme == 'prisme': prisme(f, m, col, lum)
             elif forme == 'tour' and s.get('profil'): tour(f, m, s['profil'], col, lum, L2['lon'] + 2)
             else: sphere(f, m, col, lum, L2['lon'], L2['lat'])
     return f
@@ -308,7 +334,7 @@ def quat(rdeg):
 
 # ---- écrire le .glb ----
 class Ecrivain:
-    def __init__(self): self.binaire = bytearray(); self.vues = []; self.accesseurs = []
+    def __init__(self): self.binaire = bytearray(); self.vues = []; self.accesseurs = []; self.extra = {}
     def vue(self, donnees, cible=None):
         while len(self.binaire) % 4: self.binaire.append(0)
         v = {'buffer': 0, 'byteOffset': len(self.binaire), 'byteLength': len(donnees)}
@@ -316,7 +342,7 @@ class Ecrivain:
         self.vues.append(v); self.binaire.extend(donnees)
         return len(self.vues) - 1
     def acces(self, valeurs, type_, fmt='f', comp=5126, cible=34962, minmax=False):
-        n = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[type_]
+        n = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[type_]
         plat = [x for v in valeurs for x in (v if n > 1 else [v])]
         a = {'bufferView': self.vue(struct.pack('<%d%s' % (len(plat), fmt), *plat), cible), 'componentType': comp,
              'count': len(valeurs), 'type': type_}
@@ -328,6 +354,7 @@ class Ecrivain:
     def fichier(self, doc):
         while len(self.binaire) % 4: self.binaire.append(0)
         doc.update({'accessors': self.accesseurs, 'bufferViews': self.vues, 'buffers': [{'byteLength': len(self.binaire)}]})
+        doc.update(self.extra)
         js = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
         js += b' ' * ((4 - len(js) % 4) % 4)
         total = 12 + 8 + len(js) + 8 + len(self.binaire)
@@ -373,17 +400,20 @@ def primitives(E, faces, sq, materiaux):
     """des sommets partagés (indices), sans normales : le jeu calcule la normale de chaque face (rendu à facettes) ;
     couleurs en octets : le fichier est environ 6 fois plus petit qu'avec un sommet par coin de triangle"""
     prims = []
-    for (lum, couleurLum), tris in sorted(faces.groupes.items(), key=lambda kv: (kv[0][0], kv[0][1] or '')):
-        pos, col, jts, ind, vus = [], [], [], [], {}
-        for a, b, c, h, o in tris:
-            for p in (a, b, c):
-                k = (round(p[0], 4), round(p[1], 4), round(p[2], 4), h, o)
+    for (lum, couleurLum, tex), tris in sorted(faces.groupes.items(), key=lambda kv: (kv[0][0], kv[0][1] or '', kv[0][2])):
+        pos, col, jts, ind, uvs, vus = [], [], [], [], [], {}
+        for a, b, c, h, o, uv in tris:
+            for i, p in enumerate((a, b, c)):
+                t = (round(uv[2 * i], 4), round(uv[2 * i + 1], 4)) if tex and uv else None
+                k = (round(p[0], 4), round(p[1], 4), round(p[2], 4), h, o, t)
                 if k not in vus:
                     vus[k] = len(pos); pos.append(p); lc = lineaire(h)
                     col.append(tuple(min(255, round(x * 255)) for x in lc) + (255,)); jts.append((o, 0, 0, 0))
+                    if tex: uvs.append(t or (0, 0))
                 ind.append(vus[k])
         attr = {'POSITION': E.acces(pos, 'VEC3', minmax=True), 'COLOR_0': E.acces(col, 'VEC4', 'B', 5121)}
         E.accesseurs[-1]['normalized'] = True
+        if tex: attr['TEXCOORD_0'] = E.acces(uvs, 'VEC2')
         if sq:   # chaque sommet suit un seul os (les formes sont rigides)
             attr['JOINTS_0'] = E.acces(jts, 'VEC4', 'B', 5121)
             attr['WEIGHTS_0'] = E.acces([(255, 0, 0, 0)] * len(jts), 'VEC4', 'B', 5121)
@@ -391,6 +421,14 @@ def primitives(E, faces, sq, materiaux):
         grand = len(pos) > 65535
         indices = E.acces(ind, 'SCALAR', 'I' if grand else 'H', 5125 if grand else 5123, cible=34963)
         mat = {'name': 'corps', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .8}}
+        if tex:   # la texture reste à côté : contenu/textures/<nom>.png (le jeu la cherche par rapport au .glb)
+            if 'images' not in E.extra: E.extra.update(images=[], textures=[], samplers=[{'magFilter': 9728, 'minFilter': 9728}])
+            uri = '../textures/%s.png' % tex
+            if not any(im['uri'] == uri for im in E.extra['images']):
+                E.extra['images'].append({'uri': uri}); E.extra['textures'].append({'source': len(E.extra['images']) - 1, 'sampler': 0})
+            ti = [im['uri'] for im in E.extra['images']].index(uri)
+            mat = {'name': 'texture-' + tex, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .8,
+                                                                     'baseColorTexture': {'index': ti}}}
         if lum: mat = dict(mat, name='lumineux', emissiveFactor=list(lineaire(couleurLum)))
         if mat not in materiaux: materiaux.append(mat)
         prims.append({'attributes': attr, 'indices': indices, 'material': materiaux.index(mat), 'mode': 4})

@@ -133,6 +133,7 @@ static int apFormes(Constr *c, cJSON *formes, int k, const Look *l, int jambe) {
     cJSON *f; int n = 0;
     cJSON_ArrayForEach(f, formes) {
         if (cJSON_IsTrue(cJSON_GetObjectItem(f, "jambe")) != jambe) continue;
+        texForme(f);
         const char *forme = jstr(f, "forme", "boite");
         V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
         V3 col = apCouleur(jstr(f, "couleur", "#888888"), k, l); float lum = (float)jnum(f, "lum", 0);
@@ -148,6 +149,7 @@ static int apFormes(Constr *c, cJSON *formes, int k, const Look *l, int jambe) {
             n++;
         }
     }
+    texFin();
     return n;
 }
 static void persoConstruire(const Look *l, Mesh *corps, Mesh *jambe) {

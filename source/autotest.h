@@ -557,8 +557,8 @@ static int autotestMaj(float dt) {
             int t = glbLireModele(nom, &g);
             /* même nombre de triangles, même boîte englobante, mêmes couleurs (à l'arrondi sRGB près) */
             float bf[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, bg[6] = {1e9, 1e9, 1e9, -1e9, -1e9, -1e9}, cf = 0, cg = 0;
-            for (int k = 0; k < f.n; k++) for (int a = 0; a < 3; a++) { bf[a] = fminf(bf[a], f.v[k * 10 + a]); bf[a + 3] = fmaxf(bf[a + 3], f.v[k * 10 + a]); cf += f.v[k * 10 + 6 + a] + f.v[k * 10 + 9]; }
-            for (int k = 0; k < g.n; k++) for (int a = 0; a < 3; a++) { bg[a] = fminf(bg[a], g.v[k * 10 + a]); bg[a + 3] = fmaxf(bg[a + 3], g.v[k * 10 + a]); cg += g.v[k * 10 + 6 + a] + g.v[k * 10 + 9]; }
+            for (int k = 0; k < f.n; k++) for (int a = 0; a < 3; a++) { bf[a] = fminf(bf[a], f.v[k * VF + a]); bf[a + 3] = fmaxf(bf[a + 3], f.v[k * VF + a]); cf += f.v[k * VF + 6 + a] + f.v[k * VF + 9]; }
+            for (int k = 0; k < g.n; k++) for (int a = 0; a < 3; a++) { bg[a] = fminf(bg[a], g.v[k * VF + a]); bg[a + 3] = fmaxf(bg[a + 3], g.v[k * VF + a]); cg += g.v[k * VF + 6 + a] + g.v[k * VF + 9]; }
             int ok = f.n > 0 && f.n == g.n && t * 3 == g.n && fabsf(cf - cg) < 0.01f * f.n;
             for (int a = 0; a < 6; a++) ok &= fabsf(bf[a] - bg[a]) < 1e-3f;
             if (!ok) SDL_Log("[test] %s : formes %d sommets, .glb %d sommets", ESP[i].id, f.n, g.n);
@@ -1513,7 +1513,7 @@ static int autotestMaj(float dt) {
               for (size_t i = 0; i < sizeof MOBILIER_SORTES / sizeof *MOBILIER_SORTES; i++) {
                   Constr a = {0}, b = {0}; mobilier(&a, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3);
                   MEUBLES_C = 1; mobilier(&b, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3); MEUBLES_C = 0;
-                  int d = a.n != b.n; for (int k = 0; !d && k < a.n * 10; k++) d = fabsf(a.v[k] - b.v[k]) > 2e-3f;
+                  int d = a.n != b.n; for (int k = 0; !d && k < a.n * VF; k++) d = fabsf(a.v[k] - b.v[k]) > 2e-3f;
                   if (d) { diff++; SDL_Log("[test] meuble différent de decors.h : %s (%d / %d sommets)", MOBILIER_SORTES[i], a.n, b.n); }
                   free(a.v); free(b.v); }
               verifier(!manque && !diff, "les meubles de meubles3d.json : tous là, comme dans decors.h"); }
@@ -1524,7 +1524,7 @@ static int autotestMaj(float dt) {
                   const char *nom = jstr(d, "nom", ""); int x = 7, y = 5; nd++;
                   Constr a = {0}, b = {0}; decorEssai(&a, nom, x, y); DECORS_C = 1; decorEssai(&b, nom, x, y); DECORS_C = 0;
                   int dd = a.n != b.n;
-                  if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * 10; k++) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f;
+                  if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * VF; k++) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f;
                   if (dd) { diff++; SDL_Log("[test] décor différent du dessin en C : %s (%d / %d sommets)", nom, a.n, b.n); }
                   free(a.v); free(b.v); }
               C.L = L0; C.H = H0; C.interieur = in0;

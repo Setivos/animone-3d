@@ -4,7 +4,7 @@
    les place selon la pose de l'animation (32 os au plus).
    Les animations viennent du .glb lui-même, puis de squelettes3d/<famille>.glb (le nom de skins[0]) : elles sont
    reliées aux os par leur nom, pour servir à tous les Animones d'une famille.
-   Pas encore lus : textures, niveaux de détail (prochaines étapes du lot 1). Voir tools/gen_animone3d.py. */
+   Textures : baseColorTexture + TEXCOORD_n (image dans le .glb ou à côté), rangées dans l'atlas de textures.h. Voir tools/gen_animone3d.py. */
 #pragma once
 #include "cJSON.h"
 
@@ -14,7 +14,7 @@ typedef struct { int os, chemin, n, marche; float *temps, *val; } Canal;        
 typedef struct { char nom[32]; float duree; int boucle, ncanaux; Canal *canaux; } Anim;
 #define LOD_MAX 3
 typedef struct {
-    Mesh mesh; int peau;            /* peau : le maillage suit les os (18 flottants par sommet) */
+    Mesh mesh; int peau;            /* peau : le maillage suit les os (VFOS flottants par sommet) */
     Mesh lod[LOD_MAX - 1]; int nlod; int trianglesLod[LOD_MAX];   /* niveaux de détail 1 et 2 (MSFT_lod) */
     Os os[OS_MAX]; int nos;
     Anim *anims; int nanims;
@@ -36,7 +36,8 @@ typedef struct {
     const unsigned char *bin; size_t nbin;
     int triangles, peau;            /* peau : le nœud qui porte skins[0], sinon -1 */
     int lodDe;                      /* le nœud qui a l'extension MSFT_lod, sinon -1 */
-    float *v; int n, cap;           /* les sommets lus, 18 flottants chacun */
+    float *v; int n, cap;           /* les sommets lus, VFOS flottants chacun */
+    char nom[96];                   /* le fichier (pour les textures : leur chemin, leur clé) */
     char erreur[120];
 } Glb;
 
@@ -102,11 +103,38 @@ static M4 glbLocale(cJSON *n) {
     return trsMatrice(t, q, s);
 }
 
-static void glbSommet(Glb *g, V3 p, V3 n, V3 c, float lum, const float j[4], const float w[4]) {
-    if (g->n == g->cap) { g->cap = g->cap ? g->cap * 2 : 1024; g->v = (float *)realloc(g->v, sizeof(float) * 18 * g->cap); }
-    float *d = g->v + (size_t)g->n++ * 18;
+static void glbSommet(Glb *g, V3 p, V3 n, V3 c, float lum, float u, float v, float tex, const float j[4], const float w[4]) {
+    if (g->n == g->cap) { g->cap = g->cap ? g->cap * 2 : 1024; g->v = (float *)realloc(g->v, sizeof(float) * VFOS * g->cap); }
+    float *d = g->v + (size_t)g->n++ * VFOS;
     d[0] = p.x; d[1] = p.y; d[2] = p.z; d[3] = n.x; d[4] = n.y; d[5] = n.z; d[6] = c.x; d[7] = c.y; d[8] = c.z; d[9] = lum;
-    for (int k = 0; k < 4; k++) { d[10 + k] = j[k]; d[14 + k] = w[k]; }
+    d[10] = u; d[11] = v; d[12] = tex;
+    for (int k = 0; k < 4; k++) { d[13 + k] = j[k]; d[17 + k] = w[k]; }
+}
+/* la texture d'un matériau (baseColorTexture) : son image, dans le .glb (bufferView) ou à côté (uri, relative au .glb) ;
+   renvoie sa case dans l'atlas (textures.h), −1 sans texture ; *uvSet : le TEXCOORD_n à lire */
+static int glbTexture(Glb *g, cJSON *mat, int *uvSet) {
+    cJSON *bt = cJSON_GetObjectItem(cJSON_GetObjectItem(mat, "pbrMetallicRoughness"), "baseColorTexture");
+    if (!bt) return -1;
+    *uvSet = glbEntier(bt, "texCoord", 0);
+    cJSON *tx = glbItem(cJSON_GetObjectItem(g->doc, "textures"), glbEntier(bt, "index", -1));
+    int si = glbEntier(tx, "source", -1);
+    cJSON *im = glbItem(cJSON_GetObjectItem(g->doc, "images"), si);
+    if (!im) return -1;
+    const char *uri = cJSON_GetStringValue(cJSON_GetObjectItem(im, "uri"));
+    if (uri && strncmp(uri, "data:", 5)) {                     /* un fichier : chemin relatif au .glb, « ../ » compris */
+        char ch[160]; snprintf(ch, sizeof ch, "%s", g->nom);
+        char *b = strrchr(ch, '/'); if (b) b[1] = 0; else ch[0] = 0;
+        while (!strncmp(uri, "../", 3)) { uri += 3; size_t l = strlen(ch); if (l) { ch[l - 1] = 0; b = strrchr(ch, '/'); if (b) b[1] = 0; else ch[0] = 0; } }
+        if (!strncmp(uri, "./", 2)) uri += 2;
+        snprintf(ch + strlen(ch), sizeof ch - strlen(ch), "%s", uri);
+        return texTuile(ch);
+    }
+    cJSON *vue = glbItem(cJSON_GetObjectItem(g->doc, "bufferViews"), glbEntier(im, "bufferView", -1));
+    if (!vue) return -1;
+    size_t debut = (size_t)glbEntier(vue, "byteOffset", 0), n = (size_t)glbEntier(vue, "byteLength", 0);
+    if (debut + n > g->nbin) return -1;
+    char cle[128]; snprintf(cle, sizeof cle, "%s#%d", g->nom, si);
+    return texTuilePNG(cle, g->bin + debut, n);
 }
 
 /* une primitive (des triangles), transformée par m ; avecPeau : sommets en pose de repos, avec leurs os */
@@ -128,6 +156,8 @@ static int glbPrimitive(Glb *g, cJSON *prim, M4 m, int avecPeau) {
     cJSON *mat = glbItem(cJSON_GetObjectItem(g->doc, "materials"), glbEntier(prim, "material", -1));
     cJSON *bcf = cJSON_GetObjectItem(cJSON_GetObjectItem(mat, "pbrMetallicRoughness"), "baseColorFactor");
     V3 base = v3(glbNombre(bcf, 0, 1), glbNombre(bcf, 1, 1), glbNombre(bcf, 2, 1));
+    int uvSet = 0, tex = glbTexture(g, mat, &uvSet); Acces uvs; char nuv[16]; snprintf(nuv, sizeof nuv, "TEXCOORD_%d", uvSet);
+    if (tex >= 0 && !(cJSON_GetObjectItem(attr, nuv) && glbAcces(g, glbEntier(attr, nuv, -1), &uvs) && uvs.k == 2 && uvs.n == pos.n)) { tex = -1; g->erreur[0] = 0; }
     cJSON *em = cJSON_GetObjectItem(mat, "emissiveFactor");
     float lum = fmaxf(glbNombre(em, 0, 0), fmaxf(glbNombre(em, 1, 0), glbNombre(em, 2, 0))) > 0.01f ? 1.f : 0.f;
     /* les normales suivent l'inverse transposée (à un facteur près : les cofacteurs) */
@@ -153,7 +183,8 @@ static int glbPrimitive(Glb *g, cJSON *prim, M4 m, int avecPeau) {
                 j[c] = glbLire(&jts, id[k], c); w[c] = glbLire(&pds, id[k], c);
                 if (j[c] < 0 || j[c] >= OS_MAX) { j[c] = 0; w[c] = 0; }
             }
-            glbSommet(g, p[k], n, v3(versSRGB(lin.x), versSRGB(lin.y), versSRGB(lin.z)), lum, j, w);
+            float u = tex >= 0 ? glbLire(&uvs, id[k], 0) : 0, v = tex >= 0 ? glbLire(&uvs, id[k], 1) : 0;
+            glbSommet(g, p[k], n, v3(versSRGB(lin.x), versSRGB(lin.y), versSRGB(lin.z)), lum, u, v, (float)tex, j, w);
         }
     }
     g->triangles += nt;
@@ -174,7 +205,7 @@ static int glbNoeud(Glb *g, int idx, M4 parent, int profondeur) {
 
 /* ouvre un .glb : en-tête, JSON, binaire ; renvoie le fichier, à rendre avec glbFermer */
 static unsigned char *glbOuvrir(const char *nom, Glb *g) {
-    memset(g, 0, sizeof *g); g->peau = -1; g->lodDe = -1;
+    memset(g, 0, sizeof *g); g->peau = -1; g->lodDe = -1; snprintf(g->nom, sizeof g->nom, "%s", nom);
     size_t n = 0; unsigned char *f = (unsigned char *)lireContenu(nom, &n);
     if (!f) { glbErreur(g, "fichier absent"); return NULL; }
     Uint32 h[5] = {0};
@@ -211,7 +242,7 @@ static int glbLireModele(const char *nom, Constr *c) {
     Glb g; unsigned char *f = glbOuvrir(nom, &g);
     if (f && !g.erreur[0]) glbScene(&g);
     if (g.erreur[0]) { if (f) SDL_Log("modèle %s : %s", nom, g.erreur); glbFermer(&g, f); return 0; }
-    for (int i = 0; i < g.n; i++) { float *d = g.v + (size_t)i * 18; cPoint(c, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9]); }
+    for (int i = 0; i < g.n; i++) { float *d = g.v + (size_t)i * VFOS; cPointT(c, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
     int t = g.triangles; glbFermer(&g, f);
     return t;
 }
@@ -287,12 +318,12 @@ static void glbAnims(Glb *g, Modele *m) {
     }
 }
 
-/* les sommets lus vers la carte graphique : 18 flottants avec peau, sinon le format à 10 flottants de rendu.h */
+/* les sommets lus vers la carte graphique : VFOS flottants avec peau, sinon le format à VF flottants de rendu.h */
 static Mesh glbEnvoyer(Glb *g, int peau) {
     Mesh m = {0, g->n};
-    if (!peau) for (int i = 0; i < g->n; i++) memmove(g->v + (size_t)i * 10, g->v + (size_t)i * 18, sizeof(float) * 10);
+    if (!peau) for (int i = 0; i < g->n; i++) memmove(g->v + (size_t)i * VF, g->v + (size_t)i * VFOS, sizeof(float) * VF);
     glGenBuffers(1, &m.vbo); glBindBuffer(GL_ARRAY_BUFFER, m.vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * (peau ? 18 : 10) * g->n, g->v, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * (peau ? VFOS : VF) * g->n, g->v, GL_STATIC_DRAW);
     return m;
 }
 /* lit contenu/<nom> ; renvoie le nombre de triangles, 0 si le fichier manque ou n'est pas lisible */
