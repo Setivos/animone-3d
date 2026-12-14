@@ -565,6 +565,132 @@ def modele_remettre(i):
     return {'ok': 1}
 
 
+# ---------------------------------------------------------------- l'atelier 3D (http://<nas>:8886/atelier, choix de steve : réécrit pour la 3D)
+# Les pages sont dans atelier3d/ (à côté de ce serveur) ; on y entre avec le mot de passe de la page d'admin.
+# Chaque fichier de contenu changé ici est gardé d'abord dans donnees/historique/ (20 versions par fichier),
+# et, comme tout fichier changé sur le NAS, une nouvelle Release ne l'écrase pas.
+ATELIER_DIR = os.path.join(APP_DIR, 'atelier3d')
+HISTO_GARDE = 20
+
+
+def _histo_dossier(rel):
+    return os.path.join(DONNEES, 'historique', *rel.split('/'))
+
+
+def atelier_lire(rel):
+    rel, p = chemin_contenu(rel)
+    try:
+        data = open(p, 'rb').read()
+    except OSError:
+        raise MajErreur('Fichier introuvable : %s' % rel)
+    return {'chemin': rel, 'version': hashlib.sha1(data).hexdigest()[:12], 'donnees': json.loads(data.decode('utf-8')) if rel.endswith('.json') else None}
+
+
+def atelier_ecrire(rel, donnees, version=None, quoi=''):
+    """Écrit un fichier JSON du contenu (en gardant l'ancien dans l'historique). version : celle qu'on a lue (sinon conflit)."""
+    rel, p = chemin_contenu(rel)
+    if not rel.endswith('.json'):
+        raise MajErreur('Seuls les fichiers JSON se changent ici.')
+    ancien = b''
+    if os.path.exists(p):
+        ancien = open(p, 'rb').read()
+        if version and hashlib.sha1(ancien).hexdigest()[:12] != version:
+            raise MajErreur('Ce fichier a changé depuis que vous l\'avez ouvert (autre onglet ?). Rechargez la page.')
+    data = json.dumps(donnees, ensure_ascii=False, indent=1).encode('utf-8')
+    if ancien:
+        d = _histo_dossier(rel); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, '%d.json' % int(time.time() * 1000)), 'wb') as f:
+            f.write(ancien)
+        vieux = sorted(os.listdir(d))
+        for v in vieux[:-HISTO_GARDE]:
+            try:
+                os.remove(os.path.join(d, v))
+            except OSError:
+                pass
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p + '.tmp', 'wb') as f:
+        f.write(data)
+    os.replace(p + '.tmp', p)
+    journal('Atelier : %s %s' % (rel, quoi or 'changé'))
+    return {'ok': 1, 'version': hashlib.sha1(data).hexdigest()[:12]}
+
+
+def atelier_historique(rel):
+    rel, _ = chemin_contenu(rel); d = _histo_dossier(rel)
+    try:
+        l = sorted((f for f in os.listdir(d) if f.endswith('.json')), reverse=True)
+    except OSError:
+        l = []
+    return {'versions': [{'t': int(f[:-5]) // 1000, 'id': f[:-5], 'taille': os.path.getsize(os.path.join(d, f))} for f in l]}
+
+
+def atelier_restaurer(rel, vid):
+    rel, _ = chemin_contenu(rel)
+    if not re.fullmatch(r'\d{10,16}', str(vid)):
+        raise MajErreur('Version inconnue.')
+    try:
+        donnees = json.load(open(os.path.join(_histo_dossier(rel), '%s.json' % vid), encoding='utf-8'))
+    except (OSError, ValueError):
+        raise MajErreur('Version introuvable.')
+    return atelier_ecrire(rel, donnees, quoi='remis comme le %s' % time.strftime('%d/%m %H:%M', time.localtime(int(vid) // 1000)))
+
+
+def atelier_index():
+    """Ce que l'atelier propose dans ses listes : ids des Animones, attaques, objets, cartes, types…"""
+    def lj(rel, defaut):
+        try:
+            return json.load(open(os.path.join(RACINE, *rel.split('/')), encoding='utf-8'))
+        except (OSError, ValueError):
+            return defaut
+    anim = []
+    for i in lj('animones/liste.json', []):
+        j = lj('animones/%s.json' % i, {})
+        anim.append({'id': i, 'nom': j.get('nom', i), 'numero': j.get('numero', 0), 'types': j.get('types', [])})
+    obj = lj('objets.json', {}).get('objets', [])
+    return {'animones': anim, 'attaques': [{'id': a.get('id'), 'nom': a.get('nom'), 'type': a.get('type')} for a in lj('attaques.json', [])],
+            'objets': [{'id': o.get('id'), 'nom': o.get('nom'), 'type': o.get('type')} for o in obj],
+            'cartes': [c if isinstance(c, dict) else {'id': c} for c in lj('cartes/liste.json', [])],
+            'types': [t.get('id') if isinstance(t, dict) else t for t in lj('types.json', {}).get('types', [])],
+            'typesCouleurs': {t.get('id'): t.get('couleur') for t in lj('types.json', {}).get('types', []) if isinstance(t, dict)},
+            'quetes': [q.get('id') for q in lj('quetes.json', {}).get('quetes', [])],
+            'fichiers': sorted(r for r in fichiers() if r.endswith('.json') and '/' not in r)}
+
+
+def atelier_api(quoi, d):
+    if quoi == 'index':
+        return atelier_index()
+    if quoi == 'lire':
+        return atelier_lire(d.get('chemin'))
+    if quoi == 'ecrire':
+        return atelier_ecrire(d.get('chemin'), d.get('donnees'), d.get('version'), str(d.get('quoi', ''))[:80])
+    if quoi == 'historique':
+        return atelier_historique(d.get('chemin'))
+    if quoi == 'restaurer':
+        return atelier_restaurer(d.get('chemin'), d.get('id'))
+    if quoi == 'release':          # « remettre comme dans la Release »
+        contenu_restaurer(d.get('chemin')); return {'ok': 1}
+    if quoi == 'animone_nouveau':
+        return animone_nouveau(d)
+    raise MajErreur('introuvable')
+
+
+def animone_nouveau(d):
+    """Un nouvel Animone : sa fiche (copiée d'un autre pour la recette), ajouté à animones/liste.json, puis son .glb."""
+    i = str(d.get('id', '')).strip().lower()
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,30}', i):
+        raise MajErreur('Identifiant : des lettres sans accent, des chiffres et des tirets.')
+    if os.path.exists(os.path.join(RACINE, 'animones', i + '.json')):
+        raise MajErreur('Cet identifiant existe déjà.')
+    base = json.load(open(os.path.join(RACINE, 'animones', _modele_id(d.get('depuis')) + '.json'), encoding='utf-8'))
+    liste = json.load(open(os.path.join(RACINE, 'animones', 'liste.json'), encoding='utf-8'))
+    n = max([0] + [json.load(open(os.path.join(RACINE, 'animones', x + '.json'), encoding='utf-8')).get('numero', 0) for x in liste]) + 1
+    base.update({'id': i, 'nom': str(d.get('nom') or i)[:40], 'numero': n, 'genere': False, 'evolution': None})
+    atelier_ecrire('animones/%s.json' % i, base, quoi='créé')
+    atelier_ecrire('animones/liste.json', liste + [i], quoi='+ ' + i)
+    _gen_animone3d().generer(i)
+    return {'ok': 1, 'id': i}
+
+
 def admin_etat():
     r = maj_reglages(); fs = contenu_liste()
     compte = collections.Counter(f['etat'] for f in fs)
@@ -3171,6 +3297,15 @@ class Requete(BaseHTTPRequestHandler):
             return
         if chemin == '/maj':
             return self._envoie(page_maj().encode(), 'text/html; charset=utf-8')
+        if chemin in ('/atelier', '/atelier/') or chemin.startswith('/atelier/'):     # l'atelier 3D (atelier3d/)
+            nom = chemin[9:] or 'index.html'
+            if not re.fullmatch(r'[a-z0-9_-]+\.(html|js|css)', nom):
+                return self._envoie(b'introuvable', 'text/plain', 404)
+            try:
+                with open(os.path.join(ATELIER_DIR, nom), 'rb') as f:
+                    return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
+            except OSError:
+                return self._envoie(b'introuvable', 'text/plain', 404)
         if chemin == '/admin/modeles3d.js':          # l'éditeur des modèles 3D de la page d'admin
             try:
                 with open(os.path.join(APP_DIR, 'modeles3d.js'), 'rb') as f:
@@ -3257,6 +3392,8 @@ class Requete(BaseHTTPRequestHandler):
                     return self._json(vocal_admin(d) if quoi == 'vocal' else multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi.startswith('atelier/'):          # l'atelier 3D
+                return self._json(atelier_api(quoi[8:], d))
             if quoi == 'modeles':                    # l'éditeur des modèles 3D
                 return self._json({'animones': modeles_liste(), 'formes': MOD_FORMES, 'os': MOD_OS, 'familles': MOD_FAMILLES})
             if quoi == 'modele':

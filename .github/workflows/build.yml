@@ -102,6 +102,7 @@ jobs:
         run: |
           mkdir -p paquet/animone3d
           cp serveur/serveur3d.py serveur/admin.html serveur/modeles3d.js serveur/docker-compose.yml tools/gen_animone3d.py paquet/animone3d/
+          cp -r serveur/atelier3d paquet/animone3d/atelier3d
           cp -r contenu paquet/animone3d/contenu
           N=${{ github.run_number }}
           printf '{"build": %s}\n' "$N" > paquet/animone3d/contenu/version.json
