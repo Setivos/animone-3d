@@ -1,0 +1,356 @@
+{
+ "_aide": "Les meubles des maisons et des intérieurs, en formes simples (page d'admin du NAS → Meubles 3D). Formes : boite (taille = demi-côtés), sphere (rayons), cylindre / cone (rayon, hauteur, rayon ; bas / haut = rayons relatifs) ; pos, rot (degrés), couleur, lum (0 à 1 : brille), miroir, seg. Face à +z, posé sur y = 0. Voir source/decors.h.",
+ "meubles": [
+  {"sorte": "lit", "nom": "Lit douillet", "formes": [
+   {"forme": "boite", "pos": [0, 0.18, 0], "taille": [0.32, 0.1, 0.45], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.3, 0.02], "taille": [0.3, 0.05, 0.42], "couleur": "#f4f0e8"},
+   {"forme": "boite", "pos": [0, 0.33, 0.12], "taille": [0.31, 0.04, 0.3], "couleur": "#e8789a"},
+   {"forme": "sphere", "pos": [0, 0.38, -0.32], "taille": [0.192, 0.06, 0.1], "couleur": "#ffffff"},
+   {"forme": "boite", "pos": [0, 0.35, -0.46], "taille": [0.32, 0.3, 0.03], "couleur": "#6b4426"}
+  ]},
+  {"sorte": "lit-double", "nom": "Grand lit", "formes": [
+   {"forme": "boite", "pos": [0, 0.18, 0], "taille": [0.44, 0.1, 0.45], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.3, 0.02], "taille": [0.42, 0.05, 0.42], "couleur": "#f4f0e8"},
+   {"forme": "boite", "pos": [0, 0.33, 0.12], "taille": [0.43, 0.04, 0.3], "couleur": "#e8789a"},
+   {"forme": "sphere", "pos": [0, 0.38, -0.32], "taille": [0.264, 0.06, 0.1], "couleur": "#ffffff"},
+   {"forme": "boite", "pos": [0, 0.35, -0.46], "taille": [0.44, 0.3, 0.03], "couleur": "#6b4426"}
+  ]},
+  {"sorte": "table", "nom": "Table ronde", "formes": [
+   {"forme": "boite", "pos": [0, 0.42, 0], "taille": [0.42, 0.03, 0.32], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [-0.36, 0.21, -0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.36, 0.21, -0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [-0.36, 0.21, 0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.36, 0.21, 0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"},
+   {"forme": "sphere", "pos": [0.1, 0.48, 0], "taille": [0.08, 0.05, 0.08], "couleur": "#e8453a"}
+  ]},
+  {"sorte": "table-basse", "nom": "Table basse", "formes": [
+   {"forme": "boite", "pos": [0, 0.22, 0], "taille": [0.42, 0.03, 0.32], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [-0.36, 0.11, -0.26], "taille": [0.03, 0.11, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.36, 0.11, -0.26], "taille": [0.03, 0.11, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [-0.36, 0.11, 0.26], "taille": [0.03, 0.11, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.36, 0.11, 0.26], "taille": [0.03, 0.11, 0.03], "couleur": "#6b4426"}
+  ]},
+  {"sorte": "bureau", "nom": "Bureau", "formes": [
+   {"forme": "boite", "pos": [0, 0.42, 0], "taille": [0.42, 0.03, 0.32], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [-0.36, 0.21, -0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.36, 0.21, -0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [-0.36, 0.21, 0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.36, 0.21, 0.26], "taille": [0.03, 0.21, 0.03], "couleur": "#6b4426"}
+  ]},
+  {"sorte": "bibliotheque", "nom": "Bibliothèque", "formes": [
+   {"forme": "boite", "pos": [0, 0.6, -0.3], "taille": [0.42, 0.6, 0.15], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [-0.27, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [-0.09, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"},
+   {"forme": "boite", "pos": [0.09, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [0.27, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [-0.27, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"},
+   {"forme": "boite", "pos": [-0.09, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [0.09, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [0.27, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [-0.27, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [-0.09, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [0.09, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [0.27, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"}
+  ]},
+  {"sorte": "bibliotheque-meuble", "nom": "Grande bibliothèque", "formes": [
+   {"forme": "boite", "pos": [0, 0.6, -0.3], "taille": [0.42, 0.6, 0.15], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [-0.27, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [-0.09, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"},
+   {"forme": "boite", "pos": [0.09, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [0.27, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [-0.27, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"},
+   {"forme": "boite", "pos": [-0.09, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [0.09, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [0.27, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [-0.27, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [-0.09, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [0.09, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [0.27, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"}
+  ]},
+  {"sorte": "etagere", "nom": "Étagère à pots", "formes": [
+   {"forme": "boite", "pos": [0, 0.6, -0.3], "taille": [0.42, 0.6, 0.15], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [-0.27, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [-0.09, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"},
+   {"forme": "boite", "pos": [0.09, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [0.27, 0.3, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [-0.27, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"},
+   {"forme": "boite", "pos": [-0.09, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [0.09, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [0.27, 0.66, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [-0.27, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#5d8a3c"},
+   {"forme": "boite", "pos": [-0.09, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#e0a83a"},
+   {"forme": "boite", "pos": [0.09, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [0.27, 1.02, -0.2], "taille": [0.07, 0.12, 0.06], "couleur": "#3d6fa8"}
+  ]},
+  {"sorte": "plante", "nom": "Plante verte", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.125, 0], "taille": [0.17, 0.25, 0.17], "couleur": "#c8703e", "bas": 0.7647},
+   {"forme": "sphere", "pos": [0.1, 0.4, 0], "taille": [0.14, 0.12, 0.14], "couleur": "#62b040"},
+   {"forme": "sphere", "pos": [-0.0029, 0.46, 0.1], "taille": [0.14, 0.12, 0.14], "couleur": "#4f9a34"},
+   {"forme": "sphere", "pos": [-0.0998, 0.52, -0.0058], "taille": [0.14, 0.12, 0.14], "couleur": "#62b040"},
+   {"forme": "sphere", "pos": [0.0087, 0.58, -0.0996], "taille": [0.14, 0.12, 0.14], "couleur": "#4f9a34"}
+  ]},
+  {"sorte": "plante-en-pot", "nom": "Plante en pot", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.125, 0], "taille": [0.17, 0.25, 0.17], "couleur": "#c8703e", "bas": 0.7647},
+   {"forme": "sphere", "pos": [0.1, 0.4, 0], "taille": [0.14, 0.12, 0.14], "couleur": "#62b040"},
+   {"forme": "sphere", "pos": [-0.0029, 0.46, 0.1], "taille": [0.14, 0.12, 0.14], "couleur": "#4f9a34"},
+   {"forme": "sphere", "pos": [-0.0998, 0.52, -0.0058], "taille": [0.14, 0.12, 0.14], "couleur": "#62b040"},
+   {"forme": "sphere", "pos": [0.0087, 0.58, -0.0996], "taille": [0.14, 0.12, 0.14], "couleur": "#4f9a34"}
+  ]},
+  {"sorte": "bonsai", "nom": "Bonsaï", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.125, 0], "taille": [0.17, 0.25, 0.17], "couleur": "#4a5a6a", "bas": 0.7647},
+   {"forme": "cylindre", "pos": [0, 0.35, 0], "taille": [0.04, 0.2, 0.04], "couleur": "#6b4426", "haut": 0.75},
+   {"forme": "sphere", "pos": [0.05, 0.5, 0], "taille": [0.22, 0.1, 0.18], "couleur": "#4f8a3a"}
+  ]},
+  {"sorte": "cheminee", "nom": "Cheminée", "formes": [
+   {"forme": "boite", "pos": [0, 0.5, -0.3], "taille": [0.45, 0.5, 0.18], "couleur": "#b8a898"},
+   {"forme": "boite", "pos": [0, 0.25, -0.12], "taille": [0.22, 0.2, 0.02], "couleur": "#2a1a14"},
+   {"forme": "sphere", "pos": [0, 0.18, -0.15], "taille": [0.14, 0.12, 0.06], "couleur": "#ff8a2a", "lum": 1},
+   {"forme": "boite", "pos": [0, 0.98, -0.25], "taille": [0.5, 0.04, 0.22], "couleur": "#6b4426"}
+  ]},
+  {"sorte": "poele", "nom": "Poêle à bois", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.25, 0], "taille": [0.22, 0.5, 0.22], "couleur": "#3a3a40", "haut": 0.9091},
+   {"forme": "cylindre", "pos": [0, 0.95, 0], "taille": [0.05, 0.9, 0.05], "couleur": "#3a3a40"},
+   {"forme": "boite", "pos": [0, 0.22, 0.2], "taille": [0.1, 0.08, 0.02], "couleur": "#ff8a2a", "lum": 1}
+  ]},
+  {"sorte": "comptoir", "nom": "Comptoir", "formes": [
+   {"forme": "boite", "pos": [0, 0.38, 0], "taille": [0.5, 0.38, 0.28], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.78, 0], "taille": [0.52, 0.03, 0.3], "couleur": "#e8e0d0"}
+  ]},
+  {"sorte": "etagere-pots", "nom": "Étagère à pots", "formes": [
+   {"forme": "boite", "pos": [0, 0.55, -0.3], "taille": [0.42, 0.55, 0.14], "couleur": "#6b4426"},
+   {"forme": "cylindre", "pos": [-0.25, 0.23, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#a0e080", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [0, 0.23, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#7fd0ff", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [0.25, 0.23, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#a0e080", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [-0.25, 0.58, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#f2a0c0", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [0, 0.58, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#7fd0ff", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [0.25, 0.58, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#f2a0c0", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [-0.25, 0.93, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#a0e080", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [0, 0.93, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#7fd0ff", "haut": 0.8333},
+   {"forme": "cylindre", "pos": [0.25, 0.93, -0.22], "taille": [0.06, 0.16, 0.06], "couleur": "#a0e080", "haut": 0.8333}
+  ]},
+  {"sorte": "lampe", "nom": "Lampe", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.025, 0], "taille": [0.14, 0.05, 0.14], "couleur": "#6b4426"},
+   {"forme": "cylindre", "pos": [0, 0.4, 0], "taille": [0.025, 0.7, 0.025], "couleur": "#6b4426"},
+   {"forme": "cylindre", "pos": [0, 0.83, 0], "taille": [0.2, 0.22, 0.2], "couleur": "#ffe8a0", "lum": 1, "haut": 0.5}
+  ]},
+  {"sorte": "cuisiniere", "nom": "Cuisinière", "formes": [
+   {"forme": "boite", "pos": [0, 0.42, -0.05], "taille": [0.36, 0.42, 0.3], "couleur": "#eef0f2"},
+   {"forme": "cylindre", "pos": [-0.15, 0.86, -0.05], "taille": [0.1, 0.02, 0.1], "couleur": "#3a3a40"},
+   {"forme": "cylindre", "pos": [0.15, 0.86, -0.05], "taille": [0.1, 0.02, 0.1], "couleur": "#3a3a40"},
+   {"forme": "boite", "pos": [0, 0.35, 0.26], "taille": [0.28, 0.2, 0.02], "couleur": "#3a3a40"}
+  ]},
+  {"sorte": "frigo", "nom": "Frigo", "formes": [
+   {"forme": "boite", "pos": [0, 0.85, -0.05], "taille": [0.36, 0.85, 0.3], "couleur": "#eef0f2"},
+   {"forme": "boite", "pos": [0.28, 1.02, 0.26], "taille": [0.02, 0.12, 0.02], "couleur": "#8f99a3"}
+  ]},
+  {"sorte": "machine", "nom": "Machine", "formes": [
+   {"forme": "boite", "pos": [0, 0.42, -0.05], "taille": [0.36, 0.42, 0.3], "couleur": "#8f99a3"},
+   {"forme": "boite", "pos": [0, 0.55, 0.26], "taille": [0.2, 0.14, 0.02], "couleur": "#7fe0ff", "lum": 1},
+   {"forme": "sphere", "pos": [-0.2, 0.95, 0], "taille": [0.08, 0.08, 0.08], "couleur": "#ff5a5a", "lum": 1}
+  ]},
+  {"sorte": "armoire", "nom": "Armoire", "formes": [
+   {"forme": "boite", "pos": [0, 0.85, -0.15], "taille": [0.42, 0.85, 0.28], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.85, 0.14], "taille": [0.01, 0.8075, 0.01], "couleur": "#6b4426"},
+   {"forme": "sphere", "pos": [-0.06, 0.85, 0.15], "taille": [0.025, 0.025, 0.025], "couleur": "#e0c060"},
+   {"forme": "sphere", "pos": [0.06, 0.85, 0.15], "taille": [0.025, 0.025, 0.025], "couleur": "#e0c060"}
+  ]},
+  {"sorte": "commode", "nom": "Commode", "formes": [
+   {"forme": "boite", "pos": [0, 0.4, -0.15], "taille": [0.42, 0.4, 0.28], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.4, 0.14], "taille": [0.01, 0.38, 0.01], "couleur": "#6b4426"},
+   {"forme": "sphere", "pos": [-0.06, 0.4, 0.15], "taille": [0.025, 0.025, 0.025], "couleur": "#e0c060"},
+   {"forme": "sphere", "pos": [0.06, 0.4, 0.15], "taille": [0.025, 0.025, 0.025], "couleur": "#e0c060"}
+  ]},
+  {"sorte": "canape", "nom": "Canapé", "formes": [
+   {"forme": "boite", "pos": [0, 0.18, 0], "taille": [0.45, 0.14, 0.28], "couleur": "#5a7ab8"},
+   {"forme": "boite", "pos": [0, 0.45, -0.25], "taille": [0.45, 0.3, 0.07], "couleur": "#5a7ab8"},
+   {"forme": "boite", "pos": [-0.45, 0.3, 0], "taille": [0.06, 0.14, 0.28], "couleur": "#5a7ab8"},
+   {"forme": "boite", "pos": [0.45, 0.3, 0], "taille": [0.06, 0.14, 0.28], "couleur": "#5a7ab8"}
+  ]},
+  {"sorte": "fauteuil", "nom": "Fauteuil", "formes": [
+   {"forme": "boite", "pos": [0, 0.18, 0], "taille": [0.25, 0.14, 0.28], "couleur": "#5a7ab8"},
+   {"forme": "boite", "pos": [0, 0.45, -0.25], "taille": [0.25, 0.3, 0.07], "couleur": "#5a7ab8"},
+   {"forme": "boite", "pos": [-0.25, 0.3, 0], "taille": [0.06, 0.14, 0.28], "couleur": "#5a7ab8"},
+   {"forme": "boite", "pos": [0.25, 0.3, 0], "taille": [0.06, 0.14, 0.28], "couleur": "#5a7ab8"}
+  ]},
+  {"sorte": "pouf", "nom": "Pouf", "formes": [
+   {"forme": "boite", "pos": [0, 0.18, 0], "taille": [0.25, 0.14, 0.28], "couleur": "#e8a03a"}
+  ]},
+  {"sorte": "trone", "nom": "Trône", "formes": [
+   {"forme": "boite", "pos": [0, 0.18, 0], "taille": [0.25, 0.14, 0.28], "couleur": "#c8443a"},
+   {"forme": "boite", "pos": [0, 0.75, -0.25], "taille": [0.25, 0.6, 0.07], "couleur": "#c8443a"},
+   {"forme": "boite", "pos": [-0.25, 0.3, 0], "taille": [0.06, 0.14, 0.28], "couleur": "#c8443a"},
+   {"forme": "boite", "pos": [0.25, 0.3, 0], "taille": [0.06, 0.14, 0.28], "couleur": "#c8443a"},
+   {"forme": "sphere", "pos": [0, 1.4, -0.25], "taille": [0.12, 0.1, 0.05], "couleur": "#e0c060", "lum": 1}
+  ]},
+  {"sorte": "panier", "nom": "Panier", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.11, 0], "taille": [0.26, 0.22, 0.26], "couleur": "#c9925a", "bas": 0.8462},
+   {"forme": "sphere", "pos": [0, 0.24, 0], "taille": [0.2, 0.06, 0.2], "couleur": "#e8453a"}
+  ]},
+  {"sorte": "sacs-farine", "nom": "Sacs de farine", "formes": [
+   {"forme": "sphere", "pos": [-0.2, 0.18, 0], "taille": [0.17, 0.2, 0.15], "couleur": "#efe6d0"},
+   {"forme": "sphere", "pos": [0, 0.38, 0], "taille": [0.17, 0.2, 0.15], "couleur": "#efe6d0"},
+   {"forme": "sphere", "pos": [0.2, 0.18, 0], "taille": [0.17, 0.2, 0.15], "couleur": "#efe6d0"}
+  ]},
+  {"sorte": "statue-chat", "nom": "Statue de chat", "formes": [
+   {"forme": "boite", "pos": [0, 0.12, 0], "taille": [0.2, 0.12, 0.2], "couleur": "#b8b0a0"},
+   {"forme": "sphere", "pos": [0, 0.45, 0], "taille": [0.15, 0.22, 0.13], "couleur": "#e0c060"},
+   {"forme": "sphere", "pos": [0, 0.72, 0.02], "taille": [0.11, 0.1, 0.1], "couleur": "#e0c060"},
+   {"forme": "cylindre", "pos": [-0.06, 0.82, 0], "taille": [0.04, 0.08, 0.04], "couleur": "#e0c060", "haut": 0},
+   {"forme": "cylindre", "pos": [0.06, 0.82, 0], "taille": [0.04, 0.08, 0.04], "couleur": "#e0c060", "haut": 0}
+  ]},
+  {"sorte": "colonne-int", "nom": "Colonne", "formes": [
+   {"forme": "boite", "pos": [0, 0.06, 0], "taille": [0.25, 0.06, 0.25], "couleur": "#e8e0d0"},
+   {"forme": "cylindre", "pos": [0, 1.1, 0], "taille": [0.17, 2, 0.17], "couleur": "#efe8dc", "haut": 0.8824},
+   {"forme": "boite", "pos": [0, 2.14, 0], "taille": [0.25, 0.06, 0.25], "couleur": "#e8e0d0"}
+  ]},
+  {"sorte": "bac-plantes", "nom": "Bac à fleurs", "formes": [
+   {"forme": "boite", "pos": [0, 0.15, 0], "taille": [0.42, 0.15, 0.2], "couleur": "#a8743e"},
+   {"forme": "sphere", "pos": [-0.32, 0.36, 0], "taille": [0.1, 0.12, 0.1], "couleur": "#4f9a34"},
+   {"forme": "sphere", "pos": [-0.16, 0.36, 0], "taille": [0.1, 0.12, 0.1], "couleur": "#f08cb4"},
+   {"forme": "sphere", "pos": [0, 0.36, 0], "taille": [0.1, 0.12, 0.1], "couleur": "#4f9a34"},
+   {"forme": "sphere", "pos": [0.16, 0.36, 0], "taille": [0.1, 0.12, 0.1], "couleur": "#f08cb4"},
+   {"forme": "sphere", "pos": [0.32, 0.36, 0], "taille": [0.1, 0.12, 0.1], "couleur": "#4f9a34"}
+  ]},
+  {"sorte": "paravent", "nom": "Paravent", "formes": [
+   {"forme": "boite", "pos": [-0.3, 0.6, 0], "taille": [0.15, 0.6, 0.015], "couleur": "#f4ead8"},
+   {"forme": "boite", "pos": [0, 0.6, 0.06], "taille": [0.15, 0.6, 0.015], "couleur": "#f4ead8"},
+   {"forme": "boite", "pos": [0.3, 0.6, 0], "taille": [0.15, 0.6, 0.015], "couleur": "#f4ead8"}
+  ]},
+  {"sorte": "lanterne-papier", "nom": "Lanterne en papier", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.5, 0], "taille": [0.02, 1, 0.02], "couleur": "#6b4426"},
+   {"forme": "sphere", "pos": [0, 1.1, 0], "taille": [0.2, 0.26, 0.2], "couleur": "#ff9a6a", "lum": 1}
+  ]},
+  {"sorte": "autel", "nom": "Autel", "formes": [
+   {"forme": "boite", "pos": [0, 0.3, -0.1], "taille": [0.42, 0.3, 0.25], "couleur": "#8a3a3a"},
+   {"forme": "cylindre", "pos": [-0.2, 0.7, -0.1], "taille": [0.04, 0.2, 0.04], "couleur": "#fff2c8"},
+   {"forme": "cylindre", "pos": [0.2, 0.7, -0.1], "taille": [0.04, 0.2, 0.04], "couleur": "#fff2c8"},
+   {"forme": "sphere", "pos": [-0.2, 0.84, -0.1], "taille": [0.03, 0.05, 0.03], "couleur": "#ffb84a", "lum": 1},
+   {"forme": "sphere", "pos": [0.2, 0.84, -0.1], "taille": [0.03, 0.05, 0.03], "couleur": "#ffb84a", "lum": 1}
+  ]},
+  {"sorte": "coffre-tresor", "nom": "Coffre au trésor", "formes": [
+   {"forme": "boite", "pos": [0, 0.2, 0], "taille": [0.3, 0.2, 0.2], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.43, 0], "taille": [0.31, 0.05, 0.21], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0, 0.3, 0.21], "taille": [0.05, 0.06, 0.01], "couleur": "#e0c060"}
+  ]},
+  {"sorte": "coffre", "nom": "Coffre", "formes": [
+   {"forme": "boite", "pos": [0, 0.2, 0], "taille": [0.3, 0.2, 0.2], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.43, 0], "taille": [0.31, 0.05, 0.21], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0, 0.3, 0.21], "taille": [0.05, 0.06, 0.01], "couleur": "#e0c060"}
+  ]},
+  {"sorte": "aquarium", "nom": "Aquarium", "formes": [
+   {"forme": "boite", "pos": [0, 0.2, 0], "taille": [0.42, 0.2, 0.24], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0, 0.65, 0], "taille": [0.4, 0.25, 0.22], "couleur": "#7fd0ff", "lum": 0.3},
+   {"forme": "sphere", "pos": [-0.1, 0.65, 0.05], "taille": [0.06, 0.04, 0.03], "couleur": "#ff8a2a"},
+   {"forme": "sphere", "pos": [0.15, 0.72, -0.05], "taille": [0.05, 0.03, 0.03], "couleur": "#ffd040"}
+  ]},
+  {"sorte": "armure", "nom": "Armure", "formes": [
+   {"forme": "boite", "pos": [0, 0.08, 0], "taille": [0.2, 0.08, 0.2], "couleur": "#6b4426"},
+   {"forme": "cylindre", "pos": [0, 0.46, 0], "taille": [0.16, 0.6, 0.16], "couleur": "#b8c0c8", "bas": 0.8125},
+   {"forme": "sphere", "pos": [0, 0.95, 0], "taille": [0.13, 0.15, 0.13], "couleur": "#b8c0c8"}
+  ]},
+  {"sorte": "longue-vue", "nom": "Longue-vue", "formes": [
+   {"forme": "cylindre", "pos": [0.12, 0.3, 0], "taille": [0.02, 0.6, 0.02], "rot": [0, 0, -15], "couleur": "#6b4426", "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0606, 0.3, 0.1036], "taille": [0.02, 0.6, 0.02], "rot": [12.9481, 0, 7.5727], "couleur": "#6b4426", "seg": 4},
+   {"forme": "cylindre", "pos": [-0.0588, 0.3, -0.1046], "taille": [0.02, 0.6, 0.02], "rot": [-13.0736, 0, 7.3539], "couleur": "#6b4426", "seg": 4},
+   {"forme": "cylindre", "pos": [0, 0.7, 0.1], "taille": [0.07, 0.6, 0.07], "rot": [70, 0, 0], "couleur": "#c8a040", "haut": 0.7143}
+  ]},
+  {"sorte": "cordages", "nom": "Cordages", "formes": [
+   {"forme": "cylindre", "pos": [-0.15, 0.05, 0], "taille": [0.16, 0.1, 0.16], "couleur": "#c9a86a"},
+   {"forme": "cylindre", "pos": [0, 0.13, 0.1], "taille": [0.16, 0.1, 0.16], "couleur": "#c9a86a"},
+   {"forme": "cylindre", "pos": [0.15, 0.21, 0], "taille": [0.16, 0.1, 0.16], "couleur": "#c9a86a"}
+  ]},
+  {"sorte": "meule", "nom": "Meule", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.15, 0], "taille": [0.32, 0.3, 0.32], "couleur": "#9a958c"},
+   {"forme": "cylindre", "pos": [0, 0.375, 0], "taille": [0.3, 0.15, 0.3], "couleur": "#b8b0a0"},
+   {"forme": "cylindre", "pos": [0, 0.65, 0], "taille": [0.03, 0.4, 0.03], "couleur": "#6b4426"}
+  ]},
+  {"sorte": "tableau", "nom": "Tableau", "formes": [
+   {"forme": "boite", "pos": [0, 1.2, -0.45], "taille": [0.3, 0.22, 0.02], "couleur": "#c9925a"},
+   {"forme": "boite", "pos": [0, 1.2, -0.43], "taille": [0.26, 0.18, 0.01], "couleur": "#7fb0e0"},
+   {"forme": "boite", "pos": [0, 1.12, -0.42], "taille": [0.26, 0.08, 0.01], "couleur": "#5d8a3c"}
+  ]},
+  {"sorte": "horloge", "nom": "Horloge", "formes": [
+   {"forme": "boite", "pos": [0, 0.8, -0.3], "taille": [0.18, 0.8, 0.12], "couleur": "#6b4426"},
+   {"forme": "cylindre", "pos": [0, 1.31, -0.17], "taille": [0.12, 0.02, 0.12], "couleur": "#f4ead8"}
+  ]},
+  {"sorte": "piano", "nom": "Piano", "formes": [
+   {"forme": "boite", "pos": [0, 0.5, -0.2], "taille": [0.45, 0.5, 0.2], "couleur": "#2a2228"},
+   {"forme": "boite", "pos": [0, 0.62, 0.05], "taille": [0.43, 0.03, 0.08], "couleur": "#f4f4f4"}
+  ]},
+  {"sorte": "tabouret", "nom": "Tabouret", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.175, 0], "taille": [0.04, 0.35, 0.04], "couleur": "#6b4426"},
+   {"forme": "cylindre", "pos": [0, 0.375, 0], "taille": [0.14, 0.05, 0.14], "couleur": "#a8743e"}
+  ]},
+  {"sorte": "chaise", "nom": "Chaise", "formes": [
+   {"forme": "boite", "pos": [0, 0.26, 0], "taille": [0.2, 0.03, 0.2], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [-0.17, 0.13, -0.17], "taille": [0.03, 0.13, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.17, 0.13, -0.17], "taille": [0.03, 0.13, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [-0.17, 0.13, 0.17], "taille": [0.03, 0.13, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0.17, 0.13, 0.17], "taille": [0.03, 0.13, 0.03], "couleur": "#6b4426"},
+   {"forme": "boite", "pos": [0, 0.5, -0.18], "taille": [0.2, 0.22, 0.025], "couleur": "#a8743e"}
+  ]},
+  {"sorte": "coussin", "nom": "Coussin", "formes": [
+   {"forme": "sphere", "pos": [0, 0.08, 0], "taille": [0.26, 0.08, 0.26], "couleur": "#e8789a"},
+   {"forme": "sphere", "pos": [0, 0.15, 0], "taille": [0.06, 0.03, 0.06], "couleur": "#f4d0dc"}
+  ]},
+  {"sorte": "chevet", "nom": "Table de chevet", "formes": [
+   {"forme": "boite", "pos": [0, 0.22, -0.15], "taille": [0.2, 0.22, 0.18], "couleur": "#a8743e"},
+   {"forme": "sphere", "pos": [0.1, 0.46, -0.15], "taille": [0.025, 0.025, 0.025], "couleur": "#e0c060"},
+   {"forme": "cylindre", "pos": [-0.06, 0.51, -0.15], "taille": [0.03, 0.14, 0.03], "couleur": "#6b4426"},
+   {"forme": "cylindre", "pos": [-0.06, 0.63, -0.15], "taille": [0.09, 0.1, 0.09], "couleur": "#ffe8a0", "lum": 1, "haut": 0.5556}
+  ]},
+  {"sorte": "lavabo", "nom": "Lavabo", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.275, -0.2], "taille": [0.1, 0.55, 0.1], "couleur": "#eef0f2", "bas": 0.8},
+   {"forme": "boite", "pos": [0, 0.6, -0.1], "taille": [0.26, 0.05, 0.2], "couleur": "#eef0f2"},
+   {"forme": "boite", "pos": [0, 0.62, -0.08], "taille": [0.18, 0.02, 0.13], "couleur": "#8fc8e8"},
+   {"forme": "cylindre", "pos": [0, 0.73, -0.32], "taille": [0.02, 0.18, 0.02], "couleur": "#b8c0c8"}
+  ]},
+  {"sorte": "evier", "nom": "Évier", "formes": [
+   {"forme": "boite", "pos": [0, 0.38, -0.1], "taille": [0.42, 0.38, 0.28], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.78, -0.1], "taille": [0.44, 0.05, 0.3], "couleur": "#eef0f2"},
+   {"forme": "boite", "pos": [0, 0.8, -0.08], "taille": [0.3, 0.02, 0.2], "couleur": "#8fc8e8"},
+   {"forme": "cylindre", "pos": [0, 0.91, -0.32], "taille": [0.02, 0.18, 0.02], "couleur": "#b8c0c8"}
+  ]},
+  {"sorte": "baignoire", "nom": "Baignoire", "formes": [
+   {"forme": "boite", "pos": [0, 0.22, 0], "taille": [0.46, 0.22, 0.3], "couleur": "#f4f4f4"},
+   {"forme": "boite", "pos": [0, 0.43, 0], "taille": [0.4, 0.02, 0.24], "couleur": "#8fd0f0", "lum": 0.2},
+   {"forme": "cylindre", "pos": [0.4, 0.54, -0.26], "taille": [0.02, 0.2, 0.02], "couleur": "#b8c0c8"}
+  ]},
+  {"sorte": "douche", "nom": "Douche", "formes": [
+   {"forme": "boite", "pos": [0, 0.03, 0], "taille": [0.42, 0.03, 0.42], "couleur": "#e8eef2"},
+   {"forme": "boite", "pos": [0, 0.9, -0.42], "taille": [0.42, 0.9, 0.02], "couleur": "#b0d8ec", "lum": 0.2},
+   {"forme": "boite", "pos": [-0.42, 0.9, 0], "taille": [0.02, 0.9, 0.42], "couleur": "#b0d8ec", "lum": 0.2},
+   {"forme": "cylindre", "pos": [0.2, 0.91, -0.36], "taille": [0.02, 1.7, 0.02], "couleur": "#b8c0c8"},
+   {"forme": "cylindre", "pos": [0.2, 1.72, -0.3], "taille": [0.08, 0.04, 0.08], "couleur": "#b8c0c8"}
+  ]},
+  {"sorte": "toilettes", "nom": "Toilettes", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.19, 0], "taille": [0.2, 0.38, 0.2], "couleur": "#f4f4f4", "bas": 0.8},
+   {"forme": "boite", "pos": [0, 0.55, -0.28], "taille": [0.2, 0.2, 0.08], "couleur": "#f4f4f4"},
+   {"forme": "cylindre", "pos": [0, 0.395, 0], "taille": [0.21, 0.03, 0.21], "couleur": "#e8e4dc"}
+  ]},
+  {"sorte": "miroir", "nom": "Miroir", "formes": [
+   {"forme": "boite", "pos": [0, 0.8, -0.4], "taille": [0.24, 0.8, 0.03], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.95, -0.36], "taille": [0.2, 0.55, 0.01], "couleur": "#d8eef8", "lum": 0.35}
+  ]},
+  {"sorte": "plan", "nom": "Plan de travail", "formes": [
+   {"forme": "boite", "pos": [0, 0.38, -0.1], "taille": [0.45, 0.38, 0.3], "couleur": "#a8743e"},
+   {"forme": "boite", "pos": [0, 0.78, -0.1], "taille": [0.47, 0.03, 0.32], "couleur": "#e8e0d0"},
+   {"forme": "sphere", "pos": [-0.2, 0.84, -0.1], "taille": [0.08, 0.04, 0.08], "couleur": "#e8453a"},
+   {"forme": "boite", "pos": [0.15, 0.82, -0.1], "taille": [0.12, 0.02, 0.08], "couleur": "#c9925a"}
+  ]},
+  {"sorte": "tapis", "nom": "Tapis", "formes": [
+   {"forme": "boite", "pos": [0, 0.015, 0], "taille": [0.46, 0.015, 0.34], "couleur": "#c8553d"},
+   {"forme": "boite", "pos": [0, 0.032, 0], "taille": [0.36, 0.005, 0.24], "couleur": "#e0a83a"}
+  ]},
+  {"sorte": "deco", "nom": "Vase fleuri", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.1, 0], "taille": [0.13, 0.2, 0.13], "couleur": "#5a8ac8", "bas": 0.7692},
+   {"forme": "cylindre", "pos": [0, 0.25, 0], "taille": [0.13, 0.1, 0.13], "couleur": "#5a8ac8", "haut": 0.4615},
+   {"forme": "cylindre", "pos": [-0.05, 0.4, 0], "taille": [0.01, 0.2, 0.01], "couleur": "#4f8a3a"},
+   {"forme": "sphere", "pos": [-0.07, 0.52, 0], "taille": [0.05, 0.05, 0.05], "couleur": "#f08cb4"},
+   {"forme": "cylindre", "pos": [0, 0.4, 0], "taille": [0.01, 0.2, 0.01], "couleur": "#4f8a3a"},
+   {"forme": "sphere", "pos": [0, 0.57, 0], "taille": [0.05, 0.05, 0.05], "couleur": "#ffd040"},
+   {"forme": "cylindre", "pos": [0.05, 0.4, 0], "taille": [0.01, 0.2, 0.01], "couleur": "#4f8a3a"},
+   {"forme": "sphere", "pos": [0.07, 0.52, 0], "taille": [0.05, 0.05, 0.05], "couleur": "#f08cb4"}
+  ]}
+ ]
+}

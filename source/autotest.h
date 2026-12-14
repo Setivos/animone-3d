@@ -1494,6 +1494,20 @@ static int autotestMaj(float dt) {
             mondeEntrer("ma-maison", 3.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f;
             int l[16], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
             verifier(C.maison && ok, "dans ma maison, le menu propose « Décorer »");
+            { /* les meubles viennent de contenu/meubles3d.json (page d'admin → Meubles 3D) : chaque meuble du jeu y a son modèle,
+                 et ce fichier dessine les mêmes triangles que le dessin écrit dans decors.h */
+              int manque = 0, diff = 0; cJSON *o, *obj = lireJSON("objets.json");
+              cJSON_ArrayForEach(o, cJSON_GetObjectItem(obj, "objets")) if (!strcmp(jstr(o, "type", ""), "meuble")) {
+                  char so[28]; int st; meubleSorte(jstr(o, "id", ""), so, sizeof so, &st);
+                  if (!meubleJSON(so)) { manque++; SDL_Log("[test] meuble sans modèle : %s (%s)", jstr(o, "id", ""), so); } }
+              cJSON_Delete(obj);
+              for (size_t i = 0; i < sizeof MOBILIER_SORTES / sizeof *MOBILIER_SORTES; i++) {
+                  Constr a = {0}, b = {0}; mobilier(&a, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3);
+                  MEUBLES_C = 1; mobilier(&b, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3); MEUBLES_C = 0;
+                  int d = a.n != b.n; for (int k = 0; !d && k < a.n * 10; k++) d = fabsf(a.v[k] - b.v[k]) > 2e-3f;
+                  if (d) { diff++; SDL_Log("[test] meuble différent de decors.h : %s (%d / %d sommets)", MOBILIER_SORTES[i], a.n, b.n); }
+                  free(a.v); free(b.v); }
+              verifier(!manque && !diff, "les meubles de meubles3d.json : tous là, comme dans decors.h"); }
             decorOuvrir(); verifier(DEC.on && DEC.nliste >= 10, "Décorer : les meubles du sac");
             /* poser les 10 meubles sur des cases libres, loin de la porte ; le premier avec le bouton A */
             int pose = 0;

@@ -43,14 +43,14 @@ function formesTriangles(modele, sel, osCouleurs) {
       if (k) { p[0] = -p[0]; r[1] = -r[1]; r[2] = -r[2]; }
       const m = transfo(p, r, taille);
       if (forme === 'cone' || forme === 'cylindre') {
-        const rb = 1, rt = forme === 'cone' ? 0 : 1;
-        for (let j = 0; j < seg; j++) {
-          const a0 = 2 * Math.PI * j / seg, a1 = 2 * Math.PI * (j + 1) / seg;
+        const rb = s.bas ?? 1, rt = s.haut ?? (forme === 'cone' ? 0 : 1), sg = s.seg || seg;   // bas / haut / seg : les meubles 3D
+        for (let j = 0; j < sg; j++) {
+          const a0 = 2 * Math.PI * j / sg, a1 = 2 * Math.PI * (j + 1) / sg;
           const b0 = pt(m, [Math.sin(a0) * rb, -.5, Math.cos(a0) * rb]), b1 = pt(m, [Math.sin(a1) * rb, -.5, Math.cos(a1) * rb]);
           const h0 = pt(m, [Math.sin(a0) * rt, .5, Math.cos(a0) * rt]), h1 = pt(m, [Math.sin(a1) * rt, .5, Math.cos(a1) * rt]);
           const cb = pt(m, [0, -.5, 0]), ch = pt(m, [0, .5, 0]);
-          if (rt > 0) { tri(b0, b1, h1, col); tri(b0, h1, h0, col); } else tri(b0, b1, ch, col);
-          tri(cb, b1, b0, col);
+          if (rt > 0 && rb > 0) { tri(b0, b1, h1, col); tri(b0, h1, h0, col); } else if (rt > 0) tri(cb, h1, h0, col); else tri(b0, b1, ch, col);
+          if (rb > 0) tri(cb, b1, b0, col);
           if (rt > 0) tri(ch, h0, h1, col);
         }
       } else if (forme === 'boite') {

@@ -324,18 +324,81 @@ static void ambianceNom(Ambiance *a, const char *n) {
 /* ---- les meubles des intérieurs (tuiles/interieur.tsj d'Animone 2D) ----
    Chaque meuble est construit face à +z puis tourné dos au mur le plus proche. */
 static M4 MB;     /* le repère du meuble en cours */
+/* tools : ANIMONE3D_MEUBLES_EXPORT=<fichier> écrit les meubles ci-dessous en formes simples (contenu/meubles3d.json) */
+static cJSON *MREC;
+static void mRec(const char *forme, V3 pos, V3 rot, V3 taille, float bas, float haut, const char *col, float lum, int seg) {
+    cJSON *f = cJSON_CreateObject(); char hx[8]; snprintf(hx, sizeof hx, "%s", col); for (char *q = hx; *q; q++) if (*q >= 'A' && *q <= 'F') *q += 32;
+    #define R4(v) (round((double)(v) * 10000) / 10000)
+    double a[3] = {R4(pos.x), R4(pos.y), R4(pos.z)}, b[3] = {R4(taille.x), R4(taille.y), R4(taille.z)}, r[3] = {R4(rot.x), R4(rot.y), R4(rot.z)};
+    cJSON_AddStringToObject(f, "forme", forme);
+    cJSON_AddItemToObject(f, "pos", cJSON_CreateDoubleArray(a, 3)); cJSON_AddItemToObject(f, "taille", cJSON_CreateDoubleArray(b, 3));
+    if (r[0] || r[1] || r[2]) cJSON_AddItemToObject(f, "rot", cJSON_CreateDoubleArray(r, 3));
+    cJSON_AddStringToObject(f, "couleur", hx);
+    if (lum) cJSON_AddNumberToObject(f, "lum", R4(lum));
+    if (fabsf(bas - 1) > 1e-4f) cJSON_AddNumberToObject(f, "bas", R4(bas));
+    if (fabsf(haut - 1) > 1e-4f) cJSON_AddNumberToObject(f, "haut", R4(haut));
+    if (seg && seg != 8) cJSON_AddNumberToObject(f, "seg", seg);
+    #undef R4
+    cJSON_AddItemToArray(MREC, f);
+}
 static void mB(Constr *c, float x, float y, float z, float lx, float ly, float lz, const char *col, float lum) {
+    if (MREC) { mRec("boite", v3(x, y, z), v3(0, 0, 0), v3(lx, ly, lz), 1, 1, col, lum, 0); return; }
     cBoite(c, m4mul(MB, transfo(v3(x, y, z), v3(0, 0, 0), v3(lx, ly, lz))), couleurHex(col), lum);
 }
+/* un tronc de cône : pos, rotation, échelle, rayons du bas et du haut (cTronc) */
+static void mTr(Constr *c, V3 pos, V3 rot, V3 ech, float rb, float rh, const char *col, float lum, int seg) {
+    if (MREC) { float r = rb > rh ? rb : rh; if (r <= 0) return;
+        mRec("cylindre", pos, rot, v3(ech.x * r, ech.y, ech.z * r), rb / r, rh / r, col, lum, seg); return; }
+    cTronc(c, m4mul(MB, transfo(pos, rot, ech)), rb, rh, couleurHex(col), lum, seg);
+}
 static void mT(Constr *c, float x, float y, float z, float h, float rb, float rh, const char *col, float lum) {
-    cTronc(c, m4mul(MB, transfo(v3(x, y + h / 2, z), v3(0, 0, 0), v3(1, h, 1))), rb, rh, couleurHex(col), lum, 8);
+    mTr(c, v3(x, y + h / 2, z), v3(0, 0, 0), v3(1, h, 1), rb, rh, col, lum, 8);
 }
 static void mS(Constr *c, float x, float y, float z, float rx, float ry, float rz, const char *col, float lum) {
+    if (MREC) { mRec("sphere", v3(x, y, z), v3(0, 0, 0), v3(rx, ry, rz), 1, 1, col, lum, 0); return; }
     cSphere(c, m4mul(MB, transfo(v3(x, y, z), v3(0, 0, 0), v3(rx, ry, rz))), couleurHex(col), lum, 8, 5);
 }
 static void mPieds(Constr *c, float lx, float lz, float h, const char *col) {
     for (int i = 0; i < 4; i++) mB(c, (i & 1 ? lx : -lx), h / 2, (i & 2 ? lz : -lz), .03f, h / 2, .03f, col, 0);
 }
+
+/* ---- les meubles en formes simples : contenu/meubles3d.json (page d'admin → Meubles 3D, la copie du NAS d'abord) ----
+   « formes » : boite (taille = demi-côtés), sphere (taille = rayons), cylindre / cone (taille = rayon, hauteur, rayon ;
+   « bas » / « haut » : rayons du bas et du haut, 1 = le rayon), pos, rot (degrés, Z·Y·X comme les Animones), couleur, lum (0 à 1 :
+   brille), miroir (une copie en x → −x), seg (côtés d'un cylindre). Face à +z, posé sur y = 0.
+   Une sorte absente du fichier garde le dessin écrit plus bas (mobilier), une sorte inconnue partout est une caisse (maison.h). */
+static cJSON *MEUBLES_J; static int MEUBLES_LU, MEUBLES_C;      /* MEUBLES_C : le dessin écrit en C (tests) */
+static cJSON *meubleJSON(const char *sorte) {
+    if (MREC || MEUBLES_C) return NULL;
+    if (!MEUBLES_LU) { MEUBLES_LU = 1; MEUBLES_J = lireJSON("meubles3d.json"); }
+    cJSON *it; cJSON_ArrayForEach(it, cJSON_GetObjectItem(MEUBLES_J, "meubles")) if (!strcmp(jstr(it, "sorte", ""), sorte)) return it;
+    return NULL;
+}
+static int meubleFormes(Constr *c, cJSON *m) {
+    cJSON *f; int n = 0;
+    cJSON_ArrayForEach(f, cJSON_GetObjectItem(m, "formes")) {
+        const char *forme = jstr(f, "forme", "boite");
+        V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
+        V3 col = couleurHex(jstr(f, "couleur", "#888888")); float lum = (float)jnum(f, "lum", 0);
+        int seg = (int)jnum(f, "seg", 8); if (seg < 3) seg = 3; if (seg > 32) seg = 32;
+        for (int k = 0; k < (cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir")) ? 2 : 1); k++) {
+            V3 p = pos, r = rot; if (k) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }
+            M4 m = m4mul(MB, transfo(p, r, t));
+            if (!strcmp(forme, "sphere")) cSphere(c, m, col, lum, 8, 5);
+            else if (!strcmp(forme, "cylindre") || !strcmp(forme, "cone"))
+                cTronc(c, m, (float)jnum(f, "bas", 1), (float)jnum(f, "haut", !strcmp(forme, "cone") ? 0 : 1), col, lum, seg);
+            else cBoite(c, m, col, lum);
+            n++;
+        }
+    }
+    return n;
+}
+/* toutes les sortes dessinées par mobilier() (pour l'export) */
+static const char *MOBILIER_SORTES[] = {"lit", "lit-double", "table", "table-basse", "bureau", "bibliotheque", "bibliotheque-meuble", "etagere",
+    "plante", "plante-en-pot", "bonsai", "cheminee", "poele", "comptoir", "etagere-pots", "lampe", "cuisiniere", "frigo", "machine", "armoire",
+    "commode", "canape", "fauteuil", "pouf", "trone", "panier", "sacs-farine", "statue-chat", "colonne-int", "bac-plantes", "paravent",
+    "lanterne-papier", "autel", "coffre-tresor", "coffre", "aquarium", "armure", "longue-vue", "cordages", "meule", "tableau", "horloge",
+    "piano", "tabouret", "chaise", "coussin", "chevet", "lavabo", "evier", "baignoire", "douche", "toilettes", "miroir", "plan", "tapis", "deco"};
 static int mobilier(Constr *c, const char *t, V3 p, int x, int y, int L, int H) {
     int dh = y, db = H - 1 - y, dg = x, dd = L - 1 - x, m = dh;
     float a = 0;                                     /* dos au mur du haut : face à +z */
@@ -343,6 +406,7 @@ static int mobilier(Constr *c, const char *t, V3 p, int x, int y, int L, int H) 
     if (dg < m) { m = dg; a = PI / 2; }
     if (dd < m) { m = dd; a = -PI / 2; }
     MB = m4mul(m4trans(p), m4rotY(a));
+    { cJSON *mj = meubleJSON(t); if (mj) return meubleFormes(c, mj) >= 0; }
     const char *bois = "#a8743e", *fonce = "#6b4426";
     if (!strcmp(t, "lit") || !strcmp(t, "lit-double")) {
         float l = !strcmp(t, "lit") ? .32f : .44f;
@@ -420,8 +484,8 @@ static int mobilier(Constr *c, const char *t, V3 p, int x, int y, int L, int H) 
     } else if (!strcmp(t, "armure")) {
         mB(c, 0, .08f, 0, .2f, .08f, .2f, fonce, 0); mT(c, 0, .16f, 0, .6f, .13f, .16f, "#b8c0c8", 0); mS(c, 0, .95f, 0, .13f, .15f, .13f, "#b8c0c8", 0);
     } else if (!strcmp(t, "longue-vue")) {
-        for (int i = 0; i < 3; i++) cTronc(c, m4mul(MB, transfo(v3(cosf(i * 2.1f) * .12f, .3f, sinf(i * 2.1f) * .12f), v3(sinf(i * 2.1f) * 15, 0, -cosf(i * 2.1f) * 15), v3(1, .6f, 1))), .02f, .02f, couleurHex(fonce), 0, 4);
-        cTronc(c, m4mul(MB, transfo(v3(0, .7f, .1f), v3(70, 0, 0), v3(1, .6f, 1))), .07f, .05f, couleurHex("#c8a040"), 0, 8);
+        for (int i = 0; i < 3; i++) mTr(c, v3(cosf(i * 2.1f) * .12f, .3f, sinf(i * 2.1f) * .12f), v3(sinf(i * 2.1f) * 15, 0, -cosf(i * 2.1f) * 15), v3(1, .6f, 1), .02f, .02f, fonce, 0, 4);
+        mTr(c, v3(0, .7f, .1f), v3(70, 0, 0), v3(1, .6f, 1), .07f, .05f, "#c8a040", 0, 8);
     } else if (!strcmp(t, "cordages")) {
         for (int i = 0; i < 3; i++) mT(c, -.15f + i * .15f, i * .08f, (i & 1) * .1f, .1f, .16f, .16f, "#c9a86a", 0);
     } else if (!strcmp(t, "meule")) {
@@ -467,6 +531,26 @@ static int mobilier(Constr *c, const char *t, V3 p, int x, int y, int L, int H) 
         for (int i = 0; i < 3; i++) { mT(c, (i - 1) * .05f, .3f, 0, .2f, .01f, .01f, "#4f8a3a", 0); mS(c, (i - 1) * .07f, .52f + (i & 1) * .05f, 0, .05f, .05f, .05f, i == 1 ? "#ffd040" : "#f08cb4", 0); }
     } else return 0;
     return 1;
+}
+/* ANIMONE3D_MEUBLES_EXPORT=<fichier> (PC) : les meubles de mobilier() en formes simples, avec le nom de leur objet */
+static int meublesExporter(const char *chemin) {
+    cJSON *racine = cJSON_CreateObject(), *L = cJSON_AddArrayToObject(racine, "meubles"), *obj = lireJSON("objets.json");
+    cJSON_AddStringToObject(racine, "_aide", "Les meubles en formes simples (page d'admin du NAS → Meubles 3D). Voir source/decors.h.");
+    int n = 0;
+    for (size_t i = 0; i < sizeof MOBILIER_SORTES / sizeof *MOBILIER_SORTES; i++) {
+        Constr c = {0}; MREC = cJSON_CreateArray(); MB = m4id();
+        mobilier(&c, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3);
+        char id[48], id2[60]; snprintf(id, sizeof id, "meuble-%s", MOBILIER_SORTES[i]); snprintf(id2, sizeof id2, "%s-standard", id);
+        const char *nom = NULL; cJSON *o;
+        cJSON_ArrayForEach(o, cJSON_GetObjectItem(obj, "objets")) if (!nom && (!strcmp(jstr(o, "id", ""), id) || !strcmp(jstr(o, "id", ""), id2))) nom = jstr(o, "nom", NULL);
+        cJSON *m = cJSON_CreateObject(); cJSON_AddStringToObject(m, "sorte", MOBILIER_SORTES[i]);
+        if (nom) cJSON_AddStringToObject(m, "nom", nom);
+        cJSON_AddItemToObject(m, "formes", MREC); MREC = NULL; cJSON_AddItemToArray(L, m); n++;
+    }
+    char *t = cJSON_Print(racine); FILE *f = fopen(chemin, "wb");
+    if (f) { fputs(t, f); fputc('\n', f); fclose(f); }
+    free(t); cJSON_Delete(racine); cJSON_Delete(obj);
+    return f ? n : 0;
 }
 /* l'ambiance d'un intérieur : lumière chaude, sans brume, fond de la couleur des murs assombrie */
 static void ambianceInterieur(Ambiance *a, V3 mur) {
