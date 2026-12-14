@@ -15,7 +15,7 @@ static void touchesPageMaj(int retour) {
 }
 static void touchesPageDessiner(void) {
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
-    float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx;
+    float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx;
     cadre("Touches de la manette");
     for (int k = 0; k <= ACT_N && k < LIGNES_VUES; k++) {
         if (k == ACT_N) { ligneListe(k, MN.sel == k, "Remettre les touches de départ", ""); continue; }
@@ -24,7 +24,7 @@ static void touchesPageDessiner(void) {
     }
     texteBloc(toucheAttend >= 0 ? "Appuie sur le nouveau bouton de cette action (B ou un toucher : annuler)."
               : "A : changer le bouton de l'action choisie. « + » ouvre toujours le menu et « - » montre les mesures ; L et R tenus tournent la caméra, ZR la remet derrière toi.",
-              dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+              dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
     aide(toucheAttend >= 0 ? "Appuie sur un bouton" : "A : changer    B : retour");
 }
 
@@ -53,8 +53,8 @@ static void nasPageDessiner(void) {
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
     cadre("Adresse du NAS");
     char b[300]; snprintf(b, sizeof b, "%s%s", SAI.buf, ((SDL_GetTicks() / 500) & 1) ? "_" : "");
-    texte(b, lx, ly + 20 * ECH, 30 * ECH, C4(0x2b2236, 1));
+    texte(b, lx, ly + 20 * ECH, 30 * ECH, C4(0x2f4030, 1));
     texteBloc("Tape l'adresse du serveur d'Animone 3D (le port 8886 du NAS). Vide : l'adresse par défaut, http://192.168.1.169:8886.",
-              lx, ly + 90 * ECH, ECR_L - 2 * lx, 21 * ECH, C4(0x6d6077, 1));
+              lx, ly + 90 * ECH, ECR_L - 2 * lx, 21 * ECH, C4(0x6c7f5f, 1));
     aide("Entrée : enregistrer    Échap : annuler");
 }

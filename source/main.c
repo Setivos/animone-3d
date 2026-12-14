@@ -43,6 +43,7 @@
 #include "vivant.h"        /* le monde vivant : carnet de vie, rubans, répliques, trouvailles, expéditions */
 #include "ecran2d.h"       /* les écrans d'Animone 2D par-dessus le monde (dessin, dialogues, listes, saisie) */
 #include "options3d.h"     /* options : touches de la manette, adresse du NAS */
+#include "menus2d.h"       /* les menus en jeu dessinés comme Animone 2D : barre, tiroir « Plus », pages */
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
 #include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */
 #include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */

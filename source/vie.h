@@ -619,13 +619,13 @@ static void calinDessiner(void) {
     for (int k = 0; k < 3; k++) {
         float yy = py + 140 * ECH + k * 34 * ECH; int ok = fait & (1 << k);
         disque(px + 40 * ECH, yy + 12 * ECH, 11 * ECH, ok ? C4(0x7fd6a8, 1) : C4(0xd9d3c5, 1));
-        texte(NOMS[k], px + 62 * ECH, yy, 21 * ECH, C4(0x2b2236, 1)); texte(ok ? "fait aujourd'hui" : "à faire", px + w - 40 * ECH - largeurTexte(ok ? "fait aujourd'hui" : "à faire", 18 * ECH), yy + 2 * ECH, 18 * ECH, C4(0x6d6077, 1));
+        texte(NOMS[k], px + 62 * ECH, yy, 21 * ECH, C4(0x2f4030, 1)); texte(ok ? "fait aujourd'hui" : "à faire", px + w - 40 * ECH - largeurTexte(ok ? "fait aujourd'hui" : "à faire", 18 * ECH), yy + 2 * ECH, 18 * ECH, C4(0x6c7f5f, 1));
     }
     const char *f; char fr[48]; snprintf(fr, sizeof fr, "Friandise (%d)", calinFriandise(&f) ? sacCompte(f) : 0);
     const char *lab[3] = {"Caresser", "Brosser", fr}; unsigned cc[3] = {0xffc6dc, 0xd7c6ff, 0xffe27a};
     for (int i = 0; i < 3; i++) { float bx, by, bw, bh; calinBouton(i, &bx, &by, &bw, &bh);
         rectR(bx, by, bw, bh, 16 * ECH, C4(cc[i], 1)); if (i == V.calinSel) rectR(bx, by, 8 * ECH, bh, 4 * ECH, C4(0xe8642c, 1));
-        texteC(lab[i], bx + bw / 2, by + 15 * ECH, 25 * ECH, C4(0x2b2236, 1)); }
+        texteC(lab[i], bx + bw / 2, by + 15 * ECH, 25 * ECH, C4(0x2f4030, 1)); }
     if (V.calinMsg[0]) { float tw = largeurTexte(V.calinMsg, 22 * ECH) + 50 * ECH; if (tw > ECR_L - 100 * ECH) tw = ECR_L - 100 * ECH;
         rectR(ECR_L / 2 - tw / 2 - 200 * ECH, ECR_H - 90 * ECH, tw, 48 * ECH, 22 * ECH, C4(0x2a2438, .88f));
         texteC(V.calinMsg, ECR_L / 2 - 200 * ECH, ECR_H - 80 * ECH, 22 * ECH, C4(0xffffff, 1)); }
@@ -746,7 +746,7 @@ static int vieMajPage(int retour) {
         int n = ranchListe(V.col, l);
         if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); if (RVAL == 2) { RVAL = 1; enclosPlacer(); } sauvegarder(); return 1; }
         if (IN.gauche || IN.droite) { V.col ^= 1; MN.sel = 0; MN.premier = 0; return 1; }
-        float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + 40 * ECH;
+        float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart();
         if (IN.tap) for (int c = 0; c < 2; c++) { int lc[MAX_RESERVE]; int nc = ranchListe(c, lc); (void)lc;
             for (int k = 0; k < LIGNES_VUES; k++) if (touche(c ? dx : lx, ly + k * (lh + 6 * ECH), lw * (c ? .92f : 1), lh)) {
                 int q = (c == V.col ? MN.premier : 0) + k; if (q >= nc) break;
@@ -786,16 +786,15 @@ static int vieMajPage(int retour) {
 }
 /* une ligne avec la petite image d'un Animone */
 static void ligneMon(float x, float y, float w, float h, int sel, const Mon *m, const char *droite) {
-    rectR(x, y, w, h, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
-    if (sel) rectR(x, y, 8 * ECH, h, 4 * ECH, C4(0xe8642c, 1));
-    image2D(icone(m->esp), x + 14 * ECH, y + 2 * ECH, h - 4 * ECH, h - 4 * ECH, 1);
-    texte(m->surnom, x + 76 * ECH, y + 13 * ECH, 23 * ECH, C4(0x2b2236, 1));
-    if (droite && droite[0]) texte(droite, x + w - largeurTexte(droite, 19 * ECH) - 18 * ECH, y + 16 * ECH, 19 * ECH, C4(0x6d6077, 1));
+    ligneFond(x, y, w, h, sel);                       /* une carte de liste d'Animone 2D (menus2d.h) */
+    image2D(icone(m->esp), x + 18 * ECH, y + 4 * ECH, h - 8 * ECH, h - 8 * ECH, 1);
+    texte(m->surnom, x + h + 26 * ECH, y + h / 2 - 15 * ECH, 24 * ECH, C4(0x2f4030, 1));
+    if (droite && droite[0]) texte(droite, x + w - largeurTexte(droite, 19 * ECH) - 20 * ECH, y + h / 2 - 12 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
 }
 static int vieDessinerPage(void) {
     static int l[MAX_RESERVE];
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); char b[220];
-    float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx;
+    float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx;
     switch (MN.page) {
     case PG_VIE: {
         cadre("Vie au village");
@@ -817,7 +816,7 @@ static int vieDessinerPage(void) {
             "Les titres gagnés (médailles, Ligue, carnet de saison) : les autres joueurs voient celui que tu portes au-dessus de ton nom.",
             "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.",
             "Le monde vivant, avec tous les joueurs : les nouvelles de la vallée, le Légendaire errant, les expéditions, le Grand Chantier, la place du marché, les codes trésor."};
-        texteBloc(AIDE[MN.sel % 10], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        texteBloc(AIDE[MN.sel % 10], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         float yy = ly + 150 * ECH;
         if (P.platFin > (double)time(NULL) && P.platEffet > EP_SOIN) { static const char *N[EP_N] = {"", "Expérience", "Pièces", "Chance", "Vitesse", "Force", "Garde"};
             snprintf(b, sizeof b, "Plat : %s x%.1f, encore %d min", N[P.platEffet], P.platMult, (int)((P.platFin - (double)time(NULL)) / 60) + 1); texte(b, dx, yy, 21 * ECH, C4(0x8a5a2b, 1)); yy += 34 * ECH; }
@@ -829,7 +828,7 @@ static int vieDessinerPage(void) {
             cadre(V.resMode == 1 ? "Échanger avec qui ?" : "Qui va dans la réserve ?");
             for (int k = 0; k < LIGNES_VUES && MN.premier + k < P.n; k++) { int i = MN.premier + k; snprintf(b, sizeof b, "Nv %d", P.equipe[i].niv);
                 ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, &P.equipe[i], b); }
-            if (V.resMode == 1 && V.resQui >= 0 && V.resQui < P.nres) { snprintf(b, sizeof b, "Ton équipe est complète : choisis qui laisse sa place à %s.", P.reserve[V.resQui].surnom); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1)); }
+            if (V.resMode == 1 && V.resQui >= 0 && V.resQui < P.nres) { snprintf(b, sizeof b, "Ton équipe est complète : choisis qui laisse sa place à %s.", P.reserve[V.resQui].surnom); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
             else if (MN.sel < P.n) ficheDessiner(&P.equipe[MN.sel], dx, ly, dw);
             aide("A : choisir    B : retour");
             return 1;
@@ -838,7 +837,7 @@ static int vieDessinerPage(void) {
         snprintf(b, sizeof b, "%d Animone%s", P.nres, P.nres > 1 ? "s" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < P.nres; k++) { int i = MN.premier + k; Mon *m = &P.reserve[i];
             snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : m->ranch == 3 ? "en expédition  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
-        if (!P.nres) texteBloc("La réserve est vide. Quand l'équipe est pleine (6 Animones), ceux que tu attrapes arrivent ici.", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1));
+        if (!P.nres) texteBloc("La réserve est vide. Quand l'équipe est pleine (6 Animones), ceux que tu attrapes arrivent ici.", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6c7f5f, 1));
         else if (MN.sel < P.nres) ficheDessiner(&P.reserve[MN.sel], dx, ly, dw);
         aide(P.n > 1 ? (P.n < 6 ? "A : prendre dans l'équipe    Y : déposer un Animone de l'équipe    B : retour" : "A : échanger avec l'équipe    Y : déposer un Animone de l'équipe    B : retour")
                      : "A : prendre dans l'équipe    B : retour");
@@ -849,7 +848,7 @@ static int vieDessinerPage(void) {
             int n = ranchListe(c, l); float x = c ? dx : lx, w = c ? lw * .92f : lw; int prem = c == V.col ? MN.premier : 0;
             if (c == 0) snprintf(b, sizeof b, RVAL == 2 ? "Dans l'enclos (%d / %d)" : "Au ranch (%d / %d)", n, ranchCap()); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
             texte(b, x, 102 * ECH, 21 * ECH, C4(V.col == c ? 0x5a3a1c : 0x8a7a6a, 1));
-            if (!n) texte(c == 0 ? "Personne pour l'instant." : "La réserve est vide.", x + 10 * ECH, ly + 14 * ECH, 20 * ECH, C4(0x6d6077, 1));
+            if (!n) texte(c == 0 ? "Personne pour l'instant." : "La réserve est vide.", x + 10 * ECH, ly + 14 * ECH, 20 * ECH, C4(0x6c7f5f, 1));
             for (int k = 0; k < LIGNES_VUES && prem + k < n; k++) {
                 Mon *m = &P.reserve[l[prem + k]]; const char *ob; int q = productionPrete(m, &ob);
                 if (ob && q > 0) snprintf(b, sizeof b, "%d %s  -  Nv %d", q, objetNom(ob), m->niv); else if (ob) snprintf(b, sizeof b, "%s  -  Nv %d", objetNom(ob), m->niv); else snprintf(b, sizeof b, "Nv %d", m->niv);
@@ -868,13 +867,13 @@ static int vieDessinerPage(void) {
         }
         if (MN.sel < V.nliste) {
             Recette *r = &REC[V.liste[MN.sel]]; cJSON *o = objetDe(r->donne);
-            texte(nomObjet(r->donne), dx, ly, 28 * ECH, C4(0x2b2236, 1));
+            texte(nomObjet(r->donne), dx, ly, 28 * ECH, C4(0x2f4030, 1));
             int y0 = (int)(ly + 44 * ECH);
             if (!recetteDebloquee(r)) { snprintf(b, sizeof b, "Il faut le niveau %d de %s.", r->niveau, LIEU_NOM[V.lieu]); texte(b, dx, y0, 21 * ECH, C4(0xc0504a, 1)); y0 += (int)(34 * ECH); }
             texte("Ingrédients :", dx, y0, 21 * ECH, C4(0x8a5a2b, 1)); y0 += (int)(32 * ECH);
             for (int g = 0; g < r->ning; g++) { int a = sacCompte(r->ing[g]); snprintf(b, sizeof b, "%s : %d / %d", nomObjet(r->ing[g]), a, r->q[g]);
                 texte(b, dx + 16 * ECH, y0, 21 * ECH, C4(a >= r->q[g] ? 0x3d9a5a : 0xd9534f, 1)); y0 += (int)(30 * ECH); }
-            texteBloc(jstr(o, "description", ""), dx, y0 + 12 * ECH, dw, 20 * ECH, C4(0x6d6077, 1));
+            texteBloc(jstr(o, "description", ""), dx, y0 + 12 * ECH, dw, 20 * ECH, C4(0x6c7f5f, 1));
         }
         aide(V.lieu ? "A : fabriquer    B : fini" : "A : cuisiner    B : fini");
         return 1; }
@@ -886,13 +885,13 @@ static int vieDessinerPage(void) {
         }
         if (MN.sel < NCOMP) {
             Competence *c = &COMP[MN.sel]; int xp = compXp(c->id), nv = compNiveauXp(MN.sel, xp);
-            texte(c->nom, dx, ly, 28 * ECH, C4(0x2b2236, 1));
+            texte(c->nom, dx, ly, 28 * ECH, C4(0x2f4030, 1));
             snprintf(b, sizeof b, "Niveau %d%s%s", nv, c->titre[nv - 1][0] ? " : " : "", c->titre[nv - 1]); texte(b, dx, ly + 42 * ECH, 22 * ECH, C4(0x8a5a2b, 1));
             float fr = 1;
             if (nv < c->nniv) { int a = c->seuil[nv - 1], s = c->seuil[nv]; fr = s > a ? (float)(xp - a) / (float)(s - a) : 1; snprintf(b, sizeof b, "%d / %d XP", xp, s); }
             else snprintf(b, sizeof b, "%d XP : au plus haut !", xp);
-            barre(dx, ly + 84 * ECH, dw, 12 * ECH, fmaxf(.02f, fr), 0xe8507a); texte(b, dx, ly + 104 * ECH, 19 * ECH, C4(0x6d6077, 1));
-            texteBloc(c->desc, dx, ly + 150 * ECH, dw, 21 * ECH, C4(0x6d6077, 1));
+            barre(dx, ly + 84 * ECH, dw, 12 * ECH, fmaxf(.02f, fr), 0xe8507a); texte(b, dx, ly + 104 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
+            texteBloc(c->desc, dx, ly + 150 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1));
         }
         aide("B : retour");
         return 1; }
@@ -900,7 +899,7 @@ static int vieDessinerPage(void) {
         cadre("Médailles");
         int ns = succesLignes(); char nom[80], info[40];
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < ns; k++) { succesLigne(MN.premier + k, nom, sizeof nom, info, sizeof info); ligneListe(k, MN.premier + k == MN.sel, nom, info); }
-        if (MN.sel < ns) { succesAide(MN.sel, b, sizeof b); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1)); }
+        if (MN.sel < ns) { succesAide(MN.sel, b, sizeof b); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
         if (P.titre[0]) { snprintf(b, sizeof b, "Ton titre : %s", P.titre); texte(b, dx, ECR_H - 170 * ECH, 22 * ECH, C4(0x8a5a2b, 1)); }
         aide("A : prendre ce titre    B : retour");
         return 1; }
@@ -912,15 +911,15 @@ static int vieDessinerPage(void) {
         }
         if (MN.sel < NCCAT) {
             int c = MN.sel, n = 0; float y = ly + 40 * ECH;
-            texte(CCAT[c].nom, dx, ly, 28 * ECH, C4(0x2b2236, 1));
+            texte(CCAT[c].nom, dx, ly, 28 * ECH, C4(0x2f4030, 1));
             for (int i = 0; i < NCITEM; i++) if (CITEM[i].cat == c) {
                 int connu = collConnu(CITEM[i].id); float x = dx + (n % 2) * dw / 2, yy = y + (n / 2) * 30 * ECH; n++;
                 if (yy > ECR_H - 170 * ECH) break;
                 snprintf(b, sizeof b, "%s", connu ? objetNom(CITEM[i].id) : "???");
-                texte(b, x, yy, 19 * ECH, C4(connu ? 0x2b2236 : 0xa89cae, 1));
+                texte(b, x, yy, 19 * ECH, C4(connu ? 0x2f4030 : 0xa89cae, 1));
                 for (int e = 0; e < CITEM[i].rarete; e++) disque(x + dw / 2 - 30 * ECH - e * 11 * ECH, yy + 11 * ECH, 4 * ECH, C4(0xffc93f, 1));
             }
-            texteBloc(CCAT[c].desc, dx, ECR_H - 160 * ECH, dw, 18 * ECH, C4(0x6d6077, 1));
+            texteBloc(CCAT[c].desc, dx, ECR_H - 160 * ECH, dw, 18 * ECH, C4(0x6c7f5f, 1));
         }
         { int tot, vus = MN.sel < NCCAT ? collCatCompte(MN.sel, &tot) : 0; if (MN.sel >= NCCAT) tot = 1;
           aide(vus >= tot && MN.sel < NCCAT && !collFinie(CCAT[MN.sel].id) ? "A : la récompense !    B : retour" : "B : retour"); }
@@ -1089,12 +1088,12 @@ static void vieDessiner2D(void) {
         boiteDialogue("");
         float bx = 60 * ECH, bh = 130 * ECH, by = ECR_H - bh - 24 * ECH;
         char q[460]; snprintf(q, sizeof q, "%s%s%s", V.hab ? V.hab->nom : "", V.hab ? " : " : "", V.choixQ);
-        texteBloc(q, bx + 28 * ECH, by + 18 * ECH, ECR_L - 176 * ECH, 23 * ECH, C4(0x2b2236, 1));
+        texteBloc(q, bx + 28 * ECH, by + 18 * ECH, ECR_L - 176 * ECH, 23 * ECH, C4(0x2f4030, 1));
         float w = 460 * ECH, qx = ECR_L - w - 60 * ECH, qy = ECR_H - 170 * ECH - V.nchoix * 58 * ECH;
         panneau(qx - 14 * ECH, qy - 14 * ECH, w + 28 * ECH, V.nchoix * 58 * ECH + 22 * ECH);
         for (int i = 0; i < V.nchoix; i++) { int sel = i == V.choixSel;
             rectR(qx, qy + i * 58 * ECH, w, 52 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
             if (sel) rectR(qx, qy + i * 58 * ECH, 8 * ECH, 52 * ECH, 4 * ECH, C4(0xe8642c, 1));
-            texte(V.choixL[i], qx + 24 * ECH, qy + i * 58 * ECH + 12 * ECH, 25 * ECH, C4(0x2b2236, 1)); }
+            texte(V.choixL[i], qx + 24 * ECH, qy + i * 58 * ECH + 12 * ECH, 25 * ECH, C4(0x2f4030, 1)); }
     }
 }

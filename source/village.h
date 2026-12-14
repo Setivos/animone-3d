@@ -573,7 +573,7 @@ static int villageMajPage(int retour) {
 }
 static int villageDessinerPage(void) {
     if (MN.page != PG_GRAINES && MN.page != PG_CADEAU) return 0;
-    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx; char b[200];
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx; char b[200];
     if (MN.page == PG_GRAINES) {
         cadre("Que veux-tu planter ?");
         snprintf(b, sizeof b, "Saison : %s%s", SAISON_NOM[saisonIdx()], C.interieur ? " (à l'abri : tout pousse)" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
@@ -582,9 +582,9 @@ static int villageDessinerPage(void) {
             ligneListe(k, MN.premier + k == MN.sel, PLANTES[p].nom, b); }
         int p = MN.sel < VQ.nliste ? planteDe(VQ.liste[MN.sel]) : -1;
         if (p >= 0) { char s[60]; saisonsTexte(PLANTES[p].saisons, s, sizeof s);
-            texte(PLANTES[p].nom, dx, ly, 28 * ECH, C4(0x2b2236, 1));
+            texte(PLANTES[p].nom, dx, ly, 28 * ECH, C4(0x2f4030, 1));
             snprintf(b, sizeof b, "Donne %d x %s, en %d minutes environ (trois étapes, à arroser à chaque fois).", PLANTES[p].quantite, objetNom(PLANTES[p].recolte), (int)PLANTES[p].minutes);
-            texteBloc(b, dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6d6077, 1));
+            texteBloc(b, dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1));
             snprintf(b, sizeof b, "Se plante : %s.", s); texteBloc(b, dx, ly + 130 * ECH, dw, 21 * ECH, C4(planteDeSaison(&PLANTES[p]) ? 0x3d9a5a : 0xd9534f, 1));
             if (jardinAide() >= 0) { snprintf(b, sizeof b, "%s chante pour les plantes : elles poussent plus vite.", P.equipe[jardinAide()].surnom); texteBloc(b, dx, ly + 180 * ECH, dw, 20 * ECH, C4(0x8a5a2b, 1)); } }
         aide("A : planter    B : retour");
@@ -593,7 +593,7 @@ static int villageDessinerPage(void) {
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < VQ.nliste; k++) { const char *id = VQ.liste[MN.premier + k];
             snprintf(b, sizeof b, "x%d", sacCompte(id)); ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b); }
         if (MN.sel < VQ.nliste) { cJSON *o = objetDe(VQ.liste[MN.sel]);
-            texte(objetNom(VQ.liste[MN.sel]), dx, ly, 28 * ECH, C4(0x2b2236, 1)); texteBloc(jstr(o, "description", ""), dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6d6077, 1));
+            texte(objetNom(VQ.liste[MN.sel]), dx, ly, 28 * ECH, C4(0x2f4030, 1)); texteBloc(jstr(o, "description", ""), dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1));
             if (VQ.mot[0]) { snprintf(b, sizeof b, "Avec ton mot : « %s »", VQ.mot); texteBloc(b, dx, ly + 200 * ECH, dw, 21 * ECH, C4(0x8a5a2b, 1)); } }
         aide("A : offrir    B : retour");
     }

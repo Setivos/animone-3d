@@ -68,11 +68,11 @@ static void carnetTexte(const Mon *m, char *b, size_t n) {
 static void carnetDessiner(const Mon *m, float x, float y, float w) {
     char b[1800]; carnetTexte(m, b, sizeof b);
     rectR(x, y, 110 * ECH, 110 * ECH, 18 * ECH, C4(0xf3ead9, 1)); image2D(icone(m->esp), x + 5 * ECH, y + 5 * ECH, 100 * ECH, 100 * ECH, 1);
-    texte(m->surnom, x + 130 * ECH, y + 10 * ECH, 30 * ECH, C4(0x2b2236, 1));
+    texte(m->surnom, x + 130 * ECH, y + 10 * ECH, 30 * ECH, C4(0x2f4030, 1));
     texte("Carnet de vie", x + 130 * ECH, y + 52 * ECH, 21 * ECH, C4(0x8a5a2b, 1));
     float yy = y + 130 * ECH;
     for (char *p = b; p && *p; ) { char *f = strchr(p, '|'); if (f) *f++ = 0;
-        yy += texteBloc(p, x, yy, w, 22 * ECH, C4(0x2b2236, 1)) * 22 * ECH * 1.3f + 12 * ECH; p = f; }
+        yy += texteBloc(p, x, yy, w, 22 * ECH, C4(0x2f4030, 1)) * 22 * ECH * 1.3f + 12 * ECH; p = f; }
 }
 
 /* ---------------------------------------------------------------- le caractère : ce qu'il dit, ce qu'il aime */
@@ -213,7 +213,7 @@ static void expPartir(void) {
 static int expCochees(void) { int n = 0; for (int k = 0; k < EXP.n; k++) n += EXP.coche[k]; return n; }
 
 /* la page des expéditions : d'abord la zone, puis qui part (plusieurs à cocher) ; X / + : partir */
-enum { AV_NOUVELLES, AV_LEGENDE, AV_EXPEDITION, AV_CHANTIER, AV_MARCHE, AV_TRESOR, AV_RELACHER, AV_ROUTE, AV_SCELLE, AV_STUDIO, AV_N };
+enum { AV_NOUVELLES, AV_LEGENDE, AV_EXPEDITION, AV_CHANTIER, AV_MARCHE, AV_TRESOR, AV_RELACHER, AV_ROUTE, AV_SCELLE, AV_STUDIO, AV_COULEURS, AV_N };
 static void routeOuvrir(void); static void scelleOuvrir(void); static void cartesPersoOuvrir(void); static int cartesAventureInfo(int quoi, char *b, size_t n);   /* route.h, cartes.h */
 static int aventuresLignes(void); static int aventuresMaj(int retour); static int aventuresDessiner(void);
 static int vivantLignes(void) {
@@ -248,14 +248,14 @@ static int vivantMajPage(int retour) {
 static int vivantDessinerPage(void) {
     { int r = aventuresDessiner(); if (r >= 0) return r; }
     if (MN.page != PG_EXPED) return -1;
-    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx; char b[160];
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx; char b[160];
     if (EXP.zone < 0) {
         int l[CM_MAX], n = expZones(l);
         cadre("Où vont-ils ?");
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k; ZoneM *z = &CM.z[l[i]];
             snprintf(b, sizeof b, "%d Animones", z->nesp); ligneListe(k, i == MN.sel, z->nom, b); }
         snprintf(b, sizeof b, "Une zone que tu as déjà visitée. Ils partent %d heure%s.", VIV.expDurees[EXP.duree], VIV.expDurees[EXP.duree] > 1 ? "s" : "");
-        texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         aide("A : choisir    B : retour");
         return 1;
     }
@@ -264,7 +264,7 @@ static int vivantDessinerPage(void) {
         if (i == EXP.n) { snprintf(b, sizeof b, "%d / %d", expCochees(), VIV.expEquipe); ligneListe(k, i == MN.sel, "Partir !", b); continue; }
         Mon *m = &P.reserve[EXP.liste[i]]; snprintf(b, sizeof b, "%sNv %d", EXP.coche[i] ? "[x]  " : "[  ]  ", m->niv); ligneListe(k, i == MN.sel, m->surnom, b); }
     snprintf(b, sizeof b, "Vers %s. Choisis jusqu'à %d Animones de ta réserve : des types variés et des amis trouvent plus de choses.", CM.z[EXP.zone].nom, VIV.expEquipe);
-    texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+    texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
     aide("A : cocher (ou partir)    B : retour");
     return 1;
 }
@@ -671,7 +671,7 @@ static void relacherChoisi(int c) {
     char b[160]; snprintf(b, sizeof b, "%s retourne vivre en liberté, ici à %s. Au revoir, et merci !", m.surnom, C.nom); M.nlignes = 0; M.ligne = 0; dire(b);
 }
 
-static const char *AV_NOMS[AV_N] = {"Nouvelles du monde", "Légendaire errant", "Expéditions", "Grand Chantier", "Place du marché", "Code trésor", "Relâcher un Animone", "Route des Cartes", "Tournoi scellé", "Studio photo (cartes)"};
+static const char *AV_NOMS[AV_N] = {"Nouvelles du monde", "Légendaire errant", "Expéditions", "Grand Chantier", "Place du marché", "Code trésor", "Relâcher un Animone", "Route des Cartes", "Tournoi scellé", "Studio photo (cartes)", "Couleurs des joueurs"};
 static const char *AV_AIDE[AV_N] = {
     "Ce qui se passe dans la vallée : un événement, les Animones de passage, ceux qui se font rares ici.",
     "Un seul Légendaire pour tous les joueurs : il change de zone souvent. Le premier qui l'attrape entre au Panthéon !",
@@ -682,7 +682,8 @@ static const char *AV_AIDE[AV_N] = {
     "Un Animone de ta réserve retourne vivre en liberté, ici. Là où les joueurs en ont trop attrapé, ça aide les autres à revenir.",
     "Une aventure du Duel d'Animones en étapes : un petit deck, un chemin à choisir, des cartes et des reliques à gagner, un boss toutes les 5 étapes. La route du jour est la même pour tous.",
     "Le tournoi du samedi : on s'inscrit dans la semaine, on ouvre ses boosters le jour du tournoi et on joue ses rondes avec ces cartes seulement. Les lots arrivent par courrier.",
-    "Un Animone de ton équipe devient une carte du Duel (son surnom, plus forte s'il est grand et ton ami). Quelques-unes par semaine."};
+    "Un Animone de ton équipe devient une carte du Duel (son surnom, plus forte s'il est grand et ton ami). Quelques-unes par semaine.",
+    "Les lignées de couleur nées à la pension, baptisées par tous les joueurs du NAS. Deux Animones colorés à la pension peuvent en créer une nouvelle !"};
 static int aventuresLignes(void) {
     switch (MN.page) {
     case PG_AVENTURES: return AV_N;
@@ -710,6 +711,7 @@ static int aventuresMaj(int retour) {
         case AV_ROUTE: MN.page = PG_AUCUNE; routeOuvrir(); break;            /* la Route des Cartes (route.h) */
         case AV_SCELLE: MN.page = PG_AUCUNE; scelleOuvrir(); break;          /* le tournoi scellé */
         case AV_STUDIO: MN.page = PG_AUCUNE; cartesPersoOuvrir(); break;     /* le Studio photo : les cartes de mes Animones */
+        case AV_COULEURS: couleursCatalogue(); break;                        /* les lignées de couleur (couleurs.h), comme les Aventures d'Animone 2D */
         }
         return 1;
     case PG_MARCHE: {
@@ -757,7 +759,7 @@ static int aventuresTouches(void) {
     return 0;
 }
 static int aventuresDessiner(void) {
-    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx; char b[200];
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx; char b[200];
     switch (MN.page) {
     case PG_AVENTURES: {
         cadre("Aventures");
@@ -768,16 +770,16 @@ static int aventuresDessiner(void) {
             char ci[48]; if (i >= AV_ROUTE && cartesAventureInfo(i - AV_ROUTE, ci, sizeof ci)) info = ci;
             if (!EN_LIGNE && (i == AV_LEGENDE || i == AV_CHANTIER || i == AV_MARCHE || i == AV_TRESOR || i == AV_SCELLE)) info = "en ligne";
             ligneListe(k, i == MN.sel, AV_NOMS[i], info); }
-        texteBloc(AV_AIDE[MN.sel % AV_N], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        texteBloc(AV_AIDE[MN.sel % AV_N], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         aide("A : ouvrir    B : retour");
         return 1; }
     case PG_MARCHE: {
         if (MAR.mode == 1) { cadre("Quel objet proposer ?"); int n = marcheSacNb();
             for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, s = marcheSacObjet(i); snprintf(b, sizeof b, "x %d", P.sac[s].n); ligneListe(k, i == MN.sel, nomObjet(P.sac[s].id), b); }
-            if (!n) texte("Ton sac est vide.", lx, ly + 20 * ECH, 21 * ECH, C4(0x6d6077, 1)); }
+            if (!n) texte("Ton sac est vide.", lx, ly + 20 * ECH, 21 * ECH, C4(0x6c7f5f, 1)); }
         else if (MAR.mode == 2) { cadre("Quel Animone proposer ?"); int n = marcheResNb();
             for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, r = marcheResIdx(i); snprintf(b, sizeof b, "Nv %d", P.reserve[r].niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, &P.reserve[r], b); }
-            if (!n) texteBloc("Ta réserve est vide (ceux du ranch et de l'enclos ne se vendent pas).", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1)); }
+            if (!n) texteBloc("Ta réserve est vide (ceux du ranch et de l'enclos ne se vendent pas).", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6c7f5f, 1)); }
         else { cadre("Place du marché"); int n = marcheNb(); cJSON *an = cJSON_GetObjectItem(MAR.liste, "annonces");
             for (int k = 0; k < LIGNES_VUES && MN.premier + k < n + 1; k++) { int i = MN.premier + k;
                 if (i == n) { ligneListe(k, i == MN.sel, "Poster une annonce", ""); continue; }
@@ -787,27 +789,27 @@ static int aventuresDessiner(void) {
             if (a) snprintf(b, sizeof b, (int)jnum(a, "mienne", 0) ? "Ton annonce : %s contre %s. A : la retirer (ce que tu proposais revient par courrier)." : "%s contre %s. A : accepter (tu paies, et tu reçois tout de suite).",
                             jstr(a, "donneTexte", "?"), jstr(a, "veutTexte", "?"));
             else snprintf(b, sizeof b, "Propose un objet de ton sac ou un Animone de ta réserve, contre des pièces. Tu es payé par courrier quand quelqu'un accepte.");
-            texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1)); }
+            texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
         aide("A : choisir    B : retour");
         return 1; }
     case PG_TRESOR: {
         cadre("Code trésor");
         float x0 = ECR_L / 2 - 9 * 74 * ECH / 2, y0 = 250 * ECH;
-        texteC("Le code écrit sur le papier du trésor (les cases vides ne comptent pas)", ECR_L / 2, 150 * ECH, 22 * ECH, C4(0x6d6077, 1));
+        texteC("Le code écrit sur le papier du trésor (les cases vides ne comptent pas)", ECR_L / 2, 150 * ECH, 22 * ECH, C4(0x6c7f5f, 1));
         for (int i = 0; i < 9; i++) { float x = x0 + i * 74 * ECH; char c[4] = {TR_CAR[TRE.c[i]], 0};
             rectR(x, y0 - 60 * ECH, 64 * ECH, 50 * ECH, 12 * ECH, C4(0xf3ead9, 1)); texteC("+", x + 32 * ECH, y0 - 52 * ECH, 26 * ECH, C4(0x8a5a2b, 1));
             rectR(x, y0, 64 * ECH, 80 * ECH, 14 * ECH, i == MN.sel ? C4(0xffd6b8, 1) : C4(0xfff6e6, 1));
             if (i == MN.sel) rectR(x, y0 + 72 * ECH, 64 * ECH, 8 * ECH, 4 * ECH, C4(0xe8642c, 1));
-            texteC(c, x + 32 * ECH, y0 + 18 * ECH, 40 * ECH, C4(0x2b2236, 1));
+            texteC(c, x + 32 * ECH, y0 + 18 * ECH, 40 * ECH, C4(0x2f4030, 1));
             rectR(x, y0 + 90 * ECH, 64 * ECH, 50 * ECH, 12 * ECH, C4(0xf3ead9, 1)); texteC("-", x + 32 * ECH, y0 + 98 * ECH, 26 * ECH, C4(0x8a5a2b, 1)); }
-        rectR(ECR_L / 2 - 150 * ECH, y0 + 180 * ECH, 300 * ECH, 64 * ECH, 16 * ECH, C4(0xc5ecd0, 1)); texteC("Chercher le trésor", ECR_L / 2, y0 + 196 * ECH, 25 * ECH, C4(0x2b2236, 1));
+        rectR(ECR_L / 2 - 150 * ECH, y0 + 180 * ECH, 300 * ECH, 64 * ECH, 16 * ECH, C4(0xc5ecd0, 1)); texteC("Chercher le trésor", ECR_L / 2, y0 + 196 * ECH, 25 * ECH, C4(0x2f4030, 1));
         aide("Gauche, droite : la case    Haut, bas : la lettre    A : chercher    B : retour");
         return 1; }
     case PG_RELACHER: {
         cadre("Relâcher un Animone"); int n = marcheResNb();
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, r = marcheResIdx(i); snprintf(b, sizeof b, "Nv %d", P.reserve[r].niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, &P.reserve[r], b); }
-        if (!n) texteBloc("Ta réserve est vide (ceux du ranch et de l'enclos restent où ils sont).", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6d6077, 1));
-        snprintf(b, sizeof b, "Il retournera vivre en liberté ici, à %s.", C.nom); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
+        if (!n) texteBloc("Ta réserve est vide (ceux du ranch et de l'enclos restent où ils sont).", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6c7f5f, 1));
+        snprintf(b, sizeof b, "Il retournera vivre en liberté ici, à %s.", C.nom); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         aide("A : relâcher    B : retour");
         return 1; }
     default: return -1;
