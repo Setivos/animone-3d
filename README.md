@@ -436,6 +436,11 @@ On garde **V** (ZL à la manette, le bouton micro au doigt) pour parler aux joue
 le message passe par le NAS (8 kHz, 10 secondes au plus, réglable). Options : tester le micro (obligatoire une fois), couper les
 messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack ou en USB (pas en Bluetooth).
 
+### Autres options (comme Animone 2D)
+
+Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à
+droite), **Guide du joueur** (les rubriques de `contenu/guide.json`, copié d'Animone 2D) et revenir à l'écran titre.
+
 ### Sons, musiques et vibrations (comme Animone 2D)
 
 Les mêmes musiques et bruitages qu'Animone 2D (petit synthétiseur, ou les fichiers de l'atelier : `sons/`, `sons/cris/`,

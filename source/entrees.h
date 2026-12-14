@@ -19,6 +19,7 @@ static int SAISIE_ON;        /* une saisie de texte est ouverte : les lettres du
 static Entrees IN;
 static int MESURES; static float IPS;     /* les mesures à l'écran (main.c, mesuresDessiner) */
 static SDL_GameController *MANETTE;
+static int GAUCHER, GAUCHER_OPT;          /* Options : gaucher (au doigt, le bâton à droite et le bouton A à gauche) */
 static int AUTOTEST;         /* un scénario de test joue à la place du joueur */
 
 /* le tactile : bâton virtuel à gauche, caméra à droite, et les touches brèves */
@@ -80,7 +81,7 @@ static void entreesEvenement(SDL_Event *e) {
         for (int i = 0; i < 4; i++) if (!DOIGTS[i].actif) {
             float x = e->tfinger.x * ECR_L, y = e->tfinger.y * ECR_H;
             DOIGTS[i].actif = 1; DOIGTS[i].id = e->tfinger.fingerId; DOIGTS[i].x0 = DOIGTS[i].x = x; DOIGTS[i].y0 = DOIGTS[i].y = y;
-            DOIGTS[i].t0 = SDL_GetTicks(); DOIGTS[i].bouge = 0; DOIGTS[i].cote = x < ECR_L * 0.45f ? 0 : 1;
+            DOIGTS[i].t0 = SDL_GetTicks(); DOIGTS[i].bouge = 0; DOIGTS[i].cote = GAUCHER ? (x > ECR_L * 0.55f ? 0 : 1) : (x < ECR_L * 0.45f ? 0 : 1);
             break;
         }
         break; }

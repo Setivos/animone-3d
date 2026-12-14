@@ -609,6 +609,7 @@ static void combatFinir(void) {
 /* ---- chaque image ---- */
 static float MSG_DUREE = 1.6f;
 static void combatMaj(float dt) {
+    if (OPT.rapide) dt *= 2;           /* Options : combats rapides (x2) : textes, barres de vie, animations */
     B.t += dt; B.intro += dt;
     if (!B.duoVu) { B.duoVu = 1; duoCombat(); }    /* le joueur 2 (à deux sur la même console) entre en jeu (multi.h) */
     if (B.etat == B_RENFORT) { renfortMaj(); return; }

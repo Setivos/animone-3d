@@ -1,0 +1,53 @@
+{
+ "_aide": "Copie de contenu/guide.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.",
+ "sections": [
+  {
+   "titre": "Bienvenue !",
+   "texte": "Animone, c'est un monde à explorer avec tes Animones : tu les rencontres, tu deviens leur ami, ils grandissent et évoluent.\nTa partie est gardée sur le NAS sous ton nom et ton code à 4 chiffres : tu peux commencer sur la Switch et continuer sur le téléphone.\nSans réseau, tu continues à jouer : tout repart sur le NAS dès que le réseau revient."
+  },
+  {
+   "titre": "Les boutons",
+   "texte": "- Bouger : le stick ou les flèches (au doigt : glisse sur l'écran).\n- A : parler, ramasser, valider.\n- B : revenir en arrière ; maintenu, tu cours.\n- X, Y ou + : le menu.\n- L ou ZL maintenu : le talkie-walkie (parler aux autres joueurs).\n- R en combat : combats rapides (x2) ; dans Menu → Album photo : prendre une photo.\n- Le stick droit : une petite flèche apparaît ; vise un bouton et appuie sur A (ou clique le stick droit) pour le toucher, comme au doigt. Pratique sur la télé, quand l'écran ne se touche pas.\n- Sur les boutons, « Y : Carnet » dit quelle touche fait la même chose.\nSur téléphone, la barre en bas donne l'essentiel ; « Plus » ouvre tous les onglets.\nLes boutons se changent dans Options → Confort et accessibilité → Touches de la manette."
+  },
+  {
+   "titre": "Rencontrer des Animones",
+   "texte": "Les Animones sauvages se cachent dans les hautes herbes, l'eau, les grottes… Certains ne sortent que la nuit, sous la pluie ou à certaines dates.\nEn combat, choisis une attaque. Les pastilles te disent qui est le plus rapide et si l'attaque est très efficace (x2) ou pas (x½).\nPour l'emmener avec toi, affaiblis-le puis lance une Bulle. Tu peux aussi l'apprivoiser avec son goût préféré.\nSix Animones voyagent avec toi ; les autres attendent dans la réserve ou se promènent au ranch."
+  },
+  {
+   "titre": "L'amitié",
+   "texte": "Chaque Animone a jusqu'à 5 cœurs (menu → Équipe). Marcher ensemble, gagner, monter de niveau et les câlins les font grandir.\nÉquipe → Câlin : caresser, brosser, donner une friandise, une fois par jour.\nUn Animone très ami peut tenir bon avec 1 PV, et certains n'évoluent que par amitié."
+  },
+  {
+   "titre": "Le menu",
+   "texte": "- Équipe : tes Animones, leurs fiches, leur carnet de vie.\n- Sac : soins, Bulles, objets du jardin et de la maison.\n- Carnet : tes quêtes et les tutoriels en cours.\n- Carte : la carte du monde, les zones et le voyage rapide.\n- Animopédia, Album, Collections, Compétences, Cartes (le Duel), Options."
+  },
+  {
+   "titre": "Quêtes et tutoriels",
+   "texte": "Les habitants te confient des quêtes : elles s'écrivent dans le carnet.\nLes tutoriels arrivent tout seuls au bon moment pour t'apprendre le jardin, l'établi, les cartes… Chaque étape a son conseil.\nTu sais déjà faire ? Le bouton « Passer » les termine. Pour ne plus en recevoir : Options → Confort et accessibilité → Tutoriels."
+  },
+  {
+   "titre": "La vie au village",
+   "texte": "Au Village des Joueurs, chacun a son terrain : une maison à décorer, un jardin, un enclos et une boîte aux lettres.\n- Le jardin : plante, arrose à chaque étape (la pluie le fait pour toi), puis récolte.\n- L'établi : fabrique des Bulles et d'autres objets ; ton niveau d'Artisanat débloque les recettes.\n- Le ranch : certains Animones produisent de la laine, du miel, des perles…\n- La cuisine et la pêche donnent des plats et des bonus."
+  },
+  {
+   "titre": "Le Duel d'Animones",
+   "texte": "Un jeu de cartes avec tes Animones : bats les joueurs de cartes, ouvre des boosters à la boutique et construis tes decks (menu → Cartes).\nLa Route des Cartes est une aventure en cartes, avec un nouveau parcours chaque jour.\nAu Studio photo, un de tes Animones devient une carte à toi, que tu peux échanger et jouer contre un ami.\nLe tournoi scellé (Aventures → Tournoi scellé) : inscris-toi pendant la semaine ; le samedi, ouvre tes boosters, fais ton deck avec et joue tes rondes. Des lots arrivent par courrier le lendemain !"
+  },
+  {
+   "titre": "Jouer avec les autres",
+   "texte": "Quand un autre joueur est sur la même carte, tu le vois. Approche-toi et appuie sur A pour un combat, un échange ou un petit mot.\nFace à un dresseur ou un Animone rare, appelle à l'aide un joueur tout proche : vous combattez à deux.\nLe talkie-walkie : maintiens L (ou le bouton micro au doigt), parle, puis lâche pour envoyer. Le test du micro est dans Options → Talkie-walkie.\nPour aller voir un ami en ligne : menu → Qui joue ? → Aller le voir (seulement là où tu es déjà allé).\nJouer à deux sur la même console : menu → Système → Jouer à deux. Le deuxième joueur prend une autre manette (un Joy-Con suffit) et combat à tes côtés.\nUn combat trop dur ? Le bouton Renfort (X) appelle l'Animone d'un ami, une fois par jour. Ton ami reçoit un cadeau pour le coup de main.\nLe week-end, tous les joueurs affrontent ensemble l'Animone géant du raid.\nLe Légendaire errant : il n'y en a qu'un pour tous les joueurs, et il change de zone toutes les heures. Menu → Village → Aventures donne sa région et un indice ; quand tu entres dans sa zone, un message te prévient. Il s'enfuit vite : le premier qui l'attrape entre au Panthéon !\nL'élevage de couleurs : certains Animones ont une couleur inhabituelle. À la pension, leurs bébés héritent de leur couleur, la mélangent… et parfois une couleur toute neuve apparaît : c'est toi qui la baptises, et tous les joueurs la voient (Aventures → Couleurs des joueurs)."
+  },
+  {
+   "titre": "Les nouveautés",
+   "texte": "- L'Archipel des Marées : une troisième région, en bateau, après la Ligue, avec ses 4 arènes.\n- Le journal de quêtes : Menu → Carnet, choisis une quête à suivre ; le bandeau et la carte du monde montrent où aller.\n- Le voyage rapide : sur la carte du monde, choisis une zone déjà visitée puis « Voyager ici ».\n- L'Animopédia : sur un Animone attrapé, « Plus » (Y) montre sa famille, où et quand le trouver, et sa carte de Duel.\n- La réserve : 8 boîtes à nommer, « Ranger » pour y mettre un Animone, le filtre par type et « Chercher ».\n- Les médailles donnent des titres et des tenues ; le carnet de saison repart chaque mois ; les missions de la semaine.\n- Le Duel : l'édition Marées, la ligue des cartes (8 badges), et le draft entre amis.\n- Plusieurs joueurs sur la même console : chacun reprend sa partie dans « Reprendre une partie ».\n- Certains jours, un événement : XP doublée, pièces en plus, plus de brillants, soldes chez le marchand ambulant…"
+  },
+  {
+   "titre": "Options utiles",
+   "texte": "- Synchroniser maintenant : récupère le nouveau contenu du NAS.\n- Musique et bruitages : le volume.\n- Confort et accessibilité : combats rapides, vitesse et taille du texte, mode gaucher, vibrations, touches de la manette, bruits de pas, tutoriels, difficulté, Nouvelle partie+.\n- Quand une mise à jour du jeu est prête, le jeu la propose tout seul au démarrage."
+  },
+  {
+   "titre": "Un souci ?",
+   "texte": "Le jeu ne trouve pas le NAS : vérifie le Wi-Fi, puis l'adresse dans Options → Adresse du NAS, et lance une synchronisation.\nLe jeu a planté : relance-le simplement, un rapport part tout seul vers l'atelier pour qu'on puisse corriger.\nTa partie a avancé sur deux appareils : le jeu te demande laquelle garder."
+  }
+ ]
+}

@@ -10,13 +10,14 @@ static int duelNbBoosters(void); static void duelBoosterInfo(int e, char *nom, s
 enum { SUB_NONE_, SUB_MENU_, SUB_BOUTIQUE_ };     /* = SUB_NONE, SUB_MENU, SUB_BOUTIQUE (ecran2d.h) : où revenir en quittant le Duel */
 
 /* ---------------------------------------------------------------- les options (options.json, dans les données) */
-static void optionsAppliquer(void) { MESURES = OPT.ips; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
+static void optionsAppliquer(void) { MESURES = OPT.ips; GAUCHER = GAUCHER_OPT; if (OPT.grand >= 0) UI_GRAND = OPT.grand; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
 static void optionsCharger(void) {
     char *t = lireDonnee("options.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
     if (j) { OPT.ips = (int)jnum(j, "ips", 0); OPT.texte = (int)clampf((float)jnum(j, "texte", 1), 0, 2);
              OPT.rencontres = (int)jnum(j, "rencontres", 1); OPT.inverser = (int)jnum(j, "inverser", 0);
              OPT.mus = (int)clampf((float)jnum(j, "musique", 5), 0, 10); OPT.fx = (int)clampf((float)jnum(j, "bruitages", 8), 0, 10);   /* comme Animone 2D : 0,5 et 0,8 */
-             sonsPas = jnum(j, "pas", 1) != 0; voixEcoute = jnum(j, "voixEcoute", 1) != 0; voixVol = clampf((float)jnum(j, "voixVol", 0.9), 0, 1); vibreOn = jnum(j, "vibre", 1) != 0; vibreForce = clampf((float)jnum(j, "vibreForce", 0.7), 0.1f, 1); cJSON_Delete(j); }
+             sonsPas = jnum(j, "pas", 1) != 0; voixEcoute = jnum(j, "voixEcoute", 1) != 0; voixVol = clampf((float)jnum(j, "voixVol", 0.9), 0, 1); vibreOn = jnum(j, "vibre", 1) != 0; vibreForce = clampf((float)jnum(j, "vibreForce", 0.7), 0.1f, 1);
+             OPT.rapide = jnum(j, "rapide", 0) != 0; OPT.grand = (int)jnum(j, "grand", -1); GAUCHER_OPT = jnum(j, "gaucher", 0) != 0; cJSON_Delete(j); }
     optionsAppliquer();
 }
 static void optionsSauver(void) {
@@ -24,6 +25,7 @@ static void optionsSauver(void) {
     cJSON_AddNumberToObject(j, "ips", OPT.ips); cJSON_AddNumberToObject(j, "texte", OPT.texte);
     cJSON_AddNumberToObject(j, "rencontres", OPT.rencontres); cJSON_AddNumberToObject(j, "inverser", OPT.inverser);
     cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas); cJSON_AddNumberToObject(j, "voixEcoute", voixEcoute); cJSON_AddNumberToObject(j, "voixVol", voixVol);
+    cJSON_AddNumberToObject(j, "rapide", OPT.rapide); cJSON_AddNumberToObject(j, "grand", OPT.grand); cJSON_AddNumberToObject(j, "gaucher", GAUCHER_OPT);
     cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     char *s = cJSON_Print(j); ecrireDonnee("options.json", s); free(s); cJSON_Delete(j);
 }
@@ -128,14 +130,51 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[16]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Tester le micro", "Messages vocaux", "Volume des voix", "Parler à", "Réécouter le dernier message", "Voyage rapide (pour tester)", "Retour"};
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Tester le micro", "Messages vocaux", "Volume des voix", "Parler à", "Réécouter le dernier message", "Combats", "Taille de l'interface", "Main", "Guide du joueur", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Retour"};
 static void micTestLancer(void); static const char *micEtat(void); static void vocVersSuivant(void); static void vocReecouter(void);
-#define NOPT 18
-#define OPT_VOYAGE 16
+#define NOPT 23
+#define OPT_VOYAGE 21
+#define OPT_GUIDE 19
 static int nbVoyages(void) {
     if (!MN.cartes) { char *t = lireContenu("cartes/liste.json", NULL); MN.cartes = t ? cJSON_Parse(t) : cJSON_CreateArray(); free(t); }
     return cJSON_GetArraySize(MN.cartes);
 }
+/* ---------------------------------------------------------------- le guide du joueur (Options → Guide du joueur), comme Animone 2D
+   contenu/guide.json (copié d'Animone 2D par copier_histoire.py, et du NAS) : { "sections": [ { "titre": "...", "texte": "un paragraphe\nun autre" } ] }
+   Lu à chaque ouverture ; « texte » peut aussi être une liste de paragraphes. Gauche / droite : faire défiler le texte. */
+#define MAXGUIDE 24
+typedef struct { char titre[64]; char texte[2400]; } GuideSec;
+static GuideSec GUIDE[MAXGUIDE];
+static int nguide = 0, guideHaut = 0, guideVu = -1;     /* guideHaut : le premier paragraphe affiché */
+static void guideCharger(void) {
+    nguide = 0; guideHaut = 0; guideVu = -1;
+    cJSON *j = lireJSON("guide.json"); const cJSON *it;
+    if (j) cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "sections")) if (nguide < MAXGUIDE) {
+        GuideSec *g = &GUIDE[nguide]; g->texte[0] = 0;
+        snprintf(g->titre, sizeof g->titre, "%s", jstr((cJSON *)it, "titre", ""));
+        const cJSON *t = cJSON_GetObjectItem(it, "texte");
+        if (cJSON_IsString(t)) snprintf(g->texte, sizeof g->texte, "%s", t->valuestring);
+        else if (cJSON_IsArray(t)) { const cJSON *q; cJSON_ArrayForEach(q, t) if (cJSON_IsString(q)) {
+            size_t l = strlen(g->texte); snprintf(g->texte + l, sizeof g->texte - l, "%s%s", l ? "\n" : "", q->valuestring); } }
+        if (g->titre[0] || g->texte[0]) nguide++;
+    }
+    if (j) cJSON_Delete(j);
+    if (!nguide) {
+        snprintf(GUIDE[0].titre, sizeof GUIDE[0].titre, "Guide du joueur");
+        snprintf(GUIDE[0].texte, sizeof GUIDE[0].texte, "Le guide arrive avec le contenu du NAS.");
+        nguide = 1;
+    }
+}
+static int guideNbPara(const char *s) { int n = 1; for (; *s; s++) n += *s == '\n'; return n; }
+static const char *guideDepuis(const char *s, int n) { while (n > 0 && *s) { if (*s++ == '\n') n--; } return s; }
+static void guidePageMaj(int retour) {
+    if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_GUIDE; return; }
+    if (MN.sel != guideVu) { guideVu = MN.sel; guideHaut = 0; }
+    int np = guideNbPara(GUIDE[MN.sel % nguide].texte);
+    if ((IN.droite || IN.a) && guideHaut < np - 1) guideHaut++;
+    if (IN.gauche && guideHaut > 0) guideHaut--;
+}
+
 /* le nombre de lignes de la page (pour se déplacer) */
 static int pageLignes(void) {
     switch (MN.page) {
@@ -147,6 +186,7 @@ static int pageLignes(void) {
     case PG_VOYAGE: return nbVoyages();
     case PG_QUIJOUE: return EL.vNtous + 1;
     case PG_DUO: return duoLignes();
+    case PG_GUIDE: return nguide;
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
     default: return vieLignes();
     }
@@ -311,6 +351,11 @@ static void menusMaj(float dt) {
         case 13: voixVol = clampf(voixVol + (IN.a ? (voixVol >= .99f ? -1.f : 0.1f) : sens * 0.1f), 0, 1); break;
         case 14: vocVersSuivant(); break;
         case 15: if (IN.a) vocReecouter(); return;
+        case 16: OPT.rapide = !OPT.rapide; break;
+        case 17: OPT.grand = !UI_GRAND; break;
+        case 18: GAUCHER_OPT = !GAUCHER_OPT; break;
+        case 19: if (IN.a) { guideCharger(); pageOuvrir(PG_GUIDE); } return;
+        case 20: if (IN.a) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); optionsSauver(); MN.page = PG_AUCUNE; titreEntrer(); } return;
         case OPT_VOYAGE: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
         }
@@ -321,6 +366,7 @@ static void menusMaj(float dt) {
         if (retour || IN.a) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_QUIJOUE); }
         return;
     case PG_DUO: duoPageMaj(retour); return;
+    case PG_GUIDE: guidePageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -375,6 +421,17 @@ static void cadre(const char *titre) {
     texte(b, px - largeurTexte(b, 24 * ECH), 70 * ECH, 24 * ECH, C4(0x8a5a2b, 1));
 }
 static void aide(const char *t) { if (TACTILE) return; texteC(t, ECR_L / 2, ECR_H - 76 * ECH, 19 * ECH, C4(0x6d6077, 1)); }
+static void guidePageDessiner(void) {
+    float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
+    float dx = lx + lw + 40 * ECH, dw = ECR_L - 110 * ECH - dx;
+    cadre("Guide du joueur");
+    for (int k = 0; k < LIGNES_VUES && MN.premier + k < nguide; k++) ligneListe(k, MN.premier + k == MN.sel, GUIDE[MN.premier + k].titre, "");
+    GuideSec *g = &GUIDE[MN.sel % nguide]; char b[2400]; int np = guideNbPara(g->texte);
+    snprintf(b, sizeof b, "%s", guideDepuis(g->texte, guideHaut));
+    texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x3a2a1c, 1));
+    if (np > 1) { char c[48]; snprintf(c, sizeof c, "paragraphe %d / %d", guideHaut + 1, np); texte(c, dx, ly + lh - 24 * ECH, 18 * ECH, C4(0x8a5a2b, 1)); }
+    aide("Haut / bas : rubrique    A ou droite : la suite    gauche : revenir    B : retour");
+}
 /* la fiche d'un Animone (à droite de la liste, ou en grand) */
 static void ficheDessiner(Mon *m, float x, float y, float w) {
     Espece *e = &ESP[m->esp]; char b[120];
@@ -497,7 +554,7 @@ static void menusDessiner(void) {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         char vMus[8], vFx[8], vVib[8], vVoix[8]; snprintf(vVoix, sizeof vVoix, "%d / 10", (int)(voixVol * 10 + .5f)); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, micEtat(), voixEcoute ? "Écouter" : "Couper", vVoix, vocVersNom[0] ? vocVersNom : "Tous", vocDernier ? vocDernierNom : "aucun", "", ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, micEtat(), voixEcoute ? "Écouter" : "Couper", vVoix, vocVersNom[0] ? vocVersNom : "Tous", vocDernier ? vocDernierNom : "aucun", OPT.rapide ? "Rapides x2" : "Normaux", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", "", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
@@ -508,7 +565,9 @@ static void menusDessiner(void) {
             "Le volume de la musique (0 : coupée).", "Le volume des bruitages et des cris des Animones (0 : coupés).", "Le bruit des pas quand on marche.",
             "La manette (ou le téléphone) vibre aux coups forts, aux captures, aux niveaux gagnés.", "La force des vibrations.",
             "Le talkie-walkie : parle 3 secondes, le jeu te fait réécouter. Ensuite, garde V (ZL à la manette, le bouton micro au doigt) pour parler aux autres joueurs.",
-            "Couper : les messages vocaux des autres ne sont plus joués.", "Le volume des messages vocaux.", "À qui part ton message : tous ceux qui entendent, ou un seul joueur (si l'admin le permet).", "Rejoue le dernier message reçu.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
+            "Couper : les messages vocaux des autres ne sont plus joués.", "Le volume des messages vocaux.", "À qui part ton message : tous ceux qui entendent, ou un seul joueur (si l'admin le permet).", "Rejoue le dernier message reçu.",
+            "Rapides : tout le combat va deux fois plus vite.", "Grande : les menus et les textes sont plus gros (comme sur téléphone).", "Au doigt : gaucher met le bâton à droite et le bouton A à gauche.",
+            "Comment jouer : tout ce qu'il faut savoir, chapitre par chapitre.", "Sauvegarde la partie, puis revient à l'écran titre.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.", ""};
         texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
@@ -528,6 +587,7 @@ static void menusDessiner(void) {
         aide(MN.sel > 0 ? "A : le rejoindre    B : retour" : "B : retour");
         break; }
     case PG_DUO: duoPageDessiner(); break;
+    case PG_GUIDE: guidePageDessiner(); break;
     case PG_VOYAGE: {
         cadre("Voyage rapide");
         int n = nbVoyages();

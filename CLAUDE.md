@@ -137,6 +137,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`vocAppui`). Le fil d'en_ligne.h envoie `EL.vocEnvoi` (`/api/jeu/vocal_envoyer`) et va chercher `EL.vocDemande`
   (`vocal_ecouter`) ; `vocal` / `vocaux` arrivent avec la présence. NAS : `donnees/vocal/`, `/api/admin/vocal` (et `/api/admin/multi`).
   Android : RECORD_AUDIO (preparer.py). `ANIMONE_MICRO_FAUX=1` : un micro imaginaire (essais).
+- Options en plus (comme Animone 2D) : `OPT.rapide` (combat.h double `dt`), `OPT.grand` → `UI_GRAND`, `GAUCHER_OPT` → `GAUCHER`
+  (entrees.h, bouton A de monde.h), guide du joueur `PG_GUIDE` (`guideCharger`, `contenu/guide.json` copié par `copier_histoire.py`).
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
