@@ -110,18 +110,21 @@ static void voyager(const char *id);
 static int ficheCarnet;
 static void carnetDessiner(const Mon *m, float x, float y, float w);   /* vivant.h */
 static void ficheCarnetBouton(float *x, float *y, float *w, float *h) { *w = 230 * ECH; *h = 50 * ECH; *x = ECR_L - 70 * ECH - *w; *y = ECR_H - 140 * ECH; }
-enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER, MN_CARTES };
+enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER, MN_CARTES, MN_DUO };
+static int duoMenuVisible(void); static void duoOuvrir(void); static int duoLignes(void); static void duoPageMaj(int retour); static void duoPageDessiner(void);   /* multi.h */
+static void multiRejoindre(int i); static int multiRejoignable(int i);
 static int decorPossible(void); static void decorOuvrir(void);   /* maison.h */
 static int menuListe(int *l) {
     int n = 0; l[n++] = MN_EQUIPE; l[n++] = MN_SAC; l[n++] = MN_DEX; l[n++] = MN_CARNET; l[n++] = MN_CARTE; l[n++] = MN_VIE; l[n++] = MN_CARTES;
     if (decorPossible()) l[n++] = MN_DECORER;
     if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
     if (EN_LIGNE) l[n++] = MN_QUIJOUE;
+    if (duoMenuVisible()) l[n++] = MN_DUO;
     l[n++] = MN_OPTIONS; l[n++] = MN_SAUVER; l[n++] = MN_FERMER; return n;
 }
 static int menuIdx(int quoi) { int l[16], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes"};
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux"};
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[16]){0})
@@ -142,6 +145,7 @@ static int pageLignes(void) {
     case PG_OPTIONS: return NOPT;
     case PG_VOYAGE: return nbVoyages();
     case PG_QUIJOUE: return EL.vNtous + 1;
+    case PG_DUO: return duoLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
     default: return vieLignes();
     }
@@ -238,6 +242,7 @@ static void menusMaj(float dt) {
         case MN_DECORER: MN.page = PG_AUCUNE; decorOuvrir(); break;
         case MN_MONTURE: MN.page = PG_AUCUNE; montureBascule(); break;
         case MN_QUIJOUE: pageOuvrir(PG_QUIJOUE); break;
+        case MN_DUO: duoOuvrir(); break;
         case MN_OPTIONS: pageOuvrir(PG_OPTIONS); break;
         case MN_SAUVER: P.x = M.x; P.z = M.z; P.angle = M.angle; infoBreve(sauvegarder() ? "Partie sauvegardée !" : "La sauvegarde a échoué"); MN.page = PG_AUCUNE; break;
         default: MN.page = PG_AUCUNE;
@@ -306,8 +311,10 @@ static void menusMaj(float dt) {
         optionsAppliquer(); optionsSauver();
         return; }
     case PG_QUIJOUE:
+        if (IN.a && MN.sel > 0) { multiRejoindre(MN.sel - 1); return; }     /* rejoindre un ami (multi.h) */
         if (retour || IN.a) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_QUIJOUE); }
         return;
+    case PG_DUO: duoPageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -505,13 +512,14 @@ static void menusDessiner(void) {
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             int i = MN.premier + k;
             if (i == 0) { snprintf(b, sizeof b, "%s (toi)", EL.nom); ligneListe(k, i == MN.sel, b, C.nom); }
-            else ligneListe(k, i == MN.sel, EL.vTous[i - 1][0], EL.vTous[i - 1][1]);
+            else { char d[64]; snprintf(d, sizeof d, "%s%s", EL.vTous[i - 1][1], EL.vTousIci[i - 1] ? " (ici)" : multiRejoignable(i - 1) ? "  ›" : ""); ligneListe(k, i == MN.sel, EL.vTous[i - 1][0], d); }
         }
         snprintf(b, sizeof b, n > 1 ? "%d joueurs en ligne" : "Tu es seul en ligne pour l'instant", n); texte(b, dx, ly, 22 * ECH, C4(0x8a5a2b, 1));
         texteBloc(EL.vHors ? "Le NAS ne répond pas : la liste reviendra avec lui." : "Les joueurs sur la même carte que toi se voient, avec l'Animone qui les suit.",
                   dx, ly + 40 * ECH, dw, 20 * ECH, C4(0x6d6077, 1));
-        aide("B : retour");
+        aide(MN.sel > 0 ? "A : le rejoindre    B : retour" : "B : retour");
         break; }
+    case PG_DUO: duoPageDessiner(); break;
     case PG_VOYAGE: {
         cadre("Voyage rapide");
         int n = nbVoyages();

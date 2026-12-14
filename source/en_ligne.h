@@ -19,9 +19,12 @@ static struct {
     char *aSauver; char presence[700]; int presenceNeuve;       /* à envoyer (sous mx) */
     ElRecu recu[EL_MAX]; int nrecu, recuNeuf;                    /* reçu (sous mx) */
     char tous[EL_TOUS][2][44]; int ntous;                        /* « Qui joue ? » : nom, lieu (sous mx) */
+    char tousId[EL_TOUS][12]; int tousIci[EL_TOUS], tousRj[EL_TOUS];   /* son id, sur ma carte, on peut le rejoindre (multi.h) */
+    char multi[400]; int multiN;                                 /* les réglages « Jouer ensemble » reçus avec la présence (multi.h) */
     int horsLigne, envois, reponses;                             /* (sous mx) */
     ElAutre autres[EL_MAX]; int nautres;                         /* ce qu'on dessine (fil du jeu) */
     char vTous[EL_TOUS][2][44]; int vNtous, vHors;
+    char vTousId[EL_TOUS][12]; int vTousIci[EL_TOUS], vTousRj[EL_TOUS];
     float tPresence;
     Mesh corps[6]; int corpsFaits;
     /* entre joueurs (sous mx) : une invitation reçue, un refus, une rencontre (combat, échange) qui commence */
@@ -121,8 +124,11 @@ static int elFil(void *u) {
                     e->marche = (int)jnum(o, "marche", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); e->monture = (int)jnum(o, "monture", 0);
                 }
                 cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "tous")) if (EL.ntous < EL_TOUS) {
-                    snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", "")); EL.ntous++;
+                    snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", ""));
+                    snprintf(EL.tousId[EL.ntous], 12, "%s", jstr(o, "id", "")); EL.tousIci[EL.ntous] = (int)jnum(o, "ici", 0); EL.tousRj[EL.ntous] = (int)jnum(o, "rj", 0); EL.ntous++;
                 }
+                { cJSON *mu = cJSON_GetObjectItem(r, "multi"); char *t = mu ? cJSON_PrintUnformatted(mu) : NULL;     /* jouer ensemble (multi.h) */
+                  if (t && strcmp(t, EL.multi)) { snprintf(EL.multi, sizeof EL.multi, "%s", t); EL.multiN++; } free(t); }
                 cJSON *df = cJSON_GetObjectItem(r, "defi"), *rc = cJSON_GetObjectItem(r, "rencontre");
                 if (df) { snprintf(EL.defi.id, sizeof EL.defi.id, "%s", jstr(df, "id", "")); snprintf(EL.defi.nom, sizeof EL.defi.nom, "%s", jstr(df, "nom", "?"));
                           EL.defi.genre = genreLire(jstr(df, "genre", ""));
@@ -210,6 +216,7 @@ static void enligneMaj(float dt) {
         }
         memcpy(EL.autres, nv, sizeof(ElAutre) * n); EL.nautres = n;
         memcpy(EL.vTous, EL.tous, sizeof EL.tous); EL.vNtous = EL.ntous;
+        memcpy(EL.vTousId, EL.tousId, sizeof EL.tousId); memcpy(EL.vTousIci, EL.tousIci, sizeof EL.tousIci); memcpy(EL.vTousRj, EL.tousRj, sizeof EL.tousRj);
     }
     SDL_UnlockMutex(EL.mx);
     rencontreVue();

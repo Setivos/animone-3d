@@ -49,6 +49,7 @@
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
+#include "multi.h"         /* jouer ensemble : rejoindre un ami, arrivées, à deux sur la même console, renfort */
 #include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
 #include "ecrans.h"
 #include "autotest.h"
@@ -158,7 +159,7 @@ int main(int argc, char **argv) {
         else if (ETAT == E_MONDE) mondeMaj(dt);
         else if (ETAT == E_COMBAT) combatMaj(dt);
         else if (ETAT == E_EVOLUTION) evolutionMaj(dt);
-        sonsApres(dt); vibreMaj(dt);   /* musiques, porte, pas, herbes (sons3d.h) ; la vibration qui s'arrête */
+        sonsApres(dt); vibreMaj(dt); multiMaj(dt);   /* musiques, porte, pas, herbes (sons3d.h) ; la vibration qui s'arrête */
         glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         if (ETAT == E_TITRE || ETAT == E_CHOIX || ETAT == E_ENLIGNE) titreDessiner3D();
         else if (ETAT == E_MONDE) mondeDessiner3D();

@@ -940,7 +940,8 @@ static int vieDessinerPage(void) {
 
 /* ---------------------------------------------------------------- la sauvegarde */
 static void vieSauver(cJSON *j) {
-    if (P.nres) { cJSON *a = cJSON_AddArrayToObject(j, "reserve"); for (int i = 0; i < P.nres; i++) cJSON_AddItemToArray(a, monVersJSON(&P.reserve[i], 0)); }
+    if (P.nres || duoMonOn) { cJSON *a = cJSON_AddArrayToObject(j, "reserve"); for (int i = 0; i < P.nres; i++) cJSON_AddItemToArray(a, monVersJSON(&P.reserve[i], 0));
+                              if (duoMonOn) cJSON_AddItemToArray(a, monVersJSON(&duoMon, 0)); }   /* l'Animone du joueur 2 est rangé dans la réserve (multi.h) */
     if (P.ranchT > 0) cJSON_AddNumberToObject(j, "ranchT", P.ranchT);
     if (P.nranchObj) { cJSON *a = cJSON_AddArrayToObject(j, "ranchObj"); for (int i = 0; i < P.nranchObj; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.ranchObj[i])); }
     if (P.npension || P.noeufs) {

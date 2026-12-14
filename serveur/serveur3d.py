@@ -650,8 +650,11 @@ def jeu_api(quoi, d):
             autres = [v for k, v in _presence.items() if k != pid]
             ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc', 'titre')}
                    for v in autres if v['carte'] == moi['carte']]
-            tous = [{'nom': v['nom'], 'lieu': v['lieu'] or v['carte']} for v in sorted(autres, key=lambda v: v['nom'].lower())]
+            mreg = multi_reglages()
+            tous = [{'id': v['id'], 'nom': v['nom'], 'lieu': v['lieu'] or v['carte'], 'ici': int(v['carte'] == moi['carte']),
+                     **({'rj': 1} if multi_rejoignable(v, mreg) else {})} for v in sorted(autres, key=lambda v: v['nom'].lower())]
             r = dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
+            multi_vue(p, r, mreg)                     # jouer ensemble : rejoindre un ami, arrivées, jouer à deux, renfort
             if p.get('courrier'):                     # des lettres et des cadeaux (monde vivant, admin)
                 r['courrier'] = p['courrier'][:5]
             if moi['carte']:
@@ -667,6 +670,9 @@ def jeu_api(quoi, d):
                 if pid in (r['j1'], r['j2']) and r['etat'] == 'encours':
                     r['etat'] = 'annule'; r['raison'] = '%s a quitté le jeu.' % p['nom']
             return {'ok': 1}
+        if quoi in ('rejoindre', 'renfort_liste', 'renfort_appel'):
+            pid, p = _session(d)
+            return _multi_api(quoi, d, pid, p, maintenant)
         if quoi.startswith('quartier'):
             pid, p = _session(d)
             return _quartier_api(quoi, d, pid, p)
@@ -1054,6 +1060,138 @@ def carte_info(cid):
 def cartes_dehors():
     zones = _contenu_json('monde.json').get('zones', [])
     return [z['carte'] for z in zones if isinstance(z, dict) and z.get('carte') and not z.get('parent') and carte_info(z['carte'])[1]]
+
+
+# ---------------------------------------------------------------- jouer ensemble (comme Animone 2D, « Jouer ensemble » de l'admin)
+# Quatre petites choses entre joueurs, toutes réglables (donnees/multijoueur/reglages.json) :
+#  - « Rejoindre un ami » : dans « Qui joue ? », on va directement à côté d'un joueur en ligne ;
+#  - les arrivées : un petit message dans le jeu quand quelqu'un se connecte ou s'en va ;
+#  - « Jouer à deux » sur la même console (une deuxième manette) : le jeu fait tout, le NAS dit seulement si c'est permis ;
+#  - le renfort : pendant un combat difficile, on appelle l'Animone d'un ami (même pas connecté), il reçoit un petit cadeau.
+MULTI_DEFAUT = {'rejoindre': True, 'rj_visitee': True, 'rj_prix': 0, 'rj_interdites': [], 'rj_refus': [],
+                'arrivees': True, 'arr_son': True, 'arr_delai': 30,
+                'duo': True, 'duo_distance': 8,
+                'renfort': True, 'rf_jour': 1, 'rf_tours': 3, 'rf_ecart': 2, 'rf_difficile': 3, 'rf_cadeau': 50, 'rf_refus': []}
+MULTI_CARTES_JAMAIS = ('ma-maison', 'ma-maison-etage', 'ma-maison-sous-sol')   # la maison de chacun est à lui
+
+
+def _multi_fichier(nom):
+    return os.path.join(DONNEES, 'multijoueur', nom)
+
+
+def multi_reglages():
+    try:
+        with open(_multi_fichier('reglages.json'), encoding='utf-8') as f:
+            r = json.load(f)
+    except (OSError, ValueError):
+        r = {}
+    if not isinstance(r, dict):
+        r = {}
+    for k, v in MULTI_DEFAUT.items():
+        r.setdefault(k, list(v) if isinstance(v, list) else v)
+    return r
+
+
+def _multi_ecrire(nom, j):
+    os.makedirs(_multi_fichier(''), exist_ok=True)
+    with open(_multi_fichier(nom + '.tmp'), 'w', encoding='utf-8') as f:
+        json.dump(j, f, ensure_ascii=False, indent=1)
+    os.replace(_multi_fichier(nom + '.tmp'), _multi_fichier(nom))
+
+
+def multi_journal():
+    try:
+        with open(_multi_fichier('renforts.json'), encoding='utf-8') as f:
+            j = json.load(f)
+        return j if isinstance(j, list) else []
+    except (OSError, ValueError):
+        return []
+
+
+def multi_rejoignable(a, reg=None):
+    """Peut-on rejoindre ce joueur là où il est ?"""
+    reg = reg or multi_reglages()
+    c = a.get('carte') or ''
+    return bool(reg['rejoindre'] and c and c not in MULTI_CARTES_JAMAIS and not c.startswith('tour-etage-')
+                and c not in reg['rj_interdites'] and a['id'] not in reg['rj_refus'])
+
+
+def _renfort_reste(p, reg):
+    r = p.get('renfort') or {}
+    deja = r.get('n', 0) if r.get('jour') == time.strftime('%Y-%m-%d') else 0
+    return max(0, int(reg['rf_jour']) - deja)
+
+
+def multi_vue(p, r, reg=None):
+    """Les réglages que le jeu doit connaître (dans chaque réponse de présence)."""
+    reg = reg or multi_reglages()
+    r['multi'] = {'rj': int(bool(reg['rejoindre'])), 'rjv': int(bool(reg['rj_visitee'])), 'rjp': reg['rj_prix'],
+                  'arr': int(bool(reg['arrivees'])), 'arrs': int(bool(reg['arr_son'])), 'arrd': reg['arr_delai'],
+                  'duo': int(bool(reg['duo'])), 'duod': reg['duo_distance'],
+                  'rf': int(bool(reg['renfort'])), 'rft': reg['rf_tours'], 'rfe': reg['rf_ecart'], 'rfd': reg['rf_difficile'],
+                  'rfr': _renfort_reste(p, reg)}
+
+
+def _multi_meilleur(q):
+    """L'Animone le plus fort de l'équipe d'un joueur (dans sa dernière sauvegarde)."""
+    eq = [m for m in ((q.get('partie') or {}).get('equipe') or []) if isinstance(m, dict) and m.get('animone')]
+    if not eq:
+        return None
+    m = max(eq, key=lambda m: _nombre(m.get('niveau'), 1, 100, 1))
+    return {k: m[k] for k in ('animone', 'niveau', 'xp', 'surnom', 'brillant', 'car', 'tc', 'lg', 'amitie') if k in m}
+
+
+def _multi_api(quoi, d, pid, p, maintenant):
+    reg = multi_reglages()
+    if quoi == 'rejoindre':           # où est ce joueur, à l'instant (pour aller à côté de lui) ?
+        if not reg['rejoindre']:
+            raise JeuErreur("« Rejoindre un ami » est éteint dans l'admin.")
+        a = _presence.get(str(d.get('vers', '')))
+        if not a or maintenant - a['t'] > PRESENCE_DUREE or a['id'] == pid:
+            raise JeuErreur("Ce joueur n'est plus en ligne.")
+        if not multi_rejoignable(a, reg):
+            raise JeuErreur("On ne peut pas rejoindre %s là où il est." % a['nom'])
+        return {'carte': a['carte'], 'x': a['x'], 'z': a['z'], 'nom': a['nom'], 'lieu': a.get('lieu', '')}
+    if not reg['renfort']:
+        raise JeuErreur("Le renfort est éteint dans l'admin.")
+    if quoi == 'renfort_liste':       # les amis qui peuvent venir en renfort : chacun prête son Animone le plus fort
+        enligne = {k for k, v in _presence.items() if maintenant - v['t'] <= PRESENCE_DUREE}
+        out = []
+        for qid, q in parties_toutes().items():
+            if qid == pid or qid in reg['rf_refus']:
+                continue
+            m = _multi_meilleur(q)
+            if m:
+                out.append({'id': qid, 'nom': q.get('nom', '?'), 'enligne': int(qid in enligne), 'mon': m})
+        out.sort(key=lambda x: (-x['enligne'], x['nom'].lower()))
+        return {'amis': out[:8], 'reste': _renfort_reste(p, reg)}
+    # renfort_appel : on le note, et l'ami reçoit un petit cadeau par courrier
+    if _renfort_reste(p, reg) <= 0:
+        raise JeuErreur("Tu as déjà appelé un renfort aujourd'hui. Reviens demain !")
+    qid = str(d.get('ami', ''))
+    try:
+        q = partie_lire(qid)
+    except JeuErreur:
+        q = None
+    if not q or qid == pid or qid in reg['rf_refus']:
+        raise JeuErreur("Cet ami ne peut pas venir.")
+    m = _multi_meilleur(q)
+    if not m:
+        raise JeuErreur("%s n'a pas d'Animone à prêter." % q.get('nom', '?'))
+    jour = time.strftime('%Y-%m-%d')
+    r = p.get('renfort') or {}
+    p['renfort'] = {'jour': jour, 'n': (r.get('n', 0) if r.get('jour') == jour else 0) + 1}
+    partie_ecrire(pid, p)
+    nom_m = m.get('surnom') or m.get('animone', 'Animone')
+    lettre = {'de': p['nom'][:24], 'texte': "%s a appelé %s en renfort pendant un combat difficile ! Merci pour le coup de main." % (p['nom'], nom_m)}
+    if reg['rf_cadeau'] > 0:
+        lettre['argent'] = reg['rf_cadeau']
+    courrier_ajouter(qid, q, lettre)
+    j = multi_journal()
+    j.append({'t': int(maintenant), 'de': p['nom'], 'ami': q.get('nom', '?'), 'mon': nom_m, 'niv': m.get('niveau', 1),
+              'carte': (_presence.get(pid) or {}).get('lieu', '')})
+    _multi_ecrire('renforts.json', j[-200:])
+    return {'ok': 1, 'nom': q.get('nom', '?'), 'mon': m, 'reste': _renfort_reste(p, reg)}
 
 
 def courrier_ajouter(pid, p, m):

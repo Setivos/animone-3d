@@ -13,7 +13,7 @@ static int uiOuverte(void) {
     if (cartesActif()) return 0;                 /* le Duel (recopié d'Animone 2D) a ses sons */
     switch (ETAT) {
     case E_TITRE: case E_CHOIX: case E_ENLIGNE: return 1;
-    case E_COMBAT: return B.etat == B_MENU || B.etat == B_ATTAQUES || B.etat == B_EQUIPE || B.etat == B_OUBLIER;
+    case E_COMBAT: return B.etat == B_MENU || B.etat == B_ATTAQUES || B.etat == B_EQUIPE || B.etat == B_OUBLIER || B.etat == B_DUO || B.etat == B_RENFORT;
     case E_MONDE: return MN.page || albumActif() || missionsActif() || raidActif() || H.carnet || H.noeud || V.choix || V.calin || DEC.on || RC.etat != RC_RIEN;
     }
     return 0;

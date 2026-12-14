@@ -127,6 +127,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   écran : `sonsInterface` (touches dans un menu ouvert, `uiOuverte`), `sonsApres` (porte, musique, combat, victoire, pas, herbes),
   `combatSon` (événements du combat), `sonDrapeau` (appelé par `poserDrap` : quête, médaille, coffre, objet). Volumes, pas et
   vibrations dans les options (`options.json`). Les écrans recopiés d'Animone 2D (Duel, `ecran2d.h`) jouent leurs sons eux-mêmes.
+- Jouer ensemble (comme multi.h d'Animone 2D) : `source/multi.h` (après maj.h) : réglages `MU` reçus avec la présence (`EL.multi`,
+  `multi` de serveur3d.py, `donnees/multijoueur/reglages.json`), arrivées (`multiArrivees`, ids `EL.vTousId`), rejoindre un ami
+  (« Qui joue ? » → `/api/jeu/rejoindre`), renfort (`B.rf`, `B_RENFORT`, `renfortTour` dans `tour()`, `/api/jeu/renfort_liste|renfort_appel`,
+  cadeau par courrier), à deux sur la même console (`DUO`, `duoMon` hors de l'équipe, rangé dans la réserve à la sauvegarde ; 2e manette
+  `MANETTE2` ou I J K L + O ; combat `B.duo` = `B.coop` sans réseau : `coopTour`, `B_DUO`, `duoApresKO`). Page `PG_DUO` (menu « Jouer à deux »).
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

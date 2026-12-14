@@ -22,7 +22,7 @@ static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
        PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED, PG_AVENTURES, PG_MARCHE, PG_TRESOR, PG_RELACHER,     /* la vie au village (vie.h) */
-       PG_GRAINES, PG_CADEAU };                                                         /* le jardin, la boîte aux lettres (village.h) */
+       PG_GRAINES, PG_CADEAU, PG_DUO };   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -45,6 +45,8 @@ static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheAc
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
+static Mon duoMon; static int duoMonOn;     /* à deux sur la même console : l'Animone du joueur 2, hors de l'équipe (multi.h) */
+static void duoMaj(float dt); static void duoDessiner3D(void); static void duoDessiner2D(void);   /* multi.h */
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
 static int cartesMaj(float dt); static void cartesDessiner2D(void); static int cartesActif(void);   /* cartes.h */
 static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
@@ -244,6 +246,7 @@ static void mondeMaj(float dt) {
         lecteurAvancer(&M.montLect, dt);
     }
     promeneursMaj(dt);
+    duoMaj(dt);                      /* le joueur 2, à deux sur la même console (multi.h) */
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
         int t = vieSuiveur(); Modele *mo = &espece(P.equipe[t].esp)->modele;
         lecteurJouer(&M.suivLect, mo, M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
@@ -303,6 +306,7 @@ static void mondeDessiner3D(void) {
     } else dessinerPerso(&JOUEUR, v3(M.x, M.y, M.z), M.angle, M.marche, TEMPS);
     promeneursDessiner();
     enligneDessiner3D();
+    duoDessiner3D();
     histoireDessiner3D();
     tourDessiner3D();
     vieDessiner3D();
@@ -351,6 +355,7 @@ static void mondeDessiner2D(void) {
     }
     feteDessiner2D();                /* le bandeau de la fête du moment (fetes.h) */
     enligneDessiner2D();
+    duoDessiner2D();
     histoireDessiner2D();
     pecheDessiner2D();
     vieDessiner2D();

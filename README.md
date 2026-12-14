@@ -421,6 +421,15 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
   (ses propres cartes) ;
 - en ligne : devant un autre joueur, **Duel de cartes** et **Échanger des cartes** (aussi depuis l'écran « Amis » du Duel).
 
+### Jouer ensemble (comme Animone 2D)
+
+- **Rejoindre un ami** : dans « Qui joue ? », A sur un joueur en ligne nous emmène à côté de lui (sur une carte déjà visitée).
+- **Arrivées** : un petit message quand un joueur se connecte ou s'en va.
+- **Jouer à deux** (Menu → Jouer à deux) : une 2e manette (un Joy-Con suffit) mène un 2e héros avec son Animone, qui combat à nos
+  côtés (chacun choisit son attaque).
+- **Renfort** : pendant un combat difficile, une fois par jour, on appelle l'Animone d'un ami, qui aide quelques tours ; l'ami
+  reçoit un petit cadeau par courrier. Tout se règle sur le NAS (`donnees/multijoueur/reglages.json`).
+
 ### Sons, musiques et vibrations (comme Animone 2D)
 
 Les mêmes musiques et bruitages qu'Animone 2D (petit synthétiseur, ou les fichiers de l'atelier : `sons/`, `sons/cris/`,
