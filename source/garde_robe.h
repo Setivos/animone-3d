@@ -1,4 +1,4 @@
-/* garde_robe.h — Mon apparence (Menu → Plus → Système), comme « Mon apparence » d'Animone 2D : pour chaque partie (coiffure, haut,
+/* garde_robe.h — Mon apparence (Menu → Plus → Système), comme « Mon apparence » d'Animone 2D : pour chaque partie (visage, yeux, nez, joues, coiffure, haut,
    bas, chaussures, chapeau, accessoire) une pièce et une couleur, et la couleur de peau ; à droite, le héros en 3D qui tourne.
    Gauche / droite (ou A) : la pièce ou la couleur suivante. Une pièce fermée se voit, mais ne se garde pas en sortant :
    A l'achète si elle a un prix ; sinon on dit comment la gagner (médaille, machine à coudre). Les données : apparence.h.
@@ -13,7 +13,7 @@ static int grLignes(void) { return GR_FINI + 1; }
 static int grPartie(int s, int *coul) { if (s == 0) { *coul = 1; return AP_PEAU; } *coul = s % 2 == 0; return (s + 1) / 2; }
 static void grOuvrir(void) { apCharger(); GR.dos = 0; GR.avant = P.look; pageOuvrir(PG_APPARENCE); compter("ouvrir-apparence", 1); }
 static void grFermer(void) {
-    for (int k = AP_CHEVEUX; k < AP_N; k++) { int i = lookPiece(&P.look, k); if (i >= 0 && !apLibre(i)) memcpy(P.look.piece[k], GR.avant.piece[k], sizeof P.look.piece[k]); }
+    for (int k = AP_PEAU + 1; k < AP_N; k++) { int i = lookPiece(&P.look, k); if (i >= 0 && !apLibre(i)) memcpy(P.look.piece[k], GR.avant.piece[k], sizeof P.look.piece[k]); }
     if (memcmp(&P.look, &GR.avant, sizeof P.look)) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); }
     pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_APPARENCE);
 }
@@ -30,7 +30,7 @@ static void grCouleur(int k, int sens) {
     P.look.coul[k] = APC[k][pos];
 }
 static void grHasard(void) {
-    for (int k = AP_CHEVEUX; k < AP_N; k++) {
+    for (int k = AP_PEAU + 1; k < AP_N; k++) {
         int l[AP_MAXP + 1], n = apChoix(k, l), m = 0;
         for (int i = 0; i < n; i++) if (apLibre(l[i])) l[m++] = l[i];
         if (m) { int i = l[rand() % m]; snprintf(P.look.piece[k], sizeof P.look.piece[k], "%s", i < 0 ? "-" : APP[i].id); }
@@ -71,7 +71,7 @@ static void grPageMaj(int retour) {
 }
 
 static const char *grCoulNom(int k) {
-    static const char *N[AP_N] = {"Couleur de peau", "Couleur des cheveux", "Couleur du haut", "Couleur du bas", "Couleur des chaussures", "Couleur du chapeau", "Couleur de l'accessoire"};
+    static const char *N[AP_N] = {"Couleur de peau", "Couleur de la bouche", "Couleur des yeux", "Couleur du nez", "Couleur des joues", "Couleur des cheveux", "Couleur du haut", "Couleur du bas", "Couleur des chaussures", "Couleur du chapeau", "Couleur de l'accessoire"};
     return N[k];
 }
 /* le héros en 3D dans le panneau de droite (x, y, w, h : sur la toile) */

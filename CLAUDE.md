@@ -177,6 +177,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Apparence des habitants (demande de steve, 2026-12-14) : atelier → Habitants (`serveur/atelier3d/habitants.js`, `/api/admin/atelier/habitants`),
   `contenu/pnj3d.json` (`habitants` : "<carte>:<id>", `noms` : "<nom>" -> texte de `lookTexte`) ; `pnjApparence` / `pnjSiNomme` (apparence.h)
   donnent à `Habitant.corps` + `Habitant.jambe` le dessin du héros (`dessinerPersoJ`). Étape 68 du scénario.
+  Corps de base et visage (steve, 2026-12-14) : parties `AP_VISAGE`, `AP_YEUX`, `AP_NEZ`, `AP_JOUES` (jeu.h, juste après la peau) ; le corps commun
+  = la pièce de partie « corps » d'apparence3d.json (`AP_CORPS`, couleurs « haut » / « peau ») ; sans pièce « visage », l'ancienne tête (`AP_AVEC_VISAGE`).
+  `habFormes(AP, l)` de habitants.js fait le même dessin (sert aussi à carte3d.js). Étape 70 du scénario.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

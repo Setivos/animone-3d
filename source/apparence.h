@@ -10,8 +10,8 @@
    Inclus après carte.h. */
 #pragma once
 
-static const char *AP_CLE[AP_N] = {"peau", "cheveux", "haut", "bas", "chaussures", "chapeau", "accessoire"};
-static const char *AP_NOM[AP_N] = {"Peau", "Coiffure", "Haut", "Bas", "Chaussures", "Chapeau", "Accessoire"};
+static const char *AP_CLE[AP_N] = {"peau", "visage", "yeux", "nez", "joues", "cheveux", "haut", "bas", "chaussures", "chapeau", "accessoire"};
+static const char *AP_NOM[AP_N] = {"Peau", "Visage", "Yeux", "Nez", "Joues", "Coiffure", "Haut", "Bas", "Chaussures", "Chapeau", "Accessoire"};
 #define AP_MAXP 160
 #define AP_MAXC 24
 typedef struct { char id[24], nom[40], aussi[40], succes[28]; int partie, prix, verrou; cJSON *formes; } Piece;
@@ -19,34 +19,38 @@ static Piece APP[AP_MAXP]; static int APN = -1;
 static unsigned APC[AP_N][AP_MAXC]; static int APNC[AP_N];
 static char AP_DEPART[AP_N][24];
 static cJSON *AP_J;
+static cJSON *AP_CORPS;            /* le corps de base (la pièce de partie « corps ») : torse, bras, mains, cou, jambe nue */
+static int AP_AVEC_VISAGE;         /* des pièces « visage » existent (sinon la tête, les yeux et les joues d'avant) */
 
+static int apAucunPossible(int k) { return k == AP_CHAPEAU || k == AP_ACCESSOIRE || k == AP_BAS || k == AP_NEZ || k == AP_JOUES; }
 static int apPartie(const char *cle) { for (int k = 0; k < AP_N; k++) if (!strcmp(cle, AP_CLE[k])) return k; return -1; }
 static unsigned apHex(const char *h) { V3 c = couleurHex(h); return 0x1000000u | ((unsigned)(c.x * 255 + .5f) << 16) | ((unsigned)(c.y * 255 + .5f) << 8) | (unsigned)(c.z * 255 + .5f); }
 static V3 apV3(unsigned c) { return v3(((c >> 16) & 255) / 255.f, ((c >> 8) & 255) / 255.f, (c & 255) / 255.f); }
 static void apCharger(void) {
     if (APN >= 0) return;
-    APN = 0; AP_J = lireJSON("apparence3d.json");
+    APN = 0; AP_J = lireJSON("apparence3d.json"); AP_CORPS = NULL; AP_AVEC_VISAGE = 0;
     cJSON *it, *cl = cJSON_GetObjectItem(AP_J, "couleurs");
     for (int k = 0; k < AP_N; k++) { APNC[k] = 0; cJSON_ArrayForEach(it, cJSON_GetObjectItem(cl, AP_CLE[k])) if (cJSON_IsString(it) && APNC[k] < AP_MAXC) APC[k][APNC[k]++] = apHex(it->valuestring);
         if (!APNC[k]) APC[k][APNC[k]++] = apHex(k == AP_PEAU ? "#f2c9a0" : "#888888"); }
     cJSON *dep = cJSON_GetObjectItem(AP_J, "depart");
     for (int k = 0; k < AP_N; k++) snprintf(AP_DEPART[k], sizeof AP_DEPART[k], "%s", jstr(dep, AP_CLE[k], ""));
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(AP_J, "pieces")) if (APN < AP_MAXP) {
+        if (!strcmp(jstr(it, "partie", ""), "corps")) { if (!AP_CORPS) AP_CORPS = cJSON_GetObjectItem(it, "formes"); continue; }
         int k = apPartie(jstr(it, "partie", "")); if (k <= AP_PEAU) continue;
+        if (k == AP_VISAGE) AP_AVEC_VISAGE = 1;
         Piece *p = &APP[APN++]; memset(p, 0, sizeof *p); p->partie = k;
         snprintf(p->id, sizeof p->id, "%s", jstr(it, "id", "")); snprintf(p->nom, sizeof p->nom, "%s", jstr(it, "nom", p->id));
         snprintf(p->aussi, sizeof p->aussi, "%s", jstr(it, "aussi", "")); snprintf(p->succes, sizeof p->succes, "%s", jstr(it, "succes", ""));
         p->prix = (int)jnum(it, "prix", 0); p->verrou = cJSON_IsTrue(cJSON_GetObjectItem(it, "verrou")); p->formes = cJSON_GetObjectItem(it, "formes");
     }
     /* la pièce de départ doit exister et être ouverte : sinon la première ouverte de sa partie */
-    for (int k = AP_CHEVEUX; k < AP_N; k++) {
-        int ok = !AP_DEPART[k][0] && (k == AP_CHAPEAU || k == AP_ACCESSOIRE);
+    for (int k = AP_PEAU + 1; k < AP_N; k++) {
+        int ok = !AP_DEPART[k][0] && apAucunPossible(k) && k != AP_BAS;
         for (int i = 0; i < APN && !ok; i++) if (APP[i].partie == k && !APP[i].verrou && !strcmp(APP[i].id, AP_DEPART[k])) ok = 1;
         for (int i = 0; i < APN && !ok; i++) if (APP[i].partie == k && !APP[i].verrou) { snprintf(AP_DEPART[k], sizeof AP_DEPART[k], "%s", APP[i].id); ok = 1; }
     }
 }
 static int apIdx(const char *id) { apCharger(); if (!id || !id[0]) return -1; for (int i = 0; i < APN; i++) if (!strcmp(APP[i].id, id)) return i; return -1; }
-static int apAucunPossible(int k) { return k == AP_CHAPEAU || k == AP_ACCESSOIRE || k == AP_BAS; }
 /* les choix d'une partie, dans l'ordre : -1 = aucun (chapeau, accessoire, bas), puis ses pièces */
 static int apChoix(int k, int *l) { apCharger(); int n = 0; if (apAucunPossible(k)) l[n++] = -1; for (int i = 0; i < APN; i++) if (APP[i].partie == k) l[n++] = i; return n; }
 /* ouverte : sans verrou, ou gagnée / achetée (« tenue:<id> »), ou sa médaille obtenue (« succes:<id> », comme les verrous d'Animone 2D) */
@@ -140,7 +144,7 @@ static int apFormes(Constr *c, cJSON *formes, int k, const Look *l, int jambe) {
         for (int m = 0; m < (cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir")) ? 2 : 1); m++) {
             V3 p = pos, r = rot; if (m) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }
             M4 mt = transfo(p, r, t);
-            if (!strcmp(forme, "sphere")) cSphere(c, mt, col, lum, 10, 6);
+            if (!strcmp(forme, "sphere")) { int so = (int)jnum(f, "seg", 10), la = (int)jnum(f, "lat", 6); cSphere(c, mt, col, lum, so < 3 ? 3 : so > 32 ? 32 : so, la < 2 ? 2 : la > 24 ? 24 : la); }
             else if (!strcmp(forme, "cylindre") || !strcmp(forme, "cone"))
                 cTronc(c, mt, (float)jnum(f, "bas", 1), (float)jnum(f, "haut", !strcmp(forme, "cone") ? 0 : 1), col, lum, seg);
             else if (!strcmp(forme, "prisme")) cPrisme(c, mt, col, lum);
@@ -152,22 +156,25 @@ static int apFormes(Constr *c, cJSON *formes, int k, const Look *l, int jambe) {
 }
 static void persoConstruire(const Look *l, Mesh *corps, Mesh *jambe) {
     apCharger();
-    Constr c = {0}; V3 peau = apV3(lookCoul(l, AP_PEAU)), habit = apV3(lookCoul(l, AP_HAUT));
-    /* le corps de base : torse et bras (la couleur du haut), mains, tête, yeux, joues */
-    cTronc(&c, transfo(v3(0, .5f, 0), v3(0, 0, 0), v3(1, .42f, 1)), .21f, .15f, habit, 0, 10);
-    cSphere(&c, transfo(v3(.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
-    cSphere(&c, transfo(v3(-.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
-    cSphere(&c, transfo(v3(.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
-    cSphere(&c, transfo(v3(-.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
-    cTronc(&c, transfo(v3(0, .74f, 0), v3(0, 0, 0), v3(1, .08f, 1)), .08f, .08f, peau, 0, 8);
-    cSphere(&c, transfo(v3(0, .98f, 0), v3(0, 0, 0), v3(.3f, .29f, .29f)), peau, 0, 14, 10);
-    for (int s = -1; s <= 1; s += 2) {
-        cSphere(&c, transfo(v3(s * .1f, .96f, .265f), v3(0, 0, 0), v3(.042f, .055f, .03f)), couleurHex("#2a1d16"), 0, 8, 5);
-        cSphere(&c, transfo(v3(s * .17f, .89f, .24f), v3(0, 0, 0), v3(.045f, .03f, .02f)), couleurHex("#f2a0a0"), 0, 6, 4);
+    Constr c = {0}, j = {0}; V3 peau = apV3(lookCoul(l, AP_PEAU)), habit = apV3(lookCoul(l, AP_HAUT));
+    if (AP_CORPS) { apFormes(&c, AP_CORPS, AP_PEAU, l, 0); apFormes(&j, AP_CORPS, AP_PEAU, l, 1); }   /* le corps de base (admin → Personnages → Corps) */
+    else {                                     /* le corps d'avant : torse et bras (la couleur du haut), mains, cou, jambe nue */
+        cTronc(&c, transfo(v3(0, .5f, 0), v3(0, 0, 0), v3(1, .42f, 1)), .21f, .15f, habit, 0, 10);
+        cSphere(&c, transfo(v3(.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
+        cSphere(&c, transfo(v3(-.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
+        cSphere(&c, transfo(v3(.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
+        cSphere(&c, transfo(v3(-.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
+        cTronc(&c, transfo(v3(0, .74f, 0), v3(0, 0, 0), v3(1, .08f, 1)), .08f, .08f, peau, 0, 8);
+        cTronc(&j, transfo(v3(0, -.15f, 0), v3(0, 0, 0), v3(1, .3f, 1)), .06f, .06f, peau, 0, 8);
     }
-    Constr j = {0};
-    cTronc(&j, transfo(v3(0, -.15f, 0), v3(0, 0, 0), v3(1, .3f, 1)), .06f, .06f, peau, 0, 8);   /* la jambe nue (le bas et les chaussures la couvrent) */
-    for (int k = AP_CHEVEUX; k < AP_N; k++) {
+    if (!AP_AVEC_VISAGE) {                     /* sans pièces « visage » : la tête, les yeux et les joues d'avant */
+        cSphere(&c, transfo(v3(0, .98f, 0), v3(0, 0, 0), v3(.3f, .29f, .29f)), peau, 0, 14, 10);
+        for (int s = -1; s <= 1; s += 2) {
+            cSphere(&c, transfo(v3(s * .1f, .96f, .265f), v3(0, 0, 0), v3(.042f, .055f, .03f)), couleurHex("#2a1d16"), 0, 8, 5);
+            cSphere(&c, transfo(v3(s * .17f, .89f, .24f), v3(0, 0, 0), v3(.045f, .03f, .02f)), couleurHex("#f2a0a0"), 0, 6, 4);
+        }
+    }
+    for (int k = AP_PEAU + 1; k < AP_N; k++) {
         int i = lookPiece(l, k); if (i < 0) continue;
         apFormes(&c, APP[i].formes, k, l, 0); apFormes(&j, APP[i].formes, k, l, 1);
     }
