@@ -1784,6 +1784,12 @@ static int autotestMaj(float dt) {
           DECOR_ANGLE = PI / 2; decorJSONDessiner(&c2, "barriere", v3(5.5f, 0, 5.5f), 5, 5, 1); DECOR_ANGLE = DECOR_SANS_ANGLE;
           verifier(c1.n > 0 && c1.n == c2.n && (fabsf(c1.v[0] - c2.v[0]) > 1e-3f || fabsf(c1.v[2] - c2.v[2]) > 1e-3f), "un décor tourné dans l'atelier est dessiné tourné");
           free(c1.v); free(c2.v); }
+        { Constr c1 = {0}, c2 = {0};      /* un décor dessiné en C (pas dans decors3d.json) : ses sommets sont tournés (cTourner) */
+          decorPiece(&c1, "decor-inconnu-essai", 5, 5, NULL);
+          DECOR_ANGLE = PI / 4; decorPiece(&c2, "decor-inconnu-essai", 5, 5, NULL); DECOR_ANGLE = DECOR_SANS_ANGLE;
+          int diff = 0; for (int i = 0; i < c1.n && i < c2.n; i++) if (fabsf(c1.v[i * 10] - c2.v[i * 10]) > 1e-3f) diff = 1;
+          verifier(c1.n > 0 && c1.n == c2.n && diff, "un décor dessiné en C est tourné aussi");
+          free(c1.v); free(c2.v); }
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].cache) { h = &C.pnj[i]; break; }
         verifier(h != NULL, "un habitant ordinaire à Bourg-Trèfle");
         if (h) {

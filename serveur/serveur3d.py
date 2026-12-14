@@ -244,6 +244,8 @@ def maj_installer(force=False):
             dest = os.path.join(APP_DIR, *rel.split('/'))
             if rel not in apres and rel.startswith('contenu/') and os.path.exists(dest) and _sha(dest) == emp:
                 os.remove(dest); retires += 1
+        if gardes:
+            contenu_completer(data)
         r['installee'] = d['n']; r['fichiers'] = apres; r['date'] = int(time.time()); r['gardes'] = gardes
         maj_ecrire(r)
         _maj['etat'] = ''
@@ -1175,6 +1177,10 @@ def atelier_ecrire(rel, donnees, version=None, quoi=''):
             raise MajErreur('Ce fichier a changé depuis que vous l\'avez ouvert (autre onglet ?). Rechargez la page.')
     data = json.dumps(donnees, ensure_ascii=False, indent=1).encode('utf-8')
     if ancien:
+        try:
+            _enleves_noter(rel, json.loads(ancien.decode('utf-8')), donnees)
+        except (UnicodeDecodeError, ValueError):
+            pass
         d = _histo_dossier(rel); os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, '%d.json' % int(time.time() * 1000)), 'wb') as f:
             f.write(ancien)
@@ -1190,6 +1196,94 @@ def atelier_ecrire(rel, donnees, version=None, quoi=''):
     os.replace(p + '.tmp', p)
     journal('Atelier : %s %s' % (rel, quoi or 'changé'))
     return {'ok': 1, 'version': hashlib.sha1(data).hexdigest()[:12]}
+
+
+# ---------------------------------------------------------------- les nouveautés d'une Release dans un fichier changé sur le NAS
+# Un fichier de contenu changé ici est gardé à la mise à jour (maj_installer) : sans ceci, il ne recevrait jamais ce qu'une
+# Release ajoute (ex. : les pièces visage, yeux, nez, joues d'apparence3d.json). On y ajoute donc les clés et les éléments
+# (listes d'objets à « id ») de la Release qu'il n'a pas, sauf ceux enlevés à la main (notés dans donnees/enleves.json).
+def _chemins(d, base=''):
+    """Les clés (« a/b ») et les éléments à id (« a/#id ») d'un JSON."""
+    out = set()
+    if isinstance(d, dict):
+        for k, v in d.items():
+            c = base + '/' + str(k); out.add(c); out |= _chemins(v, c)
+    elif isinstance(d, list):
+        for x in d:
+            if isinstance(x, dict) and isinstance(x.get('id'), str):
+                out.add(base + '/#' + x['id'])
+    return out
+
+
+def _enleves_lire():
+    try:
+        with open(os.path.join(DONNEES, 'enleves.json'), encoding='utf-8') as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _enleves_noter(rel, ancien, neuf):
+    a, n = _chemins(ancien), _chemins(neuf)
+    moins, plus = a - n, n & set(_enleves_lire().get(rel, []))
+    if not moins and not plus:
+        return
+    e = _enleves_lire(); l = (set(e.get(rel, [])) | moins) - n
+    e[rel] = sorted(l)[-2000:]
+    os.makedirs(DONNEES, exist_ok=True)
+    with open(os.path.join(DONNEES, 'enleves.json') + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(e, f, ensure_ascii=False)
+    os.replace(os.path.join(DONNEES, 'enleves.json') + '.tmp', os.path.join(DONNEES, 'enleves.json'))
+
+
+def contenu_fusion(ici, rel_d, enleves, base=''):
+    """ici + ce que la Release (rel_d) a en plus ; renvoie (fusion, nombre d'ajouts)."""
+    n = 0
+    if isinstance(ici, dict) and isinstance(rel_d, dict):
+        for k, v in rel_d.items():
+            c = base + '/' + str(k)
+            if k not in ici:
+                if c not in enleves:
+                    ici[k] = v; n += 1
+            else:
+                ici[k], m = contenu_fusion(ici[k], v, enleves, c); n += m
+    elif isinstance(ici, list) and isinstance(rel_d, list):
+        ids = {x.get('id') for x in ici if isinstance(x, dict)}
+        for x in rel_d:
+            if isinstance(x, dict) and isinstance(x.get('id'), str) and x['id'] not in ids and base + '/#' + x['id'] not in enleves:
+                ici.append(x); n += 1
+    return ici, n
+
+
+def contenu_completer(zbytes=None):
+    """Complète les fichiers JSON du contenu changés sur le NAS avec les nouveautés de la Release installée."""
+    try:
+        z = zipfile.ZipFile(io.BytesIO(zbytes) if zbytes else RELEASE_ZIP)
+    except (OSError, zipfile.BadZipFile):
+        return []
+    enl, faits = _enleves_lire(), []
+    with z:
+        for info in z.infolist():
+            nom = info.filename
+            if not nom.startswith('animone3d/contenu/') or not nom.endswith('.json') or '..' in nom.split('/'):
+                continue
+            rel = nom[len('animone3d/contenu/'):]
+            p = os.path.join(RACINE, *rel.split('/'))
+            try:
+                data = z.read(info); ici_b = open(p, 'rb').read()
+                if ici_b == data:
+                    continue
+                ici, rd = json.loads(ici_b.decode('utf-8')), json.loads(data.decode('utf-8'))
+            except (OSError, KeyError, UnicodeDecodeError, ValueError):
+                continue
+            ici, n = contenu_fusion(ici, rd, set(enl.get(rel, [])))
+            if n:
+                try:
+                    atelier_ecrire(rel, ici, None, '+ %d nouveauté(s) de la Release' % n); faits.append(rel)
+                except MajErreur:
+                    pass
+    return faits
 
 
 def atelier_historique(rel):
@@ -4297,6 +4391,8 @@ class Requete(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     print(f'Animone 3D : contenu {RACINE}, port {PORT} ({len(fichiers())} fichiers)', flush=True)
     consoles_charger()
+    if os.path.exists(RELEASE_ZIP):
+        contenu_completer()
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':
         threading.Thread(target=maj_auto, daemon=True).start()
     ThreadingHTTPServer(('', PORT), Requete).serve_forever()

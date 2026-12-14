@@ -80,6 +80,12 @@ static void cPoint(Constr *c, V3 p, V3 nrm, V3 col, float lum) {
 /* l'export des décors en formes simples (decors.h, ANIMONE3D_DECORS_EXPORT) : cBoite, cTronc, cSphere sont notées au lieu
    d'être dessinées ; un triangle posé à la main (cTri, cQuad) ne peut pas l'être : CREC_AUTRE le compte */
 static void (*CREC)(const char *forme, M4 m, float rb, float rt, V3 col, float lum, int seg, int lat); static int CREC_AUTRE;
+/* tourner autour de l'axe vertical passant par p les sommets ajoutés depuis n0 (positions et normales) */
+static void cTourner(Constr *c, int n0, V3 p, float a) {
+    float s = sinf(a), k = cosf(a);
+    for (int i = n0; i < c->n; i++) { float *d = c->v + i * 10, x = d[0] - p.x, z = d[2] - p.z, nx = d[3], nz = d[5];
+        d[0] = p.x + x * k + z * s; d[2] = p.z - x * s + z * k; d[3] = nx * k + nz * s; d[5] = -nx * s + nz * k; }
+}
 static void cTri(Constr *c, V3 a, V3 b, V3 d, V3 col, float lum) {
     if (CREC) { CREC_AUTRE++; return; }
     V3 n = vnorm(vcross(vsub(b, a), vsub(d, a)));
@@ -207,8 +213,10 @@ static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
     }
     glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE); glEnable(GL_CULL_FACE); glCullFace(GL_BACK); glFrontFace(GL_CCW);
 }
+static M4 DESSIN_AUTOUR; static int DESSIN_AUTOUR_ON;     /* un objet tourné dans l'atelier (histoireDessiner3D) */
 static void dessiner(const Mesh *m, M4 modele, float r, float g, float b, float alpha) {
     if (!m->vbo || !m->n) return;
+    if (DESSIN_AUTOUR_ON) modele = m4mul(DESSIN_AUTOUR, modele);
     glUseProgram(P3);
     glUniformMatrix4fv(U3.m, 1, GL_FALSE, modele.m); glUniform4f(U3.teinte, r, g, b, alpha);
     glBindBuffer(GL_ARRAY_BUFFER, m->vbo);

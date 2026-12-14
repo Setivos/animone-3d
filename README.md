@@ -463,6 +463,10 @@ dresseur, Boutique des Exploits, ranch, pension, panneau), **Ce qu'il fait** (`"
 lui ; `habitantAgir` de histoire.h, il s'arrête quand on est près de lui ou qu'il parle) et **Sa tenue** (une pièce et une couleur par
 partie, au hasard ou de départ ; écrite dans `pnj3d.json` avec la carte). Un habitant de rôle « cartes… » posé sur la carte est un
 joueur de cartes (`cartesEstJoueur`). Étape 69 du scénario.
+Les décors dessinés par le code (pas dans `decors3d.json`) et les objets posés (coffres, obstacles, sources…) se tournent aussi.
+
+Un fichier de contenu changé sur le NAS (par l'admin ou l'atelier) est gardé quand une Release s'installe ; le serveur y ajoute
+alors ce que la Release apporte de nouveau (pièces, clés), sauf ce qu'on a enlevé à la main (`donnees/enleves.json`).
 
 ### Éditeur des modèles 3D (page d'admin du NAS)
 

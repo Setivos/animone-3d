@@ -41,7 +41,7 @@ typedef struct {
     int terrain;                             /* au Village des Joueurs : le terrain (1 à 15) de ce panneau, de cette boîte, de cet établi */
     /* ce qu'il fait tout seul (éditeur de cartes de l'atelier, demande de steve 2026-12-14) : PA_IMMOBILE, PA_HASARD (dans un rayon
        autour de sa case : « rayon » des cartes, gardé dans zone), PA_TRAJET (suit ses points, en boucle ou aller-retour), PA_REGARDE (tourne la tête de temps en temps) */
-    int action, zone, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2];
+    int action, zone, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2]; int tourne;   /* tourne : « angle » donné dans l'atelier */
     char cadeau[32]; int cadeauN;            /* « donne un objet » : une fois, après ses répliques */
 } Habitant;
 enum { PA_IMMOBILE, PA_HASARD, PA_TRAJET, PA_REGARDE };
@@ -264,6 +264,7 @@ static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CAR
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
     if (decorJSONDessiner(c, t, p, x, y, !types || estDecor(x - 1, y, t, types) || estDecor(x + 1, y, t, types))) return;   /* contenu/decors3d.json (decors.h) */
+    int n0 = c->n;          /* un décor dessiné en C : tourné après coup s'il a un « angle » (atelier) */
     if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
     else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
     else if (!strcmp(t, "sapin")) decorSapin(c, p, x, y);
@@ -271,6 +272,7 @@ static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CAR
     else if (!strcmp(t, "lampadaire") || !strcmp(t, "panneau") || !strcmp(t, "barriere") || !strcmp(t, "buisson") || !strcmp(t, "rocher")
              || !strncmp(t, "fleurs-", 7) || !strcmp(t, "champignons") || !strcmp(t, "souche") || !strcmp(t, "nenuphar")) decorAncien(c, t, p, x, y, types);
     else if (!decorNom(c, t, p, x, y, C.bloque[y][x])) decorRepli(c, p, x, y, C.bloque[y][x]);
+    if (DECOR_ANGLE > DECOR_SANS_ANGLE) cTourner(c, n0, p, DECOR_ANGLE);
 }
 static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*types)[CARTE_MAX][24]) {
     if (0) {}
@@ -517,7 +519,7 @@ static int carteCharger(const char *id) {
         { const char *rg = jstr(o, "regard", "y+");      /* comme Animone 2D : il regarde vers le bas (y+) si rien n'est dit */
           h->rx = !strcmp(rg, "x+") ? 1 : !strcmp(rg, "x-") ? -1 : 0; h->rz = h->rx ? 0 : !strcmp(rg, "y-") ? -1 : 1; }
         if (cJSON_IsNumber(cJSON_GetObjectItem(o, "angle"))) {     /* tourné dans l'atelier (degrés ; 0 = vers le bas de la carte) */
-            h->angle = (float)jnum(o, "angle", 0) * PI / 180;
+            h->angle = (float)jnum(o, "angle", 0) * PI / 180; h->tourne = 1;
             if (!cJSON_GetObjectItem(o, "regard")) {               /* un dresseur regarde où il est tourné */
                 float sx = sinf(h->angle), cz = cosf(h->angle);
                 if (fabsf(sx) > fabsf(cz)) { h->rx = sx > 0 ? 1 : -1; h->rz = 0; } else { h->rx = 0; h->rz = cz > 0 ? 1 : -1; } }

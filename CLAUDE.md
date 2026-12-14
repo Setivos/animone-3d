@@ -46,6 +46,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Histoire (lot 2) : `source/histoire.h` (drapeaux d'Animone 2D, répliques JSON des habitants, dresseurs et leur vue, quêtes,
   badges, barrières, gardiens, coffres, arbustes) ; `tools/copier_histoire.py <contenu d'Animone>` copie quêtes, badges et objets.
   Menus : `source/menus.h` (l'état `MN`/`OPT` est déclaré dans `monde.h`). Étapes 46-56 du scénario.
+- Fichiers de contenu changés sur le NAS : gardés à la mise à jour, puis complétés avec ce que la Release ajoute (`contenu_completer`
+  de serveur3d.py, au lancement et après chaque installation ; clés et éléments à `id`), sauf ce qui a été enlevé à la main
+  (`donnees/enleves.json`, noté par `atelier_ecrire`).
 - NAS : page d'admin `/admin` (`serveur/admin.html` + `/api/admin/*` dans serveur3d.py, mot de passe haché dans `admin.json` sur le NAS ;
   le jeu envoie `console` et `version` avec le manifeste). Le serveur s'installe tout seul les nouvelles Releases (jeton sur `/maj` ou `/admin`, `tools/test_maj_nas.py`) ; la CI écrit
   `contenu/version.json` dans `animone3d-nas.zip` et le jeu ignore un NAS plus ancien que lui (`nasVerifierVersion`).
@@ -72,6 +75,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Éditeur de cartes (steve, 2026-12-14) : `"angle"` (degrés) des décors, maisons, habitants (`DECOR_ANGLE` de decors.h pendant
   `decorPiece`/`mobilier`) ; habitants : `"action"` hasard/trajet/regarde, `"rayon"` (→ `Habitant.zone`), `"trajet"`, `"boucle"`
   (`habitantAgir` de histoire.h), `"cadeau"` / `"cadeauNombre"` ; types et tenue dans `cartes.js` (`HAB_TYPES`, `ficheTenue` → pnj3d.json).
+  Un décor dessiné en C est tourné après coup (`cTourner`, rendu.h) ; un objet posé (coffre, obstacle…) avec `Habitant.tourne` est
+  dessiné tourné autour de sa case (`DESSIN_AUTOUR`, appliqué par `dessiner()`).
   Étape 69 du scénario.
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).
