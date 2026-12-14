@@ -207,3 +207,30 @@ static int apMaillageDe(const char *cle, const Mesh **c, const Mesh **j) {
     snprintf(APM[vieux].cle, sizeof APM[vieux].cle, "%s", cle); APM[vieux].vu = IMAGE_NO;
     *c = &APM[vieux].c; *j = &APM[vieux].j; return 1;
 }
+
+/* ---------------------------------------------------------------- l'apparence des habitants (atelier → Habitants, demande de steve 2026-12-14)
+   contenu/pnj3d.json : « habitants » : "<carte>:<id>" -> une apparence (le texte de lookTexte : « cheveux:courts:6b3b1f,haut:robe:e5544b,… ») ;
+   « noms » : "<nom>" -> une apparence pour tous les habitants de ce nom (les infirmières, le marchand ambulant…).
+   Sans rien : les pièces de départ, avec les couleurs « cheveux » et « habit » de la carte (comme avant). */
+static cJSON *PNJ_J; static int PNJ_LU;
+static const char *pnjLookTexte(const char *carte, int id, const char *nom) {
+    if (!PNJ_LU) { PNJ_LU = 1; PNJ_J = lireJSON("pnj3d.json"); }
+    char k[80]; snprintf(k, sizeof k, "%s:%d", carte ? carte : "", id);
+    const char *t = jstr(cJSON_GetObjectItem(PNJ_J, "habitants"), k, "");
+    if (!t[0] && nom && nom[0]) t = jstr(cJSON_GetObjectItem(PNJ_J, "noms"), nom, "");
+    return t;
+}
+static void pnjLook(const Habitant *h, const char *cheveux, const char *habit, Look *l) {
+    const char *t = pnjLookTexte(C.id, h->id, h->nom);
+    if (t[0]) { lookLire(l, t); return; }
+    memset(l, 0, sizeof *l); l->coul[AP_CHEVEUX] = apHex(cheveux); l->coul[AP_HAUT] = apHex(habit);
+}
+static void pnjApparence(Habitant *h, const char *cheveux, const char *habit) {
+    Look l; pnjLook(h, cheveux, habit, &l);
+    persoConstruire(&l, &h->corps, &h->jambe);
+}
+/* les habitants que le jeu ajoute lui-même (joueurs de cartes, marchands) : seulement si l'atelier leur a donné une apparence par leur nom */
+static void pnjSiNomme(Habitant *h) {
+    const char *t = pnjLookTexte("", -1, h->nom); if (!t[0]) return;
+    Look l; lookLire(&l, t); liberer(&h->corps); persoConstruire(&l, &h->corps, &h->jambe);
+}

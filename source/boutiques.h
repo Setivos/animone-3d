@@ -85,7 +85,7 @@ static void btqPnj(int id, int x, int z, const char *nom, const char *role, V3 c
     Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
     h->sorte = HB_PNJ; h->id = id; snprintf(h->nom, sizeof h->nom, "%s", nom); snprintf(h->role, sizeof h->role, "%s", role);
     h->x = h->x0 = x + .5f; h->z = h->z0 = z + .5f; h->rx0 = x; h->rz0 = z;
-    h->corps = construirePerso(cheveux, habit); h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
+    h->corps = construirePerso(cheveux, habit); pnjSiNomme(h); h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
 }
 static int btqRole(const char *role) { for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].role, role)) return 1; return 0; }
 /* appelé par carteCharger (après les joueurs de cartes) : le vendeur des Exploits sur sa carte, le marchand ambulant du jour */

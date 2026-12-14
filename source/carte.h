@@ -22,8 +22,9 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
 static void boutiquesPlacer(void);    /* boutiques.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
+
 typedef struct {
-    char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
+    char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps, jambe;   /* jambe : celle de son apparence (pnj3d.json, apparence.h) */
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
     char si[96], drapeau[96]; char *repl;    /* repl : ses répliques (le JSON d'Animone 2D), alloué */
     char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu; char duo[40];   /* duo : le nom de son partenaire (combat en duo, multi.h) */   /* dresseur : son équipe, ses pièces, sa vue */
@@ -39,6 +40,8 @@ typedef struct {
     char role[16];                           /* « ranch » (la fermière), « pension » ; un atelier : « cuisine », « etabli », « couture » */
     int terrain;                             /* au Village des Joueurs : le terrain (1 à 15) de ce panneau, de cette boîte, de cet établi */
 } Habitant;
+static void pnjApparence(Habitant *h, const char *cheveux, const char *habit);   /* apparence.h : son apparence (atelier → Habitants) */
+static void dessinerPersoJ(const Mesh *corps, const Mesh *jambe, V3 p, float angle, float marche, float tTemps);
 /* les obstacles : la sorte, le type d'Animone qui sait faire (comme Animone 2D, carte.h « OBST ») */
 static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
     {"ronces", "feuille", "Ronces", "Des ronces piquantes bouchent le passage.", "%s démêle les ronces avec ses feuilles : le chemin est libre !"},
@@ -377,7 +380,7 @@ static int carteCharger(const char *id) {
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
-    for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); free(C.pnj[i].repl); }
+    for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); liberer(&C.pnj[i].jambe); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
     snprintf(C.musique, sizeof C.musique, "%s", jstr(j, "musique", ""));
@@ -508,7 +511,7 @@ static int carteCharger(const char *id) {
         snprintf(h->donne, sizeof h->donne, "%s", jstr(o, "donne", "")); snprintf(h->cle, sizeof h->cle, "%s", jstr(o, "cle", ""));
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vend")) if (h->nvend < 24 && cJSON_IsString(t)) snprintf(h->vend[h->nvend++], 32, "%s", t->valuestring);
         if (h->sorte == HB_ANIMONE && h->esp < 0) { C.npnj--; continue; }
-        if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
+        if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) pnjApparence(h, jstr(o, "cheveux", "#6b3b1f"), jstr(o, "habit", "#4f7d3c"));
         h->lect = lecteurNeuf();
         { int bx = (int)h->x, bz = (int)h->z; h->bloqueAvant = bx >= 0 && bz >= 0 && bx < C.L && bz < C.H ? C.bloque[bz][bx] : 1; }
         h->rx0 = (int)h->x; h->rz0 = (int)h->z;
@@ -560,7 +563,11 @@ static void dessinerCarte(void) {
         for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
     }
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
-    for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
+    for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
+        V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
+        if (C.pnj[i].jambe.vbo) dessinerPersoJ(&C.pnj[i].corps, &C.pnj[i].jambe, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
+        else dessinerPerso(&C.pnj[i].corps, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
+    }
     if (C.lucioles) for (int i = 0; i < 40; i++) {
         float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
         V3 p = v3(bx + sinf(t + i) * 1.2f, .6f + sinf(t * 1.7f + i) * .4f + hachef(i, 7, 8) * 1.2f, bz + cosf(t * .8f + i) * 1.2f);

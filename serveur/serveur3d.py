@@ -1247,11 +1247,33 @@ def atelier_api(quoi, d):
         return atelier_restaurer(d.get('chemin'), d.get('id'))
     if quoi == 'release':          # « remettre comme dans la Release »
         contenu_restaurer(d.get('chemin')); return {'ok': 1}
+    if quoi == 'habitants':        # la page Habitants : leur apparence (pnj3d.json)
+        return atelier_habitants()
     if quoi == 'carte_nouvelle':
         return carte_nouvelle(d)
     if quoi == 'animone_nouveau':
         return animone_nouveau(d)
     raise MajErreur('introuvable')
+
+
+# Les habitants des cartes (pas les panneaux, coffres, objets…), pour la page Habitants de l'atelier : leur apparence est dans
+# pnj3d.json (« habitants » : "<carte>:<id>", « noms » : "<nom>"), lue par pnjApparence() de source/apparence.h.
+HAB_PAS_PNJ = ('panneau', 'animone', 'barriere', 'interrupteur', 'plaque', 'coffre', 'objet', 'arbuste', 'obstacle', 'source', 'rocher',
+               'message', 'scene', 'lumiere', 'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid')
+
+
+def atelier_habitants():
+    l = []
+    for c in _lj('cartes/liste.json', []) or []:
+        cid = c.get('id') if isinstance(c, dict) else c
+        j = _lj('cartes/%s.json' % cid, {}) or {}
+        for i, h in enumerate(j.get('habitants') or []):
+            if not isinstance(h, dict) or (not h.get('dresseur') and any(h.get(k) not in (None, False) for k in HAB_PAS_PNJ)):
+                continue
+            l.append({'carte': cid, 'carteNom': j.get('nom', cid), 'id': h.get('id', i), 'nom': h.get('nom', 'Habitant'),
+                      'dresseur': bool(h.get('dresseur')), 'role': h.get('role', ''), 'cheveux': h.get('cheveux', '#6b3b1f'),
+                      'habit': h.get('habit', '#4f7d3c'), 'texte': (h.get('texte') or [''])[0] if isinstance(h.get('texte'), list) else ''})
+    return {'habitants': l}
 
 
 def carte_nouvelle(d):

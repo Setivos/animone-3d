@@ -1,0 +1,5 @@
+{
+ "_aide": "L'apparence des habitants des cartes (atelier du NAS → Habitants). « habitants » : \"<carte>:<id>\" -> une apparence ; « noms » : \"<nom>\" -> l'apparence de tous les habitants de ce nom. Une apparence = « partie:pièce:rrggbb » séparés par des virgules (parties : peau, cheveux, haut, bas, chaussures, chapeau, accessoire ; pièces de apparence3d.json ; « - » = aucune). Sans rien : les pièces du héros de départ avec les couleurs « cheveux » et « habit » de la carte. Lu par pnjApparence() de source/apparence.h.",
+ "habitants": {},
+ "noms": {}
+}
