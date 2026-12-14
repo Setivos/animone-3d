@@ -429,12 +429,59 @@ static void sceneLancer(Habitant *h) {
     memset(&SC, 0, sizeof SC); SC.on = 1; SC.racine = r; SC.pnj = -1;
     sceneEtape();
 }
+/* une case où un habitant peut aller : libre, pas d'eau, pas une marche de plus d'un cran, personne dessus */
+static int pnjCaseLibre(const Habitant *h, int x, int z) {
+    if (x < 0 || z < 0 || x >= C.L || z >= C.H || C.bloque[z][x] || solEau(C.sol[z][x])) return 0;
+    if (fabsf(hauteurNiv(C.niv[z][x]) - hauteurSol(h->x, h->z)) > PAS_MAX) return 0;
+    if ((int)floorf(M.x) == x && (int)floorf(M.z) == z) return 0;
+    for (int i = 0; i < C.npnj; i++) { const Habitant *o = &C.pnj[i];
+        if (o != h && !o->cache && (int)floorf(o->x) == x && (int)floorf(o->z) == z) return 0; }
+    return 1;
+}
+/* ce que font les habitants tout seuls (« action » des cartes) : marcher au hasard, suivre un trajet, regarder autour */
+static void habitantAgir(Habitant *h, float dt) {
+    if (h->cache || h->sorte != HB_PNJ || h->action == PA_IMMOBILE) return;
+    float dj = hypotf(M.x - h->x, M.z - h->z);
+    if (M.nlignes || SC.on || dj < 1.3f) { h->marche = 0; h->enRoute = 0; return; }      /* il s'arrête quand on lui parle ou qu'on est tout près */
+    if (h->action == PA_REGARDE) {
+        if ((h->attT -= dt) <= 0) { h->attT = 2 + (rand() % 30) / 10.f; h->tx = h->angle0 + ((rand() % 3) - 1) * .9f; }
+        h->angle = angleVers(h->angle, h->tx, clampf(dt * 4, 0, 1)); return;
+    }
+    if (!h->enRoute) {
+        if ((h->attT -= dt) > 0) { h->marche = 0; return; }
+        int nx = (int)floorf(h->x), nz = (int)floorf(h->z);
+        if (h->action == PA_HASARD) {         /* une case voisine, sans s'éloigner de plus de « rayon » de sa case de départ */
+            static const int D[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}; int k = rand() % 4;
+            nx += D[k][0]; nz += D[k][1];
+            if (abs(nx - h->rx0) > h->zone || abs(nz - h->rz0) > h->zone || !pnjCaseLibre(h, nx, nz)) { h->attT = .5f; return; }
+            h->attT = 1 + (rand() % 25) / 10.f;
+        } else {                              /* le trajet : le point suivant, en boucle ou aller-retour */
+            int s = h->ipt + h->sens;
+            if (s >= h->npts || s < 0) { if (h->boucle) s = (s + h->npts) % h->npts; else { h->sens = -h->sens; s = h->ipt + h->sens; } }
+            if (s < 0 || s >= h->npts) return;
+            int px = h->pts[s][0], pz = h->pts[s][1];      /* vers ce point, une case à la fois */
+            int sx = (px > nx) - (px < nx), sz = (pz > nz) - (pz < nz);
+            if (!sx && !sz) { h->ipt = s; h->attT = .6f; return; }
+            if (sx && sz) { if (abs(px - nx) >= abs(pz - nz)) sz = 0; else sx = 0; }
+            if (!pnjCaseLibre(h, nx + sx, nz + sz)) {
+                if (sx && pnjCaseLibre(h, nx, nz + (pz > nz) - (pz < nz)) && pz != nz) { sz = (pz > nz) - (pz < nz); sx = 0; }
+                else if (sz && px != nx && pnjCaseLibre(h, nx + (px > nx) - (px < nx), nz)) { sx = (px > nx) - (px < nx); sz = 0; }
+                else { h->attT = .8f; return; } }
+            nx += sx; nz += sz; h->attT = 0;
+        }
+        h->tx = nx + .5f; h->tz = nz + .5f; h->enRoute = 1;
+    }
+    float dx = h->tx - h->x, dz = h->tz - h->z, d = sqrtf(dx * dx + dz * dz), v = 1.6f * dt;
+    if (d <= v) { h->x = h->tx; h->z = h->tz; h->enRoute = 0; if (h->action == PA_HASARD) h->marche = 0; return; }
+    h->x += dx / d * v; h->z += dz / d * v; h->marche += dt * 9;
+    h->angle = angleVers(h->angle, atan2f(dx, dz), clampf(dt * 10, 0, 1));
+}
 /* les habitants qui marchent pendant une scène, et les rochers qui glissent */
 static void habitantsMaj(float dt) {
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
         if (h->emoteT > 0) h->emoteT -= dt;
-        if (!h->va) continue;
+        if (!h->va) { habitantAgir(h, dt); continue; }
         float tx = h->tx, tz = h->tz, arret = .02f, v = 2.6f * dt;
         if (h->va == 2) { tx = M.x; tz = M.z; arret = 1.1f; }
         if (h->va == 3) v = 5.f * dt;      /* un rocher glisse vite */
@@ -541,6 +588,10 @@ static void histoireParler(Habitant *h) {
         cJSON_Delete(r);
     }
     for (int k = 0; k < h->ntexte; k++) { snprintf(b, sizeof b, "%s : %s", h->nom, h->texte[k]); dire(b); }
+    if (h->cadeau[0]) {      /* « donne un objet » (éditeur de cartes) : une seule fois */
+        char k[80]; cleObjet(h, "cadeau", k, sizeof k);
+        if (!aDrap(k)) { poserDrap(k); donner(h->cadeau, h->cadeauN > 0 ? h->cadeauN : 1); }
+    }
     M.soigneApres = h->soigne;
     if (h->nvend) { H.cible = i; M.apresLignes = ouvrirBoutique; }   /* un marchand : sa boutique, après son bonjour */
 }
@@ -758,8 +809,10 @@ static void histoireDessiner3D(void) {
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
         V3 p = v3(h->x, hauteurSol(h->x, h->z), h->z);
+        DESSIN_AUTOUR_ON = h->tourne && h->sorte != HB_ANIMONE && h->sorte != HB_BARRIERE;
+        if (DESSIN_AUTOUR_ON) DESSIN_AUTOUR = m4mul(m4trans(p), m4mul(m4rotY(h->angle), m4trans(vmul(p, -1))));
         switch (h->sorte) {
-        case HB_BARRIERE: if (!h->cache) dessinerM(&BARRIERE_M, m4mul(m4trans(p), m4rotY(fabsf(h->rx) > 0 ? PI / 2 : 0))); break;
+        case HB_BARRIERE: if (!h->cache) dessinerM(&BARRIERE_M, m4mul(m4trans(p), m4rotY(h->tourne ? h->angle : fabsf(h->rx) > 0 ? PI / 2 : 0))); break;
         case HB_INTERRUPTEUR: dessinerM(aDrap(h->drapeau) ? &LEVIER_BAS_M : &LEVIER_M, m4trans(p)); break;
         case HB_COFFRE: if (!h->cache) { char k[80]; cleObjet(h, "coffre", k, sizeof k);
             M4 m = m4trans(p); dessinerM(&COFFRE_M, m);
@@ -810,6 +863,7 @@ static void histoireDessiner3D(void) {
         } break;
         default: break;
         }
+        DESSIN_AUTOUR_ON = 0;
     }
 }
 static void bulleTexte(float x, float y, const char *t, unsigned fond, unsigned coul) {

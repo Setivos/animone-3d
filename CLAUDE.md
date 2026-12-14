@@ -49,6 +49,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - NAS : page d'admin `/admin` (`serveur/admin.html` + `/api/admin/*` dans serveur3d.py, mot de passe haché dans `admin.json` sur le NAS ;
   le jeu envoie `console` et `version` avec le manifeste). Le serveur s'installe tout seul les nouvelles Releases (jeton sur `/maj` ou `/admin`, `tools/test_maj_nas.py`) ; la CI écrit
   `contenu/version.json` dans `animone3d-nas.zip` et le jeu ignore un NAS plus ancien que lui (`nasVerifierVersion`).
+  Un fichier changé sur le NAS est gardé à chaque Release ; `apparence3d.json`, `meubles3d.json`, `decors3d.json` et `pnj3d.json` reçoivent
+  quand même les pièces / meubles / décors / clés que la Release ajoute (`fusionner_gardes`, aussi au démarrage du serveur).
 - Éditeur des modèles 3D (page d'admin → Modèles 3D, demande de steve) : `serveur/modeles3d.js` (aperçu WebGL avec les mêmes formes
   que `gen_animone3d.py`) et `/api/admin/modeles|modele|modele_ecrire|modele_remettre` de serveur3d.py : la fiche est écrite sur le NAS
   (`genere: false`), le .glb refait par `gen_animone3d.py` (copié à côté du serveur par build.yml), l'image de repli 2D vient de l'aperçu.
@@ -66,7 +68,15 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
   (listes proposées), `carte_nouvelle`, `animone_nouveau` ; `/api/admin/atelier/direct` (`atelier_direct`) : parties, courrier, Maître du jeu
   (météo, événement), codes trésor, tournoi. `formulaire.js` fait un formulaire de n'importe quel JSON (`pageListe`, `pageFichier`) ;
-  onglets à part : `animones.js`, `cartes.js` (vue de dessus, pinceaux), `direct.js`. Pas de page talkie-walkie (steve).
+  onglets à part : `animones.js`, `cartes.js` (pinceaux ; vue 3D `carte3d.js` par défaut, demande de steve 2026-12-14, ou vue de dessus),
+  `direct.js`. Pas de page talkie-walkie (steve). `serveur/formes3d.js` (maths + `formesTriangles`) sert à l'admin et à l'atelier.
+  Hauteurs des cartes : `hauteurNiv` (carte.h) = 30 cm par chiffre au-dessus de 1, jusqu'à 9 ; `carte3d.js` a la même formule.
+  Éditeur de cartes (steve, 2026-12-14) : `"angle"` (degrés) des décors, maisons, habitants (`DECOR_ANGLE` de decors.h pendant
+  `decorPiece`/`mobilier`) ; habitants : `"action"` hasard/trajet/regarde, `"rayon"` (→ `Habitant.zone`), `"trajet"`, `"boucle"`
+  (`habitantAgir` de histoire.h), `"cadeau"` / `"cadeauNombre"` ; types et tenue dans `cartes.js` (`HAB_TYPES`, `ficheTenue` → pnj3d.json).
+  Un décor dessiné en C est tourné après coup (`cTourner`, rendu.h) ; un objet posé (coffre, obstacle…) avec `Habitant.tourne` est
+  dessiné tourné autour de sa case (`DESSIN_AUTOUR`, appliqué par `dessiner()`).
+  Étape 69 du scénario.
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).
   `sauvegarder()` envoie au NAS quand `EN_LIGNE`. Scénario `tools/test_pc.sh enligne` (faux joueur `tools/faux_joueur.py`, et une
@@ -172,6 +182,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
   par `apTenueDonner` (médailles, couture de vie.h) ou achat) et `source/garde_robe.h` (après menus2d.h : page `PG_APPARENCE`, menu
   `MN_APPARENCE`). Admin → Modèles 3D → Personnages : `serveur/personnages3d.js`, `/api/admin/apparence*`. Étape 66 du scénario.
+- Apparence des habitants (demande de steve, 2026-12-14) : atelier → Habitants (`serveur/atelier3d/habitants.js`, `/api/admin/atelier/habitants`),
+  `contenu/pnj3d.json` (`habitants` : "<carte>:<id>", `noms` : "<nom>" -> texte de `lookTexte`) ; `pnjApparence` / `pnjSiNomme` (apparence.h)
+  donnent à `Habitant.corps` + `Habitant.jambe` le dessin du héros (`dessinerPersoJ`). Étape 68 du scénario.
+  Corps de base et visage (steve, 2026-12-14) : parties `AP_VISAGE`, `AP_YEUX`, `AP_NEZ`, `AP_JOUES` (jeu.h, juste après la peau) ; le corps commun
+  = la pièce de partie « corps » d'apparence3d.json (`AP_CORPS`, couleurs « haut » / « peau ») ; sans pièce « visage », l'ancienne tête (`AP_AVEC_VISAGE`).
+  `habFormes(AP, l)` de habitants.js fait le même dessin (sert aussi à carte3d.js). Étape 70 du scénario.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

@@ -444,9 +444,26 @@ messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack
 
 `http://<nas>:8886/atelier` (même mot de passe que la page d'admin) : les fiches des Animones (stats, types, talent, évolution,
 attaques), les attaques, objets, quêtes, badges, boutiques, missions, médailles, fêtes, calendrier, village, mini-jeux, Duel…
-(un formulaire par fichier), un **éditeur de cartes** (vue de dessus : sol, hauteurs, décors, bâtiments, habitants, passages,
-départ, rencontres), et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
+(un formulaire par fichier), un **éditeur de cartes** (sol, hauteurs, décors, bâtiments, habitants, passages, départ, rencontres),
+et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
 événement), codes trésor, tournoi scellé, jouer ensemble, santé du jeu. Chaque enregistrement garde l'ancienne version.
+
+L'éditeur de cartes montre la carte **en 3D comme dans le jeu** (`serveur/atelier3d/carte3d.js` : même terrain que `carteCharger`,
+décors et bâtiments de `decors3d.json`, meubles de `meubles3d.json`, murs des intérieurs) et l'on y peint directement ; le bouton
+« Dessus » garde la vue case par case. Vue 3D : clic droit glissé = tourner, Maj + glisser (ou clic du milieu) = déplacer, molette =
+zoomer, outil « Vue » pour le doigt. Hauteurs : « Monter » / « Descendre » (un cran par case et par coup de pinceau) ou un chiffre ;
+1 = le sol, chaque cran en plus = 30 cm jusqu'à 9 (2,40 m), 0 = un creux. Un cran se monte à pied, deux d'un coup font une falaise
+(`hauteurNiv` de carte.h ; le jeu s'arrêtait avant à 2). Les aperçus 3D partagent `serveur/formes3d.js` (formesTriangles).
+
+Dans la fiche d'un objet choisi sur la carte : **Tourner** (↺ ↻ par 45°, 90° pour un bâtiment ; touche R, Maj+R dans l'autre sens)
+écrit `"angle"` (degrés) sur le décor, la maison ou l'habitant (`DECOR_ANGLE` de decors.h, lu par `carteCharger`). Pour un habitant :
+**Type** (parle, soigne, marchand, donne un objet `cadeau` / `cadeauNombre` une seule fois, joueur de cartes, champion de cartes,
+dresseur, Boutique des Exploits, ranch, pension, panneau), **Ce qu'il fait** (`"action"` : immobile, `hasard` dans un `rayon` de cases,
+`trajet` = suite de cases `[[x,y],…]` posées en cliquant sur la carte, en boucle ou en aller-retour avec `boucle`, `regarde` autour de
+lui ; `habitantAgir` de histoire.h, il s'arrête quand on est près de lui ou qu'il parle) et **Sa tenue** (une pièce et une couleur par
+partie, au hasard ou de départ ; écrite dans `pnj3d.json` avec la carte). Un habitant de rôle « cartes… » posé sur la carte est un
+joueur de cartes (`cartesEstJoueur`). Étape 69 du scénario.
+Les décors dessinés par le code (pas dans `decors3d.json`) et les objets posés (coffres, obstacles, sources…) se tournent aussi.
 
 ### Éditeur des modèles 3D (page d'admin du NAS)
 
@@ -496,6 +513,18 @@ machine à coudre (`tenue` de `recettes.json`) ou en les achetant (`prix`) ; dra
 les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille ; créer une pièce (copiée d'une autre), la supprimer, la
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).
+
+**Atelier → Habitants (apparence)** (`serveur/atelier3d/habitants.js`) : l'apparence de chaque habitant et dresseur des cartes, comme
+celle du héros (mêmes pièces et couleurs), avec un aperçu 3D qui tourne. On la donne à un habitant (`"<carte>:<id>"`) ou à tous ceux
+du même nom (`noms`, utile pour un personnage présent sur plusieurs cartes). Écrit dans `contenu/pnj3d.json` (au format de `lookTexte`),
+lu par `pnjApparence()` de `source/apparence.h` ; sans rien, un habitant garde les pièces de départ avec les couleurs `cheveux` et
+`habit` de sa carte. Étape 68 du scénario (capture `75-habitants`).
+
+**Corps de base et visage** (demande de steve, 2026-12-14) : le corps commun à tous les personnages (torse, bras, mains, cou, jambe nue)
+est la pièce `corps` d'`apparence3d.json`, et le visage se choisit comme une tenue : visage (forme de la tête, couleur de la bouche),
+yeux (et leur couleur), nez (ou aucun), joues (rougeurs, taches de rousseur…). Tout se change dans Admin → Modèles 3D → Personnages
+(groupe « Corps de base » en tête de la liste), se choisit dans Mon apparence et dans l'atelier → Habitants. Étape 70 du scénario
+(capture `76-visage`).
 
 ### Autres options (comme Animone 2D)
 

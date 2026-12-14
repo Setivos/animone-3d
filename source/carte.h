@@ -22,8 +22,9 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
 static void boutiquesPlacer(void);    /* boutiques.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
+
 typedef struct {
-    char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
+    char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps, jambe;   /* jambe : celle de son apparence (pnj3d.json, apparence.h) */
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
     char si[96], drapeau[96]; char *repl;    /* repl : ses répliques (le JSON d'Animone 2D), alloué */
     char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu; char duo[40];   /* duo : le nom de son partenaire (combat en duo, multi.h) */   /* dresseur : son équipe, ses pièces, sa vue */
@@ -38,7 +39,14 @@ typedef struct {
     int rx0, rz0; float poussee;             /* un rocher : sa case de départ ; la poussée du joueur contre lui */
     char role[16];                           /* « ranch » (la fermière), « pension » ; un atelier : « cuisine », « etabli », « couture » */
     int terrain;                             /* au Village des Joueurs : le terrain (1 à 15) de ce panneau, de cette boîte, de cet établi */
+    /* ce qu'il fait tout seul (éditeur de cartes de l'atelier, demande de steve 2026-12-14) : PA_IMMOBILE, PA_HASARD (dans un rayon
+       autour de sa case : « rayon » des cartes, gardé dans zone), PA_TRAJET (suit ses points, en boucle ou aller-retour), PA_REGARDE (tourne la tête de temps en temps) */
+    int action, zone, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2]; int tourne;   /* tourne : « angle » donné dans l'atelier */
+    char cadeau[32]; int cadeauN;            /* « donne un objet » : une fois, après ses répliques */
 } Habitant;
+enum { PA_IMMOBILE, PA_HASARD, PA_TRAJET, PA_REGARDE };
+static void pnjApparence(Habitant *h, const char *cheveux, const char *habit);   /* apparence.h : son apparence (atelier → Habitants) */
+static void dessinerPersoJ(const Mesh *corps, const Mesh *jambe, V3 p, float angle, float marche, float tTemps);
 /* les obstacles : la sorte, le type d'Animone qui sait faire (comme Animone 2D, carte.h « OBST ») */
 static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
     {"ronces", "feuille", "Ronces", "Des ronces piquantes bouchent le passage.", "%s démêle les ronces avec ses feuilles : le chemin est libre !"},
@@ -171,7 +179,10 @@ static void meteoMaj(void) {
 static Mesh JAMBE, LUCIOLE;
 
 static int solEau(char c);
-static float hauteurNiv(int n) { return n <= 0 ? -0.35f : n == 1 ? 0.f : 0.3f; }
+/* la hauteur d'une case : 0 = un creux (eau), 1 = le sol, puis un cran de 30 cm par chiffre (2 = 30 cm … 9 = 2,40 m).
+   Un cran se monte en marchant (PAS_MAX de physique.h) ; deux crans d'un coup font une falaise. */
+#define NIV_CRAN 0.3f
+static float hauteurNiv(int n) { return n <= 0 ? -0.35f : (n > 9 ? 8 : n - 1) * NIV_CRAN; }
 static float hauteurSol(float x, float z) {
     int tx = (int)floorf(x), tz = (int)floorf(z);
     if (tx < 0 || tz < 0 || tx >= C.L || tz >= C.H) return 0;
@@ -253,6 +264,7 @@ static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CAR
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
     if (decorJSONDessiner(c, t, p, x, y, !types || estDecor(x - 1, y, t, types) || estDecor(x + 1, y, t, types))) return;   /* contenu/decors3d.json (decors.h) */
+    int n0 = c->n;          /* un décor dessiné en C : tourné après coup s'il a un « angle » (atelier) */
     if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
     else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
     else if (!strcmp(t, "sapin")) decorSapin(c, p, x, y);
@@ -260,6 +272,7 @@ static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CAR
     else if (!strcmp(t, "lampadaire") || !strcmp(t, "panneau") || !strcmp(t, "barriere") || !strcmp(t, "buisson") || !strcmp(t, "rocher")
              || !strncmp(t, "fleurs-", 7) || !strcmp(t, "champignons") || !strcmp(t, "souche") || !strcmp(t, "nenuphar")) decorAncien(c, t, p, x, y, types);
     else if (!decorNom(c, t, p, x, y, C.bloque[y][x])) decorRepli(c, p, x, y, C.bloque[y][x]);
+    if (DECOR_ANGLE > DECOR_SANS_ANGLE) cTourner(c, n0, p, DECOR_ANGLE);
 }
 static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*types)[CARTE_MAX][24]) {
     if (0) {}
@@ -374,7 +387,7 @@ static int carteCharger(const char *id) {
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
-    for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); free(C.pnj[i].repl); }
+    for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); liberer(&C.pnj[i].jambe); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
     snprintf(C.musique, sizeof C.musique, "%s", jstr(j, "musique", ""));
@@ -398,11 +411,13 @@ static int carteCharger(const char *id) {
         }
     }
     static char types[CARTE_MAX][CARTE_MAX][24]; memset(types, 0, sizeof types);
+    static float angles[CARTE_MAX][CARTE_MAX]; for (int y = 0; y < CARTE_MAX; y++) for (int x = 0; x < CARTE_MAX; x++) angles[y][x] = DECOR_SANS_ANGLE;
     cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decor")) {
         int x = (int)jnum(o, "x", -1), y = (int)jnum(o, "y", -1); const char *t = jstr(o, "type", "");
         if (x < 0 || y < 0 || x >= C.L || y >= C.H) continue;
         snprintf(types[y][x], 24, "%s", t);
+        if (cJSON_IsNumber(cJSON_GetObjectItem(o, "angle"))) angles[y][x] = (float)jnum(o, "angle", 0) * PI / 180;   /* tourné dans l'atelier */
         cJSON *f = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "decors"), t);   /* les propriétés des tuiles d'Animone 2D */
         if (f) {
             if (jnum(f, "herbe", 0)) C.herbe[y][x] = jnum(f, "rare", 0) ? 2 : 1;      /* 2 : les hautes herbes rares */
@@ -415,10 +430,12 @@ static int carteCharger(const char *id) {
     }
     if (C.maison) maisonStyleCarte();      /* la maison : le sol et les murs choisis (maison.h) */
     Constr cd = {0};
-    for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) decorPiece(&cd, types[y][x], x, y, types);
+    for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) { DECOR_ANGLE = angles[y][x]; decorPiece(&cd, types[y][x], x, y, types); }
+    DECOR_ANGLE = DECOR_SANS_ANGLE;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         const char *ty = jstr(o, "type", "maison");
+        DECOR_ANGLE = cJSON_IsNumber(cJSON_GetObjectItem(o, "angle")) ? (float)jnum(o, "angle", 0) * PI / 180 : DECOR_SANS_ANGLE;   /* tourné dans l'atelier */
         if (!strcmp(id, "village-joueurs") && strcmp(ty, "serre") && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
             C.fac[C.nfac].x = x; C.fac[C.nfac].y = y; snprintf(C.fac[C.nfac].orig, 24, "%s", ty); C.nfac++; }
         else if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
@@ -426,6 +443,7 @@ static int carteCharger(const char *id) {
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
+    DECOR_ANGLE = DECOR_SANS_ANGLE;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "entrees")) entreeGrotte(&cd, jstr(o, "type", ""), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")))
         panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
@@ -500,12 +518,26 @@ static int carteCharger(const char *id) {
         snprintf(h->equipe, sizeof h->equipe, "%s", jstr(o, "equipe", "")); h->argent = (int)jnum(o, "argent", 0); h->vue = (int)jnum(o, "vue", 0);
         { const char *rg = jstr(o, "regard", "y+");      /* comme Animone 2D : il regarde vers le bas (y+) si rien n'est dit */
           h->rx = !strcmp(rg, "x+") ? 1 : !strcmp(rg, "x-") ? -1 : 0; h->rz = h->rx ? 0 : !strcmp(rg, "y-") ? -1 : 1; }
-        if (h->sorte == HB_DRESSEUR) h->angle = atan2f((float)h->rx, (float)h->rz);
+        if (cJSON_IsNumber(cJSON_GetObjectItem(o, "angle"))) {     /* tourné dans l'atelier (degrés ; 0 = vers le bas de la carte) */
+            h->angle = (float)jnum(o, "angle", 0) * PI / 180; h->tourne = 1;
+            if (!cJSON_GetObjectItem(o, "regard")) {               /* un dresseur regarde où il est tourné */
+                float sx = sinf(h->angle), cz = cosf(h->angle);
+                if (fabsf(sx) > fabsf(cz)) { h->rx = sx > 0 ? 1 : -1; h->rz = 0; } else { h->rx = 0; h->rz = cz > 0 ? 1 : -1; } }
+        } else if (h->sorte == HB_DRESSEUR) h->angle = atan2f((float)h->rx, (float)h->rz);
+        h->angle0 = h->angle;
+        { const char *ac = jstr(o, "action", "");
+          h->action = !strcmp(ac, "hasard") ? PA_HASARD : !strcmp(ac, "trajet") ? PA_TRAJET : !strcmp(ac, "regarde") ? PA_REGARDE : PA_IMMOBILE;
+          h->zone = (int)jnum(o, "rayon", 3); h->boucle = !cJSON_IsFalse(cJSON_GetObjectItem(o, "boucle")); h->sens = 1;
+          cJSON *pt; cJSON_ArrayForEach(pt, cJSON_GetObjectItem(o, "trajet")) if (h->npts < 16 && cJSON_GetArraySize(pt) >= 2) {
+              h->pts[h->npts][0] = (signed char)cJSON_GetArrayItem(pt, 0)->valuedouble; h->pts[h->npts][1] = (signed char)cJSON_GetArrayItem(pt, 1)->valuedouble; h->npts++; }
+          if (h->action == PA_TRAJET && !h->npts) h->action = PA_IMMOBILE;
+          h->attT = 1 + (h->id % 5) * .4f; }
+        { const char *cd = jstr(o, "cadeau", ""); snprintf(h->cadeau, sizeof h->cadeau, "%s", cd); h->cadeauN = (int)jnum(o, "cadeauNombre", 1); }
         h->esp = espIdx(jstr(o, "animone", "")); h->niv = (int)jnum(o, "niveau", 10); h->gardien = cJSON_IsTrue(cJSON_GetObjectItem(o, "gardien"));
         snprintf(h->donne, sizeof h->donne, "%s", jstr(o, "donne", "")); snprintf(h->cle, sizeof h->cle, "%s", jstr(o, "cle", ""));
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vend")) if (h->nvend < 24 && cJSON_IsString(t)) snprintf(h->vend[h->nvend++], 32, "%s", t->valuestring);
         if (h->sorte == HB_ANIMONE && h->esp < 0) { C.npnj--; continue; }
-        if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) h->corps = construirePerso(couleurHex(jstr(o, "cheveux", "#6b3b1f")), couleurHex(jstr(o, "habit", "#4f7d3c")));
+        if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) pnjApparence(h, jstr(o, "cheveux", "#6b3b1f"), jstr(o, "habit", "#4f7d3c"));
         h->lect = lecteurNeuf();
         { int bx = (int)h->x, bz = (int)h->z; h->bloqueAvant = bx >= 0 && bz >= 0 && bx < C.L && bz < C.H ? C.bloque[bz][bx] : 1; }
         h->rx0 = (int)h->x; h->rz0 = (int)h->z;
@@ -557,7 +589,11 @@ static void dessinerCarte(void) {
         for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
     }
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
-    for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) dessinerPerso(&C.pnj[i].corps, v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z), C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
+    for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
+        V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
+        if (C.pnj[i].jambe.vbo) dessinerPersoJ(&C.pnj[i].corps, &C.pnj[i].jambe, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
+        else dessinerPerso(&C.pnj[i].corps, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
+    }
     if (C.lucioles) for (int i = 0; i < 40; i++) {
         float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
         V3 p = v3(bx + sinf(t + i) * 1.2f, .6f + sinf(t * 1.7f + i) * .4f + hachef(i, 7, 8) * 1.2f, bz + cosf(t * .8f + i) * 1.2f);

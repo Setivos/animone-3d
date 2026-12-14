@@ -1,5 +1,5 @@
 {
- "_aide": "L'apparence du héros en 3D (page d'admin du NAS → Personnages 3D ; dans le jeu : Menu → Plus → Système → Mon apparence). « couleurs » : les couleurs proposées pour chaque partie (la première = celle de départ). « pieces » : coiffures, hauts, bas, chaussures, chapeaux et accessoires, en formes simples comme meubles3d.json (boite, sphere, cylindre, cone ; pos, taille, rot, bas, haut, seg, lum, miroir). Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1. « jambe » : la forme est sur chaque jambe (repère de la hanche, qui bouge en marchant). Couleur : un code #rrggbb, ou « teinte » (la couleur choisie pour cette partie), « teinte-sombre », « teinte-claire », ou le nom d'une autre partie (peau, cheveux, haut, bas, chaussures, chapeau, accessoire). « verrou » : à gagner (médaille « succes », couture) ou à acheter (« prix »). « aussi » : un autre nom reconnu (les tenues des médailles d'Animone 2D). Voir source/apparence.h.",
+ "_aide": "L'apparence du héros en 3D (page d'admin du NAS → Personnages 3D ; dans le jeu : Menu → Plus → Système → Mon apparence). « couleurs » : les couleurs proposées pour chaque partie (la première = celle de départ). « pieces » : le corps de base (partie « corps », une seule pièce : torse, bras, mains, cou ; « jambe » = la jambe nue), visages (forme de la tête ; bouche = teinte), yeux, nez, joues (rougeurs, taches de rousseur), coiffures, hauts, bas, chaussures, chapeaux et accessoires, en formes simples comme meubles3d.json (boite, sphere, cylindre, cone ; pos, taille, rot, bas, haut, seg, lum, miroir). Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1. « jambe » : la forme est sur chaque jambe (repère de la hanche, qui bouge en marchant). Couleur : un code #rrggbb, ou « teinte » (la couleur choisie pour cette partie), « teinte-sombre », « teinte-claire », ou le nom d'une autre partie (peau, cheveux, haut, bas, chaussures, chapeau, accessoire). « verrou » : à gagner (médaille « succes », couture) ou à acheter (« prix »). « aussi » : un autre nom reconnu (les tenues des médailles d'Animone 2D). Voir source/apparence.h.",
  "couleurs": {
   "peau": [
    "#ffdcc4",
@@ -8,6 +8,40 @@
    "#c08552",
    "#8d5a37",
    "#5e3a22"
+  ],
+  "visage": [
+   "#a0524a",
+   "#c0605a",
+   "#7a3b34",
+   "#e5544b",
+   "#d9566b",
+   "#5e3a22"
+  ],
+  "yeux": [
+   "#2a1d16",
+   "#3b5fb0",
+   "#3f9d5c",
+   "#6b4426",
+   "#8a5ad0",
+   "#c8553d",
+   "#5fa8d9",
+   "#222222"
+  ],
+  "nez": [
+   "#f0b48e",
+   "#e8a07a",
+   "#d08a64",
+   "#a86a48",
+   "#7a4a30",
+   "#e5544b"
+  ],
+  "joues": [
+   "#f2a0a0",
+   "#ff8fb8",
+   "#e5544b",
+   "#c08552",
+   "#8d5a37",
+   "#f4c06a"
   ],
   "cheveux": [
    "#6b3b1f",
@@ -74,6 +108,10 @@
   ]
  },
  "depart": {
+  "visage": "rond",
+  "yeux": "ronds",
+  "nez": "",
+  "joues": "roses",
   "cheveux": "courts",
   "haut": "tshirt",
   "bas": "pantalon",
@@ -82,6 +120,835 @@
   "accessoire": ""
  },
  "pieces": [
+  {
+   "id": "corps",
+   "partie": "corps",
+   "nom": "Corps de base",
+   "formes": [
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "taille": [
+      1,
+      0.42,
+      1
+     ],
+     "bas": 0.21,
+     "haut": 0.15,
+     "seg": 10,
+     "couleur": "haut"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.22,
+      0.55,
+      0
+     ],
+     "taille": [
+      0.07,
+      0.14,
+      0.07
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "haut",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.23,
+      0.41,
+      0
+     ],
+     "taille": [
+      0.06,
+      0.06,
+      0.06
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "peau",
+     "miroir": true
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.74,
+      0
+     ],
+     "taille": [
+      1,
+      0.08,
+      1
+     ],
+     "bas": 0.08,
+     "haut": 0.08,
+     "couleur": "peau"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "taille": [
+      1,
+      0.3,
+      1
+     ],
+     "bas": 0.06,
+     "haut": 0.06,
+     "couleur": "peau",
+     "jambe": true
+    }
+   ]
+  },
+  {
+   "id": "rond",
+   "partie": "visage",
+   "nom": "Rond",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.98,
+      0
+     ],
+     "taille": [
+      0.3,
+      0.29,
+      0.29
+     ],
+     "seg": 14,
+     "lat": 10,
+     "couleur": "peau"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.855,
+      0.262
+     ],
+     "taille": [
+      0.034,
+      0.012,
+      0.01
+     ],
+     "seg": 8,
+     "lat": 4,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "ovale",
+   "partie": "visage",
+   "nom": "Ovale",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.98,
+      0
+     ],
+     "taille": [
+      0.27,
+      0.32,
+      0.28
+     ],
+     "seg": 14,
+     "lat": 10,
+     "couleur": "peau"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.84,
+      0.252
+     ],
+     "taille": [
+      0.034,
+      0.012,
+      0.01
+     ],
+     "seg": 8,
+     "lat": 4,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "large",
+   "partie": "visage",
+   "nom": "Large",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.98,
+      0
+     ],
+     "taille": [
+      0.33,
+      0.27,
+      0.3
+     ],
+     "seg": 14,
+     "lat": 10,
+     "couleur": "peau"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.86,
+      0.27
+     ],
+     "taille": [
+      0.034,
+      0.012,
+      0.01
+     ],
+     "seg": 8,
+     "lat": 4,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "visage-carre",
+   "partie": "visage",
+   "nom": "Carré",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.98,
+      0
+     ],
+     "taille": [
+      0.26,
+      0.25,
+      0.25
+     ],
+     "couleur": "peau"
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      0.86,
+      0.255
+     ],
+     "taille": [
+      0.035,
+      0.008,
+      0.006
+     ],
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "menton",
+   "partie": "visage",
+   "nom": "Menton pointu",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "taille": [
+      0.29,
+      0.28,
+      0.28
+     ],
+     "seg": 14,
+     "lat": 10,
+     "couleur": "peau"
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      0.79,
+      0.02
+     ],
+     "rot": [
+      180,
+      0,
+      0
+     ],
+     "taille": [
+      0.2,
+      0.14,
+      0.2
+     ],
+     "seg": 12,
+     "couleur": "peau"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.85,
+      0.245
+     ],
+     "taille": [
+      0.034,
+      0.012,
+      0.01
+     ],
+     "seg": 8,
+     "lat": 4,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "ronds",
+   "partie": "yeux",
+   "nom": "Ronds",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.1,
+      0.96,
+      0.265
+     ],
+     "taille": [
+      0.042,
+      0.055,
+      0.03
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "grands",
+   "partie": "yeux",
+   "nom": "Grands yeux",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.1,
+      0.965,
+      0.258
+     ],
+     "taille": [
+      0.06,
+      0.07,
+      0.03
+     ],
+     "seg": 10,
+     "lat": 6,
+     "couleur": "#ffffff",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.1,
+      0.96,
+      0.278
+     ],
+     "taille": [
+      0.038,
+      0.048,
+      0.02
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.112,
+      0.978,
+      0.296
+     ],
+     "taille": [
+      0.012,
+      0.012,
+      0.008
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "#ffffff",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "petits",
+   "partie": "yeux",
+   "nom": "Petits",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.1,
+      0.96,
+      0.27
+     ],
+     "taille": [
+      0.028,
+      0.034,
+      0.022
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "fins",
+   "partie": "yeux",
+   "nom": "Fins (souriants)",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0.085,
+      0.968,
+      0.272
+     ],
+     "rot": [
+      0,
+      0,
+      -25
+     ],
+     "taille": [
+      0.026,
+      0.008,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.122,
+      0.968,
+      0.265
+     ],
+     "rot": [
+      0,
+      0,
+      25
+     ],
+     "taille": [
+      0.026,
+      0.008,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "endormis",
+   "partie": "yeux",
+   "nom": "Endormis",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0.1,
+      0.955,
+      0.272
+     ],
+     "taille": [
+      0.04,
+      0.007,
+      0.01
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "sourcils",
+   "partie": "yeux",
+   "nom": "Ronds et sourcils",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.1,
+      0.96,
+      0.265
+     ],
+     "taille": [
+      0.042,
+      0.055,
+      0.03
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.1,
+      1.045,
+      0.255
+     ],
+     "rot": [
+      -15,
+      0,
+      8
+     ],
+     "taille": [
+      0.045,
+      0.01,
+      0.012
+     ],
+     "couleur": "cheveux",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "nez-petit",
+   "partie": "nez",
+   "nom": "Petit",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.915,
+      0.29
+     ],
+     "taille": [
+      0.028,
+      0.024,
+      0.025
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "nez-rond",
+   "partie": "nez",
+   "nom": "Rond",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.915,
+      0.29
+     ],
+     "taille": [
+      0.048,
+      0.042,
+      0.04
+     ],
+     "seg": 10,
+     "lat": 6,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "nez-pointu",
+   "partie": "nez",
+   "nom": "Pointu",
+   "formes": [
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      0.915,
+      0.3
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "taille": [
+      0.032,
+      0.07,
+      0.032
+     ],
+     "seg": 8,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "nez-trompette",
+   "partie": "nez",
+   "nom": "En trompette",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.92,
+      0.29
+     ],
+     "rot": [
+      -30,
+      0,
+      0
+     ],
+     "taille": [
+      0.03,
+      0.045,
+      0.03
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "roses",
+   "partie": "joues",
+   "nom": "Rougeurs",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.17,
+      0.89,
+      0.24
+     ],
+     "taille": [
+      0.045,
+      0.03,
+      0.02
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "grandes",
+   "partie": "joues",
+   "nom": "Grosses rougeurs",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.17,
+      0.885,
+      0.238
+     ],
+     "taille": [
+      0.065,
+      0.042,
+      0.025
+     ],
+     "seg": 8,
+     "lat": 5,
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "rousseur",
+   "partie": "joues",
+   "nom": "Taches de rousseur",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.14,
+      0.915,
+      0.258
+     ],
+     "taille": [
+      0.011,
+      0.011,
+      0.008
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.175,
+      0.905,
+      0.24
+     ],
+     "taille": [
+      0.011,
+      0.011,
+      0.008
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.155,
+      0.885,
+      0.25
+     ],
+     "taille": [
+      0.011,
+      0.011,
+      0.008
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.195,
+      0.89,
+      0.225
+     ],
+     "taille": [
+      0.011,
+      0.011,
+      0.008
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.125,
+      0.895,
+      0.265
+     ],
+     "taille": [
+      0.011,
+      0.011,
+      0.008
+     ],
+     "seg": 6,
+     "lat": 4,
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "traits",
+   "partie": "joues",
+   "nom": "Petits traits",
+   "formes": [
+    {
+     "forme": "boite",
+     "pos": [
+      0.16,
+      0.89,
+      0.25
+     ],
+     "rot": [
+      0,
+      20,
+      20
+     ],
+     "taille": [
+      0.004,
+      0.016,
+      0.006
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.185,
+      0.89,
+      0.24
+     ],
+     "rot": [
+      0,
+      20,
+      20
+     ],
+     "taille": [
+      0.004,
+      0.016,
+      0.006
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.21,
+      0.89,
+      0.23
+     ],
+     "rot": [
+      0,
+      20,
+      20
+     ],
+     "taille": [
+      0.004,
+      0.016,
+      0.006
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
   {
    "id": "courts",
    "partie": "cheveux",

@@ -30,6 +30,7 @@ static Habitant *cartesHabitant(int id, int x, int z, const char *nom, const cha
     /* une tenue qui se reconnaît : violet (joueur de cartes), or (champion), nuit étoilée (le Grand Maître) */
     h->corps = !strcmp(role, "cartes-maitre") ? construirePerso(couleurHex("#e8e0ff"), couleurHex("#3b2a6b"))
              : champion ? construirePerso(couleurHex("#5a3a1c"), couleurHex("#e0a92a")) : construirePerso(couleurHex("#2b2236"), couleurHex("#8a5ad6"));
+    pnjSiNomme(h);
     h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
     return h;
 }
@@ -53,7 +54,8 @@ static void duelPnjAjouter(void) {
     }
     ligueMaitreAjouter();                   /* le Grand Maître des cartes, sur sa carte (duel_ligue.h) */
 }
-static int cartesEstJoueur(const Habitant *h) { return h->sorte == HB_PNJ && h->id >= 90000 && !strncmp(h->role, "cartes", 6); }
+/* les joueurs de duel.json (id 90000 et plus), et ceux posés dans l'éditeur de cartes (rôle « cartes » ou « cartes-champion ») */
+static int cartesEstJoueur(const Habitant *h) { return h->sorte == HB_PNJ && !strncmp(h->role, "cartes", 6); }
 static Habitant *duelPnj = NULL;
 static void duelPnjChoisi(int pick) {
     Habitant *o = duelPnj; duelPnj = NULL; if (!o) return;

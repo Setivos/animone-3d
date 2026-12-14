@@ -1323,6 +1323,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 8 && AT.t > .6f) { capture("61-oeuf"); atLignesFinir(); ATH.phase = 9; AT.t = 0; break; }
         if (ATH.phase == 9) {       /* un câlin à l'Animone qui suit */
             mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.suiv = v3(M.x, M.y, M.z + 1);
+            NBRI = 0;               /* les points brillants changent chaque jour : l'un d'eux devant nous prendrait le A */
             int a0 = P.equipe[0].ami; P.equipe[0].calinJour = 0;
             IN.a = 1; mondeMaj(1.f / 60); IN.a = 0;
             verifier(V.calin && V.calinQui == 0, "A devant l'Animone qui suit : un câlin");
@@ -1735,6 +1736,118 @@ static int autotestMaj(float dt) {
             ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5 && AT.t > .6f) { capture("74c-heros-habille"); ATH.phase = 6; break; }
         if (ATH.phase == 6) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 67: { /* les hauteurs du sol (atelier → Cartes, demande de steve) : chaque chiffre = un cran de 30 cm, plus seulement 0, 1 et 2 */
+        verifier(hauteurNiv(1) == 0 && fabsf(hauteurNiv(2) - .3f) < 1e-4f && fabsf(hauteurNiv(3) - .6f) < 1e-4f && fabsf(hauteurNiv(9) - 2.4f) < 1e-4f && hauteurNiv(0) < 0,
+                 "hauteurs : 1 = le sol, puis 30 cm par cran jusqu'à 9");
+        int cx = -1, cz = -1;
+        for (int z = 2; z < C.H - 2 && cx < 0; z++) for (int x = 2; x < C.L - 2; x++) if (!C.bloque[z][x] && C.niv[z][x] == 1) { cx = x; cz = z; break; }
+        verifier(cx >= 0, "une case libre au sol");
+        if (cx >= 0) {
+            signed char avant = C.niv[cz][cx];
+            C.niv[cz][cx] = 2; verifier(!caseMur(cx, cz, 0), "un cran (30 cm) : une marche qu'on monte à pied");
+            C.niv[cz][cx] = 3; verifier(caseMur(cx, cz, 0) && !caseMur(cx, cz, hauteurNiv(2)), "deux crans d'un coup : une falaise ; depuis une marche, on monte");
+            C.niv[cz][cx] = 6; verifier(fabsf(hauteurSol(cx + .5f, cz + .5f) - 1.5f) < 1e-4f, "le sol d'une case à 6 est à 1,50 m");
+            C.niv[cz][cx] = avant;
+        }
+        suivante(); break; }
+    case 68: { /* l'apparence des habitants (atelier → Habitants, pnj3d.json) : par habitant ("<carte>:<id>") et par nom */
+        if (ATH.phase == 0) {
+            heureForcee = 14; M.infoT = 0;
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 10.5f);
+            int mr = habitantId(4), n0 = 0, tous = 1;      /* ceux de la carte (pas ceux que le jeu ajoute : joueurs de cartes, marchands, fantômes) */
+            for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].jambe.vbo) tous = 0;
+            verifier(tous, "sans pnj3d.json : chaque habitant a un corps et des jambes (les pièces du héros de départ)");
+            if (mr >= 0) n0 = C.pnj[mr].corps.n;
+            /* ce qu'écrirait l'atelier : Mamie Rose (bourg-trefle:4) en robe et chapeau de paille ; tous les « Archiviste Eloi » à lunettes */
+            if (PNJ_J) cJSON_Delete(PNJ_J);
+            PNJ_J = cJSON_Parse("{\"habitants\":{\"bourg-trefle:4\":\"peau::e0a87a,cheveux:chignon:e2e2e6,haut:robe:b49bff,bas:-:3d4f7a,chaussures:sandales:6b4426,chapeau:paille:d9c08a,accessoire:echarpe:e5544b\"},"
+                                "\"noms\":{\"Archiviste Eloi\":\"cheveux:carre:4a3328,haut:veste:3b4b6b,bas:pantalon:2f3a4a,chaussures:bottes:2f3a4a,chapeau:haut-de-forme:2a2a33,accessoire:lunettes:2a2a33\"}}");
+            PNJ_LU = 1;
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.3f, 10.6f);
+            mr = habitantId(4); int el = habitantId(31);
+            verifier(mr >= 0 && C.pnj[mr].corps.n != n0 && C.pnj[mr].jambe.vbo, "Mamie Rose a l'apparence choisie dans l'atelier");
+            { Look l; pnjLook(&C.pnj[mr], "#000000", "#000000", &l); verifier(lookPiece(&l, AP_CHAPEAU) == apIdx("paille") && lookPiece(&l, AP_BAS) < 0, "son chapeau de paille, sans bas (robe)"); }
+            { Look l; verifier(el >= 0, "l'Archiviste Eloi est là"); if (el >= 0) { pnjLook(&C.pnj[el], "#000000", "#000000", &l);
+              verifier(lookPiece(&l, AP_ACCESSOIRE) == apIdx("lunettes"), "l'apparence par le nom : l'Archiviste Eloi a ses lunettes"); } }
+            { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Archiviste Eloi"); h.id = 999; h.corps = construirePerso(couleurHex("#000000"), couleurHex("#000000"));
+              pnjSiNomme(&h); verifier(h.jambe.vbo != 0, "un habitant ajouté par le jeu prend l'apparence de son nom"); liberer(&h.corps); liberer(&h.jambe); }
+            M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("75-habitants"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 69: { /* l'éditeur de cartes (atelier, demande de steve) : décors tournés, habitants qui marchent au hasard ou suivent un trajet, qui donnent un objet */
+        mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+        { Constr c1 = {0}, c2 = {0};      /* « angle » d'un décor : DECOR_ANGLE remplace le hasard de « tourner » */
+          DECOR_ANGLE = 0; decorJSONDessiner(&c1, "barriere", v3(5.5f, 0, 5.5f), 5, 5, 1);
+          DECOR_ANGLE = PI / 2; decorJSONDessiner(&c2, "barriere", v3(5.5f, 0, 5.5f), 5, 5, 1); DECOR_ANGLE = DECOR_SANS_ANGLE;
+          verifier(c1.n > 0 && c1.n == c2.n && (fabsf(c1.v[0] - c2.v[0]) > 1e-3f || fabsf(c1.v[2] - c2.v[2]) > 1e-3f), "un décor tourné dans l'atelier est dessiné tourné");
+          free(c1.v); free(c2.v); }
+        { Constr c1 = {0}, c2 = {0};      /* un décor dessiné en C (pas dans decors3d.json) : ses sommets sont tournés (cTourner) */
+          decorPiece(&c1, "decor-inconnu-essai", 5, 5, NULL);
+          DECOR_ANGLE = PI / 4; decorPiece(&c2, "decor-inconnu-essai", 5, 5, NULL); DECOR_ANGLE = DECOR_SANS_ANGLE;
+          int diff = 0; for (int i = 0; i < c1.n && i < c2.n; i++) if (fabsf(c1.v[i * VF] - c2.v[i * VF]) > 1e-3f) diff = 1;
+          verifier(c1.n > 0 && c1.n == c2.n && diff, "un décor dessiné en C est tourné aussi");
+          free(c1.v); free(c2.v); }
+        Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].cache) { h = &C.pnj[i]; break; }
+        verifier(h != NULL, "un habitant ordinaire à Bourg-Trèfle");
+        if (h) {
+            float gx = M.x, gz = M.z; M.x = 1.5f; M.z = 1.5f; M.nlignes = 0;     /* le joueur loin de lui */
+            float x0 = h->x, z0 = h->z;
+            h->action = PA_HASARD; h->zone = 2; h->attT = 0; h->rx0 = (int)x0; h->rz0 = (int)z0;
+            int bouge = 0, dedans = 1;
+            for (int k = 0; k < 900; k++) { habitantAgir(h, 1.f / 30); if (fabsf(h->x - x0) + fabsf(h->z - z0) > .5f) bouge = 1;
+                if (fabsf(floorf(h->x) - h->rx0) > 2 || fabsf(floorf(h->z) - h->rz0) > 2) dedans = 0; }
+            verifier(bouge && dedans, "« marche au hasard » : il bouge sans aller plus loin que son rayon");
+            /* un trajet : il arrive au point demandé */
+            h->x = x0; h->z = z0; h->enRoute = 0; h->action = PA_TRAJET; h->npts = 2; h->ipt = 0; h->sens = 1; h->boucle = 1; h->attT = 0;
+            h->pts[0][0] = (signed char)x0; h->pts[0][1] = (signed char)z0; int ax = -1, az = -1;
+            for (int d = 3; d >= 1 && ax < 0; d--) for (int s = -1; s <= 1 && ax < 0; s += 2) {
+                int cx = (int)x0 + s * d, ok = 1; for (int q = 1; q <= d; q++) if (!pnjCaseLibre(h, (int)x0 + s * q, (int)z0)) ok = 0;
+                if (ok) { ax = cx; az = (int)z0; } }
+            verifier(ax >= 0, "une case libre sur sa ligne pour le trajet");
+            if (ax >= 0) { h->pts[1][0] = (signed char)ax; h->pts[1][1] = (signed char)az; int arrive = 0;
+                for (int k = 0; k < 600 && !arrive; k++) { habitantAgir(h, 1.f / 30); if ((int)floorf(h->x) == ax && (int)floorf(h->z) == az) arrive = 1; }
+                verifier(arrive, "« suit un trajet » : il marche jusqu'au point suivant"); }
+            M.x = h->x + .5f; M.z = h->z; float xa = h->x; habitantAgir(h, .5f);
+            verifier(h->x == xa, "il s'arrête quand le joueur est tout près");
+            h->action = PA_IMMOBILE; h->x = x0; h->z = z0; h->enRoute = 0; M.x = gx; M.z = gz;
+            /* « donne un objet » : une fois */
+            snprintf(h->cadeau, sizeof h->cadeau, "baie-douce"); h->cadeauN = 2; free(h->repl); h->repl = NULL;
+            char k[80]; cleObjet(h, "cadeau", k, sizeof k); oterDrap(k);
+            int avant = sacCompte("baie-douce"); histoireParler(h); int apres = sacCompte("baie-douce"); M.nlignes = 0; M.apresLignes = NULL;
+            histoireParler(h); M.nlignes = 0; M.apresLignes = NULL;
+            verifier(apres == avant + 2 && sacCompte("baie-douce") == apres, "« donne un objet » : deux baies, une seule fois");
+            donner("baie-douce", -2); oterDrap(k); M.nlignes = 0; h->cadeau[0] = 0;
+        }
+        C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.nlignes = 0;
+        suivante(); break; }
+    case 70: { /* le corps de base et le visage (admin → Personnages : corps, visage, yeux, nez, joues), pour le héros et les habitants */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.infoT = 0; apCharger();
+            int np[AP_N] = {0}; for (int i = 0; i < APN; i++) np[APP[i].partie]++;
+            verifier(AP_CORPS && cJSON_GetArraySize(AP_CORPS) >= 4, "apparence3d.json : le corps de base (pièce « corps »)");
+            verifier(AP_AVEC_VISAGE && np[AP_VISAGE] >= 4 && np[AP_YEUX] >= 4 && np[AP_NEZ] >= 3 && np[AP_JOUES] >= 3, "des visages, des yeux, des nez et des joues");
+            memset(&P.look, 0, sizeof P.look);
+            verifier(lookPiece(&P.look, AP_VISAGE) == apIdx("rond") && lookPiece(&P.look, AP_YEUX) == apIdx("ronds") && lookPiece(&P.look, AP_NEZ) < 0
+                     && lookPiece(&P.look, AP_JOUES) == apIdx("roses"), "au départ : visage rond, yeux ronds, pas de nez, des rougeurs (comme avant)");
+            joueurMaillage(); int n0 = JOUEUR_C.n;
+            snprintf(P.look.piece[AP_NEZ], 24, "nez-rond"); joueurMaillage(); verifier(JOUEUR_C.n > n0, "un nez rond : le héros change");
+            int n1 = JOUEUR_C.n; snprintf(P.look.piece[AP_JOUES], 24, "rousseur"); P.look.coul[AP_JOUES] = APC[AP_JOUES][4];
+            joueurMaillage(); verifier(JOUEUR_C.n != n1, "des taches de rousseur");
+            snprintf(P.look.piece[AP_YEUX], 24, "grands"); P.look.coul[AP_YEUX] = APC[AP_YEUX][1]; snprintf(P.look.piece[AP_VISAGE], 24, "menton");
+            snprintf(P.look.piece[AP_CHEVEUX], 24, "couettes"); P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][3];
+            { Look r, l2; char t1[400], t2[400]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
+              verifier(!strcmp(t1, t2) && strstr(t1, "yeux:grands:") && strstr(t1, "nez:nez-rond:"), "le visage part avec l'apparence (autres joueurs, habitants)"); }
+            { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Essai"); pnjApparence(&h, "#6b3b1f", "#4f7d3c");
+              Look l; pnjLook(&h, "#6b3b1f", "#4f7d3c", &l); verifier(h.jambe.vbo && lookPiece(&l, AP_YEUX) == apIdx("ronds"), "un habitant a le visage de départ");
+              liberer(&h.corps); liberer(&h.jambe); }
+            grOuvrir(); MN.sel = 2 * AP_YEUX - 1; MN.premier = 0;
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .4f) { capture("76-visage"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { MN.page = PG_AUCUNE; P = garde; heureForcee = -1; ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

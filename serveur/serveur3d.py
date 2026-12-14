@@ -246,6 +246,10 @@ def maj_installer(force=False):
                 os.remove(dest); retires += 1
         r['installee'] = d['n']; r['fichiers'] = apres; r['date'] = int(time.time()); r['gardes'] = gardes
         maj_ecrire(r)
+        try:
+            fusionner_gardes(gardes)
+        except Exception as e:                   # (jamais bloquant)
+            journal('Fusion des fichiers gardés : %s' % e)
         _maj['etat'] = ''
         journal('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)))
         bilan = {'installee': d['n'], 'nouveau': True, 'ecrits': ecrits, 'retires': retires, 'gardes': gardes, 'relance': serveur_change}
@@ -256,6 +260,64 @@ def maj_installer(force=False):
         if serveur_change and not os.environ.get('ANIMONE3D_PAS_DE_RELANCE'):
             threading.Timer(1.0, lambda: os.execv(sys.executable, [sys.executable] + sys.argv)).start()
         return bilan
+
+
+# Les fichiers changés sur le NAS sont gardés à chaque Release ; ceux-ci reçoivent quand même ce que la Release ajoute
+# (nouvelles pièces, nouveaux meubles, nouveaux décors, nouvelles clés), sans toucher à ce qui a été changé ici.
+# (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
+FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
+                 'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None)}
+
+
+def fusionner_json(ici, neuf, liste, cle):
+    """Ajoute à ici ce que neuf a en plus : les éléments de la liste (par leur clé), les clés manquantes (sur deux niveaux)."""
+    ajouts = 0
+    if not isinstance(ici, dict) or not isinstance(neuf, dict):
+        return 0
+    for k, v in neuf.items():
+        if k == liste:
+            continue
+        if k not in ici:
+            ici[k] = v; ajouts += 1
+        elif isinstance(v, dict) and isinstance(ici[k], dict):
+            for k2, v2 in v.items():
+                if k2 not in ici[k]:
+                    ici[k][k2] = v2; ajouts += 1
+    if liste and isinstance(neuf.get(liste), list):
+        l = ici.setdefault(liste, [])
+        if isinstance(l, list):
+            deja = {x.get(cle) for x in l if isinstance(x, dict)}
+            for i, x in enumerate(neuf[liste]):
+                if isinstance(x, dict) and x.get(cle) not in deja:
+                    l.insert(min(i, len(l)), x); deja.add(x.get(cle)); ajouts += 1
+    return ajouts
+
+
+def fusionner_gardes(gardes=None):
+    """Pour les fichiers gardés (changés sur le NAS) : y ajouter ce que la Release installée a de nouveau."""
+    if gardes is None:
+        gardes = maj_reglages().get('gardes', [])
+    try:
+        z = zipfile.ZipFile(RELEASE_ZIP)
+    except (OSError, zipfile.BadZipFile):
+        return 0
+    total = 0
+    with z:
+        for rel in gardes:
+            if rel not in FUSION_LISTES:
+                continue
+            liste, cle = FUSION_LISTES[rel]
+            try:
+                neuf = json.loads(z.read('animone3d/' + rel).decode('utf-8'))
+                l = atelier_lire(rel[len('contenu/'):])
+            except (KeyError, ValueError, MajErreur):
+                continue
+            ici = l['donnees']
+            n = fusionner_json(ici, neuf, liste, cle)
+            if n:
+                atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
+                total += n
+    return total
 
 
 def maj_auto():
@@ -830,7 +892,7 @@ def meuble_remettre(sorte):
 # L'apparence du héros : contenu/apparence3d.json, lu par source/apparence.h. Des pièces (coiffures, hauts, bas, chaussures, chapeaux,
 # accessoires) en formes simples comme les meubles (+ « jambe » : sur chaque jambe ; couleur « teinte » = la couleur choisie par le joueur),
 # et les couleurs proposées pour chaque partie. La page change une pièce avec un aperçu du héros entier, en ajoute, en supprime.
-AP_PARTIES = ('peau', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')
+AP_PARTIES = ('peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')   # + la pièce « corps » (le corps de base)
 AP_JETONS = ('teinte', 'teinte-sombre', 'teinte-claire') + AP_PARTIES
 _ap_verrou = threading.Lock()
 
@@ -885,6 +947,8 @@ def apparence_formes_propres(m):
         s = dict(s, couleur='#888888')
         o = meuble_formes_propres([s])[0]
         o['couleur'] = c.lower()
+        if o['forme'] == 'sphere':       # (apFormes : 10 x 6 par défaut, pas 8 x 5 comme les meubles : on l'écrit toujours)
+            o['seg'] = int(_nombre(s.get('seg'), 3, 32, 10)); o['lat'] = int(_nombre(s.get('lat'), 2, 16, 6))
         if s.get('jambe'):
             o['jambe'] = True
         out.append(o)
@@ -1247,11 +1311,33 @@ def atelier_api(quoi, d):
         return atelier_restaurer(d.get('chemin'), d.get('id'))
     if quoi == 'release':          # « remettre comme dans la Release »
         contenu_restaurer(d.get('chemin')); return {'ok': 1}
+    if quoi == 'habitants':        # la page Habitants : leur apparence (pnj3d.json)
+        return atelier_habitants()
     if quoi == 'carte_nouvelle':
         return carte_nouvelle(d)
     if quoi == 'animone_nouveau':
         return animone_nouveau(d)
     raise MajErreur('introuvable')
+
+
+# Les habitants des cartes (pas les panneaux, coffres, objets…), pour la page Habitants de l'atelier : leur apparence est dans
+# pnj3d.json (« habitants » : "<carte>:<id>", « noms » : "<nom>"), lue par pnjApparence() de source/apparence.h.
+HAB_PAS_PNJ = ('panneau', 'animone', 'barriere', 'interrupteur', 'plaque', 'coffre', 'objet', 'arbuste', 'obstacle', 'source', 'rocher',
+               'message', 'scene', 'lumiere', 'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid')
+
+
+def atelier_habitants():
+    l = []
+    for c in _lj('cartes/liste.json', []) or []:
+        cid = c.get('id') if isinstance(c, dict) else c
+        j = _lj('cartes/%s.json' % cid, {}) or {}
+        for i, h in enumerate(j.get('habitants') or []):
+            if not isinstance(h, dict) or (not h.get('dresseur') and any(h.get(k) not in (None, False) for k in HAB_PAS_PNJ)):
+                continue
+            l.append({'carte': cid, 'carteNom': j.get('nom', cid), 'id': h.get('id', i), 'nom': h.get('nom', 'Habitant'),
+                      'dresseur': bool(h.get('dresseur')), 'role': h.get('role', ''), 'cheveux': h.get('cheveux', '#6b3b1f'),
+                      'habit': h.get('habit', '#4f7d3c'), 'texte': (h.get('texte') or [''])[0] if isinstance(h.get('texte'), list) else ''})
+    return {'habitants': l}
 
 
 def carte_nouvelle(d):
@@ -4062,7 +4148,7 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js'):   # les éditeurs des modèles, meubles et personnages 3D
+        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')
@@ -4273,6 +4359,10 @@ class Requete(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     print(f'Animone 3D : contenu {RACINE}, port {PORT} ({len(fichiers())} fichiers)', flush=True)
     consoles_charger()
+    try:
+        fusionner_gardes()                     # après une Release installée par l'ancien serveur
+    except Exception as e:
+        journal('Fusion des fichiers gardés : %s' % e)
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':
         threading.Thread(target=maj_auto, daemon=True).start()
     ThreadingHTTPServer(('', PORT), Requete).serve_forever()
