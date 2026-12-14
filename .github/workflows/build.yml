@@ -101,7 +101,7 @@ jobs:
       - name: "Le paquet du serveur (serveur3d.py, admin.html, docker-compose.yml et le contenu)"
         run: |
           mkdir -p paquet/animone3d
-          cp serveur/serveur3d.py serveur/admin.html serveur/modeles3d.js serveur/meubles3d.js serveur/personnages3d.js serveur/docker-compose.yml tools/gen_animone3d.py paquet/animone3d/
+          cp serveur/serveur3d.py serveur/admin.html serveur/formes3d.js serveur/modeles3d.js serveur/meubles3d.js serveur/personnages3d.js serveur/docker-compose.yml tools/gen_animone3d.py paquet/animone3d/
           cp -r serveur/atelier3d paquet/animone3d/atelier3d
           cp -r contenu paquet/animone3d/contenu
           N=${{ github.run_number }}
