@@ -24,7 +24,7 @@ static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Due
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 
 typedef struct {
-    char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps, jambe;   /* jambe : celle de son apparence (pnj3d.json, apparence.h) */
+    char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps; PersoM pm;   /* pm : son apparence (pnj3d.json, apparence.h) ; sinon corps (l'ancien dessin) */
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
     char si[96], drapeau[96]; char *repl;    /* repl : ses répliques (le JSON d'Animone 2D), alloué */
     char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu; char duo[40];   /* duo : le nom de son partenaire (combat en duo, multi.h) */   /* dresseur : son équipe, ses pièces, sa vue */
@@ -46,7 +46,8 @@ typedef struct {
 } Habitant;
 enum { PA_IMMOBILE, PA_HASARD, PA_TRAJET, PA_REGARDE };
 static void pnjApparence(Habitant *h, const char *cheveux, const char *habit);   /* apparence.h : son apparence (atelier → Habitants) */
-static void dessinerPersoJ(const Mesh *corps, const Mesh *jambe, V3 p, float angle, float marche, float tTemps);
+static void dessinerPersoM(const PersoM *m, V3 p, float angle, float marche, float tTemps);
+static void persoLiberer(PersoM *m);
 /* les obstacles : la sorte, le type d'Animone qui sait faire (comme Animone 2D, carte.h « OBST ») */
 static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
     {"ronces", "feuille", "Ronces", "Des ronces piquantes bouchent le passage.", "%s démêle les ronces avec ses feuilles : le chemin est libre !"},
@@ -389,7 +390,7 @@ static int carteCharger(const char *id) {
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
-    for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); liberer(&C.pnj[i].jambe); free(C.pnj[i].repl); }
+    for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); persoLiberer(&C.pnj[i].pm); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
     snprintf(C.musique, sizeof C.musique, "%s", jstr(j, "musique", ""));
@@ -609,7 +610,7 @@ static void dessinerCarte(void) {
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
         V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
-        if (C.pnj[i].jambe.vbo) dessinerPersoJ(&C.pnj[i].corps, &C.pnj[i].jambe, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
+        if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
         else dessinerPerso(&C.pnj[i].corps, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
     }
     if (C.lucioles) for (int i = 0; i < 40; i++) {

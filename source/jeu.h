@@ -28,7 +28,8 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 #define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
 enum { AP_PEAU, AP_VISAGE, AP_YEUX, AP_NEZ, AP_JOUES, AP_CHEVEUX, AP_HAUT, AP_BAS, AP_CHAUSSURES, AP_CHAPEAU, AP_ACCESSOIRE, AP_N };   /* visage, yeux, nez, joues : demande de steve 2026-12-14 */
-typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; } Look;
+typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look;   /* taille : en %, 0 = 100 (60 : un enfant ; demande de steve 2026-12-14) */
+typedef struct { Mesh c, j, b[2]; float e; } PersoM;   /* un personnage dessiné : corps, jambe, bras (b[0] : x > 0, b[1] : x < 0, ils se balancent), échelle */
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;
@@ -261,7 +262,7 @@ static char *sauvegardeTexte(void) {
         if (P.vus[i]) cJSON_AddItemToArray(vu, cJSON_CreateString(ESP[i].id));
         if (P.attrapes[i]) cJSON_AddItemToArray(pris, cJSON_CreateString(ESP[i].id));
     }
-    { char lk[400]; lookTexte(&P.look, lk, sizeof lk); cJSON_AddStringToObject(j, "apparence", lk); }   /* l'apparence du héros (apparence.h) */
+    { char lk[600]; lookTexte(&P.look, lk, sizeof lk); cJSON_AddStringToObject(j, "apparence", lk); }   /* l'apparence du héros (apparence.h) */
     vieSauver(j);                                  /* la vie au village (vie.h) */
     char *t = cJSON_PrintUnformatted(j); cJSON_Delete(j);
     return t;

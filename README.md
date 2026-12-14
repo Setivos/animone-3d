@@ -530,6 +530,13 @@ yeux (et leur couleur), nez (ou aucun), joues (rougeurs, taches de rousseur…).
 (groupe « Corps de base » en tête de la liste), se choisit dans Mon apparence et dans l'atelier → Habitants. Étape 70 du scénario
 (capture `76-visage`).
 
+**Taille et bras qui bougent** (demande de steve, 2026-12-14) : chaque personnage a une taille, de 55 % (un petit enfant) à 130 %
+(`taille:NN` dans le texte de l'apparence ; `lookEchelle` de `source/apparence.h` grandit ou rapetisse tout le personnage depuis ses pieds).
+Elle se choisit dans Mon apparence (ligne « Taille », par 5 %), dans l'atelier → Habitants et dans « Sa tenue » de l'éditeur de cartes
+(curseur, boutons Enfant / Adulte). Les bras sont des maillages à part (`PersoM` : corps, jambe, bras droit, bras gauche) qui se balancent
+en marchant, à l'opposé des jambes (`dessinerPersoM`) ; une forme est sur un bras si elle est à hauteur des bras et sur le côté, ou si
+« sur le bras » est coché dans Admin → Personnages (`bras` dans `apparence3d.json`). Étape 71 du scénario (capture `77-taille-bras`).
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

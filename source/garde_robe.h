@@ -6,7 +6,8 @@
 #pragma once
 
 static struct { Look avant; int dos; } GR;            /* dos : le héros vu de dos (Y) */
-#define GR_HASARD (1 + 2 * (AP_N - 1))
+#define GR_TAILLE (1 + 2 * (AP_N - 1))                   /* la taille (55 à 130 %, par 5) : un enfant, un grand */
+#define GR_HASARD (GR_TAILLE + 1)
 #define GR_FINI (GR_HASARD + 1)
 static int grLignes(void) { return GR_FINI + 1; }
 /* la ligne s : sa partie, et 1 si c'est la ligne de la couleur */
@@ -63,6 +64,13 @@ static void grPageMaj(int retour) {
     int s = MN.sel, sens = IN.droite ? 1 : IN.gauche ? -1 : 0;
     if (s == GR_HASARD) { if (IN.a || sens) grHasard(); return; }
     if (s == GR_FINI) { if (IN.a) grFermer(); return; }
+    if (s == GR_TAILLE) {
+        if (IN.a) sens = 1;
+        if (!sens) return;
+        int t = lookTaillePct(&P.look) + sens * 5;
+        if (t > AP_TAILLE_MAX) t = AP_TAILLE_MIN; else if (t < AP_TAILLE_MIN) t = AP_TAILLE_MAX;
+        P.look.taille = t == 100 ? 0 : t; return;
+    }
     int coul, k = grPartie(s, &coul);
     if (IN.a && !coul) { int i = lookPiece(&P.look, k); if (i >= 0 && !apLibre(i)) { grAcheter(i); return; } }
     if (IN.a) sens = 1;
@@ -85,7 +93,7 @@ static void grApercu(float x, float y, float w, float h) {
     a.soleil = v3(.4f, .8f, .6f); a.soleilC = v3(1, .97f, .9f); a.ciel = v3(.75f, .82f, .9f); a.sol = v3(.55f, .5f, .45f);
     V3 cible = v3(0, .62f, 0), oeil = v3(0, 1.05f, 2.9f);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(34 * PI / 180, (float)vw / vh, 0.1f, 50), oeil, &a);
-    joueurMaillage(); dessinerPersoJ(&JOUEUR_C, &JOUEUR_J, v3(0, 0, 0), sinf(TEMPS * .6f) * .7f + (GR.dos ? PI : 0), 0, TEMPS);
+    joueurMaillage(); dessinerPersoM(&JOUEUR, v3(0, 0, 0), sinf(TEMPS * .6f) * .7f + (GR.dos ? PI : 0), 0, TEMPS);
     glDisable(GL_SCISSOR_TEST); glViewport(0, 0, ECR_L, ECR_H);
 }
 static void grPageDessiner(void) {
@@ -96,6 +104,7 @@ static void grPageDessiner(void) {
         int s = MN.premier + r, sel = s == MN.sel;
         if (s == GR_HASARD) { ligneListe(r, sel, "Au hasard", "A"); continue; }
         if (s == GR_FINI) { ligneListe(r, sel, "Terminé", ""); continue; }
+        if (s == GR_TAILLE) { snprintf(b, sizeof b, "%s%d %%%s", sel ? "< " : "", lookTaillePct(&P.look), sel ? " >" : ""); ligneListe(r, sel, "Taille", b); continue; }
         int coul, k = grPartie(s, &coul);
         if (coul) {
             ligneListe(r, sel, grCoulNom(k), "");
@@ -114,7 +123,7 @@ static void grPageDessiner(void) {
     float px = PAN_X + 16, py = PAN_Y + 16, pw = W - PAN_X - 40 - 32, ph = DH - PAN_Y - 44 - 32 - 120;
     grApercu(px, py, pw, ph);
     float ty = py + ph + 22;
-    int coul = 0, k = MN.sel < GR_HASARD ? grPartie(MN.sel, &coul) : -1;
+    int coul = 0, k = MN.sel < GR_TAILLE ? grPartie(MN.sel, &coul) : -1;
     if (k >= 0 && !coul) {
         int i = lookPiece(&P.look, k);
         text(i < 0 ? "Aucun" : APP[i].nom, px + 10, ty, 26, INK, 0, 0, INK);
@@ -125,7 +134,7 @@ static void grPageDessiner(void) {
         int nc = APNC[k], pos = 0; unsigned c = lookCoul(&P.look, k); for (int q = 0; q < nc; q++) if (APC[k][q] == c) pos = q + 1;
         text(grCoulNom(k), px + 10, ty, 26, INK, 0, 0, INK);
         for (int q = 0; q < nc && q < 12; q++) { float cx = px + 26 + q * 40; fillCircle(cx, ty + 50, q + 1 == pos ? 17 : 14, HEX(q + 1 == pos ? 0x2b2236 : 0xd9d0dc)); fillCircle(cx, ty + 50, 12, HEX(APC[k][q] & 0xffffff)); }
-    } else wrapText(MN.sel == GR_HASARD ? "Une tenue tirée au sort parmi celles de ta garde-robe." : "Les autres joueurs te voient avec cette tenue. Les médailles, la machine à coudre et les pièces ouvrent de nouvelles tenues.",
+    } else wrapText(MN.sel == GR_TAILLE ? "La taille du héros : plus petit pour un enfant, plus grand pour un adulte. 100 % : la taille normale." : MN.sel == GR_HASARD ? "Une tenue tirée au sort parmi celles de ta garde-robe." : "Les autres joueurs te voient avec cette tenue. Les médailles, la machine à coudre et les pièces ouvrent de nouvelles tenues.",
                     px + 10, ty, pw - 20, 19, DOUX, 26, -1, 1);
     aide("Gauche, droite : changer    A : suivant (ou acheter)    Y : de dos    B : retour");
 }
