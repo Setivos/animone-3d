@@ -809,8 +809,10 @@ static void histoireDessiner3D(void) {
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
         V3 p = v3(h->x, hauteurSol(h->x, h->z), h->z);
+        DESSIN_AUTOUR_ON = h->tourne && h->sorte != HB_ANIMONE && h->sorte != HB_BARRIERE;
+        if (DESSIN_AUTOUR_ON) DESSIN_AUTOUR = m4mul(m4trans(p), m4mul(m4rotY(h->angle), m4trans(vmul(p, -1))));
         switch (h->sorte) {
-        case HB_BARRIERE: if (!h->cache) dessinerM(&BARRIERE_M, m4mul(m4trans(p), m4rotY(fabsf(h->rx) > 0 ? PI / 2 : 0))); break;
+        case HB_BARRIERE: if (!h->cache) dessinerM(&BARRIERE_M, m4mul(m4trans(p), m4rotY(h->tourne ? h->angle : fabsf(h->rx) > 0 ? PI / 2 : 0))); break;
         case HB_INTERRUPTEUR: dessinerM(aDrap(h->drapeau) ? &LEVIER_BAS_M : &LEVIER_M, m4trans(p)); break;
         case HB_COFFRE: if (!h->cache) { char k[80]; cleObjet(h, "coffre", k, sizeof k);
             M4 m = m4trans(p); dessinerM(&COFFRE_M, m);
@@ -861,6 +863,7 @@ static void histoireDessiner3D(void) {
         } break;
         default: break;
         }
+        DESSIN_AUTOUR_ON = 0;
     }
 }
 static void bulleTexte(float x, float y, const char *t, unsigned fond, unsigned coul) {

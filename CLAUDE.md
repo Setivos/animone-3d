@@ -74,6 +74,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Éditeur de cartes (steve, 2026-12-14) : `"angle"` (degrés) des décors, maisons, habitants (`DECOR_ANGLE` de decors.h pendant
   `decorPiece`/`mobilier`) ; habitants : `"action"` hasard/trajet/regarde, `"rayon"` (→ `Habitant.zone`), `"trajet"`, `"boucle"`
   (`habitantAgir` de histoire.h), `"cadeau"` / `"cadeauNombre"` ; types et tenue dans `cartes.js` (`HAB_TYPES`, `ficheTenue` → pnj3d.json).
+  Un décor dessiné en C est tourné après coup (`cTourner`, rendu.h) ; un objet posé (coffre, obstacle…) avec `Habitant.tourne` est
+  dessiné tourné autour de sa case (`DESSIN_AUTOUR`, appliqué par `dessiner()`).
   Étape 69 du scénario.
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).
