@@ -183,7 +183,7 @@ static void ranchReplacer(void) { if (C.ranch) promeneursPlacer(M.x, M.z); }
 
 /* ---------------------------------------------------------------- les recettes (recettes.json) : cuisinière et établi */
 #define MAXRECETTES 160
-typedef struct { char id[32], ing[4][32], donne[32]; int q[4], ning, nd, lieu, niveau, xp; } Recette;   /* lieu : 0 cuisine, 1 établi, 2 couture */
+typedef struct { char id[32], ing[4][32], donne[32], tenue[40]; int q[4], ning, nd, lieu, niveau, xp; } Recette;   /* lieu : 0 cuisine, 1 établi, 2 couture ; tenue : « haut:Kimono » (apparence.h) */
 static Recette REC[MAXRECETTES]; static int NREC = -1;
 static const char *LIEU_NOM[3] = {"Cuisine", "Artisanat", "Couture"}, *LIEU_COMP[3] = {"cuisine", "artisanat", "couture"};
 static void recettesCharger(void) {
@@ -199,13 +199,17 @@ static void recettesCharger(void) {
         { const char *lieu = jstr(it, "lieu", "cuisine"); r->lieu = !strcmp(lieu, "etabli") ? 1 : !strcmp(lieu, "couture") ? 2 : 0; }
         r->niveau = (int)jnum(it, "niveau", 1); if (r->niveau < 1) r->niveau = 1;
         r->xp = (int)jnum(it, "xp", 0); if (r->xp <= 0) r->xp = 4 + 4 * r->niveau;
-        if (r->ning && (objetDe(r->donne) || strstr(r->donne, "bulle")) && !cJSON_GetObjectItem(it, "tenue")) NREC++;   /* (les tenues : plus tard) */
+        snprintf(r->tenue, sizeof r->tenue, "%s", jstr(it, "tenue", ""));
+        if (r->ning && (r->tenue[0] ? apTenueTrouver(r->tenue) >= 0 : objetDe(r->donne) || strstr(r->donne, "bulle") != NULL)) NREC++;   /* une tenue : une pièce de l'apparence (apparence.h) */
     }
     cJSON_Delete(j);
 }
 static int recetteDebloquee(const Recette *r) { return compNiveau(LIEU_COMP[r->lieu]) >= r->niveau; }
 static int recettePossible(const Recette *r) { if (!recetteDebloquee(r)) return 0; for (int i = 0; i < r->ning; i++) if (sacCompte(r->ing[i]) < r->q[i]) return 0; return 1; }
 static const char *nomObjet(const char *id) { return strstr(id, "bulle") && !objetDe(id) ? "Bulle" : objetNom(id); }
+/* ce que donne une recette : un objet, ou une tenue (apparence.h) */
+static const char *recetteNom(const Recette *r) { static char b[64]; int i = r->tenue[0] ? apTenueTrouver(r->tenue) : -1;
+    if (i < 0) return nomObjet(r->donne); snprintf(b, sizeof b, "Tenue : %s", APP[i].nom); return b; }
 
 /* ---------------------------------------------------------------- les collections (collections.json) */
 #define MAXCCAT 8
@@ -512,7 +516,13 @@ static void cuisiner(int k) {
     Recette *r = &REC[k];
     if (!recetteDebloquee(r)) { snprintf(MN.msg, sizeof MN.msg, "Il faut le niveau %d de %s.", r->niveau, LIEU_NOM[r->lieu]); MN.msgT = 2; return; }
     if (!recettePossible(r)) { snprintf(MN.msg, sizeof MN.msg, "Il manque des ingrédients."); MN.msgT = 2; return; }
+    int ti = r->tenue[0] ? apTenueTrouver(r->tenue) : -1;      /* une tenue : elle va dans la garde-robe (apparence.h) */
+    if (ti >= 0 && apLibre(ti)) { snprintf(MN.msg, sizeof MN.msg, "Tu as déjà cette tenue : mets-la dans Menu → Plus → Mon apparence."); MN.msgT = 3; return; }
     for (int i = 0; i < r->ning; i++) sacAjouter(r->ing[i], -r->q[i]);
+    if (ti >= 0) {
+        apTenueDonner(r->tenue); compGagner(LIEU_COMP[r->lieu], r->xp); compter("coudre", 1); missionEvent(MI_FABRIQUER, APP[ti].id, 1);
+        snprintf(MN.msg, sizeof MN.msg, "Et voilà ! Tu as cousu : %s. Mets-la dans Menu → Plus → Mon apparence.", APP[ti].nom); MN.msgT = 3; return;
+    }
     sacAjouter(r->donne, r->nd); compGagner(LIEU_COMP[r->lieu], r->xp);
     if (r->lieu == 2) compter("coudre", 1);
     missionEvent(r->lieu ? MI_FABRIQUER : MI_CUISINER, r->donne, 1);
@@ -862,18 +872,19 @@ static int vieDessinerPage(void) {
         snprintf(b, sizeof b, "%s : niveau %d", LIEU_NOM[V.lieu], compNiveau(LIEU_COMP[V.lieu])); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < V.nliste; k++) {
             Recette *r = &REC[V.liste[MN.premier + k]]; char g[80];
-            if (r->nd > 1) snprintf(g, sizeof g, "%s x%d", nomObjet(r->donne), r->nd); else snprintf(g, sizeof g, "%s", nomObjet(r->donne));
+            if (r->nd > 1 && !r->tenue[0]) snprintf(g, sizeof g, "%s x%d", nomObjet(r->donne), r->nd); else snprintf(g, sizeof g, "%s", recetteNom(r));
             ligneListe(k, MN.premier + k == MN.sel, g, !recetteDebloquee(r) ? "verrouillé" : recettePossible(r) ? "prêt !" : "");
         }
         if (MN.sel < V.nliste) {
             Recette *r = &REC[V.liste[MN.sel]]; cJSON *o = objetDe(r->donne);
-            texte(nomObjet(r->donne), dx, ly, 28 * ECH, C4(0x2f4030, 1));
+            texte(recetteNom(r), dx, ly, 28 * ECH, C4(0x2f4030, 1));
             int y0 = (int)(ly + 44 * ECH);
             if (!recetteDebloquee(r)) { snprintf(b, sizeof b, "Il faut le niveau %d de %s.", r->niveau, LIEU_NOM[V.lieu]); texte(b, dx, y0, 21 * ECH, C4(0xc0504a, 1)); y0 += (int)(34 * ECH); }
             texte("Ingrédients :", dx, y0, 21 * ECH, C4(0x8a5a2b, 1)); y0 += (int)(32 * ECH);
             for (int g = 0; g < r->ning; g++) { int a = sacCompte(r->ing[g]); snprintf(b, sizeof b, "%s : %d / %d", nomObjet(r->ing[g]), a, r->q[g]);
                 texte(b, dx + 16 * ECH, y0, 21 * ECH, C4(a >= r->q[g] ? 0x3d9a5a : 0xd9534f, 1)); y0 += (int)(30 * ECH); }
-            texteBloc(jstr(o, "description", ""), dx, y0 + 12 * ECH, dw, 20 * ECH, C4(0x6c7f5f, 1));
+            if (r->tenue[0]) { int ti = apTenueTrouver(r->tenue); texteBloc(ti >= 0 && apLibre(ti) ? "Déjà cousue : elle est dans ta garde-robe (Menu → Plus → Mon apparence)." : "Une tenue pour ton héros (Menu → Plus → Mon apparence).", dx, y0 + 12 * ECH, dw, 20 * ECH, C4(0x6c7f5f, 1)); }
+            else texteBloc(jstr(o, "description", ""), dx, y0 + 12 * ECH, dw, 20 * ECH, C4(0x6c7f5f, 1));
         }
         aide(V.lieu ? "A : fabriquer    B : fini" : "A : cuisiner    B : fini");
         return 1; }

@@ -1665,6 +1665,65 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 7 && AT.t > .5f) { capture("73k-salle-de-jeux"); ATH.phase = 8; break; }
         if (ATH.phase == 8) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 66: { /* Mon apparence (apparence.h, garde_robe.h) : coiffure, haut, bas, chaussures, chapeau, accessoire, couleurs ; tenues fermées */
+        static Partie garde, copie;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.infoT = 0; srand(66);
+            apCharger();
+            int np[AP_N] = {0}; for (int i = 0; i < APN; i++) np[APP[i].partie]++;
+            verifier(APN >= 40 && np[AP_CHEVEUX] >= 6 && np[AP_HAUT] >= 8 && np[AP_BAS] >= 3 && np[AP_CHAUSSURES] >= 4 && np[AP_CHAPEAU] >= 8 && np[AP_ACCESSOIRE] >= 5,
+                     "apparence3d.json : des coiffures, hauts, bas, chaussures, chapeaux et accessoires");
+            for (int k = 0; k < AP_N; k++) verifier(APNC[k] >= 6, AP_CLE[k]);
+            memset(&P.look, 0, sizeof P.look);
+            verifier(lookPiece(&P.look, AP_CHEVEUX) == apIdx("courts") && lookPiece(&P.look, AP_CHAPEAU) < 0 && lookPiece(&P.look, AP_CHAUSSURES) == apIdx("chaussures"), "le héros de départ : cheveux courts, sans chapeau");
+            joueurMaillage(); int avant = JOUEUR_C.n;
+            snprintf(P.look.piece[AP_CHAPEAU], 24, "casquette"); snprintf(P.look.piece[AP_ACCESSOIRE], 24, "sac-a-dos"); P.look.coul[AP_CHAPEAU] = APC[AP_CHAPEAU][2];
+            joueurMaillage(); verifier(JOUEUR_C.n > avant, "une casquette et un sac à dos : le héros change");
+            /* les tenues fermées : par une médaille, par son nom d'Animone 2D, en les achetant */
+            int oreilles = apIdx("oreilles"), bandeau = apIdx("bandeau"), bottes = apTenueTrouver("bas:Bottes"), kimono = apTenueTrouver("haut:Kimono");
+            verifier(oreilles >= 0 && !apLibre(oreilles), "les oreilles de chat sont fermées au début");
+            poserDrap("succes:tendresse"); verifier(apLibre(oreilles), "la médaille Tendresse ouvre les oreilles de chat (comme Animone 2D)");
+            verifier(bottes >= 0 && APP[bottes].partie == AP_CHAUSSURES && kimono >= 0 && APP[kimono].verrou, "« bas:Bottes » = des chaussures en 3D ; le kimono est fermé");
+            verifier(apTenueDonner("haut:Kimono") == kimono && apLibre(kimono), "une médaille qui donne le kimono l'ouvre");
+            recettesCharger(); int rk = -1; for (int r = 0; r < NREC; r++) if (!strcmp(REC[r].id, "couture-magicien")) rk = r;
+            verifier(rk >= 0 && !strcmp(recetteNom(&REC[rk]), "Tenue : Chapeau de magicien"), "la machine à coudre propose les tenues");
+            if (rk >= 0) { int mag = apIdx("magicien"); for (int g = 0; g < REC[rk].ning; g++) sacAjouter(REC[rk].ing[g], REC[rk].q[g]);
+                compGagner("couture", 100000); cuisiner(rk); verifier(mag >= 0 && apLibre(mag), "coudre le chapeau de magicien l'ajoute à la garde-robe"); }
+            grOuvrir(); MN.sel = 2 * AP_CHAPEAU - 1;
+            snprintf(P.look.piece[AP_CHAPEAU], 24, "bandeau"); P.argent = 1000; memset(&IN, 0, sizeof IN); IN.a = 1; grPageMaj(0);
+            verifier(apLibre(bandeau) && P.argent == 400, "le bandeau étoile s'achète 600 pièces");
+            memset(&IN, 0, sizeof IN); IN.droite = 1; grPageMaj(0); verifier(lookPiece(&P.look, AP_CHAPEAU) == bandeau + 1, "droite : le chapeau suivant");
+            MN.sel = 2 * AP_CHAPEAU; unsigned c0 = lookCoul(&P.look, AP_CHAPEAU); IN.droite = 1; grPageMaj(0); verifier(lookCoul(&P.look, AP_CHAPEAU) != c0, "droite : la couleur suivante");
+            memset(&IN, 0, sizeof IN);
+            /* la tenue choisie, une couleur de peau ; gardée dans la sauvegarde, envoyée aux autres joueurs */
+            snprintf(P.look.piece[AP_CHEVEUX], 24, "couettes"); snprintf(P.look.piece[AP_HAUT], 24, "robe-volants"); snprintf(P.look.piece[AP_BAS], 24, "-");
+            snprintf(P.look.piece[AP_CHAUSSURES], 24, "bottes"); snprintf(P.look.piece[AP_CHAPEAU], 24, "magicien"); snprintf(P.look.piece[AP_ACCESSOIRE], 24, "lunettes");
+            P.look.coul[AP_HAUT] = APC[AP_HAUT][6]; P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][3]; P.look.coul[AP_CHAPEAU] = APC[AP_CHAPEAU][3]; P.look.coul[AP_PEAU] = APC[AP_PEAU][2];
+            MN.sel = 2 * AP_CHAPEAU - 1; MN.premier = MN.sel - 3;
+            { char *t = sauvegardeTexte(); copie = P; chargerTexte(t); free(t);
+              verifier(!memcmp(&P.look, &copie.look, sizeof P.look), "l'apparence est gardée dans la sauvegarde"); P = copie; }
+            { Look r, l2; char t1[400], t2[400]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
+              verifier(!strcmp(t1, t2) && strstr(t1, "chapeau:magicien:") && strstr(t1, "bas:-:"), "l'apparence envoyée aux autres joueurs se relit");
+              const Mesh *mc, *mj; verifier(apMaillageDe(t1, &mc, &mj) && mc->n > 0 && mj->n > 0, "un autre joueur se dessine avec son apparence"); }
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .4f) { capture("74a-mon-apparence"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) {       /* une autre tenue, la ligne d'une pièce fermée */
+            snprintf(P.look.piece[AP_CHEVEUX], 24, "petard"); snprintf(P.look.piece[AP_HAUT], 24, "cape"); oterDrap("tenue:cape"); oterDrap("succes:heros");
+            snprintf(P.look.piece[AP_BAS], 24, "pantalon-large"); snprintf(P.look.piece[AP_CHAUSSURES], 24, "baskets");
+            snprintf(P.look.piece[AP_CHAPEAU], 24, "casque"); snprintf(P.look.piece[AP_ACCESSOIRE], 24, "echarpe");
+            P.look.coul[AP_HAUT] = APC[AP_HAUT][2]; P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][1]; P.look.coul[AP_PEAU] = APC[AP_PEAU][4]; P.look.coul[AP_ACCESSOIRE] = APC[AP_ACCESSOIRE][1];
+            MN.sel = 2 * AP_HAUT - 1; MN.premier = 0; GR.dos = 1; MN.msgT = 0;
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .4f) { capture("74b-piece-fermee"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) {
+            memset(&IN, 0, sizeof IN); IN.b = 1; grPageMaj(1); memset(&IN, 0, sizeof IN);
+            verifier(MN.page == PG_MENU && lookPiece(&P.look, AP_HAUT) != apIdx("cape"), "en sortant, la cape fermée n'est pas gardée");
+            MN.page = PG_AUCUNE;
+            mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
+            ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .6f) { capture("74c-heros-habille"); ATH.phase = 6; break; }
+        if (ATH.phase == 6) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

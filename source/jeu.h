@@ -26,6 +26,9 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 #define MAX_DRAP 400
 #define MAX_RESERVE 600
 #define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
+/* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
+enum { AP_PEAU, AP_CHEVEUX, AP_HAUT, AP_BAS, AP_CHAUSSURES, AP_CHAPEAU, AP_ACCESSOIRE, AP_N };
+typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; } Look;
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;
@@ -70,6 +73,7 @@ typedef struct {
     char route[6000]; int routeMeilleur, routeJourFait;
     int cpSemaine, cpNb; char cpDefs[16000];
     int scelleSem;
+    Look look;                                             /* l'apparence du héros (apparence.h) */
     unsigned tourGraine; int tourMax, tourPalier;          /* la Tour des défis (tour.h) : la visite en cours, le record, le dernier gardien battu */
 } Partie;
 static Partie P;
@@ -229,6 +233,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
 static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
+static void lookTexte(const Look *l, char *b, size_t n); static void lookLire(Look *l, const char *t);   /* apparence.h */
 static void saisonGagner(const char *pourquoi, int n); static int ngBonus(int sauvage);   /* progression.h */
 static float calMult(const char *sorte); static float feteMult(const char *sorte); static int prixBoutique(const char *id);   /* fetes.h */
 static void succesSauver(cJSON *r); static void succesChargerPartie(cJSON *r);   /* succes.h */
@@ -256,6 +261,7 @@ static char *sauvegardeTexte(void) {
         if (P.vus[i]) cJSON_AddItemToArray(vu, cJSON_CreateString(ESP[i].id));
         if (P.attrapes[i]) cJSON_AddItemToArray(pris, cJSON_CreateString(ESP[i].id));
     }
+    { char lk[400]; lookTexte(&P.look, lk, sizeof lk); cJSON_AddStringToObject(j, "apparence", lk); }   /* l'apparence du héros (apparence.h) */
     vieSauver(j);                                  /* la vie au village (vie.h) */
     char *t = cJSON_PrintUnformatted(j); cJSON_Delete(j);
     return t;
@@ -281,6 +287,7 @@ static int chargerTexte(const char *t) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) if (P.n < 6 && monDeJSON(o, &P.equipe[P.n], 0)) P.n++;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "vus")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.vus[e] = 1; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "attrapes")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.attrapes[e] = 1; }
+    lookLire(&P.look, jstr(j, "apparence", ""));
     vieCharger(j);
     cJSON_Delete(j);
     return P.n > 0;

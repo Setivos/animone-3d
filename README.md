@@ -467,6 +467,23 @@ garde l'ancienne version (historique de l'atelier) ; les consoles prennent les m
 `ANIMONE3D_MEUBLES_EXPORT=<fichier> ./build-pc/animone3d` réécrit le fichier depuis le dessin de `decors.h` ; l'étape 63 du scénario
 vérifie que chaque meuble du jeu a ses formes, et qu'elles dessinent les mêmes triangles que `decors.h`.
 
+### Mon apparence : la garde-robe du héros (comme Animone 2D)
+
+**Menu → Plus → Système → Mon apparence** : la couleur de peau, puis pour la coiffure, le haut, le bas, les chaussures, le chapeau
+et l'accessoire une pièce et une couleur (gauche / droite ou A ; « Au hasard » ; Y ou toucher le héros : le voir de dos). À droite,
+le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` (45 pièces : 9 coiffures, 10 hauts, 4 bas,
+5 chaussures, 10 chapeaux, 7 accessoires ; les couleurs proposées pour chaque partie), dessinées par `source/apparence.h` sur un corps
+de base (« jambe » : sur chaque jambe, qui bouge en marchant ; couleur « teinte » = la couleur choisie). Les tenues fermées (cape,
+kimono, oreilles de chat…) s'ouvrent comme dans Animone 2D : une médaille (`tenue` de `succes.json`, ou `succes` de la pièce), la
+machine à coudre (`tenue` de `recettes.json`) ou en les achetant (`prix`) ; drapeau « tenue:<id> ». L'apparence est dans la sauvegarde
+(« apparence ») et part avec la présence en ligne (« look ») : les autres joueurs nous voient habillés pareil. Page : `source/garde_robe.h` ;
+étape 66 du scénario (captures `74a` à `74c`).
+
+Onglet **Personnages 3D** de la page d'admin du NAS : changer les formes d'une pièce avec un aperçu du héros entier (essayer avec
+les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille ; créer une pièce (copiée d'une autre), la supprimer, la
+remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
+`/api/admin/apparence*` de `serveur3d.py`).
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

@@ -38,10 +38,10 @@ th { color:var(--doux); font-weight:500; }
 code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
 .cache { display:none; }
 main.large { max-width:1400px; }
-#p-modeles .m3, #p-meubles .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
-@media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3 { grid-template-columns:1fr; } }
+#p-modeles .m3, #p-meubles .m3, #p-persos .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
+@media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3, #p-persos .m3 { grid-template-columns:1fr; } }
 #mb-liste { width:100%; height:360px; }
-#mb-vue { width:100%; height:520px; border-radius:.6em; background:#fff8ec; touch-action:none; cursor:grab; display:block; }
+#mb-vue, #pj-vue { width:100%; height:520px; border-radius:.6em; background:#fff8ec; touch-action:none; cursor:grab; display:block; }
 #mb-formes { max-height:220px; overflow:auto; border:1px solid var(--bord); border-radius:.4em; }
 #mb-objets input[type=text] { padding:.25em; } #mb-objets input[type=number] { padding:.25em; }
 #m3-liste { width:100%; height:420px; }
@@ -49,6 +49,7 @@ main.large { max-width:1400px; }
 #m3-formes { max-height:240px; overflow:auto; border:1px solid var(--bord); border-radius:.4em; }
 .m3-f { padding:.25em .5em; cursor:pointer; font-size:.9em; } .m3-f:hover { background:#fff3e0; } .m3-f.sel { background:#fde8dd; }
 .pastille { display:inline-block; width:.9em; height:.9em; border-radius:50%; margin-right:.4em; vertical-align:middle; border:1px solid #0002; }
+.pj-pal .pastille { width:1.3em; height:1.3em; cursor:pointer; margin-right:.2em; } .pj-pal .pastille.sel { outline:2px solid #2b2236; outline-offset:1px; }
 .m3-l { display:flex; gap:.4em; align-items:center; flex-wrap:wrap; margin:.4em 0; font-size:.9em; }
 .m3-l label { display:flex; align-items:center; gap:.2em; } .m3-l input[type=number] { width:5.2em; padding:.2em; }
 .m3-l input[type=range] { width:5.5em; } .m3-l select { width:auto; } .m3-l textarea { width:100%; font-family:monospace; font-size:.85em; }
@@ -74,6 +75,7 @@ main.large { max-width:1400px; }
   <button data-p="contenu">Contenu</button>
   <button data-p="modeles">Modèles 3D</button>
   <button data-p="meubles">Meubles 3D</button>
+  <button data-p="persos">Personnages 3D</button>
   <button data-p="consoles">Consoles</button>
   <button data-p="journal">Journal</button>
   <button data-p="reglages">Réglages</button>
@@ -220,6 +222,58 @@ main.large { max-width:1400px; }
     </div>
   </section>
 
+  <section id="p-persos" class="cache">
+    <div class="m3">
+      <div>
+        <div class="carte"><h2>Pièces</h2>
+          <input type="text" id="pj-chercher" placeholder="Chercher">
+          <select id="pj-liste" size="18"></select>
+          <p class="leg">🔒 : à gagner (médaille, couture) ou à acheter · ✎ : changé sur le NAS · ★ : ajouté sur le NAS.</p></div>
+        <div class="carte"><h2>Nouvelle pièce</h2>
+          <div class="ligne"><input type="text" id="pj-n-id" placeholder="Identifiant (ex. chapeau-pirate)"></div>
+          <div class="ligne"><input type="text" id="pj-n-nom" placeholder="Nom dans le jeu (ex. Chapeau de pirate)"></div>
+          <div class="m3-l"><b>Partie</b><select id="pj-n-partie"></select></div>
+          <div class="m3-l"><b>Copiée de</b><select id="pj-depuis"></select></div>
+          <div class="m3-l"><label><input type="checkbox" id="pj-n-verrou"> fermée au début</label><b>Prix</b><input type="number" id="pj-n-prix" value="0" min="0" step="50" style="width:6em"></div>
+          <button class="b" id="pj-creer">Créer</button></div>
+        <div class="carte"><h2>Couleurs proposées</h2>
+          <div id="pj-pals"></div>
+          <div class="ligne"><button class="b petit" id="pj-pals-ok">Enregistrer les couleurs</button><span class="err" id="pj-pals-etat"></span></div>
+          <p class="leg">La première couleur de chaque liste est celle de départ (sauf cheveux et haut : celles de jeu.json). « départ » : la pièce d'une nouvelle partie.</p></div>
+      </div>
+      <div class="carte"><h2 id="pj-titre">…</h2>
+        <canvas id="pj-vue"></canvas>
+        <div class="ligne"><button class="b gris petit" id="pj-face">De face</button><button class="b gris petit" id="pj-cote">De côté</button>
+          <button class="b gris petit" id="pj-dos">De dos</button><button class="b gris petit" id="pj-tete">La tête</button><button class="b gris petit" id="pj-entier">En entier</button>
+          <span class="leg" id="pj-tris"></span></div>
+        <p class="leg">Glisser : tourner · Maj + glisser ou clic droit : déplacer · molette : zoomer. Un carreau = 25 cm ; le héros mesure 1,3 m.</p>
+        <h2>Essayer avec</h2>
+        <div id="pj-essai"></div>
+        <p class="leg">Les autres pièces et les couleurs ne servent qu'à l'aperçu (dans le jeu, chacun choisit les siennes : Menu → Plus → Mon apparence).</p></div>
+      <div>
+        <div class="carte"><h2>Pièce</h2>
+          <div class="m3-l"><b>Nom</b><input type="text" id="pj-nom" style="flex:1"></div>
+          <div class="m3-l"><b>Autre nom</b><input type="text" id="pj-aussi" style="flex:1" placeholder="(un nom des tenues d'Animone 2D)"></div>
+          <div class="m3-l"><label><input type="checkbox" id="pj-verrou"> fermée au début</label><b>Prix</b><input type="number" id="pj-prix" min="0" step="50" style="width:6em"></div>
+          <div class="m3-l"><b>Médaille</b><select id="pj-succes" style="flex:1"></select></div>
+          <p class="leg">Une pièce fermée s'ouvre avec sa médaille, une médaille ou une recette de couture qui la donne (« tenue » de succes.json, recettes.json), ou en l'achetant (prix &gt; 0).</p></div>
+        <div class="carte"><h2>Formes</h2>
+          <div class="ligne"><b id="pj-nb"></b><button class="b petit" id="pj-ajouter">+ Forme</button><button class="b gris petit" id="pj-dupliquer">Dupliquer</button>
+            <button class="b gris petit" id="pj-enlever">Enlever</button><button class="b gris petit" id="pj-monter">↑</button><button class="b gris petit" id="pj-descendre">↓</button></div>
+          <div id="pj-formes"></div>
+          <div id="pj-fiche"></div></div>
+        <div class="carte">
+          <div class="ligne"><button class="b" id="pj-enregistrer">Enregistrer sur le NAS</button>
+            <button class="b gris petit" id="pj-annuler">↶ Annuler</button><button class="b gris petit" id="pj-refaire">↷ Refaire</button></div>
+          <p class="err" id="pj-etat"></p>
+          <div class="ligne"><button class="b gris petit" id="pj-json">Formes en JSON</button>
+            <button class="b gris petit" id="pj-remettre">Remettre comme dans la Release</button>
+            <button class="b gris petit" id="pj-supprimer" style="color:var(--rouge)">Supprimer cette pièce</button></div>
+          <p class="leg">Les consoles prennent les changements au prochain lancement (<code>apparence3d.json</code>, gardé aux mises à jour ; chaque version est aussi dans l'historique de l'atelier).</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="p-consoles" class="cache">
     <div class="carte">
       <h2>Les jeux qui ont demandé le contenu</h2>
@@ -298,9 +352,10 @@ function page(p) {
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
   location.hash = p;
   if (p == 'contenu') chargerFichiers();
-  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles');
+  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos');
   if (p == 'modeles') modelesCharger().catch(e => toast(e.message));
   if (p == 'meubles') meublesCharger().catch(e => toast(e.message));
+  if (p == 'persos') personnagesCharger().catch(e => toast(e.message));
 }
 
 async function rafraichir() {
@@ -411,5 +466,6 @@ demarrer();
 </script>
 <script src="/admin/modeles3d.js"></script>
 <script src="/admin/meubles3d.js"></script>
+<script src="/admin/personnages3d.js"></script>
 </body>
 </html>
