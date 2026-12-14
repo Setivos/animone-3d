@@ -307,6 +307,24 @@ static void duoCombat(void) {
     evMsg("%s envoie %s !", B.allieNom, B.allie.surnom);
     entree(2);
 }
+/* ---------------------------------------------------------------- les combats en duo (comme combatEnDuo d'Animone 2D)
+   Un dresseur qui a un partenaire (« duo » sur la carte) : mes deux premiers Animones en forme se battent ensemble (je choisis
+   les deux attaques, comme à deux sur la même console), contre l'équipe des deux dresseurs, qui joue deux fois par tour. */
+static void combatEnDuo(const char *partenaire) {
+    if (B.pvp || B.coop || B.rf || B.geant || !B.dresseur) return;
+    int j = -1; for (int i = 0; i < P.n; i++) if (i != B.moi && P.equipe[i].pv > 0) { j = i; break; }
+    char nom[96]; snprintf(nom, sizeof nom, "%s et %s", B.nomDr, partenaire); snprintf(B.nomDr, sizeof B.nomDr, "%.*s", (int)sizeof B.nomDr - 1, nom);
+    B.foeDouble = 1;
+    if (j < 0) { evMsg("%s : « Un seul Animone en forme ? On joue quand même deux fois par tour ! »", B.nomDr); return; }
+    B.coop = 1; B.duo = 1; B.duoXp = 0; B.duoEquipe = 1; B.duoEquipeIdx = j;
+    B.allie = P.equipe[j]; B.allies[0] = P.equipe[j]; B.nallie = 1; B.iallie = 0; B.horsJeu[2] = 0; B.cible = 0;
+    snprintf(B.allieNom, sizeof B.allieNom, "%s", EL.nom[0] ? EL.nom : "Toi");
+    memset(B.mods[2], 0, sizeof B.mods[2]); B.koT[2] = 0;
+    B.pvAff[2] = B.pvCible[2] = (float)B.allie.pv;
+    evAjout(EV_ALLIE, 2, 0, NULL);
+    evMsg("Un combat en duo ! %s vient aussi !", B.allie.surnom);
+    entree(2);
+}
 /* le joueur 1 a choisi (mien : « a:<id> », « p » sans Animone) : au joueur 2 */
 static void duoChoisir(int att) {
     if (att >= 0) snprintf(B.duoMien, sizeof B.duoMien, "a:%s", ATT[att].id); else snprintf(B.duoMien, sizeof B.duoMien, "p");
@@ -340,16 +358,26 @@ static void duoApresKO(void) {
     }
     if (!B.horsJeu[0] && P.equipe[B.moi].pv <= 0) {
         int s0 = premierDebout();
+        if (B.duoEquipe) { s0 = -1; for (int i = 0; i < P.n; i++) if (i != B.duoEquipeIdx && P.equipe[i].pv > 0) { s0 = i; break; } }   /* pas celui qui est déjà l'allié */
         if (s0 >= 0) { B.moi = s0; memset(B.mods[0], 0, sizeof B.mods[0]); evAjout(EV_CHANGE, 0, s0, NULL); evMsg("Vas-y, %s !", P.equipe[s0].surnom); entree(0); }
         else { B.horsJeu[0] = 1; evMsg("Tu n'as plus d'Animone en forme : tu encourages %s !", B.allieNom); }
     }
-    if (!B.horsJeu[2] && B.allie.pv <= 0) { B.horsJeu[2] = 1; evMsg("%s n'a plus d'Animone en forme : il t'encourage !", B.allieNom); }
+    if (!B.horsJeu[2] && B.allie.pv <= 0) { B.horsJeu[2] = 1; if (B.duoEquipe) evMsg("%s ne peut plus se battre.", B.allie.surnom); else evMsg("%s n'a plus d'Animone en forme : il t'encourage !", B.allieNom); }
     if (B.horsJeu[0] && B.horsJeu[2]) { evMsg("Vous n'avez plus d'Animone en forme…"); evMsg("Vous courez vous reposer à Bourg-Trèfle."); evAjout(EV_FIN, 0, 2, NULL); }
 }
 /* après le combat : le joueur 2 reprend son Animone (ses PV, et l'expérience s'il a gagné) */
 static void duoApresCombat(void) {
     if (!B.duo) return;
     B.coop = 0; B.duo = 0;
+    if (B.duoEquipe) {          /* combat en duo : mon 2e Animone reprend ses PV, et l'expérience s'il a gagné */
+        int j = B.duoEquipeIdx; B.duoEquipe = 0;
+        if (j < 0 || j >= P.n || P.equipe[j].esp != B.allie.esp) return;
+        Mon *m = &P.equipe[j]; m->pv = B.allie.pv; m->etat = B.allie.etat; m->etatT = B.allie.etatT;
+        if ((B.issue == 1 || B.issue == 4) && m->pv > 0 && B.duoXp > 0 && m->niv < 100) {
+            m->xp += B.duoXp; while (m->niv < 100 && m->xp >= xpPourNiveau(m->niv + 1)) { int om = m->pvmax; m->niv++; calculerStats(m); m->pv += m->pvmax - om; }
+            amiGain(m, 2); }
+        return;
+    }
     if (!duoMonOn) return;
     duoMon.pv = B.allie.pv; duoMon.etat = B.allie.etat; duoMon.etatT = B.allie.etatT;
     if (B.issue == 2) { duoMon.pv = duoMon.pvmax; duoMon.etat = 0; }

@@ -169,7 +169,7 @@ for nom in noms:
             d = commun(o, p, {'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
                               'texte': p.get('texte', 'Un combat ?').split('|'), 'equipe': p.get('equipe', ''),
                               'argent': int(p.get('argent', 0) or 0), 'vaincu': p.get('vaincu', 'Bien joué !').split('|')})
-            for k in ('drapeau', 'regard'):
+            for k in ('drapeau', 'regard', 'duo'):      # duo : le nom de son partenaire (combat en duo, multi.h)
                 if p.get(k): d[k] = p[k]
             if p.get('vue'): d['vue'] = int(p['vue'])
             pnj.append(d)

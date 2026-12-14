@@ -148,6 +148,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Android : RECORD_AUDIO (preparer.py). `ANIMONE_MICRO_FAUX=1` : un micro imaginaire (essais).
 - Options en plus (comme Animone 2D) : `OPT.rapide` (combat.h double `dt`), `OPT.grand` → `UI_GRAND`, `GAUCHER_OPT` → `GAUCHER`
   (entrees.h, bouton A de monde.h), guide du joueur `PG_GUIDE` (`guideCharger`, `contenu/guide.json` copié par `copier_histoire.py`).
+  Touches de la manette : `touches[ACT_…]` / `BT_…` (entrees.h : `entreesBouton`, `btTenu` ; `padLab` d'ecran2d.h), page `PG_TOUCHES`,
+  et adresse du NAS `PG_NAS` (`<données>/serveur.txt`) dans `source/options3d.h` (après ecran2d.h : la saisie `SAI`).
+  Combat en duo contre deux dresseurs (`duo` d'un dresseur, copié par `convertir_cartes.py`) : `combatEnDuo` (multi.h) = `B.coop`/`B.duo`
+  avec mon 2e Animone (`B.duoEquipe`), et `B.foeDouble` : le dresseur attaque deux fois par tour (`coopTour`).
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

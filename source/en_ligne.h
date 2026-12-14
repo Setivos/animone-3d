@@ -1009,6 +1009,10 @@ static void coopTour(const char *mien, const char *sien) {
             evAjout(EV_CIBLE, B.cible, 0, NULL); attaquer(1, att[1]);
         } else if (coopDispo(c)) attaquer(c, att[c]);
     }
+    if (B.foeDouble && B.sauvage.pv > 0) {          /* combat en duo : les deux dresseurs, donc deux attaques par tour (multi.h) */
+        B.cible = coopDispo(0) && coopDispo(2) ? (rand() % 2 ? 2 : 0) : coopDispo(0) ? 0 : 2;
+        if (coopDispo(B.cible)) { evAjout(EV_CIBLE, B.cible, 0, NULL); attaquer(1, attaqueSauvage()); }
+    }
     if (B.sauvage.pv > 0) for (int c = 0; c < 3; c++) if (c == 1 || coopDispo(c)) finDeTour(c);
     apresKO();
     B.adv[B.iadv] = B.sauvage; B.allies[B.iallie] = B.allie;

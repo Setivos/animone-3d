@@ -364,7 +364,7 @@ static int vocAppui(void) {
     if (SAISIE_ON) return 0;
     const Uint8 *k = SDL_GetKeyboardState(NULL);
     if (k && k[SDL_SCANCODE_V]) return 1;
-    if (MANETTE && SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_TRIGGERLEFT) > 16000) return 1;     /* ZL */
+    if (btTenu(touches[ACT_PARLER])) return 1;     /* ZL (Options → Touches de la manette) */
     if (TACTILE) { float bx, by, br; vocBouton(&bx, &by, &br);
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && (DOIGTS[i].x - bx) * (DOIGTS[i].x - bx) + (DOIGTS[i].y - by) * (DOIGTS[i].y - by) < br * br) return 1; }
     return 0;
@@ -458,7 +458,7 @@ static void vocalDessiner2D(void) {
         disque(bx, by, br, vocParle ? C4(0xd9534f, .92f) : pret ? C4(0xfffaf2, .8f) : C4(0xdcd6de, .6f));
         dessinMicro(bx, by, 46 * ECH, vocParle ? C4(0xffffff, 1) : C4(0x2b2236, 1));
     } else if (!vocParle && micOK && EL.nautres > 0) {     /* un rappel discret quand quelqu'un est là */
-        const char *t = MANETTE ? "ZL : parler" : "V : parler";
+        const char *t = MANETTE ? (touches[ACT_PARLER] == BT_ZL ? "ZL : parler" : "Ton bouton : parler") : "V : parler";
         rectR(ECR_L - 190 * ECH, ECR_H - 58 * ECH, 170 * ECH, 40 * ECH, 20 * ECH, C4(0xfffaf2, .75f));
         dessinMicro(ECR_L - 166 * ECH, ECR_H - 40 * ECH, 24 * ECH, C4(0x2b2236, 1));
         texte(t, ECR_L - 146 * ECH, ECR_H - 50 * ECH, 20 * ECH, C4(0x2b2236, 1));

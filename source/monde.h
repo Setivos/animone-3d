@@ -22,7 +22,7 @@ static Mesh JOUEUR;
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
        PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED, PG_AVENTURES, PG_MARCHE, PG_TRESOR, PG_RELACHER,     /* la vie au village (vie.h) */
-       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE };   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
+       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS };   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */

@@ -454,7 +454,7 @@ prennent au prochain lancement, et une nouvelle Release ne les écrase pas.
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à
-droite), **Guide du joueur** (les rubriques de `contenu/guide.json`, copié d'Animone 2D) et revenir à l'écran titre.
+droite), **touches de la manette** (chaque action sur le bouton de son choix), **adresse du NAS**, **Guide du joueur** (les rubriques de `contenu/guide.json`, copié d'Animone 2D) et revenir à l'écran titre. Un dresseur avec un partenaire (« duo ») se bat en **duo** : tes deux premiers Animones contre eux deux.
 
 ### Sons, musiques et vibrations (comme Animone 2D)
 

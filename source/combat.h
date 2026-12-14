@@ -31,14 +31,15 @@ static struct {
     /* le monde vivant (vivant_donnees.h, comme Animone 2D) : l'Éveil du lien, l'apprivoisement, le style du dresseur, son soin, un gardien */
     int eveilFait, eveilT, conf, style, soinFait, gardien;
     int leg;                               /* le Légendaire errant (vivant.h) : la Bulle marche moins bien, il s'enfuit vite */
-    int duo, duoXp, duoVu; char duoMien[40];   /* à deux sur la même console (multi.h) : le joueur 2 est le côté 2, avec coopTour */
+    int duo, duoXp, duoVu; char duoMien[40];
+    char duoPart[40]; int foeDouble, duoEquipe, duoEquipeIdx;   /* combat en duo contre deux dresseurs (multi.h) : le partenaire, il joue deux fois ; mon 2e Animone en allié */   /* à deux sur la même console (multi.h) : le joueur 2 est le côté 2, avec coopTour */
     int rf, rfT;                           /* le renfort d'un ami (multi.h) : son Animone (côté 2) aide rfT tours sans être visé */
 } B;
 static int brillantsIci(void); static int legFuite(void); static void legDebut(void);   /* vivant.h */
 #define ADV(c) ((c) == 1 ? B.cible : 1)     /* la cible de ce côté (sans allié : 0 et 1 face à face) */
 /* le combat contre un autre joueur (en_ligne.h) */
 static int renfortPossible(void); static void renfortOuvrir(void); static void renfortMaj(void); static void renfortDessiner(void); static void renfortTour(void);   /* multi.h */
-static void duoCombat(void); static void duoChoisir(int att); static void duoEntreesCombat(void); static void duoAttaqueChoisie(int att); static void duoApresKO(void); static void duoApresCombat(void);
+static void combatEnDuo(const char *partenaire); static void duoCombat(void); static void duoChoisir(int att); static void duoEntreesCombat(void); static void duoAttaqueChoisie(int att); static void duoApresKO(void); static void duoApresCombat(void);
 static void pvpChoisir(int att, int chg); static void pvpAttente(float dt); static void pvpFinir(void); static void pvpApresKO(void);
 static void pvpFinEvenements(void); static void pvpAbandon(void); static const char *pvpNomJoueur(void); static void coopFinir(void);
 /* ---------------------------------------------------------------- la difficulté et la météo (combat.json, copie d'Animone 2D) */
@@ -194,7 +195,7 @@ static void combatDemarrer(int esp, int niv) {
     B.sauvage = nouveauMon(esp, niv);
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = B.koT[2] = 0; B.coop = 0; B.cible = 0; B.attCible = 0; memset(B.horsJeu, 0, sizeof B.horsJeu); B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
-    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = B.leg = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0; B.duo = B.duoVu = B.rf = B.rfT = 0;
+    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = B.leg = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0; B.duo = B.duoVu = B.rf = B.rfT = 0; B.duoPart[0] = 0; B.foeDouble = B.duoEquipe = 0;
     B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
@@ -611,7 +612,7 @@ static float MSG_DUREE = 1.6f;
 static void combatMaj(float dt) {
     if (OPT.rapide) dt *= 2;           /* Options : combats rapides (x2) : textes, barres de vie, animations */
     B.t += dt; B.intro += dt;
-    if (!B.duoVu) { B.duoVu = 1; duoCombat(); }    /* le joueur 2 (à deux sur la même console) entre en jeu (multi.h) */
+    if (!B.duoVu) { B.duoVu = 1; if (B.duoPart[0]) combatEnDuo(B.duoPart); else duoCombat(); }    /* le joueur 2 (à deux sur la même console) entre en jeu (multi.h) */
     if (B.etat == B_RENFORT) { renfortMaj(); return; }
     if (B.etat == B_DUO) duoEntreesCombat();
     if (B.tremble > 0) B.tremble -= dt;

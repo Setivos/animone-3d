@@ -229,12 +229,10 @@ static int buttonIco(const char *label, int ico, float x, float y, float w, floa
 }
 static int button(const char *label, float x, float y, float w, float h, int focus, Col c) { return buttonIco(label, -1, x, y, w, h, focus, c); }
 /* le nom d'un bouton avec, à la manette, la touche qui le fait (« Y : Carnet ») */
-enum { ACT_OK, ACT_RETOUR, ACT_MENU, ACT_Y, ACT_LB, ACT_RB, ACT_N };
-static const char *padLab(int act, const char *s) {
-    static const char *NOM[ACT_N] = {"A", "B", "X", "Y", "L", "R"};
+static const char *padLab(int act, const char *s) {        /* la touche choisie dans les options (entrees.h) */
     static char b[4][64]; static int k = 0;
     if (touchMode || act < 0 || act >= ACT_N) return s;
-    k = (k + 1) % 4; snprintf(b[k], sizeof b[k], "%s : %s", NOM[act], s); return b[k];
+    k = (k + 1) % 4; snprintf(b[k], sizeof b[k], "%s : %s", BT_NOM[touches[act]], s); return b[k];
 }
 static void carteListe(float x, float y, float w, float h, float r, int f, Col c) {
     fillRRect(x + 1, y + 4, w, h, r + 2, RGBA(40, 20, 50, 0.12f));

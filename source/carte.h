@@ -26,7 +26,7 @@ typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
     char si[96], drapeau[96]; char *repl;    /* repl : ses répliques (le JSON d'Animone 2D), alloué */
-    char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu;   /* dresseur : son équipe, ses pièces, sa vue */
+    char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu; char duo[40];   /* duo : le nom de son partenaire (combat en duo, multi.h) */   /* dresseur : son équipe, ses pièces, sa vue */
     int esp, niv, gardien; char donne[40];   /* un Animone à affronter (les gardiens) */
     char ouverte[2][200]; int nouverte;      /* une barrière : ce qu'on lit quand elle est ouverte */
     char cle[32]; char vend[24][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
@@ -492,6 +492,7 @@ static int carteCharger(const char *id) {
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vaincu")) if (h->nvaincu < 4 && cJSON_IsString(t)) snprintf(h->vaincu[h->nvaincu++], 200, "%s", t->valuestring);
+        snprintf(h->duo, sizeof h->duo, "%s", jstr(o, "duo", ""));
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "ouverte")) if (h->nouverte < 2 && cJSON_IsString(t)) snprintf(h->ouverte[h->nouverte++], 200, "%s", t->valuestring);
         cJSON *r = cJSON_GetObjectItem(o, h->sorte == HB_SCENE ? "scene" : "repliques"); if (cJSON_IsArray(r)) h->repl = cJSON_PrintUnformatted(r);   /* une scène : ses étapes */
         h->obst = obstSorte(jstr(o, "obstacle", "")); h->unefois = !cJSON_IsFalse(cJSON_GetObjectItem(o, "unefois")); h->appelle = (int)jnum(o, "appelle", 0);
