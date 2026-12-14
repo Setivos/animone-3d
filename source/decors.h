@@ -68,7 +68,9 @@ static void dLampe(Constr *c, V3 p, V3 pied, V3 lumiere, float h) {
 }
 
 /* ---- un décor d'après son nom ; renvoie 0 s'il ne le connaît pas ---- */
+static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y, int lelongX);
 static int decorNom(Constr *c, const char *t, V3 p, int x, int y, int bloque) {
+    if (decorJSONDessiner(c, t, p, x, y, 1)) return 1;
     V3 bois = couleurHex("#7a4a26");
     if (!strcmp(t, "cerisier")) dArbreRond(c, p, x, y, couleurHex("#6b3a2a"), couleurHex("#f6b3cd"), couleurHex("#ef9cbf"), couleurHex("#ffd0e0"), 1.05f);
     else if (!strcmp(t, "arbre-fruitier")) {
@@ -179,10 +181,9 @@ static int decorNom(Constr *c, const char *t, V3 p, int x, int y, int bloque) {
         else if (!strcmp(t, "tuyau")) cTronc(c, transfo(vadd(p, v3(0, .3f, 0)), v3(0, 0, 90), v3(1, 1.0f, 1)), .18f, .18f, metal, 0, 8);
         else for (int i = -2; i <= 2; i++) cBoite(c, transfo(vadd(p, v3(i * .2f, .45f, 0)), v3(0, 0, 0), v3(.025f, .45f, .025f)), metal, 0);
     } else if (!strcmp(t, "tente")) {
-        V3 a = vadd(p, v3(-.5f, 0, .5f)), b = vadd(p, v3(.5f, 0, .5f)), h = vadd(p, v3(0, .8f, .5f));
-        V3 a2 = vadd(p, v3(-.5f, 0, -.5f)), b2 = vadd(p, v3(.5f, 0, -.5f)), h2 = vadd(p, v3(0, .8f, -.5f));
-        cTri(c, a, b, h, couleurHex("#e8d6a8"), 0); cTri(c, b2, a2, h2, couleurHex("#e8d6a8"), 0);
-        cQuad(c, a2, a, h, h2, couleurHex("#d9553d"), 0); cQuad(c, b, b2, h2, h, couleurHex("#c4462f"), 0);
+        cPrisme(c, transfo(vadd(p, v3(0, .4f, 0)), v3(0, 0, 0), v3(.5f, .4f, .49f)), couleurHex("#d9553d"), 0);       /* la toile */
+        for (int s = -1; s <= 1; s += 2)                                                                                 /* les deux bouts */
+            cPrisme(c, transfo(vadd(p, v3(0, .4f, s * .495f)), v3(0, 0, 0), v3(.5f, .4f, .005f)), couleurHex("#e8d6a8"), 0);
     } else if (!strcmp(t, "epouvantail")) {
         cBoite(c, transfo(vadd(p, v3(0, .6f, 0)), v3(0, 0, 0), v3(.04f, .6f, .04f)), bois, 0);
         cBoite(c, transfo(vadd(p, v3(0, .85f, 0)), v3(0, 0, 0), v3(.45f, .04f, .04f)), bois, 0);
@@ -230,9 +231,12 @@ static const StyleBat STYLES_BAT[] = {
 };
 static void batiment(Constr *c, const char *type, int cx, int cy) {
     const StyleBat *s = NULL;
-    for (size_t i = 0; i < sizeof STYLES_BAT / sizeof STYLES_BAT[0]; i++) if (!strcmp(STYLES_BAT[i].nom, type) || (!strncmp(type, STYLES_BAT[i].nom, strlen(STYLES_BAT[i].nom)) && type[strlen(STYLES_BAT[i].nom)] == '-')) { s = &STYLES_BAT[i]; break; }
+    for (size_t i = 0; i < sizeof STYLES_BAT / sizeof STYLES_BAT[0]; i++) if (!strcmp(STYLES_BAT[i].nom, type)) { s = &STYLES_BAT[i]; break; }   /* le nom exact d'abord (« maison-sable » n'est pas une « maison ») */
+    if (!s) for (size_t i = 0; i < sizeof STYLES_BAT / sizeof STYLES_BAT[0]; i++) if (!strncmp(type, STYLES_BAT[i].nom, strlen(STYLES_BAT[i].nom)) && type[strlen(STYLES_BAT[i].nom)] == '-') { s = &STYLES_BAT[i]; break; }
+    V3 o = v3(cx + .5f, hauteurSol(cx + .5f, cy + .5f), cy + .5f);
+    if (decorJSONDessiner(c, type, o, cx, cy, 1) || (s && decorJSONDessiner(c, s->nom, o, cx, cy, 1))) return;   /* contenu/decors3d.json */
     if (!s) s = &STYLES_BAT[0];
-    V3 o = v3(cx + .5f, hauteurSol(cx + .5f, cy + .5f), cy + .5f), mur = couleurHex(s->mur), toit = couleurHex(s->toit);
+    V3 mur = couleurHex(s->mur), toit = couleurHex(s->toit);
     V3 vitre = couleurHex("#ffd98a"), porte = couleurHex("#8a5630");
     cBoite(c, transfo(vadd(o, v3(0, .05f, 0)), v3(0, 0, 0), v3(1.45f, .06f, 1.45f)), couleurHex("#cfc6b4"), 0);
     if (s->forme == 2) {                      /* dôme : igloo, maison-champignon, arène */
@@ -272,11 +276,9 @@ static void batiment(Constr *c, const char *type, int cx, int cy) {
     }
     float w = 1.42f, d = 1.45f, yb = .05f + 2 * hm, yt = yb + 1.03f;
     if (!strcmp(type, "pagode")) yt = yb + .7f;
-    V3 A = vadd(o, v3(-w, yb, d)), B = vadd(o, v3(w, yb, d)), T = vadd(o, v3(0, yt, d));
-    V3 A2 = vadd(o, v3(-w, yb, -d)), B2 = vadd(o, v3(w, yb, -d)), T2 = vadd(o, v3(0, yt, -d));
-    cTri(c, A, B, T, mur, 0); cTri(c, B2, A2, T2, mur, 0);
-    cQuad(c, A2, A, T, T2, toit, 0); cQuad(c, B, B2, T2, T, vmul(toit, .88f), 0);
-    cQuad(c, A, A2, B2, B, vmul(toit, .6f), 0);
+    cPrisme(c, transfo(vadd(o, v3(0, (yb + yt) / 2, 0)), v3(0, 0, 0), v3(w, (yt - yb) / 2, d - .01f)), toit, 0);     /* le toit */
+    for (int k = -1; k <= 1; k += 2)                                                                                  /* ses pignons */
+        cPrisme(c, transfo(vadd(o, v3(0, (yb + yt) / 2, k * (d - .005f))), v3(0, 0, 0), v3(w, (yt - yb) / 2, .005f)), mur, 0);
     cBoite(c, transfo(vadd(o, v3(.6f, yt - .25f, -.5f)), v3(0, 0, 0), v3(.15f, .4f, .15f)), couleurHex("#b9a88f"), 0);
 }
 /* l'entrée d'une grotte, d'une mine… : une arche de rochers autour d'un trou sombre */
@@ -365,7 +367,7 @@ static void mPieds(Constr *c, float lx, float lz, float h, const char *col) {
 /* ---- les meubles en formes simples : contenu/meubles3d.json (page d'admin → Meubles 3D, la copie du NAS d'abord) ----
    « formes » : boite (taille = demi-côtés), sphere (taille = rayons), cylindre / cone (taille = rayon, hauteur, rayon ;
    « bas » / « haut » : rayons du bas et du haut, 1 = le rayon), pos, rot (degrés, Z·Y·X comme les Animones), couleur, lum (0 à 1 :
-   brille), miroir (une copie en x → −x), seg (côtés d'un cylindre). Face à +z, posé sur y = 0.
+   brille), miroir (une copie en x → −x), seg (côtés d'un cylindre), prisme (toit, tente : taille = demi-côtés, arête en haut le long de z). Face à +z, posé sur y = 0.
    Une sorte absente du fichier garde le dessin écrit plus bas (mobilier), une sorte inconnue partout est une caisse (maison.h). */
 static cJSON *MEUBLES_J; static int MEUBLES_LU, MEUBLES_C;      /* MEUBLES_C : le dessin écrit en C (tests) */
 static cJSON *meubleJSON(const char *sorte) {
@@ -384,9 +386,10 @@ static int meubleFormes(Constr *c, cJSON *m) {
         for (int k = 0; k < (cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir")) ? 2 : 1); k++) {
             V3 p = pos, r = rot; if (k) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }
             M4 m = m4mul(MB, transfo(p, r, t));
-            if (!strcmp(forme, "sphere")) cSphere(c, m, col, lum, 8, 5);
+            if (!strcmp(forme, "sphere")) { int lat = (int)jnum(f, "lat", 5); cSphere(c, m, col, lum, seg, lat < 2 ? 2 : lat > 16 ? 16 : lat); }
             else if (!strcmp(forme, "cylindre") || !strcmp(forme, "cone"))
                 cTronc(c, m, (float)jnum(f, "bas", 1), (float)jnum(f, "haut", !strcmp(forme, "cone") ? 0 : 1), col, lum, seg);
+            else if (!strcmp(forme, "prisme")) cPrisme(c, m, col, lum);
             else cBoite(c, m, col, lum);
             n++;
         }
@@ -551,6 +554,123 @@ static int meublesExporter(const char *chemin) {
     if (f) { fputs(t, f); fputc('\n', f); fclose(f); }
     free(t); cJSON_Delete(racine); cJSON_Delete(obj);
     return f ? n : 0;
+}
+/* ---- les décors des cartes en formes simples : contenu/decors3d.json (page d'admin → Modèles 3D → Décors), la copie du NAS d'abord ----
+   Mêmes formes que les meubles (meubleFormes), posées au centre de la case ; « tourner » : chaque case le tourne au hasard,
+   « varier » : sa taille change au hasard de ± cette part (0,15 = ± 15 %) ; « aligner » : fait le long de x, tourné quand ses voisins
+   du même nom sont en haut ou en bas (barrière) ; « surleau » : posé à la hauteur 0 (la surface de l'eau). Un nom absent du fichier garde son dessin écrit en C
+   (decorNom, decorPiece et maison de carte.h). Les bâtiments (maison, laboratoire…) aussi : leur place sur la carte (3 x 3 cases) ne change pas. */
+static cJSON *DECORS_J; static int DECORS_LU, DECORS_C;
+static cJSON *decorJSON(const char *nom) {
+    if (CREC || DECORS_C) return NULL;
+    if (!DECORS_LU) { DECORS_LU = 1; DECORS_J = lireJSON("decors3d.json"); }
+    cJSON *it; cJSON_ArrayForEach(it, cJSON_GetObjectItem(DECORS_J, "decors")) if (!strcmp(jstr(it, "nom", ""), nom)) return it;
+    return NULL;
+}
+/* le décor d'une case : d'abord sa variante « <nom>@lucioles » (bois à lucioles : les champignons brillent) ou « <nom>@foret »
+   (sol de forêt : herbes plus sombres), sinon le nom seul */
+static cJSON *decorJSONIci(const char *t, int x, int y) {
+    char v[48]; cJSON *d = NULL;
+    if (C.lucioles) { snprintf(v, sizeof v, "%s@lucioles", t); d = decorJSON(v); }
+    if (!d && x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && C.sol[y][x] == 'f') { snprintf(v, sizeof v, "%s@foret", t); d = decorJSON(v); }
+    return d ? d : decorJSON(t);
+}
+/* lelongX : un voisin du même nom à gauche ou à droite (carte.h) ; « aligner » : le décor est fait le long de x (barrière, clôture)
+   et tourne d'un quart de tour quand ses voisins sont en haut ou en bas */
+static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y, int lelongX) {
+    cJSON *d = decorJSONIci(t, x, y); if (!d) return 0;
+    float a = cJSON_IsTrue(cJSON_GetObjectItem(d, "tourner")) ? hachef(x, y, 61) * 2 * PI : 0;
+    if (cJSON_IsTrue(cJSON_GetObjectItem(d, "aligner")) && !lelongX) a += PI / 2;
+    float k = 1 + (hachef(x, y, 62) - .5f) * 2 * (float)jnum(d, "varier", 0);
+    if (cJSON_IsTrue(cJSON_GetObjectItem(d, "surleau"))) p.y = 0;          /* nénuphar, lotus : à la surface de l'eau */
+    MB = m4mul(m4trans(p), m4mul(m4rotY(a), m4echelle(v3(k, k, k))));
+    meubleFormes(c, d);
+    return 1;
+}
+/* les noms exportés (ANIMONE3D_DECORS_EXPORT) : ceux de decorNom et de decorPiece (carte.h), sauf les meubles d'intérieur */
+static const char *DECORS_NOMS[] = {"arbre", "arbre-fleuri", "sapin", "buisson", "rocher", "fleurs-roses", "fleurs-bleues", "fleurs-jaunes",
+    "souche", "nenuphar", "barriere", "lampadaire", "panneau", "cerisier", "arbre-fruitier", "arbre-a-bonbons", "saule", "arbre-mort", "sapin-enneige",
+    "palmier", "arbre-tropical", "bambou", "cactus", "champignon-geant", "champi-lumineux", "cristaux", "cristal-noir", "glacons", "stalagmite",
+    "rocher-zen", "rocher-noir", "rocher-fumant", "colonne", "stele", "statue", "lanterne-pierre", "lampadaire-gaz", "tonneau", "caisse", "puits",
+    "haie", "ronces", "buisson-fleuri", "touffe-de-fleurs", "tournesols", "lotus", "roseaux", "algues", "fougere", "plante-grimpante-sur-u",
+    "plante-carnivore-rigol", "coquillages", "citrouille", "citrouille-lanterne", "bonhomme-de-neige", "epave", "grille", "tuyau",
+    "engrenage-geant", "epouvantail", "feu-de-camp", "escalier-ne", "hautes-herbes", "hautes-herbes-foret", "hautes-herbes-rares",
+    "herbes-desert", "herbes-neige", "herbes-volcan", "herbes", "herbes@foret", "champignons", "champignons@lucioles", "tente",
+    "maison", "nid-douillet", "maison-verte", "laboratoire"};
+static void maison(Constr *c, const char *type, int cx, int cy);
+static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][24]);
+/* 1 : dessiné par maison() de carte.h ; 2 : par batiment() (les autres bâtiments de STYLES_BAT) */
+static int estBatiment(const char *t) {
+    if (!strcmp(t, "maison") || !strcmp(t, "laboratoire") || !strcmp(t, "nid-douillet") || !strcmp(t, "maison-verte")) return 1;
+    for (size_t i = 0; i < sizeof STYLES_BAT / sizeof STYLES_BAT[0]; i++) if (!strcmp(STYLES_BAT[i].nom, t)) return 2;
+    return 0;
+}
+/* dessine un nom de decors3d.json comme sur une carte, variante comprise (« champignons@lucioles ») : export, test */
+static void decorEssai(Constr *c, const char *nom, int x, int y) {
+    char base[48]; snprintf(base, sizeof base, "%s", nom); char *at = strchr(base, '@');
+    int luc = C.lucioles; char sol = C.sol[y][x]; C.lucioles = 0; C.sol[y][x] = '.';
+    if (at) { *at++ = 0; if (!strcmp(at, "lucioles")) C.lucioles = 1; else if (!strcmp(at, "foret")) C.sol[y][x] = 'f'; }
+    int bat = estBatiment(base);
+    if (bat == 1) maison(c, base, x, y); else if (bat == 2) batiment(c, base, x, y); else decorPiece(c, base, x, y, NULL);
+    C.lucioles = luc; C.sol[y][x] = sol;
+}
+static cJSON *DREC_L; static V3 DREC_P;
+/* une forme dessinée par cBoite / cTronc / cSphere → position, rotation (Z·Y·X), taille ; 0 si la matrice n'est pas de ce genre */
+static void decorNoter(const char *forme, M4 m, float rb, float rt, V3 col, float lum, int seg, int lat) {
+    V3 cx = v3(m.m[0], m.m[1], m.m[2]), cy = v3(m.m[4], m.m[5], m.m[6]), cz = v3(m.m[8], m.m[9], m.m[10]);
+    float sx = vlen(cx), sy = vlen(cy), sz = vlen(cz);
+    if (sx < 1e-6f || sy < 1e-6f || sz < 1e-6f) return;
+    cx = vmul(cx, 1 / sx); cy = vmul(cy, 1 / sy); cz = vmul(cz, 1 / sz);
+    if (fabsf(vdot(cx, cy)) > 1e-3f || fabsf(vdot(cx, cz)) > 1e-3f || fabsf(vdot(cy, cz)) > 1e-3f || vdot(vcross(cx, cy), cz) < 0) { CREC_AUTRE++; return; }
+    /* R = Rz(c)·Ry(b)·Rx(a) ; r_ij = ligne i, colonne j */
+    float r20 = cx.z, r21 = cy.z, r22 = cz.z, r10 = cx.y, r00 = cx.x;
+    float b = asinf(fmaxf(-1, fminf(1, -r20))), a = atan2f(r21, r22), cc = atan2f(r10, r00);
+    if (fabsf(cosf(b)) < 1e-4f) { a = atan2f(-cz.y, cy.y); cc = 0; }       /* (b = ± 90° : on met tout sur a) */
+    if (fabsf(a) > PI / 2 + 1e-3f && fabsf(cc) > PI / 2 + 1e-3f)          /* la même rotation, écrite plus simplement */
+        { a -= copysignf(PI, a); b = copysignf(PI, b) - b; cc -= copysignf(PI, cc); }
+    V3 pos = vsub(v3(m.m[12], m.m[13], m.m[14]), DREC_P), rot = v3(a * 180 / PI, b * 180 / PI, cc * 180 / PI), t = v3(sx, sy, sz);
+    float bas = 1, haut = 1;
+    if (!strcmp(forme, "cylindre")) { float r = rb > rt ? rb : rt; if (r <= 0) return; t.x *= r; t.z *= r; bas = rb / r; haut = rt / r; }
+    char hx[8]; snprintf(hx, sizeof hx, "#%02x%02x%02x", (int)roundf(fminf(1, fmaxf(0, col.x)) * 255), (int)roundf(fminf(1, fmaxf(0, col.y)) * 255), (int)roundf(fminf(1, fmaxf(0, col.z)) * 255));
+    cJSON *sauve = MREC; MREC = DREC_L;
+    mRec(forme, pos, rot, t, bas, haut, hx, lum, !strcmp(forme, "boite") || !strcmp(forme, "prisme") ? 0 : seg);
+    MREC = sauve;
+    if (!strcmp(forme, "sphere")) { cJSON *f = cJSON_GetArrayItem(DREC_L, cJSON_GetArraySize(DREC_L) - 1);
+        if (!cJSON_GetObjectItem(f, "seg")) cJSON_AddNumberToObject(f, "seg", 8);
+        if (lat != 5) cJSON_AddNumberToObject(f, "lat", lat); }
+}
+static int decorsExporter(const char *chemin) {
+    cJSON *racine = cJSON_CreateObject(), *L = cJSON_AddArrayToObject(racine, "decors");
+    int n = 0; DECORS_C = 1; C.interieur = 0; C.lucioles = 0; C.L = C.H = 16;
+    size_t nn = sizeof DECORS_NOMS / sizeof *DECORS_NOMS, nb = sizeof STYLES_BAT / sizeof STYLES_BAT[0];
+    for (size_t ii = 0; ii < nn + nb; ii++) {
+        const char *nom = ii < nn ? DECORS_NOMS[ii] : STYLES_BAT[ii - nn].nom;
+        if (ii >= nn && estBatiment(nom) == 1) continue;          /* (déjà dans DECORS_NOMS) */
+        cJSON *f[2]; int autre = 0;
+        for (int k = 0; k < 2; k++) {        /* deux cases : si le dessin change, le décor varie d'une case à l'autre */
+            Constr c = {0}; f[k] = DREC_L = cJSON_CreateArray(); CREC_AUTRE = 0; CREC = decorNoter;
+            int x = k ? 11 : 7, y = k ? 2 : 5; C.sol[y][x] = '.';
+            DREC_P = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
+            if (!strcmp(nom, "nenuphar") || !strcmp(nom, "lotus")) DREC_P.y = 0;
+            decorEssai(&c, nom, x, y);
+            CREC = NULL; autre += CREC_AUTRE;
+        }
+        cJSON *g[2]; for (int k = 0; k < 2; k++) { g[k] = cJSON_Duplicate(f[k], 1); cJSON *e; cJSON_ArrayForEach(e, g[k]) cJSON_DeleteItemFromObject(e, "couleur"); }
+        char *a = cJSON_PrintUnformatted(g[0]), *b = cJSON_PrintUnformatted(g[1]); int varie = strcmp(a, b) != 0;   /* (la forme, pas la couleur) */
+        free(a); free(b); cJSON_Delete(g[0]); cJSON_Delete(g[1]);
+        cJSON_Delete(f[1]);
+        if (autre || !cJSON_GetArraySize(f[0])) { SDL_Log("décor %s : pas en formes simples, gardé en C", nom); cJSON_Delete(f[0]); continue; }
+        cJSON *d = cJSON_CreateObject(); cJSON_AddStringToObject(d, "nom", nom);
+        if (varie) { cJSON_AddTrueToObject(d, "tourner"); cJSON_AddNumberToObject(d, "varier", .15); }
+        if (!strcmp(nom, "nenuphar") || !strcmp(nom, "lotus")) cJSON_AddTrueToObject(d, "surleau");
+        if (!strcmp(nom, "barriere")) cJSON_AddTrueToObject(d, "aligner");
+        cJSON_AddItemToObject(d, "formes", f[0]); cJSON_AddItemToArray(L, d); n++;
+    }
+    DECORS_C = 0;
+    char *t = cJSON_Print(racine); FILE *fi = fopen(chemin, "wb");
+    if (fi) { fputs(t, fi); fputc('\n', fi); fclose(fi); }
+    free(t); cJSON_Delete(racine);
+    return fi ? n : 0;
 }
 /* l'ambiance d'un intérieur : lumière chaude, sans brume, fond de la couleur des murs assombrie */
 static void ambianceInterieur(Ambiance *a, V3 mur) {

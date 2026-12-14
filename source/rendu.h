@@ -77,7 +77,11 @@ static void cPoint(Constr *c, V3 p, V3 nrm, V3 col, float lum) {
     float *d = c->v + c->n * 10; c->n++;
     d[0] = p.x; d[1] = p.y; d[2] = p.z; d[3] = nrm.x; d[4] = nrm.y; d[5] = nrm.z; d[6] = col.x; d[7] = col.y; d[8] = col.z; d[9] = lum;
 }
+/* l'export des décors en formes simples (decors.h, ANIMONE3D_DECORS_EXPORT) : cBoite, cTronc, cSphere sont notées au lieu
+   d'être dessinées ; un triangle posé à la main (cTri, cQuad) ne peut pas l'être : CREC_AUTRE le compte */
+static void (*CREC)(const char *forme, M4 m, float rb, float rt, V3 col, float lum, int seg, int lat); static int CREC_AUTRE;
 static void cTri(Constr *c, V3 a, V3 b, V3 d, V3 col, float lum) {
+    if (CREC) { CREC_AUTRE++; return; }
     V3 n = vnorm(vcross(vsub(b, a), vsub(d, a)));
     cPoint(c, a, n, col, lum); cPoint(c, b, n, col, lum); cPoint(c, d, n, col, lum);
 }
@@ -85,6 +89,7 @@ static void cQuad(Constr *c, V3 a, V3 b, V3 d, V3 e, V3 col, float lum) { cTri(c
 
 /* formes de base, déformées par une matrice (position, rotation, taille) */
 static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
+    if (CREC) { CREC("sphere", m, 1, 1, col, lum, lon, lat); return; }
     for (int j = 0; j < lat; j++) for (int i = 0; i < lon; i++) {
         float t0 = PI * j / lat, t1 = PI * (j + 1) / lat, p0 = 2 * PI * i / lon, p1 = 2 * PI * (i + 1) / lon;
 #define SP(t, p) m4point(m, v3(sinf(t) * sinf(p), cosf(t), sinf(t) * cosf(p)))
@@ -96,6 +101,7 @@ static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
 }
 /* tronc de cône : rayon rb en bas (y = -0.5), rt en haut (y = 0.5) */
 static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int seg) {
+    if (CREC) { CREC("cylindre", m, rb, rt, col, lum, seg, 0); return; }
     for (int i = 0; i < seg; i++) {
         float a0 = 2 * PI * i / seg, a1 = 2 * PI * (i + 1) / seg;
         V3 b0 = m4point(m, v3(sinf(a0) * rb, -0.5f, cosf(a0) * rb)), b1 = m4point(m, v3(sinf(a1) * rb, -0.5f, cosf(a1) * rb));
@@ -107,10 +113,20 @@ static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int s
     }
 }
 static void cBoite(Constr *c, M4 m, V3 col, float lum) {
+    if (CREC) { CREC("boite", m, 1, 1, col, lum, 0, 0); return; }
     V3 p[8]; for (int i = 0; i < 8; i++) p[i] = m4point(m, v3(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1));
     cQuad(c, p[4], p[5], p[7], p[6], col, lum); cQuad(c, p[1], p[0], p[2], p[3], col, lum);   /* avant, arrière */
     cQuad(c, p[5], p[1], p[3], p[7], col, lum); cQuad(c, p[0], p[4], p[6], p[2], col, lum);   /* droite, gauche */
     cQuad(c, p[6], p[7], p[3], p[2], col, lum); cQuad(c, p[0], p[1], p[5], p[4], col, lum);   /* dessus, dessous */
+}
+/* prisme (toit, tente) : arête en haut (y = 1) le long de z, base de x = −1 à 1 en y = −1, de z = −1 à 1 */
+static void cPrisme(Constr *c, M4 m, V3 col, float lum) {
+    if (CREC) { CREC("prisme", m, 1, 1, col, lum, 0, 0); return; }
+    V3 a = m4point(m, v3(-1, -1, 1)), b = m4point(m, v3(1, -1, 1)), h = m4point(m, v3(0, 1, 1));
+    V3 a2 = m4point(m, v3(-1, -1, -1)), b2 = m4point(m, v3(1, -1, -1)), h2 = m4point(m, v3(0, 1, -1));
+    cTri(c, a, b, h, col, lum); cTri(c, b2, a2, h2, col, lum);                       /* les deux bouts */
+    cQuad(c, a2, a, h, h2, col, lum); cQuad(c, b, b2, h2, h, col, lum);              /* les deux pentes */
+    cQuad(c, a, a2, b2, b, col, lum);                                                /* le dessous */
 }
 static M4 transfo(V3 pos, V3 rotDeg, V3 taille) {
     M4 r = m4mul(m4rotZ(rotDeg.z * PI / 180), m4mul(m4rotY(rotDeg.y * PI / 180), m4rotX(rotDeg.x * PI / 180)));

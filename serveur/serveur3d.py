@@ -570,7 +570,7 @@ def modele_remettre(i):
 # source/decors.h (meubleJSON). Un meuble du jeu = une « sorte » (lit, chaise…) + ses objets « meuble-<sorte>[-<style>] » de
 # objets.json (le style ne fait que teinter). La page change la recette avec un aperçu, ajoute ou supprime un meuble (sa recette,
 # son objet, sa place à la boutique) ; les fichiers passent par atelier_ecrire (historique, garde contre les conflits).
-MEUB_FORMES = ('boite', 'sphere', 'cylindre', 'cone')
+MEUB_FORMES = ('boite', 'sphere', 'cylindre', 'cone', 'prisme')
 MEUB_STYLES = ('standard', 'noel', 'asie', 'rustique', 'moderne')
 MEUB_BOUTIQUE = 'cartes/boutique.json'
 _meub_verrou = threading.Lock()
@@ -630,7 +630,8 @@ def meubles_liste():
     cartes = {}
     for c in _lj('cartes/liste.json', []):
         cid = c.get('id') if isinstance(c, dict) else c
-        for x in _lj('cartes/%s.json' % cid, {}).get('decor', []):
+        cj = _lj('cartes/%s.json' % cid, {})
+        for x in (cj.get('decor') or []) + (cj.get('maisons') or []):     # les bâtiments (maisons) aussi
             if isinstance(x, dict) and x.get('type'):
                 cartes.setdefault(x['type'], set()).add(cid)
     l = []
@@ -692,9 +693,14 @@ def meuble_formes_propres(m):
                 v = round(_nombre(s.get(k), 0, 2, defaut), 4)
                 if v != defaut:
                     o[k] = v
+        if f in ('cylindre', 'cone', 'sphere'):
             seg = int(_nombre(s.get('seg'), 3, 32, 8))
             if seg != 8:
                 o['seg'] = seg
+        if f == 'sphere':
+            lat = int(_nombre(s.get('lat'), 2, 16, 5))
+            if lat != 5:
+                o['lat'] = lat
         if s.get('miroir'):
             o['miroir'] = True
         out.append(o)
@@ -1006,6 +1012,134 @@ def apparence_couleurs(d):
         journal('Admin : couleurs des personnages changées')
         return {'ok': 1, 'version': r['version']}
 
+# ---------------------------------------------------------------- les décors 3D des cartes (page d'admin → Modèles 3D → Décors)
+# Arbres, rochers, lanternes… en formes simples dans contenu/decors3d.json (decorJSON de source/decors.h), comme les meubles.
+# Un décor = un nom (celui des cartes : « decor » de cartes/<id>.json), « tourner » / « varier » d'une case à l'autre.
+def _dec_fichier():
+    l = atelier_lire('decors3d.json')
+    d = l['donnees'] if isinstance(l['donnees'], dict) else {}
+    d.setdefault('decors', [])
+    return d, l['version']
+
+
+def _dec_release():
+    try:
+        with zipfile.ZipFile(RELEASE_ZIP) as z:
+            return {m.get('nom'): m for m in json.loads(z.read('animone3d/contenu/decors3d.json').decode('utf-8')).get('decors', [])}
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+        return None
+
+
+def _dec_cartes():
+    cartes = {}
+    for c in _lj('cartes/liste.json', []):
+        cid = c.get('id') if isinstance(c, dict) else c
+        cj = _lj('cartes/%s.json' % cid, {})
+        for x in (cj.get('decor') or []) + (cj.get('maisons') or []):     # les bâtiments (maisons) aussi
+            if isinstance(x, dict) and x.get('type'):
+                cartes.setdefault(x['type'], {}).setdefault(cid, 0)
+                cartes[x['type']][cid] += 1
+    return cartes
+
+
+def decors_liste():
+    d, version = _dec_fichier(); rel = _dec_release(); cartes = _dec_cartes()
+    l = [{'nom': x.get('nom', ''), 'titre': x.get('titre') or x.get('nom', ''), 'formes': len(x.get('formes') or []),
+          'cartes': sorted(cartes.get(x.get('nom', '').split('@')[0], {})), 'poses': sum(cartes.get(x.get('nom', '').split('@')[0], {}).values()),
+          'etat': 'ajoute' if rel is not None and x.get('nom') not in rel else 'change' if rel is not None and rel[x.get('nom')] != x else 'release'}
+         for x in d['decors']]
+    return {'decors': l, 'version': version, 'formes': MEUB_FORMES, 'release': rel is not None,
+            'sans': sorted(n for n in cartes if not any(x.get('nom') == n for x in d['decors'])
+                           and not any(m.get('sorte') == n for m in _lj('meubles3d.json', {}).get('meubles', [])))}
+
+
+def decor_lire(nom):
+    d, version = _dec_fichier()
+    for x in d['decors']:
+        if x.get('nom') == nom:
+            r = dict(x); r['version'] = version
+            return r
+    raise MajErreur('Décor inconnu : %s' % str(nom)[:30])
+
+
+def decor_ecrire(d):
+    with _meub_verrou:
+        nom = str(d.get('nom', ''))
+        f, version = _dec_fichier()
+        if d.get('version') and d['version'] != version:
+            raise MajErreur('Les décors ont changé depuis que vous les avez ouverts (autre onglet ?). Rechargez la page.')
+        x = next((e for e in f['decors'] if e.get('nom') == nom), None)
+        if not x:
+            raise MajErreur('Décor inconnu.')
+        formes = meuble_formes_propres(d.get('formes'))
+        n = {'nom': nom, 'titre': str(d.get('titre') or x.get('titre') or nom)[:40]}
+        if d.get('tourner'):
+            n['tourner'] = True
+        if d.get('surleau', x.get('surleau')):
+            n['surleau'] = True
+        if d.get('aligner', x.get('aligner')):
+            n['aligner'] = True
+        v = round(_nombre(d.get('varier'), 0, 0.5, 0), 3)
+        if v:
+            n['varier'] = v
+        n['formes'] = formes
+        x.clear(); x.update(n)
+        r = atelier_ecrire('decors3d.json', f, version, 'décor %s' % nom)
+        journal('Admin : décor %s changé (%d formes)' % (nom, len(formes)))
+        return {'ok': 1, 'version': r['version']}
+
+
+def decor_nouveau(d):
+    with _meub_verrou:
+        nom = str(d.get('nom') or '').strip().lower()
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,22}(@(lucioles|foret))?', nom):
+            raise MajErreur('Nom : 2 à 23 lettres sans accent, chiffres ou tirets (c\'est le nom posé dans les cartes), '
+                            'puis « @lucioles » ou « @foret » pour une variante.')
+        f, version = _dec_fichier()
+        if any(x.get('nom') == nom for x in f['decors']):
+            raise MajErreur('Ce décor existe déjà.')
+        base = next((x for x in f['decors'] if x.get('nom') == d.get('depuis')), None)
+        x = {'nom': nom, 'titre': str(d.get('titre') or nom).strip()[:40]}
+        if base:
+            for k in ('tourner', 'varier', 'surleau', 'aligner'):
+                if base.get(k):
+                    x[k] = base[k]
+        x['formes'] = meuble_formes_propres(json.loads(json.dumps(base['formes'])) if base else
+                                            [{'forme': 'sphere', 'pos': [0, 0.25, 0], 'taille': [0.3, 0.25, 0.3], 'couleur': '#5aa83c'}])
+        f['decors'].append(x)
+        atelier_ecrire('decors3d.json', f, version, '+ décor %s' % nom)
+        journal('Admin : nouveau décor %s' % nom)
+        return {'ok': 1, 'nom': nom}
+
+
+def decor_supprimer(nom):
+    """Retire ses formes : dans les cartes, il reprend son dessin écrit dans le jeu (ou la forme de repli : rocher, touffe)."""
+    with _meub_verrou:
+        f, version = _dec_fichier()
+        if not any(x.get('nom') == nom for x in f['decors']):
+            raise MajErreur('Décor inconnu.')
+        f['decors'] = [x for x in f['decors'] if x.get('nom') != nom]
+        atelier_ecrire('decors3d.json', f, version, '− décor %s' % nom)
+        journal('Admin : décor %s supprimé' % nom)
+        return {'ok': 1}
+
+
+def decor_remettre(nom):
+    with _meub_verrou:
+        rel = _dec_release()
+        if rel is None or nom not in rel:
+            raise MajErreur('La Release installée n\'a pas ce décor.')
+        f, version = _dec_fichier()
+        for i, x in enumerate(f['decors']):
+            if x.get('nom') == nom:
+                f['decors'][i] = rel[nom]
+                break
+        else:
+            f['decors'].append(rel[nom])
+        atelier_ecrire('decors3d.json', f, version, 'décor %s remis comme dans la Release' % nom)
+        return {'ok': 1}
+
+
 # ---------------------------------------------------------------- l'atelier 3D (http://<nas>:8886/atelier, choix de steve : réécrit pour la 3D)
 # Les pages sont dans atelier3d/ (à côté de ce serveur) ; on y entre avec le mot de passe de la page d'admin.
 # Chaque fichier de contenu changé ici est gardé d'abord dans donnees/historique/ (20 versions par fichier),
@@ -1094,7 +1228,8 @@ def atelier_index():
             'types': [t.get('id') if isinstance(t, dict) else t for t in lj('types.json', {}).get('types', [])],
             'typesCouleurs': {t.get('id'): t.get('couleur') for t in lj('types.json', {}).get('types', []) if isinstance(t, dict)},
             'quetes': [q.get('id') for q in lj('quetes.json', {}).get('quetes', [])],
-            'decors': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('decor', []) if x.get('type')}),
+            'decors': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('decor', []) if x.get('type')}
+                             | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('nom')}),
             'maisons': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('maisons', []) if x.get('type')}),
             'fichiers': sorted(r for r in fichiers() if r.endswith('.json') and '/' not in r)}
 
@@ -4037,6 +4172,18 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(meuble_supprimer(d))
             if quoi == 'meuble_remettre':
                 return self._json(meuble_remettre(str(d.get('sorte', ''))))
+            if quoi == 'decors':                     # l'éditeur des décors 3D des cartes
+                return self._json(decors_liste())
+            if quoi == 'decor':
+                return self._json(decor_lire(d.get('nom')))
+            if quoi == 'decor_ecrire':
+                return self._json(decor_ecrire(d))
+            if quoi == 'decor_nouveau':
+                return self._json(decor_nouveau(d))
+            if quoi == 'decor_supprimer':
+                return self._json(decor_supprimer(str(d.get('nom', ''))))
+            if quoi == 'decor_remettre':
+                return self._json(decor_remettre(str(d.get('nom', ''))))
             if quoi == 'apparence':                  # l'éditeur des personnages 3D
                 return self._json(apparence_liste())
             if quoi == 'apparence_piece':

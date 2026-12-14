@@ -143,6 +143,7 @@ static int apFormes(Constr *c, cJSON *formes, int k, const Look *l, int jambe) {
             if (!strcmp(forme, "sphere")) cSphere(c, mt, col, lum, 10, 6);
             else if (!strcmp(forme, "cylindre") || !strcmp(forme, "cone"))
                 cTronc(c, mt, (float)jnum(f, "bas", 1), (float)jnum(f, "haut", !strcmp(forme, "cone") ? 0 : 1), col, lum, seg);
+            else if (!strcmp(forme, "prisme")) cPrisme(c, mt, col, lum);
             else cBoite(c, mt, col, lum);
             n++;
         }

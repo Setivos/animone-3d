@@ -1517,6 +1517,18 @@ static int autotestMaj(float dt) {
                   if (d) { diff++; SDL_Log("[test] meuble différent de decors.h : %s (%d / %d sommets)", MOBILIER_SORTES[i], a.n, b.n); }
                   free(a.v); free(b.v); }
               verifier(!manque && !diff, "les meubles de meubles3d.json : tous là, comme dans decors.h"); }
+            { /* les décors des cartes viennent de contenu/decors3d.json : le même nombre de triangles que le dessin en C,
+                 et les mêmes triangles pour ceux qui ne tournent pas au hasard */
+              int diff = 0, nd = 0; cJSON *d; int L0 = C.L, H0 = C.H, in0 = C.interieur; C.interieur = 0;
+              cJSON_ArrayForEach(d, cJSON_GetObjectItem(decorJSON("arbre") ? DECORS_J : NULL, "decors")) {
+                  const char *nom = jstr(d, "nom", ""); int x = 7, y = 5; nd++;
+                  Constr a = {0}, b = {0}; decorEssai(&a, nom, x, y); DECORS_C = 1; decorEssai(&b, nom, x, y); DECORS_C = 0;
+                  int dd = a.n != b.n;
+                  if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * 10; k++) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f;
+                  if (dd) { diff++; SDL_Log("[test] décor différent du dessin en C : %s (%d / %d sommets)", nom, a.n, b.n); }
+                  free(a.v); free(b.v); }
+              C.L = L0; C.H = H0; C.interieur = in0;
+              verifier(nd >= 100 && !diff, "les décors de decors3d.json (bâtiments et variantes compris) : comme le dessin en C"); }
             decorOuvrir(); verifier(DEC.on && DEC.nliste >= 10, "Décorer : les meubles du sac");
             /* poser les 10 meubles sur des cases libres, loin de la porte ; le premier avec le bouton A */
             int pose = 0;

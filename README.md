@@ -457,7 +457,7 @@ prennent au prochain lancement, et une nouvelle Release ne les écrase pas.
 
 ### Éditeur des meubles 3D (page d'admin du NAS)
 
-Onglet **Meubles 3D** de `http://<nas>:8886/admin` : les meubles des maisons (et des intérieurs des cartes) sont des formes simples
+**Modèles 3D → Meubles** de `http://<nas>:8886/admin` : les meubles des maisons (et des intérieurs des cartes) sont des formes simples
 dans `contenu/meubles3d.json` (boîtes, sphères, cylindres, cônes ; place, taille, rotation, couleur, « brille », miroir), lues par
 `meubleJSON()` de `source/decors.h` (une sorte absente du fichier garde le dessin écrit dans `mobilier()`). L'onglet change les formes
 avec un aperçu 3D (vues de face, de côté, de dessus, teinte de chaque style), le nom et le prix de ses objets (`meuble-<sorte>[-<style>]`
@@ -466,6 +466,19 @@ d'`objets.json`) et sa vente à la boutique de Capucine ; **Nouveau meuble** en 
 garde l'ancienne version (historique de l'atelier) ; les consoles prennent les meubles au prochain lancement.
 `ANIMONE3D_MEUBLES_EXPORT=<fichier> ./build-pc/animone3d` réécrit le fichier depuis le dessin de `decors.h` ; l'étape 63 du scénario
 vérifie que chaque meuble du jeu a ses formes, et qu'elles dessinent les mêmes triangles que `decors.h`.
+
+### Éditeur des décors 3D des cartes (page d'admin du NAS)
+
+**Modèles 3D → Décors des cartes** : les 105 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, champignons, tente,
+lanternes, statues, puits, cristaux… et les 32 bâtiments : maison, moulin, phare, château, arène…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
+(`decorJSON` de `source/decors.h`, appelé par `decorPiece` de carte.h et par le décor des combats). « Tourné au hasard » et
+« taille au hasard ± » font varier chaque case. Changer, créer (copié d'un autre ; on le pose ensuite dans une carte avec
+l'atelier → Cartes → Décor), supprimer (la carte reprend le dessin écrit dans le jeu), remettre comme dans la Release.
+« Suit ses voisins » tourne la barrière comme la ligne qu'elle forme. Variantes : `<nom>@lucioles` sert dans les bois à lucioles (les champignons
+qui brillent), `<nom>@foret` sur un sol de forêt (herbes plus sombres). Les bâtiments (`maison()` de carte.h, `batiment()` de decors.h) aussi :
+leur place de 3 x 3 cases ne change pas. Forme « prisme » (toits, tente : `cPrisme` de rendu.h).
+`ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
+l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
 
 ### Mon apparence : la garde-robe du héros (comme Animone 2D)
 
@@ -479,7 +492,7 @@ machine à coudre (`tenue` de `recettes.json`) ou en les achetant (`prix`) ; dra
 (« apparence ») et part avec la présence en ligne (« look ») : les autres joueurs nous voient habillés pareil. Page : `source/garde_robe.h` ;
 étape 66 du scénario (captures `74a` à `74c`).
 
-Onglet **Personnages 3D** de la page d'admin du NAS : changer les formes d'une pièce avec un aperçu du héros entier (essayer avec
+**Modèles 3D → Personnages** de la page d'admin du NAS : changer les formes d'une pièce avec un aperçu du héros entier (essayer avec
 les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille ; créer une pièce (copiée d'une autre), la supprimer, la
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).

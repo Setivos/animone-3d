@@ -53,6 +53,11 @@ function formesTriangles(modele, sel, osCouleurs) {
           if (rb > 0) tri(cb, b1, b0, col);
           if (rt > 0) tri(ch, h0, h1, col);
         }
+      } else if (forme === 'prisme') {         // toit, tente : arête en haut le long de z (cPrisme de rendu.h)
+        const a = pt(m, [-1, -1, 1]), b = pt(m, [1, -1, 1]), h = pt(m, [0, 1, 1]), a2 = pt(m, [-1, -1, -1]), b2 = pt(m, [1, -1, -1]), h2 = pt(m, [0, 1, -1]);
+        tri(a, b, h, col); tri(b2, a2, h2, col);
+        tri(a2, a, h, col); tri(a2, h, h2, col); tri(b, b2, h2, col); tri(b, h2, h, col);
+        tri(a, a2, b2, col); tri(a, b2, b, col);
       } else if (forme === 'boite') {
         const q = []; for (let j = 0; j < 8; j++) q.push(pt(m, [j & 1 ? 1 : -1, j & 2 ? 1 : -1, j & 4 ? 1 : -1]));
         const quad = (a, b, c, d) => { tri(q[a], q[b], q[c], col); tri(q[a], q[c], q[d], col); };
@@ -71,11 +76,12 @@ function formesTriangles(modele, sel, osCouleurs) {
         if (pr[z][1] > 1e-4) { const c = pt(m, [0, pr[z][0], 0]); for (let j = 0; j < L; j++) tri(c, an[z][j], an[z][(j + 1) % L], col); }
       } else {
         const sp = (t, ph) => pt(m, [Math.sin(t) * Math.sin(ph), Math.cos(t), Math.sin(t) * Math.cos(ph)]);
-        for (let j = 0; j < lat; j++) for (let ii = 0; ii < lon; ii++) {
-          const t0 = Math.PI * j / lat, t1 = Math.PI * (j + 1) / lat, p0 = 2 * Math.PI * ii / lon, p1 = 2 * Math.PI * (ii + 1) / lon;
+        const sl = s.lat || lat, so = s.seg || lon;      // seg / lat : les sphères des meubles et des décors
+        for (let j = 0; j < sl; j++) for (let ii = 0; ii < so; ii++) {
+          const t0 = Math.PI * j / sl, t1 = Math.PI * (j + 1) / sl, p0 = 2 * Math.PI * ii / so, p1 = 2 * Math.PI * (ii + 1) / so;
           const a = sp(t0, p0), b = sp(t1, p0), d = sp(t1, p1), e = sp(t0, p1);
           if (j > 0) tri(a, b, e, col);
-          if (j < lat - 1) tri(b, d, e, col);
+          if (j < sl - 1) tri(b, d, e, col);
         }
       }
     }
