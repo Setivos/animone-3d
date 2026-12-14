@@ -951,6 +951,8 @@ def apparence_formes_propres(m):
             o['seg'] = int(_nombre(s.get('seg'), 3, 32, 10)); o['lat'] = int(_nombre(s.get('lat'), 2, 16, 6))
         if s.get('jambe'):
             o['jambe'] = True
+        elif isinstance(s.get('bras'), bool):      # sur un bras (il bouge en marchant) : apSurBras de apparence.h ; sinon deviné par la place
+            o['bras'] = s['bras']
         out.append(o)
     return out
 
@@ -1592,7 +1594,7 @@ def jeu_api(quoi, d):
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
                    'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)),
                    'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39],
-                   'look': re.sub(r'[^a-z0-9:,#-]', '', str(d.get('look', '')))[:300]}     # l'apparence du héros (source/apparence.h)
+                   'look': re.sub(r'[^a-z0-9:,#-]', '', str(d.get('look', '')))[:600]}     # l'apparence du héros (source/apparence.h)
             ancienne = (_presence.get(pid) or {}).get('carte', '')
             if ancienne and ancienne != moi['carte']:
                 try:

@@ -8,7 +8,7 @@
 
 #define EL_MAX 8          /* autres joueurs vus sur la carte */
 #define EL_TOUS 24        /* lignes de « Qui joue ? » */
-typedef struct { char id[12], nom[20], suit[32], titre[40], look[300]; float x, z, angle; int marche, brillant, monture, tc; } ElRecu;   /* look : son apparence (apparence.h) */
+typedef struct { char id[12], nom[20], suit[32], titre[40], look[600]; float x, z, angle; int marche, brillant, monture, tc; } ElRecu;   /* look : son apparence (apparence.h) */
 typedef struct {
     ElRecu r; float x, z, angle, marcheT, vu; int ok;
     V3 suiv; float suivAngle; Lecteur lect;
@@ -247,7 +247,7 @@ static void enligneMaj(float dt) {
         cJSON_AddNumberToObject(j, "x", roundf(M.x * 100) / 100); cJSON_AddNumberToObject(j, "z", roundf(M.z * 100) / 100);
         cJSON_AddNumberToObject(j, "angle", roundf(M.angle * 100) / 100); cJSON_AddNumberToObject(j, "marche", M.vitesse > 0.1f);
         if (P.titre[0]) cJSON_AddStringToObject(j, "titre", P.titre);         /* le titre porté (progression.h) */
-        { Look r; char lk[400]; lookResolu(&P.look, &r); lookTexte(&r, lk, sizeof lk); cJSON_AddStringToObject(j, "look", lk); }   /* mon apparence (apparence.h) */
+        { Look r; char lk[600]; lookResolu(&P.look, &r); lookTexte(&r, lk, sizeof lk); cJSON_AddStringToObject(j, "look", lk); }   /* mon apparence (apparence.h) */
         if (P.n && !M.monture && !M.surf) { cJSON_AddStringToObject(j, "suit", ESP[P.equipe[t].esp].id); if (P.equipe[t].brillant) cJSON_AddNumberToObject(j, "brillant", 1);
             if (P.equipe[t].teinte) cJSON_AddNumberToObject(j, "tc", P.equipe[t].teinte); }
         char *s = cJSON_PrintUnformatted(j); cJSON_Delete(j);
@@ -299,8 +299,8 @@ static void enligneDessiner3D(void) {
     }
     for (int i = 0; i < EL.nautres; i++) {
         ElAutre *a = &EL.autres[i];
-        { const Mesh *lc, *lj; V3 ap = v3(a->x, hauteurSol(a->x, a->z), a->z); float am = a->r.marche ? a->marcheT : 0;
-          if (apMaillageDe(a->r.look, &lc, &lj)) dessinerPersoJ(lc, lj, ap, a->angle, am, TEMPS);   /* avec son apparence (apparence.h) */
+        { const PersoM *pm; V3 ap = v3(a->x, hauteurSol(a->x, a->z), a->z); float am = a->r.marche ? a->marcheT : 0;
+          if ((pm = apMaillageDe(a->r.look))) dessinerPersoM(pm, ap, a->angle, am, TEMPS);   /* avec son apparence (apparence.h) */
           else dessinerPerso(&EL.corps[elHash(a->r.nom) % 6], ap, a->angle, am, TEMPS); }
         int e = espIdx(a->r.suit); if (e < 0) continue;
         Espece *s = espece(e); float k = 0.62f * s->echelle; V3 p = v3(a->suiv.x, hauteurSol(a->suiv.x, a->suiv.z), a->suiv.z);

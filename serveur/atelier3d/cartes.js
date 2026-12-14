@@ -360,9 +360,9 @@ PAGES.cartes = async z => {
     if (typeof habFormes !== 'function' || !AP.pieces) { z.append(el('p', {class: 'aide'}, 'Les pièces (apparence3d.json) ne sont pas lisibles.')); return z; }
     if (h.id === undefined) { z.append(el('p', {class: 'aide'}, 'Il lui faut un « id » pour avoir une tenue.')); return z; }
     const l = lookDe(h), propre = !!PNJ().habitants[cleHab(h)], parNom = !propre && !!PNJ().noms[h.nom];
-    const complet = () => { const r = {}; for (const k of HAB_PARTIES) { const p = k === 'peau' ? null : habPiece(AP, l, k); r[k] = {piece: k === 'peau' ? '' : p ? p.id : '-', coul: habCoul(AP, l, k)}; } return r; };
+    const complet = () => { const r = {}; for (const k of HAB_PARTIES) { const p = k === 'peau' ? null : habPiece(AP, l, k); r[k] = {piece: k === 'peau' ? '' : p ? p.id : '-', coul: habCoul(AP, l, k)}; } if (l.taille) r.taille = l.taille; return r; };
     const ecrireLook = nl => { PNJ().habitants[cleHab(h)] = habTexte(nl); changer('pnj3d.json'); dessiner(); fiche(); };
-    const changerP = (k, quoi, v) => { const nl = complet(); nl[k][quoi] = v; ecrireLook(nl); };
+    const changerP = (k, quoi, v) => { const nl = complet(); if (k === 'taille') nl.taille = v; else nl[k][quoi] = v; ecrireLook(nl); };
     z.open = true;
     z.append(el('p', {class: 'aide'}, propre ? 'Tenue à lui (pnj3d.json, enregistrée avec la carte).' : parNom ? 'Tenue de tous les « ' + h.nom + ' » (onglet Habitants). La changer ici la lui donne à lui seul.' : 'Tenue de départ. Changez une pièce pour lui en donner une.'));
     for (const k of HAB_PARTIES) {
@@ -373,10 +373,11 @@ PAGES.cartes = async z => {
           HAB_AUCUN[k] ? el('option', {value: '-', selected: !p}, '(aucun)') : '', ...pieces.map(x => el('option', {value: x.id, selected: p && p.id === x.id}, x.nom + (x.verrou ? ' 🔒' : '')))),
         el('input', {type: 'color', value: c, style: 'width:2.4em;height:1.7em;padding:0;border:none;background:none', onchange: e => changerP(k, 'coul', e.target.value)}))));
     }
+    z.append(habTailleChamp(l, v => changerP('taille', '', v)));
     z.append(el('div', {class: 'outils'},
       el('button', {class: 'b gris petit', onclick: () => { const nl = {}; for (const k of HAB_PARTIES) { const cs = (AP.couleurs || {})[k] || ['#888888'], ps = (AP.pieces || []).filter(x => x.partie === k && !x.verrou);
         let pc = k === 'peau' ? '' : ps.length ? ps[Math.floor(Math.random() * ps.length)].id : '-'; if (HAB_AUCUN[k] && Math.random() < .5) pc = '-';
-        nl[k] = {piece: pc, coul: cs[Math.floor(Math.random() * cs.length)]}; } ecrireLook(nl); }}, '🎲 Au hasard'),
+        nl[k] = {piece: pc, coul: cs[Math.floor(Math.random() * cs.length)]}; } if (l.taille) nl.taille = l.taille; ecrireLook(nl); }}, '🎲 Au hasard'),
       propre ? el('button', {class: 'b gris petit', onclick: () => { delete PNJ().habitants[cleHab(h)]; changer('pnj3d.json'); dessiner(); fiche(); }}, 'Tenue de départ') : '',
       el('a', {class: 'b gris petit', href: '#habitants/' + cleHab(h)}, 'Ouvrir dans Habitants')));
     return z;
