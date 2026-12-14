@@ -115,7 +115,8 @@ static cJSON *tourGenerer(int etage) {
         int e = tourRand(0, NESP - 1); cJSON *o = tourHab(hab, id++, ESP[e].nom, bx, by);
         cJSON_AddStringToObject(o, "animone", ESP[e].id); cJSON_AddNumberToObject(o, "niveau", niv + 4 > 100 ? 100 : niv + 4); cJSON_AddBoolToObject(o, "gardien", 1);
         snprintf(b, sizeof b, "Le gardien de l'étage %d garde l'escalier !", etage); cJSON *t = cJSON_AddArrayToObject(o, "texte"); cJSON_AddItemToArray(t, cJSON_CreateString(b));
-        cJSON_AddStringToObject(o, "donne", "super-bulle:3"); cJSON_AddNumberToObject(o, "argent", 200 * etage);
+        { char dj[48]; int jt = BTQ_JTOUR(); snprintf(dj, sizeof dj, "%s:%d", BTQ_JETON(), jt + etage / 10);   /* des Jetons d'Exploit (boutiques.h) */
+          cJSON_AddStringToObject(o, "donne", objetDe(BTQ_JETON()) && jt > 0 ? dj : "super-bulle:3"); } cJSON_AddNumberToObject(o, "argent", 200 * etage);
     }
     snprintf(TOUR.carte, sizeof TOUR.carte, "tour-etage-%d", etage); TOUR.ex = ex; TOUR.ey = ey; TOUR.sx = sx - 1; TOUR.sy = sy; TOUR.theme = theme;
     return m;

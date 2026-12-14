@@ -420,3 +420,9 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
 - Aventures : la **Route des Cartes** (une course de duels, record), le **Tournoi scellé** du samedi, le **Studio photo**
   (ses propres cartes) ;
 - en ligne : devant un autre joueur, **Duel de cartes** et **Échanger des cartes** (aussi depuis l'écran « Amis » du Duel).
+
+### Les boutiques des exploits et le marchand ambulant (zone 1, étape 5)
+
+Comme Animone 2D (`contenu/boutiques.json`) : la **Boutique des Exploits** à la Tour des défis, qui se paie en **Jetons d'Exploit**
+(gagnés aux missions du jour, au raid du week-end et aux gardiens de la tour), et le **marchand ambulant**, chaque jour dans un
+autre village avec quelques objets rares du jour.

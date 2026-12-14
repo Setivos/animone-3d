@@ -52,8 +52,9 @@ def main():
     co.update(lire('vivant.json').get('couleurs') or {})        # les mêmes valeurs par défaut qu'Animone 2D (vivant_donnees.h)
     ecrire('couleurs.json', {'_aide': "Copie de vivant.json → couleurs d'Animone 2D (tools/copier_histoire.py) : l'élevage de couleurs.", **co})
     bo = lire('boutiques.json')
-    ecrire('boutiques.json', {'_aide': "Copie de boutiques.json → parBadges d'Animone 2D (tools/copier_histoire.py) : des objets en plus dans les boutiques selon les badges.",
-                              'parBadges': bo.get('parBadges', [])})
+    ecrire('boutiques.json', {'_aide': "Copie de boutiques.json d'Animone 2D (tools/copier_histoire.py) : objets en plus selon les badges, "
+                                       "Boutique des Exploits (Jetons d'Exploit), marchand ambulant.",
+                              **{k: v for k, v in bo.items() if k != '_aide'}})
     print(len(q['quetes']), 'quêtes,', len(b['badges']), 'badges,', len(o['objets']), 'objets')
 
 

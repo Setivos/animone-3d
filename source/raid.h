@@ -26,6 +26,7 @@ static int raidAppel(const char *quoi, cJSON *corps) {
         size_t l = (size_t)snprintf(RAI.msg, sizeof RAI.msg, "Bravo à tous les joueurs ! ");
         if (ob) { sacAjouter(id, q); l += (size_t)snprintf(RAI.msg + l, sizeof RAI.msg - l, "%d x %s ", q, objetNom(id)); }
         if (a > 0) { P.argent += a; snprintf(RAI.msg + l, sizeof RAI.msg - l, "%s%d pièces", ob ? "et " : "", a); }
+        jetonsGagner(BTQ_JRAID(), RAI.msg, sizeof RAI.msg);     /* des Jetons d'Exploit (boutiques.h) */
         cJSON_Delete(j); sauvegarder(); return raidAppel("raid", NULL);
     }
     raidLire(j); cJSON_Delete(j); return 1;

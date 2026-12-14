@@ -1,3 +1,9 @@
+/* boutiques.h (inclus plus loin) : les Jetons d'Exploit gagnés aux missions du jour, au raid et aux gardiens de la tour */
+static void jetonsGagner(int n, char *msg, size_t cap); static int btqJetons(int quoi); static const char *btqJetonId(void);
+#define BTQ_JMISSION() btqJetons(0)
+#define BTQ_JRAID() btqJetons(1)
+#define BTQ_JTOUR() btqJetons(2)
+#define BTQ_JETON() btqJetonId()
 /* succes.h — les compteurs, les missions du jour et de la semaine, les médailles (zone 1, étape 5), comme Animone 2D
    (quetes.h « les compteurs », missions.h, succes.h) :
    - les compteurs : P.st (attraper, vaincre, récolter, pêcher, cuisiner, marcher, câlin, jouer, fabriquer : missionEvent) et
@@ -127,6 +133,7 @@ static void missionRecompense(int k) {
     L[k].fait = 1; size_t l = (size_t)snprintf(MIS.msg, sizeof MIS.msg, "Bravo ! ");
     if (MOD[m].recompense[0]) { char id[40]; int q = lireDon(MOD[m].recompense, id, sizeof id); if (objetDe(id)) { sacAjouter(id, q); l += (size_t)snprintf(MIS.msg + l, sizeof MIS.msg - l, "%d x %s ", q, objetNom(id)); } }
     if (MOD[m].argent > 0) { P.argent += MOD[m].argent; snprintf(MIS.msg + l, sizeof MIS.msg - l, "%s%d pièces", MOD[m].recompense[0] ? "et " : "", MOD[m].argent); }
+    jetonsGagner(BTQ_JMISSION(), MIS.msg, sizeof MIS.msg);      /* des Jetons d'Exploit (boutiques.h) */
     P.misReussies++; saisonGagner(MIS.ong ? "semaine" : "mission", 1); compter(MIS.ong ? "missions-semaine" : "missions-jour", 1);
     sauvegarder();
 }

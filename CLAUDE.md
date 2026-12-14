@@ -108,6 +108,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   de serveur3d.py (cartes/combat/<id>, cartes/troc/<id> comme Animone 2D) ; tournoi scellé, draft et classements : `CARTES_NAS`
   (recopiés du serveur d'Animone 2D avec des raccords : `session`, `_parties`, `_c_courrier` ; `donnees/tournoi/` sur le NAS). Sauvegarde : `cartesDuel`, `deckDuel`, `decksDuel` et `vivant`
   (vie.h). Images : `contenu/duel/`.
+- Boutiques (zone 1, étape 5) : `source/boutiques.h` (après cartes.h) : Boutique des Exploits (habitant rôle « exploits », payée en
+  Jetons d'Exploit : `jetonsGagner` aux missions, au raid, aux gardiens de la tour ; macros `BTQ_J…` déclarées en tête de succes.h) et
+  marchand ambulant (rôle « ambulant », une carte par jour) ; posés par `boutiquesPlacer` dans `carteCharger` ; prix et monnaie de la
+  page Boutique par `btqPrix` / `btqJeton` (menus.h). `boutiques.json` copié en entier par `copier_histoire.py`.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

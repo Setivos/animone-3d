@@ -1,5 +1,5 @@
 {
- "_aide": "Copie de boutiques.json → parBadges d'Animone 2D (tools/copier_histoire.py) : des objets en plus dans les boutiques selon les badges.",
+ "_aide": "Copie de boutiques.json d'Animone 2D (tools/copier_histoire.py) : objets en plus selon les badges, Boutique des Exploits (Jetons d'Exploit), marchand ambulant.",
  "parBadges": [
   {
    "badges": 0,
@@ -21,5 +21,40 @@
    "badges": 9,
    "objets": "rappel-max, bulle-soin"
   }
- ]
+ ],
+ "exploits": {
+  "nom": "Boutique des Exploits",
+  "carte": "tour-des-defis",
+  "sprite": "pnj-vieux-sage",
+  "jeton": "jeton-exploit",
+  "objets": "bandeau-force:12, carapace-dure:12, plume-vive:12, grelot-chance:14, miettes:16, ceinture-tenace:20, lunettes-savant:20, noeud-tendresse:8, amulette-givre:10, amulette-lumiere:10, amulette-metal:10, amulette-ombre:10, parchemin-zero-absolu:18, parchemin-lumiere-sacree:18, parchemin-hydro-canon:18, parchemin-coeur-de-braise:18, parchemin-foudre-en-boule:18, parchemin-grand-cauchemar:18, bulle-luxe:4, soin-max:3"
+ },
+ "jetons": {
+  "tour": 2,
+  "raid": 3,
+  "mission": 1
+ },
+ "ambulant": {
+  "actif": true,
+  "nom": "Marchand ambulant",
+  "sprite": "pnj-randonneur",
+  "nb": 4,
+  "texte": "Le marchand ambulant change de village chaque jour : reviens voir ses trouvailles !",
+  "cartes": [
+   "bourg-trefle",
+   "port-bleu",
+   "village-sakura",
+   "village-des-neiges",
+   "dunebourg",
+   "moussebourg",
+   "port-rouille",
+   "bourg-lanterne",
+   "cite-engrenage",
+   "fumebourg",
+   "ronceval",
+   "voltaville",
+   "minebrune"
+  ],
+  "objets": "pomme-doree:120, poire-lune:120, peche-rose:120, cerise-givree:120, amulette-douceur:5000, amulette-feuille:5000, amulette-flamme:5000, amulette-onde:5000, amulette-brise:5000, amulette-caillou:5000, amulette-etincelle:5000, baie-secours:1200, trefle-remede:1000, parchemin-rayon-solaire:7000, parchemin-grele:7000, parchemin-calin-reparateur:7000, parchemin-seve-vivante:7000, parchemin-epines-geantes:7000, parchemin-eboulement-geant:7000, parchemin-nuee-d-etoiles:7000, parchemin-engrenage-fou:7000, tissu-etoile:800, cristal-givre:500, eclat-solaire:600, bulle-luxe:1600"
+ }
 }
