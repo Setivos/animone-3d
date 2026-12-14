@@ -39,6 +39,11 @@
 #include "progression.h"   /* le carnet de saison, les titres, la Nouvelle partie+ */
 #include "tutos.h"         /* les tutoriels */
 #include "vivant.h"        /* le monde vivant : carnet de vie, rubans, répliques, trouvailles, expéditions */
+#include "ecran2d.h"       /* les écrans d'Animone 2D par-dessus le monde (dessin, dialogues, listes, saisie) */
+#include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
+#include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */
+#include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */
+#include "cartes.h"        /* le Duel dans le monde 3D : joueurs de cartes, menu, boutiques */
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"

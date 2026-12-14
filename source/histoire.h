@@ -447,10 +447,12 @@ static void habitantsMaj(float dt) {
         if (h->va != 3) { h->angle = angleVers(h->angle, atan2f(dx, dz), clampf(dt * 10, 0, 1)); h->marche += dt * 11; }
     }
 }
+static int cartesEstJoueur(const Habitant *h); static void duelDresseur(Habitant *o);   /* cartes.h */
 static void histoireParler(Habitant *h) {
     histoireCharger();
     char b[220]; int i = (int)(h - C.pnj);
     M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL;
+    if (cartesEstJoueur(h)) { duelDresseur(h); return; }      /* un joueur de cartes du Duel (cartes.h) */
     switch (h->sorte) {
     case HB_PANNEAU: if (h->terrain && villagePanneau(h)) return;     /* le panneau d'un terrain du Village des Joueurs */
         for (int k = 0; k < h->ntexte; k++) dire(h->texte[k]); return;

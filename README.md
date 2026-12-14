@@ -407,3 +407,16 @@ Comme Animone 2D (`contenu/vivant.json`, `source/vivant_donnees.h` et `source/vi
   - le **Grand Chantier**, la **place du marché**, les **codes trésor** (page `/tresor/<code>` du NAS pour les QR codes),
     **relâcher un Animone** ;
   - et sur les cartes, les **fantômes** des autres joueurs à défier ; le **courrier** (lettres et cadeaux) arrive tout seul.
+
+### Le Duel d'Animones, le jeu de cartes (zone 1, étape 5)
+
+Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `duel_ligue.h`) et dessinés par-dessus le monde 3D
+(`source/ecran2d.h`, une toile de 1280 x 720) ; leurs images dans `contenu/duel/` et leurs données dans `contenu/duel.json`,
+`contenu/duel-ligue.json` (copiés par `tools/copier_histoire.py`) :
+- **Menu → Cartes** : collection (classeur, filtres), decks (10 decks nommés), duels d'entraînement, défi du jour, éditions ;
+- les **boosters** à la boutique (« Boosters de cartes »), une **carte offerte** à la première capture de chaque Animone,
+  une carte parfois rapportée d'**expédition** ;
+- les **joueurs de cartes** et les **champions** des villes sur les cartes, la **ligue des cartes** (badges) et le **Grand Maître** ;
+- Aventures : la **Route des Cartes** (une course de duels, record), le **Tournoi scellé** du samedi, le **Studio photo**
+  (ses propres cartes) ;
+- en ligne : devant un autre joueur, **Duel de cartes** et **Échanger des cartes** (aussi depuis l'écran « Amis » du Duel).

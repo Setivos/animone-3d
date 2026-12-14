@@ -571,10 +571,13 @@ static void changerPour(int i, int force) {
     B.etat = B_SUITE;
 }
 static void evoChercher(void); static int evoLancer(void);
+static const char *duelPremiereCapture(const char *esp);   /* duel.h : la carte offerte à la première capture */
 static void combatFinir(void) {
     if (B.pvp && !B.coop) { pvpFinir(); return; }
     if (B.coop) coopFinir();            /* à deux contre un : pièces, expérience, drapeaux ; puis comme un combat seul */
-    if (B.issue == 4) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); if (accueillir(&m)) P.attrapes[m.esp] = 1; missionAttraper(m.esp); }
+    if (B.issue == 4) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); int neuf = !P.attrapes[m.esp];
+        if (accueillir(&m)) P.attrapes[m.esp] = 1; missionAttraper(m.esp);
+        if (neuf) { const char *cd = duelPremiereCapture(ESP[m.esp].id); if (cd) { char b[120]; snprintf(b, sizeof b, "Une carte pour ta collection : %s !", cd); infoBreve(b); } } }   /* duel.h */
     if (B.issue == 2) {
         soignerEquipe();
         cJSON *d = cJSON_GetObjectItem(JEU, "depart");

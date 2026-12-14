@@ -12,7 +12,10 @@ typedef struct {
     int zoom, recentrer;     /* caméra : changer de cran de zoom, revenir derrière le joueur (appuyés à cette image) */
     int courir;              /* tenu : Maj, B, stick ou doigt poussé à fond */
     int quitter;
+    int lb, rb;              /* L et R appuyés à cette image (Page préc. / Page suiv. au clavier) : changer de page, d'édition */
+    char texte[32]; int ntexte, effacer;   /* une saisie de texte en cours (saisieStart, ecran2d.h) : les lettres tapées, la touche Effacer */
 } Entrees;
+static int SAISIE_ON;        /* une saisie de texte est ouverte : les lettres du clavier ne sont plus des commandes */
 static Entrees IN;
 static int MESURES; static float IPS;     /* les mesures à l'écran (main.c, mesuresDessiner) */
 static SDL_GameController *MANETTE;
@@ -29,8 +32,12 @@ static void entreesEvenement(SDL_Event *e) {
         if (e->window.event == SDL_WINDOWEVENT_SIZE_CHANGED) SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
         break;
     case SDL_KEYDOWN:
+        if (SAISIE_ON && e->key.keysym.sym == SDLK_BACKSPACE) { IN.effacer = 1; break; }
         if (e->key.repeat) break;
+        if (SAISIE_ON && e->key.keysym.sym != SDLK_RETURN && e->key.keysym.sym != SDLK_ESCAPE && e->key.keysym.sym != SDLK_KP_ENTER) break;
         switch (e->key.keysym.sym) {
+        case SDLK_PAGEUP: IN.lb = 1; break;
+        case SDLK_PAGEDOWN: IN.rb = 1; break;
         case SDLK_RETURN: case SDLK_SPACE: case SDLK_z: IN.a = 1; break;
         case SDLK_ESCAPE: case SDLK_BACKSPACE: case SDLK_x: IN.b = 1; break;
         case SDLK_m: case SDLK_TAB: IN.menu = 1; break;
@@ -45,6 +52,9 @@ static void entreesEvenement(SDL_Event *e) {
         case SDLK_F3: IN.mesures = 1; break;
         }
         break;
+    case SDL_TEXTINPUT:
+        if (SAISIE_ON) { size_t l = strlen(e->text.text); if (IN.ntexte + (int)l < (int)sizeof IN.texte) { memcpy(IN.texte + IN.ntexte, e->text.text, l); IN.ntexte += (int)l; IN.texte[IN.ntexte] = 0; } }
+        break;
     case SDL_CONTROLLERDEVICEADDED: if (!MANETTE) MANETTE = SDL_GameControllerOpen(e->cdevice.which); break;
     case SDL_CONTROLLERDEVICEREMOVED:
         if (MANETTE && !SDL_GameControllerGetAttached(MANETTE)) { SDL_GameControllerClose(MANETTE); MANETTE = NULL; }
@@ -57,6 +67,8 @@ static void entreesEvenement(SDL_Event *e) {
         case SDL_CONTROLLER_BUTTON_B: IN.b = 1; break;
         case SDL_CONTROLLER_BUTTON_Y: IN.y = 1; break;
         case SDL_CONTROLLER_BUTTON_START: case SDL_CONTROLLER_BUTTON_X: IN.menu = 1; break;
+        case SDL_CONTROLLER_BUTTON_LEFTSHOULDER: IN.lb = 1; break;
+        case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: IN.rb = 1; break;
         case SDL_CONTROLLER_BUTTON_DPAD_UP: IN.haut = 1; break;
         case SDL_CONTROLLER_BUTTON_DPAD_DOWN: IN.bas = 1; break;
         case SDL_CONTROLLER_BUTTON_DPAD_LEFT: IN.gauche = 1; break;
@@ -109,6 +121,7 @@ static void entreesEvenement(SDL_Event *e) {
 static void entreesDebut(void) {
     IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = 0;
     IN.zoom = IN.recentrer = IN.mesures = 0;
+    IN.lb = IN.rb = 0; IN.ntexte = 0; IN.texte[0] = 0; IN.effacer = 0;
 }
 /* après les événements : les commandes « tenues » */
 static void entreesTenues(void) {

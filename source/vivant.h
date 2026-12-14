@@ -125,6 +125,7 @@ static struct { int duree, zone, coche[MAX_RESERVE]; int liste[MAX_RESERVE], n; 
 static int expDuree(void) { return P.expDuree > 0 ? P.expDuree : 2; }
 static int expQui(int *l) { int n = 0; for (int i = 0; i < P.nres && n < 6; i++) if (P.reserve[i].ranch == 3) l[n++] = i; return n; }
 static int expTerminee(void) { return P.expActive && (double)time(NULL) >= P.expFin; }
+static int duelCarteTrouvee(char *nom, size_t n);   /* cartes.h : une carte commune du Duel, ajoutée à la collection */
 static void expRetour(void) {
     int l[6], n = expQui(l);
     unsigned g = (unsigned)P.expDebut * 2654435761u + 7;
@@ -155,7 +156,7 @@ static void expRetour(void) {
             P.oeufs[k].pas = OEUF_PAS; P.oeufs[k].brillant = EXR() % OEUF_BRILLANT == 0;
             AJ("|Et... un œuf ! Garde-le avec toi, il éclora en marchant."); }
     }
-    /* (une carte du Duel, comme Animone 2D, quand le Duel d'Animones sera là : VIV.expCarte) */
+    if (EXR() % 100 < VIV.expCarte) { char cn[48]; if (duelCarteTrouvee(cn, sizeof cn)) AJ("|Ils ont aussi trouvé une carte du Duel : %s !", cn); }   /* cartes.h */
     for (int k = 0; k < n; k++) { Mon *m = &P.reserve[l[k]]; m->ranch = 0;
         if (m->niv < 100) { m->xp += h * m->niv * 6; while (m->niv < 100 && m->xp >= xpPourNiveau(m->niv + 1)) { m->niv++; calculerStats(m); } m->pv = m->pvmax; }
         amiGain(m, 2 + h / 4); }
@@ -212,7 +213,8 @@ static void expPartir(void) {
 static int expCochees(void) { int n = 0; for (int k = 0; k < EXP.n; k++) n += EXP.coche[k]; return n; }
 
 /* la page des expéditions : d'abord la zone, puis qui part (plusieurs à cocher) ; X / + : partir */
-enum { AV_NOUVELLES, AV_LEGENDE, AV_EXPEDITION, AV_CHANTIER, AV_MARCHE, AV_TRESOR, AV_RELACHER, AV_N };
+enum { AV_NOUVELLES, AV_LEGENDE, AV_EXPEDITION, AV_CHANTIER, AV_MARCHE, AV_TRESOR, AV_RELACHER, AV_ROUTE, AV_SCELLE, AV_STUDIO, AV_N };
+static void routeOuvrir(void); static void scelleOuvrir(void); static void cartesPersoOuvrir(void); static int cartesAventureInfo(int quoi, char *b, size_t n);   /* route.h, cartes.h */
 static int aventuresLignes(void); static int aventuresMaj(int retour); static int aventuresDessiner(void);
 static int vivantLignes(void) {
     { int n = aventuresLignes(); if (n >= 0) return n; }
@@ -434,6 +436,7 @@ static void vsAnnonces(void) {
 }
 
 /* ---- le courrier : une lettre (et ses cadeaux) arrive dès que l'écran est libre ; « courrier:<id> » : pas deux fois ---- */
+static void courrierCartes(cJSON *m, char *msg, size_t cap);   /* route.h */
 static int courrierMaj(void) {
     if (!EN_LIGNE || !EL.mx || !ecranLibre()) return 0;
     char *txt = NULL; int n;
@@ -464,6 +467,7 @@ static int courrierMaj(void) {
             if (oe[0] && P.noeufs < 3) { int e = espIdx(oe); if (e >= 0) { e = especeDeBase(e); int k = P.noeufs++; memset(&P.oeufs[k], 0, sizeof P.oeufs[k]);
                 snprintf(P.oeufs[k].esp, sizeof P.oeufs[k].esp, "%s", ESP[e].id); P.oeufs[k].pas = OEUF_PAS; P.oeufs[k].brillant = rand() % OEUF_BRILLANT == 0;
                 AJ("|Il y a aussi un œuf ! Il éclora quand tu auras assez marché."); } }
+            courrierCartes(m, msg, sizeof msg); l = strlen(msg);       /* des cartes et des boosters du Duel (route.h) */
             const char *ti = jstr(m, "titre", "");
             if (ti[0]) { char t[64]; snprintf(t, sizeof t, "titre:%s", ti); poserDrap(t); AJ("|Nouveau titre : « %s » (menu, Vie au village, Titres).", ti); }
             #undef AJ
@@ -667,7 +671,7 @@ static void relacherChoisi(int c) {
     char b[160]; snprintf(b, sizeof b, "%s retourne vivre en liberté, ici à %s. Au revoir, et merci !", m.surnom, C.nom); M.nlignes = 0; M.ligne = 0; dire(b);
 }
 
-static const char *AV_NOMS[AV_N] = {"Nouvelles du monde", "Légendaire errant", "Expéditions", "Grand Chantier", "Place du marché", "Code trésor", "Relâcher un Animone"};
+static const char *AV_NOMS[AV_N] = {"Nouvelles du monde", "Légendaire errant", "Expéditions", "Grand Chantier", "Place du marché", "Code trésor", "Relâcher un Animone", "Route des Cartes", "Tournoi scellé", "Studio photo (cartes)"};
 static const char *AV_AIDE[AV_N] = {
     "Ce qui se passe dans la vallée : un événement, les Animones de passage, ceux qui se font rares ici.",
     "Un seul Légendaire pour tous les joueurs : il change de zone souvent. Le premier qui l'attrape entre au Panthéon !",
@@ -675,7 +679,10 @@ static const char *AV_AIDE[AV_N] = {
     "Un grand projet pour toute la vallée : chacun apporte des pièces et des objets. Fini, tout le monde reçoit une récompense.",
     "Propose un objet ou un Animone de ta réserve contre des pièces, ou accepte l'annonce d'un autre joueur.",
     "Un code trouvé sur un papier (ou sous un QR code caché dans la maison) : le trésor arrive dans ton courrier.",
-    "Un Animone de ta réserve retourne vivre en liberté, ici. Là où les joueurs en ont trop attrapé, ça aide les autres à revenir."};
+    "Un Animone de ta réserve retourne vivre en liberté, ici. Là où les joueurs en ont trop attrapé, ça aide les autres à revenir.",
+    "Une aventure du Duel d'Animones en étapes : un petit deck, un chemin à choisir, des cartes et des reliques à gagner, un boss toutes les 5 étapes. La route du jour est la même pour tous.",
+    "Le tournoi du samedi : on s'inscrit dans la semaine, on ouvre ses boosters le jour du tournoi et on joue ses rondes avec ces cartes seulement. Les lots arrivent par courrier.",
+    "Un Animone de ton équipe devient une carte du Duel (son surnom, plus forte s'il est grand et ton ami). Quelques-unes par semaine."};
 static int aventuresLignes(void) {
     switch (MN.page) {
     case PG_AVENTURES: return AV_N;
@@ -700,6 +707,9 @@ static int aventuresMaj(int retour) {
         case AV_TRESOR: if (!EN_LIGNE) { vivFermerMenu(); dire("Les trésors arrivent par le NAS : il faut jouer en ligne."); break; }
             memset(&TRE, 0, sizeof TRE); pageOuvrir(PG_TRESOR); break;
         case AV_RELACHER: pageOuvrir(PG_RELACHER); break;
+        case AV_ROUTE: MN.page = PG_AUCUNE; routeOuvrir(); break;            /* la Route des Cartes (route.h) */
+        case AV_SCELLE: MN.page = PG_AUCUNE; scelleOuvrir(); break;          /* le tournoi scellé */
+        case AV_STUDIO: MN.page = PG_AUCUNE; cartesPersoOuvrir(); break;     /* le Studio photo : les cartes de mes Animones */
         }
         return 1;
     case PG_MARCHE: {
@@ -755,7 +765,8 @@ static int aventuresDessiner(void) {
             if (i == AV_NOUVELLES && VS.evt && VS.evtFin > (double)time(NULL)) info = VS.evtNom;
             if (i == AV_LEGENDE) info = !LG.ok ? "" : LG.pris[0] ? "Attrapé !" : LG.ici ? "Il est ICI !" : LG.region[0] ? LG.region : "Il rôde...";
             if (i == AV_EXPEDITION) info = P.expActive ? ((double)time(NULL) >= P.expFin ? "De retour !" : "En route...") : "";
-            if (!EN_LIGNE && (i == AV_LEGENDE || i == AV_CHANTIER || i == AV_MARCHE || i == AV_TRESOR)) info = "en ligne";
+            char ci[48]; if (i >= AV_ROUTE && cartesAventureInfo(i - AV_ROUTE, ci, sizeof ci)) info = ci;
+            if (!EN_LIGNE && (i == AV_LEGENDE || i == AV_CHANTIER || i == AV_MARCHE || i == AV_TRESOR || i == AV_SCELLE)) info = "en ligne";
             ligneListe(k, i == MN.sel, AV_NOMS[i], info); }
         texteBloc(AV_AIDE[MN.sel % AV_N], dx, ly, dw, 21 * ECH, C4(0x6d6077, 1));
         aide("A : ouvrir    B : retour");

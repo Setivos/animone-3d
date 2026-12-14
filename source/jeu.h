@@ -25,6 +25,7 @@ typedef struct {
 enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
 #define MAX_DRAP 400
 #define MAX_RESERVE 600
+#define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;
@@ -61,6 +62,14 @@ typedef struct {
     char titre[40];                                        /* le titre choisi (une médaille) */
     /* les expéditions (vivant.h) : l'équipe partie (réserve, ranch = 3), où, combien d'heures, le départ et le retour */
     int expActive, expDuree; double expDebut, expFin; char expCarte[40], expNom[48];
+    /* le Duel d'Animones (duel.h, route.h) : la collection (b : dont brillantes), le deck, les decks enregistrés, la Route des Cartes,
+       les cartes de mes Animones et le tournoi scellé (mêmes clés qu'Animone 2D : cartesDuel, deckDuel, decksDuel, vivant.route…) */
+    struct { char id[32]; int n, b; } cartes[MAXCARTES]; int ncartes;
+    char deck[40][32]; int ndeck;
+    char dkNom[10][24], dkCartes[10][1400];
+    char route[6000]; int routeMeilleur, routeJourFait;
+    int cpSemaine, cpNb; char cpDefs[16000];
+    int scelleSem;
     unsigned tourGraine; int tourMax, tourPalier;          /* la Tour des défis (tour.h) : la visite en cours, le record, le dernier gardien battu */
 } Partie;
 static Partie P;

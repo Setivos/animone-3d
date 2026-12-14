@@ -592,6 +592,11 @@ def jeu_api(quoi, d):
         if quoi == 'tour_classement':
             pid, p = _session(d)
             return _tour_classement(d, pid)
+        if quoi.startswith('cartes/'):            # le Duel d'Animones (source/duel.h, route.h, duel_ligue.h)
+            pid, p = _session(d)
+            if pid in _presence:
+                _presence[pid]['t'] = maintenant
+            return _cartes_api(quoi[7:], d, pid, p, maintenant)
         if quoi in ('defi', 'defi_repondre', 'combat', 'troc'):
             pid, p = _session(d)
             if pid in _presence:
@@ -1469,9 +1474,11 @@ def _rencontre_api(quoi, d, pid, p, maintenant):
             raise JeuErreur('Ce joueur est déjà occupé.')
         for k in [k for k, v in _defis.items() if v['de'] == pid or v['vers'] == pid]:
             del _defis[k]
-        genre = d.get('genre') if d.get('genre') in ('echange', 'coop') else 'combat'
+        genre = d.get('genre') if d.get('genre') in ('echange', 'coop', 'cartes', 'echange-cartes') else 'combat'
         df = {'id': secrets.token_hex(5), 'de': pid, 'vers': vers, 'nomDe': p['nom'], 'nomVers': a['nom'], 'genre': genre,
               'equipe': d.get('equipe') if isinstance(d.get('equipe'), list) else [], 'etat': 'attente', 't': maintenant}
+        if genre == 'cartes':              # le Duel d'Animones : le deck, en texte (comme Animone 2D)
+            df['equipe'] = str(d.get('equipe', ''))[:16000]
         if genre == 'coop':                # à deux contre un : contre qui (nom, son équipe calculée chez celui qui invite, pièces, drapeaux)
             co = d.get('coop') if isinstance(d.get('coop'), dict) else {}
             df['coop'] = {'nom': str(co.get('nom', ''))[:39], 'equipe': co.get('equipe') if isinstance(co.get('equipe'), list) else [],
@@ -1490,10 +1497,16 @@ def _rencontre_api(quoi, d, pid, p, maintenant):
               'noms': {df['de']: df['nomDe'], pid: p['nom']}, 'raison': '',
               'equipes': {df['de']: df['equipe'], pid: d.get('equipe') if isinstance(d.get('equipe'), list) else []},
               'actions': {}, 'resultats': {}, 'choix': {}, 'valide': {}, 'coop': df.get('coop')}
+        if rc['genre'] == 'cartes':        # le duel de cartes : une graine commune, les coups de chacun (cartes/combat/<id>)
+            rc.update({'graine': secrets.randbelow(2 ** 30) + 1, 'actions': {df['de']: {}, pid: {}}, 'abandon': 0,
+                       'equipes': {df['de']: df['equipe'], pid: str(d.get('equipe', ''))[:16000]}})
         _rencontres[rc['id']] = rc
-        journal('%s : %s et %s' % ({'combat': 'Combat', 'coop': 'À deux contre un'}.get(rc['genre'], 'Échange'), df['nomDe'], p['nom']))
+        journal('%s : %s et %s' % ({'combat': 'Combat', 'coop': 'À deux contre un', 'cartes': 'Duel de cartes',
+                                    'echange-cartes': 'Échange de cartes'}.get(rc['genre'], 'Échange'), df['nomDe'], p['nom']))
         return {'id': rc['id'], 'role': 2}
     rc = _rencontres.get(str(d.get('rencontre', '')))
+    if rc and rc['genre'] in ('cartes', 'echange-cartes'):
+        rc = None                                 # le Duel d'Animones passe par /api/jeu/cartes/…
     if not rc or pid not in (rc['j1'], rc['j2']) or (rc['genre'] == 'echange') != (quoi == 'troc'):
         raise JeuErreur('Ce combat n\'existe plus.' if quoi == 'combat' else 'Cet échange n\'existe plus.')
     autre = rc['j2'] if rc['j1'] == pid else rc['j1']
@@ -1534,6 +1547,50 @@ def _rencontre_api(quoi, d, pid, p, maintenant):
     base.update({'etat': rc['etat'], 'sien': rc['choix'].get(autre), 'valideSien': rc['valide'].get(autre, 0),
                  'valideMien': rc['valide'].get(pid, 0)})
     return base
+
+
+# ---------------------------------------------------------------- le Duel d'Animones entre joueurs (comme Animone 2D)
+def _cartes_api(quoi, d, pid, p, maintenant):
+    """Le duel de cartes et l'échange de cartes entre deux joueurs (cartes/combat/<id>, cartes/troc/<id>), avec les mêmes
+    réponses que le serveur d'Animone 2D (vue_combat, api_troc) : chaque jeu calcule le duel, le serveur passe les coups."""
+    chemin = quoi.split('/')
+    if chemin[0] in ('combat', 'troc') and len(chemin) == 2:
+        rc = _rencontres.get(chemin[1])
+        genre = 'cartes' if chemin[0] == 'combat' else 'echange-cartes'
+        if not rc or rc['genre'] != genre or pid not in (rc['j1'], rc['j2']):
+            raise JeuErreur('Ce duel n\'existe plus.' if genre == 'cartes' else 'Cet échange n\'existe plus.')
+        autre = rc['j2'] if rc['j1'] == pid else rc['j1']
+        rc['t'] = maintenant
+        if genre == 'cartes':
+            if d.get('action'):
+                rc['actions'].setdefault(pid, {})[str(int(_nombre(d.get('tour'), 0, 9999)))] = str(d['action'])[:40]
+            if d.get('abandon'):
+                rc['abandon'] = 1; rc['etat'] = 'fini'
+            elif d.get('fin'):
+                rc['etat'] = 'fini'
+            return {'id': rc['id'], 'etat': rc['etat'], 'graine': rc['graine'], 'hote': int(rc['j1'] == pid),
+                    'adversaire': rc['noms'].get(autre, 'Joueur'), 'apparence': '', 'equipe': rc['equipes'].get(autre, ''),
+                    'actions': rc['actions'].get(autre, {}), 'abandon': rc.get('abandon', 0)}
+        if d.get('annule'):
+            rc['etat'] = 'annule'; rc['raison'] = "%s a annulé l'échange." % p['nom']
+        elif rc['etat'] == 'encours':
+            if 'mon' in d:
+                nouveau = str(d.get('mon', ''))[:4000]
+                if nouveau != rc['choix'].get(pid, ''):
+                    rc['choix'][pid] = nouveau; rc['valide'] = {}      # un changement annule les validations
+            if d.get('valide') is not None:
+                rc['valide'][pid] = 1 if d.get('valide') else 0
+            if rc['choix'].get(rc['j1']) and rc['choix'].get(rc['j2']) and rc['valide'].get(rc['j1']) and rc['valide'].get(rc['j2']):
+                rc['etat'] = 'fini'
+        return {'id': rc['id'], 'etat': rc['etat'], 'raison': rc.get('raison', ''), 'adversaire': rc['noms'].get(autre, 'Joueur'),
+                'apparence': '', 'sien': rc['choix'].get(autre, ''), 'valideSien': rc['valide'].get(autre, 0),
+                'valideMien': rc['valide'].get(pid, 0)}
+    return _cartes_nas(quoi, d, pid, p, maintenant)
+
+
+def _cartes_nas(quoi, d, pid, p, maintenant):
+    """Ce que le NAS décide pour le Duel : le tournoi scellé, le draft, le classement de la Route des Cartes (à venir)."""
+    raise JeuErreur('Pas encore sur le serveur 3D.')
 
 
 class Requete(BaseHTTPRequestHandler):

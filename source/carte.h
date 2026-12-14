@@ -19,6 +19,7 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_MINIJEU, HB_CONCOURS,     /* une borne de mini-jeu (role = le jeu), le pupitre d'un concours (role) : minijeux.h */
        HB_MISSIONS,                 /* le tableau des missions du jour (succes.h) */
        HB_RAID };                   /* le portail du raid du week-end (raid.h) */
+static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps;
@@ -542,6 +543,7 @@ static int carteCharger(const char *id) {
     if (C.interieur) { ambianceInterieur(&C.amb, C.mur); construireMurs(); }
     C.ambBase = C.amb; C.amb = ambianceMoment(C.ambBase);
     cJSON_Delete(j);
+    duelPnjAjouter();
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
     return 1;
 }

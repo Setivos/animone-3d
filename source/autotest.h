@@ -394,7 +394,7 @@ static int autotestTactile(float dt) {
     case 3: if (AT.t > 0.6f) { capture("91-tactile-monde"); atlSuite(); } break;
     case 4: attTap(ECR_L - 90 * ECH, 50 * ECH); atlSuite(); break;                        /* le bouton Menu */
     case 5: if (AT.t > 0.3f) { verifier(MN.page == PG_MENU, "au doigt : le bouton Menu ouvre le menu"); capture("92-tactile-menu"); atlSuite(); } break;
-    case 6: { int ml[12], k = 0, n = menuListe(ml); for (int i = 0; i < n; i++) if (ml[i] == MN_SAC) k = i;       /* toucher « Sac » */
+    case 6: { int ml[16], k = 0, n = menuListe(ml); for (int i = 0; i < n; i++) if (ml[i] == MN_SAC) k = i;       /* toucher « Sac » */
         float bx, by, bw, bh; menuCase(k, &bx, &by, &bw, &bh); attTap(bx + bw / 2, by + bh / 2); atlSuite(); break; }
     case 7: if (AT.t > 0.3f && !ATL.k) { verifier(MN.page == PG_SAC, "au doigt : toucher « Sac » ouvre le sac"); capture("96-tactile-sac"); ATL.k = 1; }
         else if (ATL.k) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); attTap(rx + rw / 2, ry + rh / 2); atlSuite(); } break;
@@ -1196,7 +1196,7 @@ static int autotestMaj(float dt) {
             P.equipe[P.n++] = nouveauMon(atEspece("monture"), 30); P.equipe[P.n++] = nouveauMon(atEspece("nage"), 20);
             P.equipe[P.n++] = nouveauMon(atEspece("brise"), 20);
             mondeEntrer("bourg-trefle", 1.5f, 1.5f); mondeEntrer("route-1", 1.5f, 1.5f); voyager("route-1");
-            menuOuvrir(); int l[12], n = menuListe(l), vu = 0; for (int i = 0; i < n; i++) vu |= l[i] == MN_MONTURE;
+            menuOuvrir(); int l[16], n = menuListe(l), vu = 0; for (int i = 0; i < n; i++) vu |= l[i] == MN_MONTURE;
             verifier(vu, "« Monter » dans le menu (un Animone qui porte)");
             MN.sel = menuIdx(MN_MONTURE); IN.a = 1; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .2f) {
@@ -1492,7 +1492,7 @@ static int autotestMaj(float dt) {
             garde = P; P.nmeubles = 0; P.maisonSol[0] = P.maisonMur[0] = 0; VQ.visite = 0; heureForcee = 14; M.infoT = 0;
             for (int i = 0; i < 10; i++) sacAjouter(MEUBLES[i], 1);
             mondeEntrer("ma-maison", 3.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f;
-            int l[12], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
+            int l[16], n = menuListe(l), ok = 0; for (int i = 0; i < n; i++) ok |= l[i] == MN_DECORER;
             verifier(C.maison && ok, "dans ma maison, le menu propose « Décorer »");
             decorOuvrir(); verifier(DEC.on && DEC.nliste >= 10, "Décorer : les meubles du sac");
             /* poser les 10 meubles sur des cases libres, loin de la porte ; le premier avec le bouton A */

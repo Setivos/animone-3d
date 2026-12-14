@@ -99,6 +99,14 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   côté jeu (vivant.h) `EL.vivTxt` / `EL.courTxt` (en_ligne.h) lus par `vsLire` / `courrierMaj`, `rencPoids` / `tauxIci` / `brillantsIci`
   (monde.h, combat.h), fantômes = habitants `HB_DRESSEUR` de rôle « fantome », Légendaire `B.leg` (`legRencontre`, `legFuite`),
   page Aventures `PG_AVENTURES` (marché `PG_MARCHE`, code trésor `PG_TRESOR`, `PG_RELACHER`), petites demandes sans attendre `vivPousser`.
+- Duel d'Animones (zone 1, étape 5) : `duel.h`, `route.h`, `duel_ligue.h` sont **recopiés d'Animone 2D** (renommés : `IN.`→`DIN.`,
+  `H`→`DH`, `Pose`→`PoseD`, `TYP[x].col`→`typeCol(x)`, `P.nequipe`→`P.n`, `P.nasJeton`→`EL.jeton`…) et tournent sur `source/ecran2d.h`
+  (l'API de dessin 2D d'Animone 2D sur une toile de 1280 x 720 : `e2Toile`, `DIN`, `dlgStart`, `listeOuvrir`, `saisieStart`, `toast`,
+  `netCall` vers `/api/jeu/cartes/<chemin>`, `sub = SUB_…`). `source/cartes.h` les branche au monde : `cartesMaj` / `cartesDessiner2D`
+  (monde.h), joueurs de cartes = habitants `HB_PNJ` de rôle « cartes… », id 90000 + n (`duelPnjAjouter` dans `carteCharger`,
+  `duelDresseur` dans `histoireParler`). En ligne : genres `G_DUEL` / `G_TROC_CARTES` des invitations (en_ligne.h) et `_cartes_api`
+  de serveur3d.py (cartes/combat/<id>, cartes/troc/<id> comme Animone 2D). Sauvegarde : `cartesDuel`, `deckDuel`, `decksDuel` et `vivant`
+  (vie.h). Images : `contenu/duel/`.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).

@@ -5,6 +5,8 @@
 /* vie.h : les pages de la vie au village */
 static int vieLignes(void); static int vieMajPage(int retour); static int vieDessinerPage(void); static void reserveOuvrir(int depuisEquipe);
 static void platManger(const char *id); static void boutiqueEnPlus(Habitant *h);
+static int duelNbBoosters(void); static void duelBoosterInfo(int e, char *nom, size_t n, int *prix); static void duelMagasin(int retour); static void duelOuvrir(int retour);   /* duel.h */
+enum { SUB_NONE_, SUB_MENU_, SUB_BOUTIQUE_ };     /* = SUB_NONE, SUB_MENU, SUB_BOUTIQUE (ecran2d.h) : où revenir en quittant le Duel */
 
 /* ---------------------------------------------------------------- les options (options.json, dans les données) */
 static void optionsAppliquer(void) { MESURES = OPT.ips; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
@@ -103,21 +105,21 @@ static void voyager(const char *id);
 static int ficheCarnet;
 static void carnetDessiner(const Mon *m, float x, float y, float w);   /* vivant.h */
 static void ficheCarnetBouton(float *x, float *y, float *w, float *h) { *w = 230 * ECH; *h = 50 * ECH; *x = ECR_L - 70 * ECH - *w; *y = ECR_H - 140 * ECH; }
-enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER };
+enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER, MN_CARTES };
 static int decorPossible(void); static void decorOuvrir(void);   /* maison.h */
 static int menuListe(int *l) {
-    int n = 0; l[n++] = MN_EQUIPE; l[n++] = MN_SAC; l[n++] = MN_DEX; l[n++] = MN_CARNET; l[n++] = MN_CARTE; l[n++] = MN_VIE;
+    int n = 0; l[n++] = MN_EQUIPE; l[n++] = MN_SAC; l[n++] = MN_DEX; l[n++] = MN_CARNET; l[n++] = MN_CARTE; l[n++] = MN_VIE; l[n++] = MN_CARTES;
     if (decorPossible()) l[n++] = MN_DECORER;
     if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
     if (EN_LIGNE) l[n++] = MN_QUIJOUE;
     l[n++] = MN_OPTIONS; l[n++] = MN_SAUVER; l[n++] = MN_FERMER; return n;
 }
-static int menuIdx(int quoi) { int l[12], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
+static int menuIdx(int quoi) { int l[16], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer"};
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes"};
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
-#define NMENU menuListe((int[12]){0})
+#define NMENU menuListe((int[16]){0})
 static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Voyage rapide (pour tester)", "Retour"};
 #define NOPT 8
 static int nbVoyages(void) {
@@ -218,7 +220,7 @@ static void menusMaj(float dt) {
     case PG_MENU:
         if (retour) { MN.page = PG_AUCUNE; return; }
         if (!IN.a) return;
-        { int l[12]; menuListe(l);
+        { int l[16]; menuListe(l);
         switch (l[MN.sel]) {
         case MN_EQUIPE: compter("ouvrir-equipe", 1); pageOuvrir(PG_EQUIPE); break;     /* les compteurs : pour les tutoriels (tutos.h) */
         case MN_SAC: compter("ouvrir-sac", 1); pageOuvrir(PG_SAC); break;
@@ -226,6 +228,7 @@ static void menusMaj(float dt) {
         case MN_CARNET: compter("ouvrir-carnet", 1); MN.page = PG_AUCUNE; carnetOuvrir(); break;
         case MN_CARTE: compter("ouvrir-carte", 1); carteMondeOuvrir(); break;
         case MN_VIE: pageOuvrir(PG_VIE); break;
+        case MN_CARTES: MN.page = PG_AUCUNE; duelOuvrir(SUB_MENU_); break;      /* le Duel d'Animones (duel.h) */
         case MN_DECORER: MN.page = PG_AUCUNE; decorOuvrir(); break;
         case MN_MONTURE: MN.page = PG_AUCUNE; montureBascule(); break;
         case MN_QUIJOUE: pageOuvrir(PG_QUIJOUE); break;
@@ -302,6 +305,7 @@ static void menusMaj(float dt) {
         if (retour) { MN.page = PG_AUCUNE; M.nlignes = 0; dire(MN.marchand ? "Merci, à bientôt !" : "À bientôt !"); return; }
         if (!IN.a || !MN.marchand) return;
         const char *id = MN.marchand->vend[MN.sel]; int prix = prixBoutique(id);   /* une remise du calendrier (fetes.h) */
+        if (!strcmp(id, "booster-duel")) { MN.page = PG_AUCUNE; duelMagasin(SUB_BOUTIQUE_); return; }   /* le magasin de boosters du Duel (duel.h) */
         if (!objetDe(id) || prix <= 0) { snprintf(MN.msg, sizeof MN.msg, "Ce n'est pas à vendre."); }
         else if (P.argent < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d pièces.", prix - P.argent);
         else { P.argent -= prix; sacAjouter(id, 1); compter("acheter", 1); snprintf(MN.msg, sizeof MN.msg, "Tu achètes 1 x %s.", objetNom(id)); }
@@ -395,7 +399,7 @@ static void menusDessiner(void) {
         texteC("Menu", ECR_L / 2, y0 + 12 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
         snprintf(b, sizeof b, "%s  -  %d pièces  -  %d badge%s", C.nom, P.argent, nbBadges(), nbBadges() > 1 ? "s" : "");
         texteC(b, ECR_L / 2, y0 + 50 * ECH, 19 * ECH, C4(0x8a5a2b, 1));
-        int ml[12]; menuListe(ml);
+        int ml[16]; menuListe(ml);
         for (int i = 0; i < NMENU; i++) {
             float x, yy, w, h; menuCase(i, &x, &yy, &w, &h); int sel = i == MN.sel;
             rectR(x, yy, w, h, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
@@ -507,9 +511,13 @@ static void menusDessiner(void) {
         int n = pageLignes();
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             const char *id = MN.marchand->vend[MN.premier + k]; snprintf(b, sizeof b, "%d pièces", prixBoutique(id));
+            if (!strcmp(id, "booster-duel")) { char nm[64]; int pr; duelBoosterInfo(0, nm, sizeof nm, &pr); snprintf(b, sizeof b, "dès %d pièces", pr); ligneListe(k, MN.premier + k == MN.sel, nm, b); continue; }
             ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
         }
-        if (n) { const char *id = MN.marchand->vend[MN.sel];
+        if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
+            texte("Boosters de cartes", dx, ly, 28 * ECH, C4(0x2b2236, 1));
+            texteBloc("Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium. A : ouvrir le magasin de boosters.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6d6077, 1)); }
+        else if (n) { const char *id = MN.marchand->vend[MN.sel];
             texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2b2236, 1));
             snprintf(b, sizeof b, "Dans ton sac : %d", sacCompte(id)); texte(b, dx, ly + 40 * ECH, 21 * ECH, C4(0x8a5a2b, 1));
             texteBloc(jstr(objetDe(id), "description", ""), dx, ly + 80 * ECH, dw, 21 * ECH, C4(0x6d6077, 1)); }

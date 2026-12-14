@@ -56,7 +56,7 @@ static void tutoMaj(float dt) {
 }
 /* le bandeau : l'étape du premier tutoriel en cours, en haut à gauche */
 static void tutoDessiner2D(void) {
-    if (!tutoActifs() || !TUTOR.bandeau || MN.page || M.nlignes || minijeuActif() || albumActif() || missionsActif() || raidActif()) return;
+    if (!tutoActifs() || !TUTOR.bandeau || MN.page || M.nlignes || minijeuActif() || albumActif() || missionsActif() || raidActif() || cartesActif()) return;
     for (int i = 0; i < NQU; i++) if (tutoDe(i) && queteEtat(i) == 1) {
         int k = queteEtape(&QU[i]); if (k >= QU[i].net) return;
         char et[160], b[220]; queteTexteEtape(&QU[i], k, et, sizeof et); snprintf(b, sizeof b, "%s : %s", QU[i].nom, et);

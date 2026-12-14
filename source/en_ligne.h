@@ -31,7 +31,9 @@ static struct {
     /* le monde vivant (vivant.h) : ce que le NAS en dit avec la présence, et le courrier (le texte JSON, sous mx) */
     char *vivTxt, *courTxt; int vivN, courN;
 } EL;
-enum { G_COMBAT, G_ECHANGE, G_COOP };   /* G_COOP : à deux contre un dresseur */
+enum { G_COMBAT, G_ECHANGE, G_COOP, G_DUEL, G_TROC_CARTES };   /* G_COOP : à deux contre un dresseur ; G_DUEL, G_TROC_CARTES : le Duel d'Animones (cartes.h) */
+static const char *G_NOMS[5] = {"combat", "echange", "coop", "cartes", "echange-cartes"};
+static int genreLire(const char *g) { for (int i = 0; i < 5; i++) if (!strcmp(g, G_NOMS[i])) return i; return G_COMBAT; }
 
 /* ---- une demande au NAS (bloquante : écrans du titre, ou depuis le fil réseau) ---- */
 static cJSON *elDemandeTexte(const char *quoi, const char *corps, int delai) {
@@ -123,7 +125,7 @@ static int elFil(void *u) {
                 }
                 cJSON *df = cJSON_GetObjectItem(r, "defi"), *rc = cJSON_GetObjectItem(r, "rencontre");
                 if (df) { snprintf(EL.defi.id, sizeof EL.defi.id, "%s", jstr(df, "id", "")); snprintf(EL.defi.nom, sizeof EL.defi.nom, "%s", jstr(df, "nom", "?"));
-                          const char *g = jstr(df, "genre", ""); EL.defi.genre = !strcmp(g, "echange") ? G_ECHANGE : !strcmp(g, "coop") ? G_COOP : G_COMBAT;
+                          EL.defi.genre = genreLire(jstr(df, "genre", ""));
                           snprintf(EL.defi.contre, sizeof EL.defi.contre, "%s", jstr(df, "contre", "")); }
                 else EL.defi.id[0] = 0;
                 if (cJSON_GetObjectItem(r, "refus")) snprintf(EL.refus, sizeof EL.refus, "%s", jstr(r, "refus", "?"));
@@ -131,7 +133,7 @@ static int elFil(void *u) {
                   char *t = v ? cJSON_PrintUnformatted(v) : NULL; if (t && (!EL.vivTxt || strcmp(t, EL.vivTxt))) { free(EL.vivTxt); EL.vivTxt = t; EL.vivN++; } else free(t);
                   t = co ? cJSON_PrintUnformatted(co) : strdup("[]"); if (t && (!EL.courTxt || strcmp(t, EL.courTxt))) { free(EL.courTxt); EL.courTxt = t; EL.courN++; } else free(t); }
                 if (rc) { snprintf(EL.renc.id, sizeof EL.renc.id, "%s", jstr(rc, "id", "")); snprintf(EL.renc.nom, sizeof EL.renc.nom, "%s", jstr(rc, "nom", "?"));
-                          const char *g = jstr(rc, "genre", ""); EL.renc.genre = !strcmp(g, "echange") ? G_ECHANGE : !strcmp(g, "coop") ? G_COOP : G_COMBAT; EL.renc.role = (int)jnum(rc, "role", 1); }
+                          EL.renc.genre = genreLire(jstr(rc, "genre", "")); EL.renc.role = (int)jnum(rc, "role", 1); }
                 else EL.renc.id[0] = 0;
             } else EL.horsLigne = 1;
             SDL_UnlockMutex(EL.mx);
@@ -460,7 +462,9 @@ static void enligneEcranDessiner2D(void) {
    A devant un autre joueur : « Combattre / Échanger / Rien ». L'autre reçoit l'invitation (par la présence) et répond.
    Le combat : celui qui invite calcule les tours (combat.h, B.pvp = 1) avec le coup que l'autre lui envoie, l'autre rejoue
    le résultat (B.pvp = 2). Après un combat entre joueurs, les deux équipes reviennent comme avant (combat amical). */
-enum { RC_RIEN, RC_CHOIX, RC_INVITE, RC_RECU, RC_ECHANGE, RC_COOP };   /* RC_COOP : « Avec X / Tout seul » devant un dresseur */
+enum { RC_RIEN, RC_CHOIX, RC_INVITE, RC_RECU, RC_ECHANGE, RC_COOP };
+#define RC_NCHOIX 5      /* devant un joueur : Combattre, Échanger, Duel de cartes, Échanger des cartes, Rien */
+static const int RC_GENRES[RC_NCHOIX - 1] = {G_COMBAT, G_ECHANGE, G_DUEL, G_TROC_CARTES};   /* RC_COOP : « Avec X / Tout seul » devant un dresseur */
 static struct {
     int etat, sel; float t;
     char cible[12], cibleNom[20];                 /* le joueur devant nous (RC_CHOIX, RC_INVITE) */
@@ -481,6 +485,12 @@ static void coopSeul(void) {
     RC.coopH = -1;
 }
 static void echangeOuvrir(const char *id, const char *nom);
+static void duelLancerNet(const char *cid, const char *nom, int troc); static const char *duelDeckTexte(void); static int duelDeckPret(void);   /* duel.h */
+/* une rencontre commence : un combat, à deux contre un, un échange, un duel ou un échange de cartes */
+static void rencontreLancer(int genre, const char *id, int role, const char *nom) {
+    if (genre == G_COMBAT) combatEnLigne(id, role, nom); else if (genre == G_COOP) coopDebut(id, role, nom);
+    else if (genre == G_DUEL || genre == G_TROC_CARTES) duelLancerNet(id, nom, genre == G_TROC_CARTES); else echangeOuvrir(id, nom);
+}
 
 /* chaque image (enligneMaj) : une invitation reçue, une réponse, une rencontre qui commence */
 static void rencontreVue(void) {
@@ -497,7 +507,7 @@ static void rencontreVue(void) {
     if (commence && ETAT == E_MONDE) {
         snprintf(RC.id, sizeof RC.id, "%s", rid); snprintf(RC.nom, sizeof RC.nom, "%s", rnom); RC.genre = rgenre; RC.role = rrole;
         RC.etat = RC_RIEN; MN.page = PG_AUCUNE; M.nlignes = 0;
-        if (rgenre == G_COMBAT) combatEnLigne(rid, rrole, rnom); else if (rgenre == G_COOP) coopDebut(rid, rrole, rnom); else echangeOuvrir(rid, rnom);
+        rencontreLancer(rgenre, rid, rrole, rnom);
     }
 }
 /* A dans le monde : un autre joueur juste devant ? (1 si on s'occupe de lui) */
@@ -515,8 +525,10 @@ static int enligneParler(void) {
 }
 static void inviter(int genre) {
     cJSON *c = cJSON_CreateObject();
-    cJSON_AddStringToObject(c, "vers", RC.cible); cJSON_AddStringToObject(c, "genre", genre == G_ECHANGE ? "echange" : genre == G_COOP ? "coop" : "combat");
-    if (genre != G_ECHANGE) cJSON_AddItemToObject(c, "equipe", equipeJSON());
+    if (genre == G_DUEL && !duelDeckPret()) { cJSON_Delete(c); infoBreve("Il te faut un deck complet pour un duel de cartes."); RC.etat = RC_RIEN; return; }
+    cJSON_AddStringToObject(c, "vers", RC.cible); cJSON_AddStringToObject(c, "genre", G_NOMS[genre]);
+    if (genre == G_DUEL) cJSON_AddStringToObject(c, "equipe", duelDeckTexte());      /* le deck (texte, comme Animone 2D) */
+    else if (genre != G_ECHANGE && genre != G_TROC_CARTES) cJSON_AddItemToObject(c, "equipe", equipeJSON());
     RC.inviteGenre = genre;
     if (genre == G_COOP) {          /* l'équipe du dresseur, calculée ici (notre difficulté) : l'autre aura la même */
         cJSON *co = cJSON_AddObjectToObject(c, "coop"), *eq = cJSON_AddArrayToObject(co, "equipe");
@@ -535,13 +547,16 @@ static void inviter(int genre) {
 static void repondre(int ok) {
     cJSON *c = cJSON_CreateObject();
     cJSON_AddStringToObject(c, "defi", RC.defiId); cJSON_AddBoolToObject(c, "ok", ok);
-    if (ok) cJSON_AddItemToObject(c, "equipe", equipeJSON());
+    if (ok && RC.defiGenre == G_DUEL) {
+        if (!duelDeckPret()) { infoBreve("Il te faut un deck complet pour un duel de cartes."); cJSON_ReplaceItemInObject(c, "ok", cJSON_CreateFalse()); ok = 0; }
+        else cJSON_AddStringToObject(c, "equipe", duelDeckTexte()); }
+    else if (ok && RC.defiGenre != G_TROC_CARTES) cJSON_AddItemToObject(c, "equipe", equipeJSON());
     cJSON *r = elDemande("defi_repondre", c, 1);
     RC.etat = RC_RIEN;
     if (ok && r && jstr(r, "id", "")[0]) {            /* ça commence tout de suite, sans attendre la présence */
         char id[12]; snprintf(id, sizeof id, "%s", jstr(r, "id", ""));
         snprintf(RC.id, sizeof RC.id, "%s", id); snprintf(RC.nom, sizeof RC.nom, "%s", RC.defiNom); RC.genre = RC.defiGenre; RC.role = 2;
-        if (RC.genre == G_COMBAT) combatEnLigne(id, 2, RC.defiNom); else if (RC.genre == G_COOP) coopDebut(id, 2, RC.defiNom); else echangeOuvrir(id, RC.defiNom);
+        rencontreLancer(RC.genre, id, 2, RC.defiNom);
     } else if (ok) infoBreve(elErreur(r));
     cJSON_Delete(r);
 }
@@ -629,7 +644,7 @@ static int enligneInteraction(float dt) {
         if (IN.b || RC.t > 30) { RC.etat = RC_RIEN; infoBreve(RC.t > 30 ? "Pas de réponse." : "Invitation annulée."); if (RC.inviteGenre == G_COOP) coopSeul(); }
         return 1;
     }
-    int n = RC.etat == RC_CHOIX ? 3 : 2;
+    int n = RC.etat == RC_CHOIX ? RC_NCHOIX : 2;
     if (RC.etat == RC_COOP) {
         if (IN.haut || IN.bas) RC.sel = !RC.sel;
         float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
@@ -640,11 +655,11 @@ static int enligneInteraction(float dt) {
     }
     if (IN.haut) RC.sel = (RC.sel + n - 1) % n;
     if (IN.bas) RC.sel = (RC.sel + 1) % n;
-    float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
+    float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * (n > 3 ? 0.3f : 0.42f);
     if (IN.tap) for (int i = 0; i < n; i++) if (touche(x, y0 + i * 62 * ECH, w, 56 * ECH)) { RC.sel = i; IN.a = 1; }
     if (RC.etat == RC_CHOIX) {
-        if (IN.b || (IN.a && RC.sel == 2)) { RC.etat = RC_RIEN; return 1; }
-        if (IN.a) inviter(RC.sel == 0 ? G_COMBAT : G_ECHANGE);
+        if (IN.b || (IN.a && RC.sel == RC_NCHOIX - 1)) { RC.etat = RC_RIEN; return 1; }
+        if (IN.a) inviter(RC_GENRES[RC.sel]);
         return 1;
     }
     if (IN.b) { repondre(0); return 1; }               /* RC_RECU */
@@ -662,15 +677,16 @@ static void enligneInteractionDessiner(void) {
         texteC(b, ECR_L / 2, ECR_H - 101 * ECH, 22 * ECH, C4(0xffffff, 1));
         return;
     }
-    int n = RC.etat == RC_CHOIX ? 3 : 2; float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.42f;
+    int n = RC.etat == RC_CHOIX ? RC_NCHOIX : 2; float w = 420 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * (n > 3 ? 0.3f : 0.42f);
     panneau(x - 20 * ECH, y0 - 90 * ECH, w + 40 * ECH, n * 62 * ECH + 110 * ECH);
     if (RC.etat == RC_CHOIX) snprintf(b, sizeof b, "Avec %s :", RC.cibleNom);
     else if (RC.etat == RC_COOP) snprintf(b, sizeof b, "%s est tout près. Ensemble ?", RC.cibleNom);
     else if (RC.defiGenre == G_COOP) snprintf(b, sizeof b, "%s demande ton aide contre %s !", RC.defiNom, RC.defiContre);
-    else snprintf(b, sizeof b, RC.defiGenre == G_COMBAT ? "%s veut combattre !" : "%s veut échanger un Animone !", RC.defiNom);
+    else snprintf(b, sizeof b, RC.defiGenre == G_COMBAT ? "%s veut combattre !" : RC.defiGenre == G_DUEL ? "%s veut faire un duel de cartes !"
+                               : RC.defiGenre == G_TROC_CARTES ? "%s veut échanger une carte !" : "%s veut échanger un Animone !", RC.defiNom);
     { float tz = 26 * ECH, lw = largeurTexte(b, tz); if (lw > w + 20 * ECH) tz *= (w + 20 * ECH) / lw;     /* un long texte rapetisse */
       texteC(b, ECR_L / 2, y0 - 72 * ECH + (26 * ECH - tz) / 2, tz, C4(0x5a3a1c, 1)); }
-    static const char *CH[3] = {"Combattre", "Échanger", "Rien"}, *RE[2] = {"Accepter", "Refuser"};
+    static const char *CH[RC_NCHOIX] = {"Combattre", "Échanger", "Duel de cartes", "Échanger des cartes", "Rien"}, *RE[2] = {"Accepter", "Refuser"};
     for (int i = 0; i < n; i++) {
         float y = y0 + i * 62 * ECH; int sel = i == RC.sel;
         rectR(x, y, w, 56 * ECH, 14 * ECH, sel ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));

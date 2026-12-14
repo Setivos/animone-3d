@@ -361,6 +361,8 @@ static void boutiqueEnPlus(Habitant *h) {
             if (!deja) snprintf(h->vend[h->nvend++], 32, "%s", id); }
     }
     cJSON_Delete(j);
+    if (duelNbBoosters() && h->nvend < 24) { int deja = 0; for (int k = 0; k < h->nvend; k++) if (!strcmp(h->vend[k], "booster-duel")) deja = 1;   /* duel.h */
+        if (!deja) snprintf(h->vend[h->nvend++], 32, "booster-duel"); }
 }
 
 /* ---------------------------------------------------------------- une question à choix (la pension) */
@@ -960,6 +962,18 @@ static void vieSauver(cJSON *j) {
         a = cJSON_AddArrayToObject(c, "pris"); for (int i = 0; i < P.ncollecPris; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.collecPris[i]));
         cJSON_AddNumberToObject(c, "jour", P.collecJour);
     }
+    { cJSON *vi = cJSON_AddObjectToObject(j, "vivant");       /* vivant.h : l'expédition en cours, comme Animone 2D */
+      if (P.expActive) { cJSON *e = cJSON_AddObjectToObject(vi, "expedition"); cJSON_AddNumberToObject(e, "duree", P.expDuree); cJSON_AddNumberToObject(e, "debut", P.expDebut);
+          cJSON_AddNumberToObject(e, "fin", P.expFin); cJSON_AddStringToObject(e, "carte", P.expCarte); cJSON_AddStringToObject(e, "nom", P.expNom); }
+      if (P.route[0]) { cJSON *ro = cJSON_Parse(P.route); if (ro) cJSON_AddItemToObject(vi, "route", ro); }        /* route.h */
+      cJSON_AddNumberToObject(vi, "routeMeilleur", P.routeMeilleur); cJSON_AddNumberToObject(vi, "routeJour", P.routeJourFait);
+      cJSON_AddNumberToObject(vi, "cpSemaine", P.cpSemaine); cJSON_AddNumberToObject(vi, "cpNb", P.cpNb); cJSON_AddNumberToObject(vi, "scelleSem", P.scelleSem);
+      if (P.cpDefs[0]) { cJSON *cp = cJSON_Parse(P.cpDefs); if (cp) cJSON_AddItemToObject(vi, "cartesPerso", cp); } }
+    if (P.ncartes) { cJSON *cj = cJSON_AddObjectToObject(j, "cartesDuel"), *a; for (int i = 0; i < P.ncartes; i++) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].n);   /* duel.h */
+        cj = cJSON_AddObjectToObject(j, "cartesBrillantes"); for (int i = 0; i < P.ncartes; i++) if (P.cartes[i].b > 0) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].b);
+        a = cJSON_AddArrayToObject(j, "deckDuel"); for (int i = 0; i < P.ndeck; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.deck[i]));
+        a = cJSON_AddArrayToObject(j, "decksDuel"); for (int i = 0; i < 10; i++) { cJSON *o = cJSON_CreateObject();
+            cJSON_AddStringToObject(o, "nom", P.dkNom[i]); cJSON_AddStringToObject(o, "cartes", P.dkCartes[i]); cJSON_AddItemToArray(a, o); } }
     villageSauver(j); maisonSauver(j); succesSauver(j);
 }
 static void vieCharger(cJSON *j) {
@@ -982,6 +996,21 @@ static void vieCharger(cJSON *j) {
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "pris")) if (cJSON_IsString(o) && P.ncollecPris < 48) snprintf(P.collecPris[P.ncollecPris++], 40, "%s", o->valuestring);
         P.collecJour = (int)jnum(x, "jour", 0);
     }
+    { cJSON *e = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "vivant"), "expedition");
+      if (cJSON_IsObject(e)) { P.expActive = 1; P.expDuree = (int)jnum(e, "duree", 2); P.expDebut = jnum(e, "debut", 0); P.expFin = jnum(e, "fin", 0);
+          snprintf(P.expCarte, sizeof P.expCarte, "%s", jstr(e, "carte", "")); snprintf(P.expNom, sizeof P.expNom, "%s", jstr(e, "nom", "")); }
+      cJSON *vi = cJSON_GetObjectItem(j, "vivant"), *ro = cJSON_GetObjectItem(vi, "route");
+      if (cJSON_IsObject(ro)) { char *t = cJSON_PrintUnformatted(ro); if (t && strlen(t) < sizeof P.route) snprintf(P.route, sizeof P.route, "%s", t); free(t); }
+      P.routeMeilleur = (int)jnum(vi, "routeMeilleur", 0); P.routeJourFait = (int)jnum(vi, "routeJour", 0);
+      P.cpSemaine = (int)jnum(vi, "cpSemaine", 0); P.cpNb = (int)jnum(vi, "cpNb", 0); P.scelleSem = (int)jnum(vi, "scelleSem", 0);
+      cJSON *cp = cJSON_GetObjectItem(vi, "cartesPerso"); if (cJSON_IsArray(cp)) { char *t = cJSON_PrintUnformatted(cp); if (t && strlen(t) < sizeof P.cpDefs) snprintf(P.cpDefs, sizeof P.cpDefs, "%s", t); free(t); } }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesDuel")) if (cJSON_IsNumber(o) && o->string && o->valueint > 0 && P.ncartes < MAXCARTES) {
+        snprintf(P.cartes[P.ncartes].id, sizeof P.cartes[0].id, "%s", o->string); P.cartes[P.ncartes].b = 0; P.cartes[P.ncartes++].n = o->valueint; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesBrillantes")) if (cJSON_IsNumber(o) && o->string && o->valueint > 0)
+        for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, o->string)) { P.cartes[i].b = o->valueint > P.cartes[i].n ? P.cartes[i].n : o->valueint; break; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "deckDuel")) if (cJSON_IsString(o) && P.ndeck < 40) snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", o->valuestring);
+    { int dk = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decksDuel")) if (dk < 10) { snprintf(P.dkNom[dk], sizeof P.dkNom[0], "%s", jstr(o, "nom", ""));
+          snprintf(P.dkCartes[dk], sizeof P.dkCartes[0], "%s", jstr(o, "cartes", "")); dk++; } }
     villageChargerPartie(j); maisonCharger(j); succesChargerPartie(j);
 }
 

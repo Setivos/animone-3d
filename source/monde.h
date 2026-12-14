@@ -46,6 +46,7 @@ static void menuOuvrir(void); static void menusMaj(float dt); static void menusD
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
+static int cartesMaj(float dt); static void cartesDessiner2D(void); static int cartesActif(void);   /* cartes.h */
 static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
 static int missionsMaj(void); static void missionsDessiner2D(void); static int missionsActif(void); static void succesVerifier(void);   /* succes.h */
 static void progressionMaj(void);   /* progression.h */
@@ -193,6 +194,7 @@ static void mondeMaj(float dt) {
     if (M.infoT > 0) M.infoT -= dt;
     if (OPT.inverser) IN.cam = -IN.cam;
     cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
+    if (cartesMaj(dt)) return;       /* le Duel d'Animones, par-dessus le monde (cartes.h) */
     /* une conversation en cours */
     if (M.nlignes) {
         if (IN.a || IN.tap) {
@@ -339,7 +341,7 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
-    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif()) {
+    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif()) {
         disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ECR_L - 115 * ECH, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
         texteC("A", ECR_L - 115 * ECH, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
         rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
@@ -360,5 +362,6 @@ static void mondeDessiner2D(void) {
     missionsDessiner2D();
     raidDessiner2D();
     tutoDessiner2D();
+    cartesDessiner2D();              /* le Duel d'Animones (cartes.h) : par-dessus tout */
 }
 #include "promeneurs.h"

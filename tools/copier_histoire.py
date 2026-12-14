@@ -35,9 +35,15 @@ def main():
                                                          'bonus_type', 'amitie', 'niveaux', 'condition', 'nuit', 'couleur', 'attaque', 'minutes', 'pas') if k in x} for x in o['objets']]})
     ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
-    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json'):
+    for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json', 'duel.json', 'duel-ligue.json'):
         d = lire(n); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
         ecrire(n, d)
+    # les images du Duel d'Animones (planche des cartes, tapis, reflets, symboles, sachets, icônes d'interface) : contenu/duel/
+    import shutil
+    os.makedirs(os.path.join(RACINE, 'contenu', 'duel'), exist_ok=True)
+    for f in ('persos/cartes-duel.png', 'fonds/tapis-duel.png', 'persos/cartes-brillantes.png', 'persos/symboles-editions.png',
+              'persos/boosters-duel.png', 'persos/icones-ui-pxl.png'):
+        if os.path.exists(os.path.join(src, f)): shutil.copy(os.path.join(src, f), os.path.join(RACINE, 'contenu', 'duel', os.path.basename(f)))
     v = lire('village.json')
     ecrire('village.json', {'_aide': "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
                             'minage': v.get('minage', {}), 'terrains': lire('jeu.json').get('village', {})})
