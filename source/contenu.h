@@ -106,6 +106,7 @@ static void construireModele(Constr *c, cJSON *modele, M4 base) {
         V3 col = couleurHex(jstr(f, "couleur", "#888888"));
         float lum = cJSON_IsTrue(cJSON_GetObjectItem(f, "lumineux")) ? 1 : 0;
         int miroir = cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir"));
+        texForme(f);                     /* « texture » / « rep » (textures.h), comme dans gen_animone3d.py */
         for (int k = 0; k <= miroir; k++) {
             V3 p = pos, r = rot; if (k) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }
             M4 m = m4mul(base, transfo(p, r, taille));
@@ -116,10 +117,12 @@ static void construireModele(Constr *c, cJSON *modele, M4 base) {
             if (!strcmp(forme, "cone")) cTronc(c, m, 1, 0, col, lum, seg);
             else if (!strcmp(forme, "cylindre")) cTronc(c, m, 1, 1, col, lum, seg);
             else if (!strcmp(forme, "boite")) cBoite(c, m, col, lum);
+            else if (!strcmp(forme, "prisme")) cPrisme(c, m, col, lum);
             else if (!strcmp(forme, "tour") && cJSON_IsArray(cJSON_GetObjectItem(f, "profil"))) cTour(c, m, cJSON_GetObjectItem(f, "profil"), col, lum, lon + 2);
             else cSphere(c, m, col, lum, lon, lat);
         }
     }
+    texFin();
 }
 
 /* ---- les modèles à la demande : 461 Animones ne tiennent pas tous en mémoire (Switch) ----

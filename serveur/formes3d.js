@@ -23,63 +23,211 @@ function regarder(oeil, c) {
 function hexRGB(h) { const v = parseInt((h || '#888888').slice(1, 7), 16) || 0x888888; return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255]; }
 
 // ---------------------------------------------------------------- les formes en triangles (comme gen_animone3d.py, LOD 0)
+// Chaque triangle : [a, b, c, couleur, uv, case] ; uv = [u, v] des trois coins (en répétitions) si la forme a une « texture »
+// (contenu/textures/<nom>.png, « rep » : répétitions par mètre), avec les mêmes coordonnées que cTriUV de source/rendu.h ;
+// case = sa place dans l'atlas des aperçus (TEX3D), −1 sans texture.
+function axes(m) { return [Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6]), Math.hypot(m[8], m[9], m[10])]; }
 function formesTriangles(modele, sel, osCouleurs) {
-  const T = [];       // x y z  r g b  (par sommet), puis la normale calculée par face
+  const T = [];
   const OSC = {corps: '#c9a27a', tete: '#e8743b', bras: '#3b5fb0', jambe: '#3f9d5c', patte: '#3f9d5c', aile: '#8a5ad0', queue: '#c8553d'};
-  const tri = (a, b, c, col) => T.push([a, b, c, col]);
+  let tex = -1, rep = 1;
+  const tri = (a, b, c, col, uv) => T.push([a, b, c, col, tex >= 0 && uv ? uv.map(x => x * rep) : null, tex]);
+  const quad = (a, b, c, d, col, uv) => { tri(a, b, c, col, uv && uv.slice(0, 6)); tri(a, c, d, col, uv && [uv[0], uv[1], uv[4], uv[5], uv[6], uv[7]]); };
   modele.forEach((s, i) => {
     const forme = s.forme || 'sphere', pos = s.pos || [0, 0, 0], taille = s.taille || [.1, .1, .1], rot = s.rot || [0, 0, 0];
     let col = hexRGB(osCouleurs ? OSC[s.os || 'corps'] || '#999999' : s.couleur);
     if (i === sel) col = col.map(v => Math.min(1, v * 0.55 + 0.45));
+    tex = s.texture && !osCouleurs && typeof TEX3D !== 'undefined' ? TEX3D.tuile(s.texture) : -1; rep = s.rep > 0 ? s.rep : 1;
     const fin = s.detail === 'fin', petit = s.detail === 'petit';
     const lon = petit ? 6 : fin ? 18 : 12, lat = petit ? 4 : fin ? 12 : 8, seg = petit ? 6 : fin ? 15 : 10;
     for (let k = 0; k < (s.miroir ? 2 : 1); k++) {
       const p = pos.slice(), r = rot.slice();
       if (k) { p[0] = -p[0]; r[1] = -r[1]; r[2] = -r[2]; }
-      const m = transfo(p, r, taille);
+      const m = transfo(p, r, taille), L = axes(m);
       if (forme === 'cone' || forme === 'cylindre') {
         const rb = s.bas ?? 1, rt = s.haut ?? (forme === 'cone' ? 0 : 1), sg = s.seg || seg;   // bas / haut / seg : les meubles 3D
+        const tour = Math.PI * (L[0] + L[2]) * Math.max(rb, rt), haut = L[1];
         for (let j = 0; j < sg; j++) {
-          const a0 = 2 * Math.PI * j / sg, a1 = 2 * Math.PI * (j + 1) / sg;
-          const b0 = pt(m, [Math.sin(a0) * rb, -.5, Math.cos(a0) * rb]), b1 = pt(m, [Math.sin(a1) * rb, -.5, Math.cos(a1) * rb]);
-          const h0 = pt(m, [Math.sin(a0) * rt, .5, Math.cos(a0) * rt]), h1 = pt(m, [Math.sin(a1) * rt, .5, Math.cos(a1) * rt]);
+          const a0 = 2 * Math.PI * j / sg, a1 = 2 * Math.PI * (j + 1) / sg, u0 = j / sg * tour, u1 = (j + 1) / sg * tour;
+          const s0 = Math.sin(a0), c0 = Math.cos(a0), s1 = Math.sin(a1), c1 = Math.cos(a1);
+          const b0 = pt(m, [s0 * rb, -.5, c0 * rb]), b1 = pt(m, [s1 * rb, -.5, c1 * rb]);
+          const h0 = pt(m, [s0 * rt, .5, c0 * rt]), h1 = pt(m, [s1 * rt, .5, c1 * rt]);
           const cb = pt(m, [0, -.5, 0]), ch = pt(m, [0, .5, 0]);
-          if (rt > 0 && rb > 0) { tri(b0, b1, h1, col); tri(b0, h1, h0, col); } else if (rt > 0) tri(cb, h1, h0, col); else tri(b0, b1, ch, col);
-          if (rb > 0) tri(cb, b1, b0, col);
-          if (rt > 0) tri(ch, h0, h1, col);
+          if (rt > 0 && rb > 0) quad(b0, b1, h1, h0, col, [u0, haut, u1, haut, u1, 0, u0, 0]);
+          else if (rt > 0) tri(cb, h1, h0, col, [(u0 + u1) / 2, haut, u1, 0, u0, 0]);
+          else tri(b0, b1, ch, col, [u0, haut, u1, haut, (u0 + u1) / 2, 0]);
+          if (rb > 0) tri(cb, b1, b0, col, [0, 0, s1 * rb * L[0], c1 * rb * L[2], s0 * rb * L[0], c0 * rb * L[2]]);
+          if (rt > 0) tri(ch, h0, h1, col, [0, 0, s0 * rt * L[0], c0 * rt * L[2], s1 * rt * L[0], c1 * rt * L[2]]);
         }
       } else if (forme === 'prisme') {         // toit, tente : arête en haut le long de z (cPrisme de rendu.h)
         const a = pt(m, [-1, -1, 1]), b = pt(m, [1, -1, 1]), h = pt(m, [0, 1, 1]), a2 = pt(m, [-1, -1, -1]), b2 = pt(m, [1, -1, -1]), h2 = pt(m, [0, 1, -1]);
-        tri(a, b, h, col); tri(b2, a2, h2, col);
-        tri(a2, a, h, col); tri(a2, h, h2, col); tri(b, b2, h2, col); tri(b, h2, h, col);
-        tri(a, a2, b2, col); tri(a, b2, b, col);
+        const X = 2 * L[0], Y = 2 * L[1], Z = 2 * L[2], P = Math.hypot(h[0] - a[0], h[1] - a[1], h[2] - a[2]);
+        tri(a, b, h, col, [0, Y, X, Y, X / 2, 0]); tri(b2, a2, h2, col, [0, Y, X, Y, X / 2, 0]);
+        quad(a2, a, h, h2, col, [0, P, Z, P, Z, 0, 0, 0]); quad(b, b2, h2, h, col, [0, P, Z, P, Z, 0, 0, 0]);
+        quad(a, a2, b2, b, col, [0, 0, Z, 0, Z, X, 0, X]);
       } else if (forme === 'boite') {
         const q = []; for (let j = 0; j < 8; j++) q.push(pt(m, [j & 1 ? 1 : -1, j & 2 ? 1 : -1, j & 4 ? 1 : -1]));
-        const quad = (a, b, c, d) => { tri(q[a], q[b], q[c], col); tri(q[a], q[c], q[d], col); };
-        quad(4, 5, 7, 6); quad(1, 0, 2, 3); quad(5, 1, 3, 7); quad(0, 4, 6, 2); quad(6, 7, 3, 2); quad(0, 1, 5, 4);
+        const X = 2 * L[0], Y = 2 * L[1], Z = 2 * L[2];
+        const qd = (a, b, c, d, uv) => quad(q[a], q[b], q[c], q[d], col, uv);
+        qd(4, 5, 7, 6, [0, Y, X, Y, X, 0, 0, 0]); qd(1, 0, 2, 3, [0, Y, X, Y, X, 0, 0, 0]); qd(5, 1, 3, 7, [0, Y, Z, Y, Z, 0, 0, 0]);
+        qd(0, 4, 6, 2, [0, Y, Z, Y, Z, 0, 0, 0]); qd(6, 7, 3, 2, [0, Z, X, Z, X, 0, 0, 0]); qd(0, 1, 5, 4, [0, 0, X, 0, X, Z, 0, Z]);
       } else if (forme === 'tour' && Array.isArray(s.profil) && s.profil.length > 1) {
-        const L = lon + 2, pr = s.profil;
-        const an = pr.map(([y, rr]) => { const a = []; for (let j = 0; j < L; j++) a.push(pt(m, [Math.sin(2 * Math.PI * j / L) * rr, y, Math.cos(2 * Math.PI * j / L) * rr])); return a; });
+        const NL = lon + 2, pr = s.profil, tour = Math.PI * (L[0] + L[2]) * Math.max(...pr.map(x => x[1]));
+        const an = pr.map(([y, rr]) => { const a = []; for (let j = 0; j < NL; j++) a.push(pt(m, [Math.sin(2 * Math.PI * j / NL) * rr, y, Math.cos(2 * Math.PI * j / NL) * rr])); return a; });
         for (let n = 0; n + 1 < an.length; n++) {
-          const a = an[n], b = an[n + 1], ra = pr[n][1], rb = pr[n + 1][1];
-          for (let j = 0; j < L; j++) { const jj = (j + 1) % L;
-            if (ra > 1e-4) tri(a[j], a[jj], rb > 1e-4 ? b[jj] : b[0], col);
-            if (rb > 1e-4) tri(a[j], b[jj], b[j], col); }
+          const a = an[n], b = an[n + 1], ra = pr[n][1], rb = pr[n + 1][1], va = (1 - pr[n][0]) * L[1], vb = (1 - pr[n + 1][0]) * L[1];
+          for (let j = 0; j < NL; j++) { const jj = (j + 1) % NL, u0 = j / NL * tour, u1 = (j + 1) / NL * tour;
+            if (ra > 1e-4) tri(a[j], a[jj], rb > 1e-4 ? b[jj] : b[0], col, [u0, va, u1, va, u1, vb]);
+            if (rb > 1e-4) tri(a[j], b[jj], b[j], col, [u0, va, u1, vb, u0, vb]); }
         }
-        if (pr[0][1] > 1e-4) { const c = pt(m, [0, pr[0][0], 0]); for (let j = 0; j < L; j++) tri(c, an[0][(j + 1) % L], an[0][j], col); }
+        if (pr[0][1] > 1e-4) { const c = pt(m, [0, pr[0][0], 0]); for (let j = 0; j < NL; j++) tri(c, an[0][(j + 1) % NL], an[0][j], col); }
         const z = pr.length - 1;
-        if (pr[z][1] > 1e-4) { const c = pt(m, [0, pr[z][0], 0]); for (let j = 0; j < L; j++) tri(c, an[z][j], an[z][(j + 1) % L], col); }
+        if (pr[z][1] > 1e-4) { const c = pt(m, [0, pr[z][0], 0]); for (let j = 0; j < NL; j++) tri(c, an[z][j], an[z][(j + 1) % NL], col); }
       } else {
         const sp = (t, ph) => pt(m, [Math.sin(t) * Math.sin(ph), Math.cos(t), Math.sin(t) * Math.cos(ph)]);
         const sl = s.lat || lat, so = s.seg || lon;      // seg / lat : les sphères des meubles et des décors
+        const tour = Math.PI * (L[0] + L[2]), haut = Math.PI * L[1];
         for (let j = 0; j < sl; j++) for (let ii = 0; ii < so; ii++) {
           const t0 = Math.PI * j / sl, t1 = Math.PI * (j + 1) / sl, p0 = 2 * Math.PI * ii / so, p1 = 2 * Math.PI * (ii + 1) / so;
           const a = sp(t0, p0), b = sp(t1, p0), d = sp(t1, p1), e = sp(t0, p1);
-          if (j > 0) tri(a, b, e, col);
-          if (j < sl - 1) tri(b, d, e, col);
+          const u0 = ii / so * tour, u1 = (ii + 1) / so * tour, v0 = j / sl * haut, v1 = (j + 1) / sl * haut;
+          if (j > 0) tri(a, b, e, col, [u0, v0, u0, v1, u1, v0]);
+          if (j < sl - 1) tri(b, d, e, col, [u0, v1, u1, v1, u1, v0]);
         }
       }
     }
   });
   return T;
+}
+
+// ---------------------------------------------------------------- les textures des aperçus (comme l'atlas de source/textures.h)
+// TEX3D.tuile(nom) donne une case (0 à 255) ; l'image arrive ensuite, et chaque aperçu redessine (TEX3D.abonnes).
+// « nom » : une texture de contenu/textures/ ; « glb:<chemin>#<i> » : une image d'un .glb importé (glbTriangles).
+const TEX3D = {cases: {}, n: 0, images: {}, ver: 0, abonnes: [], liste: [],
+  tuile(nom) {
+    if (!nom) return -1;
+    if (!(nom in this.cases)) {
+      if (this.n >= 256) return -1;
+      this.cases[nom] = this.n++;
+      if (!nom.startsWith('glb:')) this.charger(nom, '/textures/' + encodeURIComponent(nom) + '.png?v=' + (this.dates && this.dates[nom] || Date.now()));
+    }
+    return this.cases[nom];
+  },
+  charger(nom, src) { const im = new Image(); im.onload = () => { this.images[nom] = im; this.ver++; this.abonnes.forEach(f => f()); }; im.src = src; },
+  recharger(nom) { if (nom in this.cases) this.charger(nom, '/textures/' + encodeURIComponent(nom) + '.png?v=' + Date.now()); }
+};
+// l'atlas d'un contexte WebGL (2048 x 2048, 16 x 16 cases de 128 px), refait quand une image arrive
+function apAtlas(gl) {
+  if (!gl._atlas) { gl._atlas = gl.createTexture(); gl._atlasVer = -1; gl._cv = document.createElement('canvas'); gl._cv.width = gl._cv.height = 2048; }
+  if (gl._atlasVer !== TEX3D.ver) {
+    const x = gl._cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#fff'; x.fillRect(0, 0, 2048, 2048);
+    for (const [nom, c] of Object.entries(TEX3D.cases)) { const im = TEX3D.images[nom]; if (im) { x.clearRect((c % 16) * 128, (c >> 4) * 128, 128, 128); x.drawImage(im, (c % 16) * 128, (c >> 4) * 128, 128, 128); } }
+    gl.bindTexture(gl.TEXTURE_2D, gl._atlas); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gl._cv);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl._atlasVer = TEX3D.ver;
+  }
+  return gl._atlas;
+}
+// le programme des aperçus : couleur × texture, lumière simple ; 12 flottants par sommet (p, n, c, u v case)
+function apProgramme(gl, clair) {
+  const vs = 'attribute vec3 p; attribute vec3 n; attribute vec3 c; attribute vec3 t; uniform mat4 mvp; varying vec3 vc; varying vec3 vt;' +
+             'void main(){ vec3 l = normalize(vec3(0.4, 0.8, 0.6)); float d = max(dot(normalize(n), l), 0.0);' +
+             ' vc = c * (0.45 + 0.6 * d); vt = t; gl_Position = mvp * vec4(p, 1.0); }';
+  const fs = 'precision highp float; varying vec3 vc; varying vec3 vt; uniform sampler2D atlas;' +
+             'void main(){ vec3 c = vc; if (vt.z > -0.5) { float k = floor(vt.z + 0.5); vec2 o = vec2(mod(k, 16.0), floor(k / 16.0)) * 128.0;' +
+             ' vec4 x = texture2D(atlas, (o + 0.5 + fract(vt.xy) * 127.0) / 2048.0); if (x.a < 0.5) discard; c *= x.rgb; }' +
+             ' gl_FragColor = vec4(' + (clair ? 'min(c, 1.0)' : 'c') + ', 1.0); }';
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  return pr;
+}
+// des triangles (formesTriangles, glbTriangles) → sommets pour apProgramme
+function apSommets(T) {
+  const v = new Float32Array(T.length * 36); let k = 0;
+  for (const [a, b, c, col, uv, tx] of T) {
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    [a, b, c].forEach((p, i) => { v.set(p, k); v.set(n, k + 3); v.set(col, k + 6);
+      v[k + 9] = uv ? uv[2 * i] : 0; v[k + 10] = uv ? uv[2 * i + 1] : 0; v[k + 11] = uv && tx >= 0 ? tx : -1; k += 12; });
+  }
+  return v;
+}
+// le sol d'un aperçu, donné en 9 flottants par sommet (p, n, c) → 12
+function apSol(s9) { const v = []; for (let i = 0; i < s9.length; i += 9) v.push(...s9.slice(i, i + 9), 0, 0, -1); return new Float32Array(v); }
+// dessiner des sommets (buf, n) avec le programme pr et la matrice mvp
+function apDessiner(gl, pr, buf, n, mvp) {
+  gl.useProgram(pr); gl.uniformMatrix4fv(gl.getUniformLocation(pr, 'mvp'), false, mvp);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, apAtlas(gl)); gl.uniform1i(gl.getUniformLocation(pr, 'atlas'), 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  for (const [nom, k, off] of [['p', 3, 0], ['n', 3, 12], ['c', 3, 24], ['t', 3, 36]]) {
+    const l = gl.getAttribLocation(pr, nom); if (l < 0) continue; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 48, off); }
+  gl.drawArrays(gl.TRIANGLES, 0, n);
+}
+
+// ---------------------------------------------------------------- un .glb (Blender) en triangles, pour les aperçus
+// Comme source/modele.h : maillages en triangles, nœuds (matrix ou TRS), COLOR_0, couleur du matériau, baseColorTexture + TEXCOORD_n
+// (image dans le .glb). Renvoie les triangles au format de formesTriangles, ou lève une erreur lisible.
+function glbTriangles(buf, cle) {
+  const dv = new DataView(buf);
+  if (buf.byteLength < 20 || dv.getUint32(0, true) !== 0x46546C67 || dv.getUint32(4, true) !== 2) throw new Error('ce n\'est pas un fichier .glb (glTF 2.0 binaire)');
+  const lj = dv.getUint32(12, true), doc = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, lj)));
+  let bin = null; const b = 20 + lj;
+  if (b + 8 <= buf.byteLength && dv.getUint32(b + 4, true) === 0x004E4942) bin = new Uint8Array(buf, b + 8, dv.getUint32(b, true));
+  const vue = i => { const v = doc.bufferViews[i]; return {o: (v.byteOffset || 0), l: v.byteLength, pas: v.byteStride || 0}; };
+  const acces = i => {
+    const a = doc.accessors[i], k = {SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4}[a.type], t = a.componentType;
+    const taille = t === 5126 || t === 5125 ? 4 : t === 5123 || t === 5122 ? 2 : 1, v = vue(a.bufferView), pas = v.pas || taille * k;
+    const d = new DataView(bin.buffer, bin.byteOffset + v.o + (a.byteOffset || 0)), r = [];
+    for (let n = 0; n < a.count; n++) { const e = [];
+      for (let c = 0; c < k; c++) { const o = n * pas + c * taille;
+        let x = t === 5126 ? d.getFloat32(o, true) : t === 5125 ? d.getUint32(o, true) : t === 5123 ? d.getUint16(o, true) : t === 5122 ? d.getInt16(o, true) : t === 5121 ? d.getUint8(o) : d.getInt8(o);
+        if (a.normalized) x = t === 5123 ? x / 65535 : t === 5121 ? x / 255 : t === 5122 ? Math.max(x / 32767, -1) : t === 5120 ? Math.max(x / 127, -1) : x;
+        e.push(x); }
+      r.push(k === 1 ? e[0] : e); }
+    return r;
+  };
+  if (!bin) throw new Error('le .glb n\'a pas de données binaires');
+  const srgb = c => { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; };
+  const images = (doc.images || []).map((im, i) => {
+    if (im.bufferView === undefined) return -1;
+    const nom = 'glb:' + cle + '#' + i, v = vue(im.bufferView);
+    if (!(nom in TEX3D.cases)) { TEX3D.tuile(nom); TEX3D.charger(nom, URL.createObjectURL(new Blob([bin.slice(v.o, v.o + v.l)], {type: im.mimeType || 'image/png'}))); }
+    return TEX3D.cases[nom];
+  });
+  const T = [];
+  const prim = (p, m) => {
+    if ((p.mode ?? 4) !== 4) return;
+    const at = p.attributes, P = acces(at.POSITION), I = p.indices !== undefined ? acces(p.indices) : P.map((_, i) => i);
+    const C = at.COLOR_0 !== undefined ? acces(at.COLOR_0) : null, mat = (doc.materials || [])[p.material] || {}, pbr = mat.pbrMetallicRoughness || {};
+    const base = pbr.baseColorFactor || [1, 1, 1, 1], bt = pbr.baseColorTexture;
+    const tx = bt ? images[(doc.textures || [])[bt.index]?.source] ?? -1 : -1;
+    const U = tx >= 0 && at['TEXCOORD_' + (bt.texCoord || 0)] !== undefined ? acces(at['TEXCOORD_' + (bt.texCoord || 0)]) : null;
+    for (let i = 0; i + 2 < I.length; i += 3) {
+      const id = [I[i], I[i + 1], I[i + 2]], q = id.map(j => pt(m, P[j]));
+      const col = [0, 1, 2].map(c => srgb((C ? C[id[0]][c] : 1) * base[c]));
+      T.push([q[0], q[1], q[2], col, U ? [U[id[0]][0], U[id[0]][1], U[id[1]][0], U[id[1]][1], U[id[2]][0], U[id[2]][1]] : null, U ? tx : -1]);
+    }
+  };
+  const quat = (q, s, t) => { const [x, y, z, w] = q;
+    return [(1 - 2 * (y * y + z * z)) * s[0], 2 * (x * y + z * w) * s[0], 2 * (x * z - y * w) * s[0], 0,
+            2 * (x * y - z * w) * s[1], (1 - 2 * (x * x + z * z)) * s[1], 2 * (y * z + x * w) * s[1], 0,
+            2 * (x * z + y * w) * s[2], 2 * (y * z - x * w) * s[2], (1 - 2 * (x * x + y * y)) * s[2], 0, t[0], t[1], t[2], 1]; };
+  const noeud = (i, parent, prof) => {
+    const n = doc.nodes[i]; if (!n || prof > 32) return;
+    const m = mmul(parent, n.matrix || quat(n.rotation || [0, 0, 0, 1], n.scale || [1, 1, 1], n.translation || [0, 0, 0]));
+    if (n.mesh !== undefined) for (const p of doc.meshes[n.mesh].primitives) prim(p, n.skin !== undefined ? ident() : m);
+    for (const c of n.children || []) noeud(c, m, prof + 1);
+  };
+  const sc = (doc.scenes || [])[doc.scene || 0];
+  if (sc) for (const r of sc.nodes || []) noeud(r, ident(), 0); else if (doc.meshes) for (const p of doc.meshes[0].primitives) prim(p, ident());
+  if (!T.length) throw new Error('aucun triangle dans ce .glb');
+  return T;
+}
+// les .glb déjà lus (chemin → triangles), pour ne pas les relire à chaque image
+const GLB3D = {};
+async function glbCharger(chemin) {
+  if (!GLB3D[chemin]) GLB3D[chemin] = fetch('/' + chemin + '?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('fichier absent'); return r.arrayBuffer(); }).then(b => glbTriangles(b, chemin));
+  return GLB3D[chemin];
 }

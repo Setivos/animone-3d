@@ -63,6 +63,13 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `tourner`, `varier`, formes comme les meubles), `decorJSON` / `decorJSONDessiner` (decors.h ; appelés par `decorPiece` de carte.h et
   `decorNom`) ; export `ANIMONE3D_DECORS_EXPORT` (hook `CREC` de rendu.h qui note cBoite/cTronc/cSphere) ; `/api/admin/decors|decor|
   decor_ecrire|decor_nouveau|decor_supprimer|decor_remettre`. `aligner` (barrière : tournée selon ses voisins, `estDecor`), `surleau`. Variantes `<nom>@lucioles` / `<nom>@foret` (`decorJSONIci`), bâtiments (`maison`, `batiment` : `estBatiment`), forme `prisme` (`cPrisme`) ; `decorEssai` dessine un nom comme sur une carte (export, étape 63). Même page que les meubles (`MB.genre`).
+- Textures (demande de steve, 2026-12-14) : `contenu/textures/<nom>.png` (`tools/textures_depart.py`), « texture » / « rep » d'une forme
+  (`texForme` / `texFin` de `source/textures.h` autour des formes : meubleFormes, apFormes, construireModele) ; atlas `TEX_ATLAS`
+  2048² en cases de 128 (`texTuile`, `texTuilePNG` pour les images des .glb) ; sommet = `VF` 13 flottants (u, v, case en 10-12),
+  `VFOS` 21 avec les os ; `CTEX` / `CREP` / `cPointT`, UV en mètres dans cBoite/cTronc/cSphere/cPrisme. Admin : `serveur/textures3d.js`
+  (page Textures, `texChamp` / `texBrancher` dans les fiches), `TEX3D` / `apProgramme` / `glbTriangles` de formes3d.js, `/api/admin/textures`.
+  « glb » d'un meuble ou décor (`glbAjouter`, decors.h ; bouton « Importer un .glb » de meubles3d.js, `glb_propre` de serveur3d.py).
+  Étape 71 du scénario (`tools/glb_essai.py`, posé sur le « NAS » par test_pc.sh).
 - Atelier 3D (choix de steve, 2026-12-14 : réécrit pour la 3D, pas une copie de l'atelier 2D) : `http://<nas>:8886/atelier`,
   pages dans `serveur/atelier3d/` (copiées par build.yml), même mot de passe que `/admin`. `/api/admin/atelier/*` de serveur3d.py :
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`

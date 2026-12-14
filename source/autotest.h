@@ -1849,6 +1849,48 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 1 && AT.t > .4f) { capture("76-visage"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { MN.page = PG_AUCUNE; P = garde; heureForcee = -1; ATH.phase = 0; suivante(); }
         break; }
+    case 71: { /* les textures (admin → Modèles 3D → Textures, demande de steve) : l'atlas, les formes texturées, les .glb importés */
+        if (ATH.phase == 0) {
+            int bois = texTuile("bois"), brique = texTuile("brique");
+            verifier(bois >= 0 && brique >= 0 && bois != brique && texTuile("bois") == bois, "textures/bois.png et brique.png : une case de l'atlas chacune");
+            verifier(texTuile("texture-qui-n-existe-pas") < 0, "une texture absente : pas de case (la forme garde sa couleur)");
+            cJSON *m = cJSON_Parse("{\"formes\":[{\"forme\":\"boite\",\"pos\":[0,0.5,0],\"taille\":[0.5,0.5,0.5],\"couleur\":\"#ffffff\",\"texture\":\"bois\",\"rep\":2},"
+                                   "{\"forme\":\"sphere\",\"pos\":[0,1.5,0],\"taille\":[0.2,0.2,0.2],\"couleur\":\"#ff0000\"}]}");
+            Constr c = {0}; MB = m4id(); meubleFormes(&c, m); cJSON_Delete(m);
+            int texOk = 1, sansOk = 1; float umax = 0;
+            for (int k = 0; k < c.n; k++) { float *d = c.v + (size_t)k * VF;
+                if (d[1] < 1.1f) { if ((int)d[12] != bois) texOk = 0; umax = fmaxf(umax, d[10]); } else if (d[12] > -.5f) sansOk = 0; }
+            verifier(c.n == 36 + 8 * 5 * 2 * 3 - 8 * 2 * 3 && texOk && fabsf(umax - 2) < 1e-3f, "une boîte en bois : texture sur chaque sommet, répétée 2 fois par mètre");
+            verifier(sansOk && CTEX < -.5f, "la forme suivante, sans texture, reste en couleur");
+            free(c.v);
+            Constr g = {0}; char gl[64]; snprintf(gl, sizeof gl, "animones3d/%s.glb", ESP[0].id);
+            verifier(glbAjouter(&g, gl, m4trans(v3(3, 0, 3))) > 0 && g.n > 0 && g.v[0] > 2, "un modèle .glb ajouté comme décor (placé, tourné)");
+            free(g.v);
+            /* un .glb exporté de Blender (tools/glb_essai.py, posé sur le « NAS » par test_pc.sh) : nœud tourné, image dans le .glb */
+            int nasAvant = CONTENU_NAS; CONTENU_NAS = 1; Constr b = {0};
+            int tb = glbAjouter(&b, "decors3d/essai-blender.glb", m4id()); CONTENU_NAS = nasAvant;
+            if (tb > 0) {
+                float ymin = 1e9f, ymax = -1e9f; int tx = 1;
+                for (int k = 0; k < b.n; k++) { float *d = b.v + (size_t)k * VF; ymin = fminf(ymin, d[1]); ymax = fmaxf(ymax, d[1]); if (d[12] < 0) tx = 0; }
+                verifier(tb == 12 && fabsf(ymin) < 1e-3f && fabsf(ymax - 1.2f) < 1e-3f && tx, "un .glb de Blender : 12 triangles, nœud agrandi (1,2 m de haut), texture de son image");
+            } else verifier(0, "un .glb de Blender : decors3d/essai-blender.glb lu (tools/test_pc.sh le prépare)");
+            free(b.v);
+            size_t n = 0; unsigned char *png = (unsigned char *)lireContenu("textures/tuiles.png", &n);
+            int t = png ? texTuilePNG("essai.glb#0", png, n) : -1; free(png);
+            verifier(t >= 0 && t != bois && texTuilePNG("essai.glb#0", NULL, 0) == t, "une image dans un .glb : rangée dans l'atlas une seule fois");
+            /* la maison de Bourg-Trèfle en briques et en tuiles (ce que ferait la page d'admin) */
+            cJSON *d; cJSON_ArrayForEach(d, cJSON_GetObjectItem(decorJSON("arbre") ? DECORS_J : NULL, "decors")) if (!strcmp(jstr(d, "nom", ""), "maison")) {
+                int i = 0; cJSON *f; cJSON_ArrayForEach(f, cJSON_GetObjectItem(d, "formes")) {
+                    if (i == 1) cJSON_AddStringToObject(f, "texture", "brique");
+                    if (i == 10) { cJSON_AddStringToObject(f, "texture", "tuiles"); cJSON_ReplaceItemInObject(f, "couleur", cJSON_CreateString("#ffffff")); }
+                    i++; } }
+            heureForcee = 14; M.infoT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 7.8f);
+            M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("77-textures"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+            ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
