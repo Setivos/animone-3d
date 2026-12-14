@@ -1143,6 +1143,8 @@ def decor_ecrire(d):
             n['surleau'] = True
         if d.get('aligner', x.get('aligner')):
             n['aligner'] = True
+        if d.get('traversable', x.get('traversable')):      # on passe au travers (sinon on bute contre ses formes)
+            n['traversable'] = True
         v = round(_nombre(d.get('varier'), 0, 0.5, 0), 3)
         if v:
             n['varier'] = v
@@ -1165,7 +1167,7 @@ def decor_nouveau(d):
         base = next((x for x in f['decors'] if x.get('nom') == d.get('depuis')), None)
         x = {'nom': nom, 'titre': str(d.get('titre') or nom).strip()[:40]}
         if base:
-            for k in ('tourner', 'varier', 'surleau', 'aligner'):
+            for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable'):
                 if base.get(k):
                     x[k] = base[k]
         x['formes'] = meuble_formes_propres(json.loads(json.dumps(base['formes'])) if base else

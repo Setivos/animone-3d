@@ -670,6 +670,7 @@ static int decorsExporter(const char *chemin) {
         if (varie) { cJSON_AddTrueToObject(d, "tourner"); cJSON_AddNumberToObject(d, "varier", .15); }
         if (!strcmp(nom, "nenuphar") || !strcmp(nom, "lotus")) cJSON_AddTrueToObject(d, "surleau");
         if (!strcmp(nom, "barriere")) cJSON_AddTrueToObject(d, "aligner");
+        if (!strncmp(nom, "fleurs-", 7) || !strncmp(nom, "champignons", 11) || !strcmp(nom, "nenuphar") || !strncmp(nom, "herbes", 6) || !strncmp(nom, "hautes-herbes", 13)) cJSON_AddTrueToObject(d, "traversable");
         cJSON_AddItemToObject(d, "formes", f[0]); cJSON_AddItemToArray(L, d); n++;
     }
     DECORS_C = 0;

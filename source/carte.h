@@ -182,6 +182,8 @@ static int solEau(char c);
 /* la hauteur d'une case : 0 = un creux (eau), 1 = le sol, puis un cran de 30 cm par chiffre (2 = 30 cm … 9 = 2,40 m).
    Un cran se monte en marchant (PAS_MAX de physique.h) ; deux crans d'un coup font une falaise. */
 #define NIV_CRAN 0.3f
+/* les empreintes des décors de chaque case (COLF de rendu.h) : C.bloque = 3 → le joueur ne bute que contre elles (physique.h) */
+static unsigned short COLDEB[CARTE_MAX][CARTE_MAX]; static unsigned char COLNB[CARTE_MAX][CARTE_MAX];
 static float hauteurNiv(int n) { return n <= 0 ? -0.35f : (n > 9 ? 8 : n - 1) * NIV_CRAN; }
 static float hauteurSol(float x, float z) {
     int tx = (int)floorf(x), tz = (int)floorf(z);
@@ -411,6 +413,8 @@ static int carteCharger(const char *id) {
         }
     }
     static char types[CARTE_MAX][CARTE_MAX][24]; memset(types, 0, sizeof types);
+    static unsigned char bloqDecor[CARTE_MAX][CARTE_MAX]; memset(bloqDecor, 0, sizeof bloqDecor);
+    NCOLF = 0; memset(COLDEB, 0, sizeof COLDEB); memset(COLNB, 0, sizeof COLNB);
     static float angles[CARTE_MAX][CARTE_MAX]; for (int y = 0; y < CARTE_MAX; y++) for (int x = 0; x < CARTE_MAX; x++) angles[y][x] = DECOR_SANS_ANGLE;
     cJSON *o;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decor")) {
@@ -418,19 +422,33 @@ static int carteCharger(const char *id) {
         if (x < 0 || y < 0 || x >= C.L || y >= C.H) continue;
         snprintf(types[y][x], 24, "%s", t);
         if (cJSON_IsNumber(cJSON_GetObjectItem(o, "angle"))) angles[y][x] = (float)jnum(o, "angle", 0) * PI / 180;   /* tourné dans l'atelier */
+        int avant = C.bloque[y][x];
         cJSON *f = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "decors"), t);   /* les propriétés des tuiles d'Animone 2D */
         if (f) {
             if (jnum(f, "herbe", 0)) C.herbe[y][x] = jnum(f, "rare", 0) ? 2 : 1;      /* 2 : les hautes herbes rares */
             if (jnum(f, "bloque", 0)) C.bloque[y][x] = 1;
         } else if (!strcmp(t, "herbes") || !strncmp(t, "hautes-herbes", 13)) C.herbe[y][x] = 1;
         else if (strncmp(t, "fleurs-", 7) && strcmp(t, "champignons") && strcmp(t, "nenuphar")) C.bloque[y][x] = 1;
+        {   /* « traversable » : sur l'objet de la carte (atelier), sinon sur le modèle (decors3d.json) ; sinon les règles ci-dessus */
+            cJSON *tr = cJSON_GetObjectItem(o, "traversable"); cJSON *dj = decorJSONIci(t, x, y);
+            if (!cJSON_IsBool(tr) && dj) tr = cJSON_GetObjectItem(dj, "traversable");
+            if (cJSON_IsTrue(tr)) C.bloque[y][x] = (unsigned char)avant;
+            else if (cJSON_IsFalse(tr) && !avant) C.bloque[y][x] = 1;
+        }
+        bloqDecor[y][x] = !avant && C.bloque[y][x] == 1;      /* bloqué par ce décor seulement : ses formes diront où (COLF) */
         if (!strncmp(t, "arbre", 5) || !strcmp(t, "cerisier") || !strcmp(t, "saule") || !strcmp(t, "palmier") || !strcmp(t, "bambou")) C.haut[y][x] = 40;
         else if (!strncmp(t, "sapin", 5) || !strcmp(t, "statue") || !strcmp(t, "colonne")) C.haut[y][x] = 45;
         else if (C.bloque[y][x]) C.haut[y][x] = 8;
     }
     if (C.maison) maisonStyleCarte();      /* la maison : le sol et les murs choisis (maison.h) */
     Constr cd = {0};
-    for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) { DECOR_ANGLE = angles[y][x]; decorPiece(&cd, types[y][x], x, y, types); }
+    for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) {
+        DECOR_ANGLE = angles[y][x];
+        COL_NOTE = bloqDecor[y][x]; COL_K0 = NCOLF; COL_SOL = hauteurSol(x + .5f, y + .5f);     /* les formes notent leur empreinte (rendu.h) */
+        decorPiece(&cd, types[y][x], x, y, types);
+        COL_NOTE = 0;
+        if (NCOLF > COL_K0) { COLDEB[y][x] = (unsigned short)COL_K0; COLNB[y][x] = (unsigned char)(NCOLF - COL_K0 > 255 ? 255 : NCOLF - COL_K0); C.bloque[y][x] = 3; }
+    }
     DECOR_ANGLE = DECOR_SANS_ANGLE;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);

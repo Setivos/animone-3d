@@ -465,6 +465,10 @@ partie, au hasard ou de départ ; écrite dans `pnj3d.json` avec la carte). Un h
 joueur de cartes (`cartesEstJoueur`). Étape 69 du scénario.
 Les décors dessinés par le code (pas dans `decors3d.json`) et les objets posés (coffres, obstacles, sources…) se tournent aussi.
 
+**Collisions** : le joueur bute contre les formes du modèle (le poteau d'un lampadaire, le tronc d'un arbre, les planches d'une
+barrière), tournées avec lui, et non plus contre toute la case. « Traversable » (Modèles 3D → Décors, ou par objet dans l'éditeur
+de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars le sont déjà.
+
 ### Éditeur des modèles 3D (page d'admin du NAS)
 
 Onglet **Modèles 3D** de `http://<nas>:8886/admin` : choisir un Animone, changer ses formes (forme, place, taille, rotation, couleur,

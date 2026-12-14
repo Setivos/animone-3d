@@ -80,11 +80,57 @@ static void cPoint(Constr *c, V3 p, V3 nrm, V3 col, float lum) {
 /* l'export des décors en formes simples (decors.h, ANIMONE3D_DECORS_EXPORT) : cBoite, cTronc, cSphere sont notées au lieu
    d'être dessinées ; un triangle posé à la main (cTri, cQuad) ne peut pas l'être : CREC_AUTRE le compte */
 static void (*CREC)(const char *forme, M4 m, float rb, float rt, V3 col, float lum, int seg, int lat); static int CREC_AUTRE;
-/* tourner autour de l'axe vertical passant par p les sommets ajoutés depuis n0 (positions et normales) */
+/* ---------------------------------------------------------------- collisions à la forme des modèles (demande de steve, 2026-12-14)
+   Pendant qu'on construit un décor (carteCharger : COL_NOTE), chaque forme simple (boîte, cylindre, sphère, prisme) qui touche la
+   hauteur du corps (COL_BAS à COL_HAUT au-dessus du sol de la case) laisse son empreinte au sol : une boîte tournée, ou un cercle.
+   physique.h fait buter le joueur contre ces empreintes au lieu de toute la case (lampadaire : on tourne autour du poteau). */
+typedef struct { float cx, cz, ux, uz, ex, ez; int rond; } ColForme;   /* centre, axe 1 (ux, uz) ; demi-tailles ; rond : cercle de rayon ex */
+#define COL_MAX 8000
+#define COL_BAS .12f
+#define COL_HAUT .8f
+static ColForme COLF[COL_MAX]; static int NCOLF, COL_NOTE, COL_K0; static float COL_SOL;
+static void colNoterPoints(const V3 *q, int n, V3 c, V3 u, int rond) {
+    if (!COL_NOTE || NCOLF >= COL_MAX || n <= 0) return;
+    float y0 = q[0].y, y1 = q[0].y; for (int i = 1; i < n; i++) { y0 = fminf(y0, q[i].y); y1 = fmaxf(y1, q[i].y); }
+    if (y1 < COL_SOL + COL_BAS || y0 > COL_SOL + COL_HAUT) return;      /* un tapis, un feuillage au-dessus de la tête : on passe */
+    float ul = sqrtf(u.x * u.x + u.z * u.z); if (ul < 1e-4f) { u = v3(1, 0, 0); ul = 1; }
+    float ux = u.x / ul, uz = u.z / ul, vx = -uz, vz = ux, a0 = 1e9f, a1 = -1e9f, b0 = 1e9f, b1 = -1e9f;
+    for (int i = 0; i < n; i++) { float dx = q[i].x - c.x, dz = q[i].z - c.z, a = dx * ux + dz * uz, b = dx * vx + dz * vz;
+        a0 = fminf(a0, a); a1 = fmaxf(a1, a); b0 = fminf(b0, b); b1 = fmaxf(b1, b); }
+    ColForme *f = &COLF[NCOLF++];
+    float am = (a0 + a1) / 2, bm = (b0 + b1) / 2;
+    f->cx = c.x + ux * am + vx * bm; f->cz = c.z + uz * am + vz * bm; f->ux = ux; f->uz = uz;
+    f->ex = fmaxf((a1 - a0) / 2, .03f); f->ez = fmaxf((b1 - b0) / 2, .03f);
+    f->rond = rond && fabsf(f->ex - f->ez) < .2f * fmaxf(f->ex, f->ez); if (f->rond) f->ex = f->ez = fmaxf(f->ex, f->ez);
+}
+static void colNoter(M4 m, float rx, float ry, int rond) {      /* une forme d'unité (±rx, ±ry, ±rx) posée par m ; rond = 2 : une sphère */
+    if (!COL_NOTE) return;
+    if (rond == 2) {        /* une sphère : sa coupe à la hauteur du corps (un feuillage haut ne déborde pas sur les cases voisines) */
+        V3 c = m4point(m, v3(0, 0, 0)); float r = vlen(vsub(m4point(m, v3(0, 1, 0)), c)), bas = COL_SOL + COL_BAS, haut = COL_SOL + COL_HAUT;
+        if (r < 1e-4f || c.y - r > haut || c.y + r < bas) return;
+        float k = c.y > haut ? (c.y - haut) / r : c.y < bas ? (bas - c.y) / r : 0; rx *= sqrtf(fmaxf(0, 1 - k * k));
+        if (rx < .05f) return;
+    }
+    V3 q[8]; for (int i = 0; i < 8; i++) q[i] = m4point(m, v3(i & 1 ? rx : -rx, i & 2 ? ry : -ry, i & 4 ? rx : -rx));
+    V3 c = m4point(m, v3(0, 0, 0)); colNoterPoints(q, 8, c, vsub(m4point(m, v3(1, 0, 0)), c), rond);
+}
+/* pour un modèle fait de sommets (un .glb…) : une boîte qui les contient (xyz : 3 flottants par sommet, en coordonnées du monde) */
+static void colNoterSommets(const float *xyz, int n, V3 p) {
+    if (!COL_NOTE || n <= 0) return;
+    float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f, z0 = 1e9f, z1 = -1e9f;
+    for (int i = 0; i < n; i++) { const float *d = xyz + i * 3; float y = d[1];
+        if (y < COL_SOL + COL_BAS - .05f || y > COL_SOL + COL_HAUT + .05f) continue;    /* seulement ce qui est à hauteur du corps */
+        x0 = fminf(x0, d[0]); x1 = fmaxf(x1, d[0]); y0 = fminf(y0, y); y1 = fmaxf(y1, y); z0 = fminf(z0, d[2]); z1 = fmaxf(z1, d[2]); }
+    if (x0 > x1) return;
+    V3 q[2] = {v3(x0, y0, z0), v3(x1, y1, z1)}; colNoterPoints(q, 2, p, v3(1, 0, 0), 0);
+}
+/* tourner autour de l'axe vertical passant par p les sommets ajoutés depuis n0 (positions et normales), et les empreintes notées */
 static void cTourner(Constr *c, int n0, V3 p, float a) {
     float s = sinf(a), k = cosf(a);
     for (int i = n0; i < c->n; i++) { float *d = c->v + i * 10, x = d[0] - p.x, z = d[2] - p.z, nx = d[3], nz = d[5];
         d[0] = p.x + x * k + z * s; d[2] = p.z - x * s + z * k; d[3] = nx * k + nz * s; d[5] = -nx * s + nz * k; }
+    if (COL_NOTE) for (int i = COL_K0; i < NCOLF; i++) { ColForme *f = &COLF[i]; float x = f->cx - p.x, z = f->cz - p.z, ux = f->ux, uz = f->uz;
+        f->cx = p.x + x * k + z * s; f->cz = p.z - x * s + z * k; f->ux = ux * k + uz * s; f->uz = -ux * s + uz * k; }
 }
 static void cTri(Constr *c, V3 a, V3 b, V3 d, V3 col, float lum) {
     if (CREC) { CREC_AUTRE++; return; }
@@ -95,6 +141,7 @@ static void cQuad(Constr *c, V3 a, V3 b, V3 d, V3 e, V3 col, float lum) { cTri(c
 
 /* formes de base, déformées par une matrice (position, rotation, taille) */
 static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
+    colNoter(m, 1, 1, 2);
     if (CREC) { CREC("sphere", m, 1, 1, col, lum, lon, lat); return; }
     for (int j = 0; j < lat; j++) for (int i = 0; i < lon; i++) {
         float t0 = PI * j / lat, t1 = PI * (j + 1) / lat, p0 = 2 * PI * i / lon, p1 = 2 * PI * (i + 1) / lon;
@@ -107,6 +154,7 @@ static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
 }
 /* tronc de cône : rayon rb en bas (y = -0.5), rt en haut (y = 0.5) */
 static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int seg) {
+    colNoter(m, fmaxf(rb, rt), .5f, 1);
     if (CREC) { CREC("cylindre", m, rb, rt, col, lum, seg, 0); return; }
     for (int i = 0; i < seg; i++) {
         float a0 = 2 * PI * i / seg, a1 = 2 * PI * (i + 1) / seg;
@@ -119,6 +167,7 @@ static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int s
     }
 }
 static void cBoite(Constr *c, M4 m, V3 col, float lum) {
+    colNoter(m, 1, 1, 0);
     if (CREC) { CREC("boite", m, 1, 1, col, lum, 0, 0); return; }
     V3 p[8]; for (int i = 0; i < 8; i++) p[i] = m4point(m, v3(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1));
     cQuad(c, p[4], p[5], p[7], p[6], col, lum); cQuad(c, p[1], p[0], p[2], p[3], col, lum);   /* avant, arrière */
@@ -127,6 +176,7 @@ static void cBoite(Constr *c, M4 m, V3 col, float lum) {
 }
 /* prisme (toit, tente) : arête en haut (y = 1) le long de z, base de x = −1 à 1 en y = −1, de z = −1 à 1 */
 static void cPrisme(Constr *c, M4 m, V3 col, float lum) {
+    colNoter(m, 1, 1, 0);
     if (CREC) { CREC("prisme", m, 1, 1, col, lum, 0, 0); return; }
     V3 a = m4point(m, v3(-1, -1, 1)), b = m4point(m, v3(1, -1, 1)), h = m4point(m, v3(0, 1, 1));
     V3 a2 = m4point(m, v3(-1, -1, -1)), b2 = m4point(m, v3(1, -1, -1)), h2 = m4point(m, v3(0, 1, -1));

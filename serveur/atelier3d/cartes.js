@@ -287,6 +287,7 @@ PAGES.cartes = async z => {
     const o = C()[choix.l][choix.i];
     zFiche.append(el('h3', {style: 'margin:.2em 0'}, {habitants: 'Habitant', passages: 'Passage', decor: 'Décor', maisons: 'Bâtiment', entrees: 'Entrée'}[choix.l] + ' (' + o.x + ', ' + o.y + ')'),
       ['decor', 'maisons', 'habitants'].includes(choix.l) ? ficheTourner(o) : '',
+      choix.l === 'decor' ? ficheTraversable(o) : '',
       choix.l === 'habitants' ? ficheHabitant(o) : '',
       el('details', {open: choix.l !== 'habitants'}, el('summary', {class: 'aide', style: 'cursor:pointer'}, 'Tous les champs'),
       objet(o, {change: () => { ch(); dessiner(); }, redessiner: fiche}, 0)),
@@ -307,6 +308,14 @@ PAGES.cartes = async z => {
       el('button', {class: 'b gris petit', title: 'Touche R', onclick: () => tourner(o, -1)}, '↺'), el('button', {class: 'b gris petit', title: 'Touche Maj + R', onclick: () => tourner(o, 1)}, '↻'),
       typeof o.angle === 'number' ? el('button', {class: 'b gris petit', onclick: () => { memo(); delete o.angle; ch(); dessiner(); fiche(); }}, 'Sens de départ') : '',
       el('span', {class: 'aide'}, choix.l === 'maisons' ? 'quart de tour' : '45° par clic'));
+  }
+  // ---------------------------------------------------------------- un décor qu'on traverse ou non (« traversable » ; sinon celui du modèle)
+  function ficheTraversable(o) {
+    const v = o.traversable === true ? 'oui' : o.traversable === false ? 'non' : '';
+    return el('div', {class: 'outils'}, el('b', {}, 'Traversable : '),
+      el('select', {onchange: e => { memo(); if (e.target.value === 'oui') o.traversable = true; else if (e.target.value === 'non') o.traversable = false; else delete o.traversable; ch(); fiche(); }},
+        ...[['', 'comme le modèle (Modèles 3D)'], ['oui', 'oui, on passe au travers'], ['non', 'non, on bute contre lui']].map(([k, t]) => el('option', {value: k, selected: k === v}, t))),
+      el('span', {class: 'aide'}, 'Sinon, le joueur bute contre ses formes (on tourne autour d\'un lampadaire).'));
   }
   // ---------------------------------------------------------------- un habitant : son type, ce qu'il fait, sa tenue
   function ficheHabitant(h) {

@@ -10,8 +10,27 @@
 static int PHYS_EAU = 0;      /* 1 : on surfe, l'eau (bloque = 2) se traverse */
 static int caseMur(int x, int z, float h) {
     if (x < 0 || z < 0 || x >= C.L || z >= C.H) return 1;
+    if (C.bloque[z][x] == 3) return hauteurNiv(C.niv[z][x]) - h > PAS_MAX;    /* un décor : seules ses formes bloquent (physRepousser) */
     if (C.bloque[z][x]) return !(PHYS_EAU && C.bloque[z][x] == 2);
     return hauteurNiv(C.niv[z][x]) - h > PAS_MAX;
+}
+/* pousse le cercle (x, z, r) hors d'une empreinte (boîte tournée ou cercle) ; renvoie 1 s'il l'a touchée */
+static int physForme(const ColForme *f, float *x, float *z, float r) {
+    float dx = *x - f->cx, dz = *z - f->cz;
+    if (f->rond) {
+        float d2 = dx * dx + dz * dz, rr = r + f->ex; if (d2 >= rr * rr) return 0;
+        if (d2 < 1e-8f) { *x += rr; return 1; }
+        float d = sqrtf(d2), k = (rr - d) / d; *x += dx * k; *z += dz * k; return 1;
+    }
+    float vx = -f->uz, vz = f->ux, a = dx * f->ux + dz * f->uz, b = dx * vx + dz * vz;     /* dans le repère de la boîte */
+    float pa = clampf(a, -f->ex, f->ex), pb = clampf(b, -f->ez, f->ez), ea = a - pa, eb = b - pb, d2 = ea * ea + eb * eb;
+    if (d2 >= r * r) return 0;
+    if (d2 > 1e-8f) { float d = sqrtf(d2), k = (r - d) / d; a += ea * k; b += eb * k; }
+    else {      /* le centre est dans la boîte : on sort par le côté le plus proche */
+        float ga = f->ex - fabsf(a), gb = f->ez - fabsf(b);
+        if (ga < gb) a = (a < 0 ? -1 : 1) * (f->ex + r); else b = (b < 0 ? -1 : 1) * (f->ez + r);
+    }
+    *x = f->cx + a * f->ux + b * vx; *z = f->cz + a * f->uz + b * vz; return 1;
 }
 /* pousse le cercle (x, z, r) hors des cases-murs autour et des habitants ; renvoie 1 s'il a touché quelque chose */
 static int physRepousser(float *x, float *z, float r, float h) {
@@ -31,6 +50,11 @@ static int physRepousser(float *x, float *z, float r, float h) {
                     if (m == g) *x = cx - r; else if (m == dr) *x = cx + 1 + r; else if (m == b) *z = cz - r; else *z = cz + 1 + r;
                 }
                 bouge = touche = 1;
+            }
+        for (int cz = (int)floorf(*z - r) - 1; cz <= (int)floorf(*z + r) + 1; cz++)       /* les formes des décors (rendu.h : COLF) */
+            for (int cx = (int)floorf(*x - r) - 1; cx <= (int)floorf(*x + r) + 1; cx++) {
+                if (cx < 0 || cz < 0 || cx >= C.L || cz >= C.H || C.bloque[cz][cx] != 3) continue;
+                for (int k = COLDEB[cz][cx]; k < COLDEB[cz][cx] + COLNB[cz][cx]; k++) if (physForme(&COLF[k], x, z, r)) bouge = touche = 1;
             }
         for (int i = 0; i < C.npnj; i++) {
             int so = C.pnj[i].sorte;      /* une barrière fermée, un obstacle, un rocher bloquent leur case (histoire.h) ; messages, scènes et lumières ne se voient pas */
