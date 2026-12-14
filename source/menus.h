@@ -225,6 +225,7 @@ static void listeZone(float *x, float *y, float *w, float *h); static void retou
 static int lignesVues(void); static float dxEcart(void); static void dexCase(int k, float *x, float *y, float *w, float *h);
 #define LIGNES_VUES lignesVues()
 static void menuPrincipalMaj(void); static void menuPrincipalDessiner(void); static void menuRemettre(void); static void equipeToucher(void);
+static void sacOngletsMaj(void); static void sacDessiner(void); static void sacOnglet(int c);
 static void equipeDessiner(void); static void ficheGrandDessiner(void); static void dexDessiner(void); static void badgesDessiner(void); static void menuMessage(void);
 #define DEX_COLONNES 5
 static void voyager(const char *id) {
@@ -245,7 +246,7 @@ static void albumOuvrir(void);   /* album.h */
 static void menuChoisir(int quoi) {
     switch (quoi) {
     case MN_EQUIPE: compter("ouvrir-equipe", 1); pageOuvrir(PG_EQUIPE); break;     /* les compteurs : pour les tutoriels (tutos.h) */
-    case MN_SAC: compter("ouvrir-sac", 1); pageOuvrir(PG_SAC); break;
+    case MN_SAC: compter("ouvrir-sac", 1); pageOuvrir(PG_SAC); sacOnglet(0); break;
     case MN_DEX: compter("ouvrir-pedia", 1); pageOuvrir(PG_DEX); break;
     case MN_CARNET: compter("ouvrir-carnet", 1); MN.page = PG_AUCUNE; carnetOuvrir(); break;
     case MN_CARTE: compter("ouvrir-carte", 1); carteMondeOuvrir(); break;
@@ -283,6 +284,7 @@ static void menusMaj(float dt) {
         static const int PS[3] = {PG_SUCCES, PG_TITRES, PG_SAISON}; int k = MN.page == PG_SUCCES ? 0 : MN.page == PG_TITRES ? 1 : 2;
         pageOuvrir(PS[(k + (IN.rb ? 1 : 2)) % 3]); return; }
     if (MN.page == PG_EQUIPE) equipeToucher();
+    sacOngletsMaj();                                 /* le sac : ses poches (menus2d.h) */
     int n = pageLignes(), retour = IN.b || IN.menu;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
     if (TACTILE && MN.page != PG_CARTE) { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); if (touche(rx, ry, rw, rh)) { retour = 1; IN.tap = 0; } }
@@ -456,6 +458,7 @@ static void menusDessiner(void) {
     case PG_FICHE: ficheGrandDessiner(); break;
     case PG_BADGES: badgesDessiner(); break;
     case PG_SAC: {
+        if (MN.cible < 0) { sacDessiner(); break; }      /* le sac et ses poches, comme Animone 2D (menus2d.h) */
         cadre(MN.cible >= 0 ? "Sur quel Animone ?" : "Sac");
         int n = pageLignes();
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {

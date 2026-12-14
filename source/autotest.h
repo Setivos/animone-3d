@@ -934,7 +934,13 @@ static int autotestMaj(float dt) {
             for (int i = 0; i < sacLignes(); i++) if (!strcmp(sacId(i), "baie-douce")) MN.sel = i;
             ATH.phase = 1; AT.t = 0; break;
         }
-        if (ATH.phase == 1 && AT.t > 0.3f) { capture("32-sac"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > 0.3f) { capture("32-sac"); IN.rb = 1; ATH.phase = 12; AT.t = 0; break; }      /* R : la poche suivante (Soins) */
+        if (ATH.phase == 12 && AT.t > 0.3f) {
+            int l[72], n = sacListe(l), ok = n > 0; for (int i = 0; i < n; i++) ok &= sacCatDe(l[i]) == 1;
+            verifier(sacCat == 1 && ok && sacCatDe(MN.sel) == 1, "le sac : la poche Soins ne montre que les soins (comme Animone 2D)");
+            capture("32b-sac-soins");
+            for (int i = 0; i < n; i++) if (!strcmp(sacId(l[i]), "baie-douce")) MN.sel = l[i];
+            ATH.phase = 11; AT.t = 0; break; }
         if (ATH.phase == 11 && AT.t > 0.1f) { IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > 0.2f) { verifier(MN.cible >= 0, "choisir l'Animone à soigner"); MN.sel = 0; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3 && AT.t > 0.2f) {

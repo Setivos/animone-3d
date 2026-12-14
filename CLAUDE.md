@@ -155,6 +155,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Menus en jeu (steve, 2026-12-14 : « reprend l'interface des menus d'Animone 2D ») : `source/menus2d.h` (après options3d.h) dessine
   sur la toile d'ecran2d.h le menu d'Animone 2D (barre `MENU_BARRE` + tiroir `menuOngletListe`, MN.sel = une ligne de `menuListe`),
   et les pièces communes des pages (`cadre`, `ligneListe`, `listeZone`, `dxEcart`, `monDetail`) ; la logique reste dans menus.h.
+  Sac : poches `SAC_CATS` (`sacCat`, `sacCatDe`, `sacOngletsMaj` ; MN.sel reste la ligne du sac), capture `32b-sac-soins`.
   `ecran2d.h` a le thème (`theme.json`) et l'habillage pixel art (`duel/habillage-ui.png`) d'Animone 2D, copiés par `copier_histoire.py`.
   PG_VIE n'est plus une page : `menuDepuisVie` renvoie au menu ; Saison et Titres : L/R depuis Succès ; NG+ dans les options.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la

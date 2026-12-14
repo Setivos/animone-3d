@@ -386,3 +386,87 @@ static void carnetDessiner2D(void) {
     if (!touchMode) text("Haut, bas : une autre quête    B : fermer", W / 2.f, DH - 18, 16, DOUX2, 1, 0, INK);
 }
 static void carnetToile(float x, float y, float *tx, float *ty) { e2Toile(); *tx = TXv(x); *ty = TYv(y); }
+
+/* ---------------------------------------------------------------- le sac et ses poches (bagPickDraw d'Animone 2D) :
+   des onglets Tout, Soins, Bulles, Divers, Jardin, Maison, Trésors (L / R, gauche / droite, ou au doigt), 5 lignes qui défilent.
+   MN.sel reste la ligne du sac (0 = les Bulles, puis P.sac) : menus.h l'utilise comme avant. */
+static const char *SAC_CATS[] = {"Tout", "Soins", "Bulles", "Divers", "Jardin", "Maison", "Trésors"};
+#define SAC_NCAT 7
+#define SAC_LIGNES 5
+static int sacCat, sacHaut;
+static int sacCatDe(int ligne) {
+    if (ligne == 0) return 2;
+    const char *t = jstr(objetDe(P.sac[ligne - 1].id), "type", "");
+    if (!strcmp(t, "soin") || !strcmp(t, "rappel") || !strcmp(t, "friandise") || !strcmp(t, "bonbon")) return 1;
+    if (!strcmp(t, "capture")) return 2;
+    if (!strcmp(t, "graine") || !strcmp(t, "ingredient") || !strcmp(t, "plat")) return 4;
+    if (!strcmp(t, "meuble")) return 5;
+    if (!strcmp(t, "collection")) return 6;
+    return 3;
+}
+static int sacListe(int *l) { int n = 0; for (int i = 0; i < sacLignes(); i++) if (!sacCat || sacCatDe(i) == sacCat) l[n++] = i; return n; }
+static void sacOnglet(int c) { sacCat = (c + SAC_NCAT) % SAC_NCAT; int l[72], n = sacListe(l); MN.sel = n ? l[0] : 0; sacHaut = 0; }
+static void sacOngletsMaj(void) {
+    if (MN.page != PG_SAC || MN.cible >= 0) return;
+    e2Toile();
+    int l[72], n = sacListe(l), pos = -1; float px = (W - 760) / 2.f;
+    for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
+    if (pos < 0 && MN.sel >= 0 && MN.sel < sacLignes()) { sacCat = 0; n = sacListe(l); pos = MN.sel; }   /* une ligne d'une autre poche : on montre tout (comme Animone 2D) */
+    if (pos < 0 && n) { pos = 0; MN.sel = l[0]; }
+    int tap = IN.tap; float tx = TXv(IN.tx), ty = TYv(IN.ty);
+#define DANS(x, y, w, h) (tap && tx >= (x) && tx <= (x) + (w) && ty >= (y) && ty <= (y) + (h))
+    if (IN.lb || IN.gauche) sacOnglet(sacCat - 1);
+    else if (IN.rb || IN.droite) sacOnglet(sacCat + 1);
+    else if (n && IN.haut) { pos = (pos + n - 1) % n; MN.sel = l[pos]; }
+    else if (n && IN.bas) { pos = (pos + 1) % n; MN.sel = l[pos]; }
+    else if (tap) {
+        for (int c = 0; c < SAC_NCAT; c++) if (DANS(px + 24 + c * 102, 104, 98, 46)) sacOnglet(c);
+        if (n > SAC_LIGNES && sacHaut > 0 && DANS(px + 680, 158, 60, 34)) sacHaut--;
+        if (n > SAC_LIGNES && sacHaut + SAC_LIGNES < n && DANS(px + 680, 160 + SAC_LIGNES * 72, 60, 34)) sacHaut++;
+        for (int k = 0; k < SAC_LIGNES && sacHaut + k < n; k++) if (DANS(px + 30, 196 + k * 72, 640, 64)) {   /* un premier toucher choisit, un deuxième utilise */
+            if (MN.sel == l[sacHaut + k]) IN.a = 1; MN.sel = l[sacHaut + k]; }
+        if (n && DANS(px + 520, DH - 96, 210, 60)) IN.a = 1;
+        if (DANS(px + 30, DH - 96, 170, 60)) IN.b = 1;
+    }
+#undef DANS
+    n = sacListe(l); pos = -1; for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
+    if (pos >= 0) { if (pos < sacHaut) sacHaut = pos; if (pos >= sacHaut + SAC_LIGNES) sacHaut = pos - SAC_LIGNES + 1; }
+    if (sacHaut > n - SAC_LIGNES) sacHaut = n - SAC_LIGNES; if (sacHaut < 0) sacHaut = 0;
+    if (!n) IN.a = 0;                                  /* une poche vide : rien à utiliser */
+    IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0;   /* (la liste générale de menus.h ne bouge plus) */
+}
+static void sacDessiner(void) {
+    e2Toile();
+    fillRect(0, 0, W, DH, RGBA(40, 20, 50, 0.35f));
+    float px = (W - 760) / 2.f; panel(px, 20, 760, DH - 36, 26);
+    enTete("Sac", 26);
+    char b[64];
+    for (int c = 0; c < SAC_NCAT; c++) {        /* les onglets */
+        int nb = 0; for (int i = 0; i < sacLignes(); i++) if (!c || sacCatDe(i) == c) nb++;
+        int f = c == sacCat; float x = px + 24 + c * 102;
+        carteListe(x, 104, 98, 46, 14, f, f ? SHADE(PINK, 0.35f) : (nb ? HEX(0xfff6ea) : HEX(0xeee6ee)));
+        text(SAC_CATS[c], x + 49, 120, 18, nb ? INK : DOUX2, 1, 0, INK);
+        snprintf(b, sizeof b, "%d", nb); text(b, x + 49, 140, 14, DOUX2, 1, 0, INK);
+    }
+    if (!touchMode) text("L / R", px + 740, 60, 16, DOUX2, 2, 0, INK);
+    snprintf(b, sizeof b, "%d pièces", P.argent); text(b, px + 24, 60, 18, DOUX2, 0, 0, INK);
+    int l[72], n = sacListe(l);
+    if (!n) text("Rien dans cette poche.", W / 2.f, 260, 24, DOUX2, 1, 0, INK);
+    for (int k = 0; k < SAC_LIGNES && sacHaut + k < n; k++) {
+        int i = l[sacHaut + k]; float x = px + 30, y = 196 + k * 72; int f = i == MN.sel;
+        const char *id = sacId(i);
+        carteListe(x, y, 640, 64, 16, f, f ? CLAIR : HEX(0xfff6ea));
+        text(i == 0 ? "Bulles" : objetNom(id), x + 26, y + 32, 26, INK, 0, 0, INK);
+        snprintf(b, sizeof b, "x %d", sacCompte(id)); text(b, x + 620, y + 32, 24, INK, 2, 0, INK);
+    }
+    if (n > SAC_LIGNES) {
+        snprintf(b, sizeof b, "%d / %d", sacHaut + 1, n); text(b, px + 710, 196 + 2.5f * 72, 16, DOUX2, 1, 0, INK);
+        if (sacHaut > 0) tri(px + 710, 162, INK, px + 690, 186, INK, px + 730, 186, INK);
+        if (sacHaut + SAC_LIGNES < n) { float y = 164 + SAC_LIGNES * 72; tri(px + 710, y + 24, INK, px + 690, y, INK, px + 730, y, INK); }
+    }
+    if (n) { const char *d = MN.sel == 0 ? "Les Bulles se lancent pendant un combat pour attraper un Animone sauvage." : jstr(objetDe(sacId(MN.sel)), "description", "");
+        wrapText(d, px + 34, DH - 148, 690, 21, DOUX2, 26, -1, 1);
+        button(padLab(ACT_OK, "Utiliser"), px + 520, DH - 96, 210, 60, !touchMode, MINT); }
+    if (touchMode) button("Retour", px + 30, DH - 96, 170, 60, 0, GRIS);
+    else text(padLab(ACT_RETOUR, "retour"), px + 34, DH - 66, 18, DOUX2, 0, 0, INK);
+}
