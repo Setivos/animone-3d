@@ -15,7 +15,9 @@ static float K2 = 1, X2 = 0, Y2 = 0; /* l'échelle et le décalage de la toile �
 static float GA = 1.f;               /* l'alpha global (comme Animone 2D) */
 static float gTime = 0;              /* le temps qui passe (les animations) */
 static int touchMode = 0;            /* au doigt : pas de pointeur de manette, pas de « A : … » */
+static void themeCharger(void);
 static void e2Toile(void) {
+    static int themeLu; if (!themeLu) { themeLu = 1; themeCharger(); }
     K2 = ECR_H / (float)DH; W = (int)(ECR_L / K2 + 0.5f); X2 = 0; Y2 = 0;
     if (W < 1280) { W = 1280; K2 = ECR_L / 1280.f; Y2 = (ECR_H - DH * K2) / 2; }
     touchMode = TACTILE;
@@ -36,19 +38,42 @@ static inline Col SHADE(Col c, float a) {
     else { o.r = (unsigned char)(c.r + (255 - c.r) * a); o.g = (unsigned char)(c.g + (255 - c.g) * a); o.b = (unsigned char)(c.b + (255 - c.b) * a); }
     return o;
 }
-/* le thème d'Animone 2D (theme.json), ses couleurs par défaut */
-#define INK HEX(0x4a3550)
-#define CREAM HEX(0xfffaf2)
-#define PINK HEX(0xff8fb8)
-#define MINT HEX(0x7fd6b0)
-#define SKY HEX(0x8fd0ff)
-#define SUN HEX(0xffd86b)
-#define FOCUS HEX(0xff5c99)
-#define GRIS HEX(0xe9dfe6)
-#define DOUX HEX(0x8a6f95)
-#define DOUX2 HEX(0x6b5577)
-#define CLAIR HEX(0xfff0f6)
-#define COIN(r) (r)
+/* le thème d'Animone 2D (contenu/theme.json, copié par tools/copier_histoire.py ; gfx.h et contenu.h d'Animone 2D) :
+   les couleurs de l'interface, l'arrondi des coins, les ombres, les couleurs des boutons du menu, l'habillage en pixel art */
+typedef struct { Col encre, creme, rose, menthe, ciel, soleil, focus, gris, doux, doux2, clair, menu[8]; float coins; int ombres, pixel; } Theme2;
+static Theme2 THEME = {
+    {0x4a, 0x35, 0x50, 255}, {0xff, 0xfa, 0xf2, 255}, {0xff, 0x8f, 0xb8, 255}, {0x7f, 0xd6, 0xb0, 255},
+    {0x8f, 0xd0, 0xff, 255}, {0xff, 0xd8, 0x6b, 255}, {0xff, 0x5c, 0x99, 255}, {0xe9, 0xdf, 0xe6, 255},
+    {0x8a, 0x6f, 0x95, 255}, {0x6b, 0x55, 0x77, 255}, {0xff, 0xf0, 0xf6, 255},
+    {{0xa8, 0xe6, 0xc0, 255}, {0xff, 0xe0, 0x8a, 255}, {0xff, 0xb3, 0xd1, 255}, {0xff, 0xd0, 0xa8, 255},
+     {0xc7, 0xe8, 0xff, 255}, {0xb8, 0xd8, 0xff, 255}, {0xe0, 0xd0, 0xff, 255}, {0xe9, 0xdf, 0xe6, 255}},
+    1.f, 1, 1 };
+#define INK (THEME.encre)
+#define CREAM (THEME.creme)
+#define PINK (THEME.rose)
+#define MINT (THEME.menthe)
+#define SKY (THEME.ciel)
+#define SUN (THEME.soleil)
+#define FOCUS (THEME.focus)
+#define GRIS (THEME.gris)
+#define DOUX (THEME.doux)
+#define DOUX2 (THEME.doux2)
+#define CLAIR (THEME.clair)
+#define COIN(r) ((r) * THEME.coins)
+static void themeCharger(void) {            /* comme contenu.h d'Animone 2D (seulement ce qui sert à l'interface) */
+    cJSON *j = lireJSON("theme.json"); if (!j) return;
+    const cJSON *c = cJSON_GetObjectItem(j, "couleurs");
+    struct { const char *k; Col *c; } T[] = {{"encre", &THEME.encre}, {"creme", &THEME.creme}, {"rose", &THEME.rose}, {"menthe", &THEME.menthe},
+        {"ciel", &THEME.ciel}, {"soleil", &THEME.soleil}, {"focus", &THEME.focus}, {"gris", &THEME.gris}, {"doux", &THEME.doux},
+        {"doux2", &THEME.doux2}, {"clair", &THEME.clair}};
+    for (size_t i = 0; i < sizeof T / sizeof T[0]; i++) { const char *h = jstr((cJSON *)c, T[i].k, ""); if (h[0] == '#' && strlen(h) == 7) *T[i].c = HEX((unsigned)strtoul(h + 1, NULL, 16)); }
+    int k = 0; const cJSON *it;
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "menu")) if (k < 8 && cJSON_IsString(it) && it->valuestring[0] == '#' && strlen(it->valuestring) == 7) THEME.menu[k++] = HEX((unsigned)strtoul(it->valuestring + 1, NULL, 16));
+    THEME.coins = (float)jnum(j, "coins", 1); if (THEME.coins < 0.2f) THEME.coins = 0.2f; if (THEME.coins > 1.6f) THEME.coins = 1.6f;
+    const cJSON *o = cJSON_GetObjectItem(j, "ombres"); if (o) THEME.ombres = cJSON_IsTrue(o);
+    o = cJSON_GetObjectItem(j, "pixel"); if (o) THEME.pixel = cJSON_IsTrue(o);
+    cJSON_Delete(j);
+}
 /* la couleur d'un type (types.json) */
 static Col typeCol(int t) { if (t < 0 || t >= NTYPES) return GRIS; V3 c = TYPES[t].couleur; return RGBA((int)(c.x * 255), (int)(c.y * 255), (int)(c.z * 255), 1); }
 
@@ -111,6 +136,7 @@ static void gradRRect(float x, float y, float w, float h, float r, Col top, Col 
     for (int i = 0; i < n; i++) { int j = (i + 1) % n; tri(x + w / 2, y + h / 2, cc, xs[i], ys[i], cs[i], xs[j], ys[j], cs[j]); }
 }
 static void ombreDouce(float x, float y, float w, float h, float r) {
+    if (!THEME.ombres) return;
     fillRRect(x + 1, y + 9, w + 2, h, r + 6, RGBA(40, 20, 50, 0.08f));
     fillRRect(x + 1, y + 5, w, h, r + 3, RGBA(40, 20, 50, 0.13f));
 }
@@ -195,35 +221,114 @@ static void drawUI(int idx, float cx, float cy, float size) {
     texDessiner(uiTex, idx * 96, 0, 96, 96, cx - size / 2, cy - size / 2, size, size, 1, HEX(0xffffff));
 }
 
-/* ---------------------------------------------------------------- l'interface (ui.h) */
+/* ---------------------------------------------------------------- l'interface (ui.h d'Animone 2D, recopiée)
+   Le style « doux et moelleux » et, avec duel/habillage-ui.png (persos/habillage-ui.png d'Animone 2D, copié par
+   tools/copier_histoire.py) et "pixel": true dans theme.json, l'habillage en pixel art : des « 9-tranches » à 3 calques
+   (le fond teinté de la couleur du panneau, le trait teinté de l'encre, la lumière telle quelle). */
+enum { HAB_PANNEAU, HAB_BOUTON, HAB_CARTE, HAB_PILULE, HAB_RUBAN };
+static const int HAB_N[5] = {17, 13, 11, 13, 14};     /* la taille de chaque morceau (n = 2c + 1, le ruban : 14×14 sans tranches) */
+#define HAB_PX 3.f                                    /* un pixel du dessin = 3 pixels de la toile (comme les cartes du duel) */
+static Tex2 habTex; static int habLu;
+static int habOk(void) {
+    if (!habLu) { habLu = 1; habTex = loadTex("duel/habillage-ui.png", NULL, NULL); texNette(habTex); }
+    return habTex.tex && THEME.pixel;
+}
+/* un morceau de la planche (sx, sy, sw, sh) étiré sur un rectangle de l'écran (déjà en pixels de l'écran) */
+static void habBout(int sx, int sy, int sw, int sh, float X0, float Y0, float X1, float Y1, Coul c, int miroir) {
+    float u0 = sx / (float)habTex.w, v0 = sy / (float)habTex.h, u1 = (sx + sw) / (float)habTex.w, v1 = (sy + sh) / (float)habTex.h;
+    if (miroir) { float t = u0; u0 = u1; u1 = t; }
+    lotPoint(X0, Y0, u0, v0, c); lotPoint(X1, Y0, u1, v0, c); lotPoint(X1, Y1, u1, v1, c);
+    lotPoint(X0, Y0, u0, v0, c); lotPoint(X1, Y1, u1, v1, c); lotPoint(X0, Y1, u0, v1, c);
+}
+static Coul habCoul(Col c, float a) { Coul k = {c.r / 255.f, c.g / 255.f, c.b / 255.f, GA * a * (c.a / 255.f)}; return k; }
+/* un calque l d'un morceau m, étiré sur (x, y, w, h) avec des pixels de taille p (en points de la toile ; arrondis aux pixels de l'écran) */
+static void habCalque(int m, int l, float x, float y, float w, float h, float p, Coul c) {
+    int n = HAB_N[m], k = n / 2, sx = l * 20, sy = m * 20;
+    float X[4] = {x, x + k * p, x + w - k * p, x + w}, Y[4] = {y, y + k * p, y + h - k * p, y + h};
+    for (int i = 0; i < 4; i++) { X[i] = roundf(X2 + X[i] * K2); Y[i] = roundf(Y2 + Y[i] * K2); }
+    const int S0[3] = {0, k, k + 1}, SL[3] = {k, 1, k};
+    for (int j = 0; j < 3; j++) for (int i = 0; i < 3; i++) {
+        if (X[i + 1] <= X[i] || Y[j + 1] <= Y[j]) continue;
+        habBout(sx + S0[i], sy + S0[j], SL[i], SL[j], X[i], Y[j], X[i + 1], Y[j + 1], c, 0);
+    }
+}
+/* un morceau entier : le contour est à l'extérieur de (x, y, w, h), comme les formes douces ; fond, trait : les teintes */
+static int habDessin(int m, float x, float y, float w, float h, Col fond, Col trait, float a) {
+    if (!habOk()) return 0;
+    int n = HAB_N[m];
+    float p = fminf(HAB_PX, (fminf(w, h) + 2) / (n - 1));    /* un petit bouton : des pixels plus petits pour que les coins tiennent */
+    if (p < 1) p = 1;
+    x -= p; y -= p; w += 2 * p; h += 2 * p;
+    fin2D(); GLuint garde = TEX_ATLAS; TEX_ATLAS = habTex.tex;
+    habCalque(m, 0, x, y, w, h, p, habCoul(fond, a));
+    habCalque(m, 1, x, y, w, h, p, habCoul(trait, a));
+    habCalque(m, 2, x, y, w, h, p, habCoul(RGBA(255, 255, 255, 1), a));
+    fin2D(); TEX_ATLAS = garde;
+    return 1;
+}
+/* le bout d'un ruban (s = -1 à gauche, 1 à droite), haut de h */
+static void habRuban(float x, float y, float h, int s, Col c) {
+    float p = h / 14.f, X0 = roundf(X2 + x * K2), Y0 = roundf(Y2 + y * K2), X1 = roundf(X2 + (x + 14 * p) * K2), Y1 = roundf(Y2 + (y + 14 * p) * K2);
+    fin2D(); GLuint garde = TEX_ATLAS; TEX_ATLAS = habTex.tex;
+    for (int l = 0; l < 3; l++) habBout(l * 20, HAB_RUBAN * 20, 14, 14, X0, Y0, X1, Y1, habCoul(l == 0 ? c : l == 1 ? INK : RGBA(255, 255, 255, 1), 1), s > 0);
+    fin2D(); TEX_ATLAS = garde;
+}
+/* l'ombre portée d'un morceau en pixel art : un bloc décalé, bords nets */
+static void habOmbre(float x, float y, float w, float h, float dy, float a) {
+    if (!THEME.ombres) return;
+    fillRRect(x + 3, y + dy, w, h, 6, RGBA(30, 20, 40, a));
+}
+
 static void panelCol(float x, float y, float w, float h, float r, Col c) {
+    if (habOk()) { habOmbre(x, y, w, h, 6, 0.18f); habDessin(HAB_PANNEAU, x, y, w, h, c, INK, 1); return; }
+    r = COIN(r);
     ombreDouce(x, y, w, h, r);
     fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, INK);
     gradRRect(x, y, w, h, r, SHADE(c, 0.45f), SHADE(c, -0.04f));
-    if (h > 24) fillRRect(x + r * 0.7f + 4, y + 4, w - r * 1.4f - 8, 3, 1.5f, RGBA(255, 255, 255, 0.7f));
+    if (h > 24) fillRRect(x + r * 0.7f + 4, y + 4, w - r * 1.4f - 8, 3, 1.5f, RGBA(255, 255, 255, 0.7f));     /* le reflet du haut */
 }
 static void panel(float x, float y, float w, float h, float r) { panelCol(x, y, w, h, r, CREAM); }
+/* le texte d'un bouton, un peu en relief */
 static void texteRelief(const char *s, float x, float y, float size, int align) {
     text(s, x, y + 1.5f, size, RGBA(255, 255, 255, 0.6f), align, 0, INK);
     text(s, x, y, size, INK, align, 0, INK);
 }
 static int tapIn(float x, float y, float w, float h);
+/* un bouton bombé, avec une icône (ico >= 0) ou non ; renvoie 1 s'il est touché */
 static int buttonIco(const char *label, int ico, float x, float y, float w, float h, int focus, Col c) {
     float r = COIN(fminf(18, h / 2)), pul = focus ? 0.5f + 0.5f * sinf(gTime * 6) : 0, lev = focus ? 2 + pul * 1.5f : 0;
-    float lip = fminf(6, h * 0.1f);
-    fillRRect(x + 2, y + 6 + lev * 0.5f, w, h, r, RGBA(40, 20, 50, focus ? 0.16f : 0.2f));
-    y -= lev;
-    if (focus) fillRRect(x - 7 - pul * 2, y - 7 - pul * 2, w + 14 + pul * 4, h + 14 + pul * 4, r + 7, WITHA(FOCUS, 0.35f + 0.2f * pul));
-    fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, focus ? SHADE(FOCUS, -0.35f) : INK);
-    fillRRect(x, y, w, h, r, SHADE(c, -0.3f));
-    float fh = h - lip, k = focus ? 0.12f : 0;
-    gradRRect(x, y, w, fh, r, SHADE(c, 0.5f + k), SHADE(c, k));
-    fillRRect(x + r * 0.55f + 3, y + 4, w - r * 1.1f - 6, fh * 0.36f, fminf(r * 0.6f, fh * 0.18f), RGBA(255, 255, 255, 0.34f));
+    float lip = fminf(6, h * 0.1f);                                    /* la tranche, sous la face */
+    if (habOk()) {
+        lev = focus ? 3 : 0;                                           /* en pixel art, le choisi se soulève d'un cran, sans flotter */
+        habOmbre(x, y, w, h, 6 + lev, focus ? 0.14f : 0.2f);
+        y -= lev;
+        if (focus) {                                                   /* un cadre qui clignote doucement, en pixels */
+            float g = 6 + roundf(pul * 2) * 1.5f;
+            fillRect(x - g, y - g + 3, w + 2 * g, h + 2 * g - 6, WITHA(FOCUS, 0.45f + 0.25f * pul));
+            fillRect(x - g + 3, y - g, w + 2 * g - 6, h + 2 * g, WITHA(FOCUS, 0.45f + 0.25f * pul));
+        }
+        habDessin(HAB_BOUTON, x, y, w, h, focus ? SHADE(c, 0.12f) : c, focus ? SHADE(FOCUS, -0.45f) : INK, 1);
+        lip = fminf(HAB_PX, (fminf(w, h) + 2) / 12.f) * 3;
+    } else {
+        if (THEME.ombres) fillRRect(x + 2, y + 6 + lev * 0.5f, w, h, r, RGBA(40, 20, 50, focus ? 0.16f : 0.2f));
+        y -= lev;
+        if (focus) fillRRect(x - 7 - pul * 2, y - 7 - pul * 2, w + 14 + pul * 4, h + 14 + pul * 4, r + 7, WITHA(FOCUS, 0.35f + 0.2f * pul));
+        fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, focus ? SHADE(FOCUS, -0.35f) : INK);
+        fillRRect(x, y, w, h, r, SHADE(c, -0.3f));
+        float fh = h - lip, k = focus ? 0.12f : 0;
+        gradRRect(x, y, w, fh, r, SHADE(c, 0.5f + k), SHADE(c, k));
+        fillRRect(x + r * 0.55f + 3, y + 4, w - r * 1.1f - 6, fh * 0.36f, fminf(r * 0.6f, fh * 0.18f), RGBA(255, 255, 255, 0.34f));   /* le brillant */
+    }
+    float fh = h - lip;
     float ts = h > 60 ? 30 : h > 44 ? 26 : h * 0.55f, cy = y + fh / 2;
     if (ico >= 0) {
         float ir = fh * 0.4f, ix = x + 10 + ir;
-        fillCircle(ix, cy, ir, RGBA(255, 255, 255, 0.7f)); drawUI(ico, ix, cy, ir * 2.1f);
+        if (habOk()) { fillRect(roundf(ix - ir), roundf(cy - ir + 3), roundf(ir * 2), roundf(ir * 2 - 6), RGBA(255, 255, 255, 0.55f));
+                       fillRect(roundf(ix - ir + 3), roundf(cy - ir), roundf(ir * 2 - 6), roundf(ir * 2), RGBA(255, 255, 255, 0.55f)); }
+        else fillCircle(ix, cy, ir, RGBA(255, 255, 255, 0.7f));
+        drawUI(ico, ix, cy, ir * 2.1f);
         texteRelief(label, ix + ir + 14, cy, ts, 0);
+        if (focus) { float b = pul * 4; tri(x + w - 26 + b, cy - 9, INK, x + w - 26 + b, cy + 9, INK, x + w - 14 + b, cy, INK); }
     } else texteRelief(label, x + w / 2, cy, ts, 1);
     return tapIn(x, y, w, h + lev);
 }
@@ -234,8 +339,17 @@ static const char *padLab(int act, const char *s) {        /* la touche choisie 
     if (touchMode || act < 0 || act >= ACT_N) return s;
     k = (k + 1) % 4; snprintf(b[k], sizeof b[k], "%s : %s", BT_NOM[touches[act]], s); return b[k];
 }
+/* une carte de liste (un Animone, un objet, une quête...) : choisie, elle luit et une petite barre rose la marque */
 static void carteListe(float x, float y, float w, float h, float r, int f, Col c) {
-    fillRRect(x + 1, y + 4, w, h, r + 2, RGBA(40, 20, 50, 0.12f));
+    if (habOk()) {
+        habOmbre(x, y, w, h, 4, 0.14f);
+        if (f) { float a = 0.35f + 0.2f * sinf(gTime * 6); fillRect(x - 6, y - 3, w + 12, h + 6, WITHA(FOCUS, a)); fillRect(x - 3, y - 6, w + 6, h + 12, WITHA(FOCUS, a)); }
+        habDessin(HAB_CARTE, x, y, w, h, f ? SHADE(c, 0.25f) : c, f ? SHADE(FOCUS, -0.45f) : INK, 1);
+        if (f && h > 30) { fillRect(x + 6, y + h * 0.22f, 6, h * 0.56f, PINK); fillRect(x + 6, y + h * 0.22f, 6, 3, RGBA(255, 255, 255, 0.5f)); }
+        return;
+    }
+    r = COIN(r);
+    if (THEME.ombres) fillRRect(x + 1, y + 4, w, h, r + 2, RGBA(40, 20, 50, 0.12f));
     if (f) fillRRect(x - 6, y - 6, w + 12, h + 12, r + 6, WITHA(FOCUS, 0.3f + 0.15f * sinf(gTime * 6)));
     fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, f ? SHADE(FOCUS, -0.35f) : INK);
     Col c2 = f ? SHADE(c, 0.25f) : c;
@@ -243,16 +357,28 @@ static void carteListe(float x, float y, float w, float h, float r, int f, Col c
     if (h > 30) fillRRect(x + r * 0.6f + 2, y + 3, w - r * 1.2f - 4, 2.5f, 1.2f, RGBA(255, 255, 255, 0.75f));
     if (f && h > 30) fillRRect(x + 5, y + h * 0.22f, 6, h * 0.56f, 3, PINK);
 }
+/* une étiquette arrondie (niveau, prix, nom...) */
 static void pastille(const char *s, float cx, float cy, float size, Col c) {
     float w = textW(s, size) + size * 1.2f, h = size * 1.45f;
-    fillRRect(cx - w / 2 - 2, cy - h / 2 - 2, w + 4, h + 4, h / 2 + 2, INK);
-    gradRRect(cx - w / 2, cy - h / 2, w, h, h / 2, SHADE(c, 0.45f), c);
+    if (!habDessin(HAB_PILULE, cx - w / 2, cy - h / 2, w, h, c, INK, 1)) {
+        fillRRect(cx - w / 2 - 2, cy - h / 2 - 2, w + 4, h + 4, h / 2 + 2, INK);
+        gradRRect(cx - w / 2, cy - h / 2, w, h, h / 2, SHADE(c, 0.45f), c);
+    }
     text(s, cx, cy, size, INK, 1, 0, INK);
 }
+/* le titre d'un écran : un ruban en haut, au centre */
 static void enTete(const char *t, float cy) {
     float w = textW(t, 30) + 90, x = (W - w) / 2, h = 54, y = cy - h / 2;
+    if (habOk()) {
+        habOmbre(x - 30, y + 10, w + 60, h, 6, 0.16f);
+        habRuban(x - 33, y + 15, 48, -1, SHADE(PINK, -0.1f));
+        habRuban(x + w - 15, y + 15, 48, 1, SHADE(PINK, -0.1f));
+        habDessin(HAB_PILULE, x, y, w, h, SHADE(PINK, 0.25f), INK, 1);
+        texteRelief(t, W / 2.f, cy - 1, 30, 1);
+        return;
+    }
     ombreDouce(x, y, w, h, 27);
-    for (int s = -1; s <= 1; s += 2) {
+    for (int s = -1; s <= 1; s += 2) {                                 /* les bouts du ruban, repliés derrière */
         float bx = s < 0 ? x - 26 : x + w - 14;
         float xs[5] = {bx, bx + 40, bx + 40, bx, bx + (s < 0 ? 14 : 26)}, ys[5] = {y + 12, y + 12, y + h + 8, y + h + 8, y + h / 2 + 10};
         Col c = SHADE(PINK, -0.18f); fillPoly(xs, ys, 5, bx + 20, y + h / 2 + 10, INK);
@@ -264,8 +390,36 @@ static void enTete(const char *t, float cy) {
     fillRRect(x + 22, y + 5, w - 44, 4, 2, RGBA(255, 255, 255, 0.6f));
     texteRelief(t, W / 2.f, cy, 30, 1);
 }
+/* une barre de vie : un creux sombre, un remplissage (vert, jaune, rouge) et son reflet (« barre » d'Animone 2D) */
+static Col couleurPV(float f) {
+    Col v = HEX(0x5fd47a), j = HEX(0xffc94a), r = HEX(0xff6b6b);
+    if (f > 0.5f) return v; if (f > 0.2f) return j; return r;
+}
+static void barreUI(float x, float y, float w, float h, float frac, Col c) {
+    frac = clampf(frac, 0, 1);
+    if (habOk()) {                                     /* en pixel art : un cadre aux coins entaillés, une bande claire en haut */
+        float u = fmaxf(2, roundf(h / 5)); x = roundf(x); y = roundf(y); w = roundf(w); h = roundf(h);
+        fillRect(x - u, y, w + 2 * u, h, INK); fillRect(x, y - u, w, h + 2 * u, INK);
+        fillRect(x, y, w, h, SHADE(GRIS, -0.12f)); fillRect(x, y, w, u, SHADE(GRIS, -0.3f));
+        if (frac > 0.005f) {
+            float fw = roundf(fmaxf(u * 2, w * frac));
+            fillRect(x, y, fw, h, c); fillRect(x, y, fw, u, SHADE(c, 0.4f)); fillRect(x, y + h - u, fw, u, SHADE(c, -0.15f));
+            if (fw > 4 * u) fillRect(x + u, y + u, u, u, RGBA(255, 255, 255, 0.7f));
+        }
+        return;
+    }
+    fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, h / 2 + 2.5f, INK);
+    gradRRect(x, y, w, h, h / 2, SHADE(GRIS, -0.18f), SHADE(GRIS, 0.2f));
+    if (frac > 0.005f) {
+        float fw = fmaxf(h, w * frac);
+        gradRRect(x, y, fw, h, h / 2, SHADE(c, 0.35f), SHADE(c, -0.12f));
+        if (fw > h) fillRRect(x + h * 0.4f, y + h * 0.16f, fw - h * 0.8f, h * 0.28f, h * 0.14f, RGBA(255, 255, 255, 0.5f));
+    }
+}
+static void hpBar(float x, float y, float w, float h, float frac) { barreUI(x, y, w, h, frac, couleurPV(frac)); }
 static void typeBadge(int t, float x, float y, float w) {
     if (t < 0 || t >= NTYPES) return;
+    if (habDessin(HAB_PILULE, x, y, w, 26, typeCol(t), INK, 1)) { text(TYPES[t].nom, x + w / 2, y + 13, 20, INK, 1, 0, INK); return; }
     fillRRect(x - 2, y - 2, w + 4, 30, 15, INK);
     gradRRect(x, y, w, 26, 13, SHADE(typeCol(t), 0.4f), typeCol(t));
     fillRRect(x + 8, y + 3, w - 16, 6, 3, RGBA(255, 255, 255, 0.4f));
