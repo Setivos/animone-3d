@@ -1940,6 +1940,62 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f);
             ATH.phase = 0; suivante(); }
         break; }
+    case 73: { /* peindre sur les modèles (admin → Modèles 3D → Peindre sur le modèle, demande de steve 2026-12-15) : chaque face d'une
+                  forme a sa place dans l'image peinte du modèle (« peinture », « ilots ») ; tools/peinture_essai.py prépare l'image et un .glb */
+        if (ATH.phase == 0) {
+            int nasAvant = CONTENU_NAS; CONTENU_NAS = 1;
+            int tp = texTuile("peintures/essai.png");
+            verifier(tp >= 256, "l'image peinte (256 x 256) : une grande case de l'atlas");
+            /* le dépliage de l'essai : la face k de la forme i dans la case (i * 8 + k) % 64 de 32 x 32 (comme tools/peinture_essai.py) */
+            const char *mod = "[{\"forme\":\"boite\",\"pos\":[0,0.3,0],\"taille\":[0.3,0.3,0.3],\"couleur\":\"#ff0000\",\"peinture\":\"peintures/essai.png\","
+                              "\"ilots\":[[0,0,32,32],[32,0,32,32],[64,0,32,32],[96,0,32,32],[128,0,32,32],[160,0,32,32]]},"
+                              "{\"forme\":\"sphere\",\"pos\":[0,0.85,0],\"taille\":[0.25,0.25,0.25],\"couleur\":\"#00ff00\",\"peinture\":\"peintures/essai.png\","
+                              "\"ilots\":[[0,32,32,32],[32,32,32,32],[64,32,32,32],[96,32,32,32],[128,32,32,32],[160,32,32,32]]}]";
+            cJSON *m = cJSON_Parse(mod); Constr c = {0}; construireModele(&c, m, m4id());
+            int blanc = 1, tuile = 1, dedans = 1, faces = 0;
+            for (int k = 0; k < c.n; k++) { float *d = c.v + (size_t)k * VF;
+                if (d[6] < .999f || d[7] < .999f || d[8] < .999f) blanc = 0;
+                if ((int)d[12] != tp) tuile = 0;
+                float px = d[10] * PEINT_N, py = d[11] * PEINT_N; int cx = (int)(px / 32), cy = (int)(py / 32);
+                if (px - cx * 32 < .49f || px - cx * 32 > 31.51f || py - cy * 32 < .49f || py - cy * 32 > 31.51f) dedans = 0;
+                if (d[1] < .61f && cy == 0) faces |= 1 << cx; }
+            verifier(c.n > 0 && blanc && tuile && dedans && faces == 63, "une boîte et une sphère peintes : chaque face dans sa place de l'image, couleur blanche (elle est dans l'image)");
+            /* le même modèle fait par tools/gen_animone3d.py (un .glb) : les mêmes sommets, les mêmes coordonnées dans l'image */
+            Constr g = {0}; int tg = glbAjouter(&g, "animones3d/essai-peint.glb", m4id());
+            float ecart = tg > 0 && g.n == c.n ? 0 : 1e9f;     /* (le .glb arrondit u, v à 4 décimales : 0,013 point au plus) */ int tuileG = 1;
+            for (int k = 0; k < g.n && k < c.n && ecart < 1; k++) { float *a = c.v + (size_t)k * VF, *b = g.v + (size_t)k * VF;
+                for (int e = 0; e < 3; e++) ecart = fmaxf(ecart, fabsf(a[e] - b[e]));
+                ecart = fmaxf(ecart, fabsf(a[10] - b[10]) * PEINT_N); ecart = fmaxf(ecart, fabsf(a[11] - b[11]) * PEINT_N);
+                if ((int)b[12] != tp) tuileG = 0; }
+            if (ecart >= .05f || !tuileG) { SDL_Log("[test] glb peint : %d triangles, %d / %d sommets, écart %.4f, case %d / %d", tg, g.n, c.n, ecart, g.n ? (int)g.v[12] : -9, tp);
+                for (int k = 0; k < 3 && k < g.n && k < c.n; k++) { float *a = c.v + (size_t)k * VF, *b = g.v + (size_t)k * VF;
+                    SDL_Log("[test]   %d : jeu %.3f %.3f %.3f (%.4f %.4f) / glb %.3f %.3f %.3f (%.4f %.4f)", k, a[0], a[1], a[2], a[10], a[11], b[0], b[1], b[2], b[10], b[11]); } }
+            verifier(ecart < .05f && tuileG, "le .glb du générateur : les mêmes faces au même endroit de l'image que le jeu");
+            free(c.v); free(g.v);
+            /* une forme sans place pour une face (null) : cette face garde sa couleur */
+            cJSON_ReplaceItemInArray(cJSON_GetObjectItem(cJSON_GetArrayItem(m, 0), "ilots"), 0, cJSON_CreateNull());
+            Constr h = {0}; construireModele(&h, m, m4id()); int sans = 0;
+            for (int k = 0; k < h.n; k++) if (h.v[(size_t)k * VF + 12] < -.5f && h.v[(size_t)k * VF + 6] > .99f && h.v[(size_t)k * VF + 7] < .01f) sans++;
+            verifier(sans == 6, "une face sans place : sa couleur, sans image");
+            free(h.v); cJSON_Delete(m);
+            /* un personnage : une couleur du joueur (« teinte ») teinte l'image */
+            cJSON *f = cJSON_Parse("{\"forme\":\"boite\",\"couleur\":\"teinte\",\"peinture\":\"peintures/essai.png\",\"ilots\":[[0,0,32,32]]}");
+            texForme(f); verifier(CPEINT == tp && !CPBLANC, "une pièce de personnage peinte en « teinte » : la couleur du joueur reste"); texFin(); cJSON_Delete(f);
+            verifier(CPEINT < -.5f, "après la forme peinte : plus de peinture");
+            /* la maison de Bourg-Trèfle peinte (ce que ferait la page d'admin) */
+            cJSON *d; cJSON_ArrayForEach(d, cJSON_GetObjectItem(decorJSON("arbre") ? DECORS_J : NULL, "decors")) if (!strcmp(jstr(d, "nom", ""), "maison")) {
+                int i = 0; cJSON *fo; cJSON_ArrayForEach(fo, cJSON_GetObjectItem(d, "formes")) {
+                    cJSON *il = cJSON_CreateArray();
+                    for (int k = 0; k < 6; k++) { int cc = (i * 8 + k) % 64; int r[4] = {(cc % 8) * 32, (cc / 8) * 32, 32, 32}; cJSON_AddItemToArray(il, cJSON_CreateIntArray(r, 4)); }
+                    cJSON_AddItemToObject(fo, "ilots", il); cJSON_AddStringToObject(fo, "peinture", "peintures/essai.png"); i++; } }
+            CONTENU_NAS = nasAvant;
+            heureForcee = 14; M.infoT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 7.8f);
+            M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("79-peinture"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+            ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

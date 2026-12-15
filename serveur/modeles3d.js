@@ -91,7 +91,7 @@ async function modeleOuvrir(id) {
 }
 
 // ---------------------------------------------------------------- la liste des formes et la forme choisie
-function toutRedessiner() { formesListe(); formeFiche(); glMaj(); etatBoutons(); }
+function toutRedessiner() { formesListe(); formeFiche(); glMaj(); etatBoutons(); peintEtat('m3', M3.modele); }
 function formesListe() {
   $('m3-formes').innerHTML = M3.modele.map((s, i) => `<div class="m3-f${i === M3.sel ? ' sel' : ''}" data-i="${i}">
     <span class="pastille" style="background:${esc(s.couleur)}"></span>${i + 1}. ${esc(s.forme)}<span class="leg"> ${esc(s.os || '')}${s.miroir ? ' ×2' : ''}${s.detail ? ' · ' + s.detail : ''}</span></div>`).join('');
@@ -149,6 +149,10 @@ function m3Boutons() {
   $('m3-monter').onclick = () => { const i = M3.sel; if (i < 1) return; memo(); [M3.modele[i - 1], M3.modele[i]] = [M3.modele[i], M3.modele[i - 1]]; M3.sel--; toutRedessiner(); };
   $('m3-descendre').onclick = () => { const i = M3.sel; if (i < 0 || i >= M3.modele.length - 1) return; memo(); [M3.modele[i + 1], M3.modele[i]] = [M3.modele[i], M3.modele[i + 1]]; M3.sel++; toutRedessiner(); };
   $('m3-annuler').onclick = annuler; $('m3-refaire').onclick = refaire;
+  // peindre sur le modèle (peindre3d.js) : l'image peinte va dans contenu/peintures/animone-<id>.png
+  const m3Appliquer = f => { memo(); f(M3.modele); toutRedessiner(); };
+  $('m3-peindre').onclick = () => { if (M3.fiche) peindreOuvrir({titre: M3.fiche.nom, formes: M3.modele, nom: peintNom('animone-' + M3.fiche.id), cible: [0, 0.5, 0], dist: 2.4, appliquer: m3Appliquer}).catch(e => toast(e.message)); };
+  $('m3-sanspeinture').onclick = () => { if (M3.fiche) peindreEnlever({titre: M3.fiche.nom, appliquer: m3Appliquer}); };
   $('m3-osvue').onchange = e => { M3.os = e.target.checked; glMaj(); };
   $('m3-face').onclick = () => { M3.yaw = 0; M3.pitch = 0.1; glDessiner(); };
   $('m3-cote').onclick = () => { M3.yaw = Math.PI / 2; M3.pitch = 0.1; glDessiner(); };

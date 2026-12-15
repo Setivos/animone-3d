@@ -564,6 +564,28 @@ def forme_texture(s, o):
         rep = round(_nombre(s.get('rep'), 0.05, 20, 1), 3)
         if rep != 1:
             o['rep'] = rep
+    return forme_peinture(s, o)
+
+
+def forme_peinture(s, o):
+    """« peinture » (l'image peinte du modèle : peintures/<nom>.png, admin → Modèles 3D → Peindre sur le modèle) et « ilots »
+    (la place [x, y, l, h] de chaque face de la forme dans cette image de 256 x 256 ; null : face non peinte)."""
+    p = str(s.get('peinture') or '').strip()
+    il = s.get('ilots')
+    if not p or not isinstance(il, list):
+        return o
+    if not re.fullmatch(r'peintures/[a-z0-9][a-z0-9-]{0,60}\.png', p):
+        raise MajErreur('Image peinte invalide : %s' % p[:70])
+    places = []
+    for r in il[:8]:
+        if isinstance(r, list) and len(r) == 4 and all(isinstance(v, (int, float)) for v in r):
+            x, y, l, h = (int(round(v)) for v in r)
+            if 0 <= x < 256 and 0 <= y < 256 and 1 <= l <= 256 - x and 1 <= h <= 256 - y:
+                places.append([x, y, l, h])
+                continue
+        places.append(None)
+    if any(places):
+        o['peinture'] = p; o['ilots'] = places
     return o
 
 
@@ -4227,7 +4249,7 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js', '/admin/textures3d.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
+        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js', '/admin/textures3d.js', '/admin/peindre3d.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')

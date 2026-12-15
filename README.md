@@ -519,6 +519,26 @@ par-dessus (aucune forme permise). Le jeu (`glbAjouter` de decors.h) garde ses n
 le .glb). 1 unité = 1 m, posé sur le sol, l'avant de Blender vers +z. 20 000 triangles au plus. `tools/glb_essai.py` écrit un petit .glb
 « comme Blender » (étape 72 du scénario, capture `78-textures`). Les Animones faits dans Blender passent toujours par Contenu → `animones3d/<id>.glb`.
 
+### Peindre directement sur les modèles (page d'admin du NAS, demande de steve)
+
+**🖌 Peindre sur le modèle** (Modèles 3D → Animones, Meubles, Décors des cartes, Personnages) ouvre une fenêtre de peinture. Le modèle
+est **déplié tout seul** : chaque face de chaque forme (son « îlot » : une sphère entière ; le tour d'un cylindre ou d'un cône et ses deux
+fonds ; les 6 faces d'une boîte ; les 5 d'un prisme ; le tour d'une « tour » et ses fonds) reçoit sa place dans une image de **256 x 256**
+propre au modèle (la texture map), rangée en rangées avec la même densité partout (`peintDeplier` de `serveur/peindre3d.js`). L'image part
+des couleurs (et des textures répétées) des formes ; on peint ensuite **sur le modèle en 3D** (pinceau de 1 point à 15 cm, qui passe d'une
+face à l'autre sans couture ; remplir une face ou une forme ; pipette ; gomme = la couleur de la forme) ou point par point sur l'image
+dépliée, à côté. Une forme en miroir partage la peinture de l'original (on peint les deux côtés à la fois). Télécharger / importer l'image
+(pour la retoucher ailleurs), repartir des couleurs, refaire le dépliage (après avoir ajouté des formes : la peinture suit chaque face).
+« Terminer » envoie l'image dans `contenu/peintures/<animone|meuble|decor|piece>-<nom>.png` ; chaque forme reçoit `"peinture"` et
+`"ilots"` (`[x, y, l, h]` par face, `null` : face non peinte), gardés à l'enregistrement du modèle (`forme_peinture` de serveur3d.py).
+Le jeu étire chaque face sur sa place (`cIlot` / `cTriUV` de `source/rendu.h`, `texForme` de textures.h), comme `tools/gen_animone3d.py`
+(image `../peintures/<nom>.png` du `.glb`) et `formesTriangles()` de `formes3d.js`. La couleur d'une forme peinte ne compte plus (elle
+est dans l'image), sauf une couleur du joueur (« teinte »… des personnages) qui teinte l'image : peindre ces formes en tons clairs.
+L'image prend une **grande case de 256 x 256** de l'atlas (8 x 8 grandes cases, prises depuis la fin ; case 256 + n dans `VF`) ; toute image
+de 256 x 256 ou plus (aussi celles des .glb de Blender) en prend une tant qu'il en reste. L'atlas des modèles est `TEX_MODELES` (rendu.h) :
+il était confondu avec celui de la police (`TEX_ATLAS` de texte.h), ce qui abîmait le texte et les textures. Étape 73 du scénario
+(`tools/peinture_essai.py` : une image et un .glb peints sur le « NAS » de test ; capture `79-peinture`).
+
 ### Mon apparence : la garde-robe du héros (comme Animone 2D)
 
 **Menu → Plus → Système → Mon apparence** : la couleur de peau, puis pour la coiffure, le haut, le bas, les chaussures, le chapeau
