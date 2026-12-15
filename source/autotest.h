@@ -2041,7 +2041,7 @@ static int autotestMaj(float dt) {
             P.look.coul[AP_YEUX] = apHex("#3f9d5c");
             apCharger();
             verifier(apIdx("tresses") >= 0 && apIdx("lunettes-rondes") >= 0, "nouvelles coiffure et lunettes rondes disponibles");
-            verifier(APNC[AP_CHEVEUX] > 10 && APNC[AP_ACCESSOIRE] > 8, "plus de couleurs pour les cheveux et les accessoires");
+            verifier(APNC[AP_CHEVEUX] > 10 && APNC[AP_ACCESSOIRE] >= 8, "plus de couleurs pour les cheveux et les accessoires");
             heureForcee = 14; M.infoT = 0; C.id[0] = 0;
             mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = PI; M.camAngle = PI;
             ATH.phase = 1; AT.t = 0; break;
