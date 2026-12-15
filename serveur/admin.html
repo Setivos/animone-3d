@@ -209,11 +209,13 @@ main.large { max-width:1400px; }
       <div class="carte"><h2 id="mb-titre">…</h2>
         <canvas id="mb-vue"></canvas>
         <div class="ligne"><button class="b gris petit" id="mb-face">De face</button><button class="b gris petit" id="mb-cote">De côté</button>
-          <button class="b gris petit" id="mb-dessus">De dessus</button><span class="leg mb-meuble">Style</span><select id="mb-style" class="mb-meuble" style="width:auto"></select>
+          <button class="b gris petit" id="mb-dessus">De dessus</button><span class="leg">Variante</span><select id="mb-var" style="width:auto"></select>
+          <button class="b gris petit cache" id="mb-var-creer">Lui donner son propre modèle</button><button class="b gris petit cache" id="mb-var-suppr">Revenir au modèle de base</button>
           <span class="leg" id="mb-tris"></span></div>
         <p class="leg">Glisser : tourner · Maj + glisser ou clic droit : déplacer · molette : zoomer. Les carreaux clairs = la case (1 m) ; un carreau = 25 cm.
-          <span class="mb-meuble">Dans le jeu, le meuble se met dos au mur le plus proche. Le style (objets « -noel », « -asie »…) ne fait que teinter.</span>
+          <span class="mb-meuble">Dans le jeu, le meuble se met dos au mur le plus proche. Un style (objets « -noel », « -asie »…) teinte le modèle de base, ou a son propre modèle et ses textures.</span>
           <span class="mb-decor">Un décor peut dépasser de sa case (arbres) ; dans le jeu, il est posé au centre de la case.</span></p>
+        <p class="leg" id="mb-var-leg"></p>
         <p class="leg" id="mb-ou"></p></div>
       <div>
         <div class="carte"><h2 class="mb-meuble">Meuble</h2><h2 class="mb-decor">Décor</h2>

@@ -5,9 +5,12 @@
 // L'aperçu les dessine avec formesTriangles() de modeles3d.js (mêmes calculs que le jeu). Un meuble du jeu a aussi ses objets
 // « meuble-<sorte>[-<style>] » (objets.json : nom, prix ; le style ne fait que teinter) et peut être vendu à la boutique de Capucine.
 // On peut changer un meuble, en ajouter un (copié d'un autre), en supprimer un, ou le remettre comme dans la Release.
+// Variantes (demande de steve, 2026-12-15) : chaque style d'un meuble (noel, asie…) ou chaque variante d'un décor peut avoir son propre
+// modèle (formes ou .glb) et ses propres textures / peinture (« variantes » de la fiche) ; un style sans variante = le modèle de base teinté.
 'use strict';
 const MB = {genre: 'meubles', liste: [], version: '', fiche: null, formes: [], objets: [], vendu: false, sel: -1, hist: [], futur: [], change: false,
-            yaw: 0.7, pitch: 0.35, dist: 2.4, cible: [0, 0.45, 0], gl: null, prog: null, buf: null, n: 0, filtre: '', style: 'standard'};
+            yaw: 0.7, pitch: 0.35, dist: 2.4, cible: [0, 0.45, 0], gl: null, prog: null, buf: null, n: 0, filtre: '', style: 'standard',
+            var: '', modeles: {'': {formes: [], glb: ''}}, varOrdre: []};
 // les teintes des styles (TEINTES de source/maison.h)
 const MB_TEINTES = {standard: [1, 1, 1], noel: [1.12, .86, .86], asie: [1.08, .9, .8], rustique: [.86, .76, .66], moderne: [.9, .97, 1.08]};
 
@@ -27,8 +30,9 @@ function mbGlInit(cv) {
   gl.bindBuffer(gl.ARRAY_BUFFER, MB.sol); gl.bufferData(gl.ARRAY_BUFFER, apSol(s), gl.STATIC_DRAW); MB.nsol = s.length / 9;
   TEX3D.abonnes.push(() => mbGlDessiner());
 }
+const mbEdite = () => MB.modeles[MB.var] ? MB.var : '';       // le modèle qu'on change : la variante, ou celui de base
 function mbTeinte(hex) {
-  const t = MB_TEINTES[MB.style] || [1, 1, 1], c = hexRGB(hex);
+  const t = mbEdite() ? [1, 1, 1] : MB_TEINTES[MB.style] || [1, 1, 1], c = hexRGB(hex);
   return '#' + c.map((v, k) => Math.max(0, Math.min(255, Math.round(v * t[k] * 255))).toString(16).padStart(2, '0')).join('');
 }
 function mbGlMaj() {
@@ -88,8 +92,6 @@ async function meublesCharger(garder, genre) {
   $('mb-supprimer').textContent = DEC() ? 'Supprimer ce décor' : 'Supprimer ce meuble';
   const d = await api(DEC() ? 'decors' : 'meubles', {});
   MB.liste = DEC() ? d.decors.map(mbDecor) : d.meubles; MB.version = d.version; MB.FORMES = d.formes; MB.STYLES = d.styles || ['standard'];
-  if (DEC()) MB.style = 'standard';
-  $('mb-style').innerHTML = MB.STYLES.map(s => `<option${s === MB.style ? ' selected' : ''}>${s}</option>`).join('');
   $('mb-depuis').innerHTML = '<option value="">(' + (DEC() ? 'une simple boule' : 'une simple caisse') + ')</option>' + MB.liste.map(m => `<option value="${esc(m.sorte)}">${esc(m.nom)}</option>`).join('');
   $('mb-sans').textContent = DEC() && d.sans.length ? 'Gardés dans le jeu (ils dépendent de leurs voisins ou de la carte) : ' + d.sans.join(', ') + '.' : '';
   meublesListe();
@@ -107,6 +109,9 @@ async function meubleOuvrir(sorte, force) {
   const j = DEC() ? mbDecor(await api('decor', {nom: sorte})) : await api('meuble', {sorte}), l = MB.liste.find(m => m.sorte === sorte) || {objets: [], cartes: []};
   MB.fiche = j; MB.version = j.version; MB.formes = JSON.parse(JSON.stringify(j.formes || [])); MB.objets = JSON.parse(JSON.stringify(l.objets));
   MB.vendu = l.vendu; MB.sel = -1; MB.hist = []; MB.futur = []; MB.change = false;
+  MB.modeles = {'': {formes: MB.formes, glb: j.glb || ''}}; MB.varOrdre = [];
+  for (const v of j.variantes || []) { MB.modeles[v.id] = {formes: JSON.parse(JSON.stringify(v.formes || [])), glb: v.glb || '', nom: v.nom}; MB.varOrdre.push(v.id); }
+  MB.var = ''; MB.style = 'standard';
   await mbGlbPrendre(j.glb || '');
   if (DEC()) {   // la caméra s'éloigne pour un grand décor (bâtiment : 3 x 3 cases)
     let h = 0.5, r = 0.5;
@@ -122,7 +127,55 @@ async function meubleOuvrir(sorte, force) {
     (l.cartes.length ? ' · posé dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 6).map(esc).join(', ') + (l.cartes.length > 6 ? '…' : '') : '') +
     (j.references.length ? ' · donné par : ' + j.references.map(esc).join(', ') : '');
   $('mb-remettre').disabled = l.etat !== 'change';
-  mbObjets(); mbTout(); mbEtat();
+  mbObjets(); mbVarListe(); mbTout(); mbEtat();
+}
+
+// ---------------------------------------------------------------- les variantes (chacune son modèle et ses textures)
+function mbVarGarder() { const k = mbEdite(); MB.modeles[k] = Object.assign({}, MB.modeles[k], {formes: MB.formes, glb: MB.glb || ''}); }
+async function mbVarAller(id, sansGarder) {
+  if (!sansGarder) mbVarGarder();
+  MB.var = id; if (!DEC()) MB.style = id || 'standard';
+  const m = MB.modeles[mbEdite()];
+  MB.formes = m.formes; MB.sel = -1; MB.hist = []; MB.futur = [];
+  await mbGlbPrendre(m.glb || ''); mbVarListe(); mbTout();
+}
+function mbVarListe() {
+  const opts = DEC() ? [['', 'Modèle de base'], ...MB.varOrdre.map(v => [v, 'Variante « ' + v + ' »']), ['+', '＋ Nouvelle variante…']]
+    : MB.STYLES.map(s => [s === 'standard' ? '' : s, s === 'standard' ? 'standard (modèle de base)' : s + (MB.modeles[s] ? ' (son propre modèle)' : ' (modèle de base teinté)')]);
+  $('mb-var').innerHTML = opts.map(([v, t]) => `<option value="${esc(v)}"${v === MB.var ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  const propre = !!mbEdite();
+  $('mb-var-creer').classList.toggle('cache', DEC() || !MB.var || propre);
+  $('mb-var-suppr').classList.toggle('cache', !propre);
+  $('mb-var-suppr').textContent = DEC() ? 'Supprimer cette variante' : 'Revenir au modèle de base teinté';
+  $('mb-var-leg').textContent = DEC()
+    ? (MB.varOrdre.length ? 'Sur la carte, chaque case prend au hasard le modèle de base ou une des ' + MB.varOrdre.length + ' variante(s). ' : 'Une variante = un autre modèle (formes ou .glb) avec ses textures ; chaque case de la carte en prend un au hasard. ') +
+      (propre ? 'Tu changes la variante « ' + MB.var + ' ».' : 'Tu changes le modèle de base.')
+    : !MB.var ? 'Tu changes le modèle de base (les styles sans modèle propre le reprennent, teinté).'
+    : propre ? 'Le style « ' + MB.var + ' » a son propre modèle et ses propres textures : tu changes celui-là.'
+    : 'Le style « ' + MB.var + ' » reprend le modèle de base, teinté : ce que tu changes ici change le modèle de base. « Lui donner son propre modèle » en fait une copie à part.';
+}
+async function mbVarCreer(id) {
+  mbVarGarder();
+  const base = MB.modeles[''];
+  // la copie part de ce qu'on voit (couleurs teintées par le style), avec le même .glb tant qu'on n'en importe pas un autre
+  const formes = JSON.parse(JSON.stringify(base.formes)).map(f => f.peinture ? f : Object.assign(f, {couleur: mbTeinte(f.couleur)}));
+  MB.modeles[id] = {formes, glb: ''};
+  if (base.glb && !formes.length) MB.modeles[id].formes = [{forme: 'boite', pos: [0, 0.25, 0], taille: [0.3, 0.25, 0.3], couleur: '#a8743e'}];
+  if (!MB.varOrdre.includes(id)) MB.varOrdre.push(id);
+  MB.change = true; await mbVarAller(id, true); mbEtat();
+  toast(base.glb ? 'Variante créée avec les formes du modèle de base : importe son propre .glb si besoin.' : 'Variante créée : change ses formes, ses textures ou peins-la. Enregistre pour la garder.');
+}
+async function mbVarSupprimer() {
+  const id = mbEdite(); if (!id) return;
+  if (!confirm(DEC() ? 'Supprimer la variante « ' + id + ' » ?' : 'Le style « ' + id + ' » reprendra le modèle de base, teinté. Oublier son propre modèle ?')) return;
+  delete MB.modeles[id]; MB.varOrdre = MB.varOrdre.filter(v => v !== id); MB.change = true;
+  MB.var = DEC() ? '' : MB.var;
+  const m = MB.modeles['']; MB.formes = m.formes; MB.sel = -1; MB.hist = []; MB.futur = [];
+  await mbGlbPrendre(m.glb || ''); mbVarListe(); mbTout(); mbEtat();
+}
+function mbVariantes() {
+  mbVarGarder();
+  return MB.varOrdre.map(v => ({id: v, nom: MB.modeles[v].nom, formes: MB.modeles[v].formes, glb: MB.modeles[v].glb}));
 }
 function mbObjets() {
   $('mb-objets').innerHTML = MB.objets.map((o, i) => `<tr><td><code>${esc(o.id)}</code></td>
@@ -183,7 +236,7 @@ function mbFiche() {
 
 // ---------------------------------------------------------------- le modèle .glb importé (Blender)
 // Envoyé dans decors3d/<nom>.glb ou meubles3d/<sorte>.glb (« envoyer » du Contenu), puis noté dans « glb » à l'enregistrement.
-const mbGlbChemin = () => (DEC() ? 'decors3d/' : 'meubles3d/') + MB.fiche.sorte.replace('@', '-') + '.glb';
+const mbGlbChemin = () => (DEC() ? 'decors3d/' : 'meubles3d/') + MB.fiche.sorte.replace('@', '-') + (mbEdite() ? '-' + mbEdite() : '') + '.glb';
 async function mbGlbPrendre(chemin) {
   MB.glb = chemin; MB.glbT = null;
   if (chemin) try { MB.glbT = await glbCharger(chemin); } catch (e) { toast(chemin + ' : ' + e.message); }
@@ -205,7 +258,14 @@ async function mbGlbImporter(f) {
 function mbBoutons() {
   $('mb-chercher').oninput = e => { MB.filtre = e.target.value; meublesListe(); };
   $('mb-liste').onchange = e => meubleOuvrir(e.target.value).catch(x => toast(x.message));
-  $('mb-style').onchange = e => { MB.style = e.target.value; mbGlMaj(); };
+  $('mb-var').onchange = e => {
+    const v = e.target.value;
+    if (v !== '+') { mbVarAller(v).catch(x => toast(x.message)); return; }
+    const n = (prompt('Nom de la nouvelle variante (lettres sans accent, chiffres, tirets : « mousse », « 2 »…) :') || '').trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9-]{0,15}$/.test(n) || MB.modeles[n]) { if (n) toast(MB.modeles[n] ? 'Elle existe déjà.' : 'Nom invalide.'); mbVarListe(); return; }
+    mbVarCreer(n).catch(x => toast(x.message)); };
+  $('mb-var-creer').onclick = () => { if (MB.var && !mbEdite()) mbVarCreer(MB.var).catch(x => toast(x.message)); };
+  $('mb-var-suppr').onclick = () => mbVarSupprimer().catch(x => toast(x.message));
   $('mb-nom').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-vendu').onchange = () => { MB.change = true; mbEtat(); };
   $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-traversable').onchange = $('mb-aligner').onchange = $('mb-varier').oninput = () => { MB.change = true; mbEtat(); };
@@ -218,7 +278,7 @@ function mbBoutons() {
   // peindre sur le modèle (peindre3d.js) : contenu/peintures/meuble-<sorte>.png ou decor-<nom>.png
   const mbAppliquer = f => { mbMemo(); f(MB.formes); mbTout(); };
   $('mb-peindre').onclick = () => { if (!MB.fiche) return; if (!MB.formes.length) { toast('Pas de forme à peindre (le .glb importé garde sa texture).'); return; }
-    peindreOuvrir({titre: MB.fiche.nom, formes: MB.formes, nom: peintNom((DEC() ? 'decor-' : 'meuble-') + MB.fiche.sorte), cible: MB.cible.slice(), dist: MB.dist, appliquer: mbAppliquer}).catch(e => toast(e.message)); };
+    peindreOuvrir({titre: MB.fiche.nom, formes: MB.formes, nom: peintNom((DEC() ? 'decor-' : 'meuble-') + MB.fiche.sorte + (mbEdite() ? '-' + mbEdite() : '')), cible: MB.cible.slice(), dist: MB.dist, appliquer: mbAppliquer}).catch(e => toast(e.message)); };
   $('mb-sanspeinture').onclick = () => { if (MB.fiche) peindreEnlever({titre: MB.fiche.nom, appliquer: mbAppliquer}); };
   $('mb-face').onclick = () => { MB.yaw = 0; MB.pitch = 0.1; mbGlDessiner(); };
   $('mb-cote').onclick = () => { MB.yaw = Math.PI / 2; MB.pitch = 0.1; mbGlDessiner(); };
@@ -226,12 +286,13 @@ function mbBoutons() {
   $('mb-json').onclick = () => { const t = prompt('Les formes en JSON (copier, ou coller d\'autres formes) :', JSON.stringify(MB.formes));
     if (t && t !== JSON.stringify(MB.formes)) { try { const m = JSON.parse(t); if (!Array.isArray(m) || (!m.length && !MB.glb)) throw 0; mbMemo(); MB.formes = m; MB.sel = -1; mbTout(); } catch (e) { toast('JSON mal écrit.'); } } };
   $('mb-enregistrer').onclick = () => agir($('mb-enregistrer'), async () => {
-    const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: MB.formes, glb: MB.glb,
+    const variantes = mbVariantes(), base = MB.modeles[''];
+    const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes,
                                                  tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, traversable: $('mb-traversable').checked, aligner: $('mb-aligner').checked, varier: +$('mb-varier').value || 0})
-      : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: MB.formes, glb: MB.glb, objets: MB.objets,
+      : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes, objets: MB.objets,
                                     vendu: MB.objets.length ? $('mb-vendu').checked : undefined});
     MB.version = r.version; MB.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
-    await meublesCharger(MB.fiche.sorte);
+    const v = MB.var; await meublesCharger(MB.fiche.sorte); if (v) await mbVarAller(v);
   });
   $('mb-remettre').onclick = () => { if (!confirm('Remettre les formes de ' + MB.fiche.nom + ' comme dans la Release ?')) return;
     agir($('mb-remettre'), async () => { await api(DEC() ? 'decor_remettre' : 'meuble_remettre', DEC() ? {nom: MB.fiche.sorte} : {sorte: MB.fiche.sorte}); MB.change = false; await meublesCharger(MB.fiche.sorte); toast('Remis comme dans la Release.'); }); };

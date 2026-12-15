@@ -2,7 +2,8 @@
    - les meubles : les objets « meuble » du sac (boutiques, coffres, cadeaux) se posent sur une case de la maison
      (Menu → Décorer, seulement chez soi). On les range dans le sac d'un autre appui. Chaque étage a les siens.
      L'image d'un meuble vient de son nom : « meuble-<sorte>[-<style>] » (lit, chaise, baignoire… ; standard, noel, asie,
-     rustique, moderne), dessiné par mobilier() de decors.h et teinté selon le style ;
+     rustique, moderne), dessiné par mobilier() de decors.h et teinté selon le style, ou avec la variante du style
+     (son modèle et ses textures, « variantes » de meubles3d.json) quand il en a une ;
    - le sol et les murs : un choix de contenu/maison.json (sols : une tuile de l'intérieur ; murs : deux couleurs et un motif),
      gratuit, sur toute la maison (étage et sous-sol compris) ;
    - les vitrines (objets « vitrine » des cartes, au sous-sol) : les trouvailles d'une collection, exposées ;
@@ -86,25 +87,31 @@ static float meubleAngle(int x, int z) {
     return a;
 }
 
-/* les maillages des meubles : un par sorte, faits à la demande */
-static struct { char sorte[28]; Mesh m; } MEUB[96]; static int NMEUB;
-static Mesh *meubleMesh(const char *sorte) {
-    for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte)) return &MEUB[i].m;
-    if (NMEUB >= 96) return &MEUB[0].m;
+/* le style a-t-il sa propre variante (son modèle, ses textures) dans meubles3d.json ? sinon : le modèle de base, teinté */
+static int meubleAVariante(const char *sorte, int st) { return st > 0 && varianteDe(meubleJSON(sorte), STYLES_MEUBLE[st]) != NULL; }
+/* les maillages des meubles : un par sorte (et par style qui a sa variante), faits à la demande */
+static struct { char sorte[28]; int st; Mesh m; } MEUB[160]; static int NMEUB;
+static Mesh *meubleMesh(const char *sorte, int st) {
+    if (!meubleAVariante(sorte, st)) st = 0;
+    for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte) && MEUB[i].st == st) return &MEUB[i].m;
+    if (NMEUB >= 160) return &MEUB[0].m;
     Constr c = {0};
-    if (!mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3))       /* une sorte inconnue : une caisse en bois */
+    MEUBLE_VARIANTE = st ? STYLES_MEUBLE[st] : NULL;
+    int ok = mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3);
+    MEUBLE_VARIANTE = NULL;
+    if (!ok)       /* une sorte inconnue : une caisse en bois */
         { cBoite(&c, transfo(v3(0, .25f, 0), v3(0, 0, 0), v3(.3f, .25f, .3f)), couleurHex("#a8743e"), 0);
           cBoite(&c, transfo(v3(0, .25f, .301f), v3(0, 0, 0), v3(.22f, .17f, .001f)), couleurHex("#6b4426"), 0); }
-    snprintf(MEUB[NMEUB].sorte, sizeof MEUB[NMEUB].sorte, "%s", sorte); MEUB[NMEUB].m = envoyer(&c);
+    snprintf(MEUB[NMEUB].sorte, sizeof MEUB[NMEUB].sorte, "%s", sorte); MEUB[NMEUB].st = st; MEUB[NMEUB].m = envoyer(&c);
     return &MEUB[NMEUB++].m;
 }
 static void meubleDessiner(const char *id, int x, int z, float alpha, float pulse) {
     char sorte[28]; int st; meubleSorte(id, sorte, sizeof sorte, &st);
     V3 p = v3(x + .5f, hauteurSol(x + .5f, z + .5f), z + .5f);
     if (!boiteVisible(vadd(p, v3(-.6f, 0, -.6f)), vadd(p, v3(.6f, 2.2f, .6f)))) return;
-    const float *t = TEINTES[st];
+    const float *t = TEINTES[meubleAVariante(sorte, st) ? 0 : st];      /* une variante a ses couleurs : pas de teinte */
     if (alpha < 1) { glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); }
-    dessiner(meubleMesh(sorte), m4mul(m4trans(p), m4rotY(meubleAngle(x, z))), t[0] * pulse, t[1] * pulse, t[2] * pulse, alpha);
+    dessiner(meubleMesh(sorte, st), m4mul(m4trans(p), m4rotY(meubleAngle(x, z))), t[0] * pulse, t[1] * pulse, t[2] * pulse, alpha);
     if (alpha < 1) glDisable(GL_BLEND);
 }
 
