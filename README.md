@@ -528,6 +528,14 @@ par-dessus (aucune forme permise). Le jeu (`glbAjouter` de decors.h) garde ses n
 le .glb). 1 unité = 1 m, posé sur le sol, l'avant de Blender vers +z. 20 000 triangles au plus. `tools/glb_essai.py` écrit un petit .glb
 « comme Blender » (étape 72 du scénario, capture `78-textures`). Les Animones faits dans Blender passent toujours par Contenu → `animones3d/<id>.glb`.
 
+**Télécharger pour Blender (.glb)** (Modèles 3D → Animones, Meubles, Décors des cartes, Personnages ; demande de steve) : le modèle qu'on voit
+dans l'aperçu, en `.glb` que Blender ouvre (Fichier → Importer → glTF 2.0). Une forme = un objet nommé (« 3 boite », « haut 2 sphere »…, la
+forme d'origine dans sa propriété `animone_forme`), le .glb déjà importé = l'objet « modele-importe » ; un matériau par couleur et par
+texture, les textures et la peinture **dans** le fichier (répétées, sans lissage). Meubles et décors : la variante ou le style choisi, et
+« … et toutes ses variantes » (un fichier chacune). Le fichier se réimporte par « Importer un .glb » (qui propose alors d'enlever les
+formes de la liste, déjà dedans). Personnages : le héros entier de l'aperçu ; Animones : sans squelette ni animations (pas de réimport).
+Écrit par `glbExporter` de `serveur/formes3d.js` ; le scénario relit `tools/essais/telecharge-admin.glb`, un fichier téléchargé ainsi.
+
 ### Peindre directement sur les modèles (page d'admin du NAS, demande de steve)
 
 **🖌 Peindre sur le modèle** (Modèles 3D → Animones, Meubles, Décors des cartes, Personnages) ouvre une fenêtre de peinture. Le modèle

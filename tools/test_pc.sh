@@ -98,6 +98,8 @@ if [ "$1" = tactile ]; then export ANIMONE3D_ECRAN=1600x720 ANIMONE3D_TACTILE=1;
 export ANIMONE3D_TEST="$1" ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees
 # un .glb « comme Blender » importé sur le NAS (étape 71)
 mkdir -p /tmp/animone3d/donnees/nas/decors3d && python3 tools/glb_essai.py /tmp/animone3d/donnees/nas/decors3d/essai-blender.glb > /dev/null
+# un .glb écrit par « Télécharger pour Blender » de la page d'admin (glbExporter de serveur/formes3d.js), réimporté tel quel
+cp tools/essais/telecharge-admin.glb /tmp/animone3d/donnees/nas/decors3d/
 # une image peinte et un .glb peint (étape 73 : la peinture des modèles)
 python3 tools/peinture_essai.py /tmp/animone3d/donnees/nas
 lancer
