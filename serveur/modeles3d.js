@@ -163,6 +163,8 @@ function m3Boutons() {
     if (t && t !== JSON.stringify(M3.modele)) { try { const m = JSON.parse(t); if (!Array.isArray(m)) throw 0; memo(); M3.modele = m; M3.sel = -1; toutRedessiner(); } catch (e) { toast('JSON mal écrit.'); } } };
   $('m3-telecharger').onclick = () => { const f = Object.assign({}, M3.fiche, {modele: M3.modele}); delete f._change;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(f, null, 1)], {type: 'application/json'})); a.download = M3.fiche.id + '.json'; a.click(); };
+  // le modèle dans Blender (formes, textures et peinture dans le fichier ; une forme = un objet), sans squelette ni animations
+  $('m3-blender').onclick = () => { if (M3.fiche) agir($('m3-blender'), async () => toast(await glbTelecharger('animone-' + M3.fiche.id + '.glb', glbParties(M3.modele)))); };
   $('m3-enregistrer').onclick = () => agir($('m3-enregistrer'), async () => {
     const r = await api('modele_ecrire', {id: M3.fiche.id, modele: M3.modele, echelle: M3.fiche.echelle || 1, squelette: M3.fiche.squelette, icone: iconePNG()});
     M3.change = false; etatBoutons(); toast('Enregistré : ' + r.triangles.join(' / ') + ' triangles. Les consoles le prendront au prochain lancement.');

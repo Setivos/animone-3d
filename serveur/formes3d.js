@@ -272,3 +272,100 @@ async function glbCharger(chemin) {
   if (!GLB3D[chemin]) GLB3D[chemin] = fetch('/' + chemin + '?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('fichier absent'); return r.arrayBuffer(); }).then(b => glbTriangles(b, chemin));
   return GLB3D[chemin];
 }
+
+// ---------------------------------------------------------------- un modèle → .glb pour Blender (bouton « Télécharger pour Blender »)
+// parties = [{nom, T, extras}] : un nœud par partie (une forme, le .glb importé…), nommé pour s'y retrouver dans Blender.
+// Un matériau par couleur et par texture (baseColorFactor en linéaire, comme le lit source/modele.h ; image PNG DANS le .glb,
+// répétée et sans lissage) ; sommets partagés, sans normales (Blender et le jeu les calculent : facettes plates).
+// Le fichier se réimporte par « Importer un .glb » (meubles, décors) : glbTriangles() et le jeu lisent ce qu'on écrit ici.
+async function glbExporter(parties, nomScene) {
+  const lin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  const nomDeCase = {}; for (const [n, c] of Object.entries(TEX3D.cases)) nomDeCase[c] = n;
+  // les images des textures (déjà chargées par les aperçus ; on attend un peu celles qui arrivent)
+  const pngs = {}, manque = [];
+  const image = async c => {
+    if (c in pngs) return pngs[c];
+    const nom = nomDeCase[c]; let im = nom && TEX3D.images[nom];
+    for (let k = 0; !im && nom && k < 50; k++) { await new Promise(r => setTimeout(r, 100)); im = TEX3D.images[nom]; }
+    if (!im) { manque.push(nom || String(c)); return (pngs[c] = null); }
+    const cv = document.createElement('canvas'); cv.width = im.naturalWidth || im.width; cv.height = im.naturalHeight || im.height;
+    cv.getContext('2d').drawImage(im, 0, 0);
+    const b = await new Promise(r => cv.toBlob(r, 'image/png'));
+    return (pngs[c] = {octets: new Uint8Array(await b.arrayBuffer()), nom: nom.replace(/^(glb:|peint:)/, '').replace(/[\/#@?]+/g, '-')});
+  };
+  const doc = {asset: {version: '2.0', generator: 'Animone 3D (page d\'admin)'}, scene: 0, scenes: [{name: nomScene || 'modele', nodes: []}],
+               nodes: [], meshes: [], materials: [], accessors: [], bufferViews: [], buffers: [{byteLength: 0}]};
+  const morceaux = []; let taille = 0;
+  const ajouter = (octets, cible) => {
+    while (taille % 4) { morceaux.push(new Uint8Array(1)); taille++; }
+    const v = {buffer: 0, byteOffset: taille, byteLength: octets.byteLength}; if (cible) v.target = cible;
+    morceaux.push(new Uint8Array(octets.buffer, octets.byteOffset, octets.byteLength)); taille += octets.byteLength;
+    doc.bufferViews.push(v); return doc.bufferViews.length - 1;
+  };
+  const mats = {}, imgs = {};
+  const materiau = async (col, tx) => {
+    const im = tx >= 0 ? await image(tx) : null, t = im ? tx : -1;
+    const hex = '#' + col.map(v => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, '0')).join('');
+    const cle = hex + '|' + t;
+    if (cle in mats) return mats[cle];
+    const m = {name: (im ? im.nom + ' ' : '') + hex, pbrMetallicRoughness: {baseColorFactor: [...col.map(v => lin(Math.min(1, Math.max(0, v)))), 1], metallicFactor: 0, roughnessFactor: 1}};
+    if (im) {
+      if (!(t in imgs)) {
+        if (!doc.images) { doc.images = []; doc.textures = []; doc.samplers = [{magFilter: 9728, minFilter: 9728, wrapS: 10497, wrapT: 10497}]; }
+        doc.images.push({name: im.nom, mimeType: 'image/png', bufferView: ajouter(im.octets)});
+        doc.textures.push({sampler: 0, source: doc.images.length - 1}); imgs[t] = doc.textures.length - 1;
+      }
+      m.pbrMetallicRoughness.baseColorTexture = {index: imgs[t]}; m.alphaMode = 'MASK'; m.alphaCutoff = 0.5;
+    }
+    doc.materials.push(m); return (mats[cle] = doc.materials.length - 1);
+  };
+  for (const p of parties) {
+    if (!p.T || !p.T.length) continue;
+    const groupes = new Map();                  // matériau → triangles
+    for (const t of p.T) { const m = await materiau(t[3], t[4] ? t[5] : -1); if (!groupes.has(m)) groupes.set(m, []); groupes.get(m).push(t); }
+    const prims = [];
+    for (const [m, tris] of groupes) {
+        const avecUV = !!doc.materials[m].pbrMetallicRoughness.baseColorTexture, P = [], U = [], I = [], vus = new Map();
+        let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+        for (const t of tris) for (let k = 0; k < 3; k++) {
+          const q = t[k], u = avecUV ? [t[4][2 * k], t[4][2 * k + 1]] : null;
+          const cle = q.map(x => Math.round(x * 1e5)).join(',') + (u ? '|' + u.map(x => Math.round(x * 1e5)).join(',') : '');
+          let i = vus.get(cle);
+          if (i === undefined) { i = P.length / 3; vus.set(cle, i); P.push(...q); if (u) U.push(...u);
+            for (let e = 0; e < 3; e++) { mn[e] = Math.min(mn[e], q[e]); mx[e] = Math.max(mx[e], q[e]); } }
+          I.push(i);
+        }
+        const nv = P.length / 3, grand = nv > 65535;
+        const a = {POSITION: doc.accessors.push({bufferView: ajouter(new Float32Array(P), 34962), componentType: 5126, count: nv, type: 'VEC3', min: mn, max: mx}) - 1};
+        if (avecUV) a.TEXCOORD_0 = doc.accessors.push({bufferView: ajouter(new Float32Array(U), 34962), componentType: 5126, count: nv, type: 'VEC2'}) - 1;
+        const ind = doc.accessors.push({bufferView: ajouter(grand ? new Uint32Array(I) : new Uint16Array(I), 34963), componentType: grand ? 5125 : 5123, count: I.length, type: 'SCALAR'}) - 1;
+        prims.push({attributes: a, indices: ind, material: m, mode: 4});
+    }
+    doc.meshes.push({name: p.nom, primitives: prims});
+    const n = {name: p.nom, mesh: doc.meshes.length - 1}; if (p.extras) n.extras = p.extras;
+    doc.nodes.push(n); doc.scenes[0].nodes.push(doc.nodes.length - 1);
+  }
+  if (!doc.nodes.length) throw new Error('Rien à télécharger : le modèle est vide.');
+  while (taille % 4) { morceaux.push(new Uint8Array(1)); taille++; }
+  doc.buffers[0].byteLength = taille;
+  if (!doc.materials.length) delete doc.materials;
+  let js = new TextEncoder().encode(JSON.stringify(doc)); const pad = (4 - js.length % 4) % 4;
+  if (pad) { const j2 = new Uint8Array(js.length + pad).fill(0x20); j2.set(js); js = j2; }
+  const tete = new DataView(new ArrayBuffer(20)); tete.setUint32(0, 0x46546C67, true); tete.setUint32(4, 2, true);
+  tete.setUint32(8, 20 + js.length + 8 + taille, true); tete.setUint32(12, js.length, true); tete.setUint32(16, 0x4E4F534A, true);
+  const binTete = new DataView(new ArrayBuffer(8)); binTete.setUint32(0, taille, true); binTete.setUint32(4, 0x004E4942, true);
+  return {blob: new Blob([tete.buffer, js, binTete.buffer, ...morceaux], {type: 'model/gltf-binary'}), manque};
+}
+// des formes (et, au besoin, les triangles d'un .glb importé) → un nœud par forme
+function glbParties(formes, glbT, prefixe) {
+  const P = [];
+  if (glbT && glbT.length) P.push({nom: 'modele-importe', T: glbT});
+  formes.forEach((f, i) => P.push({nom: (prefixe ? prefixe + ' ' : '') + (i + 1) + ' ' + (f.forme || 'sphere') + (f.os ? ' ' + f.os : ''), T: formesTriangles([f], -1, false), extras: {animone_forme: JSON.stringify(f)}}));
+  return P;
+}
+async function glbTelecharger(fichier, parties) {
+  const {blob, manque} = await glbExporter(parties, fichier.replace(/\.glb$/, ''));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fichier; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  return manque.length ? fichier + ' téléchargé, sans ces textures (pas encore chargées) : ' + manque.join(', ') : fichier + ' téléchargé : dans Blender, Fichier → Importer → glTF 2.0.';
+}

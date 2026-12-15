@@ -178,6 +178,7 @@ main.large { max-width:1400px; }
           <p class="err" id="m3-etat"></p>
           <div class="ligne"><img id="m3-avant" alt=""><span class="leg">L'image de repli 2D actuelle. « Enregistrer » refait le modèle 3D (.glb) et cette image ; les consoles les prennent au prochain lancement.</span></div>
           <div class="ligne"><button class="b gris petit" id="m3-json">Recette en JSON</button><button class="b gris petit" id="m3-telecharger">Télécharger la fiche</button>
+            <button class="b gris petit" id="m3-blender">Télécharger pour Blender (.glb)</button>
             <button class="b gris petit" id="m3-remettre">Remettre comme dans la Release</button></div>
           <p class="leg">Pour garder un changement dans le dépôt : télécharger la fiche et la mettre dans <code>contenu/animones/</code>.</p></div>
       </div>
@@ -230,10 +231,13 @@ main.large { max-width:1400px; }
             <span class="leg">(0,15 = ± 15 %)</span></div>
           <div class="m3-l"><b>Modèle Blender</b><span id="mb-glb" class="leg">aucun</span>
             <button class="b gris petit" id="mb-glb-importer">Importer un .glb</button><button class="b gris petit" id="mb-glb-enlever">Enlever le .glb</button>
+            <button class="b gris petit" id="mb-blender">Télécharger pour Blender (.glb)</button><button class="b gris petit" id="mb-blender-tous">… et toutes ses variantes</button>
             <input type="file" id="mb-glb-fichier" accept=".glb" class="cache"></div>
           <p class="leg">Dans Blender : Fichier → Exporter → glTF 2.0, format « glTF Binary (.glb) ». 1 unité = 1 mètre, posé sur le sol (z = 0 dans Blender),
             l'avant (vue de face de Blender) regarde vers +z ici. Couleurs, couleurs des sommets et textures (images dans le .glb) sont gardées ;
-            les formes de la liste s'ajoutent par-dessus (on peut les enlever toutes).</p></div>
+            les formes de la liste s'ajoutent par-dessus (on peut les enlever toutes).
+            « Télécharger pour Blender » donne le modèle qu'on voit (formes, .glb importé, textures et peinture dans le fichier, une forme = un objet
+            dans Blender) : on le change dans Blender puis on le réimporte ici.</p></div>
         <div class="carte"><h2>Formes</h2>
           <div class="ligne"><b id="mb-nb"></b><button class="b petit" id="mb-ajouter">+ Forme</button><button class="b gris petit" id="mb-dupliquer">Dupliquer</button>
             <button class="b gris petit" id="mb-enlever">Enlever</button><button class="b gris petit" id="mb-monter">↑</button><button class="b gris petit" id="mb-descendre">↓</button></div>
@@ -303,6 +307,7 @@ main.large { max-width:1400px; }
             <button class="b gris petit" id="pj-annuler">↶ Annuler</button><button class="b gris petit" id="pj-refaire">↷ Refaire</button></div>
           <p class="err" id="pj-etat"></p>
           <div class="ligne"><button class="b gris petit" id="pj-json">Formes en JSON</button>
+            <button class="b gris petit" id="pj-blender">Télécharger pour Blender (.glb)</button>
             <button class="b gris petit" id="pj-remettre">Remettre comme dans la Release</button>
             <button class="b gris petit" id="pj-supprimer" style="color:var(--rouge)">Supprimer cette pièce</button></div>
           <p class="leg">Les consoles prennent les changements au prochain lancement (<code>apparence3d.json</code>, gardé aux mises à jour ; chaque version est aussi dans l'historique de l'atelier).</p></div>

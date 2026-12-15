@@ -44,6 +44,19 @@ function pjCorps() {
   return p ? pjConcret(p.formes || [], 'peau', -1) : [];
 }
 
+// pour « Télécharger pour Blender » : la pièce ouverte, puis le corps et les autres pièces essayées (comme pjGlMaj)
+function pjBlenderParties() {
+  const cur = PJ.fiche && PJ.fiche.partie;
+  let P = glbParties(pjConcret(PJ.formes, cur, -1), null, PJ.fiche.id);
+  if (cur !== 'corps') P = P.concat(glbParties(pjCorps(), null, 'corps'));
+  for (const k of PJ.parties) {
+    if (k === 'peau' || k === cur) continue;
+    const id = PJ.essai[k], p = id && PJ.cache[id];
+    if (p) P = P.concat(glbParties(pjConcret(p.formes || [], k, -1), null, k));
+  }
+  return P;
+}
+
 // ---------------------------------------------------------------- WebGL (comme meubles3d.js)
 function pjGlInit(cv) {
   const gl = cv.getContext('webgl', {preserveDrawingBuffer: true, antialias: true});
@@ -240,6 +253,8 @@ function pjBoutons() {
   $('pj-entier').onclick = () => { PJ.cible = [0, 0.62, 0]; PJ.dist = 3.2; pjGlDessiner(); };
   $('pj-json').onclick = () => { const t = prompt('Les formes en JSON (copier, ou coller d\'autres formes) :', JSON.stringify(PJ.formes));
     if (t && t !== JSON.stringify(PJ.formes)) { try { const m = JSON.parse(t); if (!Array.isArray(m) || !m.length) throw 0; pjMemo(); PJ.formes = m; PJ.sel = -1; pjTout(); } catch (e) { toast('JSON mal écrit.'); } } };
+  // le héros entier comme dans l'aperçu (la pièce ouverte d'abord), une forme = un objet dans Blender
+  $('pj-blender').onclick = () => { if (PJ.fiche) agir($('pj-blender'), async () => toast(await glbTelecharger('personnage-' + PJ.fiche.id + '.glb', pjBlenderParties()))); };
   $('pj-enregistrer').onclick = () => agir($('pj-enregistrer'), async () => {
     await api('apparence_ecrire', {id: PJ.fiche.id, version: PJ.version, nom: $('pj-nom').value, aussi: $('pj-aussi').value, verrou: $('pj-verrou').checked,
                                    prix: +$('pj-prix').value || 0, succes: $('pj-succes').value, formes: PJ.formes});

@@ -1924,6 +1924,14 @@ static int autotestMaj(float dt) {
                 verifier(tb == 12 && fabsf(ymin) < 1e-3f && fabsf(ymax - 1.2f) < 1e-3f && tx, "un .glb de Blender : 12 triangles, nœud agrandi (1,2 m de haut), texture de son image");
             } else verifier(0, "un .glb de Blender : decors3d/essai-blender.glb lu (tools/test_pc.sh le prépare)");
             free(b.v);
+            /* un .glb téléchargé par la page d'admin (« Télécharger pour Blender », glbExporter de formes3d.js) : le cube texturé
+               importé + une boîte en briques ; matériaux baseColorFactor + image dans le .glb, sommets partagés, sans normales */
+            CONTENU_NAS = 1; Constr x = {0};
+            int tx2 = glbAjouter(&x, "decors3d/telecharge-admin.glb", m4id()); CONTENU_NAS = nasAvant;
+            { float ymax = -1e9f; int toutTex = tx2 > 0;
+              for (int k = 0; k < x.n; k++) { float *d = x.v + (size_t)k * VF; ymax = fmaxf(ymax, d[1]); if (d[12] < 0) toutTex = 0; }
+              verifier(tx2 == 24 && fabsf(ymax - 1.2f) < 1e-3f && toutTex, "un .glb de « Télécharger pour Blender » : relu par le jeu (24 triangles, textures)"); }
+            free(x.v);
             size_t n = 0; unsigned char *png = (unsigned char *)lireContenu("textures/tuiles.png", &n);
             int t = png ? texTuilePNG("essai.glb#0", png, n) : -1; free(png);
             verifier(t >= 0 && t != bois && texTuilePNG("essai.glb#0", NULL, 0) == t, "une image dans un .glb : rangée dans l'atlas une seule fois");

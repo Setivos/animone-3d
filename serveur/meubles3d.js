@@ -146,6 +146,7 @@ function mbVarListe() {
   const propre = !!mbEdite();
   $('mb-var-creer').classList.toggle('cache', DEC() || !MB.var || propre);
   $('mb-var-suppr').classList.toggle('cache', !propre);
+  $('mb-blender-tous').classList.toggle('cache', !MB.varOrdre.length);
   $('mb-var-suppr').textContent = DEC() ? 'Supprimer cette variante' : 'Revenir au modèle de base teinté';
   $('mb-var-leg').textContent = DEC()
     ? (MB.varOrdre.length ? 'Sur la carte, chaque case prend au hasard le modèle de base ou une des ' + MB.varOrdre.length + ' variante(s). ' : 'Une variante = un autre modèle (formes ou .glb) avec ses textures ; chaque case de la carte en prend un au hasard. ') +
@@ -249,9 +250,32 @@ async function mbGlbImporter(f) {
   const T = glbTriangles(buf, chemin + '@' + Date.now());           // lisible ? (lève une erreur claire sinon ; nouvelle clé : images neuves)
   if (T.length > 20000) throw new Error(T.length + ' triangles : c\'est trop pour la Switch (20 000 au plus, 2 000 conseillés pour un décor répété).');
   await api('envoyer?chemin=' + encodeURIComponent(chemin), buf, true);
-  GLB3D[chemin] = Promise.resolve(T); await mbGlbPrendre(chemin); MB.change = true; mbEtat(); mbGlMaj();
+  GLB3D[chemin] = Promise.resolve(T); await mbGlbPrendre(chemin); MB.change = true;
+  if (MB.formes.length && confirm('Enlever les ' + MB.formes.length + ' forme(s) de la liste ?\n(Oui si ce .glb vient de « Télécharger pour Blender » : il les contient déjà, sinon elles seraient en double.)')) {
+    mbMemo(); MB.formes = []; MB.sel = -1; mbTout(); }
+  mbEtat(); mbGlMaj();
   let b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const t of T) for (const p of t.slice(0, 3)) for (let k = 0; k < 3; k++) { b[k] = Math.min(b[k], p[k]); b[k + 3] = Math.max(b[k + 3], p[k]); }
   toast('Importé : ' + T.length + ' triangles, ' + (b[3] - b[0]).toFixed(2) + ' × ' + (b[4] - b[1]).toFixed(2) + ' × ' + (b[5] - b[2]).toFixed(2) + ' m. Enregistre pour l\'utiliser dans le jeu.');
+}
+
+// ---------------------------------------------------------------- télécharger pour Blender (formes3d.js : glbExporter)
+const mbFichier = k => (DEC() ? 'decor-' : 'meuble-') + MB.fiche.sorte.replace('@', '-') + (k ? '-' + k : '') + '.glb';
+// le modèle qu'on voit (la variante ou le style choisi, teinté comme l'aperçu)
+async function mbBlender() {
+  const vue = MB.formes.map(f => Object.assign({}, f, f.peinture ? {couleur: mbTeinte('#ffffff'), teinte: true} : {couleur: mbTeinte(f.couleur)}));
+  toast(await glbTelecharger(mbFichier(MB.var || (MB.style !== 'standard' ? MB.style : '')), glbParties(vue, MB.glbT)));
+}
+// le modèle de base et chacune de ses variantes, un fichier chacun
+async function mbBlenderTous() {
+  mbVarGarder();
+  const ids = ['', ...MB.varOrdre]; let dit = '';
+  for (const k of ids) {
+    const m = MB.modeles[k]; let T = null;
+    if (m.glb) try { T = await glbCharger(m.glb); } catch (e) { toast(m.glb + ' : ' + e.message); }
+    dit = await glbTelecharger(mbFichier(k), glbParties(m.formes || [], T));
+    await new Promise(r => setTimeout(r, 400));          // le navigateur prend les téléchargements un par un
+  }
+  toast(ids.length + ' fichier(s) téléchargé(s)' + (dit.includes('sans ces textures') ? ' (des textures manquaient)' : '') + '.');
 }
 
 // ---------------------------------------------------------------- les boutons
@@ -321,6 +345,8 @@ function mbBoutons() {
     $('mb-n-id').value = $('mb-n-nom').value = ''; MB.change = false; await meublesCharger(r.sorte || r.nom);
     toast(DEC() ? 'Décor créé : à poser dans une carte avec l\'atelier (Cartes → Décor).' : 'Meuble créé : on peut maintenant changer ses formes.');
   });
+  $('mb-blender').onclick = () => { if (MB.fiche) agir($('mb-blender'), mbBlender); };
+  $('mb-blender-tous').onclick = () => { if (MB.fiche) agir($('mb-blender-tous'), mbBlenderTous); };
   $('mb-glb-importer').onclick = () => $('mb-glb-fichier').click();
   $('mb-glb-fichier').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) agir($('mb-glb-importer'), () => mbGlbImporter(f)); };
   $('mb-glb-enlever').onclick = async () => {
