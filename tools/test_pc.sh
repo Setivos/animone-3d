@@ -17,6 +17,9 @@ rm -rf /tmp/animone3d; mkdir -p /tmp/animone3d
 # une date fixe pour le scénario (sans fête ni événement du calendrier : une fête change les cartes et les répliques) ;
 # ANIMONE_DATE=… tools/test_pc.sh base pour essayer un autre jour
 export ANIMONE_DATE="${ANIMONE_DATE:-2026-12-13}"
+if [ "$1" = base ]; then
+  export ANIMONE3D_DOCK=1
+fi
 lancer() {
   if [ -z "$DISPLAY" ] && command -v xvfb-run >/dev/null; then
     xvfb-run -a -s "-screen 0 ${ANIMONE3D_ECRAN:-1280x720}x24" ./build-pc/animone3d

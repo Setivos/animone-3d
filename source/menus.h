@@ -16,7 +16,7 @@ static void optionsCharger(void) {
     if (j) { OPT.ips = (int)jnum(j, "ips", 0); OPT.texte = (int)clampf((float)jnum(j, "texte", 1), 0, 2);
              OPT.rencontres = (int)jnum(j, "rencontres", 1); OPT.inverser = (int)jnum(j, "inverser", 0);
              OPT.mus = (int)clampf((float)jnum(j, "musique", 5), 0, 10); OPT.fx = (int)clampf((float)jnum(j, "bruitages", 8), 0, 10);   /* comme Animone 2D : 0,5 et 0,8 */
-             sonsPas = jnum(j, "pas", 1) != 0; voixEcoute = jnum(j, "voixEcoute", 1) != 0; voixVol = clampf((float)jnum(j, "voixVol", 0.9), 0, 1); vibreOn = jnum(j, "vibre", 1) != 0; vibreForce = clampf((float)jnum(j, "vibreForce", 0.7), 0.1f, 1);
+             sonsPas = jnum(j, "pas", 1) != 0; vibreOn = jnum(j, "vibre", 1) != 0; vibreForce = clampf((float)jnum(j, "vibreForce", 0.7), 0.1f, 1);
              OPT.rapide = jnum(j, "rapide", 0) != 0; OPT.grand = (int)jnum(j, "grand", -1); GAUCHER_OPT = jnum(j, "gaucher", 0) != 0;
              const cJSON *tc = cJSON_GetObjectItem(j, "touches");
              for (int k = 0; k < ACT_N; k++) { const cJSON *v = cJSON_GetArrayItem(tc, k); touches[k] = cJSON_IsNumber(v) && v->valueint >= 0 && v->valueint < BT_N ? v->valueint : ACT_DEFAUT[k]; }
@@ -27,7 +27,7 @@ static void optionsSauver(void) {
     cJSON *j = cJSON_CreateObject();
     cJSON_AddNumberToObject(j, "ips", OPT.ips); cJSON_AddNumberToObject(j, "texte", OPT.texte);
     cJSON_AddNumberToObject(j, "rencontres", OPT.rencontres); cJSON_AddNumberToObject(j, "inverser", OPT.inverser);
-    cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas); cJSON_AddNumberToObject(j, "voixEcoute", voixEcoute); cJSON_AddNumberToObject(j, "voixVol", voixVol);
+    cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas);
     cJSON_AddNumberToObject(j, "rapide", OPT.rapide); cJSON_AddNumberToObject(j, "grand", OPT.grand); cJSON_AddNumberToObject(j, "gaucher", GAUCHER_OPT);
     cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     { int perso = 0; for (int k = 0; k < ACT_N; k++) perso |= touches[k] != ACT_DEFAUT[k];
@@ -151,15 +151,14 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Tester le micro", "Messages vocaux", "Volume des voix", "Parler à", "Réécouter le dernier message", "Combats", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Retour"};
-static void micTestLancer(void); static const char *micEtat(void); static void vocVersSuivant(void); static void vocReecouter(void);
-#define NOPT 26
-#define OPT_NGPLUS 24
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Retour"};
+#define NOPT 21
+#define OPT_NGPLUS 19
 static int ngPossible(void); static void ngProposer(void);   /* progression.h */
-#define OPT_VOYAGE 23
-#define OPT_GUIDE 19
-#define OPT_TOUCHES 20
-#define OPT_NAS 21
+#define OPT_VOYAGE 18
+#define OPT_GUIDE 14
+#define OPT_TOUCHES 15
+#define OPT_NAS 16
 static void nasSaisieOuvrir(void); static void touchesPageMaj(int retour); static void nasPageMaj(int retour);   /* options3d.h */
 static void touchesPageDessiner(void); static void nasPageDessiner(void);
 static int nbVoyages(void) {
@@ -385,18 +384,13 @@ static void menusMaj(float dt) {
         case 8: sonsPas = !sonsPas; if (sonsPas) sfx_pas(0); break;
         case 9: vibreOn = !vibreOn; if (vibreOn) vibrer(0.6f, 0.2f); break;
         case 10: vibreForce = clampf(vibreForce + (IN.a ? (vibreForce >= .99f ? -0.9f : 0.1f) : sens * 0.1f), 0.1f, 1); vibrer(0.6f, 0.2f); break;
-        case 11: if (IN.a && micTest != 1 && micTest != 2) micTestLancer(); return;      /* le talkie-walkie (vocal.h) */
-        case 12: voixEcoute = !voixEcoute; break;
-        case 13: voixVol = clampf(voixVol + (IN.a ? (voixVol >= .99f ? -1.f : 0.1f) : sens * 0.1f), 0, 1); break;
-        case 14: vocVersSuivant(); break;
-        case 15: if (IN.a) vocReecouter(); return;
-        case 16: OPT.rapide = !OPT.rapide; break;
-        case 17: OPT.grand = !UI_GRAND; break;
-        case 18: GAUCHER_OPT = !GAUCHER_OPT; break;
-        case 19: if (IN.a) { guideCharger(); pageOuvrir(PG_GUIDE); } return;
+        case 11: OPT.rapide = !OPT.rapide; break;
+        case 12: OPT.grand = !UI_GRAND; break;
+        case 13: GAUCHER_OPT = !GAUCHER_OPT; break;
+        case 14: if (IN.a) { guideCharger(); pageOuvrir(PG_GUIDE); } return;
         case OPT_TOUCHES: if (IN.a) { toucheAttend = -1; pageOuvrir(PG_TOUCHES); } return;
         case OPT_NAS: if (IN.a) { nasSaisieOuvrir(); } return;
-        case 22: if (IN.a) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); optionsSauver(); MN.page = PG_AUCUNE; titreEntrer(); } return;
+        case 17: if (IN.a) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); optionsSauver(); MN.page = PG_AUCUNE; titreEntrer(); } return;
         case OPT_VOYAGE: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         case OPT_NGPLUS: if (IN.a) { optionsSauver(); MN.page = PG_AUCUNE; ngProposer(); } return;   /* comme les options d'Animone 2D */
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
@@ -480,8 +474,8 @@ static void menusDessiner(void) {
     case PG_OPTIONS: {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
-        char vMus[8], vFx[8], vVib[8], vVoix[8]; snprintf(vVoix, sizeof vVoix, "%d / 10", (int)(voixVol * 10 + .5f)); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, micEtat(), voixEcoute ? "Écouter" : "Couper", vVoix, vocVersNom[0] ? vocVersNom : "Tous", vocDernier ? vocDernierNom : "aucun", OPT.rapide ? "Rapides x2" : "Normaux", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", ""};
+        char vMus[8], vFx[8], vVib[8]; snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
@@ -491,10 +485,8 @@ static void menusDessiner(void) {
             "Le Professeur Tilleul et les habitants t'expliquent le jeu pas à pas (notés dans ton carnet). Non : plus aucun nouveau tutoriel.", 
             "Le volume de la musique (0 : coupée).", "Le volume des bruitages et des cris des Animones (0 : coupés).", "Le bruit des pas quand on marche.",
             "La manette (ou le téléphone) vibre aux coups forts, aux captures, aux niveaux gagnés.", "La force des vibrations.",
-            "Le talkie-walkie : parle 3 secondes, le jeu te fait réécouter. Ensuite, garde V (ZL à la manette, le bouton micro au doigt) pour parler aux autres joueurs.",
-            "Couper : les messages vocaux des autres ne sont plus joués.", "Le volume des messages vocaux.", "À qui part ton message : tous ceux qui entendent, ou un seul joueur (si l'admin le permet).", "Rejoue le dernier message reçu.",
             "Rapides : tout le combat va deux fois plus vite.", "Grande : les menus et les textes sont plus gros (comme sur téléphone).", "Au doigt : gaucher met le bâton à droite et le bouton A à gauche.",
-            "Comment jouer : tout ce qu'il faut savoir, chapitre par chapitre.", "Choisir le bouton de chaque action (valider, retour, menu, courir, talkie-walkie…).", "L'adresse du serveur d'Animone 3D sur le NAS (par défaut http://192.168.1.169:8886). Vide : l'adresse par défaut.", "Sauvegarde la partie, puis revient à l'écran titre.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.",
+            "Comment jouer : tout ce qu'il faut savoir, chapitre par chapitre.", "Choisir le bouton de chaque action (valider, retour, menu, courir…).", "L'adresse du serveur d'Animone 3D sur le NAS (par défaut http://192.168.1.169:8886). Vide : l'adresse par défaut.", "Sauvegarde la partie, puis revient à l'écran titre.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.",
             "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.", ""};
         texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");

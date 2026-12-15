@@ -190,6 +190,8 @@ les mises à jour, le contenu (envoyer un fichier, remettre celui de la Release)
 
 ## Porte A
 
+Sur Nintendo Switch, le rendu passe automatiquement en 1920 × 1080 avec une antialiasing plus fine lorsque la console est posée sur son dock. En mode portable, le jeu conserve 1280 × 720 pour limiter le coût graphique. L'interface suit la résolution active sans modifier ses proportions.
+
 Le cahier des charges fixe la Porte A : **Bourg-Trèfle et 10 Animones à 30 images par seconde sur Switch**.
 Le scénario de test place les 10 Animones à l'image dans Bourg-Trèfle (capture `14-porte-a`) et vérifie le budget :
 environ 50 appels de dessin et 42 000 triangles, pour un budget de 300 appels et 150 000 triangles.
@@ -434,12 +436,6 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
 - **Renfort** : pendant un combat difficile, une fois par jour, on appelle l'Animone d'un ami, qui aide quelques tours ; l'ami
   reçoit un petit cadeau par courrier. Tout se règle sur le NAS (`donnees/multijoueur/reglages.json`).
 
-### Talkie-walkie (comme Animone 2D)
-
-On garde **V** (ZL à la manette, le bouton micro au doigt) pour parler aux joueurs de sa carte (ou à un seul : Options → Parler à) ;
-le message passe par le NAS (8 kHz, 10 secondes au plus, réglable). Options : tester le micro (obligatoire une fois), couper les
-messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack ou en USB (pas en Bluetooth).
-
 ### L'atelier 3D (sur le NAS)
 
 `http://<nas>:8886/atelier` (même mot de passe que la page d'admin) : les fiches des Animones (stats, types, talent, évolution,
@@ -552,9 +548,11 @@ il était confondu avec celui de la police (`TEX_ATLAS` de texte.h), ce qui abî
 
 **Menu → Plus → Système → Mon apparence** : la couleur de peau, puis pour la coiffure, le haut, le bas, les chaussures, le chapeau
 et l'accessoire une pièce et une couleur (gauche / droite ou A ; « Au hasard » ; Y ou toucher le héros : le voir de dos). À droite,
-le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` (45 pièces : 9 coiffures, 10 hauts, 4 bas,
-5 chaussures, 10 chapeaux, 7 accessoires ; les couleurs proposées pour chaque partie), dessinées par `source/apparence.h` sur un corps
-de base (« jambe » : sur chaque jambe, qui bouge en marchant ; couleur « teinte » = la couleur choisie). Les tenues fermées (cape,
+le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` : coiffures courtes, mi-longues, bouclées,
+chignon, couettes, carré, queue de cheval, dégradé, tresses et crête ; chapeaux, lunettes rondes, montres, colliers et autres
+accessoires ; les palettes proposent jusqu'à dix-huit couleurs par partie. Les traits du visage utilisent des iris colorés,
+des reflets dans les yeux, un nez, une bouche et des joues. Dessinées par `source/apparence.h` sur un corps de base
+(« jambe » : sur chaque jambe, qui bouge en marchant ; couleur « teinte » = la couleur choisie). Les tenues fermées (cape,
 kimono, oreilles de chat…) s'ouvrent comme dans Animone 2D : une médaille (`tenue` de `succes.json`, ou `succes` de la pièce), la
 machine à coudre (`tenue` de `recettes.json`) ou en les achetant (`prix`) ; drapeau « tenue:<id> ». L'apparence est dans la sauvegarde
 (« apparence ») et part avec la présence en ligne (« look ») : les autres joueurs nous voient habillés pareil. Page : `source/garde_robe.h` ;

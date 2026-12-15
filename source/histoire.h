@@ -181,7 +181,7 @@ static int condRepl(const cJSON *si) {
     }
     if (!strcmp(t, "nuit")) return estNuit();
     if (!strcmp(t, "visite")) { char k[72]; snprintf(k, sizeof k, "visite:%s", jstr(s, "carte", "")); return aDrap(k); }
-    if (!strcmp(t, "studio") || !strcmp(t, "talkie")) return 0;      /* le Studio photo et le talkie-walkie : pas encore dans Animone 3D */
+    if (!strcmp(t, "studio")) return 0;      /* le Studio photo : pas encore dans Animone 3D */
     if (!strcmp(t, "jour")) return !estNuit();
     return !strcmp(t, "toujours");
 }

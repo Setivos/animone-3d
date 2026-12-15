@@ -25,8 +25,6 @@
 #define SR 48000
 #define TAU 6.28318530717958f
 static int sonsPas = 1;              /* Options : les bruits de pas */
-static int voixEcoute = 1; static float voixVol = 0.9f;   /* Options : écouter les messages vocaux, leur volume (vocal.h) */
-static int micOK, micTest; static char vocVersNom[44]; static short *vocDernier; static char vocDernierNom[28];   /* vocal.h */
 static int vibreOn = 1; static float vibreForce = 0.7f;   /* Options : les vibrations (sons3d.h) */
 static float frand(void) { return (float)rand() / (float)RAND_MAX; }
 static int contenuGen = 0;           /* le contenu a changé (relu) : les sons et les images du duel se rechargent */
@@ -137,8 +135,6 @@ static void playStep(void) {
         if (s->drums == 2 ? (st % 2 == 0) : (st == 4 || st == 12)) voiceAdd(0, 1, 0.05f, W_NOISE, 0.04f, BUS_MUS, 0, F_HP, 7000, 0.7f, 0, 0, 0.002f);
     }
 }
-/* le talkie-walkie (vocal.h) : la voix d'un autre joueur, déjà à 48 kHz ; la musique se fait plus discrète pendant ce temps */
-static struct { const float *d; volatile int n; int pos; float vol; } VOIX;
 static void audioCB(void *ud, Uint8 *stream, int len) {
     (void)ud;
     Sint16 *out = (Sint16 *)stream; int frames = len / 4;
@@ -176,8 +172,7 @@ static void audioCB(void *ud, Uint8 *stream, int len) {
             if (++v->pos >= v->len) v->on = 0;
         }
         float d = dline[dpos]; dline[dpos] = mus * musVol + d * 0.25f; if (++dpos >= dlen) dpos = 0;
-        float ecrase = VOIX.d && VOIX.n ? 0.3f : 1.f;
-        float o = (mus * musVol + d * 0.22f) * ecrase + fx * fxVol;
+        float o = mus * musVol + d * 0.22f + fx * fxVol;
         if (MF.v) {          /* la musique en fichier : interpolée de sa fréquence vers 48 kHz, en boucle */
             MF.frac += (double)MF.rate / SR;
             while (MF.frac >= 1) {
@@ -190,13 +185,12 @@ static void audioCB(void *ud, Uint8 *stream, int len) {
             }
             if (MF.fondu < 1) MF.fondu += 1.f / (SR * 0.6f);
             float t = (float)MF.frac;
-            o += ((MF.l0 + (MF.l1 - MF.l0) * t) + (MF.r0 + (MF.r1 - MF.r0) * t)) * 0.5f * musVol * 1.1f * MF.fondu * ecrase;
+            o += ((MF.l0 + (MF.l1 - MF.l0) * t) + (MF.r0 + (MF.r1 - MF.r0) * t)) * 0.5f * musVol * 1.1f * MF.fondu;
         }
         for (int k = 0; k < 8; k++) if (LECT[k].d) {      /* les bruitages en fichier */
             o += LECT[k].d[LECT[k].pos++] * fxVol * 0.9f;
             if (LECT[k].pos >= LECT[k].n) LECT[k].d = NULL;
         }
-        if (VOIX.d && VOIX.n) { o += VOIX.d[VOIX.pos++] * VOIX.vol; if (VOIX.pos >= VOIX.n) VOIX.n = 0; }
         o = o / (1.f + fabsf(o) * 0.7f);
         int vi = (int)(o * 30000); if (vi > 32767) vi = 32767; if (vi < -32768) vi = -32768;
         out[n * 2] = out[n * 2 + 1] = (Sint16)vi;

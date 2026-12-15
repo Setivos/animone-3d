@@ -1746,7 +1746,6 @@ def jeu_api(quoi, d):
                      **({'rj': 1} if multi_rejoignable(v, mreg) else {})} for v in sorted(autres, key=lambda v: v['nom'].lower())]
             r = dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
             multi_vue(p, r, mreg)                     # jouer ensemble : rejoindre un ami, arrivées, jouer à deux, renfort
-            r.update(vocal_vue(pid))                  # le talkie-walkie : le droit de parler, et les messages vocaux qui attendent
             if p.get('courrier'):                     # des lettres et des cadeaux (monde vivant, admin)
                 r['courrier'] = p['courrier'][:5]
             if moi['carte']:
@@ -1762,9 +1761,6 @@ def jeu_api(quoi, d):
                 if pid in (r['j1'], r['j2']) and r['etat'] == 'encours':
                     r['etat'] = 'annule'; r['raison'] = '%s a quitté le jeu.' % p['nom']
             return {'ok': 1}
-        if quoi in ('vocal_envoyer', 'vocal_ecouter'):       # le talkie-walkie (source/vocal.h)
-            pid, p = _session(d)
-            return _vocal_api(quoi, d, pid, p)
         if quoi in ('rejoindre', 'renfort_liste', 'renfort_appel'):
             pid, p = _session(d)
             return _multi_api(quoi, d, pid, p, maintenant)
@@ -4367,9 +4363,9 @@ class Requete(BaseHTTPRequestHandler):
             if quoi == 'envoyer':
                 contenu_envoyer(q.get('chemin', [''])[0], corps); return self._json({'ok': 1})
             d = json.loads(corps or b'{}')
-            if quoi in ('vocal', 'multi'):            # le talkie-walkie, jouer ensemble (comme l'atelier d'Animone 2D)
+            if quoi == 'multi':                       # jouer ensemble (comme l'atelier d'Animone 2D)
                 with _jeu_verrou:
-                    return self._json(vocal_admin(d) if quoi == 'vocal' else multi_admin(d))
+                    return self._json(multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
             if quoi.startswith('atelier/direct'):   # l'atelier 3D : les pages en direct

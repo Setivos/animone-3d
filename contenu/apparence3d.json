@@ -53,7 +53,15 @@
    "#5fa8d9",
    "#b06fd0",
    "#7fd6b0",
-   "#2b1d14"
+   "#2b1d14",
+   "#b85c38",
+   "#f2c14e",
+   "#7a2e8f",
+   "#8fd3f4",
+   "#c27ba0",
+   "#ff7a59",
+   "#263238",
+   "#f5f0e8"
   ],
   "haut": [
    "#4f7d3c",
@@ -64,7 +72,15 @@
    "#b49bff",
    "#ff8fb8",
    "#fff0d0",
-   "#3b4b6b"
+   "#3b4b6b",
+   "#6ed5c9",
+   "#f26b38",
+   "#d6c36a",
+   "#7b4aa8",
+   "#1d8a78",
+   "#b9cfed",
+   "#ee6c9e",
+   "#202a44"
   ],
   "bas": [
    "#3d4f7a",
@@ -74,7 +90,13 @@
    "#d9566b",
    "#3fa37a",
    "#c9a24a",
-   "#e9e4ee"
+   "#e9e4ee",
+   "#a85d3a",
+   "#4f8fe8",
+   "#6fd0a1",
+   "#a9aeb8",
+   "#7a4aa0",
+   "#e5b54a"
   ],
   "chaussures": [
    "#6b4426",
@@ -3431,6 +3453,66 @@
       38
      ]
     }
+   ]
+  },
+  {
+   "id": "degrade",
+   "partie": "cheveux",
+   "nom": "Dégradé",
+   "formes": [
+    {"forme":"sphere","pos":[0,1.08,-0.04],"taille":[0.33,0.24,0.31],"couleur":"teinte","seg":14,"lat":10},
+    {"forme":"cone","pos":[-0.22,1.17,0.08],"taille":[0.09,0.19,0.09],"couleur":"teinte","rot":[0,0,-12],"miroir":true,"seg":10},
+    {"forme":"sphere","pos":[0,1.27,0],"taille":[0.1,0.09,0.12],"couleur":"teinte","seg":10,"lat":7}
+   ]
+  },
+  {
+   "id": "tresses",
+   "partie": "cheveux",
+   "nom": "Tresses",
+   "formes": [
+    {"forme":"sphere","pos":[0,1.08,-0.04],"taille":[0.31,0.25,0.29],"couleur":"teinte","seg":12,"lat":8},
+    {"forme":"sphere","pos":[-0.2,0.86,-0.12],"taille":[0.09,0.16,0.09],"couleur":"teinte","rot":[8,0,-18],"miroir":true,"seg":10,"lat":7},
+    {"forme":"sphere","pos":[-0.23,0.68,-0.11],"taille":[0.075,0.11,0.075],"couleur":"teinte","rot":[8,0,-18],"miroir":true,"seg":10,"lat":7},
+    {"forme":"sphere","pos":[-0.25,0.54,-0.1],"taille":[0.055,0.08,0.055],"couleur":"teinte","miroir":true,"seg":8,"lat":6}
+   ]
+  },
+  {
+   "id": "hurricane",
+   "partie": "cheveux",
+   "nom": "Crête",
+   "formes": [
+    {"forme":"sphere","pos":[0,1.12,-0.05],"taille":[0.32,0.22,0.3],"couleur":"teinte","seg":14,"lat":8},
+    {"forme":"cone","pos":[0,1.42,-0.02],"taille":[0.18,0.28,0.12],"couleur":"teinte","rot":[-12,0,0],"seg":12},
+    {"forme":"cone","pos":[-0.15,1.34,0.03],"taille":[0.08,0.18,0.08],"couleur":"teinte-claire","rot":[-8,0,-18],"miroir":true,"seg":10}
+   ]
+  },
+  {
+   "id": "lunettes-rondes",
+   "partie": "accessoire",
+   "nom": "Lunettes rondes",
+   "formes": [
+    {"forme":"cylindre","pos":[0.1,0.965,0.292],"taille":[0.075,0.012,0.075],"couleur":"teinte","bas":0.6,"haut":0.6,"seg":12,"miroir":true},
+    {"forme":"boite","pos":[0,0.965,0.295],"taille":[0.032,0.012,0.012],"couleur":"teinte"},
+    {"forme":"boite","pos":[0.18,0.975,0.29],"taille":[0.012,0.012,0.11],"couleur":"teinte-sombre","miroir":true,"rot":[0,10,0]}
+   ]
+  },
+  {
+   "id": "montre",
+   "partie": "accessoire",
+   "nom": "Montre",
+   "formes": [
+    {"forme":"boite","pos":[0.265,0.42,0],"taille":[0.045,0.07,0.035],"couleur":"teinte","miroir":true},
+    {"forme":"cylindre","pos":[0.265,0.43,0.04],"taille":[0.04,0.012,0.04],"couleur":"teinte-claire","miroir":true,"seg":12,"rot":[90,0,0]},
+    {"forme":"boite","pos":[0.265,0.42,-0.03],"taille":[0.055,0.12,0.012],"couleur":"teinte-sombre","miroir":true}
+   ]
+  },
+  {
+   "id": "collier-etoile",
+   "partie": "accessoire",
+   "nom": "Collier étoile",
+   "formes": [
+    {"forme":"cylindre","pos":[0,0.73,0],"taille":[0.16,0.012,0.16],"couleur":"teinte-sombre","bas":0.4,"haut":0.4,"seg":16},
+    {"forme":"sphere","pos":[0,0.62,0.19],"taille":[0.045,0.045,0.012],"couleur":"#ffd23f","lum":0.35,"seg":10,"lat":7}
    ]
   }
  ]

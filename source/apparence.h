@@ -190,9 +190,13 @@ static void persoConstruire(const Look *l, PersoM *pm) {
     if (!AP_AVEC_VISAGE) {                     /* sans pièces « visage » : la tête, les yeux et les joues d'avant */
         cSphere(&c, transfo(v3(0, .98f, 0), v3(0, 0, 0), v3(.3f, .29f, .29f)), peau, 0, 14, 10);
         for (int s = -1; s <= 1; s += 2) {
-            cSphere(&c, transfo(v3(s * .1f, .96f, .265f), v3(0, 0, 0), v3(.042f, .055f, .03f)), couleurHex("#2a1d16"), 0, 8, 5);
+            cSphere(&c, transfo(v3(s * .1f, .96f, .265f), v3(0, 0, 0), v3(.047f, .058f, .032f)), apV3(lookCoul(l, AP_YEUX)), 0, 10, 7);
+            cSphere(&c, transfo(v3(s * .1f, .963f, .295f), v3(0, 0, 0), v3(.015f, .022f, .008f)), couleurHex("#17131a"), 0, 8, 5);
+            cSphere(&c, transfo(v3(s * .092f, .985f, .302f), v3(0, 0, 0), v3(.008f, .009f, .004f)), couleurHex("#ffffff"), 0, 6, 4);
             cSphere(&c, transfo(v3(s * .17f, .89f, .24f), v3(0, 0, 0), v3(.045f, .03f, .02f)), couleurHex("#f2a0a0"), 0, 6, 4);
         }
+        cSphere(&c, transfo(v3(0, .91f, .285f), v3(0, 0, 0), v3(.035f, .045f, .022f)), apV3(lookCoul(l, AP_NEZ)), 0, 8, 6);
+        cTronc(&c, transfo(v3(0, .86f, .272f), v3(-8, 0, 0), v3(.055f, .012f, .012f)), 1, .7f, apV3(lookCoul(l, AP_VISAGE)), 0, 8);
     }
     for (int k = AP_PEAU + 1; k < AP_N; k++) {
         int i = lookPiece(l, k); if (i < 0) continue;

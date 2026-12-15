@@ -26,6 +26,26 @@ static char CONTENU[512] = CONTENU_DIR;    /* sur PC : ANIMONE3D_CONTENU=<dossie
 static SDL_Window *WIN;
 static SDL_GLContext GLCTX;
 static int ECR_L = 1280, ECR_H = 720;      /* taille de l'écran en pixels */
+static int PLAT_DOCK = 0;                    /* Switch : 1 quand la console est sur son dock */
+
+static int platDocke(void) {
+#ifdef __SWITCH__
+    return appletGetOperationMode() == AppletOperationMode_Console;
+#else
+    const char *e = getenv("ANIMONE3D_DOCK");
+    return e && *e == '1';
+#endif
+}
+
+static void platModeMaj(void) {
+    int dock = platDocke();
+    if (dock == PLAT_DOCK) return;
+    PLAT_DOCK = dock;
+#ifndef __SWITCH__
+    if (WIN) SDL_SetWindowSize(WIN, dock ? 1920 : 1280, dock ? 1080 : 720);
+#endif
+    SDL_Log("Affichage : %s (%dx%d)", dock ? "TV sur dock" : "console portable", dock ? 1920 : 1280, dock ? 1080 : 720);
+}
 
 static void platMkdirP(const char *path) {
     char tmp[600]; snprintf(tmp, sizeof tmp, "%s", path);
@@ -178,11 +198,13 @@ static int platFenetre(int cache) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+    PLAT_DOCK = platDocke();
+    SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES, PLAT_DOCK ? 4 : 2); /* plus net sur un téléviseur, léger sur l'écran portable */
     Uint32 fl = SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI | (cache ? SDL_WINDOW_HIDDEN : 0);
 #if defined(__ANDROID__)
     fl |= SDL_WINDOW_FULLSCREEN;
 #endif
-    int fl0 = 1280, fh0 = 720;       /* tests : ANIMONE3D_ECRAN=1600x720 (un écran de téléphone, plus allongé) */
+    int fl0 = PLAT_DOCK ? 1920 : 1280, fh0 = PLAT_DOCK ? 1080 : 720;       /* la Switch choisit sa résolution selon le dock */
     { const char *e = getenv("ANIMONE3D_ECRAN"); if (e && sscanf(e, "%dx%d", &fl0, &fh0) != 2) { fl0 = 1280; fh0 = 720; } }
     WIN = SDL_CreateWindow("Animone 3D", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, fl0, fh0, fl);
     if (!WIN) { SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 16); WIN = SDL_CreateWindow("Animone 3D", 0, 0, fl0, fh0, fl); }

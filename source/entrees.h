@@ -26,10 +26,10 @@ static int AUTOTEST;         /* un scénario de test joue à la place du joueur 
    « + » ouvre toujours le menu et « - » les mesures ; L et R tenus tournent toujours la caméra. */
 enum { BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_ZL, BT_ZR, BT_PLUS, BT_MOINS, BT_N };
 static const char *BT_NOM[BT_N] = {"A", "B", "X", "Y", "L", "R", "ZL", "ZR", "+", "-"};
-enum { ACT_OK, ACT_RETOUR, ACT_MENU, ACT_Y, ACT_LB, ACT_RB, ACT_COURIR, ACT_PARLER, ACT_N };
-static const char *ACT_NOM[ACT_N] = {"Valider / parler", "Retour", "Menu", "Action Y", "Onglet gauche", "Onglet droit", "Courir (maintenu)", "Talkie-walkie (maintenu)"};
-static const int ACT_DEFAUT[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B, BT_ZL};
-static int touches[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B, BT_ZL};
+enum { ACT_OK, ACT_RETOUR, ACT_MENU, ACT_Y, ACT_LB, ACT_RB, ACT_COURIR, ACT_N };
+static const char *ACT_NOM[ACT_N] = {"Valider", "Retour", "Menu", "Action Y", "Onglet gauche", "Onglet droit", "Courir (maintenu)"};
+static const int ACT_DEFAUT[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B};
+static int touches[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B};
 static int toucheAttend = -1, toucheVue = -1;    /* on attend le nouveau bouton de cette action ; le dernier bouton appuyé */
 static int btDepuisSDL(int b) {
     switch (b) {

@@ -2030,6 +2030,26 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 2) { P = garde; cJSON_Delete(MEUBLES_J); MEUBLES_J = NULL; MEUBLES_LU = 0; cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; NMEUB = 0;
             heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 75: { /* dock Switch et apparence améliorée : rendu TV, coiffures, accessoires et palettes */
+        static Look gardeLook;
+        if (ATH.phase == 0) {
+            gardeLook = P.look;
+            snprintf(P.look.piece[AP_CHEVEUX], sizeof P.look.piece[AP_CHEVEUX], "tresses");
+            snprintf(P.look.piece[AP_ACCESSOIRE], sizeof P.look.piece[AP_ACCESSOIRE], "lunettes-rondes");
+            P.look.coul[AP_CHEVEUX] = couleurHex("#b06fd0");
+            P.look.coul[AP_ACCESSOIRE] = couleurHex("#202a44");
+            P.look.coul[AP_YEUX] = couleurHex("#3f9d5c");
+            apCharger();
+            verifier(apIdx("tresses") >= 0 && apIdx("lunettes-rondes") >= 0, "nouvelles coiffure et lunettes rondes disponibles");
+            verifier(APNC[AP_CHEVEUX] > 10 && APNC[AP_ACCESSOIRE] > 8, "plus de couleurs pour les cheveux et les accessoires");
+            heureForcee = 14; M.infoT = 0; C.id[0] = 0;
+            mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = PI; M.camAngle = PI;
+            ATH.phase = 1; AT.t = 0; break;
+        }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("81-rendu-dock"); ATH.phase = 2; break; }
+        if (ATH.phase == 2 && AT.t > 1.2f) { capture("82-personnage"); P.look = gardeLook;
+            heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
