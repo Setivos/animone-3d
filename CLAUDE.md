@@ -86,7 +86,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (listes proposées), `carte_nouvelle`, `animone_nouveau` ; `/api/admin/atelier/direct` (`atelier_direct`) : parties, courrier, Maître du jeu
   (météo, événement), codes trésor, tournoi. `formulaire.js` fait un formulaire de n'importe quel JSON (`pageListe`, `pageFichier`) ;
   onglets à part : `animones.js`, `cartes.js` (pinceaux ; vue 3D `carte3d.js` par défaut, demande de steve 2026-12-14, ou vue de dessus),
-  `direct.js`. Pas de page talkie-walkie (steve). `serveur/formes3d.js` (maths + `formesTriangles`) sert à l'admin et à l'atelier.
+  `direct.js`. `serveur/formes3d.js` (maths + `formesTriangles`) sert à l'admin et à l'atelier.
   Hauteurs des cartes : `hauteurNiv` (carte.h) = 30 cm par chiffre au-dessus de 1, jusqu'à 9 ; `carte3d.js` a la même formule.
   Éditeur de cartes (steve, 2026-12-14) : `"angle"` (degrés) des décors, maisons, habitants (`DECOR_ANGLE` de decors.h pendant
   `decorPiece`/`mobilier`) ; habitants : `"action"` hasard/trajet/regarde, `"rayon"` (→ `Habitant.zone`), `"trajet"`, `"boucle"`
@@ -172,7 +172,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (serveur3d.py) garde le .nro et l'APK de la dernière Release dans `donnees/mises-a-jour/` (l'APK arrive après : nouvel essai 15 min plus tard).
 - Sons et musiques (comme Animone 2D) : `source/audio.h` est **recopié d'Animone 2D** (synthétiseur, `sfx_*`, `setSong`, fichiers
   `sons/`, `sons/cris/`, `musiques/` de l'atelier, `jeu.json` → `musiques`, copiés par `copier_histoire.py` ; seuls changements :
-  `lireContenu`/`lireJSON`, `V` → `AV`). `source/audio3d.h` : musique de la carte (`toWorldSong`, champ `musique` des cartes écrit
+  `lireContenu`/`lireJSON`, `V` → `AV`, sans la voix du talkie-walkie `VOIX`). `source/audio3d.h` : musique de la carte (`toWorldSong`, champ `musique` des cartes écrit
   par `convertir_cartes.py`), vibrations (`vibrer`). `source/sons3d.h` (le dernier inclus) branche les sons sans toucher à chaque
   écran : `sonsInterface` (touches dans un menu ouvert, `uiOuverte`), `sonsApres` (porte, musique, combat, victoire, pas, herbes),
   `combatSon` (événements du combat), `sonDrapeau` (appelé par `poserDrap` : quête, médaille, coffre, objet). Volumes, pas et
@@ -182,11 +182,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (« Qui joue ? » → `/api/jeu/rejoindre`), renfort (`B.rf`, `B_RENFORT`, `renfortTour` dans `tour()`, `/api/jeu/renfort_liste|renfort_appel`,
   cadeau par courrier), à deux sur la même console (`DUO`, `duoMon` hors de l'équipe, rangé dans la réserve à la sauvegarde ; 2e manette
   `MANETTE2` ou I J K L + O ; combat `B.duo` = `B.coop` sans réseau : `coopTour`, `B_DUO`, `duoApresKO`). Page `PG_DUO` (menu « Jouer à deux »).
-- Talkie-walkie (comme vocal.h d'Animone 2D) : `source/vocal.h` (après multi.h ; micro SDL sur PC/Android, service `audin:u` sur
-  Switch, mu-law 8 kHz, test du micro dans les options → `<données>/micro.txt`). Parler : V, ZL, ou le bouton micro au doigt
-  (`vocAppui`). Le fil d'en_ligne.h envoie `EL.vocEnvoi` (`/api/jeu/vocal_envoyer`) et va chercher `EL.vocDemande`
-  (`vocal_ecouter`) ; `vocal` / `vocaux` arrivent avec la présence. NAS : `donnees/vocal/`, `/api/admin/vocal` (et `/api/admin/multi`).
-  Android : RECORD_AUDIO (preparer.py). `ANIMONE_MICRO_FAUX=1` : un micro imaginaire (essais).
+- Pas de talkie-walkie (retiré, demande de steve 2026-12-15) : ni vocal.h, ni `/api/jeu/vocal_*`, ni micro Android ;
+  `copier_histoire.py` (`sans_talkie`) enlève son tutoriel et ses lignes du guide. Ne pas le recopier d'Animone 2D.
+- Rendu sur la télé (steve, 2026-12-15) : `platFenetre` (plat.h) ouvre en 1920 x 1080 si la Switch est au dock au lancement
+  (le SDL de la Switch ne change la taille qu'à la pose / au retrait du dock) ; lissage MSAA `LISSAGE` (4, 2, 0 ; « lissage » de
+  options.json lu avant la fenêtre, `OPT_LISSAGE`, au prochain lancement ; `ANIMONE3D_LISSAGE`), repli sans lissage si refusé
+  (`LISSAGE_OBTENU`) ; `TEX_MODELES` en GL_LINEAR (le shader ne lit qu'entre les centres des pixels de la case). Étape 4 du scénario.
 - Options en plus (comme Animone 2D) : `OPT.rapide` (combat.h double `dt`), `OPT.grand` → `UI_GRAND`, `GAUCHER_OPT` → `GAUCHER`
   (entrees.h, bouton A de monde.h), guide du joueur `PG_GUIDE` (`guideCharger`, `contenu/guide.json` copié par `copier_histoire.py`).
   Touches de la manette : `touches[ACT_…]` / `BT_…` (entrees.h : `entreesBouton`, `btTenu` ; `padLab` d'ecran2d.h), page `PG_TOUCHES`,

@@ -471,29 +471,6 @@
     "objet": "graine-grande-baie:4",
     "argent": 1000
    }
-  },
-  {
-   "id": "tuto-talkie",
-   "nom": "Le talkie-walkie",
-   "si": {
-    "type": "talkie"
-   },
-   "apres": "tuto-amis",
-   "description": "Envoyer un petit message vocal aux autres joueurs.",
-   "debut": "Le talkie-walkie est allumé ! Tu peux laisser un petit message vocal aux autres joueurs.",
-   "etapes": [
-    {
-     "type": "compteur",
-     "compteur": "talkie",
-     "nombre": 1,
-     "texte": "Envoyer un message vocal",
-     "aide": "D'abord : Options → Confort et accessibilité → Talkie-walkie → Tester le micro. Puis maintiens le bouton micro (L sur la Switch) pendant que tu parles, et lâche."
-    }
-   ],
-   "fin": "Message envoyé ! Options → Talkie-walkie permet de choisir à qui tu parles.",
-   "recompense": {
-    "argent": 200
-   }
   }
  ]
 }

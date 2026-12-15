@@ -434,11 +434,12 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
 - **Renfort** : pendant un combat difficile, une fois par jour, on appelle l'Animone d'un ami, qui aide quelques tours ; l'ami
   reçoit un petit cadeau par courrier. Tout se règle sur le NAS (`donnees/multijoueur/reglages.json`).
 
-### Talkie-walkie (comme Animone 2D)
+### Le rendu sur la télé (Switch dans son dock)
 
-On garde **V** (ZL à la manette, le bouton micro au doigt) pour parler aux joueurs de sa carte (ou à un seul : Options → Parler à) ;
-le message passe par le NAS (8 kHz, 10 secondes au plus, réglable). Options : tester le micro (obligatoire une fois), couper les
-messages, leur volume, réécouter le dernier. Sur Switch : casque-micro en jack ou en USB (pas en Bluetooth).
+Lancé sur la télé, le jeu dessine en **1920 x 1080** (et non plus en 1280 x 720 agrandi par la télé) ; en posant ou en retirant
+la console du dock, il passe de lui-même en 1080p ou en 720p. Les bords des formes sont **lissés** (anticrénelage MSAA 4x) et les
+textures des modèles sont adoucies. Options → « Lissage des bords » : 4x, 2x ou Non (au prochain lancement) si la console ralentit
+(le bouton « − » montre les images par seconde). Le talkie-walkie d'Animone 2D a été retiré (demande de steve).
 
 ### L'atelier 3D (sur le NAS)
 

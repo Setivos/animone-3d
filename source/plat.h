@@ -26,6 +26,7 @@ static char CONTENU[512] = CONTENU_DIR;    /* sur PC : ANIMONE3D_CONTENU=<dossie
 static SDL_Window *WIN;
 static SDL_GLContext GLCTX;
 static int ECR_L = 1280, ECR_H = 720;      /* taille de l'écran en pixels */
+static int LISSAGE = 4, LISSAGE_OBTENU;    /* le lissage des bords (MSAA) : demandé (options), obtenu de la console */
 
 static void platMkdirP(const char *path) {
     char tmp[600]; snprintf(tmp, sizeof tmp, "%s", path);
@@ -183,12 +184,36 @@ static int platFenetre(int cache) {
     fl |= SDL_WINDOW_FULLSCREEN;
 #endif
     int fl0 = 1280, fh0 = 720;       /* tests : ANIMONE3D_ECRAN=1600x720 (un écran de téléphone, plus allongé) */
+#ifdef __SWITCH__
+    /* sur la télé (Switch dans son dock) : 1920 x 1080 dès le lancement. Le SDL de la Switch ne change la taille qu'au
+       moment où l'on pose ou retire la console du dock (fenêtre SDL_WINDOW_RESIZABLE) : lancé déjà sur la télé, le jeu
+       restait en 1280 x 720, agrandi par la télé (flou et crénelé). */
+    if (appletGetOperationMode() != AppletOperationMode_Handheld) { fl0 = 1920; fh0 = 1080; }
+#endif
     { const char *e = getenv("ANIMONE3D_ECRAN"); if (e && sscanf(e, "%dx%d", &fl0, &fh0) != 2) { fl0 = 1280; fh0 = 720; } }
-    WIN = SDL_CreateWindow("Animone 3D", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, fl0, fh0, fl);
-    if (!WIN) { SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 16); WIN = SDL_CreateWindow("Animone 3D", 0, 0, fl0, fh0, fl); }
-    if (!WIN) { SDL_Log("fenêtre : %s", SDL_GetError()); return 0; }
-    GLCTX = SDL_GL_CreateContext(WIN);
-    if (!GLCTX) { SDL_Log("OpenGL ES 2 : %s", SDL_GetError()); return 0; }
+    /* le lissage des bords (anticrénelage MSAA) : 4 échantillons par pixel, réglable dans les options (« lissage » de
+       options.json, lu ici car il faut le choisir avant la fenêtre ; ANIMONE3D_LISSAGE=0|2|4 pour les essais) */
+    LISSAGE = 4;
+    { char *o = lireDonnee("options.json"); const char *k = o ? strstr(o, "\"lissage\"") : NULL; int v;
+      if (k && sscanf(k, "\"lissage\"%*[ :\t]%d", &v) == 1) LISSAGE = v; free(o); }
+    { const char *e = getenv("ANIMONE3D_LISSAGE"); if (e) LISSAGE = atoi(e); }
+    if (LISSAGE != 0 && LISSAGE != 2) LISSAGE = 4;
+    for (int essai = 0; essai < 3 && !GLCTX; essai++) {
+        int ech = essai == 0 ? LISSAGE : essai == 1 && LISSAGE > 2 ? 2 : 0;    /* si la console refuse : moins, puis sans */
+        if (essai && ech == LISSAGE_OBTENU) continue;
+        LISSAGE_OBTENU = ech;
+        SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS, ech ? 1 : 0); SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES, ech);
+        SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+        if (WIN) { SDL_DestroyWindow(WIN); WIN = NULL; }
+        WIN = SDL_CreateWindow("Animone 3D", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, fl0, fh0, fl);
+        if (!WIN) { SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 16); WIN = SDL_CreateWindow("Animone 3D", 0, 0, fl0, fh0, fl); }
+        if (!WIN) { SDL_Log("fenêtre (lissage %dx) : %s", ech, SDL_GetError()); continue; }
+        GLCTX = SDL_GL_CreateContext(WIN);
+        if (!GLCTX) SDL_Log("OpenGL ES 2 (lissage %dx) : %s", ech, SDL_GetError());
+    }
+    if (!WIN || !GLCTX) { SDL_Log("fenêtre : %s", SDL_GetError()); return 0; }
+    { int mb = 0, ms = 0; SDL_GL_GetAttribute(SDL_GL_MULTISAMPLEBUFFERS, &mb); SDL_GL_GetAttribute(SDL_GL_MULTISAMPLESAMPLES, &ms);
+      LISSAGE_OBTENU = mb ? ms : 0; SDL_Log("lissage des bords : %dx demandé, %dx obtenu ; écran %dx%d", LISSAGE, LISSAGE_OBTENU, fl0, fh0); }
     SDL_GL_SetSwapInterval(1);
     SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
     SDL_Log("OpenGL : %s / %s", glGetString(GL_VERSION), glGetString(GL_RENDERER));

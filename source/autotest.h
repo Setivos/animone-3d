@@ -452,6 +452,8 @@ static int autotestMaj(float dt) {
         if (AT.t > 1.2f) {
             SDL_Log("[test] une image du village : %d appels de dessin, %d triangles, %d/%d blocs", STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs);
             verifier(STATS_IMAGE.appels > 0 && STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image (300 appels, 150 000 triangles)");
+            { GLint ech = 0; glGetIntegerv(GL_SAMPLES, &ech);     /* le lissage des bords (plat.h) : la fenêtre a bien ses échantillons */
+              verifier(LISSAGE_OBTENU == LISSAGE && ech == LISSAGE_OBTENU, "lissage des bords (MSAA) : la console donne ce qui est demandé"); }
             capture("3-village"); verifier(!strcmp(lecteurNom(&M.suivLect, &espece(P.equipe[0].esp)->modele), "marche"), "l'Animone qui suit marche avec le joueur"); suivante(); }
         break;
     case 5: { /* parler à Mamie Rose (elle soigne) */

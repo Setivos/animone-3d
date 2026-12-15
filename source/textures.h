@@ -32,7 +32,7 @@ static int texRanger(const char *cle, const unsigned char *png, size_t n) {
         unsigned char *vide = (unsigned char *)calloc(16 * TEX_PX * 16 * TEX_PX, 4);
         for (size_t i = 0; i < (size_t)16 * TEX_PX * 16 * TEX_PX; i++) memset(vide + i * 4, 255, 4);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 16 * TEX_PX, 16 * TEX_PX, 0, GL_RGBA, GL_UNSIGNED_BYTE, vide); free(vide);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);   /* lissé : le shader ne lit qu'entre les centres des pixels de la case (rendu.h), rien ne déborde de la case voisine */
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     }
     int N = grande >= 0 ? 2 * TEX_PX : TEX_PX;
