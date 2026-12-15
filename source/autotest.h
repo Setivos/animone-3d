@@ -1934,6 +1934,24 @@ static int autotestMaj(float dt) {
               for (int k = 0; k < x.n; k++) { float *d = x.v + (size_t)k * VF; ymax = fmaxf(ymax, d[1]); if (d[12] < 0) toutTex = 0; }
               verifier(tx2 == 24 && fabsf(ymax - 1.2f) < 1e-3f && toutTex, "un .glb de « Télécharger pour Blender » : relu par le jeu (24 triangles, textures)"); }
             free(x.v);
+            /* un Animone passé par Blender (pourBlender / depuisBlender de gen_animone3d.py ; tools/essais/animone-blender.glb = trefflin
+               importé puis exporté par Blender 5.3) : mêmes triangles, mêmes os, ses 12 animations, les os aux mêmes places en marchant */
+            { Modele a, bl; int ta = modeleCharger("animones3d/trefflin.glb", &a);
+              CONTENU_NAS = 1; int tbl = modeleCharger("animones3d/essai-blender.glb", &bl); CONTENU_NAS = nasAvant;
+              float ecart = 0; int memes = ta > 0 && tbl == ta && bl.nos == a.nos && bl.peau && !strcmp(bl.famille, "bipede") && bl.nanims >= 12;
+              const char *noms[] = {"marche", "attaque-physique", "ko"};
+              for (int k = 0; memes && k < 3; k++) {
+                  Pose pa, pb; float l[OS_MAX * 12]; M4 ga[OS_MAX], gb[OS_MAX];
+                  int ia = modeleAnimIdx(&a, noms[k]), ib = modeleAnimIdx(&bl, noms[k]);
+                  if (ia < 0 || ib < 0) { memes = 0; break; }
+                  animPose(&a, ia, .3f, &pa); poseMatrices(&a, &pa, l, ga);
+                  animPose(&bl, ib, .3f, &pb); poseMatrices(&bl, &pb, l, gb);
+                  for (int o = 0; o < a.nos; o++) { int ob = osIdx(&bl, a.os[o].nom); if (ob < 0) { memes = 0; break; }
+                      for (int c = 0; c < 16; c++) ecart = fmaxf(ecart, fabsf(ga[o].m[c] - gb[ob].m[c])); }
+              }
+              verifier(memes && ecart < 2e-2f, "un Animone passé par Blender : mêmes triangles, os et animations (les os aux mêmes places)");
+              if (!memes || ecart >= 2e-2f) SDL_Log("  Blender : %d / %d triangles, %d / %d os, %d animations, famille %s, écart %.4f", ta, tbl, a.nos, bl.nos, bl.nanims, bl.famille, ecart);
+              modeleLiberer(&a); modeleLiberer(&bl); }
             size_t n = 0; unsigned char *png = (unsigned char *)lireContenu("textures/tuiles.png", &n);
             int t = png ? texTuilePNG("essai.glb#0", png, n) : -1; free(png);
             verifier(t >= 0 && t != bois && texTuilePNG("essai.glb#0", NULL, 0) == t, "une image dans un .glb : rangée dans l'atlas une seule fois");

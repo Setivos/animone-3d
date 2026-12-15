@@ -72,6 +72,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Étape 72 du scénario (`tools/glb_essai.py`, posé sur le « NAS » par test_pc.sh).
   « Télécharger pour Blender (.glb) » des 4 éditeurs (demande de steve, 2026-12-15) : `glbExporter` / `glbParties` / `glbTelecharger` de
   formes3d.js (un nœud par forme, matériau par couleur + texture, images dans le .glb) ; relu par le jeu : `tools/essais/telecharge-admin.glb`.
+  Animones (steve) : `pourBlender` / `depuisBlender` de gen_animone3d.py (armature + 12 animations ; `/api/admin/modele_blender|modele_glb`),
+  fiche `"blender": true` = le .glb importé est gardé par `modele_ecrire` ; relu par le jeu : `tools/essais/animone-blender.glb`.
 - Variantes (demande de steve, 2026-12-15) : `"variantes": [{"id", "formes", "glb"}]` d'un meuble (id = un style : noel, asie… ; sans
   variante, le modèle de base teinté) ou d'un décor (nom libre ; chaque case en prend un au hasard, base comprise). Jeu : `varianteDe`,
   `MEUBLE_VARIANTE` (decors.h), `meubleAVariante` / `meubleMesh(sorte, style)` (maison.h) ; admin : liste `mb-var` de meubles3d.js

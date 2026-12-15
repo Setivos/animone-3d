@@ -17,6 +17,8 @@ rm -rf /tmp/animone3d; mkdir -p /tmp/animone3d
 # une date fixe pour le scénario (sans fête ni événement du calendrier : une fête change les cartes et les répliques) ;
 # ANIMONE_DATE=… tools/test_pc.sh base pour essayer un autre jour
 export ANIMONE_DATE="${ANIMONE_DATE:-2026-12-13}"
+# et une heure fixe (midi) : le soir, le câlin devant l'Animone qui suit (étape 61) ne se faisait plus
+export ANIMONE_HEURE="${ANIMONE_HEURE:-12}"
 lancer() {
   if [ -z "$DISPLAY" ] && command -v xvfb-run >/dev/null; then
     xvfb-run -a -s "-screen 0 ${ANIMONE3D_ECRAN:-1280x720}x24" ./build-pc/animone3d
@@ -100,6 +102,8 @@ export ANIMONE3D_TEST="$1" ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp
 mkdir -p /tmp/animone3d/donnees/nas/decors3d && python3 tools/glb_essai.py /tmp/animone3d/donnees/nas/decors3d/essai-blender.glb > /dev/null
 # un .glb écrit par « Télécharger pour Blender » de la page d'admin (glbExporter de serveur/formes3d.js), réimporté tel quel
 cp tools/essais/telecharge-admin.glb /tmp/animone3d/donnees/nas/decors3d/
+# un Animone passé par Blender (« Télécharger pour Blender » → import, export glTF Binary → « Importer un .glb ») : même squelette et animations
+mkdir -p /tmp/animone3d/donnees/nas/animones3d && cp tools/essais/animone-blender.glb /tmp/animone3d/donnees/nas/animones3d/essai-blender.glb
 # une image peinte et un .glb peint (étape 73 : la peinture des modèles)
 python3 tools/peinture_essai.py /tmp/animone3d/donnees/nas
 lancer
