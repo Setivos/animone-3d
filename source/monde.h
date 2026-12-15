@@ -45,7 +45,6 @@ static void menuOuvrir(void); static void menusMaj(float dt); static void menusD
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
 static Mon duoMon; static int duoMonOn;     /* à deux sur la même console : l'Animone du joueur 2, hors de l'équipe (multi.h) */
-static void vocalDessiner2D(void);   /* vocal.h */
 static void duoMaj(float dt); static void duoDessiner3D(void); static void duoDessiner2D(void);   /* multi.h */
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
 static int cartesMaj(float dt); static void cartesDessiner2D(void); static int cartesActif(void);   /* cartes.h */
@@ -368,7 +367,6 @@ static void mondeDessiner2D(void) {
     missionsDessiner2D();
     raidDessiner2D();
     tutoDessiner2D();
-    vocalDessiner2D();               /* le talkie-walkie : on parle, quelqu'un parle, le bouton micro (vocal.h) */
     cartesDessiner2D();              /* le Duel d'Animones (cartes.h) : par-dessus tout */
 }
 #include "promeneurs.h"

@@ -1746,7 +1746,6 @@ def jeu_api(quoi, d):
                      **({'rj': 1} if multi_rejoignable(v, mreg) else {})} for v in sorted(autres, key=lambda v: v['nom'].lower())]
             r = dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
             multi_vue(p, r, mreg)                     # jouer ensemble : rejoindre un ami, arrivées, jouer à deux, renfort
-            r.update(vocal_vue(pid))                  # le talkie-walkie : le droit de parler, et les messages vocaux qui attendent
             if p.get('courrier'):                     # des lettres et des cadeaux (monde vivant, admin)
                 r['courrier'] = p['courrier'][:5]
             if moi['carte']:
@@ -1762,9 +1761,6 @@ def jeu_api(quoi, d):
                 if pid in (r['j1'], r['j2']) and r['etat'] == 'encours':
                     r['etat'] = 'annule'; r['raison'] = '%s a quitté le jeu.' % p['nom']
             return {'ok': 1}
-        if quoi in ('vocal_envoyer', 'vocal_ecouter'):       # le talkie-walkie (source/vocal.h)
-            pid, p = _session(d)
-            return _vocal_api(quoi, d, pid, p)
         if quoi in ('rejoindre', 'renfort_liste', 'renfort_appel'):
             pid, p = _session(d)
             return _multi_api(quoi, d, pid, p, maintenant)
@@ -2164,241 +2160,6 @@ def carte_info(cid):
 def cartes_dehors():
     zones = _contenu_json('monde.json').get('zones', [])
     return [z['carte'] for z in zones if isinstance(z, dict) and z.get('carte') and not z.get('parent') and carte_info(z['carte'])[1]]
-
-
-# ---------------------------------------------------------------- le talkie-walkie (messages vocaux entre joueurs, comme Animone 2D)
-# Le jeu enregistre quelques secondes au micro (le téléphone, ou un casque-micro branché sur la Switch), en 8 kHz « mu-law »
-# (un octet par échantillon), et l'envoie ici. Le NAS le garde, le donne aux joueurs à qui il est destiné (ceux de la même
-# carte, ou tous ceux en ligne), et l'admin peut tout réécouter, l'accepter avant (« un parent valide d'abord »), couper le
-# micro d'un joueur ou tout éteindre. Réglages et messages : donnees/vocal/.
-VOCAL_SR = 8000
-VOCAL_DEFAUT = {'actif': True, 'portee': 'carte', 'duree': 10, 'par_jour': 40, 'moderation': 'direct', 'garder': 72,
-                'vie': 10, 'muets': [], 'sourds': [], 'prive': True, 'reecoute': True}
-_vocaux = {}                         # id -> message (aussi dans donnees/vocal/journal.json)
-_vocal_charge = [False]
-
-
-def _vocal_dir(*p):
-    return os.path.join(DONNEES, 'vocal', *p)
-
-
-def vocal_reglages():
-    try:
-        with open(_vocal_dir('reglages.json'), encoding='utf-8') as f:
-            r = json.load(f)
-    except (OSError, ValueError):
-        r = {}
-    if not isinstance(r, dict):
-        r = {}
-    for k, v in VOCAL_DEFAUT.items():
-        r.setdefault(k, list(v) if isinstance(v, list) else v)
-    return r
-
-
-def _vocal_ecrire(nom, j):
-    os.makedirs(_vocal_dir(), exist_ok=True)
-    with open(_vocal_dir(nom + '.tmp'), 'w', encoding='utf-8') as f:
-        json.dump(j, f, ensure_ascii=False, indent=1)
-    os.replace(_vocal_dir(nom + '.tmp'), _vocal_dir(nom))
-
-
-def _vocal_charger():
-    if _vocal_charge[0]:
-        return
-    _vocal_charge[0] = True
-    try:
-        with open(_vocal_dir('journal.json'), encoding='utf-8') as f:
-            for m in json.load(f):
-                if isinstance(m, dict) and re.fullmatch(r'[0-9a-f]{10}', str(m.get('id', ''))):
-                    _vocaux[m['id']] = m
-    except (OSError, ValueError, TypeError):
-        pass
-
-
-def _vocal_sauver():
-    _vocal_ecrire('journal.json', sorted(_vocaux.values(), key=lambda m: m['t']))
-
-
-def vocal_menage():
-    """Les messages plus vieux que « garder » heures sont effacés (le son et la ligne du journal)."""
-    _vocal_charger()
-    limite = time.time() - vocal_reglages()['garder'] * 3600
-    vieux = [k for k, m in _vocaux.items() if m['t'] < limite]
-    for k in vieux:
-        del _vocaux[k]
-        try:
-            os.remove(_vocal_dir(k + '.ulaw'))
-        except OSError:
-            pass
-    if vieux:
-        _vocal_sauver()
-
-
-def _vocal_livrable(m, pid, reg):
-    return m['etat'] == 'ok' and pid in m['vers'] and pid not in m['entendu'] \
-        and time.time() - m.get('t_ok', m['t']) < reg['vie'] * 60
-
-
-def vocal_vue(pid):
-    """Ce que le jeu doit savoir (avec la présence) : a-t-il le droit de parler, et les messages qui l'attendent."""
-    reg = vocal_reglages()
-    if not reg['actif']:
-        return {}
-    _vocal_charger()
-    r = {}
-    if pid not in reg['muets']:
-        r['vocal'] = {'ok': 1, 'max': reg['duree'], 'prive': int(bool(reg['prive'])), 'reecoute': int(bool(reg['reecoute']))}
-    elif reg['reecoute']:
-        r['vocal'] = {'ok': 0, 'reecoute': 1}
-    if pid not in reg['sourds']:
-        att = [{'id': m['id'], 'nom': m['nom'], 'duree': m['duree']}
-               for m in sorted(_vocaux.values(), key=lambda m: m['t']) if _vocal_livrable(m, pid, reg)][:4]
-        if att:
-            r['vocaux'] = att
-    return r
-
-
-def _ulaw_table():
-    t = []
-    for b in range(256):
-        b2 = ~b & 0xFF
-        e, m = (b2 >> 4) & 7, b2 & 0x0F
-        s = (((m << 3) + 0x84) << e) - 0x84
-        t.append(-s if b2 & 0x80 else s)
-    return t
-
-
-_ULAW = _ulaw_table()
-
-
-def vocal_wav(octets):
-    """Le message en WAV 16 bits (pour l'écouter dans l'admin)."""
-    import array
-    import io
-    import wave
-    a = array.array('h', (_ULAW[b] for b in octets))
-    if sys.byteorder != 'little':
-        a.byteswap()
-    f = io.BytesIO()
-    with wave.open(f, 'wb') as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(VOCAL_SR)
-        w.writeframes(a.tobytes())
-    return f.getvalue()
-
-
-def _vocal_api(quoi, d, pid, p):
-    reg = vocal_reglages()
-    if quoi == 'vocal_ecouter':
-        _vocal_charger()
-        m = _vocaux.get(str(d.get('message', '')))
-        if not m or not reg['actif'] or pid in reg['sourds'] or not _vocal_livrable(m, pid, reg):
-            raise JeuErreur("Ce message vocal n'est plus là.")
-        try:
-            with open(_vocal_dir(m['id'] + '.ulaw'), 'rb') as f:
-                son = f.read()
-        except OSError:
-            raise JeuErreur("Ce message vocal n'est plus là.")
-        m['entendu'].append(pid)
-        _vocal_sauver()
-        return {'message': m['id'], 'nom': m['nom'], 'duree': m['duree'], 'prive': m.get('prive', 0), 'audio': base64.b64encode(son).decode()}
-    # vocal_envoyer
-    if not reg['actif']:
-        raise JeuErreur("Le talkie-walkie est éteint (admin).")
-    if pid in reg['muets']:
-        raise JeuErreur("Le talkie-walkie n'est pas autorisé pour toi.")
-    try:
-        son = base64.b64decode(str(d.get('audio', '')), validate=True)
-    except Exception:              # noqa: BLE001
-        raise JeuErreur("Message vocal illisible.")
-    if len(son) < VOCAL_SR // 5:
-        raise JeuErreur("Message trop court : garde le bouton appuyé pendant que tu parles.")
-    son = son[:int(reg['duree'] * VOCAL_SR * 1.05)]
-    vocal_menage()
-    jour = time.strftime('%Y-%m-%d')
-    deja = sum(1 for m in _vocaux.values() if m['de'] == pid and m.get('jour') == jour)
-    if reg['par_jour'] and deja >= reg['par_jour']:
-        raise JeuErreur("Tu as envoyé assez de messages vocaux pour aujourd'hui.")
-    moi = _presence.get(pid, {})
-    cible = str(d.get('vers', '') or '')[:20] if reg['prive'] else ''      # un message pour un seul joueur (n'importe où)
-    vers = [a for a in _presence.values() if a['id'] != pid and a['id'] not in reg['sourds']
-            and ((a['id'] == cible) if cible else (reg['portee'] == 'tous' or a.get('carte') == moi.get('carte')))]
-    if cible and not vers:
-        raise JeuErreur("Ce joueur n'est plus en ligne (ou n'entend pas les messages).")
-    if not vers:
-        raise JeuErreur("Personne n'est là pour t'entendre." if reg['portee'] == 'tous' else "Personne n'est sur ta carte pour t'entendre.")
-    m = {'id': secrets.token_hex(5), 'de': pid, 'nom': p['nom'], 'vers': [a['id'] for a in vers],
-         'noms': [a['nom'] for a in vers], 'carte': moi.get('lieu') or moi.get('carte', ''), 't': time.time(), 'jour': jour,
-         'duree': round(len(son) / VOCAL_SR, 1), 'prive': int(bool(cible)), 'etat': 'attente' if reg['moderation'] == 'valider' else 'ok', 'entendu': []}
-    if m['etat'] == 'ok':
-        m['t_ok'] = m['t']
-    os.makedirs(_vocal_dir(), exist_ok=True)
-    with open(_vocal_dir(m['id'] + '.ulaw'), 'wb') as f:
-        f.write(son)
-    _vocaux[m['id']] = m
-    _vocal_sauver()
-    journal('talkie-walkie : %s -> %s (%.1f s%s)' % (p['nom'], ', '.join(m['noms']), m['duree'], ', à valider' if m['etat'] == 'attente' else ''))
-    return {'ok': 1, 'attente': int(m['etat'] == 'attente'), 'vers': len(vers)}
-
-
-def vocal_admin(d):
-    """« Talkie-walkie » de l'admin : réglages, messages à réécouter ou à valider, qui peut parler."""
-    a = d.get('action', 'etat')
-    vocal_menage()
-    reg = vocal_reglages()
-    if a == 'reglages':
-        if 'actif' in d:
-            reg['actif'] = bool(d['actif'])
-        if d.get('portee') in ('carte', 'tous'):
-            reg['portee'] = d['portee']
-        if d.get('moderation') in ('direct', 'valider'):
-            reg['moderation'] = d['moderation']
-        for k in ('prive', 'reecoute'):
-            if k in d:
-                reg[k] = bool(d[k])
-        for k, a_, b_ in (('duree', 2, 30), ('par_jour', 0, 1000), ('garder', 1, 24 * 60), ('vie', 1, 24 * 60)):
-            if k in d:
-                reg[k] = int(_nombre(d[k], a_, b_, VOCAL_DEFAUT[k]))
-        ps = parties_toutes()
-        for k in ('muets', 'sourds'):
-            if isinstance(d.get(k), list):
-                reg[k] = [str(x)[:20] for x in d[k] if str(x) in ps][:200]
-        _vocal_ecrire('reglages.json', reg)
-        return {'ok': 1}
-    m = _vocaux.get(str(d.get('id', '')))
-    if a == 'ecouter':
-        if not m:
-            return {'erreur': "Ce message n'existe plus."}
-        try:
-            with open(_vocal_dir(m['id'] + '.ulaw'), 'rb') as f:
-                return {'wav': base64.b64encode(vocal_wav(f.read())).decode()}
-        except OSError:
-            return {'erreur': "Le son de ce message n'existe plus."}
-    if a in ('valider', 'refuser'):
-        if not m:
-            return {'erreur': "Ce message n'existe plus."}
-        m['etat'] = 'ok' if a == 'valider' else 'refuse'
-        if a == 'valider':
-            m['t_ok'] = time.time()
-        _vocal_sauver()
-        return {'ok': 1}
-    if a == 'supprimer':
-        ids = [str(d.get('id', ''))] if d.get('id') else list(_vocaux) if d.get('tout') else []
-        for k in ids:
-            if _vocaux.pop(k, None):
-                try:
-                    os.remove(_vocal_dir(k + '.ulaw'))
-                except OSError:
-                    pass
-        _vocal_sauver()
-        return {'ok': 1, 'supprimes': len(ids)}
-    enligne = {k for k, v in _presence.items() if time.time() - v['t'] <= PRESENCE_DUREE}
-    return {'reglages': reg,
-            'messages': [{k: v for k, v in x.items() if k not in ('vers',)} for x in sorted(_vocaux.values(), key=lambda x: -x['t'])][:200],
-            'attente': sum(1 for x in _vocaux.values() if x['etat'] == 'attente'),
-            'parties': [{'id': k, 'nom': q.get('nom', '?'), 'enligne': int(k in enligne)}
-                        for k, q in sorted(parties_toutes().items(), key=lambda kq: kq[1].get('nom', '').lower())]}
 
 
 # ---------------------------------------------------------------- jouer ensemble (comme Animone 2D, « Jouer ensemble » de l'admin)
@@ -4367,9 +4128,9 @@ class Requete(BaseHTTPRequestHandler):
             if quoi == 'envoyer':
                 contenu_envoyer(q.get('chemin', [''])[0], corps); return self._json({'ok': 1})
             d = json.loads(corps or b'{}')
-            if quoi in ('vocal', 'multi'):            # le talkie-walkie, jouer ensemble (comme l'atelier d'Animone 2D)
+            if quoi == 'multi':                       # jouer ensemble (comme l'atelier d'Animone 2D)
                 with _jeu_verrou:
-                    return self._json(vocal_admin(d) if quoi == 'vocal' else multi_admin(d))
+                    return self._json(multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
             if quoi.startswith('atelier/direct'):   # l'atelier 3D : les pages en direct

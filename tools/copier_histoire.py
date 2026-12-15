@@ -18,6 +18,19 @@ import json, os, sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def sans_talkie(nom, d):
+    """Animone 3D n'a pas de talkie-walkie (retiré, demande de steve 2026-12-15) : ni son tutoriel ni ses lignes du guide."""
+    if nom == 'tutoriels.json':
+        for k, v in d.items():
+            if isinstance(v, list):
+                d[k] = [t for t in v if not (isinstance(t, dict) and (t.get('si') or {}).get('type') == 'talkie')]
+    if nom == 'guide.json':
+        for sec in d.get('sections', []):
+            if isinstance(sec, dict) and isinstance(sec.get('texte'), str):
+                sec['texte'] = '\n'.join(l for l in sec['texte'].split('\n') if 'talkie-walkie' not in l)
+    return d
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(1)
@@ -36,7 +49,7 @@ def main():
     ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
     for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json', 'duel.json', 'duel-ligue.json', 'guide.json'):
-        d = lire(n); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
+        d = sans_talkie(n, lire(n)); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
         ecrire(n, d)
     # le thème de l'interface (couleurs, coins, ombres, pixel art) : les menus et les écrans 2D comme Animone 2D (ecran2d.h)
     ecrire('theme.json', lire('theme.json'))
