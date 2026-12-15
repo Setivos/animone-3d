@@ -1324,8 +1324,12 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 9) {       /* un câlin à l'Animone qui suit */
             mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.suiv = v3(M.x, M.y, M.z + 1);
             NBRI = 0;               /* les points brillants changent chaque jour : l'un d'eux devant nous prendrait le A */
+            int caches[MAX_PNJ], nc = 0;     /* de même le marchand ambulant ou un joueur de cartes du jour, posés tout près */
+            for (int i = 0; i < C.npnj && nc < MAX_PNJ; i++) { Habitant *hb = &C.pnj[i];
+                if (!hb->cache && fabsf(hb->x - M.x) < 2.5f && fabsf(hb->z - M.z) < 2.5f) { hb->cache = 1; caches[nc++] = i; } }
             int a0 = P.equipe[0].ami; P.equipe[0].calinJour = 0;
             IN.a = 1; mondeMaj(1.f / 60); IN.a = 0;
+            for (int i = 0; i < nc; i++) C.pnj[caches[i]].cache = 0;
             verifier(V.calin && V.calinQui == 0, "A devant l'Animone qui suit : un câlin");
             ATH.k = (float)a0; ATH.phase = 10; AT.t = 0; break; }
         if (ATH.phase == 10 && AT.t > .1f) { IN.a = 1; ATH.phase = 11; AT.t = 0; break; }
