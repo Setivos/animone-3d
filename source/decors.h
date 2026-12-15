@@ -384,12 +384,12 @@ static cJSON *meubleJSON(const char *sorte) {
 /* un modèle .glb (fait dans Blender, importé par la page d'admin : « glb » d'un meuble ou d'un décor), ajouté à c par la
    matrice m ; ses sommets sont gardés en mémoire (lus une fois). Renvoie 0 s'il n'est pas lisible. */
 typedef struct { char nom[96]; Constr c; } GlbGarde;
-static GlbGarde GLBG[48]; static int GLBGN;
+static GlbGarde GLBG[96]; static int GLBGN;
 static int glbAjouter(Constr *c, const char *nom, M4 m) {
     GlbGarde *k = NULL;
     for (int i = 0; i < GLBGN; i++) if (!strcmp(GLBG[i].nom, nom)) k = &GLBG[i];
     if (!k) {
-        if (GLBGN >= 48 || !P3) return 0;
+        if (GLBGN >= 96 || !P3) return 0;
         k = &GLBG[GLBGN++]; memset(k, 0, sizeof *k); snprintf(k->nom, sizeof k->nom, "%s", nom);
         float t = CTEX; CTEX = -1; glbLireModele(nom, &k->c); CTEX = t;
     }
@@ -404,6 +404,15 @@ static int glbAjouter(Constr *c, const char *nom, M4 m) {
     if (col) { colNoterSommets(col, k->c.n, m4point(m, v3(0, 0, 0))); free(col); }
     return k->c.n / 3;
 }
+/* les variantes d'un meuble ou d'un décor (demande de steve, 2026-12-15) : « variantes » = [{"id", "nom", "formes", "glb"}, …],
+   chacune avec son propre modèle (formes ou .glb) et ses propres textures / peinture. Meuble : id = un style (noel, asie…) ; un style
+   sans variante garde le modèle de base, teinté (maison.h). Décor : chaque case prend au hasard le modèle de base ou une variante. */
+static cJSON *varianteDe(cJSON *m, const char *id) {
+    if (!m || !id || !id[0]) return NULL;
+    cJSON *v; cJSON_ArrayForEach(v, cJSON_GetObjectItem(m, "variantes")) if (!strcmp(jstr(v, "id", ""), id)) return v;
+    return NULL;
+}
+static const char *MEUBLE_VARIANTE;      /* le style du meuble que mobilier() dessine (maison.h, meubleMesh) */
 static int meubleFormes(Constr *c, cJSON *m) {
     cJSON *f; int n = 0;
     const char *glb = jstr(m, "glb", "");
@@ -442,7 +451,7 @@ static int mobilier(Constr *c, const char *t, V3 p, int x, int y, int L, int H) 
     if (dd < m) { m = dd; a = -PI / 2; }
     if (DECOR_ANGLE > DECOR_SANS_ANGLE) a = DECOR_ANGLE;
     MB = m4mul(m4trans(p), m4rotY(a));
-    { cJSON *mj = meubleJSON(t); if (mj) return meubleFormes(c, mj) >= 0; }
+    { cJSON *mj = meubleJSON(t); if (mj) { cJSON *v = varianteDe(mj, MEUBLE_VARIANTE); return meubleFormes(c, v ? v : mj) >= 0; } }
     const char *bois = "#a8743e", *fonce = "#6b4426";
     if (!strcmp(t, "lit") || !strcmp(t, "lit-double")) {
         float l = !strcmp(t, "lit") ? .32f : .44f;
@@ -618,6 +627,8 @@ static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y, int l
     float k = 1 + (hachef(x, y, 62) - .5f) * 2 * (float)jnum(d, "varier", 0);
     if (cJSON_IsTrue(cJSON_GetObjectItem(d, "surleau"))) p.y = 0;          /* nénuphar, lotus : à la surface de l'eau */
     MB = m4mul(m4trans(p), m4mul(m4rotY(a), m4echelle(v3(k, k, k))));
+    int nv = cJSON_GetArraySize(cJSON_GetObjectItem(d, "variantes"));     /* au hasard : le modèle de base ou une de ses variantes */
+    if (nv > 0) { int i = (int)(hachef(x, y, 63) * (nv + 1)); if (i > nv) i = nv; if (i > 0) d = cJSON_GetArrayItem(cJSON_GetObjectItem(d, "variantes"), i - 1); }
     meubleFormes(c, d);
     return 1;
 }

@@ -488,6 +488,12 @@ garde l'ancienne version (historique de l'atelier) ; les consoles prennent les m
 `ANIMONE3D_MEUBLES_EXPORT=<fichier> ./build-pc/animone3d` réécrit le fichier depuis le dessin de `decors.h` ; l'étape 63 du scénario
 vérifie que chaque meuble du jeu a ses formes, et qu'elles dessinent les mêmes triangles que `decors.h`.
 
+**Variantes** (demande de steve, 2026-12-15) : la liste « Variante » au-dessus de l'aperçu montre chaque style (noel, asie, rustique,
+moderne). Un style sans modèle propre reprend le modèle de base, teinté ; « Lui donner son propre modèle » en fait une copie à part
+(couleurs teintées comprises) qu'on change librement : formes, textures, peinture (`peintures/meuble-<sorte>-<style>.png`) ou .glb importé
+(`meubles3d/<sorte>-<style>.glb`). Rangé dans `"variantes": [{"id": "<style>", "formes": …, "glb": …}]` de la fiche ; le jeu le dessine
+sans teinte (`varianteDe`, `MEUBLE_VARIANTE` de decors.h, `meubleAVariante` / `meubleMesh(sorte, style)` de maison.h). Étape 74 du scénario.
+
 ### Éditeur des décors 3D des cartes (page d'admin du NAS)
 
 **Modèles 3D → Décors des cartes** : les 105 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, champignons, tente,
@@ -498,6 +504,9 @@ l'atelier → Cartes → Décor), supprimer (la carte reprend le dessin écrit d
 « Suit ses voisins » tourne la barrière comme la ligne qu'elle forme. Variantes : `<nom>@lucioles` sert dans les bois à lucioles (les champignons
 qui brillent), `<nom>@foret` sur un sol de forêt (herbes plus sombres). Les bâtiments (`maison()` de carte.h, `batiment()` de decors.h) aussi :
 leur place de 3 x 3 cases ne change pas. Forme « prisme » (toits, tente : `cPrisme` de rendu.h).
+Un décor a aussi ses **variantes** (liste « Variante » → « Nouvelle variante… ») : d'autres modèles, chacun avec ses formes, ses textures, sa
+peinture ou son .glb (`decors3d/<nom>-<variante>.glb`) ; chaque case de la carte prend au hasard le modèle de base ou une variante
+(`decorJSONDessiner`), collisions comprises.
 `ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
 l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
 

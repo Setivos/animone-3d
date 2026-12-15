@@ -70,6 +70,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (page Textures, `texChamp` / `texBrancher` dans les fiches), `TEX3D` / `apProgramme` / `glbTriangles` de formes3d.js, `/api/admin/textures`.
   « glb » d'un meuble ou décor (`glbAjouter`, decors.h ; bouton « Importer un .glb » de meubles3d.js, `glb_propre` de serveur3d.py).
   Étape 72 du scénario (`tools/glb_essai.py`, posé sur le « NAS » par test_pc.sh).
+- Variantes (demande de steve, 2026-12-15) : `"variantes": [{"id", "formes", "glb"}]` d'un meuble (id = un style : noel, asie… ; sans
+  variante, le modèle de base teinté) ou d'un décor (nom libre ; chaque case en prend un au hasard, base comprise). Jeu : `varianteDe`,
+  `MEUBLE_VARIANTE` (decors.h), `meubleAVariante` / `meubleMesh(sorte, style)` (maison.h) ; admin : liste `mb-var` de meubles3d.js
+  (`MB.modeles`, `mbVarAller`), `variantes_propres` de serveur3d.py. Étape 74 du scénario (capture `80-variantes`).
 - Peindre sur les modèles (demande de steve, 2026-12-15) : `serveur/peindre3d.js` (bouton « Peindre sur le modèle » des 4 éditeurs) déplie
   le modèle (`peintDeplier` : une place par face dans une image 256², rangée une fois pour toutes dans `"ilots"` de chaque forme) et peint
   dessus en 3D ; image dans `contenu/peintures/<nom>.png` (« peinture » de la forme). Les îlots d'une forme : `cIlot(k, bornes u, v)` dans

@@ -773,7 +773,7 @@ def meubles_liste():
         s = m.get('sorte', '')
         objs = [{'id': o.get('id'), 'nom': o.get('nom', ''), 'prix': o.get('prix', 0)} for o in obj
                 if o.get('type') == 'meuble' and meuble_sorte(o.get('id', '')) == s]
-        l.append({'sorte': s, 'nom': m.get('nom', s), 'formes': len(m.get('formes') or []), 'objets': objs,
+        l.append({'sorte': s, 'nom': m.get('nom', s), 'formes': len(m.get('formes') or []), 'objets': objs, 'variantes': len(m.get('variantes') or []),
                   'vendu': any(o['id'] in vend for o in objs), 'cartes': sorted(cartes.get(s, ())),
                   'etat': 'ajoute' if rel is not None and s not in rel else 'change' if rel is not None and rel[s] != m else 'release'})
     return {'meubles': l, 'version': version, 'formes': MEUB_FORMES, 'styles': MEUB_STYLES, 'release': rel is not None}
@@ -858,6 +858,37 @@ def glb_propre(v, dossier, nom):
     return v
 
 
+def variantes_propres(l, dossier, nom, meuble):
+    """« variantes » d'un meuble ou d'un décor (demande de steve, 2026-12-15) : chacune son propre modèle (formes ou .glb) et ses
+    propres textures. Meuble : id = un style (noel, asie…), dessiné à la place du modèle de base teinté. Décor : un nom libre ;
+    chaque case de la carte prend au hasard le modèle de base ou une variante (decorJSONDessiner de source/decors.h)."""
+    if not l:
+        return []
+    if not isinstance(l, list) or len(l) > 8:
+        raise MajErreur('8 variantes au plus.')
+    out, vus = [], set()
+    for v in l:
+        if not isinstance(v, dict):
+            raise MajErreur('Variante mal écrite.')
+        i = str(v.get('id') or '').strip().lower()
+        if meuble and i not in MEUB_STYLES[1:]:
+            raise MajErreur('Variante de meuble inconnue : %s (styles : %s).' % (i[:20], ', '.join(MEUB_STYLES[1:])))
+        if not meuble and not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,15}', i):
+            raise MajErreur('Nom de variante : 1 à 16 lettres sans accent, chiffres ou tirets.')
+        if i in vus:
+            raise MajErreur('Deux variantes « %s ».' % i)
+        vus.add(i)
+        glb = glb_propre(v.get('glb'), dossier, '%s-%s' % (nom, i))
+        o = {'id': i}
+        if v.get('nom'):
+            o['nom'] = str(v['nom'])[:40]
+        if glb:
+            o['glb'] = glb
+        o['formes'] = meuble_formes_propres(v.get('formes'), vide=bool(glb))
+        out.append(o)
+    return out
+
+
 def _sorte_valide(s):
     s = str(s or '').strip().lower()
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{1,23}', s) or s.endswith(tuple('-' + x for x in MEUB_STYLES)) or s in ('etabli',):
@@ -901,10 +932,13 @@ def meuble_ecrire(d):
         m['nom'] = str(d.get('nom') or m.get('nom') or sorte)[:40]
         glb = glb_propre(d.get('glb'), 'meubles3d', sorte)
         formes = meuble_formes_propres(d.get('formes'), vide=bool(glb))
-        m.pop('glb', None); m.pop('formes', None)
+        var = variantes_propres(d.get('variantes'), 'meubles3d', sorte, True)
+        m.pop('glb', None); m.pop('formes', None); m.pop('variantes', None)
         if glb:
             m['glb'] = glb
         m['formes'] = formes
+        if var:
+            m['variantes'] = var
         r = atelier_ecrire('meubles3d.json', f, version, 'meuble %s' % sorte)
         objs = {str(o.get('id')): o for o in d.get('objets') or [] if isinstance(o, dict)}
 
@@ -1204,7 +1238,7 @@ def _dec_cartes():
 
 def decors_liste():
     d, version = _dec_fichier(); rel = _dec_release(); cartes = _dec_cartes()
-    l = [{'nom': x.get('nom', ''), 'titre': x.get('titre') or x.get('nom', ''), 'formes': len(x.get('formes') or []),
+    l = [{'nom': x.get('nom', ''), 'titre': x.get('titre') or x.get('nom', ''), 'formes': len(x.get('formes') or []), 'variantes': len(x.get('variantes') or []),
           'cartes': sorted(cartes.get(x.get('nom', '').split('@')[0], {})), 'poses': sum(cartes.get(x.get('nom', '').split('@')[0], {}).values()),
           'etat': 'ajoute' if rel is not None and x.get('nom') not in rel else 'change' if rel is not None and rel[x.get('nom')] != x else 'release'}
          for x in d['decors']]
@@ -1248,6 +1282,9 @@ def decor_ecrire(d):
         if v:
             n['varier'] = v
         n['formes'] = formes
+        var = variantes_propres(d.get('variantes'), 'decors3d', nom.replace('@', '-'), False)
+        if var:
+            n['variantes'] = var
         x.clear(); x.update(n)
         r = atelier_ecrire('decors3d.json', f, version, 'décor %s' % nom)
         journal('Admin : décor %s changé (%d formes)' % (nom, len(formes)))

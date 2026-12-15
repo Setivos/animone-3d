@@ -1996,6 +1996,40 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f);
             ATH.phase = 0; suivante(); }
         break; }
+    case 74: { /* les variantes (demande de steve, 2026-12-15) : un style de meuble ou une variante de décor a son propre modèle et ses textures */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            cJSON *lit = meubleJSON("lit");
+            verifier(lit && !meubleAVariante("lit", 1), "le lit de Noël : sans variante, le modèle de base teinté");
+            cJSON *va = cJSON_Parse("[{\"id\":\"noel\",\"formes\":[{\"forme\":\"boite\",\"pos\":[0,0.3,0],\"taille\":[0.35,0.3,0.45],\"couleur\":\"#ffffff\",\"texture\":\"brique\"},"
+                                    "{\"forme\":\"cone\",\"pos\":[0,0.6,-0.35],\"taille\":[0.15,0.5,0.15],\"couleur\":\"#2f8a3c\"}]}]");
+            cJSON_AddItemToObject(lit, "variantes", va);
+            verifier(meubleAVariante("lit", 1) && !meubleAVariante("lit", 2), "« variantes » : le style noel a son propre modèle, pas le style asie");
+            Constr a = {0}, b = {0};
+            mobilier(&a, "lit", v3(0, 0, 0), 1, 0, 3, 3);
+            MEUBLE_VARIANTE = "noel"; mobilier(&b, "lit", v3(0, 0, 0), 1, 0, 3, 3); MEUBLE_VARIANTE = NULL;
+            int brique = texTuile("brique"), tex = 0; for (int k = 0; k < b.n; k++) tex += (int)b.v[(size_t)k * VF + 12] == brique;
+            verifier(b.n != a.n && tex == 36, "la variante noel : ses formes et sa texture (briques), pas celles du lit de base");
+            free(a.v); free(b.v);
+            verifier(meubleMesh("lit", 1) != meubleMesh("lit", 0) && meubleMesh("lit", 2) == meubleMesh("lit", 0), "un maillage pour la variante ; le style asie reprend celui de base");
+            /* un décor : chaque case prend au hasard le modèle de base ou sa variante */
+            cJSON *ro = decorJSON("rocher");
+            cJSON *vd = cJSON_Parse("[{\"id\":\"menhir\",\"formes\":[{\"forme\":\"boite\",\"pos\":[0,0.8,0],\"taille\":[0.2,0.8,0.15],\"couleur\":\"#9a9a9a\",\"texture\":\"brique\"}]}]");
+            if (ro) cJSON_AddItemToObject(ro, "variantes", vd); else cJSON_Delete(vd);
+            int base = 0, var = 0, L0 = C.L, H0 = C.H, in0 = C.interieur; C.interieur = 0;
+            for (int x = 1; x < 21; x++) { Constr c = {0}; decorEssai(&c, "rocher", x, 3); if (c.n == 36) var++; else if (c.n > 0) base++; free(c.v); }
+            C.L = L0; C.H = H0; C.interieur = in0;
+            verifier(ro && base > 2 && var > 2, "un décor avec une variante : sur 20 cases, les deux modèles");
+            /* le lit de base et le lit de Noël côte à côte, dans ma maison */
+            garde = P; P.nmeubles = 0; P.maisonSol[0] = P.maisonMur[0] = 0; VQ.visite = 0; heureForcee = 14; M.infoT = 0;
+            const char *ids[3] = {"meuble-lit-standard", "meuble-lit-noel", "meuble-lit-asie"};
+            for (int i = 0; i < 3; i++) { Meuble *m = &P.meubles[P.nmeubles++]; memset(m, 0, sizeof *m); snprintf(m->id, sizeof m->id, "%s", ids[i]); m->x = 2 + i * 2; m->z = 1; }
+            C.id[0] = 0; mondeEntrer("ma-maison", 4.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f;
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .6f) { capture("80-variantes"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { P = garde; cJSON_Delete(MEUBLES_J); MEUBLES_J = NULL; MEUBLES_LU = 0; cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; NMEUB = 0;
+            heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
