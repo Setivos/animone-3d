@@ -33,7 +33,8 @@ function mbTeinte(hex) {
 }
 function mbGlMaj() {
   if (!MB.gl) return;
-  const vue = MB.formes.map(f => Object.assign({}, f, {couleur: mbTeinte(f.couleur)}));
+  // une forme peinte : l'image, teintée par le style (comme le jeu : la teinte du style teinte tout le meuble)
+  const vue = MB.formes.map(f => Object.assign({}, f, f.peinture ? {couleur: mbTeinte('#ffffff'), teinte: true} : {couleur: mbTeinte(f.couleur)}));
   let T = formesTriangles(vue, MB.sel, false);
   if (MB.glbT) T = MB.glbT.concat(T);              // le modèle .glb importé (Blender), sous les formes
   const v = apSommets(T);
@@ -133,7 +134,7 @@ function mbObjets() {
 }
 
 // ---------------------------------------------------------------- les formes
-function mbTout() { mbFormesListe(); mbFiche(); mbGlMaj(); mbEtat(); }
+function mbTout() { mbFormesListe(); mbFiche(); mbGlMaj(); mbEtat(); peintEtat('mb', MB.formes); }
 function mbFormesListe() {
   $('mb-formes').innerHTML = MB.formes.map((s, i) => `<div class="m3-f${i === MB.sel ? ' sel' : ''}" data-i="${i}">
     <span class="pastille" style="background:${esc(s.couleur)}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.miroir ? ' ×2' : ''}${s.lum ? ' · brille' : ''}${s.texture ? ' · ' + esc(s.texture) : ''}</span></div>`).join('');
@@ -214,6 +215,11 @@ function mbBoutons() {
   $('mb-monter').onclick = () => { const i = MB.sel; if (i < 1) return; mbMemo(); [MB.formes[i - 1], MB.formes[i]] = [MB.formes[i], MB.formes[i - 1]]; MB.sel--; mbTout(); };
   $('mb-descendre').onclick = () => { const i = MB.sel; if (i < 0 || i >= MB.formes.length - 1) return; mbMemo(); [MB.formes[i + 1], MB.formes[i]] = [MB.formes[i], MB.formes[i + 1]]; MB.sel++; mbTout(); };
   $('mb-annuler').onclick = mbAnnuler; $('mb-refaire').onclick = mbRefaire;
+  // peindre sur le modèle (peindre3d.js) : contenu/peintures/meuble-<sorte>.png ou decor-<nom>.png
+  const mbAppliquer = f => { mbMemo(); f(MB.formes); mbTout(); };
+  $('mb-peindre').onclick = () => { if (!MB.fiche) return; if (!MB.formes.length) { toast('Pas de forme à peindre (le .glb importé garde sa texture).'); return; }
+    peindreOuvrir({titre: MB.fiche.nom, formes: MB.formes, nom: peintNom((DEC() ? 'decor-' : 'meuble-') + MB.fiche.sorte), cible: MB.cible.slice(), dist: MB.dist, appliquer: mbAppliquer}).catch(e => toast(e.message)); };
+  $('mb-sanspeinture').onclick = () => { if (MB.fiche) peindreEnlever({titre: MB.fiche.nom, appliquer: mbAppliquer}); };
   $('mb-face').onclick = () => { MB.yaw = 0; MB.pitch = 0.1; mbGlDessiner(); };
   $('mb-cote').onclick = () => { MB.yaw = Math.PI / 2; MB.pitch = 0.1; mbGlDessiner(); };
   $('mb-dessus').onclick = () => { MB.yaw = 0; MB.pitch = 1.35; mbGlDessiner(); };

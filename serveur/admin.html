@@ -168,6 +168,8 @@ main.large { max-width:1400px; }
             <b>Squelette</b><select id="m3-squelette" style="width:auto"></select></div>
           <div class="ligne"><b id="m3-nb"></b><button class="b petit" id="m3-ajouter">+ Forme</button><button class="b gris petit" id="m3-dupliquer">Dupliquer</button>
             <button class="b gris petit" id="m3-supprimer">Supprimer</button><button class="b gris petit" id="m3-monter">↑</button><button class="b gris petit" id="m3-descendre">↓</button></div>
+          <div class="ligne"><button class="b petit" id="m3-peindre">🖌 Peindre sur le modèle</button><button class="b gris petit" id="m3-sanspeinture">Enlever la peinture</button>
+            <span class="leg" id="m3-peint"></span></div>
           <div id="m3-formes"></div>
           <div id="m3-fiche"></div></div>
         <div class="carte">
@@ -233,6 +235,8 @@ main.large { max-width:1400px; }
         <div class="carte"><h2>Formes</h2>
           <div class="ligne"><b id="mb-nb"></b><button class="b petit" id="mb-ajouter">+ Forme</button><button class="b gris petit" id="mb-dupliquer">Dupliquer</button>
             <button class="b gris petit" id="mb-enlever">Enlever</button><button class="b gris petit" id="mb-monter">↑</button><button class="b gris petit" id="mb-descendre">↓</button></div>
+          <div class="ligne"><button class="b petit" id="mb-peindre">🖌 Peindre sur le modèle</button><button class="b gris petit" id="mb-sanspeinture">Enlever la peinture</button>
+            <span class="leg" id="mb-peint"></span></div>
           <div id="mb-formes"></div>
           <div id="mb-fiche"></div></div>
         <div class="carte">
@@ -288,6 +292,8 @@ main.large { max-width:1400px; }
         <div class="carte"><h2>Formes</h2>
           <div class="ligne"><b id="pj-nb"></b><button class="b petit" id="pj-ajouter">+ Forme</button><button class="b gris petit" id="pj-dupliquer">Dupliquer</button>
             <button class="b gris petit" id="pj-enlever">Enlever</button><button class="b gris petit" id="pj-monter">↑</button><button class="b gris petit" id="pj-descendre">↓</button></div>
+          <div class="ligne"><button class="b petit" id="pj-peindre">🖌 Peindre sur le modèle</button><button class="b gris petit" id="pj-sanspeinture">Enlever la peinture</button>
+            <span class="leg" id="pj-peint"></span></div>
           <div id="pj-formes"></div>
           <div id="pj-fiche"></div></div>
         <div class="carte">
@@ -554,5 +560,6 @@ demarrer();
 <script src="/admin/meubles3d.js"></script>
 <script src="/admin/personnages3d.js"></script>
 <script src="/admin/textures3d.js"></script>
+<script src="/admin/peindre3d.js"></script>
 </body>
 </html>

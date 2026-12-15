@@ -28,7 +28,8 @@ function pjConcret(formes, partie, selIdx) {
     if (i === selIdx) col = pjHex(hexRGB(col).map(v => v * 0.55 + 0.45));
     const copies = f.miroir ? [1, -1] : [1];
     for (const m of copies) {
-      const g = Object.assign({}, f, {couleur: col, pos: (f.pos || [0, 0, 0]).slice(), rot: (f.rot || [0, 0, 0]).slice()}); delete g.miroir;
+      const g = Object.assign({}, f, {couleur: col, pos: (f.pos || [0, 0, 0]).slice(), rot: (f.rot || [0, 0, 0]).slice(),
+                                      teinte: f.couleur[0] !== '#', copie: m < 0}); delete g.miroir;   // (peinture : la couleur du joueur teinte l'image ; la copie du miroir)
       if (m < 0) { g.pos[0] = -g.pos[0]; g.rot[1] = -g.rot[1]; g.rot[2] = -g.rot[2]; }
       if (f.jambe) for (const s of [1, -1]) { const h = Object.assign({}, g, {pos: [g.pos[0] + s * 0.09, g.pos[1] + 0.32, g.pos[2]]}); out.push(h); }
       else out.push(g);
@@ -145,7 +146,7 @@ async function pjOuvrir(id, force) {
 }
 
 // ---------------------------------------------------------------- les formes de la pièce
-function pjTout() { pjFormesListe(); pjFiche(); pjGlMaj(); pjEtat(); }
+function pjTout() { pjFormesListe(); pjFiche(); pjGlMaj(); pjEtat(); peintEtat('pj', PJ.formes); }
 function pjFormesListe() {
   $('pj-formes').innerHTML = PJ.formes.map((s, i) => `<div class="m3-f${i === PJ.sel ? ' sel' : ''}" data-i="${i}">
     <span class="pastille" style="background:${esc(pjCouleur(s.couleur, PJ.fiche.partie))}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.jambe ? ' · jambe' : ''}${s.miroir ? ' ×2' : ''}${s.couleur[0] === '#' ? '' : ' · ' + esc(s.couleur)}</span></div>`).join('');
@@ -216,6 +217,12 @@ function pjCouleurs() {
 
 // ---------------------------------------------------------------- les boutons
 function pjBoutons() {
+  // peindre sur le modèle (peindre3d.js) : contenu/peintures/piece-<id>.png ; une couleur du joueur (« teinte »…) teinte l'image
+  const pjAppliquer = f => { pjMemo(); f(PJ.formes); pjTout(); };
+  $('pj-peindre').onclick = () => { if (!PJ.fiche) return;
+    peindreOuvrir({titre: PJ.fiche.nom || PJ.fiche.id, formes: PJ.formes, nom: peintNom('piece-' + PJ.fiche.id), cible: [0, 0.8, 0], dist: 2.2, appliquer: pjAppliquer,
+                   vue: formes => formes.map(f => Object.assign({}, f, {couleur: pjCouleur(f.couleur, PJ.fiche.partie), teinte: f.couleur[0] !== '#'}))}).catch(e => toast(e.message)); };
+  $('pj-sanspeinture').onclick = () => { if (PJ.fiche) peindreEnlever({titre: PJ.fiche.nom || PJ.fiche.id, appliquer: pjAppliquer}); };
   $('pj-chercher').oninput = e => { PJ.filtre = e.target.value; pjListe(); };
   $('pj-liste').onchange = e => pjOuvrir(e.target.value).catch(x => toast(x.message));
   for (const k of ['nom', 'aussi', 'prix']) $('pj-' + k).oninput = () => { PJ.change = true; pjEtat(); };

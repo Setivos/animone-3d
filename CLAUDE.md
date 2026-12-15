@@ -70,6 +70,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (page Textures, `texChamp` / `texBrancher` dans les fiches), `TEX3D` / `apProgramme` / `glbTriangles` de formes3d.js, `/api/admin/textures`.
   « glb » d'un meuble ou décor (`glbAjouter`, decors.h ; bouton « Importer un .glb » de meubles3d.js, `glb_propre` de serveur3d.py).
   Étape 72 du scénario (`tools/glb_essai.py`, posé sur le « NAS » par test_pc.sh).
+- Peindre sur les modèles (demande de steve, 2026-12-15) : `serveur/peindre3d.js` (bouton « Peindre sur le modèle » des 4 éditeurs) déplie
+  le modèle (`peintDeplier` : une place par face dans une image 256², rangée une fois pour toutes dans `"ilots"` de chaque forme) et peint
+  dessus en 3D ; image dans `contenu/peintures/<nom>.png` (« peinture » de la forme). Les îlots d'une forme : `cIlot(k, bornes u, v)` dans
+  cBoite/cTronc/cSphere/cPrisme/cTour (rendu.h, contenu.h), `ilot()` de gen_animone3d.py et de formesTriangles : **garder les trois pareils**.
+  Grandes cases de 256 dans l'atlas (`texGrandeLibre`, case ≥ 256 dans le shader) ; l'atlas des modèles est `TEX_MODELES` (pas `TEX_ATLAS`,
+  la police). Étape 73 du scénario (`tools/peinture_essai.py`).
 - Atelier 3D (choix de steve, 2026-12-14 : réécrit pour la 3D, pas une copie de l'atelier 2D) : `http://<nas>:8886/atelier`,
   pages dans `serveur/atelier3d/` (copiées par build.yml), même mot de passe que `/admin`. `/api/admin/atelier/*` de serveur3d.py :
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`

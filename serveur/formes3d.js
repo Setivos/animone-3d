@@ -26,67 +26,93 @@ function hexRGB(h) { const v = parseInt((h || '#888888').slice(1, 7), 16) || 0x8
 // Chaque triangle : [a, b, c, couleur, uv, case] ; uv = [u, v] des trois coins (en répétitions) si la forme a une « texture »
 // (contenu/textures/<nom>.png, « rep » : répétitions par mètre), avec les mêmes coordonnées que cTriUV de source/rendu.h ;
 // case = sa place dans l'atlas des aperçus (TEX3D), −1 sans texture.
+// Peinte (« peinture » + « ilots », peindre3d.js) : chaque face de la forme (son îlot : 0 à 7, comme cIlot de source/rendu.h) est
+// étirée sur sa place [x, y, l, h] de l'image peinte (256 x 256) ; le triangle porte alors aussi [6] la place, [7] la forme,
+// [8] la copie (1 : celle du miroir), [9] l'îlot. T.ilots[forme][îlot] = la taille de la face (en mètres), pour le dépliage ; T.bornes[forme][îlot] = ses u, v min et max.
+// peintForce : tout ce qui a des « ilots » est déplié, sans image (peindre3d.js : la fenêtre de peinture a sa propre texture).
+const PEINT_N = 256;
 function axes(m) { return [Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6]), Math.hypot(m[8], m[9], m[10])]; }
-function formesTriangles(modele, sel, osCouleurs) {
-  const T = [];
+function formesTriangles(modele, sel, osCouleurs, peintForce) {
+  const T = []; T.ilots = []; T.bornes = [];
   const OSC = {corps: '#c9a27a', tete: '#e8743b', bras: '#3b5fb0', jambe: '#3f9d5c', patte: '#3f9d5c', aile: '#8a5ad0', queue: '#c8553d'};
-  let tex = -1, rep = 1;
-  const tri = (a, b, c, col, uv) => T.push([a, b, c, col, tex >= 0 && uv ? uv.map(x => x * rep) : null, tex]);
+  let tex = -1, rep = 1, il = 0, B = {}, pe = null, ptex = -1, blanc = true, fi = 0, copie = 0;
+  const ilot = (k, u0, v0, u1, v1) => { il = k; B[k] = [u0, v0, u1, v1]; if (!copie) { (T.ilots[fi] = T.ilots[fi] || [])[k] = [u1 - u0, v1 - v0]; (T.bornes[fi] = T.bornes[fi] || [])[k] = [u0, v0, u1, v1]; } };
+  const tri = (a, b, c, col, uv) => {
+    const R = pe && uv ? pe[il] : null;
+    if (R && R.length === 4 && R[2] > 0) {
+      const q = [], b4 = B[il];
+      for (let k = 0; k < 3; k++) for (let e = 0; e < 2; e++) { const lo = b4[e], hi = b4[e + 2];
+        const t = hi - lo > 1e-6 ? Math.min(1, Math.max(0, (uv[2 * k + e] - lo) / (hi - lo))) : .5; q.push((R[e] + .5 + t * (R[e + 2] - 1)) / PEINT_N); }
+      T.push([a, b, c, blanc ? (fi === sel ? [.8, .9, 1] : [1, 1, 1]) : col, q, ptex, R, fi, copie, il]); return;
+    }
+    T.push([a, b, c, col, tex >= 0 && uv ? uv.map(x => x * rep) : null, tex]);
+  };
   const quad = (a, b, c, d, col, uv) => { tri(a, b, c, col, uv && uv.slice(0, 6)); tri(a, c, d, col, uv && [uv[0], uv[1], uv[4], uv[5], uv[6], uv[7]]); };
   modele.forEach((s, i) => {
     const forme = s.forme || 'sphere', pos = s.pos || [0, 0, 0], taille = s.taille || [.1, .1, .1], rot = s.rot || [0, 0, 0];
     let col = hexRGB(osCouleurs ? OSC[s.os || 'corps'] || '#999999' : s.couleur);
     if (i === sel) col = col.map(v => Math.min(1, v * 0.55 + 0.45));
     tex = s.texture && !osCouleurs && typeof TEX3D !== 'undefined' ? TEX3D.tuile(s.texture) : -1; rep = s.rep > 0 ? s.rep : 1;
+    fi = i; pe = !osCouleurs && (s.peinture || peintForce) && Array.isArray(s.ilots) ? s.ilots : null;
+    ptex = pe && !peintForce && typeof TEX3D !== 'undefined' ? TEX3D.tuile('peint:' + s.peinture) : -1;
+    blanc = !s.teinte;                     // « teinte » : une couleur du joueur (personnages), elle teinte l'image peinte
     const fin = s.detail === 'fin', petit = s.detail === 'petit';
     const lon = petit ? 6 : fin ? 18 : 12, lat = petit ? 4 : fin ? 12 : 8, seg = petit ? 6 : fin ? 15 : 10;
     for (let k = 0; k < (s.miroir ? 2 : 1); k++) {
-      const p = pos.slice(), r = rot.slice();
+      const p = pos.slice(), r = rot.slice(); copie = s.copie ? 1 : k;
       if (k) { p[0] = -p[0]; r[1] = -r[1]; r[2] = -r[2]; }
       const m = transfo(p, r, taille), L = axes(m);
       if (forme === 'cone' || forme === 'cylindre') {
         const rb = s.bas ?? 1, rt = s.haut ?? (forme === 'cone' ? 0 : 1), sg = s.seg || seg;   // bas / haut / seg : les meubles 3D
         const tour = Math.PI * (L[0] + L[2]) * Math.max(rb, rt), haut = L[1];
+        ilot(1, -rb * L[0], -rb * L[2], rb * L[0], rb * L[2]); ilot(2, -rt * L[0], -rt * L[2], rt * L[0], rt * L[2]); ilot(0, 0, 0, tour, haut);
         for (let j = 0; j < sg; j++) {
           const a0 = 2 * Math.PI * j / sg, a1 = 2 * Math.PI * (j + 1) / sg, u0 = j / sg * tour, u1 = (j + 1) / sg * tour;
           const s0 = Math.sin(a0), c0 = Math.cos(a0), s1 = Math.sin(a1), c1 = Math.cos(a1);
           const b0 = pt(m, [s0 * rb, -.5, c0 * rb]), b1 = pt(m, [s1 * rb, -.5, c1 * rb]);
           const h0 = pt(m, [s0 * rt, .5, c0 * rt]), h1 = pt(m, [s1 * rt, .5, c1 * rt]);
           const cb = pt(m, [0, -.5, 0]), ch = pt(m, [0, .5, 0]);
+          il = 0;
           if (rt > 0 && rb > 0) quad(b0, b1, h1, h0, col, [u0, haut, u1, haut, u1, 0, u0, 0]);
           else if (rt > 0) tri(cb, h1, h0, col, [(u0 + u1) / 2, haut, u1, 0, u0, 0]);
           else tri(b0, b1, ch, col, [u0, haut, u1, haut, (u0 + u1) / 2, 0]);
-          if (rb > 0) tri(cb, b1, b0, col, [0, 0, s1 * rb * L[0], c1 * rb * L[2], s0 * rb * L[0], c0 * rb * L[2]]);
-          if (rt > 0) tri(ch, h0, h1, col, [0, 0, s0 * rt * L[0], c0 * rt * L[2], s1 * rt * L[0], c1 * rt * L[2]]);
+          il = 1; if (rb > 0) tri(cb, b1, b0, col, [0, 0, s1 * rb * L[0], c1 * rb * L[2], s0 * rb * L[0], c0 * rb * L[2]]);
+          il = 2; if (rt > 0) tri(ch, h0, h1, col, [0, 0, s0 * rt * L[0], c0 * rt * L[2], s1 * rt * L[0], c1 * rt * L[2]]);
         }
       } else if (forme === 'prisme') {         // toit, tente : arête en haut le long de z (cPrisme de rendu.h)
         const a = pt(m, [-1, -1, 1]), b = pt(m, [1, -1, 1]), h = pt(m, [0, 1, 1]), a2 = pt(m, [-1, -1, -1]), b2 = pt(m, [1, -1, -1]), h2 = pt(m, [0, 1, -1]);
         const X = 2 * L[0], Y = 2 * L[1], Z = 2 * L[2], P = Math.hypot(h[0] - a[0], h[1] - a[1], h[2] - a[2]);
-        tri(a, b, h, col, [0, Y, X, Y, X / 2, 0]); tri(b2, a2, h2, col, [0, Y, X, Y, X / 2, 0]);
-        quad(a2, a, h, h2, col, [0, P, Z, P, Z, 0, 0, 0]); quad(b, b2, h2, h, col, [0, P, Z, P, Z, 0, 0, 0]);
-        quad(a, a2, b2, b, col, [0, 0, Z, 0, Z, X, 0, X]);
+        ilot(0, 0, 0, X, Y); tri(a, b, h, col, [0, Y, X, Y, X / 2, 0]); ilot(1, 0, 0, X, Y); tri(b2, a2, h2, col, [0, Y, X, Y, X / 2, 0]);
+        ilot(2, 0, 0, Z, P); quad(a2, a, h, h2, col, [0, P, Z, P, Z, 0, 0, 0]); ilot(3, 0, 0, Z, P); quad(b, b2, h2, h, col, [0, P, Z, P, Z, 0, 0, 0]);
+        ilot(4, 0, 0, Z, X); quad(a, a2, b2, b, col, [0, 0, Z, 0, Z, X, 0, X]);
       } else if (forme === 'boite') {
         const q = []; for (let j = 0; j < 8; j++) q.push(pt(m, [j & 1 ? 1 : -1, j & 2 ? 1 : -1, j & 4 ? 1 : -1]));
         const X = 2 * L[0], Y = 2 * L[1], Z = 2 * L[2];
         const qd = (a, b, c, d, uv) => quad(q[a], q[b], q[c], q[d], col, uv);
-        qd(4, 5, 7, 6, [0, Y, X, Y, X, 0, 0, 0]); qd(1, 0, 2, 3, [0, Y, X, Y, X, 0, 0, 0]); qd(5, 1, 3, 7, [0, Y, Z, Y, Z, 0, 0, 0]);
-        qd(0, 4, 6, 2, [0, Y, Z, Y, Z, 0, 0, 0]); qd(6, 7, 3, 2, [0, Z, X, Z, X, 0, 0, 0]); qd(0, 1, 5, 4, [0, 0, X, 0, X, Z, 0, Z]);
+        ilot(0, 0, 0, X, Y); qd(4, 5, 7, 6, [0, Y, X, Y, X, 0, 0, 0]); ilot(1, 0, 0, X, Y); qd(1, 0, 2, 3, [0, Y, X, Y, X, 0, 0, 0]);
+        ilot(2, 0, 0, Z, Y); qd(5, 1, 3, 7, [0, Y, Z, Y, Z, 0, 0, 0]); ilot(3, 0, 0, Z, Y); qd(0, 4, 6, 2, [0, Y, Z, Y, Z, 0, 0, 0]);
+        ilot(4, 0, 0, X, Z); qd(6, 7, 3, 2, [0, Z, X, Z, X, 0, 0, 0]); ilot(5, 0, 0, X, Z); qd(0, 1, 5, 4, [0, 0, X, 0, X, Z, 0, Z]);
       } else if (forme === 'tour' && Array.isArray(s.profil) && s.profil.length > 1) {
         const NL = lon + 2, pr = s.profil, tour = Math.PI * (L[0] + L[2]) * Math.max(...pr.map(x => x[1]));
         const an = pr.map(([y, rr]) => { const a = []; for (let j = 0; j < NL; j++) a.push(pt(m, [Math.sin(2 * Math.PI * j / NL) * rr, y, Math.cos(2 * Math.PI * j / NL) * rr])); return a; });
+        const ys = pr.map(x => x[0]), r0 = pr[0][1], rn = pr[pr.length - 1][1];
+        ilot(1, -r0 * L[0], -r0 * L[2], r0 * L[0], r0 * L[2]); ilot(2, -rn * L[0], -rn * L[2], rn * L[0], rn * L[2]);
+        ilot(0, 0, (1 - Math.max(...ys)) * L[1], tour, (1 - Math.min(...ys)) * L[1]);
+        const plat = (j, rr) => [Math.sin(2 * Math.PI * j / NL) * rr * L[0], Math.cos(2 * Math.PI * j / NL) * rr * L[2]];
         for (let n = 0; n + 1 < an.length; n++) {
-          const a = an[n], b = an[n + 1], ra = pr[n][1], rb = pr[n + 1][1], va = (1 - pr[n][0]) * L[1], vb = (1 - pr[n + 1][0]) * L[1];
+          const a = an[n], b = an[n + 1], ra = pr[n][1], rb = pr[n + 1][1], va = (1 - pr[n][0]) * L[1], vb = (1 - pr[n + 1][0]) * L[1]; il = 0;
           for (let j = 0; j < NL; j++) { const jj = (j + 1) % NL, u0 = j / NL * tour, u1 = (j + 1) / NL * tour;
             if (ra > 1e-4) tri(a[j], a[jj], rb > 1e-4 ? b[jj] : b[0], col, [u0, va, u1, va, u1, vb]);
             if (rb > 1e-4) tri(a[j], b[jj], b[j], col, [u0, va, u1, vb, u0, vb]); }
         }
-        if (pr[0][1] > 1e-4) { const c = pt(m, [0, pr[0][0], 0]); for (let j = 0; j < NL; j++) tri(c, an[0][(j + 1) % NL], an[0][j], col); }
+        if (r0 > 1e-4) { const c = pt(m, [0, pr[0][0], 0]); il = 1; for (let j = 0; j < NL; j++) { const jj = (j + 1) % NL; tri(c, an[0][jj], an[0][j], col, [0, 0, ...plat(jj, r0), ...plat(j, r0)]); } }
         const z = pr.length - 1;
-        if (pr[z][1] > 1e-4) { const c = pt(m, [0, pr[z][0], 0]); for (let j = 0; j < NL; j++) tri(c, an[z][j], an[z][(j + 1) % NL], col); }
+        if (rn > 1e-4) { const c = pt(m, [0, pr[z][0], 0]); il = 2; for (let j = 0; j < NL; j++) { const jj = (j + 1) % NL; tri(c, an[z][j], an[z][jj], col, [0, 0, ...plat(j, rn), ...plat(jj, rn)]); } }
       } else {
         const sp = (t, ph) => pt(m, [Math.sin(t) * Math.sin(ph), Math.cos(t), Math.sin(t) * Math.cos(ph)]);
         const sl = s.lat || lat, so = s.seg || lon;      // seg / lat : les sphères des meubles et des décors
         const tour = Math.PI * (L[0] + L[2]), haut = Math.PI * L[1];
+        ilot(0, 0, 0, tour, haut);
         for (let j = 0; j < sl; j++) for (let ii = 0; ii < so; ii++) {
           const t0 = Math.PI * j / sl, t1 = Math.PI * (j + 1) / sl, p0 = 2 * Math.PI * ii / so, p1 = 2 * Math.PI * (ii + 1) / so;
           const a = sp(t0, p0), b = sp(t1, p0), d = sp(t1, p1), e = sp(t0, p1);
@@ -102,17 +128,29 @@ function formesTriangles(modele, sel, osCouleurs) {
 
 // ---------------------------------------------------------------- les textures des aperçus (comme l'atlas de source/textures.h)
 // TEX3D.tuile(nom) donne une case (0 à 255) ; l'image arrive ensuite, et chaque aperçu redessine (TEX3D.abonnes).
-// « nom » : une texture de contenu/textures/ ; « glb:<chemin>#<i> » : une image d'un .glb importé (glbTriangles).
-const TEX3D = {cases: {}, n: 0, images: {}, ver: 0, abonnes: [], liste: [],
+// « nom » : une texture de contenu/textures/ ; « glb:<chemin>#<i> » : une image d'un .glb importé (glbTriangles) ;
+// « peint:<chemin> » : l'image peinte d'un modèle (256 x 256 : une grande case, 256 + son numéro, comme textures.h).
+const TEX3D = {cases: {}, n: 0, images: {}, ver: 0, abonnes: [], liste: [], prise: new Uint8Array(256), vpeint: {},
   tuile(nom) {
     if (!nom) return -1;
     if (!(nom in this.cases)) {
-      if (this.n >= 256) return -1;
-      this.cases[nom] = this.n++;
+      const P = this.prise;
+      if (nom.startsWith('peint:')) {
+        let g = 63; for (; g >= 0; g--) { const c = (g >> 3) * 32 + (g & 7) * 2; if (!P[c] && !P[c + 1] && !P[c + 16] && !P[c + 17]) break; }
+        if (g < 0) return -1;
+        const c = (g >> 3) * 32 + (g & 7) * 2; P[c] = P[c + 1] = P[c + 16] = P[c + 17] = 1; this.cases[nom] = 256 + g;
+        const ch = nom.slice(6); this.charger(nom, '/' + ch + '?v=' + (this.vpeint[ch] || Date.now()));
+        return this.cases[nom];
+      }
+      let c = 0; while (c < 256 && P[c]) c++;
+      if (c >= 256) return -1;
+      P[c] = 1; this.cases[nom] = c; this.n++;
       if (!nom.startsWith('glb:')) this.charger(nom, '/textures/' + encodeURIComponent(nom) + '.png?v=' + (this.dates && this.dates[nom] || Date.now()));
     }
     return this.cases[nom];
   },
+  // l'image peinte d'un modèle, posée tout de suite (une toile ou une image) : les aperçus la montrent sans attendre le NAS
+  peinture(ch, im) { const nom = 'peint:' + ch; this.vpeint[ch] = Date.now(); this.tuile(nom); this.images[nom] = im; this.ver++; this.abonnes.forEach(f => f()); },
   charger(nom, src) { const im = new Image(); im.onload = () => { this.images[nom] = im; this.ver++; this.abonnes.forEach(f => f()); }; im.src = src; },
   recharger(nom) { if (nom in this.cases) this.charger(nom, '/textures/' + encodeURIComponent(nom) + '.png?v=' + Date.now()); }
 };
@@ -121,7 +159,9 @@ function apAtlas(gl) {
   if (!gl._atlas) { gl._atlas = gl.createTexture(); gl._atlasVer = -1; gl._cv = document.createElement('canvas'); gl._cv.width = gl._cv.height = 2048; }
   if (gl._atlasVer !== TEX3D.ver) {
     const x = gl._cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#fff'; x.fillRect(0, 0, 2048, 2048);
-    for (const [nom, c] of Object.entries(TEX3D.cases)) { const im = TEX3D.images[nom]; if (im) { x.clearRect((c % 16) * 128, (c >> 4) * 128, 128, 128); x.drawImage(im, (c % 16) * 128, (c >> 4) * 128, 128, 128); } }
+    for (const [nom, c] of Object.entries(TEX3D.cases)) { const im = TEX3D.images[nom]; if (!im) continue;
+      const g = c >= 256, X = g ? ((c - 256) % 8) * 256 : (c % 16) * 128, Y = g ? ((c - 256) >> 3) * 256 : (c >> 4) * 128, N = g ? 256 : 128;
+      x.clearRect(X, Y, N, N); x.drawImage(im, X, Y, N, N); }
     gl.bindTexture(gl.TEXTURE_2D, gl._atlas); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gl._cv);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -136,8 +176,9 @@ function apProgramme(gl, clair) {
              'void main(){ vec3 l = normalize(vec3(0.4, 0.8, 0.6)); float d = max(dot(normalize(n), l), 0.0);' +
              ' vc = c * (0.45 + 0.6 * d); vt = t; gl_Position = mvp * vec4(p, 1.0); }';
   const fs = 'precision highp float; varying vec3 vc; varying vec3 vt; uniform sampler2D atlas;' +
-             'void main(){ vec3 c = vc; if (vt.z > -0.5) { float k = floor(vt.z + 0.5); vec2 o = vec2(mod(k, 16.0), floor(k / 16.0)) * 128.0;' +
-             ' vec4 x = texture2D(atlas, (o + 0.5 + fract(vt.xy) * 127.0) / 2048.0); if (x.a < 0.5) discard; c *= x.rgb; }' +
+             'void main(){ vec3 c = vc; if (vt.z > -0.5) { float k = floor(vt.z + 0.5); vec2 o; float g;' +
+             ' if (k > 255.5) { k -= 256.0; o = vec2(mod(k, 8.0), floor(k / 8.0)) * 256.0; g = 255.0; } else { o = vec2(mod(k, 16.0), floor(k / 16.0)) * 128.0; g = 127.0; }' +
+             ' vec4 x = texture2D(atlas, (o + 0.5 + fract(vt.xy) * g) / 2048.0); if (x.a < 0.5) discard; c *= x.rgb; }' +
              ' gl_FragColor = vec4(' + (clair ? 'min(c, 1.0)' : 'c') + ', 1.0); }';
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);

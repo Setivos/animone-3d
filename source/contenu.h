@@ -77,24 +77,36 @@ static float efficacite(const char *att, const Espece *e) {
     return k;
 }
 
-/* une forme de révolution (« tour ») : profil = [[y, r], ...] du bas vers le haut (comme tour() de tools/gen_animone3d.py) */
+/* une forme de révolution (« tour ») : profil = [[y, r], ...] du bas vers le haut (comme tour() de tools/gen_animone3d.py) ;
+   texture : u autour, v = (1 − y) x la hauteur ; les fonds à plat. Îlots de la peinture : 0 le tour, 1 le fond du bas, 2 celui du haut */
 static void cTour(Constr *c, M4 m, cJSON *profil, V3 col, float lum, int lon) {
     int n = cJSON_GetArraySize(profil); if (n < 2 || lon > 64) return;
-    V3 a[64], b[64]; float ra = 0, yn = 0, rn = 0;
+    V3 L = m4axes(m); float rmax = 0, ymin = 1e9f, ymax = -1e9f;
+    float Y[64], R[64]; if (n > 64) n = 64;
+    for (int k = 0; k < n; k++) { cJSON *e = cJSON_GetArrayItem(profil, k);
+        Y[k] = (float)cJSON_GetArrayItem(e, 0)->valuedouble; R[k] = (float)cJSON_GetArrayItem(e, 1)->valuedouble;
+        rmax = fmaxf(rmax, R[k]); ymin = fminf(ymin, Y[k]); ymax = fmaxf(ymax, Y[k]); }
+    float tour = PI * (L.x + L.z) * rmax;
+    cIlot(1, -R[0] * L.x, -R[0] * L.z, R[0] * L.x, R[0] * L.z); cIlot(2, -R[n - 1] * L.x, -R[n - 1] * L.z, R[n - 1] * L.x, R[n - 1] * L.z);
+    cIlot(0, 0, (1 - ymax) * L.y, tour, (1 - ymin) * L.y);
+    V3 a[64], b[64];
     for (int k = 0; k < n; k++) {
-        cJSON *e = cJSON_GetArrayItem(profil, k);
-        float y = (float)cJSON_GetArrayItem(e, 0)->valuedouble, r = (float)cJSON_GetArrayItem(e, 1)->valuedouble;
-        for (int i = 0; i < lon; i++) b[i] = m4point(m, v3(sinf(2 * PI * i / lon) * r, y, cosf(2 * PI * i / lon) * r));
-        if (k > 0) for (int i = 0; i < lon; i++) {
-            int j = (i + 1) % lon;
-            if (ra > 1e-4f) cTri(c, a[i], a[j], r > 1e-4f ? b[j] : b[0], col, lum);
-            if (r > 1e-4f) cTri(c, a[i], b[j], b[i], col, lum);
-        }
-        if (k == 0 && r > 1e-4f) { V3 ce = m4point(m, v3(0, y, 0)); for (int i = 0; i < lon; i++) cTri(c, ce, b[(i + 1) % lon], b[i], col, lum); }
-        yn = y; rn = r;
-        memcpy(a, b, sizeof(V3) * lon); ra = r;
+        for (int i = 0; i < lon; i++) b[i] = m4point(m, v3(sinf(2 * PI * i / lon) * R[k], Y[k], cosf(2 * PI * i / lon) * R[k]));
+        if (k > 0) { float va = (1 - Y[k - 1]) * L.y, vb = (1 - Y[k]) * L.y; CIL = 0;
+            for (int i = 0; i < lon; i++) {
+                int j = (i + 1) % lon; float u0 = (float)i / lon * tour, u1 = (float)(i + 1) / lon * tour;
+                if (R[k - 1] > 1e-4f) { float uv[6] = {u0, va, u1, va, u1, vb}; cTriUV(c, a[i], a[j], R[k] > 1e-4f ? b[j] : b[0], col, lum, uv); }
+                if (R[k] > 1e-4f) { float uv[6] = {u0, va, u1, vb, u0, vb}; cTriUV(c, a[i], b[j], b[i], col, lum, uv); }
+            } }
+        memcpy(a, b, sizeof(V3) * lon);
     }
-    if (rn > 1e-4f) { V3 ce = m4point(m, v3(0, yn, 0)); for (int i = 0; i < lon; i++) cTri(c, ce, a[i], a[(i + 1) % lon], col, lum); }
+    for (int f = 0; f < 2; f++) { int k = f ? n - 1 : 0; float r = R[k]; if (r <= 1e-4f) continue;
+        V3 ce = m4point(m, v3(0, Y[k], 0)); CIL = 1 + f;
+        for (int i = 0; i < lon; i++) { int j = (i + 1) % lon;
+            float si = sinf(2 * PI * i / lon), ci = cosf(2 * PI * i / lon), sj = sinf(2 * PI * j / lon), cj = cosf(2 * PI * j / lon);
+            V3 p = m4point(m, v3(si * r, Y[k], ci * r)), q = m4point(m, v3(sj * r, Y[k], cj * r));
+            float uv[6] = {0, 0, (f ? si : sj) * r * L.x, (f ? ci : cj) * r * L.z, (f ? sj : si) * r * L.x, (f ? cj : ci) * r * L.z};
+            if (f) cTriUV(c, ce, p, q, col, lum, uv); else cTriUV(c, ce, q, p, col, lum, uv); } }
 }
 
 /* un modèle 3D décrit en formes simples (voir tools/modeles.py) */
