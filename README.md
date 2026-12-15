@@ -534,7 +534,15 @@ dans l'aperçu, en `.glb` que Blender ouvre (Fichier → Importer → glTF 2.0).
 forme d'origine dans sa propriété `animone_forme`), le .glb déjà importé = l'objet « modele-importe » ; un matériau par couleur et par
 texture, les textures et la peinture **dans** le fichier (répétées, sans lissage). Meubles et décors : la variante ou le style choisi, et
 « … et toutes ses variantes » (un fichier chacune). Le fichier se réimporte par « Importer un .glb » (qui propose alors d'enlever les
-formes de la liste, déjà dedans). Personnages : le héros entier de l'aperçu ; Animones : sans squelette ni animations (pas de réimport).
+formes de la liste, déjà dedans). Personnages : le héros entier de l'aperçu.
+
+**Animones dans Blender, aller et retour** (Modèles 3D → Animones, ligne « Modèle du jeu ») : « Télécharger pour Blender » donne le .glb
+du jeu avec son **armature** (racine, corps, tête, bras ou ailes, jambes ou pattes, queue) et les **12 animations** de sa famille
+(`pourBlender` de `tools/gen_animone3d.py` : sans les niveaux de détail, textures dans le fichier). On change le maillage, les couleurs
+ou les animations dans Blender en gardant les noms des os, puis on exporte en « glTF Binary » et « Importer un .glb » le met à la place
+des formes (`depuisBlender` : vérifie les triangles, l'ordre des os et donne à la peau le nom de la famille ; `"blender": true` dans la
+fiche, « Enregistrer » ne le refait plus ; « Revenir aux formes » le refait avec elles). Le scénario relit
+`tools/essais/animone-blender.glb` (Trèflin importé puis exporté par Blender 5.3) : mêmes os aux mêmes places en jouant ses animations.
 Écrit par `glbExporter` de `serveur/formes3d.js` ; le scénario relit `tools/essais/telecharge-admin.glb`, un fichier téléchargé ainsi.
 
 ### Peindre directement sur les modèles (page d'admin du NAS, demande de steve)

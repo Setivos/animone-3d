@@ -23,7 +23,7 @@ function glInit(canvas) {
 }
 function glMaj() {
   if (!M3.gl) return;
-  const T = formesTriangles(M3.modele, M3.sel, M3.os), v = apSommets(T);
+  const T = m3Blender() ? M3.glbT : formesTriangles(M3.modele, M3.sel, M3.os), v = apSommets(T);
   M3.gl.bindBuffer(M3.gl.ARRAY_BUFFER, M3.buf); M3.gl.bufferData(M3.gl.ARRAY_BUFFER, v, M3.gl.DYNAMIC_DRAW); M3.n = T.length * 3;
   $('m3-tris').textContent = T.length + ' triangles (de près)';
   glDessiner();
@@ -87,7 +87,44 @@ async function modeleOuvrir(id) {
   $('m3-echelle').value = j.echelle || 1; $('m3-squelette').innerHTML = M3.FAM.map(f => `<option${f === j.squelette ? ' selected' : ''}>${f}</option>`).join('');
   $('m3-titre').textContent = (j.numero ? '#' + j.numero + ' ' : '') + j.nom + (j._change ? ' (changé sur le NAS)' : '');
   $('m3-avant').src = '/animones2d/' + encodeURIComponent(id) + '.png?' + Date.now();
+  await m3GlbPrendre();
   toutRedessiner(); etatBoutons();
+}
+
+// ---------------------------------------------------------------- l'aller-retour avec Blender (gen_animone3d.py : pourBlender, depuisBlender)
+// Fiche « blender » : le modèle du jeu est le .glb importé (animones3d/<id>.glb) ; l'aperçu le montre à la place des formes.
+const m3Blender = () => !!(M3.fiche && M3.fiche.blender && M3.glbT);
+async function m3GlbPrendre() {
+  M3.glbT = null; const ch = 'animones3d/' + M3.fiche.id + '.glb';
+  if (M3.fiche.blender) { delete GLB3D[ch]; try { M3.glbT = await glbCharger(ch); } catch (e) { toast(ch + ' : ' + e.message); } }
+  $('m3-glb').textContent = M3.fiche.blender ? 'modèle importé de Blender' + (M3.glbT ? ' (' + M3.glbT.length + ' triangles)' : ' (illisible)') : 'les formes ci-dessous';
+  $('m3-formes-retour').disabled = !M3.fiche.blender;
+  $('m3-recette').classList.toggle('m3-grise', !!M3.fiche.blender);
+}
+async function m3BlenderTelecharger() {
+  if (M3.change) throw new Error('Enregistre d\'abord : le fichier part du modèle enregistré sur le NAS.');
+  const r = await fetch('/api/admin/modele_blender', {method: 'POST', body: JSON.stringify({id: M3.fiche.id})});
+  if (!r.ok) { let d = {}; try { d = await r.json(); } catch (e) {} throw new Error(d.erreur || 'Erreur ' + r.status); }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'animone-' + M3.fiche.id + '.glb';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  toast(a.download + ' téléchargé : dans Blender, Fichier → Importer → glTF 2.0 (squelette et 12 animations dans « Action »).');
+}
+async function m3BlenderImporter(f) {
+  if (M3.change && !confirm('Les changements de ' + M3.fiche.nom + ' ne sont pas enregistrés : les oublier ?')) return;
+  const r = await api('modele_glb?id=' + encodeURIComponent(M3.fiche.id), await f.arrayBuffer(), true);
+  M3.fiche.blender = true; M3.change = false; await m3GlbPrendre(); toutRedessiner();
+  await api('modele_ecrire', {id: M3.fiche.id, modele: M3.modele, echelle: M3.fiche.echelle || 1, squelette: M3.fiche.squelette, icone: iconePNG()});
+  $('m3-avant').src = '/animones2d/' + encodeURIComponent(M3.fiche.id) + '.png?' + Date.now();
+  const a = M3.liste.find(x => x.id === M3.fiche.id); if (a) a.change = true; modelesListe();
+  toast('Importé : ' + r.triangles + ' triangles, ' + r.os.length + ' os, ' + r.animations.length + ' animation(s) à lui' +
+        (r.manque.length ? '. Os absents (ces parties ne bougeront pas) : ' + r.manque.join(', ') : '') + '. Les consoles le prennent au prochain lancement.');
+}
+async function m3FormesReprendre() {
+  if (!confirm('Oublier le modèle importé de Blender et refaire ' + M3.fiche.nom + ' avec ses formes ?')) return;
+  M3.fiche.blender = false; await m3GlbPrendre(); toutRedessiner();
+  const r = await api('modele_ecrire', {id: M3.fiche.id, modele: M3.modele, echelle: M3.fiche.echelle || 1, squelette: M3.fiche.squelette, formes: true, icone: iconePNG()});
+  M3.change = false; etatBoutons(); $('m3-avant').src = '/animones2d/' + encodeURIComponent(M3.fiche.id) + '.png?' + Date.now();
+  toast('Refait avec les formes : ' + r.triangles.join(' / ') + ' triangles.');
 }
 
 // ---------------------------------------------------------------- la liste des formes et la forme choisie
@@ -164,7 +201,10 @@ function m3Boutons() {
   $('m3-telecharger').onclick = () => { const f = Object.assign({}, M3.fiche, {modele: M3.modele}); delete f._change;
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(f, null, 1)], {type: 'application/json'})); a.download = M3.fiche.id + '.json'; a.click(); };
   // le modèle dans Blender (formes, textures et peinture dans le fichier ; une forme = un objet), sans squelette ni animations
-  $('m3-blender').onclick = () => { if (M3.fiche) agir($('m3-blender'), async () => toast(await glbTelecharger('animone-' + M3.fiche.id + '.glb', glbParties(M3.modele)))); };
+  $('m3-blender').onclick = () => { if (M3.fiche) agir($('m3-blender'), m3BlenderTelecharger); };
+  $('m3-glb-importer').onclick = () => $('m3-glb-fichier').click();
+  $('m3-glb-fichier').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f && M3.fiche) agir($('m3-glb-importer'), () => m3BlenderImporter(f)); };
+  $('m3-formes-retour').onclick = () => { if (M3.fiche) agir($('m3-formes-retour'), m3FormesReprendre); };
   $('m3-enregistrer').onclick = () => agir($('m3-enregistrer'), async () => {
     const r = await api('modele_ecrire', {id: M3.fiche.id, modele: M3.modele, echelle: M3.fiche.echelle || 1, squelette: M3.fiche.squelette, icone: iconePNG()});
     M3.change = false; etatBoutons(); toast('Enregistré : ' + r.triangles.join(' / ') + ' triangles. Les consoles le prendront au prochain lancement.');

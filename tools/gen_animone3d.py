@@ -515,3 +515,138 @@ if __name__ == '__main__':
         d = glbSquelette(fam)
         open(os.path.join(CONTENU, 'squelettes3d', fam + '.glb'), 'wb').write(d)
         print(f'squelette {fam:11s} {len(FAMILLES[fam])} os, {len(ANIMATIONS)} animations, {len(d) // 1024} Ko')
+
+
+# ---- l'aller-retour avec Blender (page d'admin → Modèles 3D → Animones, demande de steve 2026-12-15) ----
+# « Télécharger pour Blender » : le .glb du jeu, sans les niveaux de détail (Blender en ferait 3 objets), les textures DANS le
+# fichier et les 12 animations de la famille (le squelette est déjà dedans) ; Blender l'ouvre avec son armature et ses actions.
+# « Importer un .glb » : ce que Blender exporte (glTF Binary) devient contenu/animones3d/<id>.glb tel quel, à quelques retouches
+# près (nom de la peau = la famille, pour les animations communes ; ordre des os vérifié comme source/modele.h).
+def lireGlb(octets):
+    if len(octets) < 20 or octets[:4] != b'glTF' or struct.unpack_from('<I', octets, 4)[0] != 2:
+        raise ValueError('ce n\'est pas un fichier .glb (glTF 2.0 binaire)')
+    lj = struct.unpack_from('<I', octets, 12)[0]
+    doc = json.loads(octets[20:20 + lj].decode('utf-8')); b = 20 + lj; binaire = bytearray()
+    if b + 8 <= len(octets) and struct.unpack_from('<I', octets, b + 4)[0] == 0x004E4942:
+        binaire = bytearray(octets[b + 8:b + 8 + struct.unpack_from('<I', octets, b)[0]])
+    return doc, binaire
+
+def ecrireGlb(doc, binaire):
+    while len(binaire) % 4: binaire.append(0)
+    doc['buffers'] = [{'byteLength': len(binaire)}]
+    js = json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    js += b' ' * ((4 - len(js) % 4) % 4)
+    return (struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(binaire)) + struct.pack('<II', len(js), 0x4E4F534A) + js
+            + struct.pack('<II', len(binaire), 0x004E4942) + bytes(binaire))
+
+def _vue(doc, binaire, donnees):
+    while len(binaire) % 4: binaire.append(0)
+    doc.setdefault('bufferViews', []).append({'buffer': 0, 'byteOffset': len(binaire), 'byteLength': len(donnees)})
+    binaire.extend(donnees)
+    return len(doc['bufferViews']) - 1
+
+TAILLE_COMP = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
+NB_COMP = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
+
+def _copierAcces(src, sbin, doc, binaire, i):
+    """copie l'accesseur i d'un autre document (src, sbin) à la fin de doc ; renvoie son nouvel indice"""
+    a = dict(src['accessors'][i]); v = src['bufferViews'][a['bufferView']]
+    n = TAILLE_COMP[a['componentType']] * NB_COMP[a['type']]; pas = v.get('byteStride') or n
+    o = v.get('byteOffset', 0) + a.get('byteOffset', 0)
+    donnees = b''.join(bytes(sbin[o + k * pas:o + k * pas + n]) for k in range(a['count']))
+    a['bufferView'] = _vue(doc, binaire, donnees); a.pop('byteOffset', None)
+    doc.setdefault('accessors', []).append(a)
+    return len(doc['accessors']) - 1
+
+def pourBlender(id_):
+    """le .glb d'un Animone à ouvrir dans Blender (octets)"""
+    chemin = os.path.join(CONTENU, 'animones3d', id_ + '.glb')
+    if not os.path.exists(chemin): generer(id_)
+    doc, binaire = lireGlb(open(chemin, 'rb').read())
+    # les niveaux de détail : on garde le premier
+    lod = set()
+    for n in doc.get('nodes', []):
+        ext = n.get('extensions', {})
+        if 'MSFT_lod' in ext: lod.update(ext.pop('MSFT_lod')['ids'])
+        if not ext: n.pop('extensions', None)
+    if lod:
+        garde = [i for i in range(len(doc['nodes'])) if i not in lod]; neuf = {v: k for k, v in enumerate(garde)}
+        doc['nodes'] = [doc['nodes'][i] for i in garde]
+        for n in doc['nodes']:
+            if 'children' in n: n['children'] = [neuf[c] for c in n['children'] if c in neuf]
+        for s in doc.get('scenes', []): s['nodes'] = [neuf[c] for c in s.get('nodes', []) if c in neuf]
+        for s in doc.get('skins', []):
+            s['joints'] = [neuf[c] for c in s['joints']]
+            if 'skeleton' in s: s['skeleton'] = neuf[s['skeleton']]
+        for a in doc.get('animations', []):
+            for c in a['channels']: c['target']['node'] = neuf.get(c['target'].get('node'), 0)
+        utiles = sorted({n['mesh'] for n in doc['nodes'] if 'mesh' in n}); nm = {v: k for k, v in enumerate(utiles)}
+        doc['meshes'] = [doc['meshes'][i] for i in utiles]
+        for n in doc['nodes']:
+            if 'mesh' in n: n['mesh'] = nm[n['mesh']]
+    if 'extensionsUsed' in doc:
+        doc['extensionsUsed'] = [e for e in doc['extensionsUsed'] if e != 'MSFT_lod']
+        if not doc['extensionsUsed']: del doc['extensionsUsed']
+    # les images à côté (../textures/<nom>.png, ../peintures/…) : dans le fichier
+    for im in doc.get('images', []):
+        if 'uri' in im and not im['uri'].startswith('data:'):
+            p = os.path.normpath(os.path.join(CONTENU, 'animones3d', im['uri']))
+            if p.startswith(os.path.normpath(CONTENU) + os.sep) and os.path.exists(p):
+                im['bufferView'] = _vue(doc, binaire, open(p, 'rb').read()); im['mimeType'] = 'image/png'
+                im.setdefault('name', os.path.splitext(os.path.basename(p))[0]); del im['uri']
+    # les animations de la famille, reliées aux os par leur nom
+    fam = (doc.get('skins') or [{}])[0].get('name', '')
+    sqp = os.path.join(CONTENU, 'squelettes3d', fam + '.glb')
+    if fam and os.path.exists(sqp):
+        src, sbin = lireGlb(open(sqp, 'rb').read())
+        noms = {n.get('name'): i for i, n in enumerate(doc['nodes'])}
+        deja = {a.get('name') for a in doc.get('animations', [])}
+        for a in src.get('animations', []):
+            if a.get('name') in deja: continue
+            smp, can, nouveaux = [], [], {}
+            for c in a['channels']:
+                cible = noms.get(src['nodes'][c['target']['node']].get('name'))
+                if cible is None: continue
+                if c['sampler'] not in nouveaux:
+                    s = dict(a['samplers'][c['sampler']])
+                    s['input'] = _copierAcces(src, sbin, doc, binaire, s['input']); s['output'] = _copierAcces(src, sbin, doc, binaire, s['output'])
+                    smp.append(s); nouveaux[c['sampler']] = len(smp) - 1
+                can.append({'sampler': nouveaux[c['sampler']], 'target': {'node': cible, 'path': c['target']['path']}})
+            if can: doc.setdefault('animations', []).append({'name': a['name'], 'channels': can, 'samplers': smp, **({'extras': a['extras']} if 'extras' in a else {})})
+    doc['asset'] = dict(doc.get('asset', {}), generator='Animone 3D (pour Blender)')
+    return ecrireGlb(doc, binaire)
+
+def depuisBlender(id_, octets, famille):
+    """un .glb exporté de Blender → contenu/animones3d/<id>.glb ; renvoie (triangles, octets écrits, os, animations)"""
+    doc, binaire = lireGlb(octets)
+    if not doc.get('meshes'): raise ValueError('aucun maillage dans ce .glb')
+    tris = 0
+    for m in doc['meshes']:
+        for p in m.get('primitives', []):
+            if p.get('mode', 4) != 4: continue
+            k = p['indices'] if 'indices' in p else p['attributes'].get('POSITION')
+            tris += doc['accessors'][k]['count'] // 3
+    if not tris: raise ValueError('aucun triangle dans ce .glb')
+    if tris > 20000: raise ValueError('%d triangles : c\'est trop (20 000 au plus, 3 000 conseillés pour un Animone)' % tris)
+    for im in doc.get('images', []):
+        if 'uri' in im and not im['uri'].startswith('data:'):
+            raise ValueError('image « %s » à côté du fichier : exporter en « glTF Binary (.glb) »' % im['uri'][:40])
+    os_ = []
+    if doc.get('skins'):
+        sk = doc['skins'][0]; nodes = doc['nodes']
+        if len(sk['joints']) > 32: raise ValueError('plus de 32 os')
+        os_ = [nodes[j].get('name', '') for j in sk['joints']]
+        # un os doit venir après son parent (source/modele.h)
+        pos = {j: k for k, j in enumerate(sk['joints'])}
+        for k, j in enumerate(sk['joints']):
+            for e in nodes[j].get('children', []):
+                if e in pos and pos[e] < k: raise ValueError('os dans le désordre : « %s » vient avant son parent' % nodes[e].get('name'))
+        if famille in FAMILLES:
+            sk['name'] = famille                      # les animations communes de la famille : par ce nom
+    anims = [a.get('name', '') for a in doc.get('animations', [])]
+    doc['asset'] = dict(doc.get('asset', {}), extras={'animone': id_, 'source': 'blender', 'triangles': [tris], **({'squelette': famille} if os_ else {})})
+    donnees = ecrireGlb(doc, binaire)
+    p = os.path.join(CONTENU, 'animones3d', id_ + '.glb')
+    with open(p + '.tmp', 'wb') as f: f.write(donnees)
+    os.replace(p + '.tmp', p)
+    return tris, len(donnees), os_, anims

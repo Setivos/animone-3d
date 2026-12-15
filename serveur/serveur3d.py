@@ -638,11 +638,24 @@ def modele_ecrire(d):
     if d.get('squelette') in MOD_FAMILLES:
         j['squelette'] = d['squelette']
     j['genere'] = False                  # fait à la main : tools/modeles.py ne doit plus le refaire
+    blender = j.get('blender') and not d.get('formes')   # modèle de Blender : on le garde, sauf « Revenir aux formes »
+    if not blender:
+        j.pop('blender', None)
     with open(chemin + '.tmp', 'w', encoding='utf-8') as f:
         f.write(json.dumps(j, ensure_ascii=False, indent=1))
     os.replace(chemin + '.tmp', chemin)
-    tris, taille, _ = _gen_animone3d().generer(i)
-    img = d.get('icone') or ''
+    if blender:
+        tris, taille = _glb_triangles(i), os.path.getsize(os.path.join(RACINE, 'animones3d', i + '.glb'))
+    else:
+        tris, taille, _ = _gen_animone3d().generer(i)
+    modele_icone(i, d.get('icone'))
+    journal('Admin : modèle 3D de %s changé (%s, %s triangles)' % (i, 'Blender' if blender else '%d formes' % len(j['modele']), ' / '.join(map(str, tris))))
+    return {'ok': 1, 'triangles': tris, 'octets': taille}
+
+
+def modele_icone(i, img):
+    """l'image de repli 2D (animones2d/<id>.png), prise dans l'aperçu de la page"""
+    img = img or ''
     if img.startswith('data:image/png;base64,'):
         data = base64.b64decode(img.split(',', 1)[1])
         if data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) < 2 << 20:
@@ -650,8 +663,41 @@ def modele_ecrire(d):
             with open(p + '.tmp', 'wb') as f:
                 f.write(data)
             os.replace(p + '.tmp', p)
-    journal('Admin : modèle 3D de %s changé (%d formes, %s triangles)' % (i, len(j['modele']), ' / '.join(map(str, tris))))
-    return {'ok': 1, 'triangles': tris, 'octets': taille}
+
+
+def _glb_triangles(i):
+    """les triangles notés dans un .glb d'Animone (asset.extras.triangles)"""
+    try:
+        doc = _gen_animone3d().lireGlb(open(os.path.join(RACINE, 'animones3d', i + '.glb'), 'rb').read())[0]
+        return list(doc['asset']['extras']['triangles'])
+    except (OSError, ValueError, KeyError, TypeError):
+        return [0]
+
+
+# L'aller-retour avec Blender (demande de steve, 2026-12-15) : « Télécharger pour Blender » donne le .glb du jeu avec son
+# squelette et les 12 animations de sa famille (pourBlender de gen_animone3d.py) ; « Importer un .glb » remplace le modèle par
+# ce que Blender exporte (depuisBlender) et note « blender » dans la fiche : « Enregistrer » ne le refait plus avec les formes.
+def modele_blender(i):
+    return _gen_animone3d().pourBlender(_modele_id(i))
+
+
+def modele_glb(i, octets):
+    i = _modele_id(i)
+    if not octets or len(octets) > 8 << 20:
+        raise MajErreur('Fichier vide ou trop gros (8 Mo au plus) : simplifie le modèle dans Blender (Décimer).')
+    chemin = os.path.join(RACINE, 'animones', i + '.json'); j = json.load(open(chemin, encoding='utf-8'))
+    try:
+        tris, taille, os_, anims = _gen_animone3d().depuisBlender(i, octets, j.get('squelette', ''))
+    except ValueError as e:
+        raise MajErreur('Ce .glb ne convient pas : %s.' % e)
+    j['blender'] = True; j['genere'] = False
+    with open(chemin + '.tmp', 'w', encoding='utf-8') as f:
+        f.write(json.dumps(j, ensure_ascii=False, indent=1))
+    os.replace(chemin + '.tmp', chemin)
+    fam = _gen_animone3d().FAMILLES.get(j.get('squelette', ''), [])
+    manque = [n for n in fam if n not in os_]
+    journal('Admin : modèle 3D de %s importé de Blender (%d triangles, %d os, %d animations)' % (i, tris, len(os_), len(anims)))
+    return {'ok': 1, 'triangles': tris, 'octets': taille, 'os': os_, 'animations': anims, 'manque': manque if os_ else fam}
 
 
 def modele_remettre(i):
@@ -4127,6 +4173,13 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json({'ok': 1})
             if quoi == 'envoyer':
                 contenu_envoyer(q.get('chemin', [''])[0], corps); return self._json({'ok': 1})
+            if quoi == 'modele_glb':                 # un Animone fait dans Blender (corps = le .glb)
+                return self._json(modele_glb(q.get('id', [''])[0], corps))
+            if quoi == 'modele_blender':             # le .glb d'un Animone pour Blender (squelette + animations)
+                data = modele_blender(json.loads(corps or b'{}').get('id'))
+                self.send_response(200); self.send_header('Content-Type', 'model/gltf-binary')
+                self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data)
+                return
             d = json.loads(corps or b'{}')
             if quoi == 'multi':                       # jouer ensemble (comme l'atelier d'Animone 2D)
                 with _jeu_verrou:
