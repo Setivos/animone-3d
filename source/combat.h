@@ -683,7 +683,12 @@ static void combatFinir(void) {
     P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder();
 }
 
-static void saccCadre(float *x, float *y, float *w, float *h) { *w = 640 * ECH; *h = 60 * ECH; *x = ECR_L / 2 - *w / 2; *y = 170 * ECH; }
+/* le sac tient toujours en entier à l'écran, même avec l'interface agrandie (au doigt) : sa propre échelle, 720 de haut */
+static float saccEch(void) { float e = fminf(ECR_H / 720.f, ECR_L / 1280.f); return ECH < e ? ECH : e; }
+static void saccCadre(float *x, float *y, float *w, float *h) { float e = saccEch(); *w = 640 * e; *h = 60 * e; *x = ECR_L / 2 - *w / 2; *y = 150 * e; }
+static void saccRetourZone(float *x, float *y, float *w, float *h) { float e = saccEch(); *w = 150 * e; *h = 50 * e; *x = ECR_L / 2 - 330 * e; *y = 32 * e; }      /* le bouton Retour, en haut à gauche de la fenêtre */
+static int saccRetour(void) { float x, y, w, h; saccRetourZone(&x, &y, &w, &h); return IN.b || IN.menu || touche(x, y, w, h); }
+static void saccRetourDessiner(void) { float x, y, w, h, e = saccEch(); saccRetourZone(&x, &y, &w, &h); rectR(x, y, w, h, 14 * e, C4(0xe6d8c0, 1)); texteC(TACTILE ? "Retour" : "B  Retour", x + w / 2, y + 11 * e, 22 * e, C4(0x5a3a1c, 1)); }
 /* ---- chaque image ---- */
 static float MSG_DUREE = 1.6f;
 static void combatMaj(float dt) {
@@ -801,6 +806,7 @@ static void combatMaj(float dt) {
     if (SACC.msgT > 0) SACC.msgT -= dt;
     if (B.etat == B_SAC) {           /* le sac : L / R (ou gauche / droite) change de poche */
         int l[MAX_SAC + 1], po = SACC.poche, n = saccListe(po, l), *s = &SACC.sel[po]; float lx, ly, lw, lh; saccCadre(&lx, &ly, &lw, &lh);
+        if (saccRetour()) { B.etat = B_MENU; B.sel = 1; return; }
         if (*s >= n) *s = n ? n - 1 : 0;
         if (IN.lb || IN.rb || IN.gauche || IN.droite) { SACC.poche = !po; SACC.haut = 0; return; }
         if (n && IN.haut) *s = (*s + n - 1) % n;
@@ -808,11 +814,11 @@ static void combatMaj(float dt) {
         if (*s < SACC.haut) SACC.haut = *s;
         if (*s >= SACC.haut + SACC_VUES) SACC.haut = *s - SACC_VUES + 1;
         if (IN.tap) {
-            for (int k = 0; k < 2; k++) if (touche(lx + k * lw / 2, ly - 62 * ECH, lw / 2, 54 * ECH)) { SACC.poche = k; SACC.haut = 0; return; }
+            for (int k = 0; k < 2; k++) if (touche(lx + k * lw / 2, ly - 62 * saccEch(), lw / 2, 54 * saccEch())) { SACC.poche = k; SACC.haut = 0; return; }
             int t = -1; for (int k = 0; k < SACC_VUES && SACC.haut + k < n; k++) if (touche(lx, ly + k * lh, lw, lh)) t = SACC.haut + k;
             if (t >= 0) { if (t == *s) IN.a = 1; *s = t; }         /* un premier toucher choisit, un deuxième utilise */
-            else if (n > SACC_VUES && touche(lx, ly + SACC_VUES * lh, lw, 34 * ECH)) { *s = (*s + SACC_VUES) % n; SACC.haut = *s > n - SACC_VUES ? n - SACC_VUES : *s; }
-            else if (!touche(lx - 20 * ECH, ly - 130 * ECH, lw + 40 * ECH, SACC_VUES * lh + 260 * ECH)) IN.b = 1;
+            else if (n > SACC_VUES && touche(lx, ly + SACC_VUES * lh, lw, 34 * saccEch())) { *s = (*s + SACC_VUES) % n; SACC.haut = *s > n - SACC_VUES ? n - SACC_VUES : *s; }
+            else if (!touche(lx - 20 * saccEch(), ly - 130 * saccEch(), lw + 40 * saccEch(), SACC_VUES * lh + 260 * saccEch())) IN.b = 1;
         }
         if (IN.b) { B.etat = B_MENU; B.sel = 1; return; }
         if (!IN.a || !n) return;
@@ -822,10 +828,11 @@ static void combatMaj(float dt) {
         return;
     }
     if (B.etat == B_SACQUI) {        /* sur quel Animone */
-        float lw = 460 * ECH, lx = ECR_L / 2 - lw / 2, ly = 120 * ECH;
+        if (saccRetour()) { B.sacObj[0] = 0; B.etat = B_SAC; return; }
+        float lw = 460 * saccEch(), lx = ECR_L / 2 - lw / 2, ly = 120 * saccEch();
         if (IN.haut) SACC.qui = (SACC.qui + P.n - 1) % P.n;
         if (IN.bas) SACC.qui = (SACC.qui + 1) % P.n;
-        if (IN.tap) { int t = -1; for (int i = 0; i < P.n; i++) if (touche(lx, ly + i * 66 * ECH, lw, 60 * ECH)) t = i; if (t >= 0) { SACC.qui = t; IN.a = 1; } else IN.b = 1; }
+        if (IN.tap) { int t = -1; for (int i = 0; i < P.n; i++) if (touche(lx, ly + i * 66 * saccEch(), lw, 60 * saccEch())) t = i; if (t >= 0) { SACC.qui = t; IN.a = 1; } else IN.b = 1; }
         if (IN.b) { B.sacObj[0] = 0; B.etat = B_SAC; return; }
         if (!IN.a) return;
         char id[32], b[160]; snprintf(id, sizeof id, "%s", B.sacObj);
@@ -905,6 +912,7 @@ static void combatDessiner3D(void) {
     if (B.tremble > 0) { float k = B.tremble * .35f; V3 d = v3(sinf(B.t * 90) * k, cosf(B.t * 70) * k * .6f, 0); oeil = vadd(oeil, d); cible = vadd(cible, d); }   /* l'écran tremble */
     if (B.attT > 0) { float u = sinf((1 - B.attT / 0.9f) * PI); V3 vise = bPos(bVise(B.attCote)); cible = vlerp(cible, vadd(vise, v3(0, .5f, 0)), u * 0.25f); }
     M4 proj = m4persp(45 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
+    lampePoser(v3(0, 2.2f, .6f));                  /* dans une grotte, il éclaire aussi le combat */
     scene3D(vue, proj, oeil, &a);
     dessinerM(&B.arene, m4id());
     dessinerAnimone(0, moi, atan2f(lui.x - moi.x, lui.z - moi.z), 1.35f);
@@ -1035,41 +1043,43 @@ static void combatDessiner2D(void) {
     if (B.etat == B_SAC) {
         int l[MAX_SAC + 1], po = SACC.poche, n = saccListe(po, l), sel = SACC.sel[po] < n ? SACC.sel[po] : n - 1; float lx, ly, lw, lh; char b[96]; saccCadre(&lx, &ly, &lw, &lh);
         rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f));
-        panneau(lx - 20 * ECH, ly - 124 * ECH, lw + 40 * ECH, SACC_VUES * lh + 264 * ECH);
-        texteC("Sac", ECR_L / 2, ly - 112 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
-        for (int k = 0; k < 2; k++) { float x = lx + k * lw / 2; rectR(x + 4 * ECH, ly - 62 * ECH, lw / 2 - 8 * ECH, 48 * ECH, 14 * ECH, C4(k == po ? 0xe8642c : 0xe6d8c0, 1));
-            texteC(k ? "Soins" : "Bulles", x + lw / 4, ly - 52 * ECH, 24 * ECH, C4(k == po ? 0xffffff : 0x5a3a1c, 1)); }
-        if (!n) texteC(po ? "Pas d'objet de soin dans ton sac." : "Tu n'as plus de Bulles !", ECR_L / 2, ly + 130 * ECH, 24 * ECH, C4(0x6d6077, 1));
+        panneau(lx - 20 * saccEch(), ly - 124 * saccEch(), lw + 40 * saccEch(), SACC_VUES * lh + 264 * saccEch());
+        saccRetourDessiner();
+        texteC("Sac", ECR_L / 2, ly - 112 * saccEch(), 30 * saccEch(), C4(0x5a3a1c, 1));
+        for (int k = 0; k < 2; k++) { float x = lx + k * lw / 2; rectR(x + 4 * saccEch(), ly - 62 * saccEch(), lw / 2 - 8 * saccEch(), 48 * saccEch(), 14 * saccEch(), C4(k == po ? 0xe8642c : 0xe6d8c0, 1));
+            texteC(k ? "Soins" : "Bulles", x + lw / 4, ly - 52 * saccEch(), 24 * saccEch(), C4(k == po ? 0xffffff : 0x5a3a1c, 1)); }
+        if (!n) texteC(po ? "Pas d'objet de soin dans ton sac." : "Tu n'as plus de Bulles !", ECR_L / 2, ly + 130 * saccEch(), 24 * saccEch(), C4(0x6d6077, 1));
         for (int k = 0; k < SACC_VUES && SACC.haut + k < n; k++) {
             int i = SACC.haut + k; const char *id = saccId(l[i]); cJSON *o = objetDe(id); float y = ly + k * lh;
-            rectR(lx, y, lw, lh - 6 * ECH, 14 * ECH, C4(i == sel ? 0xffd6b8 : 0xf3ead9, 1));
-            if (i == sel) rectR(lx, y, 8 * ECH, lh - 6 * ECH, 4 * ECH, C4(0xe8642c, 1));
-            if (!po) { V3 c = couleurHex(jstr(o, "couleur", !strcmp(id, "super-bulle") ? "#7aa8ff" : "#ff8fb8")); disque(lx + 38 * ECH, y + 27 * ECH, 17 * ECH, C4(0x5a3a1c, 1));
-                disque(lx + 38 * ECH, y + 27 * ECH, 14 * ECH, C4(((int)(c.x * 255) << 16) | ((int)(c.y * 255) << 8) | (int)(c.z * 255), 1)); disque(lx + 33 * ECH, y + 22 * ECH, 4 * ECH, C4(0xffffff, .8f)); }
-            texte(jstr(o, "nom", l[i] < 0 ? "Bulle" : id), lx + (po ? 24 : 68) * ECH, y + 13 * ECH, 24 * ECH, C4(0x2b2236, 1));
-            if (!po && !bulleRefus()) { float f = bulleBonus(id); if (f >= 2) texte("Efficace !", lx + lw - 220 * ECH, y + 17 * ECH, 18 * ECH, C4(0x2f7d4f, 1)); }
-            snprintf(b, sizeof b, "x %d", sacCompte(id)); texte(b, lx + lw - 84 * ECH, y + 14 * ECH, 22 * ECH, C4(0x6d6077, 1));
+            rectR(lx, y, lw, lh - 6 * saccEch(), 14 * saccEch(), C4(i == sel ? 0xffd6b8 : 0xf3ead9, 1));
+            if (i == sel) rectR(lx, y, 8 * saccEch(), lh - 6 * saccEch(), 4 * saccEch(), C4(0xe8642c, 1));
+            if (!po) { V3 c = couleurHex(jstr(o, "couleur", !strcmp(id, "super-bulle") ? "#7aa8ff" : "#ff8fb8")); disque(lx + 38 * saccEch(), y + 27 * saccEch(), 17 * saccEch(), C4(0x5a3a1c, 1));
+                disque(lx + 38 * saccEch(), y + 27 * saccEch(), 14 * saccEch(), C4(((int)(c.x * 255) << 16) | ((int)(c.y * 255) << 8) | (int)(c.z * 255), 1)); disque(lx + 33 * saccEch(), y + 22 * saccEch(), 4 * saccEch(), C4(0xffffff, .8f)); }
+            texte(jstr(o, "nom", l[i] < 0 ? "Bulle" : id), lx + (po ? 24 : 68) * saccEch(), y + 13 * saccEch(), 24 * saccEch(), C4(0x2b2236, 1));
+            if (!po && !bulleRefus()) { float f = bulleBonus(id); if (f >= 2) texte("Efficace !", lx + lw - 220 * saccEch(), y + 17 * saccEch(), 18 * saccEch(), C4(0x2f7d4f, 1)); }
+            snprintf(b, sizeof b, "x %d", sacCompte(id)); texte(b, lx + lw - 84 * saccEch(), y + 14 * saccEch(), 22 * saccEch(), C4(0x6d6077, 1));
         }
         float yb = ly + SACC_VUES * lh;
-        if (n > SACC_VUES) { snprintf(b, sizeof b, "%d / %d  ▼", sel + 1, n); texteC(b, ECR_L / 2, yb, 17 * ECH, C4(0x6d6077, 1)); }
-        if (SACC.msgT > 0) texteBloc(SACC.msg, lx + 8 * ECH, yb + 28 * ECH, lw - 16 * ECH, 21 * ECH, C4(0xc0392b, 1));
-        else if (n) texteBloc(jstr(objetDe(saccId(l[sel])), "description", ""), lx + 8 * ECH, yb + 28 * ECH, lw - 16 * ECH, 21 * ECH, C4(0x6d6077, 1));
-        texteC(TACTILE ? "Touche un objet pour le choisir, encore une fois pour l'utiliser" : "A : utiliser    L / R : poche    B : retour", ECR_L / 2, yb + 100 * ECH, 18 * ECH, C4(0x8a5a2b, 1));
+        if (n > SACC_VUES) { snprintf(b, sizeof b, "%d / %d  ▼", sel + 1, n); texteC(b, ECR_L / 2, yb, 17 * saccEch(), C4(0x6d6077, 1)); }
+        if (SACC.msgT > 0) texteBloc(SACC.msg, lx + 8 * saccEch(), yb + 28 * saccEch(), lw - 16 * saccEch(), 21 * saccEch(), C4(0xc0392b, 1));
+        else if (n) texteBloc(jstr(objetDe(saccId(l[sel])), "description", ""), lx + 8 * saccEch(), yb + 28 * saccEch(), lw - 16 * saccEch(), 21 * saccEch(), C4(0x6d6077, 1));
+        texteC(TACTILE ? "Touche un objet pour le choisir, encore une fois pour l'utiliser" : "A : utiliser    L / R : poche    B : retour", ECR_L / 2, yb + 100 * saccEch(), 18 * saccEch(), C4(0x8a5a2b, 1));
     }
     if (B.etat == B_SACQUI) {
         rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f));
-        float lw = 460 * ECH, lx = ECR_L / 2 - lw / 2, ly = 120 * ECH; char b[96];
-        panneau(lx - 20 * ECH, ly - 70 * ECH, lw + 40 * ECH, P.n * 66 * ECH + 130 * ECH);
-        snprintf(b, sizeof b, "%s : pour qui ?", jstr(objetDe(B.sacObj), "nom", B.sacObj)); texteC(b, ECR_L / 2, ly - 56 * ECH, 28 * ECH, C4(0x5a3a1c, 1));
+        float lw = 460 * saccEch(), lx = ECR_L / 2 - lw / 2, ly = 120 * saccEch(); char b[96];
+        panneau(ECR_L / 2 - 340 * saccEch(), ly - 98 * saccEch(), 680 * saccEch(), P.n * 66 * saccEch() + 158 * saccEch());
+        saccRetourDessiner();
+        snprintf(b, sizeof b, "%s : pour qui ?", jstr(objetDe(B.sacObj), "nom", B.sacObj)); texteC(b, ECR_L / 2, ly - 56 * saccEch(), 28 * saccEch(), C4(0x5a3a1c, 1));
         for (int i = 0; i < P.n; i++) {
-            Mon *m = &P.equipe[i]; float yy = ly + i * 66 * ECH;
-            rectR(lx, yy, lw, 60 * ECH, 14 * ECH, i == SACC.qui ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
-            texte(m->surnom, lx + 20 * ECH, yy + 6 * ECH, 24 * ECH, C4(0x2b2236, 1));
+            Mon *m = &P.equipe[i]; float yy = ly + i * 66 * saccEch();
+            rectR(lx, yy, lw, 60 * saccEch(), 14 * saccEch(), i == SACC.qui ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+            texte(m->surnom, lx + 20 * saccEch(), yy + 6 * saccEch(), 24 * saccEch(), C4(0x2b2236, 1));
             if (m->pv <= 0) snprintf(b, sizeof b, "K.O."); else snprintf(b, sizeof b, "%d / %d PV", m->pv, m->pvmax);
-            texte(b, lx + lw - 170 * ECH, yy + 8 * ECH, 19 * ECH, C4(0x6d6077, 1));
-            barrePV(lx + 20 * ECH, yy + 40 * ECH, lw - 40 * ECH, 10 * ECH, (float)m->pv / m->pvmax);
+            texte(b, lx + lw - 170 * saccEch(), yy + 8 * saccEch(), 19 * saccEch(), C4(0x6d6077, 1));
+            barrePV(lx + 20 * saccEch(), yy + 40 * saccEch(), lw - 40 * saccEch(), 10 * saccEch(), (float)m->pv / m->pvmax);
         }
-        if (SACC.msgT > 0) texteC(SACC.msg, ECR_L / 2, ly + P.n * 66 * ECH + 14 * ECH, 19 * ECH, C4(0xc0392b, 1));
+        if (SACC.msgT > 0) texteC(SACC.msg, ECR_L / 2, ly + P.n * 66 * saccEch() + 14 * saccEch(), 19 * saccEch(), C4(0xc0392b, 1));
     }
     if (B.etat == B_EQUIPE) {
         rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f));

@@ -15,7 +15,7 @@ static const char *FS3D =
     "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"
     "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; uniform sampler2D uAtlas;\n"
     "uniform vec3 uSoleil; uniform vec3 uSoleilC; uniform vec3 uCiel; uniform vec3 uSol; uniform vec3 uBrume; uniform vec2 uBrumeD;\n"
-    "uniform vec3 uCam; uniform vec4 uTeinte; uniform float uBrut; uniform float uNuit;\n"
+    "uniform vec3 uCam; uniform vec4 uTeinte; uniform float uBrut; uniform float uNuit; uniform vec4 uLampe; uniform vec4 uLampeC;\n"
     "void main(){ vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb;\n"
     "  if (vU.z > -0.5) { float t = floor(vU.z + 0.5); vec2 o; float g;\n"
     "    if (t > 255.5) { t -= 256.0; o = vec2(mod(t, 8.0), floor(t / 8.0)) * 256.0; g = 255.0; }\n"
@@ -28,6 +28,9 @@ static const char *FS3D =
     "  vec3 col = c * (hemi*0.55 + uSoleilC*l*0.62) + rim * uCiel;\n"
     "  col = mix(col, c * (1.15 + uNuit*0.4), vC.a);\n"
     "  float d = length(uCam - vW); float b = clamp((d - uBrumeD.x)/(uBrumeD.y - uBrumeD.x), 0.0, 1.0);\n"
+    "  if (uLampe.w > 0.0) { vec3 e = uLampe.xyz - vW; float r = length(e) / uLampe.w; float k = clamp(1.0 - r, 0.0, 1.0);\n"     /* l'Animone qui éclaire : une lumière ronde autour de lui */
+    "    col += c * uLampeC.rgb * k * (0.6 + 0.4*max(dot(n, e / (r * uLampe.w + 0.001)), 0.0)) * (1.0 - vC.a) * clamp(1.0 - col, 0.0, 1.0);\n"
+    "    b = mix(b, smoothstep(0.6, 1.0, r), uLampeC.a); }\n"     /* dans une grotte noire, l'ombre se compte depuis lui, plus depuis la caméra */
     "  gl_FragColor = vec4(mix(col, uBrume, b*(1.0 - vC.a*0.6)), uTeinte.a); }\n";
 /* le même, pour un modèle avec squelette : chaque sommet suit jusqu'à 4 os (32 os au plus, 3 lignes de matrice par os) */
 #define OS_MAX 32
@@ -54,7 +57,7 @@ static GLuint TEX_MODELES;   /* l'atlas des textures des modèles (textures.h) :
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
 typedef struct { int appels, triangles, blocs, blocsVus, panneaux; } Stats;
 static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
-typedef struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os; } Uniformes3D;
+typedef struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC; } Uniformes3D;
 static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
 static GLint U2proj;
 
@@ -317,6 +320,8 @@ static int decouperEnBlocs(Constr *c, float taille, Bloc *blocs, int max, int nx
     return nb;
 }
 
+/* la lumière de l'Animone qui éclaire (grottes) : posée avant scene3D, oubliée après ; LAMPE_NOIR : 1 = la grotte est toute noire autour */
+static V3 LAMPE, LAMPE_C; static float LAMPE_R, LAMPE_NOIR;
 static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
     VP = m4mul(proj, vue); CAM = cam; plansCalculer();
     for (int k = 1; k >= 0; k--) {   /* les deux programmes 3D reçoivent la même scène ; on finit sur P3 */
@@ -328,7 +333,9 @@ static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
         glUniform3f(u->brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(u->brumeD, a->brumeProche, a->brumeLoin);
         glUniform3f(u->cam, cam.x, cam.y, cam.z); glUniform1f(u->temps, TEMPS); glUniform1f(u->nuit, a->nuit);
         glUniform1f(u->vague, 0); glUniform1f(u->brut, 0);
+        glUniform4f(u->lampe, LAMPE.x, LAMPE.y, LAMPE.z, LAMPE_R); glUniform4f(u->lampeC, LAMPE_C.x, LAMPE_C.y, LAMPE_C.z, LAMPE_NOIR);
     }
+    LAMPE_R = 0;
     glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE); glEnable(GL_CULL_FACE); glCullFace(GL_BACK); glFrontFace(GL_CCW);
 }
 static M4 DESSIN_AUTOUR; static int DESSIN_AUTOUR_ON;     /* un objet tourné dans l'atelier (histoireDessiner3D) */
@@ -386,7 +393,7 @@ static void renduInit(void) {
 #define U(n) glGetUniformLocation(p, n)
         u->vp = U("uVP"); u->m = U("uM"); u->temps = U("uTemps"); u->vague = U("uVague"); u->soleil = U("uSoleil"); u->soleilC = U("uSoleilC");
         u->ciel = U("uCiel"); u->sol = U("uSol"); u->brume = U("uBrume"); u->brumeD = U("uBrumeD"); u->cam = U("uCam"); u->teinte = U("uTeinte");
-        u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs");
+        u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs"); u->lampe = U("uLampe"); u->lampeC = U("uLampeC");
         glUseProgram(p); glUniform1i(U("uAtlas"), 0);
 #undef U
     }

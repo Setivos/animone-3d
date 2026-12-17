@@ -124,6 +124,15 @@ static float nuitFacteur(void) {
     if (h >= 19.f) return (h - 19.f) / 2.5f;
     return 0;
 }
+/* dans une grotte, un Animone Flamme ou Étincelle de l'équipe éclaire pour de vrai (demande de steve, 2026-12-17) : une grande lumière
+   chaude (Flamme, qui danse un peu) ou jaune pâle (Étincelle) autour de ou ; à appeler juste avant scene3D */
+#define LAMPE_RAYON 17.f
+static void lampePoser(V3 ou) {
+    LAMPE_R = 0; int e = !strcmp(C.ambNom, "grotte") || !strcmp(C.ambNom, "abysses") || C.sombre ? eclaireur() : 0; if (!e) return;
+    int feu = aLeType(&P.equipe[e - 1], "flamme"); float v = feu ? 1 + .035f * sinf(TEMPS * 7.3f) + .025f * sinf(TEMPS * 11.9f) : 1;
+    LAMPE = ou; LAMPE_R = LAMPE_RAYON * v; LAMPE_NOIR = C.sombre ? 1 : 0;
+    LAMPE_C = vmul(feu ? v3(1.15f, .86f, .56f) : v3(1.08f, 1.02f, .74f), (C.sombre ? .85f : .45f) * v);
+}
 /* la lumière du moment : la nuit (bleue, sombre ; les lampes et les fenêtres restent allumées) et la météo, dehors seulement */
 static Ambiance ambianceMoment(Ambiance a) {
     if (C.sombre) {          /* une grotte sombre : on ne voit qu'autour de soi (bien plus loin avec un Animone qui éclaire) */

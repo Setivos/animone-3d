@@ -259,9 +259,10 @@ Comme Animone 2D : un Animone de l'équipe qui sait porter (« monture » dans s
 « Monter » dans le menu ; on va bien plus vite). Face à l'eau, un Animone qui **nage** (« nage », ou un Animone Onde) porte le
 joueur sur l'eau ; on redescend sur la rive. A face à l'eau d'une carte qui a des rencontres « eau » : la **pêche** (attendre que
 ça morde, puis ferrer trois fois dans la zone verte ; parfois un objet). Les **grottes sombres** (« sombre ») ne montrent presque
-rien sans un Animone Flamme ou Étincelle. Le **Répulsif** (Sac) chasse les rencontres pendant 100 pas. La **carte du monde**
-(menu) reprend `monde.json` d'Animone 2D : les zones, leurs chemins, celles qu'on a visitées, leurs Animones vus et attrapés ;
-avec un Animone Brise, A sur une escale déjà visitée : on s'y envole. Étape 60 du scénario, captures `55` à `59`.
+rien sans un Animone Flamme ou Étincelle ; avec lui, une grande lumière (17 m, `lampePoser` de carte.h) suit le joueur, aussi en combat. Le **Répulsif** (Sac) chasse les rencontres pendant 100 pas. La **carte du monde**
+(menu) est l'écran d'Animone 2D (`source/carte2d.h`) : une île sur la mer par région, ses paysages, les zones visitées et leurs voisines, les badges des
+arènes, les gardiens, la quête en cours, les copains en ligne, et la fiche de la zone ; avec un Animone Brise, A (« Voyager ici ») sur une zone déjà visitée.
+Tous les Animones d'une zone attrapés : une étoile, et le cadeau « recompense » de `monde.json`. Étape 60 du scénario, captures `55` à `59`.
 
 ### Jouer en ligne
 

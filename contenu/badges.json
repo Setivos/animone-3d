@@ -26,7 +26,8 @@
    "champion": "Capitaine Marine",
    "type": "onde",
    "couleur": "#4aa8ff",
-   "couleur2": "#bfe4ff"
+   "couleur2": "#bfe4ff",
+   "forme": "goutte"
   },
   {
    "id": "spore",
@@ -36,7 +37,8 @@
    "champion": "Champignonne Amanite",
    "type": "feuille",
    "couleur": "#5cbf5a",
-   "couleur2": "#d8f4c8"
+   "couleur2": "#d8f4c8",
+   "forme": "feuille"
   },
   {
    "id": "braise",
@@ -46,7 +48,8 @@
    "champion": "Champion Soraya",
    "type": "flamme",
    "couleur": "#ff7a3a",
-   "couleur2": "#ffd9a0"
+   "couleur2": "#ffd9a0",
+   "forme": "flamme"
   },
   {
    "id": "petale",
@@ -56,7 +59,8 @@
    "champion": "Maîtresse Hanae",
    "type": "douceur",
    "couleur": "#ff8fbf",
-   "couleur2": "#ffe1ee"
+   "couleur2": "#ffe1ee",
+   "forme": "coeur"
   },
   {
    "id": "flocon",
@@ -66,7 +70,8 @@
    "champion": "Championne Freya",
    "type": "brise",
    "couleur": "#7fc8ff",
-   "couleur2": "#eef6ff"
+   "couleur2": "#eef6ff",
+   "forme": "flocon"
   },
   {
    "id": "lanterne",
@@ -76,7 +81,8 @@
    "champion": "Championne Morgane",
    "type": "douceur",
    "couleur": "#ffb85a",
-   "couleur2": "#4a3a5a"
+   "couleur2": "#4a3a5a",
+   "forme": "lune"
   },
   {
    "id": "engrenage",
@@ -86,7 +92,8 @@
    "champion": "Ingénieur Gustave",
    "type": "metal",
    "couleur": "#9aa6b8",
-   "couleur2": "#3a4250"
+   "couleur2": "#3a4250",
+   "forme": "engrenage"
   },
   {
    "id": "cendre",
@@ -96,7 +103,8 @@
    "champion": "Forgeronne Ida",
    "type": "flamme",
    "couleur": "#ff6a3a",
-   "couleur2": "#3a2a2a"
+   "couleur2": "#3a2a2a",
+   "forme": "flamme"
   },
   {
    "id": "abysse",
@@ -106,7 +114,8 @@
    "champion": "Champion Silas",
    "type": "onde",
    "couleur": "#3a7aa8",
-   "couleur2": "#1a2a3a"
+   "couleur2": "#1a2a3a",
+   "forme": "goutte"
   },
   {
    "id": "ronce",
@@ -116,7 +125,8 @@
    "champion": "Championne Ortie",
    "type": "feuille",
    "couleur": "#4a8a3a",
-   "couleur2": "#2a3a2a"
+   "couleur2": "#2a3a2a",
+   "forme": "feuille"
   },
   {
    "id": "neon",
@@ -126,7 +136,8 @@
    "champion": "Champion Volt",
    "type": "etincelle",
    "couleur": "#f8e040",
-   "couleur2": "#2a2a4a"
+   "couleur2": "#2a2a4a",
+   "forme": "eclair"
   },
   {
    "id": "corbeau",
@@ -136,7 +147,8 @@
    "champion": "Championne Corvina",
    "type": "brise",
    "couleur": "#8aa0c8",
-   "couleur2": "#1a1a2a"
+   "couleur2": "#1a1a2a",
+   "forme": "plume"
   },
   {
    "id": "filon",
@@ -146,7 +158,8 @@
    "champion": "Champion Barnabé",
    "type": "caillou",
    "couleur": "#c89a5a",
-   "couleur2": "#3a2a1a"
+   "couleur2": "#3a2a1a",
+   "forme": "cristal"
   },
   {
    "id": "eclipse",
@@ -156,7 +169,8 @@
    "champion": "Doyenne Nocturna",
    "type": "ombre",
    "couleur": "#8a5ad8",
-   "couleur2": "#1a1030"
+   "couleur2": "#1a1030",
+   "forme": "lune"
   },
   {
    "id": "maree",
@@ -166,7 +180,8 @@
    "champion": "Championne Nérée",
    "type": "onde",
    "couleur": "#3ab8d8",
-   "couleur2": "#d8f6ff"
+   "couleur2": "#d8f6ff",
+   "forme": "goutte"
   },
   {
    "id": "cratere",
@@ -176,7 +191,8 @@
    "champion": "Champion Vulcain",
    "type": "flamme",
    "couleur": "#ff6a2a",
-   "couleur2": "#ffe0c8"
+   "couleur2": "#ffe0c8",
+   "forme": "flamme"
   },
   {
    "id": "banquise",
@@ -186,7 +202,8 @@
    "champion": "Championne Aurore",
    "type": "givre",
    "couleur": "#8fd8f0",
-   "couleur2": "#f4fbff"
+   "couleur2": "#f4fbff",
+   "forme": "flocon"
   },
   {
    "id": "soleil",
@@ -196,7 +213,8 @@
    "champion": "Maître Héliodore",
    "type": "lumiere",
    "couleur": "#ffd23f",
-   "couleur2": "#fff8d8"
+   "couleur2": "#fff8d8",
+   "forme": "etoile"
   }
  ]
 }

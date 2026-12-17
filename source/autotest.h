@@ -1255,9 +1255,12 @@ static int autotestMaj(float dt) {
             mondeEntrer("grotte-givre", 1.5f, 1.5f); voyager("grotte-givre"); M.camAngle = .4f; C.amb = ambianceMoment(C.ambBase);
             verifier(C.sombre && C.amb.brumeLoin < 5 && strstr(M.info, "tout noir"), "la Grotte de Givre est toute noire");
             if (P.n < 6) P.equipe[P.n++] = lumiere; C.amb = ambianceMoment(C.ambBase);
-            verifier(C.amb.brumeLoin > 8 && P.n >= n0 - 1, "un Animone Flamme éclaire la grotte");
+            verifier(C.amb.brumeLoin > 8 && P.n >= n0 - 1, "un Animone Flamme éclaire la grotte"); lampePoser(v3(M.x, M.y, M.z)); verifier(LAMPE_R > 15 && LAMPE_NOIR == 1, "sa lumière porte à 17 m autour du héros"); LAMPE_R = 0;
             ATH.phase = 15; AT.t = 0; break; }
-        if (ATH.phase == 15 && AT.t > .4f) { capture("58-grotte-sombre"); ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .4f) { capture("58-grotte-sombre"); ATH.phase = 151; AT.t = 0; break; }
+        if (ATH.phase == 151) { combatDemarrer(espIdx("caillourson") >= 0 ? espIdx("caillourson") : 0, 8); ETAT = E_COMBAT; B.etat = B_MENU; B.nev = B.iev = 0; B.intro = 5; ATH.phase = 152; AT.t = 0; break; }
+        if (ATH.phase == 152 && AT.t > .3f) { capture("58b-grotte-combat"); ATH.phase = 153; break; }
+        if (ATH.phase == 153) { B.apres = NULL; ETAT = E_MONDE; ATH.phase = 16; AT.t = 0; break; }
         if (ATH.phase == 16) {      /* le Répulsif, depuis le sac */
             mondeEntrer("route-1", 1.5f, 1.5f); voyager("route-1"); sacAjouter("repulsif", 1); pageOuvrir(PG_SAC);
             for (int i = 0; i < sacLignes(); i++) if (!strcmp(sacId(i), "repulsif")) MN.sel = i;
@@ -2153,7 +2156,13 @@ static int autotestMaj(float dt) {
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .3f) { B.sel = 1; IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > .2f) { verifier(B.etat == B_SAC && SACC.poche == 0 && saccListe(0, l) >= 3, "le bouton Sac ouvre la poche des Bulles"); capture("88-sac-bulles"); ATH.phase = 3; break; }
-        if (ATH.phase == 3) { IN.rb = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 3) { IN.b = 1; ATH.phase = 31; AT.t = 0; break; }      /* on en sort sans rien utiliser : B, puis le bouton Retour au doigt */
+        if (ATH.phase == 31 && AT.t > .1f) { verifier(B.etat == B_MENU && P.bulles == 5 && B.tours == 0, "B : on sort du sac sans rien utiliser"); UI_GRAND = 1; B.sel = 1; IN.a = 1; ATH.phase = 32; AT.t = 0; break; }
+        if (ATH.phase == 32 && AT.t > .2f) { capture("88b-sac-doigt"); float x, y, w, h, lx, ly, lw, lh; saccRetourZone(&x, &y, &w, &h); saccCadre(&lx, &ly, &lw, &lh);
+            verifier(B.etat == B_SAC && x >= 0 && y >= 0 && ly + SACC_VUES * lh + 140 * saccEch() <= ECR_H, "interface agrandie : le sac tient en entier à l'écran"); ATH.phase = 33; break; }
+        if (ATH.phase == 33) { float x, y, w, h; saccRetourZone(&x, &y, &w, &h); IN.tap = 1; IN.tx = x + w / 2; IN.ty = y + h / 2; ATH.phase = 34; AT.t = 0; break; }
+        if (ATH.phase == 34 && AT.t > .1f) { verifier(B.etat == B_MENU && P.bulles == 5 && B.tours == 0, "le bouton Retour, au doigt : on sort du sac"); UI_GRAND = 0; B.sel = 1; IN.a = 1; ATH.phase = 35; AT.t = 0; break; }
+        if (ATH.phase == 35 && AT.t > .1f) { IN.rb = 1; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4 && AT.t > .2f) { verifier(SACC.poche == 1 && saccListe(1, l) >= 2, "R : la poche des soins"); capture("89-sac-soins"); ATH.phase = 5; break; }
         if (ATH.phase == 5) { int n = saccListe(1, l); for (int i = 0; i < n; i++) if (!strcmp(saccId(l[i]), "baie-douce")) SACC.sel[1] = i;
             ATH.i = sacCompte("baie-douce"); P.equipe[B.moi].pv = P.equipe[B.moi].pvmax; IN.a = 1; ATH.phase = 6; AT.t = 0; break; }

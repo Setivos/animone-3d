@@ -41,7 +41,7 @@ def main():
     ecrire('quetes.json', {'_aide': "Copie de contenu/quetes.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.", 'quetes': q['quetes']})
     b = lire('badges.json')
     ecrire('badges.json', {'_aide': "Copie de contenu/badges.json d'Animone 2D (tools/copier_histoire.py).", 'regions': b['regions'],
-                           'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2') if k in x} for x in b['badges']]})
+                           'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2', 'forme') if k in x} for x in b['badges']]})
     o = lire('objets.json')
     ecrire('objets.json', {'_aide': "Les objets d'Animone 2D (tools/copier_histoire.py).",
                            'objets': [{k: x[k] for k in ('id', 'nom', 'type', 'prix', 'pv', 'soigne', 'description', 'effet', 'bonus', 'type_bonus',

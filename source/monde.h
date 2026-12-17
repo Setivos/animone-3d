@@ -316,6 +316,7 @@ static void mondeDessiner3D(void) {
     Ambiance *a = &C.amb;
     ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());
     M4 proj = m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
+    lampePoser(v3(M.x, M.y + 1.7f, M.z));          /* l'Animone qui éclaire les grottes */
     scene3D(vue, proj, oeil, a);
     dessinerCarte();
     if ((M.monture || M.surf) && M.montureQui >= 0 && M.montureQui < P.n) {     /* sur le dos d'un Animone : lui dessous, le joueur assis dessus */

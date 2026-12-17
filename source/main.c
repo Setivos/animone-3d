@@ -47,6 +47,7 @@
 #include "options3d.h"     /* options : touches de la manette, adresse du NAS */
 #include "voyage.h"        /* la scène de voyage en bateau ou en train entre les régions */
 #include "menus2d.h"       /* les menus en jeu dessinés comme Animone 2D : barre, tiroir « Plus », pages */
+#include "carte2d.h"       /* l'écran de la carte du monde d'Animone 2D */
 #include "garde_robe.h"    /* Mon apparence : la garde-robe du héros (apparence.h) */
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
 #include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */

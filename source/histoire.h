@@ -16,7 +16,7 @@ static Tuto TUTO[MAXTUTOS]; static int NTUTO;
 static struct { int actif, max, bandeau, passer, pause; char qui[40]; } TUTOR = {1, 3, 1, 1, 4, "Professeur Tilleul"};
 static int cptVal(const char *quoi);   /* succes.h */
 static Quete *QU; static int NQU = -1;
-typedef struct { char id[24], nom[32], ville[32]; int region; V3 couleur, couleur2; } Badge;
+typedef struct { char id[24], nom[32], ville[32]; int region; V3 couleur, couleur2; char forme[16]; } Badge;
 static Badge BADGES[24]; static int NBADGES;
 
 static void etapeLire(EtapeQ *e, cJSON *o, const char *carte) {
@@ -66,7 +66,7 @@ static void histoireCharger(void) {
         Badge *b = &BADGES[NBADGES++];
         snprintf(b->id, sizeof b->id, "%s", jstr(q, "id", "")); snprintf(b->nom, sizeof b->nom, "%s", jstr(q, "nom", b->id));
         snprintf(b->ville, sizeof b->ville, "%s", jstr(q, "ville", "")); b->region = (int)jnum(q, "region", 1);
-        b->couleur = couleurHex(jstr(q, "couleur", "#f2c53d")); b->couleur2 = couleurHex(jstr(q, "couleur2", "#ffffff"));
+        b->couleur = couleurHex(jstr(q, "couleur", "#f2c53d")); b->couleur2 = couleurHex(jstr(q, "couleur2", "#ffffff")); snprintf(b->forme, sizeof b->forme, "%s", jstr(q, "forme", "etoile"));
     }
     cJSON_Delete(j);
     OBJETS = lireJSON("objets.json");
