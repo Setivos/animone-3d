@@ -27,7 +27,7 @@ static void couleursCharger(void) {
     cJSON_Delete(j);
 }
 /* un tirage à part (pas rand) : les couleurs ne changent pas la suite des tirages du jeu (les scénarios de test restent les mêmes) */
-static int coulAlea(int a, int b) { static unsigned x = 0; if (!x) x = (unsigned)time(NULL) * 2654435761u | 1u;
+static int coulAlea(int a, int b) { static unsigned x = 0; if (!x) x = AUTOTEST ? 42 : (unsigned)time(NULL) * 2654435761u | 1u;   /* les tests : toujours les mêmes couleurs */
     x ^= x << 13; x ^= x >> 17; x ^= x << 5; return b <= a ? a : a + (int)(x % (unsigned)(b - a + 1)); }
 static unsigned coulPalette(void) { couleursCharger(); return COUL.npal > 0 ? COUL.pal[coulAlea(0, COUL.npal - 1)] : 0x8ccfff; }
 static int coulBorne(int v) { return v < 60 ? 60 : v > 255 ? 255 : v; }

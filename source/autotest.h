@@ -1324,6 +1324,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 7 && AT.t > .1f) { atLignesFinir(); h = atRole("pension"); if (h) { histoireParler(h); atLignesFinir(); } V.choixSel = 0; IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 8 && AT.t > .6f) { capture("61-oeuf"); atLignesFinir(); ATH.phase = 9; AT.t = 0; break; }
         if (ATH.phase == 9) {       /* un câlin à l'Animone qui suit */
+            V.choix = 0; M.nlignes = 0;     /* un bébé d'une couleur neuve (couleurs.h) : la question de son nom prendrait le A du câlin */
             mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.suiv = v3(M.x, M.y, M.z + 1);
             NBRI = 0;               /* les points brillants changent chaque jour : l'un d'eux devant nous prendrait le A */
             int caches[MAX_PNJ], nc = 0;     /* de même le marchand ambulant ou un joueur de cartes du jour, posés tout près */

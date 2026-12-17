@@ -18,8 +18,10 @@
 </header>
 <div class="corps">
   <aside id="nav" class="nav">
-    <input id="nav_cherche" type="search" placeholder="Chercher un onglet…">
-    <div class="groupe"><button data-o="accueil">🏠 Accueil</button></div>
+    <button id="cherche_bouton" class="nav-cherche" title="Chercher un onglet, un Animone, une carte, une quête… (Ctrl+K)">🔍 Chercher… <kbd>Ctrl K</kbd></button>
+    <input id="nav_cherche" type="search" placeholder="Filtrer les onglets…">
+    <div class="groupe"><button data-o="accueil">🏠 Accueil</button><button data-o="aide">❓ Où faire quoi</button></div>
+    <div class="groupe" id="nav_recents" hidden></div>
     <div class="g-titre">Animones et combats</div>
     <div class="groupe">
       <button data-o="animones">Animones</button>
@@ -29,6 +31,7 @@
       <button data-o="types">Types</button>
       <button data-o="combat">Difficulté et météo</button>
       <button data-o="boutiques">Boutiques</button>
+      <button data-o="equilibre">⚖ Équilibre</button>
     </div>
     <div class="g-titre">Monde et aventure</div>
     <div class="groupe">
@@ -36,6 +39,7 @@
       <button data-o="habitants">🧑 Habitants (apparence)</button>
       <button data-o="monde">Carte du monde</button>
       <button data-o="quetes">Quêtes</button>
+      <button data-o="schema">🧭 Schéma des quêtes</button>
       <button data-o="badges">Arènes et badges</button>
       <button data-o="tutoriels">Tutoriels</button>
       <button data-o="guide">📗 Guide du joueur</button>
@@ -65,6 +69,15 @@
       <button data-o="progression">Saison, titres, NG+</button>
       <button data-o="vivant">Monde vivant</button>
     </div>
+    <div class="g-titre">Images et sons</div>
+    <div class="groupe">
+      <button data-o="theme">🎨 Thème des menus</button>
+      <button data-o="sons">🎵 Sons et musiques</button>
+    </div>
+    <div class="g-titre">Faire vivre le jeu</div>
+    <div class="groupe">
+      <button data-o="verifier">✔ Vérifier le contenu</button>
+    </div>
     <div class="g-titre">Joueurs (en direct)</div>
     <div class="groupe">
       <button data-o="parties">👪 Parties</button>
@@ -77,6 +90,8 @@
     <div class="g-titre">Avancé</div>
     <div class="groupe">
       <button data-o="fichiers">Tous les fichiers JSON</button>
+      <button data-o="historique">🕘 Historique des fichiers</button>
+      <button data-o="tests">🧪 Tests</button>
     </div>
   </aside>
   <main class="principal">
@@ -93,6 +108,12 @@
 <script src="/atelier/cartes.js"></script>
 <script src="/atelier/habitants.js"></script>
 <script src="/atelier/direct.js"></script>
+<script src="/atelier/outils.js"></script>
+<script src="/atelier/monde.js"></script>
+<script src="/atelier/calendrier.js"></script>
+<script src="/atelier/schema.js"></script>
+<script src="/atelier/equilibre.js"></script>
+<script src="/atelier/sons.js"></script>
 <script>demarrer();</script>
 </body>
 </html>

@@ -77,8 +77,10 @@ async function onglet(nom) {
   document.querySelectorAll('.nav button[data-o]').forEach(b => b.classList.toggle('actif', b.dataset.o === nom));
   $('nav').classList.remove('ouvert');
   const z = $('page'); z.innerHTML = '<p class="aide">Chargement…</p>';
-  try { z.innerHTML = ''; await PAGES[nom](z); }
-  catch (e) { if (e.message !== 'Connexion demandée.') z.innerHTML = '<div class="carte err">' + esc(e.message) + '</div>'; }
+  if (typeof apresOnglet === 'function') apresOnglet(nom);      // les onglets récents (outils.js)
+  const zz = el('div');      // une zone neuve par page : une page lente qui finit après un changement d'onglet n'écrit plus dans la suivante
+  try { z.innerHTML = ''; z.append(zz); await PAGES[nom](zz); }
+  catch (e) { if (e.message !== 'Connexion demandée.' && zz.isConnected) zz.innerHTML = '<div class="carte err">' + esc(e.message) + '</div>'; }
 }
 PAGES.accueil = async z => {
   z.append(el('h2', {class: 'titre'}, 'Atelier Animone 3D'),

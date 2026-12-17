@@ -102,6 +102,7 @@ async function pageListe(z, def) {
   const zl = el('div', {class: 'liste'}), zf = el('div', {class: 'carte'});
   const cherche = el('input', {type: 'search', placeholder: 'Chercher…', oninput: e => { filtre = e.target.value.toLowerCase(); dessinerListe(); }});
   const cle = def.cle || 'id';
+  { const h = decodeURIComponent(location.hash.split('/')[1] || ''), i = h ? racine().findIndex(x => String(x[cle]) === h) : -1; if (i >= 0) sel = i; }   // #onglet/<id> (recherche Ctrl+K)
   function dessinerListe() {
     const l = racine(); zl.innerHTML = '';
     l.forEach((x, i) => {

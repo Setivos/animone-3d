@@ -1252,6 +1252,27 @@ def apparence_couleurs(d):
         journal('Admin : couleurs des personnages changées')
         return {'ok': 1, 'version': r['version']}
 
+# ---------------------------------------------------------------- le Studio IA (page d'admin → Studio IA, demande de steve, 2026-12-17)
+def studio_liste():
+    """Ce qu'il faut pour écrire les prompts (studio3d.js) : les Animones, les décors et les meubles avec leurs formes ;
+    « glb » : le modèle importé (Blender ou une autre IA), s'il y en a un."""
+    ani = []
+    for i in _lj('animones/liste.json', []):
+        j = _lj('animones/%s.json' % i, None)
+        if not isinstance(j, dict):
+            continue
+        ani.append({'id': i, 'nom': j.get('nom', i), 'numero': j.get('numero', 0), 'types': j.get('types') or [], 'description': j.get('description', ''),
+                    'echelle': j.get('echelle', 1), 'squelette': j.get('squelette', ''), 'evolution': (j.get('evolution') or {}).get('vers', ''),
+                    'formes': j.get('modele') or [], 'glb': 'animones3d/%s.glb' % i if j.get('blender') else ''})
+    dec = []
+    for x in _lj('decors3d.json', {}).get('decors', []):
+        titre = x.get('titre') or x.get('nom', '')
+        dec.append({'id': x.get('nom', ''), 'nom': titre.replace(' (bâtiment)', ''), 'batiment': '(bâtiment)' in titre, 'formes': x.get('formes') or [], 'glb': x.get('glb', '')})
+    meu = [{'id': m.get('sorte', ''), 'nom': m.get('nom', ''), 'formes': m.get('formes') or [], 'glb': m.get('glb', '')} for m in _lj('meubles3d.json', {}).get('meubles', [])]
+    return {'animones': ani, 'decors': dec, 'meubles': meu, 'types': {t.get('id'): t.get('nom') for t in _lj('types.json', {}).get('types', [])},
+            'os': _gen_animone3d().FAMILLES}
+
+
 # ---------------------------------------------------------------- les décors 3D des cartes (page d'admin → Modèles 3D → Décors)
 # Arbres, rochers, lanternes… en formes simples dans contenu/decors3d.json (decorJSON de source/decors.h), comme les meubles.
 # Un décor = un nom (celui des cartes : « decor » de cartes/<id>.json), « tourner » / « varier » d'une case à l'autre.
@@ -1501,7 +1522,390 @@ def atelier_api(quoi, d):
         return carte_nouvelle(d)
     if quoi == 'animone_nouveau':
         return animone_nouveau(d)
+    if quoi == 'tout':             # le résumé du contenu (Équilibre, Carte du monde, Schéma des quêtes, recherche)
+        return atelier_tout()
+    if quoi == 'verifier':         # Vérifier le contenu (et ses corrections sûres)
+        if d.get('corriger'):
+            return atelier_corriger(str(d['corriger']))
+        return {'soucis': contenu_verifier()}
+    if quoi == 'afaire':           # le tableau de bord
+        return atelier_afaire()
+    if quoi == 'historiques':      # les derniers changements, tous fichiers confondus
+        return atelier_historiques()
+    if quoi == 'sons':             # musiques, bruitages et cris de l'atelier
+        return atelier_sons(d)
     raise MajErreur('introuvable')
+
+
+# ---------------------------------------------------------------- l'atelier 3D : ce que l'atelier d'Animone 2D avait en plus
+# (demande de steve, 2026-12-17 : « reprends les fonctions manquantes de l'atelier d'Animone 2D »)
+# Le résumé du contenu, la vérification (avec des corrections sûres), le tableau de bord « À faire », l'historique de tous
+# les fichiers et les sons. Pages : serveur/atelier3d/outils.js, monde.js, equilibre.js, sons.js.
+def _carte_ids():
+    return [c.get('id') if isinstance(c, dict) else c for c in (_lj('cartes/liste.json', []) or [])]
+
+
+def _objet_cle(v):
+    """« objet:3 » ou « objet » -> « objet » (rien pour un nombre ou un texte vide)"""
+    k = str(v or '').split(':')[0].strip()
+    return '' if not k or k.isdigit() else k
+
+
+def _liste_objets(txt):
+    """« a:1, b:2 » ou ["a:1", …] -> ["a", "b"]"""
+    l = txt if isinstance(txt, list) else str(txt or '').split(',')
+    return [k for k in (_objet_cle(x) for x in l) if k]
+
+
+def _equipe(txt):
+    out = []
+    for x in str(txt or '').split(','):
+        e, _, n = x.strip().partition(':')
+        if e.strip():
+            out.append({'espece': e.strip(), 'niveau': int(_nombre(n, 1, 100, 5)) if n.strip() else 5})
+    return out
+
+
+def _repl_liens(repl, qui, liens):
+    """qui pose quel drapeau, donne / finit quelle quête, dans les répliques d'un habitant (même format qu'Animone 2D)"""
+    if isinstance(repl, str):
+        try:
+            repl = json.loads(repl)
+        except ValueError:
+            repl = []
+    def actions(acts):
+        for a in acts or []:
+            if not isinstance(a, dict):
+                continue
+            t = a.get('type')
+            if t == 'drapeau' and a.get('drapeau'):
+                liens.append(dict(qui, sorte='drap', cle=a['drapeau']))
+            elif t == 'combat' and a.get('drapeau'):
+                liens.append(dict(qui, sorte='drap', cle=a['drapeau'], comment='en le battant'))
+            elif t == 'quete' and a.get('quete'):
+                liens.append(dict(qui, sorte='donne', cle=a['quete']))
+            elif t == 'finir' and a.get('quete'):
+                liens.append(dict(qui, sorte='finit', cle=a['quete']))
+    for r in repl if isinstance(repl, list) else []:
+        if isinstance(r, dict):
+            actions(r.get('actions'))
+            for rp in r.get('reponses') or []:
+                if isinstance(rp, dict):
+                    actions(rp.get('actions'))
+
+
+def _carte_resume(cid, j):
+    passages = [{'x': p.get('x', 0), 'y': p.get('y', 0), 'vers': p.get('carte', ''), 'vx': p.get('vx', 0), 'vy': p.get('vy', 0)}
+                for p in j.get('passages') or [] if isinstance(p, dict)]
+    dres, liens = [], []
+    for h in j.get('habitants') or []:
+        if not isinstance(h, dict):
+            continue
+        qui = {'nom': h.get('nom') or 'un habitant', 'carte': j.get('nom', cid)}
+        if h.get('dresseur') and h.get('equipe'):
+            dres.append({'nom': h.get('nom', 'Dresseur'), 'equipe': h.get('equipe', ''), 'revanche': h.get('revanche', '')})
+        if h.get('drapeau') and (h.get('dresseur') or h.get('interrupteur') or h.get('plaque') or h.get('gardien')):
+            liens.append(dict(qui, sorte='drap', cle=h['drapeau'], comment='en le battant' if h.get('dresseur') or h.get('gardien') else ''))
+        _repl_liens(h.get('repliques'), qui, liens)
+    return {'id': cid, 'nom': j.get('nom', cid), 'interieur': bool(j.get('interieur')), 'largeur': j.get('largeur', 0), 'hauteur': j.get('hauteur', 0),
+            'passages': passages, 'rencontres': [r for r in j.get('rencontres') or [] if isinstance(r, dict)], 'dresseurs': dres, 'liens': liens}
+
+
+def atelier_tout():
+    """Tout ce que les pages de calcul lisent d'un coup : Animones (sans leur modèle 3D), attaques, types, cartes résumées."""
+    anim = []
+    for i in _lj('animones/liste.json', []) or []:
+        j = _lj('animones/%s.json' % i, None)
+        if isinstance(j, dict):
+            anim.append({k: j.get(k) for k in ('id', 'nom', 'numero', 'types', 'stats', 'talent', 'attaques', 'evolution', 'evolutions', 'capture')})
+    t = _lj('types.json', {}) or {}
+    return {'animones': anim, 'attaques': _lj('attaques.json', []) or [], 'types': t.get('types', []), 'table': t.get('table', {}),
+            'objets': (_lj('objets.json', {}) or {}).get('objets', []), 'quetes': (_lj('quetes.json', {}) or {}).get('quetes', []),
+            'jeu': _lj('jeu.json', {}) or {}, 'badges': (_lj('badges.json', {}) or {}).get('badges', []), 'monde': _lj('monde.json', {}) or {},
+            'cartes': [_carte_resume(c, _lj('cartes/%s.json' % c, {}) or {}) for c in _carte_ids()]}
+
+
+def contenu_verifier():
+    """Les soucis du contenu (comme « Vérifier le contenu » d'Animone 2D, pour les fichiers de la 3D) :
+    {grave, texte, onglet, corriger?, correction?} ; « corriger » = une correction sûre (atelier_corriger)."""
+    s = []
+    def souci(grave, texte, onglet, corriger='', correction=''):
+        x = {'grave': grave, 'texte': texte, 'onglet': onglet}
+        if corriger:
+            x['corriger'], x['correction'] = corriger, correction
+        s.append(x)
+    for rel in fichiers():
+        if rel.endswith('.json') and rel != 'manifest.json':
+            try:
+                with open(os.path.join(RACINE, *rel.split('/')), encoding='utf-8') as f:
+                    json.load(f)
+            except (OSError, ValueError) as e:
+                souci(1, "%s : ce n'est pas du JSON valide (%s)." % (rel, str(e)[:80]), 'fichiers')
+    T = _lj('types.json', {}) or {}
+    types = {x.get('id') if isinstance(x, dict) else x for x in T.get('types', [])}
+    attaques = {a.get('id') for a in _lj('attaques.json', []) or [] if isinstance(a, dict)}
+    objets = {o.get('id') for o in (_lj('objets.json', {}) or {}).get('objets', [])}
+    quetes = (_lj('quetes.json', {}) or {}).get('quetes', [])
+    qids = {q.get('id') for q in quetes}
+    liste_a = _lj('animones/liste.json', []) or []
+    anim = {}
+    for i in liste_a:
+        j = _lj('animones/%s.json' % i, None)
+        if j is None:
+            souci(1, "Animones : « %s » est dans la liste, mais son fichier animones/%s.json manque." % (i, i), 'animones')
+        else:
+            anim[i] = j
+    especes = set(anim)
+    for a in _lj('attaques.json', []) or []:
+        if isinstance(a, dict) and a.get('type') not in types:
+            souci(1, "Attaque « %s » : le type « %s » n'existe pas." % (a.get('nom', a.get('id')), a.get('type')), 'attaques')
+    for i, j in anim.items():
+        nom = j.get('nom', i)
+        for t in j.get('types') or []:
+            if t not in types:
+                souci(1, "Animone %s : le type « %s » n'existe pas." % (nom, t), 'animones')
+        for a in j.get('attaques') or []:
+            if isinstance(a, dict) and a.get('id') not in attaques:
+                souci(1, "Animone %s : l'attaque « %s » n'existe pas." % (nom, a.get('id')), 'animones')
+        ev = j.get('evolution')
+        if isinstance(ev, dict) and ev.get('vers') and ev['vers'] not in especes:
+            souci(1, "Animone %s : il évolue en « %s », qui n'existe pas." % (nom, ev['vers']), 'animones')
+        if not any(isinstance(a, dict) and (a.get('niveau') or 0) <= 1 for a in j.get('attaques') or []):
+            souci(0, "Animone %s : il ne connaît aucune attaque au niveau 1." % nom, 'animones')
+        if not os.path.exists(os.path.join(RACINE, 'animones3d', i + '.glb')):
+            souci(0, "Animone %s : pas de modèle 3D (.glb) : le jeu le dessine avec ses formes simples." % nom, 'modeles')
+    # les cartes
+    cids = _carte_ids(); cartes = {}
+    for c in cids:
+        j = _lj('cartes/%s.json' % c, None)
+        if j is None:
+            souci(1, "Cartes : « %s » est dans cartes/liste.json, mais son fichier manque." % c, 'cartes', 'liste:' + c, 'La retirer de la liste des cartes')
+        else:
+            cartes[c] = j
+    for c, j in cartes.items():
+        nom = j.get('nom', c); L, H = j.get('largeur', 0), j.get('hauteur', 0)
+        for p in j.get('passages') or []:
+            if not isinstance(p, dict):
+                continue
+            v = p.get('carte', '')
+            if v.startswith('tour-etage-'):       # les étages de la tour sont écrits par le jeu (tour.h)
+                continue
+            if v not in cartes:
+                souci(1, "Carte %s : le passage en (%s, %s) mène à « %s », qui n'existe pas." % (nom, p.get('x'), p.get('y'), v), 'cartes')
+                continue
+            if not (0 <= p.get('x', -1) < L and 0 <= p.get('y', -1) < H):
+                souci(1, "Carte %s : le passage vers %s est hors de la carte (%s, %s)." % (nom, cartes[v].get('nom', v), p.get('x'), p.get('y')), 'cartes')
+            vx, vy, w = p.get('vx', 0), p.get('vy', 0), cartes[v]
+            if vx >= 0 and not (0 <= vx < w.get('largeur', 0) and 0 <= vy < w.get('hauteur', 0)):
+                souci(1, "Carte %s : le passage vers %s arrive hors de la carte (%s, %s)." % (nom, w.get('nom', v), vx, vy), 'cartes')
+        for r in j.get('rencontres') or []:
+            if isinstance(r, dict) and r.get('animone') not in especes:
+                souci(1, "Carte %s : la rencontre « %s » n'est pas un Animone." % (nom, r.get('animone')), 'cartes',
+                      'renc:%s:%s' % (c, r.get('animone')), 'Retirer cette rencontre de la carte')
+        for e in j.get('promeneurs') or []:
+            if e not in especes:
+                souci(0, "Carte %s : le promeneur « %s » n'est pas un Animone." % (nom, e), 'cartes')
+        for h in j.get('habitants') or []:
+            if not isinstance(h, dict):
+                continue
+            qui = '%s (%s)' % (h.get('nom', 'un habitant'), nom)
+            for m in _equipe(h.get('equipe')) + _equipe(h.get('revanche')):
+                if m['espece'] not in especes:
+                    souci(1, "Dresseur %s : « %s » n'est pas un Animone." % (qui, m['espece']), 'cartes')
+            if h.get('animone') and isinstance(h['animone'], str) and _objet_cle(h['animone']) not in especes:
+                souci(1, "%s : l'Animone « %s » n'existe pas." % (qui, h['animone']), 'cartes')
+            for k in ('donne', 'coffre', 'arbuste', 'objet'):
+                o = h.get(k)
+                if isinstance(o, str) and _objet_cle(o) and _objet_cle(o) not in objets and _objet_cle(o) != 'argent':
+                    souci(0, "%s : « %s » (%s) n'est pas un objet connu." % (qui, o, k), 'cartes')
+            repl = h.get('repliques')
+            if isinstance(repl, str):
+                try:
+                    repl = json.loads(repl)
+                except ValueError:
+                    souci(1, "%s : ses répliques ne sont pas du JSON valide." % qui, 'cartes'); repl = []
+            acts = []
+            for r in repl if isinstance(repl, list) else []:
+                if isinstance(r, dict):
+                    acts += r.get('actions') or []
+                    for rp in r.get('reponses') or []:
+                        if isinstance(rp, dict):
+                            acts += rp.get('actions') or []
+                    si = r.get('si')
+                    if isinstance(si, dict) and si.get('type') == 'quete' and si.get('quete') not in qids:
+                        souci(1, "%s : une réplique attend la quête « %s », qui n'existe pas." % (qui, si.get('quete')), 'cartes')
+            for a in acts:
+                if isinstance(a, dict) and a.get('type') in ('quete', 'finir') and a.get('quete') not in qids:
+                    souci(1, "%s : sa réplique parle de la quête « %s », qui n'existe pas." % (qui, a.get('quete')), 'cartes')
+                if isinstance(a, dict) and a.get('type') == 'donner' and _objet_cle(a.get('objet')) and _objet_cle(a.get('objet')) not in objets:
+                    souci(1, "%s : il donne « %s », qui n'est pas un objet." % (qui, a.get('objet')), 'cartes')
+    # qui pose les drapeaux des quêtes, qui les donne
+    liens = []
+    for c, j in cartes.items():
+        liens += _carte_resume(c, j)['liens']
+    poses = {l['cle'] for l in liens if l['sorte'] == 'drap'}; donnees = {l['cle'] for l in liens if l['sorte'] == 'donne'}
+    for q in quetes:
+        nom = q.get('nom', q.get('id')); manque = []
+        for e in (q.get('etapes') or [q.get('objectif') or {}]):
+            t = e.get('type', 'drapeau')
+            if t == 'objet' and e.get('objet') not in objets:
+                souci(1, "Quête %s : l'objet à rapporter « %s » n'existe pas." % (nom, e.get('objet')), 'quetes')
+            elif t == 'attraper' and e.get('espece') not in especes:
+                souci(1, "Quête %s : l'Animone à attraper « %s » n'existe pas." % (nom, e.get('espece')), 'quetes')
+            elif t == 'drapeau' and e.get('drapeau') and e['drapeau'] not in poses:
+                manque.append(e['drapeau'])
+        if manque:
+            souci(0, "Quête %s : personne ne pose %s (habitant, dresseur, levier…) : à voir dans le schéma des quêtes." % (
+                nom, ('le drapeau « %s »' % manque[0]) if len(manque) == 1 else '%d de ses drapeaux (%s…)' % (len(manque), ', '.join(manque[:3]))), 'schema')
+        ro = _objet_cle((q.get('recompense') or {}).get('objet'))
+        if ro and ro not in objets:
+            souci(1, "Quête %s : la récompense « %s » n'est pas un objet." % (nom, ro), 'quetes')
+        if q.get('apres') and q['apres'] not in qids:
+            souci(1, "Quête %s : elle vient après « %s », qui n'existe pas." % (nom, q['apres']), 'quetes')
+        if q.get('id') not in donnees and not q.get('auto'):
+            souci(0, "Quête %s : aucun habitant ne la donne (action « quete » d'une réplique)." % nom, 'schema')
+    # la carte du monde, le départ, les autres fichiers
+    mo = _lj('monde.json', {}) or {}
+    for z in mo.get('zones', []):
+        c = z.get('carte', '')
+        if c not in cartes:
+            souci(1 if not z.get('parent') else 0, "Carte du monde : la zone « %s » n'a pas de carte." % c, 'monde', 'zone:' + c, 'Retirer la zone de la carte du monde')
+        if z.get('parent') and z['parent'] not in cartes:
+            souci(0, "Carte du monde : la zone « %s » est rangée dans « %s », qui n'existe pas." % (c, z['parent']), 'monde')
+    dehors = [c for c, j in cartes.items() if not j.get('interieur')]
+    sans = [c for c in dehors if not any(z.get('carte') == c for z in mo.get('zones', []))]
+    if sans:
+        souci(0, "Carte du monde : %d carte(s) dehors n'y sont pas (%s)." % (len(sans), ', '.join(sans[:6])), 'monde')
+    dep = (_lj('jeu.json', {}) or {}).get('depart', {})
+    if dep.get('carte') and dep['carte'] not in cartes:
+        souci(1, "Départ : la carte « %s » n'existe pas." % dep['carte'], 'jeu')
+    for e in dep.get('animones', []):
+        if e not in especes:
+            souci(1, "Départ : l'Animone « %s » n'existe pas." % e, 'jeu')
+    for p in (_lj('production.json', {}) or {}).get('producteurs', []):
+        if p.get('espece') not in especes:
+            souci(0, "Ranch : « %s » n'est pas un Animone." % p.get('espece'), 'production')
+        if _objet_cle(p.get('donne')) not in objets:
+            souci(1, "Ranch : %s produit « %s », qui n'est pas un objet." % (p.get('espece'), p.get('donne')), 'production')
+    for r in (_lj('recettes.json', {}) or {}).get('recettes', []):
+        for o in _liste_objets(r.get('ingredients')) + _liste_objets(r.get('donne')):
+            if o not in objets:
+                souci(1, "Recette %s : « %s » n'est pas un objet." % (r.get('id'), o), 'recettes')
+    for p in (_lj('jardin.json', {}) or {}).get('plantes', []):
+        for k in ('graine', 'recolte'):
+            if p.get(k) and p[k] not in objets:
+                souci(1, "Jardin %s : %s « %s » n'est pas un objet." % (p.get('nom', p.get('id')), k, p[k]), 'jardin')
+    for b in (_lj('boutiques.json', {}) or {}).get('parBadges', []):
+        for o in _liste_objets(b.get('objets')):
+            if o not in objets:
+                souci(1, "Boutiques (%s badge(s)) : « %s » n'est pas un objet." % (b.get('badges'), o), 'boutiques')
+    return sorted(s, key=lambda x: -x['grave'])
+
+
+def atelier_corriger(k):
+    """Une correction sûre proposée par contenu_verifier."""
+    if k.startswith('zone:'):
+        l = atelier_lire('monde.json'); m = l['donnees']
+        m['zones'] = [z for z in m.get('zones', []) if z.get('carte') != k[5:]]
+        atelier_ecrire('monde.json', m, l['version'], '− zone %s (Vérifier)' % k[5:])
+        return {'ok': 1, 'message': 'Zone retirée de la carte du monde.'}
+    if k.startswith('liste:'):
+        l = atelier_lire('cartes/liste.json')
+        atelier_ecrire('cartes/liste.json', [c for c in l['donnees'] if (c.get('id') if isinstance(c, dict) else c) != k[6:]], l['version'], '− %s (Vérifier)' % k[6:])
+        return {'ok': 1, 'message': 'Carte retirée de la liste.'}
+    if k.startswith('renc:'):
+        _, c, e = k.split(':', 2)
+        l = atelier_lire('cartes/%s.json' % c); m = l['donnees']
+        m['rencontres'] = [r for r in m.get('rencontres') or [] if r.get('animone') != e]
+        atelier_ecrire('cartes/%s.json' % c, m, l['version'], '− rencontre %s (Vérifier)' % e)
+        return {'ok': 1, 'message': 'Rencontre retirée.'}
+    raise MajErreur('Correction inconnue.')
+
+
+def atelier_afaire():
+    """Le tableau de bord : ce qui attend (soucis graves, plantages récents, nouvelle Release)."""
+    l = []
+    graves = [x for x in contenu_verifier() if x['grave']]
+    if graves:
+        l.append({'texte': '%d souci(s) dans le contenu, dont : %s' % (len(graves), graves[0]['texte']), 'onglet': 'verifier', 'bouton': 'Vérifier'})
+    with _jeu_verrou:
+        pl = [p for p in sante_etat().get('plantages', []) if p.get('t', 0) > time.time() - 7 * 86400]
+    if pl:
+        l.append({'texte': '%d plantage(s) du jeu ces 7 derniers jours.' % len(pl), 'onglet': 'sante', 'bouton': 'Voir'})
+    r = maj_reglages(); der = _maj.get('derniere') or {}
+    if der.get('n', 0) > r.get('installee', 0):
+        l.append({'texte': 'Une nouvelle Release est prête : %s.' % der.get('tag', ''), 'onglet': 'maj', 'bouton': 'Mettre à jour'})
+    return {'afaire': l}
+
+
+def atelier_historiques():
+    """Les 150 derniers changements de l'atelier et de l'admin (fichiers gardés dans donnees/historique/)."""
+    base = os.path.join(DONNEES, 'historique'); l = []
+    for d, _, noms in os.walk(base):
+        rel = os.path.relpath(d, base).replace(os.sep, '/')
+        if rel.startswith('parties'):
+            continue
+        for n in noms:
+            if re.fullmatch(r'\d{10,16}\.json', n):
+                l.append({'chemin': rel, 'id': n[:-5], 't': int(n[:-5]) // 1000, 'taille': os.path.getsize(os.path.join(d, n))})
+    l.sort(key=lambda x: -int(x['id']))
+    return {'versions': l[:150], 'journal': [{'t': t, 'm': m} for t, m in list(_journal)[-150:]][::-1]}
+
+
+# les moments de la musique et les bruitages que le jeu sait remplacer (source/audio.h : sonsCharger, SONS_NOMS)
+EMPLACEMENTS_MUSIQUE = {'titre': "L'écran titre", 'village': 'Les villages', 'route': 'Les routes', 'bois': 'Les bois et les grottes',
+                        'combat': 'Les combats', 'victoire': 'La victoire et la capture', 'nuit': 'La nuit (dehors)',
+                        'brume': 'Les routes des Terres de Brumefer', 'archipel': "Les routes et les plages de l'Archipel"}
+BRUITAGES = {'ok': 'Valider', 'retour': 'Retour', 'deplacer': 'Se déplacer dans un menu', 'texte': 'Les lettres qui défilent',
+             'coup': 'Un coup en combat', 'rate': 'Une attaque ratée', 'stat': 'Une statistique qui change', 'soin': 'Un soin',
+             'ko': 'Un K.O.', 'lancer': 'Lancer une Bulle', 'bulle': 'La Bulle qui bouge', 'pop': 'La Bulle qui éclate',
+             'capture': 'Une capture', 'niveau': 'Un niveau gagné', 'evolution': 'Une évolution', 'herbe': 'Marcher dans les herbes',
+             'rencontre': 'Une rencontre', 'porte': 'Une porte', 'objet': 'Un objet reçu', 'fuite': 'La fuite',
+             'duel-poser': 'Duel : poser une carte', 'duel-pioche': 'Duel : piocher', 'duel-attaque': 'Duel : une attaque',
+             'duel-super': 'Duel : super efficace', 'duel-sort': 'Duel : un sort', 'duel-victoire': 'Duel : victoire',
+             'duel-defaite': 'Duel : défaite', 'duel-booster': 'Duel : ouvrir un booster', 'duel-rare': 'Duel : une carte rare',
+             'duel-brillante': 'Duel : une carte brillante', 'duel-ouvrir': 'Duel : déchirer le sachet', 'duel-classeur': 'Duel : une édition complète',
+             'pas': 'Les pas', 'eau': "Nager (l'eau qui clapote)", 'coffre': 'Ouvrir un coffre', 'menu': 'Ouvrir le menu',
+             'achat': 'Acheter en boutique', 'quete': 'Une quête réussie', 'succes': 'Une médaille gagnée'}
+MAX_SON = 6 * 1024 * 1024
+
+
+def atelier_sons(d):
+    """Les sons de l'atelier : liste, envoi (data: URL, .ogg ou .wav), suppression."""
+    a = d.get('action', '')
+    if a == 'envoyer':
+        dossier = {'musiques': 'musiques', 'sons': 'sons', 'cris': 'sons/cris'}.get(d.get('dossier'))
+        nom = str(d.get('nom', '')).strip().lower()
+        if not dossier or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,40}', nom):
+            raise MajErreur('Nom de son invalide (lettres sans accent, chiffres, tirets).')
+        if dossier == 'sons' and nom not in BRUITAGES:
+            raise MajErreur('Ce bruitage n\'existe pas dans le jeu.')
+        try:
+            data = base64.b64decode(str(d.get('data', '')).split(',', 1)[1])
+        except (IndexError, ValueError):
+            raise MajErreur('Fichier illisible.')
+        if len(data) > MAX_SON:
+            raise MajErreur('Trop gros : 6 Mo au plus.')
+        ext = '.ogg' if data[:4] == b'OggS' else '.wav' if data[:4] == b'RIFF' else ''
+        if not ext or (dossier == 'musiques' and ext != '.ogg'):
+            raise MajErreur('Il faut un fichier Ogg Vorbis (.ogg)' + ('' if dossier == 'musiques' else ' ou WAV') + '.')
+        for autre in ('.ogg', '.wav'):          # un seul fichier par son (le jeu prend le .ogg d'abord)
+            p = os.path.join(RACINE, *dossier.split('/'), nom + autre)
+            if autre != ext and os.path.exists(p):
+                os.remove(p)
+        contenu_envoyer('%s/%s%s' % (dossier, nom, ext), data)
+        return {'ok': 1}
+    if a == 'supprimer':
+        rel = str(d.get('chemin', ''))
+        if not re.fullmatch(r'(musiques|sons|sons/cris)/[a-z0-9][a-z0-9-]{0,40}\.(ogg|wav)', rel):
+            raise MajErreur('Chemin de son invalide.')
+        contenu_supprimer(rel); return {'ok': 1}
+    fs = fichiers()
+    return {'musiques': sorted(r[9:-4] for r in fs if re.fullmatch(r'musiques/[^/]+\.ogg', r)),
+            'sons': sorted(r[5:] for r in fs if re.fullmatch(r'sons/[^/]+\.(ogg|wav)', r)),
+            'cris': sorted(r[10:] for r in fs if re.fullmatch(r'sons/cris/[^/]+\.(ogg|wav)', r)),
+            'emplacements': EMPLACEMENTS_MUSIQUE, 'bruitages': BRUITAGES,
+            'choix': (_lj('jeu.json', {}) or {}).get('musiques', {})}
 
 
 # Les habitants des cartes (pas les panneaux, coffres, objets…), pour la page Habitants de l'atelier : leur apparence est dans
@@ -4093,7 +4497,8 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js', '/admin/textures3d.js', '/admin/peindre3d.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
+        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js', '/admin/textures3d.js', '/admin/peindre3d.js',
+                      '/admin/studio3d.js', '/admin/studio3d_idees.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')
@@ -4192,6 +4597,8 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(atelier_api(quoi[8:], d))
             if quoi == 'modeles':                    # l'éditeur des modèles 3D
                 return self._json({'animones': modeles_liste(), 'formes': MOD_FORMES, 'os': MOD_OS, 'familles': MOD_FAMILLES})
+            if quoi == 'studio':                     # le Studio IA : des prompts pour d'autres IA
+                return self._json(studio_liste())
             if quoi == 'modele':
                 return self._json(modele_lire(d.get('id')))
             if quoi == 'modele_ecrire':

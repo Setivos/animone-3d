@@ -16,7 +16,6 @@ const LISTES = {
   missions: {titre: 'Missions', fichier: 'missions.json', liste: 'missions', resume: x => x.texte || x.id, aide: '{n} dans le texte = le nombre tiré entre min et max.'},
   succes: {titre: 'Médailles', fichier: 'succes.json', liste: 'succes', aide: '« sorte » : le compteur suivi ; « but » : le nombre à atteindre.'},
   fetes: {titre: 'Fêtes', fichier: 'fetes.json', liste: 'fetes', aide: 'Dates (mois-jour), multiplicateurs d\'XP et d\'argent, Animones plus fréquents pendant la fête.'},
-  calendrier: {titre: 'Calendrier', fichier: 'calendrier.json', liste: 'evenements', aide: 'Les événements datés (mois-jour) : week-ends d\'XP, de brillants, de raid…'},
   competences: {titre: 'Compétences', fichier: 'competences.json', liste: 'competences'},
   jardin: {titre: 'Jardin', fichier: 'jardin.json', liste: 'plantes', pastille: x => el('span', {class: 'pastille', style: 'background:' + x.couleur}), aide: 'Graine, récolte, durée en minutes, saisons.'},
   recettes: {titre: 'Cuisine et établi', fichier: 'recettes.json', liste: 'recettes', resume: x => x.donne || x.id, aide: 'Ingrédients et ce que ça donne : « objet:nombre », séparés par des virgules.'},
@@ -29,14 +28,13 @@ const LISTES = {
 const FICHIERS = {
   combat: {titre: 'Difficulté et météo des combats', fichier: 'combat.json'},
   boutiques: {titre: 'Boutiques', fichier: 'boutiques.json', aide: 'Ce que vendent les boutiques selon les badges, la Boutique des Exploits (Jetons d\'Exploit) et le marchand ambulant.'},
-  monde: {titre: 'Carte du monde', fichier: 'monde.json', aide: 'Régions, zones (place de chaque carte sur la carte du monde) et voyage rapide.'},
   jeu: {titre: 'Départ et règles', fichier: 'jeu.json', aide: 'Le début de la partie, les déplacements, le joueur, les musiques.'},
   village: {titre: 'Village des Joueurs', fichier: 'village.json'},
   collections: {titre: 'Collections', fichier: 'collections.json'},
   maison: {titre: 'Maison', fichier: 'maison.json', aide: 'Façades, sols et murs proposés pour décorer.'},
   couleurs: {titre: 'Couleurs (élevage)', fichier: 'couleurs.json'},
   duelligue: {titre: 'Ligue et draft du Duel', fichier: 'duel-ligue.json'},
-  raid: {titre: 'Raid', fichier: 'raid.json', aide: 'L\'Animone géant du week-end : espèce, niveau, PV, jours (0 = dimanche), récompense.'},
+  raid: {titre: 'Raid', fichier: 'raid.json', aide: 'L\'Animone géant du week-end : espèce, niveau, PV, jours (0 = lundi … 6 = dimanche ; aussi dans le 📅 Calendrier), récompense.'},
   progression: {titre: 'Saison, titres, Nouvelle partie+', fichier: 'progression.json'},
   vivant: {titre: 'Monde vivant', fichier: 'vivant.json', aide: 'Caractères, rubans, évolutions par embranchement, éveil, météo, apprivoisement, styles de combat.'},
 };

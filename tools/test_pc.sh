@@ -13,6 +13,8 @@ gcc -O2 -g -Wall -Wno-unused-function -Wno-misleading-indentation -Wno-format-tr
 echo "compilé : build-pc/animone3d"
 [ -z "$1" ] && exec ./build-pc/animone3d
 [ "$1" = compiler ] && exit 0
+# sans le son : dans WSL, la musique des tests sortait sur les haut-parleurs du PC (ANIMONE3D_SON=1 pour l'entendre)
+[ -n "$ANIMONE3D_SON" ] || export SDL_AUDIODRIVER=dummy
 rm -rf /tmp/animone3d; mkdir -p /tmp/animone3d
 # une date fixe pour le scénario (sans fête ni événement du calendrier : une fête change les cartes et les répliques) ;
 # ANIMONE_DATE=… tools/test_pc.sh base pour essayer un autre jour

@@ -78,6 +78,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   variante, le modèle de base teinté) ou d'un décor (nom libre ; chaque case en prend un au hasard, base comprise). Jeu : `varianteDe`,
   `MEUBLE_VARIANTE` (decors.h), `meubleAVariante` / `meubleMesh(sorte, style)` (maison.h) ; admin : liste `mb-var` de meubles3d.js
   (`MB.modeles`, `mbVarAller`), `variantes_propres` de serveur3d.py. Étape 74 du scénario (capture `80-variantes`).
+- Studio IA (demande de steve, 2026-12-17 ; onglet de `/admin`) : `serveur/studio3d.js` (prompts pour d'autres IA : `ST_CIBLES`, `stPrompt`, depuis
+  `/api/admin/studio` = `studio_liste`) et `serveur/studio3d_idees.js` (décors au hasard : `ST_AMB` x `ST_SORTES` x `ST_PLUS`, `stInventer(graine)`).
+  Une nouvelle sorte ou ambiance s'ajoute dans ces tables. Essai : `tools/test_studio.js`. Nouveau .js d'admin : serveur3d.py, admin.html, build.yml et fabriquer.sh.
 - Peindre sur les modèles (demande de steve, 2026-12-15) : `serveur/peindre3d.js` (bouton « Peindre sur le modèle » des 4 éditeurs) déplie
   le modèle (`peintDeplier` : une place par face dans une image 256², rangée une fois pour toutes dans `"ilots"` de chaque forme) et peint
   dessus en 3D ; image dans `contenu/peintures/<nom>.png` (« peinture » de la forme). Les îlots d'une forme : `cIlot(k, bornes u, v)` dans
@@ -103,6 +106,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   notée, toute la case bloque. `"traversable"` : sur le modèle (decors3d.json, admin) ou sur l'objet de la carte (atelier) ;
   `colNoterSommets` pour un modèle fait de sommets (.glb).
   Étape 69 du scénario.
+- Atelier, repris d'Animone 2D (steve, 2026-12-17) : `serveur/atelier3d/outils.js` (Ctrl+K, récents, Où faire quoi, À faire, Vérifier,
+  Historique, Tests, Thème), `monde.js`, `calendrier.js`, `schema.js`, `equilibre.js`, `sons.js` ; serveur : `atelier_tout`, `contenu_verifier`
+  (+ `atelier_corriger`), `atelier_afaire`, `atelier_historiques`, `atelier_sons` (`BRUITAGES` / `EMPLACEMENTS_MUSIQUE` = `SONS_NOMS` / `MOM` d'audio.h).
+  Chaque page a sa zone (`onglet` de commun.js) ; `#onglet/<id>` choisit la fiche (`pageListe`). Essai : `python3 tools/test_atelier.py`.
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).
   `sauvegarder()` envoie au NAS quand `EN_LIGNE`. Scénario `tools/test_pc.sh enligne` (faux joueur `tools/faux_joueur.py`, et une
@@ -222,7 +229,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
-- Chaque push sur `main` lance les tests, compile le .nro et l'APK et crée une Release `v0.1.<n>`.
+- Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).
+  `tools\fabriquer.bat installer|tests|nro|apk|nas|tout` (WSL Ubuntu-24.04 en root : `tools/installer_outils.sh`, `tools/fabriquer.sh` ; sortie `dist/v0.1.<n>/`).
+- Releases (steve, 2026-12-17) : `tools\fabriquer.bat publier` (tests, .nro, APK, zip du NAS, puis `gh release create v0.1.<n>` avec `tools/notes_release.md`) ;
+  un push sur `main` ne lance plus rien. Le NAS s'installe tout seul la dernière Release : ne publier que si les tests passent.
 - L'APK est signée avec `android/debug.keystore` (clé de test, mot de passe « android ») pour s'installer par-dessus l'ancienne.
 
 ## Après une modification

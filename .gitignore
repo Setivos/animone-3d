@@ -12,3 +12,5 @@ serveur/admin.json
 serveur/maj.json
 serveur/release.zip
 serveur/donnees/
+dist/
+.idea/

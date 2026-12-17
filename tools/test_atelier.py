@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Essai des pages de l'atelier 3D reprises d'Animone 2D (serveur3d.py : atelier/tout, verifier, afaire, historiques, sons).
+
+    python3 tools/test_atelier.py
+
+Lance un serveur sur une copie du contenu (dossier temporaire), se connecte, appelle chaque route, vérifie qu'aucun souci
+grave n'est trouvé dans le contenu du dépôt, enregistre un fichier (historique), envoie puis retire un bruitage,
+et vérifie que les pages de l'atelier sont servies. Finit par « 0 erreur(s) » si tout va bien."""
+import http.cookiejar, json, urllib.error, os, shutil, struct, subprocess, sys, tempfile, time, urllib.request, base64
+
+ICI = os.path.dirname(os.path.abspath(__file__)); DEPOT = os.path.dirname(ICI)
+PORT = 8898
+erreurs = 0
+
+
+def verif(ok, quoi):
+    global erreurs
+    print(('ok    ' if ok else 'ECHEC ') + quoi, flush=True)
+    erreurs += 0 if ok else 1
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix='atelier3d-')
+    shutil.copytree(os.path.join(DEPOT, 'serveur'), os.path.join(tmp, 'serveur'), ignore=shutil.ignore_patterns('__pycache__', 'donnees', 'admin.json'))
+    shutil.copytree(os.path.join(DEPOT, 'contenu'), os.path.join(tmp, 'contenu'))
+    shutil.copy(os.path.join(DEPOT, 'tools', 'gen_animone3d.py'), os.path.join(tmp, 'serveur'))     # à côté du serveur, comme dans le paquet du NAS
+    env = dict(os.environ, PYTHONIOENCODING='utf-8', ANIMONE3D_DONNEES=os.path.join(tmp, 'donnees'))
+    srv = subprocess.Popen([sys.executable, 'serveur3d.py', '../contenu', str(PORT)], cwd=os.path.join(tmp, 'serveur'), env=env,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    base = 'http://127.0.0.1:%d' % PORT
+
+    def api(quoi, d=None):
+        r = op.open(urllib.request.Request(base + '/api/admin/' + quoi, data=json.dumps(d or {}).encode(), method='POST'), timeout=60)
+        return json.loads(r.read().decode('utf-8'))
+    try:
+        for _ in range(50):
+            try:
+                op.open(base + '/atelier/', timeout=2); break
+            except OSError:
+                time.sleep(0.2)
+        api('motdepasse', {'mdp': 'essai-atelier'})
+        t = api('atelier/tout')
+        verif(len(t['animones']) > 400 and len(t['cartes']) > 50, 'atelier/tout : %d Animones, %d cartes' % (len(t['animones']), len(t['cartes'])))
+        verif(all('modele' not in a for a in t['animones']), 'atelier/tout : sans les modèles 3D')
+        verif(sum(len(c['liens']) for c in t['cartes']) > 20, 'atelier/tout : qui pose les drapeaux et donne les quêtes')
+        v = api('atelier/verifier')['soucis']; g = [x['texte'] for x in v if x['grave']]
+        verif(not g, 'Vérifier : aucun souci grave' + ('' if not g else ' (%s)' % ' ; '.join(g[:3])))
+        verif('afaire' in api('atelier/afaire'), 'À faire')
+        # un enregistrement, puis l'historique
+        l = api('atelier/lire', {'chemin': 'theme.json'}); l['donnees']['coins'] = 0.9
+        api('atelier/ecrire', {'chemin': 'theme.json', 'donnees': l['donnees'], 'version': l['version']})
+        h = api('atelier/historiques')
+        verif([x['chemin'] for x in h['versions']] == ['theme.json'] and any('theme.json' in j['m'] for j in h['journal']), 'Historique des fichiers et journal')
+        r = api('atelier/restaurer', {'chemin': 'theme.json', 'id': h['versions'][0]['id']})
+        verif(api('atelier/lire', {'chemin': 'theme.json'})['donnees'].get('coins') == 0.4 and r.get('ok'), 'Remettre une version')
+        # une correction sûre : une zone sans carte sur la carte du monde
+        m = api('atelier/lire', {'chemin': 'monde.json'}); m['donnees']['zones'].append({'carte': 'carte-fantome', 'x': 0, 'y': 0, 'icone': 'route'})
+        api('atelier/ecrire', {'chemin': 'monde.json', 'donnees': m['donnees'], 'version': m['version']})
+        s = [x for x in api('atelier/verifier')['soucis'] if x.get('corriger') == 'zone:carte-fantome']
+        verif(len(s) == 1, 'Vérifier trouve la zone sans carte')
+        api('atelier/verifier', {'corriger': 'zone:carte-fantome'})
+        verif(not any(z['carte'] == 'carte-fantome' for z in api('atelier/lire', {'chemin': 'monde.json'})['donnees']['zones']), 'Corriger : zone retirée')
+        # un bruitage : envoyer, lister, retirer
+        n = 2205
+        wav = b'RIFF' + struct.pack('<I', 36 + n * 2) + b'WAVEfmt ' + struct.pack('<IHHIIHH', 16, 1, 1, 22050, 44100, 2, 16) + b'data' + struct.pack('<I', n * 2) + b'\0' * (n * 2)
+        api('atelier/sons', {'action': 'envoyer', 'dossier': 'sons', 'nom': 'ok', 'data': 'data:audio/wav;base64,' + base64.b64encode(wav).decode()})
+        verif('ok.wav' in api('atelier/sons')['sons'] and op.open(base + '/sons/ok.wav').status == 200, 'Sons : bruitage envoyé et servi')
+        api('atelier/sons', {'action': 'supprimer', 'chemin': 'sons/ok.wav'})
+        verif('ok.wav' not in api('atelier/sons')['sons'], 'Sons : bruitage retiré')
+        try:
+            api('atelier/sons', {'action': 'envoyer', 'dossier': 'sons', 'nom': 'inconnu', 'data': 'data:audio/wav;base64,' + base64.b64encode(wav).decode()})
+            verif(False, 'Sons : un bruitage inconnu est refusé')
+        except urllib.error.HTTPError:
+            verif(True, 'Sons : un bruitage inconnu est refusé')
+        # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
+        st = api('studio')
+        verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
+        for f in ('studio3d.js', 'studio3d_idees.js'):
+            verif(op.open(base + '/admin/' + f).status == 200, 'page servie : ' + f)
+        if shutil.which('node'):
+            rep, idee = os.path.join(tmp, 'studio.json'), os.path.join(tmp, 'idee.json')
+            json.dump(st, open(rep, 'w', encoding='utf-8'))
+            r = subprocess.run(['node', os.path.join(DEPOT, 'tools', 'test_studio.js'), rep, idee], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            print(r.stdout.decode('utf-8', 'replace').rstrip()); verif(r.returncode == 0, 'Studio IA : prompts et décors inventés')
+            if r.returncode == 0:
+                x = json.load(open(idee, encoding='utf-8'))
+                api('decor_nouveau', {'nom': x['id'], 'titre': x['nom']})
+                api('decor_ecrire', {'nom': x['id'], 'titre': x['nom'], 'formes': x['formes'], 'tourner': x['tourner'], 'varier': 0.12})
+                lu = api('decor', {'nom': x['id']})
+                verif(len(lu['formes']) == len(x['formes']) and [s['pos'] for s in lu['formes']] == [s['pos'] for s in x['formes']], 'Studio IA : décor inventé créé (%s)' % x['id'])
+        else:
+            print('(Node absent : tools/test_studio.js pas lancé)')
+        for f in ('index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js'):
+            verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
+    finally:
+        srv.terminate(); srv.wait(5)
+        shutil.rmtree(tmp, ignore_errors=True)
+    print('%d erreur(s)' % erreurs)
+    return 1 if erreurs else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

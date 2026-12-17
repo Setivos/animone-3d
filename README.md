@@ -110,7 +110,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `tools/icones.sh` | Réécrit les images 2D `contenu/animones2d/<id>.png` (256 px) en photographiant les modèles 3D |
 | `include/` | `stb_image.h` (lecture des PNG), `stb_image_write.h` (écriture, PC seulement) |
 | `android/preparer.py` | Prépare le projet Gradle (SDL2 + code + contenu) |
-| `.github/workflows/` | `tests.yml` (scénario sur chaque PR), `build.yml` (à chaque push sur `main` : tests, `.nro`, APK, Release) |
+| `.github/workflows/` | `tests.yml`, `build.yml` (tests, `.nro`, APK, Release) : à la main seulement, en secours de `tools\fabriquer.bat publier` |
 
 ## Compiler et tester (Linux)
 
@@ -441,6 +441,22 @@ la console du dock, il passe de lui-même en 1080p ou en 720p. Les bords des for
 textures des modèles sont adoucies. Options → « Lissage des bords » : 4x, 2x ou Non (au prochain lancement) si la console ralentit
 (le bouton « − » montre les images par seconde). Le talkie-walkie d'Animone 2D a été retiré (demande de steve).
 
+### Tester et fabriquer sur le PC (sans GitHub)
+
+Les tests, le .nro, l'APK et le zip du NAS se font sur le PC (demande de steve, 2026-12-17), dans Ubuntu sous WSL :
+
+```
+tools\fabriquer.bat installer   (une fois : WSL + Ubuntu 24.04, gcc/SDL2/Xvfb, devkitPro, SDK + NDK Android, SDL2 2.30.9)
+tools\fabriquer.bat tests       (scénarios base, nas, enligne, mise à jour du NAS, atelier ; captures PNG)
+tools\fabriquer.bat nro | apk | nas
+tools\fabriquer.bat tout        (les tests, puis le .nro, l'APK et le zip du NAS)
+tools\fabriquer.bat publier     (pareil, puis crée la Release sur GitHub ; après avoir commité et envoyé main)
+```
+
+Le résultat est dans `dist\v0.1.<n>\` (numéro suivant de `dist\numero.txt`, au départ la dernière Release + 1, ou
+`ANIMONE3D_BUILD=<n>`). Le dépôt (même non commité) est recopié dans `/root/animone-3d` avec des fins de ligne Linux
+(`tools/fabriquer.sh`), les outils sont installés par `tools/installer_outils.sh` (comme les images de build.yml / tests.yml).
+
 ### L'atelier 3D (sur le NAS)
 
 `http://<nas>:8886/atelier` (même mot de passe que la page d'admin) : les fiches des Animones (stats, types, talent, évolution,
@@ -448,6 +464,21 @@ attaques), les attaques, objets, quêtes, badges, boutiques, missions, médaille
 (un formulaire par fichier), un **éditeur de cartes** (sol, hauteurs, décors, bâtiments, habitants, passages, départ, rencontres),
 et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
 événement), codes trésor, tournoi scellé, jouer ensemble, santé du jeu. Chaque enregistrement garde l'ancienne version.
+
+Repris de l'atelier d'Animone 2D (demande de steve, 2026-12-17) : la **recherche rapide** (Ctrl+K : un onglet, un Animone, une
+attaque, un objet, une quête, une carte ; `#onglet/<id>` ouvre la fiche), les onglets **récents**, **« Où faire quoi »**, le
+tableau de bord **« À faire »** (soucis graves, plantages, nouvelle Release), **✔ Vérifier le contenu** (passages et arrivées,
+Animones, attaques, objets, quêtes, carte du monde, départ, ranch, recettes, jardin, boutiques ; corrections sûres en un clic),
+la **Carte du monde** à la souris (zones, régions, maisons, arènes, voyage, récompenses ; molette = zoom), le **📅 Calendrier**
+(fêtes, concours, jours du raid, événements), le **Schéma des quêtes** (qui donne chaque quête, qui pose ses drapeaux, liens
+« après » à tirer), l'**Équilibre** (simulateur de combats aux règles du jeu et bilan : types, attaques, Animones, chances contre
+chaque dresseur), le **Thème** des menus (`theme.json`), les **Sons** (musiques .ogg par moment, bruitages, cris : convertis en
+.wav par le navigateur), l'**Historique des fichiers** (et le journal du serveur) et la page **Tests**. Pages :
+`serveur/atelier3d/outils.js`, `monde.js`, `calendrier.js`, `schema.js`, `equilibre.js`, `sons.js` ; serveur :
+`/api/admin/atelier/tout|verifier|afaire|historiques|sons` (`contenu_verifier`, `atelier_tout`… de serveur3d.py).
+Essai : `python3 tools/test_atelier.py` (doit finir par « 0 erreur(s) »). Pas repris : l'atelier d'images, les tuiles,
+le générateur d'Animones 2D (la 3D a ses éditeurs de modèles sur la page d'admin), les comptes et la publication (l'atelier 3D
+écrit directement sur le NAS), le talkie-walkie (retiré).
 
 L'éditeur de cartes montre la carte **en 3D comme dans le jeu** (`serveur/atelier3d/carte3d.js` : même terrain que `carteCharger`,
 décors et bâtiments de `decors3d.json`, meubles de `meubles3d.json`, murs des intérieurs) et l'on y peint directement ; le bouton
@@ -510,6 +541,17 @@ peinture ou son .glb (`decors3d/<nom>-<variante>.glb`) ; chaque case de la carte
 (`decorJSONDessiner`), collisions comprises.
 `ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
 l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
+
+### Studio IA : des prompts pour d'autres IA (page d'admin du NAS, demande de steve)
+
+Onglet **Studio IA** de la page d'admin (`serveur/studio3d.js`, données : `/api/admin/studio`). Pour chaque Animone, décor ou meuble, il écrit
+un prompt à partir de sa fiche et de son modèle actuel (taille, couleurs, parties, types, évolution), en anglais ou en français, pour :
+un générateur 3D (600 signes au plus), un générateur d'images (planche 4 vues), une IA qui écrit un **script Blender** (avec les os du jeu pour
+un Animone) ou une **recette JSON** du jeu, à recoller dans la page. On copie le prompt, on télécharge l'image de référence (4 vues) ou tous
+les prompts de la liste (.txt, .csv). Rien n'est envoyé à une IA par le NAS. Le .glb obtenu s'importe dans l'éditeur (8 Mo, 20 000 triangles au plus).
+
+**Inventer un décor** tire 12 décors au hasard (`serveur/studio3d_idees.js` : 13 ambiances x 24 sortes x petits plus), dessinés avec les formes simples ;
+on prend leur prompt, ou on les crée dans `decors3d.json` pour les poser avec l'atelier. Essai : `tools/test_studio.js` (lancé par `test_atelier.py` si Node est là).
 
 ### Textures et modèles faits dans Blender (page d'admin du NAS, demande de steve)
 

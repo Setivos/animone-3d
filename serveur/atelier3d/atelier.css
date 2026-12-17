@@ -54,3 +54,22 @@ table.t { width:100%; border-collapse:collapse; font-size:.92em; } table.t td, t
 .grille-acc button { text-align:left; padding:1em; border:1px solid var(--bord); border-radius:.7em; background:#fff; cursor:pointer; font:inherit; }
 .grille-acc button:hover { border-color:var(--accent); }
 .err { color:var(--rouge); }
+
+/* ce que l'atelier d'Animone 2D avait en plus (outils.js, calendrier.js) */
+.nav-cherche { display:flex !important; justify-content:space-between; align-items:center; background:#fff !important; border:1px solid var(--bord) !important; margin-bottom:.4em; color:var(--doux) !important; }
+.nav-cherche kbd { font-size:.75em; background:var(--clair); border:1px solid var(--bord); border-radius:.3em; padding:0 .3em; }
+.cherche { position:fixed; inset:0; background:#0006; z-index:40; display:flex; justify-content:center; align-items:flex-start; padding-top:12vh; }
+.cherche[hidden] { display:none; }
+.cherche-boite { background:#fff; border-radius:.8em; width:min(620px, 94vw); padding:.8em; box-shadow:0 10px 40px #0004; }
+.cherche-boite input { width:100%; font-size:1.1em; }
+.cherche-res { max-height:55vh; overflow:auto; margin-top:.5em; }
+.cherche-res .r { display:flex; justify-content:space-between; gap:1em; padding:.4em .6em; border-radius:.4em; cursor:pointer; }
+.cherche-res .r.sel, .cherche-res .r:hover { background:#fde8dd; }
+.cherche-res .q { color:var(--doux); font-size:.85em; }
+ul.afaire { padding-left:1.2em; } ul.afaire li { margin:.3em 0; }
+.cal-grille { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; }
+.cal-tete { text-align:center; color:var(--doux); font-size:.85em; }
+.cal-jour { min-height:84px; border:1px solid var(--bord); border-radius:.5em; padding:.25em; background:#fff; cursor:pointer; font-size:.85em; overflow:hidden; }
+.cal-jour:hover { border-color:var(--accent); } .cal-auj { outline:2px solid var(--accent); }
+.cal-puce { border-radius:.4em; padding:0 .3em; margin-top:2px; font-size:.8em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cal-ev { padding:.3em .6em; margin:.4em 0; border-radius:.4em; background:#fffdf8; } .cal-ev.sel { background:#fde8dd; }

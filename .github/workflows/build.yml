@@ -1,9 +1,13 @@
 name: Compiler Animone 3D (Switch + Android)
 
+# Plus lancé à chaque push (demande de steve, 2026-12-17) : les Releases se font sur son PC, avec « tools\fabriquer.bat publier ».
+# Reste ici en secours, à la main, avec le numéro de la Release à créer (plus grand que la dernière).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      numero:
+        description: "Numéro <n> de la Release v0.1.<n>"
+        required: true
 
 permissions:
   contents: write
@@ -21,12 +25,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compiler le .nro (le contenu du prototype est dedans, en romfs)
         run: |
-          make -j"$(nproc)" APP_VERSION=0.1.${{ github.run_number }} ANIMONE3D_BUILD=${{ github.run_number }}
+          make -j"$(nproc)" APP_VERSION=0.1.${{ inputs.numero }} ANIMONE3D_BUILD=${{ inputs.numero }}
           ls -la *.nro *.elf
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.${{ github.run_number }}
-          name: Animone 3D v0.1.${{ github.run_number }}
+          tag_name: v0.1.${{ inputs.numero }}
+          name: Animone 3D v0.1.${{ inputs.numero }}
           files: |
             animone3d.nro
             animone3d.elf
@@ -58,7 +62,7 @@ jobs:
           pip install --quiet pillow
           export NDK_VERSION=$(grep Pkg.Revision "$ANDROID_NDK_LATEST_HOME/source.properties" | cut -d= -f2 | tr -d ' ')
           echo "NDK $NDK_VERSION"
-          python3 android/preparer.py "SDL2-${SDL_VERSION}" build-android ${{ github.run_number }}
+          python3 android/preparer.py "SDL2-${SDL_VERSION}" build-android ${{ inputs.numero }}
       - name: Préparer Gradle (plusieurs sources)
         working-directory: build-android
         run: |
@@ -89,7 +93,7 @@ jobs:
           ls -la ../animone3d.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.${{ github.run_number }}
+          tag_name: v0.1.${{ inputs.numero }}
           files: animone3d.apk
 
   nas:
@@ -101,14 +105,14 @@ jobs:
       - name: "Le paquet du serveur (serveur3d.py, admin.html, docker-compose.yml et le contenu)"
         run: |
           mkdir -p paquet/animone3d
-          cp serveur/serveur3d.py serveur/admin.html serveur/formes3d.js serveur/modeles3d.js serveur/meubles3d.js serveur/personnages3d.js serveur/textures3d.js serveur/peindre3d.js serveur/docker-compose.yml tools/gen_animone3d.py paquet/animone3d/
+          cp serveur/serveur3d.py serveur/admin.html serveur/formes3d.js serveur/modeles3d.js serveur/meubles3d.js serveur/personnages3d.js serveur/textures3d.js serveur/peindre3d.js serveur/studio3d.js serveur/studio3d_idees.js serveur/docker-compose.yml tools/gen_animone3d.py paquet/animone3d/
           cp -r serveur/atelier3d paquet/animone3d/atelier3d
           cp -r contenu paquet/animone3d/contenu
-          N=${{ github.run_number }}
+          N=${{ inputs.numero }}
           printf '{"build": %s}\n' "$N" > paquet/animone3d/contenu/version.json
           (cd paquet && zip -qr ../animone3d-nas.zip animone3d)
           ls -la animone3d-nas.zip
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.${{ github.run_number }}
+          tag_name: v0.1.${{ inputs.numero }}
           files: animone3d-nas.zip

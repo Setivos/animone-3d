@@ -39,8 +39,11 @@ code { background:#f4ede2; padding:.1em .3em; border-radius:.3em; }
 .cache { display:none !important; }
 .m3-grise { opacity:.45; pointer-events:none; }
 main.large { max-width:1400px; }
-#p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
-@media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3 { grid-template-columns:1fr; } }
+#p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3, #p-studio .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
+@media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3, #p-studio .m3 { grid-template-columns:1fr; } }
+#p-studio .m3 > * { min-width:0; } #p-studio textarea { width:100%; font:inherit; font-size:.85em; }
+#st-vue { width:100%; height:420px; border-radius:.6em; background:#fff8ec; touch-action:none; cursor:grab; display:block; }
+#st-idees { grid-template-columns:repeat(3, 1fr); max-height:560px; } #st-idees .tx-c { word-break:normal; } #st-idees .tx-c img { width:100%; height:auto; image-rendering:auto; }
 .tx-grille { display:grid; grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:.4em; max-height:430px; overflow:auto; }
 .tx-c { border:2px solid transparent; border-radius:.4em; padding:2px; text-align:center; font-size:.75em; cursor:pointer; word-break:break-all; }
 .tx-c.sel { border-color:var(--accent, #e8743b); } .tx-c img { width:56px; height:56px; image-rendering:pixelated; display:block; margin:auto; background:repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/12px 12px; }
@@ -82,6 +85,7 @@ main.large { max-width:1400px; }
   <button data-p="maj">Mises à jour</button>
   <button data-p="contenu">Contenu</button>
   <button data-p="modeles">Modèles 3D</button>
+  <button data-p="studio">Studio IA</button>
   <button data-p="consoles">Consoles</button>
   <button data-p="journal">Journal</button>
   <button data-p="reglages">Réglages</button>
@@ -371,6 +375,54 @@ main.large { max-width:1400px; }
     </div>
   </section>
 
+  <section id="p-studio" class="cache">
+    <div class="ligne"><button class="b petit" data-stg="animones">Animones</button><button class="b petit gris" data-stg="decors">Décors des cartes</button>
+      <button class="b petit gris" data-stg="meubles">Meubles</button><button class="b petit gris" data-stg="idees">🎲 Inventer un décor</button>
+      <span class="leg">Des prompts à donner à d'autres IA pour qu'elles fassent les modèles 3D. Rien ne part d'ici : on copie, on colle.</span></div>
+    <div class="m3">
+      <div class="carte"><h2 id="st-nb">…</h2>
+        <div class="st-existant"><input type="text" id="st-chercher" placeholder="Chercher (nom, numéro)">
+          <label class="leg"><input type="checkbox" id="st-sans"> seulement sans modèle importé</label>
+          <select id="st-liste" size="20"></select>
+          <p class="leg">✔ : a déjà un modèle .glb importé.</p></div>
+        <div class="st-idee cache">
+          <select id="st-amb"></select> <select id="st-sorte"></select>
+          <div class="ligne"><button class="b" id="st-tirer">🎲 12 autres idées</button></div>
+          <div id="st-idees" class="tx-grille"></div></div></div>
+      <div class="carte"><h2 id="st-titre">…</h2>
+        <canvas id="st-vue"></canvas>
+        <p class="leg" id="st-info"></p>
+        <div class="ligne"><button class="b petit" id="st-vues">Image de référence (4 vues, PNG)</button>
+          <button class="b gris petit st-existant" id="st-editer">Ouvrir dans l'éditeur (importer le .glb)</button></div>
+        <p class="leg">L'image aide beaucoup : la joindre au prompt, ou s'en servir dans « image vers 3D » d'un générateur.</p>
+        <div class="st-idee cache"><h2>Garder ce décor</h2>
+          <div class="m3-l"><b>Identifiant</b><input type="text" id="st-id" style="flex:1"></div>
+          <div class="m3-l"><b>Nom</b><input type="text" id="st-nom" maxlength="40" style="flex:1"></div>
+          <button class="b" id="st-creer">Créer ce décor dans le jeu</button>
+          <p class="leg">Il entre dans les décors tel qu'on le voit (en formes simples) et se pose avec l'atelier → Cartes. Le .glb d'une IA pourra le remplacer ensuite.</p></div></div>
+      <div>
+        <div class="carte"><h2>Le prompt</h2>
+          <div class="m3-l"><b>Pour</b><select id="st-cible" style="flex:1;min-width:0"></select></div>
+          <div class="m3-l"><b>Style</b><select id="st-style" style="flex:1;min-width:0"></select></div>
+          <div class="m3-l"><b>Langue</b><select id="st-langue"><option value="en">anglais (conseillé)</option><option value="fr">français</option></select></div>
+          <div class="m3-l"><b>Ajouter</b><input type="text" id="st-plus" placeholder="ex. avec une écharpe rouge" style="flex:1;min-width:0"></div>
+          <textarea id="st-prompt" rows="16" readonly></textarea>
+          <div class="ligne"><button class="b" id="st-copier">Copier le prompt</button><span class="leg" id="st-compte"></span></div>
+          <div id="st-neg"><b class="leg">À éviter (« negative prompt », si l'IA a ce champ)</b><textarea id="st-negatif" rows="3" readonly></textarea>
+            <button class="b gris petit" id="st-copier-neg">Copier</button></div>
+          <div id="st-retour" class="cache"><b class="leg">La réponse de l'IA</b><textarea id="st-reponse" rows="4" placeholder="[ {&quot;forme&quot;: …} ]"></textarea>
+            <button class="b petit" id="st-coller">Voir ce modèle</button></div></div>
+        <div class="carte"><h2>Toute la liste</h2>
+          <div class="ligne"><button class="b petit" id="st-txt">Tous les prompts (.txt)</button><button class="b gris petit" id="st-csv">Tableau (.csv)</button></div>
+          <p class="leg">Un prompt par modèle de la liste de gauche (la recherche compte), avec les choix ci-dessus.</p></div>
+        <div class="carte"><h2>Au retour</h2>
+          <p class="leg">Le jeu prend un .glb de 8 Mo et 20 000 triangles au plus, posé au sol, en mètres. Les générateurs 3D en font souvent bien plus, et à une autre taille :
+            choisir leur option « low poly », sinon passer par Blender (modificateur Décimer, remettre à la taille indiquée sous l'aperçu), puis « Importer un .glb » dans l'éditeur.
+            Une texture est réduite à 128 x 128 : les couleurs unies rendent mieux. Un Animone sans squelette reste immobile : le prompt « script Blender » demande les os du jeu.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="p-consoles" class="cache">
     <div class="carte">
       <h2>Les jeux qui ont demandé le contenu</h2>
@@ -452,16 +504,18 @@ function page(p) {
   if (!$('p-' + p)) p = 'etat';
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('actif', b.dataset.p == p));
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
-  location.hash = p;
+  location.hash = p; let pret = null;       // pret : la page est chargée (le Studio IA attend l'éditeur qu'il ouvre)
   if (p == 'contenu') chargerFichiers();
-  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures');
-  if (p == 'modeles') modelesCharger().catch(e => toast(e.message));
-  if (p == 'meubles') meublesCharger(null, sous3d == 'decors' ? 'decors' : 'meubles').catch(e => toast(e.message));
+  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures' || p == 'studio');
+  if (p == 'studio') studioCharger().catch(e => toast(e.message));
+  if (p == 'modeles') pret = modelesCharger().catch(e => toast(e.message));
+  if (p == 'meubles') pret = meublesCharger(null, sous3d == 'decors' ? 'decors' : 'meubles').catch(e => toast(e.message));
   document.querySelectorAll('nav button').forEach(b => { if (b.dataset.p == 'modeles' && (p == 'meubles' || p == 'persos' || p == 'textures')) b.classList.add('actif'); });
   if (p == 'textures') texturesCharger().catch(e => toast(e.message));
   document.querySelectorAll('[data-sous]').forEach(b => b.classList.toggle('gris', b.dataset.sous != (p == 'meubles' ? sous3d : p)));
   if (p == 'meubles') location.hash = sous3d;
   if (p == 'persos') personnagesCharger().catch(e => toast(e.message));
+  return pret;
 }
 
 async function rafraichir() {
@@ -576,5 +630,7 @@ demarrer();
 <script src="/admin/personnages3d.js"></script>
 <script src="/admin/textures3d.js"></script>
 <script src="/admin/peindre3d.js"></script>
+<script src="/admin/studio3d_idees.js"></script>
+<script src="/admin/studio3d.js"></script>
 </body>
 </html>
