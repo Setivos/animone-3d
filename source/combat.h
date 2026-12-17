@@ -1,7 +1,7 @@
 /* combat.h — les combats contre un Animone sauvage ou un dresseur, en 3D : attaques, Bulle (capture), changer d'Animone, fuir */
 #pragma once
 
-enum { B_INTRO, B_MENU, B_ATTAQUES, B_EQUIPE, B_SUITE, B_FIN, B_OUBLIER, B_ATTENTE, B_DUO, B_RENFORT };   /* B_DUO : le joueur 2 choisit ; B_RENFORT : quel ami appeler (multi.h) */   /* B_ATTENTE : le coup de l'autre joueur (en ligne) */
+enum { B_INTRO, B_MENU, B_ATTAQUES, B_EQUIPE, B_SUITE, B_FIN, B_OUBLIER, B_ATTENTE, B_DUO, B_RENFORT, B_SAC, B_SACQUI };   /* B_SAC : le sac (Bulles, soins) ; B_SACQUI : sur quel Animone */   /* B_DUO : le joueur 2 choisit ; B_RENFORT : quel ami appeler (multi.h) */   /* B_ATTENTE : le coup de l'autre joueur (en ligne) */
 enum { EV_MSG, EV_ATT, EV_PV, EV_KO, EV_BULLE, EV_SECOUE, EV_PRIS, EV_RATE, EV_CHANGE, EV_FIN, EV_CHOISIR, EV_COUP, EV_ETAT, EV_ENVOI, EV_INTIM, EV_APPREND,
        EV_ALLIE, EV_CIBLE, EV_RFFIN };   /* EV_RFFIN : le renfort s'en va (multi.h) */   /* à deux contre un : l'allié envoie un Animone ; qui l'adversaire vise */
 typedef struct { int type, cote, val; char txt[160]; } Ev;
@@ -33,6 +33,7 @@ static struct {
     int leg;                               /* le Légendaire errant (vivant.h) : la Bulle marche moins bien, il s'enfuit vite */
     int duo, duoXp, duoVu; char duoMien[40];
     char duoPart[40]; int foeDouble, duoEquipe, duoEquipeIdx;   /* combat en duo contre deux dresseurs (multi.h) : le partenaire, il joue deux fois ; mon 2e Animone en allié */   /* à deux sur la même console (multi.h) : le joueur 2 est le côté 2, avec coopTour */
+    int tours; char sacObj[32]; int sacQui; V3 bulleCoul;   /* les tours joués (Bulle Rapide) ; l'objet de soin choisi et pour qui ; la couleur de la Bulle lancée */
     int rf, rfT;                           /* le renfort d'un ami (multi.h) : son Animone (côté 2) aide rfT tours sans être visé */
 } B;
 static int brillantsIci(void); static int legFuite(void); static void legDebut(void);   /* vivant.h */
@@ -126,7 +127,7 @@ static void construireArene(void) {
     Constr c = {0};
     const char *a = C.ambNom; int ville = !strncmp(C.id, "arene-", 6), interieur = C.interieur && !ville;
     char sol = !strcmp(a, "foret") ? 'f' : !strcmp(a, "grotte") ? 'g' : !strcmp(a, "neige") ? 'n' : !strcmp(a, "desert") ? 'd'
-             : !strcmp(a, "volcan") ? 'v' : !strcmp(a, "marais") ? 'M' : !strcmp(a, "mer") ? ':' : !strcmp(a, "nuages") ? 'F' : ville ? '#' : '.';
+             : !strcmp(a, "volcan") ? 'v' : !strcmp(a, "marais") ? 'M' : !strcmp(a, "mer") ? ':' : !strcmp(a, "nuages") ? 'F' : !strcmp(a, "brumefer") ? 'k' : !strcmp(a, "abysses") ? 'g' : ville ? '#' : '.';
     if (interieur) sol = C.sol[C.H / 2][C.L / 2];
     V3 fond = couleurSol(sol), terre = couleurHex(sol == 'f' ? "#7d6040" : sol == 'g' ? "#4a4450" : sol == 'n' ? "#d8e4ec" : sol == 'v' ? "#2e2624"
                                               : sol == 'M' ? "#4a5a3a" : sol == '#' ? "#c9b48a" : interieur ? "#8a5a34" : "#d6b06e");
@@ -161,7 +162,7 @@ static void construireArene(void) {
         if (p.z > 3 && fabsf(p.x) < 6) continue;   /* rien entre la caméra et les Animones */
         const char *d = sol == 'f' ? (i % 3 ? "sapin" : "champignon-geant") : sol == 'g' ? (i & 1 ? "stalagmite" : "cristaux") : sol == 'n' ? "sapin-enneige"
                       : sol == 'd' ? (i % 3 ? "cactus" : "rocher") : sol == 'v' ? (i & 1 ? "rocher-fumant" : "rocher-noir") : sol == 'M' ? (i & 1 ? "arbre-mort" : "roseaux")
-                      : sol == ':' ? "palmier" : sol == 'F' ? "colonne" : (i % 3 == 0 ? "sapin" : i % 5 == 1 ? "arbre-fleuri" : "arbre");
+                      : sol == ':' ? "palmier" : sol == 'F' ? "colonne" : sol == 'k' ? (i % 3 ? "arbre-mort" : "rocher") : (i % 3 == 0 ? "sapin" : i % 5 == 1 ? "arbre-fleuri" : "arbre");
         if (!strcmp(d, "sapin")) decorSapin(&c, p, i, 9); else if (!strcmp(d, "arbre")) decorArbre(&c, p, i, 9, 0); else if (!strcmp(d, "arbre-fleuri")) decorArbre(&c, p, i, 9, 1);
         else if (!decorNom(&c, d, p, i, 9, 1)) decorRepli(&c, p, i, 9, 1);
     }
@@ -195,7 +196,7 @@ static void combatDemarrer(int esp, int niv) {
     B.sauvage = nouveauMon(esp, niv);
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = B.koT[2] = 0; B.coop = 0; B.cible = 0; B.attCible = 0; memset(B.horsJeu, 0, sizeof B.horsJeu); B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
-    memset(B.mods, 0, sizeof B.mods); B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = B.leg = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0; B.duo = B.duoVu = B.rf = B.rfT = 0; B.duoPart[0] = 0; B.foeDouble = B.duoEquipe = 0;
+    memset(B.mods, 0, sizeof B.mods); B.tours = 0; B.sacObj[0] = 0; B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = B.leg = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0; B.duo = B.duoVu = B.rf = B.rfT = 0; B.duoPart[0] = 0; B.foeDouble = B.duoEquipe = 0;
     B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
@@ -466,7 +467,7 @@ static void apresKO(void) {
 /* un tour : l'action du joueur (attaque a, ou -1 si son action est déjà dans la file), puis l'Animone sauvage */
 static int agir(int cote, int a) { if (cote == 1 && dresseurSoin()) return 0; return attaquer(cote, a); }   /* un dresseur prudent se soigne au lieu d'attaquer */
 static void tour(int a) {
-    B.nev = B.iev = 0; B.tev = 0;
+    B.nev = B.iev = 0; B.tev = 0; B.tours++;
     int as = attaqueSauvage();
     if (a >= 0) {     /* qui joue en premier : la priorité de l'attaque d'abord, puis la vitesse (la paralysie la divise par deux) */
         float v0 = vitesse(0), v1 = vitesse(1);     /* Vif, Plume Vive */
@@ -539,18 +540,93 @@ static void actApprocher(void) {
 }
 /* les boutons en plus, au-dessus des 4 cases : l'Éveil du lien (4), Approcher (5) */
 static int menuPlus(int *ids) { int n = 0; if (eveilPossible()) ids[n++] = 4; if (apprivoisable()) ids[n++] = 5; if (n < 2 && renfortPossible()) ids[n++] = 6; return n; }
-static void lancerBulle(void) {
+/* ---- le sac en combat (demande de steve, 2026-12-17 ; comme Animone 2D) : deux poches, les Bulles et les soins ---- */
+/* applique un objet de soin ou de rappel (règles d'Animone 2D, useHeal) ; 0 s'il ne sert à rien ; b : ce qu'on en dit */
+static int soinAppliquer(const char *id, Mon *m, char *b, size_t cap) {
+    cJSON *o = objetDe(id); int pv = (int)jnum(o, "pv", 0), soigne = cJSON_IsTrue(cJSON_GetObjectItem(o, "soigne")), etat = 0, avant = m->pv;
+    if (!strcmp(jstr(o, "type", ""), "rappel")) {
+        if (m->pv > 0) { snprintf(b, cap, "%s n'est pas K.O.", m->surnom); return 0; }
+        m->pv = m->pvmax * (pv > 0 ? pv : 50) / 100; if (m->pv < 1) m->pv = 1; m->etat = 0;
+        snprintf(b, cap, "%s revient à lui !", m->surnom); return 1;
+    }
+    if (m->pv <= 0) { snprintf(b, cap, "%s est K.O. : il lui faut un objet qui relève.", m->surnom); return 0; }
+    if (soigne && m->etat) { m->etat = 0; etat = 1; }
+    if ((!soigne || pv) && m->pv < m->pvmax) { m->pv = pv > 0 ? m->pv + pv : m->pvmax; if (m->pv > m->pvmax) m->pv = m->pvmax; }
+    if (m->pv > avant) snprintf(b, cap, etat ? "%s récupère %d PV et se sent mieux !" : "%s récupère %d PV !", m->surnom, m->pv - avant);
+    else if (etat) snprintf(b, cap, "%s se sent beaucoup mieux !", m->surnom);
+    else { snprintf(b, cap, "%s n'en a pas besoin.", m->surnom); return 0; }
+    return 1;
+}
+static struct { int poche, sel[2], haut, qui; char msg[120]; float msgT; } SACC;      /* poche : 0 les Bulles, 1 les soins ; le choix est gardé d'un combat à l'autre */
+#define SACC_VUES 6
+/* les objets de cette poche : -1 = la Bulle simple (P.bulles), sinon la place dans P.sac */
+static int saccListe(int poche, int *l) {
+    int n = 0; if (!poche && P.bulles > 0) l[n++] = -1;
+    for (int i = 0; i < P.nsac; i++) { const char *t = jstr(objetDe(P.sac[i].id), "type", "");
+        if (poche ? !strcmp(t, "soin") || !strcmp(t, "rappel") : !strcmp(t, "capture")) l[n++] = i; }
+    return n;
+}
+static const char *saccId(int i) { return i < 0 ? "bulle" : P.sac[i].id; }
+/* la force d'une Bulle contre l'Animone d'en face (bulleBonus d'Animone 2D) : un type, la nuit, la pluie, le premier tour… */
+static float bulleBonus(const char *id) {
+    cJSON *o = objetDe(id); float b = (float)jnum(o, "bonus", 1), f = (float)jnum(o, "bonus_type", 1); Espece *e = &ESP[B.sauvage.esp];
+    const char *t = jstr(o, "type_bonus", ""), *c = jstr(o, "condition", "");
+    if (t[0]) for (int k = 0; k < e->ntypes; k++) if (!strcmp(e->types[k], t)) return f;
+    if (cJSON_IsTrue(cJSON_GetObjectItem(o, "nuit")) && estNuit()) return f;
+    if (!strcmp(c, "pluie") && (strstr(C.meteo, "pluie") || strstr(C.meteo, "orage"))) return f;
+    if (!strcmp(c, "rapide") && B.tours <= 0) return f;
+    if (!strcmp(c, "sombre") && (C.sombre || estNuit())) return f;
+    if (!strcmp(c, "niveau")) { int n = P.equipe[B.moi].niv; if (n >= B.sauvage.niv * 2) return f; if (n > B.sauvage.niv) return (b + f) / 2; }
+    return b;
+}
+/* pourquoi on ne peut pas lancer de Bulle ici (NULL : on peut) */
+static const char *bulleRefus(void) {
+    static char b[160];
+    if (B.pvp) return "Pas de Bulle contre l'Animone d'un autre joueur !";
+    if (B.dresseur) return "On n'attrape pas l'Animone d'un dresseur !";
+    if (B.geant) return "Le géant du raid ne veut pas entrer dans une Bulle !";
+    if (seulementApprivoise(B.sauvage.esp)) { snprintf(b, sizeof b, "%s ne veut pas entrer dans une Bulle... Essaie plutôt de l'approcher doucement !", ESP[B.sauvage.esp].nom); return b; }
+    if (P.n >= 6 && P.nres >= MAX_RESERVE) return "Ton équipe et ta réserve sont pleines : pas de place pour un autre Animone.";
+    return NULL;
+}
+static void sacOuvrirCombat(void) {
+    int l[MAX_SAC + 1]; B.etat = B_SAC; SACC.msgT = 0; SACC.haut = 0;
+    if (bulleRefus()) SACC.poche = 1; else if (saccListe(0, l)) SACC.poche = 0;      /* contre un dresseur : les soins tout de suite */
+}
+static void saccDire(const char *t) { snprintf(SACC.msg, sizeof SACC.msg, "%s", t); SACC.msgT = 2.2f; }
+/* le soin choisi (B.sacObj, B.sacQui) : appliqué, et raconté dans la file */
+static void sacSoigner(void) {
+    char id[32], b[160]; snprintf(id, sizeof id, "%s", B.sacObj); B.sacObj[0] = 0;
+    Mon *m = &P.equipe[B.sacQui]; if (sacCompte(id) <= 0 || !soinAppliquer(id, m, b, sizeof b)) return;
+    sacAjouter(id, -1); evMsg("Tu donnes %s à %s.", jstr(objetDe(id), "nom", id), m->surnom);
+    if (B.sacQui == B.moi) evAjout(EV_PV, 0, m->pv, NULL);
+    evMsg("%s", b);
+}
+static void sacUtiliserCombat(const char *id, int qui) {
+    snprintf(B.sacObj, sizeof B.sacObj, "%s", id); B.sacQui = qui;
+    if (B.duo) { duoChoisir(-2); return; }           /* à deux sur la même console : le joueur 2 choisit, puis le tour se joue (coopTour) */
+    B.nev = B.iev = 0; B.tev = 0; sacSoigner();
+    int n0 = B.nev; Ev copie[48]; memcpy(copie, B.ev, sizeof copie);
+    tour(-1);                                        /* l'adversaire joue */
+    if (B.nev > 48 - n0) B.nev = 48 - n0;
+    memmove(B.ev + n0, B.ev, sizeof(Ev) * B.nev); memcpy(B.ev, copie, sizeof(Ev) * n0); B.nev += n0;
+    B.etat = B_SUITE;
+}
+static void lancerBulle(const char *quelle) {
+    char bid[32]; snprintf(bid, sizeof bid, "%s", quelle); cJSON *bo = objetDe(bid);
     B.nev = B.iev = 0; B.tev = 0;
     if (P.n >= 6 && P.nres >= MAX_RESERVE) { evMsg("Ton équipe et ta réserve sont pleines : pas de place pour un autre Animone."); B.etat = B_SUITE; return; }
-    P.bulles--;
-    evMsg("Tu lances une Bulle !"); evAjout(EV_BULLE, 1, 0, NULL);
+    sacAjouter(bid, -1); { const char *co = jstr(bo, "couleur", ""); B.bulleCoul = !strcmp(bid, "super-bulle") ? v3(.62f, .78f, 1.25f) : co[0] ? vadd(vmul(couleurHex(co), .85f), v3(.25f, .25f, .25f)) : v3(1, 1, 1); }
+    evMsg("Tu lances une %s !", jstr(bo, "nom", "Bulle")); evAjout(EV_BULLE, 1, 0, NULL);
     Mon *s = &B.sauvage;
-    float p = clampf(regleCapture(s->pv, s->pvmax, ESP[s->esp].capture, 1), 0.03f, 1);   /* regles.h ; Bulle simple : bonus 1 */
+    float p = clampf(regleCapture(s->pv, s->pvmax, ESP[s->esp].capture, bulleBonus(bid)), 0.03f, 1);   /* regles.h ; la force de la Bulle : bulleBonus */
     if (B.leg) p = clampf(p * LG.capture, 0.01f, 1);       /* le Légendaire errant se laisse moins faire */
     int ok = hasard() < p, sec = ok ? 3 : rand() % 3;
     for (int i = 0; i < sec; i++) evAjout(EV_SECOUE, 1, i, NULL);
     if (ok) {
         evAjout(EV_PRIS, 1, 0, NULL); evMsg("Bravo ! %s est attrapé !", ESP[s->esp].nom);
+        if (!strcmp(jstr(bo, "condition", ""), "luxe")) { s->ami += 60; if (s->ami > 255) s->ami = 255; evMsg("Il se sent tout de suite bien avec toi (Bulle Luxe)."); }
+        if (!strcmp(jstr(bo, "condition", ""), "soin")) { s->pv = s->pvmax; s->etat = 0; evMsg("La Bulle Soin le remet en pleine forme."); }
         evMsg(P.n < 6 ? "%s rejoint ton équipe." : "Ton équipe est complète : %s part dans la réserve.", ESP[s->esp].nom); evAjout(EV_FIN, 0, 4, NULL);
     } else {
         evAjout(EV_RATE, 1, 0, NULL); evMsg("Oh non ! Il s'est échappé de la Bulle !");
@@ -607,6 +683,7 @@ static void combatFinir(void) {
     P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder();
 }
 
+static void saccCadre(float *x, float *y, float *w, float *h) { *w = 640 * ECH; *h = 60 * ECH; *x = ECR_L / 2 - *w / 2; *y = 170 * ECH; }
 /* ---- chaque image ---- */
 static float MSG_DUREE = 1.6f;
 static void combatMaj(float dt) {
@@ -711,12 +788,8 @@ static void combatMaj(float dt) {
         switch (B.sel) {
         case 0: B.etat = B_ATTAQUES; B.sel = 0; break;
         case 1:
-            if (B.pvp) { B.nev = B.iev = 0; evMsg("Pas de Bulle contre l'Animone d'un autre joueur !"); B.etat = B_SUITE; }
-            else if (B.dresseur) { B.nev = B.iev = 0; evMsg("On n'attrape pas l'Animone d'un dresseur !"); B.etat = B_SUITE; }
-            else if (B.geant) { B.nev = B.iev = 0; evMsg("Le géant du raid ne veut pas entrer dans une Bulle !"); B.etat = B_SUITE; }
-            else if (seulementApprivoise(B.sauvage.esp)) { B.nev = B.iev = 0; evMsg("%s ne veut pas entrer dans une Bulle... Essaie plutôt de l'approcher doucement !", ESP[B.sauvage.esp].nom); B.etat = B_SUITE; }
-            else if (P.bulles <= 0) { B.nev = B.iev = 0; evMsg("Tu n'as plus de Bulles !"); B.etat = B_SUITE; }
-            else lancerBulle();
+            if (B.pvp) { B.nev = B.iev = 0; evMsg("Le sac reste fermé quand on joue en ligne avec quelqu'un !"); B.etat = B_SUITE; }
+            else sacOuvrirCombat();
             break;
         case 2: B.etat = B_EQUIPE; B.selEq = B.moi; break;
         case 3: if (B.pvp) { pvpAbandon(); break; }
@@ -724,6 +797,40 @@ static void combatMaj(float dt) {
             B.nev = B.iev = 0; if (carAime(P.equipe[B.moi].car, AI_FUITE)) evMsg("%s connaît un passage : vous filez sans bruit !", P.equipe[B.moi].surnom); else evMsg("Tu prends la fuite !"); evAjout(EV_FIN, 0, 3, NULL); B.etat = B_SUITE; break;
         }
         return;
+    }
+    if (SACC.msgT > 0) SACC.msgT -= dt;
+    if (B.etat == B_SAC) {           /* le sac : L / R (ou gauche / droite) change de poche */
+        int l[MAX_SAC + 1], po = SACC.poche, n = saccListe(po, l), *s = &SACC.sel[po]; float lx, ly, lw, lh; saccCadre(&lx, &ly, &lw, &lh);
+        if (*s >= n) *s = n ? n - 1 : 0;
+        if (IN.lb || IN.rb || IN.gauche || IN.droite) { SACC.poche = !po; SACC.haut = 0; return; }
+        if (n && IN.haut) *s = (*s + n - 1) % n;
+        if (n && IN.bas) *s = (*s + 1) % n;
+        if (*s < SACC.haut) SACC.haut = *s;
+        if (*s >= SACC.haut + SACC_VUES) SACC.haut = *s - SACC_VUES + 1;
+        if (IN.tap) {
+            for (int k = 0; k < 2; k++) if (touche(lx + k * lw / 2, ly - 62 * ECH, lw / 2, 54 * ECH)) { SACC.poche = k; SACC.haut = 0; return; }
+            int t = -1; for (int k = 0; k < SACC_VUES && SACC.haut + k < n; k++) if (touche(lx, ly + k * lh, lw, lh)) t = SACC.haut + k;
+            if (t >= 0) { if (t == *s) IN.a = 1; *s = t; }         /* un premier toucher choisit, un deuxième utilise */
+            else if (n > SACC_VUES && touche(lx, ly + SACC_VUES * lh, lw, 34 * ECH)) { *s = (*s + SACC_VUES) % n; SACC.haut = *s > n - SACC_VUES ? n - SACC_VUES : *s; }
+            else if (!touche(lx - 20 * ECH, ly - 130 * ECH, lw + 40 * ECH, SACC_VUES * lh + 260 * ECH)) IN.b = 1;
+        }
+        if (IN.b) { B.etat = B_MENU; B.sel = 1; return; }
+        if (!IN.a || !n) return;
+        char id[32]; snprintf(id, sizeof id, "%s", saccId(l[*s]));
+        if (po) { snprintf(B.sacObj, sizeof B.sacObj, "%s", id); B.etat = B_SACQUI; SACC.qui = B.moi; if (!strcmp(jstr(objetDe(id), "type", ""), "rappel")) for (int i = 0; i < P.n; i++) if (P.equipe[i].pv <= 0) { SACC.qui = i; break; } }
+        else { const char *r = bulleRefus(); if (r) saccDire(r); else lancerBulle(id); }
+        return;
+    }
+    if (B.etat == B_SACQUI) {        /* sur quel Animone */
+        float lw = 460 * ECH, lx = ECR_L / 2 - lw / 2, ly = 120 * ECH;
+        if (IN.haut) SACC.qui = (SACC.qui + P.n - 1) % P.n;
+        if (IN.bas) SACC.qui = (SACC.qui + 1) % P.n;
+        if (IN.tap) { int t = -1; for (int i = 0; i < P.n; i++) if (touche(lx, ly + i * 66 * ECH, lw, 60 * ECH)) t = i; if (t >= 0) { SACC.qui = t; IN.a = 1; } else IN.b = 1; }
+        if (IN.b) { B.sacObj[0] = 0; B.etat = B_SAC; return; }
+        if (!IN.a) return;
+        char id[32], b[160]; snprintf(id, sizeof id, "%s", B.sacObj);
+        Mon essai = P.equipe[SACC.qui]; if (!soinAppliquer(id, &essai, b, sizeof b)) { saccDire(b); return; }      /* il ne servirait à rien : on le garde */
+        sacUtiliserCombat(id, SACC.qui); return;
     }
     if (B.etat == B_OUBLIER) {       /* une 5e attaque : laquelle oublier (ou ne pas l'apprendre) */
         Mon *m = &P.equipe[B.appQui];
@@ -827,7 +934,7 @@ static void combatDessiner3D(void) {
         float u = clampf(B.bulleT / 0.55f, 0, 1);
         V3 q = vlerp(v3(-2.5f, 1.2f, 3.5f), vadd(lui, v3(0, .25f, 0)), u); q.y += sinf(u * PI) * 1.6f;
         float rz = B.secoue > 0 ? sinf(B.secoue / 0.7f * PI * 2) * 0.5f * (B.secoue < 0.5f) : 0;
-        dessinerM(&B.bulle, m4mul(m4trans(q), m4mul(m4rotY(-0.6f), m4mul(m4rotZ(rz), m4echelle(v3(.25f, .25f, .25f))))));
+        dessiner(&B.bulle, m4mul(m4trans(q), m4mul(m4rotY(-0.6f), m4mul(m4rotZ(rz), m4echelle(v3(.25f, .25f, .25f))))), B.bulleCoul.x, B.bulleCoul.y, B.bulleCoul.z, 1);      /* sa couleur : la sorte de Bulle */
         if (B.pris) for (int i = 0; i < 6; i++) {    /* attrapé : des étoiles qui jaillissent */
             float t = fmodf(B.t * 1.2f + i / 6.f, 1);
             V3 s = vadd(q, v3(sinf(i * 1.05f) * t * .9f, .3f + t * .7f - t * t * .4f, cosf(i * 1.05f) * t * .9f));
@@ -898,8 +1005,8 @@ static void combatDessiner2D(void) {
         for (int i = 0; i < n; i++) {
             float x = x0 + (i % 2) * (w + 12 * ECH), y = y0 + (i / 2) * (h + 10 * ECH); char lab[64]; unsigned fond;
             if (B.etat == B_MENU) {
-                const char *it[4] = {"Attaque", "Bulle", "Équipe", "Fuite"}; unsigned f[4] = {0xffc2b0, 0xffe3a3, 0xc5ecd0, 0xc6e0ff};
-                if (i == 1) snprintf(lab, sizeof lab, "Bulle  x%d", P.bulles); else snprintf(lab, sizeof lab, "%s", B.pvp && i == 3 ? "Abandon" : it[i]);
+                const char *it[4] = {"Attaque", "Sac", "Équipe", "Fuite"}; unsigned f[4] = {0xffc2b0, 0xffe3a3, 0xc5ecd0, 0xc6e0ff};
+                snprintf(lab, sizeof lab, "%s", B.pvp && i == 3 ? "Abandon" : it[i]);
                 fond = f[i];
             } else {
                 Attaque *at = &ATT[qm->att[i]]; int t = typeIdx(at->type); V3 c = t >= 0 ? TYPES[t].couleur : v3(.8f, .8f, .8f);
@@ -924,6 +1031,45 @@ static void combatDessiner2D(void) {
             if (B.met) { snprintf(d + strlen(d), sizeof d - strlen(d), "   Météo : %s", C.meteo); }
             texte(d, 50 * ECH, by + bh - 50 * ECH, 20 * ECH, C4(0x6d6077, 1));
         }
+    }
+    if (B.etat == B_SAC) {
+        int l[MAX_SAC + 1], po = SACC.poche, n = saccListe(po, l), sel = SACC.sel[po] < n ? SACC.sel[po] : n - 1; float lx, ly, lw, lh; char b[96]; saccCadre(&lx, &ly, &lw, &lh);
+        rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f));
+        panneau(lx - 20 * ECH, ly - 124 * ECH, lw + 40 * ECH, SACC_VUES * lh + 264 * ECH);
+        texteC("Sac", ECR_L / 2, ly - 112 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
+        for (int k = 0; k < 2; k++) { float x = lx + k * lw / 2; rectR(x + 4 * ECH, ly - 62 * ECH, lw / 2 - 8 * ECH, 48 * ECH, 14 * ECH, C4(k == po ? 0xe8642c : 0xe6d8c0, 1));
+            texteC(k ? "Soins" : "Bulles", x + lw / 4, ly - 52 * ECH, 24 * ECH, C4(k == po ? 0xffffff : 0x5a3a1c, 1)); }
+        if (!n) texteC(po ? "Pas d'objet de soin dans ton sac." : "Tu n'as plus de Bulles !", ECR_L / 2, ly + 130 * ECH, 24 * ECH, C4(0x6d6077, 1));
+        for (int k = 0; k < SACC_VUES && SACC.haut + k < n; k++) {
+            int i = SACC.haut + k; const char *id = saccId(l[i]); cJSON *o = objetDe(id); float y = ly + k * lh;
+            rectR(lx, y, lw, lh - 6 * ECH, 14 * ECH, C4(i == sel ? 0xffd6b8 : 0xf3ead9, 1));
+            if (i == sel) rectR(lx, y, 8 * ECH, lh - 6 * ECH, 4 * ECH, C4(0xe8642c, 1));
+            if (!po) { V3 c = couleurHex(jstr(o, "couleur", !strcmp(id, "super-bulle") ? "#7aa8ff" : "#ff8fb8")); disque(lx + 38 * ECH, y + 27 * ECH, 17 * ECH, C4(0x5a3a1c, 1));
+                disque(lx + 38 * ECH, y + 27 * ECH, 14 * ECH, C4(((int)(c.x * 255) << 16) | ((int)(c.y * 255) << 8) | (int)(c.z * 255), 1)); disque(lx + 33 * ECH, y + 22 * ECH, 4 * ECH, C4(0xffffff, .8f)); }
+            texte(jstr(o, "nom", l[i] < 0 ? "Bulle" : id), lx + (po ? 24 : 68) * ECH, y + 13 * ECH, 24 * ECH, C4(0x2b2236, 1));
+            if (!po && !bulleRefus()) { float f = bulleBonus(id); if (f >= 2) texte("Efficace !", lx + lw - 220 * ECH, y + 17 * ECH, 18 * ECH, C4(0x2f7d4f, 1)); }
+            snprintf(b, sizeof b, "x %d", sacCompte(id)); texte(b, lx + lw - 84 * ECH, y + 14 * ECH, 22 * ECH, C4(0x6d6077, 1));
+        }
+        float yb = ly + SACC_VUES * lh;
+        if (n > SACC_VUES) { snprintf(b, sizeof b, "%d / %d  ▼", sel + 1, n); texteC(b, ECR_L / 2, yb, 17 * ECH, C4(0x6d6077, 1)); }
+        if (SACC.msgT > 0) texteBloc(SACC.msg, lx + 8 * ECH, yb + 28 * ECH, lw - 16 * ECH, 21 * ECH, C4(0xc0392b, 1));
+        else if (n) texteBloc(jstr(objetDe(saccId(l[sel])), "description", ""), lx + 8 * ECH, yb + 28 * ECH, lw - 16 * ECH, 21 * ECH, C4(0x6d6077, 1));
+        texteC(TACTILE ? "Touche un objet pour le choisir, encore une fois pour l'utiliser" : "A : utiliser    L / R : poche    B : retour", ECR_L / 2, yb + 100 * ECH, 18 * ECH, C4(0x8a5a2b, 1));
+    }
+    if (B.etat == B_SACQUI) {
+        rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f));
+        float lw = 460 * ECH, lx = ECR_L / 2 - lw / 2, ly = 120 * ECH; char b[96];
+        panneau(lx - 20 * ECH, ly - 70 * ECH, lw + 40 * ECH, P.n * 66 * ECH + 130 * ECH);
+        snprintf(b, sizeof b, "%s : pour qui ?", jstr(objetDe(B.sacObj), "nom", B.sacObj)); texteC(b, ECR_L / 2, ly - 56 * ECH, 28 * ECH, C4(0x5a3a1c, 1));
+        for (int i = 0; i < P.n; i++) {
+            Mon *m = &P.equipe[i]; float yy = ly + i * 66 * ECH;
+            rectR(lx, yy, lw, 60 * ECH, 14 * ECH, i == SACC.qui ? C4(0xffd6b8, 1) : C4(0xf3ead9, 1));
+            texte(m->surnom, lx + 20 * ECH, yy + 6 * ECH, 24 * ECH, C4(0x2b2236, 1));
+            if (m->pv <= 0) snprintf(b, sizeof b, "K.O."); else snprintf(b, sizeof b, "%d / %d PV", m->pv, m->pvmax);
+            texte(b, lx + lw - 170 * ECH, yy + 8 * ECH, 19 * ECH, C4(0x6d6077, 1));
+            barrePV(lx + 20 * ECH, yy + 40 * ECH, lw - 40 * ECH, 10 * ECH, (float)m->pv / m->pvmax);
+        }
+        if (SACC.msgT > 0) texteC(SACC.msg, ECR_L / 2, ly + P.n * 66 * ECH + 14 * ECH, 19 * ECH, C4(0xc0392b, 1));
     }
     if (B.etat == B_EQUIPE) {
         rect(0, 0, ECR_L, ECR_H, C4(0x000000, .4f));

@@ -42,6 +42,7 @@ typedef struct {
     /* ce qu'il fait tout seul (éditeur de cartes de l'atelier, demande de steve 2026-12-14) : PA_IMMOBILE, PA_HASARD (dans un rayon
        autour de sa case : « rayon » des cartes, gardé dans zone), PA_TRAJET (suit ses points, en boucle ou aller-retour), PA_REGARDE (tourne la tête de temps en temps) */
     int action, zone, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2]; int tourne;   /* tourne : « angle » donné dans l'atelier */
+    char revanche[220], revancheSi[40];      /* un dresseur battu : son équipe plus forte, et quand il propose une revanche (une par jour) */
     char cadeau[32]; int cadeauN;            /* « donne un objet » : une fois, après ses répliques */
 } Habitant;
 enum { PA_IMMOBILE, PA_HASARD, PA_TRAJET, PA_REGARDE };
@@ -90,6 +91,7 @@ typedef struct {
     int ranch;                                /* le ranch : les Animones qui y vivent s'y promènent (vie.h) */
     Parcelle parc[MAX_PARC]; int nparc; Enclos encl[MAX_ENCLOS]; int nencl;   /* le jardin et les enclos (village.h) */
     int maison;                               /* une pièce de ma maison (en visite : celle d'un voisin) */
+    int region, glisse;                       /* sa région (1 : la Vallée, 2 : Brumefer, 3 : l'Archipel ; la musique des routes) ; on glisse sur sa glace (monde.h) */
     int sombre;                               /* une grotte toute noire : il faut un Animone Flamme ou Étincelle qui éclaire */   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
 } Carte;
 static Carte C;
@@ -129,7 +131,7 @@ static Ambiance ambianceMoment(Ambiance a) {
         a.ciel = a.cielHaut = a.brume; a.nuit = 1; a.soleilC = vmul(a.soleilC, e ? .8f : .55f);
         return a;
     }
-    if (C.interieur || !strcmp(C.ambNom, "grotte")) return a;
+    if (C.interieur || !strcmp(C.ambNom, "grotte") || !strcmp(C.ambNom, "abysses")) return a;
     const char *m = C.meteo;
     if (!strcmp(m, "pluie") || !strcmp(m, "orage")) {
         V3 g = couleurHex(m[0] == 'o' ? "#5a6270" : "#8a96a4");
@@ -401,6 +403,7 @@ static int carteCharger(const char *id) {
     C.interieur = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); C.mur = couleurHex(jstr(j, "mur", "#efe0c4"));
     snprintf(C.meteos, sizeof C.meteos, "%s", jstr(j, "meteo", "")); snprintf(C.meteoDate, sizeof C.meteoDate, "%s", jstr(j, "meteoDate", ""));
     C.brillants = (int)jnum(j, "brillants", 200); if (C.brillants < 1) C.brillants = 1;
+    C.region = (int)jnum(j, "region", 1); C.glisse = cJSON_IsTrue(cJSON_GetObjectItem(j, "glisse"));
     C.sombre = cJSON_IsTrue(cJSON_GetObjectItem(j, "sombre"));
     C.ranch = cJSON_IsTrue(cJSON_GetObjectItem(j, "ranch")); C.maison = cJSON_IsTrue(cJSON_GetObjectItem(j, "maison"));
     meteoMaj();
@@ -528,6 +531,7 @@ static int carteCharger(const char *id) {
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vaincu")) if (h->nvaincu < 4 && cJSON_IsString(t)) snprintf(h->vaincu[h->nvaincu++], 200, "%s", t->valuestring);
+        snprintf(h->revanche, sizeof h->revanche, "%s", jstr(o, "revanche", "")); snprintf(h->revancheSi, sizeof h->revancheSi, "%s", jstr(o, "revancheSi", "champion"));
         snprintf(h->duo, sizeof h->duo, "%s", jstr(o, "duo", ""));
         cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "ouverte")) if (h->nouverte < 2 && cJSON_IsString(t)) snprintf(h->ouverte[h->nouverte++], 200, "%s", t->valuestring);
         cJSON *r = cJSON_GetObjectItem(o, h->sorte == HB_SCENE ? "scene" : "repliques"); if (cJSON_IsArray(r)) h->repl = cJSON_PrintUnformatted(r);   /* une scène : ses étapes */

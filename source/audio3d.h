@@ -8,7 +8,7 @@ static int mapSong(void) {
     if (bois) return SONG_BOIS;
     if (!C.interieur && estNuit()) return SONG_NUIT;
     if (village || C.interieur) return SONG_VILLAGE;
-    return SONG_ROUTE;
+    return C.region == 3 ? SONG_ARCHIPEL : C.region == 2 ? SONG_BRUME : SONG_ROUTE;      /* les routes de chaque région */
 }
 static void toWorldSong(void) { mondeSong = mapSong(); setSongNom(C.musique, mondeSong); }
 /* chaque seconde dans le monde : la nuit tombe ou se lève → la musique suit */

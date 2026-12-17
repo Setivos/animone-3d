@@ -1,0 +1,611 @@
+{
+ "nom": "Grotte Marine",
+ "largeur": 15,
+ "hauteur": 16,
+ "sol": [
+  "ggggggggggggggg",
+  "gggg~gg:g~ggggg",
+  "ggg~ggg:~gggggg",
+  "gg~gggg~gggg~gg",
+  "gggggg~gggg~ggg",
+  "ggggggggggggggg",
+  "ggggggggggggggg",
+  "gggg:ggggg:gggg",
+  "ggggggggggggggg",
+  "ggggggggggggggg",
+  "ggggggggggggggg",
+  "ggggggggggggggg",
+  "ggg:ggggggg:ggg",
+  "ggggggggggggggg",
+  "ggggggggggggggg",
+  "ggggggggggggggg"
+ ],
+ "hauteurs": [
+  "222222222222222",
+  "211101111011112",
+  "211011110111112",
+  "210111101111012",
+  "211111011110112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 15
+  }
+ ],
+ "decors": {
+  "rocher": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Panneau",
+   "x": 5.0,
+   "y": 14.0,
+   "panneau": true,
+   "texte": [
+    "« Un rocher sur la dalle, et la mer s'ouvre. » — gravé dans la pierre"
+   ]
+  },
+  {
+   "nom": "rocher",
+   "x": 5.0,
+   "y": 12.0,
+   "rocher": true,
+   "texte": [],
+   "id": 4
+  },
+  {
+   "nom": "plaque",
+   "x": 3.0,
+   "y": 12.0,
+   "plaque": true,
+   "drapeau": "enigme-marine-1",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "barriere",
+   "x": 7.0,
+   "y": 10.0,
+   "barriere": true,
+   "drapeau": "enigme-marine-1",
+   "texte": [
+    "Une grille de corail ferme le passage. Une dalle, plus bas, a l'air de l'ouvrir..."
+   ],
+   "id": 6
+  },
+  {
+   "nom": "rocher",
+   "x": 8.0,
+   "y": 8.0,
+   "rocher": true,
+   "texte": [],
+   "id": 7
+  },
+  {
+   "nom": "plaque",
+   "x": 10.0,
+   "y": 7.0,
+   "plaque": true,
+   "drapeau": "enigme-marine-2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "barriere",
+   "x": 7.0,
+   "y": 5.0,
+   "barriere": true,
+   "drapeau": "enigme-marine-2",
+   "texte": [
+    "Encore une grille de corail... Il doit y avoir une autre dalle."
+   ],
+   "id": 9
+  },
+  {
+   "nom": "Perle des Marées",
+   "x": 7.0,
+   "y": 2.0,
+   "objet": true,
+   "donne": "perle-marees:1",
+   "texte": [
+    "La Perle des Marées ! Elle brille d'une lumière bleue."
+   ],
+   "id": 10,
+   "drapeau": "archipel-perle"
+  },
+  {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "bonbon-dore:1",
+   "texte": [],
+   "id": 11
+  },
+  {
+   "nom": "Filon",
+   "x": 4.0,
+   "y": 3.0,
+   "id": 12,
+   "filon": true
+  },
+  {
+   "nom": "Filon",
+   "x": 4.0,
+   "y": 8.0,
+   "id": 13,
+   "filon": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 7,
+   "y": 15,
+   "carte": "plage-des-marees",
+   "vx": 1,
+   "vy": 11
+  }
+ ],
+ "ambiance": "grotte",
+ "taux": 8,
+ "rencontres": [
+  {
+   "animone": "oursinet",
+   "min": 74,
+   "max": 77,
+   "poids": 30
+  },
+  {
+   "animone": "calmarin",
+   "min": 74,
+   "max": 77,
+   "poids": 26
+  },
+  {
+   "animone": "anemouille",
+   "min": 74,
+   "max": 77,
+   "poids": 22
+  },
+  {
+   "animone": "oursipique",
+   "min": 77,
+   "max": 79,
+   "poids": 8,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  7.0,
+  14.0
+ ],
+ "region": 3,
+ "promeneurs": [
+  "oursinet",
+  "calmarin",
+  "anemouille",
+  "oursipique"
+ ]
+}

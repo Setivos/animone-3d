@@ -327,6 +327,7 @@ static void combatEnDuo(const char *partenaire) {
 }
 /* le joueur 1 a choisi (mien : « a:<id> », « p » sans Animone) : au joueur 2 */
 static void duoChoisir(int att) {
+    if (att >= 0) B.sacObj[0] = 0;       /* il a changé d'avis : il attaque, l'objet reste dans le sac */
     if (att >= 0) snprintf(B.duoMien, sizeof B.duoMien, "a:%s", ATT[att].id); else snprintf(B.duoMien, sizeof B.duoMien, "p");
     if (B.horsJeu[2] || B.allie.pv <= 0 || B.allie.natt <= 0) { coopTour(B.duoMien, "p"); B.etat = B_SUITE; return; }
     B.etat = B_DUO; B.sel = 0;

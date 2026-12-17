@@ -97,7 +97,8 @@
    "texte": [
     "Bienvenue au Nid Douillet ! Je vais chouchouter tes Animones."
    ],
-   "id": 1
+   "id": 1,
+   "soigne": true
   },
   {
    "nom": "Lucas",

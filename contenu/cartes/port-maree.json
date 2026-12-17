@@ -1,0 +1,1038 @@
+{
+ "nom": "Port-Marée",
+ "largeur": 24,
+ "hauteur": 22,
+ "sol": [
+  ":::...:...::P:::::::::::",
+  "::......:..:P:::::::::::",
+  "::::......::P:::::::::::",
+  "::::..:...::P:::::::::::",
+  ":.:::::.::::P::...::::::",
+  "...:::::::::P::...::::::",
+  "..:.P:::P:::P:.P...P::::",
+  "...:::::::::P::.::::::::",
+  ":::::::...::P:::::::::::",
+  "::::::.....:P::::::::.::",
+  ":::::::..:::P::::::..:..",
+  "::::::::.:::P::::::::...",
+  "::::::::::::::::::.:....",
+  ":::::::::::::::::::.....",
+  ":::::::::::.::.::::..:.:",
+  "::::::::::..::..::::..:.",
+  ":::::::::::.::.::::P....",
+  ":::::::::::::::::::..:..",
+  "mmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmm"
+ ],
+ "hauteurs": [
+  "222222222222222222222222",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "000000000000000000000000",
+  "000000000000000000000000",
+  "000000000000000000000000",
+  "000000000000000000000000"
+ ],
+ "decor": [
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "tonneau",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "coquillages",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "tonneau",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "coquillages",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "coquillages",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "coquillages",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "coquillages",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "coquillages",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 11,
+   "y": 12
+  },
+  {
+   "type": "coquillages",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "tonneau",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "tonneau",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "coquillages",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "coquillages",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 17
+  }
+ ],
+ "decors": {
+  "palmier": {
+   "bloque": 1
+  },
+  "tonneau": {
+   "bloque": 1
+  },
+  "fleurs-roses": {},
+  "coquillages": {},
+  "arbre-tropical": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "maison-sable",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "cabane",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "bateau",
+   "x": 19,
+   "y": 14
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Clara",
+   "x": 16.0,
+   "y": 15.0,
+   "cheveux": "#d9a441",
+   "habit": "#e3b23c",
+   "texte": [
+    "Les champions de l'Archipel sont les plus forts du monde, à ce qu'on dit."
+   ],
+   "id": 6,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Simon",
+   "x": 13.0,
+   "y": 15.0,
+   "cheveux": "#8c3b24",
+   "habit": "#b84a7a",
+   "texte": [
+    "Une fois par an, une étoile tombe dans le lagon. Mais personne ne sait où il est !"
+   ],
+   "id": 7,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Capitaine Ondine",
+   "x": 11.0,
+   "y": 13.0,
+   "cheveux": "#c97b3a",
+   "habit": "#5a6a8a",
+   "texte": [
+    "Ahoy !"
+   ],
+   "id": 8,
+   "repliques": [
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Le bateau pour Port-Bleu part quand tu veux.",
+     "question": "Rentrer à Port-Bleu ?",
+     "reponses": [
+      {
+       "texte": "Oui",
+       "dit": "Larguez les amarres !",
+       "actions": [
+        {
+         "type": "aller",
+         "carte": "port-bleu",
+         "x": 11,
+         "y": 10,
+         "voyage": "bateau",
+         "texte": "Cap au nord, vers la Vallée de Trèfle..."
+        }
+       ]
+      },
+      {
+       "texte": "Non",
+       "dit": "Bonne route, moussaillon !",
+       "actions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "La Maréonne",
+   "x": 7.0,
+   "y": 9.0,
+   "cheveux": "#5a3220",
+   "habit": "#6a4c9c",
+   "texte": [
+    "..."
+   ],
+   "id": 9,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "maree-noire",
+      "etat": "finie"
+     },
+     "texte": "La mer monte et descend de nouveau, comme avant. Maréon veille sur nous.|Reviens quand tu veux : sa revanche t'attend au fond des Abysses !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "maree-noire",
+      "etat": "etape",
+      "etape": 11
+     },
+     "texte": "Tu as réveillé Maréon ! J'ai senti la mer respirer de nouveau.|Prends ceci, petit héros : tu l'as bien mérité.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "maree-fin"
+      },
+      {
+       "type": "finir",
+       "quete": "maree-noire"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "maree-noire",
+      "etat": "etape",
+      "etape": 9
+     },
+     "texte": "La Capitaine Écume est vaincue ? Alors il est temps.|Voici le scaphandre de mon grand-père. Passe par le Récif de Corail, puis les Épaves... et descends jusqu'aux Abysses.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "archipel-scaphandre"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "maree-noire",
+      "etat": "encours"
+     },
+     "texte": "Maréon dort au fond des Abysses. Pour le réveiller, il faudra les quatre badges de l'Archipel...|Courage !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "maree-noire",
+      "etat": "nouvelle"
+     },
+     "texte": "Ah, un voyageur... Tu tombes mal. La marée ne redescend plus, elle est noire et froide.|Le gardien des marées, Maréon, s'est endormi au fond des Abysses. Quelqu'un l'a endormi exprès, j'en suis sûre.",
+     "question": "Tu veux bien aider l'Archipel ?",
+     "reponses": [
+      {
+       "texte": "Bien sûr !",
+       "dit": "Merci ! Commence par l'arène de Bourg-Corail, au nord de la plage. Les champions savent beaucoup de choses.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "maree-noire"
+        },
+        {
+         "type": "drapeau",
+         "drapeau": "maree-mareonne"
+        }
+       ]
+      },
+      {
+       "texte": "Plus tard",
+       "dit": "La mer attendra... un peu.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Je suis la Maréonne. Je connais la mer depuis cent ans."
+    }
+   ]
+  },
+  {
+   "nom": "Petit Mahé",
+   "x": 14.0,
+   "y": 8.0,
+   "cheveux": "#8c3b24",
+   "habit": "#5a6a8a",
+   "texte": [
+    "Les Crabastions saluent avec leur grosse pince ! Tu m'en montres une ?"
+   ],
+   "id": 10,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-crabes",
+      "etat": "finie"
+     },
+     "texte": "Elle me salue ! Trop bien !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-crabes",
+      "etat": "prete"
+     },
+     "texte": "Tu l'as ?",
+     "question": "Tu me le donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Elle me salue ! Trop bien !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "archipel-crabes"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-crabes",
+      "etat": "encours"
+     },
+     "texte": "Les Crabastions saluent avec leur grosse pince ! Tu m'en montres une ?"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-crabes",
+      "etat": "nouvelle"
+     },
+     "texte": "Les Crabastions saluent avec leur grosse pince ! Tu m'en montres une ?",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "archipel-crabes"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue dans l'Archipel !"
+    }
+   ]
+  },
+  {
+   "nom": "Gardien Armel",
+   "x": 10.0,
+   "y": 6.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#e3b23c",
+   "texte": [
+    "Le vieux phare est éteint. Un Phareau saurait le rallumer..."
+   ],
+   "id": 11,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-phare",
+      "etat": "finie"
+     },
+     "texte": "Il clignote ! Les bateaux sont sauvés."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-phare",
+      "etat": "prete"
+     },
+     "texte": "Tu l'as ?",
+     "question": "Tu me le donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Il clignote ! Les bateaux sont sauvés.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "archipel-phare"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-phare",
+      "etat": "encours"
+     },
+     "texte": "Le vieux phare est éteint. Un Phareau saurait le rallumer..."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-phare",
+      "etat": "nouvelle"
+     },
+     "texte": "Le vieux phare est éteint. Un Phareau saurait le rallumer...",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "archipel-phare"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue dans l'Archipel !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 17.0,
+   "y": 14.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 12
+  }
+ ],
+ "passages": [
+  {
+   "x": 12,
+   "y": 0,
+   "carte": "plage-des-marees",
+   "vx": 12,
+   "vy": 20
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-port-maree",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-port-maree",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "maison-port-maree",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "mer",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "poisclown",
+   "min": 70,
+   "max": 73,
+   "poids": 30,
+   "moment": "eau"
+  },
+  {
+   "animone": "raiette",
+   "min": 70,
+   "max": 73,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "dauphinou",
+   "min": 70,
+   "max": 73,
+   "poids": 16,
+   "moment": "eau"
+  }
+ ],
+ "depart": [
+  12.0,
+  11.0
+ ],
+ "region": 3,
+ "meteo": "beau:80, pluie:20",
+ "promeneurs": [
+  "poisclown",
+  "raiette",
+  "dauphinou"
+ ]
+}

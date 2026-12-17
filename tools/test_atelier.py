@@ -116,7 +116,7 @@ def main():
         verif(r['nom'] == 'Lea' and r['bilan']['bilan']['badges'] == 1 and len(r['partie']['equipe']) == 2, 'import 2D : le bilan (fichier du NAS d\'Animone 2D)')
         r = api('atelier/import2d/creer', {'texte': json.dumps(s2), 'nom': 'Lea', 'nouveau_code': '1234'})
         j = json.loads(op.open(urllib.request.Request(base + '/api/jeu/ouvrir', data=json.dumps({'id': r['id'], 'code': '1234'}).encode(), method='POST')).read().decode('utf-8'))
-        verif(j['nom'] == 'Lea' and j['partie']['argent'] == 4321 and len(j['partie']['sac']) == 90, 'import 2D : la partie s\'ouvre dans Animone 3D avec son code')
+        verif(j['nom'] == 'Lea' and j['partie']['argent'] == 4321 and len(j['partie']['sac']) == 91, 'import 2D : la partie s\'ouvre dans Animone 3D avec son code')
         for t, quoi in (('{"equipe": [{"animone": "trefflin"}]}', 'déjà en 3D'), ('pas du json', 'illisible'), (json.dumps(s2), 'nom déjà pris')):
             try:
                 api('atelier/import2d/creer', {'texte': t, 'nom': 'Lea', 'nouveau_code': '1234'}); verif(False, 'import 2D refusé : ' + quoi)

@@ -1,0 +1,105 @@
+{
+ "nom": "Maison de Solaria",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHBHHHH"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "table",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "canape",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Habitant",
+   "x": 5.0,
+   "y": 2.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Le soir, les Libellucioles éclairent la jungle comme des lanternes."
+   ],
+   "id": 1,
+   "action": "hasard",
+   "rayon": 1
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "solaria",
+   "vx": 4,
+   "vy": 17,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8f8ff"
+}

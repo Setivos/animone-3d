@@ -1082,7 +1082,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 3,
-   "vue": 2
+   "vue": 2,
+   "revanche": "blizzarou:59, blizzarou:60, chauvette:60, libellumi:61, papillonette:61",
+   "revancheSi": "champion"
   },
   {
    "nom": "Explorateur Oscar",
@@ -1100,7 +1102,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 4,
-   "vue": 3
+   "vue": 3,
+   "revanche": "chauvette:60, blizzarou:61, libellumi:61",
+   "revancheSi": "champion"
   },
   {
    "nom": "Explorateur Lucas",
@@ -1118,7 +1122,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 5,
-   "vue": 2
+   "vue": 2,
+   "revanche": "papillonette:60, blizzarou:60, chauvette:61, libellumi:61",
+   "revancheSi": "champion"
   },
   {
    "nom": "Ronchon Frimas",

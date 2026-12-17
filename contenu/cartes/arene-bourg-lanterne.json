@@ -1,0 +1,292 @@
+{
+ "nom": "Arène de Bourg-Lanterne",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIBIIII"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "lampadaire",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "citrouille",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "lampadaire",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "citrouille",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "lampadaire",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "citrouille",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "lampadaire",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "citrouille",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "citrouille-lanterne": {
+   "lumiere": 1
+  },
+  "lanterne-pierre": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "lampadaire": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "citrouille": {},
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Championne Morgane",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#5a3220",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "Dans la brume, une lanterne suffit à retrouver son chemin.",
+    "Je suis Morgane. Voyons si ta flamme est assez forte !"
+   ],
+   "equipe": "moufflor:41, spectrelle:42, ursiacier:43, laindoux:44, sphinxor:45",
+   "argent": 0,
+   "vaincu": [
+    "Ta lumière brille fort. Prends le Badge Lanterne."
+   ],
+   "id": 1,
+   "drapeau": "badge-lanterne",
+   "revanche": "marionnuit:52, laindoux:53, phocapitaine:54, koimaje:55, armurex:56, ursiacier:57",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Adam",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#c97b3a",
+   "habit": "#5a6a8a",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "marionnuit:40, clefroi:41, clefroi:41",
+   "argent": 1800,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Inès",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#8c3b24",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "clefroi:41, ursiacier:42, clefroi:42",
+   "argent": 1800,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Douceur.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "bourg-lanterne",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffe0d0"
+}

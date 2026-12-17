@@ -1,0 +1,1026 @@
+{
+ "nom": "Bourg-Corail",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "::::::::::::::::::::::",
+  ":.:::::::::.::::::::::",
+  ":..::.::::...:::::::::",
+  "...:...::.....::::::::",
+  ":..::...::...:::::::::",
+  ":.:::.::::::::::::::::",
+  ":::.P.::P::::::P::::::",
+  ":::.:.:.::::::::::::::",
+  ":::....:.:::::::::::::",
+  ":::.:.:..:::::::::::::",
+  "PPPPPPPPPPPPPPPPPPPPPP",
+  ":::::.:::::P::::::::::",
+  ":::::::::::P::::::::::",
+  ":::::::::::P::::::::::",
+  ":::::::::::P:::::::.::",
+  ":::::::::::P::::::...:",
+  ":::::::::::P:::::.....",
+  "::::P:::P::P:::P::.P.:",
+  ":::::::::::P::::::::::",
+  ":::::::::::P::::::::::"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "tonneau",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "tonneau",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "tonneau",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "tonneau",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "tonneau",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "tonneau",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "coquillages",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "coquillages",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "coquillages",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "tonneau",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "tonneau",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "coquillages",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "coquillages",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "tonneau",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "tonneau",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "coquillages",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "tonneau",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "tonneau",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "tonneau",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "tonneau",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "tonneau",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "coquillages",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "palmier": {
+   "bloque": 1
+  },
+  "tonneau": {
+   "bloque": 1
+  },
+  "coquillages": {},
+  "fleurs-roses": {},
+  "arbre-tropical": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "maison-sable",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "cabane",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "maison-arbre",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "chaumiere",
+   "x": 19,
+   "y": 15
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Arthur",
+   "x": 17.0,
+   "y": 17.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#b84a7a",
+   "texte": [
+    "Les champions de l'Archipel sont les plus forts du monde, à ce qu'on dit."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Elsa",
+   "x": 8.0,
+   "y": 12.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#c8553d",
+   "texte": [
+    "Les champions de l'Archipel sont les plus forts du monde, à ce qu'on dit."
+   ],
+   "id": 11,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Pêcheur Loïc",
+   "x": 6.0,
+   "y": 12.0,
+   "cheveux": "#5a3220",
+   "habit": "#4f7d3c",
+   "texte": [
+    "..."
+   ],
+   "id": 12,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "archipel-carte"
+     },
+     "texte": "La Grotte Marine est à l'ouest de la plage. À marée basse, on peut y entrer.|Pousse les rochers sur les dalles : ça ouvre les portes."
+    },
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "badge-maree"
+     },
+     "texte": "Tu as battu Nérée ? Alors tu mérites ma carte des marées.|Avec elle, tu sauras quand entrer dans la Grotte Marine. Au fond, il y a la Perle des Marées...",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "archipel-carte"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Je pêche ici depuis toujours. Ma carte des marées ? Je ne la donne qu'aux champions !|Va d'abord battre Nérée, à l'arène."
+    }
+   ]
+  },
+  {
+   "nom": "Cuisinière Vaïana",
+   "x": 19.0,
+   "y": 11.0,
+   "cheveux": "#d9a441",
+   "habit": "#c8553d",
+   "texte": [
+    "Ma salade de fruits manque de Pêches Roses... Tu m'en trouves 5 ?"
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-noix",
+      "etat": "finie"
+     },
+     "texte": "Mmm ! La meilleure salade de l'Archipel."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-noix",
+      "etat": "prete"
+     },
+     "texte": "Tu l'as ?",
+     "question": "Tu me le donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Mmm ! La meilleure salade de l'Archipel.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "archipel-noix"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-noix",
+      "etat": "encours"
+     },
+     "texte": "Ma salade de fruits manque de Pêches Roses... Tu m'en trouves 5 ?"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-noix",
+      "etat": "nouvelle"
+     },
+     "texte": "Ma salade de fruits manque de Pêches Roses... Tu m'en trouves 5 ?",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "archipel-noix"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue dans l'Archipel !"
+    }
+   ]
+  },
+  {
+   "nom": "Couturière Moana",
+   "x": 14.0,
+   "y": 17.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#3d8a8a",
+   "texte": [
+    "Il me faut 2 Tissus Étoilés pour la robe de la fête..."
+   ],
+   "id": 14,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perles",
+      "etat": "finie"
+     },
+     "texte": "Elle brillera comme la mer la nuit !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perles",
+      "etat": "prete"
+     },
+     "texte": "Tu l'as ?",
+     "question": "Tu me le donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Elle brillera comme la mer la nuit !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "archipel-perles"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perles",
+      "etat": "encours"
+     },
+     "texte": "Il me faut 2 Tissus Étoilés pour la robe de la fête..."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perles",
+      "etat": "nouvelle"
+     },
+     "texte": "Il me faut 2 Tissus Étoilés pour la robe de la fête...",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "archipel-perles"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue dans l'Archipel !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 14.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 15
+  },
+  {
+   "nom": "Juge Nacre",
+   "x": 12.0,
+   "y": 12.0,
+   "cheveux": "#c97b3a",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Bienvenue au concours de beauté !"
+   ],
+   "id": 16,
+   "role": "beaute"
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 19,
+   "carte": "plage-des-marees",
+   "vx": 12,
+   "vy": 1
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "recif-corail",
+   "vx": 1,
+   "vy": 11
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "carte": "jungle-des-iles",
+   "vx": 24,
+   "vy": 12
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-bourg-corail",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-bourg-corail",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-bourg-corail",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-bourg-corail",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "salle-bourg-corail",
+   "vx": 4,
+   "vy": 6
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 3,
+ "meteo": "beau:80, pluie:20"
+}

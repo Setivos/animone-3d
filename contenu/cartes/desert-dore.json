@@ -4856,7 +4856,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 7,
-   "vue": 2
+   "vue": 2,
+   "revanche": "simoufen:41, solarenard:42, truffadore:42, simoufen:43, salamajeste:43",
+   "revancheSi": "champion"
   },
   {
    "nom": "Dresseur Arthur",
@@ -4874,7 +4876,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 8,
-   "vue": 3
+   "vue": 3,
+   "revanche": "simoufen:42, simoufen:43, solarenard:43",
+   "revancheSi": "champion"
   },
   {
    "nom": "Jardinier Jade",
@@ -4892,7 +4896,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 9,
-   "vue": 2
+   "vue": 2,
+   "revanche": "solarenard:42, truffadore:42, solarenard:43, salamajeste:43",
+   "revancheSi": "champion"
   },
   {
    "nom": "Musicien Chloé",
@@ -4910,7 +4916,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 10,
-   "vue": 3
+   "vue": 3,
+   "revanche": "simoufen:41, solarenard:42, salamajeste:42, solarenard:43, truffadore:43",
+   "revancheSi": "champion"
   },
   {
    "nom": "Botaniste Lou",
@@ -4928,7 +4936,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 11,
-   "vue": 2
+   "vue": 2,
+   "revanche": "simoufen:42, simoufen:43, solarenard:43",
+   "revancheSi": "champion"
   },
   {
    "nom": "coffre",

@@ -637,7 +637,9 @@
     "Quelle énergie ! Monte, le deuxième t'attend."
    ],
    "id": 3,
-   "drapeau": "ligue-adrien"
+   "drapeau": "ligue-adrien",
+   "revanche": "solarenard:42, rocaillon:40, aeroplume:41",
+   "revancheSi": "champion"
   },
   {
    "nom": "Championne Alix",
@@ -656,7 +658,9 @@
     "Tu es plus rapide que moi. Le dernier est tout là-haut."
    ],
    "id": 4,
-   "drapeau": "ligue-alix"
+   "drapeau": "ligue-alix",
+   "revanche": "maremoutre:43, bouquetine:42, electranguille:42",
+   "revancheSi": "champion"
   },
   {
    "nom": "Doyenne Garance",
@@ -677,7 +681,9 @@
     "Va voir le professeur Tilleul : il sera si fier."
    ],
    "id": 5,
-   "drapeau": "champion"
+   "drapeau": "champion",
+   "revanche": "titanroc:46, sylvaroi:45, blizzardine:45, ondine:46",
+   "revancheSi": "champion"
   },
   {
    "nom": "Doyenne Garance",

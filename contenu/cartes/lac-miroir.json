@@ -699,7 +699,8 @@
     "Bienvenue au Lac Miroir. Je soigne tes Animones avant la Ligue.",
     "Derrière moi, la Ligue des Amis t'attend... si tu connais déjà douze Animones."
    ],
-   "id": 3
+   "id": 3,
+   "soigne": true
   },
   {
    "nom": "Panneau",

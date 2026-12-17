@@ -1,0 +1,293 @@
+{
+ "nom": "Arène de Hautebrume",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "FFFFFFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFBFFFF"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "statue",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "stele",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "statue",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "statue",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "stele",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "statue",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "stele",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "statue": {
+   "bloque": 1
+  },
+  "colonne": {
+   "bloque": 1
+  },
+  "lanterne-pierre": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "stele": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Doyenne Nocturna",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "Je suis Nocturna, la doyenne. Je garde la dernière porte avant la Citadelle.",
+    "Quand l'ombre couvre le soleil... il ne reste que le courage."
+   ],
+   "equipe": "neonstellar:65, marecrapaud:66, gargolithe:67, fumerion:68, chaudronnoir:69, spectrogne:70",
+   "argent": 0,
+   "vaincu": [
+    "Ton courage a percé l'ombre. Le Badge Éclipse est le dernier. La Citadelle t'attend."
+   ],
+   "id": 1,
+   "drapeau": "badge-eclipse",
+   "revanche": "roncedent:77, nyctaile:78, brumessence:79, spectrogne:80, veillumen:81, neonstellar:82",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Alice",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "roncedent:65, duclipse:66, moucherombre:66",
+   "argent": 2800,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Hugo",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#c97b3a",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "lanterniac:66, marecrapaud:67, gargolithe:67",
+   "argent": 2800,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Ombre.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "hautebrume",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e2dcf2"
+}

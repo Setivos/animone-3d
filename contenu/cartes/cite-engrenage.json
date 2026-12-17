@@ -1,0 +1,865 @@
+{
+ "nom": "Cité-Engrenage",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "xxxxxxSxxxxRxxxxxxxxxx",
+  "xxxxSxxSSxxRxxxxxxxxxx",
+  "xxxxSSSSSxxRxxxxxxSxxx",
+  "xxxSSSSSSSxRxxxxSSSxSx",
+  "xxxxSxxSSSSRSSxxSxxxSx",
+  "xxxxSSSSSSxRSSxSSSSSSS",
+  "xxxxRxSxRSxRxSSRSSSSSx",
+  "xxxxxxxxxSSRSSxxSSSSSx",
+  "xxxxxxxxxSSRxSxxxSSxSS",
+  "xxxxxxxxxxxRxSxxxSxSSx",
+  "RRRRRRRRRRRRRRRRRRRRRR",
+  "SSxxxxxxxxxSxSSSxSSxxS",
+  "SSSSxxxxxxxxSSSxxxSSSx",
+  "SSSxxxxxxxxxxxxxxxxSxx",
+  "xxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxSxxxxxxxxxxxxxxx",
+  "xxxxSSSSxxxxxxxxxxxxxx",
+  "xxxSRSSSRxxxxxxRxxxRxx",
+  "xxxSSSSSSSxxxxxxxxxxxx",
+  "xxxxSSSSSxxxxxxxxxxxxx"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "tuyau",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "tuyau",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "caisse",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "grille": {
+   "bloque": 1
+  },
+  "engrenage-geant": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "tuyau": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "usine",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "maison-moderne",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "tour-metal",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "usine",
+   "x": 19,
+   "y": 15
+  }
+ ],
+ "entrees": [
+  {
+   "type": "mine",
+   "x": 11,
+   "y": 0
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 20.0,
+   "y": 10.0,
+   "barriere": true,
+   "drapeau": "badge-engrenage | visite:voie-ferree",
+   "texte": [
+    "Une barrière de chemin de fer, fermée.",
+    "« La voie est réservée aux dresseurs qui ont le Badge Engrenage. »"
+   ],
+   "id": 5
+  },
+  {
+   "nom": "Ambre",
+   "x": 17.0,
+   "y": 11.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#e3b23c",
+   "texte": [
+    "Les lanternes éloignent les mauvais rêves."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Enzo",
+   "x": 9.0,
+   "y": 13.0,
+   "cheveux": "#8c3b24",
+   "habit": "#3d8a8a",
+   "texte": [
+    "Les lanternes éloignent les mauvais rêves."
+   ],
+   "id": 11,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Anna",
+   "x": 16.0,
+   "y": 9.0,
+   "cheveux": "#8c3b24",
+   "habit": "#d98a3d",
+   "texte": [
+    "Les lanternes éloignent les mauvais rêves."
+   ],
+   "id": 12,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Cheminot Anselme",
+   "x": 12.0,
+   "y": 12.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#e3b23c",
+   "texte": [
+    "Je dois forger une clé pour la grille du sud de la Voie Ferrée. Tu m'apportes 5 Ferrailles ?"
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cadenas-cheminot",
+      "etat": "finie"
+     },
+     "texte": "Et voilà une clé toute neuve ! La grille du Cimetière des Engrenages est ouverte. Attention, ça grince..."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cadenas-cheminot",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Et voilà une clé toute neuve ! La grille du Cimetière des Engrenages est ouverte. Attention, ça grince...",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "cadenas-cheminot"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cadenas-cheminot",
+      "etat": "encours"
+     },
+     "texte": "Je dois forger une clé pour la grille du sud de la Voie Ferrée. Tu m'apportes 5 Ferrailles  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cadenas-cheminot",
+      "etat": "nouvelle"
+     },
+     "texte": "Je dois forger une clé pour la grille du sud de la Voie Ferrée. Tu m'apportes 5 Ferrailles ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "cadenas-cheminot"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "Horloger Tic",
+   "x": 16.0,
+   "y": 8.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d6fa8",
+   "texte": [
+    "Tic-tac... Un Horloguet remettrait mes horloges à l'heure !"
+   ],
+   "id": 14,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "horloguet-tic",
+      "etat": "finie"
+     },
+     "texte": "Tic-tac, tic-tac ! Tout est à l'heure. Merci !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "horloguet-tic",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Tic-tac, tic-tac ! Tout est à l'heure. Merci !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "horloguet-tic"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "horloguet-tic",
+      "etat": "encours"
+     },
+     "texte": "Tic-tac... Un Horloguet remettrait mes horloges à l'heure ! ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "horloguet-tic",
+      "etat": "nouvelle"
+     },
+     "texte": "Tic-tac... Un Horloguet remettrait mes horloges à l'heure !",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "horloguet-tic"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 6.0,
+   "y": 8.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 15
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 10,
+   "carte": "bois-mort",
+   "vx": 34,
+   "vy": 17
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "mine-abandonnee",
+   "vx": 18,
+   "vy": 32
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "voie-ferree",
+   "vx": 1,
+   "vy": 15
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-cite-engrenage",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-cite-engrenage",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-cite-engrenage",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-cite-engrenage",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 2,
+ "meteo": "brume:40, pluie:40, beau:20"
+}

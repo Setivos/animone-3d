@@ -1,0 +1,2163 @@
+{
+ "nom": "Sentier des Palmiers",
+ "largeur": 26,
+ "hauteur": 22,
+ "sol": [
+  ".............==...........",
+  ".............===..........",
+  "....:..........==.........",
+  "....::..........====......",
+  "..:::::.........===..=....",
+  "...:::..........=..===....",
+  ".:..:...:.......=..=.=....",
+  ":::...===========.==.=....",
+  ".:....=======.....=::=....",
+  ".....::::.:.=...===:.=....",
+  "......::.::.=...=....=....",
+  "......:::::.========.=====",
+  "........:.....===..=......",
+  "..........:....==..=......",
+  "........:===========......",
+  "...:....==:::...=......:::",
+  "....:...=:.::...=.....::::",
+  ".::.::======....=.:...::.:",
+  "....:...::.=:..:.:::.::::.",
+  "..........:===..:.:.::..:.",
+  "..:::........=.......:::..",
+  "...:.........=........:..."
+ ],
+ "hauteurs": [
+  "22222222222222222222222222",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "22222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 24,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 16
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 24,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 25,
+   "y": 21
+  }
+ ],
+ "decors": {
+  "palmier": {
+   "bloque": 1
+  },
+  "buisson-fleuri": {},
+  "arbre-tropical": {
+   "bloque": 1
+  },
+  "hautes-herbes": {
+   "herbe": 1
+  },
+  "fleurs-jaunes": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 24.0,
+   "y": 11.0,
+   "barriere": true,
+   "drapeau": "archipel-sceau",
+   "texte": [
+    "Une barrière de lumière ferme le chemin de l'est. Elle doit être liée au sceau ancien, quelque part sur le sentier..."
+   ],
+   "id": 5
+  },
+  {
+   "nom": "Dresseuse Hugo",
+   "x": 13.0,
+   "y": 3.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Je parie que mon équipe est plus mignonne que la tienne !"
+   ],
+   "equipe": "soleilard:83, perroquadore:83, singerie:84, arcensoleil:84",
+   "argent": 3320,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 6,
+   "vue": 2,
+   "revanche": "goelandor:95, papayeur:96, perroquadore:96, soleilard:97, singerie:97",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Ingénieure Anna",
+   "x": 12.0,
+   "y": 13.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#5a6a8a",
+   "dresseur": true,
+   "texte": [
+    "Je parie que mon équipe est plus mignonne que la tienne !"
+   ],
+   "equipe": "perroquadore:84, papayeur:84",
+   "argent": 3320,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 7,
+   "vue": 3,
+   "revanche": "singerie:96, perroquadore:97, papayeur:97",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "obstacle",
+   "x": 5.0,
+   "y": 16.0,
+   "obstacle": "sceau",
+   "texte": [
+    "Un sceau ancien brille sur une pierre. On dit qu'il ferme le chemin de l'Île Secrète, à l'est."
+   ],
+   "id": 8,
+   "drapeau": "archipel-sceau"
+  },
+  {
+   "nom": "coffre",
+   "x": 18.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 9
+  },
+  {
+   "nom": "arbuste",
+   "x": 23.0,
+   "y": 7.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 10
+  }
+ ],
+ "passages": [
+  {
+   "x": 13,
+   "y": 21,
+   "carte": "cratere-ville",
+   "vx": 11,
+   "vy": 1
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "carte": "port-banquise",
+   "vx": 11,
+   "vy": 18
+  },
+  {
+   "x": 25,
+   "y": 11,
+   "carte": "ile-secrete",
+   "vx": 1,
+   "vy": 10
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "perroquin",
+   "min": 78,
+   "max": 81,
+   "poids": 28
+  },
+  {
+   "animone": "papayeur",
+   "min": 78,
+   "max": 81,
+   "poids": 22
+  },
+  {
+   "animone": "soleilou",
+   "min": 78,
+   "max": 81,
+   "poids": 20
+  },
+  {
+   "animone": "arcenciou",
+   "min": 78,
+   "max": 81,
+   "poids": 18
+  },
+  {
+   "animone": "mouettard",
+   "min": 78,
+   "max": 80,
+   "poids": 16
+  },
+  {
+   "animone": "singerie",
+   "min": 81,
+   "max": 83,
+   "poids": 8,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  13.0,
+  11.0
+ ],
+ "region": 3,
+ "meteo": "beau:70, pluie:30",
+ "promeneurs": [
+  "perroquin",
+  "papayeur",
+  "soleilou",
+  "arcenciou"
+ ]
+}

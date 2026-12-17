@@ -1,0 +1,4765 @@
+{
+ "nom": "Tourbière Noire",
+ "largeur": 36,
+ "hauteur": 34,
+ "sol": [
+  "OOOOOOOOOOOOOOOOOOpOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOMppOOOOOOOOOOOOMOOO",
+  "OOOOOOOOOOOOOOOMMMMpOOOOOOOOOOOMMMOO",
+  "OOOOOOOOOOOOOOOMOMMpOOOOOOOOOOOOMOOO",
+  "OOOOOOOOOOOOOOMMMMOppOOOOOOOOOOOOOOO",
+  "OOOOOOMOOOOOOOOMMOMMpOOOOOOOOOOOOOOO",
+  "OOOOOOOMOOOOOOOMMOMOpppppppppOOOOOMO",
+  "OOOOOOMOOOOOOOOOOMMMWWOOOOOppOOOOOMM",
+  "MMMMOOOOOOOOOOOOOMWWWWWOOOOpOOOMMMMM",
+  "MMOOMOOOOOOOOOOOOOWWWWWWOOOpOMMOMMMM",
+  "MOMOMMOOOOOOOOOOOOWWWWWWOOppOOOMOMMO",
+  "MMOMMOOOOOOOOOOOOOMWWWWOpppOMMMMOMMO",
+  "OMMOMOOppppppppppppppppppOOOOOMMMMMM",
+  "OMMOOMOppOOOOOOOMMMOMOOOOOOOOOMMMMOO",
+  "OOMMOMMMppppOOOWWWMMOOOOOOOOOOOOOOOO",
+  "OOOMMMWWOOMpOWWWWWWOOOOOOOOOOOOOOOOO",
+  "OOMMMWWWWWOppWWWWWWOOOOOOOOOOOOOOOOO",
+  "OOOMMWWWWWMOppWWWWWOOOOOOOOOOOOOOOMO",
+  "OOOOMWWWWWOOOppWWWWOOOOOOOOOOOOOOMMM",
+  "OMOOOWWppppppppppppOOOOOOOOOOOOOOMMM",
+  "MMMOOOMpOOOMOOOOOOOOOOOOOOOOOOOMMMMM",
+  "MMOMOMMpOMMMMMOOOOOOOMOOOOOOOOOOMMMM",
+  "OOMOMOMpMMMOOOOOOOOOMMMOOOOOOOOOMMMM",
+  "OMOOOMMppppppppppppppppMOOOOOOOOOOMO",
+  "OOOOOOOOOMOMMMOOOOMMMMpppOOOOOOOOOOO",
+  "OOOOOOOOOMMMMMOOOOOMMMMOppOOOOOMMOOO",
+  "OOOOOOOOOOMMMOOOOMOOMMMMOppOOOOMMMOO",
+  "OOOOOOOOOMMOMMOOOOMMMMMOOOppOMMMMMMO",
+  "OOOOOOOOOOMMMOOOOOOMpppppppppOMMMMOO",
+  "OOOOOOOOOOOMOOOOOOOOpOOOOOOOOOOMMOOO",
+  "OOOOOOOOOOOOOOOOOOOppOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOpOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOppOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOpOOOOOOOOOOOOOOOOO"
+ ],
+ "hauteurs": [
+  "222222222222222222222222222222222222",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111110011111111111112",
+  "211111111111111111000001111111111112",
+  "211111111111111111000000111111111112",
+  "211111111111111111000000111111111112",
+  "211111111111111111100001111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111000111111111111111112",
+  "211111001111100000011111111111111112",
+  "211110000011100000011111111111111112",
+  "211110000011110000011111111111111112",
+  "211110000011111000011111111111111112",
+  "211110011111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "222222222222222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 3
+  },
+  {
+   "type": "roseaux",
+   "x": 31,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 4
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "lotus",
+   "x": 30,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 6
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "souche",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 8
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 31,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 11
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "type": "lotus",
+   "x": 27,
+   "y": 12
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 12
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "lotus",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "lotus",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "type": "souche",
+   "x": 27,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 14
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 15
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "souche",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "souche",
+   "x": 22,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 16
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 16
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "souche",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 17
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 17
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "souche",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 18
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "souche",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "souche",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 20
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 20
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 28,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 22
+  },
+  {
+   "type": "souche",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 22
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 22
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 23
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 31,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 23
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 24
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 24
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 25
+  },
+  {
+   "type": "lotus",
+   "x": 19,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 25
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 11,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 15,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 26
+  },
+  {
+   "type": "lotus",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 26
+  },
+  {
+   "type": "lotus",
+   "x": 27,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 10,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 27
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 28
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 28
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 32,
+   "y": 28
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 3,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 29
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 29
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 29
+  },
+  {
+   "type": "souche",
+   "x": 14,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 23,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 11,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 21,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 28,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 10,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 11,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 20,
+   "y": 31
+  },
+  {
+   "type": "lotus",
+   "x": 21,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 22,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 29,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 31,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 14,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 15,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 23,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 24,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 25,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 31,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 32
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 33
+  }
+ ],
+ "decors": {
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "roseaux": {
+   "herbe": 1
+  },
+  "souche": {
+   "bloque": 1
+  },
+  "lotus": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Archiviste Paul",
+   "x": 20.0,
+   "y": 26.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "Grrr... Tu n'as rien à faire ici. Prouve le contraire !"
+   ],
+   "equipe": "chaudronnoir:58, marionnuit:59, gargolithe:59",
+   "argent": 2320,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 4,
+   "vue": 2,
+   "revanche": "chaudronnoir:71, chaudronnoir:71, brumessence:72, gargolithe:72",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Allumeuse de réverbères Léon",
+   "x": 22.0,
+   "y": 13.0,
+   "cheveux": "#c97b3a",
+   "habit": "#4f7dc8",
+   "dresseur": true,
+   "texte": [
+    "Un étranger ? On va voir de quel métal tu es fait."
+   ],
+   "equipe": "brumessence:58, chaudronnoir:58, brumessence:59, fantomiaou:59",
+   "argent": 2320,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 5,
+   "vue": 3,
+   "revanche": "brumessence:70, chaudronnoir:71, marionnuit:71, gargolithe:72, chaudronnoir:72",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Chasseuse d'orages Camille",
+   "x": 6.0,
+   "y": 11.0,
+   "cheveux": "#5a3220",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "Un étranger ? On va voir de quel métal tu es fait."
+   ],
+   "equipe": "brumessence:59, brumessence:59",
+   "argent": 2320,
+   "vaincu": [
+    "La brume s'est levée sur ma défaite..."
+   ],
+   "id": 6,
+   "vue": 2,
+   "revanche": "brumessence:71, fantomiaou:72, brumessence:72",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Fossoyeur Simon",
+   "x": 28.0,
+   "y": 5.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Grrr... Tu n'as rien à faire ici. Prouve le contraire !"
+   ],
+   "equipe": "fantomiaou:58, chaudronnoir:59, chaudronnoir:59",
+   "argent": 2320,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 7,
+   "vue": 3,
+   "revanche": "chaudronnoir:71, chaudronnoir:71, marionnuit:72, fantomiaou:72",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Mécanicienne Nathan",
+   "x": 15.0,
+   "y": 22.0,
+   "cheveux": "#8c3b24",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Mes Animones ont l'air effrayants, mais ils sont très gentils. Sauf en combat !"
+   ],
+   "equipe": "brumessence:58, chaudronnoir:58, marionnuit:59, fantomiaou:59",
+   "argent": 2320,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 8,
+   "vue": 2,
+   "revanche": "chaudronnoir:70, brumessence:71, chaudronnoir:71, brumessence:72, marionnuit:72",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "coffre",
+   "x": 21.0,
+   "y": 22.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 9
+  },
+  {
+   "nom": "arbuste",
+   "x": 27.0,
+   "y": 13.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 10
+  }
+ ],
+ "passages": [
+  {
+   "x": 18,
+   "y": 33,
+   "carte": "noirmarais",
+   "vx": 11,
+   "vy": 1
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "carte": "ronceval",
+   "vx": 11,
+   "vy": 18
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "chaudrinou",
+   "min": 53,
+   "max": 56,
+   "poids": 30
+  },
+  {
+   "animone": "brumouille",
+   "min": 53,
+   "max": 56,
+   "poids": 26
+  },
+  {
+   "animone": "pantinou",
+   "min": 53,
+   "max": 56,
+   "poids": 22
+  },
+  {
+   "animone": "fantochat",
+   "min": 53,
+   "max": 56,
+   "poids": 18
+  },
+  {
+   "animone": "chaudronnoir",
+   "min": 56,
+   "max": 58,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "brumelin",
+   "min": 56,
+   "max": 58,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "gargouillon",
+   "min": 54,
+   "max": 57,
+   "poids": 10,
+   "moment": "nuit"
+  }
+ ],
+ "depart": [
+  18.0,
+  19.0
+ ],
+ "region": 2,
+ "meteo": "brume:70, pluie:30",
+ "promeneurs": [
+  "chaudrinou",
+  "brumouille",
+  "pantinou",
+  "fantochat"
+ ]
+}

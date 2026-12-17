@@ -1,0 +1,110 @@
+{
+ "nom": "Boutique de Ronceval",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "LLLLLLLL",
+  "LLLLLLLL",
+  "LLLLLLLL",
+  "LLLLLLLL",
+  "LLLLLLLL",
+  "LLLLBLLL"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "etagere-pots",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "comptoir",
+   "x": 5,
+   "y": 2
+  }
+ ],
+ "decors": {
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Marchande Suzon",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#d9a441",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bienvenue ! Tout ce qu'il faut pour l'aventure."
+   ],
+   "id": 1,
+   "vend": [
+    "bulle",
+    "super-bulle",
+    "baie-douce",
+    "grande-baie",
+    "bonbon-calin",
+    "etoile-reveil",
+    "repulsif",
+    "hyper-bulle",
+    "nectar",
+    "graine-tomate",
+    "graine-carotte",
+    "graine-fraise"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "ronceval",
+   "vx": 8,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dfe3ea"
+}

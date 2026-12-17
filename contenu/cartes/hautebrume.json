@@ -1,0 +1,998 @@
+{
+ "nom": "Hautebrume",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "SSSSSSSSSSSPSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSSSSSSkS",
+  "SSSSSSSSSSSPSSSSSSSkSk",
+  "SSSSSSSSSSSPSSSSSSkkSk",
+  "SSSSSSSSSkSPSSSSSkkkkS",
+  "SSSSPSSSPkkPSSSPkkkkkS",
+  "SSSSSSSkSSkPkSSSSkkkSS",
+  "SSSSSSSSkkkPkkSSSSkSkS",
+  "SSSSSSSSSkkPkSkSSSSkkk",
+  "PPPPPPPPPPPPkkSSSSkkkk",
+  "SSSSSSSSSSSSkkkSSSSkkk",
+  "SSSSSSkSSSSSSkSSSSSSkS",
+  "SSSSkkkSkSSSSSSSSSSSSS",
+  "SSSSkkkkkSSSSSSSSSSSSS",
+  "SSSSkkkkkkSSSSSSSSSSSS",
+  "SSSSSkkkkSSSSSSSSSSSSS",
+  "SSSSPkkSPSSSSSSPSSSPSS",
+  "SSSSSSkSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSS"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "stele",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 11,
+   "y": 12
+  },
+  {
+   "type": "stele",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "stele",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "stele",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "stele",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "grille": {
+   "bloque": 1
+  },
+  "citrouille-lanterne": {
+   "lumiere": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "stele": {
+   "bloque": 1
+  },
+  "arbre-mort": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "manoir",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "tour-magique",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "chapelle",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "manoir",
+   "x": 19,
+   "y": 15
+  }
+ ],
+ "entrees": [
+  {
+   "type": "mine",
+   "x": 0,
+   "y": 10
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 11.0,
+   "y": 1.0,
+   "barriere": true,
+   "drapeau": "badges-r2-9",
+   "texte": [
+    "La Citadelle de Brume... Ses portes ne s'ouvrent qu'aux dresseurs qui ont les neuf badges de Brumefer."
+   ],
+   "id": 4
+  },
+  {
+   "nom": "Côme",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#d9a441",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Tu viens de la Vallée de Trèfle ? Il paraît que tout y est vert !"
+   ],
+   "id": 9,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Anna",
+   "x": 9.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "texte": [
+    "La brume ne se lève jamais tout à fait, ici.",
+    "On s'y habitue."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Maël",
+   "x": 6.0,
+   "y": 14.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#d98a3d",
+   "texte": [
+    "Tu viens de la Vallée de Trèfle ? Il paraît que tout y est vert !"
+   ],
+   "id": 11,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Rival Kaï",
+   "x": 16.0,
+   "y": 17.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "C'est notre dernier combat avant la Citadelle.",
+    "Je veux savoir qui de nous deux est le meilleur. Pour de vrai !"
+   ],
+   "equipe": "molossacier:70, renarmure:70, solarenard:71, roncedent:70, squalacier:71, zephyrelle:72",
+   "argent": 8000,
+   "vaincu": [
+    "... Tu as gagné. Tu es le meilleur. Va arrêter ce Docteur. Je t'attendrai ici."
+   ],
+   "id": 12,
+   "si": "kai-6 & badge-eclipse",
+   "drapeau": "kai-7",
+   "vue": 4
+  },
+  {
+   "nom": "Veilleur Anselme",
+   "x": 6.0,
+   "y": 9.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#e3b23c",
+   "texte": [
+    "Mon registre a 300 pages. Tu as vu 150 Animones différents ?"
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-veilleur",
+      "etat": "finie"
+     },
+     "texte": "Le registre est presque complet. Bravo !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-veilleur",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Le registre est presque complet. Bravo !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "collection-veilleur"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-veilleur",
+      "etat": "encours"
+     },
+     "texte": "Mon registre a 300 pages. Tu as vu 150 Animones différents  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "collection-veilleur",
+      "etat": "nouvelle"
+     },
+     "texte": "Mon registre a 300 pages. Tu as vu 150 Animones différents ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "collection-veilleur"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "Maître des arènes Léandre",
+   "x": 18.0,
+   "y": 13.0,
+   "cheveux": "#d9a441",
+   "habit": "#d98a3d",
+   "texte": [
+    "Quatorze arènes, quatorze badges, deux régions... Tu crois pouvoir tous les gagner ?"
+   ],
+   "id": 14,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "tour-des-arenes",
+      "etat": "finie"
+     },
+     "texte": "Les quatorze badges ! Tu es le plus grand dresseur que j'aie jamais vu."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "tour-des-arenes",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Les quatorze badges ! Tu es le plus grand dresseur que j'aie jamais vu.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "tour-des-arenes"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "tour-des-arenes",
+      "etat": "encours"
+     },
+     "texte": "Quatorze arènes, quatorze badges, deux régions... Tu crois pouvoir tous les gagner  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "tour-des-arenes",
+      "etat": "nouvelle"
+     },
+     "texte": "Quatorze arènes, quatorze badges, deux régions... Tu crois pouvoir tous les gagner ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "tour-des-arenes"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 17.0,
+   "y": 2.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 15
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 10,
+   "carte": "tunnel-de-minebrune",
+   "vx": 37,
+   "vy": 14
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "citadelle-de-brume",
+   "vx": 13,
+   "vy": 24
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-hautebrume",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-hautebrume",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-hautebrume",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-hautebrume",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 2,
+ "meteo": "brume:80, neige:20"
+}

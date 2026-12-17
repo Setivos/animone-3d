@@ -1,0 +1,1072 @@
+{
+ "nom": "Récif de Corail",
+ "largeur": 24,
+ "hauteur": 22,
+ "sol": [
+  ":::::::::::::::::~~:~:::",
+  ":::::::::::::::::~~~~~~:",
+  "::::::::::::::::~:~~~~~:",
+  ":::::::::::::::::~~~~~:~",
+  "::::::::~::::::::~~~~~~:",
+  ":::::::~~~::::::~~~~~~~:",
+  "::::::~~~~~:::::~~~~~:::",
+  ":::::::~~~::::::~~~~~:::",
+  "::::~:::~:::::::~~~~::::",
+  "::~~~~::::~~~~~~~~::::::",
+  ":::~~:~:::~~~~~~~~::::::",
+  "ppp~:::~::~~~~~~~~::::pp",
+  "::pp~::::::~~~~~~~::::p:",
+  "::~ppppp:::~~~~~~~::::p:",
+  ":~~:~::pppppppppppppppp:",
+  ":~::::::::::p~:~~~::::::",
+  ":::::::::~::p~~~~~~:::::",
+  "::::::::~:~:p~~~~~::::::",
+  ":::::::~~~~:p~:~~:::::::",
+  "::::::::~~~~p:::::::::::",
+  "::::::::~~:~p:::::::::::",
+  ":::::::::~~~p:::::::::::"
+ ],
+ "hauteurs": [
+  "222222222222222220020222",
+  "211111111111111110000002",
+  "211111111111111101000002",
+  "211111111111111110000010",
+  "211111110111111110000002",
+  "211111100011111100000002",
+  "211111000001111100000112",
+  "211111100011111100000112",
+  "211101110111111100001112",
+  "210000111100000000111112",
+  "211001011100000000111112",
+  "211011101100000000111112",
+  "211101111110000000111112",
+  "210111111110000000111112",
+  "200101111111111111111112",
+  "201111111111101000111112",
+  "211111111011100000011112",
+  "211111110101100000111112",
+  "211111100001101001111112",
+  "211111110000111111111112",
+  "211111110010111111111112",
+  "222222222000222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "coquillages",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "coquillages",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "coquillages",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "coquillages",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "coquillages",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "coquillages",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "algues",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "coquillages",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "coquillages",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "coquillages",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "coquillages",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "coquillages",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "coquillages",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "coquillages",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "coquillages",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "coquillages",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "coquillages",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "algues",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "algues",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "algues",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "algues",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "algues",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "algues",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "algues",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "algues",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "algues",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "coquillages",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "coquillages",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "coquillages",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "coquillages",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "coquillages",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "coquillages",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "coquillages",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "coquillages",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "coquillages",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "coquillages",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 21
+  }
+ ],
+ "decors": {
+  "rocher": {
+   "bloque": 1
+  },
+  "algues": {
+   "herbe": 1
+  },
+  "coquillages": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 12.0,
+   "y": 20.0,
+   "barriere": true,
+   "drapeau": "archipel-scaphandre",
+   "texte": [
+    "Le récif plonge vers le fond... Sans scaphandre, impossible d'aller plus loin."
+   ],
+   "id": 5
+  },
+  {
+   "nom": "Campeur Lina",
+   "x": 6.0,
+   "y": 15.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "J'ai attrapé mon premier Animone sur cette route.",
+    "Il est devenu super fort !"
+   ],
+   "equipe": "anemonarque:79, perlamour:79",
+   "argent": 3120,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 6,
+   "vue": 2,
+   "revanche": "oursipique:91, anemonarque:92, perlamour:92",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Cuisinière Agathe",
+   "x": 4.0,
+   "y": 15.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "Hé ! Nos regards se sont croisés : c'est un combat !"
+   ],
+   "equipe": "oursipique:78, corallisse:79, anemonarque:79",
+   "argent": 3120,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 7,
+   "vue": 3,
+   "revanche": "perlamour:91, anemonarque:91, corallisse:92, oursipique:92",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "coffre",
+   "x": 5.0,
+   "y": 14.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 19.0,
+   "y": 17.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 11,
+   "carte": "bourg-corail",
+   "vx": 20,
+   "vy": 10
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "carte": "lagon-turquoise",
+   "vx": 1,
+   "vy": 10
+  },
+  {
+   "x": 12,
+   "y": 21,
+   "carte": "epaves-englouties",
+   "vx": 12,
+   "vy": 1
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "corallin",
+   "min": 73,
+   "max": 76,
+   "poids": 30
+  },
+  {
+   "animone": "anemouille",
+   "min": 73,
+   "max": 76,
+   "poids": 26
+  },
+  {
+   "animone": "oursinet",
+   "min": 73,
+   "max": 76,
+   "poids": 22
+  },
+  {
+   "animone": "perlinou",
+   "min": 73,
+   "max": 75,
+   "poids": 16
+  },
+  {
+   "animone": "corallume",
+   "min": 76,
+   "max": 78,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "dauphinou",
+   "min": 73,
+   "max": 76,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "poisclown",
+   "min": 73,
+   "max": 76,
+   "poids": 20,
+   "moment": "eau"
+  }
+ ],
+ "depart": [
+  12.0,
+  14.0
+ ],
+ "region": 3,
+ "meteo": "beau:80, pluie:20",
+ "promeneurs": [
+  "corallin",
+  "anemouille",
+  "dauphinou",
+  "oursinet"
+ ]
+}

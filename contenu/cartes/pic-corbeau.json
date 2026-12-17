@@ -1,0 +1,907 @@
+{
+ "nom": "Pic-Corbeau",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "SSSSSSSSSSSPSSSSSSSSSS",
+  "SSSTTSSSSSSPSSSSSSSSSS",
+  "SSTTTTSSSSSPSSSSSSSSSS",
+  "SSSTSTSSSSSPSSSSTSSSSS",
+  "SSSSTSSSSSSPSSSSTTSSSS",
+  "SSSSSSSSSTSPSSSTTTTSSS",
+  "SSSSPSTSPSTPSSSPTSSSSS",
+  "SSSSTTTTSTTPSSSSSSSSSS",
+  "SSSSTTTTTTSPSSSSSTTTSS",
+  "SSSTTTTTTTSPSSSSSSTSSS",
+  "SSSSTTTTTSSPPPPPPPPPPP",
+  "SSSSTTTTTSSPSSSSSSSSSS",
+  "SSSSSSTTSTSPSSSSSSSSSS",
+  "SSSSSSSSTSTPSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSTSSSSSS",
+  "SSSSSSSSSSSPSSTTTSSSSS",
+  "SSSSPSSSPSSPSTTPSTSSSS",
+  "SSSSSSSSSSSPSSTTSSSSSS",
+  "SSSSSSSSSSSPSSSTSSSSSS"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "stele",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "stele",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "stele",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "rocher-noir": {
+   "bloque": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "stele": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "manoir",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "maison-sombre",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "chapelle",
+   "x": 15,
+   "y": 15
+  }
+ ],
+ "entrees": [
+  {
+   "type": "descente",
+   "x": 11,
+   "y": 19
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 11.0,
+   "y": 1.0,
+   "barriere": true,
+   "drapeau": "badge-corbeau | visite:falaises-du-corbeau",
+   "texte": [
+    "Le vent hurle sur les falaises. Corvina : « Le Badge Corbeau d'abord ! »"
+   ],
+   "id": 4
+  },
+  {
+   "nom": "Léon",
+   "x": 13.0,
+   "y": 12.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Le champion de l'arène ne fait pas de cadeaux. Mais il est juste."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Camille",
+   "x": 14.0,
+   "y": 2.0,
+   "cheveux": "#c97b3a",
+   "habit": "#5a6a8a",
+   "texte": [
+    "Nos Animones sont faits de fer et d'ombre... mais ils ont un cœur, comme les tiens."
+   ],
+   "id": 11,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Ambre",
+   "x": 12.0,
+   "y": 15.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Autrefois, le soleil brillait sur Brumefer. Avant le Cœur de Brume..."
+   ],
+   "id": 12,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Ornithologue Plume",
+   "x": 17.0,
+   "y": 7.0,
+   "cheveux": "#5a3220",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Les Corbouilles savent parler, j'en suis sûre ! Tu m'en attrapes un ?"
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "corbouille-plume",
+      "etat": "finie"
+     },
+     "texte": "Il a dit « bonjour » ! Enfin, je crois. Merci !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "corbouille-plume",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Il a dit « bonjour » ! Enfin, je crois. Merci !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "corbouille-plume"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "corbouille-plume",
+      "etat": "encours"
+     },
+     "texte": "Les Corbouilles savent parler, j'en suis sûre ! Tu m'en attrapes un  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "corbouille-plume",
+      "etat": "nouvelle"
+     },
+     "texte": "Les Corbouilles savent parler, j'en suis sûre ! Tu m'en attrapes un ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "corbouille-plume"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "Chroniqueur Oswald",
+   "x": 14.0,
+   "y": 8.0,
+   "cheveux": "#d9a441",
+   "habit": "#d98a3d",
+   "texte": [
+    "Les gardiens de Brumefer... Personne ne les a tous vus. Tu oserais les affronter ?"
+   ],
+   "id": 14,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-brumefer",
+      "etat": "finie"
+     },
+     "texte": "Les cinq gardiens ! Les légendes étaient vraies. Merci, voyageur."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-brumefer",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Les cinq gardiens ! Les légendes étaient vraies. Merci, voyageur.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "gardiens-brumefer"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-brumefer",
+      "etat": "encours"
+     },
+     "texte": "Les gardiens de Brumefer... Personne ne les a tous vus. Tu oserais les affronter  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "gardiens-brumefer",
+      "etat": "nouvelle"
+     },
+     "texte": "Les gardiens de Brumefer... Personne ne les a tous vus. Tu oserais les affronter ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "gardiens-brumefer"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 18.0,
+   "y": 9.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 15
+  }
+ ],
+ "passages": [
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "gorges-electriques",
+   "vx": 1,
+   "vy": 15
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "falaises-du-corbeau",
+   "vx": 18,
+   "vy": 35
+  },
+  {
+   "x": 11,
+   "y": 19,
+   "carte": "grotte-aux-cristaux-noirs",
+   "vx": 18,
+   "vy": 1
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-pic-corbeau",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-pic-corbeau",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-pic-corbeau",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-pic-corbeau",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 2,
+ "meteo": "brume:60, beau:40"
+}

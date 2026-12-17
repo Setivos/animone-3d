@@ -97,7 +97,8 @@
    "texte": [
     "Les pétales portent bonheur... et je soigne tes Animones !"
    ],
-   "id": 1
+   "id": 1,
+   "soigne": true
   }
  ],
  "passages": [

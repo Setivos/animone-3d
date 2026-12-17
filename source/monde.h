@@ -48,6 +48,8 @@ static Mon duoMon; static int duoMonOn;     /* à deux sur la même console : l'
 static void duoMaj(float dt); static void duoDessiner3D(void); static void duoDessiner2D(void);   /* multi.h */
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
 static int cartesMaj(float dt); static void cartesDessiner2D(void); static int cartesActif(void);   /* cartes.h */
+static int voyageMaj(float dt); static void voyageDessiner2D(void);   /* voyage.h */
+static void voyageLancer(const char *type, const char *texte, const char *carte, float x, float z);
 static int albumMaj(void); static int albumActif(void); static void albumApres3D(void); static void albumDessiner2D(void);   /* album.h */
 static int missionsMaj(void); static void missionsDessiner2D(void); static int missionsActif(void); static void succesVerifier(void);   /* succes.h */
 static void progressionMaj(void);   /* progression.h */
@@ -73,6 +75,7 @@ static void direTexte(const char *nom, const char *t) {
 static void infoBreve(const char *s) { snprintf(M.info, sizeof M.info, "%s", s); M.infoT = 2.5f; }
 
 static void promeneursPlacer(float jx, float jz); static void promeneursMaj(float dt); static void promeneursDessiner(void);
+static struct { int on; float dx, dz; } GLI;      /* on glisse sur la glace (glisser) */
 static void mondeEntrer(const char *carte, float x, float z) {
     static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
     int neuve = strcmp(C.id, carte) != 0;
@@ -84,7 +87,7 @@ static void mondeEntrer(const char *carte, float x, float z) {
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
     M.ntrace = 0; M.suiv = v3(x, hauteurSol(x, z), z + 0.8f); M.banniere = 3.0f; M.pasSansRencontre = 2;
-    M.surf = 0; PHYS_EAU = 0; if (C.interieur) M.monture = 0;
+    M.surf = 0; PHYS_EAU = 0; GLI.on = 0; if (C.interieur) M.monture = 0;
     if (neuve && C.sombre) { int e = eclaireur(); char b[120];       /* une grotte sombre (comme Animone 2D) */
         if (e) snprintf(b, sizeof b, "Il fait noir... %s éclaire le chemin !", P.equipe[e - 1].surnom); else snprintf(b, sizeof b, "Il fait tout noir ! Un Animone Flamme ou Étincelle t'aiderait à y voir.");
         infoBreve(b); M.infoT = 4; }
@@ -187,6 +190,25 @@ static void surfEssayer(float dx, float dz) {
     char b[96]; snprintf(b, sizeof b, "%s te porte sur l'eau !", P.equipe[q].surnom); infoBreve(b);
 }
 
+/* sur la glace d'une carte « glisse » (la Grotte de Glace, comme Animone 2D) : un pas et on file tout droit, dans une des 8
+   directions, jusqu'à ce qu'un obstacle nous arrête ou qu'on quitte la glace */
+static int surGlace(void) { int x = (int)floorf(M.x), z = (int)floorf(M.z); return C.glisse && !M.surf && x >= 0 && z >= 0 && x < C.L && z < C.H && C.sol[z][x] == 'i'; }
+static int glisser(float vx, float vz, float l, float dt) {
+    if (!surGlace()) { GLI.on = 0; return 0; }
+    if (!GLI.on) {
+        if (l < .35f) return 0;
+        float a = floorf(atan2f(vz, vx) / (PI / 4) + .5f) * (PI / 4); GLI.on = 1; GLI.dx = cosf(a); GLI.dz = sinf(a);
+        if (fabsf(GLI.dx) < .01f) GLI.dx = 0; if (fabsf(GLI.dz) < .01f) GLI.dz = 0;
+    }
+    float pas = 6.f * dt, x0 = M.x, z0 = M.z, cx = 0, cz = 0;
+    if (!GLI.dx) cx = clampf(floorf(M.x) + .5f - M.x, -pas * .4f, pas * .4f);      /* on se recentre sur la rangée */
+    if (!GLI.dz) cz = clampf(floorf(M.z) + .5f - M.z, -pas * .4f, pas * .4f);
+    physDeplacer(&M.x, &M.z, GLI.dx * pas + cx, GLI.dz * pas + cz, 0.24f);
+    M.angle = angleVers(M.angle, atan2f(GLI.dx, GLI.dz), clampf(dt * 12, 0, 1)); M.marche = 0; M.vitesse = 6;
+    if ((M.x - x0) * GLI.dx + (M.z - z0) * GLI.dz < pas * .3f) { GLI.on = 0; M.vitesse = 0; }      /* arrêté par un obstacle */
+    return 1;
+}
+
 static void mondeMaj(float dt) {
     { static float tm = 0; if ((tm -= dt) <= 0) { tm = 1; meteoMaj(); } }      /* la météo change toutes les 3 heures (meteoMaj) */
     C.amb = ambianceMoment(C.ambBase);                                          /* l'heure qui passe : le soir, la nuit, l'aube */
@@ -195,6 +217,7 @@ static void mondeMaj(float dt) {
     if (M.infoT > 0) M.infoT -= dt;
     if (OPT.inverser) IN.cam = -IN.cam;
     cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
+    if (voyageMaj(dt)) return;       /* en bateau ou en train (voyage.h) */
     if (cartesMaj(dt)) return;       /* le Duel d'Animones, par-dessus le monde (cartes.h) */
     /* une conversation en cours */
     if (M.nlignes) {
@@ -228,7 +251,8 @@ static void mondeMaj(float dt) {
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
     float vx = rx * IN.mx - fx * IN.my, vz = rz * IN.mx - fz * IN.my, l = sqrtf(vx * vx + vz * vz);
-    if (l > 0.05f) {
+    if (glisser(vx, vz, l, dt)) M.course = 0;
+    else if (l > 0.05f) {
         M.course = IN.courir;
         float v = (M.surf ? vitesseDe("surf", 4.2f) : M.monture ? vitesseDe("monture", 7.6f) : vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f)) * (l > 1 ? 1 : l) * platBonus(EP_VITESSE);
         surfEssayer(vx / l, vz / l);       /* de l'eau devant, et un Animone qui nage : il nous porte */
@@ -367,6 +391,7 @@ static void mondeDessiner2D(void) {
     missionsDessiner2D();
     raidDessiner2D();
     tutoDessiner2D();
+    voyageDessiner2D();              /* le voyage en bateau ou en train (voyage.h) */
     cartesDessiner2D();              /* le Duel d'Animones (cartes.h) : par-dessus tout */
 }
 #include "promeneurs.h"

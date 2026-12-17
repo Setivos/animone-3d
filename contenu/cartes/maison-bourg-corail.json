@@ -1,0 +1,105 @@
+{
+ "nom": "Maison de Bourg-Corail",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHHHHHH",
+  "HHHBHHHH"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "table",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "canape",
+   "x": 7,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Habitant",
+   "x": 5.0,
+   "y": 2.0,
+   "cheveux": "#8c3b24",
+   "habit": "#d98a3d",
+   "texte": [
+    "Tu viens de la Vallée de Trèfle ? Il paraît qu'il y a des montagnes là-bas !"
+   ],
+   "id": 1,
+   "action": "hasard",
+   "rayon": 1
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "bourg-corail",
+   "vx": 4,
+   "vy": 17,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8f8ff"
+}

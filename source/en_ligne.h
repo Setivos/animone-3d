@@ -942,11 +942,13 @@ static void coopDebut(const char *id, int role, const char *nom) {
 /* un tour à trois : nous (0), l'allié (2), le dresseur (1) ; par priorité puis vitesse */
 static void coopTour(const char *mien, const char *sien) {
     B.nev = B.iev = 0; B.tev = 0;
+    B.tours++;
+    int passe = B.sacObj[0] != 0; if (passe) sacSoigner();        /* le joueur 1 se sert de son sac au lieu d'attaquer (combat.h) */
     int att[3] = {-1, attaqueSauvage(), -1};
     if (coopDispo(0)) { att[0] = pvpDecode(mien, 0); if (att[0] < 0) att[0] = P.equipe[B.moi].att[0]; }
     if (coopDispo(2)) { att[2] = pvpDecode(sien, 2); if (att[2] < 0) att[2] = B.allie.att[0]; }
     int ord[3], n = 0; float v[3];
-    for (int c = 0; c < 3; c++) if (c == 1 || coopDispo(c)) { ord[n++] = c; v[c] = vitesse(c); }
+    for (int c = 0; c < 3; c++) if (c == 1 || (coopDispo(c) && !(passe && !c))) { ord[n++] = c; v[c] = vitesse(c); }
     for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) {           /* priorité, puis vitesse (égalité : au hasard) */
         int a = ord[i], b = ord[j], pa = ATT[att[a]].prio, pb = ATT[att[b]].prio;
         if (pb > pa || (pb == pa && (v[b] > v[a] || (v[b] == v[a] && rand() % 2)))) { ord[i] = b; ord[j] = a; }

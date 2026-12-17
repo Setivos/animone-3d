@@ -1,0 +1,885 @@
+{
+ "nom": "Étang des Lanternes",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "kkkkkkkkkkkkkkkkSSSkkk",
+  "kkkSkSkkkkkkkkkSSSSSkk",
+  "kkkkkkkkkkkkkkkkSSSSkk",
+  "kkkkkkkkkkkkkkkkkSSkSk",
+  "kkkkkkkkkkkkkkkkSSSSSS",
+  "kkkkkkkkkWWWWWkkkSSSkS",
+  "kkkkkkkkWWWWWWWWkkSkSS",
+  "kkkkkkkWWWWWWWWWWkSSSk",
+  "kkkkkkWWWWWWWWWWWkkSSS",
+  "kkkkkkWWWWWWWWWWWkkkkk",
+  "kkkkkkWWWWWWWWWWWkkkPP",
+  "kkkkkkWWWWWWWWWWWkkkkP",
+  "kkkkkkkWWWWWWWWkkkkkkP",
+  "kkkkkkkkkWWWWSSkkkkkkP",
+  "kkkkkkkkkkSPPPPPPPPPPP",
+  "kkkkkkkkkkkSkkSkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111110000011111112",
+  "2111111100000000111112",
+  "2111111000000000011112",
+  "2111110000000000011112",
+  "2111110000000000011112",
+  "2111110000000000011112",
+  "2111110000000000011112",
+  "2111111000000001111112",
+  "2111111110000111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "stele",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "stele",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "stele",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "stele",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "stele",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "stele",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "stele",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "stele",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "stele",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "stele",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "stele",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "stele",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "stele",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "stele": {
+   "bloque": 1
+  },
+  "champi-lumineux": {
+   "lumiere": 1
+  },
+  "citrouille-lanterne": {
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Chasseuse d'orages Iris",
+   "x": 18.0,
+   "y": 15.0,
+   "cheveux": "#8c3b24",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "La nuit tombe vite sur Brumefer...",
+    "Un combat pour se réchauffer ?"
+   ],
+   "equipe": "spectrogne:46, chardombre:47, spectrogne:47",
+   "argent": 1840,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 3,
+   "vue": 2,
+   "revanche": "gremlinox:59, lanterniac:59, lanterniac:60, chardombre:60",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Mécanicienne Margaux",
+   "x": 16.0,
+   "y": 3.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "Les Animones de fer ne reculent jamais. Et moi non plus !"
+   ],
+   "equipe": "lanterniac:46, spectrogne:46, gremlinox:47, arachnuit:47",
+   "argent": 1840,
+   "vaincu": [
+    "La brume s'est levée sur ma défaite..."
+   ],
+   "id": 4,
+   "vue": 3,
+   "revanche": "lanterniac:58, arachnuit:59, chardombre:59, spectrogne:60, lanterniac:60",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Fossoyeur Sarah",
+   "x": 14.0,
+   "y": 17.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Un étranger ? On va voir de quel métal tu es fait."
+   ],
+   "equipe": "arachnuit:47, chardombre:47",
+   "argent": 1840,
+   "vaincu": [
+    "La brume s'est levée sur ma défaite..."
+   ],
+   "id": 5,
+   "vue": 2,
+   "revanche": "gremlinox:59, spectrogne:60, chardombre:60",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 4.0,
+   "coffre": true,
+   "donne": "etoile-reveil:1",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "arbuste",
+   "x": 12.0,
+   "y": 3.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 7
+  }
+ ],
+ "passages": [
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "bourg-lanterne",
+   "vx": 1,
+   "vy": 10
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "lanterlou",
+   "min": 41,
+   "max": 44,
+   "poids": 30
+  },
+  {
+   "animone": "spectrel",
+   "min": 41,
+   "max": 44,
+   "poids": 26
+  },
+  {
+   "animone": "gremlou",
+   "min": 41,
+   "max": 44,
+   "poids": 22
+  },
+  {
+   "animone": "araignette",
+   "min": 41,
+   "max": 44,
+   "poids": 18
+  },
+  {
+   "animone": "gouttox",
+   "min": 41,
+   "max": 44,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "lanterloup",
+   "min": 44,
+   "max": 46,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "spectreuil",
+   "min": 44,
+   "max": 46,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "chardonnet",
+   "min": 42,
+   "max": 45,
+   "poids": 10,
+   "moment": "nuit"
+  },
+  {
+   "animone": "lanterpin",
+   "min": 41,
+   "max": 45,
+   "poids": 18
+  }
+ ],
+ "depart": [
+  11.0,
+  14.0
+ ],
+ "region": 2,
+ "meteo": "brume:70, beau:30",
+ "promeneurs": [
+  "lanterlou",
+  "spectrel",
+  "gouttox",
+  "gremlou"
+ ]
+}

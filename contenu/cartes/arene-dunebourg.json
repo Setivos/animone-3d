@@ -219,7 +219,9 @@
     "Tu as éteint mon feu... Prends le Badge Braise."
    ],
    "id": 1,
-   "drapeau": "badge-braise"
+   "drapeau": "badge-braise",
+   "revanche": "solarenard:44, lanternix:45, fumerolle:46, solflamme:47, cendragon:48",
+   "revancheSi": "champion"
   },
   {
    "nom": "Apprenti Nathan",

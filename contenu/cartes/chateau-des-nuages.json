@@ -1552,7 +1552,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 7,
-   "vue": 2
+   "vue": 2,
+   "revanche": "cendragon:62, blizzarou:62, chauvette:63, moufflor:63",
+   "revancheSi": "champion"
   },
   {
    "nom": "Rêveuse Noé",
@@ -1570,7 +1572,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 8,
-   "vue": 3
+   "vue": 3,
+   "revanche": "moufflor:61, cendragon:62, cendragon:62, chauvette:63, blizzarou:63",
+   "revancheSi": "champion"
   },
   {
    "nom": "Pêcheuse Clara",
@@ -1589,7 +1593,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 9,
-   "vue": 2
+   "vue": 2,
+   "revanche": "blizzarou:62, blizzarou:63, cendragon:63",
+   "revancheSi": "champion"
   },
   {
    "nom": "dragonarc",

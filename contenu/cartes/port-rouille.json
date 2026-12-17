@@ -1,0 +1,799 @@
+{
+ "nom": "Port-Rouille",
+ "largeur": 24,
+ "hauteur": 22,
+ "sol": [
+  "SSSSSSuuuSSSPSSSSSSSSSSS",
+  "SSSSuuSuuuuSPSSSSSSSSSSS",
+  "SSSSSuuSSSSSPSSSSSSSSSSS",
+  "SSSSSuuSSSSSPSSSSSSSSSSS",
+  "SSSSSSSuSSSSPSSSSSSSSSSS",
+  "SSSSSSSuSSSSPSSSSSSSSSSS",
+  "SSSSPSuuPSSSPSSPSSSPSSSS",
+  "SSSSSSSuSSSSPuSSSSSSSSSS",
+  "SSSSSSSSSSSSPuSSSSSSSSSS",
+  "SSSSSSSSSSSuPuSuSSSSSSSS",
+  "SSSSSSSSSSSSPuuSSSSSSSSS",
+  "SSSSSSuuuSSSPuSSSSSSSSSS",
+  "SSSuSSSuSSSSSSSSuSSSSSSS",
+  "SSuuuSSSSSSSSSSuuuSSSSSS",
+  "SSSuSSSSSSSSSSSSuSuSSSSS",
+  "SSSSSSSSSSSSSSSuuuuSSSSS",
+  "SSSSuSSSSSSSSSSSSuSPSSSS",
+  "SSSuSuSSSSSSSSSuuSuuSSSS",
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWW",
+  "WWWWWWWWWWWWWWWWWWWWWWWW"
+ ],
+ "hauteurs": [
+  "222222222222222222222222",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "000000000000000000000000",
+  "000000000000000000000000",
+  "000000000000000000000000",
+  "000000000000000000000000"
+ ],
+ "decor": [
+  {
+   "type": "tonneau",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "tonneau",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "tonneau",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "tonneau",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "tonneau",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "tonneau",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "tonneau",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "tonneau",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "tonneau",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "tonneau",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "tonneau",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "tonneau",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "tonneau",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "tonneau",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "tonneau",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "tonneau",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "tonneau",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "tonneau",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "tonneau",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "caisse",
+   "x": 23,
+   "y": 17
+  }
+ ],
+ "decors": {
+  "tonneau": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "entrepot",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "maison-brique",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "bateau",
+   "x": 19,
+   "y": 14
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Capitaine Yann",
+   "x": 6.0,
+   "y": 13.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#3d8a8a",
+   "texte": [
+    "Terre !"
+   ],
+   "id": 3,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "coeur-brume",
+      "etat": "nouvelle"
+     },
+     "texte": "Terre ! Bienvenue à Port-Rouille, au pays de Brumefer.|D'après les marins, le Docteur Ferraille se cache dans une citadelle, tout au nord.|Pour y entrer, il faudra les neuf badges de Brumefer. Commence par Bourg-Lanterne, au nord du Chemin des Épaves.",
+     "actions": [
+      {
+       "type": "quete",
+       "quete": "coeur-brume"
+      },
+      {
+       "type": "drapeau",
+       "drapeau": "r2-arrivee"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Le bateau pour la Vallée de Trèfle part quand tu veux.",
+     "question": "Rentrer à Port-Bleu ?",
+     "reponses": [
+      {
+       "texte": "Oui",
+       "dit": "Larguez les amarres !",
+       "actions": [
+        {
+         "type": "aller",
+         "carte": "port-bleu",
+         "x": 11,
+         "y": 10
+        }
+       ]
+      },
+      {
+       "texte": "Non",
+       "dit": "Bonne route, moussaillon !",
+       "actions": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nom": "Romane",
+   "x": 17.0,
+   "y": 12.0,
+   "cheveux": "#f4f1ea",
+   "habit": "#6a4c9c",
+   "texte": [
+    "La brume ne se lève jamais tout à fait, ici.",
+    "On s'y habitue."
+   ],
+   "id": 7,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Théo",
+   "x": 17.0,
+   "y": 11.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Autrefois, le soleil brillait sur Brumefer. Avant le Cœur de Brume..."
+   ],
+   "id": 8,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Théo",
+   "x": 21.0,
+   "y": 3.0,
+   "cheveux": "#c97b3a",
+   "habit": "#3d8a8a",
+   "texte": [
+    "Tu viens de la Vallée de Trèfle ? Il paraît que tout y est vert !"
+   ],
+   "id": 9,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Docker Bruno",
+   "x": 9.0,
+   "y": 8.0,
+   "cheveux": "#d9a441",
+   "habit": "#6a4c9c",
+   "texte": [
+    "Ce bateau prend l'eau... Tu as 3 Ferrailles ?"
+   ],
+   "id": 10,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "ferraille-bruno",
+      "etat": "finie"
+     },
+     "texte": "Parfait ! Il flottera encore cent ans."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "ferraille-bruno",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Parfait ! Il flottera encore cent ans.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "ferraille-bruno"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "ferraille-bruno",
+      "etat": "encours"
+     },
+     "texte": "Ce bateau prend l'eau... Tu as 3 Ferrailles  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "ferraille-bruno",
+      "etat": "nouvelle"
+     },
+     "texte": "Ce bateau prend l'eau... Tu as 3 Ferrailles ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "ferraille-bruno"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 3.0,
+   "y": 7.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 11
+  }
+ ],
+ "passages": [
+  {
+   "x": 12,
+   "y": 0,
+   "carte": "chemin-des-epaves",
+   "vx": 18,
+   "vy": 32
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-port-rouille",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-port-rouille",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "maison-port-rouille",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  12.0,
+  11.0
+ ],
+ "region": 2,
+ "meteo": "brume:60, pluie:40"
+}

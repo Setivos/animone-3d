@@ -326,9 +326,13 @@ static void dexDessiner(void) {
 static void badgesDessiner(void) {
     histoireCharger(); char b[64]; snprintf(b, sizeof b, "Badges   %d / %d", nbBadges(), NBADGES);
     cadrePlein = 1; cadre(b);
+    static const char *RN[4] = {"", "Vallée de Trèfle", "Terres de Brumefer", "Archipel des Marées"};
+    int reg = MN.sel < NBADGES ? BADGES[MN.sel].region : 1, deb = 0, nr = 0;       /* une page par région (L / R) */
+    for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg) { if (!nr) deb = i; nr++; }
+    text(RN[reg >= 1 && reg <= 3 ? reg : 0], (W - 4 * 280 - 3 * 20) / 2.f, 62, 26, DOUX2, 0, 0, INK);
     float bw = 280, bh = 150, x0 = (W - 4 * bw - 3 * 20) / 2.f;
-    for (int i = 0; i < NBADGES && i < 12; i++) {
-        float x = x0 + (i % 4) * (bw + 20), y = 100 + (i / 4) * (bh + 20); int f = i == MN.sel;
+    for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg && i - deb < 12) {
+        int r = i - deb; float x = x0 + (r % 4) * (bw + 20), y = 108 + (r / 4) * (bh + 20); int f = i == MN.sel;
         char k[48]; snprintf(k, sizeof k, "badge-%s", BADGES[i].id); int a = aDrap(k);
         carteListe(x, y, bw, bh, 20, f, a ? HEX(0xfff6ea) : HEX(0xf1e8ee));
         Col c = RGBA((int)(BADGES[i].couleur.x * 255), (int)(BADGES[i].couleur.y * 255), (int)(BADGES[i].couleur.z * 255), 1);
@@ -339,7 +343,7 @@ static void badgesDessiner(void) {
         text(BADGES[i].ville, x + 116, y + bh / 2 + 16, 17, DOUX, 0, 0, INK);
     }
     if (!NBADGES) text("Pas encore de badge.", W / 2.f, 300, 26, DOUX2, 1, 0, INK);
-    aide("Les badges se gagnent dans les arènes.    B : retour");
+    aide("Les badges se gagnent dans les arènes.    L / R : région    B : retour");
 }
 
 /* ---------------------------------------------------------------- le carnet de quêtes (SUB_CARNET d'Animone 2D) */
@@ -405,11 +409,11 @@ static int sacCatDe(int ligne) {
     return 3;
 }
 static int sacListe(int *l) { int n = 0; for (int i = 0; i < sacLignes(); i++) if (!sacCat || sacCatDe(i) == sacCat) l[n++] = i; return n; }
-static void sacOnglet(int c) { sacCat = (c + SAC_NCAT) % SAC_NCAT; int l[72], n = sacListe(l); MN.sel = n ? l[0] : 0; sacHaut = 0; }
+static void sacOnglet(int c) { sacCat = (c + SAC_NCAT) % SAC_NCAT; int l[MAX_SAC + 1], n = sacListe(l); MN.sel = n ? l[0] : 0; sacHaut = 0; }
 static void sacOngletsMaj(void) {
     if (MN.page != PG_SAC || MN.cible >= 0) return;
     e2Toile();
-    int l[72], n = sacListe(l), pos = -1; float px = (W - 760) / 2.f;
+    int l[MAX_SAC + 1], n = sacListe(l), pos = -1; float px = (W - 760) / 2.f;
     for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
     if (pos < 0 && MN.sel >= 0 && MN.sel < sacLignes()) { sacCat = 0; n = sacListe(l); pos = MN.sel; }   /* une ligne d'une autre poche : on montre tout (comme Animone 2D) */
     if (pos < 0 && n) { pos = 0; MN.sel = l[0]; }
@@ -450,13 +454,13 @@ static void sacDessiner(void) {
     }
     if (!touchMode) text("L / R", px + 740, 60, 16, DOUX2, 2, 0, INK);
     snprintf(b, sizeof b, "%d pièces", P.argent); text(b, px + 24, 60, 18, DOUX2, 0, 0, INK);
-    int l[72], n = sacListe(l);
+    int l[MAX_SAC + 1], n = sacListe(l);
     if (!n) text("Rien dans cette poche.", W / 2.f, 260, 24, DOUX2, 1, 0, INK);
     for (int k = 0; k < SAC_LIGNES && sacHaut + k < n; k++) {
         int i = l[sacHaut + k]; float x = px + 30, y = 196 + k * 72; int f = i == MN.sel;
         const char *id = sacId(i);
         carteListe(x, y, 640, 64, 16, f, f ? CLAIR : HEX(0xfff6ea));
-        text(i == 0 ? "Bulles" : objetNom(id), x + 26, y + 32, 26, INK, 0, 0, INK);
+        text(i == 0 ? "Bulle" : objetNom(id), x + 26, y + 32, 26, INK, 0, 0, INK);
         snprintf(b, sizeof b, "x %d", sacCompte(id)); text(b, x + 620, y + 32, 24, INK, 2, 0, INK);
     }
     if (n > SAC_LIGNES) {

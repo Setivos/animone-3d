@@ -520,6 +520,7 @@ static int autotestMaj(float dt) {
     case 16:
         if (ETAT != E_COMBAT) { verifier(P.n == 2 && P.attrapes[espIdx("lucioly")], "attraper Lucioly avec une Bulle"); suivante(); break; }
         if (B.etat == B_MENU) { B.sauvage.pv = 1; B.pvCible[1] = 1; P.equipe[B.moi].pv = P.equipe[B.moi].pvmax; B.sel = 1; IN.a = 1; }
+        else if (B.etat == B_SAC) { SACC.poche = 0; IN.a = 1; }      /* le sac : la Bulle */
         if (B.bulleVisible && B.secoue > 0.2f && B.secoue < 0.25f) capture("8-bulle");
         if (AT.t > 60) { verifier(0, "attraper Lucioly avec une Bulle"); suivante(); }
         break;
@@ -938,7 +939,7 @@ static int autotestMaj(float dt) {
         }
         if (ATH.phase == 1 && AT.t > 0.3f) { capture("32-sac"); IN.rb = 1; ATH.phase = 12; AT.t = 0; break; }      /* R : la poche suivante (Soins) */
         if (ATH.phase == 12 && AT.t > 0.3f) {
-            int l[72], n = sacListe(l), ok = n > 0; for (int i = 0; i < n; i++) ok &= sacCatDe(l[i]) == 1;
+            int l[MAX_SAC + 1], n = sacListe(l), ok = n > 0; for (int i = 0; i < n; i++) ok &= sacCatDe(l[i]) == 1;
             verifier(sacCat == 1 && ok && sacCatDe(MN.sel) == 1, "le sac : la poche Soins ne montre que les soins (comme Animone 2D)");
             capture("32b-sac-soins");
             for (int i = 0; i < n; i++) if (!strcmp(sacId(l[i]), "baie-douce")) MN.sel = l[i];
@@ -987,9 +988,9 @@ static int autotestMaj(float dt) {
         }
         break;
     case 56: /* un coffre, un objet par terre, un arbuste à baies */
-        if (ATH.phase == 0) { M.nlignes = 0; ATH.i = P.bulles; ATH.argent = P.argent; verifier(atParlerA("bourg-trefle", "coffre"), "le coffre de Bourg-Trèfle"); ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 0) { M.nlignes = 0; ATH.i = sacCompte("super-bulle"); ATH.argent = P.argent; verifier(atParlerA("bourg-trefle", "coffre"), "le coffre de Bourg-Trèfle"); ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1) { if (AT.t < 0.3f || atJouer(dt)) break;
-            verifier(P.bulles == ATH.i + 3 && P.argent == ATH.argent + 300, "le coffre donne 3 Super Bulles et 300 pièces");
+            verifier(sacCompte("super-bulle") == ATH.i + 3 && P.argent == ATH.argent + 300, "le coffre donne 3 Super Bulles et 300 pièces");
             capture("37-coffre"); ATH.phase = 11; AT.t = 0; break; }
         if (ATH.phase == 11) { if (AT.t < 0.1f) break;
             ATH.i = sacCompte("baie-douce"); verifier(atParlerA("plage-coquillages", "arbuste"), "un arbuste de la Plage"); ATH.phase = 2; AT.t = 0; break; }
@@ -2064,21 +2065,110 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 0) {
             garde = P; char *t = lireDonnee("partie-convertie.json");
             int ok = t && chargerTexte(t); free(t);
-            verifier(ok && P.n == 2 && P.nres == 3 && P.argent == 4321 && P.bulles == 7, "partie 2D convertie : l'équipe, la réserve, les pièces, les Bulles");
+            verifier(ok && P.n == 2 && P.nres == 3 && P.argent == 4321 && P.bulles == 4 && sacCompte("super-bulle") == 3, "partie 2D convertie : l'équipe, la réserve, les pièces, les Bulles");
             Mon *m = &P.equipe[0];
             verifier(ok && !strcmp(ESP[m->esp].id, "trefflin") && m->niv == 22 && m->brillant && !strcmp(m->surnom, "Feuillu") && !strcmp(m->tenu, "bandeau-force") && m->natt == 2 && m->vict == 12
                      && P.equipe[1].pv == 0 && P.equipe[1].etat == ET_POISON && !strcmp(P.equipe[1].surnom, ESP[P.equipe[1].esp].nom), "ses Animones : niveau, brillant, surnom, objet tenu, attaques, carnet, état");
             verifier(ok && P.reserve[0].ranch == 1 && P.reserve[1].ranch == 2 && P.reserve[2].teinte == 0x5fa8d9, "la réserve : le ranch, l'enclos, les couleurs");
-            verifier(ok && P.ndrap > 1400 && P.nsac == 90 && aDrap("badge-feuille") && aDrap("quete:farine-margot:finie") && aDrap("coffre:bois-des-champignons:11") && aDrap("tenue:kimono")
+            verifier(ok && P.ndrap > 1400 && P.nsac == 91 && aDrap("badge-feuille") && aDrap("quete:farine-margot:finie") && aDrap("coffre:bois-des-champignons:11") && aDrap("tenue:kimono")
                      && !aDrap("cueilli:route-1:5:2026-12-16"), "plus de 1400 drapeaux et 90 objets (une partie avancée tient dans la sauvegarde)");
             verifier(ok && P.npension == 1 && P.noeufs == 1 && P.nmeubles == 1 && P.njardin == 1 && P.champs == 8 && P.tourPalier == 10 && cptVal("miner") == 7 && P.misReussies == 14 && P.ncartes == 1 && P.cartes[0].b == 1,
                      "la pension, les œufs, la maison, le jardin, la tour, les compteurs, les cartes du Duel");
             char lk[600]; lookTexte(&P.look, lk, sizeof lk); verifier(strstr(lk, "haut:robe-volants:ffb347") && strstr(lk, "cheveux:couettes:d9a441"), "l'apparence du héros");
-            int nd = P.ndrap; char *t2 = sauvegardeTexte(); ok = chargerTexte(t2); free(t2); verifier(ok && P.ndrap == nd && P.nsac == 90, "sauvegardée puis relue par le jeu : rien ne se perd");
+            int nd = P.ndrap; char *t2 = sauvegardeTexte(); ok = chargerTexte(t2); free(t2); verifier(ok && P.ndrap == nd && P.nsac == 91, "sauvegardée puis relue par le jeu : rien ne se perd");
             oterDrap("badge-feuille"); verifier(!aDrap("badge-feuille") && aDrap("visite:route-1"), "un drapeau retiré ne se retrouve plus");
             P.look.taille = 100; C.id[0] = 0; mondeEntrer(P.carte, P.x, P.z); M.infoT = 0; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > 1.f) { capture("81-partie-2d"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { P = garde; verifier(aDrap("badge-flocon"), "la partie du scénario est revenue"); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 76: { /* les régions 2 et 3, Brumefer et l'Archipel (demande de steve, 2026-12-17) : chaque carte, puis la glace, le bateau, les revanches, la carte du monde, les badges */
+        static Partie garde; static cJSON *liste; static int i, vues, ko, pireT, pireA; static char pire[40];
+        if (ATH.phase == 0) { garde = P; liste = lireJSON("cartes/liste.json"); i = -1; vues = ko = pireT = pireA = 0; ATH.phase = 1; AT.t = 1; heureForcee = 12; snprintf(meteoForcee, sizeof meteoForcee, "beau"); break; }
+        if (ATH.phase == 1) {
+            static int prise; if (AT.t <= .12f) break;
+            if (i >= 0 && !prise) {
+                if (STATS_IMAGE.triangles > pireT) { pireT = STATS_IMAGE.triangles; pireA = STATS_IMAGE.appels; snprintf(pire, sizeof pire, "%s", C.id); }
+                if (STATS_IMAGE.appels > 300 || STATS_IMAGE.triangles > 150000) { char b[96]; snprintf(b, sizeof b, "budget d'une image à %s : %d appels, %d triangles", C.id, STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(0, b); }
+                static const char *PH[] = {"port-rouille", "bourg-lanterne", "cite-engrenage", "mine-abandonnee", "citadelle-de-brume", "port-maree", "ile-volcan", "banquise", "abysses", "temple-du-ciel", "solaria", "arene-solaria"};
+                for (int k = 0; k < 12; k++) if (!strcmp(PH[k], C.id)) { char b[64]; snprintf(b, sizeof b, "82-%s", C.id); M.infoT = 0; capture(b); prise = 1; }
+                if (prise) break;      /* (la capture se fait à la fin de l'image) */
+            }
+            prise = 0;
+            for (i++; i < cJSON_GetArraySize(liste); i++) { const char *id = jstr(cJSON_GetArrayItem(liste, i), "id", ""); int z1 = 0; for (int k = 0; k < NVALLEE; k++) z1 |= !strcmp(CARTES_VALLEE[k], id); if (!z1) break; }
+            if (i < cJSON_GetArraySize(liste)) {
+                const char *id = jstr(cJSON_GetArrayItem(liste, i), "id", ""); C.id[0] = 0; mondeEntrer(id, 1.5f, 1.5f); placerLibre(); M.camAngle = .4f; CAMERA.cran = C.interieur ? 0 : 1; M.nlignes = 0; vues++;
+                if (strcmp(C.id, id) || !C.nblocs || !C.npass) { ko++; SDL_Log("[test] carte ratée : %s", id); }
+                for (int k = 0; k < C.npass; k++) { Passage *q = &C.pass[k]; char n[96]; snprintf(n, sizeof n, "cartes/%s.json", q->carte); cJSON *j = lireJSON(n);   /* chaque passage : sa carte existe, on y arrive sur une case libre */
+                    if (!j || q->vx >= jnum(j, "largeur", 0) || q->vy >= jnum(j, "hauteur", 0)) { ko++; SDL_Log("[test] %s : passage vers « %s » raté", C.id, q->carte); } cJSON_Delete(j); }
+                AT.t = 0; break;
+            }
+            SDL_Log("[test] Brumefer et l'Archipel : %d cartes ; la plus lourde : %s, %d appels, %d triangles", vues, pire, pireA, pireT);
+            cJSON_Delete(liste); liste = NULL; CAMERA.cran = 1;
+            verifier(vues >= 109 && !ko, "les cartes de Brumefer et de l'Archipel se chargent, leurs passages mènent quelque part");
+            /* la glace : un pas vers le nord, et on file jusqu'à la neige du fond */
+            C.id[0] = 0; mondeEntrer("grotte-de-glace", 5.5f, 11.5f); M.nlignes = 0; verifier(C.glisse && C.region == 3, "la Grotte de Glace : on y glisse");
+            glisser(0, -1, 1, .016f); for (int k = 0; k < 600 && GLI.on; k++) glisser(0, 0, 0, .016f);
+            SDL_Log("[test] la glace : arrêt en %.2f, %.2f", M.x, M.z); verifier(!GLI.on && M.z < 9 && fabsf(M.x - 5.5f) < .3f, "un pas sur la glace : on glisse tout droit jusqu'à un obstacle");
+            { M.x = 5.5f; M.z = 8.5f; float x = M.x; glisser(1, 0, 1, .016f); for (int k = 0; k < 600 && GLI.on; k++) glisser(0, 0, 0, .016f); verifier(M.x > x + 1, "puis on repart dans une autre direction"); }
+            capture("83-glace"); ATH.phase = 2; AT.t = 0; break;      /* (la carte suivante : 0,2 s après) */
+        }
+        if (ATH.phase == 2) {      /* le bateau : la capitaine Ondine, une fois Brumefer sauvé */
+            if (AT.t < .2f) break;
+            poserDrap("r2-fin"); C.id[0] = 0; mondeEntrer("port-bleu", 11.5f, 10.5f); M.nlignes = 0;
+            verifier(C.region == 1 && carteExiste("port-rouille") && carteExiste("port-maree"), "les bateaux ont où aller");
+            cJSON *a = cJSON_Parse("{\"type\":\"aller\",\"carte\":\"port-maree\",\"x\":11,\"y\":12,\"voyage\":\"bateau\",\"texte\":\"Cap au sud, vers l'Archipel des Marées...\"}");
+            H.finale = a; H.qui = 0; lancerFinale(); cJSON_Delete(a);
+            verifier(VOY.on && !strcmp(C.id, "port-bleu"), "le voyage en bateau commence"); ATH.phase = 3; AT.t = 0; break;
+        }
+        if (ATH.phase == 3) {
+            if (AT.t > 1 && VOY.on && AT.t < 1 + dt * 1.5f) capture("84-bateau");
+            if (VOY.on && AT.t < 5) break;
+            verifier(!strcmp(C.id, "port-maree") && C.region == 3 && mapSong() != SONG_BRUME, "on arrive à Port-Marée, dans l'Archipel");
+            C.id[0] = 0; mondeEntrer("chemin-des-epaves", -1, -1); heureForcee = 12; verifier(C.region == 2 && mapSong() == SONG_BRUME, "la musique des routes de Brumefer"); M.nlignes = 0;
+            /* une revanche : un dresseur battu, une fois la Ligue gagnée */
+            int d = -1; for (int k = 0; k < C.npnj; k++) if (C.pnj[k].sorte == HB_DRESSEUR && C.pnj[k].revanche[0]) { d = k; break; }
+            verifier(d >= 0, "les dresseurs ont une équipe de revanche");
+            if (d >= 0) { char k[80]; cleDresseur(&C.pnj[d], k, sizeof k); poserDrap(k); char si[40]; snprintf(si, sizeof si, "%s", C.pnj[d].revancheSi); oterDrap(si);
+                int non = proposerRevanche(&C.pnj[d], d); poserDrap(si); soignerEquipe(); int oui = proposerRevanche(&C.pnj[d], d);
+                verifier(!non && oui && M.nlignes, "la revanche n'est proposée qu'une fois champion");
+                M.nlignes = 0; M.apresLignes = NULL; replPoser(); verifier(H.nrep == 2, "oui ou non"); int ar = C.pnj[d].argent; (void)ar; replChoisir(0);
+                verifier(B.dresseur && !strncmp(H.drapCombat, "revanche:", 9), "la revanche commence"); snprintf(k, sizeof k, "%s", H.drapCombat);
+                finCombatHistoire(1); M.versCombat = 0; B.apres = NULL; M.nlignes = 0; M.flash = 0; ETAT = E_MONDE;
+                verifier(aDrap(k) && !proposerRevanche(&C.pnj[d], d), "gagnée : à demain"); }
+            menuOuvrir(); carteMondeOuvrir(); verifier(CM.region == 2 && CM.nreg == 3 && CM.n == 85, "la carte du monde : on est à Brumefer"); ATH.phase = 4; AT.t = 0; break;
+        }
+        if (ATH.phase == 4 && AT.t > .3f) { capture("85-carte-brumefer"); ATH.phase = 41; break; }
+        if (ATH.phase == 41) { memset(&IN, 0, sizeof IN); IN.rb = 1; carteMondeMaj(dt); IN.rb = 0; verifier(CM.region == 3 && CM.z[CM.sel].region == 3, "R : l'Archipel des Marées"); ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .3f) { capture("86-carte-archipel"); ATH.phase = 51; break; }
+        if (ATH.phase == 51) { poserDrap("badge-flocon"); MN.page = PG_BADGES; MN.sel = 0; memset(&IN, 0, sizeof IN); IN.rb = 1; menusMaj(dt); IN.rb = 0;
+            verifier(BADGES[MN.sel].region == 2 && (!MN.sel || BADGES[MN.sel - 1].region == 1), "les badges : une page par région"); ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 && AT.t > .3f) { capture("87-badges-brumefer"); ATH.phase = 7; break; }
+        if (ATH.phase == 7) { MN.page = PG_AUCUNE; P = garde; drapChange(); heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 77: { /* le sac en combat (demande de steve, 2026-12-17) : les Bulles, les soins, pour qui */
+        static Partie garde; int l[MAX_SAC + 1];
+        if (ATH.phase == 0) { garde = P; soignerEquipe(); P.bulles = 5; sacAjouter("super-bulle", 3); sacAjouter("bulle-onde", 2); sacAjouter("baie-douce", 3); sacAjouter("etoile-reveil", 1);
+            combatDemarrer(espIdx("bulloutre"), 12); ETAT = E_COMBAT; B.etat = B_MENU; B.nev = B.iev = 0; B.intro = 5; SACC.poche = 0; SACC.sel[0] = SACC.sel[1] = 0;
+            verifier(bulleBonus("super-bulle") == 1.6f && bulleBonus("bulle-onde") == 3.5f && bulleBonus("bulle-flamme") == 1 && bulleBonus("bulle-rapide") == 3.5f, "chaque sorte de Bulle a sa force (une Bulle Onde contre un Animone Onde)");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { B.sel = 1; IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .2f) { verifier(B.etat == B_SAC && SACC.poche == 0 && saccListe(0, l) >= 3, "le bouton Sac ouvre la poche des Bulles"); capture("88-sac-bulles"); ATH.phase = 3; break; }
+        if (ATH.phase == 3) { IN.rb = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .2f) { verifier(SACC.poche == 1 && saccListe(1, l) >= 2, "R : la poche des soins"); capture("89-sac-soins"); ATH.phase = 5; break; }
+        if (ATH.phase == 5) { int n = saccListe(1, l); for (int i = 0; i < n; i++) if (!strcmp(saccId(l[i]), "baie-douce")) SACC.sel[1] = i;
+            ATH.i = sacCompte("baie-douce"); P.equipe[B.moi].pv = P.equipe[B.moi].pvmax; IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 && AT.t > .1f) { verifier(B.etat == B_SACQUI, "une baie : pour qui ?"); SACC.qui = B.moi; IN.a = 1; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .1f) { verifier(B.etat == B_SACQUI && SACC.msgT > 0 && sacCompte("baie-douce") == ATH.i, "en pleine forme : la baie est gardée");
+            P.equipe[B.moi].pv = 1; capture("90-sac-qui"); ATH.phase = 8; break; }
+        if (ATH.phase == 8) { IN.a = 1; ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9 && AT.t > .1f) { int pv = 0, att = 0; for (int i = 0; i < B.nev; i++) { if (B.ev[i].type == EV_PV && !B.ev[i].cote && B.ev[i].val > 1) pv = 1; if (B.ev[i].type == EV_ATT && B.ev[i].cote == 1) att = 1; }
+            verifier(B.etat == B_SUITE && pv && att && sacCompte("baie-douce") == ATH.i - 1 && B.tours == 1, "la baie soigne, puis l'adversaire joue");
+            B.etat = B_MENU; B.nev = B.iev = 0; B.issue = 0; B.sauvage.pv = B.sauvage.pvmax; P.equipe[B.moi].pv = P.equipe[B.moi].pvmax; int b0 = P.bulles; ATH.i = sacCompte("bulle-onde"); lancerBulle("bulle-onde");
+            verifier(sacCompte("bulle-onde") == ATH.i - 1 && P.bulles == b0 && strstr(B.ev[0].txt, "Bulle Onde"), "la Bulle Onde est lancée (les Bulles simples restent)");
+            B.dresseur = 1; sacOuvrirCombat(); verifier(SACC.poche == 1 && bulleRefus() != NULL, "contre un dresseur : les soins tout de suite, pas de Bulle"); B.dresseur = 0;
+            /* relever un Animone K.O. pendant le combat */
+            if (P.n > 1) { int k = B.moi ? 0 : 1; P.equipe[k].pv = 0; B.etat = B_MENU; sacUtiliserCombat("etoile-reveil", k); verifier(P.equipe[k].pv > 0 && sacCompte("etoile-reveil") == 0, "l'Étoile Réveil relève un Animone K.O."); }
+            B.apres = NULL; B.nev = B.iev = 0; B.issue = 0; ETAT = E_MONDE; P = garde; drapChange(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

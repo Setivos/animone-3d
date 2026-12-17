@@ -4601,7 +4601,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 5,
-   "vue": 2
+   "vue": 2,
+   "revanche": "volcanours:50, hanamikado:50, mycorhizon:51, volcanours:51",
+   "revancheSi": "champion"
   },
   {
    "nom": "Ingénieure Maël",
@@ -4620,7 +4622,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 6,
-   "vue": 3
+   "vue": 3,
+   "revanche": "hanamikado:49, volcanours:50, hanamikado:50, volcanours:51, tortarbre:51",
+   "revancheSi": "champion"
   },
   {
    "nom": "Campeur Théo",
@@ -4639,7 +4643,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 7,
-   "vue": 2
+   "vue": 2,
+   "revanche": "tortarbre:50, tournesolar:51, hanamikado:51",
+   "revancheSi": "champion"
   },
   {
    "nom": "Randonneur Louis",
@@ -4658,7 +4664,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 8,
-   "vue": 3
+   "vue": 3,
+   "revanche": "volcanours:50, tortarbre:50, mycorhizon:51, volcanours:51",
+   "revancheSi": "champion"
   },
   {
    "nom": "Dresseur Manon",
@@ -4677,7 +4685,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 9,
-   "vue": 2
+   "vue": 2,
+   "revanche": "mycorhizon:49, volcanours:50, tortarbre:50, tournesolar:51, hanamikado:51",
+   "revancheSi": "champion"
   },
   {
    "nom": "coffre",

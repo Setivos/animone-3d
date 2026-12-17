@@ -1,0 +1,959 @@
+{
+ "nom": "Cratère-Ville",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "vvvvvvvvvvvPvvvvvvvvvv",
+  "vvvvvvvvvvvPvvvvvvvvvv",
+  "vvvvvvvvvvvPvvvvvvvvvv",
+  "vvvvvrvvvvvPvvvvvvvvvv",
+  "vvvvrrvvvvvPvvvvvvvvvv",
+  "vvvvvrvvvvvPrvvvvrrrvv",
+  "vvvvPvvvPvvPrrvPrvrvrv",
+  "vvvvvrvvvvvPrvvvvrrrvv",
+  "vvvrrrrvvvvPvvvrrrvvvv",
+  "vvvrrrrrvvvPvvvvrvvvvv",
+  "vvrrrrrrvvvPPPPPPPPPPP",
+  "vvvrrrrrvvvPvvvvvvvvvv",
+  "vvvrrrrrvvvPvvvvvvvvvv",
+  "vvvvvrvvvvvPvvrvvvvvvv",
+  "vvvvvvvvvvvPvrrrvvvvvv",
+  "vvvvvvvvvvvPrvrrvvvvvv",
+  "vvvvvvrvrvrPvrrvvvvvvv",
+  "vvvvPvrvPrrPvvrPvvvPvv",
+  "vvvvvrrrrrvPvvvvvvvvvv",
+  "vvvvvvrvrrrPvvvvvvvvvv"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "tonneau",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "tonneau",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "tonneau",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "tonneau",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "tonneau",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "tonneau",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "tonneau",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "tonneau",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "tonneau",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "rocher-noir": {
+   "bloque": 1
+  },
+  "rocher-fumant": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "tonneau": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "maison-brique",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "cabane",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "maison-sable",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "entrepot",
+   "x": 19,
+   "y": 15
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Chloé",
+   "x": 10.0,
+   "y": 5.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#5a6a8a",
+   "texte": [
+    "Les champions de l'Archipel sont les plus forts du monde, à ce qu'on dit."
+   ],
+   "id": 9,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Axel",
+   "x": 15.0,
+   "y": 7.0,
+   "cheveux": "#8c3b24",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Quand la mer est calme, on peut surfer d'une île à l'autre sur le dos d'un Animone Onde."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Vieux Tiki",
+   "x": 14.0,
+   "y": 9.0,
+   "cheveux": "#5a3220",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Mon perroquet est parti... Un Perroquin me ferait tant plaisir."
+   ],
+   "id": 11,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perroquet",
+      "etat": "finie"
+     },
+     "texte": "Il répète déjà mon nom ! Merci, merci !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perroquet",
+      "etat": "prete"
+     },
+     "texte": "Tu l'as ?",
+     "question": "Tu me le donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Il répète déjà mon nom ! Merci, merci !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "archipel-perroquet"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perroquet",
+      "etat": "encours"
+     },
+     "texte": "Mon perroquet est parti... Un Perroquin me ferait tant plaisir."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-perroquet",
+      "etat": "nouvelle"
+     },
+     "texte": "Mon perroquet est parti... Un Perroquin me ferait tant plaisir.",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "archipel-perroquet"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue dans l'Archipel !"
+    }
+   ]
+  },
+  {
+   "nom": "Forgeronne Pélé",
+   "x": 5.0,
+   "y": 6.0,
+   "cheveux": "#c97b3a",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Les cloches sont fendues ! Il me faut 3 Minerais de Fer."
+   ],
+   "id": 12,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-lave",
+      "etat": "finie"
+     },
+     "texte": "Ding, dong ! Elles sonnent comme neuves."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-lave",
+      "etat": "prete"
+     },
+     "texte": "Tu l'as ?",
+     "question": "Tu me le donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Ding, dong ! Elles sonnent comme neuves.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "archipel-lave"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-lave",
+      "etat": "encours"
+     },
+     "texte": "Les cloches sont fendues ! Il me faut 3 Minerais de Fer."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-lave",
+      "etat": "nouvelle"
+     },
+     "texte": "Les cloches sont fendues ! Il me faut 3 Minerais de Fer.",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "archipel-lave"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue dans l'Archipel !"
+    }
+   ]
+  },
+  {
+   "nom": "Glacier Tom",
+   "x": 4.0,
+   "y": 2.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#e3b23c",
+   "texte": [
+    "Mes glaces fondent ! Une Glacinelle les garderait au frais..."
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-glacon",
+      "etat": "finie"
+     },
+     "texte": "Enfin des glaces qui ne fondent pas !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-glacon",
+      "etat": "prete"
+     },
+     "texte": "Tu l'as ?",
+     "question": "Tu me le donnes ?",
+     "reponses": [
+      {
+       "texte": "Oui, tiens !",
+       "dit": "Enfin des glaces qui ne fondent pas !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "archipel-glacon"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends !",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-glacon",
+      "etat": "encours"
+     },
+     "texte": "Mes glaces fondent ! Une Glacinelle les garderait au frais..."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "archipel-glacon",
+      "etat": "nouvelle"
+     },
+     "texte": "Mes glaces fondent ! Une Glacinelle les garderait au frais...",
+     "question": "Tu veux bien m'aider ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "archipel-glacon"
+        }
+       ]
+      },
+      {
+       "texte": "Non merci",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bienvenue dans l'Archipel !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 13.0,
+   "y": 12.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 14
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 19,
+   "carte": "jungle-des-iles",
+   "vx": 13,
+   "vy": 1
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "ile-volcan",
+   "vx": 1,
+   "vy": 12
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "sentier-des-palmiers",
+   "vx": 13,
+   "vy": 20
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-cratere-ville",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-cratere-ville",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-cratere-ville",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-cratere-ville",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "volcan",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 3,
+ "meteo": "beau:80, pluie:20"
+}

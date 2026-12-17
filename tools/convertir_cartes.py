@@ -1,7 +1,8 @@
 """Convertit des cartes d'Animone (format Tiled .tmj, isométrique) en cartes d'Animone 3D (contenu/cartes/*.json).
 
     python3 tools/convertir_cartes.py <dossier contenu d'Animone> bourg-trefle route-1 bois-luciole
-    python3 tools/convertir_cartes.py <dossier contenu d'Animone> --vallee      # toutes les cartes extérieures de la Vallée de Trèfle
+    python3 tools/convertir_cartes.py <dossier contenu d'Animone> --vallee      # la Vallée de Trèfle (zone 1) et ses intérieurs
+    python3 tools/convertir_cartes.py <dossier contenu d'Animone> --tout        # les trois zones : Vallée, Terres de Brumefer, Archipel des Marées
 
 Les sols, décors et bâtiments sont repris par leur nom dans les jeux de tuiles d'Animone (tuiles/*.tsj) : le jeu 3D
 dessine chaque nom (source/decors.h) et lit dans la carte s'il bloque, s'il est une haute herbe ou s'il éclaire.
@@ -11,13 +12,15 @@ contenu/animones/ (les autres sont ignorés). Les hauteurs sont calculées ici (
 """
 import json, os, re, sys
 
+sys.dont_write_bytecode = True
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 src = sys.argv[1]
 noms = sys.argv[2:]
-if noms == ['--vallee']:      # la région 1 de monde.json : les cartes du dehors (les intérieurs ont un « parent »)
+if noms in (['--vallee'], ['--tout']):      # la région 1 de monde.json, ou toutes : les cartes du dehors (les intérieurs ont un « parent »)
     zones = json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))['zones']
-    noms = [z["carte"] for z in zones if z.get('region') == 1 and not z.get('parent')
+    noms = [z["carte"] for z in zones if (z.get('region') == 1 or noms == ['--tout']) and not z.get('parent')
             and not z['carte'].startswith('test-')]
     # puis les intérieurs : tout ce qu'on atteint par une porte (teleport) depuis ces cartes (les maisons du Village des Joueurs aussi)
     def portes(n):
@@ -64,9 +67,16 @@ def nomDecor(n):
     """« bambou-49 » -> « bambou », « barriere-x » -> « barriere »"""
     n = re.sub(r'(-\d+)+$', '', n)
     return 'barriere' if n.startswith('barriere') else n
+REGION = {z['carte']: z.get('region', 1) for z in json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))['zones']}
 def ambiance(nom, lignes):
+    a = ambianceDe(nom, lignes)
+    return 'brumefer' if REGION.get(nom, 1) == 2 and a in ('jour', 'mer') else a
+def ambianceDe(nom, lignes):
     tout = ''.join(lignes); compte = lambda cs: sum(tout.count(c) for c in cs) / max(1, len(tout))
-    if 'grotte' in nom or 'crypte' in nom or compte('gc') > .3: return 'grotte'
+    if nom in ('abysses', 'epaves-englouties'): return 'abysses'      # sous la mer
+    if nom == 'temple-du-ciel': return 'nuages'
+    if 'jungle' in nom: return 'jour'
+    if nom.startswith(('mine-', 'tunnel-')) or 'grotte' in nom or 'crypte' in nom or compte('gc') > .3: return 'grotte'
     if 'volcan' in nom or compte('vle') > .3: return 'volcan'
     if 'neige' in nom or 'gele' in nom or 'givre' in nom or compte('ni') > .3: return 'neige'
     if 'desert' in nom or 'dune' in nom or 'oasis' in nom or compte('d') > .3: return 'desert'
@@ -92,6 +102,20 @@ EN_PLUS = {'route-1': [{'animone': 'trefflin', 'min': 3, 'max': 4, 'poids': 8}],
 PROMENEURS = {'bourg-trefle': ['trefflin', 'braisou', 'bulloutre', 'pioupette', 'lucioly', 'mimouton', 'champichou', 'zapinou', 'goutelette', 'galetou']}
 SOIGNE = {'Mamie Rose'}        # parler à cet habitant soigne l'équipe
 animones = {f[:-5] for f in os.listdir(os.path.join(RACINE, 'contenu', 'animones')) if f.endswith('.json')}
+
+NOUVEAUX = {n for n in noms if REGION.get(re.sub(r'^(arene|boutique|maison|nid|salle)-', '', n), 1) != 1}      # Brumefer, l'Archipel et leurs intérieurs
+CHEVEUX2 = ['#6b3b1f', '#3a2a1a', '#d9a441', '#8c3b24', '#2f2f3a', '#b8b8b8', '#5a3220', '#c97b3a']
+HABIT2 = ['#4f7d3c', '#c8553d', '#4f7dc8', '#6a4c9c', '#d98a3d', '#3d8a8a', '#b84a7a', '#7a6a4a', '#5a6a8a', '#e3b23c']
+def couleurs(p, carte, o, defaut):
+    """les cheveux et l'habit : d'après son dessin en 2D ; sans couleur connue, dans les régions 2 et 3, une tenue tirée de son nom"""
+    s = p.get('sprite', '')
+    if s == 'soigneuse' and carte in NOUVEAUX: return ['#f29ab8', '#ffffff']
+    if s in COULEURS and s != 'fille' or carte not in NOUVEAUX: return COULEURS.get(s, defaut)
+    h = sum((i + 1) * ord(c) for i, c in enumerate(carte + o['name'] + str(o['id'])))
+    return [CHEVEUX2[h % len(CHEVEUX2)], HABIT2[h // 7 % len(HABIT2)]]
+# l'apparence donnée dans l'atelier 2D (« g,0,3,1… ») -> pnj3d.json (l'atelier 3D → Habitants), sans toucher à celles déjà choisies
+sys.path.insert(0, os.path.join(RACINE, 'serveur', 'atelier3d')); import convertir2d
+CT = convertir2d.Contenu(os.path.join(RACINE, 'contenu')); APPARENCES = {}
 
 for nom in noms:
     m = json.load(open(os.path.join(src, 'cartes', nom + '.tmj'), encoding='utf-8'))
@@ -137,11 +161,12 @@ for nom in noms:
         return d
     for o in m['layers'][2]['objects']:
         p = {q['name']: q['value'] for q in o.get('properties', [])}
+        if p.get('apparence') and nom in NOUVEAUX: APPARENCES['%s:%d' % (nom, o['id'])] = convertir2d._apparence(p['apparence'], CT)
         x, y = round(o['x'] / 64 - 0.5, 1), round(o['y'] / 64 - 0.5, 1)
         if o['type'] == 'depart': depart = [x, y]
         elif o['type'] == 'pnj':
             if o['name'] in ('Père Hiver',): continue      # un habitant de saison
-            cs = COULEURS.get(p.get('sprite', ''), ['#6b3b1f', '#4f7d3c'])
+            cs = couleurs(p, nom, o, ['#6b3b1f', '#4f7d3c'])
             pnj.append(commun(o, p, {'nom': o['name'], 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1],
                                      'texte': p.get('texte', 'Bonjour !').split('|')}))
             if p.get('repliques'):     # ce qu'il dit selon la partie (drapeaux, quêtes) : le même JSON qu'Animone 2D
@@ -149,6 +174,9 @@ for nom in noms:
                 except ValueError: pass
             if p.get('vend'): pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]   # une boutique
             if p.get('role') in ('ranch', 'pension', 'beaute', 'tour'): pnj[-1]['role'] = p['role']     # la fermière, la pension (source/vie.h)
+            if p.get('deplacement') == 'flane' and nom in NOUVEAUX:   # il se promène autour de sa case
+                pnj[-1]['action'] = 'hasard'; pnj[-1]['rayon'] = int(p.get('rayon', 2) or 2)
+            if p.get('role') == 'soin': pnj[-1]['soigne'] = True      # les infirmières des Nids
             if o['name'] in SOIGNE:
                 pnj[-1]['soigne'] = True
                 pnj[-1]['texte'] = ['Oh, tes Animones ont l\'air fatigués !', 'Voilà, ils sont en pleine forme. Reviens quand tu veux !']
@@ -165,13 +193,14 @@ for nom in noms:
         elif o['type'] == 'boite':          # la boîte aux lettres d'un terrain
             pnj.append(commun(o, p, {'nom': o['name'] or 'Boîte aux lettres', 'x': x, 'y': y, 'boite': True, 'terrain': int(p.get('terrain', 0) or 0)}))
         elif o['type'] == 'dresseur':     # un dresseur : son équipe, ses pièces, ce qu'il dit une fois battu, où il regarde
-            cs = COULEURS.get(p.get('sprite', ''), ['#3a2a1a', '#c8553d'])
+            cs = couleurs(p, nom, o, ['#3a2a1a', '#c8553d'])
             d = commun(o, p, {'nom': o['name'] or 'Dresseur', 'x': x, 'y': y, 'cheveux': cs[0], 'habit': cs[1], 'dresseur': True,
                               'texte': p.get('texte', 'Un combat ?').split('|'), 'equipe': p.get('equipe', ''),
                               'argent': int(p.get('argent', 0) or 0), 'vaincu': p.get('vaincu', 'Bien joué !').split('|')})
             for k in ('drapeau', 'regard', 'duo'):      # duo : le nom de son partenaire (combat en duo, multi.h)
                 if p.get(k): d[k] = p[k]
             if p.get('vue'): d['vue'] = int(p['vue'])
+            if p.get('revanche'): d['revanche'] = p['revanche']; d['revancheSi'] = p.get('revancheSi', 'champion')   # battu : une équipe plus forte, une fois par jour
             pnj.append(d)
         elif o['type'] == 'panneau' and (p.get('texte') or p.get('terrain')):
             pnj.append({'nom': 'Panneau', 'x': x, 'y': y, 'panneau': True, 'texte': str(p.get('texte', '')).split('|')})
@@ -190,6 +219,7 @@ for nom in noms:
                               'texte': p['texte'].split('|') if p.get('texte') else []})
             if p.get('argent'): d['argent'] = int(p['argent'])
             if p.get('cle'): d['cle'] = p['cle']
+            if p.get('drapeau'): d['drapeau'] = str(p['drapeau'])      # un objet de l'histoire (la Perle des Marées)
             pnj.append(d)
         elif o['type'] in ('barriere', 'interrupteur', 'plaque'):
             # barrière : fermée tant que sa condition « drapeau » est fausse ; interrupteur et plaque : posent un drapeau
@@ -254,6 +284,8 @@ for nom in noms:
            **({'sombre': True} if str(props.get('sombre', '')).lower() in ('true', '1') else {}),   # une grotte toute noire : il faut un Animone qui éclaire
            'taux': props.get('taux', 12), 'rencontres': rencontres}
     if depart: out['depart'] = depart
+    if REGION.get(nom, 1) != 1: out['region'] = REGION[nom]        # la musique des routes (source/audio3d.h)
+    if props.get('glisse'): out['glisse'] = True                   # la glace : on glisse jusqu'au prochain obstacle (source/monde.h)
     if interieur: out['interieur'] = True; out['mur'] = props.get('mur', '#efe0c4')
     if parcelles: out['parcelles'] = parcelles
     if enclos: out['enclos'] = enclos
@@ -268,6 +300,12 @@ for nom in noms:
         out['promeneurs'] = list(dict.fromkeys(r['animone'] for r in sorted(rencontres, key=lambda r: -r['poids'])))[:4]
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')
+
+if APPARENCES:
+    f = os.path.join(RACINE, 'contenu', 'pnj3d.json'); d = json.load(open(f, encoding='utf-8'))
+    for k, v in APPARENCES.items():
+        if v: d['habitants'].setdefault(k, v)
+    open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
 # la liste de toutes les cartes du jeu (le menu « Voyage rapide » des options s'en sert) : nom, et si c'est un intérieur
 liste = []

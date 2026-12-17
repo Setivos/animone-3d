@@ -1,0 +1,951 @@
+{
+ "nom": "Ronceval",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "kkkkkPPPkkkkkPPPPkkkkk",
+  "kkkkPPkPPkkkkPkPPPkkkk",
+  "kkkkkPPPkkkkkkPPPPPkkk",
+  "kkkkkkPkkkkkkPPPPPkkkk",
+  "kkkkkkkkkkkkkPPkPkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkPkkkPkkkkkkPkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkPPPkkkkkkkk",
+  "kkkkkkkkkkkkPkkkkkkkkk",
+  "PPPPPPPPPPPPkkkkkkkkkk",
+  "kkkkkkkkkkkPkkkkkkkkkk",
+  "kkPkkkkkkkkPkkkkkkkkkk",
+  "kPkPkPkkkkkPkPkkkkkkkk",
+  "kPkkkPPkkkkPPPPkkkkkkk",
+  "PPPkkPkkkkkPkPkkkkkkkk",
+  "PPPkkkkkkkkPkkkkkPkkkk",
+  "PPPPPkkkPkkPkkkPPPPkkk",
+  "PPPPkkkkkkkPkkkkkPkkkk",
+  "PPPkkkkkkkkPkkkkkkkkkk"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "ronces": {
+   "bloque": 1
+  },
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "citrouille-lanterne": {
+   "lumiere": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "chaumiere",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "manoir",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "maison-sombre",
+   "x": 15,
+   "y": 15
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 1.0,
+   "y": 10.0,
+   "barriere": true,
+   "drapeau": "badge-ronce | visite:sentier-des-ronces",
+   "texte": [
+    "Les ronces ont envahi le sentier. Ortie ne les écarte que pour ceux qui ont le Badge Ronce."
+   ],
+   "id": 4
+  },
+  {
+   "nom": "Anna",
+   "x": 4.0,
+   "y": 8.0,
+   "cheveux": "#d9a441",
+   "habit": "#c8553d",
+   "texte": [
+    "Autrefois, le soleil brillait sur Brumefer. Avant le Cœur de Brume..."
+   ],
+   "id": 9,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Elsa",
+   "x": 6.0,
+   "y": 14.0,
+   "cheveux": "#f4f1ea",
+   "habit": "#6a4c9c",
+   "texte": [
+    "Nos Animones sont faits de fer et d'ombre... mais ils ont un cœur, comme les tiens."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Basile",
+   "x": 5.0,
+   "y": 2.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Autrefois, le soleil brillait sur Brumefer. Avant le Cœur de Brume..."
+   ],
+   "id": 11,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Fermière Courge",
+   "x": 13.0,
+   "y": 6.0,
+   "cheveux": "#c97b3a",
+   "habit": "#e3b23c",
+   "texte": [
+    "La fête des citrouilles approche ! Tu m'en apportes 3 ? (Elles poussent en automne.)"
+   ],
+   "id": 12,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "citrouille-courge",
+      "etat": "finie"
+     },
+     "texte": "Quelles belles citrouilles ! Voilà des tartes pour toi."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "citrouille-courge",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Quelles belles citrouilles ! Voilà des tartes pour toi.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "citrouille-courge"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "citrouille-courge",
+      "etat": "encours"
+     },
+     "texte": "La fête des citrouilles approche ! Tu m'en apportes 3  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "citrouille-courge",
+      "etat": "nouvelle"
+     },
+     "texte": "La fête des citrouilles approche ! Tu m'en apportes 3 ? (Elles poussent en automne.)",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "citrouille-courge"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 19.0,
+   "y": 16.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 13
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 19,
+   "carte": "tourbiere-noire",
+   "vx": 18,
+   "vy": 1
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "carte": "sentier-des-ronces",
+   "vx": 37,
+   "vy": 15
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-ronceval",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-ronceval",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-ronceval",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-ronceval",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 2,
+ "meteo": "pluie:50, brume:50"
+}

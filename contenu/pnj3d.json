@@ -1,5 +1,14 @@
 {
  "_aide": "L'apparence des habitants des cartes (atelier du NAS → Habitants). « habitants » : \"<carte>:<id>\" -> une apparence ; « noms » : \"<nom>\" -> l'apparence de tous les habitants de ce nom. Une apparence = « partie:pièce:rrggbb » séparés par des virgules (parties : peau, cheveux, haut, bas, chaussures, chapeau, accessoire ; pièces de apparence3d.json ; « - » = aucune). Sans rien : les pièces du héros de départ avec les couleurs « cheveux » et « habit » de la carte. Lu par pnjApparence() de source/apparence.h.",
- "habitants": {},
+ "habitants": {
+  "hautebrume:12": "peau::ffdcc4,cheveux:courts:e2e2e6,haut:veste:e5544b,bas:pantalon:d9566b,chaussures:chaussures:,chapeau:bonnet:3fbf9f",
+  "chemin-des-epaves:9": "peau::ffdcc4,cheveux:courts:e2e2e6,haut:veste:e5544b,bas:pantalon:d9566b,chaussures:chaussures:,chapeau:bonnet:3fbf9f",
+  "mine-abandonnee:8": "peau::f6c9a4,cheveux:courts:5fa8d9,haut:cape:ff8fb8,bas:pantalon:3fa37a,chaussures:bottes:,chapeau:magicien:f4f1ee",
+  "voie-ferree:11": "peau::ffdcc4,cheveux:courts:e2e2e6,haut:veste:e5544b,bas:pantalon:d9566b,chaussures:chaussures:,chapeau:bonnet:3fbf9f",
+  "sentier-des-ronces:9": "peau::ffdcc4,cheveux:courts:e2e2e6,haut:veste:e5544b,bas:pantalon:d9566b,chaussures:chaussures:,chapeau:bonnet:3fbf9f",
+  "tunnel-de-minebrune:9": "peau::f6c9a4,cheveux:courts:5fa8d9,haut:cape:ff8fb8,bas:pantalon:3fa37a,chaussures:bottes:,chapeau:magicien:f4f1ee",
+  "citadelle-de-brume:6": "peau::e0a87a,cheveux:petard:7fd6b0,haut:cape:ff8fb8,bas:pantalon:3fa37a,chaussures:bottes:,chapeau:couronne:6f8fe8",
+  "temple-du-ciel:3": "peau::e0a87a,cheveux:couettes:5fa8d9,haut:cape:3b4b6b,bas:pantalon:c9a24a,chaussures:bottes:,chapeau:magicien:6f8fe8"
+ },
  "noms": {}
 }

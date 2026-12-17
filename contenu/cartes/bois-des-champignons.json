@@ -4928,7 +4928,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 4,
-   "vue": 2
+   "vue": 2,
+   "revanche": "spectrelle:37, coccinoble:38, mycorhizon:38",
+   "revancheSi": "champion"
   },
   {
    "nom": "Botaniste Noé",
@@ -4946,7 +4948,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 5,
-   "vue": 3
+   "vue": 3,
+   "revanche": "mycorhizon:37, spectrelle:37, pandarbre:38, coccinoble:38",
+   "revancheSi": "champion"
   },
   {
    "nom": "Explorateur Capucine",
@@ -4964,7 +4968,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 6,
-   "vue": 2
+   "vue": 2,
+   "revanche": "spectrelle:36, coccinoble:37, spectrelle:37, pandarbre:38, mycorhizon:38",
+   "revancheSi": "champion"
   },
   {
    "nom": "Mineur Lina",
@@ -4983,7 +4989,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 7,
-   "vue": 3
+   "vue": 3,
+   "revanche": "spectrelle:37, coccinoble:38, spectrelle:38",
+   "revancheSi": "champion"
   },
   {
    "nom": "Botaniste Chloé",
@@ -5002,7 +5010,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 8,
-   "vue": 2
+   "vue": 2,
+   "revanche": "spectrelle:37, mycorhizon:37, pandarbre:38, coccinoble:38",
+   "revancheSi": "champion"
   },
   {
    "nom": "Rouage Boulonne",

@@ -1,0 +1,1662 @@
+{
+ "nom": "Île aux Nuages",
+ "largeur": 24,
+ "hauteur": 24,
+ "sol": [
+  ",,,,,,,,,,,,#,,,,,,,,,,,",
+  ",,,,,,,,,,,,#,,,,######,",
+  ",,,,,,,,,,,,#,,,,#######",
+  ",,,,,,,,,,,,#,,,#######,",
+  ",,,,,,,,,,,,#,,,,#,#####",
+  ",,,,,,,,,,,,#,,,,,#,#,,,",
+  ",,,,,,,,,,,,#,,,,,,#,,,,",
+  ",,,,,,,,,,,,#,,,,,,,,,,,",
+  ",,,,,,,,,,,,#,,,,,,,,,,,",
+  ",,,,,,,,,,,,#,,,,,,,,,,,",
+  ",#,,,,,,,,,,#,,,,,,,,,,,",
+  "###,,,,,,,,,#,,,,,,,,,,,",
+  "##,#,,,,,,,,#,#####,,,,,",
+  "###,#,,,,,,,#,,#,##,,,,,",
+  "#,##,,,,,,,,########,,,,",
+  "####,,,,,,,,#,##,##,,#,,",
+  ",#,,,,,,,,,,#,#########,",
+  ",,,,,,,,,#,,#,#,######,,",
+  ",,,,,,,,###,#,,########,",
+  ",,,,,,,,#####,,,######,,",
+  ",#,,,,,,###,#,,,####,,,,",
+  "#,#,,,,,,#,,#,,,,,#,,,,,",
+  "####,,,,,,,,#,,,,,,,,,,,",
+  "###,,,,,,,,,#,,,,,,,,,,,"
+ ],
+ "hauteurs": [
+  "222222222222222222222222",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "statue",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "colonne",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "colonne",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "colonne",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "statue",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "colonne",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "colonne",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "colonne",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "statue",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "statue",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "statue",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "statue",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "colonne",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "statue",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "statue",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "colonne",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "statue",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "colonne",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "statue",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "statue",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "colonne",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "statue",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes-rares",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "statue",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "colonne",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "colonne",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "colonne",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "colonne",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 4,
+   "y": 22
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "type": "colonne",
+   "x": 9,
+   "y": 22
+  },
+  {
+   "type": "statue",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "type": "statue",
+   "x": 11,
+   "y": 22
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 21,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "haie",
+   "x": 23,
+   "y": 23
+  }
+ ],
+ "decors": {
+  "haie": {
+   "bloque": 1
+  },
+  "arbre-fleuri": {
+   "bloque": 1
+  },
+  "statue": {
+   "bloque": 1
+  },
+  "fleurs-bleues": {},
+  "colonne": {
+   "bloque": 1
+  },
+  "fleurs-jaunes": {},
+  "hautes-herbes-rares": {
+   "herbe": 1,
+   "rare": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Dresseur Ambre",
+   "x": 11.0,
+   "y": 19.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#5a6a8a",
+   "dresseur": true,
+   "texte": [
+    "J'ai attrapé mon premier Animone sur cette route.",
+    "Il est devenu super fort !"
+   ],
+   "equipe": "soleilard:89, cumulord:89, plumazur:90, arcensoleil:90",
+   "argent": 3560,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 4,
+   "vue": 2,
+   "revanche": "plumazur:101, soleilard:102, arcensoleil:102, cumulord:103, cumulord:103",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Peintre Nina",
+   "x": 14.0,
+   "y": 20.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Un combat ? Avec plaisir !"
+   ],
+   "equipe": "cumulord:90, cumulord:90",
+   "argent": 3560,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 5,
+   "vue": 3,
+   "revanche": "cumulord:102, arcensoleil:103, plumazur:103",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "coffre",
+   "x": 8.0,
+   "y": 5.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "arbuste",
+   "x": 20.0,
+   "y": 18.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 7
+  }
+ ],
+ "passages": [
+  {
+   "x": 12,
+   "y": 23,
+   "carte": "port-banquise",
+   "vx": 11,
+   "vy": 1
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "carte": "solaria",
+   "vx": 11,
+   "vy": 18
+  }
+ ],
+ "ambiance": "nuages",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "nuageon",
+   "min": 84,
+   "max": 87,
+   "poids": 30
+  },
+  {
+   "animone": "plumelet",
+   "min": 84,
+   "max": 87,
+   "poids": 26
+  },
+  {
+   "animone": "arcenciou",
+   "min": 84,
+   "max": 87,
+   "poids": 20
+  },
+  {
+   "animone": "soleilou",
+   "min": 84,
+   "max": 87,
+   "poids": 18
+  },
+  {
+   "animone": "nuagolin",
+   "min": 87,
+   "max": 89,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "plumeciel",
+   "min": 87,
+   "max": 89,
+   "poids": 6,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  12.0,
+  12.0
+ ],
+ "region": 3,
+ "meteo": "beau:90, petales:10",
+ "promeneurs": [
+  "nuageon",
+  "plumelet",
+  "arcenciou",
+  "soleilou"
+ ]
+}

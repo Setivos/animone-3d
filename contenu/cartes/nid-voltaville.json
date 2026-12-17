@@ -1,0 +1,119 @@
+{
+ "nom": "Nid de Voltaville",
+ "largeur": 8,
+ "hauteur": 7,
+ "sol": [
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbsssbbb",
+  "bbsssbbb",
+  "bbbbbbbb",
+  "bbbBbbbb"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "panier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "panier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "panier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "cheminee",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "comptoir",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "canape",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 6
+  }
+ ],
+ "decors": {
+  "panier": {
+   "bloque": 1
+  },
+  "cheminee": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Infirmière Céleste",
+   "x": 3.0,
+   "y": 1.0,
+   "cheveux": "#f29ab8",
+   "habit": "#ffffff",
+   "texte": [
+    "Bienvenue au Nid de Voltaville ! Je soigne tes Animones."
+   ],
+   "id": 1,
+   "soigne": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 6,
+   "carte": "voltaville",
+   "vx": 4,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffe6ef"
+}

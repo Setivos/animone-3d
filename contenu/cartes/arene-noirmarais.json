@@ -1,0 +1,292 @@
+{
+ "nom": "Arène de Noirmarais",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "GGGGGGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGyGGGG",
+  "GGGGBGGGG"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "roseaux",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "souche",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "roseaux",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "roseaux": {
+   "herbe": 1
+  },
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "champi-lumineux": {
+   "lumiere": 1
+  },
+  "souche": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Champion Silas",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "L'eau noire cache des choses que tu n'imagines pas...",
+    "Je suis Silas. Plonge avec moi !"
+   ],
+   "equipe": "brumessence:51, lampreviathan:52, toxinox:53, corailnuit:54, crocabyss:55",
+   "argent": 0,
+   "vaincu": [
+    "Tu as touché le fond... et tu es remonté. Le Badge Abysse."
+   ],
+   "id": 1,
+   "drapeau": "badge-abysse",
+   "revanche": "blindargot:62, toxinox:63, marecrapaud:64, bouillardeur:65, megascie:66, crocabyss:67",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Capucine",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "brumessence:50, marecrapaud:51, crocabyss:51",
+   "argent": 2200,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Simon",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "brumessence:51, bouillardeur:52, heronbrume:52",
+   "argent": 2200,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#5a3220",
+   "habit": "#b84a7a",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Onde.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "noirmarais",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#cfd9c6"
+}

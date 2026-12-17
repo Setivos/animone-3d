@@ -1,0 +1,107 @@
+{
+ "nom": "Boutique de Port-Banquise",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqBqqq"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "etagere-pots",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "comptoir",
+   "x": 5,
+   "y": 2
+  }
+ ],
+ "decors": {
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Marchande Nacre",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#c97b3a",
+   "habit": "#b84a7a",
+   "texte": [
+    "Bienvenue ! Tout arrive par bateau, mais tout est frais."
+   ],
+   "id": 1,
+   "vend": [
+    "hyper-bulle",
+    "super-soin",
+    "soin-max",
+    "remede-total",
+    "rappel-max",
+    "bulle-filet",
+    "bulle-pluie",
+    "bulle-givre",
+    "bulle-lumiere"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "port-banquise",
+   "vx": 8,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dff6ff"
+}

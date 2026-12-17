@@ -1,0 +1,1353 @@
+{
+ "nom": "Banquise",
+ "largeur": 26,
+ "hauteur": 24,
+ "sol": [
+  "nnnnnnnnnnnnninnnnnnnmmmmm",
+  "nnnnnnnnnnnnninnnnnnmmmmmm",
+  "nnnnnnnnnnnniinnnnnnmmmmmm",
+  "nnnnnnnnnnniniiinnnnnmmmmm",
+  "nnnnnnnnnnnniiinnnnnmmmmmm",
+  "nnnnnnninnnnninnnnnnmmmmmm",
+  "nnnnnniiiinnninnnnnnnmmmmm",
+  "nnnnniiiiinnninnnnnnmmmmmm",
+  "nnnniiiiininninnnnnnmmmmmm",
+  "nnnniiiiiiiininnnnnnnmmmmm",
+  "nniniiiiiinniinnnnnnmmmmmm",
+  "nnnniinnnnniiinnnnnnmmmmmm",
+  "iiiiiiiiiiiiiinnnnnnnmmmmm",
+  "nnnnnnnnnninnnnnnnnnmmmmmm",
+  "nnnnnnnniininnnnnnnnmmmmmm",
+  "nnnnnnnniiiinnnnnnnnnmmmmm",
+  "nnnnnnniinniiinnnnnnmmmmmm",
+  "nnnnnnnniiiiinnnnnnnmmmmmm",
+  "nnnnnnnnniiiiinnnnnnnmmmmm",
+  "nnnnnnnniiiiinnnnnnnmmmmmm",
+  "nnnnnnnniiiiininnnnnmmmmmm",
+  "nnnnnnnnniiiiinnnnnnnmmmmm",
+  "nnnnnnnnniniiinnnnnnmmmmmm",
+  "nnnnnnnnnnninnnnnnnnmmmmmm"
+ ],
+ "hauteurs": [
+  "22222222222222222222200000",
+  "21111111111111111111000000",
+  "21111111111111111111000000",
+  "21111111111111111111100000",
+  "21111111111111111111000000",
+  "21111111111111111111000000",
+  "21111111111111111111100000",
+  "21111111111111111111000000",
+  "21111111111111111111000000",
+  "21111111111111111111100000",
+  "21111111111111111111000000",
+  "21111111111111111111000000",
+  "21111111111111111111100000",
+  "21111111111111111111000000",
+  "21111111111111111111000000",
+  "21111111111111111111100000",
+  "21111111111111111111000000",
+  "21111111111111111111000000",
+  "21111111111111111111100000",
+  "21111111111111111111000000",
+  "21111111111111111111000000",
+  "21111111111111111111100000",
+  "21111111111111111111000000",
+  "22222222222222222222000000"
+ ],
+ "decor": [
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "herbes-neige",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "herbes-neige",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "herbes-neige",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "herbes-neige",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "herbes-neige",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "herbes-neige",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "glacons",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "herbes-neige",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "herbes-neige",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "herbes-neige",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "herbes-neige",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "herbes-neige",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "glacons",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "glacons",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "herbes-neige",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "herbes-neige",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "herbes-neige",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "glacons",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "herbes-neige",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "glacons",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "glacons",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "herbes-neige",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "herbes-neige",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "herbes-neige",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "herbes-neige",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "herbes-neige",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "herbes-neige",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "herbes-neige",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "herbes-neige",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "herbes-neige",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "herbes-neige",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "herbes-neige",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "type": "herbes-neige",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "herbes-neige",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "glacons",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "glacons",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "herbes-neige",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "glacons",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "glacons",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "herbes-neige",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "herbes-neige",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "herbes-neige",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "herbes-neige",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "herbes-neige",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "glacons",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "herbes-neige",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "herbes-neige",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "herbes-neige",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "sapin-enneige",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "glacons",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "herbes-neige",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "herbes-neige",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "herbes-neige",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "herbes-neige",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "herbes-neige",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "herbes-neige",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "herbes-neige",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "herbes-neige",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "herbes-neige",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "type": "herbes-neige",
+   "x": 15,
+   "y": 22
+  },
+  {
+   "type": "herbes-neige",
+   "x": 16,
+   "y": 22
+  },
+  {
+   "type": "glacons",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "glacons",
+   "x": 19,
+   "y": 23
+  }
+ ],
+ "decors": {
+  "glacons": {
+   "bloque": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "sapin-enneige": {
+   "bloque": 1
+  },
+  "herbes-neige": {
+   "herbe": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Gymnaste Jade",
+   "x": 11.0,
+   "y": 5.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "J'ai attrapé mon premier Animone sur cette route.",
+    "Il est devenu super fort !"
+   ],
+   "equipe": "empingouin:86, ourspolaris:86, aurorallume:87, empingouin:87",
+   "argent": 3440,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 4,
+   "vue": 2,
+   "revanche": "empingouin:98, phoquiglace:99, morsorbe:99, aurorallume:100, glacistal:100",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Coureur Lina",
+   "x": 3.0,
+   "y": 7.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Toi aussi tu veux devenir le meilleur ?",
+    "Alors montre-moi ça !"
+   ],
+   "equipe": "ourspolaris:87, aurorallume:87",
+   "argent": 3440,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 5,
+   "vue": 3,
+   "revanche": "ourspolaris:99, glacistal:100, empingouin:100",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 21.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "arbuste",
+   "x": 10.0,
+   "y": 21.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 7
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 12,
+   "carte": "port-banquise",
+   "vx": 20,
+   "vy": 10
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "carte": "grotte-de-glace",
+   "vx": 7,
+   "vy": 14
+  }
+ ],
+ "ambiance": "neige",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "pingoulin",
+   "min": 81,
+   "max": 84,
+   "poids": 30
+  },
+  {
+   "animone": "phoquiflo",
+   "min": 81,
+   "max": 84,
+   "poids": 26
+  },
+  {
+   "animone": "morsaille",
+   "min": 81,
+   "max": 84,
+   "poids": 22
+  },
+  {
+   "animone": "glacinelle",
+   "min": 81,
+   "max": 84,
+   "poids": 18
+  },
+  {
+   "animone": "ourneige",
+   "min": 81,
+   "max": 83,
+   "poids": 16
+  },
+  {
+   "animone": "aurorelle",
+   "min": 84,
+   "max": 86,
+   "poids": 6,
+   "moment": "nuit"
+  },
+  {
+   "animone": "pingoufle",
+   "min": 84,
+   "max": 86,
+   "poids": 8,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  13.0,
+  12.0
+ ],
+ "region": 3,
+ "meteo": "neige:80, beau:20",
+ "promeneurs": [
+  "pingoulin",
+  "phoquiflo",
+  "morsaille",
+  "glacinelle"
+ ]
+}

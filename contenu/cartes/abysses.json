@@ -1,0 +1,901 @@
+{
+ "nom": "Les Abysses",
+ "largeur": 24,
+ "hauteur": 24,
+ "sol": [
+  "gggggggggggg#ggggggggggg",
+  "gggggggggggg#gggWggggggg",
+  "gggggggggggg#ggggWgggggg",
+  "ggggggggWggW#ggggggggggg",
+  "ggggggggWWgWpWgggggggggg",
+  "ggggggggWgWWpWgggggggggg",
+  "ggggggggWWgW#WWggggggggg",
+  "ggggggWggWWWpggggggggggg",
+  "ggggWWWWWWWWpWWggggggggg",
+  "ggggWWWWWWWW#WWggWgggWgg",
+  "ggggWWWWWWWW#gWgWWWWWWWW",
+  "gggggWWWWWWWpWWgWWWWWWgW",
+  "gggggWWWWWWgpgWWWWWWWWWW",
+  "ggggggWWWWWg#gWWWWWgWWWW",
+  "gggggggWWgggggWWWWWWWWWW",
+  "ggggggggWggggWWWWWWWWWgg",
+  "ggggggggggggggWWgWWggggg",
+  "gggggggggggggWWWWWWggggg",
+  "gggggggggggWWgWWWggggggg",
+  "ggggggggWggWWWWWgggggggg",
+  "gggggggWggWWgWWWWggggggg",
+  "ggggggggWggWWWgWgggggggg",
+  "gggggggggggWgWWWgggggggg",
+  "gggggggggggggWgggggggggg"
+ ],
+ "hauteurs": [
+  "222222222222222222222222",
+  "211111111111111101111112",
+  "211111111111111110111112",
+  "211111110110111111111112",
+  "211111110010101111111112",
+  "211111110100101111111112",
+  "211111110010100111111112",
+  "211111011000111111111112",
+  "211100000000100111111112",
+  "211100000000100110111012",
+  "211100000000110100000000",
+  "211110000000100100000010",
+  "211110000001110000000000",
+  "211111000001110000010000",
+  "211111100111110000000000",
+  "211111110111100000000012",
+  "211111111111110010011112",
+  "211111111111100000011112",
+  "211111111110010001111112",
+  "211111110110000011111112",
+  "211111101100100001111112",
+  "211111110110001011111112",
+  "211111111110100011111112",
+  "222222222222202222222222"
+ ],
+ "decor": [
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "stalagmite",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "stalagmite",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "stalagmite",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "stalagmite",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "stalagmite",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "stalagmite",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "cristal-noir",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "cristal-noir",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "stalagmite",
+   "x": 9,
+   "y": 22
+  },
+  {
+   "type": "cristal-noir",
+   "x": 12,
+   "y": 22
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "cristal-noir",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 21,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "cristal-noir",
+   "x": 23,
+   "y": 23
+  }
+ ],
+ "decors": {
+  "cristal-noir": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "champi-lumineux": {
+   "lumiere": 1
+  },
+  "stalagmite": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Maréon",
+   "x": 4.0,
+   "y": 3.0,
+   "animone": "mareon",
+   "niveau": 92,
+   "texte": [
+    "Maréon dort, roulé en boule au fond de l'eau... Il ouvre un œil !"
+   ],
+   "id": 3,
+   "si": "archipel-scaphandre",
+   "gardien": true,
+   "drapeau": "gardien-abysses",
+   "donne": "bonbon-dore:5",
+   "argent": 15000
+  },
+  {
+   "nom": "obstacle",
+   "x": 8.0,
+   "y": 16.0,
+   "obstacle": "voile",
+   "texte": [],
+   "id": 4
+  },
+  {
+   "nom": "coffre",
+   "x": 15.0,
+   "y": 7.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "arbuste",
+   "x": 3.0,
+   "y": 21.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "Filon",
+   "x": 20.0,
+   "y": 18.0,
+   "id": 7,
+   "filon": true
+  },
+  {
+   "nom": "Filon",
+   "x": 13.0,
+   "y": 10.0,
+   "id": 8,
+   "filon": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 12,
+   "y": 0,
+   "carte": "epaves-englouties",
+   "vx": 12,
+   "vy": 22
+  }
+ ],
+ "ambiance": "abysses",
+ "sombre": true,
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "abyssomb",
+   "min": 86,
+   "max": 89,
+   "poids": 26
+  },
+  {
+   "animone": "calmarax",
+   "min": 86,
+   "max": 89,
+   "poids": 20
+  },
+  {
+   "animone": "epavoile",
+   "min": 86,
+   "max": 89,
+   "poids": 20
+  },
+  {
+   "animone": "abyssolux",
+   "min": 89,
+   "max": 91,
+   "poids": 6,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  12.0,
+  13.0
+ ],
+ "region": 3,
+ "promeneurs": [
+  "abyssomb",
+  "calmarax",
+  "epavoile",
+  "abyssolux"
+ ]
+}

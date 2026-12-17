@@ -1086,7 +1086,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 3,
-   "vue": 2
+   "vue": 2,
+   "revanche": "pandarbre:44, cactarose:44, cactarose:45, spectrelle:45",
+   "revancheSi": "champion"
   },
   {
    "nom": "Écolier Juliette",
@@ -1104,7 +1106,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 4,
-   "vue": 3
+   "vue": 3,
+   "revanche": "pandarbre:43, coccinoble:44, pandarbre:44, cactarose:45, cactarose:45",
+   "revancheSi": "champion"
   },
   {
    "nom": "arbuste",

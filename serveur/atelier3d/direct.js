@@ -52,7 +52,7 @@ function import2d(z) {
     source = s; bilan.innerHTML = '';
     const b = x.bilan.bilan, nom = el('input', {type: 'text', value: x.nom, maxlength: 16}), code = el('input', {type: 'text', value: s.code || '', maxlength: 4, inputmode: 'numeric', placeholder: '4 chiffres'});
     const lignes = [['Équipe', b.equipe.join(', ')], ['Réserve', b.reserve + ' Animones'], ['Attrapés', b.attrapes], ['Badges', b.badges], ['Quêtes finies', b.quetes], ['Argent', b.argent],
-      ['Bulles', b.bulles + ' (une seule sorte en 3D)'], ['Sac', b.objets + ' sortes d\'objets'], ['Cartes du Duel', b.cartesDuel], ['Meubles posés', b.meubles], ['Se réveille à', b.carte]];
+      ['Bulles', b.bulles], ['Sac', b.objets + ' sortes d\'objets'], ['Cartes du Duel', b.cartesDuel], ['Meubles posés', b.meubles], ['Se réveille à', b.carte]];
     bilan.append(el('div', {class: 'carte'}, el('h2', {}, 'La partie de ' + x.nom), el('table', {class: 't'}, ...lignes.map(([k, v]) => el('tr', {}, el('td', {}, el('b', {}, k)), el('td', {}, v)))),
       ...x.bilan.notes.map(n => el('p', {class: 'aide'}, 'ℹ ' + n)), ...x.bilan.perdus.map(n => el('p', {class: 'err'}, 'Pas repris : ' + n)),
       el('h2', {style: 'margin-top:1em'}, 'La jouer dans Animone 3D'),

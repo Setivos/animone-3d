@@ -3390,7 +3390,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 6,
-   "vue": 2
+   "vue": 2,
+   "revanche": "zengardien:50, golemythe:51, pharaodune:51, golemythe:52, gemmarok:52",
+   "revancheSi": "champion"
   },
   {
    "nom": "Gymnaste Manon",
@@ -3408,7 +3410,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 7,
-   "vue": 3
+   "vue": 3,
+   "revanche": "golemythe:51, pharaodune:52, zengardien:52",
+   "revancheSi": "champion"
   },
   {
    "nom": "Gymnaste Adam",
@@ -3426,7 +3430,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 8,
-   "vue": 2
+   "vue": 2,
+   "revanche": "moufflor:51, gemmarok:51, pharaodune:52, golemythe:52",
+   "revancheSi": "champion"
   },
   {
    "nom": "Écolier Robin",
@@ -3444,7 +3450,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 9,
-   "vue": 3
+   "vue": 3,
+   "revanche": "zengardien:50, pharaodune:51, pharaodune:51, gemmarok:52, golemythe:52",
+   "revancheSi": "champion"
   },
   {
    "nom": "Jardinier Noah",
@@ -3462,7 +3470,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 10,
-   "vue": 2
+   "vue": 2,
+   "revanche": "gemmarok:51, golemythe:52, golemythe:52",
+   "revancheSi": "champion"
   },
   {
    "nom": "hanamikado",

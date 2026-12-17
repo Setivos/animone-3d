@@ -4674,7 +4674,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 8,
-   "vue": 2
+   "vue": 2,
+   "revanche": "cendragon:55, blizzarou:56, blizzarou:56",
+   "revancheSi": "champion"
   },
   {
    "nom": "Rêveuse Théo",
@@ -4693,7 +4695,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 9,
-   "vue": 3
+   "vue": 3,
+   "revanche": "moussaille:55, lampionne:55, chauvette:56, blizzarou:56",
+   "revancheSi": "champion"
   },
   {
    "nom": "Chanteuse Tom",
@@ -4711,7 +4715,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 10,
-   "vue": 2
+   "vue": 2,
+   "revanche": "cendragon:54, lampionne:55, blizzarou:55, cendragon:56, chauvette:56",
+   "revancheSi": "champion"
   },
   {
    "nom": "Cuisinière Victor",
@@ -4729,7 +4735,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 11,
-   "vue": 3
+   "vue": 3,
+   "revanche": "blizzarou:55, chauvette:56, cendragon:56",
+   "revancheSi": "champion"
   },
   {
    "nom": "Campeur Maël",
@@ -4747,7 +4755,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 12,
-   "vue": 2
+   "vue": 2,
+   "revanche": "cendragon:55, cendragon:55, moussaille:56, lampionne:56",
+   "revancheSi": "champion"
   },
   {
    "nom": "Rival Kaï",

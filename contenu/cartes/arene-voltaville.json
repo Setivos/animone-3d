@@ -1,0 +1,293 @@
+{
+ "nom": "Arène de Voltaville",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "JJJJJJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJVJJJJ",
+  "JJJJBJJJJ"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "lampadaire",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "cristaux",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "lampadaire",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "cristaux",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "lampadaire",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "tuyau",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "cristaux",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "lampadaire",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "cristaux",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "lampadaire": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "tuyau": {
+   "bloque": 1
+  },
+  "cristaux": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Champion Volt",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "Bzzzt ! Bienvenue à Voltaville ! Je suis Volt !",
+    "Tu vas en prendre plein les yeux !"
+   ],
+   "equipe": "veillumen:56, tempestator:57, rocadamant:58, gremlinox:59, neonstellar:60, mecanorus:61",
+   "argent": 0,
+   "vaincu": [
+    "Court-circuit total ! Le Badge Néon est pour toi."
+   ],
+   "id": 1,
+   "drapeau": "badge-neon",
+   "revanche": "veillumen:68, pylonaute:69, neonstellar:70, mecanorus:71, rocadamant:72, tempestator:73",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Théo",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "gremlinox:56, veillumen:57, veillumen:57",
+   "argent": 2440,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Inès",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#5a3220",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "tempestator:57, neonstellar:58, veillumen:58",
+   "argent": 2440,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#c97b3a",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Étincelle.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "voltaville",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#fff0b0"
+}

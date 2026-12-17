@@ -162,6 +162,7 @@ static struct {
 static struct { int on, i, attendLignes, pnj; float attente; cJSON *racine; } SC = {.pnj = -1};
 static int VUE_DRESSEURS = 1;                     /* les dresseurs qui regardent le chemin (l'autotest les endort, sauf à son étape) */
 
+static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
 static void conversationFin(void) {
     if (H.racine) { cJSON_Delete(H.racine); H.racine = NULL; }
     H.noeud = NULL; H.actions = H.suite = H.finale = NULL;
@@ -317,14 +318,30 @@ static void lancerFinale(void) {
     if (!strcmp(t, "aller")) {
         char carte[40]; snprintf(carte, sizeof carte, "%s", jstr(a, "carte", C.id));
         float x = (float)jnum(a, "x", -1), z = (float)jnum(a, "y", -1);
+        char voyage[12], texte[120]; snprintf(voyage, sizeof voyage, "%s", jstr(a, "voyage", "")); snprintf(texte, sizeof texte, "%s", jstr(a, "texte", ""));
         conversationFin();
         if (!carteExiste(carte)) { M.nlignes = 0; M.ligne = 0; dire("(Ce voyage arrive dans un prochain lot du jeu.)"); return; }
+        if (voyage[0]) { voyageLancer(voyage, texte, carte, x + .5f, z + .5f); return; }      /* en bateau, en train (voyage.h) */
         mondeEntrer(carte, x + .5f, z + .5f); P.x = M.x; P.z = M.z; sauvegarder();
         return;
     }
     conversationFin();
 }
 
+/* un dresseur déjà battu propose une revanche (avec une équipe plus forte), une fois par jour, comme Animone 2D : une question
+   ordinaire, dont la réponse « oui » est un combat (le drapeau « revanche:<carte>:<id>:<jour> » : posé seulement si on gagne) */
+static int proposerRevanche(Habitant *h, int i) {
+    if (!h->revanche[0] || (h->revancheSi[0] && !condition(h->revancheSi))) return 0;
+    char pre[80], k[96]; snprintf(pre, sizeof pre, "revanche:%s:%d:", C.id, h->id); snprintf(k, sizeof k, "%s%d", pre, jourDuJeu());
+    if (aDrap(k)) return 0;
+    for (int d = P.ndrap - 1; d >= 0; d--) if (!strncmp(P.drap[d], pre, strlen(pre))) oterDrap(P.drap[d]);      /* celle d'un autre jour */
+    cJSON *n = cJSON_CreateObject(), *rs = cJSON_AddArrayToObject(n, "reponses"), *r = cJSON_CreateObject(), *a;
+    cJSON_AddStringToObject(n, "texte", "Te revoilà ! Je me suis beaucoup entraîné depuis la dernière fois."); cJSON_AddStringToObject(n, "question", "Tu veux une revanche ?");
+    cJSON_AddStringToObject(r, "texte", "Oui, une revanche !"); cJSON_AddItemToArray(cJSON_AddArrayToObject(r, "actions"), a = cJSON_CreateObject()); cJSON_AddItemToArray(rs, r);
+    cJSON_AddStringToObject(a, "type", "combat"); cJSON_AddStringToObject(a, "equipe", h->revanche); cJSON_AddNumberToObject(a, "argent", h->argent * 2); cJSON_AddStringToObject(a, "drapeau", k);
+    cJSON_AddItemToArray(rs, r = cJSON_CreateObject()); cJSON_AddStringToObject(r, "texte", "Pas maintenant"); cJSON_AddStringToObject(r, "dit", "Quand tu veux ! Je m'entraîne en attendant.");
+    H.racine = n; H.qui = i; replNoeud(n); return 1;
+}
 /* ---------------------------------------------------------------- parler */
 static void boutiqueOuvrir(Habitant *h);          /* menus.h */
 static void vieAtelier(Habitant *h); static void filonMiner(Habitant *h); static int vieParler(Habitant *h); static void vieDessinerObjet(Habitant *h, V3 p);   /* vie.h */
@@ -333,7 +350,6 @@ static void vitrineVoir(Habitant *h); static void vitrineDessiner(Habitant *h); 
 static void minijeuBorne(Habitant *h); static void concoursPupitre(Habitant *h); static void minijeuDessinerObjet(Habitant *h, V3 p); static void minijeuxCarte(void);   /* minijeux.h */
 static void missionsOuvrir(void); static void missionsDessinerObjet(Habitant *h, V3 p); static void missionsCarte(void);   /* succes.h */
 static void raidOuvrir(void); static void raidDessinerObjet(Habitant *h, V3 p); static void raidCarte(void);   /* raid.h */
-static int jourDuJeu(void) { return (int)(time(NULL) / 86400); }   /* les baies repoussent chaque jour */
 static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
 static void obstacleDegager(void) {
@@ -533,7 +549,8 @@ static void histoireParler(Habitant *h) {
         return; }
     case HB_OBJET: {
         char k[80], id[40]; cleObjet(h, "objet", k, sizeof k); int n = lireDon(h->donne, id, sizeof id);
-        poserDrap(k); for (int t = 0; t < h->ntexte; t++) dire(h->texte[t]);
+        poserDrap(k); if (h->drapeau[0]) poserDrap(h->drapeau);
+        for (int t = 0; t < h->ntexte; t++) dire(h->texte[t]);
         snprintf(b, sizeof b, "Tu ramasses %d x %s !", n, objetNom(id)); dire(b); sacAjouter(id, n);
         if (h->argent > 0) { P.argent += h->argent; snprintf(b, sizeof b, "Et %d pièces !", h->argent); dire(b); }
         histoireCarte(); return; }
@@ -573,6 +590,7 @@ static void histoireParler(Habitant *h) {
     case HB_FILON: filonMiner(h); return;
     case HB_DRESSEUR: {
         char k[80]; cleDresseur(h, k, sizeof k);
+        if (aDrap(k) && proposerRevanche(h, i)) return;
         if (aDrap(k)) { for (int n = 0; n < h->nvaincu; n++) { snprintf(b, sizeof b, "%s : %s", h->nom, h->vaincu[n]); dire(b); } return; }
         for (int n = 0; n < h->ntexte; n++) { snprintf(b, sizeof b, "%s : %s", h->nom, h->texte[n]); dire(b); }
         H.cible = i; M.apresLignes = lancerCombatCible; return; }

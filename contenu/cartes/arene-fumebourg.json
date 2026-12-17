@@ -1,0 +1,293 @@
+{
+ "nom": "Arène de Fumebourg",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "DDDDDDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDVDDDD",
+  "DDDDBDDDD"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "rocher-fumant": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "herbes-volcan": {
+   "herbe": 1
+  },
+  "rocher-noir": {
+   "bloque": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Forgeronne Ida",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "Ici, on forge l'acier et les champions.",
+    "Je suis Ida. Frappe fort, ou repars !"
+   ],
+   "equipe": "vaporex:48, anthracor:49, dracolezard:50, boulecanon:51, fumerion:52",
+   "argent": 0,
+   "vaincu": [
+    "Bien forgé ! Voici le Badge Cendre."
+   ],
+   "id": 1,
+   "drapeau": "badge-cendre",
+   "revanche": "vaporex:59, bouillardeur:60, boulecanon:61, cendrephenix:62, chaudronnoir:63, lanterniac:64",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Iris",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "chaudronnoir:47, lanterniac:48, lanterniac:48",
+   "argent": 2080,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Zoé",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#c97b3a",
+   "habit": "#b84a7a",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "chaudronnoir:48, lanterniac:49, cendrephenix:49",
+   "argent": 2080,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d6fa8",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Flamme.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "fumebourg",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffd6c4"
+}

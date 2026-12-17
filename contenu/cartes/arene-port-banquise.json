@@ -1,0 +1,200 @@
+{
+ "nom": "Arène de Port-Banquise",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "FFFFFFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFVFFFF",
+  "FFFFBFFFF"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Championne Aurore",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#c97b3a",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Bienvenue dans mon arène, voyageur de la Vallée ! Ici, les Animones Givre sont rois.",
+    "Montre-moi ce que tu vaux !"
+   ],
+   "equipe": "morsorbe:77, aurorallume:78, phoquiglace:79, ourspolaris:80, glacistal:81, empingouin:82",
+   "argent": 0,
+   "vaincu": [
+    "Quelle force... Le Badge Banquise est à toi. La mer te sourit !"
+   ],
+   "id": 1,
+   "drapeau": "badge-banquise",
+   "revanche": "morsorbe:87, glacistal:88, empingouin:89, aurorallume:90, ourspolaris:91, phoquiglace:92",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Apprenti Clara",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "empingouin:77, aurorallume:78, ourspolaris:78",
+   "argent": 3280,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Adam",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#5a3220",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "glacistal:78, empingouin:79, ourspolaris:79",
+   "argent": 3280,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#3d8a8a",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Givre.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "port-banquise",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e6f6ff"
+}

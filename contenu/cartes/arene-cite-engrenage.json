@@ -1,0 +1,293 @@
+{
+ "nom": "Arène de Cité-Engrenage",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "LLLLLLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLVLLLL",
+  "LLLLBLLLL"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "tuyau",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "engrenage-geant": {
+   "bloque": 1
+  },
+  "tuyau": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Ingénieur Gustave",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#5a6a8a",
+   "dresseur": true,
+   "texte": [
+    "Chaque rouage a sa place. Je suis Gustave, l'ingénieur.",
+    "Ma machine de combat est parfaitement réglée !"
+   ],
+   "equipe": "scorpiotron:45, dracolezard:46, blindargot:47, vautoracier:48, lapacier:49",
+   "argent": 0,
+   "vaincu": [
+    "Un grain de sable dans mes engrenages... Le Badge Engrenage est à toi."
+   ],
+   "id": 1,
+   "drapeau": "badge-engrenage",
+   "revanche": "ursiacier:56, limaillor:57, molossacier:58, scorpiotron:59, blindargot:60, ventilor:61",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Basile",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "boulonator:44, ferrailosaure:45, megascie:45",
+   "argent": 1960,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Maël",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "pylonaute:45, dracolezard:46, ferrailosaure:46",
+   "argent": 1960,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Métal.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "cite-engrenage",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#d6dbe4"
+}

@@ -29,11 +29,17 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   bâtiments d'Animone sont dessinés par `source/decors.h` (même table de sols que `SOL_CAR` du convertisseur) ; un nouveau
   nom de décor s'y ajoute dans `decorNom` (un meuble d'intérieur dans `mobilier`). Les intérieurs (`"interieur": true`, `mur`)
   sont trouvés par les portes ; leurs murs sont cachés côté caméra (`construireMurs`, `dessinerCarte`). Les étapes 38-39 du scénario visitent toutes les cartes (`CARTES_VALLEE`).
+- Régions 2 et 3, Brumefer et l'Archipel (steve, 2026-12-17) : `python3 tools/convertir_cartes.py <contenu d'Animone> --tout` (179 cartes, les 3 régions ; les apparences vont dans `pnj3d.json`
+  sans toucher à celles déjà choisies). Carte : `"region"` (`C.region`, musique des routes dans audio3d.h), `"glisse"` (`glisser`, `GLI` de monde.h), ambiances `brumefer` et `abysses` (decors.h) ;
+  `source/voyage.h` (action « aller » avec « voyage » : bateau, train) ; `revanche` / `revancheSi` d'un dresseur (`proposerRevanche`, histoire.h) ; un objet par terre pose son `drapeau` ;
+  onglets par région (L / R) de `carte_monde.h` et de la page des badges. Étape 76 du scénario : chaque carte de ces régions.
 - Combat (lot 2) : `source/effets.h` dessine les 21 effets (« anim » des attaques, même noms que `contenu/effets/` d'Animone 2D)
   et les états ; `combat.h` suit `doAttack` / `peutAgir` / `finDeTour` d'Animone 2D, avec talents (`TALENTS`, contenu.h), objets tenus
   (`tenuEffet` / `tenuBonus`, jeu.h), météo et difficulté (`combat.json`, drapeaux `diff:facile` / `diff:defi`), 5e attaque (`B_OUBLIER`),
   brillants ; les évolutions et leur scène dans `source/evolution.h` (`E_EVOLUTION`). `tools/modeles.py` copie les 150 attaques,
   les talents et les évolutions. Captures `22-effets`, `23-combat-desert`, `39` à `42` (étape 57).
+- Sac en combat (steve, 2026-12-17) : états `B_SAC` (poches Bulles / Soins, `SACC`) et `B_SACQUI` de combat.h ; `bulleBonus` (toutes les sortes de Bulles d'Animone 2D), `soinAppliquer`
+  (soins et rappels, aussi dans le sac du menu). La Bulle simple est dans `P.bulles`, les autres sortes dans `P.sac`. Fermé en ligne (`B.pvp`). Étape 77 du scénario.
 - Jour, nuit, météo (lot 2) : `heureJeu` / `estNuit` / `nuitFacteur` et `ambianceMoment` (carte.h : `C.ambBase` = l'ambiance de la carte,
   `C.amb` = avec l'heure et la météo, recalculée à chaque image) ; particules `dessinerMeteo`, `etoiles`. Les rencontres ont un `moment`
   (`RM_*`, `rencOk` dans monde.h, comme Animone 2D). Tests : `heureForcee`, `meteoForcee` (étape 58), `ANIMONE_HEURE`.

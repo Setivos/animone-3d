@@ -4365,7 +4365,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 5,
-   "vue": 2
+   "vue": 2,
+   "revanche": "sapinoble:49, bambourrasque:50, bambourrasque:50",
+   "revancheSi": "champion"
   },
   {
    "nom": "Chanteuse Gaspard",
@@ -4384,7 +4386,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 6,
-   "vue": 3
+   "vue": 3,
+   "revanche": "sapinoble:49, tortarbre:49, bambourrasque:50, bambourrasque:50",
+   "revancheSi": "champion"
   },
   {
    "nom": "Jardinier Juliette",
@@ -4402,7 +4406,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 7,
-   "vue": 2
+   "vue": 2,
+   "revanche": "bambourrasque:48, sapinoble:49, sapinoble:49, bambourrasque:50, hanamikado:50",
+   "revancheSi": "champion"
   },
   {
    "nom": "Pêcheuse Tom",
@@ -4420,7 +4426,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 8,
-   "vue": 3
+   "vue": 3,
+   "revanche": "tortarbre:49, bambourrasque:50, sapinoble:50",
+   "revancheSi": "champion"
   },
   {
    "nom": "Randonneur Robin",
@@ -4439,7 +4447,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 9,
-   "vue": 2
+   "vue": 2,
+   "revanche": "sapinoble:49, tortarbre:49, bambourrasque:50, bambourrasque:50",
+   "revancheSi": "champion"
   },
   {
    "nom": "roigrenouille",

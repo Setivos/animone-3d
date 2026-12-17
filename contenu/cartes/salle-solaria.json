@@ -1,0 +1,172 @@
+{
+ "nom": "Salle de jeux de Solaria",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJJJJJJ",
+  "JJJJBJJJJ"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 4
+  }
+ ],
+ "decors": {
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Attrape-baies",
+   "x": 1.0,
+   "y": 1.0,
+   "minijeu": "baies",
+   "id": 1
+  },
+  {
+   "nom": "Tir aux bulles",
+   "x": 3.0,
+   "y": 1.0,
+   "minijeu": "bulles",
+   "id": 2
+  },
+  {
+   "nom": "Mémoire",
+   "x": 5.0,
+   "y": 1.0,
+   "minijeu": "memoire",
+   "id": 3
+  },
+  {
+   "nom": "Course",
+   "x": 7.0,
+   "y": 1.0,
+   "minijeu": "course",
+   "id": 4
+  },
+  {
+   "nom": "Concours des baies",
+   "x": 1.0,
+   "y": 3.0,
+   "concours": "jeu:baies",
+   "id": 5
+  },
+  {
+   "nom": "Concours des bulles",
+   "x": 3.0,
+   "y": 3.0,
+   "concours": "jeu:bulles",
+   "id": 6
+  },
+  {
+   "nom": "Concours de mémoire",
+   "x": 5.0,
+   "y": 3.0,
+   "concours": "jeu:memoire",
+   "id": 7
+  },
+  {
+   "nom": "Concours de course",
+   "x": 7.0,
+   "y": 3.0,
+   "concours": "jeu:course",
+   "id": 8
+  },
+  {
+   "nom": "Animatrice Paillette",
+   "x": 4.0,
+   "y": 5.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#e3b23c",
+   "texte": [
+    "Bienvenue à la salle de jeux !",
+    "Chaque borne se joue seul ou à deux sur la même console.",
+    "Devant chaque borne, un pupitre montre le classement du concours de la semaine (ou de la saison), avec tous les joueurs du NAS !"
+   ],
+   "id": 9,
+   "action": "hasard",
+   "rayon": 1
+  },
+  {
+   "nom": "Danse des Animones",
+   "x": 2.0,
+   "y": 1.0,
+   "minijeu": "rythme",
+   "id": 11
+  },
+  {
+   "nom": "Pêche éclair",
+   "x": 4.0,
+   "y": 1.0,
+   "minijeu": "peche",
+   "id": 12
+  },
+  {
+   "nom": "Cache-cache",
+   "x": 6.0,
+   "y": 1.0,
+   "minijeu": "cache",
+   "id": 13
+  },
+  {
+   "nom": "Taquin des Animones",
+   "x": 8.0,
+   "y": 1.0,
+   "minijeu": "puzzle",
+   "id": 14
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "solaria",
+   "vx": 8,
+   "vy": 17,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dff6ff"
+}

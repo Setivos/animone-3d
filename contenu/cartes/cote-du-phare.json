@@ -3409,7 +3409,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 5,
-   "vue": 2
+   "vue": 2,
+   "revanche": "reinabeille:47, libellumi:48, papillonette:48, libellumi:49, papillonette:49",
+   "revancheSi": "champion"
   },
   {
    "nom": "Rêveuse Hugo",
@@ -3428,7 +3430,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 6,
-   "vue": 3
+   "vue": 3,
+   "revanche": "scaradore:48, reinabeille:49, papillonette:49",
+   "revancheSi": "champion"
   },
   {
    "nom": "Randonneur Inès",
@@ -3447,7 +3451,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 7,
-   "vue": 2
+   "vue": 2,
+   "revanche": "libellumi:48, reinabeille:48, papillonette:49, scaradore:49",
+   "revancheSi": "champion"
   },
   {
    "nom": "Peintre Théo",
@@ -3465,7 +3471,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 8,
-   "vue": 3
+   "vue": 3,
+   "revanche": "reinabeille:47, papillonette:48, papillonette:48, libellumi:49, scaradore:49",
+   "revancheSi": "champion"
   },
   {
    "nom": "Écolier Lucas",
@@ -3483,7 +3491,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 9,
-   "vue": 2
+   "vue": 2,
+   "revanche": "scaradore:48, papillonette:49, libellumi:49",
+   "revancheSi": "champion"
   },
   {
    "nom": "Ronchon Grisou",

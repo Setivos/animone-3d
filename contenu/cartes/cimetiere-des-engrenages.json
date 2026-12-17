@@ -1,0 +1,1598 @@
+{
+ "nom": "Cimetière des Engrenages",
+ "largeur": 22,
+ "hauteur": 22,
+ "sol": [
+  "kkkkkukukkkSkkkkkkkkkk",
+  "kkkkuuukkkkSkkkkkkkkkk",
+  "kkkukuuukkkSkkkkkkkkkk",
+  "kkkkukukkkkSkkkkkukkkk",
+  "kkkkkkkkkkkSkkkkuuukkk",
+  "kkkkkkkkkkkSkkkuukukuk",
+  "kkkkkkkkkkkSkkkkuuuuuu",
+  "kkkkkkkkkkkSkkkkkuuuuu",
+  "kkkkkkkkkkkSkkkkuuuuuu",
+  "kkkkkkkkkkkSkkkkkuuuuu",
+  "kkkkkkkkkkkSkkkkkuuuuu",
+  "kkkkkkkkkkkSkkkkkkkuuk",
+  "kkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkukkk",
+  "kkkkkkkkkkkkkkkkkuuuuk",
+  "kkkkkkkkkkkukkkkuuuuuk",
+  "kkkkkkkkkkukukkuuuuuku",
+  "kkkkkkkkkkukkkkkukuuuk",
+  "kkkkkkkkkukukkkkuuukuk",
+  "kkkkkkkkukuuukkkkkukkk",
+  "kkkkkkkkkukukkkkkkkkkk",
+  "kkkkkkkkkkukkkkkkkkkkk"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "epave",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "epave",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "epave",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "epave",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "epave",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "stele",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "epave",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "epave",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "epave",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "epave",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "epave",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "epave",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "epave",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "epave",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "stele",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "epave",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "epave",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "epave",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "epave",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "epave",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "epave",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "epave",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "epave",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "epave",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "epave",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "epave",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "epave",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "epave",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "epave",
+   "x": 12,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "epave",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "epave",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "epave",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "epave",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "epave",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "engrenage-geant",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "stele",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "stele",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "stele",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 21
+  }
+ ],
+ "decors": {
+  "grille": {
+   "bloque": 1
+  },
+  "champi-lumineux": {
+   "lumiere": 1
+  },
+  "epave": {
+   "bloque": 1
+  },
+  "herbes-rouille": {
+   "herbe": 1
+  },
+  "engrenage-geant": {
+   "bloque": 1
+  },
+  "stele": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Mineur Apolline",
+   "x": 8.0,
+   "y": 18.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "Ici, la brume rend les Animones plus coriaces.",
+    "Voyons si les tiens tiennent le coup !"
+   ],
+   "equipe": "nyctaile:55, duclipse:56, nyctaile:56",
+   "argent": 2200,
+   "vaincu": [
+    "La brume s'est levée sur ma défaite..."
+   ],
+   "id": 3,
+   "vue": 2,
+   "revanche": "griffacier:68, nyctaile:68, duclipse:69, chardombre:69",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Mineur Agathe",
+   "x": 12.0,
+   "y": 7.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "La nuit tombe vite sur Brumefer...",
+    "Un combat pour se réchauffer ?"
+   ],
+   "equipe": "chardombre:55, nyctaile:55, duclipse:56, limaillor:56",
+   "argent": 2200,
+   "vaincu": [
+    "La brume s'est levée sur ma défaite..."
+   ],
+   "id": 4,
+   "vue": 3,
+   "revanche": "duclipse:67, limaillor:68, nyctaile:68, griffacier:69, chardombre:69",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "objet",
+   "x": 9.0,
+   "y": 9.0,
+   "objet": true,
+   "donne": "ferraille:3",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "objet",
+   "x": 6.0,
+   "y": 6.0,
+   "objet": true,
+   "donne": "eclat-cristal:1",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "mecaroi",
+   "x": 2.0,
+   "y": 2.0,
+   "animone": "mecaroi",
+   "niveau": 58,
+   "texte": [],
+   "id": 7,
+   "gardien": true,
+   "drapeau": "gardien-cimetiere-des-engrenages",
+   "donne": "bonbon-dore:3",
+   "argent": 4500
+  },
+  {
+   "nom": "coffre",
+   "x": 12.0,
+   "y": 5.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 2.0,
+   "y": 17.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 0,
+   "carte": "voie-ferree",
+   "vx": 19,
+   "vy": 29
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "chauvillon",
+   "min": 50,
+   "max": 53,
+   "poids": 30
+  },
+  {
+   "animone": "clouchat",
+   "min": 50,
+   "max": 53,
+   "poids": 26
+  },
+  {
+   "animone": "crocrouille",
+   "min": 50,
+   "max": 53,
+   "poids": 22
+  },
+  {
+   "animone": "hibrume",
+   "min": 50,
+   "max": 53,
+   "poids": 18
+  },
+  {
+   "animone": "limaillou",
+   "min": 50,
+   "max": 53,
+   "poids": 15
+  },
+  {
+   "animone": "chauvombre",
+   "min": 53,
+   "max": 55,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "clouchaton",
+   "min": 53,
+   "max": 55,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "chardonnet",
+   "min": 51,
+   "max": 54,
+   "poids": 10,
+   "moment": "nuit"
+  },
+  {
+   "animone": "verglacier",
+   "min": 55,
+   "max": 57,
+   "poids": 5,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  11.0,
+  11.0
+ ],
+ "region": 2,
+ "meteo": "brume:90, beau:10",
+ "promeneurs": [
+  "chauvillon",
+  "clouchat",
+  "crocrouille",
+  "hibrume"
+ ]
+}

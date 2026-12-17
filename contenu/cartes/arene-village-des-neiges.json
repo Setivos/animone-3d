@@ -219,7 +219,9 @@
     "Le vent a tourné. Voici le Badge Flocon, le dernier de la Vallée !"
    ],
    "id": 1,
-   "drapeau": "badge-flocon"
+   "drapeau": "badge-flocon",
+   "revanche": "blizzarou:54, reinabeille:55, moufflor:56, bambourrasque:57, papillonette:58",
+   "revancheSi": "champion"
   },
   {
    "nom": "Apprenti Capucine",

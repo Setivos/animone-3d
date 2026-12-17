@@ -203,13 +203,13 @@ def convertir(s, ct):
     r = {'perdus': [], 'notes': [], 'formes': 0}
     carte, x, z = _place(s, ct, r)
     out = {'version': 1, 'carte': carte, 'x': x, 'z': z, 'angle': 0}
-    # le sac ; en 3D, toutes les Bulles comptent comme des Bulles (sacAjouter, jeu.h)
+    # le sac
     sac, bulles = {}, 0
     for i, n in _dico(s, 'sac').items():
         n = _ent(n)
         if n <= 0:
             continue
-        if 'bulle' in i:
+        if i == 'bulle':                             # la Bulle simple ; les autres sortes sont des objets du sac
             bulles += n
         elif i in ct.objets:
             sac[i] = n
@@ -299,7 +299,7 @@ def convertir(s, ct):
     d = out['drapeaux']
     r['bilan'] = {'equipe': ['%s niv. %d' % (m.get('surnom') or m['animone'], m['niveau']) for m in out['equipe']], 'reserve': len(res), 'attrapes': len(pris),
                   'badges': sum(1 for x in d if x.startswith('badge-')), 'quetes': sum(1 for x in d if x.startswith('quete:') and x.endswith(':finie')),
-                  'argent': out['argent'], 'bulles': bulles, 'objets': len(sac), 'cartesDuel': len(out.get('cartesDuel') or {}), 'meubles': len(meubles) + len(dehors), 'carte': carte}
+                  'argent': out['argent'], 'bulles': bulles + sum(n for i, n in sac.items() if ct.objets[i].get('type') == 'capture'), 'objets': len(sac), 'cartesDuel': len(out.get('cartesDuel') or {}), 'meubles': len(meubles) + len(dehors), 'carte': carte}
     r['perdus'] = list(dict.fromkeys(r['perdus']))[:40]; r['notes'] = list(dict.fromkeys(r['notes']))[:40]
     return out, r
 

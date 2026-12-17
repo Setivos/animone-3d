@@ -1,0 +1,306 @@
+{
+ "nom": "Arène de Minebrune",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "GGGGGGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGVGGGG",
+  "GGGGBGGGG"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "stalagmite",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "cristaux",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "tonneau",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "stalagmite",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "cristaux",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "tonneau",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "cristaux",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "tonneau",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "cristaux",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "tonneau",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "stalagmite": {
+   "bloque": 1
+  },
+  "cristaux": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "tonneau": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Champion Barnabé",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "Ici, on creuse jusqu'au cœur de la montagne. Je suis Barnabé !",
+    "Mes Animones sont durs comme la roche !"
+   ],
+   "equipe": "scorpiotron:62, rocadamant:63, perfortaupe:64, corrodor:65, anthracor:66, ferrailosaure:67",
+   "argent": 0,
+   "vaincu": [
+    "Tu as trouvé le bon filon. Voici le Badge Filon."
+   ],
+   "id": 1,
+   "drapeau": "badge-filon",
+   "revanche": "gargolithe:74, rocadamant:75, ronflacier:76, perfortaupe:77, anthracor:78, ferrailosaure:79",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Louis",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#f4f1ea",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "gargolithe:62, rocadamant:63, perfortaupe:63",
+   "argent": 2680,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Iris",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "ferrailosaure:63, perfortaupe:64, perfortaupe:64",
+   "argent": 2680,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Caillou.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  },
+  {
+   "nom": "Filon",
+   "x": 4.0,
+   "y": 4.0,
+   "id": 6,
+   "filon": true
+  },
+  {
+   "nom": "Filon",
+   "x": 5.0,
+   "y": 3.0,
+   "id": 7,
+   "filon": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "minebrune",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8dac6"
+}

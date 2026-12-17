@@ -4778,7 +4778,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 4,
-   "vue": 2
+   "vue": 2,
+   "revanche": "sphinxor:47, lanternix:47, lanternix:48, salamajeste:48",
+   "revancheSi": "champion"
   },
   {
    "nom": "Mineur Lou",
@@ -4797,7 +4799,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 5,
-   "vue": 3
+   "vue": 3,
+   "revanche": "lanternix:46, salamajeste:47, truffadore:47, lanternix:48, salamajeste:48",
+   "revancheSi": "champion"
   },
   {
    "nom": "Fermier Jade",
@@ -4816,7 +4820,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 6,
-   "vue": 2
+   "vue": 2,
+   "revanche": "salamajeste:47, lanternix:48, sphinxor:48",
+   "revancheSi": "champion"
   },
   {
    "nom": "Coureur Noah",
@@ -4835,7 +4841,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 7,
-   "vue": 3
+   "vue": 3,
+   "revanche": "salamajeste:47, lanternix:47, salamajeste:48, sphinxor:48",
+   "revancheSi": "champion"
   },
   {
    "nom": "Mineur Jade",
@@ -4854,7 +4862,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 8,
-   "vue": 2
+   "vue": 2,
+   "revanche": "truffadore:46, lanternix:47, salamajeste:47, lanternix:48, salamajeste:48",
+   "revancheSi": "champion"
   },
   {
    "nom": "volcanours",

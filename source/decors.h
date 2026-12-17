@@ -320,6 +320,12 @@ static void ambianceNom(Ambiance *a, const char *n) {
         a->soleilC = couleurHex("#ffb88a");
     } else if (!strcmp(n, "marais")) {
         a->ciel = couleurHex("#a8b8a0"); a->cielHaut = couleurHex("#6a7a6a"); a->brume = couleurHex("#9aa894"); a->brumeProche = 6; a->brumeLoin = 20;
+    } else if (!strcmp(n, "brumefer")) {     /* les Terres de Brumefer : un ciel gris violet, une lumière pâle */
+        a->ciel = couleurHex("#a8a6b8"); a->cielHaut = couleurHex("#5c5a74"); a->brume = couleurHex("#9c9aac"); a->brumeProche = 9; a->brumeLoin = 28;
+        a->soleilC = couleurHex("#e0d8e4");
+    } else if (!strcmp(n, "abysses")) {      /* sous la mer */
+        a->ciel = couleurHex("#12406a"); a->cielHaut = couleurHex("#2a7ab0"); a->sol = couleurHex("#123048"); a->soleilC = couleurHex("#8ad0f0");
+        a->brume = couleurHex("#12406a"); a->brumeProche = 5; a->brumeLoin = 20; a->nuit = 1;
     } else if (!strcmp(n, "nuages")) {
         a->ciel = couleurHex("#f4f0ff"); a->cielHaut = couleurHex("#a8c8ff"); a->brume = couleurHex("#f4f4ff"); a->brumeProche = 12; a->brumeLoin = 32;
     } else if (!strcmp(n, "mer")) {

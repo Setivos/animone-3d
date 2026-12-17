@@ -11,7 +11,11 @@ viennent de son contenu, passés en 3D.
   Terrain en blocs avec des hauteurs, eau (mare, mer, marais) en creux, lave, une cinquantaine de décors (arbres, cactus,
   cristaux, bambous, statues…) et une trentaine de bâtiments dessinés d'après leur nom, entrées de grottes, panneaux à lire.
   Chaque carte a son ambiance (forêt, grotte, neige, désert, volcan, marais, mer, nuages). On passe d'une carte à l'autre par les chemins.
-- **34 intérieurs** : maisons, boutiques, nids, arènes, salles, moulins, phare, temple… On y entre par la porte des bâtiments.
+- **Les Terres de Brumefer et l'Archipel des Marées** (régions 2 et 3, reprises d'Animone 2D, steve 2026-12-17) : 109 cartes de plus (47 dehors,
+  62 intérieurs), 130 dresseurs, 13 arènes, 10 gardiens, boutiques, nids, salles de jeux et quêtes (« Le Cœur de Brume », « La Marée Noire »…). On y va en
+  **bateau** depuis Port-Bleu, quand l'histoire le permet. La Grotte de Glace (on glisse tout droit), les Abysses (sous la mer), la musique de chaque région.
+  La **carte du monde** et les **badges** ont une page par région (L / R).
+- **34 intérieurs** dans la Vallée : maisons, boutiques, nids, arènes, salles, moulins, phare, temple… On y entre par la porte des bâtiments.
   Une quarantaine de meubles en 3D (lit, bibliothèque, cheminée, comptoir, aquarium, trône…), tournés dos au mur ; les murs
   entre la caméra et la pièce ne sont pas dessinés (comme une maison de poupée).
 - **Les 461 Animones** d'Animone en modèles 3D. Les 10 du prototype (Trèflin, Braisou, Bulloutre…) sont faits à la main ;
@@ -35,12 +39,16 @@ viennent de son contenu, passés en 3D.
   dépend de l'histoire (drapeaux, quêtes), avec des questions à choix ; un « ! » au-dessus d'eux annonce une quête, un « ? » une quête à rendre.
 - **Dresseurs** (122 dans la Vallée) : celui qui regarde le chemin voit le joueur (« ! »), vient lui parler et le défie ;
   son équipe arrive Animone après Animone, on gagne ses pièces ; une fois battu, il le dit.
+  Plus tard (la Ligue gagnée, ou Brumefer sauvé), il propose une **revanche** par jour avec une équipe plus forte (deux fois plus de pièces).
 - **Les 5 arènes** de la Vallée (Vague, Spore, Braise, Pétale, Flocon) : apprentis et champion, badge à la clé ;
   avec les cinq, la Porte de la Ligue s'ouvre.
 - **L'histoire du Baron Ronchon** de bout en bout (le cristal du phare, les Ronchons de la côte, de la pagode et du lac,
   le Baron au Château des Nuages, la Reine Céleste), et les autres quêtes d'Animone ; les **gardiens** de la Vallée (Animones
   géants qui barrent la route), les **barrières** qui s'ouvrent avec un badge, un levier ou une visite, les dalles.
 - **Coffres** (parfois fermés à clé), **objets par terre**, **arbustes à baies** (on cueille chaque jour), **boutiques**.
+- **Sac en combat** : le bouton « Sac » (Attaque, Sac, Équipe, Fuite) ouvre deux poches, **Bulles** et **Soins** (L / R). Chaque sorte de Bulle d'Animone 2D
+  a sa force (Super, Hyper, d'un type, de nuit, sous la pluie, au premier tour…, « Efficace ! » à l'écran) ; un soin ou un rappel se donne à n'importe quel
+  Animone de l'équipe, puis l'adversaire joue. Un objet qui ne servirait à rien est gardé. Contre un dresseur : les soins seulement (captures `88` à `90`).
 - **Rencontres** dans les hautes herbes, **combats** en 3D : les 150 attaques d'Animone avec leurs **21 effets** en 3D
   (flammes, vague, éclair, feuilles, rayon, explosion…), efficacité des types, priorité, forces qui montent ou baissent,
   soin, drain, **états** (poison, sommeil, paralysie, brûlure, gel, confusion) montrés sur l'Animone et dans sa fiche,
@@ -195,7 +203,9 @@ Le scénario de test place les 10 Animones à l'image dans Bourg-Trèfle (captur
 environ 50 appels de dessin et 42 000 triangles, pour un budget de 300 appels et 150 000 triangles.
 Sur la console, le bouton **−** affiche les images par seconde (en vert à partir de 29) pour la mesure réelle.
 
-## Lot 2 : la Vallée de Trèfle
+## Lot 2 : la Vallée de Trèfle (puis Brumefer et l'Archipel)
+
+Toutes les régions d'un coup : `python3 tools/convertir_cartes.py <contenu d'Animone> --tout` (179 cartes ; étape 76 du scénario, captures `82-…` à `87-…`).
 
 Les cartes viennent d'Animone : `python3 tools/convertir_cartes.py <contenu d'Animone> --vallee` convertit toutes les
 cartes extérieures de la région 1 (`monde.json`), puis tous les intérieurs qu'on atteint par leurs portes (65 cartes). Les sols, décors et bâtiments gardent leur nom d'Animone ; la carte dit
@@ -264,7 +274,7 @@ Dans le monde, on **voit les autres joueurs** de la même carte (leur nom au-des
 fois par seconde sans bloquer l'image. API : `POST /api/jeu/parties|creer|ouvrir|reprendre|sauver|presence|quitter`.
 **Entre joueurs** : A devant un autre joueur, « Combattre / Échanger / Rien » ; il reçoit l'invitation et l'accepte ou non.
 Le **combat** : celui qui invite calcule chaque tour (avec le coup que l'autre lui envoie par le NAS) et l'autre rejoue le
-résultat ; un Animone K.O. est remplacé par le suivant en forme ; « Abandon » à la place de la fuite, pas de Bulle. C'est un
+résultat ; un Animone K.O. est remplacé par le suivant en forme ; « Abandon » à la place de la fuite, le sac reste fermé. C'est un
 combat amical : les deux équipes reviennent comme avant (le gagnant compte une victoire). L'**échange** : chacun choisit un
 Animone, voit celui de l'autre, puis les deux valident.
 **À deux contre un** : devant un dresseur, avec un autre joueur à moins de 4 m, « Avec X / Tout seul ». Ensemble, les deux
@@ -488,7 +498,7 @@ partie, son code) ou depuis un fichier (`switch/animone/sauvegarde.json` de la c
 L'atelier montre ce qui est repris, puis crée la partie en ligne dans Animone 3D, ou donne le fichier à poser dans
 `switch/animone3d/sauvegarde.json` pour jouer en solo. La partie 2D n'est pas changée. En ligne de commande :
 `python3 serveur/atelier3d/convertir2d.py <sauvegarde 2D> <sauvegarde 3D>`. Pas repris : les vitesses de texte et les touches, les
-formes régionales, les sortes de Bulles (une seule en 3D), les missions en cours ; une carte pas encore en 3D : réveil au dernier lit.
+formes régionales, les missions en cours ; une carte pas encore en 3D : réveil au dernier lit.
 Essai : `python3 tools/test_atelier.py` (doit finir par « 0 erreur(s) »). Pas repris : l'atelier d'images, les tuiles,
 le générateur d'Animones 2D (la 3D a ses éditeurs de modèles sur la page d'admin), les comptes et la publication (l'atelier 3D
 écrit directement sur le NAS), le talkie-walkie (retiré).

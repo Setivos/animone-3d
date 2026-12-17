@@ -4467,7 +4467,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 8,
-   "vue": 2
+   "vue": 2,
+   "revanche": "sphinxor:44, dragonarc:45, truffadore:45, sphinxor:46, reinabeille:46",
+   "revancheSi": "champion"
   },
   {
    "nom": "Mineur Ambre",
@@ -4485,7 +4487,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 9,
-   "vue": 3
+   "vue": 3,
+   "revanche": "dragonarc:45, sphinxor:46, reinabeille:46",
+   "revancheSi": "champion"
   },
   {
    "nom": "Ingénieure Clara",
@@ -4504,7 +4508,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 10,
-   "vue": 2
+   "vue": 2,
+   "revanche": "truffadore:45, dragonarc:45, dragonarc:46, sphinxor:46",
+   "revancheSi": "champion"
   },
   {
    "nom": "Mécanicienne Victor",
@@ -4523,7 +4529,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 11,
-   "vue": 3
+   "vue": 3,
+   "revanche": "sphinxor:44, dragonarc:45, sphinxor:45, reinabeille:46, dragonarc:46",
+   "revancheSi": "champion"
   },
   {
    "nom": "Campeur Victor",
@@ -4542,7 +4550,9 @@
     "Waouh... Il faut que je m'entraîne encore."
    ],
    "id": 12,
-   "vue": 2
+   "vue": 2,
+   "revanche": "dragonarc:45, truffadore:46, reinabeille:46",
+   "revancheSi": "champion"
   },
   {
    "nom": "Rouage Clouté",

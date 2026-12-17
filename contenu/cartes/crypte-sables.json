@@ -1320,7 +1320,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 3,
-   "vue": 2
+   "vue": 2,
+   "revanche": "sphinxor:52, truffadore:53, sphinxor:53",
+   "revancheSi": "champion"
   },
   {
    "nom": "Botaniste Anna",
@@ -1338,7 +1340,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 4,
-   "vue": 3
+   "vue": 3,
+   "revanche": "lanternix:52, salamajeste:52, lanternix:53, sphinxor:53",
+   "revancheSi": "champion"
   },
   {
    "nom": "coffre",

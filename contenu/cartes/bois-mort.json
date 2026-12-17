@@ -1,0 +1,4954 @@
+{
+ "nom": "Bois Mort",
+ "largeur": 36,
+ "hauteur": 34,
+ "sol": [
+  "kkkkkkkkkkkkkkkkkkTTTkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkTkkTkkTTkkkkkkkkkkTkkk",
+  "kkkkTkkkkkkkTTTTTkTTTkkkkkkkkkkTTTkk",
+  "kkTTTTTkkkkkTTTTTkkkkkkkkkkkkkTTTTTk",
+  "kkTTTTTkkkkTTTTTTTkkkkkkkkkkkTTTkTTk",
+  "kTkTTTkTkkkkTTTTTkkkkkkkkkkkkkkkTTTT",
+  "kkTTTTTkkkkkttttttTkkTkkkkkkttkkkkkk",
+  "kkTTTTTkkkkktkTTkttTTTTkktttttkkkkkk",
+  "kkkTTkkkkkkktTTTkTtTkTkkttkkktkkkkkk",
+  "kkkTTkkkkkkktkkkTTtkTTkttkkkkttkkkkk",
+  "kkkTkkkkkkkktkkTkTtkTTktkkkkkktkkkkk",
+  "kkkkkkkkkkkktkkkTTtTkTTtkkkkkktkkkkk",
+  "kkkkkkkkkkkktkkkkktTTkktkkkkkkttkkkk",
+  "kkkkkkkkkkkktkkkkTtTTTktkkkkkkktkkkk",
+  "kkkkkkkkkkkktkkkkktTkkktkkkkkkkttkkk",
+  "kkkkkkkkkktttkkTkktkkkktkkkkkkkktttt",
+  "kkkkkkkkkktkkkkkTktkkkktkkkkkkTkkkkt",
+  "ttkkkkkkkktkkTTTTTtkkkktkkkkkTkTkktt",
+  "tkkkkkkkkttkkTTTTTtkkkktkkkkkkTkkkkk",
+  "tkkkkkkkktkkTTkTkTtkkkktkkkkkkkkkkkk",
+  "tkkkkkkkktkTTTTkTTtkkkktkkkkkkTTkkkk",
+  "ttkkktttttkkTkkTTktkkkktkkkkTTTTTkkk",
+  "ktkkktkkkkkkkkkTkkttkkktkkkkTTkTTkkk",
+  "kttkktkTkkkkkkkkkkktkkktkkkTTTkkkTkk",
+  "kktkktkTTTkkkkkTkkktttttkkkkkTTTkkkk",
+  "kkttttTTTTkkkkTTTkkkkkktkkkkTTkTkkkk",
+  "kkkkTtTTkTTkkkkTkkkkkkktkkkkkkTkkkkk",
+  "kkkkktkTTTkkkkkkkkkkkkktkkkkkkkkkkkk",
+  "kkkkkTkTkTkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkTkTkkkkkkkkkkkkkkTkkkkkkkkkkkkk",
+  "kkkkTTTTkkkkkkkkkkkkkTkTkkkkkkkkkkTk",
+  "kkkTTTTTkkkkkkkkkkkkkkTkkkkkkkkkkkTT",
+  "kkTTTTTTTkkkkkkkkkkkkkkkkkkkkkkkkkTk",
+  "kkkTkkTTkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "hauteurs": [
+  "222222222222222222222222222222222222",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "211111111111111111111111111111111112",
+  "222222222222222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 1
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 2
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 22,
+   "y": 3
+  },
+  {
+   "type": "souche",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "souche",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "type": "ronces",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 28,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 29,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 4
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 27,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 29,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 27,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "ronces",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 32,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 32,
+   "y": 8
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 26,
+   "y": 9
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 9
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 26,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 28,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 10
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 28,
+   "y": 11
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "souche",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "souche",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 33,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "type": "souche",
+   "x": 27,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 33,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "souche",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "type": "ronces",
+   "x": 26,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 29,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 32,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 33,
+   "y": 16
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "souche",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 30,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 31,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 32,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "type": "souche",
+   "x": 26,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 33,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 34,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "souche",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 19
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "type": "souche",
+   "x": 27,
+   "y": 20
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 20
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 20
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 20
+  },
+  {
+   "type": "souche",
+   "x": 33,
+   "y": 20
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 20
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 28,
+   "y": 21
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 21
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 21
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 21
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 22
+  },
+  {
+   "type": "souche",
+   "x": 12,
+   "y": 22
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 22
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 22
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 22
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 22
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "souche",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "type": "souche",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "souche",
+   "x": 26,
+   "y": 23
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 23
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 23
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 23
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 23
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 1,
+   "y": 24
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 24
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 24
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 24
+  },
+  {
+   "type": "souche",
+   "x": 11,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 24
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 24
+  },
+  {
+   "type": "souche",
+   "x": 14,
+   "y": 24
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 24
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 24
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 24
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 24
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 24
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 24
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 24
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 24
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 24
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 7,
+   "y": 25
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 25
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 25
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 25
+  },
+  {
+   "type": "souche",
+   "x": 16,
+   "y": 25
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 21,
+   "y": 25
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 25
+  },
+  {
+   "type": "ronces",
+   "x": 26,
+   "y": 25
+  },
+  {
+   "type": "souche",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 25
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 25
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 25
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 2,
+   "y": 26
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 26
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 4,
+   "y": 26
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 26
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 10,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 26
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 26
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 26,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 26
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 26
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 1,
+   "y": 27
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 27
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 4,
+   "y": 27
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 27
+  },
+  {
+   "type": "ronces",
+   "x": 9,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 10,
+   "y": 27
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 27
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 17,
+   "y": 27
+  },
+  {
+   "type": "ronces",
+   "x": 18,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 27
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 20,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 28,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 29,
+   "y": 27
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 27
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 28
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 4,
+   "y": 28
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 5,
+   "y": 28
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 28
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 28
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 10,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 12,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 17,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 28
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 28
+  },
+  {
+   "type": "souche",
+   "x": 28,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 28
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 28
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 2,
+   "y": 29
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 29
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 4,
+   "y": 29
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 5,
+   "y": 29
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 14,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 16,
+   "y": 29
+  },
+  {
+   "type": "souche",
+   "x": 17,
+   "y": 29
+  },
+  {
+   "type": "souche",
+   "x": 18,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 29
+  },
+  {
+   "type": "souche",
+   "x": 20,
+   "y": 29
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 22,
+   "y": 29
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 24,
+   "y": 29
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 25,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 26,
+   "y": 29
+  },
+  {
+   "type": "souche",
+   "x": 27,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 29
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 1,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 2,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 4,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 11,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 13,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 16,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 17,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 20,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 26,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 30
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 30
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 4,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 5,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 6,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 7,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 11,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 12,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 16,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 18,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 21,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 24,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 27,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 30,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 31
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 31
+  },
+  {
+   "type": "souche",
+   "x": 34,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 31
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 3,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 5,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 6,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 9,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 11,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 12,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 13,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 14,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 15,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 16,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 19,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 20,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 21,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 22,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 25,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 26,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 32
+  },
+  {
+   "type": "souche",
+   "x": 32,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 32
+  },
+  {
+   "type": "ronces",
+   "x": 34,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 32
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 33
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 33
+  }
+ ],
+ "decors": {
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "souche": {
+   "bloque": 1
+  },
+  "ronces": {
+   "bloque": 1
+  },
+  "herbes-mortes": {
+   "herbe": 1
+  },
+  "citrouille-lanterne": {
+   "lumiere": 1
+  },
+  "champi-lumineux": {
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Cheminot Zoé",
+   "x": 21.0,
+   "y": 17.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "Grrr... Tu n'as rien à faire ici. Prouve le contraire !"
+   ],
+   "equipe": "arachnuit:49, gremlinox:49",
+   "argent": 1920,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 4,
+   "vue": 2,
+   "revanche": "brindisinistre:61, chardombre:62, brindisinistre:62",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Ramoneur Lucas",
+   "x": 7.0,
+   "y": 27.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "Les Animones de fer ne reculent jamais. Et moi non plus !"
+   ],
+   "equipe": "brindisinistre:48, brindisinistre:49, lanterniac:49",
+   "argent": 1920,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 5,
+   "vue": 3,
+   "revanche": "gremlinox:61, chardombre:61, brindisinistre:62, brindisinistre:62",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Allumeuse de réverbères Chloé",
+   "x": 25.0,
+   "y": 23.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Les Animones de fer ne reculent jamais. Et moi non plus !"
+   ],
+   "equipe": "gremlinox:48, brindisinistre:48, arachnuit:49, lanterniac:49",
+   "argent": 1920,
+   "vaincu": [
+    "Reviens quand tu veux. Pour une revanche !"
+   ],
+   "id": 6,
+   "vue": 2,
+   "revanche": "brindisinistre:60, chardombre:61, gremlinox:61, lanterniac:62, brindisinistre:62",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Allumeuse de réverbères Capucine",
+   "x": 7.0,
+   "y": 29.0,
+   "cheveux": "#d9a441",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "Un étranger ? On va voir de quel métal tu es fait."
+   ],
+   "equipe": "brindisinistre:49, arachnuit:49",
+   "argent": 1920,
+   "vaincu": [
+    "Hmpf... Pas mal, l'étranger."
+   ],
+   "id": 7,
+   "vue": 3,
+   "revanche": "lanterniac:61, arachnuit:62, gremlinox:62",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Corsaire Victor",
+   "x": 28.0,
+   "y": 13.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Grrr... Tu n'as rien à faire ici. Prouve le contraire !"
+   ],
+   "equipe": "arachnuit:48, gremlinox:49, chardombre:49",
+   "argent": 1920,
+   "vaincu": [
+    "Reviens quand tu veux. Pour une revanche !"
+   ],
+   "id": 8,
+   "vue": 2,
+   "revanche": "lanterniac:61, chardombre:61, arachnuit:62, chardombre:62",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "objet",
+   "x": 21.0,
+   "y": 12.0,
+   "objet": true,
+   "donne": "ferraille:1",
+   "texte": [],
+   "id": 9
+  },
+  {
+   "nom": "coffre",
+   "x": 13.0,
+   "y": 13.0,
+   "coffre": true,
+   "donne": "nectar:1",
+   "texte": [],
+   "id": 10
+  },
+  {
+   "nom": "arbuste",
+   "x": 17.0,
+   "y": 15.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 11
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 17,
+   "carte": "bourg-lanterne",
+   "vx": 20,
+   "vy": 10
+  },
+  {
+   "x": 35,
+   "y": 17,
+   "carte": "cite-engrenage",
+   "vx": 1,
+   "vy": 10
+  }
+ ],
+ "ambiance": "foret",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "chardonnet",
+   "min": 43,
+   "max": 46,
+   "poids": 30
+  },
+  {
+   "animone": "brindilouche",
+   "min": 43,
+   "max": 46,
+   "poids": 26
+  },
+  {
+   "animone": "araignette",
+   "min": 43,
+   "max": 46,
+   "poids": 22
+  },
+  {
+   "animone": "lanterlou",
+   "min": 43,
+   "max": 46,
+   "poids": 18
+  },
+  {
+   "animone": "chardombre",
+   "min": 46,
+   "max": 48,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "brindisinistre",
+   "min": 46,
+   "max": 48,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "gremlou",
+   "min": 44,
+   "max": 47,
+   "poids": 10,
+   "moment": "nuit"
+  },
+  {
+   "animone": "lustrebrume",
+   "min": 43,
+   "max": 47,
+   "poids": 4,
+   "moment": "nuit"
+  }
+ ],
+ "depart": [
+  18.0,
+  17.0
+ ],
+ "region": 2,
+ "meteo": "brume:60, pluie:40",
+ "promeneurs": [
+  "chardonnet",
+  "brindilouche",
+  "araignette",
+  "lanterlou"
+ ]
+}

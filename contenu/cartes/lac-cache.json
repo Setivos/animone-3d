@@ -987,7 +987,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 3,
-   "vue": 2
+   "vue": 2,
+   "revanche": "hanamikado:53, pandarbre:54, hanamikado:54, moufflor:55, moufflor:55",
+   "revancheSi": "champion"
   },
   {
    "nom": "Mineur Zoé",
@@ -1005,7 +1007,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 4,
-   "vue": 3
+   "vue": 3,
+   "revanche": "moufflor:54, pandarbre:55, spectrelle:55",
+   "revancheSi": "champion"
   },
   {
    "nom": "coffre",

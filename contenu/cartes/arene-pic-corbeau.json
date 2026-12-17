@@ -1,0 +1,292 @@
+{
+ "nom": "Arène de Pic-Corbeau",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "DDDDDDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDyDDDD",
+  "DDDDBDDDD"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "stele",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "stele",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "stele": {
+   "bloque": 1
+  },
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "rocher-noir": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Championne Corvina",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Les corbeaux voient tout depuis le pic.",
+    "Je suis Corvina. Ils m'ont dit que tu arrivais."
+   ],
+   "equipe": "vautoracier:59, moucherombre:60, heronbrume:61, renarmure:62, nyctaile:63, lapacier:64",
+   "argent": 0,
+   "vaincu": [
+    "Les corbeaux s'envolent... Tu as gagné le Badge Corbeau."
+   ],
+   "id": 1,
+   "drapeau": "badge-corbeau",
+   "revanche": "moucherombre:71, lapacier:72, nyctaile:73, vautoracier:74, corbeaunoir:75, duclipse:76",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Hugo",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#c97b3a",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "lapacier:59, corbeaunoir:60, corbeaunoir:60",
+   "argent": 2560,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Chloé",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#d9a441",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "corbeaunoir:60, corbeaunoir:61, cendrephenix:61",
+   "argent": 2560,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d6fa8",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Brise.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "pic-corbeau",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dde4ef"
+}

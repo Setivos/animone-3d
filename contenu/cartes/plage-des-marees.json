@@ -1,0 +1,1341 @@
+{
+ "nom": "Plage des Marées",
+ "largeur": 24,
+ "hauteur": 22,
+ "sol": [
+  ":::::::::::.=::.:::mmmmm",
+  ":....:::::..=:.:::mmmmmm",
+  ".:.....:::..=.:...mmmmmm",
+  ":......:::..=......mmmmm",
+  ":.......:::.=.....mmmmmm",
+  "::.:.....:::=....:mmmmmm",
+  "::........::=::.::.mmmmm",
+  "::........::=:::..mmmmmm",
+  ":::.:.....::=.::.:mmmmmm",
+  ":::.........=......mmmmm",
+  ":::::..::.:.=:.:..mmmmmm",
+  "=============.....mmmmmm",
+  ":::::::.:::.=::.::.mmmmm",
+  ":::::::::::.=::.::mmmmmm",
+  "::::::::::::=.::::mmmmmm",
+  "::::::::::::=::::::mmmmm",
+  "::::::::::::=:::::mmmmmm",
+  ":::::::::::.=..:::mmmmmm",
+  ":::::::::::.=.:::::mmmmm",
+  ":::::::::...=...::mmmmmm",
+  "::::::::::..=..:::mmmmmm",
+  "::::::::::..=..::::mmmmm"
+ ],
+ "hauteurs": [
+  "222222222222222222200000",
+  "211111111111111111000000",
+  "211111111111111111000000",
+  "211111111111111111100000",
+  "211111111111111111000000",
+  "211111111111111111000000",
+  "211111111111111111100000",
+  "211111111111111111000000",
+  "211111111111111111000000",
+  "211111111111111111100000",
+  "211111111111111111000000",
+  "211111111111111111000000",
+  "211111111111111111100000",
+  "211111111111111111000000",
+  "211111111111111111000000",
+  "211111111111111111100000",
+  "211111111111111111000000",
+  "211111111111111111000000",
+  "211111111111111111100000",
+  "211111111111111111000000",
+  "211111111111111111000000",
+  "222222222222222222200000"
+ ],
+ "decor": [
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "coquillages",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "algues",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "algues",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "coquillages",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "coquillages",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "coquillages",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "coquillages",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "coquillages",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "algues",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 13,
+   "y": 12
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "coquillages",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "coquillages",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "coquillages",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "algues",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "algues",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "coquillages",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "algues",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "algues",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "algues",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "coquillages",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "type": "algues",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "algues",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "algues",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 21
+  }
+ ],
+ "decors": {
+  "palmier": {
+   "bloque": 1
+  },
+  "arbre-tropical": {
+   "bloque": 1
+  },
+  "algues": {
+   "herbe": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "coquillages": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 1.0,
+   "y": 11.0,
+   "barriere": true,
+   "drapeau": "archipel-carte",
+   "texte": [
+    "Une grotte noyée par la marée haute... Il faudrait la carte des marées pour savoir quand passer."
+   ],
+   "id": 5
+  },
+  {
+   "nom": "Chanteuse Agathe",
+   "x": 2.0,
+   "y": 15.0,
+   "cheveux": "#c97b3a",
+   "habit": "#b84a7a",
+   "dresseur": true,
+   "texte": [
+    "Hé ! Nos regards se sont croisés : c'est un combat !"
+   ],
+   "equipe": "crabarmada:77, conquillord:77, goelandor:78, crabarmada:78",
+   "argent": 3080,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 6,
+   "vue": 2,
+   "revanche": "tortocean:89, conquillord:90, sablondin:90, crabarmada:91, goelandor:91",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Ingénieure Margaux",
+   "x": 17.0,
+   "y": 9.0,
+   "cheveux": "#5a3220",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "J'ai attrapé mon premier Animone sur cette route.",
+    "Il est devenu super fort !"
+   ],
+   "equipe": "crabarmada:78, goelandor:78",
+   "argent": 3080,
+   "vaincu": [
+    "Tu iras loin, toi !"
+   ],
+   "id": 7,
+   "vue": 3,
+   "revanche": "crabarmada:90, goelandor:91, tortocean:91",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "coffre",
+   "x": 2.0,
+   "y": 4.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 8
+  },
+  {
+   "nom": "arbuste",
+   "x": 17.0,
+   "y": 16.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 9
+  }
+ ],
+ "passages": [
+  {
+   "x": 12,
+   "y": 21,
+   "carte": "port-maree",
+   "vx": 12,
+   "vy": 1
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "carte": "bourg-corail",
+   "vx": 11,
+   "vy": 18
+  },
+  {
+   "x": 0,
+   "y": 11,
+   "carte": "grotte-marine",
+   "vx": 7,
+   "vy": 13
+  }
+ ],
+ "ambiance": "mer",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "crabouille",
+   "min": 72,
+   "max": 75,
+   "poids": 30
+  },
+  {
+   "animone": "mouettin",
+   "min": 72,
+   "max": 75,
+   "poids": 26
+  },
+  {
+   "animone": "sablou",
+   "min": 72,
+   "max": 75,
+   "poids": 22
+  },
+  {
+   "animone": "conquillou",
+   "min": 72,
+   "max": 74,
+   "poids": 18
+  },
+  {
+   "animone": "tortuplage",
+   "min": 73,
+   "max": 75,
+   "poids": 14
+  },
+  {
+   "animone": "crabastion",
+   "min": 75,
+   "max": 77,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "calmarin",
+   "min": 73,
+   "max": 76,
+   "poids": 10,
+   "moment": "nuit"
+  },
+  {
+   "animone": "poisclown",
+   "min": 72,
+   "max": 75,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "raiette",
+   "min": 72,
+   "max": 75,
+   "poids": 20,
+   "moment": "eau"
+  }
+ ],
+ "depart": [
+  12.0,
+  11.0
+ ],
+ "region": 3,
+ "meteo": "beau:70, pluie:30",
+ "promeneurs": [
+  "crabouille",
+  "mouettin",
+  "poisclown",
+  "sablou"
+ ]
+}

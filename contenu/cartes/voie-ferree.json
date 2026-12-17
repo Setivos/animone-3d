@@ -1,0 +1,4668 @@
+{
+ "nom": "Voie Ferrée",
+ "largeur": 39,
+ "hauteur": 31,
+ "sol": [
+  "TTTTTTTTTTTTTTkTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTkTTTTTTTTTTTTkkTTTTTTTTTTTTTTTTTTTTTT",
+  "TkkkTTTTTTTTkkkTkTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTkkkTTkkTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTkkkkTkTTTTTTTTTkTTTTTTTTTT",
+  "TTTTTTRTTTTTkkkkkkkkTTTTTRTkkkTTTTTTTTT",
+  "TTTTTTRTTTTTTTkTkkTkkTTTTRTTkTTTTTTTTTT",
+  "TTTTTTRRRTTTTTTTTkkkTTTTTRTTTTTTTTTTTTT",
+  "TTTTTRRTRTTTkkTTTkkTTTTTTRTTTTTTTTTTTTT",
+  "TTTTTRTTRTkkkTTTkkkTTTTTTRTTTTTTTTTTTTT",
+  "TRRRRRTTRTTkkkTTTkTTTTTTRRTTTTTTTTTTTTT",
+  "TRTTTTTTRTTTkTTTTTkTTTTRRRTTTTTTTTTTTTT",
+  "TRTTTTTTRRTTTTTTkkkkTTTRTRTTTTTTTTTTTTT",
+  "TRTTTTTTTRRRTTTTkkkkkTTRTRTTTTTTTTTTTTT",
+  "TRTTTTTTTTTRTTTkTkkkkTRRTRTTTTTTTTTTTTT",
+  "RRTTTTTTkTTRRTTTkkkRRRRRRRRTTTTTTTTTTRR",
+  "TTTTTTTkkkTTRTTTkkkRTTTTTRRTTTTTTRRRRRR",
+  "TTTTkTTkkTkTRTTTTTkRTTTTTRRRRTTRRRTTTkT",
+  "TTTkkkTTkkTTRTTTTTTRTTTTTRTTRTTRTTTTTkk",
+  "TTkTkkkTkTTTRTTTTRRRRRRRRRRRRTTRTTkTTkT",
+  "TTTkkkkTTTTTRTTTRRTRTTTTTTTRTTTRkkkkTTT",
+  "TTTTkTkkkTTTRTTRRkkRTTTTTTTRRTTRkTTTTTT",
+  "TTTkkkkTkkkTRRRRRRRRTTTTTTTTRkTRkkkTkTT",
+  "TTTTkkkkkTRRRkkRRkkkTTTTTTkkRRRRkkkTkTT",
+  "TTTkkkkkkRRkRRRRkkkkTTTTTTTTkkRRkkkkkTT",
+  "TTTkkkkkTRTkkkkkkkkkTkTTTTTTkkkkkkkTTTT",
+  "TTkkkkkkkRkkkTkkkkkTTTkTTTTTkkkkkkTTTTT",
+  "TTTkkkkkTRRRkTTkkkkkkTkkTTTTTkkkkkkTTTT",
+  "TTTkkkTkTTTRTTTTkTTTkkkTTTTTTTTkkkkkTTT",
+  "TTTTTkTTTTTRRTTTTTTRTkTTTTTTTTTTkkkTTTT",
+  "TTTTTTTTTTTTRRRRRRRRTTTTTTTTTTTTTkTTTTT"
+ ],
+ "hauteurs": [
+  "222222222222222222222222222222222222222",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "211111111111111111111111111111111111112",
+  "222222222222222222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 37,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 36,
+   "y": 1
+  },
+  {
+   "type": "tuyau",
+   "x": 37,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 35,
+   "y": 2
+  },
+  {
+   "type": "tuyau",
+   "x": 36,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 37,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 22,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 3
+  },
+  {
+   "type": "tuyau",
+   "x": 37,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "tuyau",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "tuyau",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "tuyau",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 4
+  },
+  {
+   "type": "tuyau",
+   "x": 36,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "tuyau",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "tuyau",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "tuyau",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 5
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 33,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "type": "tuyau",
+   "x": 36,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 37,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "tuyau",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 6
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 28,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 31,
+   "y": 6
+  },
+  {
+   "type": "tuyau",
+   "x": 32,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "caisse",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "tuyau",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "tuyau",
+   "x": 30,
+   "y": 7
+  },
+  {
+   "type": "tuyau",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 7
+  },
+  {
+   "type": "tuyau",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 7
+  },
+  {
+   "type": "tuyau",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 30,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 33,
+   "y": 8
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 8
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 37,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "tuyau",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "tuyau",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "tuyau",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "tuyau",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 9
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 31,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 32,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 9
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 9
+  },
+  {
+   "type": "caisse",
+   "x": 37,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 10
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 28,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "type": "tuyau",
+   "x": 30,
+   "y": 10
+  },
+  {
+   "type": "tuyau",
+   "x": 31,
+   "y": 10
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 10
+  },
+  {
+   "type": "tuyau",
+   "x": 33,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 36,
+   "y": 10
+  },
+  {
+   "type": "caisse",
+   "x": 37,
+   "y": 10
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 10
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "tuyau",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 11
+  },
+  {
+   "type": "tuyau",
+   "x": 30,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 33,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 35,
+   "y": 11
+  },
+  {
+   "type": "tuyau",
+   "x": 36,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 37,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "tuyau",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 12
+  },
+  {
+   "type": "tuyau",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 12
+  },
+  {
+   "type": "tuyau",
+   "x": 31,
+   "y": 12
+  },
+  {
+   "type": "caisse",
+   "x": 32,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 12
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 12
+  },
+  {
+   "type": "caisse",
+   "x": 35,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 12
+  },
+  {
+   "type": "caisse",
+   "x": 37,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "tuyau",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "tuyau",
+   "x": 15,
+   "y": 13
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 13
+  },
+  {
+   "type": "tuyau",
+   "x": 31,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 36,
+   "y": 13
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 37,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "tuyau",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "tuyau",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "caisse",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 28,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 14
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "tuyau",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 29,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 32,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 34,
+   "y": 15
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 35,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "tuyau",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "tuyau",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 22,
+   "y": 16
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "caisse",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "tuyau",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "tuyau",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 35,
+   "y": 17
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 36,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "caisse",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "caisse",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "caisse",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "tuyau",
+   "x": 7,
+   "y": 18
+  },
+  {
+   "type": "tuyau",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 24,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 32,
+   "y": 18
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 35,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "caisse",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 19
+  },
+  {
+   "type": "caisse",
+   "x": 37,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "tuyau",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "caisse",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "type": "tuyau",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 29,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 30,
+   "y": 20
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 32,
+   "y": 20
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 20
+  },
+  {
+   "type": "caisse",
+   "x": 36,
+   "y": 20
+  },
+  {
+   "type": "grille",
+   "x": 37,
+   "y": 20
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 20
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "caisse",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "tuyau",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "tuyau",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "tuyau",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 33,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 21
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 21
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 22
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 22
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 22
+  },
+  {
+   "type": "tuyau",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 22
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "type": "caisse",
+   "x": 22,
+   "y": 22
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "tuyau",
+   "x": 24,
+   "y": 22
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 32,
+   "y": 22
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 22
+  },
+  {
+   "type": "tuyau",
+   "x": 36,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 22
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 22
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "tuyau",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "caisse",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "caisse",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "tuyau",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 25,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 23
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 33,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 23
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 23
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 23
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "caisse",
+   "x": 1,
+   "y": 24
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 24
+  },
+  {
+   "type": "caisse",
+   "x": 3,
+   "y": 24
+  },
+  {
+   "type": "caisse",
+   "x": 4,
+   "y": 24
+  },
+  {
+   "type": "tuyau",
+   "x": 5,
+   "y": 24
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 19,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 24
+  },
+  {
+   "type": "tuyau",
+   "x": 23,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 24
+  },
+  {
+   "type": "caisse",
+   "x": 25,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 24
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 28,
+   "y": 24
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 24
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 24
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 24
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 25
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "type": "caisse",
+   "x": 3,
+   "y": 25
+  },
+  {
+   "type": "tuyau",
+   "x": 4,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 25
+  },
+  {
+   "type": "caisse",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "type": "tuyau",
+   "x": 21,
+   "y": 25
+  },
+  {
+   "type": "tuyau",
+   "x": 22,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 25
+  },
+  {
+   "type": "caisse",
+   "x": 25,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 26,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 28,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 31,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 32,
+   "y": 25
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 33,
+   "y": 25
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 25
+  },
+  {
+   "type": "caisse",
+   "x": 36,
+   "y": 25
+  },
+  {
+   "type": "caisse",
+   "x": 37,
+   "y": 25
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 25
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 26
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 26
+  },
+  {
+   "type": "caisse",
+   "x": 3,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 26
+  },
+  {
+   "type": "tuyau",
+   "x": 5,
+   "y": 26
+  },
+  {
+   "type": "caisse",
+   "x": 6,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 8,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 10,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 16,
+   "y": 26
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "type": "tuyau",
+   "x": 20,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 26
+  },
+  {
+   "type": "tuyau",
+   "x": 24,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 26
+  },
+  {
+   "type": "caisse",
+   "x": 27,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 29,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 30,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 31,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 32,
+   "y": 26
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 33,
+   "y": 26
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 26
+  },
+  {
+   "type": "caisse",
+   "x": 35,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 26
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 26
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 26
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 27
+  },
+  {
+   "type": "tuyau",
+   "x": 2,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 27
+  },
+  {
+   "type": "tuyau",
+   "x": 5,
+   "y": 27
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 27
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 7,
+   "y": 27
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 13,
+   "y": 27
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 27
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 27
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 27
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 27
+  },
+  {
+   "type": "tuyau",
+   "x": 23,
+   "y": 27
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 27
+  },
+  {
+   "type": "caisse",
+   "x": 25,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 27
+  },
+  {
+   "type": "tuyau",
+   "x": 29,
+   "y": 27
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 27
+  },
+  {
+   "type": "tuyau",
+   "x": 31,
+   "y": 27
+  },
+  {
+   "type": "caisse",
+   "x": 32,
+   "y": 27
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 27
+  },
+  {
+   "type": "tuyau",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 27
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 27
+  },
+  {
+   "type": "caisse",
+   "x": 37,
+   "y": 27
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 27
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "type": "tuyau",
+   "x": 1,
+   "y": 28
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 28
+  },
+  {
+   "type": "tuyau",
+   "x": 3,
+   "y": 28
+  },
+  {
+   "type": "caisse",
+   "x": 4,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 28
+  },
+  {
+   "type": "caisse",
+   "x": 6,
+   "y": 28
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 15,
+   "y": 28
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 28
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 18,
+   "y": 28
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 28
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 21,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 28
+  },
+  {
+   "type": "caisse",
+   "x": 24,
+   "y": 28
+  },
+  {
+   "type": "tuyau",
+   "x": 25,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 28
+  },
+  {
+   "type": "tuyau",
+   "x": 27,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 28
+  },
+  {
+   "type": "caisse",
+   "x": 29,
+   "y": 28
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 28
+  },
+  {
+   "type": "caisse",
+   "x": 31,
+   "y": 28
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 35,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 28
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 28
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 28
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 29
+  },
+  {
+   "type": "tuyau",
+   "x": 2,
+   "y": 29
+  },
+  {
+   "type": "tuyau",
+   "x": 3,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 29
+  },
+  {
+   "type": "caisse",
+   "x": 5,
+   "y": 29
+  },
+  {
+   "type": "tuyau",
+   "x": 6,
+   "y": 29
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 14,
+   "y": 29
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 17,
+   "y": 29
+  },
+  {
+   "type": "herbes-rouille",
+   "x": 20,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 29
+  },
+  {
+   "type": "tuyau",
+   "x": 23,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 29
+  },
+  {
+   "type": "tuyau",
+   "x": 26,
+   "y": 29
+  },
+  {
+   "type": "caisse",
+   "x": 27,
+   "y": 29
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 29
+  },
+  {
+   "type": "caisse",
+   "x": 30,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 29
+  },
+  {
+   "type": "caisse",
+   "x": 32,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 29
+  },
+  {
+   "type": "caisse",
+   "x": 34,
+   "y": 29
+  },
+  {
+   "type": "tuyau",
+   "x": 35,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 36,
+   "y": 29
+  },
+  {
+   "type": "arbre-mort",
+   "x": 37,
+   "y": 29
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 29
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 11,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 22,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 34,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 35,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 36,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 37,
+   "y": 30
+  },
+  {
+   "type": "grille",
+   "x": 38,
+   "y": 30
+  }
+ ],
+ "decors": {
+  "grille": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "tuyau": {
+   "bloque": 1
+  },
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "herbes-rouille": {
+   "herbe": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 19.0,
+   "y": 29.0,
+   "barriere": true,
+   "drapeau": "r2-cimetiere",
+   "texte": [
+    "Une grille rouillée, fermée par un gros cadenas.",
+    "Le Cheminot de Cité-Engrenage a peut-être la clé."
+   ],
+   "id": 5
+  },
+  {
+   "nom": "Brumologue Côme",
+   "x": 12.0,
+   "y": 25.0,
+   "cheveux": "#8c3b24",
+   "habit": "#4f7dc8",
+   "dresseur": true,
+   "texte": [
+    "Ici, la brume rend les Animones plus coriaces.",
+    "Voyons si les tiens tiennent le coup !"
+   ],
+   "equipe": "clefroi:52, mecanorus:52",
+   "argent": 2040,
+   "vaincu": [
+    "Tu as la tête dure comme un boulon."
+   ],
+   "id": 6,
+   "vue": 2,
+   "revanche": "magnetitan:64, arachnuit:65, magnetitan:65",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Alchimiste Apolline",
+   "x": 8.0,
+   "y": 28.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "Un étranger ? On va voir de quel métal tu es fait."
+   ],
+   "equipe": "arachnuit:51, clefroi:52, magnetitan:52",
+   "argent": 2040,
+   "vaincu": [
+    "Hmpf... Pas mal, l'étranger."
+   ],
+   "id": 7,
+   "vue": 3,
+   "revanche": "mecanorus:64, arachnuit:64, magnetitan:65, clefroi:65",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Mineur Léon",
+   "x": 32.0,
+   "y": 14.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#3d6fa8",
+   "dresseur": true,
+   "texte": [
+    "Les Animones de fer ne reculent jamais. Et moi non plus !"
+   ],
+   "equipe": "magnetitan:51, clefroi:51, ferrailosaure:52, clefroi:52",
+   "argent": 2040,
+   "vaincu": [
+    "Hmpf... Pas mal, l'étranger."
+   ],
+   "id": 8,
+   "vue": 2,
+   "revanche": "magnetitan:63, arachnuit:64, clefroi:64, mecanorus:65, ferrailosaure:65",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Mécanicienne Malo",
+   "x": 29.0,
+   "y": 24.0,
+   "cheveux": "#f4f1ea",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Les Animones de fer ne reculent jamais. Et moi non plus !"
+   ],
+   "equipe": "mecanorus:52, ferrailosaure:52",
+   "argent": 2040,
+   "vaincu": [
+    "La brume s'est levée sur ma défaite..."
+   ],
+   "id": 9,
+   "vue": 3,
+   "revanche": "mecanorus:64, clefroi:65, clefroi:65",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Garde Nathan",
+   "x": 27.0,
+   "y": 8.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Un étranger ? On va voir de quel métal tu es fait."
+   ],
+   "equipe": "clefroi:51, mecanorus:52, arachnuit:52",
+   "argent": 2040,
+   "vaincu": [
+    "La brume s'est levée sur ma défaite..."
+   ],
+   "id": 10,
+   "vue": 2,
+   "revanche": "ferrailosaure:64, mecanorus:64, clefroi:65, arachnuit:65",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Rival Kaï",
+   "x": 23.0,
+   "y": 16.0,
+   "cheveux": "#5a3220",
+   "habit": "#3d8a8a",
+   "dresseur": true,
+   "texte": [
+    "Tchou tchou ! Le train de la victoire, c'est moi !"
+   ],
+   "equipe": "chienfer:48, renarmure:49, solarenard:49, nevelou:48, squalacier:50",
+   "argent": 5000,
+   "vaincu": [
+    "Déraillé... Tu es vraiment le meilleur, hein ?"
+   ],
+   "id": 11,
+   "si": "kai-4 & badge-engrenage",
+   "drapeau": "kai-5",
+   "vue": 4
+  },
+  {
+   "nom": "objet",
+   "x": 6.0,
+   "y": 10.0,
+   "objet": true,
+   "donne": "ferraille:2",
+   "texte": [],
+   "id": 12
+  },
+  {
+   "nom": "objet",
+   "x": 13.0,
+   "y": 17.0,
+   "objet": true,
+   "donne": "ferraille:2",
+   "texte": [],
+   "id": 13
+  },
+  {
+   "nom": "coffre",
+   "x": 17.0,
+   "y": 27.0,
+   "coffre": true,
+   "donne": "grande-baie:2",
+   "texte": [],
+   "id": 14
+  },
+  {
+   "nom": "arbuste",
+   "x": 10.0,
+   "y": 18.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 15
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 15,
+   "carte": "cite-engrenage",
+   "vx": 20,
+   "vy": 10
+  },
+  {
+   "x": 38,
+   "y": 15,
+   "carte": "fumebourg",
+   "vx": 1,
+   "vy": 10
+  },
+  {
+   "x": 19,
+   "y": 30,
+   "carte": "cimetiere-des-engrenages",
+   "vx": 11,
+   "vy": 1
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "aimantin",
+   "min": 46,
+   "max": 49,
+   "poids": 30
+  },
+  {
+   "animone": "clefinou",
+   "min": 46,
+   "max": 49,
+   "poids": 26
+  },
+  {
+   "animone": "ferrailou",
+   "min": 46,
+   "max": 49,
+   "poids": 22
+  },
+  {
+   "animone": "engrenou",
+   "min": 46,
+   "max": 49,
+   "poids": 18
+  },
+  {
+   "animone": "aimantor",
+   "min": 49,
+   "max": 51,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "clefroi",
+   "min": 49,
+   "max": 51,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "araignette",
+   "min": 47,
+   "max": 50,
+   "poids": 10,
+   "moment": "nuit"
+  },
+  {
+   "animone": "miroitin",
+   "min": 46,
+   "max": 50,
+   "poids": 16
+  }
+ ],
+ "depart": [
+  19.0,
+  15.0
+ ],
+ "region": 2,
+ "meteo": "brume:50, beau:50",
+ "promeneurs": [
+  "aimantin",
+  "clefinou",
+  "ferrailou",
+  "engrenou"
+ ]
+}

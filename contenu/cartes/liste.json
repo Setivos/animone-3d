@@ -1,7 +1,47 @@
 [
  {
+  "id": "abysses",
+  "nom": "Les Abysses",
+  "interieur": false
+ },
+ {
+  "id": "arene-bourg-corail",
+  "nom": "Arène de Bourg-Corail",
+  "interieur": true
+ },
+ {
+  "id": "arene-bourg-lanterne",
+  "nom": "Arène de Bourg-Lanterne",
+  "interieur": true
+ },
+ {
+  "id": "arene-cite-engrenage",
+  "nom": "Arène de Cité-Engrenage",
+  "interieur": true
+ },
+ {
+  "id": "arene-cratere-ville",
+  "nom": "Arène de Cratère-Ville",
+  "interieur": true
+ },
+ {
   "id": "arene-dunebourg",
   "nom": "Arène de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "arene-fumebourg",
+  "nom": "Arène de Fumebourg",
+  "interieur": true
+ },
+ {
+  "id": "arene-hautebrume",
+  "nom": "Arène de Hautebrume",
+  "interieur": true
+ },
+ {
+  "id": "arene-minebrune",
+  "nom": "Arène de Minebrune",
   "interieur": true
  },
  {
@@ -10,8 +50,33 @@
   "interieur": true
  },
  {
+  "id": "arene-noirmarais",
+  "nom": "Arène de Noirmarais",
+  "interieur": true
+ },
+ {
+  "id": "arene-pic-corbeau",
+  "nom": "Arène de Pic-Corbeau",
+  "interieur": true
+ },
+ {
+  "id": "arene-port-banquise",
+  "nom": "Arène de Port-Banquise",
+  "interieur": true
+ },
+ {
   "id": "arene-port-bleu",
   "nom": "Arène de Port-Bleu",
+  "interieur": true
+ },
+ {
+  "id": "arene-ronceval",
+  "nom": "Arène de Ronceval",
+  "interieur": true
+ },
+ {
+  "id": "arene-solaria",
+  "nom": "Arène de Solaria",
   "interieur": true
  },
  {
@@ -25,6 +90,16 @@
   "interieur": true
  },
  {
+  "id": "arene-voltaville",
+  "nom": "Arène de Voltaville",
+  "interieur": true
+ },
+ {
+  "id": "banquise",
+  "nom": "Banquise",
+  "interieur": false
+ },
+ {
   "id": "bois-des-champignons",
   "nom": "Bois des Champignons",
   "interieur": false
@@ -35,13 +110,63 @@
   "interieur": false
  },
  {
+  "id": "bois-mort",
+  "nom": "Bois Mort",
+  "interieur": false
+ },
+ {
+  "id": "bourg-corail",
+  "nom": "Bourg-Corail",
+  "interieur": false
+ },
+ {
+  "id": "bourg-lanterne",
+  "nom": "Bourg-Lanterne",
+  "interieur": false
+ },
+ {
   "id": "bourg-trefle",
   "nom": "Bourg-Trèfle",
   "interieur": false
  },
  {
+  "id": "boutique-bourg-corail",
+  "nom": "Boutique de Bourg-Corail",
+  "interieur": true
+ },
+ {
+  "id": "boutique-bourg-lanterne",
+  "nom": "Boutique de Bourg-Lanterne",
+  "interieur": true
+ },
+ {
+  "id": "boutique-cite-engrenage",
+  "nom": "Boutique de Cité-Engrenage",
+  "interieur": true
+ },
+ {
+  "id": "boutique-cratere-ville",
+  "nom": "Boutique de Cratère-Ville",
+  "interieur": true
+ },
+ {
   "id": "boutique-dunebourg",
   "nom": "Boutique de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "boutique-fumebourg",
+  "nom": "Boutique de Fumebourg",
+  "interieur": true
+ },
+ {
+  "id": "boutique-hautebrume",
+  "nom": "Boutique de Hautebrume",
+  "interieur": true
+ },
+ {
+  "id": "boutique-minebrune",
+  "nom": "Boutique de Minebrune",
   "interieur": true
  },
  {
@@ -50,8 +175,48 @@
   "interieur": true
  },
  {
+  "id": "boutique-noirmarais",
+  "nom": "Boutique de Noirmarais",
+  "interieur": true
+ },
+ {
+  "id": "boutique-pic-corbeau",
+  "nom": "Boutique de Pic-Corbeau",
+  "interieur": true
+ },
+ {
+  "id": "boutique-port-banquise",
+  "nom": "Boutique de Port-Banquise",
+  "interieur": true
+ },
+ {
+  "id": "boutique-port-maree",
+  "nom": "Boutique de Port-Marée",
+  "interieur": true
+ },
+ {
+  "id": "boutique-port-rouille",
+  "nom": "Boutique de Port-Rouille",
+  "interieur": true
+ },
+ {
   "id": "boutique-port",
   "nom": "Boutique du Port",
+  "interieur": true
+ },
+ {
+  "id": "boutique-ronceval",
+  "nom": "Boutique de Ronceval",
+  "interieur": true
+ },
+ {
+  "id": "boutique-solaria",
+  "nom": "Boutique de Solaria",
+  "interieur": true
+ },
+ {
+  "id": "boutique-voltaville",
+  "nom": "Boutique de Voltaville",
   "interieur": true
  },
  {
@@ -85,6 +250,26 @@
   "interieur": true
  },
  {
+  "id": "chemin-des-epaves",
+  "nom": "Chemin des Épaves",
+  "interieur": false
+ },
+ {
+  "id": "cimetiere-des-engrenages",
+  "nom": "Cimetière des Engrenages",
+  "interieur": false
+ },
+ {
+  "id": "citadelle-de-brume",
+  "nom": "Citadelle de Brume",
+  "interieur": false
+ },
+ {
+  "id": "cite-engrenage",
+  "nom": "Cité-Engrenage",
+  "interieur": false
+ },
+ {
   "id": "clairiere-fees",
   "nom": "Clairière des Fées",
   "interieur": false
@@ -97,6 +282,16 @@
  {
   "id": "cote-du-phare",
   "nom": "Côte du Phare",
+  "interieur": false
+ },
+ {
+  "id": "cratere-ardent",
+  "nom": "Cratère Ardent",
+  "interieur": false
+ },
+ {
+  "id": "cratere-ville",
+  "nom": "Cratère-Ville",
   "interieur": false
  },
  {
@@ -115,8 +310,43 @@
   "interieur": false
  },
  {
+  "id": "epaves-englouties",
+  "nom": "Épaves Englouties",
+  "interieur": false
+ },
+ {
+  "id": "etang-des-lanternes",
+  "nom": "Étang des Lanternes",
+  "interieur": false
+ },
+ {
+  "id": "falaises-du-corbeau",
+  "nom": "Falaises du Corbeau",
+  "interieur": false
+ },
+ {
   "id": "foret-de-bambous",
   "nom": "Forêt de Bambous",
+  "interieur": false
+ },
+ {
+  "id": "forge-oubliee",
+  "nom": "Forge Oubliée",
+  "interieur": false
+ },
+ {
+  "id": "fumebourg",
+  "nom": "Fumebourg",
+  "interieur": false
+ },
+ {
+  "id": "gorges-electriques",
+  "nom": "Gorges Électriques",
+  "interieur": false
+ },
+ {
+  "id": "grotte-aux-cristaux-noirs",
+  "nom": "Grotte aux Cristaux Noirs",
   "interieur": false
  },
  {
@@ -125,13 +355,48 @@
   "interieur": false
  },
  {
+  "id": "grotte-de-glace",
+  "nom": "Grotte de Glace",
+  "interieur": false
+ },
+ {
   "id": "grotte-givre",
   "nom": "Grotte de Givre",
   "interieur": false
  },
  {
+  "id": "grotte-marine",
+  "nom": "Grotte Marine",
+  "interieur": false
+ },
+ {
+  "id": "hautebrume",
+  "nom": "Hautebrume",
+  "interieur": false
+ },
+ {
+  "id": "ile-aux-nuages",
+  "nom": "Île aux Nuages",
+  "interieur": false
+ },
+ {
+  "id": "ile-secrete",
+  "nom": "Île Secrète",
+  "interieur": false
+ },
+ {
+  "id": "ile-volcan",
+  "nom": "Île Volcan",
+  "interieur": false
+ },
+ {
   "id": "jardin-zen",
   "nom": "Jardin Zen",
+  "interieur": false
+ },
+ {
+  "id": "jungle-des-iles",
+  "nom": "Jungle des Îles",
   "interieur": false
  },
  {
@@ -145,6 +410,11 @@
   "interieur": false
  },
  {
+  "id": "lac-d-encre",
+  "nom": "Lac d'Encre",
+  "interieur": false
+ },
+ {
   "id": "lac-gele",
   "nom": "Lac Gelé",
   "interieur": false
@@ -152,6 +422,11 @@
  {
   "id": "lac-miroir",
   "nom": "Lac Miroir",
+  "interieur": false
+ },
+ {
+  "id": "lagon-turquoise",
+  "nom": "Lagon Turquoise",
   "interieur": false
  },
  {
@@ -175,8 +450,43 @@
   "interieur": true
  },
  {
+  "id": "maison-bourg-corail",
+  "nom": "Maison de Bourg-Corail",
+  "interieur": true
+ },
+ {
+  "id": "maison-bourg-lanterne",
+  "nom": "Maison de Bourg-Lanterne",
+  "interieur": true
+ },
+ {
+  "id": "maison-cite-engrenage",
+  "nom": "Maison de Cité-Engrenage",
+  "interieur": true
+ },
+ {
+  "id": "maison-cratere-ville",
+  "nom": "Maison de Cratère-Ville",
+  "interieur": true
+ },
+ {
   "id": "maison-dunebourg",
   "nom": "Maison de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "maison-fumebourg",
+  "nom": "Maison de Fumebourg",
+  "interieur": true
+ },
+ {
+  "id": "maison-hautebrume",
+  "nom": "Maison de Hautebrume",
+  "interieur": true
+ },
+ {
+  "id": "maison-minebrune",
+  "nom": "Maison de Minebrune",
   "interieur": true
  },
  {
@@ -185,8 +495,38 @@
   "interieur": true
  },
  {
+  "id": "maison-noirmarais",
+  "nom": "Maison de Noirmarais",
+  "interieur": true
+ },
+ {
+  "id": "maison-pic-corbeau",
+  "nom": "Maison de Pic-Corbeau",
+  "interieur": true
+ },
+ {
+  "id": "maison-port-banquise",
+  "nom": "Maison de Port-Banquise",
+  "interieur": true
+ },
+ {
+  "id": "maison-port-maree",
+  "nom": "Maison de Port-Marée",
+  "interieur": true
+ },
+ {
+  "id": "maison-port-rouille",
+  "nom": "Maison de Port-Rouille",
+  "interieur": true
+ },
+ {
   "id": "maison-port",
   "nom": "Maison du Marin",
+  "interieur": true
+ },
+ {
+  "id": "maison-ronceval",
+  "nom": "Maison de Ronceval",
   "interieur": true
  },
  {
@@ -195,13 +535,33 @@
   "interieur": true
  },
  {
+  "id": "maison-solaria",
+  "nom": "Maison de Solaria",
+  "interieur": true
+ },
+ {
   "id": "maison-the",
   "nom": "Maison du Thé",
   "interieur": true
  },
  {
+  "id": "maison-voltaville",
+  "nom": "Maison de Voltaville",
+  "interieur": true
+ },
+ {
   "id": "marais-brumeux",
   "nom": "Marais Brumeux",
+  "interieur": false
+ },
+ {
+  "id": "mine-abandonnee",
+  "nom": "Mine Abandonnée",
+  "interieur": false
+ },
+ {
+  "id": "minebrune",
+  "nom": "Minebrune",
   "interieur": false
  },
  {
@@ -220,6 +580,26 @@
   "interieur": false
  },
  {
+  "id": "nid-bourg-corail",
+  "nom": "Nid de Bourg-Corail",
+  "interieur": true
+ },
+ {
+  "id": "nid-bourg-lanterne",
+  "nom": "Nid de Bourg-Lanterne",
+  "interieur": true
+ },
+ {
+  "id": "nid-cite-engrenage",
+  "nom": "Nid de Cité-Engrenage",
+  "interieur": true
+ },
+ {
+  "id": "nid-cratere-ville",
+  "nom": "Nid de Cratère-Ville",
+  "interieur": true
+ },
+ {
   "id": "nid-douillet",
   "nom": "Nid Douillet",
   "interieur": true
@@ -227,6 +607,21 @@
  {
   "id": "nid-dunebourg",
   "nom": "Nid de Dunebourg",
+  "interieur": true
+ },
+ {
+  "id": "nid-fumebourg",
+  "nom": "Nid de Fumebourg",
+  "interieur": true
+ },
+ {
+  "id": "nid-hautebrume",
+  "nom": "Nid de Hautebrume",
+  "interieur": true
+ },
+ {
+  "id": "nid-minebrune",
+  "nom": "Nid de Minebrune",
   "interieur": true
  },
  {
@@ -240,14 +635,59 @@
   "interieur": true
  },
  {
+  "id": "nid-noirmarais",
+  "nom": "Nid de Noirmarais",
+  "interieur": true
+ },
+ {
+  "id": "nid-pic-corbeau",
+  "nom": "Nid de Pic-Corbeau",
+  "interieur": true
+ },
+ {
+  "id": "nid-port-banquise",
+  "nom": "Nid de Port-Banquise",
+  "interieur": true
+ },
+ {
   "id": "nid-port-bleu",
   "nom": "Nid du Port",
+  "interieur": true
+ },
+ {
+  "id": "nid-port-maree",
+  "nom": "Nid de Port-Marée",
+  "interieur": true
+ },
+ {
+  "id": "nid-port-rouille",
+  "nom": "Nid de Port-Rouille",
+  "interieur": true
+ },
+ {
+  "id": "nid-ronceval",
+  "nom": "Nid de Ronceval",
   "interieur": true
  },
  {
   "id": "nid-sakura",
   "nom": "Nid Sakura",
   "interieur": true
+ },
+ {
+  "id": "nid-solaria",
+  "nom": "Nid de Solaria",
+  "interieur": true
+ },
+ {
+  "id": "nid-voltaville",
+  "nom": "Nid de Voltaville",
+  "interieur": true
+ },
+ {
+  "id": "noirmarais",
+  "nom": "Noirmarais",
+  "interieur": false
  },
  {
   "id": "oasis-palmeraie",
@@ -265,8 +705,28 @@
   "interieur": true
  },
  {
+  "id": "pic-corbeau",
+  "nom": "Pic-Corbeau",
+  "interieur": false
+ },
+ {
   "id": "plage-coquillages",
   "nom": "Plage des Coquillages",
+  "interieur": false
+ },
+ {
+  "id": "plage-des-marees",
+  "nom": "Plage des Marées",
+  "interieur": false
+ },
+ {
+  "id": "plaines-de-cendre",
+  "nom": "Plaines de Cendre",
+  "interieur": false
+ },
+ {
+  "id": "port-banquise",
+  "nom": "Port-Banquise",
   "interieur": false
  },
  {
@@ -275,8 +735,28 @@
   "interieur": false
  },
  {
+  "id": "port-maree",
+  "nom": "Port-Marée",
+  "interieur": false
+ },
+ {
+  "id": "port-rouille",
+  "nom": "Port-Rouille",
+  "interieur": false
+ },
+ {
   "id": "ranch",
   "nom": "Ranch des Prés",
+  "interieur": false
+ },
+ {
+  "id": "recif-corail",
+  "nom": "Récif de Corail",
+  "interieur": false
+ },
+ {
+  "id": "ronceval",
+  "nom": "Ronceval",
   "interieur": false
  },
  {
@@ -290,6 +770,16 @@
   "interieur": false
  },
  {
+  "id": "salle-bourg-corail",
+  "nom": "Salle de jeux de Bourg-Corail",
+  "interieur": true
+ },
+ {
+  "id": "salle-bourg-lanterne",
+  "nom": "Salle de jeux de Bourg-Lanterne",
+  "interieur": true
+ },
+ {
   "id": "salle-dunebourg",
   "nom": "Salle de jeux de Dunebourg",
   "interieur": true
@@ -298,6 +788,31 @@
   "id": "salle-moussebourg",
   "nom": "Salle de jeux de Moussebourg",
   "interieur": true
+ },
+ {
+  "id": "salle-solaria",
+  "nom": "Salle de jeux de Solaria",
+  "interieur": true
+ },
+ {
+  "id": "salle-voltaville",
+  "nom": "Salle de jeux de Voltaville",
+  "interieur": true
+ },
+ {
+  "id": "sanctuaire-de-brume",
+  "nom": "Sanctuaire de Brume",
+  "interieur": false
+ },
+ {
+  "id": "sentier-des-palmiers",
+  "nom": "Sentier des Palmiers",
+  "interieur": false
+ },
+ {
+  "id": "sentier-des-ronces",
+  "nom": "Sentier des Ronces",
+  "interieur": false
  },
  {
   "id": "serre-du-village",
@@ -320,6 +835,16 @@
   "interieur": false
  },
  {
+  "id": "solaria",
+  "nom": "Solaria",
+  "interieur": false
+ },
+ {
+  "id": "temple-du-ciel",
+  "nom": "Temple du Ciel",
+  "interieur": false
+ },
+ {
   "id": "temple-ruines",
   "nom": "Temple Ancien",
   "interieur": true
@@ -327,6 +852,16 @@
  {
   "id": "tour-des-defis",
   "nom": "Tour des défis",
+  "interieur": false
+ },
+ {
+  "id": "tourbiere-noire",
+  "nom": "Tourbière Noire",
+  "interieur": false
+ },
+ {
+  "id": "tunnel-de-minebrune",
+  "nom": "Tunnel de Minebrune",
   "interieur": false
  },
  {
@@ -345,8 +880,18 @@
   "interieur": false
  },
  {
+  "id": "voie-ferree",
+  "nom": "Voie Ferrée",
+  "interieur": false
+ },
+ {
   "id": "volcan-braise",
   "nom": "Volcan Braise",
+  "interieur": false
+ },
+ {
+  "id": "voltaville",
+  "nom": "Voltaville",
   "interieur": false
  }
 ]

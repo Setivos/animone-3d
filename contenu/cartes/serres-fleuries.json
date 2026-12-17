@@ -3416,7 +3416,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 9,
-   "vue": 2
+   "vue": 2,
+   "revanche": "spectrelle:35, spectrelle:35, papillonette:36, griffonroi:36",
+   "revancheSi": "champion"
   },
   {
    "nom": "Dresseur Gabriel",
@@ -3434,7 +3436,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 10,
-   "vue": 3
+   "vue": 3,
+   "revanche": "griffonroi:34, coccinoble:35, papillonette:35, spectrelle:36, coccinoble:36",
+   "revancheSi": "champion"
   },
   {
    "nom": "Fermier Gaspard",
@@ -3452,7 +3456,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 11,
-   "vue": 2
+   "vue": 2,
+   "revanche": "coccinoble:35, griffonroi:36, coccinoble:36",
+   "revancheSi": "champion"
   },
   {
    "nom": "Cuisinière Alice",
@@ -3471,7 +3477,9 @@
     "Tu iras loin, toi !"
    ],
    "id": 12,
-   "vue": 3
+   "vue": 3,
+   "revanche": "griffonroi:35, spectrelle:35, spectrelle:36, papillonette:36",
+   "revancheSi": "champion"
   },
   {
    "nom": "Cuisinière Robin",
@@ -3490,7 +3498,9 @@
     "Bravo ! Tu es vraiment doué."
    ],
    "id": 13,
-   "vue": 2
+   "vue": 2,
+   "revanche": "spectrelle:34, coccinoble:35, papillonette:35, griffonroi:36, spectrelle:36",
+   "revancheSi": "champion"
   },
   {
    "nom": "coffre",

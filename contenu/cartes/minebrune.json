@@ -1,0 +1,905 @@
+{
+ "nom": "Minebrune",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "TTTRTTTTTRRTRRTTTTTTTT",
+  "TTTRRRTTTTRTRRTTTTTTTT",
+  "TRTRRRTTRTRRRTRTTTTTTT",
+  "TRRRRRRTTRRRTRTTTTTTTT",
+  "TRRTTRTTTTRRRRTRTTTTTT",
+  "TRTRRRTTTTTTTTRRRTTTTT",
+  "TTTTPTTTPTRTTRRPRRTTTT",
+  "TTTTTTTTTRRTTTRRRTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTRRRRRTTTTTTT",
+  "TTTTTTTTTTTPPPPPPPPPPP",
+  "TTTTTTTTTTTPRTRRTTTTTT",
+  "TTTTTTTTTRRPRRTTTTTTTT",
+  "TTTTTTTTTRRPRTRTTTTTTT",
+  "TTTTTTTTRRRPRRRTTTTTTT",
+  "TTTTTTTRRRRPRRTTTTTTTT",
+  "TTTTTTRRRRRPRRTTTTTTTT",
+  "TTTTPTTRPTTPTTTPTTTTTT",
+  "TTTTTTTTRTTPTTTTTTTTTT",
+  "TTTTTTTTTTTPTTTTTTTTTT"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "caisse",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "cristal-noir",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "cristal-noir",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "cristal-noir",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "cristal-noir",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "cristal-noir",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "cristal-noir",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "cristal-noir",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "tonneau",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "caisse",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "cristal-noir",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "caisse",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "caisse",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "caisse",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "cristal-noir",
+   "x": 19,
+   "y": 14
+  },
+  {
+   "type": "cristal-noir",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "cristal-noir",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "cristal-noir",
+   "x": 20,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "cristal-noir",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "rocher-noir": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "cristal-noir": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "tonneau": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "entrepot",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "maison-brique",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "gare",
+   "x": 15,
+   "y": 15
+  }
+ ],
+ "entrees": [
+  {
+   "type": "descente",
+   "x": 21,
+   "y": 10
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 20.0,
+   "y": 10.0,
+   "barriere": true,
+   "drapeau": "badge-filon | visite:tunnel-de-minebrune",
+   "texte": [
+    "Le tunnel est fermé par une grille de mineurs. « Badge Filon obligatoire ! »"
+   ],
+   "id": 4
+  },
+  {
+   "nom": "Elsa",
+   "x": 13.0,
+   "y": 17.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Tu viens de la Vallée de Trèfle ? Il paraît que tout y est vert !"
+   ],
+   "id": 9,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Léon",
+   "x": 16.0,
+   "y": 6.0,
+   "cheveux": "#5a3220",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Nos Animones sont faits de fer et d'ombre... mais ils ont un cœur, comme les tiens."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Malo",
+   "x": 6.0,
+   "y": 13.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Les Rouages du Docteur Ferraille rôdent partout. Méfie-toi."
+   ],
+   "id": 11,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Mineur Pierrot",
+   "x": 7.0,
+   "y": 6.0,
+   "cheveux": "#f4f1ea",
+   "habit": "#6a4c9c",
+   "texte": [
+    "Le filon est épuisé... Tu as 3 Éclats de cristal ?"
+   ],
+   "id": 12,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cristal-pierrot",
+      "etat": "finie"
+     },
+     "texte": "Formidable ! Voilà deux Bonbons dorés."
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cristal-pierrot",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Formidable ! Voilà deux Bonbons dorés.",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "cristal-pierrot"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cristal-pierrot",
+      "etat": "encours"
+     },
+     "texte": "Le filon est épuisé... Tu as 3 Éclats de cristal  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "cristal-pierrot",
+      "etat": "nouvelle"
+     },
+     "texte": "Le filon est épuisé... Tu as 3 Éclats de cristal ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "cristal-pierrot"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 4.0,
+   "y": 8.0,
+   "coffre": true,
+   "donne": "biscuit-calin:2",
+   "texte": [],
+   "id": 13
+  },
+  {
+   "nom": "Filon",
+   "x": 11.0,
+   "y": 6.0,
+   "id": 14,
+   "filon": true
+  },
+  {
+   "nom": "Filon",
+   "x": 18.0,
+   "y": 10.0,
+   "id": 15,
+   "filon": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 19,
+   "carte": "falaises-du-corbeau",
+   "vx": 18,
+   "vy": 1
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "tunnel-de-minebrune",
+   "vx": 1,
+   "vy": 14
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-minebrune",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-minebrune",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-minebrune",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-minebrune",
+   "vx": 3,
+   "vy": 5
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 2,
+ "meteo": "brume:40, beau:60"
+}

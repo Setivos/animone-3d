@@ -1,0 +1,829 @@
+{
+ "nom": "Voltaville",
+ "largeur": 22,
+ "hauteur": 20,
+ "sol": [
+  "NNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNSNNNNNNNNNNNNNNN",
+  "NNNSNSSNNNNNNSSSNNNNNN",
+  "NSSNSSNNNNNNSSSSSNNNNN",
+  "NSSSSSNNNNNNNSSSSNNNNN",
+  "SNSSSSSNNNNSSSSSNSNNNN",
+  "NSSSxSNNxNNSNNSxSNNNNN",
+  "NSSSSSNNNNNNNNNNNNNNNN",
+  "NNNSNNNNNNNNNNNNNNNSNN",
+  "NNNNNNNNNNNNNNNNNSSSSS",
+  "xxxxxxxxxxxxxxxxxxxxxx",
+  "NNNNNNNNNNNNSSSSSSNSSN",
+  "NNNNNNNNNNNNSSSSSSSSSS",
+  "NNNNNNNNNNNSSNSNSNSSSN",
+  "NNNNNNNNNNNNSNSSSSSSNN",
+  "NNNNNNNNNNNNNNSSSNSNNN",
+  "NNNNNNNNNNNNNNSNSNNNNN",
+  "NNNNxNNNxNNNNNNxNNNxNN",
+  "NNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNN"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "caisse",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "tuyau",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "caisse",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "caisse",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "tuyau",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 19,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 21,
+   "y": 19
+  }
+ ],
+ "decors": {
+  "grille": {
+   "bloque": 1
+  },
+  "caisse": {
+   "bloque": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "tuyau": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "nid-douillet",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "maison-verte",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arene",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "maison-moderne",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "tour-metal",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "gare",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "maison-moderne",
+   "x": 19,
+   "y": 15
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 1.0,
+   "y": 10.0,
+   "barriere": true,
+   "drapeau": "badge-neon | visite:gorges-electriques",
+   "texte": [
+    "Un orage électrique gronde à l'entrée des gorges. Sans le Badge Néon, c'est trop dangereux !"
+   ],
+   "id": 4
+  },
+  {
+   "nom": "Camille",
+   "x": 19.0,
+   "y": 8.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#7a6a4a",
+   "texte": [
+    "Les Rouages du Docteur Ferraille rôdent partout. Méfie-toi."
+   ],
+   "id": 10,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Léa",
+   "x": 7.0,
+   "y": 12.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#3d8a8a",
+   "texte": [
+    "Tu viens de la Vallée de Trèfle ? Il paraît que tout y est vert !"
+   ],
+   "id": 11,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Clara",
+   "x": 13.0,
+   "y": 15.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#6a4c9c",
+   "texte": [
+    "Nos Animones sont faits de fer et d'ombre... mais ils ont un cœur, comme les tiens."
+   ],
+   "id": 12,
+   "action": "hasard",
+   "rayon": 2
+  },
+  {
+   "nom": "Électricienne Ampère",
+   "x": 12.0,
+   "y": 3.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#c8553d",
+   "texte": [
+    "Une Néonette, ça brille plus qu'une ampoule ! Tu en attrapes une ?"
+   ],
+   "id": 13,
+   "repliques": [
+    {
+     "si": {
+      "type": "quete",
+      "quete": "neonette-ampere",
+      "etat": "finie"
+     },
+     "texte": "Ma boutique brille de mille feux !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "neonette-ampere",
+      "etat": "prete"
+     },
+     "texte": "Oh ! Tu as réussi ?",
+     "question": "On y va ?",
+     "reponses": [
+      {
+       "texte": "Oui !",
+       "dit": "Ma boutique brille de mille feux !",
+       "actions": [
+        {
+         "type": "finir",
+         "quete": "neonette-ampere"
+        }
+       ]
+      },
+      {
+       "texte": "Pas encore",
+       "dit": "D'accord, je t'attends.",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "neonette-ampere",
+      "etat": "encours"
+     },
+     "texte": "Une Néonette, ça brille plus qu'une ampoule ! Tu en attrapes une  ?|Je compte sur toi !"
+    },
+    {
+     "si": {
+      "type": "quete",
+      "quete": "neonette-ampere",
+      "etat": "nouvelle"
+     },
+     "texte": "Une Néonette, ça brille plus qu'une ampoule ! Tu en attrapes une ?",
+     "question": "Tu veux bien ?",
+     "reponses": [
+      {
+       "texte": "D'accord !",
+       "dit": "Merci ! Reviens me voir quand c'est fait.",
+       "actions": [
+        {
+         "type": "quete",
+         "quete": "neonette-ampere"
+        }
+       ]
+      },
+      {
+       "texte": "Pas maintenant",
+       "dit": "Tant pis...",
+       "actions": []
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "Bonne journée !"
+    }
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 3.0,
+   "y": 9.0,
+   "coffre": true,
+   "donne": "grande-baie:2",
+   "texte": [],
+   "id": 14
+  },
+  {
+   "nom": "Juge Strass",
+   "x": 13.0,
+   "y": 12.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#c8553d",
+   "texte": [
+    "Bienvenue au concours de beauté !"
+   ],
+   "id": 15,
+   "role": "beaute"
+  }
+ ],
+ "passages": [
+  {
+   "x": 21,
+   "y": 10,
+   "carte": "sentier-des-ronces",
+   "vx": 1,
+   "vy": 15
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "carte": "gorges-electriques",
+   "vx": 37,
+   "vy": 15
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "nid-voltaville",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "carte": "boutique-voltaville",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "carte": "arene-voltaville",
+   "vx": 4,
+   "vy": 11
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "carte": "maison-voltaville",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "salle-voltaville",
+   "vx": 4,
+   "vy": 6
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  11.0,
+  10.0
+ ],
+ "region": 2,
+ "meteo": "pluie:60, brume:40"
+}

@@ -1066,7 +1066,8 @@
    "texte": [
     "L'eau de l'oasis rend des forces à tous les voyageurs."
    ],
-   "id": 4
+   "id": 4,
+   "soigne": true
   },
   {
    "nom": "coffre",

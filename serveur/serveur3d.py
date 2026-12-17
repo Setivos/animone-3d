@@ -1676,7 +1676,7 @@ def _carte_resume(cid, j):
         qui = {'nom': h.get('nom') or 'un habitant', 'carte': j.get('nom', cid)}
         if h.get('dresseur') and h.get('equipe'):
             dres.append({'nom': h.get('nom', 'Dresseur'), 'equipe': h.get('equipe', ''), 'revanche': h.get('revanche', '')})
-        if h.get('drapeau') and (h.get('dresseur') or h.get('interrupteur') or h.get('plaque') or h.get('gardien')):
+        if h.get('drapeau') and (h.get('dresseur') or h.get('interrupteur') or h.get('plaque') or h.get('gardien') or h.get('objet') or h.get('obstacle')):
             liens.append(dict(qui, sorte='drap', cle=h['drapeau'], comment='en le battant' if h.get('dresseur') or h.get('gardien') else ''))
         _repl_liens(h.get('repliques'), qui, liens)
     return {'id': cid, 'nom': j.get('nom', cid), 'interieur': bool(j.get('interieur')), 'largeur': j.get('largeur', 0), 'hauteur': j.get('hauteur', 0),

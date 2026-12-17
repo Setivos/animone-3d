@@ -363,6 +363,311 @@
    "info": "Des lumières dansent dans cette clairière fleurie."
   },
   {
+   "carte": "port-rouille",
+   "x": 0,
+   "y": 0,
+   "icone": "village",
+   "couleur": "#c8b8a8",
+   "voyage": true,
+   "arrivee": [
+    12,
+    1
+   ],
+   "region": 2,
+   "info": "Le port où l'on débarque à Brumefer. Des bateaux rouillés, des caisses, et beaucoup de brume."
+  },
+  {
+   "carte": "bourg-lanterne",
+   "x": 0,
+   "y": -280,
+   "icone": "village",
+   "couleur": "#ffd8a0",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "region": 2,
+   "arene": "lanterne",
+   "info": "Un bourg doux et chaleureux : des lanternes partout pour chasser la brume."
+  },
+  {
+   "carte": "cite-engrenage",
+   "x": 440,
+   "y": -280,
+   "icone": "village",
+   "couleur": "#c0c8d4",
+   "voyage": true,
+   "arrivee": [
+    1,
+    10
+   ],
+   "region": 2,
+   "arene": "engrenage",
+   "info": "La ville des machines. Ses usines ne s'arrêtent jamais."
+  },
+  {
+   "carte": "fumebourg",
+   "x": 880,
+   "y": -280,
+   "icone": "village",
+   "couleur": "#e8b8a0",
+   "voyage": true,
+   "arrivee": [
+    1,
+    10
+   ],
+   "region": 2,
+   "arene": "cendre",
+   "info": "Une ville de forges, au pied d'un volcan endormi."
+  },
+  {
+   "carte": "noirmarais",
+   "x": 880,
+   "y": -560,
+   "icone": "village",
+   "couleur": "#a8c0b8",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "region": 2,
+   "arene": "abysse",
+   "info": "Des maisons sur pilotis au milieu d'un marais tout noir."
+  },
+  {
+   "carte": "ronceval",
+   "x": 880,
+   "y": -840,
+   "icone": "village",
+   "couleur": "#b8c8a8",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "region": 2,
+   "arene": "ronce",
+   "info": "Un village caché sous les ronces. On y cultive des citrouilles géantes."
+  },
+  {
+   "carte": "voltaville",
+   "x": 440,
+   "y": -840,
+   "icone": "village",
+   "couleur": "#e0e8a0",
+   "voyage": true,
+   "arrivee": [
+    20,
+    10
+   ],
+   "region": 2,
+   "arene": "neon",
+   "info": "La ville des néons ! Elle brille même au cœur de la brume."
+  },
+  {
+   "carte": "pic-corbeau",
+   "x": 0,
+   "y": -840,
+   "icone": "village",
+   "couleur": "#b0b8d0",
+   "voyage": true,
+   "arrivee": [
+    20,
+    10
+   ],
+   "region": 2,
+   "arene": "corbeau",
+   "info": "Un village perché, où nichent des milliers de corbeaux."
+  },
+  {
+   "carte": "minebrune",
+   "x": 0,
+   "y": -1120,
+   "icone": "village",
+   "couleur": "#c8b090",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "region": 2,
+   "arene": "filon",
+   "info": "Une ville de mineurs, au bord du grand filon."
+  },
+  {
+   "carte": "hautebrume",
+   "x": 440,
+   "y": -1120,
+   "icone": "village",
+   "couleur": "#c0b0d8",
+   "voyage": true,
+   "arrivee": [
+    1,
+    10
+   ],
+   "region": 2,
+   "arene": "eclipse",
+   "info": "La dernière ville avant la Citadelle. Le silence y est étrange."
+  },
+  {
+   "carte": "chemin-des-epaves",
+   "x": 0,
+   "y": -140,
+   "icone": "plage",
+   "couleur": "#c8c0b0",
+   "region": 2,
+   "info": "Une plage couverte de vieux bateaux échoués."
+  },
+  {
+   "carte": "etang-des-lanternes",
+   "x": -220,
+   "y": -280,
+   "icone": "lac",
+   "couleur": "#d8c8a0",
+   "region": 2,
+   "info": "Des lanternes flottent sur l'eau noire. C'est très joli, la nuit."
+  },
+  {
+   "carte": "bois-mort",
+   "x": 220,
+   "y": -280,
+   "icone": "foret",
+   "couleur": "#a8a098",
+   "region": 2,
+   "info": "Des arbres sans feuilles, et des yeux qui brillent."
+  },
+  {
+   "carte": "mine-abandonnee",
+   "x": 440,
+   "y": -420,
+   "icone": "grotte",
+   "couleur": "#a89880",
+   "region": 2,
+   "info": "Une vieille mine où les Rouages ont installé une base. Il y fait tout noir."
+  },
+  {
+   "carte": "voie-ferree",
+   "x": 660,
+   "y": -280,
+   "icone": "route",
+   "couleur": "#b8b0a8",
+   "region": 2,
+   "info": "Des rails qui traversent la lande."
+  },
+  {
+   "carte": "cimetiere-des-engrenages",
+   "x": 660,
+   "y": -140,
+   "icone": "grotte",
+   "couleur": "#9890a0",
+   "region": 2,
+   "secret": true,
+   "info": "Là où les vieilles machines viennent dormir pour toujours."
+  },
+  {
+   "carte": "forge-oubliee",
+   "x": 1100,
+   "y": -280,
+   "icone": "montagne",
+   "couleur": "#ff9a70",
+   "region": 2,
+   "secret": true,
+   "info": "Une forge géante, cachée dans le volcan. Le feu n'y meurt jamais."
+  },
+  {
+   "carte": "plaines-de-cendre",
+   "x": 880,
+   "y": -420,
+   "icone": "route",
+   "couleur": "#c8b8b0",
+   "region": 2,
+   "info": "Une plaine grise où il neige de la cendre."
+  },
+  {
+   "carte": "lac-d-encre",
+   "x": 660,
+   "y": -560,
+   "icone": "lac",
+   "couleur": "#8090a8",
+   "region": 2,
+   "info": "Un lac noir comme l'encre. Quelque chose dort au nord, dans la brume."
+  },
+  {
+   "carte": "sanctuaire-de-brume",
+   "x": 660,
+   "y": -700,
+   "icone": "lac",
+   "couleur": "#b0a0c8",
+   "region": 2,
+   "secret": true,
+   "info": "Un sanctuaire englouti par la brume, gardé par un Animone légendaire."
+  },
+  {
+   "carte": "tourbiere-noire",
+   "x": 880,
+   "y": -700,
+   "icone": "foret",
+   "couleur": "#90a090",
+   "region": 2,
+   "info": "Des mares noires et des feux follets."
+  },
+  {
+   "carte": "sentier-des-ronces",
+   "x": 660,
+   "y": -840,
+   "icone": "route",
+   "couleur": "#a0b090",
+   "region": 2,
+   "info": "Un chemin qui serpente entre les ronces géantes."
+  },
+  {
+   "carte": "gorges-electriques",
+   "x": 220,
+   "y": -840,
+   "icone": "montagne",
+   "couleur": "#d8d090",
+   "region": 2,
+   "info": "L'orage ne s'arrête jamais dans ces gorges."
+  },
+  {
+   "carte": "grotte-aux-cristaux-noirs",
+   "x": 0,
+   "y": -700,
+   "icone": "grotte",
+   "couleur": "#8878a0",
+   "region": 2,
+   "info": "Des cristaux noirs qui avalent la lumière. Il y fait tout noir."
+  },
+  {
+   "carte": "falaises-du-corbeau",
+   "x": 0,
+   "y": -980,
+   "icone": "montagne",
+   "couleur": "#a8b0c0",
+   "region": 2,
+   "info": "Des falaises battues par le vent."
+  },
+  {
+   "carte": "tunnel-de-minebrune",
+   "x": 220,
+   "y": -1120,
+   "icone": "grotte",
+   "couleur": "#a09080",
+   "region": 2,
+   "info": "Un long tunnel sous la montagne. Il y fait tout noir."
+  },
+  {
+   "carte": "citadelle-de-brume",
+   "x": 440,
+   "y": -1260,
+   "icone": "ligue",
+   "couleur": "#9a88c0",
+   "region": 2,
+   "info": "La forteresse du Docteur Ferraille. Le Cœur de Brume bat au sommet."
+  },
+  {
    "carte": "village-joueurs",
    "x": 1080,
    "y": -780,
@@ -375,6 +680,221 @@
    ],
    "region": 1,
    "info": "Le village des joueurs : ta maison, ton jardin et tes voisins."
+  },
+  {
+   "carte": "port-maree",
+   "x": 2200,
+   "y": 0,
+   "icone": "village",
+   "couleur": "#bfefff",
+   "region": 3,
+   "info": "Le port de l'Archipel des Marées : des bateaux colorés, des palmiers, et la mer qui monte et descend.",
+   "voyage": true,
+   "arrivee": [
+    12,
+    1
+   ]
+  },
+  {
+   "carte": "bourg-corail",
+   "x": 2200,
+   "y": -280,
+   "icone": "village",
+   "couleur": "#ffd6e0",
+   "region": 3,
+   "info": "Un village de cabanes sur pilotis, au bord du récif de corail.",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "arene": "maree"
+  },
+  {
+   "carte": "cratere-ville",
+   "x": 1980,
+   "y": -560,
+   "icone": "village",
+   "couleur": "#ffc8a8",
+   "region": 3,
+   "info": "Une ville bâtie dans un vieux cratère. Les maisons sont chaudes même la nuit.",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "arene": "cratere"
+  },
+  {
+   "carte": "port-banquise",
+   "x": 1980,
+   "y": -1120,
+   "icone": "village",
+   "couleur": "#e6f6ff",
+   "region": 3,
+   "info": "Un port pris dans les glaces, où les phoques dorment sur les quais.",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "arene": "banquise"
+  },
+  {
+   "carte": "solaria",
+   "x": 1980,
+   "y": -1680,
+   "icone": "village",
+   "couleur": "#fff3c0",
+   "region": 3,
+   "info": "Une cité blanche au-dessus des nuages, où le soleil ne se couche presque jamais.",
+   "voyage": true,
+   "arrivee": [
+    11,
+    18
+   ],
+   "arene": "soleil"
+  },
+  {
+   "carte": "plage-des-marees",
+   "x": 2200,
+   "y": -140,
+   "icone": "plage",
+   "couleur": "#fff0c2",
+   "region": 3,
+   "info": "Une longue plage où la marée laisse des coquillages et des surprises."
+  },
+  {
+   "carte": "recif-corail",
+   "x": 2420,
+   "y": -280,
+   "icone": "lac",
+   "couleur": "#bff0e8",
+   "region": 3,
+   "info": "Le récif aux mille couleurs. Les Animones y nagent entre les coraux."
+  },
+  {
+   "carte": "lagon-turquoise",
+   "x": 2640,
+   "y": -280,
+   "icone": "lac",
+   "couleur": "#9fefe8",
+   "region": 3,
+   "info": "Un lagon caché derrière le récif. On dit qu'une étoile y est tombée du ciel.",
+   "secret": true
+  },
+  {
+   "carte": "jungle-des-iles",
+   "x": 1980,
+   "y": -280,
+   "icone": "foret",
+   "couleur": "#bfe3a8",
+   "region": 3,
+   "info": "Une jungle épaisse où il pleut tous les après-midi."
+  },
+  {
+   "carte": "ile-volcan",
+   "x": 2200,
+   "y": -560,
+   "icone": "montagne",
+   "couleur": "#ffb090",
+   "region": 3,
+   "info": "Le volcan gronde doucement. La lave coule jusqu'à la mer."
+  },
+  {
+   "carte": "cratere-ardent",
+   "x": 2200,
+   "y": -700,
+   "icone": "montagne",
+   "couleur": "#ff9070",
+   "region": 3,
+   "info": "Au cœur du volcan, là où la lave rencontre la mer.",
+   "secret": true
+  },
+  {
+   "carte": "sentier-des-palmiers",
+   "x": 1980,
+   "y": -840,
+   "icone": "route",
+   "couleur": "#e0f4b8",
+   "region": 3,
+   "info": "Un sentier bordé de palmiers, qui monte vers le nord froid."
+  },
+  {
+   "carte": "ile-secrete",
+   "x": 2200,
+   "y": -840,
+   "icone": "foret",
+   "couleur": "#d8ffd0",
+   "region": 3,
+   "info": "Une île minuscule, cachée derrière un sceau ancien. Personne n'y vient jamais.",
+   "secret": true
+  },
+  {
+   "carte": "banquise",
+   "x": 2200,
+   "y": -1120,
+   "icone": "montagne",
+   "couleur": "#eef6ff",
+   "region": 3,
+   "info": "Une plaine de glace qui craque sous les pas. Les aurores y sont magnifiques."
+  },
+  {
+   "carte": "ile-aux-nuages",
+   "x": 1980,
+   "y": -1400,
+   "icone": "route",
+   "couleur": "#f0f0ff",
+   "region": 3,
+   "info": "Une île qui flotte au-dessus de la mer. On y marche sur les nuages."
+  },
+  {
+   "carte": "temple-du-ciel",
+   "x": 1980,
+   "y": -1820,
+   "icone": "ligue",
+   "couleur": "#fff6c8",
+   "region": 3,
+   "info": "Le temple tout en haut du ciel. Le Gardien des Marées attend ici les meilleurs dresseurs."
+  },
+  {
+   "carte": "epaves-englouties",
+   "x": 2420,
+   "y": -140,
+   "icone": "plage",
+   "couleur": "#b8c8c8",
+   "region": 3,
+   "info": "Des bateaux coulés il y a longtemps. Un trésor y dort peut-être encore.",
+   "secret": true
+  },
+  {
+   "carte": "abysses",
+   "x": 2420,
+   "y": 0,
+   "icone": "grotte",
+   "couleur": "#6878a0",
+   "region": 3,
+   "info": "Tout au fond de la mer, là où la lumière n'arrive jamais. Maréon y dort.",
+   "secret": true
+  },
+  {
+   "carte": "grotte-marine",
+   "x": 1980,
+   "y": -140,
+   "icone": "grotte",
+   "couleur": "#a8c8d8",
+   "region": 3,
+   "info": "Une grotte que la marée remplit deux fois par jour. Des rochers bloquent le chemin du trésor.",
+   "secret": true
+  },
+  {
+   "carte": "grotte-de-glace",
+   "x": 2200,
+   "y": -1260,
+   "icone": "grotte",
+   "couleur": "#c8e8ff",
+   "region": 3,
+   "info": "Une grotte de glace si lisse qu'on y glisse sans pouvoir s'arrêter. Blizzarion y dort, tout au fond."
   }
  ],
  "voyageType": "brise",

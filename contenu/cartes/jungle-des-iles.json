@@ -1,0 +1,2580 @@
+{
+ "nom": "Jungle des Îles",
+ "largeur": 26,
+ "hauteur": 24,
+ "sol": [
+  "ffffffffffffftffffffffffff",
+  "fffofffffffffttfffffffffff",
+  "fffoffffffffffttttffffffff",
+  "fffofffffffffffffttttfffff",
+  "ffffffffffffotttttffffffff",
+  "ffffffffofffotofttffffffff",
+  "fffffffooooootottfffffffff",
+  "fffffffoooooottttfffffffff",
+  "ffofftttttttttfotfffffffff",
+  "fooofftooooootfftfffffffff",
+  "ffofffttofoootfftfffffffff",
+  "foooffftoofootfotfffffffff",
+  "ooofofftttttttfftttffftttt",
+  "fooooofffffffooooottfttfff",
+  "oofoofffffffooofoootftffff",
+  "oooooffffffffffooootttffff",
+  "ffoofffffooofooooooottffff",
+  "ffooofffofooofffoooootffff",
+  "fooffffffofofffffoooftffff",
+  "oofffoofffooffffffofftfoff",
+  "fooooofffffffffffffffooooo",
+  "fooooofffffffffffffffooooo",
+  "fffoffffffffffffffffoooooo",
+  "fffffffffffffffffffffooooo"
+ ],
+ "hauteurs": [
+  "22222222222222222222222222",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "21111111111111111111111112",
+  "22222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "fougere",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "fougere",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "fougere",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "fougere",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "fougere",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "fougere",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "fougere",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "fougere",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "fougere",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "fougere",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "fougere",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "type": "fougere",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "palmier",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "fougere",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "fougere",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "fougere",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 5
+  },
+  {
+   "type": "palmier",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "palmier",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "type": "fougere",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "fougere",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 6
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "palmier",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "fougere",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "fougere",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "fougere",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "fougere",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "palmier",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "fougere",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "fougere",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 9
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 10
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 11
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "fougere",
+   "x": 1,
+   "y": 12
+  },
+  {
+   "type": "fougere",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "fougere",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "fougere",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "fougere",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "fougere",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 1,
+   "y": 15
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 15
+  },
+  {
+   "type": "fougere",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "type": "fougere",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 12,
+   "y": 15
+  },
+  {
+   "type": "fougere",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "fougere",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "fougere",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "fougere",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "fougere",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "fougere",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "fougere",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 16
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "fougere",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "fougere",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 7,
+   "y": 17
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "palmier",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 11,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "fougere",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "fougere",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 17
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "palmier",
+   "x": 7,
+   "y": 18
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 11,
+   "y": 18
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "type": "fougere",
+   "x": 24,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "fougere",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 17,
+   "y": 19
+  },
+  {
+   "type": "fougere",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "fougere",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "type": "fougere",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "fougere",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 12,
+   "y": 20
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "type": "fougere",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 20
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "fougere",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "fougere",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "fougere",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "fougere",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "fougere",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "palmier",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 21
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "palmier",
+   "x": 1,
+   "y": 22
+  },
+  {
+   "type": "palmier",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "palmier",
+   "x": 4,
+   "y": 22
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 5,
+   "y": 22
+  },
+  {
+   "type": "palmier",
+   "x": 6,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 22
+  },
+  {
+   "type": "fougere",
+   "x": 9,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "type": "fougere",
+   "x": 11,
+   "y": 22
+  },
+  {
+   "type": "fougere",
+   "x": 12,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 13,
+   "y": 22
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "type": "fougere",
+   "x": 15,
+   "y": 22
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 16,
+   "y": 22
+  },
+  {
+   "type": "palmier",
+   "x": 17,
+   "y": 22
+  },
+  {
+   "type": "fougere",
+   "x": 18,
+   "y": 22
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 19,
+   "y": 22
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "type": "plante-grimpante-sur-u",
+   "x": 22,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 22
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 21,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "arbre-tropical",
+   "x": 25,
+   "y": 23
+  }
+ ],
+ "decors": {
+  "arbre-tropical": {
+   "bloque": 1
+  },
+  "fougere": {},
+  "palmier": {
+   "bloque": 1
+  },
+  "plante-grimpante-sur-u": {},
+  "hautes-herbes-foret": {
+   "herbe": 1
+  },
+  "fleurs-roses": {},
+  "touffe-de-fleurs": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Botaniste Robin",
+   "x": 14.0,
+   "y": 6.0,
+   "cheveux": "#c97b3a",
+   "habit": "#7a6a4a",
+   "dresseur": true,
+   "texte": [
+    "Hé ! Nos regards se sont croisés : c'est un combat !"
+   ],
+   "equipe": "papayeur:80, libelluciole:80, cocogeant:81, singerie:81",
+   "argent": 3200,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 4,
+   "vue": 2,
+   "revanche": "cocogeant:92, cameleclat:93, libelluciole:93, perroquadore:94, cocogeant:94",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Botaniste Maël",
+   "x": 4.0,
+   "y": 6.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#4f7d3c",
+   "dresseur": true,
+   "texte": [
+    "Un combat ? Avec plaisir !"
+   ],
+   "equipe": "papayeur:81, cameleclat:81",
+   "argent": 3200,
+   "vaincu": [
+    "Bravo ! Tu es vraiment doué."
+   ],
+   "id": 5,
+   "vue": 3,
+   "revanche": "papayeur:93, perroquadore:94, singerie:94",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "obstacle",
+   "x": 5.0,
+   "y": 13.0,
+   "obstacle": "ronces",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "coffre",
+   "x": 21.0,
+   "y": 12.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 7
+  },
+  {
+   "nom": "arbuste",
+   "x": 4.0,
+   "y": 8.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 8
+  }
+ ],
+ "passages": [
+  {
+   "x": 25,
+   "y": 12,
+   "carte": "bourg-corail",
+   "vx": 1,
+   "vy": 10
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "carte": "cratere-ville",
+   "vx": 11,
+   "vy": 18
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "perroquin",
+   "min": 74,
+   "max": 77,
+   "poids": 30
+  },
+  {
+   "animone": "cocotin",
+   "min": 74,
+   "max": 77,
+   "poids": 26
+  },
+  {
+   "animone": "singelune",
+   "min": 74,
+   "max": 77,
+   "poids": 22
+  },
+  {
+   "animone": "papayou",
+   "min": 74,
+   "max": 77,
+   "poids": 18
+  },
+  {
+   "animone": "cameleaf",
+   "min": 74,
+   "max": 76,
+   "poids": 16
+  },
+  {
+   "animone": "libelluciole",
+   "min": 78,
+   "max": 80,
+   "poids": 4,
+   "moment": "nuit"
+  },
+  {
+   "animone": "cocopalme",
+   "min": 77,
+   "max": 79,
+   "poids": 8,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  13.0,
+  12.0
+ ],
+ "region": 3,
+ "meteo": "pluie:50, beau:50",
+ "promeneurs": [
+  "perroquin",
+  "cocotin",
+  "singelune",
+  "papayou"
+ ]
+}

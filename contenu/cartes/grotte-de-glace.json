@@ -1,0 +1,521 @@
+{
+ "nom": "Grotte de Glace",
+ "largeur": 15,
+ "hauteur": 17,
+ "sol": [
+  "iiiiiiiiiiiiiii",
+  "innnnnnnnnnnnni",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiiiiiiiii",
+  "iiiiiiiniiiiiii",
+  "iiiiiiiiiiiiiii"
+ ],
+ "hauteurs": [
+  "222222222222222",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "211111111111112",
+  "222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "glacons",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "glacons",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "glacons",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "glacons",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "glacons",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "glacons",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "glacons",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "glacons",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "glacons",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "glacons",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "glacons",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "glacons",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "glacons",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "glacons",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "glacons",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "rocher",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "rocher",
+   "x": 14,
+   "y": 16
+  }
+ ],
+ "decors": {
+  "rocher": {
+   "bloque": 1
+  },
+  "glacons": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Panneau",
+   "x": 6.0,
+   "y": 15.0,
+   "panneau": true,
+   "texte": [
+    "Attention : la glace est si lisse qu'on glisse jusqu'au prochain obstacle !",
+    "Réfléchis avant de partir."
+   ]
+  },
+  {
+   "nom": "blizzarion",
+   "x": 3.0,
+   "y": 1.0,
+   "animone": "blizzarion",
+   "niveau": 88,
+   "texte": [],
+   "id": 4,
+   "gardien": true,
+   "drapeau": "gardien-grotte-de-glace",
+   "donne": "bonbon-dore:3",
+   "argent": 7000
+  },
+  {
+   "nom": "coffre",
+   "x": 13.0,
+   "y": 1.0,
+   "coffre": true,
+   "donne": "cristal-givre:5",
+   "texte": [],
+   "id": 5
+  },
+  {
+   "nom": "Filon",
+   "x": 3.0,
+   "y": 11.0,
+   "id": 6,
+   "filon": true
+  },
+  {
+   "nom": "Filon",
+   "x": 2.0,
+   "y": 7.0,
+   "id": 7,
+   "filon": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 7,
+   "y": 16,
+   "carte": "banquise",
+   "vx": 13,
+   "vy": 1
+  }
+ ],
+ "ambiance": "grotte",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  7.0,
+  15.0
+ ],
+ "region": 3,
+ "glisse": true
+}

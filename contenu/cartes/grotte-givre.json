@@ -1212,7 +1212,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 3,
-   "vue": 2
+   "vue": 2,
+   "revanche": "chauvette:58, zengardien:59, gemmarok:59",
+   "revancheSi": "champion"
   },
   {
    "nom": "Mécanicienne Basile",
@@ -1230,7 +1232,9 @@
     "D'accord, d'accord, tu as gagné !"
    ],
    "id": 4,
-   "vue": 3
+   "vue": 3,
+   "revanche": "zengardien:58, gemmarok:58, blizzarou:59, blizzarou:59",
+   "revancheSi": "champion"
   },
   {
    "nom": "coffre",

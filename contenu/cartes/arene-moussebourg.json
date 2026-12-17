@@ -215,7 +215,9 @@
     "Tu as fait pousser ta victoire. Voici le Badge Spore."
    ],
    "id": 1,
-   "drapeau": "badge-spore"
+   "drapeau": "badge-spore",
+   "revanche": "truffadore:37, coccinoble:38, reinabeille:39, sylvaroi:40, hanamikado:41",
+   "revancheSi": "champion"
   },
   {
    "nom": "Apprenti Mila",

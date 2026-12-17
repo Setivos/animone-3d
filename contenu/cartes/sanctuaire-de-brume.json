@@ -1,0 +1,1624 @@
+{
+ "nom": "Sanctuaire de Brume",
+ "largeur": 22,
+ "hauteur": 22,
+ "sol": [
+  "OOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOOOOOOOTOOOO",
+  "OOOOOOOOOOOOOOOOTTTOOO",
+  "OOOOOOOOOOOOOOOOTTTTOO",
+  "OOOOOOTOOOOOOOOOOTTOOO",
+  "OOOOOTTTOOOOOOOOOTOOOO",
+  "OOOOOOTOOOOOWWOOOOOOOO",
+  "OOOOOOOOOOWWWWWOOOOOOO",
+  "OOOOOOOOOOWWWWWOOOOOOO",
+  "OOOOOOOOOOWWWWWOOOOOOO",
+  "OOOOOOOOOOOSOOOOOOOTOO",
+  "OOOOOOOOOOOSOOOOOTTTTT",
+  "OOOOOOOOOOOSOTOOOOTTTT",
+  "OOOOOOOOOOOSOTTOTTTTTT",
+  "OOTOOOOOOOOSOTOTTTTTTT",
+  "OTTTOOOOOOOSOTTTTTTTTT",
+  "TTTTTOOOOOOSOTTOTTTOTO",
+  "OTTTOOOOOOOSTTTTTTTTTT",
+  "OOTOOOOOOOOSOOOOTTTTOO",
+  "OOOOOOOOOOOSOOOTTTOTTO",
+  "OOOOOOOOOOOSOOOTOOOOOO"
+ ],
+ "hauteurs": [
+  "2222222222222222222222",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111110011111112",
+  "2111111111000001111112",
+  "2111111111000001111112",
+  "2111111111000001111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2111111111111111111112",
+  "2222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "cristal-noir",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "cristal-noir",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "stele",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "stele",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "stele",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "stele",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "stele",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "stele",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "stele",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "stele",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "stele",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "type": "stele",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "stele",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "cristal-noir",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "cristal-noir",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "stele",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "cristal-noir",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "cristal-noir",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "stele",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "cristal-noir",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "cristal-noir",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "stele",
+   "x": 3,
+   "y": 11
+  },
+  {
+   "type": "cristal-noir",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "cristal-noir",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "cristal-noir",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 9,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "stele",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "stele",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "stele",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 9,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 12
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 12
+  },
+  {
+   "type": "cristal-noir",
+   "x": 16,
+   "y": 12
+  },
+  {
+   "type": "cristal-noir",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "stele",
+   "x": 3,
+   "y": 13
+  },
+  {
+   "type": "stele",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 13
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 14
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "stele",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "stele",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 16
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "stele",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "stele",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "stele",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "stele",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 16,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 17,
+   "y": 18
+  },
+  {
+   "type": "herbes-mortes",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 20
+  },
+  {
+   "type": "arbre-mort",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 21
+  }
+ ],
+ "decors": {
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "herbes-mortes": {
+   "herbe": 1
+  },
+  "cristal-noir": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "stele": {
+   "bloque": 1
+  },
+  "champi-lumineux": {
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Archiviste Tom",
+   "x": 15.0,
+   "y": 3.0,
+   "cheveux": "#8c3b24",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "La nuit tombe vite sur Brumefer...",
+    "Un combat pour se réchauffer ?"
+   ],
+   "equipe": "marionnuit:64, duclipse:64",
+   "argent": 2520,
+   "vaincu": [
+    "Hmpf... Pas mal, l'étranger."
+   ],
+   "id": 3,
+   "vue": 2,
+   "revanche": "brumessence:76, chaudronnoir:77, brumessence:77",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Veilleur de nuit Anna",
+   "x": 19.0,
+   "y": 12.0,
+   "cheveux": "#5a3220",
+   "habit": "#d98a3d",
+   "dresseur": true,
+   "texte": [
+    "Mes Animones ont l'air effrayants, mais ils sont très gentils. Sauf en combat !"
+   ],
+   "equipe": "chaudronnoir:63, marionnuit:64, brumessence:64",
+   "argent": 2520,
+   "vaincu": [
+    "Reviens quand tu veux. Pour une revanche !"
+   ],
+   "id": 4,
+   "vue": 3,
+   "revanche": "marionnuit:76, brumessence:76, chaudronnoir:77, duclipse:77",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Oracle du Sanctuaire",
+   "x": 12.0,
+   "y": 14.0,
+   "cheveux": "#8c3b24",
+   "habit": "#6a4c9c",
+   "texte": [
+    "..."
+   ],
+   "id": 5,
+   "repliques": [
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "r2-sanctuaire"
+     },
+     "texte": "La brume se lève, un peu plus chaque jour. Merci."
+    },
+    {
+     "si": {
+      "type": "drapeau",
+      "drapeau": "r2-souffleur"
+     },
+     "texte": "*Le Souffleur du Baron rugit : la brume s'envole d'un coup !*|Un visiteur... Je suis l'Oracle du sanctuaire.|Le Cœur de Brume dort sous la Citadelle, au-delà de Hautebrume. Le Docteur veut le réveiller avec ses éclats.|Gagne les neuf badges. Ce sont les clés de la Citadelle.",
+     "actions": [
+      {
+       "type": "drapeau",
+       "drapeau": "r2-sanctuaire"
+      }
+     ]
+    },
+    {
+     "si": {
+      "type": "toujours"
+     },
+     "texte": "..."
+    }
+   ]
+  },
+  {
+   "nom": "eclipsar",
+   "x": 2.0,
+   "y": 19.0,
+   "animone": "eclipsar",
+   "niveau": 66,
+   "texte": [],
+   "id": 6,
+   "gardien": true,
+   "drapeau": "gardien-sanctuaire-de-brume",
+   "donne": "bonbon-dore:4",
+   "argent": 6000
+  },
+  {
+   "nom": "coffre",
+   "x": 15.0,
+   "y": 5.0,
+   "coffre": true,
+   "donne": "grande-baie:2",
+   "texte": [],
+   "id": 7
+  },
+  {
+   "nom": "arbuste",
+   "x": 18.0,
+   "y": 7.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 8
+  }
+ ],
+ "passages": [
+  {
+   "x": 11,
+   "y": 21,
+   "carte": "lac-d-encre",
+   "vx": 12,
+   "vy": 1
+  }
+ ],
+ "ambiance": "brumefer",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "brumouille",
+   "min": 58,
+   "max": 61,
+   "poids": 30
+  },
+  {
+   "animone": "chaudrinou",
+   "min": 58,
+   "max": 61,
+   "poids": 26
+  },
+  {
+   "animone": "pantinou",
+   "min": 58,
+   "max": 61,
+   "poids": 22
+  },
+  {
+   "animone": "hibrume",
+   "min": 58,
+   "max": 61,
+   "poids": 18
+  },
+  {
+   "animone": "vasouille",
+   "min": 58,
+   "max": 61,
+   "poids": 24,
+   "moment": "eau"
+  },
+  {
+   "animone": "brumelin",
+   "min": 61,
+   "max": 63,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "chaudronnoir",
+   "min": 61,
+   "max": 63,
+   "poids": 8,
+   "moment": "rare"
+  },
+  {
+   "animone": "gargouillon",
+   "min": 59,
+   "max": 62,
+   "poids": 10,
+   "moment": "nuit"
+  },
+  {
+   "animone": "brumegel",
+   "min": 63,
+   "max": 65,
+   "poids": 6,
+   "moment": "rare"
+  },
+  {
+   "animone": "ombrelux",
+   "min": 63,
+   "max": 65,
+   "poids": 4,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  11.0,
+  11.0
+ ],
+ "region": 2,
+ "meteo": "brume:80, pluie:20",
+ "promeneurs": [
+  "brumouille",
+  "chaudrinou",
+  "vasouille",
+  "pantinou"
+ ]
+}

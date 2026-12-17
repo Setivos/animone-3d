@@ -927,7 +927,9 @@
    "vaincu": [
     "Pff... Tu l'as bien mérité. Bonne chance pour la suite."
    ],
-   "id": 4
+   "id": 4,
+   "revanche": "fumerolle:30, foudrinou:31, plumelle:30",
+   "revancheSi": "champion"
   },
   {
    "nom": "Noé",

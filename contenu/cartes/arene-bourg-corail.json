@@ -1,0 +1,200 @@
+{
+ "nom": "Arène de Bourg-Corail",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "qqqqqqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqyqqqq",
+  "qqqqBqqqq"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Championne Nérée",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#4f7dc8",
+   "dresseur": true,
+   "texte": [
+    "Bienvenue dans mon arène, voyageur de la Vallée ! Ici, les Animones Onde sont rois.",
+    "Montre-moi ce que tu vaux !"
+   ],
+   "equipe": "morsorbe:69, poisfarceur:70, abyssolux:71, geyserex:72, goelandor:73, empingouin:74",
+   "argent": 0,
+   "vaincu": [
+    "Quelle force... Le Badge Marée est à toi. La mer te sourit !"
+   ],
+   "id": 1,
+   "drapeau": "badge-maree",
+   "revanche": "corallisse:79, poisfarceur:80, geyserex:81, raiecume:82, dauphinroi:83, conquillord:84",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Apprenti Simon",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#b84a7a",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "perlamour:69, abyssolux:70, calmarax:70",
+   "argent": 2960,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Manon",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#c97b3a",
+   "habit": "#4f7dc8",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "perlamour:70, empingouin:71, morsorbe:71",
+   "argent": 2960,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#b8b8b8",
+   "habit": "#4f7dc8",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Onde.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "bourg-corail",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#d8ecff"
+}

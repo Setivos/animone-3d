@@ -6,7 +6,7 @@
 #pragma once
 static int vsTendance(const char *carte);   /* vivant.h : la tendance des Animones d'une zone (le monde vivant) */
 
-#define CM_MAX 64
+#define CM_MAX 128
 typedef struct {
     char carte[40], nom[48], icone[16], parent[40], arene[24], info[120];
     float x, y; V3 coul; int voyage, ax, ay, region, secret;
@@ -16,6 +16,7 @@ typedef struct {
 } ZoneM;
 static struct {
     ZoneM z[CM_MAX]; int n, charge; char voyageType[24]; int voyageLibre;
+    struct { int id; char nom[40]; V3 coul; } reg[6]; int nreg, region;      /* les régions ; celle qu'on regarde (onglets L / R) */
     int sel; float t; char msg[120]; float msgT;
 } CM;
 static int cmIdx(const char *carte) { for (int i = 0; i < CM.n; i++) if (!strcmp(CM.z[i].carte, carte)) return i; return -1; }
@@ -34,6 +35,9 @@ static void carteMondeCharger(void) {
     cJSON *j = lireJSON("monde.json"), *it; if (!j) return;
     snprintf(CM.voyageType, sizeof CM.voyageType, "%s", jstr(j, "voyageType", "brise"));
     CM.voyageLibre = cJSON_IsTrue(cJSON_GetObjectItem(j, "voyageLibre"));
+    CM.nreg = 0; cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "regions")) if (CM.nreg < 6) {
+        CM.reg[CM.nreg].id = (int)jnum(it, "id", CM.nreg + 1); CM.reg[CM.nreg].coul = couleurHex(jstr(it, "couleur", "#cfe8b8"));
+        snprintf(CM.reg[CM.nreg++].nom, 40, "%s", jstr(it, "nom", "")); }
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "zones")) if (CM.n < CM_MAX) {
         ZoneM *z = &CM.z[CM.n]; memset(z, 0, sizeof *z);
         snprintf(z->carte, sizeof z->carte, "%s", jstr(it, "carte", "")); if (!z->carte[0]) continue;
@@ -74,12 +78,20 @@ static int cmVisitee(int i) {
     for (int k = 0; k < CM.n; k++) if (CM.z[k].parent[0] && cmMontree(CM.z[k].carte) == i) { snprintf(d, sizeof d, "visite:%s", CM.z[k].carte); if (aDrap(d)) return 1; }
     return 0;
 }
-static int cmVisible(int i) { return !CM.z[i].parent[0] && (!CM.z[i].secret || cmVisitee(i)); }
+static int cmVisible(int i) { return !CM.z[i].parent[0] && CM.z[i].region == CM.region && (!CM.z[i].secret || cmVisitee(i)); }
+/* un onglet par région où l'on a déjà mis les pieds (la Vallée toujours) */
+static int cmRegionVue(int r) { if (r == 1) return 1; for (int i = 0; i < CM.n; i++) if (!CM.z[i].parent[0] && CM.z[i].region == r && cmVisitee(i)) return 1; return 0; }
+static void cmRegionVers(int r) {
+    CM.region = r; int ici = cmMontree(C.id);
+    if (ici >= 0 && cmVisible(ici)) { CM.sel = ici; return; }
+    for (int k = 1; k >= 0; k--) for (int i = 0; i < CM.n; i++) if (cmVisible(i) && (!k || cmVisitee(i))) { CM.sel = i; return; }
+}
+static void cmOnglet(int k, float *x, float *y, float *w, float *h) { *w = 250 * ECH; *h = 36 * ECH; *x = 60 * ECH + k * 262 * ECH; *y = 78 * ECH; }
 static int cmVoleur(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && aLeType(&P.equipe[i], CM.voyageType)) return i; return -1; }
 static int cmEscale(int i) { return cmVisitee(i) && (CM.z[i].voyage || CM.voyageLibre); }
 static void carteMondeOuvrir(void) {
     carteMondeCharger(); MN.page = PG_CARTE; CM.t = 0; CM.msgT = 0;
-    CM.sel = cmMontree(C.id); if (CM.sel < 0 || !cmVisible(CM.sel)) for (CM.sel = 0; CM.sel < CM.n && !cmVisible(CM.sel); CM.sel++) ;
+    CM.sel = cmMontree(C.id); CM.region = CM.sel >= 0 ? CM.z[CM.sel].region : C.region; if (CM.sel < 0 || !cmVisible(CM.sel)) for (CM.sel = 0; CM.sel < CM.n && !cmVisible(CM.sel); CM.sel++) ;
     if (CM.sel >= CM.n) CM.sel = 0;
 }
 /* la zone affichée à l'écran : (x, y) de monde.json ramenés dans le cadre de gauche */
@@ -95,6 +107,10 @@ static void cmPos(int i, float *sx, float *sy) {
 static void carteMondeMaj(float dt) {
     CM.t += dt; if (CM.msgT > 0) CM.msgT -= dt;
     if (IN.b || IN.menu) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_CARTE); return; }
+    if (IN.lb || IN.rb) for (int s = 1, cur = 0, d = IN.rb ? 1 : -1; s < CM.nreg; s++) {
+        for (int k = 0; k < CM.nreg; k++) if (CM.reg[k].id == CM.region) cur = k;
+        int k = (cur + d * s + CM.nreg * 4) % CM.nreg; if (cmRegionVue(CM.reg[k].id)) { cmRegionVers(CM.reg[k].id); break; } }
+    if (IN.tap) for (int k = 0; k < CM.nreg; k++) { float x, y, w, h; cmOnglet(k, &x, &y, &w, &h); if (cmRegionVue(CM.reg[k].id) && touche(x, y, w, h)) { cmRegionVers(CM.reg[k].id); return; } }
     int dx = IN.droite - IN.gauche, dy = IN.bas - IN.haut;
     if (dx || dy) {        /* la zone la plus proche dans cette direction */
         float x0, y0, best = 1e9f; int b = -1; cmPos(CM.sel, &x0, &y0);
@@ -133,8 +149,15 @@ static void carteMondeDessiner(void) {
     float cx, cy, cw, ch; cmCadre(&cx, &cy, &cw, &ch); char b[160];
     rect(0, 0, ECR_L, ECR_H, C4(0x000000, .45f));
     panneau(cx - 20 * ECH, cy - 80 * ECH, ECR_L - 2 * (cx - 20 * ECH), ch + 120 * ECH);
-    texteC("Carte du monde : la Vallée de Trèfle", ECR_L / 2, cy - 66 * ECH, 30 * ECH, C4(0x5a3a1c, 1));
-    rectR(cx, cy, cw, ch, 18 * ECH, C4(0xcfe8b8, 1));
+    int nOng = 0, fondR = 0xcfe8b8; const char *nomR = "la Vallée de Trèfle";
+    for (int k = 0; k < CM.nreg; k++) { nOng += cmRegionVue(CM.reg[k].id);
+        if (CM.reg[k].id == CM.region) { V3 c = CM.reg[k].coul; nomR = CM.reg[k].nom; if (k) fondR = ((int)(c.x * 255) << 16) | ((int)(c.y * 255) << 8) | (int)(c.z * 255); } }
+    if (nOng > 1) {
+        for (int k = 0; k < CM.nreg; k++) if (cmRegionVue(CM.reg[k].id)) { float x, y, w, h; cmOnglet(k, &x, &y, &w, &h); int f = CM.reg[k].id == CM.region;
+            rectR(x, y, w, h, 14 * ECH, C4(f ? 0xe8642c : 0xe6d8c0, 1)); texteC(CM.reg[k].nom, x + w / 2, y + 6 * ECH, 20 * ECH, C4(f ? 0xffffff : 0x5a3a1c, 1)); }
+        texte("L / R : région", ECR_L - 210 * ECH, 84 * ECH, 18 * ECH, C4(0x6d6077, 1));
+    } else { snprintf(b, sizeof b, "Carte du monde : %s", nomR); texteC(b, ECR_L / 2, cy - 66 * ECH, 30 * ECH, C4(0x5a3a1c, 1)); }
+    rectR(cx, cy, cw, ch, 18 * ECH, C4(fondR, 1));
     for (int i = 0; i < CM.n; i++) if (cmVisible(i)) for (int q = 0; q < CM.z[i].nliens; q++) {     /* les chemins entre les zones */
         int k = CM.z[i].liens[q]; if (k < i || !cmVisible(k)) continue;
         float x0, y0, x1, y1; cmPos(i, &x0, &y0); cmPos(k, &x1, &y1);

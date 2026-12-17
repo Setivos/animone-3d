@@ -217,7 +217,9 @@
     "Coulée... Tu mérites le Badge Vague !"
    ],
    "id": 1,
-   "drapeau": "badge-vague"
+   "drapeau": "badge-vague",
+   "revanche": "phocapitaine:31, nacremon:32, medulumi:33, krakadoux:34, blizzardine:35",
+   "revancheSi": "champion"
   },
   {
    "nom": "Apprenti Robin",

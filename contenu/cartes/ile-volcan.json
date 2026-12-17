@@ -1,0 +1,1302 @@
+{
+ "nom": "Île Volcan",
+ "largeur": 24,
+ "hauteur": 24,
+ "sol": [
+  "vvvvvvvvevvv=vvvvvvvvvvv",
+  "vvvvvvvevevv=vvvvvvvvvvv",
+  "vvvvvvvvevvv=eeeevvvvvvv",
+  "vvvvvvvvvvvv=vevevvvvvvv",
+  "vvvvvvvvvvve=eeeeevvvvvv",
+  "vvvvvvvvvvvv=vveevvvvvvv",
+  "vvvvvvvvvvvlpleeevvvvvvv",
+  "vvvvvvvvvlllpllllvvvvvvv",
+  "vvvvvvvlllllplllllvvvvvv",
+  "vvvvvvelllllplllllvvvvvv",
+  "vvvvvvllllllplllllvvvvvv",
+  "eeeevvelllllpllllllvvvvv",
+  "===evvllllllplllllvvvvvv",
+  "ev====vlllllplllllvvvvvv",
+  "veevv==pplllplllllvvvvvv",
+  "eeeevvvv=lllplllvvvvvvvv",
+  "vevvvvvv===lpvlvvvvvvvvv",
+  "veevvvveee===vveeeeevvvv",
+  "eveeveveeeeevvveeveevvvv",
+  "eevveeevveeeeveveeeevvvv",
+  "vevvveeeveeevvveeeeevvvv",
+  "vvvvvveeeeevvvveeeevvvvv",
+  "vvvvveveeevevvvvvevvvvvv",
+  "vvvvvvveveevvvvvvvvvvvvv"
+ ],
+ "hauteurs": [
+  "222222222222222222222222",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "211111111111111111111112",
+  "222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "stalagmite",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "stalagmite",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "stalagmite",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "stalagmite",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 19,
+   "y": 12
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 20,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 19,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "stalagmite",
+   "x": 7,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 4,
+   "y": 17
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "stalagmite",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "stalagmite",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "stalagmite",
+   "x": 7,
+   "y": 18
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 18
+  },
+  {
+   "type": "stalagmite",
+   "x": 9,
+   "y": 18
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 18
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "rocher-fumant",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 10,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "stalagmite",
+   "x": 12,
+   "y": 19
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 13,
+   "y": 19
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 19
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 14,
+   "y": 20
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "herbes-volcan",
+   "x": 5,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 6,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "rocher-noir",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 21,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 23
+  }
+ ],
+ "decors": {
+  "rocher-noir": {
+   "bloque": 1
+  },
+  "herbes-volcan": {
+   "herbe": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "rocher-fumant": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "stalagmite": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Cuisinière Enzo",
+   "x": 19.0,
+   "y": 17.0,
+   "cheveux": "#d9a441",
+   "habit": "#b84a7a",
+   "dresseur": true,
+   "texte": [
+    "Je parie que mon équipe est plus mignonne que la tienne !"
+   ],
+   "equipe": "cendrorage:82, pyrodraco:83, geyserex:83",
+   "argent": 3280,
+   "vaincu": [
+    "Waouh... Il faut que je m'entraîne encore."
+   ],
+   "id": 4,
+   "vue": 2,
+   "revanche": "cendrorage:95, pyrodraco:95, basaltour:96, magmarchon:96",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "Mineur Capucine",
+   "x": 21.0,
+   "y": 16.0,
+   "cheveux": "#3a2a1a",
+   "habit": "#c8553d",
+   "dresseur": true,
+   "texte": [
+    "Mes Animones s'entraînent tous les jours ici.",
+    "À toi de voir s'ils sont prêts !"
+   ],
+   "equipe": "basaltour:82, cendrorage:82, geyserex:83, magmarchon:83",
+   "argent": 3280,
+   "vaincu": [
+    "D'accord, d'accord, tu as gagné !"
+   ],
+   "id": 5,
+   "vue": 3,
+   "revanche": "basaltour:94, magmarchon:95, cendrorage:95, geyserex:96, pyrodraco:96",
+   "revancheSi": "maree-fin"
+  },
+  {
+   "nom": "obstacle",
+   "x": 3.0,
+   "y": 7.0,
+   "obstacle": "lave",
+   "texte": [],
+   "id": 6
+  },
+  {
+   "nom": "coffre",
+   "x": 16.0,
+   "y": 18.0,
+   "coffre": true,
+   "donne": "super-bulle:2",
+   "texte": [],
+   "id": 7
+  },
+  {
+   "nom": "arbuste",
+   "x": 8.0,
+   "y": 21.0,
+   "arbuste": true,
+   "donne": "baie-douce:2",
+   "texte": [],
+   "id": 8
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 12,
+   "carte": "cratere-ville",
+   "vx": 20,
+   "vy": 10
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "carte": "cratere-ardent",
+   "vx": 11,
+   "vy": 20
+  }
+ ],
+ "ambiance": "volcan",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "lavanou",
+   "min": 77,
+   "max": 80,
+   "poids": 30
+  },
+  {
+   "animone": "pyrolezard",
+   "min": 77,
+   "max": 80,
+   "poids": 26
+  },
+  {
+   "animone": "basaltin",
+   "min": 77,
+   "max": 80,
+   "poids": 22
+  },
+  {
+   "animone": "cendrouille",
+   "min": 77,
+   "max": 80,
+   "poids": 18
+  },
+  {
+   "animone": "geyseron",
+   "min": 77,
+   "max": 79,
+   "poids": 16
+  },
+  {
+   "animone": "lavalanche",
+   "min": 80,
+   "max": 82,
+   "poids": 8,
+   "moment": "rare"
+  }
+ ],
+ "depart": [
+  12.0,
+  17.0
+ ],
+ "region": 3,
+ "meteo": "beau:100",
+ "promeneurs": [
+  "lavanou",
+  "pyrolezard",
+  "basaltin",
+  "cendrouille"
+ ]
+}

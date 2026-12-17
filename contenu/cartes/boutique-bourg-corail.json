@@ -1,0 +1,107 @@
+{
+ "nom": "Boutique de Bourg-Corail",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqqqqq",
+  "qqqqBqqq"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "etagere-pots",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "comptoir",
+   "x": 5,
+   "y": 2
+  }
+ ],
+ "decors": {
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Marchande Lagune",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#5a3220",
+   "habit": "#e3b23c",
+   "texte": [
+    "Bienvenue ! Tout arrive par bateau, mais tout est frais."
+   ],
+   "id": 1,
+   "vend": [
+    "hyper-bulle",
+    "super-soin",
+    "soin-max",
+    "remede-total",
+    "rappel-max",
+    "bulle-filet",
+    "bulle-pluie",
+    "bulle-givre",
+    "bulle-lumiere"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "bourg-corail",
+   "vx": 8,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dff6ff"
+}

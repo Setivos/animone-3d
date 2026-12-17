@@ -56,8 +56,7 @@ static int sacUtilisable(const char *id) { const char *t = jstr(objetDe(id), "ty
 static void evoAjouter(int qui, int vers); static int evoCible(const Mon *m, const char *objet); static int evoLancer(void);
 /* utiliser un objet de soin sur un Animone ; 0 (et un message) si ça ne sert à rien */
 static int sacUtiliser(const char *id, Mon *m) {
-    cJSON *o = objetDe(id); const char *t = jstr(o, "type", ""); int pv = (int)jnum(o, "pv", 0), tout = cJSON_IsTrue(cJSON_GetObjectItem(o, "soigne")) || pv <= 0;
-    char b[160]; int qui = (int)(m - P.equipe);
+    cJSON *o = objetDe(id); const char *t = jstr(o, "type", ""); char b[160]; int qui = (int)(m - P.equipe);
     if (!strcmp(t, "tenu")) {             /* le donner à tenir (il rend celui qu'il avait) */
         if (!strcmp(m->tenu, id)) { snprintf(MN.msg, sizeof MN.msg, "%s tient déjà %s.", m->surnom, objetNom(id)); MN.msgT = 2; return 0; }
         if (m->tenu[0]) { sacAjouter(m->tenu, 1); snprintf(b, sizeof b, "%s rend %s et prend %s.", m->surnom, objetNom(m->tenu), objetNom(id)); }
@@ -92,18 +91,7 @@ static int sacUtiliser(const char *id, Mon *m) {
         int v = evoCible(m, NULL); if (v >= 0) { evoAjouter(qui, v); MN.page = PG_AUCUNE; evoLancer(); }
         return 1;
     }
-    if (!strcmp(t, "rappel")) {
-        if (m->pv > 0) { snprintf(MN.msg, sizeof MN.msg, "%s n'est pas K.O.", m->surnom); MN.msgT = 2; return 0; }
-        m->pv = m->pvmax * (pv > 0 ? pv : 50) / 100; if (m->pv < 1) m->pv = 1; m->etat = 0;
-        snprintf(b, sizeof b, "%s se relève !", m->surnom);
-    } else {
-        if (m->pv <= 0) { snprintf(MN.msg, sizeof MN.msg, "%s est K.O. : il faut un objet qui relève.", m->surnom); MN.msgT = 2; return 0; }
-        if (m->pv >= m->pvmax && !(tout && m->etat)) { snprintf(MN.msg, sizeof MN.msg, "%s est déjà en pleine forme.", m->surnom); MN.msgT = 2; return 0; }
-        int avant = m->pv; m->pv = tout ? m->pvmax : m->pv + pv; if (m->pv > m->pvmax) m->pv = m->pvmax; if (tout) m->etat = 0;
-        snprintf(b, sizeof b, "%s récupère %d PV.", m->surnom, m->pv - avant);
-    }
-    sacAjouter(id, -1); snprintf(MN.msg, sizeof MN.msg, "%s", b); MN.msgT = 2.5f;
-    return 1;
+    { int r = soinAppliquer(id, m, b, sizeof b); snprintf(MN.msg, sizeof MN.msg, "%s", b); MN.msgT = r ? 2.5f : 2; if (r) sacAjouter(id, -1); return r; }      /* combat.h : les mêmes règles qu'en combat */
 }
 
 /* ---------------------------------------------------------------- ouvrir, fermer */
@@ -326,6 +314,9 @@ static void menusMaj(float dt) {
     if (MN.page == PG_CARTE) { carteMondeMaj(dt); return; }
     switch (MN.page) {
     case PG_BADGES:
+        if ((IN.lb || IN.rb) && NBADGES) {      /* la région suivante (les badges sont rangés par région) */
+            int d = IN.rb ? 1 : -1, i = MN.sel, r = BADGES[MN.sel].region; do i = (i + d + NBADGES) % NBADGES; while (BADGES[i].region == r && i != MN.sel);
+            r = BADGES[i].region; while (i > 0 && BADGES[i - 1].region == r) i--; MN.sel = i; }
         if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_BADGES); }
         return;
     case PG_EQUIPE:
@@ -357,7 +348,7 @@ static void menusMaj(float dt) {
         if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_SAC); return; }
         if (IN.a) {
             const char *id = sacId(MN.sel);
-            if (MN.sel == 0) { snprintf(MN.msg, sizeof MN.msg, "Les Bulles se lancent pendant un combat."); MN.msgT = 2; }
+            if (MN.sel == 0 || !strcmp(jstr(objetDe(id), "type", ""), "capture")) { snprintf(MN.msg, sizeof MN.msg, "Les Bulles se lancent pendant un combat."); MN.msgT = 2; }
             else if (!strcmp(jstr(objetDe(id), "type", ""), "repousse")) {     /* le Répulsif : plus de rencontres pendant N pas */
                 int n = (int)jnum(objetDe(id), "pas", 100); P.repousse = n > 0 ? n : 100; sacAjouter(id, -1);
                 snprintf(MN.msg, sizeof MN.msg, "Plus d'Animones sauvages pendant %d pas.", P.repousse); MN.msgT = 2.5f; }
@@ -465,7 +456,7 @@ static void menusDessiner(void) {
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             int i = MN.premier + k;
             if (MN.cible >= 0) { Mon *m = &P.equipe[i]; snprintf(b, sizeof b, "%d/%d PV", m->pv, m->pvmax); ligneListe(k, i == MN.sel, m->surnom, b); }
-            else { const char *id = sacId(i); snprintf(b, sizeof b, "x %d", sacCompte(id)); ligneListe(k, i == MN.sel, i == 0 ? "Bulles" : objetNom(id), b); }
+            else { const char *id = sacId(i); snprintf(b, sizeof b, "x %d", sacCompte(id)); ligneListe(k, i == MN.sel, i == 0 ? "Bulle" : objetNom(id), b); }
         }
         if (n <= 1 && MN.cible < 0) texte("Ton sac est presque vide : ouvre les coffres, cueille des baies, va en boutique !", lx, ly + 80 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
         { const char *id = sacId(MN.cible >= 0 ? MN.cible : MN.sel); cJSON *o = objetDe(id);

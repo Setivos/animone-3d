@@ -1,0 +1,288 @@
+{
+ "nom": "Arène de Ronceval",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "EEEEEEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEAEEEE",
+  "EEEEBEEEE"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "ronces",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "haie",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "fougere",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "ronces",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "haie",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "fougere",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "ronces",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "haie",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "fougere",
+   "x": 8,
+   "y": 9
+  }
+ ],
+ "decors": {
+  "colonne-int": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  },
+  "ronces": {
+   "bloque": 1
+  },
+  "buisson-fleuri": {},
+  "haie": {
+   "bloque": 1
+  },
+  "fougere": {},
+  "plante": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Championne Ortie",
+   "x": 4.0,
+   "y": 1.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#5a6a8a",
+   "dresseur": true,
+   "texte": [
+    "Les ronces protègent ce qu'on aime.",
+    "Je suis Ortie. Essaie donc de passer !"
+   ],
+   "equipe": "sylvaroi:54, arachnuit:55, sapinoble:56, bouquetine:57, tournesolar:58",
+   "argent": 0,
+   "vaincu": [
+    "Tu t'es frayé un chemin. Prends le Badge Ronce."
+   ],
+   "id": 1,
+   "drapeau": "badge-ronce",
+   "revanche": "pandarbre:65, tournesolar:66, sapinoble:67, arachnuit:68, roncedent:69, tortarbre:70",
+   "revancheSi": "r2-fin"
+  },
+  {
+   "nom": "Apprenti Zoé",
+   "x": 2.0,
+   "y": 7.0,
+   "cheveux": "#2f2f3a",
+   "habit": "#e3b23c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "brindisinistre:53, brindisinistre:54, arachnuit:54",
+   "argent": 2320,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 2,
+   "regard": "x+",
+   "vue": 2
+  },
+  {
+   "nom": "Apprentie Paul",
+   "x": 6.0,
+   "y": 4.0,
+   "cheveux": "#6b3b1f",
+   "habit": "#6a4c9c",
+   "dresseur": true,
+   "texte": [
+    "Pour défier le champion, il faut d'abord me battre !"
+   ],
+   "equipe": "arachnuit:54, roncedent:55, chardombre:55",
+   "argent": 2320,
+   "vaincu": [
+    "Le champion est au fond. Bonne chance !"
+   ],
+   "id": 3,
+   "regard": "x-",
+   "vue": 2
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2.0,
+   "y": 10.0,
+   "cheveux": "#8c3b24",
+   "habit": "#4f7d3c",
+   "texte": [
+    "Bienvenue à l'arène ! Ici, on se bat avec des Animones Feuille.",
+    "Un conseil : prends des Animones qui ont l'avantage sur ce type."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "ronceval",
+   "vx": 15,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e2efd6"
+}
