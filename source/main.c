@@ -71,7 +71,9 @@ static void mesuresDessiner(void) {
 
 /* l'écran pendant que le contenu arrive du NAS */
 static void nasEcran(int i, int n) {
-    SDL_Event e; while (SDL_PollEvent(&e)) {}
+    /* les événements comptent : SDL n'annonce la manette qu'une fois, au lancement (jetés, plus aucun bouton ne marchait ensuite) ;
+       les touches appuyées ici sont oubliées par entreesDebut à la première image du jeu */
+    SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e);
     SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H); glViewport(0, 0, ECR_L, ECR_H);
     glClearColor(0.5f, 0.7f, 0.9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     debut2D();
@@ -83,6 +85,22 @@ static void nasEcran(int i, int n) {
     rectR(x + 40 * ECH, y + 76 * ECH, (w - 80 * ECH) * (i + 1) / (n > 0 ? n : 1), 16 * ECH, 8 * ECH, C4(0x6aa84f, 1));
     fin2D(); SDL_GL_SwapWindow(WIN);
 }
+/* la manette annoncée pendant l'écran de mise à jour du contenu doit marcher ensuite à l'écran titre (une fausse manette de SDL) */
+static void autotestNasManette(void) {
+#if !defined(__SWITCH__) && !defined(__ANDROID__) && SDL_VERSION_ATLEAST(2, 0, 14)
+    SDL_Event e; while (SDL_PollEvent(&e)) {}
+    if (MANETTE) { SDL_GameControllerClose(MANETTE); MANETTE = NULL; }
+    int d = SDL_JoystickAttachVirtual(SDL_JOYSTICK_TYPE_GAMECONTROLLER, SDL_CONTROLLER_AXIS_MAX, SDL_CONTROLLER_BUTTON_MAX, 0);
+    if (d < 0) { SDL_Log("[test] pas de fausse manette ici (%s) : essai passé", SDL_GetError()); return; }
+    SDL_Joystick *j = SDL_JoystickOpen(d);
+    nasEcran(0, 2); nasEcran(1, 2);
+    verifier(MANETTE != NULL, "la manette annoncée pendant la mise à jour du contenu est prise");
+    SDL_JoystickSetVirtualButton(j, SDL_CONTROLLER_BUTTON_A, 1);
+    entreesDebut(); while (SDL_PollEvent(&e)) entreesEvenement(&e);
+    verifier(IN.a, "après la mise à jour du contenu, le bouton A valide");
+    entreesDebut(); SDL_JoystickClose(j);
+#endif
+}
 /* tools/test_pc.sh nas : le contenu vient d'un serveur local (ANIMONE3D_NAS), puis le jeu le retrouve sans serveur */
 static int autotestNas(const char *test) {
     int horsLigne = !strcmp(test, "nas-hors-ligne");
@@ -90,6 +108,7 @@ static int autotestNas(const char *test) {
     const char *t0 = cJSON_GetStringValue(cJSON_GetArrayItem(tx, 0));
     int change = t0 && strstr(t0, "(depuis le NAS)") != NULL;
     if (!horsLigne) {
+        autotestNasManette();
         verifier(NAS.etat == NAS_A_JOUR && NAS.telecharges == NAS.fichiers && NAS.fichiers > 20, "tout le contenu est téléchargé depuis le NAS");
         verifier(change, "le jeu lit le contenu du NAS (jeu.json changé sur le serveur)");
         verifier(NESP >= 5 && espece(0)->modele.mesh.n > 0, "les Animones et leurs modèles 3D viennent du NAS");

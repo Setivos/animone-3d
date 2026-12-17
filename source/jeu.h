@@ -23,7 +23,9 @@ typedef struct {
     int car, vict, nee, ami5; char lieu[40], rub[130];
 } Mon;
 enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
-#define MAX_DRAP 400
+#define MAX_DRAP 5000                       /* comme Animone 2D : une partie avancée en a des centaines (et les sauvegardes converties de la 2D) */
+#define DRAP_LONG 64
+#define MAX_SAC 400
 #define MAX_RESERVE 600
 #define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
@@ -37,8 +39,8 @@ typedef struct {
     int vus[MAX_ESP], attrapes[MAX_ESP];
     int combats, victoires;
     int argent;
-    char drap[MAX_DRAP][48]; int ndrap;          /* les drapeaux : ce que le joueur a fait (histoire.h) */
-    struct { char id[32]; int n; } sac[64]; int nsac;   /* le sac : les objets reçus (récompenses, quêtes) */
+    char drap[MAX_DRAP][DRAP_LONG]; int ndrap; unsigned drapVer;          /* les drapeaux : ce que le joueur a fait (histoire.h) */
+    struct { char id[32]; int n; } sac[MAX_SAC]; int nsac;   /* le sac : les objets reçus (récompenses, quêtes) */
     int repousse;                                /* les pas qui restent sans rencontre (Répulsif) */
     /* la vie au village (vie.h, comme Animone 2D) */
     Mon reserve[MAX_RESERVE]; int nres;          /* la réserve : les Animones attrapés quand l'équipe est pleine */
@@ -80,18 +82,37 @@ typedef struct {
 static Partie P;
 
 /* ---- les drapeaux (les mêmes noms qu'Animone 2D : « badge-vague », « quete:<id> », « dresseur:<carte>:<id> »…) ---- */
-static int aDrap(const char *d) { for (int i = 0; i < P.ndrap; i++) if (!strcmp(P.drap[i], d)) return 1; return 0; }
+/* une table de hachage (comme Animone 2D) : chaque objet d'une carte demande ses drapeaux à chaque image. Elle est refaite quand la liste
+   change : P.drapVer (copié avec la partie) et P.ndrap disent si elle est à jour. */
+#define DRAP_HACHE 16384
+static short DRAPH[DRAP_HACHE]; static unsigned DRAPH_VER, DRAP_COMPTE; static int DRAPH_N = -1;
+static unsigned drapHache(const char *s) { unsigned h = 2166136261u; while (*s) { h ^= (unsigned char)*s++; h *= 16777619u; } return h & (DRAP_HACHE - 1); }
+static void drapRanger(int i) { unsigned k = drapHache(P.drap[i]); while (DRAPH[k] >= 0) k = (k + 1) & (DRAP_HACHE - 1); DRAPH[k] = (short)i; }
+static void drapChange(void) { P.drapVer = ++DRAP_COMPTE; }       /* après tout changement de la liste fait sans ajouterDrap */
+static int aDrap(const char *d) {
+    if (DRAPH_N != P.ndrap || DRAPH_VER != P.drapVer) {
+        if (!P.drapVer) drapChange();
+        memset(DRAPH, 0xff, sizeof DRAPH); for (int i = 0; i < P.ndrap; i++) drapRanger(i);
+        DRAPH_N = P.ndrap; DRAPH_VER = P.drapVer; }
+    for (unsigned k = drapHache(d); DRAPH[k] >= 0; k = (k + 1) & (DRAP_HACHE - 1)) if (!strcmp(P.drap[DRAPH[k]], d)) return 1;
+    return 0;
+}
+static void ajouterDrap(const char *d) {        /* tout court : sans ruban, sans son */
+    char b[DRAP_LONG]; snprintf(b, sizeof b, "%s", d);
+    if (!b[0] || aDrap(b) || P.ndrap >= MAX_DRAP) return;
+    memcpy(P.drap[P.ndrap], b, sizeof b); drapRanger(P.ndrap++); DRAPH_N = P.ndrap; drapChange(); DRAPH_VER = P.drapVer;
+}
 static void badgesCompter(const char *d);    /* histoire.h : « badges-r<région>-<n> » */
 static void rubansDrapeau(const char *d);      /* vivant.h */
 static void sonDrapeau(const char *d);         /* sons3d.h */
 static void poserDrap(const char *d) {
     if (!d[0] || aDrap(d) || P.ndrap >= MAX_DRAP) return;
-    snprintf(P.drap[P.ndrap++], 48, "%s", d);
+    ajouterDrap(d);
     if (!strncmp(d, "badge-", 6)) badgesCompter(d);
     rubansDrapeau(d);                     /* un ruban pour l'équipe (vivant.h) */
     sonDrapeau(d);                        /* quête finie, médaille, coffre… : son bruitage (sons3d.h) */
 }
-static void oterDrap(const char *d) { for (int i = 0; i < P.ndrap; i++) if (!strcmp(P.drap[i], d)) { memmove(P.drap[i], P.drap[i + 1], (size_t)(P.ndrap - i - 1) * 48); P.ndrap--; return; } }
+static void oterDrap(const char *d) { for (int i = 0; i < P.ndrap; i++) if (!strcmp(P.drap[i], d)) { memmove(P.drap[i], P.drap[i + 1], (size_t)(P.ndrap - i - 1) * DRAP_LONG); P.ndrap--; drapChange(); return; } }
 /* une condition d'Animone 2D : « a & b | c », « !a » (« | » : l'une ou l'autre ; « & » : toutes) ; vide = vraie */
 static int condition(const char *s) {
     if (!s || !s[0]) return 1;
@@ -117,7 +138,7 @@ static int sacCompte(const char *id) { if (strstr(id, "bulle")) return P.bulles;
 static void sacAjouter(const char *id, int n) {
     if (strstr(id, "bulle")) { P.bulles += n; if (P.bulles < 0) P.bulles = 0; return; }   /* toutes les Bulles comptent comme des Bulles (une seule sorte pour l'instant) */
     for (int i = 0; i < P.nsac; i++) if (!strcmp(P.sac[i].id, id)) { P.sac[i].n += n; if (P.sac[i].n <= 0) { P.sac[i] = P.sac[--P.nsac]; } return; }
-    if (n > 0 && P.nsac < 64) { snprintf(P.sac[P.nsac].id, 32, "%s", id); P.sac[P.nsac++].n = n; }
+    if (n > 0 && P.nsac < MAX_SAC) { snprintf(P.sac[P.nsac].id, 32, "%s", id); P.sac[P.nsac++].n = n; }
 }
 
 /* l'amitié grandit (deux fois plus vite avec le talent Affectueux ou le Nœud Tendresse) ; 255 au plus */
@@ -283,8 +304,8 @@ static int chargerTexte(const char *t) {
     P.tourGraine = (unsigned)jnum(j, "tourGraine", 0); P.tourMax = (int)jnum(j, "tourMax", 0); P.tourPalier = (int)jnum(j, "tourPalier", P.tourMax > 5 ? (P.tourMax - 1) / 5 * 5 : 0);
     P.argent = (int)jnum(j, "argent", 0); P.repousse = (int)jnum(j, "repousse", 0);
     cJSON *o;
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "drapeaux")) if (cJSON_IsString(o) && P.ndrap < MAX_DRAP) snprintf(P.drap[P.ndrap++], 48, "%s", o->valuestring);
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "sac")) if (cJSON_IsNumber(o) && o->string && P.nsac < 64) { snprintf(P.sac[P.nsac].id, 32, "%s", o->string); P.sac[P.nsac++].n = (int)o->valuedouble; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "drapeaux")) if (cJSON_IsString(o)) ajouterDrap(o->valuestring);
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "sac")) if (cJSON_IsNumber(o) && o->string && P.nsac < MAX_SAC) { snprintf(P.sac[P.nsac].id, 32, "%s", o->string); P.sac[P.nsac++].n = (int)o->valuedouble; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) if (P.n < 6 && monDeJSON(o, &P.equipe[P.n], 0)) P.n++;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "vus")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.vus[e] = 1; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "attrapes")) { int e = espIdx(o->valuestring ? o->valuestring : ""); if (e >= 0) P.attrapes[e] = 1; }

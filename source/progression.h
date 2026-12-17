@@ -113,7 +113,7 @@ static void ngConfirme(int c) {
     for (int i = 0; i < a->n && a->nres < MAX_RESERVE; i++) { Mon m = a->equipe[i]; m.ranch = 0; a->reserve[a->nres++] = m; }   /* l'équipe va dans la réserve */
     a->n = 0;
     int n = 0; for (int i = 0; i < a->ndrap; i++) if (ngGarde(a->drap[i])) { if (n != i) memcpy(a->drap[n], a->drap[i], sizeof a->drap[0]); n++; }
-    a->ndrap = n;
+    a->ndrap = n; a->drapVer = ++DRAP_COMPTE;
     a->argent = a->argent * (PRG.ngArgent < 0 ? 0 : PRG.ngArgent > 100 ? 100 : PRG.ngArgent) / 100;
     a->nmis = a->nmisS = a->misJour = a->misSem = 0; a->tourGraine = 0;
     ngEnCours = 1; MN.page = PG_AUCUNE;

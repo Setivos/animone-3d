@@ -87,7 +87,7 @@ function chercheAller(x) {
   chercheFermer();
   const h = x.o + (x.id ? '/' + encodeURIComponent(x.id) : '');
   if (x.o === ongletCourant) {
-    if (aChanger().length && !confirm('Des changements ne sont pas enregistrés. Les oublier ?')) return;
+    if ((aChanger().length || ficheChangee()) && !confirm('Des changements ne sont pas enregistrés. Les oublier ?')) return;
     for (const c in OUVERTS) OUVERTS[c].change = false;
     history.replaceState(null, '', '#' + h); onglet(x.o);
   } else location.hash = h;

@@ -91,8 +91,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   pages dans `serveur/atelier3d/` (copiées par build.yml), même mot de passe que `/admin`. `/api/admin/atelier/*` de serveur3d.py :
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
   (listes proposées), `carte_nouvelle`, `animone_nouveau` ; `/api/admin/atelier/direct` (`atelier_direct`) : parties, courrier, Maître du jeu
-  (météo, événement), codes trésor, tournoi. `formulaire.js` fait un formulaire de n'importe quel JSON (`pageListe`, `pageFichier`) ;
-  onglets à part : `animones.js`, `cartes.js` (pinceaux ; vue 3D `carte3d.js` par défaut, demande de steve 2026-12-14, ou vue de dessus),
+  (météo, événement), codes trésor, tournoi. `formulaire.js` fait un formulaire de n'importe quel JSON (`pageListe`, `pageFichier`, pour « Tous les fichiers JSON ») ;
+  onglets à part : `cartes.js` (pinceaux ; vue 3D `carte3d.js` par défaut, demande de steve 2026-12-14, ou vue de dessus),
   `direct.js`. `serveur/formes3d.js` (maths + `formesTriangles`) sert à l'admin et à l'atelier.
   Hauteurs des cartes : `hauteurNiv` (carte.h) = 30 cm par chiffre au-dessus de 1, jusqu'à 9 ; `carte3d.js` a la même formule.
   Éditeur de cartes (steve, 2026-12-14) : `"angle"` (degrés) des décors, maisons, habitants (`DECOR_ANGLE` de decors.h pendant
@@ -110,6 +110,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Historique, Tests, Thème), `monde.js`, `calendrier.js`, `schema.js`, `equilibre.js`, `sons.js` ; serveur : `atelier_tout`, `contenu_verifier`
   (+ `atelier_corriger`), `atelier_afaire`, `atelier_historiques`, `atelier_sons` (`BRUITAGES` / `EMPLACEMENTS_MUSIQUE` = `SONS_NOMS` / `MOM` d'audio.h).
   Chaque page a sa zone (`onglet` de commun.js) ; `#onglet/<id>` choisit la fiche (`pageListe`). Essai : `python3 tools/test_atelier.py`.
+- Pages du contenu de l'atelier, celles d'Animone 2D (steve, 2026-12-17) : `serveur/atelier3d/fiches*.js` (objet commun `D2` de fiches.js : `page(nom, fichiers, f)`,
+  `listeFiche`, `pageReglages`, `D` = tout le contenu) et `fiches.py` (`f_<quoi>` → `/api/admin/atelier/fiches/<quoi>` ; `_ecrire` garde les champs inconnus de la page :
+  un champ facultatif qu'une page gère se déclare dans `GARDER`). Enregistrer une page sans rien changer ne doit rien changer au fichier (tools/test_atelier.py). Les villes pas encore en 3D restent dans les choix (`absente`).
+- Partie d'Animone 2D → 3D (steve, 2026-12-17) : `serveur/atelier3d/convertir2d.py` (`convertir`, `FORMES`, `DRAPEAUX`), atelier → Parties (`import2d` de direct.js, `atelier_import2d` de
+  serveur3d.py) ; un nouveau champ de la sauvegarde (jeu.h, vie.h…) s'y ajoute. Drapeaux : `MAX_DRAP` 5000, table de hachage (`ajouterDrap`, `drapChange` après un changement direct de `P.drap`). Étape 75, `tools/sauvegarde2d_essai.py`.
 - En ligne (zone 1, étape 3) : `source/en_ligne.h` (un fil réseau, `httpRequete` en POST dans plat.h, `httpPost` côté Java) et
   `/api/jeu/*` de serveur3d.py (parties dans `donnees/parties/` sur le NAS, jamais dans le dépôt ; `ANIMONE3D_DONNEES`).
   `sauvegarder()` envoie au NAS quand `EN_LIGNE`. Scénario `tools/test_pc.sh enligne` (faux joueur `tools/faux_joueur.py`, et une

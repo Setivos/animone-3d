@@ -136,7 +136,7 @@ static void tourEntree(void) {
 /* une nouvelle montée : une autre tour, et les coffres et gardiens de la visite d'avant sont oubliés */
 static void tourNouvelleVisite(void) {
     P.tourGraine = (unsigned)time(NULL) ^ (unsigned)rand();
-    for (int i = 0; i < P.ndrap; ) if (strstr(P.drap[i], ":tour-etage-")) { memmove(P.drap[i], P.drap[i + 1], (size_t)(P.ndrap - i - 1) * sizeof P.drap[0]); P.ndrap--; } else i++;
+    for (int i = 0; i < P.ndrap; ) if (strstr(P.drap[i], ":tour-etage-")) { memmove(P.drap[i], P.drap[i + 1], (size_t)(P.ndrap - i - 1) * sizeof P.drap[0]); P.ndrap--; drapChange(); } else i++;
 }
 /* monde.h, mondeEntrer : avant de lire la carte (de l'entrée vers un étage : une nouvelle montée) et après */
 static void tourAvantCarte(const char *carte) {

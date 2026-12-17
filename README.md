@@ -476,6 +476,19 @@ chaque dresseur), le **Thème** des menus (`theme.json`), les **Sons** (musiques
 .wav par le navigateur), l'**Historique des fichiers** (et le journal du serveur) et la page **Tests**. Pages :
 `serveur/atelier3d/outils.js`, `monde.js`, `calendrier.js`, `schema.js`, `equilibre.js`, `sons.js` ; serveur :
 `/api/admin/atelier/tout|verifier|afaire|historiques|sons` (`contenu_verifier`, `atelier_tout`… de serveur3d.py).
+Les **pages du contenu** ont le même contenu que dans l'atelier d'Animone 2D (demande de steve, 2026-12-17) : Animones, attaques,
+types et table des forces, objets, boutiques, quêtes par étapes, badges, tutoriels, guide, départ et difficulté, village, ranch,
+jardin, compétences et recettes, minage, collections, maison, couleurs, mini-jeux, duel (avec la fabrique d'éditions), fêtes,
+missions, médailles, raid, saison, monde vivant. Écrites dans `fiches.js`, `fiches_aventure.js`, `fiches_village.js`,
+`fiches_duel.js`, `fiches_vivant.js` ; enregistrées par `serveur/atelier3d/fiches.py` (`/api/admin/atelier/fiches/<quoi>`), qui garde
+les champs que la page ne montre pas. « Versions » et « Tout le fichier » restent en haut de chaque page.
+
+**Importer une partie d'Animone 2D** (Atelier → Parties ; demande de steve, 2026-12-17) : depuis le NAS d'Animone 2D (son adresse, la
+partie, son code) ou depuis un fichier (`switch/animone/sauvegarde.json` de la carte SD, ou `donnees/parties/<id>.json` de son NAS).
+L'atelier montre ce qui est repris, puis crée la partie en ligne dans Animone 3D, ou donne le fichier à poser dans
+`switch/animone3d/sauvegarde.json` pour jouer en solo. La partie 2D n'est pas changée. En ligne de commande :
+`python3 serveur/atelier3d/convertir2d.py <sauvegarde 2D> <sauvegarde 3D>`. Pas repris : les vitesses de texte et les touches, les
+formes régionales, les sortes de Bulles (une seule en 3D), les missions en cours ; une carte pas encore en 3D : réveil au dernier lit.
 Essai : `python3 tools/test_atelier.py` (doit finir par « 0 erreur(s) »). Pas repris : l'atelier d'images, les tuiles,
 le générateur d'Animones 2D (la 3D a ses éditeurs de modèles sur la page d'admin), les comptes et la publication (l'atelier 3D
 écrit directement sur le NAS), le talkie-walkie (retiré).

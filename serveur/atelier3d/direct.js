@@ -17,6 +17,7 @@ PAGES.parties = async z => {
     el('td', {}, p.equipe.map(m => (m.surnom || nomAnimone(m.animone)) + ' ' + m.niveau).join(', ')),
     el('td', {}, p.badges), el('td', {}, p.argent), el('td', {}, quandTxt(p.vu)),
     el('td', {}, el('button', {class: 'b gris petit', onclick: () => partieOuvrir(p)}, 'Ouvrir'))));
+  z.append(el('div', {class: 'outils'}, el('button', {class: 'b', onclick: () => import2d(z)}, '⬇ Importer une partie d\'Animone 2D')));
   if (!r.parties.length) t.append(el('tr', {}, el('td', {class: 'aide', colspan: 7}, 'Pas encore de partie en ligne.')));
   const de = el('input', {type: 'text', value: 'La Poste'}), texte = el('textarea', {rows: 3}), obj = el('input', {type: 'text', placeholder: 'super-bulle:3, baie-douce:5', list: 'dl-objets'}), arg = el('input', {type: 'number', value: 0});
   z.append(el('div', {class: 'carte'}, t), el('div', {class: 'carte'}, el('h2', {}, 'Envoyer une lettre (avec des cadeaux)'),
@@ -39,6 +40,44 @@ PAGES.parties = async z => {
       el('div', {class: 'carte'}, el('h2', {}, 'Son courrier'), p.courrier.length ? el('div', {}, ...p.courrier.slice().reverse().map(m => el('p', {}, el('b', {}, m.de || 'La Poste'), ' (' + quandTxt(m.t) + ') : ' + (m.texte || '') + (m.objets ? ' [' + objetsTxt(m.objets) + ']' : '') + (m.argent ? ' + ' + m.argent + ' pièces' : '')))) : el('p', {class: 'aide'}, 'Rien.')));
   }
 };
+
+// ---------------------------------------------------------------- une partie d'Animone 2D -> Animone 3D (demande de steve, 2026-12-17 ; convertir2d.py)
+function import2d(z) {
+  z.innerHTML = ''; let source = null;
+  const bilan = el('div'), liste = el('div');
+  const adr = el('input', {type: 'text', placeholder: '192.168.1.20:8095', value: lsLire('atelier3d_nas2d', '')});
+  const voir = async s => {
+    bilan.innerHTML = ''; bilan.append(el('p', {class: 'aide'}, 'Conversion…'));
+    let x; try { x = await api('atelier/import2d/voir', s); } catch (e) { bilan.innerHTML = ''; dire(e.message, false); return; }
+    source = s; bilan.innerHTML = '';
+    const b = x.bilan.bilan, nom = el('input', {type: 'text', value: x.nom, maxlength: 16}), code = el('input', {type: 'text', value: s.code || '', maxlength: 4, inputmode: 'numeric', placeholder: '4 chiffres'});
+    const lignes = [['Équipe', b.equipe.join(', ')], ['Réserve', b.reserve + ' Animones'], ['Attrapés', b.attrapes], ['Badges', b.badges], ['Quêtes finies', b.quetes], ['Argent', b.argent],
+      ['Bulles', b.bulles + ' (une seule sorte en 3D)'], ['Sac', b.objets + ' sortes d\'objets'], ['Cartes du Duel', b.cartesDuel], ['Meubles posés', b.meubles], ['Se réveille à', b.carte]];
+    bilan.append(el('div', {class: 'carte'}, el('h2', {}, 'La partie de ' + x.nom), el('table', {class: 't'}, ...lignes.map(([k, v]) => el('tr', {}, el('td', {}, el('b', {}, k)), el('td', {}, v)))),
+      ...x.bilan.notes.map(n => el('p', {class: 'aide'}, 'ℹ ' + n)), ...x.bilan.perdus.map(n => el('p', {class: 'err'}, 'Pas repris : ' + n)),
+      el('h2', {style: 'margin-top:1em'}, 'La jouer dans Animone 3D'),
+      el('p', {class: 'aide'}, 'En ligne : la partie est créée sur ce NAS ; dans le jeu, « Jouer en ligne », son nom, son code. En solo : le fichier remplace switch/animone3d/sauvegarde.json sur la carte SD (dossier de données d\'Animone 3D).'),
+      champ1('Nom', nom), champ1('Code', code),
+      el('div', {class: 'outils'}, el('button', {class: 'b', onclick: async () => {
+        try { const c = await api('atelier/import2d/creer', Object.assign({}, source, {nom: nom.value, nouveau_code: code.value})); dire('Partie de ' + c.nom + ' créée dans Animone 3D.', true); onglet('parties'); } catch (e) { dire(e.message, false); } }}, 'Créer la partie en ligne'),
+        el('button', {class: 'b gris', onclick: () => { const a = el('a', {href: URL.createObjectURL(new Blob([JSON.stringify(x.partie)], {type: 'application/json'})), download: 'sauvegarde.json'}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }}, 'Télécharger pour jouer en solo'))));
+  };
+  z.append(el('div', {class: 'outils'}, el('button', {class: 'b gris petit', onclick: () => onglet('parties')}, '← Toutes les parties'), el('h2', {class: 'titre', style: 'margin:0'}, 'Importer une partie d\'Animone 2D')),
+    el('p', {class: 'aide'}, 'Équipe, réserve, sac, Animopédia, quêtes, badges, dresseurs battus, jardin, maison, cartes du Duel… La partie d\'Animone 2D n\'est pas changée.'),
+    el('div', {class: 'carte'}, el('h2', {}, 'Depuis le NAS d\'Animone 2D'), champ1('Adresse du serveur 2D', adr),
+      el('div', {class: 'outils'}, el('button', {class: 'b gris', onclick: async () => {
+        liste.innerHTML = ''; let l; try { l = (await api('atelier/import2d/liste', {adresse: adr.value})).parties; } catch (e) { dire(e.message, false); return; }
+        lsEcrire('atelier3d_nas2d', adr.value);
+        const t = el('table', {class: 't'});
+        for (const p of l) { const code = el('input', {type: 'text', maxlength: 4, inputmode: 'numeric', placeholder: 'son code', style: 'width:6em'});
+          t.append(el('tr', {}, el('td', {}, el('b', {}, p.nom), p.enligne ? el('div', {class: 'err'}, 'joue en ce moment : le convertir le déconnecterait') : ''), el('td', {}, p.resume), el('td', {}, code, ' ',
+            el('button', {class: 'b petit', disabled: p.enligne, onclick: () => voir({adresse: adr.value, id: p.id, code: code.value})}, 'Convertir')))); }
+        if (!l.length) t.append(el('tr', {}, el('td', {class: 'aide'}, 'Aucune partie sur ce NAS.')));
+        liste.append(t); }}, 'Voir ses parties')), liste),
+    el('div', {class: 'carte'}, el('h2', {}, 'Depuis un fichier'), el('p', {class: 'aide'}, 'sauvegarde.json ou profil-….json du dossier switch/animone de la carte SD, ou donnees/parties/….json de son NAS.'),
+      el('input', {type: 'file', accept: '.json,application/json', onchange: async e => { const f = e.target.files[0]; if (f) voir({texte: await f.text()}); }})),
+    bilan);
+}
 
 // ---------------------------------------------------------------- la santé du jeu
 PAGES.sante = async z => {

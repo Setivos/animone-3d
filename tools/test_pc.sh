@@ -108,4 +108,6 @@ cp tools/essais/telecharge-admin.glb /tmp/animone3d/donnees/nas/decors3d/
 mkdir -p /tmp/animone3d/donnees/nas/animones3d && cp tools/essais/animone-blender.glb /tmp/animone3d/donnees/nas/animones3d/essai-blender.glb
 # une image peinte et un .glb peint (étape 73 : la peinture des modèles)
 python3 tools/peinture_essai.py /tmp/animone3d/donnees/nas
+# une partie d'Animone 2D convertie (serveur/atelier3d/convertir2d.py), chargée à l'étape 75
+python3 tools/sauvegarde2d_essai.py /tmp/animone3d/partie-2d.json /tmp/animone3d/donnees/partie-convertie.json > /dev/null
 lancer

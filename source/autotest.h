@@ -2059,6 +2059,27 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 2) { P = garde; cJSON_Delete(MEUBLES_J); MEUBLES_J = NULL; MEUBLES_LU = 0; cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; NMEUB = 0;
             heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 75: { /* une partie d'Animone 2D convertie (convertir2d.py, demande de steve, 2026-12-17) ; préparée par test_pc.sh : tools/sauvegarde2d_essai.py */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; char *t = lireDonnee("partie-convertie.json");
+            int ok = t && chargerTexte(t); free(t);
+            verifier(ok && P.n == 2 && P.nres == 3 && P.argent == 4321 && P.bulles == 7, "partie 2D convertie : l'équipe, la réserve, les pièces, les Bulles");
+            Mon *m = &P.equipe[0];
+            verifier(ok && !strcmp(ESP[m->esp].id, "trefflin") && m->niv == 22 && m->brillant && !strcmp(m->surnom, "Feuillu") && !strcmp(m->tenu, "bandeau-force") && m->natt == 2 && m->vict == 12
+                     && P.equipe[1].pv == 0 && P.equipe[1].etat == ET_POISON && !strcmp(P.equipe[1].surnom, ESP[P.equipe[1].esp].nom), "ses Animones : niveau, brillant, surnom, objet tenu, attaques, carnet, état");
+            verifier(ok && P.reserve[0].ranch == 1 && P.reserve[1].ranch == 2 && P.reserve[2].teinte == 0x5fa8d9, "la réserve : le ranch, l'enclos, les couleurs");
+            verifier(ok && P.ndrap > 1400 && P.nsac == 90 && aDrap("badge-feuille") && aDrap("quete:farine-margot:finie") && aDrap("coffre:bois-des-champignons:11") && aDrap("tenue:kimono")
+                     && !aDrap("cueilli:route-1:5:2026-12-16"), "plus de 1400 drapeaux et 90 objets (une partie avancée tient dans la sauvegarde)");
+            verifier(ok && P.npension == 1 && P.noeufs == 1 && P.nmeubles == 1 && P.njardin == 1 && P.champs == 8 && P.tourPalier == 10 && cptVal("miner") == 7 && P.misReussies == 14 && P.ncartes == 1 && P.cartes[0].b == 1,
+                     "la pension, les œufs, la maison, le jardin, la tour, les compteurs, les cartes du Duel");
+            char lk[600]; lookTexte(&P.look, lk, sizeof lk); verifier(strstr(lk, "haut:robe-volants:ffb347") && strstr(lk, "cheveux:couettes:d9a441"), "l'apparence du héros");
+            int nd = P.ndrap; char *t2 = sauvegardeTexte(); ok = chargerTexte(t2); free(t2); verifier(ok && P.ndrap == nd && P.nsac == 90, "sauvegardée puis relue par le jeu : rien ne se perd");
+            oterDrap("badge-feuille"); verifier(!aDrap("badge-feuille") && aDrap("visite:route-1"), "un drapeau retiré ne se retrouve plus");
+            P.look.taille = 100; C.id[0] = 0; mondeEntrer(P.carte, P.x, P.z); M.infoT = 0; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > 1.f) { capture("81-partie-2d"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { P = garde; verifier(aDrap("badge-flocon"), "la partie du scénario est revenue"); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

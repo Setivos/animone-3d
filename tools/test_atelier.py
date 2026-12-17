@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Essai des pages de l'atelier 3D reprises d'Animone 2D (serveur3d.py : atelier/tout, verifier, afaire, historiques, sons).
+"""Essai des pages de l'atelier 3D reprises d'Animone 2D (serveur3d.py : atelier/tout, verifier, afaire, historiques, sons ; fiches.py ; convertir2d.py).
 
     python3 tools/test_atelier.py
 
@@ -91,7 +91,38 @@ def main():
                 verif(len(lu['formes']) == len(x['formes']) and [s['pos'] for s in lu['formes']] == [s['pos'] for s in x['formes']], 'Studio IA : décor inventé créé (%s)' % x['id'])
         else:
             print('(Node absent : tools/test_studio.js pas lancé)')
-        for f in ('index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js'):
+        # les pages reprises d'Animone 2D (fiches.py) : enregistrer sans rien changer ne change rien
+        lit = lambda c: api('atelier/lire', {'chemin': c})['donnees']
+        D = api('atelier/fiches/tout')
+        verif(len(D['creatures']) > 400 and len(D['tenues']) > 20 and len(D['cartes']) > 50, 'fiches/tout')
+        for cid in ('pyrenard', D['creatures'][-1]['id'], next(c['id'] for c in D['creatures'] if (c.get('evolution') or {}).get('objet'))):
+            av = lit('animones/%s.json' % cid); api('atelier/fiches/animone', {'animone': next(c for c in D['creatures'] if c['id'] == cid)})
+            verif(lit('animones/%s.json' % cid) == av, 'fiche inchangée : animone %s (modèle 3D gardé)' % cid)
+        av = lit('attaques.json'); a = next(x for x in av if x['id'] == 'souffle-glace'); api('atelier/fiches/attaque', {'attaque': a})
+        verif(lit('attaques.json') == av, 'fiche inchangée : attaque (la chance des crans gardée)')
+        av = lit('objets.json')
+        for o in [next(x for x in av['objets'] if x['type'] == t) for t in sorted({x['type'] for x in av['objets']})]:
+            api('atelier/fiches/objet', {'objet': o})
+        verif(lit('objets.json') == av, 'fiches inchangées : un objet de chaque sorte')
+        b = lit('boutiques.json'); c = json.loads(json.dumps(b)); c['exploits']['objets'] = [x.strip() for x in c['exploits']['objets'].split(',')]
+        api('atelier/fiches/reglages', {'fichier': 'boutiques.json', 'donnees': c})
+        verif(lit('boutiques.json')['exploits']['objets'] == b['exploits']['objets'], 'boutiques : les listes restent du texte (lues ainsi par le jeu)')
+        for q, d in (('animone', {'animone': {'id': 'pyrenard', 'types': []}}), ('supprimer', {'quoi': 'animone', 'id': 'trefflin'}), ('inconnu', {}), ('attaque', {'attaque': 'x'})):
+            verif(bool(api('atelier/fiches/' + q, d).get('erreur')), 'fiches : refusé (%s)' % q)
+        # une partie d'Animone 2D -> 3D (convertir2d.py)
+        sys.path.insert(0, os.path.join(DEPOT, 'tools')); import sauvegarde2d_essai
+        s2 = sauvegarde2d_essai.sauvegarde()
+        r = api('atelier/import2d/voir', {'texte': json.dumps({'nom': 'Lea', 'sauvegarde': json.dumps(s2)})})
+        verif(r['nom'] == 'Lea' and r['bilan']['bilan']['badges'] == 1 and len(r['partie']['equipe']) == 2, 'import 2D : le bilan (fichier du NAS d\'Animone 2D)')
+        r = api('atelier/import2d/creer', {'texte': json.dumps(s2), 'nom': 'Lea', 'nouveau_code': '1234'})
+        j = json.loads(op.open(urllib.request.Request(base + '/api/jeu/ouvrir', data=json.dumps({'id': r['id'], 'code': '1234'}).encode(), method='POST')).read().decode('utf-8'))
+        verif(j['nom'] == 'Lea' and j['partie']['argent'] == 4321 and len(j['partie']['sac']) == 90, 'import 2D : la partie s\'ouvre dans Animone 3D avec son code')
+        for t, quoi in (('{"equipe": [{"animone": "trefflin"}]}', 'déjà en 3D'), ('pas du json', 'illisible'), (json.dumps(s2), 'nom déjà pris')):
+            try:
+                api('atelier/import2d/creer', {'texte': t, 'nom': 'Lea', 'nouveau_code': '1234'}); verif(False, 'import 2D refusé : ' + quoi)
+            except urllib.error.HTTPError:
+                verif(True, 'import 2D refusé : ' + quoi)
+        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

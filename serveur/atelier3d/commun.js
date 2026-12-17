@@ -50,9 +50,12 @@ async function ouvrir(chemin) {
 }
 function changer(chemin) { if (OUVERTS[chemin]) OUVERTS[chemin].change = true; majEtat(); }
 const aChanger = () => Object.keys(OUVERTS).filter(c => OUVERTS[c].change);
-function majEtat() { const n = aChanger().length; $('enregistrer').disabled = !n; $('etat_page').textContent = n ? 'Pas encore enregistré : ' + aChanger().join(', ') : ''; }
+const ficheChangee = () => typeof D2 !== 'undefined' && D2.change;      // une page de fiches*.js a des changements
+function majEtat() { const n = aChanger().length, f = ficheChangee(); $('enregistrer').disabled = !n && !f;
+  $('etat_page').textContent = n ? 'Pas encore enregistré : ' + aChanger().join(', ') : f ? 'Pas encore enregistré' : ''; }
 let avantEnregistrer = null;     // une page peut tout vérifier avant (renvoie un message d'erreur ou rien)
 async function enregistrer() {
+  if (ficheChangee() && !aChanger().length) return D2.enregistrerPage();
   if (avantEnregistrer) { const e = avantEnregistrer(); if (e) { dire(e, false); return false; } }
   for (const c of aChanger()) {
     try { const r = await api('atelier/ecrire', {chemin: c, donnees: OUVERTS[c].donnees, version: OUVERTS[c].version});
@@ -70,8 +73,11 @@ const PAGES = {};      // nom -> async function(zone)
 let ongletCourant = '';
 async function onglet(nom) {
   nom = String(nom || '').split('/')[0]; if (!PAGES[nom]) nom = 'accueil';
-  if (aChanger().length && nom !== ongletCourant && !confirm('Des changements ne sont pas enregistrés. Les oublier ?')) { location.hash = ongletCourant; return; }
+  if ((aChanger().length || ficheChangee()) && nom !== ongletCourant && !confirm('Des changements ne sont pas enregistrés. Les oublier ?')) { history.replaceState(null, '', '#' + ongletCourant); return; }
   for (const c in OUVERTS) delete OUVERTS[c];
+  if (typeof D2 !== 'undefined') D2.change = false;
+  for (const v of document.querySelectorAll('.voile')) v.remove();
+  $('page').className = ''; $('page_outils').innerHTML = '';
   avantEnregistrer = apresEnregistrer = null; majEtat();
   ongletCourant = nom; if (location.hash.slice(1).split('/')[0] !== nom) location.hash = nom;
   document.querySelectorAll('.nav button[data-o]').forEach(b => b.classList.toggle('actif', b.dataset.o === nom));
@@ -106,9 +112,10 @@ async function demarrer() {
   $('enregistrer').onclick = enregistrer;
   $('nav_cherche').oninput = e => { const t = e.target.value.toLowerCase();
     document.querySelectorAll('.nav button[data-o]').forEach(b => { b.style.display = !t || b.textContent.toLowerCase().includes(t) ? '' : 'none'; }); };
-  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (aChanger().length) enregistrer(); } });
-  window.addEventListener('beforeunload', e => { if (aChanger().length) { e.preventDefault(); e.returnValue = ''; } });
-  window.addEventListener('hashchange', () => { const x = location.hash.slice(1).split('/')[0]; if (x !== ongletCourant) onglet(x); });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (aChanger().length || ficheChangee()) enregistrer(); } });
+  window.addEventListener('beforeunload', e => { if (aChanger().length || ficheChangee()) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('hashchange', () => { const [x, id] = location.hash.slice(1).split('/');
+    if (x !== ongletCourant || (id && typeof D2 !== 'undefined' && D2.PAGES[x] && (!D2.change || confirm('Cette fiche a changé sans être enregistrée. La quitter quand même ?')))) onglet(x); });
   try { await chargerIndex(); } catch (e) { if (e.message === 'Connexion demandée.') return; dire(e.message, false); }
   onglet(location.hash.slice(1) || 'accueil');
 }

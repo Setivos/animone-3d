@@ -238,7 +238,7 @@ def maj_installer(force=False):
                 f.write(contenu)
             os.replace(dest + '.tmp', dest)
             ecrits += 1
-            if rel == 'serveur3d.py':
+            if rel == 'serveur3d.py' or (rel.startswith('atelier3d/') and rel.endswith('.py')):
                 serveur_change = True
         for rel, emp in avant.items():           # retirés de la Release (et pas changés sur le NAS) : on les enlève
             dest = os.path.join(APP_DIR, *rel.split('/'))
@@ -1503,7 +1503,79 @@ def atelier_index():
             'fichiers': sorted(r for r in fichiers() if r.endswith('.json') and '/' not in r)}
 
 
+_modules = {}
+
+
+def atelier_module(nom):
+    """atelier3d/fiches.py (les enregistrements des pages reprises de l'atelier d'Animone 2D), atelier3d/convertir2d.py (les sauvegardes)"""
+    if nom not in _modules:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location('atelier_' + nom, os.path.join(ATELIER_DIR, nom + '.py'))
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        if hasattr(m, 'brancher'):
+            m.brancher(globals())
+        _modules[nom] = m
+    return _modules[nom]
+
+
+def _nas2d(adresse, route, d=None):
+    """Demande au serveur d'Animone 2D (l'adresse tapée dans l'atelier) : la liste de ses parties, ou une partie avec son code"""
+    import urllib.request
+    a = str(adresse or '').strip().rstrip('/')
+    a = a if re.match(r'https?://', a) else 'http://' + a
+    if not re.fullmatch(r'https?://[A-Za-z0-9.\-]+(:[0-9]{1,5})?', a):
+        raise MajErreur('Adresse du serveur d\'Animone 2D : par exemple 192.168.1.20:8095.')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(a + route, data=json.dumps(d or {}).encode(), headers={'Content-Type': 'application/json'}, method='POST'), timeout=15) as r:
+            j = json.loads(r.read(64 << 20).decode('utf-8'))
+    except (OSError, ValueError):
+        raise MajErreur('Le serveur d\'Animone 2D ne répond pas à cette adresse.')
+    if not isinstance(j, dict) or j.get('erreur'):
+        raise MajErreur(str((j or {}).get('erreur') if isinstance(j, dict) else 'Réponse inattendue.')[:200])
+    return j
+
+
+def atelier_import2d(quoi, d):
+    """Une partie d'Animone 2D -> une partie d'Animone 3D (atelier3d/convertir2d.py). Depuis un fichier (texte) ou le NAS d'Animone 2D
+    (adresse, id, code). « voir » : le bilan et la sauvegarde convertie ; « creer » : la partie en ligne, sur ce NAS."""
+    m = atelier_module('convertir2d')
+    if quoi == 'liste':
+        return {'parties': [{'id': str(p.get('id', '')), 'nom': str(p.get('nom', '')), 'resume': str(p.get('resume', '')), 'enligne': bool(p.get('enligne'))}
+                            for p in _nas2d(d.get('adresse'), '/api/parties').get('parties', []) if isinstance(p, dict)]}
+    try:
+        if d.get('texte') is not None:
+            s, nom = m.lire2d(str(d['texte']))
+        else:
+            s, nom = m.lire2d(_nas2d(d.get('adresse'), '/api/parties/ouvrir', {'id': str(d.get('id', '')), 'code': str(d.get('code', ''))}))
+        partie, bilan = m.convertir(s, m.Contenu(RACINE))
+    except m.Pas2D as e:
+        raise MajErreur(str(e))
+    if quoi == 'voir':
+        return {'nom': nom, 'bilan': bilan, 'partie': partie}
+    if quoi != 'creer':
+        raise MajErreur('introuvable')
+    with _jeu_verrou:
+        try:
+            nom, code = _nom_propre(d.get('nom') or nom), _code_propre(d.get('nouveau_code'))
+        except JeuErreur as e:
+            raise MajErreur(str(e))
+        ps = parties_toutes()
+        if any(v.get('nom', '').lower() == nom.lower() for v in ps.values()):
+            raise MajErreur('Une partie « %s » existe déjà dans Animone 3D : choisis un autre nom.' % nom)
+        if len(ps) >= 200:
+            raise MajErreur('Il y a déjà trop de parties sur le NAS.')
+        pid, sel = secrets.token_hex(4), secrets.token_hex(16)
+        partie_ecrire(pid, {'nom': nom, 'sel': sel, 'hache': _code_hache(code, sel), 'cree': time.time(), 'vu': time.time(), 'partie': partie})
+        journal('Atelier : partie de %s importée d\'Animone 2D' % nom)
+    return {'ok': 1, 'id': pid, 'nom': nom, 'bilan': bilan}
+
+
 def atelier_api(quoi, d):
+    if quoi.startswith('fiches/'):  # les pages reprises d'Animone 2D (fiches*.js)
+        with _jeu_verrou:
+            return atelier_module('fiches').api(quoi[7:], d)
+    if quoi.startswith('import2d/'):
+        return atelier_import2d(quoi[9:], d)
     if quoi == 'index':
         return atelier_index()
     if quoi == 'lire':
@@ -1790,7 +1862,7 @@ def contenu_verifier():
     for r in (_lj('recettes.json', {}) or {}).get('recettes', []):
         for o in _liste_objets(r.get('ingredients')) + _liste_objets(r.get('donne')):
             if o not in objets:
-                souci(1, "Recette %s : « %s » n'est pas un objet." % (r.get('id'), o), 'recettes')
+                souci(1, "Recette %s : « %s » n'est pas un objet." % (r.get('id'), o), 'competences')
     for p in (_lj('jardin.json', {}) or {}).get('plantes', []):
         for k in ('graine', 'recolte'):
             if p.get(k) and p[k] not in objets:
@@ -2078,7 +2150,7 @@ def _resume(pid, p):
     s = p.get('partie') or {}
     eq = s.get('equipe') or [{}]
     return {'id': pid, 'nom': p.get('nom', '?'), 'animone': eq[0].get('animone', ''), 'niveau': eq[0].get('niveau', 0),
-            'badges': len([d for d in s.get('drapeaux', []) if str(d).startswith('badge:')]), 'vu': p.get('vu', 0)}
+            'badges': len([d for d in s.get('drapeaux', []) if str(d).startswith('badge-')]), 'vu': p.get('vu', 0)}
 
 
 def _nombre(v, a, b, defaut=0.0):

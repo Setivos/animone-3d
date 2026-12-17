@@ -140,7 +140,7 @@ static void badgesCompter(const char *d) {
     int b = badgeIdx(d); if (b < 0) return;
     int n = 0; char k[48];
     for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == BADGES[b].region) { snprintf(k, sizeof k, "badge-%s", BADGES[i].id); n += aDrap(k); }
-    for (int i = 1; i <= n; i++) { snprintf(k, sizeof k, "badges-r%d-%d", BADGES[b].region, i); if (!aDrap(k) && P.ndrap < MAX_DRAP) snprintf(P.drap[P.ndrap++], 48, "%s", k); }
+    for (int i = 1; i <= n; i++) { snprintf(k, sizeof k, "badges-r%d-%d", BADGES[b].region, i); ajouterDrap(k); }
 }
 static int nbBadges(void) { histoireCharger(); int n = 0; char k[48]; for (int i = 0; i < NBADGES; i++) { snprintf(k, sizeof k, "badge-%s", BADGES[i].id); n += aDrap(k); } return n; }
 
