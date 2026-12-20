@@ -821,6 +821,8 @@ static void vivantMaj(float dt) {
     if (EN_LIGNE && EL.mx) {                          /* ce que le NAS dit du monde */
         char *v = NULL; SDL_LockMutex(EL.mx); if (EL.vivN != vivVuN && EL.vivTxt) { v = strdup(EL.vivTxt); vivVuN = EL.vivN; } SDL_UnlockMutex(EL.mx);
         if (v) { vsLire(v); free(v); }
+        { static int tempsVu = 0; static double garde = 0; char t[160] = ""; SDL_LockMutex(EL.mx); if (EL.tempsN != tempsVu) { snprintf(t, sizeof t, "%s", EL.temps); tempsVu = EL.tempsN; } SDL_UnlockMutex(EL.mx);
+          if (t[0]) { int g = (double)time(NULL) - garde > 60; if (g) garde = (double)time(NULL); tempsLire(t, g && !AUTOTEST); } }   /* le temps du jeu du NAS (carte.h) */
         if (VS.meteo[0] && !strcmp(VS.meteoCarte, C.id) && VS.meteoFin > (double)time(NULL)) snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(VS.meteo, "beau") ? VS.meteo : "");
         if (courrierMaj()) return;
         vsAnnonces();

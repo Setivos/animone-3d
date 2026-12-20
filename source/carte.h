@@ -107,13 +107,56 @@ static int dateDans(const char *p) {
     dateJeu(&mo, &jo, NULL); int x = mo * 100 + jo, a = m1 * 100 + d1, b = m2 * 100 + d2;
     return a <= b ? x >= a && x <= b : x >= a || x <= b;
 }
-/* l'heure du jeu, comme Animone 2D : celle de l'horloge (ANIMONE_HEURE=23 ou heureForcee pour essayer) */
+/* le temps du jeu, donné par le NAS (admin → Temps et météo, demande de steve 2026-12-20 ; temps_vue de serveur3d.py) : l'heure du NAS,
+   ou plus vite (une journée en 20 min…), ou arrêtée. Le même pour toutes les consoles, donc la même météo (meteoMaj).
+   s = le temps du jeu en secondes à la réception, v = sa vitesse, m = une météo partout pendant mr secondes.
+   Reçu au lancement (tempsDemander, /api/temps), puis avec chaque présence en ligne (en_ligne.h) ; gardé dans <données>/temps.json
+   pour jouer sans le NAS. Sans rien reçu : l'horloge de la console. */
+static struct { int ok; double base, v; Uint32 ticks; char meteo[16]; double meteoFin; } TJ;
+static double tempsJeuSec(void) {
+    if (TJ.ok) return TJ.base + (double)(Uint32)(SDL_GetTicks() - TJ.ticks) / 1000.0 * TJ.v;
+    time_t t = time(NULL); struct tm *lt = localtime(&t); if (!lt) return (double)t;
+    return (double)(lt->tm_year * 366 + lt->tm_yday) * 86400 + lt->tm_hour * 3600 + lt->tm_min * 60 + lt->tm_sec;
+}
+/* {"s":…, "v":…, "m":…, "mr":…} du NAS (garder = 1 : l'écrire dans <données>/temps.json) */
+static void tempsLire(const char *txt, int garder) {
+    cJSON *j = cJSON_Parse(txt); if (!j) return;
+    cJSON *s = cJSON_GetObjectItem(j, "s");
+    if (cJSON_IsNumber(s)) {
+        TJ.base = s->valuedouble; TJ.v = jnum(j, "v", 1); if (TJ.v < 0) TJ.v = 0; TJ.ticks = SDL_GetTicks(); TJ.ok = 1;
+        snprintf(TJ.meteo, sizeof TJ.meteo, "%s", jstr(j, "m", "")); TJ.meteoFin = (double)time(NULL) + jnum(j, "mr", 0);
+        if (garder) { char b[200]; snprintf(b, sizeof b, "{\"s\":%.2f,\"v\":%g,\"m\":\"%s\",\"fin\":%.0f,\"recu\":%.0f}", TJ.base, TJ.v, TJ.meteo, TJ.meteoFin, (double)time(NULL));
+                      ecrireDonnee("temps.json", b); }
+    }
+    cJSON_Delete(j);
+}
+/* sans le NAS : le temps gardé la dernière fois, qui a continué de passer à sa vitesse */
+static void tempsCharger(void) {
+    char *d = lireDonnee("temps.json"); if (!d) return;
+    cJSON *j = cJSON_Parse(d); free(d); if (!j) return;
+    double recu = jnum(j, "recu", 0), ecart = (double)time(NULL) - recu;
+    if (recu > 0 && ecart >= 0 && cJSON_IsNumber(cJSON_GetObjectItem(j, "s"))) {
+        TJ.v = jnum(j, "v", 1); TJ.base = jnum(j, "s", 0) + ecart * TJ.v; TJ.ticks = SDL_GetTicks(); TJ.ok = 1;
+        snprintf(TJ.meteo, sizeof TJ.meteo, "%s", jstr(j, "m", "")); TJ.meteoFin = jnum(j, "fin", 0);
+    }
+    cJSON_Delete(j);
+}
+/* au lancement, après la synchro du contenu : l'heure du jeu du NAS (sinon celle gardée) */
+static void tempsDemander(void) {
+    if (AUTOTEST) return;
+    tempsCharger();
+    if (!NAS.adresse[0] || NAS.etat == NAS_HORS_LIGNE || NAS.etat == NAS_AUCUN) return;
+    char url[700]; snprintf(url, sizeof url, "%s/api/temps", NAS.adresse);
+    size_t n = 0; unsigned char *d = httpGet(url, &n, 3); if (!d) return;
+    tempsLire((const char *)d, 1); free(d);
+}
+/* l'heure du jeu (0 à 24) : heureForcee ou ANIMONE_HEURE=23 pour essayer, sinon le temps du jeu */
 static float heureForcee = -1;
 static float heureJeu(void) {
     if (heureForcee >= 0) return heureForcee;
     const char *f = getenv("ANIMONE_HEURE"); if (f && *f) return (float)atof(f);
-    time_t t = time(NULL); struct tm *lt = localtime(&t);
-    return lt ? lt->tm_hour + lt->tm_min / 60.f + lt->tm_sec / 3600.f : 12;
+    double s = fmod(tempsJeuSec(), 86400.0); if (s < 0) s += 86400;
+    return (float)(s / 3600.0);
 }
 static int estNuit(void) { float h = heureJeu(); return h < 6.f || h >= 21.f; }
 /* 0 en plein jour, 1 en pleine nuit (avec l'aube et le crépuscule entre les deux) */
@@ -164,18 +207,21 @@ static Ambiance ambianceMoment(Ambiance a) {
     if (n > a.nuit) a.nuit = n;
     return a;
 }
-/* la météo du moment, comme Animone 2D : une de saison, sinon tirée parmi « beau:60, pluie:30 » (la même toutes les 3 heures) */
-static char meteoForcee[16];     /* pour les tests (et plus tard l'atelier) : « beau », « pluie »… à la place du tirage */
+/* la météo du moment, comme Animone 2D : une de saison, sinon tirée parmi « beau:60, pluie:30 » (la même toutes les 3 heures du jeu :
+   le tirage ne dépend que de la carte et du temps du jeu donné par le NAS, donc tous les joueurs en ligne ont la même) ;
+   l'admin peut mettre une météo partout (TJ.meteo), le Maître du jeu une météo sur une carte (vivantMaj) */
+static char meteoForcee[16];     /* pour les tests : « beau », « pluie »… à la place du tirage */
 static void meteoMaj(void) {
     C.meteo[0] = 0;
     if (meteoForcee[0]) { snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(meteoForcee, "beau") ? meteoForcee : ""); return; }
+    if (TJ.meteo[0] && TJ.meteoFin > (double)time(NULL)) { snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(TJ.meteo, "beau") ? TJ.meteo : ""); return; }
     if (C.meteoDate[0]) {
         char p[48]; snprintf(p, sizeof p, "%s", C.meteoDate); char *c = strrchr(p, ':');
         if (c) { *c = 0; if (dateDans(p)) { snprintf(C.meteo, sizeof C.meteo, "%s", c + 1); return; } }
     }
     if (!strchr(C.meteos, ':')) { snprintf(C.meteo, sizeof C.meteo, "%s", strcmp(C.meteos, "beau") ? C.meteos : ""); return; }
-    int mo, jo, he; dateJeu(&mo, &jo, &he);
-    unsigned h = 2166136261u; char cle[120]; snprintf(cle, sizeof cle, "%s|%02d-%02d|%d", C.id, mo, jo, he / 3);
+    long long cycle = (long long)floor(tempsJeuSec() / 10800.0);        /* 3 heures du jeu */
+    unsigned h = 2166136261u; char cle[120]; snprintf(cle, sizeof cle, "%s|%lld", C.id, cycle);
     for (const char *q = cle; *q; q++) { h ^= (unsigned char)*q; h *= 16777619u; }
     char l[100]; snprintf(l, sizeof l, "%s", C.meteos);
     int tot = 0; for (char *t = strtok(l, ","); t; t = strtok(NULL, ",")) { char *c = strchr(t, ':'); tot += c ? atoi(c + 1) : 1; }

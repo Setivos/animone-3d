@@ -86,6 +86,7 @@ main.large { max-width:1400px; }
   <button data-p="contenu">Contenu</button>
   <button data-p="modeles">Modèles 3D</button>
   <button data-p="studio">Studio IA</button>
+  <button data-p="temps">Temps et météo</button>
   <button data-p="consoles">Consoles</button>
   <button data-p="journal">Journal</button>
   <button data-p="reglages">Réglages</button>
@@ -423,6 +424,39 @@ main.large { max-width:1400px; }
     </div>
   </section>
 
+  <section id="p-temps" class="cache">
+    <div class="grille">
+      <div class="carte"><div class="leg">Heure dans le jeu</div><div class="chiffre" id="t-heure">…</div><div class="leg" id="t-moment"></div></div>
+      <div class="carte"><div class="leg">Vitesse du temps</div><div class="chiffre" id="t-vit">…</div><div class="leg" id="t-vit2"></div></div>
+      <div class="carte"><div class="leg">Météo</div><div class="chiffre" id="t-met">…</div><div class="leg" id="t-met2"></div></div>
+    </div>
+    <div class="carte">
+      <h2>Vitesse du temps</h2>
+      <p class="leg">Le jour et la nuit, les rencontres du soir, les évolutions de nuit… suivent cette heure. Toutes les consoles reçoivent la même
+        (au lancement, puis à chaque instant en ligne), donc tout le monde voit la même heure et la même météo.</p>
+      <div class="ligne" id="t-choix"></div>
+      <div class="ligne"><label>Une journée du jeu dure</label><input type="number" id="t-min" min="1" max="1440" style="width:6em; flex:none"> minutes
+        <button class="b gris" id="t-min-b">Appliquer</button></div>
+      <div class="ligne"><button class="b gris" id="t-reel">Revenir au temps réel (l'heure du NAS)</button></div>
+    </div>
+    <div class="carte">
+      <h2>Mettre l'heure</h2>
+      <div class="ligne"><input type="time" id="t-h" step="60" style="width:8em; flex:none; font:inherit; padding:.45em">
+        <button class="b" id="t-h-b">Mettre cette heure</button>
+        <button class="b gris petit" data-heure="7">Matin</button><button class="b gris petit" data-heure="12">Midi</button>
+        <button class="b gris petit" data-heure="19.5">Coucher du soleil</button><button class="b gris petit" data-heure="23">Nuit</button></div>
+      <p class="leg">Le temps continue ensuite à la vitesse choisie. Une heure plus tôt que maintenant passe au jour suivant (le temps ne recule pas).</p>
+    </div>
+    <div class="carte">
+      <h2>Météo</h2>
+      <p class="leg">Sans rien choisir, chaque carte tire sa météo (celle de sa fiche) toutes les 3 heures du jeu : la même pour tous les joueurs.
+        Ici, on peut mettre la même météo sur toutes les cartes du dehors pendant un moment. Pour une seule carte : atelier → En direct → Maître du jeu.</p>
+      <div class="ligne"><select id="t-m" style="width:auto"></select> pendant <input type="number" id="t-mm" min="1" max="10080" value="60" style="width:6em; flex:none"> minutes
+        <button class="b" id="t-m-b">Appliquer</button><button class="b gris" id="t-m-x">Remettre la météo des cartes</button></div>
+      <div id="t-cartes" class="leg"></div>
+    </div>
+  </section>
+
   <section id="p-consoles" class="cache">
     <div class="carte">
       <h2>Les jeux qui ont demandé le contenu</h2>
@@ -506,6 +540,7 @@ function page(p) {
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
   location.hash = p; let pret = null;       // pret : la page est chargée (le Studio IA attend l'éditeur qu'il ouvre)
   if (p == 'contenu') chargerFichiers();
+  if (p == 'temps') tempsCharger().catch(e => toast(e.message));
   document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures' || p == 'studio');
   if (p == 'studio') studioCharger().catch(e => toast(e.message));
   if (p == 'modeles') pret = modelesCharger().catch(e => toast(e.message));
@@ -610,6 +645,49 @@ document.addEventListener('click', async e => {
     $('c-chemin').value = d.remplacer; $('c-fichier').click();
   }
 });
+
+// ---------------------------------------------------------------- temps et météo (serveur3d.py : temps_admin)
+const T_VITESSES = [[1, 'Normale (x1)', '1 jour = 24 h'], [2, 'x2', '1 jour = 12 h'], [4, 'x4', '1 jour = 6 h'], [12, 'x12', '1 jour = 2 h'],
+  [24, 'x24', '1 jour = 1 h'], [48, 'x48', '1 jour = 30 min'], [72, 'x72', '1 jour = 20 min'], [0, 'Arrêté', 'l\'heure ne bouge plus']];
+const T_NOMS = {beau: 'Beau temps', pluie: 'Pluie', orage: 'Orage', neige: 'Neige', brume: 'Brume', petales: 'Pétales', feuilles: 'Feuilles', lucioles: 'Lucioles'};
+let TEMPS = null, TEMPS_RECU = 0;
+function tDuree(v) { if (!v) return 'arrêté'; const m = 1440 / v; return '1 jour = ' + (m >= 60 ? (Math.round(m / 6) / 10 + ' h').replace('.', ',') : Math.round(m * 10) / 10 + ' min'); }
+function tSec() { return TEMPS ? TEMPS.s + (Date.now() - TEMPS_RECU) / 1000 * TEMPS.v : 0; }
+function tAfficher() {
+  if (!TEMPS || $('p-temps').classList.contains('cache')) return;
+  const s = tSec(), h = ((s % 86400) + 86400) % 86400 / 3600, hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
+  $('t-heure').textContent = hh + 'h' + String(mm).padStart(2, '0');
+  $('t-moment').textContent = (h < 6 || h >= 21 ? 'Nuit' : h < 7.5 ? 'Aube' : h >= 19 ? 'Crépuscule' : 'Jour') + ', jour ' + Math.floor(s / 86400) % 1000;
+}
+function tDessiner() {
+  const T = TEMPS;
+  $('t-vit').textContent = T.reel ? 'Temps réel' : !T.v ? 'Arrêté' : 'x' + String(T.v).replace('.', ',');
+  $('t-vit2').textContent = T.reel ? 'l\'heure du NAS' : tDuree(T.v);
+  $('t-choix').innerHTML = T_VITESSES.map(([v, n, d]) => '<button class="b ' + ((v == 1 ? T.reel || T.v == 1 : !T.reel && T.v == v) ? '' : 'gris') + '" data-vitesse="' + v + '" title="' + d + '">' + n + '</button>').join('');
+  if (document.activeElement !== $('t-min')) $('t-min').value = T.v ? Math.round(1440 / T.v) : '';
+  $('t-met').textContent = T.m ? T_NOMS[T.m] || T.m : 'Selon les cartes';
+  $('t-met2').textContent = T.m ? 'partout, encore ' + Math.ceil(T.mr / 60) + ' min' : 'tirée toutes les 3 heures du jeu';
+  if (!$('t-m').options.length) $('t-m').innerHTML = T.meteos.map(m => '<option value="' + m + '">' + esc(T_NOMS[m] || m) + '</option>').join('');
+  const c = Object.entries(T.cartes || {});
+  $('t-cartes').innerHTML = (c.length ? 'Choisi pour une carte (Maître du jeu) : ' + c.map(([k, v]) => '<b>' + esc(k) + '</b> ' + esc(T_NOMS[v.meteo] || v.meteo) + ' (' + Math.ceil(v.reste / 60) + ' min)').join(', ') + '. ' : '') +
+    T.enligne + ' joueur(s) en ligne en ce moment.';
+  tAfficher();
+}
+async function tempsCharger(corps) { TEMPS = await api('temps', corps || {}); TEMPS_RECU = Date.now(); tDessiner(); }
+setInterval(tAfficher, 1000);
+setInterval(() => { if (!document.hidden && !$('p-temps').classList.contains('cache')) tempsCharger().catch(() => {}); }, 15000);
+document.addEventListener('click', e => {
+  const d = e.target.dataset || {};
+  if (d.vitesse !== undefined) agir(e.target, () => tempsCharger(+d.vitesse == 1 && !TEMPS.reel ? {action: 'vitesse', vitesse: 1} : +d.vitesse == 1 ? {} : {action: 'vitesse', vitesse: +d.vitesse}));
+  if (d.heure !== undefined) agir(e.target, async () => { await tempsCharger({action: 'heure', heure: +d.heure}); toast('Heure du jeu changée.'); });
+});
+$('t-min-b').onclick = () => agir($('t-min-b'), async () => { const m = +$('t-min').value; if (!(m >= 1)) { toast('Une durée en minutes.'); return; }
+  await tempsCharger({action: 'vitesse', vitesse: 1440 / m}); toast('Une journée dure maintenant ' + m + ' min.'); });
+$('t-reel').onclick = () => agir($('t-reel'), async () => { await tempsCharger({action: 'reel'}); toast('Le jeu suit l\'heure du NAS.'); });
+$('t-h-b').onclick = () => agir($('t-h-b'), async () => { const v = $('t-h').value; if (!v) { toast('Choisissez une heure.'); return; }
+  const [h, m] = v.split(':').map(Number); await tempsCharger({action: 'heure', heure: h + m / 60}); toast('Heure du jeu : ' + v + '.'); });
+$('t-m-b').onclick = () => agir($('t-m-b'), async () => { await tempsCharger({action: 'meteo', meteo: $('t-m').value, minutes: +$('t-mm').value || 60}); toast('Météo partout : ' + T_NOMS[$('t-m').value] + '.'); });
+$('t-m-x').onclick = () => agir($('t-m-x'), async () => { await tempsCharger({action: 'meteo', meteo: ''}); toast('Chaque carte reprend sa météo.'); });
 
 // ---------------------------------------------------------------- réglages
 $('r-mdp-b').onclick = () => agir($('r-mdp-b'), async () => { await api('motdepasse', {mdp: $('r-mdp').value}); $('r-mdp').value = ''; toast('Mot de passe changé.'); });
