@@ -238,6 +238,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`apSurBras` : clé `bras` ou la place), dessiné par `dessinerPersoM` ; toujours passer par `PersoM` pour un personnage. Étape 71 du scénario.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
+- Zoom libre (steve, 2026-12-20) : `CAMERA.voulu` (2,5 à 14 m, camera.h), `IN.zoomPlus` (molette, pincement : `DOIGTS[].pince`) et
+  `IN.zoomTenu` (+ / -, stick droit vertical, boutons tactiles `zoomBoutons` de monde.h) ; seulement `enPromenade()`. Un cran (R) remet `voulu`.
+  Un coffre ouvert disparaît après son texte (`H.coffre` / `H.coffreT`, histoire.h). Étapes 23 et 56 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

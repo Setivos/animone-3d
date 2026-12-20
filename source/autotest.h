@@ -582,7 +582,16 @@ static int autotestMaj(float dt) {
         if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(CAMERA.cran == 2, "zoom : cran loin"); IN.zoom = 1; }
         if (fabsf(AT.t - 0.3f) < dt * 0.5f) { verifier(CAMERA.cran == 0, "zoom : cran proche"); IN.zoom = 1; }
         if (fabsf(AT.t - 0.4f) < dt * 0.5f) { verifier(CAMERA.cran == 1, "zoom : retour au cran normal"); M.angle = 1.0f; M.camAngle = 3.0f; IN.recentrer = 1; }
+        /* le zoom libre (demande de steve, 2026-12-20) : molette, pincement, + / -, stick droit, boutons tactiles */
+        if (fabsf(AT.t - 0.5f) < dt * 0.5f) IN.zoomPlus = -0.5f;
+        if (fabsf(AT.t - 0.6f) < dt * 0.5f) { verifier(fabsf(CAMERA.voulu - 6 * expf(-0.5f)) < 0.01f, "zoom libre : plus près"); IN.zoomPlus = 5; }
+        if (fabsf(AT.t - 0.7f) < dt * 0.5f) { verifier(CAMERA.voulu == CAM_ZMAX, "zoom libre : pas plus loin que 14 m"); IN.zoomTenu = -1; }
+        if (fabsf(AT.t - 0.8f) < dt * 0.5f) { verifier(CAMERA.voulu < CAM_ZMAX - 0.1f, "zoom libre : tenir + rapproche"); M.nlignes = 1; IN.zoomPlus = -5; }
+        if (fabsf(AT.t - 0.9f) < dt * 0.5f) { verifier(CAMERA.voulu > CAM_ZMIN + 1, "pas de zoom pendant un dialogue"); M.nlignes = 0; IN.zoom = 1; }
+        if (fabsf(AT.t - 1.0f) < dt * 0.5f) { verifier(CAMERA.cran == 2 && CAMERA.voulu == CAM_CRANS[2], "un cran après le zoom libre"); IN.zoom = 1; }
+        if (fabsf(AT.t - 1.05f) < dt * 0.5f) IN.zoom = 1;
         if (AT.t > 1.2f) {
+            verifier(CAMERA.cran == 1 && CAMERA.voulu == 6.0f, "retour au cran normal (6 m)");
             float d = fabsf(fmodf(M.camAngle - (M.angle + PI) + 7 * PI, 2 * PI) - PI);
             verifier(d < 0.05f, "recentrer la caméra derrière le joueur");
             suivante();
@@ -992,7 +1001,8 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 1) { if (AT.t < 0.3f || atJouer(dt)) break;
             verifier(sacCompte("super-bulle") == ATH.i + 3 && P.argent == ATH.argent + 300, "le coffre donne 3 Super Bulles et 300 pièces");
             capture("37-coffre"); ATH.phase = 11; AT.t = 0; break; }
-        if (ATH.phase == 11) { if (AT.t < 0.1f) break;
+        if (ATH.phase == 11) { if (AT.t < 0.9f) break;
+            { Habitant *h = atHabitant("coffre"); verifier(h && h->cache && H.coffre < 0, "le coffre ouvert disparaît (demande de steve)"); }
             ATH.i = sacCompte("baie-douce"); verifier(atParlerA("plage-coquillages", "arbuste"), "un arbuste de la Plage"); ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) { if (AT.t < 0.3f || atJouer(dt)) break;
             verifier(sacCompte("baie-douce") == ATH.i + 2, "l'arbuste donne 2 Baies Douces");

@@ -33,7 +33,7 @@ viennent de son contenu, passés en 3D.
 - **Écran titre**, choix du premier Animone parmi les trois de départ.
 - **Exploration** : on marche ou on court dans le sens de la caméra, l'Animone de tête suit. On bute contre les arbres,
   les maisons et l'eau en glissant le long, et on monte les petites marches.
-- **Caméra** : derrière le joueur à 6 m et 35° de haut, elle tourne autour de lui, zoome en 3 crans (4, 6, 9 m),
+- **Caméra** : derrière le joueur à 6 m et 35° de haut, elle tourne autour de lui, se zoome librement de 2,5 à 14 m (ou en 3 crans : 4, 6, 9 m),
   revient derrière lui sur demande et se rapproche quand un arbre ou une maison la cache.
 - **Habitants** : on leur parle (A). Mamie Rose soigne l'équipe. Leurs **répliques** sont celles d'Animone 2D : ce qu'ils disent
   dépend de l'histoire (drapeaux, quêtes), avec des questions à choix ; un « ! » au-dessus d'eux annonce une quête, un « ? » une quête à rendre.
@@ -45,7 +45,7 @@ viennent de son contenu, passés en 3D.
 - **L'histoire du Baron Ronchon** de bout en bout (le cristal du phare, les Ronchons de la côte, de la pagode et du lac,
   le Baron au Château des Nuages, la Reine Céleste), et les autres quêtes d'Animone ; les **gardiens** de la Vallée (Animones
   géants qui barrent la route), les **barrières** qui s'ouvrent avec un badge, un levier ou une visite, les dalles.
-- **Coffres** (parfois fermés à clé), **objets par terre**, **arbustes à baies** (on cueille chaque jour), **boutiques**.
+- **Coffres** (parfois fermés à clé ; un coffre ouvert disparaît), **objets par terre**, **arbustes à baies** (on cueille chaque jour), **boutiques**.
 - **Sac en combat** : le bouton « Sac » (Attaque, Sac, Équipe, Fuite) ouvre deux poches, **Bulles** et **Soins** (L / R). Chaque sorte de Bulle d'Animone 2D
   a sa force (Super, Hyper, d'un type, de nuit, sous la pluie, au premier tour…, « Efficace ! » à l'écran) ; un soin ou un rappel se donne à n'importe quel
   Animone de l'équipe, puis l'adversaire joue. Un objet qui ne servirait à rien est gardé. Contre un dresseur : les soins seulement (captures `88` à `90`).
@@ -72,7 +72,8 @@ viennent de son contenu, passés en 3D.
 | Tourner la caméra | stick droit, L / R | Q / E | glisser à droite de l'écran |
 | Courir | garder B, ou stick poussé à fond | Maj | pousser le doigt loin |
 | Recentrer la caméra | ZR | C | double toucher à droite |
-| Zoom (3 crans) | clic du stick droit | R, molette | |
+| Zoomer, dézoomer | stick droit haut / bas | molette, + / - | pincer à deux doigts, boutons + / - |
+| Zoom (3 crans) | clic du stick droit | R | |
 | Parler, valider | A | Entrée, Espace | bouton A, toucher |
 | Retour | B | Échap, Retour arrière | bouton Retour (orange), toucher en dehors |
 | Menu | + ou X | M ou Tab | bouton Menu |
