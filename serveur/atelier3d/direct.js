@@ -28,7 +28,8 @@ PAGES.parties = async z => {
   async function partieOuvrir(p0) {
     const p = await dir('partie_lire', {id: p0.id}); z.innerHTML = '';
     const s = p.partie || {};
-    const ctx = {change: () => { btn.disabled = false; }, redessiner: () => {}};
+    const zs = el('div'), ctx = {change: () => { btn.disabled = false; }, redessiner: () => { zs.innerHTML = ''; zs.append(objet(s, ctx, 0)); }};
+    ctx.redessiner();
     const btn = el('button', {class: 'b', disabled: true, onclick: async () => {
       try { await dir('partie_modifier', {id: p.id, partie: s}); dire('Partie enregistrée.', true); btn.disabled = true; } catch (e) { dire(e.message, false); } }}, 'Enregistrer la partie');
     z.append(el('div', {class: 'outils'}, el('button', {class: 'b gris petit', onclick: () => onglet('parties')}, '← Toutes les parties'), el('h2', {class: 'titre', style: 'margin:0'}, p.nom),
@@ -36,7 +37,7 @@ PAGES.parties = async z => {
       el('div', {class: 'outils'}, btn,
         el('button', {class: 'b gris', onclick: async () => { const c = prompt('Nouveau code à 4 chiffres pour ' + p.nom + ' :'); if (!c) return; try { await dir('partie_code', {id: p.id, code: c}); dire('Code changé.', true); } catch (e) { dire(e.message, false); } }}, 'Changer le code'),
         el('button', {class: 'b rouge', onclick: async () => { const n = prompt('Pour mettre cette partie à la corbeille, tapez son nom (' + p.nom + ') :'); if (!n) return; try { await dir('partie_supprimer', {id: p.id, nom: n}); dire('Partie mise à la corbeille (donnees/corbeille sur le NAS).', true); onglet('parties'); } catch (e) { dire(e.message, false); } }}, 'Supprimer')),
-      el('div', {class: 'carte'}, el('h2', {}, 'La sauvegarde'), el('p', {class: 'aide'}, 'Argent, objets, équipe (Animones, niveaux, attaques), drapeaux de l\'histoire… L\'ancienne version est gardée dans donnees/historique/parties.'), objet(s, ctx, 0)),
+      el('div', {class: 'carte'}, el('h2', {}, 'La sauvegarde'), el('p', {class: 'aide'}, 'Argent, objets, équipe (Animones, niveaux, attaques), drapeaux de l\'histoire… L\'ancienne version est gardée dans donnees/historique/parties.'), zs),
       el('div', {class: 'carte'}, el('h2', {}, 'Son courrier'), p.courrier.length ? el('div', {}, ...p.courrier.slice().reverse().map(m => el('p', {}, el('b', {}, m.de || 'La Poste'), ' (' + quandTxt(m.t) + ') : ' + (m.texte || '') + (m.objets ? ' [' + objetsTxt(m.objets) + ']' : '') + (m.argent ? ' + ' + m.argent + ' pièces' : '')))) : el('p', {class: 'aide'}, 'Rien.')));
   }
 };
@@ -101,13 +102,19 @@ PAGES.sante = async z => {
 // ---------------------------------------------------------------- jouer ensemble
 PAGES.multi = async z => {
   const r = await api('multi', {}), g = r.reglages;
-  const ctx = {change: () => { btn.disabled = false; }, redessiner: () => {}};
+  const zg = el('div'), ctx = {change: () => { btn.disabled = false; }, redessiner: () => { zg.innerHTML = ''; zg.append(objet(g, ctx, 0)); }};
+  ctx.redessiner();
   const btn = el('button', {class: 'b', disabled: true, onclick: async () => { try { await api('multi', Object.assign({action: 'reglages'}, g)); dire('Réglages enregistrés.', true); btn.disabled = true; } catch (e) { dire(e.message, false); } }}, 'Enregistrer les réglages');
   const t = el('table', {class: 't'});
-  for (const x of r.renforts || []) t.append(el('tr', {}, el('td', {}, quandTxt(x.t)), el('td', {}, JSON.stringify(x).slice(0, 160))));
+  for (const x of r.renforts || []) t.append(el('tr', {}, el('td', {}, quandTxt(x.t)),
+    el('td', {}, el('b', {}, x.de || '?'), ' a appelé ', el('b', {}, (x.mon || '?') + (x.niv ? ' (niv. ' + x.niv + ')' : '')), ' de ', el('b', {}, x.ami || '?'),
+      x.carte ? ' · ' + ((IDX.cartes.find(c => c.id === x.carte) || {}).nom || x.carte) : '')));
+  if (!(r.renforts || []).length) t.append(el('tr', {}, el('td', {class: 'aide'}, 'Pas encore de renfort.')));
+  { let d = $('dl-parties'); if (!d) { d = el('datalist', {id: 'dl-parties'}); document.body.append(d); }      // les joueurs, pour « … qui refusent »
+    d.innerHTML = r.parties.map(p => `<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join(''); }
   z.append(el('h2', {class: 'titre'}, 'Jouer ensemble'),
-    el('p', {class: 'aide'}, 'Rejoindre un ami (« Qui joue ? »), messages d\'arrivée, jouer à deux sur la même console, renfort pendant un combat difficile. rj_refus / rf_refus : les identifiants des parties qui ne veulent pas.'),
-    el('div', {class: 'carte'}, objet(g, ctx, 0), btn),
+    el('p', {class: 'aide'}, 'Rejoindre un ami (« Qui joue ? »), messages d\'arrivée, jouer à deux sur la même console, renfort pendant un combat difficile.'),
+    el('div', {class: 'carte'}, zg, btn),
     el('div', {class: 'carte'}, el('h2', {}, 'Les derniers renforts'), t, el('button', {class: 'b gris petit', onclick: async () => { await api('multi', {action: 'oublier'}); onglet('multi'); }}, 'Oublier la liste')),
     el('div', {class: 'carte'}, el('h2', {}, 'Les parties'), el('p', {}, ...r.parties.map(p => el('span', {class: 'tag', style: 'margin:.15em'}, (p.enligne ? '🟢 ' : '') + p.nom + ' · ' + p.id)))));
 };
@@ -152,7 +159,7 @@ PAGES.tresors = async z => {
 PAGES.tournoi = async z => {
   const r = await dir('tournoi'), g = r.reglages;
   const faire = async c => { try { await dir('tournoi', c); dire('C\'est fait.', true); onglet('tournoi'); } catch (e) { dire(e.message, false); } };
-  const ctx = {change: () => { btn.disabled = false; }, redessiner: () => {}};
+  const ctx = {change: () => { btn.disabled = false; }, redessiner: () => onglet('tournoi'), champs: CHAMPS_TOURNOI};
   const btn = el('button', {class: 'b', disabled: true, onclick: () => faire(Object.assign({action: 'reglages'}, g))}, 'Enregistrer les réglages');
   const c = r.cours;
   z.append(el('h2', {class: 'titre'}, 'Tournoi scellé'), el('p', {class: 'aide'}, 'Inscriptions dans la semaine, le tournoi se joue le ' + (r.jours && r.jours[g.jour] || 'jour choisi') + ' : boosters et rondes suisses (Duel d\'Animones).'),

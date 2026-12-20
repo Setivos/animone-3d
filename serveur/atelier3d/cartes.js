@@ -394,8 +394,8 @@ PAGES.cartes = async z => {
   function reglages() {
     zReg.innerHTML = '';
     const grands = ['sol', 'hauteurs', 'decor', 'maisons', 'habitants', 'passages', 'entrees', 'largeur', 'hauteur', 'depart'];
-    zReg.append(el('h2', {}, 'Réglages de la carte'), el('p', {class: 'aide'}, 'Nom, ambiance, taux de rencontre (sur 100 pas dans les herbes), rencontres (Animone, niveaux, poids, moment), météo, promeneurs, musique…'),
-      objet(C(), {change: () => { ch(); dessiner(); }, redessiner: reglages, cacher: grands}, 0),
+    zReg.append(el('h2', {}, 'Réglages de la carte'), el('p', {class: 'aide'}, 'Le nom, l\'ambiance, les Animones sauvages, la météo, les Animones en liberté, la musique…'),
+      objet(C(), {change: () => { ch(); dessiner(); }, redessiner: reglages, cacher: grands, json: false}, 0),
       el('div', {class: 'outils'}, el('b', {}, 'Taille : ' + L() + ' × ' + H()),
         el('button', {class: 'b gris petit', onclick: () => {
           const t = prompt('Nouvelle taille (largeur x hauteur) :', L() + 'x' + H()); const m = /^(\d+)\s*[x×]\s*(\d+)$/.exec(t || ''); if (!m) return;
