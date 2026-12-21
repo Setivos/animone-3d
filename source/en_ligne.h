@@ -21,6 +21,7 @@ static struct {
     char tous[EL_TOUS][2][44]; int ntous;                        /* « Qui joue ? » : nom, lieu (sous mx) */
     char tousId[EL_TOUS][12]; int tousIci[EL_TOUS], tousRj[EL_TOUS];   /* son id, sur ma carte, on peut le rejoindre (multi.h) */
     char multi[400]; int multiN;                                 /* les réglages « Jouer ensemble » reçus avec la présence (multi.h) */
+    char temps[160]; int tempsN;                                 /* l'heure du jeu et la météo partout (carte.h : tempsLire) */
     int horsLigne, envois, reponses;                             /* (sous mx) */
     ElAutre autres[EL_MAX]; int nautres;                         /* ce qu'on dessine (fil du jeu) */
     char vTous[EL_TOUS][2][44]; int vNtous, vHors;
@@ -127,6 +128,8 @@ static int elFil(void *u) {
                     snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", ""));
                     snprintf(EL.tousId[EL.ntous], 12, "%s", jstr(o, "id", "")); EL.tousIci[EL.ntous] = (int)jnum(o, "ici", 0); EL.tousRj[EL.ntous] = (int)jnum(o, "rj", 0); EL.ntous++;
                 }
+                { cJSON *tp = cJSON_GetObjectItem(r, "temps"); char *t = tp ? cJSON_PrintUnformatted(tp) : NULL;     /* le temps du jeu (admin → Temps et météo) */
+                  if (t && strlen(t) < sizeof EL.temps) { snprintf(EL.temps, sizeof EL.temps, "%s", t); EL.tempsN++; } free(t); }
                 { cJSON *mu = cJSON_GetObjectItem(r, "multi"); char *t = mu ? cJSON_PrintUnformatted(mu) : NULL;     /* jouer ensemble (multi.h) */
                   if (t && strcmp(t, EL.multi)) { snprintf(EL.multi, sizeof EL.multi, "%s", t); EL.multiN++; } free(t); }
                 cJSON *df = cJSON_GetObjectItem(r, "defi"), *rc = cJSON_GetObjectItem(r, "rencontre");

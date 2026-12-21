@@ -2268,6 +2268,7 @@ def jeu_api(quoi, d):
                      **({'rj': 1} if multi_rejoignable(v, mreg) else {})} for v in sorted(autres, key=lambda v: v['nom'].lower())]
             r = dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
             multi_vue(p, r, mreg)                     # jouer ensemble : rejoindre un ami, arrivées, jouer à deux, renfort
+            r['temps'] = temps_vue()                  # l'heure du jeu et la météo partout (admin → Temps et météo)
             if p.get('courrier'):                     # des lettres et des cadeaux (monde vivant, admin)
                 r['courrier'] = p['courrier'][:5]
             if moi['carte']:
@@ -2682,6 +2683,98 @@ def carte_info(cid):
 def cartes_dehors():
     zones = _contenu_json('monde.json').get('zones', [])
     return [z['carte'] for z in zones if isinstance(z, dict) and z.get('carte') and not z.get('parent') and carte_info(z['carte'])[1]]
+
+
+# ---------------------------------------------------------------- le temps du jeu (admin → Temps et météo, demande de steve 2026-12-20)
+# Le NAS donne l'heure du jeu à toutes les consoles : l'heure réelle du NAS, ou une heure qui va plus vite (une journée en 20 min…),
+# arrêtée, ou mise à la main. La météo de chaque carte est tirée par le jeu à partir de ce temps (meteoMaj, carte.h : une météo
+# toutes les 3 heures du jeu) : elle est donc la même pour tous les joueurs en ligne. L'admin peut aussi mettre une météo partout.
+# donnees/temps.json : vitesse (1 = temps réel, 0 = arrêté), ref_jeu (None = l'horloge du NAS) et ref_reel, meteo et meteo_fin.
+TEMPS_METEOS = ('beau', 'pluie', 'orage', 'neige', 'brume', 'petales', 'feuilles', 'lucioles')
+
+
+def _temps_fichier():
+    return os.path.join(DONNEES, 'temps.json')
+
+
+def temps_reglages():
+    try:
+        with open(_temps_fichier(), encoding='utf-8') as f:
+            r = json.load(f)
+    except (OSError, ValueError):
+        r = {}
+    if not isinstance(r, dict):
+        r = {}
+    r['vitesse'] = _nombre(r.get('vitesse'), 0, 1440, 1)
+    if not isinstance(r.get('ref_jeu'), (int, float)):
+        r['ref_jeu'] = None
+    r['ref_reel'] = _nombre(r.get('ref_reel'), 0, 1e12, 0)
+    r['meteo'] = str(r.get('meteo') or '')[:15]
+    r['meteo_fin'] = _nombre(r.get('meteo_fin'), 0, 1e12, 0)
+    return r
+
+
+def _temps_ecrire(r):
+    os.makedirs(DONNEES, exist_ok=True)
+    with open(_temps_fichier() + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(r, f, ensure_ascii=False, indent=1)
+    os.replace(_temps_fichier() + '.tmp', _temps_fichier())
+
+
+def _horloge_nas():
+    """Les secondes de l'horloge du NAS, comme sur une pendule (son fuseau compris) : l'heure du jeu « en temps réel »."""
+    return time.time() + time.localtime().tm_gmtoff
+
+
+def temps_jeu(r=None):
+    """Le temps du jeu en secondes (heure du jeu = ce nombre modulo 86 400, divisé par 3 600)."""
+    r = r or temps_reglages()
+    if r['ref_jeu'] is None:
+        return _horloge_nas()
+    return r['ref_jeu'] + (time.time() - r['ref_reel']) * r['vitesse']
+
+
+def temps_vue(r=None):
+    """Ce que le jeu reçoit (présence et /api/temps) : s = le temps du jeu, v = sa vitesse, m = la météo partout (mr secondes)."""
+    r = r or temps_reglages()
+    out = {'s': round(temps_jeu(r), 2), 'v': r['vitesse']}
+    if r['meteo'] and r['meteo_fin'] > time.time():
+        out['m'] = r['meteo']; out['mr'] = int(r['meteo_fin'] - time.time())
+    return out
+
+
+def temps_admin(d):
+    """Admin → Temps et météo : régler la vitesse, l'heure, revenir au temps réel, une météo partout."""
+    r = temps_reglages(); act = d.get('action'); maintenant = time.time()
+    if act == 'vitesse':                  # le temps du jeu continue d'où il est, à la nouvelle vitesse
+        s = temps_jeu(r)
+        r['vitesse'] = round(_nombre(d.get('vitesse'), 0, 1440, 1), 3); r['ref_jeu'] = s; r['ref_reel'] = maintenant
+        journal('Admin : le temps du jeu va %s' % ('arrêté' if not r['vitesse'] else 'x%g' % r['vitesse']))
+    elif act == 'heure':                  # mettre l'heure du jeu (le jour suivant si c'est plus tôt : le temps ne recule pas)
+        h = _nombre(d.get('heure'), 0, 23.999, 12); s = temps_jeu(r)
+        n = (s // 86400) * 86400 + h * 3600
+        if n < s:
+            n += 86400
+        r['ref_jeu'] = n; r['ref_reel'] = maintenant
+        journal('Admin : l\'heure du jeu mise à %dh%02d' % (int(h), int(h * 60) % 60))
+    elif act == 'reel':                   # l'heure du NAS, à vitesse normale (comme au début)
+        r['ref_jeu'] = None; r['vitesse'] = 1; r['ref_reel'] = 0
+        journal('Admin : le jeu revient à l\'heure réelle')
+    elif act == 'meteo':
+        m = str(d.get('meteo') or '')
+        if m in ('', 'auto'):
+            r['meteo'] = ''; r['meteo_fin'] = 0
+        elif m in TEMPS_METEOS:
+            r['meteo'] = m; r['meteo_fin'] = maintenant + 60 * _nombre(d.get('minutes'), 1, 7 * 1440, 60)
+        else:
+            raise MajErreur('Météo inconnue : %s' % m)
+        journal('Admin : météo partout : %s' % (r['meteo'] or 'comme les cartes'))
+    if act in ('vitesse', 'heure', 'reel', 'meteo'):
+        _temps_ecrire(r)
+    s = temps_jeu(r)
+    return dict(temps_vue(r), reel=int(r['ref_jeu'] is None), heure=round((s % 86400) / 3600, 4), jour=int(s // 86400),
+                meteos=list(TEMPS_METEOS), enligne=len(_en_ligne()),
+                cartes={k: {'meteo': v['meteo'], 'reste': int(v['fin'] - time.time())} for k, v in vivant_etat()['meteo'].items() if v.get('fin', 0) > time.time()})
 
 
 # ---------------------------------------------------------------- jouer ensemble (comme Animone 2D, « Jouer ensemble » de l'admin)
@@ -4546,6 +4639,8 @@ class Requete(BaseHTTPRequestHandler):
                                  f'<h1>Serveur d\'Animone 3D</h1><p>{n} fichiers de contenu dans {RACINE}.</p>'
                                  f'<p>Release installée : {v}. <a href="/admin">Page d\'admin</a> · <a href="/maj">Mises à jour</a></p>').encode(),
                                 'text/html; charset=utf-8')
+        if chemin == '/api/temps':                   # le jeu, au lancement (source/carte.h, tempsDemander) : l'heure du jeu
+            return self._json(temps_vue())
         if chemin == '/api/maj':                     # le jeu (source/maj.h) : quelle version du jeu le NAS peut donner
             return self._json(jeux_etat())
         if chemin.startswith('/jeu/') and chemin[5:] in JEUX:   # le .nro ou l'APK, pour la mise à jour du jeu
@@ -4658,6 +4753,9 @@ class Requete(BaseHTTPRequestHandler):
                 self.send_header('Content-Length', str(len(data))); self.end_headers(); self.wfile.write(data)
                 return
             d = json.loads(corps or b'{}')
+            if quoi == 'temps':                       # le temps du jeu et la météo partout
+                with _jeu_verrou:
+                    return self._json(temps_admin(d))
             if quoi == 'multi':                       # jouer ensemble (comme l'atelier d'Animone 2D)
                 with _jeu_verrou:
                     return self._json(multi_admin(d))

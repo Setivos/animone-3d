@@ -245,6 +245,14 @@ saison avec `meteoDate`) se voit : pluie, neige, brume, pétales, lucioles, auss
 moment (`moment` des rencontres : jour, nuit, pluie, neige, rare ; ou une `date`) ; les **hautes herbes rares** ont leurs Animones
 à elles et deux fois plus de brillants. Pour essayer : `ANIMONE_HEURE=23`. Étape 58 du scénario, captures `43` à `48`.
 
+**Temps et météo dans l'admin** (demande de steve, 2026-12-20) : l'onglet **Temps et météo** de `http://<nas>:8886/admin` règle la
+vitesse du temps du jeu (normale, x2 … x72 = une journée en 20 min, une durée au choix, ou arrêté), met l'heure à la main, revient à
+l'heure réelle du NAS, et peut mettre une météo sur toutes les cartes du dehors pendant un moment. Le NAS donne ce temps à toutes les
+consoles (`/api/temps` au lancement, puis `temps` dans chaque présence en ligne ; `temps_admin` / `temps_vue` de `serveur3d.py`,
+`donnees/temps.json`) ; le jeu (`TJ`, `tempsJeuSec`, `tempsLire` de `carte.h`) le fait avancer à la même vitesse, le garde dans
+`<données>/temps.json` pour jouer sans le NAS, et tire la météo de chaque carte à partir de ce temps (une toutes les 3 heures du jeu) :
+la même pour tous les joueurs en ligne. Étape 78 du scénario (capture `98-temps-nuit-neige`), `python3 tools/test_temps.py` pour le serveur.
+
 ### Obstacles, rochers, sources, messages et scènes
 
 Comme Animone 2D : des **obstacles** bouchent des passages (ronces, rocher fissuré, feu, tas de feuilles, Animone grognon, glace…) ;

@@ -2189,6 +2189,30 @@ static int autotestMaj(float dt) {
             if (P.n > 1) { int k = B.moi ? 0 : 1; P.equipe[k].pv = 0; B.etat = B_MENU; sacUtiliserCombat("etoile-reveil", k); verifier(P.equipe[k].pv > 0 && sacCompte("etoile-reveil") == 0, "l'Étoile Réveil relève un Animone K.O."); }
             B.apres = NULL; B.nev = B.iev = 0; B.issue = 0; ETAT = E_MONDE; P = garde; drapChange(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 78: { /* le temps du jeu donné par le NAS (admin → Temps et météo, demande de steve 2026-12-20) : plus vite que l'horloge, la même météo pour tous */
+        static char envH[16]; static int rencontres;
+        if (ATH.phase == 0) { rencontres = OPT.rencontres;
+            const char *e = getenv("ANIMONE_HEURE"); snprintf(envH, sizeof envH, "%s", e ? e : ""); unsetenv("ANIMONE_HEURE");
+            heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 0; C.id[0] = 0; mondeEntrer("route-1", 1.5f, 1.5f);
+            tempsLire("{\"s\":82800,\"v\":60}", 0);                     /* 23 h, une minute du jeu par seconde */
+            verifier(TJ.ok && estNuit() && fabsf(heureJeu() - 23) < .05f, "le NAS dit 23 h : il fait nuit dans le jeu");
+            /* deux consoles qui reçoivent le même temps tirent la même météo ; elle change toutes les 3 heures du jeu */
+            meteoMaj(); char m1[16]; snprintf(m1, sizeof m1, "%s", C.meteo);
+            tempsLire("{\"s\":82000,\"v\":60}", 0); meteoMaj(); int pareil = !strcmp(m1, C.meteo);
+            int change = 0; char m0[16]; for (int k = 0; k < 40 && !change; k++) { char b[60]; snprintf(b, sizeof b, "{\"s\":%d,\"v\":60}", k * 10800 + 100); tempsLire(b, 0); meteoMaj();
+                if (!k) snprintf(m0, sizeof m0, "%s", C.meteo); else if (strcmp(m0, C.meteo)) change = 1; }
+            verifier(pareil && change, "la même météo pour le même temps du jeu, une autre quelques heures plus tard");
+            tempsLire("{\"s\":82800,\"v\":60,\"m\":\"neige\",\"mr\":600}", 0); meteoMaj();
+            verifier(!strcmp(C.meteo, "neige"), "une météo partout, choisie dans l'admin");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > 1.5f) {
+            float h = heureJeu(); verifier(h > 23 + 1.f / 60 && h < 23 + 3.f / 60, "x60 : en 1,5 s, une minute et demie passe dans le jeu");
+            capture("98-temps-nuit-neige"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) {
+            tempsLire("{\"s\":43200,\"v\":0}", 0); verifier(!estNuit() && fabsf(heureJeu() - 12) < .01f, "le temps arrêté à midi");
+            TJ.ok = 0; TJ.meteo[0] = 0; OPT.rencontres = rencontres; if (envH[0]) setenv("ANIMONE_HEURE", envH, 1);
+            meteoMaj(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

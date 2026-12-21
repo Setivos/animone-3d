@@ -46,6 +46,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Objets des cartes (lot 2) : `HB_OBSTACLE` (table `OBST` de carte.h = celle d'Animone 2D), `HB_SOURCE`, `HB_ROCHER` (`rocherPousser`,
   drapeau « rocher:<carte>:<id>:x:y », `plaquesMaj` : une dalle ne réagit qu'à un rocher), `HB_MESSAGE`, `HB_SCENE` (`SC`, `sceneEtape`),
   `HB_LUMIERE`, tous dans histoire.h ; écrits par `convertir_cartes.py`. Obstacles et rochers bloquent leur case (`C.bloque`).
+- Temps et météo (steve, 2026-12-20) : onglet « Temps et météo » de `/admin` (`temps_admin` / `temps_vue` de serveur3d.py, `donnees/temps.json`) :
+  vitesse, heure, arrêt, temps réel, météo partout. Le jeu : `TJ` / `tempsJeuSec` / `tempsLire` / `tempsDemander` (carte.h ; `/api/temps` au lancement,
+  `temps` de la présence, `EL.temps`), `heureJeu` et le tirage de `meteoMaj` en découlent (même météo pour tous). Étape 78, `tools/test_temps.py`.
 - Monde, suite (lot 2) : monture et surf (`M.monture`, `M.surf`, `montureDispo` / `nageurDispo` / `eclaireur` dans jeu.h ; l'eau a
   `C.bloque = 2` et se traverse avec `PHYS_EAU`), pêche (`source/peche.h`), grottes `sombre` (la lumière de l'`eclaireur` : `lampePoser` de carte.h, `uLampe` du shader, posée avant `scene3D`), Répulsif (`P.repousse`), carte du monde
   (données `source/carte_monde.h`, écran recopié de zones.h d'Animone 2D dans `source/carte2d.h`, `contenu/monde.json` écrit par `convertir_cartes.py`). Le menu a des lignes variables : `menuListe` / `menuIdx(MN_…)`.

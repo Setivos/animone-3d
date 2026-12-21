@@ -157,6 +157,7 @@ int main(int argc, char **argv) {
     audioInit();
     { Uint32 t0 = SDL_GetTicks(); nasSynchro(AUTOTEST ? NULL : nasEcran); nasVerifierVersion(); santeApresSynchro(SDL_GetTicks() - t0); }
     majVerifier();                    /* une nouvelle version du jeu sur le NAS ? (proposée à l'écran titre) */
+    tempsDemander();                  /* l'heure du jeu (admin → Temps et météo), la même pour toutes les consoles */
     carteInit(); effetsInit(); histoireInit(); contenuCharger(); optionsCharger();
     if (AUTOTEST && !strncmp(test, "nas", 3)) { int e = autotestNas(test); SDL_Quit(); return e ? 2 : 0; }
     if (NESP == 0) SDL_Log("Aucun Animone : le dossier du contenu est-il là ? (%s)", CONTENU);
