@@ -2257,7 +2257,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 6) { AL.ouvert = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     case 80: { /* l'Animone en liberté (proposition 11) : on s'arrête, il va cueillir l'arbuste, puis il flaire la cachette du jour */
-        if (ATH.phase == 0) { CP.force = 1; OPT.rencontres = 0; heureForcee = 12;
+        if (ATH.phase == 0) { CP.force = 1; OPT.rencontres = 0; heureForcee = 12; M.monture = 0; M.surf = 0; PHYS_EAU = 0; V.calin = 0; M.nlignes = 0; MN.page = PG_AUCUNE;
             for (int i = P.ndrap - 1; i >= 0; i--) if (!strncmp(P.drap[i], "arbuste:plage-coquillages:8", 27)) oterDrap(P.drap[i]);
             C.id[0] = 0; mondeEntrer("plage-coquillages", 6.5f, 4.5f); M.suiv = v3(6.5f, M.y, 5.5f); M.ntrace = 0; M.vitesse = 0;
             ATH.i = sacCompte("baie-douce"); ATH.phase = 1; AT.t = 0; ATH.k = 0; break; }
