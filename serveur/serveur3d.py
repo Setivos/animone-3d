@@ -1038,6 +1038,8 @@ def meuble_formes_propres(m, vide=False):
                 o['lat'] = lat
         if s.get('miroir'):
             o['miroir'] = True
+        if s.get('lien') in ('bras', 'coin'):        # un décor à « relier » (haie, barrière) : vers chaque voisin, ou un quart plein
+            o['lien'] = s['lien']
         out.append(forme_texture(s, o))
     return out
 
@@ -1236,7 +1238,7 @@ def meuble_remettre(sorte):
 # L'apparence du héros : contenu/apparence3d.json, lu par source/apparence.h. Des pièces (coiffures, hauts, bas, chaussures, chapeaux,
 # accessoires) en formes simples comme les meubles (+ « jambe » : sur chaque jambe ; couleur « teinte » = la couleur choisie par le joueur),
 # et les couleurs proposées pour chaque partie. La page change une pièce avec un aperçu du héros entier, en ajoute, en supprime.
-AP_PARTIES = ('peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')   # + la pièce « corps » (le corps de base)
+AP_PARTIES = ('peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'barbe', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')   # + la pièce « corps » (le corps de base)
 AP_JETONS = ('teinte', 'teinte-sombre', 'teinte-claire') + AP_PARTIES
 _ap_verrou = threading.Lock()
 
@@ -1397,6 +1399,30 @@ def apparence_remettre(pid):
         return {'ok': 1}
 
 
+def apparence_acces(d):
+    """Comment avoir les pièces (page Personnages → « Comment avoir les pièces », demande de steve 2026-12-21) : pour plusieurs pièces d'un coup,
+    de base (pas de verrou), à gagner (verrou + médaille « succes » ou couture), en vente (verrou + prix) ; {pieces: {id: {verrou, prix, succes}}}."""
+    with _ap_verrou:
+        f, version = _ap_fichier()
+        if d.get('version') and d['version'] != version:
+            raise MajErreur('Les personnages ont changé depuis que vous les avez ouverts (autre onglet ?). Rechargez la page.')
+        pieces = d.get('pieces') if isinstance(d.get('pieces'), dict) else {}
+        par_id = {x.get('id'): x for x in f['pieces']}
+        n = 0
+        for pid, v in pieces.items():
+            p = par_id.get(pid)
+            if not p or p.get('partie') == 'corps' or not isinstance(v, dict):
+                continue
+            _ap_champs(p, dict(v, nom=p.get('nom'), aussi=p.get('aussi', '')))
+            p['formes'] = p.pop('formes', [])                    # (les formes à la fin, plus lisible)
+            n += 1
+        if not n:
+            raise MajErreur('Aucune pièce à changer.')
+        r = atelier_ecrire('apparence3d.json', f, version, 'comment avoir %d pièce(s)' % n)
+        journal('Admin : comment avoir %d pièce(s) des personnages' % n)
+        return {'ok': 1, 'n': n, 'version': r['version']}
+
+
 def apparence_couleurs(d):
     """Les couleurs proposées pour chaque partie et les pièces de départ."""
     with _ap_verrou:
@@ -1513,6 +1539,12 @@ def decor_ecrire(d):
             n['surleau'] = True
         if d.get('aligner', x.get('aligner')):
             n['aligner'] = True
+        if d.get('relier', x.get('relier')):       # haie, barrière : reliée à ses voisins (coins, T)
+            n['relier'] = True
+        if d.get('batiment', x.get('batiment')):   # posé sur 3 x 3 cases (estBatiment de decors.h)
+            n['batiment'] = True
+        if x.get('seulJSON'):                      # dessiné seulement d'après ce fichier (pas de dessin en C à comparer)
+            n['seulJSON'] = True
         if d.get('traversable', x.get('traversable')):      # on passe au travers (sinon on bute contre ses formes)
             n['traversable'] = True
         v = round(_nombre(d.get('varier'), 0, 0.5, 0), 3)
@@ -1540,7 +1572,7 @@ def decor_nouveau(d):
         base = next((x for x in f['decors'] if x.get('nom') == d.get('depuis')), None)
         x = {'nom': nom, 'titre': str(d.get('titre') or nom).strip()[:40]}
         if base:
-            for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable'):
+            for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable', 'relier', 'batiment'):
                 if base.get(k):
                     x[k] = base[k]
         x['formes'] = meuble_formes_propres(json.loads(json.dumps(base['formes'])) if base else
@@ -1668,8 +1700,9 @@ def atelier_index():
             'typesCouleurs': {t.get('id'): t.get('couleur') for t in lj('types.json', {}).get('types', []) if isinstance(t, dict)},
             'quetes': [q.get('id') for q in lj('quetes.json', {}).get('quetes', [])],
             'decors': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('decor', []) if x.get('type')}
-                             | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('nom')}),
-            'maisons': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('maisons', []) if x.get('type')}),
+                             | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('nom') and not x.get('batiment')}),
+            'maisons': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('maisons', []) if x.get('type')}
+                              | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('batiment') and x.get('nom')}),
             'fichiers': sorted(r for r in fichiers() if r.endswith('.json') and '/' not in r)}
 
 
@@ -5441,6 +5474,8 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(apparence_remettre(str(d.get('id', ''))))
             if quoi == 'apparence_couleurs':
                 return self._json(apparence_couleurs(d))
+            if quoi == 'apparence_acces':
+                return self._json(apparence_acces(d))
             if quoi == 'supprimer':
                 contenu_supprimer(d.get('chemin')); return self._json({'ok': 1})
             if quoi == 'reglages':

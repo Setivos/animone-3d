@@ -607,8 +607,8 @@ sans teinte (`varianteDe`, `MEUBLE_VARIANTE` de decors.h, `meubleAVariante` / `m
 
 ### Éditeur des décors 3D des cartes (page d'admin du NAS)
 
-**Modèles 3D → Décors des cartes** : les 105 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, champignons, tente,
-lanternes, statues, puits, cristaux… et les 32 bâtiments : maison, moulin, phare, château, arène…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
+**Modèles 3D → Décors des cartes** : les 126 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, champignons, tente,
+lanternes, statues, puits, cristaux… et les 38 bâtiments : maison, maison à colombages, pagode, moulin, phare, château, arène…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
 (`decorJSON` de `source/decors.h`, appelé par `decorPiece` de carte.h et par le décor des combats). « Tourné au hasard » et
 « taille au hasard ± » font varier chaque case. Changer, créer (copié d'un autre ; on le pose ensuite dans une carte avec
 l'atelier → Cartes → Décor), supprimer (la carte reprend le dessin écrit dans le jeu), remettre comme dans la Release.
@@ -619,7 +619,24 @@ Un décor a aussi ses **variantes** (liste « Variante » → « Nouvelle varian
 peinture ou son .glb (`decors3d/<nom>-<variante>.glb`) ; chaque case de la carte prend au hasard le modèle de base ou une variante
 (`decorJSONDessiner`), collisions comprises.
 `ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
-l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
+l'étape 63 du scénario vérifie qu'elles font les mêmes triangles (sauf les décors marqués `"seulJSON": true`, faits seulement dans ce fichier).
+
+### Décors, sol et maisons (demande de steve, 2026-12-21)
+
+- **Haies, barrières et murets reliés** : un décor `"relier": true` (case « relié à ses voisins » de l'admin) se raccorde à ses
+  voisins du même nom : coins, T, croisements. Ses formes de `"lien": "bras"` vont du centre au bord droit de la case et sont
+  refaites vers chaque voisin ; celles de `"lien": "coin"` remplissent le quart entre deux voisins quand la haie est épaisse ;
+  les autres (le poteau) restent au centre (`DECOR_LIENS` posé par `decorPiece` de carte.h, `decorJSONDessiner` de decors.h ;
+  `formesTriangles(…, liens)` de formes3d.js pour l'atelier). Sortes : `barriere`, `barriere-blanche`, `palissade`, `muret`,
+  `haie`, `haie-fleurie`, `cloture-fer`.
+- **Jointures des sols** : l'herbe (et la mousse, la neige) déborde sur son voisin chemin, sable, terre ou pavés : un bord
+  irrégulier, un fondu de couleur et quelques brins (`solJointures` de carte.h ; le même bord dans `carte3d.js` de l'atelier).
+- **Nouveaux décors** : banc, fontaine, pot de fleurs, charrette, tas de bois, boîte aux lettres, ruche, arche fleurie, torii,
+  lanterne japonaise.
+- **Nouvelles maisons** (`"batiment": true`, proposées par l'outil Bâtiment de l'atelier) : `maison-colombages`, `maison-etage`
+  (balcon), `chaumiere-ronde`, `maison-pilotis`, `maison-japonaise`, `maison-pierre` ; la `pagode` refaite à 3 toits.
+- Étape 82 du scénario : la carte d'essai `essai-decors` (faite par `essaiDecorsCarte` d'autotest.h), captures `82a` à `82f`.
+  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais).
 
 ### Studio IA : des prompts pour d'autres IA (page d'admin du NAS, demande de steve)
 
@@ -690,7 +707,7 @@ il était confondu avec celui de la police (`TEX_ATLAS` de texte.h), ce qui abî
 
 **Menu → Plus → Système → Mon apparence** : la couleur de peau, puis pour la coiffure, le haut, le bas, les chaussures, le chapeau
 et l'accessoire une pièce et une couleur (gauche / droite ou A ; « Au hasard » ; Y ou toucher le héros : le voir de dos). À droite,
-le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` (45 pièces : 9 coiffures, 10 hauts, 4 bas,
+le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` (9 coiffures au début, 20 avec celles de décembre et 7 barbes ; 10 hauts, 4 bas,
 5 chaussures, 10 chapeaux, 7 accessoires ; les couleurs proposées pour chaque partie), dessinées par `source/apparence.h` sur un corps
 de base (« jambe » : sur chaque jambe, qui bouge en marchant ; couleur « teinte » = la couleur choisie). Les tenues fermées (cape,
 kimono, oreilles de chat…) s'ouvrent comme dans Animone 2D : une médaille (`tenue` de `succes.json`, ou `succes` de la pièce), la
@@ -721,6 +738,18 @@ Elle se choisit dans Mon apparence (ligne « Taille », par 5 %), dans l'atelier
 (curseur, boutons Enfant / Adulte). Les bras sont des maillages à part (`PersoM` : corps, jambe, bras droit, bras gauche) qui se balancent
 en marchant, à l'opposé des jambes (`dessinerPersoM`) ; une forme est sur un bras si elle est à hauteur des bras et sur le côté, ou si
 « sur le bras » est coché dans Admin → Personnages (`bras` dans `apparence3d.json`). Étape 71 du scénario (capture `77-taille-bras`).
+
+**Coiffures homme et barbes** (demande de steve, 2026-12-21) : 11 coiffures de plus (rasé, brosse, raie sur le côté, undercut, banane,
+crête, afro, dreadlocks, chignon samouraï, mèche sur les yeux, dégarni) et une nouvelle partie **Barbe** (`AP_BARBE`, clé « barbe ») :
+collier de barbe, barbe courte, grande barbe, bouc, moustache, moustache en guidon, favoris. Pas de barbe au départ ; sans couleur
+choisie, la barbe a la couleur des cheveux (`lookCoul`). Les barbes redessinent la bouche devant elles (couleur « visage »). Elle se
+choisit dans Mon apparence, l'atelier → Habitants et l'admin → Personnages ; une ancienne apparence (sans « barbe: ») se relit sans
+barbe. Étape 81 du scénario (captures `99h-apparence-barbe`, `99i-coiffures`, `99j-barbes`).
+
+**Comment avoir les pièces** (admin → Modèles 3D → Personnages, demande de steve 2026-12-21) : pour chaque pièce, « De base » (tout le
+monde l'a), « À gagner » (sa médaille, ou une médaille / une recette de couture qui la donne), « En vente » (son prix, dans Mon
+apparence) ou « À gagner ou en vente » ; dans la fiche de la pièce, ou pour toute une partie d'un coup dans le tableau en bas de la
+page (`/api/admin/apparence_acces`, essayé par `tools/test_admin_plus.py`). Dans `apparence3d.json` : `verrou`, `prix`, `succes`.
 
 ### Autres options (comme Animone 2D)
 
