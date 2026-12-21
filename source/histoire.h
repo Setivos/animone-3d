@@ -351,6 +351,8 @@ static void vitrineVoir(Habitant *h); static void vitrineDessiner(Habitant *h); 
 static void minijeuBorne(Habitant *h); static void concoursPupitre(Habitant *h); static void minijeuDessinerObjet(Habitant *h, V3 p); static void minijeuxCarte(void);   /* minijeux.h */
 static void missionsOuvrir(void); static void missionsDessinerObjet(Habitant *h, V3 p); static void missionsCarte(void);   /* succes.h */
 static void raidOuvrir(void); static void raidDessinerObjet(Habitant *h, V3 p); static void raidCarte(void);   /* raid.h */
+static void albumVillageOuvrir(void); static void albumPanneauDessiner(Habitant *h, V3 p);   /* album.h */
+static void chantierOuvrir(void); static void chantier3dDessiner(Habitant *h, V3 p);         /* vivant.h */
 static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
 static void obstacleDegager(void) {
@@ -515,6 +517,15 @@ static void habitantsMaj(float dt) {
 }
 static int cartesEstJoueur(const Habitant *h); static void duelDresseur(Habitant *o);   /* cartes.h */
 static int boutiquesParler(Habitant *h);   /* boutiques.h */
+/* un arbuste à baies : plein aujourd'hui ? le cueillir (le joueur, ou l'Animone en liberté : compagnon.h) ; 0 s'il est vide */
+static int arbustePlein(const Habitant *h) { char k[80], p[80]; cleObjet(h, "arbuste", p, sizeof p); snprintf(k, sizeof k, "%s:%d", p, jourDuJeu()); return !aDrap(k); }
+static int arbusteCueillir(Habitant *h, char *id, size_t cap) {
+    char k[80], p[80]; cleObjet(h, "arbuste", p, sizeof p); snprintf(k, sizeof k, "%s:%d", p, jourDuJeu());
+    if (aDrap(k)) return 0;
+    for (int i = P.ndrap - 1; i >= 0; i--) if (!strncmp(P.drap[i], p, strlen(p))) oterDrap(P.drap[i]);   /* la cueillette d'hier */
+    poserDrap(k);
+    int n = lireDon(h->donne, id, cap); sacAjouter(id, n); return n;
+}
 static void histoireParler(Habitant *h) {
     histoireCharger();
     char b[220]; int i = (int)(h - C.pnj);
@@ -530,6 +541,8 @@ static void histoireParler(Habitant *h) {
     case HB_CONCOURS: concoursPupitre(h); return;
     case HB_MISSIONS: missionsOuvrir(); return;
     case HB_RAID: raidOuvrir(); return;
+    case HB_PHOTOS: albumVillageOuvrir(); return;
+    case HB_CHANTIER: chantierOuvrir(); return;
     case HB_INTERRUPTEUR:
         if (aDrap(h->drapeau)) { dire("Le levier est déjà baissé."); return; }
         poserDrap(h->drapeau);
@@ -558,11 +571,9 @@ static void histoireParler(Habitant *h) {
         if (h->argent > 0) { P.argent += h->argent; snprintf(b, sizeof b, "Et %d pièces !", h->argent); dire(b); }
         histoireCarte(); return; }
     case HB_ARBUSTE: {
-        char k[80], p[80], id[40]; cleObjet(h, "arbuste", p, sizeof p); snprintf(k, sizeof k, "%s:%d", p, jourDuJeu());
-        if (aDrap(k)) { dire("Il n'y a plus de baies. Elles repoussent chaque jour !"); return; }
-        for (int i = P.ndrap - 1; i >= 0; i--) if (!strncmp(P.drap[i], p, strlen(p))) oterDrap(P.drap[i]);   /* la cueillette d'hier */
-        poserDrap(k);
-        int n = lireDon(h->donne, id, sizeof id); snprintf(b, sizeof b, "Tu cueilles %d x %s !", n, objetNom(id)); dire(b); sacAjouter(id, n);
+        char id[40]; int n = arbusteCueillir(h, id, sizeof id);
+        if (!n) { dire("Il n'y a plus de baies. Elles repoussent chaque jour !"); return; }
+        snprintf(b, sizeof b, "Tu cueilles %d x %s !", n, objetNom(id)); dire(b);
         return; }
     case HB_ANIMONE:
         for (int k = 0; k < h->ntexte; k++) dire(h->texte[k]);
@@ -874,6 +885,8 @@ static void histoireDessiner3D(void) {
         case HB_MINIJEU: case HB_CONCOURS: minijeuDessinerObjet(h, p); break;
         case HB_MISSIONS: missionsDessinerObjet(h, p); break;
         case HB_RAID: raidDessinerObjet(h, p); break;
+        case HB_PHOTOS: albumPanneauDessiner(h, p); break;
+        case HB_CHANTIER: chantier3dDessiner(h, p); break;
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;

@@ -325,6 +325,22 @@ static int autotestEnLigne(float dt) {
         int vu = 0; for (int k = 0; k < M.nlignes; k++) if (strstr(M.lignes[k], "1. Sam : 55")) vu = 1;
         verifier(pu && vu, "au pupitre : Sam est premier de la semaine avec 55");
         M.nlignes = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
+    /* ---- les photos du village (album.h, proposition 9) : Sam partage une photo, le panneau du village la montre, un cœur ---- */
+    case 44: if (AT.t > .5f) { mondeEntrer(QUARTIER, 44.5f, 5.5f);
+        Habitant *pa = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PHOTOS) pa = &C.pnj[i];
+        verifier(pa != NULL, "le panneau des photos est au Village des Joueurs");
+        albumLire(); int avant = AL.n; photoPrendre(); verifier(AL.n == avant + 1 || AL.n == MAXPHOTOS, "une photo dans l'album");
+        verifier(albumPartager(AL.n - 1), "la photo part au panneau du village (NAS)");
+        if (pa) { atDevant(pa); histoireParler(pa); }
+        verifier(AL.ouvert && AL.village && ALV.n >= 1 && !strcmp(ALV.p[0].nom, "Sam"), "au panneau : la photo de Sam");
+        albumAimer(0); verifier(ALV.p[0].moi && ALV.p[0].aime == 1, "un cœur sur la photo");
+        albumAimer(0); verifier(!ALV.p[0].moi && ALV.p[0].aime == 0, "le cœur s'enlève");
+        albumAimer(0); verifier(albumVillageTex(0) != 0, "l'image de la photo vient du NAS");
+        atlSuite(); } break;
+    case 45: if (AT.t > .4f) { capture("99-photos-village"); atlSuite(); } break;
+    case 46: ALV.vue = 0; atlSuite(); break;
+    case 47: if (AT.t > .4f) { capture("99b-photo-village"); atlSuite(); } break;
+    case 48: AL.ouvert = 0; ALV.vue = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break;
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -2214,6 +2230,59 @@ static int autotestMaj(float dt) {
             tempsLire("{\"s\":43200,\"v\":0}", 0); verifier(!estNuit() && fabsf(heureJeu() - 12) < .01f, "le temps arrêté à midi");
             TJ.ok = 0; TJ.meteo[0] = 0; OPT.rencontres = rencontres; if (envH[0]) setenv("ANIMONE_HEURE", envH, 1);
             meteoMaj(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 79: { /* le village qui grandit (proposition 10) : l'échafaudage du Grand Chantier monte ; fini, le pont est sur l'étang.
+                  Et le panneau des photos du Village des Joueurs (proposition 9 ; sans NAS : il le dit) */
+        if (ATH.phase == 0) { OPT.rencontres = 0; heureForcee = 12;
+            cJSON *ch = cJSON_Parse("{\"id\":\"pont-riviere\",\"nom\":\"Le pont de la rivière\",\"avance\":60}"); chantier3dLire(ch); cJSON_Delete(ch);
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 4.5f, 8.5f);
+            Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CHANTIER) h = &C.pnj[i];
+            verifier(h && h->rx0 == 6 && h->rz0 == 8 && C.bloque[8][6] && C.sol[9][8] == '~', "le chantier du pont en cours : l'échafaudage à sa place, l'étang encore sans pont");
+            M.angle = PI / 2; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .5f) { capture("99c-chantier-en-cours"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) {
+            poserDrap("chantier:pont-riviere"); CHT.connu = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 4.5f, 8.5f);
+            int hab = 0; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CHANTIER && !C.pnj[i].cache) hab = 1;
+            verifier(!hab && C.sol[9][7] == 'p' && C.sol[9][12] == 'p', "le chantier fini : plus d'échafaudage, le pont traverse l'étang");
+            M.x = 7.5f; M.z = 9.5f; M.y = hauteurSol(M.x, M.z); M.caseX = 7; M.caseZ = 9;
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { capture("99d-chantier-fini"); ATH.phase = 4; break; }
+        if (ATH.phase == 4) {
+            oterDrap("chantier:pont-riviere"); C.id[0] = 0; mondeEntrer(QUARTIER, 44.5f, 5.5f);
+            Habitant *pa = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PHOTOS) pa = &C.pnj[i];
+            if (pa) { atDevant(pa); histoireParler(pa); }
+            verifier(pa && AL.ouvert && AL.village && ALV.n == 0 && strstr(ALV.msg, "en ligne"), "le panneau des photos du village (sans NAS, il demande de jouer en ligne)");
+            ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .4f) { capture("99e-photos-hors-ligne"); ATH.phase = 6; break; }
+        if (ATH.phase == 6) { AL.ouvert = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 80: { /* l'Animone en liberté (proposition 11) : on s'arrête, il va cueillir l'arbuste, puis il flaire la cachette du jour */
+        if (ATH.phase == 0) { CP.force = 1; OPT.rencontres = 0; heureForcee = 12;
+            for (int i = P.ndrap - 1; i >= 0; i--) if (!strncmp(P.drap[i], "arbuste:plage-coquillages:8", 27)) oterDrap(P.drap[i]);
+            C.id[0] = 0; mondeEntrer("plage-coquillages", 6.5f, 4.5f); M.suiv = v3(6.5f, M.y, 5.5f); M.ntrace = 0; M.vitesse = 0;
+            ATH.i = sacCompte("baie-douce"); ATH.phase = 1; AT.t = 0; ATH.k = 0; break; }
+        if (ATH.phase == 1) {
+            if (CP.etat == CP_MONTRE && CP.cible == 1 && !ATH.vuCombat) { ATH.vuCombat = 1; capture("99f-compagnon-baies"); }
+            if (sacCompte("baie-douce") > ATH.i && CP.etat == CP_MONTRE) {
+                verifier(sacCompte("baie-douce") == ATH.i + 2 && strstr(M.info, "a cueilli 2 x"), "arrêté, l'Animone part cueillir l'arbuste pour toi (2 Baies Douces)");
+                verifier(CP.cache, "la cachette du jour est sur la plage");
+                M.x = CP.cx + 2.5f; M.z = CP.cz + .5f; if (M.x >= C.L - 1) M.x = CP.cx - 1.5f;     /* on va près de la cachette */
+                M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x, M.y, M.z + 1); ATH.i = NBRI;
+                CP.etat = CP_SUIT; CP.attente = 0; ATH.phase = 2; AT.t = 0; ATH.vuCombat = 0; }
+            else if (AT.t > 25) { verifier(0, "l'Animone cueille l'arbuste"); ATH.phase = 3; }
+            break; }
+        if (ATH.phase == 2) {
+            if (CP.revele) {
+                verifier(NBRI == ATH.i + 1 && BRI[NBRI - 1].x == CP.cx && BRI[NBRI - 1].z == CP.cz && strstr(M.info, "flairé une cachette"), "il flaire la cachette : un point brillant de plus");
+                ATH.phase = 3; AT.t = 0; }
+            else if (AT.t > 25) { verifier(0, "l'Animone trouve la cachette"); ATH.phase = 4; }
+            break; }
+        if (ATH.phase == 3 && AT.t > .3f) { capture("99g-compagnon-cachette"); ATH.phase = 4; break; }
+        if (ATH.phase == 4) {
+            int n0 = P.ncollecPris; M.x = CP.cx + .5f; M.z = CP.cz + .5f; M.caseX = CP.cx; M.caseZ = CP.cz; M.nlignes = 0;
+            verifier(CP.revele && vieInteragir() && P.ncollecPris == n0 + 1, "le joueur fouille la cachette avec A");
+            M.nlignes = 0; M.vitesse = 2; verifier(!compagnonMaj(1.f / 60) && CP.etat == CP_SUIT, "le joueur repart : l'Animone revient le suivre");
+            CP.force = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

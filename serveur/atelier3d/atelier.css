@@ -136,3 +136,6 @@ ul.afaire { padding-left:1.2em; } ul.afaire li { margin:.3em 0; }
 /* les pages de l'admin du NAS dans l'atelier (commun.js, pageAdmin) */
 #page.pleine { margin:-1em; } .admin-dans { width:100%; height:calc(100vh - 60px); border:none; display:block; background:#fffaf0; }
 .b.vert { background:var(--vert, #3f9d5c); }
+.photos-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.photo-carte img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: auto; }
+.photo-carte div { margin: 6px 0; font-size: 14px; }

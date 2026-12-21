@@ -187,6 +187,19 @@ PAGES.tresors = async z => {
       el('button', {class: 'b', onclick: async () => { try { const x = await dir('tresors', {action: 'creer', tresor: lire()}); dire('Trésor ' + (x.code || '') + ' enregistré.', true); onglet('tresors'); } catch (e) { dire(e.message, false); } }}, 'Enregistrer le trésor')));
 };
 
+// ---------------------------------------------------------------- les photos du village (album.h : le panneau du Village des Joueurs)
+PAGES.photos = async z => {
+  const r = await api('photos', {});
+  const g = el('div', {class: 'photos-grille'});
+  for (const x of r.photos) g.append(el('div', {class: 'carte photo-carte'},
+    el('img', {src: '/api/jeu/photo/' + x.n, alt: x.lieu, loading: 'lazy'}),
+    el('div', {}, el('b', {}, x.nom), ' · ', x.lieu, ' · ', x.jour, ' · ♥ ', String(x.aime)),
+    el('button', {class: 'b gris petit', onclick: async () => { if (confirm('Retirer cette photo du panneau du village ?')) { await api('photos', {retirer: x.n}); onglet('photos'); } }}, 'Retirer')));
+  z.append(el('h2', {class: 'titre'}, 'Photos du village'),
+    el('p', {class: 'aide'}, 'Les photos que les joueurs partagent depuis leur album (« A : partager au village »). Elles sont au panneau des photos du Village des Joueurs, avec leurs cœurs. Les 60 dernières sont gardées ; « Retirer » enlève une photo pour tout le monde.'),
+    r.photos.length ? g : el('p', {}, 'Aucune photo partagée pour l\'instant.'));
+};
+
 // ---------------------------------------------------------------- le tournoi scellé
 PAGES.tournoi = async z => {
   const r = await dir('tournoi'), g = r.reglages;

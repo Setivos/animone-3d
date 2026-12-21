@@ -2656,6 +2656,9 @@ def jeu_api(quoi, d):
         if quoi in ('couleur_baptiser', 'couleur_liste'):
             pid, p = _session(d)
             return _couleurs_api(quoi, d, pid, p)
+        if quoi in ('photo_partager', 'photo_liste', 'photo_aimer'):
+            pid, p = _session(d)
+            return _photos_api(quoi, d, pid, p)
         if quoi in ('concours_score', 'concours_classement'):
             pid, p = _session(d)
             return _concours_api(quoi, d, pid, p)
@@ -2864,6 +2867,106 @@ def _concours_api(quoi, d, pid, p):
         q['reclame'].setdefault(cid, []).append(pid)
         concours_ecrire(q)
     return {'classement': classement, 'prix': prix, 'semaine': q['semaine']}
+
+
+# Les photos du village (album.h, proposition 9 de steve 2026-12-21) : un joueur partage une photo de son album (BMP 320 x 180) ;
+# le panneau des photos du Village des Joueurs les montre toutes, avec des cœurs. donnees/photos-village/ : <n>.bmp et photos.json
+# ({'n', 'liste': [{n, pid, nom, lieu, jour, t, aime: [pid…]}]}), les 60 dernières. L'admin peut en retirer une (/api/admin/photos).
+PHOTOS_MAX = 60
+_photos_verrou = threading.Lock()
+
+
+def photos_dossier():
+    return os.path.join(DONNEES, 'photos-village')
+
+
+def photos_lire():
+    try:
+        with open(os.path.join(photos_dossier(), 'photos.json'), encoding='utf-8') as f:
+            q = json.load(f)
+    except (OSError, ValueError):
+        q = {}
+    if not isinstance(q.get('liste'), list):
+        q['liste'] = []
+    q.setdefault('n', 0)
+    return q
+
+
+def photos_ecrire(q):
+    os.makedirs(photos_dossier(), exist_ok=True)
+    c = os.path.join(photos_dossier(), 'photos.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(q, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def photo_bmp_ok(b):
+    """Une vraie image BMP, petite (au plus 640 x 360)."""
+    if len(b) < 54 or b[:2] != b'BM':
+        return False
+    w, h = int.from_bytes(b[18:22], 'little', signed=True), abs(int.from_bytes(b[22:26], 'little', signed=True))
+    return 0 < w <= 640 and 0 < h <= 360
+
+
+def photo_fichier(n):
+    f = os.path.join(photos_dossier(), '%d.bmp' % int(n))
+    return f if os.path.exists(f) else None
+
+
+def photo_retirer(q, n):
+    q['liste'] = [x for x in q['liste'] if x.get('n') != n]
+    try:
+        os.remove(os.path.join(photos_dossier(), '%d.bmp' % n))
+    except OSError:
+        pass
+
+
+def _photos_api(quoi, d, pid, p):
+    with _photos_verrou:
+        q = photos_lire()
+        if quoi == 'photo_partager':
+            try:
+                b = base64.b64decode(str(d.get('image', '')), validate=True)
+            except ValueError:
+                raise JeuErreur("Cette photo n'est pas lisible.")
+            if not photo_bmp_ok(b):
+                raise JeuErreur("Cette photo n'est pas lisible.")
+            if sum(1 for x in q['liste'] if x.get('pid') == pid and time.time() - x.get('t', 0) < 3600) >= 5:
+                raise JeuErreur('Cinq photos par heure au plus : reviens un peu plus tard !')
+            q['n'] += 1; n = q['n']
+            os.makedirs(photos_dossier(), exist_ok=True)
+            with open(os.path.join(photos_dossier(), '%d.bmp' % n), 'wb') as f:
+                f.write(b)
+            q['liste'].append({'n': n, 'pid': pid, 'nom': p.get('nom', '?'), 'lieu': str(d.get('lieu', ''))[:47],
+                               'jour': str(d.get('jour', ''))[:11], 't': int(time.time()), 'aime': []})
+            while len(q['liste']) > PHOTOS_MAX:
+                photo_retirer(q, q['liste'][0]['n'])
+            photos_ecrire(q)
+            return {'ok': 1, 'n': n}
+        if quoi == 'photo_aimer':
+            n = int(_nombre(d.get('photo'), 0, 1e9))
+            x = next((x for x in q['liste'] if x.get('n') == n), None)
+            if not x:
+                raise JeuErreur("Cette photo n'est plus au panneau.")
+            if pid in x['aime']:
+                x['aime'].remove(pid)
+            else:
+                x['aime'].append(pid)
+            photos_ecrire(q)
+            return {'aime': len(x['aime']), 'moi': int(pid in x['aime'])}
+        return {'photos': [{'n': x['n'], 'nom': x.get('nom', '?'), 'lieu': x.get('lieu', ''), 'jour': x.get('jour', ''),
+                            'aime': len(x.get('aime', [])), 'moi': int(pid in x.get('aime', []))} for x in reversed(q['liste'])]}
+
+
+def photos_admin(d):
+    """L'admin : la liste des photos partagées ; {"retirer": n} en retire une."""
+    with _photos_verrou:
+        q = photos_lire()
+        if d.get('retirer') is not None:
+            photo_retirer(q, int(_nombre(d.get('retirer'), 0, 1e9)))
+            photos_ecrire(q)
+        return {'photos': [{'n': x['n'], 'nom': x.get('nom', '?'), 'lieu': x.get('lieu', ''), 'jour': x.get('jour', ''),
+                            'aime': len(x.get('aime', []))} for x in reversed(q['liste'])]}
 
 
 # Le raid du week-end (source/raid.h, comme Animone 2D) : un Animone géant (contenu raid.json) dont les PV sont partagés
@@ -3437,6 +3540,13 @@ def chantier_courant():
     return None, None
 
 
+def chantier_avance(ch, cst):
+    tot = don = 0
+    for k, n in (ch.get('besoins') or {}).items():
+        n = _borne(n, 1, 10 ** 7, 1); tot += n; don += min(n, int(cst['donne'].get(k, 0)))
+    return int(100 * don / tot) if tot else 0
+
+
 # --- le Légendaire errant : un seul pour tous ; il change de zone toutes les N minutes ; le premier qui l'attrape entre au Panthéon
 def _leg_region(carte):
     m = _contenu_json('monde.json')
@@ -3509,6 +3619,9 @@ def vivant_vue(pid, carte):
     fin = [k for k, v in vivant_etat()['chantiers'].items() if v.get('fini')]
     if fin:
         r['chFinis'] = fin
+    ch, cst = chantier_courant()            # le chantier en cours, vu en 3D (contenu/chantiers3d.json : son échafaudage monte)
+    if ch:
+        r['chantier'] = {'id': ch['id'], 'nom': str(ch.get('nom', 'Grand Chantier'))[:40], 'avance': chantier_avance(ch, cst)}
     lg = legendaire_vue(carte)
     if lg:
         r['leg'] = lg
@@ -5101,6 +5214,13 @@ class Requete(BaseHTTPRequestHandler):
                                  f'<h1>Serveur d\'Animone 3D</h1><p>{n} fichiers de contenu dans {RACINE}.</p>'
                                  f'<p>Release installée : {v}. <a href="/admin">Page d\'admin</a> · <a href="/maj">Mises à jour</a></p>').encode(),
                                 'text/html; charset=utf-8')
+        m = re.fullmatch(r'/api/jeu/photo/(\d+)', chemin)
+        if m:                                        # une photo du panneau du village (album.h)
+            f = photo_fichier(m.group(1))
+            if not f:
+                return self._envoie(b'introuvable', 'text/plain', 404)
+            with open(f, 'rb') as src:
+                return self._envoie(src.read(), 'image/bmp')
         if chemin == '/api/temps':                   # le jeu, au lancement (source/carte.h, tempsDemander) : l'heure du jeu
             return self._json(temps_vue())
         if chemin == '/api/maj':                     # le jeu (source/maj.h) : quelle version du jeu le NAS peut donner
@@ -5222,6 +5342,8 @@ class Requete(BaseHTTPRequestHandler):
                     return self._json(multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi == 'photos':                      # les photos du panneau du village (en retirer une)
+                return self._json(photos_admin(d))
             if quoi == 'publication':                 # le brouillon : ce qui attend, l'historique des publications
                 return self._json(publication_vue())
             if quoi == 'publication_nb':              # le nombre de changements en attente (le bouton « Publier » de l'atelier)

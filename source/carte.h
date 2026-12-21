@@ -18,7 +18,9 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_VITRINE,                  /* une vitrine de collection (maison.h) : role = la collection */
        HB_MINIJEU, HB_CONCOURS,     /* une borne de mini-jeu (role = le jeu), le pupitre d'un concours (role) : minijeux.h */
        HB_MISSIONS,                 /* le tableau des missions du jour (succes.h) */
-       HB_RAID };                   /* le portail du raid du week-end (raid.h) */
+       HB_RAID,                     /* le portail du raid du week-end (raid.h) */
+       HB_PHOTOS,                   /* le panneau des photos du Village des Joueurs (album.h) */
+       HB_CHANTIER };               /* l'échafaudage du Grand Chantier en cours (vivant.h, chantiers3d.json) */
 static void boutiquesPlacer(void);    /* boutiques.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
@@ -440,10 +442,12 @@ static void construireMurs(void) {
 }
 static cJSON *tourGenerer(int etage);   /* tour.h */
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
+static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
+    chantier3dCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);

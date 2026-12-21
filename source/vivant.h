@@ -387,6 +387,7 @@ static void fantomeBattu(Habitant *h) {
     M.nlignes = 0; M.ligne = 0; dire("Le fantôme s'efface en souriant. Son joueur recevra un mot !");
 }
 
+static void chantier3dLire(cJSON *ch); static void chantier3dPlacer(void);   /* plus bas : le village qui grandit */
 /* ---- ce que le NAS dit du monde (à chaque changement) ---- */
 static void vsLire(const char *txt) {
     cJSON *j = cJSON_Parse(txt); if (!j) return;
@@ -414,9 +415,11 @@ static void vsLire(const char *txt) {
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "fant")) if (VS.nfant < VS_FANT) { int k = VS.nfant++;
         snprintf(VS.fant[k].id, 24, "%s", jstr(it, "id", "")); snprintf(VS.fant[k].nom, 28, "%s", jstr(it, "nom", "?")); snprintf(VS.fant[k].equipe, 200, "%s", jstr(it, "equipe", "")); }
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "chFinis")) if (cJSON_IsString(it)) { char d[64]; snprintf(d, sizeof d, "chantier:%s", it->valuestring); poserDrap(d); }
+    chantier3dLire(cJSON_GetObjectItem(j, "chantier"));
     legLire(cJSON_GetObjectItem(j, "leg"));
     cJSON_Delete(j);
     if (!strcmp(VS.carte, C.id)) { vsMigrationsAppliquer(); fantomesPlacer(); }
+    chantier3dPlacer();
 }
 /* le bandeau des nouvelles (un événement, le Légendaire ici, une migration ici) */
 static void vsAnnonces(void) {
@@ -593,6 +596,77 @@ static void chantierOuvrir(void) {
     cJSON_Delete(r);
     direTexte("Grand Chantier", b);
     if (CHV.n) { snprintf(lig[CHV.n], 48, "Rien pour l'instant"); L[CHV.n] = lig[CHV.n]; vieQuestion("Qu'apportes-tu ?", L, CHV.n + 1, chantierChoisi); }
+}
+
+/* ---- le village qui grandit (proposition 10 de steve, 2026-12-21) : contenu/chantiers3d.json dit où se voit chaque Grand Chantier.
+   En cours (« chantier » de la présence : id, nom, avance), un échafaudage HB_CHANTIER à sa case, qui monte avec l'avancement ;
+   A devant lui = chantierOuvrir. Fini (drapeau « chantier:<id> », chFinis), carteCharger ajoute ses décors et ses sols (chantier3dCarte). */
+static struct { char id[40], nom[48]; int avance, connu; Mesh m; int mAvance; } CHT = {.mAvance = -1};
+static void chantier3dLire(cJSON *ch) {
+    if (!cJSON_IsObject(ch)) { CHT.connu = 0; return; }
+    snprintf(CHT.id, sizeof CHT.id, "%s", jstr(ch, "id", "")); snprintf(CHT.nom, sizeof CHT.nom, "%s", jstr(ch, "nom", "Grand Chantier"));
+    CHT.avance = (int)clampf((float)jnum(ch, "avance", 0), 0, 100); CHT.connu = CHT.id[0] != 0;
+}
+static cJSON *chantier3dLieu(const char *id) {
+    static cJSON *J; static int lu;
+    if (!lu) { lu = 1; J = lireJSON("chantiers3d.json"); }
+    cJSON *o = cJSON_GetObjectItem(J, id); return cJSON_IsObject(o) ? o : NULL;
+}
+static void chantier3dPlacer(void) {
+    Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CHANTIER) h = &C.pnj[i];
+    cJSON *l = CHT.connu ? chantier3dLieu(CHT.id) : NULL;
+    char d[64]; snprintf(d, sizeof d, "chantier:%s", CHT.id);
+    int ici = l && !strcmp(jstr(l, "carte", ""), C.id) && !aDrap(d);
+    if (h) { if (!ici || strcmp(h->role, CHT.id)) { h->cache = 1; C.bloque[h->rz0][h->rx0] = (unsigned char)h->bloqueAvant; h->sorte = HB_PNJ; h->role[0] = 0; } else return; }
+    if (!ici || C.npnj >= MAX_PNJ) return;
+    int x = (int)jnum(l, "x", 0), z = (int)jnum(l, "y", 0); if (x < 0 || z < 0 || x >= C.L || z >= C.H) return;
+    h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
+    h->sorte = HB_CHANTIER; h->id = 96020; snprintf(h->nom, sizeof h->nom, "%s", CHT.nom); snprintf(h->role, sizeof h->role, "%s", CHT.id);
+    h->x = h->x0 = x + .5f; h->z = h->z0 = z + .5f; h->rx0 = x; h->rz0 = z; h->bloqueAvant = C.bloque[z][x]; C.bloque[z][x] = 1;
+}
+/* l'échafaudage : quatre poteaux, des planchers et un mur de pierres qui montent avec l'avancement, un tas de planches, un fanion */
+static void chantier3dDessiner(Habitant *h, V3 p) {
+    int a = CHT.avance / 10 * 10;
+    if (a != CHT.mAvance || !CHT.m.n) {
+        liberer(&CHT.m); CHT.mAvance = a; Constr c = {0};
+        V3 bois = couleurHex("#a8794a"), fonce = couleurHex("#6e4526"), pierre = couleurHex("#c9c1b0");
+        float haut = .5f + 1.5f * a / 100.f;
+        for (int k = 0; k < 4; k++) cBoite(&c, transfo(v3(k & 1 ? .42f : -.42f, 1.f, k & 2 ? .42f : -.42f), v3(0, 0, 0), v3(.04f, 1.f, .04f)), fonce, 0);
+        for (float y = .5f; y <= haut + .01f; y += .5f) cBoite(&c, transfo(v3(0, y, .46f), v3(0, 0, 0), v3(.48f, .03f, .1f)), bois, 0);
+        cBoite(&c, transfo(v3(0, 1, 0), v3(0, 0, 50), v3(.03f, .62f, .03f)), fonce, 0);       /* la croix de Saint-André */
+        if (a > 0) cBoite(&c, transfo(v3(0, haut * .45f, -.05f), v3(0, 0, 0), v3(.36f, haut * .45f, .3f)), pierre, .1f);
+        for (int k = 0; k < 4; k++) cBoite(&c, transfo(v3(.75f, .05f + k * .07f, -.2f + (k & 1) * .04f), v3(0, 15.f * k, 0), v3(.35f, .03f, .07f)), bois, 0);
+        cTronc(&c, transfo(v3(-.42f, 2.f, -.42f), v3(0, 0, 0), v3(1, .4f, 1)), .015f, .015f, fonce, 0, 6);
+        cBoite(&c, transfo(v3(-.3f, 2.25f, -.42f), v3(0, 0, 0), v3(.12f, .07f, .01f)), couleurHex("#e8506a"), .2f);
+        CHT.m = envoyer(&c);
+    }
+    dessinerM(&CHT.m, m4mul(m4trans(p), m4rotY(h->angle)));
+}
+/* carteCharger : les chantiers finis ajoutent leurs décors et leurs sols à la carte (une case de « fini » remplace son décor) */
+static void chantier3dCarte(const char *id, cJSON *j) {
+    cJSON *J = lireJSON("chantiers3d.json"); if (!J) return;
+    for (cJSON *ch = J->child; ch; ch = ch->next) {
+        if (!cJSON_IsObject(ch) || strcmp(jstr(ch, "carte", ""), id)) continue;
+        char d[64]; snprintf(d, sizeof d, "chantier:%s", ch->string); if (!aDrap(d)) continue;
+        cJSON *dec = cJSON_GetObjectItem(j, "decor"); if (!dec) { dec = cJSON_CreateArray(); cJSON_AddItemToObject(j, "decor", dec); }
+        cJSON *f;
+        cJSON_ArrayForEach(f, cJSON_GetObjectItem(ch, "fini")) {
+            int x = (int)jnum(f, "x", -1), y = (int)jnum(f, "y", -1); if (x < 0 || y < 0) continue;
+            const char *sol = jstr(f, "sol", "");
+            if (sol[0]) { cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y);
+                if (cJSON_IsString(l) && (int)strlen(l->valuestring) > x) l->valuestring[x] = sol[0]; }
+            int niv = cJSON_IsNumber(cJSON_GetObjectItem(f, "niv")) ? (int)jnum(f, "niv", 1) : sol[0] == 'p' ? 1 : -1;     /* un pont : au niveau du sol */
+            if (niv >= 0) { cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
+                if (cJSON_IsString(l) && (int)strlen(l->valuestring) > x && (sol[0] != 'p' || l->valuestring[x] < '1' || cJSON_GetObjectItem(f, "niv"))) l->valuestring[x] = (char)('0' + (niv > 9 ? 9 : niv)); }
+            for (int k = cJSON_GetArraySize(dec) - 1; k >= 0; k--) { cJSON *o = cJSON_GetArrayItem(dec, k);
+                if ((int)jnum(o, "x", -1) == x && (int)jnum(o, "y", -1) == y) cJSON_DeleteItemFromArray(dec, k); }
+            if (jstr(f, "type", "")[0]) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "type", jstr(f, "type", ""));
+                cJSON_AddNumberToObject(o, "x", x); cJSON_AddNumberToObject(o, "y", y);
+                if (cJSON_IsNumber(cJSON_GetObjectItem(f, "angle"))) cJSON_AddNumberToObject(o, "angle", jnum(f, "angle", 0));
+                cJSON_AddItemToArray(dec, o); }
+        }
+    }
+    cJSON_Delete(J);
 }
 
 /* ---- la place du marché : une annonce (ce que je donne, ce que je veux) ; qui l'accepte paie, et chacun reçoit par courrier ---- */

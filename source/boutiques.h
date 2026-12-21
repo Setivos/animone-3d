@@ -91,6 +91,8 @@ static int btqRole(const char *role) { for (int i = 0; i < C.npnj; i++) if (!str
 /* appelé par carteCharger (après les joueurs de cartes) : le vendeur des Exploits sur sa carte, le marchand ambulant du jour */
 static void boutiquesPlacer(void) {
     boutiquesCharger(); int x, z;
+    albumPanneauPlacer();                 /* le panneau des photos du village (album.h) */
+    chantier3dPlacer();                   /* l'échafaudage du Grand Chantier en cours (vivant.h) */
     if (BTQ.exCarte[0] && !strcmp(BTQ.exCarte, C.id) && !btqRole("exploits")
         && duelCaseLibre(BTQ.exX >= 0 ? BTQ.exX : C.L / 2 + 1, BTQ.exY >= 0 ? BTQ.exY : C.H / 2, &x, &z))
         btqPnj(96001, x, z, BTQ.exNom, "exploits", couleurHex("#e8e4dc"), couleurHex("#6b4fa0"));

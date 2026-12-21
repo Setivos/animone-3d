@@ -7,9 +7,10 @@ Lance un serveur sur une copie du contenu et vérifie :
   - le brouillon et « Publier » : un changement de l'atelier n'arrive aux joueurs qu'une fois publié ; une console
     « aperçu » reçoit le brouillon ; « Annuler » remet le fichier des joueurs ; « Revenir à hier » ;
   - le tableau de bord en direct ; le calendrier du Maître du jeu (une action programmée se lance toute seule) ;
-  - les pages plus rapides (gzip, 304) ; l'assistant de contenu.
+  - les pages plus rapides (gzip, 304) ; l'assistant de contenu ;
+  - les photos du village (partager, voir, aimer, retirer dans l'admin) ; le chantier en cours dans la présence.
 Finit par « 0 erreur(s) » si tout va bien."""
-import http.cookiejar, json, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import base64, http.cookiejar, json, struct, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__)); DEPOT = os.path.dirname(ICI)
 PORT = 8897
@@ -122,6 +123,26 @@ def main():
             api('atelier/assistant', {'action': 'generer', 'sorte': 'objet', 'demande': 'une baie'}); verif(False, 'sans clé, « Écrire » explique quoi faire')
         except urllib.error.HTTPError:
             verif(True, 'sans clé, « Écrire » explique quoi faire')
+        # les photos du village (album.h) : une partie, une photo BMP 320 x 180
+        def jpost(quoi, d):
+            r = urllib.request.urlopen(urllib.request.Request(base + '/api/jeu/' + quoi, data=json.dumps(d).encode(), method='POST'), timeout=30)
+            return json.loads(r.read().decode('utf-8'))
+        sam = jpost('creer', {'nom': 'Sam', 'code': '1234'}); cle = {'id': sam['id'], 'jeton': sam['jeton']}
+        ligne = (320 * 3 + 3) // 4 * 4
+        bmp = b'BM' + struct.pack('<IHHI', 54 + ligne * 180, 0, 0, 54) + struct.pack('<IiiHHIIiiII', 40, 320, 180, 1, 24, 0, ligne * 180, 2835, 2835, 0, 0) + bytes([90, 160, 220]) * (ligne * 180 // 3) + b'\0' * (ligne * 180 % 3)
+        r = jpost('photo_partager', dict(cle, image=base64.b64encode(bmp).decode(), lieu='Bourg-Trèfle', jour='21/12/2026'))
+        verif(r.get('ok') == 1, 'une photo partagée au panneau du village')
+        verif('erreur' in jpost('photo_partager', dict(cle, image=base64.b64encode(b'pas une image').decode())), 'ce qui n\'est pas une image BMP est refusé')
+        l = jpost('photo_liste', cle)['photos']
+        verif(len(l) == 1 and l[0]['nom'] == 'Sam' and l[0]['aime'] == 0, 'le panneau la montre')
+        verif(jeu('/api/jeu/photo/%d' % l[0]['n'])[:2] == b'BM', 'son image est servie au jeu')
+        a = jpost('photo_aimer', dict(cle, photo=l[0]['n']))
+        verif(a == {'aime': 1, 'moi': 1}, 'un cœur')
+        verif(api('photos')['photos'][0]['aime'] == 1, 'l\'admin voit la photo et ses cœurs')
+        verif(api('photos', {'retirer': l[0]['n']})['photos'] == [] and jpost('photo_liste', cle)['photos'] == [], 'l\'admin la retire du panneau')
+        # le village qui grandit : le chantier en cours est dans la présence (avec son avancement)
+        v = jpost('presence', dict(cle, carte='bourg-trefle', x=1, z=1)).get('vivant') or {}
+        verif(v.get('chantier', {}).get('id') == 'pont-riviere' and v['chantier'].get('avance') == 0, 'la présence dit le chantier en cours : le pont, à 0 %')
         # pages plus rapides : gzip et 304
         q = urllib.request.Request(base + '/admin/formes3d.js', headers={'Accept-Encoding': 'gzip'})
         rep = urllib.request.urlopen(q, timeout=30); etag = rep.headers.get('ETag')
