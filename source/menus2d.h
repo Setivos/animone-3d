@@ -25,7 +25,12 @@
 static void listeZone(float *x, float *y, float *w, float *h) { e2Toile(); *x = SXv(LST_X); *y = SYv(LST_Y); *w = LST_W * K2; *h = LST_PAS * K2 - 6 * ECH; }
 static float dxEcart(void) { e2Toile(); return (PAN_X + 30 - LST_X - LST_W) * K2; }
 static int lignesVues(void) { return 7; }
-static void retourZone(float *x, float *y, float *w, float *h) { e2Toile(); *x = SXv(40); *y = SYv(18); *w = 170 * K2; *h = 56 * K2; }
+/* le bouton Retour (au doigt) : en haut à gauche, sauf dans le sac où il est en bas du panneau (sacDessiner2D) */
+static void retourZone(float *x, float *y, float *w, float *h) {
+    e2Toile();
+    if (MN.page == PG_SAC && MN.cible < 0) { *x = SXv((W - 760) / 2.f + 30); *y = SYv(DH - 96); *w = 170 * K2; *h = 60 * K2; return; }
+    *x = SXv(40); *y = SYv(18); *w = 170 * K2; *h = 56 * K2;
+}
 /* une ligne k des listes, sur la toile */
 static void ligneRect(int k, float *x, float *y, float *w, float *h) { *x = LST_X; *y = LST_Y + k * LST_PAS; *w = LST_W; *h = LST_H; }
 
