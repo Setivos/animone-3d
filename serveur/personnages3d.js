@@ -6,8 +6,8 @@
 'use strict';
 const PJ = {liste: [], couleurs: {}, depart: {}, parties: [], jetons: [], version: '', fiche: null, formes: [], sel: -1, hist: [], futur: [], change: false,
             essai: {}, coul: {}, yaw: 0.5, pitch: 0.2, dist: 3.2, cible: [0, 0.62, 0], gl: null, filtre: ''};
-const PJ_NOMS = {corps: 'Corps de base', peau: 'Peau', visage: 'Visage', yeux: 'Yeux', nez: 'Nez', joues: 'Joues', cheveux: 'Coiffure', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
-const PJ_AUCUN = {bas: 1, chapeau: 1, accessoire: 1, nez: 1, joues: 1};
+const PJ_NOMS = {corps: 'Corps de base', peau: 'Peau', visage: 'Visage', yeux: 'Yeux', nez: 'Nez', joues: 'Joues', cheveux: 'Coiffure', barbe: 'Barbe', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
+const PJ_AUCUN = {bas: 1, chapeau: 1, accessoire: 1, nez: 1, joues: 1, barbe: 1};
 
 // ---------------------------------------------------------------- les couleurs, comme apCouleur() de source/apparence.h
 function pjHex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, '0')).join(''); }
@@ -127,7 +127,9 @@ async function personnagesCharger(garder) {
   $('pj-n-partie').innerHTML = PJ.parties.filter(k => k !== 'peau').map(k => `<option value="${k}">${PJ_NOMS[k]}</option>`).join('');
   $('pj-depuis').innerHTML = '<option value="">(une simple forme)</option>' + PJ.liste.map(p => `<option value="${esc(p.id)}">${esc(PJ_NOMS[p.partie] + ' · ' + p.nom)}</option>`).join('');
   $('pj-succes').innerHTML = '<option value="">(aucune)</option>' + PJ.succes.map(s => `<option value="${esc(s.id)}">${esc(s.nom)} (${esc(s.id)})</option>`).join('');
-  pjListe(); pjEssai(); pjCouleurs();
+  { const a = $('pj-acc-partie'), v = a.value || 'cheveux';
+    a.innerHTML = PJ.parties.filter(k => k !== 'peau').map(k => `<option value="${k}"${k === v ? ' selected' : ''}>${PJ_NOMS[k]}</option>`).join(''); }
+  pjListe(); pjEssai(); pjCouleurs(); pjAccesTable(); pjAccesVoir($('pj-n-acces').value, $('pj-n-prix-l'), null);
   const id = garder || (PJ.fiche && PJ.fiche.id);
   if (id && PJ.liste.some(p => p.id === id)) await pjOuvrir(id, true);
   else if (PJ.liste.length) await pjOuvrir(PJ.liste[0].id, true);
@@ -136,7 +138,7 @@ function pjListe() {
   const f = PJ.filtre.toLowerCase();
   $('pj-liste').innerHTML = ['corps'].concat(PJ.parties.filter(k => k !== 'peau')).map(k => `<optgroup label="${PJ_NOMS[k]}">` +
     PJ.liste.filter(p => p.partie === k && (!f || p.nom.toLowerCase().includes(f) || p.id.includes(f)))
-      .map(p => `<option value="${esc(p.id)}"${PJ.fiche && PJ.fiche.id === p.id ? ' selected' : ''}>${esc(p.nom)}${p.verrou ? ' 🔒' : ''}${p.prix ? ' · ' + p.prix + ' p.' : ''}${PJ.depart[k] === p.id ? ' · départ' : ''}${PJ_ETATS[p.etat] || ''}</option>`).join('') +
+      .map(p => `<option value="${esc(p.id)}"${PJ.fiche && PJ.fiche.id === p.id ? ' selected' : ''}>${esc(p.nom)}${p.verrou ? (p.prix ? ' · ' + p.prix + ' p.' : '') + (!p.prix || p.succes ? ' 🔒' : '') : ''}${PJ.depart[k] === p.id ? ' · départ' : ''}${PJ_ETATS[p.etat] || ''}</option>`).join('') +
     '</optgroup>').join('');
 }
 // « Essayer avec » : la pièce et la couleur de chaque partie dans l'aperçu
@@ -153,8 +155,8 @@ async function pjOuvrir(id, force) {
   const j = await api('apparence_piece', {id}), l = PJ.liste.find(p => p.id === id) || {};
   PJ.fiche = j; PJ.formes = JSON.parse(JSON.stringify(j.formes || [])); PJ.sel = -1; PJ.hist = []; PJ.futur = []; PJ.change = false;
   $('pj-titre').textContent = PJ_NOMS[j.partie] + ' · ' + j.nom + ' (' + j.id + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
-  $('pj-nom').value = j.nom || ''; $('pj-aussi').value = j.aussi || ''; $('pj-verrou').checked = !!j.verrou; $('pj-prix').value = j.prix || 0;
-  $('pj-succes').value = j.succes || ''; $('pj-remettre').disabled = l.etat !== 'change';
+  $('pj-nom').value = j.nom || ''; $('pj-aussi').value = j.aussi || ''; $('pj-acces').value = pjAcces(j); $('pj-prix').value = j.prix || 0;
+  $('pj-succes').value = j.succes || ''; pjAccesVoir(pjAcces(j), $('pj-prix-l'), $('pj-succes-l')); $('pj-remettre').disabled = l.etat !== 'change';
   pjListe(); pjEssai(); pjTout();
 }
 
@@ -228,6 +230,34 @@ function pjCouleurs() {
   document.querySelectorAll('#pj-pals select').forEach(e => e.onchange = () => { PJ.depart[e.dataset.dep] = e.value; ch(); });
 }
 
+// ---------------------------------------------------------------- comment avoir une pièce (demande de steve, 2026-12-21) : de base, à gagner, en vente, les deux
+// (dans le jeu : apLibre de source/apparence.h ; « verrou » ferme la pièce, « prix » la met en vente, « succes » : la médaille qui l'ouvre)
+function pjAcces(p) { return !p.verrou ? 'base' : (p.prix || 0) > 0 ? (p.succes ? 'deux' : 'vente') : 'gagner'; }
+function pjAccesChamps(acces, prix, succes) {
+  const vente = acces === 'vente' || acces === 'deux';
+  return {verrou: acces !== 'base', prix: vente ? Math.max(50, +prix || 500) : 0, succes: acces === 'gagner' || acces === 'deux' ? succes || '' : ''};
+}
+// montrer le prix et la médaille seulement quand ils servent
+function pjAccesVoir(acces, prixL, succesL) { if (prixL) prixL.style.display = acces === 'vente' || acces === 'deux' ? '' : 'none'; if (succesL) succesL.style.display = acces === 'gagner' || acces === 'deux' ? '' : 'none'; }
+function pjAccesTable() {
+  const k = $('pj-acc-partie').value || 'cheveux', opt = (v, t, s) => `<option value="${v}"${v === s ? ' selected' : ''}>${t}</option>`;
+  PJ.acc = PJ.acc || {};
+  $('pj-acc').innerHTML = PJ.liste.filter(p => p.partie === k).map(p => {
+    const a = PJ.acc[p.id] || {acces: pjAcces(p), prix: p.prix || 0, succes: p.succes || ''};
+    return `<tr data-id="${esc(p.id)}"><td>${esc(p.nom)}${PJ.depart[k] === p.id ? ' <span class="leg">(départ)</span>' : ''}</td>` +
+      `<td><select data-a="acces">${opt('base', 'De base', a.acces)}${opt('gagner', 'À gagner', a.acces)}${opt('vente', 'En vente', a.acces)}${opt('deux', 'À gagner ou en vente', a.acces)}</select></td>` +
+      `<td><input type="number" data-a="prix" min="0" step="50" style="width:6em" value="${a.prix || ''}"${a.acces === 'vente' || a.acces === 'deux' ? '' : ' disabled'}></td>` +
+      `<td><select data-a="succes"${a.acces === 'gagner' || a.acces === 'deux' ? '' : ' disabled'}><option value="">(une médaille ou la couture qui la donne)</option>` +
+      PJ.succes.map(s => opt(esc(s.id), esc(s.nom), a.succes)).join('') + '</select></td></tr>';
+  }).join('');
+  document.querySelectorAll('#pj-acc tr').forEach(tr => tr.querySelectorAll('[data-a]').forEach(e => e.onchange = e.oninput = () => {
+    const v = {acces: tr.querySelector('[data-a=acces]').value, prix: tr.querySelector('[data-a=prix]').value, succes: tr.querySelector('[data-a=succes]').value};
+    if ((v.acces === 'vente' || v.acces === 'deux') && !(+v.prix > 0)) v.prix = 500;
+    PJ.acc[tr.dataset.id] = v; $('pj-acc-etat').textContent = 'Pas encore enregistré';
+    if (e.dataset.a === 'acces') pjAccesTable();
+  }));
+}
+
 // ---------------------------------------------------------------- les boutons
 function pjBoutons() {
   // peindre sur le modèle (peindre3d.js) : contenu/peintures/piece-<id>.png ; une couleur du joueur (« teinte »…) teinte l'image
@@ -239,7 +269,20 @@ function pjBoutons() {
   $('pj-chercher').oninput = e => { PJ.filtre = e.target.value; pjListe(); };
   $('pj-liste').onchange = e => pjOuvrir(e.target.value).catch(x => toast(x.message));
   for (const k of ['nom', 'aussi', 'prix']) $('pj-' + k).oninput = () => { PJ.change = true; pjEtat(); };
-  $('pj-verrou').onchange = $('pj-succes').onchange = () => { PJ.change = true; pjEtat(); };
+  $('pj-acces').onchange = () => { if (($('pj-acces').value === 'vente' || $('pj-acces').value === 'deux') && !(+$('pj-prix').value > 0)) $('pj-prix').value = 500;
+    pjAccesVoir($('pj-acces').value, $('pj-prix-l'), $('pj-succes-l')); PJ.change = true; pjEtat(); };
+  $('pj-succes').onchange = () => { PJ.change = true; pjEtat(); };
+  $('pj-n-acces').onchange = () => pjAccesVoir($('pj-n-acces').value, $('pj-n-prix-l'), null);
+  $('pj-acc-partie').onchange = pjAccesTable;
+  $('pj-acc-ok').onclick = () => agir($('pj-acc-ok'), async () => {
+    const pieces = {};
+    for (const [id, v] of Object.entries(PJ.acc || {})) pieces[id] = pjAccesChamps(v.acces, v.prix, v.succes);
+    if (!Object.keys(pieces).length) { toast('Rien à enregistrer.'); return; }
+    if (PJ.change && !confirm('Les changements de ' + PJ.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
+    const r = await api('apparence_acces', {version: PJ.version, pieces});
+    PJ.acc = {}; PJ.change = false; $('pj-acc-etat').textContent = ''; toast(r.n + ' pièce(s) enregistrée(s). Les consoles le prendront au prochain lancement.');
+    await personnagesCharger(PJ.fiche && PJ.fiche.id);
+  });
   $('pj-ajouter').onclick = () => { pjMemo(); PJ.formes.push({forme: 'sphere', pos: [0, 1.2, 0], taille: [.1, .1, .1], couleur: 'teinte'}); PJ.sel = PJ.formes.length - 1; pjTout(); };
   $('pj-dupliquer').onclick = () => { if (PJ.sel < 0) return; pjMemo(); const c = JSON.parse(JSON.stringify(PJ.formes[PJ.sel])); c.pos[0] += 0.03; PJ.formes.splice(PJ.sel + 1, 0, c); PJ.sel++; pjTout(); };
   $('pj-enlever').onclick = () => { if (PJ.sel < 0 || PJ.formes.length <= 1) return; pjMemo(); PJ.formes.splice(PJ.sel, 1); PJ.sel = Math.min(PJ.sel, PJ.formes.length - 1); pjTout(); };
@@ -256,8 +299,8 @@ function pjBoutons() {
   // le héros entier comme dans l'aperçu (la pièce ouverte d'abord), une forme = un objet dans Blender
   $('pj-blender').onclick = () => { if (PJ.fiche) agir($('pj-blender'), async () => toast(await glbTelecharger('personnage-' + PJ.fiche.id + '.glb', pjBlenderParties()))); };
   $('pj-enregistrer').onclick = () => agir($('pj-enregistrer'), async () => {
-    await api('apparence_ecrire', {id: PJ.fiche.id, version: PJ.version, nom: $('pj-nom').value, aussi: $('pj-aussi').value, verrou: $('pj-verrou').checked,
-                                   prix: +$('pj-prix').value || 0, succes: $('pj-succes').value, formes: PJ.formes});
+    await api('apparence_ecrire', Object.assign({id: PJ.fiche.id, version: PJ.version, nom: $('pj-nom').value, aussi: $('pj-aussi').value, formes: PJ.formes},
+                                                pjAccesChamps($('pj-acces').value, $('pj-prix').value, $('pj-succes').value)));
     PJ.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
     await personnagesCharger(PJ.fiche.id);
   });
@@ -270,7 +313,7 @@ function pjBoutons() {
   $('pj-creer').onclick = () => agir($('pj-creer'), async () => {
     if (PJ.change && !confirm('Les changements de ' + PJ.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
     const r = await api('apparence_nouvelle', {id: $('pj-n-id').value, nom: $('pj-n-nom').value, partie: $('pj-n-partie').value, depuis: $('pj-depuis').value,
-                                                verrou: $('pj-n-verrou').checked, prix: +$('pj-n-prix').value || 0});
+                                                ...pjAccesChamps($('pj-n-acces').value, $('pj-n-prix').value, '')});
     $('pj-n-id').value = $('pj-n-nom').value = ''; PJ.change = false; await personnagesCharger(r.id); toast('Pièce créée : on peut maintenant changer ses formes.');
   });
   $('pj-pals-ok').onclick = () => agir($('pj-pals-ok'), async () => {

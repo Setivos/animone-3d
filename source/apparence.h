@@ -1,5 +1,5 @@
 /* apparence.h — l'apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » et la garde-robe d'Animone 2D) :
-   coiffure, haut, bas, chaussures, chapeau et accessoire, et une couleur pour chacun (et la peau).
+   coiffure, barbe (barbes et moustaches, demande de steve 2026-12-21), haut, bas, chaussures, chapeau et accessoire, et une couleur pour chacun (et la peau).
    - contenu/apparence3d.json (page d'admin du NAS → Personnages 3D) : les couleurs proposées, les pièces en formes simples
      (comme meubles3d.json : boite, sphere, cylindre, cone ; « jambe » = sur chaque jambe ; couleur « teinte » = la couleur choisie) ;
    - le héros : un corps de base (tête, yeux, mains, torse et bras de la couleur du haut, jambes couleur peau) + les pièces choisies ;
@@ -10,8 +10,8 @@
    Inclus après carte.h. */
 #pragma once
 
-static const char *AP_CLE[AP_N] = {"peau", "visage", "yeux", "nez", "joues", "cheveux", "haut", "bas", "chaussures", "chapeau", "accessoire"};
-static const char *AP_NOM[AP_N] = {"Peau", "Visage", "Yeux", "Nez", "Joues", "Coiffure", "Haut", "Bas", "Chaussures", "Chapeau", "Accessoire"};
+static const char *AP_CLE[AP_N] = {"peau", "visage", "yeux", "nez", "joues", "cheveux", "barbe", "haut", "bas", "chaussures", "chapeau", "accessoire"};
+static const char *AP_NOM[AP_N] = {"Peau", "Visage", "Yeux", "Nez", "Joues", "Coiffure", "Barbe", "Haut", "Bas", "Chaussures", "Chapeau", "Accessoire"};
 #define AP_MAXP 160
 #define AP_MAXC 24
 typedef struct { char id[24], nom[40], aussi[40], succes[28]; int partie, prix, verrou; cJSON *formes; } Piece;
@@ -22,7 +22,7 @@ static cJSON *AP_J;
 static cJSON *AP_CORPS;            /* le corps de base (la pièce de partie « corps ») : torse, bras, mains, cou, jambe nue */
 static int AP_AVEC_VISAGE;         /* des pièces « visage » existent (sinon la tête, les yeux et les joues d'avant) */
 
-static int apAucunPossible(int k) { return k == AP_CHAPEAU || k == AP_ACCESSOIRE || k == AP_BAS || k == AP_NEZ || k == AP_JOUES; }
+static int apAucunPossible(int k) { return k == AP_CHAPEAU || k == AP_ACCESSOIRE || k == AP_BAS || k == AP_NEZ || k == AP_JOUES || k == AP_BARBE; }
 #define AP_TAILLE_MIN 55      /* la taille d'un personnage, en % (55 : un petit enfant, 130 : un géant) */
 #define AP_TAILLE_MAX 130
 static float lookEchelle(const Look *l) { return l->taille >= AP_TAILLE_MIN && l->taille <= AP_TAILLE_MAX ? l->taille / 100.f : 1; }
@@ -92,6 +92,7 @@ static int lookPiece(const Look *l, int k) {
 static unsigned lookCoul(const Look *l, int k) {
     apCharger();
     if (l->coul[k] & 0x1000000u) return l->coul[k];
+    if (k == AP_BARBE) return lookCoul(l, AP_CHEVEUX);          /* la barbe sans couleur choisie : celle des cheveux */
     if (k == AP_CHEVEUX || k == AP_HAUT) {                      /* les couleurs de départ de jeu.json (« joueur ») */
         cJSON *jo = cJSON_GetObjectItem(JEU, "joueur"); const char *h = jstr(jo, k == AP_CHEVEUX ? "cheveux" : "habit", "");
         if (h[0]) return apHex(h);

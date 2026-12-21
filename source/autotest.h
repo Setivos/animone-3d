@@ -51,6 +51,36 @@ static void autotestPlanche(void) {
         dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.36f, .36f, .36f)))), &l, 0, 1, 1, 1, 1);
     }
 }
+/* la planche des coiffures et des barbes (apparence3d.json, demande de steve 2026-12-21) : AT.planche = 4 (coiffures), 5 (barbes) ;
+   deux rangées de têtes, vues de trois quarts */
+static struct { PersoM m[40]; int n, sorte; } ATC;
+static void autotestCoiffures(int sorte) {
+    if (ATC.sorte != sorte) {
+        for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]);
+        ATC.n = 0; ATC.sorte = sorte;
+        static const char *cheveux[] = {"rase", "brosse", "courts", "degarni", "samourai", "raie", "meche", "afro", "dreadlocks", "boucles"};
+        for (int i = 0; i < APN && ATC.n < 40; i++) {
+            Look l; memset(&l, 0, sizeof l);
+            if (APP[i].partie != (sorte == 4 ? AP_CHEVEUX : AP_BARBE)) continue;
+            snprintf(l.piece[sorte == 4 ? AP_CHEVEUX : AP_BARBE], 24, "%s", APP[i].id);
+            if (sorte == 5) { snprintf(l.piece[AP_CHEVEUX], 24, "%s", cheveux[ATC.n % 10]); l.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][ATC.n % APNC[AP_CHEVEUX]]; }
+            else l.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][ATC.n % APNC[AP_CHEVEUX]];
+            l.coul[AP_PEAU] = APC[AP_PEAU][ATC.n % APNC[AP_PEAU]];
+            persoConstruire(&l, &ATC.m[ATC.n++]);
+        }
+    }
+    Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200; a.nuit = 0;
+    glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    int parRang = ATC.n > 10 ? (ATC.n + 1) / 2 : ATC.n;
+    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : .8f;     /* toute la rangée dans l'image */
+    V3 oeil = v3(0, h + .3f, d), cible = v3(0, h, 0);
+    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
+    for (int i = 0; i < ATC.n; i++) {
+        int r = i / parRang, c = i % parRang;
+        V3 p = v3((c - (parRang - 1) / 2.f) * .78f, r || parRang == ATC.n ? 0 : 1.05f, r ? .9f : 0);
+        dessinerPersoM(&ATC.m[i], p, .55f, 0, 0);
+    }
+}
 /* la planche des 21 effets d'attaque (effets.h) : 7 colonnes, 3 lignes ; de gauche (l'attaquant) à droite (la cible) */
 static V3 effetCase(int i, float *u) {
     static const float moment[21] = {.6f, .7f, .6f, .45f, .5f, .7f, .6f, .45f, .4f, .7f, .55f, .6f, .6f, .6f, .55f, .55f, .65f, .5f, .5f, .45f, .45f};
@@ -2283,6 +2313,37 @@ static int autotestMaj(float dt) {
             verifier(CP.revele && vieInteragir() && P.ncollecPris == n0 + 1, "le joueur fouille la cachette avec A");
             M.nlignes = 0; M.vitesse = 2; verifier(!compagnonMaj(1.f / 60) && CP.etat == CP_SUIT, "le joueur repart : l'Animone revient le suivre");
             CP.force = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 81: { /* les coiffures homme et les barbes (demande de steve 2026-12-21) : partie « barbe », captures 99h à 99j */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.nlignes = 0; MN.page = PG_AUCUNE; apCharger();
+            int np[AP_N] = {0}; for (int i = 0; i < APN; i++) np[APP[i].partie]++;
+            verifier(np[AP_CHEVEUX] >= 20 && apIdx("undercut") >= 0 && apIdx("afro") >= 0 && apIdx("samourai") >= 0, "des coiffures homme (rasé, undercut, afro, chignon samouraï…)");
+            verifier(np[AP_BARBE] >= 7 && APNC[AP_BARBE] >= 6 && apIdx("moustache") >= 0 && apIdx("collier") >= 0 && apIdx("barbe-longue") >= 0, "des barbes et des moustaches, avec leurs couleurs");
+            memset(&P.look, 0, sizeof P.look);
+            verifier(lookPiece(&P.look, AP_BARBE) < 0, "le héros de départ n'a pas de barbe");
+            joueurMaillage(); int n0 = JOUEUR.c.n;
+            snprintf(P.look.piece[AP_BARBE], 24, "barbe-courte"); P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][3];
+            verifier(lookCoul(&P.look, AP_BARBE) == lookCoul(&P.look, AP_CHEVEUX), "sans couleur choisie, la barbe a la couleur des cheveux");
+            joueurMaillage(); verifier(JOUEUR.c.n > n0, "une barbe courte : le héros change");
+            P.look.coul[AP_BARBE] = APC[AP_BARBE][4];
+            { Look r, l2; char t1[600], t2[600]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
+              verifier(!strcmp(t1, t2) && strstr(t1, "barbe:barbe-courte:"), "la barbe part avec l'apparence (autres joueurs, habitants)"); }
+            { Look l; lookLire(&l, "cheveux:courts:6b3b1f"); verifier(lookPiece(&l, AP_BARBE) < 0, "une apparence d'avant (sans barbe) se relit sans barbe"); }
+            grOuvrir(); int coul; MN.sel = 2 * AP_BARBE - 1;
+            verifier(grPartie(MN.sel, &coul) == AP_BARBE && !coul, "Mon apparence : la ligne Barbe");
+            memset(&IN, 0, sizeof IN); IN.droite = 1; grPageMaj(0); memset(&IN, 0, sizeof IN);
+            verifier(lookPiece(&P.look, AP_BARBE) != apIdx("barbe-courte"), "droite : la barbe suivante");
+            snprintf(P.look.piece[AP_BARBE], 24, "guidon"); snprintf(P.look.piece[AP_CHEVEUX], 24, "banane"); MN.premier = MN.sel - 3;
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .4f) { capture("99h-apparence-barbe"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { MN.page = PG_AUCUNE; AT.planche = 4; ATH.phase = 3; AT.t = 0; break; }       /* (la capture se fait à la fin de l'image) */
+        if (ATH.phase == 3 && AT.t > .3f) { capture("99i-coiffures"); ATH.phase = 4; break; }
+        if (ATH.phase == 4) { AT.planche = 5; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .3f) { capture("99j-barbes"); ATH.phase = 6; break; }
+        if (ATH.phase == 6) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
+            P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
