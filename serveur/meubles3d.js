@@ -121,6 +121,7 @@ async function meubleOuvrir(sorte, force) {
   $('mb-titre').textContent = j.nom + ' (' + j.sorte + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
   $('mb-nom').value = j.nom || '';
   $('mb-vendu').checked = !!l.vendu; $('mb-vendu').disabled = !l.objets.length;
+  const ds = j.dessus || {}; $('mb-petit').checked = !!j.petit; $('mb-dessus-h').value = j.dessus ? ds.haut || 0 : ''; $('mb-dessus-n').value = j.dessus ? ds.places || 3 : 0;
   $('mb-tourner').checked = !!j.tourner; $('mb-surleau').checked = !!j.surleau; $('mb-traversable').checked = !!j.traversable; $('mb-aligner').checked = !!j.aligner; $('mb-varier').value = j.varier || 0;
   $('mb-ou').innerHTML = DEC() ? (l.cartes.length ? 'Posé ' + l.poses + ' fois dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 8).map(esc).join(', ') + (l.cartes.length > 8 ? '…' : '') : 'Posé dans aucune carte (l\'atelier → Cartes le propose dans la liste des décors).') :
     (l.objets.length ? l.objets.length + ' objet(s) dans le jeu' : 'Pas d\'objet : seulement un décor des intérieurs') +
@@ -292,6 +293,7 @@ function mbBoutons() {
   $('mb-var-suppr').onclick = () => mbVarSupprimer().catch(x => toast(x.message));
   $('mb-nom').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-vendu').onchange = () => { MB.change = true; mbEtat(); };
+  $('mb-petit').onchange = $('mb-dessus-h').oninput = $('mb-dessus-n').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-traversable').onchange = $('mb-aligner').onchange = $('mb-varier').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-ajouter').onclick = () => { mbMemo(); MB.formes.push({forme: 'boite', pos: [0, 0.3, 0], taille: [0.1, 0.1, 0.1], couleur: '#a8743e'}); MB.sel = MB.formes.length - 1; mbTout(); };
   $('mb-dupliquer').onclick = () => { if (MB.sel < 0) return; mbMemo(); const c = JSON.parse(JSON.stringify(MB.formes[MB.sel])); c.pos[0] += 0.05; MB.formes.splice(MB.sel + 1, 0, c); MB.sel++; mbTout(); };
@@ -314,7 +316,9 @@ function mbBoutons() {
     const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes,
                                                  tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, traversable: $('mb-traversable').checked, aligner: $('mb-aligner').checked, varier: +$('mb-varier').value || 0})
       : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes, objets: MB.objets,
-                                    vendu: MB.objets.length ? $('mb-vendu').checked : undefined});
+                                    vendu: MB.objets.length ? $('mb-vendu').checked : undefined, petit: $('mb-petit').checked,
+                                    dessus: +$('mb-dessus-n').value > 0 ? Object.assign({}, MB.fiche.dessus || {centre: [0, 0], place: [0.3, 0.2]},
+                                                                                       {haut: +$('mb-dessus-h').value || 0, places: +$('mb-dessus-n').value}) : null});
     MB.version = r.version; MB.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
     const v = MB.var; await meublesCharger(MB.fiche.sorte); if (v) await mbVarAller(v);
   });

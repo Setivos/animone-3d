@@ -25,6 +25,7 @@ static void boutiquesPlacer(void);    /* boutiques.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 
+#define VEND_MAX 48      /* ce que vend un marchand au plus (les meubles de Capucine et ses petits objets, les objets selon les badges) */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps; PersoM pm;   /* pm : son apparence (pnj3d.json, apparence.h) ; sinon corps (l'ancien dessin) */
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */
@@ -32,7 +33,7 @@ typedef struct {
     char equipe[220]; int argent, vue, rx, rz; char vaincu[4][200]; int nvaincu; char duo[40];   /* duo : le nom de son partenaire (combat en duo, multi.h) */   /* dresseur : son équipe, ses pièces, sa vue */
     int esp, niv, gardien; char donne[40];   /* un Animone à affronter (les gardiens) */
     char ouverte[2][200]; int nouverte;      /* une barrière : ce qu'on lit quand elle est ouverte */
-    char cle[32]; char vend[24][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
+    char cle[32]; char vend[VEND_MAX][32]; int nvend;   /* un coffre fermé à clé ; ce que vend un marchand */
     float x0, z0; int bloqueAvant; Lecteur lect;
     int obst, unefois, appelle, autoScene;   /* un obstacle (OBST, histoire.h) ; un message ou une scène vus une fois ; l'habitant qu'un message fait venir */
     int va; float tx, tz, marche;            /* pendant une scène : il marche vers (tx, tz) ; va = 2 : vers le joueur */
@@ -617,7 +618,7 @@ static int carteCharger(const char *id) {
         { const char *cd = jstr(o, "cadeau", ""); snprintf(h->cadeau, sizeof h->cadeau, "%s", cd); h->cadeauN = (int)jnum(o, "cadeauNombre", 1); }
         h->esp = espIdx(jstr(o, "animone", "")); h->niv = (int)jnum(o, "niveau", 10); h->gardien = cJSON_IsTrue(cJSON_GetObjectItem(o, "gardien"));
         snprintf(h->donne, sizeof h->donne, "%s", jstr(o, "donne", "")); snprintf(h->cle, sizeof h->cle, "%s", jstr(o, "cle", ""));
-        cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vend")) if (h->nvend < 24 && cJSON_IsString(t)) snprintf(h->vend[h->nvend++], 32, "%s", t->valuestring);
+        cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "vend")) if (h->nvend < VEND_MAX && cJSON_IsString(t)) snprintf(h->vend[h->nvend++], 32, "%s", t->valuestring);
         if (h->sorte == HB_ANIMONE && h->esp < 0) { C.npnj--; continue; }
         if (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) pnjApparence(h, jstr(o, "cheveux", "#6b3b1f"), jstr(o, "habit", "#4f7d3c"));
         h->lect = lecteurNeuf();

@@ -2,7 +2,7 @@
 #pragma once
 
 /* un meuble posé dans la maison (maison.h) : l'objet du sac, sa case, sa carte (« » : le rez-de-chaussée, comme Animone 2D) */
-#define MAX_MEUBLES 64
+#define MAX_MEUBLES 128     /* (petits objets compris) */
 typedef struct { char id[40]; int x, z; char carte[32]; } Meuble;
 /* les missions et les médailles (succes.h) : les sortes de choses que l'on compte, une mission du tableau */
 enum { MI_ATTRAPER, MI_VAINCRE, MI_RECOLTER, MI_PECHER, MI_CUISINER, MI_MARCHER, MI_CALIN, MI_JOUER, MI_FABRIQUER, MI_N };

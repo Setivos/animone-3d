@@ -387,6 +387,12 @@ static cJSON *meubleJSON(const char *sorte) {
     cJSON *it; cJSON_ArrayForEach(it, cJSON_GetObjectItem(MEUBLES_J, "meubles")) if (!strcmp(jstr(it, "sorte", ""), sorte)) return it;
     return NULL;
 }
+/* la fiche d'un meuble, même pendant l'export ou le dessin en C (maison.h : « petit », « dessus ») */
+static cJSON *meubleFiche(const char *sorte) {
+    if (!MEUBLES_LU) { MEUBLES_LU = 1; MEUBLES_J = lireJSON("meubles3d.json"); }
+    cJSON *it; cJSON_ArrayForEach(it, cJSON_GetObjectItem(MEUBLES_J, "meubles")) if (!strcmp(jstr(it, "sorte", ""), sorte)) return it;
+    return NULL;
+}
 /* un modèle .glb (fait dans Blender, importé par la page d'admin : « glb » d'un meuble ou d'un décor), ajouté à c par la
    matrice m ; ses sommets sont gardés en mémoire (lus une fois). Renvoie 0 s'il n'est pas lisible. */
 typedef struct { char nom[96]; Constr c; } GlbGarde;

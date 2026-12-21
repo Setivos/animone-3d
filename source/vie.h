@@ -360,12 +360,12 @@ static void boutiqueEnPlus(Habitant *h) {
     cJSON_ArrayForEach(pb, cJSON_GetObjectItem(j, "parBadges")) if (nb >= (int)jnum(pb, "badges", 99)) {
         char l[400]; snprintf(l, sizeof l, "%s", jstr(pb, "objets", ""));
         for (char *t = strtok(l, ","); t; t = strtok(NULL, ",")) { while (*t == ' ') t++; char id[40]; lireDon(t, id, sizeof id);
-            if (!objetDe(id) || h->nvend >= 24) continue;
+            if (!objetDe(id) || h->nvend >= VEND_MAX) continue;
             int deja = 0; for (int k = 0; k < h->nvend; k++) if (!strcmp(h->vend[k], id)) deja = 1;
             if (!deja) snprintf(h->vend[h->nvend++], 32, "%s", id); }
     }
     cJSON_Delete(j);
-    if (duelNbBoosters() && h->nvend < 24) { int deja = 0; for (int k = 0; k < h->nvend; k++) if (!strcmp(h->vend[k], "booster-duel")) deja = 1;   /* duel.h */
+    if (duelNbBoosters() && h->nvend < VEND_MAX) { int deja = 0; for (int k = 0; k < h->nvend; k++) if (!strcmp(h->vend[k], "booster-duel")) deja = 1;   /* duel.h */
         if (!deja) snprintf(h->vend[h->nvend++], 32, "booster-duel"); }
 }
 
