@@ -1688,8 +1688,53 @@ static int autotestMaj(float dt) {
             verifier(v && M.nlignes >= 1 && strstr(M.lignes[0], "vitrine des"), "une vitrine : ce qu'on a trouvé de sa collection");
             M.nlignes = 0; if (v) { M.angle = atan2f(v->x - M.x, v->z - M.z); } atCamLibre(); ATH.phase = 7; AT.t = 0; break; }
         if (ATH.phase == 7 && AT.t > .5f) { capture("71d-vitrines"); ATH.phase = 8; AT.t = 0; break; }
-        if (ATH.phase == 8) {
-            P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 8) { /* les petits objets (demande de steve, 2026-12-21) : sur une table, un comptoir ; la main vide pour ranger */
+            mondeEntrer("ma-maison", 3.5f, 4.5f); M.angle = PI; M.camAngle = 0.35f; M.banniere = 0;
+            P.nmeubles = 0; for (int z = 0; z < C.H; z++) for (int x = 0; x < C.L; x++) if (C.bloque[z][x] == 1 && C.haut[z][x] == 10) { C.bloque[z][x] = 0; C.haut[z][x] = 0; }
+            static const char *PE[] = {"meuble-table", "meuble-commode-standard", "meuble-pot-fleurs", "meuble-tasse", "meuble-theiere", "meuble-corbeille-fruits",
+                                       "meuble-bougies", "meuble-pile-livres", "meuble-cadre-photo", "meuble-cactus", "meuble-petit-vase"};
+            for (int i = 0; i < 11; i++) sacAjouter(PE[i], 1);
+            sacAjouter("meuble-tasse", 1);
+            int manque = 0; for (int i = 2; i < 11; i++) manque += !meublePetit(PE[i]) || !objetDe(PE[i]);
+            Dessus d; verifier(!manque && !meublePetit("meuble-table") && meubleDessus("meuble-table", &d) && d.h > .4f && d.places == 3
+                     && meubleDessus("meuble-comptoir", &d) && meubleDessus("meuble-commode-noel", &d), "les petits objets et les plateaux (meubles3d.json)");
+            decorOuvrir();
+            #define CHOISIR(id) { DEC.vide = 0; for (int k = 0; k < DEC.nliste; k++) if (!strcmp(DEC.liste[k], id)) DEC.sel = k; }
+            DEC.x = 2; DEC.z = 1; CHOISIR("meuble-table") decorPoser();
+            DEC.x = 4; DEC.z = 1; CHOISIR("meuble-commode-standard") decorPoser();
+            verifier(P.nmeubles == 2 && C.bloque[1][2] && C.bloque[1][4], "une table et une commode");
+            DEC.x = 2; DEC.z = 1; CHOISIR("meuble-pot-fleurs")
+            verifier(decorAction() == DA_DESSUS, "un pot de fleurs au-dessus de la table : « Poser dessus »");
+            decorPoser(); CHOISIR("meuble-tasse") decorPoser(); CHOISIR("meuble-theiere") decorPoser();
+            verifier(P.nmeubles == 5 && sacCompte("meuble-pot-fleurs") == 0 && strstr(DEC.msg, "sur"), "trois petits objets sur la table");
+            CHOISIR("meuble-tasse") verifier(decorAction() == DA_PLEIN, "la table est pleine (3 places)");
+            decorPoser(); verifier(P.nmeubles == 5 && sacCompte("meuble-tasse") == 1, "… on n'y pose plus rien");
+            DEC.x = 4; CHOISIR("meuble-corbeille-fruits") decorPoser(); CHOISIR("meuble-bougies") decorPoser();
+            DEC.x = 5; DEC.z = 2; CHOISIR("meuble-cactus") decorPoser();
+            verifier(P.nmeubles == 8 && C.bloque[2][5], "deux sur la commode, un petit cactus par terre (il bloque sa case)");
+            CHOISIR("meuble-petit-vase") decorPoser(); verifier(P.nmeubles == 9, "un 2e petit objet par terre, à côté du cactus");
+            /* la main vide : X après le dernier meuble du sac */
+            decorListe(); DEC.vide = 0; DEC.sel = DEC.nliste - 1; IN.menu = 1; decorMaj(); IN.menu = 0;
+            verifier(DEC.vide && decorAction() == DA_RANGER, "X après le dernier meuble : la main vide (A range)");
+            DEC.x = 2; DEC.z = 1; decorPoser();
+            verifier(P.nmeubles == 8 && sacCompte("meuble-theiere") == 1 && C.bloque[1][2], "main vide sur la table : la théière (posée en dernier) revient dans le sac");
+            decorPoser(); decorPoser(); decorPoser();
+            verifier(P.nmeubles == 5 && sacCompte("meuble-table") == 1 && !C.bloque[1][2], "puis la tasse, le pot, et enfin la table : la case se libère");
+            DEC.x = 5; DEC.z = 2; decorPoser(); decorPoser(); verifier(P.nmeubles == 3 && !C.bloque[2][5], "le vase et le cactus rangés : la case se libère");
+            CHOISIR("meuble-table") DEC.x = 2; DEC.z = 1; decorPoser();
+            static const char *PE2[] = {"meuble-pot-fleurs", "meuble-tasse", "meuble-pile-livres"};
+            for (int i = 0; i < 3; i++) { CHOISIR(PE2[i]) decorPoser(); }
+            DEC.x = 5; DEC.z = 2; CHOISIR("meuble-cadre-photo") decorPoser();
+            char *t = sauvegardeTexte(); Partie avant = P; int ok = chargerTexte(t); free(t);
+            verifier(ok && P.nmeubles == avant.nmeubles && P.nmeubles == 8, "les petits objets sont gardés dans la sauvegarde");
+            M.x = 3.5f; M.z = 3.4f; M.angle = PI; M.camAngle = 0.25f; CAMERA.voulu = 3.4f;
+            decorOuvrir(); DEC.x = 4; DEC.z = 1; CHOISIR("meuble-theiere")
+            verifier(decorAction() == DA_DESSUS, "la théière au-dessus de la commode (2 objets) : « Poser dessus »");
+            #undef CHOISIR
+            ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9 && AT.t > .6f) { capture("71e-petits-objets"); ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10) {
+            decorFermer(); P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     case 64: { /* au Village des Joueurs (sans NAS, VQ.essai) : la façade, les décorations du terrain, les jardiniers de l'enclos */
         static Partie garde;

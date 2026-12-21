@@ -342,12 +342,20 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 - **Meubles** : les objets « meuble » du sac (148, en 5 styles : standard, Noël, Asie, rustique, moderne) se posent sur une case
   libre (A, ou toucher la case deux fois) et se rangent dans le sac de la même façon. Ils bloquent leur case (sauf tapis et
   coussins), chaque étage a les siens. L'image vient du nom (`meuble-<sorte>-<style>`), dessinée par `mobilier()` (decors.h).
+- **Petits objets** (demande de steve, 2026-12-21) : pot de fleurs, tasse, théière, pile de livres, bougies, corbeille de fruits,
+  petit cactus, cadre photo, petit vase (vendus par Capucine). Choisis, puis A sur une table, un comptoir, une commode, un bureau, un
+  chevet… : ils s'y posent en rang (« Poser dessus », 3 au plus, 1 sur un chevet ou un tabouret). Sans meuble, ils vont par terre
+  (3 par case). **Main vide** (X après le dernier meuble du sac, ou « < » / « > ») : A range ce qui est sur la case, le dernier petit
+  objet d'abord, puis le meuble. Dans `meubles3d.json` : `"petit": true`, et `"dessus": {"haut", "centre", "place", "places"}` = le
+  plateau d'un meuble (page d'admin → Meubles 3D : « petit objet », « Plateau »). Ce sont des meubles comme les autres (même liste,
+  même sauvegarde, 128 par maison) ; les objets propres à la 3D ont `"seul3d": true` dans `objets.json` (gardés par
+  `copier_histoire.py`, ajoutés à la boutique de meubles par `convertir_cartes.py`). Capture `71e-petits-objets`.
 - **Sol et murs** (`maison.json`, copié par `tools/copier_histoire.py`) : gratuits, sur toute la maison ; les murs ont deux
   couleurs et un motif (uni, rayures, lambris, frise).
 - **Vitrines** du sous-sol (objets « vitrine » des cartes) : les trouvailles d'une collection, exposées.
 - En **visite**, on voit la maison d'un voisin telle qu'il l'a décorée (le NAS la donne avec le village).
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
-captures `71a` à `71d` (et `69e` : la maison de Zoé).
+captures `71a` à `71e` (et `69e` : la maison de Zoé).
 
 ### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
 

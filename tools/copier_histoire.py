@@ -43,9 +43,13 @@ def main():
     ecrire('badges.json', {'_aide': "Copie de contenu/badges.json d'Animone 2D (tools/copier_histoire.py).", 'regions': b['regions'],
                            'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2', 'forme') if k in x} for x in b['badges']]})
     o = lire('objets.json')
-    ecrire('objets.json', {'_aide': "Les objets d'Animone 2D (tools/copier_histoire.py).",
+    # les objets propres à la 3D (« seul3d » : les petits objets à poser sur les meubles…) restent, après ceux d'Animone 2D
+    seul3d = [x for x in json.load(open(os.path.join(RACINE, 'contenu', 'objets.json'), encoding='utf-8'))['objets'] if x.get('seul3d')]
+    ids2d = {x.get('id') for x in o['objets']}
+    ecrire('objets.json', {'_aide': "Les objets d'Animone 2D (tools/copier_histoire.py), puis ceux propres à la 3D (« seul3d »).",
                            'objets': [{k: x[k] for k in ('id', 'nom', 'type', 'prix', 'pv', 'soigne', 'description', 'effet', 'bonus', 'type_bonus',
-                                                         'bonus_type', 'amitie', 'niveaux', 'condition', 'nuit', 'couleur', 'attaque', 'minutes', 'pas') if k in x} for x in o['objets']]})
+                                                         'bonus_type', 'amitie', 'niveaux', 'condition', 'nuit', 'couleur', 'attaque', 'minutes', 'pas') if k in x} for x in o['objets']]
+                                      + [x for x in seul3d if x.get('id') not in ids2d]})
     ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
     for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json', 'duel.json', 'duel-ligue.json', 'guide.json'):

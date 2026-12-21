@@ -230,6 +230,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Sac : poches `SAC_CATS` (`sacCat`, `sacCatDe`, `sacOngletsMaj` ; MN.sel reste la ligne du sac), capture `32b-sac-soins`.
   `ecran2d.h` a le thème (`theme.json`) et l'habillage pixel art (`duel/habillage-ui.png`) d'Animone 2D, copiés par `copier_histoire.py`.
   PG_VIE n'est plus une page : `menuDepuisVie` renvoie au menu ; Saison et Titres : L/R depuis Succès ; NG+ dans les options.
+- Petits objets sur les meubles (steve, 2026-12-21) : `"petit": true` et `"dessus"` (plateau : haut, centre, place, places) dans
+  meubles3d.json ; maison.h : `meublePetit`, `meubleDessus`, `petitRepere`, `meublesDessinerListe`, `decorAction` (DA_DESSUS, DA_PLEIN…),
+  main vide `DEC.vide`. Objets propres à la 3D : `"seul3d": true` (objets.json ; `copier_histoire.py` les garde, `convertir_cartes.py`
+  les met en vente chez Capucine). Étape 63 du scénario (capture `71e-petits-objets`).
 - Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
   `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »

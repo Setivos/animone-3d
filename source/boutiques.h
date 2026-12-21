@@ -10,7 +10,7 @@ static struct {
     int charge;
     char exNom[40], exObjets[800], jeton[28], exCarte[64]; int jTour, jRaid, jMission, exX, exY;
     int amActif, amNb; char amNom[40], amTexte[200], amObjets[1200], amCartes[800];
-    Habitant *h; int prix[24]; int enJetons;     /* la boutique ouverte : ses prix (dans l'ordre de h->vend), payée en jetons ? */
+    Habitant *h; int prix[VEND_MAX]; int enJetons;     /* la boutique ouverte : ses prix (dans l'ordre de h->vend), payée en jetons ? */
 } BTQ;
 
 static void boutiquesCharger(void) {
@@ -35,7 +35,7 @@ static void boutiquesCharger(void) {
 /* « a:prix, b » : remplit la liste de l'habitant (et les prix : sans prix, celui de l'objet, ou 1 jeton par tranche de 1000) */
 static void btqRemplir(Habitant *h, const char *liste, int jetons) {
     char l[1200]; snprintf(l, sizeof l, "%s", liste); h->nvend = 0;
-    for (char *tok = strtok(l, ",;"); tok && h->nvend < 24; tok = strtok(NULL, ",;")) {
+    for (char *tok = strtok(l, ",;"); tok && h->nvend < VEND_MAX; tok = strtok(NULL, ",;")) {
         while (*tok == ' ') tok++;
         int prix = -1; char *c = strchr(tok, ':'); if (c) { *c = 0; prix = atoi(c + 1); }
         char *e = tok + strlen(tok); while (e > tok && e[-1] == ' ') *--e = 0;
@@ -49,7 +49,7 @@ static void btqRemplir(Habitant *h, const char *liste, int jetons) {
     BTQ.h = h; BTQ.enJetons = jetons;
 }
 /* la page Boutique (menus.h) : le prix de la ligne k (-1 : le prix habituel), et la monnaie (NULL : des pièces) */
-static int btqPrix(Habitant *h, int k) { return h && h == BTQ.h && k >= 0 && k < 24 && BTQ.prix[k] > 0 ? BTQ.prix[k] : -1; }
+static int btqPrix(Habitant *h, int k) { return h && h == BTQ.h && k >= 0 && k < VEND_MAX && BTQ.prix[k] > 0 ? BTQ.prix[k] : -1; }
 static const char *btqJeton(Habitant *h) { return h && h == BTQ.h && BTQ.enJetons ? BTQ.jeton : NULL; }
 static void btqFermer(void) { BTQ.h = NULL; BTQ.enJetons = 0; }
 

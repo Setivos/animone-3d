@@ -16,6 +16,9 @@ sys.dont_write_bytecode = True
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
+# les objets propres à Animone 3D (« seul3d » : true dans contenu/objets.json ; ex. les petits objets à poser sur les meubles)
+try: SEUL3D = [o['id'] for o in json.load(open(os.path.join(RACINE, 'contenu', 'objets.json'), encoding='utf-8'))['objets'] if o.get('seul3d') and o.get('type') == 'meuble']
+except (OSError, ValueError, KeyError): SEUL3D = []
 src = sys.argv[1]
 noms = sys.argv[2:]
 if noms in (['--vallee'], ['--tout']):      # la région 1 de monde.json, ou toutes : les cartes du dehors (les intérieurs ont un « parent »)
@@ -172,7 +175,10 @@ for nom in noms:
             if p.get('repliques'):     # ce qu'il dit selon la partie (drapeaux, quêtes) : le même JSON qu'Animone 2D
                 try: pnj[-1]['repliques'] = json.loads(p['repliques'])
                 except ValueError: pass
-            if p.get('vend'): pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]   # une boutique
+            if p.get('vend'):     # une boutique ; celle qui vend des meubles vend aussi les petits objets propres à la 3D (« seul3d » d'objets.json)
+                pnj[-1]['vend'] = [v.strip() for v in p['vend'].split(',') if v.strip()]
+                if any(v.startswith('meuble-') for v in pnj[-1]['vend']):
+                    pnj[-1]['vend'] += [i for i in SEUL3D if i not in pnj[-1]['vend']]
             if p.get('role') in ('ranch', 'pension', 'beaute', 'tour'): pnj[-1]['role'] = p['role']     # la fermière, la pension (source/vie.h)
             if p.get('deplacement') == 'flane' and nom in NOUVEAUX:   # il se promène autour de sa case
                 pnj[-1]['action'] = 'hasard'; pnj[-1]['rayon'] = int(p.get('rayon', 2) or 2)

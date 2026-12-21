@@ -1141,6 +1141,22 @@ def meuble_ecrire(d):
         m['formes'] = formes
         if var:
             m['variantes'] = var
+        # les petits objets (pot de fleurs, tasse…) et le plateau d'un meuble où l'on en pose (maison.h : meubleDessus)
+        if 'petit' in d:
+            if d['petit']:
+                m['petit'] = True
+            else:
+                m.pop('petit', None)
+        if 'dessus' in d:
+            ds = d['dessus']
+            if isinstance(ds, dict) and _nombre(ds.get('places'), 0, 3, 0) >= 1:
+                pt = lambda v, dv: [round(_nombre(x, -1, 1, dv[i]), 3) for i, x in enumerate((list(v) + [None, None])[:2])] if isinstance(v, list) else dv
+                m['dessus'] = {'haut': round(_nombre(ds.get('haut'), 0, 3, 0.45), 3), 'centre': pt(ds.get('centre'), [0, 0]),
+                               'place': pt(ds.get('place'), [0.3, 0.2]), 'places': int(_nombre(ds.get('places'), 1, 3, 3))}
+                if m['dessus']['places'] == 3:
+                    del m['dessus']['places']
+            else:
+                m.pop('dessus', None)
         r = atelier_ecrire('meubles3d.json', f, version, 'meuble %s' % sorte)
         objs = {str(o.get('id')): o for o in d.get('objets') or [] if isinstance(o, dict)}
 
@@ -2766,7 +2782,7 @@ def _quartier_vue(pid):
                   for m in (s.get('reserve') or []) if isinstance(m, dict) and m.get('ranch') == 2][:6]
         meubles = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95)),
                     **({'c': str(m['c'])[:31]} if m.get('c') else {})}
-                   for m in (s.get('meubles') or []) if isinstance(m, dict) and m.get('id')][:64]
+                   for m in (s.get('meubles') or []) if isinstance(m, dict) and m.get('id')][:128]
         maison = {'sol': str(s.get('maisonSol', '') or '')[:31], 'mur': str(s.get('maisonMur', '') or '')[:31], 'meubles': meubles}
         dehors = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95))}
                   for m in (s.get('dehors') or []) if isinstance(m, dict) and m.get('id')][:24]
