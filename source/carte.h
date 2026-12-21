@@ -510,7 +510,7 @@ static void construireMurs(void) {
     }
 }
 static cJSON *tourGenerer(int etage);   /* tour.h */
-static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des décors (étape 81) */
+static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des décors (étape 82) */
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
 static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
 static int carteCharger(const char *id) {

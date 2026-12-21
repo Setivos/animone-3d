@@ -8,7 +8,8 @@ Lance un serveur sur une copie du contenu et vérifie :
     « aperçu » reçoit le brouillon ; « Annuler » remet le fichier des joueurs ; « Revenir à hier » ;
   - le tableau de bord en direct ; le calendrier du Maître du jeu (une action programmée se lance toute seule) ;
   - les pages plus rapides (gzip, 304) ; l'assistant de contenu ;
-  - les photos du village (partager, voir, aimer, retirer dans l'admin) ; le chantier en cours dans la présence.
+  - les photos du village (partager, voir, aimer, retirer dans l'admin) ; le chantier en cours dans la présence ;
+  - Personnages : la partie « barbe », « Comment avoir les pièces » (de base, à gagner, en vente, les deux).
 Finit par « 0 erreur(s) » si tout va bien."""
 import base64, http.cookiejar, json, struct, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
@@ -152,6 +153,22 @@ def main():
         except urllib.error.HTTPError as x:
             verif(x.code == 304, 'déjà reçu : 304, rien n\'est renvoyé')
         verif(urllib.request.urlopen(base + '/theme.json', timeout=30).headers.get('Content-Encoding') is None, 'sans Accept-Encoding (le jeu) : pas de gzip')
+        # Personnages : les barbes, et comment avoir les pièces (demande de steve 2026-12-21)
+        a = api('apparence')
+        verif('barbe' in a['parties'] and len([p for p in a['pieces'] if p['partie'] == 'barbe']) >= 7 and len(a['couleurs'].get('barbe', [])) >= 6,
+              'Personnages : la partie « barbe », ses pièces et ses couleurs')
+        r = api('apparence_acces', {'version': a['version'], 'pieces': {
+            'afro': {'verrou': True, 'prix': 900, 'succes': ''}, 'guidon': {'verrou': True, 'prix': 0, 'succes': 'tendresse'},
+            'oreilles': {'verrou': False, 'prix': 0, 'succes': ''}, 'inconnue': {'verrou': True}}})
+        q = {p['id']: p for p in api('apparence')['pieces']}
+        verif(r['n'] == 3 and q['afro']['verrou'] and q['afro']['prix'] == 900 and not q['afro']['succes'], 'l\'afro est en vente (900 pièces)')
+        verif(q['guidon']['verrou'] and not q['guidon']['prix'] and q['guidon']['succes'] == 'tendresse', 'la moustache en guidon est à gagner (médaille)')
+        verif(not q['oreilles']['verrou'] and not q['oreilles']['prix'], 'les oreilles de chat deviennent de base')
+        verif(api('apparence_piece', {'id': 'afro'})['formes'], 'les formes de la pièce sont gardées')
+        try:
+            api('apparence_acces', {'version': a['version'], 'pieces': {'afro': {'verrou': False}}}); verif(False, 'version périmée refusée')
+        except urllib.error.HTTPError:
+            verif(True, 'une version périmée est refusée (autre onglet)')
     finally:
         srv.terminate(); srv.wait()
         shutil.rmtree(tmp, ignore_errors=True)

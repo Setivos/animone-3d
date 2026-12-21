@@ -627,7 +627,7 @@ l'étape 63 du scénario vérifie qu'elles font les mêmes triangles (sauf les d
   lanterne japonaise.
 - **Nouvelles maisons** (`"batiment": true`, proposées par l'outil Bâtiment de l'atelier) : `maison-colombages`, `maison-etage`
   (balcon), `chaumiere-ronde`, `maison-pilotis`, `maison-japonaise`, `maison-pierre` ; la `pagode` refaite à 3 toits.
-- Étape 81 du scénario : la carte d'essai `essai-decors` (faite par `essaiDecorsCarte` d'autotest.h), captures `81a` à `81f`.
+- Étape 82 du scénario : la carte d'essai `essai-decors` (faite par `essaiDecorsCarte` d'autotest.h), captures `82a` à `82f`.
   `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais).
 
 ### Studio IA : des prompts pour d'autres IA (page d'admin du NAS, demande de steve)
@@ -699,7 +699,7 @@ il était confondu avec celui de la police (`TEX_ATLAS` de texte.h), ce qui abî
 
 **Menu → Plus → Système → Mon apparence** : la couleur de peau, puis pour la coiffure, le haut, le bas, les chaussures, le chapeau
 et l'accessoire une pièce et une couleur (gauche / droite ou A ; « Au hasard » ; Y ou toucher le héros : le voir de dos). À droite,
-le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` (45 pièces : 9 coiffures, 10 hauts, 4 bas,
+le héros en 3D. Les pièces sont des formes simples dans `contenu/apparence3d.json` (9 coiffures au début, 20 avec celles de décembre et 7 barbes ; 10 hauts, 4 bas,
 5 chaussures, 10 chapeaux, 7 accessoires ; les couleurs proposées pour chaque partie), dessinées par `source/apparence.h` sur un corps
 de base (« jambe » : sur chaque jambe, qui bouge en marchant ; couleur « teinte » = la couleur choisie). Les tenues fermées (cape,
 kimono, oreilles de chat…) s'ouvrent comme dans Animone 2D : une médaille (`tenue` de `succes.json`, ou `succes` de la pièce), la
@@ -730,6 +730,18 @@ Elle se choisit dans Mon apparence (ligne « Taille », par 5 %), dans l'atelier
 (curseur, boutons Enfant / Adulte). Les bras sont des maillages à part (`PersoM` : corps, jambe, bras droit, bras gauche) qui se balancent
 en marchant, à l'opposé des jambes (`dessinerPersoM`) ; une forme est sur un bras si elle est à hauteur des bras et sur le côté, ou si
 « sur le bras » est coché dans Admin → Personnages (`bras` dans `apparence3d.json`). Étape 71 du scénario (capture `77-taille-bras`).
+
+**Coiffures homme et barbes** (demande de steve, 2026-12-21) : 11 coiffures de plus (rasé, brosse, raie sur le côté, undercut, banane,
+crête, afro, dreadlocks, chignon samouraï, mèche sur les yeux, dégarni) et une nouvelle partie **Barbe** (`AP_BARBE`, clé « barbe ») :
+collier de barbe, barbe courte, grande barbe, bouc, moustache, moustache en guidon, favoris. Pas de barbe au départ ; sans couleur
+choisie, la barbe a la couleur des cheveux (`lookCoul`). Les barbes redessinent la bouche devant elles (couleur « visage »). Elle se
+choisit dans Mon apparence, l'atelier → Habitants et l'admin → Personnages ; une ancienne apparence (sans « barbe: ») se relit sans
+barbe. Étape 81 du scénario (captures `99h-apparence-barbe`, `99i-coiffures`, `99j-barbes`).
+
+**Comment avoir les pièces** (admin → Modèles 3D → Personnages, demande de steve 2026-12-21) : pour chaque pièce, « De base » (tout le
+monde l'a), « À gagner » (sa médaille, ou une médaille / une recette de couture qui la donne), « En vente » (son prix, dans Mon
+apparence) ou « À gagner ou en vente » ; dans la fiche de la pièce, ou pour toute une partie d'un coup dans le tableau en bas de la
+page (`/api/admin/apparence_acces`, essayé par `tools/test_admin_plus.py`). Dans `apparence3d.json` : `verrou`, `prix`, `succes`.
 
 ### Autres options (comme Animone 2D)
 

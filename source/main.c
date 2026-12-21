@@ -200,6 +200,7 @@ int main(int argc, char **argv) {
         if (AUTOTEST && AT.planche == 1) autotestPlanche();
         if (AUTOTEST && AT.planche == 2) autotestEffets();
         if (AUTOTEST && AT.planche == 3) autotestGeneres();
+        if (AUTOTEST && (AT.planche == 4 || AT.planche == 5)) autotestCoiffures(AT.planche);
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
         else if (ETAT == E_ENLIGNE) enligneEcranDessiner2D();

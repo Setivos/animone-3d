@@ -1222,7 +1222,7 @@ def meuble_remettre(sorte):
 # L'apparence du héros : contenu/apparence3d.json, lu par source/apparence.h. Des pièces (coiffures, hauts, bas, chaussures, chapeaux,
 # accessoires) en formes simples comme les meubles (+ « jambe » : sur chaque jambe ; couleur « teinte » = la couleur choisie par le joueur),
 # et les couleurs proposées pour chaque partie. La page change une pièce avec un aperçu du héros entier, en ajoute, en supprime.
-AP_PARTIES = ('peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')   # + la pièce « corps » (le corps de base)
+AP_PARTIES = ('peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'barbe', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')   # + la pièce « corps » (le corps de base)
 AP_JETONS = ('teinte', 'teinte-sombre', 'teinte-claire') + AP_PARTIES
 _ap_verrou = threading.Lock()
 
@@ -1381,6 +1381,30 @@ def apparence_remettre(pid):
             f['pieces'].append(rel[pid])
         atelier_ecrire('apparence3d.json', f, version, 'pièce %s remise comme dans la Release' % pid)
         return {'ok': 1}
+
+
+def apparence_acces(d):
+    """Comment avoir les pièces (page Personnages → « Comment avoir les pièces », demande de steve 2026-12-21) : pour plusieurs pièces d'un coup,
+    de base (pas de verrou), à gagner (verrou + médaille « succes » ou couture), en vente (verrou + prix) ; {pieces: {id: {verrou, prix, succes}}}."""
+    with _ap_verrou:
+        f, version = _ap_fichier()
+        if d.get('version') and d['version'] != version:
+            raise MajErreur('Les personnages ont changé depuis que vous les avez ouverts (autre onglet ?). Rechargez la page.')
+        pieces = d.get('pieces') if isinstance(d.get('pieces'), dict) else {}
+        par_id = {x.get('id'): x for x in f['pieces']}
+        n = 0
+        for pid, v in pieces.items():
+            p = par_id.get(pid)
+            if not p or p.get('partie') == 'corps' or not isinstance(v, dict):
+                continue
+            _ap_champs(p, dict(v, nom=p.get('nom'), aussi=p.get('aussi', '')))
+            p['formes'] = p.pop('formes', [])                    # (les formes à la fin, plus lisible)
+            n += 1
+        if not n:
+            raise MajErreur('Aucune pièce à changer.')
+        r = atelier_ecrire('apparence3d.json', f, version, 'comment avoir %d pièce(s)' % n)
+        journal('Admin : comment avoir %d pièce(s) des personnages' % n)
+        return {'ok': 1, 'n': n, 'version': r['version']}
 
 
 def apparence_couleurs(d):
@@ -5434,6 +5458,8 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(apparence_remettre(str(d.get('id', ''))))
             if quoi == 'apparence_couleurs':
                 return self._json(apparence_couleurs(d))
+            if quoi == 'apparence_acces':
+                return self._json(apparence_acces(d))
             if quoi == 'supprimer':
                 contenu_supprimer(d.get('chemin')); return self._json({'ok': 1})
             if quoi == 'reglages':

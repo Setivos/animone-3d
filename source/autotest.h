@@ -21,7 +21,7 @@ static void verifier(int ok, const char *quoi) {
     if (!ok) AT.erreurs++;
 }
 static void suivante(void) { AT.etape++; AT.t = 0; }
-/* la carte d'essai des décors (étape 81, lue par carteCharger) : herbe, chemins, sable, pavés ; les nouvelles maisons, haies,
+/* la carte d'essai des décors (étape 82, lue par carteCharger) : herbe, chemins, sable, pavés ; les nouvelles maisons, haies,
    barrières, murets et petits décors */
 static cJSON *essaiDecorsCarte(void) {
     enum { L = 34, H = 26 };
@@ -94,6 +94,36 @@ static void autotestPlanche(void) {
         l.t = l.anim >= 0 ? m->anims[l.anim].duree * (k == 8 ? 1.0f : 0.4f) : 0;
         V3 p = v3(k * 1.0f, (9 - i) * 0.62f, 0);
         dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.36f, .36f, .36f)))), &l, 0, 1, 1, 1, 1);
+    }
+}
+/* la planche des coiffures et des barbes (apparence3d.json, demande de steve 2026-12-21) : AT.planche = 4 (coiffures), 5 (barbes) ;
+   deux rangées de têtes, vues de trois quarts */
+static struct { PersoM m[40]; int n, sorte; } ATC;
+static void autotestCoiffures(int sorte) {
+    if (ATC.sorte != sorte) {
+        for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]);
+        ATC.n = 0; ATC.sorte = sorte;
+        static const char *cheveux[] = {"rase", "brosse", "courts", "degarni", "samourai", "raie", "meche", "afro", "dreadlocks", "boucles"};
+        for (int i = 0; i < APN && ATC.n < 40; i++) {
+            Look l; memset(&l, 0, sizeof l);
+            if (APP[i].partie != (sorte == 4 ? AP_CHEVEUX : AP_BARBE)) continue;
+            snprintf(l.piece[sorte == 4 ? AP_CHEVEUX : AP_BARBE], 24, "%s", APP[i].id);
+            if (sorte == 5) { snprintf(l.piece[AP_CHEVEUX], 24, "%s", cheveux[ATC.n % 10]); l.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][ATC.n % APNC[AP_CHEVEUX]]; }
+            else l.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][ATC.n % APNC[AP_CHEVEUX]];
+            l.coul[AP_PEAU] = APC[AP_PEAU][ATC.n % APNC[AP_PEAU]];
+            persoConstruire(&l, &ATC.m[ATC.n++]);
+        }
+    }
+    Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200; a.nuit = 0;
+    glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    int parRang = ATC.n > 10 ? (ATC.n + 1) / 2 : ATC.n;
+    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : .8f;     /* toute la rangée dans l'image */
+    V3 oeil = v3(0, h + .3f, d), cible = v3(0, h, 0);
+    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
+    for (int i = 0; i < ATC.n; i++) {
+        int r = i / parRang, c = i % parRang;
+        V3 p = v3((c - (parRang - 1) / 2.f) * .78f, r || parRang == ATC.n ? 0 : 1.05f, r ? .9f : 0);
+        dessinerPersoM(&ATC.m[i], p, .55f, 0, 0);
     }
 }
 /* la planche des 21 effets d'attaque (effets.h) : 7 colonnes, 3 lignes ; de gauche (l'attaquant) à droite (la cible) */
@@ -2331,7 +2361,38 @@ static int autotestMaj(float dt) {
             M.nlignes = 0; M.vitesse = 2; verifier(!compagnonMaj(1.f / 60) && CP.etat == CP_SUIT, "le joueur repart : l'Animone revient le suivre");
             CP.force = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
-    case 81: { /* décors, sol et maisons (demande de steve, 2026-12-21) : haies et barrières reliées à leurs voisines (coins, T),
+    case 81: { /* les coiffures homme et les barbes (demande de steve 2026-12-21) : partie « barbe », captures 99h à 99j */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; M.nlignes = 0; MN.page = PG_AUCUNE; apCharger();
+            int np[AP_N] = {0}; for (int i = 0; i < APN; i++) np[APP[i].partie]++;
+            verifier(np[AP_CHEVEUX] >= 20 && apIdx("undercut") >= 0 && apIdx("afro") >= 0 && apIdx("samourai") >= 0, "des coiffures homme (rasé, undercut, afro, chignon samouraï…)");
+            verifier(np[AP_BARBE] >= 7 && APNC[AP_BARBE] >= 6 && apIdx("moustache") >= 0 && apIdx("collier") >= 0 && apIdx("barbe-longue") >= 0, "des barbes et des moustaches, avec leurs couleurs");
+            memset(&P.look, 0, sizeof P.look);
+            verifier(lookPiece(&P.look, AP_BARBE) < 0, "le héros de départ n'a pas de barbe");
+            joueurMaillage(); int n0 = JOUEUR.c.n;
+            snprintf(P.look.piece[AP_BARBE], 24, "barbe-courte"); P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][3];
+            verifier(lookCoul(&P.look, AP_BARBE) == lookCoul(&P.look, AP_CHEVEUX), "sans couleur choisie, la barbe a la couleur des cheveux");
+            joueurMaillage(); verifier(JOUEUR.c.n > n0, "une barbe courte : le héros change");
+            P.look.coul[AP_BARBE] = APC[AP_BARBE][4];
+            { Look r, l2; char t1[600], t2[600]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
+              verifier(!strcmp(t1, t2) && strstr(t1, "barbe:barbe-courte:"), "la barbe part avec l'apparence (autres joueurs, habitants)"); }
+            { Look l; lookLire(&l, "cheveux:courts:6b3b1f"); verifier(lookPiece(&l, AP_BARBE) < 0, "une apparence d'avant (sans barbe) se relit sans barbe"); }
+            grOuvrir(); int coul; MN.sel = 2 * AP_BARBE - 1;
+            verifier(grPartie(MN.sel, &coul) == AP_BARBE && !coul, "Mon apparence : la ligne Barbe");
+            memset(&IN, 0, sizeof IN); IN.droite = 1; grPageMaj(0); memset(&IN, 0, sizeof IN);
+            verifier(lookPiece(&P.look, AP_BARBE) != apIdx("barbe-courte"), "droite : la barbe suivante");
+            snprintf(P.look.piece[AP_BARBE], 24, "guidon"); snprintf(P.look.piece[AP_CHEVEUX], 24, "banane"); MN.premier = MN.sel - 3;
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .4f) { capture("99h-apparence-barbe"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { MN.page = PG_AUCUNE; AT.planche = 4; ATH.phase = 3; AT.t = 0; break; }       /* (la capture se fait à la fin de l'image) */
+        if (ATH.phase == 3 && AT.t > .3f) { capture("99i-coiffures"); ATH.phase = 4; break; }
+        if (ATH.phase == 4) { AT.planche = 5; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .3f) { capture("99j-barbes"); ATH.phase = 6; break; }
+        if (ATH.phase == 6) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
+            P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 82: { /* décors, sol et maisons (demande de steve, 2026-12-21) : haies et barrières reliées à leurs voisines (coins, T),
                   l'herbe qui déborde sur les chemins, les nouveaux décors, les nouvelles maisons et la pagode */
         if (ATH.phase == 0) {
             /* les liens : une barrière seule (bras à droite et à gauche), en coin, en T */
@@ -2365,8 +2426,8 @@ static int autotestMaj(float dt) {
             ATH.phase = 1; AT.t = 0; ATH.i = 0; break; }
         /* les vues : la position du joueur, l'angle et la distance de la caméra, le nom de la capture */
         static const struct { float x, z, cam, dist; const char *nom; } VUES[] = {
-            {8.5f, 9.5f, 0, 10, "81a-maisons"}, {24.5f, 9.5f, 0, 10, "81b-maisons-pagode"}, {11.5f, 15.5f, .5f, 9, "81c-haies-barrieres"},
-            {26.5f, 17.5f, -.6f, 9, "81d-murets-clotures"}, {11.5f, 11.5f, .3f, 5.5f, "81e-sol-jointures"}, {18.5f, 10.5f, .4f, 6, "81f-petits-decors"}};
+            {8.5f, 9.5f, 0, 10, "82a-maisons"}, {24.5f, 9.5f, 0, 10, "82b-maisons-pagode"}, {11.5f, 15.5f, .5f, 9, "82c-haies-barrieres"},
+            {26.5f, 17.5f, -.6f, 9, "82d-murets-clotures"}, {11.5f, 11.5f, .3f, 5.5f, "82e-sol-jointures"}, {18.5f, 10.5f, .4f, 6, "82f-petits-decors"}};
         if (ATH.phase == 1) {         /* aller à la vue suivante… */
             if (ATH.i >= (int)(sizeof VUES / sizeof *VUES)) { ATH.phase = 6; break; }
             M.x = VUES[ATH.i].x; M.z = VUES[ATH.i].z; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.angle = PI;

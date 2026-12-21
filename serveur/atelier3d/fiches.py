@@ -1168,7 +1168,7 @@ def f_tout(c):
         cartes.append({'id': i, 'nom': i + ' (pas encore en 3D)', 'interieur': False, 'largeur': 0, 'hauteur': 0, 'absente': True})
     pieces = (S._lj('apparence3d.json', {}) or {}).get('pieces', [])
     out.update({'cartes': cartes, 'champions': champions, 'drapeaux': sorted(drap), 'batiments': _batiments(), 'solsMaison': list(SOLS_MAISON),
-                'tenues': ['%s:%s' % (p.get('partie'), p.get('nom')) for p in pieces if p.get('partie') in ('cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')]})
+                'tenues': ['%s:%s' % (p.get('partie'), p.get('nom')) for p in pieces if p.get('partie') in ('cheveux', 'barbe', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')]})
     return out
 
 
