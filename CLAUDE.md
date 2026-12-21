@@ -10,6 +10,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   changé sur **son propre serveur du NAS** (`serveur/serveur3d.py`, port 8886 ; décision de steve : un 2e serveur, celui
   d'Animone 2D ne change pas). Copie gardée dans `<données>/nas/`, prioritaire sur le contenu du jeu (`source/nas.h`).
   Le scénario `tools/test_pc.sh nas` le vérifie ; installation sur le NAS : `docs/NAS.md`.
+  Retour au premier plan (Android reprend le jeu sans le relancer ; steve, 2026-12-21) : `FOND_REVENU` (entrees.h), `nasRetourLancer` /
+  `nasRetourFini` (synchro dans un fil, nas.h), `nasRetourMaj` (main.c) relit la carte si `nasAChange("cartes/")` ; vérifié par le scénario `nas`.
 - Les données viennent d'Animone (`Setivos/animone`, dossier `contenu/`) : `tools/convertir_cartes.py` et `tools/modeles.py`.
 - Le cahier des charges (Claude Doc « Animone 3D — Cahier des charges ») fixe la suite : on avance par lots (lot 1 : fondations du moteur).
 - Les modèles 3D des Animones sont des `.glb` (glTF 2.0) dans `contenu/animones3d/`, écrits par `tools/gen_animone3d.py`

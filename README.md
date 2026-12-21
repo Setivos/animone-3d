@@ -191,6 +191,9 @@ le recopie tel quel ici. Pour changer une règle : la changer dans Animone 2D, p
 Animone 3D a son propre serveur sur le NAS (`serveur/serveur3d.py`, port 8886, à côté de celui d'Animone 2D).
 Au lancement, le jeu affiche « Mise à jour du contenu » et ne télécharge que les fichiers qui ont changé ; il en garde
 une copie et, sans NAS, joue avec elle (ou avec le contenu rangé dans le jeu). Installation et réglages : [docs/NAS.md](docs/NAS.md).
+Quand le jeu revient au premier plan après plus de 3 secondes derrière une autre appli (Android : bouton Accueil puis l'icône,
+le jeu reprend sans être relancé), il redemande au NAS ce qui a été publié entre-temps, dans un fil à part, et relit la carte
+où l'on est si elle a changé (« Carte mise à jour depuis le NAS ») ; le reste du contenu est pris au prochain lancement.
 Chaque Release contient `animone3d-nas.zip` (le serveur et le contenu). Avec un jeton GitHub réglé sur la page
 `http://<nas>:8886/maj`, le serveur installe tout seul chaque nouvelle Release (il garde les fichiers changés à la main sur le NAS),
 et le jeu n'utilise pas un NAS resté sur une Release plus ancienne que lui (`contenu/version.json`).

@@ -104,6 +104,27 @@ static void autotestNasManette(void) {
     entreesDebut(); SDL_JoystickClose(j);
 #endif
 }
+/* au retour dans le jeu (nas.h, nasRetourLancer) : ce que le NAS a publié entre-temps. La carte où l'on est est relue si
+   elle a changé (sinon, à la prochaine carte), quand on se promène : pas au milieu d'un texte, d'un menu ou d'un combat. */
+static int nasRetourAttente = 0;          /* 1 : la synchro est finie, la carte où l'on est est à relire dès que possible */
+static void nasRetourMaj(void) {
+    if (FOND_REVENU) {
+        if (FOND_REVENU >= NAS_RETOUR_MS && nasRetourLancer()) SDL_Log("Retour dans le jeu (%u s derrière) : on redemande au NAS", FOND_REVENU / 1000);
+        FOND_REVENU = 0;
+    }
+    if (nasRetourFini()) {
+        SDL_Log("Retour : %d fichier(s) du NAS changé(s)", NAS.nchanges + NAS.tropDeChanges);
+        if (NAS.nchanges || NAS.tropDeChanges) {
+            contenuGen++;                                  /* les sons et les images du duel se relisent */
+            if (nasAChange("cartes/")) nasRetourAttente = 1;
+        }
+    }
+    if (nasRetourAttente && ETAT == E_MONDE && enPromenade() && !uiOuverte() && M.fondu <= 0 && C.id[0]) {
+        nasRetourAttente = 0;
+        maisonRecharger();                                 /* relit la carte sans bouger le joueur */
+        infoBreve("Carte mise à jour depuis le NAS");
+    }
+}
 /* tools/test_pc.sh nas : le contenu vient d'un serveur local (ANIMONE3D_NAS), puis le jeu le retrouve sans serveur */
 static int autotestNas(const char *test) {
     int horsLigne = !strcmp(test, "nas-hors-ligne");
@@ -117,6 +138,29 @@ static int autotestNas(const char *test) {
         verifier(NESP >= 5 && espece(0)->modele.mesh.n > 0, "les Animones et leurs modèles 3D viennent du NAS");
         nasSynchro(NULL);
         verifier(NAS.etat == NAS_A_JOUR && NAS.telecharges == 0, "au lancement suivant, rien à retélécharger");
+        /* steve publie une carte pendant que le jeu est derrière une autre appli (Android) : au retour, le jeu la reprend */
+        const char *pub = getenv("ANIMONE3D_ESSAI_PUBLIE");
+        const char *id = cJSON_GetStringValue(cJSON_GetObjectItem(d, "carte"));
+        if (pub && *pub && id) {
+            char p[600]; snprintf(p, sizeof p, "%s/cartes/%s.json", pub, id);
+            char *t = lireFichier(p, NULL); cJSON *cj = t ? cJSON_Parse(t) : NULL; free(t);
+            verifier(cj != NULL, "la carte de départ est dans le contenu publié du NAS");
+            if (cj) {
+                char nom[120]; snprintf(nom, sizeof nom, "%s (publiée)", jstr(cj, "nom", id));
+                cJSON_DeleteItemFromObject(cj, "nom"); cJSON_AddStringToObject(cj, "nom", nom);
+                char *s = cJSON_Print(cj); FILE *f = fopen(p, "wb"); if (f) { fputs(s, f); fclose(f); } free(s); cJSON_Delete(cj);
+                FOND_REVENU = 200; nasRetourMaj();
+                verifier(NASR.fil == NULL, "un coup d'œil à une autre appli (moins de 3 s) : on ne redemande rien au NAS");
+                FOND_REVENU = 60000; nasRetourMaj();
+                verifier(NASR.fil != NULL, "revenu dans le jeu après une minute : on redemande au NAS, dans un fil à part");
+                for (int k = 0; k < 400 && NASR.fil; k++) { SDL_Delay(25); nasRetourMaj(); }
+                char cle[80]; snprintf(cle, sizeof cle, "cartes/%s.json", id);
+                verifier(NASR.fil == NULL && NAS.etat == NAS_A_JOUR && NAS.telecharges == 1 && nasAChange(cle) && nasRetourAttente,
+                         "au retour, la carte publiée est téléchargée et sera relue");
+                nasRetourAttente = 0;
+                verifier(carteCharger(id) && strstr(C.nom, "(publiée)") != NULL, "la carte relue est celle qui vient d'être publiée");
+            }
+        }
     } else {
         verifier(NAS.etat == NAS_HORS_LIGNE, "sans serveur, le jeu le dit et continue");
         verifier(change && NESP >= 5, "sans serveur, il joue avec la copie gardée");
@@ -181,6 +225,7 @@ int main(int argc, char **argv) {
         { float vrai = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); avant0 = maint; if (vrai > 0) IPS = IPS ? IPS * 0.9f + 0.1f / vrai : 1 / vrai; }
         STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS); IMAGE_NO++;
         if (AUTOTEST && autotestMaj(dt)) break;
+        nasRetourMaj();                 /* revenu dans le jeu : le contenu publié sur le NAS entre-temps */
         if (IN.mesures) MESURES = !MESURES;
         SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
         glViewport(0, 0, ECR_L, ECR_H);

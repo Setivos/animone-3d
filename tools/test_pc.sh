@@ -37,12 +37,14 @@ p = '/tmp/animone3d-nas/jeu.json'; j = json.load(open(p, encoding='utf-8'))
 j['depart']['texte'][0] += ' (depuis le NAS)'
 json.dump(j, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 PY
-  python3 serveur/serveur3d.py /tmp/animone3d-nas 8186 > /tmp/animone3d/serveur.log 2>&1 &
+  # ses données à part (le contenu publié aux joueurs : donnees/contenu-publie, que le jeu change pour simuler « Publier »)
+  rm -rf /tmp/animone3d-nas-donnees
+  ANIMONE3D_DONNEES=/tmp/animone3d-nas-donnees ANIMONE3D_MAJ_AUTO=0 python3 serveur/serveur3d.py /tmp/animone3d-nas 8186 > /tmp/animone3d/serveur.log 2>&1 &
   SRV=$!
   sleep 1
   export ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees ANIMONE3D_NAS=http://127.0.0.1:8186
   ok=0
-  ANIMONE3D_TEST=nas lancer || ok=1
+  ANIMONE3D_TEST=nas ANIMONE3D_ESSAI_PUBLIE=/tmp/animone3d-nas-donnees/contenu-publie lancer || ok=1
   kill $SRV
   ANIMONE3D_TEST=nas-hors-ligne lancer || ok=1
   exit $ok

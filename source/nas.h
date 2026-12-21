@@ -8,10 +8,22 @@
 #endif
 
 enum { NAS_AUCUN, NAS_A_JOUR, NAS_HORS_LIGNE, NAS_INCOMPLET, NAS_ANCIEN };
+#define NAS_CHANGES_MAX 64
 static struct {
     char adresse[256];
     int etat, telecharges, fichiers, rates;
+    char changes[NAS_CHANGES_MAX][160]; int nchanges, tropDeChanges;   /* les fichiers téléchargés ou retirés par la dernière synchro */
 } NAS;
+static void nasNoterChange(const char *nom) {
+    if (NAS.nchanges < NAS_CHANGES_MAX) snprintf(NAS.changes[NAS.nchanges++], sizeof NAS.changes[0], "%s", nom);
+    else NAS.tropDeChanges = 1;
+}
+/* la dernière synchro a-t-elle changé un fichier qui commence par ce début de nom (ex. « cartes/ ») ? */
+static int nasAChange(const char *debut) {
+    if (NAS.tropDeChanges) return 1;
+    for (int i = 0; i < NAS.nchanges; i++) if (!strncmp(NAS.changes[i], debut, strlen(debut))) return 1;
+    return 0;
+}
 
 static void nasAdresse(void) {
     char *t = lireDonnee("serveur.txt");
@@ -41,7 +53,8 @@ static void nasVerifierVersion(void) {
 }
 /* progres(i, n) est appelé avant chaque téléchargement (pour l'écran de mise à jour) ; renvoie NAS.etat */
 static int nasSynchro(void (*progres)(int, int)) {
-    memset(&NAS, 0, sizeof NAS); nasAdresse();
+    /* (pas de memset : au retour dans le jeu, la synchro tourne dans un fil et les autres lisent NAS.adresse pendant ce temps) */
+    NAS.etat = NAS.telecharges = NAS.fichiers = NAS.rates = NAS.nchanges = NAS.tropDeChanges = 0; nasAdresse();
     if (!NAS.adresse[0]) return NAS.etat = NAS_AUCUN;
     char *t = lireDonnee("nas/manifest.json");
     cJSON *local = t ? cJSON_Parse(t) : NULL; free(t);
@@ -76,13 +89,13 @@ static int nasSynchro(void (*progres)(int, int)) {
         if (progres) progres(i, NAS.fichiers);
         size_t n = 0; char u[800]; snprintf(u, sizeof u, "%s/%s", NAS.adresse, nom);
         unsigned char *c = httpGet(u, &n, 30);
-        if (c && ecrireOctets(p, c, n)) { cJSON_AddStringToObject(garde, nom, emp); NAS.telecharges++; }
+        if (c && ecrireOctets(p, c, n)) { cJSON_AddStringToObject(garde, nom, emp); NAS.telecharges++; nasNoterChange(nom); }
         else { NAS.rates++; SDL_Log("NAS : %s n'a pas pu être téléchargé", nom); }
         free(c);
     }
     /* les fichiers retirés du NAS : la copie s'en va (le jeu reprend ceux qu'il a en lui) */
     for (cJSON *f = lf ? lf->child : NULL; f; f = f->next)
-        if (!cJSON_GetObjectItem(rf, f->string) && nasNomSur(f->string)) { char q[700]; snprintf(q, sizeof q, "%snas/%s", DATA_DIR, f->string); remove(q); }
+        if (!cJSON_GetObjectItem(rf, f->string) && nasNomSur(f->string)) { char q[700]; snprintf(q, sizeof q, "%snas/%s", DATA_DIR, f->string); remove(q); nasNoterChange(f->string); }
     cJSON *nouveau = cJSON_CreateObject();
     cJSON_AddItemToObject(nouveau, "fichiers", garde);
     if (!NAS.rates) cJSON_AddStringToObject(nouveau, "tout", cJSON_GetStringValue(cJSON_GetObjectItem(m, "tout")) ? cJSON_GetStringValue(cJSON_GetObjectItem(m, "tout")) : "");
@@ -92,4 +105,29 @@ static int nasSynchro(void (*progres)(int, int)) {
     free(s); cJSON_Delete(nouveau); cJSON_Delete(m); cJSON_Delete(local);
     SDL_Log("NAS : %d fichier(s) téléchargé(s) sur %d%s", NAS.telecharges, NAS.fichiers, NAS.rates ? " (il en manque : on réessaiera)" : "");
     return NAS.etat = NAS.rates ? NAS_INCOMPLET : NAS_A_JOUR;
+}
+
+/* ---- au retour dans le jeu (steve, 2026-12-21 : « quand je publie des changements d'une carte, le jeu sur Android
+   après réouverture ne change rien ») : sur Android, rouvrir le jeu le reprend là où il était, sans repasser par le
+   lancement, donc sans redemander au NAS ce qui a été publié. Quand le jeu revient au premier plan après être resté
+   derrière, on refait la synchro, dans un fil à part (un NAS injoignable ne fige pas le jeu) ; main.c (nasRetourMaj)
+   relit ensuite la carte où l'on est si elle a changé. Le reste du contenu publié est pris au prochain lancement. */
+#define NAS_RETOUR_MS 3000            /* resté derrière moins longtemps (un coup d'œil ailleurs) : on ne redemande rien */
+static struct { SDL_Thread *fil; SDL_atomic_t fini; } NASR;
+static int nasRetourFil(void *ud) { (void)ud; nasSynchro(NULL); SDL_AtomicSet(&NASR.fini, 1); return 0; }
+static int nasRetourLancer(void) {
+    if (NASR.fil) return 0;
+    char ad[256]; snprintf(ad, sizeof ad, "%s", NAS.adresse);
+    if (!ad[0]) { nasAdresse(); snprintf(ad, sizeof ad, "%s", NAS.adresse); }
+    if (!ad[0]) return 0;
+    SDL_AtomicSet(&NASR.fini, 0);
+    NASR.fil = SDL_CreateThread(nasRetourFil, "nas-retour", NULL);
+    return NASR.fil != NULL;
+}
+/* la synchro du retour est-elle finie ? 1 : oui (NAS.telecharges, nasAChange disent ce qui a changé) ; une seule fois */
+static int nasRetourFini(void) {
+    if (!NASR.fil || !SDL_AtomicGet(&NASR.fini)) return 0;
+    SDL_WaitThread(NASR.fil, NULL); NASR.fil = NULL;
+    if (NAS.etat != NAS_HORS_LIGNE && NAS.etat != NAS_AUCUN) { CONTENU_NAS = 1; nasVerifierVersion(); }
+    return 1;
 }

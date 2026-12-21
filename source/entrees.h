@@ -75,10 +75,15 @@ static float pinceEcart(void) {
     return sqrtf(dx * dx + dy * dy);
 }
 static int TACTILE;          /* un doigt a touché l'écran : on montre les boutons tactiles */
+/* le jeu passe derrière une autre appli puis revient (Android : bouton Accueil, puis l'icône : le jeu reprend, il n'est pas
+   relancé) : FOND_DEPUIS = quand il est parti, FOND_REVENU = combien de millisecondes il est resté derrière (nas.h, main.c) */
+static Uint32 FOND_DEPUIS = 0, FOND_REVENU = 0;
 
 static void entreesEvenement(SDL_Event *e) {
     switch (e->type) {
     case SDL_QUIT: IN.quitter = 1; break;
+    case SDL_APP_WILLENTERBACKGROUND: FOND_DEPUIS = SDL_GetTicks(); if (!FOND_DEPUIS) FOND_DEPUIS = 1; break;
+    case SDL_APP_DIDENTERFOREGROUND: if (FOND_DEPUIS) { FOND_REVENU = SDL_GetTicks() - FOND_DEPUIS; if (!FOND_REVENU) FOND_REVENU = 1; FOND_DEPUIS = 0; } break;
     case SDL_WINDOWEVENT:
         if (e->window.event == SDL_WINDOWEVENT_SIZE_CHANGED) SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H);
         break;
