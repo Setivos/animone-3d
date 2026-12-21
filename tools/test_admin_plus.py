@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Essai du brouillon et de « Publier » (serveur3d.py, demande de steve 2026-12-21).
+"""Essai des améliorations de l'admin (serveur3d.py, demandes de steve 2026-12-21).
 
-    python3 tools/test_publier.py
+    python3 tools/test_admin_plus.py
 
-Lance un serveur sur une copie du contenu, change un fichier par l'atelier, et vérifie que les joueurs ne le reçoivent
-qu'après « Publier » ; qu'une console « aperçu » reçoit le brouillon ; qu'« Annuler » remet le fichier des joueurs.
+Lance un serveur sur une copie du contenu et vérifie :
+  - le brouillon et « Publier » : un changement de l'atelier n'arrive aux joueurs qu'une fois publié ; une console
+    « aperçu » reçoit le brouillon ; « Annuler » remet le fichier des joueurs ; « Revenir à hier » ;
+  - le tableau de bord en direct ; le calendrier du Maître du jeu (une action programmée se lance toute seule) ;
+  - les pages plus rapides (gzip, 304) ; l'assistant de contenu.
 Finit par « 0 erreur(s) » si tout va bien."""
-import http.cookiejar, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
+import http.cookiejar, json, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 ICI = os.path.dirname(os.path.abspath(__file__)); DEPOT = os.path.dirname(ICI)
 PORT = 8897
@@ -75,6 +78,38 @@ def main():
         api('atelier/ecrire', {'chemin': 'theme.json', 'donnees': l['donnees'], 'version': l['version']})
         api('brouillon_annuler', {'chemins': ['theme.json']})
         verif(api('atelier/lire', {'chemin': 'theme.json'})['donnees'].get('coins') == 0.9, 'Annuler un changement : le fichier publié revient')
+        # le tableau de bord en direct
+        e = api('etat')
+        verif('direct' in e and e['direct']['joueurs'] == [] and 'plantages' in e['direct'], 'le tableau de bord en direct')
+        # le calendrier du Maître du jeu : programmé dans une minute, lancé par la boucle (on force l'heure en reculant t)
+        import datetime
+        dans = (datetime.datetime.now() + datetime.timedelta(minutes=2)).strftime('%Y-%m-%dT%H:%M')
+        r = api('atelier/direct', {'quoi': 'mj', 'action': 'programmer', 'quand': dans, 'nom': 'Pluie d\'essai', 'faire': {'action': 'meteo', 'carte': 'route-1', 'meteo': 'pluie', 'minutes': 10}})
+        verif(len(r['programme']) == 1 and r['programme'][0]['nom'] == "Pluie d'essai", 'une météo programmée')
+        try:
+            api('atelier/direct', {'quoi': 'mj', 'action': 'programmer', 'quand': '2001-01-01T10:00', 'faire': {'action': 'meteo', 'carte': 'route-1', 'meteo': 'pluie'}}); verif(False, 'une date passée est refusée')
+        except urllib.error.HTTPError:
+            verif(True, 'une date passée est refusée')
+        r = api('atelier/direct', {'quoi': 'mj', 'action': 'deprogrammer', 'n': r['programme'][0]['n']})
+        verif(r['programme'] == [], 'retirer une action programmée')
+        # une action programmée à la minute suivante : le serveur la lance tout seul (boucle de 30 s)
+        dans = (datetime.datetime.now() + datetime.timedelta(minutes=1)).strftime('%Y-%m-%dT%H:%M')
+        api('atelier/direct', {'quoi': 'mj', 'action': 'programmer', 'quand': dans, 'faire': {'action': 'meteo', 'carte': 'route-1', 'meteo': 'neige', 'minutes': 10}})
+        fait = False
+        for _ in range(60):
+            time.sleep(2.5); r = api('atelier/direct', {'quoi': 'mj'})
+            if r['meteos'].get('route-1', {}).get('meteo') == 'neige':
+                fait = True; break
+        verif(fait and not r['programme'] and r['faits'] and r['faits'][0]['bilan'] == 'fait', 'à l\'heure dite, la neige tombe sur la route 1 (programmée)')
+        # pages plus rapides : gzip et 304
+        q = urllib.request.Request(base + '/admin/formes3d.js', headers={'Accept-Encoding': 'gzip'})
+        rep = urllib.request.urlopen(q, timeout=30); etag = rep.headers.get('ETag')
+        verif(rep.headers.get('Content-Encoding') == 'gzip' and etag, 'les .js voyagent compressés, avec un ETag')
+        try:
+            urllib.request.urlopen(urllib.request.Request(base + '/admin/formes3d.js', headers={'If-None-Match': etag}), timeout=30); verif(False, '304')
+        except urllib.error.HTTPError as x:
+            verif(x.code == 304, 'déjà reçu : 304, rien n\'est renvoyé')
+        verif(urllib.request.urlopen(base + '/theme.json', timeout=30).headers.get('Content-Encoding') is None, 'sans Accept-Encoding (le jeu) : pas de gzip')
     finally:
         srv.terminate(); srv.wait()
         shutil.rmtree(tmp, ignore_errors=True)

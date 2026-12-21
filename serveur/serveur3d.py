@@ -2216,6 +2216,29 @@ def animone_nouveau(d):
     return {'ok': 1, 'id': i}
 
 
+def tableau_direct():
+    """Le tableau de bord vivant (proposition 6 de steve) : qui joue en ce moment et où, les plantages du jour, les images
+    par seconde des consoles (bilans de santé des 5 dernières minutes), les parties."""
+    maintenant = int(time.time()); minuit = time.mktime(datetime.date.today().timetuple())
+    with _jeu_verrou:
+        joueurs = [{'nom': v.get('nom', ''), 'carte': v.get('carte', ''), 'lieu': v.get('lieu', ''), 'titre': v.get('titre', ''), 'suit': v.get('suit', '')}
+                   for v in _presence.values() if maintenant - v.get('t', 0) <= PRESENCE_DUREE]
+        st = sante_etat()
+        plantages = [p for p in st.get('plantages', []) if p.get('t', 0) >= minuit]
+        fps = []
+        for app, a in st.get('appareils', {}).items():
+            b = (a.get('bilans') or [])[-1:] or [{}]
+            if maintenant - a.get('vu', 0) < 3600 and b[0].get('fps'):
+                fps.append({'appareil': app, 'plateforme': a.get('plateforme', '?'), 'joueur': a.get('joueur', ''), 'fps': b[0].get('fps'), 'fpsLent': b[0].get('fpsLent', 0), 'carte': b[0].get('carte', ''), 'vu': a.get('vu', 0)})
+    try:
+        nparties = len([f for f in os.listdir(PARTIES) if f.endswith('.json')])
+    except OSError:
+        nparties = 0
+    return {'joueurs': sorted(joueurs, key=lambda j: j['nom']), 'plantages': len(plantages),
+            'dernier_plantage': (plantages[-1].get('plateforme', '') + ', ' + time.strftime('%H:%M', time.localtime(plantages[-1]['t']))) if plantages else '',
+            'fps': sorted(fps, key=lambda f: -f['vu']), 'parties': nparties}
+
+
 def admin_etat():
     r = maj_reglages(); fs = contenu_liste()
     compte = collections.Counter(f['etat'] for f in fs)
@@ -2229,7 +2252,7 @@ def admin_etat():
             'date': r.get('date', 0), 'fichiers': len(fs), 'octets': sum(f['taille'] for f in fs), 'etats': compte,
             'racine': RACINE, 'port': PORT, 'release_zip': os.path.exists(RELEASE_ZIP),
             'consoles': sorted(({**c, 'cle': k} for k, c in _consoles.items()), key=lambda c: -c.get('vu', 0)),
-            'attente': len(brouillon_diff()), 'brouillon': BROUILLON,
+            'attente': len(brouillon_diff()), 'brouillon': BROUILLON, 'direct': tableau_direct(),
             'journal': [{'t': t, 'm': m} for t, m in list(_journal)[-80:]][::-1]}
 
 
@@ -3274,7 +3297,8 @@ def legendaire_maj(forcer_depart=False):
         lg.update(cycle=n, esp=str(x['esp']), niveau=_borne(x.get('niveau'), 1, 100, 45), indice=str(x.get('indice', '')),
                   zone=random.choice(zones), prochain=0, debut=now, vu=None, pris=None)
         change = True
-    if not lg.get('pris') and (forcer_depart or now >= lg.get('prochain', 0) or lg.get('zone') not in zones):
+    force = lg.get('force') == lg.get('zone') and now < lg.get('prochain', 0)     # posé par le Maître du jeu sur une carte hors de la liste
+    if not lg.get('pris') and (forcer_depart or now >= lg.get('prochain', 0) or (lg.get('zone') not in zones and not force)):
         lg['zone'] = random.choice([z for z in zones if z != lg.get('zone')] or zones)
         lg['prochain'] = now + _borne(cfg.get('minutes'), 5, 1440, 60) * 60
         change = True
@@ -4631,6 +4655,35 @@ def _en_ligne():
     return {k: v for k, v in list(_presence.items()) if v.get('t', 0) > t}
 
 
+def mj_programme_maj():
+    """Lance les actions du calendrier du Maître du jeu dont l'heure est venue (appelé toutes les 30 s)."""
+    with _jeu_verrou:
+        st = vivant_etat(); now = time.time()
+        dus = [x for x in st.get('programme', []) if x.get('t', 0) <= now]
+        if not dus:
+            return 0
+        st['programme'] = [x for x in st.get('programme', []) if x.get('t', 0) > now]
+        vivant_ecrire()
+    for x in dus:
+        try:
+            atelier_direct(dict(x['faire'], quoi='mj')); ok = 'fait'
+        except Exception as e:      # noqa: BLE001
+            ok = 'raté : %s' % e
+        with _jeu_verrou:
+            st = vivant_etat(); st['programmeFaits'] = ([dict(x, quand=int(time.time()), bilan=ok)] + st.get('programmeFaits', []))[:30]; vivant_ecrire()
+        journal('Maître du jeu (programmé) : %s %s — %s' % (x['faire'].get('action'), x['faire'].get('carte', ''), ok))
+    return len(dus)
+
+
+def mj_programme_boucle():
+    while True:
+        time.sleep(30)
+        try:
+            mj_programme_maj()
+        except Exception as e:      # noqa: BLE001
+            journal('Maître du jeu (programmé) : %r' % e)
+
+
 def atelier_direct(d):
     """Les parties, le Maître du jeu (météo, événement), les codes trésor et le tournoi scellé (comme l'atelier d'Animone 2D)."""
     q = d.get('quoi')
@@ -4700,6 +4753,34 @@ def atelier_direct(d):
                 else:
                     st['meteo'][carte] = {'meteo': str(d['meteo'])[:15], 'fin': time.time() + 60 * _nombre(d.get('minutes'), 1, 1440, 30)}
                 vivant_ecrire()
+            elif act == 'legendaire':                 # le légendaire se montre tout de suite sur cette carte (proposition 13)
+                carte = str(d.get('carte', ''))[:48]
+                if not carte:
+                    raise MajErreur('Choisissez une carte.')
+                lg, _ = legendaire_maj()
+                if not lg:
+                    raise MajErreur('Le légendaire est éteint ou sans liste (Monde vivant).')
+                if lg.get('pris'):
+                    raise MajErreur('Le légendaire de ce cycle est déjà attrapé.')
+                lg['zone'] = lg['force'] = carte; lg['prochain'] = time.time() + 60 * _nombre(d.get('minutes'), 1, 1440, 60)
+                vivant_ecrire()
+            elif act == 'programmer':                 # le calendrier du Maître du jeu : une action à une date (proposition 13)
+                f = d.get('faire') or {}
+                if f.get('action') not in ('meteo', 'evenement', 'legendaire'):
+                    raise MajErreur('Action inconnue.')
+                try:
+                    t = time.mktime(time.strptime(str(d.get('quand', ''))[:16], '%Y-%m-%dT%H:%M'))
+                except ValueError:
+                    raise MajErreur('Choisissez une date et une heure.')
+                if t < time.time() - 60:
+                    raise MajErreur('Cette date est déjà passée.')
+                garde = {k: (str(v)[:48] if isinstance(v, str) else v) for k, v in f.items() if k in ('action', 'carte', 'meteo', 'minutes', 'id')}
+                st.setdefault('programme', []).append({'n': secrets.token_hex(4), 't': int(t), 'faire': garde, 'nom': str(d.get('nom', ''))[:60]})
+                st['programme'].sort(key=lambda x: x['t']); del st['programme'][100:]
+                vivant_ecrire()
+            elif act == 'deprogrammer':
+                st['programme'] = [x for x in st.get('programme', []) if x.get('n') != d.get('n')]
+                vivant_ecrire()
             elif act == 'evenement':
                 if d.get('arreter'):
                     st.pop('evtForce', None)
@@ -4712,7 +4793,9 @@ def atelier_direct(d):
                 vivant_ecrire()
             return {'joueurs': [{'id': a['id'], 'nom': a['nom'], 'carte': a.get('carte', ''), 'lieu': a.get('lieu', '')} for a in sorted(_en_ligne().values(), key=lambda z: z['nom'])],
                     'evenement': evenement_public(evenement_actuel()), 'evenements': vivant_cfg().get('evenements', {}).get('liste', []),
-                    'meteos': {k: {'meteo': v['meteo'], 'reste': int(v['fin'] - time.time())} for k, v in st['meteo'].items() if v.get('fin', 0) > time.time()}}
+                    'meteos': {k: {'meteo': v['meteo'], 'reste': int(v['fin'] - time.time())} for k, v in st['meteo'].items() if v.get('fin', 0) > time.time()},
+                    'programme': st.get('programme', []), 'faits': st.get('programmeFaits', [])[:20],
+                    'legendaire': (lambda lg: {'esp': lg.get('esp', ''), 'zone': lg.get('zone', ''), 'pris': bool(lg.get('pris'))} if lg else None)(legendaire_maj()[0])}
         if q == 'tresors':
             st = vivant_etat(); act = d.get('action', 'liste')
             if act == 'creer':
@@ -5140,4 +5223,5 @@ if __name__ == '__main__':
         journal('Fusion des fichiers gardés : %s' % e)
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':
         threading.Thread(target=maj_auto, daemon=True).start()
+    threading.Thread(target=mj_programme_boucle, daemon=True).start()     # le calendrier du Maître du jeu
     ThreadingHTTPServer(('', PORT), Requete).serve_forever()

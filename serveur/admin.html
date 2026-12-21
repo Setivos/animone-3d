@@ -126,6 +126,14 @@ main.large { max-width:1400px; }
       <div class="carte"><div class="leg">Changés sur le NAS</div><div class="chiffre" id="e-chg">…</div><div class="leg">gardés aux mises à jour</div></div>
       <div class="carte"><div class="leg">Consoles vues</div><div class="chiffre" id="e-cons">…</div><div class="leg" id="e-cons2"></div></div>
     </div>
+    <div class="grille">
+      <div class="carte"><div class="leg">Joueurs en ce moment</div><div class="chiffre" id="d-nb">…</div><div class="leg" id="d-parties"></div></div>
+      <div class="carte"><div class="leg">Plantages aujourd'hui</div><div class="chiffre" id="d-plant">…</div><div class="leg" id="d-plant2"></div></div>
+      <div class="carte"><div class="leg">À publier</div><div class="chiffre" id="d-pub">…</div><div class="leg">changements en brouillon</div></div>
+      <div class="carte"><div class="leg">Images par seconde</div><div class="chiffre" id="d-fps">…</div><div class="leg">moyenne des consoles (1 h)</div></div>
+    </div>
+    <div class="carte"><h2>En direct</h2><table><tbody id="d-liste"></tbody></table>
+      <p class="leg">Se met à jour toutes les 5 secondes. Les images par seconde viennent des bilans de santé des consoles (toutes les 5 minutes).</p></div>
     <div class="carte"><h2>Le serveur</h2><p id="e-serveur" class="leg"></p><p id="e-alerte"></p></div>
   </section>
 
@@ -597,6 +605,16 @@ async function rafraichir() {
   $('e-rel2').textContent = E.installee ? 'installée ' + quand(E.date) : 'contenu copié à la main';
   $('e-nb').textContent = E.fichiers; $('e-oct').textContent = octets(E.octets);
   $('e-chg').textContent = (E.etats.change || 0) + (E.etats.ajoute || 0);
+  const D = E.direct || {joueurs: [], fps: [], plantages: 0, parties: 0};
+  $('d-nb').textContent = D.joueurs.length; $('d-parties').textContent = D.parties + ' partie(s) sur le NAS';
+  $('d-plant').textContent = D.plantages; $('d-plant').className = 'chiffre' + (D.plantages ? ' err' : ''); $('d-plant2').textContent = D.dernier_plantage ? 'le dernier : ' + D.dernier_plantage : 'aucun, bravo';
+  $('d-pub').textContent = E.brouillon ? E.attente : '—';
+  $('d-fps').textContent = D.fps.length ? Math.round(D.fps.reduce((a, f) => a + f.fps, 0) / D.fps.length) : '—';
+  $('d-liste').innerHTML = D.joueurs.map(j => '<tr><td>🟢 <b>' + esc(j.nom) + '</b>' + (j.titre ? ' <span class="leg">« ' + esc(j.titre) + ' »</span>' : '') + '</td><td>' + esc(j.lieu || j.carte) +
+      '</td><td class="leg">' + (j.suit ? 'avec ' + esc(j.suit) : '') + '</td></tr>').join('') +
+    D.fps.map(f => '<tr><td>🎮 ' + esc(f.plateforme) + ' <span class="leg">' + esc(f.appareil) + '</span></td><td>' + f.fps + ' i/s' + (f.fpsLent ? ' <span class="leg">(au plus lent ' + f.fpsLent + ')</span>' : '') +
+      '</td><td class="leg">' + esc(f.joueur || '') + (f.carte ? ', ' + esc(f.carte) : '') + ' — ' + quand(f.vu) + '</td></tr>').join('') ||
+    '<tr><td class="leg">Personne ne joue en ce moment.</td></tr>';
   $('e-cons').textContent = E.consoles.length;
   $('e-cons2').textContent = E.consoles.length ? 'dernière ' + quand(E.consoles[0].vu) : 'aucune pour l\'instant';
   $('e-serveur').innerHTML = 'Port <b>' + E.port + '</b>, contenu dans <code>' + esc(E.racine) + '</code>. Version du contenu (version.json) : <b>' + (E.build || '—') + '</b>.';
