@@ -209,6 +209,22 @@ static int glisser(float vx, float vz, float l, float dt) {
     return 1;
 }
 
+/* on se promène : rien n'est ouvert par-dessus le monde (les boutons tactiles sont là) */
+static int enPromenade(void) {
+    return !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif();
+}
+/* les boutons tactiles du zoom, sous « Menu » : k = 0 (+ : plus près) ou 1 (- : plus loin) */
+static void zoomBoutonPos(int k, float *x, float *y, float *r) { *r = 34 * ECH; *x = ECR_L - (k ? 52 : 130) * ECH; *y = 136 * ECH; }
+static void zoomBoutons(void) {
+    if (!enPromenade()) { IN.zoomPlus = IN.zoomTenu = 0; return; }
+    if (!TACTILE) return;
+    for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && !DOIGTS[i].pince)       /* tenu : le zoom continue */
+        for (int k = 0; k < 2; k++) {
+            float x, y, r; zoomBoutonPos(k, &x, &y, &r);
+            float dx = DOIGTS[i].x0 - x, dy = DOIGTS[i].y0 - y;
+            if (dx * dx + dy * dy < r * r * 1.4f) IN.zoomTenu = k ? 1 : -1;
+        }
+}
 static void mondeMaj(float dt) {
     { static float tm = 0; if ((tm -= dt) <= 0) { tm = 1; meteoMaj(); } }      /* la météo change toutes les 3 heures (meteoMaj) */
     C.amb = ambianceMoment(C.ambBase);                                          /* l'heure qui passe : le soir, la nuit, l'aube */
@@ -216,6 +232,7 @@ static void mondeMaj(float dt) {
     if (M.banniere > 0) M.banniere -= dt;
     if (M.infoT > 0) M.infoT -= dt;
     if (OPT.inverser) IN.cam = -IN.cam;
+    zoomBoutons();                   /* zoomer, dézoomer : seulement en se promenant (pas dans un menu, un dialogue, un mini-jeu…) */
     cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
     if (voyageMaj(dt)) return;       /* en bateau ou en train (voyage.h) */
     if (cartesMaj(dt)) return;       /* le Duel d'Animones, par-dessus le monde (cartes.h) */
@@ -369,11 +386,16 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
-    if (TACTILE && !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif()) {
+    if (TACTILE && enPromenade()) {
         float ax = GAUCHER ? 115 * ECH : ECR_L - 115 * ECH;     /* gaucher : le bouton A à gauche, le bâton à droite */
         disque(ax, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ax, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
         texteC("A", ax, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
         rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
+        for (int k = 0; k < 2; k++) {                             /* zoomer, dézoomer (tenir le bouton) */
+            float x, y, r; zoomBoutonPos(k, &x, &y, &r);
+            disque(x, y, r + 3 * ECH, C4(0x5a3a1c, .35f)); disque(x, y, r, C4(0xf6e1b5, .9f));
+            texteC(k ? "-" : "+", x, y - 24 * ECH, 44 * ECH, C4(0x5a3a1c, 1));
+        }
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].cote == 0) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
