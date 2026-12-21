@@ -151,7 +151,12 @@ function formeFiche() {
       <label><input type="checkbox" id="m3-lum"${s.lumineux ? ' checked' : ''}> brille dans le noir</label>
       <label><input type="checkbox" id="m3-tete"${s.tete ? ' checked' : ''}> c'est la tête</label></div>
     ${texChamp(s, 'm3', () => formeFiche())}
-    ${s.forme === 'tour' ? `<div class="m3-l"><b>Profil</b> <span class="leg">[[y de -1 à 1, rayon], …] du bas vers le haut</span><textarea id="m3-profil" rows="3">${esc(JSON.stringify(s.profil || [[-1, 0], [0, 1], [1, 0]]))}</textarea></div>` : ''}`;
+    ${s.forme === 'tour' ? `<div class="m3-l"><b>Profil</b> <span class="leg">les points du contour, du bas vers le haut (hauteur de −1 à 1, rayon)</span></div>
+      ${(s.profil || []).map((p, i) => `<div class="m3-l"><span class="leg">${i + 1}.</span>
+        <label>hauteur <input type="range" min="-1" max="1" step="0.01" data-p="${i}" data-k="0" value="${p[0]}"><input type="number" min="-1" max="1" step="0.01" data-p="${i}" data-k="0" value="${p[0]}"></label>
+        <label>rayon <input type="range" min="0" max="1.5" step="0.01" data-p="${i}" data-k="1" value="${p[1]}"><input type="number" min="0" max="1.5" step="0.01" data-p="${i}" data-k="1" value="${p[1]}"></label>
+        <button class="b gris petit" data-px="${i}" title="Enlever ce point"${(s.profil || []).length <= 2 ? ' disabled' : ''}>✕</button></div>`).join('')}
+      <div class="m3-l"><button class="b gris petit" id="m3-profil-plus">+ Ajouter un point</button></div>` : ''}`;
   const maj = (f) => { memo(); f(); formesListe(); glMaj(); };
   texBrancher(s, 'm3', maj, () => formeFiche());
   $('m3-forme').onchange = e => maj(() => { s.forme = e.target.value; if (s.forme === 'tour' && !s.profil) s.profil = [[-1, 0], [-0.5, 0.9], [0.3, 0.8], [1, 0]]; formeFiche(); });
@@ -162,7 +167,22 @@ function formeFiche() {
   $('m3-miroir').onchange = e => maj(() => { if (e.target.checked) s.miroir = true; else delete s.miroir; });
   $('m3-lum').onchange = e => maj(() => { if (e.target.checked) s.lumineux = true; else delete s.lumineux; });
   $('m3-tete').onchange = e => maj(() => { if (e.target.checked) s.tete = true; else delete s.tete; });
-  if ($('m3-profil')) $('m3-profil').onchange = e => { try { const p = JSON.parse(e.target.value); if (!Array.isArray(p) || p.length < 2) throw 0; maj(() => { s.profil = p; }); } catch (x) { toast('Profil mal écrit.'); } };
+  if (s.forme === 'tour') {      // le profil d'une tour : un curseur par point (plus de JSON à taper, demande de steve 2026-12-20)
+    if (!s.profil) s.profil = [[-1, 0], [0, 1], [1, 0]];
+    z.querySelectorAll('input[data-p]').forEach(inp => {
+      inp.onpointerdown = inp.onfocus = () => { inp._m = 0; };
+      inp.oninput = () => {
+        const v = parseFloat(inp.value); if (isNaN(v)) return;
+        if (!inp._m) { memo(); inp._m = 1; }
+        const i = +inp.dataset.p, k = +inp.dataset.k; s.profil[i][k] = v;
+        z.querySelectorAll(`input[data-p="${i}"][data-k="${k}"]`).forEach(x => { if (x !== inp) x.value = v; });
+        glMaj();
+      };
+    });
+    z.querySelectorAll('button[data-px]').forEach(b => { b.onclick = () => maj(() => { s.profil.splice(+b.dataset.px, 1); formeFiche(); }); });
+    $('m3-profil-plus').onclick = () => maj(() => { const l = s.profil, a = l[l.length - 2] || [-1, 0], b = l[l.length - 1] || [1, 0];
+      l.splice(l.length - 1, 0, [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2 || 0.5).toFixed(2)]); formeFiche(); });
+  }
   z.querySelectorAll('input[data-c]').forEach(inp => {
     inp.onpointerdown = inp.onfocus = () => { inp._m = 0; };
     inp.oninput = () => {

@@ -477,6 +477,11 @@ attaques), les attaques, objets, quêtes, badges, boutiques, missions, médaille
 et les pages en direct : parties (voir, changer, code, lettre avec cadeaux), Maître du jeu (météo,
 événement), codes trésor, tournoi scellé, jouer ensemble, santé du jeu. Chaque enregistrement garde l'ancienne version.
 
+Les réglages sans page à eux (jouer ensemble, tournoi, une partie, les réglages d'une carte, « Tout le fichier ») sont des
+**formulaires lisibles** (demande de steve, 2026-12-20) : de vrais noms et une aide par champ, des curseurs, des listes de choix,
+des cases Oui / Non, une ligne par élément pour « animone:niveau » ou « objet:nombre », des dates « du … au … », des étiquettes
+pour les listes d'Animones ou de cartes. Le texte JSON reste possible, plié sous « Avancé ».
+
 Repris de l'atelier d'Animone 2D (demande de steve, 2026-12-17) : la **recherche rapide** (Ctrl+K : un onglet, un Animone, une
 attaque, un objet, une quête, une carte ; `#onglet/<id>` ouvre la fiche), les onglets **récents**, **« Où faire quoi »**, le
 tableau de bord **« À faire »** (soucis graves, plantages, nouvelle Release), **✔ Vérifier le contenu** (passages et arrivées,

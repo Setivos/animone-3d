@@ -47,6 +47,24 @@ textarea { width:100%; resize:vertical; }
 .f-tab-el:last-child { border-bottom:none; }
 .f-mini { display:flex; flex-direction:column; gap:.2em; }
 .f-aide { color:var(--doux); font-size:.85em; font-style:italic; }
+.f-val { min-width:0; display:flex; flex-direction:column; gap:.2em; align-items:stretch; }
+.f-val > .f-case, .f-val > .f-nombre, .f-val > .f-paire, .f-val > select { align-self:flex-start; }
+.f-ligne .f-val > select { width:auto; min-width:14em; max-width:100%; }
+.f-ligne .f-nombre input[type=text] { width:24em; max-width:100%; }
+.f-aide-champ { color:var(--doux); font-size:.82em; }
+.f-case { display:inline-flex; gap:.45em; align-items:center; cursor:pointer; padding:.3em 0; }
+.f-case input { width:1.15em; height:1.15em; margin:0; accent-color:var(--accent); }
+.f-nombre, .f-paire { display:inline-flex; gap:.5em; align-items:center; flex-wrap:wrap; }
+.f-nombre input[type=range] { width:14em; accent-color:var(--accent); }
+.f-ligne .f-nombre input[type=number] { width:6.5em; }
+.f-ligne .f-paire input[type=text] { width:14em; } .f-ligne .f-paire select { width:auto; }
+.f-unite { color:var(--doux); font-size:.88em; }
+.f-puces { display:flex; flex-wrap:wrap; gap:.35em; align-items:center; }
+.f-puce { background:#fde8dd; border-radius:1em; padding:.15em .3em .15em .7em; font-size:.9em; display:inline-flex; gap:.3em; align-items:center; }
+.f-puce button { border:none; background:none; cursor:pointer; color:var(--doux); padding:0 .25em; font-size:.9em; }
+.f-puce button:hover { color:var(--rouge); }
+.f-dico-ligne { display:flex; gap:1em; align-items:center; flex-wrap:wrap; } .f-dico-ligne > b { width:14em; font-weight:500; }
+.f-avance { margin-top:.8em; } .f-avance summary { cursor:pointer; color:var(--doux); font-size:.85em; }
 .pastille { display:inline-block; width:.9em; height:.9em; border-radius:50%; border:1px solid #0002; vertical-align:middle; }
 .tag { display:inline-block; padding:.05em .5em; border-radius:1em; font-size:.8em; background:#eee; }
 table.t { width:100%; border-collapse:collapse; font-size:.92em; } table.t td, table.t th { text-align:left; padding:.35em; border-bottom:1px solid var(--bord); }

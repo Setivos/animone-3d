@@ -98,6 +98,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `lire` / `ecrire` (version lue = garde contre les conflits ; l'ancienne version va dans `donnees/historique/`, 20 par fichier), `index`
   (listes proposées), `carte_nouvelle`, `animone_nouveau` ; `/api/admin/atelier/direct` (`atelier_direct`) : parties, courrier, Maître du jeu
   (météo, événement), codes trésor, tournoi. `formulaire.js` fait un formulaire de n'importe quel JSON (`pageListe`, `pageFichier`, pour « Tous les fichiers JSON ») ;
+  ses champs connus sont dans `CHAMPS` (nom `n`, aide `a`, unité `u`, curseur `min`/`max`, `choix`, `paires` « id:n, … », `periode`, `dico` ; `ctx.champs` pour une page,
+  ex. `CHAMPS_TOURNOI`) : un nouveau réglage s'y décrit plutôt que d'afficher sa clé ; le JSON brut est plié sous « Avancé » (`avance`, steve 2026-12-20) ;
   onglets à part : `cartes.js` (pinceaux ; vue 3D `carte3d.js` par défaut, demande de steve 2026-12-14, ou vue de dessus),
   `direct.js`. `serveur/formes3d.js` (maths + `formesTriangles`) sert à l'admin et à l'atelier.
   Hauteurs des cartes : `hauteurNiv` (carte.h) = 30 cm par chiffre au-dessus de 1, jusqu'à 9 ; `carte3d.js` a la même formule.
