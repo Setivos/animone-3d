@@ -1038,6 +1038,8 @@ def meuble_formes_propres(m, vide=False):
                 o['lat'] = lat
         if s.get('miroir'):
             o['miroir'] = True
+        if s.get('lien') in ('bras', 'coin'):        # un décor à « relier » (haie, barrière) : vers chaque voisin, ou un quart plein
+            o['lien'] = s['lien']
         out.append(forme_texture(s, o))
     return out
 
@@ -1497,6 +1499,12 @@ def decor_ecrire(d):
             n['surleau'] = True
         if d.get('aligner', x.get('aligner')):
             n['aligner'] = True
+        if d.get('relier', x.get('relier')):       # haie, barrière : reliée à ses voisins (coins, T)
+            n['relier'] = True
+        if d.get('batiment', x.get('batiment')):   # posé sur 3 x 3 cases (estBatiment de decors.h)
+            n['batiment'] = True
+        if x.get('seulJSON'):                      # dessiné seulement d'après ce fichier (pas de dessin en C à comparer)
+            n['seulJSON'] = True
         if d.get('traversable', x.get('traversable')):      # on passe au travers (sinon on bute contre ses formes)
             n['traversable'] = True
         v = round(_nombre(d.get('varier'), 0, 0.5, 0), 3)
@@ -1524,7 +1532,7 @@ def decor_nouveau(d):
         base = next((x for x in f['decors'] if x.get('nom') == d.get('depuis')), None)
         x = {'nom': nom, 'titre': str(d.get('titre') or nom).strip()[:40]}
         if base:
-            for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable'):
+            for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable', 'relier', 'batiment'):
                 if base.get(k):
                     x[k] = base[k]
         x['formes'] = meuble_formes_propres(json.loads(json.dumps(base['formes'])) if base else
@@ -1652,8 +1660,9 @@ def atelier_index():
             'typesCouleurs': {t.get('id'): t.get('couleur') for t in lj('types.json', {}).get('types', []) if isinstance(t, dict)},
             'quetes': [q.get('id') for q in lj('quetes.json', {}).get('quetes', [])],
             'decors': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('decor', []) if x.get('type')}
-                             | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('nom')}),
-            'maisons': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('maisons', []) if x.get('type')}),
+                             | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('nom') and not x.get('batiment')}),
+            'maisons': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('maisons', []) if x.get('type')}
+                              | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('batiment') and x.get('nom')}),
             'fichiers': sorted(r for r in fichiers() if r.endswith('.json') and '/' not in r)}
 
 

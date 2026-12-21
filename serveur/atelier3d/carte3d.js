@@ -75,10 +75,13 @@ function carte3d(zone, o) {
     for (const p of [a, b, c]) S.push(p[0], p[1], p[2], n[0], n[1], n[2], col[0], col[1], col[2], caseId[0], caseId[1], caseId[2]);
   }
   const quad = (a, b, c, d, col) => { tri(a, b, c, col); tri(a, c, d, col); };
+  // à plat, tourné vers le haut quel que soit l'ordre des sommets (triHaut / quadHaut de carte.h)
+  const triHaut = (a, b, c, col) => { const u = [b[0] - a[0], b[2] - a[2]], w = [c[0] - a[0], c[2] - a[2]]; if (u[1] * w[0] - u[0] * w[1] < 0) tri(a, c, b, col); else tri(a, b, c, col); };
+  const quadHaut = (a, b, c, d, col) => { triHaut(a, b, c, col); triHaut(a, c, d, col); };
   // des formes simples (fiche de decors3d.json / meubles3d.json, ou une liste) posées avec la matrice m ; clair : la forme choisie
-  function formes(liste, m, clair) {
-    const cle = liste.__cle;
-    let T = cle && V.cache[cle]; if (!T) { T = formesTriangles(liste, -1, false); if (cle) V.cache[cle] = T; }
+  function formes(liste, m, clair, liens) {
+    const cle = liste.__cle && liste.__cle + (liens === undefined ? '' : '|' + liens);
+    let T = cle && V.cache[cle]; if (!T) { T = formesTriangles(liste, -1, false, undefined, liens); if (cle) V.cache[cle] = T; }
     for (const [a, b, c, col] of T) tri(pt(m, a), pt(m, b), pt(m, c), clair ? col.map(v => Math.min(1, v * .55 + .45)) : col);
   }
   // des triangles déjà faits (un habitant avec sa tenue : habFormes / habTriangles de habitants.js)
@@ -88,6 +91,38 @@ function carte3d(zone, o) {
 
   function construire() {
     const c = o.carte(), L = +c.largeur, H = +c.hauteur, F = FORMES3D || {decors: {}, meubles: {}}, ch = o.choix();
+    // les jointures entre les sols : l'herbe déborde sur les chemins (solJointures de carte.h, sans les brins d'herbe)
+    const solPrio = s => '.,fhoMOkn'.includes(s) ? 3 : '=:tdzrTeGaS#P'.includes(s) ? 1 : 0;
+    const pousse = (x, y, nx, ny) => nx >= 0 && ny >= 0 && nx < L && ny < H && niv(nx, ny) === niv(x, y) && solPrio(sol(x, y)) >= 1 && solPrio(sol(nx, ny)) === 3 && solPrio(sol(x, y)) < 3;
+    const couleurIci = (x, y) => { let k = varier(hexRGB(o.sol(sol(x, y))), x, y, .08); if ((x + y) & 1) k = k.map(v => v * .97); return k; };
+    function jointures(x, y) {
+      const p = solPrio(sol(x, y)); if (!p || p === 3) return;
+      const hh = hauteurNiv(niv(x, y)), ici = couleurIci(x, y), N = 6;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy], k) => {
+        const nx = x + dx, ny = y + dy; if (!pousse(x, y, nx, ny)) return;
+        const herbe = couleurIci(nx, ny), fondu = herbe.map((v, i) => v * .45 + ici[i] * .55);
+        const ox = dx > 0 ? x + 1 : x, oz = dy > 0 ? y + 1 : y, tx = dy ? 1 : 0, tz = dx ? 1 : 0, ix = -dx, iz = -dy;
+        const bord = [], dent = [], fond = [];
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, gx = Math.floor((ox + tx * u) * N + .5), gz = Math.floor((oz + tz * u) * N + .5);
+          const r1 = hachef(gx + k * 977, gz, 81), r2 = hachef(gx, gz + k * 613, 82);
+          const p1 = (i === 0 || i === N ? .05 : .07 + r1 * .16) + .04, p2 = p1 + .1 + r2 * .12;
+          const bx = ox + tx * u - ix * .04, bz = oz + tz * u - iz * .04;
+          bord.push([bx, hh + .012, bz]); dent.push([bx + ix * p1, hh + .012, bz + iz * p1]); fond.push([bx + ix * p2, hh + .006, bz + iz * p2]);
+        }
+        for (let i = 0; i < N; i++) {
+          quadHaut(bord[i], bord[i + 1], dent[i + 1], dent[i], herbe);
+          quadHaut([dent[i][0], hh + .006, dent[i][2]], [dent[i + 1][0], hh + .006, dent[i + 1][2]], fond[i + 1], fond[i], fondu);
+        }
+      });
+      for (let k = 0; k < 4; k++) {        // les coins : un voisin en diagonale qui pousse, sans voisin des deux côtés
+        const sx = k & 1 ? 1 : -1, sy = k & 2 ? 1 : -1;
+        if (!pousse(x, y, x + sx, y + sy) || pousse(x, y, x + sx, y) || pousse(x, y, x, y + sy)) continue;
+        const herbe = couleurIci(x + sx, y + sy), cx = sx > 0 ? x + 1 : x, cz = sy > 0 ? y + 1 : y, r = .14 + hachef(x, y, 85 + k) * .08, h2 = hh + .012;
+        const O = [cx, h2, cz], A = [cx - sx * r, h2, cz], B = [cx, h2, cz - sy * r], M = [cx - sx * r * .55, h2, cz - sy * r * .55];
+        triHaut(O, A, M, herbe); triHaut(O, M, B, herbe);
+      }
+    }
     const sel = ch && c[ch.l] ? c[ch.l][ch.i] : null;
     S = [];
     const sol = (x, y) => (c.sol[y] || '')[x] || '.';
@@ -113,6 +148,7 @@ function carte3d(zone, o) {
         quad([a[0], nh, a[1]], [b[0], nh, b[1]], [b[0], lev, b[1]], [a[0], lev, a[1]], st);
         if (lev < hh && !eau) quad([a[0], lev, a[1]], [b[0], lev, b[1]], [b[0], hh, b[1]], [a[0], hh, a[1]], herbe);
       }
+      if (!c.interieur) jointures(x, y);
     }
     // les décors (et les meubles d'un intérieur)
     const lucioles = c.ambiance === 'foret' || /lucioles/.test(c.meteo || '');
@@ -133,11 +169,14 @@ function carte3d(zone, o) {
       const f = ficheDecor(d.type, x, y);
       if (f) {
         let a = f.tourner ? hachef(x, y, 61) * 2 * Math.PI : 0;
-        if (f.aligner && !(types[(x - 1) + ',' + y] === d.type || types[(x + 1) + ',' + y] === d.type)) a += Math.PI / 2;
-        if (typeof d.angle === 'number') a = d.angle * Math.PI / 180;      // tourné dans l'éditeur (decorJSONDessiner : DECOR_ANGLE)
+        if (f.aligner && !f.relier && !(types[(x - 1) + ',' + y] === d.type || types[(x + 1) + ',' + y] === d.type)) a += Math.PI / 2;
+        // relié (haie, barrière) : ses voisins du même nom, comme DECOR_LIENS de carte.h
+        const v = (i, j) => types[(x + i) + ',' + (y + j)] === d.type ? 1 : 0;
+        let liens = f.relier ? v(1, 0) | v(0, -1) << 1 | v(-1, 0) << 2 | v(0, 1) << 3 | v(1, -1) << 4 | v(-1, -1) << 5 | v(-1, 1) << 6 | v(1, 1) << 7 : undefined;
+        if (typeof d.angle === 'number') { a = d.angle * Math.PI / 180; if (f.relier) liens = -1; }     // tourné dans l'éditeur (decorJSONDessiner : DECOR_ANGLE)
         const k = 1 + (hachef(x, y, 62) - .5) * 2 * (+f.varier || 0);
         if (f.surleau) p[1] = 0;
-        formes(fiche(f), mmul(trans(p), mmul(rotY(a), ech([k, k, k]))), clair);
+        formes(fiche(f), mmul(trans(p), mmul(rotY(a), ech([k, k, k]))), clair, liens);
       } else {      // un nom que decors3d.json ne connaît pas : une petite boîte (le jeu a son dessin en C)
         const bl = (c.decors[d.type] || {}).bloque, col = /fleur/.test(d.type) ? '#f4a3c8' : /arbre|sapin|herbe/.test(d.type) ? '#3f8f2f' : bl ? '#8a6a4a' : '#c9a24a';
         formes([{forme: 'boite', pos: [0, bl ? .4 : .15, 0], taille: bl ? [.35, .4, .35] : [.2, .15, .2], couleur: col}], trans(p), clair);

@@ -39,7 +39,7 @@ function mbGlMaj() {
   if (!MB.gl) return;
   // une forme peinte : l'image, teintée par le style (comme le jeu : la teinte du style teinte tout le meuble)
   const vue = MB.formes.map(f => Object.assign({}, f, f.peinture ? {couleur: mbTeinte('#ffffff'), teinte: true} : {couleur: mbTeinte(f.couleur)}));
-  let T = formesTriangles(vue, MB.sel, false);
+  let T = formesTriangles(vue, MB.sel, false, undefined, DEC() && $('mb-relier').checked ? -1 : undefined);   // relié : comme seul sur sa case
   if (MB.glbT) T = MB.glbT.concat(T);              // le modèle .glb importé (Blender), sous les formes
   const v = apSommets(T);
   MB.gl.bindBuffer(MB.gl.ARRAY_BUFFER, MB.buf); MB.gl.bufferData(MB.gl.ARRAY_BUFFER, v, MB.gl.DYNAMIC_DRAW); MB.n = T.length * 3;
@@ -121,7 +121,7 @@ async function meubleOuvrir(sorte, force) {
   $('mb-titre').textContent = j.nom + ' (' + j.sorte + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
   $('mb-nom').value = j.nom || '';
   $('mb-vendu').checked = !!l.vendu; $('mb-vendu').disabled = !l.objets.length;
-  $('mb-tourner').checked = !!j.tourner; $('mb-surleau').checked = !!j.surleau; $('mb-traversable').checked = !!j.traversable; $('mb-aligner').checked = !!j.aligner; $('mb-varier').value = j.varier || 0;
+  $('mb-tourner').checked = !!j.tourner; $('mb-surleau').checked = !!j.surleau; $('mb-traversable').checked = !!j.traversable; $('mb-aligner').checked = !!j.aligner; $('mb-relier').checked = !!j.relier; $('mb-batiment').checked = !!j.batiment; $('mb-varier').value = j.varier || 0;
   $('mb-ou').innerHTML = DEC() ? (l.cartes.length ? 'Posé ' + l.poses + ' fois dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 8).map(esc).join(', ') + (l.cartes.length > 8 ? '…' : '') : 'Posé dans aucune carte (l\'atelier → Cartes le propose dans la liste des décors).') :
     (l.objets.length ? l.objets.length + ' objet(s) dans le jeu' : 'Pas d\'objet : seulement un décor des intérieurs') +
     (l.cartes.length ? ' · posé dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 6).map(esc).join(', ') + (l.cartes.length > 6 ? '…' : '') : '') +
@@ -191,7 +191,7 @@ function mbObjets() {
 function mbTout() { mbFormesListe(); mbFiche(); mbGlMaj(); mbEtat(); peintEtat('mb', MB.formes); }
 function mbFormesListe() {
   $('mb-formes').innerHTML = MB.formes.map((s, i) => `<div class="m3-f${i === MB.sel ? ' sel' : ''}" data-i="${i}">
-    <span class="pastille" style="background:${esc(s.couleur)}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.miroir ? ' ×2' : ''}${s.lum ? ' · brille' : ''}${s.texture ? ' · ' + esc(s.texture) : ''}</span></div>`).join('');
+    <span class="pastille" style="background:${esc(s.couleur)}"></span>${i + 1}. ${esc(s.forme)}<span class="leg">${s.miroir ? ' ×2' : ''}${s.lien ? ' · ' + esc(s.lien) : ''}${s.lum ? ' · brille' : ''}${s.texture ? ' · ' + esc(s.texture) : ''}</span></div>`).join('');
   document.querySelectorAll('#mb-formes .m3-f').forEach(e => e.onclick = () => { MB.sel = +e.dataset.i === MB.sel ? -1 : +e.dataset.i; mbFormesListe(); mbFiche(); mbGlMaj(); });
   $('mb-nb').textContent = MB.formes.length + ' formes';
 }
@@ -207,6 +207,7 @@ function mbFiche() {
   z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="mb-forme">${MB.FORMES.map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
       <b>Couleur</b><input type="color" id="mb-coul" value="${esc(s.couleur)}">
       <label><input type="checkbox" id="mb-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label></div>
+    ${DEC() && $('mb-relier').checked ? `<div class="m3-l"><b>Lien</b><select id="mb-lien">${[['', 'au centre (le poteau)'], ['bras', 'bras : du centre vers x = 0,5, refait vers chaque voisin'], ['coin', 'coin : le quart x > 0, z < 0, quand la haie est épaisse']].map(([v, t]) => `<option value="${v}"${(s.lien || '') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>` : ''}
     ${mbChamp3('pos', 'Place', s.pos, 0.005, DEC() ? -2.5 : -1, DEC() ? 2.5 : 1)}${mbChamp3('taille', (s.forme === 'boite' || s.forme === 'prisme') ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, DEC() ? 2.5 : 1.5)}${mbChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
     <div class="m3-l"><b>Brille</b><input type="range" id="mb-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'} (lampes, feu, verre)</span></div>
     ${texChamp(s, 'mb', () => mbFiche())}
@@ -221,6 +222,7 @@ function mbFiche() {
   $('mb-coul').oninput = e => { if (!$('mb-coul')._m) { mbMemo(); $('mb-coul')._m = 1; } s.couleur = e.target.value; mbFormesListe(); mbGlMaj(); };
   $('mb-coul').onchange = () => { $('mb-coul')._m = 0; };
   $('mb-miroir').onchange = e => maj(() => { if (e.target.checked) s.miroir = true; else delete s.miroir; });
+  if ($('mb-lien')) $('mb-lien').onchange = e => maj(() => { if (e.target.value) s.lien = e.target.value; else delete s.lien; });
   $('mb-lum').onchange = e => maj(() => { const v = +e.target.value; if (v) s.lum = v; else delete s.lum; mbFiche(); });
   for (const k of ['bas', 'haut', 'seg', 'lat']) if ($('mb-' + k)) $('mb-' + k).onchange = e => maj(() => { s[k] = +e.target.value; });
   z.querySelectorAll('input[data-c]').forEach(inp => {
@@ -292,7 +294,8 @@ function mbBoutons() {
   $('mb-var-suppr').onclick = () => mbVarSupprimer().catch(x => toast(x.message));
   $('mb-nom').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-vendu').onchange = () => { MB.change = true; mbEtat(); };
-  $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-traversable').onchange = $('mb-aligner').onchange = $('mb-varier').oninput = () => { MB.change = true; mbEtat(); };
+  $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-traversable').onchange = $('mb-aligner').onchange = $('mb-batiment').onchange = $('mb-varier').oninput = () => { MB.change = true; mbEtat(); };
+  $('mb-relier').onchange = () => { MB.change = true; mbEtat(); mbFiche(); mbGlMaj(); };
   $('mb-ajouter').onclick = () => { mbMemo(); MB.formes.push({forme: 'boite', pos: [0, 0.3, 0], taille: [0.1, 0.1, 0.1], couleur: '#a8743e'}); MB.sel = MB.formes.length - 1; mbTout(); };
   $('mb-dupliquer').onclick = () => { if (MB.sel < 0) return; mbMemo(); const c = JSON.parse(JSON.stringify(MB.formes[MB.sel])); c.pos[0] += 0.05; MB.formes.splice(MB.sel + 1, 0, c); MB.sel++; mbTout(); };
   $('mb-enlever').onclick = () => { if (MB.sel < 0 || MB.formes.length <= (MB.glb ? 0 : 1)) return; mbMemo(); MB.formes.splice(MB.sel, 1); MB.sel = Math.min(MB.sel, MB.formes.length - 1); mbTout(); };
@@ -312,7 +315,7 @@ function mbBoutons() {
   $('mb-enregistrer').onclick = () => agir($('mb-enregistrer'), async () => {
     const variantes = mbVariantes(), base = MB.modeles[''];
     const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes,
-                                                 tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, traversable: $('mb-traversable').checked, aligner: $('mb-aligner').checked, varier: +$('mb-varier').value || 0})
+                                                 tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, traversable: $('mb-traversable').checked, aligner: $('mb-aligner').checked, relier: $('mb-relier').checked, batiment: $('mb-batiment').checked, varier: +$('mb-varier').value || 0})
       : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes, objets: MB.objets,
                                     vendu: MB.objets.length ? $('mb-vendu').checked : undefined});
     MB.version = r.version; MB.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');

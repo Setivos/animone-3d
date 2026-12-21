@@ -599,8 +599,8 @@ sans teinte (`varianteDe`, `MEUBLE_VARIANTE` de decors.h, `meubleAVariante` / `m
 
 ### Éditeur des décors 3D des cartes (page d'admin du NAS)
 
-**Modèles 3D → Décors des cartes** : les 105 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, champignons, tente,
-lanternes, statues, puits, cristaux… et les 32 bâtiments : maison, moulin, phare, château, arène…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
+**Modèles 3D → Décors des cartes** : les 126 décors des cartes (arbres, sapins, palmiers, rochers, haies, barrières, fleurs, herbes, champignons, tente,
+lanternes, statues, puits, cristaux… et les 38 bâtiments : maison, maison à colombages, pagode, moulin, phare, château, arène…) sont des formes simples dans `contenu/decors3d.json`, comme les meubles, posées au centre de leur case
 (`decorJSON` de `source/decors.h`, appelé par `decorPiece` de carte.h et par le décor des combats). « Tourné au hasard » et
 « taille au hasard ± » font varier chaque case. Changer, créer (copié d'un autre ; on le pose ensuite dans une carte avec
 l'atelier → Cartes → Décor), supprimer (la carte reprend le dessin écrit dans le jeu), remettre comme dans la Release.
@@ -611,7 +611,24 @@ Un décor a aussi ses **variantes** (liste « Variante » → « Nouvelle varian
 peinture ou son .glb (`decors3d/<nom>-<variante>.glb`) ; chaque case de la carte prend au hasard le modèle de base ou une variante
 (`decorJSONDessiner`), collisions comprises.
 `ANIMONE3D_DECORS_EXPORT=<fichier> ./build-pc/animone3d` réécrit les formes depuis le dessin en C (les « titre » sont à remettre) ;
-l'étape 63 du scénario vérifie qu'elles font les mêmes triangles.
+l'étape 63 du scénario vérifie qu'elles font les mêmes triangles (sauf les décors marqués `"seulJSON": true`, faits seulement dans ce fichier).
+
+### Décors, sol et maisons (demande de steve, 2026-12-21)
+
+- **Haies, barrières et murets reliés** : un décor `"relier": true` (case « relié à ses voisins » de l'admin) se raccorde à ses
+  voisins du même nom : coins, T, croisements. Ses formes de `"lien": "bras"` vont du centre au bord droit de la case et sont
+  refaites vers chaque voisin ; celles de `"lien": "coin"` remplissent le quart entre deux voisins quand la haie est épaisse ;
+  les autres (le poteau) restent au centre (`DECOR_LIENS` posé par `decorPiece` de carte.h, `decorJSONDessiner` de decors.h ;
+  `formesTriangles(…, liens)` de formes3d.js pour l'atelier). Sortes : `barriere`, `barriere-blanche`, `palissade`, `muret`,
+  `haie`, `haie-fleurie`, `cloture-fer`.
+- **Jointures des sols** : l'herbe (et la mousse, la neige) déborde sur son voisin chemin, sable, terre ou pavés : un bord
+  irrégulier, un fondu de couleur et quelques brins (`solJointures` de carte.h ; le même bord dans `carte3d.js` de l'atelier).
+- **Nouveaux décors** : banc, fontaine, pot de fleurs, charrette, tas de bois, boîte aux lettres, ruche, arche fleurie, torii,
+  lanterne japonaise.
+- **Nouvelles maisons** (`"batiment": true`, proposées par l'outil Bâtiment de l'atelier) : `maison-colombages`, `maison-etage`
+  (balcon), `chaumiere-ronde`, `maison-pilotis`, `maison-japonaise`, `maison-pierre` ; la `pagode` refaite à 3 toits.
+- Étape 81 du scénario : la carte d'essai `essai-decors` (faite par `essaiDecorsCarte` d'autotest.h), captures `81a` à `81f`.
+  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais).
 
 ### Studio IA : des prompts pour d'autres IA (page d'admin du NAS, demande de steve)
 

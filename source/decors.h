@@ -419,11 +419,15 @@ static cJSON *varianteDe(cJSON *m, const char *id) {
     return NULL;
 }
 static const char *MEUBLE_VARIANTE;      /* le style du meuble que mobilier() dessine (maison.h, meubleMesh) */
+/* les formes d'un décor à « relier » (haie, barrière : decorJSONDessiner) selon leur « lien » : -1 toutes,
+   0 celles du centre (sans « lien »), 1 les « bras », 2 les « coin » */
+static int FORMES_BRAS = -1;
 static int meubleFormes(Constr *c, cJSON *m) {
     cJSON *f; int n = 0;
     const char *glb = jstr(m, "glb", "");
-    if (glb[0] && !CREC && glbAjouter(c, glb, MB)) n++;
+    if (glb[0] && !CREC && FORMES_BRAS != 1 && glbAjouter(c, glb, MB)) n++;
     cJSON_ArrayForEach(f, cJSON_GetObjectItem(m, "formes")) {
+        if (FORMES_BRAS >= 0) { const char *l = jstr(f, "lien", ""); if ((!strcmp(l, "bras") ? 1 : !strcmp(l, "coin") ? 2 : 0) != FORMES_BRAS) continue; }
         texForme(f);
         const char *forme = jstr(f, "forme", "boite");
         V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
@@ -623,19 +627,40 @@ static cJSON *decorJSONIci(const char *t, int x, int y) {
     if (!d && x >= 0 && y >= 0 && x < CARTE_MAX && y < CARTE_MAX && C.sol[y][x] == 'f') { snprintf(v, sizeof v, "%s@foret", t); d = decorJSON(v); }
     return d ? d : decorJSON(t);
 }
+/* les voisins du même nom d'un décor à « relier » (demande de steve, 2026-12-21 : haies et barrières avec des angles) :
+   1 à droite (x + 1), 2 en haut (y - 1), 4 à gauche, 8 en bas ; en diagonale 16 en haut à droite, 32 en haut à gauche,
+   64 en bas à gauche, 128 en bas à droite ; -1 : pas connus (export, essai) = seul, fait le long de x.
+   Posé par decorPiece (carte.h) avant decorJSONDessiner. */
+static int DECOR_LIENS = -1;
 /* lelongX : un voisin du même nom à gauche ou à droite (carte.h) ; « aligner » : le décor est fait le long de x (barrière, clôture)
-   et tourne d'un quart de tour quand ses voisins sont en haut ou en bas */
+   et tourne d'un quart de tour quand ses voisins sont en haut ou en bas.
+   « relier » : les formes de « lien » « bras » vont du centre au bord de droite de la case (x de 0 à 0,5) ; elles sont dessinées
+   une fois vers chaque voisin du même nom (coins, T, croisements), les autres formes (le poteau) une fois au centre.
+   Celles de « lien » « coin » remplissent le quart en haut à droite (x de 0 à 0,5, z de -0,5 à 0) ; elles sont dessinées dans
+   chaque quart où les deux voisins et celui en diagonale sont du même nom (une haie de plusieurs cases d'épaisseur).
+   Sans voisin, ou tourné dans l'atelier (« angle »), les bras vont à droite et à gauche. */
 static int decorJSONDessiner(Constr *c, const char *t, V3 p, int x, int y, int lelongX) {
     cJSON *d = decorJSONIci(t, x, y); if (!d) return 0;
     float a = cJSON_IsTrue(cJSON_GetObjectItem(d, "tourner")) ? hachef(x, y, 61) * 2 * PI : 0;
-    if (cJSON_IsTrue(cJSON_GetObjectItem(d, "aligner")) && !lelongX) a += PI / 2;
-    if (DECOR_ANGLE > DECOR_SANS_ANGLE) a = DECOR_ANGLE;
+    int relier = cJSON_IsTrue(cJSON_GetObjectItem(d, "relier"));
+    if (cJSON_IsTrue(cJSON_GetObjectItem(d, "aligner")) && !lelongX && !relier) a += PI / 2;
+    int liens = DECOR_LIENS;
+    if (DECOR_ANGLE > DECOR_SANS_ANGLE) { a = DECOR_ANGLE; liens = -1; }
     float k = 1 + (hachef(x, y, 62) - .5f) * 2 * (float)jnum(d, "varier", 0);
     if (cJSON_IsTrue(cJSON_GetObjectItem(d, "surleau"))) p.y = 0;          /* nénuphar, lotus : à la surface de l'eau */
-    MB = m4mul(m4trans(p), m4mul(m4rotY(a), m4echelle(v3(k, k, k))));
+    M4 base = m4mul(m4trans(p), m4mul(m4rotY(a), m4echelle(v3(k, k, k))));
+    MB = base;
     int nv = cJSON_GetArraySize(cJSON_GetObjectItem(d, "variantes"));     /* au hasard : le modèle de base ou une de ses variantes */
     if (nv > 0) { int i = (int)(hachef(x, y, 63) * (nv + 1)); if (i > nv) i = nv; if (i > 0) d = cJSON_GetArrayItem(cJSON_GetObjectItem(d, "variantes"), i - 1); }
-    meubleFormes(c, d);
+    if (!relier) { meubleFormes(c, d); return 1; }
+    if (liens <= 0) liens = 1 | 4;
+    FORMES_BRAS = 0; meubleFormes(c, d);
+    FORMES_BRAS = 1;
+    for (int i = 0; i < 4; i++) if (liens & (1 << i)) { MB = m4mul(base, m4rotY(i * PI / 2)); meubleFormes(c, d); }   /* m4rotY(90°) : +x vers -z (y - 1) */
+    FORMES_BRAS = 2;
+    for (int i = 0; i < 4; i++) { int a1 = 1 << i, a2 = 1 << ((i + 1) & 3), dg = 16 << i;
+        if ((liens & a1) && (liens & a2) && (liens & dg)) { MB = m4mul(base, m4rotY(i * PI / 2)); meubleFormes(c, d); } }
+    FORMES_BRAS = -1; MB = base;
     return 1;
 }
 /* les noms exportés (ANIMONE3D_DECORS_EXPORT) : ceux de decorNom et de decorPiece (carte.h), sauf les meubles d'intérieur */
@@ -654,6 +679,7 @@ static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CAR
 static int estBatiment(const char *t) {
     if (!strcmp(t, "maison") || !strcmp(t, "laboratoire") || !strcmp(t, "nid-douillet") || !strcmp(t, "maison-verte")) return 1;
     for (size_t i = 0; i < sizeof STYLES_BAT / sizeof STYLES_BAT[0]; i++) if (!strcmp(STYLES_BAT[i].nom, t)) return 2;
+    if (cJSON_IsTrue(cJSON_GetObjectItem(decorJSON(t), "batiment"))) return 2;     /* un bâtiment fait seulement dans decors3d.json */
     return 0;
 }
 /* dessine un nom de decors3d.json comme sur une carte, variante comprise (« champignons@lucioles ») : export, test */

@@ -32,7 +32,10 @@ function hexRGB(h) { const v = parseInt((h || '#888888').slice(1, 7), 16) || 0x8
 // peintForce : tout ce qui a des « ilots » est déplié, sans image (peindre3d.js : la fenêtre de peinture a sa propre texture).
 const PEINT_N = 256;
 function axes(m) { return [Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6]), Math.hypot(m[8], m[9], m[10])]; }
-function formesTriangles(modele, sel, osCouleurs, peintForce) {
+// liens : un décor à « relier » (haie, barrière : decorJSONDessiner de decors.h) ; ses voisins du même nom, 1 droite, 2 haut (z - 1),
+// 4 gauche, 8 bas, 16 / 32 / 64 / 128 en diagonale (haut droite, haut gauche, bas gauche, bas droite) ; -1 : seul. Les formes de
+// « lien » « bras » sont refaites vers chaque voisin, celles de « lien » « coin » dans chaque quart plein. Sans liens : chaque forme une fois.
+function formesTriangles(modele, sel, osCouleurs, peintForce, liens) {
   const T = []; T.ilots = []; T.bornes = [];
   const OSC = {corps: '#c9a27a', tete: '#e8743b', bras: '#3b5fb0', jambe: '#3f9d5c', patte: '#3f9d5c', aile: '#8a5ad0', queue: '#c8553d'};
   let tex = -1, rep = 1, il = 0, B = {}, pe = null, ptex = -1, blanc = true, fi = 0, copie = 0;
@@ -48,7 +51,26 @@ function formesTriangles(modele, sel, osCouleurs, peintForce) {
     T.push([a, b, c, col, tex >= 0 && uv ? uv.map(x => x * rep) : null, tex]);
   };
   const quad = (a, b, c, d, col, uv) => { tri(a, b, c, col, uv && uv.slice(0, 6)); tri(a, c, d, col, uv && [uv[0], uv[1], uv[4], uv[5], uv[6], uv[7]]); };
+  const angles = s => {
+    if (liens === undefined || !s.lien) return null;
+    const l = liens > 0 ? liens : 1 | 4, r = [];
+    for (let i = 0; i < 4; i++) {
+      if (s.lien === 'bras' && (l & (1 << i))) r.push(i * Math.PI / 2);
+      if (s.lien === 'coin' && (l & (1 << i)) && (l & (1 << ((i + 1) & 3))) && (l & (16 << i))) r.push(i * Math.PI / 2);
+    }
+    return r;
+  };
   modele.forEach((s, i) => {
+    const an = angles(s), n0 = T.length;
+    if (an && !an.length) return;
+    formeUne(s, i);
+    if (!an) return;
+    const faits = T.splice(n0);       // les triangles de la forme, tournés vers chaque voisin (m4rotY de maths.h)
+    for (const a of an) { const c = Math.cos(a), sn = Math.sin(a), R = p => [p[0] * c + p[2] * sn, p[1], -p[0] * sn + p[2] * c];
+      for (const t of faits) { const u = t.slice(); u[0] = R(t[0]); u[1] = R(t[1]); u[2] = R(t[2]); T.push(u); } }
+  });
+  return T;
+  function formeUne(s, i) {
     const forme = s.forme || 'sphere', pos = s.pos || [0, 0, 0], taille = s.taille || [.1, .1, .1], rot = s.rot || [0, 0, 0];
     let col = hexRGB(osCouleurs ? OSC[s.os || 'corps'] || '#999999' : s.couleur);
     if (i === sel) col = col.map(v => Math.min(1, v * 0.55 + 0.45));
@@ -122,8 +144,7 @@ function formesTriangles(modele, sel, osCouleurs, peintForce) {
         }
       }
     }
-  });
-  return T;
+  }
 }
 
 // ---------------------------------------------------------------- les textures des aperçus (comme l'atlas de source/textures.h)

@@ -21,6 +21,51 @@ static void verifier(int ok, const char *quoi) {
     if (!ok) AT.erreurs++;
 }
 static void suivante(void) { AT.etape++; AT.t = 0; }
+/* la carte d'essai des décors (étape 81, lue par carteCharger) : herbe, chemins, sable, pavés ; les nouvelles maisons, haies,
+   barrières, murets et petits décors */
+static cJSON *essaiDecorsCarte(void) {
+    enum { L = 34, H = 26 };
+    char sol[H][L + 1], hh[H][L + 1];
+    for (int y = 0; y < H; y++) { for (int x = 0; x < L; x++) {
+        char c = '.';
+        if (x < 6 && y < 3) c = 'f';
+        if ((x + y * 3) % 11 == 0) c = ',';
+        if (y == 12 || y == 13 || x == 16 || x == 17) c = '=';
+        if (x >= 2 && x <= 6 && y >= 15 && y <= 19) c = ':';
+        if (x >= 24 && x <= 29 && y >= 15 && y <= 20) c = 'P';
+        if ((x == 22 || x == 23) && y >= 6 && y <= 11) c = '=';
+        sol[y][x] = c; hh[y][x] = '1'; }
+        sol[y][L] = hh[y][L] = 0; }
+    cJSON *j = cJSON_CreateObject(); cJSON_AddStringToObject(j, "nom", "Essai des décors");
+    cJSON_AddNumberToObject(j, "largeur", L); cJSON_AddNumberToObject(j, "hauteur", H); cJSON_AddStringToObject(j, "ambiance", "jour");
+    cJSON *s = cJSON_AddArrayToObject(j, "sol"), *h = cJSON_AddArrayToObject(j, "hauteurs");
+    for (int y = 0; y < H; y++) { cJSON_AddItemToArray(s, cJSON_CreateString(sol[y])); cJSON_AddItemToArray(h, cJSON_CreateString(hh[y])); }
+    cJSON *d = cJSON_AddArrayToObject(j, "decor"), *m = cJSON_AddArrayToObject(j, "maisons");
+    #define DEC(t, x, y) do { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "type", t); cJSON_AddNumberToObject(o, "x", x); cJSON_AddNumberToObject(o, "y", y); cJSON_AddItemToArray(d, o); } while (0)
+    const char *maisons[7] = {"maison-colombages", "maison-etage", "chaumiere-ronde", "maison-pilotis", "maison-japonaise", "maison-pierre", "pagode"};
+    const int mx[7] = {2, 6, 10, 14, 20, 26, 30};
+    for (int i = 0; i < 7; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "type", maisons[i]); cJSON_AddNumberToObject(o, "x", mx[i]); cJSON_AddNumberToObject(o, "y", 4); cJSON_AddItemToArray(m, o); }
+    const char *petits[] = {"banc", "fontaine", "pot-de-fleurs", "charrette", "tas-de-bois", "boite-aux-lettres", "ruche", "arche-fleurie", "torii", "lanterne-japonaise", "lanterne-japonaise"};
+    const int px[] = {1, 3, 5, 7, 9, 11, 13, 16, 22, 20, 25};
+    for (size_t i = 0; i < sizeof px / sizeof *px; i++) DEC(petits[i], px[i], 9);
+    for (int x = 1; x <= 6; x++) DEC("barriere", x, 22);                     /* une barrière en L */
+    for (int y = 18; y < 22; y++) DEC("barriere", 1, y);
+    for (int x = 8; x <= 13; x++) DEC("haie", x, 21);                        /* une haie en T, et épaisse au bout */
+    for (int y = 16; y < 21; y++) DEC("haie", 10, y);
+    DEC("haie", 12, 19); DEC("haie", 13, 19); DEC("haie", 12, 20); DEC("haie", 13, 20);
+    for (int x = 8; x <= 14; x++) DEC("haie-fleurie", x, 24);
+    for (int x = 19; x <= 23; x++) { DEC("muret", x, 15); DEC("muret", x, 19); DEC("cloture-fer", x, 23); }    /* un enclos de muret */
+    for (int y = 16; y < 19; y++) { DEC("muret", 19, y); DEC("muret", 23, y); }
+    DEC("cloture-fer", 21, 24); DEC("cloture-fer", 21, 25);
+    for (int x = 24; x <= 29; x++) DEC("barriere-blanche", x, 22);
+    for (int y = 19; y < 22; y++) DEC("barriere-blanche", 29, y);
+    for (int x = 30; x <= 33; x++) DEC("palissade", x, 15);
+    for (int y = 16; y <= 20; y++) DEC("palissade", 33, y);
+    #undef DEC
+    cJSON_AddArrayToObject(j, "habitants"); cJSON_AddArrayToObject(j, "passages"); cJSON_AddArrayToObject(j, "entrees");
+    cJSON *dp = cJSON_AddArrayToObject(j, "depart"); cJSON_AddItemToArray(dp, cJSON_CreateNumber(16)); cJSON_AddItemToArray(dp, cJSON_CreateNumber(10));
+    return j;
+}
 
 /* les cartes de la Vallée de Trèfle (lot 2), visitées une à une par les étapes 38 et 39 */
 static const char *CARTES_VALLEE[] = {"arene-dunebourg", "arene-moussebourg", "arene-port-bleu", "arene-village-des-neiges", "arene-village-sakura", "bois-des-champignons", "bois-luciole", "bourg-trefle", "boutique", "boutique-dunebourg", "boutique-moussebourg", "boutique-port", "chalet-lina", "chalet-olaf", "champs-tournesols", "chateau-des-nuages", "chateau-nuages", "clairiere-fees", "col-des-neiges", "cote-du-phare", "crypte-sables", "desert-dore", "dunebourg", "foret-de-bambous", "grotte-cristaux", "grotte-givre", "jardin-zen", "laboratoire", "lac-cache", "lac-gele", "lac-miroir", "ligue-des-amis", "ma-maison", "ma-maison-etage", "ma-maison-sous-sol", "maison-dunebourg", "maison-moussebourg", "maison-port", "maison-rose", "maison-the", "marais-brumeux", "moulin-neiges", "moulin-tournesols", "moussebourg", "nid-douillet", "nid-dunebourg", "nid-moussebourg", "nid-neiges", "nid-port-bleu", "nid-sakura", "oasis-palmeraie", "pagode-sakura", "phare-port-bleu", "plage-coquillages", "port-bleu", "ranch", "route-1", "ruines-anciennes", "salle-dunebourg", "salle-moussebourg", "serre-du-village", "serre-est", "serre-ouest", "serres-fleuries", "temple-ruines", "tour-des-defis", "village-des-neiges", "village-joueurs", "village-sakura", "volcan-braise"};
@@ -461,7 +506,8 @@ static int autotestMaj(float dt) {
         suivante(); break;
     case 3:   /* passer le message de bienvenue */
         if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) IN.a = 1; break; }
-        if (AT.t > 1) { M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; suivante(); }   /* à côté de la porte de Mamie Rose, pas dessus */
+        if (AT.t > 1) { M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; suivante();   /* à côté de la porte de Mamie Rose, pas dessus */
+            const char *e = getenv("ANIMONE3D_ETAPE"); if (e && atoi(e) > 4) AT.etape = atoi(e); }   /* essais : sauter à une étape (seule) */
         break;
     case 4:   /* marcher un peu, tourner la caméra */
         IN.my = -1; IN.mx = 0.3f; IN.cam = 0.4f;
@@ -1562,6 +1608,7 @@ static int autotestMaj(float dt) {
                   const char *nom = jstr(d, "nom", ""); int x = 7, y = 5; nd++;
                   Constr a = {0}, b = {0}; decorEssai(&a, nom, x, y); DECORS_C = 1; decorEssai(&b, nom, x, y); DECORS_C = 0;
                   int dd = a.n != b.n;
+                  if (cJSON_IsTrue(cJSON_GetObjectItem(d, "seulJSON"))) { free(a.v); free(b.v); continue; }   /* refait ou ajouté seulement dans decors3d.json */
                   if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * VF; k++) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f;
                   if (dd) { diff++; SDL_Log("[test] décor différent du dessin en C : %s (%d / %d sommets)", nom, a.n, b.n); }
                   free(a.v); free(b.v); }
@@ -2283,6 +2330,49 @@ static int autotestMaj(float dt) {
             verifier(CP.revele && vieInteragir() && P.ncollecPris == n0 + 1, "le joueur fouille la cachette avec A");
             M.nlignes = 0; M.vitesse = 2; verifier(!compagnonMaj(1.f / 60) && CP.etat == CP_SUIT, "le joueur repart : l'Animone revient le suivre");
             CP.force = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 81: { /* décors, sol et maisons (demande de steve, 2026-12-21) : haies et barrières reliées à leurs voisines (coins, T),
+                  l'herbe qui déborde sur les chemins, les nouveaux décors, les nouvelles maisons et la pagode */
+        if (ATH.phase == 0) {
+            /* les liens : une barrière seule (bras à droite et à gauche), en coin, en T */
+            int L0 = C.L, H0 = C.H, in0 = C.interieur; C.interieur = 0; C.L = C.H = 16;
+            static char ty[CARTE_MAX][CARTE_MAX][24]; memset(ty, 0, sizeof ty);
+            int nb[4]; const int pos[4][2] = {{2, 2}, {6, 6}, {10, 10}, {13, 13}};
+            strcpy(ty[2][2], "barriere");
+            strcpy(ty[6][6], "barriere"); strcpy(ty[6][7], "barriere"); strcpy(ty[5][6], "barriere");                                   /* coin */
+            strcpy(ty[10][10], "barriere"); strcpy(ty[10][9], "barriere"); strcpy(ty[10][11], "barriere"); strcpy(ty[11][10], "barriere"); /* T */
+            strcpy(ty[13][13], "haie"); strcpy(ty[13][14], "haie"); strcpy(ty[12][13], "haie"); strcpy(ty[12][14], "haie");            /* haie épaisse */
+            for (int i = 0; i < 4; i++) { Constr c = {0}; decorPiece(&c, ty[pos[i][1]][pos[i][0]], pos[i][0], pos[i][1], ty); nb[i] = c.n; free(c.v); }
+            Constr h1 = {0}; strcpy(ty[13][13], "haie"); { static char t2[CARTE_MAX][CARTE_MAX][24]; memset(t2, 0, sizeof t2); strcpy(t2[13][13], "haie"); strcpy(t2[13][14], "haie"); decorPiece(&h1, "haie", 13, 13, t2); }
+            C.L = L0; C.H = H0; C.interieur = in0;
+            cJSON *bj = decorJSON("barriere"); int poteau = 0, bras = 0; cJSON *f;
+            cJSON_ArrayForEach(f, cJSON_GetObjectItem(bj, "formes")) { if (!strcmp(jstr(f, "lien", ""), "bras")) bras++; else poteau++; }
+            SDL_Log("[test] barrière : seule %d, coin %d, T %d sommets ; haie épaisse %d, en ligne %d", nb[0], nb[1], nb[2], nb[3], h1.n);
+            verifier(bj && cJSON_IsTrue(cJSON_GetObjectItem(bj, "relier")) && bras > 0 && poteau > 0 && nb[0] > 0 && nb[1] == nb[0] && nb[2] > nb[1],
+                     "barrière reliée : seule (2 bras), en coin (2 bras), en T (3 bras)");
+            verifier(nb[3] > h1.n, "haie de deux cases d'épaisseur : le coin entre les quatre est rempli");
+            free(h1.v);
+            const char *nouveaux[] = {"barriere-blanche", "palissade", "muret", "haie-fleurie", "cloture-fer", "banc", "fontaine", "pot-de-fleurs", "charrette",
+                "tas-de-bois", "boite-aux-lettres", "ruche", "arche-fleurie", "torii", "lanterne-japonaise",
+                "maison-colombages", "maison-etage", "chaumiere-ronde", "maison-pilotis", "maison-japonaise", "maison-pierre", "pagode"};
+            int manque = 0; for (size_t i = 0; i < sizeof nouveaux / sizeof *nouveaux; i++) if (!decorJSON(nouveaux[i])) { manque++; SDL_Log("[test] décor absent : %s", nouveaux[i]); }
+            verifier(!manque, "les nouveaux décors, maisons et la pagode sont dans decors3d.json");
+            verifier(estBatiment("maison-pilotis") == 2 && estBatiment("pagode") == 2 && !estBatiment("banc"), "les nouvelles maisons sont des bâtiments (3 x 3 cases)");
+            heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj(); OPT.rencontres = 0; M.nlignes = 0; MN.page = PG_AUCUNE;
+            C.id[0] = 0; mondeEntrer("essai-decors", 16.5f, 10.5f);
+            /* la jointure : l'herbe déborde sur le chemin (des triangles de plus que les cases), et pas dans les intérieurs */
+            verifier(!strcmp(C.id, "essai-decors") && solVoisinPousse(10, 12, 10, 11) && !solVoisinPousse(10, 11, 10, 12), "l'herbe déborde sur le chemin, pas l'inverse");
+            ATH.phase = 1; AT.t = 0; ATH.i = 0; break; }
+        /* les vues : la position du joueur, l'angle et la distance de la caméra, le nom de la capture */
+        static const struct { float x, z, cam, dist; const char *nom; } VUES[] = {
+            {8.5f, 9.5f, 0, 10, "81a-maisons"}, {24.5f, 9.5f, 0, 10, "81b-maisons-pagode"}, {11.5f, 15.5f, .5f, 9, "81c-haies-barrieres"},
+            {26.5f, 17.5f, -.6f, 9, "81d-murets-clotures"}, {11.5f, 11.5f, .3f, 5.5f, "81e-sol-jointures"}, {18.5f, 10.5f, .4f, 6, "81f-petits-decors"}};
+        if (ATH.phase == 1) {         /* aller à la vue suivante… */
+            if (ATH.i >= (int)(sizeof VUES / sizeof *VUES)) { ATH.phase = 6; break; }
+            M.x = VUES[ATH.i].x; M.z = VUES[ATH.i].z; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.angle = PI;
+            M.camAngle = VUES[ATH.i].cam; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = VUES[ATH.i].dist; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .6f) { capture(VUES[ATH.i].nom); ATH.i++; ATH.phase = 1; break; }   /* … et la photographier */
+        if (ATH.phase == 6) { heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
