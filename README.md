@@ -353,7 +353,8 @@ captures `71a` à `71d` (et `69e` : la maison de Zoé).
 
 Au Village des Joueurs : au panneau de son terrain, **Façade suivante / d'avant** (la maison change d'allure, les voisins la voient) ;
 **Menu → Décorer** sur son terrain pose des meubles dehors (pas dans l'enclos ni sur le jardin) ; les Animones Feuille de l'enclos
-**jardinent** pendant qu'on n'est pas là (arroser, récolter, replanter) et laissent la récolte dans un panier, au portillon.
+**jardinent** pendant qu'on n'est pas là (arroser, récolter, replanter) et laissent la récolte dans un panier, au portillon
+(ils repassent aussi quand on ouvre le portillon, et l'écran de l'enclos dit combien de jardiniers s'occupent du jardin, comme Animone 2D).
 Scénario : étape 64, capture `72a`.
 
 ### Mini-jeux et concours (zone 1, étape 4)

@@ -281,7 +281,7 @@ def convertir(s, ct):
         if s.get(k):
             out[k] = s[k]
     if _dico(s, 'panier'):
-        out['panier'] = [{'id': i, 'n': _ent(n)} for i, n in s['panier'].items() if i in ct.objets and _ent(n) > 0][:16]
+        out['panier'] = [{'id': i, 'n': _ent(n)} for i, n in s['panier'].items() if i in ct.objets and _ent(n) > 0][:32]
     if _liste(s, 'jardin'):
         out['jardin'] = [{k: o.get(k, 0) for k in ('ou', 'plante', 'etape', 'arrose', 't')} for o in s['jardin'] if isinstance(o, dict) and o.get('ou')][:40]
     if meubles:
