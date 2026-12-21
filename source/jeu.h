@@ -60,7 +60,7 @@ typedef struct {
     char maisonSol[32], maisonMur[32];
     int facade;                                            /* la façade de ma maison au Village des Joueurs (maison.json → facades) */
     Meuble dehors[24]; int ndehors;                        /* les décorations posées sur mon terrain */
-    double champsT; struct { char id[32]; int n; } panier[16]; int npanier;   /* les jardiniers : leur dernier passage, leurs récoltes */
+    double champsT; struct { char id[32]; int n; } panier[32]; int npanier;   /* les jardiniers : leur dernier passage, leurs récoltes */
     /* les missions et les médailles (succes.h) */
     int st[MI_N];                                          /* ce que l'on a fait en tout (attrapé, vaincu, pêché…) */
     struct { char id[24]; int n; } cpt[96]; int ncpt;      /* les autres compteurs (« miner », « coudre »…, comme Animone 2D) */

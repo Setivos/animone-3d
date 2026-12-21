@@ -1643,6 +1643,8 @@ static int autotestMaj(float dt) {
             int avant = sacCompte(PLANTES[pl >= 0 ? pl : 0].recolte);
             if (e) enclosParler(e);
             verifier(M.nlignes >= 1 && strstr(M.lignes[0], "jardiniers") && P.npanier == 0 && sacCompte(PLANTES[pl >= 0 ? pl : 0].recolte) > avant, "au portillon, le panier des jardiniers");
+            { void (*f)(void) = M.apresLignes; M.nlignes = 0; M.apresLignes = NULL; if (f) f();
+              verifier(f && MN.page == PG_RANCH && RVAL == 2 && strstr(MN.msg, "1 jardinier s'occupe"), "puis l'enclos, qui dit combien de jardiniers s'occupent du jardin"); }
             M.nlignes = 0; M.apresLignes = NULL; MN.page = PG_AUCUNE; RVAL = 1;
             char *t = sauvegardeTexte(); Partie av = P; int ok = chargerTexte(t); free(t);
             verifier(ok && P.facade == 1 && P.ndehors == 3 && !strcmp(P.dehors[2].id, av.dehors[2].id) && P.champsT == av.champsT, "la façade, les décorations et les jardiniers sont gardés dans la sauvegarde");
@@ -2205,7 +2207,7 @@ static int autotestMaj(float dt) {
             tempsLire("{\"s\":82800,\"v\":60,\"m\":\"neige\",\"mr\":600}", 0); meteoMaj();
             verifier(!strcmp(C.meteo, "neige"), "une météo partout, choisie dans l'admin");
             ATH.phase = 1; AT.t = 0; break; }
-        if (ATH.phase == 1 && AT.t > 1.5f) {
+        if (ATH.phase == 1 && (Uint32)(SDL_GetTicks() - TJ.ticks) >= 1500) {    /* 1,5 s à l'horloge (AT.t suit les images, pas l'horloge) */
             float h = heureJeu(); verifier(h > 23 + 1.f / 60 && h < 23 + 3.f / 60, "x60 : en 1,5 s, une minute et demie passe dans le jeu");
             capture("98-temps-nuit-neige"); ATH.phase = 2; break; }
         if (ATH.phase == 2) {

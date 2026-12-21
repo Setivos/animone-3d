@@ -473,7 +473,7 @@ static int jardinierEst(const Mon *m) {
 static int jardiniersNb(void) { int n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == 2 && jardinierEst(&P.reserve[i])) n++; return n; }
 static void panierAjout(const char *id, int n) {
     for (int i = 0; i < P.npanier; i++) if (!strcmp(P.panier[i].id, id)) { P.panier[i].n += n; return; }
-    if (P.npanier < 16) { snprintf(P.panier[P.npanier].id, 32, "%s", id); P.panier[P.npanier++].n = n; }
+    if (P.npanier < 32) { snprintf(P.panier[P.npanier].id, 32, "%s", id); P.panier[P.npanier++].n = n; }
 }
 /* les jardiniers passent (à l'arrivée au village) : renvoie le nombre de récoltes */
 static int jardiniersMaj(void) {
@@ -511,15 +511,24 @@ static int panierRamasser(char *b, size_t n) {
 }
 
 /* ---------------------------------------------------------------- l'enclos (le portillon) */
+/* l'écran de l'enclos, avec ses jardiniers (comme le message du ranch d'Animone 2D) */
+static void enclosOuvrir(void) {
+    RVAL = 2; ranchOuvrir();
+    int nj = jardiniersNb();
+    if (nj) snprintf(MN.msg, sizeof MN.msg, "%d jardinier%s s'occupe%s de ton jardin. (Feuille et Onde aiment jardiner.)", nj, nj > 1 ? "s" : "", nj > 1 ? "nt" : "");
+    else snprintf(MN.msg, sizeof MN.msg, "Jusqu'à %d Animones. Les Feuille et les Onde s'occupent du jardin !", enclosMax());
+    MN.msgT = 4;
+}
 static void enclosParler(Enclos *e) {
     Terrain *t = &VQ.t[e->terrain]; char b[300];
     M.nlignes = 0; M.ligne = 0;
     if (e->terrain == P.terrain && P.terrain) {          /* mon enclos : l'écran du ranch, pour l'enclos (RVAL = 2 jusqu'à sa fermeture) */
-        RVAL = 2; ranchMaj();
+        RVAL = 2; ranchMaj(); jardiniersMaj();          /* comme Animone 2D : les jardiniers passent aussi au portillon */
         char l[300];
         if (P.npanier) { char j[300]; panierRamasser(j, sizeof j); snprintf(b, sizeof b, "Tes jardiniers ont récolté pendant ton absence : %s !", j); dire(b); sauvegarder(); }
-        if (productionRamasser(l, sizeof l)) { snprintf(b, sizeof b, "Tes Animones t'attendaient au portillon avec un panier : %s !", l); dire(b); sauvegarder(); M.apresLignes = ranchOuvrir; return; }
-        ranchOuvrir(); return;
+        if (productionRamasser(l, sizeof l)) { snprintf(b, sizeof b, "Tes Animones t'attendaient au portillon avec un panier : %s !", l); dire(b); sauvegarder(); M.apresLignes = enclosOuvrir; return; }
+        if (M.nlignes) { M.apresLignes = enclosOuvrir; return; }    /* le panier des jardiniers d'abord, puis l'enclos */
+        enclosOuvrir(); return;
     }
     if (t->libre) { dire("Un petit enclos tout vide : il attend les Animones du futur voisin."); return; }
     size_t n = (size_t)snprintf(b, sizeof b, "L'enclos de %s", t->nom);
@@ -616,7 +625,7 @@ static void villageSauver(cJSON *j) {
 static void villageChargerPartie(cJSON *j) {
     P.terrain = (int)jnum(j, "terrain", 0); P.champs = (int)jnum(j, "champs", 0); cJSON *o;
     P.champsT = jnum(j, "champsT", 0);
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "panier")) if (P.npanier < 16 && objetDe(jstr(o, "id", ""))) {
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "panier")) if (P.npanier < 32 && objetDe(jstr(o, "id", ""))) {
         snprintf(P.panier[P.npanier].id, 32, "%s", jstr(o, "id", "")); P.panier[P.npanier].n = (int)jnum(o, "n", 1); P.npanier++; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "jardin")) if (P.njardin < 40) {
         snprintf(P.jardin[P.njardin].ou, 48, "%s", jstr(o, "ou", "")); snprintf(P.jardin[P.njardin].plante, 24, "%s", jstr(o, "plante", ""));
