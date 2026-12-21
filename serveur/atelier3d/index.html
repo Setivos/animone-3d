@@ -13,7 +13,7 @@
   <span id="etat_page" class="etat-page"></span>
   <div class="haut-droite">
     <button id="enregistrer" class="b" disabled title="Ctrl+S">Enregistrer</button>
-    <a class="lien-haut" href="/admin">Admin du NAS</a>
+    <button id="publier_bouton" class="b vert" title="Envoyer les changements aux joueurs" hidden>Publier <span id="publier_nb"></span></button>
   </div>
 </header>
 <div class="corps">
@@ -86,6 +86,18 @@
       <button data-o="multi">👥 Jouer ensemble</button>
       <button data-o="sante">🩺 Santé du jeu</button>
     </div>
+    <div class="g-titre">Le NAS</div>
+    <div class="groupe">
+      <button data-o="publier">📤 Publier aux joueurs</button>
+      <button data-o="nas-etat">📊 État du NAS</button>
+      <button data-o="nas-consoles">🎮 Consoles (aperçu)</button>
+      <button data-o="nas-temps">⛅ Temps et météo</button>
+      <button data-o="nas-studio">✨ Studio IA</button>
+      <button data-o="nas-contenu">📁 Fichiers du contenu</button>
+      <button data-o="nas-maj">⬇ Mises à jour (Releases)</button>
+      <button data-o="nas-journal">📜 Journal</button>
+      <button data-o="nas-reglages">🔑 Mot de passe</button>
+    </div>
     <div class="g-titre">Avancé</div>
     <div class="groupe">
       <button data-o="fichiers">Tous les fichiers JSON</button>
@@ -99,6 +111,7 @@
     <div id="page"></div>
   </main>
 </div>
+<script src="/admin/outils3d.js"></script>
 <script src="/atelier/commun.js"></script>
 <script src="/atelier/formulaire.js"></script>
 <script src="/atelier/donnees.js"></script>

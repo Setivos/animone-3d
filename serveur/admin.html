@@ -68,7 +68,7 @@ main.large { max-width:1400px; }
 </style>
 </head>
 <body>
-<header><h1>Animone 3D : admin du NAS</h1><span id="qui" class="leg" style="color:#ddd"></span>
+<header><h1>Animone 3D : admin du NAS</h1><a href="/atelier" style="color:#ffd9bf">Ouvrir l'atelier (tout le menu)</a><span id="qui" class="leg" style="color:#ddd"></span>
   <button class="b gris petit cache" id="sortir">Se déconnecter</button></header>
 
 <div id="connexion" class="carte cache">
@@ -82,6 +82,7 @@ main.large { max-width:1400px; }
 <div id="app" class="cache">
 <nav>
   <button data-p="etat" class="actif">État</button>
+  <button data-p="publier">Publier <span id="pub-nb" class="tag change cache"></span></button>
   <button data-p="maj">Mises à jour</button>
   <button data-p="contenu">Contenu</button>
   <button data-p="modeles">Modèles 3D</button>
@@ -92,6 +93,32 @@ main.large { max-width:1400px; }
   <button data-p="reglages">Réglages</button>
 </nav>
 <main>
+  <div id="pub-bandeau" class="carte cache" style="background:#fff3e0;border-color:#f0b98f">
+    <b id="pub-bandeau-t"></b> Les joueurs ne les reçoivent pas encore.
+    <button class="b petit" onclick="page('publier')">Voir et publier</button>
+  </div>
+  <section id="p-publier" class="cache">
+    <div class="carte">
+      <h2>Ce qui attend d'être publié</h2>
+      <p class="leg">Tout ce que vous changez dans l'admin et l'atelier est un <b>brouillon</b> : les joueurs ne le reçoivent qu'après
+        « Publier » (à leur prochain lancement du jeu). Pour l'essayer avant, marquez votre console « Aperçu » dans l'onglet Consoles :
+        elle reçoit le brouillon.</p>
+      <table><thead><tr><th><input type="checkbox" id="pub-tout"></th><th>Fichier</th><th>Changement</th><th>Quand</th><th></th></tr></thead>
+        <tbody id="pub-liste"></tbody></table>
+      <div class="ligne"><input type="text" id="pub-note" placeholder="Une note (ce qui change), facultatif" maxlength="200"></div>
+      <div class="ligne">
+        <button class="b" id="pub-ok">Publier la sélection</button>
+        <button class="b gris" id="pub-annuler">Annuler ces changements</button>
+        <span class="leg" id="pub-info"></span>
+      </div>
+      <div id="pub-diff" class="cache"><h2 id="pub-diff-t"></h2><pre id="pub-diff-p" style="max-height:420px;overflow:auto;font-size:.8em;background:#fbf7f0;padding:.6em;border-radius:.4em"></pre></div>
+    </div>
+    <div class="carte">
+      <h2>Les dernières publications</h2>
+      <table><tbody id="pub-histo"></tbody></table>
+    </div>
+  </section>
+
   <section id="p-etat">
     <div class="grille">
       <div class="carte"><div class="leg">Release installée</div><div class="chiffre" id="e-rel">…</div><div class="leg" id="e-rel2"></div></div>
@@ -460,9 +487,10 @@ main.large { max-width:1400px; }
   <section id="p-consoles" class="cache">
     <div class="carte">
       <h2>Les jeux qui ont demandé le contenu</h2>
-      <table><thead><tr><th>Console</th><th>Adresse</th><th>Version du jeu</th><th>Vue</th><th>Synchros</th><th>Contenu</th><th></th></tr></thead>
+      <table><thead><tr><th>Console</th><th>Adresse</th><th>Version du jeu</th><th>Vue</th><th>Synchros</th><th>Contenu</th><th>Aperçu</th><th></th></tr></thead>
         <tbody id="k-liste"></tbody></table>
-      <p class="leg">Une console apparaît ici à chaque lancement du jeu (quand il demande la liste des fichiers).</p>
+      <p class="leg">Une console apparaît ici à chaque lancement du jeu (quand il demande la liste des fichiers).
+        <b>Aperçu</b> : cette console reçoit le brouillon (ce qui n'est pas encore publié), pour l'essayer avant les joueurs ; relancez le jeu dessus.</p>
     </div>
   </section>
 
@@ -540,17 +568,26 @@ function page(p) {
   document.querySelectorAll('main > section').forEach(s => s.classList.toggle('cache', s.id != 'p-' + p));
   location.hash = p; let pret = null;       // pret : la page est chargée (le Studio IA attend l'éditeur qu'il ouvre)
   if (p == 'contenu') chargerFichiers();
+  if (p == 'publier') { publicationCharger(); $('pub-bandeau').classList.add('cache'); }
   if (p == 'temps') tempsCharger().catch(e => toast(e.message));
   document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures' || p == 'studio');
-  if (p == 'studio') studioCharger().catch(e => toast(e.message));
-  if (p == 'modeles') pret = modelesCharger().catch(e => toast(e.message));
-  if (p == 'meubles') pret = meublesCharger(null, sous3d == 'decors' ? 'decors' : 'meubles').catch(e => toast(e.message));
+  if (p == 'studio') charger3D().then(() => studioCharger()).catch(e => toast(e.message));
+  if (p == 'modeles') pret = charger3D().then(() => modelesCharger()).catch(e => toast(e.message));
+  if (p == 'meubles') pret = charger3D().then(() => meublesCharger(null, sous3d == 'decors' ? 'decors' : 'meubles')).catch(e => toast(e.message));
   document.querySelectorAll('nav button').forEach(b => { if (b.dataset.p == 'modeles' && (p == 'meubles' || p == 'persos' || p == 'textures')) b.classList.add('actif'); });
-  if (p == 'textures') texturesCharger().catch(e => toast(e.message));
+  if (p == 'textures') charger3D().then(() => texturesCharger()).catch(e => toast(e.message));
   document.querySelectorAll('[data-sous]').forEach(b => b.classList.toggle('gris', b.dataset.sous != (p == 'meubles' ? sous3d : p)));
   if (p == 'meubles') location.hash = sous3d;
-  if (p == 'persos') personnagesCharger().catch(e => toast(e.message));
+  if (p == 'persos') charger3D().then(() => personnagesCharger()).catch(e => toast(e.message));
   return pret;
+}
+
+// pages plus rapides (proposition 7) : les éditeurs 3D (≈ 250 Ko) ne se chargent qu'à la première page qui en a besoin
+const SCRIPTS_3D = ['formes3d', 'modeles3d', 'meubles3d', 'personnages3d', 'textures3d', 'peindre3d', 'studio3d_idees', 'studio3d'];
+let charge3D = null;
+function charger3D() {
+  return charge3D = charge3D || SCRIPTS_3D.reduce((av, n) => av.then(() => new Promise((ok, ko) => {
+    const e = document.createElement('script'); e.src = '/admin/' + n + '.js'; e.onload = ok; e.onerror = () => ko(new Error(n + '.js manque sur le NAS')); document.body.append(e); })), Promise.resolve());
 }
 
 async function rafraichir() {
@@ -578,14 +615,56 @@ async function rafraichir() {
   // consoles
   $('k-liste').innerHTML = E.consoles.map(c => '<tr><td>' + esc(c.console) + '</td><td>' + esc(c.ip) + '</td><td>' + (c.version ? 'v0.1.' + esc(c.version) : '—') +
     '</td><td>' + quand(c.vu) + '</td><td>' + c.synchros + '</td><td>' + (c.a_jour ? '<span class="ok">à jour</span>' : 'a pris les nouveautés') +
+    '</td><td><label><input type="checkbox" data-apercu="' + esc(c.cle) + '"' + (c.apercu ? ' checked' : '') + '> brouillon</label>' +
     '</td><td><button class="b gris petit" data-oublier="' + esc(c.ip + ' ' + c.console) + '">Oublier</button></td></tr>').join('') ||
-    '<tr><td colspan="7" class="leg">Aucune console pour l\'instant.</td></tr>';
+    '<tr><td colspan="8" class="leg">Aucune console pour l\'instant.</td></tr>';
+  $('pub-nb').textContent = E.attente; $('pub-nb').classList.toggle('cache', !E.attente);
+  $('pub-bandeau').classList.toggle('cache', !E.attente || location.hash == '#publier');
+  $('pub-bandeau-t').textContent = E.attente + ' changement' + (E.attente > 1 ? 's' : '') + ' pas encore publié' + (E.attente > 1 ? 's.' : '.');
   $('j-liste').innerHTML = E.journal.map(j => '<tr><td class="leg" style="white-space:nowrap">' + quand(j.t) + '</td><td>' + esc(j.m) + '</td></tr>').join('') ||
     '<tr><td class="leg">Rien depuis le démarrage.</td></tr>';
 }
 document.addEventListener('click', async e => {
   const k = e.target.dataset && e.target.dataset.oublier;
   if (k) { await api('oublier', {cle: k}); rafraichir(); }
+});
+document.addEventListener('change', async e => {
+  const k = e.target.dataset && e.target.dataset.apercu;
+  if (k !== undefined) { try { await api('console_apercu', {cle: k, oui: e.target.checked}); toast(e.target.checked ? 'Cette console recevra le brouillon à son prochain lancement.' : 'Cette console recevra le contenu publié.'); } catch (x) { toast(x.message); } rafraichir(); }
+});
+
+// ---------------------------------------------------------------- publier (le brouillon → les joueurs)
+const PUB_ETAT = {ajoute: ['ajoute', 'nouveau'], change: ['change', 'changé'], retire: ['inconnu', 'retiré']};
+let PUB = null;
+async function publicationCharger() {
+  try { PUB = await api('publication'); } catch (e) { return; }
+  $('pub-liste').innerHTML = PUB.attente.map(x => '<tr><td><input type="checkbox" class="pub-c" value="' + esc(x.chemin) + '" checked></td><td>' + esc(x.chemin) +
+    '</td><td><span class="tag ' + PUB_ETAT[x.etat][0] + '">' + PUB_ETAT[x.etat][1] + '</span></td><td class="leg">' + quand(x.date) + '</td><td>' +
+    (/\.(json|txt)$/.test(x.chemin) ? '<button class="b gris petit" data-pubdiff="' + esc(x.chemin) + '">Différence</button>' : '') + '</td></tr>').join('') ||
+    '<tr><td colspan="5" class="leg">' + (PUB.actif ? 'Rien à publier : les joueurs ont déjà tout.' : 'Le brouillon est coupé sur ce serveur (ANIMONE3D_BROUILLON=0).') + '</td></tr>';
+  $('pub-tout').checked = true;
+  $('pub-info').textContent = PUB.apercu.length ? 'En aperçu : ' + PUB.apercu.join(', ') : '';
+  $('pub-histo').innerHTML = PUB.historique.map(h => '<tr><td class="leg" style="white-space:nowrap">' + quand(h.t) + '</td><td>' + h.n + ' fichier(s)' +
+    (h.qui == 'Release' ? ' <span class="tag release">Release</span>' : '') + (h.note ? ' — ' + esc(h.note) : '') +
+    '<div class="leg">' + h.chemins.map(esc).join(', ') + '</div></td></tr>').join('') || '<tr><td class="leg">Pas encore de publication.</td></tr>';
+}
+function pubChoisis() { return [...document.querySelectorAll('.pub-c')].filter(c => c.checked).map(c => c.value); }
+$('pub-tout').onchange = () => document.querySelectorAll('.pub-c').forEach(c => c.checked = $('pub-tout').checked);
+$('pub-ok').onclick = () => agir($('pub-ok'), async () => {
+  const l = pubChoisis(); if (!l.length) return toast('Rien de choisi.');
+  const r = await api('publier', {chemins: l, note: $('pub-note').value}); $('pub-note').value = '';
+  toast(r.publies + ' fichier(s) publié(s) : les joueurs les recevront à leur prochain lancement.'); publicationCharger(); direAtelier();
+});
+$('pub-annuler').onclick = () => agir($('pub-annuler'), async () => {
+  const l = pubChoisis(); if (!l.length) return toast('Rien de choisi.');
+  if (!confirm('Oublier ' + l.length + ' changement(s) ? Les fichiers redeviennent ceux des joueurs (un JSON oublié reste dans l\'historique de l\'atelier).')) return;
+  const r = await api('brouillon_annuler', {chemins: l}); toast(r.annules + ' changement(s) annulé(s).'); publicationCharger(); direAtelier();
+});
+document.addEventListener('click', async e => {
+  const c = e.target.dataset && e.target.dataset.pubdiff; if (!c) return;
+  try { const r = await api('brouillon_diff_fichier', {chemin: c});
+    $('pub-diff').classList.remove('cache'); $('pub-diff-t').textContent = c + ' : publié → brouillon';
+    $('pub-diff-p').innerHTML = diffHTML(r.publie, r.brouillon); $('pub-diff').scrollIntoView({behavior: 'smooth'}); } catch (x) { toast(x.message); }
 });
 
 // ---------------------------------------------------------------- mises à jour
@@ -692,6 +771,10 @@ $('t-m-x').onclick = () => agir($('t-m-x'), async () => { await tempsCharger({ac
 // ---------------------------------------------------------------- réglages
 $('r-mdp-b').onclick = () => agir($('r-mdp-b'), async () => { await api('motdepasse', {mdp: $('r-mdp').value}); $('r-mdp').value = ''; toast('Mot de passe changé.'); });
 
+// dans l'atelier (une page de son menu) : sans l'en-tête ni les onglets de l'admin
+const SEUL = new URLSearchParams(location.search).has('seul');
+if (SEUL) { document.querySelector('header').classList.add('cache'); document.querySelector('nav').classList.add('cache'); }
+function direAtelier() { if (SEUL && parent !== window) parent.postMessage('publication', location.origin); }
 async function demarrer() {
   const s = await (await fetch('/api/admin/statut')).json();
   if (!s.connecte) return montrerConnexion(s.mdp);
@@ -702,13 +785,6 @@ async function demarrer() {
 }
 demarrer();
 </script>
-<script src="/admin/formes3d.js"></script>
-<script src="/admin/modeles3d.js"></script>
-<script src="/admin/meubles3d.js"></script>
-<script src="/admin/personnages3d.js"></script>
-<script src="/admin/textures3d.js"></script>
-<script src="/admin/peindre3d.js"></script>
-<script src="/admin/studio3d_idees.js"></script>
-<script src="/admin/studio3d.js"></script>
+<script src="/admin/outils3d.js"></script>
 </body>
 </html>

@@ -90,8 +90,8 @@ apk() {
 nas() {
   echo "== Serveur du NAS v0.1.$N"
   rm -rf build/paquet && mkdir -p build/paquet/animone3d
-  cp serveur/serveur3d.py serveur/admin.html serveur/formes3d.js serveur/modeles3d.js serveur/meubles3d.js serveur/personnages3d.js \
-     serveur/textures3d.js serveur/peindre3d.js serveur/studio3d.js serveur/studio3d_idees.js serveur/docker-compose.yml tools/gen_animone3d.py build/paquet/animone3d/
+  cp serveur/serveur3d.py serveur/admin.html serveur/*.js \
+     serveur/docker-compose.yml tools/gen_animone3d.py build/paquet/animone3d/
   cp -r serveur/atelier3d build/paquet/animone3d/atelier3d
   cp -r contenu build/paquet/animone3d/contenu
   printf '{"build": %s}\n' "$N" > build/paquet/animone3d/contenu/version.json

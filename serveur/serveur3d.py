@@ -39,24 +39,25 @@ def servi(rel):
         and os.path.splitext(rel)[1].lower() in EXT_OK and rel != 'manifest.json'
 
 
-def fichiers():
-    """{chemin relatif: sha1}"""
+def fichiers(racine=None):
+    """{chemin relatif: sha1} du contenu (RACINE : le brouillon de l'admin ; PUBLIE : ce que voient les joueurs)."""
+    racine = racine or RACINE
     vus = {}
     with _verrou:
-        for d, sous, noms in os.walk(RACINE):
+        for d, sous, noms in os.walk(racine):
             sous[:] = [s for s in sous if not s.startswith(('.', '@', '#'))]      # @eaDir, #recycle, .git...
             for n in noms:
                 p = os.path.join(d, n)
-                rel = os.path.relpath(p, RACINE).replace(os.sep, '/')
+                rel = os.path.relpath(p, racine).replace(os.sep, '/')
                 if not servi(rel):
                     continue
                 try:
                     st = os.stat(p)
-                    c = _emp.get(rel)
+                    c = _emp.get((racine, rel))
                     if not c or c[0] != st.st_size or c[1] != st.st_mtime_ns:
                         with open(p, 'rb') as f:
                             c = (st.st_size, st.st_mtime_ns, hashlib.sha1(f.read()).hexdigest())
-                        _emp[rel] = c
+                        _emp[(racine, rel)] = c
                     vus[rel] = c[2]
                 except OSError:
                     pass
@@ -250,6 +251,10 @@ def maj_installer(force=False):
             fusionner_gardes(gardes)
         except Exception as e:                   # (jamais bloquant)
             journal('Fusion des fichiers gardés : %s' % e)
+        try:
+            publier_release(apres, avant)         # les joueurs reçoivent ce que la Release apporte (pas le brouillon)
+        except Exception as e:
+            journal('Publication de la Release : %s' % e)
         _maj['etat'] = ''
         journal('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)))
         bilan = {'installee': d['n'], 'nouveau': True, 'ecrits': ecrits, 'retires': retires, 'gardes': gardes, 'relance': serveur_change}
@@ -494,6 +499,155 @@ def contenu_supprimer(rel):
     except OSError:
         raise MajErreur('Fichier introuvable.')
     journal('Admin : %s supprimé' % rel)
+
+
+# ---------------------------------------------------------------- le brouillon et la publication (demande de steve, 2026-12-21)
+# L'admin et l'atelier changent RACINE : c'est le brouillon. Les joueurs reçoivent une copie à part, PUBLIE
+# (donnees/contenu-publie/), qui ne change que quand on clique « Publier » (page d'admin → Publier). Une console marquée
+# « aperçu » (onglet Consoles) reçoit le brouillon, pour l'essayer avant de publier. Une Release installée publie
+# toute seule les fichiers qu'elle apporte (pas ceux qu'on a changés sur le NAS). ANIMONE3D_BROUILLON=0 : sans brouillon.
+BROUILLON = os.environ.get('ANIMONE3D_BROUILLON', '1') != '0'
+_pub_verrou = threading.Lock()
+
+
+def publie_dossier():
+    return os.path.join(DONNEES, 'contenu-publie')
+
+
+def _pub_fichier():
+    return os.path.join(DONNEES, 'publication.json')
+
+
+def publication_lire():
+    try:
+        with open(_pub_fichier(), encoding='utf-8') as f:
+            r = json.load(f)
+            return r if isinstance(r, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _pub_ecrire(r):
+    os.makedirs(DONNEES, exist_ok=True)
+    with open(_pub_fichier() + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(r, f, ensure_ascii=False)
+    os.replace(_pub_fichier() + '.tmp', _pub_fichier())
+
+
+def publie_init():
+    """Au démarrage : la première fois (ou si le dossier du contenu a changé), tout ce qui est là est publié."""
+    if not BROUILLON:
+        return
+    r = publication_lire(); pub = publie_dossier()
+    if os.path.isdir(pub) and r.get('racine') == RACINE:
+        return
+    with _pub_verrou:
+        tmp = pub + '.tmp'
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.copytree(RACINE, tmp, ignore=shutil.ignore_patterns('.*', '@*', '#*'))
+        shutil.rmtree(pub, ignore_errors=True)
+        os.replace(tmp, pub)
+        r = {'racine': RACINE, 'historique': r.get('historique', []) if r.get('racine') == RACINE else []}
+        _pub_ecrire(r)
+    journal('Publication : tout le contenu est publié (première fois)')
+
+
+def console_apercu(ip):
+    """Cette console voit-elle le brouillon (onglet Consoles → « aperçu ») ?"""
+    with _cons_verrou:
+        return any(c.get('apercu') for c in _consoles.values() if c.get('ip') == ip)
+
+
+def racine_joueur(ip):
+    """Le contenu qu'un jeu reçoit : le publié, ou le brouillon pour une console d'aperçu."""
+    return publie_dossier() if BROUILLON and not console_apercu(ip) and os.path.isdir(publie_dossier()) else RACINE
+
+
+def brouillon_diff():
+    """Ce qui attend d'être publié : [{chemin, etat (ajoute, change, retire), taille, date}]."""
+    if not BROUILLON or not os.path.isdir(publie_dossier()):
+        return []
+    b, p = fichiers(RACINE), fichiers(publie_dossier()); l = []
+    for rel in sorted(set(b) | set(p)):
+        if b.get(rel) == p.get(rel):
+            continue
+        etat = 'ajoute' if rel not in p else 'retire' if rel not in b else 'change'
+        try:
+            st = os.stat(os.path.join(RACINE if etat != 'retire' else publie_dossier(), *rel.split('/')))
+            l.append({'chemin': rel, 'etat': etat, 'taille': st.st_size, 'date': int(st.st_mtime)})
+        except OSError:
+            pass
+    return l
+
+
+def _copier(src_racine, dst_racine, rel):
+    src, dst = os.path.join(src_racine, *rel.split('/')), os.path.join(dst_racine, *rel.split('/'))
+    if os.path.exists(src):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst + '.tmp'); os.replace(dst + '.tmp', dst)
+    else:
+        try:
+            os.remove(dst)
+        except OSError:
+            pass
+
+
+def publier(chemins=None, note='', qui='admin'):
+    """Publie le brouillon (tout, ou seulement ces chemins) : les joueurs le reçoivent à leur prochain lancement."""
+    if not BROUILLON:
+        raise MajErreur('Le brouillon est coupé sur ce serveur (ANIMONE3D_BROUILLON=0) : tout est déjà publié.')
+    diff = brouillon_diff(); voulu = set(chemins) if chemins else None
+    faits = [d for d in diff if voulu is None or d['chemin'] in voulu]
+    if not faits:
+        return {'ok': 1, 'publies': 0}
+    with _pub_verrou:
+        for d in faits:
+            _copier(RACINE, publie_dossier(), d['chemin'])
+        r = publication_lire()
+        h = r.setdefault('historique', [])
+        h.insert(0, {'t': int(time.time()), 'n': len(faits), 'qui': qui, 'note': str(note or '')[:200],
+                     'chemins': [d['chemin'] + ('' if d['etat'] == 'change' else ' (%s)' % ('nouveau' if d['etat'] == 'ajoute' else 'retiré')) for d in faits[:60]]})
+        del h[50:]
+        _pub_ecrire(r)
+    journal('Publication (%s) : %d fichier(s)%s' % (qui, len(faits), ' — ' + note if note else ''))
+    return {'ok': 1, 'publies': len(faits)}
+
+
+def brouillon_annuler(chemins):
+    """Oublie ces changements du brouillon : le fichier redevient celui des joueurs (l'ancien brouillon va dans l'historique)."""
+    if not BROUILLON:
+        raise MajErreur('Le brouillon est coupé sur ce serveur.')
+    voulu = set(chemins or []); faits = 0
+    with _pub_verrou:
+        for d in brouillon_diff():
+            rel = d['chemin']
+            if rel not in voulu:
+                continue
+            p = os.path.join(RACINE, *rel.split('/'))
+            if rel.endswith('.json') and os.path.exists(p):         # on garde le brouillon, au cas où
+                h = _histo_dossier(rel); os.makedirs(h, exist_ok=True)
+                shutil.copyfile(p, os.path.join(h, '%d.json' % int(time.time() * 1000)))
+            _copier(publie_dossier(), RACINE, rel); faits += 1
+    journal('Publication : %d changement(s) du brouillon annulé(s)' % faits)
+    return {'ok': 1, 'annules': faits}
+
+
+def publier_release(apres, avant):
+    """Après une Release installée : on publie ce qu'elle apporte, sauf les fichiers changés sur le NAS (le brouillon)."""
+    if not BROUILLON or not os.path.isdir(publie_dossier()):
+        return 0
+    b = fichiers(RACINE); l = []
+    for d in brouillon_diff():
+        rel = d['chemin']; k = 'contenu/' + rel
+        if (k in apres and b.get(rel) == apres[k]) or (rel not in b and k in avant and k not in apres):
+            l.append(rel)
+    return publier(l, note='Release', qui='Release')['publies'] if l else 0
+
+
+def publication_vue():
+    r = publication_lire()
+    return {'actif': BROUILLON, 'attente': brouillon_diff(), 'historique': r.get('historique', [])[:30],
+            'apercu': sorted({c.get('console', '') + ' (' + c.get('ip', '') + ')' for c in _consoles.values() if c.get('apercu')})}
 
 
 # ---------------------------------------------------------------- l'éditeur des modèles 3D (page d'admin → Modèles 3D)
@@ -1586,6 +1740,26 @@ def atelier_api(quoi, d):
         return atelier_historique(d.get('chemin'))
     if quoi == 'restaurer':
         return atelier_restaurer(d.get('chemin'), d.get('id'))
+    if quoi == 'version_texte':    # le texte d'une ancienne version et celui d'aujourd'hui (fenêtre Versions : « Différence »)
+        rel, p = chemin_contenu(d.get('chemin')); vid = str(d.get('id', ''))
+        if not re.fullmatch(r'\d{10,16}', vid):
+            raise MajErreur('Version inconnue.')
+        try:
+            ancien = open(os.path.join(_histo_dossier(rel), vid + '.json'), encoding='utf-8').read()
+        except OSError:
+            raise MajErreur('Version introuvable.')
+        try:
+            ici = open(p, encoding='utf-8').read()
+        except OSError:
+            ici = ''
+        return {'ancien': ancien, 'ici': ici}
+    if quoi == 'hier':             # « Revenir à hier » : la dernière version d'avant aujourd'hui (0 h)
+        rel, _ = chemin_contenu(d.get('chemin'))
+        minuit = time.mktime(datetime.date.today().timetuple())
+        l = [v for v in atelier_historique(rel)['versions'] if v['t'] < minuit]
+        if not l:
+            raise MajErreur('Pas de version d\'avant aujourd\'hui pour ce fichier.')
+        return atelier_restaurer(rel, l[0]['id'])
     if quoi == 'release':          # « remettre comme dans la Release »
         contenu_restaurer(d.get('chemin')); return {'ok': 1}
     if quoi == 'habitants':        # la page Habitants : leur apparence (pnj3d.json)
@@ -2054,7 +2228,8 @@ def admin_etat():
             'derniere': _maj['derniere'], 'verifie': _maj['verifie'], 'etat': _maj['etat'], 'erreur': _maj['erreur'],
             'date': r.get('date', 0), 'fichiers': len(fs), 'octets': sum(f['taille'] for f in fs), 'etats': compte,
             'racine': RACINE, 'port': PORT, 'release_zip': os.path.exists(RELEASE_ZIP),
-            'consoles': sorted(_consoles.values(), key=lambda c: -c.get('vu', 0)),
+            'consoles': sorted(({**c, 'cle': k} for k, c in _consoles.items()), key=lambda c: -c.get('vu', 0)),
+            'attente': len(brouillon_diff()), 'brouillon': BROUILLON,
             'journal': [{'t': t, 'm': m} for t, m in list(_journal)[-80:]][::-1]}
 
 
@@ -4599,6 +4774,27 @@ def atelier_tournoi(c):
     return {'reglages': reg, 'phase': phase, 'date': _tn_date_txt(cle), 'cours': cours, 'historique': hist, 'jours': TOURNOI_JOURS}
 
 
+GZ_TYPES = {'application/json', 'text/javascript', 'text/html', 'text/css', 'text/plain'}
+_gz_cache = collections.OrderedDict()      # sha1 -> octets compressés (les plus récents, 32 Mo au plus)
+_gz_verrou = threading.Lock()
+_gz_taille = [0]
+
+
+def _gzip(data):
+    import gzip
+    k = hashlib.sha1(data).digest()
+    with _gz_verrou:
+        if k in _gz_cache:
+            _gz_cache.move_to_end(k); return _gz_cache[k]
+    z = gzip.compress(data, 5, mtime=0)
+    with _gz_verrou:
+        if k not in _gz_cache:
+            _gz_cache[k] = z; _gz_taille[0] += len(z)
+        while _gz_taille[0] > 32 << 20 and _gz_cache:
+            _gz_taille[0] -= len(_gz_cache.popitem(last=False)[1])
+    return z
+
+
 class Requete(BaseHTTPRequestHandler):
     server_version = 'Animone3D'
 
@@ -4607,10 +4803,28 @@ class Requete(BaseHTTPRequestHandler):
             super().log_message(fmt, *args)
 
     def _envoie(self, data, ctype, code=200):
+        # pages plus rapides (proposition 7 de steve) : un texte déjà reçu n'est pas renvoyé (ETag → 304), et il voyage
+        # compressé (gzip) quand le navigateur ou le jeu le demande ; les versions compressées sont gardées en mémoire
+        texte = code == 200 and ctype.split(';')[0] in GZ_TYPES and len(data) > 1400
+        etag = None
+        if code == 200 and ctype.split(';')[0] in GZ_TYPES and self.command == 'GET':
+            etag = '"%s"' % hashlib.sha1(data).hexdigest()[:20]
+            if etag in (self.headers.get('If-None-Match') or ''):
+                self.send_response(304); self.send_header('ETag', etag); self.send_header('Cache-Control', 'no-cache'); self.end_headers()
+                return
+        gz = texte and 'gzip' in (self.headers.get('Accept-Encoding') or '')
+        if gz:
+            data = _gzip(data)
         self.send_response(code)
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'no-cache')
+        if etag:
+            self.send_header('ETag', etag)
+        if texte:
+            self.send_header('Vary', 'Accept-Encoding')
+        if gz:
+            self.send_header('Content-Encoding', 'gzip')
         self.end_headers()
         self.wfile.write(data)
 
@@ -4621,7 +4835,7 @@ class Requete(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         chemin = unquote(u.path)
         if chemin == '/manifest.json':
-            fs = fichiers()
+            fs = fichiers(racine_joueur(self.client_address[0]))
             tout = hashlib.sha1(json.dumps(fs, sort_keys=True).encode()).hexdigest()[:16]
             q = parse_qs(u.query)
             console_vue(self.client_address[0], q, q.get('connu', [''])[0] == tout)
@@ -4629,7 +4843,7 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json({'inchange': 1, 'tout': tout})
             return self._json({'fichiers': fs, 'tout': tout})
         if chemin == '/api/etat':
-            fs = fichiers()
+            fs = fichiers(racine_joueur(self.client_address[0]))
             return self._json({'jeu': 'animone3d', 'fichiers': len(fs),
                                'tout': hashlib.sha1(json.dumps(fs, sort_keys=True).encode()).hexdigest()[:16]})
         if chemin in ('/', '/index.html'):
@@ -4664,8 +4878,7 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js', '/admin/textures3d.js', '/admin/peindre3d.js',
-                      '/admin/studio3d.js', '/admin/studio3d_idees.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
+        if re.fullmatch(r'/admin/[a-z0-9_]+\.js', chemin):   # les .js de l'admin à côté de ce serveur (éditeurs 3D, outils3d.js ; formes3d.js : aussi pour l'atelier)
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')
@@ -4688,7 +4901,7 @@ class Requete(BaseHTTPRequestHandler):
         rel = chemin.lstrip('/')
         if not servi(rel):
             return self._envoie(b'introuvable', 'text/plain', 404)
-        p = os.path.join(RACINE, *rel.split('/'))
+        p = os.path.join(RACINE if self._session() else racine_joueur(self.client_address[0]), *rel.split('/'))   # l'admin voit le brouillon
         try:
             with open(p, 'rb') as f:
                 data = f.read()
@@ -4761,6 +4974,33 @@ class Requete(BaseHTTPRequestHandler):
                     return self._json(multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi == 'publication':                 # le brouillon : ce qui attend, l'historique des publications
+                return self._json(publication_vue())
+            if quoi == 'publication_nb':              # le nombre de changements en attente (le bouton « Publier » de l'atelier)
+                return self._json({'attente': len(brouillon_diff()), 'actif': BROUILLON})
+            if quoi == 'publier':
+                return self._json(publier(d.get('chemins') or None, d.get('note', '')))
+            if quoi == 'brouillon_diff_fichier':       # les deux textes d'un fichier JSON : publié et brouillon (pour montrer la différence)
+                rel, pb = chemin_contenu(d.get('chemin'))
+                def _txt(p):
+                    try:
+                        return open(p, encoding='utf-8').read() if rel.endswith(('.json', '.txt')) else None
+                    except OSError:
+                        return ''
+                return self._json({'publie': _txt(os.path.join(publie_dossier(), *rel.split('/'))), 'brouillon': _txt(pb)})
+            if quoi == 'brouillon_annuler':
+                return self._json(brouillon_annuler(d.get('chemins') or []))
+            if quoi == 'console_apercu':              # cette console reçoit le brouillon (pour l'essayer avant de publier)
+                with _cons_verrou:
+                    c = _consoles.get(str(d.get('cle', '')))
+                    if not c:
+                        raise MajErreur('Console inconnue.')
+                    c['apercu'] = bool(d.get('oui'))
+                    with open(CONSOLES_FICHIER + '.tmp', 'w', encoding='utf-8') as f:
+                        json.dump(_consoles, f)
+                    os.replace(CONSOLES_FICHIER + '.tmp', CONSOLES_FICHIER)
+                journal('Console %s : %s' % (c.get('console'), 'aperçu du brouillon' if c['apercu'] else 'contenu publié'))
+                return self._json({'ok': 1})
             if quoi.startswith('atelier/direct'):   # l'atelier 3D : les pages en direct
                 return self._json(atelier_direct(d))
             if quoi.startswith('atelier/'):          # l'atelier 3D
@@ -4890,6 +5130,10 @@ class Requete(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     print(f'Animone 3D : contenu {RACINE}, port {PORT} ({len(fichiers())} fichiers)', flush=True)
     consoles_charger()
+    try:
+        publie_init()                          # la copie que reçoivent les joueurs (le brouillon : RACINE)
+    except Exception as e:
+        journal('Publication : %s' % e)
     try:
         fusionner_gardes()                     # après une Release installée par l'ancien serveur
     except Exception as e:
