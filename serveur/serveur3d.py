@@ -1724,6 +1724,169 @@ def atelier_import2d(quoi, d):
     return {'ok': 1, 'id': pid, 'nom': nom, 'bilan': bilan}
 
 
+# ---------------------------------------------------------------- l'assistant de contenu (proposition 15 de steve, 2026-12-21)
+# On décrit une quête, un dresseur, un habitant, un objet ou une attaque en une phrase ; l'assistant prépare la fiche JSON
+# (avec deux exemples du contenu et les listes d'ids valables), l'atelier la montre, on la corrige puis « Ajouter » l'écrit
+# en brouillon. Avec une clé API Claude (réglée dans l'atelier, gardée sur le NAS dans donnees/assistant.json), le NAS
+# demande à Claude ; sans clé, l'atelier donne le texte à coller dans n'importe quelle IA, puis on colle sa réponse.
+ASSISTANT_MODELE = 'claude-opus-5-5'
+ASSISTANT_SORTES = {
+    'quete': ('quetes.json', 'quetes', 'une quête du jeu (objectif, étapes avec drapeaux et cartes, récompenses)'),
+    'objet': ('objets.json', 'objets', 'un objet du jeu (type, prix, effet, description)'),
+    'attaque': ('attaques.json', None, 'une attaque d\'Animone (type, puissance, précision, effet visuel « anim »)'),
+    'dresseur': ('cartes/route-1.json', 'habitants', 'un dresseur posé sur une carte (« dresseur »: true, répliques, équipe « animone:niveau, … », argent, phrases de défaite)'),
+    'habitant': ('cartes/bourg-trefle.json', 'habitants', 'un habitant qui parle (nom, couleurs, répliques ; sans combat)'),
+}
+
+
+def _assistant_cfg():
+    try:
+        with open(os.path.join(DONNEES, 'assistant.json'), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _assistant_exemples(sorte):
+    fichier, cle, _ = ASSISTANT_SORTES[sorte]
+    j = _lj(fichier, [])
+    l = (j.get(cle) if isinstance(j, dict) else j) or []
+    if sorte == 'dresseur':
+        l = [h for h in l if isinstance(h, dict) and h.get('dresseur')]
+    elif sorte == 'habitant':
+        l = [h for h in l if isinstance(h, dict) and not h.get('dresseur') and h.get('texte')]
+    return [x for x in l if isinstance(x, dict)][1:3] or l[:2]
+
+
+def assistant_prompt(sorte, demande):
+    if sorte not in ASSISTANT_SORTES:
+        raise MajErreur('Sorte inconnue.')
+    demande = str(demande or '').strip()[:1500]
+    if not demande:
+        raise MajErreur('Décrivez en une phrase ce que vous voulez.')
+    idx = atelier_index()
+    ids = lambda k, n=600: ', '.join(str(x.get('id', x) if isinstance(x, dict) else x) for x in (idx.get(k) or [])[:n])
+    ex = '\n'.join(json.dumps(x, ensure_ascii=False) for x in _assistant_exemples(sorte))
+    return ('Tu aides à écrire le contenu d\'Animone 3D, un jeu de créatures (les Animones) pour enfants, en français. '
+            'Écris %s, au même format JSON que ces exemples du jeu :\n%s\n\n'
+            'Ids valables (n\'en invente pas d\'autres) :\n- Animones : %s\n- objets : %s\n- attaques : %s\n- cartes : %s\n- types : %s\n\n'
+            'Ce que veut l\'auteur : %s\n\n'
+            'Réponds par un seul objet JSON (sans texte autour, sans ```), avec un « id » nouveau en minuscules et tirets '
+            '(sauf pour un habitant ou un dresseur : pas d\'id, le jeu le donne). Textes courts, gentils, en français.') % (
+        ASSISTANT_SORTES[sorte][2], ex, ids('animones'), ids('objets'), ids('attaques'), ids('cartes'), ids('types'), demande)
+
+
+def _json_de(texte):
+    """Le premier objet JSON d'une réponse (avec ou sans ``` autour)."""
+    t = str(texte or '')
+    a = t.find('{')
+    while a >= 0:
+        try:
+            o, _ = json.JSONDecoder().raw_decode(t[a:])
+            if isinstance(o, dict):
+                return o
+        except ValueError:
+            pass
+        a = t.find('{', a + 1)
+    raise MajErreur('La réponse ne contient pas d\'objet JSON.')
+
+
+def assistant_verifier(sorte, fiche):
+    """Ce qui cloche dans une fiche : des ids inconnus, un id déjà pris."""
+    idx = atelier_index(); soucis = []
+    connus = {k: {str(x.get('id', x) if isinstance(x, dict) else x) for x in (idx.get(k) or [])} for k in ('animones', 'objets', 'attaques', 'cartes')}
+    fichier, cle, _ = ASSISTANT_SORTES[sorte]
+    if sorte in ('quete', 'objet', 'attaque'):
+        if not re.fullmatch(r'[a-z0-9-]{2,40}', str(fiche.get('id', ''))):
+            soucis.append('Il faut un « id » en minuscules et tirets.')
+        j = _lj(fichier, []); l = (j.get(cle) if isinstance(j, dict) else j) or []
+        if any(isinstance(x, dict) and x.get('id') == fiche.get('id') for x in l):
+            soucis.append('L\'id « %s » existe déjà.' % fiche.get('id'))
+    def voir(v, k=None):
+        if isinstance(v, dict):
+            for kk, vv in v.items():
+                voir(vv, kk)
+        elif isinstance(v, list):
+            for vv in v:
+                voir(vv, k)
+        elif isinstance(v, str) and k in ('carte',) and v not in connus['cartes']:
+            soucis.append('Carte inconnue : %s' % v)
+        elif isinstance(v, str) and k in ('objet', 'recompenseObjet') and v not in connus['objets']:
+            soucis.append('Objet inconnu : %s' % v)
+    voir(fiche)
+    eq = fiche.get('equipe')
+    if isinstance(eq, str):
+        for m in eq.split(','):
+            a = m.split(':')[0].strip()
+            if a and a not in connus['animones']:
+                soucis.append('Animone inconnu dans l\'équipe : %s' % a)
+    return soucis
+
+
+def assistant_api(d):
+    act = d.get('action', 'etat'); cfg = _assistant_cfg()
+    if act == 'etat':
+        return {'cle': bool(cfg.get('cle')), 'modele': cfg.get('modele') or ASSISTANT_MODELE,
+                'sortes': {k: v[2] for k, v in ASSISTANT_SORTES.items()}}
+    if act == 'cle':                      # la clé API (gardée sur le NAS, jamais renvoyée)
+        cfg['cle'] = str(d.get('cle', '')).strip()[:300]
+        os.makedirs(DONNEES, exist_ok=True)
+        with open(os.path.join(DONNEES, 'assistant.json') + '.tmp', 'w', encoding='utf-8') as f:
+            json.dump(cfg, f)
+        os.replace(os.path.join(DONNEES, 'assistant.json') + '.tmp', os.path.join(DONNEES, 'assistant.json'))
+        journal('Assistant : clé API %s' % ('enregistrée' if cfg['cle'] else 'effacée'))
+        return {'ok': 1, 'cle': bool(cfg['cle'])}
+    sorte = d.get('sorte')
+    if act == 'prompt':
+        return {'prompt': assistant_prompt(sorte, d.get('demande'))}
+    if act == 'lire':                     # la réponse d'une IA, collée à la main
+        f = _json_de(d.get('texte'))
+        return {'fiche': f, 'soucis': assistant_verifier(sorte, f)}
+    if act == 'generer':
+        if not cfg.get('cle'):
+            raise MajErreur('Pas de clé API : copiez le texte dans une IA, ou réglez la clé plus bas.')
+        corps = {'model': cfg.get('modele') or ASSISTANT_MODELE, 'max_tokens': 16000, 'output_config': {'effort': 'low'},
+                 'messages': [{'role': 'user', 'content': assistant_prompt(sorte, d.get('demande'))}]}
+        req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=json.dumps(corps).encode('utf-8'), method='POST',
+                                     headers={'content-type': 'application/json', 'x-api-key': cfg['cle'], 'anthropic-version': '2026-10-21'})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                rep = json.loads(r.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            try:
+                msg = json.loads(e.read().decode('utf-8')).get('error', {}).get('message', '')
+            except ValueError:
+                msg = ''
+            raise MajErreur('L\'API a répondu %d%s' % (e.code, ' : ' + msg if msg else ''))
+        except OSError as e:
+            raise MajErreur('Pas de réponse de l\'API (%s). Le NAS a-t-il accès à Internet ?' % e)
+        if rep.get('stop_reason') == 'refusal':
+            raise MajErreur('L\'IA a refusé cette demande : reformulez-la.')
+        texte = ''.join(b.get('text', '') for b in rep.get('content', []) if b.get('type') == 'text')
+        f = _json_de(texte)
+        return {'fiche': f, 'soucis': assistant_verifier(sorte, f)}
+    if act == 'ajouter':                  # la fiche va dans son fichier (en brouillon : à publier)
+        f = d.get('fiche')
+        if not isinstance(f, dict):
+            raise MajErreur('Fiche vide.')
+        fichier, cle, _ = ASSISTANT_SORTES[sorte]
+        if sorte in ('dresseur', 'habitant'):
+            fichier = 'cartes/%s.json' % re.sub(r'[^a-z0-9-]', '', str(d.get('carte', '')))
+            if not os.path.exists(os.path.join(RACINE, *fichier.split('/'))):
+                raise MajErreur('Choisissez la carte où le poser.')
+            f['x'] = float(_nombre(d.get('x'), 0, 200, 5)); f['y'] = float(_nombre(d.get('y'), 0, 200, 5))
+        lu = atelier_lire(fichier); j = lu['donnees']
+        l = j.setdefault(cle, []) if cle else j
+        if sorte in ('dresseur', 'habitant'):
+            f['id'] = max([h.get('id', 0) for h in l if isinstance(h, dict) and isinstance(h.get('id'), int)] + [0]) + 1
+        elif any(isinstance(x, dict) and x.get('id') == f.get('id') for x in l):
+            raise MajErreur('L\'id « %s » existe déjà.' % f.get('id'))
+        l.append(f)
+        atelier_ecrire(fichier, j, lu['version'], 'assistant : %s' % (f.get('nom') or f.get('id')))
+        return {'ok': 1, 'fichier': fichier}
+    raise MajErreur('introuvable')
+
+
 def atelier_api(quoi, d):
     if quoi.startswith('fiches/'):  # les pages reprises d'Animone 2D (fiches*.js)
         with _jeu_verrou:
@@ -1780,6 +1943,8 @@ def atelier_api(quoi, d):
         return atelier_historiques()
     if quoi == 'sons':             # musiques, bruitages et cris de l'atelier
         return atelier_sons(d)
+    if quoi == 'assistant':        # l'assistant de contenu (une phrase -> une fiche JSON)
+        return assistant_api(d)
     raise MajErreur('introuvable')
 
 

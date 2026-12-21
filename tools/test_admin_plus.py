@@ -101,6 +101,27 @@ def main():
             if r['meteos'].get('route-1', {}).get('meteo') == 'neige':
                 fait = True; break
         verif(fait and not r['programme'] and r['faits'] and r['faits'][0]['bilan'] == 'fait', 'à l\'heure dite, la neige tombe sur la route 1 (programmée)')
+        # l'assistant de contenu (sans clé : le texte pour une IA, puis sa réponse collée)
+        verif(api('atelier/assistant', {'action': 'etat'})['cle'] is False, 'l\'assistant, sans clé API')
+        pr = api('atelier/assistant', {'action': 'prompt', 'sorte': 'quete', 'demande': 'retrouver trois baies dorées'})['prompt']
+        verif('trois baies dorées' in pr and 'bourg-trefle' in pr and '"etapes"' in pr, 'le texte pour une IA : la demande, les ids, un exemple')
+        rep = 'Voici :\n```json\n{"id": "baies-dorees", "nom": "Les baies dorées", "description": "Mamie Rose a perdu ses baies.", "objectif": {"type": "drapeau", "drapeau": "baies-dorees", "texte": "Retrouver les baies", "carte": "carte-inconnue"}}\n```'
+        r = api('atelier/assistant', {'action': 'lire', 'sorte': 'quete', 'texte': rep})
+        verif(r['fiche']['id'] == 'baies-dorees' and any('carte-inconnue' in x for x in r['soucis']), 'la réponse collée est lue ; une carte inconnue est signalée')
+        r['fiche']['objectif']['carte'] = 'bourg-trefle'
+        api('atelier/assistant', {'action': 'ajouter', 'sorte': 'quete', 'fiche': r['fiche']})
+        verif(any(q['id'] == 'baies-dorees' for q in api('atelier/lire', {'chemin': 'quetes.json'})['donnees']['quetes'])
+              and 'quetes.json' in [x['chemin'] for x in api('publication')['attente']], 'Ajouter : la quête est dans quetes.json, en brouillon')
+        d = api('atelier/assistant', {'action': 'lire', 'sorte': 'dresseur', 'texte': '{"nom": "Lina", "dresseur": true, "texte": ["Un combat ?"], "equipe": "florapin:6, animone-inconnu:7", "argent": 200}'})
+        verif(any('animone-inconnu' in x for x in d['soucis']), 'un Animone inconnu dans l\'équipe est signalé')
+        d['fiche']['equipe'] = 'florapin:6'
+        api('atelier/assistant', {'action': 'ajouter', 'sorte': 'dresseur', 'fiche': d['fiche'], 'carte': 'route-1', 'x': 7, 'y': 9})
+        h = [x for x in api('atelier/lire', {'chemin': 'cartes/route-1.json'})['donnees']['habitants'] if x.get('nom') == 'Lina']
+        verif(h and h[0]['x'] == 7 and isinstance(h[0]['id'], int), 'un dresseur posé sur la route 1, avec un id neuf')
+        try:
+            api('atelier/assistant', {'action': 'generer', 'sorte': 'objet', 'demande': 'une baie'}); verif(False, 'sans clé, « Écrire » explique quoi faire')
+        except urllib.error.HTTPError:
+            verif(True, 'sans clé, « Écrire » explique quoi faire')
         # pages plus rapides : gzip et 304
         q = urllib.request.Request(base + '/admin/formes3d.js', headers={'Accept-Encoding': 'gzip'})
         rep = urllib.request.urlopen(q, timeout=30); etag = rep.headers.get('ETag')
