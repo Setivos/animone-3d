@@ -1,5 +1,5 @@
 {
- "_aide": "L'apparence du héros en 3D (page d'admin du NAS → Personnages 3D ; dans le jeu : Menu → Plus → Système → Mon apparence). « couleurs » : les couleurs proposées pour chaque partie (la première = celle de départ). « pieces » : le corps de base (partie « corps », une seule pièce : torse, bras, mains, cou ; « jambe » = la jambe nue), visages (forme de la tête ; bouche = teinte), yeux, nez, joues (rougeurs, taches de rousseur), coiffures, hauts, bas, chaussures, chapeaux et accessoires, en formes simples comme meubles3d.json (boite, sphere, cylindre, cone ; pos, taille, rot, bas, haut, seg, lum, miroir). Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1. « jambe » : la forme est sur chaque jambe (repère de la hanche, qui bouge en marchant). Couleur : un code #rrggbb, ou « teinte » (la couleur choisie pour cette partie), « teinte-sombre », « teinte-claire », ou le nom d'une autre partie (peau, cheveux, haut, bas, chaussures, chapeau, accessoire). « verrou » : à gagner (médaille « succes », couture) ou à acheter (« prix »). « aussi » : un autre nom reconnu (les tenues des médailles d'Animone 2D). Voir source/apparence.h.",
+ "_aide": "L'apparence du héros en 3D (page d'admin du NAS → Personnages 3D ; dans le jeu : Menu → Plus → Système → Mon apparence). « couleurs » : les couleurs proposées pour chaque partie (la première = celle de départ). « pieces » : le corps de base (partie « corps », une seule pièce : torse, bras, mains, cou ; « jambe » = la jambe nue), visages (forme de la tête ; bouche = teinte), yeux, nez, joues (rougeurs, taches de rousseur), coiffures, barbes et moustaches (« barbe » ; sans couleur choisie, celle des cheveux), hauts, bas, chaussures, chapeaux et accessoires, en formes simples comme meubles3d.json (boite, sphere, cylindre, cone ; pos, taille, rot, bas, haut, seg, lum, miroir). Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1. « jambe » : la forme est sur chaque jambe (repère de la hanche, qui bouge en marchant). Couleur : un code #rrggbb, ou « teinte » (la couleur choisie pour cette partie), « teinte-sombre », « teinte-claire », ou le nom d'une autre partie (peau, cheveux, haut, bas, chaussures, chapeau, accessoire). « verrou » : à gagner (médaille « succes », couture) ou à acheter (« prix »). « aussi » : un autre nom reconnu (les tenues des médailles d'Animone 2D). Voir source/apparence.h.",
  "couleurs": {
   "peau": [
    "#ffdcc4",
@@ -44,6 +44,18 @@
    "#f4c06a"
   ],
   "cheveux": [
+   "#6b3b1f",
+   "#4a3328",
+   "#8a5a30",
+   "#d9a441",
+   "#e2e2e6",
+   "#e05a4a",
+   "#5fa8d9",
+   "#b06fd0",
+   "#7fd6b0",
+   "#2b1d14"
+  ],
+  "barbe": [
    "#6b3b1f",
    "#4a3328",
    "#8a5a30",
@@ -113,6 +125,7 @@
   "nez": "",
   "joues": "roses",
   "cheveux": "courts",
+  "barbe": "",
   "haut": "tshirt",
   "bas": "pantalon",
   "chaussures": "chaussures",
@@ -1687,6 +1700,1085 @@
       0.045
      ],
      "couleur": "teinte-sombre"
+    }
+   ]
+  },
+  {
+   "id": "rase",
+   "partie": "cheveux",
+   "nom": "Rasé",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.04,
+      -0.05
+     ],
+     "taille": [
+      0.316,
+      0.275,
+      0.31
+     ],
+     "couleur": "teinte",
+     "seg": 14,
+     "lat": 10
+    }
+   ]
+  },
+  {
+   "id": "brosse",
+   "partie": "cheveux",
+   "nom": "Brosse",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.04,
+      -0.05
+     ],
+     "taille": [
+      0.316,
+      0.275,
+      0.31
+     ],
+     "couleur": "teinte",
+     "seg": 14,
+     "lat": 10
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.17,
+      -0.02
+     ],
+     "taille": [
+      0.27,
+      0.12,
+      0.28
+     ],
+     "couleur": "teinte",
+     "seg": 12,
+     "lat": 6
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0,
+      1.25,
+      -0.02
+     ],
+     "taille": [
+      0.17,
+      0.035,
+      0.19
+     ],
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "raie",
+   "partie": "cheveux",
+   "nom": "Raie sur le côté",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.05,
+      1.15,
+      0.11
+     ],
+     "taille": [
+      0.28,
+      0.1,
+      0.18
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      -12
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      -0.09,
+      1.24,
+      0.01
+     ],
+     "taille": [
+      0.2,
+      0.08,
+      0.24
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      10
+     ]
+    },
+    {
+     "forme": "boite",
+     "pos": [
+      0.1,
+      1.3,
+      -0.02
+     ],
+     "taille": [
+      0.006,
+      0.01,
+      0.2
+     ],
+     "couleur": "teinte-sombre",
+     "rot": [
+      0,
+      0,
+      -12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "undercut",
+   "partie": "cheveux",
+   "nom": "Undercut",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.04,
+      -0.05
+     ],
+     "taille": [
+      0.316,
+      0.275,
+      0.31
+     ],
+     "couleur": "teinte-sombre",
+     "seg": 14,
+     "lat": 10
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.2,
+      0.02
+     ],
+     "taille": [
+      0.23,
+      0.13,
+      0.3
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -10,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.04,
+      1.2,
+      0.22
+     ],
+     "taille": [
+      0.16,
+      0.08,
+      0.1
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -30,
+      0,
+      -15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "banane",
+   "partie": "cheveux",
+   "nom": "Banane",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.04,
+      -0.05
+     ],
+     "taille": [
+      0.316,
+      0.275,
+      0.31
+     ],
+     "couleur": "teinte",
+     "seg": 14,
+     "lat": 10
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.19,
+      -0.06
+     ],
+     "taille": [
+      0.25,
+      0.12,
+      0.26
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.26,
+      0.13
+     ],
+     "taille": [
+      0.2,
+      0.13,
+      0.2
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -25,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.3,
+      0.26
+     ],
+     "taille": [
+      0.13,
+      0.08,
+      0.1
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -40,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crete",
+   "partie": "cheveux",
+   "nom": "Crête",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.04,
+      -0.05
+     ],
+     "taille": [
+      0.316,
+      0.275,
+      0.31
+     ],
+     "couleur": "teinte-sombre",
+     "seg": 14,
+     "lat": 10
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.22,
+      -0.04
+     ],
+     "taille": [
+      0.06,
+      0.15,
+      0.3
+     ],
+     "couleur": "teinte",
+     "seg": 10,
+     "lat": 6
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      1.38,
+      0.12
+     ],
+     "taille": [
+      0.06,
+      0.16,
+      0.06
+     ],
+     "couleur": "teinte",
+     "rot": [
+      25,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      1.42,
+      -0.02
+     ],
+     "taille": [
+      0.06,
+      0.18,
+      0.06
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "cone",
+     "pos": [
+      0,
+      1.36,
+      -0.18
+     ],
+     "taille": [
+      0.06,
+      0.16,
+      0.06
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -30,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "afro",
+   "partie": "cheveux",
+   "nom": "Afro",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.15,
+      -0.09
+     ],
+     "taille": [
+      0.38,
+      0.35,
+      0.37
+     ],
+     "couleur": "teinte",
+     "seg": 16,
+     "lat": 10
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.14,
+      0.17
+     ],
+     "taille": [
+      0.3,
+      0.12,
+      0.12
+     ],
+     "couleur": "teinte"
+    }
+   ]
+  },
+  {
+   "id": "dreadlocks",
+   "partie": "cheveux",
+   "nom": "Dreadlocks",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.14,
+      0.12
+     ],
+     "taille": [
+      0.27,
+      0.1,
+      0.17
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      0.86,
+      -0.3
+     ],
+     "taille": [
+      0.04,
+      0.34,
+      0.04
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -12,
+      0,
+      0
+     ],
+     "seg": 6,
+     "miroir": false
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0.12,
+      0.86,
+      -0.28
+     ],
+     "taille": [
+      0.04,
+      0.34,
+      0.04
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -12,
+      0,
+      8
+     ],
+     "seg": 6,
+     "miroir": true
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0.22,
+      0.86,
+      -0.2
+     ],
+     "taille": [
+      0.04,
+      0.34,
+      0.04
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -8,
+      0,
+      14
+     ],
+     "seg": 6,
+     "miroir": true
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0.29,
+      0.86,
+      -0.07
+     ],
+     "taille": [
+      0.04,
+      0.34,
+      0.04
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      16
+     ],
+     "seg": 6,
+     "miroir": true
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0.3,
+      0.86,
+      0.07
+     ],
+     "taille": [
+      0.04,
+      0.34,
+      0.04
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      14
+     ],
+     "seg": 6,
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "samourai",
+   "partie": "cheveux",
+   "nom": "Chignon samouraï",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.04,
+      -0.05
+     ],
+     "taille": [
+      0.316,
+      0.275,
+      0.31
+     ],
+     "couleur": "teinte",
+     "seg": 14,
+     "lat": 10
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.14,
+      0.1
+     ],
+     "taille": [
+      0.26,
+      0.08,
+      0.16
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -15,
+      0,
+      0
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.33,
+      -0.12
+     ],
+     "taille": [
+      0.1,
+      0.09,
+      0.1
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "cylindre",
+     "pos": [
+      0,
+      1.27,
+      -0.1
+     ],
+     "taille": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "couleur": "teinte-sombre",
+     "rot": [
+      -25,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meche",
+   "partie": "cheveux",
+   "nom": "Mèche sur les yeux",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      1.06,
+      -0.04
+     ],
+     "taille": [
+      0.32,
+      0.27,
+      0.3
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.05,
+      1.1,
+      0.17
+     ],
+     "taille": [
+      0.27,
+      0.12,
+      0.15
+     ],
+     "couleur": "teinte",
+     "rot": [
+      -25,
+      0,
+      -18
+     ]
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.12,
+      1.0,
+      0.24
+     ],
+     "taille": [
+      0.11,
+      0.1,
+      0.06
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      -25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "degarni",
+   "partie": "cheveux",
+   "nom": "Dégarni",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.98,
+      -0.08
+     ],
+     "taille": [
+      0.315,
+      0.19,
+      0.27
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.25,
+      1.04,
+      0.0
+     ],
+     "taille": [
+      0.07,
+      0.1,
+      0.12
+     ],
+     "couleur": "teinte",
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "collier",
+   "partie": "barbe",
+   "nom": "Collier de barbe",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.83,
+      0.02
+     ],
+     "taille": [
+      0.3,
+      0.1,
+      0.275
+     ],
+     "couleur": "teinte",
+     "seg": 14,
+     "lat": 8
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.855,
+      0.29
+     ],
+     "taille": [
+      0.034,
+      0.012,
+      0.01
+     ],
+     "couleur": "visage",
+     "seg": 8,
+     "lat": 4
+    }
+   ]
+  },
+  {
+   "id": "barbe-courte",
+   "partie": "barbe",
+   "nom": "Barbe courte",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.86,
+      0.02
+     ],
+     "taille": [
+      0.3,
+      0.15,
+      0.27
+     ],
+     "couleur": "teinte",
+     "seg": 14,
+     "lat": 8
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.77,
+      0.15
+     ],
+     "taille": [
+      0.17,
+      0.1,
+      0.13
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.055,
+      0.885,
+      0.278
+     ],
+     "taille": [
+      0.065,
+      0.024,
+      0.03
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      12
+     ],
+     "miroir": true,
+     "seg": 8,
+     "lat": 5
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.855,
+      0.295
+     ],
+     "taille": [
+      0.034,
+      0.012,
+      0.01
+     ],
+     "couleur": "visage",
+     "seg": 8,
+     "lat": 4
+    }
+   ]
+  },
+  {
+   "id": "barbe-longue",
+   "partie": "barbe",
+   "nom": "Grande barbe",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.86,
+      0.02
+     ],
+     "taille": [
+      0.3,
+      0.15,
+      0.27
+     ],
+     "couleur": "teinte",
+     "seg": 14,
+     "lat": 8
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.74,
+      0.14
+     ],
+     "taille": [
+      0.2,
+      0.14,
+      0.15
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.6,
+      0.2
+     ],
+     "taille": [
+      0.14,
+      0.17,
+      0.09
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.055,
+      0.885,
+      0.278
+     ],
+     "taille": [
+      0.065,
+      0.024,
+      0.03
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      12
+     ],
+     "miroir": true,
+     "seg": 8,
+     "lat": 5
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.855,
+      0.295
+     ],
+     "taille": [
+      0.034,
+      0.012,
+      0.01
+     ],
+     "couleur": "visage",
+     "seg": 8,
+     "lat": 4
+    }
+   ]
+  },
+  {
+   "id": "bouc",
+   "partie": "barbe",
+   "nom": "Bouc",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0,
+      0.8,
+      0.22
+     ],
+     "taille": [
+      0.07,
+      0.07,
+      0.06
+     ],
+     "couleur": "teinte"
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.055,
+      0.885,
+      0.278
+     ],
+     "taille": [
+      0.065,
+      0.024,
+      0.03
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      12
+     ],
+     "miroir": true,
+     "seg": 8,
+     "lat": 5
+    }
+   ]
+  },
+  {
+   "id": "moustache",
+   "partie": "barbe",
+   "nom": "Moustache",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.055,
+      0.885,
+      0.278
+     ],
+     "taille": [
+      0.065,
+      0.024,
+      0.03
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      12
+     ],
+     "miroir": true,
+     "seg": 8,
+     "lat": 5
+    }
+   ]
+  },
+  {
+   "id": "guidon",
+   "partie": "barbe",
+   "nom": "Moustache en guidon",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.055,
+      0.885,
+      0.278
+     ],
+     "taille": [
+      0.065,
+      0.024,
+      0.03
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      12
+     ],
+     "miroir": true,
+     "seg": 8,
+     "lat": 5
+    },
+    {
+     "forme": "sphere",
+     "pos": [
+      0.125,
+      0.9,
+      0.25
+     ],
+     "taille": [
+      0.03,
+      0.05,
+      0.025
+     ],
+     "couleur": "teinte",
+     "rot": [
+      0,
+      0,
+      -30
+     ],
+     "miroir": true
+    }
+   ]
+  },
+  {
+   "id": "favoris",
+   "partie": "barbe",
+   "nom": "Favoris",
+   "formes": [
+    {
+     "forme": "sphere",
+     "pos": [
+      0.275,
+      0.92,
+      0.05
+     ],
+     "taille": [
+      0.045,
+      0.11,
+      0.08
+     ],
+     "couleur": "teinte",
+     "miroir": true
     }
    ]
   },

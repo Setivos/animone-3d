@@ -238,6 +238,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Corps de base et visage (steve, 2026-12-14) : parties `AP_VISAGE`, `AP_YEUX`, `AP_NEZ`, `AP_JOUES` (jeu.h, juste après la peau) ; le corps commun
   = la pièce de partie « corps » d'apparence3d.json (`AP_CORPS`, couleurs « haut » / « peau ») ; sans pièce « visage », l'ancienne tête (`AP_AVEC_VISAGE`).
   `habFormes(AP, l)` de habitants.js fait le même dessin (sert aussi à carte3d.js). Étape 70 du scénario.
+  Barbe (steve, 2026-12-21) : partie `AP_BARBE` (« barbe », après les cheveux ; sans couleur, celle des cheveux), aussi dans `AP_PARTIES` (serveur3d.py),
+  `HAB_PARTIES` (habitants.js), `PJ_NOMS` (personnages3d.js) : une nouvelle partie s'ajoute dans ces quatre listes. « Comment avoir » une pièce
+  (de base / à gagner / en vente) : `pjAcces` / `pjAccesChamps` de personnages3d.js, `apparence_acces` de serveur3d.py. Étape 81 du scénario.
   Taille (steve, 2026-12-14) : `Look.taille` (%, 0 = 100 ; `taille:NN` dans `lookTexte`, `lookEchelle`), ligne `GR_TAILLE` de garde_robe.h,
   `habTailleChamp` (habitants.js, aussi dans « Sa tenue » de cartes.js). Bras qui bougent : `PersoM` (c, j, b[2], e) fait par `persoConstruire`
   (`apSurBras` : clé `bras` ou la place), dessiné par `dessinerPersoM` ; toujours passer par `PersoM` pour un personnage. Étape 71 du scénario.

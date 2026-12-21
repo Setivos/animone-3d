@@ -5,9 +5,9 @@
    L'apparence est le texte de lookTexte() de source/apparence.h : « cheveux:courts:6b3b1f,haut:robe:e5544b,bas:-:3d4f7a,… »
    (« - » = aucune pièce). Le jeu la lit dans pnjApparence(). L'aperçu dessine le personnage comme persoConstruire(). */
 'use strict';
-const HAB_PARTIES = ['peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire'];
-const HAB_NOMS = {peau: 'Peau', visage: 'Visage', yeux: 'Yeux', nez: 'Nez', joues: 'Joues', cheveux: 'Coiffure', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
-const HAB_AUCUN = {bas: 1, chapeau: 1, accessoire: 1, nez: 1, joues: 1};
+const HAB_PARTIES = ['peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'barbe', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire'];
+const HAB_NOMS = {peau: 'Peau', visage: 'Visage', yeux: 'Yeux', nez: 'Nez', joues: 'Joues', cheveux: 'Coiffure', barbe: 'Barbe', haut: 'Haut', bas: 'Bas', chaussures: 'Chaussures', chapeau: 'Chapeau', accessoire: 'Accessoire'};
+const HAB_AUCUN = {bas: 1, chapeau: 1, accessoire: 1, nez: 1, joues: 1, barbe: 1};
 
 // ---------------------------------------------------------------- l'apparence : texte <-> objet {partie: {piece, coul}}
 function habLire(t) {
@@ -90,7 +90,7 @@ function habPiece(AP, l, k) {
   if (p === '-') return HAB_AUCUN[k] ? null : PIECES.find(x => x.id === DEPART[k]) || null;
   return PIECES.find(x => x.id === p && x.partie === k) || (HAB_AUCUN[k] && !DEPART[k] ? null : PIECES.find(x => x.id === DEPART[k]) || null);
 }
-function habCoul(AP, l, k) { return (l[k] || {}).coul || ((AP.couleurs || {})[k] || ['#888888'])[0]; }
+function habCoul(AP, l, k) { return (l[k] || {}).coul || (k === 'barbe' ? habCoul(AP, l, 'cheveux') : ((AP.couleurs || {})[k] || ['#888888'])[0]); }   // (la barbe : comme lookCoul)
 // le corps de base d'avant (s'il n'y a pas de pièce « corps » dans apparence3d.json) ; la tête, les yeux et les joues s'il n'y a pas de visage
 const HAB_CORPS_ANCIEN = [
   {forme: 'cylindre', pos: [0, .5, 0], taille: [1, .42, 1], bas: .21, haut: .15, seg: 10, couleur: 'haut'},
@@ -249,7 +249,7 @@ PAGES.habitants = async z => {
       const c = COUL[k] || ['#888888'], ps = PIECES.filter(p => p.partie === k && !p.verrou);
       let p = k === 'peau' ? '' : ps.length ? ps[Math.floor(Math.random() * ps.length)].id : '-';
       if (HAB_AUCUN[k] && Math.random() < (k === 'bas' ? .15 : .55)) p = '-';
-      l[k] = {piece: p, coul: c[Math.floor(Math.random() * c.length)]};
+      l[k] = {piece: p, coul: k === 'barbe' ? '' : c[Math.floor(Math.random() * c.length)]};      // (la barbe : la couleur des cheveux)
     }
     const t0 = lookDe(sel).taille; if (t0) l.taille = t0;      // le hasard garde la taille
     ecrire(l, source(sel) || 'habitant');

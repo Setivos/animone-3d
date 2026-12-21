@@ -1,4 +1,4 @@
-/* garde_robe.h — Mon apparence (Menu → Plus → Système), comme « Mon apparence » d'Animone 2D : pour chaque partie (visage, yeux, nez, joues, coiffure, haut,
+/* garde_robe.h — Mon apparence (Menu → Plus → Système), comme « Mon apparence » d'Animone 2D : pour chaque partie (visage, yeux, nez, joues, coiffure, barbe, haut,
    bas, chaussures, chapeau, accessoire) une pièce et une couleur, et la couleur de peau ; à droite, le héros en 3D qui tourne.
    Gauche / droite (ou A) : la pièce ou la couleur suivante. Une pièce fermée se voit, mais ne se garde pas en sortant :
    A l'achète si elle a un prix ; sinon on dit comment la gagner (médaille, machine à coudre). Les données : apparence.h.
@@ -35,7 +35,7 @@ static void grHasard(void) {
         int l[AP_MAXP + 1], n = apChoix(k, l), m = 0;
         for (int i = 0; i < n; i++) if (apLibre(l[i])) l[m++] = l[i];
         if (m) { int i = l[rand() % m]; snprintf(P.look.piece[k], sizeof P.look.piece[k], "%s", i < 0 ? "-" : APP[i].id); }
-        if (APNC[k]) P.look.coul[k] = APC[k][rand() % APNC[k]];
+        if (APNC[k]) P.look.coul[k] = k == AP_BARBE ? 0 : APC[k][rand() % APNC[k]];      /* (la barbe : la couleur des cheveux) */
     }
 }
 /* comment l'avoir : « 600 pièces », « médaille Cordon bleu », « machine à coudre » */
@@ -79,7 +79,7 @@ static void grPageMaj(int retour) {
 }
 
 static const char *grCoulNom(int k) {
-    static const char *N[AP_N] = {"Couleur de peau", "Couleur de la bouche", "Couleur des yeux", "Couleur du nez", "Couleur des joues", "Couleur des cheveux", "Couleur du haut", "Couleur du bas", "Couleur des chaussures", "Couleur du chapeau", "Couleur de l'accessoire"};
+    static const char *N[AP_N] = {"Couleur de peau", "Couleur de la bouche", "Couleur des yeux", "Couleur du nez", "Couleur des joues", "Couleur des cheveux", "Couleur de la barbe", "Couleur du haut", "Couleur du bas", "Couleur des chaussures", "Couleur du chapeau", "Couleur de l'accessoire"};
     return N[k];
 }
 /* le héros en 3D dans le panneau de droite (x, y, w, h : sur la toile) */

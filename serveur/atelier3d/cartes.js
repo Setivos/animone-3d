@@ -386,7 +386,7 @@ PAGES.cartes = async z => {
     z.append(el('div', {class: 'outils'},
       el('button', {class: 'b gris petit', onclick: () => { const nl = {}; for (const k of HAB_PARTIES) { const cs = (AP.couleurs || {})[k] || ['#888888'], ps = (AP.pieces || []).filter(x => x.partie === k && !x.verrou);
         let pc = k === 'peau' ? '' : ps.length ? ps[Math.floor(Math.random() * ps.length)].id : '-'; if (HAB_AUCUN[k] && Math.random() < .5) pc = '-';
-        nl[k] = {piece: pc, coul: cs[Math.floor(Math.random() * cs.length)]}; } if (l.taille) nl.taille = l.taille; ecrireLook(nl); }}, '🎲 Au hasard'),
+        nl[k] = {piece: pc, coul: k === 'barbe' ? '' : cs[Math.floor(Math.random() * cs.length)]}; } if (l.taille) nl.taille = l.taille; ecrireLook(nl); }}, '🎲 Au hasard'),
       propre ? el('button', {class: 'b gris petit', onclick: () => { delete PNJ().habitants[cleHab(h)]; changer('pnj3d.json'); dessiner(); fiche(); }}, 'Tenue de départ') : '',
       el('a', {class: 'b gris petit', href: '#habitants/' + cleHab(h)}, 'Ouvrir dans Habitants')));
     return z;
