@@ -131,8 +131,40 @@ PAGES.mj = async z => {
       el('p', {class: 'aide'}, Object.entries(r.meteos).map(([k, v]) => k + ' : ' + v.meteo + ' (encore ' + Math.round(v.reste / 60) + ' min)').join(' · ') || 'Aucune météo forcée.')),
     el('div', {class: 'carte'}, el('h2', {}, 'Événement'), el('p', {}, r.evenement ? '🎉 En cours : ' + r.evenement.nom + ' — ' + r.evenement.texte : 'Pas d\'événement en ce moment.'),
       el('div', {class: 'outils'}, evt, carte2, min2, 'minutes', el('button', {class: 'b', onclick: () => faire({action: 'evenement', id: evt.value, carte: carte2.value, minutes: +min2.value})}, 'Lancer'),
-        el('button', {class: 'b gris', onclick: () => faire({action: 'evenement', arreter: 1})}, 'Arrêter l\'événement forcé'))));
+        el('button', {class: 'b gris', onclick: () => faire({action: 'evenement', arreter: 1})}, 'Arrêter l\'événement forcé'))),
+    mjLegendaire(r, faire), mjProgramme(r, faire));
 };
+/* le légendaire, tout de suite sur une carte (proposition 13 de steve) */
+function mjLegendaire(r, faire) {
+  const carte = el('input', {type: 'text', list: 'dl-cartes', placeholder: 'carte'}), min = el('input', {type: 'number', value: 60, style: 'width:6em'});
+  const lg = r.legendaire;
+  return el('div', {class: 'carte'}, el('h2', {}, '✨ Légendaire'),
+    el('p', {}, lg ? (lg.pris ? 'Celui de ce cycle (' + nomAnimone(lg.esp) + ') est déjà attrapé.' : nomAnimone(lg.esp) + ' rôde en ce moment : ' + (lg.zone || '?') + '.') : 'Le légendaire est éteint (Monde vivant).'),
+    el('div', {class: 'outils'}, carte, min, 'minutes', el('button', {class: 'b', onclick: () => faire({action: 'legendaire', carte: carte.value, minutes: +min.value})}, 'Le faire venir ici')));
+}
+/* le calendrier du Maître du jeu : une météo, un événement (une invasion…) ou le légendaire à une date et une heure */
+const MJ_ACTIONS = {evenement: '🎉 Événement', meteo: '⛅ Météo', legendaire: '✨ Légendaire'};
+function mjProgramme(r, faire) {
+  const quand = el('input', {type: 'datetime-local'}), act = el('select', {}, ...Object.entries(MJ_ACTIONS).map(([k, v]) => el('option', {value: k}, v)));
+  const evt = el('select', {}, ...r.evenements.map(e => el('option', {value: e.id}, e.nom || e.id))), met = el('select', {}, ...['beau', 'pluie', 'orage', 'neige', 'brume', 'vent'].map(m => el('option', {}, m)));
+  const carte = el('input', {type: 'text', list: 'dl-cartes', placeholder: 'carte'}), min = el('input', {type: 'number', value: 60, style: 'width:6em'}), nom = el('input', {type: 'text', placeholder: 'Nom (facultatif) : « Invasion de Noël »'});
+  const d = new Date(Date.now() + 3600e3); d.setMinutes(0, 0, 0);
+  quand.value = new Date(d - d.getTimezoneOffset() * 60e3).toISOString().slice(0, 16);
+  const vis = () => { evt.hidden = act.value !== 'evenement'; met.hidden = act.value !== 'meteo'; }; act.onchange = vis; vis();
+  const nomEvt = id => (r.evenements.find(e => e.id === id) || {}).nom || id;
+  const ligne = x => MJ_ACTIONS[x.faire.action] + (x.faire.action === 'evenement' ? ' ' + nomEvt(x.faire.id) : x.faire.action === 'meteo' ? ' ' + x.faire.meteo : '') +
+    ' sur ' + (x.faire.carte || '?') + ', ' + (x.faire.minutes || 30) + ' min' + (x.nom ? ' — « ' + x.nom + ' »' : '');
+  const t = el('table', {class: 't'});
+  for (const x of r.programme) t.append(el('tr', {}, el('td', {}, quandTxt(x.t)), el('td', {}, ligne(x)),
+    el('td', {}, el('button', {class: 'b gris petit', onclick: () => faire({action: 'deprogrammer', n: x.n})}, 'Retirer'))));
+  if (!r.programme.length) t.append(el('tr', {}, el('td', {class: 'aide'}, 'Rien de programmé.')));
+  return el('div', {class: 'carte'}, el('h2', {}, '📅 Programmer'),
+    el('p', {class: 'aide'}, 'Le serveur lance l\'action tout seul à l\'heure dite (même si l\'atelier est fermé). On la voit aussi dans le 📅 Calendrier.'),
+    el('div', {class: 'outils'}, quand, act, evt, met, carte, min, 'minutes'), el('div', {class: 'outils'}, nom,
+      el('button', {class: 'b', onclick: () => faire({action: 'programmer', quand: quand.value, nom: nom.value,
+        faire: {action: act.value, id: evt.value, meteo: met.value, carte: carte.value, minutes: +min.value}})}, 'Programmer')), t,
+    r.faits.length ? el('p', {class: 'aide'}, 'Déjà lancés : ' + r.faits.slice(0, 6).map(x => quandTxt(x.quand) + ' ' + ligne(x) + ' (' + x.bilan + ')').join(' · ')) : '');
+}
 
 // ---------------------------------------------------------------- les codes trésor (imprimés en QR code)
 PAGES.tresors = async z => {
@@ -153,6 +185,19 @@ PAGES.tresors = async z => {
     el('div', {class: 'carte'}, t),
     el('div', {class: 'carte'}, el('h2', {}, 'Créer ou modifier un trésor'), ...Object.keys(n).map(k => champ1({nom: 'Nom', code: 'Code (vide = tiré au sort)', indice: 'Indice', texte: 'Texte de la lettre', objets: 'Objets (objet:nombre, …)', argent: 'Argent', oeuf: 'Un œuf de…', max: 'Combien de joueurs au plus (0 = tous)', actif: 'Actif'}[k], f[k])),
       el('button', {class: 'b', onclick: async () => { try { const x = await dir('tresors', {action: 'creer', tresor: lire()}); dire('Trésor ' + (x.code || '') + ' enregistré.', true); onglet('tresors'); } catch (e) { dire(e.message, false); } }}, 'Enregistrer le trésor')));
+};
+
+// ---------------------------------------------------------------- les photos du village (album.h : le panneau du Village des Joueurs)
+PAGES.photos = async z => {
+  const r = await api('photos', {});
+  const g = el('div', {class: 'photos-grille'});
+  for (const x of r.photos) g.append(el('div', {class: 'carte photo-carte'},
+    el('img', {src: '/api/jeu/photo/' + x.n, alt: x.lieu, loading: 'lazy'}),
+    el('div', {}, el('b', {}, x.nom), ' · ', x.lieu, ' · ', x.jour, ' · ♥ ', String(x.aime)),
+    el('button', {class: 'b gris petit', onclick: async () => { if (confirm('Retirer cette photo du panneau du village ?')) { await api('photos', {retirer: x.n}); onglet('photos'); } }}, 'Retirer')));
+  z.append(el('h2', {class: 'titre'}, 'Photos du village'),
+    el('p', {class: 'aide'}, 'Les photos que les joueurs partagent depuis leur album (« A : partager au village »). Elles sont au panneau des photos du Village des Joueurs, avec leurs cœurs. Les 60 dernières sont gardées ; « Retirer » enlève une photo pour tout le monde.'),
+    r.photos.length ? g : el('p', {}, 'Aucune photo partagée pour l\'instant.'));
 };
 
 // ---------------------------------------------------------------- le tournoi scellé

@@ -1,0 +1,29 @@
+{
+  "_aide": "Le village qui grandit (proposition 10 de steve, 2026-12-21) : où chaque Grand Chantier de vivant.json se voit en 3D. Pendant le chantier, un échafaudage à la case « x », « y » de la carte (il monte avec l'avancement, on y parle pour apporter des choses). Une fois fini, la carte reçoit « fini » : des décors (« type », comme dans les cartes ; « angle » en degrés) ou un sol (« sol » : la lettre des cartes, p = pont, posé au niveau du sol ; « niv » : la hauteur, de 0 à 9). Une case de « fini » remplace le décor qui y était.",
+  "pont-riviere": {
+    "carte": "bourg-trefle", "x": 6, "y": 8,
+    "fini": [
+      {"sol": "p", "x": 7, "y": 9}, {"sol": "p", "x": 8, "y": 9}, {"sol": "p", "x": 9, "y": 9},
+      {"sol": "p", "x": 10, "y": 9}, {"sol": "p", "x": 11, "y": 9}, {"sol": "p", "x": 12, "y": 9},
+      {"type": "lanterne-pierre", "x": 6, "y": 10}, {"type": "lanterne-pierre", "x": 13, "y": 9}
+    ]
+  },
+  "jardin-partage": {
+    "carte": "village-joueurs", "x": 55, "y": 3,
+    "fini": [
+      {"type": "tournesols", "x": 52, "y": 1}, {"type": "tournesols", "x": 53, "y": 1}, {"type": "buisson-fleuri", "x": 54, "y": 1},
+      {"type": "buisson-fleuri", "x": 56, "y": 1}, {"type": "tournesols", "x": 57, "y": 1}, {"type": "tournesols", "x": 58, "y": 1},
+      {"type": "epouvantail", "x": 55, "y": 2}, {"type": "fleurs-jaunes", "x": 53, "y": 3}, {"type": "fleurs-roses", "x": 55, "y": 3},
+      {"type": "fleurs-jaunes", "x": 57, "y": 3}, {"type": "arbre-fruitier", "x": 52, "y": 4}, {"type": "fleurs-bleues", "x": 54, "y": 4},
+      {"type": "fleurs-bleues", "x": 56, "y": 4}, {"type": "arbre-fruitier", "x": 58, "y": 4}
+    ]
+  },
+  "grande-fete": {
+    "carte": "village-joueurs", "x": 31, "y": 3,
+    "fini": [
+      {"type": "feu-de-camp", "x": 31, "y": 3}, {"type": "tente", "x": 28, "y": 2, "angle": 20}, {"type": "tonneau", "x": 34, "y": 2},
+      {"type": "tonneau", "x": 34, "y": 4}, {"type": "caisse", "x": 33, "y": 5}, {"type": "lanterne-pierre", "x": 27, "y": 4},
+      {"type": "lanterne-pierre", "x": 35, "y": 1}, {"type": "citrouille-lanterne", "x": 29, "y": 5}
+    ]
+  }
+}

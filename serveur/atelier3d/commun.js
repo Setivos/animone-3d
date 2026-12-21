@@ -62,7 +62,7 @@ async function enregistrer() {
           OUVERTS[c].version = r.version; OUVERTS[c].change = false; }
     catch (e) { dire(c + ' : ' + e.message, false); majEtat(); return false; }
   }
-  majEtat(); dire('Enregistré sur le NAS. Les consoles le prendront au prochain lancement.', true);
+  majEtat(); dire('Enregistré en brouillon. Les joueurs le recevront quand vous publierez (bouton « Publier » en haut).', true); publierMaj();
   if (apresEnregistrer) apresEnregistrer();
   return true;
 }
@@ -103,13 +103,28 @@ PAGES.accueil = async z => {
   carte('quetes', 'Quêtes', IDX.quetes.length + ' quêtes');
   z.append(g);
 };
-PAGES.modeles = async z => { z.append(el('div', {class: 'carte'}, el('h2', {}, 'Modèles 3D'),
-  el('p', {}, 'L\'éditeur des modèles 3D est sur la page d\'admin du NAS (aperçu WebGL en direct).'), el('a', {class: 'b', href: '/admin#modeles'}, 'Ouvrir l\'éditeur des modèles 3D'))); };
+/* ---------------------------------------------------------------- un seul site (proposition 1 de steve, 2026-12-21) :
+   les pages de l'admin du NAS s'ouvrent ici, dans le même menu (admin.html?seul=1 : sans son en-tête ni ses onglets) */
+function pageAdmin(p) {
+  return async z => { $('page').className = 'pleine';
+    const f = el('iframe', {src: '/admin?seul=1#' + p, class: 'admin-dans', title: 'Admin du NAS'}); z.append(f); };
+}
+PAGES.modeles = pageAdmin('modeles');
+PAGES.publier = pageAdmin('publier');
+for (const p of ['etat', 'consoles', 'temps', 'studio', 'contenu', 'maj', 'journal', 'reglages']) PAGES['nas-' + p] = pageAdmin(p);
+/* le bouton « Publier » de l'en-tête : combien de changements attendent les joueurs */
+async function publierMaj() {
+  try { const r = await api('publication_nb'); const b = $('publier_bouton');
+    b.hidden = !r.actif || !r.attente; $('publier_nb').textContent = '(' + r.attente + ')'; } catch (e) {}
+}
+window.addEventListener('message', e => { if (e.origin === location.origin && e.data === 'publication') publierMaj(); });
 
 async function demarrer() {
   document.querySelectorAll('.nav button[data-o]').forEach(b => b.onclick = () => onglet(b.dataset.o));
   $('menu_bouton').onclick = () => $('nav').classList.toggle('ouvert');
   $('enregistrer').onclick = enregistrer;
+  $('publier_bouton').onclick = () => onglet('publier');
+  publierMaj(); setInterval(() => { if (!document.hidden) publierMaj(); }, 30000);
   $('nav_cherche').oninput = e => { const t = e.target.value.toLowerCase();
     document.querySelectorAll('.nav button[data-o]').forEach(b => { b.style.display = !t || b.textContent.toLowerCase().includes(t) ? '' : 'none'; }); };
   document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (aChanger().length || ficheChangee()) enregistrer(); } });
@@ -127,11 +142,18 @@ async function fenetreVersions(chemin, recharger) {
   const boite = el('div', {class: 'carte', style: 'max-width:560px;width:92%;max-height:80vh;overflow:auto'}, el('h2', {}, 'Versions de ' + chemin),
     el('p', {class: 'aide'}, 'Avant chaque enregistrement, l\'ancienne version est gardée (les 20 dernières).'));
   const t = el('table', {class: 't'});
+  const diff = el('div', {hidden: true}, el('h3', {}), el('pre', {style: 'max-height:40vh;overflow:auto;font-size:.8em;background:#fbf7f0;padding:.6em;border-radius:.4em'}));
   for (const v of h.versions) t.append(el('tr', {}, el('td', {}, new Date(v.t * 1000).toLocaleString('fr-FR')), el('td', {}, Math.round(v.taille / 1024) + ' Ko'),
-    el('td', {}, el('button', {class: 'b petit gris', onclick: async () => { if (!confirm('Remettre cette version ?')) return;
-      try { await api('atelier/restaurer', {chemin, id: v.id}); fond.remove(); dire('Version remise.', true); recharger(); } catch (e) { dire(e.message, false); } }}, 'Remettre'))));
+    el('td', {}, el('button', {class: 'b petit gris', onclick: async () => {      // ce qui a changé depuis cette version
+      try { const r = await api('atelier/version_texte', {chemin, id: v.id}); diff.hidden = false;
+        diff.firstChild.textContent = 'Du ' + new Date(v.t * 1000).toLocaleString('fr-FR') + ' à maintenant';
+        diff.lastChild.innerHTML = diffHTML(r.ancien, r.ici); diff.scrollIntoView({behavior: 'smooth'}); } catch (e) { dire(e.message, false); } }}, 'Différence'),
+      ' ', el('button', {class: 'b petit gris', onclick: async () => { if (!confirm('Remettre cette version ?')) return;
+      try { await api('atelier/restaurer', {chemin, id: v.id}); fond.remove(); dire('Version remise (en brouillon : à publier).', true); recharger(); } catch (e) { dire(e.message, false); } }}, 'Remettre'))));
   if (!h.versions.length) t.append(el('tr', {}, el('td', {class: 'aide'}, 'Pas encore d\'ancienne version.')));
-  boite.append(t, el('div', {class: 'outils'},
+  boite.append(t, diff, el('div', {class: 'outils'},
+    el('button', {class: 'b gris', onclick: async () => { if (!confirm('Remettre ' + chemin + ' comme il était hier soir ?')) return;
+      try { await api('atelier/hier', {chemin}); fond.remove(); dire('Revenu à hier (en brouillon : à publier).', true); recharger(); } catch (e) { dire(e.message, false); } }}, 'Revenir à hier'),
     el('button', {class: 'b gris', onclick: async () => { if (!confirm('Remettre ' + chemin + ' comme dans la Release installée ?')) return;
       try { await api('atelier/release', {chemin}); fond.remove(); dire('Remis comme dans la Release.', true); recharger(); } catch (e) { dire(e.message, false); } }}, 'Remettre comme dans la Release'),
     el('button', {class: 'b', onclick: () => fond.remove()}, 'Fermer')));

@@ -540,6 +540,38 @@ Les décors dessinés par le code (pas dans `decors3d.json`) et les objets posé
 barrière), tournées avec lui, et non plus contre toute la case. « Traversable » (Modèles 3D → Décors, ou par objet dans l'éditeur
 de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars le sont déjà.
 
+### Publier, aperçu, tableau de bord, assistant (demandes de steve, 2026-12-21)
+
+- **Brouillon puis « Publier »** : ce qu'on change dans l'atelier ou l'admin (une carte, un Animone, un meuble…) reste un
+  brouillon ; les joueurs ne le reçoivent qu'après **Publier** (bouton vert de l'atelier et page « Publier » de l'admin :
+  la liste des changements, leur différence, publier une sélection, annuler, l'historique des publications). Le NAS garde ce
+  que voient les joueurs dans `donnees/contenu-publie/` ; une Release publie d'elle-même les fichiers qu'elle apporte.
+  `ANIMONE3D_BROUILLON=0` revient à l'ancien fonctionnement (tout part tout de suite).
+- **Console d'aperçu** (admin → Consoles → Aperçu) : cette console reçoit le brouillon, pour l'essayer avant les autres.
+- **Versions** : chaque fichier a son historique avec la différence, « Revenir à hier ».
+- **Un seul site** : les pages de l'admin s'ouvrent dans le menu de l'atelier (groupe « Le NAS »), Ctrl+K cherche partout ;
+  pages plus rapides (gzip, ETag / 304, éditeurs 3D chargés à la demande).
+- **Tableau de bord en direct** (admin → État) : joueurs en ligne et où ils sont, plantages, images par seconde, changements en attente.
+- **Calendrier du Maître du jeu** (atelier → Maître du jeu, Calendrier) : programmer une météo, un événement ou le Légendaire
+  à une date et une heure ; le NAS les lance tout seul (`mj_programme_boucle`).
+- **Assistant de contenu** (atelier → Assistant) : une phrase (« une quête où il faut rapporter 3 baies à Mamie Rose ») →
+  une fiche JSON vérifiée (quête, objet, attaque, dresseur, habitant), avec une clé Claude (`donnees/assistant.json`) ou en
+  copiant le texte proposé dans n'importe quelle IA.
+- Essai : `python3 tools/test_admin_plus.py` (finit par « 0 erreur(s) »).
+
+### Photos du village, village qui grandit, Animone en liberté (demandes de steve, 2026-12-21)
+
+- **Photos du village** (`source/album.h`) : dans l'album, une photo en grand → « A : partager au village » (320 x 180, au NAS) ;
+  le **panneau des photos** du Village des Joueurs et l'onglet « Photos du village » de l'album (L / R) les montrent toutes,
+  avec des « j'aime ». NAS : `/api/jeu/photo_*`, `donnees/photos-village/` (les 60 dernières, 5 par heure et par joueur) ;
+  atelier → Photos du village pour en retirer une. Étape 44 du scénario `enligne`, étape 79 hors ligne.
+- **Le village qui grandit** (`contenu/chantiers3d.json`, vivant.h) : le Grand Chantier en cours se voit sur sa carte, un
+  échafaudage qui monte avec l'avancement (on y apporte ses objets avec A) ; fini, la carte change pour tout le monde : le pont
+  sur l'étang de Bourg-Trèfle, le jardin partagé et la fête au Village des Joueurs. Étape 79 du scénario.
+- **L'Animone en liberté** (`source/compagnon.h`) : quand on s'arrête 2,5 s, l'Animone qui suit part tout seul : il cueille
+  l'arbuste à baies le plus proche (une fois par jour, comme le joueur), il flaire la **cachette du jour** (un point brillant
+  caché par carte, que lui seul trouve) ou se promène ; il revient dès qu'on repart. Étape 80 du scénario.
+
 ### Éditeur des modèles 3D (page d'admin du NAS)
 
 Onglet **Modèles 3D** de `http://<nas>:8886/admin` : choisir un Animone, changer ses formes (forme, place, taille, rotation, couleur,

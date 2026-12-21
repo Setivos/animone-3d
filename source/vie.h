@@ -666,7 +666,8 @@ static int vieInteragir(void) {
 /* ---------------------------------------------------------------- chaque image */
 static void maisonCarte(void); static int maisonMaj(float dt); static void maisonDessiner3D(void); static void maisonDessiner2D(void);   /* maison.h */
 static void maisonSauver(cJSON *j); static void maisonCharger(cJSON *j);
-static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
+static void compagnonCarte(void);   /* compagnon.h */
+static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonCarte(); compagnonCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
 static int vieMaj(float dt) {
     if (V.mineT > 0) V.mineT -= dt;
     villageMaj(dt);

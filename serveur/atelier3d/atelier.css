@@ -132,3 +132,10 @@ ul.afaire { padding-left:1.2em; } ul.afaire li { margin:.3em 0; }
 @media (max-width:1000px) { .p2 .deux { grid-template-columns:1fr; } .p2 .liste { max-height:45vh; } }
 .voile { position:fixed; inset:0; background:#0006; z-index:30; display:flex; align-items:center; justify-content:center; }
 .fenetre { background:var(--carte); border-radius:.8em; padding:1.1em 1.3em; width:min(560px, 94vw); max-height:88vh; overflow:auto; } .fenetre.grande { width:min(1100px, 96vw); }
+
+/* les pages de l'admin du NAS dans l'atelier (commun.js, pageAdmin) */
+#page.pleine { margin:-1em; } .admin-dans { width:100%; height:calc(100vh - 60px); border:none; display:block; background:#fffaf0; }
+.b.vert { background:var(--vert, #3f9d5c); }
+.photos-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.photo-carte img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: auto; }
+.photo-carte div { margin: 6px 0; font-size: 14px; }

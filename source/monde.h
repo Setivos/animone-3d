@@ -44,6 +44,7 @@ static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheAc
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
+static int compagnonMaj(float dt); static const char *compagnonAnim(void); static void compagnonDessiner3D(void);   /* compagnon.h */
 static Mon duoMon; static int duoMonOn;     /* à deux sur la même console : l'Animone du joueur 2, hors de l'équipe (multi.h) */
 static void duoMaj(float dt); static void duoDessiner3D(void); static void duoDessiner2D(void);   /* multi.h */
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
@@ -289,7 +290,8 @@ static void mondeMaj(float dt) {
     duoMaj(dt);                      /* le joueur 2, à deux sur la même console (multi.h) */
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
         int t = vieSuiveur(); Modele *mo = &espece(P.equipe[t].esp)->modele;
-        lecteurJouer(&M.suivLect, mo, M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
+        const char *an = compagnonAnim();       /* en liberté (compagnon.h) */
+        lecteurJouer(&M.suivLect, mo, an ? an : M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
         lecteurAvancer(&M.suivLect, dt);
     }
     /* la trace pour l'Animone qui suit */
@@ -298,7 +300,8 @@ static void mondeMaj(float dt) {
         if (M.ntrace == 64) { memmove(M.trace, M.trace + 1, sizeof(V3) * 63); M.ntrace = 63; }
         M.trace[M.ntrace++] = p;
     }
-    if (M.ntrace > 12) {
+    if (compagnonMaj(dt)) {}            /* l'Animone en liberté quand on s'arrête (compagnon.h) */
+    else if (M.ntrace > 12) {
         V3 but = M.trace[M.ntrace - 12], d = vsub(but, M.suiv);
         if (vlen(d) > 0.02f) { M.suivAngle = angleVers(M.suivAngle, atan2f(d.x, d.z), clampf(dt * 10, 0, 1)); M.suivMarche += dt * 12; }
         M.suiv = vlerp(M.suiv, but, clampf(dt * 8, 0, 1));
@@ -350,7 +353,7 @@ static void mondeDessiner3D(void) {
     duoDessiner3D();
     histoireDessiner3D();
     tourDessiner3D();
-    vieDessiner3D();
+    vieDessiner3D(); compagnonDessiner3D();
     int t = vieSuiveur();
     if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;

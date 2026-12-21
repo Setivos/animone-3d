@@ -39,24 +39,25 @@ def servi(rel):
         and os.path.splitext(rel)[1].lower() in EXT_OK and rel != 'manifest.json'
 
 
-def fichiers():
-    """{chemin relatif: sha1}"""
+def fichiers(racine=None):
+    """{chemin relatif: sha1} du contenu (RACINE : le brouillon de l'admin ; PUBLIE : ce que voient les joueurs)."""
+    racine = racine or RACINE
     vus = {}
     with _verrou:
-        for d, sous, noms in os.walk(RACINE):
+        for d, sous, noms in os.walk(racine):
             sous[:] = [s for s in sous if not s.startswith(('.', '@', '#'))]      # @eaDir, #recycle, .git...
             for n in noms:
                 p = os.path.join(d, n)
-                rel = os.path.relpath(p, RACINE).replace(os.sep, '/')
+                rel = os.path.relpath(p, racine).replace(os.sep, '/')
                 if not servi(rel):
                     continue
                 try:
                     st = os.stat(p)
-                    c = _emp.get(rel)
+                    c = _emp.get((racine, rel))
                     if not c or c[0] != st.st_size or c[1] != st.st_mtime_ns:
                         with open(p, 'rb') as f:
                             c = (st.st_size, st.st_mtime_ns, hashlib.sha1(f.read()).hexdigest())
-                        _emp[rel] = c
+                        _emp[(racine, rel)] = c
                     vus[rel] = c[2]
                 except OSError:
                     pass
@@ -250,6 +251,10 @@ def maj_installer(force=False):
             fusionner_gardes(gardes)
         except Exception as e:                   # (jamais bloquant)
             journal('Fusion des fichiers gardés : %s' % e)
+        try:
+            publier_release(apres, avant)         # les joueurs reçoivent ce que la Release apporte (pas le brouillon)
+        except Exception as e:
+            journal('Publication de la Release : %s' % e)
         _maj['etat'] = ''
         journal('Mise à jour : %s installée (%d fichiers écrits, %d retirés, %d gardés)' % (d['tag'], ecrits, retires, len(gardes)))
         bilan = {'installee': d['n'], 'nouveau': True, 'ecrits': ecrits, 'retires': retires, 'gardes': gardes, 'relance': serveur_change}
@@ -494,6 +499,155 @@ def contenu_supprimer(rel):
     except OSError:
         raise MajErreur('Fichier introuvable.')
     journal('Admin : %s supprimé' % rel)
+
+
+# ---------------------------------------------------------------- le brouillon et la publication (demande de steve, 2026-12-21)
+# L'admin et l'atelier changent RACINE : c'est le brouillon. Les joueurs reçoivent une copie à part, PUBLIE
+# (donnees/contenu-publie/), qui ne change que quand on clique « Publier » (page d'admin → Publier). Une console marquée
+# « aperçu » (onglet Consoles) reçoit le brouillon, pour l'essayer avant de publier. Une Release installée publie
+# toute seule les fichiers qu'elle apporte (pas ceux qu'on a changés sur le NAS). ANIMONE3D_BROUILLON=0 : sans brouillon.
+BROUILLON = os.environ.get('ANIMONE3D_BROUILLON', '1') != '0'
+_pub_verrou = threading.Lock()
+
+
+def publie_dossier():
+    return os.path.join(DONNEES, 'contenu-publie')
+
+
+def _pub_fichier():
+    return os.path.join(DONNEES, 'publication.json')
+
+
+def publication_lire():
+    try:
+        with open(_pub_fichier(), encoding='utf-8') as f:
+            r = json.load(f)
+            return r if isinstance(r, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _pub_ecrire(r):
+    os.makedirs(DONNEES, exist_ok=True)
+    with open(_pub_fichier() + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(r, f, ensure_ascii=False)
+    os.replace(_pub_fichier() + '.tmp', _pub_fichier())
+
+
+def publie_init():
+    """Au démarrage : la première fois (ou si le dossier du contenu a changé), tout ce qui est là est publié."""
+    if not BROUILLON:
+        return
+    r = publication_lire(); pub = publie_dossier()
+    if os.path.isdir(pub) and r.get('racine') == RACINE:
+        return
+    with _pub_verrou:
+        tmp = pub + '.tmp'
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.copytree(RACINE, tmp, ignore=shutil.ignore_patterns('.*', '@*', '#*'))
+        shutil.rmtree(pub, ignore_errors=True)
+        os.replace(tmp, pub)
+        r = {'racine': RACINE, 'historique': r.get('historique', []) if r.get('racine') == RACINE else []}
+        _pub_ecrire(r)
+    journal('Publication : tout le contenu est publié (première fois)')
+
+
+def console_apercu(ip):
+    """Cette console voit-elle le brouillon (onglet Consoles → « aperçu ») ?"""
+    with _cons_verrou:
+        return any(c.get('apercu') for c in _consoles.values() if c.get('ip') == ip)
+
+
+def racine_joueur(ip):
+    """Le contenu qu'un jeu reçoit : le publié, ou le brouillon pour une console d'aperçu."""
+    return publie_dossier() if BROUILLON and not console_apercu(ip) and os.path.isdir(publie_dossier()) else RACINE
+
+
+def brouillon_diff():
+    """Ce qui attend d'être publié : [{chemin, etat (ajoute, change, retire), taille, date}]."""
+    if not BROUILLON or not os.path.isdir(publie_dossier()):
+        return []
+    b, p = fichiers(RACINE), fichiers(publie_dossier()); l = []
+    for rel in sorted(set(b) | set(p)):
+        if b.get(rel) == p.get(rel):
+            continue
+        etat = 'ajoute' if rel not in p else 'retire' if rel not in b else 'change'
+        try:
+            st = os.stat(os.path.join(RACINE if etat != 'retire' else publie_dossier(), *rel.split('/')))
+            l.append({'chemin': rel, 'etat': etat, 'taille': st.st_size, 'date': int(st.st_mtime)})
+        except OSError:
+            pass
+    return l
+
+
+def _copier(src_racine, dst_racine, rel):
+    src, dst = os.path.join(src_racine, *rel.split('/')), os.path.join(dst_racine, *rel.split('/'))
+    if os.path.exists(src):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst + '.tmp'); os.replace(dst + '.tmp', dst)
+    else:
+        try:
+            os.remove(dst)
+        except OSError:
+            pass
+
+
+def publier(chemins=None, note='', qui='admin'):
+    """Publie le brouillon (tout, ou seulement ces chemins) : les joueurs le reçoivent à leur prochain lancement."""
+    if not BROUILLON:
+        raise MajErreur('Le brouillon est coupé sur ce serveur (ANIMONE3D_BROUILLON=0) : tout est déjà publié.')
+    diff = brouillon_diff(); voulu = set(chemins) if chemins else None
+    faits = [d for d in diff if voulu is None or d['chemin'] in voulu]
+    if not faits:
+        return {'ok': 1, 'publies': 0}
+    with _pub_verrou:
+        for d in faits:
+            _copier(RACINE, publie_dossier(), d['chemin'])
+        r = publication_lire()
+        h = r.setdefault('historique', [])
+        h.insert(0, {'t': int(time.time()), 'n': len(faits), 'qui': qui, 'note': str(note or '')[:200],
+                     'chemins': [d['chemin'] + ('' if d['etat'] == 'change' else ' (%s)' % ('nouveau' if d['etat'] == 'ajoute' else 'retiré')) for d in faits[:60]]})
+        del h[50:]
+        _pub_ecrire(r)
+    journal('Publication (%s) : %d fichier(s)%s' % (qui, len(faits), ' — ' + note if note else ''))
+    return {'ok': 1, 'publies': len(faits)}
+
+
+def brouillon_annuler(chemins):
+    """Oublie ces changements du brouillon : le fichier redevient celui des joueurs (l'ancien brouillon va dans l'historique)."""
+    if not BROUILLON:
+        raise MajErreur('Le brouillon est coupé sur ce serveur.')
+    voulu = set(chemins or []); faits = 0
+    with _pub_verrou:
+        for d in brouillon_diff():
+            rel = d['chemin']
+            if rel not in voulu:
+                continue
+            p = os.path.join(RACINE, *rel.split('/'))
+            if rel.endswith('.json') and os.path.exists(p):         # on garde le brouillon, au cas où
+                h = _histo_dossier(rel); os.makedirs(h, exist_ok=True)
+                shutil.copyfile(p, os.path.join(h, '%d.json' % int(time.time() * 1000)))
+            _copier(publie_dossier(), RACINE, rel); faits += 1
+    journal('Publication : %d changement(s) du brouillon annulé(s)' % faits)
+    return {'ok': 1, 'annules': faits}
+
+
+def publier_release(apres, avant):
+    """Après une Release installée : on publie ce qu'elle apporte, sauf les fichiers changés sur le NAS (le brouillon)."""
+    if not BROUILLON or not os.path.isdir(publie_dossier()):
+        return 0
+    b = fichiers(RACINE); l = []
+    for d in brouillon_diff():
+        rel = d['chemin']; k = 'contenu/' + rel
+        if (k in apres and b.get(rel) == apres[k]) or (rel not in b and k in avant and k not in apres):
+            l.append(rel)
+    return publier(l, note='Release', qui='Release')['publies'] if l else 0
+
+
+def publication_vue():
+    r = publication_lire()
+    return {'actif': BROUILLON, 'attente': brouillon_diff(), 'historique': r.get('historique', [])[:30],
+            'apercu': sorted({c.get('console', '') + ' (' + c.get('ip', '') + ')' for c in _consoles.values() if c.get('apercu')})}
 
 
 # ---------------------------------------------------------------- l'éditeur des modèles 3D (page d'admin → Modèles 3D)
@@ -1570,6 +1724,169 @@ def atelier_import2d(quoi, d):
     return {'ok': 1, 'id': pid, 'nom': nom, 'bilan': bilan}
 
 
+# ---------------------------------------------------------------- l'assistant de contenu (proposition 15 de steve, 2026-12-21)
+# On décrit une quête, un dresseur, un habitant, un objet ou une attaque en une phrase ; l'assistant prépare la fiche JSON
+# (avec deux exemples du contenu et les listes d'ids valables), l'atelier la montre, on la corrige puis « Ajouter » l'écrit
+# en brouillon. Avec une clé API Claude (réglée dans l'atelier, gardée sur le NAS dans donnees/assistant.json), le NAS
+# demande à Claude ; sans clé, l'atelier donne le texte à coller dans n'importe quelle IA, puis on colle sa réponse.
+ASSISTANT_MODELE = 'claude-opus-5-5'
+ASSISTANT_SORTES = {
+    'quete': ('quetes.json', 'quetes', 'une quête du jeu (objectif, étapes avec drapeaux et cartes, récompenses)'),
+    'objet': ('objets.json', 'objets', 'un objet du jeu (type, prix, effet, description)'),
+    'attaque': ('attaques.json', None, 'une attaque d\'Animone (type, puissance, précision, effet visuel « anim »)'),
+    'dresseur': ('cartes/route-1.json', 'habitants', 'un dresseur posé sur une carte (« dresseur »: true, répliques, équipe « animone:niveau, … », argent, phrases de défaite)'),
+    'habitant': ('cartes/bourg-trefle.json', 'habitants', 'un habitant qui parle (nom, couleurs, répliques ; sans combat)'),
+}
+
+
+def _assistant_cfg():
+    try:
+        with open(os.path.join(DONNEES, 'assistant.json'), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _assistant_exemples(sorte):
+    fichier, cle, _ = ASSISTANT_SORTES[sorte]
+    j = _lj(fichier, [])
+    l = (j.get(cle) if isinstance(j, dict) else j) or []
+    if sorte == 'dresseur':
+        l = [h for h in l if isinstance(h, dict) and h.get('dresseur')]
+    elif sorte == 'habitant':
+        l = [h for h in l if isinstance(h, dict) and not h.get('dresseur') and h.get('texte')]
+    return [x for x in l if isinstance(x, dict)][1:3] or l[:2]
+
+
+def assistant_prompt(sorte, demande):
+    if sorte not in ASSISTANT_SORTES:
+        raise MajErreur('Sorte inconnue.')
+    demande = str(demande or '').strip()[:1500]
+    if not demande:
+        raise MajErreur('Décrivez en une phrase ce que vous voulez.')
+    idx = atelier_index()
+    ids = lambda k, n=600: ', '.join(str(x.get('id', x) if isinstance(x, dict) else x) for x in (idx.get(k) or [])[:n])
+    ex = '\n'.join(json.dumps(x, ensure_ascii=False) for x in _assistant_exemples(sorte))
+    return ('Tu aides à écrire le contenu d\'Animone 3D, un jeu de créatures (les Animones) pour enfants, en français. '
+            'Écris %s, au même format JSON que ces exemples du jeu :\n%s\n\n'
+            'Ids valables (n\'en invente pas d\'autres) :\n- Animones : %s\n- objets : %s\n- attaques : %s\n- cartes : %s\n- types : %s\n\n'
+            'Ce que veut l\'auteur : %s\n\n'
+            'Réponds par un seul objet JSON (sans texte autour, sans ```), avec un « id » nouveau en minuscules et tirets '
+            '(sauf pour un habitant ou un dresseur : pas d\'id, le jeu le donne). Textes courts, gentils, en français.') % (
+        ASSISTANT_SORTES[sorte][2], ex, ids('animones'), ids('objets'), ids('attaques'), ids('cartes'), ids('types'), demande)
+
+
+def _json_de(texte):
+    """Le premier objet JSON d'une réponse (avec ou sans ``` autour)."""
+    t = str(texte or '')
+    a = t.find('{')
+    while a >= 0:
+        try:
+            o, _ = json.JSONDecoder().raw_decode(t[a:])
+            if isinstance(o, dict):
+                return o
+        except ValueError:
+            pass
+        a = t.find('{', a + 1)
+    raise MajErreur('La réponse ne contient pas d\'objet JSON.')
+
+
+def assistant_verifier(sorte, fiche):
+    """Ce qui cloche dans une fiche : des ids inconnus, un id déjà pris."""
+    idx = atelier_index(); soucis = []
+    connus = {k: {str(x.get('id', x) if isinstance(x, dict) else x) for x in (idx.get(k) or [])} for k in ('animones', 'objets', 'attaques', 'cartes')}
+    fichier, cle, _ = ASSISTANT_SORTES[sorte]
+    if sorte in ('quete', 'objet', 'attaque'):
+        if not re.fullmatch(r'[a-z0-9-]{2,40}', str(fiche.get('id', ''))):
+            soucis.append('Il faut un « id » en minuscules et tirets.')
+        j = _lj(fichier, []); l = (j.get(cle) if isinstance(j, dict) else j) or []
+        if any(isinstance(x, dict) and x.get('id') == fiche.get('id') for x in l):
+            soucis.append('L\'id « %s » existe déjà.' % fiche.get('id'))
+    def voir(v, k=None):
+        if isinstance(v, dict):
+            for kk, vv in v.items():
+                voir(vv, kk)
+        elif isinstance(v, list):
+            for vv in v:
+                voir(vv, k)
+        elif isinstance(v, str) and k in ('carte',) and v not in connus['cartes']:
+            soucis.append('Carte inconnue : %s' % v)
+        elif isinstance(v, str) and k in ('objet', 'recompenseObjet') and v not in connus['objets']:
+            soucis.append('Objet inconnu : %s' % v)
+    voir(fiche)
+    eq = fiche.get('equipe')
+    if isinstance(eq, str):
+        for m in eq.split(','):
+            a = m.split(':')[0].strip()
+            if a and a not in connus['animones']:
+                soucis.append('Animone inconnu dans l\'équipe : %s' % a)
+    return soucis
+
+
+def assistant_api(d):
+    act = d.get('action', 'etat'); cfg = _assistant_cfg()
+    if act == 'etat':
+        return {'cle': bool(cfg.get('cle')), 'modele': cfg.get('modele') or ASSISTANT_MODELE,
+                'sortes': {k: v[2] for k, v in ASSISTANT_SORTES.items()}}
+    if act == 'cle':                      # la clé API (gardée sur le NAS, jamais renvoyée)
+        cfg['cle'] = str(d.get('cle', '')).strip()[:300]
+        os.makedirs(DONNEES, exist_ok=True)
+        with open(os.path.join(DONNEES, 'assistant.json') + '.tmp', 'w', encoding='utf-8') as f:
+            json.dump(cfg, f)
+        os.replace(os.path.join(DONNEES, 'assistant.json') + '.tmp', os.path.join(DONNEES, 'assistant.json'))
+        journal('Assistant : clé API %s' % ('enregistrée' if cfg['cle'] else 'effacée'))
+        return {'ok': 1, 'cle': bool(cfg['cle'])}
+    sorte = d.get('sorte')
+    if act == 'prompt':
+        return {'prompt': assistant_prompt(sorte, d.get('demande'))}
+    if act == 'lire':                     # la réponse d'une IA, collée à la main
+        f = _json_de(d.get('texte'))
+        return {'fiche': f, 'soucis': assistant_verifier(sorte, f)}
+    if act == 'generer':
+        if not cfg.get('cle'):
+            raise MajErreur('Pas de clé API : copiez le texte dans une IA, ou réglez la clé plus bas.')
+        corps = {'model': cfg.get('modele') or ASSISTANT_MODELE, 'max_tokens': 16000, 'output_config': {'effort': 'low'},
+                 'messages': [{'role': 'user', 'content': assistant_prompt(sorte, d.get('demande'))}]}
+        req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=json.dumps(corps).encode('utf-8'), method='POST',
+                                     headers={'content-type': 'application/json', 'x-api-key': cfg['cle'], 'anthropic-version': '2026-10-21'})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                rep = json.loads(r.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            try:
+                msg = json.loads(e.read().decode('utf-8')).get('error', {}).get('message', '')
+            except ValueError:
+                msg = ''
+            raise MajErreur('L\'API a répondu %d%s' % (e.code, ' : ' + msg if msg else ''))
+        except OSError as e:
+            raise MajErreur('Pas de réponse de l\'API (%s). Le NAS a-t-il accès à Internet ?' % e)
+        if rep.get('stop_reason') == 'refusal':
+            raise MajErreur('L\'IA a refusé cette demande : reformulez-la.')
+        texte = ''.join(b.get('text', '') for b in rep.get('content', []) if b.get('type') == 'text')
+        f = _json_de(texte)
+        return {'fiche': f, 'soucis': assistant_verifier(sorte, f)}
+    if act == 'ajouter':                  # la fiche va dans son fichier (en brouillon : à publier)
+        f = d.get('fiche')
+        if not isinstance(f, dict):
+            raise MajErreur('Fiche vide.')
+        fichier, cle, _ = ASSISTANT_SORTES[sorte]
+        if sorte in ('dresseur', 'habitant'):
+            fichier = 'cartes/%s.json' % re.sub(r'[^a-z0-9-]', '', str(d.get('carte', '')))
+            if not os.path.exists(os.path.join(RACINE, *fichier.split('/'))):
+                raise MajErreur('Choisissez la carte où le poser.')
+            f['x'] = float(_nombre(d.get('x'), 0, 200, 5)); f['y'] = float(_nombre(d.get('y'), 0, 200, 5))
+        lu = atelier_lire(fichier); j = lu['donnees']
+        l = j.setdefault(cle, []) if cle else j
+        if sorte in ('dresseur', 'habitant'):
+            f['id'] = max([h.get('id', 0) for h in l if isinstance(h, dict) and isinstance(h.get('id'), int)] + [0]) + 1
+        elif any(isinstance(x, dict) and x.get('id') == f.get('id') for x in l):
+            raise MajErreur('L\'id « %s » existe déjà.' % f.get('id'))
+        l.append(f)
+        atelier_ecrire(fichier, j, lu['version'], 'assistant : %s' % (f.get('nom') or f.get('id')))
+        return {'ok': 1, 'fichier': fichier}
+    raise MajErreur('introuvable')
+
+
 def atelier_api(quoi, d):
     if quoi.startswith('fiches/'):  # les pages reprises d'Animone 2D (fiches*.js)
         with _jeu_verrou:
@@ -1586,6 +1903,26 @@ def atelier_api(quoi, d):
         return atelier_historique(d.get('chemin'))
     if quoi == 'restaurer':
         return atelier_restaurer(d.get('chemin'), d.get('id'))
+    if quoi == 'version_texte':    # le texte d'une ancienne version et celui d'aujourd'hui (fenêtre Versions : « Différence »)
+        rel, p = chemin_contenu(d.get('chemin')); vid = str(d.get('id', ''))
+        if not re.fullmatch(r'\d{10,16}', vid):
+            raise MajErreur('Version inconnue.')
+        try:
+            ancien = open(os.path.join(_histo_dossier(rel), vid + '.json'), encoding='utf-8').read()
+        except OSError:
+            raise MajErreur('Version introuvable.')
+        try:
+            ici = open(p, encoding='utf-8').read()
+        except OSError:
+            ici = ''
+        return {'ancien': ancien, 'ici': ici}
+    if quoi == 'hier':             # « Revenir à hier » : la dernière version d'avant aujourd'hui (0 h)
+        rel, _ = chemin_contenu(d.get('chemin'))
+        minuit = time.mktime(datetime.date.today().timetuple())
+        l = [v for v in atelier_historique(rel)['versions'] if v['t'] < minuit]
+        if not l:
+            raise MajErreur('Pas de version d\'avant aujourd\'hui pour ce fichier.')
+        return atelier_restaurer(rel, l[0]['id'])
     if quoi == 'release':          # « remettre comme dans la Release »
         contenu_restaurer(d.get('chemin')); return {'ok': 1}
     if quoi == 'habitants':        # la page Habitants : leur apparence (pnj3d.json)
@@ -1606,6 +1943,8 @@ def atelier_api(quoi, d):
         return atelier_historiques()
     if quoi == 'sons':             # musiques, bruitages et cris de l'atelier
         return atelier_sons(d)
+    if quoi == 'assistant':        # l'assistant de contenu (une phrase -> une fiche JSON)
+        return assistant_api(d)
     raise MajErreur('introuvable')
 
 
@@ -2042,6 +2381,29 @@ def animone_nouveau(d):
     return {'ok': 1, 'id': i}
 
 
+def tableau_direct():
+    """Le tableau de bord vivant (proposition 6 de steve) : qui joue en ce moment et où, les plantages du jour, les images
+    par seconde des consoles (bilans de santé des 5 dernières minutes), les parties."""
+    maintenant = int(time.time()); minuit = time.mktime(datetime.date.today().timetuple())
+    with _jeu_verrou:
+        joueurs = [{'nom': v.get('nom', ''), 'carte': v.get('carte', ''), 'lieu': v.get('lieu', ''), 'titre': v.get('titre', ''), 'suit': v.get('suit', '')}
+                   for v in _presence.values() if maintenant - v.get('t', 0) <= PRESENCE_DUREE]
+        st = sante_etat()
+        plantages = [p for p in st.get('plantages', []) if p.get('t', 0) >= minuit]
+        fps = []
+        for app, a in st.get('appareils', {}).items():
+            b = (a.get('bilans') or [])[-1:] or [{}]
+            if maintenant - a.get('vu', 0) < 3600 and b[0].get('fps'):
+                fps.append({'appareil': app, 'plateforme': a.get('plateforme', '?'), 'joueur': a.get('joueur', ''), 'fps': b[0].get('fps'), 'fpsLent': b[0].get('fpsLent', 0), 'carte': b[0].get('carte', ''), 'vu': a.get('vu', 0)})
+    try:
+        nparties = len([f for f in os.listdir(PARTIES) if f.endswith('.json')])
+    except OSError:
+        nparties = 0
+    return {'joueurs': sorted(joueurs, key=lambda j: j['nom']), 'plantages': len(plantages),
+            'dernier_plantage': (plantages[-1].get('plateforme', '') + ', ' + time.strftime('%H:%M', time.localtime(plantages[-1]['t']))) if plantages else '',
+            'fps': sorted(fps, key=lambda f: -f['vu']), 'parties': nparties}
+
+
 def admin_etat():
     r = maj_reglages(); fs = contenu_liste()
     compte = collections.Counter(f['etat'] for f in fs)
@@ -2054,7 +2416,8 @@ def admin_etat():
             'derniere': _maj['derniere'], 'verifie': _maj['verifie'], 'etat': _maj['etat'], 'erreur': _maj['erreur'],
             'date': r.get('date', 0), 'fichiers': len(fs), 'octets': sum(f['taille'] for f in fs), 'etats': compte,
             'racine': RACINE, 'port': PORT, 'release_zip': os.path.exists(RELEASE_ZIP),
-            'consoles': sorted(_consoles.values(), key=lambda c: -c.get('vu', 0)),
+            'consoles': sorted(({**c, 'cle': k} for k, c in _consoles.items()), key=lambda c: -c.get('vu', 0)),
+            'attente': len(brouillon_diff()), 'brouillon': BROUILLON, 'direct': tableau_direct(),
             'journal': [{'t': t, 'm': m} for t, m in list(_journal)[-80:]][::-1]}
 
 
@@ -2293,6 +2656,9 @@ def jeu_api(quoi, d):
         if quoi in ('couleur_baptiser', 'couleur_liste'):
             pid, p = _session(d)
             return _couleurs_api(quoi, d, pid, p)
+        if quoi in ('photo_partager', 'photo_liste', 'photo_aimer'):
+            pid, p = _session(d)
+            return _photos_api(quoi, d, pid, p)
         if quoi in ('concours_score', 'concours_classement'):
             pid, p = _session(d)
             return _concours_api(quoi, d, pid, p)
@@ -2501,6 +2867,106 @@ def _concours_api(quoi, d, pid, p):
         q['reclame'].setdefault(cid, []).append(pid)
         concours_ecrire(q)
     return {'classement': classement, 'prix': prix, 'semaine': q['semaine']}
+
+
+# Les photos du village (album.h, proposition 9 de steve 2026-12-21) : un joueur partage une photo de son album (BMP 320 x 180) ;
+# le panneau des photos du Village des Joueurs les montre toutes, avec des cœurs. donnees/photos-village/ : <n>.bmp et photos.json
+# ({'n', 'liste': [{n, pid, nom, lieu, jour, t, aime: [pid…]}]}), les 60 dernières. L'admin peut en retirer une (/api/admin/photos).
+PHOTOS_MAX = 60
+_photos_verrou = threading.Lock()
+
+
+def photos_dossier():
+    return os.path.join(DONNEES, 'photos-village')
+
+
+def photos_lire():
+    try:
+        with open(os.path.join(photos_dossier(), 'photos.json'), encoding='utf-8') as f:
+            q = json.load(f)
+    except (OSError, ValueError):
+        q = {}
+    if not isinstance(q.get('liste'), list):
+        q['liste'] = []
+    q.setdefault('n', 0)
+    return q
+
+
+def photos_ecrire(q):
+    os.makedirs(photos_dossier(), exist_ok=True)
+    c = os.path.join(photos_dossier(), 'photos.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(q, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def photo_bmp_ok(b):
+    """Une vraie image BMP, petite (au plus 640 x 360)."""
+    if len(b) < 54 or b[:2] != b'BM':
+        return False
+    w, h = int.from_bytes(b[18:22], 'little', signed=True), abs(int.from_bytes(b[22:26], 'little', signed=True))
+    return 0 < w <= 640 and 0 < h <= 360
+
+
+def photo_fichier(n):
+    f = os.path.join(photos_dossier(), '%d.bmp' % int(n))
+    return f if os.path.exists(f) else None
+
+
+def photo_retirer(q, n):
+    q['liste'] = [x for x in q['liste'] if x.get('n') != n]
+    try:
+        os.remove(os.path.join(photos_dossier(), '%d.bmp' % n))
+    except OSError:
+        pass
+
+
+def _photos_api(quoi, d, pid, p):
+    with _photos_verrou:
+        q = photos_lire()
+        if quoi == 'photo_partager':
+            try:
+                b = base64.b64decode(str(d.get('image', '')), validate=True)
+            except ValueError:
+                raise JeuErreur("Cette photo n'est pas lisible.")
+            if not photo_bmp_ok(b):
+                raise JeuErreur("Cette photo n'est pas lisible.")
+            if sum(1 for x in q['liste'] if x.get('pid') == pid and time.time() - x.get('t', 0) < 3600) >= 5:
+                raise JeuErreur('Cinq photos par heure au plus : reviens un peu plus tard !')
+            q['n'] += 1; n = q['n']
+            os.makedirs(photos_dossier(), exist_ok=True)
+            with open(os.path.join(photos_dossier(), '%d.bmp' % n), 'wb') as f:
+                f.write(b)
+            q['liste'].append({'n': n, 'pid': pid, 'nom': p.get('nom', '?'), 'lieu': str(d.get('lieu', ''))[:47],
+                               'jour': str(d.get('jour', ''))[:11], 't': int(time.time()), 'aime': []})
+            while len(q['liste']) > PHOTOS_MAX:
+                photo_retirer(q, q['liste'][0]['n'])
+            photos_ecrire(q)
+            return {'ok': 1, 'n': n}
+        if quoi == 'photo_aimer':
+            n = int(_nombre(d.get('photo'), 0, 1e9))
+            x = next((x for x in q['liste'] if x.get('n') == n), None)
+            if not x:
+                raise JeuErreur("Cette photo n'est plus au panneau.")
+            if pid in x['aime']:
+                x['aime'].remove(pid)
+            else:
+                x['aime'].append(pid)
+            photos_ecrire(q)
+            return {'aime': len(x['aime']), 'moi': int(pid in x['aime'])}
+        return {'photos': [{'n': x['n'], 'nom': x.get('nom', '?'), 'lieu': x.get('lieu', ''), 'jour': x.get('jour', ''),
+                            'aime': len(x.get('aime', [])), 'moi': int(pid in x.get('aime', []))} for x in reversed(q['liste'])]}
+
+
+def photos_admin(d):
+    """L'admin : la liste des photos partagées ; {"retirer": n} en retire une."""
+    with _photos_verrou:
+        q = photos_lire()
+        if d.get('retirer') is not None:
+            photo_retirer(q, int(_nombre(d.get('retirer'), 0, 1e9)))
+            photos_ecrire(q)
+        return {'photos': [{'n': x['n'], 'nom': x.get('nom', '?'), 'lieu': x.get('lieu', ''), 'jour': x.get('jour', ''),
+                            'aime': len(x.get('aime', []))} for x in reversed(q['liste'])]}
 
 
 # Le raid du week-end (source/raid.h, comme Animone 2D) : un Animone géant (contenu raid.json) dont les PV sont partagés
@@ -3074,6 +3540,13 @@ def chantier_courant():
     return None, None
 
 
+def chantier_avance(ch, cst):
+    tot = don = 0
+    for k, n in (ch.get('besoins') or {}).items():
+        n = _borne(n, 1, 10 ** 7, 1); tot += n; don += min(n, int(cst['donne'].get(k, 0)))
+    return int(100 * don / tot) if tot else 0
+
+
 # --- le Légendaire errant : un seul pour tous ; il change de zone toutes les N minutes ; le premier qui l'attrape entre au Panthéon
 def _leg_region(carte):
     m = _contenu_json('monde.json')
@@ -3099,7 +3572,8 @@ def legendaire_maj(forcer_depart=False):
         lg.update(cycle=n, esp=str(x['esp']), niveau=_borne(x.get('niveau'), 1, 100, 45), indice=str(x.get('indice', '')),
                   zone=random.choice(zones), prochain=0, debut=now, vu=None, pris=None)
         change = True
-    if not lg.get('pris') and (forcer_depart or now >= lg.get('prochain', 0) or lg.get('zone') not in zones):
+    force = lg.get('force') == lg.get('zone') and now < lg.get('prochain', 0)     # posé par le Maître du jeu sur une carte hors de la liste
+    if not lg.get('pris') and (forcer_depart or now >= lg.get('prochain', 0) or (lg.get('zone') not in zones and not force)):
         lg['zone'] = random.choice([z for z in zones if z != lg.get('zone')] or zones)
         lg['prochain'] = now + _borne(cfg.get('minutes'), 5, 1440, 60) * 60
         change = True
@@ -3145,6 +3619,9 @@ def vivant_vue(pid, carte):
     fin = [k for k, v in vivant_etat()['chantiers'].items() if v.get('fini')]
     if fin:
         r['chFinis'] = fin
+    ch, cst = chantier_courant()            # le chantier en cours, vu en 3D (contenu/chantiers3d.json : son échafaudage monte)
+    if ch:
+        r['chantier'] = {'id': ch['id'], 'nom': str(ch.get('nom', 'Grand Chantier'))[:40], 'avance': chantier_avance(ch, cst)}
     lg = legendaire_vue(carte)
     if lg:
         r['leg'] = lg
@@ -4456,6 +4933,35 @@ def _en_ligne():
     return {k: v for k, v in list(_presence.items()) if v.get('t', 0) > t}
 
 
+def mj_programme_maj():
+    """Lance les actions du calendrier du Maître du jeu dont l'heure est venue (appelé toutes les 30 s)."""
+    with _jeu_verrou:
+        st = vivant_etat(); now = time.time()
+        dus = [x for x in st.get('programme', []) if x.get('t', 0) <= now]
+        if not dus:
+            return 0
+        st['programme'] = [x for x in st.get('programme', []) if x.get('t', 0) > now]
+        vivant_ecrire()
+    for x in dus:
+        try:
+            atelier_direct(dict(x['faire'], quoi='mj')); ok = 'fait'
+        except Exception as e:      # noqa: BLE001
+            ok = 'raté : %s' % e
+        with _jeu_verrou:
+            st = vivant_etat(); st['programmeFaits'] = ([dict(x, quand=int(time.time()), bilan=ok)] + st.get('programmeFaits', []))[:30]; vivant_ecrire()
+        journal('Maître du jeu (programmé) : %s %s — %s' % (x['faire'].get('action'), x['faire'].get('carte', ''), ok))
+    return len(dus)
+
+
+def mj_programme_boucle():
+    while True:
+        time.sleep(30)
+        try:
+            mj_programme_maj()
+        except Exception as e:      # noqa: BLE001
+            journal('Maître du jeu (programmé) : %r' % e)
+
+
 def atelier_direct(d):
     """Les parties, le Maître du jeu (météo, événement), les codes trésor et le tournoi scellé (comme l'atelier d'Animone 2D)."""
     q = d.get('quoi')
@@ -4525,6 +5031,34 @@ def atelier_direct(d):
                 else:
                     st['meteo'][carte] = {'meteo': str(d['meteo'])[:15], 'fin': time.time() + 60 * _nombre(d.get('minutes'), 1, 1440, 30)}
                 vivant_ecrire()
+            elif act == 'legendaire':                 # le légendaire se montre tout de suite sur cette carte (proposition 13)
+                carte = str(d.get('carte', ''))[:48]
+                if not carte:
+                    raise MajErreur('Choisissez une carte.')
+                lg, _ = legendaire_maj()
+                if not lg:
+                    raise MajErreur('Le légendaire est éteint ou sans liste (Monde vivant).')
+                if lg.get('pris'):
+                    raise MajErreur('Le légendaire de ce cycle est déjà attrapé.')
+                lg['zone'] = lg['force'] = carte; lg['prochain'] = time.time() + 60 * _nombre(d.get('minutes'), 1, 1440, 60)
+                vivant_ecrire()
+            elif act == 'programmer':                 # le calendrier du Maître du jeu : une action à une date (proposition 13)
+                f = d.get('faire') or {}
+                if f.get('action') not in ('meteo', 'evenement', 'legendaire'):
+                    raise MajErreur('Action inconnue.')
+                try:
+                    t = time.mktime(time.strptime(str(d.get('quand', ''))[:16], '%Y-%m-%dT%H:%M'))
+                except ValueError:
+                    raise MajErreur('Choisissez une date et une heure.')
+                if t < time.time() - 60:
+                    raise MajErreur('Cette date est déjà passée.')
+                garde = {k: (str(v)[:48] if isinstance(v, str) else v) for k, v in f.items() if k in ('action', 'carte', 'meteo', 'minutes', 'id')}
+                st.setdefault('programme', []).append({'n': secrets.token_hex(4), 't': int(t), 'faire': garde, 'nom': str(d.get('nom', ''))[:60]})
+                st['programme'].sort(key=lambda x: x['t']); del st['programme'][100:]
+                vivant_ecrire()
+            elif act == 'deprogrammer':
+                st['programme'] = [x for x in st.get('programme', []) if x.get('n') != d.get('n')]
+                vivant_ecrire()
             elif act == 'evenement':
                 if d.get('arreter'):
                     st.pop('evtForce', None)
@@ -4537,7 +5071,9 @@ def atelier_direct(d):
                 vivant_ecrire()
             return {'joueurs': [{'id': a['id'], 'nom': a['nom'], 'carte': a.get('carte', ''), 'lieu': a.get('lieu', '')} for a in sorted(_en_ligne().values(), key=lambda z: z['nom'])],
                     'evenement': evenement_public(evenement_actuel()), 'evenements': vivant_cfg().get('evenements', {}).get('liste', []),
-                    'meteos': {k: {'meteo': v['meteo'], 'reste': int(v['fin'] - time.time())} for k, v in st['meteo'].items() if v.get('fin', 0) > time.time()}}
+                    'meteos': {k: {'meteo': v['meteo'], 'reste': int(v['fin'] - time.time())} for k, v in st['meteo'].items() if v.get('fin', 0) > time.time()},
+                    'programme': st.get('programme', []), 'faits': st.get('programmeFaits', [])[:20],
+                    'legendaire': (lambda lg: {'esp': lg.get('esp', ''), 'zone': lg.get('zone', ''), 'pris': bool(lg.get('pris'))} if lg else None)(legendaire_maj()[0])}
         if q == 'tresors':
             st = vivant_etat(); act = d.get('action', 'liste')
             if act == 'creer':
@@ -4599,6 +5135,27 @@ def atelier_tournoi(c):
     return {'reglages': reg, 'phase': phase, 'date': _tn_date_txt(cle), 'cours': cours, 'historique': hist, 'jours': TOURNOI_JOURS}
 
 
+GZ_TYPES = {'application/json', 'text/javascript', 'text/html', 'text/css', 'text/plain'}
+_gz_cache = collections.OrderedDict()      # sha1 -> octets compressés (les plus récents, 32 Mo au plus)
+_gz_verrou = threading.Lock()
+_gz_taille = [0]
+
+
+def _gzip(data):
+    import gzip
+    k = hashlib.sha1(data).digest()
+    with _gz_verrou:
+        if k in _gz_cache:
+            _gz_cache.move_to_end(k); return _gz_cache[k]
+    z = gzip.compress(data, 5, mtime=0)
+    with _gz_verrou:
+        if k not in _gz_cache:
+            _gz_cache[k] = z; _gz_taille[0] += len(z)
+        while _gz_taille[0] > 32 << 20 and _gz_cache:
+            _gz_taille[0] -= len(_gz_cache.popitem(last=False)[1])
+    return z
+
+
 class Requete(BaseHTTPRequestHandler):
     server_version = 'Animone3D'
 
@@ -4607,10 +5164,28 @@ class Requete(BaseHTTPRequestHandler):
             super().log_message(fmt, *args)
 
     def _envoie(self, data, ctype, code=200):
+        # pages plus rapides (proposition 7 de steve) : un texte déjà reçu n'est pas renvoyé (ETag → 304), et il voyage
+        # compressé (gzip) quand le navigateur ou le jeu le demande ; les versions compressées sont gardées en mémoire
+        texte = code == 200 and ctype.split(';')[0] in GZ_TYPES and len(data) > 1400
+        etag = None
+        if code == 200 and ctype.split(';')[0] in GZ_TYPES and self.command == 'GET':
+            etag = '"%s"' % hashlib.sha1(data).hexdigest()[:20]
+            if etag in (self.headers.get('If-None-Match') or ''):
+                self.send_response(304); self.send_header('ETag', etag); self.send_header('Cache-Control', 'no-cache'); self.end_headers()
+                return
+        gz = texte and 'gzip' in (self.headers.get('Accept-Encoding') or '')
+        if gz:
+            data = _gzip(data)
         self.send_response(code)
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'no-cache')
+        if etag:
+            self.send_header('ETag', etag)
+        if texte:
+            self.send_header('Vary', 'Accept-Encoding')
+        if gz:
+            self.send_header('Content-Encoding', 'gzip')
         self.end_headers()
         self.wfile.write(data)
 
@@ -4621,7 +5196,7 @@ class Requete(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         chemin = unquote(u.path)
         if chemin == '/manifest.json':
-            fs = fichiers()
+            fs = fichiers(racine_joueur(self.client_address[0]))
             tout = hashlib.sha1(json.dumps(fs, sort_keys=True).encode()).hexdigest()[:16]
             q = parse_qs(u.query)
             console_vue(self.client_address[0], q, q.get('connu', [''])[0] == tout)
@@ -4629,7 +5204,7 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json({'inchange': 1, 'tout': tout})
             return self._json({'fichiers': fs, 'tout': tout})
         if chemin == '/api/etat':
-            fs = fichiers()
+            fs = fichiers(racine_joueur(self.client_address[0]))
             return self._json({'jeu': 'animone3d', 'fichiers': len(fs),
                                'tout': hashlib.sha1(json.dumps(fs, sort_keys=True).encode()).hexdigest()[:16]})
         if chemin in ('/', '/index.html'):
@@ -4639,6 +5214,13 @@ class Requete(BaseHTTPRequestHandler):
                                  f'<h1>Serveur d\'Animone 3D</h1><p>{n} fichiers de contenu dans {RACINE}.</p>'
                                  f'<p>Release installée : {v}. <a href="/admin">Page d\'admin</a> · <a href="/maj">Mises à jour</a></p>').encode(),
                                 'text/html; charset=utf-8')
+        m = re.fullmatch(r'/api/jeu/photo/(\d+)', chemin)
+        if m:                                        # une photo du panneau du village (album.h)
+            f = photo_fichier(m.group(1))
+            if not f:
+                return self._envoie(b'introuvable', 'text/plain', 404)
+            with open(f, 'rb') as src:
+                return self._envoie(src.read(), 'image/bmp')
         if chemin == '/api/temps':                   # le jeu, au lancement (source/carte.h, tempsDemander) : l'heure du jeu
             return self._json(temps_vue())
         if chemin == '/api/maj':                     # le jeu (source/maj.h) : quelle version du jeu le NAS peut donner
@@ -4664,8 +5246,7 @@ class Requete(BaseHTTPRequestHandler):
                     return self._envoie(f.read(), {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[nom.rsplit('.', 1)[1]] + '; charset=utf-8')
             except OSError:
                 return self._envoie(b'introuvable', 'text/plain', 404)
-        if chemin in ('/admin/formes3d.js', '/admin/modeles3d.js', '/admin/meubles3d.js', '/admin/personnages3d.js', '/admin/textures3d.js', '/admin/peindre3d.js',
-                      '/admin/studio3d.js', '/admin/studio3d_idees.js'):   # les éditeurs des modèles, meubles et personnages 3D (formes3d.js : aussi pour l'atelier)
+        if re.fullmatch(r'/admin/[a-z0-9_]+\.js', chemin):   # les .js de l'admin à côté de ce serveur (éditeurs 3D, outils3d.js ; formes3d.js : aussi pour l'atelier)
             try:
                 with open(os.path.join(APP_DIR, chemin[7:]), 'rb') as f:
                     return self._envoie(f.read(), 'text/javascript; charset=utf-8')
@@ -4688,7 +5269,7 @@ class Requete(BaseHTTPRequestHandler):
         rel = chemin.lstrip('/')
         if not servi(rel):
             return self._envoie(b'introuvable', 'text/plain', 404)
-        p = os.path.join(RACINE, *rel.split('/'))
+        p = os.path.join(RACINE if self._session() else racine_joueur(self.client_address[0]), *rel.split('/'))   # l'admin voit le brouillon
         try:
             with open(p, 'rb') as f:
                 data = f.read()
@@ -4761,6 +5342,35 @@ class Requete(BaseHTTPRequestHandler):
                     return self._json(multi_admin(d))
             if quoi == 'restaurer':
                 contenu_restaurer(d.get('chemin')); return self._json({'ok': 1})
+            if quoi == 'photos':                      # les photos du panneau du village (en retirer une)
+                return self._json(photos_admin(d))
+            if quoi == 'publication':                 # le brouillon : ce qui attend, l'historique des publications
+                return self._json(publication_vue())
+            if quoi == 'publication_nb':              # le nombre de changements en attente (le bouton « Publier » de l'atelier)
+                return self._json({'attente': len(brouillon_diff()), 'actif': BROUILLON})
+            if quoi == 'publier':
+                return self._json(publier(d.get('chemins') or None, d.get('note', '')))
+            if quoi == 'brouillon_diff_fichier':       # les deux textes d'un fichier JSON : publié et brouillon (pour montrer la différence)
+                rel, pb = chemin_contenu(d.get('chemin'))
+                def _txt(p):
+                    try:
+                        return open(p, encoding='utf-8').read() if rel.endswith(('.json', '.txt')) else None
+                    except OSError:
+                        return ''
+                return self._json({'publie': _txt(os.path.join(publie_dossier(), *rel.split('/'))), 'brouillon': _txt(pb)})
+            if quoi == 'brouillon_annuler':
+                return self._json(brouillon_annuler(d.get('chemins') or []))
+            if quoi == 'console_apercu':              # cette console reçoit le brouillon (pour l'essayer avant de publier)
+                with _cons_verrou:
+                    c = _consoles.get(str(d.get('cle', '')))
+                    if not c:
+                        raise MajErreur('Console inconnue.')
+                    c['apercu'] = bool(d.get('oui'))
+                    with open(CONSOLES_FICHIER + '.tmp', 'w', encoding='utf-8') as f:
+                        json.dump(_consoles, f)
+                    os.replace(CONSOLES_FICHIER + '.tmp', CONSOLES_FICHIER)
+                journal('Console %s : %s' % (c.get('console'), 'aperçu du brouillon' if c['apercu'] else 'contenu publié'))
+                return self._json({'ok': 1})
             if quoi.startswith('atelier/direct'):   # l'atelier 3D : les pages en direct
                 return self._json(atelier_direct(d))
             if quoi.startswith('atelier/'):          # l'atelier 3D
@@ -4891,9 +5501,14 @@ if __name__ == '__main__':
     print(f'Animone 3D : contenu {RACINE}, port {PORT} ({len(fichiers())} fichiers)', flush=True)
     consoles_charger()
     try:
+        publie_init()                          # la copie que reçoivent les joueurs (le brouillon : RACINE)
+    except Exception as e:
+        journal('Publication : %s' % e)
+    try:
         fusionner_gardes()                     # après une Release installée par l'ancien serveur
     except Exception as e:
         journal('Fusion des fichiers gardés : %s' % e)
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':
         threading.Thread(target=maj_auto, daemon=True).start()
+    threading.Thread(target=mj_programme_boucle, daemon=True).start()     # le calendrier du Maître du jeu
     ThreadingHTTPServer(('', PORT), Requete).serve_forever()

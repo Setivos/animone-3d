@@ -241,6 +241,17 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Taille (steve, 2026-12-14) : `Look.taille` (%, 0 = 100 ; `taille:NN` dans `lookTexte`, `lookEchelle`), ligne `GR_TAILLE` de garde_robe.h,
   `habTailleChamp` (habitants.js, aussi dans « Sa tenue » de cartes.js). Bras qui bougent : `PersoM` (c, j, b[2], e) fait par `persoConstruire`
   (`apSurBras` : clé `bras` ou la place), dessiné par `dessinerPersoM` ; toujours passer par `PersoM` pour un personnage. Étape 71 du scénario.
+- Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
+  serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
+  = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).
+  `publier`, `brouillon_annuler`, `brouillon_diff`, `publier_release` (une Release publie ses fichiers). Un nouvel endroit qui sert du
+  contenu aux joueurs passe par `racine_joueur`. Tableau de bord `tableau_direct`, programme du Maître du jeu (`mj_programme_boucle`),
+  assistant de contenu (`assistant_api`, `serveur/atelier3d/assistant.js`). Les pages de l'admin s'ouvrent aussi dans l'atelier
+  (`pageAdmin`, admin.html `?seul=1`). Essai : `tools/test_admin_plus.py`. Tout `serveur/*.js` est copié par build.yml et fabriquer.sh.
+- Photos du village (album.h : `albumPartager`, `ALV`, panneau `HB_PHOTOS` posé par `albumPanneauPlacer`), `_photos_api` de serveur3d.py.
+  Village qui grandit : `contenu/chantiers3d.json` (lieu et `fini` de chaque chantier de vivant.json, qui reste la copie d'Animone 2D),
+  `HB_CHANTIER`, `chantier3dCarte` (appelé par carteCharger), « chantier » de `vivant_vue`. Animone en liberté : `source/compagnon.h`
+  (`compagnonMaj` dans monde.h ; dort pendant les tests sauf `CP.force`) ; `arbusteCueillir` (histoire.h) sert au joueur et à lui.
 - Tests GitHub (steve, 2026-12-13) : `tests.yml` ne tourne plus sur les PR, et on ne fusionne plus sur `main` tant que la
   zone 1 n'est pas refaite à l'identique d'Animone 2D (chaque fusion = compilation + Release).
 - Zoom libre (steve, 2026-12-20) : `CAMERA.voulu` (2,5 à 14 m, camera.h), `IN.zoomPlus` (molette, pincement : `DOIGTS[].pince`) et
