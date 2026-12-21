@@ -72,6 +72,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `tourner`, `varier`, formes comme les meubles), `decorJSON` / `decorJSONDessiner` (decors.h ; appelés par `decorPiece` de carte.h et
   `decorNom`) ; export `ANIMONE3D_DECORS_EXPORT` (hook `CREC` de rendu.h qui note cBoite/cTronc/cSphere) ; `/api/admin/decors|decor|
   decor_ecrire|decor_nouveau|decor_supprimer|decor_remettre`. `aligner` (barrière : tournée selon ses voisins, `estDecor`), `surleau`. Variantes `<nom>@lucioles` / `<nom>@foret` (`decorJSONIci`), bâtiments (`maison`, `batiment` : `estBatiment`), forme `prisme` (`cPrisme`) ; `decorEssai` dessine un nom comme sur une carte (export, étape 63). Même page que les meubles (`MB.genre`).
+- Décors, sol et maisons (steve, 2026-12-21) : `"relier"` d'un décor (haies, barrières, murets : formes `"lien": "bras"` / `"coin"`,
+  `DECOR_LIENS` de carte.h, `decorJSONDessiner`, `formesTriangles(…, liens)`), jointures herbe / chemin (`solJointures` de carte.h = `jointures` de carte3d.js),
+  bâtiments faits seulement dans decors3d.json (`"batiment": true`, `estBatiment`) ; `"seulJSON"` : pas comparé au dessin en C (étape 63). Étape 82 (`essaiDecorsCarte`).
 - Textures (demande de steve, 2026-12-14) : `contenu/textures/<nom>.png` (`tools/textures_depart.py`), « texture » / « rep » d'une forme
   (`texForme` / `texFin` de `source/textures.h` autour des formes : meubleFormes, apFormes, construireModele) ; atlas `TEX_ATLAS`
   2048² en cases de 128 (`texTuile`, `texTuilePNG` pour les images des .glb) ; sommet = `VF` 13 flottants (u, v, case en 10-12),

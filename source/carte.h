@@ -256,6 +256,71 @@ static V3 varier(V3 c, int x, int y, float k) { float f = 1 + (hachef(x, y, 7) -
 
 #include "decors.h"
 static V3 couleurSol(char c) { return couleurSolNom(c); }
+/* ---- les jointures entre les sols (demande de steve, 2026-12-21 : « créer des jointures entre l'herbe et les chemins ») ----
+   Un sol qui pousse (herbe, mousse, neige) déborde sur son voisin plus « nu » (chemin, sable, terre, pavés) : un bord irrégulier
+   de sa couleur, un fondu entre les deux couleurs en dessous, et quelques brins d'herbe ; aussi dans les coins (voisin en diagonale).
+   Seulement entre deux cases de même hauteur, hors de l'eau et des intérieurs. Même dessin dans carte3d.js (atelier). */
+static int solPrio(char c) {
+    if (strchr(".,fhoMOkn", c)) return 3;              /* herbes, mousses, neige */
+    if (strchr("=:tdzrTeGaS#P", c)) return 1;          /* chemins, sables, terres, dalles, pavés */
+    return 0;                                           /* l'eau, la lave, le métal, les ponts… : pas de jointure */
+}
+static int solVoisinPousse(int x, int y, int nx, int ny) {
+    if (nx < 0 || ny < 0 || nx >= C.L || ny >= C.H || C.niv[ny][nx] != C.niv[y][x]) return 0;
+    int a = solPrio(C.sol[y][x]), b = solPrio(C.sol[ny][nx]);
+    return a >= 1 && b == 3 && b > a;
+}
+/* un triangle ou un quadrilatère à plat, tourné vers le haut quel que soit l'ordre de ses sommets */
+static void triHaut(Constr *c, V3 a, V3 b, V3 d, V3 col) { if (vcross(vsub(b, a), vsub(d, a)).y < 0) { V3 t = b; b = d; d = t; } cTri(c, a, b, d, col, 0); }
+static void quadHaut(Constr *c, V3 a, V3 b, V3 d, V3 e, V3 col) { triHaut(c, a, b, d, col); triHaut(c, a, d, e, col); }
+static void solJointures(Constr *c, int x, int y) {
+    if (!solPrio(C.sol[y][x]) || solPrio(C.sol[y][x]) == 3) return;
+    float h = hauteurNiv(C.niv[y][x]);
+    V3 ici = varier(couleurSol(C.sol[y][x]), x, y, .08f);
+    if (((x + y) & 1)) ici = vmul(ici, .97f);
+    /* les 4 côtés : (dx, dy) vers le voisin ; le bord va de o à o + t, et rentre dans la case selon -d */
+    static const int DX[4] = {1, -1, 0, 0}, DY[4] = {0, 0, 1, -1};
+    for (int k = 0; k < 4; k++) {
+        int nx = x + DX[k], ny = y + DY[k];
+        if (!solVoisinPousse(x, y, nx, ny)) continue;
+        V3 herbe = varier(couleurSol(C.sol[ny][nx]), nx, ny, .08f); if (((nx + ny) & 1)) herbe = vmul(herbe, .97f);
+        V3 fondu = vadd(vmul(herbe, .45f), vmul(ici, .55f));
+        float ox = DX[k] > 0 ? x + 1 : x, oz = DY[k] > 0 ? y + 1 : y;          /* un coin du côté */
+        float tx = DY[k] ? 1 : 0, tz = DX[k] ? 1 : 0;                          /* le long du côté */
+        float ix = -DX[k], iz = -DY[k];                                        /* vers l'intérieur de la case */
+        enum { N = 6 };
+        V3 bord[N + 1], dent[N + 1], fond[N + 1];
+        for (int i = 0; i <= N; i++) {
+            float u = (float)i / N;
+            /* les points du bord sont tirés d'après la place sur la carte : deux cases voisines se rejoignent */
+            int gx = (int)floorf((ox + tx * u) * N + .5f), gz = (int)floorf((oz + tz * u) * N + .5f);
+            float r1 = hachef(gx + k * 977, gz, 81), r2 = hachef(gx, gz + k * 613, 82);
+            float p1 = ((i == 0 || i == N) ? .05f : .07f + r1 * .16f) + .04f, p2 = p1 + .1f + r2 * .12f;
+            bord[i] = v3(ox + tx * u - ix * .04f, h + .012f, oz + tz * u - iz * .04f);    /* (un peu sur le voisin : pas de fente vue de biais) */
+            dent[i] = v3(bord[i].x + ix * p1, h + .012f, bord[i].z + iz * p1);
+            fond[i] = v3(bord[i].x + ix * p2, h + .006f, bord[i].z + iz * p2);
+        }
+        for (int i = 0; i < N; i++) {
+            V3 g = v3(dent[i].x, h + .006f, dent[i].z), j = v3(dent[i + 1].x, h + .006f, dent[i + 1].z);
+            quadHaut(c, bord[i], bord[i + 1], dent[i + 1], dent[i], herbe);
+            quadHaut(c, g, j, fond[i + 1], fond[i], fondu);
+        }
+        for (int i = 1; i < N; i++) if (hachef(x * 7 + i, y * 5 + k, 83) < .3f) {   /* quelques brins d'herbe sur le bord */
+            V3 q = v3((bord[i].x + dent[i].x) / 2, h, (bord[i].z + dent[i].z) / 2); V3 hc = vmul(herbe, .82f);
+            for (int b = 0; b < 2; b++)
+                cTronc(c, transfo(vadd(q, v3((b - .5f) * .05f, .05f, 0)), v3((hachef(x, y, 84 + i + b) - .5f) * 40, 0, (b - .5f) * 30), v3(1, .1f, 1)), .025f, 0, hc, 0, 3);
+        }
+    }
+    /* les coins : un voisin en diagonale qui pousse, sans voisin des deux côtés */
+    for (int k = 0; k < 4; k++) {
+        int sx = k & 1 ? 1 : -1, sy = k & 2 ? 1 : -1;
+        if (!solVoisinPousse(x, y, x + sx, y + sy) || solVoisinPousse(x, y, x + sx, y) || solVoisinPousse(x, y, x, y + sy)) continue;
+        V3 herbe = varier(couleurSol(C.sol[y + sy][x + sx]), x + sx, y + sy, .08f); if (((x + sx + y + sy) & 1)) herbe = vmul(herbe, .97f);
+        float cx = sx > 0 ? x + 1 : x, cz = sy > 0 ? y + 1 : y, r = .14f + hachef(x, y, 85 + k) * .08f;
+        V3 o = v3(cx, h + .012f, cz), a = v3(cx - sx * r, h + .012f, cz), b = v3(cx, h + .012f, cz - sy * r), m = v3(cx - sx * r * .55f, h + .012f, cz - sy * r * .55f);
+        triHaut(c, o, a, m, herbe); triHaut(c, o, m, b, herbe);
+    }
+}
 
 /* ---- les personnages : corps + jambes (les jambes bougent en marchant) ---- */
 static Mesh construirePerso(V3 cheveux, V3 habit) {
@@ -325,7 +390,11 @@ static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*typ
 static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][24]) {
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
-    if (decorJSONDessiner(c, t, p, x, y, !types || estDecor(x - 1, y, t, types) || estDecor(x + 1, y, t, types))) return;   /* contenu/decors3d.json (decors.h) */
+    DECOR_LIENS = !types ? -1 : estDecor(x + 1, y, t, types) | estDecor(x, y - 1, t, types) << 1 | estDecor(x - 1, y, t, types) << 2 | estDecor(x, y + 1, t, types) << 3
+        | estDecor(x + 1, y - 1, t, types) << 4 | estDecor(x - 1, y - 1, t, types) << 5 | estDecor(x - 1, y + 1, t, types) << 6 | estDecor(x + 1, y + 1, t, types) << 7;
+    int dj = decorJSONDessiner(c, t, p, x, y, !types || estDecor(x - 1, y, t, types) || estDecor(x + 1, y, t, types));   /* contenu/decors3d.json (decors.h) */
+    DECOR_LIENS = -1;
+    if (dj) return;
     int n0 = c->n;          /* un décor dessiné en C : tourné après coup s'il a un « angle » (atelier) */
     if (!strcmp(t, "arbre")) decorArbre(c, p, x, y, 0);
     else if (!strcmp(t, "arbre-fleuri")) decorArbre(c, p, x, y, 1);
@@ -441,12 +510,13 @@ static void construireMurs(void) {
     }
 }
 static cJSON *tourGenerer(int etage);   /* tour.h */
+static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des décors (étape 82) */
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
 static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
-    cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
+    cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
     chantier3dCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
@@ -530,6 +600,7 @@ static int carteCharger(const char *id) {
         panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
     Constr ct = {0}, ce = {0}; V3 terre = couleurHex("#8a5a34");
+    if (!C.interieur) for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) solJointures(&ct, x, y);   /* l'herbe déborde sur les chemins */
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) {
         float h = hauteurNiv(C.niv[y][x]);
         V3 col = varier(couleurSol(C.sol[y][x]), x, y, .08f);
