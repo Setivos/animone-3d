@@ -52,7 +52,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Effets et gestes des attaques (steve, 2026-12-22 : « plus diversifiés ») : `contenu/effets3d.json` = une recette par attaque (geste, charge, vol, impact, forme, c1, c2, n, taille), dessinée par
   `source/attaques3d.h` (inclus par combat.h) ; `u` de 0 à 1, le coup porte à `u = .5`. Gestes : `GESTES` / `geste()` de `gen_animone3d.py` (`python3 tools/gen_animone3d.py squelettes`) + `GESTES3D`, `gestePourFamille`
   (ce que chaque squelette sait faire), `gesteChemin` (la course vers la cible). Un nouveau nom s'ajoute dans la table (`CH_NOMS`, `VO_NOMS`, `IM_NOMS`, `FORMES3D`) et son `case`. Sans recette, ou « anim » changé
-  dans l'atelier : les 21 effets d'effets.h. Durée : `B.attD`, avancement `ATT_U`. Étape 86 ; pour regarder : `ANIMONE3D_ETAPE=86 ANIMONE3D_ATTAQUES=toutes|<id>,<id>` (`ANIMONE3D_ATTAQUES_COTE=1` : l'adversaire attaque).
+  dans l'atelier : les 21 effets d'effets.h. Durée : `B.attD`, avancement `ATT_U`. Étape 88 ; pour regarder : `ANIMONE3D_ETAPE=88 ANIMONE3D_ATTAQUES=toutes|<id>,<id>` (`ANIMONE3D_ATTAQUES_COTE=1` : l'adversaire attaque).
 - Sac en combat (steve, 2026-12-17) : états `B_SAC` (poches Bulles / Soins, `SACC`) et `B_SACQUI` de combat.h ; `bulleBonus` (toutes les sortes de Bulles d'Animone 2D), `soinAppliquer`
   (soins et rappels, aussi dans le sac du menu). La Bulle simple est dans `P.bulles`, les autres sortes dans `P.sac`. Fermé en ligne (`B.pvp`). Étape 77 du scénario.
 - Jour, nuit, météo (lot 2) : `heureJeu` / `estNuit` / `nuitFacteur` et `ambianceMoment` (carte.h : `C.ambBase` = l'ambiance de la carte,
@@ -280,6 +280,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `persoGeste(m, geste, durée)` = une fois, `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
   d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
   `T_POSES=40` avec `ANIMONE3D_PERSOS` montre tous les gestes. Étape 85 du scénario.
+  Tenues de saison (steve, 2026-12-22) : `"saisons"` d'apparence3d.json (`{id: {nom, du, au, etat, remise, texte}}`, dates « MM-JJ ») et, sur une pièce, `"saison"` (en vente
+  seulement entre ses dates : `apEnVente`, toujours passer par lui pour vendre une pièce) et `"conseil"` (couleur à l'essayage) ; dessins `tools/personnages3d_saisons.py` ;
+  `source/tenues.h` (après garde_robe.h) : ligne `TENUES_LIGNE` des boutiques, page `PG_TENUES` ; admin : `pjSaisons` de personnages3d.js, `/api/admin/apparence_saisons`. Étape 86.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).
@@ -299,6 +302,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Au doigt (steve, 2026-12-22) : `source/tactile.h` (après multi.h) : `tacBoutons` = les boutons de chaque page du menu, `tacAgir`, `tacBoutonSeul` (pages où seul le
   bouton agit), balayer `IN.balaye`, glisser `glisseLignes` (entrees.h). **Toute action d'une page faite avec A, Y, L / R ou gauche / droite doit avoir son bouton dans
   `tacBoutons`** (ou un `vBouton` / `touche` sur les écrans hors menu) et une étape dans `autotestTactile` (`attBouton`, `attBalaye`, `attGlisse` ; captures 98).
+- Animopédia en 3D et test de fluidité (steve, 2026-12-22) : `source/apercu3d.h` (après garde_robe.h ; `dexApercu` = le panneau de l'Animopédia, page `PG_APERCU`,
+  `apercuEntrees` prend le stick droit et le doigt avant la caméra du monde, `apercuDebut` / `apercuFin` = une scène 3D dans un rectangle de la toile ; une nouvelle animation
+  reçoit son nom français dans `apercuAnimNom`) et `source/fluidite.h` (page `PG_FLUIDITE`, option `OPT_FLUIDITE` : `fluMesurer`, limites par genre `FLU_LIM`,
+  bilan `<données>/fluidite.txt`). Étape 87 du scénario (captures 87a à 87g).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

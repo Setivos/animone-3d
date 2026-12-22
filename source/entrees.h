@@ -9,6 +9,7 @@ typedef struct {
     int haut, bas, gauche, droite;   /* flèches appuyées à cette image (menus) */
     int tap; float tx, ty;   /* un toucher bref à cette image (pixels) */
     float glisse;            /* un doigt qui glisse vers le bas (+) ou le haut (-) à cette image (pixels) : faire défiler une liste */
+    float glisseX;           /* le même, vers la droite (+) ou la gauche (-) : tourner un modèle (apercu3d.h) */
     int balaye;              /* un doigt a balayé l'écran à l'horizontale : 1 = vers la gauche (la page d'après), -1 = vers la droite */
     int zoom, recentrer;     /* caméra : changer de cran de zoom, revenir derrière le joueur (appuyés à cette image) */
     float zoomPlus;          /* zoom libre à cette image (molette, pincement) : > 0 plus loin, < 0 plus près (en log de la distance) */
@@ -152,7 +153,7 @@ static void entreesEvenement(SDL_Event *e) {
     case SDL_FINGERMOTION:
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].id == e->tfinger.fingerId) {
             float x = e->tfinger.x * ECR_L, y = e->tfinger.y * ECR_H;
-            DOIGTS[i].bouge += fabsf(x - DOIGTS[i].x) + fabsf(y - DOIGTS[i].y); IN.glisse += y - DOIGTS[i].y; DOIGTS[i].x = x; DOIGTS[i].y = y;
+            DOIGTS[i].bouge += fabsf(x - DOIGTS[i].x) + fabsf(y - DOIGTS[i].y); IN.glisse += y - DOIGTS[i].y; IN.glisseX += x - DOIGTS[i].x; DOIGTS[i].x = x; DOIGTS[i].y = y;
             if (DOIGTS[i].pince) {           /* pincer : les doigts s'écartent = plus près, se resserrent = plus loin */
                 float d = pinceEcart();
                 if (d > 1 && PINCE_D > 1) IN.zoomPlus -= logf(d / PINCE_D);
@@ -184,7 +185,7 @@ static void entreesEvenement(SDL_Event *e) {
 }
 /* au début de chaque image */
 static void entreesDebut(void) {
-    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = 0; IN.balaye = 0;
+    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = IN.glisseX = 0; IN.balaye = 0;
     IN.zoom = IN.recentrer = IN.mesures = 0; IN.zoomPlus = 0;
     IN.lb = IN.rb = 0; IN.ntexte = 0; IN.texte[0] = 0; IN.effacer = 0;
 }

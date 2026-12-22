@@ -328,6 +328,7 @@ main.large { max-width:1400px; }
           <div class="m3-l"><b>Copiée de</b><select id="pj-depuis"></select></div>
           <div class="m3-l"><b>Comment l'avoir</b><select id="pj-n-acces"><option value="base">De base (tout le monde l'a)</option><option value="gagner">À gagner (médaille, couture)</option><option value="vente">En vente (garde-robe)</option><option value="deux">À gagner ou en vente</option></select></div>
           <div class="m3-l" id="pj-n-prix-l"><b>Prix</b><input type="number" id="pj-n-prix" value="500" min="0" step="50" style="width:6em"> pièces</div>
+          <div class="m3-l" id="pj-n-saison-l"><b>Saison</b><select id="pj-n-saison"></select></div>
           <button class="b" id="pj-creer">Créer</button></div>
         <div class="carte"><h2>Couleurs proposées</h2>
           <div id="pj-pals"></div>
@@ -349,6 +350,7 @@ main.large { max-width:1400px; }
           <div class="m3-l"><b>Autre nom</b><input type="text" id="pj-aussi" style="flex:1" placeholder="(un nom des tenues d'Animone 2D)"></div>
           <div class="m3-l"><b>Comment l'avoir</b><select id="pj-acces"><option value="base">De base (tout le monde l'a)</option><option value="gagner">À gagner (médaille, couture)</option><option value="vente">En vente (garde-robe)</option><option value="deux">À gagner ou en vente</option></select></div>
           <div class="m3-l" id="pj-prix-l"><b>Prix</b><input type="number" id="pj-prix" min="0" step="50" style="width:6em"> pièces</div>
+          <div class="m3-l" id="pj-saison-l"><b>Saison</b><select id="pj-saison" style="flex:1"></select></div>
           <div class="m3-l" id="pj-succes-l"><b>Médaille</b><select id="pj-succes" style="flex:1"></select></div>
           <p class="leg">De base : dans la garde-robe dès le début. À gagner : avec sa médaille, ou une médaille ou une recette de couture qui la donne (« tenue » de succes.json, recettes.json).
             En vente : s'achète dans Mon apparence. Toutes les pièces d'un coup : « Comment avoir les pièces », en bas de la page.</p></div>
@@ -370,10 +372,14 @@ main.large { max-width:1400px; }
           <p class="leg">Les consoles prennent les changements au prochain lancement (<code>apparence3d.json</code>, gardé aux mises à jour ; chaque version est aussi dans l'historique de l'atelier).</p></div>
       </div>
     </div>
+    <div class="carte"><h2>Tenues de saison</h2>
+      <p class="leg">Pendant une saison, chaque boutique du jeu a une ligne « Tenues » où l'on essaie et achète ses pièces ; une pièce achetée reste dans la garde-robe toute l'année. La remise vaut pour « Toute la tenue ». L'annonce s'affiche une fois par an. Le prix et la saison de chaque pièce se règlent juste en dessous (« ★ Tenues de saison »).</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Saison</th><th>Du</th><th>Au</th><th>Vente</th><th>Remise</th><th style="min-width:14em">Annonce</th><th></th></tr></thead><tbody id="pj-sais"></tbody></table></div>
+      <div class="ligne"><button class="b" id="pj-sais-ok">Enregistrer les saisons</button><input type="text" id="pj-sais-nom" placeholder="Nouvelle saison (ex. Saint-Valentin)" maxlength="39" style="width:18em"><button class="b gris petit" id="pj-sais-plus">+ Ajouter</button><span class="err" id="pj-sais-etat"></span></div></div>
     <div class="carte"><h2>Comment avoir les pièces</h2>
       <p class="leg">Pour chaque coiffure, barbe, vêtement, chapeau… : de base (tout le monde l'a), à gagner (médaille, couture), en vente (son prix, dans Mon apparence) ou les deux.</p>
       <div class="ligne"><select id="pj-acc-partie" style="width:auto"></select><button class="b" id="pj-acc-ok">Enregistrer</button><span class="err" id="pj-acc-etat"></span></div>
-      <table><thead><tr><th>Pièce</th><th>Comment l'avoir</th><th>Prix</th><th>Médaille</th></tr></thead><tbody id="pj-acc"></tbody></table></div>
+      <table><thead><tr><th>Pièce</th><th>Comment l'avoir</th><th>Prix</th><th>Médaille</th><th>Saison</th></tr></thead><tbody id="pj-acc"></tbody></table></div>
   </section>
 
   <section id="p-textures" class="cache">

@@ -1295,12 +1295,12 @@ def apparence_liste():
     d, version = _ap_fichier()
     rel = _ap_release()
     l = [{'id': p.get('id', ''), 'partie': p.get('partie', ''), 'nom': p.get('nom', p.get('id', '')), 'formes': len(p.get('formes') or []),
-          'verrou': bool(p.get('verrou')), 'prix': p.get('prix', 0), 'succes': p.get('succes', ''), 'aussi': p.get('aussi', ''),
+          'verrou': bool(p.get('verrou')), 'prix': p.get('prix', 0), 'succes': p.get('succes', ''), 'aussi': p.get('aussi', ''), 'saison': p.get('saison', ''),
           'etat': 'ajoute' if rel is not None and p.get('id') not in rel else 'change' if rel is not None and rel[p.get('id')] != p else 'release'}
          for p in d['pieces']]
     succes = [{'id': x.get('id'), 'nom': x.get('nom', '')} for x in (_lj('succes.json', {}) or {}).get('succes', []) if isinstance(x, dict)]
     return {'pieces': l, 'couleurs': d['couleurs'], 'depart': d['depart'], 'parties': AP_PARTIES, 'jetons': AP_JETONS,
-            'formes': MEUB_FORMES, 'succes': succes, 'version': version, 'release': rel is not None}
+            'formes': MEUB_FORMES, 'succes': succes, 'saisons': d.get('saisons') or {}, 'version': version, 'release': rel is not None}
 
 
 def apparence_piece(pid):
@@ -1365,6 +1365,12 @@ def _ap_champs(p, d):
         p['prix'] = prix
     else:
         p.pop('prix', None)
+    if 'saison' in d or not prix:            # une tenue de saison : en vente seulement entre les dates de sa saison (« saisons »)
+        s = str(d.get('saison') or '')
+        if s and prix and re.fullmatch(r'[a-z0-9][a-z0-9-]{1,22}', s):
+            p['saison'] = s
+        else:
+            p.pop('saison', None)
 
 
 def apparence_ecrire(d):
@@ -1397,6 +1403,8 @@ def apparence_nouvelle(d):
             {'forme': 'sphere', 'pos': [0, 1.25, 0], 'taille': [.2, .1, .2], 'couleur': 'teinte'}]
         p = {'id': pid, 'partie': partie}
         _ap_champs(p, d)
+        if base and base.get('conseil'):
+            p['conseil'] = base['conseil']                  # (la couleur mise à l'essayage)
         if base and base.get('couvre') and base.get('partie') == partie:
             p['couvre'] = base['couvre']                    # (un chapeau couvre les cheveux, un haut la taille du bas)
         p['formes'] = apparence_formes_propres(formes)
@@ -1461,6 +1469,36 @@ def apparence_acces(d):
         r = atelier_ecrire('apparence3d.json', f, version, 'comment avoir %d pièce(s)' % n)
         journal('Admin : comment avoir %d pièce(s) des personnages' % n)
         return {'ok': 1, 'n': n, 'version': r['version']}
+
+
+def apparence_saisons(d):
+    """Les saisons des tenues (page Personnages → « Tenues de saison ») : {saisons: {id: {nom, du, au, etat, remise, texte}}}. « etat » : auto (ses
+    dates, « MM-JJ », tous les ans), ouverte (tout de suite) ou fermee. Une saison enlevée : ses pièces sont en vente toute l'année."""
+    with _ap_verrou:
+        f, version = _ap_fichier()
+        if d.get('version') and d['version'] != version:
+            raise MajErreur('Les personnages ont changé depuis que vous les avez ouverts (autre onglet ?). Rechargez la page.')
+        l, out = d.get('saisons'), {}
+        if not isinstance(l, dict) or len(l) > 16:
+            raise MajErreur('16 saisons au plus.')
+        for sid, v in l.items():
+            sid = _ap_id_valide(sid)
+            if not isinstance(v, dict):
+                raise MajErreur('Saison mal écrite : %s' % sid)
+            for k in ('du', 'au'):
+                try:
+                    datetime.date(2024, *[int(x) for x in re.fullmatch(r'(\d\d)-(\d\d)', str(v.get(k, ''))).groups()])
+                except (AttributeError, ValueError):
+                    raise MajErreur('Date invalide pour « %s » : %s' % (str(v.get('nom') or sid)[:39], str(v.get(k, ''))[:10]))
+            out[sid] = {'nom': str(v.get('nom') or sid).strip()[:39], 'du': v['du'], 'au': v['au'], 'etat': v.get('etat') if v.get('etat') in ('auto', 'ouverte', 'fermee') else 'auto',
+                        'remise': int(_nombre(v.get('remise'), 0, 90, 0)), 'texte': str(v.get('texte') or '').strip()[:150]}
+        f['saisons'] = out
+        for p in f['pieces']:
+            if p.get('saison') and p['saison'] not in out:
+                p.pop('saison')
+        r = atelier_ecrire('apparence3d.json', f, version, 'tenues de saison')
+        journal('Admin : tenues de saison (%d saisons)' % len(out))
+        return {'ok': 1, 'version': r['version']}
 
 
 def apparence_couleurs(d):
@@ -5514,6 +5552,8 @@ class Requete(BaseHTTPRequestHandler):
                 return self._json(apparence_remettre(str(d.get('id', ''))))
             if quoi == 'apparence_couleurs':
                 return self._json(apparence_couleurs(d))
+            if quoi == 'apparence_saisons':
+                return self._json(apparence_saisons(d))
             if quoi == 'apparence_acces':
                 return self._json(apparence_acces(d))
             if quoi == 'supprimer':

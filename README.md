@@ -226,7 +226,7 @@ lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), e
 (un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 65 cartes, vérifie que chaque passage
 mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
 prend les captures `15-desert` à `21-arene`, puis entre chez Mamie Rose par la porte et ressort.
-`24-animones-generes` montre 32 des modèles générés. Le combat : `86-…` montre huit des 150 attaques, `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
+`24-animones-generes` montre 32 des modèles générés. Le combat : `88-…` montre huit des 150 attaques, `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
 
 ### Dresseurs, arènes, histoire et quêtes
 
@@ -781,6 +781,26 @@ barbe. Étape 81 du scénario (captures `99h-apparence-barbe`, `99i-coiffures`, 
 monde l'a), « À gagner » (sa médaille, ou une médaille / une recette de couture qui la donne), « En vente » (son prix, dans Mon
 apparence) ou « À gagner ou en vente » ; dans la fiche de la pièce, ou pour toute une partie d'un coup dans le tableau en bas de la
 page (`/api/admin/apparence_acces`, essayé par `tools/test_admin_plus.py`). Dans `apparence3d.json` : `verrou`, `prix`, `succes`.
+
+**Tenues de saison** (idée choisie par steve, 2026-12-22) : 22 pièces vendues seulement à leur saison : Noël (1er décembre au 6 janvier), printemps
+(20 mars au 31 mai), été (15 juin au 10 septembre), Nuit des Lanternes (10 octobre au 10 novembre). Pendant une saison, chaque boutique a une ligne
+« Tenues » : on essaie la pièce sur le héros qui tourne, on l'achète, on la met ; « Toute la tenue » prend ce qui manque avec une remise. Une pièce achetée
+reste dans la garde-robe toute l'année ; hors saison, Mon apparence dit quand elle revient. Dans l'admin (Modèles 3D → Personnages → « Tenues de saison ») :
+dates, vente selon les dates / ouverte / fermée, remise, annonce, nouvelles saisons ; la saison et le prix de chaque pièce sont dans « Comment avoir les pièces ».
+Dessins : `tools/personnages3d_saisons.py` ; jeu : `source/tenues.h` ; étape 86 du scénario.
+
+### L'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22)
+
+Dans l'**Animopédia**, l'Animone choisi tourne en 3D dans le panneau de droite. **A** (au doigt : « Voir en 3D ») l'ouvre en grand sur un
+socle, avec la liste de toutes ses animations (repos, marche, course, attaques, câlin…) : haut / bas pour choisir, A pour rejouer,
+gauche / droite pour l'Animone suivant, stick droit pour tourner et zoomer, Y pour son cri ; au doigt, on glisse sur l'Animone pour le
+tourner et on pince pour zoomer. Un Animone seulement aperçu reste une silhouette (`source/apercu3d.h`).
+
+**Options → Test de fluidité** (`source/fluidite.h`) : la console lit et dessine un par un les Animones, les meubles et les décors
+(variantes comprises), et liste ceux qui sont **trop lourds**, le pire d'abord : triangles de près, sur la carte et de loin, mémoire,
+temps de lecture et de dessin, chacun avec sa limite (`FLU_LIM`). Y : tous les modèles ou seulement les trop lourds. Le bilan est écrit
+dans `fluidite.txt`, à côté de la sauvegarde. À lancer sur la Switch : les temps d'un PC ne disent rien de ceux de la console.
+Étape 87 du scénario (captures `87a` à `87g`), et `tools/test_pc.sh tactile` (capture `98t`).
 
 ### Autres options (comme Animone 2D)
 

@@ -98,6 +98,8 @@ static int sacUtiliser(const char *id, Mon *m) {
 static void menuRemettre(void);
 static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; menuRemettre(); }
 static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
+#define TENUES_LIGNE "tenues-saison"      /* la ligne « Tenues de… » d'une boutique (tenues.h) */
+static void tenuesBoutique(Habitant *h); static const char *tenuesTitre(void); static void tenuesOuvrir(void); static int tenuesLignes(void); static void tenuesPageMaj(int retour); static void tenuesPageDessiner(void);
 static void boutiqueOuvrir(Habitant *h) { histoireCharger(); btqFermer(); boutiqueEnPlus(h); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
 static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
 static void voyager(const char *id);
@@ -139,9 +141,13 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Retour"};
-#define NOPT 22
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Retour"};
+#define NOPT 23
 #define OPT_NGPLUS 20
+#define OPT_FLUIDITE 21
+static int fluiditeLignes(void); static void fluiditeMaj(float dt, int retour); static void fluiditeDessiner(void);   /* fluidite.h */
+static void apercuOuvrir(int i); static int apercuNbAnims(void); static void apercuPageMaj(float dt, int retour); static void apercuPageDessiner(void);   /* apercu3d.h */
+static int dexApercu(int i, float x, float y, float w, float h, int silhouette); static int dexVu(int i);
 static int ngPossible(void); static void ngProposer(void);   /* progression.h */
 #define OPT_VOYAGE 19
 #define OPT_GUIDE 15
@@ -206,6 +212,9 @@ static int pageLignes(void) {
     case PG_TOUCHES: return ACT_N + 1;
     case PG_NAS: return 1;
     case PG_APPARENCE: return grLignes();
+    case PG_TENUES: return tenuesLignes();
+    case PG_APERCU: return apercuNbAnims();
+    case PG_FLUIDITE: return fluiditeLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
     default: return vieLignes();
     }
@@ -376,8 +385,11 @@ static void menusMaj(float dt) {
         }
         return;
     case PG_DEX:
-        if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_DEX); }
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_DEX); return; }
+        if (IN.a) { if (dexVu(MN.sel)) apercuOuvrir(MN.sel); else { snprintf(MN.msg, sizeof MN.msg, "Tu ne l'as pas encore rencontré."); MN.msgT = 2; } }      /* en grand, en 3D */
         return;
+    case PG_APERCU: apercuPageMaj(dt, retour); return;
+    case PG_FLUIDITE: fluiditeMaj(dt, retour); return;
     case PG_OPTIONS: {
         if (retour) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); return; }
         int change = IN.a || IN.gauche || IN.droite, sens = IN.gauche ? -1 : 1;
@@ -405,6 +417,7 @@ static void menusMaj(float dt) {
         case 18: if (IN.a) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); optionsSauver(); MN.page = PG_AUCUNE; titreEntrer(); } return;
         case OPT_VOYAGE: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         case OPT_NGPLUS: if (IN.a) { optionsSauver(); MN.page = PG_AUCUNE; ngProposer(); } return;   /* comme les options d'Animone 2D */
+        case OPT_FLUIDITE: if (IN.a) pageOuvrir(PG_FLUIDITE); return;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
         }
         optionsAppliquer(); optionsSauver();
@@ -418,6 +431,7 @@ static void menusMaj(float dt) {
     case PG_TOUCHES: touchesPageMaj(retour); return;
     case PG_NAS: nasPageMaj(retour); return;
     case PG_APPARENCE: grPageMaj(retour); return;
+    case PG_TENUES: tenuesPageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -427,6 +441,7 @@ static void menusMaj(float dt) {
         if (!IN.a || !MN.marchand) return;
         const char *id = MN.marchand->vend[MN.sel]; int prix = btqPrix(MN.marchand, MN.sel); const char *jt = btqJeton(MN.marchand);
         if (prix < 0) prix = prixBoutique(id);   /* une remise du calendrier (fetes.h) ; sinon le prix de la Boutique des Exploits, du marchand ambulant */
+        if (!strcmp(id, TENUES_LIGNE)) { tenuesOuvrir(); return; }
         if (!strcmp(id, "booster-duel")) { MN.page = PG_AUCUNE; duelMagasin(SUB_BOUTIQUE_); return; }   /* le magasin de boosters du Duel (duel.h) */
         if (!objetDe(id) || prix <= 0) { snprintf(MN.msg, sizeof MN.msg, "Ce n'est pas à vendre."); }
         else if (jt && sacCompte(jt) < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d %s.", prix - sacCompte(jt), objetNom(jt));
@@ -495,7 +510,7 @@ static void menusDessiner(void) {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         char vMus[8], vFx[8], vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
@@ -507,7 +522,8 @@ static void menusDessiner(void) {
             "La manette (ou le téléphone) vibre aux coups forts, aux captures, aux niveaux gagnés.", "La force des vibrations.",
             "Rapides : tout le combat va deux fois plus vite.", "Adoucit les bords des formes en 3D (surtout sur la télé). 4x : le plus lisse ; 2x ou Non : plus rapide. Change au prochain lancement du jeu.", "Grande : les menus et les textes sont plus gros (comme sur téléphone).", "Au doigt : gaucher met le bâton à droite et le bouton A à gauche.",
             "Comment jouer : tout ce qu'il faut savoir, chapitre par chapitre.", "Choisir le bouton de chaque action (valider, retour, menu, courir…).", "L'adresse du serveur d'Animone 3D sur le NAS (par défaut http://192.168.1.169:8886). Vide : l'adresse par défaut.", "Sauvegarde la partie, puis revient à l'écran titre.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.",
-            "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.", ""};
+            "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.",
+            "Mesure tous les modèles 3D sur cet appareil et liste ceux qui sont trop lourds.", ""};
         texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
@@ -531,6 +547,9 @@ static void menusDessiner(void) {
     case PG_TOUCHES: touchesPageDessiner(); break;
     case PG_NAS: nasPageDessiner(); break;
     case PG_APPARENCE: grPageDessiner(); break;
+    case PG_TENUES: tenuesPageDessiner(); break;
+    case PG_APERCU: apercuPageDessiner(); break;
+    case PG_FLUIDITE: fluiditeDessiner(); break;
     case PG_VOYAGE: {
         cadre("Voyage rapide");
         int n = nbVoyages();
@@ -548,10 +567,14 @@ static void menusDessiner(void) {
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             const char *id = MN.marchand->vend[MN.premier + k]; int pk = btqPrix(MN.marchand, MN.premier + k); const char *jt = btqJeton(MN.marchand);
             if (jt) snprintf(b, sizeof b, "%d jeton%s", pk, pk > 1 ? "s" : ""); else snprintf(b, sizeof b, "%d pièces", pk >= 0 ? pk : prixBoutique(id));
+            if (!strcmp(id, TENUES_LIGNE)) { ligneListe(k, MN.premier + k == MN.sel, tenuesTitre(), "essayer"); continue; }
             if (!strcmp(id, "booster-duel")) { char nm[64]; int pr; duelBoosterInfo(0, nm, sizeof nm, &pr); snprintf(b, sizeof b, "dès %d pièces", pr); ligneListe(k, MN.premier + k == MN.sel, nm, b); continue; }
             ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
         }
-        if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
+        if (n && !strcmp(MN.marchand->vend[MN.sel], TENUES_LIGNE)) {
+            texte(tenuesTitre(), dx, ly, 28 * ECH, C4(0x2f4030, 1));
+            texteBloc("Des vêtements, chapeaux et accessoires vendus seulement en ce moment. Essaie-les avant d'acheter : ils restent ensuite dans ta garde-robe.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+        else if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
             texte("Boosters de cartes", dx, ly, 28 * ECH, C4(0x2f4030, 1));
             texteBloc("Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
         else if (n) { const char *id = MN.marchand->vend[MN.sel];

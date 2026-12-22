@@ -14,7 +14,7 @@ static void tacAjouter(BoutonT *b, int *n, const char *nom, int quoi, Col c) {
     if (*n >= TAC_MAX) return;
     BoutonT *t = &b[(*n)++]; snprintf(t->nom, sizeof t->nom, "%s", nom); t->quoi = quoi; t->rang = 0; t->c = c;
 }
-static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER; }
+static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_TENUES || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER || MN.page == PG_FLUIDITE; }
 
 /* les boutons de la page, à leur place */
 static int tacBoutons(BoutonT *b) {
@@ -36,17 +36,22 @@ static int tacBoutons(BoutonT *b) {
         if (MN.fiche < P.n && P.equipe[MN.fiche].tenu[0]) TB("Reprendre l'objet", PB_Y, SKY);
         if (P.n > 1) TB(">", PB_D, GRIS);
         break;
-    case PG_DEX: x0 = 820; TB("< Page", PB_LB, GRIS); TB("Page >", PB_RB, MINT); break;
+    case PG_DEX: x0 = 820; TB("< Page", PB_LB, GRIS); if (dexVu(s)) TB("Voir en 3D", PB_A, SUN); TB("Page >", PB_RB, MINT); break;
+    case PG_APERCU: TB("<", PB_G, GRIS); TB("Rejouer", PB_A, MINT); TB("Son cri", PB_Y, SUN); TB(">", PB_D, GRIS); break;
+    case PG_FLUIDITE:
+        if (FLU.etat == 1) TB("Arrêter", PB_B, GRIS); else { if (FLU.etat == 2) TB(FLU.tous ? "Les trop lourds" : "Tous", PB_Y, SUN); TB(FLU.etat == 2 ? "Refaire le test" : "Lancer le test", PB_A, MINT); }
+        break;
     case PG_BADGES: x0 = W / 2.f - 300; x1 = W / 2.f + 300; y = DH - 98; TB("< Région", PB_LB, GRIS); TB("Région >", PB_RB, MINT); break;
     case PG_SAC: if (MN.cible >= 0) TB("Utiliser", PB_A, MINT); break;
-    case PG_BOUTIQUE: if (s < nl) TB(!strcmp(MN.marchand->vend[s], "booster-duel") ? "Ouvrir le magasin" : "Acheter", PB_A, MINT); break;
+    case PG_BOUTIQUE: if (s < nl) TB(!strcmp(MN.marchand->vend[s], "booster-duel") ? "Ouvrir le magasin" : !strcmp(MN.marchand->vend[s], TENUES_LIGNE) ? "Essayer" : "Acheter", PB_A, MINT); break;
+    case PG_TENUES: TB("De dos", PB_Y, GRIS); if (s < nl) TB(tenueAMoi(s) ? "La mettre" : "Acheter", PB_A, tenueAMoi(s) ? MINT : SUN); break;
     case PG_OPTIONS:
         if (s < OPT_GUIDE) { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } else TB(s == NOPT - 1 ? "Retour au menu" : "Ouvrir", PB_A, MINT);
         break;
     case PG_APPARENCE: {
         if (s >= GR_HASARD) { TB(s == GR_HASARD ? "Au hasard" : "Terminé", PB_A, MINT); break; }
         int coul = 1, k = s < GR_TAILLE ? grPartie(s, &coul) : 0, i = coul ? -1 : lookPiece(&P.look, k);
-        TB("<", PB_G, GRIS); if (i >= 0 && !apLibre(i) && APP[i].prix > 0) TB("Acheter", PB_A, SUN); TB(">", PB_D, MINT);
+        TB("<", PB_G, GRIS); if (i >= 0 && !apLibre(i) && apEnVente(i)) TB("Acheter", PB_A, SUN); TB(">", PB_D, MINT);
         break; }
     case PG_QUIJOUE: if (s > 0 && multiRejoignable(s - 1)) TB("Le rejoindre", PB_A, MINT); break;
     case PG_DUO: if (s == nl - 1) TB(duoActif() ? "Arrêter" : "C'est parti !", PB_A, MINT); else { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } break;
