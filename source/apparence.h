@@ -3,7 +3,7 @@
    - contenu/apparence3d.json (page d'admin du NAS → Personnages 3D) : les couleurs proposées, les pièces en formes simples
      (comme meubles3d.json : boite, sphere, cylindre, cone ; « jambe » = sur chaque jambe ; couleur « teinte » = la couleur choisie) ;
    - le héros : un corps de base (tête, yeux, mains, torse et bras de la couleur du haut, jambes couleur peau) + les pièces choisies ;
-     deux maillages (le corps, une jambe) refaits quand l'apparence change (joueurMaillage) ;
+     un maillage qui suit 15 os (persoPose), refait quand l'apparence change (joueurMaillage) ;
    - en ligne : l'apparence part avec la présence (« look », lookTexte) ; les autres joueurs sont dessinés avec la leur (apMaillageDe) ;
    - les pièces fermées (« verrou ») s'ouvrent par le drapeau « tenue:<id> » : une médaille (succes.json → « tenue », par son nom),
      la machine à coudre (recettes.json → « tenue ») ou l'achat dans la garde-robe (« prix »). La page : garde_robe.h.
@@ -54,6 +54,9 @@ static void apCharger(void) {
         for (int i = 0; i < APN && !ok; i++) if (APP[i].partie == k && !APP[i].verrou) { snprintf(AP_DEPART[k], sizeof AP_DEPART[k], "%s", APP[i].id); ok = 1; }
     }
 }
+/* les modèles prêts à porter (« modeles » : filles et garçons, demande de steve 2026-12-22) : une apparence complète, écrite comme lookTexte */
+static int apModeles(void) { apCharger(); return cJSON_GetArraySize(cJSON_GetObjectItem(AP_J, "modeles")); }
+static const char *apModele(int i, const char *cle) { return jstr(cJSON_GetArrayItem(cJSON_GetObjectItem(AP_J, "modeles"), i), cle, ""); }
 static int apIdx(const char *id) { apCharger(); if (!id || !id[0]) return -1; for (int i = 0; i < APN; i++) if (!strcmp(APP[i].id, id)) return i; return -1; }
 /* les choix d'une partie, dans l'ordre : -1 = aucun (chapeau, accessoire, bas), puis ses pièces */
 static int apChoix(int k, int *l) { apCharger(); int n = 0; if (apAucunPossible(k)) l[n++] = -1; for (int i = 0; i < APN; i++) if (APP[i].partie == k) l[n++] = i; return n; }
@@ -136,6 +139,7 @@ static V3 apCouleur(const char *c, int k, const Look *l) {
     if (!strncmp(c, "teinte", 6)) { V3 v = apV3(lookCoul(l, k));
         if (!strcmp(c, "teinte-sombre")) return vmul(v, .68f);
         if (!strcmp(c, "teinte-claire")) return v3(v.x + (1 - v.x) * .45f, v.y + (1 - v.y) * .45f, v.z + (1 - v.z) * .45f);
+        if (!strcmp(c, "teinte-vive")) return v3(fminf(1, v.x * 1.3f + .025f), fminf(1, v.y * 1.3f + .025f), fminf(1, v.z * 1.3f + .025f));     /* un reflet (des mèches) */
         return v; }
     int q = apPartie(c); if (q >= 0) return apV3(lookCoul(l, q));
     return couleurHex(c);
@@ -146,30 +150,115 @@ static int apSurBras(cJSON *f, V3 pos) {
     cJSON *b = cJSON_GetObjectItem(f, "bras"); if (cJSON_IsBool(b)) return cJSON_IsTrue(b);
     return fabsf(pos.x) >= .19f && pos.y >= .38f && pos.y <= .62f;
 }
-#define AP_EPAULE .66f            /* la hauteur des épaules : les bras tournent autour */
-/* les formes d'une pièce : sur le corps, sur la jambe (« jambe », repère de la hanche), ou sur un bras (bp : x > 0, bn : x < 0 ;
-   bp = NULL : sur le corps) */
-static int apFormes4(Constr *c, Constr *j, Constr *bp, Constr *bn, cJSON *formes, int k, const Look *l) {
-    cJSON *f; int n = 0;
+/* ---- le squelette des personnages (demande de steve, 2026-12-22 : « plus d'articulations ») : 15 os, le même pour tous.
+   Les pièces sont dessinées dans le repère d'avant (hanches à 32 cm, épaules à 66, cou à 74) et chaque sommet suit ses os d'après sa place :
+   n'importe quelle pièce de l'admin plie donc aux coudes, aux genoux et aux chevilles, sans rien y écrire. persoPose allonge les jambes et
+   les bras et rapetisse un peu la tête (PM_*, les mêmes que habMorpho de habitants.js). */
+enum { OSP_BASSIN, OSP_BUSTE, OSP_TETE, OSP_YEUX, OSP_MECHE, OSP_BRAS, OSP_AVBRAS = OSP_BRAS + 2, OSP_CUISSE = OSP_AVBRAS + 2, OSP_MOLLET = OSP_CUISSE + 2, OSP_PIED = OSP_MOLLET + 2, OSP_N = OSP_PIED + 2 };
+enum { ZO_TRONC, ZO_TETE, ZO_YEUX, ZO_CHEVEUX, ZO_BRAS, ZO_JAMBE };      /* ce que porte une forme */
+#define AP_EPAULE .66f            /* les hauteurs des articulations, dans le repère des pièces */
+#define AP_COUDE .54f
+#define AP_COU .74f
+#define AP_TAILLE_Y .42f
+#define AP_HANCHE .32f
+#define AP_GENOU (-.15f)          /* sous la hanche */
+#define AP_CHEVILLE (-.27f)
+#define PM_JAMBE 1.42f            /* les jambes, les bras et la tête, par rapport aux pièces */
+#define PM_BRAS 1.2f
+#define PM_TETE .9f
+#define PM_SEMELLE .08f           /* de la cheville au sol */
+static float apDoux(float a, float b, float x) { float t = clampf((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+/* jusqu'à 4 os et leurs poids pour un sommet en p (cote : 0 à gauche, x > 0 ; 1 à droite) */
+static void apPoids(int zone, int cote, V3 p, float *o) {
+    int os[4] = {0, 0, 0, 0}; float w[4] = {1, 0, 0, 0};
+    if (zone == ZO_TETE) os[0] = OSP_TETE;
+    else if (zone == ZO_YEUX) os[0] = OSP_YEUX;
+    else if (zone == ZO_CHEVEUX) { os[0] = OSP_TETE; os[1] = OSP_MECHE; w[1] = p.z < .1f ? apDoux(.95f, .62f, p.y) : 0; w[0] = 1 - w[1]; }
+    else if (zone == ZO_BRAS) { os[0] = OSP_BRAS + cote; os[1] = OSP_AVBRAS + cote; w[1] = apDoux(AP_COUDE + .035f, AP_COUDE - .035f, p.y); w[0] = 1 - w[1]; }
+    else if (zone == ZO_JAMBE) { float y = p.y - AP_HANCHE;
+        os[0] = OSP_CUISSE + cote; os[1] = OSP_MOLLET + cote; os[2] = OSP_PIED + cote;
+        float g = apDoux(AP_GENOU + .04f, AP_GENOU - .04f, y), c = apDoux(AP_CHEVILLE + .025f, AP_CHEVILLE - .005f, y);
+        w[2] = c; w[1] = g * (1 - c); w[0] = (1 - g) * (1 - c); }
+    else {      /* le tronc : le bassin, le buste ; sous les hanches (une jupe, une robe), le tissu suit un peu les cuisses */
+        os[0] = OSP_BASSIN; os[1] = OSP_BUSTE; os[2] = OSP_CUISSE + (p.x < 0);
+        w[1] = apDoux(AP_TAILLE_Y - .05f, AP_TAILLE_Y + .07f, p.y);
+        w[2] = apDoux(AP_HANCHE - .02f, AP_HANCHE - .2f, p.y) * .75f * apDoux(0, .09f, fabsf(p.x)); w[0] = 1 - w[1] - w[2];
+    }
+    for (int i = 0; i < 4; i++) { o[i] = (float)os[i]; o[4 + i] = w[i]; }
+}
+/* couper un triangle par des plans horizontaux, pour qu'un long morceau (une jambe de pantalon) plie bien ; puis l'ajouter avec ses os */
+typedef struct { float *v; int n, cap; } PeauC;
+static void apTriangle(PeauC *o, const float t[3][VF], int zone, int cote, const float *plans, int np) {
+    for (int k = 0; k < np; k++) {
+        float y = plans[k], d[3]; int haut = 0, bas = 0;
+        for (int i = 0; i < 3; i++) { d[i] = t[i][1] - y; if (d[i] > .004f) haut++; else if (d[i] < -.004f) bas++; }
+        if (!haut || !bas || fmaxf(d[0], fmaxf(d[1], d[2])) - fminf(d[0], fminf(d[1], d[2])) < .05f) continue;      /* (un petit triangle plie bien tout seul) */
+        int s = 0; for (int i = 0; i < 3; i++) { int a = d[i] > 0, b = d[(i + 1) % 3] > 0, c = d[(i + 2) % 3] > 0; if (a != b && a != c) s = i; }    /* le sommet seul de son côté */
+        const float *A = t[s], *B = t[(s + 1) % 3], *D = t[(s + 2) % 3]; float ab[VF], ad[VF];
+        float u = (y - A[1]) / (B[1] - A[1]), v = (y - A[1]) / (D[1] - A[1]);
+        for (int q = 0; q < VF; q++) { ab[q] = A[q] + (B[q] - A[q]) * u; ad[q] = A[q] + (D[q] - A[q]) * v; }
+        ab[12] = ad[12] = A[12];                      /* la case de la texture */
+        float x[3][3][VF];
+#define M3(i, p, q, r) memcpy(x[i][0], p, sizeof ab); memcpy(x[i][1], q, sizeof ab); memcpy(x[i][2], r, sizeof ab)
+        M3(0, A, ab, ad); M3(1, ab, B, D); M3(2, ab, D, ad);
+#undef M3
+        for (int i = 0; i < 3; i++) apTriangle(o, (const float (*)[VF])x[i], zone, cote, plans + k + 1, np - k - 1);
+        return;
+    }
+    if (o->n + 3 > o->cap) { o->cap = o->cap ? o->cap * 2 : 4096; o->v = (float *)realloc(o->v, sizeof(float) * VFOS * o->cap); }
+    for (int i = 0; i < 3; i++) { float *d = o->v + (size_t)o->n++ * VFOS; memcpy(d, t[i], sizeof(float) * VF); apPoids(zone, cote, v3(d[0], d[1], d[2]), d + VF); }
+}
+/* arrondir : une forme ronde a des normales partagées (la peau et le tissu sont lisses) ; les arêtes vives (plus de 50°) restent */
+static void apArrondir(Constr *c) {
+    static V3 *n; static int cap; if (c->n > 4000) return;
+    if (c->n > cap) { cap = c->n + 1000; n = (V3 *)realloc(n, sizeof(V3) * cap); }
+    for (int i = 0; i < c->n; i++) { const float *a = c->v + (size_t)i * VF; V3 s = v3(0, 0, 0);
+        for (int j = 0; j < c->n; j++) { const float *b = c->v + (size_t)j * VF;
+            if (fabsf(a[1] - b[1]) > 1e-4f || fabsf(a[0] - b[0]) > 1e-4f || fabsf(a[2] - b[2]) > 1e-4f) continue;
+            if (a[3] * b[3] + a[4] * b[4] + a[5] * b[5] > .62f) s = vadd(s, v3(b[3], b[4], b[5])); }
+        n[i] = vnorm(s); }
+    for (int i = 0; i < c->n; i++) { float *a = c->v + (size_t)i * VF; a[3] = n[i].x; a[4] = n[i].y; a[5] = n[i].z; }
+}
+static void apPeau(PeauC *o, Constr *c, int zone, int cote) {
+    static const float BRAS[] = {AP_COUDE + .035f, AP_COUDE, AP_COUDE - .035f}, TRONC[] = {AP_TAILLE_Y + .06f, AP_TAILLE_Y, AP_HANCHE - .04f, AP_HANCHE - .12f},
+        JAMBE[] = {AP_HANCHE + AP_GENOU + .04f, AP_HANCHE + AP_GENOU, AP_HANCHE + AP_GENOU - .04f, AP_HANCHE + AP_CHEVILLE + .02f}, CHEV[] = {.86f, .74f};
+    const float *pl = zone == ZO_BRAS ? BRAS : zone == ZO_JAMBE ? JAMBE : zone == ZO_TRONC ? TRONC : CHEV;
+    int np = zone == ZO_BRAS ? 3 : zone == ZO_JAMBE || zone == ZO_TRONC ? 4 : zone == ZO_CHEVEUX ? 2 : 0;
+    for (int i = 0; i + 2 < c->n; i += 3) apTriangle(o, (const float (*)[VF])(c->v + (size_t)i * VF), zone, cote, pl, np);
+    c->n = 0;
+}
+/* où va une forme de la partie k : la tête, un bras, une jambe, le tronc */
+static int apZone(cJSON *f, int k, V3 pos) {
+    if (cJSON_IsTrue(cJSON_GetObjectItem(f, "jambe"))) return ZO_JAMBE;
+    if (k == AP_YEUX) return ZO_YEUX;
+    if (k == AP_CHEVEUX) return ZO_CHEVEUX;
+    if (k == AP_VISAGE || k == AP_NEZ || k == AP_JOUES || k == AP_BARBE || k == AP_CHAPEAU) return ZO_TETE;
+    if (apSurBras(f, pos)) return ZO_BRAS;
+    return pos.y > .82f ? ZO_TETE : ZO_TRONC;       /* (des lunettes, un casque audio sur les oreilles) */
+}
+static int apFormesOs(PeauC *o, cJSON *formes, int k, const Look *l) {
+    cJSON *f; int n = 0; static Constr c;
     cJSON_ArrayForEach(f, formes) {
-        int jambe = cJSON_IsTrue(cJSON_GetObjectItem(f, "jambe"));
         texForme(f);
         const char *forme = jstr(f, "forme", "boite");
         V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
         V3 col = apCouleur(jstr(f, "couleur", "#888888"), k, l); float lum = (float)jnum(f, "lum", 0);
         int seg = (int)jnum(f, "seg", 8); if (seg < 3) seg = 3; if (seg > 32) seg = 32;
-        int bras = !jambe && bp && apSurBras(f, pos);
-        for (int m = 0; m < (cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir")) ? 2 : 1); m++) {
-            V3 p = pos, r = rot; if (m) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }
-            Constr *d = jambe ? j : bras ? (p.x >= 0 ? bp : bn) : c;
-            if (bras) p.y -= AP_EPAULE;              /* dans le repère de l'épaule */
+        int zone = apZone(f, k, pos), miroir = cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir"));
+        cJSON *profil = cJSON_GetObjectItem(f, "profil");
+        for (int cote = 0; cote < (zone == ZO_JAMBE ? 2 : 1); cote++) for (int m = 0; m < (miroir ? 2 : 1); m++) {
+            V3 p = pos, r = rot; if (m != cote) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }    /* (la jambe droite est le reflet de la gauche) */
+            int cc = zone == ZO_JAMBE ? cote : p.x < 0;
+            if (zone == ZO_JAMBE) { p.x += cote ? -.09f : .09f; p.y += AP_HANCHE; }
             M4 mt = transfo(p, r, t);
-            if (!strcmp(forme, "sphere")) { int so = (int)jnum(f, "seg", 10), la = (int)jnum(f, "lat", 6); cSphere(d, mt, col, lum, so < 3 ? 3 : so > 32 ? 32 : so, la < 2 ? 2 : la > 24 ? 24 : la); }
+            if (!strcmp(forme, "sphere")) { int so = (int)jnum(f, "seg", 10), la = (int)jnum(f, "lat", 6); cSphere(&c, mt, col, lum, so < 3 ? 3 : so > 32 ? 32 : so, la < 2 ? 2 : la > 24 ? 24 : la); }
             else if (!strcmp(forme, "cylindre") || !strcmp(forme, "cone"))
-                cTronc(d, mt, (float)jnum(f, "bas", 1), (float)jnum(f, "haut", !strcmp(forme, "cone") ? 0 : 1), col, lum, seg);
-            else if (!strcmp(forme, "prisme")) cPrisme(d, mt, col, lum);
-            else cBoite(d, mt, col, lum);
-            n++;
+                cTronc(&c, mt, (float)jnum(f, "bas", 1), (float)jnum(f, "haut", !strcmp(forme, "cone") ? 0 : 1), col, lum, seg);
+            else if (!strcmp(forme, "tour") && cJSON_IsArray(profil)) cTour(&c, mt, profil, col, lum, seg);
+            else if (!strcmp(forme, "prisme")) cPrisme(&c, mt, col, lum);
+            else cBoite(&c, mt, col, lum);
+            if (strcmp(forme, "boite") && strcmp(forme, "prisme")) apArrondir(&c);
+            apPeau(o, &c, zone, cc); n++;
         }
     }
     texFin();
@@ -177,16 +266,19 @@ static int apFormes4(Constr *c, Constr *j, Constr *bp, Constr *bn, cJSON *formes
 }
 static void persoConstruire(const Look *l, PersoM *pm) {
     apCharger();
-    Constr c = {0}, j = {0}, bp = {0}, bn = {0}; V3 peau = apV3(lookCoul(l, AP_PEAU)), habit = apV3(lookCoul(l, AP_HAUT));
-    if (AP_CORPS) apFormes4(&c, &j, &bp, &bn, AP_CORPS, AP_PEAU, l);   /* le corps de base (admin → Personnages → Corps) */
+    PeauC o = {0}; Constr c = {0}; V3 peau = apV3(lookCoul(l, AP_PEAU)), habit = apV3(lookCoul(l, AP_HAUT));
+    memset(pm, 0, sizeof *pm);
+    if (AP_CORPS) apFormesOs(&o, AP_CORPS, AP_PEAU, l);   /* le corps de base (admin → Personnages → Corps) */
     else {                                     /* le corps d'avant : torse et bras (la couleur du haut), mains, cou, jambe nue */
         cTronc(&c, transfo(v3(0, .5f, 0), v3(0, 0, 0), v3(1, .42f, 1)), .21f, .15f, habit, 0, 10);
-        cSphere(&c, transfo(v3(.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
-        cSphere(&c, transfo(v3(-.22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
-        cSphere(&c, transfo(v3(.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
-        cSphere(&c, transfo(v3(-.23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
         cTronc(&c, transfo(v3(0, .74f, 0), v3(0, 0, 0), v3(1, .08f, 1)), .08f, .08f, peau, 0, 8);
-        cTronc(&j, transfo(v3(0, -.15f, 0), v3(0, 0, 0), v3(1, .3f, 1)), .06f, .06f, peau, 0, 8);
+        apPeau(&o, &c, ZO_TRONC, 0);
+        for (int s = 0; s < 2; s++) { float x = s ? -1.f : 1.f;
+            cSphere(&c, transfo(v3(x * .22f, .55f, 0), v3(0, 0, 0), v3(.07f, .14f, .07f)), habit, 0, 8, 5);
+            cSphere(&c, transfo(v3(x * .23f, .41f, 0), v3(0, 0, 0), v3(.06f, .06f, .06f)), peau, 0, 6, 4);
+            apPeau(&o, &c, ZO_BRAS, s);
+            cTronc(&c, transfo(v3(x * .09f, .17f, 0), v3(0, 0, 0), v3(1, .3f, 1)), .06f, .06f, peau, 0, 8);
+            apPeau(&o, &c, ZO_JAMBE, s); }
     }
     if (!AP_AVEC_VISAGE) {                     /* sans pièces « visage » : la tête, les yeux et les joues d'avant */
         cSphere(&c, transfo(v3(0, .98f, 0), v3(0, 0, 0), v3(.3f, .29f, .29f)), peau, 0, 14, 10);
@@ -194,27 +286,75 @@ static void persoConstruire(const Look *l, PersoM *pm) {
             cSphere(&c, transfo(v3(s * .1f, .96f, .265f), v3(0, 0, 0), v3(.042f, .055f, .03f)), couleurHex("#2a1d16"), 0, 8, 5);
             cSphere(&c, transfo(v3(s * .17f, .89f, .24f), v3(0, 0, 0), v3(.045f, .03f, .02f)), couleurHex("#f2a0a0"), 0, 6, 4);
         }
+        apPeau(&o, &c, ZO_TETE, 0);
     }
-    for (int k = AP_PEAU + 1; k < AP_N; k++) {
-        int i = lookPiece(l, k); if (i < 0) continue;
-        apFormes4(&c, &j, AP_CORPS ? &bp : NULL, &bn, APP[i].formes, k, l);    /* (le corps d'avant : les bras restent sur le corps) */
-    }
-    pm->c = envoyer(&c); pm->j = envoyer(&j); pm->b[0] = envoyer(&bp); pm->b[1] = envoyer(&bn); pm->e = lookEchelle(l);
+    for (int k = AP_PEAU + 1; k < AP_N; k++) { int i = lookPiece(l, k); if (i >= 0) apFormesOs(&o, APP[i].formes, k, l); }
+    free(c.v);
+    pm->c.n = o.n; pm->e = lookEchelle(l);
+    glGenBuffers(1, &pm->c.vbo); glBindBuffer(GL_ARRAY_BUFFER, pm->c.vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * VFOS * o.n, o.v, GL_STATIC_DRAW); free(o.v);
 }
-static void persoLiberer(PersoM *m) { liberer(&m->c); liberer(&m->j); liberer(&m->b[0]); liberer(&m->b[1]); }
-static void dessinerPersoM(const PersoM *m, V3 p, float angle, float marche, float tTemps) {
-    float e = m->e > 0 ? m->e : 1, bob = fabsf(sinf(marche)) * 0.05f * e * (marche != 0);
-    M4 base = m4mul(m4mul(m4trans(v3(p.x, p.y + bob + sinf(tTemps * 2) * 0.008f * e, p.z)), m4rotY(angle)), m4echelle(v3(e, e, e)));
-    dessinerM(&m->c, base);
-    for (int s = -1; s <= 1; s += 2) {
-        float a = marche != 0 ? sinf(marche) * 0.7f * s : 0;
-        dessinerM(&m->j, m4mul(base, m4mul(m4trans(v3(s * .09f, .32f, 0)), m4rotX(a))));
+static void persoLiberer(PersoM *m) { liberer(&m->c); }
+
+/* la pose : la marche (genoux qui plient, talons qui se lèvent, bras et buste à l'opposé des jambes), la course (coudes pliés, penché en avant),
+   le repos (la respiration, la tête qui regarde autour, les yeux qui clignent), assis (sur une monture). os : 12 flottants par os */
+static void persoOs(float *os, int i, M4 g, V3 pivot, V3 ech) {
+    M4 k = m4mul(g, m4mul(m4echelle(ech), m4trans(v3(-pivot.x, -pivot.y, -pivot.z))));
+    for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) os[i * 12 + r * 4 + c] = k.m[c * 4 + r];
+}
+static void persoPose(const PersoM *m, float t, float *os) {
+    float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), un = 1;
+    float L1 = -AP_GENOU * PM_JAMBE, L2 = (AP_GENOU - AP_CHEVILLE) * PM_JAMBE, h[2], g[2], haut = 0;
+    for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f;
+        h[s] = A * ((.52f + .3f * K) * sf * c - .12f * K - .06f) - 1.35f * S;                       /* la cuisse : > 0 vers l'arrière */
+        g[s] = A * ((.75f + .75f * K) * fmaxf(0, -cf * c) + .12f + .15f * K) + 1.3f * S + .03f * R;     /* le genou plie quand la jambe revient */
+        haut = fmaxf(haut, L1 * cosf(h[s]) + L2 * cosf(h[s] + g[s])); }                              /* le pied le plus bas touche le sol */
+    haut = haut * (1 - S) + (L1 + L2) * S + PM_SEMELLE + A * K * .05f * fabsf(cf);
+    float penche = A * (.03f + .17f * K) + sinf(t * 1.9f) * .012f * R, souffle = 1 + .012f * sinf(t * 1.9f);
+    M4 b = m4mul(m4trans(v3(sinf(t * .7f) * .006f * R, haut, 0)), m4mul(m4rotY(A * .09f * sf), m4rotZ(A * .035f * cf)));
+    persoOs(os, OSP_BASSIN, b, v3(0, AP_HANCHE, 0), v3(1, 1, 1));
+    M4 u = m4mul(b, m4mul(m4trans(v3(0, AP_TAILLE_Y - AP_HANCHE, 0)), m4mul(m4rotY(-A * .24f * sf), m4rotX(penche))));
+    persoOs(os, OSP_BUSTE, u, v3(0, AP_TAILLE_Y, 0), v3(souffle, 1, souffle));
+    float regard = R * .22f * sinf(t * .43f) * apDoux(.2f, .8f, fabsf(sinf(t * .21f)));
+    M4 tt = m4mul(u, m4mul(m4trans(v3(0, AP_COU - AP_TAILLE_Y, 0)), m4mul(m4rotY(A * .13f * sf + regard), m4mul(m4rotX(-penche * .7f + sinf(t * .9f) * .02f * R), m4rotZ(sinf(t * .57f) * .025f * R)))));
+    V3 e = v3(PM_TETE, PM_TETE, PM_TETE);
+    persoOs(os, OSP_TETE, tt, v3(0, AP_COU, 0), e);
+    float cl = fmodf(t, 3.7f); un = cl > 3.5f && cl < 3.66f ? .12f : 1;                         /* un battement de paupières */
+    persoOs(os, OSP_YEUX, m4mul(tt, m4trans(v3(0, (.965f - AP_COU) * PM_TETE, 0))), v3(0, .965f, 0), v3(PM_TETE, PM_TETE * un, PM_TETE));
+    persoOs(os, OSP_MECHE, m4mul(tt, m4mul(m4trans(v3(0, (.95f - AP_COU) * PM_TETE, -.1f)), m4mul(m4rotX(A * (.1f + .22f * K + .05f * sinf(2 * f)) + .02f * sinf(t * 1.3f)), m4rotZ(A * .07f * sf)))),
+            v3(0, .95f, -.1f / PM_TETE), e);
+    for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f, x = c * .19f;
+        float a = A * (-(.45f + .35f * K) * sf * c + .1f * K) - .55f * S + sinf(t * 1.9f + s) * .025f * R;       /* le bras : à l'opposé de la jambe du même côté */
+        float d = -(.12f + A * (.22f + 1.15f * K + .2f * fmaxf(0, sf * c)) + .55f * S);                    /* le coude plie vers l'avant */
+        M4 q = m4mul(u, m4mul(m4trans(v3(x, AP_EPAULE - AP_TAILLE_Y, 0)), m4mul(m4rotZ(c * (.07f + .06f * A * K)), m4rotX(a))));
+        persoOs(os, OSP_BRAS + s, q, v3(x, AP_EPAULE, 0), v3(1, PM_BRAS, 1));
+        q = m4mul(q, m4mul(m4trans(v3(0, (AP_COUDE - AP_EPAULE) * PM_BRAS, 0)), m4rotX(d)));
+        persoOs(os, OSP_AVBRAS + s, q, v3(x, AP_COUDE, 0), v3(1, PM_BRAS, 1));
+        float hx = c * .09f; M4 j = m4mul(b, m4mul(m4trans(v3(hx, 0, 0)), m4mul(m4rotZ(c * .5f * S), m4rotX(h[s]))));
+        persoOs(os, OSP_CUISSE + s, j, v3(hx, AP_HANCHE, 0), v3(1, PM_JAMBE, 1));
+        j = m4mul(j, m4mul(m4trans(v3(0, -L1, 0)), m4rotX(g[s])));
+        persoOs(os, OSP_MOLLET + s, j, v3(hx, AP_HANCHE + AP_GENOU, 0), v3(1, PM_JAMBE, 1));
+        j = m4mul(j, m4mul(m4trans(v3(0, -L2, 0)), m4rotX(-(h[s] + g[s]) * (A > 0 ? .6f : 1))));
+        persoOs(os, OSP_PIED + s, j, v3(hx, AP_HANCHE + AP_CHEVILLE, 0), v3(1, 1, 1));
     }
-    for (int s = 0; s < 2; s++) if (m->b[s].vbo) {      /* les bras : à l'opposé de la jambe du même côté */
-        float a = marche != 0 ? sinf(marche) * 0.55f * (s ? -1 : 1) : sinf(tTemps * 2 + s) * .03f;
-        dessinerM(&m->b[s], m4mul(base, m4mul(m4trans(v3(0, AP_EPAULE, 0)), m4rotX(a))));
+}
+static int PERSO_ASSIS;            /* le prochain personnage est assis (le héros sur sa monture) */
+static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, float tTemps) {
+    PersoM *m = (PersoM *)pm; float e = m->e > 0 ? m->e : 1, dt = TEMPS - m->vu, but = marche != 0;
+    if (m->vu <= 0 || dt < 0 || dt > .5f) { m->pas = but; m->assis = (float)PERSO_ASSIS; dt = 0; }     /* il vient d'apparaître : pas de fondu */
+    float k = clampf(dt * 9, 0, 1);
+    m->pas += (but - m->pas) * k; m->assis += (PERSO_ASSIS - m->assis) * k;
+    if (marche != 0) {      /* la course se voit à la vitesse des pas (M.marche : 11 par seconde en marchant, 15 en courant) */
+        if (dt > .001f) { float v = (marche - m->phase) / dt; if (v > 0 && v < 40) m->course += (apDoux(12, 14.5f, v) - m->course) * k; }
+        m->phase = marche;
     }
-    dessinerOmbre(v3(p.x, p.y, p.z), 0.33f * e);
+    if (m->pas < .01f) m->pas = 0;
+    m->vu = TEMPS;
+    float os[OSP_N * 12]; persoPose(m, tTemps, os);
+    M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e)));
+    if (DESSIN_AUTOUR_ON) base = m4mul(DESSIN_AUTOUR, base);
+    dessinerOs(&m->c, base, os, OSP_N, 1, 1, 1, 1);
+    if (!PERSO_ASSIS) dessinerOmbre(v3(p.x, p.y, p.z), 0.33f * e);
 }
 
 /* le héros : ses maillages, refaits quand P.look change */

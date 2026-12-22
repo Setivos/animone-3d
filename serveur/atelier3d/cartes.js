@@ -374,6 +374,8 @@ PAGES.cartes = async z => {
     const changerP = (k, quoi, v) => { const nl = complet(); if (k === 'taille') nl.taille = v; else nl[k][quoi] = v; ecrireLook(nl); };
     z.open = true;
     z.append(el('p', {class: 'aide'}, propre ? 'Tenue à lui (pnj3d.json, enregistrée avec la carte).' : parNom ? 'Tenue de tous les « ' + h.nom + ' » (onglet Habitants). La changer ici la lui donne à lui seul.' : 'Tenue de départ. Changez une pièce pour lui en donner une.'));
+    if ((AP.modeles || []).length) z.append(el('div', {class: 'f-ligne'}, el('label', {}, 'Modèle tout prêt'), el('div', {class: 'outils', style: 'margin:0'},
+      ...AP.modeles.map(m => el('button', {class: 'b gris petit', onclick: () => { const nl = habLire(m.look); if (l.taille) nl.taille = l.taille; ecrireLook(nl); }}, m.nom)))));
     for (const k of HAB_PARTIES) {
       const p = k === 'peau' ? null : habPiece(AP, l, k), c = habCoul(AP, l, k);
       const pieces = (AP.pieces || []).filter(x => x.partie === k);

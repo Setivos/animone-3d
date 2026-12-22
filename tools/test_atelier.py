@@ -54,6 +54,12 @@ def main():
         verif([x['chemin'] for x in h['versions']] == ['theme.json'] and any('theme.json' in j['m'] for j in h['journal']), 'Historique des fichiers et journal')
         r = api('atelier/restaurer', {'chemin': 'theme.json', 'id': h['versions'][0]['id']})
         verif(api('atelier/lire', {'chemin': 'theme.json'})['donnees'].get('coins') == 0.4 and r.get('ok'), 'Remettre une version')
+        # une pièce détaillée (formes tournées, « tour ») enregistrée sans rien changer garde ses formes ; les modèles tout prêts restent
+        p = api('apparence_piece', {'id': 'corps-articule'}); api('apparence_ecrire', dict(p, version=None))
+        q = api('apparence_piece', {'id': 'corps-articule'})
+        verif([(x['forme'], x.get('profil')) for x in q['formes']] == [(x['forme'], x.get('profil')) for x in p['formes']] and any(x['forme'] == 'tour' for x in q['formes']),
+              'Personnages : le corps articulé garde ses formes en l\'enregistrant')
+        verif(len(api('atelier/lire', {'chemin': 'apparence3d.json'})['donnees'].get('modeles', [])) >= 6, 'Personnages : les modèles tout prêts sont gardés')
         # une correction sûre : une zone sans carte sur la carte du monde
         m = api('atelier/lire', {'chemin': 'monde.json'}); m['donnees']['zones'].append({'carte': 'carte-fantome', 'x': 0, 'y': 0, 'icone': 'route'})
         api('atelier/ecrire', {'chemin': 'monde.json', 'donnees': m['donnees'], 'version': m['version']})

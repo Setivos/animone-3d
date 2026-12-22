@@ -49,10 +49,26 @@ function habMat(pos, rot, t) {
   return p => [0, 1, 2].map(i => R[i][0] * p[0] * t[0] + R[i][1] * p[1] * t[1] + R[i][2] * p[2] * t[2] + pos[i]);
 }
 function habRGB(h) { const v = parseInt((h || '#888888').slice(1, 7), 16); return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255]; }
+// les proportions du jeu (persoPose de apparence.h, PM_*) : jambes et bras plus longs, tête un peu plus petite ; zone : ce que porte la forme
+function habMorpho(p, zone) {
+  const [x, y, z] = p, H = .27 * 1.42 + .08;                 // la hauteur des hanches, une fois les jambes allongées
+  if (zone === 'jambe') return [x, y < .05 ? y + .03 : H + (y - .32) * 1.42, z];
+  if (zone === 'tete') return [x * .9, H + .42 + (y - .74) * .9, z * .9];
+  if (zone === 'bras') return [x, H + .34 + (y - .66) * 1.2, z];
+  return [x, H + (y - .32) * (y < .3 ? 1.3 : 1), z];
+}
+function habZone(f, k) {        // comme apZone / apSurBras de apparence.h
+  if (f.jambe) return 'jambe';
+  if (['visage', 'yeux', 'nez', 'joues', 'cheveux', 'barbe', 'chapeau'].includes(k)) return 'tete';
+  const p = f.pos || [0, 0, 0];
+  if (typeof f.bras === 'boolean' ? f.bras : Math.abs(p[0]) >= .19 && p[1] >= .38 && p[1] <= .62) return 'bras';
+  return p[1] > .82 ? 'tete' : 'tronc';
+}
 function habTriangles(formes) {
   const T = [];
   for (const f of formes) {
-    const col = habRGB(f.couleur), m = habMat(f.pos || [0, 0, 0], f.rot || [0, 0, 0], f.taille || [.1, .1, .1]);
+    const col = habRGB(f.couleur), m0 = habMat(f.pos || [0, 0, 0], f.rot || [0, 0, 0], f.taille || [.1, .1, .1]), ech = f.ech || 1;
+    const m = f.zone ? p => habMorpho(m0(p), f.zone).map(v => v * ech) : m0;
     const tri = (a, b, c) => T.push([a, b, c, col]);
     if (f.forme === 'cylindre' || f.forme === 'cone') {
       const rb = f.bas ?? 1, rt = f.haut ?? (f.forme === 'cone' ? 0 : 1), sg = Math.max(3, Math.min(32, f.seg || 8));
@@ -62,6 +78,16 @@ function habTriangles(formes) {
         const h0 = m([Math.sin(a0) * rt, .5, Math.cos(a0) * rt]), h1 = m([Math.sin(a1) * rt, .5, Math.cos(a1) * rt]);
         const cb = m([0, -.5, 0]), ch = m([0, .5, 0]);
         tri(b0, b1, h1); tri(b0, h1, h0); if (rb > 0) tri(cb, b1, b0); if (rt > 0) tri(ch, h0, h1);
+      }
+    } else if (f.forme === 'tour' && (f.profil || []).length > 1) {      // une forme tournée (cTour de contenu.h)
+      const sg = f.seg || 8, pr = f.profil, pt = (j, [y, r]) => m([Math.sin(2 * Math.PI * j / sg) * r, y, Math.cos(2 * Math.PI * j / sg) * r]);
+      for (let j = 0; j < sg; j++) {
+        for (let n = 0; n + 1 < pr.length; n++) {
+          const a = pt(j, pr[n]), a1 = pt(j + 1, pr[n]), b = pt(j, pr[n + 1]), b1 = pt(j + 1, pr[n + 1]);
+          if (pr[n][1] > 0) tri(a, a1, b1); if (pr[n + 1][1] > 0) tri(a, b1, b);
+        }
+        const d = pr[0], h = pr[pr.length - 1];
+        if (d[1] > 0) tri(m([0, d[0], 0]), pt(j + 1, d), pt(j, d)); if (h[1] > 0) tri(m([0, h[0], 0]), pt(j, h), pt(j + 1, h));
       }
     } else if (f.forme === 'boite') {
       const q = []; for (let j = 0; j < 8; j++) q.push(m([j & 1 ? 1 : -1, j & 2 ? 1 : -1, j & 4 ? 1 : -1]));
@@ -111,6 +137,7 @@ function habFormes(AP, l) {
     const v = habRGB(t), hx = a => '#' + a.map(x => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, '0')).join('');
     if (c === 'teinte-sombre') return hx(v.map(x => x * .68));
     if (c === 'teinte-claire') return hx(v.map(x => x + (1 - x) * .45));
+    if (c === 'teinte-vive') return hx(v.map(x => Math.min(1, x * 1.3 + .025)));
     if (HAB_PARTIES.includes(c)) return habCoul(AP, l, c);
     return '#888888';
   };
@@ -119,16 +146,17 @@ function habFormes(AP, l) {
       const g = Object.assign({}, s, {couleur: teinte(s.couleur, k), pos: (s.pos || [0, 0, 0]).slice(), rot: (s.rot || [0, 0, 0]).slice()});
       delete g.miroir;
       if (m < 0) { g.pos[0] = -g.pos[0]; g.rot[1] = -g.rot[1]; g.rot[2] = -g.rot[2]; }
-      if (s.jambe) for (const c of [1, -1]) out.push(Object.assign({}, g, {pos: [g.pos[0] + c * .09, g.pos[1] + .32, g.pos[2]]}));
+      g.zone = habZone(g, k);
+      if (s.jambe) for (const c of [1, -1]) out.push(Object.assign({}, g, {pos: [c * (g.pos[0] + .09), g.pos[1] + .32, g.pos[2]], rot: [g.rot[0], c * g.rot[1], c * g.rot[2]]}));   // (la droite : le reflet)
       else out.push(g);
     }
   };
   const corps = PIECES.find(x => x.partie === 'corps');
   poser(corps ? corps.formes : HAB_CORPS_ANCIEN, 'peau');
-  if (!PIECES.some(x => x.partie === 'visage')) poser(HAB_VISAGE_ANCIEN, 'peau');
+  if (!PIECES.some(x => x.partie === 'visage')) poser(HAB_VISAGE_ANCIEN, 'visage');
   for (const k of HAB_PARTIES.slice(1)) { const p = habPiece(AP, l, k); if (p) poser(p.formes, k); }
   const e = habTaille(l) / 100;            // toute la personne, depuis les pieds (m4echelle de dessinerPersoM)
-  if (e !== 1) for (const g of out) { g.pos = g.pos.map(v => v * e); g.taille = (g.taille || [.1, .1, .1]).map(v => v * e); }
+  if (e !== 1) for (const g of out) g.ech = e;
   return out;
 }
 
@@ -278,6 +306,9 @@ PAGES.habitants = async z => {
       el('div', {style: 'margin:.4em 0'}, s === 'habitant' ? 'Apparence choisie ici, pour cet habitant.' : s === 'nom' ? 'Apparence de tous les « ' + sel.nom + ' » (' + n + ' sur les cartes).' :
         'Apparence de départ : les pièces du héros de départ, avec les couleurs de la carte. Changez une pièce ou une couleur pour lui en donner une.'),
       el('div', {class: 'outils'}, 'Changer l\'apparence de :', radio('habitant', 'cet habitant seulement'), radio('nom', 'tous les « ' + sel.nom + ' » (' + n + ')', false)),
+      (AP.modeles || []).length ? el('div', {class: 'f-ligne'}, el('label', {}, 'Modèle tout prêt'), el('div', {class: 'outils', style: 'margin:0'},
+        ...AP.modeles.map(m => el('button', {class: 'b gris petit', title: 'Lui donner toute cette apparence (chaque pièce se change ensuite)', onclick: () => {
+          const r = habLire(m.look); if (l.taille) r.taille = l.taille; ecrire(r, source(sel) || 'habitant'); }}, m.nom)))) : null,
       ...HAB_PARTIES.map(partie),
       habTailleChamp(l, v => changerPartie('taille', '', v)),
       el('div', {class: 'outils'},

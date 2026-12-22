@@ -115,7 +115,7 @@ function formesTriangles(modele, sel, osCouleurs, peintForce, liens) {
         ilot(2, 0, 0, Z, Y); qd(5, 1, 3, 7, [0, Y, Z, Y, Z, 0, 0, 0]); ilot(3, 0, 0, Z, Y); qd(0, 4, 6, 2, [0, Y, Z, Y, Z, 0, 0, 0]);
         ilot(4, 0, 0, X, Z); qd(6, 7, 3, 2, [0, Z, X, Z, X, 0, 0, 0]); ilot(5, 0, 0, X, Z); qd(0, 1, 5, 4, [0, 0, X, 0, X, Z, 0, Z]);
       } else if (forme === 'tour' && Array.isArray(s.profil) && s.profil.length > 1) {
-        const NL = lon + 2, pr = s.profil, tour = Math.PI * (L[0] + L[2]) * Math.max(...pr.map(x => x[1]));
+        const NL = s.seg || lon + 2, pr = s.profil, tour = Math.PI * (L[0] + L[2]) * Math.max(...pr.map(x => x[1]));
         const an = pr.map(([y, rr]) => { const a = []; for (let j = 0; j < NL; j++) a.push(pt(m, [Math.sin(2 * Math.PI * j / NL) * rr, y, Math.cos(2 * Math.PI * j / NL) * rr])); return a; });
         const ys = pr.map(x => x[0]), r0 = pr[0][1], rn = pr[pr.length - 1][1];
         ilot(1, -r0 * L[0], -r0 * L[2], r0 * L[0], r0 * L[2]); ilot(2, -rn * L[0], -rn * L[2], rn * L[0], rn * L[2]);

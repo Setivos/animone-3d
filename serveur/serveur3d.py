@@ -1240,7 +1240,7 @@ def meuble_remettre(sorte):
 # accessoires) en formes simples comme les meubles (+ « jambe » : sur chaque jambe ; couleur « teinte » = la couleur choisie par le joueur),
 # et les couleurs proposées pour chaque partie. La page change une pièce avec un aperçu du héros entier, en ajoute, en supprime.
 AP_PARTIES = ('peau', 'visage', 'yeux', 'nez', 'joues', 'cheveux', 'barbe', 'haut', 'bas', 'chaussures', 'chapeau', 'accessoire')   # + la pièce « corps » (le corps de base)
-AP_JETONS = ('teinte', 'teinte-sombre', 'teinte-claire') + AP_PARTIES
+AP_JETONS = ('teinte', 'teinte-sombre', 'teinte-claire', 'teinte-vive') + AP_PARTIES
 _ap_verrou = threading.Lock()
 
 
@@ -1294,6 +1294,11 @@ def apparence_formes_propres(m):
         s = dict(s, couleur='#888888')
         o = meuble_formes_propres([s])[0]
         o['couleur'] = c.lower()
+        if s.get('forme') == 'tour':     # une forme tournée (comme celles des Animones) : son profil [[hauteur -1 à 1, rayon], …]
+            pr = [[round(_nombre(a[0], -1, 1, 0), 3), round(_nombre(a[1], 0, 2, 0), 3)] for a in s.get('profil') or [] if isinstance(a, list) and len(a) == 2]
+            if not 2 <= len(pr) <= 40:
+                raise MajErreur('Une forme « tour » demande un profil de 2 à 40 points.')
+            o['forme'] = 'tour'; o['profil'] = pr; o['seg'] = int(_nombre(s.get('seg'), 3, 32, 8))
         if o['forme'] == 'sphere':       # (apFormes : 10 x 6 par défaut, pas 8 x 5 comme les meubles : on l'écrit toujours)
             o['seg'] = int(_nombre(s.get('seg'), 3, 32, 10)); o['lat'] = int(_nombre(s.get('lat'), 2, 16, 6))
         if s.get('jambe'):
