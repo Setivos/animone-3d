@@ -3089,6 +3089,37 @@ static int autotestMaj(float dt) {
             break; }
         if (ATH.phase == 15 && AT.t > .1f) { SVG.force = 0; sauvagesCarte(); P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 94: { /* les vraies ombres et les lumières de la nuit (idées 3 et 4 choisies par steve, 2026-12-22 ; eclairage.h) */
+        static const struct { const char *carte; float x, z, cam, dist, h; const char *nom; } V94[] = {
+            {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 8.5f, "94a-ombres-matin"}, {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 13, "94b-ombres-midi"},
+            {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 18.3f, "94c-ombres-soir"}, {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 22, "94d-village-nuit"},
+            {"bourg-trefle", 12.5f, 7.5f, .3f, 5, 22, "94e-pres-nuit"},
+            {"village-sakura", 8.5f, 5.5f, .2f, 9, 20.4f, "94f-sakura-crepuscule"}, {"noirmarais", 11.5f, 10.5f, .2f, 9, 22, "94g-marais-nuit"}, {"maison-rose", 4.5f, 3.5f, 0, 6, 21.9f, "94h-interieur-soir"}};
+        #define NV94 (int)(sizeof V94 / sizeof *V94)
+        if (ATH.phase == 0) { snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; M.nlignes = 0; MN.page = PG_AUCUNE; ATH.i = 0; ATH.phase = 1;
+            verifier(EG.pret == 1, "les cartes d'ombre et de lumière sont prêtes");
+            heureForcee = 8; float ox = soleilDirection(v3(0, 1, 0)).x; heureForcee = 18; float ox2 = soleilDirection(v3(0, 1, 0)).x;
+            verifier(ox > .3f && ox2 < -.3f, "le soleil passe d'est en ouest : les ombres tournent avec l'heure");
+            heureForcee = 13; float jour = allumeHeure(); heureForcee = 22; float soir = allumeHeure(); heureForcee = 2; float tard = allumeHeure();
+            verifier(jour == 0 && soir > .99f && tard > .3f && tard < .9f, "les vitres : éteintes le jour, allumées le soir, quelques-unes seulement en pleine nuit");
+            Mesh *lampe = meubleMesh("lampe", 0); NLUMP = 0; meubleLumiere(lampe, m4trans(v3(5, 0, 5))); meubleLumiere(meubleMesh("table", 0), m4id());
+            verifier(NLUMP == 1 && fabsf(LUMP[0].p.x - 5) < .3f && LUMP[0].p.y > .5f, "une lampe posée chez soi éclaire, une table non"); NLUMP = 0; }
+        if (ATH.phase == 1) {
+            if (ATH.i >= NV94) { ATH.phase = 3; AT.t = 0; OPT_OMBRES = OPT_LUMIERES = 0; C.id[0] = 0; heureForcee = 22; mondeEntrer("bourg-trefle", 12.5f, 7.5f); break; }
+            heureForcee = V94[ATH.i].h; int neuf = strcmp(C.id, V94[ATH.i].carte);
+            if (neuf) { C.id[0] = 0; mondeEntrer(V94[ATH.i].carte, V94[ATH.i].x ? V94[ATH.i].x : 3.5f, V94[ATH.i].z ? V94[ATH.i].z : 3.5f); if (!V94[ATH.i].x) voyager(V94[ATH.i].carte); }
+            if (V94[ATH.i].x) { M.x = V94[ATH.i].x; M.z = V94[ATH.i].z; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; }
+            M.angle = 0; M.camAngle = V94[ATH.i].cam; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = V94[ATH.i].dist; M.nlignes = 0; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .8f) { M.banniere = M.infoT = 0;
+            SDL_Log("[test] %s à %.1f h : %d appels, %d triangles ; ombres : %d appels, %d triangles ; %d lumières", C.id, heureForcee, STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.ombreA, STATS_IMAGE.ombreT, NLUM);
+            if (!ATH.i) verifier(STATS_IMAGE.ombreA > 3 && ECL.force > .3f, "le jour : les ombres du décor et des personnages");
+            if (heureForcee >= 20) { int n = 0; for (int i = 0; i < NLUM; i++) n += LUMI[i].seuil >= 0; verifier(NLUM > 0 && (C.interieur || n > 0), "la nuit : des lumières sur la carte"); }
+            verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000 && STATS_IMAGE.ombreT <= 150000, "les ombres et les lumières tiennent le budget");
+            capture(V94[ATH.i].nom); ATH.i++; ATH.phase = 1; break; }
+        if (ATH.phase == 3 && AT.t > .4f) { verifier(STATS_IMAGE.ombreA == 0 && ECL.note == 0, "options : ombres simples et sans lumières de nuit, rien de plus à dessiner");
+            capture("94i-sans-ombres-ni-lumieres"); ATH.phase = 4; break; }
+        if (ATH.phase == 4) { OPT_OMBRES = 2; OPT_LUMIERES = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
