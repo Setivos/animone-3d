@@ -49,6 +49,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`tenuEffet` / `tenuBonus`, jeu.h), météo et difficulté (`combat.json`, drapeaux `diff:facile` / `diff:defi`), 5e attaque (`B_OUBLIER`),
   brillants ; les évolutions et leur scène dans `source/evolution.h` (`E_EVOLUTION`). `tools/modeles.py` copie les 150 attaques,
   les talents et les évolutions. Captures `22-effets`, `23-combat-desert`, `39` à `42` (étape 57).
+- Effets et gestes des attaques (steve, 2026-12-22 : « plus diversifiés ») : `contenu/effets3d.json` = une recette par attaque (geste, charge, vol, impact, forme, c1, c2, n, taille), dessinée par
+  `source/attaques3d.h` (inclus par combat.h) ; `u` de 0 à 1, le coup porte à `u = .5`. Gestes : `GESTES` / `geste()` de `gen_animone3d.py` (`python3 tools/gen_animone3d.py squelettes`) + `GESTES3D`, `gestePourFamille`
+  (ce que chaque squelette sait faire), `gesteChemin` (la course vers la cible). Un nouveau nom s'ajoute dans la table (`CH_NOMS`, `VO_NOMS`, `IM_NOMS`, `FORMES3D`) et son `case`. Sans recette, ou « anim » changé
+  dans l'atelier : les 21 effets d'effets.h. Durée : `B.attD`, avancement `ATT_U`. Étape 88 ; pour regarder : `ANIMONE3D_ETAPE=88 ANIMONE3D_ATTAQUES=toutes|<id>,<id>` (`ANIMONE3D_ATTAQUES_COTE=1` : l'adversaire attaque).
 - Sac en combat (steve, 2026-12-17) : états `B_SAC` (poches Bulles / Soins, `SACC`) et `B_SACQUI` de combat.h ; `bulleBonus` (toutes les sortes de Bulles d'Animone 2D), `soinAppliquer`
   (soins et rappels, aussi dans le sac du menu). La Bulle simple est dans `P.bulles`, les autres sortes dans `P.sac`. Fermé en ligne (`B.pvp`). Étape 77 du scénario.
 - Jour, nuit, météo (lot 2) : `heureJeu` / `estNuit` / `nuitFacteur` et `ambianceMoment` (carte.h : `C.ambBase` = l'ambiance de la carte,
@@ -285,7 +289,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `source/emotes.h` : la roue des gestes (`IN.geste` : ZL, clic du stick gauche, G, bouton au visage ; `ACT_GESTE`), « geste » de la présence (`joueurEnLigne`, en_ligne.h).
   `source/reactions.h` + `contenu/reactions.json` : les habitants tout près disent un mot et répondent aux gestes ; dort pendant les tests sauf `RE.force`.
   `source/mode_photo.h` (`PHO`, `PL_*`) : filtres `PF_*` (`FSPHOTO`), cadres `PC_*` (`photoCadre`), zone 16:9 `photoZone` (album.h). Pêche : gestes `GE_LANCER`…`GE_RATE`,
-  canne `peCanne`, `PE_SORT` (l'Animone bondit avant le combat). Étapes 88 à 91, captures 98u-98v.
+  canne `peCanne`, `PE_SORT` (l'Animone bondit avant le combat). Étapes 89 à 92, captures 98u-98v.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).
