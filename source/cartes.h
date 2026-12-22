@@ -30,7 +30,10 @@ static Habitant *cartesHabitant(int id, int x, int z, const char *nom, const cha
     /* une tenue qui se reconnaît : violet (joueur de cartes), or (champion), nuit étoilée (le Grand Maître) */
     h->corps = !strcmp(role, "cartes-maitre") ? construirePerso(couleurHex("#e8e0ff"), couleurHex("#3b2a6b"))
              : champion ? construirePerso(couleurHex("#5a3a1c"), couleurHex("#e0a92a")) : construirePerso(couleurHex("#2b2236"), couleurHex("#8a5ad6"));
-    pnjSiNomme(h);
+    pnjSiNomme(h, !strcmp(role, "cartes-maitre") ? "yeux:malins:5a4ac8,cheveux:longs:e8e0ff,barbe:barbe-longue:e8e0ff,haut:kimono:3b2a6b,bas:pantalon-large:2a2f4a,chaussures:sandales:8a5a34,chapeau:magicien:3b2a6b"
+        : champion ? "yeux:malins:6b4a1f,cheveux:banane:5a3a1c,haut:champion:e0a92a,bas:pantalon:2a2f3a,chaussures:bottes-champion:e0a92a"
+        : id % 2 ? "yeux:petillants:5a3a8a,cheveux:queue:2b2236,haut:teddy:8a5ad6,bas:short-jean:3d4f7a,chaussures:montantes:8a5ad6,accessoire:sacoche:e0a92a"
+        : "yeux:malins:3a2a5a,cheveux:undercut:2b2236,haut:teddy:8a5ad6,bas:jean:2a2f3a,chaussures:baskets:8a5ad6,accessoire:lunettes:2b2236");
     h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
     return h;
 }

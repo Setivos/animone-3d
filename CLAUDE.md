@@ -266,8 +266,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   sa place (`apZone` : tête, bras, jambe, tronc), donc une pièce n'a rien à écrire pour plier ; `persoPose` = marche, course, repos (respiration, regard, paupières),
   assis (`PERSO_ASSIS`, monture). Proportions `PM_*` = `habMorpho` de habitants.js (garder pareils). `apArrondir` : normales lissées ; couleur « teinte-vive », forme « tour » (profil).
   Modèles tout prêts (3 filles, 3 garçons) : `"modeles"` d'apparence3d.json (`apModele`, ligne `GR_MODELE` de Mon apparence, boutons des Habitants et de « Sa tenue »).
-  Corps `corps-articule` et 40 pièces : `python3 tools/personnages3d.py` (une fonction `@piece` par pièce ; ne touche pas aux autres). Pour regarder :
-  `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>` en ajoute une). Étape 83 du scénario.
+  Toutes les pièces : `python3 tools/personnages3d.py` (une fonction `@piece` par pièce ; la garde-robe de départ dans `tools/personnages3d_base.py`, refaite au même niveau,
+  steve, 2026-12-22 : « ce niveau de détails, mais en adaptable »). Une pièce redessinée garde sa place, son nom et « comment l'avoir » ; l'empreinte de son ancien dessin va dans
+  `"avant"` d'apparence3d.json : `redessiner_pieces` (serveur3d.py) la remplace sur le NAS si personne ne l'y a changée. `"couvre"` (une hauteur) : un chapeau rentre les cheveux
+  au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m
+  (`AP_LOIN`, moitié moins de triangles : budget des cartes). Habitants ajoutés par le jeu : leur tenue par défaut dans `pnjSiNomme(h, tenue)`. Étape 84 du scénario. Pour regarder :
+  `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin). Étape 83 du scénario.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).

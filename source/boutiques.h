@@ -85,7 +85,10 @@ static void btqPnj(int id, int x, int z, const char *nom, const char *role, V3 c
     Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
     h->sorte = HB_PNJ; h->id = id; snprintf(h->nom, sizeof h->nom, "%s", nom); snprintf(h->role, sizeof h->role, "%s", role);
     h->x = h->x0 = x + .5f; h->z = h->z0 = z + .5f; h->rx0 = x; h->rz0 = z;
-    h->corps = construirePerso(cheveux, habit); pnjSiNomme(h); h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
+    h->corps = construirePerso(cheveux, habit); pnjSiNomme(h, !strcmp(role, "exploits")
+        ? "yeux:grands-cils:5a3a8a,cheveux:chignon:e8e4dc,haut:veste:6b4fa0,bas:jupe-plissee:3a2c5a,chaussures:babies:2a2430,accessoire:lunettes:e0a92a"
+        : "yeux:malins:5a3a1c,cheveux:milongs:7a4a22,barbe:guidon:7a4a22,haut:blouson-aventure:3f7d5c,bas:pantalon-cargo:8a6a44,chaussures:randonnee:7a4a22,chapeau:explorateur:8a6a44,accessoire:sac-aventure:c8553c");
+    h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
 }
 static int btqRole(const char *role) { for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].role, role)) return 1; return 0; }
 /* appelé par carteCharger (après les joueurs de cartes) : le vendeur des Exploits sur sa carte, le marchand ambulant du jour */

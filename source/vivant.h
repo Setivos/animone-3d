@@ -376,7 +376,8 @@ static void fantomesPlacer(void) {
         h->argent = VIV.faRecompense; h->x = h->x0 = fx + .5f; h->z = h->z0 = fz + .5f; h->angle = 0; h->rx0 = fx; h->rz0 = fz;
         snprintf(h->texte[0], 200, "Une silhouette un peu transparente... C'est le souvenir de %s, passé par ici avec son équipe.", VS.fant[k].nom);
         snprintf(h->texte[1], 200, "Si tu le bats, %s le saura en lisant son courrier !", VS.fant[k].nom); h->ntexte = 2;
-        h->corps = construirePerso(couleurHex("#c9c3e6"), couleurHex("#9a92c8")); h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[fz][fx];
+        h->corps = construirePerso(couleurHex("#c9c3e6"), couleurHex("#9a92c8"));
+        pnjSiNomme(h, "peau::d8d4f0,yeux:ronds:6a62a0,joues:roses:b8b0e0,cheveux:courts:c9c3e6,haut:sweat:9a92c8,bas:pantalon:8a82b8,chaussures:chaussures:7a72a8"); h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[fz][fx];
     }
 }
 /* un fantôme battu (histoire.h, finCombatHistoire) : son joueur reçoit un mot */

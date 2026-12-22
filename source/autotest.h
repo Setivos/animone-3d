@@ -105,6 +105,13 @@ static void autotestCoiffures(int sorte) {
         ATC.n = 0; ATC.sorte = sorte;
         static const char *cheveux[] = {"rase", "brosse", "courts", "degarni", "samourai", "raie", "meche", "afro", "dreadlocks", "boucles"};
         if (sorte == 6) for (int i = 0; i < apModeles() && ATC.n < 40; i++) { Look l; lookLire(&l, apModele(i, "look")); persoConstruire(&l, &ATC.m[ATC.n++]); }   /* les modèles tout prêts, en entier */
+        else if (sorte == 7) for (int g = 0; g < 14; g++) {      /* des mélanges de toute la garde-robe */
+            Look l; memset(&l, 0, sizeof l);
+            for (int k = AP_PEAU; k < AP_N; k++) { int nb = 0; for (int i = 0; i < APN; i++) if (APP[i].partie == k) nb++;
+                int v = nb ? (g * 5 + k * 3 + g / 3) % nb : 0; if ((k == AP_BARBE && g % 4) || (k == AP_CHAPEAU && g % 3 == 0) || (k == AP_NEZ && g % 2)) { strcpy(l.piece[k], "-"); continue; }
+                for (int i = 0; i < APN; i++) if (APP[i].partie == k && v-- == 0) snprintf(l.piece[k], 24, "%s", APP[i].id);
+                l.coul[k] = APC[k][(g * 3 + k) % APNC[k]]; }
+            persoConstruire(&l, &ATC.m[ATC.n++]); }
         else for (int i = 0; i < APN && ATC.n < 40; i++) {
             Look l; memset(&l, 0, sizeof l);
             if (APP[i].partie != (sorte == 4 ? AP_CHEVEUX : AP_BARBE)) continue;
@@ -2056,7 +2063,7 @@ static int autotestMaj(float dt) {
             { Look l; verifier(el >= 0, "l'Archiviste Eloi est là"); if (el >= 0) { pnjLook(&C.pnj[el], "#000000", "#000000", &l);
               verifier(lookPiece(&l, AP_ACCESSOIRE) == apIdx("lunettes"), "l'apparence par le nom : l'Archiviste Eloi a ses lunettes"); } }
             { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Archiviste Eloi"); h.id = 999; h.corps = construirePerso(couleurHex("#000000"), couleurHex("#000000"));
-              pnjSiNomme(&h); verifier(h.pm.c.vbo != 0, "un habitant ajouté par le jeu prend l'apparence de son nom"); liberer(&h.corps); persoLiberer(&h.pm); }
+              pnjSiNomme(&h, NULL); verifier(h.pm.c.vbo != 0, "un habitant ajouté par le jeu prend l'apparence de son nom"); liberer(&h.corps); persoLiberer(&h.pm); }
             M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("75-habitants"); ATH.phase = 2; break; }
@@ -2649,6 +2656,29 @@ static int autotestMaj(float dt) {
             char n[40]; snprintf(n, sizeof n, "83c-%s-village", apModele(ATH.i, "id")); capture(n); ATH.phase = ++ATH.i < apModeles() ? 3 : 5; break; }
         if (ATH.phase == 5) { M.monture = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
             P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 84: { /* toute la garde-robe détaillée, et tout se mélange (demande de steve, 2026-12-22 : « ce niveau de détails, mais en adaptable ») */
+        if (ATH.phase == 0) {
+            apCharger(); int bonnes = 1, gros = 0, petit = 1 << 30, chap = 0, sous = 1, taille = 1;
+            for (int g = 0; g < 60; g++) {      /* des mélanges : à la fin, chaque pièce a été portée */
+                Look l; memset(&l, 0, sizeof l);
+                for (int k = AP_PEAU; k < AP_N; k++) { int nb = 0, v = 0; for (int i = 0; i < APN; i++) if (APP[i].partie == k) nb++;
+                    v = nb ? (g * (k % 3 + 1) + g / nb + k * 7) % nb : 0;
+                    for (int i = 0; i < APN; i++) if (APP[i].partie == k && v-- == 0) snprintf(l.piece[k], 24, "%s", APP[i].id);
+                    l.coul[k] = APC[k][(g + k) % APNC[k]]; }
+                PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m); int t = m.c.n / 3; if (t > gros) gros = t; if (t < petit) petit = t; if (t < 3000) bonnes = 0; persoLiberer(&m); }
+            verifier(bonnes && gros < 26000, "soixante mélanges au hasard : tous complets, aucun trop lourd"); SDL_Log("[test] mélanges : %d à %d triangles", petit, gros);
+            /* une coiffure en pétard sous chaque chapeau qui couvre : rien ne dépasse ; une ceinture sous une robe */
+            for (int i = 0; i < APN; i++) if (APP[i].partie == AP_CHAPEAU && APP[i].couvre > 0) { chap++; PeauC o; memset(&o, 0, sizeof o); Look l; memset(&l, 0, sizeof l);
+                int q = apIdx("petard"); AP_COUVRE = APP[i].couvre; if (q >= 0) apFormesOs(&o, APP[q].formes, AP_CHEVEUX, &l); AP_COUVRE = 0;
+                float haut = 0; for (int s = 0; s < o.n; s++) haut = fmaxf(haut, o.v[(size_t)s * VFOS + 1]); if (haut < 1.2f || haut > 1.34f) { sous = 0; SDL_Log("[test] %s : cheveux jusqu'à %.2f", APP[i].id, haut); } free(o.v); }
+            verifier(chap >= 8 && sous, "les cheveux restent sous les chapeaux");
+            { PeauC o; memset(&o, 0, sizeof o); Look l; memset(&l, 0, sizeof l); int q = apIdx("pantalon"), r = apIdx("robe"); AP_COUVRE_BAS = r >= 0 ? APP[r].couvre : 0; if (q >= 0) apFormesOs(&o, APP[q].formes, AP_BAS, &l); AP_COUVRE_BAS = 0;
+              for (int s = 0; s < o.n; s++) { float *a = o.v + (size_t)s * VFOS; if (a[1] > .36f && (fabsf(a[0]) > .17f || fabsf(a[2]) > .15f)) taille = 0; }
+              verifier(o.n > 0 && taille, "la ceinture reste sous une robe"); free(o.v); }
+            AT.planche = 7; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("84-melanges"); ATH.phase = 2; break; }
+        if (ATH.phase == 2) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0; ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
