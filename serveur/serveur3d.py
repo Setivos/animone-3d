@@ -658,7 +658,7 @@ def publication_vue():
 MOD_FORMES = ('sphere', 'cone', 'cylindre', 'boite', 'tour', 'prisme')
 MOD_OS = ('corps', 'tete', 'bras', 'jambe', 'patte', 'aile', 'queue', 'pied', 'nageoire', 'queue2', 'antenne', 'satellite',
           'patte.av', 'patte.ar', 'patte.1', 'patte.2', 'patte.3', 'patte.4', 'anneau.1', 'anneau.2', 'anneau.3', 'roue.av', 'roue.ar') + tuple('tentacule.%d' % k for k in range(1, 9))
-MOD_FAMILLES = ('bipede', 'quadrupede', 'oiseau', 'dragon', 'slime', 'poisson', 'serpent', 'insecte', 'tentacules', 'fantome', 'roulant')   # FAMILLES de gen_animone3d.py
+MOD_FAMILLES = ('bipede', 'quadrupede', 'oiseau', 'dragon', 'griffon', 'slime', 'poisson', 'serpent', 'insecte', 'tentacules', 'fantome', 'roulant')   # FAMILLES de gen_animone3d.py
 _gen_mod = None
 
 

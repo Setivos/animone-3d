@@ -173,7 +173,7 @@ PLUS_SIMPLES = {1: [{'lon': 7, 'lat': 5, 'seg': 6}, {'lon': 6, 'lat': 4, 'seg': 
 BUDGET = {1: 1500, 2: 500}
 # si cela ne suffit pas (modèles détaillés de tools/recettes3d.py) : « prof » = le profil des formes « tour » réduit à 3 anneaux,
 # « mini » = les détails plus petits que cela (en mètres) ne sont plus dessinés de loin
-PLUS_SIMPLES[1] += [dict(PLUS_SIMPLES[1][-1], prof=3, mini=m) for m in (.012, .02, .03, .045)]
+PLUS_SIMPLES[1] += [dict(PLUS_SIMPLES[1][-1], prof=3, mini=m) for m in (.012, .02, .03, .045, .06, .075, .09)]
 PLUS_SIMPLES[2] += [dict(PLUS_SIMPLES[2][-1], prof=3, mini=m) for m in (.02, .03, .035, .04, .045, .05, .055, .06, .065, .07, .08, .1)]
 # « detail » d'une forme (tools/dessin3d.py) : « fin » pour les grandes formes (plus de facettes de près, LOD 0),
 # « petit » pour les détails (reflets, griffes, taches : peu de facettes, presque rien de loin)
@@ -189,16 +189,21 @@ def profilSimple(p):
 def formes(modele, sq=None, lod=0, L=None):
     """les triangles des formes ; avec un squelette (sq), chaque forme est rattachée à un os"""
     if L is None and lod in BUDGET:
+        n = lambda f: sum(len(t) for t in f.groupes.values())
         for L2 in [LODS[lod]] + PLUS_SIMPLES[lod]:
             f = formes(modele, sq, lod, L2)
-            if sum(len(t) for t in f.groupes.values()) <= BUDGET[lod]: return f
+            if n(f) <= BUDGET[lod]: break
+        for q in (2, 3, 4, 6):                                          # tout d'un coup presque plus rien (des pétales tous pareils) : on en garde un sur q
+            if n(f) >= BUDGET[lod] * .3: break
+            g = formes(modele, sq, lod, dict(L2, un_sur=q))
+            if n(g) <= BUDGET[lod]: f = g
         return f
     f = Faces(); L = L or LODS[lod]
-    for s in modele:
+    for rang, s in enumerate(modele):
         forme = s.get('forme', 'sphere')
         pos, taille, rot = s.get('pos', [0, 0, 0]), s.get('taille', [.1, .1, .1]), s.get('rot', [0, 0, 0])
         col, lum = s.get('couleur', '#888888'), bool(s.get('lumineux'))
-        if sorted(taille)[1] < L.get('mini', 0): continue
+        if sorted(taille)[1] < L.get('mini', 0) and (not L.get('un_sur') or rang % L['un_sur'] or sorted(taille)[1] < .02): continue
         for k in range(2 if s.get('miroir') else 1):
             p, r = list(pos), list(rot)
             if k: p[0], r[1], r[2] = -p[0], -r[1], -r[2]
@@ -226,6 +231,7 @@ FAMILLES = {
     'oiseau': ['racine', 'corps', 'tete', 'aile.g', 'aile.d', 'patte.g', 'patte.d', 'queue'],
     # (demande de steve, 2026-12-22 : un squelette qui va à chaque corps)
     'dragon': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'jambe.g', 'jambe.d', 'aile.g', 'aile.d', 'queue'],   # debout, avec des ailes
+    'griffon': ['racine', 'corps', 'tete', 'patte.av.g', 'patte.av.d', 'patte.ar.g', 'patte.ar.d', 'aile.g', 'aile.d', 'queue'],     # à quatre pattes, avec des ailes
     'slime': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'pied.g', 'pied.d', 'queue'],      # une goutte molle : elle s'écrase et rebondit
     'poisson': ['racine', 'corps', 'tete', 'nageoire.g', 'nageoire.d', 'patte.g', 'patte.d', 'queue', 'queue2'],    # nage dans l'air
     'serpent': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'anneau.1', 'anneau.2', 'anneau.3', 'queue'],        # des anneaux qui ondulent
@@ -236,7 +242,7 @@ FAMILLES = {
     'roulant': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'roue.av.g', 'roue.av.d', 'roue.ar.g', 'roue.ar.d'], # un robot sur ses roues
 }
 PARENT = {'racine': None, 'corps': 'racine', 'queue2': 'queue', 'anneau.2': 'anneau.1', 'anneau.3': 'anneau.2'}   # les autres : corps
-PIEDS = {'quadrupede': 'patte', 'oiseau': 'patte', 'poisson': 'patte', 'slime': 'pied'}      # le nom des jambes (sinon : jambe)
+PIEDS = {'quadrupede': 'patte', 'griffon': 'patte', 'oiseau': 'patte', 'poisson': 'patte', 'slime': 'pied'}      # le nom des jambes (sinon : jambe)
 
 def squelette(famille, modele):
     """les os d'un Animone : où chaque forme s'accroche, et les pivots (calculés sur les formes)"""
@@ -247,7 +253,7 @@ def squelette(famille, modele):
     tete = next((s for s in modele if s.get('tete')), tete)           # « tete » : la forme dit elle-même qu'elle est la tête
     if tete and not any(s['pos'][1] < tete['pos'][1] - .2 for s in spheres): tete = None   # une seule boule : pas de cou
     ty, tr, tz = (tete['pos'][1], tete['taille'][1], tete['pos'][2]) if tete else (99, 0, 0)
-    membreHaut = 'aile' if famille == 'oiseau' else 'nageoire' if famille == 'poisson' else 'bras'
+    membreHaut = 'aile' if famille in ('oiseau', 'griffon') else 'nageoire' if famille == 'poisson' else 'bras'
     def os_de(p, force=None):
         x, y, z = p
         cote = 'g' if x > 0 else 'd'                       # l'Animone regarde vers +z : sa gauche est en +x
@@ -257,7 +263,7 @@ def squelette(famille, modele):
         if z <= -.24 and abs(x) < .2: n = 'queue'
         elif y >= ty - tr * .8: n = 'tete'
         elif y < .22 and abs(x) > .05:
-            n = ('patte.' + ('av' if z > 0 else 'ar') + '.' + cote) if famille == 'quadrupede' else \
+            n = ('patte.' + ('av' if z > 0 else 'ar') + '.' + cote) if famille in ('quadrupede', 'griffon') else \
                 (PIEDS.get(famille, 'jambe') + '.' + cote)
         elif abs(x) >= .15 and famille != 'quadrupede': n = membreHaut + '.' + cote
         else: n = 'corps'
@@ -388,7 +394,7 @@ def poseFamille(famille, anim, n, u):
     if famille in FLOTTE and anim != 'ko':
         if n == 'racine': t[1] += FLOTTE[famille] * (1 + .45 * s(w)) * (1 if calme or avance else 1 - f1)
         if role in ('patte', 'jambe', 'pied') and avance: r[0] = 20 + 10 * s(w + cote)
-    if famille == 'dragon' and role == 'aile' and calme: r[2] = cote * 12 * s(w)
+    if famille in ('dragon', 'griffon') and role == 'aile' and calme: r[2] = cote * 12 * s(w)
     if famille == 'slime':
         if n == 'racine' and avance: t[1] = (.22 if vite else .13) * max(0, s(w))
         if role == 'pied': r = [0, 0, 0]

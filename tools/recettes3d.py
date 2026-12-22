@@ -11,15 +11,9 @@ tools/modeles.py prend ces recettes avant le générateur tools/dessin3d.py. Les
 import json, math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI)
 sys.path.insert(0, ICI)
-from detail3d import (Modele, clair, sombre, melange, plus, ENCRE, GOUTTE, OEUF, CLOCHE, FEUILLE, PLUME, PETALE, CORNE)   # noqa: E402
+from detail3d import Modele                                     # noqa: E402
+from corps3d import *                                           # noqa: E402,F403  (la palette, les morceaux, les corps tout prêts)
 
-RECETTES = {}      # id -> (squelette, fonction)
-def recette(id_, squelette):
-    def d(f): RECETTES[id_] = (squelette, f); return f
-    return d
-
-FEU = ['#f4511e', '#ff9a1f', '#ffe066']
-FEU_BLEU = ['#1fb5b0', '#5fe8d8', '#dffff6']
 
 
 # ================================================================ debout sur deux pattes
@@ -65,14 +59,6 @@ def montagnours(m):
 
 
 # ================================================================ à quatre pattes
-def quatre(m, c, bas, x=.12, zav=.12, zar=-.2, haut=.3, r=.058, corps=(.18, .17, .27), y=.37, z=-.05, **pat):
-    """le corps et les quatre pattes d'un animal"""
-    C = m.boule((0, y, z), corps, c, det='fin')
-    m.boule((0, y + .03, zav - .02), (corps[0] * .98, corps[1] * 1.04, corps[2] * .62), c)          # le poitrail
-    m.boule((x * .95, y - .06, zar), (r * 1.55, corps[1] * .8, r * 1.9), c, os='patte.ar', mir=True)     # la cuisse
-    m.patte(x, zav, haut, r, c, 'patte.av', pied=bas, **pat); m.patte(x * 1.04, zar, haut, r, c, 'patte.ar', pied=bas, **pat)
-    for z_, o in ((zav, 'patte.av'), (zar, 'patte.ar')): m.fuseau((x * 1.005, .05, z_), (x * .98, haut * .52, z_), r * 1.02, r * 1.05, bas, os=o, mir=True, det='petit')
-    return C
 
 @recette('pyrenard', 'quadrupede')
 def pyrenard(m):
@@ -157,7 +143,6 @@ def chatonnet(m):
 
 
 # ================================================================ les oiseaux
-HUPPE = [[-1, .2], [-.4, .72], [.15, 1], [.6, .66], [1, 0]]
 @recette('plumelle', 'oiseau')
 def plumelle(m):
     b, bl, gr = '#4aa5ec', '#ffffff', '#5a5668'
@@ -175,10 +160,6 @@ def plumelle(m):
     for a in (-24, 0, 24): m.pointe((0, .28, -.15), (math.sin(math.radians(a)), -.1, -1), .24, .055, sombre(b, .2) if a else b, ep=.02, os='queue', profil=PLUME, det='petit')
     serres(m, .085, .17, gr)
 
-def serres(m, x, haut, c, r=.018, l=.09):
-    """des pattes d'oiseau : la tige et quatre doigts"""
-    m.fuseau((x, .03, .01), (x, haut, 0), r, r * 1.15, c, os='patte', mir=True, det='petit')
-    for a in (-32, 0, 32, 180): m.pointe((x, .018, .01), (math.sin(math.radians(a)), 0, math.cos(math.radians(a))), l * (.6 if a == 180 else 1), r * 1.05, c, ep=r, os='patte', mir=True, det='petit')
 
 @recette('pingouillet', 'oiseau')
 def pingouillet(m):
@@ -217,9 +198,6 @@ def dragonarc(m):
 
 
 # ================================================================ les slimes
-def reflet(m, E, u=-.42, v=.3, r=.05, coul='#ffffff'):
-    """la petite brillance d'un corps mouillé"""
-    m.tache(E, u, v, r * .6, r * 1.25, coul, tourne=-25, couche=2, ep=.008); m.tache(E, u - .1, v - .2, r * .35, r * .4, coul, couche=2, ep=.008)
 
 @recette('gouttox', 'slime')
 def gouttox(m):
@@ -269,12 +247,6 @@ def koinou(m):
     m.fuseau((0, .5, -.24), (0, .5, -.42), .15, .07, bl, os='queue', attache=True); m.tache(C, 180, 5, .1, .1, ro, angles=True)
     for d, l in (((.0, 1, -.8), .3), ((0, .35, -1), .27), ((0, -.35, -1), .25), ((0, -1, -.8), .27)): eventail(m, (0, .5, -.4), d, l, .075, ro)
 
-def eventail(m, base, d, l, w, c, os='queue2', ep=.02):
-    """un rayon de nageoire caudale, à plat dans le plan de profil (x = épaisseur)"""
-    from detail3d import norme
-    d = norme(d); p = plus(base, d, l / 2)
-    m.forme('sphere', p, (ep, l / 2 + .02, w), c, rot=[math.degrees(math.atan2(d[2], d[1])), 0, 0], os=os, attache=False)
-    m.forme('sphere', plus(base, d, l * .42), (ep * 1.25, l * .34, w * .22), clair(c, .35), rot=[math.degrees(math.atan2(d[2], d[1])), 0, 0], os=os, det='petit')
 
 @recette('squalame', 'poisson')
 def squalame(m):
@@ -293,12 +265,6 @@ def squalame(m):
     m.fuseau((0, .5, -.22), (0, .52, -.42), .18, .09, b, os='queue', attache=True); m.fuseau((0, .52, -.42), (0, .54, -.54), .09, .055, b, os='queue2', attache=True)
     lame(m, (0, .54, -.52), (0, 1, -.6), .32, .085, b, a, 'queue2'); lame(m, (0, .54, -.52), (0, -.9, -.7), .22, .07, b, a, 'queue2')
 
-def lame(m, base, d, l, w, c, fil, os):
-    """une nageoire de profil (plate en x), avec son fil d'acier plus clair à l'arrière"""
-    from detail3d import norme
-    d = norme(d); r = [math.degrees(math.atan2(d[2], d[1])), 0, 0]
-    m.forme('tour', plus(base, d, l / 2), (.028, l / 2, w), c, rot=r, os=os, profil=[[-1, 1], [-.4, .86], [.2, .55], [.7, .22], [1, 0]])
-    m.forme('tour', plus(plus(base, d, l * .5), (0, -d[2], d[1]), -w * .42), (.02, l * .44, w * .34), fil, rot=r, os=os, profil=[[-1, .7], [-.2, 1], [1, 0]], det='petit')
 
 
 # ================================================================ les serpents et les chenilles
@@ -343,11 +309,6 @@ def chenilou(m):
 
 
 # ================================================================ insectes, araignées et crabes
-def pattesFines(m, L, c, bout, r=.03, bague=None):
-    """des pattes en deux morceaux : L = [(hanche), (genou), (bout du pied)] ; la 1re paire devant"""
-    for i, (h, g, p) in enumerate(L):
-        os_ = 'patte.%d' % (i + 1); m.fuseau(h, g, r * 1.05, r * 1.15, c, os=os_, mir=True, attache=True, det='petit'); m.boule(g, r * 1.3, bague or c, os=os_, mir=True, det='petit')
-        d = tuple(b - a for a, b in zip(g, p)); m.pointe(g, d, math.sqrt(sum(x * x for x in d)), r * 1.2, bout, os=os_, mir=True, profil=[[-1, .85], [-.4, 1], [.4, .62], [1, .06]], det='petit')
 
 @recette('araignette', 'insecte')
 def araignette(m):
@@ -399,9 +360,6 @@ def cocciboule(m):
         m.fuseau((x * .8, .24, z), (x, .07, z * 1.05), .045, .042, n, os='patte.%d' % (i + 1), mir=True, attache=True, det='petit'); m.boule((x * 1.04, .045, z * 1.05 + .02), (.062, .045, .075), n, os='patte.%d' % (i + 1), mir=True)
     m.fuseau((.2, .33, .16), (.27, .24, .25), .035, .04, n, os='bras', mir=True, det='petit', attache=True); m.boule((.27, .24, .25), .045, n, os='bras', mir=True)
 
-def Bo(c, r, os):
-    from detail3d import Boule
-    return Boule(c, r, os)
 
 @recette('libellune', 'insecte')
 def libellune(m):
@@ -420,14 +378,6 @@ def libellune(m):
 
 
 # ================================================================ méduses et pieuvres
-def tentacules(m, y, rayon, L, r, c, bout, vent=None, releve=.05):
-    """huit tentacules en rond, qui s'ouvrent vers l'extérieur ; ventouses claires dessous"""
-    for i in range(8):
-        a = 2 * math.pi * (i + .5) / 8; d = (math.sin(a), 0, math.cos(a)); os_ = 'tentacule.%d' % (i + 1)
-        p = [(d[0] * rayon * k, h, d[2] * rayon * k) for k, h in ((.62, y), (.95, y * .55), (1.15 + L * .6, .055), (1.15 + L * 1.5, .05 + releve))]
-        m.chemin(p[:3], r, r * .72, c, os=os_, attache=True); m.fuseau(p[2], p[3], r * .72, r * .5, bout, os=os_, det='petit'); m.boule(p[3], r * .56, bout, os=os_, det='petit')
-        if vent:
-            for k in (.35, .8): q = tuple(u + (v - u) * k for u, v in zip(p[1], p[2])); m.boule(plus(q, (d[0] * r * .8, r * .25, d[2] * r * .8)), r * .28, vent, os=os_, det='petit')
 
 @recette('meduflou', 'tentacules')
 def meduflou(m):
@@ -507,6 +457,10 @@ def boulonnet(m):
         m.forme('cylindre', (.354, .145, z), (.03, .016, .03), clair(g, .3), rot=[0, 0, 90], os=o, mir=True, det='petit')
         for k in range(8): a = 2 * math.pi * k / 8; m.forme('boite', (.285, .145 + math.cos(a) * .143, z + math.sin(a) * .143), (.055, .014, .02), sombre(n, .35), rot=[math.degrees(a), 0, 0], os=o, mir=True)      # les crampons
     m.boule((0, .52, -.33), (.09, .1, .05), sombre(g, .3)); m.boule((0, .52, -.375), (.045, .045, .02), t, lum=True)
+
+
+# ================================================================ tous les autres, région par région
+import recettes3d_vallee, recettes3d_brumefer, recettes3d_archipel   # noqa: E402,F401
 
 
 def modele(id_):
