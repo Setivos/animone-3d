@@ -98,6 +98,7 @@ PAGES.accueil = async z => {
   carte('modeles', 'Modèles 3D', 'Les formes de chaque Animone, avec l\'aperçu en direct');
   carte('cartes', 'Cartes', IDX.cartes.length + ' cartes de la Vallée : sol, hauteurs, décors, habitants, passages, rencontres');
   carte('habitants', 'Habitants', 'L\'apparence des habitants et des dresseurs : coiffure, vêtements, chapeau, couleurs');
+  carte('saisons', 'Décor de saison', 'Neige, feuilles mortes, fleurs, guirlandes : dates, couleurs, textures, avec l\'aperçu en 3D');
   carte('attaques', 'Attaques', IDX.attaques.length + ' attaques');
   carte('objets', 'Objets', IDX.objets.length + ' objets');
   carte('quetes', 'Quêtes', IDX.quetes.length + ' quêtes');

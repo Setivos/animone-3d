@@ -320,7 +320,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Nature qui vit (steve, 2026-12-22 ; style cosy et chibi) : `source/nature.h` (inclus par carte.h : vent, touffes, textures des sols, eau `PEAU`, flaques, traces, nuages, collines, brouillard) et
   `source/vie_nature.h` (avant multi.h : oiseaux, papillons, poissons, reflet `natureMiroir`, qualité automatique) ; réglages `contenu/nature3d.json` (`natN` / `natOui` / `natTuile`), page atelier → Nature
   (`NATURE_PARTIES` de `serveur/atelier3d/nature.js` : un nouveau réglage s'y décrit). La souplesse d'un sommet est rangée avec sa lumière (`aC.a = lumière + 2 * floor(souplesse * 50)`, `natureSommet`, lue par VS3D) ;
-  d'après le nom du décor (`vent.souples`) ou son champ `"souple"`. Carte : `"vent"` (0-3), `"brouillard"` (0,2-4). Options `OPT_VENT`, `OPT_NATURE`, `OPT_BRUME`. Jamais `rand()` ici : `natAlea()`. Étape 95.
+  d'après le nom du décor (`vent.souples`) ou son champ `"souple"`. Carte : `"vent"` (0-3), `"brouillard"` (0,2-4). Options `OPT_VENT`, `OPT_NATURE`, `OPT_BRUME`. Jamais `rand()` ici : `natAlea()`. Étape 96.
 - Variantes rares (steve, 2026-12-22) : `contenu/variantes_rares.json`, `source/variantes.h`, `Mon.variante` (« va » en JSON et dans la présence) ; couleurs = `uCouleur` du shader à squelette, accessoire posé sur
   `Modele.coiffe` (modele.h). **Dessiner un Animone qui appartient à quelqu'un avec `dessinerMon`** (jeu.h), pas `dessinerEspece`.
 - Ombres et lumières (steve, 2026-12-22, idées 3 et 4 ; style cosy et chibi) : `source/eclairage.h` (inclus par carte.h), réglages `contenu/eclairage.json` (`EC`), page « Ombres et lumières »
@@ -329,6 +329,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Un maillage refait sur place (façade) doit faire `EG.refaits++`. Lumières : pendant `lumDebut` … `lumFin`, le hook `LUMN` des formes de base note tout « lum » >= 0,5 (`LUMI`) et renvoie un « lumineux » **négatif** =
   s'allume le soir (−seuil, lu par FS3D) ; toute nouvelle façon de construire une forme lumineuse passe par `LUMN`. Meubles posés : `meubleLumiere` (maison.h, `LUMP`). `eclairagePreparer` avant `ciel` / `scene3D`,
   `halosDessiner` après. Options `OPT_OMBRES` / `OPT_LUMIERES`. Étape 94 du scénario.
+- Décor de saison (steve, 2026-12-22) : `contenu/saisons3d.json` (liste par priorité : chaque morceau — sol, neige, feuillage, parterre, guirlandes, particules — vient de la première saison
+  ouverte qui le donne) et `source/saisons3d.h` (inclus par carte.h après decors.h) : tout se fait sur les triangles déjà construits, à la lecture de la carte (`saisonDecor`, `saisonBatiment`,
+  `saisonTerrain`), aucun modèle n'est changé. `saisonNeigeAu(x, y)` = il y a de la neige sur la case. Fiche d'un bâtiment : `"guirlande": [x1, y, z1, x2, z2]` (ou une liste) = où l'accrocher, sinon le bord
+  du toit est cherché. Carte : `"saison"` (« non » ou un id) ; un décor de la carte avec `"saison"` n'est là que pendant elle. Option `SAISON_OPT` / `OPT_SAISON`. Dort pendant les tests sauf `SD.force`.
+  Atelier : `serveur/atelier3d/saisons.js` (`SAI` refait les mêmes calculs pour carte3d.js : **garder les deux pareils** ; la page `PAGES.saisons`). Étape 95 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

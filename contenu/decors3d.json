@@ -1317,6 +1317,36 @@
    {"forme": "sphere", "pos": [0.075, -0.01, 0.02], "taille": [0.034, 0.007, 0.022], "couleur": "#ffd9a8", "rot": [0, 25, -20], "seg": 7, "lat": 4, "miroir": true}]},
   {"nom": "vie-poisson-queue", "titre": "Poisson : la queue", "traversable": true, "seulJSON": true, "formes": [
    {"forme": "sphere", "pos": [0, 0.03, -0.045], "taille": [0.009, 0.038, 0.03], "couleur": "#ffd9a8", "rot": [-35, 0, 0], "seg": 7, "lat": 4},
-   {"forme": "sphere", "pos": [0, -0.022, -0.04], "taille": [0.009, 0.03, 0.026], "couleur": "#ffd9a8", "rot": [35, 0, 0], "seg": 7, "lat": 4}]}
+   {"forme": "sphere", "pos": [0, -0.022, -0.04], "taille": [0.009, 0.03, 0.026], "couleur": "#ffd9a8", "rot": [35, 0, 0], "seg": 7, "lat": 4}]},
+  {"nom": "sapin-de-noel", "seulJSON": true, "titre": "Sapin de Noël", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.18, 0], "taille": [0.17, 0.36, 0.17], "couleur": "#7a4f30", "haut": 0.85, "seg": 8},
+   {"forme": "cylindre", "pos": [0, 0.14, 0], "taille": [0.3, 0.26, 0.3], "couleur": "#c8553d", "haut": 1.15, "seg": 10},
+   {"forme": "cylindre", "pos": [0, 0.27, 0], "taille": [0.355, 0.05, 0.355], "couleur": "#e8c15a", "seg": 10},
+   {"forme": "cylindre", "pos": [0, 0.72, 0], "taille": [0.86, 0.75, 0.86], "couleur": "#3f8f56", "rot": [0, 0, 0], "haut": 0.12, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 1.18, 0], "taille": [0.7, 0.7, 0.7], "couleur": "#48a062", "rot": [0, 17, 0], "haut": 0.12, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 1.62, 0], "taille": [0.53, 0.64, 0.53], "couleur": "#3a8650", "rot": [0, 34, 0], "haut": 0.12, "seg": 12},
+   {"forme": "cylindre", "pos": [0, 2.02, 0], "taille": [0.35, 0.56, 0.35], "couleur": "#4fab6a", "rot": [0, 51, 0], "haut": 0.12, "seg": 12}
+  ]},
+  {"nom": "cadeaux", "seulJSON": true, "titre": "Cadeaux", "formes": [
+   {"forme": "boite", "pos": [-0.2, 0.16, 0.05], "taille": [0.19, 0.16, 0.19], "couleur": "#e8645a", "rot": [0, 12, 0]},
+   {"forme": "boite", "pos": [-0.2, 0.16, 0.05], "taille": [0.1938, 0.1616, 0.038000000000000006], "couleur": "#ffe27a", "rot": [0, 12, 0]},
+   {"forme": "boite", "pos": [-0.2, 0.16, 0.05], "taille": [0.038000000000000006, 0.1616, 0.1938], "couleur": "#ffe27a", "rot": [0, 12, 0]},
+   {"forme": "sphere", "pos": [-0.25, 0.35, 0.05], "taille": [0.06, 0.04, 0.035], "couleur": "#ffe27a", "rot": [0, 12, 25], "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [-0.15000000000000002, 0.35, 0.05], "taille": [0.06, 0.04, 0.035], "couleur": "#ffe27a", "rot": [0, 12, -25], "seg": 6, "lat": 4},
+   {"forme": "boite", "pos": [0.2, 0.2, -0.08], "taille": [0.16, 0.2, 0.16], "couleur": "#6fa8e8", "rot": [0, -20, 0]},
+   {"forme": "boite", "pos": [0.2, 0.2, -0.08], "taille": [0.1632, 0.202, 0.032], "couleur": "#ffffff", "rot": [0, -20, 0]},
+   {"forme": "boite", "pos": [0.2, 0.2, -0.08], "taille": [0.032, 0.202, 0.1632], "couleur": "#ffffff", "rot": [0, -20, 0]},
+   {"forme": "sphere", "pos": [0.15000000000000002, 0.43000000000000005, -0.08], "taille": [0.06, 0.04, 0.035], "couleur": "#ffffff", "rot": [0, -20, 25], "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.25, 0.43000000000000005, -0.08], "taille": [0.06, 0.04, 0.035], "couleur": "#ffffff", "rot": [0, -20, -25], "seg": 6, "lat": 4},
+   {"forme": "boite", "pos": [0.1, 0.1, 0.25], "taille": [0.12, 0.1, 0.12], "couleur": "#7cc77a", "rot": [0, 35, 0]},
+   {"forme": "boite", "pos": [0.1, 0.1, 0.25], "taille": [0.1224, 0.101, 0.024], "couleur": "#ff9ac2", "rot": [0, 35, 0]},
+   {"forme": "boite", "pos": [0.1, 0.1, 0.25], "taille": [0.024, 0.101, 0.1224], "couleur": "#ff9ac2", "rot": [0, 35, 0]},
+   {"forme": "sphere", "pos": [0.05, 0.23, 0.25], "taille": [0.06, 0.04, 0.035], "couleur": "#ff9ac2", "rot": [0, 35, 25], "seg": 6, "lat": 4},
+   {"forme": "sphere", "pos": [0.15000000000000002, 0.23, 0.25], "taille": [0.06, 0.04, 0.035], "couleur": "#ff9ac2", "rot": [0, 35, -25], "seg": 6, "lat": 4}
+  ]},
+  {"nom": "tas-de-feuilles", "seulJSON": true, "titre": "Tas de feuilles", "tourner": true, "traversable": true, "formes": [
+   {"forme": "sphere", "pos": [0, 0.02, 0], "taille": [0.42, 0.25, 0.38], "couleur": "#ffffff", "texture": "feuilles-tas", "rep": 1, "seg": 10, "lat": 6},
+   {"forme": "sphere", "pos": [0.24, 0.01, 0.14], "taille": [0.22, 0.14, 0.2], "couleur": "#ffffff", "texture": "feuilles-tas", "rep": 1, "seg": 8, "lat": 5}
+  ]}
  ]
 }

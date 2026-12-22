@@ -46,7 +46,7 @@ static int tacBoutons(BoutonT *b) {
     case PG_BOUTIQUE: if (s < nl) TB(!strcmp(MN.marchand->vend[s], "booster-duel") ? "Ouvrir le magasin" : !strcmp(MN.marchand->vend[s], TENUES_LIGNE) ? "Essayer" : "Acheter", PB_A, MINT); break;
     case PG_TENUES: TB("De dos", PB_Y, GRIS); if (s < nl) TB(tenueAMoi(s) ? "La mettre" : "Acheter", PB_A, tenueAMoi(s) ? MINT : SUN); break;
     case PG_OPTIONS:
-        if (s < OPT_GUIDE || (s >= OPT_VENT && s <= OPT_BRUME)) { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } else TB(s == NOPT - 1 ? "Retour au menu" : "Ouvrir", PB_A, MINT);
+        if (s < OPT_GUIDE || (s >= OPT_SAISON && s <= OPT_BRUME)) { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } else TB(s == NOPT - 1 ? "Retour au menu" : "Ouvrir", PB_A, MINT);
         break;
     case PG_APPARENCE: {
         if (s >= GR_HASARD) { TB(s == GR_HASARD ? "Au hasard" : "Terminé", PB_A, MINT); break; }

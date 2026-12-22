@@ -265,7 +265,8 @@ static V3 varier(V3 c, int x, int y, float k) { float f = 1 + (hachef(x, y, 7) -
 
 #include "decors.h"
 #include "eclairage.h"   /* les vraies ombres, les lumières de la nuit */
-static V3 couleurSol(char c) { return couleurSolNom(c); }
+#include "saisons3d.h"     /* le décor selon la saison : neige, feuilles mortes, fleurs, guirlandes */
+static V3 couleurSol(char c) { return saisonSol(c, couleurSolNom(c)); }
 #include "nature.h"
 /* ---- les jointures entre les sols (demande de steve, 2026-12-21 : « créer des jointures entre l'herbe et les chemins ») ----
    Un sol qui pousse (herbe, mousse, neige) déborde sur son voisin plus « nu » (chemin, sable, terre, pavés) : un bord irrégulier
@@ -551,6 +552,7 @@ static int carteCharger(const char *id) {
     C.ranch = cJSON_IsTrue(cJSON_GetObjectItem(j, "ranch")); C.maison = cJSON_IsTrue(cJSON_GetObjectItem(j, "maison"));
     C.vent = clampf((float)jnum(j, "vent", 1), 0, 3); C.brumeK = clampf((float)jnum(j, "brouillard", 1), .2f, 4);
     meteoMaj();
+    saisonCarte(j);                     /* ce que la saison change ici (saisons3d.h) */
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
         for (int x = 0; x < C.L; x++) {
@@ -600,6 +602,7 @@ static int carteCharger(const char *id) {
             float h = 0; for (int i = v0; i < cd.n; i++) { const float *d = cd.v + (size_t)i * VF; if (fabsf(d[0] - x - .5f) < .4f && fabsf(d[2] - y - .5f) < .4f) h = fmaxf(h, d[1] - COL_SOL); }
             C.cime[y][x] = (unsigned char)clampf(h * 20, 0, 255); }
         COL_NOTE = 0;
+        saisonDecor(&cd, v0, types[y][x], v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f), x, y, 0);
         natureAssouplir(&cd, v0, hauteurSol(x + .5f, y + .5f), natureSouple(types[y][x], x, y), x + .5f, y + .5f);      /* le vent (nature.h) */
         if (NCOLF > COL_K0) { COLDEB[y][x] = (unsigned short)COL_K0; COLNB[y][x] = (unsigned char)(NCOLF - COL_K0 > 255 ? 255 : NCOLF - COL_K0); C.bloque[y][x] = 3; }
     }
@@ -611,8 +614,11 @@ static int carteCharger(const char *id) {
         lumDebut(ty, v3(x + .5f, 0, y + .5f), 1, 0);
         if (!strcmp(id, "village-joueurs") && strcmp(ty, "serre") && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
             C.fac[C.nfac].x = x; C.fac[C.nfac].y = y; snprintf(C.fac[C.nfac].orig, 24, "%s", ty); C.nfac++; }
-        else if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
-        else batiment(&cd, ty, x, y);
+        else {
+            int v0 = cd.n;
+            if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y); else batiment(&cd, ty, x, y);
+            lumFin(); saisonBatiment(&cd, v0, ty, x, y, 0);
+        }
         lumFin();
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
@@ -630,7 +636,7 @@ static int carteCharger(const char *id) {
         if (((x + y) & 1) && !solEau(C.sol[y][x])) col = vmul(col, C.sol[y][x] == 'J' ? .45f : .97f);   /* J : le damier */
         natureSolCarre(&ct, x, y, h, col, C.sol[y][x]);
         natureTouffes(&cb, x, y, types[y][x], col);
-        if (C.sol[y][x] == ',' && hachef(x, y, 6) < .6f) {   /* l'herbe fleurie : quelques fleurs légères (des cartes en ont des centaines de cases) */
+        if (C.sol[y][x] == ',' && hachef(x, y, 6) < .6f && !saisonNeigeAu(x, y)) {   /* l'herbe fleurie : quelques fleurs légères (des cartes en ont des centaines de cases) */
             V3 fc = hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a");
             int f0 = ct.n;
             for (int i = 0; i < 3; i++) {
@@ -658,6 +664,7 @@ static int carteCharger(const char *id) {
         if (solEau(C.sol[y][x])) {
             natureEauCase(&ce, x, y, couleurHex(C.sol[y][x] == 'm' ? "#2f86d8" : C.sol[y][x] == 'w' ? "#5a8a6a" : C.sol[y][x] == 'W' ? "#2a4a6a" : "#4aa3e8")); C.eauLa[y / BLOC][x / BLOC] = 1; }
     }
+    saisonSolTexture(&ct); saisonTerrain(&cd);
     /* le décor rejoint le terrain, puis tout est découpé en blocs */
     for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * VF; cPointT(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
     free(cd.v);
@@ -771,6 +778,7 @@ static void dessinerCarte(void) {
     }
     for (int i = 0; i < C.nblocs; i++) if (!natureBlocCache(&C.blocs[i]) && boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
     natureTouffesDessiner();
+    saisonDessiner();
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
         V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
         if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
@@ -811,11 +819,12 @@ static void meteoInit(void) {
     MET_PETALES = envoyer(&c);
 }
 static void dessinerMeteo(void) {
-    if (C.interieur || !C.meteo[0]) return;
+    if (C.interieur || (!C.meteo[0] && !SD.vole.n)) return;
     const char *m = C.meteo; Mesh *me = NULL; float v = 0, ondule = 0, a = .55f;
     if (!strcmp(m, "pluie") || !strcmp(m, "orage")) { me = &MET_PLUIE; v = 11; }
     else if (!strcmp(m, "neige")) { me = &MET_NEIGE; v = 1.1f; ondule = .5f; a = .9f; }
     else if (!strcmp(m, "petales") || !strcmp(m, "feuilles")) { me = &MET_PETALES; v = .7f; ondule = 1.2f; a = .95f; }
+    if (!me && SD.vole.n) { me = &SD.vole; v = .55f; ondule = 1.1f; a = 1; }      /* il fait beau : les feuilles ou les pétales de la saison */
     if (!me) return;
     float dy = fmodf(TEMPS * v, MET_H), ox = sinf(TEMPS * .7f) * ondule, oz = cosf(TEMPS * .5f) * ondule * .6f;
     float bx = floorf((CAM.x - MET_T / 2) / MET_T) * MET_T, bz = floorf((CAM.z - MET_T / 2) / MET_T) * MET_T, sol = CAM.y - 6;

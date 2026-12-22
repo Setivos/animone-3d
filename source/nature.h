@@ -79,6 +79,7 @@ static void natureSolCarre(Constr *c, float x, float y, float h, V3 col, char s)
 /* ---------------------------------------------------------------- les touffes d'herbe des pelouses (dessinées à part : on peut les enlever) */
 static void natureTouffes(Constr *c, int x, int y, const char *type, V3 col) {
     cJSON *h = natJ("herbe"); if (C.interieur || cJSON_IsFalse(cJSON_GetObjectItem(h, "actif")) || !h) return;
+    if (saisonNeigeAu(x, y)) return;      /* sous la neige de l'hiver */
     if (!strchr(jstr(h, "sols", ".,hfok"), C.sol[y][x]) || C.bloque[y][x] || C.herbe[y][x] || (type[0] && strncmp(type, "fleurs", 6))) return;
     float dens = (float)jnum(h, "densite", .55), H = (float)jnum(h, "hauteur", .26), L = (float)jnum(h, "largeur", .6), t = (float)texTuile(jstr(h, "texture", "touffe"));
     if (t < 0) return;
@@ -247,7 +248,8 @@ static Trace TRACES[MAX_TRACE]; static int TRACE_I, NTRACES;
 /* le sol garde-t-il les traces ici ? (sa couleur de trace ; la boue : un chemin de terre mouillé) */
 static int natureSolMou(float x, float z, V3 *col) {
     int cx = (int)floorf(x), cz = (int)floorf(z); if (cx < 0 || cz < 0 || cx >= C.L || cz >= C.H || C.interieur) return 0;
-    char s[2] = {C.sol[cz][cx], 0}; const char *h = MOUILLE > .3f && strchr("=trG", s[0]) ? jstr(natJ("traces"), "boue", "#6b4a2c") : jstr(cJSON_GetObjectItemCaseSensitive(natJ("traces"), "sols"), s, "");
+    char s[2] = {saisonNeigeAu(cx, cz) ? 'n' : C.sol[cz][cx], 0};      /* l'herbe sous la neige de l'hiver (saisons3d.h) : comme de la neige */
+    const char *h = MOUILLE > .3f && strchr("=trG", s[0]) ? jstr(natJ("traces"), "boue", "#6b4a2c") : jstr(cJSON_GetObjectItemCaseSensitive(natJ("traces"), "sols"), s, "");
     { cJSON *v = cJSON_GetObjectItemCaseSensitive(cJSON_GetObjectItem(natJ("traces"), "sols"), s); if (h[0] == 0 && cJSON_IsString(v)) h = v->valuestring; }
     if (!h[0]) return 0;
     if (col) *col = couleurHex(h);

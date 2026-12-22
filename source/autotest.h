@@ -3120,7 +3120,46 @@ static int autotestMaj(float dt) {
             capture("94i-sans-ombres-ni-lumieres"); ATH.phase = 4; break; }
         if (ATH.phase == 4) { OPT_OMBRES = 2; OPT_LUMIERES = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
-    case 95: { /* la nature qui vit (demande de steve, 2026-12-22) : le vent et l'herbe qui s'écarte, l'eau et ses reflets, les traces de pas,
+    case 95: { /* le décor selon la saison (idée choisie par steve, 2026-12-22) : neige, feuilles mortes, fleurs, guirlandes (saisons3d.h) */
+        static const struct { const char *f, *carte, *cap; float x, z, h, zoom; } S[] = {
+            {"hiver,noel", "bourg-trefle", "95a-noel", 14.5f, 8.5f, 12, 11}, {"hiver,noel", "bourg-trefle", "95b-noel-nuit", 14.5f, 7.5f, 22, 8}, {"automne", "bourg-trefle", "95c-automne", 14.5f, 8.5f, 12, 11},
+            {"automne,lanternes", "bourg-trefle", "95d-lanternes", 14.5f, 7.5f, 20.6f, 8}, {"printemps", "bourg-trefle", "95e-printemps", 14.5f, 8.5f, 12, 11}, {"ete", "bourg-trefle", "95f-ete", 14.5f, 8.5f, 12, 11},
+            {"hiver,noel", "route-1", "95g-hiver-route", 8.5f, 16.5f, 12, 9}, {"automne", "route-1", "95h-automne-route", 8.5f, 16.5f, 12, 9}, {"hiver,noel", "village-joueurs", "95i-hiver-village", 14.5f, 14.5f, 12, 12}, {"hiver,noel", "bourg-lanterne", "95j-noel-bourg-lanterne", 0, 0, 19.8f, 10}};
+        #define NSV ((int)(sizeof S / sizeof S[0]))
+        #define SAISON_ALLER(ids, ca, px, pz) (snprintf(SD.force, sizeof SD.force, "%s", ids), C.id[0] = 0, mondeEntrer(ca, px, pz))
+        if (ATH.phase == 0) {
+            if (AT.t < .3f) break;
+            ETAT = E_MONDE; MN.page = PG_AUCUNE; M.banniere = 0;
+            /* les dates : l'hiver et Noël à cheval sur deux années, rien quand les tests n'en demandent pas */
+            SD.force[0] = 0; saisonsLire(); cJSON *hv = NULL, *nl = NULL, *e; int ns = 0;
+            cJSON_ArrayForEach(e, cJSON_GetObjectItem(SD.j, "saisons")) { ns++; if (!strcmp(jstr(e, "id", ""), "hiver")) hv = e; if (!strcmp(jstr(e, "id", ""), "noel")) nl = e; }
+            #define DATE(d) setenv("ANIMONE_DATE", d, 1)
+            char avant[24]; snprintf(avant, sizeof avant, "%s", getenv("ANIMONE_DATE") ? getenv("ANIMONE_DATE") : "2026-12-13");
+            DATE("2027-01-03"); int a = hv && nl && saisonDateOuverte(hv) && saisonDateOuverte(nl); DATE("2027-02-10"); int b = hv && nl && saisonDateOuverte(hv) && !saisonDateOuverte(nl); DATE("2026-07-14"); int c2 = hv && !saisonDateOuverte(hv);
+            cJSON_AddStringToObject(hv, "etat2", ""); cJSON_ReplaceItemInObject(hv, "etat", cJSON_CreateString("ouverte")); int d = saisonDateOuverte(hv); cJSON_ReplaceItemInObject(hv, "etat", cJSON_CreateString("fermee")); DATE("2027-01-03"); int f = !saisonDateOuverte(hv);
+            cJSON_ReplaceItemInObject(hv, "etat", cJSON_CreateString("auto")); cJSON_DeleteItemFromObject(hv, "etat2"); DATE(avant);
+            #undef DATE
+            verifier(ns >= 6 && a && b && c2 && d && f, "les saisons du décor : leurs dates, ouvertes ou fermées à la main");
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 8.5f); int nd = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) nd += C.bloque[y][x] != 0;
+            verifier(!SD.sol && !SD.guir && !saisonNeigeAu(1, 1), "les autres étapes du test gardent le décor de tous les jours");
+            SAISON_ALLER("hiver,noel", "bourg-trefle", 14.5f, 8.5f); int nd2 = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) nd2 += C.bloque[y][x] != 0;
+            verifier(SD.neige && SD.guir && SD.lum[0].n > 100 && SD.lum[1].n > 100, "en décembre : la neige de l'hiver et les guirlandes de Noël ensemble");
+            verifier(saisonNeigeAu(2, 6) && !saisonNeigeAu(10, 5) && C.bloque[8][17] && nd2 > nd, "l'herbe est enneigée, pas le chemin, et le sapin de Noël est posé");
+            SAISON_OPT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 8.5f); verifier(!SD.neige && !SD.guir && !SD.lum[0].n, "Options : décor de saison sur Non"); SAISON_OPT = 1;
+            SAISON_ALLER("hiver,noel", "lagon-turquoise", 5, 5); verifier(!SD.neige && SD.guir, "dans l'Archipel : des guirlandes, mais pas de neige");
+            SAISON_ALLER("hiver,noel", "maison-rose", 3.5f, 4.5f); verifier(!SD.neige && !SD.guir && !SD.lum[0].n, "dans une maison : rien ne change");
+            ATH.i = 0; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1) {
+            int k = ATH.i; heureForcee = S[k].h; strcpy(meteoForcee, "beau"); snprintf(SD.force, sizeof SD.force, "%s", S[k].f); C.id[0] = 0;
+            mondeEntrer(S[k].carte, S[k].x, S[k].z); if (!S[k].x) { M.x = C.L / 2.f; M.z = C.H / 2.f; for (int q = 0; q < NSV * 40; q++) { int x = 4 + hache(q, 1, 2) % (C.L - 8), z = 6 + hache(q, 3, 4) % (C.H - 10); if (!C.bloque[z][x]) { M.x = x + .5f; M.z = z + .5f; break; } } }
+            M.y = hauteurSol(M.x, M.z); M.suiv = v3(M.x + .8f, M.y, M.z + .5f); M.ntrace = 0; M.camAngle = 0; CAMERA.voulu = S[k].zoom; M.banniere = M.infoT = 0; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > 1.2f) {
+            char b[160]; snprintf(b, sizeof b, "budget d'une image, %s : %d appels, %d triangles (300, 150 000 au plus)", S[ATH.i].cap, STATS_IMAGE.appels, STATS_IMAGE.triangles);
+            verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, b); capture(S[ATH.i].cap); ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .1f) { if (++ATH.i < NSV) { ATH.phase = 1; break; }
+            SD.force[0] = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 96: { /* la nature qui vit (demande de steve, 2026-12-22) : le vent et l'herbe qui s'écarte, l'eau et ses reflets, les traces de pas,
                   oiseaux, papillons, poissons, nuages, flaques, brouillard réglable ; et les options pour alléger */
         static Partie garde; static int rq, rv, rb, k2;
 #define NA_ALLER(carte, px, pz, cam, zoom) do { C.id[0] = 0; mondeEntrer(carte, px, pz); M.camAngle = cam; CAMERA.voulu = zoom; M.banniere = M.infoT = 0; M.nlignes = 0; M.suiv = v3(M.x + .8f, M.y, M.z + .6f); M.ntrace = 0; M.vitesse = 0; AT.t = 0; } while (0)
