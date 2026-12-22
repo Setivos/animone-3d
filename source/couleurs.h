@@ -39,10 +39,10 @@ static int coulMelange(int a, int b) {
     return c == 0xffffff ? 0xfffff0 : c;
 }
 /* combat.h, combatDemarrer : un Animone sauvage a parfois une couleur inhabituelle */
+static int couleurTirage(void) { couleursCharger(); return !COUL.actif || COUL.sauvage <= 0 || coulAlea(1, COUL.sauvage) != 1 ? 0 : (int)coulPalette(); }
 static void couleurSauvage(void) {
-    couleursCharger();
-    if (!COUL.actif || COUL.sauvage <= 0 || coulAlea(1, COUL.sauvage) != 1) return;
-    B.sauvage.teinte = (int)coulPalette(); evMsg("Tiens ? Sa couleur est inhabituelle...");
+    int t = couleurTirage(); if (!t) return;
+    B.sauvage.teinte = t; evMsg("Tiens ? Sa couleur est inhabituelle...");
 }
 /* vie.h : la couleur de l'œuf k, selon ses parents */
 static void couleurOeuf(int k, const Mon *a, const Mon *b) {

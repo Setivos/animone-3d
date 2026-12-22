@@ -132,7 +132,7 @@ static void renfortOuvrir(void) {
         if (!monDeJSON(cJSON_GetObjectItem(it, "mon"), &a->mon, 0)) continue;
         if (a->mon.niv > cap) {                      /* un ami bien plus fort : il vient à peine plus fort que toi (réglage de l'admin) */
             Mon v = a->mon; a->mon = nouveauMon(v.esp, cap);
-            snprintf(a->mon.surnom, sizeof a->mon.surnom, "%s", v.surnom); a->mon.brillant = v.brillant;
+            snprintf(a->mon.surnom, sizeof a->mon.surnom, "%s", v.surnom); a->mon.brillant = v.brillant; a->mon.variante = v.variante;
             a->mon.teinte = v.teinte; snprintf(a->mon.lignee, sizeof a->mon.lignee, "%s", v.lignee); a->mon.car = v.car; calculerStats(&a->mon);
         }
         a->mon.pv = a->mon.pvmax; a->mon.etat = a->mon.etatT = 0;
@@ -280,8 +280,7 @@ static void duoDessiner3D(void) {
     }
     dessinerPersoM(&DUO.pm, v3(DUO.x, DUO.y, DUO.z), DUO.angle, DUO.marche, TEMPS);
     Espece *s = espece(duoMon.esp); float k = 0.62f * s->echelle; V3 p = v3(DUO.suiv.x, hauteurSol(DUO.suiv.x, DUO.suiv.z), DUO.suiv.z);
-    float cr = 1, cg = 1, cb = 1; monTeinteRGB(&duoMon, &cr, &cg, &cb);
-    dessinerEspece(s, m4mul(m4trans(p), m4mul(m4rotY(DUO.suivAngle), m4echelle(v3(k, k, k)))), &DUO.lect, lodPourDistance(vlen(vsub(p, CAM))), cr, cg, cb, 1);
+    dessinerMon(&duoMon, s, m4mul(m4trans(p), m4mul(m4rotY(DUO.suivAngle), m4echelle(v3(k, k, k)))), &DUO.lect, lodPourDistance(vlen(vsub(p, CAM))), 1, 1, 1, 1);
     dessinerOmbre(p, 0.3f);
 }
 static void duoDessiner2D(void) {

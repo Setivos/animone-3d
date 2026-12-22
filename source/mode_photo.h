@@ -98,8 +98,8 @@ static void photoDessiner3D(void) {
     for (int i = 0; i < n && i < 6; i++) { int q = PHO.v[PL_ANIMONE] == 2 ? i : vieSuiveur(); if (q >= P.n) continue;
         Espece *e = espece(P.equipe[q].esp); float k = .62f * e->echelle, c = cosf(PHO.az), s = sinf(PHO.az), x = M.x, z = M.z;
         for (float f = 1; f > .4f; f -= .2f) { float X = PL[i][0] * f, Z = PL[i][1] * f; x = M.x + c * X + s * Z; z = M.z - s * X + c * Z; int cx = (int)floorf(x), cz = (int)floorf(z); if (cx >= 0 && cz >= 0 && cx < C.L && cz < C.H && !C.bloque[cz][cx]) break; }
-        float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[q], &cr, &cg, &cb); V3 p = v3(x, hauteurSol(x, z), z);
-        dessinerEspece(e, m4mul(m4trans(p), m4mul(m4rotY(PHO.az - PL[i][0] * .22f), m4echelle(v3(k, k, k)))), &PHO.lect[i], 0, cr, cg, cb, 1); dessinerOmbre(p, .3f); }
+        V3 p = v3(x, hauteurSol(x, z), z);
+        dessinerMon(&P.equipe[q], e, m4mul(m4trans(p), m4mul(m4rotY(PHO.az - PL[i][0] * .22f), m4echelle(v3(k, k, k)))), &PHO.lect[i], 0, 1, 1, 1, 1); dessinerOmbre(p, .3f); }
 }
 
 /* ---------------------------------------------------------------- les filtres */

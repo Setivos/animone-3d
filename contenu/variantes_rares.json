@@ -1,0 +1,52 @@
+{
+ "_aide": "Les variantes rares des Animones sauvages (steve, 2026-12-22 ; source/variantes.h). « chance » : 1 Animone sauvage sur N est une variante (0 : jamais) ; « poids » : plus il est grand, plus cette variante revient souvent. Couleurs : « rotation » (degrés autour du cercle des couleurs), « saturation » et « clarte » (1 = inchangé), « teinte ». « formes » : son accessoire, posé sur la tête (0, 0, 0 = le haut du crâne ; 1 = la largeur d'une demi-tête), avec les mêmes formes que les meubles.",
+ "actif": true,
+ "chance": 60,
+ "variantes": [
+  {"id": "fleurie", "nom": "Fleurie", "poids": 20, "saturation": 1.15, "formes": [
+   {"forme": "cylindre", "pos": [0, -0.12, 0], "taille": [0.66, 0.1, 0.66], "couleur": "#5fae4a", "detail": "petit"},
+   {"forme": "sphere", "pos": [0, -0.02, 0.62], "taille": [0.24, 0.2, 0.2], "couleur": "#ff8fb8", "detail": "petit"},
+   {"forme": "sphere", "pos": [0, 0.02, 0.78], "taille": [0.1, 0.1, 0.1], "couleur": "#ffe066", "detail": "petit"},
+   {"forme": "sphere", "pos": [0.52, -0.02, 0.36], "taille": [0.22, 0.19, 0.2], "couleur": "#ffffff", "detail": "petit", "miroir": true},
+   {"forme": "sphere", "pos": [0.64, 0.02, 0.44], "taille": [0.09, 0.09, 0.09], "couleur": "#ffb02e", "detail": "petit", "miroir": true},
+   {"forme": "sphere", "pos": [0.6, -0.02, -0.22], "taille": [0.22, 0.19, 0.2], "couleur": "#b48cff", "detail": "petit", "miroir": true},
+   {"forme": "sphere", "pos": [0, -0.02, -0.62], "taille": [0.22, 0.19, 0.2], "couleur": "#ffd23f", "detail": "petit"}]},
+  {"id": "royale", "nom": "Royale", "poids": 6, "saturation": 1.1, "clarte": 1.05, "teinte": "#fff2d8", "formes": [
+   {"forme": "cylindre", "pos": [0, 0, 0], "taille": [0.5, 0.22, 0.5], "couleur": "#f2bd2c"},
+   {"forme": "cylindre", "pos": [0, 0.02, 0], "taille": [0.44, 0.24, 0.44], "couleur": "#b3223a"},
+   {"forme": "cone", "pos": [0, 0.26, 0.42], "taille": [0.13, 0.36, 0.13], "couleur": "#f2bd2c", "detail": "petit"},
+   {"forme": "cone", "pos": [0.4, 0.26, 0.14], "taille": [0.13, 0.36, 0.13], "couleur": "#f2bd2c", "detail": "petit", "miroir": true},
+   {"forme": "cone", "pos": [0.26, 0.26, -0.34], "taille": [0.13, 0.36, 0.13], "couleur": "#f2bd2c", "detail": "petit", "miroir": true},
+   {"forme": "sphere", "pos": [0, 0.02, 0.5], "taille": [0.09, 0.09, 0.07], "couleur": "#3fb6ff", "detail": "petit", "lumineux": true},
+   {"forme": "sphere", "pos": [0, 0.47, 0.42], "taille": [0.07, 0.07, 0.07], "couleur": "#fff6d8", "detail": "petit"}]},
+  {"id": "nocturne", "nom": "Nocturne", "poids": 14, "saturation": 0.6, "clarte": 0.72, "teinte": "#a8b4ff", "formes": [
+   {"forme": "sphere", "pos": [0, 0.72, 0], "taille": [0.17, 0.17, 0.17], "couleur": "#fff3b0", "detail": "petit", "lumineux": true},
+   {"forme": "cone", "pos": [0, 0.98, 0], "taille": [0.1, 0.24, 0.1], "couleur": "#fff3b0", "detail": "petit", "lumineux": true},
+   {"forme": "cone", "pos": [0, 0.46, 0], "rot": [180, 0, 0], "taille": [0.1, 0.24, 0.1], "couleur": "#fff3b0", "detail": "petit", "lumineux": true},
+   {"forme": "cone", "pos": [0.26, 0.72, 0], "rot": [0, 0, -90], "taille": [0.1, 0.24, 0.1], "couleur": "#fff3b0", "detail": "petit", "lumineux": true, "miroir": true}]},
+  {"id": "givree", "nom": "Givrée", "poids": 14, "saturation": 0.35, "clarte": 1.15, "teinte": "#c4e8ff", "formes": [
+   {"forme": "cone", "pos": [0, 0.22, 0], "taille": [0.17, 0.72, 0.17], "couleur": "#bfeaff", "detail": "petit", "lumineux": true},
+   {"forme": "cone", "pos": [0.24, 0.1, 0.04], "rot": [0, 0, -26], "taille": [0.13, 0.52, 0.13], "couleur": "#8fd4ff", "detail": "petit", "miroir": true},
+   {"forme": "cone", "pos": [0.42, -0.06, 0], "rot": [0, 0, -50], "taille": [0.1, 0.36, 0.1], "couleur": "#e8f8ff", "detail": "petit", "miroir": true}]},
+  {"id": "ardente", "nom": "Ardente", "poids": 14, "saturation": 1.3, "clarte": 0.8, "teinte": "#ffa684", "formes": [
+   {"forme": "cone", "pos": [0.36, 0.12, 0.04], "rot": [0, 0, -24], "taille": [0.15, 0.5, 0.15], "couleur": "#4a1f1a", "detail": "petit", "miroir": true},
+   {"forme": "sphere", "pos": [0.47, 0.4, 0.04], "taille": [0.13, 0.17, 0.13], "couleur": "#ff7a1e", "detail": "petit", "lumineux": true, "miroir": true},
+   {"forme": "cone", "pos": [0.47, 0.58, 0.04], "taille": [0.09, 0.26, 0.09], "couleur": "#ffd23f", "detail": "petit", "lumineux": true, "miroir": true}]},
+  {"id": "feuillue", "nom": "Feuillue", "poids": 18, "saturation": 0.9, "teinte": "#c4f0a8", "formes": [
+   {"forme": "cylindre", "pos": [0, 0.14, 0], "taille": [0.05, 0.36, 0.05], "couleur": "#4f8f3a", "detail": "petit"},
+   {"forme": "sphere", "pos": [0.26, 0.38, 0], "rot": [0, 0, 28], "taille": [0.3, 0.07, 0.17], "couleur": "#6cc24a", "detail": "petit", "miroir": true},
+   {"forme": "cylindre", "pos": [0.42, -0.06, 0.26], "rot": [14, 0, -18], "taille": [0.08, 0.26, 0.08], "couleur": "#f4ead2", "detail": "petit"},
+   {"forme": "sphere", "pos": [0.46, 0.1, 0.29], "rot": [14, 0, -18], "taille": [0.21, 0.13, 0.21], "couleur": "#e0483c", "detail": "petit"}]},
+  {"id": "arlequin", "nom": "Arlequin", "poids": 12, "rotation": 180, "formes": [
+   {"forme": "cylindre", "pos": [0, 0, 0], "taille": [0.66, 0.07, 0.66], "couleur": "#2b2440"},
+   {"forme": "cylindre", "pos": [0, 0.36, 0], "taille": [0.4, 0.68, 0.4], "couleur": "#2b2440"},
+   {"forme": "cylindre", "pos": [0, 0.13, 0], "taille": [0.415, 0.16, 0.415], "couleur": "#e8473d"}]},
+  {"id": "aventuriere", "nom": "Aventurière", "poids": 18, "formes": [
+   {"forme": "cylindre", "pos": [0, -0.02, 0], "taille": [0.86, 0.07, 0.86], "couleur": "#e8c876"},
+   {"forme": "sphere", "pos": [0, 0.04, 0], "taille": [0.5, 0.42, 0.5], "couleur": "#f0d68c"},
+   {"forme": "cylindre", "pos": [0, 0.08, 0], "taille": [0.52, 0.12, 0.52], "couleur": "#3f8f6a"}]},
+  {"id": "bonbon", "nom": "Bonbon", "poids": 14, "rotation": 60, "saturation": 0.75, "clarte": 1.15, "teinte": "#ffdcf0", "formes": [
+   {"forme": "sphere", "pos": [0.3, 0.12, 0.12], "rot": [0, 0, 18], "taille": [0.28, 0.2, 0.12], "couleur": "#ff5f9e", "detail": "petit", "miroir": true},
+   {"forme": "sphere", "pos": [0, 0.1, 0.14], "taille": [0.12, 0.13, 0.13], "couleur": "#ffffff", "detail": "petit"}]}
+ ]
+}

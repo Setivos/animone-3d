@@ -96,6 +96,20 @@ static void autotestPlanche(void) {
         dessinerModele(m, m4mul(m4trans(p), m4mul(m4rotY(0.5f), m4echelle(v3(.36f, .36f, .36f)))), &l, 0, 1, 1, 1, 1);
     }
 }
+/* la planche des variantes rares (variantes_rares.json) : une colonne par variante (la première : sans), une ligne par squelette */
+static int AT_VARLIGNES;            /* décale les espèces montrées */
+static void autotestVariantes(void) {
+    static const char *FAM[10] = {"bipede", "quadrupede", "oiseau", "slime", "poisson", "serpent", "insecte", "fantome", "dragon", "roulant"};
+    variantesCharger(); Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200; a.nuit = 0;
+    glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    V3 oeil = v3(0, 3.2f, 11.2f), cible = v3(0, 2.75f, 0);
+    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(36 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
+    for (int r = 0; r < 5; r++) { int i = 0, saut = r + AT_VARLIGNES * 3; const char *f = FAM[(r + AT_VARLIGNES * 5) % 10];
+        for (int q = 0; q < NESP; q++) if (!strcmp(ESP[q].squelette, f) && saut-- <= 0) { i = q; break; }
+        Espece *e = espece(i); Lecteur l = lecteurNeuf(); lecteurRelancer(&l, &e->modele, "attente");
+        for (int v = 0; v <= VARI.n; v++) { Mon m; memset(&m, 0, sizeof m); m.esp = i; m.variante = v; float k = .72f;
+            dessinerMon(&m, e, m4mul(m4trans(v3((v - VARI.n * .5f) * 1.18f, (4 - r) * 1.3f, 0)), m4mul(m4rotY(.45f), m4echelle(v3(k, k, k)))), &l, 0, 1, 1, 1, 1); } }
+}
 /* la planche des coiffures et des barbes (apparence3d.json, demande de steve 2026-12-21) : AT.planche = 4 (coiffures), 5 (barbes) ;
    deux rangées de têtes, vues de trois quarts */
 static struct { PersoM m[40]; int n, sorte; } ATC;
@@ -3001,6 +3015,80 @@ static int autotestMaj(float dt) {
         if (AT.t > .5f && AT.t - dt <= .5f) { capture("92f-visages-combat"); verifier(combatVisageDe(1) == EX_TRISTE && combatVisageDe(0) == EX_RIRE, "son Animone est K.O. : il est triste, le héros est ravi"); }
         if (AT.t < .7f) break;
         ETAT = E_MONDE; M.versCombat = 0; M.nlignes = 0; memset(&VISC, 0, sizeof VISC); H.noeud = NULL; H.approche = -1; ATH.phase = 0; suivante(); break; }
+    case 93: { /* les Animones vivent sur les cartes (demande de steve, 2026-12-22) : sauvages visibles qu'on attaque en marchant dessus et qui
+                  s'enfuient, chacun dans son milieu ; les variantes rares ; l'Animone qui suit se déplace selon son squelette */
+        static Partie garde; static float d0; Sauvage *s = &SVG.s[0];
+        int renard = espIdx("braisou"), oiseau = espIdx("plumin"), fantome = espIdx("fantochat"), poisson = espIdx("koimaje"), slime = -1;
+        for (int i = 0; i < NESP && slime < 0; i++) if (!strcmp(ESP[i].squelette, "slime")) slime = i;
+        if (ATH.phase == 0) {
+            garde = P; SVG.force = 2; OPT.rencontres = 1; heureForcee = 12; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.monture = M.surf = 0; PHYS_EAU = 0; M.nlignes = 0; MN.page = PG_AUCUNE; V.calin = V.choix = 0;
+            soignerEquipe(); CAMERA.voulu = 7; C.id[0] = 0; mondeEntrer("route-1", 8.5f, 15.5f); promeneursPlacer(M.x, M.z);   /* (l'étape d'avant finit sur la même carte) */
+            verifier(NPROM == 0 && sauvagesActifs(), "sur une route, les sauvages remplacent les promeneurs de décor");
+            verifier(habitatDe(&ESP[renard], 0) == HAB_SOL && habitatDe(&ESP[poisson], 0) == HAB_EAU && habitatDe(&ESP[oiseau], 0) == HAB_ARBRE && habitatDe(&ESP[fantome], 0) == HAB_NUIT
+                     && habitatDe(&ESP[espIdx("pingouillet")], 0) == HAB_SOL && habitatDe(&ESP[renard], 2) == HAB_EAU, "l'habitat suit le squelette (sauf si la fiche en décide autrement)");
+            { const Modele *mo = &espece(renard)->modele; verifier(mo->coiffe.y > .9f && fabsf(mo->coiffe.z - .2f) < .12f, "l'accessoire d'une variante se pose sur le crâne, pas sur le museau"); }
+            verifier(!sauvageNaitre(s, fantome, 5, 0), "à midi, pas de fantôme dehors");
+            heureForcee = 23; verifier(sauvageNaitre(s, fantome, 5, 0), "la nuit, les fantômes sortent"); heureForcee = 12;
+            sauvagesMaj(.03f); verifier(s->etat == SV_PART, "le jour se lève : le fantôme s'efface");
+            verifier(sauvageNaitre(s, oiseau, 5, 0) && s->etat == SV_PERCHE && s->y > hauteurSol(s->x, s->z) + .8f && C.cime[(int)s->z][(int)s->x] > 0, "un oiseau se pose en haut d'un arbre");
+            int eau = 0; for (int k = 0; k < 8 && !eau; k++) for (int z = 0; z < C.H && !eau; z++) for (int x = 0; x < C.L && !eau; x++) if (svEau(x, z)) { M.x = x + .5f; M.z = z + 4.5f; eau = sauvageNaitre(s, poisson, 5, 0); }
+            verifier(eau && C.bloque[(int)s->z][(int)s->x] == 2, "un poisson nage dans l'eau de la carte");
+            { Mon v = nouveauMon(renard, 7), w; v.variante = varianteIdx("royale"); cJSON *j = monVersJSON(&v, 0); verifier(v.variante > 0 && monDeJSON(j, &w, 0) && w.variante == v.variante, "la variante est gardée dans la sauvegarde et les échanges"); cJSON_Delete(j); }
+            { int n = 0; for (int i = 0; i < 6000; i++) n += varianteTirage() > 0; verifier(n > 50 && n < 160, "une variante rare sur soixante rencontres environ"); }
+            /* un timide, sur le chemin, qui nous regarde arriver */
+            memset(&SVG.s, 0, sizeof SVG.s); M.x = 8.5f; M.z = 15.5f; int ok = 0;
+            for (int z = 6; z < C.H - 5 && !ok; z++) for (int x = 3; x < C.L - 3 && !ok; x++) { ok = 1; for (int q = -4; q <= 3; q++) if (!svSol(x, z + q) || C.niv[z + q][x] != C.niv[z][x]) ok = 0; if (ok) { M.x = x + .5f; M.z = z + 3.5f; } }
+            verifier(ok, "une allée libre sur la Route 1"); M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.camAngle = 0; M.vitesse = 0; M.suiv = v3(M.x + .8f, M.y, M.z + .6f); M.ntrace = 0;
+            sauvageNaitre(s, renard, 6, 0); s->x = M.x; s->z = M.z - 2.8f; s->angle = s->al.angle = 0; s->timide = 1; s->etat = SV_CALME; s->pause = 9; s->taille = 1; s->m.brillant = 0; s->m.teinte = 0; s->m.variante = varianteIdx("fleurie");
+            d0 = svDist(s); ATH.vuCombat = 0; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1) {
+            if (s->etat == SV_ALERTE && AT.t > .2f && !ATH.vuCombat) { ATH.vuCombat = 1; capture("93a-il-nous-voit"); }
+            if (s->etat == SV_FUIT && s->t > .7f) { verifier(ATH.vuCombat && svDist(s) > d0 + 1, "un timide nous voit et s'enfuit"); capture("93b-il-s-enfuit"); ATH.phase = 2; AT.t = 0; }
+            else if (AT.t > 6) { verifier(0, "un timide s'enfuit"); ATH.phase = 2; AT.t = 0; }
+            break; }
+        if (ATH.phase == 2) {        /* un curieux : on lui marche dessus */
+            if (AT.t < .3f) break;
+            sauvageNaitre(s, renard, 6, 0); s->x = M.x; s->z = M.z - 2.2f; s->angle = 0; s->timide = 0; s->etat = SV_CALME; s->pause = 9; s->taille = 1; s->m.brillant = 0; s->m.teinte = 0; s->m.variante = varianteIdx("fleurie");
+            SVG.paix = 0; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3) {
+            if (ETAT == E_COMBAT) { verifier(B.sauvage.esp == renard && B.sauvage.variante == varianteIdx("fleurie") && B.sauvage.niv == diffNiveau(6 + ngBonus(1)), "marcher sur un sauvage lance le combat, avec celui qu'on voyait");
+                ATH.phase = 4; AT.t = 0; break; }
+            IN.my = -1; if (AT.t > 4) { verifier(0, "marcher sur un sauvage lance le combat"); ATH.phase = 6; AT.t = 0; } break; }
+        if (ATH.phase == 4) { if (B.etat == B_INTRO && fmodf(AT.t, .4f) < 1 / 30.f && AT.t > 2) IN.a = 1;
+            if (AT.t > 1.8f && AT.t < 1.8f + 1.5f / 30) capture("93c-combat-variante");
+            if (B.etat == B_MENU && AT.t > 2.2f) { B.issue = 3; combatFinir(); ATH.phase = 5; AT.t = 0; } else if (AT.t > 15) { verifier(0, "le menu du combat"); ATH.phase = 5; AT.t = 0; ETAT = E_MONDE; } break; }
+        if (ATH.phase == 5) { if (AT.t < .2f) break; verifier(ETAT == E_MONDE && !s->on && SVG.combat < 0 && SVG.paix > 0, "de retour sur la carte, il n'est plus là"); ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 || ATH.phase == 8) {      /* celui qui suit : un oiseau vole, un slime rebondit */
+            int e = ATH.phase == 6 ? oiseau : slime; if (!AT.t || P.equipe[0].esp != e) { P.equipe[0] = nouveauMon(e, 8); P.n = 1; memset(&M.suivAl, 0, sizeof M.suivAl); M.suivLect = lecteurNeuf(); C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 12.5f); M.camAngle = 0.5f; CAMERA.voulu = 4.5f; AT.t = .01f; ATH.k = 0; break; }
+            IN.mx = -1; float h = 0; allureMatrice(&M.suivAl, &ESP[e], &h); ATH.k = fmaxf(ATH.k, h);
+            if (AT.t > 1.2f && (e != slime || h > .12f || AT.t > 3)) { verifier(e == oiseau ? h > .7f && !strcmp(lecteurNom(&M.suivLect, &espece(e)->modele), "course") : ATH.k > .12f, e == oiseau ? "l'oiseau qui nous suit vole" : "le slime qui nous suit rebondit");
+                capture(e == oiseau ? "93d-suivi-oiseau" : "93e-suivi-slime"); ATH.phase++; AT.t = 0; }
+            break; }
+        if (ATH.phase == 7) { if (AT.t < .1f) break;
+            M.vitesse = 0; for (int k = 0; k < 60; k++) allureMaj(&M.suivAl, &ESP[oiseau], 0, M.suivAl.angle, 1 / 30.f);
+            float h; allureMatrice(&M.suivAl, &ESP[oiseau], &h); verifier(h < .01f, "à l'arrêt, il se repose par terre"); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 9) { if (AT.t < .1f) break;     /* défier un Animone du village */
+            verifier(NPROM > 0, "les Animones du village sont là"); int n = NPROM; if (n) { PROM[0].x = M.x; PROM[0].z = M.z - 1; M.angle = PI; }
+            verifier(n && promeneurParler() && V.choix && V.nchoix == 3, "A devant un Animone du village : le défier, le caresser, le laisser"); V.choix = 0; promeneurChoix(0);
+            verifier(ETAT == E_COMBAT && NPROM == n - 1, "on peut le défier"); B.issue = 3; combatFinir(); M.infoT = M.banniere = 0; AT.planche = 9; AT_VARLIGNES = 0; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .3f) { capture("93f-variantes"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .1f) { AT_VARLIGNES = 1; ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .3f) { capture("93g-variantes"); ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .1f) { AT.planche = 0; SVG.force = 1; C.id[0] = 0; mondeEntrer("lac-cache", 11.5f, 10.5f);
+            for (int k = 0; k < 400; k++) { int x = 4 + varAlea(C.L - 8), z = 6 + varAlea(C.H - 9); if (svSol(x, z) && !C.herbe[z][x] && svEau(x, z - 2)) { M.x = x + .5f; M.z = z + .5f; break; } }      /* au bord de l'eau */
+            M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x + .8f, M.y, M.z + .4f); M.ntrace = 0; M.camAngle = 0;
+            for (int k = 0; k < 30 && !SVG.s[0].on; k++) sauvageNaitre(&SVG.s[0], poisson, 5, 0); sauvageNaitre(&SVG.s[1], oiseau, 5, 0);
+            CAMERA.voulu = 9; ATH.phase = 14; ATH.i = 0; AT.t = 0; break; }
+        if (ATH.phase == 14) {       /* on les laisse vivre un moment : jamais dans un mur, et l'image reste légère */
+            for (int i = 0; i < MAX_SAUV; i++) { Sauvage *q = &SVG.s[i]; if (!q->on || q->etat == SV_VOL || q->etat == SV_PERCHE) continue;
+                int b = C.bloque[(int)q->z][(int)q->x]; if (q->hab == HAB_EAU ? b != 2 : b == 1 || b == 2) ATH.i++; }
+            if (ETAT == E_COMBAT) { B.issue = 3; combatFinir(); }
+            if (AT.t > 12) { int n = 0, dansEau = 0; for (int i = 0; i < MAX_SAUV; i++) if (SVG.s[i].on) { n++; dansEau += SVG.s[i].hab == HAB_EAU; }
+                verifier(n >= 3 && ATH.i == 0, "plusieurs sauvages vivent autour du lac, chacun dans son milieu"); SDL_Log("[test] lac : %d sauvages dont %d dans l'eau, %d appels, %d triangles", n, dansEau, STATS_IMAGE.appels, STATS_IMAGE.triangles);
+                verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sauvages (300 appels, 150 000 triangles)"); capture("93h-lac"); ATH.phase = 15; AT.t = 0; }
+            break; }
+        if (ATH.phase == 15 && AT.t > .1f) { SVG.force = 0; sauvagesCarte(); P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

@@ -103,6 +103,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/tactile.h` | Au doigt : les boutons de chaque page du menu, balayer |
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
+| `source/sauvages.h`, `source/allures.h`, `source/variantes.h` | Les Animones sauvages visibles, la façon de se déplacer de chaque squelette, les variantes rares |
 | `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
 | `source/en_ligne.h` | Jouer en ligne : parties sur le NAS (nom + code), les autres joueurs sur la carte, « Qui joue ? » |
@@ -578,6 +579,22 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
   une fiche JSON vérifiée (quête, objet, attaque, dresseur, habitant), avec une clé Claude (`donnees/assistant.json`) ou en
   copiant le texte proposé dans n'importe quelle IA.
 - Essai : `python3 tools/test_admin_plus.py` (finit par « 0 erreur(s) »).
+
+### Les Animones vivent sur les cartes (demandes de steve, 2026-12-22)
+
+- **Sauvages visibles** (`source/sauvages.h`) : sur les cartes à rencontres, quelques Animones sauvages se promènent pour de vrai (mêmes chances,
+  heures et météo que les hautes herbes, qui gardent leurs surprises). **Marcher sur l'un d'eux lance le combat**, avec celui qu'on voyait : niveau,
+  brillant, couleur, variante. Quand on approche, il nous voit (« ! ») : un timide s'enfuit (en courant on le rattrape), un curieux nous attend ;
+  de dos on s'approche plus près. Avec un Répulsif, tous s'enfuient. Rencontres coupées dans les options : seulement avec A.
+- **Chacun chez soi**, d'après son squelette : poissons et tentacules (et tout ce qui se pêche) dans l'eau, touchés du bord ou en surfant ; oiseaux dans
+  les arbres (ils descendent picorer ; au pied de l'arbre, ils s'envolent ou foncent sur nous) ; fantômes la nuit et dans le noir des grottes.
+  `"habitat"` de la fiche (`sol`, `eau`, `arbre`, `nuit`) en décide autrement (les pingouins restent par terre).
+- **Au village**, A devant un Animone en liberté : le défier, le caresser, le laisser.
+- **Celui qui suit** se déplace selon son squelette (`source/allures.h`) : l'oiseau vole, le slime fait des bonds, le serpent ondule, le fantôme plane.
+  Il court derrière notre monture ; sur l'eau viennent ceux qui nagent ou volent. À l'arrêt, il se tourne vers nous.
+- **Variantes rares** (`contenu/variantes_rares.json`, `source/variantes.h`) : 1 sauvage sur 60 est Fleurie, Royale, Nocturne, Givrée, Ardente, Feuillue,
+  Arlequin, Aventurière ou Bonbon : d'autres couleurs et un accessoire sur la tête, pour les 461 Animones. Gardée quand il évolue, vue par les autres
+  joueurs, écrite sur sa fiche. Chance, couleurs et accessoires se règlent dans l'atelier (Tous les fichiers JSON).
 
 ### Photos du village, village qui grandit, Animone en liberté (demandes de steve, 2026-12-21)
 

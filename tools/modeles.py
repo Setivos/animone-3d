@@ -139,6 +139,8 @@ for j in fiches:
     mod, famille = recettes3d.modele(n) if detaille else depuisDessin(d)
     out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp', 'evolution', 'talent', 'monture', 'nage') if k in j}
     out['attaques'] = [a for a in j['attaques'] if a['id'] in att]
+    fiche = os.path.join(RACINE, 'contenu', 'animones', n + '.json')      # « habitat » (source/sauvages.h) : choisi à la main dans la fiche, gardé
+    if os.path.exists(fiche) and (h := json.load(open(fiche, encoding='utf-8')).get('habitat')): out['habitat'] = h
     out['echelle'] = d.get('echelle', 1); out['squelette'] = famille; out['modele'] = mod; out['recette' if detaille else 'genere'] = True
     open(os.path.join(RACINE, 'contenu', 'animones', n + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     liste.append(n)

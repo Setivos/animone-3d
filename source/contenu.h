@@ -43,6 +43,7 @@ typedef struct {
     int monture, nage;                        /* il peut nous porter sur son dos ; sur l'eau (surf : « nage », ou un Animone Onde) */
     int evoNiv, evoAmi; char evoVers[32], evoObjet[32];   /* « evolution » : au niveau N, par amitié, ou avec un objet (Pierre Soleil) */
     AttNiveau att[12]; int natt;
+    char squelette[16], habitat[8];           /* sa famille (« bipede », « poisson »…) ; « habitat » de la fiche : sol, eau, arbre, nuit (vide : d'après le squelette, sauvages.h) */
     float echelle; Modele modele;
     Image image;            /* animones2d/<id>.png : le repli 2D si le modèle manque (et plus tard les icônes) */
     int glb, triangles;     /* modèle lu dans animones3d/<id>.glb (sinon : formes simples du .json) */
@@ -226,6 +227,7 @@ static void contenuCharger(void) {
               e->evoNiv = (int)jnum(ev, "niveau", 0); e->evoAmi = cJSON_IsTrue(cJSON_GetObjectItem(ev, "amitie"));
               snprintf(e->evoVers, sizeof e->evoVers, "%s", jstr(ev, "vers", "")); snprintf(e->evoObjet, sizeof e->evoObjet, "%s", jstr(ev, "objet", "")); }
             e->talent = talentIdx(jstr(j, "talent", ""));
+            snprintf(e->squelette, sizeof e->squelette, "%s", jstr(j, "squelette", "")); snprintf(e->habitat, sizeof e->habitat, "%s", jstr(j, "habitat", ""));
             e->monture = cJSON_IsTrue(cJSON_GetObjectItem(j, "monture"));
             { cJSON *ng = cJSON_GetObjectItem(j, "nage"); e->nage = ng ? cJSON_IsTrue(ng) : 0;
               if (!ng) for (int k = 0; k < e->ntypes; k++) if (!strcmp(e->types[k], "onde")) e->nage = 1; }   /* un Animone Onde nage */

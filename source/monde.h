@@ -10,7 +10,7 @@ static struct {
     int course;                          /* le joueur court */
     Lecteur suivLect;                    /* les animations de l'Animone qui suit */
     V3 trace[64]; int ntrace;           /* le chemin récent du joueur : l'Animone de tête le suit */
-    V3 suiv; float suivAngle, suivMarche;
+    V3 suiv; float suivAngle, suivMarche, suivRepos; Allure suivAl;      /* suivAl : sa façon de se déplacer (allures.h) ; suivRepos : depuis quand on est arrêté */
     int caseX, caseZ, pasSansRencontre;
     float banniere;                     /* le nom de la carte s'affiche à l'arrivée */
     char lignes[16][220]; signed char exprs[16]; int nlignes, ligne; int soigneApres; void (*apresLignes)(void);   /* apresLignes : la suite (histoire.h) */
@@ -35,6 +35,7 @@ static struct { int ips, texte, rencontres, inverser, mus, fx, rapide, grand; } 
 
 static void combatDemarrer(int esp, int niv);
 /* histoire.h (inclus après combat.h) : parler aux habitants et aux dresseurs, les quêtes, le carnet */
+static void sauvagesCarte(void); static void sauvagesMaj(float dt); static void sauvagesDessiner(void); static int sauvagesActifs(void);   /* sauvages.h : les Animones sauvages visibles */
 static void histoireParler(Habitant *h); static int histoireMaj(float dt); static void histoireCarte(void); static void histoireCase(int x, int z);
 static void histoireDessiner3D(void); static void histoireDessiner2D(void); static void carnetOuvrir(void);
 static void rochersCharger(void); static void scenesCarte(void);
@@ -93,7 +94,7 @@ static void mondeEntrer(const char *carte, float x, float z) {
     if (neuve) tourAvantCarte(carte);   /* la Tour des défis : une nouvelle montée (tour.h) */
     if (neuve && !carteCharger(carte)) { infoBreve("Carte introuvable"); return; }
     if (x < 0 && C.aDepart) { x = C.departX; z = C.departZ; }   /* un passage sans case d'arrivée : le départ de la carte */
-    if (neuve) { rochersCharger(); scenesCarte(); vieCarte(); tourApresCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
+    if (neuve) { sauvagesCarte(); rochersCharger(); scenesCarte(); vieCarte(); tourApresCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
     if (strcmp(promCarte, C.id)) { promeneursPlacer(x, z); snprintf(promCarte, sizeof promCarte, "%s", C.id); }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
@@ -105,6 +106,13 @@ static void mondeEntrer(const char *carte, float x, float z) {
     { char v[48]; snprintf(v, sizeof v, "visite:%s", C.id); poserDrap(v); }   /* « visite:<carte> » ouvre certaines barrières */
     histoireCarte();
     ETAT = E_MONDE;
+}
+/* où et comment se dessine l'Animone qui suit : pas s'il nous porte ; sur l'eau, seuls ceux qui nagent, volent ou planent viennent */
+static int suiveurVisible(void) {
+    if (!P.n) return 0;
+    int t = vieSuiveur(); if ((M.monture || M.surf) && t == M.montureQui) return 0;
+    if (!M.surf) return 1;
+    int a = allureDe(&ESP[P.equipe[t].esp]); return ESP[P.equipe[t].esp].nage || a == AL_VOLE || a == AL_PLANE || a == AL_NAGE || a == AL_AILES;
 }
 static V3 cameraCible(void) { return v3(M.x, M.y + 0.8f, M.z); }
 static V3 cameraOeil(V3 *cible) {
@@ -309,7 +317,9 @@ static void mondeMaj(float dt) {
     if (P.n) {   /* l'Animone qui suit : attente, marche ou course */
         int t = vieSuiveur(); Modele *mo = &espece(P.equipe[t].esp)->modele;
         const char *an = compagnonAnim();       /* en liberté (compagnon.h) */
-        lecteurJouer(&M.suivLect, mo, an ? an : M.vitesse <= 0 ? "attente" : M.course ? "course" : "marche");
+        const char *al = allureMaj(&M.suivAl, &ESP[P.equipe[t].esp], an ? (!strcmp(an, "marche") ? 1.5f : 0) : M.vitesse, M.suivAngle, dt);      /* l'oiseau vole, le slime rebondit… (allures.h) */
+        if (!an && M.vitesse > 0 && !M.course && !M.monture && strcmp(al, "course")) al = "marche";
+        lecteurJouer(&M.suivLect, mo, an && M.suivAl.vol < .15f ? an : al);
         lecteurAvancer(&M.suivLect, dt);
     }
     /* la trace pour l'Animone qui suit */
@@ -319,10 +329,12 @@ static void mondeMaj(float dt) {
         M.trace[M.ntrace++] = p;
     }
     if (compagnonMaj(dt)) {}            /* l'Animone en liberté quand on s'arrête (compagnon.h) */
-    else if (M.ntrace > 12) {
-        V3 but = M.trace[M.ntrace - 12], d = vsub(but, M.suiv);
+    else if (M.ntrace > (M.monture || M.surf ? 20 : 12)) {
+        V3 but = M.trace[M.ntrace - (M.monture || M.surf ? 20 : 12)], d = vsub(but, M.suiv);
         if (vlen(d) > 0.02f) { M.suivAngle = angleVers(M.suivAngle, atan2f(d.x, d.z), clampf(dt * 10, 0, 1)); M.suivMarche += dt * 12; }
         M.suiv = vlerp(M.suiv, but, clampf(dt * 8, 0, 1));
+        if (M.vitesse > 0) M.suivRepos = 0;                       /* arrêtés : il se tourne vers nous */
+        else if ((M.suivRepos += dt) > .7f) M.suivAngle = angleVers(M.suivAngle, atan2f(M.x - M.suiv.x, M.z - M.suiv.z), clampf(dt * 5, 0, 1));
     }
     /* une nouvelle case : passage vers une autre carte, ou rencontre dans les hautes herbes */
     int cx = (int)floorf(M.x), cz = (int)floorf(M.z);
@@ -347,6 +359,7 @@ static void mondeMaj(float dt) {
         }
         essayerRencontre();
     }
+    if (ETAT == E_MONDE) sauvagesMaj(dt);      /* les Animones sauvages de la carte ; en toucher un lance le combat (sauvages.h) */
 }
 
 static void gestesMaj(void);   /* gestes.h */
@@ -363,12 +376,11 @@ static void mondeDessiner3D(void) {
         Espece *e = espece(P.equipe[M.montureQui].esp); float k = (M.surf ? 1.25f : 1.f) * e->echelle;
         float y = M.surf ? -.18f + sinf(TEMPS * 2.2f) * .04f : M.y;
         V3 s = v3(M.x, y, M.z);
-        float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[M.montureQui], &cr, &cg, &cb);
-        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, cr, cg, cb, 1);
+        dessinerMon(&P.equipe[M.montureQui], e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, 1, 1, 1, 1);
         if (!M.surf) dessinerOmbre(s, .45f * k);
         PERSO_ASSIS = 1; joueurDessiner(v3(M.x, y + (M.surf ? .42f : .72f) * k - .12f, M.z), M.angle, 0); PERSO_ASSIS = 0;   /* (apparence.h) */
     } else joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
-    promeneursDessiner();
+    promeneursDessiner(); sauvagesDessiner();
     enligneDessiner3D();
     duoDessiner3D();
     histoireDessiner3D();
@@ -376,11 +388,13 @@ static void mondeDessiner3D(void) {
     vieDessiner3D(); compagnonDessiner3D();
     int t = vieSuiveur();
     photoDessiner3D();
-    if (P.n && !M.monture && !M.surf && !photoActif()) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
+    if (suiveurVisible() && !photoActif()) {
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
-        V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z); float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[t], &cr, &cg, &cb);
-        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), cr, cg, cb, 1);
-        dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f);
+        V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z); float haut = 0; M4 al = allureMatrice(&M.suivAl, e, &haut);
+        int ici = (int)floorf(M.suiv.x), la = (int)floorf(M.suiv.z), nage = M.surf && ici >= 0 && la >= 0 && ici < C.L && la < C.H && C.bloque[la][ici] == 2 && haut < .3f;
+        if (nage) s.y -= .22f + haut;                /* il nage à côté de nous */
+        dessinerMon(&P.equipe[t], e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4mul(al, m4echelle(v3(k, k, k))))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
+        if (!nage) dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f * (1 - clampf(haut, 0, 1) * .3f));
     }
     dessinerEau();
     pecheDessiner3D();

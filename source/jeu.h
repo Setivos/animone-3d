@@ -20,6 +20,7 @@ typedef struct {
     int teinte; char lignee[20];   /* l'élevage de couleurs (couleurs.h) : sa couleur 0xRRGGBB (0 : la sienne) et le nom de sa lignée */
     /* le monde vivant (vivant.h, comme Animone 2D) : son caractère (1 + index dans VIV.car, 0 : aucun), ses victoires,
        son carnet de vie (arrivé le AAAAMMJJ, à tel endroit ; inséparables depuis le AAAAMMJJ), ses rubans (« ligue,cent ») */
+    int variante;          /* une variante rare (variantes.h) : 1 + son index, 0 : aucune */
     int car, vict, nee, ami5; char lieu[40], rub[130];
 } Mon;
 enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS };
@@ -196,6 +197,10 @@ static void monTeinteRGB(const Mon *m, float *r, float *g, float *b) {
         *r *= .3f + .85f * c[0]; *g *= .3f + .85f * c[1]; *b *= .3f + .85f * c[2];
     } else if (m->brillant) { *r *= 1.25f; *g *= 1.05f; *b *= .45f; }
 }
+/* un Animone en 3D avec ce qui lui est propre : doré, sa couleur, sa variante ; r, g, b : ce qui multiplie déjà sa couleur (1 : rien) */
+static void dessinerMon(const Mon *m, const Espece *e, M4 mat, const Lecteur *l, int niveau, float r, float g, float b, float a) {
+    monTeinteRGB(m, &r, &g, &b); dessinerVariante(e, m->variante, mat, l, niveau, r, g, b, a);
+}
 static void couleurSauvage(void);   /* couleurs.h */
 static Mon nouveauMon(int esp, int niv) {
     Mon m; memset(&m, 0, sizeof m);
@@ -231,6 +236,7 @@ static cJSON *monVersJSON(const Mon *m, int etatT) {
     cJSON_AddNumberToObject(o, "amitie", m->ami);
     if (m->brillant) cJSON_AddNumberToObject(o, "brillant", 1);
     if (m->teinte) { cJSON_AddNumberToObject(o, "tc", m->teinte & 0xffffff); if (m->lignee[0]) cJSON_AddStringToObject(o, "lg", m->lignee); }
+    { const Variante *v = varianteDeNum(m->variante); if (v) cJSON_AddStringToObject(o, "va", v->id); }
     if (m->calinJour) { cJSON_AddNumberToObject(o, "calinJour", m->calinJour); cJSON_AddNumberToObject(o, "calinFait", m->calinFait); }
     if (m->ranch) cJSON_AddNumberToObject(o, "ranch", m->ranch);
     if (m->prodAcc > 0) cJSON_AddNumberToObject(o, "prod", m->prodAcc);
@@ -252,7 +258,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
     snprintf(m.tenu, sizeof m.tenu, "%s", jstr(o, "tenu", ""));
     m.ami = (int)clampf((float)jnum(o, "amitie", 70), 0, 255); m.brillant = jnum(o, "brillant", 0) != 0;
     m.calinJour = (int)jnum(o, "calinJour", 0); m.calinFait = (int)jnum(o, "calinFait", 0); m.ranch = (int)jnum(o, "ranch", 0); m.prodAcc = (float)jnum(o, "prod", 0);
-    m.teinte = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(m.lignee, sizeof m.lignee, "%s", jstr(o, "lg", ""));
+    m.variante = varianteIdx(jstr(o, "va", "")); m.teinte = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(m.lignee, sizeof m.lignee, "%s", jstr(o, "lg", ""));
     m.car = carIdx(jstr(o, "car", "")); m.nee = (int)jnum(o, "nee", 0); m.vict = (int)jnum(o, "vic", 0); m.ami5 = (int)jnum(o, "ami5", 0);
     snprintf(m.lieu, sizeof m.lieu, "%s", jstr(o, "lieu", "")); snprintf(m.rub, sizeof m.rub, "%s", jstr(o, "rub", ""));
     if (m.car) { int pv = m.pv; calculerStats(&m); m.pv = pv < m.pvmax ? pv : m.pvmax; }   /* le caractère change les statistiques */
