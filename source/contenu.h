@@ -82,6 +82,7 @@ static float efficacite(const char *att, const Espece *e) {
    texture : u autour, v = (1 − y) x la hauteur ; les fonds à plat. Îlots de la peinture : 0 le tour, 1 le fond du bas, 2 celui du haut */
 static int CTOUR_LOIN;            /* vu de loin (personnages) : un rang du profil sur deux */
 static void cTour(Constr *c, M4 m, cJSON *profil, V3 col, float lum, int lon) {
+    if (LUMN && lum > 0) lum = LUMN(m, col, lum);
     int n = cJSON_GetArraySize(profil); if (n < 2 || lon > 64) return;
     V3 L = m4axes(m); float rmax = 0, ymin = 1e9f, ymax = -1e9f;
     float Y[64], R[64]; if (n > 64) n = 64;

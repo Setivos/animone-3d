@@ -29,6 +29,8 @@ function apresOnglet(nom) {
 /* ---------------------------------------------------------------- « Où faire quoi » (sert aussi à la recherche) */
 const OU_QUOI = [
   ['Créer ou changer un Animone (stats, types, attaques, évolution)', 'animones', 'Animones et combats → Animones.'],
+  ['Régler les ombres, les fenêtres allumées, les lampes, les lucioles', 'nas-lumieres', 'Aperçu d\'un coin de village à toute heure ; la force et la portée de chaque lampe.'],
+  ['Poser une lumière quelque part, changer les lumières d\'une carte', 'cartes', 'Outil Habitant, type « Lumière » ; Réglages de la carte → Ombres et lumières.'],
   ['Changer la forme 3D d\'un Animone, d\'un meuble, d\'un décor, du héros', 'modeles', 'Page d\'admin → Modèles 3D (aperçu en direct, peinture, Blender).'],
   ['Dessiner une carte : sol, hauteurs, décors, habitants, passages, rencontres', 'cartes', 'Monde et aventure → Cartes (vue 3D ou de dessus).'],
   ['L\'apparence des habitants et des dresseurs', 'habitants', 'Monde et aventure → Habitants.'],
