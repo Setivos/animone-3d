@@ -209,6 +209,8 @@ int main(int argc, char **argv) {
 #if !defined(__SWITCH__) && !defined(__ANDROID__)
     const char *icones = getenv("ANIMONE3D_ICONES");   /* tools/icones.sh : les images 2D rendues depuis les modèles */
     if (icones && *icones) { int n = iconesEcrire(icones); SDL_Log("%d icône(s) écrite(s) dans %s", n, icones); SDL_Quit(); return n ? 0 : 1; }
+    const char *persos = getenv("ANIMONE3D_PERSOS");   /* les modèles de personnages dans plusieurs poses */
+    if (persos && *persos) { int n = persosEcrire(persos); SDL_Log("%d image(s) écrite(s) dans %s", n, persos); SDL_Quit(); return n ? 0 : 1; }
 #endif
     titreEntrer();
     Uint64 avant = SDL_GetPerformanceCounter(), avant0 = avant;
@@ -245,7 +247,7 @@ int main(int argc, char **argv) {
         if (AUTOTEST && AT.planche == 1) autotestPlanche();
         if (AUTOTEST && AT.planche == 2) autotestEffets();
         if (AUTOTEST && AT.planche == 3) autotestGeneres();
-        if (AUTOTEST && (AT.planche == 4 || AT.planche == 5)) autotestCoiffures(AT.planche);
+        if (AUTOTEST && AT.planche >= 4 && AT.planche <= 6) autotestCoiffures(AT.planche);
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
         else if (ETAT == E_ENLIGNE) enligneEcranDessiner2D();

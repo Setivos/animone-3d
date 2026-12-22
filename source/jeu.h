@@ -31,7 +31,8 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
 enum { AP_PEAU, AP_VISAGE, AP_YEUX, AP_NEZ, AP_JOUES, AP_CHEVEUX, AP_BARBE, AP_HAUT, AP_BAS, AP_CHAUSSURES, AP_CHAPEAU, AP_ACCESSOIRE, AP_N };   /* visage, yeux, nez, joues : demande de steve 2026-12-14 ; barbe : 2026-12-21 */
 typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look;   /* taille : en %, 0 = 100 (60 : un enfant ; demande de steve 2026-12-14) */
-typedef struct { Mesh c, j, b[2]; float e; } PersoM;   /* un personnage dessiné : corps, jambe, bras (b[0] : x > 0, b[1] : x < 0, ils se balancent), échelle */
+/* un personnage dessiné : un maillage qui suit ses 15 os (apparence.h, persoPose), son échelle ; puis où en est son mouvement (fondus) */
+typedef struct { Mesh c; float e, pas, course, assis, phase, vu; } PersoM;
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;

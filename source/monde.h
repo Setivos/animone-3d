@@ -346,7 +346,7 @@ static void mondeDessiner3D(void) {
         float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[M.montureQui], &cr, &cg, &cb);
         dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, cr, cg, cb, 1);
         if (!M.surf) dessinerOmbre(s, .45f * k);
-        joueurDessiner(v3(M.x, y + (M.surf ? .42f : .72f) * k, M.z), M.angle, 0);   /* (apparence.h) */
+        PERSO_ASSIS = 1; joueurDessiner(v3(M.x, y + (M.surf ? .42f : .72f) * k - .12f, M.z), M.angle, 0); PERSO_ASSIS = 0;   /* (apparence.h) */
     } else joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
     promeneursDessiner();
     enligneDessiner3D();

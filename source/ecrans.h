@@ -168,4 +168,35 @@ static int iconesEcrire(const char *dossier) {
     glBindFramebuffer(GL_FRAMEBUFFER, 0); glDeleteFramebuffers(1, &fbo); glDeleteRenderbuffers(1, &prof); glDeleteTextures(1, &tex);
     return n;
 }
+/* ---- les personnages : chaque modèle (« modeles » d'apparence3d.json) dans plusieurs poses, en PNG (ANIMONE3D_PERSOS=<dossier>, pour regarder) ---- */
+static int persosEcrire(const char *dossier) {
+    const int T_P = getenv("T_PERSOS") ? atoi(getenv("T_PERSOS")) : 512;
+    static const struct { const char *nom; float angle, phase, pas, course, assis; } PO[] = {{"face", .3f, 0, 0, 0, 0}, {"dos", 2.75f, 0, 0, 0, 0}, {"marche", .85f, 1.9f, 1, 0, 0}, {"course", 1.1f, 2.1f, 1, 1, 0}, {"assis", .7f, 0, 0, 0, 1}};
+    GLuint tex, prof, fbo;
+    glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, T_P, T_P, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glGenRenderbuffers(1, &prof); glBindRenderbuffer(GL_RENDERBUFFER, prof); glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, T_P, T_P);
+    glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, prof);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) return 0;
+    char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d);
+    Ambiance a = ambianceDe("bourg-trefle", "jour"); a.brumeProche = 50; a.brumeLoin = 100;
+    unsigned char *px = (unsigned char *)malloc((size_t)T_P * T_P * 4); int n = 0; const char *un = getenv("ANIMONE3D_PERSO");       /* une autre apparence à regarder */
+    for (int i = 0; i < apModeles() + (un != NULL); i++) {
+        Look l; lookLire(&l, i < apModeles() ? apModele(i, "look") : un); PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m);
+        SDL_Log("%s : %d triangles", i < apModeles() ? apModele(i, "id") : "essai", m.c.n / 3);
+        for (int k = 0; k < 5; k++) {
+            glViewport(0, 0, T_P, T_P); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            V3 oeil = v3(0, 1.18f, 3.4f), cible = v3(0, .76f, 0);
+            scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(29 * PI / 180, 1, 1, 8), oeil, &a);
+            m.pas = PO[k].pas; m.course = PO[k].course; m.assis = PO[k].assis; m.phase = PO[k].phase;
+            float os[OSP_N * 12]; persoPose(&m, 1, os); dessinerOs(&m.c, m4rotY(PO[k].angle), os, OSP_N, 1, 1, 1, 1);
+            glFinish(); glReadPixels(0, 0, T_P, T_P, GL_RGBA, GL_UNSIGNED_BYTE, px);
+            char p[700]; snprintf(p, sizeof p, "%.600s/%.31s-%s.png", dossier, i < apModeles() ? apModele(i, "id") : "essai", PO[k].nom);
+            stbi_flip_vertically_on_write(1); if (stbi_write_png(p, T_P, T_P, 4, px, T_P * 4)) n++; stbi_flip_vertically_on_write(0);
+        }
+        persoLiberer(&m);
+    }
+    free(px); glBindFramebuffer(GL_FRAMEBUFFER, 0); glDeleteFramebuffers(1, &fbo); glDeleteRenderbuffers(1, &prof); glDeleteTextures(1, &tex);
+    return n;
+}
 #endif

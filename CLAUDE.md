@@ -262,6 +262,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Taille (steve, 2026-12-14) : `Look.taille` (%, 0 = 100 ; `taille:NN` dans `lookTexte`, `lookEchelle`), ligne `GR_TAILLE` de garde_robe.h,
   `habTailleChamp` (habitants.js, aussi dans « Sa tenue » de cartes.js). Bras qui bougent : `PersoM` (c, j, b[2], e) fait par `persoConstruire`
   (`apSurBras` : clé `bras` ou la place), dessiné par `dessinerPersoM` ; toujours passer par `PersoM` pour un personnage. Étape 71 du scénario.
+  Squelette (steve, 2026-12-22 : « plus d'articulations ») : `PersoM` = un seul maillage à 15 os (`OSP_*`, apparence.h) ; `apPoids` donne les os d'un sommet d'après
+  sa place (`apZone` : tête, bras, jambe, tronc), donc une pièce n'a rien à écrire pour plier ; `persoPose` = marche, course, repos (respiration, regard, paupières),
+  assis (`PERSO_ASSIS`, monture). Proportions `PM_*` = `habMorpho` de habitants.js (garder pareils). `apArrondir` : normales lissées ; couleur « teinte-vive », forme « tour » (profil).
+  Modèles tout prêts (3 filles, 3 garçons) : `"modeles"` d'apparence3d.json (`apModele`, ligne `GR_MODELE` de Mon apparence, boutons des Habitants et de « Sa tenue »).
+  Corps `corps-articule` et 40 pièces : `python3 tools/personnages3d.py` (une fonction `@piece` par pièce ; ne touche pas aux autres). Pour regarder :
+  `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>` en ajoute une). Étape 83 du scénario.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).

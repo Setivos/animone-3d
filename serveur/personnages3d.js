@@ -1,7 +1,7 @@
 // L'éditeur des personnages 3D (page d'admin → Personnages 3D, demande de steve 2026-12-14).
 // L'apparence du héros : contenu/apparence3d.json, lu par source/apparence.h. Une pièce (coiffure, haut, bas, chaussures, chapeau,
 // accessoire) = des formes simples comme les meubles, + « jambe » (sur chaque jambe, repère de la hanche) ; la couleur d'une forme
-// peut être « teinte » (la couleur que choisit le joueur pour cette partie), « teinte-sombre », « teinte-claire » ou une autre partie.
+// peut être « teinte » (la couleur que choisit le joueur pour cette partie), « teinte-sombre », « teinte-claire », « teinte-vive » ou une autre partie.
 // L'aperçu dessine le héros entier (le corps de base de persoConstruire(), les pièces essayées) avec formesTriangles() de modeles3d.js.
 'use strict';
 const PJ = {liste: [], couleurs: {}, depart: {}, parties: [], jetons: [], version: '', fiche: null, formes: [], sel: -1, hist: [], futur: [], change: false,
@@ -17,6 +17,7 @@ function pjCouleur(c, partie) {
   if (c === 'teinte') return t(partie);
   if (c === 'teinte-sombre') return pjHex(hexRGB(t(partie)).map(v => v * 0.68));
   if (c === 'teinte-claire') return pjHex(hexRGB(t(partie)).map(v => v + (1 - v) * 0.45));
+  if (c === 'teinte-vive') return pjHex(hexRGB(t(partie)).map(v => Math.min(1, v * 1.3 + 0.025)));
   if (PJ.parties.includes(c)) return t(c);
   return '#888888';
 }
@@ -31,7 +32,7 @@ function pjConcret(formes, partie, selIdx) {
       const g = Object.assign({}, f, {couleur: col, pos: (f.pos || [0, 0, 0]).slice(), rot: (f.rot || [0, 0, 0]).slice(),
                                       teinte: f.couleur[0] !== '#', copie: m < 0}); delete g.miroir;   // (peinture : la couleur du joueur teinte l'image ; la copie du miroir)
       if (m < 0) { g.pos[0] = -g.pos[0]; g.rot[1] = -g.rot[1]; g.rot[2] = -g.rot[2]; }
-      if (f.jambe) for (const s of [1, -1]) { const h = Object.assign({}, g, {pos: [g.pos[0] + s * 0.09, g.pos[1] + 0.32, g.pos[2]]}); out.push(h); }
+      if (f.jambe) for (const s of [1, -1]) out.push(Object.assign({}, g, {pos: [s * g.pos[0] + s * 0.09, g.pos[1] + 0.32, g.pos[2]], rot: [g.rot[0], s * g.rot[1], s * g.rot[2]]}));   // (la jambe droite : le reflet de la gauche)
       else out.push(g);
     }
   });
@@ -178,12 +179,12 @@ function pjFiche() {
   const s = PJ.formes[PJ.sel], z = $('pj-fiche');
   if (!s) { z.innerHTML = '<p class="leg">Choisis une forme (elle s\'éclaire dans l\'aperçu), ou ajoutes-en une. Le héros regarde vers +z, les pieds en y = 0, la tête vers y = 1 (yeux à z = 0,27). « Sur la jambe » : la forme est posée sur chaque jambe, dans le repère de la hanche (y = 0 : la hanche, y = −0,35 : le sol).</p>'; return; }
   const cyl = s.forme === 'cylindre' || s.forme === 'cone', perso = s.couleur[0] === '#';
-  z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="pj-forme">${PJ.FORMES.map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
+  z.innerHTML = `<div class="m3-l"><b>Forme</b><select id="pj-forme">${PJ.FORMES.concat(s.forme === 'tour' ? ['tour'] : []).map(f => `<option${f === s.forme ? ' selected' : ''}>${f}</option>`).join('')}</select>
       <label><input type="checkbox" id="pj-miroir"${s.miroir ? ' checked' : ''}> miroir (x → −x)</label>
       <label><input type="checkbox" id="pj-jambe"${s.jambe ? ' checked' : ''}> sur la jambe</label>
       ${s.jambe ? '' : `<label title="Une forme sur un bras bouge avec lui quand on marche. Sans choix : à hauteur des bras (y de 0,38 à 0,62) et sur le côté (x ≥ 0,19 ou ≤ −0,19).">
         <input type="checkbox" id="pj-bras"${pjSurBras(s) ? ' checked' : ''}> sur le bras${typeof s.bras === 'boolean' ? '' : ' (deviné)'}</label>`}</div>
-    <div class="m3-l"><b>Couleur</b><select id="pj-cmode">${PJ.jetons.map(t => `<option value="${t}"${t === s.couleur ? ' selected' : ''}>${t === 'teinte' ? 'la couleur choisie (teinte)' : t === 'teinte-sombre' ? 'la couleur choisie, plus sombre' : t === 'teinte-claire' ? 'la couleur choisie, plus claire' : 'la couleur : ' + PJ_NOMS[t]}</option>`).join('')}
+    <div class="m3-l"><b>Couleur</b><select id="pj-cmode">${PJ.jetons.map(t => `<option value="${t}"${t === s.couleur ? ' selected' : ''}>${t === 'teinte' ? 'la couleur choisie (teinte)' : t === 'teinte-sombre' ? 'la couleur choisie, plus sombre' : t === 'teinte-claire' ? 'la couleur choisie, plus claire' : t === 'teinte-vive' ? 'la couleur choisie, plus vive' : 'la couleur : ' + PJ_NOMS[t]}</option>`).join('')}
       <option value="#"${perso ? ' selected' : ''}>une couleur fixe</option></select>${perso ? `<input type="color" id="pj-coul" value="${esc(s.couleur)}">` : ''}</div>
     ${pjChamp3('pos', 'Place', s.pos, 0.005, -1.5, 2)}${pjChamp3('taille', (s.forme === 'boite' || s.forme === 'prisme') ? 'Demi-côtés' : cyl ? 'Rayon, haut.' : 'Rayons', s.taille, 0.005, 0.001, 1)}${pjChamp3('rot', 'Rotation', s.rot || [0, 0, 0], 1, -180, 180)}
     <div class="m3-l"><b>Brille</b><input type="range" id="pj-lum" min="0" max="1" step="0.05" value="${s.lum || 0}"><span class="leg">${s.lum ? Math.round(s.lum * 100) + ' %' : 'non'}</span></div>
@@ -193,7 +194,7 @@ function pjFiche() {
       <b>Côtés</b><input type="number" id="pj-seg" min="3" max="32" step="1" value="${s.seg || 8}"></div>` : ''}`;
   const maj = f => { pjMemo(); f(); pjFormesListe(); pjGlMaj(); };
   texBrancher(s, 'pj', maj, () => pjFiche());
-  $('pj-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; pjFiche(); });
+  $('pj-forme').onchange = e => maj(() => { s.forme = e.target.value; delete s.bas; delete s.haut; delete s.seg; delete s.profil; pjFiche(); });
   $('pj-miroir').onchange = e => maj(() => { if (e.target.checked) s.miroir = true; else delete s.miroir; });
   $('pj-jambe').onchange = e => maj(() => {       // on garde la place à l'écran : on passe d'un repère à l'autre
     if (e.target.checked) { s.jambe = true; s.pos = [Math.abs(s.pos[0]) > .05 ? s.pos[0] - Math.sign(s.pos[0]) * .09 : s.pos[0], s.pos[1] - .32, s.pos[2]]; }

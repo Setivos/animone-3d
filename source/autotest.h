@@ -104,7 +104,8 @@ static void autotestCoiffures(int sorte) {
         for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]);
         ATC.n = 0; ATC.sorte = sorte;
         static const char *cheveux[] = {"rase", "brosse", "courts", "degarni", "samourai", "raie", "meche", "afro", "dreadlocks", "boucles"};
-        for (int i = 0; i < APN && ATC.n < 40; i++) {
+        if (sorte == 6) for (int i = 0; i < apModeles() && ATC.n < 40; i++) { Look l; lookLire(&l, apModele(i, "look")); persoConstruire(&l, &ATC.m[ATC.n++]); }   /* les modèles tout prêts, en entier */
+        else for (int i = 0; i < APN && ATC.n < 40; i++) {
             Look l; memset(&l, 0, sizeof l);
             if (APP[i].partie != (sorte == 4 ? AP_CHEVEUX : AP_BARBE)) continue;
             snprintf(l.piece[sorte == 4 ? AP_CHEVEUX : AP_BARBE], 24, "%s", APP[i].id);
@@ -117,7 +118,7 @@ static void autotestCoiffures(int sorte) {
     Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200; a.nuit = 0;
     glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     int parRang = ATC.n > 10 ? (ATC.n + 1) / 2 : ATC.n;
-    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : .8f;     /* toute la rangée dans l'image */
+    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : ATC.sorte == 6 ? .65f : .8f;     /* toute la rangée dans l'image */
     V3 oeil = v3(0, h + .3f, d), cible = v3(0, h, 0);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
     for (int i = 0; i < ATC.n; i++) {
@@ -1883,22 +1884,22 @@ static int autotestMaj(float dt) {
             verifier(rk >= 0 && !strcmp(recetteNom(&REC[rk]), "Tenue : Chapeau de magicien"), "la machine à coudre propose les tenues");
             if (rk >= 0) { int mag = apIdx("magicien"); for (int g = 0; g < REC[rk].ning; g++) sacAjouter(REC[rk].ing[g], REC[rk].q[g]);
                 compGagner("couture", 100000); cuisiner(rk); verifier(mag >= 0 && apLibre(mag), "coudre le chapeau de magicien l'ajoute à la garde-robe"); }
-            grOuvrir(); MN.sel = 2 * AP_CHAPEAU - 1;
+            grOuvrir(); MN.sel = 2 * AP_CHAPEAU;
             snprintf(P.look.piece[AP_CHAPEAU], 24, "bandeau"); P.argent = 1000; memset(&IN, 0, sizeof IN); IN.a = 1; grPageMaj(0);
             verifier(apLibre(bandeau) && P.argent == 400, "le bandeau étoile s'achète 600 pièces");
             memset(&IN, 0, sizeof IN); IN.droite = 1; grPageMaj(0); verifier(lookPiece(&P.look, AP_CHAPEAU) == bandeau + 1, "droite : le chapeau suivant");
-            MN.sel = 2 * AP_CHAPEAU; unsigned c0 = lookCoul(&P.look, AP_CHAPEAU); IN.droite = 1; grPageMaj(0); verifier(lookCoul(&P.look, AP_CHAPEAU) != c0, "droite : la couleur suivante");
+            MN.sel = 2 * AP_CHAPEAU + 1; unsigned c0 = lookCoul(&P.look, AP_CHAPEAU); IN.droite = 1; grPageMaj(0); verifier(lookCoul(&P.look, AP_CHAPEAU) != c0, "droite : la couleur suivante");
             memset(&IN, 0, sizeof IN);
             /* la tenue choisie, une couleur de peau ; gardée dans la sauvegarde, envoyée aux autres joueurs */
             snprintf(P.look.piece[AP_CHEVEUX], 24, "couettes"); snprintf(P.look.piece[AP_HAUT], 24, "robe-volants"); snprintf(P.look.piece[AP_BAS], 24, "-");
             snprintf(P.look.piece[AP_CHAUSSURES], 24, "bottes"); snprintf(P.look.piece[AP_CHAPEAU], 24, "magicien"); snprintf(P.look.piece[AP_ACCESSOIRE], 24, "lunettes");
             P.look.coul[AP_HAUT] = APC[AP_HAUT][6]; P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][3]; P.look.coul[AP_CHAPEAU] = APC[AP_CHAPEAU][3]; P.look.coul[AP_PEAU] = APC[AP_PEAU][2];
-            MN.sel = 2 * AP_CHAPEAU - 1; MN.premier = MN.sel - 3;
+            MN.sel = 2 * AP_CHAPEAU; MN.premier = MN.sel - 3;
             { char *t = sauvegardeTexte(); copie = P; chargerTexte(t); free(t);
               verifier(!memcmp(&P.look, &copie.look, sizeof P.look), "l'apparence est gardée dans la sauvegarde"); P = copie; }
             { Look r, l2; char t1[400], t2[400]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
               verifier(!strcmp(t1, t2) && strstr(t1, "chapeau:magicien:") && strstr(t1, "bas:-:"), "l'apparence envoyée aux autres joueurs se relit");
-              const PersoM *pm = apMaillageDe(t1); verifier(pm && pm->c.n > 0 && pm->j.n > 0 && pm->b[0].n > 0, "un autre joueur se dessine avec son apparence"); }
+              const PersoM *pm = apMaillageDe(t1); verifier(pm && pm->c.n > 0, "un autre joueur se dessine avec son apparence"); }
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .4f) { capture("74a-mon-apparence"); ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) {       /* une autre tenue, la ligne d'une pièce fermée */
@@ -1906,7 +1907,7 @@ static int autotestMaj(float dt) {
             snprintf(P.look.piece[AP_BAS], 24, "pantalon-large"); snprintf(P.look.piece[AP_CHAUSSURES], 24, "baskets");
             snprintf(P.look.piece[AP_CHAPEAU], 24, "casque"); snprintf(P.look.piece[AP_ACCESSOIRE], 24, "echarpe");
             P.look.coul[AP_HAUT] = APC[AP_HAUT][2]; P.look.coul[AP_CHEVEUX] = APC[AP_CHEVEUX][1]; P.look.coul[AP_PEAU] = APC[AP_PEAU][4]; P.look.coul[AP_ACCESSOIRE] = APC[AP_ACCESSOIRE][1];
-            MN.sel = 2 * AP_HAUT - 1; MN.premier = 0; GR.dos = 1; MN.msgT = 0;
+            MN.sel = 2 * AP_HAUT; MN.premier = 0; GR.dos = 1; MN.msgT = 0;
             ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3 && AT.t > .4f) { capture("74b-piece-fermee"); ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) {
@@ -2041,7 +2042,7 @@ static int autotestMaj(float dt) {
             { Habitant h; memset(&h, 0, sizeof h); snprintf(h.nom, sizeof h.nom, "Essai"); pnjApparence(&h, "#6b3b1f", "#4f7d3c");
               Look l; pnjLook(&h, "#6b3b1f", "#4f7d3c", &l); verifier(h.pm.c.vbo && lookPiece(&l, AP_YEUX) == apIdx("ronds"), "un habitant a le visage de départ");
               liberer(&h.corps); persoLiberer(&h.pm); }
-            grOuvrir(); MN.sel = 2 * AP_YEUX - 1; MN.premier = 0;
+            grOuvrir(); MN.sel = 2 * AP_YEUX; MN.premier = 0;
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .4f) { capture("76-visage"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { MN.page = PG_AUCUNE; P = garde; heureForcee = -1; ATH.phase = 0; suivante(); }
@@ -2059,13 +2060,18 @@ static int autotestMaj(float dt) {
             grOuvrir(); MN.sel = GR_TAILLE; memset(&IN, 0, sizeof IN); IN.gauche = 1; grPageMaj(0); memset(&IN, 0, sizeof IN);
             verifier(lookTaillePct(&P.look) == 95, "Mon apparence → Taille : gauche = 5 % de moins");
             joueurMaillage(); verifier(fabsf(JOUEUR.e - .95f) < 1e-3f, "le héros est dessiné plus petit");
-            verifier(JOUEUR.b[0].n > 0 && JOUEUR.b[1].n > 0 && JOUEUR.c.n > 0, "les bras sont à part du corps (ils bougent en marchant)");
+            {   /* le squelette : en marchant, le genou et le coude plient ; le pied le plus bas reste au sol */
+                PersoM m = JOUEUR; float a[OSP_N * 12], b[OSP_N * 12]; int plie = 0, coude = 0; m.pas = m.course = m.assis = 0; persoPose(&m, 1, a);
+                m.pas = 1; for (int k = 0; k < 12; k++) { m.phase = k * .52f; persoPose(&m, 1, b);
+                    if (fabsf(b[OSP_MOLLET * 12 + 6] - b[OSP_CUISSE * 12 + 6]) > .4f) plie++;
+                    if (fabsf(b[OSP_AVBRAS * 12 + 6] - b[OSP_BRAS * 12 + 6]) > .15f) coude++; }
+                verifier(plie >= 3 && coude >= 3 && fabsf(a[OSP_MOLLET * 12 + 6] - a[OSP_CUISSE * 12 + 6]) < .1f, "en marchant, les genoux et les coudes plient ; au repos, les jambes sont droites"); }
             MN.page = PG_AUCUNE; P.look.taille = 0;
             if (PNJ_J) cJSON_Delete(PNJ_J);
             PNJ_J = cJSON_Parse("{\"habitants\":{\"bourg-trefle:4\":\"cheveux:couettes:e5b94a,haut:t-shirt:e5544b,bas:short:3d4f7a,taille:62\"}}"); PNJ_LU = 1;
             C.id[0] = 0; mondeEntrer("bourg-trefle", 14.3f, 10.6f);
             int mr = habitantId(4);
-            verifier(mr >= 0 && fabsf(C.pnj[mr].pm.e - .62f) < 1e-3f && C.pnj[mr].pm.b[0].n > 0, "un habitant enfant (taille 62 %, atelier → Habitants)");
+            verifier(mr >= 0 && fabsf(C.pnj[mr].pm.e - .62f) < 1e-3f && C.pnj[mr].pm.c.n > 0, "un habitant enfant (taille 62 %, atelier → Habitants)");
             if (mr >= 0) atDevant(&C.pnj[mr]);
             CAMERA.cran = 0; atCamLibre();
             ATH.phase = 1; AT.t = 0; break; }
@@ -2443,7 +2449,7 @@ static int autotestMaj(float dt) {
             { Look r, l2; char t1[600], t2[600]; lookResolu(&P.look, &r); lookTexte(&r, t1, sizeof t1); lookLire(&l2, t1); lookTexte(&l2, t2, sizeof t2);
               verifier(!strcmp(t1, t2) && strstr(t1, "barbe:barbe-courte:"), "la barbe part avec l'apparence (autres joueurs, habitants)"); }
             { Look l; lookLire(&l, "cheveux:courts:6b3b1f"); verifier(lookPiece(&l, AP_BARBE) < 0, "une apparence d'avant (sans barbe) se relit sans barbe"); }
-            grOuvrir(); int coul; MN.sel = 2 * AP_BARBE - 1;
+            grOuvrir(); int coul; MN.sel = 2 * AP_BARBE;
             verifier(grPartie(MN.sel, &coul) == AP_BARBE && !coul, "Mon apparence : la ligne Barbe");
             memset(&IN, 0, sizeof IN); IN.droite = 1; grPageMaj(0); memset(&IN, 0, sizeof IN);
             verifier(lookPiece(&P.look, AP_BARBE) != apIdx("barbe-courte"), "droite : la barbe suivante");
@@ -2499,6 +2505,47 @@ static int autotestMaj(float dt) {
             M.camAngle = VUES[ATH.i].cam; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = VUES[ATH.i].dist; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > .6f) { capture(VUES[ATH.i].nom); ATH.i++; ATH.phase = 1; break; }   /* … et la photographier */
         if (ATH.phase == 6) { heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 83: { /* les personnages améliorés (demande de steve, 2026-12-22) : squelette, corps articulé, trois filles et trois garçons tout prêts */
+        static Partie garde;
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj(); M.nlignes = 0; MN.page = PG_AUCUNE; apCharger();
+            int filles = 0, garcons = 0, bonnes = 1, gros = 0;
+            for (int i = 0; i < apModeles(); i++) {
+                Look l; lookLire(&l, apModele(i, "look")); PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m); if (m.c.n / 3 > gros) gros = m.c.n / 3; persoLiberer(&m);
+                if (!strcmp(apModele(i, "genre"), "fille")) filles++; else garcons++;
+                for (int k = AP_PEAU + 1; k < AP_N; k++) { if (!l.piece[k][0] || !strcmp(l.piece[k], "-")) continue;
+                    int q = apIdx(l.piece[k]); if (q < 0 || APP[q].partie != k || !apLibre(q)) { bonnes = 0; SDL_Log("[test] modèle %s : pièce %s", apModele(i, "id"), l.piece[k]); } }
+            }
+            verifier(filles >= 3 && garcons >= 3, "trois modèles de filles et trois de garçons");
+            verifier(bonnes, "toutes les pièces des modèles existent et sont dans la garde-robe dès le départ");
+            verifier(gros > 5000 && gros < 24000, "les modèles sont détaillés, sans dépasser 24 000 triangles");
+            /* le pied le plus bas touche le sol, en marchant comme au repos */
+            joueurMaillage(); PersoM m = JOUEUR; float os[OSP_N * 12], pire = 0;
+            for (int k = 0; k < 24; k++) { m.pas = k > 0; m.course = m.assis = 0; m.phase = k * .27f; persoPose(&m, 1, os); float bas = 9;
+                for (int s = 0; s < 2; s++) { const float *o = os + (OSP_PIED + s) * 12; float x = s ? -.09f : .09f;
+                    for (int t = 0; t < 2; t++) bas = fminf(bas, o[4] * x + o[5] * -.03f + o[6] * (t ? .12f : -.05f) + o[7]); }
+                pire = fmaxf(pire, fabsf(bas)); }
+            verifier(pire < .08f, "les pieds restent au sol en marchant");
+            /* Mon apparence : la ligne Modèle change toute la tenue, et on retrouve la sienne en faisant le tour */
+            Look avant = P.look; grOuvrir(); MN.sel = GR_MODELE; MN.premier = 0; memset(&IN, 0, sizeof IN); IN.droite = 1; grPageMaj(0);
+            verifier(grModeleDe(&P.look) == 0 && lookPiece(&P.look, AP_HAUT) == apIdx("blouson-aventure"), "Mon apparence : la ligne Modèle met une tenue complète");
+            for (int i = 0; i < apModeles(); i++) grPageMaj(0);
+            verifier(!memcmp(&P.look, &avant, sizeof avant), "après le dernier modèle, on retrouve sa tenue");
+            IN.droite = 0; IN.gauche = 1; for (int i = 0; i < 3; i++) grPageMaj(0);
+            memset(&IN, 0, sizeof IN); verifier(grModeleDe(&P.look) == apModeles() - 3, "gauche : les modèles dans l'autre sens");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .4f) { capture("83a-apparence-modele"); ATH.phase = 6; AT.t = 0; break; }       /* (la capture se fait à la fin de l'image) */
+        if (ATH.phase == 6) { MN.page = PG_AUCUNE; AT.planche = 6; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .3f) { capture("83b-modeles"); ATH.phase = 7; break; }
+        if (ATH.phase == 7) { AT.planche = 0; ATH.phase = 3; ATH.i = 0; AT.t = 0; break; }
+        if (ATH.phase == 3) {        /* dans le village : chaque modèle (les deux derniers : assis sur une monture) */
+            lookLire(&P.look, apModele(ATH.i, "look")); M.x = 14.5f; M.z = 7.5f; M.y = hauteurSol(M.x, M.z); M.angle = .7f; M.camAngle = 0; CAMERA.voulu = 3.2f; M.monture = P.n > 0 && ATH.i >= apModeles() - 2; M.montureQui = 0; CAMERA.cran = CAMERA.cranVu = 0;
+            ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t < .7f) break;
+            char n[40]; snprintf(n, sizeof n, "83c-%s-village", apModele(ATH.i, "id")); capture(n); ATH.phase = ++ATH.i < apModeles() ? 3 : 5; break; }
+        if (ATH.phase == 5) { M.monture = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
+            P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

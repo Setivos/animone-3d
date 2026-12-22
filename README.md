@@ -727,6 +727,13 @@ les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).
 
+**Personnages articulés et modèles tout prêts** (demande de steve, 2026-12-22) : chaque personnage a un squelette de 15 os (`persoPose`,
+`source/apparence.h`) : genoux, coudes, chevilles, buste, tête, mèches de cheveux et paupières bougent en marchant, en courant, au repos et assis
+sur une monture ; les anciennes pièces en profitent sans changement. Le corps est refait (`corps-articule`), avec 40 pièces nouvelles (visages, yeux,
+coiffures, hauts, bas, chaussures, chapeaux, accessoires) écrites par `tools/personnages3d.py`, et six modèles : Lina, Maya, Yuki, Léo, Noah et Hugo.
+En jeu : première ligne de « Mon apparence » (gauche / droite ; on retrouve « Ma tenue » en faisant le tour). Dans l'atelier : boutons
+« Modèle tout prêt » des Habitants et de « Sa tenue » (cartes). Étape 83 du scénario.
+
 **Atelier → Habitants (apparence)** (`serveur/atelier3d/habitants.js`) : l'apparence de chaque habitant et dresseur des cartes, comme
 celle du héros (mêmes pièces et couleurs), avec un aperçu 3D qui tourne. On la donne à un habitant (`"<carte>:<id>"`) ou à tous ceux
 du même nom (`noms`, utile pour un personnage présent sur plusieurs cartes). Écrit dans `contenu/pnj3d.json` (au format de `lookTexte`),
