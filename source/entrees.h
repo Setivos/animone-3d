@@ -9,7 +9,7 @@ typedef struct {
     int haut, bas, gauche, droite;   /* flèches appuyées à cette image (menus) */
     int tap; float tx, ty;   /* un toucher bref à cette image (pixels) */
     float glisse;            /* un doigt qui glisse vers le bas (+) ou le haut (-) à cette image (pixels) : faire défiler une liste */
-    float glisseX;           /* pareil, de gauche (-) à droite (+) : tourner la caméra du mode photo */
+    float glisseX;           /* pareil, de gauche (-) à droite (+) : tourner la caméra du mode photo, un modèle (apercu3d.h) */
     int geste;               /* la roue des gestes (ZL, clic du stick gauche, G au clavier) */
     int fleches;             /* tenu : une flèche du clavier ou de la croix (elles règlent le mode photo, sans bouger la caméra) */
     int balaye;              /* un doigt a balayé l'écran à l'horizontale : 1 = vers la gauche (la page d'après), -1 = vers la droite */

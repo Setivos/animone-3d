@@ -633,19 +633,38 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(tenuePortee(0), "au doigt : le bouton « La mettre »"); atlSuite(); } break;
     case 84: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
         else if (AT.t > .25f) { verifier(TEN.dos, "au doigt : le bouton « De dos »"); atlSuite(); } break;
-    case 85: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); MN.page = PG_AUCUNE; float x, y, r; gesteBoutonPos(&x, &y, &r); attTap(x, y); }
-        else if (AT.t > .3f) { verifier(RG.on, "au doigt : le bouton au visage ouvre la roue des gestes"); capture("98t-tactile-roue"); atlSuite(); } break;
-    case 86: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y; mjToile(); rouePos(GE_SALUER, &x, &y); attTap(vx(x), vy(y)); }
+    /* l'Animopédia en 3D (apercu3d.h) et le test de fluidité (fluidite.h) */
+    case 85: if (!ATL.k) { ATL.k = 1; AT.t = 0; MG.etat = 0; M.nlignes = 0; for (int i = 0; i < 60; i++) P.vus[i] = P.attrapes[i] = 1; menuOuvrir(); pageOuvrir(PG_DEX); MN.sel = 3; attBouton(PB_A); }
+        else if (AT.t > .4f) { verifier(MN.page == PG_APERCU && APE.esp == 3, "au doigt : l'Animopédia : le bouton « Voir en 3D »"); capture("98t-tactile-apercu-3d"); atlSuite(); } break;
+    case 86: if (!ATL.k) { ATL.k = 1; AT.t = 0; attLigne(1); }
+        else if (AT.t > .25f) { verifier(MN.sel == 1 && !strcmp(APE.anim, "marche"), "au doigt : toucher une animation la joue"); atlSuite(); } break;
+    case 87: if (!ATL.k) { ATL.k = 1; AT.t = 0; ATL.k2 = MN.premier; ATL_ESP = (int)(APE.angle * 100); attDoigt(SDL_FINGERDOWN, ECR_L * .75f, ECR_H * .5f); }
+        else if (ATL.k < 5) { ATL.k++; attDoigt(SDL_FINGERMOTION, ECR_L * .75f + ECR_H * .05f * ATL.k, ECR_H * .5f + 12 * ATL.k); }
+        else { attDoigt(SDL_FINGERUP, ECR_L * .75f + ECR_H * .25f, ECR_H * .5f + 60);
+            verifier(APE.libre > 0 && abs((int)(APE.angle * 100) - ATL_ESP) > 60 && APE.esp == 3 && MN.premier == ATL.k2, "au doigt : glisser sur l'Animone le tourne"); atlSuite(); } break;
+    case 88: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_D); }
+        else if (AT.t > .25f) { verifier(APE.esp == 4 && !strcmp(APE.anim, "marche"), "au doigt : « > » : l'Animone suivant, avec la même animation"); atlSuite(); } break;
+    case 89: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_A); }
+        else { verifier(APE.lect.t < .2f, "au doigt : « Rejouer » reprend l'animation au début"); atlSuite(); } break;
+    case 90: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y, w, h; retourZone(&x, &y, &w, &h); attTap(x + w / 2, y + h / 2); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_DEX && MN.sel == 4, "au doigt : le bouton Retour de l'aperçu 3D"); atlSuite(); } break;
+    case 91: if (!ATL.k) { ATL.k = 1; AT.t = 0; pageOuvrir(PG_FLUIDITE); attBouton(PB_A); }
+        else if (FLU.etat == 1 && FLU.fait > 20) { attBouton(PB_B); ATL.k2 = 1; }
+        else if (ATL.k2 == 1 && MN.page == PG_OPTIONS) { verifier(FLU.etat == 0 && MN.sel == OPT_FLUIDITE, "au doigt : le test de fluidité se lance et s'arrête"); atlSuite(); }
+        else if (AT.t > 20) { verifier(0, "au doigt : le test de fluidité se lance et s'arrête"); atlSuite(); } break;
+    case 92: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); MN.page = PG_AUCUNE; float x, y, r; gesteBoutonPos(&x, &y, &r); attTap(x, y); }
+        else if (AT.t > .3f) { verifier(RG.on, "au doigt : le bouton au visage ouvre la roue des gestes"); capture("98u-tactile-roue"); atlSuite(); } break;
+    case 93: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y; mjToile(); rouePos(GE_SALUER, &x, &y); attTap(vx(x), vy(y)); }
         else if (AT.t > .25f) { verifier(!RG.on && JOUEUR.geste == GE_SALUER, "au doigt : toucher « Saluer »"); atlSuite(); } break;
-    case 87: if (!ATL.k) { ATL.k = 1; AT.t = 0; RG.on = 1; RG.t = 1; mjToile(); attTap(vx(VW - 150), vy(VH - 58)); }
-        else if (AT.t > .4f) { verifier(PHO.on && !RG.on, "au doigt : « Photo » ouvre le mode photo"); capture("98u-tactile-mode-photo"); atlSuite(); } break;
-    case 88: if (!ATL.k) { ATL.k = 1; AT.t = 0; PHO.v[PL_POSE] = 0; mjToile(); attTap(vx(PH_X + PH_L - 30), vy(phY(PL_POSE) + 20)); }
+    case 94: if (!ATL.k) { ATL.k = 1; AT.t = 0; RG.on = 1; RG.t = 1; mjToile(); attTap(vx(VW - 150), vy(VH - 58)); }
+        else if (AT.t > .4f) { verifier(PHO.on && !RG.on, "au doigt : « Photo » ouvre le mode photo"); capture("98v-tactile-mode-photo"); atlSuite(); } break;
+    case 95: if (!ATL.k) { ATL.k = 1; AT.t = 0; PHO.v[PL_POSE] = 0; mjToile(); attTap(vx(PH_X + PH_L - 30), vy(phY(PL_POSE) + 20)); }
         else if (AT.t > .25f) { verifier(PHO.v[PL_POSE] == 1 && JOUEUR.geste == 1, "au doigt : la pose d'après"); atlSuite(); } break;
-    case 89: { static float az; if (!ATL.k) { ATL.k = 1; AT.t = 0; az = PHO.az; attBalaye(1); }
+    case 96: { static float az; if (!ATL.k) { ATL.k = 1; AT.t = 0; az = PHO.az; attBalaye(1); }
         else if (AT.t > .5f) { verifier(fabsf(PHO.az - az) > .1f, "au doigt : glisser tourne la caméra"); atlSuite(); } } break;
-    case 90: { static int n; if (!ATL.k) { ATL.k = 1; AT.t = 0; albumLire(); n = AL.n; mjToile(); attTap(vx(VW - 98), vy(VH / 2 + 138)); }
+    case 97: { static int n; if (!ATL.k) { ATL.k = 1; AT.t = 0; albumLire(); n = AL.n; mjToile(); attTap(vx(VW - 98), vy(VH / 2 + 138)); }
         else if (AT.t > .4f) { verifier(PHO.fait && (AL.n == n + 1 || AL.n == MAXPHOTOS), "au doigt : le déclencheur prend la photo"); atlSuite(); } } break;
-    case 91: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(VW - 110), vy(48)); }
+    case 98: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(VW - 110), vy(48)); }
         else if (AT.t > .25f) { verifier(!PHO.on && !JOUEUR.geste, "au doigt : « Sortir » du mode photo"); albumJeter(AL.n - 1); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
@@ -2805,7 +2824,63 @@ static int autotestMaj(float dt) {
             P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         #undef DATE
         break; }
-    case 87: { /* celui qui parle : son visage au-dessus du dialogue (demande de steve, 2026-12-22 : « ajoute sur les dialogues les visages avec expression ») */
+    case 87: { /* l'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22) */
+        static unsigned char vus[2][MAX_ESP];
+        if (ATH.phase == 0) {
+            for (int i = 0; i < NESP; i++) { vus[0][i] = P.vus[i] != 0; vus[1][i] = P.attrapes[i] != 0; P.vus[i] = P.attrapes[i] = i < 12; }
+            P.vus[20] = 1; M.nlignes = 0; menuOuvrir(); pageOuvrir(PG_DEX); MN.sel = 8; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .8f) { capture("87a-animopedia-3d"); verifier(DEX3.esp == 8 && ESP[8].charge, "l'Animopédia : l'Animone choisi tourne en 3D"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .1f) { MN.sel = 30; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .1f) { verifier(MN.page == PG_DEX && MN.msgT > 0, "un Animone jamais vu ne se montre pas en 3D"); MN.sel = 8; IN.a = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .3f) {
+            verifier(MN.page == PG_APERCU && APE.esp == 8 && pageLignes() >= 12 && !strcmp(lecteurNom(&APE.lect, &espece(8)->modele), "attente"), "A : l'Animone en grand, avec ses 12 animations");
+            ATH.i = 0; MN.sel = modeleAnimIdx(&espece(8)->modele, "saut-de-joie"); ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) {            /* une animation qui ne boucle pas : jouée, puis rejouée toute seule */
+            if (APE.lect.t > .35f && !ATH.i) { ATH.i = 1; capture("87b-apercu-3d"); }
+            if (ATH.i && APE.lect.t < .2f) { verifier(!strcmp(APE.anim, "saut-de-joie"), "l'animation choisie se rejoue toute seule"); IN.cam = 1; IN.zoomPlus = -.4f; ATH.phase = 6; AT.t = 0; break; }
+            if (AT.t > 8) { verifier(0, "l'animation choisie se rejoue toute seule"); ATH.phase = 6; AT.t = 0; }
+            break; }
+        if (ATH.phase == 6) {
+            verifier(APE.libre > 0 && APE.zoom < 3 && APE.zoom > APERCU_ZMIN, "le stick droit tourne et zoome l'Animone"); IN.gauche = 1; MN.sel = 0; ATH.i = 0; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7) {            /* onze autres vus avant lui, puis le n° 21 (seulement aperçu) */
+            if (AT.t < .1f) break;
+            if (APE.esp != 20 && ATH.i++ < 20) { IN.gauche = 1; AT.t = 0; break; }
+            verifier(APE.esp == 20 && ATH.i == 8, "gauche / droite : seulement les Animones qu'on a vus"); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .3f) { capture("87c-apercu-silhouette"); ATH.phase = 81; AT.t = 0; break; }
+        if (ATH.phase == 81) { IN.b = 1; ATH.phase = 9; AT.t = 0; break; }        /* (la capture se fait à la fin de l'image) */
+        if (ATH.phase == 9 && AT.t > .1f) {
+            verifier(MN.page == PG_DEX && MN.sel == 20 && MN.premier == 20, "B : retour à l'Animopédia, sur le même Animone");
+            for (int i = 0; i < NESP; i++) { P.vus[i] = vus[0][i]; P.attrapes[i] = vus[1][i]; }
+            pageOuvrir(PG_OPTIONS); MN.sel = OPT_FLUIDITE; IN.a = 1; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .3f) { verifier(MN.page == PG_FLUIDITE && FLU.etat == 0, "Options : le test de fluidité"); capture("87d-fluidite"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .1f) { ATH.argent = 0; IN.a = 1; ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12) {
+            if (FLU.etat == 1 && FLU.fait > FLU.n / 2 && !ATH.argent) { capture("87e-fluidite-en-cours"); ATH.argent = 1; }
+            if (FLU.etat != 2) { if (AT.t > 120) { verifier(0, "le test de fluidité se termine"); MN.page = PG_AUCUNE; ATH.phase = 0; suivante(); } break; }
+            int nb[FLU_GENRES] = {0}, tri = 1, juste = 1, mesures = 1, lourds = 0;
+            for (int i = 0; i < FLU.n; i++) { FluMod *f = &FLU.m[i]; nb[f->genre]++; int trop = 0;
+                for (int k = 0; k < FM_N; k++) if (FLU_LIM[f->genre][k] > 0 && f->m[k] > FLU_LIM[f->genre][k]) trop = 1;
+                lourds += trop; if (trop != (f->note > 1)) juste = 0;
+                if (i && f->note > FLU.m[i - 1].note) tri = 0;
+                if (f->genre == FLU_ANIMONE && (f->m[FM_PRES] < 100 || f->m[FM_MEMOIRE] <= 0 || f->m[FM_LIRE] <= 0 || f->m[FM_DESSIN] <= 0)) { mesures = 0; SDL_Log("[test] pas mesuré : %s", f->nom); } }
+            verifier(nb[FLU_ANIMONE] == NESP && nb[FLU_MEUBLE] > 20 && nb[FLU_DECOR] > 50, "le test de fluidité passe tous les Animones, les meubles et les décors");
+            verifier(mesures && juste && tri && lourds == FLU.lourds, "chaque modèle est mesuré, les trop lourds sont comptés, le pire en premier");
+            verifier(ESP_LUS <= ESP_GARDES, "les modèles mesurés ne restent pas en mémoire");
+            { char *t = lireDonnee("fluidite.txt"); verifier(t && strstr(t, "trop lourds"), "le bilan est écrit dans fluidite.txt"); free(t); }
+            { float pm[FLU_GENRES] = {0}; for (int i = 0; i < FLU.n; i++) { FluMod *f = &FLU.m[i]; if (f->m[FM_CARTE] > pm[f->genre]) pm[f->genre] = f->m[FM_CARTE]; }
+              SDL_Log("[test] fluidité : %.0f s, %d trop lourds ; le plus de triangles : meuble %.0f, décor %.0f", FLU.duree, FLU.lourds, pm[FLU_MEUBLE], pm[FLU_DECOR]); }
+            MN.sel = 0; ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .6f) { capture("87f-fluidite-resultat"); ATH.phase = 131; AT.t = 0; break; }
+        if (ATH.phase == 131) { ATH.i = FLU.tous; IN.y = 1; ATH.phase = 14; AT.t = 0; break; }
+        if (ATH.phase == 14 && AT.t > .1f) {
+            verifier(FLU.tous != ATH.i && pageLignes() == (FLU.tous ? FLU.n : FLU.lourds), "Y : seulement les trop lourds, ou tous"); FLU.tous = 1;
+            for (int i = 0; i < FLU.n; i++) if (FLU.m[i].genre == FLU_DECOR) { MN.sel = i; break; }
+            ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .4f) { capture("87g-fluidite-decor"); ATH.phase = 151; AT.t = 0; break; }
+        if (ATH.phase == 151) { IN.b = 1; ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 16 && AT.t > .1f) { verifier(MN.page == PG_OPTIONS && MN.sel == OPT_FLUIDITE, "B : retour aux options"); MN.page = PG_AUCUNE; ATH.phase = 0; suivante(); }
+        break; }
+    case 88: { /* celui qui parle : son visage au-dessus du dialogue (demande de steve, 2026-12-22 : « ajoute sur les dialogues les visages avec expression ») */
         Habitant *h = atHabitant("Lili");
         if (ATH.phase == 0) {
             verifier(exprDuTexte("Haha, trop drôle !") == EX_RIRE && exprDuTexte("Grr... Dégage !") == EX_COLERE && exprDuTexte("Snif... il est parti.") == EX_PLEURE && exprDuTexte("QUOI ?! Incroyable !") == EX_SURPRISE
@@ -2816,7 +2891,7 @@ static int autotestMaj(float dt) {
             dire("Lili : Haha ! Ton Animone m'a chatouillé le nez, c'était trop drôle !"); dire("Lili : Grr ! Quelqu'un a marché sur mes fleurs. Ça suffit !"); dire("Lili : [pleure] Snif... Elles étaient si belles."); dire("Lili : Quoi ?! Tu m'en rapportes ? Incroyable !"); dire("Tu reçois 1 x Potion !");
             ATH.phase = 1; AT.t = 0; break; }
         if (!h) { verifier(0, "Lili est là"); ATH.phase = 0; suivante(); break; }
-        if (ATH.phase >= 1 && ATH.phase <= 4) { static const int EX[4] = {EX_RIRE, EX_COLERE, EX_PLEURE, EX_SURPRISE}; static const char *NO[4] = {"87a-rire", "87b-colere", "87c-pleure", "87d-surprise"}; int k = ATH.phase - 1;
+        if (ATH.phase >= 1 && ATH.phase <= 4) { static const int EX[4] = {EX_RIRE, EX_COLERE, EX_PLEURE, EX_SURPRISE}; static const char *NO[4] = {"88a-rire", "88b-colere", "88c-pleure", "88d-surprise"}; int k = ATH.phase - 1;
             if (AT.t > .7f && AT.t - dt <= .7f) { capture(NO[k]); verifier(DV.qui == &h->pm && DV.expr == EX[k] && h->pm.expr == EX[k] && !strncmp(M.lignes[k], "Lili : ", 7) && strncmp(DV.reste, "Lili", 4), k == 0 ? "Lili rit" : k == 1 ? "Lili se fâche" : k == 2 ? "Lili pleure (étiquette)" : "Lili est surprise");
                 if (!k) verifier(h->pm.parle > 0 && JOUEUR.expr == EX_JOIE, "sa bouche bouge, et le héros sourit"); }
             if (AT.t < .9f) break;
@@ -2824,54 +2899,54 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 5) { if (AT.t < .2f) break; verifier(!DV.qui, "une ligne sans personne : pas de portrait"); M.nlignes = 0; M.ligne = 0; ATH.phase = 6; AT.t = 0; break; }
         if (AT.t < .2f) break;
         verifier(!DV.ligne[0] && h->pm.expr == 0 && JOUEUR.expr == 0, "le dialogue fini, chacun reprend son visage"); ATH.phase = 0; suivante(); break; }
-    case 88: { /* la roue des gestes, et les habitants qui réagissent (demande de steve, 2026-12-22) */
+    case 89: { /* la roue des gestes, et les habitants qui réagissent (demande de steve, 2026-12-22) */
         Habitant *h = atHabitant("Lili");
         if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 10.5f, 20.4f); h = atHabitant("Lili"); if (!h) { ATH.phase = 0; suivante(); break; }
             h->action = PA_IMMOBILE; h->marche = 0; h->angle = 1.5f; h->x = 10.5f; h->z = 18.5f; h->salue = 0; RE.carte[0] = 0; RE.force = 1; M.angle = PI; M.camAngle = 1.15f; CAMERA.voulu = CAMERA.dist = 5; M.nlignes = 0; srand(3); IN.geste = 1; ATH.phase = 1; AT.t = 0; break; }
         if (!h) { ATH.phase = 0; suivante(); break; }
-        if (ATH.phase == 1) { if (AT.t > .4f && AT.t - dt <= .4f) capture("88a-roue"); if (AT.t < .5f) break; verifier(RG.on, "la roue des gestes s'ouvre"); IN.mx = 1; ATH.phase = 2; break; }
+        if (ATH.phase == 1) { if (AT.t > .4f && AT.t - dt <= .4f) capture("89a-roue"); if (AT.t < .5f) break; verifier(RG.on, "la roue des gestes s'ouvre"); IN.mx = 1; ATH.phase = 2; break; }
         if (ATH.phase == 2) { verifier(RG.sel == GE_APPLAUDIR, "le stick choisit le geste"); RG.sel = GE_DANSER; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
-        if (ATH.phase == 3) { if (AT.t > 1.4f && AT.t - dt <= 1.4f) capture("88b-danse"); if (AT.t < 1.5f) break;
+        if (ATH.phase == 3) { if (AT.t > 1.4f && AT.t - dt <= 1.4f) capture("89b-danse"); if (AT.t < 1.5f) break;
             verifier(!RG.on && JOUEUR.geste == GE_DANSER && JOUEUR.gw > .9f, "le héros danse"); verifier(h->pm.geste == GE_DANSER && RE.h[h - C.pnj].bulle[0], "Lili danse aussi, et dit un mot");
             IN.my = -1; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) { IN.my = -1; if (AT.t < .15f) break; verifier(!JOUEUR.geste && h->pm.geste != GE_DANSER, "marcher arrête la danse"); M.x = 10.5f; M.z = 20.3f; M.angle = PI; M.vitesse = 0; M.camAngle = 1.15f; h->angle = 1.5f; h->salue = 0; RE.carte[0] = 0; ATH.phase = 5; AT.t = 0; break; }
-        if (ATH.phase == 5) { if (AT.t > .9f && AT.t - dt <= .9f) capture("88c-reaction"); if (AT.t < 1.f) break;
+        if (ATH.phase == 5) { if (AT.t > .9f && AT.t - dt <= .9f) capture("89c-reaction"); if (AT.t < 1.f) break;
             verifier(RE.h[h - C.pnj].bulleT > 0 && fabsf(angleVers(0, reactAngle(h) - h->angle, 1)) < .6f, "Lili se tourne vers le héros et lui parle"); SDL_Log("[test] elle dit : %s", RE.h[h - C.pnj].bulle);
             { int vides = 0; char b[120]; for (int k = 0; k < 300; k++) { reactionTexte(b, sizeof b); if (!b[0] || strchr(b, '{')) vides++; } verifier(!vides, "ses phrases sont toutes complètes"); }
             { cJSON *g = cJSON_GetObjectItem(reactionsJSON(), "gestes"); int ok = 1; for (int k = 1; k < GE_EMOTES; k++) if (!cJSON_GetArraySize(cJSON_GetObjectItem(g, GESTES[k].nom))) ok = 0; verifier(ok, "une réponse pour chaque geste de la roue"); }
             M.x = 10.5f; M.z = 25.5f; ATH.phase = 6; AT.t = 0; break; }
         if (AT.t < 4.5f) break;
         verifier(fabsf(h->angle - 1.5f) < .1f, "le héros parti, elle reprend sa place"); RE.force = 0; RE.carte[0] = 0; ATH.phase = 0; suivante(); break; }
-    case 89: { /* le mode photo : pose, visage, Animones, filtre, cadre (demande de steve, 2026-12-22) */
+    case 90: { /* le mode photo : pose, visage, Animones, filtre, cadre (demande de steve, 2026-12-22) */
         static int n0; static const int REG[4][PL_N] = {{GE_VICTOIRE, 0, 0, 1, 1, 1, PF_CHAUD, PC_POLAROID}, {GE_COEUR, 0, 1, 1, 2, 0, PF_REVE, PC_COEURS}, {GE_ETOILE, 0, 0, 0, 2, 1, PF_BD, PC_ETOILES}, {GE_ASSIS, EX_CLIN + 1, 7, 1, 1, 2, PF_SEPIA, PC_CARTE}};
         if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 12.5f, 16.5f); M.angle = PI; M.nlignes = 0; albumOuvrir(); n0 = AL.n; IN.y = 1; ATH.phase = 1; ATH.i = 0; AT.t = 0; break; }
         if (ATH.phase == 1) { if (AT.t < .3f) break; verifier(PHO.on && !AL.ouvert, "l'album : « Prendre une photo » ouvre le mode photo"); int s = PHO.v[PL_FILTRE]; PHO.sel = PL_FILTRE; IN.droite = 1; ATH.phase = 2; PHO.v[PL_FILTRE] = s; AT.t = 0; break; }
         if (ATH.phase == 2) { if (AT.t < .1f) break; verifier(PHO.v[PL_FILTRE] == 1, "la croix change le filtre"); ATH.phase = 3; AT.t = 0; break; }
-        if (ATH.phase == 3) { for (int l = 0; l < PL_N; l++) PHO.v[l] = REG[ATH.i][l]; PHO.cache = ATH.i > 0; if (AT.t > .7f && AT.t - dt <= .7f) { char b[20]; snprintf(b, sizeof b, "89%c-photo", 'a' + ATH.i); capture(b); }
+        if (ATH.phase == 3) { for (int l = 0; l < PL_N; l++) PHO.v[l] = REG[ATH.i][l]; PHO.cache = ATH.i > 0; if (AT.t > .7f && AT.t - dt <= .7f) { char b[20]; snprintf(b, sizeof b, "90%c-photo", 'a' + ATH.i); capture(b); }
             if (AT.t > .8f && AT.t - dt <= .8f) IN.a = 1;
             if (AT.t < 1.3f) break; if (++ATH.i < 4) { AT.t = 0; break; }
             verifier(AL.n == (n0 + 4 > MAXPHOTOS ? MAXPHOTOS : n0 + 4), "quatre photos dans l'album"); { GLenum er = glGetError(); verifier(!er, "les filtres se dessinent sans erreur"); }
             IN.menu = 1; ATH.phase = 4; AT.t = 0; break; }
-        if (ATH.phase == 4) { if (AT.t < .3f) break; verifier(!PHO.on && AL.ouvert && AL.vue == AL.n - 1 && !JOUEUR.geste, "« Voir » ouvre la photo dans l'album"); capture("89e-album"); ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t < .3f) break; verifier(!PHO.on && AL.ouvert && AL.vue == AL.n - 1 && !JOUEUR.geste, "« Voir » ouvre la photo dans l'album"); capture("90e-album"); ATH.phase = 5; AT.t = 0; break; }
         if (AT.t < .2f) break;
         while (AL.n > n0) albumJeter(AL.n - 1); AL.ouvert = 0; AL.vue = -1; memset(PHO.v, 0, sizeof PHO.v); PHO.v[PL_SENS] = 0; PHO.v[PL_REGARD] = PHO.v[PL_ANIMONE] = 1; ATH.phase = 0; suivante(); break; }
-    case 90: { /* le héros pêche pour de vrai ; les visages en combat (demandes de steve, 2026-12-22) */
+    case 91: { /* le héros pêche pour de vrai ; les visages en combat (demandes de steve, 2026-12-22) */
         int lx, lz, ex, ez;
         if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 1.5f, 1.5f); if (!atBordEau(&lx, &lz, &ex, &ez)) { verifier(0, "un bord de l'eau"); suivante(); break; }
             M.x = lx + .5f; M.z = lz + .5f; M.y = hauteurSol(M.x, M.z); M.angle = atan2f((float)ex, (float)ez); M.camAngle = M.angle + PI / 2 + .35f; M.nlignes = 0; MN.page = PG_AUCUNE;
             verifier(pecheEssayer() && JOUEUR.geste == GE_LANCER, "il lance la ligne"); PE.attente = 2.2f; ATH.phase = 1; AT.t = 0; break; }
-        if (ATH.phase == 1) { if (AT.t > .35f && AT.t - dt <= .35f) capture("90a-lance"); if (AT.t > 1.7f && AT.t - dt <= 1.7f) { capture("90b-attend"); verifier(JOUEUR.geste == GE_PECHER, "il attend, la canne à la main"); }
+        if (ATH.phase == 1) { if (AT.t > .35f && AT.t - dt <= .35f) capture("91a-lance"); if (AT.t > 1.7f && AT.t - dt <= 1.7f) { capture("91b-attend"); verifier(JOUEUR.geste == GE_PECHER, "il attend, la canne à la main"); }
             if (PE.etat != PE_TOUCHE && AT.t < 4) break; ATH.phase = 2; AT.t = 0; break; }
-        if (ATH.phase == 2) { if (AT.t > .3f && AT.t - dt <= .3f) { capture("90c-mord"); verifier(JOUEUR.geste == GE_TOUCHE, "ça mord : il sursaute"); IN.a = 1; ATH.phase = 3; AT.t = 0; } break; }
-        if (ATH.phase == 3) { if (AT.t < .6f) break; verifier(JOUEUR.geste == GE_FERRER, "il mouline, penché en arrière"); capture("90d-ferre"); PE.objet = 0; PE.esp = espIdx("goutelette"); PE.niv = 4; PE.reussis = 2; PE.aiguille = PE.zone + PE.zoneL / 2; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t > .3f && AT.t - dt <= .3f) { capture("91c-mord"); verifier(JOUEUR.geste == GE_TOUCHE, "ça mord : il sursaute"); IN.a = 1; ATH.phase = 3; AT.t = 0; } break; }
+        if (ATH.phase == 3) { if (AT.t < .6f) break; verifier(JOUEUR.geste == GE_FERRER, "il mouline, penché en arrière"); capture("91d-ferre"); PE.objet = 0; PE.esp = espIdx("goutelette"); PE.niv = 4; PE.reussis = 2; PE.aiguille = PE.zone + PE.zoneL / 2; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) { if (AT.t < .05f) break; PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
-        if (ATH.phase == 5) { if (AT.t > .55f && AT.t - dt <= .55f) { capture("90e-prise"); verifier(PE.etat == PE_SORT && JOUEUR.geste == GE_PRISE, "l'Animone bondit hors de l'eau"); }
+        if (ATH.phase == 5) { if (AT.t > .55f && AT.t - dt <= .55f) { capture("91e-prise"); verifier(PE.etat == PE_SORT && JOUEUR.geste == GE_PRISE, "l'Animone bondit hors de l'eau"); }
             if (ETAT != E_COMBAT && AT.t < 3) break; verifier(ETAT == E_COMBAT && B.sauvage.esp == espIdx("goutelette"), "puis le combat commence"); ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 6) { ETAT = E_MONDE; M.versCombat = 0; mondeEntrer("route-1", 12.5f, 8.5f); Habitant *h = atHabitant("Jules"); if (!h) { ATH.phase = 0; suivante(); break; }
             char k[80]; cleDresseur(h, k, sizeof k); oterDrap(k); atDevant(h); parler(); M.ligne = M.nlignes ? M.nlignes - 1 : 0; IN.a = 1; ATH.phase = 7; AT.t = 0; break; }
         if (ATH.phase == 7) { if (M.nlignes && fmodf(AT.t, .3f) < dt) IN.a = 1; if ((ETAT != E_COMBAT || B.etat != B_MENU) && AT.t < 12) { if (ETAT == E_COMBAT && fmodf(AT.t, .3f) < dt) IN.a = 1; break; }
             verifier(ETAT == E_COMBAT && B.dresseur && combatVisageDe(1) == EX_DECIDE, "Jules a l'air décidé"); Ev e; memset(&e, 0, sizeof e); e.type = EV_KO; e.cote = 1; combatVisages(&e); ATH.phase = 8; AT.t = 0; break; }
-        if (AT.t > .5f && AT.t - dt <= .5f) { capture("90f-visages-combat"); verifier(combatVisageDe(1) == EX_TRISTE && combatVisageDe(0) == EX_RIRE, "son Animone est K.O. : il est triste, le héros est ravi"); }
+        if (AT.t > .5f && AT.t - dt <= .5f) { capture("91f-visages-combat"); verifier(combatVisageDe(1) == EX_TRISTE && combatVisageDe(0) == EX_RIRE, "son Animone est K.O. : il est triste, le héros est ravi"); }
         if (AT.t < .7f) break;
         ETAT = E_MONDE; M.versCombat = 0; M.nlignes = 0; memset(&VISC, 0, sizeof VISC); H.noeud = NULL; H.approche = -1; ATH.phase = 0; suivante(); break; }
     default:
