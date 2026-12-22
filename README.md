@@ -806,6 +806,19 @@ reste dans la garde-robe toute l'année ; hors saison, Mon apparence dit quand e
 dates, vente selon les dates / ouverte / fermée, remise, annonce, nouvelles saisons ; la saison et le prix de chaque pièce sont dans « Comment avoir les pièces ».
 Dessins : `tools/personnages3d_saisons.py` ; jeu : `source/tenues.h` ; étape 86 du scénario.
 
+### L'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22)
+
+Dans l'**Animopédia**, l'Animone choisi tourne en 3D dans le panneau de droite. **A** (au doigt : « Voir en 3D ») l'ouvre en grand sur un
+socle, avec la liste de toutes ses animations (repos, marche, course, attaques, câlin…) : haut / bas pour choisir, A pour rejouer,
+gauche / droite pour l'Animone suivant, stick droit pour tourner et zoomer, Y pour son cri ; au doigt, on glisse sur l'Animone pour le
+tourner et on pince pour zoomer. Un Animone seulement aperçu reste une silhouette (`source/apercu3d.h`).
+
+**Options → Test de fluidité** (`source/fluidite.h`) : la console lit et dessine un par un les Animones, les meubles et les décors
+(variantes comprises), et liste ceux qui sont **trop lourds**, le pire d'abord : triangles de près, sur la carte et de loin, mémoire,
+temps de lecture et de dessin, chacun avec sa limite (`FLU_LIM`). Y : tous les modèles ou seulement les trop lourds. Le bilan est écrit
+dans `fluidite.txt`, à côté de la sauvegarde. À lancer sur la Switch : les temps d'un PC ne disent rien de ceux de la console.
+Étape 87 du scénario (captures `87a` à `87g`), et `tools/test_pc.sh tactile` (capture `98t`).
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

@@ -298,9 +298,13 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Au doigt (steve, 2026-12-22) : `source/tactile.h` (après multi.h) : `tacBoutons` = les boutons de chaque page du menu, `tacAgir`, `tacBoutonSeul` (pages où seul le
   bouton agit), balayer `IN.balaye`, glisser `glisseLignes` (entrees.h). **Toute action d'une page faite avec A, Y, L / R ou gauche / droite doit avoir son bouton dans
   `tacBoutons`** (ou un `vBouton` / `touche` sur les écrans hors menu) et une étape dans `autotestTactile` (`attBouton`, `attBalaye`, `attGlisse` ; captures 98).
+- Animopédia en 3D et test de fluidité (steve, 2026-12-22) : `source/apercu3d.h` (après garde_robe.h ; `dexApercu` = le panneau de l'Animopédia, page `PG_APERCU`,
+  `apercuEntrees` prend le stick droit et le doigt avant la caméra du monde, `apercuDebut` / `apercuFin` = une scène 3D dans un rectangle de la toile ; une nouvelle animation
+  reçoit son nom français dans `apercuAnimNom`) et `source/fluidite.h` (page `PG_FLUIDITE`, option `OPT_FLUIDITE` : `fluMesurer`, limites par genre `FLU_LIM`,
+  bilan `<données>/fluidite.txt`). Étape 87 du scénario (captures 87a à 87g).
 - Sauvages visibles (steve, 2026-12-22) : `source/sauvages.h` (`SVG`, tirés par `tirerRencontre`, un à la fois) : habitat d'après le squelette (`habitatDe` ; `"habitat"` de la fiche :
   sol, eau, arbre, nuit, gardé par modeles.py), arbres = `C.cime` (hauteur vraie du décor), « ! » puis fuite (`SV_*`), toucher = combat (`sauvageAttaquer`, `sauvageRarete` : le même brillant /
-  couleur / variante). Sur une carte à rencontres ils remplacent les `promeneurs` ; au village, A défie un promeneur (`promeneurParler`). Dorment pendant les tests sauf `SVG.force`. Étape 87.
+  couleur / variante). Sur une carte à rencontres ils remplacent les `promeneurs` ; au village, A défie un promeneur (`promeneurParler`). Dorment pendant les tests sauf `SVG.force`. Étape 88.
   `source/allures.h` : le déplacement du corps par squelette (vol, bonds, ondulation), pour celui qui suit, les promeneurs et les sauvages ; celui qui suit : `suiveurVisible` (aussi à dos de monture et sur l'eau).
 - Variantes rares (steve, 2026-12-22) : `contenu/variantes_rares.json`, `source/variantes.h`, `Mon.variante` (« va » en JSON et dans la présence) ; couleurs = `uCouleur` du shader à squelette, accessoire posé sur
   `Modele.coiffe` (modele.h). **Dessiner un Animone qui appartient à quelqu'un avec `dessinerMon`** (jeu.h), pas `dessinerEspece`.
