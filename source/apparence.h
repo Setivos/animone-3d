@@ -6,15 +6,19 @@
      un maillage qui suit 19 os (persoPose), refait quand l'apparence change (joueurMaillage) ;
    - en ligne : l'apparence part avec la présence (« look », lookTexte) ; les autres joueurs sont dessinés avec la leur (apMaillageDe) ;
    - les pièces fermées (« verrou ») s'ouvrent par le drapeau « tenue:<id> » : une médaille (succes.json → « tenue », par son nom),
-     la machine à coudre (recettes.json → « tenue ») ou l'achat dans la garde-robe (« prix »). La page : garde_robe.h.
+     la machine à coudre (recettes.json → « tenue ») ou l'achat dans la garde-robe (« prix »). La page : garde_robe.h ;
+   - les tenues de saison (« saisons », et « saison » d'une pièce : en vente seulement entre ses dates) : la page des boutiques, tenues.h.
    Inclus après carte.h. */
 #pragma once
 
 static const char *AP_CLE[AP_N] = {"peau", "visage", "yeux", "nez", "joues", "cheveux", "barbe", "haut", "bas", "chaussures", "chapeau", "accessoire"};
 static const char *AP_NOM[AP_N] = {"Peau", "Visage", "Yeux", "Nez", "Joues", "Coiffure", "Barbe", "Haut", "Bas", "Chaussures", "Chapeau", "Accessoire"};
-#define AP_MAXP 160
+#define AP_MAXP 300
 #define AP_MAXC 24
-typedef struct { char id[24], nom[40], aussi[40], succes[28]; int partie, prix, verrou; float couvre; cJSON *formes; } Piece;
+typedef struct { char id[24], nom[40], aussi[40], succes[28]; int partie, prix, verrou, saison; unsigned conseil; float couvre; cJSON *formes; } Piece;      /* saison : son indice (-1 : toute l'année) ; conseil : la couleur à l'essayage */
+#define SAISON_MAX 16
+typedef struct { char id[24], nom[40], du[8], au[8], etat[12], texte[160]; int remise; } Saison;
+static Saison SAISON[SAISON_MAX]; static int NSAISON;
 static Piece APP[AP_MAXP]; static int APN = -1;
 static unsigned APC[AP_N][AP_MAXC]; static int APNC[AP_N];
 static char AP_DEPART[AP_N][24];
@@ -38,6 +42,12 @@ static void apCharger(void) {
         if (!APNC[k]) APC[k][APNC[k]++] = apHex(k == AP_PEAU ? "#f2c9a0" : "#888888"); }
     cJSON *dep = cJSON_GetObjectItem(AP_J, "depart");
     for (int k = 0; k < AP_N; k++) snprintf(AP_DEPART[k], sizeof AP_DEPART[k], "%s", jstr(dep, AP_CLE[k], ""));
+    NSAISON = 0;
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(AP_J, "saisons")) if (NSAISON < SAISON_MAX && it->string && cJSON_IsObject(it)) {
+        Saison *s = &SAISON[NSAISON++]; memset(s, 0, sizeof *s); snprintf(s->id, sizeof s->id, "%s", it->string); snprintf(s->nom, sizeof s->nom, "%s", jstr(it, "nom", s->id));
+        snprintf(s->du, sizeof s->du, "%.5s", jstr(it, "du", "01-01")); snprintf(s->au, sizeof s->au, "%.5s", jstr(it, "au", "12-31")); snprintf(s->etat, sizeof s->etat, "%s", jstr(it, "etat", "auto"));
+        snprintf(s->texte, sizeof s->texte, "%s", jstr(it, "texte", "")); s->remise = (int)clampf((float)jnum(it, "remise", 0), 0, 90);
+    }
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(AP_J, "pieces")) if (APN < AP_MAXP) {
         if (!strcmp(jstr(it, "partie", ""), "corps")) { if (!AP_CORPS) AP_CORPS = cJSON_GetObjectItem(it, "formes"); continue; }
         int k = apPartie(jstr(it, "partie", "")); if (k <= AP_PEAU) continue;
@@ -46,6 +56,8 @@ static void apCharger(void) {
         snprintf(p->id, sizeof p->id, "%s", jstr(it, "id", "")); snprintf(p->nom, sizeof p->nom, "%s", jstr(it, "nom", p->id));
         snprintf(p->aussi, sizeof p->aussi, "%s", jstr(it, "aussi", "")); snprintf(p->succes, sizeof p->succes, "%s", jstr(it, "succes", ""));
         p->prix = (int)jnum(it, "prix", 0); p->couvre = (float)jnum(it, "couvre", 0); p->verrou = cJSON_IsTrue(cJSON_GetObjectItem(it, "verrou")); p->formes = cJSON_GetObjectItem(it, "formes");
+        const char *sa = jstr(it, "saison", ""), *co = jstr(it, "conseil", ""); p->saison = -1; for (int s = 0; s < NSAISON; s++) if (sa[0] && !strcmp(SAISON[s].id, sa)) p->saison = s;
+        if (co[0] == '#') p->conseil = apHex(co);
     }
     /* la pièce de départ doit exister et être ouverte : sinon la première ouverte de sa partie */
     for (int k = AP_PEAU + 1; k < AP_N; k++) {
@@ -66,6 +78,22 @@ static int apLibre(int i) {
     char d[48]; snprintf(d, sizeof d, "tenue:%s", APP[i].id); if (aDrap(d)) return 1;
     if (APP[i].succes[0]) { snprintf(d, sizeof d, "succes:%s", APP[i].succes); if (aDrap(d)) return 1; }
     return 0;
+}
+
+/* une saison ouverte aujourd'hui ? (« etat » : auto = ses dates, même à cheval sur deux années ; ouverte ; fermee) */
+static int apSaisonOuverte(int s) {
+    if (s < 0 || s >= NSAISON || !strcmp(SAISON[s].etat, "fermee")) return 0;
+    if (!strcmp(SAISON[s].etat, "ouverte")) return 1;
+    char p[24]; snprintf(p, sizeof p, "%s..%s", SAISON[s].du, SAISON[s].au); return dateDans(p);
+}
+/* en vente aujourd'hui : un prix, et sa saison ouverte (sans saison : toute l'année) */
+static int apEnVente(int i) { return i >= 0 && APP[i].prix > 0 && (APP[i].saison < 0 || apSaisonOuverte(APP[i].saison)); }
+/* « En vente du 1er décembre au 6 janvier. » (rien pour une saison ouverte ou fermée à la main) */
+static void apSaisonDates(int s, char *b, size_t n) {
+    static const char *MOIS[12] = {"janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"};
+    int m1, j1, m2, j2; b[0] = 0; if (s < 0 || strcmp(SAISON[s].etat, "auto") || sscanf(SAISON[s].du, "%d-%d", &m1, &j1) != 2 || sscanf(SAISON[s].au, "%d-%d", &m2, &j2) != 2) return;
+    if (m1 < 1 || m1 > 12 || m2 < 1 || m2 > 12) return;
+    snprintf(b, n, "En vente du %d%s %s au %d%s %s.", j1, j1 == 1 ? "er" : "", MOIS[m1 - 1], j2, j2 == 1 ? "er" : "", MOIS[m2 - 1]);
 }
 
 /* « chapeau:Couronne », « bas:Bottes », « haut:Kimono » (les tenues des médailles et de la couture, noms d'Animone 2D) -> la pièce */

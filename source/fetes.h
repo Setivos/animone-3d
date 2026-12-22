@@ -124,11 +124,12 @@ static void calAnnoncer(void) {
     }
 }
 /* monde.h, chaque image dans le monde : une fois par seconde, quand on est tranquille */
+static int tenuesAnnoncer(void);      /* tenues.h : les tenues de saison arrivent dans les boutiques */
 static void fetesMaj(float dt) {
     static float t = 0; if (feteBandeauT > 0) feteBandeauT -= dt;
     if ((t += dt) < 1) return; t = 0;
     if (M.nlignes || MN.page || M.infoT > 0) return;
-    feteCadeau(); if (!M.nlignes) calAnnoncer();
+    feteCadeau(); if (!M.nlignes && !tenuesAnnoncer()) calAnnoncer();
 }
 /* le bandeau coloré de la fête, sous le nom de la carte */
 static void feteDessiner2D(void) {

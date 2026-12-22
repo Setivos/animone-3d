@@ -112,6 +112,10 @@ static void autotestCoiffures(int sorte) {
                 for (int i = 0; i < APN; i++) if (APP[i].partie == k && v-- == 0) snprintf(l.piece[k], 24, "%s", APP[i].id);
                 l.coul[k] = APC[k][(g * 3 + k) % APNC[k]]; }
             persoConstruire(&l, &ATC.m[ATC.n++]); }
+        else if (sorte == 8) for (int s = 0; s < NSAISON && ATC.n < 40; s++) for (int g = 0; g < 2; g++) {      /* les tenues de saison : deux par saison (les premières pièces, puis les dernières) */
+            Look l; lookLire(&l, apModele((s * 2 + g) % (apModeles() ? apModeles() : 1), "look")); strcpy(l.piece[AP_CHAPEAU], "-"); strcpy(l.piece[AP_ACCESSOIRE], "-"); int mis[AP_N] = {0};
+            for (int q = 0; q < APN; q++) { int i = g ? APN - 1 - q : q; if (APP[i].saison == s && !mis[APP[i].partie]) { mis[APP[i].partie] = 1; tenueMettre(&l, i); } }
+            persoConstruire(&l, &ATC.m[ATC.n++]); }
         else for (int i = 0; i < APN && ATC.n < 40; i++) {
             Look l; memset(&l, 0, sizeof l);
             if (APP[i].partie != (sorte == 4 ? AP_CHEVEUX : AP_BARBE)) continue;
@@ -125,7 +129,7 @@ static void autotestCoiffures(int sorte) {
     Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200; a.nuit = 0;
     glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     int parRang = ATC.n > 10 ? (ATC.n + 1) / 2 : ATC.n;
-    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : ATC.sorte == 6 ? .65f : .8f;     /* toute la rangée dans l'image */
+    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : ATC.sorte == 6 || ATC.sorte == 8 ? .65f : .8f;     /* toute la rangée dans l'image */
     V3 oeil = v3(0, h + .3f, d), cible = v3(0, h, 0);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
     for (int i = 0; i < ATC.n; i++) {
@@ -623,19 +627,25 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(MG.etat == MJE_JEU, "au doigt : un mini-jeu commence"); capture("98r-tactile-minijeu"); atlSuite(); } break;
     case 81: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(vx(MJ_QX + 80), vy(104)); }
         else if (AT.t > .25f) { verifier(MG.etat != MJE_JEU, "au doigt : le bouton « Quitter » d'un mini-jeu"); atlSuite(); } break;
-    case 82: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); float x, y, r; gesteBoutonPos(&x, &y, &r); attTap(x, y); }
-        else if (AT.t > .3f) { verifier(RG.on, "au doigt : le bouton au visage ouvre la roue des gestes"); capture("98s-tactile-roue"); atlSuite(); } break;
-    case 83: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y; mjToile(); rouePos(GE_SALUER, &x, &y); attTap(vx(x), vy(y)); }
+    case 82: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); apCharger(); P.argent = 9000; for (int s = 0; s < NSAISON; s++) snprintf(SAISON[s].etat, sizeof SAISON[s].etat, "%s", s ? "fermee" : "ouverte"); menuOuvrir(); MN.marchand = NULL; tenuesOuvrir(); attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_TENUES && TEN.n && tenueAMoi(0) && P.argent < 9000, "au doigt : les tenues de saison : le bouton « Acheter »"); capture("98s-tactile-tenues"); atlSuite(); } break;
+    case 83: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(tenuePortee(0), "au doigt : le bouton « La mettre »"); atlSuite(); } break;
+    case 84: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
+        else if (AT.t > .25f) { verifier(TEN.dos, "au doigt : le bouton « De dos »"); atlSuite(); } break;
+    case 85: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); MN.page = PG_AUCUNE; float x, y, r; gesteBoutonPos(&x, &y, &r); attTap(x, y); }
+        else if (AT.t > .3f) { verifier(RG.on, "au doigt : le bouton au visage ouvre la roue des gestes"); capture("98t-tactile-roue"); atlSuite(); } break;
+    case 86: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y; mjToile(); rouePos(GE_SALUER, &x, &y); attTap(vx(x), vy(y)); }
         else if (AT.t > .25f) { verifier(!RG.on && JOUEUR.geste == GE_SALUER, "au doigt : toucher « Saluer »"); atlSuite(); } break;
-    case 84: if (!ATL.k) { ATL.k = 1; AT.t = 0; RG.on = 1; RG.t = 1; mjToile(); attTap(vx(VW - 150), vy(VH - 58)); }
-        else if (AT.t > .4f) { verifier(PHO.on && !RG.on, "au doigt : « Photo » ouvre le mode photo"); capture("98t-tactile-mode-photo"); atlSuite(); } break;
-    case 85: if (!ATL.k) { ATL.k = 1; AT.t = 0; PHO.v[PL_POSE] = 0; mjToile(); attTap(vx(PH_X + PH_L - 30), vy(phY(PL_POSE) + 20)); }
+    case 87: if (!ATL.k) { ATL.k = 1; AT.t = 0; RG.on = 1; RG.t = 1; mjToile(); attTap(vx(VW - 150), vy(VH - 58)); }
+        else if (AT.t > .4f) { verifier(PHO.on && !RG.on, "au doigt : « Photo » ouvre le mode photo"); capture("98u-tactile-mode-photo"); atlSuite(); } break;
+    case 88: if (!ATL.k) { ATL.k = 1; AT.t = 0; PHO.v[PL_POSE] = 0; mjToile(); attTap(vx(PH_X + PH_L - 30), vy(phY(PL_POSE) + 20)); }
         else if (AT.t > .25f) { verifier(PHO.v[PL_POSE] == 1 && JOUEUR.geste == 1, "au doigt : la pose d'après"); atlSuite(); } break;
-    case 86: { static float az; if (!ATL.k) { ATL.k = 1; AT.t = 0; az = PHO.az; attBalaye(1); }
+    case 89: { static float az; if (!ATL.k) { ATL.k = 1; AT.t = 0; az = PHO.az; attBalaye(1); }
         else if (AT.t > .5f) { verifier(fabsf(PHO.az - az) > .1f, "au doigt : glisser tourne la caméra"); atlSuite(); } } break;
-    case 87: { static int n; if (!ATL.k) { ATL.k = 1; AT.t = 0; albumLire(); n = AL.n; mjToile(); attTap(vx(VW - 98), vy(VH / 2 + 138)); }
+    case 90: { static int n; if (!ATL.k) { ATL.k = 1; AT.t = 0; albumLire(); n = AL.n; mjToile(); attTap(vx(VW - 98), vy(VH / 2 + 138)); }
         else if (AT.t > .4f) { verifier(PHO.fait && (AL.n == n + 1 || AL.n == MAXPHOTOS), "au doigt : le déclencheur prend la photo"); atlSuite(); } } break;
-    case 88: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(VW - 110), vy(48)); }
+    case 91: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(VW - 110), vy(48)); }
         else if (AT.t > .25f) { verifier(!PHO.on && !JOUEUR.geste, "au doigt : « Sortir » du mode photo"); albumJeter(AL.n - 1); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
@@ -2737,7 +2747,65 @@ static int autotestMaj(float dt) {
         if (AT.t > .5f && AT.t - dt <= .5f) capture("85e-decu");
         if (AT.t < .6f) break;
         verifier(h->pm.geste == GST_DECU, "battu, il baisse la tête"); M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.noeud = NULL; ATH.phase = 0; suivante(); break; }
-    case 86: { /* celui qui parle : son visage au-dessus du dialogue (demande de steve, 2026-12-22 : « ajoute sur les dialogues les visages avec expression ») */
+    case 86: { /* les tenues de saison (idée choisie par steve, 2026-12-22) : en vente entre leurs dates, dans chaque boutique (tenues.h) */
+        static Partie garde; static char date[24];
+        #define DATE(d) setenv("ANIMONE_DATE", d, 1)
+        if (ATH.phase == 0) {
+            garde = P; const char *e = getenv("ANIMONE_DATE"); snprintf(date, sizeof date, "%s", e ? e : ""); M.nlignes = 0; M.infoT = 0; apCharger();
+            int noel = -1, ete = -1, nb[SAISON_MAX] = {0}, bonnes = 1;
+            for (int s = 0; s < NSAISON; s++) { if (!strcmp(SAISON[s].id, "noel")) noel = s; if (!strcmp(SAISON[s].id, "ete")) ete = s; }
+            for (int i = 0; i < APN; i++) if (APP[i].saison >= 0) { nb[APP[i].saison]++; if (!APP[i].verrou || APP[i].prix <= 0 || !APP[i].conseil) bonnes = 0; }
+            verifier(NSAISON >= 4 && noel >= 0 && ete >= 0 && nb[noel] >= 6 && nb[ete] >= 6 && bonnes, "quatre saisons, leurs pièces ont un prix et une couleur conseillée");
+            int manteau = apIdx("manteau-noel"), bouee = apIdx("bouee-canard"); char c[200]; oterDrap("tenue:manteau-noel");
+            DATE("2027-01-06"); int janv = apEnVente(manteau); DATE("2027-01-07"); int apres = apEnVente(manteau); DATE("2026-12-01"); int debut = apEnVente(manteau); DATE("2027-07-14"); int juil = apEnVente(manteau), b14 = apEnVente(bouee);
+            verifier(janv && debut && !apres && !juil && b14, "le manteau est en vente du 1er décembre au 6 janvier, la bouée en été");
+            grCommentAvoir(manteau, c, sizeof c); verifier(strstr(c, "en vente du 1er décembre au 6 janvier") != NULL, "Mon apparence dit quand la tenue revient");
+            P.argent = 5000; grAcheter(manteau); verifier(P.argent == 5000 && !apLibre(manteau), "hors saison, elle ne s'achète pas"); MN.msgT = 0;
+            snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "ouverte"); int force = apEnVente(manteau); snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "fermee"); DATE("2026-12-24"); int ferme = apEnVente(manteau); snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "auto");
+            verifier(force && !ferme, "l'admin peut ouvrir ou fermer une saison à la main");
+            /* l'annonce, une fois par saison (décembre et janvier : la même) */
+            tenuesForce = 1; oterDrap("mode:noel:2026"); int a1 = tenuesAnnoncer(), a2 = tenuesAnnoncer(); DATE("2027-01-02"); int a3 = tenuesAnnoncer(); tenuesForce = 0; M.infoT = 0;
+            verifier(a1 && !a2 && !a3 && aDrap("mode:noel:2026"), "la saison est annoncée une seule fois");
+            /* la boutique : la ligne « Tenues » en deuxième, puis plus rien hors saison */
+            mondeEntrer("boutique", 1.5f, 1.5f); Habitant *h = atHabitant("Marchand Pistache"); verifier(h != NULL, "le Marchand Pistache"); if (!h) { P = garde; suivante(); break; }
+            DATE("2027-02-20"); boutiqueOuvrir(h); int n0 = h->nvend, la = 0; for (int k = 0; k < h->nvend; k++) la |= !strcmp(h->vend[k], TENUES_LIGNE);
+            DATE("2026-12-24"); boutiqueOuvrir(h); boutiqueOuvrir(h); verifier(!la && h->nvend == n0 + 1 && !strcmp(h->vend[1], TENUES_LIGNE), "la boutique a une ligne « Tenues » pendant la saison, une seule");
+            MN.sel = 1; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("86a-boutique-noel"); ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .1f) { IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .3f) {
+            verifier(MN.page == PG_TENUES && TEN.n >= 7, "A ouvre les tenues de Noël");
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] == apIdx("manteau-noel")) MN.sel = k;
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { capture("86b-tenues-noel"); ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 16 && AT.t > .1f) { P.argent = 100; IN.a = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .1f) { int m = apIdx("manteau-noel");
+            verifier(P.argent == 100 && !apLibre(m), "pas assez de pièces : rien n'est acheté"); P.argent = 20000; ATH.argent = P.argent; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .1f) { int m = apIdx("manteau-noel");
+            verifier(apLibre(m) && P.argent == ATH.argent - grPrix(m) && lookPiece(&P.look, AP_HAUT) != m, "le manteau rejoint la garde-robe"); IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 && AT.t > .1f) { verifier(lookPiece(&P.look, AP_HAUT) == apIdx("manteau-noel") && lookCoul(&P.look, AP_HAUT) == APP[apIdx("manteau-noel")].conseil, "A encore : le héros le met, en rouge");
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
+            MN.msgT = 0; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .5f) { capture("86c-toute-la-tenue"); ATH.phase = 17; AT.t = 0; break; }
+        if (ATH.phase == 17 && AT.t > .1f) { int s = TEN.saison[MN.sel], t = 0; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) t += grPrix(i);
+            ATH.argent = P.argent - t * (100 - SAISON[s].remise) / 100; IN.a = 1; ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .1f) { int tout = 1, s = TEN.saison[MN.sel]; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) tout = 0;
+            verifier(tout && P.argent == ATH.argent, "toute la tenue : ce qui manquait, avec la remise"); IN.a = 1; ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9 && AT.t > .1f) {
+            verifier(lookPiece(&P.look, AP_CHAPEAU) == apIdx("bonnet-pere-noel") && lookPiece(&P.look, AP_ACCESSOIRE) == apIdx("hotte-cadeaux"), "toute la tenue est portée"); IN.b = 1; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .1f) { verifier(MN.page == PG_BOUTIQUE && MN.sel == 1, "B : retour à la boutique"); MN.page = PG_AUCUNE; DATE("2027-07-14");
+            verifier(apLibre(apIdx("manteau-noel")), "en été, le manteau acheté reste dans la garde-robe"); M.nlignes = 0; MN.msgT = 0; MN.marchand = NULL; tenuesOuvrir();
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
+            ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .5f) { capture("86d-tenues-ete"); ATH.phase = 12; break; }
+        if (ATH.phase == 12) { MN.page = PG_AUCUNE; AT.planche = 8; ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .3f) { capture("86e-saisons"); ATH.phase = 14; break; }
+        if (ATH.phase == 14) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
+            if (date[0]) DATE(date); else unsetenv("ANIMONE_DATE");
+            P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        #undef DATE
+        break; }
+    case 87: { /* celui qui parle : son visage au-dessus du dialogue (demande de steve, 2026-12-22 : « ajoute sur les dialogues les visages avec expression ») */
         Habitant *h = atHabitant("Lili");
         if (ATH.phase == 0) {
             verifier(exprDuTexte("Haha, trop drôle !") == EX_RIRE && exprDuTexte("Grr... Dégage !") == EX_COLERE && exprDuTexte("Snif... il est parti.") == EX_PLEURE && exprDuTexte("QUOI ?! Incroyable !") == EX_SURPRISE
@@ -2748,7 +2816,7 @@ static int autotestMaj(float dt) {
             dire("Lili : Haha ! Ton Animone m'a chatouillé le nez, c'était trop drôle !"); dire("Lili : Grr ! Quelqu'un a marché sur mes fleurs. Ça suffit !"); dire("Lili : [pleure] Snif... Elles étaient si belles."); dire("Lili : Quoi ?! Tu m'en rapportes ? Incroyable !"); dire("Tu reçois 1 x Potion !");
             ATH.phase = 1; AT.t = 0; break; }
         if (!h) { verifier(0, "Lili est là"); ATH.phase = 0; suivante(); break; }
-        if (ATH.phase >= 1 && ATH.phase <= 4) { static const int EX[4] = {EX_RIRE, EX_COLERE, EX_PLEURE, EX_SURPRISE}; static const char *NO[4] = {"86a-rire", "86b-colere", "86c-pleure", "86d-surprise"}; int k = ATH.phase - 1;
+        if (ATH.phase >= 1 && ATH.phase <= 4) { static const int EX[4] = {EX_RIRE, EX_COLERE, EX_PLEURE, EX_SURPRISE}; static const char *NO[4] = {"87a-rire", "87b-colere", "87c-pleure", "87d-surprise"}; int k = ATH.phase - 1;
             if (AT.t > .7f && AT.t - dt <= .7f) { capture(NO[k]); verifier(DV.qui == &h->pm && DV.expr == EX[k] && h->pm.expr == EX[k] && !strncmp(M.lignes[k], "Lili : ", 7) && strncmp(DV.reste, "Lili", 4), k == 0 ? "Lili rit" : k == 1 ? "Lili se fâche" : k == 2 ? "Lili pleure (étiquette)" : "Lili est surprise");
                 if (!k) verifier(h->pm.parle > 0 && JOUEUR.expr == EX_JOIE, "sa bouche bouge, et le héros sourit"); }
             if (AT.t < .9f) break;
@@ -2756,54 +2824,54 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 5) { if (AT.t < .2f) break; verifier(!DV.qui, "une ligne sans personne : pas de portrait"); M.nlignes = 0; M.ligne = 0; ATH.phase = 6; AT.t = 0; break; }
         if (AT.t < .2f) break;
         verifier(!DV.ligne[0] && h->pm.expr == 0 && JOUEUR.expr == 0, "le dialogue fini, chacun reprend son visage"); ATH.phase = 0; suivante(); break; }
-    case 87: { /* la roue des gestes, et les habitants qui réagissent (demande de steve, 2026-12-22) */
+    case 88: { /* la roue des gestes, et les habitants qui réagissent (demande de steve, 2026-12-22) */
         Habitant *h = atHabitant("Lili");
         if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 10.5f, 20.4f); h = atHabitant("Lili"); if (!h) { ATH.phase = 0; suivante(); break; }
             h->action = PA_IMMOBILE; h->marche = 0; h->angle = 1.5f; h->x = 10.5f; h->z = 18.5f; h->salue = 0; RE.carte[0] = 0; RE.force = 1; M.angle = PI; M.camAngle = 1.15f; CAMERA.voulu = CAMERA.dist = 5; M.nlignes = 0; srand(3); IN.geste = 1; ATH.phase = 1; AT.t = 0; break; }
         if (!h) { ATH.phase = 0; suivante(); break; }
-        if (ATH.phase == 1) { if (AT.t > .4f && AT.t - dt <= .4f) capture("87a-roue"); if (AT.t < .5f) break; verifier(RG.on, "la roue des gestes s'ouvre"); IN.mx = 1; ATH.phase = 2; break; }
+        if (ATH.phase == 1) { if (AT.t > .4f && AT.t - dt <= .4f) capture("88a-roue"); if (AT.t < .5f) break; verifier(RG.on, "la roue des gestes s'ouvre"); IN.mx = 1; ATH.phase = 2; break; }
         if (ATH.phase == 2) { verifier(RG.sel == GE_APPLAUDIR, "le stick choisit le geste"); RG.sel = GE_DANSER; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
-        if (ATH.phase == 3) { if (AT.t > 1.4f && AT.t - dt <= 1.4f) capture("87b-danse"); if (AT.t < 1.5f) break;
+        if (ATH.phase == 3) { if (AT.t > 1.4f && AT.t - dt <= 1.4f) capture("88b-danse"); if (AT.t < 1.5f) break;
             verifier(!RG.on && JOUEUR.geste == GE_DANSER && JOUEUR.gw > .9f, "le héros danse"); verifier(h->pm.geste == GE_DANSER && RE.h[h - C.pnj].bulle[0], "Lili danse aussi, et dit un mot");
             IN.my = -1; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) { IN.my = -1; if (AT.t < .15f) break; verifier(!JOUEUR.geste && h->pm.geste != GE_DANSER, "marcher arrête la danse"); M.x = 10.5f; M.z = 20.3f; M.angle = PI; M.vitesse = 0; M.camAngle = 1.15f; h->angle = 1.5f; h->salue = 0; RE.carte[0] = 0; ATH.phase = 5; AT.t = 0; break; }
-        if (ATH.phase == 5) { if (AT.t > .9f && AT.t - dt <= .9f) capture("87c-reaction"); if (AT.t < 1.f) break;
+        if (ATH.phase == 5) { if (AT.t > .9f && AT.t - dt <= .9f) capture("88c-reaction"); if (AT.t < 1.f) break;
             verifier(RE.h[h - C.pnj].bulleT > 0 && fabsf(angleVers(0, reactAngle(h) - h->angle, 1)) < .6f, "Lili se tourne vers le héros et lui parle"); SDL_Log("[test] elle dit : %s", RE.h[h - C.pnj].bulle);
             { int vides = 0; char b[120]; for (int k = 0; k < 300; k++) { reactionTexte(b, sizeof b); if (!b[0] || strchr(b, '{')) vides++; } verifier(!vides, "ses phrases sont toutes complètes"); }
             { cJSON *g = cJSON_GetObjectItem(reactionsJSON(), "gestes"); int ok = 1; for (int k = 1; k < GE_EMOTES; k++) if (!cJSON_GetArraySize(cJSON_GetObjectItem(g, GESTES[k].nom))) ok = 0; verifier(ok, "une réponse pour chaque geste de la roue"); }
             M.x = 10.5f; M.z = 25.5f; ATH.phase = 6; AT.t = 0; break; }
         if (AT.t < 4.5f) break;
         verifier(fabsf(h->angle - 1.5f) < .1f, "le héros parti, elle reprend sa place"); RE.force = 0; RE.carte[0] = 0; ATH.phase = 0; suivante(); break; }
-    case 88: { /* le mode photo : pose, visage, Animones, filtre, cadre (demande de steve, 2026-12-22) */
+    case 89: { /* le mode photo : pose, visage, Animones, filtre, cadre (demande de steve, 2026-12-22) */
         static int n0; static const int REG[4][PL_N] = {{GE_VICTOIRE, 0, 0, 1, 1, 1, PF_CHAUD, PC_POLAROID}, {GE_COEUR, 0, 1, 1, 2, 0, PF_REVE, PC_COEURS}, {GE_ETOILE, 0, 0, 0, 2, 1, PF_BD, PC_ETOILES}, {GE_ASSIS, EX_CLIN + 1, 7, 1, 1, 2, PF_SEPIA, PC_CARTE}};
         if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 12.5f, 16.5f); M.angle = PI; M.nlignes = 0; albumOuvrir(); n0 = AL.n; IN.y = 1; ATH.phase = 1; ATH.i = 0; AT.t = 0; break; }
         if (ATH.phase == 1) { if (AT.t < .3f) break; verifier(PHO.on && !AL.ouvert, "l'album : « Prendre une photo » ouvre le mode photo"); int s = PHO.v[PL_FILTRE]; PHO.sel = PL_FILTRE; IN.droite = 1; ATH.phase = 2; PHO.v[PL_FILTRE] = s; AT.t = 0; break; }
         if (ATH.phase == 2) { if (AT.t < .1f) break; verifier(PHO.v[PL_FILTRE] == 1, "la croix change le filtre"); ATH.phase = 3; AT.t = 0; break; }
-        if (ATH.phase == 3) { for (int l = 0; l < PL_N; l++) PHO.v[l] = REG[ATH.i][l]; PHO.cache = ATH.i > 0; if (AT.t > .7f && AT.t - dt <= .7f) { char b[20]; snprintf(b, sizeof b, "88%c-photo", 'a' + ATH.i); capture(b); }
+        if (ATH.phase == 3) { for (int l = 0; l < PL_N; l++) PHO.v[l] = REG[ATH.i][l]; PHO.cache = ATH.i > 0; if (AT.t > .7f && AT.t - dt <= .7f) { char b[20]; snprintf(b, sizeof b, "89%c-photo", 'a' + ATH.i); capture(b); }
             if (AT.t > .8f && AT.t - dt <= .8f) IN.a = 1;
             if (AT.t < 1.3f) break; if (++ATH.i < 4) { AT.t = 0; break; }
             verifier(AL.n == (n0 + 4 > MAXPHOTOS ? MAXPHOTOS : n0 + 4), "quatre photos dans l'album"); { GLenum er = glGetError(); verifier(!er, "les filtres se dessinent sans erreur"); }
             IN.menu = 1; ATH.phase = 4; AT.t = 0; break; }
-        if (ATH.phase == 4) { if (AT.t < .3f) break; verifier(!PHO.on && AL.ouvert && AL.vue == AL.n - 1 && !JOUEUR.geste, "« Voir » ouvre la photo dans l'album"); capture("88e-album"); ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t < .3f) break; verifier(!PHO.on && AL.ouvert && AL.vue == AL.n - 1 && !JOUEUR.geste, "« Voir » ouvre la photo dans l'album"); capture("89e-album"); ATH.phase = 5; AT.t = 0; break; }
         if (AT.t < .2f) break;
         while (AL.n > n0) albumJeter(AL.n - 1); AL.ouvert = 0; AL.vue = -1; memset(PHO.v, 0, sizeof PHO.v); PHO.v[PL_SENS] = 0; PHO.v[PL_REGARD] = PHO.v[PL_ANIMONE] = 1; ATH.phase = 0; suivante(); break; }
-    case 89: { /* le héros pêche pour de vrai ; les visages en combat (demandes de steve, 2026-12-22) */
+    case 90: { /* le héros pêche pour de vrai ; les visages en combat (demandes de steve, 2026-12-22) */
         int lx, lz, ex, ez;
         if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 1.5f, 1.5f); if (!atBordEau(&lx, &lz, &ex, &ez)) { verifier(0, "un bord de l'eau"); suivante(); break; }
             M.x = lx + .5f; M.z = lz + .5f; M.y = hauteurSol(M.x, M.z); M.angle = atan2f((float)ex, (float)ez); M.camAngle = M.angle + PI / 2 + .35f; M.nlignes = 0; MN.page = PG_AUCUNE;
             verifier(pecheEssayer() && JOUEUR.geste == GE_LANCER, "il lance la ligne"); PE.attente = 2.2f; ATH.phase = 1; AT.t = 0; break; }
-        if (ATH.phase == 1) { if (AT.t > .35f && AT.t - dt <= .35f) capture("89a-lance"); if (AT.t > 1.7f && AT.t - dt <= 1.7f) { capture("89b-attend"); verifier(JOUEUR.geste == GE_PECHER, "il attend, la canne à la main"); }
+        if (ATH.phase == 1) { if (AT.t > .35f && AT.t - dt <= .35f) capture("90a-lance"); if (AT.t > 1.7f && AT.t - dt <= 1.7f) { capture("90b-attend"); verifier(JOUEUR.geste == GE_PECHER, "il attend, la canne à la main"); }
             if (PE.etat != PE_TOUCHE && AT.t < 4) break; ATH.phase = 2; AT.t = 0; break; }
-        if (ATH.phase == 2) { if (AT.t > .3f && AT.t - dt <= .3f) { capture("89c-mord"); verifier(JOUEUR.geste == GE_TOUCHE, "ça mord : il sursaute"); IN.a = 1; ATH.phase = 3; AT.t = 0; } break; }
-        if (ATH.phase == 3) { if (AT.t < .6f) break; verifier(JOUEUR.geste == GE_FERRER, "il mouline, penché en arrière"); capture("89d-ferre"); PE.objet = 0; PE.esp = espIdx("goutelette"); PE.niv = 4; PE.reussis = 2; PE.aiguille = PE.zone + PE.zoneL / 2; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t > .3f && AT.t - dt <= .3f) { capture("90c-mord"); verifier(JOUEUR.geste == GE_TOUCHE, "ça mord : il sursaute"); IN.a = 1; ATH.phase = 3; AT.t = 0; } break; }
+        if (ATH.phase == 3) { if (AT.t < .6f) break; verifier(JOUEUR.geste == GE_FERRER, "il mouline, penché en arrière"); capture("90d-ferre"); PE.objet = 0; PE.esp = espIdx("goutelette"); PE.niv = 4; PE.reussis = 2; PE.aiguille = PE.zone + PE.zoneL / 2; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) { if (AT.t < .05f) break; PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
-        if (ATH.phase == 5) { if (AT.t > .55f && AT.t - dt <= .55f) { capture("89e-prise"); verifier(PE.etat == PE_SORT && JOUEUR.geste == GE_PRISE, "l'Animone bondit hors de l'eau"); }
+        if (ATH.phase == 5) { if (AT.t > .55f && AT.t - dt <= .55f) { capture("90e-prise"); verifier(PE.etat == PE_SORT && JOUEUR.geste == GE_PRISE, "l'Animone bondit hors de l'eau"); }
             if (ETAT != E_COMBAT && AT.t < 3) break; verifier(ETAT == E_COMBAT && B.sauvage.esp == espIdx("goutelette"), "puis le combat commence"); ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 6) { ETAT = E_MONDE; M.versCombat = 0; mondeEntrer("route-1", 12.5f, 8.5f); Habitant *h = atHabitant("Jules"); if (!h) { ATH.phase = 0; suivante(); break; }
             char k[80]; cleDresseur(h, k, sizeof k); oterDrap(k); atDevant(h); parler(); M.ligne = M.nlignes ? M.nlignes - 1 : 0; IN.a = 1; ATH.phase = 7; AT.t = 0; break; }
         if (ATH.phase == 7) { if (M.nlignes && fmodf(AT.t, .3f) < dt) IN.a = 1; if ((ETAT != E_COMBAT || B.etat != B_MENU) && AT.t < 12) { if (ETAT == E_COMBAT && fmodf(AT.t, .3f) < dt) IN.a = 1; break; }
             verifier(ETAT == E_COMBAT && B.dresseur && combatVisageDe(1) == EX_DECIDE, "Jules a l'air décidé"); Ev e; memset(&e, 0, sizeof e); e.type = EV_KO; e.cote = 1; combatVisages(&e); ATH.phase = 8; AT.t = 0; break; }
-        if (AT.t > .5f && AT.t - dt <= .5f) { capture("89f-visages-combat"); verifier(combatVisageDe(1) == EX_TRISTE && combatVisageDe(0) == EX_RIRE, "son Animone est K.O. : il est triste, le héros est ravi"); }
+        if (AT.t > .5f && AT.t - dt <= .5f) { capture("90f-visages-combat"); verifier(combatVisageDe(1) == EX_TRISTE && combatVisageDe(0) == EX_RIRE, "son Animone est K.O. : il est triste, le héros est ravi"); }
         if (AT.t < .7f) break;
         ETAT = E_MONDE; M.versCombat = 0; M.nlignes = 0; memset(&VISC, 0, sizeof VISC); H.noeud = NULL; H.approche = -1; ATH.phase = 0; suivante(); break; }
     default:
