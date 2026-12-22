@@ -13,7 +13,7 @@ static struct {
     V3 suiv; float suivAngle, suivMarche;
     int caseX, caseZ, pasSansRencontre;
     float banniere;                     /* le nom de la carte s'affiche à l'arrivée */
-    char lignes[16][220]; int nlignes, ligne; int soigneApres; void (*apresLignes)(void);   /* apresLignes : la suite (histoire.h) */
+    char lignes[16][220]; signed char exprs[16]; int nlignes, ligne; int soigneApres; void (*apresLignes)(void);   /* apresLignes : la suite (histoire.h) */
     float fondu; int versCombat; float flash;
     char info[120]; float infoT;
     int monture, surf, montureQui; Lecteur montLect;   /* sur le dos d'un Animone (Y), ou sur l'eau (surf) : lequel, et ses animations */
@@ -61,15 +61,23 @@ static void vivantMaj(float dt); static void vivantPas(void); static void vivant
 static void tourAvantCarte(const char *carte); static void tourApresCarte(void); static void tourDessiner3D(void);   /* tour.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
+/* voix.h (le visage de celui qui parle), emotes.h (la roue des gestes), reactions.h (les habitants réagissent), mode_photo.h */
+static const char *dialogueDessiner(const char *s, int expr, const char *nomForce, float x, float y); static void dialogueMaj(void); static void combatVisagesDessiner(void);
+static int emotesMaj(float dt); static void emotesDessiner2D(void); static int emotesActif(void); static void gesteMarche(void); static void gesteBoutonDessiner(float x, float y, float r);
+static void reactionsMaj(float dt); static void reactionsDessiner2D(void); static int reactionOccupe(const Habitant *h);
+static int photoModeMaj(float dt); static int photoActif(void); static void photoCamera(V3 *oeil, V3 *cible); static void photoDessiner3D(void); static void photoApres3D(void); static void photoDessiner2D(void);
+
 static void dire(const char *s) {
-    if (M.nlignes < 16) snprintf(M.lignes[M.nlignes++], 220, "%s", s);
+    if (M.nlignes >= 16) return;
+    char *l = M.lignes[M.nlignes]; snprintf(l, 220, "%s", s);
+    M.exprs[M.nlignes++] = (signed char)exprEtiquette(l);        /* « [colere] … » : le visage de celui qui parle (visage.h) */
 }
 /* dire un texte d'Animone 2D : « ligne 1|ligne 2 », avec le nom de celui qui parle (sauf s'il est vide) */
 static void direTexte(const char *nom, const char *t) {
     char b[1200]; snprintf(b, sizeof b, "%s", t);
     for (char *l = b; l; ) {
         char *f = strchr(l, '|'); if (f) *f++ = 0;
-        if (*l) { char x[220]; if (nom && nom[0]) snprintf(x, sizeof x, "%s : %s", nom, l); else snprintf(x, sizeof x, "%s", l); dire(x); }
+        if (*l) { char x[240]; if (nom && nom[0]) snprintf(x, sizeof x, "%s : %s", nom, l); else snprintf(x, sizeof x, "%s", l); dire(x); }
         l = f;
     }
 }
@@ -99,6 +107,7 @@ static void mondeEntrer(const char *carte, float x, float z) {
 static V3 cameraCible(void) { return v3(M.x, M.y + 0.8f, M.z); }
 static V3 cameraOeil(V3 *cible) {
     V3 t = cameraCible();
+    if (photoActif()) { V3 o; photoCamera(&o, &t); if (cible) *cible = t; return o; }      /* le mode photo a sa caméra */
     if (cible) *cible = t;
     return cameraPosition(t, M.camAngle);
 }
@@ -212,11 +221,14 @@ static int glisser(float vx, float vz, float l, float dt) {
 
 /* on se promène : rien n'est ouvert par-dessus le monde (les boutons tactiles sont là) */
 static int enPromenade(void) {
-    return !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif();
+    return !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif() && !emotesActif() && !photoActif();
 }
 /* les boutons tactiles du zoom, sous « Menu » : k = 0 (+ : plus près) ou 1 (- : plus loin) */
 static void zoomBoutonPos(int k, float *x, float *y, float *r) { *r = 34 * ECH; *x = ECR_L - (k ? 52 : 130) * ECH; *y = 136 * ECH; }
+/* le bouton tactile des gestes (un visage), sous le zoom */
+static void gesteBoutonPos(float *x, float *y, float *r) { *r = 34 * ECH; *x = ECR_L - 91 * ECH; *y = 214 * ECH; }
 static void zoomBoutons(void) {
+    if (photoActif()) return;
     if (!enPromenade()) { IN.zoomPlus = IN.zoomTenu = 0; return; }
     if (!TACTILE) return;
     for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && !DOIGTS[i].pince)       /* tenu : le zoom continue */
@@ -237,6 +249,7 @@ static void mondeMaj(float dt) {
     cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
     if (voyageMaj(dt)) return;       /* en bateau ou en train (voyage.h) */
     if (cartesMaj(dt)) return;       /* le Duel d'Animones, par-dessus le monde (cartes.h) */
+    dialogueMaj(); reactionsMaj(dt);  /* celui qui a fini de parler reprend son visage ; les habitants tout près réagissent */
     /* une conversation en cours */
     if (M.nlignes) {
         if (IN.a || IN.tap) {
@@ -250,6 +263,8 @@ static void mondeMaj(float dt) {
     }
     if (minijeuMaj(dt)) return;      /* une borne de mini-jeu (minijeux.h) */
     if (albumMaj()) return;          /* l'album photo (album.h) */
+    if (photoModeMaj(dt)) return;    /* le mode photo (mode_photo.h) */
+    if (emotesMaj(dt)) return;       /* la roue des gestes (emotes.h) */
     if (missionsMaj()) return;       /* le tableau des missions (succes.h) */
     if (raidMaj()) return;           /* le portail du raid (raid.h) */
     fetesMaj(dt);                    /* le cadeau de la fête, les événements du calendrier (fetes.h) */
@@ -271,7 +286,7 @@ static void mondeMaj(float dt) {
     float vx = rx * IN.mx - fx * IN.my, vz = rz * IN.mx - fz * IN.my, l = sqrtf(vx * vx + vz * vz);
     if (glisser(vx, vz, l, dt)) M.course = 0;
     else if (l > 0.05f) {
-        M.course = IN.courir;
+        M.course = IN.courir; gesteMarche();      /* marcher arrête le geste (emotes.h) */
         float v = (M.surf ? vitesseDe("surf", 4.2f) : M.monture ? vitesseDe("monture", 7.6f) : vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f)) * (l > 1 ? 1 : l) * platBonus(EP_VITESSE);
         surfEssayer(vx / l, vz / l);       /* de l'eau devant, et un Animone qui nage : il nous porte */
         M.angle = angleVers(M.angle, atan2f(vx, vz), clampf(dt * 12, 0, 1));
@@ -355,7 +370,8 @@ static void mondeDessiner3D(void) {
     tourDessiner3D();
     vieDessiner3D(); compagnonDessiner3D();
     int t = vieSuiveur();
-    if (P.n && !M.monture && !M.surf) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
+    photoDessiner3D();
+    if (P.n && !M.monture && !M.surf && !photoActif()) {      /* (sur une monture ou sur l'eau, il ne suit pas) */
         Espece *e = espece(P.equipe[t].esp); float k = 0.62f * e->echelle, bob = e->modele.peau ? 0 : M.vitesse > 0 ? fabsf(sinf(M.suivMarche)) * 0.06f : sinf(TEMPS * 2.5f) * 0.015f;
         V3 s = v3(M.suiv.x, hauteurSol(M.suiv.x, M.suiv.z) + bob, M.suiv.z); float cr = 1, cg = 1, cb = 1; monTeinteRGB(&P.equipe[t], &cr, &cg, &cb);
         dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4echelle(v3(k, k, k)))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), cr, cg, cb, 1);
@@ -364,10 +380,12 @@ static void mondeDessiner3D(void) {
     dessinerEau();
     pecheDessiner3D();
     dessinerMeteo();
+    photoApres3D();                  /* le mode photo : le filtre et le cadre */
     albumApres3D();                  /* une photo : le monde seul, avant l'interface */
 }
 static void boiteDialogue(const char *s) {
     float w = ECR_L - 120 * ECH, h = 130 * ECH, x = 60 * ECH, y = ECR_H - h - 24 * ECH;
+    if (*s) s = dialogueDessiner(s, M.nlignes && s == M.lignes[M.ligne] ? M.exprs[M.ligne] : -1, NULL, x, y);      /* le visage et le nom de celui qui parle (voix.h) */
     panneau(x, y, w, h);
     texteBloc(s, x + 28 * ECH, y + 22 * ECH, w - 56 * ECH, 27 * ECH, C4(0x2b2236, 1));
     if (fmodf(TEMPS, 1) < 0.6f) disque(x + w - 30 * ECH, y + h - 26 * ECH, 7 * ECH, C4(0xe8642c, 1));
@@ -399,6 +417,7 @@ static void mondeDessiner2D(void) {
             disque(x, y, r + 3 * ECH, C4(0x5a3a1c, .35f)); disque(x, y, r, C4(0xf6e1b5, .9f));
             texteC(k ? "-" : "+", x, y - 24 * ECH, 44 * ECH, C4(0x5a3a1c, 1));
         }
+        { float x, y, r; gesteBoutonPos(&x, &y, &r); disque(x, y, r + 3 * ECH, C4(0x5a3a1c, .35f)); disque(x, y, r, C4(0xf6e1b5, .9f)); gesteBoutonDessiner(x, y, r); }
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].cote == 0) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
@@ -409,10 +428,12 @@ static void mondeDessiner2D(void) {
     histoireDessiner2D();
     pecheDessiner2D();
     vieDessiner2D();
+    reactionsDessiner2D();           /* les bulles des habitants (reactions.h) */
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
     enligneInteractionDessiner();
     minijeuDessiner2D();
+    photoDessiner2D(); emotesDessiner2D();
     albumDessiner2D();
     missionsDessiner2D();
     raidDessiner2D();

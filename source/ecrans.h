@@ -201,6 +201,19 @@ static int persosEcrire(const char *dossier) {
             char p[700]; snprintf(p, sizeof p, "%.600s/%.31s-%s.png", dossier, id, PO[k].nom);
             stbi_flip_vertically_on_write(1); if (stbi_write_png(p, T_P, T_P, 4, px, T_P * 4)) n++; stbi_flip_vertically_on_write(0);
         }
+        /* ANIMONE3D_GESTES=1 : en plus, tous les gestes (deux moments, et la canne à pêche) et tous les visages, de près */
+        for (int k = 0; getenv("ANIMONE3D_GESTES") && k < 2 * GE_N + EX_N; k++) {
+            int ex = k - 2 * GE_N, g = ex < 0 ? k / 2 : 0; m.pas = m.course = m.assis = 0; m.geste = g; m.gw = g > 0; m.gesteT = k % 2 ? .95f : .32f; m.expr = ex > 0 ? ex : 0; m.exprT = 1; m.e = 1; m.pres = 1;
+            gestePose(g, m.gesteT, &m.gp); { Visage v; visageDe(exprDe(&m), &v); for (int s = 0; s < 2; s++) { m.sMonte[s] = v.monte[s]; m.sIncl[s] = v.incline[s]; } }
+            glViewport(0, 0, T_P, T_P); glClearColor(.75f, .85f, .92f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            V3 oeil = ex < 0 ? v3(0, 1.35f, 4.4f) : v3(0, 1.12f, 2.1f), cible = v3(0, ex < 0 ? .85f : 1.07f, 0); float a0 = ex < 0 ? .55f : .25f;
+            scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(29 * PI / 180, 1, .5f, 12), oeil, &a);
+            float os[OSP_N * 12]; persoPose(&m, 1, os); M4 base = m4rotY(a0); dessinerOs(&m.c, base, os, OSP_N, 1, 1, 1, 1); visageDessiner(&m, base, os);
+            for (int s = 0; s < 2; s++) m.main[s] = m4point(base, m4point(persoOsM4(os, OSP_AVBRAS + s), v3(s ? -.215f : .215f, .4f, .01f))); peCanne(&m, a0);
+            glFinish(); glReadPixels(0, 0, T_P, T_P, GL_RGBA, GL_UNSIGNED_BYTE, px);
+            char p[700]; if (ex < 0) snprintf(p, sizeof p, "%.600s/%.31s-g%02d-%c.png", dossier, id, g, k % 2 ? 'b' : 'a'); else snprintf(p, sizeof p, "%.600s/%.31s-v%02d.png", dossier, id, ex);
+            stbi_flip_vertically_on_write(1); if (stbi_write_png(p, T_P, T_P, 4, px, T_P * 4)) n++; stbi_flip_vertically_on_write(0);
+        }
         persoLiberer(&m);
     }
     free(px); glBindFramebuffer(GL_FRAMEBUFFER, 0); glDeleteFramebuffers(1, &fbo); glDeleteRenderbuffers(1, &prof); glDeleteTextures(1, &tex);

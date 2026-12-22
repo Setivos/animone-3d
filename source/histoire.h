@@ -462,7 +462,7 @@ static int pnjCaseLibre(const Habitant *h, int x, int z) {
 static void habitantAgir(Habitant *h, float dt) {
     if (h->cache || h->sorte != HB_PNJ || h->action == PA_IMMOBILE) return;
     float dj = hypotf(M.x - h->x, M.z - h->z);
-    if (M.nlignes || SC.on || dj < 1.3f) { h->marche = 0; h->enRoute = 0; return; }      /* il s'arrête quand on lui parle ou qu'on est tout près */
+    if (M.nlignes || SC.on || dj < 1.3f || reactionOccupe(h)) { h->marche = 0; h->enRoute = 0; return; }      /* il s'arrête quand on lui parle ou qu'on est tout près */
     if (h->action == PA_REGARDE) {
         if ((h->attT -= dt) <= 0) { h->attT = 2 + (rand() % 30) / 10.f; h->tx = h->angle0 + ((rand() % 3) - 1) * .9f; }
         h->angle = angleVers(h->angle, h->tx, clampf(dt * 4, 0, 1)); return;
@@ -937,9 +937,10 @@ static void histoireDessiner2D(void) {
     }
     if (H.noeud && H.nrep && !M.nlignes) {
         Habitant *h = &C.pnj[H.qui];
-        boiteDialogue(""); (void)h;
+        boiteDialogue("");
         float bx = 60 * ECH, bh = 130 * ECH, by = ECR_H - bh - 24 * ECH;
-        texteBloc(jstr((cJSON *)H.noeud, "question", ""), bx + 28 * ECH, by + 22 * ECH, ECR_L - 176 * ECH, 27 * ECH, C4(0x2b2236, 1));
+        char qt[240]; snprintf(qt, sizeof qt, "%s", jstr((cJSON *)H.noeud, "question", "")); int qe = exprEtiquette(qt);
+        texteBloc(qt[0] ? dialogueDessiner(qt, qe, h->nom, bx, by) : "", bx + 28 * ECH, by + 22 * ECH, ECR_L - 176 * ECH, 27 * ECH, C4(0x2b2236, 1));
         float w = 460 * ECH, qx = ECR_L - w - 60 * ECH, qy = ECR_H - 170 * ECH - H.nrep * 58 * ECH;
         panneau(qx - 14 * ECH, qy - 14 * ECH, w + 28 * ECH, H.nrep * 58 * ECH + 22 * ECH);
         for (int i = 0; i < H.nrep; i++) {

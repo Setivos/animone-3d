@@ -3,7 +3,7 @@
    - contenu/apparence3d.json (page d'admin du NAS → Personnages 3D) : les couleurs proposées, les pièces en formes simples
      (comme meubles3d.json : boite, sphere, cylindre, cone ; « jambe » = sur chaque jambe ; couleur « teinte » = la couleur choisie) ;
    - le héros : un corps de base (tête, yeux, mains, torse et bras de la couleur du haut, jambes couleur peau) + les pièces choisies ;
-     un maillage qui suit 15 os (persoPose), refait quand l'apparence change (joueurMaillage) ;
+     un maillage qui suit 19 os (persoPose), refait quand l'apparence change (joueurMaillage) ;
    - en ligne : l'apparence part avec la présence (« look », lookTexte) ; les autres joueurs sont dessinés avec la leur (apMaillageDe) ;
    - les pièces fermées (« verrou ») s'ouvrent par le drapeau « tenue:<id> » : une médaille (succes.json → « tenue », par son nom),
      la machine à coudre (recettes.json → « tenue ») ou l'achat dans la garde-robe (« prix »). La page : garde_robe.h.
@@ -150,12 +150,13 @@ static int apSurBras(cJSON *f, V3 pos) {
     cJSON *b = cJSON_GetObjectItem(f, "bras"); if (cJSON_IsBool(b)) return cJSON_IsTrue(b);
     return fabsf(pos.x) >= .19f && pos.y >= .38f && pos.y <= .62f;
 }
-/* ---- le squelette des personnages (demande de steve, 2026-12-22 : « plus d'articulations ») : 15 os, le même pour tous.
+/* ---- le squelette des personnages (demande de steve, 2026-12-22 : « plus d'articulations ») : 19 os, le même pour tous.
    Les pièces sont dessinées dans le repère d'avant (hanches à 32 cm, épaules à 66, cou à 74) et chaque sommet suit ses os d'après sa place :
    n'importe quelle pièce de l'admin plie donc aux coudes, aux genoux et aux chevilles, sans rien y écrire. persoPose allonge les jambes et
    les bras et rapetisse un peu la tête (PM_*, les mêmes que habMorpho de habitants.js). */
-enum { OSP_BASSIN, OSP_BUSTE, OSP_TETE, OSP_YEUX, OSP_MECHE, OSP_BRAS, OSP_AVBRAS = OSP_BRAS + 2, OSP_CUISSE = OSP_AVBRAS + 2, OSP_MOLLET = OSP_CUISSE + 2, OSP_PIED = OSP_MOLLET + 2, OSP_N = OSP_PIED + 2 };
-enum { ZO_TRONC, ZO_TETE, ZO_YEUX, ZO_CHEVEUX, ZO_BRAS, ZO_JAMBE };      /* ce que porte une forme */
+enum { OSP_BASSIN, OSP_BUSTE, OSP_TETE, OSP_YEUX, OSP_MECHE = OSP_YEUX + 2, OSP_BRAS, OSP_AVBRAS = OSP_BRAS + 2, OSP_CUISSE = OSP_AVBRAS + 2, OSP_MOLLET = OSP_CUISSE + 2, OSP_PIED = OSP_MOLLET + 2,
+    OSP_BOUCHE = OSP_PIED + 2, OSP_SOURCIL, OSP_N = OSP_SOURCIL + 2 };      /* le visage bouge aussi (steve, 2026-12-22 : expressions) : un os par œil et par sourcil, un pour la bouche */
+enum { ZO_TRONC, ZO_TETE, ZO_YEUX, ZO_CHEVEUX, ZO_BRAS, ZO_JAMBE, ZO_BOUCHE, ZO_SOURCIL };      /* ce que porte une forme */
 #define AP_EPAULE .66f            /* les hauteurs des articulations, dans le repère des pièces */
 #define AP_COUDE .54f
 #define AP_COU .74f
@@ -172,7 +173,9 @@ static float apDoux(float a, float b, float x) { float t = clampf((x - a) / (b -
 static void apPoids(int zone, int cote, V3 p, float *o) {
     int os[4] = {0, 0, 0, 0}; float w[4] = {1, 0, 0, 0};
     if (zone == ZO_TETE) os[0] = OSP_TETE;
-    else if (zone == ZO_YEUX) os[0] = OSP_YEUX;
+    else if (zone == ZO_YEUX) os[0] = OSP_YEUX + cote;
+    else if (zone == ZO_BOUCHE) os[0] = OSP_BOUCHE;
+    else if (zone == ZO_SOURCIL) os[0] = OSP_SOURCIL + cote;
     else if (zone == ZO_CHEVEUX) { os[0] = OSP_TETE; os[1] = OSP_MECHE; w[1] = p.z < .1f ? apDoux(.95f, .62f, p.y) : 0; w[0] = 1 - w[1]; }
     else if (zone == ZO_BRAS) { os[0] = OSP_BRAS + cote; os[1] = OSP_AVBRAS + cote; w[1] = apDoux(AP_COUDE + .035f, AP_COUDE - .035f, p.y); w[0] = 1 - w[1]; }
     else if (zone == ZO_JAMBE) { float y = p.y - AP_HANCHE;
@@ -228,8 +231,11 @@ static void apPeau(PeauC *o, Constr *c, int zone, int cote) {
     c->n = 0;
 }
 /* où va une forme de la partie k : la tête, un bras, une jambe, le tronc */
-static int apZone(cJSON *f, int k, V3 pos) {
+static V3 AP_BOUCHE, AP_OEIL, AP_CBOUCHE, AP_COEIL; static int AP_NBOUCHE, AP_NOEIL;      /* relevés pendant persoMesh : où sont la bouche et l'œil gauche */
+static int apZone(cJSON *f, int k, V3 pos, V3 t) {
     if (cJSON_IsTrue(cJSON_GetObjectItem(f, "jambe"))) return ZO_JAMBE;
+    if ((k == AP_VISAGE || k == AP_YEUX) && !strcmp(jstr(f, "couleur", ""), "cheveux") && pos.y > 1) return ZO_SOURCIL;
+    if (k == AP_VISAGE && pos.z > .2f && pos.y > .8f && pos.y < .9f && fabsf(pos.x) < .1f && fmaxf(t.x, t.y) < .1f) return ZO_BOUCHE;
     if (k == AP_YEUX) return ZO_YEUX;
     if (k == AP_CHEVEUX) return ZO_CHEVEUX;
     if (k == AP_VISAGE || k == AP_NEZ || k == AP_JOUES || k == AP_BARBE || k == AP_CHAPEAU) return ZO_TETE;
@@ -263,7 +269,9 @@ static int apFormesOs(PeauC *o, cJSON *formes, int k, const Look *l) {
         V3 col = apCouleur(jstr(f, "couleur", "#888888"), k, l); float lum = (float)jnum(f, "lum", 0);
         int seg = (int)jnum(f, "seg", 8); if (seg < 3) seg = 3; if (seg > 32) seg = 32;
         seg = apCotes(seg, 5); CTOUR_LOIN = AP_LOIN;
-        int zone = apZone(f, k, pos), miroir = cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir"));
+        int zone = apZone(f, k, pos, t), miroir = cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir"));
+        if (zone == ZO_BOUCHE) { if (!AP_NBOUCHE++) { AP_BOUCHE = v3(0, 0, 0); AP_CBOUCHE = col; } AP_BOUCHE.y += pos.y; AP_BOUCHE.z = fmaxf(AP_BOUCHE.z, pos.z); }
+        if (zone == ZO_YEUX) { V3 q = v3(fabsf(pos.x), pos.y, pos.z); if (!AP_NOEIL++) { AP_OEIL = v3(0, 0, 0); AP_COEIL = col; } AP_OEIL.x += q.x; AP_OEIL.y += q.y; AP_OEIL.z = fmaxf(AP_OEIL.z, q.z); }
         cJSON *profil = cJSON_GetObjectItem(f, "profil");
         for (int cote = 0; cote < (zone == ZO_JAMBE ? 2 : 1); cote++) for (int m = 0; m < (miroir ? 2 : 1); m++) {
             V3 p = pos, r = rot; if (m != cote) { p.x = -p.x; r.y = -r.y; r.z = -r.z; }    /* (la jambe droite est le reflet de la gauche) */
@@ -319,7 +327,10 @@ static void persoMesh(const Look *l, Mesh *me) {
 #define PERSO_LOIN 7.f
 static void persoConstruire(const Look *l, PersoM *pm) {
     apCharger(); memset(pm, 0, sizeof *pm); pm->e = lookEchelle(l);
-    persoMesh(l, &pm->c); AP_LOIN = 1; persoMesh(l, &pm->loin); AP_LOIN = 0;
+    AP_NBOUCHE = AP_NOEIL = 0; persoMesh(l, &pm->c);
+    pm->bouche = AP_NBOUCHE ? v3(0, AP_BOUCHE.y / AP_NBOUCHE, AP_BOUCHE.z) : v3(0, .85f, .256f); pm->cBouche = AP_NBOUCHE ? AP_CBOUCHE : couleurHex("#7a2f3a");
+    pm->oeil = AP_NOEIL ? v3(AP_OEIL.x / AP_NOEIL, AP_OEIL.y / AP_NOEIL, AP_OEIL.z) : v3(.11f, .965f, .275f); pm->cOeil = AP_NOEIL ? AP_COEIL : couleurHex("#2a1d16");
+    AP_LOIN = 1; persoMesh(l, &pm->loin); AP_LOIN = 0;
 }
 static void persoLiberer(PersoM *m) { liberer(&m->c); liberer(&m->loin); }
 
@@ -329,46 +340,90 @@ static void persoOs(float *os, int i, M4 g, V3 pivot, V3 ech) {
     M4 k = m4mul(g, m4mul(m4echelle(ech), m4trans(v3(-pivot.x, -pivot.y, -pivot.z))));
     for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) os[i * 12 + r * 4 + c] = k.m[c * 4 + r];
 }
+static V3 v3doux(V3 a, V3 b, float k) { return vlerp(a, b, k); }
+/* adoucir une pose vers une autre (k = 1 : tout de suite) ; un tour sur soi-même ne se défait pas à l'envers */
+static float poseTour(float a) { return a - 2 * PI * floorf((a + PI) / (2 * PI)); }
+static void poseVers(PoseP *a, const PoseP *b, float k) {
+    a->dx = lerpf(a->dx, b->dx, k); a->saut = lerpf(a->saut, b->saut, k);
+    float y = a->bassin.y + poseTour(b->bassin.y - a->bassin.y) * k; a->bassin = v3doux(a->bassin, b->bassin, k); a->bassin.y = poseTour(y);
+    a->buste = v3doux(a->buste, b->buste, k); a->tete = v3doux(a->tete, b->tete, k);
+    for (int s = 0; s < 2; s++) { a->bras[s] = v3doux(a->bras[s], b->bras[s], k); a->cuisse[s] = v3doux(a->cuisse[s], b->cuisse[s], k); a->coude[s] = lerpf(a->coude[s], b->coude[s], k);
+        a->avbras[s] = lerpf(a->avbras[s], b->avbras[s], k); a->avY[s] = lerpf(a->avY[s], b->avY[s], k); a->genou[s] = lerpf(a->genou[s], b->genou[s], k); a->pied[s] = lerpf(a->pied[s], b->pied[s], k); }
+}
 static void persoPose(const PersoM *m, float t, float *os) {
-    float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), un = 1;
-    float L1 = -AP_GENOU * PM_JAMBE, L2 = (AP_GENOU - AP_CHEVILLE) * PM_JAMBE, h[2], g[2], haut = 0;
-    for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f;
-        h[s] = A * ((.52f + .3f * K) * sf * c - .12f * K - .06f) - 1.35f * S;                       /* la cuisse : > 0 vers l'arrière */
-        g[s] = A * ((.75f + .75f * K) * fmaxf(0, -cf * c) + .12f + .15f * K) + 1.3f * S + .03f * R;     /* le genou plie quand la jambe revient */
-        haut = fmaxf(haut, L1 * cosf(h[s]) + L2 * cosf(h[s] + g[s])); }                              /* le pied le plus bas touche le sol */
-    haut = haut * (1 - S) + (L1 + L2) * S + PM_SEMELLE + A * K * .05f * fabsf(cf);
+    float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), pousse = m->geste == GST_POUSSE, W = m->gw * (1 - A * (1 - pousse)) * (1 - S);
+    float L1 = -AP_GENOU * PM_JAMBE, L2 = (AP_GENOU - AP_CHEVILLE) * PM_JAMBE, haut = 0;
+    PoseP p; memset(&p, 0, sizeof p);
     float penche = A * (.03f + .17f * K) + sinf(t * 1.9f) * .012f * R, souffle = 1 + .012f * sinf(t * 1.9f);
-    M4 b = m4mul(m4trans(v3(sinf(t * .7f) * .006f * R, haut, 0)), m4mul(m4rotY(A * .09f * sf), m4rotZ(A * .035f * cf)));
+    float regard = R * .22f * sinf(t * .43f) * apDoux(.2f, .8f, fabsf(sinf(t * .21f))) * (fabsf(m->regardA) > .05f ? 0 : 1);
+    p.dx = sinf(t * .7f) * .006f * R; p.saut = A * K * .05f * fabsf(cf);
+    p.bassin = v3(0, A * .09f * sf, A * .035f * cf); p.buste = v3(penche, -A * .24f * sf, 0);
+    p.tete = v3(-penche * .7f + sinf(t * .9f) * .02f * R, A * .13f * sf + regard, sinf(t * .57f) * .025f * R);
+    for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f;
+        p.cuisse[s] = v3(A * ((.52f + .3f * K) * sf * c - .12f * K - .06f) - 1.35f * S, 0, .5f * S);                 /* la cuisse : x > 0 vers l'arrière */
+        p.genou[s] = A * ((.75f + .75f * K) * fmaxf(0, -cf * c) + .12f + .15f * K) + 1.3f * S + .03f * R;          /* le genou plie quand la jambe revient */
+        p.pied[s] = -(p.cuisse[s].x + p.genou[s]) * (A > 0 ? .6f : 1);
+        p.bras[s] = v3(A * (-(.45f + .35f * K) * sf * c + .1f * K) - .55f * S + sinf(t * 1.9f + s) * .025f * R, 0, .07f + .06f * A * K);      /* le bras : à l'opposé de la jambe du même côté */
+        p.coude[s] = -(.12f + A * (.22f + 1.15f * K + .2f * fmaxf(0, sf * c)) + .55f * S); }                     /* le coude plie vers l'avant */
+    if (W > .001f) { PoseP q = p; poseVers(&p, &m->gp, W); if (pousse) for (int s = 0; s < 2; s++) { p.cuisse[s] = q.cuisse[s]; p.genou[s] = q.genou[s]; p.pied[s] = q.pied[s]; } }                /* le geste en cours (poses.h) */
+    p.tete.y += m->regardA;
+    for (int s = 0; s < 2; s++) haut = fmaxf(haut, (L1 * cosf(p.cuisse[s].x) + L2 * cosf(p.cuisse[s].x + p.genou[s])) * cosf(p.cuisse[s].z));      /* le pied le plus bas touche le sol */
+    haut = fmaxf(haut, .02f);
+    haut = haut * (1 - S) + (L1 + L2) * S + PM_SEMELLE + p.saut;
+    M4 b = m4mul(m4trans(v3(p.dx, haut, 0)), m4mul(m4rotY(p.bassin.y), m4mul(m4rotX(p.bassin.x), m4rotZ(p.bassin.z))));
     persoOs(os, OSP_BASSIN, b, v3(0, AP_HANCHE, 0), v3(1, 1, 1));
-    M4 u = m4mul(b, m4mul(m4trans(v3(0, AP_TAILLE_Y - AP_HANCHE, 0)), m4mul(m4rotY(-A * .24f * sf), m4rotX(penche))));
+    M4 u = m4mul(b, m4mul(m4trans(v3(0, AP_TAILLE_Y - AP_HANCHE, 0)), m4mul(m4rotY(p.buste.y), m4mul(m4rotX(p.buste.x), m4rotZ(p.buste.z)))));
     persoOs(os, OSP_BUSTE, u, v3(0, AP_TAILLE_Y, 0), v3(souffle, 1, souffle));
-    float regard = R * .22f * sinf(t * .43f) * apDoux(.2f, .8f, fabsf(sinf(t * .21f)));
-    M4 tt = m4mul(u, m4mul(m4trans(v3(0, AP_COU - AP_TAILLE_Y, 0)), m4mul(m4rotY(A * .13f * sf + regard), m4mul(m4rotX(-penche * .7f + sinf(t * .9f) * .02f * R), m4rotZ(sinf(t * .57f) * .025f * R)))));
+    M4 tt = m4mul(u, m4mul(m4trans(v3(0, AP_COU - AP_TAILLE_Y, 0)), m4mul(m4rotY(p.tete.y), m4mul(m4rotX(p.tete.x), m4rotZ(p.tete.z)))));
     V3 e = v3(PM_TETE, PM_TETE, PM_TETE);
     persoOs(os, OSP_TETE, tt, v3(0, AP_COU, 0), e);
-    float cl = fmodf(t, 3.7f); un = cl > 3.5f && cl < 3.66f ? .12f : 1;                         /* un battement de paupières */
-    persoOs(os, OSP_YEUX, m4mul(tt, m4trans(v3(0, (.965f - AP_COU) * PM_TETE, 0))), v3(0, .965f, 0), v3(PM_TETE, PM_TETE * un, PM_TETE));
+    /* le visage : les yeux (les paupières qui battent), la bouche et les sourcils, selon l'expression (visage.h dessine ce qui les remplace) */
+    Visage vi; visageDe(exprDe(m), &vi);
+    float cl = fmodf(t, 3.7f), un = cl > 3.5f && cl < 3.66f ? .12f : 1, chg = m->exprT < .12f && m->exprVu ? .3f + .7f * m->exprT / .12f : 1;
+    for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f, y = m->pres && vi.yeux[s] ? 0 : un * vi.ouvre * chg, x = y ? 1 : 0;
+        V3 pv = v3(c * m->oeil.x, m->oeil.y, y ? 0 : m->oeil.z - .03f);
+        persoOs(os, OSP_YEUX + s, m4mul(tt, m4trans(vmul(vsub(pv, v3(0, AP_COU, 0)), PM_TETE))), pv, v3(PM_TETE * x, PM_TETE * y, PM_TETE * x));
+        pv = v3(c * .114f, 1.086f, .246f); V3 ou = vmul(vsub(pv, v3(0, AP_COU, 0)), PM_TETE); ou.y += m->sMonte[s]; ou.z += fmaxf(0, -m->sMonte[s]) * .5f;
+        persoOs(os, OSP_SOURCIL + s, m4mul(tt, m4mul(m4trans(ou), m4rotZ(-c * m->sIncl[s]))), pv, e); }
+    { int cache = m->pres && (m->parle > 0 ? boucheOuvre(m) > .25f || vi.bouche : vi.bouche); V3 pv = v3(0, m->bouche.y, cache ? .2f : 0); float x = cache ? 0 : PM_TETE;
+      persoOs(os, OSP_BOUCHE, m4mul(tt, m4trans(vmul(vsub(pv, v3(0, AP_COU, 0)), PM_TETE))), pv, v3(x, x, x)); }
     persoOs(os, OSP_MECHE, m4mul(tt, m4mul(m4trans(v3(0, (.95f - AP_COU) * PM_TETE, -.1f)), m4mul(m4rotX(A * (.1f + .22f * K + .05f * sinf(2 * f)) + .02f * sinf(t * 1.3f)), m4rotZ(A * .07f * sf)))),
             v3(0, .95f, -.1f / PM_TETE), e);
     for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f, x = c * .19f;
-        float a = A * (-(.45f + .35f * K) * sf * c + .1f * K) - .55f * S + sinf(t * 1.9f + s) * .025f * R;       /* le bras : à l'opposé de la jambe du même côté */
-        float d = -(.12f + A * (.22f + 1.15f * K + .2f * fmaxf(0, sf * c)) + .55f * S);                    /* le coude plie vers l'avant */
-        M4 q = m4mul(u, m4mul(m4trans(v3(x, AP_EPAULE - AP_TAILLE_Y, 0)), m4mul(m4rotZ(c * (.07f + .06f * A * K)), m4rotX(a))));
+        M4 q = m4mul(u, m4mul(m4trans(v3(x, AP_EPAULE - AP_TAILLE_Y, 0)), m4mul(m4rotY(c * p.bras[s].y), m4mul(m4rotZ(c * p.bras[s].z), m4rotX(p.bras[s].x)))));
         persoOs(os, OSP_BRAS + s, q, v3(x, AP_EPAULE, 0), v3(1, PM_BRAS, 1));
-        q = m4mul(q, m4mul(m4trans(v3(0, (AP_COUDE - AP_EPAULE) * PM_BRAS, 0)), m4rotX(d)));
+        q = m4mul(q, m4mul(m4trans(v3(0, (AP_COUDE - AP_EPAULE) * PM_BRAS, 0)), m4mul(m4rotZ(c * p.avbras[s]), m4mul(m4rotY(-c * p.avY[s]), m4rotX(p.coude[s])))));
         persoOs(os, OSP_AVBRAS + s, q, v3(x, AP_COUDE, 0), v3(1, PM_BRAS, 1));
-        float hx = c * .09f; M4 j = m4mul(b, m4mul(m4trans(v3(hx, 0, 0)), m4mul(m4rotZ(c * .5f * S), m4rotX(h[s]))));
+        float hx = c * .09f; M4 j = m4mul(b, m4mul(m4trans(v3(hx, 0, 0)), m4mul(m4rotZ(c * p.cuisse[s].z), m4rotX(p.cuisse[s].x))));
         persoOs(os, OSP_CUISSE + s, j, v3(hx, AP_HANCHE, 0), v3(1, PM_JAMBE, 1));
-        j = m4mul(j, m4mul(m4trans(v3(0, -L1, 0)), m4rotX(g[s])));
+        j = m4mul(j, m4mul(m4trans(v3(0, -L1, 0)), m4rotX(p.genou[s])));
         persoOs(os, OSP_MOLLET + s, j, v3(hx, AP_HANCHE + AP_GENOU, 0), v3(1, PM_JAMBE, 1));
-        j = m4mul(j, m4mul(m4trans(v3(0, -L2, 0)), m4rotX(-(h[s] + g[s]) * (A > 0 ? .6f : 1))));
+        j = m4mul(j, m4mul(m4trans(v3(0, -L2, 0)), m4rotX(p.pied[s])));
         persoOs(os, OSP_PIED + s, j, v3(hx, AP_HANCHE + AP_CHEVILLE, 0), v3(1, 1, 1));
     }
+}
+/* la matrice d'un os (de persoPose) : du repère des pièces à celui du personnage */
+static M4 persoOsM4(const float *os, int i) { M4 r = m4id(); for (int l = 0; l < 3; l++) for (int c = 0; c < 4; c++) r.m[c * 4 + l] = os[i * 12 + l * 4 + c]; return r; }
+static void visageDessiner(const PersoM *m, M4 base, const float *os);      /* visage.h */
+/* où en sont le geste, l'expression, le regard : appelé avant de dessiner (dt = 0 : tout de suite à sa place) */
+static void persoVivre(PersoM *m, float dt, int neuf) {
+    if (neuf) { m->gw = 0; m->gesteVu = -1; m->regardA = m->regard; m->exprVu = exprDe(m); m->exprT = 1; }
+    m->gesteT += dt;
+    if (m->geste > 0 && TEMPS >= m->gFin) m->geste = 0;      /* le geste est fini */
+    if (m->geste > 0) { PoseP but; gestePose(m->geste, m->gesteT, &but); poseVers(&m->gp, &but, m->gw < .02f ? 1 : clampf(dt * 16, 0, 1)); }
+    m->gw = clampf(m->gw + (m->geste > 0 ? dt * 7 : -dt * 5), 0, 1);
+    m->gesteVu = m->geste;
+    int ex = exprDe(m); if (ex != m->exprVu) { m->exprVu = ex; m->exprT = 0; } else m->exprT += dt;
+    if (m->parle > 0) m->parle -= dt;
+    m->regardA += (clampf(m->regard, -1.05f, 1.05f) - m->regardA) * clampf(dt * 6, 0, 1); m->regard = 0;      /* (redemandé à chaque image) */
+    Visage v; visageDe(ex, &v); float k = neuf ? 1 : clampf(dt * 14, 0, 1);
+    for (int s = 0; s < 2; s++) { m->sMonte[s] += (v.monte[s] - m->sMonte[s]) * k; m->sIncl[s] += (v.incline[s] - m->sIncl[s]) * k; }
 }
 static int PERSO_ASSIS;            /* le prochain personnage est assis (le héros sur sa monture) */
 static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, float tTemps) {
     PersoM *m = (PersoM *)pm; float e = m->e > 0 ? m->e : 1, dt = TEMPS - m->vu, but = marche != 0;
-    if (m->vu <= 0 || dt < 0 || dt > .5f) { m->pas = but; m->assis = (float)PERSO_ASSIS; dt = 0; }     /* il vient d'apparaître : pas de fondu */
+    int neuf = m->vu <= 0 || dt < 0 || dt > .5f;
+    if (neuf) { m->pas = but; m->assis = (float)PERSO_ASSIS; dt = 0; }     /* il vient d'apparaître : pas de fondu */
     float k = clampf(dt * 9, 0, 1);
     m->pas += (but - m->pas) * k; m->assis += (PERSO_ASSIS - m->assis) * k;
     if (marche != 0) {      /* la course se voit à la vitesse des pas (M.marche : 11 par seconde en marchant, 15 en courant) */
@@ -377,11 +432,15 @@ static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, fl
     }
     if (m->pas < .01f) m->pas = 0;
     m->vu = TEMPS;
-    float os[OSP_N * 12]; persoPose(m, tTemps, os);
+    persoVivre(m, dt, neuf);
     M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e)));
     if (DESSIN_AUTOUR_ON) base = m4mul(DESSIN_AUTOUR, base);
-    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z;
-    dessinerOs(m->loin.vbo && dx * dx + dy * dy + dz * dz > PERSO_LOIN * PERSO_LOIN ? &m->loin : &m->c, base, os, OSP_N, 1, 1, 1, 1);
+    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z; m->pres = !m->loin.vbo || dx * dx + dy * dy + dz * dz <= PERSO_LOIN * PERSO_LOIN;
+    float os[OSP_N * 12]; persoPose(m, tTemps, os);
+    dessinerOs(m->pres ? &m->c : &m->loin, base, os, OSP_N, 1, 1, 1, 1);
+    for (int s = 0; s < 2; s++) m->main[s] = m4point(base, m4point(persoOsM4(os, OSP_AVBRAS + s), v3(s ? -.215f : .215f, .4f, .01f)));
+    m->tete = m4point(base, m4point(persoOsM4(os, OSP_TETE), v3(0, .98f, 0)));
+    if (m->pres) visageDessiner(m, base, os);
     if (!PERSO_ASSIS) dessinerOmbre(v3(p.x, p.y, p.z), 0.33f * e);
 }
 
@@ -396,14 +455,14 @@ static void joueurMaillage(void) {
 static void joueurDessiner(V3 p, float angle, float marche) { joueurMaillage(); dessinerPersoM(&JOUEUR, p, angle, marche, TEMPS); }
 
 /* les autres joueurs (en ligne) : leurs maillages d'après leur « look », les 12 derniers gardés */
-static struct { char cle[600]; PersoM m; unsigned vu; } APM[12];
-static const PersoM *apMaillageDe(const char *cle) {
+static struct { char cle[620]; PersoM m; unsigned vu; } APM[12];
+static PersoM *apMaillageDe(const char *cle) {      /* cle : son apparence, ou « <id>|<apparence> » (deux joueurs habillés pareil ne font pas les mêmes gestes) */
     if (!cle || !cle[0]) return NULL;
     int vieux = 0;
     for (int i = 0; i < 12; i++) { if (APM[i].m.c.vbo && !strcmp(APM[i].cle, cle)) { APM[i].vu = IMAGE_NO; return &APM[i].m; }
         if (APM[i].vu < APM[vieux].vu) vieux = i; }
     persoLiberer(&APM[vieux].m);
-    Look l; lookLire(&l, cle); persoConstruire(&l, &APM[vieux].m);
+    Look l; const char *b = strchr(cle, '|'); lookLire(&l, b ? b + 1 : cle); persoConstruire(&l, &APM[vieux].m);
     snprintf(APM[vieux].cle, sizeof APM[vieux].cle, "%s", cle); APM[vieux].vu = IMAGE_NO;
     return &APM[vieux].m;
 }
