@@ -103,6 +103,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/tactile.h` | Au doigt : les boutons de chaque page du menu, balayer |
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
+| `source/nature.h`, `source/vie_nature.h` | La nature qui vit : vent, herbe, eau, sols, traces de pas, oiseaux, papillons, poissons, nuages, brouillard |
 | `source/sauvages.h`, `source/allures.h`, `source/variantes.h` | Les Animones sauvages visibles, la façon de se déplacer de chaque squelette, les variantes rares |
 | `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
@@ -595,6 +596,20 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
 - **Variantes rares** (`contenu/variantes_rares.json`, `source/variantes.h`) : 1 sauvage sur 60 est Fleurie, Royale, Nocturne, Givrée, Ardente, Feuillue,
   Arlequin, Aventurière ou Bonbon : d'autres couleurs et un accessoire sur la tête, pour les 461 Animones. Gardée quand il évolue, vue par les autres
   joueurs, écrite sur sa fiche. Chance, couleurs et accessoires se règlent dans l'atelier (Tous les fichiers JSON).
+
+### La nature qui vit (demande de steve, 2026-12-22)
+
+- **Vent** : l'herbe, les fleurs et les feuillages se balancent ; ils s'écartent quand le héros, un Animone ou un habitant passe.
+- **Eau** : vaguelettes, écume au bord, éclats du soleil, vrai reflet des décors et des personnages, éclaboussures ; des flaques sur les
+  chemins quand il pleut.
+- **Traces de pas** dans la neige, le sable et la boue (chaussures ou pattes), qui s'effacent toutes seules ; un peu de poussière en courant.
+- **Vie** : des oiseaux posés qui s'envolent quand on approche, des vols dans le ciel, des papillons, des poissons.
+- **Horizon** : nuages et leur ombre, collines au loin, brouillard doux, brume du matin.
+- **Options du joueur** : « Herbe et feuillages » (oui / non), « Détails de la nature » (automatique, élevés, moyens, légers ; en automatique, le
+  jeu allège tout seul s'il passe sous 40 images par seconde) et « Brouillard au loin » (normal, léger, proche, aucun).
+- **Tout se règle** (`contenu/nature3d.json`) : atelier → Nature. Chaque carte peut avoir son vent et son brouillard (Cartes → Réglages
+  de la carte). Les images sont dans Modèles 3D → Textures, les oiseaux, papillons et poissons (`vie-…`) dans Modèles 3D → Décors, où
+  chaque décor a aussi sa case « Souple au vent ».
 
 ### Photos du village, village qui grandit, Animone en liberté (demandes de steve, 2026-12-21)
 

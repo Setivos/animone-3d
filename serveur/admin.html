@@ -288,6 +288,8 @@ main.large { max-width:1400px; }
           <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-batiment"> bâtiment (posé sur 3 x 3 cases avec l'outil Bâtiment de l'atelier)</label></div>
           <div class="m3-l mb-decor"><b>Taille au hasard ±</b><input type="number" id="mb-varier" min="0" max="0.5" step="0.05" style="width:5em">
             <span class="leg">(0,15 = ± 15 %)</span></div>
+          <div class="m3-l mb-decor"><b>Souple au vent</b><input type="number" id="mb-souple" min="0" max="1" step="0.05" placeholder="auto" style="width:5em">
+            <span class="leg">(0 = raide, 1 = très souple ; vide = d'après son nom, atelier → Nature)</span></div>
           <div class="m3-l"><b>Modèle Blender</b><span id="mb-glb" class="leg">aucun</span>
             <button class="b gris petit" id="mb-glb-importer">Importer un .glb</button><button class="b gris petit" id="mb-glb-enlever">Enlever le .glb</button>
             <button class="b gris petit" id="mb-blender">Télécharger pour Blender (.glb)</button><button class="b gris petit" id="mb-blender-tous">… et toutes ses variantes</button>

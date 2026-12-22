@@ -362,20 +362,23 @@ static void mondeMaj(float dt) {
     if (ETAT == E_MONDE) sauvagesMaj(dt);      /* les Animones sauvages de la carte ; en toucher un lance le combat (sauvages.h) */
 }
 
+static void natureMaj(void); static void natureMiroir(M4 vue, M4 proj, V3 oeil, const Ambiance *a); static void natureDessiner3D(void); static void natureDessinerApres(void);   /* vie_nature.h */
 static void gestesMaj(void);   /* gestes.h */
 static void mondeDessiner3D(void) {
     gestesMaj();
     V3 cible, oeil = cameraOeil(&cible);
-    Ambiance *a = &C.amb;
+    Ambiance am = C.amb, *a = &am; natureBrume(a);      /* le brouillard au loin (nature.h) */
+    natureMaj();
     { Mon *q = P.n && EC.suiv && suiveurVisible() && nuitFacteur() > 0 ? &P.equipe[vieSuiveur()] : NULL;      /* le soir, un Animone Flamme, Étincelle ou Lumière qui suit éclaire un peu */
       int fl = q && aLeType(q, "flamme"), et = q && (aLeType(q, "etincelle") || aLeType(q, "lumiere"));
       LUM_SUIV = M.suiv; LUM_SUIVF = fl || et ? EC.suivF * nuitFacteur() * (fl ? lumVacille(3, 1) : 1) : 0; LUM_SUIVC = fl ? v3(1, .66f, .36f) : v3(1, .93f, .62f); }
     eclairagePreparer(v3(M.x, M.y, M.z), a->soleil, 0);      /* les ombres et les lumières (eclairage.h) */
-    ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());
     M4 proj = m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
+    natureMiroir(vue, proj, oeil, a);              /* le reflet dans l'eau, avant l'image */
+    ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());
     lampePoser(v3(M.x, M.y + 1.7f, M.z));          /* l'Animone qui éclaire les grottes */
-    scene3D(vue, proj, oeil, a);
-    dessinerCarte();
+    natureScene(); scene3D(vue, proj, oeil, a);
+    natureCiel(); dessinerCarte(); natureDessiner3D();
     if ((M.monture || M.surf) && M.montureQui >= 0 && M.montureQui < P.n) {     /* sur le dos d'un Animone : lui dessous, le joueur assis dessus */
         Espece *e = espece(P.equipe[M.montureQui].esp); float k = (M.surf ? 1.25f : 1.f) * e->echelle;
         float y = M.surf ? -.18f + sinf(TEMPS * 2.2f) * .04f : M.y;
@@ -400,7 +403,7 @@ static void mondeDessiner3D(void) {
         dessinerMon(&P.equipe[t], e, m4mul(m4trans(s), m4mul(m4rotY(M.suivAngle), m4mul(al, m4echelle(v3(k, k, k))))), &M.suivLect, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
         if (!nage) dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f * (1 - clampf(haut, 0, 1) * .3f));
     }
-    dessinerEau();
+    dessinerEau(); natureDessinerApres();
     pecheDessiner3D();
     halosDessiner(v3(M.x, M.y, M.z));      /* les halos des lampes, les lucioles */
     dessinerMeteo();

@@ -272,6 +272,7 @@ def maj_installer(force=False):
 # (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
+                 'contenu/nature3d.json': (None, None),
                  'contenu/saisons3d.json': ('saisons', 'id'),
                  'contenu/eclairage.json': (None, None)}
 
@@ -1633,6 +1634,9 @@ def decor_ecrire(d):
         v = round(_nombre(d.get('varier'), 0, 0.5, 0), 3)
         if v:
             n['varier'] = v
+        v = d.get('souple', x.get('souple'))            # plie au vent (0 à 1) ; vide : d'après son nom (nature3d.json)
+        if v not in (None, ''):
+            n['souple'] = round(_nombre(v, 0, 1, 0), 2)
         n['formes'] = formes
         var = variantes_propres(d.get('variantes'), 'decors3d', nom.replace('@', '-'), False)
         if var:
@@ -1658,6 +1662,8 @@ def decor_nouveau(d):
             for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable', 'relier', 'batiment'):
                 if base.get(k):
                     x[k] = base[k]
+            if 'souple' in base:
+                x['souple'] = base['souple']
         x['formes'] = meuble_formes_propres(json.loads(json.dumps(base['formes'])) if base else
                                             [{'forme': 'sphere', 'pos': [0, 0.25, 0], 'taille': [0.3, 0.25, 0.3], 'couleur': '#5aa83c'}])
         f['decors'].append(x)

@@ -34,6 +34,7 @@ const OU_QUOI = [
   ['Changer la forme 3D d\'un Animone, d\'un meuble, d\'un décor, du héros', 'modeles', 'Page d\'admin → Modèles 3D (aperçu en direct, peinture, Blender).'],
   ['Dessiner une carte : sol, hauteurs, décors, habitants, passages, rencontres', 'cartes', 'Monde et aventure → Cartes (vue 3D ou de dessus).'],
   ['L\'apparence des habitants et des dresseurs', 'habitants', 'Monde et aventure → Habitants.'],
+  ['Le vent, l\'herbe, l\'eau, les traces de pas, les oiseaux, les nuages, le brouillard', 'nature', 'Monde et aventure → 🍃 Nature (et « Vent », « Brouillard » dans les réglages de chaque carte).'],
   ['Placer les cartes sur la carte du monde, les régions, le voyage rapide', 'monde', 'Monde et aventure → Carte du monde (glisser les zones).'],
   ['Écrire une quête, voir qui la donne et qui pose ses drapeaux', 'schema', 'Monde et aventure → Schéma des quêtes (et Quêtes pour la fiche complète).'],
   ['Régler un nouvel Animone ou un dresseur trop fort', 'equilibre', 'Animones et combats → Équilibre (simulateur de combats et bilan).'],
