@@ -328,14 +328,14 @@
    {"forme": "sphere", "pos": [0.2409, 0.22, -0.276], "taille": [0.07, 0.045, 0.07], "couleur": "#f08cb4", "seg": 6, "lat": 3}
   ]},
   {"nom": "tournesols", "titre": "Tournesols", "tourner": true, "varier": 0.15, "seulJSON": true, "formes": [
-   {"forme": "cylindre", "pos": [-0.1402, 0.5, 0.2602], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 4},
-   {"forme": "sphere", "pos": [-0.1402, 1.02, 0.2902], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 8, "lat": 3},
+   {"forme": "cylindre", "pos": [-0.1402, 0.5, 0.2602], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 3},
+   {"forme": "sphere", "pos": [-0.1402, 1.02, 0.2902], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 7, "lat": 3},
    {"forme": "sphere", "pos": [-0.1402, 1.02, 0.3302], "taille": [0.09, 0.09, 0.03], "rot": [20, 0, 0], "couleur": "#6a3a1a", "seg": 5, "lat": 2},
-   {"forme": "cylindre", "pos": [0.2533, 0.5, 0.1674], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 4},
-   {"forme": "sphere", "pos": [0.2533, 1.02, 0.1974], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 8, "lat": 3},
+   {"forme": "cylindre", "pos": [0.2533, 0.5, 0.1674], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 3},
+   {"forme": "sphere", "pos": [0.2533, 1.02, 0.1974], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 7, "lat": 3},
    {"forme": "sphere", "pos": [0.2533, 1.02, 0.2374], "taille": [0.09, 0.09, 0.03], "rot": [20, 0, 0], "couleur": "#6a3a1a", "seg": 5, "lat": 2},
-   {"forme": "cylindre", "pos": [0.1276, 0.5, 0.2173], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 4},
-   {"forme": "sphere", "pos": [0.1276, 1.02, 0.2473], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 8, "lat": 3},
+   {"forme": "cylindre", "pos": [0.1276, 0.5, 0.2173], "taille": [0.03, 1, 0.03], "couleur": "#4f8f2f", "seg": 3},
+   {"forme": "sphere", "pos": [0.1276, 1.02, 0.2473], "taille": [0.2, 0.2, 0.05], "rot": [20, 0, 0], "couleur": "#f7c62a", "seg": 7, "lat": 3},
    {"forme": "sphere", "pos": [0.1276, 1.02, 0.2873], "taille": [0.09, 0.09, 0.03], "rot": [20, 0, 0], "couleur": "#6a3a1a", "seg": 5, "lat": 2}
   ]},
   {"nom": "lotus", "titre": "Lotus", "surleau": true, "formes": [
