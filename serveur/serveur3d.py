@@ -272,6 +272,7 @@ def maj_installer(force=False):
 # (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
+                 'contenu/saisons3d.json': ('saisons', 'id'),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None)}
 
 
@@ -955,6 +956,9 @@ def textures_liste():
         noter(x.get('formes'), 'décor %s' % x.get('nom'))
     for x in _lj('apparence3d.json', {}).get('pieces', []):
         noter(x.get('formes'), 'pièce %s' % x.get('id'))
+    for x in (_lj('saisons3d.json', {}) or {}).get('saisons', []):           # (sol, neige, parterre : « texture », « tasTexture »)
+        p = [q for q in (x.get('sol'), x.get('neige'), x.get('parterre')) if isinstance(q, dict)]
+        noter([{'texture': q.get(k)} for q in p for k in ('texture', 'tasTexture')], 'saison %s' % x.get('id'))
     for i in _lj('animones/liste.json', []):
         noter(_lj('animones/%s.json' % i, {}).get('modele'), 'Animone %s' % i)
     return {'textures': sorted(l.values(), key=lambda e: e['nom'])}
@@ -2395,6 +2399,22 @@ def contenu_verifier():
         for o in _liste_objets(b.get('objets')):
             if o not in objets:
                 souci(1, "Boutiques (%s badge(s)) : « %s » n'est pas un objet." % (b.get('badges'), o), 'boutiques')
+    decors = {x.get('nom') for x in (_lj('decors3d.json', {}) or {}).get('decors', [])}
+    for x in (_lj('saisons3d.json', {}) or {}).get('saisons', []):              # le décor de saison (saisons3d.h)
+        nom = x.get('nom', x.get('id'))
+        for c in ('du', 'au'):
+            if not re.fullmatch(r'(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])', str(x.get(c, ''))):
+                souci(1, "Décor de saison « %s » : la date « %s » n'est pas valide (mois-jour)." % (nom, x.get(c, '')), 'saisons')
+        for m in ('sol', 'neige', 'parterre'):
+            for k in ('texture', 'tasTexture'):
+                t = (x.get(m) or {}).get(k)
+                if t and not os.path.exists(os.path.join(RACINE, 'textures', '%s.png' % t)):
+                    souci(0, "Décor de saison « %s » : la texture « %s » n'existe pas." % (nom, t), 'saisons')
+        for d in x.get('decors') or []:
+            if not os.path.exists(os.path.join(RACINE, 'cartes', '%s.json' % d.get('carte'))):
+                souci(0, "Décor de saison « %s » : la carte « %s » n'existe pas." % (nom, d.get('carte')), 'saisons')
+            if d.get('type') not in decors:
+                souci(0, "Décor de saison « %s » : le décor « %s » n'est pas dans Modèles 3D → Décors." % (nom, d.get('type')), 'saisons')
     return sorted(s, key=lambda x: -x['grave'])
 
 

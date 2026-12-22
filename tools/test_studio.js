@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const champs = {}, $ = id => champs[id] = champs[id] || {value: '', classList: {toggle() {}}};
-const ctx = vm.createContext({console, $, esc: s => s, agir() {}, api() {}, toast() {}, Image: class {} /* les textures ne se chargent pas sans navigateur */, document: {querySelectorAll: () => []}});
+const ctx = vm.createContext({console, $, esc: s => s, agir() {}, api() {}, toast() {}, document: {querySelectorAll: () => []}, Image: class {}});
 const lire = f => fs.readFileSync(path.join(__dirname, '..', 'serveur', f), 'utf8');
 vm.runInContext(['formes3d.js', 'studio3d_idees.js', 'studio3d.js'].map(lire).join('\n;') + '\n;globalThis.S = {ST, ST_AMB, ST_SORTES, ST_CIBLES, ST_STYLES, stPrompt, stNegatif, stInventer, stIdLibre, stLireRecette, stBornes, formesTriangles};', ctx);
 const S = ctx.S, d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); let erreurs = 0;

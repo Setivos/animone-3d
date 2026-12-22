@@ -94,6 +94,15 @@ def main():
         ici = {'meubles': [{'sorte': 'lit', 'nom': 'Mon lit', 'formes': vieux}]}; change = {'meubles': [{'sorte': 'lit', 'formes': [dict(vieux[0], lum=1)]}]}
         verif(s3.redessiner_modeles(ici, neuf, 'meubles', 'sorte') == 1 and ici['meubles'][0]['nom'] == 'Mon lit' and ici['meubles'][0]['formes'][0]['forme'] == 'sphere'
               and s3.redessiner_modeles(change, neuf, 'meubles', 'sorte') == 0, 'une Release redessine un meuble gardé sur le NAS seulement si personne ne l\'a changé')
+        # le décor de saison : lu, changé, vérifié ; ses textures sont dans la page Textures
+        l = api('atelier/lire', {'chemin': 'saisons3d.json'}); S = l['donnees']['saisons']
+        verif({'noel', 'hiver', 'printemps', 'ete', 'automne'} <= {x['id'] for x in S}, 'Décor de saison : %d saisons' % len(S))
+        tx = {t['nom']: t for t in api('textures')['textures']}
+        verif('saison automne' in tx['feuilles-mortes']['utilise'] and tx['neige-douce']['chemin'], 'Décor de saison : textures connues de la page Textures')
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons'], 'Décor de saison : aucun souci dans le dépôt')
+        S[0]['du'] = '13-40'; S[0].setdefault('parterre', {})['texture'] = 'texture-fantome'; S[0]['decors'] = [{'carte': 'carte-fantome', 'x': 1, 'y': 1, 'type': 'decor-fantome'}]
+        api('atelier/ecrire', {'chemin': 'saisons3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons']) == 4, 'Vérifier : date, texture, carte et décor de saison inconnus')
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
@@ -143,7 +152,7 @@ def main():
                 api('atelier/import2d/creer', {'texte': t, 'nom': 'Lea', 'nouveau_code': '1234'}); verif(False, 'import 2D refusé : ' + quoi)
             except urllib.error.HTTPError:
                 verif(True, 'import 2D refusé : ' + quoi)
-        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'interieurs.js'):
+        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'saisons.js', 'interieurs.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

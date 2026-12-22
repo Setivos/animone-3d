@@ -48,6 +48,7 @@ const OU_QUOI = [
   ['Revenir à une ancienne version d\'un fichier', 'historique', 'Avancé → Historique des fichiers (ou le bouton « Versions » de chaque page).'],
   ['Les parties des joueurs, leur envoyer une lettre', 'parties', 'Joueurs → 👪 Parties.'],
   ['Lancer une météo ou un événement en direct', 'mj', 'Joueurs → 🎲 Maître du jeu.'],
+  ['La neige, les feuilles mortes, les guirlandes : dates, couleurs, textures', 'saisons', 'Images et sons → 🍂 Décor de saison (une seule carte : Cartes → Réglages).'],
   ['Cacher un trésor avec un QR code', 'tresors', 'Joueurs → 🗝 Codes trésor.'],
   ['Le jeu a planté ? Est-il fluide ?', 'sante', 'Joueurs → 🩺 Santé du jeu.'],
   ['Mettre à jour le jeu (Switch, téléphone) et le serveur', 'maj', 'Page d\'admin → Mises à jour.'],

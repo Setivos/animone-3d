@@ -481,7 +481,8 @@ static void facadesDessiner(void) {
         if (strcmp(ty, C.fac[k].type) || !C.fac[k].m.n) {        /* une nouvelle façade : on refait la maison */
             liberer(&C.fac[k].m); Constr c = {0}; lumOublier(k + 1); animesVider(k + 1); ANIM_MODE = 1; ANIM_LOT = (short)(k + 1); lumDebut(ty, v3(C.fac[k].x + .5f, 0, C.fac[k].y + .5f), 1, k + 1); EG.refaits++;
             if (!strcmp(ty, "maison") || !strcmp(ty, "maison-verte")) maison(&c, ty, C.fac[k].x, C.fac[k].y); else batiment(&c, ty, C.fac[k].x, C.fac[k].y);
-            lumFin(); ANIM_MODE = 0; ANIM_LOT = 0; C.fac[k].m = envoyer(&c); snprintf(C.fac[k].type, sizeof C.fac[k].type, "%s", ty); }
+            lumFin(); saisonBatiment(&c, 0, ty, C.fac[k].x, C.fac[k].y, k + 1); ANIM_MODE = 0; ANIM_LOT = 0;
+            C.fac[k].m = envoyer(&c); snprintf(C.fac[k].type, sizeof C.fac[k].type, "%s", ty); }
         V3 o = v3(C.fac[k].x + .5f, 0, C.fac[k].y + .5f);
         if (boiteVisible(vadd(o, v3(-1.6f, -1, -1.6f)), vadd(o, v3(1.6f, 5, 1.6f)))) dessinerM(&C.fac[k].m, m4id());
     }

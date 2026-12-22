@@ -1,0 +1,421 @@
+{
+ "_aide": "Le décor selon la saison (atelier → Décor de saison ; source/saisons3d.h). L'ordre compte : chaque morceau (sol, neige, feuillage, parterre, guirlandes, particules) vient de la première saison ouverte qui le donne, donc une fête placée avant l'hiver garde la neige de l'hiver. du / au : MM-JJ ; etat : auto (ses dates), ouverte, fermee ; regions et ambiances : les cartes habillées (vide : toutes). Textures : contenu/textures/ (Modèles 3D → Textures).",
+ "saisons": [
+  {
+   "id": "lanternes",
+   "nom": "Nuit des Lanternes",
+   "du": "10-10",
+   "au": "11-10",
+   "etat": "auto",
+   "regions": [],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer",
+    "marais",
+    "mer"
+   ],
+   "guirlandes": {
+    "forme": "lampions",
+    "couleurs": [
+     "#ff9a3c",
+     "#ffb84a",
+     "#b57bea",
+     "#ff7a4a"
+    ],
+    "toits": true,
+    "sapins": 0,
+    "couronnes": false,
+    "fils": true,
+    "clignote": true
+   },
+   "decors": [
+    {
+     "carte": "bourg-trefle",
+     "x": 12,
+     "y": 4,
+     "type": "citrouille-lanterne"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 16,
+     "y": 4,
+     "type": "citrouille-lanterne"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 7,
+     "y": 4,
+     "type": "citrouille-lanterne"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 16,
+     "y": 12,
+     "type": "citrouille-lanterne"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 7,
+     "y": 15,
+     "type": "citrouille"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 18,
+     "y": 8,
+     "type": "tas-de-feuilles"
+    }
+   ]
+  },
+  {
+   "id": "noel",
+   "nom": "Noël",
+   "du": "12-01",
+   "au": "01-06",
+   "etat": "auto",
+   "regions": [],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer",
+    "neige",
+    "mer"
+   ],
+   "guirlandes": {
+    "forme": "ampoules",
+    "couleurs": [
+     "#ff6b5e",
+     "#ffd84a",
+     "#7be07a",
+     "#6fc3ff",
+     "#ffa3d6"
+    ],
+    "toits": true,
+    "sapins": 0.3,
+    "couronnes": true,
+    "fils": true,
+    "clignote": true
+   },
+   "decors": [
+    {
+     "carte": "bourg-trefle",
+     "x": 17,
+     "y": 8,
+     "type": "sapin-de-noel"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 7,
+     "y": 4,
+     "type": "bonhomme-de-neige"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 18,
+     "y": 9,
+     "type": "cadeaux"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 3,
+     "y": 12,
+     "type": "bonhomme-de-neige"
+    }
+   ]
+  },
+  {
+   "id": "hiver",
+   "nom": "Hiver",
+   "du": "12-01",
+   "au": "02-28",
+   "etat": "auto",
+   "regions": [
+    1,
+    2
+   ],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer"
+   ],
+   "sol": {
+    "couleur": "#e6edf8",
+    "force": 0.96,
+    "chemins": 0.42,
+    "texture": "neige-douce",
+    "rep": 0.35
+   },
+   "neige": {
+    "couleur": "#ffffff",
+    "texture": "neige-douce",
+    "toits": 1,
+    "arbres": 0.92,
+    "epaisseur": 0.09
+   },
+   "feuillage": {
+    "couleurs": [
+     "#7fa58a",
+     "#8fae8c",
+     "#739a86"
+    ],
+    "herbes": [
+     "#c9dcd6",
+     "#dbe8e4"
+    ],
+    "force": 0.75,
+    "part": 1,
+    "fleuris": true,
+    "sauf": [
+     "sapin",
+     "algues",
+     "roseaux",
+     "nenuphar",
+     "lotus"
+    ]
+   },
+   "parterre": {
+    "texture": "",
+    "couleur": "#ffffff",
+    "densite": 0,
+    "arbres": false,
+    "tas": 0.05,
+    "tasTexture": "neige-douce",
+    "tasCouleur": "#ffffff",
+    "fleurs": 0,
+    "fleursCouleurs": []
+   },
+   "decors": []
+  },
+  {
+   "id": "printemps",
+   "nom": "Printemps",
+   "du": "03-01",
+   "au": "05-31",
+   "etat": "auto",
+   "regions": [
+    1,
+    2
+   ],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer"
+   ],
+   "sol": {
+    "couleur": "#93dd62",
+    "force": 0.35,
+    "chemins": 0,
+    "texture": "",
+    "rep": 0.5
+   },
+   "feuillage": {
+    "couleurs": [
+     "#ffb8d2",
+     "#ffd0e0",
+     "#fff0f4",
+     "#f7a3c6"
+    ],
+    "herbes": [
+     "#7fd052",
+     "#93dc62"
+    ],
+    "force": 0.92,
+    "part": 0.34,
+    "fleuris": false,
+    "sauf": [
+     "sapin",
+     "haie",
+     "buisson",
+     "palmier",
+     "bambou",
+     "cactus",
+     "arbre-tropical",
+     "algues",
+     "roseaux",
+     "nenuphar",
+     "lotus",
+     "souche"
+    ]
+   },
+   "parterre": {
+    "texture": "petales",
+    "couleur": "#ffffff",
+    "densite": 0.2,
+    "arbres": true,
+    "tas": 0,
+    "tasTexture": "",
+    "tasCouleur": "#ffffff",
+    "fleurs": 0.13,
+    "fleursCouleurs": [
+     "#ffb0cc",
+     "#fff6ee",
+     "#c9a6ff",
+     "#ffd86b",
+     "#8fc6ff"
+    ]
+   },
+   "particules": {
+    "sorte": "petales",
+    "couleurs": [
+     "#ffc4d8",
+     "#ffe0ea",
+     "#ffb0cc"
+    ],
+    "nombre": 32
+   },
+   "decors": []
+  },
+  {
+   "id": "ete",
+   "nom": "Été",
+   "du": "06-01",
+   "au": "08-31",
+   "etat": "auto",
+   "regions": [
+    1,
+    2
+   ],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer"
+   ],
+   "sol": {
+    "couleur": "#a9d352",
+    "force": 0.3,
+    "chemins": 0,
+    "texture": "",
+    "rep": 0.5
+   },
+   "feuillage": {
+    "couleurs": [
+     "#4fae3e",
+     "#5dba48",
+     "#48a046"
+    ],
+    "herbes": [
+     "#b5cf4e",
+     "#cfd860"
+    ],
+    "force": 0.7,
+    "part": 1,
+    "fleuris": false,
+    "sauf": [
+     "sapin",
+     "palmier",
+     "bambou",
+     "cactus",
+     "arbre-tropical",
+     "algues",
+     "roseaux",
+     "nenuphar",
+     "lotus"
+    ]
+   },
+   "parterre": {
+    "texture": "paquerettes",
+    "couleur": "#ffffff",
+    "densite": 0.12,
+    "arbres": false,
+    "tas": 0,
+    "tasTexture": "",
+    "tasCouleur": "#ffffff",
+    "fleurs": 0.05,
+    "fleursCouleurs": [
+     "#ff7a5a",
+     "#ffd04a",
+     "#ffffff"
+    ]
+   },
+   "guirlandes": {
+    "forme": "fanions",
+    "couleurs": [
+     "#ff8a7a",
+     "#ffd86b",
+     "#8fd6c0",
+     "#8fc6ff",
+     "#fff6ee"
+    ],
+    "toits": true,
+    "sapins": 0,
+    "couronnes": false,
+    "fils": true,
+    "clignote": false
+   },
+   "decors": []
+  },
+  {
+   "id": "automne",
+   "nom": "Automne",
+   "du": "09-01",
+   "au": "11-30",
+   "etat": "auto",
+   "regions": [
+    1,
+    2
+   ],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer"
+   ],
+   "sol": {
+    "couleur": "#c9b04e",
+    "force": 0.38,
+    "chemins": 0,
+    "texture": "",
+    "rep": 0.5
+   },
+   "feuillage": {
+    "couleurs": [
+     "#e8893a",
+     "#d9603a",
+     "#f0b442",
+     "#c9783a",
+     "#e2a03e"
+    ],
+    "herbes": [
+     "#d8b050",
+     "#c99a48"
+    ],
+    "force": 0.95,
+    "part": 1,
+    "fleuris": true,
+    "sauf": [
+     "sapin",
+     "palmier",
+     "bambou",
+     "cactus",
+     "arbre-tropical",
+     "algues",
+     "roseaux",
+     "nenuphar",
+     "lotus"
+    ]
+   },
+   "parterre": {
+    "texture": "feuilles-mortes",
+    "couleur": "#ffffff",
+    "densite": 0.3,
+    "arbres": true,
+    "tas": 0.1,
+    "tasTexture": "feuilles-tas",
+    "tasCouleur": "#ffffff",
+    "fleurs": 0,
+    "fleursCouleurs": []
+   },
+   "particules": {
+    "sorte": "feuilles",
+    "couleurs": [
+     "#e8893a",
+     "#d9603a",
+     "#f0b442",
+     "#c98a3c"
+    ],
+    "nombre": 36
+   },
+   "decors": []
+  }
+ ]
+}

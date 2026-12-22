@@ -330,7 +330,13 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `source/anime3d.h` : champs d'une forme `anim` (ouvre, coulisse, tourne, balance, heures, minutes, flamme, fumee, etincelles), `pivot`, `axe`, `angle`, `vitesse`, `rayon`. Un nouveau mouvement s'ajoute dans `AN_NOMS`,
   `ANIMS` (serveur3d.py), `MB_ANIMS` (meubles3d.js) et `animPoint` (formes3d.js, l'aperçu). `role: "toit"` sur chaque forme du toit, `guirlande` d'un bâtiment = ses bords de toit `[x1,y1,z1,x2,y2,z2]` (neige et guirlandes des saisons).
   `source/interieurs.h` + `contenu/interieurs3d.json` : sols, tapis, murs, fenêtres (`murPoser`), enseignes (`enseigneDe`, pareil dans carte3d.js : garder pareils) ; atelier → Intérieurs (`interieurs.js`, `CHAMPS_INTERIEURS`).
-  Regarder un modèle : `ANIMONE3D_MODELES` / `ANIMONE3D_VOIR` (README). Étape 95.
+  Regarder un modèle : `ANIMONE3D_MODELES` / `ANIMONE3D_VOIR` (README). Étape 96.
+  Petits détails des bâtiments (moins de 20 cm) : `DETAILS` (decors.h) les range dans `C.details`, dessinés à moins de `DETAIL_LOIN` m.
+- Décor de saison (steve, 2026-12-22) : `contenu/saisons3d.json` (liste par priorité : chaque morceau — sol, neige, feuillage, parterre, guirlandes, particules — vient de la première saison
+  ouverte qui le donne) et `source/saisons3d.h` (inclus par carte.h après decors.h) : tout se fait sur les triangles déjà construits, à la lecture de la carte (`saisonDecor`, `saisonBatiment`,
+  `saisonTerrain`), aucun modèle n'est changé. `saisonNeigeAu(x, y)` = il y a de la neige sur la case. Fiche d'un bâtiment : `"guirlande": [x1, y, z1, x2, z2]` (ou une liste) = où l'accrocher, sinon le bord
+  du toit est cherché. Carte : `"saison"` (« non » ou un id) ; un décor de la carte avec `"saison"` n'est là que pendant elle. Option `SAISON_OPT` / `OPT_SAISON`. Dort pendant les tests sauf `SD.force`.
+  Atelier : `serveur/atelier3d/saisons.js` (`SAI` refait les mêmes calculs pour carte3d.js : **garder les deux pareils** ; la page `PAGES.saisons`). Étape 95 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

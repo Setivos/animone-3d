@@ -166,8 +166,10 @@ static void construireArene(void) {
         const char *d = sol == 'f' ? (i % 3 ? "sapin" : "champignon-geant") : sol == 'g' ? (i & 1 ? "stalagmite" : "cristaux") : sol == 'n' ? "sapin-enneige"
                       : sol == 'd' ? (i % 3 ? "cactus" : "rocher") : sol == 'v' ? (i & 1 ? "rocher-fumant" : "rocher-noir") : sol == 'M' ? (i & 1 ? "arbre-mort" : "roseaux")
                       : sol == ':' ? "palmier" : sol == 'F' ? "colonne" : sol == 'k' ? (i % 3 ? "arbre-mort" : "rocher") : (i % 3 == 0 ? "sapin" : i % 5 == 1 ? "arbre-fleuri" : "arbre");
+        int n0 = c.n;
         if (!strcmp(d, "sapin")) decorSapin(&c, p, i, 9); else if (!strcmp(d, "arbre")) decorArbre(&c, p, i, 9, 0); else if (!strcmp(d, "arbre-fleuri")) decorArbre(&c, p, i, 9, 1);
         else if (!decorNom(&c, d, p, i, 9, 1)) decorRepli(&c, p, i, 9, 1);
+        saisonDecor(&c, n0, d, p, i, 9, 1);      /* le décor de la saison, comme sur la carte */
     }
     if (sol == ':') for (int i = 0; i < 48; i++) {   /* la mer : de l'eau au loin */
         float a0 = 2 * PI * i / 48, a1 = 2 * PI * (i + 1) / 48;
