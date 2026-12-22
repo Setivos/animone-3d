@@ -8,7 +8,7 @@ six modèles prêts à porter (« modeles » : une apparence complète, au forma
 Repère des pièces (celui de l'admin → Personnages 3D) : pieds à 0, hanches à 32 cm, épaules à 66, cou à 74, tête autour de 98 ; une forme
 « jambe » part de la hanche. Le jeu plie tout seul les coudes, les genoux et les chevilles et ajuste les proportions (persoPose, apparence.h).
 """
-import json, math, os, sys
+import hashlib, json, math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from detail3d import Boule, norme, plus, orienter
@@ -19,8 +19,9 @@ ENCRE, BLANC, CREME, CUIR, OR, GRIS = '#2a2038', '#ffffff', '#f6efe2', '#8a5a34'
 TETE = Boule((0, .98, 0), (.297, .29, .285), 'tete')                   # la surface de la tête (pour y poser la figure)
 CRANE = Boule((0, 1.0, -.02), (.322, .3, .315), 'tete')                # la surface des cheveux
 
-LAME = [[-1, .25], [-.85, .62], [-.5, .95], [-.1, 1], [.35, .8], [.75, .4], [1, 0]]
+LAME = [[-1, .3], [-.8, .7], [-.4, .98], [.1, .95], [.6, .58], [1, 0]]
 GALET = [[-1, 0], [-.92, .4], [-.7, .72], [-.35, .94], [0, 1], [.35, .94], [.7, .72], [.92, .4], [1, 0]]
+PASTILLE = [[-1, 1], [.35, .95], [.5, 0]]
 TUBE = [[-1, .55], [-.9, .85], [-.7, 1], [.7, 1], [.9, .85], [1, .55]]
 
 
@@ -66,7 +67,8 @@ class Piece:
     def disque(self, E, u, v, r, c, h=.004, mir=True, dx=0, dy=0, seg=12, tourne=0):
         """un rond plat posé sur la figure"""
         p, n = E.point(u, v); p = plus((p[0] + dx, p[1] + dy, p[2]), n, h); r = r if isinstance(r, tuple) else (r, r)
-        return self.boule(p, (r[0], r[1], .008), c, orienter(n, tourne), mir, seg=seg, lat=4)
+        t = math.radians(tourne); u = norme(croix((0, 1, 0), n)); v = croix(n, u); h = [v[i] * math.cos(t) - u[i] * math.sin(t) for i in range(3)]
+        return self.tour(p, (r[0], .008, r[1]), c, PASTILLE, axes(n, h), mir, {12: 18, 10: 14, 8: 10}.get(seg, seg))
     def bandeau(self, y, r, h, c, rz=None, seg=14, profil=None): return self.tour((0, y, 0), (r, h / 2, rz or r), c, profil or [[-1, .97], [-.5, 1], [.5, 1], [1, .97]], seg=seg)
     def bouton(self, x, y, z, c, r=.012, mir=False): return self.boule((x, y, z), (r, r, r * .6), c, mir=mir, seg=7, lat=4)
     def etoile(self, p, r, c, ep=.012): return [self.lame(p, (math.sin(a), math.cos(a), 0), r, r * .36, c, ep=ep, seg=5, profil=[[-1, 1], [1, 0]]) for a in [k * math.tau / 5 for k in range(5)]] and self
@@ -204,7 +206,7 @@ def _(p):
     p.bandeau(.335, .2, .05, TS, .176); manches(p, T, 1.26); p.tour((0, .725, -.012), (.125, .034, .12), TS, [[-1, 1], [0, 1.08], [1, .9]], seg=16); p.boite((.083, .5, .165), (.006, .15, .006), OR, [0, 20, 0], True)
     p.boite((.128, .435, .142), (.034, .026, .008), TS, [0, 38, 0], True); p.bouton(.13, .45, .155, OR, .009, True); p.etoile((0, .55, -.186), .062, OR, .01); p.bras = True; p.boite((.26, .615, 0), (.006, .026, .026), BLANC, [0, 0, -6]); p.boule((.267, .615, 0), (.005, .015, .015), '#3fa37a', seg=7, lat=4); p.bras = None
     p.boite((0, .53, .192), (.05, .008, .004), T); p.boite((0, .5, .192), (.05, .008, .004), T)
-@piece('robe-patineuse', 'haut', 'Robe patineuse')
+@piece('robe-patineuse', 'haut', 'Robe patineuse', couvre=.2)
 def _(p):
     buste(p, T, 1.06); p.tour((0, .285, 0), (.29, .13, .275), T, [[-1, 1], [-.9, 1.01], [-.2, .84], [.45, .69], [1, .6]], seg=22); p.tour((0, .164, 0), (.296, .017, .281), BLANC, [[-1, 1], [0, 1.02], [1, .99]], seg=22)
     [p.lame(autour(a, .165, .41, .15), (math.sin(math.radians(a)) * .52, -1, math.cos(math.radians(a)) * .5), .25, .026, TS, autour(a, 1, .3), .012, seg=5) for a in range(15, 375, 30)]
@@ -301,9 +303,9 @@ def _(p):
     A = [(math.sin(a) * .35, 1.02 + math.cos(a) * .322, .045) for a in [math.radians(-98 + 14 * i) for i in range(15)]]; [p.fuseau(A[i], A[i + 1], .02, .02, T, seg=6, plat=.7, bouts=i in (0, 13)) for i in range(14)]
     for a, r, c in ((-52, .05, BLANC), (-28, .066, T), (0, .052, BLANC)): t = math.radians(a); n = norme((-math.sin(t) * -1, math.cos(t), .5)); p.fleur((math.sin(t) * .345, 1.02 + math.cos(t) * .315, .075), r, c, n=n)
     [p.lame((math.sin(math.radians(a)) * .34, 1.02 + math.cos(math.radians(a)) * .31, .06), (d, .5, .2), .075, .028, '#5fae52', ep=.012, seg=6) for a, d in ((-66, -1), (-40, .3), (-13, .6), (12, 1))]
-@piece('casquette-envers', 'chapeau', 'Casquette à l\'envers')
-def _(p): p.tour((0, 1.165, -.02), (.33, .165, .318), T, [[-1, 1], [-.6, .995], [-.1, .9], [.4, .7], [.8, .38], [1, 0]], [-8, 0, 0], seg=18); p.tour((0, 1.02, -.02), (.336, .016, .324), TS, [[-1, 1], [1, 1]], [-8, 0, 0], seg=18); p.boule((0, 1.005, -.33), (.19, .014, .15), TS, [-14, 0, 0], seg=14, lat=5); p.boule((0, 1.335, -.045), .02, TS, seg=7, lat=4); p.boule((0, 1.09, .275), (.085, .04, .03), PEAU, [-14, 0, 0], seg=12, lat=6); p.boite((0, 1.055, .302), (.085, .009, .008), OR, [-8, 0, 0]); [p.fuseau((0, 1.33, -.045), autour(a, .315, 1.04, .3), .006, .006, TS, seg=5) for a in (55, 125, 180, -55, -125)]
-@piece('explorateur', 'chapeau', 'Chapeau d\'explorateur')
+@piece('casquette-envers', 'chapeau', 'Casquette à l\'envers', couvre=1.02)
+def _(p): p.tour((0, 1.175, -.028), (.342, .172, .332), T, [[-1, 1], [-.55, 1], [-.1, .93], [.35, .76], [.72, .48], [.93, .2], [1, 0]], [-8, 0, 0], seg=18); p.tour((0, 1.02, -.02), (.347, .016, .337), TS, [[-1, 1], [1, 1]], [-8, 0, 0], seg=18); p.boule((0, 1.005, -.33), (.19, .014, .15), TS, [-14, 0, 0], seg=14, lat=5); p.boule((0, 1.345, -.05), .02, TS, seg=7, lat=4); p.boule((0, 1.09, .29), (.085, .04, .03), PEAU, [-14, 0, 0], seg=12, lat=6); p.boite((0, 1.055, .316), (.085, .009, .008), OR, [-8, 0, 0]); [p.meche(a, 40, a, 86, .012, TS, .008, E=Boule((0, 1.1, -.035), (.342, .243, .332), 'tete'), sort=0) for a in (55, 125, 180, -55, -125)]
+@piece('explorateur', 'chapeau', 'Chapeau d\'explorateur', couvre=1.1)
 def _(p): p.tour((0, 1.13, -.02), (.5, .03, .47), T, [[-1, .62], [-.75, .8], [-.55, .98], [0, 1], [.2, .96], [.3, .66]], [-5, 0, 0], seg=24); p.tour((0, 1.235, -.03), (.312, .12, .3), T, [[-1, 1.09], [-.2, 1.04], [.45, .9], [.8, .64], [.96, .32], [1, 0]], [-5, 0, 0], seg=18); p.tour((0, 1.165, -.025), (.345, .026, .332), CUIR, [[-1, 1.01], [1, .99]], [-5, 0, 0], seg=18); p.boite((.345, 1.175, .03), (.012, .024, .024), OR, [0, 8, 0]); [p.lame((-.335, 1.17, .03), d, l, w, c, (-1, 0, .3), .012) for d, l, w, c in (((-.25, 1, -.35), .2, .036, '#e5544b'), ((-.2, 1, -.05), .16, .03, '#3fa37a'))]
 @piece('sac-aventure', 'accessoire', 'Sac d\'aventure')
 def _(p):
@@ -352,18 +354,45 @@ MODELES = [
         bas=('pantalon-cargo', '8a7a56'), chaussures=('randonnee', '8a5a34'), chapeau=('explorateur', 'c9a66b'), accessoire=('jumelles', 'e5544b'))}]
 
 
+def empreinte(formes):
+    """L'empreinte du dessin d'une pièce de personnage (arrondie : la même après un passage dans l'admin). La même que piece_empreinte de serveur3d.py."""
+    def n(v):
+        return ' '.join('%.2f' % (round(float(x), 2) + 0.0) for x in v)
+    try:
+        t = '\n'.join('|'.join([str(f.get('forme', '')), str(f.get('couleur', '')).lower(), n(f.get('pos') or [0, 0, 0]), n(f.get('taille') or [0, 0, 0]), n(f.get('rot') or [0, 0, 0]),
+                                str(bool(f.get('miroir'))), str(bool(f.get('jambe'))), str(f.get('texture') or ''), str(f.get('peinture') or ''),
+                                ' '.join(n(e) for e in f.get('profil') or [])]) for f in formes or [])
+    except (AttributeError, TypeError, ValueError):
+        return ''
+    return hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
+
+
 def ecrire(chemin):
-    d = json.load(open(chemin, encoding='utf-8')); L = [p for p in d['pieces'] if p['id'] not in {q['id'] for q in PIECES} and p['id'] != 'corps']
-    corps = [q for q in PIECES if q['partie'] == 'corps']; L = corps + L                       # le premier « corps » de la liste est celui du jeu
-    for q in PIECES:                                                                         # chaque pièce à la fin de sa partie
-        if q['partie'] != 'corps': L.insert(max(i for i, p in enumerate(L) if p['partie'] == q['partie']) + 1, q)
+    """les pièces déjà là gardent leur place, leur nom et « comment l'avoir » : seules leurs formes changent (« avant » : les empreintes de leurs
+    anciennes formes, pour que le NAS sache qu'il peut les remplacer quand personne n'y a touché) ; les nouvelles vont à la fin de leur partie"""
+    d = json.load(open(chemin, encoding='utf-8')); L = [p for p in d['pieces'] if p['id'] != 'corps']; la = {p['id']: p for p in L}; avant = d.setdefault('avant', {})
+    for q in PIECES:
+        p = la.get(q['id'])
+        if p:
+            e = empreinte(p['formes'])
+            if e != empreinte(q['formes']) and e not in avant.setdefault(q['id'], []): avant[q['id']].append(e)
+            p.pop('formes'); p.pop('couvre', None)
+            if 'couvre' in q: p['couvre'] = q['couvre']
+            p['formes'] = q['formes']
+        else: L.insert(0 if q['partie'] == 'corps' else max(i for i, x in enumerate(L) if x['partie'] == q['partie']) + 1, q)
     d['pieces'] = L; d['modeles'] = MODELES
     with open(chemin, 'w', encoding='utf-8') as f: f.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
 
-if __name__ == '__main__':
-    ids = {q['id']: q for q in PIECES}
+def principal():
+    for q in PIECES:                                 # un haut couvre la taille du pantalon ou de la jupe
+        if q['partie'] == 'haut': q.setdefault('couvre', .33)
     for q in PIECES:
         assert len(q['id']) < 24 and len(q['nom']) < 40 and 1 <= len(q['formes']) <= 120, (q['id'], len(q['formes']))
     ecrire(os.path.join(ICI, 'contenu', 'apparence3d.json'))
     print('%d pièces, %d modèles ; formes : %s' % (len(PIECES), len(MODELES), ', '.join('%s %d' % (q['id'], len(q['formes'])) for q in PIECES)))
+
+
+if __name__ == '__main__':
+    import personnages3d, personnages3d_base      # (la garde-robe de départ, refaite)
+    personnages3d.principal()

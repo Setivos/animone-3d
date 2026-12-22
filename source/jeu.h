@@ -32,7 +32,8 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 enum { AP_PEAU, AP_VISAGE, AP_YEUX, AP_NEZ, AP_JOUES, AP_CHEVEUX, AP_BARBE, AP_HAUT, AP_BAS, AP_CHAUSSURES, AP_CHAPEAU, AP_ACCESSOIRE, AP_N };   /* visage, yeux, nez, joues : demande de steve 2026-12-14 ; barbe : 2026-12-21 */
 typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look;   /* taille : en %, 0 = 100 (60 : un enfant ; demande de steve 2026-12-14) */
 /* un personnage dessiné : un maillage qui suit ses 15 os (apparence.h, persoPose), son échelle ; puis où en est son mouvement (fondus) */
-typedef struct { Mesh c; float e, pas, course, assis, phase, vu; } PersoM;
+typedef struct { Mesh c, loin;           /* le maillage, et le même en plus simple (vu à plus de PERSO_LOIN mètres) */
+    float e, pas, course, assis, phase, vu; } PersoM;
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;

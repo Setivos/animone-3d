@@ -181,18 +181,24 @@ static int persosEcrire(const char *dossier) {
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) return 0;
     char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d);
     Ambiance a = ambianceDe("bourg-trefle", "jour"); a.brumeProche = 50; a.brumeLoin = 100;
-    unsigned char *px = (unsigned char *)malloc((size_t)T_P * T_P * 4); int n = 0; const char *un = getenv("ANIMONE3D_PERSO");       /* une autre apparence à regarder */
-    for (int i = 0; i < apModeles() + (un != NULL); i++) {
-        Look l; lookLire(&l, i < apModeles() ? apModele(i, "look") : un); PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m);
-        SDL_Log("%s : %d triangles", i < apModeles() ? apModele(i, "id") : "essai", m.c.n / 3);
-        for (int k = 0; k < 5; k++) {
+    unsigned char *px = (unsigned char *)malloc((size_t)T_P * T_P * 4); int n = 0, nm = apModeles();
+    static char autres[60000]; char *ou[400]; int na = 0;                        /* d'autres apparences à regarder, séparées par « ; » */
+    snprintf(autres, sizeof autres, "%s", getenv("ANIMONE3D_PERSO") ? getenv("ANIMONE3D_PERSO") : "");
+    for (char *t = strtok(autres, ";"); t && na < 400; t = strtok(NULL, ";")) ou[na++] = t;
+    if (na && getenv("ANIMONE3D_PERSO_SEUL")) nm = 0;
+    for (int i = 0; i < nm + na; i++) {
+        char id[32]; if (i < nm) snprintf(id, sizeof id, "%s", apModele(i, "id")); else snprintf(id, sizeof id, "essai%d", i - nm);
+        Look l; lookLire(&l, i < nm ? apModele(i, "look") : ou[i - nm]); PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m);
+        SDL_Log("%s : %d triangles (de loin : %d)", id, m.c.n / 3, m.loin.n / 3);
+        if (getenv("T_LOIN")) { Mesh t = m.c; m.c = m.loin; m.loin = t; }
+        for (int k = 0; k < (getenv("T_POSES") ? atoi(getenv("T_POSES")) : 5); k++) {
             glViewport(0, 0, T_P, T_P); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             V3 oeil = v3(0, 1.18f, 3.4f), cible = v3(0, .76f, 0);
             scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(29 * PI / 180, 1, 1, 8), oeil, &a);
             m.pas = PO[k].pas; m.course = PO[k].course; m.assis = PO[k].assis; m.phase = PO[k].phase;
             float os[OSP_N * 12]; persoPose(&m, 1, os); dessinerOs(&m.c, m4rotY(PO[k].angle), os, OSP_N, 1, 1, 1, 1);
             glFinish(); glReadPixels(0, 0, T_P, T_P, GL_RGBA, GL_UNSIGNED_BYTE, px);
-            char p[700]; snprintf(p, sizeof p, "%.600s/%.31s-%s.png", dossier, i < apModeles() ? apModele(i, "id") : "essai", PO[k].nom);
+            char p[700]; snprintf(p, sizeof p, "%.600s/%.31s-%s.png", dossier, id, PO[k].nom);
             stbi_flip_vertically_on_write(1); if (stbi_write_png(p, T_P, T_P, 4, px, T_P * 4)) n++; stbi_flip_vertically_on_write(0);
         }
         persoLiberer(&m);

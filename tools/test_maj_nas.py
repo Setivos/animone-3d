@@ -91,11 +91,11 @@ def admin(base, d, lire):
     except urllib.error.HTTPError:
         pass
     verifier(json.load(open(os.path.join(d, 'maj.json'))).get('jeton', 'jeton-essai') != 'vole', '/maj/jeton demande la connexion une fois le mot de passe choisi')
-    urllib.request.urlopen(base + '/manifest.json?connu=&console=switch&version=10').read()
+    urllib.request.urlopen(base + '/manifest.json?connu=&console=switch&version=11').read()
     code, e = api('etat')
-    verifier(code == 200 and e['installee'] == 10 and e['build'] == 10, 'l\'état dit la Release installée')
+    verifier(code == 200 and e['installee'] == 11 and e['build'] == 11, 'l\'état dit la Release installée')
     verifier(e['etats'].get('change') == 1, 'l\'état compte le fichier changé sur le NAS (a.json)')
-    verifier(any(c['console'] == 'switch' and c['version'] == '10' for c in e['consoles']), 'la console qui a demandé le contenu est listée')
+    verifier(any(c['console'] == 'switch' and c['version'] == '11' for c in e['consoles']), 'la console qui a demandé le contenu est listée')
     verifier(api('envoyer?chemin=animones3d/x.glb', b'glTF-essai', brut=True)[0] == 200 and lire('animones3d/x.glb') == 'glTF-essai', 'envoyer un .glb')
     verifier(api('envoyer?chemin=a.json', b'{pas du json', brut=True)[0] == 400, 'un JSON invalide est refusé')
     verifier(api('envoyer?chemin=../serveur3d.py', b'x', brut=True)[0] == 400, 'on ne peut pas écrire hors du contenu')
@@ -155,7 +155,19 @@ def main():
         verifier('contenu/apparence3d.json' in b.get('gardes', []) and [x['id'] for x in a['pieces']] == ['corps', 'courts', 'nez-rond'],
                  'apparence3d.json gardé reçoit les nouvelles pièces de la Release')
         verifier(a['pieces'][1]['nom'] == 'Courts de steve' and a['couleurs'] == {'peau': ['#000000'], 'nez': ['#e8a07a']}, '... sans perdre ce qui a été changé sur le NAS')
-        paquet(10, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}'})
+        # 3c. une pièce redessinée par la Release : celle que personne n'a changée sur le NAS prend le nouveau dessin et garde son prix
+        rond = lambda y, r=.1: [{'forme': 'sphere', 'pos': [0, y, 0], 'taille': [r, r, r], 'couleur': 'teinte'}]
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'serveur'))
+        from serveur3d import piece_empreinte
+        a['pieces'] += [{'id': 'toque', 'partie': 'chapeau', 'nom': 'Toque', 'prix': 77, 'formes': rond(1)}, {'id': 'beret', 'partie': 'chapeau', 'nom': 'Béret', 'formes': rond(1.3)}]
+        open(os.path.join(d, 'contenu', 'apparence3d.json'), 'w').write(json.dumps(a))
+        neuf = json.loads(ap([{'id': 'toque', 'partie': 'chapeau', 'nom': 'Toque', 'couvre': 1.1, 'formes': rond(2)}, {'id': 'beret', 'partie': 'chapeau', 'nom': 'Béret', 'formes': rond(2)}], {}))
+        neuf['avant'] = {k: [piece_empreinte(rond(1))] for k in ('toque', 'beret')}
+        paquet(10, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}', 'apparence3d.json': json.dumps(neuf)})
+        installer(base); q = {x['id']: x for x in json.loads(lire('apparence3d.json'))['pieces']}
+        verifier(q['toque']['formes'] == rond(2) and q['toque']['prix'] == 77 and q['toque'].get('couvre') == 1.1, 'une pièce redessinée par la Release arrive, avec le prix choisi sur le NAS')
+        verifier(q['beret']['formes'] == rond(1.3), '... mais une pièce changée par steve garde son dessin')
+        paquet(11, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}'})
         installer(base)
         # 4. déjà à jour
         b = installer(base)

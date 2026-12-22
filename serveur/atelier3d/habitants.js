@@ -64,11 +64,21 @@ function habZone(f, k) {        // comme apZone / apSurBras de apparence.h
   if (typeof f.bras === 'boolean' ? f.bras : Math.abs(p[0]) >= .19 && p[1] >= .38 && p[1] <= .62) return 'bras';
   return p[1] > .82 ? 'tete' : 'tronc';
 }
+// un chapeau couvre les cheveux, un haut couvre la taille du bas (comme apCouvrir / apCouvrirBas de apparence.h)
+function habCouvrir(p, k, h) {
+  const doux = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  if (k === 'cheveux') {
+    const f = doux(h - .07, h + .015, p[1]), c = [0, 1, -.025], r = [.316, .3, .308], v = p.map((x, i) => (x - c[i]) / r[i]), n = Math.hypot(...v);
+    return f <= 0 || n <= 1 ? p : v.map((x, i) => c[i] + x * (1 + ((1 + (n - 1) * .04) / n - 1) * f) * r[i]);
+  }
+  const f = doux(h - .012, h + .022, p[1]), n = Math.hypot(p[0] / .16, p[2] / .14), q = 1 + (1 / n - 1) * f;
+  return f <= 0 || n <= 1 ? p : [p[0] * q, p[1], p[2] * q];
+}
 function habTriangles(formes) {
   const T = [];
   for (const f of formes) {
     const col = habRGB(f.couleur), m0 = habMat(f.pos || [0, 0, 0], f.rot || [0, 0, 0], f.taille || [.1, .1, .1]), ech = f.ech || 1;
-    const m = f.zone ? p => habMorpho(m0(p), f.zone).map(v => v * ech) : m0;
+    const m = f.zone ? p => habMorpho(f.sous ? habCouvrir(m0(p), f.sous, f.couvre) : m0(p), f.zone).map(v => v * ech) : m0;
     const tri = (a, b, c) => T.push([a, b, c, col]);
     if (f.forme === 'cylindre' || f.forme === 'cone') {
       const rb = f.bas ?? 1, rt = f.haut ?? (f.forme === 'cone' ? 0 : 1), sg = Math.max(3, Math.min(32, f.seg || 8));
@@ -141,12 +151,13 @@ function habFormes(AP, l) {
     if (HAB_PARTIES.includes(c)) return habCoul(AP, l, c);
     return '#888888';
   };
-  const poser = (formes, k) => {
+  const poser = (formes, k, couvre) => {
     for (const s of formes || []) for (const m of s.miroir ? [1, -1] : [1]) {
       const g = Object.assign({}, s, {couleur: teinte(s.couleur, k), pos: (s.pos || [0, 0, 0]).slice(), rot: (s.rot || [0, 0, 0]).slice()});
       delete g.miroir;
       if (m < 0) { g.pos[0] = -g.pos[0]; g.rot[1] = -g.rot[1]; g.rot[2] = -g.rot[2]; }
       g.zone = habZone(g, k);
+      if (couvre && (k === 'cheveux' || k === 'bas' && g.zone === 'tronc')) { g.sous = k; g.couvre = couvre; }
       if (s.jambe) for (const c of [1, -1]) out.push(Object.assign({}, g, {pos: [c * (g.pos[0] + .09), g.pos[1] + .32, g.pos[2]], rot: [g.rot[0], c * g.rot[1], c * g.rot[2]]}));   // (la droite : le reflet)
       else out.push(g);
     }
@@ -154,7 +165,7 @@ function habFormes(AP, l) {
   const corps = PIECES.find(x => x.partie === 'corps');
   poser(corps ? corps.formes : HAB_CORPS_ANCIEN, 'peau');
   if (!PIECES.some(x => x.partie === 'visage')) poser(HAB_VISAGE_ANCIEN, 'visage');
-  for (const k of HAB_PARTIES.slice(1)) { const p = habPiece(AP, l, k); if (p) poser(p.formes, k); }
+  for (const k of HAB_PARTIES.slice(1)) { const p = habPiece(AP, l, k); if (p) poser(p.formes, k, ((k === 'cheveux' ? habPiece(AP, l, 'chapeau') : k === 'bas' ? habPiece(AP, l, 'haut') : null) || {}).couvre); }
   const e = habTaille(l) / 100;            // toute la personne, depuis les pieds (m4echelle de dessinerPersoM)
   if (e !== 1) for (const g of out) g.ech = e;
   return out;

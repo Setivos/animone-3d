@@ -14,7 +14,7 @@ static const char *AP_CLE[AP_N] = {"peau", "visage", "yeux", "nez", "joues", "ch
 static const char *AP_NOM[AP_N] = {"Peau", "Visage", "Yeux", "Nez", "Joues", "Coiffure", "Barbe", "Haut", "Bas", "Chaussures", "Chapeau", "Accessoire"};
 #define AP_MAXP 160
 #define AP_MAXC 24
-typedef struct { char id[24], nom[40], aussi[40], succes[28]; int partie, prix, verrou; cJSON *formes; } Piece;
+typedef struct { char id[24], nom[40], aussi[40], succes[28]; int partie, prix, verrou; float couvre; cJSON *formes; } Piece;
 static Piece APP[AP_MAXP]; static int APN = -1;
 static unsigned APC[AP_N][AP_MAXC]; static int APNC[AP_N];
 static char AP_DEPART[AP_N][24];
@@ -45,7 +45,7 @@ static void apCharger(void) {
         Piece *p = &APP[APN++]; memset(p, 0, sizeof *p); p->partie = k;
         snprintf(p->id, sizeof p->id, "%s", jstr(it, "id", "")); snprintf(p->nom, sizeof p->nom, "%s", jstr(it, "nom", p->id));
         snprintf(p->aussi, sizeof p->aussi, "%s", jstr(it, "aussi", "")); snprintf(p->succes, sizeof p->succes, "%s", jstr(it, "succes", ""));
-        p->prix = (int)jnum(it, "prix", 0); p->verrou = cJSON_IsTrue(cJSON_GetObjectItem(it, "verrou")); p->formes = cJSON_GetObjectItem(it, "formes");
+        p->prix = (int)jnum(it, "prix", 0); p->couvre = (float)jnum(it, "couvre", 0); p->verrou = cJSON_IsTrue(cJSON_GetObjectItem(it, "verrou")); p->formes = cJSON_GetObjectItem(it, "formes");
     }
     /* la pièce de départ doit exister et être ouverte : sinon la première ouverte de sa partie */
     for (int k = AP_PEAU + 1; k < AP_N; k++) {
@@ -236,14 +236,33 @@ static int apZone(cJSON *f, int k, V3 pos) {
     if (apSurBras(f, pos)) return ZO_BRAS;
     return pos.y > .82f ? ZO_TETE : ZO_TRONC;       /* (des lunettes, un casque audio sur les oreilles) */
 }
+/* les cheveux sous un chapeau (« couvre » de sa pièce : une hauteur, dans le repère des pièces) : au-dessus, ce qui dépasse de la tête est rentré
+   dessous, pour que n'importe quelle coiffure aille avec n'importe quel chapeau (steve, 2026-12-22 ; comme habCouvrir de habitants.js).
+   De même un haut « couvre » le bas à partir d'une hauteur : ni ceinture ni jupe ne passent au travers */
+static float AP_COUVRE, AP_COUVRE_BAS;            /* 0 : rien ne couvre */
+static void apCouvrirBas(Constr *c) {
+    for (int i = 0; i < c->n; i++) { float *a = c->v + (size_t)i * VF; float k = apDoux(AP_COUVRE_BAS - .012f, AP_COUVRE_BAS + .022f, a[1]), x = a[0] / .16f, z = a[2] / .14f, n = sqrtf(x * x + z * z);
+        if (k > 0 && n > 1) { float q = 1 + (1 / n - 1) * k; a[0] *= q; a[2] *= q; } }
+}
+static void apCouvrir(Constr *c) {
+    const V3 ce = v3(0, 1.0f, -.025f), ra = v3(.316f, .3f, .308f);
+    for (int i = 0; i < c->n; i++) { float *a = c->v + (size_t)i * VF; float k = apDoux(AP_COUVRE - .07f, AP_COUVRE + .015f, a[1]);
+        if (k <= 0) continue;
+        V3 p = v3((a[0] - ce.x) / ra.x, (a[1] - ce.y) / ra.y, (a[2] - ce.z) / ra.z); float n = sqrtf(p.x * p.x + p.y * p.y + p.z * p.z); if (n <= 1) continue;
+        float q = 1 + ((1 + (n - 1) * .04f) / n - 1) * k; a[0] = ce.x + p.x * q * ra.x; a[1] = ce.y + p.y * q * ra.y; a[2] = ce.z + p.z * q * ra.z; }
+}
+static int AP_LOIN;                /* on construit le maillage vu de loin : moins de côtés, sans les tout petits détails */
+static int apCotes(int n, int mini) { return AP_LOIN ? (n * 11 / 20 > mini ? n * 11 / 20 : n < mini ? n : mini) : n; }
 static int apFormesOs(PeauC *o, cJSON *formes, int k, const Look *l) {
     cJSON *f; int n = 0; static Constr c;
     cJSON_ArrayForEach(f, formes) {
         texForme(f);
         const char *forme = jstr(f, "forme", "boite");
         V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
+        if (AP_LOIN && fmaxf(t.x, fmaxf(t.y, t.z)) < (k == AP_YEUX ? .014f : .024f)) continue;
         V3 col = apCouleur(jstr(f, "couleur", "#888888"), k, l); float lum = (float)jnum(f, "lum", 0);
         int seg = (int)jnum(f, "seg", 8); if (seg < 3) seg = 3; if (seg > 32) seg = 32;
+        seg = apCotes(seg, 5); CTOUR_LOIN = AP_LOIN;
         int zone = apZone(f, k, pos), miroir = cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir"));
         cJSON *profil = cJSON_GetObjectItem(f, "profil");
         for (int cote = 0; cote < (zone == ZO_JAMBE ? 2 : 1); cote++) for (int m = 0; m < (miroir ? 2 : 1); m++) {
@@ -251,23 +270,24 @@ static int apFormesOs(PeauC *o, cJSON *formes, int k, const Look *l) {
             int cc = zone == ZO_JAMBE ? cote : p.x < 0;
             if (zone == ZO_JAMBE) { p.x += cote ? -.09f : .09f; p.y += AP_HANCHE; }
             M4 mt = transfo(p, r, t);
-            if (!strcmp(forme, "sphere")) { int so = (int)jnum(f, "seg", 10), la = (int)jnum(f, "lat", 6); cSphere(&c, mt, col, lum, so < 3 ? 3 : so > 32 ? 32 : so, la < 2 ? 2 : la > 24 ? 24 : la); }
+            if (!strcmp(forme, "sphere")) { int so = (int)jnum(f, "seg", 10), la = (int)jnum(f, "lat", 6); cSphere(&c, mt, col, lum, apCotes(so < 3 ? 3 : so > 32 ? 32 : so, 6), apCotes(la < 2 ? 2 : la > 24 ? 24 : la, 4)); }
             else if (!strcmp(forme, "cylindre") || !strcmp(forme, "cone"))
                 cTronc(&c, mt, (float)jnum(f, "bas", 1), (float)jnum(f, "haut", !strcmp(forme, "cone") ? 0 : 1), col, lum, seg);
             else if (!strcmp(forme, "tour") && cJSON_IsArray(profil)) cTour(&c, mt, profil, col, lum, seg);
             else if (!strcmp(forme, "prisme")) cPrisme(&c, mt, col, lum);
             else cBoite(&c, mt, col, lum);
             if (strcmp(forme, "boite") && strcmp(forme, "prisme")) apArrondir(&c);
+            if (k == AP_CHEVEUX && AP_COUVRE > 0) apCouvrir(&c);
+            if (k == AP_BAS && AP_COUVRE_BAS > 0 && zone == ZO_TRONC) apCouvrirBas(&c);
             apPeau(o, &c, zone, cc); n++;
         }
     }
-    texFin();
+    texFin(); CTOUR_LOIN = 0;
     return n;
 }
-static void persoConstruire(const Look *l, PersoM *pm) {
-    apCharger();
+static void persoMesh(const Look *l, Mesh *me) {
     PeauC o = {0}; Constr c = {0}; V3 peau = apV3(lookCoul(l, AP_PEAU)), habit = apV3(lookCoul(l, AP_HAUT));
-    memset(pm, 0, sizeof *pm);
+    memset(me, 0, sizeof *me);
     if (AP_CORPS) apFormesOs(&o, AP_CORPS, AP_PEAU, l);   /* le corps de base (admin → Personnages → Corps) */
     else {                                     /* le corps d'avant : torse et bras (la couleur du haut), mains, cou, jambe nue */
         cTronc(&c, transfo(v3(0, .5f, 0), v3(0, 0, 0), v3(1, .42f, 1)), .21f, .15f, habit, 0, 10);
@@ -288,13 +308,20 @@ static void persoConstruire(const Look *l, PersoM *pm) {
         }
         apPeau(&o, &c, ZO_TETE, 0);
     }
+    { int i = lookPiece(l, AP_CHAPEAU); AP_COUVRE = i >= 0 ? APP[i].couvre : 0; i = lookPiece(l, AP_HAUT); AP_COUVRE_BAS = i >= 0 ? APP[i].couvre : 0; }
     for (int k = AP_PEAU + 1; k < AP_N; k++) { int i = lookPiece(l, k); if (i >= 0) apFormesOs(&o, APP[i].formes, k, l); }
+    AP_COUVRE = AP_COUVRE_BAS = 0;
     free(c.v);
-    pm->c.n = o.n; pm->e = lookEchelle(l);
-    glGenBuffers(1, &pm->c.vbo); glBindBuffer(GL_ARRAY_BUFFER, pm->c.vbo);
+    me->n = o.n;
+    glGenBuffers(1, &me->vbo); glBindBuffer(GL_ARRAY_BUFFER, me->vbo);
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * VFOS * o.n, o.v, GL_STATIC_DRAW); free(o.v);
 }
-static void persoLiberer(PersoM *m) { liberer(&m->c); }
+#define PERSO_LOIN 7.f
+static void persoConstruire(const Look *l, PersoM *pm) {
+    apCharger(); memset(pm, 0, sizeof *pm); pm->e = lookEchelle(l);
+    persoMesh(l, &pm->c); AP_LOIN = 1; persoMesh(l, &pm->loin); AP_LOIN = 0;
+}
+static void persoLiberer(PersoM *m) { liberer(&m->c); liberer(&m->loin); }
 
 /* la pose : la marche (genoux qui plient, talons qui se lèvent, bras et buste à l'opposé des jambes), la course (coudes pliés, penché en avant),
    le repos (la respiration, la tête qui regarde autour, les yeux qui clignent), assis (sur une monture). os : 12 flottants par os */
@@ -353,7 +380,8 @@ static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, fl
     float os[OSP_N * 12]; persoPose(m, tTemps, os);
     M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e)));
     if (DESSIN_AUTOUR_ON) base = m4mul(DESSIN_AUTOUR, base);
-    dessinerOs(&m->c, base, os, OSP_N, 1, 1, 1, 1);
+    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z;
+    dessinerOs(m->loin.vbo && dx * dx + dy * dy + dz * dz > PERSO_LOIN * PERSO_LOIN ? &m->loin : &m->c, base, os, OSP_N, 1, 1, 1, 1);
     if (!PERSO_ASSIS) dessinerOmbre(v3(p.x, p.y, p.z), 0.33f * e);
 }
 
@@ -401,8 +429,8 @@ static void pnjApparence(Habitant *h, const char *cheveux, const char *habit) {
     Look l; pnjLook(h, cheveux, habit, &l);
     persoConstruire(&l, &h->pm);
 }
-/* les habitants que le jeu ajoute lui-même (joueurs de cartes, marchands) : seulement si l'atelier leur a donné une apparence par leur nom */
-static void pnjSiNomme(Habitant *h) {
-    const char *t = pnjLookTexte("", -1, h->nom); if (!t[0]) return;
+/* les habitants que le jeu ajoute lui-même (joueurs de cartes, marchands, fantômes) : l'apparence que l'atelier a donnée à leur nom, sinon « tenue » */
+static void pnjSiNomme(Habitant *h, const char *tenue) {
+    const char *t = pnjLookTexte("", -1, h->nom); if (!t[0]) t = tenue; if (!t || !t[0]) return;
     Look l; lookLire(&l, t); persoLiberer(&h->pm); persoConstruire(&l, &h->pm);
 }

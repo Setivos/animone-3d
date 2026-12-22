@@ -274,6 +274,37 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None)}
 
 
+def piece_empreinte(formes):
+    """L'empreinte du dessin d'une pièce de personnage (arrondie : la même après un passage dans l'admin). La même que dans tools/personnages3d.py."""
+    def n(v):
+        return ' '.join('%.2f' % (round(float(x), 2) + 0.0) for x in v)
+    try:
+        t = '\n'.join('|'.join([str(f.get('forme', '')), str(f.get('couleur', '')).lower(), n(f.get('pos') or [0, 0, 0]), n(f.get('taille') or [0, 0, 0]), n(f.get('rot') or [0, 0, 0]),
+                                str(bool(f.get('miroir'))), str(bool(f.get('jambe'))), str(f.get('texture') or ''), str(f.get('peinture') or ''),
+                                ' '.join(n(e) for e in f.get('profil') or [])]) for f in formes or [])
+    except (AttributeError, TypeError, ValueError):
+        return ''
+    return hashlib.sha1(t.encode('utf-8')).hexdigest()[:12]
+
+
+def redessiner_pieces(ici, neuf):
+    """Les pièces que la Release a redessinées (« avant » : les empreintes de leurs anciens dessins) : celles que personne n'a changées sur le
+    NAS prennent le nouveau dessin ; leur nom et « comment les avoir » restent ceux du NAS."""
+    avant, neuves, n = neuf.get('avant'), {}, 0
+    if not isinstance(avant, dict) or not isinstance(ici.get('pieces'), list):
+        return 0
+    neuves = {p.get('id'): p for p in neuf.get('pieces', []) if isinstance(p, dict)}
+    for p in ici['pieces']:
+        q = neuves.get(p.get('id')) if isinstance(p, dict) else None
+        if not q or p.get('partie') != q.get('partie') or piece_empreinte(p.get('formes')) not in (avant.get(p['id']) or []):
+            continue
+        p.pop('formes', None)
+        if q.get('couvre'):
+            p['couvre'] = q['couvre']
+        p['formes'] = q['formes']; n += 1
+    return n
+
+
 def fusionner_json(ici, neuf, liste, cle):
     """Ajoute à ici ce que neuf a en plus : les éléments de la liste (par leur clé), les clés manquantes (sur deux niveaux)."""
     ajouts = 0
@@ -318,7 +349,8 @@ def fusionner_gardes(gardes=None):
             except (KeyError, ValueError, MajErreur):
                 continue
             ici = l['donnees']
-            n = fusionner_json(ici, neuf, liste, cle)
+            n = redessiner_pieces(ici, neuf) if liste == 'pieces' else 0       # (avant les nouvelles clés)
+            n += fusionner_json(ici, neuf, liste, cle)
             if n:
                 atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
                 total += n
@@ -1365,6 +1397,8 @@ def apparence_nouvelle(d):
             {'forme': 'sphere', 'pos': [0, 1.25, 0], 'taille': [.2, .1, .2], 'couleur': 'teinte'}]
         p = {'id': pid, 'partie': partie}
         _ap_champs(p, d)
+        if base and base.get('couvre') and base.get('partie') == partie:
+            p['couvre'] = base['couvre']                    # (un chapeau couvre les cheveux, un haut la taille du bas)
         p['formes'] = apparence_formes_propres(formes)
         f['pieces'].append(p)
         atelier_ecrire('apparence3d.json', f, version, '+ pièce %s' % pid)

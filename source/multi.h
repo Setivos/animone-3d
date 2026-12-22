@@ -237,7 +237,7 @@ static void duoEntrees(float dt) {
 /* ---------------------------------------------------------------- à deux : le joueur 2 sur la carte */
 static const char *DUO_CHEVEUX[6] = {"#2b1d14", "#d8a24a", "#8a3b1c", "#1d1d2b", "#c96a3c", "#5a3a2a"}, *DUO_HABIT[6] = {"#b04a6a", "#3c6fb0", "#6a4ab0", "#c08a2c", "#2c9a8a", "#8a2c2c"};
 static const char *DUO_MOTS[5] = {"", "Coucou !", "Par ici !", "Bravo !", "On y va ?"};
-static struct { int on, tenue, emo, corpsFait, corpsTenue; float x, y, z, angle, marche, vitesse, emoT; V3 suiv; float suivAngle; Lecteur lect; Mesh corps; char nom[20], carte[40]; } DUO;
+static struct { int on, tenue, emo, corpsFait, corpsTenue; float x, y, z, angle, marche, vitesse, emoT; V3 suiv; float suivAngle; Lecteur lect; PersoM pm; char nom[20], carte[40]; } DUO;
 static int duoActif(void) { if (!duoMonOn) DUO.on = 0; return DUO.on; }
 static void duoPlacer(void) {
     float x = M.x - sinf(M.angle) * 1.2f, z = M.z - cosf(M.angle) * 1.2f;   /* derrière le joueur 1, ou à côté */
@@ -272,10 +272,13 @@ static void duoMaj(float dt) {
 static void duoDessiner3D(void) {
     if (!duoActif()) return;
     if (!DUO.corpsFait || DUO.corpsTenue != DUO.tenue) {
-        DUO.corps = construirePerso(couleurHex(DUO_CHEVEUX[DUO.tenue % 6]), couleurHex(DUO_HABIT[(DUO.tenue / 6 + DUO.tenue) % 6]));
+        Look l; memset(&l, 0, sizeof l); int nm = apModeles();      /* un des modèles tout prêts, puis les mêmes avec d'autres couleurs */
+        if (nm) lookLire(&l, apModele(DUO.tenue % nm, "look"));
+        if (!nm || DUO.tenue >= nm) { l.coul[AP_CHEVEUX] = apHex(DUO_CHEVEUX[DUO.tenue % 6]); l.coul[AP_HAUT] = apHex(DUO_HABIT[(DUO.tenue / 6 + DUO.tenue) % 6]); }
+        persoLiberer(&DUO.pm); persoConstruire(&l, &DUO.pm);
         DUO.corpsFait = 1; DUO.corpsTenue = DUO.tenue;
     }
-    dessinerPerso(&DUO.corps, v3(DUO.x, DUO.y, DUO.z), DUO.angle, DUO.marche, TEMPS);
+    dessinerPersoM(&DUO.pm, v3(DUO.x, DUO.y, DUO.z), DUO.angle, DUO.marche, TEMPS);
     Espece *s = espece(duoMon.esp); float k = 0.62f * s->echelle; V3 p = v3(DUO.suiv.x, hauteurSol(DUO.suiv.x, DUO.suiv.z), DUO.suiv.z);
     float cr = 1, cg = 1, cb = 1; monTeinteRGB(&duoMon, &cr, &cg, &cb);
     dessinerEspece(s, m4mul(m4trans(p), m4mul(m4rotY(DUO.suivAngle), m4echelle(v3(k, k, k)))), &DUO.lect, lodPourDistance(vlen(vsub(p, CAM))), cr, cg, cb, 1);

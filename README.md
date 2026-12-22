@@ -739,6 +739,12 @@ coiffures, hauts, bas, chaussures, chapeaux, accessoires) écrites par `tools/pe
 En jeu : première ligne de « Mon apparence » (gauche / droite ; on retrouve « Ma tenue » en faisant le tour). Dans l'atelier : boutons
 « Modèle tout prêt » des Habitants et de « Sa tenue » (cartes). Étape 83 du scénario.
 
+**Toute la garde-robe au même niveau de détail** (demande de steve, 2026-12-22) : les 80 pièces de départ (visages, yeux, coiffures, barbes, hauts, bas,
+chaussures, chapeaux, accessoires) sont refaites comme celles des six modèles, et tout se mélange dans Mon apparence comme dans l'atelier : les cheveux
+rentrent sous les chapeaux, la ceinture sous les hauts longs. Une pièce déjà sur le NAS prend son nouveau dessin, sauf si elle y a été changée ; son prix
+et « comment l'avoir » ne bougent pas. Vus de loin, les personnages ont un maillage plus léger. Les habitants, les joueurs de cartes, les marchands et le
+deuxième joueur en profitent aussi.
+
 **Atelier → Habitants (apparence)** (`serveur/atelier3d/habitants.js`) : l'apparence de chaque habitant et dresseur des cartes, comme
 celle du héros (mêmes pièces et couleurs), avec un aperçu 3D qui tourne. On la donne à un habitant (`"<carte>:<id>"`) ou à tous ceux
 du même nom (`noms`, utile pour un personnage présent sur plusieurs cartes). Écrit dans `contenu/pnj3d.json` (au format de `lookTexte`),

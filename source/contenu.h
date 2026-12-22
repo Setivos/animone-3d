@@ -79,6 +79,7 @@ static float efficacite(const char *att, const Espece *e) {
 
 /* une forme de révolution (« tour ») : profil = [[y, r], ...] du bas vers le haut (comme tour() de tools/gen_animone3d.py) ;
    texture : u autour, v = (1 − y) x la hauteur ; les fonds à plat. Îlots de la peinture : 0 le tour, 1 le fond du bas, 2 celui du haut */
+static int CTOUR_LOIN;            /* vu de loin (personnages) : un rang du profil sur deux */
 static void cTour(Constr *c, M4 m, cJSON *profil, V3 col, float lum, int lon) {
     int n = cJSON_GetArraySize(profil); if (n < 2 || lon > 64) return;
     V3 L = m4axes(m); float rmax = 0, ymin = 1e9f, ymax = -1e9f;
@@ -86,6 +87,7 @@ static void cTour(Constr *c, M4 m, cJSON *profil, V3 col, float lum, int lon) {
     for (int k = 0; k < n; k++) { cJSON *e = cJSON_GetArrayItem(profil, k);
         Y[k] = (float)cJSON_GetArrayItem(e, 0)->valuedouble; R[k] = (float)cJSON_GetArrayItem(e, 1)->valuedouble;
         rmax = fmaxf(rmax, R[k]); ymin = fminf(ymin, Y[k]); ymax = fmaxf(ymax, Y[k]); }
+    if (CTOUR_LOIN && n > 4) { int j = 1; for (int k = 2; k < n - 1; k += 2, j++) { Y[j] = Y[k]; R[j] = R[k]; } Y[j] = Y[n - 1]; R[j] = R[n - 1]; n = j + 1; }
     float tour = PI * (L.x + L.z) * rmax;
     cIlot(1, -R[0] * L.x, -R[0] * L.z, R[0] * L.x, R[0] * L.z); cIlot(2, -R[n - 1] * L.x, -R[n - 1] * L.z, R[n - 1] * L.x, R[n - 1] * L.z);
     cIlot(0, 0, (1 - ymax) * L.y, tour, (1 - ymin) * L.y);
