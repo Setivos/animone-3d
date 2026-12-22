@@ -41,7 +41,7 @@ static const char *FS3D =
     "  if (lum < -0.001) { float on = smoothstep(-lum - 0.04, -lum + 0.04, uAllume); c = mix(c*0.38 + vec3(0.22, 0.31, 0.38), c, on); lum = on; }\n"
     "  float l0 = dot(n, uSoleil); float l = 0.42 + 0.26*smoothstep(0.14, 0.26, l0) + 0.32*smoothstep(0.5, 0.7, l0);\n"     /* trois tons, au passage adouci */
     "  vec3 hemi = mix(uSol, uCiel, n.y*0.5+0.5);\n"
-    "  if (uOmbreF.x + uOmbreF.y > 0.0) { float o = (l0 > 0.02 ? 1.0 - ombre() : 1.0) * uOmbreF.z; l = mix(l, 0.16, o); hemi *= mix(vec3(1.0), vec3(0.86, 0.88, 0.96), o); }\n"
+    "  if (uOmbreF.x + uOmbreF.y > 0.0) { float o = 1.0; if (l0 > 0.02) o = 1.0 - ombre(); o *= uOmbreF.z; l = mix(l, 0.16, o); hemi *= mix(vec3(1.0), vec3(0.86, 0.88, 0.96), o); }\n"
     "  vec3 v = normalize(uCam - vW); float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.22;\n"
     "  vec3 col = c * (hemi*0.55 + uSoleilC*l*0.62) + rim * uCiel;\n"
     "  col = mix(col, c * (1.15 + uNuit*0.4), lum);\n"
