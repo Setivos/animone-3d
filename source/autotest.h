@@ -2690,7 +2690,49 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 1 && AT.t > .3f) { capture("84-melanges"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0; ATH.phase = 0; suivante(); }
         break; }
-    case 85: { /* les tenues de saison (idée choisie par steve, 2026-12-22) : en vente entre leurs dates, dans chaque boutique (tenues.h) */
+    case 85: { /* les gestes des habitants et du héros (demande de steve, 2026-12-22 : « les mêmes mouvements pour leurs actions ») */
+        static float poids; static int vus;
+        Habitant *h = ATH.phase < 6 ? atHabitant("Lili") : atHabitant("Jules");
+        if (ATH.phase == 0) {
+            int sain = 1; for (int g = 1; g < GST_N; g++) for (int k = 0; k < 40; k++) { float p[GP_N]; gestePose(g, k * .1f, p); for (int i = 0; i < GP_N; i++) if (!(fabsf(p[i]) < 3.2f)) sain = 0; if (p[GP_W] != 1) sain = 0; }
+            verifier(sain, "chaque geste a sa pose");
+            heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 20.6f); h = atHabitant("Lili");
+            verifier(h && h->pm.c.vbo, "Lili est là"); if (!h) { ATH.phase = 0; suivante(); break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 0; h->pm.geste = 0; M.angle = PI; poids = 0; ATH.phase = 1; AT.t = 0; break; }
+        if (!h) { verifier(0, "l'habitant des gestes est là"); ATH.phase = 0; suivante(); break; }
+        if (ATH.phase == 1) { if (h->pm.geste == GST_SALUE) poids = fmaxf(poids, h->pm.g[GP_W]);
+            M.camAngle = 1.15f; if (AT.t > .6f && AT.t - dt <= .6f) capture("85a-salue");
+            if (AT.t < .8f) break;
+            verifier(h->salue && poids > .8f, "le héros approche : elle salue de la main");
+            ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t < .2f) break;
+            M.x = 10.5f; M.z = 19.7f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.marche = 3; h->marche = 2; h->pm.geste = 0;
+            GES.qui = (int)(h - C.pnj); GES.num = 1; M.nlignes = 0; M.ligne = 0; dire("Lili : Les Animones de la forêt adorent les baies, surtout le matin !"); dire("Tu reçois 1 x Potion !"); dire("Lili : Tu reviendras me voir ?");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85b-parle"); if (AT.t < .6f) break;
+            verifier((h->pm.geste == GST_PARLE || h->pm.geste == GST_PARLE2) && h->pm.g[GP_W] > .8f, "elle parle avec les mains");
+            verifier(JOUEUR.geste == GST_OUI, "le héros l'écoute en hochant la tête"); verifier(M.marche == 0 && h->marche == 0, "personne ne reste un pied en l'air pendant qu'on parle");
+            M.ligne = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85c-donne"); if (AT.t < .6f) break;
+            verifier(h->pm.geste == GST_DONNE && JOUEUR.geste == GST_DONNE, "elle tend l'objet, le héros le prend"); M.ligne = 2; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) { if (AT.t < .6f) break;
+            verifier(h->pm.geste == GST_QUESTION, "une question : les mains ouvertes"); M.nlignes = 0; M.ligne = 0;
+            mondeEntrer("route-1", 12.5f, 5.5f); h = atHabitant("Jules"); if (!h) break;
+            { char k[80]; cleDresseur(h, k, sizeof k); oterDrap(k); }
+            h->x = 12.5f; h->z = 5.5f; M.x = 12.5f; M.z = 9.f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.camAngle = 1.15f; h->angle = 0; H.approche = (int)(h - C.pnj); H.approcheT = 0; vus = 0; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) {
+            if (h->pm.geste == GST_DEFI && H.approche >= 0) vus |= 1;
+            if (h->marche != 0 && h->pm.pas > .5f) vus |= 2;
+            if (AT.t > .6f && AT.t - dt <= .6f) capture("85d-defi");
+            if (!M.nlignes && AT.t < 6) break;
+            verifier(vus & 1, "un dresseur montre le héros du doigt"); verifier(vus & 2, "puis il vient en marchant"); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7) { if (AT.t < .4f) break;
+            M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.approche = -1; char k[80]; cleDresseur(h, k, sizeof k); poserDrap(k); M.x = h->x; M.z = h->z + 1.2f; M.angle = PI; h->pm.geste = 0;
+            verifier(parler(), "reparler à Jules"); ATH.phase = 8; AT.t = 0; break; }
+        if (AT.t > .5f && AT.t - dt <= .5f) capture("85e-decu");
+        if (AT.t < .6f) break;
+        verifier(h->pm.geste == GST_DECU, "battu, il baisse la tête"); M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.noeud = NULL; ATH.phase = 0; suivante(); break; }
+    case 86: { /* les tenues de saison (idée choisie par steve, 2026-12-22) : en vente entre leurs dates, dans chaque boutique (tenues.h) */
         static Partie garde; static char date[24];
         #define DATE(d) setenv("ANIMONE_DATE", d, 1)
         if (ATH.phase == 0) {
@@ -2714,13 +2756,13 @@ static int autotestMaj(float dt) {
             DATE("2027-02-20"); boutiqueOuvrir(h); int n0 = h->nvend, la = 0; for (int k = 0; k < h->nvend; k++) la |= !strcmp(h->vend[k], TENUES_LIGNE);
             DATE("2026-12-24"); boutiqueOuvrir(h); boutiqueOuvrir(h); verifier(!la && h->nvend == n0 + 1 && !strcmp(h->vend[1], TENUES_LIGNE), "la boutique a une ligne « Tenues » pendant la saison, une seule");
             MN.sel = 1; ATH.phase = 1; AT.t = 0; break; }
-        if (ATH.phase == 1 && AT.t > .3f) { capture("85a-boutique-noel"); ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("86a-boutique-noel"); ATH.phase = 15; AT.t = 0; break; }
         if (ATH.phase == 15 && AT.t > .1f) { IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > .3f) {
             verifier(MN.page == PG_TENUES && TEN.n >= 7, "A ouvre les tenues de Noël");
             for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] == apIdx("manteau-noel")) MN.sel = k;
             ATH.phase = 3; AT.t = 0; break; }
-        if (ATH.phase == 3 && AT.t > .5f) { capture("85b-tenues-noel"); ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { capture("86b-tenues-noel"); ATH.phase = 16; AT.t = 0; break; }
         if (ATH.phase == 16 && AT.t > .1f) { P.argent = 100; IN.a = 1; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4 && AT.t > .1f) { int m = apIdx("manteau-noel");
             verifier(P.argent == 100 && !apLibre(m), "pas assez de pièces : rien n'est acheté"); P.argent = 20000; ATH.argent = P.argent; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
@@ -2729,7 +2771,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 6 && AT.t > .1f) { verifier(lookPiece(&P.look, AP_HAUT) == apIdx("manteau-noel") && lookCoul(&P.look, AP_HAUT) == APP[apIdx("manteau-noel")].conseil, "A encore : le héros le met, en rouge");
             for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
             MN.msgT = 0; ATH.phase = 7; AT.t = 0; break; }
-        if (ATH.phase == 7 && AT.t > .5f) { capture("85c-toute-la-tenue"); ATH.phase = 17; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .5f) { capture("86c-toute-la-tenue"); ATH.phase = 17; AT.t = 0; break; }
         if (ATH.phase == 17 && AT.t > .1f) { int s = TEN.saison[MN.sel], t = 0; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) t += grPrix(i);
             ATH.argent = P.argent - t * (100 - SAISON[s].remise) / 100; IN.a = 1; ATH.phase = 8; AT.t = 0; break; }
         if (ATH.phase == 8 && AT.t > .1f) { int tout = 1, s = TEN.saison[MN.sel]; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) tout = 0;
@@ -2740,9 +2782,9 @@ static int autotestMaj(float dt) {
             verifier(apLibre(apIdx("manteau-noel")), "en été, le manteau acheté reste dans la garde-robe"); M.nlignes = 0; MN.msgT = 0; MN.marchand = NULL; tenuesOuvrir();
             for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
             ATH.phase = 11; AT.t = 0; break; }
-        if (ATH.phase == 11 && AT.t > .5f) { capture("85d-tenues-ete"); ATH.phase = 12; break; }
+        if (ATH.phase == 11 && AT.t > .5f) { capture("86d-tenues-ete"); ATH.phase = 12; break; }
         if (ATH.phase == 12) { MN.page = PG_AUCUNE; AT.planche = 8; ATH.phase = 13; AT.t = 0; break; }
-        if (ATH.phase == 13 && AT.t > .3f) { capture("85e-saisons"); ATH.phase = 14; break; }
+        if (ATH.phase == 13 && AT.t > .3f) { capture("86e-saisons"); ATH.phase = 14; break; }
         if (ATH.phase == 14) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
             if (date[0]) DATE(date); else unsetenv("ANIMONE_DATE");
             P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }

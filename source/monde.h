@@ -61,6 +61,7 @@ static void vivantMaj(float dt); static void vivantPas(void); static void vivant
 static void tourAvantCarte(const char *carte); static void tourApresCarte(void); static void tourDessiner3D(void);   /* tour.h */
 static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la sortie de la maison */
 
+static void gesteQui(int geste, float duree); static void gestesDebut(Habitant *h);   /* gestes.h */
 static void dire(const char *s) {
     if (M.nlignes < 16) snprintf(M.lignes[M.nlignes++], 220, "%s", s);
 }
@@ -242,7 +243,7 @@ static void mondeMaj(float dt) {
         if (IN.a || IN.tap) {
             if (++M.ligne >= M.nlignes) {
                 M.nlignes = 0;
-                if (M.soigneApres) { soignerEquipe(); M.soigneApres = 0; infoBreve("Ton équipe est en pleine forme !"); }
+                if (M.soigneApres) { gesteQui(GST_SOIGNE, 1.8f); soignerEquipe(); M.soigneApres = 0; infoBreve("Ton équipe est en pleine forme !"); }
                 if (M.apresLignes) { void (*f)(void) = M.apresLignes; M.apresLignes = NULL; f(); }
             }
         }
@@ -331,7 +332,9 @@ static void mondeMaj(float dt) {
     }
 }
 
+static void gestesMaj(void);   /* gestes.h */
 static void mondeDessiner3D(void) {
+    gestesMaj();
     V3 cible, oeil = cameraOeil(&cible);
     Ambiance *a = &C.amb;
     ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());

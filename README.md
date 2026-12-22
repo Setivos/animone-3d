@@ -732,6 +732,12 @@ les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).
 
+**Gestes des habitants et du héros** (demande de steve, 2026-12-22) : 20 gestes sur le même squelette (`gestePose` d'apparence.h), déclenchés par
+`source/gestes.h` d'après ce qui se passe. Un habitant tourne la tête vers le héros et le salue quand il approche, parle avec les mains, ouvre les bras à une
+question, tend l'objet qu'il donne, lève les mains pour soigner ; un dresseur montre le héros du doigt, vient en marchant, et baisse la tête s'il est battu ;
+sans rien à faire, chacun réfléchit, croise les bras, s'étire… Le héros hoche la tête, prend l'objet, ramasse, pêche (avec une canne), câline, pioche et pousse les
+rochers. Personne ne reste un pied en l'air pendant un dialogue. Étape 85 du scénario.
+
 **Personnages articulés et modèles tout prêts** (demande de steve, 2026-12-22) : chaque personnage a un squelette de 15 os (`persoPose`,
 `source/apparence.h`) : genoux, coudes, chevilles, buste, tête, mèches de cheveux et paupières bougent en marchant, en courant, au repos et assis
 sur une monture ; les anciennes pièces en profitent sans changement. Le corps est refait (`corps-articule`), avec 40 pièces nouvelles (visages, yeux,
@@ -781,7 +787,7 @@ page (`/api/admin/apparence_acces`, essayé par `tools/test_admin_plus.py`). Dan
 « Tenues » : on essaie la pièce sur le héros qui tourne, on l'achète, on la met ; « Toute la tenue » prend ce qui manque avec une remise. Une pièce achetée
 reste dans la garde-robe toute l'année ; hors saison, Mon apparence dit quand elle revient. Dans l'admin (Modèles 3D → Personnages → « Tenues de saison ») :
 dates, vente selon les dates / ouverte / fermée, remise, annonce, nouvelles saisons ; la saison et le prix de chaque pièce sont dans « Comment avoir les pièces ».
-Dessins : `tools/personnages3d_saisons.py` ; jeu : `source/tenues.h` ; étape 85 du scénario.
+Dessins : `tools/personnages3d_saisons.py` ; jeu : `source/tenues.h` ; étape 86 du scénario.
 
 ### Autres options (comme Animone 2D)
 

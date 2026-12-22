@@ -357,21 +357,81 @@ static void persoOs(float *os, int i, M4 g, V3 pivot, V3 ech) {
     M4 k = m4mul(g, m4mul(m4echelle(ech), m4trans(v3(-pivot.x, -pivot.y, -pivot.z))));
     for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) os[i * 12 + r * 4 + c] = k.m[c * 4 + r];
 }
+/* ---- les gestes : les mêmes pour le héros et les habitants (demande de steve, 2026-12-22). Un geste donne une pose (bras, buste, tête, genoux) qui se
+   mélange en douceur à la marche ou au repos ; qui fait quoi, et quand : gestes.h. Un nouveau geste : son nom ici, sa pose dans gestePose. */
+enum { GST_RIEN, GST_PARLE, GST_PARLE2, GST_QUESTION, GST_SALUE, GST_OUI, GST_DONNE, GST_SOIGNE, GST_DEFI, GST_JOIE, GST_DECU, GST_SURPRIS, GST_PENSE, GST_CROISE,
+       GST_HANCHES, GST_ETIRE, GST_RAMASSE, GST_PECHE, GST_CALIN, GST_POUSSE, GST_FRAPPE, GST_N };
+static const char *GST_NOMS[GST_N] = {"rien", "parle", "raconte", "demande", "salue", "oui", "donne", "soigne", "defi", "joie", "decu", "surpris", "pense", "bras-croises",
+       "mains-hanches", "etire", "ramasse", "peche", "calin", "pousse", "frappe"};
+/* la pose : poids du geste ; par bras (0 = gauche, 1 = droite) : A vers l'avant, Z écarté, D coude plié, Y avant-bras vers l'intérieur, E avant-bras vers l'extérieur ;
+   buste (BX penché, BY tourné), tête (TX baissée, TY tournée, TZ inclinée), genoux pliés, saut */
+enum { GP_W, GP_A, GP_Z = GP_A + 2, GP_D = GP_Z + 2, GP_Y = GP_D + 2, GP_E = GP_Y + 2, GP_BX = GP_E + 2, GP_BY, GP_TX, GP_TY, GP_TZ, GP_PLIE, GP_SAUT, GP_N };
+static void gesteBras(float *g, int s, float avant, float ecart, float coude, float dedans, float dehors) {
+    g[GP_A + s] = avant; g[GP_Z + s] = ecart; g[GP_D + s] = coude; g[GP_Y + s] = dedans; g[GP_E + s] = dehors;
+}
+static void gestePose(int geste, float t, float *g) {
+    memset(g, 0, sizeof(float) * GP_N); g[GP_W] = 1;
+    for (int s = 0; s < 2; s++) gesteBras(g, s, 0, .09f, .15f, 0, 0);         /* un bras qui n'a rien à faire pend */
+    float a = sinf(t * 4.6f), b = sinf(t * 3.1f + 1);
+    switch (geste) {
+    case GST_PARLE: gesteBras(g, 1, .45f + .2f * a, .15f, 1.35f + .3f * b, -.15f + .3f * a, 0); g[GP_TX] = .05f * a; g[GP_TZ] = .05f * b; g[GP_BY] = .05f * b; break;
+    case GST_PARLE2: for (int s = 0; s < 2; s++) gesteBras(g, s, .4f + .16f * (s ? a : -a), .2f, 1.3f + .25f * b, .1f - .35f * a, 0); g[GP_TX] = .06f * b; g[GP_BY] = .07f * a; break;
+    case GST_QUESTION: for (int s = 0; s < 2; s++) gesteBras(g, s, .25f, .4f + .05f * a, 1.5f, -.75f, 0); g[GP_TZ] = .16f; g[GP_TX] = -.06f; break;
+    case GST_SALUE: gesteBras(g, 1, 0, 2.05f, 0, 0, .55f + .5f * sinf(t * 11)); g[GP_TZ] = -.09f; g[GP_BY] = .06f; break;
+    case GST_OUI: g[GP_TX] = .13f + .2f * sinf(t * 9); break;
+    case GST_DONNE: for (int s = 0; s < 2; s++) gesteBras(g, s, 1.05f, 0, .45f, .35f, 0); g[GP_BX] = .14f; g[GP_TX] = .1f; break;
+    case GST_SOIGNE: for (int s = 0; s < 2; s++) gesteBras(g, s, 1.75f + .14f * a, .2f + .12f * b, .3f, .15f, 0); g[GP_TX] = -.12f; break;
+    case GST_DEFI: gesteBras(g, 1, 1.5f + .05f * a, -.08f, .06f, 0, 0); gesteBras(g, 0, -.2f, .75f, 0, 0, -1.6f); g[GP_BY] = .22f; g[GP_BX] = .08f; g[GP_TY] = -.2f; break;
+    case GST_JOIE: for (int s = 0; s < 2; s++) gesteBras(g, s, 0, 2.55f + .2f * sinf(t * 9 + s), 0, 0, .25f); g[GP_SAUT] = .11f * fabsf(sinf(t * 6.5f)); g[GP_PLIE] = .3f * (1 - fabsf(sinf(t * 6.5f))); g[GP_TX] = -.14f; break;
+    case GST_DECU: for (int s = 0; s < 2; s++) gesteBras(g, s, .22f, .02f, .15f, 0, 0); g[GP_BX] = .2f; g[GP_TX] = .38f; g[GP_TY] = .12f * sinf(t * 2.2f); break;
+    case GST_SURPRIS: for (int s = 0; s < 2; s++) gesteBras(g, s, .3f, .75f, 1.5f, -.3f, 0); g[GP_BX] = -.12f; g[GP_TX] = -.12f; g[GP_SAUT] = t < .3f ? .12f * sinf(t / .3f * PI) : 0; break;
+    case GST_PENSE: gesteBras(g, 1, .55f, 0, 2.15f, .5f, 0); gesteBras(g, 0, .3f, 0, 1.35f, 1.25f, 0); g[GP_TZ] = -.12f; g[GP_TX] = .05f + .04f * b; g[GP_TY] = .15f * sinf(t * .9f); break;
+    case GST_CROISE: gesteBras(g, 0, .5f, .06f, 1.35f, 1.2f, 0); gesteBras(g, 1, .62f, .06f, 1.4f, 1.2f, 0); g[GP_BX] = -.04f; g[GP_TY] = .2f * sinf(t * .8f); break;
+    case GST_HANCHES: for (int s = 0; s < 2; s++) gesteBras(g, s, -.2f, .75f, 0, 0, -1.6f); g[GP_TY] = .25f * sinf(t * .7f); g[GP_BX] = -.05f; break;
+    case GST_ETIRE: { float m = apDoux(0, .8f, t); for (int s = 0; s < 2; s++) gesteBras(g, s, 0, .09f + 2.75f * m, 0, 0, .3f * m); g[GP_BX] = -.16f * m; g[GP_TX] = -.25f * m; break; }
+    case GST_RAMASSE: { float m = sinf(clampf(t / 1.1f, 0, 1) * PI); gesteBras(g, 1, .1f + .8f * m, .06f, .25f, 0, 0); gesteBras(g, 0, .1f + .6f * m, .1f, 1.2f * m, .4f, 0); g[GP_PLIE] = 1.05f * m; g[GP_BX] = .5f * m; g[GP_TX] = .12f * m; break; }
+    case GST_PECHE: gesteBras(g, 0, .85f + .05f * b, -.05f, .75f, .1f, 0); gesteBras(g, 1, .6f + .05f * b, -.05f, 1.0f, .75f, 0); g[GP_BY] = -.12f; g[GP_TX] = .12f; break;
+    case GST_CALIN: gesteBras(g, 1, 1.05f + .22f * sinf(t * 5), .05f, .35f, .1f, 0); gesteBras(g, 0, .5f, .12f, .7f, .1f, 0); g[GP_PLIE] = .95f; g[GP_BX] = .22f; g[GP_TX] = .1f; g[GP_TZ] = .1f * sinf(t * 2); break;
+    case GST_POUSSE: for (int s = 0; s < 2; s++) gesteBras(g, s, 1.3f, .02f, .25f, .05f, 0); g[GP_BX] = .34f; g[GP_TX] = -.12f; break;
+    case GST_FRAPPE: { float m = .5f + .5f * cosf(t * 15.7f); for (int s = 0; s < 2; s++) gesteBras(g, s, .6f + 1.9f * m, -.05f, .5f, .35f, 0); g[GP_BX] = .3f - .35f * m; g[GP_PLIE] = .25f; break; }
+    default: g[GP_W] = 0;
+    }
+}
+/* faire un geste pendant « duree » secondes (il remplace le précédent) ; le tenir tant qu'on le redemande à chaque image (il attend la fin d'un geste bref) */
+static void persoGeste(PersoM *m, int geste, float duree) { m->geste = geste; m->gDeb = TEMPS; m->gFin = TEMPS + duree; }
+static void persoTenir(PersoM *m, int geste) {
+    if (m->geste != geste) { if (m->geste && TEMPS < m->gFin) return; persoGeste(m, geste, .1f); }
+    m->gFin = fmaxf(m->gFin, TEMPS + .1f);
+}
+/* la pose du moment : fondue vers celle du geste en cours (en marchant, on ne garde que « pousser ») */
+static void persoGesteMaj(PersoM *m, float dt, int marche) {
+    if (m->geste && TEMPS >= m->gFin) m->geste = GST_RIEN;
+    int geste = marche && m->geste != GST_POUSSE ? GST_RIEN : m->geste; float b[GP_N], k = clampf(dt * 11, 0, 1);
+    if (!geste) m->g[GP_W] -= m->g[GP_W] * k;
+    else {
+        gestePose(geste, TEMPS - m->gDeb, b);
+        if (m->g[GP_W] < .02f) for (int i = 1; i < GP_N; i++) m->g[i] = b[i];       /* il part du repos : seul le poids monte */
+        for (int i = 0; i < GP_N; i++) m->g[i] += (b[i] - m->g[i]) * k;
+    }
+    if (m->g[GP_W] < .005f) m->g[GP_W] = 0;
+    m->tete += (clampf(m->teteBut, -1, 1) - m->tete) * clampf(dt * 6, 0, 1); m->teteBut = 0;
+}
 static void persoPose(const PersoM *m, float t, float *os) {
+    const float *G = m->g; float W = G[GP_W], pl = W * G[GP_PLIE] * (1 - m->assis);
     float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), un = 1;
     float L1 = -AP_GENOU * PM_JAMBE, L2 = (AP_GENOU - AP_CHEVILLE) * PM_JAMBE, h[2], g[2], haut = 0;
     for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f;
-        h[s] = A * ((.52f + .3f * K) * sf * c - .12f * K - .06f) - 1.35f * S;                       /* la cuisse : > 0 vers l'arrière */
-        g[s] = A * ((.75f + .75f * K) * fmaxf(0, -cf * c) + .12f + .15f * K) + 1.3f * S + .03f * R;     /* le genou plie quand la jambe revient */
+        h[s] = A * ((.52f + .3f * K) * sf * c - .12f * K - .06f) - 1.35f * S - 1.1f * pl;           /* la cuisse : > 0 vers l'arrière */
+        g[s] = A * ((.75f + .75f * K) * fmaxf(0, -cf * c) + .12f + .15f * K) + 1.3f * S + .03f * R + 2.0f * pl;     /* le genou plie quand la jambe revient */
         haut = fmaxf(haut, L1 * cosf(h[s]) + L2 * cosf(h[s] + g[s])); }                              /* le pied le plus bas touche le sol */
-    haut = haut * (1 - S) + (L1 + L2) * S + PM_SEMELLE + A * K * .05f * fabsf(cf);
-    float penche = A * (.03f + .17f * K) + sinf(t * 1.9f) * .012f * R, souffle = 1 + .012f * sinf(t * 1.9f);
+    haut = haut * (1 - S) + (L1 + L2) * S + PM_SEMELLE + A * K * .05f * fabsf(cf) + W * G[GP_SAUT] * (1 - S);
+    float penche = A * (.03f + .17f * K) + sinf(t * 1.9f) * .012f * R + W * G[GP_BX], souffle = 1 + .012f * sinf(t * 1.9f);
     M4 b = m4mul(m4trans(v3(sinf(t * .7f) * .006f * R, haut, 0)), m4mul(m4rotY(A * .09f * sf), m4rotZ(A * .035f * cf)));
     persoOs(os, OSP_BASSIN, b, v3(0, AP_HANCHE, 0), v3(1, 1, 1));
-    M4 u = m4mul(b, m4mul(m4trans(v3(0, AP_TAILLE_Y - AP_HANCHE, 0)), m4mul(m4rotY(-A * .24f * sf), m4rotX(penche))));
+    M4 u = m4mul(b, m4mul(m4trans(v3(0, AP_TAILLE_Y - AP_HANCHE, 0)), m4mul(m4rotY(-A * .24f * sf + W * G[GP_BY]), m4rotX(penche))));
     persoOs(os, OSP_BUSTE, u, v3(0, AP_TAILLE_Y, 0), v3(souffle, 1, souffle));
-    float regard = R * .22f * sinf(t * .43f) * apDoux(.2f, .8f, fabsf(sinf(t * .21f)));
-    M4 tt = m4mul(u, m4mul(m4trans(v3(0, AP_COU - AP_TAILLE_Y, 0)), m4mul(m4rotY(A * .13f * sf + regard), m4mul(m4rotX(-penche * .7f + sinf(t * .9f) * .02f * R), m4rotZ(sinf(t * .57f) * .025f * R)))));
+    float regard = R * (1 - W) * (1 - fminf(1, 3 * fabsf(m->tete))) * .22f * sinf(t * .43f) * apDoux(.2f, .8f, fabsf(sinf(t * .21f))) + m->tete * .8f + W * G[GP_TY];
+    M4 tt = m4mul(u, m4mul(m4trans(v3(0, AP_COU - AP_TAILLE_Y, 0)), m4mul(m4rotY(A * .13f * sf + regard), m4mul(m4rotX(-penche * .7f + sinf(t * .9f) * .02f * R + W * G[GP_TX]), m4rotZ(sinf(t * .57f) * .025f * R + W * G[GP_TZ])))));
     V3 e = v3(PM_TETE, PM_TETE, PM_TETE);
     persoOs(os, OSP_TETE, tt, v3(0, AP_COU, 0), e);
     float cl = fmodf(t, 3.7f); un = cl > 3.5f && cl < 3.66f ? .12f : 1;                         /* un battement de paupières */
@@ -381,9 +441,11 @@ static void persoPose(const PersoM *m, float t, float *os) {
     for (int s = 0; s < 2; s++) { float c = s ? -1.f : 1.f, x = c * .19f;
         float a = A * (-(.45f + .35f * K) * sf * c + .1f * K) - .55f * S + sinf(t * 1.9f + s) * .025f * R;       /* le bras : à l'opposé de la jambe du même côté */
         float d = -(.12f + A * (.22f + 1.15f * K + .2f * fmaxf(0, sf * c)) + .55f * S);                    /* le coude plie vers l'avant */
-        M4 q = m4mul(u, m4mul(m4trans(v3(x, AP_EPAULE - AP_TAILLE_Y, 0)), m4mul(m4rotZ(c * (.07f + .06f * A * K)), m4rotX(a))));
+        a += (-G[GP_A + s] - a) * W; d += (-G[GP_D + s] - d) * W;                                           /* le geste en cours */
+        float ec = .07f + .06f * A * K; ec += (G[GP_Z + s] - ec) * W;
+        M4 q = m4mul(u, m4mul(m4trans(v3(x, AP_EPAULE - AP_TAILLE_Y, 0)), m4mul(m4rotZ(c * ec), m4rotX(a))));
         persoOs(os, OSP_BRAS + s, q, v3(x, AP_EPAULE, 0), v3(1, PM_BRAS, 1));
-        q = m4mul(q, m4mul(m4trans(v3(0, (AP_COUDE - AP_EPAULE) * PM_BRAS, 0)), m4rotX(d)));
+        q = m4mul(q, m4mul(m4trans(v3(0, (AP_COUDE - AP_EPAULE) * PM_BRAS, 0)), m4mul(m4rotZ(c * W * G[GP_E + s]), m4mul(m4rotY(-c * W * G[GP_Y + s]), m4rotX(d)))));
         persoOs(os, OSP_AVBRAS + s, q, v3(x, AP_COUDE, 0), v3(1, PM_BRAS, 1));
         float hx = c * .09f; M4 j = m4mul(b, m4mul(m4trans(v3(hx, 0, 0)), m4mul(m4rotZ(c * .5f * S), m4rotX(h[s]))));
         persoOs(os, OSP_CUISSE + s, j, v3(hx, AP_HANCHE, 0), v3(1, PM_JAMBE, 1));
@@ -404,7 +466,7 @@ static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, fl
         m->phase = marche;
     }
     if (m->pas < .01f) m->pas = 0;
-    m->vu = TEMPS;
+    persoGesteMaj(m, dt, marche != 0); m->vu = TEMPS;
     float os[OSP_N * 12]; persoPose(m, tTemps, os);
     M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e)));
     if (DESSIN_AUTOUR_ON) base = m4mul(DESSIN_AUTOUR, base);

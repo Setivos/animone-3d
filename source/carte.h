@@ -45,6 +45,7 @@ typedef struct {
     /* ce qu'il fait tout seul (éditeur de cartes de l'atelier, demande de steve 2026-12-14) : PA_IMMOBILE, PA_HASARD (dans un rayon
        autour de sa case : « rayon » des cartes, gardé dans zone), PA_TRAJET (suit ses points, en boucle ou aller-retour), PA_REGARDE (tourne la tête de temps en temps) */
     int action, zone, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2]; int tourne;   /* tourne : « angle » donné dans l'atelier */
+    int salue;                               /* il a déjà dit bonjour de la main (gestes.h) */
     char revanche[220], revancheSi[40];      /* un dresseur battu : son équipe plus forte, et quand il propose une revanche (une par jour) */
     char cadeau[32]; int cadeauN;            /* « donne un objet » : une fois, après ses répliques */
 } Habitant;
