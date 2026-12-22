@@ -69,7 +69,7 @@ static void sonDrapeau(const char *d) {
 }
 
 /* ce qui a changé pendant l'image : musiques et bruits du monde */
-static struct { int etat, init, caseX, caseZ, issue, surf; char carte[40]; float pas; } SON = {.etat = -1};
+static struct { int etat, init, caseX, caseZ, issue, surf, feux; char carte[40]; float pas; } SON = {.etat = -1};
 static void sonsApres(float dt) {
     if (!SON.init) { SON.init = 1; SON.etat = -1; }
     if (ETAT != SON.etat) {
@@ -95,6 +95,8 @@ static void sonsApres(float dt) {
         int cx = M.caseX, cz = M.caseZ;
         if (!M.surf && !M.monture && cx >= 0 && cz >= 0 && cx < C.L && cz < C.H && C.herbe[cz][cx]) sfx_grass();
     }
+    { static float tf; float d = ANIM_FEU; ANIM_FEU = 99;           /* une cheminée tout près crépite (anime3d.h) */
+      if ((tf -= dt) <= 0 && d < 4) { tf = .12f + (rand() % 100) / 160.f; sfx_feu(1 - d / 4); SON.feux++; } }
     /* les pas (Options : bruits de pas), au rythme de la marche */
     if (M.vitesse > 0 && !M.surf) {
         SON.pas -= dt * M.vitesse;

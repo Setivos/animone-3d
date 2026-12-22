@@ -92,6 +92,7 @@ static float animOuverture(V3 p, float rayon) {
 }
 /* ---------------------------------------------------------------- la fumée et les étincelles : de petites boules rondes, toutes dans un seul dessin par image */
 static Constr ANF; static GLuint ANF_VBO;
+static float ANIM_FEU = 99;      /* le feu à étincelles le plus près du héros, cette image (sons3d.h : il crépite) */
 #define BOUF_N 108
 static V3 BOUF[BOUF_N];
 static void animBouffee(V3 p, float r, V3 col, float lum) {
@@ -108,7 +109,7 @@ static void animBouffee(V3 p, float r, V3 col, float lum) {
 static void animSouffle(const AnimG *g, V3 p, float ech, float ph) {
     if (vlen(vsub(p, CAM)) > 26 || ANF.n > 40000) return;
     if (!boiteVisible(vadd(p, v3(-.6f, -.2f, -.6f)), vadd(p, v3(.9f, 2.2f, .6f)))) return;
-    float t = g->taille.x * ech, h = g->taille.y * ech * 12;
+    float t = g->taille.x * ech * (g->sorte == AN_FUMEE ? 1.7f : 1), h = g->taille.y * ech * 12;
     if (g->sorte == AN_FUMEE) for (int i = 0; i < 6; i++) {
         float f = fmodf(TEMPS * .16f * g->vitesse + i / 6.f + ph, 1), s = sinf(f * PI * .5f), gros = t * (.55f + 1.5f * f) * powf(1 - f, .4f) * clampf(f * 8, 0, 1);
         if (gros > .004f) animBouffee(vadd(p, v3(h * .28f * f * f + sinf(f * 7 + i * 2 + ph) * t * .5f, h * s, cosf(f * 5 + i + ph) * t * .4f)), gros, g->col, .35f); }
@@ -141,7 +142,8 @@ static void animeDessiner(AnimM *a, M4 b, V3 teinte, float alpha, float force) {
         case AN_HEURES: r = m4rotZ(-fmodf(heureJeu(), 12) * PI / 6); break;
         case AN_MINUTES: r = m4rotZ(-fmodf(heureJeu(), 1) * 2 * PI); break;
         case AN_FLAMME: { float t = TEMPS * g->vitesse + ph * 9 + k * 2.1f; r = m4mul(m4rotZ(.09f * sinf(t * 5.1f)), m4echelle(v3(1 + .08f * sinf(t * 11), 1 + .14f * sinf(t * 8.3f) + .1f * sinf(t * 19), 1))); break; }
-        default: animSouffle(g, p, ech, ph); continue;
+        default: if (g->sorte == AN_ETINCELLES) { float d = hypotf(p.x - ANH.x, p.z - ANH.z); if (d < ANIM_FEU) ANIM_FEU = d; }
+            animSouffle(g, p, ech, ph); continue;
         }
         if (!g->m.n) continue;
         dessiner(&g->m, m4mul(b, m4mul(m4trans(g->pivot), m4mul(r, m4trans(vmul(g->pivot, -1))))), teinte.x, teinte.y, teinte.z, alpha);

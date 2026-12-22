@@ -9,6 +9,7 @@
 #define MAX_BLOCS 160
 #define MAX_PARC 320           /* les parcelles de jardin (le Village des Joueurs en a 300) */
 #define MAX_ENCLOS 16
+#define DETAIL_LOIN 15
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 /* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
 enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE,
@@ -88,6 +89,7 @@ typedef struct {
     int prom[12], nprom;                 /* les Animones en liberté qui se promènent (« promeneurs », voir promeneurs.h) */
     float departX, departZ; int aDepart;
     Mesh eau;
+    Bloc details[MAX_BLOCS]; int ndetails;      /* les petits détails des bâtiments (DETAILS de decors.h), dessinés à moins de DETAIL_LOIN m */
     Bloc blocs[MAX_BLOCS]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     struct { int x, y, terrain; char orig[24], type[24]; Mesh m; } fac[16]; int nfac;   /* le Village des Joueurs : la maison de chaque terrain (sa façade, maison.h) */
@@ -506,6 +508,8 @@ static int carteCharger(const char *id) {
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
     chantier3dCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
+    for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
+    C.ndetails = 0;
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
     for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); persoLiberer(&C.pnj[i].pm); free(C.pnj[i].repl); }
@@ -579,7 +583,7 @@ static int carteCharger(const char *id) {
         COL_NOTE = 0;
         if (NCOLF > COL_K0) { COLDEB[y][x] = (unsigned short)COL_K0; COLNB[y][x] = (unsigned char)(NCOLF - COL_K0 > 255 ? 255 : NCOLF - COL_K0); C.bloque[y][x] = 3; }
     }
-    DECOR_ANGLE = DECOR_SANS_ANGLE;
+    DECOR_ANGLE = DECOR_SANS_ANGLE; Constr cdet = {0}; DETAILS = &cdet;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         const char *ty = jstr(o, "type", "maison");
@@ -594,7 +598,7 @@ static int carteCharger(const char *id) {
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
-    DECOR_ANGLE = DECOR_SANS_ANGLE; ANIM_MODE = 0;
+    DECOR_ANGLE = DECOR_SANS_ANGLE; ANIM_MODE = 0; DETAILS = NULL;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "entrees")) entreeGrotte(&cd, jstr(o, "type", ""), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")))
         panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
@@ -639,6 +643,7 @@ static int carteCharger(const char *id) {
     for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * VF; cPointT(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
     free(cd.v);
     C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
+    if (cdet.n) C.ndetails = decouperEnBlocs(&cdet, BLOC, C.details, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     C.eau = envoyer(&ce);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (C.npnj < MAX_PNJ) {
         Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
@@ -745,6 +750,9 @@ static void dessinerCarte(void) {
         animesDessiner(cache);
     } else animesDessiner(NULL);
     for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
+    for (int i = 0; i < C.ndetails; i++) { const Bloc *b = &C.details[i]; if (!b->m.n) continue;
+        V3 p = v3(clampf(CAM.x, b->mn.x, b->mx.x), clampf(CAM.y, b->mn.y, b->mx.y), clampf(CAM.z, b->mn.z, b->mx.z));
+        if (vlen(vsub(p, CAM)) < DETAIL_LOIN && boiteVisible(b->mn, b->mx)) dessinerM(&b->m, m4id()); }
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
         V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
         if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);

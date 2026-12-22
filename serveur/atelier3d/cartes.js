@@ -231,7 +231,7 @@ PAGES.cartes = async z => {
     vue = v; localStorage.setItem('atelier-vue-cartes', v); zone.innerHTML = ''; survolXY = null;
     if (v === '3d') {
       await formes3dCharger();
-      v3d = carte3d(zone, {carte: C, choix: () => choix, sol: s => SOLC[s] || '#7cc24f', look: lookTriangles});
+      v3d = carte3d(zone, {carte: C, id: () => id, choix: () => choix, sol: s => SOLC[s] || '#7cc24f', look: lookTriangles});
       if (!v3d) { vue = 'dessus'; zone.append(cv); }
       else {
         zone.style.overflow = 'hidden';
@@ -287,7 +287,7 @@ PAGES.cartes = async z => {
     const o = C()[choix.l][choix.i];
     zFiche.append(el('h3', {style: 'margin:.2em 0'}, {habitants: 'Habitant', passages: 'Passage', decor: 'Décor', maisons: 'Bâtiment', entrees: 'Entrée'}[choix.l] + ' (' + o.x + ', ' + o.y + ')'),
       ['decor', 'maisons', 'habitants'].includes(choix.l) ? ficheTourner(o) : '',
-      choix.l === 'decor' ? ficheTraversable(o) : '',
+      choix.l === 'decor' ? ficheTraversable(o) : '', choix.l === 'maisons' ? ficheEnseigne(o) : '',
       choix.l === 'habitants' ? ficheHabitant(o) : '',
       el('details', {open: choix.l !== 'habitants'}, el('summary', {class: 'aide', style: 'cursor:pointer'}, 'Tous les champs'),
       objet(o, {change: () => { ch(); dessiner(); }, redessiner: fiche}, 0)),
@@ -308,6 +308,14 @@ PAGES.cartes = async z => {
       el('button', {class: 'b gris petit', title: 'Touche R', onclick: () => tourner(o, -1)}, '↺'), el('button', {class: 'b gris petit', title: 'Touche Maj + R', onclick: () => tourner(o, 1)}, '↻'),
       typeof o.angle === 'number' ? el('button', {class: 'b gris petit', onclick: () => { memo(); delete o.angle; ch(); dessiner(); fiche(); }}, 'Sens de départ') : '',
       el('span', {class: 'aide'}, choix.l === 'maisons' ? 'quart de tour' : '45° par clic'));
+  }
+  // ---------------------------------------------------------------- l'enseigne d'un bâtiment (décors « enseigne-… » ; sinon d'après la porte : enseigneDe de interieurs.h)
+  function ficheEnseigne(o) {
+    const auto = enseigneDe(C(), Object.assign({}, o, {enseigne: ''}));
+    return el('div', {class: 'outils'}, el('b', {}, 'Enseigne : '),
+      el('select', {onchange: e => { memo(); if (e.target.value) o.enseigne = e.target.value; else delete o.enseigne; ch(); dessiner(); fiche(); }},
+        [['', 'd\'après la porte (' + (auto || 'aucune') + ')'], ['-', 'aucune'], ...(IDX.enseignes || []).map(x => [x, x])].map(([v, t]) => el('option', {value: v, selected: v === (o.enseigne || '') || null}, t))),
+      el('span', {class: 'aide'}, 'Modèles 3D → Décors → « enseigne-… » pour les changer ou en créer.'));
   }
   // ---------------------------------------------------------------- un décor qu'on traverse ou non (« traversable » ; sinon celui du modèle)
   function ficheTraversable(o) {

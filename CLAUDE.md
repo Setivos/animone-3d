@@ -325,6 +325,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Un maillage refait sur place (façade) doit faire `EG.refaits++`. Lumières : pendant `lumDebut` … `lumFin`, le hook `LUMN` des formes de base note tout « lum » >= 0,5 (`LUMI`) et renvoie un « lumineux » **négatif** =
   s'allume le soir (−seuil, lu par FS3D) ; toute nouvelle façon de construire une forme lumineuse passe par `LUMN`. Meubles posés : `meubleLumiere` (maison.h, `LUMP`). `eclairagePreparer` avant `ciel` / `scene3D`,
   `halosDessiner` après. Options `OPT_OMBRES` / `OPT_LUMIERES`. Étape 94 du scénario.
+- Bâtiments, intérieurs, meubles animés (steve, 2026-12-22, idées 5 à 7 ; style cosy et chibi) : modèles écrits par `tools/batiments3d.py` et `tools/meubles3d.py` (textures : `tools/textures_maisons.py`) ;
+  `tools/modeles_ecrire.py` note dans `"avant"` l'empreinte de l'ancien dessin (`modele_empreinte`, serveur3d.py ; `redessiner_modeles` ne remplace sur le NAS que ce que personne n'a changé). `"seulJSON"` : plus de dessin en C comparé.
+  `source/anime3d.h` : champs d'une forme `anim` (ouvre, coulisse, tourne, balance, heures, minutes, flamme, fumee, etincelles), `pivot`, `axe`, `angle`, `vitesse`, `rayon`. Un nouveau mouvement s'ajoute dans `AN_NOMS`,
+  `ANIMS` (serveur3d.py), `MB_ANIMS` (meubles3d.js) et `animPoint` (formes3d.js, l'aperçu). `role: "toit"` sur chaque forme du toit, `guirlande` d'un bâtiment = ses bords de toit `[x1,y1,z1,x2,y2,z2]` (neige et guirlandes des saisons).
+  `source/interieurs.h` + `contenu/interieurs3d.json` : sols, tapis, murs, fenêtres (`murPoser`), enseignes (`enseigneDe`, pareil dans carte3d.js : garder pareils) ; atelier → Intérieurs (`interieurs.js`, `CHAMPS_INTERIEURS`).
+  Regarder un modèle : `ANIMONE3D_MODELES` / `ANIMONE3D_VOIR` (README). Étape 95.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

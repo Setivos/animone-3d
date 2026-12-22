@@ -83,6 +83,17 @@ def main():
         l = api('atelier/lire', {'chemin': 'eclairage.json'}); l['donnees']['decors']['lampadaire']['rayon'] = 7
         r = api('atelier/ecrire', {'chemin': 'eclairage.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(r.get('ok') and api('atelier/lire', {'chemin': 'eclairage.json'})['donnees']['decors']['lampadaire']['rayon'] == 7, 'Ombres et lumières : enregistrer')
+        # bâtiments et meubles animés (steve, 2026-12-22) : enregistrer sans rien changer garde les mouvements, l'enseigne, les bords de toit ; une Release redessine ce que personne n'a changé
+        for quoi, cle, nom in (('decor', 'nom', 'moulin'), ('decor', 'nom', 'boutique'), ('meuble', 'sorte', 'horloge'), ('meuble', 'sorte', 'coffre-carte')):
+            a = api(quoi, {cle: nom}); api(quoi + '_ecrire', dict(a, objets=[], tourner=False)); b = api(quoi, {cle: nom})
+            sans = lambda f: {k: v for k, v in f.items() if k in ('formes', 'enseigne', 'guirlande', 'batiment', 'seulJSON')}
+            mv = lambda f: [(s.get('anim'), s.get('pivot'), s.get('angle'), s.get('role'), s.get('texture')) for s in f['formes']]
+            verif(mv(a) == mv(b) and {k: v for k, v in sans(a).items() if k != 'formes'} == {k: v for k, v in sans(b).items() if k != 'formes'}, 'fiche inchangée : %s %s (mouvements, enseigne, toit)' % (quoi, nom))
+        sys.path.insert(0, os.path.join(DEPOT, 'serveur')); import serveur3d as s3
+        vieux = [{'forme': 'boite', 'pos': [0, .5, 0], 'taille': [.2, .5, .2], 'couleur': '#aa8844'}]; neuf = {'avant': {'lit': [s3.modele_empreinte(vieux)]}, 'meubles': [{'sorte': 'lit', 'formes': [{'forme': 'sphere'}]}]}
+        ici = {'meubles': [{'sorte': 'lit', 'nom': 'Mon lit', 'formes': vieux}]}; change = {'meubles': [{'sorte': 'lit', 'formes': [dict(vieux[0], lum=1)]}]}
+        verif(s3.redessiner_modeles(ici, neuf, 'meubles', 'sorte') == 1 and ici['meubles'][0]['nom'] == 'Mon lit' and ici['meubles'][0]['formes'][0]['forme'] == 'sphere'
+              and s3.redessiner_modeles(change, neuf, 'meubles', 'sorte') == 0, 'une Release redessine un meuble gardé sur le NAS seulement si personne ne l\'a changé')
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
@@ -132,7 +143,7 @@ def main():
                 api('atelier/import2d/creer', {'texte': t, 'nom': 'Lea', 'nouveau_code': '1234'}); verif(False, 'import 2D refusé : ' + quoi)
             except urllib.error.HTTPError:
                 verif(True, 'import 2D refusé : ' + quoi)
-        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js'):
+        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'interieurs.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

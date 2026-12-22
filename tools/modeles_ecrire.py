@@ -1,5 +1,5 @@
 """Écrire les modèles redessinés dans decors3d.json et meubles3d.json (tools/batiments3d.py, tools/meubles3d.py).
-L'empreinte du dessin d'avant (celui du dernier commit) va dans "avant" : serveur3d.py remplace sur le NAS les modèles que personne n'y a changés."""
+L'empreinte du dessin d'avant (celui du dernier commit, ou de MODELES_AVANT=<commit>) va dans "avant" : serveur3d.py remplace sur le NAS les modèles que personne n'y a changés."""
 import json, os, subprocess, sys
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(RACINE, 'serveur'))
@@ -30,18 +30,18 @@ def _vieux(liste):
     """les modèles du dernier commit, par leur clé"""
     if liste not in _VIEUX:
         f, cle = {'decors': ('decors3d.json', 'nom'), 'meubles': ('meubles3d.json', 'sorte')}[liste]
-        try: _VIEUX[liste] = {m.get(cle): m for m in json.loads(subprocess.check_output(['git', '-C', RACINE, 'show', 'HEAD:contenu/' + f], stderr=subprocess.DEVNULL).decode('utf-8'))[liste]}
+        try: _VIEUX[liste] = {m.get(cle): m for m in json.loads(subprocess.check_output(['git', '-C', RACINE, 'show', os.environ.get('MODELES_AVANT', 'HEAD') + ':contenu/' + f], stderr=subprocess.DEVNULL).decode('utf-8'))[liste]}
         except (OSError, subprocess.CalledProcessError, ValueError): _VIEUX[liste] = {}
     return _VIEUX[liste]
 
 
 def poser(j, liste, cle, m):
     """remplace (ou ajoute à la fin) un modèle ; ses autres réglages restent"""
-    from serveur3d import piece_empreinte
+    from serveur3d import modele_empreinte
     v = _vieux(liste).get(m[cle])
     if v and v.get('formes'):
-        e = piece_empreinte(v['formes'])
-        if e != piece_empreinte(m['formes']):
+        e = modele_empreinte(v['formes'])
+        if e != modele_empreinte(m['formes']):
             l = j.setdefault('avant', {}).setdefault(m[cle], [])
             if e not in l: l.append(e)
     for i, x in enumerate(j[liste]):

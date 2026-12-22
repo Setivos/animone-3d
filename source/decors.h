@@ -429,10 +429,13 @@ static const char *MEUBLE_VARIANTE;      /* le style du meuble que mobilier() de
    0 celles du centre (sans « lien »), 1 les « bras », 2 les « coin » */
 static int FORMES_BRAS = -1;
 /* une forme au repère base ; copie : -1 elle et son reflet (« miroir »), 0 elle seule, 1 son reflet seul */
+/* pendant la pose des bâtiments d'une carte (carteCharger) : leurs petits détails (fleurs, poignées, clous…) vont à part, dessinés seulement de près (C.details) */
+static Constr *DETAILS;
 static void formeDessiner(Constr *c, cJSON *f, M4 base, int copie) {
     texForme(f);
     const char *forme = jstr(f, "forme", "boite");
     V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
+    if (DETAILS && !animSorte(f)) { int rond = !strcmp(forme, "cylindre") || !strcmp(forme, "cone"); if (fmaxf(fmaxf(t.x, t.z), rond ? t.y / 2 : t.y) <= .1f) c = DETAILS; }
     V3 col = couleurHex(jstr(f, "couleur", "#888888")); float lum = (float)jnum(f, "lum", 0);
     int seg = (int)jnum(f, "seg", 8); if (seg < 3) seg = 3; if (seg > 32) seg = 32;
     for (int k = 0; k < (cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir")) ? 2 : 1); k++) {

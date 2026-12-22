@@ -272,7 +272,7 @@ def maj_installer(force=False):
 # (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
-                 'contenu/eclairage.json': (None, None)}
+                 'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None)}
 
 
 def piece_empreinte(formes):
@@ -303,6 +303,33 @@ def redessiner_pieces(ici, neuf):
         if q.get('couvre'):
             p['couvre'] = q['couvre']
         p['formes'] = q['formes']; n += 1
+    return n
+
+
+def modele_empreinte(formes):
+    """L'empreinte du dessin d'un meuble ou d'un décor : tout ce que garde l'admin (la même avant et après un passage par sa page)."""
+    try:
+        return hashlib.sha1(re.sub(r'\.0\b', '', json.dumps(meuble_formes_propres(formes, vide=True), sort_keys=True)).encode('utf-8')).hexdigest()[:12]
+    except (MajErreur, AttributeError, TypeError, ValueError):
+        return ''
+
+
+def redessiner_modeles(ici, neuf, liste, cle):
+    """Comme redessiner_pieces pour les meubles et les décors (tools/meubles3d.py, tools/batiments3d.py) : un modèle que personne n'a changé
+    sur le NAS prend le nouveau dessin ; son nom, ses variantes et ses réglages restent ceux du NAS."""
+    avant, n = neuf.get('avant'), 0
+    if not isinstance(avant, dict) or not isinstance(ici.get(liste), list):
+        return 0
+    neufs = {m.get(cle): m for m in neuf.get(liste, []) if isinstance(m, dict)}
+    for m in ici[liste]:
+        q = neufs.get(m.get(cle)) if isinstance(m, dict) else None
+        if not q or m.get('glb') or not q.get('formes') or modele_empreinte(m.get('formes')) not in (avant.get(m[cle]) or []):
+            continue
+        m.pop('formes', None)
+        for k in ('batiment', 'seulJSON', 'enseigne', 'guirlande'):
+            if k in q:
+                m[k] = q[k]
+        m['formes'] = q['formes']; n += 1
     return n
 
 
@@ -350,7 +377,7 @@ def fusionner_gardes(gardes=None):
             except (KeyError, ValueError, MajErreur):
                 continue
             ici = l['donnees']
-            n = redessiner_pieces(ici, neuf) if liste == 'pieces' else 0       # (avant les nouvelles clés)
+            n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste else 0       # (avant les nouvelles clés)
             n += fusionner_json(ici, neuf, liste, cle)
             if n:
                 atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
@@ -1036,11 +1063,32 @@ def meuble_lire(sorte):
     raise MajErreur('Meuble inconnu : %s' % str(sorte)[:30])
 
 
+ANIMS = ('ouvre', 'coulisse', 'tourne', 'balance', 'heures', 'minutes', 'flamme', 'fumee', 'etincelles')      # = AN_NOMS de source/anime3d.h
+MODELE_FORMES = 400
+
+
+def forme_mouvement(s, o):
+    """« anim » d'une forme (porte qui s'ouvre, aiguille, fumée…) et son « role » (toit : la neige et les guirlandes s'y posent)."""
+    if s.get('anim') in ANIMS:
+        o['anim'] = s['anim']
+        if isinstance(s.get('pivot'), list):
+            o['pivot'] = _nb3(s['pivot'], -3, 3, (0, 0, 0))
+        if s.get('axe') in ('x', 'z'):
+            o['axe'] = s['axe']
+        for k, mini, maxi in (('angle', -360, 360), ('vitesse', -720, 720), ('rayon', 0, 10)):
+            v = round(_nombre(s.get(k), mini, maxi, 0), 3)
+            if v:
+                o[k] = v
+    if re.fullmatch(r'[a-z]{2,16}', str(s.get('role') or '')):
+        o['role'] = s['role']
+    return o
+
+
 def meuble_formes_propres(m, vide=False):
     """La recette envoyée par la page, vérifiée forme par forme (ce que lit meubleFormes() de source/decors.h).
     vide : aucune forme permise (le meuble ou le décor a un modèle .glb importé)."""
-    if not isinstance(m, list) or not (0 if vide else 1) <= len(m) <= 200:
-        raise MajErreur('Il faut entre 1 et 200 formes.')
+    if not isinstance(m, list) or not (0 if vide else 1) <= len(m) <= MODELE_FORMES:
+        raise MajErreur('Il faut entre 1 et %d formes.' % MODELE_FORMES)
     out = []
     for s in m:
         if not isinstance(s, dict):
@@ -1074,6 +1122,7 @@ def meuble_formes_propres(m, vide=False):
             o['miroir'] = True
         if s.get('lien') in ('bras', 'coin'):        # un décor à « relier » (haie, barrière) : vers chaque voisin, ou un quart plein
             o['lien'] = s['lien']
+        forme_mouvement(s, o)
         out.append(forme_texture(s, o))
     return out
 
@@ -1626,6 +1675,11 @@ def decor_ecrire(d):
             n['seulJSON'] = True
         if d.get('traversable', x.get('traversable')):      # on passe au travers (sinon on bute contre ses formes)
             n['traversable'] = True
+        ens = d.get('enseigne', x.get('enseigne'))          # un bâtiment : où s'accroche son enseigne (interieurs.h : enseignePoser)
+        if isinstance(ens, list) and len(ens) == 3:
+            n['enseigne'] = _nb3(ens, -3, 4, (0, 1.4, 1.3))
+        if x.get('guirlande'):                              # ses bords de toit (guirlandes des fêtes)
+            n['guirlande'] = x['guirlande']
         v = round(_nombre(d.get('varier'), 0, 0.5, 0), 3)
         if v:
             n['varier'] = v
@@ -1651,9 +1705,11 @@ def decor_nouveau(d):
         base = next((x for x in f['decors'] if x.get('nom') == d.get('depuis')), None)
         x = {'nom': nom, 'titre': str(d.get('titre') or nom).strip()[:40]}
         if base:
-            for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable', 'relier', 'batiment'):
+            for k in ('tourner', 'varier', 'surleau', 'aligner', 'traversable', 'relier', 'batiment', 'enseigne', 'guirlande'):
                 if base.get(k):
                     x[k] = base[k]
+            if x.get('batiment'):
+                x['seulJSON'] = True         # rien en C derrière ce nouveau bâtiment
         x['formes'] = meuble_formes_propres(json.loads(json.dumps(base['formes'])) if base else
                                             [{'forme': 'sphere', 'pos': [0, 0.25, 0], 'taille': [0.3, 0.25, 0.3], 'couleur': '#5aa83c'}])
         f['decors'].append(x)
@@ -1780,6 +1836,7 @@ def atelier_index():
             'quetes': [q.get('id') for q in lj('quetes.json', {}).get('quetes', [])],
             'decors': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('decor', []) if x.get('type')}
                              | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('nom') and not x.get('batiment')}),
+            'enseignes': sorted(str(x['nom'])[9:] for x in lj('decors3d.json', {}).get('decors', []) if str(x.get('nom', '')).startswith('enseigne-')),
             'maisons': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('maisons', []) if x.get('type')}
                               | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('batiment') and x.get('nom')}),
             'fichiers': sorted(r for r in fichiers() if r.endswith('.json') and '/' not in r)}
@@ -2405,7 +2462,7 @@ BRUITAGES = {'ok': 'Valider', 'retour': 'Retour', 'deplacer': 'Se déplacer dans
              'duel-defaite': 'Duel : défaite', 'duel-booster': 'Duel : ouvrir un booster', 'duel-rare': 'Duel : une carte rare',
              'duel-brillante': 'Duel : une carte brillante', 'duel-ouvrir': 'Duel : déchirer le sachet', 'duel-classeur': 'Duel : une édition complète',
              'pas': 'Les pas', 'eau': "Nager (l'eau qui clapote)", 'coffre': 'Ouvrir un coffre', 'menu': 'Ouvrir le menu',
-             'achat': 'Acheter en boutique', 'quete': 'Une quête réussie', 'succes': 'Une médaille gagnée'}
+             'achat': 'Acheter en boutique', 'quete': 'Une quête réussie', 'succes': 'Une médaille gagnée', 'feu': 'Un feu de cheminée qui crépite (tout près)'}
 MAX_SON = 6 * 1024 * 1024
 
 

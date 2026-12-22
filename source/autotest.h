@@ -1826,6 +1826,7 @@ static int autotestMaj(float dt) {
                   Constr a = {0}, b = {0}; mobilier(&a, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3);
                   MEUBLES_C = 1; mobilier(&b, MOBILIER_SORTES[i], v3(0, 0, 0), 1, 0, 3, 3); MEUBLES_C = 0;
                   int d = a.n != b.n; for (int k = 0; !d && k < a.n * VF; k++) d = fabsf(a.v[k] - b.v[k]) > 2e-3f;
+                  if (cJSON_IsTrue(cJSON_GetObjectItem(meubleJSON(MOBILIER_SORTES[i]), "seulJSON"))) d = 0;      /* redessiné seulement dans meubles3d.json (tools/meubles3d.py) */
                   if (d) { diff++; SDL_Log("[test] meuble différent de decors.h : %s (%d / %d sommets)", MOBILIER_SORTES[i], a.n, b.n); }
                   free(a.v); free(b.v); }
               verifier(!manque && !diff, "les meubles de meubles3d.json : tous là, comme dans decors.h"); }
@@ -3119,6 +3120,46 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 3 && AT.t > .4f) { verifier(STATS_IMAGE.ombreA == 0 && ECL.note == 0, "options : ombres simples et sans lumières de nuit, rien de plus à dessiner");
             capture("94i-sans-ombres-ni-lumieres"); ATH.phase = 4; break; }
         if (ATH.phase == 4) { OPT_OMBRES = 2; OPT_LUMIERES = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 95: { /* bâtiments, intérieurs et meubles animés (idées 5, 6 et 7 choisies par steve, 2026-12-22 ; anime3d.h, interieurs.h) */
+        static const struct { const char *carte; float x, z, angle, cam, dist, h; const char *nom; } V95[] = {
+            {"bourg-trefle", 4.5f, 16.7f, PI, .25f, 5, 12, "95a-boutique-porte-ouverte"}, {"bourg-trefle", 14.5f, 8.5f, PI, 0, 8, 17.5f, "95b-maison-cheminee-fume"},
+            {"maison-rose", 6.5f, 1.8f, PI, .2f, 5.5f, 12, "95c-maison-rose-cheminee"}, {"maison-rose", 7.4f, 1.6f, PI, -.3f, 4.5f, 22, "95d-armoire-ouverte-nuit"},
+            {"boutique", 4.5f, 5.5f, PI, 0, 7, 12, "95e-boutique"}, {"ma-maison", 3.5f, 4.5f, PI, .2f, 6, 12, "95f-ma-maison"},
+            {"village-des-neiges", 0, 0, PI, .3f, 11, 12, "95g-village-des-neiges"}, {"dunebourg", 0, 0, PI, .3f, 11, 12, "95h-dunebourg"}};
+        #define NV95 (int)(sizeof V95 / sizeof *V95)
+        if (ATH.phase == 0) { snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; M.nlignes = 0; MN.page = PG_AUCUNE; ATH.i = 0; ATH.phase = 1; heureForcee = 12;
+            int nb = 0, toits = 0, sans = 0, ens = 0, anim = 0; const char *L[2] = {"decors", "meubles"}; cJSON *m, *f; decorJSON("arbre"); meubleJSON("lit");
+            for (int k = 0; k < 2; k++) cJSON_ArrayForEach(m, cJSON_GetObjectItem(k ? MEUBLES_J : DECORS_J, L[k])) {
+                int toit = 0; cJSON_ArrayForEach(f, cJSON_GetObjectItem(m, "formes")) { const char *t = jstr(f, "texture", ""); char ch[96]; size_t n;
+                    toit |= !strcmp(jstr(f, "role", ""), "toit"); anim += animSorte(f) != AN_RIEN;
+                    if (t[0]) { snprintf(ch, sizeof ch, "textures/%s.png", t); char *o = (char *)lireContenu(ch, &n); if (!o) { sans++; SDL_Log("[test] texture absente : %s", t); } free(o); } }
+                if (k) continue;
+                if (cJSON_IsTrue(cJSON_GetObjectItem(m, "batiment"))) { nb++; toits += toit; }
+                ens += !strncmp(jstr(m, "nom", ""), "enseigne-", 9); }
+            SDL_Log("[test] %d bâtiments (%d avec un toit), %d enseignes, %d formes qui bougent", nb, toits, ens, anim);
+            verifier(nb >= 38 && toits >= 34 && ens >= 10 && anim >= 60 && !sans, "bâtiments, enseignes et pièces qui bougent : tous là, avec leurs textures"); }
+        if (ATH.phase == 1) {
+            if (ATH.i >= NV95) { ATH.phase = 3; AT.t = 0; C.id[0] = 0; heureForcee = 12; mondeEntrer("bourg-trefle", 20.5f, 18.6f); M.angle = PI; M.camAngle = .3f; CAMERA.voulu = 4; break; }
+            heureForcee = V95[ATH.i].h; C.id[0] = 0; mondeEntrer(V95[ATH.i].carte, V95[ATH.i].x ? V95[ATH.i].x : 3.5f, V95[ATH.i].x ? V95[ATH.i].z : 3.5f); if (!V95[ATH.i].x) voyager(V95[ATH.i].carte);
+            else { M.x = V95[ATH.i].x; M.z = V95[ATH.i].z; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; }
+            M.angle = V95[ATH.i].angle; M.camAngle = V95[ATH.i].cam; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = V95[ATH.i].dist; M.nlignes = 0; SON.feux = 0; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > 1.6f) { M.banniere = M.infoT = 0;
+            float pres = 0; int loin = 0; for (int i = 0; i < NANI; i++) for (int k = 0; k < ANI[i].a->n; k++) { AnimG *g = &ANI[i].a->g[k]; if (g->sorte != AN_OUVRE) continue;
+                V3 p = m4point(ANI[i].b, g->pivot); float o = animOuverture(p, g->rayon), d = hypotf(p.x - M.x, p.z - M.z); if (o > pres) pres = o; loin += o > .1f && d > g->rayon + .3f; }
+            SDL_Log("[test] %s : %d exemplaires animés, ouverture %.2f, %d craquements ; %d appels, %d triangles", V95[ATH.i].nom, NANI, pres, SON.feux, STATS_IMAGE.appels, STATS_IMAGE.triangles);
+            if (ATH.i == 0) { cJSON *j = lireJSON("cartes/bourg-trefle.json"), *b; int bo = 0, n = 0; cJSON_ArrayForEach(b, cJSON_GetObjectItem(j, "maisons")) { const char *e = enseigneDe(j, b); n += e[0] != 0; bo |= !strcmp(e, "boutique"); }
+                verifier(pres > .95f && !loin, "la porte de la boutique s'ouvre devant le héros, les autres restent fermées"); verifier(bo && n == 3, "les enseignes d'après la porte : la boutique, le nid et le laboratoire"); cJSON_Delete(j); }
+            if (ATH.i == 1) verifier(pres < .05f, "loin des portes, tout est fermé");
+            if (ATH.i == 2) verifier(SON.feux > 0, "la cheminée crépite tout près");
+            if (ATH.i == 3) verifier(pres > .95f, "l'armoire s'ouvre devant le héros");
+            if (C.interieur) { int murs = 0; for (int k = 0; k < 4; k++) murs += C.murs[k].n > 100; verifier(murs == 4 && intTenture(), "les murs de la pièce : lambris, papier peint, fenêtres"); }
+            verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "les bâtiments et les intérieurs tiennent le budget");
+            capture(V95[ATH.i].nom); ATH.i++; ATH.phase = 1; break; }
+        if (ATH.phase == 3 && AT.t > .3f) { int c = -1; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_COFFRE) c = i;
+            verifier(c >= 0, "un coffre à Bourg-Trèfle"); if (c < 0) { ATH.phase = 5; break; } H.coffre = c; H.coffreT = 0; H.coffreOuv = 0; { char k[80]; cleObjet(&C.pnj[c], "coffre", k, sizeof k); poserDrap(k); } ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .8f) { verifier(H.coffreOuv >= 1, "le couvercle du coffre se lève"); capture("95i-coffre-ouvert"); ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .2f) { H.coffre = -1; H.coffreOuv = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
