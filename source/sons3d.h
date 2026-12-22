@@ -32,6 +32,7 @@ static void sonCri(int esp) { if (esp >= 0 && esp < NESP) sfx_cri(ESP[esp].id, E
 
 /* les événements du combat, au moment où ils se montrent */
 static void combatSon(const Ev *e) {
+    combatVisages(e);                /* les visages du héros et du dresseur (voix.h) */
     switch (e->type) {
     case EV_COUP: sfx_hit(e->val); if (e->cote == 0) vibrer(e->val ? 0.8f : 0.45f, e->val ? 0.25f : 0.12f); break;
     case EV_PV: if (e->val > (int)(B.pvCible[e->cote] + .5f)) sfx_heal(); break;

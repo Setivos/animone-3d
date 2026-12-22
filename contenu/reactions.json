@@ -1,0 +1,78 @@
+{
+ "_aide": "Ce que disent les habitants quand le héros passe tout près d'eux (source/reactions.h). « {piece} » : le nom du vêtement ou de l'accessoire ; « {nom} » et « {type} » : l'Animone de tête. « pieces » : des phrases pour une pièce précise (son identifiant d'apparence3d.json), sinon celles de « tenue ». « distance » en mètres, « repos » : secondes avant que le même habitant reparle. « actif » : false pour tout éteindre.",
+ "actif": true,
+ "distance": 2.6,
+ "repos": 45,
+ "bonjour": {
+  "jour": ["Bonjour !", "Salut, toi !", "Belle journée pour partir à l'aventure !", "Oh, bonjour ! Tu passes nous voir ?", "Coucou ! Ça me fait plaisir de te voir.", "Bonjour ! Bonne promenade !"],
+  "soir": ["Bonsoir !", "Bonsoir ! Le ciel est beau, ce soir.", "Tu rentres bientôt ? La nuit va tomber.", "Bonsoir ! Quelle belle fin de journée."],
+  "nuit": ["Encore debout à cette heure ?", "Bonsoir... On voit bien les étoiles, cette nuit.", "Chut... tout le monde dort !", "Fais attention, il fait nuit. Des Animones de nuit rôdent !"]
+ },
+ "meteo": {
+  "pluie": ["Brrr, quelle pluie !", "Tu n'as pas de parapluie ? Moi non plus...", "Les Animones Eau doivent être heureux, avec cette pluie !"],
+  "orage": ["Aaah ! Tu as entendu ce tonnerre ?", "Ne reste pas sous un arbre avec cet orage !"],
+  "neige": ["Il neige ! C'est magnifique !", "Couvre-toi bien, il fait froid !", "On fait une bataille de boules de neige ?"],
+  "brume": ["On n'y voit rien, avec cette brume...", "Hein ? Ah, c'est toi ! Je ne te voyais pas."],
+  "sable": ["Pff... j'ai du sable plein les yeux !"],
+  "petales": ["Regarde tous ces pétales ! C'est magnifique !"],
+  "vent": ["Quel vent ! Tiens bien ton chapeau !"],
+  "soleil": ["Quel soleil ! N'oublie pas de boire.", "Il fait si bon au soleil !"]
+ },
+ "tenue": {
+  "chapeau": ["{piece} : ça te va trop bien !", "J'adore ce que tu as sur la tête !", "{piece} ? Quelle classe !"],
+  "accessoire": ["{piece} : très bon choix !", "Oh, joli ! {piece}, c'est ça ?"],
+  "haut": ["Super, ta tenue ! {piece}, c'est à la mode ici.", "{piece} : ça te va à merveille !", "Je veux le même ! {piece}, c'est ça ?"],
+  "cheveux": ["J'adore ta coiffure !", "Tu as changé de coiffure ? C'est super !"],
+  "chaussures": ["Avec ces chaussures, tu dois courir vite !", "Chouettes chaussures ! {piece}, non ?"],
+  "barbe": ["Quelle belle barbe !", "Cette barbe, quelle allure !"]
+ },
+ "pieces": {
+  "couronne": ["Oh ! Votre Majesté !", "Une couronne ?! Incroyable !"],
+  "magicien": ["Tu fais des tours de magie ? Montre-moi !"],
+  "oreilles": ["Hihi, tes oreilles de chat sont adorables !"],
+  "sweat-chat": ["Miaou ! Hihi, j'adore ton sweat."],
+  "cape": ["Une cape ! Es-tu un héros de légende ?"],
+  "champion": ["Waouh ! La tenue de champion ! Je peux avoir un autographe ?"],
+  "lunettes-soleil": ["Des lunettes de soleil... Tu es une star ?"],
+  "casque": ["Un casque d'explorateur ! Tu pars dans une grotte ?"],
+  "explorateur": ["On voit que tu as vu du pays !"],
+  "casque-cou": ["Tu écoutes quoi, comme musique ?"],
+  "jumelles": ["Des jumelles ? Tu observes les Animones de loin ?"],
+  "kimono": ["Quel beau kimono ! Magnifique !"],
+  "salopette": ["Une salopette ! Tu viens m'aider au jardin ?"],
+  "crete": ["Waouh, quelle crête !"],
+  "afro": ["Ta coupe afro est magnifique !"]
+ },
+ "animone": {
+  "tous": ["Oh, {nom} ! Je peux lui faire une caresse ?", "{nom} a l'air de t'adorer !", "Il est à toi, ce {nom} ? Trop mignon !", "Vous faites une belle équipe, {nom} et toi !", "Bonjour, {nom} !"],
+  "brillant": ["Incroyable ! {nom} brille de mille feux !", "Oh ! Un {nom} de cette couleur ? Je n'en avais jamais vu !"],
+  "blesse": ["Oh... {nom} a l'air blessé. Passe vite au Centre !", "Pauvre {nom}... Prends bien soin de lui."],
+  "types": {
+   "flamme": ["Attention, {nom} va mettre le feu à mes affaires !", "{nom} me réchauffe ! Merci."],
+   "onde": ["{nom} a l'air d'aimer l'eau. Va voir la rivière !"],
+   "feuille": ["{nom} sent bon la forêt !"],
+   "etincelle": ["Aïe ! {nom} m'a donné une petite décharge !"],
+   "givre": ["Brrr ! {nom} me donne froid."],
+   "ombre": ["Aaah ! ... Ouf, ce n'est que {nom}.", "{nom} me fait un peu peur... mais il est mignon !"],
+   "caillou": ["{nom} a l'air solide comme un roc !"],
+   "metal": ["{nom} brille ! Tu l'as astiqué ce matin ?"],
+   "brise": ["Avec {nom}, on sent un petit vent frais. Merci !"],
+   "lumiere": ["{nom} est magnifique ! On dirait une étoile."],
+   "douceur": ["{nom} est tout doux ! J'adore !"]
+  }
+ },
+ "gestes": {
+  "Saluer": ["Coucou !", "Salut !", "Bonjour, bonjour !"],
+  "Danser": ["Haha ! Moi aussi, je danse !", "Youpi, on danse !", "Quel rythme ! Attends-moi !"],
+  "S'asseoir": ["Tu fais une petite pause ? Bonne idée.", "Repose-toi bien !"],
+  "Applaudir": ["Merci, merci !", "Oh, c'est pour moi ? Merci !"],
+  "Sauter de joie": ["Youpi ! Qu'est-ce qu'on fête ?", "Quelle énergie !"],
+  "Rire": ["Haha ! Qu'est-ce qui est si drôle ?", "Hihi, tu me fais rire !"],
+  "Pleurer": ["Oh non... Ne pleure pas !", "Ça va aller, tu verras."],
+  "Bouder": ["Oh là là ! J'ai fait quelque chose de mal ?", "Euh... pardon !"],
+  "Cœur": ["Oh ! Merci, c'est trop gentil !", "Moi aussi, je t'aime bien !"],
+  "Dormir": ["Hein ? Tu dors ici ?!", "Chut... quelqu'un dort."],
+  "Victoire": ["Bravo, champion de la Vallée !", "Ça, c'est la classe !"],
+  "Réfléchir": ["Hmm... À quoi penses-tu ?", "Tu as un problème ? Je réfléchis avec toi."]
+ }
+}

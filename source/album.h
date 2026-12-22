@@ -6,6 +6,7 @@
 
 #define MAXPHOTOS 24
 typedef struct { char f[24], lieu[48], jour[12]; GLuint tex; } Photo;
+static void photoModeOuvrir(void); static void photoZone(float *x, float *y, float *w, float *h);
 static struct { Photo ph[MAXPHOTOS]; int n, charge, ouvert, sel, vue, demande, village; float flash; } AL = {.vue = -1};
 /* les photos du village (proposition 9 de steve, 2026-12-21) : une photo de l'album se partage au NAS (« A : partager au village ») ;
    le panneau des photos du Village des Joueurs (HB_PHOTOS, posé par albumPanneauPlacer) et l'onglet « Photos du village » de
@@ -56,17 +57,21 @@ static GLuint albumTex(int i) {
     return AL.ph[i].tex;
 }
 static void jourAujourdhui(char *b, size_t n) { time_t t = time(NULL); struct tm *tm = localtime(&t); strftime(b, n, "%d/%m/%Y", tm); }
+/* ce que garde la photo : le milieu de l'écran, en 16:9 (un téléphone est plus large) */
+static void photoZone(float *x, float *y, float *w, float *h) { *w = (float)ECR_L; *h = (float)ECR_H; if (*w > *h * 16 / 9) *w = roundf(*h * 16 / 9); else *h = roundf(*w * 9 / 16); *x = roundf((ECR_L - *w) / 2); *y = roundf((ECR_H - *h) / 2); }
 /* appelé par mondeDessiner3D, la 3D finie et l'interface pas encore dessinée : la photo ne montre que le monde */
 static void photoPrendre(void) {
     if (!AL.charge) albumLire();
     int w = ECR_L, h = ECR_H; unsigned char *px = (unsigned char *)malloc((size_t)w * h * 4); if (!px) return;
     glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px);
     SDL_Surface *s = SDL_CreateRGBSurfaceWithFormat(0, 640, 360, 32, SDL_PIXELFORMAT_ABGR8888);
+    float zx, zy, zl, zh; photoZone(&zx, &zy, &zl, &zh);
     if (s) {
         for (int y = 0; y < 360; y++) for (int x = 0; x < 640; x++) {      /* réduite, et retournée (OpenGL lit de bas en haut) */
-            int sx = x * w / 640, sy = h - 1 - y * h / 360;
-            unsigned char *d = (unsigned char *)s->pixels + (size_t)y * s->pitch + x * 4, *o = px + ((size_t)sy * w + sx) * 4;
-            d[0] = o[0]; d[1] = o[1]; d[2] = o[2]; d[3] = 255; }
+            int x0 = (int)(zx + x * zl / 640), x1 = (int)(zx + (x + 1) * zl / 640), y0 = (int)(zy + y * zh / 360), y1 = (int)(zy + (y + 1) * zh / 360), t[3] = {0}, n = 0;
+            if (x1 <= x0) x1 = x0 + 1; if (y1 <= y0) y1 = y0 + 1;           /* la moyenne des pixels : le texte et les traits restent nets */
+            for (int sy = y0; sy < y1 && sy < h; sy++) for (int sx = x0; sx < x1 && sx < w; sx++) { unsigned char *o = px + ((size_t)(h - 1 - sy) * w + sx) * 4; t[0] += o[0]; t[1] += o[1]; t[2] += o[2]; n++; }
+            unsigned char *d = (unsigned char *)s->pixels + (size_t)y * s->pitch + x * 4; for (int k = 0; k < 3; k++) d[k] = (unsigned char)(n ? t[k] / n : 0); d[3] = 255; }
         if (AL.n >= MAXPHOTOS) { char q[700]; albumChemin(q, sizeof q, AL.ph[0].f); remove(q); if (AL.ph[0].tex) glDeleteTextures(1, &AL.ph[0].tex);
             memmove(AL.ph, AL.ph + 1, sizeof(Photo) * (MAXPHOTOS - 1)); AL.n--; }
         Photo *ph = &AL.ph[AL.n]; memset(ph, 0, sizeof *ph);
@@ -241,7 +246,7 @@ static int albumMaj(void) {
         if (IN.haut && AL.sel >= 3) AL.sel -= 3; if (IN.bas && AL.sel + 3 < AL.n) AL.sel += 3; }
     for (int k = 0; k < 6 && page * 6 + k < AL.n; k++) if (vTouche(albumCaseX(k), albumCaseY(k), 360, 222)) { int i = page * 6 + k; if (AL.sel == i || TACTILE) AL.vue = i; else AL.sel = i; return 1; }
     if (IN.a && AL.n) { AL.vue = AL.sel; return 1; }
-    if (vTouche(VW / 2 - 180, VH - 90, 360, 64) || IN.y) { AL.ouvert = 0; AL.demande = 3; return 1; }   /* prendre une photo : on ferme, et clic */
+    if (vTouche(VW / 2 - 180, VH - 90, 360, 64) || IN.y) { AL.ouvert = 0; photoModeOuvrir(); return 1; }   /* prendre une photo : le mode photo (mode_photo.h) */
     if (IN.b || vTouche(50, VH - 90, 200, 64)) AL.ouvert = 0;
     return 1;
 }

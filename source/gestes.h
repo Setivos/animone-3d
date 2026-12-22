@@ -1,7 +1,7 @@
 #pragma once
 /* Les gestes des personnages (demande de steve, 2026-12-22 : « donne aux PNJ les mêmes mouvements pour leurs actions »).
-   Les poses sont dans apparence.h (gestePose) ; ici, qui fait quel geste, d'après ce qui se passe : une seule fonction par image (gestesMaj, appelée avant
-   de dessiner le monde) regarde la réplique affichée, le dresseur qui arrive, la bulle d'une scène, la pêche, le câlin… */
+   Les poses sont dans poses.h (gestePose) ; ici, qui fait quel geste, d'après ce qui se passe : une seule fonction par image (gestesMaj, appelée avant
+   de dessiner le monde) regarde la réplique affichée, le dresseur qui arrive, la bulle d'une scène, le câlin… (la pêche : peche.h ; les gestes choisis par le joueur : emotes.h) */
 #define GESTE_VOIR 3.6f            /* à cette distance, un habitant tourne la tête vers le héros et le salue */
 static struct { int qui; char ligne[220]; int num; } GES = {-1, "", 0};
 
@@ -61,8 +61,7 @@ static void gestesMaj(void) {
     if (strcmp(l, GES.ligne)) { snprintf(GES.ligne, sizeof GES.ligne, "%s", l); if (l[0]) gestesLigne(l); }
     if (l[0]) M.marche = 0;                                          /* on s'arrête pour parler (sans rester un pied en l'air) */
     int parleur = l[0] ? gesteParleur(l) : -1;
-    if (PE.etat) persoTenir(&JOUEUR, GST_PECHE);
-    else if (V.calin) persoTenir(&JOUEUR, GST_CALIN);
+    if (V.calin) persoTenir(&JOUEUR, GST_CALIN);
     else if (V.mineT > 0) persoTenir(&JOUEUR, GST_FRAPPE);
     if (DUO.on && DUO.emoT > 0) persoTenir(&DUO.pm, GST_SALUE);
     for (int i = 0; i < C.npnj; i++) {
@@ -73,7 +72,7 @@ static void gestesMaj(void) {
         while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI;
         if (l[0]) h->marche = 0;
         int occupe = i == parleur || H.approche == i || (l[0] && i == GES.qui);
-        if (d < GESTE_VOIR && fabsf(a) < 1.5f) h->pm.teteBut = a;     /* il suit le héros des yeux */
+        if (d < GESTE_VOIR && fabsf(a) < 1.5f) h->pm.regard = a;     /* il suit le héros des yeux */
         if (h->emoteT > 0) persoTenir(&h->pm, h->emote[0] == '!' ? GST_SURPRIS : h->emote[0] == '?' ? GST_PENSE : GST_JOIE);
         else if (H.approche == i && h->marche == 0) persoTenir(&h->pm, GST_DEFI);
         if (occupe || SC.on || h->va || !strcmp(h->role, "fantome")) continue;
