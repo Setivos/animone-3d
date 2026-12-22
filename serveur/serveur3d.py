@@ -272,7 +272,8 @@ def maj_installer(force=False):
 # (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
-                 'contenu/nature3d.json': (None, None)}
+                 'contenu/nature3d.json': (None, None),
+                 'contenu/eclairage.json': (None, None)}
 
 
 def piece_empreinte(formes):

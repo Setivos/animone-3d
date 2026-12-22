@@ -190,7 +190,7 @@ static void natureMaj(void) {
 #define MIR_H 288
 #define MIR_BUDGET 132000        /* triangles : l'image et son reflet ne dépassent pas ça (sur 150 000) */
 static void natureMiroir(M4 vue, M4 proj, V3 oeil, const Ambiance *a) {
-    static int reflet; int avant = reflet; reflet = 0;       /* les triangles du reflet de l'image d'avant */
+    static int reflet; int avant = MIROIR.tri = reflet; reflet = 0;       /* les triangles du reflet de l'image d'avant */
     MIROIR.pret = 0; if (natureQualite() != NQ_HAUTE || !C.eau.n || C.interieur || natN("eau", "reflets", 1) <= 0) return;
     VP = m4mul(proj, vue); CAM = oeil; plansCalculer(); if (!natureEauVue(22)) return;
     GLint fb = 0, vp[4]; glGetIntegerv(GL_FRAMEBUFFER_BINDING, &fb); glGetIntegerv(GL_VIEWPORT, vp);
@@ -205,6 +205,8 @@ static void natureMiroir(M4 vue, M4 proj, V3 oeil, const Ambiance *a) {
     glBindFramebuffer(GL_FRAMEBUFFER, MIROIR.fbo); glViewport(0, 0, MIR_L, MIR_H); glDepthMask(GL_TRUE); glClearColor(a->ciel.x, a->ciel.y, a->ciel.z, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     ciel(a->ciel, a->cielHaut);            /* à l'envers : le haut du ciel est en bas */
     M4 envers = m4mul(m4trans(v3(0, 2 * EAU_Y, 0)), m4echelle(v3(1, -1, 1)));
+    /* les lampes s'y reflètent aussi, mais sans les vraies ombres ; tout est remis pour l'image elle-même (scene3D oublie les réglages d'eclairage.h) */
+    __typeof__(ECL) lum = ECL; ECL.decor = ECL.persos = 0;
     natureScene(); SCENE_COUPE = EAU_Y + .01f; scene3D(m4mul(vue, envers), proj, oeil, a); glFrontFace(GL_CW);
     natureCiel();
     /* seulement ce qui est à côté de l'eau, le plus près d'abord, et dans ce qui reste du budget de l'image (d'après l'image d'avant) */
@@ -217,7 +219,7 @@ static void natureMiroir(M4 vue, M4 proj, V3 oeil, const Ambiance *a) {
         v[k].d = d; v[k].b = b; }
     for (int i = 0; i < nv; i++) { int t = v[i].b->m.n / 3; if (t > place) break; place -= t; dessinerM(&v[i].b->m, m4id()); }
     if (!M.surf && !M.monture) joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
-    reflet = STATS.triangles - debut; glFrontFace(GL_CCW); SCENE_COUPE = -1000;
+    reflet = STATS.triangles - debut; glFrontFace(GL_CCW); SCENE_COUPE = -1000; ECL = lum;
     glBindFramebuffer(GL_FRAMEBUFFER, (GLuint)fb); glViewport(vp[0], vp[1], vp[2], vp[3]); MIROIR.pret = 1;
 }
 /* après le terrain : les traces et les petits animaux */

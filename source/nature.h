@@ -97,13 +97,16 @@ static void natureTouffes(Constr *c, int x, int y, const char *type, V3 col) {
     }
 }
 static float natureTouffesLoin(void) { int q = natureQualite(); return q == NQ_HAUTE ? 24 : q == NQ_MOYENNE ? 15 : 0; }
+static struct { GLuint fbo, tex, prof; int l, h, pret, tri; } MIROIR;     /* pret : le reflet de cette image est dessiné ; tri : ses triangles à l'image d'avant */
+#define TOUF_BUDGET 142000       /* triangles : au-dessus, les touffes les plus loin ne sont pas dessinées (150 000 au plus par image) */
 static void natureTouffesDessiner(void) {
+    static int avant; int place = TOUF_BUDGET - (STATS_IMAGE.triangles - avant - MIROIR.tri), debut = STATS.triangles; avant = 0;
     float loin = natureTouffesLoin(); if (loin <= 0 || !C.nbrins) return;
     glUseProgram(P3); glUniform4f(U3.brins, CAM.x, 0, CAM.z, loin); glDisable(GL_CULL_FACE);
     for (int i = 0; i < C.nbrins; i++) { Bloc *b = &C.brins[i];
         float dx = fmaxf(fmaxf(b->mn.x - CAM.x, CAM.x - b->mx.x), 0), dz = fmaxf(fmaxf(b->mn.z - CAM.z, CAM.z - b->mx.z), 0);
-        if (dx * dx + dz * dz < loin * loin && boiteVisible(b->mn, b->mx)) dessinerM(&b->m, m4id()); }
-    glEnable(GL_CULL_FACE); glUniform4f(U3.brins, 0, 0, 0, 0);
+        if (dx * dx + dz * dz < loin * loin && b->m.n / 3 <= place && boiteVisible(b->mn, b->mx)) { place -= b->m.n / 3; dessinerM(&b->m, m4id()); } }
+    avant = STATS.triangles - debut; glEnable(GL_CULL_FACE); glUniform4f(U3.brins, 0, 0, 0, 0);
 }
 
 /* ---------------------------------------------------------------- l'eau */
@@ -142,7 +145,6 @@ static const char *FS_EAU =
     "  gl_FragColor = vec4(mix(col, uBrume, br), max(mix(0.66, 0.86, vD), mousse*0.9)*uOpac*(uFond > 0.5 ? smoothstep(0.17, 0.42, vD)*0.95 : 1.0)); }\n";
 static GLuint PEAU; static struct { GLint vp, t, ecran, reg, cam, soleil, soleilC, ciel, cielH, brume, brumeD, ronds, opac, fond; } UE;
 static float RONDS[NRONDS][4]; static int ROND_I;       /* x, z, âge (0 à 1), force */
-static struct { GLuint fbo, tex, prof; int l, h, pret; } MIROIR;     /* pret : le reflet de cette image est dessiné */
 static void natureRond(float x, float z, float force) { float *r = RONDS[ROND_I = (ROND_I + 1) % NRONDS]; r[0] = x; r[1] = z; r[2] = 0; r[3] = force; }
 /* la distance au bord le plus proche (0 à 1 m) d'un point de la case d'eau (x, y) */
 static float eauBord(int x, int y, float px, float pz) {

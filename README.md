@@ -846,6 +846,21 @@ temps de lecture et de dessin, chacun avec sa limite (`FLU_LIM`). Y : tous les m
 dans `fluidite.txt`, à côté de la sauvegarde. À lancer sur la Switch : les temps d'un PC ne disent rien de ceux de la console.
 Étape 87 du scénario (captures `87a` à `87g`), et `tools/test_pc.sh tactile` (capture `98t`).
 
+### Ombres et lumières de la nuit (idées 3 et 4 choisies par steve, 2026-12-22)
+
+Les maisons, les arbres, les personnages et les Animones ont une **vraie ombre**, douce, qui tourne et s'allonge avec l'heure du jour (la lune
+prend le relais la nuit). Le soir, **tout ce qui est lumineux éclaire autour de lui** : les vitres s'allument une à une et posent une flaque
+de lumière devant la maison (vers 23 h, une partie s'éteint), les lampadaires, lanternes, feux de camp, champignons et cristaux, les lampes et
+cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'Animone Flamme ou Étincelle qui suit le joueur.
+
+- **Options du jeu** : « Ombres » (Partout, Décor seulement, Simples) et « Lumières de nuit » (Oui, Non), pour alléger si la console ralentit.
+  Sur Android, « Décor seulement » au départ.
+- **Admin ou atelier → Ombres et lumières** (`serveur/lumieres3d.js`) : un coin de village en 3D dont on fait passer l'heure ; force et longueur des
+  ombres, couleur de la nuit, heures et portée des fenêtres, lampes, lucioles, puis chaque modèle (portée, force, couleur, vacille, quand).
+  Écrit `contenu/eclairage.json`, en brouillon jusqu'à « Publier ».
+- **Atelier → Cartes** : la force des ombres et des lumières d'une carte (Réglages de la carte), et un habitant de type « Lumière » à poser où l'on veut.
+- Dans le jeu : `source/eclairage.h`. Étape 94 du scénario (captures `94a` à `94i`), qui vérifie aussi le budget de dessin.
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

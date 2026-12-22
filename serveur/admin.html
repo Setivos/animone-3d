@@ -42,6 +42,10 @@ main.large { max-width:1400px; }
 #p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3, #p-studio .m3 { display:grid; grid-template-columns:240px 1fr 380px; gap:1em; align-items:start; }
 @media (max-width:1000px) { #p-modeles .m3, #p-meubles .m3, #p-persos .m3, #p-textures .m3, #p-studio .m3 { grid-template-columns:1fr; } }
 #p-studio .m3 > * { min-width:0; } #p-studio textarea { width:100%; font:inherit; font-size:.85em; }
+.lu { display:grid; grid-template-columns:minmax(0, 1fr) 380px; gap:1em; align-items:start; } @media (max-width:1000px) { .lu { grid-template-columns:minmax(0, 1fr); } }
+#lu-vue { width:100%; height:440px; border-radius:.6em; touch-action:none; cursor:grab; display:block; }
+.lu-l { display:grid; grid-template-columns:150px minmax(0, 1fr) auto; gap:.2em .6em; align-items:center; margin:.35em 0; font-size:.92em; } .lu-l .leg { grid-column:2 / -1; }
+.lu-l input[type=checkbox], .lu-l select { justify-self:start; } .lu-l output { min-width:2.6em; text-align:right; }
 #st-vue { width:100%; height:420px; border-radius:.6em; background:#fff8ec; touch-action:none; cursor:grab; display:block; }
 #st-idees { grid-template-columns:repeat(3, 1fr); max-height:560px; } #st-idees .tx-c { word-break:normal; } #st-idees .tx-c img { width:100%; height:auto; image-rendering:auto; }
 .tx-grille { display:grid; grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:.4em; max-height:430px; overflow:auto; }
@@ -88,6 +92,7 @@ main.large { max-width:1400px; }
   <button data-p="modeles">Modèles 3D</button>
   <button data-p="studio">Studio IA</button>
   <button data-p="temps">Temps et météo</button>
+  <button data-p="lumieres">Ombres et lumières</button>
   <button data-p="consoles">Consoles</button>
   <button data-p="journal">Journal</button>
   <button data-p="reglages">Réglages</button>
@@ -513,6 +518,8 @@ main.large { max-width:1400px; }
     </div>
   </section>
 
+  <section id="p-lumieres" class="cache"></section>   <!-- lumieres3d.js -->
+
   <section id="p-consoles" class="cache">
     <div class="carte">
       <h2>Les jeux qui ont demandé le contenu</h2>
@@ -599,7 +606,8 @@ function page(p) {
   if (p == 'contenu') chargerFichiers();
   if (p == 'publier') { publicationCharger(); $('pub-bandeau').classList.add('cache'); }
   if (p == 'temps') tempsCharger().catch(e => toast(e.message));
-  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures' || p == 'studio');
+  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures' || p == 'studio' || p == 'lumieres');
+  if (p == 'lumieres') charger3D().then(() => lumieresCharger()).catch(e => toast(e.message));
   if (p == 'studio') charger3D().then(() => studioCharger()).catch(e => toast(e.message));
   if (p == 'modeles') pret = charger3D().then(() => modelesCharger()).catch(e => toast(e.message));
   if (p == 'meubles') pret = charger3D().then(() => meublesCharger(null, sous3d == 'decors' ? 'decors' : 'meubles')).catch(e => toast(e.message));
@@ -612,7 +620,7 @@ function page(p) {
 }
 
 // pages plus rapides (proposition 7) : les éditeurs 3D (≈ 250 Ko) ne se chargent qu'à la première page qui en a besoin
-const SCRIPTS_3D = ['formes3d', 'modeles3d', 'meubles3d', 'personnages3d', 'textures3d', 'peindre3d', 'studio3d_idees', 'studio3d'];
+const SCRIPTS_3D = ['formes3d', 'modeles3d', 'meubles3d', 'personnages3d', 'textures3d', 'peindre3d', 'studio3d_idees', 'studio3d', 'lumieres3d'];
 let charge3D = null;
 function charger3D() {
   return charge3D = charge3D || SCRIPTS_3D.reduce((av, n) => av.then(() => new Promise((ok, ko) => {

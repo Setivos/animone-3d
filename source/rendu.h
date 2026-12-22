@@ -9,7 +9,7 @@
 static const char *VS3D =
     "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec3 aU;\n"
     "uniform mat4 uVP; uniform mat4 uM; uniform vec4 uVent; uniform vec4 uPousse[6]; uniform vec3 uNuages; uniform vec4 uBrins;\n"
-    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; varying vec3 vO; uniform mat4 uOmbreM;\n"
     "void main(){ vec4 w = uM * vec4(aP,1.0); float pal = max(floor(aC.a*0.5), 0.0); float s = pal*0.02; vec3 col = aC.rgb;\n"
     "  if (uVent.w > 0.5 && s > 0.0) { float t = uVent.y; vec2 o = w.xz;\n"
     "    float rafale = sin(o.x*0.35 + o.y*0.24 - t*1.1)*0.5 + 0.5, frisson = sin(o.x*1.9 + o.y*1.3 + t*2.7);\n"
@@ -20,44 +20,68 @@ static const char *VS3D =
     "  if (uBrins.w > 0.0) w.y -= s * 0.5 * smoothstep(uBrins.w*0.7, uBrins.w, distance(w.xz, uBrins.xz));\n"
     "  if (uNuages.z > 0.0) { float o = sin(w.x*0.13 + uNuages.x) + sin(w.z*0.16 + uNuages.y) + sin((w.x - w.z)*0.09 + uNuages.x*0.7);\n"
     "    col *= 1.0 - uNuages.z * smoothstep(0.7, 1.5, o); }\n"
-    "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = vec4(col, aC.a - pal*2.0); vU = aU; gl_Position = uVP * w; }\n";
+    "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = vec4(col, aC.a - pal*2.0); vU = aU; vO = (uOmbreM * vec4(w.xyz + vN*0.05, 1.0)).xyz; gl_Position = uVP * w; }\n";
 /* vU : coordonnées de texture (en répétitions) et case de l'atlas des textures (TEX_MODELES, textures.h), −1 : sans texture ;
    256 et plus : une grande case de 256 x 256 (les modèles peints, les grandes images des .glb), 8 x 8 grandes cases */
 static const char *FS3D =
     "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"
-    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; uniform sampler2D uAtlas;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; varying vec3 vO; uniform sampler2D uAtlas;\n"
     "uniform vec3 uSoleil; uniform vec3 uSoleilC; uniform vec3 uCiel; uniform vec3 uSol; uniform vec3 uBrume; uniform vec2 uBrumeD;\n"
     "uniform vec3 uCam; uniform vec4 uTeinte; uniform float uBrut; uniform float uNuit; uniform vec4 uLampe; uniform vec4 uLampeC;\n"
     "uniform float uCoupe; uniform vec3 uVoile;\n"     /* uCoupe : rien sous cette hauteur (le reflet dans l'eau) ; uVoile : la nappe de brume au sol (hauteur, épaisseur, force) */
-    "void main(){ if (vW.y < uCoupe) discard; vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb;\n"
+    /* les ombres et les lumières de la nuit (eclairage.h) : uOmbreT = les deux cartes d'ombre côte à côte (à gauche le décor, 1024 ;
+       à droite les personnages, 512) ; uLumT = la lumière des lampes et des fenêtres, vue de dessus */
+    "uniform sampler2D uOmbreT; uniform sampler2D uLumT; uniform vec4 uOmbreF; uniform vec3 uOmbreD; uniform vec4 uLumM; uniform float uLumY; uniform float uAllume;\n"
+    "float ombreLit(vec2 t, float z){ vec4 p = texture2D(uOmbreT, (t + 0.5) / vec2(1536.0, 1024.0)); return step(z, dot(p, vec4(1.0, 1.0/255.0, 1.0/65025.0, 1.0/16581375.0))); }\n"
+    "float ombreDouce(vec2 t, float z){ vec2 b = floor(t), f = t - b; float s = 0.0;\n"     /* 3 x 3 lectures pesées : un bord doux, sans marches d'escalier */
+    "  s += ombreLit(b + vec2(-1.0,-1.0), z)*(1.0-f.x)*(1.0-f.y) + ombreLit(b + vec2(0.0,-1.0), z)*(1.0-f.y) + ombreLit(b + vec2(1.0,-1.0), z)*f.x*(1.0-f.y);\n"
+    "  s += ombreLit(b + vec2(-1.0, 0.0), z)*(1.0-f.x) + ombreLit(b, z) + ombreLit(b + vec2(1.0, 0.0), z)*f.x;\n"
+    "  s += ombreLit(b + vec2(-1.0, 1.0), z)*(1.0-f.x)*f.y + ombreLit(b + vec2(0.0, 1.0), z)*f.y + ombreLit(b + vec2(1.0, 1.0), z)*f.x*f.y;\n"
+    "  return s * 0.25; }\n"
+    "float ombre(){ float s = 1.0; vec2 a = abs(vO.xy);\n"
+    "  if (uOmbreF.x > 0.0 && max(a.x, a.y) < 0.99) s = mix(ombreDouce((vO.xy*0.5+0.5)*1024.0, vO.z), 1.0, smoothstep(0.85, 0.99, max(a.x, a.y)));\n"
+    "  if (uOmbreF.y > 0.0) { vec2 q = vO.xy * uOmbreD.z + uOmbreD.xy; a = abs(q);\n"
+    "    if (max(a.x, a.y) < 0.98) s = min(s, ombreDouce(vec2(1024.0, 0.0) + (q*0.5+0.5)*512.0, vO.z)); }\n"
+    "  return s; }\n"
+    "vec3 lumLit(vec2 q){ return texture2D(uLumT, q).rgb * 2.0; }\n"
+    "void main(){ if (vW.y < uCoupe) discard; vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb; float lum = vC.a;\n"
     "  if (vU.z > -0.5) { float t = floor(vU.z + 0.5); vec2 o; float g;\n"
     "    if (t > 255.5) { t -= 256.0; o = vec2(mod(t, 8.0), floor(t / 8.0)) * 256.0; g = 255.0; }\n"
     "    else { o = vec2(mod(t, 16.0), floor(t / 16.0)) * 128.0; g = 127.0; }\n"
     "    vec4 x = texture2D(uAtlas, (o + 0.5 + fract(vU.xy) * g) / 2048.0); if (x.a < 0.5) discard; c *= x.rgb; }\n"
     "  if (uBrut > 0.5) { gl_FragColor = vec4(c, uTeinte.a); return; }\n"
-    "  float l = max(dot(n, uSoleil), 0.0); l = l > 0.6 ? 1.0 : (l > 0.2 ? 0.68 : 0.42);\n"
+    /* lumineux < 0 : s'allume le soir (vitre, lampadaire), chacun à son heure ; le jour, une vitre bleutée */
+    "  if (lum < -0.001) { float on = smoothstep(-lum - 0.04, -lum + 0.04, uAllume); c = mix(c*0.38 + vec3(0.22, 0.31, 0.38), c, on); lum = on; }\n"
+    "  float l0 = dot(n, uSoleil); float l = 0.42 + 0.26*smoothstep(0.14, 0.26, l0) + 0.32*smoothstep(0.5, 0.7, l0);\n"     /* trois tons, au passage adouci */
     "  vec3 hemi = mix(uSol, uCiel, n.y*0.5+0.5);\n"
+    "  if (uOmbreF.x + uOmbreF.y > 0.0) { float o = 1.0; if (l0 > 0.02) o = 1.0 - ombre(); o *= uOmbreF.z; l = mix(l, 0.16, o); hemi *= mix(vec3(1.0), vec3(0.86, 0.88, 0.96), o); }\n"
     "  vec3 v = normalize(uCam - vW); float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.22;\n"
     "  vec3 col = c * (hemi*0.55 + uSoleilC*l*0.62) + rim * uCiel;\n"
-    "  col = mix(col, c * (1.15 + uNuit*0.4), vC.a);\n"
+    "  col = mix(col, c * (1.15 + uNuit*0.4), lum);\n"
+    /* la lumière des lampes : lue vue de dessus ; deux lectures de plus disent d'où elle vient (les murs tournés vers elle s'éclairent plus) */
+    "  if (uLumM.w > 0.0) { vec2 q = (vW.xz - uLumM.xy) * uLumM.z; vec2 m = min(q, 1.0 - q); float bord = clamp(min(m.x, m.y) * 12.0, 0.0, 1.0);\n"
+    "    if (bord > 0.0) { vec3 L = lumLit(q); float e = 0.3 * uLumM.z, t = dot(L, vec3(0.333)) + 0.04;\n"
+    "      vec2 g = vec2(dot(lumLit(q + vec2(e, 0.0)), vec3(0.333)), dot(lumLit(q + vec2(0.0, e)), vec3(0.333))) + 0.04 - t;\n"
+    "      float k = clamp(0.72 + 0.28*n.y + dot(n.xz, g / t) * 1.6, 0.3, 1.35) * bord * (1.0 - smoothstep(1.5, 3.4, vW.y - uLumY));\n"
+    "      col += mix(c, vec3(dot(c, vec3(0.333))), 0.4) * L * k * uLumM.w * (1.0 - lum) * clamp(1.08 - col, 0.0, 1.0); } }\n"
     "  float d = length(uCam - vW); float b = clamp((d - uBrumeD.x)/(uBrumeD.y - uBrumeD.x), 0.0, 1.0); b = b*(0.6 + 0.4*b);\n"
     "  if (uVoile.z > 0.0) b = max(b, uVoile.z * exp(-max(vW.y - uVoile.x, 0.0)/uVoile.y) * smoothstep(4.0, 16.0, d));\n"
     "  if (uLampe.w > 0.0) { vec3 e = uLampe.xyz - vW; float r = length(e) / uLampe.w; float k = clamp(1.0 - r, 0.0, 1.0);\n"     /* l'Animone qui éclaire : une lumière ronde autour de lui */
-    "    col += c * uLampeC.rgb * k * (0.6 + 0.4*max(dot(n, e / (r * uLampe.w + 0.001)), 0.0)) * (1.0 - vC.a) * clamp(1.0 - col, 0.0, 1.0);\n"
+    "    col += c * uLampeC.rgb * k * (0.6 + 0.4*max(dot(n, e / (r * uLampe.w + 0.001)), 0.0)) * (1.0 - lum) * clamp(1.0 - col, 0.0, 1.0);\n"
     "    b = mix(b, smoothstep(0.6, 1.0, r), uLampeC.a); }\n"     /* dans une grotte noire, l'ombre se compte depuis lui, plus depuis la caméra */
-    "  gl_FragColor = vec4(mix(col, uBrume, b*(1.0 - vC.a*0.6)), uTeinte.a); }\n";
+    "  gl_FragColor = vec4(mix(col, uBrume, b*(1.0 - lum*0.6)), uTeinte.a); }\n";
 /* le même, pour un modèle avec squelette : chaque sommet suit jusqu'à 4 os (32 os au plus, 3 lignes de matrice par os) */
 #define OS_MAX 32
 static const char *VS3D_OS =
     "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec4 aJ; attribute vec4 aW; attribute vec3 aU;\n"
     "uniform mat4 uVP; uniform mat4 uM; uniform vec4 uOs[96]; uniform mat3 uCouleur;\n"
-    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; varying vec3 vO; uniform mat4 uOmbreM;\n"
     "mat4 os(float j){ int i = int(j + 0.5) * 3; vec4 a = uOs[i]; vec4 b = uOs[i+1]; vec4 c = uOs[i+2];\n"
     "  return mat4(a.x,b.x,c.x,0.0, a.y,b.y,c.y,0.0, a.z,b.z,c.z,0.0, a.w,b.w,c.w,1.0); }\n"
     "void main(){ float t = aW.x + aW.y + aW.z + aW.w;\n"
     "  mat4 k = t < 0.01 ? mat4(1.0) : (aW.x*os(aJ.x) + aW.y*os(aJ.y) + aW.z*os(aJ.z) + aW.w*os(aJ.w)) / t;\n"
     "  vec4 w = uM * k * vec4(aP,1.0);\n"
-    "  vW = w.xyz; vN = normalize(mat3(uM) * mat3(k) * aN); vC = vec4(max(uCouleur * aC.rgb, 0.0), aC.a); vU = aU; gl_Position = uVP * w; }\n";
+    "  vW = w.xyz; vN = normalize(mat3(uM) * mat3(k) * aN); vC = vec4(max(uCouleur * aC.rgb, 0.0), aC.a); vU = aU; vO = (uOmbreM * vec4(w.xyz + vN*0.05, 1.0)).xyz; gl_Position = uVP * w; }\n";
 static const char *VS2D =
     "attribute vec2 aP; attribute vec2 aT; attribute vec4 aC; uniform mat4 uP;\n"
     "varying vec2 vT; varying vec4 vC;\n"
@@ -69,9 +93,9 @@ static const char *FS2D =
 static GLuint P3, P3OS, P2;
 static GLuint TEX_MODELES;   /* l'atlas des textures des modèles (textures.h) : 16 x 16 cases de 128 px (à part de TEX_ATLAS, la police de texte.h) */
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
-typedef struct { int appels, triangles, blocs, blocsVus, panneaux; } Stats;
+typedef struct { int appels, triangles, blocs, blocsVus, panneaux, ombreA, ombreT; } Stats;      /* ombreA, ombreT : les dessins des cartes d'ombre, comptés à part */
 static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
-typedef struct { GLint vp, m, vent, pousse, nuages, brins, coupe, voile, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur; } Uniformes3D;
+typedef struct { GLint vp, m, vent, pousse, nuages, brins, coupe, voile, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur, ombreM, ombreF, ombreD, lumM, lumY, allume; } Uniformes3D;
 static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
 static GLint U2proj;
 
@@ -178,6 +202,9 @@ static void cTourner(Constr *c, int n0, V3 p, float a) {
     if (COL_NOTE) for (int i = COL_K0; i < NCOLF; i++) { ColForme *f = &COLF[i]; float x = f->cx - p.x, z = f->cz - p.z, ux = f->ux, uz = f->uz;
         f->cx = p.x + x * k + z * s; f->cz = p.z - x * s + z * k; f->ux = ux * k + uz * s; f->uz = -ux * s + uz * k; }
 }
+/* les formes qui brillent (« lum »), pendant qu'on construit un décor de la carte : eclairage.h note la lumière qu'elles donnent et
+   renvoie le « lumineux » de leurs sommets (négatif : s'allume le soir) ; NULL : rien à noter */
+static float (*LUMN)(M4 m, V3 col, float lum);
 /* un triangle posé à la main : sans texture */
 static void cTri(Constr *c, V3 a, V3 b, V3 d, V3 col, float lum) {
     if (CREC) { CREC_AUTRE++; return; }
@@ -213,6 +240,7 @@ static V3 m4axes(M4 m) { return v3(vlen(v3(m.m[0], m.m[1], m.m[2])), vlen(v3(m.m
 /* formes de base, déformées par une matrice (position, rotation, taille) */
 static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
     colNoter(m, 1, 1, 2);
+    if (LUMN && lum > 0) lum = LUMN(m, col, lum);
     if (CREC) { CREC("sphere", m, 1, 1, col, lum, lon, lat); return; }
     V3 L = m4axes(m); float tour = PI * (L.x + L.z), haut = PI * L.y;     /* u : autour, v : du haut vers le bas */
     cIlot(0, 0, 0, tour, haut);
@@ -229,6 +257,7 @@ static void cSphere(Constr *c, M4 m, V3 col, float lum, int lon, int lat) {
 /* tronc de cône : rayon rb en bas (y = -0.5), rt en haut (y = 0.5) */
 static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int seg) {
     colNoter(m, fmaxf(rb, rt), .5f, 1);
+    if (LUMN && lum > 0) lum = LUMN(m, col, lum);
     if (CREC) { CREC("cylindre", m, rb, rt, col, lum, seg, 0); return; }
     V3 L = m4axes(m); float tour = PI * (L.x + L.z) * fmaxf(rb, rt), haut = L.y;      /* côté : u autour, v de haut en bas ; fonds : à plat */
     cIlot(1, -rb * L.x, -rb * L.z, rb * L.x, rb * L.z); cIlot(2, -rt * L.x, -rt * L.z, rt * L.x, rt * L.z); cIlot(0, 0, 0, tour, haut);
@@ -247,6 +276,7 @@ static void cTronc(Constr *c, M4 m, float rb, float rt, V3 col, float lum, int s
 }
 static void cBoite(Constr *c, M4 m, V3 col, float lum) {
     colNoter(m, 1, 1, 0);
+    if (LUMN && lum > 0) lum = LUMN(m, col, lum);
     if (CREC) { CREC("boite", m, 1, 1, col, lum, 0, 0); return; }
     V3 p[8]; for (int i = 0; i < 8; i++) p[i] = m4point(m, v3(i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1));
     V3 L = vmul(m4axes(m), 2); float X = L.x, Y = L.y, Z = L.z;     /* chaque face : u le long, v du haut vers le bas */
@@ -261,6 +291,7 @@ static void cBoite(Constr *c, M4 m, V3 col, float lum) {
 /* prisme (toit, tente) : arête en haut (y = 1) le long de z, base de x = −1 à 1 en y = −1, de z = −1 à 1 */
 static void cPrisme(Constr *c, M4 m, V3 col, float lum) {
     colNoter(m, 1, 1, 0);
+    if (LUMN && lum > 0) lum = LUMN(m, col, lum);
     if (CREC) { CREC("prisme", m, 1, 1, col, lum, 0, 0); return; }
     V3 a = m4point(m, v3(-1, -1, 1)), b = m4point(m, v3(1, -1, 1)), h = m4point(m, v3(0, 1, 1));
     V3 a2 = m4point(m, v3(-1, -1, -1)), b2 = m4point(m, v3(1, -1, -1)), h2 = m4point(m, v3(0, 1, -1));
@@ -280,7 +311,8 @@ static Mesh envoyer(Constr *c) {
     free(c->v); c->v = NULL; c->n = c->cap = 0;
     return m;
 }
-static void liberer(Mesh *m) { if (m->vbo) glDeleteBuffers(1, &m->vbo); m->vbo = 0; m->n = 0; }
+static void ombreOublier(GLuint vbo);     /* (plus bas : les dessins retenus pour les ombres) */
+static void liberer(Mesh *m) { if (m->vbo) { ombreOublier(m->vbo); glDeleteBuffers(1, &m->vbo); } m->vbo = 0; m->n = 0; }
 
 /* ---- la scène : lumière, brume, caméra ---- */
 typedef struct { V3 ciel, cielHaut, sol, soleil, soleilC, brume; float brumeProche, brumeLoin, nuit; } Ambiance;
@@ -339,6 +371,27 @@ static V3 LAMPE, LAMPE_C; static float LAMPE_R, LAMPE_NOIR;
 /* la nature (nature.h) : pareil, posée par natureScene avant scene3D ; à 0 (combat, aperçus…) rien ne bouge */
 static struct { float vent[4], pousse[NPOUSSE][4], nuages[3], voile[3]; } NATV;
 static float SCENE_COUPE = -1000; static Ambiance SCENE_A;      /* SCENE_A : la lumière de la scène en cours (l'eau, les nuages) */
+/* les ombres et les lumières de la scène (eclairage.h les prépare juste avant scene3D ; à zéro ensuite : un portrait, un aperçu n'en ont pas) */
+static struct {
+    M4 m; float decor, persos, force, dx, dy, dk;      /* la carte d'ombre : sa matrice (−1 à 1, z de 0 à 1) ; présentes ou non ; leur force ; celle des personnages dans la même */
+    float lx, lz, lk, lum, ly, allume;                 /* la carte des lumières : son coin, 1 / sa taille, sa force, la hauteur du sol ; l'heure des vitres (0 le jour, 1 le soir) */
+    GLuint texO, texL; int note;                       /* note : les dessins de cette scène sont retenus pour l'ombre de l'image suivante */
+} ECL = {.allume = 1};
+/* ce qui porte une ombre et bouge (personnages, Animones, coffres…) : retenu en le dessinant, redessiné vu du soleil à l'image
+   suivante (une image de retard ne se voit pas ; aucun écran n'a rien à faire pour avoir ses ombres) */
+#define OMB_NOTE 160
+typedef struct { GLuint vbo; int n, nos, os; M4 m; } OmbNote;
+static OmbNote OMBN[OMB_NOTE]; static int NOMBN; static float OMBOS[OMB_NOTE * 16 * 12]; static int NOMBOS;
+static V3 OMB_C; static float OMB_R = 9; static int OMB_FIXE;       /* autour de qui, jusqu'où ; OMB_FIXE : retenir aussi ce qui n'est pas déplacé (l'arène) */
+static void ombreNoter(const Mesh *m, const M4 *t, const float *os, int nos, float r, float alpha) {
+    if (alpha < .95f || r > 1.25f || m->n < 60 || NOMBN >= OMB_NOTE) return;           /* une lueur, un effet, un œil : pas d'ombre */
+    if (!OMB_FIXE && !t->m[12] && !t->m[14]) return;                                   /* un morceau de la carte : il a déjà la sienne */
+    if (!(fabsf(t->m[12] - OMB_C.x) < OMB_R && fabsf(t->m[14] - OMB_C.z) < OMB_R)) return;
+    if (os && NOMBOS + nos * 12 > (int)(sizeof OMBOS / sizeof *OMBOS)) return;
+    OmbNote *o = &OMBN[NOMBN++]; o->vbo = m->vbo; o->n = m->n; o->m = *t; o->nos = os ? nos : 0; o->os = NOMBOS;
+    if (os) { memcpy(OMBOS + NOMBOS, os, sizeof(float) * 12 * nos); NOMBOS += nos * 12; }
+}
+static void ombreOublier(GLuint vbo) { for (int i = 0; i < NOMBN; i++) if (OMBN[i].vbo == vbo) OMBN[i].n = 0; }
 static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
     VP = m4mul(proj, vue); CAM = cam; SCENE_A = *a; plansCalculer();
     for (int k = 1; k >= 0; k--) {   /* les deux programmes 3D reçoivent la même scène ; on finit sur P3 */
@@ -350,10 +403,14 @@ static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
         glUniform3f(u->brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(u->brumeD, a->brumeProche, a->brumeLoin);
         glUniform3f(u->cam, cam.x, cam.y, cam.z); glUniform1f(u->nuit, a->nuit); glUniform1f(u->brut, 0);
         glUniform1f(u->coupe, SCENE_COUPE); glUniform3f(u->voile, NATV.voile[0], NATV.voile[1], NATV.voile[2]);
+        glUniformMatrix4fv(u->ombreM, 1, GL_FALSE, ECL.m.m); glUniform4f(u->ombreF, ECL.decor, ECL.persos, ECL.force, 0); glUniform3f(u->ombreD, ECL.dx, ECL.dy, ECL.dk);
+        glUniform4f(u->lumM, ECL.lx, ECL.lz, ECL.lk, ECL.lum); glUniform1f(u->lumY, ECL.ly); glUniform1f(u->allume, ECL.allume);
         glUniform4f(u->lampe, LAMPE.x, LAMPE.y, LAMPE.z, LAMPE_R); glUniform4f(u->lampeC, LAMPE_C.x, LAMPE_C.y, LAMPE_C.z, LAMPE_NOIR);
     }
     glUniform4fv(U3.vent, 1, NATV.vent); glUniform4fv(U3.pousse, NPOUSSE, NATV.pousse[0]); glUniform3fv(U3.nuages, 1, NATV.nuages); glUniform4f(U3.brins, 0, 0, 0, 0);   /* (P3) */
     memset(&NATV, 0, sizeof NATV);
+    if (ECL.texO || ECL.texL) { glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, ECL.texO); glActiveTexture(GL_TEXTURE2); glBindTexture(GL_TEXTURE_2D, ECL.texL); glActiveTexture(GL_TEXTURE0); }
+    ECL.note = ECL.persos > 0; ECL.decor = ECL.persos = ECL.lum = 0; ECL.allume = 1;      /* posés avant chaque scène du monde ou du combat (eclairage.h) */
     LAMPE_R = 0;
     glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE); glEnable(GL_CULL_FACE); glCullFace(GL_BACK); glFrontFace(GL_CCW);
 }
@@ -361,6 +418,7 @@ static M4 DESSIN_AUTOUR; static int DESSIN_AUTOUR_ON;     /* un objet tourné da
 static void dessiner(const Mesh *m, M4 modele, float r, float g, float b, float alpha) {
     if (!m->vbo || !m->n) return;
     if (DESSIN_AUTOUR_ON) modele = m4mul(DESSIN_AUTOUR, modele);
+    if (ECL.note) ombreNoter(m, &modele, NULL, 0, r, alpha);
     glUseProgram(P3);
     glUniformMatrix4fv(U3.m, 1, GL_FALSE, modele.m); glUniform4f(U3.teinte, r, g, b, alpha);
     glBindBuffer(GL_ARRAY_BUFFER, m->vbo);
@@ -378,6 +436,7 @@ static void dessinerM(const Mesh *m, M4 modele) { dessiner(m, modele, 1, 1, 1, 1
 /* un maillage avec squelette (VFOS flottants par sommet : ceux de dessiner + 4 os + 4 poids) ; os : 12 flottants par os */
 static void dessinerOs(const Mesh *m, M4 modele, const float *os, int nos, float r, float g, float b, float alpha) {
     if (!m->vbo || !m->n) return;
+    if (ECL.note) ombreNoter(m, &modele, os, nos, r, alpha);
     glUseProgram(P3OS);
     glUniformMatrix4fv(U3OS.m, 1, GL_FALSE, modele.m); glUniform4f(U3OS.teinte, r, g, b, alpha);
     glUniform4fv(U3OS.os, nos * 3, os);
@@ -407,7 +466,7 @@ static Mesh OMBRE;
 static void dessinerOmbre(V3 p, float r) {
     glUseProgram(P3); glUniform1f(U3.brut, 1);
     glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(GL_FALSE);
-    dessiner(&OMBRE, m4mul(m4trans(v3(p.x, p.y + 0.02f, p.z)), m4echelle(v3(r, 1, r))), 0.1f, 0.12f, 0.08f, 0.32f);
+    dessiner(&OMBRE, m4mul(m4trans(v3(p.x, p.y + 0.02f, p.z)), m4echelle(v3(r, 1, r))), 0.1f, 0.12f, 0.08f, ECL.note ? .14f : 0.32f);      /* avec une vraie ombre : juste un peu de sombre sous les pieds */
     glDepthMask(GL_TRUE); glDisable(GL_BLEND); glUniform1f(U3.brut, 0);
 }
 
@@ -419,7 +478,8 @@ static void renduInit(void) {
         u->vp = U("uVP"); u->m = U("uM"); u->vent = U("uVent"); u->pousse = U("uPousse"); u->nuages = U("uNuages"); u->brins = U("uBrins"); u->coupe = U("uCoupe"); u->voile = U("uVoile"); u->soleil = U("uSoleil"); u->soleilC = U("uSoleilC");
         u->ciel = U("uCiel"); u->sol = U("uSol"); u->brume = U("uBrume"); u->brumeD = U("uBrumeD"); u->cam = U("uCam"); u->teinte = U("uTeinte");
         u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs"); u->lampe = U("uLampe"); u->lampeC = U("uLampeC");
-        glUseProgram(p); glUniform1i(U("uAtlas"), 0);
+        u->ombreM = U("uOmbreM"); u->ombreF = U("uOmbreF"); u->ombreD = U("uOmbreD"); u->lumM = U("uLumM"); u->lumY = U("uLumY"); u->allume = U("uAllume");
+        glUseProgram(p); glUniform1i(U("uAtlas"), 0); glUniform1i(U("uOmbreT"), 1); glUniform1i(U("uLumT"), 2);
 #undef U
     }
     U3OS.couleur = glGetUniformLocation(P3OS, "uCouleur"); couleurMatrice(NULL);

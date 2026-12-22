@@ -369,6 +369,10 @@ static void mondeDessiner3D(void) {
     V3 cible, oeil = cameraOeil(&cible);
     Ambiance am = C.amb, *a = &am; natureBrume(a);      /* le brouillard au loin (nature.h) */
     natureMaj();
+    { Mon *q = P.n && EC.suiv && suiveurVisible() && nuitFacteur() > 0 ? &P.equipe[vieSuiveur()] : NULL;      /* le soir, un Animone Flamme, Étincelle ou Lumière qui suit éclaire un peu */
+      int fl = q && aLeType(q, "flamme"), et = q && (aLeType(q, "etincelle") || aLeType(q, "lumiere"));
+      LUM_SUIV = M.suiv; LUM_SUIVF = fl || et ? EC.suivF * nuitFacteur() * (fl ? lumVacille(3, 1) : 1) : 0; LUM_SUIVC = fl ? v3(1, .66f, .36f) : v3(1, .93f, .62f); }
+    eclairagePreparer(v3(M.x, M.y, M.z), a->soleil, 0);      /* les ombres et les lumières (eclairage.h) */
     M4 proj = m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
     natureMiroir(vue, proj, oeil, a);              /* le reflet dans l'eau, avant l'image */
     ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());
@@ -401,6 +405,7 @@ static void mondeDessiner3D(void) {
     }
     dessinerEau(); natureDessinerApres();
     pecheDessiner3D();
+    halosDessiner(v3(M.x, M.y, M.z));      /* les halos des lampes, les lucioles */
     dessinerMeteo();
     photoApres3D();                  /* le mode photo : le filtre et le cadre */
     albumApres3D();                  /* une photo : le monde seul, avant l'interface */
