@@ -32,10 +32,17 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
 enum { AP_PEAU, AP_VISAGE, AP_YEUX, AP_NEZ, AP_JOUES, AP_CHEVEUX, AP_BARBE, AP_HAUT, AP_BAS, AP_CHAUSSURES, AP_CHAPEAU, AP_ACCESSOIRE, AP_N };   /* visage, yeux, nez, joues : demande de steve 2026-12-14 ; barbe : 2026-12-21 */
 typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look;   /* taille : en %, 0 = 100 (60 : un enfant ; demande de steve 2026-12-14) */
-/* un personnage dessiné : un maillage qui suit ses 15 os (apparence.h, persoPose), son échelle ; puis où en est son mouvement (fondus) */
+/* une pose : les angles des articulations d'un personnage (gestes.h, persoPose), côté 0 = gauche, 1 = droite */
+typedef struct { float dx, saut; V3 bassin, buste, tete, bras[2], cuisse[2]; float coude[2], avbras[2], avY[2], genou[2], pied[2]; } PoseP;
+/* un personnage dessiné : un maillage qui suit ses 19 os (apparence.h, persoPose), son échelle ; puis où en est son mouvement (fondus) */
 typedef struct { Mesh c, loin;           /* le maillage, et le même en plus simple (vu à plus de PERSO_LOIN mètres) */
     float e, pas, course, assis, phase, vu;
-    int geste; float gDeb, gFin, g[20], tete, teteBut; } PersoM;   /* le geste en cours (GST_*, apparence.h), sa pose fondue (GP_*), la tête tournée vers quelqu'un */
+    int geste, gesteVu; float gesteT, gFin, gw; PoseP gp;       /* le geste en cours (GE_*, GST_*, poses.h), son temps, son poids, la pose adoucie */
+    int expr, exprVu; float exprT, parle;                 /* l'expression voulue (EX_*, 0 : celle du geste), depuis quand ; parle : encore tant de secondes à parler */
+    float regard, regardA;                                /* la tête tournée vers quelqu'un (radians, par rapport au corps), et adoucie */
+    float sMonte[2], sIncl[2];                            /* les sourcils, adoucis */
+    V3 bouche, oeil, cBouche, cOeil; int pres;            /* où sont la bouche et l'œil gauche (repère des pièces), leurs couleurs ; pres : vu de près */
+    V3 main[2], tete; } PersoM;                           /* où sont les mains et la tête dans le monde, à la dernière image */
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;

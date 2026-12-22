@@ -749,7 +749,19 @@ les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).
 
-**Gestes des habitants et du héros** (demande de steve, 2026-12-22) : 20 gestes sur le même squelette (`gestePose` d'apparence.h), déclenchés par
+**Visages, gestes et mode photo** (demande de steve, 2026-12-22) :
+- **Visages** : 13 expressions (joie, fou rire, colère, surprise, larmes, clin d'œil…). Dans un dialogue, le portrait de celui qui parle apparaît au-dessus de la boîte, sa bouche
+  bouge et son expression suit ce qu'il dit ; on peut la choisir en commençant la réplique par `[joie]`, `[rire]`, `[triste]`, `[pleure]`, `[colere]`, `[surprise]`, `[pensif]`,
+  `[clin]`, `[gene]`, `[amour]`, `[decide]`, `[dort]` ou `[neutre]`. En combat, les têtes du héros et du dresseur réagissent aux coups, aux K.O. et aux captures.
+- **Roue des gestes** : ZL ou clic du stick gauche (G au clavier, bouton au visage sous le zoom au doigt) : saluer, danser, s'asseoir, applaudir, sauter de joie, rire, pleurer, bouder,
+  cœur, dormir, victoire, réfléchir. Les autres joueurs en ligne les voient. La touche se change dans Options → Touches de la manette.
+- **Habitants** : quand on passe tout près, ils se tournent et disent un mot sur l'heure, le temps, la tenue ou l'Animone de tête, et ils répondent aux gestes. Les phrases :
+  `contenu/reactions.json` (atelier → Tous les fichiers JSON).
+- **Mode photo** : roue des gestes → Photo, ou album → Prendre une photo. 19 poses, visages, sens, Animones autour du héros, 7 filtres, 7 cadres, caméra libre ; la photo va dans
+  l'album, d'où elle se partage au panneau du village.
+- **Pêche** : le héros lance, attend, sursaute, mouline avec une vraie canne qui plie, puis l'Animone bondit hors de l'eau.
+
+**Gestes des habitants et du héros** (demande de steve, 2026-12-22) : 20 gestes sur le même squelette (`gestePose` de poses.h), déclenchés par
 `source/gestes.h` d'après ce qui se passe. Un habitant tourne la tête vers le héros et le salue quand il approche, parle avec les mains, ouvre les bras à une
 question, tend l'objet qu'il donne, lève les mains pour soigner ; un dresseur montre le héros du doigt, vient en marchant, et baisse la tête s'il est battu ;
 sans rien à faire, chacun réfléchit, croise les bras, s'étire… Le héros hoche la tête, prend l'objet, ramasse, pêche (avec une canne), câline, pioche et pousse les

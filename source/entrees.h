@@ -9,7 +9,9 @@ typedef struct {
     int haut, bas, gauche, droite;   /* flèches appuyées à cette image (menus) */
     int tap; float tx, ty;   /* un toucher bref à cette image (pixels) */
     float glisse;            /* un doigt qui glisse vers le bas (+) ou le haut (-) à cette image (pixels) : faire défiler une liste */
-    float glisseX;           /* le même, vers la droite (+) ou la gauche (-) : tourner un modèle (apercu3d.h) */
+    float glisseX;           /* pareil, de gauche (-) à droite (+) : tourner la caméra du mode photo, un modèle (apercu3d.h) */
+    int geste;               /* la roue des gestes (ZL, clic du stick gauche, G au clavier) */
+    int fleches;             /* tenu : une flèche du clavier ou de la croix (elles règlent le mode photo, sans bouger la caméra) */
     int balaye;              /* un doigt a balayé l'écran à l'horizontale : 1 = vers la gauche (la page d'après), -1 = vers la droite */
     int zoom, recentrer;     /* caméra : changer de cran de zoom, revenir derrière le joueur (appuyés à cette image) */
     float zoomPlus;          /* zoom libre à cette image (molette, pincement) : > 0 plus loin, < 0 plus près (en log de la distance) */
@@ -30,10 +32,10 @@ static int AUTOTEST;         /* un scénario de test joue à la place du joueur 
    « + » ouvre toujours le menu et « - » les mesures ; L et R tenus tournent toujours la caméra. */
 enum { BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_ZL, BT_ZR, BT_PLUS, BT_MOINS, BT_N };
 static const char *BT_NOM[BT_N] = {"A", "B", "X", "Y", "L", "R", "ZL", "ZR", "+", "-"};
-enum { ACT_OK, ACT_RETOUR, ACT_MENU, ACT_Y, ACT_LB, ACT_RB, ACT_COURIR, ACT_N };
-static const char *ACT_NOM[ACT_N] = {"Valider / parler", "Retour", "Menu", "Action Y", "Onglet gauche", "Onglet droit", "Courir (maintenu)"};
-static const int ACT_DEFAUT[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B};
-static int touches[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B};
+enum { ACT_OK, ACT_RETOUR, ACT_MENU, ACT_Y, ACT_LB, ACT_RB, ACT_COURIR, ACT_GESTE, ACT_N };
+static const char *ACT_NOM[ACT_N] = {"Valider / parler", "Retour", "Menu", "Action Y", "Onglet gauche", "Onglet droit", "Courir (maintenu)", "Gestes"};
+static const int ACT_DEFAUT[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B, BT_ZL};
+static int touches[ACT_N] = {BT_A, BT_B, BT_X, BT_Y, BT_L, BT_R, BT_B, BT_ZL};
 static int toucheAttend = -1, toucheVue = -1;    /* on attend le nouveau bouton de cette action ; le dernier bouton appuyé */
 static int btDepuisSDL(int b) {
     switch (b) {
@@ -62,6 +64,7 @@ static void entreesBouton(int bt) {   /* un bouton appuyé : les actions qui l'o
     if (bt == touches[ACT_Y]) IN.y = 1;
     if (bt == touches[ACT_LB]) IN.lb = 1;
     if (bt == touches[ACT_RB]) IN.rb = 1;
+    if (bt == touches[ACT_GESTE]) IN.geste = 1;
     if (bt == BT_MOINS) IN.mesures = 1;
 }
 
@@ -108,6 +111,7 @@ static void entreesEvenement(SDL_Event *e) {
         case SDLK_c: IN.recentrer = 1; break;
         case SDLK_e: IN.y = 1; break;
         case SDLK_r: IN.zoom = 1; break;
+        case SDLK_g: IN.geste = 1; break;
         case SDLK_F3: IN.mesures = 1; break;
         }
         break;
@@ -121,6 +125,7 @@ static void entreesEvenement(SDL_Event *e) {
     case SDL_CONTROLLERBUTTONDOWN:
         switch (e->cbutton.button) {
         case SDL_CONTROLLER_BUTTON_RIGHTSTICK: IN.zoom = 1; break;
+        case SDL_CONTROLLER_BUTTON_LEFTSTICK: IN.geste = 1; break;
         case SDL_CONTROLLER_BUTTON_DPAD_UP: IN.haut = 1; break;
         case SDL_CONTROLLER_BUTTON_DPAD_DOWN: IN.bas = 1; break;
         case SDL_CONTROLLER_BUTTON_DPAD_LEFT: IN.gauche = 1; break;
@@ -185,7 +190,7 @@ static void entreesEvenement(SDL_Event *e) {
 }
 /* au début de chaque image */
 static void entreesDebut(void) {
-    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = IN.glisseX = 0; IN.balaye = 0;
+    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = IN.glisseX = 0; IN.balaye = 0; IN.geste = 0;
     IN.zoom = IN.recentrer = IN.mesures = 0; IN.zoomPlus = 0;
     IN.lb = IN.rb = 0; IN.ntexte = 0; IN.texte[0] = 0; IN.effacer = 0;
 }
@@ -204,6 +209,8 @@ static void entreesTenues(void) {
         if (k[SDL_GetScancodeFromKey(SDLK_EQUALS)] || k[SDL_GetScancodeFromKey(SDLK_PLUS)] || k[SDL_SCANCODE_KP_PLUS]) IN.zoomTenu -= 1;
         if (k[SDL_GetScancodeFromKey(SDLK_MINUS)] || k[SDL_SCANCODE_KP_MINUS]) IN.zoomTenu += 1;
     }
+    IN.fleches = k[SDL_SCANCODE_LEFT] || k[SDL_SCANCODE_RIGHT] || k[SDL_SCANCODE_UP] || k[SDL_SCANCODE_DOWN] || k[SDL_SCANCODE_A] || k[SDL_SCANCODE_D] || k[SDL_SCANCODE_W] || k[SDL_SCANCODE_S];
+    if (MANETTE) for (int b = SDL_CONTROLLER_BUTTON_DPAD_UP; b <= SDL_CONTROLLER_BUTTON_DPAD_RIGHT; b++) if (SDL_GameControllerGetButton(MANETTE, (SDL_GameControllerButton)b)) IN.fleches = 1;
     if (MANETTE) {
         float sx = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTX) / 32767.f, sy = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTY) / 32767.f;
         if (fabsf(sx) > 0.2f || fabsf(sy) > 0.2f) { IN.mx += sx; IN.my += sy; }

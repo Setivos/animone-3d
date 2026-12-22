@@ -2740,7 +2740,7 @@ def jeu_api(quoi, d):
             pid, p = _session(d)
             moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:40],
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
-                   'marche': int(bool(d.get('marche'))), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)), 'va': re.sub(r'[^a-z0-9-]', '', str(d.get('va', '')))[:23],
+                   'marche': int(bool(d.get('marche'))), 'geste': int(_nombre(d.get('geste'), 0, 63)), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)), 'va': re.sub(r'[^a-z0-9-]', '', str(d.get('va', '')))[:23],
                    'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39],
                    'look': re.sub(r'[^a-z0-9:,#-]', '', str(d.get('look', '')))[:600]}     # l'apparence du héros (source/apparence.h)
             ancienne = (_presence.get(pid) or {}).get('carte', '')
@@ -2751,7 +2751,7 @@ def jeu_api(quoi, d):
                     journal('fantôme : %r' % e)
             _presence[pid] = moi
             autres = [v for k, v in _presence.items() if k != pid]
-            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'suit', 'brillant', 'monture', 'tc', 'va', 'titre', 'look')}
+            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'geste', 'suit', 'brillant', 'monture', 'tc', 'va', 'titre', 'look')}
                    for v in autres if v['carte'] == moi['carte']]
             mreg = multi_reglages()
             tous = [{'id': v['id'], 'nom': v['nom'], 'lieu': v['lieu'] or v['carte'], 'ici': int(v['carte'] == moi['carte']),

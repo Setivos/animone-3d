@@ -313,6 +313,7 @@ static int autotestEnLigne(float dt) {
             ATL.k = 0;
         }
         if (EL.nautres >= 1 && EL.vNtous >= 1) {
+            static int vuGeste; if (!vuGeste++) { ElAutre *li = atlAutre("Lina"); PersoM *pm = li ? joueurEnLigne(&li->r) : NULL; verifier(li && li->r.geste == GE_DANSER && (!li->r.look[0] || (pm && pm->geste == GE_DANSER)), "on voit le geste de Lina (elle danse)"); }
             ElAutre *a = &EL.autres[0];
             M.nlignes = 0;                                     /* (les textes du départ) */
             M.angle = atan2f(a->x - M.x, a->z - M.z); CAMERA.cran = 2;
@@ -674,6 +675,20 @@ static int autotestTactile(float dt) {
         else if (FLU.etat == 1 && FLU.fait > 20) { attBouton(PB_B); ATL.k2 = 1; }
         else if (ATL.k2 == 1 && MN.page == PG_OPTIONS) { verifier(FLU.etat == 0 && MN.sel == OPT_FLUIDITE, "au doigt : le test de fluidité se lance et s'arrête"); atlSuite(); }
         else if (AT.t > 20) { verifier(0, "au doigt : le test de fluidité se lance et s'arrête"); atlSuite(); } break;
+    case 92: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); MN.page = PG_AUCUNE; float x, y, r; gesteBoutonPos(&x, &y, &r); attTap(x, y); }
+        else if (AT.t > .3f) { verifier(RG.on, "au doigt : le bouton au visage ouvre la roue des gestes"); capture("98u-tactile-roue"); atlSuite(); } break;
+    case 93: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y; mjToile(); rouePos(GE_SALUER, &x, &y); attTap(vx(x), vy(y)); }
+        else if (AT.t > .25f) { verifier(!RG.on && JOUEUR.geste == GE_SALUER, "au doigt : toucher « Saluer »"); atlSuite(); } break;
+    case 94: if (!ATL.k) { ATL.k = 1; AT.t = 0; RG.on = 1; RG.t = 1; mjToile(); attTap(vx(VW - 150), vy(VH - 58)); }
+        else if (AT.t > .4f) { verifier(PHO.on && !RG.on, "au doigt : « Photo » ouvre le mode photo"); capture("98v-tactile-mode-photo"); atlSuite(); } break;
+    case 95: if (!ATL.k) { ATL.k = 1; AT.t = 0; PHO.v[PL_POSE] = 0; mjToile(); attTap(vx(PH_X + PH_L - 30), vy(phY(PL_POSE) + 20)); }
+        else if (AT.t > .25f) { verifier(PHO.v[PL_POSE] == 1 && JOUEUR.geste == 1, "au doigt : la pose d'après"); atlSuite(); } break;
+    case 96: { static float az; if (!ATL.k) { ATL.k = 1; AT.t = 0; az = PHO.az; attBalaye(1); }
+        else if (AT.t > .5f) { verifier(fabsf(PHO.az - az) > .1f, "au doigt : glisser tourne la caméra"); atlSuite(); } } break;
+    case 97: { static int n; if (!ATL.k) { ATL.k = 1; AT.t = 0; albumLire(); n = AL.n; mjToile(); attTap(vx(VW - 98), vy(VH / 2 + 138)); }
+        else if (AT.t > .4f) { verifier(PHO.fait && (AL.n == n + 1 || AL.n == MAXPHOTOS), "au doigt : le déclencheur prend la photo"); atlSuite(); } } break;
+    case 98: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(VW - 110), vy(48)); }
+        else if (AT.t > .25f) { verifier(!PHO.on && !JOUEUR.geste, "au doigt : « Sortir » du mode photo"); albumJeter(AL.n - 1); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -1532,7 +1547,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 12 && AT.t > .3f) { capture("57-peche"); ATH.i = 0; ATH.phase = 13; AT.t = 0; break; }
         if (ATH.phase == 13) {
             if (ETAT == E_COMBAT) { verifier(B.sauvage.esp == PE.esp || PE.esp < 0, "un Animone pêché : le combat"); ETAT = E_MONDE; M.versCombat = 0; ATH.phase = 14; AT.t = 0; break; }
-            if (AT.t > .15f) { PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; AT.t = 0; if (++ATH.i > 6) { verifier(0, "ferrer trois fois"); ATH.phase = 14; } }
+            if (AT.t > .15f && PE.etat == PE_FERRER) { PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; AT.t = 0; if (++ATH.i > 6) { verifier(0, "ferrer trois fois"); ATH.phase = 14; } }
             break; }
         if (ATH.phase == 14) {      /* une grotte sombre, sans puis avec un Animone qui éclaire */
             Mon lumiere = nouveauMon(atEspece("flamme"), 10); int n0 = P.n;
@@ -2736,13 +2751,13 @@ static int autotestMaj(float dt) {
         static float poids; static int vus;
         Habitant *h = ATH.phase < 6 ? atHabitant("Lili") : atHabitant("Jules");
         if (ATH.phase == 0) {
-            int sain = 1; for (int g = 1; g < GST_N; g++) for (int k = 0; k < 40; k++) { float p[GP_N]; gestePose(g, k * .1f, p); for (int i = 0; i < GP_N; i++) if (!(fabsf(p[i]) < 3.2f)) sain = 0; if (p[GP_W] != 1) sain = 0; }
+            int sain = 1; for (int g = 1; g < GE_NB; g++) { float ecart = 0; for (int k = 0; k < 40; k++) { PoseP p, z; gestePose(g, k * .1f, &p); gestePose(0, k * .1f, &z); const float *q = (const float *)&p, *r = (const float *)&z; for (size_t i = 0; i < sizeof p / sizeof *q; i++) { if (!(fabsf(q[i]) < 6.9f)) sain = 0; ecart = fmaxf(ecart, fabsf(q[i] - r[i])); } } if (ecart < .1f) sain = 0; }
             verifier(sain, "chaque geste a sa pose");
             heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 20.6f); h = atHabitant("Lili");
             verifier(h && h->pm.c.vbo, "Lili est là"); if (!h) { ATH.phase = 0; suivante(); break; }
             h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 0; h->pm.geste = 0; M.angle = PI; poids = 0; ATH.phase = 1; AT.t = 0; break; }
         if (!h) { verifier(0, "l'habitant des gestes est là"); ATH.phase = 0; suivante(); break; }
-        if (ATH.phase == 1) { if (h->pm.geste == GST_SALUE) poids = fmaxf(poids, h->pm.g[GP_W]);
+        if (ATH.phase == 1) { if (h->pm.geste == GST_SALUE) poids = fmaxf(poids, h->pm.gw);
             M.camAngle = 1.15f; if (AT.t > .6f && AT.t - dt <= .6f) capture("85a-salue");
             if (AT.t < .8f) break;
             verifier(h->salue && poids > .8f, "le héros approche : elle salue de la main");
@@ -2752,7 +2767,7 @@ static int autotestMaj(float dt) {
             GES.qui = (int)(h - C.pnj); GES.num = 1; M.nlignes = 0; M.ligne = 0; dire("Lili : Les Animones de la forêt adorent les baies, surtout le matin !"); dire("Tu reçois 1 x Potion !"); dire("Lili : Tu reviendras me voir ?");
             ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85b-parle"); if (AT.t < .6f) break;
-            verifier((h->pm.geste == GST_PARLE || h->pm.geste == GST_PARLE2) && h->pm.g[GP_W] > .8f, "elle parle avec les mains");
+            verifier((h->pm.geste == GST_PARLE || h->pm.geste == GST_PARLE2) && h->pm.gw > .8f, "elle parle avec les mains");
             verifier(JOUEUR.geste == GST_OUI, "le héros l'écoute en hochant la tête"); verifier(M.marche == 0 && h->marche == 0, "personne ne reste un pied en l'air pendant qu'on parle");
             M.ligne = 1; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85c-donne"); if (AT.t < .6f) break;
@@ -2931,7 +2946,76 @@ static int autotestMaj(float dt) {
             ATH.i++; break; }
         if (ATH.phase == 3) { P.equipe[B.moi].esp = 0; B.attT = 0; B.attAtt = -1; B.issue = 3; combatFinir(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
-    case 89: { /* les Animones vivent sur les cartes (demande de steve, 2026-12-22) : sauvages visibles qu'on attaque en marchant dessus et qui
+    case 89: { /* celui qui parle : son visage au-dessus du dialogue (demande de steve, 2026-12-22 : « ajoute sur les dialogues les visages avec expression ») */
+        Habitant *h = atHabitant("Lili");
+        if (ATH.phase == 0) {
+            verifier(exprDuTexte("Haha, trop drôle !") == EX_RIRE && exprDuTexte("Grr... Dégage !") == EX_COLERE && exprDuTexte("Snif... il est parti.") == EX_PLEURE && exprDuTexte("QUOI ?! Incroyable !") == EX_SURPRISE
+                     && exprDuTexte("Je me demande où il va...") == EX_PENSIF && exprDuTexte("Merci beaucoup !") == EX_JOIE && exprDuTexte("La route est au nord.") == EX_NEUTRE, "l'expression se lit dans les mots");
+            char e[60] = "Lili : [colere] Bonjour."; int x = exprEtiquette(e); verifier(x == EX_COLERE && !strcmp(e, "Lili : Bonjour."), "une étiquette choisit l'expression, et ne s'écrit pas"); snprintf(e, sizeof e, "Lili : [pas une expression] Oui"); verifier(exprEtiquette(e) == -1 && strstr(e, "[pas"), "un autre texte entre crochets reste");
+            heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 19.7f); h = atHabitant("Lili"); if (!h) { verifier(0, "Lili est là"); ATH.phase = 0; suivante(); break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 1; M.angle = PI; M.camAngle = 1.f; M.nlignes = 0; M.ligne = 0;
+            dire("Lili : Haha ! Ton Animone m'a chatouillé le nez, c'était trop drôle !"); dire("Lili : Grr ! Quelqu'un a marché sur mes fleurs. Ça suffit !"); dire("Lili : [pleure] Snif... Elles étaient si belles."); dire("Lili : Quoi ?! Tu m'en rapportes ? Incroyable !"); dire("Tu reçois 1 x Potion !");
+            ATH.phase = 1; AT.t = 0; break; }
+        if (!h) { verifier(0, "Lili est là"); ATH.phase = 0; suivante(); break; }
+        if (ATH.phase >= 1 && ATH.phase <= 4) { static const int EX[4] = {EX_RIRE, EX_COLERE, EX_PLEURE, EX_SURPRISE}; static const char *NO[4] = {"89a-rire", "89b-colere", "89c-pleure", "89d-surprise"}; int k = ATH.phase - 1;
+            if (AT.t > .7f && AT.t - dt <= .7f) { capture(NO[k]); verifier(DV.qui == &h->pm && DV.expr == EX[k] && h->pm.expr == EX[k] && !strncmp(M.lignes[k], "Lili : ", 7) && strncmp(DV.reste, "Lili", 4), k == 0 ? "Lili rit" : k == 1 ? "Lili se fâche" : k == 2 ? "Lili pleure (étiquette)" : "Lili est surprise");
+                if (!k) verifier(h->pm.parle > 0 && JOUEUR.expr == EX_JOIE, "sa bouche bouge, et le héros sourit"); }
+            if (AT.t < .9f) break;
+            M.ligne++; ATH.phase++; AT.t = 0; break; }
+        if (ATH.phase == 5) { if (AT.t < .2f) break; verifier(!DV.qui, "une ligne sans personne : pas de portrait"); M.nlignes = 0; M.ligne = 0; ATH.phase = 6; AT.t = 0; break; }
+        if (AT.t < .2f) break;
+        verifier(!DV.ligne[0] && h->pm.expr == 0 && JOUEUR.expr == 0, "le dialogue fini, chacun reprend son visage"); ATH.phase = 0; suivante(); break; }
+    case 90: { /* la roue des gestes, et les habitants qui réagissent (demande de steve, 2026-12-22) */
+        Habitant *h = atHabitant("Lili");
+        if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 10.5f, 20.4f); h = atHabitant("Lili"); if (!h) { ATH.phase = 0; suivante(); break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 1.5f; h->x = 10.5f; h->z = 18.5f; h->salue = 0; RE.carte[0] = 0; RE.force = 1; M.angle = PI; M.camAngle = 1.15f; CAMERA.voulu = CAMERA.dist = 5; M.nlignes = 0; srand(3); IN.geste = 1; ATH.phase = 1; AT.t = 0; break; }
+        if (!h) { ATH.phase = 0; suivante(); break; }
+        if (ATH.phase == 1) { if (AT.t > .4f && AT.t - dt <= .4f) capture("90a-roue"); if (AT.t < .5f) break; verifier(RG.on, "la roue des gestes s'ouvre"); IN.mx = 1; ATH.phase = 2; break; }
+        if (ATH.phase == 2) { verifier(RG.sel == GE_APPLAUDIR, "le stick choisit le geste"); RG.sel = GE_DANSER; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3) { if (AT.t > 1.4f && AT.t - dt <= 1.4f) capture("90b-danse"); if (AT.t < 1.5f) break;
+            verifier(!RG.on && JOUEUR.geste == GE_DANSER && JOUEUR.gw > .9f, "le héros danse"); verifier(h->pm.geste == GE_DANSER && RE.h[h - C.pnj].bulle[0], "Lili danse aussi, et dit un mot");
+            IN.my = -1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { IN.my = -1; if (AT.t < .15f) break; verifier(!JOUEUR.geste && h->pm.geste != GE_DANSER, "marcher arrête la danse"); M.x = 10.5f; M.z = 20.3f; M.angle = PI; M.vitesse = 0; M.camAngle = 1.15f; h->angle = 1.5f; h->salue = 0; RE.carte[0] = 0; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) { if (AT.t > .9f && AT.t - dt <= .9f) capture("90c-reaction"); if (AT.t < 1.f) break;
+            verifier(RE.h[h - C.pnj].bulleT > 0 && fabsf(angleVers(0, reactAngle(h) - h->angle, 1)) < .6f, "Lili se tourne vers le héros et lui parle"); SDL_Log("[test] elle dit : %s", RE.h[h - C.pnj].bulle);
+            { int vides = 0; char b[120]; for (int k = 0; k < 300; k++) { reactionTexte(b, sizeof b); if (!b[0] || strchr(b, '{')) vides++; } verifier(!vides, "ses phrases sont toutes complètes"); }
+            { cJSON *g = cJSON_GetObjectItem(reactionsJSON(), "gestes"); int ok = 1; for (int k = 1; k < GE_EMOTES; k++) if (!cJSON_GetArraySize(cJSON_GetObjectItem(g, GESTES[k].nom))) ok = 0; verifier(ok, "une réponse pour chaque geste de la roue"); }
+            M.x = 10.5f; M.z = 25.5f; ATH.phase = 6; AT.t = 0; break; }
+        if (AT.t < 4.5f) break;
+        verifier(fabsf(h->angle - 1.5f) < .1f, "le héros parti, elle reprend sa place"); RE.force = 0; RE.carte[0] = 0; ATH.phase = 0; suivante(); break; }
+    case 91: { /* le mode photo : pose, visage, Animones, filtre, cadre (demande de steve, 2026-12-22) */
+        static int n0; static const int REG[4][PL_N] = {{GE_VICTOIRE, 0, 0, 1, 1, 1, PF_CHAUD, PC_POLAROID}, {GE_COEUR, 0, 1, 1, 2, 0, PF_REVE, PC_COEURS}, {GE_ETOILE, 0, 0, 0, 2, 1, PF_BD, PC_ETOILES}, {GE_ASSIS, EX_CLIN + 1, 7, 1, 1, 2, PF_SEPIA, PC_CARTE}};
+        if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 12.5f, 16.5f); M.angle = PI; M.nlignes = 0; albumOuvrir(); n0 = AL.n; IN.y = 1; ATH.phase = 1; ATH.i = 0; AT.t = 0; break; }
+        if (ATH.phase == 1) { if (AT.t < .3f) break; verifier(PHO.on && !AL.ouvert, "l'album : « Prendre une photo » ouvre le mode photo"); int s = PHO.v[PL_FILTRE]; PHO.sel = PL_FILTRE; IN.droite = 1; ATH.phase = 2; PHO.v[PL_FILTRE] = s; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t < .1f) break; verifier(PHO.v[PL_FILTRE] == 1, "la croix change le filtre"); ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3) { for (int l = 0; l < PL_N; l++) PHO.v[l] = REG[ATH.i][l]; PHO.cache = ATH.i > 0; if (AT.t > .7f && AT.t - dt <= .7f) { char b[20]; snprintf(b, sizeof b, "91%c-photo", 'a' + ATH.i); capture(b); }
+            if (AT.t > .8f && AT.t - dt <= .8f) IN.a = 1;
+            if (AT.t < 1.3f) break; if (++ATH.i < 4) { AT.t = 0; break; }
+            verifier(AL.n == (n0 + 4 > MAXPHOTOS ? MAXPHOTOS : n0 + 4), "quatre photos dans l'album"); { GLenum er = glGetError(); verifier(!er, "les filtres se dessinent sans erreur"); }
+            IN.menu = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t < .3f) break; verifier(!PHO.on && AL.ouvert && AL.vue == AL.n - 1 && !JOUEUR.geste, "« Voir » ouvre la photo dans l'album"); capture("91e-album"); ATH.phase = 5; AT.t = 0; break; }
+        if (AT.t < .2f) break;
+        while (AL.n > n0) albumJeter(AL.n - 1); AL.ouvert = 0; AL.vue = -1; memset(PHO.v, 0, sizeof PHO.v); PHO.v[PL_SENS] = 0; PHO.v[PL_REGARD] = PHO.v[PL_ANIMONE] = 1; ATH.phase = 0; suivante(); break; }
+    case 92: { /* le héros pêche pour de vrai ; les visages en combat (demandes de steve, 2026-12-22) */
+        int lx, lz, ex, ez;
+        if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 1.5f, 1.5f); if (!atBordEau(&lx, &lz, &ex, &ez)) { verifier(0, "un bord de l'eau"); suivante(); break; }
+            M.x = lx + .5f; M.z = lz + .5f; M.y = hauteurSol(M.x, M.z); M.angle = atan2f((float)ex, (float)ez); M.camAngle = M.angle + PI / 2 + .35f; M.nlignes = 0; MN.page = PG_AUCUNE;
+            verifier(pecheEssayer() && JOUEUR.geste == GE_LANCE_LIGNE, "il lance la ligne"); PE.attente = 2.2f; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1) { if (AT.t > .35f && AT.t - dt <= .35f) capture("92a-lance"); if (AT.t > 1.7f && AT.t - dt <= 1.7f) { capture("92b-attend"); verifier(JOUEUR.geste == GE_PECHER, "il attend, la canne à la main"); }
+            if (PE.etat != PE_TOUCHE && AT.t < 4) break; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t > .3f && AT.t - dt <= .3f) { capture("92c-mord"); verifier(JOUEUR.geste == GE_TOUCHE, "ça mord : il sursaute"); IN.a = 1; ATH.phase = 3; AT.t = 0; } break; }
+        if (ATH.phase == 3) { if (AT.t < .6f) break; verifier(JOUEUR.geste == GE_FERRER, "il mouline, penché en arrière"); capture("92d-ferre"); PE.objet = 0; PE.esp = espIdx("goutelette"); PE.niv = 4; PE.reussis = 2; PE.aiguille = PE.zone + PE.zoneL / 2; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t < .05f) break; PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) { if (AT.t > .55f && AT.t - dt <= .55f) { capture("92e-prise"); verifier(PE.etat == PE_SORT && JOUEUR.geste == GE_PRISE, "l'Animone bondit hors de l'eau"); }
+            if (ETAT != E_COMBAT && AT.t < 3) break; verifier(ETAT == E_COMBAT && B.sauvage.esp == espIdx("goutelette"), "puis le combat commence"); ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) { ETAT = E_MONDE; M.versCombat = 0; mondeEntrer("route-1", 12.5f, 8.5f); Habitant *h = atHabitant("Jules"); if (!h) { ATH.phase = 0; suivante(); break; }
+            char k[80]; cleDresseur(h, k, sizeof k); oterDrap(k); atDevant(h); parler(); M.ligne = M.nlignes ? M.nlignes - 1 : 0; IN.a = 1; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7) { if (M.nlignes && fmodf(AT.t, .3f) < dt) IN.a = 1; if ((ETAT != E_COMBAT || B.etat != B_MENU) && AT.t < 12) { if (ETAT == E_COMBAT && fmodf(AT.t, .3f) < dt) IN.a = 1; break; }
+            verifier(ETAT == E_COMBAT && B.dresseur && combatVisageDe(1) == EX_DECIDE, "Jules a l'air décidé"); Ev e; memset(&e, 0, sizeof e); e.type = EV_KO; e.cote = 1; combatVisages(&e); ATH.phase = 8; AT.t = 0; break; }
+        if (AT.t > .5f && AT.t - dt <= .5f) { capture("92f-visages-combat"); verifier(combatVisageDe(1) == EX_TRISTE && combatVisageDe(0) == EX_RIRE, "son Animone est K.O. : il est triste, le héros est ravi"); }
+        if (AT.t < .7f) break;
+        ETAT = E_MONDE; M.versCombat = 0; M.nlignes = 0; memset(&VISC, 0, sizeof VISC); H.noeud = NULL; H.approche = -1; ATH.phase = 0; suivante(); break; }
+    case 93: { /* les Animones vivent sur les cartes (demande de steve, 2026-12-22) : sauvages visibles qu'on attaque en marchant dessus et qui
                   s'enfuient, chacun dans son milieu ; les variantes rares ; l'Animone qui suit se déplace selon son squelette */
         static Partie garde; static float d0; Sauvage *s = &SVG.s[0];
         int renard = espIdx("braisou"), oiseau = espIdx("plumin"), fantome = espIdx("fantochat"), poisson = espIdx("koimaje"), slime = -1;
@@ -2958,8 +3042,8 @@ static int autotestMaj(float dt) {
             sauvageNaitre(s, renard, 6, 0); s->x = M.x; s->z = M.z - 2.8f; s->angle = s->al.angle = 0; s->timide = 1; s->etat = SV_CALME; s->pause = 9; s->taille = 1; s->m.brillant = 0; s->m.teinte = 0; s->m.variante = varianteIdx("fleurie");
             d0 = svDist(s); ATH.vuCombat = 0; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1) {
-            if (s->etat == SV_ALERTE && AT.t > .2f && !ATH.vuCombat) { ATH.vuCombat = 1; capture("89a-il-nous-voit"); }
-            if (s->etat == SV_FUIT && s->t > .7f) { verifier(ATH.vuCombat && svDist(s) > d0 + 1, "un timide nous voit et s'enfuit"); capture("89b-il-s-enfuit"); ATH.phase = 2; AT.t = 0; }
+            if (s->etat == SV_ALERTE && AT.t > .2f && !ATH.vuCombat) { ATH.vuCombat = 1; capture("93a-il-nous-voit"); }
+            if (s->etat == SV_FUIT && s->t > .7f) { verifier(ATH.vuCombat && svDist(s) > d0 + 1, "un timide nous voit et s'enfuit"); capture("93b-il-s-enfuit"); ATH.phase = 2; AT.t = 0; }
             else if (AT.t > 6) { verifier(0, "un timide s'enfuit"); ATH.phase = 2; AT.t = 0; }
             break; }
         if (ATH.phase == 2) {        /* un curieux : on lui marche dessus */
@@ -2971,14 +3055,14 @@ static int autotestMaj(float dt) {
                 ATH.phase = 4; AT.t = 0; break; }
             IN.my = -1; if (AT.t > 4) { verifier(0, "marcher sur un sauvage lance le combat"); ATH.phase = 6; AT.t = 0; } break; }
         if (ATH.phase == 4) { if (B.etat == B_INTRO && fmodf(AT.t, .4f) < 1 / 30.f && AT.t > 2) IN.a = 1;
-            if (AT.t > 1.8f && AT.t < 1.8f + 1.5f / 30) capture("89c-combat-variante");
+            if (AT.t > 1.8f && AT.t < 1.8f + 1.5f / 30) capture("93c-combat-variante");
             if (B.etat == B_MENU && AT.t > 2.2f) { B.issue = 3; combatFinir(); ATH.phase = 5; AT.t = 0; } else if (AT.t > 15) { verifier(0, "le menu du combat"); ATH.phase = 5; AT.t = 0; ETAT = E_MONDE; } break; }
         if (ATH.phase == 5) { if (AT.t < .2f) break; verifier(ETAT == E_MONDE && !s->on && SVG.combat < 0 && SVG.paix > 0, "de retour sur la carte, il n'est plus là"); ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 6 || ATH.phase == 8) {      /* celui qui suit : un oiseau vole, un slime rebondit */
             int e = ATH.phase == 6 ? oiseau : slime; if (!AT.t || P.equipe[0].esp != e) { P.equipe[0] = nouveauMon(e, 8); P.n = 1; memset(&M.suivAl, 0, sizeof M.suivAl); M.suivLect = lecteurNeuf(); C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 12.5f); M.camAngle = 0.5f; CAMERA.voulu = 4.5f; AT.t = .01f; ATH.k = 0; break; }
             IN.mx = -1; float h = 0; allureMatrice(&M.suivAl, &ESP[e], &h); ATH.k = fmaxf(ATH.k, h);
             if (AT.t > 1.2f && (e != slime || h > .12f || AT.t > 3)) { verifier(e == oiseau ? h > .7f && !strcmp(lecteurNom(&M.suivLect, &espece(e)->modele), "course") : ATH.k > .12f, e == oiseau ? "l'oiseau qui nous suit vole" : "le slime qui nous suit rebondit");
-                capture(e == oiseau ? "89d-suivi-oiseau" : "89e-suivi-slime"); ATH.phase++; AT.t = 0; }
+                capture(e == oiseau ? "93d-suivi-oiseau" : "93e-suivi-slime"); ATH.phase++; AT.t = 0; }
             break; }
         if (ATH.phase == 7) { if (AT.t < .1f) break;
             M.vitesse = 0; for (int k = 0; k < 60; k++) allureMaj(&M.suivAl, &ESP[oiseau], 0, M.suivAl.angle, 1 / 30.f);
@@ -2987,9 +3071,9 @@ static int autotestMaj(float dt) {
             verifier(NPROM > 0, "les Animones du village sont là"); int n = NPROM; if (n) { PROM[0].x = M.x; PROM[0].z = M.z - 1; M.angle = PI; }
             verifier(n && promeneurParler() && V.choix && V.nchoix == 3, "A devant un Animone du village : le défier, le caresser, le laisser"); V.choix = 0; promeneurChoix(0);
             verifier(ETAT == E_COMBAT && NPROM == n - 1, "on peut le défier"); B.issue = 3; combatFinir(); M.infoT = M.banniere = 0; AT.planche = 9; AT_VARLIGNES = 0; ATH.phase = 10; AT.t = 0; break; }
-        if (ATH.phase == 10 && AT.t > .3f) { capture("89f-variantes"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .3f) { capture("93f-variantes"); ATH.phase = 11; AT.t = 0; break; }
         if (ATH.phase == 11 && AT.t > .1f) { AT_VARLIGNES = 1; ATH.phase = 12; AT.t = 0; break; }
-        if (ATH.phase == 12 && AT.t > .3f) { capture("89g-variantes"); ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .3f) { capture("93g-variantes"); ATH.phase = 13; AT.t = 0; break; }
         if (ATH.phase == 13 && AT.t > .1f) { AT.planche = 0; SVG.force = 1; C.id[0] = 0; mondeEntrer("lac-cache", 11.5f, 10.5f);
             for (int k = 0; k < 400; k++) { int x = 4 + varAlea(C.L - 8), z = 6 + varAlea(C.H - 9); if (svSol(x, z) && !C.herbe[z][x] && svEau(x, z - 2)) { M.x = x + .5f; M.z = z + .5f; break; } }      /* au bord de l'eau */
             M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x + .8f, M.y, M.z + .4f); M.ntrace = 0; M.camAngle = 0;
@@ -3001,7 +3085,7 @@ static int autotestMaj(float dt) {
             if (ETAT == E_COMBAT) { B.issue = 3; combatFinir(); }
             if (AT.t > 12) { int n = 0, dansEau = 0; for (int i = 0; i < MAX_SAUV; i++) if (SVG.s[i].on) { n++; dansEau += SVG.s[i].hab == HAB_EAU; }
                 verifier(n >= 3 && ATH.i == 0, "plusieurs sauvages vivent autour du lac, chacun dans son milieu"); SDL_Log("[test] lac : %d sauvages dont %d dans l'eau, %d appels, %d triangles", n, dansEau, STATS_IMAGE.appels, STATS_IMAGE.triangles);
-                verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sauvages (300 appels, 150 000 triangles)"); capture("89h-lac"); ATH.phase = 15; AT.t = 0; }
+                verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sauvages (300 appels, 150 000 triangles)"); capture("93h-lac"); ATH.phase = 15; AT.t = 0; }
             break; }
         if (ATH.phase == 15 && AT.t > .1f) { SVG.force = 0; sauvagesCarte(); P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }

@@ -1028,6 +1028,7 @@ static void combatDessiner2D(void) {
         texteC(b, x, y, tz, C4(B.nums[k].val < 0 ? 0xff5a4a : 0x5ad06a, a));
     }
     boiteInfo(1, 30 * ECH, 30 * ECH);
+    combatVisagesDessiner();         /* les têtes du héros et du dresseur en face, qui réagissent (voix.h) */
     if (B.dresseur) for (int i = 0; i < B.nadv; i++) {      /* l'équipe du dresseur : un rond par Animone, gris quand il est K.O. */
         int ko = i < B.iadv || (i == B.iadv && B.sauvage.pv <= 0); float cx = 46 * ECH + i * 26 * ECH, cy = 124 * ECH;
         disque(cx, cy, 10 * ECH, C4(0x2b2236, .8f)); disque(cx, cy, 7.5f * ECH, ko ? C4(0x8a8494, 1) : C4(0xe8642c, 1));

@@ -8,15 +8,15 @@
 
 #define EL_MAX 8          /* autres joueurs vus sur la carte */
 #define EL_TOUS 24        /* lignes de « Qui joue ? » */
-typedef struct { char id[12], nom[20], suit[32], titre[40], look[600]; float x, z, angle; int marche, brillant, monture, tc; char va[24]; } ElRecu;   /* look : son apparence (apparence.h) */
+typedef struct { char id[12], nom[20], suit[32], titre[40], look[600]; float x, z, angle; int marche, brillant, monture, tc, geste; char va[24]; } ElRecu;   /* look : son apparence (apparence.h) */
 typedef struct {
-    ElRecu r; float x, z, angle, marcheT, vu; int ok;
+    ElRecu r; float x, z, angle, marcheT, vu; int ok, gesteVu;
     V3 suiv; float suivAngle; Lecteur lect;
 } ElAutre;
 static struct {
     char id[12], jeton[48], nom[20];
     SDL_Thread *fil; SDL_mutex *mx; SDL_atomic_t arret;
-    char *aSauver; char presence[1100]; int presenceNeuve;       /* à envoyer (sous mx) */
+    char *aSauver; char presence[1400]; int presenceNeuve;       /* à envoyer (sous mx) */
     ElRecu recu[EL_MAX]; int nrecu, recuNeuf;                    /* reçu (sous mx) */
     char tous[EL_TOUS][2][44]; int ntous;                        /* « Qui joue ? » : nom, lieu (sous mx) */
     char tousId[EL_TOUS][12]; int tousIci[EL_TOUS], tousRj[EL_TOUS];   /* son id, sur ma carte, on peut le rejoindre (multi.h) */
@@ -84,7 +84,7 @@ static const char *elErreur(cJSON *r) { return r ? cJSON_GetStringValue(cJSON_Ge
 static int elFil(void *u) {
     (void)u;
     while (!SDL_AtomicGet(&EL.arret)) {
-        char *sv = NULL, pr[700]; pr[0] = 0;
+        char *sv = NULL, pr[sizeof EL.presence]; pr[0] = 0;
         SDL_LockMutex(EL.mx);
         sv = EL.aSauver; EL.aSauver = NULL;
         if (EL.presenceNeuve) { memcpy(pr, EL.presence, sizeof pr); EL.presenceNeuve = 0; }
@@ -122,7 +122,7 @@ static int elFil(void *u) {
                     snprintf(e->id, sizeof e->id, "%s", jstr(o, "id", "")); snprintf(e->nom, sizeof e->nom, "%s", jstr(o, "nom", "?"));
                     snprintf(e->suit, sizeof e->suit, "%s", jstr(o, "suit", ""));
                     e->x = (float)jnum(o, "x", 0); e->z = (float)jnum(o, "z", 0); e->angle = (float)jnum(o, "angle", 0);
-                    e->marche = (int)jnum(o, "marche", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->va, sizeof e->va, "%s", jstr(o, "va", "")); snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); snprintf(e->look, sizeof e->look, "%s", jstr(o, "look", "")); e->monture = (int)jnum(o, "monture", 0);
+                    e->marche = (int)jnum(o, "marche", 0); e->geste = (int)jnum(o, "geste", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->va, sizeof e->va, "%s", jstr(o, "va", "")); snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); snprintf(e->look, sizeof e->look, "%s", jstr(o, "look", "")); e->monture = (int)jnum(o, "monture", 0);
                 }
                 cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "tous")) if (EL.ntous < EL_TOUS) {
                     snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", ""));
@@ -198,6 +198,7 @@ static void enligneMaj(float dt) {
         cJSON_AddStringToObject(j, "carte", C.id); cJSON_AddStringToObject(j, "lieu", C.nom);
         cJSON_AddNumberToObject(j, "x", roundf(M.x * 100) / 100); cJSON_AddNumberToObject(j, "z", roundf(M.z * 100) / 100);
         cJSON_AddNumberToObject(j, "angle", roundf(M.angle * 100) / 100); cJSON_AddNumberToObject(j, "marche", M.vitesse > 0.1f);
+        if (JOUEUR.geste > 0 && M.vitesse < .1f) cJSON_AddNumberToObject(j, "geste", JOUEUR.geste);      /* le geste en cours (gestes.h) : les autres le voient */
         if (P.titre[0]) cJSON_AddStringToObject(j, "titre", P.titre);         /* le titre porté (progression.h) */
         { Look r; char lk[600]; lookResolu(&P.look, &r); lookTexte(&r, lk, sizeof lk); cJSON_AddStringToObject(j, "look", lk); }   /* mon apparence (apparence.h) */
         if (P.n && !M.monture && !M.surf) { cJSON_AddStringToObject(j, "suit", ESP[P.equipe[t].esp].id); if (P.equipe[t].brillant) cJSON_AddNumberToObject(j, "brillant", 1);
@@ -243,6 +244,8 @@ static void enligneMaj(float dt) {
     }
 }
 static unsigned elHash(const char *s) { unsigned h = 2166136261u; while (*s) h = (h ^ (unsigned char)*s++) * 16777619u; return h; }
+/* le personnage d'un joueur en ligne : à lui seul (deux joueurs habillés pareil ne font pas les mêmes gestes) */
+static PersoM *joueurEnLigne(const ElRecu *r) { char k[620]; if (!r->look[0]) return NULL; snprintf(k, sizeof k, "%s|%s", r->id, r->look); return apMaillageDe(k); }
 static void enligneDessiner3D(void) {
     if (!EN_LIGNE) return;
     if (!EL.corpsFaits) {          /* six tenues : chaque joueur a la sienne (selon son nom) */
@@ -252,8 +255,10 @@ static void enligneDessiner3D(void) {
     }
     for (int i = 0; i < EL.nautres; i++) {
         ElAutre *a = &EL.autres[i];
-        { const PersoM *pm; V3 ap = v3(a->x, hauteurSol(a->x, a->z), a->z); float am = a->r.marche ? a->marcheT : 0;
-          if ((pm = apMaillageDe(a->r.look))) dessinerPersoM(pm, ap, a->angle, am, TEMPS);   /* avec son apparence (apparence.h) */
+        { PersoM *pm; V3 ap = v3(a->x, hauteurSol(a->x, a->z), a->z); float am = a->r.marche ? a->marcheT : 0;
+          if ((pm = joueurEnLigne(&a->r))) {      /* avec son apparence (apparence.h), et son geste */
+              int g = a->r.marche || a->r.geste < 0 || a->r.geste >= GE_NB ? 0 : a->r.geste; if (g != a->gesteVu) { persoGeste(pm, g, 0); a->gesteVu = g; }
+              dessinerPersoM(pm, ap, a->angle, am, TEMPS); peCanne(pm, a->angle); }
           else dessinerPerso(&EL.corps[elHash(a->r.nom) % 6], ap, a->angle, am, TEMPS); }
         int e = espIdx(a->r.suit); if (e < 0) continue;
         Espece *s = espece(e); float k = 0.62f * s->echelle; V3 p = v3(a->suiv.x, hauteurSol(a->suiv.x, a->suiv.z), a->suiv.z);
