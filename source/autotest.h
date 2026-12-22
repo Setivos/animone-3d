@@ -612,7 +612,7 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(OPT.mus == 4, "au doigt : les options : « < » baisse la musique"); capture("98k-tactile-options"); atlSuite(); } break;
     case 69: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = 0; optionsAppliquer(); attBalaye(1); }
         else if (AT.t > .25f) { verifier(UI_GRAND == 0, "au doigt : la taille « Normale » de l'interface reste quand on touche l'écran"); atlSuite(); } break;
-    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX - 1; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
+    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) != ATL.k2, "au doigt : Mon apparence : « > » change la coiffure"); capture("98l-tactile-apparence"); atlSuite(); } break;
     case 71: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) == ATL.k2, "au doigt : Mon apparence : « < » revient"); atlSuite(); } break;
@@ -2743,7 +2743,7 @@ static int autotestMaj(float dt) {
         for (int i = 0; i < NESP && slime < 0; i++) if (!strcmp(ESP[i].squelette, "slime")) slime = i;
         if (ATH.phase == 0) {
             garde = P; SVG.force = 2; OPT.rencontres = 1; heureForcee = 12; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.monture = M.surf = 0; PHYS_EAU = 0; M.nlignes = 0; MN.page = PG_AUCUNE; V.calin = V.choix = 0;
-            soignerEquipe(); CAMERA.voulu = 7; C.id[0] = 0; mondeEntrer("route-1", 8.5f, 15.5f);
+            soignerEquipe(); CAMERA.voulu = 7; C.id[0] = 0; mondeEntrer("route-1", 8.5f, 15.5f); promeneursPlacer(M.x, M.z);   /* (l'étape d'avant finit sur la même carte) */
             verifier(NPROM == 0 && sauvagesActifs(), "sur une route, les sauvages remplacent les promeneurs de décor");
             verifier(habitatDe(&ESP[renard], 0) == HAB_SOL && habitatDe(&ESP[poisson], 0) == HAB_EAU && habitatDe(&ESP[oiseau], 0) == HAB_ARBRE && habitatDe(&ESP[fantome], 0) == HAB_NUIT
                      && habitatDe(&ESP[espIdx("pingouillet")], 0) == HAB_SOL && habitatDe(&ESP[renard], 2) == HAB_EAU, "l'habitat suit le squelette (sauf si la fiche en décide autrement)");
