@@ -276,6 +276,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `persoGeste(m, geste, durée)` = une fois, `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
   d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
   `T_POSES=40` avec `ANIMONE3D_PERSOS` montre tous les gestes. Étape 85 du scénario.
+  Tenues de saison (steve, 2026-12-22) : `"saisons"` d'apparence3d.json (`{id: {nom, du, au, etat, remise, texte}}`, dates « MM-JJ ») et, sur une pièce, `"saison"` (en vente
+  seulement entre ses dates : `apEnVente`, toujours passer par lui pour vendre une pièce) et `"conseil"` (couleur à l'essayage) ; dessins `tools/personnages3d_saisons.py` ;
+  `source/tenues.h` (après garde_robe.h) : ligne `TENUES_LIGNE` des boutiques, page `PG_TENUES` ; admin : `pjSaisons` de personnages3d.js, `/api/admin/apparence_saisons`. Étape 86.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).
@@ -297,7 +300,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `tacBoutons`** (ou un `vBouton` / `touche` sur les écrans hors menu) et une étape dans `autotestTactile` (`attBouton`, `attBalaye`, `attGlisse` ; captures 98).
 - Sauvages visibles (steve, 2026-12-22) : `source/sauvages.h` (`SVG`, tirés par `tirerRencontre`, un à la fois) : habitat d'après le squelette (`habitatDe` ; `"habitat"` de la fiche :
   sol, eau, arbre, nuit, gardé par modeles.py), arbres = `C.cime` (hauteur vraie du décor), « ! » puis fuite (`SV_*`), toucher = combat (`sauvageAttaquer`, `sauvageRarete` : le même brillant /
-  couleur / variante). Sur une carte à rencontres ils remplacent les `promeneurs` ; au village, A défie un promeneur (`promeneurParler`). Dorment pendant les tests sauf `SVG.force`. Étape 86.
+  couleur / variante). Sur une carte à rencontres ils remplacent les `promeneurs` ; au village, A défie un promeneur (`promeneurParler`). Dorment pendant les tests sauf `SVG.force`. Étape 87.
   `source/allures.h` : le déplacement du corps par squelette (vol, bonds, ondulation), pour celui qui suit, les promeneurs et les sauvages ; celui qui suit : `suiveurVisible` (aussi à dos de monture et sur l'eau).
 - Variantes rares (steve, 2026-12-22) : `contenu/variantes_rares.json`, `source/variantes.h`, `Mon.variante` (« va » en JSON et dans la présence) ; couleurs = `uCouleur` du shader à squelette, accessoire posé sur
   `Modele.coiffe` (modele.h). **Dessiner un Animone qui appartient à quelqu'un avec `dessinerMon`** (jeu.h), pas `dessinerEspece`.

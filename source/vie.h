@@ -365,6 +365,7 @@ static void boutiqueEnPlus(Habitant *h) {
             if (!deja) snprintf(h->vend[h->nvend++], 32, "%s", id); }
     }
     cJSON_Delete(j);
+    tenuesBoutique(h);                                 /* « Tenues de Noël »… pendant la saison (tenues.h) */
     if (duelNbBoosters() && h->nvend < VEND_MAX) { int deja = 0; for (int k = 0; k < h->nvend; k++) if (!strcmp(h->vend[k], "booster-duel")) deja = 1;   /* duel.h */
         if (!deja) snprintf(h->vend[h->nvend++], 32, "booster-duel"); }
 }

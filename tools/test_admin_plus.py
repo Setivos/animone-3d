@@ -9,7 +9,8 @@ Lance un serveur sur une copie du contenu et vérifie :
   - le tableau de bord en direct ; le calendrier du Maître du jeu (une action programmée se lance toute seule) ;
   - les pages plus rapides (gzip, 304) ; l'assistant de contenu ;
   - les photos du village (partager, voir, aimer, retirer dans l'admin) ; le chantier en cours dans la présence ;
-  - Personnages : la partie « barbe », « Comment avoir les pièces » (de base, à gagner, en vente, les deux).
+  - Personnages : la partie « barbe », « Comment avoir les pièces » (de base, à gagner, en vente, les deux) ;
+  - les tenues de saison : dates, état, remise, la saison d'une pièce.
 Finit par « 0 erreur(s) » si tout va bien."""
 import base64, http.cookiejar, json, struct, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
@@ -169,6 +170,22 @@ def main():
             api('apparence_acces', {'version': a['version'], 'pieces': {'afro': {'verrou': False}}}); verif(False, 'version périmée refusée')
         except urllib.error.HTTPError:
             verif(True, 'une version périmée est refusée (autre onglet)')
+        # les tenues de saison (2026-12-22)
+        a = api('apparence'); s = a['saisons']; q = {p['id']: p for p in a['pieces']}
+        verif({'noel', 'printemps', 'ete', 'lanternes'} <= set(s) and s['noel']['du'] == '12-01' and all(len([p for p in a['pieces'] if p['saison'] == k]) >= 5 for k in ('noel', 'printemps', 'ete', 'lanternes')),
+              'Personnages : quatre saisons, au moins cinq pièces chacune')
+        api('apparence_acces', {'version': a['version'], 'pieces': {'afro': {'verrou': True, 'prix': 900, 'saison': 'ete'}, 'pull-noel': {'verrou': False, 'prix': 0, 'saison': 'noel'}, 'tongs': {'verrou': True, 'prix': 350}}})
+        a = api('apparence'); q = {p['id']: p for p in a['pieces']}
+        verif(q['afro']['saison'] == 'ete' and not q['pull-noel']['saison'] and q['tongs']['saison'] == 'ete' and q['tongs']['prix'] == 350, 'la saison d\'une pièce : choisie, enlevée quand elle devient de base, gardée si on n\'en parle pas')
+        s = dict(a['saisons']); s.pop('lanternes'); s['noel'] = dict(s['noel'], du='11-25', etat='ouverte', remise=30); s['saint-valentin'] = {'nom': 'Saint-Valentin', 'du': '02-10', 'au': '02-16'}
+        api('apparence_saisons', {'version': a['version'], 'saisons': s}); a = api('apparence'); q = {p['id']: p for p in a['pieces']}
+        verif(a['saisons']['noel']['du'] == '11-25' and a['saisons']['noel']['remise'] == 30 and a['saisons']['saint-valentin']['etat'] == 'auto' and 'lanternes' not in a['saisons'] and not q['cape-nuit']['saison'],
+              'les saisons : dates changées, une ajoutée, une enlevée (ses pièces : toute l\'année)')
+        verif(api('apparence_piece', {'id': 'manteau-noel'}).get('conseil') == '#e5544b', 'la couleur conseillée est gardée')
+        try:
+            api('apparence_saisons', {'version': a['version'], 'saisons': {'noel': dict(s['noel'], du='02-31')}}); verif(False, 'une date impossible')
+        except urllib.error.HTTPError:
+            verif(True, 'une date impossible (31 février) est refusée')
     finally:
         srv.terminate(); srv.wait()
         shutil.rmtree(tmp, ignore_errors=True)

@@ -126,6 +126,10 @@ static void autotestCoiffures(int sorte) {
                 for (int i = 0; i < APN; i++) if (APP[i].partie == k && v-- == 0) snprintf(l.piece[k], 24, "%s", APP[i].id);
                 l.coul[k] = APC[k][(g * 3 + k) % APNC[k]]; }
             persoConstruire(&l, &ATC.m[ATC.n++]); }
+        else if (sorte == 8) for (int s = 0; s < NSAISON && ATC.n < 40; s++) for (int g = 0; g < 2; g++) {      /* les tenues de saison : deux par saison (les premières pièces, puis les dernières) */
+            Look l; lookLire(&l, apModele((s * 2 + g) % (apModeles() ? apModeles() : 1), "look")); strcpy(l.piece[AP_CHAPEAU], "-"); strcpy(l.piece[AP_ACCESSOIRE], "-"); int mis[AP_N] = {0};
+            for (int q = 0; q < APN; q++) { int i = g ? APN - 1 - q : q; if (APP[i].saison == s && !mis[APP[i].partie]) { mis[APP[i].partie] = 1; tenueMettre(&l, i); } }
+            persoConstruire(&l, &ATC.m[ATC.n++]); }
         else for (int i = 0; i < APN && ATC.n < 40; i++) {
             Look l; memset(&l, 0, sizeof l);
             if (APP[i].partie != (sorte == 4 ? AP_CHEVEUX : AP_BARBE)) continue;
@@ -139,7 +143,7 @@ static void autotestCoiffures(int sorte) {
     Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200; a.nuit = 0;
     glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     int parRang = ATC.n > 10 ? (ATC.n + 1) / 2 : ATC.n;
-    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : ATC.sorte == 6 ? .65f : .8f;     /* toute la rangée dans l'image */
+    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : ATC.sorte == 6 || ATC.sorte == 8 ? .65f : .8f;     /* toute la rangée dans l'image */
     V3 oeil = v3(0, h + .3f, d), cible = v3(0, h, 0);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
     for (int i = 0; i < ATC.n; i++) {
@@ -636,6 +640,12 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(MG.etat == MJE_JEU, "au doigt : un mini-jeu commence"); capture("98r-tactile-minijeu"); atlSuite(); } break;
     case 81: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(vx(MJ_QX + 80), vy(104)); }
         else if (AT.t > .25f) { verifier(MG.etat != MJE_JEU, "au doigt : le bouton « Quitter » d'un mini-jeu"); atlSuite(); } break;
+    case 82: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); apCharger(); P.argent = 9000; for (int s = 0; s < NSAISON; s++) snprintf(SAISON[s].etat, sizeof SAISON[s].etat, "%s", s ? "fermee" : "ouverte"); menuOuvrir(); MN.marchand = NULL; tenuesOuvrir(); attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_TENUES && TEN.n && tenueAMoi(0) && P.argent < 9000, "au doigt : les tenues de saison : le bouton « Acheter »"); capture("98s-tactile-tenues"); atlSuite(); } break;
+    case 83: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(tenuePortee(0), "au doigt : le bouton « La mettre »"); atlSuite(); } break;
+    case 84: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
+        else if (AT.t > .25f) { verifier(TEN.dos, "au doigt : le bouton « De dos »"); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -2736,7 +2746,65 @@ static int autotestMaj(float dt) {
         if (AT.t > .5f && AT.t - dt <= .5f) capture("85e-decu");
         if (AT.t < .6f) break;
         verifier(h->pm.geste == GST_DECU, "battu, il baisse la tête"); M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.noeud = NULL; ATH.phase = 0; suivante(); break; }
-    case 86: { /* les Animones vivent sur les cartes (demande de steve, 2026-12-22) : sauvages visibles qu'on attaque en marchant dessus et qui
+    case 86: { /* les tenues de saison (idée choisie par steve, 2026-12-22) : en vente entre leurs dates, dans chaque boutique (tenues.h) */
+        static Partie garde; static char date[24];
+        #define DATE(d) setenv("ANIMONE_DATE", d, 1)
+        if (ATH.phase == 0) {
+            garde = P; const char *e = getenv("ANIMONE_DATE"); snprintf(date, sizeof date, "%s", e ? e : ""); M.nlignes = 0; M.infoT = 0; apCharger();
+            int noel = -1, ete = -1, nb[SAISON_MAX] = {0}, bonnes = 1;
+            for (int s = 0; s < NSAISON; s++) { if (!strcmp(SAISON[s].id, "noel")) noel = s; if (!strcmp(SAISON[s].id, "ete")) ete = s; }
+            for (int i = 0; i < APN; i++) if (APP[i].saison >= 0) { nb[APP[i].saison]++; if (!APP[i].verrou || APP[i].prix <= 0 || !APP[i].conseil) bonnes = 0; }
+            verifier(NSAISON >= 4 && noel >= 0 && ete >= 0 && nb[noel] >= 6 && nb[ete] >= 6 && bonnes, "quatre saisons, leurs pièces ont un prix et une couleur conseillée");
+            int manteau = apIdx("manteau-noel"), bouee = apIdx("bouee-canard"); char c[200]; oterDrap("tenue:manteau-noel");
+            DATE("2027-01-06"); int janv = apEnVente(manteau); DATE("2027-01-07"); int apres = apEnVente(manteau); DATE("2026-12-01"); int debut = apEnVente(manteau); DATE("2027-07-14"); int juil = apEnVente(manteau), b14 = apEnVente(bouee);
+            verifier(janv && debut && !apres && !juil && b14, "le manteau est en vente du 1er décembre au 6 janvier, la bouée en été");
+            grCommentAvoir(manteau, c, sizeof c); verifier(strstr(c, "en vente du 1er décembre au 6 janvier") != NULL, "Mon apparence dit quand la tenue revient");
+            P.argent = 5000; grAcheter(manteau); verifier(P.argent == 5000 && !apLibre(manteau), "hors saison, elle ne s'achète pas"); MN.msgT = 0;
+            snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "ouverte"); int force = apEnVente(manteau); snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "fermee"); DATE("2026-12-24"); int ferme = apEnVente(manteau); snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "auto");
+            verifier(force && !ferme, "l'admin peut ouvrir ou fermer une saison à la main");
+            /* l'annonce, une fois par saison (décembre et janvier : la même) */
+            tenuesForce = 1; oterDrap("mode:noel:2026"); int a1 = tenuesAnnoncer(), a2 = tenuesAnnoncer(); DATE("2027-01-02"); int a3 = tenuesAnnoncer(); tenuesForce = 0; M.infoT = 0;
+            verifier(a1 && !a2 && !a3 && aDrap("mode:noel:2026"), "la saison est annoncée une seule fois");
+            /* la boutique : la ligne « Tenues » en deuxième, puis plus rien hors saison */
+            mondeEntrer("boutique", 1.5f, 1.5f); Habitant *h = atHabitant("Marchand Pistache"); verifier(h != NULL, "le Marchand Pistache"); if (!h) { P = garde; suivante(); break; }
+            DATE("2027-02-20"); boutiqueOuvrir(h); int n0 = h->nvend, la = 0; for (int k = 0; k < h->nvend; k++) la |= !strcmp(h->vend[k], TENUES_LIGNE);
+            DATE("2026-12-24"); boutiqueOuvrir(h); boutiqueOuvrir(h); verifier(!la && h->nvend == n0 + 1 && !strcmp(h->vend[1], TENUES_LIGNE), "la boutique a une ligne « Tenues » pendant la saison, une seule");
+            MN.sel = 1; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("86a-boutique-noel"); ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .1f) { IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .3f) {
+            verifier(MN.page == PG_TENUES && TEN.n >= 7, "A ouvre les tenues de Noël");
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] == apIdx("manteau-noel")) MN.sel = k;
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { capture("86b-tenues-noel"); ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 16 && AT.t > .1f) { P.argent = 100; IN.a = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .1f) { int m = apIdx("manteau-noel");
+            verifier(P.argent == 100 && !apLibre(m), "pas assez de pièces : rien n'est acheté"); P.argent = 20000; ATH.argent = P.argent; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .1f) { int m = apIdx("manteau-noel");
+            verifier(apLibre(m) && P.argent == ATH.argent - grPrix(m) && lookPiece(&P.look, AP_HAUT) != m, "le manteau rejoint la garde-robe"); IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 && AT.t > .1f) { verifier(lookPiece(&P.look, AP_HAUT) == apIdx("manteau-noel") && lookCoul(&P.look, AP_HAUT) == APP[apIdx("manteau-noel")].conseil, "A encore : le héros le met, en rouge");
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
+            MN.msgT = 0; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .5f) { capture("86c-toute-la-tenue"); ATH.phase = 17; AT.t = 0; break; }
+        if (ATH.phase == 17 && AT.t > .1f) { int s = TEN.saison[MN.sel], t = 0; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) t += grPrix(i);
+            ATH.argent = P.argent - t * (100 - SAISON[s].remise) / 100; IN.a = 1; ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .1f) { int tout = 1, s = TEN.saison[MN.sel]; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) tout = 0;
+            verifier(tout && P.argent == ATH.argent, "toute la tenue : ce qui manquait, avec la remise"); IN.a = 1; ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9 && AT.t > .1f) {
+            verifier(lookPiece(&P.look, AP_CHAPEAU) == apIdx("bonnet-pere-noel") && lookPiece(&P.look, AP_ACCESSOIRE) == apIdx("hotte-cadeaux"), "toute la tenue est portée"); IN.b = 1; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .1f) { verifier(MN.page == PG_BOUTIQUE && MN.sel == 1, "B : retour à la boutique"); MN.page = PG_AUCUNE; DATE("2027-07-14");
+            verifier(apLibre(apIdx("manteau-noel")), "en été, le manteau acheté reste dans la garde-robe"); M.nlignes = 0; MN.msgT = 0; MN.marchand = NULL; tenuesOuvrir();
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
+            ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .5f) { capture("86d-tenues-ete"); ATH.phase = 12; break; }
+        if (ATH.phase == 12) { MN.page = PG_AUCUNE; AT.planche = 8; ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .3f) { capture("86e-saisons"); ATH.phase = 14; break; }
+        if (ATH.phase == 14) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
+            if (date[0]) DATE(date); else unsetenv("ANIMONE_DATE");
+            P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        #undef DATE
+        break; }
+    case 87: { /* les Animones vivent sur les cartes (demande de steve, 2026-12-22) : sauvages visibles qu'on attaque en marchant dessus et qui
                   s'enfuient, chacun dans son milieu ; les variantes rares ; l'Animone qui suit se déplace selon son squelette */
         static Partie garde; static float d0; Sauvage *s = &SVG.s[0];
         int renard = espIdx("braisou"), oiseau = espIdx("plumin"), fantome = espIdx("fantochat"), poisson = espIdx("koimaje"), slime = -1;
@@ -2762,8 +2830,8 @@ static int autotestMaj(float dt) {
             sauvageNaitre(s, renard, 6, 0); s->x = M.x; s->z = M.z - 2.8f; s->angle = s->al.angle = 0; s->timide = 1; s->etat = SV_CALME; s->pause = 9; s->taille = 1; s->m.brillant = 0; s->m.teinte = 0; s->m.variante = varianteIdx("fleurie");
             d0 = svDist(s); ATH.vuCombat = 0; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1) {
-            if (s->etat == SV_ALERTE && AT.t > .2f && !ATH.vuCombat) { ATH.vuCombat = 1; capture("86a-il-nous-voit"); }
-            if (s->etat == SV_FUIT && s->t > .7f) { verifier(ATH.vuCombat && svDist(s) > d0 + 1, "un timide nous voit et s'enfuit"); capture("86b-il-s-enfuit"); ATH.phase = 2; AT.t = 0; }
+            if (s->etat == SV_ALERTE && AT.t > .2f && !ATH.vuCombat) { ATH.vuCombat = 1; capture("87a-il-nous-voit"); }
+            if (s->etat == SV_FUIT && s->t > .7f) { verifier(ATH.vuCombat && svDist(s) > d0 + 1, "un timide nous voit et s'enfuit"); capture("87b-il-s-enfuit"); ATH.phase = 2; AT.t = 0; }
             else if (AT.t > 6) { verifier(0, "un timide s'enfuit"); ATH.phase = 2; AT.t = 0; }
             break; }
         if (ATH.phase == 2) {        /* un curieux : on lui marche dessus */
@@ -2775,14 +2843,14 @@ static int autotestMaj(float dt) {
                 ATH.phase = 4; AT.t = 0; break; }
             IN.my = -1; if (AT.t > 4) { verifier(0, "marcher sur un sauvage lance le combat"); ATH.phase = 6; AT.t = 0; } break; }
         if (ATH.phase == 4) { if (B.etat == B_INTRO && fmodf(AT.t, .4f) < 1 / 30.f && AT.t > 2) IN.a = 1;
-            if (AT.t > 1.8f && AT.t < 1.8f + 1.5f / 30) capture("86c-combat-variante");
+            if (AT.t > 1.8f && AT.t < 1.8f + 1.5f / 30) capture("87c-combat-variante");
             if (B.etat == B_MENU && AT.t > 2.2f) { B.issue = 3; combatFinir(); ATH.phase = 5; AT.t = 0; } else if (AT.t > 15) { verifier(0, "le menu du combat"); ATH.phase = 5; AT.t = 0; ETAT = E_MONDE; } break; }
         if (ATH.phase == 5) { if (AT.t < .2f) break; verifier(ETAT == E_MONDE && !s->on && SVG.combat < 0 && SVG.paix > 0, "de retour sur la carte, il n'est plus là"); ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 6 || ATH.phase == 8) {      /* celui qui suit : un oiseau vole, un slime rebondit */
             int e = ATH.phase == 6 ? oiseau : slime; if (!AT.t || P.equipe[0].esp != e) { P.equipe[0] = nouveauMon(e, 8); P.n = 1; memset(&M.suivAl, 0, sizeof M.suivAl); M.suivLect = lecteurNeuf(); C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 12.5f); M.camAngle = 0.5f; CAMERA.voulu = 4.5f; AT.t = .01f; ATH.k = 0; break; }
             IN.mx = -1; float h = 0; allureMatrice(&M.suivAl, &ESP[e], &h); ATH.k = fmaxf(ATH.k, h);
             if (AT.t > 1.2f && (e != slime || h > .12f || AT.t > 3)) { verifier(e == oiseau ? h > .7f && !strcmp(lecteurNom(&M.suivLect, &espece(e)->modele), "course") : ATH.k > .12f, e == oiseau ? "l'oiseau qui nous suit vole" : "le slime qui nous suit rebondit");
-                capture(e == oiseau ? "86d-suivi-oiseau" : "86e-suivi-slime"); ATH.phase++; AT.t = 0; }
+                capture(e == oiseau ? "87d-suivi-oiseau" : "87e-suivi-slime"); ATH.phase++; AT.t = 0; }
             break; }
         if (ATH.phase == 7) { if (AT.t < .1f) break;
             M.vitesse = 0; for (int k = 0; k < 60; k++) allureMaj(&M.suivAl, &ESP[oiseau], 0, M.suivAl.angle, 1 / 30.f);
@@ -2790,10 +2858,10 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 9) { if (AT.t < .1f) break;     /* défier un Animone du village */
             verifier(NPROM > 0, "les Animones du village sont là"); int n = NPROM; if (n) { PROM[0].x = M.x; PROM[0].z = M.z - 1; M.angle = PI; }
             verifier(n && promeneurParler() && V.choix && V.nchoix == 3, "A devant un Animone du village : le défier, le caresser, le laisser"); V.choix = 0; promeneurChoix(0);
-            verifier(ETAT == E_COMBAT && NPROM == n - 1, "on peut le défier"); B.issue = 3; combatFinir(); M.infoT = M.banniere = 0; AT.planche = 8; AT_VARLIGNES = 0; ATH.phase = 10; AT.t = 0; break; }
-        if (ATH.phase == 10 && AT.t > .3f) { capture("86f-variantes"); ATH.phase = 11; AT.t = 0; break; }
+            verifier(ETAT == E_COMBAT && NPROM == n - 1, "on peut le défier"); B.issue = 3; combatFinir(); M.infoT = M.banniere = 0; AT.planche = 9; AT_VARLIGNES = 0; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .3f) { capture("87f-variantes"); ATH.phase = 11; AT.t = 0; break; }
         if (ATH.phase == 11 && AT.t > .1f) { AT_VARLIGNES = 1; ATH.phase = 12; AT.t = 0; break; }
-        if (ATH.phase == 12 && AT.t > .3f) { capture("86g-variantes"); ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .3f) { capture("87g-variantes"); ATH.phase = 13; AT.t = 0; break; }
         if (ATH.phase == 13 && AT.t > .1f) { AT.planche = 0; SVG.force = 1; C.id[0] = 0; mondeEntrer("lac-cache", 11.5f, 10.5f);
             for (int k = 0; k < 400; k++) { int x = 4 + varAlea(C.L - 8), z = 6 + varAlea(C.H - 9); if (svSol(x, z) && !C.herbe[z][x] && svEau(x, z - 2)) { M.x = x + .5f; M.z = z + .5f; break; } }      /* au bord de l'eau */
             M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x + .8f, M.y, M.z + .4f); M.ntrace = 0; M.camAngle = 0;
@@ -2805,7 +2873,7 @@ static int autotestMaj(float dt) {
             if (ETAT == E_COMBAT) { B.issue = 3; combatFinir(); }
             if (AT.t > 12) { int n = 0, dansEau = 0; for (int i = 0; i < MAX_SAUV; i++) if (SVG.s[i].on) { n++; dansEau += SVG.s[i].hab == HAB_EAU; }
                 verifier(n >= 3 && ATH.i == 0, "plusieurs sauvages vivent autour du lac, chacun dans son milieu"); SDL_Log("[test] lac : %d sauvages dont %d dans l'eau, %d appels, %d triangles", n, dansEau, STATS_IMAGE.appels, STATS_IMAGE.triangles);
-                verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sauvages (300 appels, 150 000 triangles)"); capture("86h-lac"); ATH.phase = 15; AT.t = 0; }
+                verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sauvages (300 appels, 150 000 triangles)"); capture("87h-lac"); ATH.phase = 15; AT.t = 0; }
             break; }
         if (ATH.phase == 15 && AT.t > .1f) { SVG.force = 0; sauvagesCarte(); P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }

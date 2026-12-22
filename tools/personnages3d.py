@@ -381,6 +381,8 @@ def ecrire(chemin):
             p['formes'] = q['formes']
         else: L.insert(0 if q['partie'] == 'corps' else max(i for i, x in enumerate(L) if x['partie'] == q['partie']) + 1, q)
     d['pieces'] = L; d['modeles'] = MODELES
+    from personnages3d_saisons import SAISONS
+    d['saisons'] = dict(SAISONS, **d.get('saisons', {}))           # (les dates déjà réglées restent)
     with open(chemin, 'w', encoding='utf-8') as f: f.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
 
@@ -394,5 +396,5 @@ def principal():
 
 
 if __name__ == '__main__':
-    import personnages3d, personnages3d_base      # (la garde-robe de départ, refaite)
+    import personnages3d, personnages3d_base, personnages3d_saisons      # (la garde-robe de départ, refaite ; les tenues de saison)
     personnages3d.principal()
