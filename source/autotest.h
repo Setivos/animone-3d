@@ -286,7 +286,7 @@ static int autotestEnLigne(float dt) {
             ATL.k = 0;
         }
         if (EL.nautres >= 1 && EL.vNtous >= 1) {
-            { ElAutre *li = atlAutre("Lina"); PersoM *pm = li ? joueurEnLigne(&li->r) : NULL; verifier(li && li->r.geste == GE_DANSER && (!li->r.look[0] || (pm && pm->geste == GE_DANSER)), "on voit le geste de Lina (elle danse)"); }
+            static int vuGeste; if (!vuGeste++) { ElAutre *li = atlAutre("Lina"); PersoM *pm = li ? joueurEnLigne(&li->r) : NULL; verifier(li && li->r.geste == GE_DANSER && (!li->r.look[0] || (pm && pm->geste == GE_DANSER)), "on voit le geste de Lina (elle danse)"); }
             ElAutre *a = &EL.autres[0];
             M.nlignes = 0;                                     /* (les textes du départ) */
             M.angle = atan2f(a->x - M.x, a->z - M.z); CAMERA.cran = 2;
@@ -1495,7 +1495,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 12 && AT.t > .3f) { capture("57-peche"); ATH.i = 0; ATH.phase = 13; AT.t = 0; break; }
         if (ATH.phase == 13) {
             if (ETAT == E_COMBAT) { verifier(B.sauvage.esp == PE.esp || PE.esp < 0, "un Animone pêché : le combat"); ETAT = E_MONDE; M.versCombat = 0; ATH.phase = 14; AT.t = 0; break; }
-            if (AT.t > .15f) { PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; AT.t = 0; if (++ATH.i > 6) { verifier(0, "ferrer trois fois"); ATH.phase = 14; } }
+            if (AT.t > .15f && PE.etat == PE_FERRER) { PE.aiguille = PE.zone + PE.zoneL / 2; IN.a = 1; AT.t = 0; if (++ATH.i > 6) { verifier(0, "ferrer trois fois"); ATH.phase = 14; } }
             break; }
         if (ATH.phase == 14) {      /* une grotte sombre, sans puis avec un Animone qui éclaire */
             Mon lumiere = nouveauMon(atEspece("flamme"), 10); int n0 = P.n;
