@@ -598,7 +598,7 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(OPT.mus == 4, "au doigt : les options : « < » baisse la musique"); capture("98k-tactile-options"); atlSuite(); } break;
     case 69: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = 0; optionsAppliquer(); attBalaye(1); }
         else if (AT.t > .25f) { verifier(UI_GRAND == 0, "au doigt : la taille « Normale » de l'interface reste quand on touche l'écran"); atlSuite(); } break;
-    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX - 1; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
+    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) != ATL.k2, "au doigt : Mon apparence : « > » change la coiffure"); capture("98l-tactile-apparence"); atlSuite(); } break;
     case 71: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) == ATL.k2, "au doigt : Mon apparence : « < » revient"); atlSuite(); } break;
@@ -2699,19 +2699,61 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 1 && AT.t > .3f) { capture("84-melanges"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0; ATH.phase = 0; suivante(); }
         break; }
-    case 85: { /* l'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22) */
+    case 85: { /* les gestes des habitants et du héros (demande de steve, 2026-12-22 : « les mêmes mouvements pour leurs actions ») */
+        static float poids; static int vus;
+        Habitant *h = ATH.phase < 6 ? atHabitant("Lili") : atHabitant("Jules");
+        if (ATH.phase == 0) {
+            int sain = 1; for (int g = 1; g < GST_N; g++) for (int k = 0; k < 40; k++) { float p[GP_N]; gestePose(g, k * .1f, p); for (int i = 0; i < GP_N; i++) if (!(fabsf(p[i]) < 3.2f)) sain = 0; if (p[GP_W] != 1) sain = 0; }
+            verifier(sain, "chaque geste a sa pose");
+            heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 20.6f); h = atHabitant("Lili");
+            verifier(h && h->pm.c.vbo, "Lili est là"); if (!h) { ATH.phase = 0; suivante(); break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 0; h->pm.geste = 0; M.angle = PI; poids = 0; ATH.phase = 1; AT.t = 0; break; }
+        if (!h) { verifier(0, "l'habitant des gestes est là"); ATH.phase = 0; suivante(); break; }
+        if (ATH.phase == 1) { if (h->pm.geste == GST_SALUE) poids = fmaxf(poids, h->pm.g[GP_W]);
+            M.camAngle = 1.15f; if (AT.t > .6f && AT.t - dt <= .6f) capture("85a-salue");
+            if (AT.t < .8f) break;
+            verifier(h->salue && poids > .8f, "le héros approche : elle salue de la main");
+            ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t < .2f) break;
+            M.x = 10.5f; M.z = 19.7f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.marche = 3; h->marche = 2; h->pm.geste = 0;
+            GES.qui = (int)(h - C.pnj); GES.num = 1; M.nlignes = 0; M.ligne = 0; dire("Lili : Les Animones de la forêt adorent les baies, surtout le matin !"); dire("Tu reçois 1 x Potion !"); dire("Lili : Tu reviendras me voir ?");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85b-parle"); if (AT.t < .6f) break;
+            verifier((h->pm.geste == GST_PARLE || h->pm.geste == GST_PARLE2) && h->pm.g[GP_W] > .8f, "elle parle avec les mains");
+            verifier(JOUEUR.geste == GST_OUI, "le héros l'écoute en hochant la tête"); verifier(M.marche == 0 && h->marche == 0, "personne ne reste un pied en l'air pendant qu'on parle");
+            M.ligne = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85c-donne"); if (AT.t < .6f) break;
+            verifier(h->pm.geste == GST_DONNE && JOUEUR.geste == GST_DONNE, "elle tend l'objet, le héros le prend"); M.ligne = 2; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) { if (AT.t < .6f) break;
+            verifier(h->pm.geste == GST_QUESTION, "une question : les mains ouvertes"); M.nlignes = 0; M.ligne = 0;
+            mondeEntrer("route-1", 12.5f, 5.5f); h = atHabitant("Jules"); if (!h) break;
+            { char k[80]; cleDresseur(h, k, sizeof k); oterDrap(k); }
+            h->x = 12.5f; h->z = 5.5f; M.x = 12.5f; M.z = 9.f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.camAngle = 1.15f; h->angle = 0; H.approche = (int)(h - C.pnj); H.approcheT = 0; vus = 0; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) {
+            if (h->pm.geste == GST_DEFI && H.approche >= 0) vus |= 1;
+            if (h->marche != 0 && h->pm.pas > .5f) vus |= 2;
+            if (AT.t > .6f && AT.t - dt <= .6f) capture("85d-defi");
+            if (!M.nlignes && AT.t < 6) break;
+            verifier(vus & 1, "un dresseur montre le héros du doigt"); verifier(vus & 2, "puis il vient en marchant"); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7) { if (AT.t < .4f) break;
+            M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.approche = -1; char k[80]; cleDresseur(h, k, sizeof k); poserDrap(k); M.x = h->x; M.z = h->z + 1.2f; M.angle = PI; h->pm.geste = 0;
+            verifier(parler(), "reparler à Jules"); ATH.phase = 8; AT.t = 0; break; }
+        if (AT.t > .5f && AT.t - dt <= .5f) capture("85e-decu");
+        if (AT.t < .6f) break;
+        verifier(h->pm.geste == GST_DECU, "battu, il baisse la tête"); M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.noeud = NULL; ATH.phase = 0; suivante(); break; }
+    case 86: { /* l'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22) */
         static unsigned char vus[2][MAX_ESP];
         if (ATH.phase == 0) {
             for (int i = 0; i < NESP; i++) { vus[0][i] = P.vus[i] != 0; vus[1][i] = P.attrapes[i] != 0; P.vus[i] = P.attrapes[i] = i < 12; }
             P.vus[20] = 1; M.nlignes = 0; menuOuvrir(); pageOuvrir(PG_DEX); MN.sel = 8; ATH.phase = 1; AT.t = 0; break; }
-        if (ATH.phase == 1 && AT.t > .8f) { capture("85a-animopedia-3d"); verifier(DEX3.esp == 8 && ESP[8].charge, "l'Animopédia : l'Animone choisi tourne en 3D"); ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .8f) { capture("86a-animopedia-3d"); verifier(DEX3.esp == 8 && ESP[8].charge, "l'Animopédia : l'Animone choisi tourne en 3D"); ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > .1f) { MN.sel = 30; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3 && AT.t > .1f) { verifier(MN.page == PG_DEX && MN.msgT > 0, "un Animone jamais vu ne se montre pas en 3D"); MN.sel = 8; IN.a = 1; ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4 && AT.t > .3f) {
             verifier(MN.page == PG_APERCU && APE.esp == 8 && pageLignes() >= 12 && !strcmp(lecteurNom(&APE.lect, &espece(8)->modele), "attente"), "A : l'Animone en grand, avec ses 12 animations");
             ATH.i = 0; MN.sel = modeleAnimIdx(&espece(8)->modele, "saut-de-joie"); ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5) {            /* une animation qui ne boucle pas : jouée, puis rejouée toute seule */
-            if (APE.lect.t > .35f && !ATH.i) { ATH.i = 1; capture("85b-apercu-3d"); }
+            if (APE.lect.t > .35f && !ATH.i) { ATH.i = 1; capture("86b-apercu-3d"); }
             if (ATH.i && APE.lect.t < .2f) { verifier(!strcmp(APE.anim, "saut-de-joie"), "l'animation choisie se rejoue toute seule"); IN.cam = 1; IN.zoomPlus = -.4f; ATH.phase = 6; AT.t = 0; break; }
             if (AT.t > 8) { verifier(0, "l'animation choisie se rejoue toute seule"); ATH.phase = 6; AT.t = 0; }
             break; }
@@ -2721,16 +2763,16 @@ static int autotestMaj(float dt) {
             if (AT.t < .1f) break;
             if (APE.esp != 20 && ATH.i++ < 20) { IN.gauche = 1; AT.t = 0; break; }
             verifier(APE.esp == 20 && ATH.i == 8, "gauche / droite : seulement les Animones qu'on a vus"); ATH.phase = 8; AT.t = 0; break; }
-        if (ATH.phase == 8 && AT.t > .3f) { capture("85c-apercu-silhouette"); ATH.phase = 81; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .3f) { capture("86c-apercu-silhouette"); ATH.phase = 81; AT.t = 0; break; }
         if (ATH.phase == 81) { IN.b = 1; ATH.phase = 9; AT.t = 0; break; }        /* (la capture se fait à la fin de l'image) */
         if (ATH.phase == 9 && AT.t > .1f) {
             verifier(MN.page == PG_DEX && MN.sel == 20 && MN.premier == 20, "B : retour à l'Animopédia, sur le même Animone");
             for (int i = 0; i < NESP; i++) { P.vus[i] = vus[0][i]; P.attrapes[i] = vus[1][i]; }
             pageOuvrir(PG_OPTIONS); MN.sel = OPT_FLUIDITE; IN.a = 1; ATH.phase = 10; AT.t = 0; break; }
-        if (ATH.phase == 10 && AT.t > .3f) { verifier(MN.page == PG_FLUIDITE && FLU.etat == 0, "Options : le test de fluidité"); capture("85d-fluidite"); ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .3f) { verifier(MN.page == PG_FLUIDITE && FLU.etat == 0, "Options : le test de fluidité"); capture("86d-fluidite"); ATH.phase = 11; AT.t = 0; break; }
         if (ATH.phase == 11 && AT.t > .1f) { ATH.argent = 0; IN.a = 1; ATH.phase = 12; AT.t = 0; break; }
         if (ATH.phase == 12) {
-            if (FLU.etat == 1 && FLU.fait > FLU.n / 2 && !ATH.argent) { capture("85e-fluidite-en-cours"); ATH.argent = 1; }
+            if (FLU.etat == 1 && FLU.fait > FLU.n / 2 && !ATH.argent) { capture("86e-fluidite-en-cours"); ATH.argent = 1; }
             if (FLU.etat != 2) { if (AT.t > 120) { verifier(0, "le test de fluidité se termine"); MN.page = PG_AUCUNE; ATH.phase = 0; suivante(); } break; }
             int nb[FLU_GENRES] = {0}, tri = 1, juste = 1, mesures = 1, lourds = 0;
             for (int i = 0; i < FLU.n; i++) { FluMod *f = &FLU.m[i]; nb[f->genre]++; int trop = 0;
@@ -2745,13 +2787,13 @@ static int autotestMaj(float dt) {
             { float pm[FLU_GENRES] = {0}; for (int i = 0; i < FLU.n; i++) { FluMod *f = &FLU.m[i]; if (f->m[FM_CARTE] > pm[f->genre]) pm[f->genre] = f->m[FM_CARTE]; }
               SDL_Log("[test] fluidité : %.0f s, %d trop lourds ; le plus de triangles : meuble %.0f, décor %.0f", FLU.duree, FLU.lourds, pm[FLU_MEUBLE], pm[FLU_DECOR]); }
             MN.sel = 0; ATH.phase = 13; AT.t = 0; break; }
-        if (ATH.phase == 13 && AT.t > .6f) { capture("85f-fluidite-resultat"); ATH.phase = 131; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .6f) { capture("86f-fluidite-resultat"); ATH.phase = 131; AT.t = 0; break; }
         if (ATH.phase == 131) { ATH.i = FLU.tous; IN.y = 1; ATH.phase = 14; AT.t = 0; break; }
         if (ATH.phase == 14 && AT.t > .1f) {
             verifier(FLU.tous != ATH.i && pageLignes() == (FLU.tous ? FLU.n : FLU.lourds), "Y : seulement les trop lourds, ou tous"); FLU.tous = 1;
             for (int i = 0; i < FLU.n; i++) if (FLU.m[i].genre == FLU_DECOR) { MN.sel = i; break; }
             ATH.phase = 15; AT.t = 0; break; }
-        if (ATH.phase == 15 && AT.t > .4f) { capture("85g-fluidite-decor"); ATH.phase = 151; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .4f) { capture("86g-fluidite-decor"); ATH.phase = 151; AT.t = 0; break; }
         if (ATH.phase == 151) { IN.b = 1; ATH.phase = 16; AT.t = 0; break; }
         if (ATH.phase == 16 && AT.t > .1f) { verifier(MN.page == PG_OPTIONS && MN.sel == OPT_FLUIDITE, "B : retour aux options"); MN.page = PG_AUCUNE; ATH.phase = 0; suivante(); }
         break; }

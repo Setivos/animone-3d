@@ -732,6 +732,12 @@ les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).
 
+**Gestes des habitants et du héros** (demande de steve, 2026-12-22) : 20 gestes sur le même squelette (`gestePose` d'apparence.h), déclenchés par
+`source/gestes.h` d'après ce qui se passe. Un habitant tourne la tête vers le héros et le salue quand il approche, parle avec les mains, ouvre les bras à une
+question, tend l'objet qu'il donne, lève les mains pour soigner ; un dresseur montre le héros du doigt, vient en marchant, et baisse la tête s'il est battu ;
+sans rien à faire, chacun réfléchit, croise les bras, s'étire… Le héros hoche la tête, prend l'objet, ramasse, pêche (avec une canne), câline, pioche et pousse les
+rochers. Personne ne reste un pied en l'air pendant un dialogue. Étape 85 du scénario.
+
 **Personnages articulés et modèles tout prêts** (demande de steve, 2026-12-22) : chaque personnage a un squelette de 15 os (`persoPose`,
 `source/apparence.h`) : genoux, coudes, chevilles, buste, tête, mèches de cheveux et paupières bougent en marchant, en courant, au repos et assis
 sur une monture ; les anciennes pièces en profitent sans changement. Le corps est refait (`corps-articule`), avec 40 pièces nouvelles (visages, yeux,
@@ -775,6 +781,19 @@ barbe. Étape 81 du scénario (captures `99h-apparence-barbe`, `99i-coiffures`, 
 monde l'a), « À gagner » (sa médaille, ou une médaille / une recette de couture qui la donne), « En vente » (son prix, dans Mon
 apparence) ou « À gagner ou en vente » ; dans la fiche de la pièce, ou pour toute une partie d'un coup dans le tableau en bas de la
 page (`/api/admin/apparence_acces`, essayé par `tools/test_admin_plus.py`). Dans `apparence3d.json` : `verrou`, `prix`, `succes`.
+
+### L'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22)
+
+Dans l'**Animopédia**, l'Animone choisi tourne en 3D dans le panneau de droite. **A** (au doigt : « Voir en 3D ») l'ouvre en grand sur un
+socle, avec la liste de toutes ses animations (repos, marche, course, attaques, câlin…) : haut / bas pour choisir, A pour rejouer,
+gauche / droite pour l'Animone suivant, stick droit pour tourner et zoomer, Y pour son cri ; au doigt, on glisse sur l'Animone pour le
+tourner et on pince pour zoomer. Un Animone seulement aperçu reste une silhouette (`source/apercu3d.h`).
+
+**Options → Test de fluidité** (`source/fluidite.h`) : la console lit et dessine un par un les Animones, les meubles et les décors
+(variantes comprises), et liste ceux qui sont **trop lourds**, le pire d'abord : triangles de près, sur la carte et de loin, mémoire,
+temps de lecture et de dessin, chacun avec sa limite (`FLU_LIM`). Y : tous les modèles ou seulement les trop lourds. Le bilan est écrit
+dans `fluidite.txt`, à côté de la sauvegarde. À lancer sur la Switch : les temps d'un PC ne disent rien de ceux de la console.
+Étape 86 du scénario (captures `86a` à `86g`), et `tools/test_pc.sh tactile` (capture `98s`).
 
 ### Autres options (comme Animone 2D)
 

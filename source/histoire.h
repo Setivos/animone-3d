@@ -527,7 +527,7 @@ static int arbusteCueillir(Habitant *h, char *id, size_t cap) {
     int n = lireDon(h->donne, id, cap); sacAjouter(id, n); return n;
 }
 static void histoireParler(Habitant *h) {
-    histoireCharger();
+    histoireCharger(); gestesDebut(h);
     char b[220]; int i = (int)(h - C.pnj);
     M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL;
     if (cartesEstJoueur(h)) { duelDresseur(h); return; }      /* un joueur de cartes du Duel (cartes.h) */
@@ -753,8 +753,8 @@ static int histoireMaj(float dt) {
         if (H.approcheT > 0.8f) {
             float dx = M.x - h->x, dz = M.z - h->z, d = sqrtf(dx * dx + dz * dz);
             h->angle = atan2f(dx, dz);
-            if (d > 1.1f) { float v = fminf(3.2f * dt, d - 1.05f); h->x += dx / d * v; h->z += dz / d * v; }
-            else { M.angle = atan2f(-dx, -dz); int i = H.approche; H.approche = -1; histoireParler(&C.pnj[i]); }
+            if (d > 1.1f) { float v = fminf(3.2f * dt, d - 1.05f); h->x += dx / d * v; h->z += dz / d * v; h->marche += dt * 11; }
+            else { h->marche = 0; M.angle = atan2f(-dx, -dz); int i = H.approche; H.approche = -1; histoireParler(&C.pnj[i]); }
         }
         return 1;
     }

@@ -172,7 +172,7 @@ static int iconesEcrire(const char *dossier) {
 /* ---- les personnages : chaque modèle (« modeles » d'apparence3d.json) dans plusieurs poses, en PNG (ANIMONE3D_PERSOS=<dossier>, pour regarder) ---- */
 static int persosEcrire(const char *dossier) {
     const int T_P = getenv("T_PERSOS") ? atoi(getenv("T_PERSOS")) : 512;
-    static const struct { const char *nom; float angle, phase, pas, course, assis; } PO[] = {{"face", .3f, 0, 0, 0, 0}, {"dos", 2.75f, 0, 0, 0, 0}, {"marche", .85f, 1.9f, 1, 0, 0}, {"course", 1.1f, 2.1f, 1, 1, 0}, {"assis", .7f, 0, 0, 0, 1}};
+    static const struct { const char *nom; float angle, phase, pas, course, assis; } PO[] = {{"face", .3f, 0, 0, 0, 0}, {"dos", 2.75f, 0, 0, 0, 0}, {"marche", .85f, 1.9f, 1, 0, 0}, {"course", 1.1f, 2.1f, 1, 1, 0}, {"assis", .7f, 0, 0, 0, 1}};   /* puis tous les gestes, avec T_POSES */
     GLuint tex, prof, fbo;
     glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, T_P, T_P, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     glGenRenderbuffers(1, &prof); glBindRenderbuffer(GL_RENDERBUFFER, prof); glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, T_P, T_P);
@@ -191,14 +191,15 @@ static int persosEcrire(const char *dossier) {
         Look l; lookLire(&l, i < nm ? apModele(i, "look") : ou[i - nm]); PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m);
         SDL_Log("%s : %d triangles (de loin : %d)", id, m.c.n / 3, m.loin.n / 3);
         if (getenv("T_LOIN")) { Mesh t = m.c; m.c = m.loin; m.loin = t; }
-        for (int k = 0; k < (getenv("T_POSES") ? atoi(getenv("T_POSES")) : 5); k++) {
+        for (int k = 0; k < (getenv("T_POSES") ? atoi(getenv("T_POSES")) : 5) && k < 5 + GST_N - 1; k++) {
+            int g = k < 5 ? 0 : k - 4; memset(m.g, 0, sizeof m.g); if (g) gestePose(g, .55f, m.g);
             glViewport(0, 0, T_P, T_P); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             V3 oeil = v3(0, 1.18f, 3.4f), cible = v3(0, .76f, 0);
             scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(29 * PI / 180, 1, 1, 8), oeil, &a);
-            m.pas = PO[k].pas; m.course = PO[k].course; m.assis = PO[k].assis; m.phase = PO[k].phase;
-            float os[OSP_N * 12]; persoPose(&m, 1, os); dessinerOs(&m.c, m4rotY(PO[k].angle), os, OSP_N, 1, 1, 1, 1);
+            m.pas = g ? 0 : PO[k].pas; m.course = g ? 0 : PO[k].course; m.assis = g ? 0 : PO[k].assis; m.phase = g ? 0 : PO[k].phase;
+            float os[OSP_N * 12]; persoPose(&m, 1, os); dessinerOs(&m.c, m4rotY(g ? .5f : PO[k].angle), os, OSP_N, 1, 1, 1, 1);
             glFinish(); glReadPixels(0, 0, T_P, T_P, GL_RGBA, GL_UNSIGNED_BYTE, px);
-            char p[700]; snprintf(p, sizeof p, "%.600s/%.31s-%s.png", dossier, id, PO[k].nom);
+            char p[700]; snprintf(p, sizeof p, "%.600s/%.31s-%s.png", dossier, id, g ? GST_NOMS[g] : PO[k].nom);
             stbi_flip_vertically_on_write(1); if (stbi_write_png(p, T_P, T_P, 4, px, T_P * 4)) n++; stbi_flip_vertically_on_write(0);
         }
         persoLiberer(&m);

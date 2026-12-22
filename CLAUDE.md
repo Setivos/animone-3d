@@ -272,6 +272,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m
   (`AP_LOIN`, moitié moins de triangles : budget des cartes). Habitants ajoutés par le jeu : leur tenue par défaut dans `pnjSiNomme(h, tenue)`. Étape 84 du scénario. Pour regarder :
   `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin). Étape 83 du scénario.
+  Gestes (steve, 2026-12-22 : « donne aux PNJ les mêmes mouvements pour leurs actions ») : `GST_*` / `gestePose` (apparence.h), les mêmes pour le héros et les habitants ;
+  `persoGeste(m, geste, durée)` = une fois, `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
+  d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
+  `T_POSES=40` avec `ANIMONE3D_PERSOS` montre tous les gestes. Étape 85 du scénario.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).
@@ -291,6 +295,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Au doigt (steve, 2026-12-22) : `source/tactile.h` (après multi.h) : `tacBoutons` = les boutons de chaque page du menu, `tacAgir`, `tacBoutonSeul` (pages où seul le
   bouton agit), balayer `IN.balaye`, glisser `glisseLignes` (entrees.h). **Toute action d'une page faite avec A, Y, L / R ou gauche / droite doit avoir son bouton dans
   `tacBoutons`** (ou un `vBouton` / `touche` sur les écrans hors menu) et une étape dans `autotestTactile` (`attBouton`, `attBalaye`, `attGlisse` ; captures 98).
+- Animopédia en 3D et test de fluidité (steve, 2026-12-22) : `source/apercu3d.h` (après garde_robe.h ; `dexApercu` = le panneau de l'Animopédia, page `PG_APERCU`,
+  `apercuEntrees` prend le stick droit et le doigt avant la caméra du monde, `apercuDebut` / `apercuFin` = une scène 3D dans un rectangle de la toile ; une nouvelle animation
+  reçoit son nom français dans `apercuAnimNom`) et `source/fluidite.h` (page `PG_FLUIDITE`, option `OPT_FLUIDITE` : `fluMesurer`, limites par genre `FLU_LIM`,
+  bilan `<données>/fluidite.txt`). Étape 86 du scénario (captures 86a à 86g).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

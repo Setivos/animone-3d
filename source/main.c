@@ -60,6 +60,7 @@
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "multi.h"         /* jouer ensemble : rejoindre un ami, arrivées, à deux sur la même console, renfort */
+#include "gestes.h"        /* les gestes du héros et des habitants : parler, saluer, donner, défier, pêcher… */
 #include "tactile.h"       /* les pages du menu au doigt : leurs boutons, balayer pour tourner les pages */
 #include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
 #include "ecrans.h"
