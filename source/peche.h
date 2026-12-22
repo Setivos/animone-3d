@@ -1,7 +1,7 @@
 /* peche.h — la pêche, comme Animone 2D : face à l'eau (A), on lance la ligne, on attend que ça morde (vite, A !), puis on ferre :
    une aiguille va et vient, il faut appuyer quand elle est dans la zone verte, 3 fois, avant que le poisson ne file 3 fois.
    Plus l'Animone est rare, plus la zone est petite et l'aiguille rapide. Parfois, au bout de la ligne : un objet.
-   Le héros pêche pour de vrai (demande de steve, 2026-12-22) : il lance (GE_LANCER), attend, sursaute, mouline penché en arrière, puis
+   Le héros pêche pour de vrai (demande de steve, 2026-12-22) : il lance (GE_LANCE_LIGNE), attend, sursaute, mouline penché en arrière, puis
    sort l'Animone de l'eau (PE_SORT) ou baisse la tête ; la canne (peCanne) est dans sa main droite et plie quand ça tire.
    Les Animones pêchés sont les rencontres « eau » de la carte (moment RM_PECHE). */
 #pragma once
@@ -37,10 +37,10 @@ static void segment(const Mesh *m, V3 a, V3 b, float r) {
 static float cLisse(float t, float a, float b) { t = clampf((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
 /* la canne d'un personnage qui pêche (d'après son geste) ; aussi pour les joueurs en ligne. Sans effet s'il ne pêche pas */
 static void peCanne(const PersoM *m, float angle) {
-    if (m->geste < GE_LANCER || m->geste > GE_RATE) return;
+    if (m->geste < GE_LANCE_LIGNE || m->geste > GE_RATE) return;
     canneFaire(); float t = m->gesteT, pente = .75f, plie = .1f;        /* pente : au-dessus de l'horizontale ; plie : par morceau, vers le bas */
     switch (m->geste) {
-    case GE_LANCER: pente = .75f + 1.75f * cLisse(t, 0, .4f) - 2.1f * cLisse(t, .44f, .62f) + .35f * cLisse(t, .7f, .95f); plie = -.12f * cLisse(t, .1f, .4f) + .3f * bosse(clampf((t - .44f) / .3f, 0, 1)) + .08f; break;
+    case GE_LANCE_LIGNE: pente = .75f + 1.75f * cLisse(t, 0, .4f) - 2.1f * cLisse(t, .44f, .62f) + .35f * cLisse(t, .7f, .95f); plie = -.12f * cLisse(t, .1f, .4f) + .3f * bosse(clampf((t - .44f) / .3f, 0, 1)) + .08f; break;
     case GE_PECHER: pente = .72f + .02f * sinf(t * 1.9f); plie = .07f; break;
     case GE_TOUCHE: pente = .82f + .03f * sinf(t * 34); plie = .2f + .05f * sinf(t * 34); break;
     case GE_FERRER: pente = 1.12f + .1f * sinf(t * 5); plie = .27f + .06f * sinf(t * 5 + 1); break;
@@ -77,7 +77,7 @@ static int pecheEssayer(void) {
         cTronc(&c, transfo(v3(0, .17f, 0), v3(0, 0, 0), v3(1, .1f, 1)), .015f, .015f, couleurHex("#3a2a20"), 0, 4);
         BOUCHON_M = envoyer(&c);
     }
-    joueurMaillage(); persoGeste(&JOUEUR, GE_LANCER, 0);
+    joueurMaillage(); persoGeste(&JOUEUR, GE_LANCE_LIGNE, 0);
     memset(&PE, 0, sizeof PE); PE.etat = PE_ATTENTE; PE.attente = 1.2f + frand01() * 2.8f; PE.sens = 1;
     PE.bouchon = v3(x + .5f, -.12f, z + .5f);
     snprintf(PE.msg, sizeof PE.msg, "Tu lances ta ligne... Attends que ça morde !");
@@ -119,7 +119,7 @@ static int pecheMaj(float dt) {
     M.vitesse = 0; M.marche = 0;
     if (PE.etat == PE_SORT) { if (PE.esp >= 0) { lecteurJouer(&PE.lect, &espece(PE.esp)->modele, "saut-de-joie"); lecteurAvancer(&PE.lect, dt); } if ((PE.attente -= dt) <= 0) pecheCombat(); return 1; }
     if (IN.b) { PE.etat = PE_RIEN; JOUEUR.geste = 0; return 1; }
-    { int g = PE.etat == PE_FERRER ? GE_FERRER : PE.etat == PE_TOUCHE ? GE_TOUCHE : PE.t < 1.f ? GE_LANCER : GE_PECHER; if (JOUEUR.geste != g) persoGeste(&JOUEUR, g, 0); }
+    { int g = PE.etat == PE_FERRER ? GE_FERRER : PE.etat == PE_TOUCHE ? GE_TOUCHE : PE.t < 1.f ? GE_LANCE_LIGNE : GE_PECHER; if (JOUEUR.geste != g) persoGeste(&JOUEUR, g, 0); }
     int appui = IN.a || IN.tap;
     switch (PE.etat) {
     case PE_ATTENTE:

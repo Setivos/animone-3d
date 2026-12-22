@@ -2737,7 +2737,7 @@ static int autotestMaj(float dt) {
         static float poids; static int vus;
         Habitant *h = ATH.phase < 6 ? atHabitant("Lili") : atHabitant("Jules");
         if (ATH.phase == 0) {
-            int sain = 1; for (int g = 1; g < GE_N; g++) { float ecart = 0; for (int k = 0; k < 40; k++) { PoseP p, z; gestePose(g, k * .1f, &p); gestePose(0, k * .1f, &z); const float *q = (const float *)&p, *r = (const float *)&z; for (size_t i = 0; i < sizeof p / sizeof *q; i++) { if (!(fabsf(q[i]) < 6.9f)) sain = 0; ecart = fmaxf(ecart, fabsf(q[i] - r[i])); } } if (ecart < .1f) sain = 0; }
+            int sain = 1; for (int g = 1; g < GE_NB; g++) { float ecart = 0; for (int k = 0; k < 40; k++) { PoseP p, z; gestePose(g, k * .1f, &p); gestePose(0, k * .1f, &z); const float *q = (const float *)&p, *r = (const float *)&z; for (size_t i = 0; i < sizeof p / sizeof *q; i++) { if (!(fabsf(q[i]) < 6.9f)) sain = 0; ecart = fmaxf(ecart, fabsf(q[i] - r[i])); } } if (ecart < .1f) sain = 0; }
             verifier(sain, "chaque geste a sa pose");
             heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 20.6f); h = atHabitant("Lili");
             verifier(h && h->pm.c.vbo, "Lili est là"); if (!h) { ATH.phase = 0; suivante(); break; }
@@ -2986,7 +2986,7 @@ static int autotestMaj(float dt) {
         int lx, lz, ex, ez;
         if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 1.5f, 1.5f); if (!atBordEau(&lx, &lz, &ex, &ez)) { verifier(0, "un bord de l'eau"); suivante(); break; }
             M.x = lx + .5f; M.z = lz + .5f; M.y = hauteurSol(M.x, M.z); M.angle = atan2f((float)ex, (float)ez); M.camAngle = M.angle + PI / 2 + .35f; M.nlignes = 0; MN.page = PG_AUCUNE;
-            verifier(pecheEssayer() && JOUEUR.geste == GE_LANCER, "il lance la ligne"); PE.attente = 2.2f; ATH.phase = 1; AT.t = 0; break; }
+            verifier(pecheEssayer() && JOUEUR.geste == GE_LANCE_LIGNE, "il lance la ligne"); PE.attente = 2.2f; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1) { if (AT.t > .35f && AT.t - dt <= .35f) capture("92a-lance"); if (AT.t > 1.7f && AT.t - dt <= 1.7f) { capture("92b-attend"); verifier(JOUEUR.geste == GE_PECHER, "il attend, la canne à la main"); }
             if (PE.etat != PE_TOUCHE && AT.t < 4) break; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) { if (AT.t > .3f && AT.t - dt <= .3f) { capture("92c-mord"); verifier(JOUEUR.geste == GE_TOUCHE, "ça mord : il sursaute"); IN.a = 1; ATH.phase = 3; AT.t = 0; } break; }

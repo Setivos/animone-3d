@@ -15,12 +15,12 @@ enum { GE_AUCUN, GE_SALUER, GE_DANSER, GE_ASSIS, GE_APPLAUDIR, GE_JOIE, GE_RIRE,
        GE_EMOTES,                       /* jusqu'ici : la roue des gestes (emotes.h), dans cet ordre */
        GE_HEROS = GE_EMOTES, GE_BRAS_CROISES, GE_ACCROUPI, GE_ETOILE, GE_SURPRIS, GE_TIMIDE,
        GE_PHOTOS,                       /* jusqu'ici : les poses du mode photo (mode_photo.h) */
-       GE_LANCER = GE_PHOTOS, GE_PECHER, GE_TOUCHE, GE_FERRER, GE_PRISE, GE_RATE,        /* la pêche (peche.h) */
+       GE_LANCE_LIGNE = GE_PHOTOS, GE_PECHER, GE_TOUCHE, GE_FERRER, GE_PRISE, GE_RATE,        /* la pêche (peche.h) */
        GST_PARLE, GST_PARLE2, GST_QUESTION, GST_OUI, GST_DONNE, GST_SOIGNE, GST_DEFI, GST_DECU, GST_ETIRE, GST_RAMASSE, GST_CALIN, GST_POUSSE, GST_FRAPPE,       /* les actions (gestes.h) */
-       GE_N,
+       GE_NB,
        GST_RIEN = GE_AUCUN, GST_SALUE = GE_SALUER, GST_JOIE = GE_JOIE, GST_SURPRIS = GE_SURPRIS, GST_PENSE = GE_PENSER, GST_CROISE = GE_BRAS_CROISES, GST_HANCHES = GE_HEROS };      /* les mêmes, sous leur nom de gestes.h */
 /* duree : 0 = jusqu'à ce qu'on bouge ; expr : son visage */
-static const struct { const char *nom; float duree; int expr; } GESTES[GE_N] = {
+static const struct { const char *nom; float duree; int expr; } GESTES[GE_NB] = {
     {"Debout", 0, EX_NEUTRE}, {"Saluer", 2.4f, EX_JOIE}, {"Danser", 0, EX_JOIE}, {"S'asseoir", 0, EX_NEUTRE}, {"Applaudir", 2.8f, EX_JOIE}, {"Sauter de joie", 2.2f, EX_RIRE},
     {"Rire", 2.6f, EX_RIRE}, {"Pleurer", 3.4f, EX_PLEURE}, {"Bouder", 2.8f, EX_COLERE}, {"Cœur", 2.8f, EX_AMOUR}, {"Dormir", 0, EX_DORT}, {"Victoire", 2.6f, EX_CLIN}, {"Réfléchir", 3.4f, EX_PENSIF},
     {"Mains sur les hanches", 0, EX_DECIDE}, {"Bras croisés", 0, EX_DECIDE}, {"Accroupi", 0, EX_JOIE}, {"Saut en étoile", 0, EX_RIRE}, {"Surpris", 0, EX_SURPRISE}, {"Timide", 0, EX_GENE},
@@ -69,7 +69,7 @@ static void gestePose(int g, float t, PoseP *p) {
     case GE_SURPRIS: for (int s = 0; s < 2; s++) { p->bras[s] = v3(-.35f, 0, 1.15f); p->coude[s] = -.35f; p->avbras[s] = .85f; } p->buste.x = -.16f; p->tete.x = -.05f; p->cuisse[1] = v3(-.3f, 0, .05f); p->genou[1] = .5f; break;
     case GE_TIMIDE: for (int s = 0; s < 2; s++) { p->bras[s] = v3(.45f, .3f, .12f); p->coude[s] = -.15f; } p->tete = v3(.06f, .2f, .12f); p->buste.y = .12f * sinf(t * 1.5f); p->cuisse[1] = v3(-.2f, 0, -.05f); p->genou[1] = .5f; break;
     /* la pêche : la canne est dans la main droite (peche.h la dessine d'après PersoM.main) */
-    case GE_LANCER: { float a = clampf(t / .4f, 0, 1), b = clampf((t - .45f) / .2f, 0, 1); a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
+    case GE_LANCE_LIGNE: { float a = clampf(t / .4f, 0, 1), b = clampf((t - .45f) / .2f, 0, 1); a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
         p->bras[1] = v3(-.9f - 1.1f * a + 1.0f * b, -.15f, .15f + .7f * a * (1 - b)); p->coude[1] = -.4f - .8f * a + .8f * b; p->bras[0] = v3(-.7f, -.3f * b, .25f); p->coude[0] = -.6f;
         p->buste = v3(-.16f * a + .3f * b, -.3f * a + .35f * b, 0); p->cuisse[0].x = -.3f * a; p->genou[0] = .3f * a; p->cuisse[1].x = .2f * b; } break;
     case GE_PECHER: p->bras[1] = v3(-.92f + r, -.2f, .1f); p->coude[1] = -.4f; p->bras[0] = v3(-.75f, -.55f, .1f); p->coude[0] = -.6f; p->buste.x = .04f + r; p->tete = v3(.12f, sinf(t * .8f) * .08f, 0); break;
@@ -124,7 +124,7 @@ static void visageDe(int ex, Visage *v) {
 /* la bouche ouverte quand il parle, selon l'expression ; ouvre : 0 (fermée) à 1 */
 static int boucheParle(int ex) { return ex == EX_COLERE ? BO_DENTS : ex == EX_RIRE ? BO_RIRE : ex == EX_TRISTE || ex == EX_PLEURE || ex == EX_SURPRISE || ex == EX_PENSIF ? BO_O : BO_SOURIRE; }
 static float boucheOuvre(const PersoM *m) { return m->parle > 0 ? .5f + .5f * sinf(TEMPS * 17) * cosf(TEMPS * 6.1f + 1) : 0; }
-static int exprDe(const PersoM *m) { return m->expr ? m->expr : m->geste > 0 && m->geste < GE_N ? GESTES[m->geste].expr : EX_NEUTRE; }
+static int exprDe(const PersoM *m) { return m->expr ? m->expr : m->geste > 0 && m->geste < GE_NB ? GESTES[m->geste].expr : EX_NEUTRE; }
 /* une expression écrite dans un texte (« [joie] Bonjour ! », scènes et répliques de l'atelier) : -1 si ce n'en est pas une */
 static int exprLire(const char *s, size_t n) { for (int i = 0; i < EX_N; i++) if (strlen(EX_CLE[i]) == n && !strncmp(EX_CLE[i], s, n)) return i; return -1; }
 /* faire un geste pendant « duree » secondes (0 : sa durée à lui, dans GESTES) ; il recommence même si c'est le même ; GE_AUCUN : arrêter */

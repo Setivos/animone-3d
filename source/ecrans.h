@@ -202,8 +202,8 @@ static int persosEcrire(const char *dossier) {
             stbi_flip_vertically_on_write(1); if (stbi_write_png(p, T_P, T_P, 4, px, T_P * 4)) n++; stbi_flip_vertically_on_write(0);
         }
         /* ANIMONE3D_GESTES=1 : en plus, tous les gestes (deux moments, et la canne à pêche) et tous les visages, de près */
-        for (int k = 0; getenv("ANIMONE3D_GESTES") && k < 2 * GE_N + EX_N; k++) {
-            int ex = k - 2 * GE_N, g = ex < 0 ? k / 2 : 0; m.pas = m.course = m.assis = 0; m.geste = g; m.gw = g > 0; m.gesteT = k % 2 ? .95f : .32f; m.expr = ex > 0 ? ex : 0; m.exprT = 1; m.e = 1; m.pres = 1;
+        for (int k = 0; getenv("ANIMONE3D_GESTES") && k < 2 * GE_NB + EX_N; k++) {
+            int ex = k - 2 * GE_NB, g = ex < 0 ? k / 2 : 0; m.pas = m.course = m.assis = 0; m.geste = g; m.gw = g > 0; m.gesteT = k % 2 ? .95f : .32f; m.expr = ex > 0 ? ex : 0; m.exprT = 1; m.e = 1; m.pres = 1;
             gestePose(g, m.gesteT, &m.gp); { Visage v; visageDe(exprDe(&m), &v); for (int s = 0; s < 2; s++) { m.sMonte[s] = v.monte[s]; m.sIncl[s] = v.incline[s]; } }
             glViewport(0, 0, T_P, T_P); glClearColor(.75f, .85f, .92f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             V3 oeil = ex < 0 ? v3(0, 1.35f, 4.4f) : v3(0, 1.12f, 2.1f), cible = v3(0, ex < 0 ? .85f : 1.07f, 0); float a0 = ex < 0 ? .55f : .25f;

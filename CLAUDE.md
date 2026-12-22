@@ -288,7 +288,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `source/voix.h` : portrait de celui qui parle (`dialogueDessiner`, appelé par `boiteDialogue`) et visages en combat (`combatVisages`, appelé par `combatSon`).
   `source/emotes.h` : la roue des gestes (`IN.geste` : ZL, clic du stick gauche, G, bouton au visage ; `ACT_GESTE`), « geste » de la présence (`joueurEnLigne`, en_ligne.h).
   `source/reactions.h` + `contenu/reactions.json` : les habitants tout près disent un mot et répondent aux gestes ; dort pendant les tests sauf `RE.force`.
-  `source/mode_photo.h` (`PHO`, `PL_*`) : filtres `PF_*` (`FSPHOTO`), cadres `PC_*` (`photoCadre`), zone 16:9 `photoZone` (album.h). Pêche : gestes `GE_LANCER`…`GE_RATE`,
+  `source/mode_photo.h` (`PHO`, `PL_*`) : filtres `PF_*` (`FSPHOTO`), cadres `PC_*` (`photoCadre`), zone 16:9 `photoZone` (album.h). Pêche : gestes `GE_LANCE_LIGNE`…`GE_RATE`,
   canne `peCanne`, `PE_SORT` (l'Animone bondit avant le combat). Étapes 89 à 92, captures 98u-98v.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
