@@ -25,7 +25,7 @@ static void boutiquesPlacer(void);    /* boutiques.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 
-#define VEND_MAX 48      /* ce que vend un marchand au plus (les meubles de Capucine et ses petits objets, les objets selon les badges) */
+#define VEND_MAX 56      /* ce que vend un marchand au plus (les meubles de Capucine et ses petits objets, les objets selon les badges) */
 typedef struct {
     char nom[40]; float x, z, angle; char texte[6][200]; int ntexte, soigne, panneau, dresseur; Mesh corps; PersoM pm;   /* pm : son apparence (pnj3d.json, apparence.h) ; sinon corps (l'ancien dessin) */
     int id, sorte, cache;                    /* cache : sa condition « si » est fausse, ou c'est une barrière ouverte, un gardien vaincu */

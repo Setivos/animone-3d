@@ -272,6 +272,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m
   (`AP_LOIN`, moitié moins de triangles : budget des cartes). Habitants ajoutés par le jeu : leur tenue par défaut dans `pnjSiNomme(h, tenue)`. Étape 84 du scénario. Pour regarder :
   `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin). Étape 83 du scénario.
+  Tenues de saison (steve, 2026-12-22) : `"saisons"` d'apparence3d.json (`{id: {nom, du, au, etat, remise, texte}}`, dates « MM-JJ ») et, sur une pièce, `"saison"` (en vente
+  seulement entre ses dates : `apEnVente`, toujours passer par lui pour vendre une pièce) et `"conseil"` (couleur à l'essayage) ; dessins `tools/personnages3d_saisons.py` ;
+  `source/tenues.h` (après garde_robe.h) : ligne `TENUES_LIGNE` des boutiques, page `PG_TENUES` ; admin : `pjSaisons` de personnages3d.js, `/api/admin/apparence_saisons`. Étape 85.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).

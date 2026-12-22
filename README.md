@@ -776,6 +776,13 @@ monde l'a), « À gagner » (sa médaille, ou une médaille / une recette de cou
 apparence) ou « À gagner ou en vente » ; dans la fiche de la pièce, ou pour toute une partie d'un coup dans le tableau en bas de la
 page (`/api/admin/apparence_acces`, essayé par `tools/test_admin_plus.py`). Dans `apparence3d.json` : `verrou`, `prix`, `succes`.
 
+**Tenues de saison** (idée choisie par steve, 2026-12-22) : 22 pièces vendues seulement à leur saison : Noël (1er décembre au 6 janvier), printemps
+(20 mars au 31 mai), été (15 juin au 10 septembre), Nuit des Lanternes (10 octobre au 10 novembre). Pendant une saison, chaque boutique a une ligne
+« Tenues » : on essaie la pièce sur le héros qui tourne, on l'achète, on la met ; « Toute la tenue » prend ce qui manque avec une remise. Une pièce achetée
+reste dans la garde-robe toute l'année ; hors saison, Mon apparence dit quand elle revient. Dans l'admin (Modèles 3D → Personnages → « Tenues de saison ») :
+dates, vente selon les dates / ouverte / fermée, remise, annonce, nouvelles saisons ; la saison et le prix de chaque pièce sont dans « Comment avoir les pièces ».
+Dessins : `tools/personnages3d_saisons.py` ; jeu : `source/tenues.h` ; étape 85 du scénario.
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à
