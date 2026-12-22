@@ -77,7 +77,7 @@ static int photoModeMaj(float dt) {
     /* la caméra */
     float ax = 0, ay = 0, z = IN.zoomPlus + IN.zoomTenu * dt * 1.2f; int doigt = 0, pince = 0;
     for (int i = 0; i < 4; i++) if (DOIGTS[i].actif) { doigt = 1; pince |= DOIGTS[i].pince; }
-    if (doigt) { if (!pince) { ax = -IN.glisseX / (float)ECR_H * 4.2f; ay = IN.glisse / (float)ECR_H * 2.6f; } }
+    if (doigt || IN.glisseX || IN.glisse) { if (!pince) { ax = -IN.glisseX / (float)ECR_H * 4.2f; ay = IN.glisse / (float)ECR_H * 2.6f; } }
     else { const Uint8 *k = SDL_GetKeyboardState(NULL); ax = IN.cam * dt * 1.9f; if (!IN.fleches) { ax += IN.mx * dt * 1.9f; ay = IN.my * dt * -1.1f; }
         ax += ((k[SDL_SCANCODE_L] ? 1 : 0) - (k[SDL_SCANCODE_J] ? 1 : 0)) * dt * 1.9f; ay += ((k[SDL_SCANCODE_I] ? 1 : 0) - (k[SDL_SCANCODE_K] ? 1 : 0)) * dt * 1.1f; }
     PHO.az = fmodf(PHO.az + ax, 2 * PI); PHO.pente = clampf(PHO.pente + ay, -.22f, 1.2f); if (z) PHO.dist = clampf(PHO.dist * expf(z), 1.1f, 9);

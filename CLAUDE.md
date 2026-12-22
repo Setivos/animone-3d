@@ -272,6 +272,17 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m
   (`AP_LOIN`, moitié moins de triangles : budget des cartes). Habitants ajoutés par le jeu : leur tenue par défaut dans `pnjSiNomme(h, tenue)`. Étape 84 du scénario. Pour regarder :
   `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin). Étape 83 du scénario.
+  Gestes (steve, 2026-12-22 : « donne aux PNJ les mêmes mouvements pour leurs actions ») : `GE_*` / `GST_*` / `gestePose` (`source/poses.h`), les mêmes pour le héros et les habitants ;
+  `persoGeste(m, geste, durée)` = une fois (0 : sa durée à lui, `GESTES`), `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
+  d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
+  `ANIMONE3D_GESTES=1` avec `ANIMONE3D_PERSOS` montre tous les gestes et tous les visages. Étape 85 du scénario.
+- Visages, gestes, photo (steve, 2026-12-22) : expressions `EX_*` / `visageDe` (poses.h : sourcils, yeux, bouche ; os `OSP_YEUX`, `OSP_BOUCHE`, `OSP_SOURCIL`), bouches et yeux de
+  remplacement, larmes, `portraitDessiner` et `exprDuTexte` (visage.h). Une réplique choisit son expression par une étiquette (« [colere] … », clés `EX_CLE`), sinon par ses mots ;
+  `source/voix.h` : portrait de celui qui parle (`dialogueDessiner`, appelé par `boiteDialogue`) et visages en combat (`combatVisages`, appelé par `combatSon`).
+  `source/emotes.h` : la roue des gestes (`IN.geste` : ZL, clic du stick gauche, G, bouton au visage ; `ACT_GESTE`), « geste » de la présence (`joueurEnLigne`, en_ligne.h).
+  `source/reactions.h` + `contenu/reactions.json` : les habitants tout près disent un mot et répondent aux gestes ; dort pendant les tests sauf `RE.force`.
+  `source/mode_photo.h` (`PHO`, `PL_*`) : filtres `PF_*` (`FSPHOTO`), cadres `PC_*` (`photoCadre`), zone 16:9 `photoZone` (album.h). Pêche : gestes `GE_LANCER`…`GE_RATE`,
+  canne `peCanne`, `PE_SORT` (l'Animone bondit avant le combat). Étapes 86 à 89, captures 98s-98t.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).

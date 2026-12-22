@@ -66,6 +66,7 @@ static const char *dialogueDessiner(const char *s, int expr, const char *nomForc
 static int emotesMaj(float dt); static void emotesDessiner2D(void); static int emotesActif(void); static void gesteMarche(void); static void gesteBoutonDessiner(float x, float y, float r);
 static void reactionsMaj(float dt); static void reactionsDessiner2D(void); static int reactionOccupe(const Habitant *h);
 static int photoModeMaj(float dt); static int photoActif(void); static void photoCamera(V3 *oeil, V3 *cible); static void photoDessiner3D(void); static void photoApres3D(void); static void photoDessiner2D(void);
+static void gesteQui(int geste, float duree); static void gestesDebut(Habitant *h);   /* gestes.h */
 
 static void dire(const char *s) {
     if (M.nlignes >= 16) return;
@@ -255,7 +256,7 @@ static void mondeMaj(float dt) {
         if (IN.a || IN.tap) {
             if (++M.ligne >= M.nlignes) {
                 M.nlignes = 0;
-                if (M.soigneApres) { soignerEquipe(); M.soigneApres = 0; infoBreve("Ton équipe est en pleine forme !"); }
+                if (M.soigneApres) { gesteQui(GST_SOIGNE, 1.8f); soignerEquipe(); M.soigneApres = 0; infoBreve("Ton équipe est en pleine forme !"); }
                 if (M.apresLignes) { void (*f)(void) = M.apresLignes; M.apresLignes = NULL; f(); }
             }
         }
@@ -346,7 +347,9 @@ static void mondeMaj(float dt) {
     }
 }
 
+static void gestesMaj(void);   /* gestes.h */
 static void mondeDessiner3D(void) {
+    gestesMaj();
     V3 cible, oeil = cameraOeil(&cible);
     Ambiance *a = &C.amb;
     ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());
@@ -396,7 +399,7 @@ static void barrePV(float x, float y, float w, float h, float f) {
     if (f > 0) rectR(x, y, w * clampf(f, 0, 1), h, h / 2, C4(c, 1));
 }
 static void mondeDessiner2D(void) {
-    if (M.banniere > 0) {
+    if (M.banniere > 0 && !photoActif()) {
         float a = clampf(M.banniere, 0, 1), w = largeurTexte(C.nom, 30 * ECH) + 70 * ECH;
         rectR(ECR_L / 2 - w / 2, 18 * ECH, w, 52 * ECH, 26 * ECH, C4(0x8a5a2b, a));
         rectR(ECR_L / 2 - w / 2 + 3 * ECH, 18 * ECH, w - 6 * ECH, 48 * ECH, 24 * ECH, C4(0xf3d49a, a));

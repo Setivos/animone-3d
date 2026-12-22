@@ -83,5 +83,6 @@ static void emotesDessiner2D(void) {
         smileyDessiner(GESTES[g].expr, vx(x), vy(y - 8), r * MJK);
         float w = largeurTexte(GESTES[g].nom, 20 * MJK) / MJK + 22; vRectR(x - w / 2, y + 34, w, 28, 14, C4(s ? 0xe8642c : 0x2b2236, .92f)); vTexte(GESTES[g].nom, x, y + 48, 20, 0xffffff); }
     vBouton(TACTILE ? "Photo" : "Y : photo", VW - 270, VH - 90, 230, 64, 0, 0xa8d8ff);
+    if (TACTILE) vBouton("Fermer", 40, VH - 90, 200, 64, 0, 0xd9d3c5);
     if (!TACTILE) vTexte("Stick : choisir   A : faire le geste   B : fermer", VW / 2, 700, 20, 0xffffff);
 }

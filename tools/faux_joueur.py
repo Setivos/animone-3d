@@ -20,7 +20,7 @@ api('sauver', dict(moi, partie={'carte': 'bourg-trefle', 'equipe': [{'animone': 
 x, z, angle = 10.5, 10.5, 0.0
 fin = time.time() + DUREE
 while time.time() < fin:
-    r = api('presence', dict(moi, carte='bourg-trefle', lieu='Bourg-Trèfle', x=x, z=z, angle=angle, suit='braisou', marche=0))
+    r = api('presence', dict(moi, carte='bourg-trefle', lieu='Bourg-Trèfle', x=x, z=z, angle=angle, suit='braisou', marche=0, geste=2))
     if r.get('ici'):
         a = r['ici'][0]
         x, z, angle = a['x'] + 1.6, a['z'] + 1.2, 3.9      # à côté de lui, tournée vers lui

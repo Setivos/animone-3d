@@ -59,7 +59,22 @@ static void visageFaire(void) {
     /* un vrai cœur en volume (il s'envole pendant le geste « Cœur ») */
     { V3 k = couleurHex("#ff5a78"); viCoeur(&c, .1f, .03f, k); int n = c.n; for (int i = 0; i < n; i += 3) { V3 a[3]; for (int j = 0; j < 3; j++) { float *v = c.v + (size_t)(i + j) * VF; a[j] = v3(v[0], v[1], -v[2]); } cTri(&c, a[0], a[2], a[1], k, .35f); } COEUR_M = envoyer(&c); }
 }
+/* ce qui s'envole pendant un geste : des cœurs (Cœur), des Z (Dormir), des notes (Danser) */
+static Mesh ZED_M, NOTE_M;
+static void gesteEnvol(const PersoM *m) {
+    int g = m->geste; if ((g != GE_COEUR && g != GE_DORMIR && g != GE_DANSER) || m->gw < .5f) return;
+    visageFaire();
+    if (!ZED_M.n) { Constr c = {0}; V3 b = couleurHex("#7fb4f0"), r = couleurHex("#ff8a3c");
+        cBoite(&c, transfo(v3(0, .06f, 0), v3(0, 0, 0), v3(.055f, .012f, .012f)), b, .4f); cBoite(&c, transfo(v3(0, -.06f, 0), v3(0, 0, 0), v3(.055f, .012f, .012f)), b, .4f); cBoite(&c, transfo(v3(0, 0, 0), v3(0, 0, 48), v3(.07f, .012f, .012f)), b, .4f); ZED_M = envoyer(&c);
+        cSphere(&c, transfo(v3(-.02f, -.06f, 0), v3(0, 0, 20), v3(.034f, .025f, .02f)), r, .4f, 10, 6); cBoite(&c, transfo(v3(.008f, .01f, 0), v3(0, 0, 0), v3(.007f, .07f, .007f)), r, .4f); cBoite(&c, transfo(v3(.03f, .065f, 0), v3(0, 0, -25), v3(.03f, .013f, .007f)), r, .4f); NOTE_M = envoyer(&c); }
+    float a = atan2f(CAM.x - m->tete.x, CAM.z - m->tete.z); const Mesh *q = g == GE_COEUR ? &COEUR_M : g == GE_DORMIR ? &ZED_M : &NOTE_M;
+    for (int i = 0; i < 3; i++) { float t = m->gesteT * (g == GE_DORMIR ? .4f : .6f) + i / 3.f, f = t - floorf(t), cote = g == GE_DORMIR ? .3f + .25f * f : (i - 1) * .34f, k = sinf(f * PI) * (g == GE_DORMIR ? .7f + .7f * f : 1.f);
+        if (t < 1.f * i / 3 + .02f) continue;
+        V3 p = v3(m->tete.x + cosf(a) * (cote + .05f * sinf(f * 7 + i)), m->tete.y + .22f + f * .55f, m->tete.z - sinf(a) * (cote + .05f * sinf(f * 7 + i)));
+        dessinerM(q, m4mul(m4trans(p), m4mul(m4rotY(a), m4mul(m4rotZ(.25f * sinf(f * 6 + i)), m4echelle(v3(k, k, k)))))); }
+}
 static void visageDessiner(const PersoM *m, M4 base, const float *os) {
+    if (m->loin.vbo) gesteEnvol(m);
     int ex = exprDe(m); if (ex == EX_NEUTRE && m->parle <= 0) return;
     visageFaire(); Visage v; visageDe(ex, &v); M4 t = m4mul(base, persoOsM4(os, OSP_TETE)); float ap = m->exprT < .12f ? .5f + .5f * m->exprT / .12f : 1;
     /* la bouche : celle de l'expression ; quand il parle, elle s'ouvre et se ferme */
@@ -81,7 +96,7 @@ static void visageDessiner(const PersoM *m, M4 base, const float *os) {
 /* ---------------------------------------------------------------- le portrait : la tête d'un personnage dans un cadre (pixels de l'écran) */
 static void portraitDessiner(const PersoM *pm, float x, float y, float w, float h, int ex, float parle, float tourne, unsigned fond) {
     int vx = (int)x, vy = (int)y, vw = (int)w, vh = (int)h; if (!pm || !pm->c.vbo || vw < 8 || vh < 8) return;
-    PersoM m = *pm; m.geste = 0; m.gw = 0; m.pas = m.course = m.assis = 0; m.expr = ex; m.parle = parle; m.regard = m.regardA = 0; m.pres = 1;      /* sa tête, au repos : le corps garde son geste dans le monde */
+    PersoM m = *pm; m.geste = 0; if (parle < 0) parle = 0; m.gw = 0; m.pas = m.course = m.assis = 0; m.expr = ex; m.parle = parle; m.regard = m.regardA = 0; m.pres = 1;      /* sa tête, au repos : le corps garde son geste dans le monde */
     if (pm->exprVu != ex) { Visage v; visageDe(ex, &v); for (int s = 0; s < 2; s++) { m.sMonte[s] = v.monte[s]; m.sIncl[s] = v.incline[s]; } }
     m.exprT = 1;
     float r = 18 * ECH;
@@ -90,8 +105,8 @@ static void portraitDessiner(const PersoM *pm, float x, float y, float w, float 
     M4 gVP = VP; V3 gCAM = CAM;                         /* la caméra du monde sert encore après (les bulles au-dessus des têtes) */
     int b = (int)(4 * ECH); glViewport(vx, ECR_H - vy - vh, vw, vh); glEnable(GL_SCISSOR_TEST); glScissor(vx + b, ECR_H - vy - vh + b, vw - 2 * b, vh - 2 * b); glClear(GL_DEPTH_BUFFER_BIT);
     Ambiance a = C.amb; a.nuit = 0; a.brumeProche = 50; a.brumeLoin = 100; a.soleil = vnorm(v3(.4f, .8f, .6f)); a.soleilC = v3(1, .97f, .9f); a.ciel = v3(.75f, .82f, .9f); a.sol = v3(.55f, .5f, .45f);
-    V3 cible = v3(0, 1.075f, 0), oeil = v3(0, 1.1f, 2.5f);
-    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(23 * PI / 180, (float)vw / vh, .1f, 50), oeil, &a);
+    V3 cible = v3(0, 1.055f, 0), oeil = v3(0, 1.08f, 2.5f);
+    scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(17.5f * PI / 180, (float)vw / vh, .1f, 50), oeil, &a);
     M4 base = m4mul(m4rotY(tourne), m4rotX(.03f)); float os[OSP_N * 12]; persoPose(&m, TEMPS, os);
     dessinerOs(&m.c, base, os, OSP_N, 1, 1, 1, 1); visageDessiner(&m, base, os);
     glDisable(GL_SCISSOR_TEST); glViewport(0, 0, ECR_L, ECR_H); glDisable(GL_DEPTH_TEST);

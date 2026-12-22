@@ -78,7 +78,7 @@ static void reactionsGeste(int g) {
     int dit = 0;
     for (int i = 0; i < C.npnj && i < MAX_PNJ; i++) { Habitant *h = &C.pnj[i]; if (!reactionPossible(h) || hypotf(M.x - h->x, M.z - h->z) > 5) continue;
         if (RE.h[i].etat == RE_RIEN) RE.h[i].angle = h->angle;
-        RE.h[i].etat = RE_VU; RE.h[i].t = 0; h->marche = 0; if (h->sorte == HB_PNJ) h->angle = reactAngle(h);
+        RE.h[i].etat = RE_VU; RE.h[i].t = 0; h->marche = 0; h->salue = 1; if (h->sorte == HB_PNJ) h->angle = reactAngle(h);
         persoGeste(&h->pm, REP[g], 0); if (REP[g]) h->pm.gesteT = -.15f * (float)(i % 4);
         const char *t = dit ? NULL : reactPhrase(cJSON_GetObjectItem(cJSON_GetObjectItem(j, "gestes"), GESTES[g].nom));
         if (t) { reactionBulle(i, t); h->pm.expr = 0; dit = 1; } }
@@ -87,14 +87,14 @@ static void reactionsGeste(int g) {
 static void reactionsGesteFin(void) { for (int i = 0; i < C.npnj && i < MAX_PNJ; i++) if (C.pnj[i].pm.geste && RE.h[i].etat && GESTES[C.pnj[i].pm.geste].duree <= 0) C.pnj[i].pm.geste = 0; }
 /* une bulle de parole au-dessus d'une tête (y : la pointe) */
 static void bulleParole(float x, float y, const char *t, float a) {
-    float tl = 21 * ECH, max = 330 * ECH, w = largeurTexte(t, tl); int n = 1; if (w > max) { fin2D(); n = texteBloc(t, -9999, -9999, max, tl, C4(0, 0)); w = max; LOT_N = 0; }
-    float h = n * tl * 1.3f + 18 * ECH, bx = clampf(x - w / 2 - 16 * ECH, 8 * ECH, ECR_L - w - 40 * ECH), by = y - h - 14 * ECH; w += 32 * ECH;
+    float tl = 21 * ECH, max = 400 * ECH, w = largeurTexte(t, tl); int n = 1; if (w > max) { fin2D(); n = texteBloc(t, -9999, -9999, max, tl, C4(0, 0)); w = max; LOT_N = 0; }
+    float h = n * tl * 1.3f + 18 * ECH, bx = clampf(x - w / 2 - 16 * ECH, 8 * ECH, ECR_L - w - 40 * ECH), by; if (y < h + 96 * ECH) y = h + 96 * ECH; by = y - h - 14 * ECH; w += 32 * ECH;
     rectR(bx - 3 * ECH, by - 3 * ECH, w + 6 * ECH, h + 6 * ECH, 18 * ECH, C4(0x5a3a1c, a)); lotTri(x - 11 * ECH, by + h, x + 11 * ECH, by + h, x, y, C4(0x5a3a1c, a));
     rectR(bx, by, w, h, 16 * ECH, C4(0xfffaf0, a)); lotTri(x - 7 * ECH, by + h - 1, x + 7 * ECH, by + h - 1, x, y - 5 * ECH, C4(0xfffaf0, a));
     texteBloc(t, bx + 16 * ECH, by + 8 * ECH, max + 2, tl, C4(0x2b2236, a));
 }
 static void reactionsDessiner2D(void) {
-    if (strcmp(RE.carte, C.id) || M.nlignes || MN.page) return;
+    if (strcmp(RE.carte, C.id) || M.nlignes || MN.page || RG.on || photoActif()) return;
     for (int i = 0; i < C.npnj; i++) { if (RE.h[i].bulleT <= 0) continue; Habitant *h = &C.pnj[i]; float x, y; if (h->cache || !versEcran(v3(h->x, hauteurSol(h->x, h->z) + 1.5f * h->pm.e, h->z), &x, &y)) continue;
         bulleParole(x, y - (H.marque[i] ? 48 * ECH : 0), RE.h[i].bulle, clampf(RE.h[i].bulleT * 4, 0, 1)); }
 }

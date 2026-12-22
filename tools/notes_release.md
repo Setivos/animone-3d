@@ -1,4 +1,4 @@
-Animone en 3D complète. Des personnages articulés et détaillés : six modèles tout prêts, et une garde-robe refaite où tout se mélange (visage, cheveux, barbe, vêtements, chaussures, chapeaux, accessoires). Tous les menus se font au doigt sur téléphone.
+Animone en 3D complète. Des personnages articulés et détaillés : six modèles tout prêts, et une garde-robe refaite où tout se mélange (visage, cheveux, barbe, vêtements, chaussures, chapeaux, accessoires). Les habitants parlent, saluent, donnent et défient avec de vrais gestes, et leur visage change d'expression dans les dialogues. Une roue des gestes, un mode photo (poses, filtres, cadres) et une pêche animée. Tous les menus se font au doigt sur téléphone.
 
 - **Switch** : copie `animone3d.nro` dans le dossier `/switch/` de la carte SD, puis lance-le depuis le Homebrew Menu (de préférence en maintenant R sur un jeu, pour avoir toute la mémoire).
 - **Android** : installe `animone3d.apk` sur le téléphone.

@@ -61,6 +61,7 @@
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "multi.h"         /* jouer ensemble : rejoindre un ami, arrivées, à deux sur la même console, renfort */
 #include "tactile.h"       /* les pages du menu au doigt : leurs boutons, balayer pour tourner les pages */
+#include "gestes.h"        /* les gestes du héros et des habitants : parler, saluer, donner, défier… */
 #include "voix.h"          /* celui qui parle : son portrait expressif au-dessus du dialogue ; les visages en combat */
 #include "emotes.h"        /* la roue des gestes du héros */
 #include "reactions.h"     /* les habitants réagissent quand on passe, et à nos gestes */

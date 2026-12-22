@@ -51,7 +51,7 @@ static void peCanne(const PersoM *m, float angle) {
     V3 d = vadd(vmul(av, cosf(pente)), v3(0, sinf(pente), 0));
     dessinerM(&CANNE_M[0], m4mul(m4trans(p), m4mul(m4rotY(angle), m4mul(m4rotX(PI / 2 - pente), m4echelle(v3(e, e, e))))));
     p = vadd(p, vmul(d, .12f * e));
-    for (int i = 0; i < 6; i++) { float a = pente - plie * i; d = vadd(vmul(av, cosf(a)), v3(0, sinf(a), 0)); V3 q = vadd(p, vmul(d, .235f * e)); segment(&CANNE_M[i == 5 ? 2 : 1], p, q, (.0135f - .0019f * i) * e); p = q; }
+    for (int i = 0; i < 6; i++) { float a = pente - plie * i; d = vadd(vmul(av, cosf(a)), v3(0, sinf(a), 0)); V3 q = vadd(p, vmul(d, .235f * e)); segment(&CANNE_M[i == 5 ? 2 : 1], p, q, (.018f - .0024f * i) * e); p = q; }
     CANNE_BOUT = p;
 }
 /* un rond qui s'élargit sur l'eau */
