@@ -1,4 +1,4 @@
-"""Les recettes de l'Archipel, 2e partie (n° 352 à 407) : l'île des Glaces, l'île du Ciel, les fonds marins, la jungle et les légendaires.
+"""Les recettes de l'Archipel, 2e partie (n° 352 à 404) : l'île des Glaces, l'île du Ciel, les fonds marins, la jungle et les légendaires.
 Le visuel vient du texte de présentation de chaque fiche, rappelé devant sa recette (voir recettes3d_archipel.py)."""
 from corps3d import *                                            # noqa: F401,F403
 from recettes3d_archipel import *                                # noqa: F401,F403
@@ -17,7 +17,7 @@ def flocon(m, p, r, c='#ffffff', os='tete', lum=True):
 def _(m): c = '#3a4a6a'; b = manchot(m, c, (.3, .35, .28), .39); b.visage(VIOLET, v=.12, bouche=None, r=.24, joues='#ffb8c4', dv=.3); m.bec(b.C, -.04, .04, .09, '#f5a83a', ouvert=True); ailerons(b, .26, c, .15, (1, .35, .1)); b.houppette('#5a6c90', .12); m.forme('sphere', (0, .035, .03), (.26, .03, .44), '#8fd8f0', det='fin'); m.boule((0, .09, .45), (.2, .075, .05), '#bfeaf8', det='fin'); b.queue_plumes([c], .1, .05, n=1)
 # il souffle des flocons quand il a froid
 @recette('pingoufle', 'bipede')
-def _(m): c = '#34466a'; b = manchot(m, c, (.33, .4, .3), .44); b.visage(VIOLET, v=.16, bouche=None, r=.22, haut=1.0, joues='#8fd8f0', dv=.3); m.bec(b.C, .0, .045, .1, '#f5a83a', ouvert=True); ailerons(b, .32, c, .1, (.7, -1, .2)); b.bonnet('#4fa8e0', '#ffffff', '#eaf6ff'); [flocon(m, p, r, '#8fd8ff') for p, r in (((.2, .42, .5), .07), ((-.14, .36, .54), .055), ((.38, .56, .42), .06), ((-.36, .5, .44), .05), ((.05, .28, .5), .045))]; b.queue_plumes([c], .12, .05, n=3)
+def _(m): c = '#34466a'; b = manchot(m, c, (.33, .4, .3), .44); b.visage(VIOLET, v=.05, bouche=None, r=.22, haut=1.0, joues='#8fd8f0', dv=.3); m.bec(b.C, -.1, .045, .1, '#f5a83a', ouvert=True); ailerons(b, .32, c, .1, (.7, -1, .2)); b.bonnet('#4fa8e0', '#ffffff', '#eaf6ff'); [flocon(m, p, r, '#8fd8ff') for p, r in (((.42, .2, .4), .07), ((-.4, .3, .4), .055), ((.5, .7, .3), .06), ((-.5, .8, .2), .05), ((.05, .28, .5), .045))]; b.queue_plumes([c], .12, .05, n=3)
 # l'empereur de la banquise, avec sa cape de neige
 @recette('empingouin', 'bipede')
 def _(m):

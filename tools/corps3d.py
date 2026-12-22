@@ -323,6 +323,7 @@ class Bete:
         return s
     def queue_paon(s, couls, l=.62, n=9, oeil=None, y=0, lum=False):
         """une grande roue de plumes, dressée derrière lui"""
+        if isinstance(oeil, str): oeil = (oeil, VIOLET)
         b = plus(s.derriere(y), (0, .02, .03))
         for i in range(n):
             a = math.radians((i - (n - 1) / 2) * (160 / (n - 1))); d = (math.sin(a), math.cos(a) * .95 + .12, -.18); c = couls[i % len(couls)]

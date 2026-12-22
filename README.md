@@ -25,8 +25,9 @@ viennent de son contenu, passés en 3D.
   ou en poire qui suit le contour 2D), avec les touches des modèles faits à la main : yeux à reflets, joues roses, museau
   et truffe, petits bras. Visage, taches et motifs sont posés sur la surface. Les 41 Animones dessinés à la main en 2D
   (sans « dessin ») ont une recette relevée sur leur image (`RELEVES`, avec bec et pinces en plus). Chacun a un squelette, 3 niveaux de détail et une image 2D.
-  **Animones détaillés** (en cours) : les 24 premiers sont refaits d'après leur image d'Animone 2D, chacun avec sa recette
-  (`tools/recettes3d.py`, morceaux dans `tools/detail3d.py`) et le squelette qui va à son corps ; les autres suivront.
+  **Animones détaillés** (les 461) : chacun est refait avec sa propre recette (`tools/recettes3d.py` et `recettes3d_*.py`, corps communs dans
+  `tools/corps3d.py`, morceaux dans `tools/detail3d.py`) et le squelette qui va à son corps : d'après leur image d'Animone 2D dans la Vallée et
+  à Brumefer, d'après leur texte de présentation dans l'Archipel.
   Les modèles ne sont lus qu'au moment où ils servent (24 au plus en mémoire). On les rencontre dans toute la Vallée.
 - **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte) ;
   ailleurs, quelques-uns des Animones qu'on y rencontre.
@@ -150,7 +151,7 @@ loin au-delà de 14 m). Pas encore : textures.
 ### Squelettes et animations
 
 Comme le prévoit le cahier des charges, il y a **un squelette par famille de corps** (`bipede`, `quadrupede`,
-`oiseau`, `dragon`, `slime`, `poisson`, `serpent`, `insecte` — aussi araignées et crabes —, `tentacules`, `fantome`, `roulant` : 7 à 18 os) et ses **12 animations** sont partagées par tous les Animones de la famille :
+`oiseau`, `dragon`, `griffon` (quatre pattes et des ailes), `slime`, `poisson`, `serpent`, `insecte` — aussi araignées et crabes —, `tentacules`, `fantome`, `roulant` : 7 à 18 os) et ses **12 animations** sont partagées par tous les Animones de la famille :
 `attente`, `marche`, `course`, `saut-de-joie`, `attaque-physique`, `attaque-distance`, `attaque-statut`, `coup-recu`,
 `ko`, `entree-combat`, `sortie-bulle`, `calin`. Elles sont rangées dans `contenu/squelettes3d/<famille>.glb` et reliées
 aux os de chaque Animone par leur nom (`racine`, `corps`, `tete`, `bras.g`, `jambe.d`, `patte.av.g`, `aile.d`, `queue`…).

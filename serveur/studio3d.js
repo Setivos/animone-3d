@@ -21,6 +21,7 @@ const ST_STYLES = {
 const ST_FAM = {bipede: ['debout sur deux jambes', 'standing on two legs'], quadrupede: ['à quatre pattes', 'on four legs'],
   oiseau: ['un oiseau : deux ailes et deux pattes', 'bird-like, with two wings and two legs'],
   dragon: ['un petit dragon debout, avec des bras et des ailes', 'small standing dragon with arms and wings'],
+  griffon: ['à quatre pattes, avec deux grandes ailes', 'on four legs, with two large wings'],
   slime: ['une goutte molle avec deux petits pieds', 'soft slime droplet with two tiny feet'],
   poisson: ['un poisson qui flotte : nageoires et queue', 'floating fish with fins and a tail'],
   serpent: ['un corps long fait d\'anneaux', 'long body made of rings, snake-like'],

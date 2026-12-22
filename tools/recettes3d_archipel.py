@@ -1,6 +1,8 @@
 """Les recettes de l'Archipel, 1re partie (n° 307 à 351) : les plages et l'île Volcan. Demande de steve (2026-12-22) : le visuel des
 Animones de l'Archipel et de la suite vient de leur texte de présentation (« description » de la fiche), rappelé devant chaque recette.
 La suite : recettes3d_iles.py et recettes3d_cite.py. Les corps et les morceaux : corps3d.py."""
+import copy
+
 from corps3d import *                                            # noqa: F401,F403
 
 SABLE = '#f4d89a'
@@ -28,7 +30,7 @@ def palmier(m, p, t, os='corps', tronc='#a87a4a', vert='#4fae4a', noix='#6a4428'
 def moustaches(m, b, c, l=.13): m.touffe(b.M or b.T, 78, -8, l, .007, c, n=3, ecart=18, mir=True); return b
 def soleil(b, E, n, l, w, couls, lum=True, z=-.4, os=None):
     """les rayons d'un soleil autour de la figure"""
-    for i in range(n): t = 2 * math.pi * i / n; q = l * (1 if i % 2 == 0 else .68); b.m.pointe((math.sin(t) * E.r[0] * .84, E.c[1] + math.cos(t) * E.r[1] * .84, E.c[2] + E.r[2] * z), (math.sin(t), math.cos(t), -.06), q, w, couls[i % len(couls)], ep=w * .5, os=os or E.os, lum=lum)
+    for i in range(n): t = 2 * math.pi * i / n; q = l * (1 if i % 2 == 0 else .68); b.m.pointe((E.c[0] + math.sin(t) * E.r[0] * .84, E.c[1] + math.cos(t) * E.r[1] * .84, E.c[2] + E.r[2] * z), (math.sin(t), math.cos(t), -.06), q, w, couls[i % len(couls)], ep=w * .5, os=os or E.os, lum=lum)
 
 # ================================================================ les plages
 # un petit crabe qui marche de travers pour faire rire les enfants
@@ -62,7 +64,7 @@ def _(m):
     m.goutte(b.haut(1.05), (.17, .08, .16), '#ffffff', os='tete', profil=[[-1, 1], [-.2, 1], [.0, .9], [.6, .8], [1, .3]], det='fin'); m.forme('cylindre', b.haut(.86, .02), (.18, .03, .17), '#2f4a7a', os='tete', det='fin'); m.disque(b.T, 0, .8, .035, .035, j, h=.02)      # sa casquette de capitaine
 def phare(m, r, h, raies, blanc='#ffffff', rouge='#e84a4a', verre='#ffe27a', toit=None):
     """un phare vivant : la tour à rayures, la galerie, la lanterne allumée sous son toit"""
-    y0 = .1; C = m.goutte((0, y0 + h / 2, 0), (r, h / 2, r * .95), blanc, profil=[[-1, 1], [-.5, .93], [0, .85], [.5, .78], [1, .7]], det='fin'); b = Bete(m, blanc, rouge, C)
+    y0 = .1; C = m.goutte((0, y0 + h / 2, 0), (r, h / 2, r * .95), blanc, profil=[[-1, 1], [-.5, .93], [0, .85], [.5, .78], [1, .7]], det='fin'); F = copy.copy(C); F.r = tuple(x * 1.045 for x in (C.r[0], C.r[1] / 1.045, C.r[2])); b = Bete(m, blanc, rouge, C, F)      # la figure passe devant les rayures
     for i in range(raies): t = (i + .5) / raies; q = r * (1 - .3 * t); m.forme('tour', (0, y0 + h * t, 0), (q * 1.02, h / raies * .27, q * .97), rouge, profil=[[-1, 1.02], [1, .98]], det='fin')
     t = y0 + h; m.forme('cylindre', (0, t + .015, 0), (r * .92, .035, r * .92), sombre(rouge, .25), det='fin'); [m.fuseau((math.sin(a) * r * .84, t + .03, math.cos(a) * r * .84), (math.sin(a) * r * .84, t + .1, math.cos(a) * r * .84), .009, .009, '#4a4a5a', os='tete', det='petit') for a in [k * math.pi / 5 for k in range(10)]]
     anneauPlat(m, (0, t + .105, 0), r * .84, .012, '#4a4a5a', 'tete', 20, 'y'); m.goutte((0, t + .13, 0), (r * .56, .12, r * .56), verre, os='tete', profil=[[-1, .85], [-.4, 1], [.4, 1], [1, .85]], lum=True, det='fin', attache=True)
@@ -198,7 +200,7 @@ def dauphin(m, c, v, r=(.26, .24, .36), y=.5, **k):
     [m.pointe((0, y + .01, -.42), (s, .05, -.55), .24, .085, c, ep=.03, os='queue2', profil=PETALE) for s in (-1, 1)]; return b
 # un bébé dauphin qui saute pour attraper les bulles
 @recette('dauphinou', 'poisson')
-def _(m): c = '#7ab8e8'; b = dauphin(m, c, '#ffffff', r=(.29, .28, .34)); b.visage(VIOLET, v=.12, r=.27, bouche=None, joues='#ffb8c8'); m.bouche(b.M, -.1, .05); m.boule((0, .6, .62), .085, '#dff4ff', lum=True); b.bulles('#dff4ff', ou=((.36, .84, .1, .045), (-.36, .74, .1, .035), (.44, .62, 0, .025), (-.28, .95, 0, .025)), os='queue2'); m.tache(b.C, 0, .72, .06, .05, clair(c, .4))
+def _(m): c = '#7ab8e8'; b = dauphin(m, c, '#ffffff', r=(.29, .28, .34)); b.visage(VIOLET, v=.12, r=.27, bouche=None, joues='#ffb8c8'); m.bouche(b.M, -.1, .05); m.boule((0, .95, .2), .1, '#dff4ff'); b.bulles('#dff4ff', ou=((.36, .84, .1, .045), (-.36, .74, .1, .035), (.44, .62, 0, .025), (-.28, .95, 0, .025)), os='queue2'); m.tache(b.C, 0, .72, .06, .05, clair(c, .4))
 # il fait la course avec les bateaux et gagne toujours
 @recette('dauphinade', 'poisson')
 def _(m): c = '#5fa8e0'; b = dauphin(m, c, '#ffffff', r=(.26, .25, .42), dos=.34); b.visage('#3a6ad8', v=.14, r=.25, bouche=None, sourcil=16); m.bouche(b.M, -.1, .055); [m.tache(b.C, q * a, 14 - 6 * i, .1, .016, '#ffe27a', angles=True, tourne=-6 * q) for q in (1, -1) for i, a in enumerate((78, 104, 130))]; b.volutes('#dff4ff', ou=((.4, .3), (-.4, .36), (.42, .66), (-.42, .7)), t=1.2, os='queue2'); m.disque(b.C, .34, .62, .06, .045, '#2f3854', h=.02, mir=True, tourne=20); m.disque(b.C, .34, .62, .045, .032, '#ffb43a', h=.034, mir=True, tourne=20)      # ses lunettes de course
@@ -221,7 +223,7 @@ def _(m): c = '#cfc0e4'; C = huitre(m, c, '#fff0fa', (.35, .3, .3), .38, 74); b 
 # sa perle brille de toutes les couleurs quand elle est heureuse
 @recette('perlamour', 'bipede')
 def _(m):
-    c = '#b8a8d0'; C = huitre(m, c, '#ffe8f6', (.42, .36, .36), .46, 78, 9); b = Bete(m, c, '#ffe8f6', C, m.boule((0, .5, .06), (.29, .24, .22), '#ffe8f6', det='fin', tete=True)); b.fermes('#7a5ab8', v=.1); m.bouche(b.T, -.14, .045); m.joues(b.T, .62, -.1, .05); perle(b, (0, .32, .4), .13, '#ffffff', True)
+    c = '#b8a8d0'; C = huitre(m, c, '#ffe8f6', (.42, .36, .36), .46, 78, 9); b = Bete(m, c, '#ffe8f6', C, m.boule((0, .5, .06), (.29, .24, .22), '#ffe8f6', det='fin', tete=True)); b.fermes('#7a5ab8', v=.1); m.bouche(b.T, -.14, .045); m.joues(b.T, .62, -.1, .05); perle(b, (0, .3, .4), .115, '#ffffff', False)
     for i, co in enumerate(ARC): t = math.radians(-78 + 26 * i); m.boule((math.sin(t) * .24, .32 + math.cos(t) * .2, .42), .024, co, lum=True)
     m.pied(.18, .08, .095, .055, .11, '#9a88b8', 'jambe'); [m.pointe((x, .26 + .02 * abs(x), .33 - abs(x) * .4), (x * 2, -.4, 1), .1, .07, clair(c, .35), ep=.03, profil=PETALE) for x in (-.3, -.18, 0, .18, .3)]; b.bulles('#ffffff', ou=((.46, .9, 0, .03), (-.48, .8, 0, .026), (.4, 1.04, 0, .018)), os='tete')
 
@@ -251,7 +253,7 @@ def jet(m, p, h, w, c='#e0f6ff', os='tete', n=7):
 def _(m): c = '#8fd4e8'; b = goutte_(m, c, r=(.34, .31, .31), profil=CLOCHE, pied='#ff9a5a', y=.35); b.visage(VIOLET, v=-.08, joues='#ff9a6a', bouche='o', l=.045); m.forme('cylindre', (0, .66, 0), (.13, .05, .12), '#8a7a72', os='tete', det='fin'); m.forme('cylindre', (0, .69, 0), (.1, .02, .09), '#ff8a4a', os='tete', lum=True); jet(m, (0, .68, 0), .34, .055); bras_mou(b, c, '#ffffff'); b.taches('#d0f0fa', 6, .04); b.piquants('#8a7a72', .06, .06, ou=((60, -46), (100, -46), (140, -46), (172, -46)), milieu=(-46,), profil=OEUF); b.reflet()
 # son jet monte plus haut que les palmiers
 @recette('geyserex', 'dragon')
-def _(m): c, o = '#6fb8d0', '#ff8a4a'; b = dragon_(m, c, '#ffffff', corne='#ffffff', peau=o, ailes=False, t=(.27, .24, .245), corps=(.28, .29, .24), griffes='#ffffff'); b.visage(VIOLET, v=.08, sourcil=16, l=.2, crocs=2); y = b.T.c[1] + .2; m.forme('cylindre', (0, y, -.02), (.11, .1, .1), '#8a7a72', os='tete', det='fin'); m.forme('cylindre', (0, y + .055, -.02), (.085, .02, .08), o, os='tete', lum=True); jet(m, (0, y + .04, -.02), .52, .06, n=8); b.queue_dragon(o, c, t=1.1); b.piquants('#8a7a72', .12, .07, ou=((110, 45), (140, 20)), milieu=(65, 35, 5), profil=CORNE); b.taches('#d0f0fa', 6, .045)
+def _(m): c, o = '#6fb8d0', '#ff8a4a'; b = dragon_(m, c, '#ffffff', corne='#ffffff', peau=o, ailes=False, t=(.27, .24, .245), corps=(.28, .29, .24), griffes='#ffffff'); b.visage(VIOLET, v=.08, sourcil=16, l=.2, crocs=2); y = b.T.c[1] + .2; m.forme('cylindre', (0, y, -.02), (.11, .1, .1), '#8a7a72', os='tete', det='fin'); m.forme('cylindre', (0, y + .055, -.02), (.085, .02, .08), o, os='tete', lum=True); jet(m, (0, y + .04, -.02), .34, .06, n=8); b.queue_dragon(o, c, t=1.1); b.piquants('#8a7a72', .12, .07, ou=((110, 45), (140, 20)), milieu=(65, 35, 5), profil=CORNE); b.taches('#d0f0fa', 6, .045)
 # un petit lézard qui se dore sur les pierres brûlantes
 @recette('pyrolezard', 'quadrupede')
 def _(m): c, j = '#e8604a', '#ffd23f'; b = quadru(m, c, '#ffd8a8', '#c8483a', t=(.25, .21, .25), corps=(.17, .14, .26), haut=.12, r=.055, z=.16); b.fermes(VIOLET, v=.05); m.bouche(b.T, -.32, .12, creux=.03); m.joues(b.T, .62, -.18, .04, '#ffb43a'); b.taches(j, 7, .035); b.piquants(j, .07, .04, ou=(), milieu=(80, 60, 40, 20)); b.queue_spirale(c, j, 1); [m.boule((x, .045, z), (.17, .05, .15), k, det='fin') for x, z, k in ((.12, .12, '#5f5048'), (-.14, -.1, '#6f5e54'), (.05, -.3, '#5a4a44'))]; b.fissures('#ff8a2a', Boule((0, .03, 0), (.28, .05, .32), 'corps'), h=.05, ou=((30, 40), (-60, 40), (150, 40)))
@@ -260,7 +262,7 @@ def _(m): c, j = '#e8604a', '#ffd23f'; b = quadru(m, c, '#ffd8a8', '#c8483a', t=
 def _(m): c, j = '#e8604a', '#ffd23f'; b = debout(m, c, '#ffd8a8', t=(.26, .23, .25), corps=(.21, .25, .18), griffes=j, gb=j, r=.045); b.visage(VIOLET, v=.08, sourcil=14, l=.22, crocs=1); [m.flamme(p, d, l, .07, FEU, os='tete', langues=0) for p, d, l in ((b.haut(.86, .1), (0, 1, .3), .22), (b.haut(.93, 0), (0, 1, -.1), .32), (b.haut(.8, -.12), (0, 1, -.5), .3), (b.haut(.45, -.2), (0, .7, -1), .24))]; b.queue_flamme(FEU, c, t=1.15); b.rayures(j, n=2, l=.08); m.flamme((.13, .12, -.09), (.3, .4, -1), .16, .04, FEU, os='jambe', mir=True, langues=0)
 # on dit qu'il a creusé lui-même le cratère de l'île
 @recette('pyrodraco', 'dragon')
-def _(m): c, j = '#cc5441', '#ffd23f'; b = dragon_(m, c, '#ffd8a8', corne='#4a3a3a', peau='#ff8a3a', t=(.26, .235, .25), corps=(.29, .33, .25), griffes='#fff0c8', env=.62, h=.5); b.visage(j, style='fente', blanc='#fff0a8', v=.1, sourcil=24, l=.22, crocs=2); b.cornes('grandes', '#4a3a3a', 1.15, r=.065, bagues='#ff8a3a'); b.queue_flamme(FEU, c, t=1.25); b.fissures('#ffb43a', b.C, ou=((70, 20), (-74, 20), (110, 0), (-114, 5), (150, 25), (-155, 10))); b.piquants('#4a3a3a', .13, .055, ou=(), milieu=(70, 45, 20)); [m.pointe((.33 + q * .05, .32, .2), (q * .2, -.5, 1), .19, .035, '#fff0c8', os='bras', mir=True) for q in (-1, 0, 1)]
+def _(m): c, j = '#cc5441', '#ffd23f'; b = dragon_(m, c, '#ffd8a8', corne='#4a3a3a', peau='#ff8a3a', t=(.26, .235, .25), corps=(.29, .33, .25), griffes='#fff0c8', env=.62, h=.5); b.visage(j, style='fente', blanc='#fff0a8', v=.1, sourcil=24, l=.22, crocs=2); b.cornes('grandes', '#4a3a3a', .8, r=.055, bagues='#ff8a3a'); b.queue_flamme(FEU, c, t=1.25); b.fissures('#ffb43a', b.C, ou=((70, 20), (-74, 20), (110, 0), (-114, 5), (150, 25), (-155, 10))); b.piquants('#4a3a3a', .13, .055, ou=(), milieu=(70, 45, 20)); [m.pointe((.33 + q * .05, .32, .2), (q * .2, -.5, 1), .19, .035, '#fff0c8', os='bras', mir=True) for q in (-1, 0, 1)]
 def basalte(m, L, c, c2):
     """des colonnes de basalte à six pans"""
     for i, (x, z, r, h, y) in enumerate(L):
@@ -280,7 +282,8 @@ def nuage(m, c, v, r=(.3, .24, .26), y=.52, n=9, t=.15, bas=None):
     C = m.boule((0, y, 0), r, c, det='fin')
     for i in range(n):
         a = i * 360 / n + 180; d = pol(a); q = t * (1 + .18 * (i % 2))
-        if abs((a + 180) % 360 - 180) > 35: m.boule((d[0] * r[0] * .92, y - r[1] * .22 + (.03 if i % 2 else 0), d[2] * r[2] * .8), (q, q * .92, q), bas or v if i % 2 else c, det='fin' if i % 2 else None)
+        e = abs((a + 180) % 360 - 180); x, z = (1.16, -.14) if e < 75 else (.92, 0)                              # rien devant les yeux
+        if e > 35: m.boule((d[0] * r[0] * x, y - r[1] * .22 + (.03 if i % 2 else 0), d[2] * r[2] * .8 + z), (q, q * .92, q), bas or v if i % 2 else c, det='fin' if i % 2 else None)
     for a, e, q in ((0, 88, 1.05), (70, 52, .95), (-70, 52, .95), (140, 50, 1), (-140, 50, 1)): p, _ = C.vers(a, e); m.boule(p, t * q, c)
     return Bete(m, c, v, C)
 def eclairs(m, L, c='#ffd23f', os='bras'):

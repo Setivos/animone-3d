@@ -1,4 +1,4 @@
-"""Les recettes de l'Archipel, 3e partie (n° 408 à 461) : le col des neiges, la cité des lumières, les mines, l'atelier de couture, la serre,
+"""Les recettes de l'Archipel, 3e partie (n° 405 à 461) : le col des neiges, la cité des lumières, les mines, l'atelier de couture, la serre,
 la confiserie et les derniers légendaires. Le visuel vient du texte de présentation de chaque fiche, rappelé devant sa recette."""
 from corps3d import *                                            # noqa: F401,F403
 from recettes3d_archipel import *                                # noqa: F401,F403
@@ -91,7 +91,7 @@ def _(m): c, j = '#5f7040', '#ffe24a'; b = bestiole(m, c, '#f4f0c0', c2=sombre(c
 @recette('lucioluxe', 'insecte')
 def _(m):
     c, j = '#54643a', '#ffe24a'; b = bestiole(m, c, '#f4f0c0', c2=sombre(c, .3), t=(.25, .23, .225), corps=(.19, .23, .17), y=.15, ventre=False); b.visage('#e8a02a', blanc='#fff4b0', sourcil=10, l=.12); m.masque(b.C, 0, -.1, .78, .82, j); b.antennes(c, j, r=.055, t=1.25, os='antenne', lum=True); m.boule((0, .36, -.3), (.2, .19, .24), j, os='queue', lum=True, det='fin'); [m.forme('cylindre', (0, .36, -.18 - .1 * k), (.205 - .02 * k, .03, .195 - .02 * k), sombre(c, .2), rot=[90, 0, 0], os='queue', det='fin') for k in range(2)]; e = b.epaule(.6, .5, -.7); [m.pointe(e, d, l, w, co, ep=t, os='aile', mir=True, profil=PLUME, attache=k == 0) for k, (d, l, w, co, t) in enumerate((((1, .85, -.3), .54, .14, '#f0fadc', .016), ((1, .25, -.4), .46, .13, '#fff6b0', .016), ((.8, -.2, -.7), .36, .13, c, .045)))]; b.couronne(j, '#ffffff', r=.08, h=.08)
-    for i in range(16): a = math.radians(i * 137.5); r = .42 + .16 * ((i * 7) % 5) / 5; m.boule((math.sin(a) * r, .15 + ((i * 11) % 16) / 16 * 1.05, math.cos(a) * r * .7 - .1), .02 + .006 * (i % 3), j, os='queue' if i % 2 else 'aile', lum=True, det='petit' if i % 4 == 1 else None)
+    for i in range(16): a = math.radians(i * 137.5); r = .42 + .16 * ((i * 7) % 5) / 5; m.boule((math.sin(a) * r, .15 + ((i * 11) % 16) / 16 * 1.05, -.2 - abs(math.cos(a)) * r * .5), .02 + .006 * (i % 3), j, os='queue' if i % 2 else 'aile', lum=True, det='petit' if i % 4 == 1 else None)
 # un petit miroir rond qui renvoie les sourires
 @recette('miroitin', 'bipede')
 def _(m):
@@ -167,7 +167,7 @@ def _(m): c, g, t = '#a8c8e0', '#7a94b4', '#5fe0ff'; b = debout(m, c, '#e6f0ff',
 # moitié ombre, moitié lumière : il change selon l'heure
 @recette('ombrelux', 'fantome')
 def _(m):
-    n, j = '#3a3060', '#ffe27a'; b = esprit(m, n, r=(.3, .34, .27), y=.62, profil=OEUF, pan=6, coulP='#5a4a8a'); m.goutte((.055, .62, 0), (.265, .345, .285), j, profil=OEUF, det='fin'); F = Boule((0, .6, .02), (.3, .31, .29), 'corps'); m.yeux(F, .42, .02, .062, VIOLET); m.bouche(F, -.32, .045, coul='#a88af8')
+    n, j = '#3a3060', '#ffe27a'; b = esprit(m, n, r=(.3, .34, .27), y=.62, profil=OEUF, pan=6, coulP='#5a4a8a'); m.goutte((.055, .62, 0), (.265, .345, .285), j, profil=OEUF, det='fin'); F = Boule((.02, .56, .03), (.32, .31, .31), 'corps'); m.yeux(F, .42, .02, .062, VIOLET); m.bouche(F, -.32, .045, coul='#a88af8')
     [m.boule((-.15 - math.cos(math.radians(t)) * .1, 1.08 + math.sin(math.radians(t)) * .1, 0), .018 + .016 * (3 - abs(k - 3)) / 3, '#b8a8f0', os='tete', lum=True) for k, t in enumerate(range(-75, 80, 25))]; S = m.boule((.17, 1.08, 0), (.07, .07, .05), '#ffd23f', os='tete', lum=True); soleil(b, S, 9, .08, .028, ('#ff9a3a', '#ffe27a'), z=0); [m.pointe((s * .28, .6 - .04 * k, 0), (s, .4 - .4 * k, -.1), .32 - .06 * k, .08, co, ep=.03, os='bras', profil=PLUME, lum=s > 0, attache=k == 0) for s, L in ((1, ('#fff3b8', '#ffd23f')), (-1, ('#2a2248', '#5a4a8a'))) for k, co in enumerate(L)]; [b.etoile(b.C, a, e, .035, '#b8a8f0') for a, e in ((-75, 30), (-110, 0), (-140, 30))]
 
 # ================================================================ les mines, l'atelier de couture, la serre
@@ -217,7 +217,7 @@ def _(m): v, r = '#8fd36b', '#ff8fb8'; b = rond(m, v, '#f4ffe8', r=(.28, .28, .2
 # ses fleurs s'ouvrent même en plein hiver
 @recette('serrafleur', 'quadrupede')
 def _(m):
-    v, r, w, f = '#7db95e', '#ff8fb8', '#ffffff', '#5f9a44'; b = quadru(m, v, '#f4ffe8', f, t=(.26, .235, .235), corps=(.18, .17, .25), haut=.26, r=.05, cou=.04); b.visage(VIOLET, joues=r, bouche='chat', l=.09); b.oreilles('cerf', '#d8f4b8', h=.9); [m.fleur(plus(*b.T.vers(a, e), .02), q, co, '#ffe27a', os='tete', incline=40) for a, e, q, co in ((0, 62, .11, r), (60, 50, .09, w), (-60, 50, .09, w), (125, 50, .08, r), (-125, 50, .08, r))]; [m.fleur(plus(*b.C.vers(a, e), .025), .075, co, '#ffe27a', incline=45, ep=.018) for a, e, co in ((75, 50, r), (-75, 50, r), (110, 30, w), (-110, 30, w), (145, 55, r), (-145, 55, r), (180, 40, w))]
+    v, r, w, f = '#7db95e', '#ff8fb8', '#ffffff', '#5f9a44'; b = quadru(m, v, '#f4ffe8', f, t=(.26, .235, .235), corps=(.18, .17, .25), haut=.26, r=.05, cou=.04); b.visage(VIOLET, joues=r, bouche='chat', l=.09); b.oreilles('cerf', '#d8f4b8', h=.9); [m.fleur(plus(*b.T.vers(a, e), .02), q, co, '#ffe27a', os='tete', incline=40) for a, e, q, co in ((0, 62, .11, r), (70, 50, .09, w), (-70, 50, .09, w))]; [m.fleur(plus(*b.C.vers(a, e), .025), .075, co, '#ffe27a', incline=45, ep=.018) for a, e, co in ((75, 50, r), (-75, 50, r), (110, 30, w), (-110, 30, w), (180, 45, r))]
     [m.feuille(b.C.vers(a, 10)[0], (.6 if a > 0 else -.6, .7, -.2), .15, .07, f, nervure=False) for a in (85, -85, 125, -125)]; P = b.derriere(.1); m.chemin([P, plus(P, (-.1, .12, -.12)), plus(P, (-.24, .28, -.12))], .03, .02, f, os='queue'); m.fleur(plus(P, (-.24, .3, -.1)), .13, r, '#ffe27a', os='queue', incline=30); [m.boule(p, .02, w, os='tete') for p in ((.34, .82, .1), (-.36, .74, .1), (.28, 1.04, .05))]; b.criniere(f, l=.1, w=.055, n=11, z=-.08)
 # un petit paon qui fait la roue devant le miroir
 @recette('paonbelle', 'oiseau')
@@ -273,7 +273,7 @@ def _(m):
 # une bête de glace aux griffes immenses, qui vit dans les grottes gelées
 @recette('frimaclaw', 'bipede')
 def _(m):
-    c, g, gl = '#84aed2', '#4f6088', '#cff2ff'; b = debout(m, c, '#e6f6ff', t=(.28, .24, .245), corps=(.34, .32, .28), r=.1, jr=.12, griffes=gl, pied=g); b.masque('#e6f6ff', 'coeur').visage('#4fd8ff', blanc='#dffaff', sourcil=26, crocs=2, l=.17); b.cornes('grandes', gl, 1.05, r=.07, bagues='#8fd0f0'); m.boule((.42, .32, .14), (.14, .14, .15), g, os='bras', mir=True, det='fin'); [m.cristal((.42 + q * .08, .3, .24), (q * .35 + .2, -.12, 1), .46, .055, gl, os='bras', mir=True, lum=True) for q in (-1, 0, 1)]; m.boule((.35, .7, 0), (.16, .15, .16), '#e6f6ff', os='bras', mir=True, det='fin'); m.cristal((.38, .78, 0), (.7, 1, -.1), .24, .075, gl, os='bras', mir=True, lum=True)
+    c, g, gl = '#84aed2', '#4f6088', '#cff2ff'; b = debout(m, c, '#e6f6ff', t=(.28, .24, .245), corps=(.34, .32, .28), r=.1, jr=.12, griffes=gl, pied=g); b.masque('#e6f6ff', 'coeur').visage('#4fd8ff', blanc='#dffaff', sourcil=26, crocs=2, l=.17); b.cornes('grandes', gl, .72, r=.06, bagues='#8fd0f0'); m.boule((.42, .32, .14), (.14, .14, .15), g, os='bras', mir=True, det='fin'); [m.cristal((.42 + q * .08, .3, .24), (q * .35 + .2, -.12, 1), .46, .055, gl, os='bras', mir=True, lum=True) for q in (-1, 0, 1)]; m.boule((.35, .7, 0), (.16, .15, .16), '#e6f6ff', os='bras', mir=True, det='fin'); m.cristal((.38, .78, 0), (.7, 1, -.1), .24, .075, gl, os='bras', mir=True, lum=True)
     b.cristauxdos(gl, .3, .085, ou=((110, 48), (135, 25), (155, 52)), milieu=(62, 32, 2), lum=True); b.poitrail('#ffffff', .12); b.joufflu('#e6f6ff', .16); b.queue_dragon(gl, c, t=1)
 # un lion de lumière dont la crinière fait des arcs-en-ciel
 @recette('prismalion', 'quadrupede')
@@ -285,5 +285,5 @@ def _(m):
 # un grand cerf blanc qui marche sur la neige sans laisser de traces
 @recette('nivolune', 'quadrupede')
 def _(m):
-    c, vi = '#f0f4ff', '#c090ff'; b = quadru(m, c, '#ffffff', '#c4d4f0', t=(.22, .2, .205), corps=(.18, .18, .3), haut=.42, r=.047, cou=.12, griffes=vi); b.visage('#8a6af0', nez='#5a5a80', l=.1, r=.25); b.oreilles('cerf', '#e4d4ff', h=.95); b.bois('#c8d4ec', 1.55, r=.03, bout=vi); O = b.T.vers(0, 50)[0]; [m.boule(plus(O, (math.cos(t) * .045, math.sin(t) * .045, .012)), .012 + .008 * (3 - abs(k - 3)) / 3, vi, os='tete', lum=True) for k, t in enumerate([math.radians(70 + 38 * k) for k in range(7)])]; b.poitrail('#ffffff', .14); b.cou_nuage('#ffffff', .075, 11); b.laine('#ffffff', .08, ou=((75, 55), (105, 45), (135, 55), (160, 45))); b.etoiles(vi, 5, .035)
+    c, vi = '#f0f4ff', '#c090ff'; b = quadru(m, c, '#ffffff', '#c4d4f0', t=(.22, .2, .205), corps=(.18, .18, .3), haut=.38, r=.047, cou=.12, griffes=vi); b.visage('#8a6af0', nez='#5a5a80', l=.1, r=.25); b.oreilles('cerf', '#e4d4ff', h=.95); b.bois('#c8d4ec', 1.2, r=.028, bout=vi); O = b.T.vers(0, 50)[0]; [m.boule(plus(O, (math.cos(t) * .045, math.sin(t) * .045, .012)), .012 + .008 * (3 - abs(k - 3)) / 3, vi, os='tete', lum=True) for k, t in enumerate([math.radians(70 + 38 * k) for k in range(7)])]; b.poitrail('#ffffff', .14); b.cou_nuage('#ffffff', .075, 11); b.laine('#ffffff', .08, ou=((75, 55), (105, 45), (135, 55), (160, 45))); b.etoiles(vi, 5, .035)
     b.queue_plumes(['#ffffff', '#e4d4ff'], .26, .06, monte=.4); [flocon(m, p, r, '#a8ccff' if k % 2 else vi, 'corps') for k, (p, r) in enumerate((((.36, .5, .1), .05), ((-.38, .62, .05), .06), ((.4, .84, -.05), .045), ((-.34, .26, .1), .04)))]

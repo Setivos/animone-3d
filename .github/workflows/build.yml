@@ -34,12 +34,7 @@ jobs:
           files: |
             animone3d.nro
             animone3d.elf
-          body: |
-            Prototype d'Animone en 3D complète : 3 cartes, 5 Animones, combats et capture.
-            - **Switch** : copie `animone3d.nro` dans le dossier `/switch/` de la carte SD, puis lance-le depuis le Homebrew Menu (de préférence en maintenant R sur un jeu, pour avoir toute la mémoire).
-            - **Android** : installe `animone3d.apk` sur le téléphone.
-            Le contenu est dans le jeu ; s'il trouve le serveur d'Animone 3D sur le NAS (port 8886), le jeu y prend ce qui a changé. La sauvegarde est sur la console ou le téléphone.
-            (L'APK arrive quelques minutes après le .nro.)
+          body_path: tools/notes_release.md
 
   android:
     name: Android (APK)
