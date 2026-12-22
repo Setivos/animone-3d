@@ -378,6 +378,7 @@ static void mondeDessiner3D(void) {
     ciel(a->cielHaut, a->ciel); etoiles(nuitFacteur());
     lampePoser(v3(M.x, M.y + 1.7f, M.z));          /* l'Animone qui éclaire les grottes */
     natureScene(); scene3D(vue, proj, oeil, a);
+    ANH.x = M.x; ANH.z = M.z; ANH.angle = M.angle;     /* les portes s'ouvrent devant lui (anime3d.h) */
     natureCiel(); dessinerCarte(); natureDessiner3D();
     if ((M.monture || M.surf) && M.montureQui >= 0 && M.montureQui < P.n) {     /* sur le dos d'un Animone : lui dessous, le joueur assis dessus */
         Espece *e = espece(P.equipe[M.montureQui].esp); float k = (M.surf ? 1.25f : 1.f) * e->echelle;
@@ -404,6 +405,7 @@ static void mondeDessiner3D(void) {
         if (!nage) dessinerOmbre(v3(s.x, s.y - bob, s.z), 0.3f * (1 - clampf(haut, 0, 1) * .3f));
     }
     dessinerEau(); natureDessinerApres();
+    animesSoufflesDessiner();        /* la fumée des cheminées, les étincelles */
     pecheDessiner3D();
     halosDessiner(v3(M.x, M.y, M.z));      /* les halos des lampes, les lucioles */
     dessinerMeteo();

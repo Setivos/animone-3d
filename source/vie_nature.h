@@ -118,7 +118,8 @@ static void poissonsMaj(float dt) {
         if (d < .15f || peur) for (int k = 0; k < 8; k++) { float a = peur ? atan2f(hx, hz) + (natAlea() - .5f) * 2 : natAlea() * 2 * PI, l = .8f + natAlea() * 2, x = POI[i].x + sinf(a) * l, z = POI[i].z + cosf(a) * l;
             if (poissonEau(x, z) && poissonEau((x + POI[i].x) / 2, (z + POI[i].z) / 2)) { POI[i].bx = x; POI[i].bz = z; break; } }
         POI[i].angle = angleVers(POI[i].angle, atan2f(dx, dz), clampf(dt * 3, 0, 1)); float v = (peur ? 1.6f : .38f + .2f * sinf(POI[i].t * .8f)) * dt, nx = POI[i].x + sinf(POI[i].angle) * v, nz = POI[i].z + cosf(POI[i].angle) * v;
-        if (poissonEau(nx, nz)) { POI[i].x = nx; POI[i].z = nz; } else { POI[i].x += clampf(dx, -v, v); POI[i].z += clampf(dz, -v, v); }
+        if (poissonEau(nx, nz)) { POI[i].x = nx; POI[i].z = nz; } else if (poissonEau(nx = POI[i].x + clampf(dx, -v, v), nz = POI[i].z + clampf(dz, -v, v))) { POI[i].x = nx; POI[i].z = nz; }
+        else { POI[i].bx = POI[i].x; POI[i].bz = POI[i].z; }      /* la rive est sur son chemin : il choisira un autre but */
         if (POI[i].saut <= 0 && natAlea() < dt * .05f) { POI[i].saut = .75f; natureEclabousser(v3(POI[i].x, EAU_Y, POI[i].z), .25f, 1); }        /* il saute hors de l'eau */
         else if (POI[i].saut > 0 && (POI[i].saut -= dt) <= 0) natureEclabousser(v3(POI[i].x, EAU_Y, POI[i].z), .45f, 1);
         POI[i].y = POI[i].saut > 0 ? EAU_Y + sinf((1 - POI[i].saut / .75f) * PI) * .5f : EAU_Y - .035f;

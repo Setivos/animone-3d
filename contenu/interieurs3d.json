@@ -1,0 +1,653 @@
+{
+ "_aide": "Les intérieurs : sols, tapis, murs, fenêtres (source/interieurs.h). Atelier → Intérieurs. Les textures : page d'admin → Textures ; les modèles posés aux murs : Meubles 3D.",
+ "sols": {
+  "parquet": {
+   "texture": "parquet",
+   "rep": 1
+  },
+  "parquet-clair": {
+   "texture": "parquet",
+   "rep": 1
+  },
+  "parquet-sombre": {
+   "texture": "parquet",
+   "rep": 1
+  },
+  "parquet-blanc": {
+   "texture": "parquet",
+   "rep": 1
+  },
+  "parquet-acajou": {
+   "texture": "parquet",
+   "rep": 1
+  },
+  "carrelage": {
+   "texture": "carrelage",
+   "rep": 0.5
+  },
+  "carrelage-bleu": {
+   "texture": "carrelage",
+   "rep": 0.5
+  },
+  "carrelage-vert": {
+   "texture": "carrelage",
+   "rep": 0.5
+  },
+  "damier": {
+   "texture": "marbre",
+   "rep": 0.5
+  },
+  "tomettes": {
+   "texture": "tomettes",
+   "rep": 0.75
+  },
+  "marbre": {
+   "texture": "marbre",
+   "rep": 1
+  },
+  "pierre": {
+   "texture": "pierres-rondes",
+   "rep": 0.75
+  },
+  "tatami": {
+   "texture": "tatami",
+   "rep": 0.5
+  },
+  "terre-battue": {
+   "texture": "crepi",
+   "rep": 1
+  },
+  "tapis-rose": {
+   "texture": "moquette",
+   "rep": 1
+  },
+  "tapis-bleu": {
+   "texture": "moquette",
+   "rep": 1
+  },
+  "tapis-vert": {
+   "texture": "moquette",
+   "rep": 1
+  },
+  "tapis-noel": {
+   "texture": "moquette",
+   "rep": 1
+  },
+  "moquette-grise": {
+   "texture": "moquette",
+   "rep": 1
+  },
+  "moquette-violette": {
+   "texture": "moquette",
+   "rep": 1
+  }
+ },
+ "tapis": {
+  "tapis-rose": {
+   "texture": "tapis-fleurs",
+   "rep": 0.5,
+   "couleur": "#fff4f2",
+   "bord": "#e88a9a"
+  },
+  "tapis-bleu": {
+   "texture": "tapis-raye",
+   "rep": 0.5,
+   "couleur": "#ffffff",
+   "bord": "#7a9ad8"
+  },
+  "tapis-vert": {
+   "texture": "tapis-losanges",
+   "rep": 0.5,
+   "couleur": "#fffaf0",
+   "bord": "#7fb07a"
+  },
+  "tapis-noel": {
+   "texture": "tapis-losanges",
+   "rep": 0.5,
+   "couleur": "#ffe0d8",
+   "bord": "#c83a3a"
+  }
+ },
+ "paillasson": {
+  "texture": "tricot",
+  "rep": 2,
+  "couleur": "#d8a86e",
+  "bord": "#8a5a3a"
+ },
+ "murs": {
+  "rayures": {
+   "haut": "papier-rayures",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#e8cfa8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "pois": {
+   "haut": "papier-etoiles",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#f2b8c8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "uni": {
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#e8cfa8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "losanges": {
+   "haut": "papier-etoiles",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#c8b0e8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "etoiles": {
+   "haut": "papier-etoiles",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#d9a877",
+   "basHauteur": 0.72,
+   "baguette": "#b07a48",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "briques": {
+   "haut": "briques-douces",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#8a5a3a",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "pierre": {
+   "haut": "pierres-rondes",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#8a5a3a",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "lambris": {
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "planches",
+   "basRep": 1,
+   "basCouleur": "#d9a26a",
+   "basHauteur": 1.1,
+   "baguette": "#a86e3e",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "planches": {
+   "haut": "rondins",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#7a5030",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "fleurs": {
+   "haut": "papier-fleurs",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#f2b8c8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "carreaux": {
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "carrelage",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 1.1,
+   "baguette": "#8ab0d8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "shoji": {
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "planches",
+   "basRep": 1,
+   "basCouleur": "#8a5a3a",
+   "basHauteur": 0.4,
+   "baguette": "#6a4028",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "vagues": {
+   "haut": "papier-rayures",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "bardage",
+   "basRep": 1,
+   "basCouleur": "#8ec0dc",
+   "basHauteur": 0.72,
+   "baguette": "#fbf0dc",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "sapins": {
+   "haut": "papier-etoiles",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#b8483e",
+   "basHauteur": 0.72,
+   "baguette": "#f2d28a",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "coeurs": {
+   "haut": "papier-fleurs",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#e88a9a",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  "bande": {
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#8a94a0",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  }
+ },
+ "pieces": [
+  {
+   "cartes": "boutique",
+   "haut": "papier-rayures",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "planches",
+   "basRep": 1,
+   "basCouleur": "#d9a877",
+   "basHauteur": 0.72,
+   "baguette": "#a8703e",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "nid-",
+   "haut": "papier-etoiles",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#f2b0b8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "arene-",
+   "haut": "pierre-taille",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#b98a5c",
+   "basHauteur": 0.72,
+   "baguette": "#8a5a38",
+   "fenetre": "",
+   "porte": "porte-interieur",
+   "decors": [
+    "banniere-mur"
+   ]
+  },
+  {
+   "cartes": "salle-",
+   "haut": "papier-etoiles",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#c8a4e0",
+   "basHauteur": 0.72,
+   "baguette": "#8a64b0",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "laboratoire",
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "carrelage",
+   "basRep": 1,
+   "basCouleur": "#dcecf8",
+   "basHauteur": 0.72,
+   "baguette": "#7aa8d8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "etagere-mur",
+    "cadre-mur"
+   ]
+  },
+  {
+   "cartes": "serre",
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "bardage",
+   "basRep": 1,
+   "basCouleur": "#e8f4dc",
+   "basHauteur": 0.72,
+   "baguette": "#9cc07a",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "etagere-mur"
+   ]
+  },
+  {
+   "cartes": "chalet",
+   "haut": "rondins",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#7a5030",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "phare",
+   "haut": "bardage",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#5a86a8",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "moulin",
+   "haut": "pierre-taille",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "planches",
+   "basRep": 1,
+   "basCouleur": "#a87848",
+   "basHauteur": 0.72,
+   "baguette": "#7a5030",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "chateau",
+   "haut": "pierre-taille",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#a890c8",
+   "basHauteur": 0.72,
+   "baguette": "#e0bc62",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "banniere-mur"
+   ]
+  },
+  {
+   "cartes": "temple",
+   "haut": "pierre-taille",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#b09870",
+   "fenetre": "",
+   "porte": "porte-interieur",
+   "decors": [
+    "banniere-mur"
+   ]
+  },
+  {
+   "cartes": "pagode",
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "planches",
+   "basRep": 1,
+   "basCouleur": "#8a5a3a",
+   "basHauteur": 0.4,
+   "baguette": "#6a4028",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "maison-the",
+   "haut": "crepi",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "planches",
+   "basRep": 1,
+   "basCouleur": "#8a5a3a",
+   "basHauteur": 0.4,
+   "baguette": "#6a4028",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "ma-maison-sous-sol",
+   "haut": "pierres-rondes",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#7a5a40",
+   "fenetre": "",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
+   "cartes": "",
+   "haut": "papier-fleurs",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#fbf0dc",
+   "basHauteur": 0.72,
+   "baguette": "#e8b890",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  }
+ ]
+}

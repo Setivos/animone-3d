@@ -137,8 +137,10 @@ static void sdToit(Constr *c, int n0, V3 p) {
     static int T[SD_TMAX]; static unsigned char pris[SD_TMAX]; int n = 0, n1 = c->n;
     for (int i = n0; i + 2 < n1 && n < SD_TMAX; i += 3) if (sdV(c, i)[4] > .35f && fabsf(sdV(c, i)[9]) < .5f && (sdP(c, i).y + sdP(c, i + 1).y + sdP(c, i + 2).y) / 3 > p.y + .2f) T[n++] = i;
     for (int a = 0; a < n; a++) {
-        V3 m = vmul(vadd(vadd(sdP(c, T[a]), sdP(c, T[a] + 1)), sdP(c, T[a] + 2)), 1 / 3.f); pris[a] = 1;
-        for (int b = 0; b < n && pris[a]; b++) if (b != a && sdDessus(m, sdP(c, T[b]), sdP(c, T[b] + 1), sdP(c, T[b] + 2))) pris[a] = 0;
+        V3 m = vmul(vadd(vadd(sdP(c, T[a]), sdP(c, T[a] + 1)), sdP(c, T[a] + 2)), 1 / 3.f); pris[a] = 0;
+        for (int q = 0; q < 4 && !pris[a]; q++) {            /* son milieu, puis vers ses coins : un grand pan sous une lucarne est enneigé quand même */
+            V3 s = q ? vlerp(m, sdP(c, T[a] + q - 1), .6f) : m; pris[a] = 1;
+            for (int b = 0; b < n && pris[a]; b++) if (b != a && sdDessus(s, sdP(c, T[b]), sdP(c, T[b] + 1), sdP(c, T[b] + 2))) pris[a] = 0; }
     }
     int k = 0; for (int a = 0; a < n; a++) if (pris[a]) T[k++] = T[a];
     n = k; float e = SD.nep * SD.ntoit;
@@ -201,14 +203,14 @@ static void sdFil(Constr *c, V3 a, V3 b, int clign, float creux) {
     }
     sdLumiere(vlerp(a, b, .5f), 1.2f + L * .45f, .4f, SD.grp);
 }
-/* le bord du toit d'un bâtiment : « guirlande » de sa fiche ([x1, y, z1, x2, z2], ou plusieurs), sinon cherché dans ses triangles */
+/* le bord du toit d'un bâtiment : « guirlande » de sa fiche ([x1, y, z1, x2, z2] ou [x1, y1, z1, x2, y2, z2], ou plusieurs), sinon cherché dans ses triangles */
 static void sdGuirlandeToit(Constr *c, int n0, int n1, const char *type, V3 p, int clign) {
     cJSON *g = cJSON_GetObjectItem(decorJSON(type), "guirlande"), *e; int n = cJSON_GetArraySize(g);
     if (n) {
         int seul = cJSON_IsNumber(cJSON_GetArrayItem(g, 0));
         for (int i = 0; i < (seul ? 1 : n); i++) { e = seul ? g : cJSON_GetArrayItem(g, i); if (cJSON_GetArraySize(e) < 5) continue;
-            float q[5]; for (int k = 0; k < 5; k++) q[k] = (float)cJSON_GetArrayItem(e, k)->valuedouble;
-            sdFil(c, m4point(MB, v3(q[0], q[1], q[2])), m4point(MB, v3(q[3], q[1], q[4])), clign, .09f); }
+            int pente = cJSON_GetArraySize(e) > 5; float q[6]; for (int k = 0; k < 5 + pente; k++) q[k] = (float)cJSON_GetArrayItem(e, k)->valuedouble;     /* 6 nombres : un bord en pente (x1, y1, z1, x2, y2, z2) */
+            sdFil(c, m4point(MB, v3(q[0], q[1], q[2])), m4point(MB, pente ? v3(q[3], q[4], q[5]) : v3(q[3], q[1], q[4])), clign, .09f); }
         return;
     }
     for (float y = .9f; y < 3.2f; y += .06f) {             /* le premier niveau assez large où le toit commence */

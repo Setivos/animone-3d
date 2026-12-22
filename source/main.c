@@ -228,6 +228,8 @@ int main(int argc, char **argv) {
     if (icones && *icones) { int n = iconesEcrire(icones); SDL_Log("%d icône(s) écrite(s) dans %s", n, icones); SDL_Quit(); return n ? 0 : 1; }
     const char *persos = getenv("ANIMONE3D_PERSOS");   /* les modèles de personnages dans plusieurs poses */
     if (persos && *persos) { int n = persosEcrire(persos); SDL_Log("%d image(s) écrite(s) dans %s", n, persos); SDL_Quit(); return n ? 0 : 1; }
+    const char *modeles = getenv("ANIMONE3D_MODELES");   /* les bâtiments, décors, meubles et cartes, pour regarder (ecrans.h) */
+    if (modeles && *modeles) { int n = modelesEcrire(modeles); SDL_Log("%d image(s) écrite(s) dans %s", n, modeles); SDL_Quit(); return n ? 0 : 1; }
 #endif
     titreEntrer();
     Uint64 avant = SDL_GetPerformanceCounter(), avant0 = avant;

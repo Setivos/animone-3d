@@ -265,6 +265,7 @@ main.large { max-width:1400px; }
         <div class="ligne"><button class="b gris petit" id="mb-face">De face</button><button class="b gris petit" id="mb-cote">De côté</button>
           <button class="b gris petit" id="mb-dessus">De dessus</button><span class="leg">Variante</span><select id="mb-var" style="width:auto"></select>
           <button class="b gris petit cache" id="mb-var-creer">Lui donner son propre modèle</button><button class="b gris petit cache" id="mb-var-suppr">Revenir au modèle de base</button>
+          <button class="b gris petit" id="mb-animer">▶ Voir bouger</button>
           <span class="leg" id="mb-tris"></span></div>
         <p class="leg">Glisser : tourner · Maj + glisser ou clic droit : déplacer · molette : zoomer. Les carreaux clairs = la case (1 m) ; un carreau = 25 cm.
           <span class="mb-meuble">Dans le jeu, le meuble se met dos au mur le plus proche. Un style (objets « -noel », « -asie »…) teinte le modèle de base, ou a son propre modèle et ses textures.</span>
@@ -286,6 +287,9 @@ main.large { max-width:1400px; }
           <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-aligner"> suit ses voisins (barrière : fait le long de x, tourné quand les voisins sont en haut ou en bas)</label></div>
           <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-relier"> relié à ses voisins du même nom (haie, barrière : coins, T, croisements ; les formes « bras » vont vers chaque voisin, les « coin » remplissent une haie épaisse)</label></div>
           <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-batiment"> bâtiment (posé sur 3 x 3 cases avec l'outil Bâtiment de l'atelier)</label></div>
+          <div class="m3-l mb-decor"><label><input type="checkbox" id="mb-ens"> une enseigne peut s'y accrocher, au point</label>
+            x <input type="number" id="mb-ens-x" step="0.05" style="width:5em"> y <input type="number" id="mb-ens-y" step="0.05" style="width:5em"> z <input type="number" id="mb-ens-z" step="0.05" style="width:5em">
+            <span class="leg">(bâtiment ; les enseignes sont les décors « enseigne-… », choisies d'après la porte ou dans l'atelier → Cartes)</span></div>
           <div class="m3-l mb-decor"><b>Taille au hasard ±</b><input type="number" id="mb-varier" min="0" max="0.5" step="0.05" style="width:5em">
             <span class="leg">(0,15 = ± 15 %)</span></div>
           <div class="m3-l mb-decor"><b>Souple au vent</b><input type="number" id="mb-souple" min="0" max="1" step="0.05" placeholder="auto" style="width:5em">

@@ -73,19 +73,19 @@ static volatile int songReq = SONG_NONE; static int songCur = -2, seqStep = 0; s
 static struct { stb_vorbis *v; unsigned char *data; int rate, ch; short buf[4096 * 2]; int n, i; double frac; float l0, r0, l1, r1; float fondu; } MF;
 static char mfNom[48] = "";
 /* les bruitages remplacés : décodés en entier (mono, 48 kHz) */
-#define NSONS 39
+#define NSONS 40
 static const char *SONS_NOMS[NSONS] = {"ok", "retour", "deplacer", "texte", "coup", "rate", "stat", "soin", "ko", "lancer", "bulle", "pop",
                                        "capture", "niveau", "evolution", "herbe", "rencontre", "porte", "objet", "fuite",
                                        /* le Duel d'Animones (contenu/sons/duel-*.wav, faits avec tools/art/sons-duel.cx.js) */
                                        "duel-poser", "duel-pioche", "duel-attaque", "duel-super", "duel-sort", "duel-victoire", "duel-defaite",
                                        "duel-booster", "duel-rare", "duel-brillante", "duel-ouvrir", "duel-classeur",
                                        /* le pack de la grande mise à jour : pas, eau, coffre, menu, achat, quête, médaille */
-                                       "pas", "eau", "coffre", "menu", "achat", "quete", "succes"};
+                                       "pas", "eau", "coffre", "menu", "achat", "quete", "succes", "feu"};
 enum { SN_OK, SN_RETOUR, SN_DEPLACER, SN_TEXTE, SN_COUP, SN_RATE, SN_STAT, SN_SOIN, SN_KO, SN_LANCER, SN_BULLE, SN_POP,
        SN_CAPTURE, SN_NIVEAU, SN_EVOLUTION, SN_HERBE, SN_RENCONTRE, SN_PORTE, SN_OBJET, SN_FUITE,
        SN_DUEL_POSER, SN_DUEL_PIOCHE, SN_DUEL_ATTAQUE, SN_DUEL_SUPER, SN_DUEL_SORT, SN_DUEL_VICTOIRE, SN_DUEL_DEFAITE,
        SN_DUEL_BOOSTER, SN_DUEL_RARE, SN_DUEL_BRILLANTE, SN_DUEL_OUVRIR, SN_DUEL_CLASSEUR,
-       SN_PAS, SN_EAU, SN_COFFRE, SN_MENU, SN_ACHAT, SN_QUETE, SN_SUCCES };
+       SN_PAS, SN_EAU, SN_COFFRE, SN_MENU, SN_ACHAT, SN_QUETE, SN_SUCCES, SN_FEU };
 static struct { float *d; int n; } SONS[NSONS]; static int sonsGen = -1;
 static struct { const float *d; int n, pos; } LECT[8];
 /* la musique choisie dans l'atelier pour chaque moment (titre, village, route, bois, combat, victoire) */
@@ -328,6 +328,9 @@ static void sfx_pas(int sol) {   /* sol : 0 herbe/terre, 1 pierre/pavés, 2 sabl
     if (sol == 3) tn(0, 160, 0.05f, W_SINE, 0.05f, 90, 0, 0); UL(); }
 static void sfx_eau(void) { if (sonPerso(SN_EAU)) return; LK(); nz(0, 0.22f, 0.09f, F_BP, 1100, 1.2f); tn(0.02f, 500, 0.12f, W_SINE, 0.05f, 900, 0, 0); UL(); }
 static void sfx_coffre(void) { if (sonPerso(SN_COFFRE)) return; LK(); tn(0, 180, 0.12f, W_SAW, 0.06f, 140, 900, 0); const float f[3] = {784, 988, 1319}; for (int i = 0; i < 3; i++) tn(0.14f + i * 0.07f, f[i], 0.2f, W_SINE, 0.09f, 0, 0, 4); UL(); }
+/* un feu de cheminée tout près (Animone 3D) : deux ou trois petits craquements ; pres : 0 loin, 1 devant */
+static void sfx_feu(float pres) { if (sonPerso(SN_FEU)) return; LK(); int n = 1 + rand() % 3; for (int i = 0; i < n; i++) nz(i * .05f + (rand() % 60) / 1000.f, .012f + (rand() % 20) / 1000.f, pres * (.03f + (rand() % 40) / 1000.f), F_BP, 1400 + rand() % 2600, 3);
+    nz(0, .35f, pres * .012f, F_LP, 500, 0); UL(); }
 static void sfx_menu(void) { if (sonPerso(SN_MENU)) return; LK(); tn(0, 600, 0.05f, W_TRI, 0.06f, 900, 0, 0); tn(0.04f, 900, 0.06f, W_SINE, 0.05f, 0, 0, 0); UL(); }
 static void sfx_achat(void) { if (sonPerso(SN_ACHAT)) return; LK(); tn(0, 1568, 0.06f, W_SQR, 0.04f, 0, 4000, 0); tn(0.06f, 2093, 0.18f, W_SINE, 0.07f, 0, 0, 0); nz(0, 0.05f, 0.04f, F_HP, 6000, 0); UL(); }
 static void sfx_quete(void) { if (sonPerso(SN_QUETE)) return; LK(); const float f[5] = {523, 659, 784, 659, 1047}; for (int i = 0; i < 5; i++) tn(i * 0.1f, f[i], i == 4 ? 0.5f : 0.15f, W_TRI, 0.1f, 0, 0, i == 4 ? 5 : 0); UL(); }

@@ -873,6 +873,20 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 - **Atelier → Cartes** : la force des ombres et des lumières d'une carte (Réglages de la carte), et un habitant de type « Lumière » à poser où l'on veut.
 - Dans le jeu : `source/eclairage.h`. Étape 94 du scénario (captures `94a` à `94i`), qui vérifie aussi le budget de dessin.
 
+### Bâtiments, intérieurs et meubles animés (idées 5, 6 et 7 choisies par steve, 2026-12-22 ; style cosy et chibi)
+
+- **Bâtiments** : les 38 bâtiments sont redessinés, ronds et trapus : tuiles en relief, poutres, lucarnes, jardinières, cheminées qui fument, moulin qui tourne.
+  Leur porte s'ouvre quand le héros est devant. 10 **enseignes** (boutique, nid, arène, laboratoire, auberge…) s'accrochent d'après ce qu'il y a derrière la porte.
+- **Intérieurs** : papier peint et lambris, fenêtres à rideaux (jour et nuit), cadres, étagères et guirlandes aux murs, vrais sols (parquet, tomettes, carrelage…),
+  grands tapis à franges ou ronds, paillasson à l'entrée. Les lampes et le feu éclairent les meubles le soir (`source/eclairage.h`).
+- **Meubles** : 66 meubles redessinés ou ajoutés. Portes d'armoire, de frigo et de four, tiroirs, couvercles de coffre s'ouvrent devant le héros ; l'horloge donne
+  l'heure du jeu, le feu vacille, lance des étincelles et **crépite** quand on est tout près (son « feu », remplaçable dans l'atelier → Sons).
+- **Tout se règle** : Admin → Modèles 3D → Meubles / Décors : textures, et « Mouvement » de chaque forme (bouton « Voir bouger ») ; atelier → **Intérieurs** : murs, sols,
+  tapis, fenêtres, avec une vraie pièce en 3D à côté ; atelier → Cartes : l'enseigne d'un bâtiment. La vue 3D des cartes montre les textures. Rien n'arrive aux joueurs avant « Publier ».
+- Un modèle déjà changé sur le NAS n'est jamais remplacé par la Release ; les autres prennent le nouveau dessin.
+- Refaire les modèles : `python3 tools/textures_maisons.py`, `python3 tools/batiments3d.py`, `python3 tools/meubles3d.py`. Les regarder sans jouer :
+  `ANIMONE3D_MODELES=<dossier> ANIMONE3D_VOIR="batiments;meubles;<nom>;carte:<id>:x:z:dist:angle:hauteur"` (`ANIMONE3D_OUVERT=1` : portes ouvertes). Étape 97 du scénario (captures 96a à 96i).
+
 ### Autres options (comme Animone 2D)
 
 Combats rapides (x2), taille de l'interface (normale ou grande), main (gaucher : au doigt, le bouton A à gauche et le bâton à

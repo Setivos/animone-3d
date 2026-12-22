@@ -329,6 +329,13 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Un maillage refait sur place (façade) doit faire `EG.refaits++`. Lumières : pendant `lumDebut` … `lumFin`, le hook `LUMN` des formes de base note tout « lum » >= 0,5 (`LUMI`) et renvoie un « lumineux » **négatif** =
   s'allume le soir (−seuil, lu par FS3D) ; toute nouvelle façon de construire une forme lumineuse passe par `LUMN`. Meubles posés : `meubleLumiere` (maison.h, `LUMP`). `eclairagePreparer` avant `ciel` / `scene3D`,
   `halosDessiner` après. Options `OPT_OMBRES` / `OPT_LUMIERES`. Étape 94 du scénario.
+- Bâtiments, intérieurs, meubles animés (steve, 2026-12-22, idées 5 à 7 ; style cosy et chibi) : modèles écrits par `tools/batiments3d.py` et `tools/meubles3d.py` (textures : `tools/textures_maisons.py`) ;
+  `tools/modeles_ecrire.py` note dans `"avant"` l'empreinte de l'ancien dessin (`modele_empreinte`, serveur3d.py ; `redessiner_modeles` ne remplace sur le NAS que ce que personne n'a changé). `"seulJSON"` : plus de dessin en C comparé.
+  `source/anime3d.h` : champs d'une forme `anim` (ouvre, coulisse, tourne, balance, heures, minutes, flamme, fumee, etincelles), `pivot`, `axe`, `angle`, `vitesse`, `rayon`. Un nouveau mouvement s'ajoute dans `AN_NOMS`,
+  `ANIMS` (serveur3d.py), `MB_ANIMS` (meubles3d.js) et `animPoint` (formes3d.js, l'aperçu). `role: "toit"` sur chaque forme du toit, `guirlande` d'un bâtiment = ses bords de toit `[x1,y1,z1,x2,y2,z2]` (neige et guirlandes des saisons).
+  `source/interieurs.h` + `contenu/interieurs3d.json` : sols, tapis, murs, fenêtres (`murPoser`), enseignes (`enseigneDe`, pareil dans carte3d.js : garder pareils) ; atelier → Intérieurs (`interieurs.js`, `CHAMPS_INTERIEURS`).
+  Regarder un modèle : `ANIMONE3D_MODELES` / `ANIMONE3D_VOIR` (README). Étape 97.
+  Petits détails des bâtiments (moins de 20 cm) : `DETAILS` (decors.h) les range dans `C.details`, dessinés à moins de `DETAIL_LOIN` m.
 - Décor de saison (steve, 2026-12-22) : `contenu/saisons3d.json` (liste par priorité : chaque morceau — sol, neige, feuillage, parterre, guirlandes, particules — vient de la première saison
   ouverte qui le donne) et `source/saisons3d.h` (inclus par carte.h après decors.h) : tout se fait sur les triangles déjà construits, à la lecture de la carte (`saisonDecor`, `saisonBatiment`,
   `saisonTerrain`), aucun modèle n'est changé. `saisonNeigeAu(x, y)` = il y a de la neige sur la case. Fiche d'un bâtiment : `"guirlande": [x1, y, z1, x2, z2]` (ou une liste) = où l'accrocher, sinon le bord

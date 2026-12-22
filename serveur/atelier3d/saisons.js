@@ -1,7 +1,7 @@
 /* saisons.js : l'onglet « Décor de saison » (idée choisie par steve, 2026-12-22) et l'habillage de la vue 3D des cartes.
    contenu/saisons3d.json, lu par source/saisons3d.h : neige, feuilles mortes, fleurs, guirlandes, avec des dates comme les tenues de saison.
    SAI.pieces(saisons, carte, voulu) : les morceaux (sol, neige, feuillage, parterre, guirlandes) d'une carte ; SAI.habiller… : les mêmes calculs
-   que le jeu sur les triangles de carte3d.js (x y z, nx ny nz, r v b, case : 12 nombres par sommet), sans les textures. */
+   que le jeu sur les triangles de carte3d.js (x y z, nx ny nz, r v b, case, u v texture : 15 nombres par sommet), sans les textures. */
 'use strict';
 const SAI = {HERBE: '.,fhoMOk', CHEMIN: '=:tdzrTeGaS#P'};
 SAI.auj = () => { const d = new Date(); return String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -22,34 +22,35 @@ SAI.pieces = (liste, c, voulu) => {
 const saiMel = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 const saiCoul = (l, h) => (l || []).length ? hexRGB(l[Math.min(l.length - 1, Math.floor(h * l.length))]) : null;
 SAI.sol = (P, s, col) => { const q = P && P.sol; if (!q) return col; const k = SAI.HERBE.includes(s) ? +q.force || 0 : SAI.CHEMIN.includes(s) ? +q.chemins || 0 : 0; return k ? saiMel(col, hexRGB(q.couleur), k) : col; };
-/* les sommets de S depuis n0 (12 nombres chacun) */
-SAI.neiger = (S, i, c, k) => { for (let q = 0; q < 3; q++) for (let e = 0; e < 3; e++) { const j = i + q * 12 + 6 + e; S[j] += (c[e] - S[j]) * k; } };
+/* les sommets de S depuis n0 (15 nombres chacun) */
+SAI.neiger = (S, i, c, k) => { if (k > .5) for (let q = 0; q < 3; q++) S[i + q * 15 + 14] = -1; for (let q = 0; q < 3; q++) for (let e = 0; e < 3; e++) { const j = i + q * 15 + 6 + e; S[j] += (c[e] - S[j]) * k; } };
 SAI.haut = (S, i) => { const n = Math.hypot(S[i + 3], S[i + 4], S[i + 5]) || 1; return S[i + 4] / n; };
 SAI.decor = (P, S, n0, t, x, y, py) => {
   const F = P.feuillage;
   if (F && !(F.sauf || []).some(e => t.startsWith(e)) && !/^fleurs-|tournesol|touffe/.test(t)) {
     const herbe = /herbes|^ronces$|^fougere$/.test(t), rose = F.fleuris && (t === 'arbre-fleuri' || t === 'cerisier');
     const n = (herbe || hachef(x, y, 141) < (F.part ?? 1)) && saiCoul(herbe ? F.herbes : F.couleurs, hachef(x, y, 142));
-    if (n) for (let i = n0; i < S.length; i += 12) { const [r, g, b] = [S[i + 6], S[i + 7], S[i + 8]];
+    if (n) for (let i = n0; i < S.length; i += 15) { const [r, g, b] = [S[i + 6], S[i + 7], S[i + 8]];
       if (!((g > r * 1.08 && g > b * 1.08) || (rose && r > g * 1.1 && b > g))) continue;
       const k = Math.min(1.18, Math.max(.72, Math.max(r, g, b) / .66)); for (let e = 0; e < 3; e++) S[i + 6 + e] = Math.min(1, S[i + 6 + e] + (n[e] * k - S[i + 6 + e]) * (F.force ?? 1)); }
   }
   const N = P.neige; if (N && +N.arbres && !/feu-de-camp|nenuphar|lotus|fumant/.test(t)) { const c = hexRGB(N.couleur);
-    for (let i = n0; i < S.length; i += 36) { const k = Math.min(1, Math.max(0, (SAI.haut(S, i) - .42) / .33)) * N.arbres; if (k > .02 && (S[i + 1] + S[i + 13] + S[i + 25]) / 3 > py + .1) SAI.neiger(S, i, c, k); } }
+    for (let i = n0; i < S.length; i += 45) { const k = Math.min(1, Math.max(0, (SAI.haut(S, i) - .42) / .33)) * N.arbres; if (k > .02 && (S[i + 1] + S[i + 16] + S[i + 31]) / 3 > py + .1) SAI.neiger(S, i, c, k); } }
 };
 SAI.toit = (P, S, n0, py, tri) => {      // sdToit : les triangles à l'air libre montent, leurs bords descendent
   const N = P.neige; if (!N || !+N.toits) return; const c = hexRGB(N.couleur), V = i => [S[i], S[i + 1], S[i + 2]]; let T = [];
-  for (let i = n0; i < S.length; i += 36) if (SAI.haut(S, i) > .35 && (S[i + 1] + S[i + 13] + S[i + 25]) / 3 > py + .2) T.push(i);
+  for (let i = n0; i < S.length; i += 45) if (SAI.haut(S, i) > .35 && (S[i + 1] + S[i + 16] + S[i + 31]) / 3 > py + .2) T.push(i);
   const dessus = (p, a, b, d) => { const f = (u, v) => (v[0] - u[0]) * (p[2] - u[2]) - (v[2] - u[2]) * (p[0] - u[0]), s1 = f(a, b), s2 = f(b, d), s3 = f(d, a), s = s1 + s2 + s3;
     if (!((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) || Math.abs(s) < 1e-7) return false; return (s2 * a[1] + s3 * b[1] + s1 * d[1]) / s > p[1] + .12; };
-  const G = T.map(i => [V(i), V(i + 12), V(i + 24)]);
-  T = T.filter((i, a) => { const g = G[a], m = [0, 1, 2].map(e => (g[0][e] + g[1][e] + g[2][e]) / 3); return !G.some((q, b) => b !== a && dessus(m, ...q)); });
+  const G = T.map(i => [V(i), V(i + 15), V(i + 30)]);
+  T = T.filter((i, a) => { const g = G[a], m = [0, 1, 2].map(e => (g[0][e] + g[1][e] + g[2][e]) / 3), libre = p => !G.some((q, b) => b !== a && dessus(p, ...q));
+    return libre(m) || g.some(s => libre(m.map((v, e) => v * .4 + s[e] * .6))); });      // un grand pan sous une lucarne : enneigé quand même
   const e = (+N.epaisseur || 0) * N.toits;
   if (T.length <= 260 && e > .005) {
-    const A = []; for (const i of T) for (let q = 0; q < 3; q++) A.push([V(i + q * 12), V(i + (q + 1) % 3 * 12)]);
+    const A = []; for (const i of T) for (let q = 0; q < 3; q++) A.push([V(i + q * 15), V(i + (q + 1) % 3 * 15)]);
     const cle = p => p.map(v => Math.round(v * 100)).join(), vus = new Set(A.map(([a, b]) => cle(a) + '|' + cle(b))), bord = saiMel(c, hexRGB('#a9c4e6'), .3);
     for (const [a, b] of A) if (cle(a) !== cle(b) && !vus.has(cle(b) + '|' + cle(a))) { const h = p => [p[0], p[1] + e, p[2]]; tri(a, b, h(b), bord); tri(a, h(b), h(a), bord); }
-    for (const i of T) for (let q = 0; q < 3; q++) S[i + q * 12 + 1] += e;
+    for (const i of T) for (let q = 0; q < 3; q++) S[i + q * 15 + 1] += e;
   }
   for (const i of T) SAI.neiger(S, i, c, +N.toits);
 };
@@ -63,8 +64,8 @@ SAI.fil = (G, a, b, creux, poser) => {
 };
 SAI.guirlandeToit = (P, S, n0, n1, fiche, m, py, poser) => {
   const G = P.guirlandes; if (!G || !G.toits) return; const g = fiche && fiche.guirlande;
-  if (Array.isArray(g) && g.length) { for (const q of typeof g[0] === 'number' ? [g] : g) SAI.fil(G, pt(m, [q[0], q[1], q[2]]), pt(m, [q[3], q[1], q[4]]), .09, poser); return; }
-  const H = []; for (let i = n0; i < n1; i += 36) if (SAI.haut(S, i) >= .35) for (let q = 0; q < 3; q++) H.push([S[i + q * 12], S[i + q * 12 + 1], S[i + q * 12 + 2]]);
+  if (Array.isArray(g) && g.length) { for (const q of typeof g[0] === 'number' ? [g] : g) SAI.fil(G, pt(m, [q[0], q[1], q[2]]), pt(m, q.length > 5 ? q.slice(3, 6) : [q[3], q[1], q[4]]), .09, poser); return; }
+  const H = []; for (let i = n0; i < n1; i += 45) if (SAI.haut(S, i) >= .35) for (let q = 0; q < 3; q++) H.push([S[i + q * 15], S[i + q * 15 + 1], S[i + q * 15 + 2]]);
   for (let y = .9; y < 3.2; y += .06) {
     const K = H.filter(q => q[1] >= py + y && q[1] <= py + y + .15); if (!K.length) continue;
     let x0 = Math.min(...K.map(q => q[0])), x1 = Math.max(...K.map(q => q[0])), z0 = Math.min(...K.map(q => q[2])), z1 = Math.max(...K.map(q => q[2])); if (x1 - x0 < 1.7 || z1 - z0 < 1.7) continue;
@@ -76,10 +77,10 @@ SAI.guirlandeToit = (P, S, n0, n1, fiche, m, py, poser) => {
 };
 SAI.sapin = (P, n0, n1, S, t, p, x, y, poser) => {
   const G = P.guirlandes; if (!G || !(t === 'sapin-de-noel' || (t.startsWith('sapin') && hachef(x, y, 143) < (+G.sapins || 0)))) return;
-  let H = 0, R = .1; for (let i = n0; i < n1; i += 12) { H = Math.max(H, S[i + 1] - p[1]); if (S[i + 1] > p[1] + .15) R = Math.max(R, Math.hypot(S[i] - p[0], S[i + 2] - p[2])); }
+  let H = 0, R = .1; for (let i = n0; i < n1; i += 15) { H = Math.max(H, S[i + 1] - p[1]); if (S[i + 1] > p[1] + .15) R = Math.max(R, Math.hypot(S[i] - p[0], S[i + 2] - p[2])); }
   const n = Math.min(44, Math.max(10, Math.round(H * R * 26))), cs = G.couleurs || ['#ffd27a'];
   for (let i = 0; i < n; i++) { const h = H * (.24 + .64 * i / n), a = i * 2.4 + hachef(x, y, 144) * 6; let r = 0;
-    for (let j = n0; j < n1; j += 36) for (let k = 0; k < 3; k++) { const u = j + k * 12, v = j + (k + 1) % 3 * 12, d = S[v + 1] - S[u + 1], f = (p[1] + h - S[u + 1]) / d; if (Math.abs(d) < 1e-4 || f < 0 || f > 1) continue;
+    for (let j = n0; j < n1; j += 45) for (let k = 0; k < 3; k++) { const u = j + k * 15, v = j + (k + 1) % 3 * 15, d = S[v + 1] - S[u + 1], f = (p[1] + h - S[u + 1]) / d; if (Math.abs(d) < 1e-4 || f < 0 || f > 1) continue;
       r = Math.max(r, Math.hypot(S[u] + (S[v] - S[u]) * f - p[0], S[u + 2] + (S[v + 2] - S[u + 2]) * f - p[2])); }
     poser([{forme: 'sphere', pos: [0, 0, 0], taille: [.06, .06, .06], couleur: cs[Math.floor((i * .618 + .1) % 1 * cs.length)], seg: 5, lat: 3}], [p[0] + Math.sin(a) * r * .97, p[1] + h, p[2] + Math.cos(a) * r * .97]); }
   poser([{forme: 'sphere', pos: [0, 0, 0], taille: [.12, .12, .06], couleur: '#ffd84a', seg: 6, lat: 4}], [p[0], p[1] + H + .06, p[2]]);

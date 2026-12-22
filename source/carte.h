@@ -9,6 +9,7 @@
 #define MAX_BLOCS 160
 #define MAX_PARC 320           /* les parcelles de jardin (le Village des Joueurs en a 300) */
 #define MAX_ENCLOS 16
+#define DETAIL_LOIN 15
 #define BLOC 8                 /* côté d'un bloc de terrain, en cases (mètres) */
 /* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
 enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE,
@@ -88,6 +89,7 @@ typedef struct {
     int prom[12], nprom;                 /* les Animones en liberté qui se promènent (« promeneurs », voir promeneurs.h) */
     float departX, departZ; int aDepart;
     Mesh eau;
+    Bloc details[MAX_BLOCS]; int ndetails;      /* les petits détails des bâtiments (DETAILS de decors.h), dessinés à moins de DETAIL_LOIN m */
     Bloc blocs[MAX_BLOCS]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
     Bloc brins[MAX_BLOCS]; int nbrins; Mesh flaques;      /* la nature (nature.h) : les touffes d'herbe, les flaques de la pluie */
     unsigned char eauLa[CARTE_MAX / BLOC + 1][CARTE_MAX / BLOC + 1]; float vent, brumeK;      /* les blocs où il y a de l'eau ; « vent » et « brouillard » de la carte (1 = normal) */
@@ -263,6 +265,7 @@ static unsigned hache(int x, int y, int k) { unsigned h = (unsigned)x * 73856093
 static float hachef(int x, int y, int k) { return (hache(x, y, k) & 0xffff) / 65535.f; }
 static V3 varier(V3 c, int x, int y, float k) { float f = 1 + (hachef(x, y, 7) - 0.5f) * k; return v3(c.x * f, c.y * f, c.z * f); }
 
+#include "anime3d.h"       /* les pièces qui bougent : portes, coffres, horloges, feux, fumée */
 #include "decors.h"
 #include "eclairage.h"   /* les vraies ombres, les lumières de la nuit */
 #include "saisons3d.h"     /* le décor selon la saison : neige, feuilles mortes, fleurs, guirlandes */
@@ -498,29 +501,7 @@ static int estPorte(int k, int i) {
     for (int n = 0; n < C.npass; n++) if (!strcmp(C.pass[n].porte, cote[k]) && (k < 2 ? C.pass[n].x : C.pass[n].y) == i) return 1;
     return 0;
 }
-static void construireMurs(void) {
-    /* murMotif (la maison, maison.h) : 0 uni, 1 des rayures, 2 un lambris en bas, 3 une frise */
-    V3 plinthe = vmul(C.mur, .6f), haut = C.murMotif ? C.mur2 : vmul(C.mur, .85f);
-    for (int k = 0; k < 4; k++) {
-        Constr c = {0}; int n = k < 2 ? C.L : C.H;
-        for (int i = -1; i <= n; i++) {
-            float a = i + .5f, e = k == 0 || k == 2 ? -.1f : (k == 1 ? C.H : C.L) + .1f;
-            V3 centre = k < 2 ? v3(a, 0, e) : v3(e, 0, a), demi = k < 2 ? v3(.5f, 0, .1f) : v3(.1f, 0, .5f);
-            int porte = i >= 0 && i < n && estPorte(k, i);
-            #define MORCEAU(y0, y1, col) cBoite(&c, transfo(v3(centre.x, ((y0) + (y1)) / 2, centre.z), v3(0, 0, 0), v3(demi.x, ((y1) - (y0)) / 2, demi.z)), col, 0)
-            if (porte) { MORCEAU(1.5f, 2.2f, C.mur); continue; }   /* au-dessus de la porte */
-            MORCEAU(-.4f, .12f, plinthe); MORCEAU(1.9f, 2.2f, haut);
-            if (C.murMotif == 1) for (int b = 0; b < 4; b++) {          /* 4 bandes verticales par mètre */
-                V3 cb = k < 2 ? v3(centre.x - .375f + b * .25f, 1.01f, centre.z) : v3(centre.x, 1.01f, centre.z - .375f + b * .25f);
-                cBoite(&c, transfo(cb, v3(0, 0, 0), k < 2 ? v3(.125f, .89f, demi.z) : v3(demi.x, .89f, .125f)), b & 1 ? C.mur2 : C.mur, 0); }
-            else if (C.murMotif == 2) { MORCEAU(.12f, .9f, C.mur2); MORCEAU(.9f, 1.9f, C.mur); }
-            else if (C.murMotif == 3) { MORCEAU(.12f, 1.3f, C.mur); MORCEAU(1.3f, 1.45f, C.mur2); MORCEAU(1.45f, 1.9f, C.mur); }
-            else MORCEAU(.12f, 1.9f, C.mur);
-            #undef MORCEAU
-        }
-        C.murs[k] = envoyer(&c);
-    }
-}
+#include "interieurs.h"    /* les intérieurs : sols et murs texturés, tapis, fenêtres, porte ; les enseignes des bâtiments */
 static cJSON *tourGenerer(int etage);   /* tour.h */
 static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des décors (étape 82) */
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
@@ -531,11 +512,14 @@ static int carteCharger(const char *id) {
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
     chantier3dCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
+    for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
+    C.ndetails = 0;
     liberer(&C.flaques); for (int i = 0; i < C.nbrins; i++) liberer(&C.brins[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
     for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); persoLiberer(&C.pnj[i].pm); free(C.pnj[i].repl); }
     memset(&C, 0, sizeof C);
+    decorJSON(""); meubleJSON(""); animesVider(-1);          /* les modèles sont lus avant de noter leurs pièces qui bougent (anime3d.h) */
     snprintf(C.id, sizeof C.id, "%s", id); snprintf(C.nom, sizeof C.nom, "%s", jstr(j, "nom", id));
     snprintf(C.musique, sizeof C.musique, "%s", jstr(j, "musique", ""));
     C.L = (int)clampf((float)jnum(j, "largeur", 10), 1, CARTE_MAX); C.H = (int)clampf((float)jnum(j, "hauteur", 10), 1, CARTE_MAX);
@@ -563,6 +547,7 @@ static int carteCharger(const char *id) {
         }
     }
     static char types[CARTE_MAX][CARTE_MAX][24]; memset(types, 0, sizeof types);
+    memset(MUR_PLEIN, 0, sizeof MUR_PLEIN); MUR_NOM[0] = 0;
     static unsigned char bloqDecor[CARTE_MAX][CARTE_MAX]; memset(bloqDecor, 0, sizeof bloqDecor);
     NCOLF = 0; memset(COLDEB, 0, sizeof COLDEB); memset(COLNB, 0, sizeof COLNB);
     static float angles[CARTE_MAX][CARTE_MAX]; for (int y = 0; y < CARTE_MAX; y++) for (int x = 0; x < CARTE_MAX; x++) angles[y][x] = DECOR_SANS_ANGLE;
@@ -591,7 +576,7 @@ static int carteCharger(const char *id) {
         else if (C.bloque[y][x]) C.haut[y][x] = 8;
     }
     if (C.maison) maisonStyleCarte();      /* la maison : le sol et les murs choisis (maison.h) */
-    Constr cd = {0};
+    Constr cd = {0}; ANIM_MODE = 1; ANIM_LOT = 0; ANIM_MUR = -1;
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) {
         DECOR_ANGLE = angles[y][x];
         COL_NOTE = bloqDecor[y][x]; COL_K0 = NCOLF; COL_SOL = hauteurSol(x + .5f, y + .5f);     /* les formes notent leur empreinte (rendu.h) */
@@ -601,12 +586,13 @@ static int carteCharger(const char *id) {
         if (C.haut[y][x] >= 40 && strcmp(types[y][x], "statue") && strcmp(types[y][x], "colonne")) {     /* un arbre : sa vraie hauteur, même redessiné dans l'admin */
             float h = 0; for (int i = v0; i < cd.n; i++) { const float *d = cd.v + (size_t)i * VF; if (fabsf(d[0] - x - .5f) < .4f && fabsf(d[2] - y - .5f) < .4f) h = fmaxf(h, d[1] - COL_SOL); }
             C.cime[y][x] = (unsigned char)clampf(h * 20, 0, 255); }
+        if (C.interieur) for (int i = v0; i < cd.n && !MUR_PLEIN[y][x]; i++) MUR_PLEIN[y][x] = cd.v[(size_t)i * VF + 1] - COL_SOL > .95f;      /* trop haut pour une fenêtre derrière */
         COL_NOTE = 0;
         saisonDecor(&cd, v0, types[y][x], v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f), x, y, 0);
         natureAssouplir(&cd, v0, hauteurSol(x + .5f, y + .5f), natureSouple(types[y][x], x, y), x + .5f, y + .5f);      /* le vent (nature.h) */
         if (NCOLF > COL_K0) { COLDEB[y][x] = (unsigned short)COL_K0; COLNB[y][x] = (unsigned char)(NCOLF - COL_K0 > 255 ? 255 : NCOLF - COL_K0); C.bloque[y][x] = 3; }
     }
-    DECOR_ANGLE = DECOR_SANS_ANGLE;
+    DECOR_ANGLE = DECOR_SANS_ANGLE; Constr cdet = {0}; DETAILS = &cdet;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         const char *ty = jstr(o, "type", "maison");
@@ -617,24 +603,27 @@ static int carteCharger(const char *id) {
         else {
             int v0 = cd.n;
             if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y); else batiment(&cd, ty, x, y);
+            if (strcmp(id, "village-joueurs")) enseignePoser(&cd, j, o);
             lumFin(); saisonBatiment(&cd, v0, ty, x, y, 0);
         }
         lumFin();
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
-    DECOR_ANGLE = DECOR_SANS_ANGLE;
+    DECOR_ANGLE = DECOR_SANS_ANGLE; ANIM_MODE = 0; DETAILS = NULL;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "entrees")) entreeGrotte(&cd, jstr(o, "type", ""), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")))
         panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
     Constr ct = {0}, ce = {0}, cb = {0}, cf = {0}; V3 terre = couleurHex("#8a5a34");
     if (!C.interieur) for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) solJointures(&ct, x, y);   /* l'herbe déborde sur les chemins */
+    if (C.interieur) { interieurSolPreparer(); interieurTapis(&ct); }
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) {
         float h = hauteurNiv(C.niv[y][x]);
         V3 col = varier(couleurSol(C.sol[y][x]), x, y, .08f);
         if (((x + y) & 1) && !solEau(C.sol[y][x])) col = vmul(col, C.sol[y][x] == 'J' ? .45f : .97f);   /* J : le damier */
-        natureSolCarre(&ct, x, y, h, col, C.sol[y][x]);
+        if (C.interieur) interieurSolCase(&ct, x, y, h);
+        else natureSolCarre(&ct, x, y, h, col, C.sol[y][x]);
         natureTouffes(&cb, x, y, types[y][x], col);
         if (C.sol[y][x] == ',' && hachef(x, y, 6) < .6f && !saisonNeigeAu(x, y)) {   /* l'herbe fleurie : quelques fleurs légères (des cartes en ont des centaines de cases) */
             V3 fc = hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a");
@@ -669,6 +658,7 @@ static int carteCharger(const char *id) {
     for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * VF; cPointT(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
     free(cd.v);
     C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
+    if (cdet.n) C.ndetails = decouperEnBlocs(&cdet, BLOC, C.details, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     C.eau = envoyer(&ce);
     if (cb.n) C.nbrins = decouperEnBlocs(&cb, BLOC, C.brins, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (C.npnj < MAX_PNJ) {
@@ -775,8 +765,12 @@ static void dessinerCarte(void) {
     if (C.interieur) {     /* une maison de poupée : le mur entre la caméra et la pièce n'est pas dessiné */
         int cache[4] = {CAM.z < 0, CAM.z > C.H, CAM.x < 0, CAM.x > C.L};
         for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
-    }
+        animesDessiner(cache);
+    } else animesDessiner(NULL);
     for (int i = 0; i < C.nblocs; i++) if (!natureBlocCache(&C.blocs[i]) && boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
+    for (int i = 0; i < C.ndetails; i++) { const Bloc *b = &C.details[i]; if (!b->m.n) continue;
+        V3 p = v3(clampf(CAM.x, b->mn.x, b->mx.x), clampf(CAM.y, b->mn.y, b->mx.y), clampf(CAM.z, b->mn.z, b->mx.z));
+        if (vlen(vsub(p, CAM)) < DETAIL_LOIN && boiteVisible(b->mn, b->mx)) dessinerM(&b->m, m4id()); }
     natureTouffesDessiner();
     saisonDessiner();
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {

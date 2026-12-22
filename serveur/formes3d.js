@@ -35,6 +35,23 @@ function axes(m) { return [Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], 
 // liens : un décor à « relier » (haie, barrière : decorJSONDessiner de decors.h) ; ses voisins du même nom, 1 droite, 2 haut (z - 1),
 // 4 gauche, 8 bas, 16 / 32 / 64 / 128 en diagonale (haut droite, haut gauche, bas gauche, bas droite) ; -1 : seul. Les formes de
 // « lien » « bras » sont refaites vers chaque voisin, celles de « lien » « coin » dans chaque quart plein. Sans liens : chaque forme une fois.
+// Les mouvements d'une forme (« anim », source/anime3d.h). ANIM_VUE.ouvert (0 à 1) et .t (secondes) : l'aperçu animé des éditeurs ; null : au repos.
+let ANIM_VUE = null;
+const animSouffle = s => s.anim === 'fumee' || s.anim === 'etincelles';      // la forme n'est que l'endroit d'où ça sort : pas dessinée
+function animPoint(s) {      // la fonction qui déplace un point du modèle, ou null (mêmes calculs que animeDessiner)
+  const v = ANIM_VUE; if (!v || !s.anim || animSouffle(s)) return null;
+  const pos = s.pos || [0, 0, 0], ta = s.taille || [.1, .1, .1], rond = s.forme === 'cylindre' || s.forme === 'cone';
+  const c = s.pivot || (s.anim === 'flamme' ? [pos[0], pos[1] - ta[1] * (rond ? .5 : 1), pos[2]] : pos), w = s.vitesse || (s.anim === 'tourne' ? 40 : 1), R = Math.PI / 180;
+  let axe = 'xyz'.indexOf(s.axe || 'y'), a = 0, e = [1, 1, 1];
+  if (s.anim === 'coulisse') { const d = (s.angle || 20) / 100 * v.ouvert; return p => p.map((x, k) => x + (k === axe ? d : 0)); }
+  if (s.anim === 'ouvre') a = (s.angle || 100) * R * v.ouvert;
+  else if (s.anim === 'tourne') a = v.t * w * R;
+  else if (s.anim === 'balance') a = (s.angle || 8) * R * Math.sin(v.t * 2.6 * w);
+  else if (s.anim === 'heures' || s.anim === 'minutes') { axe = 2; a = -v.t * (s.anim === 'heures' ? .1 : 1.2); }
+  else if (s.anim === 'flamme') { const t = v.t * w; axe = 2; a = .09 * Math.sin(t * 5.1); e = [1 + .08 * Math.sin(t * 11), 1 + .14 * Math.sin(t * 8.3) + .1 * Math.sin(t * 19), 1]; }
+  const i = (axe + 1) % 3, j = (axe + 2) % 3, co = Math.cos(a), si = Math.sin(a);
+  return p => { const q = p.map((x, k) => (x - c[k]) * e[k]), r = q.slice(); r[i] = q[i] * co - q[j] * si; r[j] = q[i] * si + q[j] * co; return r.map((x, k) => x + c[k]); };
+}
 function formesTriangles(modele, sel, osCouleurs, peintForce, liens) {
   const T = []; T.ilots = []; T.bornes = [];
   const OSC = {corps: '#c9a27a', tete: '#e8743b', bras: '#3b5fb0', jambe: '#3f9d5c', patte: '#3f9d5c', aile: '#8a5ad0', queue: '#c8553d'};
@@ -62,8 +79,11 @@ function formesTriangles(modele, sel, osCouleurs, peintForce, liens) {
   };
   modele.forEach((s, i) => {
     const an = angles(s), n0 = T.length;
-    if (an && !an.length) return;
+    if ((an && !an.length) || (animSouffle(s) && i !== sel)) return;
     formeUne(s, i);
+    const bouge = animPoint(s);
+    if (bouge) for (let k = n0, moitie = s.miroir ? (n0 + T.length) / 2 : T.length; k < T.length; k++) for (let e = 0; e < 3; e++) {
+      const p = T[k][e]; if (k < moitie) T[k][e] = bouge(p); else { const q = bouge([-p[0], p[1], p[2]]); T[k][e] = [-q[0], q[1], q[2]]; } }      // la copie du miroir : pareil, en miroir
     if (!an) return;
     const faits = T.splice(n0);       // les triangles de la forme, tournés vers chaque voisin (m4rotY de maths.h)
     for (const a of an) { const c = Math.cos(a), sn = Math.sin(a), R = p => [p[0] * c + p[2] * sn, p[1], -p[0] * sn + p[2] * c];

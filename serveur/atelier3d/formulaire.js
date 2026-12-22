@@ -14,6 +14,7 @@ const JOURS = [[0, 'Dimanche'], [1, 'Lundi'], [2, 'Mardi'], [3, 'Mercredi'], [4,
 const OUI_NON_NOMBRE = ['bloque', 'herbe', 'rare', 'lumiere'];      // des 0 / 1 écrits en nombre : une case à cocher
 
 /* Les champs connus. n : le nom ; a : une aide ; u : l'unité ; min / max / pas : un curseur ; choix : une liste [valeur, nom] ;
+   texture : une image de contenu/textures ; auto : une couleur, ou vide ;
    paires : « id:nombre, … » ; periode : « MM-JJ..MM-JJ » (meteo : avec « :météo ») ; dico : un dictionnaire {clé: valeur} ; cache : pas montré. */
 const CHAMPS = {
   // ---- partout
@@ -215,6 +216,19 @@ function dico(o, k0, ctx, profondeur) {
   dessiner(); return z;
 }
 
+/* une image de contenu/textures (page Textures de l'admin) : son nom et une vignette */
+function champTexture(v, maj) {
+  const src = n => '/textures/' + encodeURIComponent(n) + '.png', im = el('img', {alt: '', style: 'width:2.6em;height:2.6em;border-radius:.4em;object-fit:cover;' + (v ? '' : 'visibility:hidden'), src: v ? src(v) : ''});
+  im.onerror = () => { im.style.visibility = 'hidden'; };
+  return el('span', {class: 'f-paire'}, im, el('input', {type: 'text', value: v, list: 'dl-textures', placeholder: '(aucune)', oninput: e => { const n = e.target.value.trim(); im.style.visibility = n ? '' : 'hidden'; if (n) im.src = src(n); maj(n); }}));
+}
+/* une couleur, ou vide = choisie par le jeu (auto : ce que ça donne) */
+function champCouleurAuto(v, auto, maj) {
+  const c = el('input', {type: 'color', value: v || '#ffffff', disabled: !v || null, oninput: e => maj(e.target.value)});
+  const k = el('input', {type: 'checkbox', checked: !v || null, onchange: () => { c.disabled = k.checked; maj(k.checked ? '' : c.value); }});
+  return el('span', {class: 'f-paire'}, c, el('label', {}, k, ' ' + auto));
+}
+
 /* un champ : parent[cle] */
 function champ(parent, cle, ctx, profondeur) {
   const v = parent[cle], i = infoChamp(cle, ctx), ref = i.ref || REFS[cle];
@@ -225,6 +239,8 @@ function champ(parent, cle, ctx, profondeur) {
     if (OUI_NON_NOMBRE.includes(cle) && (v === 0 || v === 1)) return caseOuiNon(v, x => maj(x ? 1 : 0));
     return champNombre(v, i, maj);
   }
+  if (typeof v === 'string' && i.texture) return champTexture(v, maj);
+  if (typeof v === 'string' && i.auto) return champCouleurAuto(v, i.auto, maj);
   if (typeof v === 'string' || v === null) {
     if (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) {
       const t = el('input', {type: 'text', value: v, style: 'width:7em'});
@@ -359,7 +375,7 @@ async function pageListe(z, def) {
 async function pageFichier(z, def) {
   const f = await ouvrir(def.fichier);
   const zf = el('div', {class: 'carte'});
-  const ctx = {change: () => changer(def.fichier), redessiner: () => { zf.innerHTML = ''; zf.append(Array.isArray(f.donnees) ? liste(f.donnees, ctx, 0) : objet(f.donnees, ctx, 0)); }};
+  const ctx = {champs: def.champs, change: () => { changer(def.fichier); if (def.change) def.change(f.donnees); }, redessiner: () => { zf.innerHTML = ''; zf.append(Array.isArray(f.donnees) ? liste(f.donnees, ctx, 0) : objet(f.donnees, ctx, 0)); }};
   z.append(el('h2', {class: 'titre'}, def.titre), def.aide ? el('p', {class: 'aide'}, def.aide) : '',
     el('div', {class: 'outils'}, el('button', {class: 'b gris petit', onclick: () => fenetreVersions(def.fichier, () => onglet(ongletCourant))}, 'Versions')), zf);
   ctx.redessiner();

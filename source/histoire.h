@@ -157,7 +157,7 @@ static struct {
     int carnet, carnetSel, carnetTop;
     int marque[MAX_PNJ];                          /* au-dessus d'un habitant : 1 une quête à prendre, 2 une quête à rendre */
     int degage, degageQui; float degageT;         /* un obstacle qui disparaît (après le texte) */
-    int coffre; float coffreT;                    /* un coffre ouvert : il reste ouvert pendant le texte, puis disparaît (demande de steve) */
+    int coffre; float coffreT, coffreOuv;                    /* un coffre ouvert : il reste ouvert pendant le texte, puis disparaît (demande de steve) */
 } H = {.approche = -1, .degage = -1, .coffre = -1};
 /* une scène (comme Animone 2D, scenes.h) : une suite d'étapes : dire, marcher, venir, bulle, attendre, tourner, actions, animone */
 static struct { int on, i, attendLignes, pnj; float attente; cJSON *racine; } SC = {.pnj = -1};
@@ -558,7 +558,7 @@ static void histoireParler(Habitant *h) {
         if (aDrap(k)) { dire("Le coffre est vide."); return; }
         if (h->cle[0] && sacCompte(h->cle) < 1) { snprintf(b, sizeof b, "Le coffre est fermé à clé. Il faudrait : %s.", objetNom(h->cle)); dire(b); return; }
         poserDrap(k); dire("Tu ouvres le coffre...");
-        H.coffre = i; H.coffreT = 0; M.apresLignes = coffreDisparaitre;      /* ouvert : il disparaîtra après le texte */
+        H.coffre = i; H.coffreT = 0; H.coffreOuv = 0; M.apresLignes = coffreDisparaitre;      /* ouvert : il disparaîtra après le texte */
         for (int n = 0; n < h->ntexte; n++) dire(h->texte[n]);
         { char id[40]; int n = lireDon(h->donne, id, sizeof id); donner(id, n); }
         if (h->argent > 0) { P.argent += h->argent; snprintf(b, sizeof b, "Et %d pièces !", h->argent); dire(b); }
@@ -713,6 +713,7 @@ static void carnetDessiner2D(void); static void carnetToile(float x, float y, fl
 static int histoireMaj(float dt) {
     habitantsMaj(dt);
     if (H.degageT > 0 && (H.degageT -= dt * 1.4f) <= 0) { H.degage = -1; histoireCarte(); }     /* l'obstacle s'efface, puis disparaît */
+    if (H.coffre >= 0 && H.coffreOuv < 1) H.coffreOuv = fminf(1, H.coffreOuv + dt * 2.2f);
     if (H.coffreT > 0 && (H.coffreT -= dt * 1.6f) <= 0) { H.coffre = -1; H.coffreT = 0; histoireCarte(); }   /* le coffre ouvert rapetisse, puis disparaît */
     if (SC.on) {
         M.vitesse = 0; M.marche = 0;
@@ -862,7 +863,9 @@ static void histoireDessiner3D(void) {
         case HB_INTERRUPTEUR: dessinerM(aDrap(h->drapeau) ? &LEVIER_BAS_M : &LEVIER_M, m4trans(p)); break;
         case HB_COFFRE: if (!h->cache) { char k[80]; cleObjet(h, "coffre", k, sizeof k);
             float f = H.coffre == i && H.coffreT > 0 ? H.coffreT : 1;      /* ouvert : il rapetisse en tournant, puis disparaît */
-            M4 m = m4mul(m4trans(p), m4mul(m4rotY((1 - f) * 4), m4echelle(v3(f, f, f)))); dessinerM(&COFFRE_M, m);
+            M4 m = m4mul(m4trans(p), m4mul(m4rotY((1 - f) * 4), m4echelle(v3(f, f, f)))); 
+            if (meublePoser("coffre-carte", m, 1, aDrap(k) ? H.coffreOuv : 0)) break;      /* son modèle (admin → Meubles 3D), son couvercle qui se lève */
+            dessinerM(&COFFRE_M, m);
             dessinerM(&COUVERCLE_M, m4mul(m, m4mul(m4trans(v3(0, .4f, -.21f)), m4rotX(aDrap(k) ? -1.9f : 0)))); } break;
         case HB_OBJET: if (!h->cache) dessinerM(&OBJET_M, m4mul(m4trans(vadd(p, v3(0, .05f * sinf(TEMPS * 3 + i), 0))), m4rotY(TEMPS + i))); break;
         case HB_ARBUSTE: if (!h->cache) { char k[80], q[80]; cleObjet(h, "arbuste", q, sizeof q); snprintf(k, sizeof k, "%s:%d", q, jourDuJeu());
