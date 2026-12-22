@@ -49,6 +49,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`tenuEffet` / `tenuBonus`, jeu.h), météo et difficulté (`combat.json`, drapeaux `diff:facile` / `diff:defi`), 5e attaque (`B_OUBLIER`),
   brillants ; les évolutions et leur scène dans `source/evolution.h` (`E_EVOLUTION`). `tools/modeles.py` copie les 150 attaques,
   les talents et les évolutions. Captures `22-effets`, `23-combat-desert`, `39` à `42` (étape 57).
+- Effets et gestes des attaques (steve, 2026-12-22 : « plus diversifiés ») : `contenu/effets3d.json` = une recette par attaque (geste, charge, vol, impact, forme, c1, c2, n, taille), dessinée par
+  `source/attaques3d.h` (inclus par combat.h) ; `u` de 0 à 1, le coup porte à `u = .5`. Gestes : `GESTES` / `geste()` de `gen_animone3d.py` (`python3 tools/gen_animone3d.py squelettes`) + `GESTES3D`, `gestePourFamille`
+  (ce que chaque squelette sait faire), `gesteChemin` (la course vers la cible). Un nouveau nom s'ajoute dans la table (`CH_NOMS`, `VO_NOMS`, `IM_NOMS`, `FORMES3D`) et son `case`. Sans recette, ou « anim » changé
+  dans l'atelier : les 21 effets d'effets.h. Durée : `B.attD`, avancement `ATT_U`. Étape 88 ; pour regarder : `ANIMONE3D_ETAPE=88 ANIMONE3D_ATTAQUES=toutes|<id>,<id>` (`ANIMONE3D_ATTAQUES_COTE=1` : l'adversaire attaque).
 - Sac en combat (steve, 2026-12-17) : états `B_SAC` (poches Bulles / Soins, `SACC`) et `B_SACQUI` de combat.h ; `bulleBonus` (toutes les sortes de Bulles d'Animone 2D), `soinAppliquer`
   (soins et rappels, aussi dans le sac du menu). La Bulle simple est dans `P.bulles`, les autres sortes dans `P.sac`. Fermé en ligne (`B.pvp`). Étape 77 du scénario.
 - Jour, nuit, météo (lot 2) : `heureJeu` / `estNuit` / `nuitFacteur` et `ambianceMoment` (carte.h : `C.ambBase` = l'ambiance de la carte,

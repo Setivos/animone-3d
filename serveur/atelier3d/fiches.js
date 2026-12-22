@@ -306,7 +306,8 @@ page('attaques', ['attaques.json'], async () => {
         <div><label>Effet spécial</label><select id="f_effet">${Object.keys(EFFETS).map(e => `<option value="${e}"${(sel.effet || '') === e ? ' selected' : ''}>${EFFETS[e]}</option>`).join('')}</select></div>
         <div id="f_chance_bloc">${champ("Chance de l'effet (%)", sel.chance || (sel.puissance ? 30 : 100), 'f_chance', 'number')}</div>
         <div><label>Effet visuel (dessiné en 3D dans le combat)</label><select id="f_anim"><option value="">selon son type (automatique)</option>
-          ${Object.entries(D.anims).map(([k, n]) => `<option value="${k}"${sel.anim === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+          ${Object.entries(D.anims).map(([k, n]) => `<option value="${k}"${sel.anim === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+          <p class="aide">Chaque attaque d'origine a son effet détaillé et son geste à elle (effets3d.json) ; si tu changes ce choix, elle prend l'effet simple choisi ici.</p></div>
       </div>
       <label>Description</label><textarea id="f_desc">${esc(sel.description || '')}</textarea>
       ${sel.id ? `<h3>Qui l'apprend (${qui.length})</h3><p class="aide">${qui.map(c => `<a href="#animones/${c.id}">${esc(c.nom)}</a> niv. ${c.attaques.find(a => a.id === sel.id).niveau}`).join(', ') || 'Personne pour l\'instant.'}</p>` : ''}`; },
