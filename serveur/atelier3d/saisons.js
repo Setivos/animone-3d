@@ -35,15 +35,16 @@ SAI.decor = (P, S, n0, t, x, y, py) => {
       const k = Math.min(1.18, Math.max(.72, Math.max(r, g, b) / .66)); for (let e = 0; e < 3; e++) S[i + 6 + e] = Math.min(1, S[i + 6 + e] + (n[e] * k - S[i + 6 + e]) * (F.force ?? 1)); }
   }
   const N = P.neige; if (N && +N.arbres && !/feu-de-camp|nenuphar|lotus|fumant/.test(t)) { const c = hexRGB(N.couleur);
-    for (let i = n0; i < S.length; i += 45) { const k = Math.min(1, Math.max(0, (SAI.haut(S, i) - .42) / .33)) * N.arbres; if (k > .02 && (S[i + 1] + S[i + 13] + S[i + 25]) / 3 > py + .1) SAI.neiger(S, i, c, k); } }
+    for (let i = n0; i < S.length; i += 45) { const k = Math.min(1, Math.max(0, (SAI.haut(S, i) - .42) / .33)) * N.arbres; if (k > .02 && (S[i + 1] + S[i + 16] + S[i + 31]) / 3 > py + .1) SAI.neiger(S, i, c, k); } }
 };
 SAI.toit = (P, S, n0, py, tri) => {      // sdToit : les triangles à l'air libre montent, leurs bords descendent
   const N = P.neige; if (!N || !+N.toits) return; const c = hexRGB(N.couleur), V = i => [S[i], S[i + 1], S[i + 2]]; let T = [];
-  for (let i = n0; i < S.length; i += 45) if (SAI.haut(S, i) > .35 && (S[i + 1] + S[i + 13] + S[i + 25]) / 3 > py + .2) T.push(i);
+  for (let i = n0; i < S.length; i += 45) if (SAI.haut(S, i) > .35 && (S[i + 1] + S[i + 16] + S[i + 31]) / 3 > py + .2) T.push(i);
   const dessus = (p, a, b, d) => { const f = (u, v) => (v[0] - u[0]) * (p[2] - u[2]) - (v[2] - u[2]) * (p[0] - u[0]), s1 = f(a, b), s2 = f(b, d), s3 = f(d, a), s = s1 + s2 + s3;
     if (!((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) || Math.abs(s) < 1e-7) return false; return (s2 * a[1] + s3 * b[1] + s1 * d[1]) / s > p[1] + .12; };
   const G = T.map(i => [V(i), V(i + 15), V(i + 30)]);
-  T = T.filter((i, a) => { const g = G[a], m = [0, 1, 2].map(e => (g[0][e] + g[1][e] + g[2][e]) / 3); return !G.some((q, b) => b !== a && dessus(m, ...q)); });
+  T = T.filter((i, a) => { const g = G[a], m = [0, 1, 2].map(e => (g[0][e] + g[1][e] + g[2][e]) / 3), libre = p => !G.some((q, b) => b !== a && dessus(p, ...q));
+    return libre(m) || g.some(s => libre(m.map((v, e) => v * .4 + s[e] * .6))); });      // un grand pan sous une lucarne : enneigé quand même
   const e = (+N.epaisseur || 0) * N.toits;
   if (T.length <= 260 && e > .005) {
     const A = []; for (const i of T) for (let q = 0; q < 3; q++) A.push([V(i + q * 15), V(i + (q + 1) % 3 * 15)]);

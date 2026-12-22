@@ -137,8 +137,10 @@ static void sdToit(Constr *c, int n0, V3 p) {
     static int T[SD_TMAX]; static unsigned char pris[SD_TMAX]; int n = 0, n1 = c->n;
     for (int i = n0; i + 2 < n1 && n < SD_TMAX; i += 3) if (sdV(c, i)[4] > .35f && fabsf(sdV(c, i)[9]) < .5f && (sdP(c, i).y + sdP(c, i + 1).y + sdP(c, i + 2).y) / 3 > p.y + .2f) T[n++] = i;
     for (int a = 0; a < n; a++) {
-        V3 m = vmul(vadd(vadd(sdP(c, T[a]), sdP(c, T[a] + 1)), sdP(c, T[a] + 2)), 1 / 3.f); pris[a] = 1;
-        for (int b = 0; b < n && pris[a]; b++) if (b != a && sdDessus(m, sdP(c, T[b]), sdP(c, T[b] + 1), sdP(c, T[b] + 2))) pris[a] = 0;
+        V3 m = vmul(vadd(vadd(sdP(c, T[a]), sdP(c, T[a] + 1)), sdP(c, T[a] + 2)), 1 / 3.f); pris[a] = 0;
+        for (int q = 0; q < 4 && !pris[a]; q++) {            /* son milieu, puis vers ses coins : un grand pan sous une lucarne est enneigé quand même */
+            V3 s = q ? vlerp(m, sdP(c, T[a] + q - 1), .6f) : m; pris[a] = 1;
+            for (int b = 0; b < n && pris[a]; b++) if (b != a && sdDessus(s, sdP(c, T[b]), sdP(c, T[b] + 1), sdP(c, T[b] + 2))) pris[a] = 0; }
     }
     int k = 0; for (int a = 0; a < n; a++) if (pris[a]) T[k++] = T[a];
     n = k; float e = SD.nep * SD.ntoit;

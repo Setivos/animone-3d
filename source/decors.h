@@ -156,7 +156,7 @@ static int decorNom(Constr *c, const char *t, V3 p, int x, int y, int bloque) {
             V3 q = vadd(p, v3((hachef(x, y, i) - .5f) * .6f, 0, (hachef(x, y, i + 5) - .5f) * .6f));
             cTronc(c, transfo(vadd(q, v3(0, .5f, 0)), v3(0, 0, 0), v3(1, 1.0f, 1)), .03f, .03f, couleurHex("#4f8f2f"), 0, 4);
             cSphere(c, transfo(vadd(q, v3(0, 1.02f, .03f)), v3(20, 0, 0), v3(.2f, .2f, .05f)), couleurHex("#f7c62a"), 0, 8, 3);
-            cSphere(c, transfo(vadd(q, v3(0, 1.02f, .07f)), v3(20, 0, 0), v3(.09f, .09f, .03f)), couleurHex("#6a3a1a"), 0, 6, 3);
+            cSphere(c, transfo(vadd(q, v3(0, 1.02f, .07f)), v3(20, 0, 0), v3(.09f, .09f, .03f)), couleurHex("#6a3a1a"), 0, 6, 2);
         }
     } else if (!strcmp(t, "lotus")) {
         cTronc(c, transfo(v3(p.x, -.1f, p.z), v3(0, 0, 0), v3(1, .02f, 1)), .22f, .22f, couleurHex("#4f9a34"), 0, 8);
