@@ -80,7 +80,7 @@ static void titreDessiner3D(void) {
         float ang = T.t * 0.08f, r = 13;
         V3 cible = v3(C.L / 2.f, 0, C.H / 2.f), oeil = v3(cible.x + sinf(ang) * r, 8.5f, cible.z + cosf(ang) * r);
         scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
-        dessinerCarte(); dessinerEau();
+        dessinerCarte(); dessinerEau(); animesSoufflesDessiner();
         return;
     }
     V3 oeil = v3(0, 1.6f, 5.2f), cible = v3(0, 0.6f, 0);
@@ -218,5 +218,54 @@ static int persosEcrire(const char *dossier) {
     }
     free(px); glBindFramebuffer(GL_FRAMEBUFFER, 0); glDeleteFramebuffers(1, &fbo); glDeleteRenderbuffers(1, &prof); glDeleteTextures(1, &tex);
     return n;
+}
+/* ---- les bâtiments, décors et meubles, en PNG, pour regarder : ANIMONE3D_MODELES=<dossier> et ANIMONE3D_VOIR=<liste séparée par « ; »> :
+   « batiments » ou « meubles » (tous, en planches), un nom de bâtiment, de décor ou de meuble, « carte:<id>:x:z:distance:angle:hauteur » (une vue d'une carte).
+   ANIMONE3D_OUVERT=1 : portes ouvertes ; ANIMONE3D_ANGLE=<degrés>. ---- */
+static int modelesEcrire(const char *dossier) {
+    enum { PLL = 1280, PLH = 960, COLS = 4, RANGS = 3 }; GLuint tex, prof, fbo; char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d);
+    glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, PLL, PLH, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glGenRenderbuffers(1, &prof); glBindRenderbuffer(GL_RENDERBUFFER, prof); glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, PLL, PLH);
+    glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, prof);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) return 0;
+    static struct { char nom[80]; int meuble; } L[300]; int n = 0, ecrits = 0; static char voir[8000]; snprintf(voir, sizeof voir, "%s", getenv("ANIMONE3D_VOIR") ? getenv("ANIMONE3D_VOIR") : "batiments;meubles");
+    unsigned char *px = (unsigned char *)malloc(PLL * PLH * 4); float ouvert = getenv("ANIMONE3D_OUVERT") ? (float)atof(getenv("ANIMONE3D_OUVERT")) : 0, ang = getenv("ANIMONE3D_ANGLE") ? (float)atof(getenv("ANIMONE3D_ANGLE")) * PI / 180 : .5f;
+    decorJSON(""); meubleJSON("");
+    #define ECRIRE(...) do { glFinish(); glReadPixels(0, 0, PLL, PLH, GL_RGBA, GL_UNSIGNED_BYTE, px); for (int q = 3; q < PLL * PLH * 4; q += 4) px[q] = 255; \
+        char ch[700]; int l = snprintf(ch, sizeof ch, "%.600s/", dossier); snprintf(ch + l, sizeof ch - (size_t)l, __VA_ARGS__); stbi_flip_vertically_on_write(1); if (stbi_write_png(ch, PLL, PLH, 4, px, PLL * 4)) ecrits++; stbi_flip_vertically_on_write(0); } while (0)
+    for (char *suite, *t = strtok_r(voir, ";", &suite); t && n < 300; t = strtok_r(NULL, ";", &suite)) {
+        cJSON *it;
+        if (!strcmp(t, "batiments")) { cJSON_ArrayForEach(it, cJSON_GetObjectItem(DECORS_J, "decors")) if (estBatiment(jstr(it, "nom", "")) && n < 300) snprintf(L[n++].nom, 80, "%s", jstr(it, "nom", "")); }
+        else if (!strcmp(t, "meubles")) { cJSON_ArrayForEach(it, cJSON_GetObjectItem(MEUBLES_J, "meubles")) if (n < 300) { L[n].meuble = 1; snprintf(L[n++].nom, 80, "%s", jstr(it, "sorte", "")); } }
+        else if (!strncmp(t, "carte:", 6)) {
+            char id[48] = ""; float x = 5, z = 5, dist = 8, an = 0, inc = 35; sscanf(t + 6, "%47[^:]:%f:%f:%f:%f:%f", id, &x, &z, &dist, &an, &inc);
+            if (!carteCharger(id)) { SDL_Log("carte introuvable : %s", id); continue; }
+            C.amb = ambianceMoment(C.ambBase); an *= PI / 180; inc *= PI / 180; V3 cible = v3(x, hauteurSol(x, z) + .7f, z), oeil = vadd(cible, vmul(v3(sinf(an) * cosf(inc), sinf(inc), cosf(an) * cosf(inc)), dist));
+            ANH.x = x; ANH.z = z; ANH.angle = PI; if (!ouvert) ANH.x = -99;
+            for (int im = 0; im < 40; im++) { TEMPS += .05f; glViewport(0, 0, PLL, PLH); glClearColor(.5f, .7f, .9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); memset(&STATS, 0, sizeof STATS); ECR_L = PLL; ECR_H = PLH;
+                ciel(C.amb.cielHaut, C.amb.ciel); scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)PLL / PLH, .1f, 120), oeil, &C.amb); dessinerCarte(); dessinerEau(); animesSoufflesDessiner(); }
+            SDL_Log("%s : %d appels, %d triangles", id, STATS.appels, STATS.triangles);
+            ECRIRE("carte-%s-%d-%d.png", id, (int)x, (int)z);
+        } else { L[n].meuble = meubleJSON(t) != NULL; snprintf(L[n++].nom, 80, "%s", t); }
+    }
+    memset(&C, 0, sizeof C); C.L = C.H = 9; for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) { C.niv[y][x] = 1; C.sol[y][x] = '.'; }
+    Ambiance a = ambianceDe("bourg-trefle", "jour"); a.brumeProche = 50; a.brumeLoin = 100; TEMPS = 3;
+    int cols = n == 1 ? 1 : n <= 4 ? 2 : COLS, rangs = n == 1 ? 1 : n <= 4 ? 2 : RANGS, parP = cols * rangs;
+    for (int i = 0; i < n; i++) {
+        int k = i % parP; if (!k) { glViewport(0, 0, PLL, PLH); glClearColor(.72f, .84f, .7f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
+        Constr c = {0}; animesVider(-1); ANIM_MODE = 1; float hy = hauteurSol(4.5f, 4.5f);
+        if (L[i].meuble) { MB = m4trans(v3(4.5f, hy, 4.5f)); meubleFormes(&c, meubleJSON(L[i].nom)); } else decorEssai(&c, L[i].nom, 4, 4);
+        ANIM_MODE = 0; float r = .5f, yh = .5f; for (int s = 0; s < c.n; s++) { const float *q = c.v + (size_t)s * VF; r = fmaxf(r, fmaxf(fabsf(q[0] - 4.5f), fabsf(q[2] - 4.5f))); yh = fmaxf(yh, q[1] - hy); }
+        int tri = c.n / 3; for (int s = 0; s < NANI; s++) for (int g = 0; g < ANI[s].a->n; g++) tri += ANI[s].a->g[g].m.n / 3;
+        SDL_Log("%s : %d triangles, rayon %.2f, haut %.2f", L[i].nom, tri, r, yh);
+        glViewport(k % cols * PLL / cols, PLH - (k / cols + 1) * PLH / rangs, PLL / cols, PLH / rangs); glClear(GL_DEPTH_BUFFER_BIT);
+        float t = fmaxf(yh * .62f, r * 1.05f); V3 cible = v3(4.5f, hy + yh * .48f, 4.5f), oeil = vadd(cible, vmul(v3(sinf(ang) * .92f, .38f, cosf(ang) * .92f), t * 3.6f));
+        scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(33 * PI / 180, (float)PLL / cols / (PLH / rangs), .2f, 60), oeil, &a);
+        Mesh m = envoyer(&c); dessinerM(&m, m4id()); liberer(&m); for (int s = 0; s < NANI; s++) animeDessiner(ANI[s].a, ANI[s].b, v3(1, 1, 1), 1, ouvert); animesSoufflesDessiner();
+        if (k == parP - 1 || i == n - 1) ECRIRE("planche-%02d.png", i / parP);
+    }
+    #undef ECRIRE
+    free(px); glBindFramebuffer(GL_FRAMEBUFFER, 0); return ecrits;
 }
 #endif

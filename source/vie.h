@@ -1077,6 +1077,7 @@ static void vieInit(void) {
 /* un atelier ou un filon (histoire.h) */
 static void vieDessinerObjet(Habitant *h, V3 p) {
     vieInit();
+    if (h->sorte == HB_ATELIER && meublePoser(strcmp(h->role, "cuisine") ? "atelier-etabli" : "atelier-cuisine", m4mul(m4trans(p), m4rotY(h->angle)), 1, -1)) return;
     if (h->sorte == HB_ATELIER) dessinerM(strcmp(h->role, "cuisine") ? &V.etabli : &V.cuisiniere, m4mul(m4trans(p), m4rotY(h->angle)));
     else if (h->sorte == HB_FILON) {
         int fini = filonMine(h); M4 m = m4mul(m4trans(p), m4rotY(h->id * .9f));

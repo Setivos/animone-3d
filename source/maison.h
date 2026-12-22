@@ -11,7 +11,7 @@
 #pragma once
 
 #define MAX_STYLES 40
-typedef struct { char id[32], nom[40]; char sol; V3 c1, c2; int motif; } StyleMaison;
+typedef struct { char id[32], nom[40], mot[24]; char sol; V3 c1, c2; int motif; } StyleMaison;
 static StyleMaison SOLS[MAX_STYLES], MURS[MAX_STYLES], FACS[MAX_STYLES]; static int NSOLS = -1, NMURS, NFACS;
 /* les sols des intérieurs : leur caractère dans les cartes (le même tableau que SOL_CAR de tools/convertir_cartes.py) */
 static const struct { const char *nom; char c; } SOLS_INT[] = {
@@ -19,6 +19,7 @@ static const struct { const char *nom; char c; } SOLS_INT[] = {
     {"tapis-vert", 'A'}, {"paillasson", 'B'}, {"tatami", 'C'}, {"pierre", 'D'}, {"parquet-sombre", 'E'}, {"marbre", 'F'},
     {"terre-battue", 'G'}, {"parquet-blanc", 'H'}, {"parquet-acajou", 'I'}, {"damier", 'J'}, {"carrelage-vert", 'K'},
     {"moquette-grise", 'L'}, {"moquette-violette", 'Q'}, {"tomettes", 'U'}, {"tapis-noel", 'V'}};
+static const char *solNomInt(char c) { for (size_t i = 0; i < sizeof SOLS_INT / sizeof *SOLS_INT; i++) if (SOLS_INT[i].c == c) return SOLS_INT[i].nom; return NULL; }
 /* le motif des murs d'Animone 2D, en 3D : 0 uni, 1 des rayures, 2 un lambris en bas, 3 une frise (carte.h, construireMurs) */
 static int motifMur(const char *m) {
     if (!strcmp(m, "uni")) return 0;
@@ -45,7 +46,7 @@ static void stylesCharger(void) {
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "murs")) if (NMURS < MAX_STYLES) {
         StyleMaison *s = &MURS[NMURS]; memset(s, 0, sizeof *s);
         snprintf(s->id, sizeof s->id, "%s", jstr(it, "id", "")); snprintf(s->nom, sizeof s->nom, "%s", jstr(it, "nom", s->id));
-        s->c1 = couleurHex(jstr(it, "couleur", "#f3e6d0")); s->c2 = couleurHex(jstr(it, "couleur2", "#e6d4b8")); s->motif = motifMur(jstr(it, "motif", "rayures"));
+        s->c1 = couleurHex(jstr(it, "couleur", "#f3e6d0")); s->c2 = couleurHex(jstr(it, "couleur2", "#e6d4b8")); s->motif = motifMur(jstr(it, "motif", "rayures")); snprintf(s->mot, sizeof s->mot, "%s", jstr(it, "motif", "rayures"));
         if (s->id[0]) NMURS++;
     }
     cJSON_Delete(j);
@@ -90,20 +91,28 @@ static float meubleAngle(int x, int z) {
 /* le style a-t-il sa propre variante (son modèle, ses textures) dans meubles3d.json ? sinon : le modèle de base, teinté */
 static int meubleAVariante(const char *sorte, int st) { return st > 0 && varianteDe(meubleJSON(sorte), STYLES_MEUBLE[st]) != NULL; }
 /* les maillages des meubles : un par sorte (et par style qui a sa variante), faits à la demande */
-static struct { char sorte[28]; int st; Mesh m; } MEUB[160]; static int NMEUB;
-static Mesh *meubleMesh(const char *sorte, int st) {
+static struct { char sorte[28]; int st; Mesh m; AnimM *a; } MEUB[200]; static int NMEUB;
+static int meubleMaille(const char *sorte, int st) {
     if (!meubleAVariante(sorte, st)) st = 0;
-    for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte) && MEUB[i].st == st) return &MEUB[i].m;
-    if (NMEUB >= 160) return &MEUB[0].m;
+    for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte) && MEUB[i].st == st) return i;
+    if (NMEUB >= 200) return 0;
     Constr c = {0};
     MEUBLE_VARIANTE = st ? STYLES_MEUBLE[st] : NULL;
-    int ok = mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3);
+    ANIM_MODE = 2; int ok = mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3); ANIM_MODE = 0;      /* sans ses pièces qui bougent : MEUB[].a (anime3d.h) */
     MEUBLE_VARIANTE = NULL;
+    { cJSON *mj = meubleJSON(sorte), *v = varianteDe(mj, st ? STYLES_MEUBLE[st] : NULL); MEUB[NMEUB].a = animeModele(v ? v : mj); }
     if (!ok)       /* une sorte inconnue : une caisse en bois */
         { cBoite(&c, transfo(v3(0, .25f, 0), v3(0, 0, 0), v3(.3f, .25f, .3f)), couleurHex("#a8743e"), 0);
           cBoite(&c, transfo(v3(0, .25f, .301f), v3(0, 0, 0), v3(.22f, .17f, .001f)), couleurHex("#6b4426"), 0); }
     snprintf(MEUB[NMEUB].sorte, sizeof MEUB[NMEUB].sorte, "%s", sorte); MEUB[NMEUB].st = st; MEUB[NMEUB].m = envoyer(&c);
-    return &MEUB[NMEUB++].m;
+    return NMEUB++;
+}
+static Mesh *meubleMesh(const char *sorte, int st) { return &MEUB[meubleMaille(sorte, st)].m; }
+/* un meuble hors de la maison (le coffre d'une carte, la cuisinière…) : 0 s'il n'est pas dans meubles3d.json */
+static int meublePoser(const char *sorte, M4 m, float alpha, float force) {
+    if (!meubleJSON(sorte)) return 0;
+    int k = meubleMaille(sorte, 0); dessiner(&MEUB[k].m, m, 1, 1, 1, alpha); animeDessiner(MEUB[k].a, m, v3(1, 1, 1), alpha, force);
+    return 1;
 }
 /* un meuble dessiné au repère m (posé au centre de sa case, ou sur un autre meuble pour un petit objet) */
 static void meubleDessinerM(const char *id, M4 m, float alpha, float pulse) {
@@ -112,7 +121,9 @@ static void meubleDessinerM(const char *id, M4 m, float alpha, float pulse) {
     if (!boiteVisible(vadd(p, v3(-.6f, 0, -.6f)), vadd(p, v3(.6f, 2.2f, .6f)))) return;
     const float *t = TEINTES[meubleAVariante(sorte, st) ? 0 : st];      /* une variante a ses couleurs : pas de teinte */
     if (alpha < 1) { glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); }
-    dessiner(meubleMesh(sorte, st), m, t[0] * pulse, t[1] * pulse, t[2] * pulse, alpha);
+    int k = meubleMaille(sorte, st);
+    dessiner(&MEUB[k].m, m, t[0] * pulse, t[1] * pulse, t[2] * pulse, alpha);
+    animeDessiner(MEUB[k].a, m, v3(t[0] * pulse, t[1] * pulse, t[2] * pulse), alpha, alpha < 1 ? 0 : -1);
     if (alpha < 1) glDisable(GL_BLEND);
 }
 static M4 meubleRepere(int x, int z) { return m4mul(m4trans(v3(x + .5f, hauteurSol(x + .5f, z + .5f), z + .5f)), m4rotY(meubleAngle(x, z))); }
@@ -168,7 +179,7 @@ static void maisonStyleCarte(void) {
     int s = styleIdx(SOLS, NSOLS, maisonSol());
     if (s >= 0) for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (C.sol[y][x] != 'B') C.sol[y][x] = SOLS[s].sol;   /* (pas le paillasson) */
     int m = styleIdx(MURS, NMURS, maisonMur());
-    if (m >= 0) { C.mur = MURS[m].c1; C.mur2 = MURS[m].c2; C.murMotif = MURS[m].motif; }
+    if (m >= 0) { C.mur = MURS[m].c1; C.mur2 = MURS[m].c2; C.murMotif = MURS[m].motif; snprintf(MUR_NOM, sizeof MUR_NOM, "%s", MURS[m].mot); }
 }
 static int dehorsTous(Meuble **L, int max);
 /* à l'arrivée (vie.h, vieCarte) : les meubles bloquent leur case */
@@ -461,7 +472,9 @@ static void facadesDessiner(void) {
         const char *ty = facadeDe(k);
         if (strcmp(ty, C.fac[k].type) || !C.fac[k].m.n) {        /* une nouvelle façade : on refait la maison */
             liberer(&C.fac[k].m); Constr c = {0};
+            animesVider(k + 1); ANIM_MODE = 1; ANIM_LOT = (short)(k + 1);
             if (!strcmp(ty, "maison") || !strcmp(ty, "maison-verte")) maison(&c, ty, C.fac[k].x, C.fac[k].y); else batiment(&c, ty, C.fac[k].x, C.fac[k].y);
+            ANIM_MODE = 0; ANIM_LOT = 0;
             C.fac[k].m = envoyer(&c); snprintf(C.fac[k].type, sizeof C.fac[k].type, "%s", ty); }
         V3 o = v3(C.fac[k].x + .5f, 0, C.fac[k].y + .5f);
         if (boiteVisible(vadd(o, v3(-1.6f, -1, -1.6f)), vadd(o, v3(1.6f, 5, 1.6f)))) dessinerM(&C.fac[k].m, m4id());
