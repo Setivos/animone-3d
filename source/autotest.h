@@ -602,7 +602,7 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(OPT.mus == 4, "au doigt : les options : « < » baisse la musique"); capture("98k-tactile-options"); atlSuite(); } break;
     case 69: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = 0; optionsAppliquer(); attBalaye(1); }
         else if (AT.t > .25f) { verifier(UI_GRAND == 0, "au doigt : la taille « Normale » de l'interface reste quand on touche l'écran"); atlSuite(); } break;
-    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX - 1; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
+    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) != ATL.k2, "au doigt : Mon apparence : « > » change la coiffure"); capture("98l-tactile-apparence"); atlSuite(); } break;
     case 71: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) == ATL.k2, "au doigt : Mon apparence : « < » revient"); atlSuite(); } break;
