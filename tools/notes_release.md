@@ -1,4 +1,4 @@
-Prototype d'Animone en 3D complète.
+Animone en 3D complète. Les 461 Animones ont un nouveau modèle détaillé, avec le squelette qui va à leur corps.
 
 - **Switch** : copie `animone3d.nro` dans le dossier `/switch/` de la carte SD, puis lance-le depuis le Homebrew Menu (de préférence en maintenant R sur un jeu, pour avoir toute la mémoire).
 - **Android** : installe `animone3d.apk` sur le téléphone.

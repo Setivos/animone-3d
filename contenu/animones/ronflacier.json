@@ -58,671 +58,1509 @@
  "squelette": "bipede",
  "modele": [
   {
-   "forme": "sphere",
+   "forme": "tour",
    "pos": [
-    0.125,
-    0.205,
-    -0.18
+    0,
+    0.41,
+    0
    ],
    "taille": [
-    0.107,
-    0.107,
-    0.107
+    0.34,
+    0.31,
+    0.28
    ],
-   "couleur": "#8c96a9",
-   "os": "queue",
+   "couleur": "#7f8aa4",
+   "os": "corps",
+   "detail": "fin",
+   "profil": [
+    [
+     -1,
+     0.45
+    ],
+    [
+     -0.9,
+     0.72
+    ],
+    [
+     -0.68,
+     0.92
+    ],
+    [
+     -0.35,
+     1
+    ],
+    [
+     0,
+     0.97
+    ],
+    [
+     0.35,
+     0.86
+    ],
+    [
+     0.66,
+     0.66
+    ],
+    [
+     0.87,
+     0.4
+    ],
+    [
+     0.97,
+     0.18
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    0.34,
+    0.094
+   ],
+   "taille": [
+    0.282,
+    0.255,
+    0.19
+   ],
+   "couleur": "#a4aec6",
+   "rot": [
+    -4.4,
+    0.0,
+    0
+   ],
+   "os": "corps",
    "detail": "fin"
   },
   {
-   "forme": "sphere",
+   "forme": "tour",
    "pos": [
-    0.185,
-    0.321,
-    -0.293
+    0.171,
+    0.126,
+    0.02
    ],
    "taille": [
-    0.142,
-    0.142,
-    0.142
+    0.134,
+    0.064,
+    0.134
    ],
-   "couleur": "#8c96a9",
-   "os": "queue",
-   "detail": "fin"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.237,
-    0.481,
-    -0.391
+   "couleur": "#7f8aa4",
+   "rot": [
+    0.0,
+    0,
+    4.8
    ],
-   "taille": [
-    0.133,
-    0.133,
-    0.133
-   ],
-   "couleur": "#8c96a9",
-   "os": "queue",
-   "detail": "fin"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.273,
-    0.614,
-    -0.459
-   ],
-   "taille": [
-    0.08,
-    0.098,
-    0.08
-   ],
-   "couleur": "#e0e4ec",
-   "os": "queue"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.155,
-    0.067,
-    0.059
-   ],
-   "taille": [
-    0.107,
-    0.067,
-    0.116
-   ],
-   "couleur": "#868ea2",
    "miroir": true,
    "os": "jambe",
-   "detail": "fin"
+   "profil": [
+    [
+     -1,
+     0.821
+    ],
+    [
+     1,
+     1.0
+    ]
+   ]
   },
   {
    "forme": "sphere",
    "pos": [
-    0.0,
-    0.259,
-    0.0
+    0.177,
+    0.089,
+    0.04
    ],
    "taille": [
-    0.323,
-    0.213,
-    0.196
+    0.144,
+    0.089,
+    0.18
    ],
-   "couleur": "#8c96a9",
-   "detail": "fin"
+   "couleur": "#7f8aa4",
+   "miroir": true,
+   "os": "jambe"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.099,
+    0.043,
+    0.219
+   ],
+   "taille": [
+    0.026,
+    0.079,
+    0.026
+   ],
+   "couleur": "#dfe6f4",
+   "rot": [
+    78.0,
+    0,
+    135.0
+   ],
+   "miroir": true,
+   "os": "jambe",
+   "detail": "petit"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.177,
+    0.043,
+    0.241
+   ],
+   "taille": [
+    0.026,
+    0.079,
+    0.026
+   ],
+   "couleur": "#dfe6f4",
+   "rot": [
+    81.5,
+    0,
+    -180.0
+   ],
+   "miroir": true,
+   "os": "jambe",
+   "detail": "petit"
+  },
+  {
+   "forme": "cone",
+   "pos": [
+    0.255,
+    0.043,
+    0.219
+   ],
+   "taille": [
+    0.026,
+    0.079,
+    0.026
+   ],
+   "couleur": "#dfe6f4",
+   "rot": [
+    78.0,
+    0,
+    -135.0
+   ],
+   "miroir": true,
+   "os": "jambe",
+   "detail": "petit"
   },
   {
    "forme": "sphere",
    "pos": [
-    0.0,
-    0.685,
-    0.018
+    0,
+    0.897,
+    0.03
    ],
    "taille": [
-    0.329,
-    0.302,
-    0.284
+    0.3,
+    0.26,
+    0.26
    ],
-   "couleur": "#8c96a9",
+   "couleur": "#7f8aa4",
+   "os": "tete",
    "detail": "fin",
    "tete": true
   },
   {
-   "forme": "sphere",
+   "forme": "tour",
    "pos": [
-    0.29,
-    0.269,
-    0.039
+    0.302,
+    0.465,
+    0.101
    ],
    "taille": [
-    0.067,
-    0.098,
-    0.067
+    0.1,
+    0.108,
+    0.1
    ],
-   "couleur": "#8c96a9",
+   "couleur": "#7f8aa4",
    "rot": [
+    24.5,
     0,
-    0,
-    30
+    -149.5
    ],
+   "miroir": true,
+   "os": "bras",
+   "profil": [
+    [
+     -1,
+     1.0
+    ],
+    [
+     1,
+     0.857
+    ]
+   ],
+   "attache": true
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.252,
+    0.55,
+    0.056
+   ],
+   "taille": [
+    0.105,
+    0.105,
+    0.105
+   ],
+   "couleur": "#7f8aa4",
    "miroir": true,
    "os": "bras"
   },
   {
    "forme": "sphere",
    "pos": [
+    0.352,
+    0.38,
+    0.146
+   ],
+   "taille": [
+    0.106,
+    0.101,
+    0.106
+   ],
+   "couleur": "#7f8aa4",
+   "miroir": true,
+   "os": "bras"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.316,
+    0.354,
+    0.245
+   ],
+   "taille": [
+    0.007,
+    0.028,
+    0.005
+   ],
+   "couleur": "#61657e",
+   "rot": [
+    15.3,
+    -19.9,
+    0
+   ],
+   "miroir": true,
+   "os": "bras",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.387,
+    0.354,
+    0.245
+   ],
+   "taille": [
+    0.007,
+    0.028,
+    0.005
+   ],
+   "couleur": "#61657e",
+   "rot": [
+    15.3,
+    19.9,
+    0
+   ],
+   "miroir": true,
+   "os": "bras",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
     0.0,
-    0.355,
-    0.0
+    0.882,
+    0.12
    ],
    "taille": [
-    0.295,
-    0.009,
-    0.182
-   ],
-   "couleur": "#6a6a7f",
-   "os": "corps"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.0,
-    0.259,
-    0.0
-   ],
-   "taille": [
-    0.329,
-    0.009,
-    0.203
-   ],
-   "couleur": "#6a6a7f",
-   "os": "corps"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.0,
-    0.163,
-    0.0
-   ],
-   "taille": [
-    0.295,
-    0.009,
-    0.182
-   ],
-   "couleur": "#6a6a7f",
-   "os": "corps"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.172,
-    0.226,
-    0.173
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    8.5,
-    -20.8,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.095,
-    0.239,
-    0.196
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    4.7,
-    -10.5,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.063,
-    0.3,
-    0.198
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -10.0,
-    6.9,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.177,
-    0.216,
-    0.169
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    11.3,
-    21.8,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.24,
-    0.266,
-    0.142
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -2.1,
-    -32.8,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
     0.258,
-    0.265,
-    0.129
+    0.21,
+    0.177
    ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
+   "couleur": "#a4aec6",
    "rot": [
-    -2.0,
-    37.3,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.13,
-    0.199,
-    0.181
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    15.1,
-    -15.4,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.162,
-    0.4,
-    0.123
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -41.4,
-    26.7,
-    0.0
-   ],
-   "os": "corps",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
+    9.2,
     0.0,
-    0.821,
-    0.018
+    0
+   ],
+   "os": "tete",
+   "detail": "fin"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.125,
+    0.877,
+    0.264
    ],
    "taille": [
-    0.3,
-    0.009,
-    0.261
+    0.068,
+    0.03,
+    0.051
    ],
-   "couleur": "#6a6a7f",
+   "couleur": "#2a2038",
+   "rot": [
+    94.0,
+    21.7,
+    0
+   ],
+   "miroir": true,
    "os": "tete"
   },
   {
-   "forme": "sphere",
+   "forme": "cylindre",
    "pos": [
-    0.0,
-    0.685,
-    0.018
+    0.126,
+    0.875,
+    0.267
    ],
    "taille": [
-    0.336,
-    0.009,
-    0.291
+    0.058,
+    0.03,
+    0.045
    ],
-   "couleur": "#6a6a7f",
+   "couleur": "#ffffff",
+   "rot": [
+    94.0,
+    21.7,
+    0
+   ],
+   "miroir": true,
    "os": "tete"
   },
   {
-   "forme": "sphere",
+   "forme": "cylindre",
    "pos": [
-    0.0,
-    0.549,
-    0.018
+    0.122,
+    0.875,
+    0.271
    ],
    "taille": [
-    0.3,
-    0.009,
-    0.261
+    0.05,
+    0.03,
+    0.041
    ],
-   "couleur": "#6a6a7f",
+   "couleur": "#3c2d97",
+   "rot": [
+    94.0,
+    21.7,
+    0
+   ],
+   "miroir": true,
    "os": "tete"
   },
   {
-   "forme": "sphere",
+   "forme": "cylindre",
    "pos": [
-    0.065,
-    0.48,
-    0.23
+    0.123,
+    0.858,
+    0.273
    ],
    "taille": [
-    0.018,
-    0.018,
-    0.013
+    0.036,
+    0.03,
+    0.02
    ],
-   "couleur": "#e9ecf2",
+   "couleur": "#776bd6",
    "rot": [
-    40.0,
-    13.0,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.157,
-    0.767,
-    0.266
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -14.7,
-    -25.6,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.238,
-    0.811,
-    0.188
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -24.3,
-    46.5,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.178,
-    0.896,
-    0.168
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -43.0,
-    -41.7,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.185,
-    0.617,
-    0.255
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    12.5,
-    -30.5,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.094,
-    0.779,
-    0.285
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -16.8,
-    14.8,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    -0.148,
-    0.817,
-    0.251
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -24.3,
-    -25.6,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.211,
-    0.768,
-    0.233
-   ],
-   "taille": [
-    0.018,
-    0.018,
-    0.013
-   ],
-   "couleur": "#e9ecf2",
-   "rot": [
-    -15.4,
-    36.4,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.109,
-    0.642,
-    0.291
-   ],
-   "taille": [
-    0.041,
-    0.015,
-    0.009
-   ],
-   "couleur": "#4a3550",
-   "rot": [
-    -0.9,
-    18.2,
-    -28
+    94.0,
+    21.7,
+    0
    ],
    "miroir": true,
    "os": "tete",
+   "detail": "petit"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.125,
+    0.879,
+    0.277
+   ],
+   "taille": [
+    0.027,
+    0.03,
+    0.023
+   ],
+   "couleur": "#2a2038",
+   "rot": [
+    94.0,
+    21.7,
+    0
+   ],
+   "miroir": true,
+   "os": "tete",
+   "detail": "petit"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.141,
+    0.896,
+    0.275
+   ],
+   "taille": [
+    0.018,
+    0.03,
+    0.014
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    94.0,
+    21.7,
+    0
+   ],
+   "miroir": true,
+   "os": "tete",
+   "detail": "petit"
+  },
+  {
+   "forme": "cylindre",
+   "pos": [
+    0.111,
+    0.854,
+    0.284
+   ],
+   "taille": [
+    0.009,
+    0.03,
+    0.006
+   ],
+   "couleur": "#ffffff",
+   "rot": [
+    94.0,
+    21.7,
+    0
+   ],
+   "miroir": true,
+   "os": "tete",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.132,
+    0.928,
+    0.289
+   ],
+   "taille": [
+    0.057,
+    0.011,
+    0.014
+   ],
+   "couleur": "#4e4d64",
+   "rot": [
+    11.7,
+    18.8,
+    22
+   ],
+   "miroir": true,
+   "os": "tete",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    0.781,
+    0.275
+   ],
+   "taille": [
+    0.011,
+    0.013,
+    0.012
+   ],
+   "couleur": "#2a2038",
+   "rot": [
+    27.0,
+    0.0,
+    0
+   ],
+   "os": "tete",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.0,
+    0.776,
+    0.279
+   ],
+   "taille": [
+    0.006,
+    0.008,
+    0.012
+   ],
+   "couleur": "#f2788c",
+   "rot": [
+    27.4,
+    0.0,
+    0
+   ],
+   "os": "tete",
+   "detail": "petit"
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.217,
+    1.136,
+    0.105
+   ],
+   "taille": [
+    0.1,
+    0.14,
+    0.1
+   ],
+   "couleur": "#c4cee0",
+   "rot": [
+    2.2,
+    0,
+    -38.7
+   ],
+   "os": "tete",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.212,
+    1.114,
+    0.144
+   ],
+   "taille": [
+    0.05,
+    0.112,
+    0.062
+   ],
+   "couleur": "#dce2ec",
+   "rot": [
+    2.2,
+    0,
+    -38.7
+   ],
+   "os": "tete",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.217,
+    1.136,
+    0.105
+   ],
+   "taille": [
+    0.1,
+    0.14,
+    0.1
+   ],
+   "couleur": "#c4cee0",
+   "rot": [
+    2.2,
+    0,
+    38.7
+   ],
+   "os": "tete",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.188,
+    1.114,
+    0.144
+   ],
+   "taille": [
+    0.05,
+    0.112,
+    0.062
+   ],
+   "couleur": "#dce2ec",
+   "rot": [
+    2.2,
+    0,
+    38.7
+   ],
+   "os": "tete",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.0,
+    1.157,
+    0.16
+   ],
+   "taille": [
+    0.085,
+    0.16,
+    0.085
+   ],
+   "couleur": "#5fc8a4",
+   "os": "tete",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.01,
+    1.125,
+    0.194
+   ],
+   "taille": [
+    0.043,
+    0.128,
+    0.053
+   ],
+   "couleur": "#9fdec8",
+   "os": "tete",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.233,
+    0.694,
+    0.018
+   ],
+   "taille": [
+    0.065,
+    0.1,
+    0.065
+   ],
+   "couleur": "#77d0b2",
+   "rot": [
+    2.9,
+    0,
+    -28.2
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.231,
+    0.676,
+    0.043
+   ],
+   "taille": [
+    0.033,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ade3d1",
+   "rot": [
+    2.9,
+    0,
+    -28.2
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.233,
+    0.694,
+    0.018
+   ],
+   "taille": [
+    0.065,
+    0.1,
+    0.065
+   ],
+   "couleur": "#77d0b2",
+   "rot": [
+    2.9,
+    0,
+    28.2
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.215,
+    0.676,
+    0.043
+   ],
+   "taille": [
+    0.033,
+    0.08,
+    0.04
+   ],
+   "couleur": "#ade3d1",
+   "rot": [
+    2.9,
+    0,
+    28.2
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.198,
+    0.684,
+    -0.099
+   ],
+   "taille": [
+    0.065,
+    0.09,
+    0.065
+   ],
+   "couleur": "#5fc8a4",
+   "rot": [
+    -16.4,
+    0,
+    -24.8
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.198,
+    0.669,
+    -0.068
+   ],
+   "taille": [
+    0.033,
+    0.072,
+    0.04
+   ],
+   "couleur": "#9fdec8",
+   "rot": [
+    -16.4,
+    0,
+    -24.8
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.198,
+    0.684,
+    -0.099
+   ],
+   "taille": [
+    0.065,
+    0.09,
+    0.065
+   ],
+   "couleur": "#5fc8a4",
+   "rot": [
+    -16.4,
+    0,
+    24.8
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.183,
+    0.669,
+    -0.068
+   ],
+   "taille": [
+    0.033,
+    0.072,
+    0.04
+   ],
+   "couleur": "#9fdec8",
+   "rot": [
+    -16.4,
+    0,
+    24.8
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.216,
+    0.526,
+    -0.222
+   ],
+   "taille": [
+    0.065,
+    0.08,
+    0.065
+   ],
+   "couleur": "#77d0b2",
+   "rot": [
+    -43.1,
+    0,
+    -40.3
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.216,
+    0.517,
+    -0.185
+   ],
+   "taille": [
+    0.033,
+    0.064,
+    0.04
+   ],
+   "couleur": "#ade3d1",
+   "rot": [
+    -43.1,
+    0,
+    -40.3
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.216,
+    0.526,
+    -0.222
+   ],
+   "taille": [
+    0.065,
+    0.08,
+    0.065
+   ],
+   "couleur": "#77d0b2",
+   "rot": [
+    -43.1,
+    0,
+    40.3
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    -0.2,
+    0.517,
+    -0.185
+   ],
+   "taille": [
+    0.033,
+    0.064,
+    0.04
+   ],
+   "couleur": "#ade3d1",
+   "rot": [
+    -43.1,
+    0,
+    40.3
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.0,
+    0.758,
+    -0.144
+   ],
+   "taille": [
+    0.072,
+    0.115,
+    0.072
+   ],
+   "couleur": "#5fc8a4",
+   "rot": [
+    -23.9,
+    0,
+    -0.0
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.009,
+    0.737,
+    -0.106
+   ],
+   "taille": [
+    0.036,
+    0.092,
+    0.044
+   ],
+   "couleur": "#9fdec8",
+   "rot": [
+    -23.9,
+    0,
+    -0.0
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.0,
+    0.609,
+    -0.281
+   ],
+   "taille": [
+    0.072,
+    0.115,
+    0.072
+   ],
+   "couleur": "#5fc8a4",
+   "rot": [
+    -43.7,
+    0,
+    -0.0
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.009,
+    0.592,
+    -0.237
+   ],
+   "taille": [
+    0.036,
+    0.092,
+    0.044
+   ],
+   "couleur": "#9fdec8",
+   "rot": [
+    -43.7,
+    0,
+    -0.0
+   ],
+   "os": "corps",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.31,
+    0.62,
+    0
+   ],
+   "taille": [
+    0.13,
+    0.12,
+    0.13
+   ],
+   "couleur": "#a4aec6",
+   "miroir": true,
+   "os": "bras",
+   "detail": "fin"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.124,
+    0.628,
+    0.142
+   ],
+   "taille": [
+    0.022,
+    0.022,
+    0.022
+   ],
+   "couleur": "#dfe6f4",
+   "miroir": true,
+   "os": "corps",
    "detail": "petit"
   },
   {
    "forme": "sphere",
    "pos": [
     0.182,
-    0.642,
-    0.26
+    0.65,
+    0.0
    ],
    "taille": [
-    0.041,
-    0.015,
-    0.009
+    0.022,
+    0.022,
+    0.022
    ],
-   "couleur": "#4a3550",
+   "couleur": "#dfe6f4",
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.129,
+    0.611,
+    -0.158
+   ],
+   "taille": [
+    0.022,
+    0.022,
+    0.022
+   ],
+   "couleur": "#dfe6f4",
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.253,
+    0.254,
+    0.176
+   ],
+   "taille": [
+    0.022,
+    0.022,
+    0.022
+   ],
+   "couleur": "#dfe6f4",
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.253,
+    0.293,
+    -0.188
+   ],
+   "taille": [
+    0.022,
+    0.022,
+    0.022
+   ],
+   "couleur": "#dfe6f4",
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "sphere",
+   "pos": [
+    0.068,
+    0.422,
+    -0.266
+   ],
+   "taille": [
+    0.022,
+    0.022,
+    0.022
+   ],
+   "couleur": "#dfe6f4",
+   "miroir": true,
+   "os": "corps",
+   "detail": "petit"
+  },
+  {
+   "forme": "tour",
+   "pos": [
+    0.406,
+    0.52,
+    0.113
+   ],
+   "taille": [
+    0.045,
+    0.07,
+    0.045
+   ],
+   "couleur": "#5fc8a4",
    "rot": [
-    20.4,
-    23.0,
-    28
+    10.8,
+    0,
+    -73.3
    ],
    "miroir": true,
-   "os": "tete",
-   "detail": "petit"
+   "os": "bras",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
   },
   {
-   "forme": "sphere",
+   "forme": "tour",
    "pos": [
-    0.264,
-    0.557,
-    0.154
+    0.398,
+    0.516,
+    0.129
    ],
    "taille": [
-    0.058,
-    0.036,
-    0.011
+    0.022,
+    0.056,
+    0.028
    ],
-   "couleur": "#c687a0",
+   "couleur": "#9fdec8",
    "rot": [
-    25.2,
-    55.6,
-    0.0
+    10.8,
+    0,
+    -73.3
    ],
    "miroir": true,
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.0,
-    0.555,
-    0.285
-   ],
-   "taille": [
-    0.044,
-    0.054,
-    0.007
-   ],
-   "couleur": "#4a3550",
-   "rot": [
-    23.5,
-    0.0,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
-  },
-  {
-   "forme": "sphere",
-   "pos": [
-    0.0,
-    0.552,
-    0.291
-   ],
-   "taille": [
-    0.033,
-    0.042,
-    0.007
-   ],
-   "couleur": "#e8506a",
-   "rot": [
-    23.5,
-    0.0,
-    0.0
-   ],
-   "os": "tete",
-   "detail": "petit"
+   "os": "bras",
+   "detail": "petit",
+   "profil": [
+    [
+     -1,
+     0.62
+    ],
+    [
+     0.45,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ]
   }
  ],
- "genere": true
+ "recette": true
 }

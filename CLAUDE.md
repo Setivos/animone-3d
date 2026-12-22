@@ -23,6 +23,15 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `tools/icones.sh`. Le jeu lit un modèle à la demande : toujours passer par `espece(i)` (contenu.h), jamais `ESP[i].modele`.
 - Squelettes : un par famille (`squelette` dans la fiche), 12 animations partagées dans `contenu/squelettes3d/<famille>.glb`,
   reliées aux os par leur nom. La capture `12-animations` du scénario montre toutes les animations de tous les Animones.
+- Animones détaillés (demande de steve, 2026-12-22 : « un niveau de détail égal aux premiers », « bien choisir le squelette ») : une recette par
+  Animone dans `tools/recettes3d.py` (`@recette('<id>', '<squelette>')`, d'après son image d'Animone 2D), avec les morceaux de `tools/detail3d.py`
+  (`yeux`, `masque`, `oreille`, `aileplumes`, `flamme`, `cristal`…) ; elle passe avant `dessin3d.py`. `python3 tools/recettes3d.py <ids>`,
+  puis `gen_animone3d.py <ids>` et `tools/icones.sh`. Fiche : `"recette": true`.
+  Les 461 sont faits : `recettes3d_vallee.py` (n° 1-151) et `recettes3d_brumefer.py` (152-306) d'après l'image 2D, `recettes3d_archipel.py`, `recettes3d_iles.py`,
+  `recettes3d_cite.py` (307-461) d'après la « description » de la fiche (steve, 2026-12-22) ; corps et visages communs : classe `Bete` de `tools/corps3d.py`.
+  Squelettes (`FAMILLES` et `poseFamille` de gen_animone3d.py) : bipede, quadrupede, oiseau, dragon, griffon (quatre pattes et des ailes), slime, poisson, serpent, insecte (aussi araignées
+  et crabes), tentacules, fantome, roulant ; une nouvelle famille s'ajoute aussi à `MOD_FAMILLES` / `MOD_OS` (serveur3d.py) et `ST_FAM` (studio3d.js).
+  « attache » d'une forme = la charnière de son os. De loin (LOD), les petits détails disparaissent pour tenir les budgets.
 - Niveaux de détail : 3 maillages par `.glb` (extension `MSFT_lod`). Repli 2D : `contenu/animones2d/<id>.png`,
   refaites par `tools/icones.sh` après un changement de modèle. Les cartes sont découpées en blocs de 8 m (champ de vision).
 - Règles de calcul : `source/regles.h` est une **copie automatique** de celui d'Animone 2D (décision de steve) ;

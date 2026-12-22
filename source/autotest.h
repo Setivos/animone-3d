@@ -759,6 +759,26 @@ static int autotestMaj(float dt) {
         }
         verifier(tous, "chaque Animone a un squelette et les 12 animations");
         verifier(repos, "au repos, le squelette ne déforme pas le modèle");
+        {   /* les squelettes ajoutés pour les Animones détaillés (tools/recettes3d.py) : chacun a ses os et sa façon de bouger */
+            static const struct { const char *id, *fam, *os; } FA[9] = {{"dragonarc", "dragon", "aile.g"}, {"gouttox", "slime", "pied.g"}, {"koinou", "poisson", "queue2"},
+                {"lampreviathan", "serpent", "anneau.3"}, {"araignette", "insecte", "patte.4.d"}, {"pieuvrette", "tentacules", "tentacule.8"}, {"fumichon", "fantome", "satellite"}, {"boulonnet", "roulant", "roue.ar.g"}, {"griffonroi", "griffon", "aile.g"}};
+            int fam = 1, bouge = 1, mou = 0;
+            for (int i = 0; i < 9; i++) {
+                int e = espIdx(FA[i].id); if (e < 0) { fam = 0; continue; }
+                Modele *m = &espece(e)->modele; int o = osIdx(m, FA[i].os), c = osIdx(m, "corps");
+                if (strcmp(m->famille, FA[i].fam) || o < 0 || c < 0) { SDL_Log("[test] %s : squelette « %s », os %s : %d", FA[i].id, m->famille, FA[i].os, o); fam = 0; continue; }
+                float ecart = 0; Pose p, r; poseRepos(m, &r);
+                for (int k = 0; k < 8; k++) {
+                    animPose(m, modeleAnimIdx(m, "marche"), k * 0.1f, &p);
+                    for (int q = 0; q < 4; q++) ecart = fmaxf(ecart, fabsf(p.q[o][q] - r.q[o][q]));
+                    if (!strcmp(m->famille, "slime")) { ecart = fmaxf(ecart, fabsf(p.s[c].y - 1)); if (p.s[c].y < 0.95f && p.s[c].x > 1.02f) mou = 1; }
+                }
+                if (ecart < 0.02f) { SDL_Log("[test] %s : %s ne bouge pas en marchant", FA[i].id, FA[i].os); bouge = 0; }
+                if (e >= 10) especeOublier(&ESP[e]);
+            }
+            verifier(fam, "les 9 squelettes ajoutés : dragon, griffon, slime, poisson, serpent, insecte, tentacules, fantome, roulant");
+            verifier(bouge && mou, "chacun bouge à sa façon en marchant, et le slime s'écrase");
+        }
         verifier(joie, "saut de joie : l'Animone est en l'air");
         verifier(ko, "K.O. : l'Animone est couché");
         verifier(boucle, "l'attente boucle sans à-coup");

@@ -24,7 +24,10 @@ viennent de son contenu, passés en 3D.
   l'atelier d'Animone 2D (mêmes places, tailles et couleurs : grosse tête, grandes oreilles, queue, ailes ; corps en goutte
   ou en poire qui suit le contour 2D), avec les touches des modèles faits à la main : yeux à reflets, joues roses, museau
   et truffe, petits bras. Visage, taches et motifs sont posés sur la surface. Les 41 Animones dessinés à la main en 2D
-  (sans « dessin ») ont une recette relevée sur leur image (`RELEVES`, avec bec et pinces en plus). Chacun a un squelette (bipède, quadrupède ou oiseau), 3 niveaux de détail et une image 2D.
+  (sans « dessin ») ont une recette relevée sur leur image (`RELEVES`, avec bec et pinces en plus). Chacun a un squelette, 3 niveaux de détail et une image 2D.
+  **Animones détaillés** (les 461) : chacun est refait avec sa propre recette (`tools/recettes3d.py` et `recettes3d_*.py`, corps communs dans
+  `tools/corps3d.py`, morceaux dans `tools/detail3d.py`) et le squelette qui va à son corps : d'après leur image d'Animone 2D dans la Vallée et
+  à Brumefer, d'après leur texte de présentation dans l'Archipel.
   Les modèles ne sont lus qu'au moment où ils servent (24 au plus en mémoire). On les rencontre dans toute la Vallée.
 - **Animones en liberté** : à Bourg-Trèfle, les 10 se promènent, s'arrêtent et repartent (« promeneurs » dans la carte) ;
   ailleurs, quelques-uns des Animones qu'on y rencontre.
@@ -147,8 +150,8 @@ loin au-delà de 14 m). Pas encore : textures.
 
 ### Squelettes et animations
 
-Comme le prévoit le cahier des charges, il y a **un squelette par famille de corps** (pour l'instant `bipede`,
-`quadrupede`, `oiseau` : 8 os chacun) et ses **12 animations** sont partagées par tous les Animones de la famille :
+Comme le prévoit le cahier des charges, il y a **un squelette par famille de corps** (`bipede`, `quadrupede`,
+`oiseau`, `dragon`, `griffon` (quatre pattes et des ailes), `slime`, `poisson`, `serpent`, `insecte` — aussi araignées et crabes —, `tentacules`, `fantome`, `roulant` : 7 à 18 os) et ses **12 animations** sont partagées par tous les Animones de la famille :
 `attente`, `marche`, `course`, `saut-de-joie`, `attaque-physique`, `attaque-distance`, `attaque-statut`, `coup-recu`,
 `ko`, `entree-combat`, `sortie-bulle`, `calin`. Elles sont rangées dans `contenu/squelettes3d/<famille>.glb` et reliées
 aux os de chaque Animone par leur nom (`racine`, `corps`, `tete`, `bras.g`, `jambe.d`, `patte.av.g`, `aile.d`, `queue`…).
@@ -162,6 +165,7 @@ celui qu'on regarde saute de joie. Le passage d'une animation à l'autre se fait
 ```bash
 python3 tools/gen_animone3d.py           # réécrit tous les .glb et les squelettes animés
 python3 tools/gen_animone3d.py braisou   # un seul
+python3 tools/recettes3d.py pyrenard     # d'abord refaire la fiche d'un Animone détaillé depuis sa recette
 ```
 
 Dans `contenu/animones/<id>.json`, `modele` est une liste de formes : `sphere`, `cone`, `cylindre` ou `boite`, avec

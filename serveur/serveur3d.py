@@ -656,8 +656,9 @@ def publication_vue():
 # gen_animone3d.py (copié à côté de ce serveur par la CI) ; l'image de repli 2D vient de l'aperçu de la page.
 # Comme tout fichier changé sur le NAS, une nouvelle Release ne l'écrase pas (« remettre comme dans la Release » : onglet Contenu).
 MOD_FORMES = ('sphere', 'cone', 'cylindre', 'boite', 'tour', 'prisme')
-MOD_OS = ('corps', 'tete', 'bras', 'jambe', 'patte', 'aile', 'queue')
-MOD_FAMILLES = ('bipede', 'quadrupede', 'oiseau')
+MOD_OS = ('corps', 'tete', 'bras', 'jambe', 'patte', 'aile', 'queue', 'pied', 'nageoire', 'queue2', 'antenne', 'satellite',
+          'patte.av', 'patte.ar', 'patte.1', 'patte.2', 'patte.3', 'patte.4', 'anneau.1', 'anneau.2', 'anneau.3', 'roue.av', 'roue.ar') + tuple('tentacule.%d' % k for k in range(1, 9))
+MOD_FAMILLES = ('bipede', 'quadrupede', 'oiseau', 'dragon', 'griffon', 'slime', 'poisson', 'serpent', 'insecte', 'tentacules', 'fantome', 'roulant')   # FAMILLES de gen_animone3d.py
 _gen_mod = None
 
 
@@ -763,7 +764,7 @@ def modele_propre(m):
             o['os'] = s['os']
         if s.get('detail') in ('fin', 'petit'):
             o['detail'] = s['detail']
-        for k in ('miroir', 'lumineux', 'tete'):
+        for k in ('miroir', 'lumineux', 'tete', 'attache'):
             if s.get(k):
                 o[k] = True
         if f == 'tour':
