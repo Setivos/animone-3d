@@ -460,7 +460,7 @@ def boulonnet(m):
 
 
 # ================================================================ tous les autres, région par région
-import recettes3d_vallee, recettes3d_brumefer, recettes3d_archipel   # noqa: E402,F401
+import recettes3d_vallee, recettes3d_brumefer, recettes3d_archipel, recettes3d_iles, recettes3d_cite   # noqa: E402,F401
 
 
 def modele(id_):
