@@ -51,6 +51,8 @@
 #include "carte2d.h"       /* l'écran de la carte du monde d'Animone 2D */
 #include "garde_robe.h"    /* Mon apparence : la garde-robe du héros (apparence.h) */
 #include "tenues.h"        /* les tenues de saison dans les boutiques */
+#include "apercu3d.h"      /* l'Animopédia en 3D : l'Animone tourne, toutes ses animations */
+#include "fluidite.h"      /* Options : le test de fluidité (les modèles trop lourds pour la console) */
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
 #include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */
 #include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */
