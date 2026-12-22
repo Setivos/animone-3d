@@ -57,6 +57,11 @@ static int apercuNbAnims(void) { int n = espece(APE.esp)->modele.nanims; return 
 static const char *apercuAnimNom(const char *id) {
     static const char *N[][2] = {{"attente", "Au repos"}, {"marche", "Marche"}, {"course", "Course"}, {"saut-de-joie", "Saut de joie"},
         {"attaque-physique", "Attaque de près"}, {"attaque-distance", "Attaque à distance"}, {"attaque-statut", "Attaque de soutien"}, {"coup-recu", "Coup reçu"},
+        {"attaque-morsure", "Morsure"}, {"attaque-griffe", "Coup de griffe"}, {"attaque-rafale", "Rafale de coups"}, {"attaque-poing", "Coup de poing"},
+        {"attaque-charge", "Charge"}, {"attaque-bond", "Bond"}, {"attaque-roulade", "Roulade"}, {"attaque-queue", "Coup de queue"},
+        {"attaque-pique", "Piqué"}, {"attaque-souffle", "Souffle"}, {"attaque-lancer", "Lancer"}, {"attaque-sol", "Frapper le sol"},
+        {"attaque-toupie", "Toupie"}, {"attaque-canalise", "Grande attaque"}, {"statut-gonfle", "Se gonfler"}, {"statut-charme", "Charme"},
+        {"statut-danse", "Danse"}, {"statut-calme", "Se calmer"}, {"statut-menace", "Menace"}, {"coup-fort", "Gros coup reçu"},
         {"ko", "K.O."}, {"entree-combat", "Entrée en combat"}, {"sortie-bulle", "Sortie de Bulle"}, {"calin", "Câlin"}};
     for (size_t i = 0; i < sizeof N / sizeof N[0]; i++) if (!strcmp(N[i][0], id)) return N[i][1];
     return id;                                /* une animation ajoutée dans Blender : son nom */

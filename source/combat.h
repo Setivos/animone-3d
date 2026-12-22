@@ -1,5 +1,6 @@
 /* combat.h — les combats contre un Animone sauvage ou un dresseur, en 3D : attaques, Bulle (capture), changer d'Animone, fuir */
 #pragma once
+#include "attaques3d.h"    /* le geste et l'effet de chaque attaque */
 
 enum { B_INTRO, B_MENU, B_ATTAQUES, B_EQUIPE, B_SUITE, B_FIN, B_OUBLIER, B_ATTENTE, B_DUO, B_RENFORT, B_SAC, B_SACQUI };   /* B_SAC : le sac (Bulles, soins) ; B_SACQUI : sur quel Animone */   /* B_DUO : le joueur 2 choisit ; B_RENFORT : quel ami appeler (multi.h) */   /* B_ATTENTE : le coup de l'autre joueur (en ligne) */
 enum { EV_MSG, EV_ATT, EV_PV, EV_KO, EV_BULLE, EV_SECOUE, EV_PRIS, EV_RATE, EV_CHANGE, EV_FIN, EV_CHOISIR, EV_COUP, EV_ETAT, EV_ENVOI, EV_INTIM, EV_APPREND,
@@ -16,6 +17,7 @@ static struct {
     Lecteur lect[3];                       /* les animations des Animones */
     Mesh arene; Mesh bulle;
     char attFx[20]; int attPuis;                        /* l'effet visuel de l'attaque en cours (effets.h) */
+    int attAtt, attGeste; float attD;      /* l'attaque montrée (−1 : un effet simple, attFx), le geste du lanceur (attaques3d.h), sa durée */
     float tremble;                         /* l'écran qui tremble (un coup fort) */
     struct { int val, cote; float t; } nums[6];   /* les chiffres de dégâts qui montent */
     float rateT;                           /* l'éclat de la Bulle qui s'ouvre */
@@ -36,6 +38,7 @@ static struct {
     int tours; char sacObj[32]; int sacQui; V3 bulleCoul;   /* les tours joués (Bulle Rapide) ; l'objet de soin choisi et pour qui ; la couleur de la Bulle lancée */
     int rf, rfT;                           /* le renfort d'un ami (multi.h) : son Animone (côté 2) aide rfT tours sans être visé */
 } B;
+#define ATT_U (B.attT > 0 ? 1 - B.attT / B.attD : 1)      /* où en est l'attaque montrée (0 à 1 ; le coup porte à .5) */
 static int brillantsIci(void); static int legFuite(void); static void legDebut(void);   /* vivant.h */
 #define ADV(c) ((c) == 1 ? B.cible : 1)     /* la cible de ce côté (sans allié : 0 et 1 face à face) */
 /* le combat contre un autre joueur (en_ligne.h) */
@@ -203,7 +206,7 @@ static void combatDemarrer(int esp, int niv) {
     B.moi = premierDebout(); if (B.moi < 0) B.moi = 0;
     B.etat = B_INTRO; B.sel = 0; B.t = 0; B.intro = 0; B.koT[0] = B.koT[1] = B.koT[2] = 0; B.coop = 0; B.cible = 0; B.attCible = 0; memset(B.horsJeu, 0, sizeof B.horsJeu); B.bulleVisible = 0; B.pris = 0; B.issue = 0; B.attT = 0;
     memset(B.mods, 0, sizeof B.mods); B.tours = 0; B.sacObj[0] = 0; B.dresseur = 0; B.geant = 0; B.eveilFait = B.eveilT = B.conf = B.soinFait = B.gardien = B.leg = 0; B.style = SY_NORMAL; B.nadv = B.iadv = 0; B.apres = NULL; B.pvp = 0; B.duo = B.duoVu = B.rf = B.rfT = 0; B.duoPart[0] = 0; B.foeDouble = B.duoEquipe = 0;
-    B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
+    B.lect[0] = lecteurNeuf(); B.lect[1] = lecteurNeuf(); B.lect[2] = lecteurNeuf(); B.coupJoue = 0; B.attT = 0; B.attD = .9f; B.attAtt = -1; B.attGeste = -1; B.tremble = 0; B.rateT = 0; memset(B.nums, 0, sizeof B.nums);
     lecteurRelancer(&B.lect[0], bModele(0), "sortie-bulle"); lecteurRelancer(&B.lect[1], bModele(1), "entree-combat");
     B.pvAff[0] = B.pvCible[0] = (float)bMon(0)->pv; B.pvAff[1] = B.pvCible[1] = (float)B.sauvage.pv;
     P.vus[esp] = 1; P.combats++;
@@ -711,9 +714,16 @@ static void combatMaj(float dt) {
     for (int k = 0; k < 3; k++) B.pvAff[k] += (B.pvCible[k] - B.pvAff[k]) * clampf(dt * 4, 0, 1);
     if (B.attT > 0) B.attT -= dt;
     /* les animations : celle du coup reçu au milieu de l'attaque ; « attente » quand une animation est finie */
-    if (B.attT > 0 && 1 - B.attT / 0.9f >= 0.5f && !B.coupJoue && B.attPuis > 0) { B.coupJoue = 1; { int c = B.attCote == 1 ? B.attCible : 1; lecteurRelancer(&B.lect[c], bModele(c), "coup-recu"); } }
+    if (B.attT > 0 && ATT_U >= 0.5f && !B.coupJoue && B.attPuis > 0) {
+        B.coupJoue = 1; int c = B.attCote == 1 ? B.attCible : 1, fort = B.attPuis >= 85 && modeleAnimIdx(bModele(c), "coup-fort") >= 0;
+        lecteurRelancer(&B.lect[c], bModele(c), fort ? "coup-fort" : "coup-recu");
+        const RecetteFx *re = recettePour(B.attAtt); int lourd = re && (re->impact == IM_EXPLOSION || re->impact == IM_ECRASE || re->impact == IM_ONDES || re->impact == IM_MARTEAU || re->impact == IM_VOLCAN || re->impact == IM_FOUDRE);
+        if (fort || lourd) B.tremble = fmaxf(B.tremble, .12f + B.attPuis * .0014f);          /* l'écran tremble avec la grosse attaque */
+    }
     for (int k = 0; k < (B.coop || B.rf ? 3 : 2); k++) {
         lecteurAvancer(&B.lect[k], dt);
+        if (B.attT > 0 && k == B.attCote && B.attGeste >= 0 && B.lect[k].anim >= 0 && !strcmp(lecteurNom(&B.lect[k], bModele(k)), GESTES3D[B.attGeste].anim))
+            B.lect[k].t = ATT_U * bModele(k)->anims[B.lect[k].anim].duree;                  /* le geste est calé sur l'effet */
         if (lecteurFini(&B.lect[k], bModele(k)) && strcmp(lecteurNom(&B.lect[k], bModele(k)), "ko")) lecteurJouer(&B.lect[k], bModele(k), "attente");
     }
     if (B.etat == B_INTRO || B.etat == B_SUITE) {
@@ -723,7 +733,7 @@ static void combatMaj(float dt) {
             return;
         }
         Ev *e = &B.ev[B.iev]; B.tev += dt;
-        float duree = e->type == EV_MSG ? MSG_DUREE : e->type == EV_ATT ? 0.9f : e->type == EV_COUP || e->type == EV_ETAT ? 0 : e->type == EV_PV ? 0.5f : e->type == EV_KO ? 0.7f :
+        float duree = e->type == EV_MSG ? MSG_DUREE : e->type == EV_ATT ? (B.tev < dt * 1.5f ? 9 : B.attD) : e->type == EV_COUP || e->type == EV_ETAT ? 0 : e->type == EV_PV ? 0.5f : e->type == EV_KO ? 0.7f :
                       e->type == EV_BULLE ? 0.9f : e->type == EV_SECOUE ? 0.7f : e->type == EV_PRIS || e->type == EV_RATE ? 0.5f : e->type == EV_ENVOI ? 0.6f : 0;
         if (B.tev < dt * 1.5f) {   /* le début de l'événement */
             combatSon(e);             /* les bruitages d'Animone 2D (sons3d.h) */
@@ -733,8 +743,10 @@ static void combatMaj(float dt) {
                                        memset(B.mods[2], 0, sizeof B.mods[2]); B.koT[2] = 0; lecteurRelancer(&B.lect[2], bModele(2), "sortie-bulle"); }
             if (e->type == EV_ATT) {
                 if (e->cote != 1) B.attCible = 1;
-                B.attCote = e->cote; B.attType = e->val; B.attT = 0.9f; B.coupJoue = 0;
-                int a = attIdx(e->txt); lecteurRelancer(&B.lect[e->cote], bModele(e->cote), a >= 0 ? animAttaque(&ATT[a]) : "attaque-physique");
+                B.attCote = e->cote; B.attType = e->val; B.coupJoue = 0;
+                int a = attIdx(e->txt); Modele *mo = bModele(e->cote);
+                B.attAtt = a; B.attGeste = gesteAttaque(a, mo->famille); B.attT = B.attD = GESTES3D[B.attGeste].duree;
+                lecteurRelancer(&B.lect[e->cote], mo, modeleAnimIdx(mo, GESTES3D[B.attGeste].anim) >= 0 ? GESTES3D[B.attGeste].anim : a >= 0 ? animAttaque(&ATT[a]) : "attaque-physique");
                 snprintf(B.attFx, sizeof B.attFx, "%s", a >= 0 ? effetPour(&ATT[a]) : "coup"); B.attPuis = a >= 0 ? ATT[a].puissance : 0;
             }
             if (e->type == EV_PV) {      /* un chiffre qui monte : les dégâts (rouge) ou les PV rendus (vert) */
@@ -884,7 +896,7 @@ static Modele *bModele(int cote) { return &espece(bMon(cote)->esp)->modele; }
 static V3 bPos(int cote) { return cote == 1 ? v3(1.5f, 0, -1.4f) : !B.coop && !B.rf ? v3(-1.4f, 0, 1.3f) : cote ? v3(-.3f, 0, 2.0f) : v3(-2.2f, 0, .6f); }
 static int bVise(int cote) { return cote == 1 ? B.attCible : 1; }    /* qui reçoit l'attaque montrée */
 static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
-    Mon *m = bMon(cote); Espece *e = espece(m->esp); int anime = e->modele.peau;
+    Mon *m = bMon(cote); Espece *e = espece(m->esp); int anime = e->modele.peau; V3 teinteCoup = v3(1, 1, 1);
     float s = k * e->echelle, saut = 0, flash = 0;
     if (B.etat == B_INTRO && cote == 1) s *= clampf(B.intro * 2.5f, 0, 1);
     if (B.koT[cote] > 0) { B.koT[cote] += 1.f / 60; s *= clampf(1 - (B.koT[cote] - (anime ? 1.1f : 0)) * 1.6f, 0, 1); }   /* avec squelette : il tombe d'abord */
@@ -895,13 +907,19 @@ static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
     if (s <= 0.001f) return;
     V3 p = pos;
     if (B.attT > 0) {
-        float u = 1 - B.attT / 0.9f;
-        if (B.attCote == cote && u > 0.15f && u < 0.55f && !anime) { float l = sinf((u - .15f) / .4f * PI); p = vlerp(pos, bPos(bVise(cote)), l * 0.35f); saut = l * 0.25f; }
-        if (bVise(B.attCote) == cote && B.attPuis > 0 && u > 0.5f && u < 0.95f) { flash = ((int)(u * 30)) & 1; p.x += sinf(u * 70) * 0.06f; }
+        float u = ATT_U; const RecetteFx *re = recettePour(B.attAtt);
+        if (B.attCote == cote) p = gesteChemin(B.attGeste, u, pos, bPos(bVise(cote)));      /* il court, saute ou plonge vers sa cible, et revient */
+        if (B.attCote == cote && GESTES3D[B.attGeste < 0 ? 0 : B.attGeste].chemin == GC_PLACE && u > 0.15f && u < 0.55f && !anime) saut = sinf((u - .15f) / .4f * PI) * 0.25f;
+        if (bVise(B.attCote) == cote && cote != B.attCote && B.attPuis > 0 && u > 0.5f && u < 0.95f) {
+            V3 d = vnorm(vsub(pos, bPos(B.attCote))); float recul = (.06f + B.attPuis * .0028f) * bosse(fenetre(u, .5f, .95f)); p = vadd(p, vmul(d, recul));    /* repoussé, plus loin si le coup est fort */
+            flash = ((int)(u * 30)) & 1;
+            int im = re ? re->impact : IM_RIEN; float vif = im == IM_ELECTRIQUE || im == IM_FOUDRE ? .09f : im == IM_GLACON || im == IM_CRISTAUX ? .015f : .05f; p.x += sinf(u * (vif > .06f ? 160 : 70)) * vif;    /* électrisé, gelé… */
+            if (re) teinteCoup = re->c1;
+        }
     }
     if (!anime) p.y += saut + sinf(TEMPS * 2.4f + cote) * 0.02f;
     float r = flash ? 3 : 1 + aspire * 4, respire = anime ? 1 : 1 + sinf(TEMPS * 2.4f + cote) * 0.02f;
-    float g = r, bl = r; if (!flash) monTeinteRGB(m, &r, &g, &bl);     /* un brillant : doré ; une couleur de l'élevage (couleurs.h) */
+    float g = r, bl = r; if (flash) { r *= .35f + .65f * teinteCoup.x; g *= .35f + .65f * teinteCoup.y; bl *= .35f + .65f * teinteCoup.z; } else monTeinteRGB(m, &r, &g, &bl);     /* un brillant : doré ; une couleur de l'élevage (couleurs.h) */
     dessinerVariante(e, m->variante, m4mul(m4trans(p), m4mul(m4rotY(angle), m4echelle(v3(s, s * respire, s)))), &B.lect[cote], 0, r, g, bl, 1);
     if (m->brillant && m->pv > 0) {     /* et des étincelles autour */
         glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE); glDepthMask(GL_FALSE);
@@ -909,17 +927,32 @@ static void dessinerAnimone(int cote, V3 pos, float angle, float k) {
             fx(FXM_ETOILE, vadd(p, v3(sinf(ph) * .55f * s, (.3f + .5f * fmodf(ph * .3f, 1)) * s, cosf(ph) * .4f * s)), vk(.06f), ph, ph * .7f, v3(1.7f, 1.5f, .7f), al); }
         glDepthMask(GL_TRUE); glDisable(GL_BLEND);
     }
-    dessinerOmbre(v3(pos.x, 0, pos.z), 0.55f * s);
+    dessinerOmbre(v3(p.x, 0, p.z), 0.55f * s * clampf(1 - (p.y - pos.y) * .3f, .3f, 1));
     if (m->pv > 0) etatDessiner(m->etat, vadd(p, v3(0, 1.1f * s, 0)), TEMPS + cote);
 }
 static void combatDessiner3D(void) {
-    Ambiance a = C.amb;
+    Ambiance a = C.amb; const RecetteFx *re = B.attT > 0 ? recettePour(B.attAtt) : NULL; float au = ATT_U;
+    if (re) {      /* la scène s'assombrit un peu pendant l'attaque (beaucoup pour les plus fortes) : les lumières ressortent */
+        float k = 1 - (B.attPuis >= 90 ? .55f : B.attPuis >= 60 ? .44f : .36f) * gPas(au, 0, .22f) * (1 - gPas(au, .78f, 1));
+        a.ciel = vmul(a.ciel, k); a.cielHaut = vmul(a.cielHaut, k); a.soleilC = vmul(a.soleilC, k); a.sol = vmul(a.sol, k); a.brume = vmul(a.brume, k);
+    }
     ciel(a.cielHaut, a.ciel); etoiles(nuitFacteur());
     V3 moi = bPos(0), lui = bPos(1);
     float sw = sinf(B.t * 0.35f) * 0.6f, intro = clampf(1 - B.intro / 1.2f, 0, 1);
     V3 oeil = v3(-3.9f + sw, 2.3f + intro * 3, 5.6f + intro * 2), cible = v3(0.2f, 0.55f, -0.3f);
     if (B.tremble > 0) { float k = B.tremble * .35f; V3 d = v3(sinf(B.t * 90) * k, cosf(B.t * 70) * k * .6f, 0); oeil = vadd(oeil, d); cible = vadd(cible, d); }   /* l'écran tremble */
-    if (B.attT > 0) { float u = sinf((1 - B.attT / 0.9f) * PI); V3 vise = bPos(bVise(B.attCote)); cible = vlerp(cible, vadd(vise, v3(0, .5f, 0)), u * 0.25f); }
+    if (B.attT > 0) {
+        float u = sinf(au * PI); V3 vise = bPos(re && re->sursoi ? B.attCote : bVise(B.attCote)); cible = vlerp(cible, vadd(vise, v3(0, .5f, 0)), u * 0.25f);
+        if (re) {      /* la caméra tourne sur le côté : on voit le lanceur et sa cible face à face (de près : tout à fait ; de loin : un peu) */
+            int pres = B.attGeste >= 0 && GESTES3D[B.attGeste].chemin != GC_PLACE; int haut = pres && GESTES3D[B.attGeste].chemin >= GC_BOND; float w = gPas(au, haut ? .34f : .08f, haut ? .48f : .36f) * (1 - gPas(au, .74f, 1)) * (re->sursoi || re->vol == VO_RIEN ? 0 : pres ? 1 : .5f);
+            V3 v = bPos(bVise(B.attCote)), o = B.attCote == 1 ? v3(1.3f, 1.8f, 5.3f) : v3(1.5f, 1.75f, 3.5f), c = vadd(vlerp(v, bPos(B.attCote), pres ? .22f : .4f), v3(.3f, .5f, 0));
+            oeil = vlerp(oeil, o, w); cible = vlerp(cible, c, w);
+        }
+        if (re && B.attPuis >= 90 && GESTES3D[B.attGeste].chemin == GC_PLACE) {      /* les plus fortes : la caméra se rapproche du lanceur, puis recule d'un coup à l'impact */
+            float z = gPas(au, .03f, .34f) * (1 - gPas(au, .36f, .47f)); V3 l = vadd(bPos(B.attCote), v3(0, .7f, 0)); cible = vlerp(cible, l, z * .45f); oeil = vlerp(oeil, l, z * .26f); oeil.y -= z * .35f;
+            oeil = vadd(oeil, vmul(vsub(oeil, cible), .12f * gPas(au, .42f, .52f) * (1 - gPas(au, .8f, 1))));
+        }
+    }
     M4 proj = m4persp(45 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), vue = m4regard(oeil, cible, v3(0, 1, 0));
     lampePoser(v3(0, 2.2f, .6f));                  /* dans une grotte, il éclaire aussi le combat */
     scene3D(vue, proj, oeil, &a);
@@ -930,9 +963,10 @@ static void combatDessiner3D(void) {
     dessinerMeteo();      /* la pluie ou la neige tombent aussi pendant le combat */
     /* l'attaque : son effet (effets.h), de l'un vers l'autre ou sur soi */
     if (B.attT > 0) {
-        float u = 1 - B.attT / 0.9f; V3 de = vadd(bPos(B.attCote), v3(0, .6f, 0)), vers = vadd(bPos(bVise(B.attCote)), v3(0, .6f, 0));
+        float u = au; V3 de = vadd(bPos(B.attCote), v3(0, .6f, 0)), vers = vadd(bPos(bVise(B.attCote)), v3(0, .6f, 0));
         V3 col = B.attType >= 0 ? TYPES[B.attType].couleur : v3(1, 1, 1);
-        effetDessiner(B.attFx, u, de, effetSurSoi(B.attFx) ? de : vers, col);
+        if (re) attaqueDessiner(re, B.attGeste, u, de, re->sursoi ? de : vers);
+        else effetDessiner(B.attFx, u, de, effetSurSoi(B.attFx) ? de : vers, col);
     }
     /* la capture : un fil de lumière de l'Animone vers la Bulle ; l'éclat quand il en ressort */
     if (B.bulleVisible && B.bulleT > .5f && B.bulleT < .9f) {

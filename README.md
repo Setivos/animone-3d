@@ -52,7 +52,7 @@ viennent de son contenu, passés en 3D.
 - **Sac en combat** : le bouton « Sac » (Attaque, Sac, Équipe, Fuite) ouvre deux poches, **Bulles** et **Soins** (L / R). Chaque sorte de Bulle d'Animone 2D
   a sa force (Super, Hyper, d'un type, de nuit, sous la pluie, au premier tour…, « Efficace ! » à l'écran) ; un soin ou un rappel se donne à n'importe quel
   Animone de l'équipe, puis l'adversaire joue. Un objet qui ne servirait à rien est gardé. Contre un dresseur : les soins seulement (captures `88` à `90`).
-- **Rencontres** dans les hautes herbes, **combats** en 3D : les 150 attaques d'Animone avec leurs **21 effets** en 3D
+- **Rencontres** dans les hautes herbes, **combats** en 3D : les 150 attaques d'Animone ont **chacune leur effet et leur geste** en 3D (l'Animone court, bondit, plonge, mord, griffe, souffle… selon son corps ; la caméra tourne autour, `contenu/effets3d.json`), et **21 effets simples** pour les attaques créées dans l'atelier
   (flammes, vague, éclair, feuilles, rayon, explosion…), efficacité des types, priorité, forces qui montent ou baissent,
   soin, drain, **états** (poison, sommeil, paralysie, brûlure, gel, confusion) montrés sur l'Animone et dans sa fiche,
   chiffres de dégâts, écran qui tremble sur un coup fort. L'**arène** est tirée du lieu (prairie, forêt, grotte, neige,
@@ -227,7 +227,7 @@ lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), e
 (un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 65 cartes, vérifie que chaque passage
 mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
 prend les captures `15-desert` à `21-arene`, puis entre chez Mamie Rose par la porte et ressort.
-`24-animones-generes` montre 32 des modèles générés. Le combat : `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
+`24-animones-generes` montre 32 des modèles générés. Le combat : `88-…` montre huit des 150 attaques, `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
 
 ### Dresseurs, arènes, histoire et quêtes
 

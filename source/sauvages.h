@@ -8,7 +8,7 @@
      - nuit  : les fantômes ne sortent que la nuit (et dans le noir des grottes).
    Le toucher lance le combat ; il est comme on le voyait : niveau, brillant, couleur, variante rare. Quand on approche, il nous voit
    (« ! ») : le timide détale (en courant on le rattrape), le curieux nous regarde. De dos, on s'approche bien plus près.
-   Dort pendant les scénarios de test, sauf SVG.force (étape 88). */
+   Dort pendant les scénarios de test, sauf SVG.force (étape 89). */
 #pragma once
 #define MAX_SAUV 7
 enum { HAB_SOL, HAB_EAU, HAB_ARBRE, HAB_NUIT };
