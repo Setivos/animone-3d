@@ -317,6 +317,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   sol, eau, arbre, nuit, gardé par modeles.py), arbres = `C.cime` (hauteur vraie du décor), « ! » puis fuite (`SV_*`), toucher = combat (`sauvageAttaquer`, `sauvageRarete` : le même brillant /
   couleur / variante). Sur une carte à rencontres ils remplacent les `promeneurs` ; au village, A défie un promeneur (`promeneurParler`). Dorment pendant les tests sauf `SVG.force`. Étape 93.
   `source/allures.h` : le déplacement du corps par squelette (vol, bonds, ondulation), pour celui qui suit, les promeneurs et les sauvages ; celui qui suit : `suiveurVisible` (aussi à dos de monture et sur l'eau).
+- Nature qui vit (steve, 2026-12-22 ; style cosy et chibi) : `source/nature.h` (inclus par carte.h : vent, touffes, textures des sols, eau `PEAU`, flaques, traces, nuages, collines, brouillard) et
+  `source/vie_nature.h` (avant multi.h : oiseaux, papillons, poissons, reflet `natureMiroir`, qualité automatique) ; réglages `contenu/nature3d.json` (`natN` / `natOui` / `natTuile`), page atelier → Nature
+  (`NATURE_PARTIES` de `serveur/atelier3d/nature.js` : un nouveau réglage s'y décrit). La souplesse d'un sommet est rangée avec sa lumière (`aC.a = lumière + 2 * floor(souplesse * 50)`, `natureSommet`, lue par VS3D) ;
+  d'après le nom du décor (`vent.souples`) ou son champ `"souple"`. Carte : `"vent"` (0-3), `"brouillard"` (0,2-4). Options `OPT_VENT`, `OPT_NATURE`, `OPT_BRUME`. Jamais `rand()` ici : `natAlea()`. Étape 96.
 - Variantes rares (steve, 2026-12-22) : `contenu/variantes_rares.json`, `source/variantes.h`, `Mon.variante` (« va » en JSON et dans la présence) ; couleurs = `uCouleur` du shader à squelette, accessoire posé sur
   `Modele.coiffe` (modele.h). **Dessiner un Animone qui appartient à quelqu'un avec `dessinerMon`** (jeu.h), pas `dessinerEspece`.
 - Ombres et lumières (steve, 2026-12-22, idées 3 et 4 ; style cosy et chibi) : `source/eclairage.h` (inclus par carte.h), réglages `contenu/eclairage.json` (`EC`), page « Ombres et lumières »
@@ -330,7 +334,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `source/anime3d.h` : champs d'une forme `anim` (ouvre, coulisse, tourne, balance, heures, minutes, flamme, fumee, etincelles), `pivot`, `axe`, `angle`, `vitesse`, `rayon`. Un nouveau mouvement s'ajoute dans `AN_NOMS`,
   `ANIMS` (serveur3d.py), `MB_ANIMS` (meubles3d.js) et `animPoint` (formes3d.js, l'aperçu). `role: "toit"` sur chaque forme du toit, `guirlande` d'un bâtiment = ses bords de toit `[x1,y1,z1,x2,y2,z2]` (neige et guirlandes des saisons).
   `source/interieurs.h` + `contenu/interieurs3d.json` : sols, tapis, murs, fenêtres (`murPoser`), enseignes (`enseigneDe`, pareil dans carte3d.js : garder pareils) ; atelier → Intérieurs (`interieurs.js`, `CHAMPS_INTERIEURS`).
-  Regarder un modèle : `ANIMONE3D_MODELES` / `ANIMONE3D_VOIR` (README). Étape 96.
+  Regarder un modèle : `ANIMONE3D_MODELES` / `ANIMONE3D_VOIR` (README). Étape 97.
   Petits détails des bâtiments (moins de 20 cm) : `DETAILS` (decors.h) les range dans `C.details`, dessinés à moins de `DETAIL_LOIN` m.
 - Décor de saison (steve, 2026-12-22) : `contenu/saisons3d.json` (liste par priorité : chaque morceau — sol, neige, feuillage, parterre, guirlandes, particules — vient de la première saison
   ouverte qui le donne) et `source/saisons3d.h` (inclus par carte.h après decors.h) : tout se fait sur les triangles déjà construits, à la lecture de la carte (`saisonDecor`, `saisonBatiment`,

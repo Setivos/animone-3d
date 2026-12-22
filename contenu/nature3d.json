@@ -1,0 +1,26 @@
+{
+ "_aide": "La nature qui vit (steve, 2026-12-22 ; source/nature.h) : vent, herbe, eau, traces de pas, oiseaux, papillons, poissons, nuages, brouillard, textures des sols. Les images sont dans Modèles 3D → Textures ; les modèles vie-oiseau, vie-papillon, vie-poisson dans Modèles 3D → Décors.",
+ "vent": {
+  "force": 1, "vitesse": 1, "ecarter": 1,
+  "souples": {"herbes": 1, "hautes-herbes": 1, "fleurs": 0.8, "touffe-de-fleurs": 0.8, "tournesols": 0.7, "roseaux": 0.9, "algues": 1, "fougere": 0.7, "bambou": 0.6, "saule": 0.6,
+   "arbre": 0.4, "cerisier": 0.4, "palmier": 0.5, "sapin": 0.3, "buisson": 0.35, "haie": 0.15, "ronces": 0.2, "plante": 0.5}
+ },
+ "herbe": {"actif": true, "densite": 0.55, "hauteur": 0.26, "largeur": 0.6, "texture": "touffe", "sols": ".,hfok"},
+ "sols": {
+  "sol-herbe": {"sols": ".,hfoMOk", "rep": 0.5},
+  "sol-terre": {"sols": "=trGuT", "rep": 0.5},
+  "sol-sable": {"sols": ":dz", "rep": 0.5},
+  "sol-neige": {"sols": "n", "rep": 0.5},
+  "sol-pave": {"sols": "#PSe", "rep": 0.5}
+ },
+ "eau": {"texture": "eau", "vagues": 1, "ecume": 1, "reflets": 1, "brillance": 1},
+ "traces": {"actif": true, "duree": 45, "pas": "pas", "patte": "patte",
+  "sols": {"n": "#8fabd0", ":": "#b8945a", "d": "#bd9858", "z": "#b5a27e", "t": "#5f4228", "G": "#7d5d3e", "T": "#241c18"},
+  "boue": "#6b4a2c"},
+ "vie": {"oiseaux": 6, "papillons": 7, "poissons": 6, "vols": true,
+  "couleursOiseaux": ["#8fb8e8", "#f2b5a0", "#f6d98a", "#c9a98a"],
+  "couleursPapillons": ["#ffd76a", "#ff9ec4", "#9fd0ff", "#ffffff", "#c9a6ff"],
+  "couleursPoissons": ["#ff9a5a", "#f4f0e8", "#ffd06a", "#7fa8d8"]},
+ "nuages": {"nombre": 9, "ombres": 1, "texture": "nuage"},
+ "brouillard": {"proche": 1, "loin": 1, "matin": 1, "collines": 1}
+}

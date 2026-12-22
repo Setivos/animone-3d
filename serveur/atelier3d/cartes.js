@@ -423,9 +423,11 @@ PAGES.cartes = async z => {
   }
   function reglages() {
     zReg.innerHTML = '';
-    const grands = ['sol', 'hauteurs', 'decor', 'maisons', 'habitants', 'passages', 'entrees', 'largeur', 'hauteur', 'depart', 'eclairage', 'saison'];
+    const grands = ['sol', 'hauteurs', 'decor', 'maisons', 'habitants', 'passages', 'entrees', 'largeur', 'hauteur', 'depart', 'vent', 'brouillard', 'eclairage', 'saison'];
+    const nat = {vent: C().vent ?? 1, brouillard: C().brouillard ?? 1};          // 1 = normal : rien d'écrit dans la carte
     zReg.append(el('h2', {}, 'Réglages de la carte'), el('p', {class: 'aide'}, 'Le nom, l\'ambiance, les Animones sauvages, la météo, les Animones en liberté, la musique…'),
       objet(C(), {change: () => { ch(); dessiner(); }, redessiner: reglages, cacher: grands, json: false}, 0),
+      C().interieur ? '' : objet(nat, {change: () => { for (const k in nat) if (+nat[k] === 1) delete C()[k]; else C()[k] = nat[k]; ch(); }, redessiner: reglages, json: false}, 0),
       C().interieur ? '' : el('div', {class: 'outils'}, el('b', {}, 'Décor de saison : '), el('select', {onchange: e => { memo(); if (e.target.value) C().saison = e.target.value; else delete C().saison; ch(); dessiner(); }},
         ...[['', 'selon les dates'], ['non', 'jamais'], ...SAISONS.map(s => [s.id, 'toujours : ' + s.nom])].map(([v, n]) => el('option', {value: v, selected: v === (C().saison || '')}, n)))),
       ficheEclairage(),

@@ -103,6 +103,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/entrees.h` | Clavier, manette, écran tactile |
 | `source/tactile.h` | Au doigt : les boutons de chaque page du menu, balayer |
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
+| `source/nature.h`, `source/vie_nature.h` | La nature qui vit : vent, herbe, eau, sols, traces de pas, oiseaux, papillons, poissons, nuages, brouillard |
 | `source/sauvages.h`, `source/allures.h`, `source/variantes.h` | Les Animones sauvages visibles, la façon de se déplacer de chaque squelette, les variantes rares |
 | `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
@@ -596,6 +597,20 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
   Arlequin, Aventurière ou Bonbon : d'autres couleurs et un accessoire sur la tête, pour les 461 Animones. Gardée quand il évolue, vue par les autres
   joueurs, écrite sur sa fiche. Chance, couleurs et accessoires se règlent dans l'atelier (Tous les fichiers JSON).
 
+### La nature qui vit (demande de steve, 2026-12-22)
+
+- **Vent** : l'herbe, les fleurs et les feuillages se balancent ; ils s'écartent quand le héros, un Animone ou un habitant passe.
+- **Eau** : vaguelettes, écume au bord, éclats du soleil, vrai reflet des décors et des personnages, éclaboussures ; des flaques sur les
+  chemins quand il pleut.
+- **Traces de pas** dans la neige, le sable et la boue (chaussures ou pattes), qui s'effacent toutes seules ; un peu de poussière en courant.
+- **Vie** : des oiseaux posés qui s'envolent quand on approche, des vols dans le ciel, des papillons, des poissons.
+- **Horizon** : nuages et leur ombre, collines au loin, brouillard doux, brume du matin.
+- **Options du joueur** : « Herbe et feuillages » (oui / non), « Détails de la nature » (automatique, élevés, moyens, légers ; en automatique, le
+  jeu allège tout seul s'il passe sous 40 images par seconde) et « Brouillard au loin » (normal, léger, proche, aucun).
+- **Tout se règle** (`contenu/nature3d.json`) : atelier → Nature. Chaque carte peut avoir son vent et son brouillard (Cartes → Réglages
+  de la carte). Les images sont dans Modèles 3D → Textures, les oiseaux, papillons et poissons (`vie-…`) dans Modèles 3D → Décors, où
+  chaque décor a aussi sa case « Souple au vent ».
+
 ### Photos du village, village qui grandit, Animone en liberté (demandes de steve, 2026-12-21)
 
 - **Photos du village** (`source/album.h`) : dans l'album, une photo en grand → « A : partager au village » (320 x 180, au NAS) ;
@@ -870,7 +885,7 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
   tapis, fenêtres, avec une vraie pièce en 3D à côté ; atelier → Cartes : l'enseigne d'un bâtiment. La vue 3D des cartes montre les textures. Rien n'arrive aux joueurs avant « Publier ».
 - Un modèle déjà changé sur le NAS n'est jamais remplacé par la Release ; les autres prennent le nouveau dessin.
 - Refaire les modèles : `python3 tools/textures_maisons.py`, `python3 tools/batiments3d.py`, `python3 tools/meubles3d.py`. Les regarder sans jouer :
-  `ANIMONE3D_MODELES=<dossier> ANIMONE3D_VOIR="batiments;meubles;<nom>;carte:<id>:x:z:dist:angle:hauteur"` (`ANIMONE3D_OUVERT=1` : portes ouvertes). Étape 96 du scénario (captures 96a à 96i).
+  `ANIMONE3D_MODELES=<dossier> ANIMONE3D_VOIR="batiments;meubles;<nom>;carte:<id>:x:z:dist:angle:hauteur"` (`ANIMONE3D_OUVERT=1` : portes ouvertes). Étape 97 du scénario (captures 96a à 96i).
 
 ### Autres options (comme Animone 2D)
 

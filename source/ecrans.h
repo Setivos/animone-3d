@@ -75,12 +75,13 @@ static void titreMaj(float dt) {
 }
 static void titreDessiner3D(void) {
     Ambiance a = C.amb;
+    if (ETAT != E_CHOIX) natureBrume(&a);
     ciel(a.cielHaut, a.ciel);
     if (ETAT != E_CHOIX) {
         float ang = T.t * 0.08f, r = 13;
         V3 cible = v3(C.L / 2.f, 0, C.H / 2.f), oeil = v3(cible.x + sinf(ang) * r, 8.5f, cible.z + cosf(ang) * r);
-        scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
-        dessinerCarte(); dessinerEau(); animesSoufflesDessiner();
+        natureScene(); scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
+        natureCiel(); dessinerCarte(); dessinerEau(); animesSoufflesDessiner();
         return;
     }
     V3 oeil = v3(0, 1.6f, 5.2f), cible = v3(0, 0.6f, 0);
