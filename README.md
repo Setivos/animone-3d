@@ -782,6 +782,13 @@ monde l'a), « À gagner » (sa médaille, ou une médaille / une recette de cou
 apparence) ou « À gagner ou en vente » ; dans la fiche de la pièce, ou pour toute une partie d'un coup dans le tableau en bas de la
 page (`/api/admin/apparence_acces`, essayé par `tools/test_admin_plus.py`). Dans `apparence3d.json` : `verrou`, `prix`, `succes`.
 
+**Tenues de saison** (idée choisie par steve, 2026-12-22) : 22 pièces vendues seulement à leur saison : Noël (1er décembre au 6 janvier), printemps
+(20 mars au 31 mai), été (15 juin au 10 septembre), Nuit des Lanternes (10 octobre au 10 novembre). Pendant une saison, chaque boutique a une ligne
+« Tenues » : on essaie la pièce sur le héros qui tourne, on l'achète, on la met ; « Toute la tenue » prend ce qui manque avec une remise. Une pièce achetée
+reste dans la garde-robe toute l'année ; hors saison, Mon apparence dit quand elle revient. Dans l'admin (Modèles 3D → Personnages → « Tenues de saison ») :
+dates, vente selon les dates / ouverte / fermée, remise, annonce, nouvelles saisons ; la saison et le prix de chaque pièce sont dans « Comment avoir les pièces ».
+Dessins : `tools/personnages3d_saisons.py` ; jeu : `source/tenues.h` ; étape 86 du scénario.
+
 ### L'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22)
 
 Dans l'**Animopédia**, l'Animone choisi tourne en 3D dans le panneau de droite. **A** (au doigt : « Voir en 3D ») l'ouvre en grand sur un
@@ -793,7 +800,7 @@ tourner et on pince pour zoomer. Un Animone seulement aperçu reste une silhouet
 (variantes comprises), et liste ceux qui sont **trop lourds**, le pire d'abord : triangles de près, sur la carte et de loin, mémoire,
 temps de lecture et de dessin, chacun avec sa limite (`FLU_LIM`). Y : tous les modèles ou seulement les trop lourds. Le bilan est écrit
 dans `fluidite.txt`, à côté de la sauvegarde. À lancer sur la Switch : les temps d'un PC ne disent rien de ceux de la console.
-Étape 86 du scénario (captures `86a` à `86g`), et `tools/test_pc.sh tactile` (capture `98s`).
+Étape 87 du scénario (captures `87a` à `87g`), et `tools/test_pc.sh tactile` (capture `98t`).
 
 ### Autres options (comme Animone 2D)
 

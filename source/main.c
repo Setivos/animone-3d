@@ -50,6 +50,7 @@
 #include "menus2d.h"       /* les menus en jeu dessinés comme Animone 2D : barre, tiroir « Plus », pages */
 #include "carte2d.h"       /* l'écran de la carte du monde d'Animone 2D */
 #include "garde_robe.h"    /* Mon apparence : la garde-robe du héros (apparence.h) */
+#include "tenues.h"        /* les tenues de saison dans les boutiques */
 #include "apercu3d.h"      /* l'Animopédia en 3D : l'Animone tourne, toutes ses animations */
 #include "fluidite.h"      /* Options : le test de fluidité (les modèles trop lourds pour la console) */
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
@@ -251,7 +252,7 @@ int main(int argc, char **argv) {
         if (AUTOTEST && AT.planche == 1) autotestPlanche();
         if (AUTOTEST && AT.planche == 2) autotestEffets();
         if (AUTOTEST && AT.planche == 3) autotestGeneres();
-        if (AUTOTEST && AT.planche >= 4 && AT.planche <= 7) autotestCoiffures(AT.planche);
+        if (AUTOTEST && AT.planche >= 4 && AT.planche <= 8) autotestCoiffures(AT.planche);
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();
         else if (ETAT == E_ENLIGNE) enligneEcranDessiner2D();

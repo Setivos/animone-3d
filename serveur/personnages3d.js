@@ -120,17 +120,18 @@ const PJ_ETATS = {release: '', change: ' ✎', ajoute: ' ★'};
 async function personnagesCharger(garder) {
   if (!PJ.gl) { pjGlInit($('pj-vue')); pjSouris($('pj-vue')); }
   const d = await api('apparence', {});
-  Object.assign(PJ, {liste: d.pieces, couleurs: d.couleurs, depart: d.depart, parties: d.parties, jetons: d.jetons, version: d.version, FORMES: d.formes, succes: d.succes});
+  Object.assign(PJ, {liste: d.pieces, couleurs: d.couleurs, depart: d.depart, parties: d.parties, jetons: d.jetons, version: d.version, FORMES: d.formes, succes: d.succes, saisons: d.saisons || {}});
   PJ.cache = PJ.cache || {};
   for (const p of PJ.liste) if (!PJ.cache[p.id] || PJ.cache[p.id]._v !== d.version) PJ.cache[p.id] = null;
   await Promise.all(PJ.liste.filter(p => !PJ.cache[p.id]).map(async p => { PJ.cache[p.id] = await api('apparence_piece', {id: p.id}); PJ.cache[p.id]._v = d.version; }));
   for (const k of PJ.parties) { if (!(k in PJ.essai)) PJ.essai[k] = d.depart[k] || ''; if (!PJ.coul[k]) PJ.coul[k] = (d.couleurs[k] || ['#888888'])[0]; }
   $('pj-n-partie').innerHTML = PJ.parties.filter(k => k !== 'peau').map(k => `<option value="${k}">${PJ_NOMS[k]}</option>`).join('');
   $('pj-depuis').innerHTML = '<option value="">(une simple forme)</option>' + PJ.liste.map(p => `<option value="${esc(p.id)}">${esc(PJ_NOMS[p.partie] + ' · ' + p.nom)}</option>`).join('');
+  $('pj-saison').innerHTML = $('pj-n-saison').innerHTML = pjSaisonOptions('');
   $('pj-succes').innerHTML = '<option value="">(aucune)</option>' + PJ.succes.map(s => `<option value="${esc(s.id)}">${esc(s.nom)} (${esc(s.id)})</option>`).join('');
   { const a = $('pj-acc-partie'), v = a.value || 'cheveux';
-    a.innerHTML = PJ.parties.filter(k => k !== 'peau').map(k => `<option value="${k}"${k === v ? ' selected' : ''}>${PJ_NOMS[k]}</option>`).join(''); }
-  pjListe(); pjEssai(); pjCouleurs(); pjAccesTable(); pjAccesVoir($('pj-n-acces').value, $('pj-n-prix-l'), null);
+    a.innerHTML = `<option value="@saison"${v === '@saison' ? ' selected' : ''}>★ Tenues de saison</option>` + PJ.parties.filter(k => k !== 'peau').map(k => `<option value="${k}"${k === v ? ' selected' : ''}>${PJ_NOMS[k]}</option>`).join(''); }
+  pjListe(); pjEssai(); pjCouleurs(); pjAccesTable(); pjSaisons(); pjAccesVoir($('pj-n-acces').value, $('pj-n-prix-l'), null, $('pj-n-saison-l'));
   const id = garder || (PJ.fiche && PJ.fiche.id);
   if (id && PJ.liste.some(p => p.id === id)) await pjOuvrir(id, true);
   else if (PJ.liste.length) await pjOuvrir(PJ.liste[0].id, true);
@@ -157,7 +158,7 @@ async function pjOuvrir(id, force) {
   PJ.fiche = j; PJ.formes = JSON.parse(JSON.stringify(j.formes || [])); PJ.sel = -1; PJ.hist = []; PJ.futur = []; PJ.change = false;
   $('pj-titre').textContent = PJ_NOMS[j.partie] + ' · ' + j.nom + ' (' + j.id + ')' + (l.etat === 'change' ? ' : changé sur le NAS' : l.etat === 'ajoute' ? ' : ajouté sur le NAS' : '');
   $('pj-nom').value = j.nom || ''; $('pj-aussi').value = j.aussi || ''; $('pj-acces').value = pjAcces(j); $('pj-prix').value = j.prix || 0;
-  $('pj-succes').value = j.succes || ''; pjAccesVoir(pjAcces(j), $('pj-prix-l'), $('pj-succes-l')); $('pj-remettre').disabled = l.etat !== 'change';
+  $('pj-succes').value = j.succes || ''; $('pj-saison').value = j.saison || ''; pjAccesVoir(pjAcces(j), $('pj-prix-l'), $('pj-succes-l'), $('pj-saison-l')); $('pj-remettre').disabled = l.etat !== 'change';
   pjListe(); pjEssai(); pjTout();
 }
 
@@ -234,29 +235,65 @@ function pjCouleurs() {
 // ---------------------------------------------------------------- comment avoir une pièce (demande de steve, 2026-12-21) : de base, à gagner, en vente, les deux
 // (dans le jeu : apLibre de source/apparence.h ; « verrou » ferme la pièce, « prix » la met en vente, « succes » : la médaille qui l'ouvre)
 function pjAcces(p) { return !p.verrou ? 'base' : (p.prix || 0) > 0 ? (p.succes ? 'deux' : 'vente') : 'gagner'; }
-function pjAccesChamps(acces, prix, succes) {
+function pjAccesChamps(acces, prix, succes, saison) {
   const vente = acces === 'vente' || acces === 'deux';
-  return {verrou: acces !== 'base', prix: vente ? Math.max(50, +prix || 500) : 0, succes: acces === 'gagner' || acces === 'deux' ? succes || '' : ''};
+  return {verrou: acces !== 'base', prix: vente ? Math.max(50, +prix || 500) : 0, succes: acces === 'gagner' || acces === 'deux' ? succes || '' : '', saison: vente ? saison || '' : ''};
 }
 // montrer le prix et la médaille seulement quand ils servent
-function pjAccesVoir(acces, prixL, succesL) { if (prixL) prixL.style.display = acces === 'vente' || acces === 'deux' ? '' : 'none'; if (succesL) succesL.style.display = acces === 'gagner' || acces === 'deux' ? '' : 'none'; }
+function pjAccesVoir(acces, prixL, succesL, saisonL) { if (saisonL) saisonL.style.display = acces === 'vente' || acces === 'deux' ? '' : 'none'; if (prixL) prixL.style.display = acces === 'vente' || acces === 'deux' ? '' : 'none'; if (succesL) succesL.style.display = acces === 'gagner' || acces === 'deux' ? '' : 'none'; }
 function pjAccesTable() {
   const k = $('pj-acc-partie').value || 'cheveux', opt = (v, t, s) => `<option value="${v}"${v === s ? ' selected' : ''}>${t}</option>`;
   PJ.acc = PJ.acc || {};
-  $('pj-acc').innerHTML = PJ.liste.filter(p => p.partie === k).map(p => {
-    const a = PJ.acc[p.id] || {acces: pjAcces(p), prix: p.prix || 0, succes: p.succes || ''};
-    return `<tr data-id="${esc(p.id)}"><td>${esc(p.nom)}${PJ.depart[k] === p.id ? ' <span class="leg">(départ)</span>' : ''}</td>` +
+  $('pj-acc').innerHTML = PJ.liste.filter(p => k === '@saison' ? p.saison : p.partie === k).map(p => {
+    const a = PJ.acc[p.id] || {acces: pjAcces(p), prix: p.prix || 0, succes: p.succes || '', saison: p.saison || ''};
+    return `<tr data-id="${esc(p.id)}"><td>${esc(p.nom)}${k === '@saison' ? ` <span class="leg">(${PJ_NOMS[p.partie].toLowerCase()})</span>` : ''}${PJ.depart[k] === p.id ? ' <span class="leg">(départ)</span>' : ''}</td>` +
       `<td><select data-a="acces">${opt('base', 'De base', a.acces)}${opt('gagner', 'À gagner', a.acces)}${opt('vente', 'En vente', a.acces)}${opt('deux', 'À gagner ou en vente', a.acces)}</select></td>` +
       `<td><input type="number" data-a="prix" min="0" step="50" style="width:6em" value="${a.prix || ''}"${a.acces === 'vente' || a.acces === 'deux' ? '' : ' disabled'}></td>` +
       `<td><select data-a="succes"${a.acces === 'gagner' || a.acces === 'deux' ? '' : ' disabled'}><option value="">(une médaille ou la couture qui la donne)</option>` +
-      PJ.succes.map(s => opt(esc(s.id), esc(s.nom), a.succes)).join('') + '</select></td></tr>';
+      PJ.succes.map(s => opt(esc(s.id), esc(s.nom), a.succes)).join('') + '</select></td>' +
+      `<td><select data-a="saison"${a.acces === 'vente' || a.acces === 'deux' ? '' : ' disabled'}>${pjSaisonOptions(a.saison)}</select></td></tr>`;
   }).join('');
   document.querySelectorAll('#pj-acc tr').forEach(tr => tr.querySelectorAll('[data-a]').forEach(e => e.onchange = e.oninput = () => {
-    const v = {acces: tr.querySelector('[data-a=acces]').value, prix: tr.querySelector('[data-a=prix]').value, succes: tr.querySelector('[data-a=succes]').value};
+    const v = {acces: tr.querySelector('[data-a=acces]').value, prix: tr.querySelector('[data-a=prix]').value, succes: tr.querySelector('[data-a=succes]').value, saison: tr.querySelector('[data-a=saison]').value};
     if ((v.acces === 'vente' || v.acces === 'deux') && !(+v.prix > 0)) v.prix = 500;
     PJ.acc[tr.dataset.id] = v; $('pj-acc-etat').textContent = 'Pas encore enregistré';
     if (e.dataset.a === 'acces') pjAccesTable();
   }));
+}
+
+// ---------------------------------------------------------------- les saisons (idée choisie par steve, 2026-12-22) : quand les tenues sont en vente dans les boutiques
+// (« saisons » d'apparence3d.json : {id: {nom, du, au, etat, remise, texte}} ; dans le jeu : apSaisonOuverte de apparence.h, la page de tenues.h)
+const PJ_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function pjSaisonOptions(v) { return '<option value="">toute l\'année</option>' + Object.entries(PJ.saisons).map(([id, s]) => `<option value="${esc(id)}"${id === v ? ' selected' : ''}>${esc(s.nom)}</option>`).join(''); }
+function pjSaisonOuverte(s) {
+  if (s.etat === 'ouverte' || s.etat === 'fermee') return s.etat === 'ouverte';
+  const d = new Date(), j = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  return s.du <= s.au ? j >= s.du && j <= s.au : j >= s.du || j <= s.au;
+}
+function pjSaisons() {
+  PJ.sais = JSON.parse(JSON.stringify(PJ.saisons)); $('pj-sais-etat').textContent = ''; pjSaisonsTable();
+}
+function pjSaisonsTable() {
+  const date = (id, k, v) => { const [m, j] = v.split('-').map(Number);
+    return `<span style="white-space:nowrap"><input type="number" min="1" max="31" style="width:3.6em" data-s="${esc(id)}" data-d="${k}" data-q="j" value="${j}">` +
+      `<select data-s="${esc(id)}" data-d="${k}" data-q="m" style="width:auto">${PJ_MOIS.map((n, i) => `<option value="${i + 1}"${i + 1 === m ? ' selected' : ''}>${n}</option>`).join('')}</select></span>`; };
+  $('pj-sais').innerHTML = Object.entries(PJ.sais).map(([id, s]) => {
+    const n = PJ.liste.filter(p => p.saison === id).length, opt = (v, t) => `<option value="${v}"${s.etat === v ? ' selected' : ''}>${t}</option>`;
+    return `<tr><td><input type="text" data-s="${esc(id)}" data-c="nom" maxlength="39" style="width:10em" value="${esc(s.nom)}"><br><span class="leg">${n} pièce${n > 1 ? 's' : ''} · ${pjSaisonOuverte(s) ? '<b>en vente aujourd\'hui</b>' : 'fermée aujourd\'hui'}</span></td>` +
+      `<td>${date(id, 'du', s.du)}</td><td>${date(id, 'au', s.au)}</td>` +
+      `<td><select data-s="${esc(id)}" data-c="etat" style="width:auto">${opt('auto', 'Selon les dates')}${opt('ouverte', 'Ouverte maintenant')}${opt('fermee', 'Fermée')}</select></td>` +
+      `<td style="white-space:nowrap"><input type="number" min="0" max="90" step="5" data-s="${esc(id)}" data-c="remise" style="width:4.2em" value="${s.remise || 0}"> %</td>` +
+      `<td><input type="text" data-s="${esc(id)}" data-c="texte" maxlength="150" value="${esc(s.texte || '')}" placeholder="(pas d'annonce)"></td>` +
+      `<td><button class="b gris petit" data-moins-s="${esc(id)}" title="Enlever cette saison">✕</button></td></tr>`; }).join('');
+  const change = () => { $('pj-sais-etat').textContent = 'Pas encore enregistré'; };
+  document.querySelectorAll('#pj-sais [data-c]').forEach(e => e.onchange = () => { PJ.sais[e.dataset.s][e.dataset.c] = e.dataset.c === 'remise' ? Math.max(0, Math.min(90, +e.value || 0)) : e.value; change(); if (e.dataset.c === 'etat') pjSaisonsTable(); });
+  document.querySelectorAll('#pj-sais [data-d]').forEach(e => e.onchange = () => { const s = PJ.sais[e.dataset.s], v = s[e.dataset.d].split('-');
+    v[e.dataset.q === 'm' ? 0 : 1] = String(+e.value || 1).padStart(2, '0');
+    v[1] = String(Math.max(1, Math.min(new Date(2024, +v[0], 0).getDate(), +v[1]))).padStart(2, '0');        // (pas de 31 juin)
+    s[e.dataset.d] = v.join('-'); change(); pjSaisonsTable(); });
+  document.querySelectorAll('#pj-sais [data-moins-s]').forEach(e => e.onclick = () => { const id = e.dataset.moinsS, n = PJ.liste.filter(p => p.saison === id).length;
+    if (n && !confirm('Enlever la saison « ' + PJ.sais[id].nom + ' » ?\n\nSes ' + n + ' pièces seront en vente toute l\'année dans Mon apparence. Pour ne plus les vendre, choisir plutôt « Fermée ».')) return;
+    delete PJ.sais[id]; change(); pjSaisonsTable(); });
 }
 
 // ---------------------------------------------------------------- les boutons
@@ -271,13 +308,23 @@ function pjBoutons() {
   $('pj-liste').onchange = e => pjOuvrir(e.target.value).catch(x => toast(x.message));
   for (const k of ['nom', 'aussi', 'prix']) $('pj-' + k).oninput = () => { PJ.change = true; pjEtat(); };
   $('pj-acces').onchange = () => { if (($('pj-acces').value === 'vente' || $('pj-acces').value === 'deux') && !(+$('pj-prix').value > 0)) $('pj-prix').value = 500;
-    pjAccesVoir($('pj-acces').value, $('pj-prix-l'), $('pj-succes-l')); PJ.change = true; pjEtat(); };
-  $('pj-succes').onchange = () => { PJ.change = true; pjEtat(); };
-  $('pj-n-acces').onchange = () => pjAccesVoir($('pj-n-acces').value, $('pj-n-prix-l'), null);
+    pjAccesVoir($('pj-acces').value, $('pj-prix-l'), $('pj-succes-l'), $('pj-saison-l')); PJ.change = true; pjEtat(); };
+  $('pj-saison').onchange = $('pj-succes').onchange = () => { PJ.change = true; pjEtat(); };
+  $('pj-n-acces').onchange = () => pjAccesVoir($('pj-n-acces').value, $('pj-n-prix-l'), null, $('pj-n-saison-l'));
+  $('pj-sais-plus').onclick = () => { const nom = $('pj-sais-nom').value.trim(); if (!nom) { toast('Donner un nom à la saison.'); return; }
+    const id = nom.replace(/œ/gi, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 22).replace(/-+$/, '');
+    if (id.length < 2 || PJ.sais[id]) { toast(PJ.sais[id] ? 'Cette saison existe déjà.' : 'Ce nom est trop court.'); return; }
+    PJ.sais[id] = {nom: nom.slice(0, 39), du: '01-01', au: '01-31', etat: 'auto', remise: 20, texte: ''}; $('pj-sais-nom').value = ''; $('pj-sais-etat').textContent = 'Pas encore enregistré'; pjSaisonsTable(); };
+  $('pj-sais-ok').onclick = () => agir($('pj-sais-ok'), async () => {
+    if ((PJ.change || Object.keys(PJ.acc || {}).length) && !confirm('D\'autres changements de cette page ne sont pas enregistrés. Les oublier ?')) return;
+    await api('apparence_saisons', {version: PJ.version, saisons: PJ.sais});
+    PJ.acc = {}; PJ.change = false; $('pj-acc-etat').textContent = ''; toast('Saisons enregistrées. Les consoles les prendront au prochain lancement.');
+    await personnagesCharger(PJ.fiche && PJ.fiche.id);
+  });
   $('pj-acc-partie').onchange = pjAccesTable;
   $('pj-acc-ok').onclick = () => agir($('pj-acc-ok'), async () => {
     const pieces = {};
-    for (const [id, v] of Object.entries(PJ.acc || {})) pieces[id] = pjAccesChamps(v.acces, v.prix, v.succes);
+    for (const [id, v] of Object.entries(PJ.acc || {})) pieces[id] = pjAccesChamps(v.acces, v.prix, v.succes, v.saison);
     if (!Object.keys(pieces).length) { toast('Rien à enregistrer.'); return; }
     if (PJ.change && !confirm('Les changements de ' + PJ.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
     const r = await api('apparence_acces', {version: PJ.version, pieces});
@@ -301,7 +348,7 @@ function pjBoutons() {
   $('pj-blender').onclick = () => { if (PJ.fiche) agir($('pj-blender'), async () => toast(await glbTelecharger('personnage-' + PJ.fiche.id + '.glb', pjBlenderParties()))); };
   $('pj-enregistrer').onclick = () => agir($('pj-enregistrer'), async () => {
     await api('apparence_ecrire', Object.assign({id: PJ.fiche.id, version: PJ.version, nom: $('pj-nom').value, aussi: $('pj-aussi').value, formes: PJ.formes},
-                                                pjAccesChamps($('pj-acces').value, $('pj-prix').value, $('pj-succes').value)));
+                                                pjAccesChamps($('pj-acces').value, $('pj-prix').value, $('pj-succes').value, $('pj-saison').value)));
     PJ.change = false; toast('Enregistré. Les consoles le prendront au prochain lancement.');
     await personnagesCharger(PJ.fiche.id);
   });
@@ -314,7 +361,7 @@ function pjBoutons() {
   $('pj-creer').onclick = () => agir($('pj-creer'), async () => {
     if (PJ.change && !confirm('Les changements de ' + PJ.fiche.nom + ' ne sont pas enregistrés. Les oublier ?')) return;
     const r = await api('apparence_nouvelle', {id: $('pj-n-id').value, nom: $('pj-n-nom').value, partie: $('pj-n-partie').value, depuis: $('pj-depuis').value,
-                                                ...pjAccesChamps($('pj-n-acces').value, $('pj-n-prix').value, '')});
+                                                ...pjAccesChamps($('pj-n-acces').value, $('pj-n-prix').value, '', $('pj-n-saison').value)});
     $('pj-n-id').value = $('pj-n-nom').value = ''; PJ.change = false; await personnagesCharger(r.id); toast('Pièce créée : on peut maintenant changer ses formes.');
   });
   $('pj-pals-ok').onclick = () => agir($('pj-pals-ok'), async () => {

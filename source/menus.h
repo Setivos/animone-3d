@@ -98,6 +98,8 @@ static int sacUtiliser(const char *id, Mon *m) {
 static void menuRemettre(void);
 static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; menuRemettre(); }
 static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
+#define TENUES_LIGNE "tenues-saison"      /* la ligne « Tenues de… » d'une boutique (tenues.h) */
+static void tenuesBoutique(Habitant *h); static const char *tenuesTitre(void); static void tenuesOuvrir(void); static int tenuesLignes(void); static void tenuesPageMaj(int retour); static void tenuesPageDessiner(void);
 static void boutiqueOuvrir(Habitant *h) { histoireCharger(); btqFermer(); boutiqueEnPlus(h); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
 static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
 static void voyager(const char *id);
@@ -210,6 +212,7 @@ static int pageLignes(void) {
     case PG_TOUCHES: return ACT_N + 1;
     case PG_NAS: return 1;
     case PG_APPARENCE: return grLignes();
+    case PG_TENUES: return tenuesLignes();
     case PG_APERCU: return apercuNbAnims();
     case PG_FLUIDITE: return fluiditeLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
@@ -428,6 +431,7 @@ static void menusMaj(float dt) {
     case PG_TOUCHES: touchesPageMaj(retour); return;
     case PG_NAS: nasPageMaj(retour); return;
     case PG_APPARENCE: grPageMaj(retour); return;
+    case PG_TENUES: tenuesPageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -437,6 +441,7 @@ static void menusMaj(float dt) {
         if (!IN.a || !MN.marchand) return;
         const char *id = MN.marchand->vend[MN.sel]; int prix = btqPrix(MN.marchand, MN.sel); const char *jt = btqJeton(MN.marchand);
         if (prix < 0) prix = prixBoutique(id);   /* une remise du calendrier (fetes.h) ; sinon le prix de la Boutique des Exploits, du marchand ambulant */
+        if (!strcmp(id, TENUES_LIGNE)) { tenuesOuvrir(); return; }
         if (!strcmp(id, "booster-duel")) { MN.page = PG_AUCUNE; duelMagasin(SUB_BOUTIQUE_); return; }   /* le magasin de boosters du Duel (duel.h) */
         if (!objetDe(id) || prix <= 0) { snprintf(MN.msg, sizeof MN.msg, "Ce n'est pas à vendre."); }
         else if (jt && sacCompte(jt) < prix) snprintf(MN.msg, sizeof MN.msg, "Il te manque %d %s.", prix - sacCompte(jt), objetNom(jt));
@@ -542,6 +547,7 @@ static void menusDessiner(void) {
     case PG_TOUCHES: touchesPageDessiner(); break;
     case PG_NAS: nasPageDessiner(); break;
     case PG_APPARENCE: grPageDessiner(); break;
+    case PG_TENUES: tenuesPageDessiner(); break;
     case PG_APERCU: apercuPageDessiner(); break;
     case PG_FLUIDITE: fluiditeDessiner(); break;
     case PG_VOYAGE: {
@@ -561,10 +567,14 @@ static void menusDessiner(void) {
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             const char *id = MN.marchand->vend[MN.premier + k]; int pk = btqPrix(MN.marchand, MN.premier + k); const char *jt = btqJeton(MN.marchand);
             if (jt) snprintf(b, sizeof b, "%d jeton%s", pk, pk > 1 ? "s" : ""); else snprintf(b, sizeof b, "%d pièces", pk >= 0 ? pk : prixBoutique(id));
+            if (!strcmp(id, TENUES_LIGNE)) { ligneListe(k, MN.premier + k == MN.sel, tenuesTitre(), "essayer"); continue; }
             if (!strcmp(id, "booster-duel")) { char nm[64]; int pr; duelBoosterInfo(0, nm, sizeof nm, &pr); snprintf(b, sizeof b, "dès %d pièces", pr); ligneListe(k, MN.premier + k == MN.sel, nm, b); continue; }
             ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
         }
-        if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
+        if (n && !strcmp(MN.marchand->vend[MN.sel], TENUES_LIGNE)) {
+            texte(tenuesTitre(), dx, ly, 28 * ECH, C4(0x2f4030, 1));
+            texteBloc("Des vêtements, chapeaux et accessoires vendus seulement en ce moment. Essaie-les avant d'acheter : ils restent ensuite dans ta garde-robe.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+        else if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
             texte("Boosters de cartes", dx, ly, 28 * ECH, C4(0x2f4030, 1));
             texteBloc("Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
         else if (n) { const char *id = MN.marchand->vend[MN.sel];

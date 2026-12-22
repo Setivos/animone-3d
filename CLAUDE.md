@@ -276,6 +276,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `persoGeste(m, geste, durée)` = une fois, `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
   d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
   `T_POSES=40` avec `ANIMONE3D_PERSOS` montre tous les gestes. Étape 85 du scénario.
+  Tenues de saison (steve, 2026-12-22) : `"saisons"` d'apparence3d.json (`{id: {nom, du, au, etat, remise, texte}}`, dates « MM-JJ ») et, sur une pièce, `"saison"` (en vente
+  seulement entre ses dates : `apEnVente`, toujours passer par lui pour vendre une pièce) et `"conseil"` (couleur à l'essayage) ; dessins `tools/personnages3d_saisons.py` ;
+  `source/tenues.h` (après garde_robe.h) : ligne `TENUES_LIGNE` des boutiques, page `PG_TENUES` ; admin : `pjSaisons` de personnages3d.js, `/api/admin/apparence_saisons`. Étape 86.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).
@@ -298,7 +301,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Animopédia en 3D et test de fluidité (steve, 2026-12-22) : `source/apercu3d.h` (après garde_robe.h ; `dexApercu` = le panneau de l'Animopédia, page `PG_APERCU`,
   `apercuEntrees` prend le stick droit et le doigt avant la caméra du monde, `apercuDebut` / `apercuFin` = une scène 3D dans un rectangle de la toile ; une nouvelle animation
   reçoit son nom français dans `apercuAnimNom`) et `source/fluidite.h` (page `PG_FLUIDITE`, option `OPT_FLUIDITE` : `fluMesurer`, limites par genre `FLU_LIM`,
-  bilan `<données>/fluidite.txt`). Étape 86 du scénario (captures 86a à 86g).
+  bilan `<données>/fluidite.txt`). Étape 87 du scénario (captures 87a à 87g).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).
