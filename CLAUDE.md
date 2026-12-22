@@ -319,6 +319,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `source/allures.h` : le déplacement du corps par squelette (vol, bonds, ondulation), pour celui qui suit, les promeneurs et les sauvages ; celui qui suit : `suiveurVisible` (aussi à dos de monture et sur l'eau).
 - Variantes rares (steve, 2026-12-22) : `contenu/variantes_rares.json`, `source/variantes.h`, `Mon.variante` (« va » en JSON et dans la présence) ; couleurs = `uCouleur` du shader à squelette, accessoire posé sur
   `Modele.coiffe` (modele.h). **Dessiner un Animone qui appartient à quelqu'un avec `dessinerMon`** (jeu.h), pas `dessinerEspece`.
+- Ombres et lumières (steve, 2026-12-22, idées 3 et 4 ; style cosy et chibi) : `source/eclairage.h` (inclus par carte.h), réglages `contenu/eclairage.json` (`EC`), page « Ombres et lumières »
+  (`serveur/lumieres3d.js`, admin et atelier ; **mêmes calculs que le jeu** : `soleilDirection`, `allumeHeure`, `lumNoter`, FS3D : garder pareils), « eclairage » d'une carte (%), habitant « Lumière ».
+  Ombres : `ombresPreparer` (carte du décor gardée tant que `EG.cle` ne change pas ; ce qui bouge est retenu par `ombreNoter` dans `dessiner` / `dessinerOs` et redessiné vu du soleil à l'image suivante).
+  Un maillage refait sur place (façade) doit faire `EG.refaits++`. Lumières : pendant `lumDebut` … `lumFin`, le hook `LUMN` des formes de base note tout « lum » >= 0,5 (`LUMI`) et renvoie un « lumineux » **négatif** =
+  s'allume le soir (−seuil, lu par FS3D) ; toute nouvelle façon de construire une forme lumineuse passe par `LUMN`. Meubles posés : `meubleLumiere` (maison.h, `LUMP`). `eclairagePreparer` avant `ciel` / `scene3D`,
+  `halosDessiner` après. Options `OPT_OMBRES` / `OPT_LUMIERES`. Étape 94 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

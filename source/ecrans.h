@@ -225,7 +225,7 @@ static int persosEcrire(const char *dossier) {
 static int modelesEcrire(const char *dossier) {
     enum { PLL = 1280, PLH = 960, COLS = 4, RANGS = 3 }; GLuint tex, prof, fbo; char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d);
     glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, PLL, PLH, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
-    glGenRenderbuffers(1, &prof); glBindRenderbuffer(GL_RENDERBUFFER, prof); glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, PLL, PLH);
+    glGenRenderbuffers(1, &prof); glBindRenderbuffer(GL_RENDERBUFFER, prof); glRenderbufferStorage(GL_RENDERBUFFER, 0x81A6 /* 24 bits (OES_depth24) : comme la fenêtre du jeu */, PLL, PLH);
     glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, prof);
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) return 0;

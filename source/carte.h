@@ -97,6 +97,7 @@ typedef struct {
     Parcelle parc[MAX_PARC]; int nparc; Enclos encl[MAX_ENCLOS]; int nencl;   /* le jardin et les enclos (village.h) */
     int maison;                               /* une pièce de ma maison (en visite : celle d'un voisin) */
     int region, glisse;                       /* sa région (1 : la Vallée, 2 : Brumefer, 3 : l'Archipel ; la musique des routes) ; on glisse sur sa glace (monde.h) */
+    float ombres, lumieres;                   /* « eclairage » de la carte (atelier) : la force de ses ombres et de ses lumières, 1 = normale */
     int sombre;                               /* une grotte toute noire : il faut un Animone Flamme ou Étincelle qui éclaire */   /* la météo (« pluie », « beau:60, pluie:30 », « 12-01..12-31:neige ») ; 1 brillant sur N */
 } Carte;
 static Carte C;
@@ -181,6 +182,7 @@ static void lampePoser(V3 ou) {
     LAMPE = ou; LAMPE_R = LAMPE_RAYON * v; LAMPE_NOIR = C.sombre ? 1 : 0;
     LAMPE_C = vmul(feu ? v3(1.15f, .86f, .56f) : v3(1.08f, 1.02f, .74f), (C.sombre ? .85f : .45f) * v);
 }
+static V3 soleilDirection(V3 base); static void ambianceEclairage(Ambiance *a);   /* eclairage.h */
 /* la lumière du moment : la nuit (bleue, sombre ; les lampes et les fenêtres restent allumées) et la météo, dehors seulement */
 static Ambiance ambianceMoment(Ambiance a) {
     if (C.sombre) {          /* une grotte sombre : on ne voit qu'autour de soi (bien plus loin avec un Animone qui éclaire) */
@@ -188,7 +190,8 @@ static Ambiance ambianceMoment(Ambiance a) {
         a.ciel = a.cielHaut = a.brume; a.nuit = 1; a.soleilC = vmul(a.soleilC, e ? .8f : .55f);
         return a;
     }
-    if (C.interieur || !strcmp(C.ambNom, "grotte") || !strcmp(C.ambNom, "abysses")) return a;
+    if (C.interieur || !strcmp(C.ambNom, "grotte") || !strcmp(C.ambNom, "abysses")) { if (C.interieur) ambianceEclairage(&a); return a; }
+    a.soleil = soleilDirection(a.soleil);          /* le soleil (la lune) tourne avec l'heure */
     const char *m = C.meteo;
     if (!strcmp(m, "pluie") || !strcmp(m, "orage")) {
         V3 g = couleurHex(m[0] == 'o' ? "#5a6270" : "#8a96a4");
@@ -210,6 +213,7 @@ static Ambiance ambianceMoment(Ambiance a) {
     a.soleilC = vlerp(vlerp(a.soleilC, couleurHex("#ffb070"), aube * .5f), couleurHex("#5a6aa8"), n * .85f);
     a.sol = vlerp(a.sol, couleurHex("#141a2a"), n * .8f);
     if (n > a.nuit) a.nuit = n;
+    ambianceEclairage(&a);
     return a;
 }
 /* la météo du moment, comme Animone 2D : une de saison, sinon tirée parmi « beau:60, pluie:30 » (la même toutes les 3 heures du jeu :
@@ -239,7 +243,7 @@ static void meteoMaj(void) {
         r -= w;
     }
 }
-static Mesh JAMBE, LUCIOLE;
+static Mesh JAMBE;
 
 static int solEau(char c);
 /* la hauteur d'une case : 0 = un creux (eau), 1 = le sol, puis un cran de 30 cm par chiffre (2 = 30 cm … 9 = 2,40 m).
@@ -259,6 +263,7 @@ static V3 varier(V3 c, int x, int y, float k) { float f = 1 + (hachef(x, y, 7) -
 
 #include "anime3d.h"       /* les pièces qui bougent : portes, coffres, horloges, feux, fumée */
 #include "decors.h"
+#include "eclairage.h"   /* les vraies ombres, les lumières de la nuit */
 static V3 couleurSol(char c) { return couleurSolNom(c); }
 /* ---- les jointures entre les sols (demande de steve, 2026-12-21 : « créer des jointures entre l'herbe et les chemins ») ----
    Un sol qui pousse (herbe, mousse, neige) déborde sur son voisin plus « nu » (chemin, sable, terre, pavés) : un bord irrégulier
@@ -517,6 +522,8 @@ static int carteCharger(const char *id) {
     C.brillants = (int)jnum(j, "brillants", 200); if (C.brillants < 1) C.brillants = 1;
     C.region = (int)jnum(j, "region", 1); C.glisse = cJSON_IsTrue(cJSON_GetObjectItem(j, "glisse"));
     C.sombre = cJSON_IsTrue(cJSON_GetObjectItem(j, "sombre"));
+    { cJSON *e = cJSON_GetObjectItem(j, "eclairage"); C.ombres = clampf((float)jnum(e, "ombres", 100) / 100, 0, 1.3f); C.lumieres = clampf((float)jnum(e, "lumieres", 100) / 100, 0, 2); }
+    NLUM = 0; EC_LU = 0;                                /* (eclairage.json est relu à chaque carte : un changement venu du NAS se voit) */
     C.ranch = cJSON_IsTrue(cJSON_GetObjectItem(j, "ranch")); C.maison = cJSON_IsTrue(cJSON_GetObjectItem(j, "maison"));
     meteoMaj();
     for (int y = 0; y < C.H; y++) {
@@ -563,7 +570,8 @@ static int carteCharger(const char *id) {
         DECOR_ANGLE = angles[y][x];
         COL_NOTE = bloqDecor[y][x]; COL_K0 = NCOLF; COL_SOL = hauteurSol(x + .5f, y + .5f);     /* les formes notent leur empreinte (rendu.h) */
         int v0 = cd.n;
-        decorPiece(&cd, types[y][x], x, y, types);
+        lumDebut(types[y][x], v3(x + .5f, 0, y + .5f), 0, 0);        /* ce qui brille éclaire autour (eclairage.h) */
+        decorPiece(&cd, types[y][x], x, y, types); lumFin();
         if (C.haut[y][x] >= 40 && strcmp(types[y][x], "statue") && strcmp(types[y][x], "colonne")) {     /* un arbre : sa vraie hauteur, même redessiné dans l'admin */
             float h = 0; for (int i = v0; i < cd.n; i++) { const float *d = cd.v + (size_t)i * VF; if (fabsf(d[0] - x - .5f) < .4f && fabsf(d[2] - y - .5f) < .4f) h = fmaxf(h, d[1] - COL_SOL); }
             C.cime[y][x] = (unsigned char)clampf(h * 20, 0, 255); }
@@ -576,11 +584,13 @@ static int carteCharger(const char *id) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         const char *ty = jstr(o, "type", "maison");
         DECOR_ANGLE = cJSON_IsNumber(cJSON_GetObjectItem(o, "angle")) ? (float)jnum(o, "angle", 0) * PI / 180 : DECOR_SANS_ANGLE;   /* tourné dans l'atelier */
+        lumDebut(ty, v3(x + .5f, 0, y + .5f), 1, 0);
         if (!strcmp(id, "village-joueurs") && strcmp(ty, "serre") && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
             C.fac[C.nfac].x = x; C.fac[C.nfac].y = y; snprintf(C.fac[C.nfac].orig, 24, "%s", ty); C.nfac++; }
         else if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y);
         else batiment(&cd, ty, x, y);
         if (strcmp(id, "village-joueurs")) enseignePoser(&cd, j, o);
+        lumFin();
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
@@ -740,12 +750,6 @@ static void dessinerCarte(void) {
         if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
         else dessinerPerso(&C.pnj[i].corps, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
     }
-    if (C.lucioles) for (int i = 0; i < 40; i++) {
-        float bx = hachef(i, 1, 2) * C.L, bz = hachef(i, 3, 4) * C.H, t = TEMPS * (.3f + hachef(i, 5, 6) * .4f);
-        V3 p = v3(bx + sinf(t + i) * 1.2f, .6f + sinf(t * 1.7f + i) * .4f + hachef(i, 7, 8) * 1.2f, bz + cosf(t * .8f + i) * 1.2f);
-        float a = .5f + .5f * sinf(TEMPS * 3 + i);
-        dessiner(&LUCIOLE, m4mul(m4trans(p), m4echelle(v3(.05f + .03f * a, .05f + .03f * a, .05f + .03f * a))), 1, 1, .6f + .4f * a, 1);
-    }
 }
 static void dessinerEau(void) {
     if (!C.eau.n) return;
@@ -811,6 +815,5 @@ static void carteInit(void) {
     cTronc(&c, transfo(v3(0, -.15f, 0), v3(0, 0, 0), v3(1, .3f, 1)), .075f, .07f, couleurHex("#4a3a2a"), 0, 8);
     cSphere(&c, transfo(v3(0, -.3f, .03f), v3(0, 0, 0), v3(.085f, .055f, .11f)), couleurHex("#5a3a22"), 0, 8, 4);
     JAMBE = envoyer(&c);
-    cSphere(&c, m4id(), couleurHex("#fff3a0"), 1, 6, 4); LUCIOLE = envoyer(&c);
     meteoInit();
 }

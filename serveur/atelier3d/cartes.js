@@ -25,15 +25,15 @@ const HAB_TYPES = [
   ['cartes', '🃏 Joueur de cartes', {role: 'cartes', niveau: 5, argent: 200}], ['cartes-champion', '🏆 Champion de cartes', {role: 'cartes-champion', niveau: 20, argent: 1000}],
   ['dresseur', '⚔ Dresseur (combat)', {dresseur: true, equipe: '', argent: 300, vue: 3, vaincu: ['Bien joué !']}],
   ['exploits', '🎖 Boutique des Exploits', {role: 'exploits'}], ['ranch', '🐄 Fermière du ranch', {role: 'ranch'}], ['pension', '🥚 Pension', {role: 'pension'}],
-  ['panneau', '🪧 Panneau', {panneau: true}]];
-const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard'];
+  ['panneau', '🪧 Panneau', {panneau: true}], ['lumiere', '💡 Lumière', {lumiere: '#ffd890', rayon: 180}]];
+const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard', 'lumiere', 'rayon', 'vacille'];
 const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension'];
 // les objets spéciaux (ils ont leur propre fiche dans le formulaire)
 const HAB_SPECIAUX = ['coffre', 'objet', 'animone', 'barriere', 'interrupteur', 'plaque', 'arbuste', 'obstacle', 'source', 'rocher', 'message', 'scene', 'lumiere',
   'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid'];
 const HAB_ACTIONS = [['immobile', '🧍 Reste sur place'], ['regarde', '👀 Regarde autour de lui'], ['hasard', '🎲 Marche au hasard'], ['trajet', '🛤 Suit un trajet']];
 function habTypeDe(h) {
-  if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';
+  if (h.lumiere) return 'lumiere'; if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';
   if (HAB_ROLES.includes(h.role)) return h.role;
   if (Array.isArray(h.vend) && h.vend.length) return 'marchand'; if (h.cadeau) return 'donne'; if (h.soigne) return 'soigne';
   return 'parle';
@@ -320,7 +320,7 @@ PAGES.cartes = async z => {
   // ---------------------------------------------------------------- un habitant : son type, ce qu'il fait, sa tenue
   function ficheHabitant(h) {
     const boite = el('div', {class: 'f-tab'});
-    const special = HAB_SPECIAUX.find(k => h[k] !== undefined && h[k] !== false);
+    const special = HAB_SPECIAUX.find(k => k !== 'lumiere' && h[k] !== undefined && h[k] !== false);
     const majH = () => { ch(); dessiner(); fiche(); };
     if (special) { boite.append(el('p', {class: 'aide'}, 'Objet spécial : « ' + special + ' » (ses champs sont plus bas).')); return boite; }
     // le type
@@ -331,7 +331,7 @@ PAGES.cartes = async z => {
       const def = copie((HAB_TYPES.find(x => x[0] === e.target.value) || [0, 0, {}])[2]);
       if (e.target.value === 'dresseur' && !def.equipe) def.equipe = ((IDX.animones[0] || {}).id || 'animone') + ':5';
       Object.assign(h, def);
-      if (['dresseur', 'panneau'].includes(e.target.value)) { delete h.action; delete h.trajet; delete h.rayon; }
+      if (['dresseur', 'panneau', 'lumiere'].includes(e.target.value)) { delete h.action; delete h.trajet; delete h.rayon; }
       majH(); }}, ...HAB_TYPES.map(([k, n]) => el('option', {value: k, selected: k === t}, n)))));
     const champ = (titre, cle, type, aide) => el('div', {class: 'f-ligne'}, el('label', {}, titre), el('div', {},
       type === 'liste' ? el('input', {type: 'text', value: (h[cle] || []).join(', '), oninput: e => { h[cle] = e.target.value.split(',').map(s => s.trim()).filter(Boolean); ch(); }})
@@ -343,6 +343,12 @@ PAGES.cartes = async z => {
     if (t === 'cartes' || t === 'cartes-champion') boite.append(champ('Niveau', 'niveau', 'nombre', 'Son deck est choisi selon son niveau.'), champ('Pièces gagnées', 'argent', 'nombre'));
     if (t === 'dresseur') boite.append(champ('Équipe', 'equipe', 'texte', '« animone:niveau », séparés par des virgules (ex. pyrenard:12, salamagma:13).'),
       champ('Pièces gagnées', 'argent', 'nombre'), champ('Vue (cases)', 'vue', 'nombre', 'Il vous voit dans le sens où il est tourné.'));
+    // une lumière posée : elle s'allume le soir (toujours dans une grotte) ; « rayon » est en pixels d'Animone 2D (45 = 1 m)
+    if (t === 'lumiere') { boite.append(
+      el('div', {class: 'f-ligne'}, el('label', {}, 'Couleur'), el('input', {type: 'color', value: /^#[0-9a-f]{6}$/i.test(h.lumiere) ? h.lumiere : '#ffd890', oninput: e => { h.lumiere = e.target.value; ch(); dessiner(); }})),
+      el('div', {class: 'f-ligne'}, el('label', {}, 'Portée'), el('div', {}, el('input', {type: 'range', min: 1, max: 10, step: .5, value: (h.rayon || 180) / 45, oninput: e => { h.rayon = Math.round(e.target.value * 45); e.target.nextSibling.textContent = ' ' + e.target.value + ' m'; ch(); dessiner(); }}), el('span', {}, ' ' + Math.round((h.rayon || 180) / 4.5) / 10 + ' m'))),
+      el('div', {class: 'f-ligne'}, el('label', {}, 'Vacille'), el('input', {type: 'checkbox', checked: !!h.vacille, onchange: e => { if (e.target.checked) h.vacille = true; else delete h.vacille; ch(); }})),
+      el('p', {class: 'aide'}, 'Une petite boule qui éclaire le soir, sans modèle autour. Un lampadaire ou une lanterne (outil Décor) éclaire déjà tout seul.')); return boite; }
     if (t !== 'panneau') boite.append(el('div', {class: 'f-ligne'}, el('label', {}, 'Ce qu\'il dit'), el('textarea', {rows: 2, oninput: e => { h.texte = e.target.value.split('\n').filter(Boolean); ch(); }}, (h.texte || []).join('\n'))));
     // l'action (les habitants ordinaires seulement : un dresseur garde sa place pour sa vue)
     if (t !== 'dresseur' && t !== 'panneau') {
@@ -393,11 +399,21 @@ PAGES.cartes = async z => {
       el('a', {class: 'b gris petit', href: '#habitants/' + cleHab(h)}, 'Ouvrir dans Habitants')));
     return z;
   }
+  // ---------------------------------------------------------------- « eclairage » : les ombres et les lumières de cette carte, en % (source/eclairage.h)
+  function ficheEclairage() {
+    const val = k => { const v = (C().eclairage || {})[k]; return typeof v === 'number' ? v : 100; };
+    const curseur = (k, nom, max) => { const s = el('span', {}, ' ' + val(k) + ' %');
+      return el('div', {class: 'f-ligne'}, el('label', {}, nom), el('div', {}, el('input', {type: 'range', min: 0, max, step: 5, value: val(k), oninput: e => {
+        const o = C().eclairage = C().eclairage || {}; o[k] = +e.target.value; s.textContent = ' ' + o[k] + ' %'; if (o[k] === 100) delete o[k]; if (!Object.keys(o).length) delete C().eclairage; ch(); }}), s)); };
+    return el('div', {class: 'f-tab'}, el('h3', {}, 'Ombres et lumières de cette carte'), curseur('ombres', 'Ses ombres', 130), curseur('lumieres', 'Ses lumières', 200),
+      el('p', {class: 'aide'}, '100 % = comme partout. Pour poser une lumière : outil Habitant, type « Lumière ». Les réglages de tout le jeu : ', el('a', {href: '#nas-lumieres'}, 'Ombres et lumières'), '.'));
+  }
   function reglages() {
     zReg.innerHTML = '';
-    const grands = ['sol', 'hauteurs', 'decor', 'maisons', 'habitants', 'passages', 'entrees', 'largeur', 'hauteur', 'depart'];
+    const grands = ['sol', 'hauteurs', 'decor', 'maisons', 'habitants', 'passages', 'entrees', 'largeur', 'hauteur', 'depart', 'eclairage'];
     zReg.append(el('h2', {}, 'Réglages de la carte'), el('p', {class: 'aide'}, 'Le nom, l\'ambiance, les Animones sauvages, la météo, les Animones en liberté, la musique…'),
       objet(C(), {change: () => { ch(); dessiner(); }, redessiner: reglages, cacher: grands, json: false}, 0),
+      ficheEclairage(),
       el('div', {class: 'outils'}, el('b', {}, 'Taille : ' + L() + ' × ' + H()),
         el('button', {class: 'b gris petit', onclick: () => {
           const t = prompt('Nouvelle taille (largeur x hauteur) :', L() + 'x' + H()); const m = /^(\d+)\s*[x×]\s*(\d+)$/.exec(t || ''); if (!m) return;

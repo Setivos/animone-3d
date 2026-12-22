@@ -76,7 +76,7 @@ static void murPoser(Constr *c, int k, float i, const char *modele) {
 static void construireMurs(void) {
     cJSON *t = intTenture(); const char *haut = jstr(t, "haut", ""), *bas = jstr(t, "bas", ""), *porteM = jstr(t, "porte", ""), *fen = jstr(t, "fenetre", ""); char nuit[48];
     if (estNuit()) { snprintf(nuit, sizeof nuit, "%s-nuit", fen); if (fen[0] && meubleJSON(nuit)) fen = nuit; }
-    V3 cHaut = intCoul(t, "hautCouleur", C.mur), cBas = intCoul(t, "basCouleur", C.murMotif ? C.mur2 : vmul(C.mur, .9f)), baguette = intCoul(t, "baguette", vmul(cBas, .85f)), plinthe = vmul(baguette, .82f);
+    V3 cHaut = intCoul(t, "hautCouleur", C.maison && MUR_NOM[0] ? C.mur : vlerp(C.mur, couleurHex("#fff0d8"), .4f)), cBas = intCoul(t, "basCouleur", C.murMotif ? C.mur2 : vmul(C.mur, .9f)), baguette = intCoul(t, "baguette", vmul(cBas, .85f)), plinthe = vmul(baguette, .82f);
     float yb = bas[0] ? (float)jnum(t, "basHauteur", .72) : .12f, rh = (float)jnum(t, "hautRep", 1), rb = (float)jnum(t, "basRep", 1);
     cJSON *deco = cJSON_GetObjectItem(t, "decors"); int nd = cJSON_GetArraySize(deco);
     for (int k = 0; k < 4; k++) {
@@ -96,7 +96,8 @@ static void construireMurs(void) {
             if (estPorte(k, i)) { depuis = 0; continue; }
             depuis++; int x = k < 2 ? i : (k == 2 ? 0 : C.L - 1), y = k < 2 ? (k == 0 ? 0 : C.H - 1) : i; float a = i + .5f;
             if (MUR_PLEIN[y][x] || i == 0 || i == n - 1 || estPorte(k, i + 1)) continue;
-            if (fen[0] && depuis >= 2) { murPoser(&c, k, a, fen); depuis = -1; }
+            if (fen[0] && depuis >= 2) { if (!estNuit()) lumDebut(fen, k < 2 ? v3(a, 0, e) : v3(e, 0, a), 0, 0);      /* le jour entre par la fenêtre */
+                murPoser(&c, k, a, fen); lumFin(); depuis = -1; }
             else if (nd && depuis >= 1 && hachef(i, k, C.L + C.H) < .75f) { const char *d = cJSON_GetStringValue(cJSON_GetArrayItem(deco, (int)(hachef(i, k, 3) * nd) % nd)); if (d) murPoser(&c, k, a, d); }
         }
         C.murs[k] = envoyer(&c);

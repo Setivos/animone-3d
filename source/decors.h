@@ -455,7 +455,7 @@ static int meubleFormes(Constr *c, cJSON *m) {
         if (FORMES_BRAS >= 0) { const char *l = jstr(f, "lien", ""); if ((!strcmp(l, "bras") ? 1 : !strcmp(l, "coin") ? 2 : 0) != FORMES_BRAS) continue; }
         n++;
         if (ANIM_MODE && FORMES_BRAS < 0) { int a = animSorte(f);           /* elle bouge : dessinée à part (anime3d.h) */
-            if (a) { anime = 1; if (ANIM_MODE == 1 && a < AN_FUMEE) { Constr rien = {0}; formeDessiner(&rien, f, MB, -1); free(rien.v); }   /* (son empreinte au sol et sa lumière, au repos) */
+            if (a) { anime = 1; if (a < AN_FUMEE) { Constr rien = {0}; formeDessiner(&rien, f, MB, -1); free(rien.v); }   /* (son empreinte au sol et sa lumière, au repos) */
                      continue; } }
         formeDessiner(c, f, MB, -1);
     }

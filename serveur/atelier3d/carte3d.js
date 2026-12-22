@@ -201,6 +201,9 @@ function carte3d(zone, o) {
       caseId = idDe(x, y, L);
       const p = [+hb.x + .5, h(x, y), +hb.y + .5], clair = hb === sel;
       if (hb.panneau && F.decors.panneau) { formes(fiche(F.decors.panneau), trans(p), clair); continue; }
+      if (hb.lumiere) {      // une lumière posée : sa boule et le rond qu'elle éclaire
+        formes([{forme: 'sphere', pos: [0, 1.4, 0], taille: [.12, .12, .12], couleur: hb.lumiere}, {forme: 'cylindre', pos: [0, .7, 0], taille: [.02, 1.4, .02], couleur: '#8a7a6a'},
+          ...Array.from({length: 24}, (_, i) => ({forme: 'sphere', pos: [Math.sin(i * Math.PI / 12) * (hb.rayon || 180) / 45, .05, Math.cos(i * Math.PI / 12) * (hb.rayon || 180) / 45], taille: [.07, .04, .07], couleur: hb.lumiere, detail: 'petit'}))], trans(p), clair); continue; }
       if (hb.coffre) { formes([{forme: 'boite', pos: [0, .2, 0], taille: [.3, .2, .22], couleur: '#b87a2a'}, {forme: 'boite', pos: [0, .41, 0], taille: [.31, .03, .23], couleur: '#d9a520'}], trans(p), clair); continue; }
       const m = mmul(trans(p), rotY(habAngle(hb)));
       const T = o.look ? o.look(hb) : null;
@@ -304,7 +307,7 @@ function carte3d(zone, o) {
     for (const p of c.passages) { if (vus.has(p.carte)) continue; vus.add(p.carte); const x = Math.floor(+p.x), y = Math.floor(+p.y); if (x >= 0 && y >= 0 && x < L && y < H) ecrire('→ ' + (p.carte || '?'), [x + .5, hc(x, y) + 1.1, y + .5], '#cfe0ff'); }
     const ch = o.choix(), sel = ch && ch.l === 'habitants' && c.habitants[ch.i];
     if (sel && Array.isArray(sel.trajet)) sel.trajet.forEach((q, i) => { const x = Math.floor(+q[0]), y = Math.floor(+q[1]); if (x >= 0 && y >= 0 && x < L && y < H) ecrire(String(i + 1), [x + .5, hc(x, y) + .85, y + .5], '#ffd2b8'); });
-    if (V.dist < 28) for (const h of c.habitants) { const x = Math.floor(+h.x), y = Math.floor(+h.y); if (!h.panneau && !h.coffre && x >= 0 && y >= 0 && x < L && y < H) ecrire(h.nom || '?', [+h.x + .5, hc(x, y) + 1.55, +h.y + .5], '#fff'); }
+    if (V.dist < 28) for (const h of c.habitants) { const x = Math.floor(+h.x), y = Math.floor(+h.y); if (!h.panneau && !h.coffre && !h.lumiere && x >= 0 && y >= 0 && x < L && y < H) ecrire(h.nom || '?', [+h.x + .5, hc(x, y) + 1.55, +h.y + .5], '#fff'); }
   }
   let rafId = 0;
   const demander = () => { if (!rafId) rafId = requestAnimationFrame(() => { rafId = 0; if (boite.isConnected) dessiner(); }); };

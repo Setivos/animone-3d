@@ -904,14 +904,8 @@ static void histoireDessiner3D(void) {
         case HB_CHANTIER: chantier3dDessiner(h, p); break;
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
-            float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;
-            float v = h->vacille ? .85f + .15f * sinf(TEMPS * 9 + i) * sinf(TEMPS * 5.3f) : 1, r = h->rayon / 260.f;
-            V3 q = vadd(p, v3(0, 1.4f, 0));
-            glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE); glDepthMask(GL_FALSE);
-            dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(r, r, r))), h->lum.x, h->lum.y, h->lum.z, .2f * n * v);
-            dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(r * .4f, r * .4f, r * .4f))), h->lum.x, h->lum.y, h->lum.z, .4f * n * v);
-            glDepthMask(GL_TRUE); glDisable(GL_BLEND);
-            dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(.1f, .1f, .1f))), h->lum.x * 1.3f, h->lum.y * 1.3f, h->lum.z * 1.3f, 1);
+            float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;      /* (sa lumière et son halo : eclairage.h) */
+            V3 q = vadd(p, v3(0, 1.4f, 0)); dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(.1f, .1f, .1f))), h->lum.x * 1.3f, h->lum.y * 1.3f, h->lum.z * 1.3f, 1);
         } break;
         default: break;
         }

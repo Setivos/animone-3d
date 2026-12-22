@@ -54,7 +54,7 @@ static AnimM *animeModele(cJSON *modele) {
     if (!n || NANM >= ANIM_M) return NULL;
     AnimM *a = (AnimM *)calloc(1, sizeof *a); a->modele = modele; ANM[NANM++] = a;
     static Constr parts[ANIM_G]; memset(parts, 0, sizeof parts);
-    int note = COL_NOTE; COL_NOTE = 0;
+    int note = COL_NOTE; COL_NOTE = 0; float (*lumn)(M4, V3, float) = LUMN; LUMN = NULL;      /* (son empreinte et sa lumière sont notées par meubleFormes) */
     cJSON_ArrayForEach(f, cJSON_GetObjectItem(modele, "formes")) {
         int s = animSorte(f); if (!s) continue;
         int miroir = cJSON_IsTrue(cJSON_GetObjectItem(f, "miroir")), rond = !strcmp(jstr(f, "forme", "boite"), "cylindre") || !strcmp(jstr(f, "forme", "boite"), "cone");
@@ -69,7 +69,7 @@ static AnimM *animeModele(cJSON *modele) {
             formeDessiner(&parts[g - a->g], f, m4id(), miroir ? k : -1);
         }
     }
-    COL_NOTE = note;
+    COL_NOTE = note; LUMN = lumn;
     for (int k = 0; k < a->n; k++) if (parts[k].n) a->g[k].m = envoyer(&parts[k]);
     return a;
 }
