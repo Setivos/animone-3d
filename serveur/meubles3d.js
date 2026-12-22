@@ -122,7 +122,7 @@ async function meubleOuvrir(sorte, force) {
   $('mb-nom').value = j.nom || '';
   $('mb-vendu').checked = !!l.vendu; $('mb-vendu').disabled = !l.objets.length;
   const ds = j.dessus || {}; $('mb-petit').checked = !!j.petit; $('mb-dessus-h').value = j.dessus ? ds.haut || 0 : ''; $('mb-dessus-n').value = j.dessus ? ds.places || 3 : 0;
-  $('mb-tourner').checked = !!j.tourner; $('mb-surleau').checked = !!j.surleau; $('mb-traversable').checked = !!j.traversable; $('mb-aligner').checked = !!j.aligner; $('mb-relier').checked = !!j.relier; $('mb-batiment').checked = !!j.batiment; $('mb-varier').value = j.varier || 0;
+  $('mb-tourner').checked = !!j.tourner; $('mb-surleau').checked = !!j.surleau; $('mb-traversable').checked = !!j.traversable; $('mb-aligner').checked = !!j.aligner; $('mb-relier').checked = !!j.relier; $('mb-batiment').checked = !!j.batiment; $('mb-varier').value = j.varier || 0; $('mb-souple').value = j.souple ?? '';
   $('mb-ou').innerHTML = DEC() ? (l.cartes.length ? 'Posé ' + l.poses + ' fois dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 8).map(esc).join(', ') + (l.cartes.length > 8 ? '…' : '') : 'Posé dans aucune carte (l\'atelier → Cartes le propose dans la liste des décors).') :
     (l.objets.length ? l.objets.length + ' objet(s) dans le jeu' : 'Pas d\'objet : seulement un décor des intérieurs') +
     (l.cartes.length ? ' · posé dans ' + l.cartes.length + ' carte(s) : ' + l.cartes.slice(0, 6).map(esc).join(', ') + (l.cartes.length > 6 ? '…' : '') : '') +
@@ -296,7 +296,7 @@ function mbBoutons() {
   $('mb-nom').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-vendu').onchange = () => { MB.change = true; mbEtat(); };
   $('mb-petit').onchange = $('mb-dessus-h').oninput = $('mb-dessus-n').oninput = () => { MB.change = true; mbEtat(); };
-  $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-traversable').onchange = $('mb-aligner').onchange = $('mb-batiment').onchange = $('mb-varier').oninput = () => { MB.change = true; mbEtat(); };
+  $('mb-tourner').onchange = $('mb-surleau').onchange = $('mb-traversable').onchange = $('mb-aligner').onchange = $('mb-batiment').onchange = $('mb-varier').oninput = $('mb-souple').oninput = () => { MB.change = true; mbEtat(); };
   $('mb-relier').onchange = () => { MB.change = true; mbEtat(); mbFiche(); mbGlMaj(); };
   $('mb-ajouter').onclick = () => { mbMemo(); MB.formes.push({forme: 'boite', pos: [0, 0.3, 0], taille: [0.1, 0.1, 0.1], couleur: '#a8743e'}); MB.sel = MB.formes.length - 1; mbTout(); };
   $('mb-dupliquer').onclick = () => { if (MB.sel < 0) return; mbMemo(); const c = JSON.parse(JSON.stringify(MB.formes[MB.sel])); c.pos[0] += 0.05; MB.formes.splice(MB.sel + 1, 0, c); MB.sel++; mbTout(); };
@@ -317,7 +317,7 @@ function mbBoutons() {
   $('mb-enregistrer').onclick = () => agir($('mb-enregistrer'), async () => {
     const variantes = mbVariantes(), base = MB.modeles[''];
     const r = DEC() ? await api('decor_ecrire', {nom: MB.fiche.sorte, version: MB.version, titre: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes,
-                                                 tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, traversable: $('mb-traversable').checked, aligner: $('mb-aligner').checked, relier: $('mb-relier').checked, batiment: $('mb-batiment').checked, varier: +$('mb-varier').value || 0})
+                                                 tourner: $('mb-tourner').checked, surleau: $('mb-surleau').checked, traversable: $('mb-traversable').checked, aligner: $('mb-aligner').checked, relier: $('mb-relier').checked, batiment: $('mb-batiment').checked, varier: +$('mb-varier').value || 0, souple: $('mb-souple').value})
       : await api('meuble_ecrire', {sorte: MB.fiche.sorte, version: MB.version, nom: $('mb-nom').value, formes: base.formes, glb: base.glb, variantes, objets: MB.objets,
                                     vendu: MB.objets.length ? $('mb-vendu').checked : undefined, petit: $('mb-petit').checked,
                                     dessus: +$('mb-dessus-n').value > 0 ? Object.assign({}, MB.fiche.dessus || {centre: [0, 0], place: [0.3, 0.2]},

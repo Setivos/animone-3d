@@ -89,6 +89,8 @@ typedef struct {
     float departX, departZ; int aDepart;
     Mesh eau;
     Bloc blocs[MAX_BLOCS]; int nblocs;          /* le terrain et le décor, en blocs de BLOC m (voir decouperEnBlocs) */
+    Bloc brins[MAX_BLOCS]; int nbrins; Mesh flaques;      /* la nature (nature.h) : les touffes d'herbe, les flaques de la pluie */
+    unsigned char eauLa[CARTE_MAX / BLOC + 1][CARTE_MAX / BLOC + 1]; float vent, brumeK;      /* les blocs où il y a de l'eau ; « vent » et « brouillard » de la carte (1 = normal) */
     Ambiance amb, ambBase; int lucioles; char ambNom[16];   /* ambBase : celle de la carte ; amb : avec l'heure et la météo (ambianceMoment) ; ambNom : jour, foret, grotte, neige… (le combat en tire son arène) */
     struct { int x, y, terrain; char orig[24], type[24]; Mesh m; } fac[16]; int nfac;   /* le Village des Joueurs : la maison de chaque terrain (sa façade, maison.h) */
     int interieur; V3 mur, mur2; int murMotif; Mesh murs[4];      /* un intérieur : 4 murs (nord, sud, ouest, est), cachés quand la caméra est derrière */
@@ -259,6 +261,7 @@ static V3 varier(V3 c, int x, int y, float k) { float f = 1 + (hachef(x, y, 7) -
 
 #include "decors.h"
 static V3 couleurSol(char c) { return couleurSolNom(c); }
+#include "nature.h"
 /* ---- les jointures entre les sols (demande de steve, 2026-12-21 : « créer des jointures entre l'herbe et les chemins ») ----
    Un sol qui pousse (herbe, mousse, neige) déborde sur son voisin plus « nu » (chemin, sable, terre, pavés) : un bord irrégulier
    de sa couleur, un fondu entre les deux couleurs en dessous, et quelques brins d'herbe ; aussi dans les coins (voisin en diagonale).
@@ -522,6 +525,7 @@ static int carteCharger(const char *id) {
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
     chantier3dCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
+    liberer(&C.flaques); for (int i = 0; i < C.nbrins; i++) liberer(&C.brins[i].m);
     for (int k = 0; k < 4; k++) liberer(&C.murs[k]);
     for (int k = 0; k < C.nfac; k++) liberer(&C.fac[k].m);
     for (int i = 0; i < C.npnj; i++) { liberer(&C.pnj[i].corps); persoLiberer(&C.pnj[i].pm); free(C.pnj[i].repl); }
@@ -538,6 +542,7 @@ static int carteCharger(const char *id) {
     C.region = (int)jnum(j, "region", 1); C.glisse = cJSON_IsTrue(cJSON_GetObjectItem(j, "glisse"));
     C.sombre = cJSON_IsTrue(cJSON_GetObjectItem(j, "sombre"));
     C.ranch = cJSON_IsTrue(cJSON_GetObjectItem(j, "ranch")); C.maison = cJSON_IsTrue(cJSON_GetObjectItem(j, "maison"));
+    C.vent = clampf((float)jnum(j, "vent", 1), 0, 3); C.brumeK = clampf((float)jnum(j, "brouillard", 1), .2f, 4);
     meteoMaj();
     for (int y = 0; y < C.H; y++) {
         cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y), *h = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "hauteurs"), y);
@@ -587,6 +592,7 @@ static int carteCharger(const char *id) {
             float h = 0; for (int i = v0; i < cd.n; i++) { const float *d = cd.v + (size_t)i * VF; if (fabsf(d[0] - x - .5f) < .4f && fabsf(d[2] - y - .5f) < .4f) h = fmaxf(h, d[1] - COL_SOL); }
             C.cime[y][x] = (unsigned char)clampf(h * 20, 0, 255); }
         COL_NOTE = 0;
+        natureAssouplir(&cd, v0, hauteurSol(x + .5f, y + .5f), natureSouple(types[y][x], x, y), x + .5f, y + .5f);      /* le vent (nature.h) */
         if (NCOLF > COL_K0) { COLDEB[y][x] = (unsigned short)COL_K0; COLNB[y][x] = (unsigned char)(NCOLF - COL_K0 > 255 ? 255 : NCOLF - COL_K0); C.bloque[y][x] = 3; }
     }
     DECOR_ANGLE = DECOR_SANS_ANGLE;
@@ -606,20 +612,23 @@ static int carteCharger(const char *id) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")))
         panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
-    Constr ct = {0}, ce = {0}; V3 terre = couleurHex("#8a5a34");
+    Constr ct = {0}, ce = {0}, cb = {0}, cf = {0}; V3 terre = couleurHex("#8a5a34");
     if (!C.interieur) for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) solJointures(&ct, x, y);   /* l'herbe déborde sur les chemins */
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) {
         float h = hauteurNiv(C.niv[y][x]);
         V3 col = varier(couleurSol(C.sol[y][x]), x, y, .08f);
         if (((x + y) & 1) && !solEau(C.sol[y][x])) col = vmul(col, C.sol[y][x] == 'J' ? .45f : .97f);   /* J : le damier */
-        cQuad(&ct, v3(x, h, y + 1), v3(x + 1, h, y + 1), v3(x + 1, h, y), v3(x, h, y), col, 0);
+        natureSolCarre(&ct, x, y, h, col, C.sol[y][x]);
+        natureTouffes(&cb, x, y, types[y][x], col);
         if (C.sol[y][x] == ',' && hachef(x, y, 6) < .6f) {   /* l'herbe fleurie : quelques fleurs légères (des cartes en ont des centaines de cases) */
             V3 fc = hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a");
+            int f0 = ct.n;
             for (int i = 0; i < 3; i++) {
                 V3 q = v3(x + .5f + (hachef(x, y, 10 + i) - .5f) * .8f, h, y + .5f + (hachef(x, y, 30 + i) - .5f) * .8f);
                 cTronc(&ct, transfo(vadd(q, v3(0, .07f, 0)), v3(0, 0, 0), v3(1, .14f, 1)), .015f, .015f, couleurHex("#3f8f2f"), 0, 3);
                 cSphere(&ct, transfo(vadd(q, v3(0, .16f, 0)), v3(0, 0, 0), v3(.06f, .04f, .06f)), fc, 0, 5, 2);
             }
+            natureAssouplir(&ct, f0, h, .7f, x + .5f, y + .5f);
         }
         int vx[4] = {1, -1, 0, 0}, vy[4] = {0, 0, 1, -1};
         for (int k = 0; k < 4; k++) {
@@ -636,15 +645,15 @@ static int carteCharger(const char *id) {
             cQuad(&ct, v3(a.x, nh, a.z), v3(b.x, nh, b.z), v3(b.x, lev, b.z), v3(a.x, lev, a.z), s, 0);
             if (lev < h) cQuad(&ct, v3(a.x, lev, a.z), v3(b.x, lev, b.z), v3(b.x, h, b.z), v3(a.x, h, a.z), herbe, 0);
         }
-        if (solEau(C.sol[y][x]))
-            cQuad(&ce, v3(x, -.12f, y + 1), v3(x + 1, -.12f, y + 1), v3(x + 1, -.12f, y), v3(x, -.12f, y),
-                  couleurHex(C.sol[y][x] == 'm' ? "#2f86d8" : C.sol[y][x] == 'w' ? "#5a8a6a" : C.sol[y][x] == 'W' ? "#2a4a6a" : "#4aa3e8"), 0);
+        if (solEau(C.sol[y][x])) {
+            natureEauCase(&ce, x, y, couleurHex(C.sol[y][x] == 'm' ? "#2f86d8" : C.sol[y][x] == 'w' ? "#5a8a6a" : C.sol[y][x] == 'W' ? "#2a4a6a" : "#4aa3e8")); C.eauLa[y / BLOC][x / BLOC] = 1; }
     }
     /* le décor rejoint le terrain, puis tout est découpé en blocs */
     for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * VF; cPointT(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
     free(cd.v);
     C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     C.eau = envoyer(&ce);
+    if (cb.n) C.nbrins = decouperEnBlocs(&cb, BLOC, C.brins, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (C.npnj < MAX_PNJ) {
         Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
         snprintf(h->nom, sizeof h->nom, "%s", jstr(o, "nom", "Habitant"));
@@ -738,6 +747,8 @@ static int carteCharger(const char *id) {
     if (C.interieur) { ambianceInterieur(&C.amb, C.mur); construireMurs(); }
     C.ambBase = C.amb; C.amb = ambianceMoment(C.ambBase);
     cJSON_Delete(j);
+    natureFlaques(&cf); if (cf.n) C.flaques = envoyer(&cf);
+    natureCarte();
     duelPnjAjouter(); boutiquesPlacer();      /* les joueurs de cartes (cartes.h), les vendeurs des Exploits et le marchand ambulant (boutiques.h) */
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
     return 1;
@@ -748,7 +759,8 @@ static void dessinerCarte(void) {
         int cache[4] = {CAM.z < 0, CAM.z > C.H, CAM.x < 0, CAM.x > C.L};
         for (int k = 0; k < 4; k++) if (!cache[k]) dessinerM(&C.murs[k], m4id());
     }
-    for (int i = 0; i < C.nblocs; i++) if (boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
+    for (int i = 0; i < C.nblocs; i++) if (!natureBlocCache(&C.blocs[i]) && boiteVisible(C.blocs[i].mn, C.blocs[i].mx)) { dessinerM(&C.blocs[i].m, m4id()); STATS.blocsVus++; }
+    natureTouffesDessiner();
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
         V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
         if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
@@ -762,10 +774,9 @@ static void dessinerCarte(void) {
     }
 }
 static void dessinerEau(void) {
-    if (!C.eau.n) return;
-    glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(GL_FALSE);
-    glUniform1f(U3.vague, 1); dessiner(&C.eau, m4id(), 1, 1, 1, .72f); glUniform1f(U3.vague, 0);
-    glDepthMask(GL_TRUE); glDisable(GL_BLEND);
+    natureFlaquesDessiner();
+    if (C.eau.n) eauDessiner(&C.eau, 1, MIROIR.pret, 1, 1);
+    MIROIR.pret = 0;
 }
 /* ---- la météo en 3D : pluie, neige, pétales (un maillage de particules fixe, posé en damier autour de la caméra et qui défile) ---- */
 #define MET_T 14.f      /* le côté d'une case de particules (en mètres) */
@@ -826,5 +837,5 @@ static void carteInit(void) {
     cSphere(&c, transfo(v3(0, -.3f, .03f), v3(0, 0, 0), v3(.085f, .055f, .11f)), couleurHex("#5a3a22"), 0, 8, 4);
     JAMBE = envoyer(&c);
     cSphere(&c, m4id(), couleurHex("#fff3a0"), 1, 6, 4); LUCIOLE = envoyer(&c);
-    meteoInit();
+    meteoInit(); natureInit();
 }

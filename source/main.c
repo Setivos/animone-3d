@@ -65,6 +65,7 @@
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "sauvages.h"      /* les Animones sauvages qu'on voit sur les cartes : habitat, fuite, combat au contact */
+#include "vie_nature.h"    /* oiseaux, papillons, poissons, traces, éclaboussures, reflet dans l'eau (nature.h) */
 #include "multi.h"         /* jouer ensemble : rejoindre un ami, arrivées, à deux sur la même console, renfort */
 #include "tactile.h"       /* les pages du menu au doigt : leurs boutons, balayer pour tourner les pages */
 #include "gestes.h"        /* les gestes du héros et des habitants : parler, saluer, donner, défier… */

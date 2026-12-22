@@ -1837,7 +1837,7 @@ static int autotestMaj(float dt) {
                   Constr a = {0}, b = {0}; decorEssai(&a, nom, x, y); DECORS_C = 1; decorEssai(&b, nom, x, y); DECORS_C = 0;
                   int dd = a.n != b.n;
                   if (cJSON_IsTrue(cJSON_GetObjectItem(d, "seulJSON"))) { free(a.v); free(b.v); continue; }   /* refait ou ajouté seulement dans decors3d.json */
-                  if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * VF; k++) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f;
+                  if (!dd && !cJSON_GetObjectItem(d, "tourner")) for (int k = 0; !dd && k < a.n * VF; k++) { int f = k % VF; if (f < 3 || (f >= 6 && f < 9)) dd = fabsf(a.v[k] - b.v[k]) > 3e-3f; }   /* places et couleurs (la texture et l'arrondi du feuillage sont propres au fichier) */
                   if (dd) { diff++; SDL_Log("[test] décor différent du dessin en C : %s (%d / %d sommets)", nom, a.n, b.n); }
                   free(a.v); free(b.v); }
               C.L = L0; C.H = H0; C.interieur = in0;
@@ -3088,6 +3088,55 @@ static int autotestMaj(float dt) {
                 verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sauvages (300 appels, 150 000 triangles)"); capture("93h-lac"); ATH.phase = 15; AT.t = 0; }
             break; }
         if (ATH.phase == 15 && AT.t > .1f) { SVG.force = 0; sauvagesCarte(); P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
+    case 94: { /* la nature qui vit (demande de steve, 2026-12-22) : le vent et l'herbe qui s'écarte, l'eau et ses reflets, les traces de pas,
+                  oiseaux, papillons, poissons, nuages, flaques, brouillard réglable ; et les options pour alléger */
+        static Partie garde; static int rq, rv, rb, k2;
+#define NA_ALLER(carte, px, pz, cam, zoom) do { C.id[0] = 0; mondeEntrer(carte, px, pz); M.camAngle = cam; CAMERA.voulu = zoom; M.banniere = M.infoT = 0; M.nlignes = 0; M.suiv = v3(M.x + .8f, M.y, M.z + .6f); M.ntrace = 0; M.vitesse = 0; AT.t = 0; } while (0)
+        if (ATH.phase == 0) {
+            garde = P; rq = NAT_QUAL; rv = NAT_VENT; rb = NAT_BRUME; NAT_QUAL = NQ_HAUTE; NAT_VENT = 1; NAT_BRUME = NB_NORMAL; heureForcee = 11; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; OPT.rencontres = 0; soignerEquipe();
+            verifier(natJ("vent") && natJ("eau") && natJ("traces") && natTuile("herbe", "texture", "") >= 0 && natTuile("eau", "texture", "") >= 0, "contenu/nature3d.json et ses textures");
+            float d[VF] = {0}; d[9] = .6f; natureSommet(d, .5f); float s = floorf(d[9] / 2) / 50, lum = d[9] - 2 * floorf(d[9] / 2); verifier(fabsf(s - .5f) < .02f && fabsf(lum - .6f) < .01f, "la souplesse d'un sommet se range avec sa lumière");
+            NA_ALLER("bourg-trefle", 16.5f, 12.5f, .3f, 6); verifier(natureSouple("hautes-herbes", 3, 3) > .9f && natureSouple("maison", 3, 3) == 0 && natureSouple("arbre-fleuri", 3, 3) > 0, "l'herbe et les arbres sont souples, pas les maisons");
+            verifier(C.nbrins > 0, "des touffes d'herbe sur les pelouses"); VIE_FORCE = 1; for (int i = 0; i < MAX_OIS; i++) { OIS[i].etat = OI_RIEN; OIS[i].attente = 0; }
+            ATH.phase = 1; break; }
+        if (ATH.phase == 1 && AT.t > .5f) { int n = 0; for (int i = 0; i < MAX_OIS; i++) n += OIS[i].etat == OI_POSE; verifier(n >= 2 && VIE_M[VM_OISEAU].n > 0 && VIE_M[VM_PAPILLON_AILE].n > 0, "des oiseaux se posent autour de nous");
+            SDL_Log("[test] nature, village : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec la nature (300 appels, 150 000 triangles)");
+            capture("99n1-village"); ATH.phase = 23; AT.t = 0; break; }
+        if (ATH.phase == 23 && AT.t > .1f) { for (int i = 0; i < MAX_OIS; i++) if (OIS[i].etat == OI_POSE && !OIS[i].perche) { M.x = OIS[i].p.x + .9f; M.z = OIS[i].p.z + .9f; ATH.i = i; break; } ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .3f) { verifier(OIS[ATH.i].etat == OI_PART, "quand on approche, l'oiseau s'envole"); VIE_FORCE = 0;
+            int ok = 0; NA_ALLER("route-1", 8.5f, 15.5f, 0, 4.5f); for (int z = 4; z < C.H - 4 && !ok; z++) for (int x = 3; x < C.L - 3 && !ok; x++) if (C.herbe[z][x] && C.herbe[z][x + 1] && C.herbe[z + 1][x] && C.herbe[z][x - 1] && !C.bloque[z][x]) { M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; M.suiv = v3(M.x + 1, M.y, M.z + .5f); ok = 1; }
+            verifier(ok, "les hautes herbes de la Route 1"); ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { verifier(NPOUSSES[0][3] > .5f && fabsf(NPOUSSES[0][0] - M.x) < .1f, "l'herbe s'écarte autour du héros"); capture("99n2-hautes-herbes"); ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .1f) { NA_ALLER("lac-cache", 11.5f, 10.5f, 0, 7); int ok = 0;
+            for (int z = 6; z < C.H - 3 && !ok; z++) for (int x = 4; x < C.L - 4 && !ok; x++) if (svSol(x, z) && !C.herbe[z][x] && svEau(x, z - 1) && svEau(x, z - 3) && svEau(x + 2, z - 2)) { M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; M.suiv = v3(M.x + .8f, M.y, M.z + .3f); ok = 1; }
+            verifier(ok && C.eau.n > 0, "au bord du lac"); M.angle = PI; ATH.phase = 5; ATH.i = 0; AT.t = 0; break; }
+        if (ATH.phase == 5) { if (MIROIR.l && MIROIR.tex) ATH.i = 1; if (AT.t > .9f && !k2) { k2 = 1; natureEclabousser(v3(M.x - 1, EAU_Y, M.z - 2), .8f, 1); }
+            if (AT.t > 1.1f) { int n = 0; for (int i = 0; i < MAX_POI; i++) if (POI[i].on) { n++; if (!poissonEau(POI[i].x, POI[i].z)) n = -99; } verifier(n > 0, "des poissons nagent dans le lac, jamais sur la rive"); verifier(ATH.i, "le décor se reflète dans l'eau");
+                SDL_Log("[test] nature, lac : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget au bord de l'eau, avec le reflet"); capture("99n3-lac"); k2 = 0; ATH.phase = 6; AT.t = 0; } break; }
+        if (ATH.phase == 6 && AT.t > .1f) {      /* des pas dans la neige : la première carte enneigée avec une allée libre */
+            int ok = 0; cJSON *l = lireJSON("cartes/liste.json"), *o;
+            cJSON_ArrayForEach(o, l) { const char *id = cJSON_IsString(o) ? o->valuestring : jstr(o, "id", ""); char f[96]; snprintf(f, sizeof f, "cartes/%s.json", id); cJSON *j = lireJSON(f); if (!j) continue;
+                int n = 0; cJSON *r; cJSON_ArrayForEach(r, cJSON_GetObjectItem(j, "sol")) for (const char *q = cJSON_GetStringValue(r); q && *q; q++) n += *q == 'n'; int in = cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur")); cJSON_Delete(j); if (n < 200 || in) continue;
+                NA_ALLER(id, 5.5f, 5.5f, .4f, 5); if (!natureDehors()) continue;
+                for (int z = 4; z < C.H - 6 && !ok; z++) for (int x = 4; x < C.L - 4 && !ok; x++) { ok = 1; for (int q = 0; q < 5; q++) if (C.sol[z + q][x] != 'n' || !svSol(x, z + q) || C.herbe[z + q][x] || C.niv[z + q][x] != C.niv[z][x]) ok = 0; if (ok) { M.x = x + .5f; M.z = z + 4.5f; } }
+                if (ok) break; }
+            cJSON_Delete(l); verifier(ok, "une carte sous la neige"); M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x + .5f, M.y, M.z + .6f); M.ntrace = 0; M.camAngle = 0; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7) { IN.my = -1; ETAT = E_MONDE; if (AT.t > 1.1f) { int a = 0, b = 0; for (int i = 0; i < NTRACES; i++) { a += !TRACES[i].patte; b += TRACES[i].patte; } verifier(a >= 5 && b >= 2, "des traces de chaussures et de pattes dans la neige"); capture("99n4-traces-neige"); ATH.phase = 8; AT.t = 0; } break; }
+        if (ATH.phase == 8 && AT.t > .1f) { snprintf(meteoForcee, sizeof meteoForcee, "pluie"); NA_ALLER("bourg-trefle", 12.5f, 12.5f, .3f, 5); MOUILLE = 1; verifier(NFLAQ > 0 && C.flaques.n > 0, "des flaques sur les chemins");
+            for (int i = 0; i < NFLAQ; i++) if (svSol((int)FLAQ[i].x, (int)FLAQ[i].z + 1)) { M.x = FLAQ[i].x; M.z = FLAQ[i].z + 1; break; } M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x + .8f, M.y, M.z + .5f); k2 = 0; ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9) { if (AT.t < .45f) IN.my = -1; if (natureFlaqueAu(M.x, M.z)) k2 = 1; if (AT.t > .5f) { verifier(k2, "on patauge dans une flaque"); capture("99n5-pluie-flaques"); ATH.phase = 10; AT.t = 0; } break; }
+        if (ATH.phase == 10 && AT.t > .1f) { snprintf(meteoForcee, sizeof meteoForcee, "beau"); MOUILLE = 0; heureForcee = 7; NA_ALLER("bourg-trefle", 12.5f, 15.5f, .3f, 13); ATH.phase = 11; break; }
+        if (ATH.phase == 11 && AT.t > .9f) { capture("99n6-matin-brume"); ATH.phase = 20; AT.t = 0; break; }
+        if (ATH.phase == 20 && AT.t > .1f) { heureForcee = 11; NAT_BRUME = NB_AUCUN; ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .3f) { Ambiance a = C.amb; natureBrume(&a); verifier(a.brumeLoin > 200, "brouillard « Aucun » : on voit jusqu'au bout"); capture("99n7-sans-brouillard"); ATH.i = STATS_IMAGE.triangles; ATH.phase = 21; AT.t = 0; break; }
+        if (ATH.phase == 21 && AT.t > .1f) { NAT_BRUME = NB_PROCHE; NAT_QUAL = NQ_LEGERE; NAT_VENT = 0; ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .3f) { verifier(STATS_IMAGE.triangles < ATH.i, "brouillard « Proche », détails « Légers » : moins à dessiner"); capture("99n8-leger"); ATH.phase = 22; AT.t = 0; break; }
+        if (ATH.phase == 22 && AT.t > .1f) {
+            pageOuvrir(PG_OPTIONS); MN.sel = OPT_VENT; IN.a = 1; ATH.phase = 14; AT.t = 0; break; }
+        if (ATH.phase == 14 && AT.t > .2f) { char *t = lireDonnee("options.json"); verifier(NAT_VENT == 1 && t && strstr(t, "\"vent\":\t1") && strstr(t, "\"brouillard\":\t2"), "option « Herbe et feuillages » : changée et gardée"); free(t); capture("99n9-options"); ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .1f) { MN.page = PG_AUCUNE; NAT_QUAL = rq; NAT_VENT = rv; NAT_BRUME = rb; optionsSauver(); P = garde; OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+#undef NA_ALLER
         break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);

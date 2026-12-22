@@ -2,13 +2,25 @@
 #pragma once
 
 /* ---- shaders ---- */
+/* aC.a : « lumineux » (0 à 1) + 2 x la souplesse (0 à 50 : ce que le vent plie et ce qui s'écarte au passage ; natureSouple, nature.h).
+   uVent : direction (x, z) x force, temps, 1 = ça bouge ; uPousse : ceux qui passent dans l'herbe (x, y, z, rayon) ;
+   uNuages : le décalage de l'ombre des nuages (x, z) et sa force ; uBrins : la distance où les touffes d'herbe disparaissent (0 : pas des touffes) */
+#define NPOUSSE 6
 static const char *VS3D =
     "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec3 aU;\n"
-    "uniform mat4 uVP; uniform mat4 uM; uniform float uTemps; uniform float uVague;\n"
+    "uniform mat4 uVP; uniform mat4 uM; uniform vec4 uVent; uniform vec4 uPousse[6]; uniform vec3 uNuages; uniform vec4 uBrins;\n"
     "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU;\n"
-    "void main(){ vec4 w = uM * vec4(aP,1.0);\n"
-    "  if (uVague > 0.0) w.y += (sin(w.x*1.7+uTemps*1.6)+sin(w.z*2.3+uTemps*1.1))*0.025;\n"
-    "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = aC; vU = aU; gl_Position = uVP * w; }\n";
+    "void main(){ vec4 w = uM * vec4(aP,1.0); float pal = max(floor(aC.a*0.5), 0.0); float s = pal*0.02; vec3 col = aC.rgb;\n"
+    "  if (uVent.w > 0.5 && s > 0.0) { float t = uVent.y; vec2 o = w.xz;\n"
+    "    float rafale = sin(o.x*0.35 + o.y*0.24 - t*1.1)*0.5 + 0.5, frisson = sin(o.x*1.9 + o.y*1.3 + t*2.7);\n"
+    "    w.xz += uVent.xz * s * (rafale*0.13 + frisson*0.05); w.y -= s*rafale*0.02;\n"
+    "    for (int i = 0; i < 6; i++) { vec2 d = o - uPousse[i].xz; float l = length(d);\n"
+    "      float k = clamp(1.0 - l/max(uPousse[i].w, 0.001), 0.0, 1.0) * step(abs(w.y - uPousse[i].y - 0.4), 1.1) * s;\n"
+    "      w.xz += d/(l + 0.06) * k*0.42; w.y -= k*0.24; } }\n"
+    "  if (uBrins.w > 0.0) w.y -= s * 0.5 * smoothstep(uBrins.w*0.7, uBrins.w, distance(w.xz, uBrins.xz));\n"
+    "  if (uNuages.z > 0.0) { float o = sin(w.x*0.13 + uNuages.x) + sin(w.z*0.16 + uNuages.y) + sin((w.x - w.z)*0.09 + uNuages.x*0.7);\n"
+    "    col *= 1.0 - uNuages.z * smoothstep(0.7, 1.5, o); }\n"
+    "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = vec4(col, aC.a - pal*2.0); vU = aU; gl_Position = uVP * w; }\n";
 /* vU : coordonnées de texture (en répétitions) et case de l'atlas des textures (TEX_MODELES, textures.h), −1 : sans texture ;
    256 et plus : une grande case de 256 x 256 (les modèles peints, les grandes images des .glb), 8 x 8 grandes cases */
 static const char *FS3D =
@@ -16,7 +28,8 @@ static const char *FS3D =
     "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; uniform sampler2D uAtlas;\n"
     "uniform vec3 uSoleil; uniform vec3 uSoleilC; uniform vec3 uCiel; uniform vec3 uSol; uniform vec3 uBrume; uniform vec2 uBrumeD;\n"
     "uniform vec3 uCam; uniform vec4 uTeinte; uniform float uBrut; uniform float uNuit; uniform vec4 uLampe; uniform vec4 uLampeC;\n"
-    "void main(){ vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb;\n"
+    "uniform float uCoupe; uniform vec3 uVoile;\n"     /* uCoupe : rien sous cette hauteur (le reflet dans l'eau) ; uVoile : la nappe de brume au sol (hauteur, épaisseur, force) */
+    "void main(){ if (vW.y < uCoupe) discard; vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb;\n"
     "  if (vU.z > -0.5) { float t = floor(vU.z + 0.5); vec2 o; float g;\n"
     "    if (t > 255.5) { t -= 256.0; o = vec2(mod(t, 8.0), floor(t / 8.0)) * 256.0; g = 255.0; }\n"
     "    else { o = vec2(mod(t, 16.0), floor(t / 16.0)) * 128.0; g = 127.0; }\n"
@@ -27,7 +40,8 @@ static const char *FS3D =
     "  vec3 v = normalize(uCam - vW); float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0) * 0.22;\n"
     "  vec3 col = c * (hemi*0.55 + uSoleilC*l*0.62) + rim * uCiel;\n"
     "  col = mix(col, c * (1.15 + uNuit*0.4), vC.a);\n"
-    "  float d = length(uCam - vW); float b = clamp((d - uBrumeD.x)/(uBrumeD.y - uBrumeD.x), 0.0, 1.0);\n"
+    "  float d = length(uCam - vW); float b = clamp((d - uBrumeD.x)/(uBrumeD.y - uBrumeD.x), 0.0, 1.0); b = b*(0.6 + 0.4*b);\n"
+    "  if (uVoile.z > 0.0) b = max(b, uVoile.z * exp(-max(vW.y - uVoile.x, 0.0)/uVoile.y) * smoothstep(4.0, 16.0, d));\n"
     "  if (uLampe.w > 0.0) { vec3 e = uLampe.xyz - vW; float r = length(e) / uLampe.w; float k = clamp(1.0 - r, 0.0, 1.0);\n"     /* l'Animone qui éclaire : une lumière ronde autour de lui */
     "    col += c * uLampeC.rgb * k * (0.6 + 0.4*max(dot(n, e / (r * uLampe.w + 0.001)), 0.0)) * (1.0 - vC.a) * clamp(1.0 - col, 0.0, 1.0);\n"
     "    b = mix(b, smoothstep(0.6, 1.0, r), uLampeC.a); }\n"     /* dans une grotte noire, l'ombre se compte depuis lui, plus depuis la caméra */
@@ -57,7 +71,7 @@ static GLuint TEX_MODELES;   /* l'atlas des textures des modèles (textures.h) :
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
 typedef struct { int appels, triangles, blocs, blocsVus, panneaux; } Stats;
 static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
-typedef struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur; } Uniformes3D;
+typedef struct { GLint vp, m, vent, pousse, nuages, brins, coupe, voile, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur; } Uniformes3D;
 static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
 static GLint U2proj;
 
@@ -322,8 +336,11 @@ static int decouperEnBlocs(Constr *c, float taille, Bloc *blocs, int max, int nx
 
 /* la lumière de l'Animone qui éclaire (grottes) : posée avant scene3D, oubliée après ; LAMPE_NOIR : 1 = la grotte est toute noire autour */
 static V3 LAMPE, LAMPE_C; static float LAMPE_R, LAMPE_NOIR;
+/* la nature (nature.h) : pareil, posée par natureScene avant scene3D ; à 0 (combat, aperçus…) rien ne bouge */
+static struct { float vent[4], pousse[NPOUSSE][4], nuages[3], voile[3]; } NATV;
+static float SCENE_COUPE = -1000; static Ambiance SCENE_A;      /* SCENE_A : la lumière de la scène en cours (l'eau, les nuages) */
 static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
-    VP = m4mul(proj, vue); CAM = cam; plansCalculer();
+    VP = m4mul(proj, vue); CAM = cam; SCENE_A = *a; plansCalculer();
     for (int k = 1; k >= 0; k--) {   /* les deux programmes 3D reçoivent la même scène ; on finit sur P3 */
         Uniformes3D *u = k ? &U3OS : &U3;
         glUseProgram(k ? P3OS : P3);
@@ -331,10 +348,12 @@ static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
         glUniform3f(u->soleil, a->soleil.x, a->soleil.y, a->soleil.z); glUniform3f(u->soleilC, a->soleilC.x, a->soleilC.y, a->soleilC.z);
         glUniform3f(u->ciel, a->ciel.x, a->ciel.y, a->ciel.z); glUniform3f(u->sol, a->sol.x, a->sol.y, a->sol.z);
         glUniform3f(u->brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(u->brumeD, a->brumeProche, a->brumeLoin);
-        glUniform3f(u->cam, cam.x, cam.y, cam.z); glUniform1f(u->temps, TEMPS); glUniform1f(u->nuit, a->nuit);
-        glUniform1f(u->vague, 0); glUniform1f(u->brut, 0);
+        glUniform3f(u->cam, cam.x, cam.y, cam.z); glUniform1f(u->nuit, a->nuit); glUniform1f(u->brut, 0);
+        glUniform1f(u->coupe, SCENE_COUPE); glUniform3f(u->voile, NATV.voile[0], NATV.voile[1], NATV.voile[2]);
         glUniform4f(u->lampe, LAMPE.x, LAMPE.y, LAMPE.z, LAMPE_R); glUniform4f(u->lampeC, LAMPE_C.x, LAMPE_C.y, LAMPE_C.z, LAMPE_NOIR);
     }
+    glUniform4fv(U3.vent, 1, NATV.vent); glUniform4fv(U3.pousse, NPOUSSE, NATV.pousse[0]); glUniform3fv(U3.nuages, 1, NATV.nuages); glUniform4f(U3.brins, 0, 0, 0, 0);   /* (P3) */
+    memset(&NATV, 0, sizeof NATV);
     LAMPE_R = 0;
     glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE); glEnable(GL_CULL_FACE); glCullFace(GL_BACK); glFrontFace(GL_CCW);
 }
@@ -397,7 +416,7 @@ static void renduInit(void) {
     for (int k = 0; k < 2; k++) {
         GLuint p = k ? P3OS : P3; Uniformes3D *u = k ? &U3OS : &U3;
 #define U(n) glGetUniformLocation(p, n)
-        u->vp = U("uVP"); u->m = U("uM"); u->temps = U("uTemps"); u->vague = U("uVague"); u->soleil = U("uSoleil"); u->soleilC = U("uSoleilC");
+        u->vp = U("uVP"); u->m = U("uM"); u->vent = U("uVent"); u->pousse = U("uPousse"); u->nuages = U("uNuages"); u->brins = U("uBrins"); u->coupe = U("uCoupe"); u->voile = U("uVoile"); u->soleil = U("uSoleil"); u->soleilC = U("uSoleilC");
         u->ciel = U("uCiel"); u->sol = U("uSol"); u->brume = U("uBrume"); u->brumeD = U("uBrumeD"); u->cam = U("uCam"); u->teinte = U("uTeinte");
         u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs"); u->lampe = U("uLampe"); u->lampeC = U("uLampeC");
         glUseProgram(p); glUniform1i(U("uAtlas"), 0);

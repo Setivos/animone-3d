@@ -34,6 +34,8 @@ const CHAMPS = {
   date: {n: 'Seulement entre', periode: 1},
   meteo: {n: 'Météo', paires: {choix: METEOS, nombre: 'Chance', u: '%', defaut: 50, seul: 100}, a: 'Le jeu tire une météo dans cette liste (la même pendant 3 heures).'},
   meteoDate: {n: 'Météo de saison', periode: 1, meteo: 1, a: 'Entre ces deux dates, cette météo-là à la place du tirage.'},
+  vent: {n: 'Vent', a: '0 = pas de vent, 1 = normal, 3 = très fort.', min: 0, max: 3, pas: 0.1},
+  brouillard: {n: 'Brouillard au loin', a: 'La distance où il commence : 1 = normal, plus petit = plus près, plus grand = plus loin.', min: 0.2, max: 4, pas: 0.1},
   promeneurs: {n: 'Animones en liberté', a: 'Ils se promènent sur la carte. Là où il y a des Animones sauvages, ce sont les sauvages qui se promènent.'},
   habitat: {n: 'Où il vit', choix: [['', 'Selon son squelette'], ['sol', 'Par terre'], ['eau', 'Dans l\'eau'], ['arbre', 'Dans les arbres'], ['nuit', 'Dehors la nuit seulement']]},
   // ---- les variantes rares (variantes_rares.json)
@@ -180,6 +182,17 @@ function champPuces(v, ref, ctx) {
   };
   dessiner(); return z;
 }
+/* une liste de couleurs : une case par couleur, ✕ et « + Ajouter » */
+function champCouleurs(v, ctx) {
+  const z = el('div', {class: 'f-puces'});
+  const dessiner = () => {
+    z.innerHTML = '';
+    v.forEach((c, i) => z.append(el('span', {class: 'f-puce'}, el('input', {type: 'color', value: c, title: c, oninput: e => { v[i] = e.target.value; ctx.change(); }}),
+      v.length > 1 ? el('button', {title: 'Enlever', onclick: () => { v.splice(i, 1); ctx.change(); dessiner(); }}, '✕') : '')));
+    z.append(el('button', {class: 'b gris petit', onclick: () => { v.push(v[v.length - 1] || '#ffffff'); ctx.change(); dessiner(); }}, '+ Ajouter'));
+  };
+  dessiner(); return z;
+}
 /* un dictionnaire {clé: valeur} (objets {id: nombre}, décors {nom: réglages}…) : une ligne par clé, ✕, et « + Ajouter » */
 function dico(o, k0, ctx, profondeur) {
   const i = infoChamp(k0, ctx), ref = i.ref || REFS[k0], z = el('div', {class: 'f-tab'});
@@ -224,6 +237,7 @@ function champ(parent, cle, ctx, profondeur) {
     if (typeof v === 'string' && (v.length > 70 || v.includes('\n') || cle === 'description')) return el('textarea', {rows: Math.min(8, 2 + Math.floor(v.length / 90)), oninput: e => maj(e.target.value)}, v);
     return el('input', {type: 'text', value: v == null ? '' : v, list: ref, placeholder: v === null ? '(rien)' : '', oninput: e => maj(e.target.value === '' && v === null ? null : e.target.value)});
   }
+  if (Array.isArray(v) && i.couleurs) return champCouleurs(v, ctx);
   if (Array.isArray(v)) {
     const prims = v.every(x => x === null || typeof x !== 'object');
     if (prims && v.length && v.every(x => typeof x === 'number'))
