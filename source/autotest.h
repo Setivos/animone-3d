@@ -168,7 +168,7 @@ static void autotestEffets2D(void) {
 }
 /* ---- lot 2, l'histoire : jouer une conversation et un combat jusqu'au bout (étapes 46 et suivantes) ---- */
 static struct { int i, argent, vuCombat, phase; float k; } ATH;
-/* l'attaque a figée à l'instant u, dans un combat (étape 85) ; cote : le lanceur */
+/* l'attaque a figée à l'instant u, dans un combat (étape 86) ; cote : le lanceur */
 static void atFigerAttaque(int a, float u, int cote, float dt) {
     Modele *m = bModele(cote); B.etat = B_MENU; B.nev = B.iev = 0; B.intro = 5; B.attCible = 0;
     B.attAtt = a; B.attCote = cote; B.attType = typeIdx(ATT[a].type); B.attPuis = ATT[a].puissance; B.attGeste = gesteAttaque(a, m->famille); B.attD = GESTES3D[B.attGeste].duree;
