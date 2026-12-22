@@ -227,11 +227,13 @@ PAGES.cartes = async z => {
   cv.onpointerdown = e => appuyer(e, cv); cv.onpointermove = glisser; cv.onpointerup = lacher;
   cv.oncontextmenu = e => e.preventDefault();
   zone.onwheel = e => { if (vue === '3d' || !e.ctrlKey) return; e.preventDefault(); zoom = Math.max(8, Math.min(48, zoom + (e.deltaY < 0 ? 2 : -2))); dessiner(); };
+  // le décor de saison à l'écran (saisons.js) : aucun pour travailler, ou une saison pour voir
+  const SAISONS = ((await api('atelier/lire', {chemin: 'saisons3d.json'}).catch(() => ({donnees: {}}))).donnees || {}).saisons || []; let saisonVue = 'non';
   async function montrerVue(v) {
     vue = v; localStorage.setItem('atelier-vue-cartes', v); zone.innerHTML = ''; survolXY = null;
     if (v === '3d') {
       await formes3dCharger();
-      v3d = carte3d(zone, {carte: C, choix: () => choix, sol: s => SOLC[s] || '#7cc24f', look: lookTriangles});
+      v3d = carte3d(zone, {carte: C, choix: () => choix, sol: s => SOLC[s] || '#7cc24f', look: lookTriangles, saison: () => ({liste: SAISONS, voulu: saisonVue})});
       if (!v3d) { vue = 'dessus'; zone.append(cv); }
       else {
         zone.style.overflow = 'hidden';
@@ -252,7 +254,8 @@ PAGES.cartes = async z => {
     zOutils.append(el('span', {class: 'aide'}, ' Pinceau'), el('select', {onchange: e => { pinceau = +e.target.value; }}, ...[1, 2, 3, 5].map(n => el('option', {value: n, selected: n === pinceau}, n + '×' + n))),
       el('button', {class: 'b gris petit', title: 'Ctrl+Z', onclick: annuler}, '↶'), el('button', {class: 'b gris petit', title: 'Ctrl+Y', onclick: refaire}, '↷'),
       ...(vue === '3d' && v3d ? [el('button', {class: 'b gris petit', title: 'Tourner la vue', onclick: () => v3d.tourner(-Math.PI / 4)}, '⟲'), el('button', {class: 'b gris petit', title: 'Tourner la vue', onclick: () => v3d.tourner(Math.PI / 4)}, '⟳'),
-        el('button', {class: 'b gris petit', title: 'Voir toute la carte', onclick: () => v3d.recentrer()}, '⌖')] : []),
+        el('button', {class: 'b gris petit', title: 'Voir toute la carte', onclick: () => v3d.recentrer()}, '⌖'),
+        el('select', {title: 'Voir la carte avec son décor de saison (rien n\'est changé dans la carte)', onchange: e => { saisonVue = e.target.value; dessiner(); }}, ...[['non', '🍂 sans saison'], ['aujourdhui', "aujourd'hui"], ...SAISONS.map(s => [s.id, s.nom])].map(([v, n]) => el('option', {value: v, selected: v === saisonVue}, n)))] : []),
       el('button', {class: 'b gris petit', onclick: () => { if (vue === '3d' && v3d) { v3d.V.dist = Math.min(160, v3d.V.dist * 1.25); v3d.V.pickSale = true; v3d.dessiner(); } else { zoom = Math.max(8, zoom - 4); dessiner(); } }}, '−'),
       el('button', {class: 'b gris petit', onclick: () => { if (vue === '3d' && v3d) { v3d.V.dist = Math.max(3, v3d.V.dist * .8); v3d.V.pickSale = true; v3d.dessiner(); } else { zoom = Math.min(48, zoom + 4); dessiner(); } }}, '+'));
     zPal.innerHTML = '';
@@ -288,6 +291,8 @@ PAGES.cartes = async z => {
     zFiche.append(el('h3', {style: 'margin:.2em 0'}, {habitants: 'Habitant', passages: 'Passage', decor: 'Décor', maisons: 'Bâtiment', entrees: 'Entrée'}[choix.l] + ' (' + o.x + ', ' + o.y + ')'),
       ['decor', 'maisons', 'habitants'].includes(choix.l) ? ficheTourner(o) : '',
       choix.l === 'decor' ? ficheTraversable(o) : '',
+      choix.l === 'decor' ? el('div', {class: 'outils'}, el('b', {}, 'Saison : '), el('select', {onchange: e => { memo(); if (e.target.value) o.saison = e.target.value; else delete o.saison; ch(); dessiner(); fiche(); }},
+        ...[['', 'toute l\'année'], ...SAISONS.map(s => [s.id, 'seulement : ' + s.nom])].map(([v, n]) => el('option', {value: v, selected: v === (o.saison || '')}, n)))) : '',
       choix.l === 'habitants' ? ficheHabitant(o) : '',
       el('details', {open: choix.l !== 'habitants'}, el('summary', {class: 'aide', style: 'cursor:pointer'}, 'Tous les champs'),
       objet(o, {change: () => { ch(); dessiner(); }, redessiner: fiche}, 0)),
@@ -395,9 +400,11 @@ PAGES.cartes = async z => {
   }
   function reglages() {
     zReg.innerHTML = '';
-    const grands = ['sol', 'hauteurs', 'decor', 'maisons', 'habitants', 'passages', 'entrees', 'largeur', 'hauteur', 'depart'];
+    const grands = ['sol', 'hauteurs', 'decor', 'maisons', 'habitants', 'passages', 'entrees', 'largeur', 'hauteur', 'depart', 'saison'];
     zReg.append(el('h2', {}, 'Réglages de la carte'), el('p', {class: 'aide'}, 'Le nom, l\'ambiance, les Animones sauvages, la météo, les Animones en liberté, la musique…'),
       objet(C(), {change: () => { ch(); dessiner(); }, redessiner: reglages, cacher: grands, json: false}, 0),
+      C().interieur ? '' : el('div', {class: 'outils'}, el('b', {}, 'Décor de saison : '), el('select', {onchange: e => { memo(); if (e.target.value) C().saison = e.target.value; else delete C().saison; ch(); dessiner(); }},
+        ...[['', 'selon les dates'], ['non', 'jamais'], ...SAISONS.map(s => [s.id, 'toujours : ' + s.nom])].map(([v, n]) => el('option', {value: v, selected: v === (C().saison || '')}, n)))),
       el('div', {class: 'outils'}, el('b', {}, 'Taille : ' + L() + ' × ' + H()),
         el('button', {class: 'b gris petit', onclick: () => {
           const t = prompt('Nouvelle taille (largeur x hauteur) :', L() + 'x' + H()); const m = /^(\d+)\s*[x×]\s*(\d+)$/.exec(t || ''); if (!m) return;

@@ -139,3 +139,10 @@ ul.afaire { padding-left:1.2em; } ul.afaire li { margin:.3em 0; }
 .photos-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .photo-carte img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; image-rendering: auto; }
 .photo-carte div { margin: 6px 0; font-size: 14px; }
+/* Décor de saison : la liste des saisons, la carte en 3D, la fiche */
+.saisons-3 { display:grid; grid-template-columns:230px minmax(320px, 1fr) minmax(340px, 460px); gap:1em; align-items:start; }
+.saisons-3 > :nth-child(2) { position:sticky; top:4.5em; overflow:hidden; }
+.saisons-3 .f-ligne { grid-template-columns:130px 1fr; }
+.saisons-3 .f-ligne input[type=color] { width:2.6em; height:2em; padding:.1em; }
+.saisons-3 .f-ligne select { width:auto; }
+@media (max-width:1150px) { .saisons-3 { grid-template-columns:1fr; } .saisons-3 > :nth-child(2) { position:static; } }

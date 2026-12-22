@@ -462,6 +462,7 @@ static void facadesDessiner(void) {
         if (strcmp(ty, C.fac[k].type) || !C.fac[k].m.n) {        /* une nouvelle façade : on refait la maison */
             liberer(&C.fac[k].m); Constr c = {0};
             if (!strcmp(ty, "maison") || !strcmp(ty, "maison-verte")) maison(&c, ty, C.fac[k].x, C.fac[k].y); else batiment(&c, ty, C.fac[k].x, C.fac[k].y);
+            saisonBatiment(&c, 0, ty, C.fac[k].x, C.fac[k].y, 1);
             C.fac[k].m = envoyer(&c); snprintf(C.fac[k].type, sizeof C.fac[k].type, "%s", ty); }
         V3 o = v3(C.fac[k].x + .5f, 0, C.fac[k].y + .5f);
         if (boiteVisible(vadd(o, v3(-1.6f, -1, -1.6f)), vadd(o, v3(1.6f, 5, 1.6f)))) dessinerM(&C.fac[k].m, m4id());

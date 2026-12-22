@@ -818,6 +818,18 @@ reste dans la garde-robe toute l'année ; hors saison, Mon apparence dit quand e
 dates, vente selon les dates / ouverte / fermée, remise, annonce, nouvelles saisons ; la saison et le prix de chaque pièce sont dans « Comment avoir les pièces ».
 Dessins : `tools/personnages3d_saisons.py` ; jeu : `source/tenues.h` ; étape 86 du scénario.
 
+### Le décor de saison (idée choisie par steve, 2026-12-22)
+
+Les cartes s'habillent toutes seules selon la date, sans changer un seul modèle (`contenu/saisons3d.json`, `source/saisons3d.h`) :
+- **Hiver** (1er décembre au 28 février) : neige sur l'herbe, couche épaisse sur les toits, arbres et rochers poudrés ; **Noël** (1er décembre au
+  6 janvier) ajoute guirlandes, sapins décorés et couronnes ; **Printemps** : arbres en fleurs, pétales, petites fleurs ; **Été** : pâquerettes et
+  fanions ; **Automne** : arbres roux, feuilles par terre et en l'air, tas de feuilles ; **Nuit des Lanternes** (10 octobre au 10 novembre) : lampions, citrouilles.
+- L'Archipel (tropical), les déserts, les grottes et les intérieurs n'ont pas de neige. Option du jeu « Décor de saison » pour le couper.
+- **Atelier → 🍂 Décor de saison** : dates, ouverte / fermée à la main, régions, lieux, couleurs, textures, quantité, décors posés, avec la carte en 3D à
+  côté. Quand deux saisons se chevauchent, chaque morceau vient de la plus haute de la liste. Les textures se peignent ou se remplacent dans
+  Modèles 3D → Textures. Dans **Cartes** : voir la carte avec une saison, lui donner la sienne (Réglages), ou poser un décor pour une saison (sa fiche).
+- Regarder une saison sur PC : `ANIMONE3D_SAISON=hiver,noel`. Textures de départ : `python3 tools/textures_saisons.py`.
+
 ### L'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22)
 
 Dans l'**Animopédia**, l'Animone choisi tourne en 3D dans le panneau de droite. **A** (au doigt : « Voir en 3D ») l'ouvre en grand sur un

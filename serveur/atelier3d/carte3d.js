@@ -23,6 +23,7 @@ function habAngle(h) {
   if (!h.dresseur) return 0.6;
   const r = h.regard || 'y+'; return r === 'x+' ? Math.PI / 2 : r === 'x-' ? -Math.PI / 2 : r === 'y-' ? Math.PI : 0;
 }
+const SAI_SOL = (P, s, col) => P ? SAI.sol(P, s, col) : col;
 let FORMES3D = null;     // {decors: nom -> fiche, meubles: sorte -> fiche} (lus une fois sur le NAS)
 async function formes3dCharger() {
   if (FORMES3D) return FORMES3D;
@@ -32,7 +33,7 @@ async function formes3dCharger() {
   return FORMES3D = F;
 }
 
-/* vue = carte3d(zone, {carte: () => les données, choix: () => {l, i} ou null, sol: () => couleurs des sols})
+/* vue = carte3d(zone, {carte: () => les données, choix: () => {l, i} ou null, sol: () => couleurs des sols, saison: () => {liste, voulu} (saisons.js)})
    vue.invalider() : la carte a changé ; vue.caseSous(e) : [x, y] sous la souris ou null ; vue.survol([[x, y]…]) ; vue.recentrer() */
 function carte3d(zone, o) {
   const cv = el('canvas', {style: 'display:block;width:100%;height:100%;touch-action:none;border-radius:.4em'});
@@ -94,7 +95,10 @@ function carte3d(zone, o) {
     // les jointures entre les sols : l'herbe déborde sur les chemins (solJointures de carte.h, sans les brins d'herbe)
     const solPrio = s => '.,fhoMOkn'.includes(s) ? 3 : '=:tdzrTeGaS#P'.includes(s) ? 1 : 0;
     const pousse = (x, y, nx, ny) => nx >= 0 && ny >= 0 && nx < L && ny < H && niv(nx, ny) === niv(x, y) && solPrio(sol(x, y)) >= 1 && solPrio(sol(nx, ny)) === 3 && solPrio(sol(x, y)) < 3;
-    const couleurIci = (x, y) => { let k = varier(hexRGB(o.sol(sol(x, y))), x, y, .08); if ((x + y) & 1) k = k.map(v => v * .97); return k; };
+    // le décor de la saison choisie (saisons3d.h ; saisons.js) : P = ses morceaux, ou null
+    const sa = o.saison && o.saison(), P = sa && typeof SAI !== 'undefined' ? SAI.pieces(sa.liste || [], c, sa.voulu) : null, solRGB = s => SAI_SOL(P, s, hexRGB(o.sol(s)));
+    const accrocher = (l, p) => formes(l, trans(p), false);
+    const couleurIci = (x, y) => { let k = varier(solRGB(sol(x, y)), x, y, .08); if ((x + y) & 1) k = k.map(v => v * .97); return k; };
     function jointures(x, y) {
       const p = solPrio(sol(x, y)); if (!p || p === 3) return;
       const hh = hauteurNiv(niv(x, y)), ici = couleurIci(x, y), N = 6;
@@ -133,12 +137,12 @@ function carte3d(zone, o) {
     for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) {
       caseId = idDe(x, y, L);
       const s = sol(x, y), eau = EAUX.includes(s), hh = h(x, y);
-      let col = varier(hexRGB(o.sol(s)), x, y, .08);
+      let col = varier(solRGB(s), x, y, .08);
       if (((x + y) & 1) && !eau) col = col.map(v => v * (s === 'J' ? .45 : .97));
       const ht = eau ? -0.12 : hh;
       if (eau) col = hexRGB(COUL_EAU[s] || '#4aa3e8');
       quad([x, ht, y + 1], [x + 1, ht, y + 1], [x + 1, ht, y], [x, ht, y], col);
-      const herbe = hexRGB(o.sol(s)).map(v => v * .85);
+      const herbe = solRGB(s).map(v => v * .85);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nh = h(x + dx, y + dy); if (nh >= hh) continue;
         let a, b;
@@ -150,15 +154,19 @@ function carte3d(zone, o) {
       }
       if (!c.interieur) jointures(x, y);
     }
+    const lampes = [];
     // les décors (et les meubles d'un intérieur)
     const lucioles = c.ambiance === 'foret' || /lucioles/.test(c.meteo || '');
-    const types = {}; for (const d of c.decor) types[d.x + ',' + d.y] = d.type;
+    const ajouts = P ? (P.decors || []).filter(d => !c.decor.some(q => +q.x === +d.x && +q.y === +d.y)) : [], decors = c.decor.concat(ajouts);
+    const types = {}; for (const d of decors) types[d.x + ',' + d.y] = d.type;
     const ficheDecor = (t, x, y) => (lucioles && F.decors[t + '@lucioles']) || (sol(x, y) === 'f' && F.decors[t + '@foret']) || F.decors[t];
-    for (const d of c.decor) {
+    for (const d of decors) {
+      if (P && d.saison && !P.ids.includes(d.saison)) continue;       // posé seulement pendant une autre saison
       const x = Math.floor(+d.x), y = Math.floor(+d.y); if (x < 0 || y < 0 || x >= L || y >= H) continue;
       caseId = idDe(x, y, L);
       const p = [x + .5, h(x, y), y + .5], clair = d === sel;
       if (EAUX.includes(sol(x, y))) p[1] = -0.12;
+      const n0 = S.length;
       const m = c.interieur && F.meubles[d.type];
       if (m) {      // mobilier() : dos au mur le plus proche
         const dh = y, db = H - 1 - y, dg = x, dd = L - 1 - x; let mm = dh, a = 0;
@@ -181,13 +189,23 @@ function carte3d(zone, o) {
         const bl = (c.decors[d.type] || {}).bloque, col = /fleur/.test(d.type) ? '#f4a3c8' : /arbre|sapin|herbe/.test(d.type) ? '#3f8f2f' : bl ? '#8a6a4a' : '#c9a24a';
         formes([{forme: 'boite', pos: [0, bl ? .4 : .15, 0], taille: bl ? [.35, .4, .35] : [.2, .15, .2], couleur: col}], trans(p), clair);
       }
+      if (P) { const n1 = S.length; SAI.decor(P, S, n0, d.type, x, y, p[1]); SAI.sapin(P, n0, n1, S, d.type, p, x, y, accrocher); if (d.type.startsWith('lampadaire')) lampes.push([p[0], p[1] + 1.36, p[2]]); }
     }
     // les bâtiments (3 x 3 cases autour de leur case)
     for (const b of c.maisons) {
       const x = Math.floor(+b.x), y = Math.floor(+b.y); if (x < 0 || y < 0 || x >= L || y >= H) continue;
       caseId = idDe(x, y, L);
       const f = F.decors[b.type] || F.decors.maison, p = [x + .5, h(x, y), y + .5];
-      if (f) formes(fiche(f), mmul(trans(p), rotY(typeof b.angle === 'number' ? b.angle * Math.PI / 180 : 0)), b === sel);
+      const m = mmul(trans(p), rotY(typeof b.angle === 'number' ? b.angle * Math.PI / 180 : 0)), n0 = S.length;
+      if (f) formes(fiche(f), m, b === sel);
+      if (P && f) { const n1 = S.length, L2 = []; SAI.guirlandeToit(P, S, n0, n1, f, m, p[1], (l, q) => L2.push([l, q])); SAI.toit(P, S, n0, p[1], tri); for (const [l, q] of L2) accrocher(l, q); }
+    }
+    if (P) {       // par terre, et les fils entre les lampadaires proches
+      const murs = new Set(); for (const b of c.maisons) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) murs.add((Math.floor(+b.x) + i) + ',' + (Math.floor(+b.y) + j));
+      const arbre = (x, y) => /^(arbre|sapin|cerisier|saule|palmier|bambou)/.test(types[x + ',' + y] || '');
+      for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) { if (murs.has(x + ',' + y)) continue; caseId = idDe(x, y, L); let pres = false; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) pres = pres || arbre(x + i, y + j);
+        SAI.parterre(P, sol(x, y), x, y, h(x, y), pres, !types[x + ',' + y], accrocher); }
+      if (P.guirlandes && P.guirlandes.fils) lampes.forEach((a, i) => { const q = lampes.slice(i + 1).map(b => [Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), b]).filter(b => b[0] > 1.5 && b[0] < 8).sort((u, v) => u[0] - v[0])[0]; if (q) SAI.fil(P.guirlandes, a, q[1], .3, accrocher); });
     }
     // les entrées de grotte
     for (const e of c.entrees || []) {
