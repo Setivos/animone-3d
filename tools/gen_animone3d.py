@@ -6,7 +6,7 @@
 Pour l'instant, le modèle vient des formes simples (« modele » dans contenu/animones/<id>.json, voir tools/modeles.py).
 Le jeu lit le .glb ; un modèle fait dans Blender (export glTF binaire) peut le remplacer tel quel.
 
-Squelettes : si la fiche a « squelette » (bipede, quadrupede, oiseau), chaque forme est rattachée à un os (tête, corps,
+Squelettes : si la fiche a « squelette » (bipede, quadrupede, oiseau, dragon, slime… : FAMILLES), chaque forme est rattachée à un os (tête, corps,
 bras ou ailes, jambes ou pattes, queue) et le .glb a une peau (skin). Les 12 animations de la famille sont écrites une
 seule fois dans contenu/squelettes3d/<famille>.glb ; le jeu les applique à tous les Animones de la famille par le nom
 des os. Un .glb fait dans Blender peut aussi avoir ses propres animations (mêmes noms) : elles passent avant.
@@ -171,10 +171,20 @@ LODS = [{'lon': 12, 'lat': 8, 'seg': 10}, {'lon': 8, 'lat': 6, 'seg': 7}, {'lon'
 PLUS_SIMPLES = {1: [{'lon': 7, 'lat': 5, 'seg': 6}, {'lon': 6, 'lat': 4, 'seg': 5}, {'lon': 5, 'lat': 4, 'seg': 4}],
                 2: [{'lon': 4, 'lat': 3, 'seg': 4}, {'lon': 4, 'lat': 2, 'seg': 3}, {'lon': 3, 'lat': 2, 'seg': 3}]}
 BUDGET = {1: 1500, 2: 500}
+# si cela ne suffit pas (modèles détaillés de tools/recettes3d.py) : « prof » = le profil des formes « tour » réduit à 3 anneaux,
+# « mini » = les détails plus petits que cela (en mètres) ne sont plus dessinés de loin
+PLUS_SIMPLES[1] += [dict(PLUS_SIMPLES[1][-1], prof=3, mini=m) for m in (.012, .02, .03, .045)]
+PLUS_SIMPLES[2] += [dict(PLUS_SIMPLES[2][-1], prof=3, mini=m) for m in (.02, .03, .035, .04, .045, .05, .055, .06, .065, .07, .08, .1)]
 # « detail » d'une forme (tools/dessin3d.py) : « fin » pour les grandes formes (plus de facettes de près, LOD 0),
 # « petit » pour les détails (reflets, griffes, taches : peu de facettes, presque rien de loin)
 DETAIL = {'fin': lambda L, lod: {'lon': L['lon'] * 3 // 2, 'lat': L['lat'] * 3 // 2, 'seg': L['seg'] * 3 // 2} if lod == 0 else L,
           'petit': lambda L, lod: [{'lon': 6, 'lat': 4, 'seg': 6}, {'lon': 4, 'lat': 3, 'seg': 4}, {'lon': 3, 'lat': 2, 'seg': 3}][lod]}
+
+def profilSimple(p):
+    """le profil d'une « tour » réduit à ses deux bouts et à son anneau le plus large"""
+    if len(p) <= 3: return p
+    k = max(range(1, len(p) - 1), key=lambda i: p[i][1])
+    return [p[0], p[k], p[-1]]
 
 def formes(modele, sq=None, lod=0, L=None):
     """les triangles des formes ; avec un squelette (sq), chaque forme est rattachée à un os"""
@@ -188,6 +198,7 @@ def formes(modele, sq=None, lod=0, L=None):
         forme = s.get('forme', 'sphere')
         pos, taille, rot = s.get('pos', [0, 0, 0]), s.get('taille', [.1, .1, .1]), s.get('rot', [0, 0, 0])
         col, lum = s.get('couleur', '#888888'), bool(s.get('lumineux'))
+        if sorted(taille)[1] < L.get('mini', 0): continue
         for k in range(2 if s.get('miroir') else 1):
             p, r = list(pos), list(rot)
             if k: p[0], r[1], r[2] = -p[0], -r[1], -r[2]
@@ -201,7 +212,7 @@ def formes(modele, sq=None, lod=0, L=None):
             elif forme == 'cylindre': tronc(f, m, 1, 1, col, lum, L2['seg'])
             elif forme == 'boite': boite(f, m, col, lum)
             elif forme == 'prisme': prisme(f, m, col, lum)
-            elif forme == 'tour' and s.get('profil'): tour(f, m, s['profil'], col, lum, L2['lon'] + 2)
+            elif forme == 'tour' and s.get('profil'): tour(f, m, profilSimple(s['profil']) if L.get('prof') else s['profil'], col, lum, L2['lon'] + (0 if L.get('prof') else 2))
             else: sphere(f, m, col, lum, L2['lon'], L2['lat'])
     return f
 
@@ -213,8 +224,19 @@ FAMILLES = {
     'bipede': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'jambe.g', 'jambe.d', 'queue'],
     'quadrupede': ['racine', 'corps', 'tete', 'patte.av.g', 'patte.av.d', 'patte.ar.g', 'patte.ar.d', 'queue'],
     'oiseau': ['racine', 'corps', 'tete', 'aile.g', 'aile.d', 'patte.g', 'patte.d', 'queue'],
+    # (demande de steve, 2026-12-22 : un squelette qui va à chaque corps)
+    'dragon': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'jambe.g', 'jambe.d', 'aile.g', 'aile.d', 'queue'],   # debout, avec des ailes
+    'slime': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'pied.g', 'pied.d', 'queue'],      # une goutte molle : elle s'écrase et rebondit
+    'poisson': ['racine', 'corps', 'tete', 'nageoire.g', 'nageoire.d', 'patte.g', 'patte.d', 'queue', 'queue2'],    # nage dans l'air
+    'serpent': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'anneau.1', 'anneau.2', 'anneau.3', 'queue'],        # des anneaux qui ondulent
+    'insecte': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'aile.g', 'aile.d', 'antenne.g', 'antenne.d']        # aussi araignées et crabes
+               + ['patte.%d.%s' % (i, c) for i in (1, 2, 3, 4) for c in 'gd'] + ['queue'],
+    'tentacules': ['racine', 'corps', 'tete', 'bras.g', 'bras.d'] + ['tentacule.%d' % i for i in range(1, 9)],      # méduses et pieuvres
+    'fantome': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'queue', 'satellite'],           # flotte ; « satellite » tourne autour de lui
+    'roulant': ['racine', 'corps', 'tete', 'bras.g', 'bras.d', 'roue.av.g', 'roue.av.d', 'roue.ar.g', 'roue.ar.d'], # un robot sur ses roues
 }
-PARENT = {'racine': None, 'corps': 'racine'}   # les autres : corps
+PARENT = {'racine': None, 'corps': 'racine', 'queue2': 'queue', 'anneau.2': 'anneau.1', 'anneau.3': 'anneau.2'}   # les autres : corps
+PIEDS = {'quadrupede': 'patte', 'oiseau': 'patte', 'poisson': 'patte', 'slime': 'pied'}      # le nom des jambes (sinon : jambe)
 
 def squelette(famille, modele):
     """les os d'un Animone : où chaque forme s'accroche, et les pivots (calculés sur les formes)"""
@@ -225,7 +247,7 @@ def squelette(famille, modele):
     tete = next((s for s in modele if s.get('tete')), tete)           # « tete » : la forme dit elle-même qu'elle est la tête
     if tete and not any(s['pos'][1] < tete['pos'][1] - .2 for s in spheres): tete = None   # une seule boule : pas de cou
     ty, tr, tz = (tete['pos'][1], tete['taille'][1], tete['pos'][2]) if tete else (99, 0, 0)
-    membreHaut = 'aile' if famille == 'oiseau' else 'bras'
+    membreHaut = 'aile' if famille == 'oiseau' else 'nageoire' if famille == 'poisson' else 'bras'
     def os_de(p, force=None):
         x, y, z = p
         cote = 'g' if x > 0 else 'd'                       # l'Animone regarde vers +z : sa gauche est en +x
@@ -236,17 +258,18 @@ def squelette(famille, modele):
         elif y >= ty - tr * .8: n = 'tete'
         elif y < .22 and abs(x) > .05:
             n = ('patte.' + ('av' if z > 0 else 'ar') + '.' + cote) if famille == 'quadrupede' else \
-                (('patte.' if famille == 'oiseau' else 'jambe.') + cote)
+                (PIEDS.get(famille, 'jambe') + '.' + cote)
         elif abs(x) >= .15 and famille != 'quadrupede': n = membreHaut + '.' + cote
         else: n = 'corps'
         return noms.index(n) if n in noms else noms.index('corps')
     # les pivots : la moyenne des formes de chaque os, posée à l'attache
-    groupes = {n: [] for n in noms}
+    groupes = {n: [] for n in noms}; attaches = {}                    # « attache » : la forme posée à la charnière de son os
     for s in modele:
         for k in range(2 if s.get('miroir') else 1):
             p = list(s['pos'])
             if k: p[0] = -p[0]
-            groupes[noms[os_de(p, s.get('os'))]].append((p, s['taille']))
+            n = noms[os_de(p, s.get('os'))]; groupes[n].append((p, s['taille']))
+            if s.get('attache'): attaches.setdefault(n, tuple(p))
     def moy(l, i, d): return sum(p[i] for p, _ in l) / len(l) if l else d
     piv = {'racine': (0, 0, 0)}
     c = groupes['corps']; piv['corps'] = (0, moy(c, 1, .35), moy(c, 2, 0))
@@ -254,12 +277,17 @@ def squelette(famille, modele):
     for n in noms[3:]:
         l = groupes[n]
         if n == 'queue': piv[n] = (0, moy(l, 1, .35), max((p[2] + t[2] for p, t in l), default=-.2))
-        elif n.startswith(('jambe', 'patte')): piv[n] = (moy(l, 0, .1), max((p[1] + t[1] for p, t in l), default=.2), moy(l, 2, 0))
+        elif n.startswith(('jambe', 'patte', 'pied')): piv[n] = (moy(l, 0, .1), max((p[1] + t[1] for p, t in l), default=.2), moy(l, 2, 0))
         else:  # bras, ailes : attachés côté corps
             x = moy(l, 0, .2); piv[n] = (x - (.08 if x > 0 else -.08), moy(l, 1, .5), moy(l, 2, 0))
+        if n == 'satellite': piv[n] = (0, piv[n][1], 0)                                       # il tourne autour du corps
+        if n.startswith('roue'): piv[n] = (moy(l, 0, .1), moy(l, 1, .1), moy(l, 2, 0))        # une roue tourne autour de son centre
+    piv.update({n: p for n, p in attaches.items() if n != 'racine'})
     return {'famille': famille, 'noms': noms, 'pivots': [piv[n] for n in noms], 'os_de': os_de}
 
-def parent(n): return PARENT.get(n, 'corps')
+def parent(n, noms=()):
+    if n == 'queue' and 'anneau.3' in noms: return 'anneau.3'          # le serpent : la queue finit la chaîne des anneaux
+    return PARENT.get(n, 'corps')
 
 
 # ---- les 12 animations obligatoires (cahier des charges, section 5) ----
@@ -345,6 +373,95 @@ def pose(anim, n, u):
         if role == 'queue': r[1] = 28 * s(2 * w)
     return r, t, e
 
+# ---- les familles ajoutées : elles partent des poses communes, puis chacune a sa façon de bouger ----
+FLOTTE = {'poisson': .05, 'fantome': .07, 'tentacules': .06}              # (elles ne touchent pas le sol : hauteur du flottement, en mètres)
+def _molle(k):
+    """l'échelle d'un corps mou écrasé (k > 0) ou étiré (k < 0) : il garde à peu près son volume"""
+    return [1 + k * .55, 1 - k, 1 + k * .55]
+
+def poseFamille(famille, anim, n, u):
+    """pose() pour une famille ; l'échelle peut être un nombre ou [x, y, z]"""
+    r, t, e = pose(anim, n, u)
+    if famille in ('bipede', 'quadrupede', 'oiseau'): return r, t, e
+    w = 2 * math.pi * u; s = math.sin; role, cote = _role(n), _cote(n); vite = anim == 'course'
+    calme = anim in ('attente', 'calin'); avance = anim in ('marche', 'course'); f1 = s(math.pi * u)
+    if famille in FLOTTE and anim != 'ko':
+        if n == 'racine': t[1] += FLOTTE[famille] * (1 + .45 * s(w)) * (1 if calme or avance else 1 - f1)
+        if role in ('patte', 'jambe', 'pied') and avance: r[0] = 20 + 10 * s(w + cote)
+    if famille == 'dragon' and role == 'aile' and calme: r[2] = cote * 12 * s(w)
+    if famille == 'slime':
+        if n == 'racine' and avance: t[1] = (.22 if vite else .13) * max(0, s(w))
+        if role == 'pied': r = [0, 0, 0]
+        if n == 'corps':
+            if not avance: r = [x * .5 for x in r]
+            if calme: e = _molle(.05 * s(2 * w))
+            elif avance: r = [6 if vite else 0, 0, 0]; e = _molle((.2 if vite else .14) * -s(w))
+            elif anim == 'saut-de-joie': e = _molle(-.2 * f1 if .15 < u < .85 else .2 * f1 / .45)
+            elif anim == 'attaque-physique': e = _molle(.25 * s(math.pi * u / .3) if u < .3 else -.25 * s(math.pi * (u - .3) / .7))
+            elif anim == 'attaque-distance': e = _molle(.22 * s(2.5 * math.pi * u) * (1 - u))
+            elif anim == 'coup-recu': e = _molle(.3 * s(3 * math.pi * u) * (1 - u))
+            elif anim == 'entree-combat': e = _molle(.25 * s(3 * w) * (1 - u))
+        if role in ('tete', 'queue') and avance: r[0] = -14 * s(w)          # la houppe suit avec un temps de retard
+        if anim == 'ko':                                                    # il fond en flaque
+            k = min(1, u / .6); k = k * k * (3 - 2 * k)
+            r = [0, 0, 0]; t = [0, 0, 0]; e = [1 + .45 * k, 1 - .86 * k, 1 + .45 * k] if n == 'racine' else 1
+    elif famille == 'poisson':
+        a = 34 if vite else 24 if avance else 14; v = 2 if avance else 1
+        if anim not in ('ko', 'sortie-bulle'):
+            if role == 'queue': r[1] = a * s(v * w)
+            if role == 'queue2': r[1] = a * 1.2 * s(v * w - 1.1)
+            if role == 'corps' and avance: r[1] = -7 * s(v * w); r[2] = 0
+            if role == 'tete': r[1] = -4 * s(v * w) if avance else 0
+        if role == 'nageoire':
+            if calme or avance: r = [0, -cote * 12 * s(w), cote * (18 if avance else 12) * s(2 * w)]
+            elif anim in ('saut-de-joie', 'attaque-statut', 'entree-combat', 'coup-recu'): r[2] = cote * 45 * abs(s(2 * w)) * (1 - u * .5)
+            elif anim.startswith('attaque'): r[1] = cote * 45 * f1
+    elif famille == 'serpent':
+        rang = {'anneau.1': 1, 'anneau.2': 2, 'anneau.3': 3, 'queue': 4}.get(n)
+        if rang and anim not in ('ko', 'sortie-bulle'):
+            a = 17 if vite else 13 if avance else 7; v = 1 if calme or avance else 2
+            r = [0, a * s(v * w - rang * .9), 0]
+            if anim == 'saut-de-joie': r[0] = -10 * f1
+        elif rang: r = [0, 0, 0]
+        if n == 'corps' and avance: r = [0, -8 * s(w), 0]
+        if n == 'racine' and avance: t[1] = .02 * abs(s(w))
+        if role == 'tete' and avance: r[1] = 6 * s(w)
+        if role == 'bras' and avance: r = [0, 0, cote * 14 * s(2 * w)]
+    elif famille == 'insecte':
+        if role == 'patte':
+            i = int(n.split('.')[1]); phase = w + (math.pi if (i + (cote > 0)) % 2 else 0)      # une patte sur deux
+            if avance: a = 24 if vite else 16; r = [0, a * s(phase), cote * a * .7 * max(0, math.cos(phase))]
+            elif anim == 'attente': r = [0, 0, cote * 2 * s(w + i)]
+            elif anim == 'ko': r = [0, 0, -cote * 35 * min(1, u / .6)]                           # les pattes se replient
+            elif anim in ('saut-de-joie', 'coup-recu'): r = [0, 0, cote * 25 * f1]
+            else: r = [0, 0, 0]
+        if role == 'corps' and avance: r = [0, 0, 2 * s(w)]
+        if n == 'racine' and avance: t[1] = .02 * abs(s(2 * w))
+        if role == 'aile': r = [0, 0, cote * (30 if avance else 9) * s((4 if avance else 2) * w)] if calme or avance else r
+        if role == 'antenne': r = [6 * s(w + cote), 0, cote * 5 * s(2 * w)] if anim != 'ko' else [25 * min(1, u / .6), 0, 0]
+        if role == 'bras' and avance: r = [-10 * s(w) * cote, 0, 0]
+    elif famille == 'tentacules':
+        if role == 'tentacule':
+            i = int(n.split('.')[1]); a = 2 * math.pi * (i - .5) / 8                             # placés en rond, le 1er devant à gauche
+            o = 0 if anim in ('ko', 'sortie-bulle') else (22 if avance else 10) * s((2 if vite else 1) * w - i * .8)
+            if anim == 'saut-de-joie' or anim.startswith('attaque'): o -= 40 * f1
+            r = [-o * math.cos(a), 0, o * math.sin(a)]                                           # il s'ouvre vers l'extérieur
+        if n == 'corps' and (calme or avance): e = _molle((.07 if avance else .035) * s(w)); r = [8 if avance else 0, 0, 0]
+    elif famille == 'fantome':
+        if n == 'corps' and avance: r = [14 if vite else 8, 0, 4 * s(w)]                         # penché vers l'avant
+        if role == 'queue' and anim != 'ko': r = [(24 if avance else 0) + 8 * s(w), 0, 10 * s(w - 1)]
+        if role == 'tete' and (calme or avance): r = [-8 if avance else 0, 0, 9 * s(w - .7)]     # la mèche de fumée
+        if role == 'bras' and (calme or avance): r = [0, 0, cote * 14 * s(w - .5)]
+        if role == 'satellite': r = [0, 360 * u, 0] if anim in ('attente', 'marche', 'course', 'calin', 'attaque-statut', 'attaque-distance') else [0, 0, 0]
+    elif famille == 'roulant':
+        if role == 'roue':
+            tours = {'marche': 1, 'course': 1, 'attaque-physique': 2, 'entree-combat': 2}.get(anim, 0)
+            r = [360 * tours * u, 0, 0]
+        if n == 'corps' and avance: r = [5 if vite else 2, 0, 1.5 * s(2 * w)]
+        if n == 'racine' and avance: t[1] = .012 * abs(s(3 * w))
+        if role == 'bras' and avance: r = [-12, 0, cote * 6 * s(w)]
+    return r, t, e
+
 ANIMATIONS = [  # nom, durée (s), boucle
     ('attente', 2.0, True), ('marche', .8, True), ('course', .5, True), ('saut-de-joie', 1.0, False),
     ('attaque-physique', .9, False), ('attaque-distance', .9, False), ('attaque-statut', 1.0, False),
@@ -396,9 +513,9 @@ def noeudsOs(sq, premier):
     """les nœuds des os (à partir de l'indice premier) : translation = pivot - pivot du parent"""
     noms, piv = sq['noms'], sq['pivots']; noeuds = []
     for i, n in enumerate(noms):
-        p = parent(n); pp = piv[noms.index(p)] if p else (0, 0, 0)
+        p = parent(n, noms); pp = piv[noms.index(p)] if p else (0, 0, 0)
         nd = {'name': n, 'translation': [piv[i][k] - pp[k] for k in range(3)]}
-        enfants = [premier + j for j, m in enumerate(noms) if parent(m) == n]
+        enfants = [premier + j for j, m in enumerate(noms) if parent(m, noms) == n]
         if enfants: nd['children'] = enfants
         noeuds.append(nd)
     return noeuds
@@ -475,14 +592,15 @@ def glbSquelette(famille):
         ta = E.acces(temps, 'SCALAR', cible=None, minmax=True)
         canaux, samplers = [], []
         for i, n in enumerate(noms):
-            poses = [pose(nomA, n, k / CLES) for k in range(CLES + 1)]
+            poses = [poseFamille(famille, nomA, n, k / CLES) for k in range(CLES + 1)]
             if any(any(abs(x) > 1e-6 for x in r) for r, _, _ in poses) or n == 'racine':
                 samplers.append({'input': ta, 'output': E.acces([quat(r) for r, _, _ in poses], 'VEC4', cible=None), 'interpolation': 'LINEAR'})
                 canaux.append({'sampler': len(samplers) - 1, 'target': {'node': i, 'path': 'rotation'}})
             if n == 'racine':
                 samplers.append({'input': ta, 'output': E.acces([tuple(t) for _, t, _ in poses], 'VEC3', cible=None), 'interpolation': 'LINEAR'})
                 canaux.append({'sampler': len(samplers) - 1, 'target': {'node': i, 'path': 'translation'}})
-                samplers.append({'input': ta, 'output': E.acces([(e, e, e) for _, _, e in poses], 'VEC3', cible=None), 'interpolation': 'LINEAR'})
+            if n == 'racine' or any(e != 1 for _, _, e in poses):
+                samplers.append({'input': ta, 'output': E.acces([tuple(e) if isinstance(e, list) else (e, e, e) for _, _, e in poses], 'VEC3', cible=None), 'interpolation': 'LINEAR'})
                 canaux.append({'sampler': len(samplers) - 1, 'target': {'node': i, 'path': 'scale'}})
         anims.append({'name': nomA, 'channels': canaux, 'samplers': samplers, 'extras': {'boucle': boucle}})
     doc = {'asset': {'version': '2.0', 'generator': 'Animone 3D tools/gen_animone3d.py', 'extras': {'squelette': famille}},

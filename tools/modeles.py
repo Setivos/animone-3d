@@ -123,6 +123,7 @@ for n, mod in MODELES.items():
 # ---- lot 2 : tous les autres Animones (461 en tout), avec le générateur 3D (tools/dessin3d.py) ----
 sys.path.insert(0, ICI)
 from dessin3d import depuisDessin, dessinDevine
+import recettes3d                # les Animones détaillés, d'après leur image (2026-12-22) : leur recette passe avant le générateur
 t = json.load(open(os.path.join(src, 'types.json'), encoding='utf-8'))
 couleursTypes = {x['id']: x.get('couleur', '#9fd8ff') for x in t['types']}
 fiches = [json.load(open(os.path.join(src, 'creatures', f), encoding='utf-8')) for f in sorted(os.listdir(os.path.join(src, 'creatures'))) if f.endswith('.json')]
@@ -134,10 +135,11 @@ for j in fiches:
     if n in MODELES: continue
     d = j.get('dessin')
     if not d: d = dessinDevine(j, os.path.join(src, 'creatures', n + '.png'), couleursTypes); devines += 1
-    mod, famille = depuisDessin(d)
+    detaille = n in recettes3d.RECETTES
+    mod, famille = recettes3d.modele(n) if detaille else depuisDessin(d)
     out = {k: j[k] for k in ('numero', 'id', 'nom', 'types', 'description', 'stats', 'capture', 'xp', 'evolution', 'talent', 'monture', 'nage') if k in j}
     out['attaques'] = [a for a in j['attaques'] if a['id'] in att]
-    out['echelle'] = d.get('echelle', 1); out['squelette'] = famille; out['modele'] = mod; out['genere'] = True
+    out['echelle'] = d.get('echelle', 1); out['squelette'] = famille; out['modele'] = mod; out['recette' if detaille else 'genere'] = True
     open(os.path.join(RACINE, 'contenu', 'animones', n + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     liste.append(n)
 json.dump(liste, open(os.path.join(RACINE, 'contenu', 'animones', 'liste.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

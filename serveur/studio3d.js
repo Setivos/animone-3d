@@ -19,7 +19,15 @@ const ST_STYLES = {
   peint: ['peint à la main, grands aplats de couleur, contours doux', 'hand-painted stylized look, large colour areas, soft edges'],
   voxel: ['en voxels, petits cubes réguliers, couleurs unies', 'voxel art, regular small cubes, solid colours']};
 const ST_FAM = {bipede: ['debout sur deux jambes', 'standing on two legs'], quadrupede: ['à quatre pattes', 'on four legs'],
-  oiseau: ['un oiseau : deux ailes et deux pattes', 'bird-like, with two wings and two legs']};
+  oiseau: ['un oiseau : deux ailes et deux pattes', 'bird-like, with two wings and two legs'],
+  dragon: ['un petit dragon debout, avec des bras et des ailes', 'small standing dragon with arms and wings'],
+  slime: ['une goutte molle avec deux petits pieds', 'soft slime droplet with two tiny feet'],
+  poisson: ['un poisson qui flotte : nageoires et queue', 'floating fish with fins and a tail'],
+  serpent: ['un corps long fait d\'anneaux', 'long body made of rings, snake-like'],
+  insecte: ['un insecte, une araignée ou un crabe : plusieurs paires de pattes', 'insect, spider or crab with several pairs of legs'],
+  tentacules: ['une méduse ou une pieuvre : une tête ronde et huit tentacules', 'jellyfish or octopus, round head and eight tentacles'],
+  fantome: ['un fantôme qui flotte, sans jambes', 'floating ghost without legs'],
+  roulant: ['un robot sur des roues', 'robot on wheels']};
 const ST_TYPES_EN = {douceur: 'sweetness / fairy', feuille: 'leaf / plant', flamme: 'fire', onde: 'water', brise: 'wind', caillou: 'rock', etincelle: 'electric', metal: 'metal',
   ombre: 'shadow', givre: 'ice', lumiere: 'light'};
 const ST_OS_FORME = {corps: ['corps', 'body'], tete: ['tête', 'head'], bras: ['bras', 'arm'], jambe: ['jambe', 'leg'], patte: ['patte', 'leg'], aile: ['aile', 'wing'], queue: ['queue', 'tail']};
