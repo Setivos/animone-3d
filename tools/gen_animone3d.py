@@ -2,13 +2,14 @@
 
     python3 tools/gen_animone3d.py            tous les Animones de contenu/animones/liste.json
     python3 tools/gen_animone3d.py braisou    un seul
+    python3 tools/gen_animone3d.py squelettes seulement les animations (contenu/squelettes3d/)
 
 Pour l'instant, le modèle vient des formes simples (« modele » dans contenu/animones/<id>.json, voir tools/modeles.py).
 Le jeu lit le .glb ; un modèle fait dans Blender (export glTF binaire) peut le remplacer tel quel.
 
 Squelettes : si la fiche a « squelette » (bipede, quadrupede, oiseau, dragon, slime… : FAMILLES), chaque forme est rattachée à un os (tête, corps,
-bras ou ailes, jambes ou pattes, queue) et le .glb a une peau (skin). Les 12 animations de la famille sont écrites une
-seule fois dans contenu/squelettes3d/<famille>.glb ; le jeu les applique à tous les Animones de la famille par le nom
+bras ou ailes, jambes ou pattes, queue) et le .glb a une peau (skin). Les animations de la famille (12, plus les gestes d'attaque : GESTES)
+sont écrites une seule fois dans contenu/squelettes3d/<famille>.glb ; le jeu les applique à tous les Animones de la famille par le nom
 des os. Un .glb fait dans Blender peut aussi avoir ses propres animations (mêmes noms) : elles passent avant.
 
 Ce que le jeu lit dans un .glb (source/modele.h) :
@@ -379,6 +380,193 @@ def pose(anim, n, u):
         if role == 'queue': r[1] = 28 * s(2 * w)
     return r, t, e
 
+
+# ---- les gestes d'attaque (demande de steve, 2026-12-22 : « les mouvements des attaques, plus diversifiés ») ----
+# u va de 0 à 1 pendant l'attaque et le coup porte à u = .5 : le jeu (source/attaques3d.h) cale l'effet visuel et le déplacement vers
+# la cible dessus. Ici : seulement ce que font les os ; le chemin jusqu'à la cible (course, bond, piqué) est dans gesteChemin (attaques3d.h).
+def _pas(a, b, u):
+    """0 avant a, 1 après b, en douceur"""
+    f = max(0, min(1, (u - a) / (b - a))); return f * f * (3 - 2 * f)
+def _cloche(a, b, c, d, u): return _pas(a, b, u) * (1 - _pas(c, d, u))     # monte de a à b, tient, redescend de c à d
+def _rouler(t, r, a, h=.36):
+    """la racine tourne vers l'avant de a degrés autour d'un point à la hauteur h (pas autour des pieds)"""
+    k = math.radians(a); r[0] = a; t[1] += h * (1 - math.cos(k)); t[2] -= h * math.sin(k)
+
+def geste(anim, n, u):
+    """pose() pour les gestes d'attaque (GESTES)"""
+    s = math.sin; r = [0, 0, 0]; t = [0, 0, 0]; e = 1; w = 2 * math.pi * u
+    role, cote = _role(n), _cote(n)
+    avant = 1 if '.av.' in n else -1 if '.ar.' in n else 0
+    pied = role in ('jambe', 'patte', 'pied'); quatre = avant != 0; bras = role in ('bras', 'aile', 'nageoire'); main = bras or avant == 1
+    droite = cote < 0
+    arme, coup = _cloche(.04, .3, .36, .47, u), _cloche(.4, .5, .6, .85, u)      # il prend son élan, puis il frappe
+    court = _cloche(.1, .2, .42, .5, u)                                           # la course vers la cible
+    if anim == 'attaque-morsure':        # la gueule en avant, puis il secoue la tête
+        if n == 'racine': t[2] = -.08 * arme + .14 * coup
+        if role == 'corps': r[0] = -12 * arme + 20 * coup
+        if role == 'tete': r[0] = -34 * arme + 30 * coup; r[2] = 22 * s(9 * w) * _cloche(.48, .53, .62, .72, u)
+        if pied: r[0] = 34 * s(5 * w) * cote * (avant or 1) * court
+        if role in ('bras', 'aile'): r[0] = 40 * coup
+        if role == 'queue': r[0] = -25 * coup; r[1] = 20 * s(3 * w)
+    elif anim == 'attaque-griffe':       # un grand coup de patte en travers
+        if n == 'racine': t[2] = .08 * coup
+        if role == 'corps': r[0] = (-14 if arme > coup else 10) * max(arme, coup); r[1] = 34 * arme - 42 * coup
+        if role == 'tete': r[1] = -24 * arme + 26 * coup
+        if main and droite: r[0] = -140 * arme - 45 * coup; r[2] = -30 * arme; r[1] = 40 * coup
+        elif bras: r[0] = 25 * coup; r[2] = cote * 25 * arme
+        elif pied: r[0] = 32 * s(5 * w) * cote * (avant or 1) * court
+        if role == 'queue': r[1] = -35 * arme + 45 * coup
+    elif anim == 'attaque-rafale':       # une pluie de petits coups, un membre après l'autre
+        f = _cloche(.34, .42, .74, .86, u); b = s(10 * w)
+        if n == 'racine': t[1] = .03 * abs(b) * f
+        if role == 'corps': r[0] = 14 * f; r[1] = 16 * b * f
+        if role == 'tete': r[0] = 10 * f
+        if main: r[0] = (-62 - 48 * b * cote) * f
+        elif pied: r[0] = 32 * s(5 * w) * cote * (avant or 1) * court
+    elif anim == 'attaque-poing':        # un seul coup de poing, avec tout son poids
+        if n == 'racine': t[2] = -.06 * arme + .12 * coup
+        if role == 'corps': r[0] = -8 * arme + 16 * coup; r[1] = -38 * arme + 44 * coup
+        if role == 'tete': r[1] = 30 * arme - 34 * coup
+        if main and droite: r[0] = 75 * arme - 98 * coup
+        elif main: r[0] = -55 * arme + 30 * coup
+        elif pied: r[0] = 32 * s(5 * w) * cote * (avant or 1) * court - cote * 18 * coup
+    elif anim == 'attaque-charge':       # tête baissée, de plus en plus vite ; il rebondit sur l'adversaire
+        f = _cloche(.08, .2, .46, .54, u); choc = _cloche(.5, .56, .64, .85, u)
+        if n == 'racine': t[1] = .05 * abs(s(7 * w)) * f + .12 * s(math.pi * min(1, max(0, (u - .52) / .25))); t[2] = -.1 * _cloche(.02, .1, .14, .22, u)
+        if role == 'corps': r[0] = 24 * f - 20 * choc
+        if role == 'tete': r[0] = 24 * f - 24 * choc
+        if pied: r[0] = 48 * s(7 * w) * cote * (avant or 1) * f - 20 * choc
+        if role == 'bras': r[0] = 50 * f - 40 * choc
+        if role == 'aile': r[1] = cote * 45 * f
+        if role == 'queue': r[0] = 18 * f; r[1] = 20 * s(5 * w) * f
+    elif anim == 'attaque-bond':         # il se ramasse, saute très haut et retombe de tout son poids
+        vol, bas = _cloche(.18, .28, .4, .5, u), max(_cloche(.02, .12, .14, .2, u), _cloche(.48, .52, .56, .68, u))
+        if n == 'racine': e = [1 + .14 * bas, 1 - .24 * bas, 1 + .14 * bas]
+        if role == 'corps': r[0] = -20 * _cloche(.16, .26, .3, .38, u) + 26 * _cloche(.34, .44, .5, .6, u)
+        if role == 'tete': r[0] = -14 * vol
+        if bras: r[2] = cote * 95 * vol
+        if pied: r[0] = (55 if avant < 0 else -45) * vol
+        if role == 'queue': r[0] = 35 * vol
+    elif anim == 'attaque-roulade':      # en boule
+        f = _cloche(.08, .16, .56, .66, u)
+        if n == 'racine': _rouler(t, r, 1080 * (.35 * _pas(.1, .4, u) + .65 * max(0, min(1, (u - .1) / .5))))
+        if role == 'corps': r[0] = 12 * f
+        if role == 'tete': r[0] = 45 * f
+        if pied: r[0] = (50 if avant < 0 else -65) * f
+        if bras: r[0] = -70 * f
+        if role == 'queue': r[0] = 55 * f
+    elif anim == 'attaque-queue':        # un tour sur lui-même : la queue fouette au passage
+        f = _cloche(.2, .34, .56, .72, u)
+        if n == 'racine': r[1] = -28 * arme * (1 - _pas(.3, .4, u)) + 360 * _pas(.26, .74, u); t[1] = .1 * f
+        if role == 'corps': r[0] = 14 * f; r[2] = 8 * f
+        if role == 'queue': r[1] = 45 * arme - 48 * f; r[0] = 18 * f
+        if bras: r[2] = cote * 40 * f
+        if pied and droite: r[0] = 25 * f
+    elif anim == 'attaque-pique':        # il monte en battant des ailes, puis fond sur sa cible
+        monte, pique = _cloche(.02, .1, .28, .36, u), _cloche(.32, .4, .49, .58, u)
+        if role == 'corps': r[0] = -26 * monte + 62 * pique
+        if role == 'tete': r[0] = 12 * monte - 38 * pique
+        if role in ('aile', 'nageoire'): r[2] = cote * (55 * s(7 * w) * (monte + _cloche(.6, .68, .84, .96, u)) + 12 * pique); r[1] = cote * 62 * pique
+        if role == 'bras': r[0] = -110 * pique + 20 * monte
+        if pied: r[0] = 45 * (monte + pique)
+        if role == 'queue': r[0] = 14 * monte - 22 * pique
+    elif anim == 'attaque-souffle':      # il gonfle ses poumons, puis souffle longtemps
+        gonfle, souffle = _cloche(.03, .24, .28, .36, u), _cloche(.3, .37, .72, .88, u)
+        if n == 'racine': t[2] = -.07 * gonfle - .05 * souffle
+        if role == 'corps': r[0] = -20 * gonfle + 14 * souffle + 1.6 * s(22 * w) * souffle
+        if role == 'tete': r[0] = -34 * gonfle + 16 * souffle; r[1] = 7 * s(3 * w) * souffle
+        if bras: r[0] = 42 * souffle - 25 * gonfle; r[2] = cote * (22 * gonfle + 12 * souffle)
+        if pied and not quatre: r[0] = cote * 16 * souffle
+        if role == 'queue': r[0] = -20 * souffle + 14 * gonfle
+    elif anim == 'attaque-lancer':       # il arme et lance, d'un seul geste
+        a, l = _cloche(.03, .22, .26, .34, u), _cloche(.27, .36, .5, .8, u)
+        if n == 'racine': t[2] = -.06 * a + .09 * l
+        if role == 'corps': r[0] = -14 * a + 20 * l; r[1] = 30 * a - 30 * l
+        if role == 'tete': r[0] = (-26 * a + 20 * l) if quatre or role == 'tete' else 0; r[1] = -20 * a + 22 * l
+        if main and droite: r[0] = -165 * a - 55 * l
+        elif bras: r[0] = -40 * a + 25 * l
+        if role == 'queue': r[1] = -25 * a + 30 * l
+    elif anim == 'attaque-sol':          # il se dresse et frappe le sol
+        haut, bas = _cloche(.05, .28, .34, .44, u), _cloche(.4, .46, .62, .84, u)
+        if n == 'racine': t[1] = .2 * haut; e = [1 + .1 * bas, 1 - .15 * bas, 1 + .1 * bas]
+        if role == 'corps': r[0] = -30 * haut + (8 if quatre else 28) * bas
+        if role == 'tete': r[0] = -18 * haut + 16 * bas
+        if main: r[0] = -165 * haut * (.5 if avant else 1) - 40 * bas * (0 if avant else 1)
+        elif pied: r[0] = 14 * haut
+        if role == 'queue': r[0] = 22 * haut - 12 * bas
+    elif anim == 'attaque-toupie':       # il tourne sur lui-même, les bras ouverts
+        f = _cloche(.12, .26, .66, .84, u)
+        if n == 'racine': r[1] = 1080 * _pas(.08, .84, u); t[1] = .14 * f
+        if role == 'corps': r[0] = 6 * f
+        if bras: r[2] = cote * 82 * f
+        if role == 'tete': r[0] = -10 * f
+        if role == 'queue': r[0] = 20 * f; r[1] = 24 * f
+        if pied and not quatre: r[0] = cote * 20 * f
+    elif anim == 'attaque-canalise':     # les grandes attaques : il s'élève, rassemble sa force, et la lâche
+        monte, lache = _cloche(.02, .2, .34, .42, u), _cloche(.36, .44, .74, .92, u); trem = s(24 * w)
+        if n == 'racine': t[1] = .26 * _cloche(.02, .3, .7, .94, u) + .008 * trem * monte; t[2] = -.1 * lache
+        if role == 'corps': r[0] = -16 * monte + 20 * lache + 1.5 * trem * (monte + lache)
+        if role == 'tete': r[0] = -26 * monte + 12 * lache
+        if bras: r[2] = cote * 118 * monte; r[0] = -92 * lache
+        if avant == 1: r[0] = -60 * monte - 72 * lache
+        elif pied: r[0] = 22 * (monte + lache)
+        if role == 'queue': r[0] = -28 * monte + 20 * lache
+    elif anim == 'statut-gonfle':        # il se ramasse, puis se gonfle de force
+        bas, haut = _cloche(.03, .2, .26, .38, u), _cloche(.3, .44, .74, .95, u)
+        if n == 'racine': k = 1 - .1 * bas + .13 * haut + .012 * s(16 * w) * haut; e = [k + .06 * bas, k - .06 * bas, k + .06 * bas]
+        if role == 'corps': r[0] = 16 * bas - 14 * haut
+        if role == 'tete': r[0] = 18 * bas - 24 * haut
+        if bras: r[2] = cote * 62 * haut; r[0] = -34 * bas - 22 * haut
+        if pied and not quatre: r[2] = cote * 10 * haut
+        if role == 'queue': r[0] = -26 * haut; r[1] = 24 * s(4 * w) * haut
+    elif anim == 'statut-charme':        # il se dandine, tout mignon
+        f = _cloche(.03, .16, .82, .97, u)
+        if n == 'racine': t[1] = .05 * abs(s(3 * w)) * f; r[1] = 14 * s(1.5 * w) * f
+        if role == 'corps': r[2] = 11 * s(3 * w) * f
+        if role == 'tete': r[2] = -20 * s(1.5 * w + .6) * f; r[0] = -8 * f
+        if role == 'bras' or avant == 1 and droite: r[0] = -58 * f
+        if role in ('aile', 'nageoire'): r[2] = cote * (26 + 16 * s(6 * w)) * f
+        if role == 'queue': r[1] = 40 * s(5 * w) * f
+    elif anim == 'statut-danse':         # un pas à gauche, un pas à droite
+        f = _cloche(.03, .14, .84, .97, u); b = s(2 * w)
+        if n == 'racine': t[0] = .15 * b * f; t[1] = .11 * abs(s(4 * w)) * f; r[1] = 34 * b * f
+        if role == 'corps': r[2] = -12 * b * f
+        if role == 'tete': r[2] = 16 * b * f
+        if bras: r[2] = cote * (58 + 48 * b * cote) * f
+        if pied: r[0] = 28 * s(4 * w) * cote * f
+        if role == 'queue': r[1] = -44 * b * f
+    elif anim == 'statut-calme':         # il ferme les yeux et se recueille
+        bas, haut = _cloche(.04, .26, .5, .66, u), _cloche(.56, .7, .82, .97, u)
+        if n == 'racine': t[1] = -.02 * bas + .08 * haut
+        if role == 'corps': r[0] = 12 * bas - 8 * haut
+        if role == 'tete': r[0] = 26 * bas - 22 * haut
+        if role == 'bras': r[0] = -72 * bas - 30 * haut; r[2] = cote * 60 * haut
+        if role in ('aile', 'nageoire'): r[1] = -cote * 40 * bas; r[2] = cote * 58 * haut
+        if role == 'queue': r[1] = 12 * s(w)
+    elif anim == 'statut-menace':        # penché en avant, il fixe l'adversaire et agite la tête
+        f = _cloche(.05, .24, .74, .94, u)
+        if n == 'racine': t[2] = .12 * f
+        if role == 'corps': r[0] = 22 * f; r[2] = 5 * s(5 * w) * f
+        if role == 'tete': r[0] = -12 * f; r[1] = 16 * s(5 * w) * f
+        if bras: r[0] = -46 * f; r[2] = cote * (40 + 14 * s(6 * w)) * f
+        if role == 'queue': r[0] = -34 * f
+        if avant == 1: r[0] = -16 * f
+    elif anim == 'coup-fort':            # projeté en arrière par une grosse attaque
+        f = _cloche(0, .16, .34, .95, u); saut = s(math.pi * min(1, u / .5))
+        if n == 'racine': t[1] = .3 * saut; t[2] = -.34 * f; r[0] = -34 * _cloche(0, .14, .3, .6, u); r[2] = 10 * s(5 * w) * (1 - u)
+        if role == 'corps': r[0] = -18 * f
+        if role == 'tete': r[0] = 26 * f; r[2] = 14 * s(4 * w) * (1 - u)
+        if bras: r[0] = -70 * f; r[2] = cote * 40 * f
+        if pied: r[0] = -48 * f
+        if role == 'queue': r[0] = -34 * f
+    return r, t, e
+
+GESTES = [('attaque-morsure', 1.0), ('attaque-griffe', 1.0), ('attaque-rafale', 1.1), ('attaque-poing', 1.0), ('attaque-charge', 1.0),
+          ('attaque-bond', 1.1), ('attaque-roulade', 1.1), ('attaque-queue', 1.0), ('attaque-pique', 1.2), ('attaque-souffle', 1.1),
+          ('attaque-lancer', 1.0), ('attaque-sol', 1.1), ('attaque-toupie', 1.1), ('attaque-canalise', 1.4),
+          ('statut-gonfle', 1.1), ('statut-charme', 1.1), ('statut-danse', 1.2), ('statut-calme', 1.2), ('statut-menace', 1.0), ('coup-fort', .8)]
+NOMS_GESTES = {n for n, _ in GESTES}
+
 # ---- les familles ajoutées : elles partent des poses communes, puis chacune a sa façon de bouger ----
 FLOTTE = {'poisson': .05, 'fantome': .07, 'tentacules': .06}              # (elles ne touchent pas le sol : hauteur du flottement, en mètres)
 def _molle(k):
@@ -387,7 +575,8 @@ def _molle(k):
 
 def poseFamille(famille, anim, n, u):
     """pose() pour une famille ; l'échelle peut être un nombre ou [x, y, z]"""
-    r, t, e = pose(anim, n, u)
+    g = anim in NOMS_GESTES
+    r, t, e = geste(anim, n, u) if g else pose(anim, n, u)
     if famille in ('bipede', 'quadrupede', 'oiseau'): return r, t, e
     w = 2 * math.pi * u; s = math.sin; role, cote = _role(n), _cote(n); vite = anim == 'course'
     calme = anim in ('attente', 'calin'); avance = anim in ('marche', 'course'); f1 = s(math.pi * u)
@@ -407,6 +596,7 @@ def poseFamille(famille, anim, n, u):
             elif anim == 'attaque-distance': e = _molle(.22 * s(2.5 * math.pi * u) * (1 - u))
             elif anim == 'coup-recu': e = _molle(.3 * s(3 * math.pi * u) * (1 - u))
             elif anim == 'entree-combat': e = _molle(.25 * s(3 * w) * (1 - u))
+            elif g and anim != 'attaque-roulade': e = _molle(.2 * s(4 * w) * (1 - u))      # ses gestes le font trembler comme de la gelée
         if role in ('tete', 'queue') and avance: r[0] = -14 * s(w)          # la houppe suit avec un temps de retard
         if anim == 'ko':                                                    # il fond en flaque
             k = min(1, u / .6); k = k * k * (3 - 2 * k)
@@ -428,6 +618,9 @@ def poseFamille(famille, anim, n, u):
             a = 17 if vite else 13 if avance else 7; v = 1 if calme or avance else 2
             r = [0, a * s(v * w - rang * .9), 0]
             if anim == 'saut-de-joie': r[0] = -10 * f1
+            if anim == 'attaque-roulade': r = [0, 0, 0]
+            if anim == 'attaque-queue': r[1] -= 16 * _cloche(.3, .42, .52, .66, u)                    # tout le corps fouette
+            if anim in ('attaque-souffle', 'attaque-canalise', 'statut-menace', 'statut-gonfle'): r[0] = -7 * _cloche(.05, .25, .7, .92, u)   # il se dresse
         elif rang: r = [0, 0, 0]
         if n == 'corps' and avance: r = [0, -8 * s(w), 0]
         if n == 'racine' and avance: t[1] = .02 * abs(s(w))
@@ -439,7 +632,12 @@ def poseFamille(famille, anim, n, u):
             if avance: a = 24 if vite else 16; r = [0, a * s(phase), cote * a * .7 * max(0, math.cos(phase))]
             elif anim == 'attente': r = [0, 0, cote * 2 * s(w + i)]
             elif anim == 'ko': r = [0, 0, -cote * 35 * min(1, u / .6)]                           # les pattes se replient
-            elif anim in ('saut-de-joie', 'coup-recu'): r = [0, 0, cote * 25 * f1]
+            elif anim in ('saut-de-joie', 'coup-recu', 'coup-fort'): r = [0, 0, cote * 25 * f1]
+            elif anim == 'attaque-roulade': r = [0, 0, -cote * 40 * _cloche(.08, .16, .56, .66, u)]    # les pattes rentrées
+            elif g and i == 1 and anim in ('attaque-griffe', 'attaque-rafale', 'attaque-sol', 'attaque-canalise', 'statut-menace'):
+                r = [-(45 + 20 * s(8 * w)) * _cloche(.05, .25, .6, .85, u), 0, cote * 12 * f1]         # celles de devant se lèvent
+            elif g and anim.startswith('attaque'): phase = 5 * w + (math.pi if (i + (cote > 0)) % 2 else 0); r = [0, 22 * s(phase) * _cloche(.08, .18, .44, .52, u), 0]
+            elif g: r = [0, 0, cote * 9 * abs(s(3 * w)) * f1]
             else: r = [0, 0, 0]
         if role == 'corps' and avance: r = [0, 0, 2 * s(w)]
         if n == 'racine' and avance: t[1] = .02 * abs(s(2 * w))
@@ -461,7 +659,8 @@ def poseFamille(famille, anim, n, u):
         if role == 'satellite': r = [0, 360 * u, 0] if anim in ('attente', 'marche', 'course', 'calin', 'attaque-statut', 'attaque-distance') else [0, 0, 0]
     elif famille == 'roulant':
         if role == 'roue':
-            tours = {'marche': 1, 'course': 1, 'attaque-physique': 2, 'entree-combat': 2}.get(anim, 0)
+            tours = {'marche': 1, 'course': 1, 'attaque-physique': 2, 'entree-combat': 2, 'attaque-charge': 4, 'attaque-poing': 2, 'attaque-griffe': 2, 'attaque-rafale': 2,
+                     'attaque-morsure': 2, 'attaque-toupie': 3}.get(anim, 0)
             r = [360 * tours * u, 0, 0]
         if n == 'corps' and avance: r = [5 if vite else 2, 0, 1.5 * s(2 * w)]
         if n == 'racine' and avance: t[1] = .012 * abs(s(3 * w))
@@ -472,8 +671,9 @@ ANIMATIONS = [  # nom, durée (s), boucle
     ('attente', 2.0, True), ('marche', .8, True), ('course', .5, True), ('saut-de-joie', 1.0, False),
     ('attaque-physique', .9, False), ('attaque-distance', .9, False), ('attaque-statut', 1.0, False),
     ('coup-recu', .6, False), ('ko', 1.2, False), ('entree-combat', 1.0, False), ('sortie-bulle', .8, False),
-    ('calin', 1.5, True)]
+    ('calin', 1.5, True)] + [(n, d, False) for n, d in GESTES]
 CLES = 16
+CLES_GESTES = {'attaque-roulade': 40, 'attaque-toupie': 32, 'attaque-rafale': 32, 'attaque-charge': 32, 'attaque-pique': 32}   # les gestes très rapides ; les autres : 24
 
 def quat(rdeg):
     """la rotation Rz * Ry * Rx (comme transfo) en quaternion x, y, z, w"""
@@ -589,16 +789,17 @@ def primitives(E, faces, sq, materiaux):
     return prims
 
 def glbSquelette(famille):
-    """squelettes3d/<famille>.glb : les os de la famille et ses 12 animations"""
+    """squelettes3d/<famille>.glb : les os de la famille et ses animations (les 12 du cahier des charges, puis GESTES)"""
     noms = FAMILLES[famille]
     sq = {'famille': famille, 'noms': noms, 'pivots': [(0, 0, 0), (0, .35, 0), (0, .7, 0)] + [(0, .3, 0)] * (len(noms) - 3)}
     E = Ecrivain(); anims = []
     for nomA, duree, boucle in ANIMATIONS:
-        temps = [duree * k / CLES for k in range(CLES + 1)]
+        N = CLES_GESTES.get(nomA, 24) if nomA in NOMS_GESTES else CLES
+        temps = [duree * k / N for k in range(N + 1)]
         ta = E.acces(temps, 'SCALAR', cible=None, minmax=True)
         canaux, samplers = [], []
         for i, n in enumerate(noms):
-            poses = [poseFamille(famille, nomA, n, k / CLES) for k in range(CLES + 1)]
+            poses = [poseFamille(famille, nomA, n, k / N) for k in range(N + 1)]
             if any(any(abs(x) > 1e-6 for x in r) for r, _, _ in poses) or n == 'racine':
                 samplers.append({'input': ta, 'output': E.acces([quat(r) for r, _, _ in poses], 'VEC4', cible=None), 'interpolation': 'LINEAR'})
                 canaux.append({'sampler': len(samplers) - 1, 'target': {'node': i, 'path': 'rotation'}})
@@ -630,7 +831,7 @@ def generer(id_):
 
 
 if __name__ == '__main__':
-    ids = sys.argv[1:] or json.load(open(os.path.join(CONTENU, 'animones', 'liste.json'), encoding='utf-8'))
+    ids = [] if sys.argv[1:] == ['squelettes'] else sys.argv[1:] or json.load(open(os.path.join(CONTENU, 'animones', 'liste.json'), encoding='utf-8'))
     for i in ids:
         t, n, fam = generer(i)
         print(f'{i:12s} {" / ".join(str(x) for x in t):18s} triangles (LOD 0/1/2)  {n // 1024:4d} Ko  squelette : {fam or "aucun"}')
