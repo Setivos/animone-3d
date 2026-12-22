@@ -327,22 +327,33 @@ static Mesh glbEnvoyer(Glb *g, int peau) {
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * (peau ? VFOS : VF) * g->n, g->v, GL_STATIC_DRAW);
     return m;
 }
-/* où poser un chapeau (variantes.h) : au-dessus du milieu des sommets de l'os (-1 : tous). On regarde huit parts de gâteau autour du
-   milieu et on prend une hauteur plutôt basse : une corne, une antenne ou une nageoire n'en occupe qu'une ou deux. Renvoie la demi-largeur, 0 sans sommet. */
+/* où poser un chapeau (variantes.h) : au-dessus du milieu de la surface de l'os (-1 : toute la surface). Le milieu est pesé par l'aire des
+   triangles : les yeux et le museau, faits de beaucoup de petits sommets, ne le tirent pas vers le visage. Autour de ce milieu on mesure la
+   hauteur du crâne dans huit directions et on en prend une plutôt basse : une corne ou une antenne n'en occupe qu'une ou deux.
+   Renvoie la demi-largeur, 0 sans surface. */
 static float glbCoiffe(const Glb *g, int os, V3 *place) {
-    V3 c = v3(0, 0, 0); int n = 0; float r = 0, haut[8], tri[8]; int nh = 0;
+    V3 c = v3(0, 0, 0); float aire = 0, r = 0, tri[8]; int nh = 0;
+    #define SOMMET(i) (g->v + (size_t)(i) * VFOS)
     #define DE_L_OS(d) (os < 0 || ((d)[17] > .5f && (int)((d)[13] + .5f) == os))
-    for (int i = 0; i < g->n; i++) { const float *d = g->v + (size_t)i * VFOS; if (DE_L_OS(d)) { c = vadd(c, v3(d[0], d[1], d[2])); n++; } }
-    if (!n) return 0;
-    c = vmul(c, 1.f / n); for (int k = 0; k < 8; k++) haut[k] = -1e9f;
-    for (int p = 0; p < 2; p++) for (int i = 0; i < g->n; i++) {
-        const float *d = g->v + (size_t)i * VFOS; if (!DE_L_OS(d)) continue;
-        float dx = d[0] - c.x, dz = d[2] - c.z, e = sqrtf(dx * dx + dz * dz);
-        if (!p) r += e / n;
-        else if (e > r * .35f && e < r * .85f) { int k = (int)((atan2f(dx, dz) + PI) / (2 * PI) * 7.999f); haut[k] = fmaxf(haut[k], d[1]); }
+    for (int p = 0; p < 2; p++) { if (p) { if (aire <= 1e-9f) return 0; c = vmul(c, 1 / aire); } for (int i = 0; i + 2 < g->n; i += 3) {
+        const float *q = SOMMET(i), *s = SOMMET(i + 1), *t = SOMMET(i + 2); if (!DE_L_OS(q)) continue;
+        V3 u = v3(s[0] - q[0], s[1] - q[1], s[2] - q[2]), w = v3(t[0] - q[0], t[1] - q[1], t[2] - q[2]), m = v3((q[0] + s[0] + t[0]) / 3, (q[1] + s[1] + t[1]) / 3, (q[2] + s[2] + t[2]) / 3);
+        float a = vlen(vcross(u, w));
+        if (!p) { c = vadd(c, vmul(m, a)); aire += a; } else r += a * sqrtf((m.x - c.x) * (m.x - c.x) + (m.z - c.z) * (m.z - c.z));
+    } }
+    r /= aire;
+    for (int k = 0; k < 8; k++) {        /* le triangle le plus haut à la verticale de chaque point */
+        float x = c.x + sinf(k * PI / 4) * r * .6f, z = c.z + cosf(k * PI / 4) * r * .6f, haut = -1e9f;
+        for (int i = 0; i + 2 < g->n; i += 3) {
+            const float *q = SOMMET(i), *s = SOMMET(i + 1), *t = SOMMET(i + 2); if (!DE_L_OS(q)) continue;
+            float d = (s[0] - q[0]) * (t[2] - q[2]) - (t[0] - q[0]) * (s[2] - q[2]); if (fabsf(d) < 1e-9f) continue;
+            float a = ((x - q[0]) * (t[2] - q[2]) - (t[0] - q[0]) * (z - q[2])) / d, b = ((s[0] - q[0]) * (z - q[2]) - (x - q[0]) * (s[2] - q[2])) / d;
+            if (a >= 0 && b >= 0 && a + b <= 1) haut = fmaxf(haut, q[1] + a * (s[1] - q[1]) + b * (t[1] - q[1]));
+        }
+        if (haut > -1e8f) { int q = nh++; while (q > 0 && tri[q - 1] > haut) { tri[q] = tri[q - 1]; q--; } tri[q] = haut; }
     }
     #undef DE_L_OS
-    for (int k = 0; k < 8; k++) if (haut[k] > -1e8f) { int q = nh++; while (q > 0 && tri[q - 1] > haut[k]) { tri[q] = tri[q - 1]; q--; } tri[q] = haut[k]; }
+    #undef SOMMET
     *place = v3(0, nh ? tri[nh / 3] : c.y, c.z);
     return r;
 }

@@ -2815,6 +2815,7 @@ static int autotestMaj(float dt) {
             verifier(NPROM == 0 && sauvagesActifs(), "sur une route, les sauvages remplacent les promeneurs de décor");
             verifier(habitatDe(&ESP[renard], 0) == HAB_SOL && habitatDe(&ESP[poisson], 0) == HAB_EAU && habitatDe(&ESP[oiseau], 0) == HAB_ARBRE && habitatDe(&ESP[fantome], 0) == HAB_NUIT
                      && habitatDe(&ESP[espIdx("pingouillet")], 0) == HAB_SOL && habitatDe(&ESP[renard], 2) == HAB_EAU, "l'habitat suit le squelette (sauf si la fiche en décide autrement)");
+            { const Modele *mo = &espece(renard)->modele; verifier(mo->coiffe.y > .9f && fabsf(mo->coiffe.z - .2f) < .12f, "l'accessoire d'une variante se pose sur le crâne, pas sur le museau"); }
             verifier(!sauvageNaitre(s, fantome, 5, 0), "à midi, pas de fantôme dehors");
             heureForcee = 23; verifier(sauvageNaitre(s, fantome, 5, 0), "la nuit, les fantômes sortent"); heureForcee = 12;
             sauvagesMaj(.03f); verifier(s->etat == SV_PART, "le jour se lève : le fantôme s'efface");
