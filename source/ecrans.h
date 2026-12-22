@@ -70,7 +70,7 @@ static void titreMaj(float dt) {
         lecteurAvancer(&T.lect[i], dt);
     }
     T.choixAvant = T.choix;
-    if (IN.b) { titreEntrer(); return; }
+    if (IN.b || (TACTILE && touche(24 * ECH, 20 * ECH, 150 * ECH, 56 * ECH))) { titreEntrer(); return; }
     if (IN.a) { int e = espIdx(departs(T.choix)); if (e >= 0) commencer(e); }
 }
 static void titreDessiner3D(void) {
@@ -112,10 +112,11 @@ static void titreDessiner2D(void) {
             rectR(bx, yy, bw, 62 * ECH, 18 * ECH, C4(0xfffaf0, 1));
             texteC(lab, ECR_L / 2, yy + 15 * ECH, 30 * ECH, C4(0x2b2236, 1));
         }
-        texteC("A ou Entrée : choisir", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
+        if (!TACTILE) texteC("A ou Entrée : choisir", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
         majTitreDessiner();          /* la fenêtre de mise à jour (maj.h) */
         return;
     }
+    if (TACTILE) { rectR(24 * ECH, 20 * ECH, 150 * ECH, 56 * ECH, 16 * ECH, C4(0xe6d8c0, 1)); texteC("Retour", 99 * ECH, 34 * ECH, 25 * ECH, C4(0x2b2236, 1)); }
     texteC("Choisis ton premier Animone", ECR_L / 2, 26 * ECH, 38 * ECH, C4(0xffffff, 1));
     int e = espIdx(departs(T.choix)); if (e < 0) return;
     Espece *s = espece(e);
@@ -126,7 +127,7 @@ static void titreDessiner2D(void) {
         float tw = largeurTexte(TYPES[t].nom, 18 * ECH) + 20 * ECH, tx = x + 40 * ECH + largeurTexte(s->nom, 34 * ECH);
         rectR(tx, y + 24 * ECH, tw, 28 * ECH, 14 * ECH, (Coul){c.x, c.y, c.z, 1}); texte(TYPES[t].nom, tx + 10 * ECH, y + 27 * ECH, 18 * ECH, C4(0x2b2236, 1)); }
     texteBloc(s->desc, x + 26 * ECH, y + 64 * ECH, w - 52 * ECH, 21 * ECH, C4(0x4a4055, 1));
-    texteC("Gauche / droite pour changer, A pour choisir", ECR_L / 2, y - 34 * ECH, 19 * ECH, C4(0xffffff, .9f));
+    texteC(TACTILE ? "Touche un Animone pour le voir, encore une fois pour le choisir" : "Gauche / droite pour changer, A pour choisir", ECR_L / 2, y - 34 * ECH, 19 * ECH, C4(0xffffff, .9f));
 }
 
 #if !defined(__SWITCH__) && !defined(__ANDROID__)

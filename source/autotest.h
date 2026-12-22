@@ -468,8 +468,24 @@ static int autotestZoe(float dt) {
 
 /* ---- tools/test_pc.sh tactile : au doigt, sur un écran de téléphone (ANIMONE3D_ECRAN=1600x720, ANIMONE3D_TACTILE=1) :
    l'interface plus grande, les boutons Menu / A / Retour, deux touchers pour changer une option, l'astuce
-   « Rencontres désactivées », le combat au doigt. Captures 90 à 97. ---- */
+   « Rencontres désactivées », le combat au doigt, puis les pages du menu. Captures 90 à 98. ---- */
 static void attTap(float x, float y) { IN.tap = 1; IN.tx = x; IN.ty = y; }
+static int ATL_ESP;
+static void attLigne(int k) { float x, y, w, h; listeZone(&x, &y, &w, &h); attTap(x + w / 3, y + k * (h + 6 * ECH) + h / 2); }      /* la ligne k d'une liste */
+static void attBouton(int quoi) {                 /* un bouton de la page (tactile.h) : il doit exister et tenir à l'écran */
+    BoutonT b[TAC_MAX]; int n = tacBoutons(b);
+    for (int i = 0; i < n; i++) if (b[i].quoi == quoi) {
+        if (b[i].x < 0 || b[i].x + b[i].w > W || b[i].y < 0 || b[i].y + b[i].h > DH || textW(b[i].nom, 16) > b[i].w) verifier(0, "au doigt : un bouton sort de l'écran");
+        attTap(SXv(b[i].x + b[i].w / 2), SYv(b[i].y + b[i].h / 2)); return; }
+    SDL_Log("[test] bouton %d absent (page %d)", quoi, MN.page); verifier(0, "au doigt : le bouton existe");
+}
+/* un vrai doigt (les événements de SDL) : posé, il glisse, il se lève */
+static void attDoigt(int type, float x, float y) { SDL_Event e; memset(&e, 0, sizeof e); e.type = type; e.tfinger.fingerId = 7; e.tfinger.x = x / ECR_L; e.tfinger.y = y / ECR_H; entreesEvenement(&e); }
+static void attGeste(float x, float y, float dx, float dy) {
+    attDoigt(SDL_FINGERDOWN, x, y); for (int i = 1; i <= 4; i++) attDoigt(SDL_FINGERMOTION, x + dx * i / 4, y + dy * i / 4); attDoigt(SDL_FINGERUP, x + dx, y + dy);
+}
+static void attBalaye(int sens) { attGeste(ECR_L / 2, ECR_H / 2, -sens * ECR_H * .3f, 6); }       /* 1 : vers la gauche */
+static void attGlisse(float dy) { attGeste(ECR_L / 4, ECR_H * .7f, 3, dy); }
 static int autotestTactile(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); VUE_DRESSEURS = 0;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
@@ -510,7 +526,94 @@ static int autotestTactile(float dt) {
         else if (B.etat == B_SUITE && fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2);
         if (ETAT == E_MONDE) { verifier(1, "au doigt : fuir le combat"); atlSuite(); } else if (AT.t > 8) { verifier(0, "au doigt : fuir le combat"); atlSuite(); } break; }
     case 17: if (AT.t > 0.3f) { MN.page = PG_AUCUNE; dire("Bonjour ! Au doigt, on touche l'écran pour lire la suite d'une conversation."); atlSuite(); } break;
-    case 18: if (AT.t > 0.3f) { capture("97-tactile-dialogue"); M.nlignes = 0; atlSuite(); } break;
+    case 18: if (AT.t > 0.3f) { capture("97-tactile-dialogue"); M.nlignes = 0; atlSuite(); ATL.phase = 40; } break;
+    /* les pages du menu au doigt (tactile.h) : chaque bouton, balayer, glisser (demande de steve, 2026-12-22). Captures 98. */
+    case 40: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.n = 0; for (int i = 0; i < 6; i++) P.equipe[P.n++] = nouveauMon(i * 3, 8 + i); P.nres = 0; for (int i = 0; i < 9; i++) P.reserve[P.nres++] = nouveauMon(30 + i, 5 + i);
+            for (int i = 0; i < 60; i++) P.vus[i] = P.attrapes[i] = 1; snprintf(P.equipe[2].tenu, sizeof P.equipe[2].tenu, "baie-douce"); ATL_ESP = P.equipe[2].esp; menuOuvrir(); pageOuvrir(PG_EQUIPE); attLigne(2); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_EQUIPE && MN.sel == 2, "au doigt : un toucher dans l'équipe choisit un Animone"); capture("98a-tactile-equipe"); atlSuite(); } break;
+    case 41: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_TETE); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_EQUIPE && P.equipe[0].esp == ATL_ESP && MN.sel == 0, "au doigt : le bouton « Mettre en tête » de l'équipe change l'Animone de tête"); atlSuite(); } break;
+    case 42: if (!ATL.k) { ATL.k = 1; AT.t = 0; attLigne(0); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_FICHE && MN.fiche == 0, "au doigt : un deuxième toucher ouvre la fiche"); capture("98b-tactile-fiche"); atlSuite(); } break;
+    case 43: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(1); }
+        else if (AT.t > .25f) { verifier(MN.fiche == 1, "au doigt : balayer la fiche vers la gauche : l'Animone suivant"); atlSuite(); } break;
+    case 44: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(ECR_L / 2, ECR_H / 2); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_FICHE, "au doigt : toucher la fiche ne la ferme pas"); atlSuite(); } break;
+    case 45: if (!ATL.k) { ATL.k = 1; AT.t = 0; ATL_ESP = P.equipe[1].esp; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(P.equipe[0].esp == ATL_ESP && MN.fiche == 0, "au doigt : « Mettre en tête » de la fiche"); atlSuite(); } break;
+    case 46: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_CARNET); }
+        else if (AT.t > .25f) { verifier(ficheCarnet == 1, "au doigt : le bouton « Carnet de vie »"); capture("98c-tactile-carnet-de-vie"); atlSuite(); } break;
+    case 47: if (!ATL.k) { ATL.k = 1; AT.t = 0; ficheCarnet = 0; MN.fiche = 1; attBouton(PB_Y); }
+        else if (AT.t > .25f) { verifier(!P.equipe[1].tenu[0], "au doigt : le bouton « Reprendre l'objet »"); atlSuite(); } break;
+    case 48: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_DEX); attBouton(PB_RB); }
+        else if (AT.t > .25f) { verifier(MN.premier == 20 && MN.sel == 20, "au doigt : le bouton « Page > » tourne la page de l'Animopédia"); capture("98d-tactile-animopedia"); atlSuite(); } break;
+    case 49: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(1); }
+        else if (AT.t > .25f) { verifier(MN.premier == 40 && MN.sel == 40, "au doigt : balayer tourne la page de l'Animopédia"); atlSuite(); } break;
+    case 50: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(-1); }
+        else if (AT.t > .25f) { verifier(MN.premier == 20, "au doigt : balayer dans l'autre sens : la page d'avant"); atlSuite(); } break;
+    case 51: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_LB); }
+        else if (AT.t > .25f) { verifier(MN.premier == 0, "au doigt : le bouton « < Page »"); atlSuite(); } break;
+    case 52: if (!ATL.k) { ATL.k = 1; AT.t = 0; attGlisse(-200 * ECH); }
+        else if (AT.t > .25f) { verifier(MN.premier == 10 && MN.sel == 10, "au doigt : glisser vers le haut fait défiler l'Animopédia (deux rangées)"); atlSuite(); } break;
+    case 53: if (!ATL.k) { ATL.k = 1; AT.t = 0; MN.premier = 460 - 460 % 20; MN.sel = NESP - 1; attBouton(PB_RB); }
+        else if (AT.t > .25f) { verifier(MN.sel == NESP - 1 && MN.premier == (NESP - 1) / 20 * 20, "au doigt : la dernière page : on ne va pas plus loin"); atlSuite(); } break;
+    case 54: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y, w, h; retourZone(&x, &y, &w, &h); attTap(x + w / 2, y + h / 2); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_MENU, "au doigt : le bouton Retour de l'Animopédia"); atlSuite(); } break;
+    case 55: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_BADGES); attBouton(PB_RB); }
+        else if (AT.t > .25f) { verifier(BADGES[MN.sel].region == 2, "au doigt : les badges : le bouton « Région > »"); capture("98e-tactile-badges"); atlSuite(); } break;
+    case 56: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x0 = (W - 4 * 280 - 3 * 20) / 2.f; ATL.k2 = MN.sel; attTap(SXv(x0 + 2 * 300 + 100), SYv(180)); }
+        else if (AT.t > .25f) { verifier(MN.sel == ATL.k2 + 2, "au doigt : toucher un badge le choisit"); atlSuite(); } break;
+    case 57: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.n = 0; for (int i = 0; i < 6; i++) P.equipe[P.n++] = nouveauMon(i * 3, 8 + i); P.nres = 0; for (int i = 0; i < 9; i++) P.reserve[P.nres++] = nouveauMon(30 + i, 5 + i);
+            for (int i = 0; i < 60; i++) P.vus[i] = P.attrapes[i] = 1; snprintf(P.equipe[2].tenu, sizeof P.equipe[2].tenu, "baie-douce"); ATL_ESP = P.equipe[2].esp; menuOuvrir(); pageOuvrir(PG_SUCCES); attBouton(PB_TITRES); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_TITRES, "au doigt : les onglets Médailles, Titres, Saison"); capture("98f-tactile-titres"); atlSuite(); } break;
+    case 58: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_SAISON); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_SAISON, "au doigt : l'onglet Saison"); capture("98g-tactile-saison"); atlSuite(); } break;
+    case 59: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_MEDAILLES); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_SUCCES, "au doigt : l'onglet Médailles"); capture("98h-tactile-medailles"); atlSuite(); } break;
+    case 60: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_EQUIPE); attBouton(PB_Y); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_RESERVE && !V.resMode, "au doigt : le bouton « Réserve » de l'équipe"); capture("98i-tactile-reserve"); atlSuite(); } break;
+    case 61: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
+        else if (AT.t > .25f) { verifier(V.resMode == 2, "au doigt : la réserve : le bouton « Déposer »"); atlSuite(); } break;
+    case 62: if (!ATL.k) { ATL.k = 1; AT.t = 0; ATL.k2 = P.nres; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(P.n == 5 && P.nres == ATL.k2 + 1, "au doigt : un Animone de l'équipe va dans la réserve"); atlSuite(); } break;
+    case 63: if (!ATL.k) { ATL.k = 1; AT.t = 0; attLigne(1); }
+        else if (AT.t > .25f) { verifier(MN.sel == 1 && P.n == 5, "au doigt : un toucher dans la réserve choisit sans rien déplacer"); atlSuite(); } break;
+    case 64: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(P.n == 6 && P.nres == ATL.k2, "au doigt : le bouton « Prendre »"); atlSuite(); } break;
+    case 65: if (!ATL.k) { ATL.k = 1; AT.t = 0; attGlisse(-130 * ECH); }
+        else if (AT.t > .25f) { verifier(MN.premier > 0, "au doigt : glisser fait défiler la réserve"); atlSuite(); } break;
+    case 66: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_GUIDE); guideCharger(); MN.sel = 0; attBouton(PB_D); }
+        else if (AT.t > .25f) { verifier(guideHaut == 1, "au doigt : le guide : « La suite »"); capture("98j-tactile-guide"); atlSuite(); } break;
+    case 67: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
+        else if (AT.t > .25f) { verifier(guideHaut == 0, "au doigt : le guide : « < » revient au paragraphe d'avant"); atlSuite(); } break;
+    case 68: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_OPTIONS); OPT.mus = 5; MN.sel = 6; attBouton(PB_G); }
+        else if (AT.t > .25f) { verifier(OPT.mus == 4, "au doigt : les options : « < » baisse la musique"); capture("98k-tactile-options"); atlSuite(); } break;
+    case 69: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = 0; optionsAppliquer(); attBalaye(1); }
+        else if (AT.t > .25f) { verifier(UI_GRAND == 0, "au doigt : la taille « Normale » de l'interface reste quand on touche l'écran"); atlSuite(); } break;
+    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX - 1; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
+        else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) != ATL.k2, "au doigt : Mon apparence : « > » change la coiffure"); capture("98l-tactile-apparence"); atlSuite(); } break;
+    case 71: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
+        else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) == ATL.k2, "au doigt : Mon apparence : « < » revient"); atlSuite(); } break;
+    case 72: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; static const char *O[8] = {"baie-douce", "potion", "super-bulle", "biscuit-calin", "bonbon-or", "graine-baie", "pierre-soleil", "rappel"}; for (int i = 0; i < 8; i++) if (objetDe(O[i])) sacAjouter(O[i], 2); sacOnglet(0); MN.sel = 0; ATL.k2 = sacLignes(); attTap(SXv((W - 760) / 2.f + 710), SYv(152 + 5 * 72 + 25)); }
+        else if (AT.t > .25f) { verifier(ATL.k2 <= 5 || (sacHaut == 1 && MN.sel == 1), "au doigt : la flèche du sac fait défiler"); capture("98m-tactile-sac"); atlSuite(); } break;
+    case 73: if (!ATL.k) { ATL.k = 1; AT.t = 0; MN.page = PG_AUCUNE; for (int i = 0; i < 12 && i < NQU; i++) { char d[64]; snprintf(d, sizeof d, "quete:%s", QU[i].id); poserDrap(d); } M.nlignes = 0; carnetOuvrir(); { int l[64]; ATL.k2 = carnetListe(l, 64); } attGlisse(-140 * ECH); }
+        else if (AT.t > .25f) { verifier(H.carnet && (ATL.k2 <= 7 || H.carnetTop > 0), "au doigt : le carnet de quêtes défile au doigt"); capture("98n-tactile-carnet"); atlSuite(); } break;
+    case 74: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(SXv(135), SYv(48)); }
+        else if (AT.t > .25f) { verifier(!H.carnet, "au doigt : le bouton Retour du carnet"); atlSuite(); } break;
+    case 75: if (!ATL.k) { ATL.k = 1; AT.t = 0; M.nlignes = 0; ATL.k2 = 0; calinOuvrir(0); float x, y, w, h, e = ECH; ECH = saccEch(); calinFleche(1, &x, &y, &w, &h); ECH = e; attTap(x + w / 2, y + h / 2); }
+        else if (AT.t > .25f) { verifier(V.calin && V.calinQui == 1, "au doigt : le câlin : un autre Animone"); capture("98o-tactile-calin"); atlSuite(); } break;
+    case 76: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y, w, h, e = ECH; ECH = saccEch(); calinBouton(3, &x, &y, &w, &h); ECH = e; attTap(x + w / 2, y + h / 2); }
+        else if (AT.t > .25f) { verifier(!V.calin, "au doigt : le câlin : « Fini »"); atlSuite(); } break;
+    case 77: if (!ATL.k) { ATL.k = 1; AT.t = 0; albumOuvrir(); AL.n = 8; for (int i = 0; i < 8; i++) { memset(&AL.ph[i], 0, sizeof AL.ph[i]); snprintf(AL.ph[i].lieu, sizeof AL.ph[i].lieu, "Photo %d", i + 1); } AL.sel = 0; mjToile(); attTap(vx(920), vy(VH - 60)); }
+        else if (AT.t > .25f) { verifier(AL.sel == 6, "au doigt : l'album : la page de photos suivante"); capture("98p-tactile-album"); atlSuite(); } break;
+    case 78: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(-1); }
+        else if (AT.t > .25f) { verifier(AL.sel == 0, "au doigt : l'album : balayer revient à la page d'avant"); atlSuite(); } break;
+    case 79: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(vx(albumCaseX(1) + 100), vy(albumCaseY(1) + 100)); }
+        else if (AT.t > .25f) { verifier(AL.vue == 1, "au doigt : toucher une photo l'ouvre en grand"); capture("98q-tactile-photo"); atlSuite(); } break;
+    case 80: if (!ATL.k) { ATL.k = 1; AT.t = 0; AL.ouvert = 0; AL.n = 0; AL.vue = -1; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.jeu = mjIdx("puzzle"); if (MG.jeu < 0) MG.jeu = 0; mjDemarrer(0);  }
+        else if (AT.t > .25f) { verifier(MG.etat == MJE_JEU, "au doigt : un mini-jeu commence"); capture("98r-tactile-minijeu"); atlSuite(); } break;
+    case 81: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(vx(MJ_QX + 80), vy(104)); }
+        else if (AT.t > .25f) { verifier(MG.etat != MJE_JEU, "au doigt : le bouton « Quitter » d'un mini-jeu"); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;

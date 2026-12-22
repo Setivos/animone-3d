@@ -85,6 +85,10 @@ viennent de son contenu, passés en 3D.
 
 Au doigt (Android, ou dès qu'on touche l'écran de la Switch), l'interface est plus grande (le menu a de gros boutons, comme Animone 2D),
 et une option se choisit d'un premier toucher puis se change d'un deuxième (pour ne pas couper les rencontres sans le vouloir).
+Chaque page du menu a ses boutons (`source/tactile.h`) : « Mettre en tête » dans l'équipe et sur la fiche, « < Page » / « Page > » dans
+l'Animopédia, « Région > » des badges, « Déposer » / « Prendre » de la réserve, « Acheter », les onglets Médailles / Titres / Saison… On peut aussi
+balayer vers la gauche ou la droite (page suivante, Animone suivant) et glisser de haut en bas pour faire défiler les listes. Toucher une ligne la
+choisit ; la toucher encore l'ouvre ; dans la boutique, la réserve et le marché, seul le bouton agit.
 Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu > Options > Rencontres ».
 
 ## Organisation
@@ -97,6 +101,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/rendu.h`, `texte.h` | Dessin 3D (shaders « toon », formes simples, ombres rondes, blocs et champ de vision, compteurs par image), dessin 2D (texte, panneaux) |
 | `source/image.h` | Images PNG (`stb_image`) et panneaux 2D tournés vers la caméra (repli 2D) |
 | `source/entrees.h` | Clavier, manette, écran tactile |
+| `source/tactile.h` | Au doigt : les boutons de chaque page du menu, balayer |
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
 | `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
@@ -132,7 +137,7 @@ tools/test_pc.sh          # compile et lance le jeu
 tools/test_pc.sh base     # joue le scénario de test ; captures dans /tmp/animone3d
 tools/test_pc.sh nas      # le contenu depuis un serveur local, puis sans serveur
 tools/test_pc.sh enligne  # jouer en ligne : serveur local et un faux joueur
-tools/test_pc.sh tactile  # au doigt, sur un écran de téléphone (captures 90 à 97)
+tools/test_pc.sh tactile  # au doigt, sur un écran de téléphone (captures 90 à 98)
 ```
 
 ## Un modèle 3D d'Animone

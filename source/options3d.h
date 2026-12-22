@@ -31,13 +31,12 @@ static void touchesPageDessiner(void) {
 /* ---------------------------------------------------------------- l'adresse du NAS (Options → Adresse du NAS) : écrite dans <données>/serveur.txt */
 static void nasSaisieOuvrir(void) { saisieStart("Adresse du NAS (ex. http://192.168.1.169:8886)", NAS.adresse, 200); pageOuvrir(PG_NAS); }
 static void nasPageMaj(int retour) {
-    (void)retour;
     int r = SAI.fini;
     if (!r) {
         size_t l = strlen(SAI.buf);
         for (int i = 0; i < IN.ntexte; i++) { unsigned char c = (unsigned char)IN.texte[i]; if (c > ' ' && l < (size_t)SAI.cap) { SAI.buf[l++] = (char)c; SAI.buf[l] = 0; } }
         if (IN.effacer && l > 0) SAI.buf[--l] = 0;
-        if (IN.a) r = 1; else if (IN.b) r = -1;
+        if (IN.a) r = 1; else if (IN.b || retour) r = -1;
     }
     if (!r) return;
     saisieFin();
@@ -55,6 +54,6 @@ static void nasPageDessiner(void) {
     char b[300]; snprintf(b, sizeof b, "%s%s", SAI.buf, ((SDL_GetTicks() / 500) & 1) ? "_" : "");
     texte(b, lx, ly + 20 * ECH, 30 * ECH, C4(0x2f4030, 1));
     texteBloc("Tape l'adresse du serveur d'Animone 3D (le port 8886 du NAS). Vide : l'adresse par défaut, http://192.168.1.169:8886.",
-              lx, ly + 90 * ECH, ECR_L - 2 * lx, 21 * ECH, C4(0x6c7f5f, 1));
+              lx, ly + (TACTILE ? 220 : 90) * ECH, ECR_L - 2 * lx, 21 * ECH, C4(0x6c7f5f, 1));
     aide("Entrée : enregistrer    Échap : annuler");
 }

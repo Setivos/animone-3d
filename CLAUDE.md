@@ -278,6 +278,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Zoom libre (steve, 2026-12-20) : `CAMERA.voulu` (2,5 à 14 m, camera.h), `IN.zoomPlus` (molette, pincement : `DOIGTS[].pince`) et
   `IN.zoomTenu` (+ / -, stick droit vertical, boutons tactiles `zoomBoutons` de monde.h) ; seulement `enPromenade()`. Un cran (R) remet `voulu`.
   Un coffre ouvert disparaît après son texte (`H.coffre` / `H.coffreT`, histoire.h). Étapes 23 et 56 du scénario.
+- Au doigt (steve, 2026-12-22) : `source/tactile.h` (après multi.h) : `tacBoutons` = les boutons de chaque page du menu, `tacAgir`, `tacBoutonSeul` (pages où seul le
+  bouton agit), balayer `IN.balaye`, glisser `glisseLignes` (entrees.h). **Toute action d'une page faite avec A, Y, L / R ou gauche / droite doit avoir son bouton dans
+  `tacBoutons`** (ou un `vBouton` / `touche` sur les écrans hors menu) et une étape dans `autotestTactile` (`attBouton`, `attBalaye`, `attGlisse` ; captures 98).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

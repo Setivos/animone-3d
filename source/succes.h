@@ -148,7 +148,7 @@ static int missionsMaj(void) {
     int nl; misListe(&nl);
     if (nl) { if (IN.haut) MIS.sel = (MIS.sel + nl - 1) % nl; if (IN.bas) MIS.sel = (MIS.sel + 1) % nl; }
     int pick = IN.a && nl ? MIS.sel : -1;
-    for (int k = 0; k < nl; k++) if (vTouche(px + 24, misCarteY(k), 772, 116)) { if (MIS.sel == k) pick = k; else MIS.sel = k; }
+    for (int k = 0; k < nl; k++) if (vTouche(px + 24, misCarteY(k), 772, 116)) { if (MIS.sel == k || TACTILE) pick = k; MIS.sel = k; }
     if (pick >= 0) missionRecompense(pick);
     if (IN.b || vTouche(px + 24, VH - 96, 200, 64)) MIS.ouvert = 0;
     return 1;
@@ -267,7 +267,7 @@ static void succesVerifier(void) {
 static int succesLignes(void) { succesCharger(); return nsu; }
 static void succesLigne(int i, char *nom, size_t nn, char *info, size_t ni) {
     Succes *s = &SU[i]; int v = succesValeur(s), ok = succesObtenu(s);
-    snprintf(nom, nn, "%s%s", ok ? "★ " : "", s->nom);
+    snprintf(nom, nn, "%s", s->nom);
     if (ok) snprintf(info, ni, "obtenue"); else snprintf(info, ni, "%d / %d", v > s->but ? s->but : v, s->but);
 }
 static int succesNbObtenues(void) { succesCharger(); int n = 0; for (int i = 0; i < nsu; i++) n += succesObtenu(&SU[i]) != 0; return n; }

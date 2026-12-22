@@ -190,12 +190,29 @@ static void albumJeter(int i) {
     char q[700]; albumChemin(q, sizeof q, AL.ph[i].f); remove(q); if (AL.ph[i].tex) glDeleteTextures(1, &AL.ph[i].tex);
     memmove(AL.ph + i, AL.ph + i + 1, sizeof(Photo) * (size_t)(AL.n - i - 1)); AL.n--; albumEcrire();
 }
+/* au doigt : « < » et « > » (ou balayer) ; seulement s'il y a une photo ou une page de ce côté */
+static int albumPeut(int d) {
+    int sel = AL.village ? ALV.sel : AL.sel, vue = AL.village ? ALV.vue : AL.vue, n = AL.village ? ALV.n : AL.n;
+    if (vue >= 0) return d > 0 ? vue < n - 1 : vue > 0;
+    return d > 0 ? (sel / 6 + 1) * 6 < n : sel >= 6;
+}
+static int albumTourne(void) {
+    if (!TACTILE) return 0;
+    if (IN.balaye) return IN.balaye;
+    return albumPeut(-1) && vTouche(300, VH - 90, 120, 64) ? -1 : albumPeut(1) && vTouche(860, VH - 90, 120, 64) ? 1 : 0;
+}
 static int albumMaj(void) {
     if (AL.demande > 0) { M.vitesse = 0; return 0; }
     if (!AL.ouvert) return 0;
     mjToile(); M.vitesse = 0; M.marche = 0;
-    if (IN.lb || IN.rb || vTouche(VW - 330, 26, 290, 56)) {      /* L / R : mon album ou les photos du village */
+    if (IN.lb || IN.rb || ((AL.village ? ALV.vue < 0 : AL.vue < 0) && vTouche(VW - 330, 26, 290, 56))) {      /* L / R : mon album ou les photos du village */
         AL.village = !AL.village; AL.vue = -1; ALV.vue = -1; if (AL.village && !ALV.lu) albumVillageLire(); return 1; }
+    int tourne = albumTourne();        /* au doigt : la photo, ou la page de 6 photos, d'avant ou d'après */
+    if (tourne) {
+        int *sel = AL.village ? &ALV.sel : &AL.sel, vue = AL.village ? ALV.vue : AL.vue, n = AL.village ? ALV.n : AL.n;
+        if (vue >= 0) { if (tourne > 0) IN.droite = 1; else IN.gauche = 1; }
+        else { int p = *sel / 6 + tourne; if (p >= 0 && p * 6 < n) *sel = p * 6; return 1; }
+    }
     if (AL.village) {
         if (ALV.vue >= 0) {             /* une photo du village en grand : A = j'aime */
             if (IN.gauche && ALV.vue > 0) ALV.vue--; if (IN.droite && ALV.vue < ALV.n - 1) ALV.vue++;
@@ -206,7 +223,7 @@ static int albumMaj(void) {
         int page = ALV.sel / 6;
         if (ALV.n) { if (IN.gauche) ALV.sel = (ALV.sel + ALV.n - 1) % ALV.n; if (IN.droite) ALV.sel = (ALV.sel + 1) % ALV.n;
             if (IN.haut && ALV.sel >= 3) ALV.sel -= 3; if (IN.bas && ALV.sel + 3 < ALV.n) ALV.sel += 3; }
-        for (int k = 0; k < 6 && page * 6 + k < ALV.n; k++) if (vTouche(albumCaseX(k), albumCaseY(k), 360, 222)) { int i = page * 6 + k; if (ALV.sel == i) ALV.vue = i; else ALV.sel = i; return 1; }
+        for (int k = 0; k < 6 && page * 6 + k < ALV.n; k++) if (vTouche(albumCaseX(k), albumCaseY(k), 360, 222)) { int i = page * 6 + k; if (ALV.sel == i || TACTILE) ALV.vue = i; else ALV.sel = i; return 1; }
         if (IN.a && ALV.n) { ALV.vue = ALV.sel; return 1; }
         if (IN.y || vTouche(VW / 2 - 180, VH - 90, 360, 64)) { albumVillageLire(); return 1; }     /* relire */
         if (IN.b || vTouche(50, VH - 90, 200, 64)) AL.ouvert = 0;
@@ -222,7 +239,7 @@ static int albumMaj(void) {
     int page = AL.sel / 6;
     if (AL.n) { if (IN.gauche) AL.sel = (AL.sel + AL.n - 1) % AL.n; if (IN.droite) AL.sel = (AL.sel + 1) % AL.n;
         if (IN.haut && AL.sel >= 3) AL.sel -= 3; if (IN.bas && AL.sel + 3 < AL.n) AL.sel += 3; }
-    for (int k = 0; k < 6 && page * 6 + k < AL.n; k++) if (vTouche(albumCaseX(k), albumCaseY(k), 360, 222)) { int i = page * 6 + k; if (AL.sel == i) AL.vue = i; else AL.sel = i; return 1; }
+    for (int k = 0; k < 6 && page * 6 + k < AL.n; k++) if (vTouche(albumCaseX(k), albumCaseY(k), 360, 222)) { int i = page * 6 + k; if (AL.sel == i || TACTILE) AL.vue = i; else AL.sel = i; return 1; }
     if (IN.a && AL.n) { AL.vue = AL.sel; return 1; }
     if (vTouche(VW / 2 - 180, VH - 90, 360, 64) || IN.y) { AL.ouvert = 0; AL.demande = 3; return 1; }   /* prendre une photo : on ferme, et clic */
     if (IN.b || vTouche(50, VH - 90, 200, 64)) AL.ouvert = 0;
@@ -236,7 +253,8 @@ static void albumDessiner2D(void) {
     for (int i = 0; i < 24; i++) { float t = i / 24.f; Coul a = C4(0xfff4e6, 1), b = C4(0xffe8f0, 1), c = {a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1};
         vRect(0, VH * t, VW, VH / 24 + 1, c); }
     char b[120];
-    vBouton(AL.village ? (TACTILE ? "Mon album" : "L/R : mon album") : (TACTILE ? "Photos du village" : "L/R : le village"), VW - 330, 26, 290, 56, 0, 0xf4b6c8);
+    if (TACTILE) { if (albumPeut(-1)) vBouton("<", 300, VH - 90, 120, 64, 0, 0xfff6e6); if (albumPeut(1)) vBouton(">", 860, VH - 90, 120, 64, 0, 0xfff6e6); }
+    if (AL.village ? ALV.vue < 0 : AL.vue < 0) vBouton(AL.village ? (TACTILE ? "Mon album" : "L/R : mon album") : (TACTILE ? "Photos du village" : "L/R : le village"), VW - 330, 26, 290, 56, 0, 0xf4b6c8);
     if (AL.village) {
         if (ALV.vue >= 0 && ALV.vue < ALV.n) {
             PhotoV *v = &ALV.p[ALV.vue]; GLuint t = albumVillageTex(ALV.vue);
@@ -281,7 +299,7 @@ static void albumDessiner2D(void) {
         GLuint t = albumTex(i); if (t) image2D(t, vx(x + 8), vy(y + 8), 344 * MJK, 194 * MJK, 1);
         vTexte(AL.ph[i].lieu, x + 180, y + 212, 15, 0x8a5a2b);
     }
-    if (AL.n > 6) { snprintf(b, sizeof b, "page %d / %d", page + 1, (AL.n + 5) / 6); vTexte(b, VW - 140, 56, 18, 0x8a5a2b); }
+    if (AL.n > 6) { snprintf(b, sizeof b, "page %d / %d", page + 1, (AL.n + 5) / 6); vTexte(b, 140, 56, 18, 0x8a5a2b); }
     vBouton("Retour", 50, VH - 90, 200, 64, 0, 0xd9d3c5);
     vBouton(TACTILE ? "Prendre une photo" : "Y : prendre une photo", VW / 2 - 180, VH - 90, 360, 64, 0, 0xa8d8ff);
 }

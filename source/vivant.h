@@ -860,7 +860,7 @@ static int aventuresDessiner(void) {
                 cJSON *a = cJSON_GetArrayItem(an, i); char t[120]; snprintf(t, sizeof t, "%s : %s", jstr(a, "nom", "?"), jstr(a, "donneTexte", "?"));
                 ligneListe(k, i == MN.sel, t, (int)jnum(a, "mienne", 0) ? "la tienne" : jstr(a, "veutTexte", "")); }
             cJSON *a = MN.sel < n ? cJSON_GetArrayItem(an, MN.sel) : NULL;
-            if (a) snprintf(b, sizeof b, (int)jnum(a, "mienne", 0) ? "Ton annonce : %s contre %s. A : la retirer (ce que tu proposais revient par courrier)." : "%s contre %s. A : accepter (tu paies, et tu reçois tout de suite).",
+            if (a) snprintf(b, sizeof b, (int)jnum(a, "mienne", 0) ? "Ton annonce : %s contre %s. La retirer : ce que tu proposais revient par courrier." : "%s contre %s. Accepter : tu paies, et tu reçois tout de suite.",
                             jstr(a, "donneTexte", "?"), jstr(a, "veutTexte", "?"));
             else snprintf(b, sizeof b, "Propose un objet de ton sac ou un Animone de ta réserve, contre des pièces. Tu es payé par courrier quand quelqu'un accepte.");
             texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1)); }

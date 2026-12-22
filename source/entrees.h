@@ -9,6 +9,7 @@ typedef struct {
     int haut, bas, gauche, droite;   /* flèches appuyées à cette image (menus) */
     int tap; float tx, ty;   /* un toucher bref à cette image (pixels) */
     float glisse;            /* un doigt qui glisse vers le bas (+) ou le haut (-) à cette image (pixels) : faire défiler une liste */
+    int balaye;              /* un doigt a balayé l'écran à l'horizontale : 1 = vers la gauche (la page d'après), -1 = vers la droite */
     int zoom, recentrer;     /* caméra : changer de cran de zoom, revenir derrière le joueur (appuyés à cette image) */
     float zoomPlus;          /* zoom libre à cette image (molette, pincement) : > 0 plus loin, < 0 plus près (en log de la distance) */
     float zoomTenu;          /* zoom libre tenu (-1..1 : + / - du clavier, stick droit haut / bas, boutons à l'écran) : > 0 plus loin */
@@ -74,6 +75,7 @@ static float pinceEcart(void) {
     float dx = DOIGTS[a].x - DOIGTS[b].x, dy = DOIGTS[a].y - DOIGTS[b].y;
     return sqrtf(dx * dx + dy * dy);
 }
+static int GRAND_OPT = -1;   /* Options → Taille de l'interface (0 normale, 1 grande, -1 pas choisie) : un doigt ne la change plus une fois choisie */
 static int TACTILE;          /* un doigt a touché l'écran : on montre les boutons tactiles */
 /* le jeu passe derrière une autre appli puis revient (Android : bouton Accueil, puis l'icône : le jeu reprend, il n'est pas
    relancé) : FOND_DEPUIS = quand il est parti, FOND_REVENU = combien de millisecondes il est resté derrière (nas.h, main.c) */
@@ -133,7 +135,7 @@ static void entreesEvenement(SDL_Event *e) {
         }
         break;
     case SDL_FINGERDOWN: {
-        TACTILE = 1; UI_GRAND = 1;
+        if (!TACTILE) { TACTILE = 1; UI_GRAND = GRAND_OPT != 0; }
         for (int i = 0; i < 4; i++) if (!DOIGTS[i].actif) {
             float x = e->tfinger.x * ECR_L, y = e->tfinger.y * ECR_H;
             DOIGTS[i].actif = 1; DOIGTS[i].id = e->tfinger.fingerId; DOIGTS[i].x0 = DOIGTS[i].x = x; DOIGTS[i].y0 = DOIGTS[i].y = y;
@@ -166,6 +168,8 @@ static void entreesEvenement(SDL_Event *e) {
                 static Uint32 dernierDroite;   /* double toucher à droite : recentrer la caméra */
                 if (DOIGTS[i].cote == 1) { if (SDL_GetTicks() - dernierDroite < 350) IN.recentrer = 1; dernierDroite = SDL_GetTicks(); }
             }
+            { float dx = e->tfinger.x * ECR_L - DOIGTS[i].x0, dy = e->tfinger.y * ECR_H - DOIGTS[i].y0;
+              if (!DOIGTS[i].pince && fabsf(dx) > ECR_H * .14f && fabsf(dx) > 2 * fabsf(dy) && SDL_GetTicks() - DOIGTS[i].t0 < 900) IN.balaye = dx < 0 ? 1 : -1; }
             DOIGTS[i].actif = 0;
         }
         break;
@@ -180,7 +184,7 @@ static void entreesEvenement(SDL_Event *e) {
 }
 /* au début de chaque image */
 static void entreesDebut(void) {
-    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = 0;
+    IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.glisse = 0; IN.balaye = 0;
     IN.zoom = IN.recentrer = IN.mesures = 0; IN.zoomPlus = 0;
     IN.lb = IN.rb = 0; IN.ntexte = 0; IN.texte[0] = 0; IN.effacer = 0;
 }
@@ -222,6 +226,17 @@ static void entreesTenues(void) {
     }
     float l = sqrtf(IN.mx * IN.mx + IN.my * IN.my); if (l > 1) { IN.mx /= l; IN.my /= l; }
     IN.cam = clampf(IN.cam, -1.5f, 1.5f); IN.zoomTenu = clampf(IN.zoomTenu, -1, 1);
+}
+/* faire défiler une liste au doigt : le nombre de lignes (hautes de « pas » pixels) à remonter (+) ou descendre (-) à cette image.
+   Un doigt lent (des images sans mouvement) garde ce qu'il a déjà fait ; levé, on repart de zéro. */
+static int glisseLignes(float pas) {
+    static float acc; int pose = 0, n = 0;
+    for (int i = 0; i < 4; i++) pose |= DOIGTS[i].actif;
+    if (!pose && !IN.glisse) { acc = 0; return 0; }
+    acc += IN.glisse;
+    while (acc > pas) { acc -= pas; n++; }
+    while (acc < -pas) { acc += pas; n--; }
+    return n;
 }
 /* un toucher dans ce rectangle à cette image ? */
 static int touche(float x, float y, float w, float h) {
