@@ -226,7 +226,7 @@ lesquels bloquent ou sont des hautes herbes (propriétés des jeux de tuiles), e
 (un nom inconnu devient un rocher ou une touffe). Le scénario de test visite les 65 cartes, vérifie que chaque passage
 mène à une carte et que chacune tient le budget (la plus lourde, le Bois des Champignons : environ 95 000 triangles),
 prend les captures `15-desert` à `21-arene`, puis entre chez Mamie Rose par la porte et ressort.
-`24-animones-generes` montre 32 des modèles générés. Le combat : `85-…` montre huit des 150 attaques, `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
+`24-animones-generes` montre 32 des modèles générés. Le combat : `86-…` montre huit des 150 attaques, `22-effets` montre les 21 effets d'attaque, `23-combat-desert` un combat dans le désert (flammes, poison, dégâts).
 
 ### Dresseurs, arènes, histoire et quêtes
 
@@ -731,6 +731,12 @@ machine à coudre (`tenue` de `recettes.json`) ou en les achetant (`prix`) ; dra
 les autres pièces et les couleurs), son nom, son verrou, son prix, sa médaille ; créer une pièce (copiée d'une autre), la supprimer, la
 remettre comme dans la Release ; changer les couleurs proposées et les pièces de départ (`serveur/personnages3d.js`,
 `/api/admin/apparence*` de `serveur3d.py`).
+
+**Gestes des habitants et du héros** (demande de steve, 2026-12-22) : 20 gestes sur le même squelette (`gestePose` d'apparence.h), déclenchés par
+`source/gestes.h` d'après ce qui se passe. Un habitant tourne la tête vers le héros et le salue quand il approche, parle avec les mains, ouvre les bras à une
+question, tend l'objet qu'il donne, lève les mains pour soigner ; un dresseur montre le héros du doigt, vient en marchant, et baisse la tête s'il est battu ;
+sans rien à faire, chacun réfléchit, croise les bras, s'étire… Le héros hoche la tête, prend l'objet, ramasse, pêche (avec une canne), câline, pioche et pousse les
+rochers. Personne ne reste un pied en l'air pendant un dialogue. Étape 85 du scénario.
 
 **Personnages articulés et modèles tout prêts** (demande de steve, 2026-12-22) : chaque personnage a un squelette de 15 os (`persoPose`,
 `source/apparence.h`) : genoux, coudes, chevilles, buste, tête, mèches de cheveux et paupières bougent en marchant, en courant, au repos et assis

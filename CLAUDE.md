@@ -52,7 +52,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Effets et gestes des attaques (steve, 2026-12-22 : « plus diversifiés ») : `contenu/effets3d.json` = une recette par attaque (geste, charge, vol, impact, forme, c1, c2, n, taille), dessinée par
   `source/attaques3d.h` (inclus par combat.h) ; `u` de 0 à 1, le coup porte à `u = .5`. Gestes : `GESTES` / `geste()` de `gen_animone3d.py` (`python3 tools/gen_animone3d.py squelettes`) + `GESTES3D`, `gestePourFamille`
   (ce que chaque squelette sait faire), `gesteChemin` (la course vers la cible). Un nouveau nom s'ajoute dans la table (`CH_NOMS`, `VO_NOMS`, `IM_NOMS`, `FORMES3D`) et son `case`. Sans recette, ou « anim » changé
-  dans l'atelier : les 21 effets d'effets.h. Durée : `B.attD`, avancement `ATT_U`. Étape 85 ; pour regarder : `ANIMONE3D_ETAPE=85 ANIMONE3D_ATTAQUES=toutes|<id>,<id>` (`ANIMONE3D_ATTAQUES_COTE=1` : l'adversaire attaque).
+  dans l'atelier : les 21 effets d'effets.h. Durée : `B.attD`, avancement `ATT_U`. Étape 86 ; pour regarder : `ANIMONE3D_ETAPE=86 ANIMONE3D_ATTAQUES=toutes|<id>,<id>` (`ANIMONE3D_ATTAQUES_COTE=1` : l'adversaire attaque).
 - Sac en combat (steve, 2026-12-17) : états `B_SAC` (poches Bulles / Soins, `SACC`) et `B_SACQUI` de combat.h ; `bulleBonus` (toutes les sortes de Bulles d'Animone 2D), `soinAppliquer`
   (soins et rappels, aussi dans le sac du menu). La Bulle simple est dans `P.bulles`, les autres sortes dans `P.sac`. Fermé en ligne (`B.pvp`). Étape 77 du scénario.
 - Jour, nuit, météo (lot 2) : `heureJeu` / `estNuit` / `nuitFacteur` et `ambianceMoment` (carte.h : `C.ambBase` = l'ambiance de la carte,
@@ -276,6 +276,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m
   (`AP_LOIN`, moitié moins de triangles : budget des cartes). Habitants ajoutés par le jeu : leur tenue par défaut dans `pnjSiNomme(h, tenue)`. Étape 84 du scénario. Pour regarder :
   `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin). Étape 83 du scénario.
+  Gestes (steve, 2026-12-22 : « donne aux PNJ les mêmes mouvements pour leurs actions ») : `GST_*` / `gestePose` (apparence.h), les mêmes pour le héros et les habitants ;
+  `persoGeste(m, geste, durée)` = une fois, `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
+  d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
+  `T_POSES=40` avec `ANIMONE3D_PERSOS` montre tous les gestes. Étape 85 du scénario.
 - Brouillon et publication (steve, 2026-12-21 : « je dois valider les modifications pour que ça déclenche une update aux joueurs ») :
   serveur3d.py « le brouillon et la publication » : `RACINE` = le brouillon (atelier, admin), `publie_dossier()` = `donnees/contenu-publie/`
   = ce que reçoivent les joueurs (`racine_joueur(ip)` : une console « aperçu » reçoit le brouillon ; une session d'admin aussi).
