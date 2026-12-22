@@ -154,7 +154,7 @@ static struct {
     int cible; char carteCible[40];               /* l'habitant qu'on affronte (dresseur, gardien, combat d'une réplique) */
     char drapCombat[96]; int argentCombat;
     int approche; float approcheT;                /* un dresseur qui a vu le joueur : « ! », puis il vient lui parler */
-    int carnet, carnetSel;
+    int carnet, carnetSel, carnetTop;
     int marque[MAX_PNJ];                          /* au-dessus d'un habitant : 1 une quête à prendre, 2 une quête à rendre */
     int degage, degageQui; float degageT;         /* un obstacle qui disparaît (après le texte) */
     int coffre; float coffreT;                    /* un coffre ouvert : il reste ouvert pendant le texte, puis disparaît (demande de steve) */
@@ -698,7 +698,15 @@ static int carnetListe(int *l, int max) {
         for (int i = 0; i < NQU && n < max; i++) { int e = queteEtat(i); if (pass == 0 ? (e == 1 || e == 2) : e == 3) l[n++] = i; }
     return n;
 }
-static void carnetOuvrir(void) { H.carnet = 1; H.carnetSel = 0; }
+static void carnetOuvrir(void) { H.carnet = 1; H.carnetSel = 0; H.carnetTop = 0; }
+/* la première quête affichée (7 à l'écran) : la quête choisie reste visible, sans faire sauter la liste */
+static int carnetHaut(int n) {
+    if (H.carnetTop > n - 7) H.carnetTop = n - 7;
+    if (H.carnetTop < 0) H.carnetTop = 0;
+    if (H.carnetSel < H.carnetTop) H.carnetTop = H.carnetSel;
+    if (H.carnetSel >= H.carnetTop + 7) H.carnetTop = H.carnetSel - 6;
+    return H.carnetTop;
+}
 static void carnetDessiner2D(void); static void carnetToile(float x, float y, float *tx, float *ty);   /* menus2d.h */
 
 /* ---------------------------------------------------------------- chaque image */
@@ -721,9 +729,13 @@ static int histoireMaj(float dt) {
         if (IN.haut && n) H.carnetSel = (H.carnetSel + n - 1) % n;
         if (IN.bas && n) H.carnetSel = (H.carnetSel + 1) % n;
         if (IN.tap) { float tx, ty; carnetToile(IN.tx, IN.ty, &tx, &ty);     /* au doigt : toucher une quête la choisit */
-            int top = H.carnetSel >= 7 ? H.carnetSel - 6 : 0, k = (int)((ty - 110) / 78);
+            if (TACTILE && tx >= 50 && tx <= 220 && ty <= 84) { H.carnet = 0; return 1; }      /* le bouton Retour */
+            int top = carnetHaut(n), k = (int)((ty - 110) / 78);
             if (tx >= 50 && tx <= 570 && ty >= 110 && k >= 0 && k < 7 && top + k < n) { H.carnetSel = top + k; return 1; } }
-        if (IN.b || IN.menu || IN.a || IN.tap) H.carnet = 0;
+        int d = TACTILE && n > 7 ? glisseLignes(62 * ECH) : 0;                /* glisser : les quêtes d'avant, d'après */
+        if (d) { H.carnetTop -= d; if (H.carnetTop > n - 7) H.carnetTop = n - 7; if (H.carnetTop < 0) H.carnetTop = 0;
+            if (H.carnetSel < H.carnetTop) H.carnetSel = H.carnetTop; if (H.carnetSel >= H.carnetTop + 7) H.carnetSel = H.carnetTop + 6; }
+        if (IN.b || IN.menu || IN.a || (IN.tap && !TACTILE)) H.carnet = 0;
         return 1;
     }
     if (H.noeud) {           /* une question : choisir une réponse */

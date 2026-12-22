@@ -638,6 +638,9 @@ static void listeUpdate(void) {
         if (LI.haut > 0 && tapIn(x + 820, 150, 60, 40)) { LI.haut--; if (LI.sel >= LI.haut + LI_LIGNES) LI.sel--; sfx_move(); return; }
         if (LI.haut + LI_LIGNES < n && tapIn(x + 820, 160 + LI_LIGNES * 76, 60, 40)) { LI.haut++; if (LI.sel < LI.haut) LI.sel++; sfx_move(); return; }
     }
+    { int d = touchMode && n > LI_LIGNES ? glisseLignes(76 * K2) : 0;            /* au doigt : glisser fait défiler */
+      if (d) { LI.haut -= d; if (LI.haut > n - LI_LIGNES) LI.haut = n - LI_LIGNES; if (LI.haut < 0) LI.haut = 0;
+          if (LI.sel < LI.haut) LI.sel = LI.haut; if (LI.sel >= LI.haut + LI_LIGNES) LI.sel = LI.haut + LI_LIGNES - 1; } }
     int pick = DIN.ok && n ? LI.sel : -1;
     for (int k = 0; k < LI_LIGNES && LI.haut + k < n; k++) if (tapIn(x + 30, 160 + k * 76, 780, 68)) { int i = LI.haut + k; if (LI.sel == i || LI.multi) pick = i; else { LI.sel = i; sfx_move(); } }
     if (LI.multi && (tapIn(W - 290, DH - 96, 250, 64) || DIN.menu)) { sfx_ok(); listeFinir(-3); return; }
@@ -657,7 +660,7 @@ static void listeDraw(void) {
     if (LI.aide[0]) wrapText(LI.aide, x + 30, 104, 840, 21, DOUX, 26, -1, 1);
     if (!LI.n) text("Rien pour le moment.", W / 2.f, 300, 26, DOUX2, 1, 0, INK);
     for (int k = 0; k < LI_LIGNES && LI.haut + k < LI.n; k++) {
-        int i = LI.haut + k; float y = 160 + k * 76; int f = i == LI.sel && !touchMode;
+        int i = LI.haut + k; float y = 160 + k * 76; int f = i == LI.sel && !(touchMode && LI.multi);
         carteListe(x + 30, y, 780, 68, 16, f, LI.coche[i] ? SHADE(MINT, 0.3f) : f ? CLAIR : HEX(0xfff6ea));
         float tx = x + 54;
         if (LI.mon[i]) { drawEsp(LI.mon[i]->esp, x + 74, y + 64, 60, 0, 1, HEX(0xffffff)); tx = x + 118; }

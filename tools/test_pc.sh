@@ -4,7 +4,7 @@
 #   tools/test_pc.sh base     compile puis joue le scénario « base » ; captures dans /tmp/animone3d
 #   tools/test_pc.sh compiler compile seulement
 #   tools/test_pc.sh nas      le contenu depuis un serveur local (serveur/serveur3d.py), puis sans serveur
-#   tools/test_pc.sh tactile  au doigt, sur un écran de téléphone (captures 90 à 97)
+#   tools/test_pc.sh tactile  au doigt, sur un écran de téléphone (captures 90 à 98)
 #   tools/test_pc.sh enligne  jouer en ligne : serveur local + un faux joueur (tools/faux_joueur.py)
 set -e
 cd "$(dirname "$0")/.."

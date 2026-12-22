@@ -578,15 +578,18 @@ static void calinAction(int a) {
     V.joie = 1.2f;
 }
 /* le panneau du câlin (la même géométrie pour toucher et dessiner) */
-static void calinBouton(int i, float *x, float *y, float *w, float *h) { *w = 330 * ECH; *h = 62 * ECH; *x = ECR_L - *w - 70 * ECH; *y = ECR_H - 330 * ECH + i * 72 * ECH; }
-static int calinMaj(float dt) {
-    if (!V.calin) return 0;
+static void calinBouton(int i, float *x, float *y, float *w, float *h) { *w = 330 * ECH; *h = 62 * ECH; *x = ECR_L - *w - 70 * ECH; *y = ECR_H - 330 * ECH + i * 72 * ECH; if (i == 3) *h = 50 * ECH; }     /* i = 3 : « Fini », au doigt */
+/* au doigt : « < » et « > », un autre Animone de l'équipe */
+static void calinFleche(int i, float *x, float *y, float *w, float *h) { *w = 90 * ECH; *h = 62 * ECH; *x = ECR_L / 2 - 200 * ECH + (i ? 130 : -220) * ECH; *y = 24 * ECH; }
+static int calinMajE(float dt) {
     if (V.calinQui >= P.n) { V.calin = 0; return 0; }
     V.calinT += dt; if (V.joie > 0) V.joie -= dt; if (V.brosse > 0) V.brosse -= dt;
     for (int i = 0; i < 40; i++) if (V.part[i].t > 0) { V.part[i].t -= dt; V.part[i].p = vadd(V.part[i].p, vmul(V.part[i].v, dt)); if (V.part[i].sorte == 2) V.part[i].v.y -= 3 * dt; }
     /* l'Animone regarde le joueur, sautille de joie */
     { Mon *m = &P.equipe[V.calinQui]; float dx = M.x - M.suiv.x, dz = M.z - M.suiv.z; M.suivAngle = angleVers(M.suivAngle, atan2f(dx, dz), clampf(dt * 8, 0, 1));
       lecteurJouer(&M.suivLect, &espece(m->esp)->modele, V.joie > 0 ? "saut-de-joie" : "attente"); lecteurAvancer(&M.suivLect, dt); }
+    if (IN.tap && TACTILE) { float x, y, w, h; calinBouton(3, &x, &y, &w, &h); if (touche(x, y, w, h)) IN.b = 1;
+        for (int i = 0; i < 2; i++) { calinFleche(i, &x, &y, &w, &h); if (touche(x, y, w, h)) { if (i) IN.droite = 1; else IN.gauche = 1; } } }
     if (IN.b || IN.menu) { V.calin = 0; return 1; }
     if (IN.gauche && P.n > 1) { V.calinQui = (V.calinQui + P.n - 1) % P.n; V.calinMsg[0] = 0; }
     if (IN.droite && P.n > 1) { V.calinQui = (V.calinQui + 1) % P.n; V.calinMsg[0] = 0; }
@@ -595,16 +598,20 @@ static int calinMaj(float dt) {
     int pick = IN.a ? V.calinSel : -1;
     if (IN.tap) { float x, y, w, h; int dedans = 0;
         for (int i = 0; i < 3; i++) { calinBouton(i, &x, &y, &w, &h); if (touche(x, y, w, h)) { pick = i; V.calinSel = i; dedans = 1; } }
-        calinBouton(0, &x, &y, &w, &h); if (!dedans && IN.tx < x - 40 * ECH) { V.calin = 0; return 1; } }
+        calinBouton(0, &x, &y, &w, &h); if (!TACTILE && !dedans && IN.tx < x - 40 * ECH) { V.calin = 0; return 1; } }
     if (pick >= 0) calinAction(pick == 0 ? CA_CARESSE : pick == 1 ? CA_BROSSE : CA_FRIANDISE);
     return 1;
+}
+/* le câlin tient en entier à l'écran, même avec l'interface agrandie (au doigt) : l'échelle du sac en combat, 720 de haut */
+static int calinMaj(float dt) {
+    if (!V.calin) return 0;
+    float e = ECH; ECH = saccEch(); int r = calinMajE(dt); ECH = e; return r;
 }
 static void coeur2D(float x, float y, float s, Coul c) {
     disque(x - s * .25f, y - s * .1f, s * .33f, c); disque(x + s * .25f, y - s * .1f, s * .33f, c);
     for (int r = 0; r < 8; r++) rect(x - s * (.55f - r * .068f), y + r * s * .07f, s * (1.1f - r * .136f), s * .08f, c);
 }
-static void calinDessiner(void) {
-    if (!V.calin || V.calinQui >= P.n) return;
+static void calinDessinerE(void) {
     Mon *m = &P.equipe[V.calinQui]; char b[120]; float x, y;
     for (int i = 0; i < 40; i++) if (V.part[i].t > 0 && versEcran(V.part[i].p, &x, &y)) {    /* les cœurs, les étoiles, les poils */
         float a = clampf(V.part[i].t, 0, 1);
@@ -639,7 +646,16 @@ static void calinDessiner(void) {
     if (V.calinMsg[0]) { float tw = largeurTexte(V.calinMsg, 22 * ECH) + 50 * ECH; if (tw > ECR_L - 100 * ECH) tw = ECR_L - 100 * ECH;
         rectR(ECR_L / 2 - tw / 2 - 200 * ECH, ECR_H - 90 * ECH, tw, 48 * ECH, 22 * ECH, C4(0x2a2438, .88f));
         texteC(V.calinMsg, ECR_L / 2 - 200 * ECH, ECR_H - 80 * ECH, 22 * ECH, C4(0xffffff, 1)); }
+    if (TACTILE) { float bx, by, bw, bh; calinBouton(3, &bx, &by, &bw, &bh);
+        rectR(bx, by, bw, bh, 16 * ECH, C4(0xe6d8c0, 1)); texteC("Fini", bx + bw / 2, by + 10 * ECH, 24 * ECH, C4(0x2f4030, 1));
+        if (P.n > 1) { for (int i = 0; i < 2; i++) { calinFleche(i, &bx, &by, &bw, &bh); rectR(bx, by, bw, bh, 18 * ECH, C4(0xf6e1b5, .95f)); texteC(i ? ">" : "<", bx + bw / 2, by + 12 * ECH, 32 * ECH, C4(0x5a3a1c, 1)); }
+            texteC("Un autre Animone", ECR_L / 2 - 200 * ECH, 44 * ECH, 21 * ECH, C4(0xffffff, 1)); }
+        return; }
     texteC(P.n > 1 ? "A : choisir    Gauche, droite : un autre Animone    B : fini" : "A : choisir    B : fini", ECR_L / 2 - 200 * ECH, 40 * ECH, 19 * ECH, C4(0xffffff, .9f));
+}
+static void calinDessiner(void) {
+    if (!V.calin || V.calinQui >= P.n) return;
+    float e = ECH; ECH = saccEch(); calinDessinerE(); ECH = e;
 }
 /* l'Animone qui suit (pendant un câlin : celui qu'on câline) */
 static int vieSuiveur(void) { if (V.calin && V.calinQui < P.n) return V.calinQui; int t = premierDebout(); return t < 0 ? 0 : t; }
@@ -761,7 +777,7 @@ static int vieMajPage(int retour) {
         if (IN.tap) for (int c = 0; c < 2; c++) { int lc[MAX_RESERVE]; int nc = ranchListe(c, lc); (void)lc;
             for (int k = 0; k < LIGNES_VUES; k++) if (touche(c ? dx : lx, ly + k * (lh + 6 * ECH), lw * (c ? .92f : 1), lh)) {
                 int q = (c == V.col ? MN.premier : 0) + k; if (q >= nc) break;
-                if (c == V.col && q == MN.sel) IN.a = 1; else { V.col = c; MN.sel = q; MN.premier = c == V.col ? MN.premier : 0; } } }
+                if (c == V.col && q == MN.sel) IN.a = 1; else { if (c != V.col) MN.premier = 0; V.col = c; MN.sel = q; } IN.tap = 0; } }
         n = ranchListe(V.col, l);
         if (!IN.a || MN.sel >= n) return 1;
         Mon *m = &P.reserve[l[MN.sel]];
@@ -919,7 +935,7 @@ static int vieDessinerPage(void) {
         cadre("Collections");
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NCCAT; k++) {
             int c = MN.premier + k, tot, vus = collCatCompte(c, &tot);
-            snprintf(b, sizeof b, "%d / %d%s", vus, tot, collFinie(CCAT[c].id) ? "  ★" : ""); ligneListe(k, c == MN.sel, CCAT[c].nom, b);
+            snprintf(b, sizeof b, "%d / %d%s", vus, tot, collFinie(CCAT[c].id) ? "  fini" : ""); ligneListe(k, c == MN.sel, CCAT[c].nom, b);
         }
         if (MN.sel < NCCAT) {
             int c = MN.sel, n = 0; float y = ly + 40 * ECH;

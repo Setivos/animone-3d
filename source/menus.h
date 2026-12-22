@@ -1,6 +1,6 @@
 /* menus.h — les menus du jeu (bouton + / Menu) : équipe et fiche d'un Animone, sac (utiliser un objet), Animodex,
    carnet (histoire.h), options (gardées dans options.json), voyage rapide (pour tester), sauvegarder ; et les boutiques.
-   Au doigt : toucher une ligne la choisit, toucher en dehors du panneau revient en arrière. */
+   Au doigt : toucher une ligne la choisit, la toucher encore l'ouvre ; les boutons de chaque page sont dans tactile.h. */
 #pragma once
 /* vie.h : les pages de la vie au village */
 static int vieLignes(void); static int vieMajPage(int retour); static int vieDessinerPage(void); static void reserveOuvrir(int depuisEquipe);
@@ -10,7 +10,7 @@ static int duelNbBoosters(void); static void duelBoosterInfo(int e, char *nom, s
 enum { SUB_NONE_, SUB_MENU_, SUB_BOUTIQUE_ };     /* = SUB_NONE, SUB_MENU, SUB_BOUTIQUE (ecran2d.h) : où revenir en quittant le Duel */
 
 /* ---------------------------------------------------------------- les options (options.json, dans les données) */
-static void optionsAppliquer(void) { MESURES = OPT.ips; GAUCHER = GAUCHER_OPT; if (OPT.grand >= 0) UI_GRAND = OPT.grand; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
+static void optionsAppliquer(void) { MESURES = OPT.ips; GAUCHER = GAUCHER_OPT; if (OPT.grand >= 0) UI_GRAND = OPT.grand; GRAND_OPT = OPT.grand; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
 static void optionsCharger(void) {
     char *t = lireDonnee("options.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
     if (j) { OPT.ips = (int)jnum(j, "ips", 0); OPT.texte = (int)clampf((float)jnum(j, "texte", 1), 0, 2);
@@ -214,10 +214,26 @@ static int pageLignes(void) {
 static void listeZone(float *x, float *y, float *w, float *h); static void retourZone(float *x, float *y, float *w, float *h);
 static int lignesVues(void); static float dxEcart(void); static void dexCase(int k, float *x, float *y, float *w, float *h);
 #define LIGNES_VUES lignesVues()
-static void menuPrincipalMaj(void); static void menuPrincipalDessiner(void); static void menuRemettre(void); static void equipeToucher(void);
+static void menuPrincipalMaj(void); static void menuPrincipalDessiner(void); static void menuRemettre(void);
+static void tactileMaj(void); static void tactileDessiner(void); static int tacBoutonSeul(void);   /* tactile.h : les boutons des pages au doigt */
+static int badgeTouche(void);
 static void sacOngletsMaj(void); static void sacDessiner(void); static void sacOnglet(int c);
 static void equipeDessiner(void); static void ficheGrandDessiner(void); static void dexDessiner(void); static void badgesDessiner(void); static void menuMessage(void);
 #define DEX_COLONNES 5
+#define DEX_PAGE (DEX_COLONNES * 4)
+/* l'Animopédia : la page d'après (1) ou d'avant (-1) ; la case choisie garde sa place */
+static void dexTourner(int d) {
+    int place = MN.sel - MN.premier, p = MN.premier / DEX_PAGE + (d < 0 && MN.premier % DEX_PAGE ? 0 : d), der = (NESP - 1) / DEX_PAGE;
+    p = p < 0 ? 0 : p > der ? der : p; MN.premier = p * DEX_PAGE; MN.sel = MN.premier + place;
+    if (MN.sel >= NESP) MN.sel = NESP - 1;
+}
+/* mettre un Animone en tête : c'est lui qui suit le joueur et qui commence les combats */
+static void equipeEnTete(int i) {
+    if (i <= 0 || i >= P.n) return;
+    Mon t = P.equipe[0]; P.equipe[0] = P.equipe[i]; P.equipe[i] = t;
+    if (M.montureQui == i) M.montureQui = 0; else if (M.montureQui == 0) M.montureQui = i;      /* notre monture reste la même */
+    snprintf(MN.msg, sizeof MN.msg, "%s est en tête de l'équipe !", P.equipe[0].surnom); MN.msgT = 2;
+}
 static void voyager(const char *id) {
     mondeEntrer(id, 1.5f, 1.5f); if (strcmp(C.id, id)) return;
     int cx = C.aDepart ? (int)C.departX : C.L / 2, cz = C.aDepart ? (int)C.departZ : C.H / 2;   /* une case libre près du départ */
@@ -270,11 +286,11 @@ static void menusMaj(float dt) {
     if (MN.msgT > 0) MN.msgT -= dt;
     menuDepuisVie();
     if (MN.page == PG_MENU) { menuPrincipalMaj(); return; }          /* la barre et le tiroir (menus2d.h) */
+    tactileMaj();                                    /* les boutons de la page, balayer (tactile.h) */
     if (!(IN.b || IN.menu) && aventuresTouches()) return;
     if ((IN.lb || IN.rb) && (MN.page == PG_SUCCES || MN.page == PG_SAISON || MN.page == PG_TITRES)) {   /* comme les onglets des Succès d'Animone 2D */
         static const int PS[3] = {PG_SUCCES, PG_TITRES, PG_SAISON}; int k = MN.page == PG_SUCCES ? 0 : MN.page == PG_TITRES ? 1 : 2;
         pageOuvrir(PS[(k + (IN.rb ? 1 : 2)) % 3]); return; }
-    if (MN.page == PG_EQUIPE) equipeToucher();
     sacOngletsMaj();                                 /* le sac : ses poches (menus2d.h) */
     int n = pageLignes(), retour = IN.b || IN.menu;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
@@ -282,6 +298,7 @@ static void menusMaj(float dt) {
     int grille = MN.page == PG_DEX, col = DEX_COLONNES;
     if (n) {
         if (grille) {
+            if (IN.lb || IN.rb) dexTourner(IN.rb ? 1 : -1);
             if (IN.gauche && MN.sel > 0) MN.sel--;
             if (IN.droite && MN.sel + 1 < n) MN.sel++;
             if (IN.haut && MN.sel >= col) MN.sel -= col;
@@ -292,23 +309,27 @@ static void menusMaj(float dt) {
         }
         if (MN.sel >= n) MN.sel = n - 1;
         int vues = grille ? col * 4 : LIGNES_VUES, ligne = grille ? MN.sel / col * col : MN.sel;
-        if (TACTILE && !grille && MN.page != PG_MENU && n > vues) {     /* au doigt : glisser fait défiler la liste (la ligne choisie suit) */
-            static float acc; float pas = 62 * ECH; acc = IN.glisse ? acc + IN.glisse : 0;
-            while (acc > pas && MN.premier > 0) { MN.premier--; acc -= pas; }
-            while (acc < -pas && MN.premier + vues < n) { MN.premier++; acc += pas; }
-            if (MN.sel < MN.premier) MN.sel = MN.premier;
-            if (MN.sel >= MN.premier + vues) MN.sel = MN.premier + vues - 1;
-            ligne = MN.sel;
+        int d = TACTILE && n > vues && MN.page != PG_BADGES && MN.page != PG_TRESOR && MN.page != PG_CARTE ? glisseLignes((grille ? 90 : 62) * ECH) : 0;
+        if (d) {     /* au doigt : glisser fait défiler la liste ou l'Animopédia (la ligne choisie suit) */
+            int un = grille ? col : 1, max = grille ? ((n + col - 1) / col - 4) * col : n - vues, p = MN.premier - d * un;
+            if (max < MN.premier) max = MN.premier;           /* (la dernière page de l'Animopédia n'est pas pleine) */
+            MN.premier = p < 0 ? 0 : p > max ? max : p;
+            if (MN.sel < MN.premier) MN.sel = grille ? MN.premier + MN.sel % col : MN.premier;
+            if (MN.sel >= MN.premier + vues) MN.sel = grille ? MN.premier + vues - col + MN.sel % col : MN.premier + vues - 1;
+            if (MN.sel >= n) MN.sel = n - 1;
+            ligne = grille ? MN.sel / col * col : MN.sel;
         }
         if (ligne < MN.premier) MN.premier = ligne;
         if (ligne >= MN.premier + vues) MN.premier = grille ? ligne - col * 3 : ligne - vues + 1;
     }
-    if (IN.tap && MN.page != PG_FICHE && MN.page != PG_RANCH && MN.page != PG_TRESOR) {      /* (le ranch a deux colonnes : vie.h) */      /* au doigt : une ligne (ou une case de l'Animodex) */
+    if (IN.tap && MN.page != PG_FICHE && MN.page != PG_RANCH && MN.page != PG_TRESOR && MN.page != PG_NAS && MN.page != PG_CARTE) {      /* (le ranch a deux colonnes : vie.h) */      /* au doigt : une ligne (ou une case de l'Animodex) */
         int touchee = -1;
         if (grille) { for (int k = 0; k < col * 4; k++) { float bx, by, bw, bh; dexCase(k, &bx, &by, &bw, &bh); if (touche(bx, by, bw, bh)) touchee = MN.premier + k; } }
+        else if (MN.page == PG_BADGES) touchee = badgeTouche();
         else for (int k = 0; k < LIGNES_VUES; k++) if (touche(lx, ly + k * (lh + 6 * ECH), lw, lh)) touchee = MN.premier + k;
-        /* une ligne : on la choisit et on l'ouvre ; dans les options (et l'Animodex), un premier toucher la choisit, un deuxième la change */
-        if (touchee >= 0 && touchee < n) { if (touchee == MN.sel || (!grille && MN.page != PG_OPTIONS && MN.page != PG_APPARENCE)) IN.a = 1; MN.sel = touchee; }
+        /* une ligne : un premier toucher la choisit, un deuxième agit (sauf là où seul le bouton agit : tactile.h) */
+        if (touchee >= 0 && touchee < n) { if (touchee == MN.sel && !(TACTILE && tacBoutonSeul())) IN.a = 1; MN.sel = touchee; }
+        else if (TACTILE) {}                  /* au doigt : le bouton Retour (un toucher au bord de l'écran ne ferme plus la page) */
         else if (IN.tx < 60 * ECH || IN.tx > ECR_L - 60 * ECH || IN.ty < 40 * ECH || IN.ty > ECR_H - 40 * ECH) retour = 1;   /* en dehors du panneau */
     }
     if (MN.page == PG_CARTE) { carteMondeMaj(dt); return; }
@@ -325,18 +346,15 @@ static void menusMaj(float dt) {
         if (IN.y) reserveOuvrir(1);          /* la réserve (vie.h) */
         return;
     case PG_FICHE:
-        if (IN.tap) { float bx, by, bw, bh; ficheCarnetBouton(&bx, &by, &bw, &bh); if (touche(bx, by, bw, bh)) { ficheCarnet ^= 1; return; } }
-        if (retour || IN.tap) { MN.page = PG_EQUIPE; MN.sel = MN.fiche; ficheCarnet = 0; return; }
+        if (IN.tap && !TACTILE) { float bx, by, bw, bh; ficheCarnetBouton(&bx, &by, &bw, &bh); if (touche(bx, by, bw, bh)) { ficheCarnet ^= 1; return; } }
+        if (retour || (IN.tap && !TACTILE)) { MN.page = PG_EQUIPE; MN.sel = MN.fiche; ficheCarnet = 0; return; }
         if (IN.haut || IN.bas) { ficheCarnet ^= 1; return; }      /* le carnet de vie (vivant.h) */
         if (IN.gauche) MN.fiche = (MN.fiche + P.n - 1) % P.n;
         if (IN.droite) MN.fiche = (MN.fiche + 1) % P.n;
         if (IN.y && P.equipe[MN.fiche].tenu[0]) {     /* reprendre l'objet tenu */
             Mon *m = &P.equipe[MN.fiche]; sacAjouter(m->tenu, 1); snprintf(MN.msg, sizeof MN.msg, "Tu reprends %s à %s.", objetNom(m->tenu), m->surnom); MN.msgT = 2; m->tenu[0] = 0; return;
         }
-        if (IN.a && MN.fiche > 0) {     /* mettre en tête : c'est lui qui suit le joueur et qui commence les combats */
-            Mon t = P.equipe[0]; P.equipe[0] = P.equipe[MN.fiche]; P.equipe[MN.fiche] = t; MN.fiche = 0;
-            snprintf(MN.msg, sizeof MN.msg, "%s est en tête de l'équipe !", P.equipe[0].surnom); MN.msgT = 2;
-        }
+        if (IN.a && MN.fiche > 0) { equipeEnTete(MN.fiche); MN.fiche = 0; }
         return;
     case PG_SAC:
         if (MN.cible >= 0) {             /* choisir l'Animone à soigner */
@@ -427,6 +445,7 @@ static void barre(float x, float y, float w, float h, float f, unsigned c); stat
 static void cadre(const char *titre); static void aide(const char *t); static void ficheDessiner(Mon *m, float x, float y, float w);
 static void ligneFond(float x, float y, float w, float h, int sel);
 
+static float guideBas(void);     /* le bas du panneau de droite (menus2d.h) */
 static void guidePageDessiner(void) {
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);
     float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx;
@@ -434,8 +453,15 @@ static void guidePageDessiner(void) {
     for (int k = 0; k < LIGNES_VUES && MN.premier + k < nguide; k++) ligneListe(k, MN.premier + k == MN.sel, GUIDE[MN.premier + k].titre, "");
     GuideSec *g = &GUIDE[MN.sel % nguide]; char b[2400]; int np = guideNbPara(g->texte);
     snprintf(b, sizeof b, "%s", guideDepuis(g->texte, guideHaut));
-    texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x3a2a1c, 1));
-    if (np > 1) { char c[48]; snprintf(c, sizeof c, "paragraphe %d / %d", guideHaut + 1, np); texte(c, dx, ly + lh - 24 * ECH, 18 * ECH, C4(0x8a5a2b, 1)); }
+    /* un paragraphe après l'autre, tant qu'il y a la place au-dessus du compteur (et des boutons, au doigt) */
+    float t = 21 * ECH, bas = guideBas() - 26 * ECH, y = ly;
+    for (char *p = b; p; ) {
+        char *fin = strchr(p, '\n'); if (fin) *fin = 0;
+        int nl = texteBloc(p, dx, y, dw, t, C4(0x3a2a1c, 0));              /* sans couleur : juste pour compter les lignes */
+        if (p != b && y + nl * t * 1.3f > bas) break;
+        texteBloc(p, dx, y, dw, t, C4(0x3a2a1c, 1)); y += nl * t * 1.3f + 8 * ECH; p = fin ? fin + 1 : NULL;
+    }
+    if (np > 1) { char c[48]; snprintf(c, sizeof c, "paragraphe %d / %d", guideHaut + 1, np); texte(c, dx, bas + 4 * ECH, 18 * ECH, C4(0x8a5a2b, 1)); }
     aide("Haut / bas : rubrique    A ou droite : la suite    gauche : revenir    B : retour");
 }
 static void menusDessiner(void) {
@@ -527,7 +553,7 @@ static void menusDessiner(void) {
         }
         if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
             texte("Boosters de cartes", dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            texteBloc("Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium. A : ouvrir le magasin de boosters.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+            texteBloc("Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
         else if (n) { const char *id = MN.marchand->vend[MN.sel];
             texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2f4030, 1));
             if (btqJeton(MN.marchand)) snprintf(b, sizeof b, "Dans ton sac : %d     Tes jetons : %d", sacCompte(id), sacCompte(btqJeton(MN.marchand)));
@@ -538,5 +564,6 @@ static void menusDessiner(void) {
         break; }
     default: vieDessinerPage(); break;
     }
+    tactileDessiner();
     menuMessage();
 }

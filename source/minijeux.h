@@ -361,6 +361,7 @@ static void mjPuzzle(float dt) {
     }
 }
 /* chaque image : 1 tant que le mini-jeu est ouvert (monde.h) */
+#define MJ_QX 20.f         /* le bouton « Quitter », au doigt, sous le score */
 static int minijeuMaj(float dt) {
     if (!MG.etat) return 0;
     mjToile(); M.vitesse = 0; M.marche = 0;
@@ -377,6 +378,7 @@ static int minijeuMaj(float dt) {
         if (IN.b) MG.etat = MJE_AUCUN;
         return 1;
     }
+    if (TACTILE && vTouche(MJ_QX, 78, 170, 52)) { IN.tap = 0; IN.b = 1; }       /* au doigt : « Quitter » */
     mjEntrees(MG.deux);
     MG.t += dt;
     if (IN.b) { mjTerminer(); return 1; }
@@ -488,6 +490,7 @@ static void minijeuDessiner2D(void) {
     if (MG.deux) { snprintf(b, sizeof b, "J1 : %d", MG.score[0]); vPastille(b, 140, 50, 26, 0xffb3cf); snprintf(b, sizeof b, "J2 : %d", MG.score[1]); vPastille(b, VW - 140, 50, 26, 0x7fc8ff); }
     else { snprintf(b, sizeof b, "Score : %d", MG.score[0]); vPastille(b, 160, 50, 26, 0xffb3cf); }
     if (MG.fin < 900 && MG.etat == MJE_JEU) { snprintf(b, sizeof b, "%d s", (int)ceilf(fmaxf(0, MG.fin - MG.t))); vPastille(b, VW / 2, 50, 26, 0xfff6e6); }
+    if (TACTILE && MG.etat == MJE_JEU) vBouton("Quitter", MJ_QX, 78, 170, 52, 0, 0xd9d3c5);
     if (MG.etat == MJE_FIN) {
         vRect(0, 0, VW, VH, C4(0x2b2236, .45f));
         vRectR(VW / 2 - 360, 190, 720, 320, 30, C4(0xb98448, 1)); vRectR(VW / 2 - 356, 194, 712, 312, 27, C4(0xfffaf0, 1));
@@ -495,7 +498,7 @@ static void minijeuDessiner2D(void) {
         snprintf(b, sizeof b, "+%d pièces", MG.pieces); vPastille(b, VW / 2, 360, 24, 0xffe28a);
         if (MG.record) vTexte("Nouveau record !", VW / 2, 410, 26, 0xe8642c);
         if (MG.concours >= 0 && !MG.deux) vTexte(MG.envoye ? "Ton score part au concours de la semaine !" : "(Le concours se joue quand le NAS répond.)", VW / 2, 450, 20, 0x8a5a2b);
-        vTexte(TACTILE ? "Touche pour rejouer   -   Retour : quitter" : "A : rejouer   -   B : quitter", VW / 2, 488, 20, 0x8a5a2b);
+        vTexte(TACTILE ? "Touche l'écran pour continuer" : "A : rejouer   -   B : quitter", VW / 2, 488, 20, 0x8a5a2b);
     }
 }
 

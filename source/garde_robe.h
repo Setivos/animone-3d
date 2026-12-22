@@ -60,7 +60,7 @@ static void grAcheter(int i) {
 static void grPageMaj(int retour) {
     if (retour) { grFermer(); return; }
     if (IN.y) GR.dos ^= 1;
-    if (IN.tap) { e2Toile(); if (touche(SXv(PAN_X), SYv(PAN_Y), (W - PAN_X - 40) * K2, (DH - PAN_Y - 200) * K2)) { GR.dos ^= 1; return; } }   /* au doigt : toucher le héros le retourne */
+    if (IN.tap) { e2Toile(); if (touche(SXv(PAN_X), SYv(PAN_Y), (W - PAN_X - 40) * K2, (DH - PAN_Y - 200 - panBas()) * K2)) { GR.dos ^= 1; return; } }   /* au doigt : toucher le héros le retourne */
     int s = MN.sel, sens = IN.droite ? 1 : IN.gauche ? -1 : 0;
     if (s == GR_HASARD) { if (IN.a || sens) grHasard(); return; }
     if (s == GR_FINI) { if (IN.a) grFermer(); return; }
@@ -120,7 +120,7 @@ static void grPageDessiner(void) {
     defilement(n);
     /* à droite : le héros, puis ce que la ligne choisie veut dire */
     e2Toile();
-    float px = PAN_X + 16, py = PAN_Y + 16, pw = W - PAN_X - 40 - 32, ph = DH - PAN_Y - 44 - 32 - 120;
+    float px = PAN_X + 16, py = PAN_Y + 16, pw = W - PAN_X - 40 - 32, ph = DH - PAN_Y - 44 - 32 - 120 - panBas();
     grApercu(px, py, pw, ph);
     float ty = py + ph + 22;
     int coul = 0, k = MN.sel < GR_TAILLE ? grPartie(MN.sel, &coul) : -1;

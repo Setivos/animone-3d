@@ -760,6 +760,7 @@ static void combatMaj(float dt) {
     float w = 250 * ECH, h = 62 * ECH, x0 = ECR_L - 2 * w - 50 * ECH, y0 = ECR_H - 2 * h - 44 * ECH;
     int tapIdx = -1;
     if (IN.tap) for (int i = 0; i < 4; i++) if (touche(x0 + (i % 2) * (w + 12 * ECH), y0 + (i / 2) * (h + 10 * ECH), w, h)) tapIdx = i;
+    if (TACTILE && B.etat == B_ATTAQUES && touche(x0 + w + 12 * ECH, y0 - h - 22 * ECH, w, h)) { B.etat = B_MENU; B.sel = 0; return; }        /* « Retour », au doigt */
     if (B.etat == B_MENU && B.duo && B.horsJeu[0]) { duoChoisir(-2); return; }        /* plus d'Animone : le joueur 2 joue seul */
     if (B.etat == B_MENU && B.coop && B.horsJeu[0]) { pvpChoisir(-2, -1); return; }    /* plus d'Animone : on encourage l'allié */
     if (B.etat == B_MENU) {                  /* les boutons en plus (Éveil, Approcher) : au-dessus, ou Y */
@@ -1033,6 +1034,8 @@ static void combatDessiner2D(void) {
                 if (ATT[a].prio) { char pr[8]; snprintf(pr, sizeof pr, "%+d", ATT[a].prio); rectR(x + 6 * ECH, y - 10 * ECH, 34 * ECH, 22 * ECH, 11 * ECH, C4(0x4f7fd0, 1)); texte(pr, x + 13 * ECH, y - 8 * ECH, 16 * ECH, C4(0xffffff, 1)); }
             }
         }
+        if (TACTILE && B.etat == B_ATTAQUES) { float x = x0 + w + 12 * ECH, y = y0 - h - 22 * ECH; rectR(x, y + 4 * ECH, w, h, 14 * ECH, C4(0x000000, .18f));
+            rectR(x, y, w, h, 14 * ECH, C4(0xe6d8c0, 1)); texteC("Retour", x + w / 2, y + 16 * ECH, 25 * ECH, C4(0x2b2236, 1)); }
         if (B.etat != B_MENU) {
             Attaque *at = &ATT[qm->att[B.sel]]; char d[96];
             snprintf(d, sizeof d, at->puissance ? "Puissance %d   Précision %d" : "Change les forces", at->puissance, at->precision);
@@ -1086,6 +1089,7 @@ static void combatDessiner2D(void) {
         float lw = 460 * ECH, lx = ECR_L / 2 - lw / 2, ly = 120 * ECH;
         panneau(lx - 20 * ECH, ly - 70 * ECH, lw + 40 * ECH, P.n * 66 * ECH + 90 * ECH);
         texteC(P.equipe[B.moi].pv <= 0 ? "Qui envoyer maintenant ?" : "Changer d'Animone", ECR_L / 2, ly - 56 * ECH, 28 * ECH, C4(0x5a3a1c, 1));
+        if (TACTILE && P.equipe[B.moi].pv > 0) { rectR(lx - 8 * ECH, ly - 60 * ECH, 104 * ECH, 44 * ECH, 14 * ECH, C4(0xe6d8c0, 1)); texteC("Retour", lx + 44 * ECH, ly - 51 * ECH, 21 * ECH, C4(0x5a3a1c, 1)); }     /* (toucher à côté de la liste) */
         for (int i = 0; i < P.n; i++) {
             Mon *m = &P.equipe[i]; float yy = ly + i * 66 * ECH; char b[48];
             rectR(lx, yy, lw, 60 * ECH, 14 * ECH, i == B.selEq ? C4(0xffd6b8, 1) : C4(0xf3ead9, m->pv > 0 ? 1 : .5f));

@@ -31,6 +31,9 @@ static void retourZone(float *x, float *y, float *w, float *h) {
     if (MN.page == PG_SAC && MN.cible < 0) { *x = SXv((W - 760) / 2.f + 30); *y = SYv(DH - 96); *w = 170 * K2; *h = 60 * K2; return; }
     *x = SXv(40); *y = SYv(18); *w = 170 * K2; *h = 56 * K2;
 }
+/* au doigt : la place des boutons de tactile.h, en bas du panneau de droite */
+static float panBas(void) { return touchMode ? 76 : 0; }
+static float guideBas(void) { e2Toile(); return SYv(DH - 64 - panBas()); }
 /* une ligne k des listes, sur la toile */
 static void ligneRect(int k, float *x, float *y, float *w, float *h) { *x = LST_X; *y = LST_Y + k * LST_PAS; *w = LST_W; *h = LST_H; }
 
@@ -114,12 +117,13 @@ static void monDetail(const Mon *m, float x, float y, float w, float h) {
     }
 }
 /* l'ancienne fiche (en coordonnées de l'écran) : pour les pages qui l'appellent encore */
-static void ficheDessiner(Mon *m, float x, float y, float w) { (void)x; (void)y; (void)w; e2Toile(); monDetailNu = 1; monDetail(m, PAN_X, PAN_Y + 6, W - PAN_X - 40, DH - PAN_Y - 56); }
+static void ficheDessiner(Mon *m, float x, float y, float w) { (void)x; (void)y; (void)w; e2Toile(); monDetailNu = 1; monDetail(m, PAN_X, PAN_Y + 6, W - PAN_X - 40, DH - PAN_Y - 56 - panBas()); }
 /* le petit message du menu (MN.msg), en bas */
 static void menuMessage(void) {
     if (MN.msgT <= 0) return;
     e2Toile(); float a = clampf(MN.msgT, 0, 1), w = textW(MN.msg, 22) + 50; GA = a;
-    panelCol((W - w) / 2, DH - 92, w, 46, 18, CREAM); text(MN.msg, W / 2.f, DH - 69, 22, INK, 1, 0, INK); GA = 1;
+    float y = touchMode ? DH - 180 : DH - 92;      /* au doigt : au-dessus des boutons de la page */
+    panelCol((W - w) / 2, y, w, 46, 18, CREAM); text(MN.msg, W / 2.f, y + 23, 22, INK, 1, 0, INK); GA = 1;
 }
 
 /* ---------------------------------------------------------------- le menu : la barre, le tiroir, la carte du joueur */
@@ -273,21 +277,18 @@ static void equipeDessiner(void) {
     }
     if (!P.n) { text("Tu n'as pas encore d'Animone.", 320, 200, 26, INK, 1, 0, INK); return; }
     monDetail(&P.equipe[MN.sel < P.n ? MN.sel : 0], PAN_X + 10, LST_Y, W - PAN_X - 50, DH - 214);
+    if (touchMode) return;               /* au doigt : tactile.h */
     button(padLab(ACT_OK, "Fiche"), W - 250, DH - 96, 200, 64, !touchMode, MINT);
     { char b[64]; snprintf(b, sizeof b, "Réserve (%d)", P.nres); button(padLab(ACT_Y, b), W - 480, DH - 96, 210, 64, 0, SUN); }
-}
-static void equipeToucher(void) {     /* au doigt : les boutons du bas de l'équipe */
-    if (!IN.tap || !P.n) return;
-    e2Toile(); float tx = TXv(IN.tx), ty = TYv(IN.ty);
-    if (tx >= W - 250 && tx <= W - 50 && ty >= DH - 96 && ty <= DH - 32) { IN.tap = 0; IN.a = 1; }
-    else if (tx >= W - 480 && tx <= W - 270 && ty >= DH - 96 && ty <= DH - 32) { IN.tap = 0; IN.y = 1; }
 }
 static void ficheCarnetBouton(float *x, float *y, float *w, float *h) { e2Toile(); *w = 240 * K2; *h = 56 * K2; *x = SXv(W - 110 - 240); *y = SYv(DH - 98); }
 /* la fiche en grand, avec le carnet de vie (vivant.h) */
 static void ficheGrandDessiner(void) {
-    cadrePlein = 1; cadre(ficheCarnet ? "Carnet de vie" : "Fiche");
+    char titre[64]; snprintf(titre, sizeof titre, touchMode && P.n > 1 ? "%s  %d / %d" : "%s", ficheCarnet ? "Carnet de vie" : "Fiche", MN.fiche + 1, P.n);
+    cadrePlein = 1; cadre(titre);
     if (P.n) { if (ficheCarnet) { panel(110, 96, W - 220, DH - 210, 22); carnetDessiner(&P.equipe[MN.fiche], SXv(140), SYv(120), (W - 280) * K2); }
                else monDetail(&P.equipe[MN.fiche], 110, 96, W - 220, DH - 210); }
+    if (touchMode) return;               /* au doigt : les boutons de tactile.h */
     float bx, by, bw, bh; ficheCarnetBouton(&bx, &by, &bw, &bh);
     button(ficheCarnet ? "La fiche" : "Carnet de vie", TXv(bx), TYv(by), bw / K2, bh / K2, 0, SUN);
     char b[200]; snprintf(b, sizeof b, "%d / %d", MN.fiche + 1, P.n); text(b, 140, DH - 80, 22, DOUX, 0, 0, INK);
@@ -300,7 +301,7 @@ static void ficheGrandDessiner(void) {
 static void dexCase(int k, float *x, float *y, float *w, float *h) { e2Toile(); *x = SXv(40 + (k % DEX_COLS) * 150); *y = SYv(100 + (k / DEX_COLS) * 150); *w = 140 * K2; *h = 140 * K2; }
 static void dexDessiner(void) {
     int vus = 0, pris = 0; for (int i = 0; i < NESP; i++) { vus += P.vus[i] || P.attrapes[i]; pris += P.attrapes[i] != 0; }
-    char b[160]; snprintf(b, sizeof b, "Animopédia   %d / %d", pris, NESP);
+    char b[160]; snprintf(b, sizeof b, "Animopédia   %d / %d    page %d / %d", pris, NESP, MN.premier / DEX_PAGE + 1, (NESP + DEX_PAGE - 1) / DEX_PAGE);
     cadrePlein = 1; cadre(b);
     for (int k = 0; k < DEX_COLS * 4 && MN.premier + k < NESP; k++) {
         int i = MN.premier + k; float x = 40 + (k % DEX_COLS) * 150, y = 100 + (k / DEX_COLS) * 150; int f = i == MN.sel;
@@ -310,7 +311,7 @@ static void dexDessiner(void) {
         snprintf(b, sizeof b, "%03d", i + 1); text(b, x + 12, y + 18, 18, DOUX, 0, 0, INK);
         if (pr) { fillCircle(x + 120, y + 20, 10, WITHA(SKY, 0.9f)); strokeCircle(x + 120, y + 20, 10, 2, INK); }
     }
-    float dx = 40 + DEX_COLS * 150 + 10, dw = W - dx - 40; panel(dx, 100, dw, DH - 150, 24);
+    float dx = 40 + DEX_COLS * 150 + 10, dw = W - dx - 40; panel(dx, 100, dw, DH - 144, 24);
     int i = MN.sel; if (i < 0 || i >= NESP) return;
     Espece *e = &ESP[i]; int vu = P.vus[i] || P.attrapes[i], pr = P.attrapes[i] != 0;
     if (vu) { drawEsp(i, dx + dw / 2, 330, 220, 0, 1, pr ? HEX(0xffffff) : HEX(0x5a4a66)); text(e->nom, dx + dw / 2, 366, 36, INK, 1, 0, INK);
@@ -321,20 +322,28 @@ static void dexDessiner(void) {
             if (ne >= 0 && e->evoNiv > 0) snprintf(b, sizeof b, "Évolue au niveau %d", e->evoNiv);
             else if (ne >= 0 && e->evoAmi) snprintf(b, sizeof b, "Évolue quand il t'aime de tout son cœur");
             else if (ne >= 0 && e->evoObjet[0]) snprintf(b, sizeof b, "Évolue avec : %s", objetNom(e->evoObjet));
-            if (b[0]) text(b, dx + dw / 2, DH - 72, 20, DOUX, 1, 0, INK); }
+            if (b[0]) text(b, dx + dw / 2, DH - 72 - panBas(), 20, DOUX, 1, 0, INK); }
         else wrapText("Tu l'as aperçu, mais il n'est pas encore ton ami.", dx + 28, 450, dw - 56, 23, DOUX2, 30, -1, 1); }
     else { text("?", dx + dw / 2, 240, 120, HEX(0xcbbfd3), 1, 0, INK); text("Animone inconnu", dx + dw / 2, 366, 30, INK, 1, 0, INK); }
-    aide("Flèches : choisir    B : retour");
+    aide("Flèches : choisir    L / R : page    B : retour");
 }
 
 /* ---------------------------------------------------------------- les badges (une case par badge, en couleur quand on l'a) */
+/* le badge touché (-1 : aucun) : les cases de badgesDessiner */
+static int badgeTouche(void) {
+    e2Toile(); int reg = MN.sel < NBADGES ? BADGES[MN.sel].region : 1, r = 0; float x0 = (W - 4 * 280 - 3 * 20) / 2.f;
+    for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg && r < 12) {
+        if (touche(SXv(x0 + (r % 4) * 300), SYv(108 + (r / 4) * 170), 280 * K2, 150 * K2)) return i;
+        r++; }
+    return -1;
+}
 static void badgesDessiner(void) {
     histoireCharger(); char b[64]; snprintf(b, sizeof b, "Badges   %d / %d", nbBadges(), NBADGES);
     cadrePlein = 1; cadre(b);
     static const char *RN[4] = {"", "Vallée de Trèfle", "Terres de Brumefer", "Archipel des Marées"};
     int reg = MN.sel < NBADGES ? BADGES[MN.sel].region : 1, deb = 0, nr = 0;       /* une page par région (L / R) */
     for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg) { if (!nr) deb = i; nr++; }
-    text(RN[reg >= 1 && reg <= 3 ? reg : 0], (W - 4 * 280 - 3 * 20) / 2.f, 62, 26, DOUX2, 0, 0, INK);
+    text(RN[reg >= 1 && reg <= 3 ? reg : 0], (W - 4 * 280 - 3 * 20) / 2.f + 110, 62, 26, DOUX2, 0, 0, INK);
     float bw = 280, bh = 150, x0 = (W - 4 * bw - 3 * 20) / 2.f;
     for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg && i - deb < 12) {
         int r = i - deb; float x = x0 + (r % 4) * (bw + 20), y = 108 + (r / 4) * (bh + 20); int f = i == MN.sel;
@@ -361,7 +370,7 @@ static void carnetDessiner2D(void) {
     enTete("Mon carnet de quêtes", 44);
     if (!n) { text("Pas encore de quête. Parle aux habitants : certains ont besoin d'aide !", W / 2.f, DH / 2.f, 26, DOUX2, 1, 0, INK); return; }
     if (H.carnetSel >= n) H.carnetSel = 0;
-    int top = H.carnetSel >= CARNET_LIGNES ? H.carnetSel - CARNET_LIGNES + 1 : 0;
+    int top = carnetHaut(n);
     if (n > CARNET_LIGNES) {                       /* la barre de défilement */
         float hh = CARNET_LIGNES * 78 - 8, bh = hh * CARNET_LIGNES / n, by = 110 + (hh - bh) * top / (float)(n - CARNET_LIGNES);
         panelCol(586, 110, 14, hh, 7, HEX(0xd9d0dc)); panelCol(586, by, 14, bh, 7, SUN);
@@ -415,6 +424,13 @@ static int sacCatDe(int ligne) {
 }
 static int sacListe(int *l) { int n = 0; for (int i = 0; i < sacLignes(); i++) if (!sacCat || sacCatDe(i) == sacCat) l[n++] = i; return n; }
 static void sacOnglet(int c) { sacCat = (c + SAC_NCAT) % SAC_NCAT; int l[MAX_SAC + 1], n = sacListe(l); MN.sel = n ? l[0] : 0; sacHaut = 0; }
+/* au doigt : les flèches et le défilement bougent la liste, la ligne choisie suit (sinon elle ramènerait la liste) */
+static void sacDefiler(int d, const int *l, int n) {
+    int max = n > SAC_LIGNES ? n - SAC_LIGNES : 0, pos = 0; sacHaut += d; sacHaut = sacHaut < 0 ? 0 : sacHaut > max ? max : sacHaut;
+    for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
+    pos = pos < sacHaut ? sacHaut : pos >= sacHaut + SAC_LIGNES ? sacHaut + SAC_LIGNES - 1 : pos;
+    if (n) MN.sel = l[pos];
+}
 static void sacOngletsMaj(void) {
     if (MN.page != PG_SAC || MN.cible >= 0) return;
     e2Toile();
@@ -430,14 +446,15 @@ static void sacOngletsMaj(void) {
     else if (n && IN.bas) { pos = (pos + 1) % n; MN.sel = l[pos]; }
     else if (tap) {
         for (int c = 0; c < SAC_NCAT; c++) if (DANS(px + 24 + c * 102, 104, 98, 46)) sacOnglet(c);
-        if (n > SAC_LIGNES && sacHaut > 0 && DANS(px + 680, 158, 60, 34)) sacHaut--;
-        if (n > SAC_LIGNES && sacHaut + SAC_LIGNES < n && DANS(px + 680, 160 + SAC_LIGNES * 72, 60, 34)) sacHaut++;
+        if (n > SAC_LIGNES && sacHaut > 0 && DANS(px + 670, 146, 80, 50)) sacDefiler(-1, l, n);
+        if (n > SAC_LIGNES && sacHaut + SAC_LIGNES < n && DANS(px + 670, 152 + SAC_LIGNES * 72, 80, 50)) sacDefiler(1, l, n);
         for (int k = 0; k < SAC_LIGNES && sacHaut + k < n; k++) if (DANS(px + 30, 196 + k * 72, 640, 64)) {   /* un premier toucher choisit, un deuxième utilise */
             if (MN.sel == l[sacHaut + k]) IN.a = 1; MN.sel = l[sacHaut + k]; }
         if (n && DANS(px + 520, DH - 96, 210, 60)) IN.a = 1;
         if (DANS(px + 30, DH - 96, 170, 60)) IN.b = 1;
     }
 #undef DANS
+    { int d = TACTILE ? glisseLignes(72 * K2) : 0; if (d) { n = sacListe(l); sacDefiler(-d, l, n); } }
     n = sacListe(l); pos = -1; for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
     if (pos >= 0) { if (pos < sacHaut) sacHaut = pos; if (pos >= sacHaut + SAC_LIGNES) sacHaut = pos - SAC_LIGNES + 1; }
     if (sacHaut > n - SAC_LIGNES) sacHaut = n - SAC_LIGNES; if (sacHaut < 0) sacHaut = 0;

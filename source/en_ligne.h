@@ -344,13 +344,19 @@ static void eluPaveZone(int r, int c, float *x, float *y, float *w, float *h) {
     float kw = 110 * ECH, kh = 66 * ECH;
     *x = ECR_L / 2 - 1.5f * kw + c * kw; *y = ECR_H * 0.38f + r * (kh + 8 * ECH); *w = kw - 10 * ECH; *h = kh;
 }
+/* au doigt : le bouton Retour des écrans du nom et du code */
+static void eluRetourZone(float *x, float *y, float *w, float *h) { *x = 24 * ECH; *y = 20 * ECH; *w = 150 * ECH; *h = 56 * ECH; }
 static void enligneEcranMaj(float dt) {
+    if (TACTILE && ELU.mode != ELU_LISTE) { float x, y, w, h; eluRetourZone(&x, &y, &w, &h); if (touche(x, y, w, h)) IN.b = 1; }
     if (ELU.msgT > 0) ELU.msgT -= dt;
     if (ELU.mode == ELU_LISTE) {
         int n = eluLignes();
         if (IN.haut) ELU.sel = (ELU.sel + n - 1) % n;
         if (IN.bas) ELU.sel = (ELU.sel + 1) % n;
         float w = 560 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.24f;
+        { int d = TACTILE && n > 7 ? glisseLignes(62 * ECH) : 0;                /* au doigt : glisser fait défiler les parties */
+          if (d) { ELU.premier -= d; if (ELU.premier > n - 7) ELU.premier = n - 7; if (ELU.premier < 0) ELU.premier = 0;
+              if (ELU.sel < ELU.premier) ELU.sel = ELU.premier; if (ELU.sel >= ELU.premier + 7) ELU.sel = ELU.premier + 6; } }
         if (ELU.sel < ELU.premier) ELU.premier = ELU.sel;
         if (ELU.sel >= ELU.premier + 7) ELU.premier = ELU.sel - 6;
         for (int k = 0; k < 7 && ELU.premier + k < n; k++) if (touche(x, y0 + k * 62 * ECH, w, 54 * ECH)) { ELU.sel = ELU.premier + k; IN.a = 1; }
@@ -407,6 +413,7 @@ static void enligneEcranMaj(float dt) {
 static void enligneEcranDessiner2D(void) {
     rect(0, 0, ECR_L, ECR_H, C4(0x000000, .3f));
     char b[160];
+    if (TACTILE && ELU.mode != ELU_LISTE) { float x, y, w, h; eluRetourZone(&x, &y, &w, &h); rectR(x, y, w, h, 16 * ECH, C4(0xe6d8c0, 1)); texteC("Retour", x + w / 2, y + 14 * ECH, 25 * ECH, C4(0x2b2236, 1)); }
     if (ELU.mode == ELU_LISTE) {
         texteC("Jouer en ligne", ECR_L / 2, ECR_H * 0.08f, 40 * ECH, C4(0xffffff, 1));
         texteC("Les parties du NAS : choisis la tienne, ou crées-en une", ECR_L / 2, ECR_H * 0.08f + 52 * ECH, 21 * ECH, C4(0xffffff, .9f));
@@ -427,7 +434,7 @@ static void enligneEcranDessiner2D(void) {
             texte(g, x + 24 * ECH, y + 13 * ECH, 26 * ECH, C4(0x2b2236, 1));
             if (*d) texte(d, x + w - 24 * ECH - largeurTexte(d, 19 * ECH), y + 18 * ECH, 19 * ECH, C4(0x6d6077, 1));
         }
-        texteC("A : choisir    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
+        if (!TACTILE) texteC("A : choisir    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
     } else if (ELU.mode == ELU_NOM) {
         texteC("Le nom de ta partie", ECR_L / 2, ECR_H * 0.08f, 38 * ECH, C4(0xffffff, 1));
         float w = 460 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H * 0.2f;
@@ -443,7 +450,7 @@ static void enligneEcranDessiner2D(void) {
             if (r < 3) { char t[2] = {ELU_TOUCHES[r * 10 + c], 0}; texteC(t, kx + kw / 2, ky + 14 * ECH, 28 * ECH, C4(0x2b2236, 1)); }
             else texteC(c == 0 ? "Espace" : c == 3 ? "Effacer" : "OK", kx + kw / 2, ky + 16 * ECH, 24 * ECH, C4(0x2b2236, 1));
         }
-        texteC("A : écrire    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
+        if (!TACTILE) texteC("A : écrire    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
     } else {
         if (ELU.creer) snprintf(b, sizeof b, "Choisis un code pour « %s »", ELU.nom);
         else snprintf(b, sizeof b, "Le code de « %s »", jstr(cJSON_GetArrayItem(ELU.parties, ELU.sel - (ELU.repNom[0] ? 1 : 0)), "nom", "?"));
@@ -462,7 +469,7 @@ static void enligneEcranDessiner2D(void) {
             char t[12]; if (k < 9) snprintf(t, sizeof t, "%d", k + 1); else snprintf(t, sizeof t, "%s", k == 9 ? "Effacer" : k == 10 ? "0" : "OK");
             texteC(t, kx + kw / 2, ky + (k == 9 || k == 11 ? 18 : 12) * ECH, (k == 9 || k == 11 ? 24 : 32) * ECH, C4(0x2b2236, 1));
         }
-        texteC("A : taper    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
+        if (!TACTILE) texteC("A : taper    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
     }
     if (ELU.msgT > 0) {
         float a = clampf(ELU.msgT, 0, 1), w = largeurTexte(ELU.msg, 22 * ECH) + 50 * ECH;
@@ -645,15 +652,16 @@ static void echangeDessiner(void) {
     const char *etat = RC.valMien && RC.valSien ? "C'est fait !" : RC.valMien ? "Tu as validé : on attend l'autre." : RC.valSien ? "L'autre a validé : à toi !" :
                        RC.mien < 0 ? "Choisis l'Animone à échanger." : "Quand les deux ont choisi : Valider.";
     texteBloc(etat, rx, ly + 150 * ECH, lw, 21 * ECH, C4(0x5a3a1c, 1));
-    texteC("A : choisir    B : annuler", ECR_L / 2, ECR_H - 76 * ECH, 19 * ECH, C4(0x6d6077, 1));
+    if (!TACTILE) texteC("A : choisir    B : annuler", ECR_L / 2, ECR_H - 76 * ECH, 19 * ECH, C4(0x6d6077, 1));
 }
 
 /* ---- les petites fenêtres : inviter (devant un joueur), une invitation reçue, l'attente de sa réponse ---- */
 static int enligneInteraction(float dt) {
     if (!EN_LIGNE || RC.etat == RC_RIEN) return 0;
     RC.t += dt;
-    if (RC.etat == RC_ECHANGE) { echangeMaj(dt); return 1; }
+    if (RC.etat == RC_ECHANGE) { float e = ECH; ECH = saccEch(); echangeMaj(dt); ECH = e; return 1; }      /* (toute l'équipe, Valider et Annuler à l'écran, même interface agrandie) */
     if (RC.etat == RC_INVITE) {                       /* on attend sa réponse (la rencontre arrive par la présence) */
+        if (TACTILE && IN.tap && IN.ty > ECR_H - 130 * ECH) IN.b = 1;           /* au doigt : toucher le message annule */
         if (IN.b || RC.t > 30) { RC.etat = RC_RIEN; infoBreve(RC.t > 30 ? "Pas de réponse." : "Invitation annulée."); if (RC.inviteGenre == G_COOP) coopSeul(); }
         return 1;
     }
@@ -681,10 +689,10 @@ static int enligneInteraction(float dt) {
 }
 static void enligneInteractionDessiner(void) {
     if (!EN_LIGNE || RC.etat == RC_RIEN) return;
-    if (RC.etat == RC_ECHANGE) { echangeDessiner(); return; }
+    if (RC.etat == RC_ECHANGE) { float e = ECH; ECH = saccEch(); echangeDessiner(); ECH = e; return; }
     char b[120];
     if (RC.etat == RC_INVITE) {
-        snprintf(b, sizeof b, "On attend la réponse de %s…   (B : annuler)", RC.cibleNom);
+        snprintf(b, sizeof b, TACTILE ? "On attend la réponse de %s…   (touche ici : annuler)" : "On attend la réponse de %s…   (B : annuler)", RC.cibleNom);
         float w = largeurTexte(b, 22 * ECH) + 50 * ECH;
         rectR(ECR_L / 2 - w / 2, ECR_H - 110 * ECH, w, 46 * ECH, 23 * ECH, C4(0x2a2438, .85f));
         texteC(b, ECR_L / 2, ECR_H - 101 * ECH, 22 * ECH, C4(0xffffff, 1));
