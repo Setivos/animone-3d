@@ -34,7 +34,8 @@ enum { AP_PEAU, AP_VISAGE, AP_YEUX, AP_NEZ, AP_JOUES, AP_CHEVEUX, AP_BARBE, AP_H
 typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look;   /* taille : en %, 0 = 100 (60 : un enfant ; demande de steve 2026-12-14) */
 /* un personnage dessiné : un maillage qui suit ses 15 os (apparence.h, persoPose), son échelle ; puis où en est son mouvement (fondus) */
 typedef struct { Mesh c, loin;           /* le maillage, et le même en plus simple (vu à plus de PERSO_LOIN mètres) */
-    float e, pas, course, assis, phase, vu; } PersoM;
+    float e, pas, course, assis, phase, vu;
+    int geste; float gDeb, gFin, g[20], tete, teteBut; } PersoM;   /* le geste en cours (GST_*, apparence.h), sa pose fondue (GP_*), la tête tournée vers quelqu'un */
 typedef struct {
     Mon equipe[6]; int n;
     int bulles;

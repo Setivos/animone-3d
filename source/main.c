@@ -61,6 +61,7 @@
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "sauvages.h"      /* les Animones sauvages qu'on voit sur les cartes : habitat, fuite, combat au contact */
 #include "multi.h"         /* jouer ensemble : rejoindre un ami, arrivées, à deux sur la même console, renfort */
+#include "gestes.h"        /* les gestes du héros et des habitants : parler, saluer, donner, défier, pêcher… */
 #include "tactile.h"       /* les pages du menu au doigt : leurs boutons, balayer pour tourner les pages */
 #include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
 #include "ecrans.h"
