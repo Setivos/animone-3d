@@ -53,7 +53,7 @@ static void raidCombattre(void) {
     RAI.ouvert = 0;
     combatDemarrer(RA.esp, RA.niveau);
     Mon *g = &B.sauvage; g->pvmax = g->pvmax * 5 / 2 * 2; g->pv = g->pvmax;      /* un géant : PV d'un gardien, encore doublés (comme Animone 2D) */
-    g->atq = g->atq * 6 / 5; g->def = g->def * 6 / 5; g->vit = g->vit * 11 / 10; g->brillant = 0; g->teinte = 0;
+    g->atq = g->atq * 6 / 5; g->def = g->def * 6 / 5; g->vit = g->vit * 11 / 10; g->brillant = 0; g->teinte = 0; g->variante = 0;
     B.pvAff[1] = B.pvCible[1] = (float)g->pv; B.geant = 1;
     RAI.pvDebut = g->pv; RAI.combat = 1;
     B.apres = raidApresCombat; M.versCombat = 1; M.fondu = 0; M.flash = .6f;

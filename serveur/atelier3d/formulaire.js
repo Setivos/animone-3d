@@ -34,7 +34,11 @@ const CHAMPS = {
   date: {n: 'Seulement entre', periode: 1},
   meteo: {n: 'Météo', paires: {choix: METEOS, nombre: 'Chance', u: '%', defaut: 50, seul: 100}, a: 'Le jeu tire une météo dans cette liste (la même pendant 3 heures).'},
   meteoDate: {n: 'Météo de saison', periode: 1, meteo: 1, a: 'Entre ces deux dates, cette météo-là à la place du tirage.'},
-  promeneurs: {n: 'Animones en liberté', a: 'Ils se promènent sur la carte.'},
+  promeneurs: {n: 'Animones en liberté', a: 'Ils se promènent sur la carte. Là où il y a des Animones sauvages, ce sont les sauvages qui se promènent.'},
+  habitat: {n: 'Où il vit', choix: [['', 'Selon son squelette'], ['sol', 'Par terre'], ['eau', 'Dans l\'eau'], ['arbre', 'Dans les arbres'], ['nuit', 'Dehors la nuit seulement']]},
+  // ---- les variantes rares (variantes_rares.json)
+  chance: {n: 'Chance'}, variantes: {n: 'Variantes'},
+  rotation: {n: 'Tourner les couleurs', u: 'degrés', min: 0, max: 360}, saturation: {n: 'Couleurs vives (1 = pareil)'}, clarte: {n: 'Clarté (1 = pareil)'},
   region: {n: 'Région', choix: [[1, 'Vallée de Trèfle'], [2, 'Terres de Brumefer'], [3, 'Archipel des Marées']]},
   interieur: {n: 'C\'est un intérieur'}, mur: {n: 'Couleur des murs'}, sombre: {n: 'Grotte sombre', a: 'Il faut un Animone qui éclaire.'},
   glisse: {n: 'Sol glissant (glace)'}, brillants: {n: 'Chance d\'un brillant', u: '(1 sur …)'}, ranch: {n: 'C\'est le ranch'}, maison: {n: 'C\'est une maison de joueur'},

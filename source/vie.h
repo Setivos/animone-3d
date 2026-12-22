@@ -661,6 +661,7 @@ static void calinDessiner(void) {
 static int vieSuiveur(void) { if (V.calin && V.calinQui < P.n) return V.calinQui; int t = premierDebout(); return t < 0 ? 0 : t; }
 
 /* ---------------------------------------------------------------- A dans le monde : un point brillant, l'Animone qui suit, un Animone du ranch */
+static int sauvageParler(void); static int promeneurParler(void);   /* sauvages.h */
 static int vieInteragir(void) {
     float fx = sinf(M.angle), fz = cosf(M.angle);
     for (int k = 0; k < NBRI; k++) if (!briPris(BRI[k].x, BRI[k].z)) {
@@ -671,6 +672,7 @@ static int vieInteragir(void) {
         float dx = PROM[i].x - M.x, dz = PROM[i].z - M.z, d = sqrtf(dx * dx + dz * dz);
         if (d < 1.5f && (dx * fx + dz * fz) / (d + 1e-4f) > .3f && vieRanchSaluer(&PROM[i])) return 1;
     }
+    if (sauvageParler() || promeneurParler()) return 1;      /* un sauvage, un Animone en liberté (sauvages.h) */
     if (villageInteragir()) return 1;          /* une parcelle du jardin, le portillon d'un enclos (village.h) */
     if (P.n && !M.monture && !M.surf) {
         float dx = M.suiv.x - M.x, dz = M.suiv.z - M.z, d = sqrtf(dx * dx + dz * dz);

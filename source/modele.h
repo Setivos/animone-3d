@@ -19,6 +19,7 @@ typedef struct {
     Os os[OS_MAX]; int nos;
     Anim *anims; int nanims;
     int triangles; char famille[32];
+    V3 coiffe; float coiffeR; int coiffeOs;   /* où poser un accessoire (variantes.h) : le haut du crâne en pose de repos, la demi-largeur de la tête, son os */
 } Modele;
 static int modeleAnimIdx(const Modele *m, const char *nom) { for (int i = 0; i < m->nanims; i++) if (!strcmp(m->anims[i].nom, nom)) return i; return -1; }
 static void modeleLiberer(Modele *m) {
@@ -326,6 +327,32 @@ static Mesh glbEnvoyer(Glb *g, int peau) {
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * (peau ? VFOS : VF) * g->n, g->v, GL_STATIC_DRAW);
     return m;
 }
+/* où poser un chapeau (variantes.h) : au-dessus du milieu des sommets de l'os (-1 : tous). On regarde huit parts de gâteau autour du
+   milieu et on prend une hauteur plutôt basse : une corne, une antenne ou une nageoire n'en occupe qu'une ou deux. Renvoie la demi-largeur, 0 sans sommet. */
+static float glbCoiffe(const Glb *g, int os, V3 *place) {
+    V3 c = v3(0, 0, 0); int n = 0; float r = 0, haut[8], tri[8]; int nh = 0;
+    #define DE_L_OS(d) (os < 0 || ((d)[17] > .5f && (int)((d)[13] + .5f) == os))
+    for (int i = 0; i < g->n; i++) { const float *d = g->v + (size_t)i * VFOS; if (DE_L_OS(d)) { c = vadd(c, v3(d[0], d[1], d[2])); n++; } }
+    if (!n) return 0;
+    c = vmul(c, 1.f / n); for (int k = 0; k < 8; k++) haut[k] = -1e9f;
+    for (int p = 0; p < 2; p++) for (int i = 0; i < g->n; i++) {
+        const float *d = g->v + (size_t)i * VFOS; if (!DE_L_OS(d)) continue;
+        float dx = d[0] - c.x, dz = d[2] - c.z, e = sqrtf(dx * dx + dz * dz);
+        if (!p) r += e / n;
+        else if (e > r * .35f && e < r * .85f) { int k = (int)((atan2f(dx, dz) + PI) / (2 * PI) * 7.999f); haut[k] = fmaxf(haut[k], d[1]); }
+    }
+    #undef DE_L_OS
+    for (int k = 0; k < 8; k++) if (haut[k] > -1e8f) { int q = nh++; while (q > 0 && tri[q - 1] > haut[k]) { tri[q] = tri[q - 1]; q--; } tri[q] = haut[k]; }
+    *place = v3(0, nh ? tri[nh / 3] : c.y, c.z);
+    return r;
+}
+static void modeleCoiffe(const Glb *g, Modele *m) {
+    int tete = m->peau ? osIdx(m, "tete") : -1, corps = m->peau ? osIdx(m, "corps") : -1; V3 pt, pc;
+    float rt = tete >= 0 ? glbCoiffe(g, tete, &pt) : 0, rc = glbCoiffe(g, corps, &pc);
+    if (rt > rc * .45f) { m->coiffeOs = tete; m->coiffe = pt; m->coiffeR = rt; }      /* sinon la « tête » n'est qu'une houppe ou une flamme : on coiffe le corps */
+    else { m->coiffeOs = corps; m->coiffe = pc; m->coiffeR = rc; }
+    m->coiffeR = clampf(m->coiffeR * 1.25f, 0, .5f);
+}
 /* lit contenu/<nom> ; renvoie le nombre de triangles, 0 si le fichier manque ou n'est pas lisible */
 static int modeleCharger(const char *nom, Modele *m) {
     memset(m, 0, sizeof *m);
@@ -339,6 +366,7 @@ static int modeleCharger(const char *nom, Modele *m) {
         glbFermer(&g, f); modeleLiberer(m); return 0;
     }
     m->triangles = m->trianglesLod[0] = g.triangles;
+    modeleCoiffe(&g, m);
     m->mesh = glbEnvoyer(&g, m->peau);
     /* les niveaux de détail : les nœuds de MSFT_lod, du plus fin au plus simple */
     cJSON *ids = cJSON_GetObjectItem(cJSON_GetObjectItem(cJSON_GetObjectItem(glbItem(cJSON_GetObjectItem(g.doc, "nodes"), g.lodDe), "extensions"), "MSFT_lod"), "ids"), *id;
@@ -427,14 +455,17 @@ static const char *lecteurNom(const Lecteur *l, const Modele *m) { return l->ani
 
 /* le niveau de détail selon la distance à la caméra (en mètres) : LOD 1 sur la carte, LOD 2 au-delà de 14 m */
 static int lodPourDistance(float d) { return d > 14 ? 2 : 1; }
+static M4 MODELE_TETE;      /* où est la tête du dernier modèle dessiné (sa pose x l'inverse du repos) : ses accessoires la suivent (variantes.h) */
 /* niveau : 0 (combat, gros plan), 1 (carte), 2 (loin) ; s'il n'existe pas, le plus proche qui existe */
 static void dessinerModele(const Modele *m, M4 monde, const Lecteur *l, int niveau, float r, float g, float b, float alpha) {
     if (niveau > m->nlod) niveau = m->nlod;
     const Mesh *me = niveau > 0 ? &m->lod[niveau - 1] : &m->mesh;
+    MODELE_TETE = m4id();
     if (!m->peau) { dessiner(me, monde, r, g, b, alpha); return; }
     Pose p; float lignes[OS_MAX * 12];
     animPose(m, l ? l->anim : -1, l ? l->t : 0, &p);
     if (l && l->fondu < FONDU && l->avant >= 0) { Pose q, mel; animPose(m, l->avant, l->tAvant, &q); poseMelanger(m, &mel, &q, &p, l->fondu / FONDU); p = mel; }
     poseMatrices(m, &p, lignes, NULL);
+    if (m->coiffeOs >= 0) for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) MODELE_TETE.m[c * 4 + r] = lignes[m->coiffeOs * 12 + r * 4 + c];
     dessinerOs(me, monde, lignes, m->nos, r, g, b, alpha);
 }

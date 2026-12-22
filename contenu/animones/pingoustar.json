@@ -64,6 +64,7 @@
  ],
  "echelle": 1.15,
  "squelette": "oiseau",
+ "habitat": "sol",
  "modele": [
   {
    "forme": "tour",

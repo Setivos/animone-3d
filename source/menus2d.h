@@ -86,6 +86,7 @@ static void monDetail(const Mon *m, float x, float y, float w, float h) {
       for (int i = 4; i >= 0; i--, hx -= 30) heartShape(hx, y + 84, 11, i < n ? HEX(0xff6f9f) : HEX(0xe6d6e0));
       if (m->ami >= 255) text("Inséparables !", x + w - 30, y + 116, 18, HEX(0xd94f86), 2, 0, INK); }
     for (int i = 0; i < e->ntypes; i++) typeBadge(typeIdx(e->types[i]), x + 230 + i * 130, y + 112, 120);
+    if (varianteDeNum(m->variante)) { snprintf(b, sizeof b, "Variante %s", varianteDeNum(m->variante)->nom); pastille(b, x + 120, y + 226, 16, HEX(0x7a5cc8)); }
     if (m->brillant) pastille("Brillant", x + 64, y + 30, 16, SUN);
     else if (m->teinte) pastille(m->lignee[0] ? m->lignee : "Couleur rare", x + 80, y + 30, 16, HEX((unsigned)m->teinte));
     snprintf(b, sizeof b, "PV %d / %d", m->pv < 0 ? 0 : m->pv, m->pvmax); text(b, x + 230, y + 166, 24, INK, 0, 0, INK);

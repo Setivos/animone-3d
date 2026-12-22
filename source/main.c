@@ -15,12 +15,14 @@
 #include "contenu.h"
 #include "audio.h"         /* les musiques et bruitages d'Animone 2D (synthétiseur, fichiers de l'atelier) */
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
+#include "variantes.h"     /* les variantes rares : couleurs et accessoires */
 #include "jeu.h"
 #include "carte.h"
 #include "apparence.h"     /* l'apparence du héros : coiffure, vêtements, chaussures, chapeau, accessoire, couleurs */
 #include "audio3d.h"       /* la musique de chaque carte */
 #include "physique.h"
 #include "camera.h"
+#include "allures.h"       /* comment chaque squelette se déplace : l'oiseau vole, le slime rebondit, le serpent ondule */
 #include "monde.h"
 #include "effets.h"
 #include "combat.h"
@@ -57,6 +59,7 @@
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
+#include "sauvages.h"      /* les Animones sauvages qu'on voit sur les cartes : habitat, fuite, combat au contact */
 #include "multi.h"         /* jouer ensemble : rejoindre un ami, arrivées, à deux sur la même console, renfort */
 #include "tactile.h"       /* les pages du menu au doigt : leurs boutons, balayer pour tourner les pages */
 #include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
@@ -248,6 +251,7 @@ int main(int argc, char **argv) {
         if (AUTOTEST && AT.planche == 1) autotestPlanche();
         if (AUTOTEST && AT.planche == 2) autotestEffets();
         if (AUTOTEST && AT.planche == 3) autotestGeneres();
+        if (AUTOTEST && AT.planche == 8) autotestVariantes();
         if (AUTOTEST && AT.planche >= 4 && AT.planche <= 7) autotestCoiffures(AT.planche);
         debut2D();
         if (ETAT == E_TITRE || ETAT == E_CHOIX) titreDessiner2D();

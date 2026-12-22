@@ -79,6 +79,7 @@ typedef struct {
     char musique[48];          /* sa musique (musiques/<nom>.ogg de l'atelier), sinon celle du moment (audio3d.h) */
     int L, H; char sol[CARTE_MAX][CARTE_MAX + 1]; signed char niv[CARTE_MAX][CARTE_MAX];
     unsigned char bloque[CARTE_MAX][CARTE_MAX], herbe[CARTE_MAX][CARTE_MAX];
+    unsigned char cime[CARTE_MAX][CARTE_MAX];     /* le haut d'un arbre au milieu de sa case, en 5 cm au-dessus du sol (0 : pas un arbre) : les oiseaux s'y posent (sauvages.h) */
     unsigned char haut[CARTE_MAX][CARTE_MAX];     /* hauteur du décor en décimètres (la caméra s'en écarte) */
     Habitant pnj[MAX_PNJ]; int npnj;
     Passage pass[MAX_PASS]; int npass;
@@ -579,7 +580,11 @@ static int carteCharger(const char *id) {
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) {
         DECOR_ANGLE = angles[y][x];
         COL_NOTE = bloqDecor[y][x]; COL_K0 = NCOLF; COL_SOL = hauteurSol(x + .5f, y + .5f);     /* les formes notent leur empreinte (rendu.h) */
+        int v0 = cd.n;
         decorPiece(&cd, types[y][x], x, y, types);
+        if (C.haut[y][x] >= 40 && strcmp(types[y][x], "statue") && strcmp(types[y][x], "colonne")) {     /* un arbre : sa vraie hauteur, même redessiné dans l'admin */
+            float h = 0; for (int i = v0; i < cd.n; i++) { const float *d = cd.v + (size_t)i * VF; if (fabsf(d[0] - x - .5f) < .4f && fabsf(d[2] - y - .5f) < .4f) h = fmaxf(h, d[1] - COL_SOL); }
+            C.cime[y][x] = (unsigned char)clampf(h * 20, 0, 255); }
         COL_NOTE = 0;
         if (NCOLF > COL_K0) { COLDEB[y][x] = (unsigned short)COL_K0; COLNB[y][x] = (unsigned char)(NCOLF - COL_K0 > 255 ? 255 : NCOLF - COL_K0); C.bloque[y][x] = 3; }
     }

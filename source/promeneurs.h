@@ -1,9 +1,10 @@
 /* promeneurs.h — les Animones en liberté : ils se promènent dans la carte (« promeneurs » dans contenu/cartes/<id>.json),
    s'arrêtent, regardent autour d'eux et repartent. On les voit de loin (niveaux de détail), ils butent contre le décor
-   comme le joueur (physique.h). Pour l'instant on ne fait que les croiser. */
+   comme le joueur (physique.h). A devant l'un d'eux : le défier ou le caresser (promeneurParler, sauvages.h). Sur une carte à
+   rencontres, ce sont les sauvages (sauvages.h) qui s'y promènent à leur place : on les attaque en marchant dessus. */
 #define MAX_PROM 16
 static void vieRanchPromeneurs(float jx, float jz);
-typedef struct { int esp, res; float x, z, angle, pause, marche; V3 but; Lecteur l; } Promeneur;   /* res : un Animone du ranch (sa place dans la réserve + 1, vie.h) */
+typedef struct { int esp, res; float x, z, angle, pause, marche; V3 but; Lecteur l; Allure al; } Promeneur;   /* res : un Animone du ranch (sa place dans la réserve + 1, vie.h) */
 static Promeneur PROM[MAX_PROM]; static int NPROM;
 
 static int promCaseLibre(int x, int z) { return x > 0 && z > 0 && x < C.L - 1 && z < C.H - 1 && !caseMur(x, z, 0) && !C.herbe[z][x]; }
@@ -18,12 +19,12 @@ static V3 promBut(float x, float z) {
 }
 /* à l'arrivée sur une carte : chaque promeneur sur une case libre au hasard, loin du joueur */
 static void promeneursPlacer(float jx, float jz) {
-    NPROM = 0;
-    for (int i = 0; i < C.nprom && NPROM < MAX_PROM; i++) {
+    NPROM = 0; int sauvages = 0; for (int i = 0; i < C.nrenc; i++) if (C.renc[i].moment != RM_PECHE) sauvages = 1;      /* (un village où l'on ne fait que pêcher garde ses promeneurs) */
+    for (int i = 0; i < C.nprom && !(sauvages && sauvagesActifs()) && NPROM < MAX_PROM; i++) {
         for (int essai = 0; essai < 200; essai++) {
             int x = 1 + rand() % (C.L - 2), z = 1 + rand() % (C.H - 2);
             if (!promCaseLibre(x, z) || fabsf(x + .5f - jx) + fabsf(z + .5f - jz) < 3) continue;
-            Promeneur *p = &PROM[NPROM++];
+            Promeneur *p = &PROM[NPROM++]; memset(p, 0, sizeof *p);
             p->esp = C.prom[i]; p->res = 0; p->x = x + .5f; p->z = z + .5f; p->angle = hasard() * 2 * PI;
             p->pause = hasard() * 2; p->but = v3(p->x, 0, p->z); p->marche = 0; p->l = lecteurNeuf();
             break;
@@ -50,7 +51,7 @@ static void promeneursMaj(float dt) {
             if (jd < 0.6f && jd > 1e-3f) { p->x = M.x + jx / jd * 0.6f; p->z = M.z + jz / jd * 0.6f; }
             marche = 1; p->marche += dt * 10;
         }
-        lecteurJouer(&p->l, mo, marche ? "marche" : "attente");
+        lecteurJouer(&p->l, mo, allureMaj(&p->al, &ESP[p->esp], marche ? 1.1f : 0, p->angle, dt));
         lecteurAvancer(&p->l, dt);
     }
 }
@@ -60,7 +61,7 @@ static void promeneursDessiner(void) {
         float k = 0.62f * e->echelle, y = hauteurSol(p->x, p->z);
         if (!boiteVisible(v3(p->x - .5f, y, p->z - .5f), v3(p->x + .5f, y + 1.2f * k + .2f, p->z + .5f))) continue;
         V3 s = v3(p->x, y, p->z);
-        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(p->angle), m4echelle(v3(k, k, k)))), &p->l, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
+        dessinerEspece(e, m4mul(m4trans(s), m4mul(m4rotY(p->angle), m4mul(allureMatrice(&p->al, e, NULL), m4echelle(v3(k, k, k))))), &p->l, lodPourDistance(vlen(vsub(s, CAM))), 1, 1, 1, 1);
         dessinerOmbre(s, 0.28f);
     }
 }

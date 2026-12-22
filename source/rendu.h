@@ -36,14 +36,14 @@ static const char *FS3D =
 #define OS_MAX 32
 static const char *VS3D_OS =
     "attribute vec3 aP; attribute vec3 aN; attribute vec4 aC; attribute vec4 aJ; attribute vec4 aW; attribute vec3 aU;\n"
-    "uniform mat4 uVP; uniform mat4 uM; uniform vec4 uOs[96];\n"
+    "uniform mat4 uVP; uniform mat4 uM; uniform vec4 uOs[96]; uniform mat3 uCouleur;\n"
     "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU;\n"
     "mat4 os(float j){ int i = int(j + 0.5) * 3; vec4 a = uOs[i]; vec4 b = uOs[i+1]; vec4 c = uOs[i+2];\n"
     "  return mat4(a.x,b.x,c.x,0.0, a.y,b.y,c.y,0.0, a.z,b.z,c.z,0.0, a.w,b.w,c.w,1.0); }\n"
     "void main(){ float t = aW.x + aW.y + aW.z + aW.w;\n"
     "  mat4 k = t < 0.01 ? mat4(1.0) : (aW.x*os(aJ.x) + aW.y*os(aJ.y) + aW.z*os(aJ.z) + aW.w*os(aJ.w)) / t;\n"
     "  vec4 w = uM * k * vec4(aP,1.0);\n"
-    "  vW = w.xyz; vN = normalize(mat3(uM) * mat3(k) * aN); vC = aC; vU = aU; gl_Position = uVP * w; }\n";
+    "  vW = w.xyz; vN = normalize(mat3(uM) * mat3(k) * aN); vC = vec4(max(uCouleur * aC.rgb, 0.0), aC.a); vU = aU; gl_Position = uVP * w; }\n";
 static const char *VS2D =
     "attribute vec2 aP; attribute vec2 aT; attribute vec4 aC; uniform mat4 uP;\n"
     "varying vec2 vT; varying vec4 vC;\n"
@@ -57,7 +57,7 @@ static GLuint TEX_MODELES;   /* l'atlas des textures des modèles (textures.h) :
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
 typedef struct { int appels, triangles, blocs, blocsVus, panneaux; } Stats;
 static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
-typedef struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC; } Uniformes3D;
+typedef struct { GLint vp, m, temps, vague, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur; } Uniformes3D;
 static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
 static GLint U2proj;
 
@@ -377,6 +377,12 @@ static void dessinerOs(const Mesh *m, M4 modele, const float *os, int nos, float
     glUseProgram(P3);
 }
 
+/* les couleurs des prochains modèles à squelette (variantes.h) : une matrice 3 x 3 ; NULL = inchangées */
+static void couleurMatrice(const float *m) {
+    static const float ID[9] = {1, 0, 0, 0, 1, 0, 0, 0, 1};
+    glUseProgram(P3OS); glUniformMatrix3fv(U3OS.couleur, 1, GL_FALSE, m ? m : ID); glUseProgram(P3);
+}
+
 /* l'ombre ronde sous les personnages et les Animones */
 static Mesh OMBRE;
 static void dessinerOmbre(V3 p, float r) {
@@ -397,6 +403,7 @@ static void renduInit(void) {
         glUseProgram(p); glUniform1i(U("uAtlas"), 0);
 #undef U
     }
+    U3OS.couleur = glGetUniformLocation(P3OS, "uCouleur"); couleurMatrice(NULL);
     U2proj = glGetUniformLocation(P2, "uP");
     Constr c = {0};
     for (int i = 0; i < 20; i++) {

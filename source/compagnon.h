@@ -83,12 +83,15 @@ static const char *compagnonAnim(void) {
     if (CP.etat == CP_MONTRE) return CP.cible ? "saut-de-joie" : "attente";
     return "marche";
 }
-/* le dessin : un « ! » au-dessus de lui quand il a trouvé quelque chose */
-static void compagnonDessiner3D(void) {
-    if (CP.etat != CP_MONTRE || !CP.cible) return;
+/* un « ! » qui sautille au-dessus de p (aussi pour un sauvage qui nous voit : sauvages.h) */
+static void exclamation(V3 p) {
     static Mesh EXCL; if (!EXCL.n) { Constr c = {0};
         cBoite(&c, transfo(v3(0, .2f, 0), v3(0, 0, 0), v3(.05f, .16f, .05f)), couleurHex("#ffd23f"), .5f);
         cBoite(&c, transfo(v3(0, -.05f, 0), v3(0, 0, 0), v3(.05f, .05f, .05f)), couleurHex("#ffd23f"), .5f); EXCL = envoyer(&c); }
     float s = 1 + .1f * sinf(TEMPS * 8);
-    dessinerM(&EXCL, m4mul(m4trans(vadd(M.suiv, v3(0, 1.4f + .1f * sinf(TEMPS * 5), 0))), m4mul(m4rotY(M.camAngle), m4echelle(v3(s, s, s)))));
+    dessinerM(&EXCL, m4mul(m4trans(vadd(p, v3(0, .1f * sinf(TEMPS * 5), 0))), m4mul(m4rotY(M.camAngle), m4echelle(v3(s, s, s)))));
+}
+/* le dessin : un « ! » au-dessus de lui quand il a trouvé quelque chose */
+static void compagnonDessiner3D(void) {
+    if (CP.etat == CP_MONTRE && CP.cible) exclamation(vadd(M.suiv, v3(0, 1.4f, 0)));
 }
