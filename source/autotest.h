@@ -112,6 +112,10 @@ static void autotestCoiffures(int sorte) {
                 for (int i = 0; i < APN; i++) if (APP[i].partie == k && v-- == 0) snprintf(l.piece[k], 24, "%s", APP[i].id);
                 l.coul[k] = APC[k][(g * 3 + k) % APNC[k]]; }
             persoConstruire(&l, &ATC.m[ATC.n++]); }
+        else if (sorte == 8) for (int s = 0; s < NSAISON && ATC.n < 40; s++) for (int g = 0; g < 2; g++) {      /* les tenues de saison : deux par saison (les premières pièces, puis les dernières) */
+            Look l; lookLire(&l, apModele((s * 2 + g) % (apModeles() ? apModeles() : 1), "look")); strcpy(l.piece[AP_CHAPEAU], "-"); strcpy(l.piece[AP_ACCESSOIRE], "-"); int mis[AP_N] = {0};
+            for (int q = 0; q < APN; q++) { int i = g ? APN - 1 - q : q; if (APP[i].saison == s && !mis[APP[i].partie]) { mis[APP[i].partie] = 1; tenueMettre(&l, i); } }
+            persoConstruire(&l, &ATC.m[ATC.n++]); }
         else for (int i = 0; i < APN && ATC.n < 40; i++) {
             Look l; memset(&l, 0, sizeof l);
             if (APP[i].partie != (sorte == 4 ? AP_CHEVEUX : AP_BARBE)) continue;
@@ -125,7 +129,7 @@ static void autotestCoiffures(int sorte) {
     Ambiance a = C.amb; a.brumeProche = 100; a.brumeLoin = 200; a.nuit = 0;
     glClearColor(0.93f, 0.9f, 0.84f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     int parRang = ATC.n > 10 ? (ATC.n + 1) / 2 : ATC.n;
-    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : ATC.sorte == 6 ? .65f : .8f;     /* toute la rangée dans l'image */
+    float d = (parRang * .78f + .3f) / 1.1f, h = parRang < ATC.n ? 1.45f : ATC.sorte == 6 || ATC.sorte == 8 ? .65f : .8f;     /* toute la rangée dans l'image */
     V3 oeil = v3(0, h + .3f, d), cible = v3(0, h, 0);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(40 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
     for (int i = 0; i < ATC.n; i++) {
@@ -598,7 +602,7 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(OPT.mus == 4, "au doigt : les options : « < » baisse la musique"); capture("98k-tactile-options"); atlSuite(); } break;
     case 69: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = 0; optionsAppliquer(); attBalaye(1); }
         else if (AT.t > .25f) { verifier(UI_GRAND == 0, "au doigt : la taille « Normale » de l'interface reste quand on touche l'écran"); atlSuite(); } break;
-    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX - 1; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
+    case 70: if (!ATL.k) { ATL.k = 1; AT.t = 0; OPT.grand = -1; UI_GRAND = 1; GRAND_OPT = -1; grOuvrir(); MN.sel = 2 * AP_CHEVEUX; ATL.k2 = lookPiece(&P.look, AP_CHEVEUX); attBouton(PB_D); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) != ATL.k2, "au doigt : Mon apparence : « > » change la coiffure"); capture("98l-tactile-apparence"); atlSuite(); } break;
     case 71: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) == ATL.k2, "au doigt : Mon apparence : « < » revient"); atlSuite(); } break;
@@ -622,6 +626,12 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(MG.etat == MJE_JEU, "au doigt : un mini-jeu commence"); capture("98r-tactile-minijeu"); atlSuite(); } break;
     case 81: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(vx(MJ_QX + 80), vy(104)); }
         else if (AT.t > .25f) { verifier(MG.etat != MJE_JEU, "au doigt : le bouton « Quitter » d'un mini-jeu"); atlSuite(); } break;
+    case 82: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); apCharger(); P.argent = 9000; for (int s = 0; s < NSAISON; s++) snprintf(SAISON[s].etat, sizeof SAISON[s].etat, "%s", s ? "fermee" : "ouverte"); menuOuvrir(); MN.marchand = NULL; tenuesOuvrir(); attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_TENUES && TEN.n && tenueAMoi(0) && P.argent < 9000, "au doigt : les tenues de saison : le bouton « Acheter »"); capture("98s-tactile-tenues"); atlSuite(); } break;
+    case 83: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(tenuePortee(0), "au doigt : le bouton « La mettre »"); atlSuite(); } break;
+    case 84: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
+        else if (AT.t > .25f) { verifier(TEN.dos, "au doigt : le bouton « De dos »"); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -2722,6 +2732,64 @@ static int autotestMaj(float dt) {
         if (AT.t > .5f && AT.t - dt <= .5f) capture("85e-decu");
         if (AT.t < .6f) break;
         verifier(h->pm.geste == GST_DECU, "battu, il baisse la tête"); M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.noeud = NULL; ATH.phase = 0; suivante(); break; }
+    case 86: { /* les tenues de saison (idée choisie par steve, 2026-12-22) : en vente entre leurs dates, dans chaque boutique (tenues.h) */
+        static Partie garde; static char date[24];
+        #define DATE(d) setenv("ANIMONE_DATE", d, 1)
+        if (ATH.phase == 0) {
+            garde = P; const char *e = getenv("ANIMONE_DATE"); snprintf(date, sizeof date, "%s", e ? e : ""); M.nlignes = 0; M.infoT = 0; apCharger();
+            int noel = -1, ete = -1, nb[SAISON_MAX] = {0}, bonnes = 1;
+            for (int s = 0; s < NSAISON; s++) { if (!strcmp(SAISON[s].id, "noel")) noel = s; if (!strcmp(SAISON[s].id, "ete")) ete = s; }
+            for (int i = 0; i < APN; i++) if (APP[i].saison >= 0) { nb[APP[i].saison]++; if (!APP[i].verrou || APP[i].prix <= 0 || !APP[i].conseil) bonnes = 0; }
+            verifier(NSAISON >= 4 && noel >= 0 && ete >= 0 && nb[noel] >= 6 && nb[ete] >= 6 && bonnes, "quatre saisons, leurs pièces ont un prix et une couleur conseillée");
+            int manteau = apIdx("manteau-noel"), bouee = apIdx("bouee-canard"); char c[200]; oterDrap("tenue:manteau-noel");
+            DATE("2027-01-06"); int janv = apEnVente(manteau); DATE("2027-01-07"); int apres = apEnVente(manteau); DATE("2026-12-01"); int debut = apEnVente(manteau); DATE("2027-07-14"); int juil = apEnVente(manteau), b14 = apEnVente(bouee);
+            verifier(janv && debut && !apres && !juil && b14, "le manteau est en vente du 1er décembre au 6 janvier, la bouée en été");
+            grCommentAvoir(manteau, c, sizeof c); verifier(strstr(c, "en vente du 1er décembre au 6 janvier") != NULL, "Mon apparence dit quand la tenue revient");
+            P.argent = 5000; grAcheter(manteau); verifier(P.argent == 5000 && !apLibre(manteau), "hors saison, elle ne s'achète pas"); MN.msgT = 0;
+            snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "ouverte"); int force = apEnVente(manteau); snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "fermee"); DATE("2026-12-24"); int ferme = apEnVente(manteau); snprintf(SAISON[noel].etat, sizeof SAISON[noel].etat, "auto");
+            verifier(force && !ferme, "l'admin peut ouvrir ou fermer une saison à la main");
+            /* l'annonce, une fois par saison (décembre et janvier : la même) */
+            tenuesForce = 1; oterDrap("mode:noel:2026"); int a1 = tenuesAnnoncer(), a2 = tenuesAnnoncer(); DATE("2027-01-02"); int a3 = tenuesAnnoncer(); tenuesForce = 0; M.infoT = 0;
+            verifier(a1 && !a2 && !a3 && aDrap("mode:noel:2026"), "la saison est annoncée une seule fois");
+            /* la boutique : la ligne « Tenues » en deuxième, puis plus rien hors saison */
+            mondeEntrer("boutique", 1.5f, 1.5f); Habitant *h = atHabitant("Marchand Pistache"); verifier(h != NULL, "le Marchand Pistache"); if (!h) { P = garde; suivante(); break; }
+            DATE("2027-02-20"); boutiqueOuvrir(h); int n0 = h->nvend, la = 0; for (int k = 0; k < h->nvend; k++) la |= !strcmp(h->vend[k], TENUES_LIGNE);
+            DATE("2026-12-24"); boutiqueOuvrir(h); boutiqueOuvrir(h); verifier(!la && h->nvend == n0 + 1 && !strcmp(h->vend[1], TENUES_LIGNE), "la boutique a une ligne « Tenues » pendant la saison, une seule");
+            MN.sel = 1; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .3f) { capture("86a-boutique-noel"); ATH.phase = 15; AT.t = 0; break; }
+        if (ATH.phase == 15 && AT.t > .1f) { IN.a = 1; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .3f) {
+            verifier(MN.page == PG_TENUES && TEN.n >= 7, "A ouvre les tenues de Noël");
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] == apIdx("manteau-noel")) MN.sel = k;
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .5f) { capture("86b-tenues-noel"); ATH.phase = 16; AT.t = 0; break; }
+        if (ATH.phase == 16 && AT.t > .1f) { P.argent = 100; IN.a = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4 && AT.t > .1f) { int m = apIdx("manteau-noel");
+            verifier(P.argent == 100 && !apLibre(m), "pas assez de pièces : rien n'est acheté"); P.argent = 20000; ATH.argent = P.argent; IN.a = 1; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .1f) { int m = apIdx("manteau-noel");
+            verifier(apLibre(m) && P.argent == ATH.argent - grPrix(m) && lookPiece(&P.look, AP_HAUT) != m, "le manteau rejoint la garde-robe"); IN.a = 1; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6 && AT.t > .1f) { verifier(lookPiece(&P.look, AP_HAUT) == apIdx("manteau-noel") && lookCoul(&P.look, AP_HAUT) == APP[apIdx("manteau-noel")].conseil, "A encore : le héros le met, en rouge");
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
+            MN.msgT = 0; ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .5f) { capture("86c-toute-la-tenue"); ATH.phase = 17; AT.t = 0; break; }
+        if (ATH.phase == 17 && AT.t > .1f) { int s = TEN.saison[MN.sel], t = 0; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) t += grPrix(i);
+            ATH.argent = P.argent - t * (100 - SAISON[s].remise) / 100; IN.a = 1; ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .1f) { int tout = 1, s = TEN.saison[MN.sel]; for (int i = 0; i < APN; i++) if (APP[i].saison == s && !apLibre(i)) tout = 0;
+            verifier(tout && P.argent == ATH.argent, "toute la tenue : ce qui manquait, avec la remise"); IN.a = 1; ATH.phase = 9; AT.t = 0; break; }
+        if (ATH.phase == 9 && AT.t > .1f) {
+            verifier(lookPiece(&P.look, AP_CHAPEAU) == apIdx("bonnet-pere-noel") && lookPiece(&P.look, AP_ACCESSOIRE) == apIdx("hotte-cadeaux"), "toute la tenue est portée"); IN.b = 1; ATH.phase = 10; AT.t = 0; break; }
+        if (ATH.phase == 10 && AT.t > .1f) { verifier(MN.page == PG_BOUTIQUE && MN.sel == 1, "B : retour à la boutique"); MN.page = PG_AUCUNE; DATE("2027-07-14");
+            verifier(apLibre(apIdx("manteau-noel")), "en été, le manteau acheté reste dans la garde-robe"); M.nlignes = 0; MN.msgT = 0; MN.marchand = NULL; tenuesOuvrir();
+            for (int k = 0; k < TEN.n; k++) if (TEN.piece[k] < 0) MN.sel = k;
+            ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .5f) { capture("86d-tenues-ete"); ATH.phase = 12; break; }
+        if (ATH.phase == 12) { MN.page = PG_AUCUNE; AT.planche = 8; ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .3f) { capture("86e-saisons"); ATH.phase = 14; break; }
+        if (ATH.phase == 14) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
+            if (date[0]) DATE(date); else unsetenv("ANIMONE_DATE");
+            P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        #undef DATE
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

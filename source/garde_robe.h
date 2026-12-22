@@ -52,10 +52,14 @@ static void grHasard(void) {
         if (APNC[k]) P.look.coul[k] = k == AP_BARBE ? 0 : APC[k][rand() % APNC[k]];      /* (la barbe : la couleur des cheveux) */
     }
 }
+/* le prix du jour (la remise du calendrier compte aussi, comme dans les boutiques) */
+static int grPrix(int i) { int p = APP[i].prix, r = calRemise(); if (p > 0 && r > 0) { p = p * (100 - r) / 100; if (p < 1) p = 1; } return p; }
 /* comment l'avoir : « 600 pièces », « médaille Cordon bleu », « machine à coudre » */
 static void grCommentAvoir(int i, char *b, size_t n) {
     size_t o = 0; b[0] = 0;
-    if (APP[i].prix > 0) o += (size_t)snprintf(b + o, n - o, "%d pièces (A : l'acheter)", APP[i].prix);
+    if (apEnVente(i)) o += (size_t)snprintf(b + o, n - o, "%d pièces (A : l'acheter)", grPrix(i));
+    else if (APP[i].prix > 0) { char q[80]; apSaisonDates(APP[i].saison, q, sizeof q); size_t l = strlen(q); if (l) q[l - 1] = 0;      /* une tenue de saison (tenues.h), hors de ses dates */
+        o += (size_t)snprintf(b + o, n - o, "tenue de saison (%s)%s%s", SAISON[APP[i].saison].nom, q[0] ? ", e" : ", pas en vente en ce moment", q[0] ? q + 1 : ""); }
     succesCharger(); recettesCharger();
     for (int s = 0; s < nsu && o < n; s++) if (!strcmp(SU[s].id, APP[i].succes) || (SU[s].tenue[0] && apTenueTrouver(SU[s].tenue) == i)) {
         o += (size_t)snprintf(b + o, n - o, "%smédaille « %s »", o ? ", ou la " : "la ", SU[s].nom); break; }
@@ -65,9 +69,10 @@ static void grCommentAvoir(int i, char *b, size_t n) {
 }
 static void grAcheter(int i) {
     char d[48]; snprintf(d, sizeof d, "tenue:%s", APP[i].id);
-    if (APP[i].prix <= 0) { char c[200]; grCommentAvoir(i, c, sizeof c); snprintf(MN.msg, sizeof MN.msg, "%s : %s.", APP[i].nom, c); MN.msgT = 3; return; }
-    if (P.argent < APP[i].prix) { snprintf(MN.msg, sizeof MN.msg, "Il faut %d pièces pour %s.", APP[i].prix, APP[i].nom); MN.msgT = 2.5f; return; }
-    P.argent -= APP[i].prix; poserDrap(d); GR.avant = P.look;
+    if (!apEnVente(i)) { char c[200]; grCommentAvoir(i, c, sizeof c); snprintf(MN.msg, sizeof MN.msg, "%s : %s.", APP[i].nom, c); MN.msgT = 3; return; }
+    int prix = grPrix(i);
+    if (P.argent < prix) { snprintf(MN.msg, sizeof MN.msg, "Il faut %d pièces pour %s.", prix, APP[i].nom); MN.msgT = 2.5f; return; }
+    P.argent -= prix; poserDrap(d); GR.avant = P.look;
     snprintf(MN.msg, sizeof MN.msg, "%s rejoint ta garde-robe !", APP[i].nom); MN.msgT = 2.5f;
     P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder();
 }
@@ -97,8 +102,8 @@ static const char *grCoulNom(int k) {
     static const char *N[AP_N] = {"Couleur de peau", "Couleur de la bouche", "Couleur des yeux", "Couleur du nez", "Couleur des joues", "Couleur des cheveux", "Couleur de la barbe", "Couleur du haut", "Couleur du bas", "Couleur des chaussures", "Couleur du chapeau", "Couleur de l'accessoire"};
     return N[k];
 }
-/* le héros en 3D dans le panneau de droite (x, y, w, h : sur la toile) */
-static void grApercu(float x, float y, float w, float h) {
+/* un personnage en 3D dans le panneau de droite (x, y, w, h : sur la toile) */
+static void grApercuDe(const PersoM *m, float angle, float x, float y, float w, float h) {
     fin2D();                                           /* ce qui est déjà dessiné en 2D passe d'abord */
     int vx = (int)SXv(x), vy = (int)SYv(y), vw = (int)(w * K2), vh = (int)(h * K2);
     if (vw < 8 || vh < 8) return;
@@ -108,9 +113,10 @@ static void grApercu(float x, float y, float w, float h) {
     a.soleil = v3(.4f, .8f, .6f); a.soleilC = v3(1, .97f, .9f); a.ciel = v3(.75f, .82f, .9f); a.sol = v3(.55f, .5f, .45f);
     V3 cible = v3(0, .78f, 0), oeil = v3(0, 1.2f, 3.35f);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(34 * PI / 180, (float)vw / vh, 0.1f, 50), oeil, &a);
-    joueurMaillage(); dessinerPersoM(&JOUEUR, v3(0, 0, 0), sinf(TEMPS * .6f) * .7f + (GR.dos ? PI : 0), 0, TEMPS);
+    if (m) dessinerPersoM(m, v3(0, 0, 0), angle, 0, TEMPS);
     glDisable(GL_SCISSOR_TEST); glViewport(0, 0, ECR_L, ECR_H);
 }
+static void grApercu(float x, float y, float w, float h) { joueurMaillage(); grApercuDe(&JOUEUR, sinf(TEMPS * .6f) * .7f + (GR.dos ? PI : 0), x, y, w, h); }
 static void grPageDessiner(void) {
     apCharger();
     cadre("Mon apparence");
