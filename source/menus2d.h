@@ -314,7 +314,7 @@ static void dexDessiner(void) {
     float dx = 40 + DEX_COLS * 150 + 10, dw = W - dx - 40; panel(dx, 100, dw, DH - 144, 24);
     int i = MN.sel; if (i < 0 || i >= NESP) return;
     Espece *e = &ESP[i]; int vu = P.vus[i] || P.attrapes[i], pr = P.attrapes[i] != 0;
-    if (vu) { drawEsp(i, dx + dw / 2, 330, 220, 0, 1, pr ? HEX(0xffffff) : HEX(0x5a4a66)); text(e->nom, dx + dw / 2, 366, 36, INK, 1, 0, INK);
+    if (vu) { if (!dexApercu(i, dx + 16, 112, dw - 32, 226, !pr)) drawEsp(i, dx + dw / 2, 330, 220, 0, 1, pr ? HEX(0xffffff) : HEX(0x5a4a66)); text(e->nom, dx + dw / 2, 366, 36, INK, 1, 0, INK);
         float bx = dx + dw / 2 - (e->ntypes * 130 - 10) / 2.f; for (int t = 0; t < e->ntypes; t++) typeBadge(typeIdx(e->types[t]), bx + t * 130, 394, 120);
         if (pr) { wrapText(e->desc, dx + 28, 450, dw - 56, 21, DOUX2, 27, -1, 1);
             int ne = -1; for (int k = 0; k < NESP; k++) if (e->evoVers[0] && !strcmp(ESP[k].id, e->evoVers)) ne = k;
@@ -325,7 +325,7 @@ static void dexDessiner(void) {
             if (b[0]) text(b, dx + dw / 2, DH - 72 - panBas(), 20, DOUX, 1, 0, INK); }
         else wrapText("Tu l'as aperçu, mais il n'est pas encore ton ami.", dx + 28, 450, dw - 56, 23, DOUX2, 30, -1, 1); }
     else { text("?", dx + dw / 2, 240, 120, HEX(0xcbbfd3), 1, 0, INK); text("Animone inconnu", dx + dw / 2, 366, 30, INK, 1, 0, INK); }
-    aide("Flèches : choisir    L / R : page    B : retour");
+    aide("Flèches : choisir    A : voir en 3D    L / R : page    B : retour");
 }
 
 /* ---------------------------------------------------------------- les badges (une case par badge, en couleur quand on l'a) */

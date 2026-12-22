@@ -21,7 +21,7 @@ static struct {
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
        PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED, PG_AVENTURES, PG_MARCHE, PG_TRESOR, PG_RELACHER,     /* la vie au village (vie.h) */
-       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS, PG_BADGES, PG_APPARENCE };   /* PG_APPARENCE : Mon apparence (garde_robe.h) */   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
+       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS, PG_BADGES, PG_APPARENCE, PG_APERCU, PG_FLUIDITE };   /* PG_APERCU : l'Animone en 3D (apercu3d.h) ; PG_FLUIDITE : fluidite.h */   /* PG_APPARENCE : Mon apparence (garde_robe.h) */   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -41,6 +41,7 @@ static void rochersCharger(void); static void scenesCarte(void);
 static void enligneMaj(float dt); static void enligneDessiner3D(void); static void enligneDessiner2D(void);   /* en_ligne.h */
 static int enligneInteraction(float dt); static int enligneParler(void); static void enligneInteractionDessiner(void);
 static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
+static void apercuEntrees(void);   /* apercu3d.h */
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
 static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
@@ -233,6 +234,7 @@ static void mondeMaj(float dt) {
     if (M.banniere > 0) M.banniere -= dt;
     if (M.infoT > 0) M.infoT -= dt;
     if (OPT.inverser) IN.cam = -IN.cam;
+    if (MN.page == PG_APERCU) apercuEntrees();      /* l'Animopédia en 3D : tourner et zoomer l'Animone, pas la caméra (apercu3d.h) */
     zoomBoutons();                   /* zoomer, dézoomer : seulement en se promenant (pas dans un menu, un dialogue, un mini-jeu…) */
     cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
     if (voyageMaj(dt)) return;       /* en bateau ou en train (voyage.h) */

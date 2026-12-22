@@ -139,9 +139,13 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Retour"};
-#define NOPT 22
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Retour"};
+#define NOPT 23
 #define OPT_NGPLUS 20
+#define OPT_FLUIDITE 21
+static int fluiditeLignes(void); static void fluiditeMaj(float dt, int retour); static void fluiditeDessiner(void);   /* fluidite.h */
+static void apercuOuvrir(int i); static int apercuNbAnims(void); static void apercuPageMaj(float dt, int retour); static void apercuPageDessiner(void);   /* apercu3d.h */
+static int dexApercu(int i, float x, float y, float w, float h, int silhouette); static int dexVu(int i);
 static int ngPossible(void); static void ngProposer(void);   /* progression.h */
 #define OPT_VOYAGE 19
 #define OPT_GUIDE 15
@@ -206,6 +210,8 @@ static int pageLignes(void) {
     case PG_TOUCHES: return ACT_N + 1;
     case PG_NAS: return 1;
     case PG_APPARENCE: return grLignes();
+    case PG_APERCU: return apercuNbAnims();
+    case PG_FLUIDITE: return fluiditeLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
     default: return vieLignes();
     }
@@ -376,8 +382,11 @@ static void menusMaj(float dt) {
         }
         return;
     case PG_DEX:
-        if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_DEX); }
+        if (retour) { pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_DEX); return; }
+        if (IN.a) { if (dexVu(MN.sel)) apercuOuvrir(MN.sel); else { snprintf(MN.msg, sizeof MN.msg, "Tu ne l'as pas encore rencontré."); MN.msgT = 2; } }      /* en grand, en 3D */
         return;
+    case PG_APERCU: apercuPageMaj(dt, retour); return;
+    case PG_FLUIDITE: fluiditeMaj(dt, retour); return;
     case PG_OPTIONS: {
         if (retour) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); return; }
         int change = IN.a || IN.gauche || IN.droite, sens = IN.gauche ? -1 : 1;
@@ -405,6 +414,7 @@ static void menusMaj(float dt) {
         case 18: if (IN.a) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); optionsSauver(); MN.page = PG_AUCUNE; titreEntrer(); } return;
         case OPT_VOYAGE: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         case OPT_NGPLUS: if (IN.a) { optionsSauver(); MN.page = PG_AUCUNE; ngProposer(); } return;   /* comme les options d'Animone 2D */
+        case OPT_FLUIDITE: if (IN.a) pageOuvrir(PG_FLUIDITE); return;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
         }
         optionsAppliquer(); optionsSauver();
@@ -495,7 +505,7 @@ static void menusDessiner(void) {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         char vMus[8], vFx[8], vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
@@ -507,7 +517,8 @@ static void menusDessiner(void) {
             "La manette (ou le téléphone) vibre aux coups forts, aux captures, aux niveaux gagnés.", "La force des vibrations.",
             "Rapides : tout le combat va deux fois plus vite.", "Adoucit les bords des formes en 3D (surtout sur la télé). 4x : le plus lisse ; 2x ou Non : plus rapide. Change au prochain lancement du jeu.", "Grande : les menus et les textes sont plus gros (comme sur téléphone).", "Au doigt : gaucher met le bâton à droite et le bouton A à gauche.",
             "Comment jouer : tout ce qu'il faut savoir, chapitre par chapitre.", "Choisir le bouton de chaque action (valider, retour, menu, courir…).", "L'adresse du serveur d'Animone 3D sur le NAS (par défaut http://192.168.1.169:8886). Vide : l'adresse par défaut.", "Sauvegarde la partie, puis revient à l'écran titre.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.",
-            "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.", ""};
+            "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.",
+            "Mesure tous les modèles 3D sur cet appareil et liste ceux qui sont trop lourds.", ""};
         texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
@@ -531,6 +542,8 @@ static void menusDessiner(void) {
     case PG_TOUCHES: touchesPageDessiner(); break;
     case PG_NAS: nasPageDessiner(); break;
     case PG_APPARENCE: grPageDessiner(); break;
+    case PG_APERCU: apercuPageDessiner(); break;
+    case PG_FLUIDITE: fluiditeDessiner(); break;
     case PG_VOYAGE: {
         cadre("Voyage rapide");
         int n = nbVoyages();
