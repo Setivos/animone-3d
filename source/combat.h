@@ -938,6 +938,7 @@ static void combatDessiner3D(void) {
         float k = 1 - (B.attPuis >= 90 ? .55f : B.attPuis >= 60 ? .44f : .36f) * gPas(au, 0, .22f) * (1 - gPas(au, .78f, 1));
         a.ciel = vmul(a.ciel, k); a.cielHaut = vmul(a.cielHaut, k); a.soleilC = vmul(a.soleilC, k); a.sol = vmul(a.sol, k); a.brume = vmul(a.brume, k);
     }
+    if (!C.interieur) eclairagePreparer(v3(0, 0, 0), a.soleil, 1);      /* les ombres des combattants et de l'arène */
     ciel(a.cielHaut, a.ciel); etoiles(nuitFacteur());
     V3 moi = bPos(0), lui = bPos(1);
     float sw = sinf(B.t * 0.35f) * 0.6f, intro = clampf(1 - B.intro / 1.2f, 0, 1);

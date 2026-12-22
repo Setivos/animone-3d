@@ -112,7 +112,7 @@ function pageAdmin(p) {
 }
 PAGES.modeles = pageAdmin('modeles');
 PAGES.publier = pageAdmin('publier');
-for (const p of ['etat', 'consoles', 'temps', 'studio', 'contenu', 'maj', 'journal', 'reglages']) PAGES['nas-' + p] = pageAdmin(p);
+for (const p of ['etat', 'consoles', 'temps', 'lumieres', 'studio', 'contenu', 'maj', 'journal', 'reglages']) PAGES['nas-' + p] = pageAdmin(p);
 /* le bouton « Publier » de l'en-tête : combien de changements attendent les joueurs */
 async function publierMaj() {
   try { const r = await api('publication_nb'); const b = $('publier_bouton');

@@ -319,11 +319,17 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `source/allures.h` : le déplacement du corps par squelette (vol, bonds, ondulation), pour celui qui suit, les promeneurs et les sauvages ; celui qui suit : `suiveurVisible` (aussi à dos de monture et sur l'eau).
 - Variantes rares (steve, 2026-12-22) : `contenu/variantes_rares.json`, `source/variantes.h`, `Mon.variante` (« va » en JSON et dans la présence) ; couleurs = `uCouleur` du shader à squelette, accessoire posé sur
   `Modele.coiffe` (modele.h). **Dessiner un Animone qui appartient à quelqu'un avec `dessinerMon`** (jeu.h), pas `dessinerEspece`.
+- Ombres et lumières (steve, 2026-12-22, idées 3 et 4 ; style cosy et chibi) : `source/eclairage.h` (inclus par carte.h), réglages `contenu/eclairage.json` (`EC`), page « Ombres et lumières »
+  (`serveur/lumieres3d.js`, admin et atelier ; **mêmes calculs que le jeu** : `soleilDirection`, `allumeHeure`, `lumNoter`, FS3D : garder pareils), « eclairage » d'une carte (%), habitant « Lumière ».
+  Ombres : `ombresPreparer` (carte du décor gardée tant que `EG.cle` ne change pas ; ce qui bouge est retenu par `ombreNoter` dans `dessiner` / `dessinerOs` et redessiné vu du soleil à l'image suivante).
+  Un maillage refait sur place (façade) doit faire `EG.refaits++`. Lumières : pendant `lumDebut` … `lumFin`, le hook `LUMN` des formes de base note tout « lum » >= 0,5 (`LUMI`) et renvoie un « lumineux » **négatif** =
+  s'allume le soir (−seuil, lu par FS3D) ; toute nouvelle façon de construire une forme lumineuse passe par `LUMN`. Meubles posés : `meubleLumiere` (maison.h, `LUMP`). `eclairagePreparer` avant `ciel` / `scene3D`,
+  `halosDessiner` après. Options `OPT_OMBRES` / `OPT_LUMIERES`. Étape 94 du scénario.
 - Décor de saison (steve, 2026-12-22) : `contenu/saisons3d.json` (liste par priorité : chaque morceau — sol, neige, feuillage, parterre, guirlandes, particules — vient de la première saison
   ouverte qui le donne) et `source/saisons3d.h` (inclus par carte.h après decors.h) : tout se fait sur les triangles déjà construits, à la lecture de la carte (`saisonDecor`, `saisonBatiment`,
   `saisonTerrain`), aucun modèle n'est changé. `saisonNeigeAu(x, y)` = il y a de la neige sur la case. Fiche d'un bâtiment : `"guirlande": [x1, y, z1, x2, z2]` (ou une liste) = où l'accrocher, sinon le bord
   du toit est cherché. Carte : `"saison"` (« non » ou un id) ; un décor de la carte avec `"saison"` n'est là que pendant elle. Option `SAISON_OPT` / `OPT_SAISON`. Dort pendant les tests sauf `SD.force`.
-  Atelier : `serveur/atelier3d/saisons.js` (`SAI` refait les mêmes calculs pour carte3d.js : **garder les deux pareils** ; la page `PAGES.saisons`). Étape 94 du scénario.
+  Atelier : `serveur/atelier3d/saisons.js` (`SAI` refait les mêmes calculs pour carte3d.js : **garder les deux pareils** ; la page `PAGES.saisons`). Étape 95 du scénario.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

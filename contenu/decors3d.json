@@ -1289,7 +1289,7 @@
    {"forme": "boite", "pos": [0.7, 0.53, 1.1], "taille": [0.18, 0.04, 0.06], "couleur": "#6a6a6a"},
    {"forme": "sphere", "pos": [0.7, 0.6, 1.1], "taille": [0.16, 0.05, 0.05], "couleur": "#d9473a", "seg": 8, "lat": 3}
   ]},
-  {"nom": "sapin-de-noel", "titre": "Sapin de Noël", "formes": [
+  {"nom": "sapin-de-noel", "seulJSON": true, "titre": "Sapin de Noël", "formes": [
    {"forme": "cylindre", "pos": [0, 0.18, 0], "taille": [0.17, 0.36, 0.17], "couleur": "#7a4f30", "haut": 0.85, "seg": 8},
    {"forme": "cylindre", "pos": [0, 0.14, 0], "taille": [0.3, 0.26, 0.3], "couleur": "#c8553d", "haut": 1.15, "seg": 10},
    {"forme": "cylindre", "pos": [0, 0.27, 0], "taille": [0.355, 0.05, 0.355], "couleur": "#e8c15a", "seg": 10},
@@ -1298,7 +1298,7 @@
    {"forme": "cylindre", "pos": [0, 1.62, 0], "taille": [0.53, 0.64, 0.53], "couleur": "#3a8650", "rot": [0, 34, 0], "haut": 0.12, "seg": 12},
    {"forme": "cylindre", "pos": [0, 2.02, 0], "taille": [0.35, 0.56, 0.35], "couleur": "#4fab6a", "rot": [0, 51, 0], "haut": 0.12, "seg": 12}
   ]},
-  {"nom": "cadeaux", "titre": "Cadeaux", "formes": [
+  {"nom": "cadeaux", "seulJSON": true, "titre": "Cadeaux", "formes": [
    {"forme": "boite", "pos": [-0.2, 0.16, 0.05], "taille": [0.19, 0.16, 0.19], "couleur": "#e8645a", "rot": [0, 12, 0]},
    {"forme": "boite", "pos": [-0.2, 0.16, 0.05], "taille": [0.1938, 0.1616, 0.038000000000000006], "couleur": "#ffe27a", "rot": [0, 12, 0]},
    {"forme": "boite", "pos": [-0.2, 0.16, 0.05], "taille": [0.038000000000000006, 0.1616, 0.1938], "couleur": "#ffe27a", "rot": [0, 12, 0]},
@@ -1315,7 +1315,7 @@
    {"forme": "sphere", "pos": [0.05, 0.23, 0.25], "taille": [0.06, 0.04, 0.035], "couleur": "#ff9ac2", "rot": [0, 35, 25], "seg": 6, "lat": 4},
    {"forme": "sphere", "pos": [0.15000000000000002, 0.23, 0.25], "taille": [0.06, 0.04, 0.035], "couleur": "#ff9ac2", "rot": [0, 35, -25], "seg": 6, "lat": 4}
   ]},
-  {"nom": "tas-de-feuilles", "titre": "Tas de feuilles", "tourner": true, "traversable": true, "formes": [
+  {"nom": "tas-de-feuilles", "seulJSON": true, "titre": "Tas de feuilles", "tourner": true, "traversable": true, "formes": [
    {"forme": "sphere", "pos": [0, 0.02, 0], "taille": [0.42, 0.25, 0.38], "couleur": "#ffffff", "texture": "feuilles-tas", "rep": 1, "seg": 10, "lat": 6},
    {"forme": "sphere", "pos": [0.24, 0.01, 0.14], "taille": [0.22, 0.14, 0.2], "couleur": "#ffffff", "texture": "feuilles-tas", "rep": 1, "seg": 8, "lat": 5}
   ]}

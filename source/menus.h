@@ -17,7 +17,7 @@ static void optionsCharger(void) {
              OPT.rencontres = (int)jnum(j, "rencontres", 1); OPT.inverser = (int)jnum(j, "inverser", 0);
              OPT.mus = (int)clampf((float)jnum(j, "musique", 5), 0, 10); OPT.fx = (int)clampf((float)jnum(j, "bruitages", 8), 0, 10);   /* comme Animone 2D : 0,5 et 0,8 */
              sonsPas = jnum(j, "pas", 1) != 0; vibreOn = jnum(j, "vibre", 1) != 0; vibreForce = clampf((float)jnum(j, "vibreForce", 0.7), 0.1f, 1);
-             OPT.rapide = jnum(j, "rapide", 0) != 0; OPT.grand = (int)jnum(j, "grand", -1); GAUCHER_OPT = jnum(j, "gaucher", 0) != 0;
+             OPT.rapide = jnum(j, "rapide", 0) != 0; OPT_OMBRES = (int)clampf((float)jnum(j, "ombres", OPT_OMBRES), 0, 2); OPT_LUMIERES = jnum(j, "lumieres", 1) != 0; OPT.grand = (int)jnum(j, "grand", -1); GAUCHER_OPT = jnum(j, "gaucher", 0) != 0;
              const cJSON *tc = cJSON_GetObjectItem(j, "touches");
              for (int k = 0; k < ACT_N; k++) { const cJSON *v = cJSON_GetArrayItem(tc, k); touches[k] = cJSON_IsNumber(v) && v->valueint >= 0 && v->valueint < BT_N ? v->valueint : ACT_DEFAUT[k]; }
              SAISON_OPT = jnum(j, "saison", 1) != 0;
@@ -30,7 +30,7 @@ static void optionsSauver(void) {
     cJSON_AddNumberToObject(j, "rencontres", OPT.rencontres); cJSON_AddNumberToObject(j, "inverser", OPT.inverser);
     cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas);
     cJSON_AddNumberToObject(j, "rapide", OPT.rapide); cJSON_AddNumberToObject(j, "grand", OPT.grand); cJSON_AddNumberToObject(j, "gaucher", GAUCHER_OPT);
-    cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
+    cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "ombres", OPT_OMBRES); cJSON_AddNumberToObject(j, "lumieres", OPT_LUMIERES); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     { int perso = 0; for (int k = 0; k < ACT_N; k++) perso |= touches[k] != ACT_DEFAUT[k];
       if (perso) { cJSON *t = cJSON_AddArrayToObject(j, "touches"); for (int k = 0; k < ACT_N; k++) cJSON_AddItemToArray(t, cJSON_CreateNumber(touches[k])); } }
     char *s = cJSON_Print(j); ecrireDonnee("options.json", s); free(s); cJSON_Delete(j);
@@ -142,19 +142,19 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Retour"};
-#define NOPT 24
-#define OPT_SAISON 22
-#define OPT_NGPLUS 20
-#define OPT_FLUIDITE 21
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Retour"};
+#define NOPT 26
+#define OPT_SAISON 24
+#define OPT_NGPLUS 22
+#define OPT_FLUIDITE 23
 static int fluiditeLignes(void); static void fluiditeMaj(float dt, int retour); static void fluiditeDessiner(void);   /* fluidite.h */
 static void apercuOuvrir(int i); static int apercuNbAnims(void); static void apercuPageMaj(float dt, int retour); static void apercuPageDessiner(void);   /* apercu3d.h */
 static int dexApercu(int i, float x, float y, float w, float h, int silhouette); static int dexVu(int i);
 static int ngPossible(void); static void ngProposer(void);   /* progression.h */
-#define OPT_VOYAGE 19
-#define OPT_GUIDE 15
-#define OPT_TOUCHES 16
-#define OPT_NAS 17
+#define OPT_VOYAGE 21
+#define OPT_GUIDE 17
+#define OPT_TOUCHES 18
+#define OPT_NAS 19
 #define OPT_LISSAGE 12
 static void nasSaisieOuvrir(void); static void touchesPageMaj(int retour); static void nasPageMaj(int retour);   /* options3d.h */
 static void touchesPageDessiner(void); static void nasPageDessiner(void);
@@ -411,12 +411,14 @@ static void menusMaj(float dt) {
         case 11: OPT.rapide = !OPT.rapide; break;
         case OPT_LISSAGE: { static const int L[3] = {4, 2, 0}; int i = LISSAGE == 4 ? 0 : LISSAGE == 2 ? 1 : 2; LISSAGE = L[(i + (IN.a ? 1 : sens) + 3) % 3]; }   /* 4x, 2x, sans (au prochain lancement) */
             snprintf(MN.msg, sizeof MN.msg, "Le lissage changera au prochain lancement du jeu."); MN.msgT = 2.5f; break;
-        case 13: OPT.grand = !UI_GRAND; break;
-        case 14: GAUCHER_OPT = !GAUCHER_OPT; break;
+        case 13: OPT_OMBRES = (OPT_OMBRES + 3 + (IN.a ? -1 : sens)) % 3; break;       /* vraies ombres (eclairage.h) : partout, décor, rondes */
+        case 14: OPT_LUMIERES = !OPT_LUMIERES; break;
+        case 15: OPT.grand = !UI_GRAND; break;
+        case 16: GAUCHER_OPT = !GAUCHER_OPT; break;
         case OPT_GUIDE: if (IN.a) { guideCharger(); pageOuvrir(PG_GUIDE); } return;
         case OPT_TOUCHES: if (IN.a) { toucheAttend = -1; pageOuvrir(PG_TOUCHES); } return;
         case OPT_NAS: if (IN.a) { nasSaisieOuvrir(); } return;
-        case 18: if (IN.a) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); optionsSauver(); MN.page = PG_AUCUNE; titreEntrer(); } return;
+        case 20: if (IN.a) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); optionsSauver(); MN.page = PG_AUCUNE; titreEntrer(); } return;
         case OPT_VOYAGE: if (IN.a) pageOuvrir(PG_VOYAGE); return;
         case OPT_NGPLUS: if (IN.a) { optionsSauver(); MN.page = PG_AUCUNE; ngProposer(); } return;   /* comme les options d'Animone 2D */
         case OPT_FLUIDITE: if (IN.a) pageOuvrir(PG_FLUIDITE); return;
@@ -513,7 +515,7 @@ static void menusDessiner(void) {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         char vMus[8], vFx[8], vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, OPT_OMBRES == 2 ? "Partout" : OPT_OMBRES ? "Décor seulement" : "Simples", OPT_LUMIERES ? "Oui" : "Non", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
@@ -523,7 +525,7 @@ static void menusDessiner(void) {
             "Le Professeur Tilleul et les habitants t'expliquent le jeu pas à pas (notés dans ton carnet). Non : plus aucun nouveau tutoriel.", 
             "Le volume de la musique (0 : coupée).", "Le volume des bruitages et des cris des Animones (0 : coupés).", "Le bruit des pas quand on marche.",
             "La manette (ou le téléphone) vibre aux coups forts, aux captures, aux niveaux gagnés.", "La force des vibrations.",
-            "Rapides : tout le combat va deux fois plus vite.", "Adoucit les bords des formes en 3D (surtout sur la télé). 4x : le plus lisse ; 2x ou Non : plus rapide. Change au prochain lancement du jeu.", "Grande : les menus et les textes sont plus gros (comme sur téléphone).", "Au doigt : gaucher met le bâton à droite et le bouton A à gauche.",
+            "Rapides : tout le combat va deux fois plus vite.", "Adoucit les bords des formes en 3D (surtout sur la télé). 4x : le plus lisse ; 2x ou Non : plus rapide. Change au prochain lancement du jeu.", "Partout : les maisons, les arbres, les personnages et les Animones ont une vraie ombre qui tourne avec le soleil. Décor seulement, puis Simples (des ronds) : plus rapide si le jeu ralentit.", "Le soir, les fenêtres, les lanternes, les feux et les lucioles éclairent autour d'eux. Non : plus rapide si le jeu ralentit.", "Grande : les menus et les textes sont plus gros (comme sur téléphone).", "Au doigt : gaucher met le bâton à droite et le bouton A à gauche.",
             "Comment jouer : tout ce qu'il faut savoir, chapitre par chapitre.", "Choisir le bouton de chaque action (valider, retour, menu, courir…).", "L'adresse du serveur d'Animone 3D sur le NAS (par défaut http://192.168.1.169:8886). Vide : l'adresse par défaut.", "Sauvegarde la partie, puis revient à l'écran titre.", "Aller tout de suite sur n'importe quelle carte de la Vallée, pour tester.",
             "Une fois la Ligue gagnée : recommencer l'histoire avec ses Animones (dans la réserve), son sac et ses médailles, contre des Animones plus forts.",
             "Mesure tous les modèles 3D sur cet appareil et liste ceux qui sont trop lourds.", "La neige en hiver, les feuilles mortes, les fleurs, les guirlandes de Noël… Non : le même décor toute l'année (un peu plus rapide).", ""};

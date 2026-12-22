@@ -79,6 +79,10 @@ def main():
             verif(False, 'Sons : un bruitage inconnu est refusé')
         except urllib.error.HTTPError:
             verif(True, 'Sons : un bruitage inconnu est refusé')
+        # Ombres et lumières (serveur/lumieres3d.js) : ses réglages s'écrivent ; une Release ajoute seulement les nouveaux
+        l = api('atelier/lire', {'chemin': 'eclairage.json'}); l['donnees']['decors']['lampadaire']['rayon'] = 7
+        r = api('atelier/ecrire', {'chemin': 'eclairage.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(r.get('ok') and api('atelier/lire', {'chemin': 'eclairage.json'})['donnees']['decors']['lampadaire']['rayon'] == 7, 'Ombres et lumières : enregistrer')
         # le décor de saison : lu, changé, vérifié ; ses textures sont dans la page Textures
         l = api('atelier/lire', {'chemin': 'saisons3d.json'}); S = l['donnees']['saisons']
         verif({'noel', 'hiver', 'printemps', 'ete', 'automne'} <= {x['id'] for x in S}, 'Décor de saison : %d saisons' % len(S))
@@ -91,7 +95,7 @@ def main():
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
-        for f in ('studio3d.js', 'studio3d_idees.js'):
+        for f in ('studio3d.js', 'studio3d_idees.js', 'lumieres3d.js'):
             verif(op.open(base + '/admin/' + f).status == 200, 'page servie : ' + f)
         if shutil.which('node'):
             rep, idee = os.path.join(tmp, 'studio.json'), os.path.join(tmp, 'idee.json')

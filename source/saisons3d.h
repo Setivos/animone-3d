@@ -20,7 +20,7 @@ static struct {
     cJSON *sol, *neige, *feuillage, *parterre, *guir, *part;      /* les morceaux de cette carte (dans j), NULL : pas de changement */
     SolSaison s; V3 nc; float ntoit, narbre, nep; float ntex;     /* le sol ; la neige : couleur, sur les toits, sur le reste, épaisseur, texture */
     Mesh lum[2], vole; Constr cl[2];                              /* les ampoules (deux groupes qui clignotent), ce qui tombe du ciel */
-    V3 lamp[64]; int nlamp;
+    V3 lamp[64]; int nlamp; int grp;            /* grp : la façade en cours (ses lumières partent avec elle) */
 } SD;
 
 static int dansListe(const char *l, const char *id) {      /* « hiver,noel » contient-il « noel » ? */
@@ -135,7 +135,7 @@ static int sdDessus(V3 p, V3 a, V3 b, V3 d) {               /* p (vu d'en haut) 
 #define SD_TMAX 1500
 static void sdToit(Constr *c, int n0, V3 p) {
     static int T[SD_TMAX]; static unsigned char pris[SD_TMAX]; int n = 0, n1 = c->n;
-    for (int i = n0; i + 2 < n1 && n < SD_TMAX; i += 3) if (sdV(c, i)[4] > .35f && sdV(c, i)[9] < .5f && (sdP(c, i).y + sdP(c, i + 1).y + sdP(c, i + 2).y) / 3 > p.y + .2f) T[n++] = i;
+    for (int i = n0; i + 2 < n1 && n < SD_TMAX; i += 3) if (sdV(c, i)[4] > .35f && fabsf(sdV(c, i)[9]) < .5f && (sdP(c, i).y + sdP(c, i + 1).y + sdP(c, i + 2).y) / 3 > p.y + .2f) T[n++] = i;
     for (int a = 0; a < n; a++) {
         V3 m = vmul(vadd(vadd(sdP(c, T[a]), sdP(c, T[a] + 1)), sdP(c, T[a] + 2)), 1 / 3.f); pris[a] = 1;
         for (int b = 0; b < n && pris[a]; b++) if (b != a && sdDessus(m, sdP(c, T[b]), sdP(c, T[b] + 1), sdP(c, T[b] + 2))) pris[a] = 0;
@@ -167,7 +167,7 @@ static void sdFeuillage(Constr *c, int n0, const char *t, int x, int y) {
     if (!strncmp(t, "fleurs-", 7) || strstr(t, "tournesol") || strstr(t, "touffe")) return;
     V3 n = saisonTeinte(SD.feuillage, herbe ? "herbes" : "couleurs", hachef(x, y, 142), v3(-1, 0, 0)); if (n.x < 0) return;
     for (int i = n0; i < c->n; i++) { float *d = sdV(c, i), r = d[6], g = d[7], b = d[8], cl = fmaxf(r, fmaxf(g, b));
-        if (d[9] > .5f || !((g > r * 1.08f && g > b * 1.08f) || (rose && r > g * 1.1f && b > g))) continue;
+        if (fabsf(d[9]) > .5f || !((g > r * 1.08f && g > b * 1.08f) || (rose && r > g * 1.1f && b > g))) continue;
         V3 q = vmul(n, clampf(cl / .66f, .72f, 1.18f)); q = vlerp(v3(r, g, b), q, k); d[6] = fminf(q.x, 1); d[7] = fminf(q.y, 1); d[8] = fminf(q.z, 1); }
 }
 
@@ -182,6 +182,11 @@ static void sdAccrocher(Constr *c, Constr *g, V3 p, V3 dir, int i, const char *f
         for (int s = 0; s < 2; s++) cTronc(c, transfo(vadd(p, v3(0, s ? -.265f : -.035f, 0)), v3(0, 0, 0), v3(1, .03f, 1)), .055f, .055f, couleurHex("#5a3a2a"), 0, 5);
     } else cSphere(g ? g : c, transfo(vadd(p, v3(0, -.05f, 0)), v3(0, i * 40.f, 0), v3(.05f, .062f, .05f)), col, 1, 5, 3);
 }
+/* ce qu'une guirlande éclaire le soir (eclairage.h) : une lumière douce par fil ou par sapin ; les ampoules, elles, brillent aussi le jour */
+static void sdLumiere(V3 p, float r, float f, int grp) {
+    if (NLUM >= MAX_LUM || !strcmp(jstr(SD.guir, "forme", ""), "fanions")) return;
+    LUMI[NLUM++] = (Lumiere){p, vlerp(saisonTeinte(SD.guir, "couleurs", hachef((int)(p.x * 3), (int)(p.z * 3), 145), couleurHex("#ffd27a")), couleurHex("#ffd9a0"), .6f), r, f, .1f, 0, 0, 0, grp, 1};
+}
 /* un fil de a à b qui pend en festons */
 static void sdFil(Constr *c, V3 a, V3 b, int clign, float creux) {
     const char *forme = jstr(SD.guir, "forme", "ampoules"); V3 dir = vsub(b, a); float L = vlen(dir); if (L < .3f) return;
@@ -194,6 +199,7 @@ static void sdFil(Constr *c, V3 a, V3 b, int clign, float creux) {
         if (i < n || n == 1) sdAccrocher(c, clign ? &SD.cl[i & 1] : NULL, vadd(q, vmul(v3(-dir.z, 0, dir.x), .001f)), v3(dir.x, 0, dir.z), i, forme);
         av = q;
     }
+    sdLumiere(vlerp(a, b, .5f), 1.2f + L * .45f, .4f, SD.grp);
 }
 /* le bord du toit d'un bâtiment : « guirlande » de sa fiche ([x1, y, z1, x2, z2], ou plusieurs), sinon cherché dans ses triangles */
 static void sdGuirlandeToit(Constr *c, int n0, int n1, const char *type, V3 p, int clign) {
@@ -229,6 +235,7 @@ static void sdSapin(Constr *c, int n0, int n1, V3 p, int x, int y) {
             if (fabsf(d) < 1e-4f || f / d < 0 || f / d > 1) continue; V3 m = vlerp(s, e, f / d); r = fmaxf(r, hypotf(m.x - p.x, m.z - p.z)); } }
         cSphere(&SD.cl[i & 1], transfo(vadd(p, v3(sinf(a) * r * .97f, h, cosf(a) * r * .97f)), v3(0, 0, 0), v3(.055f, .055f, .055f)), saisonTeinte(SD.guir, "couleurs", fmodf(i * .618f + .1f, 1), v3(1, .8f, .4f)), 1, 5, 3);
     }
+    sdLumiere(vadd(p, v3(0, H * .45f, 0)), 1.6f + R, .6f, 0);
     V3 s = vadd(p, v3(0, H + .06f, 0)), or = couleurHex("#ffd84a"); float t = .1f + .06f * R;      /* l'étoile : deux branches croisées, bien rondes */
     for (int k = 0; k < 5; k++) { float a = k * 2 * PI / 5; cSphere(&SD.cl[0], transfo(vadd(s, v3(sinf(a) * t * .6f, cosf(a) * t * .6f, 0)), v3(0, 0, -k * 72.f), v3(t * .32f, t * .62f, t * .3f)), or, 1, 5, 3); }
 }
@@ -247,7 +254,7 @@ static void saisonDecor(Constr *c, int n0, const char *t, V3 p, int x, int y, in
     if (SD.feuillage) sdFeuillage(c, n0, t, x, y);
     if (SD.narbre > 0 && !strstr(t, "feu-de-camp") && !strstr(t, "nenuphar") && !strstr(t, "lotus") && !strstr(t, "fumant"))
         for (int i = n0; i + 2 < n1; i += 3) { float *d = sdV(c, i), k = clampf((d[4] - .42f) / .33f, 0, 1) * SD.narbre;       /* ce qui regarde vers le haut */
-            if (k > .02f && d[9] < .5f && (sdP(c, i).y + sdP(c, i + 1).y + sdP(c, i + 2).y) / 3 > p.y + .1f) sdNeige(c, i, k); }
+            if (k > .02f && fabsf(d[9]) < .5f && (sdP(c, i).y + sdP(c, i + 1).y + sdP(c, i + 2).y) / 3 > p.y + .1f) sdNeige(c, i, k); }
     if (!SD.guir || arene) return;
     int noel = !strcmp(t, "sapin-de-noel");
     if (noel || (!strncmp(t, "sapin", 5) && hachef(x, y, 143) < (float)jnum(SD.guir, "sapins", 0))) sdSapin(c, n0, n1, p, x, y);
@@ -256,8 +263,9 @@ static void saisonDecor(Constr *c, int n0, const char *t, V3 p, int x, int y, in
         if (SD.nlamp < 64) SD.lamp[SD.nlamp++] = vadd(p, v3(0, 1.36f, 0));
     }
 }
-static void saisonBatiment(Constr *c, int n0, const char *type, int x, int y, int apart) {      /* apart : une façade du village (un maillage à elle) */
+static void saisonBatiment(Constr *c, int n0, const char *type, int x, int y, int apart) {      /* apart : une façade du village (un maillage à elle) ; son numéro + 1 */
     int n1 = c->n; if (n1 <= n0) return;
+    SD.grp = apart;
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (SD.guir && cJSON_IsTrue(cJSON_GetObjectItem(SD.guir, "toits")) && strcmp(type, "bateau")) sdGuirlandeToit(c, n0, n1, type, p, !apart);
     if (SD.ntoit > 0) { Constr t = {0};                    /* le bâtiment sans ses guirlandes : elles restent sans neige */
@@ -268,6 +276,7 @@ static void saisonBatiment(Constr *c, int n0, const char *type, int x, int y, in
 }
 /* le terrain est fini : ce qui est tombé par terre (feuilles, pétales, pâquerettes), les tas, les fleurs, les fils entre les lampadaires */
 static void saisonTerrain(Constr *c) {
+    SD.grp = 0;
     cJSON *q = SD.parterre;
     if (q) {
         float dens = (float)jnum(q, "densite", .3), tas = (float)jnum(q, "tas", 0), fl = (float)jnum(q, "fleurs", 0), t = (float)texTuile(jstr(q, "texture", "")), tt = (float)texTuile(jstr(q, "tasTexture", ""));
@@ -299,6 +308,8 @@ static void saisonTerrain(Constr *c) {
 /* les ampoules, à chaque image : deux groupes qui respirent à tour de rôle */
 static void saisonDessiner(void) {
     if (!SD.guir || C.interieur) return;
+    int note = ECL.note; ECL.note = 0;                     /* pas d'ombre pour les ampoules */
     int fixe = cJSON_IsFalse(cJSON_GetObjectItem(SD.guir, "clignote"));
     for (int k = 0; k < 2; k++) { float f = fixe ? 1 : .8f + .2f * sinf(TEMPS * 2.2f + k * PI); dessiner(&SD.lum[k], m4id(), f, f, f, 1); }
+    ECL.note = note;
 }

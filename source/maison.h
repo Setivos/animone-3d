@@ -90,14 +90,17 @@ static float meubleAngle(int x, int z) {
 /* le style a-t-il sa propre variante (son modèle, ses textures) dans meubles3d.json ? sinon : le modèle de base, teinté */
 static int meubleAVariante(const char *sorte, int st) { return st > 0 && varianteDe(meubleJSON(sorte), STYLES_MEUBLE[st]) != NULL; }
 /* les maillages des meubles : un par sorte (et par style qui a sa variante), faits à la demande */
-static struct { char sorte[28]; int st; Mesh m; } MEUB[160]; static int NMEUB;
+static struct { char sorte[28]; int st; Mesh m; Lumiere lum; } MEUB[160];     /* lum : la lumière qu'il fait (r = 0 : aucune ; eclairage.h) */
+static int NMEUB;
 static Mesh *meubleMesh(const char *sorte, int st) {
     if (!meubleAVariante(sorte, st)) st = 0;
     for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte) && MEUB[i].st == st) return &MEUB[i].m;
     if (NMEUB >= 160) return &MEUB[0].m;
     Constr c = {0};
     MEUBLE_VARIANTE = st ? STYLES_MEUBLE[st] : NULL;
+    int nl = NLUM; if (NLUM < MAX_LUM) { lumDebut(sorte, v3(0, 0, 0), 0, 0); LN.soir = 0; }      /* une lampe, une cheminée : sa lumière, posée avec lui (meubleLumiere) */
     int ok = mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3);
+    lumFin(); memset(&MEUB[NMEUB].lum, 0, sizeof MEUB[NMEUB].lum); if (NLUM > nl) MEUB[NMEUB].lum = LUMI[nl]; NLUM = nl;
     MEUBLE_VARIANTE = NULL;
     if (!ok)       /* une sorte inconnue : une caisse en bois */
         { cBoite(&c, transfo(v3(0, .25f, 0), v3(0, 0, 0), v3(.3f, .25f, .3f)), couleurHex("#a8743e"), 0);
@@ -105,14 +108,19 @@ static Mesh *meubleMesh(const char *sorte, int st) {
     snprintf(MEUB[NMEUB].sorte, sizeof MEUB[NMEUB].sorte, "%s", sorte); MEUB[NMEUB].st = st; MEUB[NMEUB].m = envoyer(&c);
     return &MEUB[NMEUB++].m;
 }
+/* la lumière d'un meuble posé chez soi ou sur son terrain : retenue pour l'image suivante (lumPosee, eclairage.h) */
+static void meubleLumiere(const Mesh *me, M4 m) {
+    for (int i = 0; i < NMEUB; i++) if (&MEUB[i].m == me) { if (MEUB[i].lum.r > 0) { Lumiere l = MEUB[i].lum; l.p = m4point(m, l.p); lumPosee(l); } return; }
+}
 /* un meuble dessiné au repère m (posé au centre de sa case, ou sur un autre meuble pour un petit objet) */
 static void meubleDessinerM(const char *id, M4 m, float alpha, float pulse) {
     char sorte[28]; int st; meubleSorte(id, sorte, sizeof sorte, &st);
-    V3 p = m4point(m, v3(0, 0, 0));
+    V3 p = m4point(m, v3(0, 0, 0)); Mesh *me = meubleMesh(sorte, st);
+    if (alpha >= 1) meubleLumiere(me, m);
     if (!boiteVisible(vadd(p, v3(-.6f, 0, -.6f)), vadd(p, v3(.6f, 2.2f, .6f)))) return;
     const float *t = TEINTES[meubleAVariante(sorte, st) ? 0 : st];      /* une variante a ses couleurs : pas de teinte */
     if (alpha < 1) { glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); }
-    dessiner(meubleMesh(sorte, st), m, t[0] * pulse, t[1] * pulse, t[2] * pulse, alpha);
+    dessiner(me, m, t[0] * pulse, t[1] * pulse, t[2] * pulse, alpha);
     if (alpha < 1) glDisable(GL_BLEND);
 }
 static M4 meubleRepere(int x, int z) { return m4mul(m4trans(v3(x + .5f, hauteurSol(x + .5f, z + .5f), z + .5f)), m4rotY(meubleAngle(x, z))); }
@@ -460,9 +468,9 @@ static void facadesDessiner(void) {
     for (int k = 0; k < C.nfac; k++) {
         const char *ty = facadeDe(k);
         if (strcmp(ty, C.fac[k].type) || !C.fac[k].m.n) {        /* une nouvelle façade : on refait la maison */
-            liberer(&C.fac[k].m); Constr c = {0};
+            liberer(&C.fac[k].m); Constr c = {0}; lumOublier(k + 1); lumDebut(ty, v3(C.fac[k].x + .5f, 0, C.fac[k].y + .5f), 1, k + 1); EG.refaits++;
             if (!strcmp(ty, "maison") || !strcmp(ty, "maison-verte")) maison(&c, ty, C.fac[k].x, C.fac[k].y); else batiment(&c, ty, C.fac[k].x, C.fac[k].y);
-            saisonBatiment(&c, 0, ty, C.fac[k].x, C.fac[k].y, 1);
+            lumFin(); saisonBatiment(&c, 0, ty, C.fac[k].x, C.fac[k].y, k + 1);
             C.fac[k].m = envoyer(&c); snprintf(C.fac[k].type, sizeof C.fac[k].type, "%s", ty); }
         V3 o = v3(C.fac[k].x + .5f, 0, C.fac[k].y + .5f);
         if (boiteVisible(vadd(o, v3(-1.6f, -1, -1.6f)), vadd(o, v3(1.6f, 5, 1.6f)))) dessinerM(&C.fac[k].m, m4id());
