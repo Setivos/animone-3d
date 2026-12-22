@@ -2680,6 +2680,48 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 1 && AT.t > .3f) { capture("84-melanges"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0; ATH.phase = 0; suivante(); }
         break; }
+    case 85: { /* les gestes des habitants et du héros (demande de steve, 2026-12-22 : « les mêmes mouvements pour leurs actions ») */
+        static float poids; static int vus;
+        Habitant *h = ATH.phase < 6 ? atHabitant("Lili") : atHabitant("Jules");
+        if (ATH.phase == 0) {
+            int sain = 1; for (int g = 1; g < GST_N; g++) for (int k = 0; k < 40; k++) { float p[GP_N]; gestePose(g, k * .1f, p); for (int i = 0; i < GP_N; i++) if (!(fabsf(p[i]) < 3.2f)) sain = 0; if (p[GP_W] != 1) sain = 0; }
+            verifier(sain, "chaque geste a sa pose");
+            heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 20.6f); h = atHabitant("Lili");
+            verifier(h && h->pm.c.vbo, "Lili est là"); if (!h) { ATH.phase = 0; suivante(); break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 0; h->pm.geste = 0; M.angle = PI; poids = 0; ATH.phase = 1; AT.t = 0; break; }
+        if (!h) { verifier(0, "l'habitant des gestes est là"); ATH.phase = 0; suivante(); break; }
+        if (ATH.phase == 1) { if (h->pm.geste == GST_SALUE) poids = fmaxf(poids, h->pm.g[GP_W]);
+            M.camAngle = 1.15f; if (AT.t > .6f && AT.t - dt <= .6f) capture("85a-salue");
+            if (AT.t < .8f) break;
+            verifier(h->salue && poids > .8f, "le héros approche : elle salue de la main");
+            ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2) { if (AT.t < .2f) break;
+            M.x = 10.5f; M.z = 19.7f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.marche = 3; h->marche = 2; h->pm.geste = 0;
+            GES.qui = (int)(h - C.pnj); GES.num = 1; M.nlignes = 0; M.ligne = 0; dire("Lili : Les Animones de la forêt adorent les baies, surtout le matin !"); dire("Tu reçois 1 x Potion !"); dire("Lili : Tu reviendras me voir ?");
+            ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85b-parle"); if (AT.t < .6f) break;
+            verifier((h->pm.geste == GST_PARLE || h->pm.geste == GST_PARLE2) && h->pm.g[GP_W] > .8f, "elle parle avec les mains");
+            verifier(JOUEUR.geste == GST_OUI, "le héros l'écoute en hochant la tête"); verifier(M.marche == 0 && h->marche == 0, "personne ne reste un pied en l'air pendant qu'on parle");
+            M.ligne = 1; ATH.phase = 4; AT.t = 0; break; }
+        if (ATH.phase == 4) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85c-donne"); if (AT.t < .6f) break;
+            verifier(h->pm.geste == GST_DONNE && JOUEUR.geste == GST_DONNE, "elle tend l'objet, le héros le prend"); M.ligne = 2; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5) { if (AT.t < .6f) break;
+            verifier(h->pm.geste == GST_QUESTION, "une question : les mains ouvertes"); M.nlignes = 0; M.ligne = 0;
+            mondeEntrer("route-1", 12.5f, 5.5f); h = atHabitant("Jules"); if (!h) break;
+            { char k[80]; cleDresseur(h, k, sizeof k); oterDrap(k); }
+            h->x = 12.5f; h->z = 5.5f; M.x = 12.5f; M.z = 9.f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.camAngle = 1.15f; h->angle = 0; H.approche = (int)(h - C.pnj); H.approcheT = 0; vus = 0; ATH.phase = 6; AT.t = 0; break; }
+        if (ATH.phase == 6) {
+            if (h->pm.geste == GST_DEFI && H.approche >= 0) vus |= 1;
+            if (h->marche != 0 && h->pm.pas > .5f) vus |= 2;
+            if (AT.t > .6f && AT.t - dt <= .6f) capture("85d-defi");
+            if (!M.nlignes && AT.t < 6) break;
+            verifier(vus & 1, "un dresseur montre le héros du doigt"); verifier(vus & 2, "puis il vient en marchant"); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7) { if (AT.t < .4f) break;
+            M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.approche = -1; char k[80]; cleDresseur(h, k, sizeof k); poserDrap(k); M.x = h->x; M.z = h->z + 1.2f; M.angle = PI; h->pm.geste = 0;
+            verifier(parler(), "reparler à Jules"); ATH.phase = 8; AT.t = 0; break; }
+        if (AT.t > .5f && AT.t - dt <= .5f) capture("85e-decu");
+        if (AT.t < .6f) break;
+        verifier(h->pm.geste == GST_DECU, "battu, il baisse la tête"); M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL; H.noeud = NULL; ATH.phase = 0; suivante(); break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

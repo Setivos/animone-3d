@@ -7,7 +7,7 @@
 enum { PE_RIEN, PE_ATTENTE, PE_TOUCHE, PE_FERRER };
 static struct { int etat, reussis, rates, rare, objet, esp, niv; float t, attente, aiguille, sens, vitesse, zone, zoneL, flash; V3 bouchon; char msg[120]; } PE;
 static const char *PECHE_OBJETS[] = {"baie-douce", "bulle", "super-bulle", "biscuit-calin", "grande-baie"};
-static Mesh BOUCHON_M, PERLE_M;
+static Mesh BOUCHON_M, PERLE_M, CANNE_M;
 static float frand01(void) { return (float)rand() / (float)RAND_MAX; }
 static int pecheActive(void) { return PE.etat != PE_RIEN; }
 /* de l'eau juste devant, et des Animones « eau » sur cette carte ? */
@@ -30,6 +30,7 @@ static int pecheEssayer(void) {
         cTronc(&c, transfo(v3(0, .17f, 0), v3(0, 0, 0), v3(1, .1f, 1)), .015f, .015f, couleurHex("#3a2a20"), 0, 4);
         BOUCHON_M = envoyer(&c);
         cSphere(&c, m4id(), couleurHex("#f6efe2"), .3f, 5, 3); PERLE_M = envoyer(&c);
+        cTronc(&c, transfo(v3(0, .5f, 0), v3(0, 0, 0), v3(1, 1.1f, 1)), .024f, .009f, couleurHex("#a5713d"), 0, 6); CANNE_M = envoyer(&c);
     }
     memset(&PE, 0, sizeof PE); PE.etat = PE_ATTENTE; PE.attente = 1.2f + frand01() * 2.8f; PE.sens = 1;
     PE.bouchon = v3(x + .5f, -.12f, z + .5f);
@@ -102,6 +103,8 @@ static void pecheDessiner3D(void) {
     V3 b = vadd(PE.bouchon, v3(0, -pechePlonge(), 0));
     dessinerM(&BOUCHON_M, m4trans(b));
     V3 main = v3(M.x + sinf(M.angle) * .35f + cosf(M.angle) * .2f, M.y + 1.5f, M.z + cosf(M.angle) * .35f - sinf(M.angle) * .2f);
+    { V3 poing = v3(M.x + sinf(M.angle) * .24f + cosf(M.angle) * .12f, M.y + .6f, M.z + cosf(M.angle) * .24f - sinf(M.angle) * .12f), d = vsub(main, poing);      /* la canne : des mains du héros (geste « pêche ») au bout de la ligne */
+      dessinerM(&CANNE_M, m4mul(m4trans(poing), m4mul(m4rotY(atan2f(d.x, d.z)), m4mul(m4rotX(atan2f(hypotf(d.x, d.z), d.y)), m4echelle(v3(1, sqrtf(d.x * d.x + d.y * d.y + d.z * d.z), 1)))))); }
     for (int i = 1; i < 12; i++) { float a = i / 12.f; V3 q = vlerp(main, vadd(b, v3(0, .2f, 0)), a); q.y -= sinf(a * PI) * .35f;
         dessinerM(&PERLE_M, m4mul(m4trans(q), m4echelle(v3(.022f, .022f, .022f)))); }
 }
