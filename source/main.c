@@ -130,14 +130,15 @@ static void nasRetourMaj(void) {
         SDL_Log("Retour : %d fichier(s) du NAS changé(s)", NAS.nchanges + NAS.tropDeChanges);
         if (NAS.nchanges || NAS.tropDeChanges) {
             contenuGen++;                                  /* les sons et les images du duel se relisent */
-            if (nasAChange("cartes/")) nasRetourAttente = 1;
+            if (nasAChange("cartes/") || nasAChange("saisons3d.json")) nasRetourAttente = 1;
         }
     }
     if (nasRetourAttente && ETAT == E_MONDE && enPromenade() && !uiOuverte() && M.fondu <= 0 && C.id[0]) {
         nasRetourAttente = 0;
         maisonRecharger();                                 /* relit la carte sans bouger le joueur */
-        infoBreve("Carte mise à jour depuis le NAS");
+        infoBreve("Carte mise à jour depuis le NAS"); SAISON_RELIRE = 0;
     }
+    if (SAISON_RELIRE && ETAT == E_MONDE && enPromenade() && !uiOuverte() && M.fondu <= 0 && C.id[0]) { SAISON_RELIRE = 0; maisonRecharger(); }     /* Options → Décor de saison */
 }
 /* tools/test_pc.sh nas : le contenu vient d'un serveur local (ANIMONE3D_NAS), puis le jeu le retrouve sans serveur */
 static int autotestNas(const char *test) {
