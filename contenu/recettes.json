@@ -1307,6 +1307,74 @@
    "niveau": 5,
    "plan": true,
    "seul3d": true
+  },
+  {
+   "id": "farine",
+   "ingredients": "ble:2",
+   "donne": "farine:2",
+   "seul3d": true
+  },
+  {
+   "id": "beurre",
+   "ingredients": "lait:2",
+   "donne": "beurre:1",
+   "seul3d": true
+  },
+  {
+   "id": "fromage",
+   "ingredients": "lait:3, resine:1",
+   "donne": "fromage:1",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "quiche",
+   "ingredients": "farine:1, oeuf-moelleux:2, lait:1",
+   "donne": "quiche:1",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "gaufre-fleurie",
+   "ingredients": "farine:2, lait:1, fleur-des-champs:2",
+   "donne": "gaufre-fleurie:1",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "soupe-oignon",
+   "ingredients": "oignon:3, fromage:1",
+   "donne": "soupe-oignon:1",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "gateau-lait",
+   "ingredients": "farine:2, lait:2, oeuf-moelleux:1",
+   "donne": "gateau-lait:1",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "tarte-citron",
+   "ingredients": "farine:1, beurre:1, citron:2",
+   "donne": "tarte-citron:1",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "tarte-cerises",
+   "ingredients": "farine:1, beurre:1, cerise:3",
+   "donne": "tarte-cerises:1",
+   "niveau": 5,
+   "seul3d": true
+  },
+  {
+   "id": "banquet-ferme",
+   "ingredients": "legume-geant:1, fromage:2, pain-dore:2, tarte-pommes:1",
+   "donne": "banquet-ferme:1",
+   "niveau": 8,
+   "seul3d": true
   }
  ]
 }

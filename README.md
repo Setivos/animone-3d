@@ -61,7 +61,7 @@ viennent de son contenu, passés en 3D.
 - **Menu** (le même qu'Animone 2D, `source/menus2d.h`) : une barre de 5 gros boutons en bas (Équipe, Sac, Carte, Carnet, Plus) et un
   tiroir à onglets qu'ouvre « Plus » (Village : Aventures, Compétences, Décorer, Monter, Qui joue ? ; Collection : Animopédia, Badges,
   Collections, Cartes, Succès, Album photo ; Système : Sauvegarder, Options, Jouer à deux), avec la carte du joueur à gauche ; le **sac** a ses poches (Tout, Soins, Bulles, Divers, Jardin, Maison, Trésors ; L / R) ;
-  les pages ont le thème et l'habillage en pixel art d'Animone 2D (`contenu/theme.json`, `contenu/duel/habillage-ui.png`). L'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
+  les pages ont un habillage cosy et les icônes des objets (voir « Les icônes et les menus » ; `contenu/theme.json`, ou l'habillage en pixel art d'Animone 2D). L'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
   avec une baie, relever un Animone K.O.), l'**Animodex** (les 461, vus et attrapés), le **carnet** (quêtes en cours, badges,
   pièces), les **options** (images par seconde, vitesse du texte, rencontres dans les herbes, caméra inversée, gardées dans
   `options.json`), le **voyage rapide** vers n'importe quelle carte (pour tester), sauvegarder. Sauvegarde automatique en
@@ -116,6 +116,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/histoire.h` | Drapeaux, répliques des habitants, dresseurs, quêtes et carnet, badges, barrières, gardiens, coffres, arbustes |
 | `source/menus.h` | Les menus : équipe, fiche, sac, Animodex, options, voyage rapide, boutiques |
 | `source/menus2d.h` | Le dessin des menus comme Animone 2D : barre, tiroir « Plus », pages, équipe, fiche, Animopédia, badges, carnet |
+| `source/icones.h` | Les icônes des objets et des menus, les objets qu'on vient de recevoir |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
 | `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `animones2d/*.png` (images du repli 2D), `squelettes3d/*.glb` (os et animations par famille), `cartes/*.json`, `police/` |
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |
@@ -371,6 +372,20 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71e` (et `69e` : la maison de Zoé).
 
+### La ferme (steve, 2026-12-23 : idées 1 à 5)
+
+**La ferme du Trèfle** (`contenu/cartes/ferme.json`), au bout du nouveau chemin du Ranch des Prés, marche aussi sans NAS :
+- **Potager** devant la maison : A pour labourer, semer, arroser (trois étapes), récolter ; 6 parcelles au départ, jusqu'à 30 (tableau de la ferme). Chaque
+  plante a ses saisons et son modèle (`culture-<plante>`) ; une chenille ralentit une plante (A la chasse, l'épouvantail l'éloigne).
+- **Animones aidants** (la cabane) : 6 places. Onde et Givre arrosent, Feuille fait pousser plus vite, Flamme et Lumière réchauffent les serres (on plante hors saison), Brise,
+  Ombre et Étincelle chassent les nuisibles, Caillou et Métal labourent, Douceur récolte dans le panier. Ils travaillent aussi pendant l'absence du joueur.
+- **Verger** (pommier, cerisier, citronnier, noisetier), **ruches** (plus vite près des fleurs) et **petit élevage** (poules, moutons, vaches, chèvres : foin à la mangeoire, câlins).
+- **Récoltes géantes et dorées**, et trois **graines rares** (fruit étoile, fruit de lune, fleur arc-en-ciel) trouvées après un combat ou en ramassant un objet brillant.
+- **Concours** toutes les semaines au stand de Léonie : le plus beau légume et le plus beau jardin, notés par trois habitants. Léonie achète aussi les récoltes.
+
+Tout se règle dans l'atelier → **Ferme** (`contenu/ferme3d.json` ; les prix sont ceux d'`objets.json`, sur la même page), puis « Publier ». Les modèles : `python3 tools/ferme3d.py [<noms>]`
+(`--neuf` remet aussi les réglages et la carte de départ). Étape 99 du scénario (captures 101a à 101q).
+
 ### Agrandir et aménager sa maison (idées 11 à 15 choisies par steve, 2026-12-23 ; style cosy et chibi)
 
 `source/maison_plus.h`, réglages `contenu/maison3d.json` (atelier → **Maison des joueurs**), page « Ma maison » du jeu (L / R, ou balayer) :
@@ -403,6 +418,15 @@ Des pièces selon le score, un record par jeu. Devant chaque borne, le **pupitre
 (`/api/jeu/concours_score`, `donnees/concours.json`), le pupitre montre le classement de la semaine de tous les joueurs, et les
 trois premiers de la semaine passée y reçoivent leur prix. Scénario : étape 65 (captures `73a` à `73k`) ; avec le NAS :
 `tools/test_pc.sh enligne`.
+
+### Salle d'arcade (steve, 2026-12-23)
+
+Les six salles de jeux sont agrandies (13 x 10 : moquette étoilée, néons, bornes à oreilles, machine à pince, distributeur, comptoir des lots) et **chaque borne
+ouvre le menu de tous les jeux** : affiches, règle, record, médailles, 1 ou 2 joueurs, classement. **Cinq nouveaux jeux** (`source/arcade.h`) : Casse-nuages
+(casse-briques), Labyrinthe gourmand, Patrouille des étoiles (tir spatial et boss), Gelées en cascade (on envoie des gelées grises à l'autre joueur), Pince à
+peluches (collection de peluches, capsule surprise). Seul, une médaille donne des tickets de la Place des Jeux.
+Réglages : atelier → **Salle d'arcade** (`contenu/arcade3d.json`), puis Publier. Affiches, bornes et salles : `python3 tools/arcade3d.py`.
+Scénario : étape 105 (des robots jouent chaque jeu ; `ANIMONE3D_BANC=6` avec `ANIMONE3D_ETAPE=105` : scores par niveau, pour régler les médailles), au doigt captures `105s` à `105u`.
 
 ### Album photo et élevage de couleurs (zone 1, étape 4)
 
@@ -482,6 +506,20 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
 - Aventures : la **Route des Cartes** (une course de duels, record), le **Tournoi scellé** du samedi, le **Studio photo**
   (ses propres cartes) ;
 - en ligne : devant un autre joueur, **Duel de cartes** et **Échanger des cartes** (aussi depuis l'écran « Amis » du Duel).
+
+#### Le Duel d'Animones enrichi (idées 7 à 15 choisies par steve, 2026-12-23)
+
+- **Cartes en 3D** : l'Animone sort de sa carte quand on la pose, puis fait sa vraie attaque animée. Options : tout, seulement les belles cartes, ou non.
+- **Cartes brillantes et variantes rares** : les 9 variantes des Animones existent en cartes, chacune avec son cadre (1 carte sur 40, 1 sur 12 en Premium).
+- **Boosters** : on peut les garder et les ouvrir plus tard ; animation d'ouverture, belles cartes montrées en 3D. Aussi gagnés en duel, aux défis, à l'album, au classé.
+- **Decks** : filtre par rareté, **decks conseillés** d'après ses cartes, et 11 **decks de départ** (un par type, le premier est offert).
+- **Duel classé** (points, rangs, saison d'un mois) et **Coupe du week-end** : en direct contre un joueur, sinon contre le deck d'un absent ou un membre du club.
+- **Club des Cartes** à Bourg-Trèfle : cinq membres, et un champion qui change chaque semaine (trois membres à battre avant).
+- **Bourse d'échange** : on pose une carte et on dit laquelle on veut ; l'échange se fait même si l'autre ne joue pas (courrier).
+- **Album** : les cartes manquantes en silhouette, la carte en 3D, une récompense à chaque palier.
+- **Défis du jour** et l'édition « Cocon » : 60 cartes de plus, avec de nouveaux objets, terrains, météos et pièges.
+- **Tout se règle** : atelier → **Duel d'Animones** (créer et changer les cartes) et atelier → **Cartes 3D, club et classé** (tout le reste, `contenu/duel3d.json`). Rien n'arrive aux
+  joueurs avant « Publier ». Essais : étape 102 du scénario (captures 100a à 100w), `tools/test_pc.sh enligne`, `python3 tools/test_duel_club.py`.
 
 ### Jouer ensemble (comme Animone 2D)
 
@@ -711,7 +749,7 @@ l'étape 63 du scénario vérifie qu'elles font les mêmes triangles (sauf les d
 - **Nouvelles maisons** (`"batiment": true`, proposées par l'outil Bâtiment de l'atelier) : `maison-colombages`, `maison-etage`
   (balcon), `chaumiere-ronde`, `maison-pilotis`, `maison-japonaise`, `maison-pierre` ; la `pagode` refaite à 3 toits.
 - Étape 82 du scénario : la carte d'essai `essai-decors` (faite par `essaiDecorsCarte` d'autotest.h), captures `82a` à `82f`.
-  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais).
+  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais) ; `ANIMONE3D_JUSQUA=<n>` s'arrête après celle-là.
 
 ### Studio IA : des prompts pour d'autres IA (page d'admin du NAS, demande de steve)
 
@@ -904,6 +942,24 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 - **Atelier → Cartes** : la force des ombres et des lumières d'une carte (Réglages de la carte), et un habitant de type « Lumière » à poser où l'on veut.
 - Dans le jeu : `source/eclairage.h`. Étape 94 du scénario (captures `94a` à `94i`), qui vérifie aussi le budget de dessin.
 
+### La Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23 ; style cosy et chibi)
+
+À côté de Bourg-Trèfle (la grande arche « Jeux »), une fête foraine avec cinq jeux, chacun en trois niveaux (Facile, Normal, Expert) :
+
+- **Course d'Animone** : un vrai circuit de trois tours. Chaque Animone court à sa façon d'après son squelette (vol, bonds, glisse, roule…). Sauter haies et souches (A),
+  éviter flaques et tonneaux, attraper des baies pour foncer (Y).
+- **Concours de pêche** : 90 secondes au bord de la mare contre d'autres pêcheurs, c'est le poids total qui compte.
+- **Cuisine rapide** : des clients passent commande ; prendre les bons ingrédients et servir avant qu'ils ne s'impatientent.
+- **Cache-cache** : dans un vrai village déjà visité. Le thermomètre dit si l'on chauffe, Y appelle les Animones, A les touche ; ceux qu'on trouve suivent en file.
+- **Rythme et danse** : sur la scène, avec son Animone, au rythme de la musique choisie.
+- **Tickets et échoppe** : les médailles donnent des tickets (avec un maximum par jour), échangés à l'échoppe contre des meubles, des tenues et des graines rares.
+- **Classement du village** : le meilleur score de chaque joueur, gardé sur le NAS (`/api/jeu/concours_*`, un concours `fete-<jeu>` par jeu).
+
+**Tout se règle** dans l'atelier → **Place des Jeux** (`contenu/jeux3d.json`, `serveur/atelier3d/jeux3d.js`) : durées, difficulté, médailles, tickets, lots et prix, et le plan du
+circuit, dont on attrape les points et les obstacles à la souris. Rien n'arrive aux joueurs avant « Publier ».
+Dans le jeu : `source/jeux3d.h` et `source/jeux_*.h`. Modèles et carte : `tools/jeux3d.py` (`--carte` refait la carte), tenues : `tools/personnages3d_jeux.py`.
+Étape 104 du scénario (captures 104a à 104w) ; un seul jeu : `ANIMONE3D_ETAPE=104 ANIMONE3D_JEUX=course|peche|cuisine|cache|danse|vues|echoppe`.
+
 ### Bâtiments, intérieurs et meubles animés (idées 5, 6 et 7 choisies par steve, 2026-12-22 ; style cosy et chibi)
 
 - **Bâtiments** : les 38 bâtiments sont redessinés, ronds et trapus : tuiles en relief, poutres, lucarnes, jardinières, cheminées qui fument, moulin qui tourne.
@@ -936,3 +992,15 @@ téléphone) vibre aux coups forts et aux captures. **Options** : volume de la m
 Comme Animone 2D (`contenu/boutiques.json`) : la **Boutique des Exploits** à la Tour des défis, qui se paie en **Jetons d'Exploit**
 (gagnés aux missions du jour, au raid du week-end et aux gardiens de la tour), et le **marchand ambulant**, chaque jour dans un
 autre village avec quelques objets rares du jour.
+
+## Les icônes et les menus (demande de steve, 2026-12-23)
+
+Tous les menus ont un nouvel habillage cosy (papier crème, bord cousu, auvent, ruban), et chaque objet a son icône, partout où on le voit : sac, boutiques, cuisine, établi,
+commandes, maison, combat, récompenses. Le sac est une grille : les flèches vont d'un objet à l'autre, L / R changent de poche ; au doigt, on touche ou on balaie. Un objet reçu
+s'affiche un instant à l'écran. Un meuble montre son modèle 3D.
+
+- Changer une icône : page d'admin ou atelier → **Icônes** (forme, couleurs, petit signe, visage, ou une image PNG à soi), puis « Publier ». « Dessiner celles qui manquent » s'occupe des objets nouveaux ;
+  « Vérifier » dit lesquels n'en ont pas.
+- Les couleurs des menus : atelier → **Thème** ; « Style : pixel » remet l'habillage pixel art d'Animone 2D.
+- Fichiers : `contenu/icones/<objet>.png`, `contenu/icones3d.json`. Après avoir ajouté des objets : `node tools/icones_objets.js`.
+- Regarder toutes les pages : `ANIMONE3D_MENUS=<dossier> build-pc/animone3d` (`ANIMONE3D_VOIR="sac;boutique"` : seulement celles-là ; `ANIMONE3D_DOIGT=1` : comme sur un téléphone).

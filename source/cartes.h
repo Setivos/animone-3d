@@ -37,6 +37,7 @@ static Habitant *cartesHabitant(int id, int x, int z, const char *nom, const cha
     h->lect = lecteurNeuf(); h->bloqueAvant = C.bloque[z][x];
     return h;
 }
+#include "duel_club.h"      /* le Club des Cartes, le duel classé, la coupe, la bourse (il lui faut cartesHabitant) */
 static void ligueMaitreAjouter(void) {
     ligueCharger(); if (!LGD.mCarte[0] || strcmp(LGD.mCarte, C.id)) return;
     int x = LGD.mX, y = LGD.mY;
@@ -45,6 +46,7 @@ static void ligueMaitreAjouter(void) {
 }
 /* appelé par carteCharger (carte.h) une fois la carte lue */
 static void duelPnjAjouter(void) {
+    clubHabitants();                        /* le Club des Cartes (duel_club.h) */
     if (C.interieur && !C.npnj) return;
     duelCharger();
     for (int k = 0; k < ndd; k++) { DresD *d = &DD[k]; if (strcmp(d->carte, C.id)) continue;
@@ -59,7 +61,6 @@ static void duelPnjAjouter(void) {
 }
 /* les joueurs de duel.json (id 90000 et plus), et ceux posés dans l'éditeur de cartes (rôle « cartes » ou « cartes-champion ») */
 static int cartesEstJoueur(const Habitant *h) { return h->sorte == HB_PNJ && !strncmp(h->role, "cartes", 6); }
-static Habitant *duelPnj = NULL;
 static void duelPnjChoisi(int pick) {
     Habitant *o = duelPnj; duelPnj = NULL; if (!o) return;
     if (pick != 0) { dlgStart(o->nom, "Reviens quand tu veux ! Mes cartes t'attendent.", NULL); return; }
@@ -72,7 +73,8 @@ static void duelPnjChoisi(int pick) {
 }
 /* A devant un joueur de cartes (histoireParler) */
 static void duelDresseur(Habitant *o) {
-    duelCharger(); duelPnj = o;
+    duelCharger(); if (clubParler(o)) return;                /* quelqu'un du Club des Cartes (duel_club.h) */
+    duelPnj = o;
     if (!ligueAccepte(o)) { duelPnj = NULL; return; }       /* la ligue des cartes : dans l'ordre (duel_ligue.h) */
     int neuf = duelDeckDepart();
     static char t[400]; static const char *ch[2] = {"Un duel !", "Pas maintenant"};

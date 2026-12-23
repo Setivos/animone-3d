@@ -3185,6 +3185,278 @@
    "description": "Un fruit cueilli sur un arbre fruitier du village. Pour cuisiner."
   },
   {
+   "id": "graine-ble",
+   "nom": "Graines : blé",
+   "type": "graine",
+   "prix": 40,
+   "description": "À planter au potager (printemps, été, automne) : donne blé.",
+   "seul3d": true
+  },
+  {
+   "id": "ble",
+   "nom": "Blé",
+   "type": "ingredient",
+   "prix": 25,
+   "description": "Des épis bien mûrs, prêts pour le moulin.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-salade",
+   "nom": "Graines : salade",
+   "type": "graine",
+   "prix": 45,
+   "description": "À planter au potager (printemps, été) : donne salade.",
+   "seul3d": true
+  },
+  {
+   "id": "salade",
+   "nom": "Salade",
+   "type": "ingredient",
+   "prix": 30,
+   "description": "Une salade croquante et toute fraîche.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-radis",
+   "nom": "Graines : radis",
+   "type": "graine",
+   "prix": 35,
+   "description": "À planter au potager (printemps, automne) : donne radis.",
+   "seul3d": true
+  },
+  {
+   "id": "radis",
+   "nom": "Radis",
+   "type": "ingredient",
+   "prix": 22,
+   "description": "De petits radis roses qui croquent.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-oignon",
+   "nom": "Graines : oignon",
+   "type": "graine",
+   "prix": 45,
+   "description": "À planter au potager (printemps, été, automne) : donne oignon.",
+   "seul3d": true
+  },
+  {
+   "id": "oignon",
+   "nom": "Oignon",
+   "type": "ingredient",
+   "prix": 25,
+   "description": "Un oignon doré. Il fait un peu pleurer.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-petit-pois",
+   "nom": "Graines : petits pois",
+   "type": "graine",
+   "prix": 50,
+   "description": "À planter au potager (printemps) : donne petits pois.",
+   "seul3d": true
+  },
+  {
+   "id": "petit-pois",
+   "nom": "Petits pois",
+   "type": "ingredient",
+   "prix": 28,
+   "description": "Des petits pois sucrés dans leur cosse.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-aubergine",
+   "nom": "Graines : aubergine",
+   "type": "graine",
+   "prix": 70,
+   "description": "À planter au potager (été, automne) : donne aubergine.",
+   "seul3d": true
+  },
+  {
+   "id": "aubergine",
+   "nom": "Aubergine",
+   "type": "ingredient",
+   "prix": 40,
+   "description": "Une aubergine brillante et joufflue.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-poireau",
+   "nom": "Graines : poireau",
+   "type": "graine",
+   "prix": 60,
+   "description": "À planter au potager (automne, hiver) : donne poireau.",
+   "seul3d": true
+  },
+  {
+   "id": "poireau",
+   "nom": "Poireau",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Un grand poireau, parfait pour la soupe.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-tournesol",
+   "nom": "Graines : tournesol",
+   "type": "graine",
+   "prix": 80,
+   "description": "À planter au potager (été) : donne tournesol.",
+   "seul3d": true
+  },
+  {
+   "id": "tournesol",
+   "nom": "Tournesol",
+   "type": "ingredient",
+   "prix": 45,
+   "description": "Une grande fleur souriante. Les abeilles l'adorent.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-fruit-etoile",
+   "nom": "Graine étoilée",
+   "type": "graine",
+   "prix": 0,
+   "description": "Une graine rare, trouvée en explorant ou après un combat. À planter au potager (toute l'année) : donne fruit étoile.",
+   "seul3d": true
+  },
+  {
+   "id": "fruit-etoile",
+   "nom": "Fruit étoile",
+   "type": "ingredient",
+   "prix": 300,
+   "description": "Un fruit rare en forme d'étoile, qui brille la nuit.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-fruit-lune",
+   "nom": "Graine de lune",
+   "type": "graine",
+   "prix": 0,
+   "description": "Une graine rare, trouvée en explorant ou après un combat. À planter au potager (automne, hiver) : donne fruit de lune.",
+   "seul3d": true
+  },
+  {
+   "id": "fruit-lune",
+   "nom": "Fruit de lune",
+   "type": "ingredient",
+   "prix": 350,
+   "description": "Un fruit rare en croissant de lune, doux et frais.",
+   "seul3d": true
+  },
+  {
+   "id": "graine-fleur-arc-en-ciel",
+   "nom": "Graine arc-en-ciel",
+   "type": "graine",
+   "prix": 0,
+   "description": "Une graine rare, trouvée en explorant ou après un combat. À planter au potager (printemps, été) : donne fleur arc-en-ciel.",
+   "seul3d": true
+  },
+  {
+   "id": "fleur-arc-en-ciel",
+   "nom": "Fleur arc-en-ciel",
+   "type": "ingredient",
+   "prix": 500,
+   "description": "Une fleur très rare : chaque pétale a sa couleur.",
+   "seul3d": true
+  },
+  {
+   "id": "plant-pommier",
+   "nom": "Jeune pommier",
+   "type": "graine",
+   "prix": 600,
+   "description": "Un petit arbre à planter au verger de la ferme : il donne pomme, saison après saison.",
+   "seul3d": true
+  },
+  {
+   "id": "pomme",
+   "nom": "Pomme",
+   "type": "ingredient",
+   "prix": 30,
+   "description": "Une pomme rouge et brillante.",
+   "seul3d": true
+  },
+  {
+   "id": "plant-cerisier",
+   "nom": "Jeune cerisier",
+   "type": "graine",
+   "prix": 700,
+   "description": "Un petit arbre à planter au verger de la ferme : il donne cerises, saison après saison.",
+   "seul3d": true
+  },
+  {
+   "id": "cerise",
+   "nom": "Cerises",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Des cerises sucrées, toujours par deux.",
+   "seul3d": true
+  },
+  {
+   "id": "plant-citronnier",
+   "nom": "Jeune citronnier",
+   "type": "graine",
+   "prix": 800,
+   "description": "Un petit arbre à planter au verger de la ferme : il donne citron, saison après saison.",
+   "seul3d": true
+  },
+  {
+   "id": "citron",
+   "nom": "Citron",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Un citron plein de soleil.",
+   "seul3d": true
+  },
+  {
+   "id": "plant-noisetier",
+   "nom": "Jeune noisetier",
+   "type": "graine",
+   "prix": 650,
+   "description": "Un petit arbre à planter au verger de la ferme : il donne noisettes, saison après saison.",
+   "seul3d": true
+  },
+  {
+   "id": "noisette",
+   "nom": "Noisettes",
+   "type": "ingredient",
+   "prix": 35,
+   "description": "Une poignée de noisettes à croquer.",
+   "seul3d": true
+  },
+  {
+   "id": "lait",
+   "nom": "Lait frais",
+   "type": "ingredient",
+   "prix": 45,
+   "description": "Du lait tout frais de la ferme.",
+   "seul3d": true
+  },
+  {
+   "id": "foin",
+   "nom": "Foin",
+   "type": "ingredient",
+   "prix": 10,
+   "description": "Le repas préféré des animaux de la ferme : à mettre dans la mangeoire.",
+   "seul3d": true
+  },
+  {
+   "id": "legume-dore",
+   "nom": "Légume doré",
+   "type": "ingredient",
+   "prix": 400,
+   "description": "Une récolte rarissime, toute dorée ! Le jury du concours du village va adorer.",
+   "seul3d": true
+  },
+  {
+   "id": "legume-geant",
+   "nom": "Légume géant",
+   "type": "ingredient",
+   "prix": 250,
+   "description": "Si gros qu'il faut les deux bras ! Parfait pour le concours du village.",
+   "seul3d": true
+  },
+  {
    "id": "perle-marees",
    "nom": "Perle des Marées",
    "type": "cle",
@@ -3551,6 +3823,54 @@
    "type": "meuble",
    "prix": 260,
    "description": "Un petit objet à poser sur une table, un comptoir ou une commode (ou par terre).",
+   "seul3d": true
+  },
+  {
+   "id": "ticket-fete",
+   "nom": "Ticket de la fête",
+   "type": "cle",
+   "prix": 0,
+   "description": "Gagné aux jeux de la Place des Jeux. À échanger à l'échoppe de Ticko.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-trophee-fete",
+   "nom": "Trophée de la fête",
+   "type": "meuble",
+   "prix": 0,
+   "description": "La grande coupe étoilée de la Place des Jeux. Elle brille un peu le soir.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-peluche-fete",
+   "nom": "Peluche géante",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Une énorme peluche à câliner, gagnée à la Place des Jeux.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-lampion-geant",
+   "nom": "Lampion de fête",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un gros lampion doré qui se balance doucement et éclaire la nuit.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-borne-fete",
+   "nom": "Petite borne de jeu",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Une borne arrondie aux couleurs de la fête, pour décorer le salon.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-barbe-a-papa",
+   "nom": "Machine à barbe à papa",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Elle sent bon le sucre chaud. Un nuage rose tourne dans la cuve.",
    "seul3d": true
   },
   {

@@ -31,8 +31,9 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_N };      /* les outils du héros (outils.h) */
 #define MAX_RECOLTE 160
 #define MAX_CMD 6
+#define JARDIN_MAX 96                      /* les parcelles où quelque chose pousse, ou labourées */
 #define MAX_RESERVE 600
-#define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
+#define MAXCARTES 900                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
 enum { AP_PEAU, AP_VISAGE, AP_YEUX, AP_NEZ, AP_JOUES, AP_CHEVEUX, AP_BARBE, AP_HAUT, AP_BAS, AP_CHAUSSURES, AP_CHAPEAU, AP_ACCESSOIRE, AP_N };   /* visage, yeux, nez, joues : demande de steve 2026-12-14 ; barbe : 2026-12-21 */
 typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look;   /* taille : en %, 0 = 100 (60 : un enfant ; demande de steve 2026-12-14) */
@@ -73,7 +74,13 @@ typedef struct {
     char collecPris[48][40]; int ncollecPris, collecJour;  /* les points brillants ramassés aujourd'hui */
     /* le Village des Joueurs et le jardin (village.h) */
     int terrain, champs;                                   /* mon terrain (1 à 15, 0 : aucun) ; mes parcelles achetées */
-    struct { char ou[48], plante[24]; int etape, arrose; double t; } jardin[40]; int njardin;   /* ce qui pousse : « <carte>:<id> » */
+    struct { char ou[48], plante[24]; int etape, arrose; double t; int q, nuis; }   /* q : 1 normale, 2 dorée, 3 géante (0 : pas encore mûre) ; nuis : une chenille gourmande */
+        jardin[JARDIN_MAX]; int njardin;   /* ce qui pousse : « <carte>:<id> » */
+    char laboure[JARDIN_MAX][48]; int nlaboure;             /* les parcelles labourées, prêtes à semer (ferme_donnees.h) */
+    /* la ferme (ferme.h) : parcelles achetées, épouvantail, ruches, arbres du verger, animaux, foin de la mangeoire, derniers concours */
+    struct { int champs, epouvantail, maison; double vu; float foin; int concLeg, concJar, nruche, narbre, nbete;
+        struct { int id; float acc; } ruche[6]; struct { int id; char arbre[24]; double plante, cueilli; } arbre[16];
+        struct { char sorte[24], nom[24]; float acc; int calin; } bete[12]; } ferme;
     /* la maison (maison.h) : les meubles posés, le sol et les murs choisis */
     Meuble meubles[MAX_MEUBLES]; int nmeubles;
     char maisonSol[32], maisonMur[32];
@@ -90,7 +97,9 @@ typedef struct {
     int expActive, expDuree; double expDebut, expFin; char expCarte[40], expNom[48];
     /* le Duel d'Animones (duel.h, route.h) : la collection (b : dont brillantes), le deck, les decks enregistrés, la Route des Cartes,
        les cartes de mes Animones et le tournoi scellé (mêmes clés qu'Animone 2D : cartesDuel, deckDuel, decksDuel, vivant.route…) */
-    struct { char id[32]; int n, b; } cartes[MAXCARTES]; int ncartes;
+    struct { char id[32]; int n, b, var, vc; } cartes[MAXCARTES]; int ncartes;    /* var : les variantes rares qu'on a (un bit par index de VARI), vc : celle qu'on montre (1 + index, 0 : la carte normale) */
+    struct { char ext[20]; int sorte, type, n; } boosters[24]; int nboosters;    /* les boosters gardés, à ouvrir quand on veut (duel_plus.h) */
+    char dfJour[12]; int dfProg[8], dfPris;                /* les défis du jour des cartes (duel_plus.h) : le jour, où on en est, ceux déjà payés */
     char deck[40][32]; int ndeck;
     char dkNom[10][24], dkCartes[10][1400];
     char route[6000]; int routeMeilleur, routeJourFait;
@@ -156,7 +165,9 @@ static int condition(const char *s) {
 /* ---- le sac ---- */
 /* « bulle » (la Bulle simple) est comptée dans P.bulles ; les autres sortes (Super Bulle, Bulle Onde…) sont des objets du sac */
 static int sacCompte(const char *id) { if (!strcmp(id, "bulle")) return P.bulles; for (int i = 0; i < P.nsac; i++) if (!strcmp(P.sac[i].id, id)) return P.sac[i].n; return 0; }
+static void objetRecu(const char *id, int n);          /* icones.h : « + 2 Planche » à l'écran, avec son icône */
 static void sacAjouter(const char *id, int n) {
+    objetRecu(id, n);
     if (!strcmp(id, "bulle")) { P.bulles += n; if (P.bulles < 0) P.bulles = 0; return; }
     for (int i = 0; i < P.nsac; i++) if (!strcmp(P.sac[i].id, id)) { P.sac[i].n += n; if (P.sac[i].n <= 0) { P.sac[i] = P.sac[--P.nsac]; } return; }
     if (n > 0 && P.nsac < MAX_SAC) { snprintf(P.sac[P.nsac].id, 32, "%s", id); P.sac[P.nsac++].n = n; }

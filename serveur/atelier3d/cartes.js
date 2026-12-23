@@ -13,7 +13,7 @@ const SOLS = [['.', 'herbe', '#7cc24f'], [',', 'herbe fleurie', '#86c95a'], ['='
   ['a', 'parquet', '#c08a52'], ['b', 'parquet clair', '#dcb07a'], ['j', 'carrelage', '#e8e4dc'], ['q', 'carrelage bleu', '#a8c8e0'], ['s', 'tapis rose', '#e89ab4'],
   ['y', 'tapis bleu', '#6a8fd0'], ['A', 'tapis vert', '#6ab06a'], ['B', 'paillasson', '#a87a4a'], ['C', 'tatami', '#d8cc8a'], ['D', 'pierre', '#a8a29a'],
   ['E', 'parquet sombre', '#7a4f30'], ['F', 'marbre', '#efeae4'], ['G', 'terre battue', '#b8916a'], ['H', 'parquet blanc', '#efe4d0'], ['I', 'parquet acajou', '#8a3f2a'],
-  ['J', 'damier', '#d8d4cc'], ['K', 'carrelage vert', '#8ac0a0'], ['L', 'moquette grise', '#9a9a9e'], ['Q', 'moquette violette', '#8a6ab0'], ['U', 'tomettes', '#c8704a'], ['V', 'tapis de Noël', '#c83a3a']];
+  ['J', 'damier', '#d8d4cc'], ['K', 'carrelage vert', '#8ac0a0'], ['L', 'moquette grise', '#9a9a9e'], ['Q', 'moquette violette', '#8a6ab0'], ['U', 'tomettes', '#c8704a'], ['V', 'tapis de Noël', '#c83a3a'], ['Y', 'moquette d\'arcade', '#6a56a8']];
 const SOLC = Object.fromEntries(SOLS.map(s => [s[0], s[2]]));
 const OUTILS = [['camera', '🎥 Vue'], ['sol', '🖌 Sol'], ['haut', '⛰ Hauteur'], ['decor', '🌳 Décor'], ['maison', '🏠 Bâtiment'], ['habitant', '🧑 Habitant'], ['passage', '🚪 Passage'],
   ['depart', '⭐ Départ'], ['choisir', '👆 Choisir'], ['gomme', '🧽 Gomme']];
@@ -25,13 +25,14 @@ const HAB_TYPES = [
   ['cartes', '🃏 Joueur de cartes', {role: 'cartes', niveau: 5, argent: 200}], ['cartes-champion', '🏆 Champion de cartes', {role: 'cartes-champion', niveau: 20, argent: 1000}],
   ['dresseur', '⚔ Dresseur (combat)', {dresseur: true, equipe: '', argent: 300, vue: 3, vaincu: ['Bien joué !']}],
   ['exploits', '🎖 Boutique des Exploits', {role: 'exploits'}], ['ranch', '🐄 Fermière du ranch', {role: 'ranch'}], ['pension', '🥚 Pension', {role: 'pension'}],
+  ...[['accueil', '🎪 Accueil des jeux'], ['course', '🏁 Course d\'Animone'], ['peche', '🎣 Concours de pêche'], ['cuisine', '🍳 Cuisine rapide'], ['cache', '🙈 Cache-cache'], ['danse', '💃 Grand bal'], ['echoppe', '🎁 Échoppe aux tickets']].map(([k, n]) => ['fete-' + k, n, {role: 'fete-' + k}]),
   ['panneau', '🪧 Panneau', {panneau: true}], ['lumiere', '💡 Lumière', {lumiere: '#ffd890', rayon: 180}],
   ['recolte', '🪓 À récolter (arbre, rocher, fleurs)', {recolte: 'arbre'}]];
 const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard', 'lumiere', 'rayon', 'vacille', 'recolte'];
-const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension'];
+const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension', 'fete-accueil', 'fete-course', 'fete-peche', 'fete-cuisine', 'fete-cache', 'fete-danse', 'fete-echoppe'];
 // les objets spéciaux (ils ont leur propre fiche dans le formulaire)
 const HAB_SPECIAUX = ['coffre', 'objet', 'animone', 'barriere', 'interrupteur', 'plaque', 'arbuste', 'obstacle', 'source', 'rocher', 'message', 'scene', 'lumiere',
-  'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid'];
+  'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid', 'ferme'];
 const HAB_ACTIONS = [['immobile', '🧍 Reste sur place'], ['regarde', '👀 Regarde autour de lui'], ['hasard', '🎲 Marche au hasard'], ['trajet', '🛤 Suit un trajet']];
 function habTypeDe(h) {
   if (h.recolte) return 'recolte'; if (h.lumiere) return 'lumiere'; if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';

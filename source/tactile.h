@@ -14,7 +14,7 @@ static void tacAjouter(BoutonT *b, int *n, const char *nom, int quoi, Col c) {
     if (*n >= TAC_MAX) return;
     BoutonT *t = &b[(*n)++]; snprintf(t->nom, sizeof t->nom, "%s", nom); t->quoi = quoi; t->rang = 0; t->c = c;
 }
-static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_TENUES || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER || MN.page == PG_MAISON || MN.page == PG_FLUIDITE; }
+static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_TENUES || MN.page == PG_FERME || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER || MN.page == PG_MAISON || MN.page == PG_FLUIDITE; }
 
 /* les boutons de la page, à leur place */
 static int tacBoutons(BoutonT *b) {
@@ -46,7 +46,7 @@ static int tacBoutons(BoutonT *b) {
     case PG_BOUTIQUE: if (s < nl) TB(!strcmp(MN.marchand->vend[s], "booster-duel") ? "Ouvrir le magasin" : !strcmp(MN.marchand->vend[s], TENUES_LIGNE) ? "Essayer" : "Acheter", PB_A, MINT); break;
     case PG_TENUES: TB("De dos", PB_Y, GRIS); if (s < nl) TB(tenueAMoi(s) ? "La mettre" : "Acheter", PB_A, tenueAMoi(s) ? MINT : SUN); break;
     case PG_OPTIONS:
-        if (s < OPT_GUIDE || (s >= OPT_SAISON && s <= OPT_BRUME)) { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } else TB(s == NOPT - 1 ? "Retour au menu" : "Ouvrir", PB_A, MINT);
+        if (s < OPT_GUIDE || (s >= OPT_SAISON && s <= OPT_CARTES3D)) { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } else TB(s == NOPT - 1 ? "Retour au menu" : "Ouvrir", PB_A, MINT);
         break;
     case PG_APPARENCE: {
         if (s >= GR_HASARD) { TB(s == GR_HASARD ? "Au hasard" : "Terminé", PB_A, MINT); break; }
@@ -84,6 +84,7 @@ static int tacBoutons(BoutonT *b) {
         TB("Saison", PB_SAISON, MN.page == PG_SAISON ? SHADE(PINK, 0.35f) : GRIS);
         if (s < nl && (MN.page != PG_SUCCES || (succesObtenu(&SU[s]) && SU[s].titre[0]))) { TB(MN.page == PG_SAISON ? "Prendre" : "Porter ce titre", PB_A, MINT); b[n - 1].rang = 1; }
         break;
+    case PG_FERME: if (FM.mode == FP_VENTE && s < nl) TB("Tout vendre", PB_Y, SUN); if (s < nl && fermeBouton()) TB(fermeBouton(), PB_A, MINT); break;
     case PG_GRAINES: if (s < nl) TB("Planter", PB_A, MINT); break;
     case PG_CADEAU: if (s < nl) TB("Offrir", PB_A, MINT); break;
     case PG_AVENTURES: TB("Ouvrir", PB_A, MINT); break;
@@ -130,7 +131,7 @@ static void tactileMaj(void) {
     if (!TACTILE) return;
     e2Toile();
     if (IN.balaye) switch (MN.page) {          /* balayer : la page, l'Animone, la région, la poche d'après (vers la gauche) ou d'avant */
-        case PG_FICHE: case PG_GUIDE: case PG_SAC: if (MN.page != PG_SAC || MN.cible < 0) { if (IN.balaye > 0) IN.droite = 1; else IN.gauche = 1; } break;
+        case PG_FICHE: case PG_GUIDE: case PG_SAC: if (MN.page != PG_SAC || MN.cible < 0) { if (MN.page == PG_SAC) { if (IN.balaye > 0) IN.rb = 1; else IN.lb = 1; } else if (IN.balaye > 0) IN.droite = 1; else IN.gauche = 1; } break;
         case PG_DEX: case PG_BADGES: case PG_MAISON: case PG_SUCCES: case PG_TITRES: case PG_SAISON: case PG_CARTE: if (IN.balaye > 0) IN.rb = 1; else IN.lb = 1; break;
     }
     if (!IN.tap) return;

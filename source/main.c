@@ -17,6 +17,7 @@
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "variantes.h"     /* les variantes rares : couleurs et accessoires */
 #include "jeu.h"
+#include "icones.h"        /* les icônes des objets et des menus, ce qu'on vient de recevoir */
 #include "carte.h"
 #include "poses.h"         /* les poses (gestes) et les expressions du visage des personnages */
 #include "apparence.h"     /* l'apparence du héros : coiffure, vêtements, chaussures, chapeau, accessoire, couleurs */
@@ -38,9 +39,11 @@
 #include "recolte.h"       /* la récolte sur les cartes : arbres, rochers, fleurs qui repoussent */
 #include "commandes.h"     /* les commandes des habitants : le tableau, l'établi des villages, la sauvegarde du craft */
 #include "compagnon.h"     /* l'Animone qui suit, en liberté : il cueille, il flaire la cachette du jour */
+#include "ferme_donnees.h" /* la ferme : ses réglages (ferme3d.json), la terre labourée, les aidants */
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
 #include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */
 #include "minijeux.h"      /* les mini-jeux des salles de jeux et leurs concours */
+#include "arcade.h"        /* la salle d'arcade : cinq jeux de plus, le menu des bornes, les médailles */
 #include "album.h"         /* l'album photo */
 #include "couleurs.h"      /* l'élevage de couleurs */
 #include "succes.h"        /* les missions du tableau, les médailles, les compteurs */
@@ -58,13 +61,17 @@
 #include "garde_robe.h"    /* Mon apparence : la garde-robe du héros (apparence.h) */
 #include "tenues.h"        /* les tenues de saison dans les boutiques */
 #include "apercu3d.h"      /* l'Animopédia en 3D : l'Animone tourne, toutes ses animations */
+#include "ferme.h"         /* la ferme du Trèfle : aidants, verger, ruches, élevage, concours */
 #include "fluidite.h"      /* Options : le test de fluidité (les modèles trop lourds pour la console) */
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
 #include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */
 #include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */
+#include "duel3d.h"        /* les cartes en 3D, leurs variantes rares */
+#include "duel_plus.h"     /* boosters gardés, decks, album, défis */
 #include "cartes.h"        /* le Duel dans le monde 3D : joueurs de cartes, menu, boutiques */
 #include "maison_plus.h"   /* ma maison : travaux, ensembles de meubles, note de déco, livre d'or, arroser chez un voisin */
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
+#include "jeux3d.h"        /* la Place des Jeux : course, pêche, cuisine rapide, cache-cache, danse ; les tickets et leur échoppe */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "sauvages.h"      /* les Animones sauvages qu'on voit sur les cartes : habitat, fuite, combat au contact */
@@ -231,6 +238,8 @@ int main(int argc, char **argv) {
     if (icones && *icones) { int n = iconesEcrire(icones); SDL_Log("%d icône(s) écrite(s) dans %s", n, icones); SDL_Quit(); return n ? 0 : 1; }
     const char *persos = getenv("ANIMONE3D_PERSOS");   /* les modèles de personnages dans plusieurs poses */
     if (persos && *persos) { int n = persosEcrire(persos); SDL_Log("%d image(s) écrite(s) dans %s", n, persos); SDL_Quit(); return n ? 0 : 1; }
+    const char *menus = getenv("ANIMONE3D_MENUS");   /* toutes les pages des menus, pour regarder (ecrans.h) */
+    if (menus && *menus) { int n = menusEcrire(menus); SDL_Log("%d image(s) écrite(s) dans %s", n, menus); SDL_Quit(); return n ? 0 : 1; }
     const char *modeles = getenv("ANIMONE3D_MODELES");   /* les bâtiments, décors, meubles et cartes, pour regarder (ecrans.h) */
     if (modeles && *modeles) { int n = modelesEcrire(modeles); SDL_Log("%d image(s) écrite(s) dans %s", n, modeles); SDL_Quit(); return n ? 0 : 1; }
 #endif

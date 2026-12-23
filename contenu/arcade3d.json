@@ -1,0 +1,247 @@
+{
+ "_aide": "La salle d'arcade (atelier → Salle d'arcade). « jeux » = le menu des bornes, dans l'ordre ; un jeu de minijeux.json (copie d'Animone 2D) n'y a que ce qui change. Dessins : tools/arcade3d.py. « borne » d'un jeu = le modèle de sa borne (vide : les bornes par défaut, chacune son tour) ; « ecran » : la place de l'affiche sur la borne (x, y, z, demi-taille, angle).",
+ "titre": "Salle d'arcade",
+ "tickets": true,
+ "jeux": [
+  {
+   "id": "briques",
+   "nom": "Casse-nuages",
+   "genre": "Casse-briques",
+   "aide": "Renvoie l'étoile avec ton trampoline et fais éclater tous les nuages. Attrape les cadeaux qui tombent !",
+   "secondes": 120,
+   "pieces": 3,
+   "couleur": "#ffb3cf",
+   "paliers": [
+    25,
+    55,
+    85
+   ],
+   "prix": [
+    "bonbon-dore:2",
+    "super-bulle:4",
+    "grande-baie:3"
+   ],
+   "vitesse": 1,
+   "vies": 3,
+   "largeur": 1,
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "labyrinthe",
+   "nom": "Labyrinthe gourmand",
+   "genre": "Labyrinthe",
+   "aide": "Mange toutes les baies sans te faire attraper. Une grosse baie endort les gourmands : croque-les !",
+   "secondes": 120,
+   "pieces": 3,
+   "couleur": "#a8e0a0",
+   "paliers": [
+    120,
+    250,
+    450
+   ],
+   "prix": [
+    "hyper-bulle:3",
+    "nectar:3",
+    "baie-douce:5"
+   ],
+   "vitesse": 1,
+   "vies": 3,
+   "gourmands": 3,
+   "sommeil": 7,
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "etoiles",
+   "nom": "Patrouille des étoiles",
+   "genre": "Tir spatial",
+   "aide": "Pilote ta fusée, évite les météores grognons et fais tomber le grand boss des étoiles.",
+   "secondes": 120,
+   "pieces": 3,
+   "couleur": "#b8a4f0",
+   "paliers": [
+    60,
+    150,
+    350
+   ],
+   "prix": [
+    "bulle-etoile:1",
+    "super-soin:3",
+    "poudre-ombre:3"
+   ],
+   "vitesse": 1,
+   "vies": 3,
+   "boss": 30,
+   "ennemis": 1,
+   "force": 1,
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "gelees",
+   "nom": "Gelées en cascade",
+   "genre": "Réflexion",
+   "aide": "Assemble quatre gelées de la même couleur pour les faire éclater. Les cascades rapportent beaucoup !",
+   "secondes": 150,
+   "pieces": 3,
+   "couleur": "#ffd890",
+   "paliers": [
+    40,
+    90,
+    160
+   ],
+   "prix": [
+    "grelot-chance:1",
+    "bonbon-dore:1",
+    "bonbon-calin:4"
+   ],
+   "vitesse": 1,
+   "couleurs": 4,
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "pince",
+   "nom": "Pince à peluches",
+   "genre": "Adresse",
+   "aide": "Vise, fais descendre la pince et rapporte des peluches. Une capsule cache peut-être un vrai cadeau !",
+   "secondes": 75,
+   "pieces": 3,
+   "couleur": "#ff9fc0",
+   "paliers": [
+    30,
+    70,
+    110
+   ],
+   "prix": [
+    "noeud-tendresse:1",
+    "biscuit-calin:4",
+    "grande-baie:3"
+   ],
+   "vitesse": 1,
+   "force": 1,
+   "lots": [
+    "baie-douce:3",
+    "bulle:3",
+    "super-bulle:1",
+    "bonbon-calin:2",
+    "biscuit-calin:2",
+    "nectar:1"
+   ],
+   "borne": "borne-pince",
+   "cache": false
+  },
+  {
+   "id": "baies",
+   "genre": "Réflexes",
+   "couleur": "#ffc4a0",
+   "paliers": [
+    15,
+    30,
+    50
+   ],
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "bulles",
+   "genre": "Tir",
+   "couleur": "#a0dcf8",
+   "paliers": [
+    15,
+    30,
+    45
+   ],
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "memoire",
+   "genre": "Mémoire",
+   "couleur": "#d0c0f8",
+   "paliers": [
+    40,
+    60,
+    80
+   ],
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "course",
+   "genre": "Vitesse",
+   "couleur": "#f8d8a0",
+   "paliers": [
+    35,
+    42,
+    50
+   ],
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "rythme",
+   "genre": "Musique",
+   "couleur": "#f8b0e0",
+   "paliers": [
+    40,
+    80,
+    130
+   ],
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "peche",
+   "genre": "Réflexes",
+   "couleur": "#98ccf8",
+   "paliers": [
+    10,
+    20,
+    30
+   ],
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "cache",
+   "genre": "Observation",
+   "couleur": "#b8e8a8",
+   "paliers": [
+    8,
+    15,
+    24
+   ],
+   "borne": "",
+   "cache": false
+  },
+  {
+   "id": "puzzle",
+   "genre": "Réflexion",
+   "couleur": "#f8d0a0",
+   "paliers": [
+    30,
+    55,
+    80
+   ],
+   "borne": "",
+   "cache": false
+  }
+ ],
+ "bornes": {
+  "defaut": [
+   "borne-rose",
+   "borne-bleue",
+   "borne-menthe",
+   "borne-lilas"
+  ],
+  "ecran": [
+   0,
+   1.08,
+   0.13,
+   0.25,
+   -10
+  ]
+ }
+}

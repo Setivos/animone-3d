@@ -273,11 +273,15 @@ def maj_installer(force=False):
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None),
-                 'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None),
+                 'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None), 'contenu/arcade3d.json': ('jeux', 'id'),
                  'contenu/saisons3d.json': ('saisons', 'id'),
+                 'contenu/icones3d.json': (None, None),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
-                 'contenu/maison3d.json': ('agrandissements', 'id'), 'contenu/objets.json': ('objets', 'id'),
-                 'contenu/cartes/boutique.json': ('habitants', 'nom')}
+                 'contenu/duel.json': ('extensions', 'id'), 'contenu/duel3d.json': (None, None),
+                 'contenu/maison3d.json': ('agrandissements', 'id'),
+                 'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
+                 'contenu/cartes/boutique.json': ('habitants', 'nom'),
+                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
 
 
 def piece_empreinte(formes):
@@ -386,11 +390,13 @@ def fusionner_gardes(gardes=None):
                 l = atelier_lire(rel[len('contenu/'):])
             except (KeyError, ValueError, MajErreur):
                 continue
-            ici = l['donnees']
+            ici = l['donnees']; nue = isinstance(ici, list) and isinstance(neuf, list)          # (cartes/liste.json : une liste toute seule)
+            if nue:
+                ici, neuf = {liste: ici}, {liste: neuf}
             n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste else 0       # (avant les nouvelles clés)
             n += fusionner_json(ici, neuf, liste, cle)
             if n:
-                atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
+                atelier_ecrire(rel[len('contenu/'):], ici[liste] if nue else ici, l['version'], '+ %d nouveautés de la Release' % n)
                 total += n
     return total
 
@@ -2269,6 +2275,10 @@ def contenu_verifier():
             souci(1, "Animones : « %s » est dans la liste, mais son fichier animones/%s.json manque." % (i, i), 'animones')
         else:
             anim[i] = j
+    sans = [o.get('nom', o.get('id')) for o in (_lj('objets.json', {}) or {}).get('objets', []) if o.get('type') != 'meuble'
+            and not os.path.exists(os.path.join(RACINE, 'icones', '%s.png' % o.get('id')))]
+    if sans:                      # (le jeu montre l'icône de leur type en attendant)
+        souci(0, "%d objet(s) sans icône : %s%s. Atelier → Icônes les dessine." % (len(sans), ', '.join(sans[:6]), '…' if len(sans) > 6 else ''), 'nas-icones')
     especes = set(anim)
     for a in _lj('attaques.json', []) or []:
         if isinstance(a, dict) and a.get('type') not in types:
@@ -2405,6 +2415,16 @@ def contenu_verifier():
         for o in _liste_objets(r.get('ingredients')) + _liste_objets(r.get('donne')):
             if o not in objets:
                 souci(1, "Recette %s : « %s » n'est pas un objet." % (r.get('id'), o), 'competences')
+    F = _lj('ferme3d.json', {}) or {}          # la ferme (source/ferme.h)
+    fo = [(p, k, 'plante') for p in F.get('plantes') or [] for k in ('graine', 'recolte', 'aussi')] + [(p, k, 'arbre') for p in (F.get('verger') or {}).get('arbres') or [] for k in ('plant', 'fruit')] + \
+         [(p, 'donne', 'animal') for p in (F.get('elevage') or {}).get('animaux') or []] + [(p, 'graine', 'graine rare') for p in F.get('grainesRares') or []] + \
+         [(F.get('ruches') or {}, 'objet', 'ruche'), (F.get('elevage') or {}, 'nourriture', 'mangeoire')] + [(p, 'objet', 'prix du concours') for p in (F.get('concours') or {}).get('prix') or []]
+    for p, k, quoi in fo:
+        if isinstance(p, dict) and p.get(k) and p[k] not in objets:
+            souci(1, "Ferme, %s %s : « %s » n'est pas un objet." % (quoi, p.get('nom', p.get('id', '')), p[k]), 'ferme')
+    for r in (F.get('aides') or {}).get('roles') or []:
+        if isinstance(r, dict) and r.get('type') not in types:
+            souci(1, "Ferme, aidants : le type « %s » n'existe pas." % r.get('type'), 'ferme')
     for p in (_lj('jardin.json', {}) or {}).get('plantes', []):
         for k in ('graine', 'recolte'):
             if p.get(k) and p[k] not in objets:
@@ -2429,6 +2449,46 @@ def contenu_verifier():
                 souci(0, "Décor de saison « %s » : la carte « %s » n'existe pas." % (nom, d.get('carte')), 'saisons')
             if d.get('type') not in decors:
                 souci(0, "Décor de saison « %s » : le décor « %s » n'est pas dans Modèles 3D → Décors." % (nom, d.get('type')), 'saisons')
+    ar = _lj('arcade3d.json', {}) or {}                                         # la salle d'arcade (arcade.h)
+    for x in ar.get('jeux', []):
+        nom = x.get('nom', x.get('id')); pl = x.get('paliers') or []
+        if len(pl) != 3 or not all(isinstance(v, (int, float)) for v in pl) or not 0 < pl[0] < pl[1] < pl[2]:
+            souci(0, "Salle d'arcade, %s : il faut trois paliers de médailles, du plus petit au plus grand." % nom, 'arcade')
+        for o in list(x.get('prix') or []) + list(x.get('lots') or []):
+            if str(o).split(':')[0].strip() not in objets:
+                souci(1, "Salle d'arcade, %s : « %s » n'est pas un objet." % (nom, o), 'arcade')
+        if x.get('borne') and x['borne'] not in decors:
+            souci(0, "Salle d'arcade, %s : la borne « %s » n'est pas dans Modèles 3D → Décors." % (nom, x['borne']), 'arcade')
+    for b in (ar.get('bornes') or {}).get('defaut') or []:
+        if b not in decors:
+            souci(0, "Salle d'arcade : la borne « %s » n'est pas dans Modèles 3D → Décors." % b, 'arcade')
+    jx = _lj('jeux3d.json', {}) or {}; n0 = 'Place des Jeux'                   # la Place des Jeux (jeux3d.h)
+    def _jx(k):
+        return jx.get(k) if isinstance(jx.get(k), dict) else {}
+    tenues = {p.get('id') for p in (_lj('apparence3d.json', {}) or {}).get('pieces', [])}
+    ou = [(_jx(k).get('nom', k), _jx(k).get('carte')) for k in ('course', 'peche', 'cuisine', 'danse')] + [('entrée', _jx('entree').get('carte')), ('entrée', _jx('entree').get('vers'))] + [('cache-cache', c) for c in _jx('cache').get('cartes') or []]
+    for nom, c in ou if jx else ():
+        if c not in cartes:
+            souci(1, "%s (%s) : la carte « %s » n'existe pas." % (n0, nom, c), 'jeux3d')
+    for e in (_jx('course').get('coureurs') or []) + (_jx('cache').get('animones') or []) + [p.get('animone') for p in _jx('peche').get('poissons') or []]:
+        if e not in especes:
+            souci(1, "%s : l'Animone « %s » n'existe pas." % (n0, e), 'jeux3d')
+    for l in _jx('echoppe').get('lots') or []:
+        if l.get('objet') and l['objet'] not in objets:
+            souci(1, "%s, échoppe : « %s » n'est pas un objet." % (n0, l['objet']), 'jeux3d')
+        if l.get('tenue') and l['tenue'] not in tenues:
+            souci(1, "%s, échoppe : la tenue « %s » n'existe pas." % (n0, l['tenue']), 'jeux3d')
+    for k in ('course', 'peche', 'cuisine', 'cache', 'danse'):
+        for p in _jx(k).get('prix') or []:
+            if _objet_cle(p) not in objets:
+                souci(1, "%s, prix de la semaine (%s) : « %s » n'est pas un objet." % (n0, _jx(k).get('nom', k), p), 'jeux3d')
+    ing = {i.get('id') for i in _jx('cuisine').get('ingredients') or []}
+    for r in _jx('cuisine').get('recettes') or []:
+        for i in r.get('dans') or []:
+            if i not in ing:
+                souci(1, "%s, recette « %s » : l'ingrédient « %s » n'existe pas." % (n0, r.get('nom'), i), 'jeux3d')
+    if jx and len((_jx('course').get('circuit') or {}).get('points') or []) < 4:
+        souci(1, "%s : le circuit a besoin d'au moins 4 points." % n0, 'jeux3d')
     return sorted(s, key=lambda x: -x['grave'])
 
 
@@ -3152,12 +3212,36 @@ def concours_ecrire(q):
     os.replace(c + '.tmp', c)
 
 
+def _concours_arcade():
+    """Le classement de la semaine des jeux de la salle d'arcade : « arcade-<jeu> », ses prix dans arcade3d.json (la version publiée ; minijeuxCharger de source/minijeux.h)."""
+    for dos in (publie_dossier(), RACINE):
+        try:
+            with open(os.path.join(dos, 'arcade3d.json'), encoding='utf-8') as f:
+                return {'arcade-%s' % j['id']: {'id': 'arcade-%s' % j['id'], 'jeu': j['id'], 'nom': 'Semaine %s' % j.get('nom', ''), 'prix': [str(p) for p in j['prix']]}
+                        for j in json.load(f).get('jeux', []) if isinstance(j, dict) and j.get('id') and isinstance(j.get('prix'), list) and j['prix']}
+        except (OSError, ValueError, TypeError):
+            continue
+    return {}
+
+
 def _concours_connus():
+    q = _concours_arcade()
     try:
         with open(os.path.join(RACINE, 'minijeux.json'), encoding='utf-8') as f:
-            return {c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)}
+            q.update({c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)})
     except (OSError, ValueError):
-        return {}
+        pass
+    for dossier in (publie_dossier(), RACINE):          # ceux de la Place des Jeux (source/jeux3d.h) : « fete-<jeu> », les prix publiés
+        try:
+            with open(os.path.join(dossier, 'jeux3d.json'), encoding='utf-8') as f:
+                j = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for k, v in j.items() if isinstance(j, dict) else ():
+            if isinstance(v, dict) and isinstance(v.get('prix'), list) and v['prix']:
+                q['fete-' + k] = {'id': 'fete-' + k, 'nom': v.get('nom', k), 'prix': [str(x) for x in v['prix']]}
+        break
+    return q
 
 
 def _concours_api(quoi, d, pid, p):
@@ -4229,7 +4313,7 @@ def _vue_rencontres(pid, maintenant):
         if df['de'] == pid and df['etat'] == 'refuse':
             r['refus'] = df['nomVers']; df['etat'] = 'vu'
     for rc in _rencontres.values():
-        if pid in (rc['j1'], rc['j2']) and rc['etat'] == 'encours' and not rc.get('tournoi'):
+        if pid in (rc['j1'], rc['j2']) and rc['etat'] == 'encours' and not rc.get('tournoi') and not rc.get('classe'):
             r['rencontre'] = {'id': rc['id'], 'genre': rc['genre'], 'role': 1 if rc['j1'] == pid else 2,
                               'nom': rc['noms'][rc['j2'] if rc['j1'] == pid else rc['j1']]}
     return r
@@ -5240,12 +5324,322 @@ def _api_scelle_classement(self, c):
     return {'classement': _classement('scelle', _borne(c.get('semaine'), 0, 10 ** 7, 0), p, None)}
 
 
+# ---------------------------------------------------------------- le duel classé, la coupe du week-end, la bourse d'échange (steve, 2026-12-23)
+# Réglages : contenu/duel3d.json (« classe », « coupe », « bourse »). États : donnees/duel-classe.json et donnees/duel-bourse.json.
+# Le jeu : source/duel_club.h. Chaque console calcule son duel ; le NAS trouve l'adversaire et compte les points, une fois par duel (« ticket »).
+_dc = {'classe': None, 'bourse': None}
+_dc_file = {}            # id de partie -> {'t', 'depuis', 'coupe', 'deck'} : ceux qui cherchent un adversaire en direct
+
+
+def _dc_etat(nom):
+    if _dc[nom] is None:
+        try:
+            with open(os.path.join(DONNEES, 'duel-%s.json' % nom), encoding='utf-8') as f:
+                _dc[nom] = json.load(f)
+        except (OSError, ValueError):
+            _dc[nom] = {}
+        if not isinstance(_dc[nom], dict):
+            _dc[nom] = {}
+    return _dc[nom]
+
+
+def _dc_ecrire(nom):
+    ch = os.path.join(DONNEES, 'duel-%s.json' % nom)
+    os.makedirs(DONNEES, exist_ok=True)
+    with open(ch + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(_dc_etat(nom), f, ensure_ascii=False, indent=1)
+    os.replace(ch + '.tmp', ch)
+
+
+def _dc_reglages(nom):
+    try:
+        with open(os.path.join(publie_dossier() if os.path.isfile(os.path.join(publie_dossier(), 'duel3d.json')) else RACINE, 'duel3d.json'), encoding='utf-8') as f:      # ce que voient les joueurs, pas le brouillon
+            r = json.load(f).get(nom)
+    except Exception:      # noqa: BLE001
+        r = None
+    return r if isinstance(r, dict) else {'actif': False}
+
+
+def _dc_lots(l, cle):
+    """Les lots d'une liste (paliers de points, places), propres et dans l'ordre."""
+    out = []
+    for x in l if isinstance(l, list) else []:
+        if isinstance(x, dict):
+            out.append({cle: _borne(x.get(cle), 0, 10 ** 6, 0), 'argent': _borne(x.get('pieces'), 0, 10 ** 6, 0), 'boosters': _borne(x.get('boosters'), 0, 20, 0),
+                        'titre': str(x.get('titre') or '')[:39]})
+    return sorted(out, key=lambda x: x[cle])
+
+
+def _dc_rang(points, reg):
+    r = {'nom': 'Débutant', 'couleur': '#b8c4a0', 'points': 0}
+    rangs = sorted([x for x in reg.get('rangs') or [] if isinstance(x, dict)], key=lambda x: _nombre(x.get('points'), 0, 10 ** 6))
+    suivant = None
+    for x in rangs:
+        if points >= _nombre(x.get('points'), 0, 10 ** 6):
+            r = x
+        elif suivant is None:
+            suivant = x
+    return r, suivant, rangs.index(r) if r in rangs else 0
+
+
+def _dc_depart(reg):
+    return _borne(reg.get('depart'), 0, 5000, 900)
+
+
+def _dc_coupe_cle(reg, jour):
+    """La coupe du jour (la date de son premier jour), ou '' quand elle est fermée."""
+    jours = [int(x) for x in reg.get('jours') or [] if isinstance(x, (int, float)) and 0 <= x <= 6]
+    if not reg.get('actif', True) or jour.weekday() not in jours:
+        return ''
+    d = jour
+    for _ in range(6):                       # remonte au premier jour de suite
+        if (d - datetime.timedelta(days=1)).weekday() not in jours:
+            break
+        d -= datetime.timedelta(days=1)
+    return d.isoformat() if len(jours) < 7 else (jour - datetime.timedelta(days=jour.weekday())).isoformat()
+
+
+def _dc_coupe_liste(co):
+    l = [dict(x, id=pid) for pid, x in (co.get('joueurs') or {}).items() if x.get('n')]
+    l.sort(key=lambda x: (-x.get('points', 0), -x.get('v', 0), x.get('n', 0), x.get('t', 0)))
+    return l
+
+
+def classe_maj():
+    """La fin d'une saison ou d'une coupe : les lots partent par courrier (une fois). Appelée à chaque demande et de temps en temps."""
+    st, jour, change = _dc_etat('classe'), _tn_auj(), False
+    reg, rco = _dc_reglages('classe'), _dc_reglages('coupe')
+    st.setdefault('joueurs', {})
+    mois = '%04d-%02d' % (jour.year, jour.month)
+    if not st.get('saison'):
+        st['saison'] = mois; change = True
+    if reg.get('saison', True) and st['saison'] != mois:
+        vieux = TOURNOI_MOIS[_borne(st['saison'][5:7], 1, 12, 1) - 1]
+        for pid, j in list(st['joueurs'].items()):
+            lot = None
+            for x in _dc_lots(reg.get('lots'), 'points'):
+                if j.get('max', j['points']) >= x['points']:
+                    lot = x
+            q = _parties.get(pid)
+            if q and j.get('n') and lot:
+                r = _dc_rang(j.get('max', j['points']), reg)[0]
+                _tn_lettre(q, 'La saison de %s du duel classé est finie. Ton meilleur rang : %s ! Voici ta récompense. La nouvelle saison commence, à toi de jouer !' % (vieux, r.get('nom', '')), lot, 'Le Club des Cartes')
+            d = _dc_depart(reg)
+            j.update({'points': int(d + (j['points'] - d) / 2), 'v': 0, 'd': 0, 'n': 0}); j['max'] = j['points']
+        st['saison'] = mois; change = True
+        journal('Duel classé : la saison %s commence' % mois)
+    co, cle = st.setdefault('coupe', {}), _dc_coupe_cle(rco, jour)
+    if co.get('cle') and co['cle'] != cle and not co.get('close'):
+        liste = _dc_coupe_liste(co)
+        for i, x in enumerate(liste):
+            lot = next((y for y in _dc_lots(rco.get('lots'), 'place') if i + 1 <= y['place']), None)
+            q = _parties.get(x['id'])
+            if q and lot:
+                _tn_lettre(q, '%s est finie ! Tu termines %s sur %d, avec %d points. Bravo, et à la prochaine !' % (rco.get('nom') or 'La coupe du week-end', '1er' if i == 0 else '%de' % (i + 1), len(liste), x['points']), lot, 'Le Club des Cartes')
+        co['close'] = 1; change = True
+        st['coupes'] = ([{'cle': co['cle'], 'podium': [{'nom': x.get('nom', '?'), 'points': x['points']} for x in liste[:3]]}] + st.get('coupes', []))[:20]
+        journal('Duel : la coupe du %s est finie (%d joueurs)' % (co['cle'], len(liste)))
+    if cle and co.get('cle') != cle:
+        st['coupe'] = {'cle': cle, 'joueurs': {}}; change = True
+    if change:
+        _dc_ecrire('classe')
+    return st, reg, rco, cle
+
+
+def _dc_moi(st, reg, p):
+    j = st['joueurs'].get(p['id'])
+    if not isinstance(j, dict) or 'points' not in j:
+        d = _dc_depart(reg)
+        j = st['joueurs'][p['id']] = {'points': d, 'max': d, 'v': 0, 'd': 0, 'n': 0}
+    j['nom'] = p['nom']
+    return j
+
+
+def _dc_coupe_reste(rco, co, pid):
+    return max(0, _borne(rco.get('duels'), 1, 50, 5) - (co.get('joueurs', {}).get(pid) or {}).get('n', 0))
+
+
+def _api_classe_etat(self, c):
+    p = session(c.get('jeton')); st, reg, rco, cle = classe_maj(); j = _dc_moi(st, reg, p); co = st['coupe']
+    r, suivant, k = _dc_rang(j['points'], reg)
+    tous = sorted([x for x in st['joueurs'].items() if x[1].get('n') or x[0] == p['id']], key=lambda x: (-x[1]['points'], x[1].get('nom', '')))
+    jour = _tn_auj(); fin = (jour.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
+    liste = _dc_coupe_liste(co) if cle or co.get('cle') else []
+    jours = [int(x) for x in rco.get('jours') or [] if isinstance(x, (int, float)) and 0 <= x <= 6]
+    dans = next((n for n in range(1, 8) if (jour + datetime.timedelta(days=n)).weekday() in jours), 0)
+    return {'actif': int(bool(reg.get('actif', True))), 'points': j['points'], 'v': j['v'], 'd': j['d'], 'max': j.get('max', j['points']), 'rang': r.get('nom', ''), 'couleur': r.get('couleur', ''), 'niveau': k,
+            'suivant': (suivant or {}).get('nom', ''), 'manque': int(_nombre(suivant.get('points'), 0, 10 ** 6) - j['points']) if suivant else 0, 'saison': TOURNOI_MOIS[jour.month - 1], 'jours': (fin - jour).days if reg.get('saison', True) else 0,
+            'place': [x[0] for x in tous].index(p['id']) + 1,
+            'classement': [{'nom': x[1].get('nom', '?'), 'points': x[1]['points'], 'rang': _dc_rang(x[1]['points'], reg)[0].get('nom', ''), 'couleur': _dc_rang(x[1]['points'], reg)[0].get('couleur', ''), 'moi': int(x[0] == p['id'])} for x in tous[:10]],
+            'coupe': {'actif': int(bool(rco.get('actif', True))), 'nom': str(rco.get('nom') or 'La coupe du week-end')[:40], 'ouverte': int(bool(cle)), 'dans': dans, 'reste': _dc_coupe_reste(rco, co, p['id']) if cle else 0,
+                      'duels': _borne(rco.get('duels'), 1, 50, 5), 'victoire': _borne(rco.get('victoire'), 0, 100, 3), 'defaite': _borne(rco.get('defaite'), 0, 100, 1),
+                      'points': (co.get('joueurs', {}).get(p['id']) or {}).get('points', 0), 'lots': _dc_lots(rco.get('lots'), 'place')[:5],
+                      'classement': [{'nom': x.get('nom', '?'), 'points': x['points'], 'n': x.get('n', 0), 'moi': int(x['id'] == p['id'])} for x in liste[:10]]}}
+
+
+def _dc_compter(st, reg, rco, p, gagne, contre, coupe):
+    """Un résultat : les points du classement (comme aux échecs) ou ceux de la coupe. Renvoie ce que le jeu affiche."""
+    if coupe:
+        co = st['coupe']; x = co.setdefault('joueurs', {}).setdefault(p['id'], {'points': 0, 'v': 0, 'n': 0})
+        g = _borne(rco.get('victoire'), 0, 100, 3) if gagne else _borne(rco.get('defaite'), 0, 100, 1)
+        x['nom'] = p['nom']; x['points'] += g; x['v'] += int(gagne); x['n'] += 1; x['t'] = int(time.time())
+        place = [y['id'] for y in _dc_coupe_liste(co)].index(p['id']) + 1
+        return {'coupe': 1, 'gagne': int(gagne), 'delta': g, 'points': x['points'], 'place': place, 'reste': _dc_coupe_reste(rco, co, p['id'])}
+    j = _dc_moi(st, reg, p); avant = _dc_rang(j['points'], reg)[2]
+    attendu = 1 / (1 + 10 ** ((contre - j['points']) / 400.0)); delta = int(round(_borne(reg.get('force'), 4, 100, 32) * ((1 if gagne else 0) - attendu)))
+    delta = max(1, delta) if gagne else min(0, delta)
+    j['points'] = max(0, j['points'] + delta); j['max'] = max(j.get('max', 0), j['points']); j['n'] += 1; j['v' if gagne else 'd'] += 1
+    r, _, k = _dc_rang(j['points'], reg)
+    return {'gagne': int(gagne), 'delta': delta, 'points': j['points'], 'rang': r.get('nom', ''), 'monte': int(k > avant), 'pieces': _borne(reg.get('pieces'), 0, 10 ** 5, 120) if gagne else 0}
+
+
+def _dc_deck(t):
+    """Le deck envoyé (« id,id,… » puis, à la ligne, ses fiches) : les noms des cartes seulement."""
+    return [x for x in re.split(r'[,\s]+', str(t or '').split('\n')[0][:1500]) if re.fullmatch(r'[a-z0-9_-]{1,40}', x)][:40]
+
+
+def _api_classe_chercher(self, c):
+    p = session(c.get('jeton')); st, reg, rco, cle = classe_maj(); pid, now = p['id'], time.time(); coupe = int(bool(c.get('coupe'))); j = _dc_moi(st, reg, p)
+    if not (rco if coupe else reg).get('actif', True):
+        return {'erreur': 'Le club est fermé pour le moment.'}
+    if coupe and not cle:
+        return {'erreur': 'La coupe est fermée : reviens ce week-end !'}
+    tk = j.get('ticket')
+    if tk and not c.get('suite') and not tk.get('neuf'):        # un duel jamais fini (la console éteinte en plein duel) : perdu
+        _dc_compter(st, reg, rco, p, False, tk.get('contre', j['points']), tk.get('coupe') and tk.get('cle') == st['coupe'].get('cle')); j.pop('ticket'); _dc_ecrire('classe'); tk = None
+    if tk and tk.get('neuf') and tk.get('combat') in _rencontres:              # l'autre m'a trouvé pendant que j'attendais
+        tk.pop('neuf'); _dc_ecrire('classe')
+        return {'combat': tk['combat'], 'nom': tk['nom'], 'ticket': tk['id']}
+    if coupe and not _dc_coupe_reste(rco, st['coupe'], pid):
+        return {'erreur': 'Tu as joué tous tes duels de la coupe. Les lots arrivent à la fin !'}
+    brut, deck = str(c.get('deck') or '')[:12000], _dc_deck(c.get('deck'))
+    if len(deck) < 8:
+        return {'erreur': 'Il te faut un deck complet.'}
+    j['deck'] = deck
+    for q in [q for q, a in _dc_file.items() if now - a['t'] > 8]:
+        del _dc_file[q]
+    libres = sorted([(abs(_dc_moi(st, reg, {'id': q, 'nom': a['nom']})['points'] - j['points']), q) for q, a in _dc_file.items() if q != pid and a['coupe'] == coupe])
+    if libres:
+        b = libres[0][1]; a = _dc_file.pop(b); _dc_file.pop(pid, None); jb = st['joueurs'][b]; cid = secrets.token_hex(6)
+        _rencontres[cid] = {'id': cid, 'genre': 'cartes', 'j1': b, 'j2': pid, 'classe': 1, 'etat': 'encours', 'graine': secrets.randbelow(2 ** 30) + 1, 'actions': {b: {}, pid: {}}, 'equipes': {b: a['deck'], pid: brut},
+                            'noms': {b: a['nom'], pid: p['nom']}, 'abandon': 0, 'raison': '', 'choix': {}, 'valide': {}, 't': now, 'vu': {b: now, pid: now}}
+        jb['ticket'] = {'id': secrets.token_hex(6), 'contre': j['points'], 'coupe': coupe, 'cle': cle, 'combat': cid, 'nom': p['nom'], 'neuf': 1}
+        j['ticket'] = {'id': secrets.token_hex(6), 'contre': jb['points'], 'coupe': coupe, 'cle': cle, 'combat': cid, 'nom': a['nom']}
+        _dc_ecrire('classe'); journal('Duel classé : %s contre %s' % (a['nom'], p['nom']))
+        return {'combat': cid, 'nom': a['nom'], 'ticket': j['ticket']['id']}
+    a = _dc_file.get(pid); depuis = a['depuis'] if a and a['coupe'] == coupe else now; attente = _borne(reg.get('attente'), 0, 120, 20)
+    autres = [x for x in _en_ligne() if x != pid]
+    if autres and now - depuis < attente:
+        _dc_file[pid] = {'t': now, 'depuis': depuis, 'coupe': coupe, 'deck': brut, 'nom': p['nom']}
+        return {'attente': 1, 'reste': int(attente - (now - depuis))}
+    _dc_file.pop(pid, None)
+    # personne : le deck d'un autre joueur (mené par l'ordinateur), sinon un adversaire du club, à peu près de mon niveau
+    ombres = sorted([(abs(x['points'] - j['points']), q) for q, x in st['joueurs'].items() if q != pid and len(x.get('deck') or []) >= 8 and q != j.get('dernier')])
+    k = _dc_rang(j['points'], reg)[2]
+    if ombres and random.random() < .7:
+        q = random.choice(ombres[:4])[1]; x = st['joueurs'][q]; j['dernier'] = q
+        r = {'nom': x.get('nom', 'Joueur'), 'niveau': 4, 'deck': ','.join(x['deck']), 'ombre': 1}; contre = x['points']
+    else:
+        j['dernier'] = ''
+        r = {'nom': random.choice(TOURNOI_DEFAUT['nomsIA']), 'niveau': max(1, min(5, k + 1)), 'deck': ''}; contre = j['points'] + random.randint(-60, 60)
+    j['ticket'] = {'id': secrets.token_hex(6), 'contre': contre, 'coupe': coupe, 'cle': cle, 'nom': r['nom']}
+    _dc_ecrire('classe')
+    return dict(r, ticket=j['ticket']['id'])
+
+
+def _api_classe_annuler(self, c):
+    """Je ne cherche plus ; ou le duel en direct n'a pas commencé (l'autre ne répond pas) : rien n'est compté."""
+    p = session(c.get('jeton')); _dc_file.pop(p['id'], None); j = _dc_moi(_dc_etat('classe') if _dc_etat('classe').get('joueurs') is not None else classe_maj()[0], _dc_reglages('classe'), p)
+    tk = j.get('ticket'); rc = _rencontres.get((tk or {}).get('combat') or '')
+    if tk and tk.get('combat') and (not rc or not any(rc['actions'].values())):
+        j.pop('ticket'); _dc_ecrire('classe')
+    return {'ok': 1}
+
+
+def _api_classe_resultat(self, c):
+    p = session(c.get('jeton')); st, reg, rco, cle = classe_maj(); j = _dc_moi(st, reg, p); tk = j.get('ticket')
+    if not tk or tk.get('id') != str(c.get('ticket')):
+        return dict(j.get('bilan') or {'gagne': 0, 'delta': 0, 'points': j['points']}, deja=1)
+    gagne = bool(c.get('gagne'))
+    if tk.get('combat'):                       # en direct : un seul des deux a gagné, le premier résultat fait foi
+        res = st.setdefault('directs', {}); autre = res.pop(tk['combat'], None)
+        if autre is not None:
+            gagne = not autre
+        else:
+            res[tk['combat']] = int(gagne)
+            for k in list(res)[:-50]:
+                res.pop(k)
+    coupe = bool(tk.get('coupe'))
+    if coupe and tk.get('cle') != st['coupe'].get('cle'):
+        bilan = {'gagne': int(gagne), 'delta': 0, 'points': 0, 'coupe': 1, 'finie': 1}
+    else:
+        bilan = _dc_compter(st, reg, rco, p, gagne, tk.get('contre', j['points']), coupe)
+    j.pop('ticket'); j['bilan'] = bilan; _dc_ecrire('classe')
+    return bilan
+
+
+# la bourse : je pose une carte et je dis laquelle je veux ; qui l'a me l'échange, même quand je ne joue pas (la carte arrive par courrier)
+def _bo_carte(c):
+    c = c if isinstance(c, dict) else {}
+    i = str(c.get('id') or '')
+    if not re.fullmatch(r'[a-z0-9_-]{1,40}', i) or i.startswith('perso-'):
+        return None
+    return {'id': i, 'b': int(bool(c.get('b'))), 'v': str(c.get('v') or '')[:120] if re.fullmatch(r'[a-z0-9,_-]*', str(c.get('v') or '')) else ''}
+
+
+def bourse_maj():
+    st, reg, now = _dc_etat('bourse'), _dc_reglages('bourse'), time.time()
+    a = st.setdefault('annonces', []); vieux = [x for x in a if now - x['t'] > _borne(reg.get('jours'), 1, 60, 7) * 86400]
+    for x in vieux:
+        q = _parties.get(x['pid'])
+        if q:
+            _c_courrier(q, {'de': "La bourse d'échange", 'texte': "Personne n'a pris ta carte cette fois. La revoilà !", 'cartesPlus': [x['donne']]})
+    if vieux:
+        st['annonces'] = [x for x in a if x not in vieux]; _dc_ecrire('bourse')
+    return st, reg
+
+
+def _api_bourse_liste(self, c):
+    p = session(c.get('jeton')); st, reg = bourse_maj()
+    return {'actif': int(bool(reg.get('actif', True))), 'max': _borne(reg.get('max'), 1, 20, 3), 'annonces': [{'id': x['id'], 'nom': x['nom'], 'donne': x['donne'], 'veut': x['veut'], 'mien': int(x['pid'] == p['id'])} for x in reversed(st['annonces'])][:120]}
+
+
+def _api_bourse_poser(self, c):
+    p = session(c.get('jeton')); st, reg = bourse_maj(); d, v = _bo_carte(c.get('donne')), _bo_carte({'id': c.get('veut')})
+    if not reg.get('actif', True):
+        return {'erreur': 'La bourse est fermée pour le moment.'}
+    if not d or not v or d['id'] == v['id']:
+        return {'erreur': 'Cette annonce est incomplète.'}
+    if len([x for x in st['annonces'] if x['pid'] == p['id']]) >= _borne(reg.get('max'), 1, 20, 3):
+        return {'erreur': 'Tu as déjà le nombre maximum d\'annonces.'}
+    st['annonces'].append({'id': secrets.token_hex(5), 'pid': p['id'], 'nom': p['nom'], 'donne': d, 'veut': v['id'], 't': int(time.time())}); _dc_ecrire('bourse')
+    return {'ok': 1}
+
+
+def _api_bourse_prendre(self, c):
+    p = session(c.get('jeton')); st, reg = bourse_maj(); x = next((x for x in st['annonces'] if x['id'] == str(c.get('annonce'))), None); d = _bo_carte(c.get('donne'))
+    if not x:
+        return {'erreur': "Trop tard : quelqu'un a déjà fait cet échange."}
+    mien = x['pid'] == p['id']
+    if not mien and (not d or d['id'] != x['veut']):
+        return {'erreur': 'Ce n\'est pas la carte demandée.'}
+    if not mien:
+        q = _parties.get(x['pid'])
+        if q:
+            _c_courrier(q, {'de': "La bourse d'échange", 'texte': '%s a échangé sa carte contre la tienne !' % p['nom'], 'cartesPlus': [d]})
+        journal('Bourse : %s et %s échangent %s contre %s' % (x['nom'], p['nom'], x['donne']['id'], d['id']))
+    st['annonces'].remove(x); _dc_ecrire('bourse')
+    return {'ok': 1, 'carte': x['donne']}
+
+
 CARTES_NAS = {'tournoi/etat': _api_tournoi_etat, 'tournoi/inscrire': _api_tournoi_inscrire, 'tournoi/ronde': _api_tournoi_ronde,
               'draft/creer': _api_draft_creer, 'draft/rejoindre': _api_draft_rejoindre, 'draft/etat': _api_draft_etat,
               'draft/quitter': _api_draft_quitter, 'draft/lancer': _api_draft_lancer, 'draft/choisir': _api_draft_choisir,
               'draft/deck': _api_draft_deck, 'draft/resultat': _api_draft_resultat,
               'route/score': _api_route_score, 'route/classement': _api_route_classement,
-              'scelle/score': _api_scelle_score, 'scelle/classement': _api_scelle_classement}
+              'scelle/score': _api_scelle_score, 'scelle/classement': _api_scelle_classement,
+              'classe/etat': _api_classe_etat, 'classe/chercher': _api_classe_chercher, 'classe/annuler': _api_classe_annuler, 'classe/resultat': _api_classe_resultat,
+              'bourse/liste': _api_bourse_liste, 'bourse/poser': _api_bourse_poser, 'bourse/prendre': _api_bourse_prendre}
 
 
 
@@ -5279,6 +5673,11 @@ def mj_programme_boucle():
     while True:
         time.sleep(30)
         try:
+            with _jeu_verrou:
+                if os.path.isfile(os.path.join(DONNEES, 'duel-classe.json')):
+                    classe_maj()                 # la fin d'une saison ou de la coupe du week-end : les lots partent, même si personne ne joue
+                if os.path.isfile(os.path.join(DONNEES, 'duel-bourse.json')):
+                    bourse_maj()
             mj_programme_maj()
         except Exception as e:      # noqa: BLE001
             journal('Maître du jeu (programmé) : %r' % e)

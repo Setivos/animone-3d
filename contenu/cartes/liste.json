@@ -275,6 +275,11 @@
   "interieur": false
  },
  {
+  "id": "club-cartes",
+  "nom": "Le Club des Cartes",
+  "interieur": true
+ },
+ {
   "id": "col-des-neiges",
   "nom": "Col des Neiges",
   "interieur": false
@@ -322,6 +327,11 @@
  {
   "id": "falaises-du-corbeau",
   "nom": "Falaises du Corbeau",
+  "interieur": false
+ },
+ {
+  "id": "ferme",
+  "nom": "La ferme du Trèfle",
   "interieur": false
  },
  {
@@ -917,6 +927,11 @@
  {
   "id": "voltaville",
   "nom": "Voltaville",
+  "interieur": false
+ },
+ {
+  "id": "place-des-jeux",
+  "nom": "Place des Jeux",
   "interieur": false
  }
 ]

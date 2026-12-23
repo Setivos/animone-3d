@@ -115,7 +115,7 @@ const D2 = (() => {
   const optEspR = v => `<option value="">(aucun)</option>` + (D.creatures || []).map(c => `<option value="${esc(c.id)}"${c.id === v ? ' selected' : ''}>${esc(c.nom)}</option>`).join('');
 
   /* un champ : {cle, nom, type, aide, min, max, choix} ; type : texte, long, nombre, case, couleur, objet, carte, espece, choix,
-     mots (une liste « a, b, c »), cartes (cases à cocher), lignes (un tableau d'objets : colonnes = champs) */
+     mots (une liste « a, b, c »), jours (de la semaine, 0 = lundi), cartes (cases à cocher), lignes (un tableau d'objets : colonnes = champs) */
   function rgChamp(ch, v, id) {
     const aide = ch.aide ? `<p class="aide">${ch.aide}</p>` : '';
     const lab = `<label for="${id}">${esc(ch.nom)}</label>`;
@@ -123,17 +123,19 @@ const D2 = (() => {
       case 'case': return `<div><label class="case"><input type="checkbox" id="${id}"${v ? ' checked' : ''}> ${esc(ch.nom)}</label>${aide}</div>`;
       case 'nombre': return `<div>${lab}<input id="${id}" type="number" value="${esc(v == null ? '' : v)}"${ch.min != null ? ` min="${ch.min}"` : ''}${ch.max != null ? ` max="${ch.max}"` : ''} step="any">${aide}</div>`;
       case 'couleur': return `<div>${lab}<input id="${id}" type="color" value="${esc(v || '#ffd86b')}">${aide}</div>`;
-      case 'long': return `<div style="flex:1 1 100%">${lab}<textarea id="${id}" rows="${ch.lignes || 3}">${esc(v || '')}</textarea>${aide}</div>`;
+      case 'long': return `<div style="grid-column:1/-1;min-width:0;overflow-x:auto">${lab}<textarea id="${id}" rows="${ch.lignes || 3}">${esc(v || '')}</textarea>${aide}</div>`;
       case 'objet': return `<div>${lab}<select id="${id}">${optObjetsRg(v)}</select>${aide}</div>`;
       case 'carte': return `<div>${lab}<select id="${id}">${optCartesR(v)}</select>${aide}</div>`;
       case 'espece': return `<div>${lab}<select id="${id}">${optEspR(v)}</select>${aide}</div>`;
       case 'choix': return `<div>${lab}<select id="${id}">${ch.choix.map(([k, n]) => `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>${aide}</div>`;
-      case 'mots': return `<div style="flex:1 1 100%">${lab}<input id="${id}" value="${esc(Array.isArray(v) ? v.join(', ') : (v || ''))}">${aide}</div>`;
-      case 'cartes': return `<div style="flex:1 1 100%">${lab}<div class="ligne" style="flex-wrap:wrap;max-height:160px;overflow:auto">${(D.cartes || []).filter(k => !k.interieur).map(k =>
+      case 'mots': return `<div style="grid-column:1/-1;min-width:0;overflow-x:auto">${lab}<input id="${id}" value="${esc(Array.isArray(v) ? v.join(', ') : (v || ''))}">${aide}</div>`;
+      case 'jours': return `<div style="grid-column:1/-1;min-width:0;overflow-x:auto">${lab}<div class="ligne" style="flex-wrap:wrap">${['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'].map((n, i) =>
+        `<label class="case" style="margin-right:10px"><input type="checkbox" class="${id}" value="${i}"${(v || []).includes(i) ? ' checked' : ''}> ${n}</label>`).join('')}</div>${aide}</div>`;
+      case 'cartes': return `<div style="grid-column:1/-1;min-width:0;overflow-x:auto">${lab}<div class="ligne" style="flex-wrap:wrap;max-height:160px;overflow:auto">${(D.cartes || []).filter(k => !k.interieur).map(k =>
         `<label class="case" style="margin-right:10px"><input type="checkbox" class="${id}" value="${esc(k.id)}"${(v || []).includes(k.id) ? ' checked' : ''}> ${esc(k.nom || k.id)}</label>`).join('')}</div>${aide}</div>`;
       case 'lignes': {
         const L = Array.isArray(v) ? v : [];
-        return `<div style="flex:1 1 100%"><h3>${esc(ch.nom)}</h3>${aide}<table class="tableau" id="${id}"><tr>${ch.colonnes.map(c => `<th>${esc(c.nom)}</th>`).join('')}<th></th></tr>
+        return `<div style="grid-column:1/-1;min-width:0;overflow-x:auto"><h3>${esc(ch.nom)}</h3>${aide}<table class="tableau reglages" id="${id}"><tr>${ch.colonnes.map(c => `<th>${esc(c.nom)}</th>`).join('')}<th></th></tr>
           ${L.map((l, i) => `<tr>${ch.colonnes.map((c, k) => `<td>${rgChamp(Object.assign({}, c, {nom: '', aide: ''}), lirePar(l, c.cle), `${id}_${i}_${k}`)}</td>`).join('')}
             <td><button class="petit danger" data-rgsuppr="${id}:${i}">✕</button></td></tr>`).join('')}</table>
           <button class="petit" data-rgplus="${id}">+ une ligne</button></div>`;
@@ -147,6 +149,7 @@ const D2 = (() => {
       case 'case': return coche(id);
       case 'nombre': { const x = parseFloat(val(id)); return isNaN(x) ? ancien : x; }
       case 'mots': { const l = val(id).split(',').map(s => s.trim()).filter(Boolean); return typeof ancien === 'string' ? l.join(', ') : l; }
+      case 'jours': return [...document.querySelectorAll('.' + id + ':checked')].map(x => +x.value);
       case 'cartes': { const l = [...document.querySelectorAll('.' + id + ':checked')].map(x => x.value), a = Array.isArray(ancien) ? ancien : [];
           return a.filter(x => l.includes(x)).concat(l.filter(x => !a.includes(x))); }          // l'ordre compte (le marchand ambulant change de ville chaque jour)
       case 'lignes': return (Array.isArray(ancien) ? ancien : []).map((l, i) => { const o = copie(l || {}); ch.colonnes.forEach((c, k) => ecrirePar(o, c.cle, rgLire(c, `${id}_${i}_${k}`, lirePar(l, c.cle)))); return o; });
@@ -414,6 +417,13 @@ const EFFETS_TENUS = {attaque: 'attaque plus forte (× bonus)', defense: 'défen
   type: 'attaques de son type plus fortes (amulette)', critique: 'coups critiques deux fois plus souvent', restes: 'récupère des PV chaque tour (part : bonus)',
   baie: 'mange sa baie à moitié des PV (part rendue : bonus), une fois', remede: 'guérit son état une fois', ceinture: 'tient bon avec 1 PV en pleine forme, une fois',
   xp: 'gagne plus d\'expérience (× bonus)', amitie: 'devient ami plus vite'};
+/* l'icône d'un nouvel objet (icones3d.js ; la page Icônes la changera) */
+async function iconeNouvelle(o) {
+  const l = await api('atelier/lire', {chemin: 'icones3d.json'}), J = l.donnees; if ((J.objets || {})[o.id]) return;
+  const r = icDeviner(o), png = await icPNG(r), octets = Uint8Array.from(atob(png.split(',')[1]), c => c.charCodeAt(0));
+  const q = await fetch('/api/admin/envoyer?chemin=' + encodeURIComponent('icones/' + o.id + '.png'), {method: 'POST', credentials: 'same-origin', body: octets}); if (!q.ok) return;
+  (J.objets = J.objets || {})[o.id] = r; await api('atelier/ecrire', {chemin: 'icones3d.json', donnees: J, version: l.version});
+}
 page('objets', ['objets.json'], async () => {
   const SI = {capture: '🫧', soin: '🍒', rappel: '✨', bonbon: '🍬', repousse: '🌫', fuite: '🚪', evolution: '💎', cle: '🗝', friandise: '🍪', graine: '🌱', plat: '🍲', meuble: '🪑',
     ingredient: '🧺', collection: '🦋', tenu: '🎗', parchemin: '📜'};
@@ -421,10 +431,10 @@ page('objets', ['objets.json'], async () => {
     nouveauTexte: 'Nouvel objet',
     elements: () => D.objets,
     cherche: o => (SORTES[o.type] || SORTES.soin)[0],
-    item: o => `<span class="ico-obj"${o.couleur ? ` style="background:${esc(o.couleur)}"` : ''}>${SI[o.type] || '📦'}</span>
+    item: o => `<span class="ico-obj"${o.couleur && o.type === 'meuble' ? ` style="background:${esc(o.couleur)}"` : ''}>${o.type === 'meuble' ? SI.meuble : `<img src="/icones/${encodeURIComponent(o.id)}.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain" onerror="this.replaceWith('${SI[o.type] || '📦'}')">`}</span>
       <div><div>${esc(o.nom)}</div><div class="n">${esc((SORTES[o.type] || SORTES.soin)[0])} · ${o.prix ? o.prix + ' pièces' : 'pas en boutique'}</div></div>`,
     nouveau: () => ({id: '', nom: '', type: 'soin', pv: 30, prix: 100, description: ''}),
-    fiche: sel => `${champ('Nom affiché', sel.nom || '', 'f_nom')}
+    fiche: sel => `${sel.id ? `<p class="aide"><img src="/icones/${encodeURIComponent(sel.id)}.png" alt="" style="width:72px;height:72px;vertical-align:middle" onerror="this.remove()"> Son icône dans le sac et les boutiques : <a href="#nas-icones">Icônes</a>.</p>` : ''}${champ('Nom affiché', sel.nom || '', 'f_nom')}
         ${champ('Identifiant (minuscules, sans accent)', sel.id || '', 'f_id', 'text', sel.id ? 'readonly' : '')}
         <div class="rang">
           <div><label>Sorte d'objet</label><select id="f_type">${Object.entries(SORTES).map(([k, [n]]) => `<option value="${k}"${(sel.type || 'soin') === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
@@ -476,6 +486,7 @@ page('objets', ['objets.json'], async () => {
       if (t === 'tenu') { o.effet = val('f_teffet'); o.bonus = num('f_tbonus', 1.2); o.type_bonus = val('f_ttype'); }
       if (t === 'parchemin') o.attaque = val('f_patt');
       const r = await appel('objet', {objet: o});
+      if (!r.erreur && !sel.id && t !== 'meuble') await iconeNouvelle(o).catch(() => {});        // un nouvel objet : son icône devinée d'après son nom
       return r.erreur ? r : {id: o.id};
     },
     supprimer: sel => appel('supprimer', {quoi: 'objet', id: sel.id}),

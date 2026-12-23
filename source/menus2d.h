@@ -25,10 +25,9 @@
 static void listeZone(float *x, float *y, float *w, float *h) { e2Toile(); *x = SXv(LST_X); *y = SYv(LST_Y); *w = LST_W * K2; *h = LST_PAS * K2 - 6 * ECH; }
 static float dxEcart(void) { e2Toile(); return (PAN_X + 30 - LST_X - LST_W) * K2; }
 static int lignesVues(void) { return 7; }
-/* le bouton Retour (au doigt) : en haut à gauche, sauf dans le sac où il est en bas du panneau (sacDessiner2D) */
+/* le bouton Retour (au doigt) : en haut à gauche */
 static void retourZone(float *x, float *y, float *w, float *h) {
     e2Toile();
-    if (MN.page == PG_SAC && MN.cible < 0) { *x = SXv((W - 760) / 2.f + 30); *y = SYv(DH - 96); *w = 170 * K2; *h = 60 * K2; return; }
     *x = SXv(40); *y = SYv(18); *w = 170 * K2; *h = 56 * K2;
 }
 /* au doigt : la place des boutons de tactile.h, en bas du panneau de droite */
@@ -39,30 +38,117 @@ static void ligneRect(int k, float *x, float *y, float *w, float *h) { *x = LST_
 
 /* ---------------------------------------------------------------- les pièces communes des pages */
 static int cadrePlein;                        /* 1 : pas de panneau à droite (la page prend toute la largeur) */
+/* la couleur du store d'une page (theme.json → menu) */
+static Col pageCoul(void) {
+    int c = 4;
+    switch (MN.page) {
+    case PG_EQUIPE: case PG_FICHE: case PG_RESERVE: c = 0; break; case PG_SAC: case PG_BOUTIQUE: case PG_MARCHE: case PG_SAISON: case PG_MAISON: c = 1; break;
+    case PG_DEX: case PG_APERCU: case PG_COLLEC: c = 2; break; case PG_ATELIER: case PG_GRAINES: case PG_FERME: case PG_COMMANDES: case PG_BADGES: c = 3; break;
+    case PG_APPARENCE: case PG_TENUES: case PG_CADEAU: c = 6; break; case PG_OPTIONS: case PG_TOUCHES: case PG_NAS: case PG_GUIDE: c = 5; break; }
+    return THEME.menu[c];
+}
+/* ses pièces, en haut à droite */
+static void bourse(void) {
+    char b[48]; snprintf(b, sizeof b, "%d", P.argent); float w = textW(b, 21) + 62;
+    if (THEME.pixel) { snprintf(b, sizeof b, "%d pièces", P.argent); w = textW(b, 19) + 23; pastille(b, W - 44 - w / 2, 46, 19, SUN); return; }
+    panelCol(W - 40 - w, 28, w, 38, 19, SHADE(SUN, .3f)); drawUI(UI_PIECE, W - 40 - w + 20, 46, 46); text(b, W - 56, 47, 21, INK, 2, 0, INK);
+}
 static void cadre(const char *titre) {
     e2Toile();
-    fillRect(0, 0, W, DH, WITHA(CLAIR, 0.96f));
+    fondPage(pageCoul());
     if (!cadrePlein) panel(PAN_X, PAN_Y, W - PAN_X - 40, DH - PAN_Y - 44, 22);
     cadrePlein = 0;
     enTete(titre, 46);
     if (touchMode) button("Retour", 40, 18, 170, 56, 0, GRIS);
-    char b[48]; snprintf(b, sizeof b, "%d pièces", P.argent);
-    float w = textW(b, 19) + 23; pastille(b, W - 44 - w / 2, 46, 19, SUN);
+    bourse();
 }
 /* le fond d'une ligne de liste (en coordonnées de l'écran : pour les pages de vie.h…) */
 static void ligneFond(float x, float y, float w, float h, int sel) { e2Toile(); carteListe(TXv(x), TYv(y), w / K2, h / K2, 18, sel, sel ? CLAIR : CREAM); }
+/* l'image de la prochaine ligne : ligneIco(« ui:… » ou l'id d'un objet), ligneEsp(un Animone). Sans rien demander, une ligne qui
+   porte le nom d'un objet (« 4 x Planche ») montre son icône (objetDuTexte, icones.h). */
+static char LI_ICO[44]; static int LI_ESP = -1;
+static void ligneIco(const char *id) { snprintf(LI_ICO, sizeof LI_ICO, "%s", id ? id : ""); }
+static void ligneEsp(int esp) { LI_ESP = esp; }
 static void ligneListe(int k, int sel, const char *g, const char *d) {
-    float x, y, w, h; ligneRect(k, &x, &y, &w, &h);
+    float x, y, w, h, dec = 26; ligneRect(k, &x, &y, &w, &h);
     carteListe(x, y, w, h, 18, sel, sel ? CLAIR : CREAM);
-    float tg = 24; while (tg > 16 && textW(g, tg) > w - 60 - (d && d[0] ? textW(d, 19) : 0)) tg -= 1;
-    text(g, x + 26, y + h / 2, tg, INK, 0, 0, INK);
-    if (d && d[0]) text(d, x + w - 20, y + h / 2, 19, DOUX, 2, 0, INK);
+    const char *id = LI_ICO[0] ? LI_ICO : LI_ESP >= 0 ? NULL : objetDuTexte(g);
+    if (LI_ESP >= 0) { drawEsp(LI_ESP, x + 50, y + h - 3, 72, 0, 1, HEX(0xffffff)); dec = 96; }
+    else if (id && !strncmp(id, "ui:", 3)) { uiNom(id + 3, x + 50, y + h / 2, 62); dec = 90; }
+    else if (id) { objIco(id, x + 50, y + h / 2, sel ? 72 : 66, 1); dec = 94; }
+    LI_ICO[0] = 0; LI_ESP = -1;
+    float tg = 24; while (tg > 15 && textW(g, tg) > w - dec - 34 - (d && d[0] ? textW(d, 19) : 0)) tg -= 1;
+    text(g, x + dec, y + h / 2, tg, INK, 0, 0, INK);
+    if (d && d[0]) text(d, x + w - 20, y + h / 2, 19, DOUX2, 2, 0, INK);
+}
+/* un objet en grand, en haut du panneau de droite (x, y, w : sur la toile) : son icône sur un rond de couleur, son nom, ce qu'il est,
+   sa description ; renvoie la hauteur où continuer */
+static const char *objetGenre(const char *id) {
+    const char *t = jstr(objetDe(id), "type", !strcmp(id, "bulle") ? "capture" : "");
+    static const char *G[][2] = {{"soin", "Soin"}, {"rappel", "Soin"}, {"friandise", "Friandise"}, {"bonbon", "Bonbon"}, {"capture", "Bulle"}, {"graine", "Graine"}, {"ingredient", "Ingrédient"},
+        {"plat", "Plat cuisiné"}, {"meuble", "Meuble"}, {"collection", "Trésor de collection"}, {"tenu", "Objet à tenir"}, {"evolution", "Évolution"}, {"repousse", "Répulsif"}};
+    for (size_t i = 0; i < sizeof G / sizeof G[0]; i++) if (!strcmp(G[i][0], t)) return G[i][1];
+    return "Objet";
+}
+static void icoTout(const char *id, float cx, float cy, float t, float alpha) { if (!strncmp(id, "ui:", 3)) uiNom(id + 3, cx, cy, t); else objIco(id, cx, cy, t, alpha); }
+static float objetPanneauPlus(const char *id, float x, float y, float w, const char *nom, const char *sous, const char *d) {
+    float cx = x + w / 2; Col c = !strcmp(objetGenre(id), "Bulle") ? SKY : !strcmp(objetGenre(id), "Soin") ? PINK : !strcmp(objetGenre(id), "Meuble") ? SUN : MINT;
+    fillCircle(cx, y + 84, 88, WITHA(c, .28f)); fillCircle(cx, y + 84, 70, WITHA(SHADE(c, .5f), .55f));
+    fillCircle(cx, y + 150, 34, RGBA(70, 36, 18, .06f));
+    icoTout(id, cx, y + 82 + 3 * sinf(gTime * 2.2f), 158, 1);
+    if (!nom) nom = !strcmp(id, "bulle") ? "Bulle" : objetNom(id); float tn = 32; while (tn > 20 && textW(nom, tn) > w - 30) tn -= 1;
+    text(nom, cx, y + 196, tn, INK, 1, 0, INK);
+    pastille(sous && sous[0] ? sous : objetGenre(id), cx, y + 236, 17, SHADE(c, .35f));
+    if (!d) d = !strcmp(id, "bulle") ? "Les Bulles se lancent pendant un combat pour attraper un Animone sauvage." : jstr(objetDe(id), "description", "");
+    int n = wrapText(d, x + 24, y + 282, w - 48, 21, DOUX2, 27, -1, 1);
+    return y + 282 + n * 27 + 8;
+}
+static float objetPanneau(const char *id, float x, float y, float w, const char *sous) { return objetPanneauPlus(id, x, y, w, NULL, sous, NULL); }
+static float pageObjet(const char *id, const char *nom, const char *sous, const char *desc) { e2Toile(); return SYv(objetPanneauPlus(id, PAN_X, PAN_Y + 12, W - PAN_X - 40, nom, sous, desc)); }
+/* ce qu'il faut : une case par ingrédient, avec ce qu'on a (vert : assez, rouge : il en manque) */
+static float pageBesoins(const char *titre, float y, int n, const char *const *ids, const int *q) {
+    e2Toile(); float yy = TYv(y), x0 = PAN_X, w = W - PAN_X - 40, c = 118, x = x0 + (w - n * c + 14) / 2; char b[48];
+    if (titre) { text(titre, x0 + w / 2, yy + 10, 19, DOUX2, 1, 0, INK); yy += 32; }
+    for (int i = 0; i < n; i++, x += c) { int a = sacCompte(ids[i]), ok = a >= q[i];
+        carteListe(x, yy, c - 14, 92, 18, 0, ok ? SHADE(MINT, .6f) : SHADE(PINK, .65f)); objIco(ids[i], x + (c - 14) / 2, yy + 42, 78, ok ? 1 : .55f);
+        snprintf(b, sizeof b, "%d / %d", a, q[i]); pastille(b, x + (c - 14) / 2, yy + 92, 17, ok ? MINT : HEX(0xffb3a8));
+        const char *nom = nomObjet(ids[i]); float t = 14; while (t > 10 && textW(nom, t) > c - 4) t -= .5f; text(nom, x + (c - 14) / 2, yy + 120, t, DOUX2, 1, 0, INK); }
+    return SYv(yy + 140);
+}
+static float pageLigneIco(const char *id, const char *t, float y, unsigned coul) {
+    e2Toile(); float yy = TYv(y); if (id && id[0]) icoTout(id, PAN_X + 54, yy + 14, 46, 1);
+    int n = wrapText(t, PAN_X + 86, yy + 14, W - PAN_X - 40 - 116, 21, HEX(coul), 26, -1, 1); return SYv(yy + 18 + n * 26 + 10);
+}
+/* la marmite des mélanges (outils.h) : quatre places */
+static void marmiteDessiner(void) {
+    e2Toile(); float x0 = PAN_X, w = W - PAN_X - 40, cx = x0 + w / 2; char b[32];
+    uiNom("cuisine", cx, 176 + 3 * sinf(gTime * 2), 150);
+    text("Dans la marmite", cx, 280, 28, INK, 1, 0, INK);
+    for (int g = 0; g < 4; g++) { float x = cx - 4 * 66 + g * 132 + 7, y = 312; int on = g < MX.n;
+        if (!on) { fillRRect(x, y, 118, 118, 22, WITHA(DOUX, .10f)); couture(x + 6, y + 6, 106, 106, 16, WITHA(DOUX, .35f)); text("+", x + 59, y + 57, 40, SHADE(DOUX, .4f), 1, 0, INK); continue; }
+        carteListe(x, y, 118, 118, 22, 0, SHADE(SUN, .5f)); objIco(MX.ing[g], x + 59, y + 52, 92, 1);
+        snprintf(b, sizeof b, "%.28s", nomObjet(MX.ing[g])); float t = 16; while (t > 10 && textW(b, t) > 108) t -= .5f; text(b, x + 59, y + 103, t, INK, 1, 0, INK); }
+}
+/* une collection : tous ses trésors, une silhouette pour ceux qu'on n'a pas encore trouvés */
+static void collecDessiner(int c) {
+    e2Toile(); float x0 = PAN_X + 28, w = W - PAN_X - 40 - 56; int nt = 0, n = 0, tot, vus = collCatCompte(c, &tot); char b[64];
+    for (int i = 0; i < NCITEM; i++) nt += CITEM[i].cat == c;
+    text(CCAT[c].nom, x0, PAN_Y + 34, 28, INK, 0, 0, INK); snprintf(b, sizeof b, "%d / %d", vus, tot); pastille(b, x0 + w - 40, PAN_Y + 34, 19, SUN);
+    int cols = nt > 20 ? 6 : 5, rangs = (nt + cols - 1) / cols; float pas = w / cols, ph = fminf(pas + 22, (DH - 44 - 100 - PAN_Y - 62) / (float)(rangs ? rangs : 1)), t = fminf(pas - 14, ph - 30);
+    for (int i = 0; i < NCITEM; i++) if (CITEM[i].cat == c) {
+        int connu = collConnu(CITEM[i].id); float x = x0 + (n % cols) * pas + pas / 2, y = PAN_Y + 62 + (n / cols) * ph; n++;
+        if (connu) carteListe(x - t / 2, y, t, t, 16, 0, SHADE(SUN, .7f)); else fillRRect(x - t / 2, y, t, t, 16, WITHA(DOUX, .12f));
+        if (connu) objIco(CITEM[i].id, x, y + t / 2, t * .92f, 1); else { GLuint g = iconeObjetTex(CITEM[i].id); Tex2 q = {g, 1, 1}; texDessiner(q, 0, 0, 1, 1, x - t * .4f, y + t * .1f, t * .8f, t * .8f, .28f, HEX(0x3c2314)); }
+        for (int e = 0; e < CITEM[i].rarete; e++) starShape(x - (CITEM[i].rarete - 1) * 6 + e * 12, y + t - 4, 7, connu ? HEX(0xf0a830) : SHADE(DOUX, .4f));
+        snprintf(b, sizeof b, "%s", connu ? objetNom(CITEM[i].id) : "???"); float tt = 14; while (tt > 9 && textW(b, tt) > pas - 4) tt -= .5f; text(b, x, y + t + 13, tt, connu ? INK : DOUX, 1, 0, INK);
+    }
+    wrapText(CCAT[c].desc, x0, DH - 44 - 66 - panBas() * .6f, w, 18, DOUX2, 23, -1, 1);
 }
 /* une liste plus longue que l'écran : la barre de défilement (comme le carnet d'Animone 2D) */
 static void defilement(int n) {
     int vues = lignesVues(); if (n <= vues) return;
     float hh = vues * LST_PAS - 8, bh = hh * vues / n, by = LST_Y + (hh - bh) * MN.premier / (float)(n - vues), x = LST_X + LST_W + 8;
-    panelCol(x, LST_Y, 12, hh, 6, HEX(0xd9d0dc)); panelCol(x, by, 12, bh, 6, SUN);
+    panelCol(x, LST_Y, 12, hh, 6, GRIS); panelCol(x, by, 12, bh, 6, SUN);
 }
 static void aide(const char *t) { if (touchMode) return; e2Toile(); text(t, W / 2.f, DH - 18, 16, DOUX2, 1, 0, INK); }
 static void barre(float x, float y, float w, float h, float f, unsigned c) { e2Toile(); barreUI(TXv(x), TYv(y), w / K2, h / K2, f, HEX(c)); }
@@ -83,14 +169,14 @@ static void monDetail(const Mon *m, float x, float y, float w, float h) {
     if (strcmp(m->surnom, e->nom)) snprintf(b, sizeof b, "%s, niveau %d", e->nom, m->niv); else snprintf(b, sizeof b, "Niveau %d", m->niv);
     text(b, x + 230, y + 88, 26, DOUX, 0, 0, INK);
     { int n = coeurs(m); float hx = x + w - 34;     /* l'amitié : 5 cœurs */
-      for (int i = 4; i >= 0; i--, hx -= 30) heartShape(hx, y + 84, 11, i < n ? HEX(0xff6f9f) : HEX(0xe6d6e0));
+      for (int i = 4; i >= 0; i--, hx -= 30) heartShape(hx, y + 84, 11, i < n ? HEX(0xff6f9f) : GRIS);
       if (m->ami >= 255) text("Inséparables !", x + w - 30, y + 116, 18, HEX(0xd94f86), 2, 0, INK); }
     for (int i = 0; i < e->ntypes; i++) typeBadge(typeIdx(e->types[i]), x + 230 + i * 130, y + 112, 120);
     if (varianteDeNum(m->variante)) { snprintf(b, sizeof b, "Variante %s", varianteDeNum(m->variante)->nom); pastille(b, x + 120, y + 226, 16, HEX(0x7a5cc8)); }
     if (m->brillant) pastille("Brillant", x + 64, y + 30, 16, SUN);
     else if (m->teinte) pastille(m->lignee[0] ? m->lignee : "Couleur rare", x + 80, y + 30, 16, HEX((unsigned)m->teinte));
     snprintf(b, sizeof b, "PV %d / %d", m->pv < 0 ? 0 : m->pv, m->pvmax); text(b, x + 230, y + 166, 24, INK, 0, 0, INK);
-    if (m->tenu[0]) { snprintf(b, sizeof b, "Tient : %s", objetNom(m->tenu)); text(b, x + w - 30, y + 46, 19, HEX(0x6a5acd), 2, 0, INK); }
+    if (m->tenu[0]) { snprintf(b, sizeof b, "Tient : %s", objetNom(m->tenu)); float bt = textW(b, 19); text(b, x + w - 30, y + 46, 19, DOUX2, 2, 0, INK); objIco(m->tenu, x + w - 54 - bt, y + 44, 48, 1); }
     if (m->etat > 0 && m->etat < 7) {
         float bw = textW(ETATS_NOM[m->etat], 20) + 28;
         panelCol(x + w - bw - 30, y + 150, bw, 32, 12, HEX(ETATS_COUL[m->etat]));
@@ -130,14 +216,15 @@ static void menuMessage(void) {
 /* ---------------------------------------------------------------- le menu : la barre, le tiroir, la carte du joueur */
 static int menuZone, menuTiroir, menuOnglet, menuTSel, menuBSel, menuSelVu = -1;   /* zone 0 : la barre, 1 : le tiroir */
 static void menuBarreRect(int i, float *x, float *y, float *w, float *h) {
-    float gap = 16, tw = fminf(250, (W - 80 - 4 * gap) / 5.f), x0 = (W - (5 * tw + 4 * gap)) / 2;
-    *x = x0 + i * (tw + gap); *y = DH - 100; *w = tw; *h = 80;
+    float gap = 18, tw = fminf(210, (W - 80 - 4 * gap) / 5.f), x0 = (W - (5 * tw + 4 * gap)) / 2;
+    *x = x0 + i * (tw + gap); *y = DH - 118; *w = tw; *h = 98;
 }
 #define MT_W 640
+#define MT_COL 3                              /* le tiroir : des tuiles, trois par rang */
 static float menuTX(void) { return W - MT_W - 40; }
 static void menuOngletRect(int t, float *x, float *y, float *w, float *h) { *w = (MT_W - 48 - 2 * 12) / 3.f; *x = menuTX() + 24 + t * (*w + 12); *y = 64; *h = 54; }
-static void menuTItemRect(int k, float *x, float *y, float *w, float *h) { *w = (MT_W - 48 - 16) / 2.f; *x = menuTX() + 24 + (k % 2) * (*w + 16); *y = 140 + (k / 2) * 86; *h = 70; }
-static float menuTH(int n) { return 100 + ((n + 1) / 2) * 86 + 20; }   /* la hauteur du tiroir : juste ce qu'il faut */
+static void menuTItemRect(int k, float *x, float *y, float *w, float *h) { *w = (MT_W - 48 - (MT_COL - 1) * 18) / (float)MT_COL; *x = menuTX() + 24 + (k % MT_COL) * (*w + 18); *y = 142 + (k / MT_COL) * 128; *h = 108; }
+static float menuTH(int n) { return 102 + ((n + MT_COL - 1) / MT_COL) * 128 + 22; }   /* la hauteur du tiroir : juste ce qu'il faut */
 static void menuTiroirFermer(void) { menuTiroir = 0; menuZone = 0; }
 static void menuRemettre(void) { menuTiroirFermer(); menuOnglet = 0; menuTSel = 0; menuBSel = 0; menuSelVu = 0; }
 /* MN.sel (une ligne de menuListe, posée par une page qui revient au menu, ou par les essais) -> la barre ou le tiroir */
@@ -159,8 +246,8 @@ static int menuIco(int m) {
     switch (m) { case MN_EQUIPE: return UI_EQUIPE; case MN_SAC: return UI_SAC; case MN_DEX: return UI_PEDIA; case MN_CARNET: return UI_CARNET;
     case MN_CARTE: return UI_CARTE; case MN_MONTURE: return UI_MONTURE; case MN_QUIJOUE: return UI_JOUEURS; case MN_SAUVER: return UI_SAUVER;
     case MN_OPTIONS: return UI_OPTIONS; case MN_DECORER: return UI_DECORER; case MN_ALBUM: return UI_ALBUM; case MN_SUCCES: return UI_SUCCES;
-    case MN_BADGES: return UI_BADGES; case MN_COLLEC: return UI_ALBUM; case MN_COMPET: return UI_ETABLI; case MN_RECETTES: return UI_CARNET; case MN_CARTES: return UI_MINIJEU;
-    case MN_VIVANT: return UI_CARTE; case MN_DUO: return UI_EQUIPE; case MN_APPARENCE: return UI_COEUR; default: return -1; }
+    case MN_BADGES: return UI_BADGES; case MN_COLLEC: return UI_COLLECTIONS; case MN_COMPET: return UI_COMPETENCES; case MN_RECETTES: return UI_RECETTES; case MN_CARTES: return UI_CARTES;
+    case MN_VIVANT: return UI_AVENTURES; case MN_DUO: return UI_DUO; case MN_APPARENCE: return UI_APPARENCE; case MN_PLUS: return UI_PLUS; default: return UI_QUETE; }
 }
 static Col menuCoul(int m) {
     int c = 7;
@@ -185,10 +272,10 @@ static void menuPrincipalMaj(void) {
         if (DIN.up && menuTiroir) menuZone = 1;
         if (DIN.ok) pick = MENU_BARRE[menuBSel];
     } else {
-        if (DIN.left && (menuTSel & 1)) menuTSel--;
-        if (DIN.right && !(menuTSel & 1) && menuTSel + 1 < n) menuTSel++;
-        if (DIN.up && menuTSel >= 2) menuTSel -= 2;
-        if (DIN.down) { if (menuTSel + 2 < n) menuTSel += 2; else menuZone = 0; }
+        if (DIN.left && menuTSel % MT_COL > 0) menuTSel--;
+        if (DIN.right && menuTSel % MT_COL < MT_COL - 1 && menuTSel + 1 < n) menuTSel++;
+        if (DIN.up && menuTSel >= MT_COL) menuTSel -= MT_COL;
+        if (DIN.down) { if (menuTSel + MT_COL < n) menuTSel += MT_COL; else if (menuTSel / MT_COL < (n - 1) / MT_COL) menuTSel = n - 1; else menuZone = 0; }
         if (DIN.ok && n) pick = l[menuTSel];
     }
     /* le doigt */
@@ -215,11 +302,21 @@ static const char *menuNom2(int m) {
     default: return menuNom(m);
     }
 }
+/* une tuile du menu : la grande icône dépasse en haut, le nom dessous */
+static void menuTuile(const char *nom, int ico, float x, float y, float w, float h, int f, Col c) {
+    if (THEME.pixel) { buttonIco(nom, ico, x, y, w, h, f, c); return; }
+    float pul = f ? .5f + .5f * sinf(gTime * 6) : 0, t = h * (f ? .92f : .82f), tn = 21;
+    button("", x, y, w, h, f, c);
+    while (tn > 14 && textW(nom, tn) > w - 16) tn -= 1;
+    fillCircle(x + w / 2, y + h * .36f, h * .33f, RGBA(255, 255, 255, .38f));
+    drawUI(ico, x + w / 2, y + h * .30f - (f ? 4 + pul * 4 : 0), t);
+    texteRelief(nom, x + w / 2, y + h - 25 - (f ? 3 : 0), tn, 1);
+}
 static void menuPrincipalDessiner(void) {
     e2Toile();
     if (MN.sel != menuSelVu) menuEtatDepuisSel();
     /* le menu : un voile, la carte du joueur à gauche, la barre en bas, le tiroir (s'il est ouvert) à droite */
-    gradRectH(0, 0, W, DH, RGBA(40, 20, 50, 0.12f), RGBA(40, 20, 50, 0.42f));
+    gradRectH(0, 0, W, DH, RGBA(70, 36, 18, 0.12f), RGBA(70, 36, 18, 0.42f));
     int encours = 0; { int lq[64], nq = carnetListe(lq, 64); for (int i = 0; i < nq; i++) encours += queteEtat(lq[i]) == 1 || queteEtat(lq[i]) == 2; }
     char carnet[40]; snprintf(carnet, sizeof carnet, encours ? "Carnet (%d)" : "Carnet", encours);
     float x, y, w, h;
@@ -229,20 +326,20 @@ static void menuPrincipalDessiner(void) {
         panel(menuTX(), 40, MT_W, menuTH(n), 26);
         for (int t = 0; t < 3; t++) {
             menuOngletRect(t, &x, &y, &w, &h); int f = t == menuOnglet;
-            carteListe(x, y, w, h, 16, 0, f ? SHADE(PINK, 0.35f) : HEX(0xfff6ea));
+            carteListe(x, y, w, h, 16, 0, f ? SHADE(PINK, 0.35f) : CREAM);
             text(ONGLETS[t], x + w / 2, y + h / 2, 24, f ? INK : DOUX2, 1, 0, INK);
         }
-        if (!touchMode) text("L / R : changer d'onglet", menuTX() + MT_W - 26, 40 + menuTH(n) - 16, 15, DOUX2, 2, 0, INK);
+        if (!touchMode) text("L / R : changer d'onglet", menuTX() + MT_W - 26, 40 + menuTH(n) - 20, 15, DOUX2, 2, 0, INK);
         for (int k = 0; k < n; k++) {
             menuTItemRect(k, &x, &y, &w, &h);
-            buttonIco(menuNom2(l[k]), menuIco(l[k]), x, y, w, h, menuZone == 1 && k == menuTSel && !touchMode, menuCoul(l[k]));
+            menuTuile(menuNom2(l[k]), menuIco(l[k]), x, y, w, h, menuZone == 1 && k == menuTSel && !touchMode, menuCoul(l[k]));
         }
     }
     for (int i = 0; i < 5; i++) {
         int m = MENU_BARRE[i]; menuBarreRect(i, &x, &y, &w, &h);
         int f = menuZone == 0 && i == menuBSel && !touchMode;
-        if (m == MN_PLUS) button(menuTiroir ? "Moins" : "Plus", x, y, w, h, f, menuTiroir ? SHADE(PINK, 0.2f) : THEME.menu[7]);
-        else buttonIco(m == MN_EQUIPE ? "Équipe" : m == MN_SAC ? "Sac" : m == MN_CARTE ? "Carte" : carnet, menuIco(m), x, y, w, h, f, menuCoul(m));
+        if (m == MN_PLUS) menuTuile(menuTiroir ? "Moins" : "Plus", UI_PLUS, x, y, w, h, f, menuTiroir ? SHADE(PINK, 0.2f) : THEME.menu[7]);
+        else menuTuile(m == MN_EQUIPE ? "Équipe" : m == MN_SAC ? "Sac" : m == MN_CARTE ? "Carte" : carnet, menuIco(m), x, y, w, h, f, menuCoul(m));
     }
     /* la carte du joueur : l'Animone en tête dans le médaillon, où il est, ce qu'il a */
     int champion = aDrap("champion");
@@ -274,6 +371,7 @@ static void equipeDessiner(void) {
         hpBar(x + 100, y + 48, 300, 13, m->pvmax ? (float)m->pv / m->pvmax : 0);
         snprintf(b, sizeof b, m->pv > 0 ? "%d/%d" : "K.O.", m->pv, m->pvmax); text(b, x + w - 20, y + 54, 21, m->pv > 0 ? INK : HEX(0xd9534f), 2, 0, INK);
         if (m->pv > 0 && m->etat > 0 && m->etat < 7) { panelCol(x + 412, y + 42, 60, 24, 10, HEX(ETATS_COUL[m->etat])); text(ETATS_NOM[m->etat], x + 442, y + 54, 13, INK, 1, 0, INK); }
+        if (m->tenu[0]) objIco(m->tenu, x + 82, y + h - 16, 34, 1);
         if (i == 0) { fillRRect(x + 8, y + 6, 20, 20, 10, SUN); text("1", x + 18, y + 16, 16, INK, 1, 0, INK); }
     }
     if (!P.n) { text("Tu n'as pas encore d'Animone.", 320, 200, 26, INK, 1, 0, INK); return; }
@@ -307,15 +405,15 @@ static void dexDessiner(void) {
     for (int k = 0; k < DEX_COLS * 4 && MN.premier + k < NESP; k++) {
         int i = MN.premier + k; float x = 40 + (k % DEX_COLS) * 150, y = 100 + (k / DEX_COLS) * 150; int f = i == MN.sel;
         int vu = P.vus[i] || P.attrapes[i], pr = P.attrapes[i] != 0;
-        carteListe(x, y, 140, 140, 20, f, pr ? HEX(0xfff6ea) : HEX(0xf1e8ee));
-        if (vu) drawEsp(i, x + 70, y + 130, 104, 0, 1, pr ? HEX(0xffffff) : HEX(0x5a4a66)); else text("?", x + 70, y + 70, 60, HEX(0xcbbfd3), 1, 0, INK);
+        carteListe(x, y, 140, 140, 20, f, pr ? CREAM : SHADE(GRIS, .3f));
+        if (vu) drawEsp(i, x + 70, y + 130, 104, 0, 1, pr ? HEX(0xffffff) : HEX(0x5a4236)); else text("?", x + 70, y + 70, 60, SHADE(DOUX, .4f), 1, 0, INK);
         snprintf(b, sizeof b, "%03d", i + 1); text(b, x + 12, y + 18, 18, DOUX, 0, 0, INK);
         if (pr) { fillCircle(x + 120, y + 20, 10, WITHA(SKY, 0.9f)); strokeCircle(x + 120, y + 20, 10, 2, INK); }
     }
     float dx = 40 + DEX_COLS * 150 + 10, dw = W - dx - 40; panel(dx, 100, dw, DH - 144, 24);
     int i = MN.sel; if (i < 0 || i >= NESP) return;
     Espece *e = &ESP[i]; int vu = P.vus[i] || P.attrapes[i], pr = P.attrapes[i] != 0;
-    if (vu) { if (!dexApercu(i, dx + 16, 112, dw - 32, 226, !pr)) drawEsp(i, dx + dw / 2, 330, 220, 0, 1, pr ? HEX(0xffffff) : HEX(0x5a4a66)); text(e->nom, dx + dw / 2, 366, 36, INK, 1, 0, INK);
+    if (vu) { if (!dexApercu(i, dx + 16, 112, dw - 32, 226, !pr)) drawEsp(i, dx + dw / 2, 330, 220, 0, 1, pr ? HEX(0xffffff) : HEX(0x5a4236)); text(e->nom, dx + dw / 2, 366, 36, INK, 1, 0, INK);
         float bx = dx + dw / 2 - (e->ntypes * 130 - 10) / 2.f; for (int t = 0; t < e->ntypes; t++) typeBadge(typeIdx(e->types[t]), bx + t * 130, 394, 120);
         if (pr) { wrapText(e->desc, dx + 28, 450, dw - 56, 21, DOUX2, 27, -1, 1);
             int ne = -1; for (int k = 0; k < NESP; k++) if (e->evoVers[0] && !strcmp(ESP[k].id, e->evoVers)) ne = k;
@@ -325,7 +423,7 @@ static void dexDessiner(void) {
             else if (ne >= 0 && e->evoObjet[0]) snprintf(b, sizeof b, "Évolue avec : %s", objetNom(e->evoObjet));
             if (b[0]) text(b, dx + dw / 2, DH - 72 - panBas(), 20, DOUX, 1, 0, INK); }
         else wrapText("Tu l'as aperçu, mais il n'est pas encore ton ami.", dx + 28, 450, dw - 56, 23, DOUX2, 30, -1, 1); }
-    else { text("?", dx + dw / 2, 240, 120, HEX(0xcbbfd3), 1, 0, INK); text("Animone inconnu", dx + dw / 2, 366, 30, INK, 1, 0, INK); }
+    else { text("?", dx + dw / 2, 240, 120, SHADE(DOUX, .4f), 1, 0, INK); text("Animone inconnu", dx + dw / 2, 366, 30, INK, 1, 0, INK); }
     aide("Flèches : choisir    A : voir en 3D    L / R : page    B : retour");
 }
 
@@ -349,11 +447,11 @@ static void badgesDessiner(void) {
     for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg && i - deb < 12) {
         int r = i - deb; float x = x0 + (r % 4) * (bw + 20), y = 108 + (r / 4) * (bh + 20); int f = i == MN.sel;
         char k[48]; snprintf(k, sizeof k, "badge-%s", BADGES[i].id); int a = aDrap(k);
-        carteListe(x, y, bw, bh, 20, f, a ? HEX(0xfff6ea) : HEX(0xf1e8ee));
+        carteListe(x, y, bw, bh, 20, f, a ? CREAM : SHADE(GRIS, .3f));
         Col c = RGBA((int)(BADGES[i].couleur.x * 255), (int)(BADGES[i].couleur.y * 255), (int)(BADGES[i].couleur.z * 255), 1);
-        fillCircle(x + 62, y + bh / 2, 40, INK); fillCircle(x + 62, y + bh / 2, 36, a ? c : HEX(0xe6dde6));
+        fillCircle(x + 62, y + bh / 2, 40, INK); fillCircle(x + 62, y + bh / 2, 36, a ? c : GRIS);
         if (a) { starShape(x + 62, y + bh / 2, 22, SHADE(c, 0.6f)); fillCircle(x + 50, y + bh / 2 - 14, 7, RGBA(255, 255, 255, 0.7f)); }
-        else text("?", x + 62, y + bh / 2, 34, HEX(0xcbbfd3), 1, 0, INK);
+        else text("?", x + 62, y + bh / 2, 34, SHADE(DOUX, .4f), 1, 0, INK);
         text(BADGES[i].nom, x + 116, y + bh / 2 - 16, 22, a ? INK : DOUX, 0, 0, INK);
         text(BADGES[i].ville, x + 116, y + bh / 2 + 16, 17, DOUX, 0, 0, INK);
     }
@@ -366,7 +464,7 @@ static void badgesDessiner(void) {
 static void carnetDessiner2D(void) {
     int l[64], n = carnetListe(l, 64); char b[240];
     e2Toile();
-    fillRect(0, 0, W, DH, WITHA(CLAIR, 0.97f));
+    fondPage(THEME.menu[3]);
     if (touchMode) button("Retour", 50, 20, 170, 56, 0, GRIS);
     enTete("Mon carnet de quêtes", 44);
     if (!n) { text("Pas encore de quête. Parle aux habitants : certains ont besoin d'aide !", W / 2.f, DH / 2.f, 26, DOUX2, 1, 0, INK); return; }
@@ -374,7 +472,7 @@ static void carnetDessiner2D(void) {
     int top = carnetHaut(n);
     if (n > CARNET_LIGNES) {                       /* la barre de défilement */
         float hh = CARNET_LIGNES * 78 - 8, bh = hh * CARNET_LIGNES / n, by = 110 + (hh - bh) * top / (float)(n - CARNET_LIGNES);
-        panelCol(586, 110, 14, hh, 7, HEX(0xd9d0dc)); panelCol(586, by, 14, bh, 7, SUN);
+        panelCol(586, 110, 14, hh, 7, GRIS); panelCol(586, by, 14, bh, 7, SUN);
         snprintf(b, sizeof b, "%d-%d / %d", top + 1, top + CARNET_LIGNES, n); text(b, 310, 96, 18, DOUX, 1, 0, INK);
     }
     for (int k = 0; k < CARNET_LIGNES && top + k < n; k++) {
@@ -382,7 +480,7 @@ static void carnetDessiner2D(void) {
         carteListe(50, y, 520, 70, 18, f, e == 3 ? GRIS : CREAM);
         text(QU[i].nom, 76, y + 26, 26, e == 3 ? DOUX : INK, 0, 0, INK);
         const char *et = e == 3 ? "réussie" : e == 2 ? "à rendre !" : QU[i].tuto ? "tutoriel" : "en cours";
-        panelCol(410, y + 40, 140, 26, 12, e == 3 ? HEX(0xd9d0dc) : e == 2 ? MINT : SUN); text(et, 480, y + 53, 18, INK, 1, 0, INK);
+        panelCol(410, y + 40, 140, 26, 12, e == 3 ? GRIS : e == 2 ? MINT : SUN); text(et, 480, y + 53, 18, INK, 1, 0, INK);
         if (e != 3) { const Quete *q = &QU[i]; int s = queteEtape(q);
             if (q->net > 1) { snprintf(b, sizeof b, "étape %d / %d", s < q->net ? s + 1 : q->net, q->net); text(b, 76, y + 54, 20, DOUX, 0, 0, INK); } }
     }
@@ -398,7 +496,8 @@ static void carnetDessiner2D(void) {
         if (fait) { fillCircle(652, yy, 10, MINT); text("v", 652, yy - 1, 16, INK, 1, 0, INK); }
         else fillCircle(652, yy, ici ? 9 : 6, ici ? SUN : GRIS);
         if (!fait && !ici && q->net > 1) snprintf(e, sizeof e, "...");
-        text(e, 672, yy, 22, fait ? DOUX : ici ? INK : DOUX, 0, 0, INK);
+        float ox = 672; if (q->et[k].type == QO_OBJET && (fait || ici)) { objIco(q->et[k].id, 690, yy - 1, 38, 1); ox = 714; }        /* l'objet demandé */
+        text(e, ox, yy, 22, fait ? DOUX : ici ? INK : DOUX, 0, 0, INK);
     }
     if (fini) text(q->tuto ? "Tutoriel réussi : bravo !" : "Quête réussie : bravo !", 640, 590, 22, DOUX2, 0, 0, INK);
     else if (queteEtat(i) == 2 || cur >= q->net) text("C'est bon ! Va voir la personne qui te l'a demandé.", 640, 590, 22, HEX(0x3fa35a), 0, 0, INK);
@@ -406,13 +505,19 @@ static void carnetDessiner2D(void) {
 }
 static void carnetToile(float x, float y, float *tx, float *ty) { e2Toile(); *tx = TXv(x); *ty = TYv(y); }
 
-/* ---------------------------------------------------------------- le sac et ses poches (bagPickDraw d'Animone 2D) :
-   des onglets Tout, Soins, Bulles, Divers, Jardin, Maison, Trésors (L / R, gauche / droite, ou au doigt), 5 lignes qui défilent.
-   MN.sel reste la ligne du sac (0 = les Bulles, puis P.sac) : menus.h l'utilise comme avant. */
+/* ---------------------------------------------------------------- le sac et ses poches : une grille d'icônes
+   Des onglets Tout, Soins, Bulles, Divers, Jardin, Maison, Trésors (L / R, balayer, ou au doigt), 6 cases par rang et 4 rangs qui
+   défilent, et l'objet choisi en grand à droite. MN.sel reste la ligne du sac (0 = les Bulles, puis P.sac) : menus.h l'utilise comme avant. */
 static const char *SAC_CATS[] = {"Tout", "Soins", "Bulles", "Divers", "Jardin", "Maison", "Trésors"};
+static const char *SAC_ICO[] = {"tout", "soins", "bulles", "divers", "jardin", "maison", "tresors"};
 #define SAC_NCAT 7
-#define SAC_LIGNES 5
-static int sacCat, sacHaut;
+#define SAC_COLS 6
+#define SAC_RANGS 4
+#define SAC_PAS 120.f                         /* d'une case à la suivante */
+#define SAC_X 40.f
+#define SAC_Y 178.f
+#define SAC_PX 812.f                          /* le panneau de droite */
+static int sacCat, sacHaut;                   /* la poche ; le premier rang visible */
 static int sacCatDe(int ligne) {
     if (ligne == 0) return 2;
     const char *t = jstr(objetDe(P.sac[ligne - 1].id), "type", "");
@@ -423,77 +528,94 @@ static int sacCatDe(int ligne) {
     if (!strcmp(t, "collection")) return 6;
     return 3;
 }
-static int sacListe(int *l) { int n = 0; for (int i = 0; i < sacLignes(); i++) if (!sacCat || sacCatDe(i) == sacCat) l[n++] = i; return n; }
+static Col sacCoul(int c) { static const int K[SAC_NCAT] = {7, 2, 4, 5, 0, 3, 1}; return THEME.menu[K[c]]; }
+/* les lignes d'une poche ; « Tout » les range poche par poche */
+static int sacListe(int *l) {
+    int n = 0, nl = sacLignes();
+    for (int c = 1; c < SAC_NCAT; c++) if (!sacCat || sacCat == c) for (int i = 0; i < nl; i++) if (sacCatDe(i) == c) l[n++] = i;
+    return n;
+}
+static int sacRangs(int n) { return (n + SAC_COLS - 1) / SAC_COLS; }
 static void sacOnglet(int c) { sacCat = (c + SAC_NCAT) % SAC_NCAT; int l[MAX_SAC + 1], n = sacListe(l); MN.sel = n ? l[0] : 0; sacHaut = 0; }
-/* au doigt : les flèches et le défilement bougent la liste, la ligne choisie suit (sinon elle ramènerait la liste) */
+static void sacOngletRect(int c, float *x, float *y, float *w, float *h) { *x = SAC_X + c * 103; *y = 92; *w = 96; *h = 70; }
+static void sacCaseRect(int k, float *x, float *y, float *w, float *h) { *x = SAC_X + (k % SAC_COLS) * SAC_PAS; *y = SAC_Y + (k / SAC_COLS) * SAC_PAS; *w = *h = 110; }
+/* les flèches de la barre de défilement : d = -1 en haut, 1 en bas */
+static void sacFlecheRect(int d, float *x, float *y, float *w, float *h) { *x = SAC_X + SAC_COLS * SAC_PAS - 6; *w = 54; *h = 60; *y = d < 0 ? SAC_Y : SAC_Y + SAC_RANGS * SAC_PAS - 10 - *h; }
+static void sacBoutonRect(float *x, float *y, float *w, float *h) { *w = 240; *h = 64; *x = SAC_PX + (W - 40 - SAC_PX - *w) / 2; *y = DH - 132; }
+/* au doigt : les flèches et le défilement bougent la grille, la case choisie suit (sinon elle ramènerait la grille) */
 static void sacDefiler(int d, const int *l, int n) {
-    int max = n > SAC_LIGNES ? n - SAC_LIGNES : 0, pos = 0; sacHaut += d; sacHaut = sacHaut < 0 ? 0 : sacHaut > max ? max : sacHaut;
+    int max = sacRangs(n) - SAC_RANGS, pos = 0; if (max < 0) max = 0; sacHaut += d; sacHaut = sacHaut < 0 ? 0 : sacHaut > max ? max : sacHaut;
     for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
-    pos = pos < sacHaut ? sacHaut : pos >= sacHaut + SAC_LIGNES ? sacHaut + SAC_LIGNES - 1 : pos;
-    if (n) MN.sel = l[pos];
+    while (pos / SAC_COLS < sacHaut) pos += SAC_COLS;
+    while (pos / SAC_COLS >= sacHaut + SAC_RANGS) pos -= SAC_COLS;
+    if (n) MN.sel = l[pos < n ? pos : n - 1];
 }
 static void sacOngletsMaj(void) {
     if (MN.page != PG_SAC || MN.cible >= 0) return;
     e2Toile();
-    int l[MAX_SAC + 1], n = sacListe(l), pos = -1; float px = (W - 760) / 2.f;
+    int l[MAX_SAC + 1], n = sacListe(l), pos = -1; float x, y, w, h;
     for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
-    if (pos < 0 && MN.sel >= 0 && MN.sel < sacLignes()) { sacCat = 0; n = sacListe(l); pos = MN.sel; }   /* une ligne d'une autre poche : on montre tout (comme Animone 2D) */
+    if (pos < 0 && MN.sel >= 0 && MN.sel < sacLignes()) { sacCat = 0; n = sacListe(l); for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i; }   /* une ligne d'une autre poche : on montre tout (comme Animone 2D) */
     if (pos < 0 && n) { pos = 0; MN.sel = l[0]; }
     int tap = IN.tap; float tx = TXv(IN.tx), ty = TYv(IN.ty);
-#define DANS(x, y, w, h) (tap && tx >= (x) && tx <= (x) + (w) && ty >= (y) && ty <= (y) + (h))
-    if (IN.lb || IN.gauche) sacOnglet(sacCat - 1);
-    else if (IN.rb || IN.droite) sacOnglet(sacCat + 1);
-    else if (n && IN.haut) { pos = (pos + n - 1) % n; MN.sel = l[pos]; }
-    else if (n && IN.bas) { pos = (pos + 1) % n; MN.sel = l[pos]; }
+#define DANS() (tap && tx >= x && tx <= x + w && ty >= y && ty <= y + h)
+    if (IN.lb) sacOnglet(sacCat - 1);
+    else if (IN.rb) sacOnglet(sacCat + 1);
+    else if (n && IN.gauche) MN.sel = l[(pos + n - 1) % n];
+    else if (n && IN.droite) MN.sel = l[(pos + 1) % n];
+    else if (n && IN.haut) { if (pos >= SAC_COLS) MN.sel = l[pos - SAC_COLS]; else { pos += (sacRangs(n) - 1) * SAC_COLS; MN.sel = l[pos < n ? pos : n - 1]; } }
+    else if (n && IN.bas) { if (pos + SAC_COLS < n) MN.sel = l[pos + SAC_COLS]; else MN.sel = l[pos / SAC_COLS < sacRangs(n) - 1 ? n - 1 : pos % SAC_COLS]; }
     else if (tap) {
-        for (int c = 0; c < SAC_NCAT; c++) if (DANS(px + 24 + c * 102, 104, 98, 46)) sacOnglet(c);
-        if (n > SAC_LIGNES && sacHaut > 0 && DANS(px + 670, 146, 80, 50)) sacDefiler(-1, l, n);
-        if (n > SAC_LIGNES && sacHaut + SAC_LIGNES < n && DANS(px + 670, 152 + SAC_LIGNES * 72, 80, 50)) sacDefiler(1, l, n);
-        for (int k = 0; k < SAC_LIGNES && sacHaut + k < n; k++) if (DANS(px + 30, 196 + k * 72, 640, 64)) {   /* un premier toucher choisit, un deuxième utilise */
-            if (MN.sel == l[sacHaut + k]) IN.a = 1; MN.sel = l[sacHaut + k]; }
-        if (n && DANS(px + 520, DH - 96, 210, 60)) IN.a = 1;
-        if (DANS(px + 30, DH - 96, 170, 60)) IN.b = 1;
+        for (int c = 0; c < SAC_NCAT; c++) { sacOngletRect(c, &x, &y, &w, &h); if (DANS()) sacOnglet(c); }
+        for (int d = -1; d <= 1; d += 2) { sacFlecheRect(d, &x, &y, &w, &h); if (sacRangs(n) > SAC_RANGS && DANS()) sacDefiler(d, l, n); }
+        for (int k = 0; k < SAC_COLS * SAC_RANGS && sacHaut * SAC_COLS + k < n; k++) { sacCaseRect(k, &x, &y, &w, &h); if (DANS()) {   /* un premier toucher choisit, un deuxième utilise */
+            int i = l[sacHaut * SAC_COLS + k]; if (MN.sel == i) IN.a = 1; MN.sel = i; break; } }
+        sacBoutonRect(&x, &y, &w, &h); if (n && DANS()) IN.a = 1;
+        float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); if (TACTILE && IN.tx >= rx && IN.tx <= rx + rw && IN.ty >= ry && IN.ty <= ry + rh) IN.b = 1;
     }
 #undef DANS
-    { int d = TACTILE ? glisseLignes(72 * K2) : 0; if (d) { n = sacListe(l); sacDefiler(-d, l, n); } }
+    { int d = TACTILE ? glisseLignes(SAC_PAS * K2) : 0; if (d) { n = sacListe(l); sacDefiler(-d, l, n); } }
     n = sacListe(l); pos = -1; for (int i = 0; i < n; i++) if (l[i] == MN.sel) pos = i;
-    if (pos >= 0) { if (pos < sacHaut) sacHaut = pos; if (pos >= sacHaut + SAC_LIGNES) sacHaut = pos - SAC_LIGNES + 1; }
-    if (sacHaut > n - SAC_LIGNES) sacHaut = n - SAC_LIGNES; if (sacHaut < 0) sacHaut = 0;
+    if (pos >= 0) { if (pos / SAC_COLS < sacHaut) sacHaut = pos / SAC_COLS; if (pos / SAC_COLS >= sacHaut + SAC_RANGS) sacHaut = pos / SAC_COLS - SAC_RANGS + 1; }
+    if (sacHaut > sacRangs(n) - SAC_RANGS) sacHaut = sacRangs(n) - SAC_RANGS; if (sacHaut < 0) sacHaut = 0;
     if (!n) IN.a = 0;                                  /* une poche vide : rien à utiliser */
     IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0;   /* (la liste générale de menus.h ne bouge plus) */
 }
+/* une petite étiquette « x12 » dans le coin d'une case */
+static void nombreCoin(int nb, float x, float y) { char b[16]; snprintf(b, sizeof b, "%d", nb); float w = fmaxf(30, textW(b, 18) + 16); fillRRect(x - w, y - 26, w, 26, 13, INK); fillRRect(x - w + 2, y - 24, w - 4, 22, 11, CREAM); text(b, x - w / 2, y - 13, 18, INK, 1, 0, INK); }
 static void sacDessiner(void) {
-    e2Toile();
-    fillRect(0, 0, W, DH, RGBA(40, 20, 50, 0.35f));
-    float px = (W - 760) / 2.f; panel(px, 20, 760, DH - 36, 26);
-    enTete("Sac", 26);
-    char b[64];
-    for (int c = 0; c < SAC_NCAT; c++) {        /* les onglets */
+    char b[64]; float x, y, w, h;
+    cadrePlein = 1; cadre("Mon sac");
+    int l[MAX_SAC + 1], n = sacListe(l), rangs = sacRangs(n);
+    for (int c = 0; c < SAC_NCAT; c++) {        /* les poches */
         int nb = 0; for (int i = 0; i < sacLignes(); i++) if (!c || sacCatDe(i) == c) nb++;
-        int f = c == sacCat; float x = px + 24 + c * 102;
-        carteListe(x, 104, 98, 46, 14, f, f ? SHADE(PINK, 0.35f) : (nb ? HEX(0xfff6ea) : HEX(0xeee6ee)));
-        text(SAC_CATS[c], x + 49, 120, 18, nb ? INK : DOUX2, 1, 0, INK);
-        snprintf(b, sizeof b, "%d", nb); text(b, x + 49, 140, 14, DOUX2, 1, 0, INK);
+        int f = c == sacCat; sacOngletRect(c, &x, &y, &w, &h);
+        if (f) { y -= 5; h += 9; }
+        carteListe(x, y, w, h, 18, 0, f ? sacCoul(c) : nb ? SHADE(sacCoul(c), .6f) : SHADE(GRIS, .4f));
+        if (f) strokeRRect(x - 2, y - 2, w + 4, h + 4, 20, 4, FOCUS);
+        uiNom(SAC_ICO[c], x + w / 2, y + 25, f ? 56 : 46);
+        text(SAC_CATS[c], x + w / 2, y + h - 14, 17, nb ? INK : DOUX, 1, 0, INK);
+        if (nb && !f) { snprintf(b, sizeof b, "%d", nb); text(b, x + w - 9, y + 13, 13, DOUX2, 2, 0, INK); }
     }
-    if (!touchMode) text("L / R", px + 740, 60, 16, DOUX2, 2, 0, INK);
-    snprintf(b, sizeof b, "%d pièces", P.argent); text(b, px + 24, 60, 18, DOUX2, 0, 0, INK);
-    int l[MAX_SAC + 1], n = sacListe(l);
-    if (!n) text("Rien dans cette poche.", W / 2.f, 260, 24, DOUX2, 1, 0, INK);
-    for (int k = 0; k < SAC_LIGNES && sacHaut + k < n; k++) {
-        int i = l[sacHaut + k]; float x = px + 30, y = 196 + k * 72; int f = i == MN.sel;
-        const char *id = sacId(i);
-        carteListe(x, y, 640, 64, 16, f, f ? CLAIR : HEX(0xfff6ea));
-        text(i == 0 ? "Bulle" : objetNom(id), x + 26, y + 32, 26, INK, 0, 0, INK);
-        snprintf(b, sizeof b, "x %d", sacCompte(id)); text(b, x + 620, y + 32, 24, INK, 2, 0, INK);
+    for (int k = 0; k < SAC_COLS * SAC_RANGS; k++) {
+        int r = sacHaut * SAC_COLS + k; sacCaseRect(k, &x, &y, &w, &h);
+        if (r >= n) { fillRRect(x, y, w, h, 20, WITHA(DOUX, .09f)); if (!THEME.pixel) couture(x + 6, y + 6, w - 12, h - 12, 15, WITHA(DOUX, .22f)); continue; }
+        int i = l[r], f = i == MN.sel, nb = sacCompte(sacId(i));
+        carteListe(x, y, w, h, 20, 0, f ? CLAIR : SHADE(sacCoul(sacCatDe(i)), .62f));
+        if (f) strokeRRect(x - 3, y - 3, w + 6, h + 6, 22, 5 + sinf(gTime * 6), FOCUS);
+        objIco(sacId(i), x + w / 2, y + h / 2 - 3, f ? 96 + 4 * sinf(gTime * 4) : 84, nb ? 1 : .4f);
+        nombreCoin(nb, x + w - 5, y + h - 5);
     }
-    if (n > SAC_LIGNES) {
-        snprintf(b, sizeof b, "%d / %d", sacHaut + 1, n); text(b, px + 710, 196 + 2.5f * 72, 16, DOUX2, 1, 0, INK);
-        if (sacHaut > 0) tri(px + 710, 162, INK, px + 690, 186, INK, px + 730, 186, INK);
-        if (sacHaut + SAC_LIGNES < n) { float y = 164 + SAC_LIGNES * 72; tri(px + 710, y + 24, INK, px + 690, y, INK, px + 730, y, INK); }
-    }
-    if (n) { const char *d = MN.sel == 0 ? "Les Bulles se lancent pendant un combat pour attraper un Animone sauvage." : jstr(objetDe(sacId(MN.sel)), "description", "");
-        wrapText(d, px + 34, DH - 148, 690, 21, DOUX2, 26, -1, 1);
-        button(padLab(ACT_OK, "Utiliser"), px + 520, DH - 96, 210, 60, !touchMode, MINT); }
-    if (touchMode) button("Retour", px + 30, DH - 96, 170, 60, 0, GRIS);
-    else text(padLab(ACT_RETOUR, "retour"), px + 34, DH - 66, 18, DOUX2, 0, 0, INK);
+    if (rangs > SAC_RANGS) {
+        float bx = SAC_X + SAC_COLS * SAC_PAS + 12, hh = SAC_RANGS * SAC_PAS - 10, y0 = SAC_Y;
+        if (touchMode) { y0 += 66; hh -= 132; for (int d = -1; d <= 1; d += 2) { sacFlecheRect(d, &x, &y, &w, &h); if (d < 0 ? sacHaut > 0 : sacHaut + SAC_RANGS < rangs) {
+            fillCircle(x + w / 2, y + h / 2, 24, CREAM); strokeCircle(x + w / 2, y + h / 2, 24, 3, DOUX); float yy = y + h / 2; tri(x + w / 2, yy + d * 11, INK, x + w / 2 - 12, yy - d * 7, INK, x + w / 2 + 12, yy - d * 7, INK); } } }
+        float bh = hh * SAC_RANGS / rangs, by = y0 + (hh - bh) * sacHaut / (float)(rangs - SAC_RANGS);
+        fillRRect(bx, y0, 14, hh, 7, WITHA(DOUX, .25f)); fillRRect(bx, by, 14, bh, 7, DOUX); }
+    w = W - 40 - SAC_PX; panel(SAC_PX, 88, w, DH - 88 - 44, 26);
+    if (!n) { uiNom(SAC_ICO[sacCat], SAC_PX + w / 2, 260, 150); text("Rien dans cette poche.", SAC_PX + w / 2, 380, 24, DOUX2, 1, 0, INK);
+              wrapText("Ouvre les coffres, cueille des baies ou passe en boutique !", SAC_PX + 34, 420, w - 68, 20, DOUX, 26, -1, 1); }
+    else { snprintf(b, sizeof b, "%s, tu en as %d", objetGenre(sacId(MN.sel)), sacCompte(sacId(MN.sel))); objetPanneau(sacId(MN.sel), SAC_PX, 100, w, b);
+           sacBoutonRect(&x, &y, &w, &h); button(padLab(ACT_OK, "Utiliser"), x, y, w, h, !touchMode, MINT); }
+    aide("Flèches : choisir    L / R : changer de poche    B : retour");
 }

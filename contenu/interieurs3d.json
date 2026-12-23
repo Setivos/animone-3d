@@ -77,6 +77,10 @@
    "texture": "moquette",
    "rep": 1
   },
+  "moquette-arcade": {
+   "texture": "moquette-arcade",
+   "rep": 0.5
+  },
   "moquette-violette": {
    "texture": "moquette",
    "rep": 1
@@ -494,16 +498,37 @@
    "cartes": "salle-",
    "haut": "papier-etoiles",
    "hautRep": 1,
+   "hautCouleur": "#7464b4",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#f0a8c8",
+   "basHauteur": 0.72,
+   "baguette": "#fff0dc",
+   "fenetre": "",
+   "porte": "porte-interieur",
+   "decors": [
+    "neon-etoile-mur",
+    "affiches-arcade-mur",
+    "neon-manette-mur",
+    "neon-coeur-mur"
+   ]
+  },
+  {
+   "cartes": "club-cartes",
+   "haut": "papier-etoiles",
+   "hautRep": 1,
    "hautCouleur": "",
    "bas": "lambris",
    "basRep": 1,
-   "basCouleur": "#c8a4e0",
+   "basCouleur": "#c98a5c",
    "basHauteur": 0.72,
-   "baguette": "#8a64b0",
+   "baguette": "#a8703e",
    "fenetre": "fenetre",
    "porte": "porte-interieur",
    "decors": [
     "cadre-mur",
+    "banniere-mur",
+    "etagere-mur",
     "guirlande-mur"
    ]
   },

@@ -10,6 +10,7 @@ static int duelNbBoosters(void); static void duelBoosterInfo(int e, char *nom, s
 enum { SUB_NONE_, SUB_MENU_, SUB_BOUTIQUE_ };     /* = SUB_NONE, SUB_MENU, SUB_BOUTIQUE (ecran2d.h) : où revenir en quittant le Duel */
 
 /* ---------------------------------------------------------------- les options (options.json, dans les données) */
+static int CARTES3D_OPT = 2;  /* les scènes 3D du Duel d'Animones (duel3d.h) : 2 toutes, 1 quand on pose une carte, 0 aucune */
 static void optionsAppliquer(void) { MESURES = OPT.ips; GAUCHER = GAUCHER_OPT; if (OPT.grand >= 0) UI_GRAND = OPT.grand; GRAND_OPT = OPT.grand; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
 static void optionsCharger(void) {
     char *t = lireDonnee("options.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
@@ -18,6 +19,7 @@ static void optionsCharger(void) {
              OPT.mus = (int)clampf((float)jnum(j, "musique", 5), 0, 10); OPT.fx = (int)clampf((float)jnum(j, "bruitages", 8), 0, 10);   /* comme Animone 2D : 0,5 et 0,8 */
              sonsPas = jnum(j, "pas", 1) != 0; vibreOn = jnum(j, "vibre", 1) != 0; vibreForce = clampf((float)jnum(j, "vibreForce", 0.7), 0.1f, 1);
              NAT_VENT = jnum(j, "vent", 1) != 0; NAT_QUAL = (int)clampf((float)jnum(j, "nature", 0), 0, 3); NAT_BRUME = (int)clampf((float)jnum(j, "brouillard", 0), 0, 3);
+             CARTES3D_OPT = (int)clampf((float)jnum(j, "cartes3d", 2), 0, 2);
              OPT.rapide = jnum(j, "rapide", 0) != 0; OPT_OMBRES = (int)clampf((float)jnum(j, "ombres", OPT_OMBRES), 0, 2); OPT_LUMIERES = jnum(j, "lumieres", 1) != 0; OPT.grand = (int)jnum(j, "grand", -1); GAUCHER_OPT = jnum(j, "gaucher", 0) != 0;
              const cJSON *tc = cJSON_GetObjectItem(j, "touches");
              for (int k = 0; k < ACT_N; k++) { const cJSON *v = cJSON_GetArrayItem(tc, k); touches[k] = cJSON_IsNumber(v) && v->valueint >= 0 && v->valueint < BT_N ? v->valueint : ACT_DEFAUT[k]; }
@@ -30,7 +32,7 @@ static void optionsSauver(void) {
     cJSON_AddNumberToObject(j, "ips", OPT.ips); cJSON_AddNumberToObject(j, "texte", OPT.texte);
     cJSON_AddNumberToObject(j, "rencontres", OPT.rencontres); cJSON_AddNumberToObject(j, "inverser", OPT.inverser);
     cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas);
-    cJSON_AddNumberToObject(j, "vent", NAT_VENT); cJSON_AddNumberToObject(j, "nature", NAT_QUAL); cJSON_AddNumberToObject(j, "brouillard", NAT_BRUME);
+    cJSON_AddNumberToObject(j, "vent", NAT_VENT); cJSON_AddNumberToObject(j, "nature", NAT_QUAL); cJSON_AddNumberToObject(j, "brouillard", NAT_BRUME); cJSON_AddNumberToObject(j, "cartes3d", CARTES3D_OPT);
     cJSON_AddNumberToObject(j, "rapide", OPT.rapide); cJSON_AddNumberToObject(j, "grand", OPT.grand); cJSON_AddNumberToObject(j, "gaucher", GAUCHER_OPT);
     cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "ombres", OPT_OMBRES); cJSON_AddNumberToObject(j, "lumieres", OPT_LUMIERES); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     { int perso = 0; for (int k = 0; k < ACT_N; k++) perso |= touches[k] != ACT_DEFAUT[k];
@@ -102,6 +104,7 @@ static void menuRemettre(void);
 static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; menuRemettre(); }
 static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
 #define TENUES_LIGNE "tenues-saison"      /* la ligne « Tenues de… » d'une boutique (tenues.h) */
+static int fermeLignes(void); static void fermePageMaj(int retour); static void fermePageDessiner(void);      /* ferme.h */
 static void tenuesBoutique(Habitant *h); static const char *tenuesTitre(void); static void tenuesOuvrir(void); static int tenuesLignes(void); static void tenuesPageMaj(int retour); static void tenuesPageDessiner(void);
 static void boutiqueOuvrir(Habitant *h) { histoireCharger(); btqFermer(); boutiqueEnPlus(h); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
 static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
@@ -145,8 +148,9 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Herbe et feuillages", "Détails de la nature", "Brouillard au loin", "Retour"};
-#define NOPT 29
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Herbe et feuillages", "Détails de la nature", "Brouillard au loin", "Cartes du Duel en 3D", "Retour"};
+#define NOPT 30
+#define OPT_CARTES3D 28
 #define OPT_SAISON 24
 #define OPT_NGPLUS 22
 #define OPT_FLUIDITE 23
@@ -221,6 +225,7 @@ static int pageLignes(void) {
     case PG_NAS: return 1;
     case PG_APPARENCE: return grLignes();
     case PG_TENUES: return tenuesLignes();
+    case PG_FERME: return fermeLignes();
     case PG_APERCU: return apercuNbAnims();
     case PG_FLUIDITE: return fluiditeLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
@@ -431,6 +436,7 @@ static void menusMaj(float dt) {
         case OPT_VENT: NAT_VENT = !NAT_VENT; break;
         case OPT_NATURE: NAT_QUAL = (NAT_QUAL + 4 + sens) % 4; NAT_AUTO = NQ_HAUTE; break;
         case OPT_BRUME: NAT_BRUME = (NAT_BRUME + 4 + sens) % 4; break;
+        case OPT_CARTES3D: CARTES3D_OPT = (CARTES3D_OPT + 3 + (IN.a ? -1 : sens)) % 3; break;
         case OPT_FLUIDITE: if (IN.a) pageOuvrir(PG_FLUIDITE); return;
         case OPT_SAISON: SAISON_OPT = !SAISON_OPT; SAISON_RELIRE = 1; break;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
@@ -447,6 +453,7 @@ static void menusMaj(float dt) {
     case PG_NAS: nasPageMaj(retour); return;
     case PG_APPARENCE: grPageMaj(retour); return;
     case PG_TENUES: tenuesPageMaj(retour); return;
+    case PG_FERME: fermePageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -511,13 +518,11 @@ static void menusDessiner(void) {
         int n = pageLignes();
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             int i = MN.premier + k;
-            if (MN.cible >= 0) { Mon *m = &P.equipe[i]; snprintf(b, sizeof b, "%d/%d PV", m->pv, m->pvmax); ligneListe(k, i == MN.sel, m->surnom, b); }
+            if (MN.cible >= 0) { Mon *m = &P.equipe[i]; snprintf(b, sizeof b, "%d/%d PV", m->pv, m->pvmax); ligneEsp(m->esp); ligneListe(k, i == MN.sel, m->surnom, b); }
             else { const char *id = sacId(i); snprintf(b, sizeof b, "x %d", sacCompte(id)); ligneListe(k, i == MN.sel, i == 0 ? "Bulle" : objetNom(id), b); }
         }
         if (n <= 1 && MN.cible < 0) texte("Ton sac est presque vide : ouvre les coffres, cueille des baies, va en boutique !", lx, ly + 80 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
-        { const char *id = sacId(MN.cible >= 0 ? MN.cible : MN.sel); cJSON *o = objetDe(id);
-          texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2f4030, 1));
-          texteBloc(jstr(o, "description", ""), dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+        { const char *id = sacId(MN.cible >= 0 ? MN.cible : MN.sel); snprintf(b, sizeof b, "tu en as %d", sacCompte(id)); pageObjet(id, NULL, b, NULL); }
         aide(MN.cible >= 0 ? "A : utiliser    B : retour" : "A : utiliser    B : retour");
         break; }
     case PG_DEX: dexDessiner(); break;
@@ -526,7 +531,7 @@ static void menusDessiner(void) {
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         char vMus[8], vFx[8], vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
         static const char *QN[4] = {"Automatique", "Tous", "Moyens", "Légers"}, *BN[4] = {"Normal", "Léger", "Proche (plus fluide)", "Aucun"};
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, OPT_OMBRES == 2 ? "Partout" : OPT_OMBRES ? "Décor seulement" : "Simples", OPT_LUMIERES ? "Oui" : "Non", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", NAT_VENT ? "Au vent" : "Immobiles", QN[NAT_QUAL], BN[NAT_BRUME], ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, OPT_OMBRES == 2 ? "Partout" : OPT_OMBRES ? "Décor seulement" : "Simples", OPT_LUMIERES ? "Oui" : "Non", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", NAT_VENT ? "Au vent" : "Immobiles", QN[NAT_QUAL], BN[NAT_BRUME], CARTES3D_OPT == 2 ? "Toutes" : CARTES3D_OPT ? "Cartes posées" : "Aucune", ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
@@ -542,10 +547,11 @@ static void menusDessiner(void) {
             "Mesure tous les modèles 3D sur cet appareil et liste ceux qui sont trop lourds.", "La neige en hiver, les feuilles mortes, les fleurs, les guirlandes de Noël… Non : le même décor toute l'année (un peu plus rapide).",
             "L'herbe, les fleurs et les arbres ondulent au vent et s'écartent quand on passe. Immobiles : un peu plus léger pour la console.",
             "Touffes d'herbe, reflets du décor dans l'eau, traces, animaux. Automatique : tout, puis moins si le jeu ralentit. Légers : le plus rapide.",
-            "Normal : le lointain s'estompe doucement. Léger : on voit plus loin. Proche : le plus fluide, le lointain n'est pas dessiné. Aucun : pas de brouillard.", ""};
-        texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
+            "Normal : le lointain s'estompe doucement. Léger : on voit plus loin. Proche : le plus fluide, le lointain n'est pas dessiné. Aucun : pas de brouillard.",
+            "Dans le Duel d'Animones, l'Animone sort de sa carte et montre son attaque. Cartes posées : seulement quand on joue une carte. Aucune : le duel tout en images, plus rapide.", ""};
+        pageObjet("ui:options", OPT_NOMS[MN.sel], val[MN.sel] && val[MN.sel][0] ? val[MN.sel] : "Réglage", AIDE[MN.sel]);
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
-                              texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
+                              texteBloc(b, dx, guideBas() - 52 * ECH, dw - 20 * ECH, 17 * ECH, C4(0x8a5a2b, 1)); }
         aide("A, gauche ou droite : changer    B : retour");
         break; }
     case PG_QUIJOUE: {
@@ -567,6 +573,7 @@ static void menusDessiner(void) {
     case PG_NAS: nasPageDessiner(); break;
     case PG_APPARENCE: grPageDessiner(); break;
     case PG_TENUES: tenuesPageDessiner(); break;
+    case PG_FERME: fermePageDessiner(); break;
     case PG_APERCU: apercuPageDessiner(); break;
     case PG_FLUIDITE: fluiditeDessiner(); break;
     case PG_VOYAGE: {
@@ -586,22 +593,18 @@ static void menusDessiner(void) {
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             const char *id = MN.marchand->vend[MN.premier + k]; int pk = btqPrix(MN.marchand, MN.premier + k); const char *jt = btqJeton(MN.marchand);
             if (jt) snprintf(b, sizeof b, "%d jeton%s", pk, pk > 1 ? "s" : ""); else snprintf(b, sizeof b, "%d pièces", pk >= 0 ? pk : prixBoutique(id));
-            if (!strcmp(id, TENUES_LIGNE)) { ligneListe(k, MN.premier + k == MN.sel, tenuesTitre(), "essayer"); continue; }
-            if (!strcmp(id, "booster-duel")) { char nm[64]; int pr; duelBoosterInfo(0, nm, sizeof nm, &pr); snprintf(b, sizeof b, "dès %d pièces", pr); ligneListe(k, MN.premier + k == MN.sel, nm, b); continue; }
-            ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
+            if (!strcmp(id, TENUES_LIGNE)) { ligneIco("ui:apparence"); ligneListe(k, MN.premier + k == MN.sel, tenuesTitre(), "essayer"); continue; }
+            if (!strcmp(id, "booster-duel")) { char nm[64]; int pr; duelBoosterInfo(0, nm, sizeof nm, &pr); snprintf(b, sizeof b, "dès %d pièces", pr); ligneIco(id); ligneListe(k, MN.premier + k == MN.sel, nm, b); continue; }
+            ligneIco(id); ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
         }
         if (n && !strcmp(MN.marchand->vend[MN.sel], TENUES_LIGNE)) {
-            texte(tenuesTitre(), dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            texteBloc("Des vêtements, chapeaux et accessoires vendus seulement en ce moment. Essaie-les avant d'acheter : ils restent ensuite dans ta garde-robe.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
-        else if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
-            texte("Boosters de cartes", dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            texteBloc("Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
-        else if (n) { const char *id = MN.marchand->vend[MN.sel];
-            texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            if (btqJeton(MN.marchand)) snprintf(b, sizeof b, "Dans ton sac : %d     Tes jetons : %d", sacCompte(id), sacCompte(btqJeton(MN.marchand)));
-            else snprintf(b, sizeof b, "Dans ton sac : %d", sacCompte(id));
-            texte(b, dx, ly + 40 * ECH, 21 * ECH, C4(0x8a5a2b, 1));
-            texteBloc(jstr(objetDe(id), "description", ""), dx, ly + 80 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+            pageObjet("ui:apparence", tenuesTitre(), "Garde-robe", "Des vêtements, chapeaux et accessoires vendus seulement en ce moment. Essaie-les avant d'acheter : ils restent ensuite dans ta garde-robe."); }
+        else if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel"))
+            pageObjet("ui:cartes", "Boosters de cartes", "Duel d'Animones", "Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium.");
+        else if (n) { const char *id = MN.marchand->vend[MN.sel], *jt = btqJeton(MN.marchand); int pk = btqPrix(MN.marchand, MN.sel), prix = pk >= 0 ? pk : prixBoutique(id), a = jt ? sacCompte(jt) : P.argent;
+            snprintf(b, sizeof b, "Dans ton sac : %d", sacCompte(id)); float y = pageObjet(id, NULL, b, NULL);
+            if (jt) snprintf(b, sizeof b, "%d jeton%s (tu en as %d)", prix, prix > 1 ? "s" : "", a); else snprintf(b, sizeof b, "%d pièces", prix);
+            pageLigneIco(jt ? jt : "ui:piece", b, y + 14 * ECH, a >= prix ? 0x3d9a5a : 0xd9534f); }
         aide("A : acheter    B : partir");
         break; }
     default: vieDessinerPage(); break;

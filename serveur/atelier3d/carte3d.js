@@ -31,7 +31,7 @@ function dosAuMur(x, y, L, H) {
   return a;
 }
 // l'enseigne d'un bâtiment (comme enseigneDe de source/interieurs.h) : la sienne, sinon ce qu'il y a derrière sa porte
-const ENSEIGNES = [['boutique', 'boutique'], ['nid-', 'nid'], ['arene-', 'arene'], ['laboratoire', 'labo'], ['salle-', 'jeux'], ['serre-', 'serre'], ['maison-the', 'the'], ['chalet-olaf', 'boutique']];
+const ENSEIGNES = [['boutique', 'boutique'], ['nid-', 'nid'], ['arene-', 'arene'], ['laboratoire', 'labo'], ['salle-', 'jeux'], ['serre-', 'serre'], ['maison-the', 'the'], ['chalet-olaf', 'boutique'], ['club-cartes', 'cartes']];
 function enseigneDe(c, b) {
   if (b.enseigne) return b.enseigne === '-' ? '' : b.enseigne;
   for (const p of c.passages || []) { const dx = p.x - b.x, dy = p.y - b.y; if (Math.abs(dx) > 1 || dy < 1 || dy > 3) continue;
@@ -40,7 +40,7 @@ function enseigneDe(c, b) {
 }
 // la lettre d'un sol d'intérieur → son nom dans interieurs3d.json (SOLS_INT de maison.h)
 const SOLS_INT = {a: 'parquet', b: 'parquet-clair', j: 'carrelage', q: 'carrelage-bleu', s: 'tapis-rose', y: 'tapis-bleu', A: 'tapis-vert', B: 'paillasson', C: 'tatami', D: 'pierre', E: 'parquet-sombre', F: 'marbre',
-  G: 'terre-battue', H: 'parquet-blanc', I: 'parquet-acajou', J: 'damier', K: 'carrelage-vert', L: 'moquette-grise', Q: 'moquette-violette', U: 'tomettes', V: 'tapis-noel'};
+  G: 'terre-battue', H: 'parquet-blanc', I: 'parquet-acajou', J: 'damier', K: 'carrelage-vert', L: 'moquette-grise', Q: 'moquette-violette', U: 'tomettes', V: 'tapis-noel', Y: 'moquette-arcade'};
 const SAI_SOL = (P, s, col) => P ? SAI.sol(P, s, col) : col;
 let FORMES3D = null;     // {decors: nom -> fiche, meubles: sorte -> fiche} (lus une fois sur le NAS)
 async function formes3dCharger() {

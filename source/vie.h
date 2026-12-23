@@ -138,7 +138,8 @@ static int productionPrete(const Mon *m, const char **obj) {
 #define RANCH_MAX 10
 static const char *RANCH_TROUVAILLES[] = {"baie-douce", "baie-douce", "graine-baie", "bulle", "biscuit-calin", "graine-biscuit", "grande-baie"};
 static int ranchNb(void) { int n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == RVAL) n++; return n; }
-static int ranchCap(void) { return RVAL == 2 ? enclosMax() : RANCH_MAX; }
+static int fermePlaces(void); static const char *fermeRoleNom(const Mon *m); static void fermeAidesPlacer(void);   /* ferme.h : la cabane des aidants (RVAL = 4) */
+static int ranchCap(void) { return RVAL == 4 ? fermePlaces() : RVAL == 2 ? enclosMax() : RANCH_MAX; }
 static int irand(int a, int b) { return b <= a ? a : a + rand() % (b - a + 1); }
 /* le temps passé depuis la dernière visite : de l'expérience, des trouvailles, la production ; renvoie combien ont grandi */
 static int ranchMaj(void) {
@@ -211,6 +212,9 @@ static void recettesCharger(void) {
 static int recetteDebloquee(const Recette *r) { return compNiveau(LIEU_COMP[r->lieu]) >= r->niveau; }
 static int recettePossible(const Recette *r) { if (!recetteDebloquee(r)) return 0; for (int i = 0; i < r->ning; i++) if (sacCompte(r->ing[i]) < r->q[i]) return 0; return 1; }
 static const char *nomObjet(const char *id) { return strstr(id, "bulle") && !objetDe(id) ? "Bulle" : objetNom(id); }
+/* l'icône d'une recette (icones.h) : l'objet, l'outil à son niveau, ou la bobine de la couture */
+static const char *OUTIL_ID[];      /* outils.h */
+static const char *recetteIco(const Recette *r) { static char b[64]; if (r->outil) { snprintf(b, sizeof b, "ui:outil-%s-%d", OUTIL_ID[r->outil - 1], r->outilNiv); return b; } return r->tenue[0] ? "ui:couture" : r->donne; }
 /* ce que donne une recette : un objet, ou une tenue (apparence.h) */
 static const char *recetteNom(const Recette *r) { if (r->outil) return outilNom(r->outil - 1, r->outilNiv);
     static char b[64]; int i = r->tenue[0] ? apTenueTrouver(r->tenue) : -1;
@@ -306,6 +310,7 @@ static int collTirer(int cat, int mi) {
     int r = irand(1, tot); for (int k = 0; k < n; k++) { r -= poids[k]; if (r <= 0) return cand[k]; }
     return cand[n - 1];
 }
+static void fermeGraineTrouver(void);    /* ferme.h : parfois, une graine rare */
 static void briRamasser(int k) {
     int mi = milieuIci(); if (mi < 0 || k < 0 || k >= NBRI) return;
     int i = collTirer(BRI[k].cat, mi);
@@ -317,7 +322,7 @@ static void briRamasser(int k) {
     int ec = compIdx("exploration"); compGagner("exploration", ec >= 0 ? COMP[ec].gain + (nouveau ? COMP[ec].nouveau : 0) : 0);
     int f = premierDebout(); if (f >= 0) amiGain(&P.equipe[f], 1);
     static const char *ETOILES[6] = {"", "commun", "peu commun", "rare", "très rare", "légendaire"};
-    char b[220]; snprintf(b, sizeof b, "Tu as trouvé : %s ! (%s)", objetNom(CITEM[i].id), ETOILES[CITEM[i].rarete]); dire(b);
+    char b[220]; snprintf(b, sizeof b, "Tu as trouvé : %s ! (%s)", objetNom(CITEM[i].id), ETOILES[CITEM[i].rarete]); dire(b); fermeGraineTrouver();
     if (nouveau) { int tot, vus = collCatCompte(CITEM[i].cat, &tot);
         snprintf(b, sizeof b, "Nouveau dans ta collection « %s » : %d sur %d.", CCAT[CITEM[i].cat].nom, vus, tot); dire(b); }
 }
@@ -363,6 +368,7 @@ static void filonMiner(Habitant *h) {
 
 /* ---------------------------------------------------------------- les boutiques : des objets en plus selon les badges */
 static void boutiqueEnPlus(Habitant *h) {
+    if (!strcmp(h->role, "fermiere")) return;          /* Léonie ne vend que ce qui sert à la ferme */
     cJSON *j = lireJSON("boutiques.json"), *pb; int nb = nbBadges();
     cJSON_ArrayForEach(pb, cJSON_GetObjectItem(j, "parBadges")) if (nb >= (int)jnum(pb, "badges", 99)) {
         char l[400]; snprintf(l, sizeof l, "%s", jstr(pb, "objets", ""));
@@ -492,10 +498,12 @@ static void fermiereParler(void) {
     if (M.nlignes) M.apresLignes = ranchOuvrir; else ranchOuvrir();
 }
 /* parler à un habitant qui a un rôle (histoire.h) ; 0 : rien de spécial */
+static void fermeMarchande(Habitant *h);
 static int vieParler(Habitant *h) {
     V.hab = h;
     if (!strcmp(h->role, "ranch")) { fermiereParler(); return 1; }
     if (!strcmp(h->role, "pension")) { pensionParler(); return 1; }
+    if (!strcmp(h->role, "fermiere")) { fermeMarchande(h); return 1; }      /* Léonie, à la ferme (ferme.h) */
     if (!strcmp(h->role, "tour")) { tourVeilleur(h); return 1; }      /* la veilleuse de la Tour des défis (tour.h) */
     return 0;
 }
@@ -800,7 +808,7 @@ static int vieMajPage(int retour) {
         return 1; }
     case PG_RANCH: {
         int n = ranchListe(V.col, l);
-        if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); if (RVAL == 2) { RVAL = 1; enclosPlacer(); } sauvegarder(); return 1; }
+        if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); if (RVAL == 4) { RVAL = 1; fermeAidesPlacer(); } if (RVAL == 2) { RVAL = 1; enclosPlacer(); } sauvegarder(); return 1; }
         if (IN.gauche || IN.droite) { V.col ^= 1; MN.sel = 0; MN.premier = 0; return 1; }
         float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart();
         if (IN.tap) for (int c = 0; c < 2; c++) { int lc[MAX_RESERVE]; int nc = ranchListe(c, lc); (void)lc;
@@ -810,10 +818,10 @@ static int vieMajPage(int retour) {
         n = ranchListe(V.col, l);
         if (!IN.a || MN.sel >= n) return 1;
         Mon *m = &P.reserve[l[MN.sel]];
-        if (!m->ranch && ranchNb() >= ranchCap()) { snprintf(MN.msg, sizeof MN.msg, RVAL == 2 ? "L'enclos est plein : %d Animones au maximum." : "Le ranch est plein : %d Animones au maximum.", ranchCap()); MN.msgT = 2; return 1; }
+        if (!m->ranch && ranchNb() >= ranchCap()) { snprintf(MN.msg, sizeof MN.msg, RVAL == 4 ? "La cabane est pleine : %d aidants au maximum." : RVAL == 2 ? "L'enclos est plein : %d Animones au maximum." : "Le ranch est plein : %d Animones au maximum.", ranchCap()); MN.msgT = 2; return 1; }
         m->ranch = m->ranch ? 0 : RVAL; if (P.ranchT <= 0) P.ranchT = (double)time(NULL);
-        if (m->ranch) compter(RVAL == 1 ? "ranch-placer" : "enclos-placer", 1);
-        snprintf(MN.msg, sizeof MN.msg, m->ranch ? (RVAL == 2 ? "%s part dans ton enclos !" : "%s part vivre au ranch !") : "%s revient dans la réserve.", m->surnom); MN.msgT = 2;
+        if (m->ranch) compter(RVAL == 4 ? "aidant-placer" : RVAL == 1 ? "ranch-placer" : "enclos-placer", 1);
+        snprintf(MN.msg, sizeof MN.msg, m->ranch ? (RVAL == 4 ? "%s va aider à la ferme !" : RVAL == 2 ? "%s part dans ton enclos !" : "%s part vivre au ranch !") : "%s revient dans la réserve.", m->surnom); MN.msgT = 2;
         if (MN.sel >= ranchListe(V.col, l) && MN.sel > 0) MN.sel--;
         return 1; }
     case PG_ATELIER:
@@ -864,6 +872,13 @@ static void ligneMon(float x, float y, float w, float h, int sel, const Mon *m, 
     texte(m->surnom, x + h + 26 * ECH, y + h / 2 - 15 * ECH, 24 * ECH, C4(0x2f4030, 1));
     if (droite && droite[0]) texte(droite, x + w - largeurTexte(droite, 19 * ECH) - 20 * ECH, y + h / 2 - 12 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
 }
+static const char *compIco(const char *id) {      /* l'icône d'une compétence */
+    static const char *K[][2] = {{"artisanat", "ui:etabli"}, {"cuisine", "ui:cuisine"}, {"jardinage", "ui:jardin"}, {"elevage", "ui:coeur"}, {"peche", "ui:outil-canne-2"},
+        {"exploration", "ui:aventures"}, {"minage", "ui:outil-pioche-3"}, {"couture", "ui:couture"}};
+    for (size_t i = 0; i < sizeof K / sizeof K[0]; i++) if (!strcmp(K[i][0], id)) return K[i][1];
+    return "ui:competences";
+}
+static void marmiteDessiner(void); static void collecDessiner(int cat);      /* menus2d.h */
 static int vieDessinerPage(void) {
     static int l[MAX_RESERVE];
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); char b[220];
@@ -909,23 +924,25 @@ static int vieDessinerPage(void) {
         cadre("Réserve");
         snprintf(b, sizeof b, "%d Animone%s", P.nres, P.nres > 1 ? "s" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < P.nres; k++) { int i = MN.premier + k; Mon *m = &P.reserve[i];
-            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : m->ranch == 3 ? "en expédition  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
+            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : m->ranch == 3 ? "en expédition  -  " : m->ranch == 4 ? "à la ferme  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
         if (!P.nres) texteBloc("La réserve est vide. Quand l'équipe est pleine (6 Animones), ceux que tu attrapes arrivent ici.", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6c7f5f, 1));
         else if (MN.sel < P.nres) ficheDessiner(&P.reserve[MN.sel], dx, ly, dw);
         aide(P.n > 1 ? (P.n < 6 ? "A : prendre dans l'équipe    Y : déposer un Animone de l'équipe    B : retour" : "A : échanger avec l'équipe    Y : déposer un Animone de l'équipe    B : retour")
                      : "A : prendre dans l'équipe    B : retour");
         return 1; }
     case PG_RANCH: {
-        cadre(RVAL == 2 ? "Mon enclos" : "Le ranch");
+        cadre(RVAL == 4 ? "La cabane des aidants" : RVAL == 2 ? "Mon enclos" : "Le ranch");
         for (int c = 0; c < 2; c++) {
             int n = ranchListe(c, l); float x = c ? dx : lx, w = c ? lw * .92f : lw; int prem = c == V.col ? MN.premier : 0;
-            if (c == 0) snprintf(b, sizeof b, RVAL == 2 ? "Dans l'enclos (%d / %d)" : "Au ranch (%d / %d)", n, ranchCap()); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
+            if (c == 0) snprintf(b, sizeof b, RVAL == 4 ? "À la ferme (%d / %d)" : RVAL == 2 ? "Dans l'enclos (%d / %d)" : "Au ranch (%d / %d)", n, ranchCap()); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
             texte(b, x, 102 * ECH, 21 * ECH, C4(V.col == c ? 0x5a3a1c : 0x8a7a6a, 1));
             if (!n) texte(c == 0 ? "Personne pour l'instant." : "La réserve est vide.", x + 10 * ECH, ly + 14 * ECH, 20 * ECH, C4(0x6c7f5f, 1));
             for (int k = 0; k < LIGNES_VUES && prem + k < n; k++) {
                 Mon *m = &P.reserve[l[prem + k]]; const char *ob; int q = productionPrete(m, &ob);
                 if (ob && q > 0) snprintf(b, sizeof b, "%d %s  -  Nv %d", q, objetNom(ob), m->niv); else if (ob) snprintf(b, sizeof b, "%s  -  Nv %d", objetNom(ob), m->niv); else snprintf(b, sizeof b, "Nv %d", m->niv);
+                if (RVAL == 4) snprintf(b, sizeof b, "%s", fermeRoleNom(m));
                 ligneMon(x, ly + k * (lh + 6 * ECH), w, lh, c == V.col && prem + k == MN.sel, m, b);
+                if (ob) iconeObjet(ob, x + lh + 4 * ECH, ly + k * (lh + 6 * ECH) + lh - 18 * ECH, 36 * ECH, q > 0 ? 1 : .5f);
             }
         }
         aide("A : déplacer    Gauche, droite : l'autre colonne    B : fini");
@@ -935,38 +952,32 @@ static int vieDessinerPage(void) {
             cadre("Essayer un mélange");
             for (int k = 0; k < LIGNES_VUES && MN.premier + k < MX.nl; k++) { const char *id = MX.l[MN.premier + k]; char g[24];
                 snprintf(g, sizeof g, melDans(id) >= 0 ? "dans la marmite" : "x%d", sacCompte(id)); ligneListe(k, MN.premier + k == MN.sel, nomObjet(id), g); }
-            texte("Dans la marmite :", dx, ly, 26 * ECH, C4(0x2f4030, 1));
-            for (int g = 0; g < 4; g++) { float yy = ly + (46 + g * 52) * ECH; rectR(dx, yy, dw, 44 * ECH, 14 * ECH, C4(g < MX.n ? 0xffe9c4 : 0xf4ecdd, 1));
-                texte(g < MX.n ? nomObjet(MX.ing[g]) : "...", dx + 18 * ECH, yy + 9 * ECH, 22 * ECH, C4(g < MX.n ? 0x5a3a1c : 0xbfae96, 1)); }
-            texteBloc("Le bon mélange fait un nouveau plat, noté dans ton carnet (dans le menu : Collection, Recettes). Raté : tu perds un ingrédient de chaque.", dx, ly + 268 * ECH, dw, 19 * ECH, C4(0x6c7f5f, 1));
+            marmiteDessiner();
+            texteBloc("Le bon mélange fait un nouveau plat, noté dans ton carnet (dans le menu : Collection, Recettes). Raté : tu perds un ingrédient de chaque.", dx, ly + 400 * ECH, dw, 19 * ECH, C4(0x6c7f5f, 1));
             aide("A : ajouter ou enlever    Y : cuisiner    B : retour");
             return 1; }
         { int tot, n = carnetCompte(V.lieu, &tot); snprintf(b, sizeof b, "%s%s niv. %d : %d / %d", V.carnet ? "Carnet, " : "", V.lieu == 2 ? "Couture" : V.lieu ? "Établi" : "Cuisine", compNiveau(LIEU_COMP[V.lieu]), n, tot); cadre(b); }
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < V.nliste; k++) {
             Recette *r = &REC[V.liste[MN.premier + k]]; char g[80];
-            if (V.liste[MN.premier + k] == MEL) { ligneListe(k, MN.premier + k == MN.sel, "Essayer un mélange", "nouveau plat ?"); continue; }
-            if (!recetteConnue(r)) { ligneListe(k, MN.premier + k == MN.sel, "???", r->lieu ? "plan à trouver" : "à découvrir"); continue; }
+            if (V.liste[MN.premier + k] == MEL) { ligneIco("ui:recettes"); ligneListe(k, MN.premier + k == MN.sel, "Essayer un mélange", "nouveau plat ?"); continue; }
+            if (!recetteConnue(r)) { ligneIco("ui:inconnu"); ligneListe(k, MN.premier + k == MN.sel, "???", r->lieu ? "plan à trouver" : "à découvrir"); continue; }
             if (r->nd > 1 && !r->tenue[0]) snprintf(g, sizeof g, "%s x%d", nomObjet(r->donne), r->nd); else snprintf(g, sizeof g, "%s", recetteNom(r));
-            ligneListe(k, MN.premier + k == MN.sel, g, !recetteDebloquee(r) ? "verrouillé" : recettePossible(r) ? "prêt !" : "");
+            ligneIco(recetteIco(r)); ligneListe(k, MN.premier + k == MN.sel, g, !recetteDebloquee(r) ? "verrouillé" : recettePossible(r) ? "prêt !" : "");
         }
         if (MN.sel < V.nliste && V.liste[MN.sel] == MEL) {
-            texte("Essayer un mélange", dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            texteBloc("Mets des ingrédients de ton sac dans la marmite et regarde ce que ça donne. Chaque plat trouvé remplit ton carnet de recettes !", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1));
+            pageObjet("ui:recettes", "Essayer un mélange", "Un nouveau plat ?", "Mets des ingrédients de ton sac dans la marmite et regarde ce que ça donne. Chaque plat trouvé remplit ton carnet de recettes !");
         } else if (MN.sel < V.nliste && !recetteConnue(&REC[V.liste[MN.sel]])) {
-            Recette *r = &REC[V.liste[MN.sel]]; texte("???", dx, ly, 28 * ECH, C4(0x2f4030, 1));
+            Recette *r = &REC[V.liste[MN.sel]];
             if (r->lieu) snprintf(b, sizeof b, "Un plan à trouver. Livre les commandes des habitants : certaines donnent un plan de meuble.");
             else snprintf(b, sizeof b, "Un plat à %d ingrédient%s, niveau %d. On dit qu'il y a dedans : %s.", r->ning, r->ning > 1 ? "s" : "", r->niveau, nomObjet(r->ing[r->ning - 1]));
-            texteBloc(b, dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1));
+            pageObjet("ui:inconnu", "???", r->lieu ? "Plan à trouver" : "À découvrir", b);
         } else if (MN.sel < V.nliste) {
-            Recette *r = &REC[V.liste[MN.sel]]; cJSON *o = r->outil ? outilFiche(r->outil - 1) : objetDe(r->donne);
-            texte(recetteNom(r), dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            int y0 = (int)(ly + 44 * ECH);
-            if (!recetteDebloquee(r)) { snprintf(b, sizeof b, "Il faut le niveau %d de %s.", r->niveau, LIEU_NOM[V.lieu]); texte(b, dx, y0, 21 * ECH, C4(0xc0504a, 1)); y0 += (int)(34 * ECH); }
-            texte("Ingrédients :", dx, y0, 21 * ECH, C4(0x8a5a2b, 1)); y0 += (int)(32 * ECH);
-            for (int g = 0; g < r->ning; g++) { int a = sacCompte(r->ing[g]); snprintf(b, sizeof b, "%s : %d / %d", nomObjet(r->ing[g]), a, r->q[g]);
-                texte(b, dx + 16 * ECH, y0, 21 * ECH, C4(a >= r->q[g] ? 0x3d9a5a : 0xd9534f, 1)); y0 += (int)(30 * ECH); }
-            if (r->tenue[0]) { int ti = apTenueTrouver(r->tenue); texteBloc(ti >= 0 && apLibre(ti) ? "Déjà cousue : elle est dans ta garde-robe (Menu → Plus → Mon apparence)." : "Une tenue pour ton héros (Menu → Plus → Mon apparence).", dx, y0 + 12 * ECH, dw, 20 * ECH, C4(0x6c7f5f, 1)); }
-            else texteBloc(jstr(o, "description", ""), dx, y0 + 12 * ECH, dw, 20 * ECH, C4(0x6c7f5f, 1));
+            Recette *r = &REC[V.liste[MN.sel]]; int ti = r->tenue[0] ? apTenueTrouver(r->tenue) : -1; char so[80];
+            if (!recetteDebloquee(r)) snprintf(so, sizeof so, "Il faut le niveau %d de %s", r->niveau, LIEU_NOM[V.lieu]); else if (r->outil) snprintf(so, sizeof so, "Outil"); else if (r->tenue[0]) snprintf(so, sizeof so, "Tenue"); else snprintf(so, sizeof so, "Dans ton sac : %d", sacCompte(r->donne));
+            float y = pageObjet(recetteIco(r), recetteNom(r), so, r->outil ? jstr(outilFiche(r->outil - 1), "description", "") : !r->tenue[0] ? NULL
+                                : ti >= 0 && apLibre(ti) ? "Déjà cousue : elle est dans ta garde-robe (Menu → Plus → Mon apparence)." : "Une tenue pour ton héros (Menu → Plus → Mon apparence).");
+            const char *ids[4]; for (int g = 0; g < r->ning; g++) ids[g] = r->ing[g];
+            pageBesoins(r->lieu == 2 ? "Il faut" : r->lieu ? "Matériaux" : "Ingrédients", y + 6 * ECH, r->ning, ids, r->q);
         }
         aide(V.carnet ? "Gauche, droite : cuisine, établi, couture    B : retour" : V.lieu ? "A : fabriquer    B : fini" : "A : cuisiner    B : fini");
         return 1; }
@@ -975,25 +986,23 @@ static int vieDessinerPage(void) {
         cadre("Compétences");
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NCOMP; k++) {
             Competence *c = &COMP[MN.premier + k]; int nv = compNiveauXp(MN.premier + k, compXp(c->id));
-            snprintf(b, sizeof b, "Niveau %d", nv); ligneListe(k, MN.premier + k == MN.sel, c->nom, b);
+            snprintf(b, sizeof b, "Niveau %d", nv); ligneIco(compIco(c->id)); ligneListe(k, MN.premier + k == MN.sel, c->nom, b);
         }
         if (MN.sel < NCOMP) {
             Competence *c = &COMP[MN.sel]; int xp = compXp(c->id), nv = compNiveauXp(MN.sel, xp);
-            texte(c->nom, dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            snprintf(b, sizeof b, "Niveau %d%s%s", nv, c->titre[nv - 1][0] ? " : " : "", c->titre[nv - 1]); texte(b, dx, ly + 42 * ECH, 22 * ECH, C4(0x8a5a2b, 1));
+            char so[80]; snprintf(so, sizeof so, "Niveau %d%s%s", nv, c->titre[nv - 1][0] ? " : " : "", c->titre[nv - 1]); float y = pageObjet(compIco(c->id), c->nom, so, c->desc) + 14 * ECH;
             float fr = 1;
             if (nv < c->nniv) { int a = c->seuil[nv - 1], s = c->seuil[nv]; fr = s > a ? (float)(xp - a) / (float)(s - a) : 1; snprintf(b, sizeof b, "%d / %d XP", xp, s); }
             else snprintf(b, sizeof b, "%d XP : au plus haut !", xp);
-            barre(dx, ly + 84 * ECH, dw, 12 * ECH, fmaxf(.02f, fr), 0xe8507a); texte(b, dx, ly + 104 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
-            texteBloc(c->desc, dx, ly + 150 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1));
+            barre(dx, y, dw - 20 * ECH, 14 * ECH, fmaxf(.02f, fr), 0xf2845c); texte(b, dx, y + 24 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
         }
         aide("B : retour");
         return 1; }
     case PG_SUCCES: {
         cadre("Médailles");
         int ns = succesLignes(); char nom[80], info[40];
-        for (int k = 0; k < LIGNES_VUES && MN.premier + k < ns; k++) { succesLigne(MN.premier + k, nom, sizeof nom, info, sizeof info); ligneListe(k, MN.premier + k == MN.sel, nom, info); }
-        if (MN.sel < ns) { succesAide(MN.sel, b, sizeof b); texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < ns; k++) { succesLigne(MN.premier + k, nom, sizeof nom, info, sizeof info); ligneIco("ui:succes"); ligneListe(k, MN.premier + k == MN.sel, nom, info); }
+        if (MN.sel < ns) { succesAide(MN.sel, b, sizeof b); succesLigne(MN.sel, nom, sizeof nom, info, sizeof info); pageObjet("ui:succes", nom, info[0] ? info : "Médaille", b); }
         if (P.titre[0]) { snprintf(b, sizeof b, "Ton titre : %s", P.titre); texte(b, dx, ECR_H - 170 * ECH, 22 * ECH, C4(0x8a5a2b, 1)); }
         aide("A : prendre ce titre    B : retour");
         return 1; }
@@ -1001,19 +1010,11 @@ static int vieDessinerPage(void) {
         cadre("Collections");
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NCCAT; k++) {
             int c = MN.premier + k, tot, vus = collCatCompte(c, &tot);
-            snprintf(b, sizeof b, "%d / %d%s", vus, tot, collFinie(CCAT[c].id) ? "  fini" : ""); ligneListe(k, c == MN.sel, CCAT[c].nom, b);
+            snprintf(b, sizeof b, "%d / %d%s", vus, tot, collFinie(CCAT[c].id) ? "  fini" : ""); for (int i = 0; i < NCITEM; i++) if (CITEM[i].cat == c) { ligneIco(CITEM[i].id); break; }
+            ligneListe(k, c == MN.sel, CCAT[c].nom, b);
         }
         if (MN.sel < NCCAT) {
-            int c = MN.sel, n = 0; float y = ly + 40 * ECH;
-            texte(CCAT[c].nom, dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            for (int i = 0; i < NCITEM; i++) if (CITEM[i].cat == c) {
-                int connu = collConnu(CITEM[i].id); float x = dx + (n % 2) * dw / 2, yy = y + (n / 2) * 30 * ECH; n++;
-                if (yy > ECR_H - 170 * ECH) break;
-                snprintf(b, sizeof b, "%s", connu ? objetNom(CITEM[i].id) : "???");
-                texte(b, x, yy, 19 * ECH, C4(connu ? 0x2f4030 : 0xa89cae, 1));
-                for (int e = 0; e < CITEM[i].rarete; e++) disque(x + dw / 2 - 30 * ECH - e * 11 * ECH, yy + 11 * ECH, 4 * ECH, C4(0xffc93f, 1));
-            }
-            texteBloc(CCAT[c].desc, dx, ECR_H - 160 * ECH, dw, 18 * ECH, C4(0x6c7f5f, 1));
+            collecDessiner(MN.sel);
         }
         { int tot, vus = MN.sel < NCCAT ? collCatCompte(MN.sel, &tot) : 0; if (MN.sel >= NCCAT) tot = 1;
           aide(vus >= tot && MN.sel < NCCAT && !collFinie(CCAT[MN.sel].id) ? "A : la récompense !    B : retour" : "B : retour"); }
@@ -1066,9 +1067,16 @@ static void vieSauver(cJSON *j) {
       if (P.cpDefs[0]) { cJSON *cp = cJSON_Parse(P.cpDefs); if (cp) cJSON_AddItemToObject(vi, "cartesPerso", cp); } }
     if (P.ncartes) { cJSON *cj = cJSON_AddObjectToObject(j, "cartesDuel"), *a; for (int i = 0; i < P.ncartes; i++) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].n);   /* duel.h */
         cj = cJSON_AddObjectToObject(j, "cartesBrillantes"); for (int i = 0; i < P.ncartes; i++) if (P.cartes[i].b > 0) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].b);
+        cj = cJSON_AddObjectToObject(j, "cartesVariantes"); a = cJSON_AddObjectToObject(j, "cartesStyle");      /* leurs variantes rares, par leur nom */
+        for (int i = 0; i < P.ncartes; i++) { char t[260]; size_t l = 0; t[0] = 0; if (P.cartes[i].var) variantesCharger();
+            for (int k = 0; k < VARI.n; k++) if (P.cartes[i].var >> k & 1) l += (size_t)snprintf(t + l, l < sizeof t ? sizeof t - l : 0, "%s%s", l ? "," : "", VARI.v[k].id);
+            if (t[0]) cJSON_AddStringToObject(cj, P.cartes[i].id, t); const Variante *q = t[0] ? varianteDeNum(P.cartes[i].vc) : NULL; if (q) cJSON_AddStringToObject(a, P.cartes[i].id, q->id); }
         a = cJSON_AddArrayToObject(j, "deckDuel"); for (int i = 0; i < P.ndeck; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.deck[i]));
         a = cJSON_AddArrayToObject(j, "decksDuel"); for (int i = 0; i < 10; i++) { cJSON *o = cJSON_CreateObject();
             cJSON_AddStringToObject(o, "nom", P.dkNom[i]); cJSON_AddStringToObject(o, "cartes", P.dkCartes[i]); cJSON_AddItemToArray(a, o); } }
+    if (P.nboosters) { cJSON *a = cJSON_AddArrayToObject(j, "boostersDuel"); for (int i = 0; i < P.nboosters; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "ext", P.boosters[i].ext);
+        cJSON_AddNumberToObject(o, "sorte", P.boosters[i].sorte); cJSON_AddNumberToObject(o, "type", P.boosters[i].type); cJSON_AddNumberToObject(o, "n", P.boosters[i].n); cJSON_AddItemToArray(a, o); } }
+    if (P.dfJour[0]) { cJSON *o = cJSON_AddObjectToObject(j, "defisDuel"); cJSON_AddStringToObject(o, "jour", P.dfJour); cJSON_AddNumberToObject(o, "pris", P.dfPris); cJSON_AddItemToObject(o, "prog", cJSON_CreateIntArray(P.dfProg, 8)); }
     craftSauver(j); villageSauver(j); maisonSauver(j); succesSauver(j);
 }
 static void vieCharger(cJSON *j) {
@@ -1103,6 +1111,14 @@ static void vieCharger(cJSON *j) {
         snprintf(P.cartes[P.ncartes].id, sizeof P.cartes[0].id, "%s", o->string); P.cartes[P.ncartes].b = 0; P.cartes[P.ncartes++].n = o->valueint; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesBrillantes")) if (cJSON_IsNumber(o) && o->string && o->valueint > 0)
         for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, o->string)) { P.cartes[i].b = o->valueint > P.cartes[i].n ? P.cartes[i].n : o->valueint; break; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesVariantes")) if (cJSON_IsString(o) && o->string)
+        for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, o->string)) { char t[260]; snprintf(t, sizeof t, "%s", o->valuestring);
+            for (char *q = strtok(t, ","); q; q = strtok(NULL, ",")) { int k = varianteIdx(q); if (k) P.cartes[i].var |= 1 << (k - 1); }
+            int k = varianteIdx(jstr(cJSON_GetObjectItem(j, "cartesStyle"), o->string, "")); P.cartes[i].vc = k && P.cartes[i].var >> (k - 1) & 1 ? k : 0; break; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "boostersDuel")) if (P.nboosters < 24 && jnum(o, "n", 0) > 0) { snprintf(P.boosters[P.nboosters].ext, sizeof P.boosters[0].ext, "%s", jstr(o, "ext", ""));
+        P.boosters[P.nboosters].sorte = (int)jnum(o, "sorte", 0); P.boosters[P.nboosters].type = (int)jnum(o, "type", -1); P.boosters[P.nboosters++].n = (int)jnum(o, "n", 1); }
+    if ((x = cJSON_GetObjectItem(j, "defisDuel"))) { snprintf(P.dfJour, sizeof P.dfJour, "%s", jstr(x, "jour", "")); P.dfPris = (int)jnum(x, "pris", 0);
+        int k = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "prog")) if (k < 8) P.dfProg[k++] = o->valueint; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "deckDuel")) if (cJSON_IsString(o) && P.ndeck < 40) snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", o->valuestring);
     { int dk = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decksDuel")) if (dk < 10) { snprintf(P.dkNom[dk], sizeof P.dkNom[0], "%s", jstr(o, "nom", ""));
           snprintf(P.dkCartes[dk], sizeof P.dkCartes[0], "%s", jstr(o, "cartes", "")); dk++; } }

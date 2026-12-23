@@ -53,7 +53,7 @@ def main():
         h = api('atelier/historiques')
         verif([x['chemin'] for x in h['versions']] == ['theme.json'] and any('theme.json' in j['m'] for j in h['journal']), 'Historique des fichiers et journal')
         r = api('atelier/restaurer', {'chemin': 'theme.json', 'id': h['versions'][0]['id']})
-        verif(api('atelier/lire', {'chemin': 'theme.json'})['donnees'].get('coins') == 0.4 and r.get('ok'), 'Remettre une version')
+        verif(api('atelier/lire', {'chemin': 'theme.json'})['donnees'].get('coins') == 1.0 and r.get('ok'), 'Remettre une version')
         # une pièce détaillée (formes tournées, « tour ») enregistrée sans rien changer garde ses formes ; les modèles tout prêts restent
         p = api('apparence_piece', {'id': 'corps-articule'}); api('apparence_ecrire', dict(p, version=None))
         q = api('apparence_piece', {'id': 'corps-articule'})
@@ -83,6 +83,17 @@ def main():
         l = api('atelier/lire', {'chemin': 'eclairage.json'}); l['donnees']['decors']['lampadaire']['rayon'] = 7
         r = api('atelier/ecrire', {'chemin': 'eclairage.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(r.get('ok') and api('atelier/lire', {'chemin': 'eclairage.json'})['donnees']['decors']['lampadaire']['rayon'] == 7, 'Ombres et lumières : enregistrer')
+        # les icônes (serveur/page_icones3d.js) : la recette s'écrit, l'image s'envoie ; le contenu du dépôt n'a pas d'objet sans icône
+        ic = api('atelier/lire', {'chemin': 'icones3d.json'}); J = ic['donnees']; objets = api('atelier/lire', {'chemin': 'objets.json'})['donnees']['objets']
+        sans = [o['id'] for o in objets if o.get('type') != 'meuble' and not os.path.exists(os.path.join(DEPOT, 'contenu', 'icones', o['id'] + '.png'))]
+        verif(not sans, 'Icônes : chaque objet a la sienne' + (' (sans icône : %s ; lancer node tools/icones_objets.js)' % ', '.join(sans[:8]) if sans else ''))
+        verif(all(os.path.exists(os.path.join(DEPOT, 'contenu', 'icones', g + k + '.png')) for g, c in (('ui-', 'menus'), ('type-', 'types')) for k in J[c]), 'Icônes : menus et types dessinés')
+        J['objets']['baie-douce'] = {'forme': 'pomme', 'c1': '#ff0000'}; api('atelier/ecrire', {'chemin': 'icones3d.json', 'donnees': J, 'version': ic['version']})
+        png = open(os.path.join(DEPOT, 'contenu', 'icones', 'nectar.png'), 'rb').read()
+        op.open(urllib.request.Request(base + '/api/admin/envoyer?chemin=icones/baie-douce.png', data=png, method='POST'), timeout=30).read()
+        verif(op.open(base + '/icones/baie-douce.png', timeout=30).read() == png and api('atelier/lire', {'chemin': 'icones3d.json'})['donnees']['objets']['baie-douce']['forme'] == 'pomme', 'Icônes : enregistrer une icône')
+        verif(urllib.request.urlopen(base + '/icones/baie-douce.png', timeout=30).read() != png, 'Icônes : les joueurs ne la reçoivent pas avant « Publier »')
+        verif(any('sans icône' in x['texte'] for x in api('atelier/verifier')['soucis']) == bool(sans), 'Vérifier : les objets sans icône')
         # bâtiments et meubles animés (steve, 2026-12-22) : enregistrer sans rien changer garde les mouvements, l'enseigne, les bords de toit ; une Release redessine ce que personne n'a changé
         for quoi, cle, nom in (('decor', 'nom', 'moulin'), ('decor', 'nom', 'boutique'), ('meuble', 'sorte', 'horloge'), ('meuble', 'sorte', 'coffre-carte')):
             a = api(quoi, {cle: nom}); api(quoi + '_ecrire', dict(a, objets=[], tourner=False)); b = api(quoi, {cle: nom})
@@ -103,10 +114,32 @@ def main():
         S[0]['du'] = '13-40'; S[0].setdefault('parterre', {})['texture'] = 'texture-fantome'; S[0]['decors'] = [{'carte': 'carte-fantome', 'x': 1, 'y': 1, 'type': 'decor-fantome'}]
         api('atelier/ecrire', {'chemin': 'saisons3d.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons']) == 4, 'Vérifier : date, texture, carte et décor de saison inconnus')
+        # la ferme (steve, 2026-12-23) : lue, changée, vérifiée ; une Release ajoute ses objets, sa carte et sa zone aux fichiers gardés
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme'], 'Ferme : aucun souci dans le dépôt')
+        l = api('atelier/lire', {'chemin': 'ferme3d.json'}); l['donnees']['plantes'][0]['minutes'] = 7; l['donnees']['plantes'][0]['recolte'] = 'legume-fantome'
+        api('atelier/ecrire', {'chemin': 'ferme3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(api('atelier/lire', {'chemin': 'ferme3d.json'})['donnees']['plantes'][0]['minutes'] == 7 and len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme']) == 1, 'Ferme : enregistrer, et Vérifier trouve la récolte inconnue')
+        # la salle d'arcade : servie, vérifiée ; ses classements de la semaine
+        verif(op.open(base + '/atelier/arcade.js').status == 200 and op.open(base + '/textures/arcade-pince.png').status == 200, "Salle d'arcade : page et affiches servies")
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade'], "Salle d'arcade : aucun souci dans le dépôt")
+        l = api('atelier/lire', {'chemin': 'arcade3d.json'}); J = l['donnees']['jeux']; J[0]['paliers'] = [50, 20, 90]; J[1]['prix'] = ['objet-fantome:1']; J[2]['borne'] = 'borne-fantome'
+        api('atelier/ecrire', {'chemin': 'arcade3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade']) == 3, "Vérifier : paliers, prix et borne d'arcade")
+        s3.RACINE = os.path.join(DEPOT, 'contenu'); co = s3._concours_connus()
+        verif({'arcade-%s' % k for k in ('briques', 'labyrinthe', 'etoiles', 'gelees', 'pince')} <= set(co) and 'concours-baies' in co, "Salle d'arcade : le classement de la semaine des cinq jeux")
+        # la Place des Jeux : aucun souci dans le dépôt, les fautes sont vues ; ses classements ; une liste de cartes gardée reçoit les nouvelles
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'jeux3d'], 'Place des Jeux : aucun souci dans le dépôt')
+        l = api('atelier/lire', {'chemin': 'jeux3d.json'}); J = l['donnees']; J['course']['coureurs'].append('animone-fantome'); J['echoppe']['lots'].append({'tenue': 'tenue-fantome', 'prix': 3}); J['cuisine']['recettes'][0]['dans'].append('cailloux'); J['cache']['cartes'].append('carte-fantome')
+        api('atelier/ecrire', {'chemin': 'jeux3d.json', 'donnees': J, 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'jeux3d']) == 4, 'Vérifier : Animone, tenue, ingrédient et carte inconnus de la Place des Jeux')
+        co = s3._concours_connus() if s3.RACINE and os.path.exists(os.path.join(s3.RACINE, 'jeux3d.json')) else None
+        verif(co is None or {'fete-course', 'fete-peche', 'fete-cuisine', 'fete-cache', 'fete-danse'} <= set(co), 'Place des Jeux : cinq classements de la semaine')
+        a, b = {'cartes': [{'id': 'a'}, {'id': 'ma-carte'}]}, {'cartes': [{'id': 'a'}, {'id': 'place-des-jeux'}]}
+        verif(s3.fusionner_json(a, b, 'cartes', 'id') == 1 and {x['id'] for x in a['cartes']} == {'a', 'ma-carte', 'place-des-jeux'}, 'une Release ajoute sa carte à une liste gardée')
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
-        for f in ('studio3d.js', 'studio3d_idees.js', 'lumieres3d.js'):
+        for f in ('studio3d.js', 'studio3d_idees.js', 'lumieres3d.js', 'icones3d.js', 'page_icones3d.js'):
             verif(op.open(base + '/admin/' + f).status == 200, 'page servie : ' + f)
         if shutil.which('node'):
             rep, idee = os.path.join(tmp, 'studio.json'), os.path.join(tmp, 'idee.json')
@@ -137,6 +170,14 @@ def main():
         b = lit('boutiques.json'); c = json.loads(json.dumps(b)); c['exploits']['objets'] = [x.strip() for x in c['exploits']['objets'].split(',')]
         api('atelier/fiches/reglages', {'fichier': 'boutiques.json', 'donnees': c})
         verif(lit('boutiques.json')['exploits']['objets'] == b['exploits']['objets'], 'boutiques : les listes restent du texte (lues ainsi par le jeu)')
+        av = lit('duel3d.json'); api('atelier/fiches/reglages', {'fichier': 'duel3d.json', 'donnees': json.loads(json.dumps(av))})
+        verif(lit('duel3d.json') == av, 'réglages inchangés : duel3d.json')
+        c = json.loads(json.dumps(av)); c['departs']['decks'][0]['cartes'][0] = 'nimporte-quoi'
+        verif('nimporte-quoi' in api('atelier/fiches/reglages', {'fichier': 'duel3d.json', 'donnees': c}).get('erreur', '') and lit('duel3d.json') == av, 'deck de départ refusé : carte inconnue')
+        av = lit('duel.json'); du = json.loads(json.dumps(av)); r = api('atelier/fiches/duel', du)
+        verif(r.get('ok') and all(lit('duel.json')[k] == av[k] for k in ('extensions', 'dresseurs')), 'cartes inchangées : duel.json (nouveaux effets, météos, marée)')
+        du['extensions'][-1]['cartes'].append({'id': 'sort-essai', 'sorte': 'sort', 'nom': 'Essai', 'cout': 1, 'effet': 'guerir', 'valeur': 2, 'rarete': 'rare', 'texte': 'Un essai.'})
+        verif(api('atelier/fiches/duel', du).get('ok') and lit('duel.json')['extensions'][-1]['cartes'][-1]['effet'] == 'guerir', 'une carte créée dans l\'atelier')
         for q, d in (('animone', {'animone': {'id': 'pyrenard', 'types': []}}), ('supprimer', {'quoi': 'animone', 'id': 'trefflin'}), ('inconnu', {}), ('attaque', {'attaque': 'x'})):
             verif(bool(api('atelier/fiches/' + q, d).get('erreur')), 'fiches : refusé (%s)' % q)
         # une partie d'Animone 2D -> 3D (convertir2d.py)
@@ -157,7 +198,7 @@ def main():
             x = api('decor', {'nom': 'arbre'}); api('decor_ecrire', dict(x, version=None, **({} if v is None else {'souple': v})))
             return api('decor', {'nom': 'arbre'}).get('souple')
         verif([souple(0.65), souple(None), souple('')] == [0.65, 0.65, None], 'décor : souple au vent')
-        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'saisons.js', 'interieurs.js', 'maison.js'):
+        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

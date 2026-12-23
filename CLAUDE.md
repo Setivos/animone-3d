@@ -245,6 +245,14 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Sac : poches `SAC_CATS` (`sacCat`, `sacCatDe`, `sacOngletsMaj` ; MN.sel reste la ligne du sac), capture `32b-sac-soins`.
   `ecran2d.h` a le thème (`theme.json`) et l'habillage pixel art (`duel/habillage-ui.png`) d'Animone 2D, copiés par `copier_histoire.py`.
   PG_VIE n'est plus une page : `menuDepuisVie` renvoie au menu ; Saison et Titres : L/R depuis Succès ; NG+ dans les options.
+- Icônes et menus cosy (steve, 2026-12-23 : « refonte des menus et des icônes, voir l'icône des objets dans les sacs et les menus ») : `contenu/icones/<id>.png` (128², un par objet ; `ui-<nom>` : menus,
+  `type-<type>` : le repli), recettes `contenu/icones3d.json` (forme, couleurs, petit signe, visage), dessinées en SVG par `serveur/icones3d.js` (`IC_FORMES`, `IC_NOMS`, `icDeviner`). **Après avoir ajouté des objets :
+  `node tools/icones_objets.js`** (ne dessine que ce qui manque ; `tout` refait, `planche <png>` pour regarder ; un dessin choisi à la main va dans `OBJETS` de ce script). Un meuble n'a pas d'image : son modèle 3D (`meubleIconeRendre`, maison.h).
+  Jeu : `source/icones.h` (après jeu.h) : `iconeObjet(id, …)` (écran), `objIco` / `uiNom` (toile d'ecran2d.h) ; une page nouvelle : `ligneIco(id)` (« ui:<nom> » : icône de menu) ou `ligneEsp(esp)` juste avant `ligneListe` (sinon l'objet
+  est cherché dans le texte de la ligne), `pageObjet` / `pageBesoins` / `pageLigneIco` dans le panneau, sa couleur dans `pageCoul`. `sacAjouter` montre l'objet reçu (`objetRecu`, `RECUS_OFF` pour se taire).
+  Sac = grille `SAC_COLS` x `SAC_RANGS` (les flèches bougent dans la grille, L / R changent de poche, `sacHaut` = le premier **rang**). Thème : `"style"` cosy (défaut) ou pixel (l'habillage d'Animone 2D) dans theme.json, qui est
+  maintenant propre à la 3D. Admin et atelier → Icônes : `serveur/page_icones3d.js`. Étape 101 (captures 101a, 101b), au doigt 107 à 109. Regarder toutes les pages : `ANIMONE3D_MENUS=<dossier>`
+  (`ANIMONE3D_VOIR="sac;boutique"`, `ANIMONE3D_DOIGT=1` ; une page nouvelle s'ajoute dans `menusEcrire`, ecrans.h). Scénario en morceaux : `ANIMONE3D_ETAPE=<n> ANIMONE3D_JUSQUA=<n>`.
 - Petits objets sur les meubles (steve, 2026-12-21) : `"petit": true` et `"dessus"` (plateau : haut, centre, place, places) dans
   meubles3d.json ; maison.h : `meublePetit`, `meubleDessus`, `petitRepere`, `meublesDessinerListe`, `decorAction` (DA_DESSUS, DA_PLEIN…),
   main vide `DEC.vide`. Objets propres à la 3D : `"seul3d": true` (objets.json ; `copier_histoire.py` les garde, `convertir_cartes.py`
@@ -352,6 +360,27 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `plan:<id>` pour l'établi et la couture, `recette:<id>` pour la cuisine), `planDonner(id)` pour en donner une, marmite `MX` (ligne `MEL`), carnet `V.carnet` (`MN_RECETTES`). `source/recolte.h` (`RCO`) : points tirés du nom de la carte
   (jamais du jour ni de la place du héros : leur case est leur nom dans `P.recolte`), dort pendant les tests sauf `RCO.force` ; habitant `"recolte": "<sorte>"` = `HB_RECOLTE`. `source/commandes.h` : `HB_COMMANDES`, page `PG_COMMANDES`, `P.cmd`,
   sauvegarde du craft. Étape 98 (captures 99o, 99p), au doigt 98w à 98y.
+- La ferme (steve, 2026-12-23, idées 1 à 5 ; style cosy et chibi) : `source/ferme_donnees.h` (avant village.h : `FE` = `contenu/ferme3d.json`, rôles des aidants `RA_*`, `labourer`, `arrosoirNiveau`) et `source/ferme.h`
+  (après apercu3d.h : aidants, verger, ruches, animaux, concours, page `PG_FERME` et ses modes `FP_*`) ; les parcelles restent dans village.h (`P.jardin` : `q` 2 dorée / 3 géante, `nuis` ; `P.laboure`). Carte « ferme » (objets
+  `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
+  une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
+  fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
+- Duel enrichi (steve, 2026-12-23, idées 7 à 15 ; style cosy et chibi) : réglages `contenu/duel3d.json` (`D3`, `duel3dCharger`), atelier → « Cartes 3D, club et classé » (`page('duel3d')` de fiches_duel.js : un nouveau
+  réglage s'y décrit ; `_duel3d_verifier` de fiches.py). `source/duel3d.h` (scènes 3D `DS`, variantes et cadres, boosters gardés `P.boosters`, défis `defiEvent`), `source/duel_plus.h` (réserve de boosters, decks conseillés et de départ,
+  choix d'une carte), `source/duel_club.h` (classé et coupe `CL`, bourse `BO`, club). `DU.special` : 1 club, 2 classé, 3 coupe ; `dIAType` = le type d'un deck tiré. Hasard : `varAlea`, jamais `rand()`. Édition « cocon » (`"seul3d"`) :
+  `tools/cartes3d_duel.py`. Un nouvel effet de carte s'ajoute dans `CE_*` et sa table de noms (duel.h), l'ordinateur (valeur d'un coup), `DUEL_EFFETS` de fiches.py **et** de fiches_duel.js. `MAXCD` = 900 (aussi dans ces deux fichiers).
+  NAS : `_api_classe_*` / `_api_bourse_*` (`donnees/duel-classe.json`, `duel-bourse.json`), réglages lus dans le contenu **publié** (`_dc_reglages`). Un corps de `netCall` ne doit pas avoir de clé « id » à lui : c'est celle de la partie.
+  Une rencontre « classe » n'est pas envoyée par la présence (c'est la recherche qui la lance). Étape 102 (captures 100a à 100w), `enligne` (86, 87), `tools/test_duel_club.py`.
+- Salle d'arcade (steve, 2026-12-23 ; style cosy et chibi) : réglages `contenu/arcade3d.json` (atelier → Salle d'arcade, `ARCADE_CHAMPS` de `serveur/atelier3d/arcade.js` : un nouveau réglage s'y décrit) ; `minijeux.json` reste la copie
+  d'Animone 2D, `minijeuxCharger` (minijeux.h) réunit les deux (ordre et « cache » d'arcade3d.json). `source/arcade.h` (après minijeux.h) : menu de choix du jeu ouvert par toute borne (`arcadeMenuMaj`), médailles (« paliers »), tickets (`arcadeTickets` →
+  `jeux3dTickets`), et cinq jeux (`AR_ID` : briques, labyrinthe, etoiles, gelees, pince ; état `AR`) ; un nouveau jeu s'ajoute dans `AR_ID` et les trois `switch` d'`arcadeDebut` / `Maj` / `Dessiner`. Affiches, bornes, néons et salles 13 x 10 :
+  `tools/arcade3d.py` (appelé aussi par `convertir_cartes.py`) ; l'écran d'une borne = `textures/arcade-<jeu>.png` (`borneEcran`). Classement de la semaine « arcade-<jeu> » (`_concours_arcade`, serveur3d.py). Étape 105 : des robots jouent chaque jeu
+  (`source/autotest_arcade.h` ; `ANIMONE3D_BANC=<n>` avec `ANIMONE3D_ETAPE=105` : n parties par niveau, pour régler les paliers), au doigt 105s à 105u.
+- Place des Jeux (steve, 2026-12-23, idées 1 à 6 des mini-jeux ; style cosy et chibi) : réglages `contenu/jeux3d.json` (se change directement ; atelier → Place des Jeux, `serveur/atelier3d/jeux3d.js` : un nouveau réglage
+  s'y décrit), carte `place-des-jeux`. `source/jeux3d.h` = le cadre commun (`JX` : accueil, jeu, pause, fin ; `JE` = les touches du jeu ; caméra `jxCamera` ; classement `fete-<jeu>`, `_concours_connus` de serveur3d.py),
+  un fichier par jeu : `jeux_course.h` (`CR`), `jeux_peche.h`, `jeux_cuisine.h` (`CUI`), `jeux_cache.h` (`KC`), `jeux_danse.h`, et `jeux_echoppe.h`. Un jeu = `<jeu>Debut`, `<jeu>Maj` (1 = fini), `<jeu>Dessiner3D`, `<jeu>Dessiner2D`.
+  Des tickets depuis un autre jeu : `jeux3dTickets(médaille, niveau, bit)` (objet `ticket-fete`). Habitants de rôle « fete-<jeu> » (`jeux3dParler`), arche de Bourg-Trèfle `jeux3dPlacer`.
+  Budget : `PERSO_PRES` (apparence.h) rapproche les personnages simples pendant un jeu, `jxAniDessiner` ceux des Animones. Modèles et carte : `tools/jeux3d.py`. Étape 104 et case 107 du tactile (`source/jeux3d_essai.h`, un robot joue ; `ANIMONE3D_JEUX`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

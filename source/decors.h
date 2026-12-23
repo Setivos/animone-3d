@@ -30,6 +30,7 @@ static V3 couleurSolNom(char c) {
     case 'G': return couleurHex("#b8916a");  case 'H': return couleurHex("#efe4d0");  case 'I': return couleurHex("#8a3f2a");
     case 'J': return couleurHex("#d8d4cc");  case 'K': return couleurHex("#8ac0a0");  case 'L': return couleurHex("#9a9a9e");
     case 'Q': return couleurHex("#8a6ab0");  case 'U': return couleurHex("#c8704a");  case 'V': return couleurHex("#c83a3a");
+    case 'Y': return couleurHex("#f4ecff");     /* la moquette des salles d'arcade : ses couleurs sont dans la texture */
     default: return couleurHex("#7cc24f");
     }
 }

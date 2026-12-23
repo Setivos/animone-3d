@@ -22,6 +22,7 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_MISSIONS,                 /* le tableau des missions du jour (succes.h) */
        HB_RAID,                     /* le portail du raid du week-end (raid.h) */
        HB_PHOTOS,                   /* le panneau des photos du Village des Joueurs (album.h) */
+       HB_FERME,                    /* un objet de la ferme (ferme.h ; role : tableau, aides, panier, concours, epouvantail, mangeoire, arbre, ruche) */
        HB_COMMANDES,                /* le tableau des commandes des habitants (commandes.h) */
        HB_RECOLTE,                  /* un arbre à couper, un rocher à casser… posé dans l'éditeur de cartes (role = la sorte, recolte.h) */
        HB_CHANTIER };               /* l'échafaudage du Grand Chantier en cours (vivant.h, chantiers3d.json) */
@@ -508,14 +509,16 @@ static int estPorte(int k, int i) {
 static cJSON *tourGenerer(int etage);   /* tour.h */
 static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des décors (étape 82) */
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
+static void fermeAcces(const char *id, cJSON *j);                 /* ferme.h : le chemin de la ferme, depuis le ranch */
 static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
+static void clubCarte(const char *id, cJSON *j);                  /* duel_club.h : le Club des Cartes dans sa ville */
 static float meubleAngle(int x, int z);                           /* maison.h : dos au mur le plus proche */
 static void maison3dCarte(const char *id, cJSON *j);              /* maison_plus.h : les agrandissements de la maison */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
-    chantier3dCarte(id, j); maison3dCarte(id, j);
+    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
     C.ndetails = 0;
@@ -619,6 +622,8 @@ static int carteCharger(const char *id) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "entrees")) entreeGrotte(&cd, jstr(o, "type", ""), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")))
         panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
+    static unsigned char parcIci[CARTE_MAX][CARTE_MAX]; memset(parcIci, 0, sizeof parcIci);      /* pas de touffes d'herbe dans un potager */
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "parcelles")) { int x = (int)jnum(o, "x", -1), y = (int)jnum(o, "y", -1); if (x >= 0 && y >= 0 && x < C.L && y < C.H) parcIci[y][x] = 1; }
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
     Constr ct = {0}, ce = {0}, cb = {0}, cf = {0}; V3 terre = couleurHex("#8a5a34");
     if (!C.interieur) for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) solJointures(&ct, x, y);   /* l'herbe déborde sur les chemins */
@@ -629,7 +634,7 @@ static int carteCharger(const char *id) {
         if (((x + y) & 1) && !solEau(C.sol[y][x])) col = vmul(col, C.sol[y][x] == 'J' ? .45f : .97f);   /* J : le damier */
         if (C.interieur) interieurSolCase(&ct, x, y, h);
         else natureSolCarre(&ct, x, y, h, col, C.sol[y][x]);
-        natureTouffes(&cb, x, y, types[y][x], col);
+        if (!parcIci[y][x]) natureTouffes(&cb, x, y, types[y][x], col);
         if (C.sol[y][x] == ',' && hachef(x, y, 6) < .6f && !saisonNeigeAu(x, y)) {   /* l'herbe fleurie : quelques fleurs légères (des cartes en ont des centaines de cases) */
             V3 fc = hachef(x, y, 4) < .5f ? couleurHex("#ffffff") : couleurHex("#f7d04a");
             int f0 = ct.n;
@@ -682,9 +687,10 @@ static int carteCharger(const char *id) {
                  : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE
                  : cJSON_GetObjectItem(o, "minijeu") ? HB_MINIJEU : cJSON_GetObjectItem(o, "concours") ? HB_CONCOURS
-                 : cJSON_GetObjectItem(o, "recolte") ? HB_RECOLTE : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : cJSON_IsTrue(cJSON_GetObjectItem(o, "livreOr")) ? HB_LIVRE : HB_PNJ;
+                 : cJSON_GetObjectItem(o, "recolte") ? HB_RECOLTE : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : cJSON_IsTrue(cJSON_GetObjectItem(o, "livreOr")) ? HB_LIVRE
+                 : cJSON_GetObjectItem(o, "ferme") ? HB_FERME : HB_PNJ;
         h->terrain = (int)jnum(o, "terrain", 0);
-        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_RECOLTE ? "recolte" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : "role", ""));
+        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_RECOLTE ? "recolte" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : h->sorte == HB_FERME ? "ferme" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);
@@ -781,6 +787,7 @@ static void dessinerCarte(void) {
     saisonDessiner();
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
         V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
+        if (!boiteVisible(vadd(p, v3(-1.6f, -.3f, -1.6f)), vadd(p, v3(1.6f, 2.6f, 1.6f)))) continue;      /* hors de l'image (avec la place de son ombre) */
         if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
         else dessinerPerso(&C.pnj[i].corps, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
     }
