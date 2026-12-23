@@ -61,24 +61,26 @@ static const char *maisonSol(void) { return maisonVisite() ? VQ.t[VQ.visiteT].so
 static const char *maisonMur(void) { return maisonVisite() ? VQ.t[VQ.visiteT].mur : P.maisonMur; }
 static int meublesN(void) { return maisonVisite() ? VQ.t[VQ.visiteT].nmeub : P.nmeubles; }
 static Meuble *meubleK(int i) { return maisonVisite() ? &VQ.t[VQ.visiteT].meub[i] : &P.meubles[i]; }
-/* la carte d'un meuble : « » pour le rez-de-chaussée (comme Animone 2D), sinon l'étage ou le sous-sol */
-static const char *carteMeuble(void) { return strstr(C.id, "-etage") || strstr(C.id, "-sous-sol") ? C.id : ""; }
+/* la carte d'un meuble : « » pour le rez-de-chaussée (comme Animone 2D), sinon la pièce : étage, chambre, véranda… */
+static const char *carteMeuble(void) { return strcmp(C.id, "ma-maison") ? C.id : ""; }
 static int meubleIci(const Meuble *m) { return C.maison && !strcmp(m->carte, carteMeuble()); }
 
 /* la sorte d'un meuble (pour mobilier()) et son style (une teinte), d'après l'identifiant de l'objet */
-static const char *STYLES_MEUBLE[] = {"standard", "noel", "asie", "rustique", "moderne"};
+#define NSTYLES 9
+static const char *STYLES_MEUBLE[NSTYLES] = {"standard", "noel", "asie", "rustique", "moderne", "cottage", "foret", "mer", "hiver"};   /* les 4 derniers : les ensembles (maison_plus.h) */
 static void meubleSorte(const char *id, char *sorte, size_t n, int *style) {
     *style = 0;
     const char *s = strncmp(id, "meuble-", 7) ? id : id + 7; snprintf(sorte, n, "%s", s);
-    for (int k = 0; k < 5; k++) { size_t l = strlen(sorte), ls = strlen(STYLES_MEUBLE[k]);
+    for (int k = 0; k < NSTYLES; k++) { size_t l = strlen(sorte), ls = strlen(STYLES_MEUBLE[k]);
         if (l > ls + 1 && sorte[l - ls - 1] == '-' && !strcmp(sorte + l - ls, STYLES_MEUBLE[k])) { sorte[l - ls - 1] = 0; *style = k; } }
     if (!strcmp(sorte, "etagere") && *style == 0 && !strcmp(s, "etagere")) snprintf(sorte, n, "etagere-pots");   /* l'étagère d'origine */
     if (!strcmp(sorte, "lampe") && *style == 2) snprintf(sorte, n, "lanterne-papier");
     if (!strcmp(sorte, "etabli")) snprintf(sorte, n, "comptoir");
 }
-static const float TEINTES[5][3] = {{1, 1, 1}, {1.12f, .86f, .86f}, {1.08f, .9f, .8f}, {.86f, .76f, .66f}, {.9f, .97f, 1.08f}};
-/* un meuble qui ne bloque pas le passage : on marche dessus */
-static int meublePlat(const char *sorte) { return !strcmp(sorte, "tapis") || !strcmp(sorte, "coussin"); }
+static const float TEINTES[NSTYLES][3] = {{1, 1, 1}, {1.12f, .86f, .86f}, {1.08f, .9f, .8f}, {.86f, .76f, .66f}, {.9f, .97f, 1.08f},
+    {1.1f, .98f, .92f}, {.86f, 1.02f, .8f}, {.86f, 1, 1.12f}, {1, 1.05f, 1.14f}};
+/* un meuble qui ne bloque pas le passage : on marche dessus (ou dessous, pour une arche) ; « plat » dans meubles3d.json : un chemin du jardin */
+static int meublePlat(const char *sorte) { return !strcmp(sorte, "tapis") || !strcmp(sorte, "coussin") || cJSON_IsTrue(cJSON_GetObjectItem(meubleFiche(sorte), "plat")); }
 /* l'orientation : dos au mur le plus proche (comme mobilier() pour les meubles des cartes) */
 static float meubleAngle(int x, int z) {
     int dh = z, db = C.H - 1 - z, dg = x, dd = C.L - 1 - x, m = dh; float a = 0;
@@ -88,19 +90,34 @@ static float meubleAngle(int x, int z) {
     return a;
 }
 
+/* comment un meuble posé est tourné : le choix du joueur (r : 1 à 4), sinon dos au mur ; dehors : vers le chemin (+z) */
+static float meubleTour(int x, int z, int r) { return r >= 1 && r <= 4 ? (r - 1) * PI / 2 : C.maison ? meubleAngle(x, z) : 0; }
+/* le tour suivant, en partant de l'orientation que l'on voit */
+static int meubleTourSuivant(int x, int z, int r) { if (r < 1 || r > 4) r = 1 + ((int)lroundf(meubleTour(x, z, 0) / (PI / 2)) + 4) % 4; return r % 4 + 1; }
+/* une clôture, un muret, une haie du jardin (« relier » dans meubles3d.json) : le centre, puis un bras vers chaque voisin de la même
+   sorte (même règle que decorJSONDessiner, decors.h) ; liens : 1 à droite, 2 en haut, 4 à gauche, 8 en bas, 16 à 128 en diagonale */
+static int meubleRelie(const char *sorte) { return cJSON_IsTrue(cJSON_GetObjectItem(meubleFiche(sorte), "relier")); }
+static void meubleRelier(Constr *c, cJSON *d, M4 base, int liens) {
+    M4 garde = MB; if (liens <= 0) liens = 1 | 4;
+    FORMES_BRAS = 0; MB = base; meubleFormes(c, d);
+    FORMES_BRAS = 1; for (int i = 0; i < 4; i++) if (liens & (1 << i)) { MB = m4mul(base, m4rotY(i * PI / 2)); meubleFormes(c, d); }
+    FORMES_BRAS = 2; for (int i = 0; i < 4; i++) if ((liens & (1 << i)) && (liens & (1 << ((i + 1) & 3))) && (liens & (16 << i))) { MB = m4mul(base, m4rotY(i * PI / 2)); meubleFormes(c, d); }
+    FORMES_BRAS = -1; MB = garde;
+}
+
 /* le style a-t-il sa propre variante (son modèle, ses textures) dans meubles3d.json ? sinon : le modèle de base, teinté */
 static int meubleAVariante(const char *sorte, int st) { return st > 0 && varianteDe(meubleJSON(sorte), STYLES_MEUBLE[st]) != NULL; }
 /* les maillages des meubles : un par sorte (et par style qui a sa variante), faits à la demande */
-static struct { char sorte[28]; int st; Mesh m; AnimM *a; Lumiere lum; } MEUB[200];     /* a : ses pièces qui bougent (anime3d.h) ; lum : la lumière qu'il fait (r = 0 : aucune ; eclairage.h) */
+static struct { char sorte[28]; int st; Mesh m; AnimM *a; Lumiere lum; } MEUB[320];     /* a : ses pièces qui bougent (anime3d.h) ; lum : la lumière qu'il fait (r = 0 : aucune ; eclairage.h) */
 static int NMEUB;
 static int meubleMaille(const char *sorte, int st) {
     if (!meubleAVariante(sorte, st)) st = 0;
     for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte) && MEUB[i].st == st) return i;
-    if (NMEUB >= 200) return 0;
+    if (NMEUB >= 320) return 0;
     Constr c = {0};
     MEUBLE_VARIANTE = st ? STYLES_MEUBLE[st] : NULL;
     int nl = NLUM; if (NLUM < MAX_LUM) { lumDebut(sorte, v3(0, 0, 0), 0, 0); LN.soir = 0; }      /* une lampe, une cheminée : sa lumière, posée avec lui (meubleLumiere) */
-    ANIM_MODE = 2; int ok = mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3); ANIM_MODE = 0;      /* sans ses pièces qui bougent : MEUB[].a (anime3d.h) */
+    ANIM_MODE = 2; int ok = 1; if (meubleRelie(sorte) && meubleJSON(sorte)) meubleRelier(&c, meubleJSON(sorte), m4id(), 0); else ok = mobilier(&c, sorte, v3(0, 0, 0), 1, 0, 3, 3); ANIM_MODE = 0;      /* sans ses pièces qui bougent : MEUB[].a (anime3d.h) */
     lumFin(); memset(&MEUB[NMEUB].lum, 0, sizeof MEUB[NMEUB].lum); if (NLUM > nl) MEUB[NMEUB].lum = LUMI[nl]; NLUM = nl;
     MEUBLE_VARIANTE = NULL;
     { cJSON *mj = meubleJSON(sorte), *v = varianteDe(mj, st ? STYLES_MEUBLE[st] : NULL); MEUB[NMEUB].a = animeModele(v ? v : mj); }
@@ -134,8 +151,8 @@ static void meubleDessinerM(const char *id, M4 m, float alpha, float pulse) {
     animeDessiner(MEUB[k].a, m, v3(t[0] * pulse, t[1] * pulse, t[2] * pulse), alpha, alpha < 1 ? 0 : -1);
     if (alpha < 1) glDisable(GL_BLEND);
 }
-static M4 meubleRepere(int x, int z) { return m4mul(m4trans(v3(x + .5f, hauteurSol(x + .5f, z + .5f), z + .5f)), m4rotY(meubleAngle(x, z))); }
-static void meubleDessiner(const char *id, int x, int z, float alpha, float pulse) { meubleDessinerM(id, meubleRepere(x, z), alpha, pulse); }
+static M4 meubleRepere(int x, int z, int r) { return m4mul(m4trans(v3(x + .5f, hauteurSol(x + .5f, z + .5f), z + .5f)), m4rotY(meubleTour(x, z, r))); }
+static void meubleDessiner(const char *id, int x, int z, int r, float alpha, float pulse) { meubleDessinerM(id, meubleRepere(x, z, r), alpha, pulse); }
 
 /* ---------------------------------------------------------------- les petits objets (demande de steve, 2026-12-21)
    Un pot de fleurs, une tasse… se pose sur une table, un comptoir, une commode. Dans meubles3d.json (page d'admin → Meubles 3D) :
@@ -162,24 +179,69 @@ static int petitsPlaces(const char *sup) {
     Dessus d; return meubleDessus(sup, &d) ? d.places : 0;
 }
 /* le repère du k-ième des np petits objets de la case (x, z), sur le meuble sup (son id) ou par terre */
-static M4 petitRepere(int x, int z, const char *sup, int k, int np) {
+static M4 petitRepere(int x, int z, int r, const char *sup, int k, int np) {
     Dessus d = {0, 0, 0, .3f, .2f, PETITS_MAX};
     if (sup && petitsPlaces(sup) && !meubleDessus(sup, &d)) d.h = 0;
     float t = np > 1 ? -1 + 2 * (k + .5f) / np : 0;
-    return m4mul(meubleRepere(x, z), m4trans(v3(d.cx + t * d.dx * .75f, d.h, d.cz)));
+    return m4mul(meubleRepere(x, z, r), m4trans(v3(d.cx + t * d.dx * .75f, d.h, d.cz)));
 }
 /* dessiner une liste de meubles : les petits objets sur le meuble de leur case */
-static void meublesDessinerListe(Meuble **L, int n) {
-    static signed char pt[512]; if (n > 512) n = 512;
-    for (int i = 0; i < n; i++) pt[i] = (signed char)meublePetit(L[i]->id);
-    for (int i = 0; i < n; i++) {
-        if (!pt[i]) { meubleDessiner(L[i]->id, L[i]->x, L[i]->z, 1, 1); continue; }
-        const char *sup = NULL; int k = 0, np = 0;
-        for (int j = 0; j < n; j++) if (L[j]->x == L[i]->x && L[j]->z == L[i]->z && !strcmp(L[j]->carte, L[i]->carte)) {
-            if (!pt[j]) { if (!sup) sup = L[j]->id; } else { if (j < i) k++; np++; } }
-        meubleDessinerM(L[i]->id, petitRepere(L[i]->x, L[i]->z, sup, k, np), 1, 1);
-    }
+/* le repère du i-ème meuble d'une liste : les petits objets sur le meuble de leur case (pt : ceux qui sont petits) */
+static M4 meubleListeRepere(Meuble **L, int n, const signed char *pt, int i) {
+    if (!pt[i]) return meubleRepere(L[i]->x, L[i]->z, L[i]->r);
+    const char *sup = NULL; int k = 0, np = 0, tour = L[i]->r;
+    for (int j = 0; j < n; j++) if (L[j]->x == L[i]->x && L[j]->z == L[i]->z && !strcmp(L[j]->carte, L[i]->carte)) {
+        if (!pt[j]) { if (!sup) { sup = L[j]->id; tour = L[j]->r; } } else { if (j < i) k++; np++; } }
+    return petitRepere(L[i]->x, L[i]->z, tour, sup, k, np);
 }
+static void meublesDessinerListe(Meuble **L, int n) {
+    static signed char pt[MAX_MEUBLES]; if (n > MAX_MEUBLES) n = MAX_MEUBLES;
+    for (int i = 0; i < n; i++) pt[i] = (signed char)meublePetit(L[i]->id);
+    for (int i = 0; i < n; i++) meubleDessinerM(L[i]->id, meubleListeRepere(L, n, pt, i), 1, 1);
+}
+
+/* ---------------------------------------------------------------- le jardin d'un terrain (idée 12, steve 2026-12-23) : toutes ses
+   décorations dans un seul maillage, refait quand on en pose ou en range une ; les clôtures, murets et haies se relient ; ce qui bouge
+   (balançoire, eau de la fontaine) et les lumières sont dessinés à part, de près seulement. */
+static struct { unsigned cle; Mesh m; V3 mn, mx; struct { AnimM *a; M4 b; int lum; } v[MAX_DEHORS]; int nv; } TJAR[NB_TERRAINS + 1];
+static unsigned jardinCle(const Meuble *L, int n) {
+    unsigned h = 2166136261u ^ (unsigned)n; const char *q;
+    for (int i = 0; i < n; i++) { for (q = L[i].id; *q; q++) h = (h ^ (unsigned char)*q) * 16777619u; h = (h ^ (unsigned)(L[i].x * 512 + L[i].z * 8 + L[i].r)) * 16777619u; }
+    return h ? h : 1;
+}
+static int jardinMeme(const Meuble *L, int n, const char *id, int x, int z) { for (int i = 0; i < n; i++) if (L[i].x == x && L[i].z == z && !strcmp(L[i].id, id)) return 1; return 0; }
+static int jardinLiens(const Meuble *L, int n, const Meuble *m) {
+    static const int D[8][2] = {{1, 0}, {0, -1}, {-1, 0}, {0, 1}, {1, -1}, {-1, -1}, {-1, 1}, {1, 1}};
+    int b = 0; for (int i = 0; i < 8; i++) if (jardinMeme(L, n, m->id, m->x + D[i][0], m->z + D[i][1])) b |= 1 << i;
+    return b;
+}
+static void jardinConstruire(int t, Meuble *L, int n) {
+    liberer(&TJAR[t].m); TJAR[t].nv = 0; TJAR[t].mn = v3(1e6f, -1, 1e6f); TJAR[t].mx = v3(-1e6f, 6, -1e6f);
+    Constr c = {0}; static signed char pt[MAX_DEHORS]; static Meuble *LP[MAX_DEHORS]; if (n > MAX_DEHORS) n = MAX_DEHORS;
+    for (int i = 0; i < n; i++) { LP[i] = &L[i]; pt[i] = (signed char)meublePetit(L[i].id); }
+    for (int i = 0; i < n; i++) {
+        char so[28]; int st; meubleSorte(L[i].id, so, sizeof so, &st); int k = meubleMaille(so, st); M4 b = meubleListeRepere(LP, n, pt, i);
+        cJSON *d = meubleJSON(so), *va = varianteDe(d, st ? STYLES_MEUBLE[st] : NULL); if (va) d = va;
+        TJAR[t].mn.x = fminf(TJAR[t].mn.x, L[i].x - .5f); TJAR[t].mn.z = fminf(TJAR[t].mn.z, L[i].z - .5f); TJAR[t].mx.x = fmaxf(TJAR[t].mx.x, L[i].x + 1.5f); TJAR[t].mx.z = fmaxf(TJAR[t].mx.z, L[i].z + 1.5f);
+        int n0 = c.n; ANIM_MODE = 2;
+        if (d && meubleRelie(so)) { int li = jardinLiens(L, n, &L[i]); meubleRelier(&c, d, li & 15 ? m4trans(m4point(b, v3(0, 0, 0))) : b, li); }
+        else if (d) { M4 garde = MB; MB = b; meubleFormes(&c, d); MB = garde; }
+        ANIM_MODE = 0;
+        const float *te = TEINTES[va ? 0 : st]; if (st && !va) for (int v = n0; v < c.n; v++) for (int q = 0; q < 3; q++) c.v[(size_t)v * VF + 6 + q] *= te[q];
+        if (TJAR[t].nv < MAX_DEHORS && (MEUB[k].a || MEUB[k].lum.r > 0)) { int v = TJAR[t].nv++; TJAR[t].v[v].a = MEUB[k].a; TJAR[t].v[v].b = b; TJAR[t].v[v].lum = MEUB[k].lum.r > 0 ? k + 1 : 0; }
+    }
+    if (c.n) TJAR[t].m = envoyer(&c); else { free(c.v); memset(&TJAR[t].m, 0, sizeof TJAR[t].m); }
+}
+static void jardinDessiner(int t, Meuble *L, int n) {
+    unsigned cle = jardinCle(L, n); if (TJAR[t].cle != cle) { jardinConstruire(t, L, n); TJAR[t].cle = cle; }
+    if (!n || !TJAR[t].m.n) return;
+    V3 ce = vmul(vadd(TJAR[t].mn, TJAR[t].mx), .5f); if (vlen(vsub(ce, CAM)) > 60 || !boiteVisible(TJAR[t].mn, TJAR[t].mx)) return;
+    dessinerM(&TJAR[t].m, m4id());
+    for (int i = 0; i < TJAR[t].nv; i++) { V3 p = m4point(TJAR[t].v[i].b, v3(0, 0, 0)); if (vlen(vsub(p, CAM)) > 26) continue;
+        if (TJAR[t].v[i].lum) { Lumiere l = MEUB[TJAR[t].v[i].lum - 1].lum; l.p = m4point(TJAR[t].v[i].b, l.p); lumPosee(l); }
+        if (TJAR[t].v[i].a && boiteVisible(vadd(p, v3(-.8f, 0, -.8f)), vadd(p, v3(.8f, 2.4f, .8f)))) animeDessiner(TJAR[t].v[i].a, TJAR[t].v[i].b, v3(1, 1, 1), 1, -1); }
+}
+static void jardinsOublier(void) { for (int t = 0; t <= NB_TERRAINS; t++) { liberer(&TJAR[t].m); TJAR[t].cle = 0; TJAR[t].nv = 0; } }      /* (une autre carte : les hauteurs du sol ont changé) */
 
 /* ---------------------------------------------------------------- à la lecture de la carte (carte.h) : le sol et les murs */
 static void maisonStyleCarte(void) {
@@ -192,7 +254,8 @@ static void maisonStyleCarte(void) {
 static int dehorsTous(Meuble **L, int max);
 /* à l'arrivée (vie.h, vieCarte) : les meubles bloquent leur case */
 static void maisonCarte(void) {
-    if (quartierIci()) { Meuble *L[400]; int n = dehorsTous(L, 400);       /* les décorations dehors bloquent leur case */
+    jardinsOublier();
+    if (quartierIci()) { static Meuble *L[MAX_DEHORS * (NB_TERRAINS + 1)]; int n = dehorsTous(L, MAX_DEHORS * (NB_TERRAINS + 1));       /* les décorations dehors bloquent leur case */
         for (int i = 0; i < n; i++) { char so[28]; int st; meubleSorte(L[i]->id, so, sizeof so, &st);
             if (!meublePlat(so) && L[i]->x >= 0 && L[i]->z >= 0 && L[i]->x < C.L && L[i]->z < C.H) { C.bloque[L[i]->z][L[i]->x] = 1; C.haut[L[i]->z][L[i]->x] = 10; } }
         return; }
@@ -215,20 +278,26 @@ static struct {
     int on, mode;                 /* mode : 0 les meubles, 1 le sol, 2 les murs */
     int dehors;                   /* on décore son terrain du Village des Joueurs (meubles seulement) */
     int x, z, sel;                /* le curseur ; le meuble choisi dans la liste */
-    char liste[64][32]; int nliste;
+    int rot;                      /* le tour du prochain meuble posé (0 : tout seul, dos au mur ; ZL, G ou le bouton « Tourner ») */
+    char liste[200][32]; int nliste;
     int vide;                     /* la main vide : A range ce qui est sur la case (le petit objet du dessus d'abord) */
     char msg[120];
 } DEC;
+/* les meubles du sac ; dans son jardin : ce qui est fait pour lui (« jardin » dans meubles3d.json) d'abord, dans la maison : à la fin */
 static void decorListe(void) {
-    DEC.nliste = 0;
-    for (int i = 0; i < P.nsac && DEC.nliste < 64; i++) if (P.sac[i].n > 0 && !strcmp(jstr(objetDe(P.sac[i].id), "type", ""), "meuble")) snprintf(DEC.liste[DEC.nliste++], 32, "%s", P.sac[i].id);
+    char avant[32]; snprintf(avant, sizeof avant, "%s", DEC.sel < DEC.nliste ? DEC.liste[DEC.sel] : ""); DEC.nliste = 0;
+    for (int tour = 0; tour < 2; tour++) for (int i = 0; i < P.nsac && DEC.nliste < 200; i++) if (P.sac[i].n > 0 && !strcmp(jstr(objetDe(P.sac[i].id), "type", ""), "meuble")) {
+        char so[28]; int st; meubleSorte(P.sac[i].id, so, sizeof so, &st); int j = cJSON_IsTrue(cJSON_GetObjectItem(meubleFiche(so), "jardin"));
+        if (j == (DEC.dehors ? !tour : tour)) snprintf(DEC.liste[DEC.nliste++], 32, "%s", P.sac[i].id); }
+    for (int i = 0; i < DEC.nliste; i++) if (!strcmp(DEC.liste[i], avant)) DEC.sel = i;
     if (DEC.sel >= DEC.nliste) DEC.sel = DEC.nliste ? DEC.nliste - 1 : 0;
 }
 static int monTerrainIci(void) { return quartierIci() && P.terrain >= 1 && P.terrain <= NB_TERRAINS && VQ.t[P.terrain].moi; }
 static int decorPossible(void) { return (C.maison && !maisonVisite()) || monTerrainIci(); }
+static int jardinMax(void);      /* maison_plus.h : maison3d.json → jardin → max */
 /* les meubles qu'on décore : ceux de la maison, ou les décorations du terrain */
 static Meuble *decorL(int **n, int *max) {
-    if (DEC.dehors) { *n = &P.ndehors; *max = 24; return P.dehors; }
+    if (DEC.dehors) { *n = &P.ndehors; *max = jardinMax(); return P.dehors; }
     *n = &P.nmeubles; *max = MAX_MEUBLES; return P.meubles;
 }
 /* le rectangle de mon terrain (ses parcelles, son enclos, sa porte, sa boîte, son panneau), une case autour */
@@ -241,7 +310,11 @@ static int terrainRect(int t, int *x0, int *z0, int *x1, int *z1) {
     for (int i = 0; i < C.npnj; i++) if (C.pnj[i].terrain == t) RECT((int)C.pnj[i].x, (int)C.pnj[i].z)
     #undef RECT
     if (!n) return 0;
-    *x0 = *x0 - 1 < 1 ? 1 : *x0 - 1; *z0 = *z0 - 1 < 1 ? 1 : *z0 - 1; *x1 = *x1 + 1 > C.L - 2 ? C.L - 2 : *x1 + 1; *z1 = *z1 + 1 > C.H - 2 ? C.H - 2 : *z1 + 1;
+    /* tout autour, jusqu'aux chemins pavés du village (4 cases au plus) */
+    int cx = (*x0 + *x1) / 2, cz = (*z0 + *z1) / 2;
+    #define LIBRE(X, Z) ((X) >= 1 && (Z) >= 1 && (X) <= C.L - 2 && (Z) <= C.H - 2 && C.sol[Z][X] != 'P')
+    for (int k = 0; k < 4; k++) { if (LIBRE(*x0 - 1, cz)) (*x0)--; if (LIBRE(*x1 + 1, cz)) (*x1)++; if (LIBRE(cx, *z0 - 1)) (*z0)--; if (LIBRE(cx, *z1 + 1)) (*z1)++; }
+    #undef LIBRE
     return 1;
 }
 /* une case de mon terrain où l'on peut décorer : pas dans l'enclos (ses Animones s'y promènent), pas sur une parcelle */
@@ -250,7 +323,7 @@ static int dehorsPermis(int x, int z) {
     if (!P.terrain || !terrainRect(P.terrain, &x0, &z0, &x1, &z1) || x < x0 || x > x1 || z < z0 || z > z1) return 0;
     for (int i = 0; i < C.nencl; i++) if (C.encl[i].terrain == P.terrain && x >= C.encl[i].x0 && x <= C.encl[i].x1 && z >= C.encl[i].y0 && z <= C.encl[i].y1) return 0;
     for (int i = 0; i < C.nparc; i++) if (C.parc[i].x == x && C.parc[i].y == z) return 0;
-    return 1;
+    return C.sol[z][x] != 'P';
 }
 static void decorOuvrir(void) {
     memset(&DEC, 0, sizeof DEC); DEC.on = 1; DEC.dehors = quartierIci();
@@ -298,6 +371,7 @@ static void decorCaseMaj(int x, int z) {
         char so[28]; int st; meubleSorte(L[i].id, so, sizeof so, &st); b |= !meublePlat(so); }
     C.bloque[z][x] = b; C.haut[z][x] = b ? 10 : 0;
 }
+static void maisonPlusMaj(void);      /* maison_plus.h : les ensembles complets, la note */
 static void decorPoser(void) {
     int *n, max; Meuble *L = decorL(&n, &max);
     int sup, pe[PETITS_MAX * 2], np = decorCase(DEC.x, DEC.z, &sup, pe), a = decorAction();
@@ -305,7 +379,7 @@ static void decorPoser(void) {
         int m = np ? pe[np - 1] : sup;
         sacAjouter(L[m].id, 1); snprintf(DEC.msg, sizeof DEC.msg, "%s rangé dans le sac.", nomObjet(L[m].id));
         memmove(&L[m], &L[m + 1], sizeof(Meuble) * (size_t)(*n - m - 1)); (*n)--;
-        decorCaseMaj(DEC.x, DEC.z); decorListe(); sauvegarder(); return;
+        decorCaseMaj(DEC.x, DEC.z); decorListe(); maisonPlusMaj(); sauvegarder(); return;
     }
     if (a == DA_PLEIN) { snprintf(DEC.msg, sizeof DEC.msg, "Plus de place sur %s. Main vide (X) pour ranger.", nomObjet(L[sup].id)); return; }
     if (a == DA_RIEN) { snprintf(DEC.msg, sizeof DEC.msg, DEC.nliste ? "Tu as la main vide : X pour choisir un meuble." : "Tu n'as plus de meuble dans ton sac."); return; }
@@ -313,12 +387,19 @@ static void decorPoser(void) {
     if (a == DA_POSER && !decorLibre(DEC.x, DEC.z)) { snprintf(DEC.msg, sizeof DEC.msg, DEC.dehors && !dehorsPermis(DEC.x, DEC.z) ? "Ici, ce n'est pas ton terrain (ni l'enclos, ni le jardin)." : "Pas de place ici."); return; }
     const char *id = DEC.liste[DEC.sel]; Meuble *k = &L[(*n)++];
     snprintf(k->id, sizeof k->id, "%s", id); k->x = DEC.x; k->z = DEC.z; snprintf(k->carte, sizeof k->carte, "%s", DEC.dehors ? QUARTIER : carteMeuble());
+    k->r = a == DA_DESSUS ? 0 : DEC.rot;
     decorCaseMaj(DEC.x, DEC.z);
     sacAjouter(id, -1); compter("meuble", 1);
     if (a == DA_DESSUS && sup >= 0 && petitsPlaces(L[sup].id) && meubleDessus(L[sup].id, &(Dessus){0}))
         snprintf(DEC.msg, sizeof DEC.msg, "%s posé sur %s !", nomObjet(id), nomObjet(L[sup].id));
     else snprintf(DEC.msg, sizeof DEC.msg, "%s posé !", nomObjet(id));
-    decorListe(); sauvegarder();
+    decorListe(); maisonPlusMaj(); sauvegarder();
+}
+/* tourner d'un quart de tour : le meuble sous le curseur, sinon celui que l'on tient */
+static void decorTourner(void) {
+    int *n, max, sup, pe[PETITS_MAX * 2]; Meuble *L = decorL(&n, &max); decorCase(DEC.x, DEC.z, &sup, pe);
+    if (sup >= 0) { L[sup].r = meubleTourSuivant(L[sup].x, L[sup].z, L[sup].r); snprintf(DEC.msg, sizeof DEC.msg, "%s : un quart de tour.", nomObjet(L[sup].id)); sauvegarder(); return; }
+    DEC.rot = meubleTourSuivant(DEC.x, DEC.z, DEC.rot);
 }
 /* le meuble suivant (d = 1) ou précédent ; après le dernier : la main vide */
 static void decorSuivant(int d) {
@@ -341,6 +422,7 @@ static void decorBoutons(float *y, float *h, float *xg, float *xc, float *wc, fl
     *xg = 40 * ECH; *xc = *xg + 80 * ECH; *wc = 380 * ECH; *xd = *xc + *wc + 10 * ECH;
     *xp = *xd + 90 * ECH; *wp = 250 * ECH; *wf = 190 * ECH; *xf = ECR_L - 40 * ECH - *wf;
 }
+static void decorBoutonTourner(float *x, float *w) { *x = 862 * ECH; *w = 172 * ECH; }      /* sur la même rangée */
 static void decorOnglet(int k, float *x, float *y, float *w, float *h) { *w = 170 * ECH; *h = 58 * ECH; *x = ECR_L - 40 * ECH - (3 - k) * (*w + 10 * ECH); *y = 30 * ECH; }
 static void decorFermer(void) { DEC.on = 0; sauvegarder(); }
 /* la case visée au doigt : celle dont le centre, à l'écran, est le plus près du toucher */
@@ -372,6 +454,7 @@ static int decorMaj(void) {
         if (fabsf(vx) > fabsf(vz)) dx = vx > 0 ? 1 : -1; else dz = vz > 0 ? 1 : -1;
     }
     if ((dx || dz) && DEC.x + dx >= 0 && DEC.z + dz >= 0 && DEC.x + dx < C.L && DEC.z + dz < C.H) { DEC.x += dx; DEC.z += dz; }
+    { float xt, wt; decorBoutonTourner(&xt, &wt); if (IN.geste || touche(xt, by, wt, bh)) { IN.geste = 0; decorTourner(); return 1; } }
     if (IN.menu) decorSuivant(1);          /* (manette : + ou X change de meuble ; après le dernier, la main vide) */
     if (touche(xg, by, 70 * ECH, bh)) { decorSuivant(-1); return 1; }
     if (touche(xd, by, 70 * ECH, bh)) { decorSuivant(1); return 1; }
@@ -392,9 +475,9 @@ static void decorDessiner3D(void) {
     glDepthMask(GL_TRUE); glDisable(GL_BLEND);
     if (!ok) return;
     const char *id = DEC.liste[DEC.sel]; float al = .55f + .2f * sinf(TEMPS * 4);
-    if (!meublePetit(id)) { meubleDessiner(id, DEC.x, DEC.z, al, 1.1f); return; }
+    if (!meublePetit(id)) { meubleDessiner(id, DEC.x, DEC.z, DEC.rot, al, 1.1f); return; }
     int *n, max, sup, pe[PETITS_MAX * 2], np = decorCase(DEC.x, DEC.z, &sup, pe); Meuble *L = decorL(&n, &max);
-    meubleDessinerM(id, petitRepere(DEC.x, DEC.z, sup >= 0 ? L[sup].id : NULL, np, np + 1), al, 1.1f);     /* (au bout du rang) */
+    meubleDessinerM(id, petitRepere(DEC.x, DEC.z, sup >= 0 ? L[sup].r : 0, sup >= 0 ? L[sup].id : NULL, np, np + 1), al, 1.1f);     /* (au bout du rang) */
 }
 static void bouton2D(const char *t, float x, float y, float w, float h, unsigned fond, int actif) {
     rectR(x, y, w, h, 18 * ECH, C4(actif ? 0xe8642c : fond, 1)); texteC(t, x + w / 2, y + h / 2 - 15 * ECH, 28 * ECH, C4(actif ? 0xffffff : 0x2b2236, 1));
@@ -426,9 +509,10 @@ static void decorDessiner2D(void) {
     } else texteC("Aucun meuble", xc + wc / 2, by + 24 * ECH, 25 * ECH, C4(0x6d6077, 1));
     if (!DEC.mode) { int a = decorAction();
         bouton2D(a == DA_RANGER ? "Ranger" : a == DA_DESSUS ? "Poser dessus" : a == DA_PLEIN ? "Plein" : "Poser", xp, by, wp, bh,
-                 a == DA_RANGER ? 0xc9dcff : a == DA_PLEIN || a == DA_RIEN ? 0xe2dcd2 : 0xbff0d0, 0); }
+                 a == DA_RANGER ? 0xc9dcff : a == DA_PLEIN || a == DA_RIEN ? 0xe2dcd2 : 0xbff0d0, 0);
+        float xt, wt; decorBoutonTourner(&xt, &wt); bouton2D("Tourner", xt, by, wt, bh, 0xffe9b0, 0); }
     bouton2D("Fini", xf, by, wf, bh, 0xe2dcd2, 0);
-    if (!TACTILE) { const char *a = DEC.mode ? "Gauche / droite : changer    Y : meubles, sol, murs    B : fini" : "Flèches : la case    A : poser / ranger    X : meuble suivant (ou main vide)    Y : sol, murs    B : fini";
+    if (!TACTILE) { const char *a = DEC.mode ? "Gauche / droite : changer    Y : meubles, sol, murs    B : fini" : "Flèches : la case    A : poser / ranger    X : meuble suivant (ou main vide)    ZL : tourner    Y : sol, murs    B : fini";
         texteC(a, ECR_L / 2, by - 96 * ECH, 18 * ECH, C4(0xffffff, 1)); }
 }
 
@@ -466,7 +550,8 @@ static void vitrineDessiner(Habitant *h) {
 }
 
 /* ---------------------------------------------------------------- chaque image, dessin, sauvegarde (vie.h les appelle) */
-static int maisonMaj(float dt) { (void)dt; if (DEC.on && ((!C.maison && !quartierIci()) || M.nlignes || MN.page)) DEC.on = 0; return decorMaj(); }
+static void maisonPlusTic(float dt); static void maisonPlusDessiner(void);      /* maison_plus.h */
+static int maisonMaj(float dt) { maisonPlusTic(dt); if (DEC.on && ((!C.maison && !quartierIci()) || M.nlignes || MN.page)) DEC.on = 0; return decorMaj(); }
 
 /* ---------------------------------------------------------------- au Village des Joueurs : les façades, les décorations des terrains */
 /* la façade d'un terrain : la mienne, celle qu'un voisin a choisie (le NAS la donne), sinon celle de la carte */
@@ -495,11 +580,14 @@ static int dehorsTous(Meuble **L, int max) {
     return n;
 }
 static void maisonDessiner3D(void) {
-    if (quartierIci()) { facadesDessiner(); Meuble *L[400]; int n = dehorsTous(L, 400); meublesDessinerListe(L, n); decorDessiner3D(); return; }
+    if (quartierIci()) { facadesDessiner();
+        for (int t = 1; t <= NB_TERRAINS; t++) if (P.terrain == t) jardinDessiner(t, P.dehors, P.ndehors); else if (!VQ.t[t].libre && !VQ.t[t].moi) jardinDessiner(t, VQ.t[t].deh, VQ.t[t].ndeh);
+        decorDessiner3D(); return; }
     if (!C.maison) return;
     Meuble *L[MAX_MEUBLES]; int n = 0;
     for (int i = 0; i < meublesN() && n < MAX_MEUBLES; i++) { Meuble *m = meubleK(i); if (meubleIci(m)) L[n++] = m; }
     meublesDessinerListe(L, n);
+    maisonPlusDessiner();
     decorDessiner3D();
 }
 static void maisonDessiner2D(void) { decorDessiner2D(); }
@@ -507,10 +595,13 @@ static void maisonSauver(cJSON *j) {
     if (P.nmeubles) { cJSON *a = cJSON_AddArrayToObject(j, "meubles");
         for (int i = 0; i < P.nmeubles; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "id", P.meubles[i].id);
             cJSON_AddNumberToObject(o, "x", P.meubles[i].x); cJSON_AddNumberToObject(o, "y", P.meubles[i].z);
-            if (P.meubles[i].carte[0]) cJSON_AddStringToObject(o, "c", P.meubles[i].carte); cJSON_AddItemToArray(a, o); } }
+            if (P.meubles[i].carte[0]) cJSON_AddStringToObject(o, "c", P.meubles[i].carte);
+            if (P.meubles[i].r) cJSON_AddNumberToObject(o, "r", P.meubles[i].r); cJSON_AddItemToArray(a, o); } }
     if (P.ndehors) { cJSON *a = cJSON_AddArrayToObject(j, "dehors");
         for (int i = 0; i < P.ndehors; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "id", P.dehors[i].id);
-            cJSON_AddNumberToObject(o, "x", P.dehors[i].x); cJSON_AddNumberToObject(o, "y", P.dehors[i].z); cJSON_AddItemToArray(a, o); } }
+            cJSON_AddNumberToObject(o, "x", P.dehors[i].x); cJSON_AddNumberToObject(o, "y", P.dehors[i].z);
+            if (P.dehors[i].r) cJSON_AddNumberToObject(o, "r", P.dehors[i].r); cJSON_AddItemToArray(a, o); } }
+    if (P.travaux[0]) { cJSON *o = cJSON_AddObjectToObject(j, "travaux"); cJSON_AddStringToObject(o, "id", P.travaux); cJSON_AddNumberToObject(o, "fin", P.travauxFin); }
     if (P.facade) cJSON_AddNumberToObject(j, "facade", P.facade);
     if (P.maisonSol[0]) cJSON_AddStringToObject(j, "maisonSol", P.maisonSol);
     if (P.maisonMur[0]) cJSON_AddStringToObject(j, "maisonMur", P.maisonMur);
@@ -520,7 +611,7 @@ static int meublesLire(cJSON *a, Meuble *L, int max) {
     int n = 0; cJSON *o;
     cJSON_ArrayForEach(o, a) if (n < max) { Meuble *m = &L[n];
         snprintf(m->id, sizeof m->id, "%s", jstr(o, "id", "")); m->x = (int)jnum(o, "x", 0); m->z = (int)jnum(o, "y", 0);
-        snprintf(m->carte, sizeof m->carte, "%s", jstr(o, "c", ""));
+        snprintf(m->carte, sizeof m->carte, "%s", jstr(o, "c", "")); m->r = (int)jnum(o, "r", 0); if (m->r < 0 || m->r > 4) m->r = 0;
         if (m->id[0] && objetDe(m->id)) n++; }
     return n;
 }
@@ -528,7 +619,8 @@ static int meublesLire(cJSON *a, Meuble *L, int max) {
 static void dehorsRanger(void) { for (int i = 0; i < P.ndehors; i++) sacAjouter(P.dehors[i].id, 1); P.ndehors = 0; }
 static void maisonCharger(cJSON *j) {
     P.nmeubles = meublesLire(cJSON_GetObjectItem(j, "meubles"), P.meubles, MAX_MEUBLES);
-    P.ndehors = meublesLire(cJSON_GetObjectItem(j, "dehors"), P.dehors, 24); P.facade = (int)jnum(j, "facade", 0);
+    P.ndehors = meublesLire(cJSON_GetObjectItem(j, "dehors"), P.dehors, MAX_DEHORS); P.facade = (int)jnum(j, "facade", 0);
     for (int i = 0; i < P.ndehors; i++) snprintf(P.dehors[i].carte, sizeof P.dehors[i].carte, "%s", QUARTIER);
+    { cJSON *t = cJSON_GetObjectItem(j, "travaux"); snprintf(P.travaux, sizeof P.travaux, "%s", jstr(t, "id", "")); P.travauxFin = jnum(t, "fin", 0); }
     snprintf(P.maisonSol, sizeof P.maisonSol, "%s", jstr(j, "maisonSol", "")); snprintf(P.maisonMur, sizeof P.maisonMur, "%s", jstr(j, "maisonMur", ""));
 }

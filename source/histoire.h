@@ -349,6 +349,7 @@ static void commandesOuvrir(void); static int recolteInteragir(void); static voi
 static void vieAtelier(Habitant *h); static void filonMiner(Habitant *h); static int vieParler(Habitant *h); static void vieDessinerObjet(Habitant *h, V3 p);   /* vie.h */
 static int villagePanneau(Habitant *h); static void villageBoite(Habitant *h); static int villageEtabli(Habitant *h); static void villageDessinerBoite(Habitant *h, V3 p);   /* village.h */
 static void vitrineVoir(Habitant *h); static void vitrineDessiner(Habitant *h);   /* maison.h */
+static void livreParler(Habitant *h); static void livreDessiner(Habitant *h, V3 p); static int maisonParler(Habitant *h);   /* maison_plus.h */
 static void minijeuBorne(Habitant *h); static void concoursPupitre(Habitant *h); static void minijeuDessinerObjet(Habitant *h, V3 p); static void minijeuxCarte(void);   /* minijeux.h */
 static void missionsOuvrir(void); static void missionsDessinerObjet(Habitant *h, V3 p); static void missionsCarte(void);   /* succes.h */
 static void raidOuvrir(void); static void raidDessinerObjet(Habitant *h, V3 p); static void raidCarte(void);   /* raid.h */
@@ -607,6 +608,7 @@ static void histoireParler(Habitant *h) {
     case HB_MESSAGE: case HB_SCENE: case HB_LUMIERE: return;
     case HB_ATELIER: if (villageEtabli(h)) return; vieAtelier(h); return;                 /* vie.h : cuisinière, établi */
     case HB_FILON: filonMiner(h); return;
+    case HB_LIVRE: livreParler(h); return;                                                /* maison_plus.h : le livre d'or */
     case HB_DRESSEUR: {
         char k[80]; cleDresseur(h, k, sizeof k);
         if (aDrap(k) && proposerRevanche(h, i)) return;
@@ -615,6 +617,7 @@ static void histoireParler(Habitant *h) {
         H.cible = i; M.apresLignes = lancerCombatCible; return; }
     default: break;
     }
+    if (maisonParler(h)) return;                /* l'architecte, la décoratrice (maison_plus.h) */
     if (h->role[0] && vieParler(h)) return;     /* la fermière du ranch, la pension (vie.h) */
     if (h->repl) {           /* les répliques : la première dont la condition est vraie */
         cJSON *r = cJSON_Parse(h->repl); const cJSON *n = repliqueChoisie(r);
@@ -861,7 +864,7 @@ static void histoireDessiner3D(void) {
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
         V3 p = v3(h->x, hauteurSol(h->x, h->z), h->z);
-        DESSIN_AUTOUR_ON = h->tourne && h->sorte != HB_ANIMONE && h->sorte != HB_BARRIERE;
+        DESSIN_AUTOUR_ON = h->tourne && h->sorte != HB_ANIMONE && h->sorte != HB_BARRIERE && h->sorte != HB_ATELIER && h->sorte != HB_LIVRE;
         if (DESSIN_AUTOUR_ON) DESSIN_AUTOUR = m4mul(m4trans(p), m4mul(m4rotY(h->angle), m4trans(vmul(p, -1))));
         switch (h->sorte) {
         case HB_BARRIERE: if (!h->cache) dessinerM(&BARRIERE_M, m4mul(m4trans(p), m4rotY(h->tourne ? h->angle : fabsf(h->rx) > 0 ? PI / 2 : 0))); break;
@@ -900,6 +903,7 @@ static void histoireDessiner3D(void) {
                 dessiner(&HALO_M, m4mul(m4trans(vadd(p, v3(sinf(b * 2.1f) * .2f, .1f + t * .7f, cosf(b * 2.1f) * .2f))), m4echelle(v3(.035f, .035f, .035f))), .8f, 1, 1.2f, 1); }
         } break;
         case HB_ATELIER: case HB_FILON: vieDessinerObjet(h, p); break;
+        case HB_LIVRE: livreDessiner(h, p); break;
         case HB_BOITE: villageDessinerBoite(h, p); break;
         case HB_VITRINE: vitrineDessiner(h); break;
         case HB_MINIJEU: case HB_CONCOURS: minijeuDessinerObjet(h, p); break;
@@ -913,6 +917,7 @@ static void histoireDessiner3D(void) {
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;      /* (sa lumière et son halo : eclairage.h) */
+            if (C.maison) break;       /* chez soi, la lumière suffit : pas de boule dans la pièce */
             V3 q = vadd(p, v3(0, 1.4f, 0)); dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(.1f, .1f, .1f))), h->lum.x * 1.3f, h->lum.y * 1.3f, h->lum.z * 1.3f, 1);
         } break;
         default: break;

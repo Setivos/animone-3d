@@ -440,13 +440,38 @@
   "interieur": false
  },
  {
+  "id": "ma-maison-cave",
+  "nom": "Ma maison — la cave",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison-chambre",
+  "nom": "Ma maison — la chambre",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison-etage-2",
+  "nom": "Ma maison — le deuxième étage",
+  "interieur": true
+ },
+ {
   "id": "ma-maison-etage",
   "nom": "Ma maison — l'étage",
   "interieur": true
  },
  {
+  "id": "ma-maison-grenier",
+  "nom": "Ma maison — le grenier",
+  "interieur": true
+ },
+ {
   "id": "ma-maison-sous-sol",
   "nom": "Ma maison — le sous-sol",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison-veranda",
+  "nom": "Ma maison — la véranda",
   "interieur": true
  },
  {

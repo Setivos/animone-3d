@@ -249,6 +249,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   meubles3d.json ; maison.h : `meublePetit`, `meubleDessus`, `petitRepere`, `meublesDessinerListe`, `decorAction` (DA_DESSUS, DA_PLEIN…),
   main vide `DEC.vide`. Objets propres à la 3D : `"seul3d": true` (objets.json ; `copier_histoire.py` les garde, `convertir_cartes.py`
   les met en vente chez Capucine). Étape 63 du scénario (capture `71e-petits-objets`).
+- Agrandir et aménager la maison (steve, 2026-12-23, idées 11 à 15 ; cosy et chibi) : `source/maison_plus.h` (avant boutiques.h) + `contenu/maison3d.json` (atelier → Maison, `serveur/atelier3d/maison.js`) :
+  travaux (`P.travaux`, drapeaux `maison-<id>`, portes ajoutées par `maison3dCarte` dans `carteCharger`), ensembles (`MAISON_BONUS[EP_…]` dans `platBonus`), note et paliers (drapeaux `deco:<id>`), visites (`_visites_api` de
+  serveur3d.py, `donnees/visites.json`), page `PG_MAISON`. Une pièce de plus = une carte `ma-maison-…` + un agrandissement + `MULTI_CARTES_JAMAIS`. `Meuble.r` = le tour choisi (`meubleTour`) ; champs de meubles3d.json : `plat` (on marche dessus),
+  `relier` (clôture, haie), `jardin` (rangé d'abord dehors). Un style de meuble de plus : `STYLES_MEUBLE` / `TEINTES` (maison.h), `MEUB_STYLES` (serveur3d.py), `MB_TEINTES` (meubles3d.js), `STYLES_MEUBLES` (maison.js).
+  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
 - Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
   `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
@@ -351,7 +356,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (après apercu3d.h : aidants, verger, ruches, animaux, concours, page `PG_FERME` et ses modes `FP_*`) ; les parcelles restent dans village.h (`P.jardin` : `q` 2 dorée / 3 géante, `nuis` ; `P.laboure`). Carte « ferme » (objets
   `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
   une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
-  fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 100a à 100q), au doigt 98z.
+  fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

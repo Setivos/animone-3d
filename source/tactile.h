@@ -14,7 +14,7 @@ static void tacAjouter(BoutonT *b, int *n, const char *nom, int quoi, Col c) {
     if (*n >= TAC_MAX) return;
     BoutonT *t = &b[(*n)++]; snprintf(t->nom, sizeof t->nom, "%s", nom); t->quoi = quoi; t->rang = 0; t->c = c;
 }
-static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_TENUES || MN.page == PG_FERME || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER || MN.page == PG_FLUIDITE; }
+static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_TENUES || MN.page == PG_FERME || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER || MN.page == PG_MAISON || MN.page == PG_FLUIDITE; }
 
 /* les boutons de la page, à leur place */
 static int tacBoutons(BoutonT *b) {
@@ -74,6 +74,10 @@ static int tacBoutons(BoutonT *b) {
     case PG_COMMANDES: if (cmdPrete(s)) TB("Livrer", PB_A, MINT); break;
     case PG_COLLEC: { int tot = 0, vus = s < NCCAT ? collCatCompte(s, &tot) : 0;
         if (tot && vus >= tot && !collFinie(CCAT[s].id)) TB("La récompense !", PB_A, MINT); break; }
+    case PG_MAISON:
+        if (maisonVisite()) { if (s < nl) TB("Écrire ce mot", PB_A, MINT); break; }
+        TB("<", PB_LB, GRIS); if (MP.onglet == MO_TRAVAUX && s < nl) TB("Construire", PB_A, MINT); if (MP.onglet == MO_NOTE && s < nl) TB("Ma récompense", PB_A, MINT); TB(">", PB_RB, GRIS);
+        break;
     case PG_CONFIER: if (s < P.n) TB("Confier", PB_A, MINT); break;
     case PG_SUCCES: case PG_TITRES: case PG_SAISON:
         TB("Médailles", PB_MEDAILLES, MN.page == PG_SUCCES ? SHADE(PINK, 0.35f) : GRIS); TB("Titres", PB_TITRES, MN.page == PG_TITRES ? SHADE(PINK, 0.35f) : GRIS);
@@ -128,7 +132,7 @@ static void tactileMaj(void) {
     e2Toile();
     if (IN.balaye) switch (MN.page) {          /* balayer : la page, l'Animone, la région, la poche d'après (vers la gauche) ou d'avant */
         case PG_FICHE: case PG_GUIDE: case PG_SAC: if (MN.page != PG_SAC || MN.cible < 0) { if (IN.balaye > 0) IN.droite = 1; else IN.gauche = 1; } break;
-        case PG_DEX: case PG_BADGES: case PG_SUCCES: case PG_TITRES: case PG_SAISON: case PG_CARTE: if (IN.balaye > 0) IN.rb = 1; else IN.lb = 1; break;
+        case PG_DEX: case PG_BADGES: case PG_MAISON: case PG_SUCCES: case PG_TITRES: case PG_SAISON: case PG_CARTE: if (IN.balaye > 0) IN.rb = 1; else IN.lb = 1; break;
     }
     if (!IN.tap) return;
     BoutonT b[TAC_MAX]; int n = tacBoutons(b); float tx = TXv(IN.tx), ty = TYv(IN.ty);

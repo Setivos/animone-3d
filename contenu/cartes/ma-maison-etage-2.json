@@ -1,0 +1,57 @@
+{
+ "nom": "Ma maison — le deuxième étage",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII",
+  "IIIIIIIII"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [],
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "lumiere",
+   "x": 4.0,
+   "y": 3.0,
+   "lumiere": "#ffe0c0",
+   "rayon": 280,
+   "vacille": false,
+   "id": 3
+  }
+ ],
+ "passages": [
+  {
+   "x": 7,
+   "y": 2,
+   "carte": "ma-maison-etage",
+   "vx": 7,
+   "vy": 3
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  7.0,
+  2.0
+ ],
+ "interieur": true,
+ "mur": "#eee8ff",
+ "maison": true,
+ "decors": {}
+}
