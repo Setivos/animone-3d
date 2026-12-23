@@ -11,7 +11,7 @@ jobs:
   tests:
     name: Scénario de test
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60   # le scénario « base » seul prend plus de 20 min depuis les ombres, la nature et les bâtiments (sans carte graphique)
     steps:
       - uses: actions/checkout@v4
       - name: Outils (SDL2, OpenGL ES, curl, Xvfb)

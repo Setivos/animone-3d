@@ -164,15 +164,21 @@ static void jxJourPoser(int n, int faits) {
 static void jxRecordId(int k, char *b, size_t n) { snprintf(b, n, "fete-%s", JC_ID[k]); }
 static int jxPalier(int score) { cJSON *j = jxJeu(); int m = 0; for (int k = 0; k < 3; k++) if (score >= jxL(j, "paliers", k, 1e9f)) m = k + 1; return m; }
 static int jxConcours(int k) { return cJSON_GetArraySize(cJSON_GetObjectItem(jxDe(k), "prix")) > 0; }
+/* les tickets d'une médaille (1 à 3) au niveau niv (0 à 2), selon les réglages « tickets » : ajoutés au sac, sans dépasser ceux du jour ; bit : le numéro du
+   jeu, pour la première médaille du jour (0 à 4 : ceux de la place ; 8 et plus : les autres jeux, ex. la salle d'arcade). Renvoie combien. */
+static int jeux3dTickets(int medaille, int niv, int bit) {
+    cJSON *tk = cJSON_GetObjectItem(jxJ(), "tickets"); static const char *MED[3] = {"bronze", "argent", "or"}, *NIV[3] = {"facile", "normal", "expert"};
+    int n, faits; jxJourLire(&n, &faits); if (medaille < 1 || medaille > 3) return 0; niv = niv < 0 ? 0 : niv > 2 ? 2 : niv;
+    int g = (int)ceilf(jxN(tk, MED[medaille - 1], medaille) * jxN(tk, NIV[niv], 100) / 100 - .01f);
+    if (!(faits >> bit & 1)) { g += (int)jxN(tk, "premier", 2); faits |= 1 << bit; }
+    int max = (int)jxN(tk, "parJour", 40); if (max > 0 && n + g > max) g = max - n > 0 ? max - n : 0;
+    jxJourPoser(n + g, faits); if (g > 0) { sacAjouter(jxTicket(), g); compter("tickets-fete", g); }
+    return g;
+}
 /* la partie est finie : la médaille (medaille < 0 : d'après les paliers), les tickets, le record, le score de la semaine */
 static void jxFinir(int score, int medaille) {
-    cJSON *tk = cJSON_GetObjectItem(jxJ(), "tickets"); static const char *MED[3] = {"bronze", "argent", "or"}, *NIV[3] = {"facile", "normal", "expert"}; char id[24];
-    JX.score = score < 0 ? 0 : score; JX.medaille = medaille < 0 ? jxPalier(score) : medaille; JX.etat = JX_FIN; JX.t = 0; JX.sel = 0; JX.msgT = 0;
-    int n, faits; jxJourLire(&n, &faits);
-    int g = JX.medaille ? (int)ceilf(jxN(tk, MED[JX.medaille - 1], JX.medaille) * jxN(tk, NIV[JX.niv], 100) / 100 - .01f) : 0;
-    if (JX.medaille && !(faits >> JX.jeu & 1)) { g += (int)jxN(tk, "premier", 2); faits |= 1 << JX.jeu; }      /* la première médaille du jour à ce jeu */
-    int max = (int)jxN(tk, "parJour", 40); if (max > 0 && n + g > max) g = max - n > 0 ? max - n : 0;
-    JX.tickets = g; jxJourPoser(n + g, faits); if (g > 0) { sacAjouter(jxTicket(), g); compter("tickets-fete", g); }
+    char id[24]; JX.score = score < 0 ? 0 : score; JX.medaille = medaille < 0 ? jxPalier(score) : medaille; JX.etat = JX_FIN; JX.t = 0; JX.sel = 0; JX.msgT = 0;
+    JX.tickets = jeux3dTickets(JX.medaille, JX.niv, JX.jeu);
     jxRecordId(JX.jeu, id, sizeof id); JX.record = JX.score > mjRecord(id); if (JX.record && JX.score > 0) mjRecordPoser(id, JX.score);
     if (JX.medaille == 3) { char d[40]; snprintf(d, sizeof d, "jeux:or:%s", JC_ID[JX.jeu]); poserDrap(d); int tous = 1; for (int k = 0; k < JC_N; k++) { snprintf(d, sizeof d, "jeux:or:%s", JC_ID[k]); tous &= aDrap(d); } if (tous) poserDrap("jeux:tout-or"); }
     missionEvent(MI_JOUER, id, 1); JX.envoye = 0;

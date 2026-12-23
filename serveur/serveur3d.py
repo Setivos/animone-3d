@@ -273,6 +273,7 @@ def maj_installer(force=False):
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None),
+                 'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None),
                  'contenu/saisons3d.json': ('saisons', 'id'),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
                  'contenu/jeux3d.json': (None, None), 'contenu/objets.json': ('objets', 'id'), 'contenu/cartes/liste.json': ('cartes', 'id')}
@@ -2563,7 +2564,7 @@ def atelier_sons(d):
 # Les habitants des cartes (pas les panneaux, coffres, objets…), pour la page Habitants de l'atelier : leur apparence est dans
 # pnj3d.json (« habitants » : "<carte>:<id>", « noms » : "<nom>"), lue par pnjApparence() de source/apparence.h.
 HAB_PAS_PNJ = ('panneau', 'animone', 'barriere', 'interrupteur', 'plaque', 'coffre', 'objet', 'arbuste', 'obstacle', 'source', 'rocher',
-               'message', 'scene', 'lumiere', 'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid')
+               'message', 'scene', 'lumiere', 'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid', 'recolte')
 
 
 def atelier_habitants():

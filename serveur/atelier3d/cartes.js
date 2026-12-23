@@ -26,21 +26,24 @@ const HAB_TYPES = [
   ['dresseur', '⚔ Dresseur (combat)', {dresseur: true, equipe: '', argent: 300, vue: 3, vaincu: ['Bien joué !']}],
   ['exploits', '🎖 Boutique des Exploits', {role: 'exploits'}], ['ranch', '🐄 Fermière du ranch', {role: 'ranch'}], ['pension', '🥚 Pension', {role: 'pension'}],
   ...[['accueil', '🎪 Accueil des jeux'], ['course', '🏁 Course d\'Animone'], ['peche', '🎣 Concours de pêche'], ['cuisine', '🍳 Cuisine rapide'], ['cache', '🙈 Cache-cache'], ['danse', '💃 Grand bal'], ['echoppe', '🎁 Échoppe aux tickets']].map(([k, n]) => ['fete-' + k, n, {role: 'fete-' + k}]),
-  ['panneau', '🪧 Panneau', {panneau: true}], ['lumiere', '💡 Lumière', {lumiere: '#ffd890', rayon: 180}]];
-const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard', 'lumiere', 'rayon', 'vacille'];
+  ['panneau', '🪧 Panneau', {panneau: true}], ['lumiere', '💡 Lumière', {lumiere: '#ffd890', rayon: 180}],
+  ['recolte', '🪓 À récolter (arbre, rocher, fleurs)', {recolte: 'arbre'}]];
+const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard', 'lumiere', 'rayon', 'vacille', 'recolte'];
 const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension', 'fete-accueil', 'fete-course', 'fete-peche', 'fete-cuisine', 'fete-cache', 'fete-danse', 'fete-echoppe'];
 // les objets spéciaux (ils ont leur propre fiche dans le formulaire)
 const HAB_SPECIAUX = ['coffre', 'objet', 'animone', 'barriere', 'interrupteur', 'plaque', 'arbuste', 'obstacle', 'source', 'rocher', 'message', 'scene', 'lumiere',
   'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid'];
 const HAB_ACTIONS = [['immobile', '🧍 Reste sur place'], ['regarde', '👀 Regarde autour de lui'], ['hasard', '🎲 Marche au hasard'], ['trajet', '🛤 Suit un trajet']];
 function habTypeDe(h) {
-  if (h.lumiere) return 'lumiere'; if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';
+  if (h.recolte) return 'recolte'; if (h.lumiere) return 'lumiere'; if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';
   if (HAB_ROLES.includes(h.role)) return h.role;
   if (Array.isArray(h.vend) && h.vend.length) return 'marchand'; if (h.cadeau) return 'donne'; if (h.soigne) return 'soigne';
   return 'parle';
 }
 
+let RECOLTES = [];      // les sortes de craft3d.json → recolte
 PAGES.cartes = async z => {
+  try { RECOLTES = (await ouvrir('craft3d.json')).donnees.recolte.sortes || []; } catch (e) { RECOLTES = []; }
   let id = location.hash.split('/')[1] || (IDX.cartes.find(c => c.id === 'bourg-trefle') || IDX.cartes[0] || {}).id, f = null, chemin = '';
   let vue = localStorage.getItem('atelier-vue-cartes') || '3d', v3d = null, survolXY = null, traceTrajet = false;
   // les tenues des habitants : apparence3d.json (les pièces) et pnj3d.json (l'apparence de chacun, enregistrée avec la carte)
@@ -345,7 +348,7 @@ PAGES.cartes = async z => {
       const def = copie((HAB_TYPES.find(x => x[0] === e.target.value) || [0, 0, {}])[2]);
       if (e.target.value === 'dresseur' && !def.equipe) def.equipe = ((IDX.animones[0] || {}).id || 'animone') + ':5';
       Object.assign(h, def);
-      if (['dresseur', 'panneau', 'lumiere'].includes(e.target.value)) { delete h.action; delete h.trajet; delete h.rayon; }
+      if (['dresseur', 'panneau', 'lumiere', 'recolte'].includes(e.target.value)) { delete h.action; delete h.trajet; delete h.rayon; }
       majH(); }}, ...HAB_TYPES.map(([k, n]) => el('option', {value: k, selected: k === t}, n)))));
     const champ = (titre, cle, type, aide) => el('div', {class: 'f-ligne'}, el('label', {}, titre), el('div', {},
       type === 'liste' ? el('input', {type: 'text', value: (h[cle] || []).join(', '), oninput: e => { h[cle] = e.target.value.split(',').map(s => s.trim()).filter(Boolean); ch(); }})
@@ -357,6 +360,11 @@ PAGES.cartes = async z => {
     if (t === 'cartes' || t === 'cartes-champion') boite.append(champ('Niveau', 'niveau', 'nombre', 'Son deck est choisi selon son niveau.'), champ('Pièces gagnées', 'argent', 'nombre'));
     if (t === 'dresseur') boite.append(champ('Équipe', 'equipe', 'texte', '« animone:niveau », séparés par des virgules (ex. pyrenard:12, salamagma:13).'),
       champ('Pièces gagnées', 'argent', 'nombre'), champ('Vue (cases)', 'vue', 'nombre', 'Il vous voit dans le sens où il est tourné.'));
+    // un arbre à couper, un rocher à casser, des fleurs à cueillir (source/recolte.h ; les sortes : page Craft et cuisine)
+    if (t === 'recolte') { boite.append(
+      el('div', {class: 'f-ligne'}, el('label', {}, 'Quoi'), el('select', {onchange: e => { h.recolte = e.target.value; ch(); dessiner(); }},
+        ...((RECOLTES.length ? RECOLTES : [{id: h.recolte, nom: h.recolte}]).map(s => el('option', {value: s.id, selected: s.id === h.recolte}, s.nom || s.id))))),
+      el('p', {class: 'aide'}, 'Le joueur le récolte avec le bon outil, puis il repousse. Le jeu en place déjà sur chaque carte ; ce que ça donne se règle dans ', el('a', {href: '#craft'}, 'Craft et cuisine'), '.')); return boite; }
     // une lumière posée : elle s'allume le soir (toujours dans une grotte) ; « rayon » est en pixels d'Animone 2D (45 = 1 m)
     if (t === 'lumiere') { boite.append(
       el('div', {class: 'f-ligne'}, el('label', {}, 'Couleur'), el('input', {type: 'color', value: /^#[0-9a-f]{6}$/i.test(h.lumiere) ? h.lumiere : '#ffd890', oninput: e => { h.lumiere = e.target.value; ch(); dessiner(); }})),
