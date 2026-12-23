@@ -221,7 +221,8 @@ static void combatDemarrer(int esp, int niv) {
     if (B.sauvage.brillant) evMsg("Oh ! Il brille de mille feux !");
     if (!vu) { couleurSauvage(); B.sauvage.variante = varianteTirage(); }      /* parfois une couleur inhabituelle (couleurs.h), une variante rare (variantes.h) */
     else if (B.sauvage.teinte) evMsg("Tiens ? Sa couleur est inhabituelle...");
-    if (varianteDeNum(B.sauvage.variante)) evMsg("Une variante rare ! %s, version « %s » !", ESP[esp].nom, varianteDeNum(B.sauvage.variante)->nom);
+    if (varianteDeNum(B.sauvage.variante) && varianteDeNum(B.sauvage.variante)->commune) evMsg("Il a la couleur « %s » !", varianteDeNum(B.sauvage.variante)->nom);
+    else if (varianteDeNum(B.sauvage.variante)) evMsg("Une variante rare ! %s, version « %s » !", ESP[esp].nom, varianteDeNum(B.sauvage.variante)->nom);
     evMsg("Vas-y, %s !", bNom(0, n, sizeof n));
     debutCombat();
     ETAT = E_COMBAT;
@@ -232,14 +233,16 @@ static void debutCombat(void) {
     entree(0); entree(1);
 }
 /* un combat contre un dresseur : son équipe s'écrit comme dans Animone 2D, « pioupette:5, champichou:6 » */
+static int q3Niveau(int niv);            /* quetes3d.h : une région dont les niveaux suivent ceux de l'équipe */
 static int equipeLire(const char *equipe, Mon *adv) {
     int n = 0; char b[240]; snprintf(b, sizeof b, "%s", equipe);
     for (char *t = strtok(b, ","); t && n < 6; t = strtok(NULL, ",")) {
         while (*t == ' ') t++;
-        char *dp = strchr(t, ':'); int niv = dp ? atoi(dp + 1) : 5; if (dp) *dp = 0;
+        char *dp = strchr(t, ':'), *va = dp ? strchr(dp + 1, ':') : NULL; int niv = dp ? atoi(dp + 1) : 5; if (dp) *dp = 0;      /* « espèce:niveau:variante » */
+        if (va) { va++; char *f = va + strlen(va); while (f > va && f[-1] == ' ') *--f = 0; }
         char *e = t + strlen(t); while (e > t && e[-1] == ' ') *--e = 0;
         int esp = espIdx(t); if (esp < 0) continue;
-        adv[n++] = nouveauMon(esp, diffNiveau((niv < 1 ? 1 : niv > 100 ? 100 : niv) + ngBonus(0)));   /* et la Nouvelle partie+ (progression.h) */   /* la difficulté ajoute (ou ôte) des niveaux */
+        adv[n++] = nouveauMon(esp, diffNiveau(q3Niveau(niv < 1 ? 1 : niv > 100 ? 100 : niv) + ngBonus(0))); if (va) adv[n - 1].variante = varianteIdx(va);   /* et la Nouvelle partie+ (progression.h) */   /* la difficulté ajoute (ou ôte) des niveaux */
     }
     return n;
 }
@@ -471,7 +474,7 @@ static void apresKO(void) {
             if (P.equipe[B.moi].pv <= 0) { if (premierDebout() >= 0) evAjout(EV_CHOISIR, 0, 0, NULL); else { evMsg("Tu n'as plus d'Animone en forme…"); evMsg("Tu cours te reposer à Bourg-Trèfle."); evAjout(EV_FIN, 0, 2, NULL); } }
             return;
         }
-        P.victoires++; missionEvent(MI_VAINCRE, "", 1);     /* les missions et les médailles (succes.h) */
+        P.victoires++; missionEvent(MI_VAINCRE, "", 1); q3Fait(B.dresseur ? "dresseur" : "vaincre", &B.sauvage);     /* les missions et les médailles (succes.h) */
         if (B.dresseur) { evMsg("Tu as battu %s !", B.nomDr); int g = (int)(B.argent * DIFF[diffIdx()].argent * platBonus(EP_ARGENT) * feteMult("argent")); if (g > 0) { P.argent += g; evMsg("Tu gagnes %d pièces.", g); } }
         evAjout(EV_FIN, 0, 1, NULL); return;
     }
@@ -678,7 +681,7 @@ static void combatFinir(void) {
     B.rf = 0;
     if (B.coop) coopFinir();            /* à deux contre un : pièces, expérience, drapeaux ; puis comme un combat seul */
     if (B.issue == 4) { Mon m = B.sauvage; snprintf(m.surnom, sizeof m.surnom, "%s", ESP[m.esp].nom); int neuf = !P.attrapes[m.esp];
-        if (accueillir(&m)) P.attrapes[m.esp] = 1; missionAttraper(m.esp);
+        if (accueillir(&m)) P.attrapes[m.esp] = 1; missionAttraper(m.esp); if (m.variante) compter("variantes", 1); q3Fait("attraper", &m);
         if (neuf) { const char *cd = duelPremiereCapture(ESP[m.esp].id); if (cd) { char b[120]; snprintf(b, sizeof b, "Une carte pour ta collection : %s !", cd); infoBreve(b); } } }   /* duel.h */
     if (B.issue == 2) {
         soignerEquipe();

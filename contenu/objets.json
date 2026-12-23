@@ -4232,6 +4232,54 @@
    "description": "Pour ton jardin (Village des Joueurs).",
    "seul3d": true,
    "marchand": "Fantine"
+  },
+  {
+   "id": "nuancier",
+   "nom": "Nuancier",
+   "type": "cle",
+   "prix": 0,
+   "description": "Un éventail de couleurs offert par Lavis. On y note chaque nuance d'Animone rencontrée au Val d'Aquarelle.",
+   "seul3d": true
+  },
+  {
+   "id": "plume-de-gribouille",
+   "nom": "Plume de Gribouille",
+   "type": "cle",
+   "prix": 0,
+   "description": "La première chose que Gribouille a dessinée en couleurs. Il te l'a donnée.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-chevalet",
+   "nom": "Chevalet du val",
+   "type": "meuble",
+   "prix": 1800,
+   "description": "Un petit tableau du Val d'Aquarelle, sur son chevalet.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-palette",
+   "nom": "Grande palette",
+   "type": "meuble",
+   "prix": 2200,
+   "description": "La palette de Bourg-Pastel, en décoration. Les couleurs ne sèchent jamais.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-pot-crayons",
+   "nom": "Pot à crayons",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Cinq crayons de couleur, toujours bien taillés.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-tapis-arc",
+   "nom": "Tapis arc-en-ciel",
+   "type": "meuble",
+   "prix": 1600,
+   "description": "Un tapis tout rond, avec toutes les couleurs du val.",
+   "seul3d": true
   }
  ]
 }

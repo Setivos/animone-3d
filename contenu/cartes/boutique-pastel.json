@@ -1,0 +1,133 @@
+{
+ "nom": "Boutique des Couleurs",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjjjjj",
+  "jjjjBjjj"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "etagere-pots",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "comptoir",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 7,
+   "y": 4
+  }
+ ],
+ "decors": {
+  "comptoir": {
+   "bloque": 1
+  },
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "plante": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Marchand Gouache",
+   "x": 4,
+   "y": 1,
+   "texte": [
+    "Rouge, bleu, jaune ! Enfin, en ce moment, c'est surtout gris."
+   ],
+   "vend": [
+    "super-bulle",
+    "hyper-bulle",
+    "super-soin",
+    "grande-baie",
+    "bonbon-calin",
+    "nectar",
+    "etoile-reveil",
+    "bulle-lumiere",
+    "repulsif",
+    "plume-retour",
+    "meuble-chevalet",
+    "meuble-palette",
+    "meuble-pot-crayons",
+    "meuble-tapis-arc"
+   ],
+   "id": 1
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 5,
+   "carte": "bourg-pastel",
+   "vx": 11,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#fff2d0",
+ "region": 4
+}

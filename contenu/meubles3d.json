@@ -2083,6 +2083,45 @@
    {"forme": "boite", "pos": [-0.2, 1.72, 0.045], "taille": [0.175, 0.175, 0.004], "couleur": "#ffffff", "rot": [0, 0, -4], "texture": "arcade-pince", "rep": 2.857142857142857},
    {"forme": "boite", "pos": [0.22, 1.64, 0.03], "taille": [0.2, 0.2, 0.012], "couleur": "#fff6e6", "rot": [0, 0, 3]},
    {"forme": "boite", "pos": [0.22, 1.64, 0.045], "taille": [0.175, 0.175, 0.004], "couleur": "#ffffff", "rot": [0, 0, 3], "texture": "arcade-etoiles", "rep": 2.857142857142857}
+  ]},
+  {"sorte": "chevalet", "nom": "Chevalet du val", "seulJSON": true, "formes": [
+   {"forme": "cylindre", "pos": [-0.26, 0.5, 0.0], "taille": [0.028, 1.0, 0.028], "couleur": "#8d5b36", "rot": [-5, 0, -8], "seg": 6, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.26, 0.5, 0.0], "taille": [0.028, 1.0, 0.028], "couleur": "#8d5b36", "rot": [-5, 0, 8], "seg": 6, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.48, -0.2], "taille": [0.025, 0.98, 0.025], "couleur": "#8d5b36", "rot": [14, 0, 0], "seg": 6, "bas": 1, "haut": 1},
+   {"forme": "boite", "pos": [0.0, 0.7, 0.05], "taille": [0.34, 0.28, 0.025], "couleur": "#f2c14e"},
+   {"forme": "boite", "pos": [0.0, 0.7, 0.072], "taille": [0.28, 0.22, 0.01], "couleur": "#d8ecf8"},
+   {"forme": "sphere", "pos": [0.0, 0.56, 0.08], "taille": [0.24, 0.08, 0.006], "couleur": "#9adba0", "seg": 9, "lat": 5},
+   {"forme": "sphere", "pos": [0.13, 0.8, 0.08], "taille": [0.05, 0.05, 0.006], "couleur": "#ffe07a", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.103, 0.716, 0.082], "taille": [0.028, 0.027, 0.015], "couleur": "#ff8f8a", "seg": 10, "lat": 6},
+   {"forme": "sphere", "pos": [-0.057, 0.716, 0.082], "taille": [0.028, 0.027, 0.015], "couleur": "#ff8f8a", "seg": 10, "lat": 6},
+   {"forme": "cone", "pos": [-0.08, 0.68, 0.082], "taille": [0.054, 0.065, 0.014], "couleur": "#ff8f8a", "rot": [180, 0, 0], "seg": 10}
+  ]},
+  {"sorte": "palette", "nom": "Grande palette", "seulJSON": true, "formes": [
+   {"forme": "cylindre", "pos": [0.0, 0.9, -0.4], "taille": [0.42, 0.05, 0.34], "couleur": "#e8c08a", "rot": [90, 0, 0], "texture": "bois-doux", "rep": 1, "seg": 18},
+   {"forme": "sphere", "pos": [0.263, 0.995, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#ff8f8a", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [0.169, 1.096, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#ffb878", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [0.02, 1.139, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#ffe07a", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.136, 1.112, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#9adba0", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.247, 1.023, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#8fc8f0", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.279, 0.901, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#bda0ec", "seg": 8, "lat": 5},
+   {"forme": "cylindre", "pos": [0.0, 0.35, -0.42], "taille": [0.05, 0.7, 0.05], "couleur": "#b9814e", "seg": 8, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.03, -0.4], "taille": [0.24, 0.06, 0.24], "couleur": "#8d5b36", "seg": 12, "bas": 1, "haut": 1}
+  ]},
+  {"sorte": "pot-crayons", "nom": "Pot à crayons", "seulJSON": true, "petit": true, "formes": [
+   {"forme": "cylindre", "pos": [0.0, 0.1, 0.0], "taille": [0.09, 0.2, 0.09], "couleur": "#ffadcb", "seg": 10, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [-0.04, 0.25, 0.0], "taille": [0.018, 0.26, 0.018], "couleur": "#ff8f8a", "rot": [0, 0, 5.2], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.04, 0.25, 0.02], "taille": [0.018, 0.26, 0.018], "couleur": "#8fc8f0", "rot": [1.8, 0, -5.2], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.25, -0.04], "taille": [0.018, 0.26, 0.018], "couleur": "#ffe07a", "rot": [-3.6, 0, 0], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.01, 0.25, 0.045], "taille": [0.018, 0.26, 0.018], "couleur": "#9adba0", "rot": [4.0, 0, -1.3], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [-0.03, 0.25, 0.035], "taille": [0.018, 0.26, 0.018], "couleur": "#bda0ec", "rot": [3.2, 0, 3.9], "seg": 5, "bas": 1, "haut": 1}
+  ]},
+  {"sorte": "tapis-arc", "nom": "Tapis arc-en-ciel", "seulJSON": true, "plat": true, "formes": [
+   {"forme": "cylindre", "pos": [0.0, 0.008, 0.0], "taille": [0.92, 0.014, 0.92], "couleur": "#ff8f8a", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.011, 0.0], "taille": [0.78, 0.014, 0.78], "couleur": "#ffb878", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.015, 0.0], "taille": [0.64, 0.014, 0.64], "couleur": "#ffe07a", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.019, 0.0], "taille": [0.5, 0.014, 0.5], "couleur": "#9adba0", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.022, 0.0], "taille": [0.36, 0.014, 0.36], "couleur": "#8fc8f0", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.026, 0.0], "taille": [0.22, 0.014, 0.22], "couleur": "#bda0ec", "seg": 20, "bas": 1, "haut": 1}
   ]}
  ],
  "avant": {"lit": ["5fe201b784e0"], "lit-double": ["db759b75ccb3"], "canape": ["97d74abbf637"], "fauteuil": ["5475edfad24f"], "pouf": ["302e2dbc4835"], "trone": ["6fcfcf913c85"], "chaise": ["26723d8f4e7b"], "tabouret": ["fd2cd40bccf8"], "coussin": ["34a74b5c64d1"], "table": ["718fcbebd086"], "table-basse": ["1d6cc2cf40a5"], "bureau": ["4ec58363e682"], "chevet": ["16278f8c98aa"], "comptoir": ["093a180a13d7"], "plan": ["891c758b177e"], "bibliotheque": ["b7f0c4274893"], "bibliotheque-meuble": ["b7f0c4274893"], "etagere": ["b7f0c4274893"], "etagere-pots": ["42454512d928"], "armoire": ["d51598b5fe3a"], "commode": ["7829bfeedbd4"], "panier": ["1db936ac4cfa"], "sacs-farine": ["8e20a67bc974"], "coffre": ["ae019d5ef028"], "coffre-tresor": ["ae019d5ef028"], "cheminee": ["990acacc5392"], "poele": ["4e11ab75e099"], "cuisiniere": ["037bdd36c5a2"], "frigo": ["84e582529588"], "evier": ["5051b814c5d7"], "machine": ["d33da5f08aca"], "lavabo": ["a7eb1e38b491"], "baignoire": ["4965cfc67d89"], "douche": ["8170a22e42c9"], "toilettes": ["0ed615bb52cc"], "miroir": ["39c15b9b0c89"], "plante": ["344f14337a25"], "plante-en-pot": ["344f14337a25"], "bonsai": ["0b106a2b3d69"], "bac-plantes": ["6bf76de6a528"], "lampe": ["1b4ee8d77667"], "lanterne-papier": ["0dbd06285fbd"], "paravent": ["9213f4025f3c"], "tapis": ["280376ac3933"], "deco": ["2ef822b4adf7"], "tableau": ["0849f6425bd3"], "horloge": ["22c001289c77"], "piano": ["701c93a1de9f"], "aquarium": ["9dd6242a2962"], "armure": ["de7c8ed82cdc"], "longue-vue": ["d8fd8851020c"], "cordages": ["86d9a3efccb5"], "meule": ["c658f4831d53"], "statue-chat": ["14b818166826"], "colonne-int": ["89af34b97eba"], "autel": ["0d22ba979b0d"], "atelier-cuisine": ["f9a3e0772a0a"]}

@@ -1,0 +1,186 @@
+{
+ "nom": "La Tour du Croquis",
+ "largeur": 13,
+ "hauteur": 14,
+ "sol": [
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZZZZZZZZ",
+  "ZZZZZZBZZZZZZ"
+ ],
+ "hauteurs": [
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111"
+ ],
+ "decor": [
+  {
+   "type": "encrier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "encrier",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "arbre-encre",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "lampe",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "encrier",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "encrier",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 10,
+   "y": 10
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 8,
+   "y": 2
+  }
+ ],
+ "decors": {
+  "arbre-encre": {
+   "bloque": 1
+  },
+  "cadre-perdu": {
+   "bloque": 1
+  },
+  "encrier": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Gribouille",
+   "x": 6,
+   "y": 3,
+   "texte": [
+    "[triste] ..."
+   ],
+   "si": "!quete:les-couleurs-envolees:finie",
+   "id": 1
+  },
+  {
+   "nom": "Gomette",
+   "x": 3,
+   "y": 7,
+   "texte": [
+    "[gene] On voulait juste qu'il arrête de pleurer. Alors on a tout effacé, pour que tout le monde soit pareil."
+   ],
+   "si": "!quete:les-couleurs-envolees:finie",
+   "id": 2
+  },
+  {
+   "nom": "Vieux carnet",
+   "x": 6,
+   "y": 3,
+   "texte": [
+    "Un carnet de croquis, ouvert à la dernière page.",
+    "« Merci. Signé : moi, en couleurs. »"
+   ],
+   "panneau": true,
+   "si": "quete:les-couleurs-envolees:finie",
+   "id": 3
+  }
+ ],
+ "passages": [
+  {
+   "x": 6,
+   "y": 13,
+   "carte": "foret-d-encre",
+   "vx": 14,
+   "vy": 5,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#eeeaf2",
+ "region": 4
+}

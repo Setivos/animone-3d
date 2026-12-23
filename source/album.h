@@ -61,6 +61,7 @@ static void jourAujourdhui(char *b, size_t n) { time_t t = time(NULL); struct tm
 static void photoZone(float *x, float *y, float *w, float *h) { *w = (float)ECR_L; *h = (float)ECR_H; if (*w > *h * 16 / 9) *w = roundf(*h * 16 / 9); else *h = roundf(*w * 9 / 16); *x = roundf((ECR_L - *w) / 2); *y = roundf((ECR_H - *h) / 2); }
 /* appelé par mondeDessiner3D, la 3D finie et l'interface pas encore dessinée : la photo ne montre que le monde */
 static void photoPrendre(void) {
+    q3Fait("photo", NULL);
     if (!AL.charge) albumLire();
     int w = ECR_L, h = ECR_H; unsigned char *px = (unsigned char *)malloc((size_t)w * h * 4); if (!px) return;
     glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px);

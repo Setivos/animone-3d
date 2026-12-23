@@ -1,0 +1,562 @@
+{
+ "nom": "Grotte des Pigments",
+ "largeur": 24,
+ "hauteur": 22,
+ "sol": [
+  "gggggggggggggggggggggggg",
+  "ggggggggggccccgggggggggg",
+  "gggggggggcccccccgggggggg",
+  "gggggggccccccccccggggggg",
+  "ggggggcccccccccccggggggg",
+  "ggggggcccccccccccggggggg",
+  "gggggggccccccccccggggggg",
+  "ggggggggccccccccgggggggg",
+  "gggggggggggccggggggggggg",
+  "gggggggggggccggggggggggg",
+  "gggcccccgggccgggcccccggg",
+  "ggccccccgggccggcccccccgg",
+  "gccccccccggccggcccccccgg",
+  "gccccccccccccccccccccccg",
+  "gcccccccccccccccccccccgg",
+  "gggccccccccccccccccccggg",
+  "ggggggggcccccccccggggggg",
+  "gggggggcccccccccgggggggg",
+  "gggggggcccccccccgggggggg",
+  "ggggggggccccccccgggggggg",
+  "ggggggggggcccccggggggggg",
+  "ggggggggggggcggggggggggg"
+ ],
+ "hauteurs": [
+  "333333333333333333333333",
+  "333333333311113333333333",
+  "333333333111111133333333",
+  "333333311111111113333333",
+  "333333111111111113333333",
+  "333333111111111113333333",
+  "333333311111111113333333",
+  "333333331111111133333333",
+  "333333333331133333333333",
+  "333333333331133333333333",
+  "333111113331133311111333",
+  "331111113331133111111133",
+  "311111111331133111111133",
+  "311111111111111111111113",
+  "311111111111111111111133",
+  "333111111111111111111333",
+  "333333331111111113333333",
+  "333333311111111133333333",
+  "333333311111111133333333",
+  "333333331111111133333333",
+  "333333333311111333333333",
+  "333333333333133333333333"
+ ],
+ "decor": [
+  {
+   "type": "stalagmite",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "stalagmite",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "stalagmite",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "stalagmite",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "stalagmite",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "stalagmite",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "stalagmite",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "stalagmite",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "stalagmite",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "stalagmite",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "stalagmite",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "stalagmite",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "stalagmite",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "stalagmite",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 21,
+   "y": 14
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 21,
+   "y": 17
+  },
+  {
+   "type": "stalagmite",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "stalagmite",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 6,
+   "y": 19
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "stalagmite",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "cristal-pigment",
+   "x": 15,
+   "y": 21
+  }
+ ],
+ "decors": {
+  "cristal-pigment": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "stalagmite": {
+   "bloque": 1
+  },
+  "tache-de-peinture": {}
+ },
+ "maisons": [],
+ "entrees": [
+  {
+   "type": "sortie",
+   "x": 12,
+   "y": 21
+  }
+ ],
+ "habitants": [
+  {
+   "nom": "barriere",
+   "x": 11,
+   "y": 10,
+   "id": 1,
+   "texte": [
+    "Un rideau de cristal ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."
+   ],
+   "barriere": true,
+   "drapeau": "pigment-rideau"
+  },
+  {
+   "nom": "barriere",
+   "x": 12,
+   "y": 10,
+   "id": 2,
+   "texte": [
+    "Un rideau de cristal ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."
+   ],
+   "barriere": true,
+   "drapeau": "pigment-rideau"
+  },
+  {
+   "nom": "rocher",
+   "x": 5,
+   "y": 13,
+   "id": 3,
+   "texte": [],
+   "rocher": true
+  },
+  {
+   "nom": "plaque",
+   "x": 3,
+   "y": 13,
+   "id": 4,
+   "texte": [],
+   "plaque": true,
+   "drapeau": "pigment-dalle-1"
+  },
+  {
+   "nom": "rocher",
+   "x": 19,
+   "y": 12,
+   "id": 5,
+   "texte": [],
+   "rocher": true
+  },
+  {
+   "nom": "plaque",
+   "x": 19,
+   "y": 10,
+   "id": 6,
+   "texte": [],
+   "plaque": true,
+   "drapeau": "pigment-dalle-2"
+  },
+  {
+   "nom": "interrupteur",
+   "x": 14,
+   "y": 17,
+   "id": 7,
+   "texte": [
+    "Les deux dalles brillent. Le levier tourne tout seul, clic, clic, clic !|Au nord, le rideau de cristal se met à fondre..."
+   ],
+   "interrupteur": true,
+   "drapeau": "pigment-rideau",
+   "si": "pigment-dalle-1 & pigment-dalle-2"
+  },
+  {
+   "nom": "Levier endormi",
+   "x": 14,
+   "y": 17,
+   "id": 8,
+   "texte": [
+    "Un vieux levier, bien coincé.",
+    "Dessous, un petit dessin : deux rochers, deux dalles... et un sourire."
+   ],
+   "panneau": true,
+   "si": "!pigment-dalle-1 | !pigment-dalle-2"
+  },
+  {
+   "nom": "Prismalion",
+   "x": 12,
+   "y": 4,
+   "id": 9,
+   "texte": [
+    "Un grand fauve de cristal dort sur le dernier pigment, le rouge.|Il ouvre un œil. L'encre lui coule du museau : il a l'air perdu..."
+   ],
+   "animone": "prismalion",
+   "niveau": 36,
+   "variante": "encre",
+   "gardien": true,
+   "drapeau": "pigment-rouge",
+   "donne": "bonbon-dore:2",
+   "argent": 3000,
+   "si": "quete:les-trois-pigments & pigment-bleu"
+  },
+  {
+   "nom": "Mineur Vermillon",
+   "x": 17,
+   "y": 14,
+   "id": 10,
+   "texte": [
+    "Je cherche le rouge depuis trente ans. Trente ans ! En garde !"
+   ],
+   "dresseur": true,
+   "equipe": "cristalin:32:couchant, taupiforet:33:couchant",
+   "argent": 1100,
+   "vaincu": [
+    "Bah. Trente ans et un jour."
+   ],
+   "vue": 2,
+   "regard": "x-"
+  },
+  {
+   "nom": "coffre",
+   "x": 15,
+   "y": 4,
+   "id": 11,
+   "texte": [],
+   "coffre": true,
+   "donne": "eclat-cristal:5"
+  },
+  {
+   "nom": "objet",
+   "x": 3,
+   "y": 15,
+   "id": 12,
+   "texte": [],
+   "objet": true,
+   "donne": "quartz-rose:1"
+  },
+  {
+   "nom": "lumiere",
+   "x": 8,
+   "y": 5,
+   "lumiere": "#ff9f9a",
+   "rayon": 220,
+   "vacille": false,
+   "id": 13
+  },
+  {
+   "nom": "lumiere",
+   "x": 16,
+   "y": 5,
+   "lumiere": "#ff9f9a",
+   "rayon": 220,
+   "vacille": false,
+   "id": 14
+  },
+  {
+   "nom": "lumiere",
+   "x": 4,
+   "y": 11,
+   "lumiere": "#ffe08a",
+   "rayon": 220,
+   "vacille": false,
+   "id": 15
+  },
+  {
+   "nom": "lumiere",
+   "x": 20,
+   "y": 13,
+   "lumiere": "#8fd0ff",
+   "rayon": 220,
+   "vacille": false,
+   "id": 16
+  },
+  {
+   "nom": "lumiere",
+   "x": 12,
+   "y": 17,
+   "lumiere": "#e0c0ff",
+   "rayon": 220,
+   "vacille": false,
+   "id": 17
+  }
+ ],
+ "passages": [
+  {
+   "x": 12,
+   "y": 21,
+   "carte": "lac-des-reflets",
+   "vx": 15,
+   "vy": 1
+  }
+ ],
+ "ambiance": "grotte",
+ "taux": 11,
+ "rencontres": [
+  {
+   "animone": "cristalin",
+   "min": 30,
+   "max": 33,
+   "poids": 26
+  },
+  {
+   "animone": "taupinox",
+   "min": 30,
+   "max": 33,
+   "poids": 22
+  },
+  {
+   "animone": "chocomou",
+   "min": 30,
+   "max": 33,
+   "poids": 18
+  },
+  {
+   "animone": "chauvillon",
+   "min": 30,
+   "max": 33,
+   "poids": 18
+  },
+  {
+   "animone": "verrelet",
+   "min": 31,
+   "max": 33,
+   "poids": 12
+  },
+  {
+   "animone": "gemmarok",
+   "min": 33,
+   "max": 35,
+   "poids": 4,
+   "moment": "rare"
+  }
+ ],
+ "region": 4,
+ "depart": [
+  12,
+  19
+ ],
+ "promeneurs": [
+  "cristalin",
+  "prismalion"
+ ],
+ "variantes": {
+  "chance": 45,
+  "liste": [
+   {
+    "id": "couchant",
+    "poids": 24
+   },
+   {
+    "id": "lavis",
+    "poids": 18
+   },
+   {
+    "id": "encre",
+    "poids": 20
+   },
+   {
+    "id": "arcenciel",
+    "poids": 3
+   }
+  ]
+ }
+}

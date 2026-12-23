@@ -215,6 +215,18 @@
    "couleur": "#ffd23f",
    "couleur2": "#fff8d8",
    "forme": "etoile"
+  },
+  {
+   "id": "palette",
+   "nom": "Badge Palette",
+   "region": 4,
+   "ville": "Bourg-Pastel",
+   "champion": "Championne Iris",
+   "type": "lumiere",
+   "couleur": "#ffadcb",
+   "couleur2": "#fff6d8",
+   "forme": "etoile",
+   "seul3d": true
   }
  ]
 }

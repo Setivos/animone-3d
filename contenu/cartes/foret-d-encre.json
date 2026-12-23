@@ -1,0 +1,1427 @@
+{
+ "nom": "Forêt d'Encre",
+ "largeur": 28,
+ "hauteur": 26,
+ "sol": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkWkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkWWWWkkkkkkkkkkkkkkkkkkkk",
+  "kkkWWWWWkkkkkkkkkkkkkkkkkkkk",
+  "kkkWWWWWWkk===========kkkkkk",
+  "kkkWWWWWWkk============kkkkk",
+  "kkkkkkkkkkk==k==kkkkkkk=kkkk",
+  "kkkkkkkkkkk==kkkkkkkkkk==kkk",
+  "kkkkkkkkkkk==kkkkkkkkkk=kkkk",
+  "kkkkkkkkkkk==kkkkkkkkk==kkkk",
+  "kkkkk========kkkkkkkkk=kkkkk",
+  "kkkkk========kkk=======kkkkk",
+  "kkkkk==kkkkkkkkk=kWkkk=kkkkk",
+  "kkkkk==kkkkkkkkkWWWWkk=kkkkk",
+  "kkkkk==kkkkkkkkWWWWWkk=kkkkk",
+  "kkkkk==kkkkkkkkkWWWWkk=kkkkk",
+  "kkkkk==kkkkkkkkkkkkkkk=kkkkk",
+  "kkkkk==kkkkkkkkkkkkkkk=kkkkk",
+  "kkkkk==================kkkkk",
+  "kkkkk==========kkkkkkkkkkkkk",
+  "kkkkkkkkkkkkk==kkkkkkkkkkkkk",
+  "kkkkkkkkkkkkk==kkkkkkkkkkkkk",
+  "kkkkkkkkkkkkk==kkkkkkkkkkkkk",
+  "kkkkkkkkkkkkk==kkkkkkkkkkkkk",
+  "kkkkkkkkkkkkk==kkkkkkkkkkkkk"
+ ],
+ "hauteurs": [
+  "2222222222222222222222222222",
+  "2111111111111111111111111112",
+  "2111101111111111111111111112",
+  "2111000011111111111111111112",
+  "2110000011111111111111111112",
+  "2110000001111111111111111112",
+  "2110000001111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111110111111112",
+  "2111111111111111000011111112",
+  "2111111111111110000011111112",
+  "2111111111111111000011111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2111111111111111111111111112",
+  "2222222222222112222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "encrier",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "encrier",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-encre",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "arbre-encre",
+   "x": 18,
+   "y": 1
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "type": "encrier",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "arbre-encre",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "encrier",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "arbre-encre",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 3
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 21,
+   "y": 4
+  },
+  {
+   "type": "arbre-encre",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "arbre-encre",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 5
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 6
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre-encre",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "arbre-encre",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "arbre-encre",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "arbre-encre",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "arbre-encre",
+   "x": 26,
+   "y": 8
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 8
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "champignons",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 10,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 6,
+   "y": 10
+  },
+  {
+   "type": "arbre-encre",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "encrier",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "encrier",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "arbre-encre",
+   "x": 15,
+   "y": 11
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 17,
+   "y": 11
+  },
+  {
+   "type": "arbre-encre",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre-encre",
+   "x": 24,
+   "y": 12
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 12
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "encrier",
+   "x": 11,
+   "y": 13
+  },
+  {
+   "type": "champignons",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 13
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 14
+  },
+  {
+   "type": "arbre-encre",
+   "x": 23,
+   "y": 14
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "arbre-encre",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 14
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 8,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 15
+  },
+  {
+   "type": "arbre-encre",
+   "x": 25,
+   "y": 15
+  },
+  {
+   "type": "arbre-encre",
+   "x": 26,
+   "y": 15
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 15
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 13,
+   "y": 16
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 17
+  },
+  {
+   "type": "arbre-encre",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "arbre-encre",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "encrier",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 17
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "arbre-encre",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 18
+  },
+  {
+   "type": "encrier",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "arbre-encre",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "arbre-encre",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "arbre-encre",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 25,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 24,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 25,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 21
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "arbre-encre",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 12,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 24,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 25,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 26,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "champignons",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "encrier",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "encrier",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 25,
+   "y": 23
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 23
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "encrier",
+   "x": 23,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 1,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 3,
+   "y": 25
+  },
+  {
+   "type": "encrier",
+   "x": 4,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 6,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 7,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 8,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 9,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 10,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 11,
+   "y": 25
+  },
+  {
+   "type": "encrier",
+   "x": 16,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 17,
+   "y": 25
+  },
+  {
+   "type": "encrier",
+   "x": 18,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 19,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 21,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 22,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 23,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 24,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 25,
+   "y": 25
+  },
+  {
+   "type": "encrier",
+   "x": 26,
+   "y": 25
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 25
+  }
+ ],
+ "decors": {
+  "arbre-encre": {
+   "bloque": 1
+  },
+  "buisson": {
+   "bloque": 1
+  },
+  "champignons": {},
+  "encrier": {
+   "bloque": 1
+  },
+  "feuille-dessin": {},
+  "hautes-herbes-foret": {
+   "herbe": 1
+  },
+  "lampadaire-pinceau": {
+   "bloque": 1,
+   "lumiere": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "tour-croquis",
+   "x": 14,
+   "y": 3
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Calligraphe Plumbago",
+   "x": 6,
+   "y": 16,
+   "id": 1,
+   "texte": [
+    "Une goutte d'encre, un combat. Une phrase complète."
+   ],
+   "dresseur": true,
+   "equipe": "corbouille:34:encre, fantochat:34:encre",
+   "argent": 1100,
+   "vaincu": [
+    "Point final."
+   ],
+   "vue": 2,
+   "regard": "x+"
+  },
+  {
+   "nom": "Poétesse Indigo",
+   "x": 20,
+   "y": 6,
+   "id": 2,
+   "texte": [
+    "« Forêt d'encre, forêt sombre... » Tu connais la suite ? Non ? En garde !"
+   ],
+   "dresseur": true,
+   "equipe": "hiboulune:35:encre, marionnuit:35:encre, spectrou:35",
+   "argent": 1100,
+   "vaincu": [
+    "« ... où même les ombres font de l'ombre. » Voilà la suite."
+   ],
+   "vue": 2,
+   "regard": "x-"
+  },
+  {
+   "nom": "Gommard",
+   "x": 15,
+   "y": 22,
+   "id": 3,
+   "texte": [
+    "[gene] Moi, je garde la forêt. Mais discrètement.|Gribouille est là-haut, dans la tour. Sois gentil avec lui, hein ?"
+   ],
+   "si": "badge-palette & !quete:les-couleurs-envolees:finie"
+  },
+  {
+   "nom": "coffre",
+   "x": 25,
+   "y": 17,
+   "id": 4,
+   "texte": [],
+   "coffre": true,
+   "donne": "hyper-bulle:2"
+  },
+  {
+   "nom": "coffre",
+   "x": 3,
+   "y": 9,
+   "id": 5,
+   "texte": [],
+   "coffre": true,
+   "donne": "bonbon-dore:2"
+  },
+  {
+   "nom": "source",
+   "x": 9,
+   "y": 21,
+   "id": 6,
+   "texte": [
+    "Une source d'encre claire. On y voit les étoiles, même en plein jour.",
+    "Tes Animones trempent une patte : les voilà en pleine forme !"
+   ],
+   "source": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 13,
+   "y": 25,
+   "carte": "bourg-pastel",
+   "vx": 17,
+   "vy": 1
+  },
+  {
+   "x": 14,
+   "y": 25,
+   "carte": "bourg-pastel",
+   "vx": 17,
+   "vy": 1
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "carte": "tour-du-croquis",
+   "vx": 6,
+   "vy": 13,
+   "si": "quete:les-couleurs-envolees | quete:les-couleurs-envolees:finie",
+   "refus": "Une tour de papier se dresse derrière les arbres, mais la porte n'est qu'un dessin...|Quelqu'un à Bourg-Pastel sait peut-être comment l'ouvrir."
+  }
+ ],
+ "ambiance": "foret",
+ "taux": 13,
+ "rencontres": [
+  {
+   "animone": "hiboulune",
+   "min": 32,
+   "max": 35,
+   "poids": 24
+  },
+  {
+   "animone": "araignette",
+   "min": 32,
+   "max": 35,
+   "poids": 22
+  },
+  {
+   "animone": "fantochat",
+   "min": 32,
+   "max": 35,
+   "poids": 20
+  },
+  {
+   "animone": "corbouille",
+   "min": 32,
+   "max": 35,
+   "poids": 18
+  },
+  {
+   "animone": "marionnuit",
+   "min": 34,
+   "max": 36,
+   "poids": 6,
+   "moment": "rare"
+  },
+  {
+   "animone": "spectrou",
+   "min": 32,
+   "max": 35,
+   "poids": 16,
+   "moment": "nuit"
+  }
+ ],
+ "region": 4,
+ "depart": [
+  14,
+  23
+ ],
+ "meteo": "brume:50, pluie:20, beau:30",
+ "promeneurs": [
+  "hiboulune",
+  "fantochat",
+  "corbouille"
+ ],
+ "variantes": {
+  "chance": 45,
+  "liste": [
+   {
+    "id": "encre",
+    "poids": 40
+   },
+   {
+    "id": "croquis",
+    "poids": 20,
+    "si": "!quete:les-couleurs-envolees:finie"
+   },
+   {
+    "id": "arcenciel",
+    "poids": 3
+   },
+   {
+    "id": "pastel",
+    "poids": 24,
+    "si": "quete:les-couleurs-envolees:finie"
+   }
+  ]
+ }
+}

@@ -240,7 +240,7 @@ static void villageCarte(void) {
 static int maisonCondition(const char *si);      /* maison_plus.h : chez un voisin, ses agrandissements à lui */
 static int voisinArroser(int terrain, const char *ou);      /* maison_plus.h */
 static int villagePassage(Passage *ps) {
-    if (ps->si[0] && !maisonCondition(ps->si)) { M.nlignes = 0; M.ligne = 0; dire("Il n'y a rien par ici... pour l'instant."); return 1; }
+    if (ps->si[0] && !maisonCondition(ps->si)) { M.nlignes = 0; M.ligne = 0; dire(ps->refus[0] ? ps->refus : "Il n'y a rien par ici... pour l'instant."); return 1; }
     if (!strcmp(ps->carte, QUARTIER) && !C.maison && strcmp(C.id, "serre-du-village") && !EN_LIGNE) {
         M.nlignes = 0; M.ligne = 0;
         dire("Le portail du Village des Joueurs ne s'ouvre qu'en ligne : le village vit sur le NAS de la maison.");
