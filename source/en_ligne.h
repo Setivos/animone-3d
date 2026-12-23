@@ -8,7 +8,9 @@
 
 #define EL_MAX 8          /* autres joueurs vus sur la carte */
 #define EL_TOUS 24        /* lignes de « Qui joue ? » */
-typedef struct { char id[12], nom[20], suit[32], titre[40], look[600]; float x, z, angle; int marche, brillant, monture, tc, geste; char va[24]; } ElRecu;   /* look : son apparence (apparence.h) */
+typedef struct { char id[12], nom[20], suit[32], titre[40], look[600]; float x, z, angle; int marche, brillant, monture, tc, geste; char va[24], selle[24]; } ElRecu;   /* look : son apparence (apparence.h) ; monture : 1 à dos d'Animone, 2 sur l'eau, 3 dans la barque */
+static int transportsAutre(int i, PersoM *pm);      /* un autre joueur que quelque chose porte (transports.h) */
+static int transportsPaysage(void);
 typedef struct {
     ElRecu r; float x, z, angle, marcheT, vu; int ok, gesteVu;
     V3 suiv; float suivAngle; Lecteur lect;
@@ -122,7 +124,7 @@ static int elFil(void *u) {
                     snprintf(e->id, sizeof e->id, "%s", jstr(o, "id", "")); snprintf(e->nom, sizeof e->nom, "%s", jstr(o, "nom", "?"));
                     snprintf(e->suit, sizeof e->suit, "%s", jstr(o, "suit", ""));
                     e->x = (float)jnum(o, "x", 0); e->z = (float)jnum(o, "z", 0); e->angle = (float)jnum(o, "angle", 0);
-                    e->marche = (int)jnum(o, "marche", 0); e->geste = (int)jnum(o, "geste", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->va, sizeof e->va, "%s", jstr(o, "va", "")); snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); snprintf(e->look, sizeof e->look, "%s", jstr(o, "look", "")); e->monture = (int)jnum(o, "monture", 0);
+                    e->marche = (int)jnum(o, "marche", 0); e->geste = (int)jnum(o, "geste", 0); e->brillant = (int)jnum(o, "brillant", 0); e->tc = (int)jnum(o, "tc", 0) & 0xffffff; snprintf(e->va, sizeof e->va, "%s", jstr(o, "va", "")); snprintf(e->titre, sizeof e->titre, "%s", jstr(o, "titre", "")); snprintf(e->look, sizeof e->look, "%s", jstr(o, "look", "")); e->monture = (int)jnum(o, "monture", 0); snprintf(e->selle, sizeof e->selle, "%s", jstr(o, "selle", ""));
                 }
                 cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "tous")) if (EL.ntous < EL_TOUS) {
                     snprintf(EL.tous[EL.ntous][0], 44, "%s", jstr(o, "nom", "?")); snprintf(EL.tous[EL.ntous][1], 44, "%s", jstr(o, "lieu", ""));
@@ -201,7 +203,10 @@ static void enligneMaj(float dt) {
         if (JOUEUR.geste > 0 && M.vitesse < .1f) cJSON_AddNumberToObject(j, "geste", JOUEUR.geste);      /* le geste en cours (gestes.h) : les autres le voient */
         if (P.titre[0]) cJSON_AddStringToObject(j, "titre", P.titre);         /* le titre porté (progression.h) */
         { Look r; char lk[600]; lookResolu(&P.look, &r); lookTexte(&r, lk, sizeof lk); cJSON_AddStringToObject(j, "look", lk); }   /* mon apparence (apparence.h) */
-        if (P.n && !M.monture && !M.surf) { cJSON_AddStringToObject(j, "suit", ESP[P.equipe[t].esp].id); if (P.equipe[t].brillant) cJSON_AddNumberToObject(j, "brillant", 1);
+        if (M.surf || M.monture) cJSON_AddNumberToObject(j, "monture", P.barque.dedans ? 3 : M.surf ? 2 : 1);
+        if (M.monture && P.selle[0]) cJSON_AddStringToObject(j, "selle", P.selle);
+        if ((M.monture || (M.surf && !P.barque.dedans)) && M.montureQui >= 0 && M.montureQui < P.n) t = M.montureQui;      /* celui qui le porte */
+        if (P.n) { cJSON_AddStringToObject(j, "suit", ESP[P.equipe[t].esp].id); if (P.equipe[t].brillant) cJSON_AddNumberToObject(j, "brillant", 1);
             if (P.equipe[t].teinte) cJSON_AddNumberToObject(j, "tc", P.equipe[t].teinte);
             if (varianteDeNum(P.equipe[t].variante)) cJSON_AddStringToObject(j, "va", varianteDeNum(P.equipe[t].variante)->id); }
         char *s = cJSON_PrintUnformatted(j); cJSON_Delete(j);
@@ -237,7 +242,7 @@ static void enligneMaj(float dt) {
         if (l > 1.1f) { a->suiv.x += v.x / l * (l - 1.1f); a->suiv.z += v.z / l * (l - 1.1f); a->suivAngle = atan2f(v.x, v.z); }
         int e = espIdx(a->r.suit);
         if (e >= 0) {
-            const char *an = l > 1.15f ? "marche" : "attente";
+            const char *an = a->r.monture == 3 ? "attente" : (a->r.monture ? a->r.marche : l > 1.15f) ? "marche" : "attente";
             lecteurJouer(&a->lect, &espece(e)->modele, an);
             lecteurAvancer(&a->lect, dt);
         }
@@ -247,7 +252,7 @@ static unsigned elHash(const char *s) { unsigned h = 2166136261u; while (*s) h =
 /* le personnage d'un joueur en ligne : à lui seul (deux joueurs habillés pareil ne font pas les mêmes gestes) */
 static PersoM *joueurEnLigne(const ElRecu *r) { char k[620]; if (!r->look[0]) return NULL; snprintf(k, sizeof k, "%s|%s", r->id, r->look); return apMaillageDe(k); }
 static void enligneDessiner3D(void) {
-    if (!EN_LIGNE) return;
+    if (!EN_LIGNE || transportsPaysage()) return;
     if (!EL.corpsFaits) {          /* six tenues : chaque joueur a la sienne (selon son nom) */
         static const char *ch[6] = {"#2b1d14", "#d8a24a", "#8a3b1c", "#1d1d2b", "#c96a3c", "#5a3a2a"}, *ha[6] = {"#3c6fb0", "#b04a6a", "#6a4ab0", "#c08a2c", "#2c9a8a", "#8a2c2c"};
         for (int i = 0; i < 6; i++) EL.corps[i] = construirePerso(couleurHex(ch[i]), couleurHex(ha[i]));
@@ -255,6 +260,7 @@ static void enligneDessiner3D(void) {
     }
     for (int i = 0; i < EL.nautres; i++) {
         ElAutre *a = &EL.autres[i];
+        if (a->r.monture && transportsAutre(i, joueurEnLigne(&a->r))) continue;
         { PersoM *pm; V3 ap = v3(a->x, hauteurSol(a->x, a->z), a->z); float am = a->r.marche ? a->marcheT : 0;
           if ((pm = joueurEnLigne(&a->r))) {      /* avec son apparence (apparence.h), et son geste */
               int g = a->r.marche || a->r.geste < 0 || a->r.geste >= GE_NB ? 0 : a->r.geste; if (g != a->gesteVu) { persoGeste(pm, g, 0); a->gesteVu = g; }
@@ -268,10 +274,10 @@ static void enligneDessiner3D(void) {
     }
 }
 static void enligneDessiner2D(void) {
-    if (!EN_LIGNE) return;
+    if (!EN_LIGNE || transportsPaysage()) return;
     for (int i = 0; i < EL.nautres; i++) {          /* le nom au-dessus de la tête */
         ElAutre *a = &EL.autres[i]; float x, y;
-        if (!versEcran(v3(a->x, hauteurSol(a->x, a->z) + 1.55f, a->z), &x, &y)) continue;
+        if (!versEcran(v3(a->x, hauteurSol(a->x, a->z) + (a->r.monture == 1 || a->r.monture == 2 ? 2.2f : 1.55f), a->z), &x, &y)) continue;
         float w = largeurTexte(a->r.nom, 19 * ECH) + 22 * ECH;
         rectR(x - w / 2, y - 30 * ECH, w, 28 * ECH, 14 * ECH, C4(0x2a2438, .8f));
         texteC(a->r.nom, x, y - 27 * ECH, 19 * ECH, C4(0xffffff, 1));

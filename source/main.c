@@ -16,6 +16,7 @@
 #include "audio.h"         /* les musiques et bruitages d'Animone 2D (synthétiseur, fichiers de l'atelier) */
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "variantes.h"     /* les variantes rares : couleurs et accessoires */
+#include "transports_donnees.h" /* les réglages des transports : montures, selles */
 #include "jeu.h"
 #include "icones.h"        /* les icônes des objets et des menus, ce qu'on vient de recevoir */
 #include "carte.h"
@@ -72,6 +73,7 @@
 #include "maison_plus.h"   /* ma maison : travaux, ensembles de meubles, note de déco, livre d'or, arroser chez un voisin */
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "jeux3d.h"        /* la Place des Jeux : course, pêche, cuisine rapide, cache-cache, danse ; les tickets et leur échoppe */
+#include "transports.h"    /* à dos d'Animone (selles, galop), la barque des lacs, le petit train entre les villages */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "sauvages.h"      /* les Animones sauvages qu'on voit sur les cartes : habitat, fuite, combat au contact */

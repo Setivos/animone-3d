@@ -911,6 +911,15 @@
    "couleur": "#c8e8ff",
    "region": 3,
    "info": "Une grotte de glace si lisse qu'on y glisse sans pouvoir s'arrêter. Blizzarion y dort, tout au fond."
+  },
+  {
+   "carte": "grand-lac",
+   "x": 695,
+   "y": -300,
+   "icone": "lac",
+   "couleur": "#cfeaff",
+   "region": 1,
+   "info": "Un grand lac et ses îlots. On y vient en petit train, on s'y promène en barque."
   }
  ],
  "voyageType": "brise",

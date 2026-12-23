@@ -104,6 +104,7 @@ static void menuRemettre(void);
 static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; menuRemettre(); }
 static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
 #define TENUES_LIGNE "tenues-saison"      /* la ligne « Tenues de… » d'une boutique (tenues.h) */
+static int transportsLignes(void); static void transportsPageMaj(int retour); static void transportsPageDessiner(void); static void montureOuvrir(void);      /* transports.h */
 static int fermeLignes(void); static void fermePageMaj(int retour); static void fermePageDessiner(void);      /* ferme.h */
 static void tenuesBoutique(Habitant *h); static const char *tenuesTitre(void); static void tenuesOuvrir(void); static int tenuesLignes(void); static void tenuesPageMaj(int retour); static void tenuesPageDessiner(void);
 static void boutiqueOuvrir(Habitant *h) { histoireCharger(); btqFermer(); boutiqueEnPlus(h); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
@@ -144,8 +145,8 @@ static int menuListe(int *l) {
 }
 static int menuIdx(int quoi) { int l[24], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux", "Aventures", "Compétences", "Badges", "Collections", "Succès", "Album photo", "Mon apparence", "Recettes"};
-    return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monture", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux", "Aventures", "Compétences", "Badges", "Collections", "Succès", "Album photo", "Mon apparence", "Recettes"};
+    return N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
 static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Herbe et feuillages", "Détails de la nature", "Brouillard au loin", "Cartes du Duel en 3D", "Retour"};
@@ -226,6 +227,7 @@ static int pageLignes(void) {
     case PG_APPARENCE: return grLignes();
     case PG_TENUES: return tenuesLignes();
     case PG_FERME: return fermeLignes();
+    case PG_TRANSPORT: return transportsLignes();
     case PG_APERCU: return apercuNbAnims();
     case PG_FLUIDITE: return fluiditeLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
@@ -281,7 +283,7 @@ static void menuChoisir(int quoi) {
     case MN_VIE: pageOuvrir(PG_VIE); break;
     case MN_CARTES: MN.page = PG_AUCUNE; duelOuvrir(SUB_MENU_); break;      /* le Duel d'Animones (duel.h) */
     case MN_DECORER: MN.page = PG_AUCUNE; decorOuvrir(); break;
-    case MN_MONTURE: MN.page = PG_AUCUNE; montureBascule(); break;
+    case MN_MONTURE: montureOuvrir(); break;      /* qui nous porte, les selles (transports.h) */
     case MN_QUIJOUE: pageOuvrir(PG_QUIJOUE); break;
     case MN_DUO: duoOuvrir(); break;
     case MN_OPTIONS: pageOuvrir(PG_OPTIONS); break;
@@ -454,6 +456,7 @@ static void menusMaj(float dt) {
     case PG_APPARENCE: grPageMaj(retour); return;
     case PG_TENUES: tenuesPageMaj(retour); return;
     case PG_FERME: fermePageMaj(retour); return;
+    case PG_TRANSPORT: transportsPageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -574,6 +577,7 @@ static void menusDessiner(void) {
     case PG_APPARENCE: grPageDessiner(); break;
     case PG_TENUES: tenuesPageDessiner(); break;
     case PG_FERME: fermePageDessiner(); break;
+    case PG_TRANSPORT: transportsPageDessiner(); break;
     case PG_APERCU: apercuPageDessiner(); break;
     case PG_FLUIDITE: fluiditeDessiner(); break;
     case PG_VOYAGE: {

@@ -14,7 +14,7 @@ static void tacAjouter(BoutonT *b, int *n, const char *nom, int quoi, Col c) {
     if (*n >= TAC_MAX) return;
     BoutonT *t = &b[(*n)++]; snprintf(t->nom, sizeof t->nom, "%s", nom); t->quoi = quoi; t->rang = 0; t->c = c;
 }
-static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_TENUES || MN.page == PG_FERME || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER || MN.page == PG_MAISON || MN.page == PG_FLUIDITE; }
+static int tacBoutonSeul(void) { return MN.page == PG_BOUTIQUE || MN.page == PG_TENUES || MN.page == PG_FERME || MN.page == PG_TRANSPORT || MN.page == PG_MARCHE || MN.page == PG_RESERVE || MN.page == PG_RELACHER || MN.page == PG_CADEAU || MN.page == PG_CONFIER || MN.page == PG_MAISON || MN.page == PG_FLUIDITE; }
 
 /* les boutons de la page, à leur place */
 static int tacBoutons(BoutonT *b) {
@@ -71,6 +71,7 @@ static int tacBoutons(BoutonT *b) {
         if (V.carnet) { TB("<", PB_G, GRIS); TB(">", PB_D, GRIS); break; }
         if (s < nl) TB(V.liste[s] == MEL ? "Essayer" : REC[V.liste[s]].outil ? "Améliorer" : V.lieu ? "Fabriquer" : "Cuisiner", PB_A, MINT);
         break;
+    case PG_TRANSPORT: if (transportsBouton()) TB(transportsBouton(), PB_A, MINT); break;
     case PG_COMMANDES: if (cmdPrete(s)) TB("Livrer", PB_A, MINT); break;
     case PG_COLLEC: { int tot = 0, vus = s < NCCAT ? collCatCompte(s, &tot) : 0;
         if (tot && vus >= tot && !collFinie(CCAT[s].id)) TB("La récompense !", PB_A, MINT); break; }

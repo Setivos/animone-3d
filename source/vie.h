@@ -717,7 +717,8 @@ static void maisonPlusCarte(void); static int maisonPlusLignes(void); static int
 static void maisonCarte(void); static int maisonMaj(float dt); static void maisonDessiner3D(void); static void maisonDessiner2D(void);   /* maison.h */
 static void maisonSauver(cJSON *j); static void maisonCharger(cJSON *j);
 static void compagnonCarte(void);   /* compagnon.h */
-static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonPlusCarte(); maisonCarte(); compagnonCarte(); recolteCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
+static void transportsArrivee(void); static void transportsSauver(cJSON *j); static void transportsCharger(cJSON *j);   /* transports.h */
+static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonPlusCarte(); maisonCarte(); compagnonCarte(); transportsArrivee(); recolteCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
 static int vieMaj(float dt) {
     if (V.mineT > 0) V.mineT -= dt;
     villageMaj(dt);
@@ -1077,7 +1078,7 @@ static void vieSauver(cJSON *j) {
     if (P.nboosters) { cJSON *a = cJSON_AddArrayToObject(j, "boostersDuel"); for (int i = 0; i < P.nboosters; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "ext", P.boosters[i].ext);
         cJSON_AddNumberToObject(o, "sorte", P.boosters[i].sorte); cJSON_AddNumberToObject(o, "type", P.boosters[i].type); cJSON_AddNumberToObject(o, "n", P.boosters[i].n); cJSON_AddItemToArray(a, o); } }
     if (P.dfJour[0]) { cJSON *o = cJSON_AddObjectToObject(j, "defisDuel"); cJSON_AddStringToObject(o, "jour", P.dfJour); cJSON_AddNumberToObject(o, "pris", P.dfPris); cJSON_AddItemToObject(o, "prog", cJSON_CreateIntArray(P.dfProg, 8)); }
-    craftSauver(j); villageSauver(j); maisonSauver(j); succesSauver(j);
+    craftSauver(j); transportsSauver(j); villageSauver(j); maisonSauver(j); succesSauver(j);
 }
 static void vieCharger(cJSON *j) {
     cJSON *o, *x;
@@ -1122,7 +1123,7 @@ static void vieCharger(cJSON *j) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "deckDuel")) if (cJSON_IsString(o) && P.ndeck < 40) snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", o->valuestring);
     { int dk = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decksDuel")) if (dk < 10) { snprintf(P.dkNom[dk], sizeof P.dkNom[0], "%s", jstr(o, "nom", ""));
           snprintf(P.dkCartes[dk], sizeof P.dkCartes[0], "%s", jstr(o, "cartes", "")); dk++; } }
-    craftCharger(j); villageChargerPartie(j); maisonCharger(j); succesChargerPartie(j);
+    craftCharger(j); transportsCharger(j); villageChargerPartie(j); maisonCharger(j); succesChargerPartie(j);
 }
 
 /* ---------------------------------------------------------------- dessin dans le monde */

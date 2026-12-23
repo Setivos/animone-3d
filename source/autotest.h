@@ -351,7 +351,11 @@ static int autotestEnLigne(float dt) {
                 SDL_Log("[test] Lina : %d images, distance %.1f, %s", ATL.k, hypotf(a->x - M.x, a->z - M.z), a->r.nom); verifier(0, "Lina vient à côté de nous"); atlSuite(); }
         } else if (atlAttendu(10000)) { verifier(0, "on voit Lina sur la carte"); atlSuite(); }
         break;
-    case 10: M.nlignes = 0; menuOuvrir(); MN.sel = menuIdx(MN_QUIJOUE); verifier(menuIdx(MN_QUIJOUE) > 0, "« Qui joue ? » est dans le menu"); IN.a = 1; atlSuite(); break;
+    case 10: { static int mt; ElAutre *li = atlAutre("Lina");      /* à dos d'Animone, vu par les autres (transports.h) : on monte, Lina aussi */
+        if (!mt) { mt = 1; AT.t = 0; snprintf(P.selle, sizeof P.selle, "fraise"); M.monture = 1; M.montureQui = 0; M.montLect = lecteurNeuf(); break; }
+        if (mt == 1) { M.nlignes = 0; if (li && li->r.monture == 1) { mt = 2; AT.t = 0; verifier(!strcmp(li->r.selle, "nuage") && !strcmp(li->r.suit, "pyrenard"), "Lina nous voit monter, et on la voit à dos d'Animone avec sa selle"); } else if (atlAttendu(20000)) { mt = 3; verifier(0, "on voit Lina à dos d'Animone"); } break; }
+        if (mt == 2) { if (AT.t < .6f) break; capture("72c-enligne-monture"); mt = 3; break; }
+        P.selle[0] = 0; M.monture = 0; M.nlignes = 0; menuOuvrir(); MN.sel = menuIdx(MN_QUIJOUE); verifier(menuIdx(MN_QUIJOUE) > 0, "« Qui joue ? » est dans le menu"); IN.a = 1; atlSuite(); break; }
     case 11: verifier(MN.page == PG_QUIJOUE && EL.vNtous >= 1 && !strcmp(EL.vTous[0][0], "Lina"), "« Qui joue ? » : Lina et son lieu"); capture("73-qui-joue"); atlSuite(); break;
     case 12: MN.page = PG_AUCUNE; P.argent = 4321; P.x = M.x; P.z = M.z; sauvegarder(); atlSuite(); break;
     case 13: { int vide; SDL_LockMutex(EL.mx); vide = !EL.aSauver; SDL_UnlockMutex(EL.mx);
@@ -773,7 +777,9 @@ static int autotestTactile(float dt) {
         else if (AT.t > .3f) { verifier(!sacCompte("salade"), "au doigt : « Tout vendre » au stand de la ferme"); atlSuite(); } break;
     case 113: if (!ATL.k) { ATL.k = 1; AT.t = 0; sacAjouter("salade", 1); P.ferme.concLeg = 0; fermeOuvrir(FP_CONCOURS); attBouton(PB_A); }
         else if (AT.t > .3f) { verifier(MN.page == PG_FERME && FM.mode == FP_LEGUME, "au doigt : « Participer » au concours"); MN.page = PG_AUCUNE; atlSuite(); } break;
-    case 114: ATL.phase = 120; AT.t = 0; break;
+    case 114: if (!ATL.k) { ATL.k = 1; AT.t = 0; M.monture = 0; P.equipe[0] = nouveauMon(espIdx("pyrenard"), 30); montureOuvrir(); attBouton(PB_A); }      /* les transports (transports.h) */
+        else if (AT.t > .3f) { verifier(M.monture && MN.page != PG_TRANSPORT, "au doigt : « Monter » sur son Animone"); M.monture = 0; atlSuite(); } break;
+    case 115: ATL.phase = 120; AT.t = 0; break;
     /* la salle d'arcade (arcade.h) : le menu, les boutons des gelées, la pince */
     case 120: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.etat = MJE_MENU; mjToile(); int g = mjIdx("gelees"); attTap(vx(amX(g) + 70), vy(amY(g) + 70)); }
         else if (AT.t > .25f) { verifier(MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "gelees"), "au doigt : toucher un jeu d'arcade le choisit"); capture("105s-tactile-menu"); atlSuite(); } break;
@@ -957,6 +963,7 @@ static void autotestCraft(void) {
 #undef CR_FIN
 }
 #include "autotest_arcade.h"
+#include "autotest_transports.h"
 static int autotestMaj(float dt) {
     AT.t += dt;
     IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
@@ -1774,6 +1781,8 @@ static int autotestMaj(float dt) {
             verifier(vu, "« Monter » dans le menu (un Animone qui porte)");
             MN.sel = menuIdx(MN_MONTURE); IN.a = 1; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .2f) {
+            if (MN.page) { verifier(MN.page == PG_TRANSPORT, "la page « Monture » du menu"); IN.a = 1; ATH.phase = 61; AT.t = 0; break; } }
+        if (ATH.phase == 61 && AT.t > .2f) {
             verifier(M.monture && !MN.page, "monter sur son dos"); AT.x0 = M.x; AT.z0 = M.z; M.pasSansRencontre = 60; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) { IN.my = -1; if (AT.t > .8f) { float d = sqrtf((M.x - AT.x0) * (M.x - AT.x0) + (M.z - AT.z0) * (M.z - AT.z0));
             SDL_Log("[test] à dos d'Animone : %.1f m en 0,8 s", d); M.camAngle = M.angle + PI + .8f; ATH.phase = 3; AT.t = 0; } break; }
@@ -3704,7 +3713,7 @@ static int autotestMaj(float dt) {
         break; }
     case 101: autotestIcones(); break;
     case 102: return autotestDuelCartes(dt);      /* le Duel d'Animones, idées 7 à 15 (steve, 2026-12-23) */
-    case 103: suivante(); break;      /* (gardées pour les autres chantiers) */
+    case 103: autotestTransports(); break;      /* à dos d'Animone, la barque, le petit train (idée 7 de steve, 2026-12-23) */
     case 104:  /* la Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23) : une partie de chaque jeu, les tickets, l'échoppe (jeux3d_essai.h) */
         if (jeux3dEssai()) suivante();
         break;

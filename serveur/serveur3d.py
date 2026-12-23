@@ -278,6 +278,7 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/icones3d.json': (None, None),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
                  'contenu/duel.json': ('extensions', 'id'), 'contenu/duel3d.json': (None, None),
+                 'contenu/transports.json': (None, None),
                  'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
                  'contenu/cartes/boutique.json': ('habitants', 'nom'),
@@ -2500,6 +2501,41 @@ def contenu_verifier():
                 souci(1, "%s, recette « %s » : l'ingrédient « %s » n'existe pas." % (n0, r.get('nom'), i), 'jeux3d')
     if jx and len((_jx('course').get('circuit') or {}).get('points') or []) < 4:
         souci(1, "%s : le circuit a besoin d'au moins 4 points." % n0, 'jeux3d')
+    tr = _lj('transports.json', {}) or {}; n0 = 'Transports'                    # monture, barque, petit train (transports.h)
+    def _tr(k):
+        return tr.get(k) if isinstance(tr.get(k), dict) else {}
+    mo, ba, tn, ac = _tr('monture'), _tr('barque'), _tr('train'), _tr('acces')
+    for e in (mo.get('aussi') or []) + (mo.get('jamais') or []) + [x.get('animone') for x in mo.get('reglages') or []]:
+        if e not in especes:
+            souci(1, "%s, monture : l'Animone « %s » n'existe pas." % (n0, e), 'transports')
+    for x in mo.get('selles') or []:
+        if x.get('modele') not in decors:
+            souci(1, "%s, selle « %s » : son modèle « %s » n'est pas dans Modèles 3D → Décors." % (n0, x.get('nom'), x.get('modele')), 'transports')
+    lignes = {x.get('id'): x for x in tn.get('lignes') or []}
+    for x in lignes.values():
+        if x.get('paysage') not in cartes:
+            souci(1, "%s, ligne « %s » : la carte du trajet « %s » n'existe pas." % (n0, x.get('nom'), x.get('paysage')), 'transports')
+    for x in tn.get('gares') or []:
+        c = _lj('cartes/%s.json' % x.get('carte'), None) if x.get('carte') in cartes else None
+        if not c:
+            souci(1, "%s : la carte « %s » d'une gare n'existe pas." % (n0, x.get('carte')), 'transports'); continue
+        if x.get('ligne') not in lignes:
+            souci(1, "%s, gare de %s : la ligne « %s » n'existe pas." % (n0, c.get('nom'), x.get('ligne')), 'transports')
+        larg = max(6, min(12, int(x.get('largeur') or 7))); x0 = max(1, min(int(c.get('largeur') or 0) - 1 - larg, int(x.get('x') or 0)))
+        if [q for q in c.get('passages') or [] if q.get('y') == 0 and x0 <= q.get('x', -1) < x0 + larg]:
+            souci(1, "%s, gare de %s : un passage est sur le quai, la gare n'apparaîtra pas." % (n0, c.get('nom')), 'transports')
+        elif [q for q in c.get('maisons') or [] if q.get('y', 9) <= 1 and x0 <= q.get('x', -9) + 1 and q.get('x', -9) - 1 < x0 + larg]:
+            souci(1, "%s, gare de %s : une maison est sur le quai." % (n0, c.get('nom')), 'transports')
+    for x in ba.get('lieux') or []:
+        c = _lj('cartes/%s.json' % x.get('carte'), None) if x.get('carte') in cartes else None
+        sol = (c or {}).get('sol') or []; bx, by = int(x.get('x') or 0), int(x.get('y') or 0)
+        if not c:
+            souci(1, "%s, barque : la carte « %s » n'existe pas." % (n0, x.get('carte')), 'transports')
+        elif not (0 <= by < len(sol) and 0 <= bx < len(sol[by]) and sol[by][bx] == '~'):
+            souci(1, "%s, barque de %s : elle n'est pas dans l'eau." % (n0, c.get('nom')), 'transports')
+    for k in ('carte', 'vers'):
+        if ac and ac.get(k) not in cartes:
+            souci(1, "%s, le sentier du Grand Lac : la carte « %s » n'existe pas." % (n0, ac.get(k)), 'transports')
     return sorted(s, key=lambda x: -x['grave'])
 
 
@@ -2904,7 +2940,7 @@ def jeu_api(quoi, d):
             moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:40],
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
                    'marche': int(bool(d.get('marche'))), 'geste': int(_nombre(d.get('geste'), 0, 63)), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)), 'va': re.sub(r'[^a-z0-9-]', '', str(d.get('va', '')))[:23],
-                   'monture': int(_nombre(d.get('monture'), 0, 2)), 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39],
+                   'monture': int(_nombre(d.get('monture'), 0, 3)), 'selle': re.sub(r'[^a-z0-9-]', '', str(d.get('selle', '')))[:23], 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39],
                    'look': re.sub(r'[^a-z0-9:,#-]', '', str(d.get('look', '')))[:600]}     # l'apparence du héros (source/apparence.h)
             ancienne = (_presence.get(pid) or {}).get('carte', '')
             if ancienne and ancienne != moi['carte']:
@@ -2914,7 +2950,7 @@ def jeu_api(quoi, d):
                     journal('fantôme : %r' % e)
             _presence[pid] = moi
             autres = [v for k, v in _presence.items() if k != pid]
-            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'geste', 'suit', 'brillant', 'monture', 'tc', 'va', 'titre', 'look')}
+            ici = [{k: v[k] for k in ('id', 'nom', 'x', 'z', 'angle', 'marche', 'geste', 'suit', 'brillant', 'monture', 'selle', 'tc', 'va', 'titre', 'look')}
                    for v in autres if v['carte'] == moi['carte']]
             mreg = multi_reglages()
             tous = [{'id': v['id'], 'nom': v['nom'], 'lieu': v['lieu'] or v['carte'], 'ici': int(v['carte'] == moi['carte']),
@@ -3726,7 +3762,7 @@ def multi_rejoignable(a, reg=None):
     """Peut-on rejoindre ce joueur là où il est ?"""
     reg = reg or multi_reglages()
     c = a.get('carte') or ''
-    return bool(reg['rejoindre'] and c and c not in MULTI_CARTES_JAMAIS and not c.startswith('tour-etage-')
+    return bool(reg['rejoindre'] and c and c not in MULTI_CARTES_JAMAIS and not c.startswith(('tour-etage-', 'trajet-'))
                 and c not in reg['rj_interdites'] and a['id'] not in reg['rj_refus'])
 
 

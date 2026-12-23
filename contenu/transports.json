@@ -1,0 +1,293 @@
+{
+ "_aide": "Les transports (atelier → Transports) : monture (qui peut porter le héros, le galop, les selles), barque (embarcadères), train (lignes, gares). Lu par source/transports_donnees.h et source/transports.h. Modèles : Modèles 3D → Décors (barque, train-…, gare-…, selle-…).",
+ "monture": {
+  "actif": true,
+  "evolues": true,
+  "familles": [
+   "quadrupede",
+   "dragon",
+   "griffon",
+   "oiseau",
+   "roulant"
+  ],
+  "aussi": [],
+  "jamais": [
+   "pingoustar",
+   "mecanorus"
+  ],
+  "dosMini": 0.16,
+  "vitesse": 1,
+  "galop": {
+   "actif": true,
+   "vitesse": 1.35,
+   "elan": 4,
+   "repos": 3
+  },
+  "reglages": [
+   {
+    "animone": "tortarbre",
+    "taille": 1,
+    "haut": -0.62,
+    "avant": 0.16
+   },
+   {
+    "animone": "pistonaur",
+    "taille": 0.8,
+    "haut": -0.12,
+    "avant": -0.1
+   }
+  ],
+  "selles": [
+   {
+    "id": "promenade",
+    "nom": "Selle de promenade",
+    "modele": "selle-promenade",
+    "prix": 0,
+    "texte": "Un plaid à carreaux et un bon coussin de cuir."
+   },
+   {
+    "id": "trefle",
+    "nom": "Selle Trèfle",
+    "modele": "selle-trefle",
+    "prix": 800,
+    "texte": "Brodée de petits trèfles porte-bonheur."
+   },
+   {
+    "id": "nuage",
+    "nom": "Selle Nuage",
+    "modele": "selle-nuage",
+    "prix": 1500,
+    "texte": "Moelleuse comme une sieste d'été."
+   },
+   {
+    "id": "fraise",
+    "nom": "Selle Fraise",
+    "modele": "selle-fraise",
+    "prix": 1500,
+    "texte": "Elle sent presque la confiture."
+   },
+   {
+    "id": "etoiles",
+    "nom": "Selle Nuit étoilée",
+    "modele": "selle-etoiles",
+    "prix": 2500,
+    "texte": "Ses étoiles brillent un peu dans le noir."
+   },
+   {
+    "id": "royale",
+    "nom": "Selle Royale",
+    "modele": "selle-royale",
+    "prix": 6000,
+    "texte": "Trois petites couronnes, pour les grandes balades."
+   }
+  ]
+ },
+ "barque": {
+  "actif": true,
+  "vitesse": 3.6,
+  "tourne": 1.9,
+  "glisse": 1.4,
+  "rencontres": false,
+  "lieux": [
+   {
+    "carte": "grand-lac",
+    "x": 26.6,
+    "y": 13.5,
+    "angle": 0,
+    "clocheX": 26,
+    "clocheY": 7
+   },
+   {
+    "carte": "lac-miroir",
+    "x": 5.8,
+    "y": 9.5,
+    "angle": 0,
+    "clocheX": 4,
+    "clocheY": 11
+   }
+  ]
+ },
+ "train": {
+  "actif": true,
+  "prix": 0,
+  "duree": 14,
+  "passages": 75,
+  "arret": 7,
+  "visites": true,
+  "lignes": [
+   {
+    "id": "vallee",
+    "nom": "Le P'tit Trèfle",
+    "paysage": "trajet-vallee",
+    "voie": {
+     "y": 13,
+     "ampleur": 1.7,
+     "pas": 0.085
+    }
+   },
+   {
+    "id": "brumefer",
+    "nom": "Le Tortillard des Brumes",
+    "paysage": "trajet-brumefer",
+    "voie": {
+     "y": 13,
+     "ampleur": 1.7,
+     "pas": 0.085
+    }
+   }
+  ],
+  "gares": [
+   {
+    "carte": "bourg-trefle",
+    "ligne": "vallee",
+    "x": 3,
+    "largeur": 7,
+    "chef": "Momo",
+    "habit": "#4a5a8a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "grand-lac",
+    "ligne": "vallee",
+    "x": 22,
+    "largeur": 7,
+    "chef": "Cloclo",
+    "habit": "#4a5a8a",
+    "si": "visite:lac-miroir",
+    "aide": "Passe d'abord au Lac Miroir",
+    "tenue": ""
+   },
+   {
+    "carte": "port-bleu",
+    "ligne": "vallee",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Marin",
+    "habit": "#4a5a8a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "moussebourg",
+    "ligne": "vallee",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Fougère",
+    "habit": "#4a5a8a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "village-sakura",
+    "ligne": "vallee",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Hana",
+    "habit": "#4a5a8a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "dunebourg",
+    "ligne": "vallee",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Sirocco",
+    "habit": "#4a5a8a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "village-des-neiges",
+    "ligne": "vallee",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Flocon",
+    "habit": "#4a5a8a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "port-rouille",
+    "ligne": "brumefer",
+    "x": 14,
+    "largeur": 7,
+    "chef": "Rivet",
+    "habit": "#6a4a3a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "bourg-lanterne",
+    "ligne": "brumefer",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Lumignon",
+    "habit": "#6a4a3a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "cite-engrenage",
+    "ligne": "brumefer",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Pignon",
+    "habit": "#6a4a3a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "fumebourg",
+    "ligne": "brumefer",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Suie",
+    "habit": "#6a4a3a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "voltaville",
+    "ligne": "brumefer",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Volt",
+    "habit": "#6a4a3a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   },
+   {
+    "carte": "hautebrume",
+    "ligne": "brumefer",
+    "x": 13,
+    "largeur": 7,
+    "chef": "Brume",
+    "habit": "#6a4a3a",
+    "si": "",
+    "aide": "",
+    "tenue": ""
+   }
+  ]
+ },
+ "acces": {
+  "carte": "lac-miroir",
+  "x": 4,
+  "y": 19,
+  "vers": "grand-lac",
+  "arriveeX": 46,
+  "arriveeY": 37
+ }
+}

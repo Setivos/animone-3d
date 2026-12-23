@@ -59,7 +59,7 @@ static void rondEau(V3 p, float t, float r) { if (t < 0 || t > 1) return; glEnab
     float k = r * (.2f + .8f * t); dessiner(&ROND_M, m4mul(m4trans(p), m4echelle(v3(k, 1, k))), 1, 1, 1, .75f * (1 - t)); glDepthMask(GL_TRUE); glDisable(GL_BLEND); }
 /* de l'eau juste devant, et des Animones « eau » sur cette carte ? */
 static int pecheOk(int *x, int *z) {
-    if (!P.n || premierDebout() < 0 || M.surf) return 0;
+    if (!P.n || premierDebout() < 0 || (M.surf && !barqueDans())) return 0;
     int ok = 0; for (int i = 0; i < C.nrenc; i++) if (C.renc[i].moment == RM_PECHE) ok = 1;
     if (!ok) return 0;
     for (float d = .8f; d <= 1.8f; d += .5f) {

@@ -933,5 +933,20 @@
   "id": "place-des-jeux",
   "nom": "Place des Jeux",
   "interieur": false
+ },
+ {
+  "id": "grand-lac",
+  "nom": "Grand Lac des Nénuphars",
+  "interieur": false
+ },
+ {
+  "id": "trajet-vallee",
+  "nom": "En train dans la Vallée",
+  "interieur": false
+ },
+ {
+  "id": "trajet-brumefer",
+  "nom": "En train dans Brumefer",
+  "interieur": false
  }
 ]
