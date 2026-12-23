@@ -28,7 +28,7 @@ static void clEnvoyerResultat(void) {
     else if ((int)jnum(r, "finie", 0)) snprintf(o, on, "La coupe est finie : ce duel ne compte plus.");
     else if ((int)jnum(r, "coupe", 0)) snprintf(o, on, "+%d point%s de coupe : %d en tout, place %d", (int)jnum(r, "delta", 0), jnum(r, "delta", 0) > 1 ? "s" : "", (int)jnum(r, "points", 0), (int)jnum(r, "place", 1));
     else { P.argent += px; DU.gainPieces = px; size_t l = (size_t)snprintf(o, on, "%s%d points : %d", jnum(r, "delta", 0) >= 0 ? "+" : "", (int)jnum(r, "delta", 0), (int)jnum(r, "points", 0));
-        if (px && l < on) l += (size_t)snprintf(o + l, on - l, ", +%d pièces", px); if (CL.monte && l < on) snprintf(o + l, on - l, ". Nouveau rang : %s !", jstr(r, "rang", "")); if (CL.monte) DSON(SN_DUEL_RARE, sfx_level()); }
+        if (px && l < on) l += (size_t)snprintf(o + l, on - l, ", +%d pièces", px); if (CL.monte && l < on) snprintf(o + l, on - l, ". Nouveau rang : %s !", jstr(r, "rang", "")); if (CL.monte) BRUIT("carte-rang", DSON(SN_DUEL_RARE, sfx_level())); }
     (void)g; cJSON_Delete(r);
 }
 /* duelTerminer : le duel classé ou de la coupe est fini */
@@ -154,7 +154,7 @@ static void boEchanger(int r) {
     if (r != 0 || boChoisi < 0 || boChoisi >= BO.n) return; AnnonceB *a = &BO.a[boChoisi]; char d[460] = "", b[520]; if (!a->mien) { if (!cdPossede(CD[a->veut].id)) return; boDonner(a->veut, d, sizeof d); }
     snprintf(b, sizeof b, ",\"annonce\":\"%s\"%s", a->id, d); cJSON *j = clAppel("bourse/prendre", b, 6); if (!j) { sfx_back(); toast(netErreur); bourseLire(); return; }
     if (!a->mien) boOter(a->veut); cJSON *k = cJSON_GetObjectItem(j, "carte"); int c = cdIdx(jstr(k, "id", "")); if (c >= 0) { cdAjouterB(CD[c].id, 1, (int)jnum(k, "b", 0)); cdVariantesRecevoir(CD[c].id, jstr(k, "v", "")); }
-    char t[120]; snprintf(t, sizeof t, a->mien ? "Tu reprends %s." : "Échange fait : %s est à toi !", CD[a->donne].nom); cJSON_Delete(j); toast(t); DSON(SN_DUEL_RARE, sfx_item()); duelClasseurVerif(); sauverTout(); bourseLire();
+    char t[120]; snprintf(t, sizeof t, a->mien ? "Tu reprends %s." : "Échange fait : %s est à toi !", CD[a->donne].nom); cJSON_Delete(j); toast(t); BRUIT("carte-echange", DSON(SN_DUEL_RARE, sfx_item())); duelClasseurVerif(); sauverTout(); bourseLire();
 }
 static void boRect(int k, float *x, float *y) { *x = W / 2.f - 600 + (k % 4) * 302.f; *y = 142 + (k / 4) * 232.f; }
 static void boOnglet(int k) { BO.onglet = (k + 3) % 3; BO.page = BO.sel = 0; bourseFiltrer(); sfx_move(); }

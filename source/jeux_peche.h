@@ -26,7 +26,7 @@ static void peche3Debut(void) {
     PQ.px = jxL(j, "place", 0, PQ.cx + PQ.rx + 1); PQ.pz = jxL(j, "place", 1, PQ.cz); PQ.pa = atan2f(PQ.cx - PQ.px, PQ.cz - PQ.pz); jxAller(PQ.px, PQ.pz, PQ.pa);
     PQ.n = (int)clampf(jxN(j, "nombre", 6), 1, PQ_MAX); for (int i = 0; i < PQ.n; i++) pqNeuf(&PQ.o[i]);
     cJSON_ArrayForEach(r, cJSON_GetObjectItem(j, "rivaux")) if (PQ.nr < 3) { int k = PQ.nr++; PQ.r[k].but = jxL(r, "kilos", JX.niv, 8) * (.85f + .3f * jxAlea()); PQ.r[k].t = 5 + jxAlea() * 6; PQ.r[k].p = v3(jxL(r, "place", 0, PQ.cx), 0, jxL(r, "place", 1, PQ.cz)); PQ.r[k].p.y = hauteurSol(PQ.r[k].p.x, PQ.r[k].p.z); PQ.r[k].a = atan2f(PQ.cx - PQ.r[k].p.x, PQ.cz - PQ.r[k].p.z); }
-    PQ.vx = PQ.cx + (PQ.px - PQ.cx) * .25f; PQ.vz = PQ.cz; setSong(SONG_ARCHIPEL);
+    PQ.vx = PQ.cx + (PQ.px - PQ.cx) * .25f; PQ.vz = PQ.cz; musiqueMoment("peche", SONG_ARCHIPEL);
 }
 static void pqEtat(int e) { PQ.etat = e; PQ.t = 0; }
 static void peche3Maj(float dt) {

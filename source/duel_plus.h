@@ -212,7 +212,7 @@ static int dAlbumDetailUpdate(void) {
     int c = DU.detail, l[MAX_VARIANTES + 1], n = alListeVar(c, l), i = cdRang(CD[c].id), pick = -1;
     if (DIN.left && n > 1) { alVar = (alVar + n - 1) % n; sfx_move(); } if (DIN.right && n > 1) { alVar = (alVar + 1) % n; sfx_move(); }
     if (DIN.ok && i >= 0) pick = alVar; for (int q = 0; q < n && n > 1; q++) { float x, y; alVarRect(q, &x, &y); if (tapIn(x, y, 118, 46)) pick = q; }
-    if (pick >= 0 && n > 1) { alVar = pick; int v = l[pick]; if (i < 0 || (v && !(P.cartes[i].var >> (v - 1) & 1))) { sfx_back(); toast("Tu n'as pas encore cette variante : elle se cache dans les boosters."); } else { P.cartes[i].vc = v; sfx_ok(); toast(v ? "Ta carte montre cette variante, même en duel." : "Ta carte reprend son aspect normal."); } return 0; }
+    if (pick >= 0 && n > 1) { alVar = pick; int v = l[pick]; if (i < 0 || (v && !(P.cartes[i].var >> (v - 1) & 1))) { sfx_back(); toast("Tu n'as pas encore cette variante : elle se cache dans les boosters."); } else { P.cartes[i].vc = v; BRUIT("carte-prendre", sfx_ok()); toast(v ? "Ta carte montre cette variante, même en duel." : "Ta carte reprend son aspect normal."); } return 0; }
     if (DIN.y && CD[c].esp >= 0) sfx_cri(ESP[CD[c].esp].id, CD[c].type >= 0 ? TYPES[CD[c].type].id : "");
     if (DIN.back || DIN.ok || DIN.tap) { DU.detail = -1; sfx_back(); sauverTout(); }
     return 0;

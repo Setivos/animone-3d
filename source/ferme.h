@@ -133,8 +133,15 @@ static void beteZone(float *x0, float *z0, float *x1, float *z1) {
     *x0 = 15.4f; *z0 = 15.4f; *x1 = 23.6f; *z1 = 17.6f; if (fermeIci() && C.nencl) { Enclos *e = &C.encl[0]; *x0 = e->x0 + .4f; *z0 = e->y0 + .4f; *x1 = e->x1 + .6f; *z1 = e->y1 + .6f; }
 }
 static V3 beteBut(void) { float x0, z0, x1, z1; beteZone(&x0, &z0, &x1, &z1); for (int e = 0; e < 20; e++) { float x = x0 + hasard() * (x1 - x0), z = z0 + hasard() * (z1 - z0); if (fermeLibre(x, z)) return v3(x, 0, z); } return v3(x1, 0, z1); }
+/* le cri d'un animal (« ferme-<sorte> » de sons3d.json), plus doux et plus d'un côté s'il est loin */
+static void beteCri(int i) {
+    int v = beteSorte(fermeVue()->bete[i].sorte); if (v < 0) return;
+    float dx = FM.bete[i].x - M.x, dz = FM.bete[i].z - M.z, d = sqrtf(dx * dx + dz * dz), c = cosf(M.camAngle), si = sinf(M.camAngle); char n[40]; snprintf(n, sizeof n, "ferme-%s", FE.bete[v].id);
+    if (d < 16) bruitPlace(n, 1 - d / 18, d < 1 ? 0 : (dx * c - dz * si) / d * .8f, .92f + natAlea() * .16f);
+}
 static void beteNaitre(int i) { BeteM *b = &FM.bete[i]; memset(b, 0, sizeof *b); V3 p = beteBut(); b->x = p.x; b->z = p.z; b->but = p; b->angle = hasard() * 2 * PI; b->pause = hasard() * 3; }
 static void betesMaj(float dt) {
+    { static float t = 5; int n = fermeVue()->nbete; if (n > 0 && !AUTOTEST && (t -= dt) <= 0) { t = 5 + natAlea() * 11; beteCri((int)(natAlea() * n) % n); } }      /* de temps en temps, l'un d'eux donne de la voix */
     for (int i = 0; i < fermeVue()->nbete; i++) { BeteM *b = &FM.bete[i]; if (b->content > 0) b->content -= dt;
         float dx = b->but.x - b->x, dz = b->but.z - b->z, d = sqrtf(dx * dx + dz * dz);
         if (d < .05f) { b->saut = 0; if ((b->pause -= dt) <= 0) { b->pause = 1.5f + hasard() * 5; b->but = beteBut(); } }
@@ -144,14 +151,14 @@ static void beteParler(int i) {
     if (fermeVisite()) {                                /* l'animal d'un voisin : une caresse, rien à ramasser */
         struct FermeP *F = fermeVue(); int v = beteSorte(F->bete[i].sorte); char t[160]; if (v < 0) return;
         FM.bete[i].angle = atan2f(M.x - FM.bete[i].x, M.z - FM.bete[i].z); FM.bete[i].but = v3(FM.bete[i].x, 0, FM.bete[i].z); FM.bete[i].pause = 3; FM.bete[i].content = 1.2f;
-        jardinGeste(GST_CALIN); sfx_heal(); fermeEclats(v3(FM.bete[i].x, .6f, FM.bete[i].z), 0xff8fb8, 8); snprintf(t, sizeof t, "%s %s est content de ta visite !", FE.bete[v].cri, F->bete[i].nom); infoBreve(t); return; }
+        jardinGeste(GST_CALIN); beteCri(i); fermeEclats(v3(FM.bete[i].x, .6f, FM.bete[i].z), 0xff8fb8, 8); snprintf(t, sizeof t, "%s %s est content de ta visite !", FE.bete[v].cri, F->bete[i].nom); infoBreve(t); return; }
     char b[220]; int s = beteSorte(P.ferme.bete[i].sorte); if (s < 0) return; BeteF *f = &FE.bete[s]; int n = (int)P.ferme.bete[i].acc, j = jourDuJeu();
     fermeTemps(); n = (int)P.ferme.bete[i].acc; FM.bete[i].angle = atan2f(M.x - FM.bete[i].x, M.z - FM.bete[i].z); FM.bete[i].but = v3(FM.bete[i].x, 0, FM.bete[i].z); FM.bete[i].pause = 3; FM.bete[i].content = 1.2f; M.nlignes = 0; M.ligne = 0;
     V3 p = v3(FM.bete[i].x, .6f, FM.bete[i].z);
     if (n > 0) {
-        n = n * f->quantite; P.ferme.bete[i].acc -= (float)(int)P.ferme.bete[i].acc; sacAjouter(f->donne, n); compter("elevage-recolte", n); missionEvent(MI_RECOLTER, f->donne, n); jardinGeste(GST_RAMASSE); sfx_item();
+        n = n * f->quantite; P.ferme.bete[i].acc -= (float)(int)P.ferme.bete[i].acc; sacAjouter(f->donne, n); compter("elevage-recolte", n); missionEvent(MI_RECOLTER, f->donne, n); jardinGeste(GST_RAMASSE); BRUIT("ferme-cueillir", sfx_item()); beteCri(i);
         int e = compIdx("elevage"); compGagner("elevage", e >= 0 ? COMP[e].gain * n : 0); fermeEclats(p, 0xfff3dc, 7); snprintf(b, sizeof b, "%s te donne %d x %s !", P.ferme.bete[i].nom, n, objetNom(f->donne)); infoBreve(b); sauvegarder(); return; }
-    if (P.ferme.bete[i].calin != j) { P.ferme.bete[i].calin = j; P.ferme.bete[i].acc = fminf(P.ferme.bete[i].acc + .5f, 3); compter("caliner-animal", 1); jardinGeste(GST_CALIN); sfx_heal(); fermeEclats(p, 0xff8fb8, 8);
+    if (P.ferme.bete[i].calin != j) { P.ferme.bete[i].calin = j; P.ferme.bete[i].acc = fminf(P.ferme.bete[i].acc + .5f, 3); compter("caliner-animal", 1); jardinGeste(GST_CALIN); BRUIT("ferme-caresser", sfx_heal()); beteCri(i); fermeEclats(p, 0xff8fb8, 8);
         snprintf(b, sizeof b, "%s %s adore les câlins !", f->cri, P.ferme.bete[i].nom); infoBreve(b); sauvegarder(); return; }
     int min = (int)((1 - P.ferme.bete[i].acc) * f->heures * 60) + 1; if (min >= 90) snprintf(b, sizeof b, "%s Encore %d heures pour : %s.", f->cri, (min + 30) / 60, objetNom(f->donne)); else snprintf(b, sizeof b, "%s Encore %d min pour : %s.", f->cri, min, objetNom(f->donne)); infoBreve(b);
 }
@@ -177,7 +184,7 @@ static void arbreParler(Habitant *h) {
         FM.mode = FP_ARBRES; pageOuvrir(PG_FERME); return; }
     float hr; int e = arbreEtat(i, &hr), s = arbreSorte(P.ferme.arbre[i].arbre); if (s < 0) { dire("Un joli arbre."); return; } ArbreF *a = &FE.arbre[s];
     if (e == 2) { int n = a->quantite + (fermeRand(3) == 0); sacAjouter(a->fruit, n); P.ferme.arbre[i].cueilli = fermeNow(); compter("cueillir-fruit", n); missionEvent(MI_RECOLTER, a->fruit, n); compGagner("jardinage", -1);
-        jardinGeste(GST_RAMASSE); sfx_item(); fermeEclats(v3(h->x, 1.2f, h->z), 0x8fd46a, 9); snprintf(b, sizeof b, "Tu cueilles %d x %s !", n, objetNom(a->fruit)); infoBreve(b); sauvegarder(); return; }
+        jardinGeste(GST_RAMASSE); BRUIT("ferme-cueillir", sfx_item()); fermeEclats(v3(h->x, 1.2f, h->z), 0x8fd46a, 9); snprintf(b, sizeof b, "Tu cueilles %d x %s !", n, objetNom(a->fruit)); infoBreve(b); sauvegarder(); return; }
     if (e == 0) snprintf(b, sizeof b, "%s : il grandit. Encore %d heure%s environ.", a->nom, (int)ceilf(hr), hr > 1 ? "s" : "");
     else if (hr < 0) { saisonsTexte(a->saisons, st, sizeof st); snprintf(b, sizeof b, "%s : ses fruits viennent à la saison (%s).", a->nom, st); }
     else snprintf(b, sizeof b, "%s : de nouveaux fruits dans %d heure%s environ.", a->nom, (int)ceilf(hr), hr > 1 ? "s" : "");
@@ -194,7 +201,7 @@ static void rucheParler(Habitant *h) {
     int n = (int)P.ferme.ruche[i].acc;
     if (n < 1) { float hr = (1 - P.ferme.ruche[i].acc) * FE.ruHeures; snprintf(b, sizeof b, "Bzzz... Encore %d heure%s environ.%s", (int)ceilf(hr), hr > 1 ? "s" : "", fermeFleurs() ? "" : " Des tournesols au potager les aideraient !"); infoBreve(b); return; }
     P.ferme.ruche[i].acc -= (float)n; sacAjouter(FE.ruObjet, n); compter("recolter-miel", n); missionEvent(MI_RECOLTER, FE.ruObjet, n); int e = compIdx("elevage"); compGagner("elevage", e >= 0 ? COMP[e].gain * n : 0);
-    jardinGeste(GST_RAMASSE); sfx_item(); fermeEclats(v3(h->x, .8f, h->z), 0xffc83a, 8); snprintf(b, sizeof b, "Merci les abeilles ! Tu récoltes %d x %s.", n, objetNom(FE.ruObjet)); infoBreve(b); sauvegarder();
+    jardinGeste(GST_RAMASSE); BRUIT("ferme-ruche", sfx_item()); fermeEclats(v3(h->x, .8f, h->z), 0xffc83a, 8); snprintf(b, sizeof b, "Merci les abeilles ! Tu récoltes %d x %s.", n, objetNom(FE.ruObjet)); infoBreve(b); sauvegarder();
 }
 
 /* ---------------------------------------------------------------- les graines rares : après un combat, dans un point brillant */
@@ -231,7 +238,7 @@ static void concoursJuger(int jardin, const char *legume) {
     for (int i = 0; i < 4; i++) for (int k = i + 1; k < 4; k++) if (FM.tot[k] > FM.tot[i] || (FM.tot[k] == FM.tot[i] && !strcmp(FM.nom[k], "Toi"))) {
         char t[32]; memcpy(t, FM.nom[i], 32); memcpy(FM.nom[i], FM.nom[k], 32); memcpy(FM.nom[k], t, 32); int x = FM.tot[i]; FM.tot[i] = FM.tot[k]; FM.tot[k] = x; for (int q = 0; q < 3; q++) { x = FM.note[i][q]; FM.note[i][q] = FM.note[k][q]; FM.note[k][q] = x; } }
     FM.rang = rang; FM.concours = jardin; if (jardin) P.ferme.concJar = per; else { P.ferme.concLeg = per; sacAjouter(legume, -1); }
-    compter(jardin ? "concours-jardin" : "concours-legume", 1); if (!rang) { compter("concours-ferme-gagne", 1); sfx_succes(); } else sfx_quete();
+    compter(jardin ? "concours-jardin" : "concours-legume", 1); if (!rang) { compter("concours-ferme-gagne", 1); BRUIT("ferme-concours", sfx_succes()); } else sfx_quete();
     if (rang < FE.ngain) { P.argent += FE.gain[rang].argent; if (objetDe(FE.gain[rang].objet) && FE.gain[rang].n > 0) sacAjouter(FE.gain[rang].objet, FE.gain[rang].n); } else P.argent += FE.coParti;
     joueurMaillage(); persoGeste(&JOUEUR, rang == 0 ? GE_VICTOIRE : GE_APPLAUDIR, 0);
     FM.mode = FP_RESULTAT; pageOuvrir(PG_FERME); sauvegarder();
@@ -295,7 +302,7 @@ static void fermeParler(Habitant *h) {
     if (!strcmp(h->role, "aides")) { fermeAidesOuvrir(); return; }
     if (!strcmp(h->role, "panier")) {
         if (!P.npanier) { dire("Le panier de récolte est vide."); dire("Un Animone Douceur, dans la cabane des aidants, y rangera ce qui est mûr."); return; }
-        char l[240]; panierRamasser(l, sizeof l); jardinGeste(GST_RAMASSE); sfx_item(); snprintf(b, sizeof b, "Tes aidants ont récolté : %s !", l); dire(b); sauvegarder(); return; }
+        char l[240]; panierRamasser(l, sizeof l); jardinGeste(GST_RAMASSE); BRUIT("ferme-recolter", sfx_item()); snprintf(b, sizeof b, "Tes aidants ont récolté : %s !", l); dire(b); sauvegarder(); return; }
     if (!strcmp(h->role, "epouvantail")) {
         if (P.ferme.epouvantail) { dire("L'épouvantail sourit au vent. Les chenilles n'osent presque plus venir."); return; }
         char l[48]; snprintf(l, sizeof l, "Oui (%d pièces)", FE.epouPrix); const char *c[2] = {l, "Pas maintenant"}; vieQuestion("Il manque un épouvantail ici : les chenilles viendraient bien moins souvent au potager. En installer un ?", c, 2, epouChoix); return; }
@@ -307,7 +314,7 @@ static int fermeInteragir(void) {
     for (int i = 0; i < fermeVue()->nbete; i++) { float dx = FM.bete[i].x - M.x, dz = FM.bete[i].z - M.z, d = sqrtf(dx * dx + dz * dz); if (d < 1.6f && d < bd && (dx * fx + dz * fz) / (d + 1e-4f) > .2f) { bd = d; best = i; } }
     if (best >= 0) { beteParler(best); return 1; }
     for (int i = 0; i < FM.naide; i++) { AideM *a = &FM.aide[i]; float dx = a->x - M.x, dz = a->z - M.z, d = sqrtf(dx * dx + dz * dz); if (d > 1.3f || (dx * fx + dz * fz) / (d + 1e-4f) < .3f || a->res >= P.nres) continue;
-        Mon *m = &P.reserve[a->res]; char b[200]; snprintf(b, sizeof b, "%s %s. Il a l'air fier de lui !", m->surnom, RA_NOM[a->role]); infoBreve(b); fermeEclats(v3(a->x, .9f, a->z), 0xff8fb8, 6); sfx_heal(); return 1; }
+        Mon *m = &P.reserve[a->res]; char b[200]; snprintf(b, sizeof b, "%s %s. Il a l'air fier de lui !", m->surnom, RA_NOM[a->role]); infoBreve(b); fermeEclats(v3(a->x, .9f, a->z), 0xff8fb8, 6); BRUIT("ferme-caresser", sfx_heal()); return 1; }
     return 0;
 }
 
@@ -414,7 +421,7 @@ static const char *fermeBouton(void) {
 static void fermePageMaj(int retour) {
     int s = MN.sel;
     if (retour) { if (FM.mode == FP_LEGUME) { fermeOuvrir(FP_CONCOURS); return; } MN.page = PG_AUCUNE; return; }
-    if (FM.mode == FP_VENTE && IN.y && s < FM.n) { int n = sacCompte(FM.id[s]), g = n * ventePrix(FM.id[s]); P.argent += g; sacAjouter(FM.id[s], -n); sfx_achat(); compter("vendre-recolte", n); snprintf(MN.msg, sizeof MN.msg, "Vendu : %d x %s, %d pièces.", n, objetNom(FM.id[s]), g); MN.msgT = 2; fermePreparer(FP_VENTE); if (MN.sel >= FM.n) MN.sel = FM.n ? FM.n - 1 : 0; sauvegarder(); return; }
+    if (FM.mode == FP_VENTE && IN.y && s < FM.n) { int n = sacCompte(FM.id[s]), g = n * ventePrix(FM.id[s]); P.argent += g; sacAjouter(FM.id[s], -n); BRUIT("ferme-vendre", sfx_achat()); compter("vendre-recolte", n); snprintf(MN.msg, sizeof MN.msg, "Vendu : %d x %s, %d pièces.", n, objetNom(FM.id[s]), g); MN.msgT = 2; fermePreparer(FP_VENTE); if (MN.sel >= FM.n) MN.sel = FM.n ? FM.n - 1 : 0; sauvegarder(); return; }
     if (!IN.a) return;
     MN.msgT = 2;
     switch (FM.mode) {
@@ -422,7 +429,7 @@ static void fermePageMaj(int retour) {
     case FP_ANIMAUX:
         if (s == 0) { int n = sacCompte(FE.foin); if (n > 10) n = 10; if (!n) { snprintf(MN.msg, sizeof MN.msg, "Il te faut du foin : Léonie en vend, et le blé en donne."); return; }
             if (P.ferme.foin > 49) { snprintf(MN.msg, sizeof MN.msg, "La mangeoire déborde déjà !"); return; }
-            sacAjouter(FE.foin, -n); P.ferme.foin += (float)n; compter("nourrir-animaux", n); sfx_grass(); snprintf(MN.msg, sizeof MN.msg, "Miam ! %d foin%s dans la mangeoire.", n, n > 1 ? "s" : ""); sauvegarder(); return; }
+            sacAjouter(FE.foin, -n); P.ferme.foin += (float)n; compter("nourrir-animaux", n); BRUIT("ferme-nourrir", sfx_grass()); snprintf(MN.msg, sizeof MN.msg, "Miam ! %d foin%s dans la mangeoire.", n, n > 1 ? "s" : ""); sauvegarder(); return; }
         { BeteF *f = &FE.bete[s - 1]; if (P.ferme.nbete >= FE.elPlaces) { snprintf(MN.msg, sizeof MN.msg, "L'enclos est plein : %d animaux au maximum.", FE.elPlaces); return; }
           if (P.argent < f->prix) { snprintf(MN.msg, sizeof MN.msg, "Il te manque %d pièces.", f->prix - P.argent); return; }
           P.argent -= f->prix; sfx_achat(); fermeTemps(); int k = P.ferme.nbete++, deja = 0; memset(&P.ferme.bete[k], 0, sizeof P.ferme.bete[k]); for (int i = 0; i < k; i++) if (!strcmp(P.ferme.bete[i].sorte, f->id)) deja++;
@@ -431,14 +438,14 @@ static void fermePageMaj(int retour) {
     case FP_ARBRES: {
         int a = s < FM.n ? arbreSorte(FM.id[s]) : -1; char b[160]; MN.msgT = 0; if (a < 0 || P.ferme.narbre >= 16 || arbreDe(FM.spot) >= 0 || sacCompte(FE.arbre[a].plant) <= 0) return;
         int k = P.ferme.narbre++; memset(&P.ferme.arbre[k], 0, sizeof P.ferme.arbre[k]); P.ferme.arbre[k].id = FM.spot; snprintf(P.ferme.arbre[k].arbre, 24, "%s", FE.arbre[a].id); P.ferme.arbre[k].plante = fermeNow(); sacAjouter(FE.arbre[a].plant, -1);
-        compter("planter-arbre", 1); MN.page = PG_AUCUNE; fermeBloquer(); jardinGeste(GST_RAMASSE); sfx_grass(); fermeEclats(v3(M.x + sinf(M.angle), hauteurSol(M.x, M.z), M.z + cosf(M.angle)), 0x8a5a34, 8);
+        compter("planter-arbre", 1); MN.page = PG_AUCUNE; fermeBloquer(); jardinGeste(GST_RAMASSE); BRUIT("ferme-planter", sfx_grass()); fermeEclats(v3(M.x + sinf(M.angle), hauteurSol(M.x, M.z), M.z + cosf(M.angle)), 0x8a5a34, 8);
         snprintf(b, sizeof b, "%s planté ! Il sera grand dans %d heures.", FE.arbre[a].nom, (int)ceilf(vitesseH(FE.arbre[a].hPousse))); infoBreve(b); sauvegarder(); return; }
     case FP_CONCOURS:
         if ((s ? P.ferme.concJar : P.ferme.concLeg) == concoursPeriode()) { snprintf(MN.msg, sizeof MN.msg, "Tu as déjà participé. Le prochain concours : dans %d jour%s.", concoursReste(), concoursReste() > 1 ? "s" : ""); return; }
         if (s) { int n = 0; for (int i = 0; i < P.njardin; i++) n += fermeNum(P.jardin[i].ou) > 0; if (n < 3) { snprintf(MN.msg, sizeof MN.msg, "Plante au moins 3 parcelles avant de faire venir le jury."); return; } MN.msgT = 0; concoursJuger(1, NULL); return; }
         fermePreparer(FP_LEGUME); if (!FM.n) { snprintf(MN.msg, sizeof MN.msg, "Il te faut une récolte à présenter au jury."); fermePreparer(FP_CONCOURS); return; } MN.msgT = 0; pageOuvrir(PG_FERME); return;
     case FP_LEGUME: MN.msgT = 0; if (s < FM.n && sacCompte(FM.id[s]) > 0) { char id[32]; snprintf(id, sizeof id, "%s", FM.id[s]); concoursJuger(0, id); } return;
-    case FP_VENTE: if (s < FM.n && sacCompte(FM.id[s]) > 0) { int g = ventePrix(FM.id[s]); P.argent += g; sfx_achat(); snprintf(MN.msg, sizeof MN.msg, "Vendu : 1 x %s, %d pièces.", objetNom(FM.id[s]), g); sacAjouter(FM.id[s], -1); compter("vendre-recolte", 1);
+    case FP_VENTE: if (s < FM.n && sacCompte(FM.id[s]) > 0) { int g = ventePrix(FM.id[s]); P.argent += g; BRUIT("ferme-vendre", sfx_achat()); snprintf(MN.msg, sizeof MN.msg, "Vendu : 1 x %s, %d pièces.", objetNom(FM.id[s]), g); sacAjouter(FM.id[s], -1); compter("vendre-recolte", 1);
         if (sacCompte(FM.id[s]) <= 0) { fermePreparer(FP_VENTE); if (MN.sel >= FM.n) MN.sel = FM.n ? FM.n - 1 : 0; } sauvegarder(); } else MN.msgT = 0; return;
     default: MN.msgT = 0; MN.page = PG_AUCUNE;
     }
