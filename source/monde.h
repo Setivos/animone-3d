@@ -48,7 +48,7 @@ static int transportsHeros(void); static void transportsDessiner3D(void); static
 static void apercuEntrees(void);   /* apercu3d.h */
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
-static void vieDessiner3D(void); static void vieDessiner2D(void); static int vieSuiveur(void);
+static void vieDessiner3D(void); static void vieDessiner2D(void); static void vieVillageDessiner3D(void); static void vieVillageDessiner2D(void); static int vieSuiveur(void);
 static int compagnonMaj(float dt); static const char *compagnonAnim(void); static void compagnonDessiner3D(void);   /* compagnon.h */
 static Mon duoMon; static int duoMonOn;     /* à deux sur la même console : l'Animone du joueur 2, hors de l'équipe (multi.h) */
 static void duoMaj(float dt); static void duoDessiner3D(void); static void duoDessiner2D(void);   /* multi.h */
@@ -102,6 +102,8 @@ static void mondeEntrer(const char *carte, float x, float z) {
     if (neuve) { sauvagesCarte(); rochersCharger(); scenesCarte(); vieCarte(); tourApresCarte(); }   /* les rochers poussés reprennent leur place ; une scène en cours s'arrête */
     if (strcmp(promCarte, C.id)) { promeneursPlacer(x, z); snprintf(promCarte, sizeof promCarte, "%s", C.id); }
     snprintf(P.carte, sizeof P.carte, "%s", carte);
+    if (x >= C.L) x = C.L - 1.5f;       /* une vieille carte gardée sur le NAS est plus petite que la nouvelle : on arrive quand même à sa sortie est */
+    if (z >= C.H) z = C.H - 1.5f;
     M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)floorf(x); M.caseZ = (int)floorf(z);
     M.ntrace = 0; M.suiv = v3(x, hauteurSol(x, z), z + 0.8f); M.banniere = 3.0f; M.pasSansRencontre = 2;
     M.surf = 0; PHYS_EAU = 0; GLI.on = 0; if (C.interieur) M.monture = 0;
@@ -401,7 +403,7 @@ static void mondeDessiner3D(void) {
     tourDessiner3D();
     quetes3dDessiner3D();
     jeux3dDessiner3D();
-    vieDessiner3D(); compagnonDessiner3D(); transportsDessiner3D();
+    vieDessiner3D(); compagnonDessiner3D(); transportsDessiner3D(); vieVillageDessiner3D();
     int t = vieSuiveur();
     photoDessiner3D();
     if (suiveurVisible() && !photoActif()) {
@@ -465,7 +467,7 @@ static void mondeDessiner2D(void) {
     duoDessiner2D();
     histoireDessiner2D();
     pecheDessiner2D();
-    vieDessiner2D(); transportsDessiner2D();
+    vieDessiner2D(); transportsDessiner2D(); vieVillageDessiner2D();
     reactionsDessiner2D();           /* les bulles des habitants (reactions.h) */
     quetes3dDessiner2D();            /* la quête suivie, « Étape réussie », la fin d'un chapitre (quetes3d.h) */
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);

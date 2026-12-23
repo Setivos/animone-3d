@@ -1001,6 +1001,7 @@ static void autotestCraft(void) {
 }
 #include "autotest_arcade.h"
 #include "autotest_transports.h"
+#include "autotest_village.h"
 #include "ambiance_essai.h"
 static int autotestMaj(float dt) {
     AT.t += dt;
@@ -1322,7 +1323,7 @@ static int autotestMaj(float dt) {
         break;
     case 35: { /* les règles d'Animone 2D (regles.h, copie automatique) : mêmes stats, mêmes dégâts */
         Mon m = P.equipe[0]; Espece *e = espece(m.esp);
-        int ok = m.pvmax == reglePv(e->pv, m.niv) && m.atq == regleStat(e->atq, m.niv) && xpPourNiveau(10) == 1000;
+        int ok = m.pvmax == carStat(m.car, ST_PV, reglePv(e->pv, m.niv)) && m.atq == carStat(m.car, ST_ATQ, regleStat(e->atq, m.niv)) && xpPourNiveau(10) == 1000;
         verifier(ok, "les stats suivent les règles d'Animone 2D (regles.h)");
         /* quelques valeurs calculées dans Animone 2D : un niveau 5 de base 45 PV, un coup de puissance 40 */
         int d = (int)regleDegats(5, 40, 10, 10, 1.5f, 2, 0.5f, 0);
@@ -3554,7 +3555,7 @@ static int autotestMaj(float dt) {
             float pres = 0; int loin = 0; for (int i = 0; i < NANI; i++) for (int k = 0; k < ANI[i].a->n; k++) { AnimG *g = &ANI[i].a->g[k]; if (g->sorte != AN_OUVRE) continue;
                 V3 p = m4point(ANI[i].b, g->pivot); float o = animOuverture(p, g->rayon), d = hypotf(p.x - M.x, p.z - M.z); if (o > pres) pres = o; loin += o > .1f && d > g->rayon + .3f; }
             SDL_Log("[test] %s : %d exemplaires animés, ouverture %.2f, %d craquements ; %d appels, %d triangles", V97[ATH.i].nom, NANI, pres, SON.feux, STATS_IMAGE.appels, STATS_IMAGE.triangles);
-            if (ATH.i == 0) { cJSON *j = lireJSON("cartes/bourg-trefle.json"), *b; int bo = 0, n = 0; cJSON_ArrayForEach(b, cJSON_GetObjectItem(j, "maisons")) { const char *e = enseigneDe(j, b); n += e[0] != 0; bo |= !strcmp(e, "boutique"); }
+            if (ATH.i == 0) { cJSON *j = lireJSON("cartes/bourg-trefle.json"), *b; int bo = 0, n = 0; cJSON_ArrayForEach(b, cJSON_GetObjectItem(j, "maisons")) { const char *e = enseigneDe(j, b); n += e[0] && strcmp(e, "maison"); bo |= !strcmp(e, "boutique"); }
                 verifier(pres > .95f && !loin, "la porte de la boutique s'ouvre devant le héros, les autres restent fermées"); verifier(bo && n == 3, "les enseignes d'après la porte : la boutique, le nid et le laboratoire"); cJSON_Delete(j); }
             if (ATH.i == 1) verifier(pres < .05f, "loin des portes, tout est fermé");
             if (ATH.i == 2) verifier(SON.feux > 0, "la cheminée crépite tout près");
@@ -3782,6 +3783,7 @@ static int autotestMaj(float dt) {
     case 108: if (evtEssai()) suivante(); break;               /* les événements en ligne (evenements3d_essai.h) */
     case 109: autotestMusee(); break;      /* pêche, insectes, musée (idée 4 de steve, 2026-12-23 ; musee_essai.h) */
     case 110: autotestTransports(); break;      /* à dos d'Animone, la barque, le petit train (idée 7 de steve, 2026-12-23) */
+    case 111: autotestVillage(dt); break;      /* une maison pour chaque habitant, ses journées, la pluie, le marché, les fêtes (steve, 2026-12-23 ; autotest_village.h) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

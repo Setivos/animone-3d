@@ -105,6 +105,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
 | `source/nature.h`, `source/vie_nature.h` | La nature qui vit : vent, herbe, eau, sols, traces de pas, oiseaux, papillons, poissons, nuages, brouillard |
 | `source/sauvages.h`, `source/allures.h`, `source/variantes.h` | Les Animones sauvages visibles, la façon de se déplacer de chaque squelette, les variantes rares |
+| `source/vie_village.h` | La vie du village : la maison de chaque habitant, ses horaires, ses activités, la pluie, le marché, les fêtes de quartier |
 | `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
 | `source/en_ligne.h` | Jouer en ligne : parties sur le NAS (nom + code), les autres joueurs sur la carte, « Qui joue ? » |
@@ -329,6 +330,19 @@ Comme Animone 2D (`source/vie.h`) :
 - **Filons** des grottes : avec une pioche, une fois par jour. Les boutiques vendent en plus les objets de `boutiques.json`
   (selon les badges).
 Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étape 61, captures `60` à `68`.
+
+### Une maison pour chaque habitant (idée 8 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+- Les 113 habitants des 22 villages ont **leur maison** : chaque village est agrandi vers l'est d'un petit quartier (une place pavée, des maisons à leur style, un kiosque, des bancs),
+  et chaque maison a son intérieur (`chez-<village>-<nom>`) meublé selon le métier. « Chez … » s'affiche devant la porte.
+- **Le jour**, ils sortent et font ce qu'ils aiment : s'asseoir sur un banc, arroser les fleurs, balayer devant chez eux, bavarder à deux, pêcher, faire leurs courses, se promener, lire, s'étirer sur
+  la place, passer un moment chez eux. **La nuit**, ils rentrent : on peut entrer leur parler, ils dorment dans leur lit (leurs quêtes et leurs cadeaux restent les mêmes ; un « ! » au-dessus de la porte le rappelle).
+- **Sous la pluie**, certains ouvrent un parapluie, les autres courent s'abriter (kiosque, façade, maison).
+- **Le marché du dimanche** : trois étals sur la place (primeur, boulange, fleurs, brocante, laine, tisanes ; pas les mêmes partout ni chaque semaine), un peu moins cher qu'en boutique.
+- **Les fêtes de quartier** : un jour de la semaine par village (guirlandes de lampions, buffet, danse, un petit cadeau par fête).
+- Tout se règle dans l'atelier → **🏡 Vie du village** (`contenu/vie3d.json`) : heures, activités, métiers, pluie, marché et stands, fêtes, phrases, et le tableau « qui habite où ». Les joueurs le reçoivent après « Publier ».
+- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 111 du scénario ; pour regarder un
+  village : `ANIMONE3D_ETAPE=111 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
 
 ### Le Village des Joueurs (zone 1, étape 4)
 

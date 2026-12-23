@@ -28,6 +28,7 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_MUSEE,                    /* un bassin ou un jardin du musée (musee.h) : role = riviere, lac, mer, fleur, arbre, sol */
        HB_CHANTIER };               /* l'échafaudage du Grand Chantier en cours (vivant.h, chantiers3d.json) */
 static void boutiquesPlacer(void);    /* boutiques.h */
+static void vieVillageCarte(const char *id, cJSON *j); static void vieVillagePlacer(void); static int vvDessiner(int i, V3 p);      /* vie_village.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
 static void maisonStyleCarte(void);   /* maison.h : le sol et les murs choisis, à la lecture de la carte */
 
@@ -53,6 +54,7 @@ typedef struct {
     int action, zone, npts, ipt, sens, boucle, enRoute; float attT, angle0; signed char pts[16][2]; int tourne;   /* tourne : « angle » donné dans l'atelier */
     int salue;                               /* il a déjà dit bonjour de la main (gestes.h) */
     char revanche[220], revancheSi[40];      /* un dresseur battu : son équipe plus forte, et quand il propose une revanche (une par jour) */
+    char orig[40];                           /* dans sa maison (vie_village.h) : son village, où sont ses drapeaux et son apparence */
     char cadeau[32]; int cadeauN;            /* « donne un objet » : une fois, après ses répliques */
 } Habitant;
 enum { PA_IMMOBILE, PA_HASARD, PA_TRAJET, PA_REGARDE };
@@ -463,7 +465,7 @@ static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
-    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j); museeAcces(id, j); transportsCarte(id, j); quetes3dCarte(id, j);
+    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j); museeAcces(id, j); transportsCarte(id, j); quetes3dCarte(id, j); vieVillageCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
     C.ndetails = 0;
@@ -625,7 +627,7 @@ static int carteCharger(const char *id) {
                  : cJSON_GetObjectItem(o, "minijeu") ? HB_MINIJEU : cJSON_GetObjectItem(o, "concours") ? HB_CONCOURS
                  : cJSON_GetObjectItem(o, "recolte") ? HB_RECOLTE : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : cJSON_IsTrue(cJSON_GetObjectItem(o, "livreOr")) ? HB_LIVRE
                  : cJSON_GetObjectItem(o, "ferme") ? HB_FERME : cJSON_GetObjectItem(o, "musee") ? HB_MUSEE : HB_PNJ;
-        h->terrain = (int)jnum(o, "terrain", 0);
+        h->terrain = (int)jnum(o, "terrain", 0); snprintf(h->orig, sizeof h->orig, "%s", jstr(o, "orig", ""));
         snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_RECOLTE ? "recolte" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : h->sorte == HB_FERME ? "ferme" : h->sorte == HB_MUSEE ? "musee" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
@@ -707,7 +709,7 @@ static int carteCharger(const char *id) {
     { cJSON *v = cJSON_GetObjectItem(jz, "variantes"); VZONE.n = 0; VZONE.chance = (int)jnum(v, "chance", 40);      /* les variantes de couleur propres à cette carte (variantes.h) */
       cJSON_ArrayForEach(o, cJSON_GetObjectItem(v, "liste")) if (VZONE.n < 12) { int q = varianteIdx(jstr(o, "id", "")); if (!q) continue; VZONE.v[VZONE.n] = q; snprintf(VZONE.si[VZONE.n], 48, "%s", jstr(o, "si", "")); VZONE.p[VZONE.n++] = (int)jnum(o, "poids", 10); } }
     cJSON_Delete(jz);
-    quetes3dPlacer(); duelPnjAjouter(); boutiquesPlacer();      /* les joueurs de cartes (cartes.h), les vendeurs des Exploits et le marchand ambulant (boutiques.h) */
+    quetes3dPlacer(); duelPnjAjouter(); boutiquesPlacer(); vieVillagePlacer();      /* les joueurs de cartes (cartes.h), les vendeurs des Exploits et le marchand ambulant (boutiques.h) */
     SDL_Log("carte %s : %dx%d, %d habitants, %d passages", C.id, C.L, C.H, C.npnj, C.npass);
     return 1;
 }
@@ -727,6 +729,7 @@ static void dessinerCarte(void) {
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
         V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
         if (!boiteVisible(vadd(p, v3(-1.6f, -.3f, -1.6f)), vadd(p, v3(1.6f, 2.6f, 1.6f)))) continue;      /* hors de l'image (avec la place de son ombre) */
+        if (vvDessiner(i, p)) continue;      /* assis, couché, avec un parapluie, un balai… (vie_village.h) */
         if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
         else dessinerPerso(&C.pnj[i].corps, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
     }
