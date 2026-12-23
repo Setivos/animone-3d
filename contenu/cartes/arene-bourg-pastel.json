@@ -1,0 +1,217 @@
+{
+ "nom": "Arène de la Palette",
+ "largeur": 9,
+ "hauteur": 12,
+ "sol": [
+  "HHHHHHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHsHHHH",
+  "HHHHBHHHH"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "pot-de-peinture",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "pot-de-peinture",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "colonne-int",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "colonne-int",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "type": "pot-de-peinture",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "pot-de-peinture",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "type": "tache-de-peinture",
+   "x": 2,
+   "y": 6
+  }
+ ],
+ "decors": {
+  "cadre-perdu": {
+   "bloque": 1
+  },
+  "colonne-int": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "pot-de-peinture": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Championne Iris",
+   "x": 4,
+   "y": 1,
+   "texte": [
+    "[clin] Bienvenue dans mon atelier ! Ici, chaque combat est un tableau.|Mes Animones changent de couleur comme je change d'humeur. Montre-moi ta palette !"
+   ],
+   "dresseur": true,
+   "equipe": "cameleclat:34:couchant, bouquetine:34:pastel, paonbelle:35:lavis, patissoleil:35:menthe, arcensoleil:37:arcenciel",
+   "argent": 6000,
+   "vaincu": [
+    "[joie] Quelle composition ! Quel sens du contraste !|Le Badge Palette est à toi. Porte-le de travers, c'est plus artistique."
+   ],
+   "drapeau": "badge-palette",
+   "revanche": "cameleclat:52:couchant, prismalion:53:lavis, paonstellaire:54:pastel, patissoleil:53:menthe, bouquetine:54:pastel, arcensoleil:56:arcenciel",
+   "revancheSi": "quete:les-couleurs-envolees:finie",
+   "id": 1
+  },
+  {
+   "nom": "Apprenti Carmin",
+   "x": 2,
+   "y": 7,
+   "texte": [
+    "Première couche : le rouge !"
+   ],
+   "dresseur": true,
+   "equipe": "braisou:32:couchant, tisonnet:32, chocomou:33:couchant",
+   "argent": 1300,
+   "vaincu": [
+    "Ça a bavé. Va voir la championne !"
+   ],
+   "regard": "x+",
+   "vue": 2,
+   "id": 2
+  },
+  {
+   "nom": "Apprentie Cyane",
+   "x": 6,
+   "y": 4,
+   "texte": [
+    "Deuxième couche : le bleu !"
+   ],
+   "dresseur": true,
+   "equipe": "goutelette:32:lavis, miroitin:33, sorbetin:33:lavis",
+   "argent": 1300,
+   "vaincu": [
+    "Je suis toute diluée..."
+   ],
+   "regard": "x-",
+   "vue": 2,
+   "id": 3
+  },
+  {
+   "nom": "Guide de l'arène",
+   "x": 2,
+   "y": 10,
+   "texte": [
+    "La championne Iris mélange les types comme des couleurs.",
+    "Un conseil : emmène une équipe variée. Et des Super Soins."
+   ],
+   "id": 4
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 11,
+   "carte": "bourg-pastel",
+   "vx": 23,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#f4e6ff",
+ "region": 4
+}

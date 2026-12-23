@@ -14,6 +14,12 @@
    "id": 3,
    "nom": "Archipel des Marées",
    "couleur": "#9fe0f0"
+  },
+  {
+   "id": 4,
+   "nom": "Val d'Aquarelle",
+   "couleur": "#ffd6e8",
+   "seul3d": true
   }
  ],
  "zones": [
@@ -911,6 +917,121 @@
    "couleur": "#c8e8ff",
    "region": 3,
    "info": "Une grotte de glace si lisse qu'on y glisse sans pouvoir s'arrêter. Blizzarion y dort, tout au fond."
+  },
+  {
+   "carte": "sentier-des-pinceaux",
+   "x": 0,
+   "y": 260,
+   "icone": "nature",
+   "region": 4,
+   "seul3d": true,
+   "info": "On y arrive en traversant un tableau. Attention, peinture fraîche !"
+  },
+  {
+   "carte": "bourg-pastel",
+   "x": 0,
+   "y": 0,
+   "icone": "village",
+   "region": 4,
+   "seul3d": true,
+   "couleur": "#ffd6e8",
+   "voyage": true,
+   "arrivee": [
+    17,
+    24
+   ],
+   "arene": "palette",
+   "info": "Un bourg de pots de peinture et de crayons, au cœur du Val d'Aquarelle."
+  },
+  {
+   "carte": "champs-arc-en-ciel",
+   "x": -300,
+   "y": 0,
+   "icone": "nature",
+   "region": 4,
+   "seul3d": true,
+   "info": "Des fleurs rangées par couleur, à perte de vue."
+  },
+  {
+   "carte": "lac-des-reflets",
+   "x": 300,
+   "y": 0,
+   "icone": "nature",
+   "region": 4,
+   "seul3d": true,
+   "info": "Un lac si calme qu'on y voit le ciel deux fois."
+  },
+  {
+   "carte": "grotte-des-pigments",
+   "x": 300,
+   "y": -240,
+   "icone": "grotte",
+   "region": 4,
+   "seul3d": true,
+   "info": "C'est ici que naissent les couleurs."
+  },
+  {
+   "carte": "foret-d-encre",
+   "x": 0,
+   "y": -260,
+   "icone": "nature",
+   "region": 4,
+   "seul3d": true,
+   "info": "Une forêt dessinée à la plume, une nuit sans lune."
+  },
+  {
+   "carte": "tour-du-croquis",
+   "x": 0,
+   "y": -480,
+   "icone": "tour",
+   "region": 4,
+   "seul3d": true,
+   "info": "Une tour de papier, tout au nord. Quelqu'un y habite."
+  },
+  {
+   "carte": "nid-pastel",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "region": 4,
+   "seul3d": true,
+   "parent": "bourg-pastel"
+  },
+  {
+   "carte": "boutique-pastel",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "region": 4,
+   "seul3d": true,
+   "parent": "bourg-pastel"
+  },
+  {
+   "carte": "arene-bourg-pastel",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "region": 4,
+   "seul3d": true,
+   "parent": "bourg-pastel"
+  },
+  {
+   "carte": "galerie-pastel",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "region": 4,
+   "seul3d": true,
+   "parent": "bourg-pastel"
+  },
+  {
+   "carte": "maison-de-la-mairesse",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "region": 4,
+   "seul3d": true,
+   "parent": "bourg-pastel"
   }
  ],
  "voyageType": "brise",

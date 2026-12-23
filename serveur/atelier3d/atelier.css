@@ -148,3 +148,11 @@ ul.afaire { padding-left:1.2em; } ul.afaire li { margin:.3em 0; }
 .saisons-3 .f-ligne input[type=color] { width:2.6em; height:2em; padding:.1em; }
 .saisons-3 .f-ligne select { width:auto; }
 @media (max-width:1150px) { .saisons-3 { grid-template-columns:1fr; } .saisons-3 > :nth-child(2) { position:static; } }
+/* Quêtes 3D (quetes3d.js) : la liste à gauche, la fiche à droite */
+.q3-deux { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); gap: 1em; align-items: start; }
+.q3-liste { display: flex; flex-direction: column; gap: .35em; max-height: 78vh; overflow: auto; padding-right: .3em; }
+.q3-liste button { text-align: left; }
+.q3-liste button small { display: block; opacity: .75; font-weight: normal; }
+.q3-liste button.actif { outline: 3px solid #f2b34e; }
+.q3-etape { margin: .6em 0; }
+@media (max-width: 800px) { .q3-deux { grid-template-columns: 1fr; } .q3-liste { max-height: 34vh; } }

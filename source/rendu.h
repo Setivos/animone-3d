@@ -24,6 +24,20 @@ static const char *VS3D =
 /* vU : coordonnées de texture (en répétitions) et case de l'atlas des textures (TEX_MODELES, textures.h), −1 : sans texture ;
    256 et plus : une grande case de 256 x 256 (les modèles peints, les grandes images des .glb), 8 x 8 grandes cases ;
    512 et plus : une image de sol extérieur (l'atlas des sols, sols.h) */
+/* un pays sans couleurs (quetes3d.h) : la part de rouge, de jaune et de bleu qui reste. Comme en peinture : le vert revient avec le jaune et
+   le bleu, le violet avec le rouge et le bleu. Le même calcul ici (le ciel, la brume), dans FS3D (le décor) et dans FS_EAU (l'eau). */
+static struct { float r, j, b; int on; } PEINT = {1, 1, 1, 0};
+static V3 peindre(V3 c) {
+    if (!PEINT.on) return c;
+    float m = fminf(c.x, fminf(c.y, c.z)), r = c.x - m, g = c.y - m, b = c.z - m, y = fminf(r, g), q = fminf(g, b), p = fminf(r, b), kv = fminf(PEINT.j, PEINT.b), kp = fminf(PEINT.r, PEINT.b);
+    r -= y + p; g -= y + q; b -= q + p;
+    float gris = .3f * r * (1 - PEINT.r) + .89f * y * (1 - PEINT.j) + .59f * g * (1 - kv) + .7f * q * (1 - PEINT.b) + .11f * b * (1 - PEINT.b) + .41f * p * (1 - kp);
+    return v3(m + gris + r * PEINT.r + y * PEINT.j + p * kp, m + gris + y * PEINT.j + g * kv + q * PEINT.b, m + gris + b * PEINT.b + q * PEINT.b + p * kp);
+}
+#define PEINT_GLSL "uniform vec4 uPeint;\nvec3 peindre(vec3 c){ if (uPeint.w < 0.5) return c; float m = min(c.r, min(c.g, c.b)); vec3 d = c - m; float y = min(d.r, d.g), q = min(d.g, d.b), p = min(d.r, d.b);\n" \
+    "  d -= vec3(y + p, y + q, q + p); float kv = min(uPeint.y, uPeint.z), kp = min(uPeint.x, uPeint.z);\n" \
+    "  float g = 0.3*d.r*(1.0-uPeint.x) + 0.89*y*(1.0-uPeint.y) + 0.59*d.g*(1.0-kv) + 0.7*q*(1.0-uPeint.z) + 0.11*d.b*(1.0-uPeint.z) + 0.41*p*(1.0-kp);\n" \
+    "  return vec3(m + g) + vec3(d.r*uPeint.x + y*uPeint.y + p*kp, y*uPeint.y + d.g*kv + q*uPeint.z, d.b*uPeint.z + q*uPeint.z + p*kp); }\n"
 static const char *FS3D =
     "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"
     "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; varying vec3 vO; uniform sampler2D uAtlas; uniform sampler2D uSols;\n"
@@ -44,6 +58,7 @@ static const char *FS3D =
     "  if (uOmbreF.y > 0.0) { vec2 q = vO.xy * uOmbreD.z + uOmbreD.xy; a = abs(q);\n"
     "    if (max(a.x, a.y) < 0.98) s = min(s, ombreDouce(vec2(1024.0, 0.0) + (q*0.5+0.5)*512.0, vO.z)); }\n"
     "  return s; }\n"
+    PEINT_GLSL
     "vec3 lumLit(vec2 q){ return texture2D(uLumT, q).rgb * 2.0; }\n"
     "void main(){ if (vW.y < uCoupe) discard; vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb; float lum = vC.a;\n"
     "  if (vU.z > 511.5) { float t = floor(vU.z - 511.5), r = floor((t + 0.5) / 7.0);\n"     /* un sol extérieur (sols.h) : son atlas à lui, avec des mipmaps */
@@ -72,7 +87,7 @@ static const char *FS3D =
     "  if (uLampe.w > 0.0) { vec3 e = uLampe.xyz - vW; float r = length(e) / uLampe.w; float k = clamp(1.0 - r, 0.0, 1.0);\n"     /* l'Animone qui éclaire : une lumière ronde autour de lui */
     "    col += c * uLampeC.rgb * k * (0.6 + 0.4*max(dot(n, e / (r * uLampe.w + 0.001)), 0.0)) * (1.0 - lum) * clamp(1.0 - col, 0.0, 1.0);\n"
     "    b = mix(b, smoothstep(0.6, 1.0, r), uLampeC.a); }\n"     /* dans une grotte noire, l'ombre se compte depuis lui, plus depuis la caméra */
-    "  gl_FragColor = vec4(mix(col, uBrume, b*(1.0 - lum*0.6)), uTeinte.a); }\n";
+    "  gl_FragColor = vec4(mix(peindre(col), uBrume, b*(1.0 - lum*0.6)), uTeinte.a); }\n";
 /* le même, pour un modèle avec squelette : chaque sommet suit jusqu'à 4 os (32 os au plus, 3 lignes de matrice par os) */
 #define OS_MAX 32
 static const char *VS3D_OS =
@@ -99,7 +114,7 @@ static GLuint TEX_MODELES;   /* l'atlas des textures des modèles (textures.h) :
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
 typedef struct { int appels, triangles, blocs, blocsVus, panneaux, ombreA, ombreT; } Stats;      /* ombreA, ombreT : les dessins des cartes d'ombre, comptés à part */
 static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
-typedef struct { GLint vp, m, vent, pousse, nuages, brins, coupe, voile, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur, ombreM, ombreF, ombreD, lumM, lumY, allume; } Uniformes3D;
+typedef struct { GLint vp, m, vent, pousse, nuages, brins, coupe, voile, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur, ombreM, ombreF, ombreD, lumM, lumY, allume, peint; } Uniformes3D;
 static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
 static GLint U2proj;
 
@@ -409,6 +424,7 @@ static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
         glUniform1f(u->coupe, SCENE_COUPE); glUniform3f(u->voile, NATV.voile[0], NATV.voile[1], NATV.voile[2]);
         glUniformMatrix4fv(u->ombreM, 1, GL_FALSE, ECL.m.m); glUniform4f(u->ombreF, ECL.decor, ECL.persos, ECL.force, 0); glUniform3f(u->ombreD, ECL.dx, ECL.dy, ECL.dk);
         glUniform4f(u->lumM, ECL.lx, ECL.lz, ECL.lk, ECL.lum); glUniform1f(u->lumY, ECL.ly); glUniform1f(u->allume, ECL.allume);
+        glUniform4f(u->peint, PEINT.r, PEINT.j, PEINT.b, PEINT.on && !k);      /* les personnages et les Animones gardent leurs couleurs */
         glUniform4f(u->lampe, LAMPE.x, LAMPE.y, LAMPE.z, LAMPE_R); glUniform4f(u->lampeC, LAMPE_C.x, LAMPE_C.y, LAMPE_C.z, LAMPE_NOIR);
     }
     glUniform4fv(U3.vent, 1, NATV.vent); glUniform4fv(U3.pousse, NPOUSSE, NATV.pousse[0]); glUniform3fv(U3.nuages, 1, NATV.nuages); glUniform4f(U3.brins, 0, 0, 0, 0);   /* (P3) */
@@ -483,7 +499,7 @@ static void renduInit(void) {
         u->vp = U("uVP"); u->m = U("uM"); u->vent = U("uVent"); u->pousse = U("uPousse"); u->nuages = U("uNuages"); u->brins = U("uBrins"); u->coupe = U("uCoupe"); u->voile = U("uVoile"); u->soleil = U("uSoleil"); u->soleilC = U("uSoleilC");
         u->ciel = U("uCiel"); u->sol = U("uSol"); u->brume = U("uBrume"); u->brumeD = U("uBrumeD"); u->cam = U("uCam"); u->teinte = U("uTeinte");
         u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs"); u->lampe = U("uLampe"); u->lampeC = U("uLampeC");
-        u->ombreM = U("uOmbreM"); u->ombreF = U("uOmbreF"); u->ombreD = U("uOmbreD"); u->lumM = U("uLumM"); u->lumY = U("uLumY"); u->allume = U("uAllume");
+        u->ombreM = U("uOmbreM"); u->ombreF = U("uOmbreF"); u->ombreD = U("uOmbreD"); u->lumM = U("uLumM"); u->lumY = U("uLumY"); u->allume = U("uAllume"); u->peint = U("uPeint");
         glUseProgram(p); glUniform1i(U("uAtlas"), 0); glUniform1i(U("uOmbreT"), 1); glUniform1i(U("uLumT"), 2); glUniform1i(U("uSols"), 3);
 #undef U
     }

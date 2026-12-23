@@ -111,6 +111,7 @@ static const char *FS_EAU =
     "varying vec3 vC; varying vec3 vW; varying float vD; uniform sampler2D uAtlas; uniform sampler2D uMiroir;\n"
     "uniform vec2 uT; uniform vec4 uEcran; uniform vec4 uReg; uniform vec3 uCam; uniform vec3 uSoleil; uniform vec3 uSoleilC; uniform vec3 uCiel; uniform vec3 uCielH;\n"
     "uniform vec3 uBrume; uniform vec2 uBrumeD; uniform vec4 uRonds[8]; uniform float uOpac; uniform float uFond;\n"     /* uEcran : 1 / taille, vrai reflet, case de la texture ; uReg : écume, reflets, brillance, nuit */
+    PEINT_GLSL
     "float motif(vec2 p){ vec2 o = vec2(mod(uEcran.w, 16.0), floor(uEcran.w/16.0))*128.0; return texture2D(uAtlas, (o + 0.5 + fract(p)*127.0)/2048.0).r; }\n"
     "void main(){ vec2 p = vW.xz; float t = uT.x;\n"
     "  vec2 g = vec2(sin(p.y*1.3 + t*0.9), sin(p.x*1.1 - t*0.7))*0.12;\n"
@@ -130,8 +131,8 @@ static const char *FS_EAU =
     "  float mousse = (1.0 - smoothstep(0.10, 0.15, e)) + 0.5*(smoothstep(0.24, 0.27, e) - smoothstep(0.29, 0.33, e));\n"
     "  mousse = clamp(mousse*uReg.x + rond*0.75, 0.0, 1.0); col = mix(col, jour*1.02, mousse*0.8);\n"
     "  float d = length(uCam - vW); float br = clamp((d - uBrumeD.x)/(uBrumeD.y - uBrumeD.x), 0.0, 1.0); br = br*(0.6 + 0.4*br);\n"
-    "  gl_FragColor = vec4(mix(col, uBrume, br), max(mix(0.66, 0.86, vD), mousse*0.9)*uOpac*(uFond > 0.5 ? smoothstep(0.17, 0.42, vD)*0.95 : 1.0)); }\n";
-static GLuint PEAU; static struct { GLint vp, t, ecran, reg, cam, soleil, soleilC, ciel, cielH, brume, brumeD, ronds, opac, fond; } UE;
+    "  gl_FragColor = vec4(mix(peindre(col), uBrume, br), max(mix(0.66, 0.86, vD), mousse*0.9)*uOpac*(uFond > 0.5 ? smoothstep(0.17, 0.42, vD)*0.95 : 1.0)); }\n";
+static GLuint PEAU; static struct { GLint vp, t, ecran, reg, cam, soleil, soleilC, ciel, cielH, brume, brumeD, ronds, opac, fond, peint; } UE;
 static float RONDS[NRONDS][4]; static int ROND_I;       /* x, z, âge (0 à 1), force */
 static void natureRond(float x, float z, float force) { float *r = RONDS[ROND_I = (ROND_I + 1) % NRONDS]; r[0] = x; r[1] = z; r[2] = 0; r[3] = force; }
 /* la distance au bord le plus proche (0 à 1 m) d'un point de la case d'eau (x, y) */
@@ -159,7 +160,7 @@ static void eauDessiner(const Mesh *m, float vagues, int miroir, float ecume, fl
     glUniform4f(UE.reg, ecume * natN("eau", "ecume", 1), natN("eau", "reflets", 1), natN("eau", "brillance", 1), a->nuit);
     glUniform3f(UE.cam, CAM.x, CAM.y, CAM.z); glUniform3f(UE.soleil, a->soleil.x, a->soleil.y, a->soleil.z); glUniform3f(UE.soleilC, a->soleilC.x, a->soleilC.y, a->soleilC.z);
     glUniform3f(UE.ciel, a->ciel.x, a->ciel.y, a->ciel.z); glUniform3f(UE.cielH, a->cielHaut.x, a->cielHaut.y, a->cielHaut.z);
-    glUniform3f(UE.brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(UE.brumeD, a->brumeProche, a->brumeLoin); glUniform4fv(UE.ronds, NRONDS, RONDS[0]); glUniform1f(UE.opac, opac); glUniform1f(UE.fond, vagues > 0 ? 0.f : 1.f);      /* fond : une flaque, au bord fondu */
+    glUniform3f(UE.brume, a->brume.x, a->brume.y, a->brume.z); glUniform2f(UE.brumeD, a->brumeProche, a->brumeLoin); glUniform4fv(UE.ronds, NRONDS, RONDS[0]); glUniform4f(UE.peint, PEINT.r, PEINT.j, PEINT.b, (float)PEINT.on); glUniform1f(UE.opac, opac); glUniform1f(UE.fond, vagues > 0 ? 0.f : 1.f);      /* fond : une flaque, au bord fondu */
     glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, miroir ? MIROIR.tex : TEX_MODELES); glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, TEX_MODELES);
     glBindBuffer(GL_ARRAY_BUFFER, m->vbo);
     glEnableVertexAttribArray(0); glDisableVertexAttribArray(1); glEnableVertexAttribArray(2); glEnableVertexAttribArray(5);
@@ -347,7 +348,7 @@ static void natureInit(void) {
     PEAU = programme(VS_EAU, FS_EAU, 0); PIMG = programme(VS_IMAGE3D, FS_IMAGE3D, 0);
 #define U(n) glGetUniformLocation(PEAU, n)
     UE.vp = U("uVP"); UE.t = U("uT"); UE.ecran = U("uEcran"); UE.reg = U("uReg"); UE.cam = U("uCam"); UE.soleil = U("uSoleil"); UE.soleilC = U("uSoleilC"); UE.ciel = U("uCiel"); UE.cielH = U("uCielH");
-    UE.brume = U("uBrume"); UE.brumeD = U("uBrumeD"); UE.ronds = U("uRonds"); UE.opac = U("uOpac"); UE.fond = U("uFond"); glUseProgram(PEAU); glUniform1i(U("uAtlas"), 0); glUniform1i(U("uMiroir"), 1);
+    UE.brume = U("uBrume"); UE.brumeD = U("uBrumeD"); UE.ronds = U("uRonds"); UE.opac = U("uOpac"); UE.fond = U("uFond"); UE.peint = U("uPeint"); glUseProgram(PEAU); glUniform1i(U("uAtlas"), 0); glUniform1i(U("uMiroir"), 1);
 #undef U
 #define U(n) glGetUniformLocation(PIMG, n)
     UI3.vp = U("uVP"); UI3.cam = U("uCam"); UI3.brume = U("uBrume"); UI3.brumeD = U("uBrumeD"); UI3.jour = U("uJour"); glUseProgram(PIMG); glUniform1i(U("uAtlas"), 0);
