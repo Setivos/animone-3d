@@ -562,6 +562,7 @@ static void attGeste(float x, float y, float dx, float dy) {
 }
 static void attBalaye(int sens) { attGeste(ECR_L / 2, ECR_H / 2, -sens * ECR_H * .3f, 6); }       /* 1 : vers la gauche */
 #include "jeux3d_essai.h"
+#include "quetes3d_essai.h"
 static void attGlisse(float dy) { attGeste(ECR_L / 4, ECR_H * .7f, 3, dy); }
 static int autotestTactile(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); VUE_DRESSEURS = 0;
@@ -3731,6 +3732,7 @@ static int autotestMaj(float dt) {
             P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); suivante(); }
         #undef SO_ALLER
         } break;
+    case 107: if (quetes3dEssai()) suivante(); break;      /* les quêtes de la 3D et le Val d'Aquarelle (steve, 2026-12-23) : quetes3d_essai.h */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

@@ -4,13 +4,13 @@
  "hauteur": 26,
  "sol": [
   "kkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkWkkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkWWWWkkkkkkkkkkkkkkkkkkkk",
-  "kkkWWWWWkkkkkkkkkkkkkkkkkkkk",
-  "kkkWWWWWWkk===========kkkkkk",
-  "kkkWWWWWWkk============kkkkk",
-  "kkkkkkkkkkk==k==kkkkkkk=kkkk",
+  "kkkkkkkkkkkkZZZkkkkkkkkkkkkk",
+  "kkkkkWkkkkkkZZZZZZkkkkkkkkkk",
+  "kkkkWWWWkkkZZZZZZZkkkkkkkkkk",
+  "kkkWWWWWkkkZZZZZZZkkkkkkkkkk",
+  "kkkWWWWWWkkZZZZZZZ====kkkkkk",
+  "kkkWWWWWWkk=====ZZ=====kkkkk",
+  "kkkkkkkkkkk=====kkkkkkk=kkkk",
   "kkkkkkkkkkk==kkkkkkkkkk==kkk",
   "kkkkkkkkkkk==kkkkkkkkkk=kkkk",
   "kkkkkkkkkkk==kkkkkkkkk==kkkk",
@@ -241,16 +241,16 @@
   },
   {
    "type": "feuille-dessin",
-   "x": 18,
-   "y": 2
-  },
-  {
-   "type": "arbre-encre",
    "x": 19,
    "y": 2
   },
   {
-   "type": "encrier",
+   "type": "arbre-encre",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "buisson",
    "x": 27,
    "y": 2
   },
@@ -260,23 +260,23 @@
    "y": 3
   },
   {
+   "type": "arbre-encre",
+   "x": 1,
+   "y": 3
+  },
+  {
    "type": "champignons",
-   "x": 11,
+   "x": 19,
    "y": 3
   },
   {
    "type": "arbre-encre",
-   "x": 17,
+   "x": 20,
    "y": 3
   },
   {
    "type": "champignons",
-   "x": 21,
-   "y": 3
-  },
-  {
-   "type": "champignons",
-   "x": 26,
+   "x": 24,
    "y": 3
   },
   {
@@ -287,6 +287,11 @@
   {
    "type": "arbre-encre",
    "x": 0,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 2,
    "y": 4
   },
   {
@@ -300,11 +305,6 @@
    "y": 4
   },
   {
-   "type": "arbre-encre",
-   "x": 23,
-   "y": 4
-  },
-  {
    "type": "buisson",
    "x": 27,
    "y": 4
@@ -312,11 +312,6 @@
   {
    "type": "buisson",
    "x": 0,
-   "y": 5
-  },
-  {
-   "type": "arbre-encre",
-   "x": 9,
    "y": 5
   },
   {
@@ -325,8 +320,8 @@
    "y": 5
   },
   {
-   "type": "champignons",
-   "x": 23,
+   "type": "arbre-encre",
+   "x": 24,
    "y": 5
   },
   {
@@ -340,18 +335,13 @@
    "y": 6
   },
   {
-   "type": "buisson",
+   "type": "encrier",
    "x": 27,
    "y": 6
   },
   {
-   "type": "buisson",
+   "type": "encrier",
    "x": 0,
-   "y": 7
-  },
-  {
-   "type": "arbre-encre",
-   "x": 10,
    "y": 7
   },
   {
@@ -361,7 +351,7 @@
   },
   {
    "type": "arbre-encre",
-   "x": 26,
+   "x": 22,
    "y": 7
   },
   {
@@ -376,12 +366,7 @@
   },
   {
    "type": "arbre-encre",
-   "x": 9,
-   "y": 8
-  },
-  {
-   "type": "champignons",
-   "x": 14,
+   "x": 7,
    "y": 8
   },
   {
@@ -420,12 +405,7 @@
    "y": 8
   },
   {
-   "type": "arbre-encre",
-   "x": 26,
-   "y": 8
-  },
-  {
-   "type": "buisson",
+   "type": "encrier",
    "x": 27,
    "y": 8
   },
@@ -435,7 +415,12 @@
    "y": 9
   },
   {
-   "type": "champignons",
+   "type": "arbre-encre",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "type": "arbre-encre",
    "x": 7,
    "y": 9
   },
@@ -475,6 +460,11 @@
    "y": 9
   },
   {
+   "type": "champignons",
+   "x": 21,
+   "y": 9
+  },
+  {
    "type": "arbre-encre",
    "x": 27,
    "y": 9
@@ -486,11 +476,6 @@
   },
   {
    "type": "feuille-dessin",
-   "x": 6,
-   "y": 10
-  },
-  {
-   "type": "arbre-encre",
    "x": 13,
    "y": 10
   },
@@ -525,23 +510,23 @@
    "y": 10
   },
   {
+   "type": "arbre-encre",
+   "x": 26,
+   "y": 10
+  },
+  {
    "type": "encrier",
    "x": 27,
    "y": 10
   },
   {
-   "type": "buisson",
+   "type": "encrier",
    "x": 0,
    "y": 11
   },
   {
-   "type": "arbre-encre",
-   "x": 2,
-   "y": 11
-  },
-  {
-   "type": "encrier",
-   "x": 4,
+   "type": "champignons",
+   "x": 13,
    "y": 11
   },
   {
@@ -550,118 +535,113 @@
    "y": 11
   },
   {
-   "type": "feuille-dessin",
+   "type": "encrier",
    "x": 17,
    "y": 11
   },
   {
    "type": "arbre-encre",
-   "x": 24,
+   "x": 20,
    "y": 11
   },
   {
-   "type": "arbre-encre",
-   "x": 27,
-   "y": 11
-  },
-  {
-   "type": "arbre-encre",
-   "x": 0,
-   "y": 12
-  },
-  {
-   "type": "arbre-encre",
-   "x": 24,
-   "y": 12
-  },
-  {
-   "type": "buisson",
-   "x": 27,
-   "y": 12
-  },
-  {
-   "type": "buisson",
-   "x": 0,
-   "y": 13
-  },
-  {
-   "type": "hautes-herbes-foret",
-   "x": 8,
-   "y": 13
-  },
-  {
-   "type": "hautes-herbes-foret",
-   "x": 9,
-   "y": 13
-  },
-  {
-   "type": "encrier",
-   "x": 11,
-   "y": 13
-  },
-  {
-   "type": "champignons",
-   "x": 25,
-   "y": 13
-  },
-  {
-   "type": "arbre-encre",
-   "x": 27,
-   "y": 13
-  },
-  {
-   "type": "arbre-encre",
-   "x": 0,
-   "y": 14
-  },
-  {
-   "type": "lampadaire-pinceau",
-   "x": 4,
-   "y": 14
-  },
-  {
-   "type": "hautes-herbes-foret",
-   "x": 7,
-   "y": 14
-  },
-  {
-   "type": "hautes-herbes-foret",
-   "x": 8,
-   "y": 14
-  },
-  {
-   "type": "hautes-herbes-foret",
-   "x": 9,
-   "y": 14
-  },
-  {
-   "type": "hautes-herbes-foret",
-   "x": 10,
-   "y": 14
-  },
-  {
-   "type": "hautes-herbes-foret",
-   "x": 11,
-   "y": 14
-  },
-  {
-   "type": "arbre-encre",
+   "type": "feuille-dessin",
    "x": 23,
+   "y": 11
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 12
+  },
+  {
+   "type": "encrier",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 13
+  },
+  {
+   "type": "encrier",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "arbre-encre",
+   "x": 27,
+   "y": 13
+  },
+  {
+   "type": "arbre-encre",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 3,
+   "y": 14
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 8,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 9,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 10,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes-foret",
+   "x": 11,
    "y": 14
   },
   {
    "type": "feuille-dessin",
    "x": 24,
-   "y": 14
-  },
-  {
-   "type": "feuille-dessin",
-   "x": 25,
-   "y": 14
-  },
-  {
-   "type": "arbre-encre",
-   "x": 26,
    "y": 14
   },
   {
@@ -672,6 +652,21 @@
   {
    "type": "buisson",
    "x": 0,
+   "y": 15
+  },
+  {
+   "type": "arbre-encre",
+   "x": 2,
+   "y": 15
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 3,
+   "y": 15
+  },
+  {
+   "type": "arbre-encre",
+   "x": 4,
    "y": 15
   },
   {
@@ -696,22 +691,22 @@
   },
   {
    "type": "arbre-encre",
-   "x": 25,
-   "y": 15
-  },
-  {
-   "type": "arbre-encre",
-   "x": 26,
-   "y": 15
-  },
-  {
-   "type": "arbre-encre",
    "x": 27,
    "y": 15
   },
   {
    "type": "arbre-encre",
    "x": 0,
+   "y": 16
+  },
+  {
+   "type": "arbre-encre",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "arbre-encre",
+   "x": 4,
    "y": 16
   },
   {
@@ -736,7 +731,7 @@
   },
   {
    "type": "champignons",
-   "x": 13,
+   "x": 23,
    "y": 16
   },
   {
@@ -747,11 +742,6 @@
   {
    "type": "buisson",
    "x": 0,
-   "y": 17
-  },
-  {
-   "type": "arbre-encre",
-   "x": 2,
    "y": 17
   },
   {
@@ -775,7 +765,7 @@
    "y": 17
   },
   {
-   "type": "encrier",
+   "type": "arbre-encre",
    "x": 23,
    "y": 17
   },
@@ -790,8 +780,13 @@
    "y": 18
   },
   {
+   "type": "encrier",
+   "x": 4,
+   "y": 18
+  },
+  {
    "type": "arbre-encre",
-   "x": 13,
+   "x": 18,
    "y": 18
   },
   {
@@ -800,18 +795,8 @@
    "y": 18
   },
   {
-   "type": "encrier",
+   "type": "buisson",
    "x": 0,
-   "y": 19
-  },
-  {
-   "type": "arbre-encre",
-   "x": 3,
-   "y": 19
-  },
-  {
-   "type": "arbre-encre",
-   "x": 4,
    "y": 19
   },
   {
@@ -826,12 +811,22 @@
   },
   {
    "type": "arbre-encre",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "arbre-encre",
    "x": 27,
    "y": 19
   },
   {
    "type": "arbre-encre",
    "x": 0,
+   "y": 20
+  },
+  {
+   "type": "arbre-encre",
+   "x": 1,
    "y": 20
   },
   {
@@ -875,7 +870,7 @@
    "y": 20
   },
   {
-   "type": "buisson",
+   "type": "encrier",
    "x": 27,
    "y": 20
   },
@@ -946,12 +941,17 @@
   },
   {
    "type": "arbre-encre",
-   "x": 2,
+   "x": 5,
    "y": 22
   },
   {
    "type": "arbre-encre",
-   "x": 3,
+   "x": 7,
+   "y": 22
+  },
+  {
+   "type": "arbre-encre",
+   "x": 11,
    "y": 22
   },
   {
@@ -1021,21 +1021,11 @@
   },
   {
    "type": "champignons",
-   "x": 2,
-   "y": 23
-  },
-  {
-   "type": "encrier",
    "x": 7,
    "y": 23
   },
   {
    "type": "encrier",
-   "x": 11,
-   "y": 23
-  },
-  {
-   "type": "feuille-dessin",
    "x": 12,
    "y": 23
   },
@@ -1091,7 +1081,17 @@
   },
   {
    "type": "encrier",
-   "x": 23,
+   "x": 1,
+   "y": 24
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 2,
+   "y": 24
+  },
+  {
+   "type": "feuille-dessin",
+   "x": 5,
    "y": 24
   },
   {
@@ -1110,7 +1110,7 @@
    "y": 25
   },
   {
-   "type": "buisson",
+   "type": "encrier",
    "x": 2,
    "y": 25
   },
@@ -1120,7 +1120,7 @@
    "y": 25
   },
   {
-   "type": "encrier",
+   "type": "buisson",
    "x": 4,
    "y": 25
   },
@@ -1130,7 +1130,7 @@
    "y": 25
   },
   {
-   "type": "buisson",
+   "type": "encrier",
    "x": 6,
    "y": 25
   },
@@ -1140,7 +1140,7 @@
    "y": 25
   },
   {
-   "type": "buisson",
+   "type": "encrier",
    "x": 8,
    "y": 25
   },
@@ -1160,7 +1160,7 @@
    "y": 25
   },
   {
-   "type": "encrier",
+   "type": "buisson",
    "x": 16,
    "y": 25
   },

@@ -78,7 +78,7 @@ static void q3Texte(const EtapeQ *e, char *b, size_t n) {
     else if (e->type == QO_ATTRAPER) { int s = espIdx(e->id); snprintf(b, n, "Attraper %s", s >= 0 ? ESP[s].nom : e->id); }
     else if (e->type == QO_ESPECES) snprintf(b, n, "Attraper %d Animones différents", e->nombre);
     else snprintf(b, n, "Voir ce que dit le carnet");
-    if (queteBut(e) > 1 && !q3Faite(e)) { size_t l = strlen(b); int a = queteAvance(e); snprintf(b + l, n - l, " (%d / %d)", a > queteBut(e) ? queteBut(e) : a, queteBut(e)); }
+    if (queteBut(e) > 1 && !q3Faite(e) && queteEtat(e->q) != 3) { size_t l = strlen(b); int a = queteAvance(e); snprintf(b + l, n - l, " (%d / %d)", a > queteBut(e) ? queteBut(e) : a, queteBut(e)); }
 }
 static const EtapeQ *q3Courante(int i) { if (i < 0 || i >= NQU || queteEtat(i) != 1) return NULL; int k = queteEtape(&QU[i]); return k < QU[i].net ? &QU[i].et[k] : NULL; }
 static int q3Moment(cJSON *j) { const char *m = jstr(j, "moment", ""); return !m[0] || (!strcmp(m, "nuit") ? estNuit() : !strcmp(m, "jour") ? !estNuit() : 1); }
@@ -429,6 +429,7 @@ static void q3Suivi(void) {
     e2Toile(); float X = 18, Y = 150, L = 330;
     if (et == 2) snprintf(t, sizeof t, "Retourne voir %s.", QU[i].donQui[0] ? QU[i].donQui : "la personne qui te l'a demandé"); else queteTexteEtape(&QU[i], queteEtape(&QU[i]), t, sizeof t);
     int nl = wrapText(t, 0, 0, L - 74, 18, INK, 22, -1, 0); float h = 40 + nl * 22 + (lieu[0] ? 22 : 0); if (h < 72) h = 72;
+    RECUS_BAS = Y2 + (Y + h + 12) * K2;          /* les objets reçus s'affichent dessous (icones.h) */
     fillRRect(X - 2, Y - 2, L + 4, h + 4, 18, WITHA(INK, .75f)); fillRRect(X, Y, L, h, 16, WITHA(CREAM, .93f)); fillRRect(X, Y, 9, h, 5, q3GenreCol(QU[i].genre));
     text(QU[i].nom, X + 22, Y + 19, textW(QU[i].nom, 21) > L - 80 ? 17 : 21, INK, 0, 0, INK);
     wrapText(t, X + 22, Y + 43, L - 74, 18, DOUX2, 22, -1, 1);

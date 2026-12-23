@@ -307,7 +307,7 @@
    "y": 10,
    "id": 1,
    "texte": [
-    "Un rideau de cristal ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."
+    "Une barrière ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."
    ],
    "barriere": true,
    "drapeau": "pigment-rideau"
@@ -318,7 +318,7 @@
    "y": 10,
    "id": 2,
    "texte": [
-    "Un rideau de cristal ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."
+    "Une barrière ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."
    ],
    "barriere": true,
    "drapeau": "pigment-rideau"
@@ -363,7 +363,7 @@
    "y": 17,
    "id": 7,
    "texte": [
-    "Les deux dalles brillent. Le levier tourne tout seul, clic, clic, clic !|Au nord, le rideau de cristal se met à fondre..."
+    "Les deux dalles brillent. Le levier tourne tout seul, clic, clic, clic !|Au nord, la barrière s'ouvre toute seule..."
    ],
    "interrupteur": true,
    "drapeau": "pigment-rideau",

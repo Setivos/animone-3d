@@ -21,10 +21,10 @@ def decor(nom, titre, **k):
 
 
 # ------------------------------------------------------------------------------------------------ les modèles : ce qu'on trouve
-def tache(m, x, y, z, r, col, n=5):
+def tache(m, x, y, z, r, col, n=4):
     """une tache de peinture bien ronde, avec ses gouttes"""
-    m.tube(x, y, z, r, .02, col, seg=12)
-    for i in range(n): a = i * 6.2832 / n + .4; m.boule(x + math.cos(a) * r * .95, y, z + math.sin(a) * r * .95, r * .34, .014, r * .34, col, seg=7, lat=4)
+    m.tube(x, y, z, r, .02, col, seg=10)
+    for i in range(n): a = i * 6.2832 / n + .4; m.boule(x + math.cos(a) * r * .95, y, z + math.sin(a) * r * .95, r * .38, .014, r * .38, col, seg=6, lat=3)
 def pinceau(m, x, y, z, h, col, r=.05, rot=(0, 0, 0)):
     """un pinceau debout, les poils en haut"""
     m.f('cylindre', (x, y + h * .36, z), (r, h * .72, r), BOIS, rot, 'bois-doux', 1, seg=8, bas=.6); m.f('cylindre', (x, y + h * .76, z), (r * 1.15, h * .1, r * 1.15), '#f2c14e', rot, seg=8)
@@ -96,20 +96,20 @@ def _(m):
     m.boule(0, 1.2, 0, .5, .44, .5, '#6a668a', seg=9, lat=6); m.boule(.32, 1.05, .1, .27, .24, .27, '#837fa6', seg=8, lat=5); m.boule(-.28, 1.35, -.06, .28, .24, .28, '#5a5678', seg=8, lat=5)
     for x, y, z in ((.3, .66, .22), (-.32, .72, .16)): m.boule(x, y, z, .035, .06, .035, ENCRE, seg=6, lat=4, anim='balance', axe='z', pivot=(x, y + .4, z), angle=6, vitesse=.6)
 @decor('buisson-pastel', 'Buisson pastel')
-def _(m): m.boule(0, .2, 0, .34, .24, .3, '#b8ecc0', seg=9, lat=5); m.boule(.2, .17, .12, .2, .16, .18, '#a0dcb0', seg=7, lat=4); [m.boule(x, y, z, .05, .045, .05, c, seg=6, lat=4) for x, y, z, c in ((-.16, .34, .16, ROSE), (.1, .4, .1, JAUNE), (.22, .3, .2, VIOLET))]
+def _(m): m.boule(0, .2, 0, .34, .24, .3, '#b8ecc0', seg=8, lat=4); m.boule(.2, .17, .12, .2, .16, .18, '#a0dcb0', seg=6, lat=3); [m.boule(x, y, z, .055, .05, .055, c, seg=5, lat=3) for x, y, z, c in ((-.16, .34, .16, ROSE), (.1, .4, .1, JAUNE), (.22, .3, .2, VIOLET))]
 def massif(nom, titre, col, coeur='#fff6d8'):
     @decor(nom, titre, traversable=True)
     def _(m):
         for i, (x, z, h) in enumerate(((-.28, -.24, .3), (.06, -.3, .36), (.3, -.1, .3), (-.1, .04, .38), (-.32, .2, .3), (.22, .24, .34))):
-            m.tube(x, h / 2, z, .014, h, '#86c890', seg=4); m.boule(x, h, z, .1, .06, .1, col, seg=7, lat=4); m.boule(x, h + .045, z, .04, .03, .04, coeur, seg=5, lat=3)
+            m.cone(x, h / 2, z, .02, h, '#86c890', seg=3); m.boule(x, h, z, .115, .07, .115, col, seg=6, lat=4); m.cone(x, h + .075, z, .045, .035, coeur, seg=4)
 for _n, _t, _c in (('rouges', 'rouges', ROUGE), ('oranges', 'orange', ORANGE), ('dorees', 'dorées', JAUNE), ('vertes', 'vertes', VERT), ('azur', 'azur', BLEU), ('violettes', 'violettes', VIOLET)): massif('massif-' + _n, 'Massif de fleurs ' + _t, _c)
 @decor('pot-de-peinture', 'Pot de peinture')
 def _(m): pot(m, 0, 0, 0, .28, .5, ROUGE); pinceau(m, .1, .3, -.05, .62, ROUGE, .035, (0, 0, -16)); tache(m, .32, .012, .26, .12, ROUGE, 4)
 def pot_de(c):
     m = Modele(); pot(m, 0, 0, 0, .28, .5, c); pinceau(m, .1, .3, -.05, .62, c, .035, (0, 0, -16)); tache(m, .32, .012, .26, .12, c, 4); return m.formes
 @decor('tache-de-peinture', 'Tache de peinture', traversable=True)
-def _(m): tache(m, 0, .012, 0, .3, ROSE, 6); m.boule(.38, .012, .3, .07, .014, .07, ROSE, seg=7, lat=4)
-def tache_de(c): m = Modele(); tache(m, .05, .012, 0, .27, c, 6); return m.formes
+def _(m): tache(m, 0, .012, 0, .3, ROSE, 5)
+def tache_de(c): m = Modele(); tache(m, .05, .012, 0, .27, c, 5); return m.formes
 @decor('lampadaire-pinceau', 'Lampadaire pinceau')
 def _(m):
     m.tube(0, .05, 0, .15, .1, PIERRE, seg=10); m.tube(0, .72, 0, .045, 1.35, '#f0dcc0', seg=8, bas=1.4, tex='bois-doux', rep=1); m.tube(0, 1.44, 0, .075, .14, '#f2c14e', seg=8); m.boule(0, 1.62, 0, .13, .17, .13, '#ffe6b0', seg=10, lat=7, lum=.7); m.cone(0, 1.83, 0, .07, .16, ROSE, seg=8, lum=.4)
@@ -149,7 +149,7 @@ VARIANTES = {'arbre-pastel': lambda: variantes(arbre_pastel, [(BLEU, '#b8e0f8', 
 # ------------------------------------------------------------------------------------------------ les bâtiments
 def maison_pot(m, col, fonce, porte):
     """une maison dans un pot de peinture : le couvercle fait le toit, la peinture coule sur les murs"""
-    m.tube(0, .1, 0, 1.36, .2, PIERRE, seg=16, tex='pierres-rondes'); m.tube(0, .95, 0, 1.12, 1.6, '#fbf4e6', seg=18, bas=1.0, haut=1.04, tex='crepi'); m.tube(0, .3, 0, 1.15, .1, col, seg=18); m.tube(0, 1.76, 0, 1.24, .13, GRIS, seg=18)
+    m.tube(0, .1, 0, 1.36, .2, PIERRE, seg=16, tex='pierres-rondes'); m.tube(0, .95, 0, 1.12, 1.6, '#fffaf0', seg=18, bas=1.0, haut=1.04, lum=.16); m.tube(0, .3, 0, 1.15, .1, col, seg=18); m.tube(0, 1.76, 0, 1.24, .13, GRIS, seg=18)
     m.toitrond([(1.18, 1.82), (.9, 2.1), (.5, 2.34), (.04, 2.46)], col, tex='crepi', boule=None, seg=18, rep=1)
     for i in range(9):                                  # les coulures
         a = math.radians(40 * i + 20); h = (.5, .28, .62, .34, .46, .3, .56, .38, .3)[i]
@@ -254,11 +254,11 @@ def renc(*l): return [dict(animone=a, min=n, max=m, poids=p, **({'moment': q[0]}
 def nuances(*l, chance=45): return {'chance': chance, 'liste': [dict(id=i, poids=p, **({'si': s[0]} if s else {})) for i, p, *s in l]}
 
 def sentier():
-    c = Carte('Sentier des Pinceaux', 28, 22, musique='route-1' if 0 else '', taux=11, meteo='beau:80, pluie:20', depart=[14, 19], promeneurs=['papillonette', 'fleurette', 'pissenlune'],
+    c = Carte('Sentier des Pinceaux', 28, 22, taux=11, meteo='beau:80, pluie:20', depart=[14, 19], promeneurs=['papillonette', 'fleurette', 'pissenlune'],
               rencontres=renc(('fleurette', 26, 29, 28), ('papillonette', 26, 29, 24), ('bobinou', 26, 29, 20), ('pissenlune', 27, 30, 16, 'nuit'), ('cameleaf', 27, 30, 14), ('arcenciou', 29, 31, 4, 'rare')), variantes=nuances(('pastel', 30), ('menthe', 26), ('lavis', 26), ('arcenciel', 2)))
     c.route([(13, 21), (13, 16), (8, 14), (8, 9), (14, 7), (14, 0)]); c.route([(8, 11), (19, 13), (22, 9)], l=1); c.ellipse(21, 8, 3.4, 2.6, '~', '0'); c.ellipse(14, 17, 3, 2.2, '%')
     c.route([(13, 21), (13, 17)])
-    for x in (13, 14): c.passage(x, 21, 'bourg-trefle', 17, 9)
+    for x in (13, 14): c.passage(x, 21, 'bourg-trefle', 17, 8)
     for x in (14, 15): c.passage(x, 0, 'bourg-pastel', 17, 26)
     c.qui('Panneau', 12, 19, ['Val d\'Aquarelle.', 'Un pays peint à la main. Attention, peinture fraîche !'], panneau=True)
     c.combat('Peintre du dimanche Gaspard', 9, 10, "On n'est pas dimanche ? Tant pis, je peins quand même. En garde !", 'bobinou:28:lavis, fleurette:28:pastel', "J'ai fait une tache. Une très grosse tache.", 'x+', 2)
@@ -307,7 +307,7 @@ def champs():
 
 def lac():
     c = Carte('Lac des Reflets', 30, 24, taux=12, depart=[2, 12], meteo='brume:20, beau:70, pluie:10', promeneurs=['miroitin', 'goutelette', 'dauphinou'],
-              rencontres=renc(('goutelette', 28, 31, 24), ('mouettine', 28, 31, 20), ('miroitin', 29, 32, 18), ('sorbetin', 28, 31, 14), ('paonbelle', 31, 33, 5, 'rare'), ('koinou', 28, 32, 30, 'eau'), ('perlinou', 28, 32, 20, 'eau'), ('aubelin', 29, 31, 12, 'matin') if 0 else ('aubelin', 29, 31, 10)), variantes=nuances(('lavis', 34), ('pastel', 18), ('menthe', 22), ('arcenciel', 2)))
+              rencontres=renc(('goutelette', 28, 31, 24), ('mouettine', 28, 31, 20), ('miroitin', 29, 32, 18), ('sorbetin', 28, 31, 14), ('paonbelle', 31, 33, 5, 'rare'), ('koinou', 28, 32, 30, 'eau'), ('perlinou', 28, 32, 20, 'eau'), ('aubelin', 29, 31, 10)), variantes=nuances(('lavis', 34), ('pastel', 18), ('menthe', 22), ('arcenciel', 2)))
     c.ellipse(15, 12.5, 9.4, 6.6, '~', '0', .06); c.ellipse(15, 12.5, 2.7, 2.1, 'X', '1', 0)
     c.route([(0, 11), (4, 11), (4, 18), (10, 20), (20, 20), (26, 17), (26, 6), (20, 3), (15, 3), (15, 0)]); c.route([(4, 11), (4, 5), (10, 3), (15, 3)], l=1)
     for y in range(3, 11): 
@@ -329,9 +329,9 @@ def grotte():
     for e in ((12, 18, 4.6, 3), (5, 13, 3.8, 3.4), (18.5, 13, 4, 3.4), (12, 5, 5.4, 3.6)): c.ellipse(*e, 'c', '1', .05)
     c.route([(12, 18), (6, 13)], 'c'); c.route([(12, 18), (18, 13)], 'c'); c.route([(11, 13), (11, 6)], 'c'); c.route([(5, 13), (18, 13)], 'c'); c.route([(12, 21), (12, 17)], 'c', 1)
     c.passage(12, 21, 'lac-des-reflets', 15, 1)
-    for x in (11, 12): c.qui('barriere', x, 10, ["Un rideau de cristal ferme le passage. Trois dalles brillent quelque part dans la grotte..."] if 0 else ["Un rideau de cristal ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."], barriere=True, drapeau='pigment-dalle-1 & pigment-dalle-2' if 0 else 'pigment-rideau')
+    for x in (11, 12): c.qui('barriere', x, 10, ["Une barrière ferme le passage. Deux dalles brillent dans la grotte, une de chaque côté..."], barriere=True, drapeau='pigment-rideau')
     c.qui('rocher', 5, 13, [], rocher=True); c.qui('plaque', 3, 13, [], plaque=True, drapeau='pigment-dalle-1'); c.qui('rocher', 19, 12, [], rocher=True); c.qui('plaque', 19, 10, [], plaque=True, drapeau='pigment-dalle-2')
-    c.qui('interrupteur', 14, 17, ["Les deux dalles brillent. Le levier tourne tout seul, clic, clic, clic !|Au nord, le rideau de cristal se met à fondre..."], interrupteur=True, drapeau='pigment-rideau', si='pigment-dalle-1 & pigment-dalle-2')
+    c.qui('interrupteur', 14, 17, ["Les deux dalles brillent. Le levier tourne tout seul, clic, clic, clic !|Au nord, la barrière s'ouvre toute seule..."], interrupteur=True, drapeau='pigment-rideau', si='pigment-dalle-1 & pigment-dalle-2')
     c.qui('Levier endormi', 14, 17, ["Un vieux levier, bien coincé.", "Dessous, un petit dessin : deux rochers, deux dalles... et un sourire."], panneau=True, si='!pigment-dalle-1 | !pigment-dalle-2')
     c.qui('Prismalion', 12, 4, ["Un grand fauve de cristal dort sur le dernier pigment, le rouge.|Il ouvre un œil. L'encre lui coule du museau : il a l'air perdu..."], animone='prismalion', niveau=36, variante='encre', gardien=True, drapeau='pigment-rouge', donne='bonbon-dore:2', argent=3000, si='quete:les-trois-pigments & pigment-bleu')
     c.combat('Mineur Vermillon', 17, 14, "Je cherche le rouge depuis trente ans. Trente ans ! En garde !", 'cristalin:32:couchant, taupiforet:33:couchant', "Bah. Trente ans et un jour.", 'x-', 2); c.qui('coffre', 15, 4, [], coffre=True, donne='eclat-cristal:5'); c.qui('objet', 3, 15, [], objet=True, donne='quartz-rose:1')
@@ -348,7 +348,7 @@ def foret():
               rencontres=renc(('hiboulune', 32, 35, 24), ('araignette', 32, 35, 22), ('fantochat', 32, 35, 20), ('corbouille', 32, 35, 18), ('marionnuit', 34, 36, 6, 'rare'), ('spectrou', 32, 35, 16, 'nuit')), variantes=nuances(('encre', 40), ('croquis', 20, '!quete:les-couleurs-envolees:finie'), ('arcenciel', 3), ('pastel', 24, 'quete:les-couleurs-envolees:finie')))
     c.route([(13, 25), (13, 20), (5, 19), (5, 12), (11, 11), (11, 6), (20, 5), (14, 6)], '='); c.route([(13, 20), (22, 19), (22, 12), (16, 13)], '=', 1); c.route([(20, 5), (24, 8), (22, 12)], '=', 1); c.ellipse(18, 15.5, 2.6, 1.8, 'W', '0'); c.ellipse(6, 5, 3, 2.4, 'W', '0')
     for x in (13, 14): c.passage(x, 25, 'bourg-pastel', 17, 1)
-    c.maison('tour-croquis', 14, 3); c.passage(14, 5, 'tour-du-croquis', 6, 13, si='quete:les-couleurs-envolees | quete:les-couleurs-envolees:finie', refus="Une tour de papier se dresse derrière les arbres, mais la porte n'est qu'un dessin...|Quelqu'un à Bourg-Pastel sait peut-être comment l'ouvrir.")
+    c.ellipse(14.5, 4.6, 3.8, 3.4, 'Z'); c.route([(11, 6), (14, 6)]); c.maison('tour-croquis', 14, 3); c.passage(14, 5, 'tour-du-croquis', 6, 13, si='quete:les-couleurs-envolees | quete:les-couleurs-envolees:finie', refus="Une tour de papier se dresse derrière les arbres, mais la porte n'est qu'un dessin...|Quelqu'un à Bourg-Pastel sait peut-être comment l'ouvrir.")
     c.combat('Calligraphe Plumbago', 6, 16, "Une goutte d'encre, un combat. Une phrase complète.", 'corbouille:34:encre, fantochat:34:encre', "Point final.", 'x+', 2); c.combat('Poétesse Indigo', 20, 6, "« Forêt d'encre, forêt sombre... » Tu connais la suite ? Non ? En garde !", 'hiboulune:35:encre, marionnuit:35:encre, spectrou:35', "« ... où même les ombres font de l'ombre. » Voilà la suite.", 'x-', 2)
     c.qui('Gommard', 15, 22, ["[gene] Moi, je garde la forêt. Mais discrètement.|Gribouille est là-haut, dans la tour. Sois gentil avec lui, hein ?"], si='badge-palette & !quete:les-couleurs-envolees:finie'); c.qui('coffre', 25, 17, [], coffre=True, donne='hyper-bulle:2'); c.qui('coffre', 3, 9, [], coffre=True, donne='bonbon-dore:2'); c.qui('source', 9, 21, ["Une source d'encre claire. On y voit les étoiles, même en plein jour.", "Tes Animones trempent une patte : les voilà en pleine forme !"], source=True)
     for x, y in ((12, 22), (15, 19), (4, 14), (10, 9), (21, 4), (11, 5), (17, 4)): c.pose('lampadaire-pinceau', x, y)
@@ -381,7 +381,7 @@ CARTES = {
     'galerie-pastel': lambda: dedans('La Galerie', 9, 7, 'H', '#e8f4fb', (4, 6), ('bourg-pastel', 6, 20), [('cadre-perdu', x, 0) for x in (1, 3, 5, 7)] + [('plante', 0, 0), ('plante', 8, 0), ('statue-chat', 0, 4), ('canape', 8, 3), ('lampe', 0, 6), ('lampe', 8, 6)],
         [pnj('Conservateur Vernis', 4, 2, "On ne touche pas. On ne souffle pas. On peut soupirer, mais loin des toiles."), pnj('Tableau du nord', 1, 1, ["« Le bourg sous la neige ».", "Sous la peinture, quelqu'un a gratté un petit mot : « Cherche là où l'eau dort debout. »"], panneau=True), pnj('Tableau du sud', 7, 1, ["« Autoportrait d'un inconnu ».", "Il n'y a qu'un contour, sans couleur. Une larme est dessinée au crayon."], panneau=True)], tapis=(3, 3, 5, 5, 'y')),
     'maison-de-la-mairesse': lambda: dedans('Maison de la mairesse', 8, 6, 'a', '#ffe8d8', (3, 5), ('bourg-pastel', 11, 20), [('bibliotheque', 0, 0), ('bibliotheque', 1, 0), ('cheminee', 4, 0), ('plante', 7, 0), ('table', 5, 3), ('lampe', 0, 4), ('plante', 7, 5)], [pnj('Petit Siena', 2, 3, "Maman est mairesse. Moi, je suis chef des crayons. C'est plus important.")], tapis=(2, 2, 4, 3, 's')),
-    'tour-du-croquis': lambda: dedans('La Tour du Croquis', 13, 14, 'Z', '#eeeaf2', (6, 13), ('foret-d-encre', 14, 5), [('encrier', 0, 0), ('encrier', 12, 0), ('arbre-encre', 1, 3), ('arbre-encre', 11, 3), ('cadre-perdu', 3, 0), ('cadre-perdu', 9, 0), ('lampe', 0, 7), ('lampe', 12, 7), ('encrier', 0, 11), ('encrier', 12, 11)] + [('feuille-dessin', x, y) for x, y in ((3, 4), (9, 5), (2, 9), (10, 10), (5, 11), (8, 2))],
+    'tour-du-croquis': lambda: dedans('La Tour du Croquis', 13, 14, 'F', '#eeeaf2', (6, 13), ('foret-d-encre', 14, 5), [('encrier', 0, 0), ('encrier', 12, 0), ('arbre-encre', 1, 3), ('arbre-encre', 11, 3), ('cadre-perdu', 3, 0), ('cadre-perdu', 9, 0), ('lampe', 0, 7), ('lampe', 12, 7), ('encrier', 0, 11), ('encrier', 12, 11)] + [('feuille-dessin', x, y) for x, y in ((3, 4), (9, 5), (2, 9), (10, 10), (5, 11), (8, 2))],
         [pnj('Gribouille', 6, 3, "[triste] ...", si='!quete:les-couleurs-envolees:finie'), pnj('Gomette', 3, 7, "[gene] On voulait juste qu'il arrête de pleurer. Alors on a tout effacé, pour que tout le monde soit pareil.", si='!quete:les-couleurs-envolees:finie'), pnj('Vieux carnet', 6, 3, ["Un carnet de croquis, ouvert à la dernière page.", "« Merci. Signé : moi, en couleurs. »"], panneau=True, si='quete:les-couleurs-envolees:finie')]),
 }
 TENUES = {'Mairesse Sanguine': 'yeux:grands-cils:6a3a2a,cheveux:chignon:b8503a,haut:cape:d8604a,bas:jupe-plissee:8a3a3a,chaussures:babies:6b4426,chapeau:haut-de-forme:d8604a,accessoire:medaillon:f2c14e', 'Papi Fusain': 'yeux:endormis:4a4a4a,cheveux:degarni:c8c8d0,barbe:barbe-longue:d8d8e0,haut:gilet-capuche:6a6a78,bas:pantalon:4a4a58,chaussures:bottes:3a3a44',
@@ -422,7 +422,7 @@ OBJETS = [{'id': 'nuancier', 'nom': 'Nuancier', 'type': 'cle', 'prix': 0, 'descr
 
 # ------------------------------------------------------------------------------------------------ les quêtes du val
 Q = quetes3d.NOUVELLES; _n = len(Q); _a = len(quetes3d.ACTEURS); quete, acteur = quetes3d.quete, quetes3d.acteur
-acteur('bourg-trefle', 18, 9, 'Peintre Lavande', 'yeux:grands-cils:7a5ab0,cheveux:chignon:9a7ad0,haut:tablier-chef:fdf6e8,bas:jupe:b8a0e4,chaussures:babies:6a4a8a,chapeau:bandeau:ffadcb,accessoire:sacoche:c89a62', ['Un bon tableau, on a envie d\'y entrer.', 'Au sens propre, je veux dire.'], si='badges-r1-1')
+acteur('bourg-trefle', 18, 8, 'Peintre Lavande', 'yeux:grands-cils:7a5ab0,cheveux:chignon:9a7ad0,haut:tablier-chef:fdf6e8,bas:jupe:b8a0e4,chaussures:babies:6a4a8a,chapeau:bandeau:ffadcb,accessoire:sacoche:c89a62', ['Un bon tableau, on a envie d\'y entrer.', 'Au sens propre, je veux dire.'], si='badges-r1-1')
 P1, P2, P3, P4 = 'le-tableau-pale', 'les-trois-pigments', 'le-badge-palette', 'les-couleurs-envolees'
 quete(P1, 'Le tableau pâle', ('bourg-trefle', 'Peintre Lavande'), "Le grand tableau de Lavande perd ses couleurs, un peu plus chaque jour. Elle en est sûre : quelque chose ne va pas DEDANS.",
       "[triste] Regarde mon tableau. Hier encore, il y avait un arc-en-ciel entier.|Je crois que quelqu'un vole ses couleurs... de l'intérieur.", "[surprise] Des Gommes ? Et un inconnu tout gris ?|Alors c'est vrai, ce que racontait ma grand-mère : dans les tableaux, il y a des gens.",
@@ -489,7 +489,7 @@ quete('le-tableau-cache', 'Le tableau caché', ('galerie-pastel', 'Conservateur 
 @decor('pinceau-perdu', 'Pinceau perdu', traversable=True)
 def _(m): m.f('cylindre', (-.05, .05, 0), (.03, .4, .03), BOIS, (0, 0, 82), 'bois-doux', 1, seg=6); m.f('cylindre', (.17, .08, 0), (.038, .07, .038), '#f2c14e', (0, 0, 82), seg=7); m.f('sphere', (.26, .095, 0), (.09, .045, .045), BLEU, (0, 0, -8), seg=8, lat=5); tache(m, .36, .012, .04, .08, BLEU, 4)
 CHAP = [{'id': 'aquarelle', 'quete': P4, 'numero': 'Chapitre à part', 'titre': 'Les Couleurs envolées', 'texte': ["Ce soir-là, à Bourg-Pastel, on a dansé jusqu'à ce que les lanternes s'éteignent.", "Et sur le mur de la Galerie, « Autoportrait d'un inconnu » a changé de nom.", "Il s'appelle maintenant : « Gribouille, en couleurs »."], 'suite': 'La suite : des quêtes nouvelles au Val d\'Aquarelle, et la revanche d\'Iris.'}]
-ACCES = [{'carte': 'bourg-trefle', 'x': 17, 'y': 7, 'decor': 'chevalet-geant', 'vers': 'sentier-des-pinceaux', 'vx': 14, 'vy': 19, 'si': 'badges-r1-1', 'refus': "Un tableau géant, posé là par une peintre. Il est joli, mais un peu pâle...|La toile est encore humide. Reviens avec un premier badge !"}]
+ACCES = [{'carte': 'bourg-trefle', 'x': 17, 'y': 6, 'decor': 'chevalet-geant', 'vers': 'sentier-des-pinceaux', 'vx': 14, 'vy': 19, 'si': 'badges-r1-1', 'refus': "Un tableau géant, posé là par une peintre. Il est joli, mais un peu pâle...|La toile est encore humide. Reviens avec un premier badge !"}]
 COUL = {'actif': True, 'region': 4, 'jaune': 'pigment-jaune', 'bleu': 'pigment-bleu', 'rouge': 'pigment-rouge', 'reste': .12}
 NIV = {'actif': True, 'region': 4, 'base': 30, 'ecart': -2, 'min': 8, 'max': 85}
 BADGE = {'id': 'palette', 'nom': 'Badge Palette', 'region': 4, 'ville': 'Bourg-Pastel', 'champion': 'Championne Iris', 'type': 'lumiere', 'couleur': '#ffadcb', 'couleur2': '#fff6d8', 'forme': 'etoile', 'seul3d': True}
