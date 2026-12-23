@@ -353,7 +353,7 @@ du destinataire). Cartes : `tools/convertir_cartes.py --vallee` (parcelles, encl
 ### Décorer sa maison (zone 1, étape 4)
 
 Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets Meubles, Sol, Murs ; Y passe de l'un à l'autre) :
-- **Meubles** : les objets « meuble » du sac (148, en 5 styles : standard, Noël, Asie, rustique, moderne) se posent sur une case
+- **Meubles** : les objets « meuble » du sac (en 9 styles : standard, Noël, Asie, rustique, moderne, cottage, forêt, mer, hiver) se posent sur une case
   libre (A, ou toucher la case deux fois) et se rangent dans le sac de la même façon. Ils bloquent leur case (sauf tapis et
   coussins), chaque étage a les siens. L'image vient du nom (`meuble-<sorte>-<style>`), dessinée par `mobilier()` (decors.h).
 - **Petits objets** (demande de steve, 2026-12-21) : pot de fleurs, tasse, théière, pile de livres, bougies, corbeille de fruits,
@@ -362,7 +362,7 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
   (3 par case). **Main vide** (X après le dernier meuble du sac, ou « < » / « > ») : A range ce qui est sur la case, le dernier petit
   objet d'abord, puis le meuble. Dans `meubles3d.json` : `"petit": true`, et `"dessus": {"haut", "centre", "place", "places"}` = le
   plateau d'un meuble (page d'admin → Meubles 3D : « petit objet », « Plateau »). Ce sont des meubles comme les autres (même liste,
-  même sauvegarde, 128 par maison) ; les objets propres à la 3D ont `"seul3d": true` dans `objets.json` (gardés par
+  même sauvegarde, 240 par maison) ; les objets propres à la 3D ont `"seul3d": true` dans `objets.json` (gardés par
   `copier_histoire.py`, ajoutés à la boutique de meubles par `convertir_cartes.py`). Capture `71e-petits-objets`.
 - **Sol et murs** (`maison.json`, copié par `tools/copier_histoire.py`) : gratuits, sur toute la maison ; les murs ont deux
   couleurs et un motif (uni, rayures, lambris, frise).
@@ -370,6 +370,21 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 - En **visite**, on voit la maison d'un voisin telle qu'il l'a décorée (le NAS la donne avec le village).
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71e` (et `69e` : la maison de Zoé).
+
+### Agrandir et aménager sa maison (idées 11 à 15 choisies par steve, 2026-12-23 ; style cosy et chibi)
+
+`source/maison_plus.h`, réglages `contenu/maison3d.json` (atelier → **Maison des joueurs**), page « Ma maison » du jeu (L / R, ou balayer) :
+- **Travaux** : l'architecte Bâtisse, dans le salon, construit contre des pièces et des matériaux : chambre, grand salon (12 cases), véranda (6 bacs de terre), sous-sol, étage,
+  cave, 2e étage, grenier. Un chantier à la fois ; il avance même quand le jeu est fermé. Un matériau que le jeu ne connaît pas n'est pas demandé.
+  Un meuble posé devant une nouvelle porte revient dans le sac. Les pièces sont des cartes `ma-maison-…`.
+- **Jardin libre** : 16 décorations de terrain (clôtures, muret, haie, qui se relient toutes seules ; chemins, fontaine, banc, lampion, arche, balançoire, mare, nichoir…), vendues par **Fantine**
+  à la boutique de meubles, posées partout sur son terrain (60 au plus). **ZL** (ou « Tourner ») tourne un meuble d'un quart de tour, dedans comme dehors.
+- **Ensembles** : cottage, forêt, mer, hiver (lit, table, chaise, armoire, lampe, tapis). Les six dans la même pièce : un bonus (expérience, capture, pièces, défense).
+- **Note de déco** : Pomponette, la décoratrice, compte les points et donne une récompense à chacun des 6 paliers.
+- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin et véranda). Le NAS garde tout dans `donnees/visites.json`
+  (`/api/jeu/quartier_livre`, `quartier_mot`, `quartier_arroser`) ; le propriétaire l'apprend en rentrant.
+- Les cuisinières, établis et machines à coudre sont **droits**, dos au mur, et redessinés. Modèles : `python3 tools/meubles3d.py`, `python3 tools/meubles_maison.py`.
+Scénario : étape 100 (captures 100a à 100r), `enligne` (Sam écrit et arrose chez Zoé), `tactile` (98za, 98zb).
 
 ### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
 
