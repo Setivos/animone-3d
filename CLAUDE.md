@@ -411,6 +411,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   pareils** (clé « <id>:<année du début> »). Jeu : `EV` (état), `P.evt` (sauvegarde), `evtPlacerCarte` (cachettes du jour, tirées de la carte et de la date, jamais `rand()`), hôte et étal de rôle « evenement », page `PG_EVENEMENT` (`EO_*`) ; dort pendant
   les tests sauf `EV.force`. NAS : `evt_*` (`donnees/evenements.json`, présence « fete », contenu **publié** seulement). Devant l'étal, `evtFoule` baisse le budget d'herbe et de détails (jeux3dMaj). Modèles `chasse-…`, meubles, objets : `tools/evenements3d.py`
   (à relancer après avoir changé un dessin) ; chapeaux : `tools/personnages3d_evenements.py`. Étape 108 (110a à 110o), `enligne` (49 à 53), au doigt (124 à 128), `tools/test_evenements.py`.
+- Manettes (bug signalé par steve, 2026-12-23) : `source/manette.h` (avant entrees.h). Le SDL de la Switch inverse A / B et X / Y : `MANETTE_SWITCH` remet les vrais noms (`manetteNommer`), donc **ne jamais inverser de bouton ailleurs**.
+  `MANETTES[]` = toutes les manettes, ouvertes et fermées là seulement ; `MANETTE` (joueur 1, la dernière touchée), `MANETTE2` (`manette2Chercher`), `A_DEUX` (posé par main.c : un nouvel écran à deux s'y ajoute). Le stick choisit dans les menus
+  par `entreesStick` ; un écran qui lit lui-même `IN.mx` / `IN.my` s'ajoute dans `stickMenu` (sons3d.h). Une touche affichée à l'écran doit faire ce qu'elle dit ; le guide a ses boutons dans `BOUTONS_3D` (copier_histoire.py). Étape 111 (`autotest_manette.h`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

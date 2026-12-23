@@ -80,8 +80,17 @@ viennent de son contenu, passés en 3D.
 | Parler, valider | A | Entrée, Espace | bouton A, toucher |
 | Retour | B | Échap, Retour arrière | bouton Retour (orange), toucher en dehors |
 | Menu | + ou X | M ou Tab | bouton Menu |
-| Faire défiler une liste | croix | flèches | glisser dans la liste |
+| Choisir dans un menu, faire défiler une liste | croix, stick gauche (tenu : ça défile) | flèches | glisser dans la liste |
+| Onglets, pages | L / R | Page préc. / Page suiv. | balayer |
+| Monter à dos d'Animone, descendre | Y | E | menu |
+| Roue des gestes (puis Y : mode photo) | ZL, clic du stick gauche | G | bouton au visage |
+| Combats rapides (x2), en combat | R | Page suiv. | options |
+| Renfort, en combat | X | M | bouton Renfort |
 | Mesures (images par seconde, dessin) | − | F3 | |
+
+Les manettes sont dans `source/manette.h`. Le SDL de la Switch nomme les boutons d'après leur place (son « A » est le B de la console, son « X » le Y) : le jeu
+remet le vrai nom avant d'ouvrir les manettes. Seul, la dernière manette touchée mène le héros ; à deux, chacun garde la sienne. Sur Switch, un petit fil
+lit les boutons 125 fois par seconde : un appui bref compte même quand une image est longue. Étape 111 du scénario (une fausse manette rangée comme celle de la Switch).
 
 Au doigt (Android, ou dès qu'on touche l'écran de la Switch), l'interface est plus grande (le menu a de gros boutons, comme Animone 2D),
 et une option se choisit d'un premier toucher puis se change d'un deuxième (pour ne pas couper les rencontres sans le vouloir).

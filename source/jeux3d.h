@@ -135,8 +135,8 @@ static void jxEntrees(void) {
     int tenu = 0, tA = 0, tY = 0;
     if (TACTILE && JX.jeu != JC_CUISINE && JX.jeu != JC_DANSE) { tA = vRondTouche(JX_AX, JX_AY, 82, &tenu); tY = vRondTouche(JX_YX, JX_YY, 58, NULL); }
     const Uint8 *k = SDL_GetKeyboardState(NULL); static int pris = 0;
-    int bt = k[SDL_SCANCODE_RETURN] | k[SDL_SCANCODE_SPACE] | k[SDL_SCANCODE_Z] | (MANETTE ? SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_A) | SDL_GameControllerGetButton(MANETTE, SDL_CONTROLLER_BUTTON_B) : 0);
-    if (IN.a) pris = 1; if (!bt) pris = 0;                                   /* (le bouton A dépend de l'agencement : tenu tant que celui qui a donné IN.a est enfoncé) */
+    int bt = k[SDL_SCANCODE_RETURN] | k[SDL_SCANCODE_SPACE] | k[SDL_SCANCODE_Z] | btTenu(touches[ACT_OK]);
+    if (IN.a) pris = 1; if (!bt) pris = 0;                                   /* (tenu tant que le bouton qui a donné IN.a est enfoncé) */
     JE.mx = clampf(IN.mx, -1, 1); JE.my = clampf(IN.my, -1, 1); JE.a = IN.a || tA; JE.tenu = (bt && pris) || tenu; JE.y = IN.y || tY;
     JE.b = IN.b || IN.menu || (TACTILE && vTouche(20, 16, 150, 62));
     JE.dir = IN.gauche ? 1 : IN.droite ? 2 : IN.haut ? 3 : IN.bas ? 4 : 0;
