@@ -15,6 +15,12 @@
    "id": 3,
    "nom": "Archipel des Marées",
    "couleur": "#9fe0f0"
+  },
+  {
+   "id": 4,
+   "nom": "Val d'Aquarelle",
+   "couleur": "#ffd6e8",
+   "seul3d": true
   }
  ],
  "badges": [

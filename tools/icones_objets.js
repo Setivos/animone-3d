@@ -315,6 +315,8 @@ fruit-lune: lune #a9b8f8 #fff2b0 v
 graine-fruit-lune: sachet #c9e2a4 #7fb85e - lune #a9b8f8 #fff2b0
 fleur-arc-en-ciel: bouquet #ff8fb0 #8fc7ff #ffe28a
 graine-fleur-arc-en-ciel: sachet #c9e2a4 #7fb85e - bouquet #ff8fb0 #8fc7ff
+nuancier: carnet #ffadcb #fff6ea - etoile #ffe28a
+plume-de-gribouille: plume #a6d8f0 #fff6ea
 pomme: pomme #f0605e #7fb85e v
 cerise: cerises #e8405a #7fb85e
 citron: citron #ffe04a #7fb85e v

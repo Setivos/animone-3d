@@ -511,7 +511,7 @@ def principal():
         j = lire_json(p(f)); l = j[cle] if cle else j; la = {ident(x) for x in l}; a = [x for x in neufs if ident(x) not in la]
         if a: l += a; ecr(p(f), j)
     plus('objets.json', 'objets', [{**o, 'seul3d': True} for o in OBJETS] + [{'id': 'meuble-' + s, 'nom': n, 'type': 'meuble', 'prix': x, 'description': d, 'seul3d': True} for s, (n, x, d, _, _) in M.items()], lambda o: o['id'])
-    VARI[-1]['formes'] = arc_accessoire(); plus('variantes_rares.json', 'variantes', VARI, lambda v: v['id']); plus('badges.json', 'badges', [BADGE], lambda b: b['id'])
+    VARI[-1]['formes'] = arc_accessoire(); plus('variantes_rares.json', 'variantes', VARI, lambda v: v['id']); plus('badges.json', 'badges', [BADGE], lambda b: b['id']); plus('badges.json', 'regions', [{'id': 4, 'nom': "Val d'Aquarelle", 'couleur': '#ffd6e8', 'seul3d': True}], lambda r: r['id'])
     plus('monde.json', 'regions', [{'id': 4, 'nom': "Val d'Aquarelle", 'couleur': '#ffd6e8', 'seul3d': True}], lambda r: r['id']); plus('monde.json', 'zones', ZONES, lambda z: z['carte'])
     s = lire_json(p('sols3d.json'))
     if any(k not in s['sols'] for k in SOLS): s['sols'].update({k: v for k, v in SOLS.items() if k not in s['sols']}); ecrire(p('sols3d.json'), s)

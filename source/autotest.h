@@ -774,7 +774,13 @@ static int autotestTactile(float dt) {
         else if (AT.t > .3f) { verifier(!sacCompte("salade"), "au doigt : « Tout vendre » au stand de la ferme"); atlSuite(); } break;
     case 113: if (!ATL.k) { ATL.k = 1; AT.t = 0; sacAjouter("salade", 1); P.ferme.concLeg = 0; fermeOuvrir(FP_CONCOURS); attBouton(PB_A); }
         else if (AT.t > .3f) { verifier(MN.page == PG_FERME && FM.mode == FP_LEGUME, "au doigt : « Participer » au concours"); MN.page = PG_AUCUNE; atlSuite(); } break;
-    case 114: ATL.phase = 120; AT.t = 0; break;
+    /* le carnet de quêtes : « Suivre », puis l'onglet « Réussies » */
+    case 114: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; int q = queteIdx("tarte-mamie"); ATL.k2 = q; q3Suivre(-1); poserDrap("quete:tarte-mamie"); M.nlignes = 0; H.carnet = 1; H.carnetCat = H.carnetSel = 0;
+                int l[CARNET_MAX], n = carnetListe(l, CARNET_MAX); for (int i = 0; i < n; i++) if (l[i] == q) H.carnetSel = i; e2Toile(); attTap(SXv(760), SYv(604)); }
+        else if (AT.t > .3f) { verifier(H.carnet && q3Suivie() == ATL.k2, "au doigt : « Suivre » dans le carnet de quêtes"); capture("98za-tactile-carnet"); atlSuite(); } break;
+    case 115: if (!ATL.k) { ATL.k = 1; AT.t = 0; e2Toile(); attTap(SXv(carnetOngletX(2) + 100), SYv(101)); }
+        else if (AT.t > .3f) { verifier(H.carnet && H.carnetCat == 2, "au doigt : les onglets du carnet"); H.carnet = 0; q3Suivre(-1); atlSuite(); } break;
+    case 116: ATL.phase = 120; AT.t = 0; break;
     /* la salle d'arcade (arcade.h) : le menu, les boutons des gelées, la pince */
     case 120: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.etat = MJE_MENU; mjToile(); int g = mjIdx("gelees"); attTap(vx(amX(g) + 70), vy(amY(g) + 70)); }
         else if (AT.t > .25f) { verifier(MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "gelees"), "au doigt : toucher un jeu d'arcade le choisit"); capture("105s-tactile-menu"); atlSuite(); } break;
