@@ -104,10 +104,7 @@ static void vGauche(const char *s, float x, float y, float t, unsigned c) { text
 /* un mot avec un bord foncé, lisible sur le monde */
 static void vTitre(const char *s, float x, float y, float t, unsigned c) { for (int i = 0; i < 8; i++) vTexte(s, x + cosf(i * PI / 4) * t * .07f, y + sinf(i * PI / 4) * t * .07f + t * .02f, t, 0x4a2f3a); vTexte(s, x, y, t, c); }
 /* un ticket ; un petit cœur ; une médaille (1 bronze, 2 argent, 3 or) */
-static void vTicket(float x, float y, float s) {
-    vRectR(x - s, y - s * .55f, s * 2, s * 1.1f, s * .22f, C4(0x8a5a2b, 1)); vRectR(x - s * .9f, y - s * .45f, s * 1.8f, s * .9f, s * .18f, C4(0xffd45e, 1));
-    for (int k = -1; k <= 1; k += 2) vDisque(x + k * s, y, s * .22f, C4(0x8a5a2b, 1)); vEtoile(x, y, s * .36f, C4(0xf47a62, 1));
-}
+static void vTicket(float x, float y, float s) { iconeObjet(jxTicket(), vx(x), vy(y), s * 2.3f * MJK, 1); }      /* la même icône que dans le sac (icones.h) */
 static void vMedaille(float x, float y, float r, int m) {
     static const unsigned C1[4] = {0xd8ccba, 0xd08a52, 0xc4cedb, 0xffcf45}, C2[4] = {0xe8dfd0, 0xe8a873, 0xe4ebf4, 0xffe48a};
     if (m) for (int k = -1; k <= 1; k += 2) lotTri(vx(x + k * r * .1f), vy(y), vx(x + k * r * .95f), vy(y + r * 1.75f), vx(x + k * r * .2f), vy(y + r * 1.6f), C4(k < 0 ? 0xf47a62 : 0xe0604e, 1));
