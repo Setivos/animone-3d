@@ -714,7 +714,14 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(!strcmp(P.travaux, "chambre"), "au doigt : Ma maison : le bouton « Construire »"); capture("98za-tactile-maison"); atlSuite(); } break;
     case 105: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_RB); }
         else if (AT.t > .25f) { verifier(MN.page == PG_MAISON && MP.onglet == MO_ENSEMBLES, "au doigt : l'onglet d'après"); atlSuite(); } break;
-    case 106: { static int r0; if (!ATL.k) { ATL.k = 1; AT.t = 0; P.travaux[0] = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; decorOuvrir(); r0 = DEC.rot; float x, w, by, bh, xx[8]; decorBoutons(&by, &bh, &xx[0], &xx[1], &xx[2], &xx[3], &xx[4], &xx[5], &xx[6], &xx[7]); decorBoutonTourner(&x, &w); attTap(x + w / 2, by + bh / 2); }
+    case 106: { static int r0; float x, w, by, bh, xx[8];
+        if (!ATL.k) { ATL.k = 1; AT.t = 0; P.travaux[0] = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; decorOuvrir(); r0 = DEC.rot;
+            float l = ECR_L, h = ECR_H, e = ECH; int ok = 1;                    /* téléphone large, puis 16:9 : grande interface et normale */
+            for (int k = 0; k < 3; k++) { ECR_L = k ? 1280 : 1600; ECR_H = 720; ECH = k == 2 ? 1 : 1.25f;
+                decorBoutons(&by, &bh, &xx[0], &xx[1], &xx[2], &xx[3], &xx[4], &xx[5], &xx[6], &xx[7]); decorBoutonTourner(&x, &w);
+                if (xx[0] + 70 * ECH > xx[1] || xx[3] + 70 * ECH > xx[4] || xx[4] + xx[5] > x || x + w > xx[6] || xx[6] + xx[7] > ECR_L) ok = 0; }
+            ECR_L = l; ECR_H = h; ECH = e; verifier(ok, "Décorer : aucun bouton n'en recouvre un autre, même en 16:9 et en grande interface");
+            decorBoutons(&by, &bh, &xx[0], &xx[1], &xx[2], &xx[3], &xx[4], &xx[5], &xx[6], &xx[7]); decorBoutonTourner(&x, &w); attTap(x + w / 2, by + bh / 2); }
         else if (AT.t > .25f) { verifier(DEC.on && DEC.rot != r0, "au doigt : Décorer : « Tourner »"); capture("98zb-tactile-tourner"); atlSuite(); } } break;
     /* le sac en grille (menus2d.h) : une case, une poche, balayer */
     case 107: if (!ATL.k) { ATL.k = 1; AT.t = 0; decorFermer(); MN.page = PG_AUCUNE; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (P.nsac < 40) sacAjouter(jstr(o, "id", ""), 2);
