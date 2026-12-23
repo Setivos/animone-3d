@@ -13,7 +13,7 @@ const SOLS = [['.', 'herbe', '#7cc24f'], [',', 'herbe fleurie', '#86c95a'], ['='
   ['a', 'parquet', '#c08a52'], ['b', 'parquet clair', '#dcb07a'], ['j', 'carrelage', '#e8e4dc'], ['q', 'carrelage bleu', '#a8c8e0'], ['s', 'tapis rose', '#e89ab4'],
   ['y', 'tapis bleu', '#6a8fd0'], ['A', 'tapis vert', '#6ab06a'], ['B', 'paillasson', '#a87a4a'], ['C', 'tatami', '#d8cc8a'], ['D', 'pierre', '#a8a29a'],
   ['E', 'parquet sombre', '#7a4f30'], ['F', 'marbre', '#efeae4'], ['G', 'terre battue', '#b8916a'], ['H', 'parquet blanc', '#efe4d0'], ['I', 'parquet acajou', '#8a3f2a'],
-  ['J', 'damier', '#d8d4cc'], ['K', 'carrelage vert', '#8ac0a0'], ['L', 'moquette grise', '#9a9a9e'], ['Q', 'moquette violette', '#8a6ab0'], ['U', 'tomettes', '#c8704a'], ['V', 'tapis de Noël', '#c83a3a']];
+  ['J', 'damier', '#d8d4cc'], ['K', 'carrelage vert', '#8ac0a0'], ['L', 'moquette grise', '#9a9a9e'], ['Q', 'moquette violette', '#8a6ab0'], ['U', 'tomettes', '#c8704a'], ['V', 'tapis de Noël', '#c83a3a'], ['Y', 'moquette d\'arcade', '#6a56a8']];
 const SOLC = Object.fromEntries(SOLS.map(s => [s[0], s[2]]));
 const OUTILS = [['camera', '🎥 Vue'], ['sol', '🖌 Sol'], ['haut', '⛰ Hauteur'], ['decor', '🌳 Décor'], ['maison', '🏠 Bâtiment'], ['habitant', '🧑 Habitant'], ['passage', '🚪 Passage'],
   ['depart', '⭐ Départ'], ['choisir', '👆 Choisir'], ['gomme', '🧽 Gomme']];

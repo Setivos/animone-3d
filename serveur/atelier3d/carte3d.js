@@ -40,7 +40,7 @@ function enseigneDe(c, b) {
 }
 // la lettre d'un sol d'intérieur → son nom dans interieurs3d.json (SOLS_INT de maison.h)
 const SOLS_INT = {a: 'parquet', b: 'parquet-clair', j: 'carrelage', q: 'carrelage-bleu', s: 'tapis-rose', y: 'tapis-bleu', A: 'tapis-vert', B: 'paillasson', C: 'tatami', D: 'pierre', E: 'parquet-sombre', F: 'marbre',
-  G: 'terre-battue', H: 'parquet-blanc', I: 'parquet-acajou', J: 'damier', K: 'carrelage-vert', L: 'moquette-grise', Q: 'moquette-violette', U: 'tomettes', V: 'tapis-noel'};
+  G: 'terre-battue', H: 'parquet-blanc', I: 'parquet-acajou', J: 'damier', K: 'carrelage-vert', L: 'moquette-grise', Q: 'moquette-violette', U: 'tomettes', V: 'tapis-noel', Y: 'moquette-arcade'};
 const SAI_SOL = (P, s, col) => P ? SAI.sol(P, s, col) : col;
 let FORMES3D = null;     // {decors: nom -> fiche, meubles: sorte -> fiche} (lus une fois sur le NAS)
 async function formes3dCharger() {

@@ -1020,8 +1020,8 @@
    "x": 8,
    "y": 17,
    "carte": "salle-moussebourg",
-   "vx": 4,
-   "vy": 6
+   "vx": 6,
+   "vy": 9
   }
  ],
  "ambiance": "foret",

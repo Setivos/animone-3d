@@ -404,6 +404,15 @@ Des pièces selon le score, un record par jeu. Devant chaque borne, le **pupitre
 trois premiers de la semaine passée y reçoivent leur prix. Scénario : étape 65 (captures `73a` à `73k`) ; avec le NAS :
 `tools/test_pc.sh enligne`.
 
+### Salle d'arcade (steve, 2026-12-23)
+
+Les six salles de jeux sont agrandies (13 x 10 : moquette étoilée, néons, bornes à oreilles, machine à pince, distributeur, comptoir des lots) et **chaque borne
+ouvre le menu de tous les jeux** : affiches, règle, record, médailles, 1 ou 2 joueurs, classement. **Cinq nouveaux jeux** (`source/arcade.h`) : Casse-nuages
+(casse-briques), Labyrinthe gourmand, Patrouille des étoiles (tir spatial et boss), Gelées en cascade (on envoie des gelées grises à l'autre joueur), Pince à
+peluches (collection de peluches, capsule surprise). Seul, une médaille donne des tickets de la Place des Jeux.
+Réglages : atelier → **Salle d'arcade** (`contenu/arcade3d.json`), puis Publier. Affiches, bornes et salles : `python3 tools/arcade3d.py`.
+Scénario : étape 105 (des robots jouent chaque jeu ; `ANIMONE3D_BANC=6` avec `ANIMONE3D_ETAPE=105` : scores par niveau, pour régler les médailles), au doigt captures `105s` à `105u`.
+
 ### Album photo et élevage de couleurs (zone 1, étape 4)
 
 Comme Animone 2D (`source/album.h`, `source/couleurs.h`), dans **Menu → Vie au village** :

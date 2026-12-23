@@ -18,7 +18,7 @@ static const struct { const char *nom; char c; } SOLS_INT[] = {
     {"parquet", 'a'}, {"parquet-clair", 'b'}, {"carrelage", 'j'}, {"carrelage-bleu", 'q'}, {"tapis-rose", 's'}, {"tapis-bleu", 'y'},
     {"tapis-vert", 'A'}, {"paillasson", 'B'}, {"tatami", 'C'}, {"pierre", 'D'}, {"parquet-sombre", 'E'}, {"marbre", 'F'},
     {"terre-battue", 'G'}, {"parquet-blanc", 'H'}, {"parquet-acajou", 'I'}, {"damier", 'J'}, {"carrelage-vert", 'K'},
-    {"moquette-grise", 'L'}, {"moquette-violette", 'Q'}, {"tomettes", 'U'}, {"tapis-noel", 'V'}};
+    {"moquette-grise", 'L'}, {"moquette-violette", 'Q'}, {"tomettes", 'U'}, {"tapis-noel", 'V'}, {"moquette-arcade", 'Y'}};
 static const char *solNomInt(char c) { for (size_t i = 0; i < sizeof SOLS_INT / sizeof *SOLS_INT; i++) if (SOLS_INT[i].c == c) return SOLS_INT[i].nom; return NULL; }
 /* le motif des murs d'Animone 2D, en 3D : 0 uni, 1 des rayures, 2 un lambris en bas, 3 une frise (carte.h, construireMurs) */
 static int motifMur(const char *m) {

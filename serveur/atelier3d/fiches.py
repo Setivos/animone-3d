@@ -113,8 +113,8 @@ MOTIFS_MUR = ('uni', 'rayures', 'pois', 'losanges', 'etoiles', 'briques', 'pierr
               'shoji', 'vagues', 'sapins', 'coeurs', 'bande')                                                             # maison.h
 SOLS_MAISON = ('parquet', 'parquet-clair', 'carrelage', 'carrelage-bleu', 'tapis-rose', 'tapis-bleu', 'tapis-vert', 'paillasson',
                'tatami', 'pierre', 'parquet-sombre', 'marbre', 'terre-battue', 'parquet-blanc', 'parquet-acajou', 'damier', 'carrelage-vert',
-               'moquette-grise', 'moquette-violette', 'tomettes', 'tapis-noel')      # SOLS_INT de source/maison.h
-JEUX_BORNES = ('baies', 'bulles', 'memoire', 'course', 'rythme', 'peche', 'cache', 'puzzle')                                                                   # minijeux.h
+               'moquette-grise', 'moquette-violette', 'tomettes', 'tapis-noel', 'moquette-arcade')      # SOLS_INT de source/maison.h
+JEUX_BORNES = ('baies', 'bulles', 'memoire', 'course', 'rythme', 'peche', 'cache', 'puzzle', 'briques', 'labyrinthe', 'etoiles', 'gelees', 'pince')                                                                   # minijeux.h
 SORTES_OBJETS = ('capture', 'soin', 'rappel', 'bonbon', 'repousse', 'fuite', 'evolution', 'cle', 'friandise', 'graine', 'meuble', 'plat', 'ingredient', 'collection',
                  'tenu', 'parchemin')
 EFFETS_TENUS = ('attaque', 'defense', 'vitesse', 'type', 'critique', 'restes', 'baie', 'remede', 'ceinture', 'xp', 'amitie')
