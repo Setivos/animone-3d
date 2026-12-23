@@ -956,6 +956,22 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 - **Atelier → Cartes** : la force des ombres et des lumières d'une carte (Réglages de la carte), et un habitant de type « Lumière » à poser où l'on veut.
 - Dans le jeu : `source/eclairage.h`. Étape 94 du scénario (captures `94a` à `94i`), qui vérifie aussi le budget de dessin.
 
+### Les événements en ligne (idée 5 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+Cinq fêtes dans l'année, calées sur le décor de saison : **la tournée des paquets** (décembre), **la pluie d'étoiles** (Nouvel An), **la semaine des cœurs** (8 au 16 février),
+**la grande chasse aux œufs** (Pâques) et **la nuit des citrouilles** (Halloween).
+
+- **La chasse** : chaque jour, le jeu cache cinq trouvailles sur chaque carte dehors, à de nouveaux endroits. Elles font des petits bonds ; les dorées en valent cinq. Les habitants en
+  donnent aussi, une fois par jour, quand on leur parle.
+- **Les récompenses** : la page « Événement ! » (menu → Village, ou l'hôte à Bourg-Trèfle) : ma chasse (objets, meubles et un chapeau de fête), tout le village, l'échoppe, mes amis.
+- **Entre amis** (en ligne) : une trouvaille en donne aussi aux amis de la même carte ; on offre des **paniers surprises** (ils arrivent par lettre) ; on **cache une surprise** sous ses pieds
+  et celui qui la trouve gagne, celui qui l'a cachée aussi. Les trouvailles de tous s'ajoutent : à 60, 150 et 300, chacun reçoit une lettre avec sa part. Hors ligne, la chasse marche ;
+  ce qu'on a trouvé est envoyé à la prochaine connexion.
+- **Tout se règle** : atelier → Activités → **Événements en ligne** (dates, modèles, combien par carte, hôte, récompenses, prix, cadeaux entre amis ; en haut, l'événement en cours, qui a trouvé
+  quoi, « Remettre à zéro »). Un nouvel événement : « En faire un autre à partir de celui-ci ». Rien n'arrive aux joueurs avant « Publier ».
+- Fichiers : `contenu/evenements3d.json`, `source/evenements3d.h`, `serveur/atelier3d/evenements.js`, `donnees/evenements.json` (sur le NAS) ; modèles et objets de départ : `python3 tools/evenements3d.py`.
+  Essais : étape 107 du scénario (captures 110a à 110o), `tools/test_pc.sh enligne` (88, 89), au doigt (98zc, 98zd), `python3 tools/test_evenements.py`. Pour voir une fête : `ANIMONE_DATE=2027-03-28`.
+
 ### La Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23 ; style cosy et chibi)
 
 À côté de Bourg-Trèfle (la grande arche « Jeux »), une fête foraine avec cinq jeux, chacun en trois niveaux (Facile, Normal, Expert) :

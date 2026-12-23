@@ -387,6 +387,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   un fichier par jeu : `jeux_course.h` (`CR`), `jeux_peche.h`, `jeux_cuisine.h` (`CUI`), `jeux_cache.h` (`KC`), `jeux_danse.h`, et `jeux_echoppe.h`. Un jeu = `<jeu>Debut`, `<jeu>Maj` (1 = fini), `<jeu>Dessiner3D`, `<jeu>Dessiner2D`.
   Des tickets depuis un autre jeu : `jeux3dTickets(médaille, niveau, bit)` (objet `ticket-fete`). Habitants de rôle « fete-<jeu> » (`jeux3dParler`), arche de Bourg-Trèfle `jeux3dPlacer`.
   Budget : `PERSO_PRES` (apparence.h) rapproche les personnages simples pendant un jeu, `jxAniDessiner` ceux des Animones. Modèles et carte : `tools/jeux3d.py`. Étape 104 et case 107 du tactile (`source/jeux3d_essai.h`, un robot joue ; `ANIMONE3D_JEUX`).
+- Événements en ligne (steve, 2026-12-23, idée 5 ; style cosy et chibi) : réglages `contenu/evenements3d.json` (atelier → Événements en ligne, `EVT_PARTIES` / `EVT_AMIS` de `serveur/atelier3d/evenements.js` : un nouveau réglage s'y décrit),
+  le premier événement ouvert de la liste est celui du jour ; `saison` = les dates du décor de saisons3d.json, sinon `du` / `au`. Dates : `evtOuvert` (`source/evenements3d.h`, après jeux3d.h) et `evt_periode` (serveur3d.py) : **garder les deux
+  pareils** (clé « <id>:<année du début> »). Jeu : `EV` (état), `P.evt` (sauvegarde), `evtPlacerCarte` (cachettes du jour, tirées de la carte et de la date, jamais `rand()`), hôte et étal de rôle « evenement », page `PG_EVENEMENT` (`EO_*`) ; dort pendant
+  les tests sauf `EV.force`. NAS : `evt_*` (`donnees/evenements.json`, présence « fete », contenu **publié** seulement). Devant l'étal, `evtFoule` baisse le budget d'herbe et de détails (jeux3dMaj). Modèles `chasse-…`, meubles, objets : `tools/evenements3d.py`
+  (à relancer après avoir changé un dessin) ; chapeaux : `tools/personnages3d_evenements.py`. Étape 107 (110a à 110o), `enligne` (49 à 53), au doigt (124 à 128), `tools/test_evenements.py`.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).
