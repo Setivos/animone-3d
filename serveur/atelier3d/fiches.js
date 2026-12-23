@@ -409,6 +409,7 @@ const SORTES = {
   plat: ['Plat cuisiné', "Se prépare à une cuisinière (recettes : onglet Compétences et recettes) et se mange depuis le sac : soigne l'équipe, ou donne un bonus pendant quelques minutes."],
   meuble: ['Meuble', "Se pose dans la maison du joueur (menu Décorer) et devant chez lui. Son modèle : page d'admin → Meubles 3D."],
   ingredient: ['Ingrédient', "Une récolte du jardin ou ce que produisent les Animones du ranch : sert aux recettes de la cuisinière et de l'établi."],
+  faune: ['Poisson ou insecte du musée', "Se pêche ou s'attrape au filet selon le mois et l'heure ; il se règle dans l'onglet Pêche, insectes et musée. Le jeu montre son modèle 3D."],
   collection: ['Collection', "Une trouvaille des collections (insectes, pierres précieuses…) : elle se règle dans l'onglet Collections, va dans la poche Trésors du sac et se vend."],
   tenu: ['Objet à tenir', "On le donne à un Animone (depuis le sac) : il le garde sur lui et l'objet agit pendant les combats. Toucher « Tient : … » dans l'équipe pour le reprendre."],
   parchemin: ["Parchemin d'attaque", "Apprend une attaque à un Animone du même type (ou qui l'a dans ses attaques). Il disparaît une fois lu."],
@@ -426,7 +427,7 @@ async function iconeNouvelle(o) {
 }
 page('objets', ['objets.json'], async () => {
   const SI = {capture: '🫧', soin: '🍒', rappel: '✨', bonbon: '🍬', repousse: '🌫', fuite: '🚪', evolution: '💎', cle: '🗝', friandise: '🍪', graine: '🌱', plat: '🍲', meuble: '🪑',
-    ingredient: '🧺', collection: '🦋', tenu: '🎗', parchemin: '📜'};
+    ingredient: '🧺', collection: '🦋', faune: '🐟', tenu: '🎗', parchemin: '📜'};
   listeFiche({
     nouveauTexte: 'Nouvel objet',
     elements: () => D.objets,

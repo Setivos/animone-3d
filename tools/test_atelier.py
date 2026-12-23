@@ -85,7 +85,7 @@ def main():
         verif(r.get('ok') and api('atelier/lire', {'chemin': 'eclairage.json'})['donnees']['decors']['lampadaire']['rayon'] == 7, 'Ombres et lumières : enregistrer')
         # les icônes (serveur/page_icones3d.js) : la recette s'écrit, l'image s'envoie ; le contenu du dépôt n'a pas d'objet sans icône
         ic = api('atelier/lire', {'chemin': 'icones3d.json'}); J = ic['donnees']; objets = api('atelier/lire', {'chemin': 'objets.json'})['donnees']['objets']
-        sans = [o['id'] for o in objets if o.get('type') != 'meuble' and not os.path.exists(os.path.join(DEPOT, 'contenu', 'icones', o['id'] + '.png'))]
+        sans = [o['id'] for o in objets if o.get('type') not in ('meuble', 'faune') and not os.path.exists(os.path.join(DEPOT, 'contenu', 'icones', o['id'] + '.png'))]
         verif(not sans, 'Icônes : chaque objet a la sienne' + (' (sans icône : %s ; lancer node tools/icones_objets.js)' % ', '.join(sans[:8]) if sans else ''))
         verif(all(os.path.exists(os.path.join(DEPOT, 'contenu', 'icones', g + k + '.png')) for g, c in (('ui-', 'menus'), ('type-', 'types')) for k in J[c]), 'Icônes : menus et types dessinés')
         J['objets']['baie-douce'] = {'forme': 'pomme', 'c1': '#ff0000'}; api('atelier/ecrire', {'chemin': 'icones3d.json', 'donnees': J, 'version': ic['version']})

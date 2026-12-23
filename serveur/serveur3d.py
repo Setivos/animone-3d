@@ -2279,7 +2279,7 @@ def contenu_verifier():
             souci(1, "Animones : « %s » est dans la liste, mais son fichier animones/%s.json manque." % (i, i), 'animones')
         else:
             anim[i] = j
-    sans = [o.get('nom', o.get('id')) for o in (_lj('objets.json', {}) or {}).get('objets', []) if o.get('type') != 'meuble'
+    sans = [o.get('nom', o.get('id')) for o in (_lj('objets.json', {}) or {}).get('objets', []) if o.get('type') not in ('meuble', 'faune')
             and not os.path.exists(os.path.join(RACINE, 'icones', '%s.png' % o.get('id')))]
     if sans:                      # (le jeu montre l'icône de leur type en attendant)
         souci(0, "%d objet(s) sans icône : %s%s. Atelier → Icônes les dessine." % (len(sans), ', '.join(sans[:6]), '…' if len(sans) > 6 else ''), 'nas-icones')

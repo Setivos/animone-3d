@@ -116,7 +116,7 @@ SOLS_MAISON = ('parquet', 'parquet-clair', 'carrelage', 'carrelage-bleu', 'tapis
                'moquette-grise', 'moquette-violette', 'tomettes', 'tapis-noel', 'moquette-arcade')      # SOLS_INT de source/maison.h
 JEUX_BORNES = ('baies', 'bulles', 'memoire', 'course', 'rythme', 'peche', 'cache', 'puzzle', 'briques', 'labyrinthe', 'etoiles', 'gelees', 'pince')                                                                   # minijeux.h
 SORTES_OBJETS = ('capture', 'soin', 'rappel', 'bonbon', 'repousse', 'fuite', 'evolution', 'cle', 'friandise', 'graine', 'meuble', 'plat', 'ingredient', 'collection',
-                 'tenu', 'parchemin')
+                 'tenu', 'parchemin', 'faune')
 EFFETS_TENUS = ('attaque', 'defense', 'vitesse', 'type', 'critique', 'restes', 'baie', 'remede', 'ceinture', 'xp', 'amitie')
 COMPTEURS_JEU = ('attraper', 'vaincre', 'recolter', 'pecher', 'cuisiner', 'marcher', 'calin', 'jouer', 'fabriquer', 'planter', 'arroser',
              'recolte-jardin', 'ouvrir-etabli', 'ouvrir-cuisine', 'ouvrir-ranch', 'ranch-placer', 'enclos-placer', 'ranch-produit',
