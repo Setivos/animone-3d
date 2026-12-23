@@ -358,6 +358,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `tools/cartes3d_duel.py`. Un nouvel effet de carte s'ajoute dans `CE_*` et sa table de noms (duel.h), l'ordinateur (valeur d'un coup), `DUEL_EFFETS` de fiches.py **et** de fiches_duel.js. `MAXCD` = 900 (aussi dans ces deux fichiers).
   NAS : `_api_classe_*` / `_api_bourse_*` (`donnees/duel-classe.json`, `duel-bourse.json`), réglages lus dans le contenu **publié** (`_dc_reglages`). Un corps de `netCall` ne doit pas avoir de clé « id » à lui : c'est celle de la partie.
   Une rencontre « classe » n'est pas envoyée par la présence (c'est la recherche qui la lance). Étape 101 (captures 100a à 100w), `enligne` (86, 87), `tools/test_duel_club.py`.
+- Place des Jeux (steve, 2026-12-23, idées 1 à 6 des mini-jeux ; style cosy et chibi) : réglages `contenu/jeux3d.json` (se change directement ; atelier → Place des Jeux, `serveur/atelier3d/jeux3d.js` : un nouveau réglage
+  s'y décrit), carte `place-des-jeux`. `source/jeux3d.h` = le cadre commun (`JX` : accueil, jeu, pause, fin ; `JE` = les touches du jeu ; caméra `jxCamera` ; classement `fete-<jeu>`, `_concours_connus` de serveur3d.py),
+  un fichier par jeu : `jeux_course.h` (`CR`), `jeux_peche.h`, `jeux_cuisine.h` (`CUI`), `jeux_cache.h` (`KC`), `jeux_danse.h`, et `jeux_echoppe.h`. Un jeu = `<jeu>Debut`, `<jeu>Maj` (1 = fini), `<jeu>Dessiner3D`, `<jeu>Dessiner2D`.
+  Des tickets depuis un autre jeu : `jeux3dTickets(médaille, niveau, bit)` (objet `ticket-fete`). Habitants de rôle « fete-<jeu> » (`jeux3dParler`), arche de Bourg-Trèfle `jeux3dPlacer`.
+  Budget : `PERSO_PRES` (apparence.h) rapproche les personnages simples pendant un jeu, `jxAniDessiner` ceux des Animones. Modèles et carte : `tools/jeux3d.py`. Étape 104 et case 107 du tactile (`source/jeux3d_essai.h`, un robot joue ; `ANIMONE3D_JEUX`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).
