@@ -135,12 +135,16 @@ static void beteZone(float *x0, float *z0, float *x1, float *z1) {
 static V3 beteBut(void) { float x0, z0, x1, z1; beteZone(&x0, &z0, &x1, &z1); for (int e = 0; e < 20; e++) { float x = x0 + hasard() * (x1 - x0), z = z0 + hasard() * (z1 - z0); if (fermeLibre(x, z)) return v3(x, 0, z); } return v3(x1, 0, z1); }
 static void beteNaitre(int i) { BeteM *b = &FM.bete[i]; memset(b, 0, sizeof *b); V3 p = beteBut(); b->x = p.x; b->z = p.z; b->but = p; b->angle = hasard() * 2 * PI; b->pause = hasard() * 3; }
 static void betesMaj(float dt) {
-    for (int i = 0; i < P.ferme.nbete; i++) { BeteM *b = &FM.bete[i]; if (b->content > 0) b->content -= dt;
+    for (int i = 0; i < fermeVue()->nbete; i++) { BeteM *b = &FM.bete[i]; if (b->content > 0) b->content -= dt;
         float dx = b->but.x - b->x, dz = b->but.z - b->z, d = sqrtf(dx * dx + dz * dz);
         if (d < .05f) { b->saut = 0; if ((b->pause -= dt) <= 0) { b->pause = 1.5f + hasard() * 5; b->but = beteBut(); } }
         else { float v = fminf(d, .55f * dt); b->x += dx / d * v; b->z += dz / d * v; b->saut += dt * 9; b->angle = angleVers(b->angle, atan2f(dx, dz), clampf(dt * 5, 0, 1)); } }
 }
 static void beteParler(int i) {
+    if (fermeVisite()) {                                /* l'animal d'un voisin : une caresse, rien à ramasser */
+        struct FermeP *F = fermeVue(); int v = beteSorte(F->bete[i].sorte); char t[160]; if (v < 0) return;
+        FM.bete[i].angle = atan2f(M.x - FM.bete[i].x, M.z - FM.bete[i].z); FM.bete[i].but = v3(FM.bete[i].x, 0, FM.bete[i].z); FM.bete[i].pause = 3; FM.bete[i].content = 1.2f;
+        jardinGeste(GST_CALIN); sfx_heal(); fermeEclats(v3(FM.bete[i].x, .6f, FM.bete[i].z), 0xff8fb8, 8); snprintf(t, sizeof t, "%s %s est content de ta visite !", FE.bete[v].cri, F->bete[i].nom); infoBreve(t); return; }
     char b[220]; int s = beteSorte(P.ferme.bete[i].sorte); if (s < 0) return; BeteF *f = &FE.bete[s]; int n = (int)P.ferme.bete[i].acc, j = jourDuJeu();
     fermeTemps(); n = (int)P.ferme.bete[i].acc; FM.bete[i].angle = atan2f(M.x - FM.bete[i].x, M.z - FM.bete[i].z); FM.bete[i].but = v3(FM.bete[i].x, 0, FM.bete[i].z); FM.bete[i].pause = 3; FM.bete[i].content = 1.2f; M.nlignes = 0; M.ligne = 0;
     V3 p = v3(FM.bete[i].x, .6f, FM.bete[i].z);
@@ -153,16 +157,16 @@ static void beteParler(int i) {
 }
 
 /* ---------------------------------------------------------------- le verger et les ruches */
-static int arbreDe(int id) { for (int i = 0; i < P.ferme.narbre; i++) if (P.ferme.arbre[i].id == id) return i; return -1; }
+static int arbreDe(int id) { for (int i = 0; i < fermeVue()->narbre; i++) if (fermeVue()->arbre[i].id == id) return i; return -1; }
 static int arbreSorte(const char *id) { fermeCharger(); for (int i = 0; i < FE.narbre; i++) if (!strcmp(FE.arbre[i].id, id)) return i; return -1; }
-static int rucheDe(int id) { for (int i = 0; i < P.ferme.nruche; i++) if (P.ferme.ruche[i].id == id) return i; return -1; }
+static int rucheDe(int id) { for (int i = 0; i < fermeVue()->nruche; i++) if (fermeVue()->ruche[i].id == id) return i; return -1; }
 static float vitesseH(float h) { return h * 100 / FE.vitesse; }
 /* 0 : il grandit ; 1 : grand, sans fruits ; 2 : des fruits mûrs ; *h : les heures qui restent (-1 : pas la saison) */
 static int arbreEtat(int i, float *h) {
-    int s = arbreSorte(P.ferme.arbre[i].arbre); double now = fermeNow(); if (s < 0) { if (h) *h = 0; return 1; }
-    double g = P.ferme.arbre[i].plante + vitesseH(FE.arbre[s].hPousse) * 3600.0; if (now < g) { if (h) *h = (float)((g - now) / 3600); return 0; }
+    int s = arbreSorte(fermeVue()->arbre[i].arbre); double now = fermeNow(); if (s < 0) { if (h) *h = 0; return 1; }
+    double g = fermeVue()->arbre[i].plante + vitesseH(FE.arbre[s].hPousse) * 3600.0; if (now < g) { if (h) *h = (float)((g - now) / 3600); return 0; }
     if (FE.arbre[s].saisons && !(FE.arbre[s].saisons >> saisonIdx() & 1)) { if (h) *h = -1; return 1; }
-    double m = (P.ferme.arbre[i].cueilli > g ? P.ferme.arbre[i].cueilli : g) + vitesseH(FE.arbre[s].hFruits) * 3600.0; if (P.ferme.arbre[i].cueilli <= 0) m = g;
+    double m = (fermeVue()->arbre[i].cueilli > g ? fermeVue()->arbre[i].cueilli : g) + vitesseH(FE.arbre[s].hFruits) * 3600.0; if (fermeVue()->arbre[i].cueilli <= 0) m = g;
     if (now < m) { if (h) *h = (float)((m - now) / 3600); return 1; }
     return 2;
 }
@@ -271,8 +275,18 @@ static void fermeAidesOuvrir(void) {
     int tot = 0; for (int r = 0; r < RA_N; r++) tot += n[r];
     snprintf(MN.msg, sizeof MN.msg, tot ? "Chaque aidant s'occupe de %d parcelles." : "Choisis des Animones de la réserve : leur type dit ce qu'ils savent faire. (%d parcelles chacun)", FE.cases); MN.msgT = 4;
 }
+/* en visite : on regarde sans rien prendre */
+static void fermeVisiteParler(Habitant *h) {
+    char b[200]; const char *nom = VQ.visiteNom; int arb = !strcmp(h->role, "arbre"), i = arb ? arbreDe(h->id) : -1, s = i >= 0 ? arbreSorte(fermeVue()->arbre[i].arbre) : -1;
+    if (s >= 0) snprintf(b, sizeof b, arbreEtat(i, NULL) == 2 ? "%s de %s : ses fruits sont mûrs, quelle belle récolte en vue !" : "%s de %s pousse tranquillement.", FE.arbre[s].nom, nom);
+    else if (arb) snprintf(b, sizeof b, "Un emplacement pour un arbre : %s y plantera peut-être quelque chose.", nom);
+    else if (!strcmp(h->role, "ruche")) snprintf(b, sizeof b, rucheDe(h->id) >= 0 ? "Bzzz... Les abeilles de %s sont bien occupées." : "Un coin fleuri. %s pourrait y installer une ruche !", nom);
+    else snprintf(b, sizeof b, "%s : c'est la ferme de %s, on regarde sans toucher. Mais tu peux arroser ses plantes qui ont soif !", h->nom, nom);
+    dire(b);
+}
 static void fermeParler(Habitant *h) {
-    char b[300]; fermeCharger(); plantesCharger(); fermeTemps();
+    char b[300]; fermeCharger(); plantesCharger(); if (fermeVisite()) { fermeVisiteParler(h); return; }
+    fermeTemps();
     if (!strcmp(h->role, "arbre")) { arbreParler(h); return; }
     if (!strcmp(h->role, "ruche")) { rucheParler(h); return; }
     if (!strcmp(h->role, "tableau")) { fermeOuvrir(FP_TABLEAU); return; }
@@ -290,7 +304,7 @@ static void fermeParler(Habitant *h) {
 static int fermeInteragir(void) {
     if (!fermeIci()) return 0;
     float fx = sinf(M.angle), fz = cosf(M.angle); int best = -1; float bd = 2;
-    for (int i = 0; i < P.ferme.nbete; i++) { float dx = FM.bete[i].x - M.x, dz = FM.bete[i].z - M.z, d = sqrtf(dx * dx + dz * dz); if (d < 1.6f && d < bd && (dx * fx + dz * fz) / (d + 1e-4f) > .2f) { bd = d; best = i; } }
+    for (int i = 0; i < fermeVue()->nbete; i++) { float dx = FM.bete[i].x - M.x, dz = FM.bete[i].z - M.z, d = sqrtf(dx * dx + dz * dz); if (d < 1.6f && d < bd && (dx * fx + dz * fz) / (d + 1e-4f) > .2f) { bd = d; best = i; } }
     if (best >= 0) { beteParler(best); return 1; }
     for (int i = 0; i < FM.naide; i++) { AideM *a = &FM.aide[i]; float dx = a->x - M.x, dz = a->z - M.z, d = sqrtf(dx * dx + dz * dz); if (d > 1.3f || (dx * fx + dz * fz) / (d + 1e-4f) < .3f || a->res >= P.nres) continue;
         Mon *m = &P.reserve[a->res]; char b[200]; snprintf(b, sizeof b, "%s %s. Il a l'air fier de lui !", m->surnom, RA_NOM[a->role]); infoBreve(b); fermeEclats(v3(a->x, .9f, a->z), 0xff8fb8, 6); sfx_heal(); return 1; }
@@ -324,19 +338,20 @@ static void fermeAcces(const char *id, cJSON *j) {
 static void fermeBloquer(void) {
     if (!fermeIci()) return;
     for (int i = 0; i < C.npnj; i++) { Habitant *h = &C.pnj[i]; if (h->sorte != HB_FERME) continue; int x = (int)h->x, z = (int)h->z; if (x < 0 || z < 0 || x >= C.L || z >= C.H) continue;
-        int plein = !strcmp(h->role, "arbre") ? arbreDe(h->id) >= 0 : !strcmp(h->role, "ruche") ? rucheDe(h->id) >= 0 : !strcmp(h->role, "epouvantail") ? P.ferme.epouvantail : 1;
+        int plein = !strcmp(h->role, "arbre") ? arbreDe(h->id) >= 0 : !strcmp(h->role, "ruche") ? rucheDe(h->id) >= 0 : !strcmp(h->role, "epouvantail") ? fermeVue()->epouvantail : 1;
         if (plein) { C.bloque[z][x] = 1; C.haut[z][x] = 10; } }
 }
 static void fermeCarte(void) {
     fermeModelesOublier(); FM.naide = 0; memset(FM.ecl, 0, sizeof FM.ecl); if (!fermeIci()) return;
-    if (!C.maison) P.ferme.maison = 0;
+    P.ferme.maison = 0;
+    if (fermeVisite()) { fermeBloquer(); for (int i = 0; i < fermeVue()->nbete; i++) beteNaitre(i); return; }      /* chez un voisin : rien de ma ferme ne bouge */
     fermeBloquer(); double depuis = P.ferme.vu; int r = fermeAbsence(depuis); fermeTemps(); fermeAidesPlacer(); for (int i = 0; i < P.ferme.nbete; i++) beteNaitre(i);
     if (r) { infoBreve("Tes aidants ont travaillé : le panier de récolte t'attend !"); M.infoT = 4; }
 }
 static void fermeMaj(float dt) {
     for (int i = 0; i < 40; i++) if (FM.ecl[i].t > 0) { FM.ecl[i].t -= dt; FM.ecl[i].v.y -= 5 * dt; FM.ecl[i].p = vadd(FM.ecl[i].p, vmul(FM.ecl[i].v, dt)); }
     if (!fermeIci()) return;
-    if ((FM.tic += dt) > 10) { FM.tic = 0; fermeTemps(); }
+    if (!fermeVisite() && (FM.tic += dt) > 10) { FM.tic = 0; fermeTemps(); }
     if (M.nlignes || MN.page || V.choix) return;
     betesMaj(dt); aidesMaj(dt);
 }
@@ -347,16 +362,16 @@ static void fermeDessinerObjet(Habitant *h, V3 p) {
     float a = h->tourne ? h->angle : 0, k = sinf(TEMPS * 1.4f + h->id) * .012f; if (h->tourne) a = 0;         /* (tourné : histoireDessiner3D s'en charge) */
     if (!strcmp(h->role, "arbre")) {
         int i = arbreDe(h->id); if (i < 0) { fermeDessinerM("verger-trou", p, 0, 1); return; }
-        int e = arbreEtat(i, NULL), s = arbreSorte(P.ferme.arbre[i].arbre); if (e == 0 || s < 0) { fermeDessinerM("verger-jeune", p, h->id * .7f, 1); return; }
+        int e = arbreEtat(i, NULL), s = arbreSorte(fermeVue()->arbre[i].arbre); if (e == 0 || s < 0) { fermeDessinerM("verger-jeune", p, h->id * .7f, 1); return; }
         M4 m = m4mul(m4trans(p), m4mul(m4rotY(h->id * 1.1f), m4rotZ(k))); dessinerM(fermeModele(FE.arbre[s].modele), m); if (e == 2) dessinerM(fermeModele(FE.arbre[s].fruits), m); return; }
     if (!strcmp(h->role, "ruche")) {
         int i = rucheDe(h->id); if (i < 0) { dessinerM(&VQ.friche, m4trans(p)); return; }
         fermeDessinerM("ferme-ruche", p, 0, 1); if (nuitFacteur() < .5f && saisonIdx()) for (int b = 0; b < 3; b++) { float t = TEMPS * (1.1f + b * .23f) + b * 2.1f + h->id, r = .42f + .1f * sinf(t * .7f); fermeDessinerM("ferme-abeille", vadd(p, v3(sinf(t) * r, .62f + .14f * sinf(t * 2.3f), cosf(t) * r)), t + PI / 2, 1); }
-        if (P.ferme.ruche[i].acc >= 1) dessiner(&FM.grain, m4mul(m4trans(vadd(p, v3(0, .95f + .05f * sinf(TEMPS * 3), 0))), m4echelle(v3(.09f, .11f, .09f))), 1.5f, 1.05f, .3f, 1);
+        if (fermeVue()->ruche[i].acc >= 1) dessiner(&FM.grain, m4mul(m4trans(vadd(p, v3(0, .95f + .05f * sinf(TEMPS * 3), 0))), m4echelle(v3(.09f, .11f, .09f))), 1.5f, 1.05f, .3f, 1);
         return; }
-    if (!strcmp(h->role, "epouvantail")) { if (P.ferme.epouvantail) { M4 m = m4mul(m4trans(p), m4mul(m4rotY(sinf(TEMPS * .6f) * .1f), m4rotZ(k * 3))); dessinerM(fermeModele("ferme-epouvantail"), m); } else fermeDessinerM("verger-trou", p, 0, .5f); return; }
+    if (!strcmp(h->role, "epouvantail")) { if (fermeVue()->epouvantail) { M4 m = m4mul(m4trans(p), m4mul(m4rotY(sinf(TEMPS * .6f) * .1f), m4rotZ(k * 3))); dessinerM(fermeModele("ferme-epouvantail"), m); } else fermeDessinerM("verger-trou", p, 0, .5f); return; }
     if (!strcmp(h->role, "panier")) { fermeDessinerM("ferme-panier", p, a, 1); if (P.npanier) fermeDessinerM("ferme-panier-plein", p, a, 1 + .04f * sinf(TEMPS * 4)); return; }
-    if (!strcmp(h->role, "mangeoire")) { fermeDessinerM("ferme-mangeoire", p, a, 1); if (P.ferme.foin >= .5f) fermeDessinerM("ferme-foin", p, a, 1); return; }
+    if (!strcmp(h->role, "mangeoire")) { fermeDessinerM("ferme-mangeoire", p, a, 1); if (fermeVue()->foin >= .5f) fermeDessinerM("ferme-foin", p, a, 1); return; }
     fermeDessinerM(!strcmp(h->role, "aides") ? "ferme-niche" : !strcmp(h->role, "concours") ? "ferme-concours" : "ferme-tableau", p, a, 1);
 }
 static void fermeDessiner3D(void) {
@@ -364,11 +379,11 @@ static void fermeDessiner3D(void) {
     for (int i = 0; i < 40; i++) if (FM.ecl[i].t > 0) { unsigned u = FM.ecl[i].coul; float t = .05f * clampf(FM.ecl[i].t * 2, 0, 1);
         dessiner(&FM.grain, m4mul(m4trans(FM.ecl[i].p), m4echelle(v3(t, t, t))), (u >> 16 & 255) / 255.f, (u >> 8 & 255) / 255.f, (u & 255) / 255.f, 1); }
     if (!fermeIci()) return;
-    for (int i = 0; i < P.ferme.nbete; i++) { BeteM *b = &FM.bete[i]; int s = beteSorte(P.ferme.bete[i].sorte); if (s < 0) continue; char nm[40]; snprintf(nm, sizeof nm, "animal-%s", FE.bete[s].id);
+    for (int i = 0; i < fermeVue()->nbete; i++) { BeteM *b = &FM.bete[i]; int s = beteSorte(fermeVue()->bete[i].sorte); if (s < 0) continue; char nm[40]; snprintf(nm, sizeof nm, "animal-%s", FE.bete[s].id);
         V3 p = v3(b->x, hauteurSol(b->x, b->z), b->z); if (!boiteVisible(vadd(p, v3(-.5f, 0, -.5f)), vadd(p, v3(.5f, 1.2f, .5f)))) continue;
         float saut = b->content > 0 ? fabsf(sinf(b->content * 8)) * .16f : fabsf(sinf(b->saut)) * .045f, r = 1 + .02f * sinf(TEMPS * 2.2f + i), e = FE.bete[s].taille;
         dessinerM(fermeModele(nm), m4mul(m4trans(vadd(p, v3(0, saut, 0))), m4mul(m4rotY(b->angle), m4mul(m4rotZ(sinf(b->saut) * .05f), m4echelle(v3(e, e * r, e)))))); dessinerOmbre(p, .26f * e);
-        if (P.ferme.bete[i].acc >= 1) dessiner(&FM.grain, m4mul(m4trans(vadd(p, v3(0, (s ? 1.f : .72f) * e + .05f * sinf(TEMPS * 3 + i), 0))), m4echelle(v3(.08f, .1f, .08f))), 1.4f, 1.2f, .8f, 1); }
+        if (fermeVue()->bete[i].acc >= 1) dessiner(&FM.grain, m4mul(m4trans(vadd(p, v3(0, (s ? 1.f : .72f) * e + .05f * sinf(TEMPS * 3 + i), 0))), m4echelle(v3(.08f, .1f, .08f))), 1.4f, 1.2f, .8f, 1); }
     for (int i = 0; i < FM.naide; i++) { AideM *a = &FM.aide[i]; if (a->res >= P.nres) continue; Mon *m = &P.reserve[a->res]; Espece *e = espece(m->esp); V3 p = v3(a->x, hauteurSol(a->x, a->z), a->z); float k = .62f * e->echelle;
         if (!boiteVisible(vadd(p, v3(-.6f, 0, -.6f)), vadd(p, v3(.6f, 1.2f, .6f)))) continue;
         dessinerMon(m, e, m4mul(m4trans(p), m4mul(m4rotY(a->angle), m4echelle(v3(k, k, k)))), &a->l, lodPourDistance(vlen(vsub(p, CAM))), 1, 1, 1, 1); dessinerOmbre(p, .3f); }
@@ -376,13 +391,13 @@ static void fermeDessiner3D(void) {
 static void fermeDessiner2D(void) {
     if (!fermeIci() || M.nlignes || MN.page || V.choix || V.calin || parcelleCible() >= 0) return;
     float fx = sinf(M.angle), fz = cosf(M.angle), x, y; char b[96];
-    for (int i = 0; i < P.ferme.nbete; i++) { float dx = FM.bete[i].x - M.x, dz = FM.bete[i].z - M.z, d = sqrtf(dx * dx + dz * dz); if (d > 1.6f || (dx * fx + dz * fz) / (d + 1e-4f) < .2f) continue; int s = beteSorte(P.ferme.bete[i].sorte); if (s < 0) continue;
-        if (P.ferme.bete[i].acc >= 1) snprintf(b, sizeof b, "%s : %s !", P.ferme.bete[i].nom, objetNom(FE.bete[s].donne)); else snprintf(b, sizeof b, "%s", P.ferme.bete[i].nom);
+    for (int i = 0; i < fermeVue()->nbete; i++) { float dx = FM.bete[i].x - M.x, dz = FM.bete[i].z - M.z, d = sqrtf(dx * dx + dz * dz); if (d > 1.6f || (dx * fx + dz * fz) / (d + 1e-4f) < .2f) continue; int s = beteSorte(fermeVue()->bete[i].sorte); if (s < 0) continue;
+        if (fermeVue()->bete[i].acc >= 1) snprintf(b, sizeof b, "%s : %s !", fermeVue()->bete[i].nom, objetNom(FE.bete[s].donne)); else snprintf(b, sizeof b, "%s", fermeVue()->bete[i].nom);
         if (versEcran(v3(FM.bete[i].x, 1.15f, FM.bete[i].z), &x, &y)) bulleTexte(x, y, b, 0xfff3dc, 0x5a3a1c); return; }
     for (int i = 0; i < C.npnj; i++) { Habitant *h = &C.pnj[i]; if (h->sorte != HB_FERME) continue; float dx = h->x - M.x, dz = h->z - M.z, d = sqrtf(dx * dx + dz * dz); if (d > 1.5f || (dx * fx + dz * fz) / (d + 1e-4f) < .5f) continue;
         int arb = !strcmp(h->role, "arbre"), ru = !strcmp(h->role, "ruche"), k = arb ? arbreDe(h->id) : ru ? rucheDe(h->id) : -1;
-        if (arb && k < 0) snprintf(b, sizeof b, "Planter un arbre"); else if (arb) { int s = arbreSorte(P.ferme.arbre[k].arbre); snprintf(b, sizeof b, "%s%s", arbreEtat(k, NULL) == 2 ? "Cueillir : " : "", s >= 0 ? FE.arbre[s].nom : "Arbre"); }
-        else if (ru) snprintf(b, sizeof b, k < 0 ? "Installer une ruche" : P.ferme.ruche[k].acc >= 1 ? "Récolter le miel" : "Ruche"); else snprintf(b, sizeof b, "%s", h->nom);
+        if (fermeVisite()) snprintf(b, sizeof b, "%s", h->nom); else if (arb && k < 0) snprintf(b, sizeof b, "Planter un arbre"); else if (arb) { int s = arbreSorte(fermeVue()->arbre[k].arbre); snprintf(b, sizeof b, "%s%s", arbreEtat(k, NULL) == 2 ? "Cueillir : " : "", s >= 0 ? FE.arbre[s].nom : "Arbre"); }
+        else if (ru) snprintf(b, sizeof b, k < 0 ? "Installer une ruche" : fermeVue()->ruche[k].acc >= 1 ? "Récolter le miel" : "Ruche"); else snprintf(b, sizeof b, "%s", h->nom);
         if (versEcran(v3(h->x, arb && k >= 0 ? 1.9f : 1.25f, h->z), &x, &y)) bulleTexte(x, y, b, 0xeaf6d8, 0x2b4a1c); return; }
 }
 
@@ -501,11 +516,13 @@ static void fermeSauver(cJSON *j) {
     a = P.ferme.narbre ? cJSON_AddArrayToObject(f, "arbres") : NULL; for (int i = 0; i < P.ferme.narbre; i++) { o = cJSON_CreateObject(); cJSON_AddNumberToObject(o, "id", P.ferme.arbre[i].id); cJSON_AddStringToObject(o, "arbre", P.ferme.arbre[i].arbre); cJSON_AddNumberToObject(o, "plante", P.ferme.arbre[i].plante); cJSON_AddNumberToObject(o, "cueilli", P.ferme.arbre[i].cueilli); cJSON_AddItemToArray(a, o); }
     a = P.ferme.nbete ? cJSON_AddArrayToObject(f, "animaux") : NULL; for (int i = 0; i < P.ferme.nbete; i++) { o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "sorte", P.ferme.bete[i].sorte); cJSON_AddStringToObject(o, "nom", P.ferme.bete[i].nom); cJSON_AddNumberToObject(o, "acc", P.ferme.bete[i].acc); cJSON_AddNumberToObject(o, "calin", P.ferme.bete[i].calin); cJSON_AddItemToArray(a, o); }
 }
-static void fermeChargerPartie(cJSON *j) {
-    cJSON *f = cJSON_GetObjectItem(j, "ferme"), *o; memset(&P.ferme, 0, sizeof P.ferme); if (!f) return;
-    P.ferme.champs = (int)jnum(f, "champs", 0); P.ferme.epouvantail = (int)jnum(f, "epouvantail", 0); P.ferme.maison = (int)jnum(f, "maison", 0); P.ferme.vu = jnum(f, "vu", 0); P.ferme.foin = clampf((float)jnum(f, "foin", 0), 0, 100);
-    P.ferme.concLeg = (int)jnum(f, "concoursLegume", 0); P.ferme.concJar = (int)jnum(f, "concoursJardin", 0);
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(f, "ruches")) if (P.ferme.nruche < 6) { P.ferme.ruche[P.ferme.nruche].id = (int)jnum(o, "id", 0); P.ferme.ruche[P.ferme.nruche++].acc = (float)jnum(o, "acc", 0); }
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(f, "arbres")) if (P.ferme.narbre < 16) { int i = P.ferme.narbre++; P.ferme.arbre[i].id = (int)jnum(o, "id", 0); snprintf(P.ferme.arbre[i].arbre, 24, "%s", jstr(o, "arbre", "")); P.ferme.arbre[i].plante = jnum(o, "plante", 0); P.ferme.arbre[i].cueilli = jnum(o, "cueilli", 0); }
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(f, "animaux")) if (P.ferme.nbete < 12) { int i = P.ferme.nbete++; snprintf(P.ferme.bete[i].sorte, 24, "%s", jstr(o, "sorte", "")); snprintf(P.ferme.bete[i].nom, 24, "%s", jstr(o, "nom", "")); P.ferme.bete[i].acc = (float)jnum(o, "acc", 0); P.ferme.bete[i].calin = (int)jnum(o, "calin", 0); }
+/* une ferme écrite en JSON : la mienne (sauvegarde), ou celle d'un voisin (vue du NAS, village.h) */
+static void fermeLire(cJSON *f, struct FermeP *F) {
+    cJSON *o; memset(F, 0, sizeof *F); if (!cJSON_IsObject(f)) return;
+    F->champs = (int)jnum(f, "champs", 0); F->epouvantail = (int)jnum(f, "epouvantail", 0); F->maison = (int)jnum(f, "maison", 0); F->vu = jnum(f, "vu", 0); F->foin = clampf((float)jnum(f, "foin", 0), 0, 100);
+    F->concLeg = (int)jnum(f, "concoursLegume", 0); F->concJar = (int)jnum(f, "concoursJardin", 0);
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(f, "ruches")) if (F->nruche < 6) { F->ruche[F->nruche].id = (int)jnum(o, "id", 0); F->ruche[F->nruche++].acc = (float)jnum(o, "acc", 0); }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(f, "arbres")) if (F->narbre < 16) { int i = F->narbre++; F->arbre[i].id = (int)jnum(o, "id", 0); snprintf(F->arbre[i].arbre, 24, "%s", jstr(o, "arbre", "")); F->arbre[i].plante = jnum(o, "plante", 0); F->arbre[i].cueilli = jnum(o, "cueilli", 0); }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(f, "animaux")) if (F->nbete < 12) { int i = F->nbete++; snprintf(F->bete[i].sorte, 24, "%s", jstr(o, "sorte", "")); snprintf(F->bete[i].nom, 24, "%s", jstr(o, "nom", "")); F->bete[i].acc = (float)jnum(o, "acc", 0); F->bete[i].calin = (int)jnum(o, "calin", 0); }
 }
+static void fermeChargerPartie(cJSON *j) { VQ.visite = VQ.visiteF = 0; fermeLire(cJSON_GetObjectItem(j, "ferme"), &P.ferme); }

@@ -261,7 +261,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   travaux (`P.travaux`, drapeaux `maison-<id>`, portes ajoutées par `maison3dCarte` dans `carteCharger`), ensembles (`MAISON_BONUS[EP_…]` dans `platBonus`), note et paliers (drapeaux `deco:<id>`), visites (`_visites_api` de
   serveur3d.py, `donnees/visites.json`), page `PG_MAISON`. Une pièce de plus = une carte `ma-maison-…` + un agrandissement + `MULTI_CARTES_JAMAIS`. `Meuble.r` = le tour choisi (`meubleTour`) ; champs de meubles3d.json : `plat` (on marche dessus),
   `relier` (clôture, haie), `jardin` (rangé d'abord dehors). Un style de meuble de plus : `STYLES_MEUBLE` / `TEINTES` (maison.h), `MEUB_STYLES` (serveur3d.py), `MB_TEINTES` (meubles3d.js), `STYLES_MEUBLES` (maison.js).
-  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
+  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Ferme d'un voisin : `fermeVisiter` (panneau de son terrain), `fermeVisite()` / `fermeVue()` (village.h ; dessiner ou regarder la ferme passe par `fermeVue()`, jamais `P.ferme`), `_ferme_vue` de serveur3d.py. Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
 - Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
   `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »

@@ -396,7 +396,7 @@ Tout se règle dans l'atelier → **Ferme** (`contenu/ferme3d.json` ; les prix s
   à la boutique de meubles, posées partout sur son terrain (60 au plus). **ZL** (ou « Tourner ») tourne un meuble d'un quart de tour, dedans comme dehors.
 - **Ensembles** : cottage, forêt, mer, hiver (lit, table, chaise, armoire, lampe, tapis). Les six dans la même pièce : un bonus (expérience, capture, pièces, défense).
 - **Note de déco** : Pomponette, la décoratrice, compte les points et donne une récompense à chacun des 6 paliers.
-- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin et véranda). Le NAS garde tout dans `donnees/visites.json`
+- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin, véranda et **ferme**). Sa ferme se visite par le panneau de son terrain : ses parcelles, ses animaux à caresser, son verger ; on n'y prend rien. Le NAS garde tout dans `donnees/visites.json`
   (`/api/jeu/quartier_livre`, `quartier_mot`, `quartier_arroser`) ; le propriétaire l'apprend en rentrant.
 - Les cuisinières, établis et machines à coudre sont **droits**, dos au mur, et redessinés. Modèles : `python3 tools/meubles3d.py`, `python3 tools/meubles_maison.py`.
 Scénario : étape 100 (captures 100a à 100r), `enligne` (Sam écrit et arrose chez Zoé), `tactile` (98za, 98zb).

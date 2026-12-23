@@ -78,7 +78,7 @@ typedef struct {
         jardin[JARDIN_MAX]; int njardin;   /* ce qui pousse : « <carte>:<id> » */
     char laboure[JARDIN_MAX][48]; int nlaboure;             /* les parcelles labourées, prêtes à semer (ferme_donnees.h) */
     /* la ferme (ferme.h) : parcelles achetées, épouvantail, ruches, arbres du verger, animaux, foin de la mangeoire, derniers concours */
-    struct { int champs, epouvantail, maison; double vu; float foin; int concLeg, concJar, nruche, narbre, nbete;
+    struct FermeP { int champs, epouvantail, maison; double vu; float foin; int concLeg, concJar, nruche, narbre, nbete;
         struct { int id; float acc; } ruche[6]; struct { int id; char arbre[24]; double plante, cueilli; } arbre[16];
         struct { char sorte[24], nom[24]; float acc; int calin; } bete[12]; } ferme;
     /* la maison (maison.h) : les meubles posés, le sol et les murs choisis */
