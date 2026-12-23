@@ -51,7 +51,7 @@ static void dialogueLigne(const char *s, int expr, const char *nomForce) {
     /* un dresseur pas encore battu est décidé */
     if (expr < 0 && DV.expr == EX_NEUTRE && hab >= 0 && C.pnj[hab].sorte == HB_DRESSEUR) { char k[80]; cleDresseur(&C.pnj[hab], k, sizeof k); if (!aDrap(k)) DV.expr = EX_DECIDE; }
     q->expr = DV.expr; q->parle = clampf(strlen(reste) * .045f, .7f, 4.5f);
-    int g = gesteDeParole(DV.expr, reste); if (g && !(hab >= 0 && gesteBattu(&C.pnj[hab]))) persoGeste(q, g, 0);       /* sinon il parle avec les mains (gestes.h) */
+    int g = gesteDeParole(DV.expr, reste); if (g && !(hab >= 0 && gesteBattu(&C.pnj[hab]))) persoGeste(q, g, GESTES[g].duree > 0 ? 0 : 2.4f);       /* sinon il parle avec les mains (gestes.h) */
     if (q != &JOUEUR) { static const int REA[EX_N] = {EX_NEUTRE, EX_JOIE, EX_JOIE, EX_TRISTE, EX_TRISTE, EX_SURPRISE, EX_SURPRISE, EX_NEUTRE, EX_JOIE, EX_JOIE, EX_GENE, EX_DECIDE, EX_NEUTRE}; JOUEUR.expr = REA[DV.expr]; }
 }
 /* chaque image : plus rien à lire, chacun reprend son visage */

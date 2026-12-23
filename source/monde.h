@@ -69,7 +69,7 @@ static int villagePassage(Passage *ps);   /* village.h : une porte fermée, la s
 
 /* voix.h (le visage de celui qui parle), emotes.h (la roue des gestes), reactions.h (les habitants réagissent), mode_photo.h */
 static const char *dialogueDessiner(const char *s, int expr, const char *nomForce, float x, float y); static void dialogueMaj(void); static void combatVisagesDessiner(void);
-static int emotesMaj(float dt); static void emotesDessiner2D(void); static int emotesActif(void); static void gesteMarche(void); static void gesteBoutonDessiner(float x, float y, float r);
+static int emotesMaj(float dt); static void emotesDessiner2D(void); static int emotesActif(void); static void gesteMarche(void); static void jardinOutil(const PersoM *m, float angle); static void gesteBoutonDessiner(float x, float y, float r);
 static void reactionsMaj(float dt); static void reactionsDessiner2D(void); static int reactionOccupe(const Habitant *h);
 static int photoModeMaj(float dt); static int photoActif(void); static void photoCamera(V3 *oeil, V3 *cible); static void photoDessiner3D(void); static void photoApres3D(void); static void photoDessiner2D(void);
 static void gesteQui(int geste, float duree); static void gestesDebut(Habitant *h);   /* gestes.h */
@@ -395,7 +395,7 @@ static void mondeDessiner3D(void) {
     ANH.x = M.x; ANH.z = M.z; ANH.angle = M.angle;     /* les portes s'ouvrent devant lui (anime3d.h) */
     natureCiel(); dessinerCarte(); natureDessiner3D();
     if (jeux3dSansHeros() || transportsHeros()) {}      /* à dos d'Animone, en barque ou en train : dessiné par transports.h */
-    else joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
+    else { joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche); jardinOutil(&JOUEUR, M.angle); }
     promeneursDessiner(); sauvagesDessiner();
     enligneDessiner3D();
     duoDessiner3D();

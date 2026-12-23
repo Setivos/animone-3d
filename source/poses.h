@@ -16,17 +16,21 @@ enum { GE_AUCUN, GE_SALUER, GE_DANSER, GE_ASSIS, GE_APPLAUDIR, GE_JOIE, GE_RIRE,
        GE_HEROS = GE_EMOTES, GE_BRAS_CROISES, GE_ACCROUPI, GE_ETOILE, GE_SURPRIS, GE_TIMIDE,
        GE_PHOTOS,                       /* jusqu'ici : les poses du mode photo (mode_photo.h) */
        GE_LANCE_LIGNE = GE_PHOTOS, GE_PECHER, GE_TOUCHE, GE_FERRER, GE_PRISE, GE_RATE,        /* la pêche (peche.h) */
-       GST_PARLE, GST_PARLE2, GST_QUESTION, GST_OUI, GST_DONNE, GST_SOIGNE, GST_DEFI, GST_DECU, GST_ETIRE, GST_RAMASSE, GST_CALIN, GST_POUSSE, GST_FRAPPE,
+       GST_PARLE, GST_PARLE2, GST_QUESTION, GST_OUI, GST_DONNE, GST_SOIGNE, GST_DEFI, GST_DECU, GST_ETIRE, GST_RAMASSE, GST_CALIN, GST_POUSSE, GST_FRAPPE, GST_LABOURE,
        GST_PARAPLUIE, GST_BALAYE, GST_ARROSE, GST_LIT, GST_PANIER,       /* la vie au village (vie_village.h) ; GST_PARAPLUIE et après : les jambes marchent toujours */       /* les actions (gestes.h) */
        GE_NB,
        GST_RIEN = GE_AUCUN, GST_SALUE = GE_SALUER, GST_JOIE = GE_JOIE, GST_SURPRIS = GE_SURPRIS, GST_PENSE = GE_PENSER, GST_CROISE = GE_BRAS_CROISES, GST_HANCHES = GE_HEROS };      /* les mêmes, sous leur nom de gestes.h */
+/* labourer : deux coups de houe de HOUE_T secondes (levée, frappée à HOUE_COUP, ramenée vers soi) ; houeLeve : 1 en l'air, 0 dans la terre */
+#define HOUE_T .7f
+#define HOUE_COUP .42f
+static float houeLeve(float t) { t = clampf(t, 0, 2 * HOUE_T - .001f); t = fmodf(t, HOUE_T); float a = clampf(t / .26f, 0, 1), b = clampf((t - .3f) / (HOUE_COUP - .3f), 0, 1); return a * a * (3 - 2 * a) * (1 - b * b); }
 /* duree : 0 = jusqu'à ce qu'on bouge ; expr : son visage */
 static const struct { const char *nom; float duree; int expr; } GESTES[GE_NB] = {
     {"Debout", 0, EX_NEUTRE}, {"Saluer", 2.4f, EX_JOIE}, {"Danser", 0, EX_JOIE}, {"S'asseoir", 0, EX_NEUTRE}, {"Applaudir", 2.8f, EX_JOIE}, {"Sauter de joie", 2.2f, EX_RIRE},
     {"Rire", 2.6f, EX_RIRE}, {"Pleurer", 3.4f, EX_PLEURE}, {"Bouder", 2.8f, EX_COLERE}, {"Cœur", 2.8f, EX_AMOUR}, {"Dormir", 0, EX_DORT}, {"Victoire", 2.6f, EX_CLIN}, {"Réfléchir", 3.4f, EX_PENSIF},
     {"Mains sur les hanches", 0, EX_DECIDE}, {"Bras croisés", 0, EX_DECIDE}, {"Accroupi", 0, EX_JOIE}, {"Saut en étoile", 0, EX_RIRE}, {"Surpris", 0, EX_SURPRISE}, {"Timide", 0, EX_GENE},
     {"", 0, EX_DECIDE}, {"", 0, EX_NEUTRE}, {"", 0, EX_SURPRISE}, {"", 0, EX_DECIDE}, {"", 1.8f, EX_RIRE}, {"", 1.8f, EX_TRISTE},
-    {"", 0, 0}, {"", 0, 0}, {"", 0, 0}, {"", .9f, 0}, {"", 1.4f, 0}, {"", 1.8f, EX_JOIE}, {"", 0, EX_DECIDE}, {"", 0, EX_TRISTE}, {"", 0, 0}, {"", 1.1f, 0}, {"", 0, EX_JOIE}, {"", 0, EX_DECIDE}, {"", 0, EX_DECIDE},
+    {"", 0, 0}, {"", 0, 0}, {"", 0, 0}, {"", .9f, 0}, {"", 1.4f, 0}, {"", 1.8f, EX_JOIE}, {"", 0, EX_DECIDE}, {"", 0, EX_TRISTE}, {"", 0, 0}, {"", 1.1f, 0}, {"", 0, EX_JOIE}, {"", 0, EX_DECIDE}, {"", 0, EX_DECIDE}, {"", 2 * HOUE_T, EX_DECIDE},
     {"", 0, 0}, {"", 0, 0}, {"", 0, EX_JOIE}, {"", 0, 0}, {"", 0, 0}};
 
 /* les angles (radians), côté 0 = gauche, 1 = droite. bras.x : < 0 vers l'avant ; bras.z : l'écart du corps ; bras.y : < 0 vers l'intérieur */
@@ -96,6 +100,9 @@ static void gestePose(int g, float t, PoseP *p) {
     case GST_CALIN: gesteBras(p, 1, 1.05f + .22f * sinf(t * 5), .05f, .35f, .1f, 0); gesteBras(p, 0, .5f, .12f, .7f, .1f, 0); gestePlie(p, .95f); p->buste.x = .22f; p->tete = v3(.1f, 0, .1f * sinf(t * 2)); break;
     case GST_POUSSE: for (int s = 0; s < 2; s++) gesteBras(p, s, 1.3f, .02f, .25f, .05f, 0); p->buste.x = .34f; p->tete.x = -.12f; break;
     case GST_FRAPPE: { float m = .5f + .5f * cosf(t * 15.7f); for (int s = 0; s < 2; s++) gesteBras(p, s, .6f + 1.9f * m, -.05f, .5f, .35f, 0); p->buste.x = .3f - .35f * m; gestePlie(p, .25f); } break;
+    case GST_LABOURE: { float m = houeLeve(t), u = fmodf(fminf(t, 2 * HOUE_T - .001f), HOUE_T), tire = clampf((u - HOUE_COUP) / (HOUE_T - HOUE_COUP), 0, 1) * (1 - m);      /* la main droite en haut du manche, la gauche plus bas */
+        gesteBras(p, 1, .75f + 1.45f * m - .3f * tire, -.05f, .5f + .25f * tire, .35f, 0); gesteBras(p, 0, .95f + 1.3f * m - .3f * tire, -.08f, .3f + .25f * tire, .4f, 0);
+        p->buste.x = .38f - .46f * m - .1f * tire; p->tete.x = .1f * (1 - m); gestePlie(p, .28f * (1 - m) + .06f); } break;
     case GST_PARAPLUIE: gesteBras(p, 1, .55f, .04f, 1.55f, .12f, 0); p->bras[0].x = .06f * a; p->buste.x = r; break;
     case GST_BALAYE: { float q = sinf(t * 3.4f); gesteBras(p, 1, .62f + .12f * q, .05f, .7f, .3f, 0); gesteBras(p, 0, .95f + .12f * q, -.05f, .85f, .4f, 0); p->buste = v3(.2f, .32f * q, 0); p->tete.x = .1f; } break;
     case GST_ARROSE: gesteBras(p, 1, .95f + .05f * a, .02f, .3f, .1f, 0); gesteBras(p, 0, -.1f, .3f, .3f, 0, 0); p->buste = v3(.24f, .1f * sinf(t * .9f), 0); p->tete.x = .1f; break;
@@ -135,7 +142,10 @@ static int exprDe(const PersoM *m) { return m->expr ? m->expr : m->geste > 0 && 
 /* une expression écrite dans un texte (« [joie] Bonjour ! », scènes et répliques de l'atelier) : -1 si ce n'en est pas une */
 static int exprLire(const char *s, size_t n) { for (int i = 0; i < EX_N; i++) if (strlen(EX_CLE[i]) == n && !strncmp(EX_CLE[i], s, n)) return i; return -1; }
 /* faire un geste pendant « duree » secondes (0 : sa durée à lui, dans GESTES) ; il recommence même si c'est le même ; GE_AUCUN : arrêter */
-static void persoGeste(PersoM *m, int g, float duree) { m->geste = g; m->gesteT = 0; if (duree <= 0) duree = GESTES[g].duree; m->gFin = duree > 0 ? TEMPS + duree : 1e9f; }
+/* Une action (GST_PARLE et après) finit toujours : sans durée à elle, ACTION_T secondes (steve, 2026-12-23 : « le personnage continue de faire le mouvement ») ;
+   pour la garder plus longtemps : persoTenir. Seules les poses de la roue, des photos et de la pêche durent jusqu'à ce qu'on bouge. */
+#define ACTION_T 1.5f
+static void persoGeste(PersoM *m, int g, float duree) { m->geste = g; m->gesteT = 0; if (duree <= 0) duree = GESTES[g].duree; if (duree <= 0 && g >= GST_PARLE) duree = ACTION_T; m->gFin = duree > 0 ? TEMPS + duree : 1e9f; }
 /* le tenir tant qu'on le redemande à chaque image (il attend la fin d'un geste bref) */
 static void persoTenir(PersoM *m, int g) {
     if (m->geste != g) { if (m->geste && TEMPS < m->gFin) return; persoGeste(m, g, .1f); }
