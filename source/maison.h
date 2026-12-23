@@ -452,6 +452,7 @@ static void decorBoutonTourner(float *x, float *w) {      /* sur la même rangé
     *x = xp + wp + 12 * ECH; *w = (ECR_L < 1260 * ECH ? 140 : 172) * ECH;
 }
 static void decorOnglet(int k, float *x, float *y, float *w, float *h) { *w = 170 * ECH; *h = 58 * ECH; *x = ECR_L - 40 * ECH - (3 - k) * (*w + 10 * ECH); *y = 30 * ECH; }
+static int decorOuvert(void) { return DEC.on; }
 static void decorFermer(void) { if (DEC.dehors) domaineFermer(); DEC.on = 0; sauvegarder(); }
 /* la case visée au doigt : celle dont le centre, à l'écran, est le plus près du toucher */
 static int decorCaseTouchee(float tx, float ty, int *rx, int *rz) {

@@ -456,7 +456,7 @@ static int autotestEnLigne(float dt) {
           int av = P.argent; verifier(fermeVisite() && fermeVue()->nbete == 1 && voisinArroser(2, "ferme:3") && P.argent > av, "à la ferme de Zoé, on arrose sa plante"); M.nlignes = 0;
           for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, QUARTIER)) { Passage q = C.pass[i]; if (!villagePassage(&q)) mondeEntrer(q.carte, q.vx + .5f, q.vy + .5f); break; }
           verifier(quartierIci() && !VQ.visite, "le chemin de la ferme ramène au village"); M.nlignes = 0; }
-        Passage *p2 = NULL; for (int i = 0; i < C.npass; i++) if (C.pass[i].terrain == 2) p2 = &C.pass[i];
+        Passage *p2 = NULL; for (int i = 0; i < C.npass; i++) if (C.pass[i].terrain == 2 && !strcmp(C.pass[i].carte, "ma-maison")) p2 = &C.pass[i];
         Passage a = p2 ? *p2 : (Passage){0};
         verifier(p2 && villagePassage(&a) == 0 && VQ.visite, "la porte de Zoé s'ouvre");
         mondeEntrer(a.carte, a.vx + .5f, a.vy + .5f);

@@ -436,6 +436,7 @@ static void barrePV(float x, float y, float w, float h, float f) {
     unsigned c = f > .5f ? 0x4cbf7a : f > .2f ? 0xf2c53d : 0xe0533d;
     if (f > 0) rectR(x, y, w * clampf(f, 0, 1), h, h / 2, C4(c, 1));
 }
+static int decorOuvert(void);      /* maison.h */
 static void mondeDessiner2D(void) {
     if (M.banniere > 0 && !photoActif()) {
         float a = clampf(M.banniere, 0, 1), w = largeurTexte(C.nom, 30 * ECH) + 70 * ECH;
@@ -451,15 +452,17 @@ static void mondeDessiner2D(void) {
     recusDessiner(ETAT == E_MONDE && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif() && !photoActif());      /* ce qu'on vient de recevoir (icones.h) */
     if (TACTILE && enPromenade()) {
         float ax = GAUCHER ? 115 * ECH : ECR_L - 115 * ECH;     /* gaucher : le bouton A à gauche, le bâton à droite */
+        int deco = decorOuvert();                                 /* en décorant : ses propres boutons sont à ces places, seul le zoom reste */
+        if (!deco) {
         disque(ax, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ax, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));
         texteC("A", ax, ECR_H - 145 * ECH, 50 * ECH, C4(0x5a3a1c, 1));
-        rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1));
+        rectR(ECR_L - 166 * ECH, 14 * ECH, 150 * ECH, 74 * ECH, 24 * ECH, C4(0xf6e1b5, .9f)); texteC("Menu", ECR_L - 91 * ECH, 32 * ECH, 32 * ECH, C4(0x5a3a1c, 1)); }
         for (int k = 0; k < 2; k++) {                             /* zoomer, dézoomer (tenir le bouton) */
             float x, y, r; zoomBoutonPos(k, &x, &y, &r);
             disque(x, y, r + 3 * ECH, C4(0x5a3a1c, .35f)); disque(x, y, r, C4(0xf6e1b5, .9f));
             texteC(k ? "-" : "+", x, y - 24 * ECH, 44 * ECH, C4(0x5a3a1c, 1));
         }
-        { float x, y, r; gesteBoutonPos(&x, &y, &r); disque(x, y, r + 3 * ECH, C4(0x5a3a1c, .35f)); disque(x, y, r, C4(0xf6e1b5, .9f)); gesteBoutonDessiner(x, y, r); }
+        if (!deco) { float x, y, r; gesteBoutonPos(&x, &y, &r); disque(x, y, r + 3 * ECH, C4(0x5a3a1c, .35f)); disque(x, y, r, C4(0xf6e1b5, .9f)); gesteBoutonDessiner(x, y, r); }
         for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].cote == 0) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
