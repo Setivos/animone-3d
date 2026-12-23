@@ -172,7 +172,7 @@ static void domaineLire(cJSON *d, struct DomP *D) {
    la terre labourée gardent leur état ; les anciens numéros du village : 8 + 25 x (terrain - 1) + rang - 1 (ceux d'Animone 2D) */
 static int domRang(const char *ou) { return strncmp(ou, QUARTIER ":", sizeof QUARTIER) ? 0 : (atoi(ou + sizeof QUARTIER) - 8) % 25 + 1; }
 static void domaineMigrer(void) {
-    int f = P.ferme.champs < 6 ? 6 : P.ferme.champs, v = P.terrain ? (P.champs < 4 ? 4 : P.champs) : 0;
+    int f = P.ferme.champs < 6 ? 6 : P.ferme.champs, v = P.champs > 4 ? P.champs : P.terrain ? 4 : 0;      /* (des parcelles achetées comptent même sans terrain : une partie d'Animone 2D) */
     for (int i = 0; i < P.njardin; i++) { int r = domRang(P.jardin[i].ou); if (r > v) v = r; }
     if (v > 20) v = 20;
     if (v || P.ferme.champs) P.ferme.champs = f + v > DOM_PARC ? DOM_PARC : f + v;

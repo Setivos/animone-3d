@@ -62,7 +62,7 @@ static void autotestManette(void) {
     case 9: if (AT.t < .15f) return;
         OPT.rapide = rapide; optionsSauver(); manettesFermer(); for (int i = 0; i < MTN; i++) SDL_JoystickClose(MTJ[i]);
         for (int d = SDL_NumJoysticks() - 1; d >= 0; d--) if (SDL_JoystickIsVirtual(d)) SDL_JoystickDetachVirtual(d);
-        MTN = 0; mtLire(); P = garde; P.drapVer++; ETAT = E_MONDE; C.id[0] = 0; mondeEntrer("bourg-trefle", 10.5f, 8.5f); suivante(); return;
+        MTN = 0; mtLire(); P = garde; P.drapVer++; ETAT = E_MONDE; C.id[0] = 0; mondeEntrer("bourg-trefle", 10.5f, 8.5f); ATH.phase = 0; suivante(); return;
     }
 }
 #undef MT_SUITE

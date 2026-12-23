@@ -2764,7 +2764,7 @@ static int autotestMaj(float dt) {
             verifier(ok && P.reserve[0].ranch == 1 && P.reserve[1].ranch == 2 && P.reserve[2].teinte == 0x5fa8d9, "la réserve : le ranch, l'enclos, les couleurs");
             verifier(ok && P.ndrap > 1400 && P.nsac == 91 && aDrap("badge-feuille") && aDrap("quete:farine-margot:finie") && aDrap("coffre:bois-des-champignons:11") && aDrap("tenue:kimono")
                      && !aDrap("cueilli:route-1:5:2026-12-16"), "plus de 1400 drapeaux et 90 objets (une partie avancée tient dans la sauvegarde)");
-            verifier(ok && P.npension == 1 && P.noeufs == 1 && P.nmeubles == 1 && P.njardin == 1 && P.champs == 8 && P.tourPalier == 10 && cptVal("miner") == 7 && P.misReussies == 14 && P.ncartes == 1 && P.cartes[0].b == 1,
+            verifier(ok && P.npension == 1 && P.noeufs == 1 && P.nmeubles == 1 && P.njardin == 1 && !P.champs && P.ferme.champs == 14 && P.tourPalier == 10 && cptVal("miner") == 7 && P.misReussies == 14 && P.ncartes == 1 && P.cartes[0].b == 1,
                      "la pension, les œufs, la maison, le jardin, la tour, les compteurs, les cartes du Duel");
             char lk[600]; lookTexte(&P.look, lk, sizeof lk); verifier(strstr(lk, "haut:robe-volants:ffb347") && strstr(lk, "cheveux:couettes:d9a441"), "l'apparence du héros");
             int nd = P.ndrap; char *t2 = sauvegardeTexte(); ok = chargerTexte(t2); free(t2); verifier(ok && P.ndrap == nd && P.nsac == 91, "sauvegardée puis relue par le jeu : rien ne se perd");
