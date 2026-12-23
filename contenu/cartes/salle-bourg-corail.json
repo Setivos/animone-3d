@@ -1,163 +1,240 @@
 {
  "nom": "Salle de jeux de Bourg-Corail",
- "largeur": 9,
- "hauteur": 7,
+ "largeur": 13,
+ "hauteur": 10,
  "sol": [
-  "JJJJJJJJJ",
-  "JJJJJJJJJ",
-  "JJJJJJJJJ",
-  "JJJJJJJJJ",
-  "JJJJJJJJJ",
-  "JJJJJJJJJ",
-  "JJJJBJJJJ"
+  "YYYYYYYYYYYYY",
+  "YYYYYYYYYYYYY",
+  "YYYYYYYYYYYYY",
+  "YYYYYYYYYYYYY",
+  "YYYYYyyyYYYYY",
+  "YYYYYyyyYYYYY",
+  "YYYYYyyyYYYYY",
+  "YYYYYYYYYYYYY",
+  "YYYYYYYYYYYYY",
+  "YYYYYYBYYYYYY"
  ],
  "hauteurs": [
-  "111111111",
-  "111111111",
-  "111111111",
-  "111111111",
-  "111111111",
-  "111111111",
-  "111111111"
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111"
  ],
  "decor": [
   {
-   "type": "plante",
+   "type": "arcade-boissons",
    "x": 0,
    "y": 0
   },
   {
    "type": "plante",
-   "x": 8,
+   "x": 12,
    "y": 0
   },
   {
-   "type": "lampe",
-   "x": 0,
-   "y": 4
+   "type": "arcade-comptoir",
+   "x": 10,
+   "y": 9
   },
   {
-   "type": "lampe",
-   "x": 8,
-   "y": 4
+   "type": "plante",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "plante",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "pouf",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "pouf",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "table-basse",
+   "x": 6,
+   "y": 5
   }
  ],
  "decors": {
+  "arcade-boissons": {
+   "bloque": 1
+  },
   "plante": {
    "bloque": 1
   },
-  "lampe": {
-   "bloque": 1,
-   "lumiere": 1
+  "arcade-comptoir": {
+   "bloque": 1
+  },
+  "pouf": {
+   "bloque": 1
+  },
+  "table-basse": {
+   "bloque": 1
   }
  },
  "maisons": [],
  "entrees": [],
  "habitants": [
   {
-   "nom": "Attrape-baies",
-   "x": 1.0,
+   "nom": "Casse-nuages",
+   "x": 2.0,
    "y": 1.0,
-   "minijeu": "baies",
+   "minijeu": "briques",
    "id": 1
   },
   {
-   "nom": "Tir aux bulles",
-   "x": 3.0,
+   "nom": "Labyrinthe gourmand",
+   "x": 4.0,
    "y": 1.0,
-   "minijeu": "bulles",
+   "minijeu": "labyrinthe",
    "id": 2
   },
   {
-   "nom": "Mémoire",
-   "x": 5.0,
+   "nom": "Pince à peluches",
+   "x": 6.0,
    "y": 1.0,
-   "minijeu": "memoire",
+   "minijeu": "pince",
    "id": 3
   },
   {
-   "nom": "Course",
-   "x": 7.0,
+   "nom": "Patrouille des étoiles",
+   "x": 8.0,
    "y": 1.0,
-   "minijeu": "course",
+   "minijeu": "etoiles",
    "id": 4
   },
   {
-   "nom": "Concours des baies",
-   "x": 1.0,
-   "y": 3.0,
-   "concours": "jeu:baies",
+   "nom": "Gelées en cascade",
+   "x": 10.0,
+   "y": 1.0,
+   "minijeu": "gelees",
    "id": 5
   },
   {
-   "nom": "Concours des bulles",
-   "x": 3.0,
+   "nom": "Attrape-baies",
+   "x": 1.0,
    "y": 3.0,
-   "concours": "jeu:bulles",
+   "minijeu": "baies",
+   "angle": 90,
    "id": 6
   },
   {
-   "nom": "Concours de mémoire",
-   "x": 5.0,
-   "y": 3.0,
-   "concours": "jeu:memoire",
+   "nom": "Tir aux bulles",
+   "x": 1.0,
+   "y": 4.5,
+   "minijeu": "bulles",
+   "angle": 90,
    "id": 7
   },
   {
-   "nom": "Concours de course",
-   "x": 7.0,
-   "y": 3.0,
-   "concours": "jeu:course",
+   "nom": "Mémoire des Animones",
+   "x": 1.0,
+   "y": 6.0,
+   "minijeu": "memoire",
+   "angle": 90,
    "id": 8
   },
   {
-   "nom": "Animatrice Paillette",
-   "x": 4.0,
-   "y": 5.0,
-   "cheveux": "#3a2a1a",
-   "habit": "#c8553d",
-   "texte": [
-    "Bienvenue à la salle de jeux !",
-    "Chaque borne se joue seul ou à deux sur la même console.",
-    "Devant chaque borne, un pupitre montre le classement du concours de la semaine (ou de la saison), avec tous les joueurs du NAS !"
-   ],
-   "id": 9,
-   "action": "hasard",
-   "rayon": 1
+   "nom": "Cache-cache",
+   "x": 1.0,
+   "y": 7.5,
+   "minijeu": "cache",
+   "angle": 90,
+   "id": 9
+  },
+  {
+   "nom": "Course des Animones",
+   "x": 11.0,
+   "y": 3.0,
+   "minijeu": "course",
+   "angle": -90,
+   "id": 10
   },
   {
    "nom": "Danse des Animones",
-   "x": 2.0,
-   "y": 1.0,
+   "x": 11.0,
+   "y": 4.5,
    "minijeu": "rythme",
+   "angle": -90,
    "id": 11
   },
   {
    "nom": "Pêche éclair",
-   "x": 4.0,
-   "y": 1.0,
+   "x": 11.0,
+   "y": 6.0,
    "minijeu": "peche",
+   "angle": -90,
    "id": 12
   },
   {
-   "nom": "Cache-cache",
-   "x": 6.0,
-   "y": 1.0,
-   "minijeu": "cache",
+   "nom": "Taquin des Animones",
+   "x": 11.0,
+   "y": 7.5,
+   "minijeu": "puzzle",
+   "angle": -90,
    "id": 13
   },
   {
-   "nom": "Taquin des Animones",
-   "x": 8.0,
-   "y": 1.0,
-   "minijeu": "puzzle",
+   "nom": "Concours des baies",
+   "x": 3.0,
+   "y": 3.0,
+   "concours": "jeu:baies",
    "id": 14
+  },
+  {
+   "nom": "Concours des bulles",
+   "x": 9.0,
+   "y": 3.0,
+   "concours": "jeu:bulles",
+   "id": 15
+  },
+  {
+   "nom": "Concours de mémoire",
+   "x": 3.0,
+   "y": 7.0,
+   "concours": "jeu:memoire",
+   "id": 16
+  },
+  {
+   "nom": "Concours de course",
+   "x": 9.0,
+   "y": 7.0,
+   "concours": "jeu:course",
+   "id": 17
+  },
+  {
+   "nom": "Animatrice Paillette",
+   "x": 9.0,
+   "y": 9.0,
+   "cheveux": "#f1c75a",
+   "habit": "#f29ab8",
+   "regard": "x-",
+   "texte": [
+    "Bienvenue à la salle d'arcade !",
+    "Toutes les bornes ont tous les jeux : ouvre-en une, puis choisis dans le menu.",
+    "Seul, une médaille te donne des tickets pour l'échoppe de la Place des Jeux. À deux, c'est la revanche !",
+    "Et si tu attrapes une capsule avec la pince... tu verras bien ce qu'il y a dedans !"
+   ],
+   "id": 18
   }
  ],
  "passages": [
   {
-   "x": 4,
-   "y": 6,
+   "x": 6,
+   "y": 9,
    "carte": "bourg-corail",
    "vx": 8,
    "vy": 17,

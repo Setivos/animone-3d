@@ -77,6 +77,9 @@
 #include "reactions.h"     /* les habitants réagissent quand on passe, et à nos gestes */
 #include "mode_photo.h"    /* le mode photo : poses, visages, filtres, cadres */
 #include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
+#ifndef JEUX3D_MAX_STUB
+static int jeux3dTickets(int m, int n, int b) { (void)n; (void)b; return m * 3; }   /* STUB-TEMP */
+#endif
 #include "ecrans.h"
 #include "autotest.h"
 #include "cJSON.c"

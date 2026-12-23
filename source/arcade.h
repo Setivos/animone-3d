@@ -113,7 +113,7 @@ static void briquesNiveau(void) {
 }
 static void briquesDebut(void) { AR.vies[0] = (int)arR("vies", 3, 1, 6); AR.rx[0] = MG.deux ? VW * .25f : VW / 2; AR.rx[1] = VW * .75f; briquesNiveau(); }
 static float briquesDemi(int p) { return (AR.large[p] > 0 ? 130 : 86) * arR("largeur", 1, .5f, 2); }
-static void briquesLancer(int i, float a) { float v = 470 * arVit(); AR.ba[i].colle = 0; AR.ba[i].vx = sinf(a) * v; AR.ba[i].vy = -cosf(a) * v; }
+static void briquesLancer(int i, float a) { float v = 510 * arVit(); AR.ba[i].colle = 0; AR.ba[i].vx = sinf(a) * v; AR.ba[i].vy = -cosf(a) * v; }
 static void briquesTouche(int i, int x, int y) {
     int c = AR.br[y][x], p = AR.ba[i].qui; float cx = BR_X0 + (x + .5f) * BR_W, cy = BR_Y0 + (y + .5f) * BR_H;
     static const unsigned K[7] = {0, 0xff9fc0, 0xffd46a, 0x9fe0a8, 0x9cc8ff, 0xffe28a, 0xb8b4c8};
@@ -223,9 +223,9 @@ static void labyMaj(float dt) {
         if (AR.fruit < 0 && cx == 9 && cy == 9 && AR.fruit > -9) { AR.fruit = 16; arPoints(p, 15, lbX(p), lbY(p)); sfx_item(); } }
     int n = lbChasseurs();
     for (int i = 2; i < 2 + n; i++) { if (AR.en[i].t > 0) { AR.en[i].t -= dt; continue; }
-        lbAvancer(i, (AR.dodo > 0 ? 2.4f : 4.5f * v) * dt);
+        lbAvancer(i, (AR.dodo > 0 ? 2.4f : 4.8f * v) * dt);
         for (int p = 0; p <= MG.deux; p++) if (AR.vies[p] > 0 && hypotf(lbX(i) - lbX(p), lbY(i) - lbY(p)) < LB_C * .62f) {
-            if (AR.dodo > 0) { AR.suite++; arPoints(p, 10 * AR.suite, lbX(i), lbY(i)); arEclat(lbX(i), lbY(i), 0xb8a8ff, 14); sfx_capture(); lbPlacer(i, 9, 7); AR.en[i].t = 4; }
+            if (AR.dodo > 0) { AR.suite++; arPoints(p, 5 * (AR.suite > 4 ? 4 : AR.suite), lbX(i), lbY(i)); arEclat(lbX(i), lbY(i), 0xb8a8ff, 14); sfx_capture(); lbPlacer(i, 9, 7); AR.en[i].t = 4; }
             else if (AR.invul[p] <= 0) { AR.vies[p]--; AR.invul[p] = 2.5f; AR.secoue = 1; sfx_faint(); arEclat(lbX(p), lbY(p), 0xff9fc0, 16);
                 if (AR.vies[0] <= 0 && (!MG.deux || AR.vies[1] <= 0)) { mjTerminer(); return; }
                 if (!MG.deux) { labyPlaces(); return; } if (AR.vies[p] > 0) lbPlacer(p, 9, p ? 3 : 9); }
@@ -479,7 +479,7 @@ static int arcadeTickets(int medaille, int jeu) { return medaille > 0 && !cJSON_
 #define AM_H 152.f
 static float amX(int i) { return 34 + (i % AM_COL) * (AM_L + 10); }
 static float amY(int i) { return 104 + (i / AM_COL) * (AM_H + 10); }
-static const float AM_BX[3] = {34, 304, 574}; static const float AM_BW = 256, AM_BY = 606, AM_BH = 80;
+static const float AM_BX[3] = {34, 296, 558}; static const float AM_BW = 248, AM_BY = 606, AM_BH = 80;
 static void arcadeClassement(void) { Habitant h; memset(&h, 0, sizeof h); snprintf(h.role, sizeof h.role, "jeu:%.11s", MJ[MG.jeu].id); MG.etat = MJE_AUCUN; concoursPupitre(&h); }
 static void arcadeLancer(int k) { if (k == 2) { if (concoursDe(MJ[MG.jeu].id) >= 0) { sfx_ok(); arcadeClassement(); } else sfx_miss(); return; } sfx_ok(); mjDemarrer(k); }
 static void arcadeMenuMaj(void) {
@@ -511,8 +511,8 @@ static void arcadeMenuDessiner(void) {
     MiniJeu *m = &MJ[MG.jeu]; char b[200];
     vRect(0, 0, VW, VH, C4(0x3a2a5e, 1)); for (int i = 0; i < 40; i++) { float x = (i * 197) % 1280, y = fmodf(i * 113 + TEMPS * (8 + i % 5 * 4), VH + 40) - 20; if (i % 4) vDisque(x, y, 3 + i % 3, C4(0xffffff, .16f)); else vEtoile(x, y, 11, C4(0xffd0f0, .2f)); }
     vBouton("Retour", 34, 20, 170, 60, 0, 0xfff0d8);
-    { const char *t = jstr(arJ(), "titre", "Salle d'arcade"); float w = largeurTexte(t, 40 * MJK) / MJK + 90; vRectR(VW / 2 - w / 2 - 5, 13, w + 10, 70, 35, C4(0xff8fc0, .5f + .3f * sinf(TEMPS * 3))); vRectR(VW / 2 - w / 2, 18, w, 60, 30, C4(0x2b2236, 1)); vTexte(t, VW / 2, 48, 40, 0xffe28a);
-      int n = (int)(w / 26); for (int i = 0; i < n; i++) vDisque(VW / 2 - w / 2 + 28 + i * (w - 56) / (n - 1), 26, 3.5f, C4((int)(TEMPS * 5 + i) % 3 ? 0xfff0c0 : 0xff7ab0, 1)); }
+    { const char *t = jstr(arJ(), "titre", "Salle d'arcade"); float w = largeurTexte(t, 40 * MJK) / MJK + 90; vRectR(VW / 2 - w / 2 - 5, 13, w + 10, 70, 35, C4(0xff8fc0, .5f + .3f * sinf(TEMPS * 3))); vRectR(VW / 2 - w / 2, 18, w, 60, 30, C4(0x2b2236, 1)); vTexte(t, VW / 2, 45, 36, 0xffe28a);
+      int n = (int)(w / 26); for (int i = 0; i < n; i++) vDisque(VW / 2 - w / 2 + 28 + i * (w - 56) / (n - 1), 70, 3.5f, C4((int)(TEMPS * 5 + i) % 3 ? 0xfff0c0 : 0xff7ab0, 1)); }
     for (int i = 0; i < nmj; i++) { float x = amX(i), y = amY(i); int ici = i == MG.jeu; if (ici) y -= 3 + 2 * sinf(TEMPS * 5);
         vRectR(x, y + 5, AM_L, AM_H, 20, C4(0x1c1230, .6f)); vRectR(x - (ici ? 4 : 0), y - (ici ? 4 : 0), AM_L + (ici ? 8 : 0), AM_H + (ici ? 8 : 0), 22, C4(ici ? (MG.foc ? 0xffffff : 0xffd23f) : 0x2b2236, 1)); vRectR(x + 3, y + 3, AM_L - 6, AM_H - 6, 18, C4(MJ[i].couleur, 1));
         vAffiche(i, x + 19, y + 8, AM_L - 38); vTexteMax(MJ[i].nom, x + AM_L / 2, y + AM_H - 18, 17, AM_L - 16, 0x2b2236);
@@ -534,7 +534,8 @@ static void arcadeFinDessiner(void) {
     char b[120]; float k = fminf(1, MG.finT * 4 + .2f), y = 120 + (1 - k) * 60; vRect(0, 0, VW, VH, C4(0x2b2236, .5f * k));
     vRectR(VW / 2 - 366, y, 732, 380, 34, C4(0x2b2236, 1)); vRectR(VW / 2 - 361, y + 5, 722, 370, 30, C4(0xfffaf0, 1));
     vTexte(MG.record ? "Nouveau record !" : "Fini !", VW / 2, y + 52, 42, MG.record ? 0xe8642c : 0x2b2236); vTexteMax(MG.msg, VW / 2, y + 108, 30, 660, 0x2b2236);
-    if (MJ[MG.jeu].paliers[2]) for (int i = 0; i < 3; i++) vMedaille(VW / 2 + (i - 1) * 110, y + 192, i < MG.medaille ? 30 + 2 * sinf(TEMPS * 5 + i) : 27, i + 1, i < MG.medaille);
+    if (MG.deux) for (int p = 0; p < 2; p++) { int g = MG.vainqueur ? MG.vainqueur == p + 1 : MG.score[p] >= MG.score[1 - p]; float x = VW / 2 + (p ? 110 : -110); vDisque(x, y + 190, 46, C4(p ? 0x9cd4ff : 0xffb3cf, 1)); vAnimone(MG.esp[p], x, y + 226 - (g ? fabsf(sinf(TEMPS * 6)) * 14 : 0), g ? 76 : 60, g ? 1 : .6f); if (g) vEtoile(x + 40, y + 154, 16, C4(0xffd23f, 1)); }
+    else if (MJ[MG.jeu].paliers[2]) for (int i = 0; i < 3; i++) vMedaille(VW / 2 + (i - 1) * 110, y + 192, i < MG.medaille ? 30 + 2 * sinf(TEMPS * 5 + i) : 27, i + 1, i < MG.medaille);
     int n = MG.tickets > 0; snprintf(b, sizeof b, "+%d pièces", MG.pieces); vPastille(b, VW / 2 - (n ? 130 : 0), y + 260, 24, 0xffe28a); if (n) { snprintf(b, sizeof b, "+%d ticket%s", MG.tickets, MG.tickets > 1 ? "s" : ""); vPastille(b, VW / 2 + 130, y + 260, 24, 0xffc4dc); }
     if (AR.lotN && MJ[MG.jeu].arcade == AR_PINCE) { snprintf(b, sizeof b, "Dans la capsule : %d x %s !", AR.lotN, objetNom(AR.lot)); vTexte(b, VW / 2, y + 306, 22, 0x7a5aa0); }
     if (MG.concours >= 0 && !MG.deux) vTexte(MG.envoye ? "Ton score entre au classement de la semaine !" : "(Le classement se joue quand le NAS répond.)", VW / 2, y + 340, 19, 0x8a5a2b);

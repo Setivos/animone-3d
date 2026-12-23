@@ -347,6 +347,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `plan:<id>` pour l'établi et la couture, `recette:<id>` pour la cuisine), `planDonner(id)` pour en donner une, marmite `MX` (ligne `MEL`), carnet `V.carnet` (`MN_RECETTES`). `source/recolte.h` (`RCO`) : points tirés du nom de la carte
   (jamais du jour ni de la place du héros : leur case est leur nom dans `P.recolte`), dort pendant les tests sauf `RCO.force` ; habitant `"recolte": "<sorte>"` = `HB_RECOLTE`. `source/commandes.h` : `HB_COMMANDES`, page `PG_COMMANDES`, `P.cmd`,
   sauvegarde du craft. Étape 98 (captures 99o, 99p), au doigt 98w à 98y.
+- Salle d'arcade (steve, 2026-12-23 ; style cosy et chibi) : réglages `contenu/arcade3d.json` (atelier → Salle d'arcade, `ARCADE_CHAMPS` de `serveur/atelier3d/arcade.js` : un nouveau réglage s'y décrit) ; `minijeux.json` reste la copie
+  d'Animone 2D, `minijeuxCharger` (minijeux.h) réunit les deux (ordre et « cache » d'arcade3d.json). `source/arcade.h` (après minijeux.h) : menu de choix du jeu ouvert par toute borne (`arcadeMenuMaj`), médailles (« paliers »), tickets (`arcadeTickets` →
+  `jeux3dTickets`), et cinq jeux (`AR_ID` : briques, labyrinthe, etoiles, gelees, pince ; état `AR`) ; un nouveau jeu s'ajoute dans `AR_ID` et les trois `switch` d'`arcadeDebut` / `Maj` / `Dessiner`. Affiches, bornes, néons et salles 13 x 10 :
+  `tools/arcade3d.py` (appelé aussi par `convertir_cartes.py`) ; l'écran d'une borne = `textures/arcade-<jeu>.png` (`borneEcran`). Classement de la semaine « arcade-<jeu> » (`_concours_arcade`, serveur3d.py). Étape 105 : des robots jouent chaque jeu
+  (`source/autotest_arcade.h` ; `ANIMONE3D_BANC=<n>` avec `ANIMONE3D_ETAPE=105` : n parties par niveau, pour régler les paliers), au doigt 105s à 105u.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

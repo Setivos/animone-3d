@@ -56,7 +56,7 @@ SOL_CAR = {'herbe': '.', 'herbe-fleurie': ',', 'chemin': '=', 'sable': ':', 'eau
            'parquet': 'a', 'parquet-clair': 'b', 'carrelage': 'j', 'carrelage-bleu': 'q', 'tapis-rose': 's', 'tapis-bleu': 'y',
            'tapis-vert': 'A', 'paillasson': 'B', 'tatami': 'C', 'pierre': 'D', 'parquet-sombre': 'E', 'marbre': 'F',
            'terre-battue': 'G', 'parquet-blanc': 'H', 'parquet-acajou': 'I', 'damier': 'J', 'carrelage-vert': 'K',
-           'moquette-grise': 'L', 'moquette-violette': 'Q', 'tomettes': 'U', 'tapis-noel': 'V'}
+           'moquette-grise': 'L', 'moquette-violette': 'Q', 'tomettes': 'U', 'tapis-noel': 'V', 'moquette-arcade': 'Y'}
 EAU = set('~mwW')
 TUILES = {}
 def tuiles(source):
@@ -304,6 +304,9 @@ for nom in noms:
     if nom in PROMENEURS: out['promeneurs'] = [a for a in PROMENEURS[nom] if a in animones]
     elif rencontres:    # ailleurs : quelques-uns des Animones qu'on y rencontre se promènent (4 au plus)
         out['promeneurs'] = list(dict.fromkeys(r['animone'] for r in sorted(rencontres, key=lambda r: -r['poids'])))[:4]
+    if nom.startswith('salle-'): out = __import__('arcade3d').salle(nom, out)       # la salle d'arcade, agrandie et aménagée (tools/arcade3d.py)
+    for p in out['passages']:
+        if p['carte'].startswith('salle-'): p['vx'], p['vy'] = __import__('arcade3d').PORTE
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')
 

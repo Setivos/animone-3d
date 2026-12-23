@@ -40,6 +40,7 @@ const OU_QUOI = [
   ['Le vent, l\'herbe, l\'eau, les traces de pas, les oiseaux, les nuages, le brouillard', 'nature', 'Monde et aventure → 🍃 Nature (et « Vent », « Brouillard » dans les réglages de chaque carte).'],
   ['Les arbres à couper, les rochers à casser, les fleurs à cueillir, le temps pour repousser', 'craft', 'Vie au village → 🔨 Craft et cuisine. En poser un à la main : Cartes → outil Habitant → « À récolter ».'],
   ['Améliorer les outils : hache, pioche, arrosoir, canne à pêche', 'craft', 'Vie au village → 🔨 Craft et cuisine → Les outils.'],
+  ['Les jeux des bornes d\'arcade : médailles, difficulté, prix, cadeaux de la pince, modèles des bornes', 'arcade', 'Activités → 🕹 Salle d\'arcade.'],
   ['Les commandes des habitants, leurs prix, les plans de meubles à gagner', 'craft', 'Vie au village → 🔨 Craft et cuisine → Les commandes.'],
   ['Ajouter une recette de cuisine ou d\'établi, un meuble à fabriquer avec un plan', 'competences', 'Vie au village → Compétences et recettes (case « À trouver » : cachée tant qu\'on n\'a pas le plan).'],
   ['Placer les cartes sur la carte du monde, les régions, le voyage rapide', 'monde', 'Monde et aventure → Carte du monde (glisser les zones).'],

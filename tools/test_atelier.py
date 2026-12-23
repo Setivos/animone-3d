@@ -103,6 +103,14 @@ def main():
         S[0]['du'] = '13-40'; S[0].setdefault('parterre', {})['texture'] = 'texture-fantome'; S[0]['decors'] = [{'carte': 'carte-fantome', 'x': 1, 'y': 1, 'type': 'decor-fantome'}]
         api('atelier/ecrire', {'chemin': 'saisons3d.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons']) == 4, 'Vérifier : date, texture, carte et décor de saison inconnus')
+        # la salle d'arcade : servie, vérifiée ; ses classements de la semaine
+        verif(op.open(base + '/atelier/arcade.js').status == 200 and op.open(base + '/textures/arcade-pince.png').status == 200, "Salle d'arcade : page et affiches servies")
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade'], "Salle d'arcade : aucun souci dans le dépôt")
+        l = api('atelier/lire', {'chemin': 'arcade3d.json'}); J = l['donnees']['jeux']; J[0]['paliers'] = [50, 20, 90]; J[1]['prix'] = ['objet-fantome:1']; J[2]['borne'] = 'borne-fantome'
+        api('atelier/ecrire', {'chemin': 'arcade3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade']) == 3, "Vérifier : paliers, prix et borne d'arcade")
+        s3.RACINE = os.path.join(DEPOT, 'contenu'); co = s3._concours_connus()
+        verif({'arcade-%s' % k for k in ('briques', 'labyrinthe', 'etoiles', 'gelees', 'pince')} <= set(co) and 'concours-baies' in co, "Salle d'arcade : le classement de la semaine des cinq jeux")
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))

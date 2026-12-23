@@ -842,8 +842,8 @@
    "x": 8,
    "y": 17,
    "carte": "salle-bourg-lanterne",
-   "vx": 4,
-   "vy": 6
+   "vx": 6,
+   "vy": 9
   }
  ],
  "ambiance": "brumefer",

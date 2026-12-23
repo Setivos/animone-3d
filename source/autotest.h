@@ -424,7 +424,7 @@ static int autotestEnLigne(float dt) {
         verifier(C.maison && strstr(M.info, "Zoe"), "en visite chez Zoé");
         mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
     /* ---- les concours des mini-jeux : le score part au NAS, le pupitre montre le classement de la semaine ---- */
-    case 43: { int avant = P.argent; mondeEntrer("salle-dunebourg", 4.5f, 5.5f);
+    case 43: { int avant = P.argent; mondeEntrer("salle-dunebourg", 6.5f, 8.2f);
         Habitant *b = NULL, *pu = NULL; for (int i = 0; i < C.npnj; i++) { if (C.pnj[i].sorte == HB_MINIJEU && !strcmp(C.pnj[i].role, "course")) b = &C.pnj[i];
             if (C.pnj[i].sorte == HB_CONCOURS && !strcmp(C.pnj[i].role, "jeu:course")) pu = &C.pnj[i]; }
         if (b) { atDevant(b); histoireParler(b); }
@@ -700,6 +700,16 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(sacCompte("potee-surprise") == 1, "au doigt : « Cuisiner ! » dans la marmite"); atlSuite(); } break;
     case 103: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.cmdJour = 0; commandesOuvrir(); MN.sel = 0; if (P.ncmd) sacAjouter(jstr(cmdModele(P.cmd[0].id), "objet", ""), P.cmd[0].n); attBouton(PB_A); }
         else if (AT.t > .25f) { verifier(P.ncmd && P.cmd[0].fait, "au doigt : « Livrer » une commande"); capture("98y-tactile-commandes"); atlSuite(); } break;
+    case 104: atlSuite(); break;
+    /* la salle d'arcade (arcade.h) : le menu, les boutons des gelées, la pince */
+    case 105: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.etat = MJE_MENU; mjToile(); int g = mjIdx("gelees"); attTap(vx(amX(g) + 70), vy(amY(g) + 70)); }
+        else if (AT.t > .25f) { verifier(MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "gelees"), "au doigt : toucher un jeu d'arcade le choisit"); capture("105s-tactile-menu"); atlSuite(); } break;
+    case 106: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(AM_BX[0] + 100), vy(AM_BY + 40)); }
+        else if (AT.t > .25f) { verifier(MG.etat == MJE_JEU && !MG.deux, "au doigt : « 1 joueur » lance la partie"); atlSuite(); } break;
+    case 107: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y; mjToile(); glBouton(0, 2, &x, &y); attTap(vx(x), vy(y)); }
+        else if (AT.t > .25f) { verifier(AR.rot[0] == 1, "au doigt : les gelées : le bouton « Tourner »"); capture("105t-tactile-gelees"); atlSuite(); } break;
+    case 108: if (!ATL.k) { ATL.k = 1; AT.t = 0; MG.jeu = mjIdx("pince"); mjDemarrer(0); mjToile(); attTap(vx(700), vy(400)); }
+        else if (AT.t > .25f) { verifier(AR.pc[0].etat != PC_BOUGE, "au doigt : toucher fait descendre la pince"); capture("105u-tactile-pince"); MG.etat = MJE_AUCUN; atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -786,6 +796,7 @@ static void autotestCraft(void) {
 #undef CR
 #undef CR_FIN
 }
+#include "autotest_arcade.h"
 static int autotestMaj(float dt) {
     AT.t += dt;
     IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
@@ -2086,9 +2097,9 @@ static int autotestMaj(float dt) {
         static Partie garde; static const char *JEUX[8] = {"baies", "bulles", "memoire", "course", "rythme", "peche", "cache", "puzzle"};
         if (ATH.phase == 0) {
             garde = P; heureForcee = 14; M.infoT = 0; srand(65);
-            mondeEntrer("salle-dunebourg", 4.5f, 5.5f); M.angle = PI; M.camAngle = 0; M.banniere = 0;
+            mondeEntrer("salle-dunebourg", 6.5f, 8.2f); M.angle = PI; M.camAngle = 0; M.banniere = 0;
             int nb = 0, np = 0; for (int i = 0; i < C.npnj; i++) { nb += C.pnj[i].sorte == HB_MINIJEU; np += C.pnj[i].sorte == HB_CONCOURS; }
-            verifier(nb == 8 && np == 4, "la salle de jeux : 8 bornes et 4 pupitres");
+            verifier(nb == 13 && np == 4, "la salle de jeux : 13 bornes et 4 pupitres");
             Habitant *b = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_MINIJEU && !strcmp(C.pnj[i].role, "memoire")) b = &C.pnj[i];
             verifier(b && C.bloque[(int)b->z][(int)b->x], "une borne bloque sa case");
             if (b) { atDevant(b); histoireParler(b); }
@@ -2125,7 +2136,7 @@ static int autotestMaj(float dt) {
             Habitant *pu = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CONCOURS && !strcmp(C.pnj[i].role, "jeu:baies")) pu = &C.pnj[i];
             if (pu) { atDevant(pu); histoireParler(pu); }
             verifier(pu && M.nlignes >= 3 && strstr(M.lignes[0], "Coupe des baies") && strstr(M.lignes[1], "NAS"), "le pupitre de la Coupe des baies (sans NAS : pas de classement)");
-            M.nlignes = 0; M.x = 4.5f; M.z = 5.2f; M.angle = PI; M.camAngle = 0; atCamLibre(); ATH.phase = 7; AT.t = 0; break; }
+            M.nlignes = 0; M.x = 6.5f; M.z = 8.2f; M.angle = PI; M.camAngle = 0; atCamLibre(); ATH.phase = 7; AT.t = 0; break; }
         if (ATH.phase == 7 && AT.t > .5f) { capture("73k-salle-de-jeux"); ATH.phase = 8; break; }
         if (ATH.phase == 8) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
@@ -3341,6 +3352,9 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 5 && AT.t > .2f) { H.coffre = -1; H.coffreOuv = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     case 98: autotestCraft(); break;
+    case 99: suivante(); break;      /* (100 à 104 : rien) */
+    case 100: AT.etape = 105; break;
+    case 105: autotestArcade(); break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

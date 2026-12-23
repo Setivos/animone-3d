@@ -21,7 +21,7 @@
 typedef struct { char id[16], nom[40], aide[160], genre[32]; int secondes, pieces, paliers[3], arcade; unsigned couleur; Image img; } MiniJeu;   /* arcade : le jeu d'arcade.h, ou -1 ; img : son affiche (textures/arcade-<id>.png) */
 typedef struct { char id[24], nom[48], jeu[16], du[8], au[8], prix[3][40]; } Concours;
 static MiniJeu MJ[MJ_MAX]; static int nmj = 0, mjCharge = -1;
-static cJSON *arJ(void); static int arcadeIdx(const char *id);      /* arcade.h */
+static cJSON *arJ(void); static cJSON *arFiche(const char *id); static int arcadeIdx(const char *id);      /* arcade.h */
 static Concours CO[MJ_CONC]; static int nco = 0;
 
 static void mjLire(MiniJeu *m, cJSON *it) {      /* minijeux.json, puis arcade3d.json (seulement ce qu'il dit) */
@@ -534,21 +534,29 @@ static void concoursPupitre(Habitant *h) {
 }
 
 /* ---------------------------------------------------------------- dans le monde : la borne et le pupitre */
-static Mesh BORNE_M, ECRAN_M, PUPITRE_M, COUPE_M;
+static Mesh PUPITRE_M, COUPE_M;
+static const Mesh *recMesh(const char *nom);      /* recolte.h : le modèle d'un décor */
+/* « bornes » d'arcade3d.json : le modèle de la borne d'un jeu, sinon une couleur après l'autre */
+static const char *borneModele(const Habitant *h) {
+    cJSON *b = cJSON_GetObjectItem(arJ(), "bornes"), *l = cJSON_GetObjectItem(b, "defaut"); const char *m = h->role[0] ? jstr(arFiche(h->role), "borne", "") : ""; int n = cJSON_GetArraySize(l);
+    if (!m[0] && n) { const char *d = cJSON_GetStringValue(cJSON_GetArrayItem(l, abs(h->id) % n)); if (d) m = d; }
+    return m[0] ? m : "borne-rose";
+}
+/* l'écran d'une borne : l'affiche de son jeu (« ecran » : x, y, z, demi-taille, angle) */
+static const Mesh *borneEcran(const char *jeu) {
+    static struct { char id[16]; Mesh m; } L[MJ_MAX + 1]; static int n, vu = -1;
+    if (vu != contenuGen) { for (int i = 0; i < n; i++) liberer(&L[i].m); n = 0; vu = contenuGen; }
+    for (int i = 0; i < n; i++) if (!strcmp(L[i].id, jeu)) return &L[i].m;
+    cJSON *e = cJSON_GetObjectItem(cJSON_GetObjectItem(arJ(), "bornes"), "ecran"); if (n > MJ_MAX || cJSON_GetArraySize(e) < 5) return NULL;
+    float q[5]; for (int i = 0; i < 5; i++) q[i] = (float)cJSON_GetArrayItem(e, i)->valuedouble;
+    char ch[48]; snprintf(ch, sizeof ch, "arcade-%s", jeu); float t = (float)texTuile(ch); M4 m = transfo(v3(q[0], q[1], q[2]), v3(q[4], 0, 0), v3(q[3], q[3], 1)); Constr c = {0};
+    const float P[6][2] = {{-1, -1}, {1, -1}, {1, 1}, {-1, -1}, {1, 1}, {-1, 1}};
+    for (int i = 0; i < 6; i++) cPointT(&c, m4point(m, v3(P[i][0], P[i][1], 0)), v3(0, 0, 1), v3(1, 1, 1), .8f, .5f + P[i][0] * .498f, .5f - P[i][1] * .498f, t);
+    snprintf(L[n].id, sizeof L[n].id, "%s", jeu); L[n].m = envoyer(&c); return &L[n++].m;
+}
 static void minijeuxMeshes(void) {
-    if (BORNE_M.n) return;
+    if (PUPITRE_M.n) return;
     Constr c = {0};
-    /* la borne d'arcade : un meuble violet, un pupitre de boutons, le haut qui avance */
-    cBoite(&c, transfo(v3(0, .62f, 0), v3(0, 0, 0), v3(.34f, .62f, .26f)), couleurHex("#7a4fb8"), 0);
-    cBoite(&c, transfo(v3(0, 1.36f, .05f), v3(0, 0, 0), v3(.36f, .14f, .3f)), couleurHex("#5a3a8c"), 0);
-    cBoite(&c, transfo(v3(0, .78f, .3f), v3(-25, 0, 0), v3(.3f, .04f, .12f)), couleurHex("#2b2236"), 0);
-    cSphere(&c, transfo(v3(-.12f, .84f, .31f), v3(0, 0, 0), v3(.04f, .03f, .04f)), couleurHex("#ff5a5a"), .5f, 8, 4);
-    cSphere(&c, transfo(v3(.02f, .84f, .31f), v3(0, 0, 0), v3(.04f, .03f, .04f)), couleurHex("#ffd84a"), .5f, 8, 4);
-    cSphere(&c, transfo(v3(.14f, .84f, .31f), v3(0, 0, 0), v3(.04f, .03f, .04f)), couleurHex("#5ab0ff"), .5f, 8, 4);
-    cTronc(&c, transfo(v3(-.1f, .88f, .26f), v3(0, 0, 0), v3(1, .1f, 1)), .012f, .012f, couleurHex("#2b2236"), 0, 5);
-    BORNE_M = envoyer(&c);
-    cBoite(&c, transfo(v3(0, 1.06f, .265f), v3(-8, 0, 0), v3(.27f, .19f, .01f)), couleurHex("#9fe8ff"), 1);
-    ECRAN_M = envoyer(&c);
     /* le pupitre : un lutrin de bois, une coupe dorée dessus */
     cTronc(&c, transfo(v3(0, .45f, 0), v3(0, 0, 0), v3(1, .9f, 1)), .07f, .05f, couleurHex("#8a5a2b"), 0, 8);
     cBoite(&c, transfo(v3(0, .05f, 0), v3(0, 0, 0), v3(.22f, .05f, .22f)), couleurHex("#6b4220"), 0);
@@ -562,19 +570,19 @@ static void minijeuxMeshes(void) {
 }
 static void minijeuDessinerObjet(Habitant *h, V3 p) {
     minijeuxMeshes();
-    M4 m = m4mul(m4trans(p), m4rotY(h->angle));
+    M4 m = m4mul(m4trans(p), m4rotY(h->tourne ? 0 : h->angle));      /* (tourné sur la carte : DESSIN_AUTOUR l'a déjà fait) */
     if (h->sorte == HB_MINIJEU) {
-        dessinerM(&BORNE_M, m);
-        float k = .85f + .15f * sinf(TEMPS * 3 + h->id);      /* l'écran clignote doucement */
-        dessiner(&ECRAN_M, m, k, k, 1, 1);
+        const char *mod = borneModele(h); const Mesh *b = recMesh(mod), *e = strstr(mod, "pince") ? NULL : borneEcran(h->role[0] ? h->role : "briques");
+        if (b) dessinerM(b, m);
+        if (e) { float k = .94f + .06f * sinf(TEMPS * 2 + h->id); dessiner(e, m, k, k, k, 1); }      /* l'écran respire doucement */
     } else {
         dessinerM(&PUPITRE_M, m);
         dessinerM(&COUPE_M, m4mul(m4trans(vadd(p, v3(0, 1.0f, 0))), m4rotY(TEMPS * .8f)));
     }
 }
-/* la borne et le pupitre bloquent leur case (histoire.h, histoireCarte) ; la borne regarde vers le bas de la salle */
+/* la borne et le pupitre bloquent leur case (histoire.h, histoireCarte) ; elles regardent vers le bas de la salle, sauf si la carte les tourne (« angle ») */
 static void minijeuxCarte(void) {
     for (int i = 0; i < C.npnj; i++) { Habitant *h = &C.pnj[i]; if (h->sorte != HB_MINIJEU && h->sorte != HB_CONCOURS) continue;
         int x = (int)h->x, z = (int)h->z; if (x >= 0 && z >= 0 && x < C.L && z < C.H) { C.bloque[z][x] = 1; C.haut[z][x] = 16; }
-        h->angle = 0; }
+        if (!h->tourne) h->angle = 0; }
 }
