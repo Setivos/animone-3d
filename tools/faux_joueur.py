@@ -22,6 +22,6 @@ fin = time.time() + DUREE
 while time.time() < fin:
     r = api('presence', dict(moi, carte='bourg-trefle', lieu='Bourg-Trèfle', x=x, z=z, angle=angle, suit='braisou', marche=0, geste=2))
     if r.get('ici'):
-        a = r['ici'][0]
+        a = next((q for q in r['ici'] if q.get('nom') == 'Sam'), r['ici'][0])      # le joueur du scénario (Zoé est là aussi)
         x, z, angle = a['x'] + 1.6, a['z'] + 1.2, 3.9      # à côté de lui, tournée vers lui
     time.sleep(0.5)
