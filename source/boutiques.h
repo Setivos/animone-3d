@@ -95,6 +95,7 @@ static int btqRole(const char *role) { for (int i = 0; i < C.npnj; i++) if (!str
 static void boutiquesPlacer(void) {
     boutiquesCharger(); int x, z;
     albumPanneauPlacer();                 /* le panneau des photos du village (album.h) */
+    commandesPlacer();                    /* le tableau des commandes et l'établi des villages (commandes.h) */
     chantier3dPlacer();                   /* l'échafaudage du Grand Chantier en cours (vivant.h) */
     if (BTQ.exCarte[0] && !strcmp(BTQ.exCarte, C.id) && !btqRole("exploits")
         && duelCaseLibre(BTQ.exX >= 0 ? BTQ.exX : C.L / 2 + 1, BTQ.exY >= 0 ? BTQ.exY : C.H / 2, &x, &z))

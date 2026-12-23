@@ -94,7 +94,8 @@ static int meubleAVariante(const char *sorte, int st) { return st > 0 && variant
 static struct { char sorte[28]; int st; Mesh m; AnimM *a; Lumiere lum; } MEUB[200];     /* a : ses pièces qui bougent (anime3d.h) ; lum : la lumière qu'il fait (r = 0 : aucune ; eclairage.h) */
 static int NMEUB;
 static int meubleMaille(const char *sorte, int st) {
-    if (!meubleAVariante(sorte, st)) st = 0;
+    static int relu; if (!meubleAVariante(sorte, st)) st = 0;
+    if (relu != ANIM_RELU) { for (int i = 0; i < NMEUB; i++) liberer(&MEUB[i].m); NMEUB = 0; relu = ANIM_RELU; }
     for (int i = 0; i < NMEUB; i++) if (!strcmp(MEUB[i].sorte, sorte) && MEUB[i].st == st) return i;
     if (NMEUB >= 200) return 0;
     Constr c = {0};

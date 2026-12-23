@@ -113,7 +113,8 @@ static int ficheCarnet;
 static void carnetDessiner(const Mon *m, float x, float y, float w);   /* vivant.h */
 static void ficheCarnetBouton(float *x, float *y, float *w, float *h);   /* menus2d.h : sous la fiche, à droite */
 enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER, MN_CARTES, MN_DUO,
-       MN_VIVANT, MN_COMPET, MN_BADGES, MN_COLLEC, MN_SUCCES, MN_ALBUM, MN_APPARENCE };
+       MN_VIVANT, MN_COMPET, MN_BADGES, MN_COLLEC, MN_SUCCES, MN_ALBUM, MN_APPARENCE, MN_RECETTES };
+static void carnetRecettesOuvrir(int lieu);   /* vie.h : le carnet de recettes */
 static void grOuvrir(void); static int grLignes(void); static void grPageMaj(int retour); static void grPageDessiner(void);   /* garde_robe.h : Mon apparence */
 static int duoMenuVisible(void); static void duoOuvrir(void); static int duoLignes(void); static void duoPageMaj(int retour); static void duoPageDessiner(void);   /* multi.h */
 static void multiRejoindre(int i); static int multiRejoignable(int i);
@@ -129,7 +130,7 @@ static int menuOngletListe(int t, int *l) {
         if (decorPossible()) l[n++] = MN_DECORER;
         if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
         if (EN_LIGNE) l[n++] = MN_QUIJOUE;
-    } else if (t == 1) { l[n++] = MN_DEX; l[n++] = MN_BADGES; l[n++] = MN_COLLEC; l[n++] = MN_CARTES; l[n++] = MN_SUCCES; l[n++] = MN_ALBUM; }
+    } else if (t == 1) { l[n++] = MN_DEX; l[n++] = MN_BADGES; l[n++] = MN_COLLEC; l[n++] = MN_RECETTES; l[n++] = MN_CARTES; l[n++] = MN_SUCCES; l[n++] = MN_ALBUM; }
     else { l[n++] = MN_SAUVER; l[n++] = MN_APPARENCE; l[n++] = MN_OPTIONS; if (duoMenuVisible()) l[n++] = MN_DUO; }
     return n;
 }
@@ -141,7 +142,7 @@ static int menuListe(int *l) {
 }
 static int menuIdx(int quoi) { int l[24], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux", "Aventures", "Compétences", "Badges", "Collections", "Succès", "Album photo", "Mon apparence"};
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux", "Aventures", "Compétences", "Badges", "Collections", "Succès", "Album photo", "Mon apparence", "Recettes"};
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
@@ -288,6 +289,7 @@ static void menuChoisir(int quoi) {
     case MN_COLLEC: compter("ouvrir-collections", 1); pageOuvrir(PG_COLLEC); break;
     case MN_SUCCES: compter("ouvrir-succes", 1); pageOuvrir(PG_SUCCES); break;
     case MN_ALBUM: albumOuvrir(); break;
+    case MN_RECETTES: carnetRecettesOuvrir(0); break;
     case MN_BADGES: histoireCharger(); pageOuvrir(PG_BADGES); break;
     default: MN.page = PG_AUCUNE;
     }

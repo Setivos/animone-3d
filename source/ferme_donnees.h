@@ -85,7 +85,7 @@ static int laboureDe(const char *ou) { for (int i = 0; i < P.nlaboure; i++) if (
 static void labourer(const char *ou) { if (laboureDe(ou) >= 0) return; if (P.nlaboure >= JARDIN_MAX) { memmove(P.laboure[0], P.laboure[1], sizeof P.laboure[0] * (JARDIN_MAX - 1)); P.nlaboure--; } snprintf(P.laboure[P.nlaboure++], 48, "%s", ou); }
 static void laboureOter(const char *ou) { int i = laboureDe(ou); if (i >= 0) { memmove(P.laboure[i], P.laboure[i + 1], sizeof P.laboure[0] * (size_t)(P.nlaboure - i - 1)); P.nlaboure--; } }
 /* le niveau de l'arrosoir (1 : une case, 2 : trois en ligne, 3 : 3 x 3, 4 : 5 x 5) */
-static int arrosoirNiveau(void) { return 1; }
+static int arrosoirNiveau(void) { int n = outilNiveau("arrosoir"); return n < 1 ? 1 : n; }
 
 /* ferme.h */
 static Mesh *fermeModele(const char *nom); static float fermeApercu(const char *m1, const char *m2, float haut); static void fermeEclats(V3 p, unsigned coul, int n);
