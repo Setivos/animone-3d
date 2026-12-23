@@ -42,7 +42,7 @@ static int cadrePlein;                        /* 1 : pas de panneau à droite (l
 static Col pageCoul(void) {
     int c = 4;
     switch (MN.page) {
-    case PG_EQUIPE: case PG_FICHE: case PG_RESERVE: c = 0; break; case PG_SAC: case PG_BOUTIQUE: case PG_MARCHE: case PG_SAISON: c = 1; break;
+    case PG_EQUIPE: case PG_FICHE: case PG_RESERVE: c = 0; break; case PG_SAC: case PG_BOUTIQUE: case PG_MARCHE: case PG_SAISON: case PG_MAISON: c = 1; break;
     case PG_DEX: case PG_APERCU: case PG_COLLEC: c = 2; break; case PG_ATELIER: case PG_GRAINES: case PG_COMMANDES: case PG_BADGES: c = 3; break;
     case PG_APPARENCE: case PG_TENUES: case PG_CADEAU: c = 6; break; case PG_OPTIONS: case PG_TOUCHES: case PG_NAS: case PG_GUIDE: c = 5; break; }
     return THEME.menu[c];

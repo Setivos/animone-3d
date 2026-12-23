@@ -181,7 +181,7 @@ static int progDessinerPage(void) {
             if (PRG.pal[i].recompense[0]) { char id[40]; int q = lireDon(PRG.pal[i].recompense, id, sizeof id); if (objetDe(id)) { snprintf(b, sizeof b, "%d x %s", q, objetNom(id)); y = pageLigneIco(id, b, y, 0x5b3a29); } }
             if (PRG.pal[i].argent > 0) { snprintf(b, sizeof b, "%d pièces", PRG.pal[i].argent); y = pageLigneIco("ui:piece", b, y, 0x5b3a29); }
             if (PRG.pal[i].titre[0]) { snprintf(b, sizeof b, "Le titre « %s »", PRG.pal[i].titre); pageLigneIco("ui:titres", b, y, 0x5b3a29); } }
-        texteBloc("Missions, médailles, quêtes et combats donnent des points. Les paliers repartent à zéro chaque mois.", dx, ly + 330 * ECH, dw, 19 * ECH, C4(0x6c7f5f, 1));
+        if (!TACTILE) texteBloc("Missions, médailles, quêtes et combats donnent des points. Les paliers repartent à zéro chaque mois.", dx, ly + 330 * ECH, dw, 19 * ECH, C4(0x6c7f5f, 1));
         aide("A : prendre    B : retour");
         return 1;
     }

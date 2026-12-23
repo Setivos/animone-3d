@@ -708,10 +708,11 @@ static int vieInteragir(void) {
 }
 
 /* ---------------------------------------------------------------- chaque image */
+static void maisonPlusCarte(void); static int maisonPlusLignes(void); static int maisonPlusMajPage(int retour); static int maisonPlusDessinerPage(void);   /* maison_plus.h */
 static void maisonCarte(void); static int maisonMaj(float dt); static void maisonDessiner3D(void); static void maisonDessiner2D(void);   /* maison.h */
 static void maisonSauver(cJSON *j); static void maisonCharger(cJSON *j);
 static void compagnonCarte(void);   /* compagnon.h */
-static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonCarte(); compagnonCarte(); recolteCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
+static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonPlusCarte(); maisonCarte(); compagnonCarte(); recolteCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
 static int vieMaj(float dt) {
     if (V.mineT > 0) V.mineT -= dt;
     villageMaj(dt);
@@ -750,6 +751,7 @@ static int vieLignes(void) {
     case PG_COLLEC: collectionsCharger(); return NCCAT;
     case PG_CONFIER: return P.n;
     }
+    { int n = maisonPlusLignes(); if (n >= 0) return n; }   /* ma maison : travaux, ensembles, note, livre d'or (maison_plus.h) */
     { int n = progLignes(); if (n >= 0) return n; }
     { int n = vivantLignes(); if (n >= 0) return n; }   /* les expéditions (vivant.h) */     /* le carnet de saison, les titres (progression.h) */
     return villageLignes();
@@ -853,6 +855,7 @@ static int vieMajPage(int retour) {
         if (IN.a && MN.sel < P.n) { int i = MN.sel; MN.page = PG_AUCUNE; pensionConfier(i); }
         return 1;
     }
+    { int r = maisonPlusMajPage(retour); if (r >= 0) return r; }
     { int r = progMajPage(retour); if (r >= 0) return r; }
     { int r = vivantMajPage(retour); if (r >= 0) return r; }
     return villageMajPage(retour);
@@ -1018,6 +1021,7 @@ static int vieDessinerPage(void) {
         aide("A : confier    B : retour");
         return 1; }
     }
+    { int r = maisonPlusDessinerPage(); if (r >= 0) return r; }
     { int r = progDessinerPage(); if (r >= 0) return r; }
     { int r = vivantDessinerPage(); if (r >= 0) return r; }
     return villageDessinerPage();
@@ -1132,7 +1136,7 @@ static void vieInit(void) {
 /* un atelier ou un filon (histoire.h) */
 static void vieDessinerObjet(Habitant *h, V3 p) {
     vieInit();
-    if (h->sorte == HB_ATELIER && meublePoser(strcmp(h->role, "cuisine") ? "atelier-etabli" : "atelier-cuisine", m4mul(m4trans(p), m4rotY(h->angle)), 1, -1)) return;
+    if (h->sorte == HB_ATELIER && meublePoser(!strcmp(h->role, "cuisine") ? "atelier-cuisine" : !strcmp(h->role, "couture") ? "atelier-couture" : "atelier-etabli", m4mul(m4trans(p), m4rotY(h->angle)), 1, -1)) return;
     if (h->sorte == HB_ATELIER) dessinerM(strcmp(h->role, "cuisine") ? &V.etabli : &V.cuisiniere, m4mul(m4trans(p), m4rotY(h->angle)));
     else if (h->sorte == HB_FILON) {
         int fini = filonMine(h); M4 m = m4mul(m4trans(p), m4rotY(h->id * .9f));

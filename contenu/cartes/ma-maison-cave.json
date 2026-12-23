@@ -1,0 +1,55 @@
+{
+ "nom": "Ma maison — la cave",
+ "largeur": 9,
+ "hauteur": 6,
+ "sol": [
+  "DDDDDDDDD",
+  "DDDDDDDDD",
+  "DDDDDDDDD",
+  "DDDDDDDDD",
+  "DDDDDDDDD",
+  "DDDDDDDDD"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [],
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "lumiere",
+   "x": 4.0,
+   "y": 3.0,
+   "lumiere": "#ffb870",
+   "rayon": 280,
+   "vacille": true,
+   "id": 3
+  }
+ ],
+ "passages": [
+  {
+   "x": 7,
+   "y": 1,
+   "carte": "ma-maison-sous-sol",
+   "vx": 2,
+   "vy": 4
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  7.0,
+  1.0
+ ],
+ "interieur": true,
+ "mur": "#cfc8c0",
+ "maison": true,
+ "decors": {}
+}

@@ -221,7 +221,7 @@ static int persosEcrire(const char *dossier) {
     return n;
 }
 /* ---- les bâtiments, décors et meubles, en PNG, pour regarder : ANIMONE3D_MODELES=<dossier> et ANIMONE3D_VOIR=<liste séparée par « ; »> :
-   « batiments » ou « meubles » (tous, en planches), un nom de bâtiment, de décor ou de meuble, « carte:<id>:x:z:distance:angle:hauteur » (une vue d'une carte).
+   « batiments » ou « meubles » (tous, en planches), un nom de bâtiment, de décor ou de meuble (« lit@cottage » : sa variante), « carte:<id>:x:z:distance:angle:hauteur » (une vue d'une carte).
    ANIMONE3D_OUVERT=1 : portes ouvertes ; ANIMONE3D_ANGLE=<degrés>. ---- */
 static int modelesEcrire(const char *dossier) {
     enum { PLL = 1280, PLH = 960, COLS = 4, RANGS = 3 }; GLuint tex, prof, fbo; char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d);
@@ -248,7 +248,7 @@ static int modelesEcrire(const char *dossier) {
                 ciel(C.amb.cielHaut, C.amb.ciel); scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)PLL / PLH, .1f, 120), oeil, &C.amb); dessinerCarte(); dessinerEau(); animesSoufflesDessiner(); }
             SDL_Log("%s : %d appels, %d triangles", id, STATS.appels, STATS.triangles);
             ECRIRE("carte-%s-%d-%d.png", id, (int)x, (int)z);
-        } else { L[n].meuble = meubleJSON(t) != NULL; snprintf(L[n++].nom, 80, "%s", t); }
+        } else { char so[80]; snprintf(so, sizeof so, "%s", t); char *ar = strchr(so, '@'); if (ar) *ar = 0; L[n].meuble = meubleJSON(so) != NULL; snprintf(L[n++].nom, 80, "%s", t); }
     }
     memset(&C, 0, sizeof C); C.L = C.H = 9; for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) { C.niv[y][x] = 1; C.sol[y][x] = '.'; }
     Ambiance a = ambianceDe("bourg-trefle", "jour"); a.brumeProche = 50; a.brumeLoin = 100; TEMPS = 3;
@@ -256,7 +256,7 @@ static int modelesEcrire(const char *dossier) {
     for (int i = 0; i < n; i++) {
         int k = i % parP; if (!k) { glViewport(0, 0, PLL, PLH); glClearColor(.72f, .84f, .7f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
         Constr c = {0}; animesVider(-1); ANIM_MODE = 1; float hy = hauteurSol(4.5f, 4.5f);
-        if (L[i].meuble) { MB = m4trans(v3(4.5f, hy, 4.5f)); meubleFormes(&c, meubleJSON(L[i].nom)); } else decorEssai(&c, L[i].nom, 4, 4);
+        if (L[i].meuble) { MB = m4trans(v3(4.5f, hy, 4.5f)); char so[80]; snprintf(so, sizeof so, "%s", L[i].nom); char *ar = strchr(so, '@'); if (ar) *ar++ = 0; cJSON *mj = meubleJSON(so), *va = varianteDe(mj, ar); meubleFormes(&c, va ? va : mj); } else decorEssai(&c, L[i].nom, 4, 4);
         ANIM_MODE = 0; float r = .5f, yh = .5f; for (int s = 0; s < c.n; s++) { const float *q = c.v + (size_t)s * VF; r = fmaxf(r, fmaxf(fabsf(q[0] - 4.5f), fabsf(q[2] - 4.5f))); yh = fmaxf(yh, q[1] - hy); }
         int tri = c.n / 3; for (int s = 0; s < NANI; s++) for (int g = 0; g < ANI[s].a->n; g++) tri += ANI[s].a->g[g].m.n / 3;
         SDL_Log("%s : %d triangles, rayon %.2f, haut %.2f", L[i].nom, tri, r, yh);
@@ -281,7 +281,7 @@ static int menusEcrire(const char *dossier) {
     { cJSON *o; int k = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *t = jstr(o, "type", ""); if (k++ % (!strcmp(t, "meuble") ? 9 : 2) == 0) sacAjouter(jstr(o, "id", ""), 1 + k * 7 % 23); } }
     plantesCharger(); if (getenv("ANIMONE3D_DOIGT")) { TACTILE = 1; UI_GRAND = 1; }
     for (int i = 0; i < NCITEM; i++) if (i % 3) { if (!collConnu(CITEM[i].id)) snprintf(P.collec[P.ncollec++], sizeof P.collec[0], "%s", CITEM[i].id); }
-    static const char *PAGES[] = {"menu", "menu-village", "menu-collection", "menu-systeme", "equipe", "fiche", "sac", "sac-soins", "sac-maison", "sac-tresors", "sac-qui", "boutique", "boutique-meubles", "cuisine", "etabli", "marmite", "collections", "commandes", "animopedia", "options", "badges", "carnet", "reserve", "graines", "competences", "aventures", "saison", "missions", "apparence", "recu", "combat-menu", "combat-sac", "combat-equipe"};
+    static const char *PAGES[] = {"menu", "menu-village", "menu-collection", "menu-systeme", "equipe", "fiche", "sac", "sac-soins", "sac-maison", "sac-tresors", "sac-qui", "boutique", "boutique-meubles", "cuisine", "etabli", "marmite", "collections", "commandes", "animopedia", "options", "badges", "carnet", "reserve", "graines", "competences", "aventures", "saison", "maison-travaux", "maison-ensembles", "maison-note", "missions", "apparence", "recu", "combat-menu", "combat-sac", "combat-equipe"};
     for (size_t p = 0; p < sizeof PAGES / sizeof PAGES[0]; p++) {
         char c[60]; snprintf(c, sizeof c, ";%s;", PAGES[p]); if (strlen(voir) > 2 && !strstr(voir, c)) continue;
         const char *q = PAGES[p]; pageOuvrir(PG_AUCUNE); MIS.ouvert = 0; H.carnet = 0; MX.on = 0; ETAT = E_MONDE; static Habitant marchand; memset(&marchand, 0, sizeof marchand); snprintf(marchand.nom, sizeof marchand.nom, "Capucine");
@@ -306,6 +306,7 @@ static int menusEcrire(const char *dossier) {
         else if (P_EST("saison")) { progressionCharger(); pageOuvrir(PG_SAISON); MN.sel = 1; }
         else if (P_EST("missions")) missionsOuvrir();
         else if (P_EST("apparence")) grOuvrir();
+        else if (!strncmp(q, "maison-", 7)) { MP.onglet = P_EST("maison-travaux") ? MO_TRAVAUX : P_EST("maison-ensembles") ? MO_ENSEMBLES : MO_NOTE; pageOuvrir(PG_MAISON); MN.sel = 1; }
         else if (P_EST("recu")) { sacAjouter("baie-douce", 3); sacAjouter("meuble-lit-noel", 1); sacAjouter("tarte-baies", 1); dire("Tu reçois 3 x Baie Douce !"); }
         else { combatDemarrer(3, 9); B.intro = 9; B.etat = P_EST("combat-menu") ? B_MENU : B_EQUIPE; B.nev = B.iev = 0; if (P_EST("combat-sac")) sacOuvrirCombat(); }
 #undef P_EST

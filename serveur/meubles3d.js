@@ -12,7 +12,8 @@ const MB = {genre: 'meubles', liste: [], version: '', fiche: null, formes: [], o
             yaw: 0.7, pitch: 0.35, dist: 2.4, cible: [0, 0.45, 0], gl: null, prog: null, buf: null, n: 0, filtre: '', style: 'standard',
             var: '', modeles: {'': {formes: [], glb: ''}}, varOrdre: []};
 // les teintes des styles (TEINTES de source/maison.h)
-const MB_TEINTES = {standard: [1, 1, 1], noel: [1.12, .86, .86], asie: [1.08, .9, .8], rustique: [.86, .76, .66], moderne: [.9, .97, 1.08]};
+const MB_TEINTES = {standard: [1, 1, 1], noel: [1.12, .86, .86], asie: [1.08, .9, .8], rustique: [.86, .76, .66], moderne: [.9, .97, 1.08],
+  cottage: [1.1, .98, .96], foret: [.9, 1, .8], mer: [.9, 1, 1.1], hiver: [1.02, 1.04, 1.1]};
 
 // ---------------------------------------------------------------- WebGL (comme modeles3d.js, sur son propre canevas)
 function mbGlInit(cv) {

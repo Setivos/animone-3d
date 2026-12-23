@@ -61,7 +61,7 @@ viennent de son contenu, passés en 3D.
 - **Menu** (le même qu'Animone 2D, `source/menus2d.h`) : une barre de 5 gros boutons en bas (Équipe, Sac, Carte, Carnet, Plus) et un
   tiroir à onglets qu'ouvre « Plus » (Village : Aventures, Compétences, Décorer, Monter, Qui joue ? ; Collection : Animopédia, Badges,
   Collections, Cartes, Succès, Album photo ; Système : Sauvegarder, Options, Jouer à deux), avec la carte du joueur à gauche ; le **sac** a ses poches (Tout, Soins, Bulles, Divers, Jardin, Maison, Trésors ; L / R) ;
-  les pages ont le thème et l'habillage en pixel art d'Animone 2D (`contenu/theme.json`, `contenu/duel/habillage-ui.png`). L'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
+  les pages ont un habillage cosy et les icônes des objets (voir « Les icônes et les menus » ; `contenu/theme.json`, ou l'habillage en pixel art d'Animone 2D). L'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
   avec une baie, relever un Animone K.O.), l'**Animodex** (les 461, vus et attrapés), le **carnet** (quêtes en cours, badges,
   pièces), les **options** (images par seconde, vitesse du texte, rencontres dans les herbes, caméra inversée, gardées dans
   `options.json`), le **voyage rapide** vers n'importe quelle carte (pour tester), sauvegarder. Sauvegarde automatique en
@@ -116,6 +116,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/histoire.h` | Drapeaux, répliques des habitants, dresseurs, quêtes et carnet, badges, barrières, gardiens, coffres, arbustes |
 | `source/menus.h` | Les menus : équipe, fiche, sac, Animodex, options, voyage rapide, boutiques |
 | `source/menus2d.h` | Le dessin des menus comme Animone 2D : barre, tiroir « Plus », pages, équipe, fiche, Animopédia, badges, carnet |
+| `source/icones.h` | Les icônes des objets et des menus, les objets qu'on vient de recevoir |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
 | `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `animones2d/*.png` (images du repli 2D), `squelettes3d/*.glb` (os et animations par famille), `cartes/*.json`, `police/` |
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |
@@ -353,7 +354,7 @@ du destinataire). Cartes : `tools/convertir_cartes.py --vallee` (parcelles, encl
 ### Décorer sa maison (zone 1, étape 4)
 
 Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets Meubles, Sol, Murs ; Y passe de l'un à l'autre) :
-- **Meubles** : les objets « meuble » du sac (148, en 5 styles : standard, Noël, Asie, rustique, moderne) se posent sur une case
+- **Meubles** : les objets « meuble » du sac (en 9 styles : standard, Noël, Asie, rustique, moderne, cottage, forêt, mer, hiver) se posent sur une case
   libre (A, ou toucher la case deux fois) et se rangent dans le sac de la même façon. Ils bloquent leur case (sauf tapis et
   coussins), chaque étage a les siens. L'image vient du nom (`meuble-<sorte>-<style>`), dessinée par `mobilier()` (decors.h).
 - **Petits objets** (demande de steve, 2026-12-21) : pot de fleurs, tasse, théière, pile de livres, bougies, corbeille de fruits,
@@ -362,7 +363,7 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
   (3 par case). **Main vide** (X après le dernier meuble du sac, ou « < » / « > ») : A range ce qui est sur la case, le dernier petit
   objet d'abord, puis le meuble. Dans `meubles3d.json` : `"petit": true`, et `"dessus": {"haut", "centre", "place", "places"}` = le
   plateau d'un meuble (page d'admin → Meubles 3D : « petit objet », « Plateau »). Ce sont des meubles comme les autres (même liste,
-  même sauvegarde, 128 par maison) ; les objets propres à la 3D ont `"seul3d": true` dans `objets.json` (gardés par
+  même sauvegarde, 240 par maison) ; les objets propres à la 3D ont `"seul3d": true` dans `objets.json` (gardés par
   `copier_histoire.py`, ajoutés à la boutique de meubles par `convertir_cartes.py`). Capture `71e-petits-objets`.
 - **Sol et murs** (`maison.json`, copié par `tools/copier_histoire.py`) : gratuits, sur toute la maison ; les murs ont deux
   couleurs et un motif (uni, rayures, lambris, frise).
@@ -370,6 +371,21 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 - En **visite**, on voit la maison d'un voisin telle qu'il l'a décorée (le NAS la donne avec le village).
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71e` (et `69e` : la maison de Zoé).
+
+### Agrandir et aménager sa maison (idées 11 à 15 choisies par steve, 2026-12-23 ; style cosy et chibi)
+
+`source/maison_plus.h`, réglages `contenu/maison3d.json` (atelier → **Maison des joueurs**), page « Ma maison » du jeu (L / R, ou balayer) :
+- **Travaux** : l'architecte Bâtisse, dans le salon, construit contre des pièces et des matériaux : chambre, grand salon (12 cases), véranda (6 bacs de terre), sous-sol, étage,
+  cave, 2e étage, grenier. Un chantier à la fois ; il avance même quand le jeu est fermé. Un matériau que le jeu ne connaît pas n'est pas demandé.
+  Un meuble posé devant une nouvelle porte revient dans le sac. Les pièces sont des cartes `ma-maison-…`.
+- **Jardin libre** : 16 décorations de terrain (clôtures, muret, haie, qui se relient toutes seules ; chemins, fontaine, banc, lampion, arche, balançoire, mare, nichoir…), vendues par **Fantine**
+  à la boutique de meubles, posées partout sur son terrain (60 au plus). **ZL** (ou « Tourner ») tourne un meuble d'un quart de tour, dedans comme dehors.
+- **Ensembles** : cottage, forêt, mer, hiver (lit, table, chaise, armoire, lampe, tapis). Les six dans la même pièce : un bonus (expérience, capture, pièces, défense).
+- **Note de déco** : Pomponette, la décoratrice, compte les points et donne une récompense à chacun des 6 paliers.
+- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin et véranda). Le NAS garde tout dans `donnees/visites.json`
+  (`/api/jeu/quartier_livre`, `quartier_mot`, `quartier_arroser`) ; le propriétaire l'apprend en rentrant.
+- Les cuisinières, établis et machines à coudre sont **droits**, dos au mur, et redessinés. Modèles : `python3 tools/meubles3d.py`, `python3 tools/meubles_maison.py`.
+Scénario : étape 100 (captures 100a à 100r), `enligne` (Sam écrit et arrose chez Zoé), `tactile` (98za, 98zb).
 
 ### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
 
@@ -696,7 +712,7 @@ l'étape 63 du scénario vérifie qu'elles font les mêmes triangles (sauf les d
 - **Nouvelles maisons** (`"batiment": true`, proposées par l'outil Bâtiment de l'atelier) : `maison-colombages`, `maison-etage`
   (balcon), `chaumiere-ronde`, `maison-pilotis`, `maison-japonaise`, `maison-pierre` ; la `pagode` refaite à 3 toits.
 - Étape 82 du scénario : la carte d'essai `essai-decors` (faite par `essaiDecorsCarte` d'autotest.h), captures `82a` à `82f`.
-  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais).
+  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais) ; `ANIMONE3D_JUSQUA=<n>` s'arrête après celle-là.
 
 ### Studio IA : des prompts pour d'autres IA (page d'admin du NAS, demande de steve)
 
@@ -921,3 +937,15 @@ téléphone) vibre aux coups forts et aux captures. **Options** : volume de la m
 Comme Animone 2D (`contenu/boutiques.json`) : la **Boutique des Exploits** à la Tour des défis, qui se paie en **Jetons d'Exploit**
 (gagnés aux missions du jour, au raid du week-end et aux gardiens de la tour), et le **marchand ambulant**, chaque jour dans un
 autre village avec quelques objets rares du jour.
+
+## Les icônes et les menus (demande de steve, 2026-12-23)
+
+Tous les menus ont un nouvel habillage cosy (papier crème, bord cousu, auvent, ruban), et chaque objet a son icône, partout où on le voit : sac, boutiques, cuisine, établi,
+commandes, maison, combat, récompenses. Le sac est une grille : les flèches vont d'un objet à l'autre, L / R changent de poche ; au doigt, on touche ou on balaie. Un objet reçu
+s'affiche un instant à l'écran. Un meuble montre son modèle 3D.
+
+- Changer une icône : page d'admin ou atelier → **Icônes** (forme, couleurs, petit signe, visage, ou une image PNG à soi), puis « Publier ». « Dessiner celles qui manquent » s'occupe des objets nouveaux ;
+  « Vérifier » dit lesquels n'en ont pas.
+- Les couleurs des menus : atelier → **Thème** ; « Style : pixel » remet l'habillage pixel art d'Animone 2D.
+- Fichiers : `contenu/icones/<objet>.png`, `contenu/icones3d.json`. Après avoir ajouté des objets : `node tools/icones_objets.js`.
+- Regarder toutes les pages : `ANIMONE3D_MENUS=<dossier> build-pc/animone3d` (`ANIMONE3D_VOIR="sac;boutique"` : seulement celles-là ; `ANIMONE3D_DOIGT=1` : comme sur un téléphone).

@@ -245,10 +245,23 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Sac : poches `SAC_CATS` (`sacCat`, `sacCatDe`, `sacOngletsMaj` ; MN.sel reste la ligne du sac), capture `32b-sac-soins`.
   `ecran2d.h` a le thème (`theme.json`) et l'habillage pixel art (`duel/habillage-ui.png`) d'Animone 2D, copiés par `copier_histoire.py`.
   PG_VIE n'est plus une page : `menuDepuisVie` renvoie au menu ; Saison et Titres : L/R depuis Succès ; NG+ dans les options.
+- Icônes et menus cosy (steve, 2026-12-23 : « refonte des menus et des icônes, voir l'icône des objets dans les sacs et les menus ») : `contenu/icones/<id>.png` (128², un par objet ; `ui-<nom>` : menus,
+  `type-<type>` : le repli), recettes `contenu/icones3d.json` (forme, couleurs, petit signe, visage), dessinées en SVG par `serveur/icones3d.js` (`IC_FORMES`, `IC_NOMS`, `icDeviner`). **Après avoir ajouté des objets :
+  `node tools/icones_objets.js`** (ne dessine que ce qui manque ; `tout` refait, `planche <png>` pour regarder ; un dessin choisi à la main va dans `OBJETS` de ce script). Un meuble n'a pas d'image : son modèle 3D (`meubleIconeRendre`, maison.h).
+  Jeu : `source/icones.h` (après jeu.h) : `iconeObjet(id, …)` (écran), `objIco` / `uiNom` (toile d'ecran2d.h) ; une page nouvelle : `ligneIco(id)` (« ui:<nom> » : icône de menu) ou `ligneEsp(esp)` juste avant `ligneListe` (sinon l'objet
+  est cherché dans le texte de la ligne), `pageObjet` / `pageBesoins` / `pageLigneIco` dans le panneau, sa couleur dans `pageCoul`. `sacAjouter` montre l'objet reçu (`objetRecu`, `RECUS_OFF` pour se taire).
+  Sac = grille `SAC_COLS` x `SAC_RANGS` (les flèches bougent dans la grille, L / R changent de poche, `sacHaut` = le premier **rang**). Thème : `"style"` cosy (défaut) ou pixel (l'habillage d'Animone 2D) dans theme.json, qui est
+  maintenant propre à la 3D. Admin et atelier → Icônes : `serveur/page_icones3d.js`. Étape 101 (captures 101a, 101b), au doigt 107 à 109. Regarder toutes les pages : `ANIMONE3D_MENUS=<dossier>`
+  (`ANIMONE3D_VOIR="sac;boutique"`, `ANIMONE3D_DOIGT=1` ; une page nouvelle s'ajoute dans `menusEcrire`, ecrans.h). Scénario en morceaux : `ANIMONE3D_ETAPE=<n> ANIMONE3D_JUSQUA=<n>`.
 - Petits objets sur les meubles (steve, 2026-12-21) : `"petit": true` et `"dessus"` (plateau : haut, centre, place, places) dans
   meubles3d.json ; maison.h : `meublePetit`, `meubleDessus`, `petitRepere`, `meublesDessinerListe`, `decorAction` (DA_DESSUS, DA_PLEIN…),
   main vide `DEC.vide`. Objets propres à la 3D : `"seul3d": true` (objets.json ; `copier_histoire.py` les garde, `convertir_cartes.py`
   les met en vente chez Capucine). Étape 63 du scénario (capture `71e-petits-objets`).
+- Agrandir et aménager la maison (steve, 2026-12-23, idées 11 à 15 ; cosy et chibi) : `source/maison_plus.h` (avant boutiques.h) + `contenu/maison3d.json` (atelier → Maison, `serveur/atelier3d/maison.js`) :
+  travaux (`P.travaux`, drapeaux `maison-<id>`, portes ajoutées par `maison3dCarte` dans `carteCharger`), ensembles (`MAISON_BONUS[EP_…]` dans `platBonus`), note et paliers (drapeaux `deco:<id>`), visites (`_visites_api` de
+  serveur3d.py, `donnees/visites.json`), page `PG_MAISON`. Une pièce de plus = une carte `ma-maison-…` + un agrandissement + `MULTI_CARTES_JAMAIS`. `Meuble.r` = le tour choisi (`meubleTour`) ; champs de meubles3d.json : `plat` (on marche dessus),
+  `relier` (clôture, haie), `jardin` (rangé d'abord dehors). Un style de meuble de plus : `STYLES_MEUBLE` / `TEINTES` (maison.h), `MEUB_STYLES` (serveur3d.py), `MB_TEINTES` (meubles3d.js), `STYLES_MEUBLES` (maison.js).
+  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
 - Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
   `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »

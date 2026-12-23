@@ -81,9 +81,9 @@ typedef struct {
     int libre, moi, champs, nenc, nj, lettres;
     char id[12], nom[20];
     struct { int esp, brillant; } enc[ENCLOS_CAP];                 /* son enclos */
-    struct { char ou[48], plante[24]; int etape; } jar[24];        /* son jardin */
+    struct { char ou[48], plante[24]; int etape, arrose; } jar[48];        /* son jardin */
     char sol[32], mur[32]; Meuble meub[MAX_MEUBLES]; int nmeub;     /* sa maison (maison.h : on la voit en visite) */
-    int facade; Meuble deh[24]; int ndeh;                           /* sa façade (-1 : celle de la carte), ses décorations dehors */
+    int facade; Meuble deh[MAX_DEHORS]; int ndeh; char travaux[240];                           /* sa façade (-1 : celle de la carte), ses décorations dehors */
 } Terrain;
 typedef struct { int esp, brillant, terrain, mien; float x, z, angle, pause, x0, z0, x1, z1; V3 but; Lecteur l; } Pensionnaire;
 static struct {
@@ -108,18 +108,20 @@ static int champsTerrain(int t) {
 /* une parcelle existe-t-elle ? (au village : selon le jardin de son terrain) */
 static int parcelleActive(const Parcelle *q) { return !q->terrain || !q->rang || q->rang <= champsTerrain(q->terrain); }
 /* une parcelle d'un autre terrain : on regarde sans toucher */
-static int parcelleVoisine(const Parcelle *q) { return q->terrain && quartierIci() && q->terrain != P.terrain; }
+static int parcelleTerrain(const Parcelle *q) { return C.maison && VQ.visite ? VQ.visiteT : q->terrain; }      /* (la véranda d'un voisin : son terrain à lui) */
+static int parcelleVoisine(const Parcelle *q) { return (C.maison && VQ.visite) || (q->terrain && quartierIci() && q->terrain != P.terrain); }
 static void parcelleCle(const Parcelle *q, char *k, size_t n) { snprintf(k, n, "%.40s:%d", C.id, q->id); }
 static int jardinDe(const Parcelle *q) { char k[48]; parcelleCle(q, k, sizeof k); for (int i = 0; i < P.njardin; i++) if (!strcmp(P.jardin[i].ou, k)) return i; return -1; }
 static void jardinOter(int k) { if (k < 0 || k >= P.njardin) return; memmove(&P.jardin[k], &P.jardin[k + 1], sizeof P.jardin[0] * (size_t)(P.njardin - k - 1)); P.njardin--; }
 /* ce qui pousse dans la parcelle d'un voisin (vu du NAS) ; -1 : rien */
-static int parcelleChezVoisin(const Parcelle *q, int *etape) {
-    if (q->terrain < 1 || q->terrain > NB_TERRAINS) return -1;
-    char k[48]; parcelleCle(q, k, sizeof k); Terrain *t = &VQ.t[q->terrain];
-    for (int i = 0; i < t->nj; i++) if (!strcmp(t->jar[i].ou, k)) { *etape = t->jar[i].etape; return planteDe(t->jar[i].plante); }
+static int parcelleChezVoisin(const Parcelle *q, int *etape, int *arrose) {
+    int n = parcelleTerrain(q); if (n < 1 || n > NB_TERRAINS) return -1;
+    char k[48]; parcelleCle(q, k, sizeof k); Terrain *t = &VQ.t[n]; *arrose = 1;
+    for (int i = 0; i < t->nj; i++) if (!strcmp(t->jar[i].ou, k)) { *etape = t->jar[i].etape; *arrose = t->jar[i].arrose; return planteDe(t->jar[i].plante); }
     return -1;
 }
 static int meublesLire(cJSON *a, Meuble *L, int max); static int facadeNb(void);   /* maison.h */
+static void visitesRecues(cJSON *v);      /* maison_plus.h : ce que les visiteurs ont arrosé, les mots du livre d'or */
 static int quartierLire(cJSON *j) {
     memset(VQ.t, 0, sizeof VQ.t); VQ.connu = 0;
     for (int t = 1; t <= NB_TERRAINS; t++) VQ.t[t].libre = 1;
@@ -133,16 +135,19 @@ static int quartierLire(cJSON *j) {
         cJSON_ArrayForEach(e, cJSON_GetObjectItem(it, "enclos")) if (t->nenc < ENCLOS_CAP) {
             int s = espIdx(jstr(e, "animone", "")); if (s < 0) continue;
             t->enc[t->nenc].esp = s; t->enc[t->nenc].brillant = (int)jnum(e, "brillant", 0); t->nenc++; }
-        cJSON_ArrayForEach(e, cJSON_GetObjectItem(it, "jardin")) if (t->nj < 24) {
+        cJSON_ArrayForEach(e, cJSON_GetObjectItem(it, "jardin")) if (t->nj < 48) {
             snprintf(t->jar[t->nj].ou, 48, "%s", jstr(e, "ou", "")); snprintf(t->jar[t->nj].plante, 24, "%s", jstr(e, "plante", ""));
-            t->jar[t->nj].etape = (int)jnum(e, "etape", 0); t->nj++; }
+            t->jar[t->nj].etape = (int)jnum(e, "etape", 0); t->jar[t->nj].arrose = (int)jnum(e, "arrose", 1); t->nj++; }
         cJSON *mo = cJSON_GetObjectItem(it, "maison");          /* sa maison : ses meubles, son sol, ses murs */
         snprintf(t->sol, sizeof t->sol, "%s", jstr(mo, "sol", "")); snprintf(t->mur, sizeof t->mur, "%s", jstr(mo, "mur", ""));
         t->nmeub = meublesLire(cJSON_GetObjectItem(mo, "meubles"), t->meub, MAX_MEUBLES);
-        t->facade = (int)jnum(it, "facade", -1); t->ndeh = meublesLire(cJSON_GetObjectItem(it, "dehors"), t->deh, 24);
+        t->facade = (int)jnum(it, "facade", -1); t->ndeh = meublesLire(cJSON_GetObjectItem(it, "dehors"), t->deh, MAX_DEHORS);
+        { cJSON *tr; snprintf(t->travaux, sizeof t->travaux, ","); cJSON_ArrayForEach(tr, cJSON_GetObjectItem(mo, "travaux")) if (cJSON_IsString(tr)) {      /* ses agrandissements (maison_plus.h) */
+            size_t l = strlen(t->travaux); if (l + strlen(tr->valuestring) + 2 < sizeof t->travaux) snprintf(t->travaux + l, sizeof t->travaux - l, "%s,", tr->valuestring); } }
         if (t->moi) mien = n;
     }
     if (mien) P.terrain = mien;
+    visitesRecues(cJSON_GetObjectItem(j, "visites"));
     return 1;
 }
 /* une demande au NAS (bloquante, quelques secondes au plus) ; NULL hors ligne */
@@ -214,8 +219,10 @@ static void villageCarte(void) {
     else if (!C.maison) VQ.visite = 0;
 }
 /* un passage (monde.h) : 1 s'il est fermé ; il peut aussi changer l'arrivée (en sortant de la maison : devant sa porte) */
+static int maisonCondition(const char *si);      /* maison_plus.h : chez un voisin, ses agrandissements à lui */
+static int voisinArroser(int terrain, const char *ou);      /* maison_plus.h */
 static int villagePassage(Passage *ps) {
-    if (ps->si[0] && !condition(ps->si)) { M.nlignes = 0; M.ligne = 0; dire("Il n'y a rien par ici... pour l'instant."); return 1; }
+    if (ps->si[0] && !maisonCondition(ps->si)) { M.nlignes = 0; M.ligne = 0; dire("Il n'y a rien par ici... pour l'instant."); return 1; }
     if (!strcmp(ps->carte, QUARTIER) && !C.maison && strcmp(C.id, "serre-du-village") && !EN_LIGNE) {
         M.nlignes = 0; M.ligne = 0;
         dire("Le portail du Village des Joueurs ne s'ouvre qu'en ligne : le village vit sur le NAS de la maison.");
@@ -403,7 +410,8 @@ static void jardinAction(int i) {
     Parcelle *q = &C.parc[i]; char b[260]; plantesCharger();
     M.nlignes = 0; M.ligne = 0;
     if (parcelleVoisine(q)) {
-        int e = 0, pl = parcelleChezVoisin(q, &e);
+        int e = 0, ar = 1, pl = parcelleChezVoisin(q, &e, &ar);
+        if (pl >= 0 && e < 3 && !ar) { char k[48]; parcelleCle(q, k, sizeof k); voisinArroser(parcelleTerrain(q), k); return; }      /* arroser pour lui (steve, 2026-12-23) */
         if (pl >= 0) { snprintf(b, sizeof b, "Ici pousse : %s.", PLANTES[pl].nom); dire(b); if (e >= 3) dire("Elle est prête à être récoltée... par son jardinier !"); }
         else dire("Cette parcelle ne t'appartient pas : chacun cultive le jardin de son terrain.");
         return;
@@ -439,7 +447,9 @@ static void jardinAction(int i) {
 /* ce que fera le bouton A sur cette parcelle (l'étiquette au-dessus) */
 static void jardinEtiquette(int i, char *b, size_t n) {
     Parcelle *q = &C.parc[i];
-    if (parcelleVoisine(q)) { snprintf(b, n, "Jardin d'un voisin"); return; }
+    if (parcelleVoisine(q)) { int e = 0, ar = 1, pl = parcelleChezVoisin(q, &e, &ar);
+        if (pl >= 0 && e < 3 && !ar) snprintf(b, n, "Arroser pour %s", VQ.t[parcelleTerrain(q)].nom); else snprintf(b, n, "Jardin d'un voisin");
+        return; }
     int k = jardinDe(q), pl = k >= 0 ? planteDe(P.jardin[k].plante) : -1;
     if (pl < 0) { snprintf(b, n, "Planter"); return; }
     if (P.jardin[k].etape >= 3) { snprintf(b, n, "Récolter : %s", PLANTES[pl].nom); return; }
@@ -691,7 +701,7 @@ static void villageDessiner3D(void) {
         V3 p = v3(q->x + .5f, hauteurSol(q->x + .5f, q->y + .5f), q->y + .5f);
         if (vlen(vsub(p, CAM)) > 34 || !boiteVisible(vadd(p, v3(-.5f, 0, -.5f)), vadd(p, v3(.5f, 1, .5f)))) continue;
         int pl = -1, e = 0, arrose = 0;
-        if (parcelleVoisine(q)) { pl = parcelleChezVoisin(q, &e); arrose = 1; }
+        if (parcelleVoisine(q)) pl = parcelleChezVoisin(q, &e, &arrose);
         else { int k = jardinDe(q); if (k >= 0) { pl = planteDe(P.jardin[k].plante); e = P.jardin[k].etape; arrose = P.jardin[k].arrose; } }
         float f = pl >= 0 && arrose && e < 3 ? .62f : 1, s = i == cible ? 1.1f + .08f * sinf(TEMPS * 6) : 1;    /* mouillée : plus sombre ; visée : elle pulse */
         dessiner(&VQ.terre, m4trans(p), f * s, f * s, f * (i == cible ? 1.2f : 1), 1);

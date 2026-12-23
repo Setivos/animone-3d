@@ -20,7 +20,8 @@ static void verifier(int ok, const char *quoi) {
     SDL_Log("[test] %s : %s", ok ? "OK    " : "ÉCHEC ", quoi);
     if (!ok) AT.erreurs++;
 }
-static void suivante(void) { AT.etape++; AT.t = 0; }
+/* ANIMONE3D_JUSQUA=<n> : s'arrêter après cette étape (avec ANIMONE3D_ETAPE : le scénario en morceaux, plusieurs à la fois) */
+static void suivante(void) { const char *j = getenv("ANIMONE3D_JUSQUA"); if (j && AT.etape >= atoi(j)) AT.etape = 9998; AT.etape++; AT.t = 0; }
 /* la carte d'essai des décors (étape 82, lue par carteCharger) : herbe, chemins, sable, pavés ; les nouvelles maisons, haies,
    barrières, murets et petits décors */
 static cJSON *essaiDecorsCarte(void) {
@@ -391,7 +392,7 @@ static int autotestEnLigne(float dt) {
     /* ---- le Village des Joueurs, avec le NAS : Zoé a le terrain 2 (tools/test_pc.sh) ; Sam prend le 1, lui écrit, reçoit sa réponse ---- */
     case 35: if (ETAT == E_MONDE && AT.t > 1) {
         mondeEntrer(QUARTIER, 44.5f, 5.5f);
-        verifier(!strcmp(C.id, QUARTIER) && VQ.connu && !VQ.t[2].libre && !strcmp(VQ.t[2].nom, "Zoe") && VQ.t[2].nenc == 1 && VQ.t[2].nj == 1, "au village, le NAS dit où habite Zoé (son enclos, son jardin)");
+        verifier(!strcmp(C.id, QUARTIER) && VQ.connu && !VQ.t[2].libre && !strcmp(VQ.t[2].nom, "Zoe") && VQ.t[2].nenc == 1 && VQ.t[2].nj == 2, "au village, le NAS dit où habite Zoé (son enclos, son jardin)");
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PANNEAU && C.pnj[i].terrain == 1) h = &C.pnj[i];
         if (h) { atDevant(h); histoireParler(h); }
         verifier(h && V.choix, "le panneau du terrain 1"); V.choixSel = 0; IN.a = 1; atlSuite(); } break;
@@ -422,6 +423,11 @@ static int autotestEnLigne(float dt) {
         verifier(p2 && villagePassage(&a) == 0 && VQ.visite, "la porte de Zoé s'ouvre");
         mondeEntrer(a.carte, a.vx + .5f, a.vy + .5f);
         verifier(C.maison && strstr(M.info, "Zoe"), "en visite chez Zoé");
+        /* un mot dans son livre d'or, et sa plante qui a soif (maison_plus.h) : le NAS les garde (vérifié par tools/test_pc.sh) */
+        verifier(motLaisser(2) && motLaisser(0), "un mot dans le livre d'or de Zoé (le nouveau remplace l'ancien)");
+        mondeEntrer("ma-maison-veranda", 3.5f, 2.6f); int ar = P.argent; verifier(C.maison && VQ.visite && voisinArroser(2, "ma-maison-veranda:101") && P.argent > ar, "on arrose sa plante, dans sa véranda");
+        { cJSON *r = elDemande("quartier", NULL, 1), *t, *jj; int ok = 0; cJSON_ArrayForEach(t, cJSON_GetObjectItem(r, "terrains")) if (jnum(t, "n", 0) == 2) cJSON_ArrayForEach(jj, cJSON_GetObjectItem(t, "jardin")) ok |= !strcmp(jstr(jj, "ou", ""), "ma-maison-veranda:101") && jnum(jj, "arrose", 0) == 1; cJSON_Delete(r); verifier(ok, "le NAS la dit arrosée pour tout le monde"); }
+        verifier(!voisinArroser(2, "ma-maison-veranda:101"), "pas deux fois la même"); M.nlignes = 0;
         mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
     /* ---- les concours des mini-jeux : le score part au NAS, le pupitre montre le classement de la semaine ---- */
     case 43: { int avant = P.argent; mondeEntrer("salle-dunebourg", 4.5f, 5.5f);
@@ -562,7 +568,7 @@ static int autotestTactile(float dt) {
         else if (B.etat == B_SUITE && fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2);
         if (ETAT == E_MONDE) { verifier(1, "au doigt : fuir le combat"); atlSuite(); } else if (AT.t > 8) { verifier(0, "au doigt : fuir le combat"); atlSuite(); } break; }
     case 17: if (AT.t > 0.3f) { MN.page = PG_AUCUNE; dire("Bonjour ! Au doigt, on touche l'écran pour lire la suite d'une conversation."); atlSuite(); } break;
-    case 18: if (AT.t > 0.3f) { capture("97-tactile-dialogue"); M.nlignes = 0; atlSuite(); ATL.phase = 40; } break;
+    case 18: if (AT.t > 0.3f) { capture("97-tactile-dialogue"); M.nlignes = 0; atlSuite(); ATL.phase = getenv("ANIMONE3D_ETAPE") ? atoi(getenv("ANIMONE3D_ETAPE")) : 40; } break;      /* (essais : sauter plus loin) */
     /* les pages du menu au doigt (tactile.h) : chaque bouton, balayer, glisser (demande de steve, 2026-12-22). Captures 98. */
     case 40: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.n = 0; for (int i = 0; i < 6; i++) P.equipe[P.n++] = nouveauMon(i * 3, 8 + i); P.nres = 0; for (int i = 0; i < 9; i++) P.reserve[P.nres++] = nouveauMon(30 + i, 5 + i);
             for (int i = 0; i < 60; i++) P.vus[i] = P.attrapes[i] = 1; snprintf(P.equipe[2].tenu, sizeof P.equipe[2].tenu, "baie-douce"); ATL_ESP = P.equipe[2].esp; menuOuvrir(); pageOuvrir(PG_EQUIPE); attLigne(2); }
@@ -630,8 +636,9 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) != ATL.k2, "au doigt : Mon apparence : « > » change la coiffure"); capture("98l-tactile-apparence"); atlSuite(); } break;
     case 71: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) == ATL.k2, "au doigt : Mon apparence : « < » revient"); atlSuite(); } break;
-    case 72: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; static const char *O[8] = {"baie-douce", "potion", "super-bulle", "biscuit-calin", "bonbon-or", "graine-baie", "pierre-soleil", "rappel"}; for (int i = 0; i < 8; i++) if (objetDe(O[i])) sacAjouter(O[i], 2); sacOnglet(0); MN.sel = 0; ATL.k2 = sacLignes(); attTap(SXv((W - 760) / 2.f + 710), SYv(152 + 5 * 72 + 25)); }
-        else if (AT.t > .25f) { verifier(ATL.k2 <= 5 || (sacHaut == 1 && MN.sel == 1), "au doigt : la flèche du sac fait défiler"); capture("98m-tactile-sac"); atlSuite(); } break;
+    case 72: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (P.nsac < 40) sacAjouter(jstr(o, "id", ""), 2);
+            sacOnglet(0); float fx, fy, fw, fh; e2Toile(); sacFlecheRect(1, &fx, &fy, &fw, &fh); attTap(SXv(fx + fw / 2), SYv(fy + fh / 2)); }
+        else if (AT.t > .25f) { int l[MAX_SAC + 1]; sacListe(l); verifier(sacHaut == 1 && MN.sel == l[SAC_COLS], "au doigt : la flèche du sac fait défiler"); capture("98m-tactile-sac"); atlSuite(); } break;
     case 73: if (!ATL.k) { ATL.k = 1; AT.t = 0; MN.page = PG_AUCUNE; for (int i = 0; i < 12 && i < NQU; i++) { char d[64]; snprintf(d, sizeof d, "quete:%s", QU[i].id); poserDrap(d); } M.nlignes = 0; carnetOuvrir(); { int l[64]; ATL.k2 = carnetListe(l, 64); } attGlisse(-140 * ECH); }
         else if (AT.t > .25f) { verifier(H.carnet && (ATL.k2 <= 7 || H.carnetTop > 0), "au doigt : le carnet de quêtes défile au doigt"); capture("98n-tactile-carnet"); atlSuite(); } break;
     case 74: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(SXv(135), SYv(48)); }
@@ -700,6 +707,21 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(sacCompte("potee-surprise") == 1, "au doigt : « Cuisiner ! » dans la marmite"); atlSuite(); } break;
     case 103: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.cmdJour = 0; commandesOuvrir(); MN.sel = 0; if (P.ncmd) sacAjouter(jstr(cmdModele(P.cmd[0].id), "objet", ""), P.cmd[0].n); attBouton(PB_A); }
         else if (AT.t > .25f) { verifier(P.ncmd && P.cmd[0].fait, "au doigt : « Livrer » une commande"); capture("98y-tactile-commandes"); atlSuite(); } break;
+    /* la page « Ma maison » et « Tourner » dans Décorer (maison_plus.h, maison.h) */
+    case 104: if (!ATL.k) { ATL.k = 1; AT.t = 0; M.nlignes = 0; VQ.visite = 0; P.travaux[0] = 0; P.argent = 90000; sacAjouter("planche", 6); oterDrap("maison-chambre"); mondeEntrer("ma-maison", 3.5f, 4.5f); menuOuvrir(); MP.onglet = MO_TRAVAUX; pageOuvrir(PG_MAISON); attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(!strcmp(P.travaux, "chambre"), "au doigt : Ma maison : le bouton « Construire »"); capture("98za-tactile-maison"); atlSuite(); } break;
+    case 105: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_RB); }
+        else if (AT.t > .25f) { verifier(MN.page == PG_MAISON && MP.onglet == MO_ENSEMBLES, "au doigt : l'onglet d'après"); atlSuite(); } break;
+    case 106: { static int r0; if (!ATL.k) { ATL.k = 1; AT.t = 0; P.travaux[0] = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; decorOuvrir(); r0 = DEC.rot; float x, w, by, bh, xx[8]; decorBoutons(&by, &bh, &xx[0], &xx[1], &xx[2], &xx[3], &xx[4], &xx[5], &xx[6], &xx[7]); decorBoutonTourner(&x, &w); attTap(x + w / 2, by + bh / 2); }
+        else if (AT.t > .25f) { verifier(DEC.on && DEC.rot != r0, "au doigt : Décorer : « Tourner »"); capture("98zb-tactile-tourner"); atlSuite(); } } break;
+    /* le sac en grille (menus2d.h) : une case, une poche, balayer */
+    case 107: if (!ATL.k) { ATL.k = 1; AT.t = 0; decorFermer(); MN.page = PG_AUCUNE; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (P.nsac < 40) sacAjouter(jstr(o, "id", ""), 2);
+            sacOnglet(0); float x, y, w, h; e2Toile(); sacCaseRect(8, &x, &y, &w, &h); attTap(SXv(x + w / 2), SYv(y + h / 2)); }
+        else if (AT.t > .25f) { int l[MAX_SAC + 1]; sacListe(l); verifier(MN.page == PG_SAC && MN.sel == l[8] && MN.cible < 0, "au doigt : toucher un objet du sac le choisit"); atlSuite(); } break;
+    case 108: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y, w, h; e2Toile(); sacOngletRect(2, &x, &y, &w, &h); attTap(SXv(x + w / 2), SYv(y + h / 2)); }
+        else if (AT.t > .25f) { verifier(sacCat == 2, "au doigt : toucher une poche du sac"); atlSuite(); } break;
+    case 109: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(1); }
+        else if (AT.t > .25f) { verifier(sacCat == 3, "au doigt : balayer change de poche"); MN.page = PG_AUCUNE; atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -715,6 +737,29 @@ static void crDevant(int i) {      /* juste devant un point de récolte, la cam�
     M.camAngle = M.angle + PI + 1.25f; CAMERA.cran = CAMERA.cranVu = 1; CAMERA.voulu = 4.2f; M.nlignes = 0; M.suiv = v3(M.x + 1, M.y, M.z + 1); M.banniere = M.infoT = 0;
 }
 static int crRecette(const char *id) { int k = recetteIdx(id); for (int i = 0; i < V.nliste; i++) if (V.liste[i] == k) return i; return -1; }
+/* les icônes des objets et le sac en grille (icones.h, menus2d.h ; demande de steve, 2026-12-23) : étape 101 */
+static void autotestIcones(void) {
+    static Partie garde;
+    if (ATH.phase == 0) {
+        garde = P; M.nlignes = 0; heureForcee = 11; OPT.rencontres = 0; int sans = 0, meubles = 0, noirs = 0; cJSON *o; size_t n;
+        cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *id = jstr(o, "id", ""); char f[100];
+            if (!strcmp(jstr(o, "type", ""), "meuble")) { if (meubles++ % 12 == 0) { GLuint t = meubleIconeRendre(id); if (!t) { noirs++; SDL_Log("[test] meuble sans modèle : %s", id); } else glDeleteTextures(1, &t); } continue; }
+            snprintf(f, sizeof f, "icones/%s.png", id); char *d = (char *)lireContenu(f, &n); if (!d) { sans++; SDL_Log("[test] objet sans icône : %s (node tools/icones_objets.js)", id); } free(d); }
+        verifier(!sans, "les icônes : chaque objet a la sienne"); verifier(meubles > 100 && !noirs, "les icônes : un meuble montre son modèle 3D");
+        verifier(glGetError() == GL_NO_ERROR, "les icônes : pas d'erreur OpenGL");
+        const char *a = objetDuTexte("4 x Planche"), *b = objetDuTexte("Baie Douce"), *c = objetDuTexte("Bonjour toi");
+        verifier(a && !strcmp(a, "planche") && b && !strcmp(b, "baie-douce") && !c, "les icônes : retrouver l'objet d'après son nom");
+        P.nsac = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (P.nsac < 60) sacAjouter(jstr(o, "id", ""), 1 + P.nsac % 9);
+        menuOuvrir(); pageOuvrir(PG_SAC); sacOnglet(0); ATH.phase = 1; AT.t = 0; return; }
+    int l[MAX_SAC + 1]; sacListe(l);
+    if (ATH.phase == 1 && AT.t > .2f) { IN.droite = 1; ATH.phase = 2; AT.t = 0; return; }
+    if (ATH.phase == 2 && AT.t > .1f) { verifier(MN.page == PG_SAC && MN.sel == l[1], "le sac en grille : à droite, l'objet d'à côté"); IN.bas = 1; ATH.phase = 3; AT.t = 0; return; }
+    if (ATH.phase == 3 && AT.t > .1f) { verifier(MN.sel == l[1 + SAC_COLS], "le sac en grille : en bas, le rang d'après"); IN.rb = 1; ATH.phase = 4; AT.t = 0; capture("101a-sac-grille"); return; }
+    if (ATH.phase == 4 && AT.t > .1f) { verifier(sacCat == 1 && sacCatDe(MN.sel) == 1, "le sac en grille : R, la poche d'après"); GLuint t = iconeObjetTex("baie-douce"); verifier(t != 0, "les icônes : l'image se charge"); ATH.phase = 5; AT.t = 0; return; }
+    if (ATH.phase == 5 && AT.t > .1f) { nrecus = 0; MN.page = PG_AUCUNE; sacAjouter("baie-douce", 2); sacAjouter("meuble-lit-noel", 1); ATH.phase = 6; AT.t = 0; return; }
+    if (ATH.phase == 6 && AT.t > .5f) { verifier(nrecus == 2, "les icônes : ce qu'on vient de recevoir s'affiche"); capture("101b-objets-recus"); ATH.phase = 7; AT.t = 0; return; }
+    if (ATH.phase == 7 && AT.t > .1f) { P = garde; drapChange(); heureForcee = -1; ATH.phase = 0; suivante(); }
+}
 static void autotestCraft(void) {
     static Partie garde; static int n0, prix; int i;
 #define CR(p, d) (ATH.phase == (p) && AT.t > (d))
@@ -1842,7 +1887,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 5 && AT.t > .5f) { capture("69c-village"); ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 6) {
             Parcelle *z = NULL; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 2 && C.parc[i].rang == 1) z = &C.parc[i];
-            int e = 0; verifier(z && parcelleVoisine(z) && parcelleChezVoisin(z, &e) == planteDe("baie") && e == 3, "on voit ce qui pousse chez Zoé");
+            int e = 0, ar = 1; verifier(z && parcelleVoisine(z) && parcelleChezVoisin(z, &e, &ar) == planteDe("baie") && e == 3, "on voit ce qui pousse chez Zoé");
             if (z) { M.x = z->x + .5f; M.z = z->y + .5f; villageInteragir(); }
             verifier(M.nlignes && strstr(M.lignes[0], "Ici pousse"), "chez un voisin, on regarde sans toucher");
             M.nlignes = 0;
@@ -1883,7 +1928,7 @@ static int autotestMaj(float dt) {
             Passage a = s ? *s : (Passage){0}; villagePassage(&a);
             verifier(s && a.vx == VQ.sortieX && a.vy == VQ.sortieZ + 1, "on ressort devant la porte de Zoé");
             Passage *et = NULL; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "ma-maison-etage")) et = &C.pass[i];
-            Passage e = et ? *et : (Passage){0}; verifier(et && villagePassage(&e) == 1, "l'étage n'est pas encore construit"); M.nlignes = 0;
+            verifier(!et, "l'étage de Zoé n'est pas encore construit : pas d'escalier"); M.nlignes = 0;
             /* la serre : chacun ses parcelles, tout pousse toute l'année */
             mondeEntrer("serre-du-village", 5.5f, 6.5f);
             verifier(C.nparc == 8 && !VQ.visite, "la serre du village : 8 parcelles");
@@ -2481,7 +2526,8 @@ static int autotestMaj(float dt) {
             verifier(lit && !meubleAVariante("lit", 1), "le lit de Noël : sans variante, le modèle de base teinté");
             cJSON *va = cJSON_Parse("[{\"id\":\"noel\",\"formes\":[{\"forme\":\"boite\",\"pos\":[0,0.3,0],\"taille\":[0.35,0.3,0.45],\"couleur\":\"#ffffff\",\"texture\":\"brique\"},"
                                     "{\"forme\":\"cone\",\"pos\":[0,0.6,-0.35],\"taille\":[0.15,0.5,0.15],\"couleur\":\"#2f8a3c\"}]}]");
-            cJSON_AddItemToObject(lit, "variantes", va);
+            cJSON *vd0 = cJSON_GetObjectItem(lit, "variantes");      /* (le lit a déjà ses styles : cottage, forêt… ; Noël s'y ajoute) */
+            if (vd0) { cJSON_AddItemToArray(vd0, cJSON_DetachItemFromArray(va, 0)); cJSON_Delete(va); } else cJSON_AddItemToObject(lit, "variantes", va);
             verifier(meubleAVariante("lit", 1) && !meubleAVariante("lit", 2), "« variantes » : le style noel a son propre modèle, pas le style asie");
             Constr a = {0}, b = {0};
             mobilier(&a, "lit", v3(0, 0, 0), 1, 0, 3, 3);
@@ -3341,6 +3387,103 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 5 && AT.t > .2f) { H.coffre = -1; H.coffreOuv = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
     case 98: autotestCraft(); break;
+    case 99: suivante(); break;      /* (la ferme, faite à part) */
+    case 100: { /* agrandir et aménager sa maison (idées 11 à 15 choisies par steve, 2026-12-23 ; maison_plus.h) : la cuisinière et l'établi bien droits,
+                   les travaux de l'architecte, les ensembles de meubles, la note, le jardin, les visites */
+        static Partie garde; static int pi, cap;
+        static const struct { const char *carte; float x, z, a, cam, d; const char *nom; } V100[] = {
+            {"ma-maison", 6.5f, 4.5f, PI, .15f, 9, "100d-grand-salon"}, {"ma-maison-chambre", 4.5f, 4.5f, PI, .2f, 6.5f, "100e-chambre-cottage"}, {"ma-maison-veranda", 5.5f, 4.6f, PI, .1f, 7.5f, "100f-veranda"},
+            {"ma-maison-etage", 4.5f, 4.5f, PI, .1f, 7.5f, "100g-etage"}, {"ma-maison-etage-2", 4.5f, 4.5f, PI, .1f, 7.5f, "100h-etage-2-foret"}, {"ma-maison-grenier", 4.5f, 3.5f, PI, .1f, 6.5f, "100i-grenier-hiver"},
+            {"ma-maison-sous-sol", 4.5f, 4.5f, PI, .1f, 7.5f, "100j-sous-sol"}, {"ma-maison-cave", 4.5f, 4.4f, PI, .1f, 7, "100k-cave-mer"}};
+        #define CAP100(nom) if (cap != ATH.phase) { cap = ATH.phase; capture(nom); AT.t = .7f; break; }      /* (la capture est prise à la fin de l'image : la suite attend la prochaine) */
+        #define NV100 (int)(sizeof V100 / sizeof *V100)
+        #define A100(px, pz, pa, pc, pd) { M.x = px; M.z = pz; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.angle = pa; M.camAngle = pc; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = pd; M.banniere = M.infoT = 0; }
+        #define DROIT(h) (fabsf(sinf(2 * (h)->angle)) < .01f)
+        if (ATH.phase == 0) {
+            garde = P; cap = -1; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); VQ.visite = 0; M.nlignes = 0; MN.page = PG_AUCUNE; OPT.rencontres = 0;
+            P.nmeubles = P.ndehors = 0; P.travaux[0] = P.maisonSol[0] = P.maisonMur[0] = 0; P.argent = 100; memset(MAISON_BONUS, 0, sizeof MAISON_BONUS);
+            cJSON *a; cJSON_ArrayForEach(a, mpListe("agrandissements")) oterDrap(agrDrapeau(a));
+            for (int i = 0; i < palNb(); i++) { char k[64]; palCle(i, k, sizeof k); oterDrap(k); }
+            C.id[0] = 0; mondeEntrer("ma-maison", 3.5f, 4.5f); Habitant *cu = NULL, *li = NULL, *de = NULL;
+            for (int i = 0; i < C.npnj; i++) { Habitant *h = &C.pnj[i]; if (h->sorte == HB_ATELIER) cu = h; if (h->sorte == HB_LIVRE) li = h; if (!strcmp(h->role, "decoratrice")) de = h; }
+            verifier(cu && DROIT(cu) && fabsf(cu->angle) < .01f, "la cuisinière est bien droite, dos au mur (plus en diagonale)");
+            verifier(li && DROIT(li) && de && C.L == 8 && C.npass == 1, "le livre d'or, la décoratrice, et seulement la porte d'entrée");
+            A100(3.5f, 2.6f, PI, .15f, 5) ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 1 && AT.t > .5f) { CAP100("100a-cuisiniere-droite") int ko = 0, n = 0;       /* tous les ateliers de toutes les cartes */
+            cJSON *l = lireJSON("cartes/liste.json"), *o; cJSON_ArrayForEach(o, l) { char f[96]; snprintf(f, sizeof f, "cartes/%s.json", jstr(o, "id", "")); char *t = lireContenu(f, NULL); int y = t && strstr(t, "\"atelier\"") != NULL; free(t); if (!y) continue;
+                carteCharger(jstr(o, "id", "")); for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_ATELIER) { n++; if (!DROIT(&C.pnj[i])) { ko++; SDL_Log("[test] atelier de travers : %s %s", C.id, C.pnj[i].role); } } }
+            cJSON_Delete(l); SDL_Log("[test] %d ateliers", n); verifier(n >= 3 && !ko, "toutes les cuisinières, tous les établis et machines à coudre : bien droits");
+            for (int i = 0; i < 2; i++) { int u = -1; const char *id = i ? "village-joueurs" : "ma-maison-etage"; C.id[0] = 0; VQ.essai = i; mondeEntrer(id, i ? 14.5f : 4.5f, i ? 14.5f : 3.5f); for (int k = 0; k < C.npnj; k++) if (C.pnj[k].sorte == HB_ATELIER && u < 0) u = k; if (i && u >= 0) { A100(C.pnj[u].x + .2f, C.pnj[u].z + 1.6f, PI, .2f, 4.5f) } }
+            ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .5f) { CAP100("100b-etabli-droit") VQ.essai = 0; C.id[0] = 0; mondeEntrer("ma-maison", 3.5f, 4.5f); Habitant *ar = NULL; for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].nom, artisanNom())) ar = &C.pnj[i];
+            if (ar) { atDevant(ar); histoireParler(ar); } verifier(ar && MN.page == PG_MAISON && MP.onglet == MO_TRAVAUX && pageLignes() == 8, "l'architecte ouvre la page des travaux : 8 agrandissements");
+            MN.sel = 0; verifier(!travauxLancer(agrDe("chambre")) && !P.travaux[0], "sans pièces, pas de chantier"); P.argent = 400000;
+            cJSON *a; cJSON_ArrayForEach(a, mpListe("agrandissements")) { char t[200]; snprintf(t, sizeof t, "%s", jstr(a, "objets", "")); for (char *q = strtok(t, ","); q; q = strtok(NULL, ",")) { while (*q == ' ') q++; char id[40]; int nb = lireDon(q, id, sizeof id); if (objetDe(id)) sacAjouter(id, nb); } }
+            verifier(!travauxLancer(agrDe("etage-2")) && strstr(MN.msg, "d'abord"), "le deuxième étage attend le premier");
+            IN.a = 1; menusMaj(.016f); IN.a = 0; verifier(!strcmp(P.travaux, "chambre") && P.argent == 392000, "A : la chambre est payée, le chantier commence");
+            verifier(!travauxLancer(agrDe("veranda")), "un seul chantier à la fois");
+            { char *t = sauvegardeTexte(); double f = P.travauxFin; int ok = chargerTexte(t); free(t); verifier(ok && !strcmp(P.travaux, "chambre") && fabs(P.travauxFin - f) < 1.5, "le chantier est gardé dans la sauvegarde"); }
+            pageOuvrir(PG_MAISON); ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .4f) { CAP100("100c-page-travaux") MN.page = PG_AUCUNE; P.travauxFin = 1; M.nlignes = 0; maisonPlusTic(2);
+            int ch = 0; for (int i = 0; i < C.npass; i++) ch |= !strcmp(C.pass[i].carte, "ma-maison-chambre"); verifier(aDrap("maison-chambre") && !P.travaux[0] && ch, "le chantier est fini : la porte de la chambre est là");
+            Meuble *g = &P.meubles[P.nmeubles++]; memset(g, 0, sizeof *g); snprintf(g->id, sizeof g->id, "meuble-lampe"); g->x = 7; g->z = 3;       /* juste à la place de la porte de la véranda */
+            cJSON *a; cJSON_ArrayForEach(a, mpListe("agrandissements")) poserDrap(agrDrapeau(a));
+            int n0 = sacCompte("meuble-lampe"); oterDrap("maison-grand-salon"); C.id[0] = 0; mondeEntrer("ma-maison", 3.5f, 4.5f); verifier(P.nmeubles == 0 && sacCompte("meuble-lampe") == n0 + 1, "un meuble devant une nouvelle porte revient dans le sac");
+            poserDrap("maison-grand-salon"); C.id[0] = 0; mondeEntrer("ma-maison", 3.5f, 4.5f); int ve = 0; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "ma-maison-veranda")) ve = C.pass[i].x;
+            verifier(C.L == 12 && ve == 11 && C.npass == 5, "le grand salon : 12 cases de long, la porte de la véranda suit le mur");
+            /* un ensemble par pièce */
+            static const char *ENP[4][2] = {{"ma-maison-chambre", "cottage"}, {"ma-maison-etage-2", "foret"}, {"ma-maison-cave", "mer"}, {"ma-maison-grenier", "hiver"}}, *SO[6] = {"lit", "table", "chaise", "armoire", "lampe", "tapis"};
+            static const signed char PX[6][2] = {{2, 1}, {4, 2}, {3, 2}, {5, 0}, {1, 0}, {3, 3}}; MP.connu = 1;
+            for (int p = 0; p < 4; p++) for (int i = 0; i < 6; i++) { if (!p && i == 5) maisonPlusMaj(); if (!p && i == 5) verifier(!(MP.faits & 1) && platBonus(EP_XP) < 1.001f * (P.platEffet == EP_XP ? P.platMult : 1), "cinq meubles sur six : pas encore de bonus");
+                Meuble *m = &P.meubles[P.nmeubles++]; memset(m, 0, sizeof *m); snprintf(m->id, sizeof m->id, "meuble-%s-%s", SO[i], ENP[p][1]); m->x = PX[i][0]; m->z = PX[i][1]; snprintf(m->carte, sizeof m->carte, "%s", ENP[p][0]); }
+            maisonPlusMaj(); verifier(MP.faits == 15 && fabsf(MAISON_BONUS[EP_XP] - .05f) < .001f && fabsf(MAISON_BONUS[EP_ARGENT] - .1f) < .001f, "les quatre ensembles complets : leurs bonus");
+            P.meubles[0].z = 5; snprintf(P.meubles[0].carte, 32, "ma-maison-cave"); maisonPlusMaj(); verifier(MP.faits == 14 && MAISON_BONUS[EP_XP] < .001f, "le lit dans une autre pièce : l'ensemble n'est plus complet"); P.meubles[0].z = 1; snprintf(P.meubles[0].carte, 32, "ma-maison-chambre"); maisonPlusMaj();
+            P.njardin = 0; for (int i = 0; i < 4; i++) { snprintf(P.jardin[P.njardin].ou, 48, "ma-maison-veranda:%d", 101 + i); snprintf(P.jardin[P.njardin].plante, 24, "baie"); P.jardin[P.njardin].etape = i; P.jardin[P.njardin].arrose = i != 1; P.jardin[P.njardin].t = (double)time(NULL); P.njardin++; }
+            pi = 0; ATH.phase = 4; break; }
+        if (ATH.phase == 4) { if (pi >= NV100) { ATH.phase = 6; AT.t = 0; break; }
+            C.id[0] = 0; mondeEntrer(V100[pi].carte, V100[pi].x, V100[pi].z); verifier(!strcmp(C.id, V100[pi].carte) && C.maison && C.npass >= 1, V100[pi].carte); A100(V100[pi].x, V100[pi].z, V100[pi].a, V100[pi].cam, V100[pi].d)
+            for (int i = 0; i < C.npass; i++) { char f[96]; snprintf(f, sizeof f, "cartes/%s.json", C.pass[i].carte); cJSON *j = lireJSON(f); int l = !strcmp(C.pass[i].carte, "ma-maison") ? maisonLargeur() : (int)jnum(j, "largeur", 0);
+                if (!j || C.pass[i].vx < 0 || (strcmp(C.pass[i].carte, QUARTIER) && (C.pass[i].vx >= l || C.pass[i].vy >= (int)jnum(j, "hauteur", 0)))) verifier(0, "une porte mène hors de la pièce"); cJSON_Delete(j); }
+            ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 5 && AT.t > .6f) { M.banniere = M.infoT = 0; CAP100(V100[pi].nom) SDL_Log("[test] %s : %d appels, %d triangles", V100[pi].nom, STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "la pièce tient le budget"); pi++; cap = -1; ATH.phase = 4; break; }
+        if (ATH.phase == 6 && AT.t > .1f) { MP.onglet = MO_ENSEMBLES; pageOuvrir(PG_MAISON); ATH.phase = 7; AT.t = 0; break; }
+        if (ATH.phase == 7 && AT.t > .4f) { CAP100("100l-page-ensembles") IN.rb = 1; menusMaj(.016f); IN.rb = 0; verifier(MP.onglet == MO_NOTE, "R : la note de déco"); int no = maisonNote(), a = P.argent; SDL_Log("[test] note de la maison : %d", no);
+            verifier(no >= 24 * 3 + 4 * 40 + 8 * 25 && palPrendre(0) && P.argent == a + 500 && !palPrendre(0), "une récompense par palier, une seule fois"); verifier(!palPrendre(99), "pas de palier inconnu"); ATH.phase = 8; AT.t = 0; break; }
+        if (ATH.phase == 8 && AT.t > .4f) { CAP100("100m-page-note") MN.page = PG_AUCUNE;
+            /* le jardin : clôtures reliées, chemin, fontaine, bancs, lampions ; on tourne un meuble */
+            P.terrain = 1; P.ndehors = 0; P.facade = 0; VQ.essai = 1; P.njardin = 0; cJSON *j = cJSON_Parse("{\"terrains\": [{\"n\": 1, \"id\": \"moi00001\", \"nom\": \"Toi\", \"moi\": 1, \"champs\": 4},"
+                " {\"n\": 2, \"id\": \"zoe00001\", \"nom\": \"Zoé\", \"champs\": 4, \"jardin\": [{\"ou\": \"ma-maison-veranda:101\", \"plante\": \"baie\", \"etape\": 1, \"arrose\": 0}], \"maison\": {\"travaux\": [\"maison-veranda\"], \"meubles\": []}}]}"); quartierLire(j); cJSON_Delete(j);
+            C.id[0] = 0; mondeEntrer(QUARTIER, 3.5f, 15.5f); decorOuvrir(); int x0, z0, x1, z1; terrainRect(1, &x0, &z0, &x1, &z1); SDL_Log("[test] mon terrain : %d,%d à %d,%d", x0, z0, x1, z1);
+            verifier(x1 - x0 >= 13 && z1 - z0 >= 9 && !dehorsPermis(x0 - 1, z0) && C.sol[z0][x0 - 1] == 'P', "tout le terrain autour de la maison, jusqu'aux chemins");
+            #define JARD(so, X, Z, R) { sacAjouter("meuble-" so, 1); decorListe(); DEC.vide = 0; for (int k = 0; k < DEC.nliste; k++) if (!strcmp(DEC.liste[k], "meuble-" so)) DEC.sel = k; DEC.x = X; DEC.z = Z; DEC.rot = R; decorPoser(); }
+            JARD("cloture-blanche", 4, 16, 0) JARD("cloture-blanche", 5, 16, 0) JARD("cloture-blanche", 6, 16, 0) JARD("cloture-blanche", 6, 15, 0) JARD("cloture-blanche", 6, 14, 0)
+            verifier(P.ndehors == 5 && jardinLiens(P.dehors, 5, &P.dehors[1]) == (1 | 4) + 16 && (jardinLiens(P.dehors, 5, &P.dehors[2]) & 15) == (2 | 4), "les barrières se relient à leurs voisines, avec un angle");
+            JARD("chemin-pierre", 5, 12, 0) JARD("chemin-pierre", 5, 13, 0) JARD("chemin-pierre", 5, 14, 0) verifier(!C.bloque[13][5], "on marche sur le chemin");
+            JARD("fontaine", 7, 13, 0) JARD("banc-jardin", 7, 16, 0) JARD("lampion", 4, 13, 0) JARD("massif-fleuri", 4, 14, 0) JARD("arche-fleurie", 5, 15, 0) JARD("balancoire", 7, 15, 0) JARD("haie-taillee", 14, 11, 0) JARD("haie-taillee", 15, 11, 0) JARD("haie-taillee", 16, 11, 0) JARD("parasol", 14, 13, 0) JARD("mare", 14, 15, 0) JARD("nichoir", 15, 14, 0)
+            #undef JARD
+            verifier(P.ndehors == 20, "vingt décorations dans le jardin"); DEC.x = 7; DEC.z = 16; int m = -1; for (int i = 0; i < P.ndehors; i++) if (P.dehors[i].x == 7 && P.dehors[i].z == 16) m = i;
+            IN.geste = 1; decorMaj(); IN.geste = 0; verifier(m >= 0 && P.dehors[m].r == 2 && fabsf(meubleTour(7, 16, 2) - PI / 2) < .01f, "ZL : un quart de tour"); decorTourner(); verifier(P.dehors[m].r == 3, "et encore un"); decorTourner(); decorTourner(); decorTourner(); verifier(P.dehors[m].r == 2, "et le tour complet"); P.dehors[m].r = 1;
+            ATH.phase = 9; AT.t = 0; DEC.x = 13; DEC.z = 13; A100(8.5f, 15.5f, PI, .1f, 10) break; }
+        if (ATH.phase == 9 && AT.t > .6f) { CAP100("100n-decorer-jardin") decorFermer(); { char *t = sauvegardeTexte(); int ok = chargerTexte(t); free(t); verifier(ok && P.ndehors == 20, "le jardin est gardé dans la sauvegarde"); }
+            SDL_Log("[test] jardin : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "le jardin tient le budget"); ATH.phase = 10; AT.t = 0; A100(5.5f, 17.2f, PI, .12f, 5.5f) break; }
+        if (ATH.phase == 10 && AT.t > .6f) { CAP100("100o-jardin") heureForcee = 21; ATH.phase = 11; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .6f) { CAP100("100p-jardin-nuit") heureForcee = 14;
+            /* chez Zoé : sa véranda, sa plante qui a soif, son livre d'or */
+            VQ.visite = 1; VQ.visiteT = 2; snprintf(VQ.visiteNom, sizeof VQ.visiteNom, "Zoé"); C.id[0] = 0; mondeEntrer("ma-maison", 3.5f, 4.5f); int ve = 0, et = 0; for (int i = 0; i < C.npass; i++) { ve |= !strcmp(C.pass[i].carte, "ma-maison-veranda"); et |= !strcmp(C.pass[i].carte, "ma-maison-etage"); }
+            verifier(ve && !et && C.L == 8, "chez Zoé : ses travaux à elle (la véranda, pas l'étage)"); Habitant *li = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_LIVRE) li = &C.pnj[i]; if (li) histoireParler(li);
+            verifier(li && MN.page == PG_MAISON && pageLignes() == motNb() && motNb() >= 6, "le livre d'or de Zoé : choisir un mot"); ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 12 && AT.t > .4f) { CAP100("100q-livre-or") IN.a = 1; menusMaj(.016f); IN.a = 0; verifier(MP.nlivre == 1 && strstr(MN.msg, "livre d'or"), "le mot est laissé"); MN.page = PG_AUCUNE;
+            C.id[0] = 0; mondeEntrer("ma-maison-veranda", 3.5f, 2.6f); int a = P.argent; char b[80] = ""; jardinEtiquette(0, b, sizeof b); verifier(!strcmp(b, "Arroser pour Zoé"), "« Arroser pour Zoé »"); A100(3.5f, 2.6f, PI, .1f, 5) ATH.i = a; ATH.phase = 13; AT.t = 0; break; }
+        if (ATH.phase == 13 && AT.t > .4f) { CAP100("100r-arroser-voisin") jardinAction(0); verifier(VQ.t[2].jar[0].arrose == 1 && P.argent == ATH.i + 20 && M.nlignes == 2, "arrosée : quelques pièces pour le service"); M.nlignes = 0; jardinAction(0); verifier(P.argent == ATH.i + 20, "une seule fois"); M.nlignes = 0;
+            /* et ce que les autres ont fait chez moi */
+            P.njardin = 1; memset(&P.jardin[0], 0, sizeof P.jardin[0]); snprintf(P.jardin[0].ou, 48, "ma-maison-veranda:102"); snprintf(P.jardin[0].plante, 24, "baie"); cJSON *j = cJSON_Parse("{\"arroses\": [{\"ou\": \"ma-maison-veranda:102\", \"plante\": \"baie\", \"etape\": 0, \"t\": 5, \"de\": \"Zoé\"}], \"mots\": 1}"); visitesRecues(j); cJSON_Delete(j);
+            verifier(P.jardin[0].arrose == 1 && P.jardin[0].t == 5 && strstr(M.info, "Zoé a arrosé"), "Zoé a arrosé ma plante : elle pousse"); MP.nouveaux = 0;
+            VQ.visite = 0; VQ.essai = 0; P = garde; maisonPlusMaj(); OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        #undef CAP100
+        #undef A100
+        #undef DROIT
+        break; }
+    case 101: autotestIcones(); break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
