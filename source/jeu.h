@@ -28,7 +28,8 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 #define MAX_DRAP 5000                       /* comme Animone 2D : une partie avancée en a des centaines (et les sauvegardes converties de la 2D) */
 #define DRAP_LONG 64
 #define MAX_SAC 400
-enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_N };      /* les outils du héros (outils.h) */
+enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_FILET, OU_N };      /* les outils du héros (outils.h) */
+#define MAX_FAUNE 160                                            /* les espèces du musée au plus (faune.h) */
 #define MAX_RECOLTE 160
 #define MAX_EVT_PRIS 400            /* les trouvailles d'un événement ramassées dans la journée (evenements3d.h) */
 #define MAX_CMD 6
@@ -41,7 +42,7 @@ typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look; 
 /* une pose : les angles des articulations d'un personnage (gestes.h, persoPose), côté 0 = gauche, 1 = droite */
 typedef struct { float dx, saut; V3 bassin, buste, tete, bras[2], cuisse[2]; float coude[2], avbras[2], avY[2], genou[2], pied[2]; } PoseP;
 /* un personnage dessiné : un maillage qui suit ses 19 os (apparence.h, persoPose), son échelle ; puis où en est son mouvement (fondus) */
-typedef struct { Mesh c, loin;           /* le maillage, et le même en plus simple (vu à plus de PERSO_LOIN mètres) */
+typedef struct { Mesh c, loin, fond;     /* le maillage, le même en plus simple (vu à plus de PERSO_LOIN mètres), et une petite silhouette (au fond de l'image, PERSO_FOND) */
     float e, pas, course, assis, phase, vu;
     int geste, gesteVu; float gesteT, gFin, gw; PoseP gp;       /* le geste en cours (GE_*, GST_*, poses.h), son temps, son poids, la pose adoucie */
     int expr, exprVu; float exprT, parle;                 /* l'expression voulue (EX_*, 0 : celle du geste), depuis quand ; parle : encore tant de secondes à parler */
@@ -70,6 +71,8 @@ typedef struct {
     char collecFini[8][24]; int ncollecFini;               /* les collections complètes (récompense reçue) */
     /* le craft (outils.h, recolte.h, commandes.h) : les améliorations de chaque outil, ce qui est récolté et quand ça repousse, les commandes du jour */
     int outil[OU_N];
+    /* les poissons et les insectes (faune.h, musee.h) : combien, le plus grand (cm), offert au musée ; les récompenses déjà reçues */
+    struct { char id[32]; int n, don; float best; } faune[MAX_FAUNE]; int nfaune, museePalier;
     struct { char ou[44]; double t; } recolte[MAX_RECOLTE]; int nrecolte;
     struct { char id[32], plan[32]; int n, prix, fait; } cmd[MAX_CMD]; int ncmd, cmdJour;
     char collecPris[48][40]; int ncollecPris, collecJour;  /* les points brillants ramassés aujourd'hui */

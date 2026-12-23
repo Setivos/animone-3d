@@ -11,7 +11,7 @@ static cJSON *CRAFT_J; static int CRAFT_LU;
 static cJSON *craftJ(const char *k) { if (!CRAFT_LU) { CRAFT_LU = 1; CRAFT_J = lireJSON("craft3d.json"); } return cJSON_GetObjectItem(CRAFT_J, k); }
 
 /* ---------------------------------------------------------------- les outils */
-static const char *OUTIL_ID[OU_N] = {"hache", "pioche", "arrosoir", "canne"};
+static const char *OUTIL_ID[OU_N] = {"hache", "pioche", "arrosoir", "canne", "filet"};
 static int outilIdx(const char *id) { for (int i = 0; i < OU_N; i++) if (!strcmp(OUTIL_ID[i], id)) return i; return -1; }
 static cJSON *outilFiche(int o) { cJSON *it; if (o >= 0 && o < OU_N) cJSON_ArrayForEach(it, craftJ("outils")) if (!strcmp(jstr(it, "id", ""), OUTIL_ID[o])) return it; return NULL; }
 static int outilMax(int o) { int n = cJSON_GetArraySize(cJSON_GetObjectItem(outilFiche(o), "niveaux")); return n < 1 ? 1 : n; }
@@ -19,6 +19,7 @@ static int outilMax(int o) { int n = cJSON_GetArraySize(cJSON_GetObjectItem(outi
 static int outilNiveau(const char *id) {
     int o = outilIdx(id); if (o < 0) return 1;
     if (o == OU_PIOCHE) { minageCharger(); if (sacCompte(MINE.pioche) < 1) return 0; }
+    if (o == OU_FILET && sacCompte("filet-insectes") < 1) return 0;      /* le conservateur du musée en donne un (musee.h) */
     int n = 1 + P.outil[o], m = outilMax(o); return n < 1 ? 1 : n > m ? m : n;
 }
 static cJSON *outilNiv(int o, int n) { return cJSON_GetArrayItem(cJSON_GetObjectItem(outilFiche(o), "niveaux"), n - 1); }

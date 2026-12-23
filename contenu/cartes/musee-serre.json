@@ -1,0 +1,120 @@
+{
+ "nom": "Musée — la serre des insectes",
+ "largeur": 13,
+ "hauteur": 9,
+ "sol": [
+  "DDDDDDDDDDDDD",
+  "DDDDDDDDDDDDD",
+  "DDDDDDDDDDDDD",
+  "DDDDDDDDDDDDD",
+  "DDDDDDDDDDDDD",
+  "DDDDDDDDDDDDD",
+  "AAAAAAAAAAAAA",
+  "AAAAAAAAAAAAA",
+  "DDDDDDDDDDDDD"
+ ],
+ "hauteurs": [
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111"
+ ],
+ "decor": [
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 12,
+   "y": 8
+  }
+ ],
+ "decors": {
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "plante": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Le jardin fleuri",
+   "x": 2,
+   "y": 3,
+   "musee": "fleur",
+   "id": 10
+  },
+  {
+   "nom": "Le sous-bois",
+   "x": 6,
+   "y": 3,
+   "musee": "arbre",
+   "id": 11
+  },
+  {
+   "nom": "Le petit monde du sol",
+   "x": 10,
+   "y": 3,
+   "musee": "sol",
+   "id": 12
+  },
+  {
+   "nom": "Panneau",
+   "x": 6,
+   "y": 8,
+   "panneau": true,
+   "texte": [
+    "La serre des insectes",
+    "Chaque insecte offert au musée vit ici, bien au chaud. A devant un jardin : la liste."
+   ],
+   "id": 1
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 7,
+   "carte": "musee",
+   "vx": 11,
+   "vy": 4,
+   "porte": "x-"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e6f2d8",
+ "seul3d": true
+}

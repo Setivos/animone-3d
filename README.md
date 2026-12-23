@@ -341,8 +341,8 @@ Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étap
 - **Le marché du dimanche** : trois étals sur la place (primeur, boulange, fleurs, brocante, laine, tisanes ; pas les mêmes partout ni chaque semaine), un peu moins cher qu'en boutique.
 - **Les fêtes de quartier** : un jour de la semaine par village (guirlandes de lampions, buffet, danse, un petit cadeau par fête).
 - Tout se règle dans l'atelier → **🏡 Vie du village** (`contenu/vie3d.json`) : heures, activités, métiers, pluie, marché et stands, fêtes, phrases, et le tableau « qui habite où ». Les joueurs le reçoivent après « Publier ».
-- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 109 du scénario ; pour regarder un
-  village : `ANIMONE3D_ETAPE=109 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
+- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 110 du scénario ; pour regarder un
+  village : `ANIMONE3D_ETAPE=110 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
 
 ### Le Village des Joueurs (zone 1, étape 4)
 
@@ -385,6 +385,19 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 - En **visite**, on voit la maison d'un voisin telle qu'il l'a décorée (le NAS la donne avec le village).
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71e` (et `69e` : la maison de Zoé).
+
+### Pêche, insectes et musée (steve, 2026-12-23 : idée 4)
+
+Une collection à remplir selon **le mois, l'heure et la météo** : 36 poissons et 36 insectes, chacun avec son modèle 3D, sa rareté (une à cinq étoiles) et sa taille.
+- **Pêcher** : A au bord de n'importe quelle eau, comme avant ; l'ombre du poisson approche du bouchon. On sort soit un poisson de saison (rivière, lac ou mer), soit un Animone.
+- **Attraper des insectes** : ils vivent sur les fleurs, par terre, sur les arbres et au-dessus de l'eau. Le conservateur du musée offre le **filet** la première fois ; A pour
+  donner un coup de filet. Courir les fait fuir (un « ! » prévient). Trois meilleurs filets se fabriquent à l'établi.
+- **Le musée** est à Bourg-Trèfle, entre le laboratoire et la maison de Mamie Rose : un hall, un aquarium et une serre, où les espèces offertes nagent et volent pour de vrai.
+  Célestin donne des pièces à chaque nouvelle espèce, un cadeau à 5, 15, 30, 50 et 72 espèces, et reprend les doubles.
+- **Carnet nature** (menu → Collection) : ce qu'on a attrapé, le record, ce qui est au musée, et des indices pour le reste ; Y montre seulement ce qui se trouve en ce moment.
+
+Tout se règle dans l'atelier → **Pêche, insectes et musée** (`contenu/musee3d.json`) : une fiche par espèce avec un aperçu, on peut en ajouter ; puis « Publier ».
+Les modèles : `python3 tools/musee3d.py` (« faune-… », « musee… » dans Modèles 3D → Décors). Essai : étape 109 du scénario.
 
 ### La ferme (steve, 2026-12-23 : idées 1 à 5)
 

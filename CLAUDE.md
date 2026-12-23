@@ -291,9 +291,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Toutes les pièces : `python3 tools/personnages3d.py` (une fonction `@piece` par pièce ; la garde-robe de départ dans `tools/personnages3d_base.py`, refaite au même niveau,
   steve, 2026-12-22 : « ce niveau de détails, mais en adaptable »). Une pièce redessinée garde sa place, son nom et « comment l'avoir » ; l'empreinte de son ancien dessin va dans
   `"avant"` d'apparence3d.json : `redessiner_pieces` (serveur3d.py) la remplace sur le NAS si personne ne l'y a changée. `"couvre"` (une hauteur) : un chapeau rentre les cheveux
-  au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m
+  au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m, `PersoM.fond` = au-delà de `PERSO_FOND` m
   (`AP_LOIN`, moitié moins de triangles : budget des cartes). Habitants ajoutés par le jeu : leur tenue par défaut dans `pnjSiNomme(h, tenue)`. Étape 84 du scénario. Pour regarder :
-  `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin). Étape 83 du scénario.
+  `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin, `2` au fond). Étape 83 du scénario.
   Gestes (steve, 2026-12-22 : « donne aux PNJ les mêmes mouvements pour leurs actions ») : `GE_*` / `GST_*` / `gestePose` (`source/poses.h`), les mêmes pour le héros et les habitants ;
   `persoGeste(m, geste, durée)` = une fois (0 : sa durée à lui, `GESTES`), `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
   d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
@@ -376,6 +376,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
   une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
   fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
+- Pêche, insectes et musée (steve, 2026-12-23, idée 4 ; style cosy et chibi) : `contenu/musee3d.json` (« especes » : une espèce = un objet du même id, type `faune`, dans objets.json) ; atelier → Pêche, insectes et musée
+  (`serveur/atelier3d/musee.js`, `CHAMPS_MUSEE` : un nouveau réglage s'y décrit). `source/faune.h` (après commandes.h : `fauneMaintenant`, `fauneTirer`, `faunePrendre`, insectes `FA.i`, dessin groupé `faAjouter` puis `faVider`) et
+  `source/musee.h` (après boutiques.h : `museeAcces` pose le bâtiment avec `clubPlace`, bassins `HB_MUSEE`, conservateur, page `PG_MUSEE`). Carnet : `P.faune` (attrapés, record, offert). Pêche : `PE.fa` = le poisson qui va mordre.
+  Modèles, objets, cartes : `tools/musee3d.py` (« faune-<famille> », « -queue », « -aile » ; blanc, #cccccc, #999999 = les couleurs de l'espèce ; pas d'icône à dessiner, le jeu photographie le modèle).
+  Hasard : `natAlea`. Dort pendant les tests sauf `FA.force`. Étape 109 (`source/musee_essai.h`), au doigt 109s.
 - Duel enrichi (steve, 2026-12-23, idées 7 à 15 ; style cosy et chibi) : réglages `contenu/duel3d.json` (`D3`, `duel3dCharger`), atelier → « Cartes 3D, club et classé » (`page('duel3d')` de fiches_duel.js : un nouveau
   réglage s'y décrit ; `_duel3d_verifier` de fiches.py). `source/duel3d.h` (scènes 3D `DS`, variantes et cadres, boosters gardés `P.boosters`, défis `defiEvent`), `source/duel_plus.h` (réserve de boosters, decks conseillés et de départ,
   choix d'une carte), `source/duel_club.h` (classé et coupe `CL`, bourse `BO`, club). `DU.special` : 1 club, 2 classé, 3 coupe ; `dIAType` = le type d'un deck tiré. Hasard : `varAlea`, jamais `rand()`. Édition « cocon » (`"seul3d"`) :
@@ -397,7 +402,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `VV` / `VHB[i]` (un par habitant de la carte : `VE_*` où il en est, `VA_*` ce qu'il fait), `vvMaj` (habitantsMaj ; 0 = le comportement de la carte), `vvChoisir` / `vvEssayer` (une activité de plus : `VA_*`, `VA_CLE`, son `case`, son geste dans `vvGestes`,
   son objet dans `vvDessiner`, sa ligne dans `activites`). Un habitant sans porte vers son `chez` vit comme avant. Dans sa maison c'est le même (copié de son village à la lecture de la carte) : `Habitant.orig` = son village ; toute clé
   « <carte>:<id> » d'un habitant s'écrit avec `h->orig[0] ? h->orig : C.id`. Marché et fêtes : habitants ajoutés 97100 et plus, rôles « vv-marche » / « vv-fete ». Gestes qui laissent marcher les jambes : `GST_PARAPLUIE` et après.
-  Dort pendant les tests sauf `VV.force`. Étape 109.
+  Dort pendant les tests sauf `VV.force`. Étape 110 (captures 111a à 111f).
 - Quêtes 3D et Val d'Aquarelle (steve, 2026-12-23 ; style cosy et chibi) : `source/quetes3d.h` + `contenu/quetes3d.json` (`quetes` nouvelles, `ameliorations` posées sur celles d'Animone 2D : `quetes.json` et
   les cartes d'Animone 2D ne changent pas, `acteurs` et `acces` ajoutés par `carteCharger`, `chapitres`, `couleurs`, `niveaux`). Une étape finie = drapeau `etape:<quête>:<k>` ; ce qui se compte = `et:<quête>:<k>:<i>`. Quelque chose
   arrive dans le jeu : `q3Fait("<quoi>", animone)` (et tout `compter()`) ; un nouveau « quoi » s'ajoute dans `Q3_FAIRE` de `serveur/atelier3d/quetes3d.js`, une nouvelle sorte d'étape dans `QO_*`, `Q3_ETAPES`, `_verifier_quetes3d` (serveur3d.py)

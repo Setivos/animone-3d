@@ -332,6 +332,7 @@ plant-citronnier: arbre #8fcf5a #ffe04a
 plant-noisetier: arbre #a9c45a #b9814e
 lait: bouteille #ffffff #8fc7e8 - goutte #bfe6ff
 foin: botte #f0d070 #c9785a v
+filet-insectes: filet #a9d59a
 legume-dore: citrouille #ffd04a #7fb85e - etincelle #fff2b0 v
 legume-geant: citrouille #ea5f4a #7fb85e - couronne #ffd84a #f0605e v
 `;
@@ -353,6 +354,10 @@ outil-canne-1: canne #c9985a #e8746a
 outil-canne-2: canne #e0905a #e8746a
 outil-canne-3: canne #b8c6d4 #e8746a
 outil-canne-4: canne #ffd05c #e8746a - etoile #fff2b0
+outil-filet-1: filet #a9d59a
+outil-filet-2: filet #8fc7e8
+outil-filet-3: filet #ff9ab0
+outil-filet-4: filet #c9a0f0 - - etoile #ffd05c
 equipe: patte #ff9a8a
 sac: sacados #f0a868 #ffe0a0
 pedia: livre #f0707a #ffffff - patte #fff0dc
@@ -389,6 +394,7 @@ apparence: tshirt #ffb3a7 #ffffff
 aventures: tente #ffb35c #c98050
 evenement: cadeau #ff9a8a #ffd06b - etoile #ffd84a
 recettes: toque #fffaf0 #ff9a8a
+nature: poisson #7cc4f0 #ffb35c - papillon #ff9ab8 v
 cartes: cartes #a08af0 #ffb3a7
 duo: joueurs #ff9ab0 #a9d59a
 plus: points #ff9a8a
@@ -431,7 +437,7 @@ async function planche(liste, fichier) {
   let J = { _aide: "Les icônes des objets et des menus : une recette de dessin par icône (serveur/icones3d.js) ; le jeu lit contenu/icones/<id>.png. À changer dans l'atelier → Icônes, ou tools/icones_objets.js.", objets: {}, menus: {}, types: {} };
   if (fs.existsSync(FICH)) J = JSON.parse(fs.readFileSync(FICH, 'utf8'));
   const TO = table(OBJETS), TM = table(MENUS), refaire = quoi === 'tout' || quoi === 'table'; const faits = [], devines = [];
-  for (const o of objets) { if (o.type === 'meuble') continue; if (!J.objets[o.id] || (quoi === 'table' && TO[o.id])) { if (!TO[o.id]) devines.push(o.id); J.objets[o.id] = TO[o.id] || icDeviner(o); } }
+  for (const o of objets) { if (o.type === 'meuble' || o.type === 'faune') continue; if (!J.objets[o.id] || (quoi === 'table' && TO[o.id])) { if (!TO[o.id]) devines.push(o.id); J.objets[o.id] = TO[o.id] || icDeviner(o); } }
   for (const m in TM) if (!J.menus[m] || quoi === 'table') J.menus[m] = TM[m];
   for (const t in IC_TYPES) if (!J.types[t] || quoi === 'table') J.types[t] = icLire(IC_TYPES[t]);
   const L = [...Object.entries(J.objets), ...Object.entries(J.menus).map(q => ['ui-' + q[0], q[1]]), ...Object.entries(J.types).map(q => ['type-' + q[0], q[1]])];

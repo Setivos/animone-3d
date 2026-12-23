@@ -86,6 +86,7 @@ static int tacBoutons(BoutonT *b) {
         break;
     case PG_FERME: if (FM.mode == FP_VENTE && s < nl) TB("Tout vendre", PB_Y, SUN); if (s < nl && fermeBouton()) TB(fermeBouton(), PB_A, MINT); break;
     case PG_EVENEMENT: TB("<", PB_LB, GRIS); if (evtBouton()) TB(evtBouton(), PB_A, MINT); TB(">", PB_RB, GRIS); break;
+    case PG_MUSEE: TB("<", PB_LB, GRIS); TB(MUS.moment ? "Tout voir" : "En ce moment", PB_Y, SUN); TB(">", PB_RB, GRIS); break;
     case PG_GRAINES: if (s < nl) TB("Planter", PB_A, MINT); break;
     case PG_CADEAU: if (s < nl) TB("Offrir", PB_A, MINT); break;
     case PG_AVENTURES: TB("Ouvrir", PB_A, MINT); break;
@@ -133,7 +134,7 @@ static void tactileMaj(void) {
     e2Toile();
     if (IN.balaye) switch (MN.page) {          /* balayer : la page, l'Animone, la région, la poche d'après (vers la gauche) ou d'avant */
         case PG_FICHE: case PG_GUIDE: case PG_SAC: if (MN.page != PG_SAC || MN.cible < 0) { if (MN.page == PG_SAC) { if (IN.balaye > 0) IN.rb = 1; else IN.lb = 1; } else if (IN.balaye > 0) IN.droite = 1; else IN.gauche = 1; } break;
-        case PG_DEX: case PG_BADGES: case PG_MAISON: case PG_EVENEMENT: case PG_SUCCES: case PG_TITRES: case PG_SAISON: case PG_CARTE: if (IN.balaye > 0) IN.rb = 1; else IN.lb = 1; break;
+        case PG_DEX: case PG_MUSEE: case PG_BADGES: case PG_MAISON: case PG_EVENEMENT: case PG_SUCCES: case PG_TITRES: case PG_SAISON: case PG_CARTE: if (IN.balaye > 0) IN.rb = 1; else IN.lb = 1; break;
     }
     if (!IN.tap) return;
     BoutonT b[TAC_MAX]; int n = tacBoutons(b); float tx = TXv(IN.tx), ty = TYv(IN.ty);

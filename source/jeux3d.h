@@ -253,7 +253,7 @@ static void jeux3dPlacer(void) {           /* appelé par carteCharger (boutique
 static int evtFoule(void);            /* evenements3d.h */
 static int jeux3dMaj(float dt) {
     PERSO_PRES = jeux3dEnJeu() ? (JX.jeu == JC_COURSE ? 2 : JX.etat == JX_FIN || JX.jeu == JC_CACHE ? 3.4f : 5.5f) : !strcmp(C.id, "place-des-jeux") ? 5.5f : evtFoule() ? 3.8f : PERSO_LOIN;
-    { static int lourd; int n = STATS_IMAGE.triangles; lourd = lourd ? n > 118000 : n > 138000; if (lourd) PERSO_PRES = fminf(PERSO_PRES, 4.2f); }      /* une image chargée, n'importe où (un village en fête) : les personnages passent plus tôt au dessin simple */
+    { static float lourd; int n = STATS_IMAGE.triangles; if (n > 130000) lourd = 4; else if (lourd > 0 && n < 85000) lourd -= dt; if (lourd > 0) PERSO_PRES = fminf(PERSO_PRES, 4.2f); PERSO_FOND = lourd > 0 ? 6 : 12; }      /* une image chargée, n'importe où (un village en fête) : les personnages passent plus tôt au dessin simple (jusqu'à ce qu'elle soit vraiment légère depuis 4 s : sans clignoter) */
     { int du = jeux3dEnJeu() || !strcmp(C.id, "place-des-jeux") || evtFoule(); TOUF_BUDGET = evtFoule() ? 122000 : du ? 132000 : 136000; MIR_BUDGET = du ? 112000 : 132000; }       /* il y a du monde qui bouge : moins de touffes d'herbe et de reflets */
     if (!JX.etat) return 0;
     mjToile(); JX.t += dt; if (JX.msgT > 0) JX.msgT -= dt;

@@ -615,6 +615,21 @@
   "interieur": false
  },
  {
+  "id": "musee",
+  "nom": "Musée du village",
+  "interieur": true
+ },
+ {
+  "id": "musee-aquarium",
+  "nom": "Musée — l'aquarium",
+  "interieur": true
+ },
+ {
+  "id": "musee-serre",
+  "nom": "Musée — la serre des insectes",
+  "interieur": true
+ },
+ {
   "id": "nid-bourg-corail",
   "nom": "Nid de Bourg-Corail",
   "interieur": true

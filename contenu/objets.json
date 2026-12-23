@@ -4400,6 +4400,590 @@
    "prix": 0,
    "description": "Une boîte en forme de cœur, à poser sur une table et à partager.",
    "seul3d": true
+  },
+  {
+   "id": "poisson-goujon",
+   "nom": "Goujon",
+   "type": "faune",
+   "prix": 60,
+   "description": "Petit, curieux et toujours affamé. Le premier ami du pêcheur. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-vairon",
+   "nom": "Vairon",
+   "type": "faune",
+   "prix": 60,
+   "description": "Il se promène en bande, jamais seul. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-gardon",
+   "nom": "Gardon",
+   "type": "faune",
+   "prix": 60,
+   "description": "Ses nageoires rouges le font repérer de loin. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-ablette",
+   "nom": "Ablette",
+   "type": "faune",
+   "prix": 60,
+   "description": "Une petite étincelle d'argent dans l'eau claire. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-carpe",
+   "nom": "Carpe",
+   "type": "faune",
+   "prix": 150,
+   "description": "Tranquille et gourmande, elle fouille la vase toute la journée. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-carpe-koi",
+   "nom": "Carpe koï",
+   "type": "faune",
+   "prix": 1200,
+   "description": "On dit qu'elle porte bonheur à celui qui la regarde passer. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-truite",
+   "nom": "Truite arc-en-ciel",
+   "type": "faune",
+   "prix": 150,
+   "description": "Elle remonte le courant sans jamais se fatiguer. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-saumon",
+   "nom": "Saumon",
+   "type": "faune",
+   "prix": 400,
+   "description": "Il revient toujours là où il est né. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-perche",
+   "nom": "Perche",
+   "type": "faune",
+   "prix": 150,
+   "description": "Elle porte son pyjama rayé toute l'année. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-brochet",
+   "nom": "Brochet",
+   "type": "faune",
+   "prix": 400,
+   "description": "Un grand sourire plein de dents. Il adore faire peur. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-anguille",
+   "nom": "Anguille",
+   "type": "faune",
+   "prix": 400,
+   "description": "Elle glisse des mains comme un savon. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-silure",
+   "nom": "Silure",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Le plus vieux habitant du lac. Ses moustaches ont tout vu. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-rouge",
+   "nom": "Poisson rouge",
+   "type": "faune",
+   "prix": 150,
+   "description": "Il s'est échappé d'une fête foraine, et il ne regrette rien. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-combattant",
+   "nom": "Combattant",
+   "type": "faune",
+   "prix": 400,
+   "description": "Il est tout petit, mais il se prend pour un dragon. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-ecrevisse",
+   "nom": "Écrevisse",
+   "type": "faune",
+   "prix": 150,
+   "description": "Elle marche à reculons pour mieux voir d'où elle vient. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-eperlan",
+   "nom": "Éperlan de glace",
+   "type": "faune",
+   "prix": 150,
+   "description": "Transparent comme un glaçon. Il brille sous la glace. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-poisson-lune",
+   "nom": "Poisson-lune",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Il se laisse flotter au soleil comme une grosse bouée. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-etoile-lac",
+   "nom": "Poisson étoile",
+   "type": "faune",
+   "prix": 4000,
+   "description": "Une nuit, une étoile filante est tombée dans le lac. Depuis, il y nage. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-dore",
+   "nom": "Truite dorée",
+   "type": "faune",
+   "prix": 4000,
+   "description": "Une légende des rivières. Elle ne sort qu'à l'aube, au printemps. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-pluie",
+   "nom": "Poisson parapluie",
+   "type": "faune",
+   "prix": 400,
+   "description": "Il n'aime que la pluie. Le reste du temps, il boude au fond. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-sardine",
+   "nom": "Sardine",
+   "type": "faune",
+   "prix": 60,
+   "description": "Toujours serrée contre ses copines. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-maquereau",
+   "nom": "Maquereau",
+   "type": "faune",
+   "prix": 60,
+   "description": "Il a des vagues dessinées sur le dos. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-daurade",
+   "nom": "Daurade",
+   "type": "faune",
+   "prix": 150,
+   "description": "Un trait d'or entre les yeux : la reine de la baie. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-rouget",
+   "nom": "Rouget",
+   "type": "faune",
+   "prix": 150,
+   "description": "Il rougit dès qu'on le regarde. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-sole",
+   "nom": "Sole",
+   "type": "faune",
+   "prix": 150,
+   "description": "Elle joue à cache-cache dans le sable. Elle gagne toujours. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-raie",
+   "nom": "Raie",
+   "type": "faune",
+   "prix": 400,
+   "description": "Elle vole sous l'eau. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-clown",
+   "nom": "Poisson-clown",
+   "type": "faune",
+   "prix": 150,
+   "description": "Il fait rire toutes les anémones du récif. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-chirurgien",
+   "nom": "Poisson-chirurgien",
+   "type": "faune",
+   "prix": 150,
+   "description": "Il oublie souvent où il a rangé ses affaires. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-fugu",
+   "nom": "Poisson-ballon",
+   "type": "faune",
+   "prix": 400,
+   "description": "Il se gonfle quand il est surpris. Ne le fais pas sursauter ! Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-crabe",
+   "nom": "Crabe",
+   "type": "faune",
+   "prix": 60,
+   "description": "Il marche de travers, mais il va toujours tout droit au but. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-homard",
+   "nom": "Homard bleu",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Un sur deux millions, paraît-il. Garde-le bien ! Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-etoile",
+   "nom": "Étoile de mer",
+   "type": "faune",
+   "prix": 60,
+   "description": "Elle fait des câlins aux rochers. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-meduse",
+   "nom": "Méduse lune",
+   "type": "faune",
+   "prix": 400,
+   "description": "Une petite lampe qui danse dans la nuit. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-hippocampe",
+   "nom": "Hippocampe",
+   "type": "faune",
+   "prix": 400,
+   "description": "Le plus petit cheval du monde. Il galope très lentement. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-requin",
+   "nom": "Requin-bouée",
+   "type": "faune",
+   "prix": 4000,
+   "description": "Il veut seulement jouer. Le dire aux autres est plus difficile. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "poisson-thon",
+   "nom": "Thon",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Une vraie torpille ! Il faut des bras solides. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-citron",
+   "nom": "Papillon citron",
+   "type": "faune",
+   "prix": 60,
+   "description": "Le premier à se réveiller au printemps. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-blanc",
+   "nom": "Papillon blanc",
+   "type": "faune",
+   "prix": 60,
+   "description": "Il cherche des choux, et il en trouve. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-monarque",
+   "nom": "Monarque",
+   "type": "faune",
+   "prix": 400,
+   "description": "Le grand voyageur : il traverse le monde sur ses ailes. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-paon",
+   "nom": "Paon du jour",
+   "type": "faune",
+   "prix": 150,
+   "description": "Quatre grands yeux pour regarder partout à la fois. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-morpho",
+   "nom": "Morpho azur",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Un bout de ciel qui s'est mis à voler. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-cerisier",
+   "nom": "Papillon des cerisiers",
+   "type": "faune",
+   "prix": 400,
+   "description": "On le prend souvent pour un pétale. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-neige",
+   "nom": "Papillon des neiges",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Il ne sort que quand tout est blanc. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-phalene",
+   "nom": "Phalène brune",
+   "type": "faune",
+   "prix": 60,
+   "description": "Elle tourne autour des lampes en faisant des cercles parfaits. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-lune",
+   "nom": "Papillon lune",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Il ne vit que quelques nuits, et ce sont les plus belles. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-sphinx",
+   "nom": "Sphinx violet",
+   "type": "faune",
+   "prix": 400,
+   "description": "Il pose une devinette avant de s'envoler. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-libellule",
+   "nom": "Libellule",
+   "type": "faune",
+   "prix": 60,
+   "description": "Elle fait du sur-place comme un petit hélicoptère. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-libellule-rouge",
+   "nom": "Libellule rouge",
+   "type": "faune",
+   "prix": 150,
+   "description": "Quand elle arrive, l'automne n'est pas loin. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-demoiselle",
+   "nom": "Demoiselle bleue",
+   "type": "faune",
+   "prix": 400,
+   "description": "Fine et élégante. Elle ne sort jamais sans ses bijoux. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-abeille",
+   "nom": "Abeille",
+   "type": "faune",
+   "prix": 60,
+   "description": "Toujours pressée : le miel n'attend pas. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-bourdon",
+   "nom": "Bourdon",
+   "type": "faune",
+   "prix": 150,
+   "description": "Trop gros pour voler, dit-on. Personne ne le lui a répété. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-coccinelle",
+   "nom": "Coccinelle",
+   "type": "faune",
+   "prix": 60,
+   "description": "Fais un vœu avant qu'elle s'envole. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-coccinelle-or",
+   "nom": "Coccinelle dorée",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Deux vœux pour le prix d'un ! Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-scarabee",
+   "nom": "Scarabée vert",
+   "type": "faune",
+   "prix": 150,
+   "description": "Sa carapace change de couleur au soleil. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-rhinoceros",
+   "nom": "Scarabée rhinocéros",
+   "type": "faune",
+   "prix": 400,
+   "description": "Le champion de lutte du sous-bois. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-hercule",
+   "nom": "Scarabée hercule",
+   "type": "faune",
+   "prix": 4000,
+   "description": "Le plus fort du monde : il porte cent fois son poids. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-lucane",
+   "nom": "Lucane",
+   "type": "faune",
+   "prix": 400,
+   "description": "Un petit cerf qui aurait rétréci au lavage. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-lucane-or",
+   "nom": "Lucane doré",
+   "type": "faune",
+   "prix": 4000,
+   "description": "Les collectionneurs en rêvent la nuit. Lui aussi sort la nuit. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-cigale",
+   "nom": "Cigale",
+   "type": "faune",
+   "prix": 150,
+   "description": "Elle chante tout l'été, et personne ne lui a demandé d'arrêter. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-sauterelle",
+   "nom": "Sauterelle",
+   "type": "faune",
+   "prix": 60,
+   "description": "Un saut, deux sauts... et hop, elle est chez le voisin. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-grillon",
+   "nom": "Grillon",
+   "type": "faune",
+   "prix": 60,
+   "description": "Le violoniste du soir. Il joue sans partition. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-criquet",
+   "nom": "Criquet des sables",
+   "type": "faune",
+   "prix": 150,
+   "description": "Il est de la couleur de sa plage préférée. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-luciole",
+   "nom": "Luciole",
+   "type": "faune",
+   "prix": 150,
+   "description": "Une petite lanterne qui sait voler. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-luciole-bleue",
+   "nom": "Luciole bleue",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Elle éclaire le chemin de ceux qui se sont perdus. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-escargot",
+   "nom": "Escargot",
+   "type": "faune",
+   "prix": 60,
+   "description": "Il est toujours chez lui, où qu'il aille. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-escargot-rose",
+   "nom": "Escargot bonbon",
+   "type": "faune",
+   "prix": 400,
+   "description": "Sa coquille sent la fraise. Il ne faut pas la goûter. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-chenille",
+   "nom": "Chenille verte",
+   "type": "faune",
+   "prix": 60,
+   "description": "Elle a un grand projet, mais c'est une surprise. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-chenille-neige",
+   "nom": "Chenille en laine",
+   "type": "faune",
+   "prix": 400,
+   "description": "Elle a tricoté son manteau toute seule. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-araignee",
+   "nom": "Araignée",
+   "type": "faune",
+   "prix": 60,
+   "description": "Elle est très timide, et très douée en dentelle. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-araignee-cristal",
+   "nom": "Araignée de cristal",
+   "type": "faune",
+   "prix": 1200,
+   "description": "Au fond des grottes, sa toile brille comme un lustre. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-mante",
+   "nom": "Mante",
+   "type": "faune",
+   "prix": 150,
+   "description": "Elle est très polie : elle joint toujours les mains. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "insecte-mante-orchidee",
+   "nom": "Mante orchidée",
+   "type": "faune",
+   "prix": 4000,
+   "description": "Une fleur ? Non, regarde mieux. Le musée du village sera ravi de l'accueillir.",
+   "seul3d": true
+  },
+  {
+   "id": "filet-insectes",
+   "nom": "Filet à insectes",
+   "type": "cle",
+   "prix": 0,
+   "description": "Un grand filet tout léger. Approche-toi doucement d'un insecte, puis A !",
+   "seul3d": true
   }
  ]
 }

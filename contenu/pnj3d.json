@@ -51,7 +51,8 @@
   "galerie-pastel:1": "yeux:fins:3a3a4a,cheveux:raie:3a3040,barbe:bouc:3a3040,haut:champion:3a4a7a,bas:pantalon:2a3050,chaussures:chaussures:2b2236,accessoire:papillon:d8604a",
   "maison-de-la-mairesse:1": "yeux:grands:6a3a1a,cheveux:bataille:a8502a,haut:tshirt:ffb878,bas:short:6a8ab0,chaussures:baskets:ffffff,taille:82",
   "tour-du-croquis:1": "peau::e6e4ea,yeux:petits:4a4660,cheveux:bataille:b8b4c4,haut:sweat:cfccd8,bas:pantalon:b4b0c0,chaussures:chaussures:9a96a8,taille:86",
-  "tour-du-croquis:2": "peau::f4e8ec,yeux:malins:4a4660,cheveux:macarons:f0c0cc,haut:robe-volants:f6d4dc,bas:collants:ffffff,chaussures:babies:8fb0d8,chapeau:bandeau:8fb0d8,taille:90"
+  "tour-du-croquis:2": "peau::f4e8ec,yeux:malins:4a4660,cheveux:macarons:f0c0cc,haut:robe-volants:f6d4dc,bas:collants:ffffff,chaussures:babies:8fb0d8,chapeau:bandeau:8fb0d8,taille:90",
+  "musee:10": "peau::ffdcc4,cheveux:courts:d8d2cc,haut:veste:6aa39a,bas:pantalon:5a5a72,chaussures:chaussures:8d5b36,accessoire:papillon:ff9f6a,barbe:moustache:"
  },
  "noms": {}
 }

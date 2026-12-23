@@ -190,8 +190,8 @@ static int persosEcrire(const char *dossier) {
     for (int i = 0; i < nm + na; i++) {
         char id[32]; if (i < nm) snprintf(id, sizeof id, "%s", apModele(i, "id")); else snprintf(id, sizeof id, "essai%d", i - nm);
         Look l; lookLire(&l, i < nm ? apModele(i, "look") : ou[i - nm]); PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m);
-        SDL_Log("%s : %d triangles (de loin : %d)", id, m.c.n / 3, m.loin.n / 3);
-        if (getenv("T_LOIN")) { Mesh t = m.c; m.c = m.loin; m.loin = t; }
+        SDL_Log("%s : %d triangles (de loin : %d, au fond : %d)", id, m.c.n / 3, m.loin.n / 3, m.fond.n / 3);
+        if (getenv("T_LOIN")) { Mesh t = m.c, *q = atoi(getenv("T_LOIN")) > 1 ? &m.fond : &m.loin; m.c = *q; *q = t; }
         for (int k = 0; k < (getenv("T_POSES") ? atoi(getenv("T_POSES")) : 5) && k < 5; k++) {
             glViewport(0, 0, T_P, T_P); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             V3 oeil = v3(0, 1.18f, 3.4f), cible = v3(0, .76f, 0);
@@ -281,7 +281,7 @@ static int menusEcrire(const char *dossier) {
     { cJSON *o; int k = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *t = jstr(o, "type", ""); if (k++ % (!strcmp(t, "meuble") ? 9 : 2) == 0) sacAjouter(jstr(o, "id", ""), 1 + k * 7 % 23); } }
     plantesCharger(); if (getenv("ANIMONE3D_DOIGT")) { TACTILE = 1; UI_GRAND = 1; }
     for (int i = 0; i < NCITEM; i++) if (i % 3) { if (!collConnu(CITEM[i].id)) snprintf(P.collec[P.ncollec++], sizeof P.collec[0], "%s", CITEM[i].id); }
-    static const char *PAGES[] = {"menu", "menu-village", "menu-collection", "menu-systeme", "equipe", "fiche", "sac", "sac-soins", "sac-maison", "sac-tresors", "sac-qui", "boutique", "boutique-meubles", "cuisine", "etabli", "marmite", "collections", "commandes", "evenement", "evenement-echoppe", "ferme-tableau", "ferme-animaux", "ferme-arbres", "ferme-concours", "ferme-vente", "animopedia", "options", "badges", "carnet", "reserve", "graines", "competences", "aventures", "saison", "maison-travaux", "maison-ensembles", "maison-note", "missions", "apparence", "recu", "combat-menu", "combat-sac", "combat-equipe"};
+    static const char *PAGES[] = {"menu", "menu-village", "menu-collection", "menu-systeme", "equipe", "fiche", "sac", "sac-soins", "sac-maison", "sac-tresors", "sac-qui", "boutique", "boutique-meubles", "cuisine", "etabli", "marmite", "collections", "nature", "nature-insectes", "commandes", "evenement", "evenement-echoppe", "ferme-tableau", "ferme-animaux", "ferme-arbres", "ferme-concours", "ferme-vente", "animopedia", "options", "badges", "carnet", "reserve", "graines", "competences", "aventures", "saison", "maison-travaux", "maison-ensembles", "maison-note", "missions", "apparence", "recu", "combat-menu", "combat-sac", "combat-equipe"};
     for (size_t p = 0; p < sizeof PAGES / sizeof PAGES[0]; p++) {
         char c[60]; snprintf(c, sizeof c, ";%s;", PAGES[p]); if (strlen(voir) > 2 && !strstr(voir, c)) continue;
         const char *q = PAGES[p]; pageOuvrir(PG_AUCUNE); MIS.ouvert = 0; H.carnet = 0; MX.on = 0; ETAT = E_MONDE; static Habitant marchand; memset(&marchand, 0, sizeof marchand); snprintf(marchand.nom, sizeof marchand.nom, "Capucine");
@@ -294,6 +294,7 @@ static int menusEcrire(const char *dossier) {
             for (int k = 0; k < 9; k++) snprintf(marchand.vend[marchand.nvend++], sizeof marchand.vend[0], "%s", V[q[8] != 0][k]); MN.marchand = &marchand; pageOuvrir(PG_BOUTIQUE); MN.sel = 1; }
         else if (P_EST("cuisine") || P_EST("etabli") || P_EST("marmite")) { V.lieu = q[0] == 'e'; carnetRecettesOuvrir(V.lieu); V.carnet = 0; MN.sel = 2; if (q[0] == 'm') { MX.on = 1; MX.nl = 0; for (int k = 0; k < P.nsac && MX.nl < 12; k++) if (!strcmp(jstr(objetDe(P.sac[k].id), "type", ""), "ingredient")) snprintf(MX.l[MX.nl++], sizeof MX.l[0], "%s", P.sac[k].id); MX.n = 0; for (int k = 0; k < 2; k++) snprintf(MX.ing[MX.n++], sizeof MX.ing[0], "%s", MX.l[k]); } }
         else if (P_EST("collections")) { pageOuvrir(PG_COLLEC); MN.sel = 1; }
+        else if (!strncmp(q, "nature", 6)) { fauneCharger(); for (int i = 0; i < NFAU; i++) if (i % 3) { int k = faunePart(FAU[i].id, 1); P.faune[k].n = 1 + i % 4; P.faune[k].best = FAU[i].tmax; P.faune[k].don = i % 2; } museeOuvrir(q[6] != 0); MN.sel = 1; }
         else if (P_EST("commandes")) commandesOuvrir();
         else if (P_EST("evenement") || P_EST("evenement-echoppe")) { EV.force = 1; evtChoisir(); if (evtOn()) { P.evt.n = 40; sacAjouter(evtMonnaie(), 60); evtPageOuvrir(); if (P_EST("evenement-echoppe")) EV.onglet = 2; } }
         else if (!strncmp(q, "ferme-", 6)) { fermeCharger(); for (int k = 0; k < FE.narbre; k++) sacAjouter(FE.arbre[k].plant, 1); sacAjouter("radis", 4); sacAjouter("aubergine", 3); sacAjouter("legume-dore", 1);

@@ -43,7 +43,7 @@ static Col pageCoul(void) {
     int c = 4;
     switch (MN.page) {
     case PG_EQUIPE: case PG_FICHE: case PG_RESERVE: case PG_EVENEMENT: c = 0; break; case PG_SAC: case PG_BOUTIQUE: case PG_MARCHE: case PG_SAISON: case PG_MAISON: c = 1; break;
-    case PG_DEX: case PG_APERCU: case PG_COLLEC: c = 2; break; case PG_ATELIER: case PG_GRAINES: case PG_FERME: case PG_COMMANDES: case PG_BADGES: c = 3; break;
+    case PG_DEX: case PG_APERCU: case PG_COLLEC: case PG_MUSEE: c = 2; break; case PG_ATELIER: case PG_GRAINES: case PG_FERME: case PG_COMMANDES: case PG_BADGES: c = 3; break;
     case PG_APPARENCE: case PG_TENUES: case PG_CADEAU: c = 6; break; case PG_OPTIONS: case PG_TOUCHES: case PG_NAS: case PG_GUIDE: c = 5; break; }
     return THEME.menu[c];
 }
@@ -86,7 +86,7 @@ static void ligneListe(int k, int sel, const char *g, const char *d) {
 static const char *objetGenre(const char *id) {
     const char *t = jstr(objetDe(id), "type", !strcmp(id, "bulle") ? "capture" : "");
     static const char *G[][2] = {{"soin", "Soin"}, {"rappel", "Soin"}, {"friandise", "Friandise"}, {"bonbon", "Bonbon"}, {"capture", "Bulle"}, {"graine", "Graine"}, {"ingredient", "Ingrédient"},
-        {"plat", "Plat cuisiné"}, {"meuble", "Meuble"}, {"collection", "Trésor de collection"}, {"tenu", "Objet à tenir"}, {"evolution", "Évolution"}, {"repousse", "Répulsif"}};
+        {"plat", "Plat cuisiné"}, {"meuble", "Meuble"}, {"collection", "Trésor de collection"}, {"faune", "Petite faune"}, {"tenu", "Objet à tenir"}, {"evolution", "Évolution"}, {"repousse", "Répulsif"}};
     for (size_t i = 0; i < sizeof G / sizeof G[0]; i++) if (!strcmp(G[i][0], t)) return G[i][1];
     return "Objet";
 }
@@ -246,7 +246,7 @@ static int menuIco(int m) {
     switch (m) { case MN_EQUIPE: return UI_EQUIPE; case MN_SAC: return UI_SAC; case MN_DEX: return UI_PEDIA; case MN_CARNET: return UI_CARNET;
     case MN_CARTE: return UI_CARTE; case MN_MONTURE: return UI_MONTURE; case MN_QUIJOUE: return UI_JOUEURS; case MN_SAUVER: return UI_SAUVER;
     case MN_OPTIONS: return UI_OPTIONS; case MN_DECORER: return UI_DECORER; case MN_ALBUM: return UI_ALBUM; case MN_SUCCES: return UI_SUCCES;
-    case MN_BADGES: return UI_BADGES; case MN_COLLEC: return UI_COLLECTIONS; case MN_COMPET: return UI_COMPETENCES; case MN_RECETTES: return UI_RECETTES; case MN_CARTES: return UI_CARTES; case MN_EVENEMENT: return UI_EVENEMENT;
+    case MN_BADGES: return UI_BADGES; case MN_COLLEC: return UI_COLLECTIONS; case MN_COMPET: return UI_COMPETENCES; case MN_RECETTES: return UI_RECETTES; case MN_NATURE: return UI_NATURE; case MN_CARTES: return UI_CARTES; case MN_EVENEMENT: return UI_EVENEMENT;
     case MN_VIVANT: return UI_AVENTURES; case MN_DUO: return UI_DUO; case MN_APPARENCE: return UI_APPARENCE; case MN_PLUS: return UI_PLUS; default: return UI_QUETE; }
 }
 static Col menuCoul(int m) {
@@ -254,7 +254,7 @@ static Col menuCoul(int m) {
     switch (m) { case MN_EQUIPE: c = 0; break; case MN_SAC: c = 1; break; case MN_DEX: c = 2; break; case MN_CARNET: c = 3; break; case MN_CARTE: c = 4; break;
     case MN_MONTURE: c = 5; break; case MN_QUIJOUE: c = 4; break; case MN_SAUVER: c = 5; break; case MN_OPTIONS: c = 6; break; case MN_DECORER: c = 3; break;
     case MN_ALBUM: c = 2; break; case MN_SUCCES: c = 1; break; case MN_BADGES: c = 6; break; case MN_COLLEC: c = 2; break; case MN_COMPET: c = 3; break; case MN_RECETTES: c = 6; break;
-    case MN_EVENEMENT: c = 0; break; case MN_CARTES: c = 1; break; case MN_VIVANT: c = 5; break; case MN_DUO: c = 2; break; case MN_APPARENCE: c = 4; break; }
+    case MN_NATURE: c = 5; break; case MN_EVENEMENT: c = 0; break; case MN_CARTES: c = 1; break; case MN_VIVANT: c = 5; break; case MN_DUO: c = 2; break; case MN_APPARENCE: c = 4; break; }
     return THEME.menu[c & 7];
 }
 static void menuPrincipalMaj(void) {
@@ -549,7 +549,7 @@ static int sacCatDe(int ligne) {
     if (!strcmp(t, "capture")) return 2;
     if (!strcmp(t, "graine") || !strcmp(t, "ingredient") || !strcmp(t, "plat")) return 4;
     if (!strcmp(t, "meuble")) return 5;
-    if (!strcmp(t, "collection")) return 6;
+    if (!strcmp(t, "collection") || !strcmp(t, "faune")) return 6;
     return 3;
 }
 static Col sacCoul(int c) { static const int K[SAC_NCAT] = {7, 2, 4, 5, 0, 3, 1}; return THEME.menu[K[c]]; }
