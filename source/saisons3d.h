@@ -110,17 +110,6 @@ static V3 saisonSol(char c, V3 col) {
     float k = !SD.sol || !c ? 0 : strchr(SOL_HERBE, c) ? SD.s.force : strchr(SOL_CHEMIN, c) ? SD.s.chemins : 0;
     return k > 0 ? vlerp(col, SD.s.c, k) : col;
 }
-/* la texture du sol de saison (la neige) sur ce qui est à plat, jointures comprises ; ct : seulement le terrain */
-static void saisonSolTexture(Constr *ct) {
-    if (!SD.sol || !SD.s.tex[0] || SD.s.force < .5f) return;
-    float t = (float)texTuile(SD.s.tex), rep = (float)jnum(SD.sol, "rep", .5); if (t < 0) return;
-    for (int i = 0; i + 2 < ct->n; i += 3) {
-        float *v = ct->v + (size_t)i * VF; if (v[4] < .99f) continue;
-        int x = (int)floorf((v[0] + v[VF] + v[2 * VF]) / 3), y = (int)floorf((v[2] + v[VF + 2] + v[2 * VF + 2]) / 3);
-        if (x < 0 || y < 0 || x >= C.L || y >= C.H || !strchr(SOL_HERBE, C.sol[y][x])) continue;
-        for (int k = 0; k < 3; k++) { float *d = v + k * VF; d[10] = d[0] * rep; d[11] = d[2] * rep; d[12] = t; }
-    }
-}
 
 /* ---- la neige et les feuillages : les triangles ajoutés depuis n0 ---- */
 static float *sdV(Constr *c, int i) { return c->v + (size_t)i * VF; }

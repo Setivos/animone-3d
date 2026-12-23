@@ -61,21 +61,6 @@ static float natureVentForce(void) {
     return natureDehors() ? k * natN("vent", "force", 1) * C.vent : .15f;
 }
 
-/* ---------------------------------------------------------------- les sols : une texture douce, teintée par la couleur du sol */
-static float natureSolTexture(char s, float *rep) {
-    cJSON *o; *rep = .5f;
-    if (!C.interieur) cJSON_ArrayForEach(o, natJ("sols")) if (strchr(jstr(o, "sols", ""), s)) { *rep = (float)jnum(o, "rep", .5); return (float)texTuile(o->string); }
-    return -1;
-}
-/* un carré du sol (a, b, d, e : les coins, u et v en mètres) */
-static void natureSolCarre(Constr *c, float x, float y, float h, V3 col, char s) {
-    float r, t = natureSolTexture(s, &r); V3 n = v3(0, 1, 0);
-    float X[6] = {x, x + 1, x + 1, x, x + 1, x}, Z[6] = {y + 1, y + 1, y, y + 1, y, y};
-    /* la texture couvre 1 / rep mètres : u, v restent petits (précision des mobiles) */
-    float pas = 1 / fmaxf(r, .05f), u0 = fmodf(x, pas) * r, w0 = fmodf(y, pas) * r;
-    for (int i = 0; i < 6; i++) cPointT(c, v3(X[i], h, Z[i]), n, col, 0, u0 + (X[i] - x) * r, w0 + (Z[i] - y) * r, t);
-}
-
 /* ---------------------------------------------------------------- les touffes d'herbe des pelouses (dessinées à part : on peut les enlever) */
 static void natureTouffes(Constr *c, int x, int y, const char *type, V3 col) {
     cJSON *h = natJ("herbe"); if (C.interieur || cJSON_IsFalse(cJSON_GetObjectItem(h, "actif")) || !h) return;
@@ -89,10 +74,11 @@ static void natureTouffes(Constr *c, int x, int y, const char *type, V3 col) {
         if (hachef(x, y, 200 + k) > dens * (.35f + plaque)) continue;
         float px = x + .5f + (hachef(x, y, 210 + k) - .5f) * .8f, pz = y + .5f + (hachef(x, y, 220 + k) - .5f) * .8f, a = hachef(x, y, 230 + k) * PI, e = .7f + hachef(x, y, 240 + k) * .5f, sol = hauteurNiv(C.niv[y][x]) - .01f;
         for (int q = 0; q < 2; q++) {
-            float ca = cosf(a + q * PI / 2) * L * e / 2, sa = sinf(a + q * PI / 2) * L * e / 2, hh = H * e; V3 n = v3(0, 1, 0), bas = vmul(col, 1.02f), haut = vmul(col, 1.16f);
+            float ca = cosf(a + q * PI / 2) * L * e / 2, sa = sinf(a + q * PI / 2) * L * e / 2, hh = H * e, pq = (q ? .5f : -.5f) * hh, ix = -sinf(a + q * PI / 2) * pq, iz = cosf(a + q * PI / 2) * pq;      /* penchée : vue de haut, une touffe et pas une croix */
+            V3 n = v3(0, 1, 0), bas = vmul(col, 1.02f), haut = vmul(col, 1.16f);
             int n0 = c->n;
-            cPointT(c, v3(px - ca, sol, pz - sa), n, bas, 0, .004f, .996f, t); cPointT(c, v3(px + ca, sol, pz + sa), n, bas, 0, .996f, .996f, t); cPointT(c, v3(px + ca, sol + hh, pz + sa), n, haut, 0, .996f, .004f, t);
-            cPointT(c, v3(px - ca, sol, pz - sa), n, bas, 0, .004f, .996f, t); cPointT(c, v3(px + ca, sol + hh, pz + sa), n, haut, 0, .996f, .004f, t); cPointT(c, v3(px - ca, sol + hh, pz - sa), n, haut, 0, .004f, .004f, t);
+            cPointT(c, v3(px - ca, sol, pz - sa), n, bas, 0, .004f, .996f, t); cPointT(c, v3(px + ca, sol, pz + sa), n, bas, 0, .996f, .996f, t); cPointT(c, v3(px + ca + ix, sol + hh, pz + sa + iz), n, haut, 0, .996f, .004f, t);
+            cPointT(c, v3(px - ca, sol, pz - sa), n, bas, 0, .004f, .996f, t); cPointT(c, v3(px + ca + ix, sol + hh, pz + sa + iz), n, haut, 0, .996f, .004f, t); cPointT(c, v3(px - ca + ix, sol + hh, pz - sa + iz), n, haut, 0, .004f, .004f, t);
             natureSommet(c->v + (size_t)(n0 + 2) * VF, .8f); natureSommet(c->v + (size_t)(n0 + 4) * VF, .8f); natureSommet(c->v + (size_t)(n0 + 5) * VF, .8f);
         }
     }

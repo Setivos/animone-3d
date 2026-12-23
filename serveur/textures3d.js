@@ -1,5 +1,5 @@
 // Les textures des modèles (page d'admin → Modèles 3D → Textures, demande de steve) : contenu/textures/<nom>.png.
-// On en importe (une image réduite à 128 x 128 au plus), on en crée, on les peint au pixel (crayon, pot de peinture, pipette,
+// On en importe (une image réduite à 128 x 128 au plus ; 256 x 256 pour les sols « terrain-… »), on en crée, on les peint au pixel (crayon, pot de peinture, pipette,
 // gomme, peinture « en boucle » pour qu'elles se répètent sans couture), avec l'aperçu répété et sur un cube.
 // Une forme (Animone, meuble, décor, personnage) prend une texture par « texture » et « rep » (répétitions par mètre) :
 // texChamp / texBrancher ajoutent ce choix aux fiches des formes. Le jeu les range dans un atlas (source/textures.h).
@@ -48,7 +48,7 @@ async function textureOuvrir(nom, force) {
   if (!force && TXP.change && !confirm('Les changements de ' + TXP.sel + ' ne sont pas enregistrés. Les oublier ?')) return;
   const t = TXP.liste.find(x => x.nom === nom); if (!t) return;
   const im = await chargerImage('/textures/' + encodeURIComponent(nom) + '.png?v=' + t.date);
-  const l = Math.min(128, im.width), h = Math.min(128, im.height);
+  const l = Math.min(256, im.width), h = Math.min(256, im.height);
   TXP.sel = nom; TXP.l = l; TXP.h = h; TXP.px = new Uint8ClampedArray(imagePixels(im, l, h)); TXP.hist = []; TXP.futur = []; TXP.change = false;
   texListeDessiner(); texInfo(); texDessiner(); texPalette();
 }
@@ -147,7 +147,7 @@ async function texEnregistrer() {
 function texNomPropre(n) { return (n || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
 async function texImporter(fichier, nom) {
   const im = await chargerImage(URL.createObjectURL(fichier));
-  let t = 128; while (t > 16 && t / 2 >= Math.max(im.width, im.height)) t /= 2;      // 16, 32, 64 ou 128 (carrée)
+  let t = (nom || '').startsWith('terrain-') ? 256 : 128; while (t > 16 && t / 2 >= Math.max(im.width, im.height)) t /= 2;      // 16, 32, 64 ou 128 (carrée) ; 256 pour un sol extérieur (terrain-…)
   TXP.px = new Uint8ClampedArray(imagePixels(im, t, t)); TXP.l = TXP.h = t;
   return nom;
 }
@@ -170,7 +170,7 @@ function texBoutons() {
     const nom = texNomPropre($('tx-n-nom').value); if (!nom) { toast('Donne un nom à la texture (lettres sans accent, chiffres, tirets).'); return; }
     if (TXP.liste.some(t => t.nom === nom)) { toast('Cette texture existe déjà.'); return; }
     const dep = $('tx-n-depuis').value;
-    if (dep) { const im = await chargerImage('/textures/' + encodeURIComponent(dep) + '.png?' + Date.now()); TXP.l = Math.min(128, im.width); TXP.h = Math.min(128, im.height); TXP.px = new Uint8ClampedArray(imagePixels(im, TXP.l, TXP.h)); }
+    if (dep) { const im = await chargerImage('/textures/' + encodeURIComponent(dep) + '.png?' + Date.now()); TXP.l = Math.min(256, im.width); TXP.h = Math.min(256, im.height); TXP.px = new Uint8ClampedArray(imagePixels(im, TXP.l, TXP.h)); }
     else { const t = +$('tx-n-taille').value, c = rgbHex($('tx-n-coul').value); TXP.l = TXP.h = t; TXP.px = new Uint8ClampedArray(t * t * 4);
       for (let i = 0; i < TXP.px.length; i += 4) { TXP.px[i] = c[0]; TXP.px[i + 1] = c[1]; TXP.px[i + 2] = c[2]; TXP.px[i + 3] = 255; } }
     TXP.sel = nom; TXP.hist = []; TXP.futur = []; await texEnregistrer(); $('tx-n-nom').value = ''; texPalette(); texFini();
@@ -178,9 +178,9 @@ function texBoutons() {
   $('tx-importer').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const nom = texNomPropre(prompt('Nom de la nouvelle texture (lettres sans accent, chiffres, tirets) :', texNomPropre(f.name.replace(/\.[^.]*$/, ''))));
     if (!nom) return; if (TXP.liste.some(t => t.nom === nom) && !confirm(nom + ' existe déjà : la remplacer ?')) return;
-    agir($('tx-creer'), async () => { await texImporter(f); TXP.sel = nom; TXP.hist = []; TXP.futur = []; await texEnregistrer(); texPalette(); texFini(); }); };
+    agir($('tx-creer'), async () => { await texImporter(f, nom); TXP.sel = nom; TXP.hist = []; TXP.futur = []; await texEnregistrer(); texPalette(); texFini(); }); };
   $('tx-remplacer').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f || !TXP.sel) return;
-    texMemo(); texImporter(f).then(() => { TXP.change = true; texFini(); texPalette(); }).catch(x => toast(x.message)); };
+    texMemo(); texImporter(f, TXP.sel).then(() => { TXP.change = true; texFini(); texPalette(); }).catch(x => toast(x.message)); };
   $('tx-remettre').onclick = () => { if (!TXP.sel || !confirm('Remettre ' + TXP.sel + ' comme dans la Release ?')) return;
     agir($('tx-remettre'), async () => { await api('restaurer', {chemin: 'textures/' + TXP.sel + '.png'}); await texListeCharger(); TEX3D.recharger(TXP.sel); await textureOuvrir(TXP.sel, true); toast('Remise comme dans la Release.'); }); };
   $('tx-supprimer').onclick = () => { const t = TXP.liste.find(x => x.nom === TXP.sel); if (!t) return;

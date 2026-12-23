@@ -45,10 +45,11 @@ const SAI_SOL = (P, s, col) => P ? SAI.sol(P, s, col) : col;
 let FORMES3D = null;     // {decors: nom -> fiche, meubles: sorte -> fiche} (lus une fois sur le NAS)
 async function formes3dCharger() {
   if (FORMES3D) return FORMES3D;
-  const F = {decors: {}, meubles: {}, interieurs: {}};
+  const F = {decors: {}, meubles: {}, interieurs: {}, sols: {}};
   try { for (const d of (await api('atelier/lire', {chemin: 'decors3d.json'})).donnees.decors || []) F.decors[d.nom] = d; } catch (e) {}
   try { for (const m of (await api('atelier/lire', {chemin: 'meubles3d.json'})).donnees.meubles || []) F.meubles[m.sorte] = m; } catch (e) {}
   try { F.interieurs = (await api('atelier/lire', {chemin: 'interieurs3d.json'})).donnees; } catch (e) {}
+  try { F.sols = (await api('atelier/lire', {chemin: 'sols3d.json'})).donnees; } catch (e) {}
   return FORMES3D = F;
 }
 
@@ -99,9 +100,6 @@ function carte3d(zone, o) {
     [a, b, c].forEach((p, i) => S.push(p[0], p[1], p[2], n[0], n[1], n[2], col[0], col[1], col[2], caseId[0], caseId[1], caseId[2], uv ? uv[2 * i] : 0, uv ? uv[2 * i + 1] : 0, uv && tex >= 0 ? tex : -1));
   }
   const quad = (a, b, c, d, col) => { tri(a, b, c, col); tri(a, c, d, col); };
-  // à plat, tourné vers le haut quel que soit l'ordre des sommets (triHaut / quadHaut de carte.h)
-  const triHaut = (a, b, c, col) => { const u = [b[0] - a[0], b[2] - a[2]], w = [c[0] - a[0], c[2] - a[2]]; if (u[1] * w[0] - u[0] * w[1] < 0) tri(a, c, b, col); else tri(a, b, c, col); };
-  const quadHaut = (a, b, c, d, col) => { triHaut(a, b, c, col); triHaut(a, c, d, col); };
   // des formes simples (fiche de decors3d.json / meubles3d.json, ou une liste) posées avec la matrice m ; clair : la forme choisie
   function formes(liste, m, clair, liens) {
     const cle = liste.__cle && liste.__cle + (liens === undefined ? '' : '|' + liens);
@@ -115,46 +113,16 @@ function carte3d(zone, o) {
 
   function construire() {
     const c = o.carte(), L = +c.largeur, H = +c.hauteur, F = FORMES3D || {decors: {}, meubles: {}}, ch = o.choix();
-    // les jointures entre les sols : l'herbe déborde sur les chemins (solJointures de carte.h, sans les brins d'herbe)
-    const solPrio = s => '.,fhoMOkn'.includes(s) ? 3 : '=:tdzrTeGaS#P'.includes(s) ? 1 : 0;
-    const pousse = (x, y, nx, ny) => nx >= 0 && ny >= 0 && nx < L && ny < H && niv(nx, ny) === niv(x, y) && solPrio(sol(x, y)) >= 1 && solPrio(sol(nx, ny)) === 3 && solPrio(sol(x, y)) < 3;
     // le décor de la saison choisie (saisons3d.h ; saisons.js) : P = ses morceaux, ou null
     const sa = o.saison && o.saison(), P = sa && typeof SAI !== 'undefined' ? SAI.pieces(sa.liste || [], c, sa.voulu) : null, solRGB = s => SAI_SOL(P, s, hexRGB(o.sol(s)));
     const accrocher = (l, p) => formes(l, trans(p), false);
-    const couleurIci = (x, y) => { let k = varier(solRGB(sol(x, y)), x, y, .08); if ((x + y) & 1) k = k.map(v => v * .97); return k; };
-    function jointures(x, y) {
-      const p = solPrio(sol(x, y)); if (!p || p === 3) return;
-      const hh = hauteurNiv(niv(x, y)), ici = couleurIci(x, y), N = 6;
-      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy], k) => {
-        const nx = x + dx, ny = y + dy; if (!pousse(x, y, nx, ny)) return;
-        const herbe = couleurIci(nx, ny), fondu = herbe.map((v, i) => v * .45 + ici[i] * .55);
-        const ox = dx > 0 ? x + 1 : x, oz = dy > 0 ? y + 1 : y, tx = dy ? 1 : 0, tz = dx ? 1 : 0, ix = -dx, iz = -dy;
-        const bord = [], dent = [], fond = [];
-        for (let i = 0; i <= N; i++) {
-          const u = i / N, gx = Math.floor((ox + tx * u) * N + .5), gz = Math.floor((oz + tz * u) * N + .5);
-          const r1 = hachef(gx + k * 977, gz, 81), r2 = hachef(gx, gz + k * 613, 82);
-          const p1 = (i === 0 || i === N ? .05 : .07 + r1 * .16) + .04, p2 = p1 + .1 + r2 * .12;
-          const bx = ox + tx * u - ix * .04, bz = oz + tz * u - iz * .04;
-          bord.push([bx, hh + .012, bz]); dent.push([bx + ix * p1, hh + .012, bz + iz * p1]); fond.push([bx + ix * p2, hh + .006, bz + iz * p2]);
-        }
-        for (let i = 0; i < N; i++) {
-          quadHaut(bord[i], bord[i + 1], dent[i + 1], dent[i], herbe);
-          quadHaut([dent[i][0], hh + .006, dent[i][2]], [dent[i + 1][0], hh + .006, dent[i + 1][2]], fond[i + 1], fond[i], fondu);
-        }
-      });
-      for (let k = 0; k < 4; k++) {        // les coins : un voisin en diagonale qui pousse, sans voisin des deux côtés
-        const sx = k & 1 ? 1 : -1, sy = k & 2 ? 1 : -1;
-        if (!pousse(x, y, x + sx, y + sy) || pousse(x, y, x + sx, y) || pousse(x, y, x, y + sy)) continue;
-        const herbe = couleurIci(x + sx, y + sy), cx = sx > 0 ? x + 1 : x, cz = sy > 0 ? y + 1 : y, r = .14 + hachef(x, y, 85 + k) * .08, h2 = hh + .012;
-        const O = [cx, h2, cz], A = [cx - sx * r, h2, cz], B = [cx, h2, cz - sy * r], M = [cx - sx * r * .55, h2, cz - sy * r * .55];
-        triHaut(O, A, M, herbe); triHaut(O, M, B, herbe);
-      }
-    }
     const sel = ch && c[ch.l] ? c[ch.l][ch.i] : null;
     S = [];
     const sol = (x, y) => (c.sol[y] || '')[x] || '.';
     const niv = (x, y) => EAUX.includes(sol(x, y)) ? 0 : parseInt((c.hauteurs[y] || '')[x] || '1') || 0;
     const h = (x, y) => (x < 0 || y < 0 || x >= L || y >= H) ? -1.6 : hauteurNiv(niv(x, y));
+    // les sols extérieurs en textures, leurs jointures et leurs talus (sols.js, comme source/sols.h)
+    const SO = c.interieur ? null : SOLS3D.dessin({c, L, H, sol, niv, h, P, cj: F.sols || {}, coul: s => hexRGB(o.sol(s)), point: (p, n, col, u, v, tex) => S.push(p[0], p[1], p[2], n[0], n[1], n[2], col[0], col[1], col[2], caseId[0], caseId[1], caseId[2], u, v, tex)});
     const terre = hexRGB('#8a5a34');
     // le terrain
     for (let y = 0; y < H; y++) for (let x = 0; x < L; x++) {
@@ -167,10 +135,12 @@ function carte3d(zone, o) {
       const fs3 = c.interieur && ((F.interieurs.tapis || {})[SOLS_INT[s]] || (F.interieurs.sols || {})[SOLS_INT[s]]);
       if (fs3 && fs3.texture) { const tx = TEX3D.tuile(fs3.texture), q = fs3.rep || 1, X = x * q, Y = y * q, X1 = (x + 1) * q, Y1 = (y + 1) * q; if (fs3.couleur) col = hexRGB(fs3.couleur);
         tri([x, ht, y + 1], [x + 1, ht, y + 1], [x + 1, ht, y], col, [X, Y1, X1, Y1, X1, Y], tx); tri([x, ht, y + 1], [x + 1, ht, y], [x, ht, y], col, [X, Y1, X1, Y, X, Y], tx); }
+      else if (SO && !eau) SO.carre(x, y, hh, s);
       else quad([x, ht, y + 1], [x + 1, ht, y + 1], [x + 1, ht, y], [x, ht, y], col);
       const herbe = solRGB(s).map(v => v * .85);
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const nh = h(x + dx, y + dy); if (nh >= hh) continue;
+        if (SO) { SO.talus(x, y, dx === 1 ? 0 : dx === -1 ? 1 : dy === 1 ? 2 : 3, hh, nh); continue; }
         let a, b;
         if (dx === 1) { a = [x + 1, y + 1]; b = [x + 1, y]; } else if (dx === -1) { a = [x, y]; b = [x, y + 1]; }
         else if (dy === 1) { a = [x, y + 1]; b = [x + 1, y + 1]; } else { a = [x + 1, y]; b = [x, y]; }
@@ -178,7 +148,7 @@ function carte3d(zone, o) {
         quad([a[0], nh, a[1]], [b[0], nh, b[1]], [b[0], lev, b[1]], [a[0], lev, a[1]], st);
         if (lev < hh && !eau) quad([a[0], lev, a[1]], [b[0], lev, b[1]], [b[0], hh, b[1]], [a[0], hh, a[1]], herbe);
       }
-      if (!c.interieur) jointures(x, y);
+      if (SO) SO.jointures(x, y);
     }
     const lampes = [];
     // les décors (et les meubles d'un intérieur)
@@ -433,7 +403,7 @@ function carte3d(zone, o) {
   cv.addEventListener('wheel', e => { e.preventDefault(); V.dist = Math.max(3, Math.min(160, V.dist * (e.deltaY > 0 ? 1.1 : 0.9))); V.pickSale = true; demander(); }, {passive: false});
   cv.oncontextmenu = e => e.preventDefault();
   new ResizeObserver(demander).observe(boite);
-  TEX3D.abonnes = TEX3D.abonnes.filter(f => !f.carte3d); demander.carte3d = true; TEX3D.abonnes.push(demander);      // une texture arrive : redessiner
+  TEX3D.abonnes = TEX3D.abonnes.filter(f => !f.carte3d); { const f = () => { if (V.verSols !== SOLS3D.ver()) { V.verSols = SOLS3D.ver(); V.sale = true; } demander(); }; f.carte3d = true; TEX3D.abonnes.push(f); }      // une texture arrive : redessiner (une image de sol : sa couleur moyenne compte aussi)
   return {cv, boite, V, caseSous, survol, hauteurNiv, recentrer, camGlisser,
     invalider: () => { V.sale = true; demander(); }, dessiner: demander,
     tourner: a => { V.yaw += a; V.pickSale = true; demander(); }};

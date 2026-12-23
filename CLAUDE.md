@@ -88,7 +88,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `decorNom`) ; export `ANIMONE3D_DECORS_EXPORT` (hook `CREC` de rendu.h qui note cBoite/cTronc/cSphere) ; `/api/admin/decors|decor|
   decor_ecrire|decor_nouveau|decor_supprimer|decor_remettre`. `aligner` (barrière : tournée selon ses voisins, `estDecor`), `surleau`. Variantes `<nom>@lucioles` / `<nom>@foret` (`decorJSONIci`), bâtiments (`maison`, `batiment` : `estBatiment`), forme `prisme` (`cPrisme`) ; `decorEssai` dessine un nom comme sur une carte (export, étape 63). Même page que les meubles (`MB.genre`).
 - Décors, sol et maisons (steve, 2026-12-21) : `"relier"` d'un décor (haies, barrières, murets : formes `"lien": "bras"` / `"coin"`,
-  `DECOR_LIENS` de carte.h, `decorJSONDessiner`, `formesTriangles(…, liens)`), jointures herbe / chemin (`solJointures` de carte.h = `jointures` de carte3d.js),
+  `DECOR_LIENS` de carte.h, `decorJSONDessiner`, `formesTriangles(…, liens)`), jointures herbe / chemin (voir « Sols extérieurs »),
   bâtiments faits seulement dans decors3d.json (`"batiment": true`, `estBatiment`) ; `"seulJSON"` : pas comparé au dessin en C (étape 63). Étape 82 (`essaiDecorsCarte`).
 - Textures (demande de steve, 2026-12-14) : `contenu/textures/<nom>.png` (`tools/textures_depart.py`), « texture » / « rep » d'une forme
   (`texForme` / `texFin` de `source/textures.h` autour des formes : meubleFormes, apFormes, construireModele) ; atlas `TEX_ATLAS`
@@ -330,10 +330,14 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   sol, eau, arbre, nuit, gardé par modeles.py), arbres = `C.cime` (hauteur vraie du décor), « ! » puis fuite (`SV_*`), toucher = combat (`sauvageAttaquer`, `sauvageRarete` : le même brillant /
   couleur / variante). Sur une carte à rencontres ils remplacent les `promeneurs` ; au village, A défie un promeneur (`promeneurParler`). Dorment pendant les tests sauf `SVG.force`. Étape 93.
   `source/allures.h` : le déplacement du corps par squelette (vol, bonds, ondulation), pour celui qui suit, les promeneurs et les sauvages ; celui qui suit : `suiveurVisible` (aussi à dos de monture et sur l'eau).
-- Nature qui vit (steve, 2026-12-22 ; style cosy et chibi) : `source/nature.h` (inclus par carte.h : vent, touffes, textures des sols, eau `PEAU`, flaques, traces, nuages, collines, brouillard) et
+- Nature qui vit (steve, 2026-12-22 ; style cosy et chibi) : `source/nature.h` (inclus par carte.h : vent, touffes, eau `PEAU`, flaques, traces, nuages, collines, brouillard) et
   `source/vie_nature.h` (avant multi.h : oiseaux, papillons, poissons, reflet `natureMiroir`, qualité automatique) ; réglages `contenu/nature3d.json` (`natN` / `natOui` / `natTuile`), page atelier → Nature
   (`NATURE_PARTIES` de `serveur/atelier3d/nature.js` : un nouveau réglage s'y décrit). La souplesse d'un sommet est rangée avec sa lumière (`aC.a = lumière + 2 * floor(souplesse * 50)`, `natureSommet`, lue par VS3D) ;
   d'après le nom du décor (`vent.souples`) ou son champ `"souple"`. Carte : `"vent"` (0-3), `"brouillard"` (0,2-4). Options `OPT_VENT`, `OPT_NATURE`, `OPT_BRUME`. Jamais `rand()` ici : `natAlea()`. Étape 96.
+- Sols extérieurs (steve, 2026-12-23 ; style cosy et chibi) : `contenu/sols3d.json` (chaque sol : ses `lettres` dans les cartes, `texture`, `metres` (entier : une image couvre n x n cases), `couleur` (vide = celle de l'image),
+  `niveau` = le plus haut déborde sur l'autre, 11 et plus retombe aussi sur les talus, 0 = bord net ; `bords`, `talus`), `source/sols.h` (inclus par carte.h : `solT`, `solCarre`, `solJointures`, `solTalus`) et `SOLS3D` de
+  `serveur/atelier3d/sols.js` pour carte3d.js : **garder les deux pareils**. Atlas à part `SOLA` / `uSols` (49 cases de 256, vidé quand il est presque plein ; code de case >= `SOL_CASE` dans FS3D). Images `contenu/textures/terrain-<nom>.png` (256²),
+  dessinées par `python3 tools/textures_sols.py` (`planche <png>` pour regarder). Atelier → Sols extérieurs. Un nouveau sol : une image, une entrée dans sols3d.json. Étape 106.
 - Variantes rares (steve, 2026-12-22) : `contenu/variantes_rares.json`, `source/variantes.h`, `Mon.variante` (« va » en JSON et dans la présence) ; couleurs = `uCouleur` du shader à squelette, accessoire posé sur
   `Modele.coiffe` (modele.h). **Dessiner un Animone qui appartient à quelqu'un avec `dessinerMon`** (jeu.h), pas `dessinerEspece`.
 - Ombres et lumières (steve, 2026-12-22, idées 3 et 4 ; style cosy et chibi) : `source/eclairage.h` (inclus par carte.h), réglages `contenu/eclairage.json` (`EC`), page « Ombres et lumières »

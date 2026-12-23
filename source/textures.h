@@ -18,6 +18,19 @@ static int texGrandeLibre(void) {
     return -1;
 }
 
+/* une image l x h (RGBA) à la taille N x N : réduite (moyenne) ou agrandie (au plus proche) ; à libérer */
+static unsigned char *texReduire(const unsigned char *px, int l, int h, int N) {
+    unsigned char *q = (unsigned char *)malloc((size_t)N * N * 4);
+    for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) {
+        int x0 = x * l / N, x1 = (x + 1) * l / N, y0 = y * h / N, y1 = (y + 1) * h / N;
+        if (x1 <= x0) x1 = x0 + 1; if (y1 <= y0) y1 = y0 + 1;
+        unsigned s[4] = {0, 0, 0, 0}, k = 0;
+        for (int yy = y0; yy < y1 && yy < h; yy++) for (int xx = x0; xx < x1 && xx < l; xx++, k++)
+            for (int c4 = 0; c4 < 4; c4++) s[c4] += px[((size_t)yy * l + xx) * 4 + c4];
+        for (int c4 = 0; c4 < 4; c4++) q[(y * N + x) * 4 + c4] = (unsigned char)(k ? s[c4] / k : 255);
+    }
+    return q;
+}
 static int texRanger(const char *cle, const unsigned char *png, size_t n) {
     if (!P3) return -1;                                   /* pas encore d'OpenGL (export, outils) */
     if (TEXN >= TEX_CASES * 2) return -1;
@@ -36,15 +49,7 @@ static int texRanger(const char *cle, const unsigned char *png, size_t n) {
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     }
     int N = grande >= 0 ? 2 * TEX_PX : TEX_PX;
-    unsigned char *q = (unsigned char *)malloc((size_t)N * N * 4);
-    for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) {
-        int x0 = x * l / N, x1 = (x + 1) * l / N, y0 = y * h / N, y1 = (y + 1) * h / N;
-        if (x1 <= x0) x1 = x0 + 1; if (y1 <= y0) y1 = y0 + 1;
-        unsigned s[4] = {0, 0, 0, 0}, k = 0;
-        for (int yy = y0; yy < y1 && yy < h; yy++) for (int xx = x0; xx < x1 && xx < l; xx++, k++)
-            for (int c4 = 0; c4 < 4; c4++) s[c4] += px[((size_t)yy * l + xx) * 4 + c4];
-        for (int c4 = 0; c4 < 4; c4++) q[(y * N + x) * 4 + c4] = (unsigned char)(k ? s[c4] / k : 255);
-    }
+    unsigned char *q = texReduire(px, l, h, N);
     stbi_image_free(px);
     glBindTexture(GL_TEXTURE_2D, TEX_MODELES);
     if (grande >= 0) {

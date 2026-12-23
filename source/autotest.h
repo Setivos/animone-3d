@@ -3706,6 +3706,28 @@ static int autotestMaj(float dt) {
         if (jeux3dEssai()) suivante();
         break;
     case 105: autotestArcade(); break;
+    case 106: { /* les sols extérieurs en textures (demande de steve, 2026-12-23) : sols3d.json, l'atlas des sols, les jointures et les talus */
+        static Partie garde; static int k; static const char *V[] = {"bourg-trefle", "plage-des-marees", "desert-dore", "village-des-neiges", "voltaville"};
+        #define SO_ALLER(c) do { int px = 12, pz = 12; C.id[0] = 0; mondeEntrer(c, px + .5f, pz + .5f); for (int q = 0; q < C.L * C.H; q++) { int x = (q + 8 * C.L + 10) % (C.L * C.H) % C.L, y = (q + 8 * C.L + 10) % (C.L * C.H) / C.L; if (y > 5 && y < C.H - 4 && x > 4 && x < C.L - 5 && !C.bloque[y][x] && !C.bloque[y + 1][x] && !C.bloque[y + 2][x]) { px = x; pz = y; break; } } \
+            M.x = px + .5f; M.z = pz + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = px; M.caseZ = pz; M.suiv = v3(M.x + .8f, M.y, M.z + .5f); M.camAngle = .3f; CAMERA.voulu = 8; M.banniere = M.infoT = 0; M.nlignes = 0; AT.t = 0; } while (0)
+        if (ATH.phase == 0) {
+            garde = P; heureForcee = 11; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; OPT.rencontres = 0; k = 0; SO_ALLER(V[0]);
+            int ok = 1; for (const char *q = ".,hfoMkOni=trTGe:dz#PSgcvlRpxuN"; *q; q++) { const SolT *t = solT(*q); if (t->tuile < 0 || t->mur < 0) { ok = 0; SDL_Log("[test] sol sans image : %c", *q); } }
+            verifier(ok, "chaque sol extérieur a son image et celle de ses côtés"); verifier(SOLA.n <= SOL_COLS * SOL_COLS && SOLA_TEX, "toutes tiennent dans l'atlas des sols"); solsFin();
+            verifier(solT('.')->niveau > solT('=')->niveau && solT('p')->niveau == 0 && solT('~')->tuile < 0, "l'herbe déborde sur les chemins, un pont a un bord net, l'eau garde la sienne");
+            Constr c = {0}; int tous = 1, bords = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) { int n0 = c.n; solJointures(&c, x, y); bords += c.n > n0; solCarre(&c, x, y, 0, C.sol[y][x]); }
+            for (int i = 0; i < c.n; i++) { const float *d = c.v + (size_t)i * VF; if (d[12] >= SOL_CASE && (d[10] < -.05f || d[10] > 1.05f || d[11] < -.05f || d[11] > 1.05f || d[4] < .9f)) tous = 0; }
+            verifier(bords > 20 && tous, "les festons entre l'herbe et les chemins ; chaque morceau du sol reste dans son image"); free(c.v);
+            Constr m = {0}; int n1; solTalus(&m, 5, 5, 2, .6f, 0, 1); n1 = m.n; char s0 = C.sol[5][5]; C.sol[5][5] = '.'; solTalus(&m, 5, 5, 2, .6f, 0, 0); C.sol[5][5] = s0; verifier(m.n - n1 > n1, "l'herbe retombe sur les talus"); free(m.v);
+            V3 a = couleurSol('.'), b = SOLA.moy[solT('.')->tuile]; SolD d = solD('.'); verifier(fabsf(a.x - b.x) + fabsf(a.y - b.y) + fabsf(a.z - b.z) < .01f && fabsf(d.teinte.y - 1) < .01f, "sans saison, l'image garde ses couleurs");
+            cJSON *f = cJSON_GetObjectItem(cJSON_GetObjectItem(SOLA.j, "sols"), "herbe"); cJSON_ReplaceItemInObject(f, "couleur", cJSON_CreateString("#c86432")); SOLA.t['.'].lu = 0; a = couleurSol('.'); d = solD('.');
+            verifier(fabsf(a.x - 200 / 255.f) < .01f && d.teinte.x > 1.2f && d.teinte.y < .8f, "une couleur choisie dans l'atelier teinte l'image"); SOLA.gen = -1; ATH.phase = 1; SO_ALLER(V[0]); break; }
+        if (AT.t > .3f) { char n[60]; snprintf(n, sizeof n, "106%c-sols-%s", 'a' + k, V[k]); capture(n); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sols en textures");
+            if (++k < 5) { SO_ALLER(V[k]); break; }
+            int libre = 1; for (int q = 0; q < 6; q++) { SOLA.n = SOL_COLS * SOL_COLS - 3; solsDebut(); libre &= SOLA.n == 0; carteCharger(V[q % 5]); libre &= solT(C.sol[C.H / 2][C.L / 2])->tuile >= 0; } verifier(libre, "l'atlas des sols se vide quand il est presque plein");
+            P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); suivante(); }
+        #undef SO_ALLER
+        } break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

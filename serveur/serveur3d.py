@@ -272,7 +272,7 @@ def maj_installer(force=False):
 # (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
-                 'contenu/nature3d.json': (None, None),
+                 'contenu/nature3d.json': (None, None), 'contenu/sols3d.json': (None, None),
                  'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None), 'contenu/arcade3d.json': ('jeux', 'id'),
                  'contenu/saisons3d.json': ('saisons', 'id'),
                  'contenu/icones3d.json': (None, None),
@@ -944,7 +944,7 @@ def modele_remettre(i):
 
 
 # ---------------------------------------------------------------- les textures (page d'admin → Modèles 3D → Textures)
-# Les images de contenu/textures/<nom>.png (carrées, 16 à 128 points) se posent sur les formes (« texture », « rep ») des
+# Les images de contenu/textures/<nom>.png (carrées, 16 à 128 points ; 256 pour les sols « terrain-… ») se posent sur les formes (« texture », « rep ») des
 # Animones, meubles, décors et pièces des personnages ; le jeu les range dans un atlas (source/textures.h). La page les dessine
 # et les envoie par « envoyer » ; ici on les liste avec les modèles qui s'en servent.
 def textures_liste():
@@ -974,6 +974,10 @@ def textures_liste():
     for x in (_lj('saisons3d.json', {}) or {}).get('saisons', []):           # (sol, neige, parterre : « texture », « tasTexture »)
         p = [q for q in (x.get('sol'), x.get('neige'), x.get('parterre')) if isinstance(q, dict)]
         noter([{'texture': q.get(k)} for q in p for k in ('texture', 'tasTexture')], 'saison %s' % x.get('id'))
+    so = _lj('sols3d.json', {}) or {}                                        # les sols extérieurs (source/sols.h)
+    noter([so.get('talus')], 'les talus')
+    for n, x in (so.get('sols') or {}).items():
+        noter([x, {'texture': x.get('mur')}] if isinstance(x, dict) else [], 'sol %s' % n)
     for i in _lj('animones/liste.json', []):
         noter(_lj('animones/%s.json' % i, {}).get('modele'), 'Animone %s' % i)
     return {'textures': sorted(l.values(), key=lambda e: e['nom'])}
