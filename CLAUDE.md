@@ -156,11 +156,13 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   œufs (`vieCase` à chaque case), ateliers `HB_ATELIER` et filons `HB_FILON`, plats (`platBonus(EP_…)` dans combat.h et la marche),
   compétences, collections ; pages du menu `PG_VIE`… (`vieLignes` / `vieMajPage` / `vieDessinerPage`). Rôle d'un habitant : `role`.
   Étape 61 du scénario.
-- Village des Joueurs (zone 1, étape 4) : `source/village.h` (inclus après vie.h) : terrains (`VQ.t`, vus du NAS par
-  `/api/jeu/quartier*` de serveur3d.py, `donnees/quartier.json`), parcelles `C.parc` et enclos `C.encl` des cartes (écrits par
-  `convertir_cartes.py`), boîtes `HB_BOITE`, portes `Passage.terrain` / `Passage.si` (`villagePassage`, monde.h), jardin
-  `P.jardin` (« <carte>:<id> »), enclos = écran du ranch avec `RVAL = 2`. Sans NAS : `VQ.essai` (tests). Étape 62, et
-  `tools/test_pc.sh enligne` (Zoé au terrain 2).
+- Village des Joueurs et domaine (steve, 2026-12-23 : « ferme et village, c'est doublon », « dans le domaine on doit pouvoir tout réaménager ») : un seul domaine par joueur = la carte `ferme` (l'identifiant reste), derrière son portail
+  de la rue `village-joueurs` ; cartes : `tools/domaine3d.py` (à relancer après `convertir_cartes.py` ; `"plan"` : un plan plus récent remplace la carte gardée sur le NAS, `cartes_refaites` de serveur3d.py).
+  `source/village.h` : terrains (`VQ.t`, vus du NAS par `/api/jeu/quartier*`, `donnees/quartier.json`), portails (`villagePassage`, `portailDe`, `domaineEntrer`), boîtes, jardin `P.jardin` (« <carte>:<id> »), enclos
+  (`enclosDe(1)` = les Animones, écran du ranch avec `RVAL = 2` ; `enclosDe(0)` = les animaux de la ferme). `source/domaine.h` (après maison.h) : `"pieces"` de la carte = ce qui bouge d'un bloc (`"deco"` : se range,
+  `"sol"` : emporte son sol), tout autre objet = une pièce d'une case ; `domaineCarte` (carteCharger) déplace le JSON avant de construire la carte, donc le reste du jeu n'a rien à savoir ; `P.dom` / `VQ.t[].dom`
+  (« domaine » de la sauvegarde, `_domaine_vue`), sols `DOM_SOLS` = `DOMAINE_SOLS` de serveur3d.py ; `domaineMigrer` : les parties d'avant. Un objet ajouté à la carte : un `id` neuf, jamais réutilisé. Présence :
+  « ferme#<terrain> » (`domaineOu`). Sans NAS : `VQ.essai` (tests). Étapes 62, 64 et 112 (`domaine_essai.h`), au doigt 129 à 131, et `tools/test_pc.sh enligne` (Zoé au terrain 2, une partie d'avant).
 - Maison (zone 1, étape 4) : `source/maison.h` (inclus après village.h) : meubles `P.meubles` (sorte et style tirés de l'id,
   maillage par sorte `meubleMesh`, `mobilier()` de decors.h), sol et murs (`maisonStyleCarte`, appelé par carte.h avant de construire
   le terrain ; `C.mur2`, `C.murMotif`), Décorer (`DEC`, `decorMaj`), vitrines `HB_VITRINE`. En visite : `VQ.visiteT`, et
@@ -266,7 +268,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   travaux (`P.travaux`, drapeaux `maison-<id>`, portes ajoutées par `maison3dCarte` dans `carteCharger`), ensembles (`MAISON_BONUS[EP_…]` dans `platBonus`), note et paliers (drapeaux `deco:<id>`), visites (`_visites_api` de
   serveur3d.py, `donnees/visites.json`), page `PG_MAISON`. Une pièce de plus = une carte `ma-maison-…` + un agrandissement + `MULTI_CARTES_JAMAIS`. `Meuble.r` = le tour choisi (`meubleTour`) ; champs de meubles3d.json : `plat` (on marche dessus),
   `relier` (clôture, haie), `jardin` (rangé d'abord dehors). Un style de meuble de plus : `STYLES_MEUBLE` / `TEINTES` (maison.h), `MEUB_STYLES` (serveur3d.py), `MB_TEINTES` (meubles3d.js), `STYLES_MEUBLES` (maison.js).
-  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Ferme d'un voisin : `fermeVisiter` (panneau de son terrain), `fermeVisite()` / `fermeVue()` (village.h ; dessiner ou regarder la ferme passe par `fermeVue()`, jamais `P.ferme`), `_ferme_vue` de serveur3d.py. Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
+  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Domaine d'un voisin : `domaineEntrer` (son portail ou son panneau), `fermeVisite()` / `fermeVue()` (village.h ; dessiner ou regarder la ferme passe par `fermeVue()`, jamais `P.ferme`), `_ferme_vue` de serveur3d.py. Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
 - Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
   `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
@@ -372,8 +374,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (jamais du jour ni de la place du héros : leur case est leur nom dans `P.recolte`), dort pendant les tests sauf `RCO.force` ; habitant `"recolte": "<sorte>"` = `HB_RECOLTE`. `source/commandes.h` : `HB_COMMANDES`, page `PG_COMMANDES`, `P.cmd`,
   sauvegarde du craft. Étape 98 (captures 99o, 99p), au doigt 98w à 98y.
 - La ferme (steve, 2026-12-23, idées 1 à 5 ; style cosy et chibi) : `source/ferme_donnees.h` (avant village.h : `FE` = `contenu/ferme3d.json`, rôles des aidants `RA_*`, `labourer`, `arrosoirNiveau`) et `source/ferme.h`
-  (après apercu3d.h : aidants, verger, ruches, animaux, concours, page `PG_FERME` et ses modes `FP_*`) ; les parcelles restent dans village.h (`P.jardin` : `q` 2 dorée / 3 géante, `nuis` ; `P.laboure`). Carte « ferme » (objets
-  `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
+  (après apercu3d.h ; dans le domaine du joueur, voir « Village des Joueurs et domaine » : aidants, verger, ruches, animaux, concours, page `PG_FERME` et ses modes `FP_*`) ; les parcelles restent dans village.h (`P.jardin` : `q` 2 dorée / 3 géante, `nuis` ; `P.laboure`). Carte « ferme » (objets
+  `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
   une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
   fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
 - Pêche, insectes et musée (steve, 2026-12-23, idée 4 ; style cosy et chibi) : `contenu/musee3d.json` (« especes » : une espèce = un objet du même id, type `faune`, dans objets.json) ; atelier → Pêche, insectes et musée

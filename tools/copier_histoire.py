@@ -13,7 +13,7 @@
   - le jardin (source/village.h) : jardin.json tel quel.
   - la maison (source/maison.h) : maison.json tel quel (façades, sols, murs).
 """
-import json, os, sys
+import json, re, os, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -28,6 +28,36 @@ def sans_talkie(nom, d):
         for sec in d.get('sections', []):
             if isinstance(sec, dict) and isinstance(sec.get('texte'), str):
                 sec['texte'] = '\n'.join(l for l in sec['texte'].split('\n') if 'talkie-walkie' not in l)
+    return d
+
+
+def textes_domaine(nom, d):
+    """Un seul domaine par joueur (steve, 2026-12-23 ; tools/domaine3d.py) : les textes d'Animone 2D parlent encore d'un jardin de 20 parcelles
+    acheté au panneau du terrain. Ici, tout est dans le domaine, derrière le portail."""
+    if nom == 'tutoriels.json':
+        def t(id, **k):
+            for x in d['tutoriels']:
+                if x.get('id') == id:
+                    e = k.pop('etapes', []); x.update(k)
+                    for i, c in enumerate(e):
+                        x['etapes'][i].update(c)
+        t('tuto-village', description='Choisir son domaine : une maison, un potager, un verger et deux enclos.',
+          debut="Bienvenue au Village des Joueurs ! Derrière chaque portail, il y a un domaine : une maison, un potager, un verger et deux enclos. Choisis le tien !",
+          etapes=[{'texte': 'Choisir ton domaine', 'aide': 'Un panneau attend devant chaque maison : le domaine est libre ? Lis son panneau et prends-le.'},
+                  {'texte': 'Lire ton panneau', 'aide': 'Le panneau change la façade de ta maison. Dans le domaine, il sert aussi à tout réaménager.'}],
+          fin="C'est chez toi ! Passe le portail. Pour tout déplacer et repeindre les chemins : Menu, puis Décorer.")
+        t('tuto-jardin', description='Planter, arroser et récolter dans le potager de son domaine.',
+          etapes=[{'aide': 'Marche sur une parcelle de ton potager et appuie sur A : laboure-la, puis choisis une graine. Léonie en vend, juste à côté.'}])
+        t('tuto-champs', nom='Agrandir le potager', description='Acheter de nouvelles parcelles au tableau de la ferme.',
+          debut="Ton potager peut grandir : des lots de 6 parcelles s'achètent au tableau de la ferme, dans ton domaine.",
+          etapes=[{'nombre': 16, 'texte': 'Avoir 16 parcelles', 'aide': 'Tableau de la ferme → Agrandir le potager. Le premier lot coûte 1 500 pièces.'}],
+          fin="Un beau potager ! Tu peux continuer jusqu'à 54 parcelles.")
+    if nom == 'guide.json':
+        for sec in d.get('sections', []):
+            if sec.get('titre') == 'La vie au village':
+                sec['texte'] = re.sub(r'^[^\n]*\n(- Le jardin[^\n]*\n)?', "Au Village des Joueurs, chacun a son domaine derrière son portail : une maison à décorer, un potager, un verger, des ruches, l'enclos des animaux et celui des Animones. "
+                                      "Sans le NAS, on y va par le Ranch des Prés.\n- Tout se réaménage : Menu → Décorer (dehors). Pose des décorations, repeins l'herbe et les chemins, déplace la maison, les enclos, les arbres…\n"
+                                      "- Le potager : laboure, plante, arrose à chaque étape (la pluie le fait pour toi), puis récolte. Le tableau de la ferme l'agrandit.\n", sec['texte'], count=1)
     return d
 
 
@@ -57,7 +87,7 @@ def main():
     ecrire('combat.json', {'_aide': "Copie de jeu.json → difficulte et vivant.json → meteoCombat d'Animone 2D (tools/copier_histoire.py).",
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
     for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json', 'duel.json', 'duel-ligue.json', 'guide.json'):
-        d = sans_talkie(n, lire(n)); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
+        d = textes_domaine(n, sans_talkie(n, lire(n))); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
         if n == 'duel.json':        # les éditions propres à la 3D (« seul3d » : tools/cartes3d_duel.py) restent, après celles d'Animone 2D
             ici = json.load(open(os.path.join(RACINE, 'contenu', n), encoding='utf-8')); ids2d = {x['id'] for x in d['extensions']}
             d['extensions'] += [x for x in ici['extensions'] if x.get('seul3d') and x['id'] not in ids2d]
@@ -82,7 +112,7 @@ def main():
         else: jeu3d.pop('musiques', None)
         open(os.path.join(RACINE, 'contenu', 'jeu.json'), 'w', encoding='utf-8').write(json.dumps(jeu3d, ensure_ascii=False, indent=1) + '\n')
     v = lire('village.json')
-    ecrire('village.json', {'_aide': "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
+    ecrire('village.json', {'_aide': "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : enclos, jardiniers ; les parcelles : ferme3d.json) d'Animone 2D (tools/copier_histoire.py).",
                             'minage': v.get('minage', {}), 'terrains': lire('jeu.json').get('village', {})})
     co = {'actif': True, 'sauvage': 80, 'heritage': 60, 'mutation': 10,
           'palette': ['#ff9a9a', '#ffc36b', '#fff27a', '#9cf08a', '#7fe8d8', '#8ccfff', '#a59cff', '#e39cff', '#ff9cd2', '#c8c8c8', '#9a7cff', '#7cffb0']}

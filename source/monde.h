@@ -43,7 +43,8 @@ static void enligneMaj(float dt); static void enligneDessiner3D(void); static vo
 static int enligneInteraction(float dt); static int enligneParler(void); static void enligneInteractionDessiner(void);
 static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
 /* transports.h : à dos d'Animone, la barque, le petit train */
-static int transportsMaj(float dt); static int transportsInteragir(void); static void transportsPose(int neuve); static int transportsOccupe(void); static int transportsSansSuiveur(void); static int transportsCamera(V3 *oeil, V3 *cible);
+static int transportsMaj(float dt); static int transportsInteragir(void); static void transportsPose(int neuve); static int transportsOccupe(void); static int transportsSansSuiveur(void); static int domaineCamera(V3 *o, V3 *t);   /* domaine.h */
+static int transportsCamera(V3 *oeil, V3 *cible);
 static int transportsHeros(void); static void transportsDessiner3D(void); static void transportsDessiner2D(void); static float montureAllure(float dt, int bouge); static void montureMonter(int m); static int barqueMaj(float vx, float vz, float l, float dt); static int barqueDans(void); static int barqueTranquille(void);
 static void apercuEntrees(void);   /* apercu3d.h */
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
@@ -126,6 +127,7 @@ static V3 cameraOeil(V3 *cible) {
     V3 t = cameraCible();
     if (photoActif()) { V3 o; photoCamera(&o, &t); if (cible) *cible = t; return o; }      /* le mode photo a sa caméra */
     { V3 o; if (jeux3dCamera(&o, &t)) { if (cible) *cible = t; return o; } }      /* un jeu de la Place des Jeux (jeux3d.h) */
+    { V3 o; if (domaineCamera(&o, &t)) { if (cible) *cible = t; return o; } }      /* on arrange son domaine (domaine.h) */
     { V3 o; if (transportsCamera(&o, &t)) { if (cible) *cible = t; return o; } }  /* en petit train (transports.h) */
     if (cible) *cible = t;
     return cameraPosition(t, M.camAngle);

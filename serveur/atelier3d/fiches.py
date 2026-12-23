@@ -741,7 +741,7 @@ def f_production(c):
     types = _types()
     j = {'_aide': "Ce que produisent les Animones du ranch (la fermière) et de l'enclos de ma maison : une fournée toutes les "
                   "« heures » (plus vite pour un très bon ami), jusqu'à « plafond » fournées en attente. Les jardiniers (ces "
-                  "types, ou ces espèces) arrosent, récoltent et replantent les parcelles de mon jardin du village.",
+                  "types, ou ces espèces) arrosent, récoltent et replantent les parcelles de mon domaine.",
          'plafond': _borne(c.get('plafond'), 1, 50, 6), 'producteurs': prod,
          'jardiniers': {'types': [t for t in (jd.get('types') or []) if t in types][:8],
                         'especes': [e for e in (jd.get('especes') or []) if e in esp][:64]}}
@@ -1014,14 +1014,10 @@ def f_jeu(c):
 
 
 def f_village(c):
-    """Le Village des Joueurs (village.json → terrains) : les parcelles, leurs prix, l'enclos, les jardiniers."""
+    """Le Village des Joueurs (village.json → terrains) : l'enclos des Animones et les jardiniers (les parcelles : ferme3d.json, page Ferme)."""
     j = S._lj('village.json', {}) or {}
-    dep, mx = _borne(c.get('parcellesDepart'), 1, 20, 4), _borne(c.get('parcellesMax'), 1, 20, 20)
-    if dep > mx:
-        return {'erreur': "Il ne peut pas y avoir plus de parcelles au départ qu'au maximum."}
     j['terrains'] = _fusion(j.get('terrains') or {}, {
-        'parcellesDepart': dep, 'parcellesParLot': _borne(c.get('parcellesParLot'), 1, 20, 4), 'parcellesMax': mx,
-        'prix': [_borne(p, 0, 10 ** 8, 50000) for p in (c.get('prix') or [])][:8] or [50000], 'enclos': _borne(c.get('enclos'), 1, 6, 6),
+        'enclos': _borne(c.get('enclos'), 1, 6, 6),
         'parcellesParJardinier': _borne(c.get('parcellesParJardinier'), 1, 20, 4)})
     S.atelier_ecrire('village.json', j)
     return {'ok': 1}

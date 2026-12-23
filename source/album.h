@@ -164,7 +164,7 @@ static void albumAimer(int k) {
 static void albumPanneauPlacer(void) {
     if (strcmp(C.id, "village-joueurs") || C.npnj >= MAX_PNJ) return;
     for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PHOTOS) return;
-    int x, z; if (!duelCaseLibre(41, 6, &x, &z)) return;
+    int x, z; if (!duelCaseLibre(28, 5, &x, &z)) return;
     Habitant *h = &C.pnj[C.npnj++]; memset(h, 0, sizeof *h);
     h->sorte = HB_PHOTOS; h->id = 96010; snprintf(h->nom, sizeof h->nom, "Panneau des photos");
     h->x = h->x0 = x + .5f; h->z = h->z0 = z + .5f; h->rx0 = x; h->rz0 = z; h->bloqueAvant = C.bloque[z][x]; C.bloque[z][x] = 1;

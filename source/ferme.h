@@ -82,11 +82,13 @@ static int fermeAbsence(double depuis) {
 /* ---------------------------------------------------------------- les aidants se promènent et travaillent */
 static int fermePlaces(void) { fermeCharger(); return FE.places; }
 static const char *fermeRoleNom(const Mon *m) { return RA_NOM[aideRole(m)]; }
+static int fermeLibre(float x, float z);
 static void fermeAidesPlacer(void) {
     FM.naide = 0; if (!fermeIci()) return;
+    float cx = 9.5f, cz = 7.5f; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_FERME && !strcmp(C.pnj[i].role, "aides")) { cx = C.pnj[i].x; cz = C.pnj[i].z; }      /* autour de leur cabane */
     for (int i = 0; i < P.nres && FM.naide < 8 && FM.naide < fermePlaces(); i++) if (P.reserve[i].ranch == 4) {
         AideM *a = &FM.aide[FM.naide]; memset(a, 0, sizeof *a); a->res = i; a->role = aideRole(&P.reserve[i]); a->l = lecteurNeuf();
-        a->x = 8.5f + (FM.naide % 4) * 1.2f; a->z = 7.4f + (FM.naide / 4) * 2.9f; a->but = v3(a->x, 0, a->z); a->t = 1 + FM.naide * .7f; FM.naide++; }
+        a->x = cx + (FM.naide % 4 - 1.5f) * 1.2f; a->z = cz + 1 + (FM.naide / 4); if (!fermeLibre(a->x, a->z)) { a->x = cx; a->z = cz + 1; } a->but = v3(a->x, 0, a->z); a->t = 1 + FM.naide * .7f; FM.naide++; }
 }
 /* un travail pour ce rôle : la parcelle (son rang dans C.parc), -1 : rien à faire */
 static int aideTravail(const AideM *a) {
@@ -124,13 +126,13 @@ static void aidesMaj(float dt) {
         else { lecteurJouer(&a->l, mo, "attente");
             if ((a->t -= dt) <= 0) { a->cible = aideTravail(a); a->t = 2 + hasard() * 3;
                 if (a->cible >= 0) { a->etat = 1; a->but = v3(C.parc[a->cible].x + .5f, 0, C.parc[a->cible].y + .95f); }
-                else for (int e = 0; e < 20; e++) { float x = a->x + (hasard() - .5f) * 5, z = a->z + (hasard() - .5f) * 4; if (x < 2 || x > 14.5f || z < 6.5f || z > 13.5f || !fermeLibre(x, z)) continue; a->but = v3(x, 0, z); break; } } }
+                else for (int e = 0; e < 20; e++) { float x = a->x + (hasard() - .5f) * 5, z = a->z + (hasard() - .5f) * 4; if (!fermeLibre(x, z)) continue; a->but = v3(x, 0, z); break; } } }
         lecteurAvancer(&a->l, dt); }
 }
 
 /* ---------------------------------------------------------------- les animaux de l'enclos */
 static void beteZone(float *x0, float *z0, float *x1, float *z1) {
-    *x0 = 15.4f; *z0 = 15.4f; *x1 = 23.6f; *z1 = 17.6f; if (fermeIci() && C.nencl) { Enclos *e = &C.encl[0]; *x0 = e->x0 + .4f; *z0 = e->y0 + .4f; *x1 = e->x1 + .6f; *z1 = e->y1 + .6f; }
+    *x0 = 15.4f; *z0 = 15.4f; *x1 = 23.6f; *z1 = 17.6f; Enclos *e = fermeIci() ? enclosDe(0) : NULL; if (e) { *x0 = e->x0 + .4f; *z0 = e->y0 + .4f; *x1 = e->x1 + .6f; *z1 = e->y1 + .6f; }
 }
 static V3 beteBut(void) { float x0, z0, x1, z1; beteZone(&x0, &z0, &x1, &z1); for (int e = 0; e < 20; e++) { float x = x0 + hasard() * (x1 - x0), z = z0 + hasard() * (z1 - z0); if (fermeLibre(x, z)) return v3(x, 0, z); } return v3(x1, 0, z1); }
 /* le cri d'un animal (« ferme-<sorte> » de sons3d.json), plus doux et plus d'un côté s'il est loin */
@@ -248,7 +250,7 @@ static void concoursJuger(int jardin, const char *legume) {
 static void fermeAgrandir(void) {
     int prix = fermeChampsPrix(); char b[160]; if (!prix) { snprintf(MN.msg, sizeof MN.msg, "Ton potager est déjà au plus grand !"); MN.msgT = 2; return; }
     if (P.argent < prix) { snprintf(MN.msg, sizeof MN.msg, "Il te manque %d pièces.", prix - P.argent); MN.msgT = 2; return; }
-    int avant = fermeChamps(); P.argent -= prix; sfx_achat(); P.ferme.champs = avant + FE.lot; compter("agrandir-potager", 1); sauvegarder();
+    int avant = fermeChamps(); P.argent -= prix; sfx_achat(); P.ferme.champs = avant + FE.lot > FE.max ? FE.max : avant + FE.lot; compter("agrandir-potager", 1); sauvegarder();
     snprintf(b, sizeof b, "%d parcelles de plus : %d en tout !", fermeChamps() - avant, fermeChamps()); snprintf(MN.msg, sizeof MN.msg, "%s", b); MN.msgT = 2.5f;
 }
 static void epouChoix(int r) { if (r || P.ferme.epouvantail || !fermePayer(FE.epouPrix)) return; P.ferme.epouvantail = 1; fermeBloquer(); infoBreve("L'épouvantail est installé. Il a une bonne tête, non ?"); sauvegarder(); }
@@ -339,7 +341,7 @@ static void fermeAcces(const char *id, cJSON *j) {
     o = cJSON_CreateObject(); cJSON_AddNumberToObject(o, "x", ax); cJSON_AddNumberToObject(o, "y", ay); cJSON_AddStringToObject(o, "carte", FERME); cJSON_AddNumberToObject(o, "vx", jnum(a, "arriveeX", 13)); cJSON_AddNumberToObject(o, "vy", jnum(a, "arriveeY", 1)); cJSON_AddItemToArray(pass, o);
     int px = ax + dx * 2 + (dx ? 0 : -1), py = ay + dy * 2 + (dx ? -1 : 0); fermeCaseSol(j, px, py, 0);
     o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "nom", "Panneau"); cJSON_AddNumberToObject(o, "x", px); cJSON_AddNumberToObject(o, "y", py); cJSON_AddTrueToObject(o, "panneau"); cJSON_AddNumberToObject(o, "id", 97001);
-    cJSON *t = cJSON_AddArrayToObject(o, "texte"); cJSON_AddItemToArray(t, cJSON_CreateString("La ferme du Trèfle, par ici !")); cJSON_AddItemToArray(t, cJSON_CreateString("Un potager, un verger, des ruches et des animaux tout doux.")); cJSON_AddItemToArray(hab, o);
+    cJSON *t = cJSON_AddArrayToObject(o, "texte"); cJSON_AddItemToArray(t, cJSON_CreateString("Ton domaine, par ici !")); cJSON_AddItemToArray(t, cJSON_CreateString("Ta maison, ton potager, ton verger et tes deux enclos.")); cJSON_AddItemToArray(hab, o);
     cJSON_Delete(J);
 }
 static void fermeBloquer(void) {

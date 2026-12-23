@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""La ferme (demande de steve, 2026-12-23, idées 1 à 5 ; style cosy et chibi) : modèles, objets, réglages de départ et carte.
+"""La ferme (demande de steve, 2026-12-23, idées 1 à 5 ; style cosy et chibi) : modèles, objets, réglages de départ (la carte : tools/domaine3d.py).
 
-  python3 tools/ferme3d.py            tout : modèles (decors3d.json), objets (objets.json), réglages (ferme3d.json), carte (cartes/ferme.json)
+  python3 tools/ferme3d.py            tout : modèles (decors3d.json), objets (objets.json), réglages (ferme3d.json)
   python3 tools/ferme3d.py modeles    seulement les modèles
 
-Les réglages et la carte ne sont écrits que s'ils n'existent pas encore (l'atelier les change) ; « --neuf » les refait.
+Les réglages ne sont écrits que s'ils n'existent pas encore (l'atelier les change) ; « --neuf » les refait.
 Modèles : culture-<plante> (la plante mûre ; le jeu la montre plus petite et plus verte pendant qu'elle pousse), animal-<sorte>,
 verger-<arbre> (l'arbre sans fruits) et fruit-<arbre> (ses fruits), ferme-… (les objets de la ferme), batiments « grange » et « poulailler »."""
 import json, math, os, sys
@@ -389,7 +389,7 @@ def reglages():
     r = {'_aide': 'La ferme (source/ferme.h) : tout se règle dans l\'atelier → Ferme. Les plantes du départ viennent de jardin.json ; celles d\'ici s\'y ajoutent (même id : elles la remplacent).',
         'actif': True, 'vitesse': 100, 'vente': 100,
         'acces': {'carte': 'ranch', 'x': 12, 'y': 11, 'arriveeX': 13, 'arriveeY': 1},
-        'potager': {'parcellesDepart': 6, 'parcellesParLot': 6, 'parcellesMax': 30, 'prix': [1500, 4000, 9000, 18000], 'labourer': True, 'geante': 4, 'doree': 3, 'geanteFois': 4},
+        'potager': {'parcellesDepart': 10, 'parcellesParLot': 6, 'parcellesMax': 54, 'prix': [1500, 4000, 9000, 18000, 30000, 50000, 75000, 100000], 'labourer': True, 'geante': 4, 'doree': 3, 'geanteFois': 4},
         'plantes': [{k: v for k, v in dict(id=p['id'], aussi=p.get('aussi'), nom=p['nom'], graine='graine-' + p['id'], recolte=p['id'], quantite=p['q'], minutes=p['minutes'], couleur=p['couleur'], saisons=p['saisons'], rare=p.get('rare', False))  .items() if v or k not in ('rare', 'aussi')} for p in PLANTES] + [
             # deux plantes de jardin.json (copie d'Animone 2D) qui donnent plus à la ferme : sinon la récolte vaut moins que la graine
             dict(id='citrouille', nom='Citrouille', graine='graine-citrouille', recolte='citrouille', quantite=2, minutes=60, couleur='#ff9a3a', saisons=['automne']),
@@ -412,49 +412,7 @@ def reglages():
     print('ferme3d.json écrit')
 
 
-# ------------------------------------------------------------------------------------------------ la carte
-def carte():
-    ch = os.path.join(CONTENU, 'cartes', 'ferme.json')
-    if os.path.exists(ch) and '--neuf' not in sys.argv: return
-    L, H = 26, 20; sol = [['.'] * L for _ in range(H)]; dec = {}
-    def s(x0, y0, x1, y1, c):
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1): sol[y][x] = c
-    def d(t, *cases):
-        for x, y in cases: dec[(x, y)] = t
-    d('arbre', *[(x, y) for x in range(L) for y in range(H) if (x in (0, L - 1) or y in (0, H - 1)) and (x, y) != (13, 0)])
-    s(13, 0, 13, 13, '='); s(5, 6, 20, 6, '='); s(6, 5, 6, 6, '='); s(19, 5, 19, 6, '='); s(3, 10, 13, 10, '='); s(13, 13, 14, 13, '=')
-    s(3, 15, 6, 17, '~'); sol[15][3] = sol[17][6] = '.'
-    for x, y in ((8, 15), (9, 16), (10, 15), (8, 17), (2, 13), (3, 13), (21, 6), (22, 6), (23, 11), (17, 13)): sol[y][x] = ','
-    haies = [(14, y) for y in range(14, 19)] + [(x, 14) for x in range(15, 25)] + [(24, y) for y in range(15, 19)] + [(x, 18) for x in range(15, 24)]
-    d('barriere-blanche', *[p for p in haies if p != (14, 16)])
-    d('buisson', (3, 5), (9, 5), (22, 5), (1, 8), (1, 12)); d('fleurs-roses', (4, 6), (8, 5), (2, 9), (12, 5)); d('fleurs-jaunes', (9, 14), (11, 17), (16, 6), (2, 14)); d('fleurs-bleues', (7, 16), (12, 14), (23, 6))
-    d('charrette', (22, 3)); d('puits', (11, 4)); d('nenuphar', (5, 16))
-    parc = []; n = 0
-    for x0, y0 in ((4, 8), (7, 8), (10, 8), (4, 11), (7, 11)):
-        for y in (y0, y0 + 1):
-            for x in range(x0, x0 + 3): n += 1; parc.append({'id': n, 'x': x, 'y': y, 'terrain': 0, 'rang': n})
-    o = lambda nom, x, y, role, id: {'nom': nom, 'x': x, 'y': y, 'ferme': role, 'id': id}
-    hab = [{'nom': 'Panneau', 'x': 12, 'y': 1, 'panneau': True, 'texte': ['La ferme du Trèfle', 'Ici, on laboure, on sème, on arrose et on récolte !']},
-        {'nom': 'Léonie', 'x': 15, 'y': 5, 'cheveux': '#c9713a', 'habit': '#6fae5c', 'id': 10, 'regard': 'y+', 'role': 'fermiere',
-         'texte': ['Bonjour ! Je vends des graines, des jeunes arbres et du foin.', 'Regarde bien la saison : chaque légume a la sienne. Le tableau de la ferme te les montre toutes.'],
-         'vend': ['graine-%s' % p['id'] for p in PLANTES if not p.get('rare')] + ['graine-carotte', 'graine-tomate', 'graine-fraise', 'graine-citrouille', 'graine-mais', 'graine-pomme-de-terre', 'graine-chou-givre'] + ['plant-' + a[0] for a in ARBRES] + ['foin']},
-        o('Tableau de la ferme', 11, 7, 'tableau', 11), o('Cabane des aidants', 9, 7, 'aides', 12), o('Panier de récolte', 12, 11, 'panier', 13), o('Stand du concours', 16, 5, 'concours', 14),
-        o('Épouvantail', 3, 7, 'epouvantail', 15), o('Mangeoire', 16, 16, 'mangeoire', 16)]
-    k = 20
-    for x, y in ((16, 9), (18, 9), (20, 9), (16, 12), (18, 12), (20, 12)): hab.append(o('Verger', x, y, 'arbre', k)); k += 1
-    for x, y in ((23, 8), (23, 10), (23, 12)): hab.append(o('Ruche', x, y, 'ruche', k)); k += 1
-    j = {'nom': 'La ferme du Trèfle', 'largeur': L, 'hauteur': H, 'sol': [''.join(r) for r in sol],
-         'hauteurs': [''.join('0' if sol[y][x] == '~' else '2' if x in (0, L - 1) or y in (0, H - 1) and x != 13 else '1' for x in range(L)) for y in range(H)],
-         'decor': [{'type': t, 'x': x, 'y': y} for (x, y), t in sorted(dec.items(), key=lambda q: (q[0][1], q[0][0]))],
-         'decors': {'arbre': {'bloque': 1}, 'buisson': {'bloque': 1}, 'barriere-blanche': {'bloque': 1}, 'charrette': {'bloque': 1}, 'puits': {'bloque': 1}, 'nenuphar': {}, 'fleurs-roses': {}, 'fleurs-jaunes': {}, 'fleurs-bleues': {}},
-         'maisons': [{'type': 'chaumiere', 'x': 6, 'y': 3}, {'type': 'grange', 'x': 19, 'y': 3}], 'entrees': [], 'habitants': hab,
-         'passages': [{'x': 13, 'y': 0, 'carte': 'ranch', 'vx': 12, 'vy': 10}, {'x': 6, 'y': 5, 'carte': 'ma-maison', 'vx': 3, 'vy': 5}],
-         'ambiance': 'jour', 'taux': 0, 'rencontres': [], 'depart': [13, 2], 'meteo': 'beau:65, pluie:35', 'parcelles': parc,
-         'enclos': [{'id': 40, 'x': 14, 'y': 16, 'terrain': 0, 'x0': 15, 'y0': 15, 'x1': 23, 'y1': 17}], 'seul3d': True}
-    with open(ch, 'w', encoding='utf-8') as f: f.write(json.dumps(j, ensure_ascii=False, indent=1) + '\n')
-    print('cartes/ferme.json écrite')
-
+# (la carte « ferme » est devenue le domaine du joueur : tools/domaine3d.py)
 
 def tenue():
     """Léonie la maraîchère (atelier → Habitants)"""
@@ -463,21 +421,9 @@ def tenue():
     with open(ch, 'w', encoding='utf-8') as f: f.write(json.dumps(p, ensure_ascii=False, indent=1) + '\n')
 
 
-def listes():
-    """la ferme dans la liste des cartes et sur la carte du monde (à côté du ranch)"""
-    ch = os.path.join(CONTENU, 'cartes', 'liste.json'); l = lire_json(ch)
-    if not any(c['id'] == 'ferme' for c in l):
-        l.insert(next(i for i, c in enumerate(l) if c['id'] > 'ferme'), {'id': 'ferme', 'nom': 'La ferme du Trèfle', 'interieur': False})
-        with open(ch, 'w', encoding='utf-8') as f: f.write(json.dumps(l, ensure_ascii=False, indent=1))
-    ch = os.path.join(CONTENU, 'monde.json'); m = lire_json(ch)
-    if not any(z['carte'] == 'ferme' for z in m['zones']):
-        i = [z['carte'] for z in m['zones']].index('ranch') + 1; m['zones'].insert(i, dict(m['zones'][i - 1], carte='ferme'))
-        with open(ch, 'w', encoding='utf-8') as f: f.write(json.dumps(m, ensure_ascii=False, indent=1))
-
-
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     if a and a[0] != 'modeles': modeles(a)
     else:
         modeles()
-        if not a: objets(); reglages(); carte(); listes(); tenue()
+        if not a: objets(); reglages(); tenue()

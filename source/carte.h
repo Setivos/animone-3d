@@ -3,7 +3,7 @@
 
 #define MAX_DECOR 600
 #define MAX_PNJ 64
-#define MAX_PASS 24
+#define MAX_PASS 40
 #define MAX_RENC 12
 #define CARTE_MAX 96
 #define MAX_BLOCS 160
@@ -79,7 +79,7 @@ static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
 static int obstSorte(const char *id) { for (int i = 0; i < NOBST; i++) if (!strcmp(OBST[i].id, id)) return i; return 0; }
 typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; int terrain; char si[48], refus[160]; } Passage;   /* terrain : la porte d'une maison du village ; si : fermé tant que c'est faux */
 typedef struct { int id, x, y, terrain, rang; } Parcelle;                        /* une parcelle de jardin (village.h) */
-typedef struct { int id, x, y, terrain, x0, y0, x1, y1; } Enclos;               /* l'enclos d'un terrain : son portillon, son pré */
+typedef struct { int id, x, y, terrain, x0, y0, x1, y1, animones; } Enclos;               /* l'enclos d'un terrain : son portillon, son pré */
 typedef struct { int esp, min, max, poids, moment; char date[24]; } Rencontre;   /* moment : RM_JOUR… (comme Animone 2D) ; date : « 10-25..11-02 » */
 enum { RM_TOUJOURS, RM_JOUR, RM_NUIT, RM_PLUIE, RM_NEIGE, RM_PECHE, RM_RARE, RM_DATE };
 static const char *RM_NOMS[7] = {"", "jour", "nuit", "pluie", "neige", "eau", "rare"};
@@ -454,6 +454,7 @@ static cJSON *tourGenerer(int etage);   /* tour.h */
 static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des décors (étape 82) */
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
 static void fermeAcces(const char *id, cJSON *j);                 /* ferme.h : le chemin de la ferme, depuis le ranch */
+static void domaineCarte(const char *id, cJSON *j);               /* domaine.h : le domaine comme son habitant l'a arrangé */
 static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
 static void clubCarte(const char *id, cJSON *j);                  /* duel_club.h : le Club des Cartes dans sa ville */
 static void museeAcces(const char *id, cJSON *j);                 /* musee.h : le musée dans son village */
@@ -465,7 +466,7 @@ static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
-    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j); museeAcces(id, j); transportsCarte(id, j); quetes3dCarte(id, j); vieVillageCarte(id, j);
+    chantier3dCarte(id, j); maison3dCarte(id, j); domaineCarte(id, j); fermeAcces(id, j); clubCarte(id, j); museeAcces(id, j); transportsCarte(id, j); quetes3dCarte(id, j); vieVillageCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
     C.ndetails = 0;
@@ -553,7 +554,7 @@ static int carteCharger(const char *id) {
         const char *ty = jstr(o, "type", "maison");
         DECOR_ANGLE = cJSON_IsNumber(cJSON_GetObjectItem(o, "angle")) ? (float)jnum(o, "angle", 0) * PI / 180 : DECOR_SANS_ANGLE;   /* tourné dans l'atelier */
         lumDebut(ty, v3(x + .5f, 0, y + .5f), 1, 0);
-        if (!strcmp(id, "village-joueurs") && strcmp(ty, "serre") && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
+        if (((!strcmp(id, "village-joueurs") && strcmp(ty, "serre")) || cJSON_IsTrue(cJSON_GetObjectItem(o, "joueur"))) && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
             C.fac[C.nfac].x = x; C.fac[C.nfac].y = y; snprintf(C.fac[C.nfac].orig, 24, "%s", ty); C.nfac++; }
         else {
             int v0 = cd.n;
@@ -684,7 +685,7 @@ static int carteCharger(const char *id) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "enclos")) if (C.nencl < MAX_ENCLOS) {
         Enclos *e = &C.encl[C.nencl++];
         e->id = (int)jnum(o, "id", 0); e->x = (int)jnum(o, "x", 0); e->y = (int)jnum(o, "y", 0); e->terrain = (int)jnum(o, "terrain", 0);
-        e->x0 = (int)jnum(o, "x0", e->x); e->y0 = (int)jnum(o, "y0", e->y); e->x1 = (int)jnum(o, "x1", e->x0); e->y1 = (int)jnum(o, "y1", e->y0);
+        e->animones = cJSON_IsTrue(cJSON_GetObjectItem(o, "animones")); e->x0 = (int)jnum(o, "x0", e->x); e->y0 = (int)jnum(o, "y0", e->y); e->x1 = (int)jnum(o, "x1", e->x0); e->y1 = (int)jnum(o, "y1", e->y0);
     }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "rencontres")) if (C.nrenc < MAX_RENC) {
         int e = espIdx(jstr(o, "animone", "")); if (e < 0) continue;
