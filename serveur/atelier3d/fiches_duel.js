@@ -4,9 +4,9 @@
 (() => {
 const {D, page, val, num, appel, charger} = D2;
 
-const DUEL_TYPES = ['douceur', 'feuille', 'flamme', 'onde', 'brise', 'caillou', 'etincelle', 'metal', 'ombre'];
+const DUEL_TYPES = ['douceur', 'feuille', 'flamme', 'onde', 'brise', 'caillou', 'etincelle', 'metal', 'ombre', 'givre', 'lumiere'];
 const DUEL_CAPS = {'': '(aucune)', 'premier-coup': 'Premier coup', 'bouclier': 'Bouclier', 'regeneration': 'Régénération', 'piquant': 'Piquant', 'intimidant': 'Intimidant',
-  croissance: 'Croissance (+1/+1 par tour)', fureur: 'Fureur (+3 attaque à mi-PV)', plongee: 'Plongée (sous l\'eau)', batterie: 'Batterie (énergie gardée)', harmonie: 'Harmonie (+1 par Animone)'};
+  croissance: 'Croissance (+1/+1 par tour)', fureur: 'Fureur (+3 attaque à mi-PV)', plongee: 'Plongée (sous l\'eau)', batterie: 'Batterie (énergie gardée)', harmonie: 'Harmonie (+1 par Animone)', maree: 'Marée (plus fort quand la marée porte son type)'};
 const DUEL_POUVOIRS = {'': '(pas de pouvoir)', meneur: 'Meneur', gardien: 'Gardien', guerisseur: 'Guérisseur', source: 'Source', sage: 'Sage'};
 const DUEL_ATT_EFFETS = {'': '(sans effet)', brulure: 'Brûlure', poison: 'Poison', sommeil: 'Sommeil', draine: 'Draine', soin: 'Soin', affaiblir: 'Affaiblit', renfort: 'Renfort', double: '2 cibles', percer: 'Perce'};
 const DUEL_TALENT_CAP = {vif: 'premier-coup', robuste: 'bouclier', immunite: 'bouclier', regeneration: 'regeneration', guerison: 'regeneration', piquant: 'piquant', intimidant: 'intimidant'};
@@ -17,11 +17,15 @@ const DUEL_EFFETS = {
          'soin-animones': 'Soigne mes Animones', pioche: 'Piocher des cartes', attaque: '+ attaque à mes Animones', bouclier: 'Bouclier à mes Animones',
          echange: 'Une de mes Animones revient en main', capture: "Vole une Animone adverse (PV ≤ valeur)",
          endormir: "Endort une Animone adverse (tours)", empoisonner: 'Empoisonne une Animone adverse', 'bruler-tous': 'Brûle les Animones adverses (tours)',
-         grandir: '+ attaque et + PV à mes Animones', energie: "+ énergie"},
-  objet: {pv: '+ PV', attaque: '+ attaque', cape: 'Esquive la prochaine attaque', plume: 'Peut attaquer tout de suite', couronne: '+ attaque et + PV'},
+         grandir: '+ attaque et + PV à mes Animones', energie: "+ énergie",
+         guerir: 'Guérit et soigne mes Animones', 'voler-energie': "Prend de l'énergie à l'adversaire", dissiper: 'Enlève la météo et le terrain adverse (valeur 2 : et le piège)'},
+  objet: {pv: '+ PV', attaque: '+ attaque', cape: 'Esquive la prochaine attaque', plume: 'Peut attaquer tout de suite', couronne: '+ attaque et + PV', epines: "L'attaquant perd (valeur) PV", regenere: '+ PV à chaque tour', lanterne: "+ énergie à chaque tour", doudou: 'K.O. : piocher des cartes'},
   piege: {filet: 'Bloque la prochaine attaque', contre: "L'attaquant perd (valeur) PV", embuscade: "La prochaine Animone posée perd (valeur) PV", miroir: "L'attaque revient sur l'attaquant",
-          tourbillon: "La prochaine Animone posée retourne en main"},
-  terrain: {terrain: '+ attaque aux Animones du type'}, meteo: {meteo: '+ attaque à un type, -1 à un autre (les deux joueurs)'}};
+          tourbillon: "La prochaine Animone posée retourne en main", berceuse: "L'attaquant s'endort (tours)", voleur: "L'adversaire pose une Animone : il perd de l'énergie, tu la gagnes"},
+  terrain: {terrain: '+ attaque aux Animones du type', 'terrain-soin': 'Soigne les Animones du type à chaque tour', 'terrain-abri': 'Les Animones du type subissent moins de dégâts',
+            'terrain-source': "+ énergie par tour avec une Animone du type"},
+  meteo: {meteo: '+ attaque à un type, -1 à un autre (les deux joueurs)', 'meteo-soin': 'Soigne toutes les Animones à chaque tour (les deux joueurs)',
+          'meteo-tempete': 'À chaque tour, tous perdent des PV sauf le type', 'meteo-energie': '+ énergie par tour pour les deux joueurs'}};
 const DUEL_RARETES = {commune: 'Commune', rare: 'Rare', legendaire: 'Légendaire'};
 
 /* une carte Animone calculée d'après la fiche de la créature (comme tools/gen_cartes_duel.py) */
@@ -55,13 +59,14 @@ const DUEL_MECA_TEXTE = {'': 'Évolutions, objets, pièges et terrains.',
   plongee: "Plongée : tant qu'elle n'a pas attaqué, l'Animone est sous l'eau. On ne peut ni la viser ni l'attaquer.",
   batterie: "Batterie : à la fin de ton tour, si tu as gardé de l'énergie, l'Animone gagne +1 attaque et +1 PV (3 fois au plus).",
   harmonie: "Harmonie : l'Animone a +1 attaque pour chaque autre Animone sur ton tapis."};
-const DUEL_NOM_TYPE = {douceur: 'Douceur', feuille: 'Feuille', flamme: 'Flamme', onde: 'Onde', brise: 'Brise', caillou: 'Caillou', etincelle: 'Étincelle', metal: 'Métal', ombre: 'Ombre'};
-const DUEL_COUL_TYPE = {douceur: '#e85d9a', feuille: '#3f9a52', flamme: '#e0612f', onde: '#2f6fb0', brise: '#6bc8ff', caillou: '#b06a3a', etincelle: '#e0a92a', metal: '#8a97a8', ombre: '#6a5acd'};
-const DUEL_FAIBLE = {douceur: 'ombre', feuille: 'flamme', flamme: 'onde', onde: 'etincelle', brise: 'caillou', caillou: 'feuille', etincelle: 'caillou', metal: 'flamme', ombre: 'douceur'};
+const DUEL_NOM_TYPE = {douceur: 'Douceur', feuille: 'Feuille', flamme: 'Flamme', onde: 'Onde', brise: 'Brise', caillou: 'Caillou', etincelle: 'Étincelle', metal: 'Métal', ombre: 'Ombre', givre: 'Givre', lumiere: 'Lumière'};
+const DUEL_COUL_TYPE = {douceur: '#e85d9a', feuille: '#3f9a52', flamme: '#e0612f', onde: '#2f6fb0', brise: '#6bc8ff', caillou: '#b06a3a', etincelle: '#e0a92a', metal: '#8a97a8', ombre: '#6a5acd', givre: '#8fd8f0', lumiere: '#ffe27a'};
+const DUEL_FAIBLE = {douceur: 'ombre', feuille: 'flamme', flamme: 'onde', onde: 'etincelle', brise: 'caillou', caillou: 'feuille', etincelle: 'caillou', metal: 'flamme', ombre: 'douceur', givre: 'flamme', lumiere: 'ombre'};
 const DUEL_TERRAINS = {douceur: ['Jardin sucré', 'Salon de thé'], feuille: ['Forêt profonde', 'Clairière'], flamme: ['Cratère', 'Four à pain'], onde: ['Récif', 'Cascade'],
-  brise: ['Plateau venteux', 'Nuages'], caillou: ['Canyon', 'Grotte'], etincelle: ['Centrale', 'Pic foudroyé'], metal: ['Atelier', 'Mine de fer'], ombre: ['Manoir', 'Bois noir']};
+  brise: ['Plateau venteux', 'Nuages'], caillou: ['Canyon', 'Grotte'], etincelle: ['Centrale', 'Pic foudroyé'], metal: ['Atelier', 'Mine de fer'], ombre: ['Manoir', 'Bois noir'],
+  givre: ['Lac gelé', 'Village de neige'], lumiere: ['Phare', 'Serre dorée']};
 const DUEL_METEOS = {douceur: 'Arc-en-ciel', feuille: 'Grand soleil', flamme: 'Canicule', onde: 'Pluie battante', brise: 'Grand vent', caillou: 'Tempête de sable',
-  etincelle: 'Orage', metal: 'Grêle', ombre: 'Nuit noire'};
+  etincelle: 'Orage', metal: 'Grêle', ombre: 'Nuit noire', givre: 'Neige douce', lumiere: 'Aurore'};
 /* les autres cartes : [sorte, effet, coût, valeur, rareté, noms possibles, texte] (le texte : # = la valeur) */
 const DUEL_MODELES = [
   ['sort', 'soin', 1, 4, 'commune', ['Baie dorée', 'Tisane', 'Pique-nique'], 'Tu regagnes # PV.'],
@@ -239,33 +244,33 @@ page('duel', ['duel.json'], async () => {
         <table class="tableau"><tr><th></th><th>Carte</th><th>Type / effet</th><th>Coût</th><th>Attaque</th><th>PV</th><th>Capacité, pouvoir / valeur</th><th>Attaques (la 2e : spéciale)</th><th>Évolue de (coût)</th><th>Rareté</th><th></th></tr>
         ${e.cartes.map((c, i) => (c.sorte || 'animone') !== 'animone'
           ? `<tr data-k="${i}"><td><select class="k_sorte" style="min-width:120px">${opt(DUEL_SORTES, c.sorte)}</select></td><td><input class="k_nom" value="${esc(c.nom || '')}" style="width:150px"><br><input class="k_texte" value="${esc(c.texte || '')}" style="width:260px" placeholder="texte de la carte"></td>
-             <td><select class="k_effet">${opt(DUEL_EFFETS[c.sorte] || DUEL_EFFETS.sort, c.effet)}</select>
-               ${c.sorte === 'terrain' || c.sorte === 'meteo' ? `<br><select class="k_type">${DUEL_TYPES.map(t => `<option${c.type === t ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}
-               ${c.sorte === 'meteo' ? ` affaiblit <select class="k_malus">${DUEL_TYPES.map(t => `<option${c.malus === t ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}</td>
+             <td><select class="k_effet" style="min-width:230px">${opt(DUEL_EFFETS[c.sorte] || DUEL_EFFETS.sort, c.effet)}</select>
+               ${c.sorte === 'terrain' || c.sorte === 'meteo' ? `<br><select class="k_type" style="min-width:110px">${DUEL_TYPES.map(t => `<option${c.type === t ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}
+               ${c.sorte === 'meteo' && c.effet === 'meteo' ? ` affaiblit <select class="k_malus" style="min-width:110px">${DUEL_TYPES.map(t => `<option${c.malus === t ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}</td>
              <td><input class="k_cout" type="number" min="0" max="9" value="${c.cout}" style="width:50px"></td>
              <td></td><td></td><td><input class="k_val" type="number" min="1" max="20" value="${c.valeur || 1}" style="width:50px"></td><td></td><td></td>
-             <td><select class="k_rar">${opt(DUEL_RARETES, c.rarete)}</select></td><td><button class="danger k_suppr">×</button></td></tr>`
+             <td><select class="k_rar" style="min-width:110px">${opt(DUEL_RARETES, c.rarete)}</select></td><td><button class="danger k_suppr">×</button></td></tr>`
           : `<tr data-k="${i}"><td><img src="/animones2d/${esc(c.espece)}.png" style="height:40px" onerror="this.remove()"></td>
              <td>${esc((especes[c.espece] || {}).nom || c.espece)}</td>
-             <td><select class="k_type">${DUEL_TYPES.map(t => `<option${c.type === t ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
+             <td><select class="k_type" style="min-width:110px">${DUEL_TYPES.map(t => `<option${c.type === t ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
              <td><input class="k_cout" type="number" min="0" max="9" value="${c.cout}" style="width:50px"></td>
              <td><input class="k_atq" type="number" min="0" max="30" value="${c.attaque}" style="width:50px"></td>
              <td><input class="k_pv" type="number" min="1" max="30" value="${c.pv}" style="width:50px"></td>
-             <td><select class="k_cap">${opt(DUEL_CAPS, c.capacite || '')}</select><br><select class="k_pouv">${opt(DUEL_POUVOIRS, c.pouvoir || '')}</select></td>
+             <td><select class="k_cap" style="min-width:140px">${opt(DUEL_CAPS, c.capacite || '')}</select><br><select class="k_pouv" style="min-width:140px">${opt(DUEL_POUVOIRS, c.pouvoir || '')}</select></td>
              <td style="white-space:nowrap">${[0, 1].map(k => { const a = (c.attaques || [])[k] || {};
                return `<input class="k_an${k}" value="${esc(a.nom || '')}" placeholder="${k ? '(pas de 2e attaque)' : 'Attaque'}" style="width:120px">${k ? ` coût <input class="k_ac1" type="number" min="1" max="3" value="${a.cout || 1}" style="width:40px">
                  +<input class="k_ad1" type="number" min="0" max="9" value="${a.degats || 0}" style="width:40px"> dégâts <select class="k_ae1">${opt(DUEL_ATT_EFFETS, a.effet || '')}</select>
                  <input class="k_av1" type="number" min="1" max="9" value="${a.valeur || 1}" style="width:40px">` : ''}`; }).join('<br>')}</td>
              <td><input class="k_evo" list="d_especes" value="${esc(c.evolueDe || '')}" style="width:110px" placeholder="(aucune)">
                <input class="k_cevo" type="number" min="0" max="9" value="${c.coutEvo ?? ''}" style="width:45px"></td>
-             <td><select class="k_rar">${opt(DUEL_RARETES, c.rarete)}</select></td><td><button class="danger k_suppr">×</button></td></tr>`).join('')}</table>
+             <td><select class="k_rar" style="min-width:110px">${opt(DUEL_RARETES, c.rarete)}</select></td><td><button class="danger k_suppr">×</button></td></tr>`).join('')}</table>
         <div class="barre"><select id="d_esp">${D.creatures.filter(c => !avecCarte.has(c.id)).map(c => `<option value="${c.id}">${esc(c.nom)}</option>`).join('')}</select>
           <button class="petit" id="d_ajA">+ Carte de cet Animone</button> <button class="petit" id="d_ajS">+ Une action, un objet, un piège ou un terrain</button></div>` : ''}</div>
     <div class="boite"><h2>Fabriquer une nouvelle édition</h2>
       <p class="aide">L'atelier prend des Animones qui n'ont pas encore de carte (d'abord ceux des types choisis, et leurs évolutions),
         calcule leurs cartes et leurs attaques, donne la mécanique à environ 2 Animones sur 5 et ajoute des actions, objets, pièges, terrains
         (et météos) : 40 % des cartes. Tout reste modifiable ensuite ; rien n'est enregistré avant « Enregistrer ».
-        ${D.creatures.filter(c => !avecCarte.has(c.id)).length} Animones n'ont pas encore de carte. 16 éditions et 600 cartes au plus.</p>
+        ${D.creatures.filter(c => !avecCarte.has(c.id)).length} Animones n'ont pas encore de carte. 16 éditions et 900 cartes au plus.</p>
       <div class="barre">Nom <input id="n_nom" value="Édition ${du.extensions.length + 1}" style="width:220px" maxlength="38">
         Thème <input id="n_theme" placeholder="Une phrase : l'histoire de l'édition" style="width:360px" maxlength="95"></div>
       <div class="barre">Types mis en avant (1 à 3) : ${DUEL_TYPES.map(t => `<label class="case" style="white-space:nowrap;margin:0"><input type="checkbox" class="n_type" value="${t}"> ${DUEL_NOM_TYPE[t]}</label>`).join(' ')}</div>
@@ -295,10 +300,10 @@ page('duel', ['duel.json'], async () => {
       const prises = new Set(du.extensions.flatMap(x => x.cartes.map(c => c.id)));
       const t0 = types[0] || '';
       const e2 = duelEditionTheme({id: 'pack-' + n, nom, theme: val('n_theme').trim(), types, meca, total,
-        symbole: t0 ? 7 + DUEL_TYPES.indexOf(t0) : Math.min(15, du.extensions.length), couleur: DUEL_COUL_TYPE[t0] || '#ffd23f'}, deja, prises);
+        symbole: t0 ? Math.min(15, 7 + DUEL_TYPES.indexOf(t0)) : Math.min(15, du.extensions.length), couleur: DUEL_COUL_TYPE[t0] || '#ffd23f'}, deja, prises);
       if (!e2.cartes.some(c => c.sorte === 'animone')) { dire("Tous les Animones ont déjà une carte : ajoute d'abord de nouveaux Animones.", false); return; }
       const nbCartes = du.extensions.reduce((s, x) => s + x.cartes.length, 0) + e2.cartes.length;
-      if (nbCartes > 600) { dire(`Ça ferait ${nbCartes} cartes en tout (600 au plus) : fabrique une édition plus petite ou supprime-en une.`, false); return; }
+      if (nbCartes > 900) { dire(`Ça ferait ${nbCartes} cartes en tout (900 au plus) : fabrique une édition plus petite ou supprime-en une.`, false); return; }
       du.extensions.push(e2); ext = du.extensions.length - 1; dessiner();
       const nbA = e2.cartes.filter(c => c.sorte === 'animone').length;
       dire(`« ${nom} » : ${e2.cartes.length} cartes fabriquées (${nbA} Animones${nbA < total * 0.6 - 0.5 ? ` : il ne restait que ${nbA} Animones sans carte` : ''}). Vérifie-les puis Enregistrer.`, true);
@@ -314,6 +319,8 @@ page('duel', ['duel.json'], async () => {
           c.id = c.sorte + '-' + c.id.replace(/^(sort|objet|piege|terrain|meteo)-/, ''); if (c.sorte === 'terrain' || c.sorte === 'meteo') c.type = c.type || 'feuille'; else delete c.type;
           if (c.sorte === 'meteo') c.malus = c.malus || 'flamme'; else delete c.malus; dessiner(); }; }
     }
+    /* la météo « + un type, - un autre » demande aussi le type affaibli */
+    for (const s of document.querySelectorAll('tr[data-k] .k_effet')) s.onchange = () => { lire(); const c = e.cartes[+s.closest('tr').dataset.k]; if (c.effet === 'meteo') c.malus = c.malus || DUEL_FAIBLE[c.type]; dessiner(); };
     for (const tr of document.querySelectorAll('tr[data-d]')) tr.querySelector('.r_suppr').onclick = () => { lire(); du.dresseurs.splice(+tr.dataset.d, 1); dessiner(); };
     $('r_ajout').onclick = () => { lire(); du.dresseurs.push({carte: (D.cartes[0] || {}).id || '', nom: 'Joueur de cartes', niveau: 1, argent: 60, texte: 'Un petit duel de cartes ?'}); dessiner(); };
     $('d_ok').onclick = async () => {
@@ -339,7 +346,7 @@ page('duel', ['duel.json'], async () => {
       for (const tr of document.querySelectorAll('tr[data-k]')) {
         const c = e.cartes[+tr.dataset.k], q = k => tr.querySelector(k);
         c.cout = +q('.k_cout').value; c.rarete = q('.k_rar').value;
-        if ((c.sorte || 'animone') !== 'animone') { c.nom = q('.k_nom').value; c.texte = q('.k_texte').value; c.effet = q('.k_effet').value; c.valeur = +q('.k_val').value;
+        if ((c.sorte || 'animone') !== 'animone') { c.nom = q('.k_nom').value; c.texte = q('.k_texte').value; c.effet = q('.k_effet').value; c.valeur = +q('.k_val').value; if (c.effet !== 'meteo') delete c.malus;
           if (q('.k_type')) c.type = q('.k_type').value; if (q('.k_malus')) c.malus = q('.k_malus').value; }
         else { c.type = q('.k_type').value; c.attaque = +q('.k_atq').value; c.pv = +q('.k_pv').value; const cap = q('.k_cap').value; if (cap) c.capacite = cap; else delete c.capacite;
           const po = q('.k_pouv').value; if (po) c.pouvoir = po; else delete c.pouvoir;
@@ -361,4 +368,53 @@ page('duel', ['duel.json'], async () => {
   };
   dessiner();
 });
+
+/* duel3d.json (source/duel3d.h, duel_plus.h, duel_club.h) : les cartes en 3D, variantes, boosters, decks de départ, album, défis, duel classé, coupe, club, bourse */
+const OPT_TYPE = DUEL_TYPES.map(t => [t, DUEL_NOM_TYPE[t]]);
+const MOTIFS = [['fleur', 'Fleurs'], ['etoile', 'Étoiles'], ['flocon', 'Flocons'], ['flamme', 'Flammes'], ['feuille', 'Feuilles'], ['losange', 'Losanges'], ['rond', 'Ronds']];
+const DEFIS = [['jouer', 'Jouer un duel'], ['gagner', 'Gagner un duel'], ['en-forme', 'Gagner avec 10 PV ou plus'], ['animone', 'Poser une Animone'], ['evoluer', 'Faire évoluer une Animone'],
+  ['action', 'Jouer une carte Action'], ['objet', 'Jouer une carte Objet'], ['piege', 'Poser un piège'], ['terrain', 'Poser un terrain'], ['meteo', 'Jouer une météo'], ['super', 'Une attaque super efficace'],
+  ['booster', 'Ouvrir un booster'], ['club', 'Gagner un duel au club'], ['classe', 'Jouer un duel classé']];
+const NB = (cle, nom, min, max, aide) => ({cle, nom, type: 'nombre', min, max, aide}), OUI = (cle, nom) => ({cle, nom, type: 'case'});
+const JOUEUR = [{cle: 'id', nom: 'Identifiant'}, {cle: 'nom', nom: 'Nom'}, NB('niveau', 'Niveau (1 à 5)', 1, 5), {cle: 'type', nom: 'Type de son deck', type: 'choix', choix: OPT_TYPE}, NB('pieces', 'Pièces', 0)];
+page('duel3d', ['duel3d.json'], D2.pageReglages({
+  titre: 'Cartes 3D, club et classé', fichier: 'duel3d.json', cle: 'duel3d',
+  aide: "Tout ce qui entoure le Duel d'Animones. Les cartes elles-mêmes (en créer, les changer) sont dans l'onglet <a href=\"#duel\">Duel d'Animones</a>. Les joueurs reçoivent les changements quand tu cliques sur Publier.",
+  sections: [
+    {titre: 'Les cartes en 3D', aide: "L'Animone sort de sa carte quand on la pose et fait son attaque animée. Chaque joueur peut aussi l'enlever dans ses options.",
+     champs: [OUI('cartes3d.actif', 'Les Animones sortent des cartes'), OUI('cartes3d.debout', 'Elles restent debout sur leur carte'), NB('cartes3d.taille', 'Leur taille (%)', 40, 200),
+              NB('cartes3d.entree', "Durée de l'entrée (secondes)", 0.6, 6), NB('cartes3d.attaque', "Durée de l'attaque (secondes)", 0.6, 6), NB('cartes3d.sombre', 'Fond assombri pendant la scène (%)', 0, 95)]},
+    {titre: 'Les cartes à variante rare', aide: "Les 9 variantes rares des Animones existent aussi en cartes, avec leur cadre. Une carte sur « 1 carte sur » (0 : jamais) sort d'un booster avec une variante.",
+     champs: [OUI('variantes.actif', 'Des variantes dans les boosters'), NB('variantes.chance', 'Une variante : 1 carte sur', 0), NB('variantes.premium', 'Dans un booster Premium : 1 carte sur', 0),
+              {cle: 'variantes.cadres', nom: 'Les cadres', type: 'lignes', aide: "L'identifiant est celui de la variante (page Variantes rares).", nouvelle: {id: '', couleur: '#ff9ac4', motif: 'fleur'},
+               colonnes: [{cle: 'id', nom: 'Variante'}, {cle: 'couleur', nom: 'Couleur', type: 'couleur'}, {cle: 'motif', nom: 'Motif', type: 'choix', choix: MOTIFS}]}]},
+    {titre: 'Les boosters', aide: "Leurs prix et leur nombre de cartes sont dans l'onglet Duel d'Animones.",
+     champs: [NB('boosters.victoire', 'Un booster gagné après une victoire (%)', 0, 100), OUI('boosters.scene', "L'animation d'ouverture")]},
+    {titre: 'Les decks de départ', aide: "Un deck par type, à choisir au début ou à acheter. Les cartes : leurs identifiants séparés par des virgules, une carte en double est écrite deux fois.",
+     champs: [NB('departs.offerts', 'Nombre de decks offerts', 0, 11), {cle: 'departs.decks', nom: 'Les decks', type: 'lignes', nouvelle: {id: '', nom: 'Nouveau deck', type: 'douceur', prix: 900, texte: '', cartes: []},
+               colonnes: [{cle: 'id', nom: 'Identifiant'}, {cle: 'nom', nom: 'Nom'}, {cle: 'type', nom: 'Type', type: 'choix', choix: OPT_TYPE}, NB('prix', 'Prix', 0), {cle: 'texte', nom: 'Texte', type: 'long'}, {cle: 'cartes', nom: 'Ses cartes', type: 'mots'}]}]},
+    {titre: "L'album", aide: 'La récompense de chaque palier de cartes différentes.',
+     champs: [{cle: 'album.paliers', nom: 'Les paliers', type: 'lignes', nouvelle: {cartes: 100, pieces: 500, boosters: 1}, colonnes: [NB('cartes', 'Cartes différentes', 1), NB('pieces', 'Pièces', 0), NB('boosters', 'Boosters', 0)]}]},
+    {titre: 'Les défis du jour', aide: 'Chaque jour, le jeu en tire quelques-uns dans cette liste.',
+     champs: [OUI('defis.actif', 'Des défis chaque jour'), NB('defis.nombre', 'Défis par jour', 1, 5), {cle: 'defis.liste', nom: 'La liste', type: 'lignes', nouvelle: {id: '', texte: 'Gagne un duel', quoi: 'gagner', n: 1, pieces: 100, boosters: 0},
+               colonnes: [{cle: 'id', nom: 'Identifiant'}, {cle: 'texte', nom: 'Texte'}, {cle: 'quoi', nom: 'À faire', type: 'choix', choix: DEFIS}, NB('n', 'Combien de fois', 1), NB('pieces', 'Pièces', 0), NB('boosters', 'Boosters', 0)]}]},
+    {titre: 'Le duel classé', aide: "Les joueurs se rencontrent en direct. Si personne n'est là, le jeu fait jouer le deck d'un autre joueur, ou un membre du club.",
+     champs: [OUI('classe.actif', 'Ouvert'), NB('classe.attente', "Attente d'un joueur en direct (secondes)", 0, 120), NB('classe.depart', 'Points au départ', 0), NB('classe.force', 'Points en jeu par duel', 4, 100), NB('classe.pieces', 'Pièces par victoire', 0),
+              OUI('classe.saison', 'Une nouvelle saison chaque mois'),
+              {cle: 'classe.rangs', nom: 'Les rangs', type: 'lignes', nouvelle: {nom: 'Nouveau rang', points: 1000, couleur: '#ffd23f'}, colonnes: [{cle: 'nom', nom: 'Rang'}, NB('points', 'À partir de (points)', 0), {cle: 'couleur', nom: 'Couleur', type: 'couleur'}]},
+              {cle: 'classe.lots', nom: 'Les récompenses de fin de saison', type: 'lignes', aide: 'Selon le meilleur rang atteint : le lot le plus haut compte.', nouvelle: {points: 1000, pieces: 300, boosters: 1}, colonnes: [NB('points', 'À partir de (points)', 0), NB('pieces', 'Pièces', 0), NB('boosters', 'Boosters', 0)]}]},
+    {titre: 'La coupe du week-end', aide: 'Chaque joueur a quelques duels pour marquer des points. Les lots partent par courrier à la fin.',
+     champs: [OUI('coupe.actif', 'Ouverte'), {cle: 'coupe.nom', nom: 'Son nom'}, {cle: 'coupe.jours', nom: 'Les jours de la coupe', type: 'jours'}, NB('coupe.duels', 'Duels par joueur', 1, 50), NB('coupe.victoire', 'Points par victoire', 0, 100), NB('coupe.defaite', 'Points par défaite', 0, 100),
+              {cle: 'coupe.lots', nom: 'Les lots', type: 'lignes', aide: "Jusqu'à cette place ; 99 ou plus : tous les autres.", nouvelle: {place: 10, pieces: 100, boosters: 1}, colonnes: [NB('place', "Jusqu'à la place", 1), NB('pieces', 'Pièces', 0), NB('boosters', 'Boosters', 0)]}]},
+    {titre: 'Le Club des Cartes', aide: "La maison est posée sur la carte choisie. Sa forme se change dans Modèles 3D → Décors, son intérieur dans l'onglet Cartes. Une tenue : le texte d'apparence des <a href=\"#habitants\">Habitants</a>.",
+     champs: [OUI('club.actif', 'Le club est au village'), {cle: 'club.nom', nom: 'Son nom'}, {cle: 'club.carte', nom: 'Sur la carte', type: 'carte'}, NB('club.x', 'Case x', 0), NB('club.y', 'Case y', 0), {cle: 'club.batiment', nom: 'Le bâtiment (un décor 3D)'},
+              NB('club.battre', 'Membres à battre avant le champion', 0, 10), NB('club.boosters', 'Boosters du champion, la première fois', 0),
+              {cle: 'club.hote.nom', nom: "Qui accueille"}, {cle: 'club.hote.texte', nom: "Ce qu'il ou elle dit", type: 'long'}, {cle: 'club.hote.tenue', nom: 'Sa tenue', type: 'long'},
+              {cle: 'club.membres', nom: 'Les membres', type: 'lignes', nouvelle: {id: '', nom: 'Nouveau membre', texte: 'On joue ?', niveau: 1, type: 'douceur', pieces: 60, tenue: ''}, colonnes: [...JOUEUR, {cle: 'texte', nom: 'Dit', type: 'long'}, {cle: 'tenue', nom: 'Tenue', type: 'long'}]},
+              {cle: 'club.champions', nom: 'Les champions (un par semaine, à tour de rôle)', type: 'lignes', nouvelle: {id: '', nom: 'Nouveau champion', titre: '', texte: 'Montre-moi ton deck !', niveau: 5, type: 'lumiere', pieces: 400, tenue: ''},
+               colonnes: [...JOUEUR, {cle: 'titre', nom: 'Titre'}, {cle: 'texte', nom: 'Dit', type: 'long'}, {cle: 'tenue', nom: 'Tenue', type: 'long'}]}]},
+    {titre: "La bourse d'échange", aide: "Un joueur y pose une carte et dit laquelle il veut. L'échange se fait même s'il ne joue pas : sa carte arrive par courrier.",
+     champs: [OUI('bourse.actif', 'Ouverte'), NB('bourse.max', 'Annonces par joueur', 1, 20), NB('bourse.jours', "Durée d'une annonce (jours)", 1, 60)]},
+  ],
+}));
 })();

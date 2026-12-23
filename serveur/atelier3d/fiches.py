@@ -125,9 +125,10 @@ COMPTEURS_JEU = ('attraper', 'vaincre', 'recolter', 'pecher', 'cuisiner', 'march
              'ouvrir-collections', 'ouvrir-competences', 'ouvrir-succes', 'ouvrir-pedia', 'ouvrir-panneau', 'terrain', 'champs', 'ranch',
              'enclos', 'missions', 'equipe', 'cartes', 'miner', 'coudre', 'beaute', 'quetes', 'missions-jour', 'missions-semaine', 'ngplus')
 DUEL_EFFETS = {'sort': ('soin', 'degats', 'degats-tous', 'soin-animones', 'pioche', 'attaque', 'bouclier', 'echange', 'capture',
-                        'endormir', 'empoisonner', 'bruler-tous', 'grandir', 'energie'),
-               'objet': ('pv', 'attaque', 'cape', 'plume', 'couronne'), 'piege': ('filet', 'contre', 'embuscade', 'miroir', 'tourbillon'),
-               'terrain': ('terrain',), 'meteo': ('meteo',)}
+                        'endormir', 'empoisonner', 'bruler-tous', 'grandir', 'energie', 'guerir', 'voler-energie', 'dissiper'),
+               'objet': ('pv', 'attaque', 'cape', 'plume', 'couronne', 'epines', 'regenere', 'lanterne', 'doudou'),
+               'piege': ('filet', 'contre', 'embuscade', 'miroir', 'tourbillon', 'berceuse', 'voleur'),
+               'terrain': ('terrain', 'terrain-soin', 'terrain-abri', 'terrain-source'), 'meteo': ('meteo', 'meteo-soin', 'meteo-tempete', 'meteo-energie')}
 DUEL_CAPACITES = ('premier-coup', 'bouclier', 'regeneration', 'piquant', 'intimidant', 'croissance', 'fureur', 'plongee', 'batterie', 'harmonie', 'maree')
 DUEL_POUVOIRS = ('meneur', 'gardien', 'guerisseur', 'source', 'sage')
 DUEL_ATTAQUES = ('brulure', 'poison', 'sommeil', 'draine', 'soin', 'affaiblir', 'renfort', 'double', 'percer')
@@ -478,8 +479,8 @@ def f_duel(c):
             if mt:
                 ex['maree'] = mt
         exts.append(ex)
-    if len(ids) > 600:                                           # MAXCD dans duel.h
-        return {'erreur': "600 cartes au plus, toutes extensions comprises."}
+    if len(ids) > 900:                                           # MAXCD dans duel.h
+        return {'erreur': "900 cartes au plus, toutes extensions comprises."}
     dresseurs = []
     for x in (c.get('dresseurs') or [])[:64]:                    # MAXDD dans duel.h
         if not str(x.get('carte', '')).strip():
@@ -1025,7 +1026,7 @@ def f_village(c):
 
 
 # les réglages simples (pageReglages de fiches.js) : le fichier, et les parties que la page a le droit d'écrire (None : toutes)
-REGLAGES = {'boutiques.json': None, 'progression.json': None, 'duel-ligue.json': None, 'village.json': ('minage',), 'couleurs.json': None}
+REGLAGES = {'boutiques.json': None, 'progression.json': None, 'duel-ligue.json': None, 'village.json': ('minage',), 'couleurs.json': None, 'duel3d.json': None}
 
 
 def f_reglages(c):
@@ -1042,8 +1043,34 @@ def f_reglages(c):
         for x in [p for p in j.get('parBadges') or [] if isinstance(p, dict)] + [j.get('exploits'), j.get('ambulant')]:
             if isinstance(x, dict) and isinstance(x.get('objets'), list):
                 x['objets'] = ', '.join(map(str, x['objets']))
+    if f == 'duel3d.json':
+        err = _duel3d_verifier(j)
+        if err:
+            return {'erreur': err}
     S.atelier_ecrire(f, j)
     return {'ok': 1}
+
+
+def _duel3d_verifier(j):
+    """Les cartes citées par duel3d.json existent, les identifiants sont corrects ; renvoie le texte de l'erreur, ou None."""
+    du = S._lj('duel.json', {}) or {}
+    connues = {str(x.get('id')) for e in du.get('extensions') or [] for x in e.get('cartes') or []}
+    taille = _borne((du.get('regles') or {}).get('deck'), 8, 40, 20)
+    club = j.get('club') or {}
+    for quoi, liste in (('Le deck', (j.get('departs') or {}).get('decks')), ('Le membre', club.get('membres')), ('Le champion', club.get('champions')),
+                        ('Le défi', (j.get('defis') or {}).get('liste')), ('Le cadre', (j.get('variantes') or {}).get('cadres'))):
+        vus = set()
+        for x in liste or []:
+            i = str(x.get('id', ''))
+            if not ID_OK.match(i) or i in vus:
+                return "%s « %s » : il faut un identifiant différent pour chacun, en minuscules sans accent." % (quoi, x.get('nom') or i)
+            vus.add(i)
+            inconnues = [c for c in x.get('cartes') or [] if c not in connues]
+            if inconnues:
+                return "%s « %s » : la carte « %s » n'existe pas." % (quoi, x.get('nom') or i, inconnues[0])
+            if quoi == 'Le deck' and len(x.get('cartes') or []) != taille:
+                return "Le deck « %s » a %d cartes : il en faut %d." % (x.get('nom') or i, len(x.get('cartes') or []), taille)
+    return None
 
 
 def _release_json(rel):
@@ -1144,7 +1171,7 @@ def f_tout(c):
            'difficulte': (S._lj('combat.json', {}) or {}).get('difficulte') or {}, 'vieplus': {'minage': vil.get('minage') or {}},
            'village': vil.get('terrains') or {}, 'duelligue': S._lj('duel-ligue.json', {}) or {}}
     for cle in ('jeu', 'monde', 'jardin', 'fetes', 'recettes', 'missions', 'succes', 'raid', 'badges', 'maison', 'minijeux', 'duel', 'production', 'competences',
-                'collections', 'tutoriels', 'guide', 'boutiques', 'progression', 'couleurs'):
+                'collections', 'tutoriels', 'guide', 'boutiques', 'progression', 'couleurs', 'duel3d'):
         out[cle] = S._lj(cle + '.json', {}) or {}
     cartes, champions, drap = [], {}, {'champion'}
     for i in S._carte_ids():

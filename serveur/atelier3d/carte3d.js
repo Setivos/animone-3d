@@ -24,7 +24,7 @@ function habAngle(h) {
   const r = h.regard || 'y+'; return r === 'x+' ? Math.PI / 2 : r === 'x-' ? -Math.PI / 2 : r === 'y-' ? Math.PI : 0;
 }
 // l'enseigne d'un bâtiment (comme enseigneDe de source/interieurs.h) : la sienne, sinon ce qu'il y a derrière sa porte
-const ENSEIGNES = [['boutique', 'boutique'], ['nid-', 'nid'], ['arene-', 'arene'], ['laboratoire', 'labo'], ['salle-', 'jeux'], ['serre-', 'serre'], ['maison-the', 'the'], ['chalet-olaf', 'boutique']];
+const ENSEIGNES = [['boutique', 'boutique'], ['nid-', 'nid'], ['arene-', 'arene'], ['laboratoire', 'labo'], ['salle-', 'jeux'], ['serre-', 'serre'], ['maison-the', 'the'], ['chalet-olaf', 'boutique'], ['club-cartes', 'cartes']];
 function enseigneDe(c, b) {
   if (b.enseigne) return b.enseigne === '-' ? '' : b.enseigne;
   for (const p of c.passages || []) { const dx = p.x - b.x, dy = p.y - b.y; if (Math.abs(dx) > 1 || dy < 1 || dy > 3) continue;

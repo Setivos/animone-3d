@@ -60,6 +60,8 @@
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
 #include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */
 #include "duel_ligue.h"    /* la ligue des cartes et le draft entre amis */
+#include "duel3d.h"        /* les cartes en 3D, leurs variantes rares */
+#include "duel_plus.h"     /* boosters gardés, decks, album, défis */
 #include "cartes.h"        /* le Duel dans le monde 3D : joueurs de cartes, menu, boutiques */
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */

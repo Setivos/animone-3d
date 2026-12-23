@@ -8744,6 +8744,939 @@
     "lumiere",
     "brise"
    ]
+  },
+  {
+   "id": "cocon",
+   "nom": "Cocon des Saisons",
+   "symbole": 8,
+   "couleur": "#f0935a",
+   "theme": "Une saison après l'autre, on se retrouve bien au chaud.",
+   "mecanique": "Du confort : des objets à garder au chaud, des terrains qui soignent, protègent ou donnent de l'énergie, et des météos qui changent toute la partie.",
+   "seul3d": true,
+   "cartes": [
+    {
+     "id": "flocheton",
+     "sorte": "animone",
+     "espece": "flocheton",
+     "type": "givre",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "flochaton",
+     "sorte": "animone",
+     "espece": "flochaton",
+     "type": "givre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "commune",
+     "evolueDe": "flocheton",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lynxivre",
+     "sorte": "animone",
+     "espece": "lynxivre",
+     "type": "givre",
+     "cout": 5,
+     "attaque": 8,
+     "pv": 8,
+     "rarete": "legendaire",
+     "capacite": "premier-coup",
+     "evolueDe": "flochaton",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Griffe de Givre",
+       "cout": 2,
+       "degats": 3,
+       "effet": "affaiblir",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "meneur"
+    },
+    {
+     "id": "ourneige",
+     "sorte": "animone",
+     "espece": "ourneige",
+     "type": "givre",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "oursylve",
+     "sorte": "animone",
+     "espece": "oursylve",
+     "type": "givre",
+     "cout": 4,
+     "attaque": 5,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "regeneration",
+     "evolueDe": "ourneige",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Câlin Polaire",
+       "cout": 1,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "ourspolaris",
+     "sorte": "animone",
+     "espece": "ourspolaris",
+     "type": "givre",
+     "cout": 5,
+     "attaque": 6,
+     "pv": 10,
+     "rarete": "legendaire",
+     "capacite": "regeneration",
+     "evolueDe": "oursylve",
+     "coutEvo": 3,
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Avalanche",
+       "cout": 3,
+       "degats": 3,
+       "effet": "double",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "gardien"
+    },
+    {
+     "id": "sorbetin",
+     "sorte": "animone",
+     "espece": "sorbetin",
+     "type": "givre",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "regeneration",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "sorbetoile",
+     "sorte": "animone",
+     "espece": "sorbetoile",
+     "type": "givre",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 5,
+     "rarete": "rare",
+     "evolueDe": "sorbetin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Boule de Neige",
+       "cout": 1,
+       "degats": 1,
+       "effet": "sommeil",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "nivolune",
+     "sorte": "animone",
+     "espece": "nivolune",
+     "type": "givre",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Berceuse de Neige",
+       "cout": 2,
+       "degats": 1,
+       "effet": "soin",
+       "valeur": 2
+      }
+     ]
+    },
+    {
+     "id": "hermineige",
+     "sorte": "animone",
+     "espece": "hermineige",
+     "type": "givre",
+     "cout": 1,
+     "attaque": 3,
+     "pv": 1,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "herminoble",
+     "sorte": "animone",
+     "espece": "herminoble",
+     "type": "givre",
+     "cout": 3,
+     "attaque": 6,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "premier-coup",
+     "evolueDe": "hermineige",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Flocon",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lanterpin",
+     "sorte": "animone",
+     "espece": "lanterpin",
+     "type": "lumiere",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lanterlapin",
+     "sorte": "animone",
+     "espece": "lanterlapin",
+     "type": "lumiere",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 6,
+     "rarete": "rare",
+     "evolueDe": "lanterpin",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Lumière Douce",
+       "cout": 1,
+       "degats": 0,
+       "effet": "soin",
+       "valeur": 1
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "pissenlune",
+     "sorte": "animone",
+     "espece": "pissenlune",
+     "type": "lumiere",
+     "cout": 2,
+     "attaque": 2,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "croissance",
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "pissenlux",
+     "sorte": "animone",
+     "espece": "pissenlux",
+     "type": "lumiere",
+     "cout": 4,
+     "attaque": 5,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "croissance",
+     "evolueDe": "pissenlune",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Pluie de Graines",
+       "cout": 2,
+       "degats": 2,
+       "effet": "double",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "luciolet",
+     "sorte": "animone",
+     "espece": "luciolet",
+     "type": "lumiere",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "lucioluxe",
+     "sorte": "animone",
+     "espece": "lucioluxe",
+     "type": "lumiere",
+     "cout": 3,
+     "attaque": 5,
+     "pv": 4,
+     "rarete": "commune",
+     "capacite": "plongee",
+     "evolueDe": "luciolet",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "solaurion",
+     "sorte": "animone",
+     "espece": "solaurion",
+     "type": "lumiere",
+     "cout": 5,
+     "attaque": 9,
+     "pv": 7,
+     "rarete": "legendaire",
+     "capacite": "fureur",
+     "attaques": [
+      {
+       "nom": "Étincelle Dorée",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Grand Soleil",
+       "cout": 3,
+       "degats": 4,
+       "effet": "brulure",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "source"
+    },
+    {
+     "id": "patissou",
+     "sorte": "animone",
+     "espece": "patissou",
+     "type": "douceur",
+     "cout": 1,
+     "attaque": 1,
+     "pv": 2,
+     "rarete": "commune",
+     "capacite": "harmonie",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "patissoleil",
+     "sorte": "animone",
+     "espece": "patissoleil",
+     "type": "douceur",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "rare",
+     "capacite": "harmonie",
+     "evolueDe": "patissou",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Goûter Partagé",
+       "cout": 1,
+       "degats": 0,
+       "effet": "soin",
+       "valeur": 2
+      }
+     ],
+     "pouvoir": "guerisseur"
+    },
+    {
+     "id": "chocomou",
+     "sorte": "animone",
+     "espece": "chocomou",
+     "type": "douceur",
+     "cout": 2,
+     "attaque": 3,
+     "pv": 3,
+     "rarete": "commune",
+     "capacite": "piquant",
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "chocolune",
+     "sorte": "animone",
+     "espece": "chocolune",
+     "type": "douceur",
+     "cout": 4,
+     "attaque": 5,
+     "pv": 7,
+     "rarete": "rare",
+     "capacite": "piquant",
+     "evolueDe": "chocomou",
+     "coutEvo": 2,
+     "attaques": [
+      {
+       "nom": "Bousculade",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Chocolat Chaud",
+       "cout": 2,
+       "degats": 1,
+       "effet": "draine",
+       "valeur": 3
+      }
+     ]
+    },
+    {
+     "id": "minouflet",
+     "sorte": "animone",
+     "espece": "minouflet",
+     "type": "caillou",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 1,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "minouxe",
+     "sorte": "animone",
+     "espece": "minouxe",
+     "type": "caillou",
+     "cout": 3,
+     "attaque": 4,
+     "pv": 5,
+     "rarete": "commune",
+     "capacite": "bouclier",
+     "evolueDe": "minouflet",
+     "coutEvo": 1,
+     "attaques": [
+      {
+       "nom": "Jet de Gravier",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "nuageon",
+     "sorte": "animone",
+     "espece": "nuageon",
+     "type": "brise",
+     "cout": 1,
+     "attaque": 2,
+     "pv": 2,
+     "rarete": "commune",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      }
+     ]
+    },
+    {
+     "id": "cumulord",
+     "sorte": "animone",
+     "espece": "cumulord",
+     "type": "brise",
+     "cout": 4,
+     "attaque": 6,
+     "pv": 6,
+     "rarete": "rare",
+     "capacite": "intimidant",
+     "attaques": [
+      {
+       "nom": "Picoré",
+       "cout": 0,
+       "degats": 0
+      },
+      {
+       "nom": "Gros Nuage",
+       "cout": 2,
+       "degats": 2,
+       "effet": "percer",
+       "valeur": 1
+      }
+     ]
+    },
+    {
+     "id": "objet-echarpe",
+     "sorte": "objet",
+     "nom": "Grosse écharpe",
+     "cout": 1,
+     "effet": "regenere",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "L'Animone regagne 1 PV au début de ton tour."
+    },
+    {
+     "id": "objet-plaid",
+     "sorte": "objet",
+     "nom": "Plaid tout doux",
+     "cout": 3,
+     "effet": "regenere",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "L'Animone regagne 2 PV au début de ton tour."
+    },
+    {
+     "id": "objet-doudou",
+     "sorte": "objet",
+     "nom": "Doudou lapin",
+     "cout": 1,
+     "effet": "doudou",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Quand l'Animone est K.O., tu pioches 1 carte."
+    },
+    {
+     "id": "objet-malle",
+     "sorte": "objet",
+     "nom": "Malle aux souvenirs",
+     "cout": 2,
+     "effet": "doudou",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "Quand l'Animone est K.O., tu pioches 2 cartes."
+    },
+    {
+     "id": "objet-lanterne",
+     "sorte": "objet",
+     "nom": "Lanterne de poche",
+     "cout": 2,
+     "effet": "lanterne",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tu gagnes 1 énergie de plus à chaque tour tant que l'Animone la porte."
+    },
+    {
+     "id": "objet-marrons",
+     "sorte": "objet",
+     "nom": "Bogue de marron",
+     "cout": 1,
+     "effet": "epines",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Qui attaque l'Animone perd 1 PV."
+    },
+    {
+     "id": "objet-houx",
+     "sorte": "objet",
+     "nom": "Couronne de houx",
+     "cout": 2,
+     "effet": "epines",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "Qui attaque l'Animone perd 2 PV."
+    },
+    {
+     "id": "objet-pull",
+     "sorte": "objet",
+     "nom": "Pull tricoté main",
+     "cout": 2,
+     "effet": "pv",
+     "valeur": 4,
+     "rarete": "commune",
+     "texte": "+4 PV à l'Animone qui le porte."
+    },
+    {
+     "id": "objet-bonnet",
+     "sorte": "objet",
+     "nom": "Bonnet à pompon",
+     "cout": 1,
+     "effet": "attaque",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "+1 attaque à l'Animone qui le porte."
+    },
+    {
+     "id": "terrain-source-chaude",
+     "sorte": "terrain",
+     "nom": "Source chaude",
+     "cout": 2,
+     "effet": "terrain-soin",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tes Animones Givre regagnent 1 PV à chaque tour.",
+     "type": "givre"
+    },
+    {
+     "id": "terrain-verger",
+     "sorte": "terrain",
+     "nom": "Verger tranquille",
+     "cout": 2,
+     "effet": "terrain-soin",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tes Animones Feuille regagnent 1 PV à chaque tour.",
+     "type": "feuille"
+    },
+    {
+     "id": "terrain-salon",
+     "sorte": "terrain",
+     "nom": "Salon de thé",
+     "cout": 2,
+     "effet": "terrain-soin",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Tes Animones Douceur regagnent 1 PV à chaque tour.",
+     "type": "douceur"
+    },
+    {
+     "id": "terrain-igloo",
+     "sorte": "terrain",
+     "nom": "Igloo",
+     "cout": 2,
+     "effet": "terrain-abri",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones Givre subissent 1 dégât de moins.",
+     "type": "givre"
+    },
+    {
+     "id": "terrain-cabane",
+     "sorte": "terrain",
+     "nom": "Cabane perchée",
+     "cout": 2,
+     "effet": "terrain-abri",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones Brise subissent 1 dégât de moins.",
+     "type": "brise"
+    },
+    {
+     "id": "terrain-grotte",
+     "sorte": "terrain",
+     "nom": "Grotte aux cristaux",
+     "cout": 2,
+     "effet": "terrain-abri",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones Caillou subissent 1 dégât de moins.",
+     "type": "caillou"
+    },
+    {
+     "id": "terrain-cheminee",
+     "sorte": "terrain",
+     "nom": "Coin du feu",
+     "cout": 3,
+     "effet": "terrain-source",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "+1 énergie par tour si tu as une Animone Flamme.",
+     "type": "flamme"
+    },
+    {
+     "id": "terrain-observatoire",
+     "sorte": "terrain",
+     "nom": "Observatoire",
+     "cout": 3,
+     "effet": "terrain-source",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "+1 énergie par tour si tu as une Animone Lumière.",
+     "type": "lumiere"
+    },
+    {
+     "id": "terrain-moulin",
+     "sorte": "terrain",
+     "nom": "Vieux moulin",
+     "cout": 3,
+     "effet": "terrain-source",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "+1 énergie par tour si tu as une Animone Métal.",
+     "type": "metal"
+    },
+    {
+     "id": "meteo-bruine",
+     "sorte": "meteo",
+     "nom": "Bruine de printemps",
+     "cout": 1,
+     "effet": "meteo-soin",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : à son tour, chacun soigne ses Animones de 1 PV.",
+     "type": "onde"
+    },
+    {
+     "id": "meteo-blizzard",
+     "sorte": "meteo",
+     "nom": "Grand blizzard",
+     "cout": 2,
+     "effet": "meteo-tempete",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Météo : à chaque tour, les Animones perdent 1 PV, sauf les Givre.",
+     "type": "givre"
+    },
+    {
+     "id": "meteo-plomb",
+     "sorte": "meteo",
+     "nom": "Soleil de plomb",
+     "cout": 2,
+     "effet": "meteo-tempete",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Météo : à chaque tour, les Animones perdent 1 PV, sauf les Flamme.",
+     "type": "flamme"
+    },
+    {
+     "id": "meteo-orage-chaud",
+     "sorte": "meteo",
+     "nom": "Orage d'été",
+     "cout": 2,
+     "effet": "meteo-energie",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "Météo : chacun gagne 1 énergie de plus à chaque tour.",
+     "type": "etincelle"
+    },
+    {
+     "id": "meteo-ete-indien",
+     "sorte": "meteo",
+     "nom": "Été indien",
+     "cout": 1,
+     "effet": "meteo",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Météo : +1 attaque aux Animones Feuille, -1 aux Animones Givre.",
+     "type": "feuille",
+     "malus": "givre"
+    },
+    {
+     "id": "sort-grande-tisane",
+     "sorte": "sort",
+     "nom": "Grande tisane",
+     "cout": 2,
+     "effet": "guerir",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 2 PV et guérissent de tout."
+    },
+    {
+     "id": "sort-chocolat-chaud",
+     "sorte": "sort",
+     "nom": "Chocolat chaud",
+     "cout": 1,
+     "effet": "guerir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones regagnent 1 PV et guérissent de tout."
+    },
+    {
+     "id": "sort-chapardage",
+     "sorte": "sort",
+     "nom": "Chapardage",
+     "cout": 1,
+     "effet": "voler-energie",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tu prends 1 énergie à l'adversaire."
+    },
+    {
+     "id": "sort-grand-chapardage",
+     "sorte": "sort",
+     "nom": "Razzia de goûter",
+     "cout": 3,
+     "effet": "voler-energie",
+     "valeur": 3,
+     "rarete": "legendaire",
+     "texte": "Tu prends jusqu'à 3 énergies à l'adversaire."
+    },
+    {
+     "id": "sort-coup-de-balai",
+     "sorte": "sort",
+     "nom": "Coup de balai",
+     "cout": 1,
+     "effet": "dissiper",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Enlève la météo et le terrain adverse."
+    },
+    {
+     "id": "sort-grand-menage",
+     "sorte": "sort",
+     "nom": "Grand ménage",
+     "cout": 2,
+     "effet": "dissiper",
+     "valeur": 2,
+     "rarete": "rare",
+     "texte": "Enlève la météo, le terrain et le piège adverses."
+    },
+    {
+     "id": "sort-veillee",
+     "sorte": "sort",
+     "nom": "Veillée au coin du feu",
+     "cout": 3,
+     "effet": "grandir",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Tes Animones gagnent +1 attaque et +1 PV."
+    },
+    {
+     "id": "piege-berceuse",
+     "sorte": "piege",
+     "nom": "Boîte à musique",
+     "cout": 2,
+     "effet": "berceuse",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine Animone qui attaque s'endort avant de frapper."
+    },
+    {
+     "id": "piege-pie",
+     "sorte": "piege",
+     "nom": "Pie voleuse",
+     "cout": 1,
+     "effet": "voleur",
+     "valeur": 2,
+     "rarete": "commune",
+     "texte": "Quand l'adversaire pose une Animone, tu lui prends 2 énergies."
+    },
+    {
+     "id": "piege-tapis",
+     "sorte": "piege",
+     "nom": "Tapis glissant",
+     "cout": 1,
+     "effet": "filet",
+     "valeur": 1,
+     "rarete": "commune",
+     "texte": "Bloque la prochaine attaque de l'adversaire."
+    },
+    {
+     "id": "piege-tas-de-feuilles",
+     "sorte": "piege",
+     "nom": "Tas de feuilles",
+     "cout": 2,
+     "effet": "tourbillon",
+     "valeur": 1,
+     "rarete": "rare",
+     "texte": "La prochaine Animone que pose l'adversaire retourne dans sa main."
+    }
+   ]
   }
  ],
  "dresseurs": [

@@ -1,0 +1,752 @@
+{
+ "_aide": "Tout ce que le Duel d'Animones a de plus dans la version 3D (idées 7 à 15, steve 2026-12-23) ; se règle dans l'atelier → Duel d'Animones → « Réglages du jeu de cartes 3D ». Les cartes elles-mêmes : duel.json.",
+ "cartes3d": {
+  "actif": true,
+  "debout": true,
+  "taille": 100,
+  "entree": 1.9,
+  "attaque": 1.7,
+  "sombre": 60
+ },
+ "variantes": {
+  "actif": true,
+  "chance": 40,
+  "premium": 12,
+  "cadres": [
+   {
+    "id": "fleurie",
+    "couleur": "#ff9ac4",
+    "motif": "fleur"
+   },
+   {
+    "id": "royale",
+    "couleur": "#f2c14e",
+    "motif": "etoile"
+   },
+   {
+    "id": "nocturne",
+    "couleur": "#7a6ad8",
+    "motif": "etoile"
+   },
+   {
+    "id": "givree",
+    "couleur": "#8fd8f5",
+    "motif": "flocon"
+   },
+   {
+    "id": "ardente",
+    "couleur": "#ff7a45",
+    "motif": "flamme"
+   },
+   {
+    "id": "feuillue",
+    "couleur": "#7cc46a",
+    "motif": "feuille"
+   },
+   {
+    "id": "arlequin",
+    "couleur": "#d86ad0",
+    "motif": "losange"
+   },
+   {
+    "id": "aventuriere",
+    "couleur": "#b98a5a",
+    "motif": "etoile"
+   },
+   {
+    "id": "bonbon",
+    "couleur": "#ffb0d8",
+    "motif": "rond"
+   }
+  ]
+ },
+ "boosters": {
+  "victoire": 10,
+  "scene": true
+ },
+ "departs": {
+  "offerts": 1,
+  "decks": [
+   {
+    "id": "gouter",
+    "nom": "Le Goûter",
+    "type": "douceur",
+    "prix": 900,
+    "texte": "Des Animones tout doux qui se serrent les coudes.",
+    "cartes": [
+     "spectrou",
+     "spectrou",
+     "patissou",
+     "patissou",
+     "sakurette",
+     "sakurette",
+     "moufflet",
+     "moufflet",
+     "sakurelle",
+     "sakurelle",
+     "spectrelle",
+     "spectrelle",
+     "terrain-douceur",
+     "terrain-douceur",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "potager",
+    "nom": "Le Potager",
+    "type": "feuille",
+    "prix": 900,
+    "texte": "On pousse tranquillement, puis on gagne.",
+    "cartes": [
+     "brindilouche",
+     "brindilouche",
+     "trefflin",
+     "trefflin",
+     "tournesouris",
+     "tournesouris",
+     "mycelou",
+     "mycelou",
+     "tournesolar",
+     "tournesolar",
+     "brindisinistre",
+     "brindisinistre",
+     "terrain-feuille",
+     "terrain-feuille",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "cheminee",
+    "nom": "La Cheminée",
+    "type": "flamme",
+    "prix": 900,
+    "texte": "On attaque fort et vite.",
+    "cartes": [
+     "salamiel",
+     "salamiel",
+     "tisonnet",
+     "tisonnet",
+     "magmoun",
+     "magmoun",
+     "cendrillou",
+     "cendrillou",
+     "salamagma",
+     "salamagma",
+     "fumerolle",
+     "fumerolle",
+     "terrain-flamme",
+     "terrain-flamme",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "baignade",
+    "nom": "La Baignade",
+    "type": "onde",
+    "prix": 900,
+    "texte": "Un deck équilibré, facile à prendre en main.",
+    "cartes": [
+     "lunebrume",
+     "lunebrume",
+     "anguillo",
+     "anguillo",
+     "heronce",
+     "heronce",
+     "poisclown",
+     "poisclown",
+     "blizzardine",
+     "blizzardine",
+     "pingoustar",
+     "pingoustar",
+     "terrain-onde",
+     "terrain-onde",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "cerf-volant",
+    "nom": "Le Cerf-volant",
+    "type": "brise",
+    "prix": 900,
+    "texte": "Léger et rapide : beaucoup de petites Animones.",
+    "cartes": [
+     "pioupette",
+     "pioupette",
+     "dragonneau",
+     "dragonneau",
+     "moucherombre",
+     "moucherombre",
+     "dragonarc",
+     "dragonarc",
+     "nuagelle",
+     "nuagelle",
+     "mouettard",
+     "mouettard",
+     "terrain-brise",
+     "terrain-brise",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "muret",
+    "nom": "Le Muret",
+    "type": "caillou",
+    "prix": 900,
+    "texte": "Beaucoup de PV : on tient bon.",
+    "cartes": [
+     "armurin",
+     "armurin",
+     "charbonnet",
+     "charbonnet",
+     "gargouillard",
+     "gargouillard",
+     "gaiadon",
+     "gaiadon",
+     "armurex",
+     "armurex",
+     "zengardien",
+     "zengardien",
+     "terrain-caillou",
+     "terrain-caillou",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "guirlande",
+    "nom": "La Guirlande",
+    "type": "etincelle",
+    "prix": 900,
+    "texte": "Des Animones vives et de l'énergie.",
+    "cartes": [
+     "zapinou",
+     "zapinou",
+     "gremlou",
+     "gremlou",
+     "neonette",
+     "neonette",
+     "scarabelle",
+     "scarabelle",
+     "foudrinou",
+     "foudrinou",
+     "neonard",
+     "neonard",
+     "terrain-etincelle",
+     "terrain-etincelle",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "atelier",
+    "nom": "L'Atelier",
+    "type": "metal",
+    "prix": 900,
+    "texte": "Solide comme un bon outil.",
+    "cartes": [
+     "renargent",
+     "renargent",
+     "aimantin",
+     "aimantin",
+     "limaillor",
+     "limaillor",
+     "renarmure",
+     "renarmure",
+     "pistonaur",
+     "pistonaur",
+     "aimantor",
+     "aimantor",
+     "terrain-metal",
+     "terrain-metal",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "veillee",
+    "nom": "La Veillée",
+    "type": "ombre",
+    "prix": 900,
+    "texte": "Des tours de l'ombre pour surprendre.",
+    "cartes": [
+     "araignette",
+     "araignette",
+     "hibrume",
+     "hibrume",
+     "spectrel",
+     "spectrel",
+     "corbouille",
+     "corbouille",
+     "corbrume",
+     "corbrume",
+     "spectreuil",
+     "spectreuil",
+     "terrain-ombre",
+     "terrain-ombre",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "igloo",
+    "nom": "L'Igloo",
+    "type": "givre",
+    "prix": 900,
+    "texte": "Bien au froid dehors, bien au chaud dedans.",
+    "cartes": [
+     "hermineige",
+     "hermineige",
+     "morsaille",
+     "morsaille",
+     "pingoulin",
+     "pingoulin",
+     "phoquiflo",
+     "phoquiflo",
+     "herminoble",
+     "herminoble",
+     "oursylve",
+     "oursylve",
+     "terrain-e8-givre",
+     "terrain-e8-givre",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   },
+   {
+    "id": "lampion",
+    "nom": "Le Lampion",
+    "type": "lumiere",
+    "prix": 900,
+    "texte": "Des lumières qui soignent et réchauffent.",
+    "cartes": [
+     "luciolet",
+     "luciolet",
+     "lanterpin",
+     "lanterpin",
+     "phareau",
+     "phareau",
+     "pissenlune",
+     "pissenlune",
+     "lucioluxe",
+     "lucioluxe",
+     "pissenlux",
+     "pissenlux",
+     "terrain-e8-lumiere",
+     "terrain-e8-lumiere",
+     "sort-baie-de-soin",
+     "sort-baie-de-soin",
+     "sort-petit-eclair",
+     "sort-petit-eclair",
+     "objet-griffe",
+     "objet-echarpe"
+    ]
+   }
+  ]
+ },
+ "classe": {
+  "actif": true,
+  "attente": 20,
+  "force": 32,
+  "pieces": 120,
+  "saison": true,
+  "rangs": [
+   {
+    "nom": "Bouton de fleur",
+    "points": 0,
+    "couleur": "#b8c4a0"
+   },
+   {
+    "nom": "Trèfle",
+    "points": 950,
+    "couleur": "#7cc46a"
+   },
+   {
+    "nom": "Tournesol",
+    "points": 1100,
+    "couleur": "#f2c14e"
+   },
+   {
+    "nom": "Cristal",
+    "points": 1250,
+    "couleur": "#8fd8f5"
+   },
+   {
+    "nom": "Étoile",
+    "points": 1400,
+    "couleur": "#c79af0"
+   },
+   {
+    "nom": "Grand Cocon",
+    "points": 1600,
+    "couleur": "#ff8a5a"
+   }
+  ],
+  "lots": [
+   {
+    "points": 950,
+    "pieces": 200,
+    "boosters": 1
+   },
+   {
+    "points": 1100,
+    "pieces": 400,
+    "boosters": 2
+   },
+   {
+    "points": 1250,
+    "pieces": 700,
+    "boosters": 3
+   },
+   {
+    "points": 1400,
+    "pieces": 1000,
+    "boosters": 4
+   },
+   {
+    "points": 1600,
+    "pieces": 1500,
+    "boosters": 6
+   }
+  ],
+  "depart": 900
+ },
+ "coupe": {
+  "actif": true,
+  "nom": "La Coupe du week-end",
+  "jours": [
+   5,
+   6
+  ],
+  "duels": 5,
+  "victoire": 3,
+  "defaite": 1,
+  "lots": [
+   {
+    "place": 1,
+    "pieces": 1500,
+    "boosters": 5
+   },
+   {
+    "place": 2,
+    "pieces": 900,
+    "boosters": 3
+   },
+   {
+    "place": 3,
+    "pieces": 600,
+    "boosters": 2
+   },
+   {
+    "place": 99,
+    "pieces": 150,
+    "boosters": 1
+   }
+  ]
+ },
+ "club": {
+  "actif": true,
+  "nom": "Le Club des Cartes",
+  "carte": "bourg-trefle",
+  "x": 18,
+  "y": 3,
+  "batiment": "club-cartes",
+  "battre": 3,
+  "boosters": 2,
+  "hote": {
+   "nom": "Mirabelle",
+   "texte": "Bienvenue au Club des Cartes ! Installe-toi, il y a du thé et des biscuits.",
+   "tenue": "yeux:petillants:4a7a5a,cheveux:macarons:c86a4a,haut:salopette:8a72d0,bas:pantalon:6a5aa8,chaussures:babies:e8787a,accessoire:papillon:ffd45e"
+  },
+  "membres": [
+   {
+    "id": "noisette",
+    "nom": "Noisette",
+    "texte": "Je débute, mais j'ai de jolies cartes ! On joue ?",
+    "niveau": 1,
+    "type": "douceur",
+    "pieces": 60,
+    "tenue": "yeux:petillants:6b4a2f,cheveux:couettes:a8683c,haut:sweat-chat:f2b0b8,bas:jupe:fff0e0,chaussures:babies:c86a5a,chapeau:noeud:ff8fa8"
+   },
+   {
+    "id": "barnabe",
+    "nom": "Barnabé",
+    "texte": "Je ne joue que des Feuille. Ça pousse tout seul !",
+    "niveau": 2,
+    "type": "feuille",
+    "pieces": 90,
+    "tenue": "yeux:ronds:3f6a3a,cheveux:bataille:8a5a2c,haut:salopette:6fae5a,bas:pantalon:4f7a4a,chaussures:bottes:8a5a34,chapeau:paille:f0d890"
+   },
+   {
+    "id": "capuce",
+    "nom": "Capuce",
+    "texte": "Chut... mes cartes préfèrent le noir.",
+    "niveau": 2,
+    "type": "ombre",
+    "pieces": 90,
+    "tenue": "yeux:endormis:5a4a8a,cheveux:carre-frange:2b2236,haut:gilet-capuche:4a4068,bas:pantalon-cargo:2f2a40,chaussures:montantes:6a5aa8,accessoire:casque-cou:8a72d0"
+   },
+   {
+    "id": "petronille",
+    "nom": "Pétronille",
+    "texte": "J'ai tricoté une écharpe à chacune de mes Animones Givre.",
+    "niveau": 3,
+    "type": "givre",
+    "pieces": 120,
+    "tenue": "yeux:grands-cils:4a7aa8,cheveux:chignon:e8e4f0,haut:pull-noel:8fc8f0,bas:jupe-plissee:6a8ac0,chaussures:bottes-fourrees:f0e8e0,accessoire:echarpe:ffffff"
+   },
+   {
+    "id": "oscar",
+    "nom": "Oscar",
+    "texte": "Mon deck brûle comme un bon feu de cheminée !",
+    "niveau": 3,
+    "type": "flamme",
+    "pieces": 120,
+    "tenue": "yeux:malins:8a3a1c,cheveux:crete:d8582c,haut:blouson-aventure:d8604a,bas:jean:3a3f5a,chaussures:baskets:ff8a5a"
+   }
+  ],
+  "champions": [
+   {
+    "id": "celestine",
+    "nom": "Célestine",
+    "titre": "Championne des Lumières",
+    "texte": "Trois victoires au club ? Alors montre-moi ce que tu sais faire.",
+    "niveau": 5,
+    "type": "lumiere",
+    "pieces": 400,
+    "tenue": "yeux:grands-cils:c89a2c,cheveux:vagues:ffe08a,haut:robe-petales:fff0c0,bas:collants:fff8ea,chaussures:babies:e0a92a,chapeau:serre-tete:f2c14e"
+   },
+   {
+    "id": "gaspard",
+    "nom": "Gaspard",
+    "titre": "Champion des Marées",
+    "texte": "La mer monte, la mer descend... et moi je gagne.",
+    "niveau": 5,
+    "type": "onde",
+    "pieces": 400,
+    "tenue": "yeux:malins:2f6aa8,cheveux:samourai:2f4a6a,barbe:bouc:2f4a6a,haut:kimono:4a8ad0,bas:pantalon-large:2f4a7a,chaussures:sandales:8a5a34"
+   },
+   {
+    "id": "ottilie",
+    "nom": "Ottilie",
+    "titre": "Championne des Orages",
+    "texte": "Tu sens l'électricité dans l'air ? C'est mon deck.",
+    "niveau": 5,
+    "type": "etincelle",
+    "pieces": 400,
+    "tenue": "yeux:petillants:8a6a1c,cheveux:queue-haute:3a2a4a,haut:teddy:f2c933,bas:short-jean:3a3f6a,chaussures:plateformes:f2c933,accessoire:lunettes:2b2236"
+   },
+   {
+    "id": "ambroise",
+    "nom": "Ambroise",
+    "titre": "Champion des Cailloux",
+    "texte": "On ne me bouscule pas facilement.",
+    "niveau": 5,
+    "type": "caillou",
+    "pieces": 400,
+    "tenue": "yeux:sourcils:5a4a3a,cheveux:rase:4a3a2c,barbe:barbe-courte:4a3a2c,haut:chemise-carreaux:b0805a,bas:pantalon-cargo:6a5a48,chaussures:randonnee:5a4030"
+   }
+  ]
+ },
+ "bourse": {
+  "actif": true,
+  "max": 3,
+  "jours": 7
+ },
+ "album": {
+  "paliers": [
+   {
+    "cartes": 50,
+    "pieces": 300,
+    "boosters": 1
+   },
+   {
+    "cartes": 100,
+    "pieces": 500,
+    "boosters": 2
+   },
+   {
+    "cartes": 200,
+    "pieces": 1000,
+    "boosters": 3
+   },
+   {
+    "cartes": 300,
+    "pieces": 1500,
+    "boosters": 4
+   },
+   {
+    "cartes": 400,
+    "pieces": 2500,
+    "boosters": 5
+   },
+   {
+    "cartes": 500,
+    "pieces": 4000,
+    "boosters": 8
+   }
+  ]
+ },
+ "defis": {
+  "actif": true,
+  "nombre": 3,
+  "liste": [
+   {
+    "id": "gagner",
+    "texte": "Gagne 2 duels",
+    "quoi": "gagner",
+    "n": 2,
+    "pieces": 100,
+    "boosters": 0
+   },
+   {
+    "id": "jouer",
+    "texte": "Joue 3 duels",
+    "quoi": "jouer",
+    "n": 3,
+    "pieces": 80,
+    "boosters": 0
+   },
+   {
+    "id": "poser",
+    "texte": "Pose 8 Animones",
+    "quoi": "animone",
+    "n": 8,
+    "pieces": 80,
+    "boosters": 0
+   },
+   {
+    "id": "objets",
+    "texte": "Équipe 4 objets",
+    "quoi": "objet",
+    "n": 4,
+    "pieces": 80,
+    "boosters": 0
+   },
+   {
+    "id": "terrain",
+    "texte": "Joue 2 terrains",
+    "quoi": "terrain",
+    "n": 2,
+    "pieces": 70,
+    "boosters": 0
+   },
+   {
+    "id": "meteo",
+    "texte": "Change la météo 2 fois",
+    "quoi": "meteo",
+    "n": 2,
+    "pieces": 90,
+    "boosters": 0
+   },
+   {
+    "id": "piege",
+    "texte": "Pose 3 pièges",
+    "quoi": "piege",
+    "n": 3,
+    "pieces": 80,
+    "boosters": 0
+   },
+   {
+    "id": "actions",
+    "texte": "Joue 5 actions",
+    "quoi": "action",
+    "n": 5,
+    "pieces": 80,
+    "boosters": 0
+   },
+   {
+    "id": "evoluer",
+    "texte": "Fais évoluer 2 Animones pendant un duel",
+    "quoi": "evoluer",
+    "n": 2,
+    "pieces": 120,
+    "boosters": 0
+   },
+   {
+    "id": "super",
+    "texte": "Réussis 4 attaques super efficaces",
+    "quoi": "super",
+    "n": 4,
+    "pieces": 90,
+    "boosters": 0
+   },
+   {
+    "id": "forme",
+    "texte": "Gagne un duel avec 10 PV ou plus",
+    "quoi": "en-forme",
+    "n": 1,
+    "pieces": 0,
+    "boosters": 1
+   },
+   {
+    "id": "club",
+    "texte": "Gagne un duel au Club des Cartes",
+    "quoi": "club",
+    "n": 1,
+    "pieces": 0,
+    "boosters": 1
+   },
+   {
+    "id": "classe",
+    "texte": "Joue un duel classé",
+    "quoi": "classe",
+    "n": 1,
+    "pieces": 120,
+    "boosters": 0
+   },
+   {
+    "id": "booster",
+    "texte": "Ouvre un booster",
+    "quoi": "booster",
+    "n": 1,
+    "pieces": 60,
+    "boosters": 0
+   }
+  ]
+ }
+}

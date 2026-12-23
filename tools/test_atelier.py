@@ -137,6 +137,14 @@ def main():
         b = lit('boutiques.json'); c = json.loads(json.dumps(b)); c['exploits']['objets'] = [x.strip() for x in c['exploits']['objets'].split(',')]
         api('atelier/fiches/reglages', {'fichier': 'boutiques.json', 'donnees': c})
         verif(lit('boutiques.json')['exploits']['objets'] == b['exploits']['objets'], 'boutiques : les listes restent du texte (lues ainsi par le jeu)')
+        av = lit('duel3d.json'); api('atelier/fiches/reglages', {'fichier': 'duel3d.json', 'donnees': json.loads(json.dumps(av))})
+        verif(lit('duel3d.json') == av, 'réglages inchangés : duel3d.json')
+        c = json.loads(json.dumps(av)); c['departs']['decks'][0]['cartes'][0] = 'nimporte-quoi'
+        verif('nimporte-quoi' in api('atelier/fiches/reglages', {'fichier': 'duel3d.json', 'donnees': c}).get('erreur', '') and lit('duel3d.json') == av, 'deck de départ refusé : carte inconnue')
+        av = lit('duel.json'); du = json.loads(json.dumps(av)); r = api('atelier/fiches/duel', du)
+        verif(r.get('ok') and all(lit('duel.json')[k] == av[k] for k in ('extensions', 'dresseurs')), 'cartes inchangées : duel.json (nouveaux effets, météos, marée)')
+        du['extensions'][-1]['cartes'].append({'id': 'sort-essai', 'sorte': 'sort', 'nom': 'Essai', 'cout': 1, 'effet': 'guerir', 'valeur': 2, 'rarete': 'rare', 'texte': 'Un essai.'})
+        verif(api('atelier/fiches/duel', du).get('ok') and lit('duel.json')['extensions'][-1]['cartes'][-1]['effet'] == 'guerir', 'une carte créée dans l\'atelier')
         for q, d in (('animone', {'animone': {'id': 'pyrenard', 'types': []}}), ('supprimer', {'quoi': 'animone', 'id': 'trefflin'}), ('inconnu', {}), ('attaque', {'attaque': 'x'})):
             verif(bool(api('atelier/fiches/' + q, d).get('erreur')), 'fiches : refusé (%s)' % q)
         # une partie d'Animone 2D -> 3D (convertir2d.py)

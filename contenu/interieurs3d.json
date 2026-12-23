@@ -459,6 +459,25 @@
    ]
   },
   {
+   "cartes": "club-cartes",
+   "haut": "papier-etoiles",
+   "hautRep": 1,
+   "hautCouleur": "",
+   "bas": "lambris",
+   "basRep": 1,
+   "basCouleur": "#c98a5c",
+   "basHauteur": 0.72,
+   "baguette": "#a8703e",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "cadre-mur",
+    "banniere-mur",
+    "etagere-mur",
+    "guirlande-mur"
+   ]
+  },
+  {
    "cartes": "laboratoire",
    "haut": "crepi",
    "hautRep": 1,

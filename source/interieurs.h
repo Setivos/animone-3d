@@ -107,7 +107,7 @@ static void construireMurs(void) {
 /* ---------------------------------------------------------------- les enseignes des bâtiments : le modèle « enseigne-<sorte> » de decors3d.json,
    accroché au point « enseigne » de la fiche du bâtiment. La sorte : « enseigne » du bâtiment sur la carte (atelier → Cartes ; « - » : aucune), sinon ce qu'il y a derrière la porte. */
 static const char *enseigneDe(cJSON *carte, cJSON *b) {
-    static const char *T[][2] = {{"boutique", "boutique"}, {"nid-", "nid"}, {"arene-", "arene"}, {"laboratoire", "labo"}, {"salle-", "jeux"}, {"serre-", "serre"}, {"maison-the", "the"}, {"chalet-olaf", "boutique"}};
+    static const char *T[][2] = {{"boutique", "boutique"}, {"nid-", "nid"}, {"arene-", "arene"}, {"laboratoire", "labo"}, {"salle-", "jeux"}, {"serre-", "serre"}, {"maison-the", "the"}, {"chalet-olaf", "boutique"}, {"club-cartes", "cartes"}};
     const char *e = jstr(b, "enseigne", ""), *t = jstr(b, "type", ""); if (e[0]) return strcmp(e, "-") ? e : "";
     int x = (int)jnum(b, "x", 0), y = (int)jnum(b, "y", 0); cJSON *p;
     cJSON_ArrayForEach(p, cJSON_GetObjectItem(carte, "passages")) { int dx = (int)jnum(p, "x", 0) - x, dy = (int)jnum(p, "y", 0) - y; if (abs(dx) > 1 || dy < 1 || dy > 3) continue;

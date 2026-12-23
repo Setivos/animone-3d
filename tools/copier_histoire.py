@@ -54,6 +54,9 @@ def main():
                            'difficulte': lire('jeu.json').get('difficulte', {}), 'meteo': lire('vivant.json').get('meteoCombat', {})})
     for n in ('competences.json', 'recettes.json', 'production.json', 'collections.json', 'jardin.json', 'maison.json', 'minijeux.json', 'missions.json', 'succes.json', 'fetes.json', 'calendrier.json', 'raid.json', 'progression.json', 'tutoriels.json', 'vivant.json', 'duel.json', 'duel-ligue.json', 'guide.json'):
         d = sans_talkie(n, lire(n)); d['_aide'] = "Copie de contenu/%s d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici." % n
+        if n == 'duel.json':        # les éditions propres à la 3D (« seul3d » : tools/cartes3d_duel.py) restent, après celles d'Animone 2D
+            ici = json.load(open(os.path.join(RACINE, 'contenu', n), encoding='utf-8')); ids2d = {x['id'] for x in d['extensions']}
+            d['extensions'] += [x for x in ici['extensions'] if x.get('seul3d') and x['id'] not in ids2d]
         ecrire(n, d)
     # le thème de l'interface (couleurs, coins, ombres, pixel art) : les menus et les écrans 2D comme Animone 2D (ecran2d.h)
     ecrire('theme.json', lire('theme.json'))
