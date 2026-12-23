@@ -99,7 +99,7 @@ static void natureTouffes(Constr *c, int x, int y, const char *type, V3 col) {
 }
 static float natureTouffesLoin(void) { int q = natureQualite(); return q == NQ_HAUTE ? 24 : q == NQ_MOYENNE ? 15 : 0; }
 static struct { GLuint fbo, tex, prof; int l, h, pret, tri; } MIROIR;     /* pret : le reflet de cette image est dessiné ; tri : ses triangles à l'image d'avant */
-#define TOUF_BUDGET 142000       /* triangles : au-dessus, les touffes les plus loin ne sont pas dessinées (150 000 au plus par image) */
+static int TOUF_BUDGET = 142000;       /* triangles : au-dessus, les touffes les plus loin ne sont pas dessinées (150 000 au plus par image) */
 static void natureTouffesDessiner(void) {
     static int avant; int place = TOUF_BUDGET - (STATS_IMAGE.triangles - avant - MIROIR.tri), debut = STATS.triangles; avant = 0;
     float loin = natureTouffesLoin(); if (loin <= 0 || !C.nbrins) return;

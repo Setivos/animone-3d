@@ -76,7 +76,7 @@ static int jeux3dEssai(void) {
         if (h >= 0) jeux3dParler(&C.pnj[h]); verifier(JX.etat == JX_ACCUEIL && JX.jeu == JT.jeu, "son panneau s'ouvre"); JT.phase = 4; AT.t = 0; return 0; }
     case 4: if (AT.t < .4f) return 0; if (JT.jeu == 0 || JT.jeu == JC_DANSE) { snprintf(b, sizeof b, "99g-panneau-%s", JC_ID[JT.jeu]); capture(b); }
         JX.sel = 3; JX.niv = niv ? atoi(niv) : JT.jeu == JC_CUISINE ? 0 : 1; JX_NIV[JT.jeu] = JX.niv; JT.tickets = sacCompte(jxTicket()); JT.phase = 5; return 0;
-    case 5: jxLancer(); if (!entier) { if (JT.jeu == JC_PECHE) JX.reste = 24; if (JT.jeu == JC_CUISINE) JX.reste = 32; if (JT.jeu == JC_DANSE) { while (DA.nb && DA.n[DA.nb - 1].t > 15) DA.nb--; DA.fin = 16; } } JT.phase = 6; JT.pris = 0; JT.t = 0; JT.max = JT.maxA = 0; AT.t = 0; return 0;
+    case 5: jxLancer(); if (!entier) { if (JT.jeu == JC_PECHE) JX.reste = 45; if (JT.jeu == JC_CUISINE) JX.reste = 32; if (JT.jeu == JC_DANSE) { while (DA.nb && DA.n[DA.nb - 1].t > 15) DA.nb--; DA.fin = 16; } } JT.phase = 6; JT.pris = 0; JT.t = 0; JT.max = JT.maxA = 0; AT.t = 0; return 0;
     case 6: { static const float T[JC_N][3] = {{1.2f, 6, 12}, {2, 0, 0}, {5, 13, 22}, {1, 5, 9}, {4, 8, 13}};
         for (int pas = 0; pas < 5; pas++) {          /* cinq pas de jeu par image dessinée : le dessin est lent sans carte graphique */
             JT.t += 1 / 60.f; memset(&JXT.in, 0, sizeof JXT.in);
