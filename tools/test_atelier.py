@@ -79,6 +79,22 @@ def main():
             verif(False, 'Sons : un bruitage inconnu est refusé')
         except urllib.error.HTTPError:
             verif(True, 'Sons : un bruitage inconnu est refusé')
+        # les ambiances et les musiques par saison et par lieu (steve, 2026-12-23) : mon son à la place de celui du jeu ; les musiques du jeu restent
+        r = api('atelier/sons'); D = 'data:audio/wav;base64,' + base64.b64encode(wav).decode()
+        verif(op.open(base + '/atelier/ambiances.js').status == 200 and len(r['duJeu']) >= 30 and set(r['duJeu']) <= set(r['musiques']) and op.open(base + '/musiques/village-hiver.ogg').status == 200, 'Ambiances : page et musiques servies')
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ambiances'], 'Ambiances : aucun souci dans le dépôt')
+        api('atelier/sons', {'action': 'envoyer', 'dossier': 'perso', 'nom': 'ferme-vache', 'data': D})
+        verif('ferme-vache.wav' in api('atelier/sons')['perso'] and op.open(base + '/sons/perso/ferme-vache.wav').status == 200 and op.open(base + '/sons/ferme-vache.ogg').status == 200, 'Ambiances : mon son, celui du jeu est gardé')
+        api('atelier/sons', {'action': 'supprimer', 'chemin': 'sons/perso/ferme-vache.wav'}); verif(not api('atelier/sons')['perso'], 'Ambiances : le son du jeu est remis')
+        ogg = 'data:audio/ogg;base64,' + base64.b64encode(open(os.path.join(DEPOT, 'contenu', 'musiques', 'fete.ogg'), 'rb').read()).decode()
+        for q, m in (({'action': 'envoyer', 'dossier': 'perso', 'nom': 'inconnu', 'data': D}, 'un son inconnu'), ({'action': 'envoyer', 'dossier': 'musiques', 'nom': 'fete', 'data': ogg}, 'écraser une musique du jeu'), ({'action': 'supprimer', 'chemin': 'musiques/fete.ogg'}, 'supprimer une musique du jeu')):
+            try:
+                api('atelier/sons', q); verif(False, 'Ambiances : %s est refusé' % m)
+            except urllib.error.HTTPError:
+                verif(True, 'Ambiances : %s est refusé' % m)
+        l = api('atelier/lire', {'chemin': 'sons3d.json'}); S = l['donnees']; S['musiques'][0]['musique'] = 'musique-fantome'; S['ambiances'][0]['sons'] = ['son-fantome']; S['ambiances'][1]['lieux'] = ['lieu-fantome']; S['musiques'][1]['saisons'] = ['saison-fantome']
+        api('atelier/ecrire', {'chemin': 'sons3d.json', 'donnees': S, 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ambiances']) == 4, 'Vérifier : musique, son, lieu et saison inconnus')
         # Ombres et lumières (serveur/lumieres3d.js) : ses réglages s'écrivent ; une Release ajoute seulement les nouveaux
         l = api('atelier/lire', {'chemin': 'eclairage.json'}); l['donnees']['decors']['lampadaire']['rayon'] = 7
         r = api('atelier/ecrire', {'chemin': 'eclairage.json', 'donnees': l['donnees'], 'version': l['version']})

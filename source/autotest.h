@@ -964,6 +964,7 @@ static void autotestCraft(void) {
 }
 #include "autotest_arcade.h"
 #include "autotest_transports.h"
+#include "ambiance_essai.h"
 static int autotestMaj(float dt) {
     AT.t += dt;
     IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
@@ -3714,6 +3715,7 @@ static int autotestMaj(float dt) {
     case 101: autotestIcones(); break;
     case 102: return autotestDuelCartes(dt);      /* le Duel d'Animones, idées 7 à 15 (steve, 2026-12-23) */
     case 103: autotestTransports(); break;      /* à dos d'Animone, la barque, le petit train (idée 7 de steve, 2026-12-23) */
+    case 103: autotestAmbiance(); break;         /* les musiques et les sons d'ambiance (steve, 2026-12-23) : ambiance_essai.h */
     case 104:  /* la Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23) : une partie de chaque jeu, les tickets, l'échoppe (jeux3d_essai.h) */
         if (jeux3dEssai()) suivante();
         break;

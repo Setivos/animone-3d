@@ -24,7 +24,7 @@ static void cuisineDebut(void) {
         cJSON_ArrayForEach(q, cJSON_GetObjectItem(o, "dans")) { int m = -1; for (int i = 0; i < CUI.ning; i++) if (cJSON_IsString(q) && !strcmp(CUI.ing[i].id, q->valuestring)) m = i; if (m < 0) ok = 0; else if (a->n < CU_PLAT) a->ing[a->n++] = m; }
         if (ok && a->n) CUI.nrec++; }          /* une recette dont un ingrédient n'existe pas est laissée de côté */
     CUI.cx = jxL(j, "place", 0, C.L / 2.f); CUI.cz = jxL(j, "place", 1, C.H / 2.f); CUI.ncl = (int)clampf(jxN(j, "clients", 3), 1, CU_CLI); CUI.but = CUI.ning / 2; CUI.faire = -1; CUI.x = cuX(CUI.but); CUI.arrive = .2f; CUI.look = (int)(jxAlea() * 5);
-    jxAller(CUI.x, CUI.cz, 0); setSong(SONG_VILLAGE);
+    jxAller(CUI.x, CUI.cz, 0); musiqueMoment("cuisine", SONG_VILLAGE);
 }
 static float cuClientX(int k) { return CUI.cx + (k - (CUI.ncl - 1) / 2.f) * 1.75f; }
 static void cuArriver(int k) {

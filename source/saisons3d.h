@@ -17,7 +17,7 @@ static int SAISON_RELIRE;            /* l'option a changé : la carte est relue 
 static int SAISON_OPT = 1;            /* Options : « Décor de saison » */
 typedef struct { V3 c; float force, chemins; char tex[40]; } SolSaison;
 static struct {
-    cJSON *j; int lu, gen; char force[64];
+    cJSON *j; int lu, gen; char force[64], choix[24];          /* choix : « saison » de la carte */
     cJSON *sol, *neige, *feuillage, *parterre, *guir, *part, *fac, *feux;      /* les morceaux de cette carte (dans j), NULL : pas de changement */
     SolSaison s; V3 nc; float ntoit, narbre, nep; float ntex;     /* le sol ; la neige : couleur, sur les toits, sur le reste, épaisseur, texture */
     Mesh lum[2], vole; Constr cl[2];                              /* les ampoules (deux groupes qui clignotent), ce qui tombe du ciel */
@@ -79,7 +79,7 @@ static void saisonCarte(cJSON *carte) {
     int dort = !SAISON_OPT || (AUTOTEST && !SD.force[0]);
     { cJSON *l = cJSON_GetObjectItem(carte, "decor");      /* les décors posés pour une saison (atelier → Cartes) */
       for (int i = cJSON_GetArraySize(l) - 1; i >= 0; i--) { const char *s = jstr(cJSON_GetArrayItem(l, i), "saison", ""); if (s[0] && (dort || !saisonIdOuverte(s))) cJSON_DeleteItemFromArray(l, i); } }
-    const char *choix = jstr(carte, "saison", "");
+    const char *choix = jstr(carte, "saison", ""); snprintf(SD.choix, sizeof SD.choix, "%s", choix);
     if (dort || C.interieur || !strcmp(choix, "non")) return;
     cJSON *s; cJSON_ArrayForEach(s, cJSON_GetObjectItem(SD.j, "saisons")) {
         if (!saisonIci(s, choix)) continue;
