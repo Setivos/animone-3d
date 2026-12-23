@@ -1,0 +1,710 @@
+{
+ "_aide": "Les événements en ligne (atelier → Événements en ligne ; source/evenements3d.h et serveur3d.py). Le premier événement ouvert de la liste est celui du jour. « saison » : il suit les dates du décor de saison (saisons3d.json).",
+ "actif": true,
+ "amis": {
+  "_aide": "partage : ce que chaque trouvaille donne aux amis qui sont sur la même carte ; panier : un cadeau surprise à un ami ; cachette : cacher une surprise pour les autres.",
+  "partage": 1,
+  "partageJour": 30,
+  "paniersJour": 3,
+  "panierPrix": 5,
+  "panierMerci": 2,
+  "cachettesJour": 3,
+  "cachettePrix": 1,
+  "cachetteGain": 3,
+  "cachetteMerci": 2,
+  "cachettesCarte": 6
+ },
+ "evenements": [
+  {
+   "id": "nouvel-an",
+   "actif": true,
+   "nom": "La pluie d'étoiles",
+   "saison": "nouvel-an",
+   "etat": "auto",
+   "texte": "Des étoiles sont tombées du ciel ! Cherche-les dans la nature, tout seul ou avec tes amis.",
+   "une": "une étoile tombée",
+   "des": "étoiles tombées",
+   "court": "Étoiles",
+   "couleur": "#ffd45e",
+   "monnaie": "eclat-etoile",
+   "modeles": [
+    "chasse-etoile-jaune",
+    "chasse-etoile-rose",
+    "chasse-etoile-bleue"
+   ],
+   "dore": "chasse-etoile-or",
+   "doreChance": 8,
+   "doreVaut": 5,
+   "parCarte": 5,
+   "cartes": [],
+   "hote": {
+    "nom": "Céleste",
+    "carte": "bourg-trefle",
+    "x": 9,
+    "y": 12,
+    "tenue": "yeux:grands-cils:5a3a8a,cheveux:chignon:e8dcf0,haut:cape-nuit:4a4080,bas:jupe-plissee:3a2c5a,chaussures:babies:2a2430,chapeau:couronne-etoiles:ffd45e",
+    "texte": [
+     "Le ciel fête la nouvelle année ! Des étoiles sont tombées partout dans la nature.",
+     "Ramasse-les : chacune porte un petit vœu. Reviens me voir, j'ai de belles choses à échanger !"
+    ]
+   },
+   "habitants": {
+    "actif": true,
+    "parJour": 6,
+    "donne": 1,
+    "phrase": "Bonne année !",
+    "reponses": [
+     "Tiens, une étoile est tombée dans mon jardin. Elle est pour toi !",
+     "Meilleurs vœux ! Prends cette étoile, elle porte bonheur.",
+     "Que cette année soit douce ! Voici une étoile."
+    ]
+   },
+   "paliers": [
+    {
+     "n": 5,
+     "objet": "biscuit-calin",
+     "nombre": 2
+    },
+    {
+     "n": 15,
+     "objet": "meuble-lampe-etoile",
+     "nombre": 1
+    },
+    {
+     "n": 30,
+     "objet": "bulle-etoile",
+     "nombre": 2
+    },
+    {
+     "n": 50,
+     "tenue": "couronne-etoiles"
+    },
+    {
+     "n": 80,
+     "objet": "bonbon-dore",
+     "nombre": 2
+    },
+    {
+     "n": 120,
+     "objet": "meuble-horloge-minuit",
+     "nombre": 1
+    }
+   ],
+   "village": [
+    {
+     "n": 60,
+     "objets": {
+      "biscuit-calin": 3
+     },
+     "argent": 300
+    },
+    {
+     "n": 150,
+     "objets": {
+      "bulle-etoile": 2,
+      "eclat-etoile": 10
+     },
+     "argent": 600
+    },
+    {
+     "n": 300,
+     "objets": {
+      "bonbon-dore": 2,
+      "eclat-etoile": 20
+     },
+     "argent": 1500
+    }
+   ],
+   "echoppe": [
+    {
+     "objet": "meuble-lampe-etoile",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "meuble-horloge-minuit",
+     "nombre": 1,
+     "prix": 35
+    },
+    {
+     "tenue": "couronne-etoiles",
+     "prix": 30
+    },
+    {
+     "objet": "bulle-etoile",
+     "nombre": 1,
+     "prix": 14
+    },
+    {
+     "objet": "bonbon-dore",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "biscuit-calin",
+     "nombre": 2,
+     "prix": 6
+    }
+   ],
+   "panier": [
+    "biscuit-calin:3",
+    "bulle-etoile:1",
+    "bonbon-dore:1"
+   ]
+  },
+  {
+   "id": "halloween",
+   "actif": true,
+   "nom": "La nuit des citrouilles",
+   "saison": "halloween",
+   "etat": "auto",
+   "texte": "Des petites citrouilles se sont cachées partout ! Et les habitants ont préparé des bonbons.",
+   "une": "une petite citrouille",
+   "des": "petites citrouilles",
+   "court": "Citrouilles",
+   "couleur": "#f58a3a",
+   "monnaie": "bonbon-citrouille",
+   "modeles": [
+    "chasse-citrouille",
+    "chasse-citrouille-verte",
+    "chasse-fantome"
+   ],
+   "dore": "chasse-citrouille-or",
+   "doreChance": 8,
+   "doreVaut": 5,
+   "parCarte": 5,
+   "cartes": [],
+   "hote": {
+    "nom": "Griselda",
+    "carte": "bourg-trefle",
+    "x": 9,
+    "y": 12,
+    "tenue": "yeux:malins:5a3a8a,cheveux:milongs:8a5ac8,haut:robe:4a3a6a,chaussures:babies:2a2430,chapeau:chapeau-sorciere:4a3a6a",
+    "texte": [
+     "Hou hou ! N'aie pas peur, ici les fantômes sont tout doux.",
+     "Des petites citrouilles se cachent partout. Frappe aussi aux portes du voisinage : « Des bonbons ou un sort ! »"
+    ]
+   },
+   "habitants": {
+    "actif": true,
+    "parJour": 10,
+    "donne": 1,
+    "phrase": "Des bonbons ou un sort !",
+    "reponses": [
+     "Hiii ! Tu m'as fait peur ! Tiens, voilà un bonbon.",
+     "Quel beau costume ! Prends donc un bonbon.",
+     "Pas de sort, pas de sort ! Voilà ton bonbon."
+    ]
+   },
+   "paliers": [
+    {
+     "n": 5,
+     "objet": "biscuit-calin",
+     "nombre": 2
+    },
+    {
+     "n": 15,
+     "objet": "meuble-lanterne-fantome",
+     "nombre": 1
+    },
+    {
+     "n": 30,
+     "objet": "bulle-etoile",
+     "nombre": 2
+    },
+    {
+     "n": 50,
+     "tenue": "chapeau-fantome"
+    },
+    {
+     "n": 80,
+     "objet": "bonbon-dore",
+     "nombre": 2
+    },
+    {
+     "n": 120,
+     "objet": "meuble-fauteuil-citrouille",
+     "nombre": 1
+    }
+   ],
+   "village": [
+    {
+     "n": 60,
+     "objets": {
+      "biscuit-calin": 3
+     },
+     "argent": 300
+    },
+    {
+     "n": 150,
+     "objets": {
+      "bulle-etoile": 2,
+      "bonbon-citrouille": 10
+     },
+     "argent": 600
+    },
+    {
+     "n": 300,
+     "objets": {
+      "bonbon-dore": 2,
+      "bonbon-citrouille": 20
+     },
+     "argent": 1500
+    }
+   ],
+   "echoppe": [
+    {
+     "objet": "meuble-lanterne-fantome",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "meuble-fauteuil-citrouille",
+     "nombre": 1,
+     "prix": 35
+    },
+    {
+     "tenue": "chapeau-fantome",
+     "prix": 30
+    },
+    {
+     "objet": "bulle-etoile",
+     "nombre": 1,
+     "prix": 14
+    },
+    {
+     "objet": "bonbon-dore",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "biscuit-calin",
+     "nombre": 2,
+     "prix": 6
+    }
+   ],
+   "panier": [
+    "bonbon-calin:2",
+    "biscuit-calin:3",
+    "bulle-etoile:1",
+    "bonbon-dore:1"
+   ]
+  },
+  {
+   "id": "paques",
+   "actif": true,
+   "nom": "La grande chasse aux œufs",
+   "saison": "paques",
+   "etat": "auto",
+   "texte": "Le lapin de Pâques a caché des œufs peints partout ! À tes paniers !",
+   "une": "un œuf peint",
+   "des": "œufs peints",
+   "court": "Œufs",
+   "couleur": "#ff9fb8",
+   "monnaie": "oeuf-peint",
+   "modeles": [
+    "chasse-oeuf-rose",
+    "chasse-oeuf-ciel",
+    "chasse-oeuf-menthe"
+   ],
+   "dore": "chasse-oeuf-or",
+   "doreChance": 8,
+   "doreVaut": 5,
+   "parCarte": 5,
+   "cartes": [],
+   "hote": {
+    "nom": "Madame Lapinou",
+    "carte": "bourg-trefle",
+    "x": 9,
+    "y": 12,
+    "tenue": "yeux:grands-cils:7a4a22,cheveux:chignon:e8c87a,haut:robe-petales:ffb3d0,chaussures:babies:ffffff,chapeau:oreilles-lapin:fff3ec",
+    "texte": [
+     "Bienvenue à la chasse aux œufs ! Le lapin en a caché partout cette nuit.",
+     "Regarde bien au pied des arbres et des maisons. Et tu peux en cacher pour tes amis !"
+    ]
+   },
+   "habitants": {
+    "actif": true,
+    "parJour": 6,
+    "donne": 1,
+    "phrase": "Joyeuses Pâques !",
+    "reponses": [
+     "J'ai trouvé un œuf dans mon potager. Il est pour toi !",
+     "Oh, il en restait un derrière mes pots de fleurs. Tiens !",
+     "Le lapin est passé chez moi. Je partage avec toi !"
+    ]
+   },
+   "paliers": [
+    {
+     "n": 5,
+     "objet": "biscuit-calin",
+     "nombre": 2
+    },
+    {
+     "n": 15,
+     "objet": "meuble-lampe-oeuf",
+     "nombre": 1
+    },
+    {
+     "n": 30,
+     "objet": "bulle-etoile",
+     "nombre": 2
+    },
+    {
+     "n": 50,
+     "tenue": "oreilles-lapin"
+    },
+    {
+     "n": 80,
+     "objet": "bonbon-dore",
+     "nombre": 2
+    },
+    {
+     "n": 120,
+     "objet": "meuble-panier-geant",
+     "nombre": 1
+    }
+   ],
+   "village": [
+    {
+     "n": 60,
+     "objets": {
+      "biscuit-calin": 3
+     },
+     "argent": 300
+    },
+    {
+     "n": 150,
+     "objets": {
+      "bulle-etoile": 2,
+      "oeuf-peint": 10
+     },
+     "argent": 600
+    },
+    {
+     "n": 300,
+     "objets": {
+      "bonbon-dore": 2,
+      "oeuf-peint": 20
+     },
+     "argent": 1500
+    }
+   ],
+   "echoppe": [
+    {
+     "objet": "meuble-lampe-oeuf",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "meuble-panier-geant",
+     "nombre": 1,
+     "prix": 35
+    },
+    {
+     "tenue": "oreilles-lapin",
+     "prix": 30
+    },
+    {
+     "objet": "bulle-etoile",
+     "nombre": 1,
+     "prix": 14
+    },
+    {
+     "objet": "bonbon-dore",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "biscuit-calin",
+     "nombre": 2,
+     "prix": 6
+    }
+   ],
+   "panier": [
+    "biscuit-calin:3",
+    "bonbon-calin:2",
+    "bulle-etoile:1",
+    "bonbon-dore:1"
+   ]
+  },
+  {
+   "id": "coeurs",
+   "actif": true,
+   "nom": "La semaine des cœurs",
+   "saison": "",
+   "du": "02-08",
+   "au": "02-16",
+   "etat": "auto",
+   "texte": "Des cœurs en sucre ont poussé partout ! Ramasse-les et gâte tes amis.",
+   "une": "un cœur en sucre",
+   "des": "cœurs en sucre",
+   "court": "Cœurs",
+   "couleur": "#ff7ba2",
+   "monnaie": "coeur-sucre",
+   "modeles": [
+    "chasse-coeur-rose",
+    "chasse-coeur-rouge",
+    "chasse-coeur-lilas"
+   ],
+   "dore": "chasse-coeur-or",
+   "doreChance": 8,
+   "doreVaut": 5,
+   "parCarte": 5,
+   "cartes": [],
+   "hote": {
+    "nom": "Rosalie",
+    "carte": "bourg-trefle",
+    "x": 9,
+    "y": 12,
+    "tenue": "yeux:grands-cils:a04a6a,cheveux:milongs:c85a5a,haut:robe-volants:ff9fc4,chaussures:babies:ffffff,chapeau:serre-tete-coeurs:ff7ba2",
+    "texte": [
+     "C'est la semaine des cœurs ! On dit à ceux qu'on aime qu'on les aime.",
+     "Ramasse les cœurs en sucre, puis offre un panier à un ami. Ça fait toujours plaisir !"
+    ]
+   },
+   "habitants": {
+    "actif": true,
+    "parJour": 6,
+    "donne": 1,
+    "phrase": "Tu as bon cœur !",
+    "reponses": [
+     "Tu es toujours gentil avec tout le monde. Ce cœur est pour toi.",
+     "Un petit cœur pour toi, avec toute mon amitié !",
+     "Tiens, partage-le avec ton Animone préféré."
+    ]
+   },
+   "paliers": [
+    {
+     "n": 5,
+     "objet": "biscuit-calin",
+     "nombre": 2
+    },
+    {
+     "n": 15,
+     "objet": "meuble-boite-chocolats",
+     "nombre": 1
+    },
+    {
+     "n": 30,
+     "objet": "bulle-etoile",
+     "nombre": 2
+    },
+    {
+     "n": 50,
+     "tenue": "serre-tete-coeurs"
+    },
+    {
+     "n": 80,
+     "objet": "bonbon-dore",
+     "nombre": 2
+    },
+    {
+     "n": 120,
+     "objet": "meuble-fauteuil-coeur",
+     "nombre": 1
+    }
+   ],
+   "village": [
+    {
+     "n": 60,
+     "objets": {
+      "biscuit-calin": 3
+     },
+     "argent": 300
+    },
+    {
+     "n": 150,
+     "objets": {
+      "bulle-etoile": 2,
+      "coeur-sucre": 10
+     },
+     "argent": 600
+    },
+    {
+     "n": 300,
+     "objets": {
+      "bonbon-dore": 2,
+      "coeur-sucre": 20
+     },
+     "argent": 1500
+    }
+   ],
+   "echoppe": [
+    {
+     "objet": "meuble-boite-chocolats",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "meuble-fauteuil-coeur",
+     "nombre": 1,
+     "prix": 35
+    },
+    {
+     "tenue": "serre-tete-coeurs",
+     "prix": 30
+    },
+    {
+     "objet": "bulle-etoile",
+     "nombre": 1,
+     "prix": 14
+    },
+    {
+     "objet": "bonbon-dore",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "biscuit-calin",
+     "nombre": 2,
+     "prix": 6
+    }
+   ],
+   "panier": [
+    "bonbon-calin:3",
+    "biscuit-calin:3",
+    "bulle-etoile:1",
+    "bonbon-dore:1"
+   ]
+  },
+  {
+   "id": "noel",
+   "actif": true,
+   "nom": "La tournée des paquets",
+   "saison": "noel",
+   "etat": "auto",
+   "texte": "Le traîneau a semé ses paquets dans toute la nature ! Aide le lutin Pompon à les retrouver.",
+   "une": "un petit paquet",
+   "des": "petits paquets",
+   "court": "Paquets",
+   "couleur": "#e0525a",
+   "monnaie": "petit-paquet",
+   "modeles": [
+    "chasse-paquet-rouge",
+    "chasse-paquet-sapin",
+    "chasse-paquet-ciel"
+   ],
+   "dore": "chasse-paquet-or",
+   "doreChance": 8,
+   "doreVaut": 5,
+   "parCarte": 5,
+   "cartes": [],
+   "hote": {
+    "nom": "Lutin Pompon",
+    "carte": "bourg-trefle",
+    "x": 9,
+    "y": 12,
+    "tenue": "yeux:malins:3a6a4a,cheveux:milongs:e8a84a,haut:pull-noel:5da06a,bas:pantalon-cargo:e0525a,chaussures:randonnee:7a4a22,chapeau:bonnet-lutin:5da06a",
+    "texte": [
+     "Catastrophe ! Le traîneau a penché et tous les paquets sont tombés !",
+     "Aide-moi à les retrouver, d'accord ? Tu peux en garder quelques-uns pour tes amis."
+    ]
+   },
+   "habitants": {
+    "actif": true,
+    "parJour": 6,
+    "donne": 1,
+    "phrase": "Joyeux Noël !",
+    "reponses": [
+     "Un paquet est tombé dans ma cheminée. Il est pour toi !",
+     "Joyeuses fêtes ! Tiens, un petit paquet.",
+     "Chut, c'est une surprise. Ouvre-le bien au chaud !"
+    ]
+   },
+   "paliers": [
+    {
+     "n": 5,
+     "objet": "biscuit-calin",
+     "nombre": 2
+    },
+    {
+     "n": 15,
+     "objet": "meuble-maison-epices",
+     "nombre": 1
+    },
+    {
+     "n": 30,
+     "objet": "bulle-etoile",
+     "nombre": 2
+    },
+    {
+     "n": 50,
+     "tenue": "bonnet-lutin"
+    },
+    {
+     "n": 80,
+     "objet": "bonbon-dore",
+     "nombre": 2
+    },
+    {
+     "n": 120,
+     "objet": "meuble-sapin-peluche",
+     "nombre": 1
+    }
+   ],
+   "village": [
+    {
+     "n": 60,
+     "objets": {
+      "biscuit-calin": 3
+     },
+     "argent": 300
+    },
+    {
+     "n": 150,
+     "objets": {
+      "bulle-etoile": 2,
+      "petit-paquet": 10
+     },
+     "argent": 600
+    },
+    {
+     "n": 300,
+     "objets": {
+      "bonbon-dore": 2,
+      "petit-paquet": 20
+     },
+     "argent": 1500
+    }
+   ],
+   "echoppe": [
+    {
+     "objet": "meuble-maison-epices",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "meuble-sapin-peluche",
+     "nombre": 1,
+     "prix": 35
+    },
+    {
+     "tenue": "bonnet-lutin",
+     "prix": 30
+    },
+    {
+     "objet": "bulle-etoile",
+     "nombre": 1,
+     "prix": 14
+    },
+    {
+     "objet": "bonbon-dore",
+     "nombre": 1,
+     "prix": 20
+    },
+    {
+     "objet": "biscuit-calin",
+     "nombre": 2,
+     "prix": 6
+    }
+   ],
+   "panier": [
+    "biscuit-calin:3",
+    "bonbon-calin:2",
+    "bulle-etoile:1",
+    "bonbon-dore:1"
+   ]
+  }
+ ]
+}

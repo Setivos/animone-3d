@@ -706,6 +706,7 @@ static int villageDessinerPage(void) {
 }
 
 /* ---------------------------------------------------------------- la sauvegarde */
+static void evtSauver(cJSON *j); static void evtChargerPartie(cJSON *j);   /* evenements3d.h */
 static void villageSauver(cJSON *j) {
     if (P.terrain) cJSON_AddNumberToObject(j, "terrain", P.terrain);
     if (P.champsT > 0) cJSON_AddNumberToObject(j, "champsT", P.champsT);
@@ -720,7 +721,7 @@ static void villageSauver(cJSON *j) {
             if (P.jardin[i].nuis) cJSON_AddNumberToObject(o, "nuis", 1);
             cJSON_AddItemToArray(a, o); } }
     if (P.nlaboure) { cJSON *a = cJSON_AddArrayToObject(j, "laboure"); for (int i = 0; i < P.nlaboure; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.laboure[i])); }
-    fermeSauver(j);
+    fermeSauver(j); evtSauver(j);
 }
 static void villageChargerPartie(cJSON *j) {
     P.terrain = (int)jnum(j, "terrain", 0); P.champs = (int)jnum(j, "champs", 0); cJSON *o;
@@ -733,7 +734,7 @@ static void villageChargerPartie(cJSON *j) {
         P.jardin[P.njardin].q = (int)jnum(o, "q", 0); P.jardin[P.njardin].nuis = (int)jnum(o, "nuis", 0);
         if (P.jardin[P.njardin].ou[0]) P.njardin++; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "laboure")) if (P.nlaboure < JARDIN_MAX && cJSON_IsString(o)) snprintf(P.laboure[P.nlaboure++], 48, "%s", o->valuestring);
-    fermeChargerPartie(j);
+    fermeChargerPartie(j); evtChargerPartie(j);
 }
 
 /* ---------------------------------------------------------------- le dessin */

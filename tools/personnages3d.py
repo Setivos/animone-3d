@@ -396,5 +396,5 @@ def principal():
 
 
 if __name__ == '__main__':
-    import personnages3d, personnages3d_base, personnages3d_saisons, personnages3d_jeux      # (la garde-robe de départ, refaite ; les tenues de saison, celles de la Place des Jeux)
+    import personnages3d, personnages3d_base, personnages3d_saisons, personnages3d_jeux, personnages3d_evenements      # (la garde-robe de départ, refaite ; les tenues de saison, celles de la Place des Jeux, des événements en ligne)
     personnages3d.principal()

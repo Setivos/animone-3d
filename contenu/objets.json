@@ -4232,6 +4232,126 @@
    "description": "Pour ton jardin (Village des Joueurs).",
    "seul3d": true,
    "marchand": "Fantine"
+  },
+  {
+   "id": "oeuf-peint",
+   "nom": "Œuf peint",
+   "type": "cle",
+   "prix": 0,
+   "description": "Trouvé pendant la chasse aux œufs de Pâques. À échanger à l'étal des événements, ou à offrir à un ami dans un panier.",
+   "seul3d": true
+  },
+  {
+   "id": "bonbon-citrouille",
+   "nom": "Bonbon citrouille",
+   "type": "cle",
+   "prix": 0,
+   "description": "Récolté pendant la nuit des citrouilles. À échanger à l'étal des événements, ou à offrir à un ami dans un panier.",
+   "seul3d": true
+  },
+  {
+   "id": "petit-paquet",
+   "nom": "Petit paquet",
+   "type": "cle",
+   "prix": 0,
+   "description": "Trouvé pendant la tournée des paquets de Noël. À échanger à l'étal des événements, ou à offrir à un ami dans un panier.",
+   "seul3d": true
+  },
+  {
+   "id": "eclat-etoile",
+   "nom": "Éclat d'étoile",
+   "type": "cle",
+   "prix": 0,
+   "description": "Tombé du ciel au Nouvel An. À échanger à l'étal des événements, ou à offrir à un ami dans un panier.",
+   "seul3d": true
+  },
+  {
+   "id": "coeur-sucre",
+   "nom": "Cœur en sucre",
+   "type": "cle",
+   "prix": 0,
+   "description": "Ramassé pendant la semaine des cœurs. À échanger à l'étal des événements, ou à offrir à un ami dans un panier.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-panier-geant",
+   "nom": "Panier de Pâques géant",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un grand panier rempli d'œufs peints, avec un lapin en chocolat qui dépasse.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-lampe-oeuf",
+   "nom": "Veilleuse œuf",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un œuf fêlé d'où sort une douce lumière. Elle s'allume le soir.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-fauteuil-citrouille",
+   "nom": "Fauteuil citrouille",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un gros fauteuil dodu en forme de citrouille. On s'y enfonce avec un bol de bonbons.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-lanterne-fantome",
+   "nom": "Lanterne fantôme",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un petit fantôme lumineux qui se balance au bout de sa branche. Il n'effraie personne.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-maison-epices",
+   "nom": "Maison en pain d'épices",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Des murs croustillants, un toit de sucre glace et une lumière au chaud derrière la fenêtre.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-sapin-peluche",
+   "nom": "Sapin en peluche",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un petit sapin tout doux, avec ses paquets et son étoile qui brille le soir.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-lampe-etoile",
+   "nom": "Lampe étoile filante",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Une étoile tombée du ciel le soir du Nouvel An. Elle éclaire encore.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-horloge-minuit",
+   "nom": "Horloge de minuit",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Elle marque l'heure pour de vrai, avec des confettis tout autour du cadran.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-fauteuil-coeur",
+   "nom": "Fauteuil cœur",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un fauteuil tout rond en forme de cœur, assez large pour deux petits Animones.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-boite-chocolats",
+   "nom": "Boîte de chocolats",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Une boîte en forme de cœur, à poser sur une table et à partager.",
+   "seul3d": true
   }
  ]
 }
