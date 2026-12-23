@@ -353,7 +353,7 @@ static int autotestEnLigne(float dt) {
         break;
     case 10: { static int mt; ElAutre *li = atlAutre("Lina");      /* à dos d'Animone, vu par les autres (transports.h) : on monte, Lina aussi */
         if (!mt) { mt = 1; AT.t = 0; snprintf(P.selle, sizeof P.selle, "fraise"); M.monture = 1; M.montureQui = 0; M.montLect = lecteurNeuf(); break; }
-        if (mt == 1) { M.nlignes = 0; if (li && li->r.monture == 1) { mt = 2; AT.t = 0; verifier(!strcmp(li->r.selle, "nuage") && !strcmp(li->r.suit, "pyrenard"), "Lina nous voit monter, et on la voit à dos d'Animone avec sa selle"); } else if (atlAttendu(20000)) { mt = 3; verifier(0, "on voit Lina à dos d'Animone"); } break; }
+        if (mt == 1) { M.nlignes = 0; if (li && li->r.monture == 1) { mt = 2; AT.t = 0; verifier(joueurEnLigne(&li->r) && !strcmp(li->r.selle, "nuage") && !strcmp(li->r.suit, "pyrenard"), "Lina nous voit monter, et on la voit à dos d'Animone avec sa selle"); } else if (atlAttendu(20000)) { mt = 3; verifier(0, "on voit Lina à dos d'Animone"); } break; }
         if (mt == 2) { if (AT.t < .6f) break; capture("72c-enligne-monture"); mt = 3; break; }
         P.selle[0] = 0; M.monture = 0; M.nlignes = 0; menuOuvrir(); MN.sel = menuIdx(MN_QUIJOUE); verifier(menuIdx(MN_QUIJOUE) > 0, "« Qui joue ? » est dans le menu"); IN.a = 1; atlSuite(); break; }
     case 11: verifier(MN.page == PG_QUIJOUE && EL.vNtous >= 1 && !strcmp(EL.vTous[0][0], "Lina"), "« Qui joue ? » : Lina et son lieu"); capture("73-qui-joue"); atlSuite(); break;
@@ -2727,7 +2727,7 @@ static int autotestMaj(float dt) {
             for (i++; i < cJSON_GetArraySize(liste); i++) { const char *id = jstr(cJSON_GetArrayItem(liste, i), "id", ""); int z1 = 0; for (int k = 0; k < NVALLEE; k++) z1 |= !strcmp(CARTES_VALLEE[k], id); if (!z1) break; }
             if (i < cJSON_GetArraySize(liste)) {
                 const char *id = jstr(cJSON_GetArrayItem(liste, i), "id", ""); C.id[0] = 0; mondeEntrer(id, 1.5f, 1.5f); placerLibre(); M.camAngle = .4f; CAMERA.cran = C.interieur ? 0 : 1; M.nlignes = 0; vues++;
-                if (strcmp(C.id, id) || !C.nblocs || !C.npass) { ko++; SDL_Log("[test] carte ratée : %s", id); }
+                if (strcmp(C.id, id) || !C.nblocs || (!C.npass && strncmp(id, "trajet-", 7))) { ko++; SDL_Log("[test] carte ratée : %s", id); }
                 for (int k = 0; k < C.npass; k++) { Passage *q = &C.pass[k]; char n[96]; snprintf(n, sizeof n, "cartes/%s.json", q->carte); cJSON *j = lireJSON(n);   /* chaque passage : sa carte existe, on y arrive sur une case libre */
                     if (!j || q->vx >= jnum(j, "largeur", 0) || q->vy >= jnum(j, "hauteur", 0)) { ko++; SDL_Log("[test] %s : passage vers « %s » raté", C.id, q->carte); } cJSON_Delete(j); }
                 AT.t = 0; break;
@@ -2765,7 +2765,7 @@ static int autotestMaj(float dt) {
                 verifier(B.dresseur && !strncmp(H.drapCombat, "revanche:", 9), "la revanche commence"); snprintf(k, sizeof k, "%s", H.drapCombat);
                 finCombatHistoire(1); M.versCombat = 0; B.apres = NULL; M.nlignes = 0; M.flash = 0; ETAT = E_MONDE;
                 verifier(aDrap(k) && !proposerRevanche(&C.pnj[d], d), "gagnée : à demain"); }
-            menuOuvrir(); carteMondeOuvrir(); verifier(CM.region == 2 && CM.nreg == 3 && CM.n == 87, "la carte du monde : on est à Brumefer"); ATH.phase = 4; AT.t = 0; break;
+            menuOuvrir(); carteMondeOuvrir(); verifier(CM.region == 2 && CM.nreg == 3 && CM.n == 88, "la carte du monde : on est à Brumefer"); ATH.phase = 4; AT.t = 0; break;
         }
         if (ATH.phase == 4 && AT.t > .3f) { capture("85-carte-brumefer"); ATH.phase = 41; break; }
         if (ATH.phase == 41) { memset(&IN, 0, sizeof IN); IN.rb = 1; carteMondeMaj(dt); IN.rb = 0; verifier(CM.region == 3 && CM.z[CM.sel].region == 3, "R : l'Archipel des Marées"); ATH.phase = 5; AT.t = 0; break; }

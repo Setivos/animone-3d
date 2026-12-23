@@ -178,7 +178,8 @@ static void gareCarte(cJSON *j, int gi) {
     int mieux = -1, long_ = 99;               /* un chemin, du quai au chemin du village le plus proche */
     for (int x = x0 + 3; x < x0 + n; x++) for (int y = 1; y < H - 1 && y < 9; y++) { if (trMaisonLa(j, x, y)) break; char c = trCaseSol(j, x, y); if (c == '~' || c == 'm') break; if (strchr("=PRo", c)) { if (y < long_) { long_ = y; mieux = x; } break; } }
     if (mieux >= 0) { char c = trCaseSol(j, mieux, long_); for (int y = 1; y < long_; y++) fermeCaseSol(j, mieux, y, c); }
-    trObjet(dec, "type", "gare-abri", x0 + 1, 0); trObjet(dec, "type", "gare-horloge", x0 + n - 1, 0); trObjet(dec, "type", "gare-valises", x0 + n - 2, 0);
+    cJSON_AddTrueToObject(trObjet(dec, "type", "gare-abri", x0 + 1, 0), "traversable");      /* (plus large que sa case : transportsArrivee bloque les trois) */
+    trObjet(dec, "type", "gare-horloge", x0 + n - 1, 0); trObjet(dec, "type", "gare-valises", x0 + n - 2, 0);
     o = trObjet(hab, "nom", jstr(g, "chef", "Chef de gare"), x0 + 3, 0); cJSON_AddNumberToObject(o, "id", 97100 + gi); cJSON_AddStringToObject(o, "role", "gare"); cJSON_AddNumberToObject(o, "angle", 0); cJSON_AddStringToObject(o, "cheveux", jstr(g, "cheveux", "#8a5a3a")); cJSON_AddStringToObject(o, "habit", jstr(g, "habit", "#4a5a8a"));
     cJSON_AddItemToArray(cJSON_AddArrayToObject(o, "texte"), cJSON_CreateString("En voiture ! Le petit train passe entre les villages."));
 }
@@ -205,7 +206,7 @@ static void transportsArrivee(void) {
     if (trOui(trBloc("barque"))) cJSON_ArrayForEach(o, cJSON_GetObjectItem(trBloc("barque"), "lieux")) { int l = i++; if (strcmp(jstr(o, "carte", ""), C.id) || BQ.n >= MAX_BARQUES) continue;
         Barque *b = &BQ.b[BQ.n++]; memset(b, 0, sizeof *b); b->lieu = l; b->x = b->x0 = (float)jnum(o, "x", 1); b->z = b->z0 = (float)jnum(o, "y", 1); b->a = b->a0 = (float)jnum(o, "angle", 0) * PI / 180; b->cx = (int)jnum(o, "clocheX", -1); b->cz = (int)jnum(o, "clocheY", -1);
         if (P.barque.lieu == l && !strcmp(P.barque.carte, C.id) && eauIci(P.barque.x, P.barque.z)) { b->x = P.barque.x; b->z = P.barque.z; b->a = P.barque.a; } }
-    if (!C.interieur) { TR.gare = gareIci(C.id); if (TR.gare >= 0) { cJSON *g = gareDe(TR.gare); int n = (int)clampf((float)jnum(g, "largeur", 7), 6, 12); TR.qx = (int)clampf((float)jnum(g, "x", 13), 1, (float)(C.L - 1 - n)); TR.xb = TR.qx + 4.5f; if (C.sol[0][TR.qx] != 'p') TR.gare = -1; } }
+    if (!C.interieur) { TR.gare = gareIci(C.id); if (TR.gare >= 0) { cJSON *g = gareDe(TR.gare); int n = (int)clampf((float)jnum(g, "largeur", 7), 6, 12); TR.qx = (int)clampf((float)jnum(g, "x", 13), 1, (float)(C.L - 1 - n)); TR.xb = TR.qx + 4.5f; if (C.sol[0][TR.qx] != 'p') TR.gare = -1; else for (int x = TR.qx; x < TR.qx + 3; x++) C.bloque[0][x] = 1; } }
     cJSON *l; cJSON_ArrayForEach(l, cJSON_GetObjectItem(tr, "lignes")) if (!strcmp(jstr(l, "paysage", ""), C.id)) { cJSON *v = cJSON_GetObjectItem(l, "voie"); TR.paysage = 1; TR.vy = (float)jnum(v, "y", 13); TR.va = (float)jnum(v, "ampleur", 1.7); TR.vp = (float)jnum(v, "pas", .085); }
     voieFaire();
     for (int k = 0; k < C.npnj; k++) if (!strcmp(C.pnj[k].role, "gare")) { char t[200]; const char *h = jstr(gareDe(TR.gare), "habit", "#4a5a8a"); if (*h == '#') h++; snprintf(t, sizeof t, "%s", jstr(gareDe(TR.gare), "tenue", "")); if (!t[0]) snprintf(t, sizeof t, "haut:veste:%s,chapeau:casquette:%s,bas::%s", h, h, h); pnjSiNomme(&C.pnj[k], t); }
