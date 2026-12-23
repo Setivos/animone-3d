@@ -692,7 +692,7 @@ static int autotestTactile(float dt) {
     /* la ferme : tout se fait aussi au doigt (adopter un animal, tout vendre, présenter un légume au jury) */
     case 99: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.argent = 5000; P.ferme.nbete = 0; fermeOuvrir(FP_ANIMAUX); MN.sel = 1; attBouton(PB_A); }
         else if (AT.t > .3f) { verifier(P.ferme.nbete == 1 && P.argent == 5000 - FE.bete[0].prix, "au doigt : « Adopter » une poule"); capture("98w-tactile-ferme"); atlSuite(); } break;
-    case 100: if (!ATL.k) { ATL.k = 1; AT.t = 0; sacAjouter("salade", 3); fermeOuvrir(FP_VENTE); attBouton(PB_Y); }
+    case 100: if (!ATL.k) { ATL.k = 1; AT.t = 0; sacAjouter("salade", 3); fermeOuvrir(FP_VENTE); for (int i = 0; i < FM.n; i++) if (!strcmp(FM.id[i], "salade")) MN.sel = i; attBouton(PB_Y); }
         else if (AT.t > .3f) { verifier(!sacCompte("salade"), "au doigt : « Tout vendre » au stand de la ferme"); atlSuite(); } break;
     case 101: if (!ATL.k) { ATL.k = 1; AT.t = 0; sacAjouter("salade", 1); P.ferme.concLeg = 0; fermeOuvrir(FP_CONCOURS); attBouton(PB_A); }
         else if (AT.t > .3f) { verifier(MN.page == PG_FERME && FM.mode == FP_LEGUME, "au doigt : « Participer » au concours"); MN.page = PG_AUCUNE; atlSuite(); } break;
@@ -1739,7 +1739,7 @@ static int autotestMaj(float dt) {
             Parcelle *q = NULL; int actives = 0; for (int i = 0; i < C.nparc; i++) if (C.parc[i].terrain == 1) { actives += parcelleActive(&C.parc[i]); if (C.parc[i].rang == 1) q = &C.parc[i]; }
             verifier(actives == 4, "mon jardin : 4 parcelles au départ");
             sacAjouter("graine-baie", 2);
-            if (q) { M.x = q->x + .5f; M.z = q->y + .5f; M.y = hauteurSol(M.x, M.z); M.angle = 0; }
+            if (q) { M.x = q->x + .5f; M.z = q->y + .5f; M.caseX = q->x; M.caseZ = q->y; M.y = hauteurSol(M.x, M.z); M.angle = 0; }
             verifier(villageInteragir() && !MN.page && P.nlaboure == 1, "d'abord, A laboure la parcelle");
             verifier(villageInteragir() && MN.page == PG_GRAINES && VQ.nliste >= 1, "A sur une parcelle : quelle graine planter ?");
             ATH.phase = 3; AT.t = 0; break; }

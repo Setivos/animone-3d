@@ -29,7 +29,7 @@ static int feListe(cJSON *l, char *t, int max, int taille) { int n = 0; cJSON *o
 static float feNum(cJSON *j, const char *k, float d, float min, float max) { return clampf((float)jnum(j, k, d), min, max); }
 static void fermeCharger(void) {
     if (FE.lu) return;
-    int force = FE.force; memset(&FE, 0, sizeof FE); FE.lu = 1; FE.force = force;
+    int force = FE.force; memset(&FE, 0, sizeof FE); FE.lu = OBJETS != NULL;      /* (avant objets.json : à relire) */ FE.force = force;
     cJSON *j = lireJSON("ferme3d.json"), *g, *o; if (!j) j = cJSON_CreateObject();
     FE.actif = !cJSON_IsFalse(cJSON_GetObjectItem(j, "actif")); FE.vitesse = (int)feNum(j, "vitesse", 100, 10, 1000); FE.vente = (int)feNum(j, "vente", 100, 0, 200);
     g = cJSON_GetObjectItem(j, "potager");
