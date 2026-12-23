@@ -1,6 +1,8 @@
 /* audio.h — recopié d'Animone 2D (les mêmes musiques et bruitages) : petit synthétiseur, musique séquencée + bruitages, tous générés par le jeu.
    L'atelier peut les remplacer : musiques/<nom>.ogg (choisies dans jeu.json → musiques, ou par carte)
-   et sons/<bruitage>.ogg|.wav. La musique en fichier est décodée au fil de l'eau (stb_vorbis). */
+   et sons/<bruitage>.ogg|.wav. La musique en fichier est décodée au fil de l'eau (stb_vorbis).
+   Propre à la 3D (2026-12-23) : la sortie est en stéréo, une musique s'efface pendant que la suivante arrive (MF puis MFA), et
+   bruitsMelanger (bruits.h) ajoute les ambiances et les petits bruits de contenu/sons3d.json. */
 #pragma once
 #include <SDL.h>
 #include <math.h>
@@ -70,7 +72,10 @@ static const Song SONGS[SONG_N] = {
 static volatile int songReq = SONG_NONE; static int songCur = -2, seqStep = 0; static double seqAcc = 0;
 
 /* la musique en fichier (.ogg) : le fichier reste en mémoire, il est décodé petit à petit */
-static struct { stb_vorbis *v; unsigned char *data; int rate, ch; short buf[4096 * 2]; int n, i; double frac; float l0, r0, l1, r1; float fondu; } MF;
+typedef struct { stb_vorbis *v; unsigned char *data; int rate, ch; short buf[4096 * 2]; int n, i; double frac; float l0, r0, l1, r1; float fondu; } MusFichier;
+static MusFichier MF, MFA;           /* celle qui joue, et l'ancienne qui s'efface */
+static float musMul = 1;             /* le volume des musiques réglé dans l'atelier (sons3d.json) */
+static void bruitsMelanger(float *g, float *d);      /* bruits.h */
 static char mfNom[48] = "";
 /* les bruitages remplacés : décodés en entier (mono, 48 kHz) */
 #define NSONS 40
@@ -135,6 +140,20 @@ static void playStep(void) {
         if (s->drums == 2 ? (st % 2 == 0) : (st == 4 || st == 12)) voiceAdd(0, 1, 0.05f, W_NOISE, 0.04f, BUS_MUS, 0, F_HP, 7000, 0.7f, 0, 0, 0.002f);
     }
 }
+/* la musique en fichier : interpolée de sa fréquence vers 48 kHz, en boucle */
+static void musFichierUn(MusFichier *m, float *g, float *d) {
+    m->frac += (double)m->rate / SR;
+    while (m->frac >= 1) {
+        m->frac -= 1; m->l0 = m->l1; m->r0 = m->r1;
+        if (m->i >= m->n) {
+            m->n = stb_vorbis_get_samples_short_interleaved(m->v, 2, m->buf, 4096 * 2); m->i = 0;
+            if (m->n <= 0) { stb_vorbis_seek_start(m->v); m->n = stb_vorbis_get_samples_short_interleaved(m->v, 2, m->buf, 4096 * 2); if (m->n <= 0) { m->n = 0; break; } }
+        }
+        m->l1 = m->buf[m->i * 2] / 32768.f; m->r1 = m->buf[m->i * 2 + 1] / 32768.f; m->i++;
+    }
+    float t = (float)m->frac, k = musVol * 1.1f * m->fondu * musMul;
+    *g += (m->l0 + (m->l1 - m->l0) * t) * k; *d += (m->r0 + (m->r1 - m->r0) * t) * k;
+}
 static void audioCB(void *ud, Uint8 *stream, int len) {
     (void)ud;
     Sint16 *out = (Sint16 *)stream; int frames = len / 4;
@@ -173,27 +192,19 @@ static void audioCB(void *ud, Uint8 *stream, int len) {
         }
         float d = dline[dpos]; dline[dpos] = mus * musVol + d * 0.25f; if (++dpos >= dlen) dpos = 0;
         float o = (mus * musVol + d * 0.22f) + fx * fxVol;
-        if (MF.v) {          /* la musique en fichier : interpolée de sa fréquence vers 48 kHz, en boucle */
-            MF.frac += (double)MF.rate / SR;
-            while (MF.frac >= 1) {
-                MF.frac -= 1; MF.l0 = MF.l1; MF.r0 = MF.r1;
-                if (MF.i >= MF.n) {
-                    MF.n = stb_vorbis_get_samples_short_interleaved(MF.v, 2, MF.buf, 4096 * 2); MF.i = 0;
-                    if (MF.n <= 0) { stb_vorbis_seek_start(MF.v); MF.n = stb_vorbis_get_samples_short_interleaved(MF.v, 2, MF.buf, 4096 * 2); if (MF.n <= 0) { MF.n = 0; break; } }
-                }
-                MF.l1 = MF.buf[MF.i * 2] / 32768.f; MF.r1 = MF.buf[MF.i * 2 + 1] / 32768.f; MF.i++;
-            }
-            if (MF.fondu < 1) MF.fondu += 1.f / (SR * 0.6f);
-            float t = (float)MF.frac;
-            o += ((MF.l0 + (MF.l1 - MF.l0) * t) + (MF.r0 + (MF.r1 - MF.r0) * t)) * 0.5f * musVol * 1.1f * MF.fondu;
-        }
+        float og = 0, od = 0;
+        if (MF.v) { if (MF.fondu < 1) MF.fondu += 1.f / (SR * 0.9f); musFichierUn(&MF, &og, &od); }
+        if (MFA.v && MFA.fondu > 0) { MFA.fondu -= 1.f / (SR * 1.1f); if (MFA.fondu > 0) musFichierUn(&MFA, &og, &od); }
         for (int k = 0; k < 8; k++) if (LECT[k].d) {      /* les bruitages en fichier */
             o += LECT[k].d[LECT[k].pos++] * fxVol * 0.9f;
             if (LECT[k].pos >= LECT[k].n) LECT[k].d = NULL;
         }
-        o = o / (1.f + fabsf(o) * 0.7f);
-        int vi = (int)(o * 30000); if (vi > 32767) vi = 32767; if (vi < -32768) vi = -32768;
-        out[n * 2] = out[n * 2 + 1] = (Sint16)vi;
+        bruitsMelanger(&og, &od);
+        float c[2] = {o + og, o + od};
+        for (int k = 0; k < 2; k++) {
+            int vi = (int)(c[k] / (1.f + fabsf(c[k]) * 0.7f) * 30000); if (vi > 32767) vi = 32767; if (vi < -32768) vi = -32768;
+            out[n * 2 + k] = (Sint16)vi;
+        }
     }
 }
 static void audioInit(void) {
@@ -202,10 +213,12 @@ static void audioInit(void) {
     AUD = SDL_OpenAudioDevice(NULL, 0, &want, &have, 0);
     if (AUD) SDL_PauseAudioDevice(AUD, 0);
 }
+/* où on en était dans les dernières musiques des cartes : elles reprennent là (après un combat, une maison…) */
+static struct { char nom[48]; int pos; } REPRISE[6]; static int repriseI = 0, musReprendre = 0;
 /* change la musique en fichier (nom = « » pour l'arrêter). Appelé depuis le fil principal. */
 static void musiqueFichier(const char *nom) {
     if (!strcmp(nom, mfNom)) return;
-    stb_vorbis *nv = NULL; unsigned char *nd = NULL; int rate = 0, ch = 0;
+    stb_vorbis *nv = NULL; unsigned char *nd = NULL; int rate = 0, ch = 0, i;
     if (nom[0]) {
         char rel[96]; snprintf(rel, sizeof rel, "musiques/%s.ogg", nom);
         size_t len; nd = (unsigned char *)lireContenu(rel, &len);
@@ -213,13 +226,21 @@ static void musiqueFichier(const char *nom) {
             if (nv) { stb_vorbis_info in = stb_vorbis_get_info(nv); rate = (int)in.sample_rate; ch = in.channels; }
             else { free(nd); nd = NULL; } }
     }
-    snprintf(mfNom, sizeof mfNom, "%s", nom);
-    stb_vorbis *ov = MF.v; unsigned char *od = MF.data;
     if (AUD) SDL_LockAudioDevice(AUD);
-    memset(&MF, 0, sizeof MF); MF.v = nv; MF.data = nd; MF.rate = rate > 0 ? rate : SR; MF.ch = ch;
+    if (MF.v && mfNom[0]) {
+        for (i = 0; i < 6; i++) if (!strcmp(REPRISE[i].nom, mfNom)) break;
+        if (i == 6) { i = repriseI; repriseI = (repriseI + 1) % 6; snprintf(REPRISE[i].nom, sizeof REPRISE[i].nom, "%s", mfNom); }
+        REPRISE[i].pos = stb_vorbis_get_sample_offset(MF.v);
+    }
+    MusFichier vieux = MFA; MFA = MF; memset(&MF, 0, sizeof MF);
     if (AUD) SDL_UnlockAudioDevice(AUD);
-    if (ov) stb_vorbis_close(ov);
-    free(od);
+    if (vieux.v) stb_vorbis_close(vieux.v);
+    free(vieux.data);
+    snprintf(mfNom, sizeof mfNom, "%s", nom);
+    if (nv && musReprendre) for (i = 0; i < 6; i++) if (!strcmp(REPRISE[i].nom, nom) && REPRISE[i].pos > 0) { if (!stb_vorbis_seek(nv, (unsigned)REPRISE[i].pos)) stb_vorbis_seek_start(nv); break; }
+    if (AUD) SDL_LockAudioDevice(AUD);
+    MF.data = nd; MF.rate = rate > 0 ? rate : SR; MF.ch = ch; MF.v = nv;
+    if (AUD) SDL_UnlockAudioDevice(AUD);
 }
 static void sonsCharger(void);
 /* la musique d'un moment du jeu : celle de l'atelier si elle existe, sinon celle du synthétiseur */
@@ -238,6 +259,7 @@ static void setSongNom(const char *nom, int defaut) {
     setSong(defaut);
 }
 /* les bruitages de l'atelier (rechargés quand le contenu change) */
+static int sonMax = 6;               /* secondes gardées d'un son (plus pour une boucle d'ambiance) */
 static float *sonDecoder(const char *base, int *n) {
     char rel[96]; size_t len; unsigned char *d;
     snprintf(rel, sizeof rel, "sons/%s.ogg", base);
@@ -245,7 +267,7 @@ static float *sonDecoder(const char *base, int *n) {
         int ch = 0, rate = 0; short *pcm = NULL;
         int fr = stb_vorbis_decode_memory(d, (int)len, &ch, &rate, &pcm); free(d);
         if (fr <= 0 || !pcm || ch < 1 || rate < 1000) { free(pcm); return NULL; }
-        int m = (int)((double)fr * SR / rate); if (m > SR * 6) m = SR * 6;
+        int m = (int)((double)fr * SR / rate); if (m > SR * sonMax) m = SR * sonMax;
         float *o = (float *)malloc(sizeof(float) * (size_t)(m > 0 ? m : 1));
         if (o) for (int i = 0; i < m; i++) { double p = (double)i * rate / SR; int k = (int)p; if (k >= fr) k = fr - 1;
             float a = 0; for (int c = 0; c < ch; c++) a += pcm[k * ch + c]; o[i] = a / ch / 32768.f; }
@@ -260,7 +282,7 @@ static float *sonDecoder(const char *base, int *n) {
             if (SDL_BuildAudioCVT(&cvt, sp.format, sp.channels, sp.freq, AUDIO_F32SYS, 1, SR) >= 0) {
                 cvt.len = (int)bl; cvt.buf = (Uint8 *)malloc((size_t)bl * (cvt.len_mult > 0 ? cvt.len_mult : 1) + 16);
                 if (cvt.buf) { memcpy(cvt.buf, buf, bl); if (!cvt.needed || SDL_ConvertAudio(&cvt) == 0) {
-                    int m = (cvt.needed ? cvt.len_cvt : (int)bl) / 4; if (m > SR * 6) m = SR * 6;
+                    int m = (cvt.needed ? cvt.len_cvt : (int)bl) / 4; if (m > SR * sonMax) m = SR * sonMax;
                     o = (float *)cvt.buf; *n = m; } else free(cvt.buf); }
             }
             SDL_FreeWAV(buf);

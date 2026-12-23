@@ -30,7 +30,7 @@ static void cacheDebut(void) {
         int q = KC.n++; jxAniPoser(&KC.c[q].a, -1, e); V3 A = v3(bx + .5f, 0, bz + .5f), B = v3(dx + .5f, 0, dz + .5f); KC.c[q].haut = ha; KC.c[q].dehors = B; KC.c[q].dehors.y = hauteurSol(B.x, B.z);
         KC.c[q].p = ha ? v3(A.x, svCime(bx, bz) - .12f, A.z) : vlerp(A, B, C.bloque[bz][bx] == 2 ? .1f : C.bloque[bz][bx] == 1 && C.haut[bz][bx] >= 35 ? .72f : .5f); if (!ha) KC.c[q].p.y = C.bloque[bz][bx] == 2 ? -.3f : hauteurSol(B.x, B.z);
         KC.c[q].angle = atan2f(B.x - A.x, B.z - A.z); KC.c[q].coucou = 2 + jxAlea() * 5; }
-    CAMERA.cran = 1; setSong(SONG_BOIS);
+    CAMERA.cran = 1; musiqueMoment("cache", SONG_BOIS);
 }
 static void cacheFin(void) { if (KC.npass > 0) { C.npass = KC.npass; KC.npass = 0; } KC.n = 0; }
 /* sa place dans la file derrière nous (la trace des pas, monde.h) */

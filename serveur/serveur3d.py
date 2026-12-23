@@ -272,7 +272,7 @@ def maj_installer(force=False):
 # (steve, 2026-12-14 : les nouveaux visages, yeux, nez, joues n'apparaissaient pas, son apparence3d.json étant gardé.)
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
-                 'contenu/nature3d.json': (None, None), 'contenu/sols3d.json': (None, None),
+                 'contenu/nature3d.json': (None, None), 'contenu/sols3d.json': (None, None), 'contenu/sons3d.json': (None, None),
                  'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None), 'contenu/arcade3d.json': ('jeux', 'id'),
                  'contenu/saisons3d.json': ('saisons', 'id'), 'contenu/evenements3d.json': ('evenements', 'id'),
                  'contenu/icones3d.json': (None, None),
@@ -2265,6 +2265,8 @@ def contenu_verifier():
                     json.load(f)
             except (OSError, ValueError) as e:
                 souci(1, "%s : ce n'est pas du JSON valide (%s)." % (rel, str(e)[:80]), 'fichiers')
+    for t in _sons3d_verifier():
+        souci(0, t, 'ambiances')
     T = _lj('types.json', {}) or {}
     types = {x.get('id') if isinstance(x, dict) else x for x in T.get('types', [])}
     attaques = {a.get('id') for a in _lj('attaques.json', []) or [] if isinstance(a, dict)}
@@ -2592,16 +2594,47 @@ BRUITAGES = {'ok': 'Valider', 'retour': 'Retour', 'deplacer': 'Se déplacer dans
 MAX_SON = 6 * 1024 * 1024
 
 
+def _sons3d_verifier():
+    """Les soucis de sons3d.json (atelier → Ambiances et musiques) : musique, son, lieu ou saison qui n'existe pas."""
+    S = _lj('sons3d.json', {}) or {}; s = []
+    fs = set(fichiers()); bruits = S.get('bruits') or {}; lieux = {x.get('id') for x in S.get('lieux') or [] if isinstance(x, dict)}
+    saisons = {x.get('id') for x in (_lj('saisons3d.json', {}) or {}).get('saisons', [])}
+    existe = lambda b: b in bruits and any('sons/%s%s.%s' % (p, b, e) in fs for p in ('', 'perso/') for e in ('ogg', 'wav'))
+    for k, m in (S.get('moments') or {}).items():
+        if m and 'musiques/%s.ogg' % m not in fs:
+            s.append('Ambiances : la musique « %s » (%s) n\'existe pas.' % (m, k))
+    for quoi in ('musiques', 'ambiances'):
+        for x in S.get(quoi) or []:
+            nom = x.get('nom', '?')
+            if quoi == 'musiques' and 'musiques/%s.ogg' % x.get('musique') not in fs:
+                s.append('Ambiances, règle « %s » : la musique « %s » n\'existe pas.' % (nom, x.get('musique')))
+            for b in ([x['boucle']] if x.get('boucle') else []) + list(x.get('sons') or []):
+                if not existe(b):
+                    s.append('Ambiances, « %s » : le son « %s » n\'existe pas.' % (nom, b))
+            for l in x.get('lieux') or []:
+                if l not in lieux:
+                    s.append('Ambiances, « %s » : le lieu « %s » n\'existe pas.' % (nom, l))
+            for l in x.get('saisons') or []:
+                if l not in saisons:
+                    s.append('Ambiances, « %s » : la saison « %s » n\'existe pas.' % (nom, l))
+    return s
+
+
 def atelier_sons(d):
     """Les sons de l'atelier : liste, envoi (data: URL, .ogg ou .wav), suppression."""
     a = d.get('action', '')
     if a == 'envoyer':
-        dossier = {'musiques': 'musiques', 'sons': 'sons', 'cris': 'sons/cris'}.get(d.get('dossier'))
+        dossier = {'musiques': 'musiques', 'sons': 'sons', 'cris': 'sons/cris', 'perso': 'sons/perso'}.get(d.get('dossier'))
         nom = str(d.get('nom', '')).strip().lower()
         if not dossier or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,40}', nom):
             raise MajErreur('Nom de son invalide (lettres sans accent, chiffres, tirets).')
         if dossier == 'sons' and nom not in BRUITAGES:
             raise MajErreur('Ce bruitage n\'existe pas dans le jeu.')
+        S3 = _lj('sons3d.json', {}) or {}
+        if dossier == 'sons/perso' and nom not in (S3.get('bruits') or {}):      # (les sons propres à la 3D : atelier → Ambiances et musiques)
+            raise MajErreur('Ce son n\'existe pas dans le jeu.')
+        if dossier == 'musiques' and nom in (S3.get('musiquesDuJeu') or {}):
+            raise MajErreur('« %s » est une musique du jeu : donne un autre nom à la tienne, puis choisis-la.' % nom)
         try:
             data = base64.b64decode(str(d.get('data', '')).split(',', 1)[1])
         except (IndexError, ValueError):
@@ -2619,11 +2652,15 @@ def atelier_sons(d):
         return {'ok': 1}
     if a == 'supprimer':
         rel = str(d.get('chemin', ''))
-        if not re.fullmatch(r'(musiques|sons|sons/cris)/[a-z0-9][a-z0-9-]{0,40}\.(ogg|wav)', rel):
+        if rel.startswith('musiques/') and rel[9:-4] in ((_lj('sons3d.json', {}) or {}).get('musiquesDuJeu') or {}):
+            raise MajErreur('Cette musique fait partie du jeu.')
+        if not re.fullmatch(r'(musiques|sons|sons/cris|sons/perso)/[a-z0-9][a-z0-9-]{0,40}\.(ogg|wav)', rel):
             raise MajErreur('Chemin de son invalide.')
         contenu_supprimer(rel); return {'ok': 1}
     fs = fichiers()
     return {'musiques': sorted(r[9:-4] for r in fs if re.fullmatch(r'musiques/[^/]+\.ogg', r)),
+            'perso': sorted(r[11:] for r in fs if re.fullmatch(r'sons/perso/[^/]+\.(ogg|wav)', r)),
+            'duJeu': (_lj('sons3d.json', {}) or {}).get('musiquesDuJeu') or {},
             'sons': sorted(r[5:] for r in fs if re.fullmatch(r'sons/[^/]+\.(ogg|wav)', r)),
             'cris': sorted(r[10:] for r in fs if re.fullmatch(r'sons/cris/[^/]+\.(ogg|wav)', r)),
             'emplacements': EMPLACEMENTS_MUSIQUE, 'bruitages': BRUITAGES,

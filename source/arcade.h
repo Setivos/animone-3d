@@ -117,8 +117,8 @@ static void briquesLancer(int i, float a) { float v = 510 * arVit(); AR.ba[i].co
 static void briquesTouche(int i, int x, int y) {
     int c = AR.br[y][x], p = AR.ba[i].qui; float cx = BR_X0 + (x + .5f) * BR_W, cy = BR_Y0 + (y + .5f) * BR_H;
     static const unsigned K[7] = {0, 0xff9fc0, 0xffd46a, 0x9fe0a8, 0x9cc8ff, 0xffe28a, 0xb8b4c8};
-    if (c == 6) { AR.br[y][x] = 4; arEclat(cx, cy, K[6], 4); sfx_wobble(); return; }
-    AR.br[y][x] = 0; arEclat(cx, cy, K[c], 9); sfx_pop(); arPoints(p, c == 5 ? 3 : 1, c == 5 ? cx : 0, cy);
+    if (c == 6) { AR.br[y][x] = 4; arEclat(cx, cy, K[6], 4); BRUIT("arcade-dur", sfx_wobble()); return; }
+    AR.br[y][x] = 0; arEclat(cx, cy, K[c], 9); BRUIT("arcade-brique", sfx_pop()); arPoints(p, c == 5 ? 3 : 1, c == 5 ? cx : 0, cy);
     if (++AR.casses % 12 == 0) AR.allure = fminf(1.7f, AR.allure * 1.06f);
     if (c == 5) for (int k = 0; k < 8; k++) if (!AR.bo[k].on) { AR.bo[k].on = 1; AR.bo[k].x = cx; AR.bo[k].y = cy; AR.bo[k].sorte = rand() % 4; break; }
 }
@@ -140,18 +140,18 @@ static void briquesMaj(float dt) {
             if (bx >= 0 && by >= 0 && bx < AR_BL && by < AR_BH && AR.br[by][bx]) { briquesTouche(i, bx, by); AR.ba[i].vy = -AR.ba[i].vy; AR.ba[i].y += AR.ba[i].vy * h * 2; }
             if (AR.ba[i].y < 104 + r) { AR.ba[i].y = 104 + r; AR.ba[i].vy = fabsf(AR.ba[i].vy); }
             for (int p = 0; p <= MG.deux; p++) if (AR.ba[i].vy > 0 && AR.ba[i].y + r > BR_RY && AR.ba[i].y < BR_RY + 22 && fabsf(AR.ba[i].x - AR.rx[p]) < briquesDemi(p) + r) {
-                briquesLancer(i, clampf((AR.ba[i].x - AR.rx[p]) / briquesDemi(p), -1, 1) * 1.05f); AR.ba[i].qui = p; AR.ba[i].y = BR_RY - r; sfx_move(); }
+                briquesLancer(i, clampf((AR.ba[i].x - AR.rx[p]) / briquesDemi(p), -1, 1) * 1.05f); AR.ba[i].qui = p; AR.ba[i].y = BR_RY - r; BRUIT("arcade-rebond", sfx_move()); }
             if (AR.ba[i].y > VH + 30) { AR.ba[i].on = 0; vivantes--; q = AR.ba[i].x >= VW / 2 && MG.deux;
-                if (!vivantes) { AR.vies[0]--; sfx_faint(); AR.secoue = 1; if (AR.vies[0] <= 0) { mjTerminer(); return; }
+                if (!vivantes) { AR.vies[0]--; BRUIT("arcade-touche", sfx_faint()); AR.secoue = 1; if (AR.vies[0] <= 0) { mjTerminer(); return; }
                     memset(&AR.ba[i], 0, sizeof AR.ba[i]); AR.ba[i].on = AR.ba[i].colle = 1; AR.ba[i].qui = q; AR.allure = fmaxf(1, AR.allure * .9f); vivantes = 1; } }
         } }
     for (int k = 0; k < 8; k++) if (AR.bo[k].on) { AR.bo[k].y += 190 * dt; if (AR.bo[k].y > VH + 30) AR.bo[k].on = 0;
-        for (int p = 0; p <= MG.deux; p++) if (AR.bo[k].on && fabsf(AR.bo[k].y - BR_RY) < 30 && fabsf(AR.bo[k].x - AR.rx[p]) < briquesDemi(p) + 20) { AR.bo[k].on = 0; sfx_item();
+        for (int p = 0; p <= MG.deux; p++) if (AR.bo[k].on && fabsf(AR.bo[k].y - BR_RY) < 30 && fabsf(AR.bo[k].x - AR.rx[p]) < briquesDemi(p) + 20) { AR.bo[k].on = 0; BRUIT("arcade-bonus", sfx_item());
             static const char *N[4] = {"Plus large !", "Trois étoiles !", "Tout doux…", "Un coeur !"}; arMot(AR.bo[k].x, BR_RY - 60, 0x8a5a2b, "%s", N[AR.bo[k].sorte]);
             if (AR.bo[k].sorte == 0) AR.large[p] = 14; else if (AR.bo[k].sorte == 2) AR.lent = 9; else if (AR.bo[k].sorte == 3) { if (AR.vies[0] < 6) AR.vies[0]++; }
             else { int m = -1; for (int i = 0; i < 8; i++) if (AR.ba[i].on && !AR.ba[i].colle) m = i; if (m >= 0) for (int n = 0, i = 0; i < 8 && n < 2; i++) if (!AR.ba[i].on) { AR.ba[i] = AR.ba[m]; briquesLancer(i, n ? .7f : -.7f); n++; } } } }
     int reste = 0; for (int y = 0; y < AR_BH; y++) for (int x = 0; x < AR_BL; x++) reste += AR.br[y][x] != 0;
-    if (!reste) { for (int p = 0; p <= MG.deux; p++) arPoints(p, 15, p ? VW * .75f : MG.deux ? VW * .25f : VW / 2, 330); AR.niveau++; sfx_level(); briquesNiveau(); }
+    if (!reste) { for (int p = 0; p <= MG.deux; p++) arPoints(p, 15, p ? VW * .75f : MG.deux ? VW * .25f : VW / 2, 330); AR.niveau++; BRUIT("arcade-niveau", sfx_level()); briquesNiveau(); }
 }
 static void briquesDessiner(void) {
     static const unsigned K[7] = {0, 0xffb3cf, 0xffdc8a, 0xb4e8bc, 0xb8d8ff, 0xfff0b8, 0xc4c0d4}, F[7] = {0, 0xe88ab0, 0xe8b45a, 0x86c892, 0x88b0e8, 0xf0b84a, 0x9a94b0};
@@ -219,18 +219,18 @@ static void labyMaj(float dt) {
     float v = arVit() * (1 + fminf(.4f, AR.niveau * .08f)); AR.dodo -= dt; AR.fruit -= dt; if (AR.fruit < -9) AR.fruit = 14; if (AR.dodo <= 0) AR.suite = 0;
     for (int p = 0; p <= MG.deux; p++) { if (AR.vies[p] <= 0) continue;
         lbAvancer(p, 6.2f * dt); int cx = AR.en[p].cx + (AR.en[p].k > .5f ? AR.en[p].dx : 0), cy = AR.en[p].cy + (AR.en[p].k > .5f ? AR.en[p].dy : 0), m = AR.lb[cy][cx];
-        if (m) { AR.lb[cy][cx] = 0; AR.reste--; arPoints(p, m == 2 ? 5 : 1, 0, 0); if (m == 2) { AR.dodo = arR("sommeil", 7, 2, 15); AR.suite = 0; sfx_heal(); arMot(lbX(p), lbY(p) - 20, 0x6a5ae0, "Dodo !"); } else sfx_text(); }
-        if (AR.fruit < 0 && cx == 9 && cy == 9 && AR.fruit > -9) { AR.fruit = 16; arPoints(p, 15, lbX(p), lbY(p)); sfx_item(); } }
+        if (m) { AR.lb[cy][cx] = 0; AR.reste--; arPoints(p, m == 2 ? 5 : 1, 0, 0); if (m == 2) { AR.dodo = arR("sommeil", 7, 2, 15); AR.suite = 0; BRUIT("arcade-dodo", sfx_heal()); arMot(lbX(p), lbY(p) - 20, 0x6a5ae0, "Dodo !"); } else BRUIT("arcade-gomme", sfx_text()); }
+        if (AR.fruit < 0 && cx == 9 && cy == 9 && AR.fruit > -9) { AR.fruit = 16; arPoints(p, 15, lbX(p), lbY(p)); BRUIT("arcade-bonus", sfx_item()); } }
     int n = lbChasseurs();
     for (int i = 2; i < 2 + n; i++) { if (AR.en[i].t > 0) { AR.en[i].t -= dt; continue; }
         lbAvancer(i, (AR.dodo > 0 ? 2.4f : 4.8f * v) * dt);
         for (int p = 0; p <= MG.deux; p++) if (AR.vies[p] > 0 && hypotf(lbX(i) - lbX(p), lbY(i) - lbY(p)) < LB_C * .62f) {
-            if (AR.dodo > 0) { AR.suite++; arPoints(p, 5 * (AR.suite > 4 ? 4 : AR.suite), lbX(i), lbY(i)); arEclat(lbX(i), lbY(i), 0xb8a8ff, 14); sfx_capture(); lbPlacer(i, 9, 7); AR.en[i].t = 4; }
-            else if (AR.invul[p] <= 0) { AR.vies[p]--; AR.invul[p] = 2.5f; AR.secoue = 1; sfx_faint(); arEclat(lbX(p), lbY(p), 0xff9fc0, 16);
+            if (AR.dodo > 0) { AR.suite++; arPoints(p, 5 * (AR.suite > 4 ? 4 : AR.suite), lbX(i), lbY(i)); arEclat(lbX(i), lbY(i), 0xb8a8ff, 14); BRUIT("arcade-pouf", sfx_capture()); lbPlacer(i, 9, 7); AR.en[i].t = 4; }
+            else if (AR.invul[p] <= 0) { AR.vies[p]--; AR.invul[p] = 2.5f; AR.secoue = 1; BRUIT("arcade-touche", sfx_faint()); arEclat(lbX(p), lbY(p), 0xff9fc0, 16);
                 if (AR.vies[0] <= 0 && (!MG.deux || AR.vies[1] <= 0)) { mjTerminer(); return; }
                 if (!MG.deux) { labyPlaces(); return; } if (AR.vies[p] > 0) lbPlacer(p, 9, p ? 3 : 9); }
             break; } }
-    if (AR.reste <= 0) { AR.niveau++; for (int p = 0; p <= MG.deux; p++) if (AR.vies[p] > 0) arPoints(p, 30, MG.deux ? (p ? 900 : 380) : VW / 2, 360); sfx_level(); labyRemplir(); }
+    if (AR.reste <= 0) { AR.niveau++; for (int p = 0; p <= MG.deux; p++) if (AR.vies[p] > 0) arPoints(p, 30, MG.deux ? (p ? 900 : 380) : VW / 2, 360); BRUIT("arcade-niveau", sfx_level()); labyRemplir(); }
 }
 static void labyDessiner(void) {
     vRectR(LB_X0 - 14, LB_Y0 - 12, LB_L * LB_C + 28, LB_H * LB_C + 24, 26, C4(0x2b2236, 1)); vRectR(LB_X0 - 8, LB_Y0 - 6, LB_L * LB_C + 16, LB_H * LB_C + 12, 22, C4(AR.plan ? 0xe4dcff : 0xe2f6d8, 1));
@@ -254,14 +254,14 @@ static void etoilesDebut(void) { for (int p = 0; p <= MG.deux; p++) { AR.vies[p]
 static void etTir(float x, float y, float vx, float vy, int qui) { for (int i = 0; i < 90; i++) if (!AR.ti[i].on) { AR.ti[i].on = 1; AR.ti[i].x = x; AR.ti[i].y = y; AR.ti[i].vx = vx; AR.ti[i].vy = vy; AR.ti[i].qui = qui; return; } }
 static float etRayon(int s) { return s == 3 ? 92 : s == 0 ? 34 : 38; }
 static void etPerdu(int i, int p) {
-    static const int PTS[4] = {1, 2, 3, 30}; int s = AR.me[i].sorte; AR.me[i].on = 0; arPoints(p, PTS[s], AR.me[i].x, AR.me[i].y); arEclat(AR.me[i].x, AR.me[i].y, s == 0 ? 0xc8a890 : s == 1 ? 0xd0c8f0 : 0xff9fc0, s == 3 ? 40 : 10); sfx_pop();
+    static const int PTS[4] = {1, 2, 3, 30}; int s = AR.me[i].sorte; AR.me[i].on = 0; arPoints(p, PTS[s], AR.me[i].x, AR.me[i].y); arEclat(AR.me[i].x, AR.me[i].y, s == 0 ? 0xc8a890 : s == 1 ? 0xd0c8f0 : 0xff9fc0, s == 3 ? 40 : 10); BRUIT("arcade-pouf", sfx_pop());
     int n = s == 3 ? 5 : mjAlea() < .5f; for (int k = 0; k < 16 && n > 0; k++) if (!AR.pr[k].on) { AR.pr[k].on = 1; AR.pr[k].x = AR.me[i].x + (s == 3 ? (mjAlea() - .5f) * 160 : 0); AR.pr[k].y = AR.me[i].y + (s == 3 ? (mjAlea() - .5f) * 160 : 0); AR.pr[k].sorte = s == 3 && n == 5 ? 1 : mjAlea() < .1f ? 1 : mjAlea() < .08f ? 2 : 0; n--; }
-    if (s == 3) { AR.niveau++; AR.bossT = arR("boss", 30, 10, 200); AR.secoue = 1; sfx_level(); }
+    if (s == 3) { AR.niveau++; AR.bossT = arR("boss", 30, 10, 200); AR.secoue = 1; BRUIT("arcade-niveau", sfx_level()); }
 }
 static void etTouche(int p) {
     if (AR.invul[p] > 0) return; AR.invul[p] = 2.2f; AR.secoue = 1;
-    if (AR.va[p].bouc > 0) { AR.va[p].bouc = 0; sfx_wobble(); return; }
-    AR.vies[p]--; if (AR.va[p].force > 1) AR.va[p].force--; sfx_hit(1); arEclat(AR.va[p].x, AR.va[p].y, 0xffb85a, 18);
+    if (AR.va[p].bouc > 0) { AR.va[p].bouc = 0; BRUIT("arcade-dur", sfx_wobble()); return; }
+    AR.vies[p]--; if (AR.va[p].force > 1) AR.va[p].force--; BRUIT("arcade-touche", sfx_hit(1)); arEclat(AR.va[p].x, AR.va[p].y, 0xffb85a, 18);
 }
 static void etoilesMaj(float dt) {
     float v = arVit() * (1 + fminf(.6f, MG.t * .004f)); AR.souffle = fmaxf(0, AR.souffle - dt * 1.4f);
@@ -270,7 +270,7 @@ static void etoilesMaj(float dt) {
         else { AR.va[p].x += JI[p].mx * 520 * dt; AR.va[p].y += JI[p].my * 520 * dt; }
         AR.va[p].x = clampf(AR.va[p].x, 60, VW - 160); AR.va[p].y = clampf(AR.va[p].y, 150, VH - 50);
         AR.va[p].tir -= dt; if (AR.va[p].tir <= 0) { AR.va[p].tir = .2f; float x = AR.va[p].x + 50, y = AR.va[p].y; int f = AR.va[p].force; etTir(x, y - (f == 2 ? 11 : 0), 820, 0, p); if (f >= 2) etTir(x, y + (f == 2 ? 11 : 18), 820, f > 2 ? 110 : 0, p); if (f >= 3) etTir(x, y - 18, 820, -110, p); }
-        if (JI[p].a && AR.va[p].poudre >= 12) { AR.va[p].poudre = 0; AR.souffle = 1; AR.secoue = 1; sfx_evo(); for (int i = 0; i < 90; i++) if (AR.ti[i].qui == 2) AR.ti[i].on = 0; for (int i = 0; i < 26; i++) if (AR.me[i].on) { AR.me[i].pv -= 12; AR.me[i].flash = .2f; if (AR.me[i].pv <= 0) etPerdu(i, p); } } }
+        if (JI[p].a && AR.va[p].poudre >= 12) { AR.va[p].poudre = 0; AR.souffle = 1; AR.secoue = 1; BRUIT("arcade-souffle", sfx_evo()); for (int i = 0; i < 90; i++) if (AR.ti[i].qui == 2) AR.ti[i].on = 0; for (int i = 0; i < 26; i++) if (AR.me[i].on) { AR.me[i].pv -= 12; AR.me[i].flash = .2f; if (AR.me[i].pv <= 0) etPerdu(i, p); } } }
     AR.vague -= dt; if (AR.bossT > 0) AR.bossT -= dt; int boss = 0; for (int i = 0; i < 26; i++) boss |= AR.me[i].on && AR.me[i].sorte == 3;
     if (AR.vague <= 0 || (AR.bossT <= 0 && !boss)) { int s = AR.bossT <= 0 && !boss ? 3 : boss ? 0 : MG.t < 8 ? 0 : rand() % (MG.t < 18 ? 2 : 3), n = s == 1 ? 3 : s == 0 && MG.t > 10 ? 2 : 1; if (s != 3) AR.vague = fmaxf(.55f, 1.5f - MG.t * .01f) * (boss ? 2.2f : 1) / arR("ennemis", 1, .3f, 3);
         float y = 180 + mjAlea() * 440; for (int i = 0; i < 26 && n > 0; i++) if (!AR.me[i].on) { memset(&AR.me[i], 0, sizeof AR.me[i]); AR.me[i].on = 1; AR.me[i].sorte = s; AR.me[i].x = VW + 60 + (s == 1 ? n * 80 : n * 40) + (s == 3 ? 60 : 0); AR.me[i].base = AR.me[i].y = s == 3 ? 400 : s == 0 ? 160 + mjAlea() * 500 : clampf(y, 230, 590); AR.me[i].t = s == 1 ? n * -.35f : 0;
@@ -286,7 +286,7 @@ static void etoilesMaj(float dt) {
         for (int i = 0; i < 26; i++) if (AR.me[i].on && hypotf(AR.ti[k].x - AR.me[i].x, AR.ti[k].y - AR.me[i].y) < etRayon(AR.me[i].sorte) + 6) { AR.ti[k].on = 0; AR.me[i].flash = .08f; if (--AR.me[i].pv <= 0) etPerdu(i, AR.ti[k].qui); break; } }
     for (int k = 0; k < 16; k++) if (AR.pr[k].on) { AR.pr[k].x -= 120 * dt; if (AR.pr[k].x < -30) AR.pr[k].on = 0;
         for (int p = 0; p <= MG.deux; p++) if (AR.vies[p] > 0 && AR.pr[k].on) { float dx = AR.va[p].x - AR.pr[k].x, dy = AR.va[p].y - AR.pr[k].y, d = hypotf(dx, dy); if (d < 130) { AR.pr[k].x += dx * 5 * dt; AR.pr[k].y += dy * 5 * dt; }
-            if (d < 44) { AR.pr[k].on = 0; int s = AR.pr[k].sorte; if (s == 0) { arPoints(p, 1, 0, 0); if (AR.va[p].poudre < 12) AR.va[p].poudre++; sfx_text(); } else { sfx_item(); if (s == 1) { if (AR.va[p].force < 3) AR.va[p].force++; else arPoints(p, 10, AR.va[p].x, AR.va[p].y); } else AR.va[p].bouc = 12; arMot(AR.va[p].x, AR.va[p].y - 40, 0xe8902c, s == 1 ? "Plus fort !" : "Bouclier !"); } } } }
+            if (d < 44) { AR.pr[k].on = 0; int s = AR.pr[k].sorte; if (s == 0) { arPoints(p, 1, 0, 0); if (AR.va[p].poudre < 12) AR.va[p].poudre++; BRUIT("arcade-etoile", sfx_text()); } else { BRUIT("arcade-bonus", sfx_item()); if (s == 1) { if (AR.va[p].force < 3) AR.va[p].force++; else arPoints(p, 10, AR.va[p].x, AR.va[p].y); } else AR.va[p].bouc = 12; arMot(AR.va[p].x, AR.va[p].y - 40, 0xe8902c, s == 1 ? "Plus fort !" : "Bouclier !"); } } } }
     if (AR.vies[0] <= 0 && (!MG.deux || AR.vies[1] <= 0)) mjTerminer();
 }
 static void etoilesDessiner(void) {
@@ -321,7 +321,7 @@ static int glCouleur(void) { return 1 + rand() % (int)arR("couleurs", 4, 3, 5); 
 static void glNouvelle(int p) {
     AR.pa[p][0] = AR.suiv[p][0]; AR.pa[p][1] = AR.suiv[p][1]; AR.suiv[p][0] = glCouleur(); AR.suiv[p][1] = glCouleur(); AR.gx[p] = 2; AR.gy[p] = 0; AR.rot[p] = 0; AR.bloc[p] = 0; AR.phase[p] = 0; AR.chaine[p] = 0;
     if (!glPaire(p, 2, 0, 0) || AR.gl[p][1][2]) {       /* le bocal est plein */
-        sfx_faint(); if (MG.deux) MG.vainqueur = 2 - p; mjTerminer(); }
+        BRUIT("arcade-perdu", sfx_faint()); if (MG.deux) MG.vainqueur = 2 - p; mjTerminer(); }
 }
 static void geleesDebut(void) { for (int p = 0; p <= MG.deux; p++) { AR.suiv[p][0] = glCouleur(); AR.suiv[p][1] = glCouleur(); glNouvelle(p); } }
 /* une gelée posée en (x, y) tombe jusqu'en bas ; tombe = la distance qui reste à parcourir à l'image */
@@ -339,15 +339,15 @@ static int glEclater(int p) {
         total += n; }
     if (!total) return 0;
     AR.chaine[p]++; int mult = 1 << (AR.chaine[p] > 6 ? 5 : AR.chaine[p] - 1), pts = (total + (groupes - 1) * 4) * mult; arPoints(p, pts, cx / total, cy / total);
-    if (AR.chaine[p] > 1) { arMot(cx / total, cy / total - 40, 0xe8642c, "Cascade x%d !", AR.chaine[p]); sfx_level(); } else sfx_pop();
+    if (AR.chaine[p] > 1) { arMot(cx / total, cy / total - 40, 0xe8642c, "Cascade x%d !", AR.chaine[p]); BRUIT("arcade-cascade", sfx_level()); } else BRUIT("arcade-gelee", sfx_pop());
     if (MG.deux) { int g = total - 4 + (AR.chaine[p] - 1) * 4 + (groupes - 1) * 2, moins = g < AR.grises[p] ? g : AR.grises[p]; AR.grises[p] -= moins; AR.grises[1 - p] += g - moins; if (AR.grises[1 - p] > 18) AR.grises[1 - p] = 18; }
     return total;
 }
 static void glTourner(int p) {
-    int r = (AR.rot[p] + 1) & 3; if (glPaire(p, AR.gx[p], AR.gy[p], r)) { AR.rot[p] = r; sfx_move(); return; }
-    int d = -GL_RX[r]; if (d && glPaire(p, AR.gx[p] + d, AR.gy[p], r)) { AR.gx[p] += d; AR.rot[p] = r; sfx_move(); return; }
-    if (glPaire(p, AR.gx[p], AR.gy[p] - 1, r)) { AR.gy[p] -= 1; AR.rot[p] = r; sfx_move(); return; }
-    r = (r + 1) & 3; if (glPaire(p, AR.gx[p], AR.gy[p], r)) { AR.rot[p] = r; sfx_move(); }
+    int r = (AR.rot[p] + 1) & 3; if (glPaire(p, AR.gx[p], AR.gy[p], r)) { AR.rot[p] = r; BRUIT("arcade-tourne", sfx_move()); return; }
+    int d = -GL_RX[r]; if (d && glPaire(p, AR.gx[p] + d, AR.gy[p], r)) { AR.gx[p] += d; AR.rot[p] = r; BRUIT("arcade-tourne", sfx_move()); return; }
+    if (glPaire(p, AR.gx[p], AR.gy[p] - 1, r)) { AR.gy[p] -= 1; AR.rot[p] = r; BRUIT("arcade-tourne", sfx_move()); return; }
+    r = (r + 1) & 3; if (glPaire(p, AR.gx[p], AR.gy[p], r)) { AR.rot[p] = r; BRUIT("arcade-tourne", sfx_move()); }
 }
 /* au doigt : quatre boutons à côté du bocal (0 gauche, 1 droite, 2 tourner, 3 descendre) */
 static void glBouton(int p, int k, float *x, float *y) { float l = GL_L * GL_C / 2 + (MG.deux ? 80 : 130), c = glX0(p) + GL_L * GL_C / 2; *x = c + (k == 0 || k == 3 ? -l : l); *y = k == 0 || k == 1 ? 600 : 460; }
@@ -362,12 +362,12 @@ static void geleesMaj(float dt) {
             if (glChute(p)) continue; if (glEclater(p)) { AR.att[p] = .28f; continue; }
             if (AR.grises[p] > 0 && !AR.chaine[p]) { int n = AR.grises[p] > 6 ? 6 : AR.grises[p], d = rand() % GL_L; AR.grises[p] -= n; for (int i = 0; i < n; i++) if (!AR.gl[p][0][(i + d) % GL_L]) AR.gl[p][0][(i + d) % GL_L] = 6; AR.chaine[p] = 1; glChute(p); continue; }
             glNouvelle(p); if (MG.etat != MJE_JEU) return; continue; }
-        AR.rep[p] -= dt; if (fabsf(mx) < .4f) AR.rep[p] = 0; else if (AR.rep[p] <= 0) { int d = mx > 0 ? 1 : -1; if (glPaire(p, AR.gx[p] + d, AR.gy[p], AR.rot[p])) { AR.gx[p] += d; sfx_text(); } AR.rep[p] = AR.sel[p] == d ? .11f : .2f; AR.sel[p] = d; }
+        AR.rep[p] -= dt; if (fabsf(mx) < .4f) AR.rep[p] = 0; else if (AR.rep[p] <= 0) { int d = mx > 0 ? 1 : -1; if (glPaire(p, AR.gx[p] + d, AR.gy[p], AR.rot[p])) { AR.gx[p] += d; BRUIT("carte-choisir", sfx_text()); } AR.rep[p] = AR.sel[p] == d ? .11f : .2f; AR.sel[p] = d; }
         if (fabsf(mx) < .4f) AR.sel[p] = 0;
         if (a) glTourner(p);
         float v = (1.15f + MG.t * .016f) * arVit(); if (my > .5f) v = 15; float ny = AR.gy[p] + v * dt;
         if (glPaire(p, AR.gx[p], ny, AR.rot[p])) { AR.gy[p] = ny; AR.bloc[p] = 0; }
-        else { AR.bloc[p] += dt * (my > .5f ? 4 : 1); if (AR.bloc[p] > .42f) { int x = AR.gx[p], r = AR.rot[p]; float y = AR.gy[p]; if (r == 2) { glPoser(p, x, y + 1, AR.pa[p][1]); glPoser(p, x, y, AR.pa[p][0]); } else { glPoser(p, x, y, AR.pa[p][0]); glPoser(p, x + GL_RX[r], y + GL_RY[r], AR.pa[p][1]); } AR.phase[p] = 1; AR.att[p] = 0; glChute(p); sfx_wobble(); } }
+        else { AR.bloc[p] += dt * (my > .5f ? 4 : 1); if (AR.bloc[p] > .42f) { int x = AR.gx[p], r = AR.rot[p]; float y = AR.gy[p]; if (r == 2) { glPoser(p, x, y + 1, AR.pa[p][1]); glPoser(p, x, y, AR.pa[p][0]); } else { glPoser(p, x, y, AR.pa[p][0]); glPoser(p, x + GL_RX[r], y + GL_RY[r], AR.pa[p][1]); } bruit("arcade-pose"); AR.phase[p] = 1; AR.att[p] = 0; glChute(p); sfx_wobble(); } }
     }
 }
 static void vGelee(float x, float y, float s, int c, float ecrase) {
@@ -409,9 +409,9 @@ static int piSaisie(int p, float *ecart) {      /* la peluche la plus haute sous
 static void piGagner(int p, Peluche *a) {
     static const int PTS[4] = {4, 7, 15, 10}; arPoints(p, PTS[a->sorte], piTrou(p) + 40, 520); arEclat(piTrou(p), 560, a->sorte >= 2 ? 0xffd84a : 0xff9fc0, 20);
     if (a->sorte == 3) { cJSON *l = cJSON_GetObjectItem(arFiche("pince"), "lots"); int n = cJSON_GetArraySize(l); const char *s = n ? cJSON_GetStringValue(cJSON_GetArrayItem(l, rand() % n)) : NULL; char id[40]; int q = s ? lireDon(s, id, sizeof id) : 0;
-        if (q > 0 && objetDe(id)) { sacAjouter(id, q); snprintf(AR.lot, sizeof AR.lot, "%s", id); AR.lotN = q; arMot(piTrou(p) + 120, 470, 0x8a5a2b, "%.22s !", objetNom(id)); } sfx_succes(); return; }
+        if (q > 0 && objetDe(id)) { sacAjouter(id, q); snprintf(AR.lot, sizeof AR.lot, "%s", id); AR.lotN = q; arMot(piTrou(p) + 120, 470, 0x8a5a2b, "%.22s !", objetNom(id)); } BRUIT("arcade-lot", sfx_succes()); return; }
     if (!MG.deux && a->esp >= 0) { char d[DRAP_LONG]; snprintf(d, sizeof d, "peluche:%s", ESP[a->esp].id); if (!aDrap(d)) { poserDrap(d); arMot(piTrou(p) + 150, 470, 0x6a5ae0, "Nouvelle peluche !"); } }
-    if (a->sorte == 2) sfx_succes(); else sfx_item();
+    if (a->sorte == 2) BRUIT("arcade-lot", sfx_succes()); else BRUIT("arcade-bonus", sfx_item());
 }
 static int arPeluches(void) { int n = 0; for (int i = 0; i < P.ndrap; i++) n += !strncmp(P.drap[i], "peluche:", 8); return n; }
 static void pinceMaj(float dt) {
@@ -420,11 +420,11 @@ static void pinceMaj(float dt) {
         Peluche *t = AR.pc[p].prise >= 0 ? &AR.pe[p][AR.pc[p].prise] : NULL; AR.pc[p].t += dt; float vit = arVit();
         switch (AR.pc[p].etat) {
         case PC_BOUGE: { float v = JI[p].mx * 420, fx, fy; if (!MJT.force) for (int i = 0; i < 4; i++) if (DOIGTS[i].actif && DOIGTS[i].bouge > 14 * MJK && (!MG.deux || (DOIGTS[i].x >= ECR_L / 2.f) == p)) { fx = (DOIGTS[i].x - MJX) / MJK; fy = clampf((fx - x) * 8, -420, 420); v = fy; }
-            AR.pc[p].vx += (v * vit - AR.pc[p].vx) * fminf(1, dt * 7); AR.pc[p].ouv = fminf(1, AR.pc[p].ouv + dt * 3); if (JI[p].a && x > lo + 90) { AR.pc[p].etat = PC_DESCEND; AR.pc[p].t = 0; sfx_throw(); } break; }
+            AR.pc[p].vx += (v * vit - AR.pc[p].vx) * fminf(1, dt * 7); AR.pc[p].ouv = fminf(1, AR.pc[p].ouv + dt * 3); if (JI[p].a && x > lo + 90) { AR.pc[p].etat = PC_DESCEND; AR.pc[p].t = 0; BRUIT("arcade-pince", sfx_throw()); } break; }
         case PC_DESCEND: { AR.pc[p].vx *= 1 - fminf(1, dt * 9); AR.pc[p].y += 380 * vit * dt; float e = 1; int m = piSaisie(p, &e); float but = m >= 0 ? AR.pe[p][m].y - AR.pe[p][m].r * .45f : PI_SOL - 30; if (AR.pc[p].y >= but - 22) { AR.pc[p].y = but - 22; AR.pc[p].etat = PC_FERME; AR.pc[p].t = 0; AR.pc[p].prise = m;
                 float f = arR("force", 1, .3f, 2), dur = m < 0 ? 0 : AR.pe[p][m].sorte == 0 ? 1.1f : AR.pe[p][m].sorte == 2 ? .85f : .95f; AR.pc[p].glisse = m < 0 || mjAlea() < 1.35f * f * dur - e ? 0 : .15f + mjAlea() * .7f; } break; }
-        case PC_FERME: AR.pc[p].ouv = fmaxf(0, 1 - AR.pc[p].t * 3.4f); if (AR.pc[p].t > .38f) { AR.pc[p].etat = PC_REMONTE; AR.pc[p].t = 0; if (t) { t->on = 2; sfx_move(); } else sfx_miss(); } break;
-        case PC_REMONTE: AR.pc[p].y -= 330 * vit * dt; if (t && AR.pc[p].glisse > 0 && AR.pc[p].t > AR.pc[p].glisse) { t->on = 1; t->vy = 0; AR.pc[p].prise = -1; sfx_miss(); arMot(x, AR.pc[p].y + 90, 0x8a5a2b, "Oh non !"); t = NULL; }
+        case PC_FERME: AR.pc[p].ouv = fmaxf(0, 1 - AR.pc[p].t * 3.4f); if (AR.pc[p].t > .38f) { AR.pc[p].etat = PC_REMONTE; AR.pc[p].t = 0; if (t) { t->on = 2; BRUIT("arcade-attrape", sfx_move()); } else BRUIT("arcade-rate", sfx_miss()); } break;
+        case PC_REMONTE: AR.pc[p].y -= 330 * vit * dt; if (t && AR.pc[p].glisse > 0 && AR.pc[p].t > AR.pc[p].glisse) { t->on = 1; t->vy = 0; AR.pc[p].prise = -1; BRUIT("arcade-rate", sfx_miss()); arMot(x, AR.pc[p].y + 90, 0x8a5a2b, "Oh non !"); t = NULL; }
             if (AR.pc[p].y <= PI_HAUT) { AR.pc[p].y = PI_HAUT; AR.pc[p].etat = t ? PC_PORTE : PC_BOUGE; AR.pc[p].t = 0; } break;
         case PC_PORTE: { float d = piTrou(p) - x; AR.pc[p].vx += (clampf(d * 5, -460, 460) * vit - AR.pc[p].vx) * fminf(1, dt * 6); if (fabsf(d) < 6) { AR.pc[p].vx = 0; AR.pc[p].etat = PC_LACHE; AR.pc[p].t = 0; if (t) { t->on = 3; t->vy = 0; } } break; }
         default: AR.pc[p].ouv = fminf(1, AR.pc[p].ouv + dt * 5); if (t) { t->vy += 1500 * dt; t->y += t->vy * dt; if (t->y > 575) { piGagner(p, t); int i = AR.pc[p].prise; Peluche *l = AR.pe[p]; memmove(&l[i], &l[i + 1], sizeof *l * (size_t)(PI_N - 1 - i)); memset(&l[PI_N - 1], 0, sizeof *l); int n = 0; while (n < PI_N && l[n].on) n++; if (n < PI_N) piNeuve(p, n, 1); AR.pc[p].prise = -1; } } else if (AR.pc[p].t > .5f) AR.pc[p].etat = PC_BOUGE; break; }

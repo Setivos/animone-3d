@@ -475,7 +475,7 @@ static void dMelanger(Camp *c) { for (int k = c->ndeck - 1; k > 0; k--) { int r 
 static void dRetirer(int s, int i) { PoseD *p = &DU.J[s].pl[i]; p->c = -1; p->objet = -1; p->brule = p->poison = p->dort = p->bloque = p->croit = p->batt = p->plonge = 0; }
 /* K.O. : son doudou fait piocher (sauf un deck vide : on ne perd pas à cause de lui) */
 static void dKO(int s, int i) {
-    int o = DU.J[s].pl[i].objet, n = o >= 0 && CD[o].effet == CE_OB_DOUDOU ? CD[o].val : 0; dRetirer(s, i);
+    int o = DU.J[s].pl[i].objet, n = o >= 0 && CD[o].effet == CE_OB_DOUDOU ? CD[o].val : 0; dRetirer(s, i); bruit("carte-ko");
     for (int k = 0; k < n && DU.J[s].ndeck > 0; k++) { dPioche(s); if (!k) duelPop(dLaneX(i), dLaneY(s) + 90, "Doudou : +1 carte", HEX(0x3f7fe0)); }
 }
 /* l'effet de l'objet que porte l'Animone (0 : il n'a pas celui-là) */
@@ -499,7 +499,7 @@ static void dDebutTour(int s) {
             for (int q = 0; q < k->ndeck + k->nmain && !DU.mareeN; q++) { int cc = q < k->ndeck ? k->deck[q] : k->main[q - k->ndeck];
                 if (cc >= 0 && CD[cc].ext >= 0 && CD[cc].ext < nexd && EXD[CD[cc].ext].nmaree) { DU.mareeN = EXD[CD[cc].ext].nmaree; memcpy(DU.mareeT, EXD[CD[cc].ext].maree, sizeof DU.mareeT); } } }
     }
-    DU.tour = s; DU.num++;
+    DU.tour = s; DU.num++; if (!s && DU.num > 1) bruit("carte-tour");
     c->energie += DU.num == 1 ? 1 : DR.gain;
     for (int i = 0; i < D_PL; i++) if (c->pl[i].c >= 0 && CD[c->pl[i].c].pouvoir == PO_SOURCE) c->energie++;
     int source = 0; for (int i = 0; i < D_PL; i++) { c->energie += dObjetVal(&c->pl[i], CE_OB_LANTERNE); int v = dTerrainPour(s, i, CE_TE_SOURCE); if (v > source) source = v; }
@@ -658,26 +658,26 @@ static int dSort(int s, int k, int t) {
     c->energie -= d->cout; dOterMain(s, k);
     char b[24]; float py = s ? 150 : 400;
     switch (d->effet) {
-    case CE_SOIN: c->pv += d->val; if (c->pv > DR.pv + 10) c->pv = DR.pv + 10; snprintf(b, sizeof b, "+%d PV", d->val); duelPop(135, py, b, HEX(0x3f9a52)); DSON(SN_DUEL_SORT, sfx_heal()); break;
+    case CE_SOIN: c->pv += d->val; if (c->pv > DR.pv + 10) c->pv = DR.pv + 10; snprintf(b, sizeof b, "+%d PV", d->val); duelPop(135, py, b, HEX(0x3f9a52)); BRUIT("carte-soin", DSON(SN_DUEL_SORT, sfx_heal())); break;
     case CE_DEGATS:
         if (i >= 0) dBlesser(1 - s, i, d->val); else dBlesserJoueur(1 - s, d->val);
         DSON(SN_DUEL_SORT, sfx_hit(1)); break;
     case CE_DEGATS_TOUS: for (int q = 0; q < D_PL; q++) if (dVisible(1 - s, q)) dBlesser(1 - s, q, d->val); DSON(SN_DUEL_SORT, sfx_hit(1)); break;
     case CE_GUERIR: for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) { PoseD *p = &c->pl[q]; p->brule = p->poison = p->dort = p->bloque = 0; dSoigner(s, q, d->val); duelPop(dLaneX(q), dLaneY(s) + 70, "Tout va bien !", HEX(0x3f9a52)); } DSON(SN_DUEL_SORT, sfx_heal()); break;
-    case CE_VOL_ENERGIE: dVolerEnergie(s, d->val); DSON(SN_DUEL_SORT, sfx_item()); break;
+    case CE_VOL_ENERGIE: dVolerEnergie(s, d->val); BRUIT("carte-energie", DSON(SN_DUEL_SORT, sfx_item())); break;
     case CE_DISSIPER: DU.meteo = -1; e->terrain = -1; if (d->val > 1) e->piege = -1; DSON(SN_DUEL_SORT, sfx_stat(0)); break;
-    case CE_ENDORMIR: if (i >= 0 && e->pl[i].c >= 0) { e->pl[i].dort = d->val; duelPop(dLaneX(i), dLaneY(1 - s) + 60, "Endormie !", HEX(0x7a6a8a)); } DSON(SN_DUEL_SORT, sfx_stat(0)); break;
+    case CE_ENDORMIR: if (i >= 0 && e->pl[i].c >= 0) { e->pl[i].dort = d->val; duelPop(dLaneX(i), dLaneY(1 - s) + 60, "Endormie !", HEX(0x7a6a8a)); } BRUIT("carte-dodo", DSON(SN_DUEL_SORT, sfx_stat(0))); break;
     case CE_EMPOISONNER: if (i >= 0 && e->pl[i].c >= 0) { e->pl[i].poison = 1; duelPop(dLaneX(i), dLaneY(1 - s) + 60, "Empoisonnée !", HEX(0x9b59b6)); } DSON(SN_DUEL_SORT, sfx_stat(0)); break;
     case CE_BRULER_TOUS: for (int q = 0; q < D_PL; q++) if (dVisible(1 - s, q)) { e->pl[q].brule = d->val; duelPop(dLaneX(q), dLaneY(1 - s) + 60, "Brûlée !", HEX(0xe0612f)); } DSON(SN_DUEL_SORT, sfx_hit(1)); break;
     case CE_GRANDIR: for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) { PoseD *p = &c->pl[q]; p->atq += d->val; p->max += d->val; p->pv += d->val;
         snprintf(b, sizeof b, "+%d / +%d", d->val, d->val); duelPop(dLaneX(q), dLaneY(s) + 40, b, HEX(0x3f9a52)); } DSON(SN_DUEL_SORT, sfx_stat(1)); break;
-    case CE_ENERGIE: c->energie += d->val; if (c->energie > DR.energie) c->energie = DR.energie; snprintf(b, sizeof b, "+%d énergie", d->val); duelPop(135, py, b, HEX(0x4fa8f0)); DSON(SN_DUEL_SORT, sfx_item()); break;
+    case CE_ENERGIE: c->energie += d->val; if (c->energie > DR.energie) c->energie = DR.energie; snprintf(b, sizeof b, "+%d énergie", d->val); duelPop(135, py, b, HEX(0x4fa8f0)); BRUIT("carte-energie", DSON(SN_DUEL_SORT, sfx_item())); break;
     case CE_SOIN_ANIMONES: for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) { c->pl[q].pv += d->val; if (c->pl[q].pv > c->pl[q].max) c->pl[q].pv = c->pl[q].max;
         snprintf(b, sizeof b, "+%d", d->val); duelPop(dLaneX(q), dLaneY(s) + 40, b, HEX(0x3f9a52)); } DSON(SN_DUEL_SORT, sfx_heal()); break;
     case CE_PIOCHE: for (int n = 0; n < d->val && !DU.fini; n++) dPioche(s); DSON(SN_DUEL_SORT, sfx_item()); break;
     case CE_ATTAQUE: for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) { c->pl[q].atq += d->val; snprintf(b, sizeof b, "+%d attaque", d->val); duelPop(dLaneX(q), dLaneY(s) + 40, b, HEX(0xe07a2f)); } DSON(SN_DUEL_SORT, sfx_stat(1)); break;
-    case CE_BOUCLIER: for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) c->pl[q].bouclier = 1; DSON(SN_DUEL_SORT, sfx_stat(1)); break;
-    case CE_ECHANGE: if (i >= 0 && c->pl[i].c >= 0) { c->main[c->nmain++] = c->pl[i].c; dRetirer(s, i); duelPop(dLaneX(i), dLaneY(s) + 40, "Retour en main", HEX(0x3f7fe0)); } DSON(SN_DUEL_SORT, sfx_item()); break;
+    case CE_BOUCLIER: for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) c->pl[q].bouclier = 1; BRUIT("carte-bouclier", DSON(SN_DUEL_SORT, sfx_stat(1))); break;
+    case CE_ECHANGE: if (i >= 0 && c->pl[i].c >= 0) { c->main[c->nmain++] = c->pl[i].c; dRetirer(s, i); duelPop(dLaneX(i), dLaneY(s) + 40, "Retour en main", HEX(0x3f7fe0)); } BRUIT("carte-echange", DSON(SN_DUEL_SORT, sfx_item())); break;
     case CE_CAPTURE: if (i >= 0 && e->pl[i].c >= 0) { int q = c->pl[i].c < 0 ? i : dPlaceLibre(s);
         if (q >= 0) { c->pl[q] = e->pl[i]; c->pl[q].pret = 0; c->pl[q].dort = c->pl[q].bloque = 0; c->pl[q].aAttaque = 0; c->pl[q].tours = 0; c->pl[q].arrive = 1; e->pl[i].c = -1; e->pl[i].objet = -1;
             duelPop(dLaneX(q), dLaneY(s) + 40, "Capturé !", HEX(0xe0a92a)); } } DSON(SN_DUEL_SUPER, sfx_item()); break;
@@ -697,15 +697,15 @@ static int dJouerIci(int s, int k, int t) {
     case CS_PIEGE:
         if (!dJouable(s, k)) return 0;
         c->piege = c->main[k]; c->piegeT = 1; c->energie -= d->cout; dOterMain(s, k);
-        duelBan(s ? "L'adversaire pose un piège..." : "Piège posé, face cachée."); DSON(SN_DUEL_POSER, sfx_ok()); return 1;
+        duelBan(s ? "L'adversaire pose un piège..." : "Piège posé, face cachée."); BRUIT("carte-piege", DSON(SN_DUEL_POSER, sfx_ok())); return 1;
     case CS_TERRAIN:
         if (!dJouable(s, k)) return 0;
         c->terrain = c->main[k]; c->energie -= d->cout; dOterMain(s, k);
-        snprintf(b, sizeof b, "Terrain : %s", d->nom); duelBan(b); DSON(SN_DUEL_SORT, sfx_stat(1)); return 1;
+        snprintf(b, sizeof b, "Terrain : %s", d->nom); duelBan(b); BRUIT("carte-terrain", DSON(SN_DUEL_SORT, sfx_stat(1))); return 1;
     case CS_METEO:                          /* la météo : pour les deux joueurs, elle remplace la précédente */
         if (!dJouable(s, k)) return 0;
         DU.meteo = c->main[k]; c->energie -= d->cout; dOterMain(s, k);
-        snprintf(b, sizeof b, "Météo : %s", d->nom); duelBan(b); DSON(SN_DUEL_SORT, sfx_stat(1)); return 1;
+        snprintf(b, sizeof b, "Météo : %s", d->nom); duelBan(b); BRUIT("carte-meteo", DSON(SN_DUEL_SORT, sfx_stat(1))); return 1;
     }
     return 0;
 }
@@ -930,7 +930,7 @@ static void duelNouveau(const char *nom, const char *sprite, int niveau, int cha
     DU.fini = 0; DU.mode = DM_JEU; DU.retour = ret; DU.debutT = 0; d3Fin();
     dDebutTour(0);
     if (DU.route) routeDebutDuel();
-    sub = SUB_DUEL; setSong(SONG_COMBAT); sfx_encounter();
+    sub = SUB_DUEL; musiqueMoment("duel", SONG_COMBAT); BRUIT("carte-melanger", sfx_encounter());
 }
 static void duelClasseurVerif(void);
 static void duelTerminer(void) {
@@ -1319,9 +1319,9 @@ static void dChoisirMain(int k) {           /* toucher (ou A) sur une carte de l
     int l[2 * D_PL], n = dBesoinCible(0, k) ? dCibles(0, k, l) : 0;
     if (!dBesoinCible(0, k) || (n == 1 && DU.sel == k)) { if (dMoiJouer(k, n ? l[0] : -1)) sfx_ok(); DU.sel = -1; DU.zone = 0; DU.cur = 0; return; }
     if (DU.sel == k) { toast("Choisis où la jouer : les places qui brillent."); return; }
-    DU.sel = k; sfx_move();
+    DU.sel = k; BRUIT("carte-prendre", sfx_move());
 }
-static void dFinTour(void) { if (DU.tour != 0 || DU.fini) return; sfx_ok(); DU.sel = -1; DU.choixAtt = -1; if (DU.enLigne) dEnvoyerAction("f"); DU.iaT = 0.6f; dDebutTour(1); }
+static void dFinTour(void) { if (DU.tour != 0 || DU.fini) return; BRUIT("carte-tour-adverse", sfx_ok()); DU.sel = -1; DU.choixAtt = -1; if (DU.enLigne) dEnvoyerAction("f"); DU.iaT = 0.6f; dDebutTour(1); }
 static void dAbandon(int pick) { if (pick == 0) { DU.fini = 1; DU.gagnant = 1; if (DU.enLigne) dEnvoyerAction("x"); } }
 /* le petit mot sur une Animone posée : sa capacité, son objet, et ses forces contre celle d'en face */
 static void dInfoPose(int s, int i) {
@@ -1357,7 +1357,7 @@ static void dJoueur(void) {
     /* à la manette : zone 0 la main, 1 les places (ou les cibles de la carte choisie), 2 « Fin du tour » */
     if (DIN.menu) { dFinTour(); return; }
     if (DU.zone == 0) {
-        if (c->nmain) { if (DIN.left) { DU.cur = (DU.cur + c->nmain - 1) % c->nmain; sfx_move(); } if (DIN.right) { DU.cur = (DU.cur + 1) % c->nmain; sfx_move(); } }
+        if (c->nmain) { if (DIN.left) { DU.cur = (DU.cur + c->nmain - 1) % c->nmain; BRUIT("carte-choisir", sfx_move()); } if (DIN.right) { DU.cur = (DU.cur + 1) % c->nmain; BRUIT("carte-choisir", sfx_move()); } }
         if (DU.cur >= c->nmain) DU.cur = c->nmain ? c->nmain - 1 : 0;
         if (DIN.up) { DU.zone = 1; DU.cur = 1; DU.sel = -1; sfx_move(); return; }
         if (DIN.ok && c->nmain) { int k = DU.cur; dChoisirMain(k); if (DU.sel == k) { DU.zone = 1; DU.cur = 0; } }
@@ -1368,7 +1368,7 @@ static void dJoueur(void) {
         if (DU.cur >= n) DU.cur = 0;
         if (DIN.left || DIN.up) { DU.cur = (DU.cur + n - 1) % n; sfx_move(); } if (DIN.right || DIN.down) { DU.cur = (DU.cur + 1) % n; sfx_move(); }
         if (DIN.ok) { int k = DU.sel; if (dMoiJouer(k, l[DU.cur])) sfx_ok(); DU.sel = -1; DU.zone = 0; DU.cur = 0; }
-        if (DIN.back) { DU.zone = 0; DU.cur = DU.sel; DU.sel = -1; sfx_back(); }
+        if (DIN.back) { DU.zone = 0; DU.cur = DU.sel; DU.sel = -1; BRUIT("carte-ranger", sfx_back()); }
     } else if (DU.zone == 1) {
         if (DIN.left) { DU.cur = (DU.cur + 2) % 3; sfx_move(); } if (DIN.right) { if (DU.cur == 2) { DU.zone = 2; } else DU.cur = (DU.cur + 1) % 3; sfx_move(); }
         if (DIN.down) { DU.zone = 0; DU.cur = 0; sfx_move(); return; }
@@ -1452,10 +1452,10 @@ static int dDeckAjouter(int c) {
     char b[80];
     if (n >= DR.copies) { sfx_back(); snprintf(b, sizeof b, "Pas plus de %d exemplaires d'une carte dans le deck.", DR.copies); toast(b); return 0; }
     if (CD[c].sorte == CS_ANIMONE && cdDeckAnimones() >= DR.animones) { sfx_back(); snprintf(b, sizeof b, "Pas plus de %d Animones dans le deck : ajoute des objets, pièges, actions ou terrains.", DR.animones); toast(b); return 0; }
-    snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", CD[c].id); sfx_ok(); return 1;
+    snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", CD[c].id); BRUIT("carte-prendre", sfx_ok()); return 1;
 }
 static int dDeckRetirer(int c) {
-    for (int i = P.ndeck - 1; i >= 0; i--) if (!strcmp(P.deck[i], CD[c].id)) { for (int q = i; q < P.ndeck - 1; q++) memcpy(P.deck[q], P.deck[q + 1], sizeof P.deck[0]); P.ndeck--; sfx_back(); return 1; }
+    for (int i = P.ndeck - 1; i >= 0; i--) if (!strcmp(P.deck[i], CD[c].id)) { for (int q = i; q < P.ndeck - 1; q++) memcpy(P.deck[q], P.deck[q + 1], sizeof P.deck[0]); P.ndeck--; BRUIT("carte-ranger", sfx_back()); return 1; }
     return 0;
 }
 /* les six boutons du deck (2 × 3) */
@@ -1523,12 +1523,12 @@ static int dDeckUpdate(void) {
     else if (!DIN.held) DU.dlGl = 0;
     if (nl > D_DL_N && tapIn(rx + 14, D_DL_Y + D_DL_N * D_DL_PAS, D_PANW - 28, 30)) { DU.dlHaut = DU.dlHaut + D_DL_N >= nl ? 0 : DU.dlHaut + D_DL_N; sfx_move(); }
     for (int k = 0; k < DB_N; k++) { float x, y, w; dBoutonRect(k, &x, &y, &w); if (tapIn(x, y, w, DB_H)) { DU.dz = 3; DU.bsel = k; dDeckBouton(k); return 0; } }
-    if (DU.page > 0 && tapIn(40, DH - 76, 100, 64)) { DU.page--; DU.gsel = 0; sfx_move(); }
-    if (DU.page < pages - 1 && tapIn(rx - 120 - 20, DH - 76, 100, 64)) { DU.page++; DU.gsel = 0; sfx_move(); }
+    if (DU.page > 0 && tapIn(40, DH - 76, 100, 64)) { DU.page--; DU.gsel = 0; BRUIT("carte-page", sfx_move()); }
+    if (DU.page < pages - 1 && tapIn(rx - 120 - 20, DH - 76, 100, 64)) { DU.page++; DU.gsel = 0; BRUIT("carte-page", sfx_move()); }
     if (DIN.tap) return 0;
     /* ---- à la manette */
-    if (DIN.lb && DU.page > 0) { DU.page--; DU.gsel = 0; DU.dz = 1; sfx_move(); }
-    if (DIN.rb && DU.page < pages - 1) { DU.page++; DU.gsel = 0; DU.dz = 1; sfx_move(); }
+    if (DIN.lb && DU.page > 0) { DU.page--; DU.gsel = 0; DU.dz = 1; BRUIT("carte-page", sfx_move()); }
+    if (DIN.rb && DU.page < pages - 1) { DU.page++; DU.gsel = 0; DU.dz = 1; BRUIT("carte-page", sfx_move()); }
     if (DU.dz == 0) {             /* les filtres */
         if (DIN.left && DU.fsel > 0) { DU.fsel--; sfx_move(); } if (DIN.right && DU.fsel < DFI_N - 1) { DU.fsel++; sfx_move(); }
         if (DIN.down) { DU.dz = 1; DU.gsel = DU.fsel < cols ? DU.fsel : cols - 1; sfx_move(); }
@@ -2228,8 +2228,8 @@ static int dClasseurUpdate(void) {
     int l[MAXCD], n = dClListe(e, l), parPage = dClCols() * 3, pages = (n + parPage - 1) / parPage; if (pages < 1) pages = 1;
     if (DU.detail >= 0) return dAlbumDetailUpdate();
     int le[MAXEXD], ne = dExtListe(1, le), p = dOngletPos(le, ne, e); if (!ne) { le[0] = 0; ne = 1; }
-    if (DIN.lb) { DU.classExt = le[(p + ne - 1) % ne]; DU.classPage = 0; sfx_move(); return 0; }
-    if (DIN.rb) { DU.classExt = le[(p + 1) % ne]; DU.classPage = 0; sfx_move(); return 0; }
+    if (DIN.lb) { DU.classExt = le[(p + ne - 1) % ne]; DU.classPage = 0; BRUIT("carte-page", sfx_move()); return 0; }
+    if (DIN.rb) { DU.classExt = le[(p + 1) % ne]; DU.classPage = 0; BRUIT("carte-page", sfx_move()); return 0; }
     int cols = dClCols(), ici = n - DU.classPage * parPage; if (ici > parPage) ici = parPage;          /* à la manette : une case, et les pages au bout des lignes */
     if (DIN.left) { if (DU.gsel % cols) DU.gsel--; else if (DU.classPage > 0) { DU.classPage--; DU.gsel += cols - 1; } sfx_move(); }
     if (DIN.right) { if (DU.gsel % cols < cols - 1 && DU.gsel + 1 < ici) DU.gsel++; else if (DU.classPage < pages - 1) { DU.classPage++; DU.gsel -= DU.gsel % cols; } sfx_move(); }
@@ -2237,9 +2237,9 @@ static int dClasseurUpdate(void) {
     ici = n - DU.classPage * parPage; if (ici > parPage) ici = parPage; if (DU.gsel >= ici) DU.gsel = ici - 1; if (DU.gsel < 0) DU.gsel = 0;
     if (DIN.ok && ici > 0) { DU.detail = l[DU.classPage * parPage + DU.gsel]; sfx_ok(); return 0; }
     float cw, x0; dOngletsRect(ne, 90, &cw, &x0);
-    for (int q = 0; q < ne; q++) if (tapIn(x0 + q * cw, 84, cw - 6, 60)) { DU.classExt = le[q]; DU.classPage = 0; sfx_move(); return 0; }
-    if (DU.classPage > 0 && tapIn(W / 2.f - 330, DH - 84, 120, 66)) { DU.classPage--; sfx_move(); }
-    if (DU.classPage < pages - 1 && tapIn(W / 2.f + 210, DH - 84, 120, 66)) { DU.classPage++; sfx_move(); }
+    for (int q = 0; q < ne; q++) if (tapIn(x0 + q * cw, 84, cw - 6, 60)) { DU.classExt = le[q]; DU.classPage = 0; BRUIT("carte-page", sfx_move()); return 0; }
+    if (DU.classPage > 0 && tapIn(W / 2.f - 330, DH - 84, 120, 66)) { DU.classPage--; BRUIT("carte-page", sfx_move()); }
+    if (DU.classPage < pages - 1 && tapIn(W / 2.f + 210, DH - 84, 120, 66)) { DU.classPage++; BRUIT("carte-page", sfx_move()); }
     int k0 = DU.classPage * parPage;
     for (int k = 0; k < parPage && k0 + k < n; k++) { float x, y; dClRect(k, &x, &y); if (tapIn(x, y, D_CL_W, D_CL_H)) { DU.gsel = k; DU.detail = l[k0 + k]; sfx_ok(); return 0; } }
     if (DIN.back || tapIn(40, DH - 84, 200, 66)) { sfx_back(); DU.mode = DM_HUB; }

@@ -456,7 +456,7 @@ static void planter(int pl) {
     int k = P.njardin++; memset(&P.jardin[k], 0, sizeof P.jardin[k]);
     parcelleCle(q, P.jardin[k].ou, sizeof P.jardin[k].ou); snprintf(P.jardin[k].plante, sizeof P.jardin[k].plante, "%s", p->id);
     P.jardin[k].t = (double)time(NULL); P.jardin[k].arrose = pluieIci();
-    sacAjouter(p->graine, -1); compter("planter", 1); sfx_grass(); jardinGeste(GST_RAMASSE); fermeEclats(parcelleP(q), 0x8a5a34, 5); sauvegarder();
+    sacAjouter(p->graine, -1); compter("planter", 1); BRUIT("ferme-planter", sfx_grass()); jardinGeste(GST_RAMASSE); fermeEclats(parcelleP(q), 0x8a5a34, 5); sauvegarder();
     snprintf(b, sizeof b, "Tu plantes : %s. %s", p->nom, P.jardin[k].arrose ? "La pluie l'arrose déjà !" : "N'oublie pas de l'arroser !"); infoBreve(b);
 }
 /* arroser : la case visée, et ses voisines avec un meilleur arrosoir (arrosoirNiveau) ; renvoie combien de plantes ont bu */
@@ -487,7 +487,7 @@ static void jardinAction(int i) {
     if (k >= 0 && planteDe(P.jardin[k].plante) < 0) { jardinOter(k); k = -1; }       /* une plante retirée du contenu */
     char ou[48]; parcelleCle(q, ou, sizeof ou); fermeCharger();
     if (k < 0 && FE.labourer && laboureDe(ou) < 0) {                                 /* labourer */
-        labourer(ou); compter("labourer", 1); jardinGeste(GST_FRAPPE); sfx_grass(); fermeEclats(parcelleP(q), 0x7a5232, 7);
+        labourer(ou); compter("labourer", 1); jardinGeste(GST_FRAPPE); BRUIT("ferme-labourer", sfx_grass()); fermeEclats(parcelleP(q), 0x7a5232, 7);
         infoBreve("Tu laboures la terre : elle est prête à semer !"); sauvegarder(); return; }
     if (k < 0) {                                                                     /* choisir la graine */
         VQ.parcelle = i; VQ.nliste = 0;
@@ -500,17 +500,17 @@ static void jardinAction(int i) {
     if (P.jardin[k].etape >= 3) {                                                    /* la récolte */
         int ql, n = recolteFaire(k, 0, &ql); compGagner("jardinage", -1); missionEvent(MI_RECOLTER, p->recolte, n); compter("recolte-jardin", 1);
         int f = premierDebout(); if (f >= 0) amiGain(&P.equipe[f], 1);
-        jardinGeste(GST_RAMASSE); sfx_item(); fermeEclats(vadd(parcelleP(q), v3(0, .4f, 0)), ql == 2 ? 0xffd84a : 0x8fd46a, 8);
+        jardinGeste(GST_RAMASSE); BRUIT(ql ? "ferme-dore" : "ferme-recolter", sfx_item()); fermeEclats(vadd(parcelleP(q), v3(0, .4f, 0)), ql == 2 ? 0xffd84a : 0x8fd46a, 8);
         snprintf(b, sizeof b, "Tu récoltes %d x %s !", n, objetNom(p->recolte)); infoBreve(b);
         if (ql == 2) { compter("recolte-doree", 1); dire("Oh ! Une récolte toute dorée !"); dire("Tu gardes précieusement ce légume doré : le jury du concours de la ferme va l'adorer."); }
         if (ql == 3) { compter("recolte-geante", 1); snprintf(b, sizeof b, "Ça alors, une plante géante ! Tu récoltes %d x %s d'un coup, et un légume géant.", n, objetNom(p->recolte)); dire(b); }
         sauvegarder(); return;
     }
     if (P.jardin[k].nuis) {                                                          /* une chenille gourmande : la faire partir */
-        P.jardin[k].nuis = 0; compter("chasser-nuisible", 1); jardinGeste(GST_SURPRIS); sfx_pop(); fermeEclats(vadd(parcelleP(q), v3(0, .4f, 0)), 0xb8d84a, 6);
+        P.jardin[k].nuis = 0; compter("chasser-nuisible", 1); jardinGeste(GST_SURPRIS); BRUIT("ferme-nuisible", sfx_pop()); fermeEclats(vadd(parcelleP(q), v3(0, .4f, 0)), 0xb8d84a, 6);
         infoBreve("Ouste ! La petite chenille s'en va grignoter ailleurs."); sauvegarder(); return; }
     if (!P.jardin[k].arrose) {                                                       /* arroser */
-        int a = jardinAide(), nb = jardinArroser(i); jardinGeste(GST_DONNE); sfx_eau();
+        int a = jardinAide(), nb = jardinArroser(i); jardinGeste(GST_DONNE); BRUIT("ferme-arroser", sfx_eau());
         if (nb > 1) snprintf(b, sizeof b, "Tu arroses %d plantes d'un coup !", nb);
         else if (a >= 0) snprintf(b, sizeof b, "Tu arroses. %s chante doucement : elle poussera plus vite !", P.equipe[a].surnom);
         else snprintf(b, sizeof b, "Tu arroses : %s. Elle va pouvoir pousser.", p->nom);
