@@ -35,9 +35,10 @@ static int meublePoser(const char *sorte, M4 m, float alpha, float force);   /* 
 
 static void animesVider(int lot) { int n = 0; for (int i = 0; i < NANI; i++) if (lot >= 0 && ANI[i].lot != lot) ANI[n++] = ANI[i]; NANI = n; }
 /* les fichiers de modèles ont été relus : tout refaire */
+static int NMEUB;       /* maison.h : les maillages des meubles gardent leurs pièces animées (MEUB[].a) : à refaire aussi */
 static void animesOublier(void) {
     for (int i = 0; i < NANM; i++) { for (int k = 0; k < ANM[i]->n; k++) liberer(&ANM[i]->g[k].m); free(ANM[i]); }
-    NANM = NANI = 0;
+    NANM = NANI = NMEUB = 0;
 }
 static AnimG *animGroupe(AnimM *a, const AnimG *q) {
     for (int k = 0; k < a->n; k++) { AnimG *g = &a->g[k];
