@@ -1,0 +1,1720 @@
+{
+ "nom": "Place des Jeux",
+ "largeur": 46,
+ "hauteur": 36,
+ "sol": [
+  "..............................................",
+  ".......................,..,...................",
+  "....,......,......====...................,.,..",
+  "...,..=====,.,===========..,,========.........",
+  "....===================================...,.,.",
+  "....====================================...,..",
+  "...======================================.....",
+  "..,=============........=======....=======....",
+  "...====...,......,...........,.......=====....",
+  "..=====.....,........PPPPP............=====...",
+  "..=====,.............PPPPP.......,,...=====...",
+  "..=====..,...........PPPPP.....,.......====...",
+  "..,=====..,...,.....PPPPPPP..PPPPPPPP..====...",
+  "...=====...........PPPPPPPPP.PPPPPPPP.,====,,.",
+  "....=====.~~~~~~...PPPPPPPPP.PPPPPPPP..====...",
+  "....=====~~~~~~~~.PPPPPPPPPPPPPPPPPPP.=====,..",
+  ".,...====~~~~~~~~.PPPPPPPPPPPPPPPPPPP.=====...",
+  "....=====~~~~~~~~PPPPPPPPPPPPPPPPPPPP=====....",
+  "....=====~~~~~~~~.PPPPPPPPPPP...,....=====,...",
+  ".,,=====..~~~~~~..PPPPPPPPPPP........====.....",
+  "...=====..........PPPPPPPPPPP........=====....",
+  "..=====......,..,..PPPPPPPPP.........======...",
+  "..=====..,.........PPPPPPPPP..........=====...",
+  "..=====.............PPPPPPP............=====,.",
+  "..=====..............PPPPP..........,..=====..",
+  "..,====...............PPP............,.=====..",
+  "...=====.,........,...PPP..,..........=====...",
+  "...=======........,...PPP...........,======...",
+  "....=========.....,...PPP.........========....",
+  ".....=====================================..,.",
+  ".,....===================================,..,.",
+  "...,,...===============================.......",
+  ".,,.......,==========================.........",
+  "...............===============......,..,......",
+  ".......,,.............==.....,................",
+  "......................==......................"
+ ],
+ "hauteurs": [
+  "2222222222222222222222222222222222222222222222",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111112222211111111111111111112",
+  "2111111111111111111112222211111111111111111112",
+  "2111111111111111111112222211111111111111111112",
+  "2111111111111111111112222211111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111000000111111111111111111111111111112",
+  "2111111110000000011111111111111111111111111112",
+  "2111111110000000011111111111111111111111111112",
+  "2111111110000000011111111111111111111111111112",
+  "2111111110000000011111111111111111111111111112",
+  "2111111111000000111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2222222222222222222222222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 37,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 38,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 39,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 40,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 41,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 43,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 44,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 42,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "fanion-course",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "fanion-course",
+   "x": 15,
+   "y": 2
+  },
+  {
+   "type": "botte-paille",
+   "x": 24,
+   "y": 2,
+   "angle": -18
+  },
+  {
+   "type": "fanion-course",
+   "x": 31,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 41,
+   "y": 3
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 43,
+   "y": 3
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 3
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 4
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "fanion-course",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "fanion-course",
+   "x": 40,
+   "y": 5
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 44,
+   "y": 5
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 5
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 6
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "fanion-course",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "fanion-course",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "type": "cerisier",
+   "x": 44,
+   "y": 7
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 7
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "fanion-course",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "rideau-scene",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "type": "rideau-scene",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "etoile-scene",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "rideau-scene",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "type": "rideau-scene",
+   "x": 25,
+   "y": 8
+  },
+  {
+   "type": "fanion-course",
+   "x": 28,
+   "y": 8
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 8
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "botte-paille",
+   "x": 1,
+   "y": 9,
+   "angle": 86
+  },
+  {
+   "type": "plancher-scene",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "plancher-scene",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "plancher-scene",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "plancher-scene",
+   "x": 24,
+   "y": 9
+  },
+  {
+   "type": "plancher-scene",
+   "x": 25,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 17,
+   "y": 10
+  },
+  {
+   "type": "plancher-scene",
+   "x": 21,
+   "y": 10
+  },
+  {
+   "type": "plancher-scene",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "type": "plancher-scene",
+   "x": 23,
+   "y": 10
+  },
+  {
+   "type": "plancher-scene",
+   "x": 24,
+   "y": 10
+  },
+  {
+   "type": "plancher-scene",
+   "x": 25,
+   "y": 10
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "lampion-fete",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 30,
+   "y": 10
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 10
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "fanion-course",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 10,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 12,
+   "y": 11
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 16,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 11
+  },
+  {
+   "type": "haut-parleur",
+   "x": 20,
+   "y": 11,
+   "angle": 20
+  },
+  {
+   "type": "bord-scene",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "bord-scene",
+   "x": 22,
+   "y": 11
+  },
+  {
+   "type": "bord-scene",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "type": "bord-scene",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "type": "bord-scene",
+   "x": 25,
+   "y": 11
+  },
+  {
+   "type": "haut-parleur",
+   "x": 26,
+   "y": 11,
+   "angle": -20
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 29,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 32,
+   "y": 11
+  },
+  {
+   "type": "caisse",
+   "x": 33,
+   "y": 11
+  },
+  {
+   "type": "tonneau",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "type": "fanion-course",
+   "x": 37,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "lampion-fete",
+   "x": 12,
+   "y": 12
+  },
+  {
+   "type": "marmite-fete",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 12
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 13
+  },
+  {
+   "type": "mat-fanions",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 45,
+   "y": 13
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "poteau-cuisine",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "comptoir-fete",
+   "x": 31,
+   "y": 14
+  },
+  {
+   "type": "comptoir-fete",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "type": "comptoir-fete",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "type": "comptoir-fete",
+   "x": 34,
+   "y": 14
+  },
+  {
+   "type": "comptoir-fete",
+   "x": 35,
+   "y": 14
+  },
+  {
+   "type": "poteau-cuisine",
+   "x": 36,
+   "y": 14
+  },
+  {
+   "type": "botte-paille",
+   "x": 43,
+   "y": 14,
+   "angle": -89
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 14
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "nenuphar",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "banc",
+   "x": 20,
+   "y": 15,
+   "angle": 110
+  },
+  {
+   "type": "banc",
+   "x": 26,
+   "y": 15,
+   "angle": -110
+  },
+  {
+   "type": "mat-fanions",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "fanion-course",
+   "x": 37,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "fanion-course",
+   "x": 4,
+   "y": 16
+  },
+  {
+   "type": "nenuphar",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 16
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "ponton-fete",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "fontaine",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "nenuphar",
+   "x": 10,
+   "y": 18
+  },
+  {
+   "type": "nenuphar",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "banc",
+   "x": 31,
+   "y": 18,
+   "angle": 180
+  },
+  {
+   "type": "banc",
+   "x": 35,
+   "y": 18,
+   "angle": 180
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 18
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "lampion-fete",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "lampion-fete",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "lampion-fete",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "type": "fanion-course",
+   "x": 41,
+   "y": 19
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 43,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "fanion-course",
+   "x": 8,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "type": "banc",
+   "x": 20,
+   "y": 20,
+   "angle": 60
+  },
+  {
+   "type": "banc",
+   "x": 26,
+   "y": 20,
+   "angle": -60
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 31,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 10,
+   "y": 21
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 45,
+   "y": 21
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "fanion-course",
+   "x": 1,
+   "y": 22
+  },
+  {
+   "type": "lampion-fete",
+   "x": 12,
+   "y": 22
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 16,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "mat-fanions",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "mat-fanions",
+   "x": 28,
+   "y": 23
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 23
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "fanion-course",
+   "x": 7,
+   "y": 24
+  },
+  {
+   "type": "stand-cache",
+   "x": 15,
+   "y": 24,
+   "angle": 15
+  },
+  {
+   "type": "fanion-course",
+   "x": 38,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 25,
+   "y": 25
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 36,
+   "y": 25
+  },
+  {
+   "type": "fanion-course",
+   "x": 44,
+   "y": 25
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 25
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "type": "lampion-fete",
+   "x": 20,
+   "y": 26
+  },
+  {
+   "type": "lampion-fete",
+   "x": 26,
+   "y": 26
+  },
+  {
+   "type": "fanion-course",
+   "x": 37,
+   "y": 26
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 26
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "type": "fanion-course",
+   "x": 12,
+   "y": 27
+  },
+  {
+   "type": "fanion-course",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 44,
+   "y": 27
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 27
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "type": "fanion-course",
+   "x": 20,
+   "y": 28
+  },
+  {
+   "type": "fanion-course",
+   "x": 28,
+   "y": 28
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 28
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "type": "lampion-fete",
+   "x": 21,
+   "y": 29
+  },
+  {
+   "type": "lampion-fete",
+   "x": 25,
+   "y": 29
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 45,
+   "y": 29
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 30
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 30
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 31
+  },
+  {
+   "type": "botte-paille",
+   "x": 6,
+   "y": 31,
+   "angle": 149
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 31
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 32
+  },
+  {
+   "type": "botte-paille",
+   "x": 38,
+   "y": 32,
+   "angle": 204
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 32
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 33
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 2,
+   "y": 33
+  },
+  {
+   "type": "fanion-course",
+   "x": 32,
+   "y": 33
+  },
+  {
+   "type": "cerisier",
+   "x": 45,
+   "y": 33
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 34
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 1,
+   "y": 34
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 2,
+   "y": 34
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 4,
+   "y": 34
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 12,
+   "y": 34
+  },
+  {
+   "type": "fanion-course",
+   "x": 15,
+   "y": 34
+  },
+  {
+   "type": "fanion-course",
+   "x": 24,
+   "y": 34
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 34
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 43,
+   "y": 34
+  },
+  {
+   "type": "buisson",
+   "x": 45,
+   "y": 34
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 2,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 3,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 4,
+   "y": 35
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 5,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 6,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 8,
+   "y": 35
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 9,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 10,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 12,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 13,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 14,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 15,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 16,
+   "y": 35
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 18,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 19,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 20,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 26,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 27,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 28,
+   "y": 35
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 29,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 30,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 31,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 32,
+   "y": 35
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 33,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 34,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 35,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 36,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 37,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 38,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 39,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 40,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 41,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 42,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
+   "y": 35
+  },
+  {
+   "type": "buisson",
+   "x": 44,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 35
+  }
+ ],
+ "decors": {
+  "arbre": {
+   "bloque": 1
+  },
+  "cerisier": {
+   "bloque": 1
+  },
+  "arbre-fleuri": {
+   "bloque": 1
+  },
+  "buisson-fleuri": {
+   "bloque": 1
+  },
+  "buisson": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "echoppe-fete",
+   "x": 30,
+   "y": 23
+  }
+ ],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Praline",
+   "x": 23,
+   "y": 27,
+   "id": 1,
+   "texte": [
+    "Bienvenue à la Place des Jeux !"
+   ],
+   "angle": 0,
+   "role": "fete-accueil"
+  },
+  {
+   "nom": "Félix",
+   "x": 26,
+   "y": 28,
+   "id": 2,
+   "texte": [
+    "Prêts ? Partez !"
+   ],
+   "angle": 0,
+   "role": "fete-course"
+  },
+  {
+   "nom": "Barnabé",
+   "x": 18,
+   "y": 13,
+   "id": 3,
+   "texte": [
+    "Chut... les poissons écoutent."
+   ],
+   "angle": 200,
+   "role": "fete-peche"
+  },
+  {
+   "nom": "Chef Basile",
+   "x": 37,
+   "y": 16,
+   "id": 4,
+   "texte": [
+    "En cuisine !"
+   ],
+   "angle": 0,
+   "role": "fete-cuisine"
+  },
+  {
+   "nom": "Noisette",
+   "x": 16,
+   "y": 25,
+   "id": 5,
+   "texte": [
+    "Un, deux, trois..."
+   ],
+   "angle": 20,
+   "role": "fete-cache"
+  },
+  {
+   "nom": "Mélodie",
+   "x": 27,
+   "y": 13,
+   "id": 6,
+   "texte": [
+    "Et cinq, six, sept, huit !"
+   ],
+   "angle": 0,
+   "role": "fete-danse"
+  },
+  {
+   "nom": "Ticko",
+   "x": 30,
+   "y": 26,
+   "id": 7,
+   "texte": [
+    "De beaux lots contre tes tickets !"
+   ],
+   "angle": 0,
+   "role": "fete-echoppe"
+  },
+  {
+   "nom": "Anouk",
+   "x": 20,
+   "y": 22,
+   "id": 8,
+   "texte": [
+    "J'ai gagné une peluche géante à l'échoppe !|Il m'a fallu plein de tickets."
+   ],
+   "angle": 90,
+   "action": "regarde"
+  },
+  {
+   "nom": "Tom",
+   "x": 28,
+   "y": 21,
+   "id": 9,
+   "texte": [
+    "Les Animones qui volent passent par-dessus les haies.|Mais les tapis ne les propulsent presque pas !"
+   ],
+   "angle": 180,
+   "action": "hasard",
+   "rayon": 2
+  }
+ ],
+ "passages": [
+  {
+   "x": 22,
+   "y": 35,
+   "carte": "bourg-trefle",
+   "vx": 7,
+   "vy": 18
+  },
+  {
+   "x": 23,
+   "y": 35,
+   "carte": "bourg-trefle",
+   "vx": 7,
+   "vy": 18
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  23,
+  33
+ ],
+ "region": 1,
+ "promeneurs": [
+  "trefflin",
+  "pioupette",
+  "mimouton",
+  "lucioly",
+  "goutelette"
+ ]
+}
