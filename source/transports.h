@@ -381,7 +381,9 @@ static int transportsCamera(V3 *oeil, V3 *cible) {
     if (!TR.moi) return 0;
     if (TR.moi == TM_TRAJET) { float a = -.35f + sinf(TR.tm * .28f) * .5f, d = 5.4f; V3 p = trSiege(.4f, .75f); *cible = p; *oeil = vadd(p, v3(sinf(a) * d, 1.75f + sinf(TR.tm * .5f) * .25f, cosf(a) * d)); return 1; }
     V3 q = v3(TR.xb, .95f, -.4f); if (TR.moi == TM_DEPART) q.x = lerpf(TR.xb, fminf(TR.x, TR.xb + 5), .6f); else if (TR.moi == TM_ARRIVEE) q.x = lerpf(TR.xb, fmaxf(TR.x, TR.xb - 5), .5f);
-    V3 o = vadd(q, v3(1.9f, 2.0f, 5.6f)); float k = TR.moi == TM_ATTEND ? TR.cam * TR.cam * (3 - 2 * TR.cam) : 1;
+    V3 o = vadd(q, v3(1.9f, 2.0f, 5.6f));
+    { V3 b = v3(TR.xb, 1.5f, .2f), d = vsub(vadd(b, v3(1.9f, 1.5f, 4.6f)), b); float l = vlen(d);      /* un bâtiment devant le quai (le musée de Bourg-Trèfle…) : on regarde depuis l'autre côté des rails */
+      if (camLibre(b, vmul(d, 1 / l), l) < l - .3f) o = vadd(q, v3(3.6f, 1.75f, -3.4f)); } float k = TR.moi == TM_ATTEND ? TR.cam * TR.cam * (3 - 2 * TR.cam) : 1;
     if (k < 1) { V3 t = cameraCible(), c = cameraPosition(t, M.camAngle); q = vlerp(t, q, k); o = vlerp(c, o, k); }
     *cible = q; *oeil = o; return 1;
 }

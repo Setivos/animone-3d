@@ -7,10 +7,13 @@
 #pragma once
 
 enum { PE_RIEN, PE_ATTENTE, PE_TOUCHE, PE_FERRER, PE_SORT };      /* PE_SORT : l'Animone bondit hors de l'eau, juste avant le combat */
-static struct { int etat, reussis, rates, rare, objet, esp, niv; float t, attente, aiguille, sens, vitesse, zone, zoneL, flash; Lecteur lect; V3 bouchon; char msg[120]; } PE;
+static struct { int etat, reussis, rates, rare, objet, esp, niv, fa; float t, attente, aiguille, sens, vitesse, zone, zoneL, flash; Lecteur lect; V3 bouchon; char msg[120]; } PE;
 static const char *PECHE_OBJETS[] = {"baie-douce", "bulle", "super-bulle", "biscuit-calin", "grande-baie"};
 static Mesh BOUCHON_M, FIL_M, CANNE_M[3], ROND_M;
 static V3 CANNE_BOUT;            /* le bout de la dernière canne dessinée */
+/* les poissons de saison (faune.h) : PE.fa = celui qui va mordre, -1 : un Animone ou un objet */
+static int faunePecheIci(int x, int z); static int faunePecher(int x, int z, int animones); static int fauneRare(int e); static void faunePrendre(int e, const char *verbe);
+static float fauneSaut(int e, V3 p, float angle, float k); static void fauneOmbre(int e, V3 bouchon, float t, float pres);
 static float frand01(void) { return (float)rand() / (float)RAND_MAX; }
 static int pecheActive(void) { return PE.etat != PE_RIEN; }
 /* la canne : la poignée et le moulinet, puis des morceaux de plus en plus fins ; faite à la première image */
@@ -57,14 +60,14 @@ static void peCanne(const PersoM *m, float angle) {
 /* un rond qui s'élargit sur l'eau */
 static void rondEau(V3 p, float t, float r) { if (t < 0 || t > 1) return; glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(GL_FALSE);
     float k = r * (.2f + .8f * t); dessiner(&ROND_M, m4mul(m4trans(p), m4echelle(v3(k, 1, k))), 1, 1, 1, .75f * (1 - t)); glDepthMask(GL_TRUE); glDisable(GL_BLEND); }
-/* de l'eau juste devant, et des Animones « eau » sur cette carte ? */
+/* de l'eau juste devant, et des Animones « eau » sur cette carte ? ou des poissons de saison dans cette eau (faune.h) */
+static int pecheAnimones(void) { for (int i = 0; i < C.nrenc; i++) if (C.renc[i].moment == RM_PECHE) return 1; return 0; }
 static int pecheOk(int *x, int *z) {
     if (!P.n || premierDebout() < 0 || (M.surf && !barqueDans())) return 0;
-    int ok = 0; for (int i = 0; i < C.nrenc; i++) if (C.renc[i].moment == RM_PECHE) ok = 1;
-    if (!ok) return 0;
+    int ok = pecheAnimones();
     for (float d = .8f; d <= 1.8f; d += .5f) {
         int cx = (int)floorf(M.x + sinf(M.angle) * d), cz = (int)floorf(M.z + cosf(M.angle) * d);
-        if (cx >= 0 && cz >= 0 && cx < C.L && cz < C.H && C.bloque[cz][cx] == 2) { *x = cx; *z = cz; return 1; }
+        if (cx >= 0 && cz >= 0 && cx < C.L && cz < C.H && C.bloque[cz][cx] == 2) { *x = cx; *z = cz; return ok || faunePecheIci(cx, cz); }
     }
     return 0;
 }
@@ -79,15 +82,19 @@ static int pecheEssayer(void) {
     }
     joueurMaillage(); persoGeste(&JOUEUR, GE_LANCE_LIGNE, 0);
     memset(&PE, 0, sizeof PE); PE.etat = PE_ATTENTE; PE.attente = (1.2f + frand01() * 2.8f) * outilVal("canne", "attente", 1); PE.sens = 1;
+    PE.fa = faunePecher(x, z, pecheAnimones());
     PE.bouchon = v3(x + .5f, -.12f, z + .5f);
     snprintf(PE.msg, sizeof PE.msg, "Tu lances ta ligne... Attends que ça morde !");
     return 1;
 }
 static void pecheFerrer(void) {
-    PE.objet = rand() % 100 < 15;                    /* un objet coincé dans les algues */
-    int part = PE.objet ? 50 : tirerRencontre(2, &PE.esp, &PE.niv);
-    if (!part) { PE.objet = 1; part = 50; }
-    PE.rare = part < 12 ? 2 : part < 25 ? 1 : 0;
+    if (PE.fa >= 0) { PE.esp = -1; PE.rare = fauneRare(PE.fa); }        /* un poisson de saison (faune.h) */
+    else {
+        PE.objet = rand() % 100 < 15;                    /* un objet coincé dans les algues */
+        int part = PE.objet ? 50 : tirerRencontre(2, &PE.esp, &PE.niv);
+        if (!part) { PE.objet = 1; part = 50; }
+        PE.rare = part < 12 ? 2 : part < 25 ? 1 : 0;
+    }
     PE.zoneL = PE.rare == 2 ? .12f : PE.rare == 1 ? .18f : .26f;
     PE.zoneL = fminf(.5f, PE.zoneL * outilVal("canne", "zone", 1));      /* une meilleure canne : une zone verte plus large (outils.h) */
     PE.vitesse = PE.rare == 2 ? 1.6f : PE.rare == 1 ? 1.25f : .95f;
@@ -108,7 +115,8 @@ static void pecheFin(int gagne, int tard) {
     PE.etat = PE_SORT; PE.attente = 1.25f; PE.lect = lecteurNeuf(); PE.msg[0] = 0; sfx_ok();      /* il bondit hors de l'eau, puis le combat */
 }
 static void pecheCombat(void) {
-    PE.etat = PE_RIEN; JOUEUR.geste = 0;
+    PE.etat = PE_RIEN; if (PE.fa >= 0) { faunePrendre(PE.fa, "Pêché"); return; }      /* le héros le montre, et son carnet se remplit */
+    JOUEUR.geste = 0;
     M.versCombat = 1; M.fondu = 0; M.flash = .6f; RENC_MODE = PE.rare == 2 ? 1 : 0;      /* un rare bien ferré : plus souvent brillant */
     combatDemarrer(PE.esp, diffNiveau(PE.niv + ngBonus(1)));
     RENC_MODE = 0;
@@ -161,6 +169,7 @@ static void pecheDessiner3D(void) {
         for (int i = 0; i < 3; i++) rondEau(vadd(PE.bouchon, v3(0, .03f, 0)), t * 2 - i * .3f, .7f);
         for (int i = 0; i < 9; i++) { float a = i * 2.4f, q = t * 1.6f, v = .5f + (i % 3) * .25f; if (q > 1) break;       /* les gouttes */
             segment(&FIL_M, vadd(eau, v3(cosf(a) * q * v * .7f, 1.6f * v * q * (1.15f - q), sinf(a) * q * v * .7f)), vadd(eau, v3(cosf(a) * q * v * .7f, 1.6f * v * q * (1.15f - q) + .05f, sinf(a) * q * v * .7f)), .022f); }
+        if (PE.fa >= 0) { float s = fauneSaut(PE.fa, vadd(p, v3(0, .3f, 0)), M.angle + PI, k); b = vadd(p, v3(0, .3f + .12f * s, 0)); }
         if (e) { float s = .55f * e->echelle * (.6f + .4f * k); dessinerEspece(e, m4mul(m4trans(p), m4mul(m4rotY(M.angle + PI + (1 - k) * 5), m4echelle(v3(s, s, s)))), &PE.lect, 0, 1, 1, 1, 1); b = vadd(p, v3(0, .5f * s, 0)); }
         if (k < 1) segment(&FIL_M, bout, b, .004f);
         return;
@@ -169,6 +178,7 @@ static void pecheDessiner3D(void) {
     if (PE.etat == PE_ATTENTE && PE.t < 1.f) {      /* on lance : le bouchon au bout de la canne, puis il vole */
         u = clampf((PE.t - .5f) / .42f, 0, 1); V3 pend = vadd(bout, v3(0, -.16f, 0)); b = vlerp(pend, eau, u); b.y += sinf(u * PI) * .45f;
     }
+    if (PE.fa >= 0 && u >= 1) { static float pres; float v = PE.etat == PE_ATTENTE ? clampf(1 - (PE.attente - .1f) / 2.2f, 0, .92f) : 1; pres = PE.t < 1.1f ? 0 : pres + (v - pres) * .06f; fauneOmbre(PE.fa, PE.bouchon, PE.t, pres); }      /* son ombre approche */
     if (PE.etat == PE_FERRER) { float d = sinf(PE.t * 2.7f) * .32f; b.x += cosf(M.angle) * d; b.z -= sinf(M.angle) * d; }       /* il tire d'un côté et de l'autre */
     V3 surf = v3(b.x, PE.bouchon.y + .03f, b.z);
     if (u >= 1) { if (PE.t < 2) rondEau(surf, (PE.t - .92f) / .8f, .5f); if (PE.etat == PE_TOUCHE || PE.etat == PE_FERRER) for (int i = 0; i < 2; i++) rondEau(surf, fmodf(PE.t * 1.6f + i * .5f, 1), .42f); else rondEau(surf, fmodf(PE.t * .45f, 1), .3f); }

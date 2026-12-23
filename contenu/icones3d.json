@@ -328,7 +328,13 @@
   "legume-dore": {"forme": "citrouille", "c1": "#ffd04a", "c2": "#7fb85e", "deco": "etincelle", "d1": "#fff2b0", "visage": true},
   "legume-geant": {"forme": "citrouille", "c1": "#ea5f4a", "c2": "#7fb85e", "deco": "couronne", "d1": "#ffd84a", "d2": "#f0605e", "visage": true},
   "nuancier": {"forme": "carnet", "c1": "#ffadcb", "c2": "#fff6ea", "deco": "etoile", "d1": "#ffe28a"},
-  "plume-de-gribouille": {"forme": "plume", "c1": "#a6d8f0", "c2": "#fff6ea"}
+  "plume-de-gribouille": {"forme": "plume", "c1": "#a6d8f0", "c2": "#fff6ea"},
+  "oeuf-peint": {"forme": "oeuf", "c1": "#ffb0c8", "c2": "#ffd86b", "visage": true},
+  "bonbon-citrouille": {"forme": "citrouille", "c1": "#ff9a42", "c2": "#6db27a", "deco": "bonbon", "d1": "#b89ae0", "d2": "#ffe0a0", "visage": true},
+  "petit-paquet": {"forme": "cadeau", "c1": "#e0525a", "c2": "#fff0d6"},
+  "eclat-etoile": {"forme": "etoile", "c1": "#ffd84a", "visage": true},
+  "coeur-sucre": {"forme": "coeur", "c1": "#ff8fb0", "visage": true},
+  "filet-insectes": {"forme": "filet", "c1": "#a9d59a"}
  },
  "menus": {
   "equipe": {"forme": "patte", "c1": "#ff9a8a"},
@@ -400,7 +406,13 @@
   "outil-canne-1": {"forme": "canne", "c1": "#c9985a", "c2": "#e8746a"},
   "outil-canne-2": {"forme": "canne", "c1": "#e0905a", "c2": "#e8746a"},
   "outil-canne-3": {"forme": "canne", "c1": "#b8c6d4", "c2": "#e8746a"},
-  "outil-canne-4": {"forme": "canne", "c1": "#ffd05c", "c2": "#e8746a", "deco": "etoile", "d1": "#fff2b0"}
+  "outil-canne-4": {"forme": "canne", "c1": "#ffd05c", "c2": "#e8746a", "deco": "etoile", "d1": "#fff2b0"},
+  "evenement": {"forme": "cadeau", "c1": "#ff9a8a", "c2": "#ffd06b", "deco": "etoile", "d1": "#ffd84a"},
+  "nature": {"forme": "poisson", "c1": "#7cc4f0", "c2": "#ffb35c", "deco": "papillon", "d1": "#ff9ab8", "visage": true},
+  "outil-filet-1": {"forme": "filet", "c1": "#a9d59a"},
+  "outil-filet-2": {"forme": "filet", "c1": "#8fc7e8"},
+  "outil-filet-3": {"forme": "filet", "c1": "#ff9ab0"},
+  "outil-filet-4": {"forme": "filet", "c1": "#c9a0f0", "deco": "etoile", "d1": "#ffd05c"}
  },
  "types": {
   "capture": {"forme": "bulle", "c1": "#ffb3c8", "c2": "#ffffff"},
@@ -418,6 +430,7 @@
   "parchemin": {"forme": "parchemin", "c1": "#c9a0e8", "deco": "etoile", "d1": "#ffd06b"},
   "meuble": {"forme": "fauteuil", "c1": "#ffb3a7", "c2": "#fff0d6"},
   "repousse": {"forme": "flacon", "c1": "#a9d59a", "c2": "#6fae5c"},
-  "fuite": {"forme": "plume", "c1": "#a6d8f0", "c2": "#fff6ea"}
+  "fuite": {"forme": "plume", "c1": "#a6d8f0", "c2": "#fff6ea"},
+  "faune": {"forme": "poisson", "c1": "#7cc4f0", "c2": "#ffb35c", "visage": true}
  }
 }

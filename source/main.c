@@ -40,6 +40,7 @@
 #include "vie.h"           /* la vie au village : réserve, câlins, ranch, pension, ateliers, compétences, collections */
 #include "recolte.h"       /* la récolte sur les cartes : arbres, rochers, fleurs qui repoussent */
 #include "commandes.h"     /* les commandes des habitants : le tableau, l'établi des villages, la sauvegarde du craft */
+#include "faune.h"         /* poissons et insectes à collectionner : mois, heures, météo, filet, pêche */
 #include "compagnon.h"     /* l'Animone qui suit, en liberté : il cueille, il flaire la cachette du jour */
 #include "ferme_donnees.h" /* la ferme : ses réglages (ferme3d.json), la terre labourée, les aidants */
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
@@ -73,9 +74,11 @@
 #include "cartes.h"        /* le Duel dans le monde 3D : joueurs de cartes, menu, boutiques */
 #include "maison_plus.h"   /* ma maison : travaux, ensembles de meubles, note de déco, livre d'or, arroser chez un voisin */
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
+#include "musee.h"         /* le musée du village : dons, bassins et jardins, le carnet nature */
 #include "jeux3d.h"        /* la Place des Jeux : course, pêche, cuisine rapide, cache-cache, danse ; les tickets et leur échoppe */
 #include "transports.h"    /* à dos d'Animone (selles, galop), la barque des lacs, le petit train entre les villages */
 #include "quetes3d.h"      /* les quêtes de la 3D : étapes variées, quête suivie, acteurs, fin de chapitre, pays sans couleurs */
+#include "evenements3d.h"  /* les événements en ligne : chasse aux œufs, citrouilles, paquets… ; l'échoppe, les paniers entre amis */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "sauvages.h"      /* les Animones sauvages qu'on voit sur les cartes : habitat, fuite, combat au contact */

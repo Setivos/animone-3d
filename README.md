@@ -372,6 +372,19 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71e` (et `69e` : la maison de Zoé).
 
+### Pêche, insectes et musée (steve, 2026-12-23 : idée 4)
+
+Une collection à remplir selon **le mois, l'heure et la météo** : 36 poissons et 36 insectes, chacun avec son modèle 3D, sa rareté (une à cinq étoiles) et sa taille.
+- **Pêcher** : A au bord de n'importe quelle eau, comme avant ; l'ombre du poisson approche du bouchon. On sort soit un poisson de saison (rivière, lac ou mer), soit un Animone.
+- **Attraper des insectes** : ils vivent sur les fleurs, par terre, sur les arbres et au-dessus de l'eau. Le conservateur du musée offre le **filet** la première fois ; A pour
+  donner un coup de filet. Courir les fait fuir (un « ! » prévient). Trois meilleurs filets se fabriquent à l'établi.
+- **Le musée** est à Bourg-Trèfle, entre le laboratoire et la maison de Mamie Rose : un hall, un aquarium et une serre, où les espèces offertes nagent et volent pour de vrai.
+  Célestin donne des pièces à chaque nouvelle espèce, un cadeau à 5, 15, 30, 50 et 72 espèces, et reprend les doubles.
+- **Carnet nature** (menu → Collection) : ce qu'on a attrapé, le record, ce qui est au musée, et des indices pour le reste ; Y montre seulement ce qui se trouve en ce moment.
+
+Tout se règle dans l'atelier → **Pêche, insectes et musée** (`contenu/musee3d.json`) : une fiche par espèce avec un aperçu, on peut en ajouter ; puis « Publier ».
+Les modèles : `python3 tools/musee3d.py` (« faune-… », « musee… » dans Modèles 3D → Décors). Essai : étape 109 du scénario.
+
 ### La ferme (steve, 2026-12-23 : idées 1 à 5)
 
 **La ferme du Trèfle** (`contenu/cartes/ferme.json`), au bout du nouveau chemin du Ranch des Prés, marche aussi sans NAS :
@@ -984,7 +997,23 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 
 **Tout se règle** dans l'atelier → **Transports** (`contenu/transports.json`, `serveur/atelier3d/transports.js`) : qui porte, vitesses, galop, selles et prix, embarcadères, lignes, gares, et un plan où
 l'on déplace le quai, la barque et la cloche à la souris. Rien n'arrive aux joueurs avant « Publier ».
-Dans le jeu : `source/transports.h`. Modèles et cartes : `tools/transports3d.py` (`--cartes` refait les cartes). Étape 108 du scénario (captures 108a à 108q). Regarder une monture : `ANIMONE3D_VOIR="monture:<id>"`.
+Dans le jeu : `source/transports.h`. Modèles et cartes : `tools/transports3d.py` (`--cartes` refait les cartes). Étape 110 du scénario (captures 111a à 111q). Regarder une monture : `ANIMONE3D_VOIR="monture:<id>"`.
+
+### Les événements en ligne (idée 5 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+Cinq fêtes dans l'année, calées sur le décor de saison : **la tournée des paquets** (décembre), **la pluie d'étoiles** (Nouvel An), **la semaine des cœurs** (8 au 16 février),
+**la grande chasse aux œufs** (Pâques) et **la nuit des citrouilles** (Halloween).
+
+- **La chasse** : chaque jour, le jeu cache cinq trouvailles sur chaque carte dehors, à de nouveaux endroits. Elles font des petits bonds ; les dorées en valent cinq. Les habitants en
+  donnent aussi, une fois par jour, quand on leur parle.
+- **Les récompenses** : la page « Événement ! » (menu → Village, ou l'hôte à Bourg-Trèfle) : ma chasse (objets, meubles et un chapeau de fête), tout le village, l'échoppe, mes amis.
+- **Entre amis** (en ligne) : une trouvaille en donne aussi aux amis de la même carte ; on offre des **paniers surprises** (ils arrivent par lettre) ; on **cache une surprise** sous ses pieds
+  et celui qui la trouve gagne, celui qui l'a cachée aussi. Les trouvailles de tous s'ajoutent : à 60, 150 et 300, chacun reçoit une lettre avec sa part. Hors ligne, la chasse marche ;
+  ce qu'on a trouvé est envoyé à la prochaine connexion.
+- **Tout se règle** : atelier → Activités → **Événements en ligne** (dates, modèles, combien par carte, hôte, récompenses, prix, cadeaux entre amis ; en haut, l'événement en cours, qui a trouvé
+  quoi, « Remettre à zéro »). Un nouvel événement : « En faire un autre à partir de celui-ci ». Rien n'arrive aux joueurs avant « Publier ».
+- Fichiers : `contenu/evenements3d.json`, `source/evenements3d.h`, `serveur/atelier3d/evenements.js`, `donnees/evenements.json` (sur le NAS) ; modèles et objets de départ : `python3 tools/evenements3d.py`.
+  Essais : étape 108 du scénario (captures 110a à 110o), `tools/test_pc.sh enligne` (88, 89), au doigt (98zc, 98zd), `python3 tools/test_evenements.py`. Pour voir une fête : `ANIMONE_DATE=2027-03-28`.
 
 ### La Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23 ; style cosy et chibi)
 

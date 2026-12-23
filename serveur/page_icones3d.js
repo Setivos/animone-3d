@@ -3,11 +3,11 @@
 // Une icône est une recette (forme, couleurs, petit signe, visage) de contenu/icones3d.json, dessinée par icones3d.js ; la page
 // enregistre la recette et son image contenu/icones/<nom>.png, la seule que lit le jeu (source/icones.h). On peut aussi importer
 // un PNG (« image » : true). « origine » garde la première recette d'une icône changée ici, pour la remettre.
-// Un meuble n'a pas besoin d'icône : le jeu photographie son modèle 3D.
+// Un meuble (ou un poisson, un insecte du musée) n'a pas besoin d'icône : le jeu photographie son modèle 3D.
 'use strict';
 const IQ = {j: null, version: '', objets: [], l: [], sel: '', r: null, sale: false, cherche: '', groupe: 'objets', vu: {}};
 const IQ_GROUPES = [['objets', 'Objets'], ['menus', 'Menus'], ['types', 'Types d\'objets'], ['manque', 'Sans icône'], ['meubles', 'Meubles']];
-const iqMeuble = o => o.type === 'meuble';
+const iqMeuble = o => o.type === 'meuble' || o.type === 'faune';
 /* la liste : {cle: le nom du fichier, nom: affiché, g: le groupe dans le fichier, id} */
 function iqListe() {
   const L = [], J = IQ.j;
@@ -19,7 +19,7 @@ function iqListe() {
 }
 const IQ_MENUS = {equipe: 'Équipe', sac: 'Sac', pedia: 'Animopédia', carnet: 'Carnet', carte: 'Carte', monture: 'Monture', joueurs: 'Qui joue ?', sauver: 'Sauvegarder', options: 'Options', decorer: 'Décorer',
   album: 'Album photo', succes: 'Succès', attaque: 'Attaque (combat)', fuite: 'Fuite (combat)', piece: 'Pièces', quete: 'Quête', coeur: 'Cœur', badges: 'Badges', etabli: 'Établi', apparence: 'Mon apparence', aventures: 'Aventures',
-  recettes: 'Recettes', cartes: 'Cartes', duo: 'Jouer à deux', plus: 'Plus', competences: 'Compétences', collections: 'Collections', tout: 'Sac : Tout', soins: 'Sac : Soins', bulles: 'Sac : Bulles', divers: 'Sac : Divers',
+  recettes: 'Recettes', nature: 'Carnet nature', cartes: 'Cartes', duo: 'Jouer à deux', plus: 'Plus', competences: 'Compétences', collections: 'Collections', tout: 'Sac : Tout', soins: 'Sac : Soins', bulles: 'Sac : Bulles', divers: 'Sac : Divers',
   jardin: 'Sac : Jardin', maison: 'Sac : Maison', tresors: 'Sac : Trésors', inconnu: 'Objet inconnu', soleil: 'Le jour', lune: 'La nuit', cuisine: 'Cuisine', couture: 'Couture'};
 const iqDans = e => { const q = IQ.cherche.toLowerCase(), g = IQ.groupe;
   if (q) return (e.nom + ' ' + e.cle).toLowerCase().includes(q);

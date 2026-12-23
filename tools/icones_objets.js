@@ -131,6 +131,11 @@ billet-archipel: billet #ffc9a0 #4a9ae8 - etoilemer #ff9a7a #ffe28a
 lettre: lettre #fff0d6 #e8505e
 boussole: boussole #ffd06b #e8505e
 ticket-fete: billet #ffb3d0 #ffd06b - manette #9a8af0 #ff8f8f
+oeuf-peint: oeuf #ffb0c8 #ffd86b - - v
+bonbon-citrouille: citrouille #ff9a42 #6db27a - bonbon #b89ae0 #ffe0a0 v
+petit-paquet: cadeau #e0525a #fff0d6
+eclat-etoile: etoile #ffd84a - - - v
+coeur-sucre: coeur #ff8fb0 - - - v
 pioche: pioche #b8c6d4 #b9814e
 perle-marees: perle #7ac8f0 #ffd9a0
 ambre: ambre #ffa62f
@@ -327,6 +332,7 @@ plant-citronnier: arbre #8fcf5a #ffe04a
 plant-noisetier: arbre #a9c45a #b9814e
 lait: bouteille #ffffff #8fc7e8 - goutte #bfe6ff
 foin: botte #f0d070 #c9785a v
+filet-insectes: filet #a9d59a
 legume-dore: citrouille #ffd04a #7fb85e - etincelle #fff2b0 v
 legume-geant: citrouille #ea5f4a #7fb85e - couronne #ffd84a #f0605e v
 `;
@@ -348,6 +354,10 @@ outil-canne-1: canne #c9985a #e8746a
 outil-canne-2: canne #e0905a #e8746a
 outil-canne-3: canne #b8c6d4 #e8746a
 outil-canne-4: canne #ffd05c #e8746a - etoile #fff2b0
+outil-filet-1: filet #a9d59a
+outil-filet-2: filet #8fc7e8
+outil-filet-3: filet #ff9ab0
+outil-filet-4: filet #c9a0f0 - - etoile #ffd05c
 equipe: patte #ff9a8a
 sac: sacados #f0a868 #ffe0a0
 pedia: livre #f0707a #ffffff - patte #fff0dc
@@ -382,7 +392,9 @@ hiver: flocon #a6dcf5
 coupe: coupe #ffd03f #e8746a
 apparence: tshirt #ffb3a7 #ffffff
 aventures: tente #ffb35c #c98050
+evenement: cadeau #ff9a8a #ffd06b - etoile #ffd84a
 recettes: toque #fffaf0 #ff9a8a
+nature: poisson #7cc4f0 #ffb35c - papillon #ff9ab8 v
 cartes: cartes #a08af0 #ffb3a7
 duo: joueurs #ff9ab0 #a9d59a
 plus: points #ff9a8a
@@ -425,7 +437,7 @@ async function planche(liste, fichier) {
   let J = { _aide: "Les icônes des objets et des menus : une recette de dessin par icône (serveur/icones3d.js) ; le jeu lit contenu/icones/<id>.png. À changer dans l'atelier → Icônes, ou tools/icones_objets.js.", objets: {}, menus: {}, types: {} };
   if (fs.existsSync(FICH)) J = JSON.parse(fs.readFileSync(FICH, 'utf8'));
   const TO = table(OBJETS), TM = table(MENUS), refaire = quoi === 'tout' || quoi === 'table'; const faits = [], devines = [];
-  for (const o of objets) { if (o.type === 'meuble') continue; if (!J.objets[o.id] || (quoi === 'table' && TO[o.id])) { if (!TO[o.id]) devines.push(o.id); J.objets[o.id] = TO[o.id] || icDeviner(o); } }
+  for (const o of objets) { if (o.type === 'meuble' || o.type === 'faune') continue; if (!J.objets[o.id] || (quoi === 'table' && TO[o.id])) { if (!TO[o.id]) devines.push(o.id); J.objets[o.id] = TO[o.id] || icDeviner(o); } }
   for (const m in TM) if (!J.menus[m] || quoi === 'table') J.menus[m] = TM[m];
   for (const t in IC_TYPES) if (!J.types[t] || quoi === 'table') J.types[t] = icLire(IC_TYPES[t]);
   const L = [...Object.entries(J.objets), ...Object.entries(J.menus).map(q => ['ui-' + q[0], q[1]]), ...Object.entries(J.types).map(q => ['type-' + q[0], q[1]])];

@@ -22,6 +22,9 @@ monte = {}
 fin = time.time() + DUREE
 while time.time() < fin:
     r = api('presence', dict(dict(moi, carte='bourg-trefle', lieu='Bourg-Trèfle', x=x, z=z, angle=angle, suit='braisou', marche=0, geste=2, look='haut:veste:e07a9a,cheveux:queue:d8a24a'), **monte))
+    f = r.get('fete') or {}
+    if f.get('commun') and not f.get('moi'):               # l'événement en ligne : quand Sam a trouvé quelque chose, Lina trouve aussi, et cache une surprise
+        api('evt_trouve', dict(moi, cle=f['cle'], n=2, direct=2)); api('evt_cacher', dict(moi, cle=f['cle'], carte='bourg-trefle', x=12, z=5))
     if r.get('ici'):
         a = next((q for q in r['ici'] if q.get('nom') == 'Sam'), r['ici'][0])      # le joueur du scénario (Zoé est là aussi)
         x, z, angle = a['x'] + 1.6, a['z'] + 1.2, 3.9      # à côté de lui, tournée vers lui

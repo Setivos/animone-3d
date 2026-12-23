@@ -364,6 +364,8 @@ static void filonMiner(Habitant *h) {
     dire(b); V.mineT = 0.8f; V.mineQui = (int)(h - C.pnj);
 }
 
+static int fauneMaj(float dt); static int fauneInteragir(void); static void fauneDessiner3D(void); static void fauneDessiner2D(void); static void fauneSauver(cJSON *j); static void fauneChargerPartie(cJSON *j);   /* faune.h */
+static void museeCarte(void); static int museeInteragir(void); static void museeDessiner3D(void); static int museeParler(Habitant *h);   /* musee.h */
 #include "outils.h"        /* les outils à améliorer, les plans, le carnet de cuisine */
 
 /* ---------------------------------------------------------------- les boutiques : des objets en plus selon les badges */
@@ -503,6 +505,7 @@ static int vieParler(Habitant *h) {
     V.hab = h;
     if (!strcmp(h->role, "ranch")) { fermiereParler(); return 1; }
     if (!strcmp(h->role, "pension")) { pensionParler(); return 1; }
+    if (!strcmp(h->role, "conservateur")) return museeParler(h);           /* le conservateur du musée (musee.h) */
     if (!strcmp(h->role, "fermiere")) { fermeMarchande(h); return 1; }      /* Léonie, à la ferme (ferme.h) */
     if (!strcmp(h->role, "tour")) { tourVeilleur(h); return 1; }      /* la veilleuse de la Tour des défis (tour.h) */
     return 0;
@@ -691,6 +694,7 @@ static int vieSuiveur(void) { if (V.calin && V.calinQui < P.n) return V.calinQui
 /* ---------------------------------------------------------------- A dans le monde : un point brillant, l'Animone qui suit, un Animone du ranch */
 static int sauvageParler(void); static int promeneurParler(void);   /* sauvages.h */
 static void recolteCarte(void); static int recolteMaj(float dt); static void recolteDessiner3D(void); static void recolteDessiner2D(void);   /* recolte.h */
+static void evtPlacerCarte(void); static void evtMaj(float dt); static int evtInteragir(void); static void evtDessiner3D(void); static void evtDessiner2D(void);   /* evenements3d.h */
 static void craftSauver(cJSON *j); static void craftCharger(cJSON *j); static void commandeLivrer(int i); static void commandesPageDessiner(float lx, float ly, float lw, float lh, float dx, float dw);   /* commandes.h */
 static int vieInteragir(void) {
     float fx = sinf(M.angle), fz = cosf(M.angle);
@@ -702,6 +706,8 @@ static int vieInteragir(void) {
         float dx = PROM[i].x - M.x, dz = PROM[i].z - M.z, d = sqrtf(dx * dx + dz * dz);
         if (d < 1.5f && (dx * fx + dz * fz) / (d + 1e-4f) > .3f && vieRanchSaluer(&PROM[i])) return 1;
     }
+    if (evtInteragir()) return 1;                           /* un œuf, une citrouille : l'événement en ligne (evenements3d.h) */
+    if (fauneInteragir() || museeInteragir()) return 1;     /* un coup de filet (faune.h), un bassin du musée (musee.h) */
     if (recolteInteragir()) return 1;                       /* un arbre, un rocher, des fleurs (recolte.h) */
     if (sauvageParler() || promeneurParler()) return 1;      /* un sauvage, un Animone en liberté (sauvages.h) */
     if (villageInteragir()) return 1;          /* une parcelle du jardin, le portillon d'un enclos (village.h) */
@@ -718,12 +724,14 @@ static void maisonCarte(void); static int maisonMaj(float dt); static void maiso
 static void maisonSauver(cJSON *j); static void maisonCharger(cJSON *j);
 static void compagnonCarte(void);   /* compagnon.h */
 static void transportsArrivee(void); static void transportsSauver(cJSON *j); static void transportsCharger(cJSON *j);   /* transports.h */
-static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonPlusCarte(); maisonCarte(); compagnonCarte(); transportsArrivee(); recolteCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
+static void vieCarte(void) { collectionsPlacer(); villageCarte(); maisonPlusCarte(); maisonCarte(); compagnonCarte(); transportsArrivee(); recolteCarte(); evtPlacerCarte(); museeCarte(); }      /* à l'arrivée sur une nouvelle carte (monde.h) */
 static int vieMaj(float dt) {
     if (V.mineT > 0) V.mineT -= dt;
     villageMaj(dt);
     if (maisonMaj(dt)) return 1;     /* décorer la maison */
     if (calinMaj(dt)) return 1;
+    evtMaj(dt);                      /* l'événement en ligne (evenements3d.h) */
+    if (fauneMaj(dt)) return 1;      /* les insectes, le coup de filet, la prise qu'on montre */
     if (recolteMaj(dt)) return 1;    /* couper, casser, cueillir */
     if (V.choix) {
         if (IN.haut) V.choixSel = (V.choixSel + V.nchoix - 1) % V.nchoix;
@@ -1078,7 +1086,7 @@ static void vieSauver(cJSON *j) {
     if (P.nboosters) { cJSON *a = cJSON_AddArrayToObject(j, "boostersDuel"); for (int i = 0; i < P.nboosters; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "ext", P.boosters[i].ext);
         cJSON_AddNumberToObject(o, "sorte", P.boosters[i].sorte); cJSON_AddNumberToObject(o, "type", P.boosters[i].type); cJSON_AddNumberToObject(o, "n", P.boosters[i].n); cJSON_AddItemToArray(a, o); } }
     if (P.dfJour[0]) { cJSON *o = cJSON_AddObjectToObject(j, "defisDuel"); cJSON_AddStringToObject(o, "jour", P.dfJour); cJSON_AddNumberToObject(o, "pris", P.dfPris); cJSON_AddItemToObject(o, "prog", cJSON_CreateIntArray(P.dfProg, 8)); }
-    craftSauver(j); transportsSauver(j); villageSauver(j); maisonSauver(j); succesSauver(j);
+    craftSauver(j); transportsSauver(j); fauneSauver(j); villageSauver(j); maisonSauver(j); succesSauver(j);
 }
 static void vieCharger(cJSON *j) {
     cJSON *o, *x;
@@ -1123,7 +1131,7 @@ static void vieCharger(cJSON *j) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "deckDuel")) if (cJSON_IsString(o) && P.ndeck < 40) snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", o->valuestring);
     { int dk = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decksDuel")) if (dk < 10) { snprintf(P.dkNom[dk], sizeof P.dkNom[0], "%s", jstr(o, "nom", ""));
           snprintf(P.dkCartes[dk], sizeof P.dkCartes[0], "%s", jstr(o, "cartes", "")); dk++; } }
-    craftCharger(j); transportsCharger(j); villageChargerPartie(j); maisonCharger(j); succesChargerPartie(j);
+    craftCharger(j); transportsCharger(j); fauneChargerPartie(j); villageChargerPartie(j); maisonCharger(j); succesChargerPartie(j);
 }
 
 /* ---------------------------------------------------------------- dessin dans le monde */
@@ -1170,7 +1178,7 @@ static void vieDessinerObjet(Habitant *h, V3 p) {
     }
 }
 static void vieDessiner3D(void) {
-    vieInit(); villageDessiner3D(); maisonDessiner3D(); recolteDessiner3D();
+    vieInit(); villageDessiner3D(); maisonDessiner3D(); recolteDessiner3D(); evtDessiner3D(); museeDessiner3D(); fauneDessiner3D();
     for (int k = 0; k < NBRI; k++) if (!briPris(BRI[k].x, BRI[k].z)) {      /* les points brillants : un losange qui tourne et flotte, une lueur au sol */
         V3 c = CCAT[BRI[k].cat].coul, p = v3(BRI[k].x + .5f, hauteurSol(BRI[k].x + .5f, BRI[k].z + .5f), BRI[k].z + .5f);
         float t = TEMPS * 3 + k * 1.7f, pu = .5f + .5f * sinf(t);
@@ -1182,7 +1190,7 @@ static void vieDessiner3D(void) {
     }
 }
 static void vieDessiner2D(void) {
-    float x, y; recolteDessiner2D();
+    float x, y; recolteDessiner2D(); evtDessiner2D(); fauneDessiner2D();
     if (!MN.page && !V.calin) for (int k = 0; k < NBRI; k++) if (!briPris(BRI[k].x, BRI[k].z)) {     /* « Fouiller » quand on est tout près */
         float dx = BRI[k].x + .5f - M.x, dz = BRI[k].z + .5f - M.z; if (dx * dx + dz * dz > 2.4f) continue;
         if (!versEcran(v3(BRI[k].x + .5f, hauteurSol(BRI[k].x + .5f, BRI[k].z + .5f) + 1.1f, BRI[k].z + .5f), &x, &y)) continue;

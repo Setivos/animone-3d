@@ -157,9 +157,11 @@ static void meubleDessinerM(const char *id, M4 m, float alpha, float pulse) {
 /* l'icône d'un meuble (icones.h) : son modèle, vu de trois quarts, avec un contour foncé comme les icônes dessinées */
 static GLuint meubleIconeRendre(const char *id) {
     enum { T_MI = 256 };
-    char sorte[28]; int st; meubleSorte(id, sorte, sizeof sorte, &st);
-    if (!meubleJSON(sorte)) return 0;
-    int k = meubleMaille(sorte, st); if (!MEUB[k].m.n) return 0;
+    char sorte[28]; int st; Mesh ma; V3 mn, mx; AnimM *anim = NULL; const float *t = TEINTES[0];
+    if (!fauneMaille(id, &ma, &mn, &mx)) {                 /* un poisson, un insecte (faune.h) ; sinon un meuble */
+        meubleSorte(id, sorte, sizeof sorte, &st); if (!meubleJSON(sorte)) return 0;
+        int k = meubleMaille(sorte, st); if (!MEUB[k].m.n) return 0;
+        ma = MEUB[k].m; mn = MEUB[k].mn; mx = MEUB[k].mx; anim = MEUB[k].a; t = TEINTES[meubleAVariante(sorte, st) ? 0 : st]; }
     GLint avant = 0, vue[4]; glGetIntegerv(GL_FRAMEBUFFER_BINDING, &avant); glGetIntegerv(GL_VIEWPORT, vue); GLboolean ciseaux = glIsEnabled(GL_SCISSOR_TEST);
     GLuint tex, prof, fbo;
     glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, T_MI, T_MI, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
@@ -172,17 +174,16 @@ static GLuint meubleIconeRendre(const char *id) {
         M4 vp0 = VP; V3 cam0 = CAM; Ambiance amb0 = SCENE_A, a = C.amb; int note0;
         if (ciseaux) glDisable(GL_SCISSOR_TEST);
         a.nuit = 0; a.brumeProche = 50; a.brumeLoin = 100; a.soleil = v3(.4f, .8f, .6f); a.soleilC = v3(1, .97f, .9f); a.ciel = v3(.78f, .82f, .88f); a.sol = v3(.6f, .54f, .48f);
-        V3 mn = MEUB[k].mn, mx = MEUB[k].mx, c = v3((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2); float r = fmaxf(.12f, vlen(vsub(mx, mn)) / 2);
+        V3 c = v3((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2); float r = fmaxf(.12f, vlen(vsub(mx, mn)) / 2);
         V3 oeil = vadd(c, vmul(vnorm(v3(.75f, .62f, 1.1f)), r * 3.35f));
-        const float *t = TEINTES[meubleAVariante(sorte, st) ? 0 : st];
         glViewport(0, 0, T_MI, T_MI); glDepthMask(GL_TRUE); glClearColor(.36f, .2f, .12f, 0); glClear(GL_COLOR_BUFFER_BIT);
         for (int p = 0; p < 9; p++) {                 /* huit fois en foncé, un peu décalé, puis pour de vrai ; à l'envers, comme une image lue d'un fichier */
             float an = p * 2 * PI / 8; int dx = p < 8 ? (int)roundf(cosf(an) * 5) : 0, dy = p < 8 ? (int)roundf(sinf(an) * 5) : 0;
             glViewport(dx, dy, T_MI, T_MI); glClear(GL_DEPTH_BUFFER_BIT);
             scene3D(m4regard(oeil, c, v3(0, 1, 0)), m4mul(m4echelle(v3(1, -1, 1)), m4persp(36 * PI / 180, 1, .05f, 40)), oeil, &a); glFrontFace(GL_CW); note0 = ECL.note; ECL.note = 0;
             float s = p < 8 ? .22f : 1; if (p < 8) glUniform1f(U3.brut, 1);
-            dessiner(&MEUB[k].m, m4id(), t[0] * s, t[1] * s * (p < 8 ? .8f : 1), t[2] * s * (p < 8 ? .7f : 1), 1);
-            animeDessiner(MEUB[k].a, m4id(), v3(t[0] * s, t[1] * s, t[2] * s), 1, 0);
+            dessiner(&ma, m4id(), t[0] * s, t[1] * s * (p < 8 ? .8f : 1), t[2] * s * (p < 8 ? .7f : 1), 1);
+            animeDessiner(anim, m4id(), v3(t[0] * s, t[1] * s, t[2] * s), 1, 0);
             if (p < 8) glUniform1f(U3.brut, 0);
             ECL.note = note0;
         }
