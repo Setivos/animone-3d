@@ -62,7 +62,9 @@ static void interieurTapis(Constr *c) {
 
 /* ---------------------------------------------------------------- les murs */
 static cJSON *intTenture(void) {
-    cJSON *j = intJSON(), *p; if (C.maison && MUR_NOM[0] && (p = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "murs"), MUR_NOM))) return p;
+    cJSON *j = intJSON(), *p;
+    cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "pieces")) { const char *n = jstr(p, "cartes", ""); if (cJSON_IsTrue(cJSON_GetObjectItem(p, "toujours")) && !strncmp(C.id, n, strlen(n))) return p; }      /* (la véranda garde ses vitres, quel que soit le papier peint choisi) */
+    if (C.maison && MUR_NOM[0] && (p = cJSON_GetObjectItem(cJSON_GetObjectItem(j, "murs"), MUR_NOM))) return p;
     cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "pieces")) { const char *n = jstr(p, "cartes", ""); if (!strncmp(C.id, n, strlen(n))) return p; }
     return NULL;
 }
@@ -78,6 +80,7 @@ static void construireMurs(void) {
     if (estNuit()) { snprintf(nuit, sizeof nuit, "%s-nuit", fen); if (fen[0] && meubleJSON(nuit)) fen = nuit; }
     V3 cHaut = intCoul(t, "hautCouleur", C.maison && MUR_NOM[0] ? C.mur : vlerp(C.mur, couleurHex("#fff0d8"), .4f)), cBas = intCoul(t, "basCouleur", C.murMotif ? C.mur2 : vmul(C.mur, .9f)), baguette = intCoul(t, "baguette", vmul(cBas, .85f)), plinthe = vmul(baguette, .82f);
     float yb = bas[0] ? (float)jnum(t, "basHauteur", .72) : .12f, rh = (float)jnum(t, "hautRep", 1), rb = (float)jnum(t, "basRep", 1);
+    int pas = (int)jnum(t, "fenetrePas", 3);      /* une fenêtre toutes les combien de cases */
     cJSON *deco = cJSON_GetObjectItem(t, "decors"); int nd = cJSON_GetArraySize(deco);
     for (int k = 0; k < 4; k++) {
         Constr c = {0}; int n = k < 2 ? C.L : C.H, depuis = 2; float e = k == 0 || k == 2 ? -.1f : (k == 1 ? C.H : C.L) + .1f;
@@ -96,7 +99,7 @@ static void construireMurs(void) {
             if (estPorte(k, i)) { depuis = 0; continue; }
             depuis++; int x = k < 2 ? i : (k == 2 ? 0 : C.L - 1), y = k < 2 ? (k == 0 ? 0 : C.H - 1) : i; float a = i + .5f;
             if (MUR_PLEIN[y][x] || i == 0 || i == n - 1 || estPorte(k, i + 1)) continue;
-            if (fen[0] && depuis >= 2) { if (!estNuit()) lumDebut(fen, k < 2 ? v3(a, 0, e) : v3(e, 0, a), 0, 0);      /* le jour entre par la fenêtre */
+            if (fen[0] && depuis >= pas - 1) { if (!estNuit()) lumDebut(fen, k < 2 ? v3(a, 0, e) : v3(e, 0, a), 0, 0);      /* le jour entre par la fenêtre */
                 murPoser(&c, k, a, fen); lumFin(); depuis = -1; }
             else if (nd && depuis >= 1 && hachef(i, k, C.L + C.H) < .75f) { const char *d = cJSON_GetStringValue(cJSON_GetArrayItem(deco, (int)(hachef(i, k, 3) * nd) % nd)); if (d) murPoser(&c, k, a, d); }
         }

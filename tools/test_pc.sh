@@ -68,8 +68,9 @@ v = json.load(open('contenu/cartes/village-joueurs.json', encoding='utf-8'))
 parc = [q for q in v['parcelles'] if q['terrain'] == 2 and q['rang'] == 1][0]
 api('sauver', {'id': p['id'], 'jeton': p['jeton'], 'partie': {'carte': 'bourg-trefle', 'x': 10.5, 'z': 10.5, 'argent': 100, 'bulles': 5,
     'equipe': [{'animone': 'bulloutre', 'niveau': 6}, {'animone': 'trefflin', 'niveau': 5}],
-    'reserve': [{'animone': 'mimouton', 'niveau': 7, 'ranch': 2}], 'terrain': 2,
-    'jardin': [{'ou': 'village-joueurs:%d' % parc['id'], 'plante': 'baie', 'etape': 3, 'arrose': 1, 't': 0}]}})
+    'reserve': [{'animone': 'mimouton', 'niveau': 7, 'ranch': 2}], 'terrain': 2, 'drapeaux': ['maison-veranda'],
+    'jardin': [{'ou': 'village-joueurs:%d' % parc['id'], 'plante': 'baie', 'etape': 3, 'arrose': 1, 't': 0},
+               {'ou': 'ma-maison-veranda:101', 'plante': 'baie', 'etape': 1, 'arrose': 0, 't': 0}]}})      # (une plante qui a soif dans sa véranda)
 api('quartier_choisir', {'id': p['id'], 'jeton': p['jeton'], 'terrain': 2})
 json.dump({'id': p['id'], 'jeton': p['jeton']}, open('/tmp/animone3d/zoe.json', 'w'))     # (Sam écrira « comme Zoé » dans sa boîte)
 PY
@@ -92,6 +93,11 @@ for f in os.listdir(d):
             print('[test] OK     : la lettre de Sam (un mot et un cadeau) attend dans la boîte de Zoé, sur le NAS')
         else:
             print('[test] ÉCHEC  : la boîte de Zoé sur le NAS :', b); raise SystemExit(1)
+        v = json.load(open('/tmp/animone3d-parties/visites.json', encoding='utf-8')); z = f[:-5]; l = v['livres'].get(z, {}).get('mots', [])
+        if len(l) == 1 and l[0]['de'] == 'Sam' and l[0]['texte'] and [a for a in v['arroses'].get(z, []) if a['ou'] == 'ma-maison-veranda:101' and a['de'] == 'Sam']:
+            print("[test] OK     : le mot de Sam dans le livre d'or de Zoé, et sa plante arrosée, sur le NAS")
+        else:
+            print('[test] ÉCHEC  : visites.json :', v); raise SystemExit(1)
 q = json.load(open('/tmp/animone3d-parties/quartier.json', encoding='utf-8'))['terrains']
 if len(q) == 2 and '1' in q and '2' in q: print('[test] OK     : quartier.json : les terrains 1 (Sam) et 2 (Zoé)')
 else: print('[test] ÉCHEC  : quartier.json', q); raise SystemExit(1)

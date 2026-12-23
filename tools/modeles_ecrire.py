@@ -37,7 +37,9 @@ def _vieux(liste):
 
 def poser(j, liste, cle, m):
     """remplace (ou ajoute à la fin) un modèle ; ses autres réglages restent"""
+    garde, sys.argv = sys.argv, sys.argv[:1]        # (serveur3d.py lit ses propres arguments)
     from serveur3d import modele_empreinte
+    sys.argv = garde
     v = _vieux(liste).get(m[cle])
     if v and v.get('formes'):
         e = modele_empreinte(v['formes'])

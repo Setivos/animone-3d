@@ -390,6 +390,55 @@
  },
  "pieces": [
   {
+   "cartes": "ma-maison-veranda",
+   "haut": "bardage",
+   "hautRep": 1,
+   "hautCouleur": "#f4fbf0",
+   "bas": "bardage",
+   "basRep": 1,
+   "basCouleur": "#ffffff",
+   "basHauteur": 0.42,
+   "baguette": "#9cc88a",
+   "fenetre": "verriere",
+   "porte": "porte-interieur",
+   "decors": [],
+   "fenetrePas": 1,
+   "toujours": true
+  },
+  {
+   "cartes": "ma-maison-grenier",
+   "haut": "planches",
+   "hautRep": 1,
+   "hautCouleur": "#e8c496",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#a8703e",
+   "fenetre": "fenetre",
+   "porte": "porte-interieur",
+   "decors": [
+    "guirlande-mur",
+    "cadre-mur"
+   ]
+  },
+  {
+   "cartes": "ma-maison-cave",
+   "haut": "pierres-rondes",
+   "hautRep": 1,
+   "hautCouleur": "#d8d0c4",
+   "bas": "",
+   "basRep": 1,
+   "basCouleur": "",
+   "basHauteur": 0.72,
+   "baguette": "#8d7a68",
+   "fenetre": "",
+   "porte": "porte-interieur",
+   "decors": [
+    "etagere-mur"
+   ]
+  },
+  {
    "cartes": "boutique",
    "haut": "papier-rayures",
    "hautRep": 1,

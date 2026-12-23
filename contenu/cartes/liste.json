@@ -130,11 +130,6 @@
   "interieur": false
  },
  {
-  "id": "boutique",
-  "nom": "Boutique de Pistache",
-  "interieur": true
- },
- {
   "id": "boutique-bourg-corail",
   "nom": "Boutique de Bourg-Corail",
   "interieur": true
@@ -190,11 +185,6 @@
   "interieur": true
  },
  {
-  "id": "boutique-port",
-  "nom": "Boutique du Port",
-  "interieur": true
- },
- {
   "id": "boutique-port-banquise",
   "nom": "Boutique de Port-Banquise",
   "interieur": true
@@ -210,6 +200,11 @@
   "interieur": true
  },
  {
+  "id": "boutique-port",
+  "nom": "Boutique du Port",
+  "interieur": true
+ },
+ {
   "id": "boutique-ronceval",
   "nom": "Boutique de Ronceval",
   "interieur": true
@@ -222,6 +217,11 @@
  {
   "id": "boutique-voltaville",
   "nom": "Boutique de Voltaville",
+  "interieur": true
+ },
+ {
+  "id": "boutique",
+  "nom": "Boutique de Pistache",
   "interieur": true
  },
  {
@@ -440,8 +440,18 @@
   "interieur": false
  },
  {
-  "id": "ma-maison",
-  "nom": "Ma maison",
+  "id": "ma-maison-cave",
+  "nom": "Ma maison — la cave",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison-chambre",
+  "nom": "Ma maison — la chambre",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison-etage-2",
+  "nom": "Ma maison — le deuxième étage",
   "interieur": true
  },
  {
@@ -450,8 +460,23 @@
   "interieur": true
  },
  {
+  "id": "ma-maison-grenier",
+  "nom": "Ma maison — le grenier",
+  "interieur": true
+ },
+ {
   "id": "ma-maison-sous-sol",
   "nom": "Ma maison — le sous-sol",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison-veranda",
+  "nom": "Ma maison — la véranda",
+  "interieur": true
+ },
+ {
+  "id": "ma-maison",
+  "nom": "Ma maison",
   "interieur": true
  },
  {
@@ -510,11 +535,6 @@
   "interieur": true
  },
  {
-  "id": "maison-port",
-  "nom": "Maison du Marin",
-  "interieur": true
- },
- {
   "id": "maison-port-banquise",
   "nom": "Maison de Port-Banquise",
   "interieur": true
@@ -527,6 +547,11 @@
  {
   "id": "maison-port-rouille",
   "nom": "Maison de Port-Rouille",
+  "interieur": true
+ },
+ {
+  "id": "maison-port",
+  "nom": "Maison du Marin",
   "interieur": true
  },
  {

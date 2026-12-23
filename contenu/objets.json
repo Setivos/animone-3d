@@ -3552,6 +3552,366 @@
    "prix": 260,
    "description": "Un petit objet à poser sur une table, un comptoir ou une commode (ou par terre).",
    "seul3d": true
+  },
+  {
+   "id": "meuble-lit-cottage",
+   "nom": "Lit cottage",
+   "type": "meuble",
+   "prix": 1500,
+   "description": "Bois blanc, fleurs et petits cœurs. Fait partie de l'ensemble Cottage fleuri.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-table-cottage",
+   "nom": "Table cottage",
+   "type": "meuble",
+   "prix": 900,
+   "description": "Bois blanc, fleurs et petits cœurs. Fait partie de l'ensemble Cottage fleuri.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-chaise-cottage",
+   "nom": "Chaise cottage",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Bois blanc, fleurs et petits cœurs. Fait partie de l'ensemble Cottage fleuri.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-armoire-cottage",
+   "nom": "Armoire cottage",
+   "type": "meuble",
+   "prix": 1400,
+   "description": "Bois blanc, fleurs et petits cœurs. Fait partie de l'ensemble Cottage fleuri.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lampe-cottage",
+   "nom": "Lampe cottage",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Bois blanc, fleurs et petits cœurs. Fait partie de l'ensemble Cottage fleuri.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-tapis-cottage",
+   "nom": "Tapis cottage",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Bois blanc, fleurs et petits cœurs. Fait partie de l'ensemble Cottage fleuri.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lit-foret",
+   "nom": "Lit des bois",
+   "type": "meuble",
+   "prix": 1500,
+   "description": "Rondins, mousse et champignons. Fait partie de l'ensemble Cabane des bois.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-table-foret",
+   "nom": "Table des bois",
+   "type": "meuble",
+   "prix": 900,
+   "description": "Rondins, mousse et champignons. Fait partie de l'ensemble Cabane des bois.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-chaise-foret",
+   "nom": "Chaise des bois",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Rondins, mousse et champignons. Fait partie de l'ensemble Cabane des bois.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-armoire-foret",
+   "nom": "Armoire des bois",
+   "type": "meuble",
+   "prix": 1400,
+   "description": "Rondins, mousse et champignons. Fait partie de l'ensemble Cabane des bois.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lampe-foret",
+   "nom": "Lampe des bois",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Rondins, mousse et champignons. Fait partie de l'ensemble Cabane des bois.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-tapis-foret",
+   "nom": "Tapis des bois",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Rondins, mousse et champignons. Fait partie de l'ensemble Cabane des bois.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lit-mer",
+   "nom": "Lit de la mer",
+   "type": "meuble",
+   "prix": 1500,
+   "description": "Coquillages et rayures marines. Fait partie de l'ensemble Bord de mer.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-table-mer",
+   "nom": "Table de la mer",
+   "type": "meuble",
+   "prix": 900,
+   "description": "Coquillages et rayures marines. Fait partie de l'ensemble Bord de mer.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-chaise-mer",
+   "nom": "Chaise de la mer",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Coquillages et rayures marines. Fait partie de l'ensemble Bord de mer.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-armoire-mer",
+   "nom": "Armoire de la mer",
+   "type": "meuble",
+   "prix": 1400,
+   "description": "Coquillages et rayures marines. Fait partie de l'ensemble Bord de mer.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lampe-mer",
+   "nom": "Lampe de la mer",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Coquillages et rayures marines. Fait partie de l'ensemble Bord de mer.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-tapis-mer",
+   "nom": "Tapis de la mer",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Coquillages et rayures marines. Fait partie de l'ensemble Bord de mer.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lit-hiver",
+   "nom": "Lit d'hiver",
+   "type": "meuble",
+   "prix": 1500,
+   "description": "Laine, fourrure et flocons. Fait partie de l'ensemble Chalet d'hiver.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-table-hiver",
+   "nom": "Table d'hiver",
+   "type": "meuble",
+   "prix": 900,
+   "description": "Laine, fourrure et flocons. Fait partie de l'ensemble Chalet d'hiver.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-chaise-hiver",
+   "nom": "Chaise d'hiver",
+   "type": "meuble",
+   "prix": 600,
+   "description": "Laine, fourrure et flocons. Fait partie de l'ensemble Chalet d'hiver.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-armoire-hiver",
+   "nom": "Armoire d'hiver",
+   "type": "meuble",
+   "prix": 1400,
+   "description": "Laine, fourrure et flocons. Fait partie de l'ensemble Chalet d'hiver.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lampe-hiver",
+   "nom": "Lampe d'hiver",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Laine, fourrure et flocons. Fait partie de l'ensemble Chalet d'hiver.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-tapis-hiver",
+   "nom": "Tapis d'hiver",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Laine, fourrure et flocons. Fait partie de l'ensemble Chalet d'hiver.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-cloture",
+   "nom": "Clôture en bois",
+   "type": "meuble",
+   "prix": 80,
+   "description": "Pour ton jardin (Village des Joueurs). Elle se relie à ses voisines.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-cloture-blanche",
+   "nom": "Barrière blanche",
+   "type": "meuble",
+   "prix": 100,
+   "description": "Pour ton jardin (Village des Joueurs). Elle se relie à ses voisines.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-muret",
+   "nom": "Muret de pierres",
+   "type": "meuble",
+   "prix": 120,
+   "description": "Pour ton jardin (Village des Joueurs). Il se relie à ses voisins.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-haie-taillee",
+   "nom": "Haie fleurie",
+   "type": "meuble",
+   "prix": 110,
+   "description": "Pour ton jardin (Village des Joueurs). Elle se relie à ses voisines.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-chemin-pierre",
+   "nom": "Chemin de pierres",
+   "type": "meuble",
+   "prix": 50,
+   "description": "Pour ton jardin (Village des Joueurs). On marche dessus.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-chemin-bois",
+   "nom": "Chemin de planches",
+   "type": "meuble",
+   "prix": 50,
+   "description": "Pour ton jardin (Village des Joueurs). On marche dessus.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-chemin-gravier",
+   "nom": "Chemin de gravier",
+   "type": "meuble",
+   "prix": 40,
+   "description": "Pour ton jardin (Village des Joueurs). On marche dessus.",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-fontaine",
+   "nom": "Fontaine",
+   "type": "meuble",
+   "prix": 3000,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-banc-jardin",
+   "nom": "Banc de jardin",
+   "type": "meuble",
+   "prix": 700,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-lampion",
+   "nom": "Lampions",
+   "type": "meuble",
+   "prix": 450,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-arche-fleurie",
+   "nom": "Arche fleurie",
+   "type": "meuble",
+   "prix": 1600,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-balancoire",
+   "nom": "Balançoire",
+   "type": "meuble",
+   "prix": 1800,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-massif-fleuri",
+   "nom": "Massif de fleurs",
+   "type": "meuble",
+   "prix": 350,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-parasol",
+   "nom": "Table au parasol",
+   "type": "meuble",
+   "prix": 1200,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-mare",
+   "nom": "Petite mare",
+   "type": "meuble",
+   "prix": 1500,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
+  },
+  {
+   "id": "meuble-nichoir",
+   "nom": "Nichoir",
+   "type": "meuble",
+   "prix": 500,
+   "description": "Pour ton jardin (Village des Joueurs).",
+   "seul3d": true,
+   "marchand": "Fantine"
   }
  ]
 }

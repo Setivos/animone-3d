@@ -58,7 +58,7 @@ static void roueOuvrir(void) {
 static int emotesMaj(float dt) {
     if (!RG.on) {
         float x, y, r; gesteBoutonPos(&x, &y, &r);
-        if (!enPromenade()) return 0;
+        if (!enPromenade() || DEC.on) return 0;      /* (en décorant, ZL tourne le meuble : maison.h) */
         if (IN.geste || (TACTILE && touche(x - r * 1.2f, y - r * 1.2f, r * 2.4f, r * 2.4f))) { roueOuvrir(); return RG.on; }
         return 0;
     }
