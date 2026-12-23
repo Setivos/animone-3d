@@ -96,7 +96,8 @@ static void autotestArcade(void) {
         static const float T[AR_N] = {22, 24, 33, 45, 14}; if (ATH.i >= AR_N) { ATH.phase = 10; ATH.i = 0; return; }
         srand((unsigned)(1050 + ATH.i)); robotDebut(ATH.i, 0); robotJouer(ATH.i, ATH.i == AR_ETOILES ? .05f : .75f, T[ATH.i]); verifier(MG.etat == MJE_JEU && MG.score[0] > 0, MJ[MG.jeu].nom); ATH.phase = 8; AT.t = 0; return; }
     if (ATH.phase == 8) { snprintf(n, sizeof n, "105%c-%s", 'd' + ATH.i, AR_ID[ATH.i]); capture(n); ATH.phase = 9; return; }
-    if (ATH.phase == 9) { int avant = P.argent; robotJouer(ATH.i, ATH.i == AR_ETOILES ? .05f : .75f, 400); SDL_Log("[test] %s : %d points en %.0f s, médaille %d, %d tickets", AR_ID[ATH.i], MG.score[0], MG.t, MG.medaille, MG.tickets);
+    if (ATH.phase == 9) { for (int i = P.ndrap - 1; i >= 0; i--) if (!strncmp(P.drap[i], "jeux-jour:", 10)) { char v[DRAP_LONG]; snprintf(v, sizeof v, "%s", P.drap[i]); oterDrap(v); }   /* les tickets du jour, repartis de zéro */
+        int avant = P.argent; robotJouer(ATH.i, ATH.i == AR_ETOILES ? .05f : .75f, 400); SDL_Log("[test] %s : %d points en %.0f s, médaille %d, %d tickets", AR_ID[ATH.i], MG.score[0], MG.t, MG.medaille, MG.tickets);
         verifier(MG.etat == MJE_FIN && P.argent == avant + MG.pieces && MG.pieces > 0 && MG.record == (MG.score[0] > (ATH.i == AR_GELEES ? 140 : 0)), "la partie finit : des pièces, un record"); verifier(!MG.medaille || MG.tickets > 0 || cJSON_IsFalse(cJSON_GetObjectItem(arJ(), "tickets")), "une médaille donne des tickets");
         if (ATH.i == AR_PINCE) verifier(arPeluches() > 0, "les peluches attrapées restent dans la collection");
         ATH.i++; ATH.phase = ATH.i == 1 ? 12 : 7; AT.t = 0; return; }

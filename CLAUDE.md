@@ -357,6 +357,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `jeux3dTickets`), et cinq jeux (`AR_ID` : briques, labyrinthe, etoiles, gelees, pince ; état `AR`) ; un nouveau jeu s'ajoute dans `AR_ID` et les trois `switch` d'`arcadeDebut` / `Maj` / `Dessiner`. Affiches, bornes, néons et salles 13 x 10 :
   `tools/arcade3d.py` (appelé aussi par `convertir_cartes.py`) ; l'écran d'une borne = `textures/arcade-<jeu>.png` (`borneEcran`). Classement de la semaine « arcade-<jeu> » (`_concours_arcade`, serveur3d.py). Étape 105 : des robots jouent chaque jeu
   (`source/autotest_arcade.h` ; `ANIMONE3D_BANC=<n>` avec `ANIMONE3D_ETAPE=105` : n parties par niveau, pour régler les paliers), au doigt 105s à 105u.
+- Place des Jeux (steve, 2026-12-23, idées 1 à 6 des mini-jeux ; style cosy et chibi) : réglages `contenu/jeux3d.json` (se change directement ; atelier → Place des Jeux, `serveur/atelier3d/jeux3d.js` : un nouveau réglage
+  s'y décrit), carte `place-des-jeux`. `source/jeux3d.h` = le cadre commun (`JX` : accueil, jeu, pause, fin ; `JE` = les touches du jeu ; caméra `jxCamera` ; classement `fete-<jeu>`, `_concours_connus` de serveur3d.py),
+  un fichier par jeu : `jeux_course.h` (`CR`), `jeux_peche.h`, `jeux_cuisine.h` (`CUI`), `jeux_cache.h` (`KC`), `jeux_danse.h`, et `jeux_echoppe.h`. Un jeu = `<jeu>Debut`, `<jeu>Maj` (1 = fini), `<jeu>Dessiner3D`, `<jeu>Dessiner2D`.
+  Des tickets depuis un autre jeu : `jeux3dTickets(médaille, niveau, bit)` (objet `ticket-fete`). Habitants de rôle « fete-<jeu> » (`jeux3dParler`), arche de Bourg-Trèfle `jeux3dPlacer`.
+  Budget : `PERSO_PRES` (apparence.h) rapproche les personnages simples pendant un jeu, `jxAniDessiner` ceux des Animones. Modèles et carte : `tools/jeux3d.py`. Étape 104 et case 107 du tactile (`source/jeux3d_essai.h`, un robot joue ; `ANIMONE3D_JEUX`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

@@ -1,0 +1,156 @@
+{
+ "_aide": "Les jeux de la Place des Jeux (atelier → Place des Jeux ; lu par source/jeux3d.h). Les modèles sont dans decors3d.json (admin → Modèles 3D → Décors), la carte dans cartes/place-des-jeux.json.",
+ "actif": true,
+ "entree": {
+  "carte": "bourg-trefle",
+  "x": 7,
+  "y": 19,
+  "vers": "place-des-jeux"
+ },
+ "tickets": {
+  "objet": "ticket-fete",
+  "bronze": 1,
+  "argent": 2,
+  "or": 4,
+  "premier": 2,
+  "parJour": 40,
+  "facile": 100,
+  "normal": 150,
+  "expert": 200
+ },
+ "course": {
+  "nom": "Course d'Animone",
+  "aide": "Dirige ton Animone, saute les haies et les souches avec A, attrape les baies puis fonce avec Y !",
+  "carte": "place-des-jeux",
+  "tours": 3,
+  "vitesse": 7.2,
+  "rivaux": 3,
+  "force": [84, 93, 101],
+  "coureurs": ["trefflin", "pioupette", "mimouton", "zapinou", "lucioly", "goutelette", "vermisoie", "sablou", "boulonnet", "brumouille", "griffonnet", "tournesolar"],
+  "circuit": {"largeur": 4.2, "points": [[28.5, 31.4], [34, 30.8], [39, 29], [41.5, 24], [39, 19.5], [41, 14.5], [39.5, 8], [34, 4.8], [27, 6], [20, 4.4], [13, 6], [6.5, 5.5], [4.5, 11], [7, 16.5], [4.5, 22], [6.5, 28], [13.5, 31], [21, 31.6]], "obstacles": [["baie", 6, 0], ["haie", 11, -1], ["haie", 11, 1], ["baie", 15, 1], ["flaque", 18, -0.5], ["tapis", 23, 0.6], ["souche", 28, 0], ["baie", 31, -1], ["haie", 35, 0], ["haie", 35, -1], ["baie", 39, 1], ["flaque", 42, 0.6], ["tapis", 47, -0.6], ["souche", 52, 1], ["souche", 52, -1], ["baie", 55, 0], ["haie", 60, 0], ["haie", 60, 1], ["flaque", 65, -0.2], ["baie", 69, -1], ["tapis", 73, 0], ["souche", 78, 0.4], ["haie", 83, -0.8], ["haie", 83, 0.8], ["baie", 86, 0], ["flaque", 91, 0.7], ["baie", 95, -0.6]]},
+  "allures": {
+   "bipede": {"vitesse": 99, "depart": 130, "virage": 110, "saut": 100, "haie": 55, "souche": 35, "flaque": 70, "tapis": 150, "atout": "démarre vite et tourne bien"},
+   "quadrupede": {"vitesse": 104, "depart": 100, "virage": 95, "saut": 110, "haie": 50, "souche": 35, "flaque": 70, "tapis": 155, "atout": "le plus régulier, saute loin"},
+   "oiseau": {"vitesse": 97, "depart": 90, "virage": 120, "saut": 120, "haie": 100, "souche": 100, "flaque": 100, "tapis": 110, "atout": "vole au-dessus de tout, mais les tapis l'aident peu"},
+   "dragon": {"vitesse": 101, "depart": 80, "virage": 85, "saut": 170, "haie": 60, "souche": 45, "flaque": 80, "tapis": 135, "atout": "plane longtemps quand il saute"},
+   "griffon": {"vitesse": 102, "depart": 85, "virage": 90, "saut": 160, "haie": 60, "souche": 45, "flaque": 75, "tapis": 135, "atout": "court fort et plane un peu"},
+   "slime": {"vitesse": 96, "depart": 110, "virage": 100, "saut": 140, "haie": 80, "souche": 70, "flaque": 100, "tapis": 175, "atout": "rebondit : les obstacles le freinent à peine"},
+   "poisson": {"vitesse": 97, "depart": 100, "virage": 115, "saut": 100, "haie": 60, "souche": 50, "flaque": 150, "tapis": 125, "atout": "les flaques le font filer"},
+   "serpent": {"vitesse": 99, "depart": 115, "virage": 130, "saut": 70, "haie": 95, "souche": 40, "flaque": 95, "tapis": 140, "atout": "se glisse sous les haies"},
+   "insecte": {"vitesse": 98, "depart": 125, "virage": 125, "saut": 130, "haie": 70, "souche": 60, "flaque": 60, "tapis": 140, "atout": "vif dans les virages"},
+   "tentacules": {"vitesse": 96, "depart": 100, "virage": 120, "saut": 110, "haie": 65, "souche": 55, "flaque": 155, "tapis": 125, "atout": "adore les flaques"},
+   "fantome": {"vitesse": 96, "depart": 95, "virage": 110, "saut": 110, "haie": 100, "souche": 95, "flaque": 100, "tapis": 110, "atout": "traverse les obstacles"},
+   "roulant": {"vitesse": 109, "depart": 65, "virage": 65, "saut": 80, "haie": 35, "souche": 25, "flaque": 60, "tapis": 165, "atout": "le plus rapide en ligne droite"}
+  },
+  "paliers": [300, 600, 900],
+  "prix": ["ticket-fete:12", "ticket-fete:8", "ticket-fete:5"]
+ },
+ "peche": {
+  "nom": "Concours de pêche",
+  "aide": "Vise un poisson, lance avec A. Quand ça mord, appuie ! Puis tiens A pour ramener, et relâche quand la ligne devient rouge.",
+  "carte": "place-des-jeux",
+  "secondes": 90,
+  "place": [17.4, 17.5],
+  "mare": [13.2, 17, 3.6, 2.7],
+  "nombre": 6,
+  "poissons": [
+   {"animone": "goutelette", "min": 0.4, "max": 1.6, "part": 40, "force": 30},
+   {"animone": "bulloutre", "min": 0.8, "max": 2.4, "part": 25, "force": 40},
+   {"animone": "koinou", "min": 1.2, "max": 3.5, "part": 18, "force": 55},
+   {"animone": "koimaje", "min": 2.5, "max": 6, "part": 10, "force": 70},
+   {"animone": "raiemanta", "min": 4, "max": 9, "part": 5, "force": 85},
+   {"animone": "dauphinroi", "min": 8, "max": 15, "part": 2, "force": 100}
+  ],
+  "rivaux": [
+   {"nom": "Papy Gaston", "kilos": [5, 9, 14], "place": [13.2, 21.2], "tenue": "yeux:doux,cheveux:courts:e8e4dc,barbe:guidon:e8e4dc,haut:veste:6a8a5a,bas:pantalon-cargo:8a6a44,chaussures:randonnee:7a4a22,chapeau:explorateur:c9a86a"},
+   {"nom": "Lila", "kilos": [4, 8, 12], "place": [8.2, 17.5], "tenue": "yeux:petillants,cheveux:queue-haute:c96a4a,haut:cire-pluie:f2c53d,bas:pantalon:5a7aa8,chaussures:bottes-pluie:e5544b"},
+   {"nom": "Oscar", "kilos": [3, 7, 11], "place": [13.2, 12.6], "tenue": "yeux:malins,cheveux:courts:3a2a20,haut:chemise-fleurie:5ab0d8,bas:short-plage:f47a62,chaussures:tongs:f2c53d,chapeau:chapeau-soleil:f0d9a0"}
+  ],
+  "paliers": [300, 700, 1200],
+  "prix": ["ticket-fete:12", "ticket-fete:8", "ticket-fete:5"]
+ },
+ "cuisine": {
+  "nom": "Cuisine rapide",
+  "aide": "Prépare chaque commande dans l'assiette, cuis-la si on voit la marmite, puis sers avec Y avant que le client s'impatiente !",
+  "carte": "place-des-jeux",
+  "secondes": 90,
+  "place": [33.5, 13.1],
+  "clients": 3,
+  "patience": [34, 27, 21],
+  "attente": 4,
+  "cuisson": 2.2,
+  "ingredients": [
+   {"id": "pain", "nom": "Pain", "modele": "miam-pain"},
+   {"id": "tomate", "nom": "Tomate", "modele": "miam-tomate"},
+   {"id": "salade", "nom": "Salade", "modele": "miam-salade"},
+   {"id": "fromage", "nom": "Fromage", "modele": "miam-fromage"},
+   {"id": "champignon", "nom": "Champignon", "modele": "miam-champignon"},
+   {"id": "oeuf", "nom": "Œuf", "modele": "miam-oeuf"},
+   {"id": "fraise", "nom": "Fraise", "modele": "miam-fraise"}
+  ],
+  "recettes": [
+   {"nom": "Tartine à la tomate", "dans": ["pain", "tomate"], "points": 40},
+   {"nom": "Salade du jardin", "dans": ["salade", "tomate"], "points": 40},
+   {"nom": "Croque doré", "dans": ["pain", "fromage"], "cuit": true, "points": 60},
+   {"nom": "Sandwich câlin", "dans": ["pain", "salade", "fromage"], "points": 60},
+   {"nom": "Omelette des bois", "dans": ["oeuf", "champignon"], "cuit": true, "points": 65},
+   {"nom": "Pizza Trèfle", "dans": ["pain", "tomate", "fromage", "champignon"], "cuit": true, "points": 100},
+   {"nom": "Pain perdu aux fraises", "dans": ["pain", "oeuf", "fraise"], "cuit": true, "points": 85},
+   {"nom": "Gros burger", "dans": ["pain", "salade", "tomate", "oeuf", "pain"], "points": 110}
+  ],
+  "gourmands": ["yeux:petillants,cheveux:queue-haute:7a4a22,haut:blouson-aventure:f2a65a,bas:pantalon:5a7aa8", "yeux:grands-cils,cheveux:chignon:f1c75a,haut:kimono:ff9fb8,bas:jupe-plissee:b04a7a", "yeux:malins,cheveux:courts:2a2430,haut:veste:7fbf8a,bas:pantalon-cargo:8a6a44,chapeau:casquette:e5544b", "yeux:doux,cheveux:milongs:e8e4dc,barbe:guidon:e8e4dc,haut:veste:b89ae0,bas:pantalon:6b5a80", "yeux:petillants,cheveux:milongs:c96a4a,haut:chemise-fleurie:8fd0a8,bas:short-plage:5a7aa8,chapeau:chapeau-soleil:f0d9a0"],
+  "paliers": [250, 550, 900],
+  "prix": ["ticket-fete:12", "ticket-fete:8", "ticket-fete:5"]
+ },
+ "cache": {
+  "nom": "Cache-cache",
+  "aide": "Des Animones se cachent dans le village. Suis le thermomètre, appelle-les avec Y, et touche-les avec A !",
+  "secondes": 150,
+  "cartes": ["bourg-trefle", "village-des-neiges", "dunebourg", "port-bleu", "hautebrume"],
+  "nombre": [4, 5, 7],
+  "appel": 8,
+  "loin": 11,
+  "animones": ["trefflin", "pioupette", "mimouton", "lucioly", "zapinou", "braisou", "bulloutre", "champichou", "galetou"],
+  "points": 100,
+  "bonus": 3,
+  "paliers": [250, 450, 700],
+  "prix": ["ticket-fete:12", "ticket-fete:8", "ticket-fete:5"]
+ },
+ "danse": {
+  "nom": "Le grand bal",
+  "aide": "Appuie sur la bonne flèche quand elle arrive dans le cercle. Ton Animone danse avec toi !",
+  "carte": "place-des-jeux",
+  "place": [23, 10.4],
+  "musiques": [
+   {"nom": "La valse du village", "morceau": "village", "mesures": 10},
+   {"nom": "En route !", "morceau": "route", "mesures": 12},
+   {"nom": "Soir de victoire", "morceau": "victoire", "mesures": 13},
+   {"nom": "Brise de l'archipel", "morceau": "archipel", "mesures": 11}
+  ],
+  "gestes": {"gauche": "saluer", "droite": "coeur", "haut": "joie", "bas": "applaudir"},
+  "animations": {"gauche": "statut-danse", "droite": "statut-charme", "haut": "saut-de-joie", "bas": "statut-gonfle"},
+  "paliers": [400, 650, 850],
+  "prix": ["ticket-fete:12", "ticket-fete:8", "ticket-fete:5"]
+ },
+ "echoppe": {
+  "nom": "Échoppe aux tickets",
+  "lots": [
+   {"objet": "meuble-lampion-geant", "prix": 12},
+   {"objet": "meuble-peluche-fete", "prix": 25},
+   {"objet": "meuble-borne-fete", "prix": 30},
+   {"objet": "meuble-barbe-a-papa", "prix": 35},
+   {"objet": "meuble-trophee-fete", "prix": 60, "si": "jeux:tout-or"},
+   {"tenue": "couronne-fete", "prix": 10},
+   {"tenue": "rosette-fete", "prix": 14},
+   {"tenue": "toque-chef", "prix": 18},
+   {"tenue": "tablier-chef", "prix": 24},
+   {"tenue": "sweat-fete", "prix": 28},
+   {"objet": "graine-pasteque", "nombre": 2, "prix": 4},
+   {"objet": "graine-chou-givre", "nombre": 2, "prix": 4},
+   {"objet": "graine-calin", "nombre": 3, "prix": 3},
+   {"objet": "graine-citrouille", "nombre": 2, "prix": 4},
+   {"objet": "graine-piment", "nombre": 3, "prix": 3},
+   {"objet": "super-bulle", "nombre": 2, "prix": 5}
+  ]
+ }
+}

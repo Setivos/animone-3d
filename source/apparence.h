@@ -353,6 +353,7 @@ static void persoMesh(const Look *l, Mesh *me) {
     glBufferData(GL_ARRAY_BUFFER, sizeof(float) * VFOS * o.n, o.v, GL_STATIC_DRAW); free(o.v);
 }
 #define PERSO_LOIN 7.f
+static float PERSO_PRES = PERSO_LOIN;      /* moins loin quand il y a du monde à l'image (les jeux de jeux3d.h) */
 static void persoConstruire(const Look *l, PersoM *pm) {
     apCharger(); memset(pm, 0, sizeof *pm); pm->e = lookEchelle(l);
     AP_NBOUCHE = AP_NOEIL = 0; persoMesh(l, &pm->c);
@@ -463,7 +464,7 @@ static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, fl
     persoVivre(m, dt, neuf);
     M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e)));
     if (DESSIN_AUTOUR_ON) base = m4mul(DESSIN_AUTOUR, base);
-    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z; m->pres = !m->loin.vbo || dx * dx + dy * dy + dz * dz <= PERSO_LOIN * PERSO_LOIN;
+    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z; m->pres = !m->loin.vbo || dx * dx + dy * dy + dz * dz <= PERSO_PRES * PERSO_PRES;
     float os[OSP_N * 12]; persoPose(m, tTemps, os);
     dessinerOs(m->pres ? &m->c : &m->loin, base, os, OSP_N, 1, 1, 1, 1);
     for (int s = 0; s < 2; s++) m->main[s] = m4point(base, m4point(persoOsM4(os, OSP_AVBRAS + s), v3(s ? -.215f : .215f, .4f, .01f)));
