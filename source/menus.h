@@ -551,7 +551,7 @@ static void menusDessiner(void) {
             "L'herbe, les fleurs et les arbres ondulent au vent et s'écartent quand on passe. Immobiles : un peu plus léger pour la console.",
             "Touffes d'herbe, reflets du décor dans l'eau, traces, animaux. Automatique : tout, puis moins si le jeu ralentit. Légers : le plus rapide.",
             "Normal : le lointain s'estompe doucement. Léger : on voit plus loin. Proche : le plus fluide, le lointain n'est pas dessiné. Aucun : pas de brouillard.",
-            "Dans le Duel d'Animones, l'Animone sort de sa carte et montre son attaque. Cartes posées : seulement quand on joue une carte. Aucune : le duel tout en images, plus rapide.", "Le volume des oiseaux, du vent, de la pluie, des vagues… (0 : coupés).", ""};
+            "Dans le Duel d'Animones, l'Animone sort de sa carte et montre son attaque. Cartes posées : seulement quand on joue une carte. Aucune : le duel tout en images, plus rapide.", "Le volume des oiseaux, du vent, de la pluie et des vagues (0 : coupés).", ""};
         pageObjet("ui:options", OPT_NOMS[MN.sel], val[MN.sel] && val[MN.sel][0] ? val[MN.sel] : "Réglage", AIDE[MN.sel]);
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, guideBas() - 52 * ECH, dw - 20 * ECH, 17 * ECH, C4(0x8a5a2b, 1)); }
