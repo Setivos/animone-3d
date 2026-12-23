@@ -1,7 +1,8 @@
 /* saisons3d.h — le décor selon la saison (idée choisie par steve, 2026-12-22, « style cosy chibi ») : neige épaisse sur les toits et les
    arbres, sol enneigé, feuilles mortes, fleurs de printemps, guirlandes et lampions, sapins décorés.
    - contenu/saisons3d.json : « saisons », dans l'ordre (la première prime) : nom, dates « MM-JJ », etat (auto / ouverte / fermee), regions,
-     ambiances, et ses morceaux : sol, neige, feuillage, parterre, guirlandes, particules, decors. Chaque morceau vient de la première saison
+     ambiances, et ses morceaux : sol, neige, feuillage, parterre, guirlandes, facades (devant et sur les bâtiments), particules, feux
+     (d'artifice, la nuit), decors. « paques » : [-10, 1] = ses jours autour du dimanche de Pâques, à la place de du / au. Chaque morceau vient de la première saison
      ouverte qui le donne : pendant l'hiver, Noël n'ajoute que ses guirlandes. Réglé dans l'atelier → Décor de saison (saisons.js).
    - rien n'est redessiné : quand une carte est lue, on reprend les triangles déjà faits (la neige va sur ce qui regarde vers le haut, le vert
      change de couleur). Un décor ou un bâtiment changé dans l'admin est donc habillé aussi. Le même calcul est dans carte3d.js (atelier).
@@ -17,9 +18,10 @@ static int SAISON_OPT = 1;            /* Options : « Décor de saison » */
 typedef struct { V3 c; float force, chemins; char tex[40]; } SolSaison;
 static struct {
     cJSON *j; int lu, gen; char force[64];
-    cJSON *sol, *neige, *feuillage, *parterre, *guir, *part;      /* les morceaux de cette carte (dans j), NULL : pas de changement */
+    cJSON *sol, *neige, *feuillage, *parterre, *guir, *part, *fac, *feux;      /* les morceaux de cette carte (dans j), NULL : pas de changement */
     SolSaison s; V3 nc; float ntoit, narbre, nep; float ntex;     /* le sol ; la neige : couleur, sur les toits, sur le reste, épaisseur, texture */
     Mesh lum[2], vole; Constr cl[2];                              /* les ampoules (deux groupes qui clignotent), ce qui tombe du ciel */
+    Mesh gerbe;                                                   /* un feu d'artifice ouvert (saisonFeux) */
     V3 lamp[64]; int nlamp; int grp;            /* grp : la façade en cours (ses lumières partent avec elle) */
 } SD;
 
@@ -32,11 +34,13 @@ static int saisonDateOuverte(cJSON *s) {
     const char *f = saisonForcee(), *et = jstr(s, "etat", "auto"); if (f[0]) return dansListe(f, jstr(s, "id", "?"));
     if (!strcmp(et, "fermee")) return 0;
     if (!strcmp(et, "ouverte")) return 1;
+    cJSON *pq = cJSON_GetObjectItem(s, "paques");
+    if (cJSON_GetArraySize(pq) == 2) { int m, j, a = anneeJeu(); dateJeu(&m, &j, NULL); int d = jourAnnee(a, m, j) - paquesJour(a); return d >= cJSON_GetArrayItem(pq, 0)->valueint && d <= cJSON_GetArrayItem(pq, 1)->valueint; }
     char p[24]; snprintf(p, sizeof p, "%.5s..%.5s", jstr(s, "du", ""), jstr(s, "au", "")); return dateDans(p);
 }
 static void saisonsLire(void) {
     if (SD.lu && SD.gen == contenuGen) return;
-    SD.sol = SD.neige = SD.feuillage = SD.parterre = SD.guir = SD.part = NULL;
+    SD.sol = SD.neige = SD.feuillage = SD.parterre = SD.guir = SD.part = SD.fac = SD.feux = NULL;
     cJSON_Delete(SD.j); SD.j = lireJSON("saisons3d.json"); SD.lu = 1; SD.gen = contenuGen;
 }
 static int saisonIdOuverte(const char *id) {
@@ -69,7 +73,7 @@ static void saisonPoser(cJSON *carte, cJSON *d) {
 /* au début de la lecture d'une carte (ses réglages sont lus, pas encore son sol) : ce que la saison y change */
 static void saisonCarte(cJSON *carte) {
     saisonsLire();
-    SD.sol = SD.neige = SD.feuillage = SD.parterre = SD.guir = SD.part = NULL; memset(&SD.s, 0, sizeof SD.s); SD.nlamp = 0; SD.ntoit = SD.narbre = 0;
+    SD.sol = SD.neige = SD.feuillage = SD.parterre = SD.guir = SD.part = SD.fac = SD.feux = NULL; memset(&SD.s, 0, sizeof SD.s); SD.nlamp = 0; SD.ntoit = SD.narbre = 0;
     for (int k = 0; k < 2; k++) { liberer(&SD.lum[k]); free(SD.cl[k].v); memset(&SD.cl[k], 0, sizeof SD.cl[k]); }
     liberer(&SD.vole);
     int dort = !SAISON_OPT || (AUTOTEST && !SD.force[0]);
@@ -79,8 +83,8 @@ static void saisonCarte(cJSON *carte) {
     if (dort || C.interieur || !strcmp(choix, "non")) return;
     cJSON *s; cJSON_ArrayForEach(s, cJSON_GetObjectItem(SD.j, "saisons")) {
         if (!saisonIci(s, choix)) continue;
-        cJSON **M[6] = {&SD.sol, &SD.neige, &SD.feuillage, &SD.parterre, &SD.guir, &SD.part}; static const char *N[6] = {"sol", "neige", "feuillage", "parterre", "guirlandes", "particules"};
-        for (int k = 0; k < 6; k++) if (!*M[k]) { cJSON *m = cJSON_GetObjectItem(s, N[k]); if (cJSON_IsObject(m)) *M[k] = m; }
+        cJSON **M[8] = {&SD.sol, &SD.neige, &SD.feuillage, &SD.parterre, &SD.guir, &SD.part, &SD.fac, &SD.feux}; static const char *N[8] = {"sol", "neige", "feuillage", "parterre", "guirlandes", "particules", "facades", "feux"};
+        for (int k = 0; k < 8; k++) if (!*M[k]) { cJSON *m = cJSON_GetObjectItem(s, N[k]); if (cJSON_IsObject(m)) *M[k] = m; }
         cJSON *d; cJSON_ArrayForEach(d, cJSON_GetObjectItem(s, "decors")) if (!strcmp(jstr(d, "carte", ""), C.id)) saisonPoser(carte, d);
     }
     if (SD.sol) { SD.s.c = couleurHex(jstr(SD.sol, "couleur", "#ffffff")); SD.s.force = clampf((float)jnum(SD.sol, "force", 0), 0, 1); SD.s.chemins = clampf((float)jnum(SD.sol, "chemins", 0), 0, 1);
@@ -179,6 +183,22 @@ static void sdAccrocher(Constr *c, Constr *g, V3 p, V3 dir, int i, const char *f
     V3 col = saisonTeinte(SD.guir, "couleurs", fmodf(i * .618f + .1f, 1), couleurHex("#ffd27a"));
     if (!strcmp(forme, "fanions")) {
         V3 u = vmul(dir, .1f), b = vadd(p, v3(0, -.21f, 0)); cTri(c, vsub(p, u), b, vadd(p, u), col, .1f); cTri(c, vadd(p, u), b, vsub(p, u), col, .1f);
+    } else if (!strcmp(forme, "citrouilles") && i % 3 == 1) {      /* une chauve-souris toute ronde */
+        V3 n = couleurHex("#6a5390"), u = vmul(dir, .17f), m = vadd(p, v3(0, -.1f, 0)), h = v3(0, .07f, 0), av = vmul(v3(-dir.z, 0, dir.x), .02f);
+        for (int s = -1; s <= 1; s += 2) { V3 b = vadd(vadd(m, vmul(u, (float)s)), h), q = vadd(vadd(m, vmul(u, s * .6f)), v3(0, -.05f, 0)); cTri(c, m, b, q, n, .1f); cTri(c, m, q, b, n, .1f);
+            cTri(c, vadd(m, vmul(u, s * .32f)), vadd(vadd(m, vmul(u, s * .22f)), v3(0, .1f, 0)), vadd(m, vmul(u, s * .05f)), n, .1f); cSphere(c, transfo(vadd(vadd(m, vmul(u, s * .13f)), vmul(av, 2.6f)), v3(0, 0, 0), v3(.012f, .016f, .012f)), couleurHex("#ffe27a"), .4f, 4, 2); }
+        cSphere(c, transfo(m, v3(0, 0, 0), v3(.055f, .055f, .05f)), n, .1f, 7, 4);
+    } else if (!strcmp(forme, "citrouilles")) {
+        V3 o = vadd(p, v3(0, -.13f, 0)); cSphere(g ? g : c, transfo(o, v3(0, 0, 0), v3(.095f, .075f, .095f)), col, .75f, 7, 4);
+        cTronc(c, transfo(vadd(o, v3(0, .09f, 0)), v3(0, 0, 0), v3(1, .05f, 1)), .02f, .012f, couleurHex("#5f8a3a"), 0, 4);
+    } else if (!strcmp(forme, "oeufs")) {                     /* un œuf peint et sa bande blanche */
+        V3 o = vadd(p, v3(0, -.13f, 0)); cSphere(c, transfo(o, v3(0, 0, 0), v3(.075f, .1f, .075f)), col, .12f, 7, 5);
+        cTronc(c, transfo(o, v3(0, 0, 0), v3(1, .022f, 1)), .0775f, .0775f, couleurHex(i & 1 ? "#ffffff" : "#fff6d0"), .12f, 7);
+    } else if (!strcmp(forme, "etoiles")) {                   /* une étoile ronde, des deux côtés */
+        V3 o = vadd(p, v3(0, -.12f, 0)), z = vmul(v3(-dir.z, 0, dir.x), .03f); Constr *q = g ? g : c;
+        for (int k = 0; k < 10; k++) { float a = k * PI / 5, b = (k + 1) * PI / 5, ra = k & 1 ? .055f : .105f, rb = k & 1 ? .105f : .055f;
+            V3 A = vadd(o, vadd(vmul(dir, sinf(a) * ra), v3(0, cosf(a) * ra, 0))), B = vadd(o, vadd(vmul(dir, sinf(b) * rb), v3(0, cosf(b) * rb, 0)));
+            cTri(q, vadd(o, z), A, B, col, .8f); cTri(q, vadd(o, z), B, A, col, .8f); }
     } else if (!strcmp(forme, "lampions")) {
         cSphere(g ? g : c, transfo(vadd(p, v3(0, -.15f, 0)), v3(0, 0, 0), v3(.11f, .12f, .11f)), col, 1, 7, 4);
         for (int s = 0; s < 2; s++) cTronc(c, transfo(vadd(p, v3(0, s ? -.265f : -.035f, 0)), v3(0, 0, 0), v3(1, .03f, 1)), .055f, .055f, couleurHex("#5a3a2a"), 0, 5);
@@ -186,13 +206,13 @@ static void sdAccrocher(Constr *c, Constr *g, V3 p, V3 dir, int i, const char *f
 }
 /* ce qu'une guirlande éclaire le soir (eclairage.h) : une lumière douce par fil ou par sapin ; les ampoules, elles, brillent aussi le jour */
 static void sdLumiere(V3 p, float r, float f, int grp) {
-    if (NLUM >= MAX_LUM || !strcmp(jstr(SD.guir, "forme", ""), "fanions")) return;
+    const char *fo = jstr(SD.guir, "forme", ""); if (NLUM >= MAX_LUM || !strcmp(fo, "fanions") || !strcmp(fo, "oeufs")) return;
     LUMI[NLUM++] = (Lumiere){p, vlerp(saisonTeinte(SD.guir, "couleurs", hachef((int)(p.x * 3), (int)(p.z * 3), 145), couleurHex("#ffd27a")), couleurHex("#ffd9a0"), .6f), r, f, .1f, 0, 0, 0, grp, 1};
 }
 /* un fil de a à b qui pend en festons */
 static void sdFil(Constr *c, V3 a, V3 b, int clign, float creux) {
     const char *forme = jstr(SD.guir, "forme", "ampoules"); V3 dir = vsub(b, a); float L = vlen(dir); if (L < .3f) return;
-    dir = vmul(dir, 1 / L); float pas = !strcmp(forme, "lampions") ? .55f : !strcmp(forme, "fanions") ? .23f : .21f;
+    dir = vmul(dir, 1 / L); float pas = !strcmp(forme, "lampions") ? .55f : !strcmp(forme, "fanions") ? .23f : !strcmp(forme, "citrouilles") ? .36f : !strcmp(forme, "oeufs") || !strcmp(forme, "etoiles") ? .3f : .21f;
     int nf = (int)(L / 1.1f + .5f); if (nf < 1 || creux > .15f) nf = 1;
     int n = (int)(L / pas + .5f); if (n < 1) n = 1; V3 av = a, fil = couleurHex("#4a3a36");
     for (int i = 0; i <= n; i++) {
@@ -265,11 +285,40 @@ static void saisonDecor(Constr *c, int n0, const char *t, V3 p, int x, int y, in
         if (SD.nlamp < 64) SD.lamp[SD.nlamp++] = vadd(p, v3(0, 1.36f, 0));
     }
 }
+/* la hauteur du dessus de ce qui a été construit de n0 à n1, au point (x, z), sous « max » ; « rien » s'il n'y a rien */
+static float sdHaut(Constr *c, int n0, int n1, float x, float z, float max, float rien) {
+    float r = rien;
+    for (int i = n0; i + 2 < n1; i += 3) { if (sdV(c, i)[4] < .3f) continue;
+        V3 a = sdP(c, i), b = sdP(c, i + 1), d = sdP(c, i + 2); float s1 = (b.x - a.x) * (z - a.z) - (b.z - a.z) * (x - a.x), s2 = (d.x - b.x) * (z - b.z) - (d.z - b.z) * (x - b.x), s3 = (a.x - d.x) * (z - d.z) - (a.z - d.z) * (x - d.x), s = s1 + s2 + s3;
+        if (fabsf(s) < 1e-7f || !((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0))) continue;
+        float y = (s2 * a.y + s3 * b.y + s1 * d.y) / s; if (y < max && y > r) r = y; }
+    return r;
+}
+/* « facades » : de petits décors de chaque côté de la porte, et un sur le faîte du toit (les modèles de decors3d.json, en petit) */
+#define FAC_X .92f
+#define FAC_Z 1.6f
+static void sdFacade(Constr *c, int n0, int n1, V3 p, int x, int y) {
+    cJSON *l = cJSON_GetObjectItem(SD.fac, "devant"); int n = cJSON_GetArraySize(l); float t = clampf((float)jnum(SD.fac, "taille", .7), .2f, 1.5f), part = (float)jnum(SD.fac, "part", 1); M4 b = MB;
+    for (int k = 0; k < 3; k++) {
+        const char *nom; V3 q, o;
+        if (k < 2) { if (!n || hachef(x + k, y, 211) >= part) continue; nom = cJSON_GetStringValue(cJSON_GetArrayItem(l, (hache(x, y, 212) + k) % n));
+            q = v3(k ? FAC_X : -FAC_X, 0, FAC_Z); o = m4point(b, q); o.y = sdHaut(c, n0, n1, o.x, o.z, p.y + .35f, p.y); }
+        else { nom = jstr(SD.fac, "toit", ""); if (!nom[0] || hachef(x, y, 213) >= (float)jnum(SD.fac, "partToit", 0)) continue;
+            float sx = hache(x, y, 214) & 1 ? .62f : -.62f, h = -99; o = p; q = v3(sx, 0, 0);
+            for (float z = -1.1f; z < 1.15f; z += .1f) { V3 e = m4point(b, v3(sx, 0, z)); float g = sdHaut(c, n0, n1, e.x, e.z, 99, -99); if (g > h + .01f) { h = g; o = v3(e.x, g - .05f, e.z); q.z = z; } }
+            if (h < p.y + 1) continue; }
+        cJSON *d = nom ? decorJSON(nom) : NULL; if (!d) continue;
+        V3 r = m4point(b, v3(q.x, 0, q.z)); MB = m4mul(m4trans(v3(o.x - r.x, o.y - r.y, o.z - r.z)), m4mul(b, m4mul(m4trans(v3(q.x, 0, q.z)), m4echelle(v3(t, t, t)))));
+        lumDebut(nom, o, 0, SD.grp); meubleFormes(c, d); lumFin();
+    }
+    MB = b;
+}
 static void saisonBatiment(Constr *c, int n0, const char *type, int x, int y, int apart) {      /* apart : une façade du village (un maillage à elle) ; son numéro + 1 */
     int n1 = c->n; if (n1 <= n0) return;
     SD.grp = apart;
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (SD.guir && cJSON_IsTrue(cJSON_GetObjectItem(SD.guir, "toits")) && strcmp(type, "bateau")) sdGuirlandeToit(c, n0, n1, type, p, !apart);
+    if (SD.fac && strcmp(type, "bateau")) sdFacade(c, n0, n1, p, x, y);
     if (SD.ntoit > 0) { Constr t = {0};                    /* le bâtiment sans ses guirlandes : elles restent sans neige */
         if (c->n > n1) { t.n = c->n - n1; t.v = (float *)malloc(sizeof(float) * VF * t.n); memcpy(t.v, sdV(c, n1), sizeof(float) * VF * t.n); c->n = n1; }
         sdToit(c, n0, p);
@@ -307,10 +356,36 @@ static void saisonTerrain(Constr *c) {
             if (k >= 0) sdFil(c, SD.lamp[a], SD.lamp[k], 1, .3f); }
     for (int k = 0; k < 2; k++) if (SD.cl[k].n) SD.lum[k] = envoyer(&SD.cl[k]);
 }
+/* « feux » : des feux d'artifice, la nuit (« jour » : aussi le jour), derrière le héros, au-dessus des toits ; chacun monte, s'ouvre en
+   boule, retombe et colore un peu le sol */
+static void saisonFeux(void) {
+    if (!SD.feux || C.interieur || (C.meteo[0] && strcmp(C.meteo, "neige"))) return;
+    if (nuitFacteur() < .4f && !cJSON_IsTrue(cJSON_GetObjectItem(SD.feux, "jour"))) return;
+    if (!SD.gerbe.n) { Constr c = {0};                       /* deux boules de petites perles, chacune avec sa traîne */
+        for (int i = 0; i < 66; i++) { float u = 1 - 2 * (i % 44 + .5f) / 44, r = sqrtf(1 - u * u), a = i * 2.39996f, R = i < 44 ? 1 : .55f; V3 d = v3(cosf(a) * r, u, sinf(a) * r), e = vmul(d, R), w = vmul(vnorm(vcross(d, v3(.3f, 1, .2f))), .022f), f = vmul(d, R * .72f);
+            cSphere(&c, transfo(e, v3(0, 0, 0), v3(.045f, .045f, .045f)), i < 44 ? v3(1, 1, 1) : v3(1, .96f, .8f), 1, 5, 3); cTri(&c, vsub(e, w), vadd(e, w), f, v3(.8f, .8f, .8f), 1); cTri(&c, vadd(e, w), vsub(e, w), f, v3(.8f, .8f, .8f), 1); }
+        SD.gerbe = envoyer(&c); }
+    int n = (int)clampf((float)jnum(SD.feux, "nombre", 3), 1, 8); float t = clampf((float)jnum(SD.feux, "taille", 1), .3f, 2.5f);
+    V3 f = vsub(v3(ANH.x, hauteurSol(ANH.x, ANH.z) + 1, ANH.z), CAM); float loin = clampf(vlen(f), 2, 16); f = vnorm(f);      /* ANH : le héros (anime3d.h) */
+    V3 co = vnorm(vcross(f, v3(0, 1, 0))), ha = vcross(co, f); float larg = .4663f * ECR_L / ECR_H;      /* .4663 = tan(25°), la moitié du champ de la caméra */
+    glEnable(GL_BLEND); glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); glDepthMask(GL_FALSE); glUseProgram(P3); glUniform1f(U3.brut, 1);      /* brut : ni brume ni nuit sur les étincelles */
+    for (int i = 0; i < n; i++) {
+        float T = TEMPS / 3.1f + i * (1.f / n + .13f), u = T - floorf(T); int k = (int)floorf(T); if (hachef(i, k, 221) < .15f) continue;
+        float D = loin + 3 + 2 * hachef(i, k, 222);                        /* un point du haut de l'image, derrière le héros : toujours visible */
+        V3 o = vadd(CAM, vmul(vadd(f, vadd(vmul(co, larg * 1.6f * (hachef(i, k, 223) - .5f)), vmul(ha, .4663f * (.58f + .24f * hachef(i, k, 224))))), D));
+        V3 q = saisonTeinte(SD.feux, "couleurs", hachef(i, k, 225), v3(1, .85f, .4f)); float s, a = 1;
+        if (u < .22f) { float m = u / .22f; o.y -= .25f * D * (1 - m) * (1 - m); s = .01f * D; a = .4f + .6f * m; }                 /* elle monte */
+        else { float m = (u - .22f) / .78f; s = (1 - (1 - m) * (1 - m) * (1 - m)) * .14f * D * t; o.y -= m * m * .05f * D; a = clampf((1 - m) * 1.9f, 0, 1);
+            if (OPT_LUMIERES) lumPosee((Lumiere){vadd(v3(ANH.x, hauteurSol(ANH.x, ANH.z) + 1, ANH.z), vmul(co, (hachef(i, k, 223) - .5f) * 8)), q, 7, .2f * a * clampf(m * 8, 0, 1), -1, 0, 0, 0, 0, 1}); }
+        dessiner(&SD.gerbe, m4mul(m4trans(o), m4mul(m4rotY(k * 1.3f), m4echelle(v3(s, s, s)))), q.x, q.y, q.z, a);
+    }
+    glUniform1f(U3.brut, 0); glDepthMask(GL_TRUE); glDisable(GL_BLEND);
+}
 /* les ampoules, à chaque image : deux groupes qui respirent à tour de rôle */
 static void saisonDessiner(void) {
-    if (!SD.guir || C.interieur) return;
+    if (C.interieur) return;
     int note = ECL.note; ECL.note = 0;                     /* pas d'ombre pour les ampoules */
+    saisonFeux(); if (!SD.guir) { ECL.note = note; return; }
     int fixe = cJSON_IsFalse(cJSON_GetObjectItem(SD.guir, "clignote"));
     for (int k = 0; k < 2; k++) { float f = fixe ? 1 : .8f + .2f * sinf(TEMPS * 2.2f + k * PI); dessiner(&SD.lum[k], m4id(), f, f, f, 1); }
     ECL.note = note;

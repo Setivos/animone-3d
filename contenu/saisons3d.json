@@ -1,6 +1,246 @@
 {
- "_aide": "Le décor selon la saison (atelier → Décor de saison ; source/saisons3d.h). L'ordre compte : chaque morceau (sol, neige, feuillage, parterre, guirlandes, particules) vient de la première saison ouverte qui le donne, donc une fête placée avant l'hiver garde la neige de l'hiver. du / au : MM-JJ ; etat : auto (ses dates), ouverte, fermee ; regions et ambiances : les cartes habillées (vide : toutes). Textures : contenu/textures/ (Modèles 3D → Textures).",
+ "_aide": "Le décor selon la saison (atelier → Décor de saison ; source/saisons3d.h). L'ordre compte : chaque morceau (sol, neige, feuillage, parterre, guirlandes, facades, particules, feux) vient de la première saison ouverte qui le donne, donc une fête placée avant l'hiver garde la neige de l'hiver. du / au : MM-JJ ; paques : [-10, 1] = de 10 jours avant Pâques au lundi (remplace du / au, Pâques change de jour chaque année) ; etat : auto (ses dates), ouverte, fermee ; regions et ambiances : les cartes habillées (vide : toutes). Textures : contenu/textures/ (Modèles 3D → Textures).",
  "saisons": [
+  {
+   "id": "nouvel-an",
+   "nom": "Nouvel An",
+   "du": "12-30",
+   "au": "01-02",
+   "etat": "auto",
+   "regions": [],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer",
+    "neige",
+    "mer"
+   ],
+   "guirlandes": {
+    "forme": "etoiles",
+    "couleurs": [
+     "#ffd84a",
+     "#fff3c4",
+     "#8fa4ff",
+     "#ff9fc0"
+    ],
+    "toits": true,
+    "sapins": 0.3,
+    "couronnes": true,
+    "fils": true,
+    "clignote": true
+   },
+   "facades": {
+    "devant": [
+     "ballons-de-fete",
+     "fusees-de-fete"
+    ],
+    "taille": 0.62,
+    "part": 0.9,
+    "toit": "",
+    "partToit": 0
+   },
+   "particules": {
+    "sorte": "feuilles",
+    "couleurs": [
+     "#ffd84a",
+     "#ff8fae",
+     "#8fa4ff",
+     "#8fe0b0",
+     "#ffffff"
+    ],
+    "nombre": 60
+   },
+   "feux": {
+    "couleurs": [
+     "#ffd84a",
+     "#ff8fae",
+     "#8fb4ff",
+     "#9af0b4",
+     "#d9a8ff"
+    ],
+    "nombre": 3,
+    "taille": 1
+   },
+   "decors": [
+    {
+     "carte": "bourg-trefle",
+     "x": 12,
+     "y": 8,
+     "type": "horloge-de-fete"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 16,
+     "y": 12,
+     "type": "fusees-de-fete"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 7,
+     "y": 15,
+     "type": "ballons-de-fete"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 12,
+     "y": 4,
+     "type": "ballons-de-fete"
+    }
+   ]
+  },
+  {
+   "id": "halloween",
+   "nom": "Halloween",
+   "du": "10-24",
+   "au": "11-02",
+   "etat": "auto",
+   "regions": [],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer",
+    "marais",
+    "mer"
+   ],
+   "guirlandes": {
+    "forme": "citrouilles",
+    "couleurs": [
+     "#ff9a3c",
+     "#ffb347",
+     "#f58a2e"
+    ],
+    "toits": true,
+    "sapins": 0,
+    "couronnes": false,
+    "fils": true,
+    "clignote": true
+   },
+   "facades": {
+    "devant": [
+     "tas-de-citrouilles",
+     "fantome-doux"
+    ],
+    "taille": 0.72,
+    "part": 0.95,
+    "toit": "fantome-doux",
+    "partToit": 0.8
+   },
+   "decors": [
+    {
+     "carte": "bourg-trefle",
+     "x": 17,
+     "y": 8,
+     "type": "chaudron-de-bonbons"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 3,
+     "y": 12,
+     "type": "fantome-doux"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 8,
+     "y": 12,
+     "type": "tas-de-citrouilles"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 6,
+     "y": 8,
+     "type": "fantome-doux"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 16,
+     "y": 15,
+     "type": "tas-de-citrouilles"
+    }
+   ]
+  },
+  {
+   "id": "paques",
+   "nom": "Pâques",
+   "du": "03-22",
+   "au": "04-25",
+   "paques": [
+    -10,
+    1
+   ],
+   "etat": "auto",
+   "regions": [],
+   "ambiances": [
+    "jour",
+    "foret",
+    "brumefer",
+    "marais",
+    "mer"
+   ],
+   "guirlandes": {
+    "forme": "oeufs",
+    "couleurs": [
+     "#ffb3cf",
+     "#a9dcf7",
+     "#fff0a0",
+     "#c3a6f2",
+     "#a8e6b4"
+    ],
+    "toits": true,
+    "sapins": 0,
+    "couronnes": false,
+    "fils": true,
+    "clignote": false
+   },
+   "facades": {
+    "devant": [
+     "oeufs-de-paques",
+     "lapin-de-paques",
+     "panier-de-paques"
+    ],
+    "taille": 0.7,
+    "part": 0.95,
+    "toit": "",
+    "partToit": 0
+   },
+   "decors": [
+    {
+     "carte": "bourg-trefle",
+     "x": 17,
+     "y": 8,
+     "type": "lapin-de-paques"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 16,
+     "y": 12,
+     "type": "panier-de-paques"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 12,
+     "y": 4,
+     "type": "oeufs-de-paques"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 3,
+     "y": 12,
+     "type": "oeufs-de-paques"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 8,
+     "y": 12,
+     "type": "panier-de-paques"
+    },
+    {
+     "carte": "bourg-trefle",
+     "x": 6,
+     "y": 8,
+     "type": "oeufs-de-paques"
+    }
+   ]
+  },
   {
    "id": "lanternes",
    "nom": "Nuit des Lanternes",
@@ -235,7 +475,9 @@
      "roseaux",
      "nenuphar",
      "lotus",
-     "souche"
+     "souche",
+     "oeufs-de-paques",
+     "panier-de-paques"
     ]
    },
    "parterre": {
@@ -391,7 +633,10 @@
      "algues",
      "roseaux",
      "nenuphar",
-     "lotus"
+     "lotus",
+     "citrouille",
+     "chaudron",
+     "tas-de-citrouilles"
     ]
    },
    "parterre": {

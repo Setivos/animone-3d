@@ -223,7 +223,8 @@ function carte3d(zone, o) {
       const m = mmul(trans(p), rotY(typeof b.angle === 'number' ? b.angle * Math.PI / 180 : 0)), ens = F.decors['enseigne-' + enseigneDe(c, b)], n0 = S.length;
       if (f) formes(fiche(f), m, b === sel);
       if (f && ens && Array.isArray(f.enseigne)) formes(fiche(ens), mmul(m, trans(f.enseigne)), b === sel);
-      if (P && f) { const n1 = S.length, L2 = []; SAI.guirlandeToit(P, S, n0, n1, f, m, p[1], (l, q) => L2.push([l, q])); SAI.toit(P, S, n0, p[1], tri); for (const [l, q] of L2) accrocher(l, q); }
+      if (P && f) { const n1 = S.length, L2 = []; SAI.guirlandeToit(P, S, n0, n1, f, m, p[1], (l, q) => L2.push([l, q])); const L3 = SAI.facade(P, S, n0, n1, m, p, x, y); SAI.toit(P, S, n0, p[1], tri); for (const [l, q] of L2) accrocher(l, q);
+        for (const [nom, q] of L3) if (F.decors[nom]) formes(fiche(F.decors[nom]), q, false); }
     }
     if (P) {       // par terre, et les fils entre les lampadaires proches
       const murs = new Set(); for (const b of c.maisons) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) murs.add((Math.floor(+b.x) + i) + ',' + (Math.floor(+b.y) + j));

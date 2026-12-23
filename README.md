@@ -908,6 +908,9 @@ Les cartes s'habillent toutes seules selon la date, sans changer un seul modèle
 - **Hiver** (1er décembre au 28 février) : neige sur l'herbe, couche épaisse sur les toits, arbres et rochers poudrés ; **Noël** (1er décembre au
   6 janvier) ajoute guirlandes, sapins décorés et couronnes ; **Printemps** : arbres en fleurs, pétales, petites fleurs ; **Été** : pâquerettes et
   fanions ; **Automne** : arbres roux, feuilles par terre et en l'air, tas de feuilles ; **Nuit des Lanternes** (10 octobre au 10 novembre) : lampions, citrouilles.
+- **Fêtes** (demande de steve, 2026-12-23), sur tous les bâtiments : **Halloween** (24 octobre au 2 novembre : guirlandes de citrouilles et de chauves-souris, fantômes sur les toits,
+  citrouilles devant les portes, chaudron de bonbons), **Pâques** (de dix jours avant le dimanche de Pâques au lundi, la date change chaque année : œufs peints, lapins, paniers) et
+  **Nouvel An** (30 décembre au 2 janvier : étoiles, ballons, horloge, confettis, et des feux d'artifice la nuit ; la neige et les sapins restent). Captures `95k` à `95q`.
 - L'Archipel (tropical), les déserts, les grottes et les intérieurs n'ont pas de neige. Option du jeu « Décor de saison » pour le couper.
 - **Atelier → 🍂 Décor de saison** : dates, ouverte / fermée à la main, régions, lieux, couleurs, textures, quantité, décors posés, avec la carte en 3D à
   côté. Quand deux saisons se chevauchent, chaque morceau vient de la plus haute de la liste. Les textures se peignent ou se remplacent dans
