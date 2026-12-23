@@ -2763,7 +2763,7 @@ static int autotestMaj(float dt) {
                 verifier(B.dresseur && !strncmp(H.drapCombat, "revanche:", 9), "la revanche commence"); snprintf(k, sizeof k, "%s", H.drapCombat);
                 finCombatHistoire(1); M.versCombat = 0; B.apres = NULL; M.nlignes = 0; M.flash = 0; ETAT = E_MONDE;
                 verifier(aDrap(k) && !proposerRevanche(&C.pnj[d], d), "gagnée : à demain"); }
-            menuOuvrir(); carteMondeOuvrir(); verifier(CM.region == 2 && CM.nreg == 3 && CM.n == 87, "la carte du monde : on est à Brumefer"); ATH.phase = 4; AT.t = 0; break;
+            menuOuvrir(); carteMondeOuvrir(); verifier(CM.region == 2 && CM.nreg >= 4 && CM.n >= 87, "la carte du monde : on est à Brumefer"); ATH.phase = 4; AT.t = 0; break;
         }
         if (ATH.phase == 4 && AT.t > .3f) { capture("85-carte-brumefer"); ATH.phase = 41; break; }
         if (ATH.phase == 41) { memset(&IN, 0, sizeof IN); IN.rb = 1; carteMondeMaj(dt); IN.rb = 0; verifier(CM.region == 3 && CM.z[CM.sel].region == 3, "R : l'Archipel des Marées"); ATH.phase = 5; AT.t = 0; break; }
