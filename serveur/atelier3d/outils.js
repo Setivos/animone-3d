@@ -34,6 +34,8 @@ const OU_QUOI = [
   ['Changer la forme 3D d\'un Animone, d\'un meuble, d\'un décor, du héros', 'modeles', 'Page d\'admin → Modèles 3D (aperçu en direct, peinture, Blender).'],
   ['Dessiner une carte : sol, hauteurs, décors, habitants, passages, rencontres', 'cartes', 'Monde et aventure → Cartes (vue 3D ou de dessus).'],
   ['Habiller les intérieurs : papier peint, lambris, sols, tapis, fenêtres, cadres aux murs', 'interieurs', 'Monde et aventure → Intérieurs. Les images : page d\'admin → Textures.'],
+  ['Écrire une quête, changer ses étapes, enrichir une quête d\'Animone 2D, une fin de chapitre', 'quetes3d', 'Monde et aventure → 🗺 Quêtes 3D.'],
+  ['Les Animones d\'une autre couleur (variantes), carte par carte', 'quetes3d', 'Monde et aventure → 🗺 Quêtes 3D → Variantes de couleur.'],
   ['La ferme : cultures, temps de pousse, prix, aidants, verger, ruches, animaux, concours', 'ferme', 'Vie au village → 🥕 Ferme.'],
   ['Agrandir la maison des joueurs, ensembles de meubles, note de déco, livre d\'or', 'maison', 'Monde et aventure → 🏡 Maison des joueurs : prix, matériaux, durée, bonus, récompenses, mots.'],
   ['Choisir l\'enseigne d\'une boutique, d\'une maison', 'cartes', 'Outil Choisir, clic sur le bâtiment → Enseigne. Leurs modèles : Modèles 3D → Décors → « enseigne-… ».'],

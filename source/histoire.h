@@ -6,9 +6,11 @@
 static void tourGardienBattu(void); static void tourVeilleur(Habitant *h);   /* tour.h */
 
 /* ---------------------------------------------------------------- les quêtes (contenu/quetes.json, copié par tools/copier_histoire.py) */
-enum { QO_DRAPEAU, QO_OBJET, QO_ATTRAPER, QO_ESPECES, QO_COMPTEUR };   /* compteur : compter() / cptVal() de succes.h (les tutoriels) */
-typedef struct { int type, nombre; char id[48], texte[160], carte[40]; } EtapeQ;
-typedef struct { char id[32], nom[64], desc[420], apres[32], recObjet[40], recDrap[48]; int recArgent, prendre, net, tuto; EtapeQ et[20]; } Quete;   /* tuto : 1 + le tutoriel (tutos.h) */
+enum { QO_DRAPEAU, QO_OBJET, QO_ATTRAPER, QO_ESPECES, QO_COMPTEUR,   /* compteur : compter() / cptVal() de succes.h (les tutoriels) */
+       QO_PARLER, QO_ALLER, QO_CHERCHER, QO_FAIRE };                 /* les étapes de quetes3d.json (quetes3d.h) */
+typedef struct { int type, nombre; char id[48], texte[160], carte[40]; int q, k; cJSON *j; } EtapeQ;      /* q, k, j : sa quête, son rang, son JSON (une quête de quetes3d.json) */
+typedef struct { char id[32], nom[64], desc[420], apres[32], recObjet[40], recDrap[48]; int recArgent, prendre, net, tuto; EtapeQ et[20];
+    cJSON *j; int riche; char genre[12], donCarte[40], donQui[40], si[96]; } Quete;      /* riche : écrite ou améliorée dans quetes3d.json ; qui la donne, et où */   /* tuto : 1 + le tutoriel (tutos.h) */
 /* un tutoriel (contenu/tutoriels.json, comme Animone 2D) : une quête qui commence et finit toute seule */
 #define MAXTUTOS 40
 typedef struct { char qui[40], si[200], debut[300], fin[300], cadeau[40], aide[20][200]; } Tuto;
@@ -19,10 +21,12 @@ static Quete *QU; static int NQU = -1;
 typedef struct { char id[24], nom[32], ville[32]; int region; V3 couleur, couleur2; char forme[16]; } Badge;
 static Badge BADGES[24]; static int NBADGES;
 
+static void q3Fusionner(cJSON *j); static void q3Lire(Quete *u, cJSON *q); static int q3Avance(const EtapeQ *e); static void q3Texte(const EtapeQ *e, char *b, size_t n); static void q3Recompense(Quete *q); static void q3Commencee(int i);   /* quetes3d.h */
+static int q3Parler(Habitant *h); static int q3Marque(const Habitant *h); static void q3EtapeFaite(const char *quete, int k); static void q3Carte(void);
 static void etapeLire(EtapeQ *e, cJSON *o, const char *carte) {
     const char *t = jstr(o, "type", "drapeau");
-    e->type = !strcmp(t, "objet") ? QO_OBJET : !strcmp(t, "attraper") ? QO_ATTRAPER : !strcmp(t, "especes") ? QO_ESPECES : !strcmp(t, "compteur") ? QO_COMPTEUR : QO_DRAPEAU;
-    snprintf(e->id, sizeof e->id, "%s", jstr(o, e->type == QO_OBJET ? "objet" : e->type == QO_ATTRAPER ? "espece" : e->type == QO_COMPTEUR ? "compteur" : "drapeau", ""));
+    e->type = !strcmp(t, "parler") ? QO_PARLER : !strcmp(t, "aller") ? QO_ALLER : !strcmp(t, "chercher") ? QO_CHERCHER : !strcmp(t, "faire") ? QO_FAIRE : !strcmp(t, "objet") ? QO_OBJET : !strcmp(t, "attraper") ? QO_ATTRAPER : !strcmp(t, "especes") ? QO_ESPECES : !strcmp(t, "compteur") ? QO_COMPTEUR : QO_DRAPEAU;
+    snprintf(e->id, sizeof e->id, "%s", jstr(o, e->type == QO_OBJET ? "objet" : e->type == QO_ATTRAPER ? "espece" : e->type == QO_COMPTEUR ? "compteur" : e->type == QO_FAIRE ? "quoi" : e->type == QO_PARLER ? "qui" : "drapeau", ""));
     e->nombre = (int)jnum(o, "nombre", 1);
     snprintf(e->texte, sizeof e->texte, "%s", jstr(o, "texte", ""));
     snprintf(e->carte, sizeof e->carte, "%s", jstr(o, "carte", carte));
@@ -30,12 +34,12 @@ static void etapeLire(EtapeQ *e, cJSON *o, const char *carte) {
 static void histoireCharger(void) {
     if (NQU >= 0) return;
     NQU = 0;
-    cJSON *j = lireJSON("quetes.json"), *q;
+    cJSON *j = lireJSON("quetes.json"), *q; q3Fusionner(j);       /* les quêtes améliorées et nouvelles (quetes3d.json) */
     cJSON *jt = lireJSON("tutoriels.json");      /* les tutoriels sont des quêtes aussi (après celles de l'histoire) */
     int n = cJSON_GetArraySize(cJSON_GetObjectItem(j, "quetes")) + cJSON_GetArraySize(cJSON_GetObjectItem(jt, "tutoriels"));
     QU = (Quete *)calloc(n > 0 ? (size_t)n : 1, sizeof(Quete));
     cJSON_ArrayForEach(q, cJSON_GetObjectItem(j, "quetes")) {
-        Quete *u = &QU[NQU++];
+        Quete *u = &QU[NQU++]; u->j = q;
         snprintf(u->id, sizeof u->id, "%s", jstr(q, "id", "")); snprintf(u->nom, sizeof u->nom, "%s", jstr(q, "nom", u->id));
         snprintf(u->desc, sizeof u->desc, "%s", jstr(q, "description", "")); snprintf(u->apres, sizeof u->apres, "%s", jstr(q, "apres", ""));
         u->prendre = cJSON_IsTrue(cJSON_GetObjectItem(q, "prendre"));
@@ -44,8 +48,9 @@ static void histoireCharger(void) {
         u->recArgent = (int)jnum(r, "argent", 0);
         cJSON *e; cJSON_ArrayForEach(e, cJSON_GetObjectItem(q, "etapes")) if (u->net < 20) etapeLire(&u->et[u->net++], e, jstr(q, "carte", ""));
         if (!u->net && cJSON_GetObjectItem(q, "objectif")) etapeLire(&u->et[u->net++], cJSON_GetObjectItem(q, "objectif"), jstr(q, "carte", ""));
+        q3Lire(u, q);
     }
-    cJSON_Delete(j);
+    /* (j reste en mémoire : les étapes et les récompenses de quetes3d.json y sont relues) */
     cJSON *rg = cJSON_GetObjectItem(jt, "reglages");
     if (rg) { TUTOR.actif = !cJSON_IsFalse(cJSON_GetObjectItem(rg, "actif")); TUTOR.max = (int)jnum(rg, "en_meme_temps", 3); TUTOR.bandeau = !cJSON_IsFalse(cJSON_GetObjectItem(rg, "bandeau"));
         TUTOR.passer = !cJSON_IsFalse(cJSON_GetObjectItem(rg, "passer")); TUTOR.pause = (int)jnum(rg, "pause", 4); snprintf(TUTOR.qui, sizeof TUTOR.qui, "%s", jstr(rg, "qui", TUTOR.qui)); }
@@ -84,6 +89,7 @@ static int lireDon(const char *s, char *id, size_t cap) {
 }
 static int nbAttrapes(void) { int n = 0; for (int i = 0; i < NESP; i++) n += P.attrapes[i] != 0; return n; }
 static int queteAvance(const EtapeQ *e) {
+    if (e->j) return q3Avance(e);
     switch (e->type) {
     case QO_OBJET: return sacCompte(e->id);
     case QO_ATTRAPER: { int k = espIdx(e->id); return k >= 0 && P.attrapes[k]; }
@@ -92,7 +98,7 @@ static int queteAvance(const EtapeQ *e) {
     default: return aDrap(e->id);
     }
 }
-static int queteBut(const EtapeQ *e) { return e->type == QO_OBJET || e->type == QO_ESPECES || e->type == QO_COMPTEUR ? e->nombre : 1; }
+static int queteBut(const EtapeQ *e) { return e->type == QO_OBJET || e->type == QO_ESPECES || e->type == QO_COMPTEUR || e->type == QO_CHERCHER || e->type == QO_FAIRE ? e->nombre : 1; }
 static int queteEtape(const Quete *q) { for (int k = 0; k < q->net; k++) if (queteAvance(&q->et[k]) < queteBut(&q->et[k])) return k; return q->net; }
 /* 0 pas encore commencée, 1 en cours, 2 tout est fait (il reste à la rendre), 3 finie — comme Animone 2D */
 static int queteEtat(int i) {
@@ -100,10 +106,11 @@ static int queteEtat(int i) {
     snprintf(k, sizeof k, "quete:%s", QU[i].id); if (!aDrap(k)) return 0;
     return queteEtape(&QU[i]) >= QU[i].net ? 2 : 1;
 }
-static int queteDispo(int i) { if (!QU[i].apres[0]) return 1; char k[64]; snprintf(k, sizeof k, "quete:%s:finie", QU[i].apres); return aDrap(k); }
+static int queteDispo(int i) { if (QU[i].si[0] && !condition(QU[i].si)) return 0; if (!QU[i].apres[0]) return 1; char k[64]; snprintf(k, sizeof k, "quete:%s:finie", QU[i].apres); return aDrap(k); }
 static void queteTexteEtape(const Quete *q, int k, char *b, size_t n) {
     const EtapeQ *e = &q->et[k];
-    if (e->texte[0]) snprintf(b, n, "%s", e->texte);
+    if (e->j) q3Texte(e, b, n);
+    else if (e->texte[0]) snprintf(b, n, "%s", e->texte);
     else if (e->type == QO_OBJET) snprintf(b, n, "Avoir %d x %s (tu en as %d)", e->nombre, objetNom(e->id), sacCompte(e->id));
     else if (e->type == QO_ATTRAPER) { int s = espIdx(e->id); snprintf(b, n, "Attraper %s", s >= 0 ? ESP[s].nom : e->id); }
     else if (e->type == QO_ESPECES) snprintf(b, n, "%d Animones différents (tu en as %d)", e->nombre, nbAttrapes());
@@ -114,7 +121,7 @@ static void queteCommencer(int i) {
     char k[64]; snprintf(k, sizeof k, "quete:%s", QU[i].id);
     if (aDrap(k) || queteEtat(i) == 3) return;
     poserDrap(k);
-    char b[160]; snprintf(b, sizeof b, "Nouvelle quête : %s ! Elle est notée dans ton carnet (menu).", QU[i].nom); dire(b);
+    char b[160]; snprintf(b, sizeof b, "Nouvelle quête : %s ! Elle est notée dans ton carnet (menu).", QU[i].nom); dire(b); q3Commencee(i);
 }
 static void donner(const char *id, int n) {
     char b[160]; sacAjouter(id, n);
@@ -130,6 +137,7 @@ static int queteFinir(int i) {
     if (q->recObjet[0]) { char id[40]; int n = lireDon(q->recObjet, id, sizeof id); donner(id, n); }
     if (q->recArgent > 0) { P.argent += q->recArgent; snprintf(b, sizeof b, "Et %d pièces !", q->recArgent); dire(b); }
     if (q->recDrap[0]) poserDrap(q->recDrap);
+    q3Recompense(q);
     return 1;
 }
 
@@ -154,7 +162,7 @@ static struct {
     int cible; char carteCible[40];               /* l'habitant qu'on affronte (dresseur, gardien, combat d'une réplique) */
     char drapCombat[96]; int argentCombat;
     int approche; float approcheT;                /* un dresseur qui a vu le joueur : « ! », puis il vient lui parler */
-    int carnet, carnetSel, carnetTop;
+    int carnet, carnetSel, carnetTop, carnetCat;  /* carnetCat : 0 en cours, 1 à découvrir, 2 réussies */
     int marque[MAX_PNJ];                          /* au-dessus d'un habitant : 1 une quête à prendre, 2 une quête à rendre */
     int degage, degageQui; float degageT;         /* un obstacle qui disparaît (après le texte) */
     int coffre; float coffreT, coffreOuv;                    /* un coffre ouvert : il reste ouvert pendant le texte, puis disparaît (demande de steve) */
@@ -212,10 +220,11 @@ static void actionsJouer(const cJSON *acts) {
         else if (!strcmp(t, "finir")) { int q = queteIdx(jstr(x, "quete", "")); if (q >= 0) queteFinir(q); }
         else if (!strcmp(t, "animone")) {
             int e = espIdx(jstr(x, "espece", "")), n = (int)jnum(x, "niveau", 5); if (e < 0) continue;
-            Mon nm = nouveauMon(e, n < 1 ? 1 : n > 100 ? 100 : n); int ou = accueillir(&nm); if (!ou) continue;
+            Mon nm = nouveauMon(e, n < 1 ? 1 : n > 100 ? 100 : n); nm.variante = varianteIdx(jstr(x, "variante", "")); int ou = accueillir(&nm); if (!ou) continue;
             P.attrapes[e] = P.vus[e] = 1;
             snprintf(b, sizeof b, ou == 1 ? "%s rejoint ton équipe !" : "%s rejoint ta réserve (ton équipe est complète).", ESP[e].nom); dire(b);
-        } else if (!strcmp(t, "combat") || !strcmp(t, "aller")) H.finale = a;
+        } else if (!strcmp(t, "etape")) q3EtapeFaite(jstr(x, "quete", ""), (int)jnum(x, "etape", 0));
+        else if (!strcmp(t, "combat") || !strcmp(t, "aller")) H.finale = a;
     }
 }
 static void lancerFinale(void);
@@ -234,9 +243,8 @@ static void replApresTexte(void) {            /* après le texte : les actions, 
 static void replPoser(void);
 /* une réplique : son texte, puis sa question (et ses réponses), ou ses actions */
 static void replNoeud(const cJSON *n) {
-    Habitant *h = &C.pnj[H.qui];
     M.nlignes = 0; M.ligne = 0;
-    direTexte(h->nom, jstr((cJSON *)n, "texte", ""));
+    direTexte(H.qui >= 0 ? C.pnj[H.qui].nom : "", jstr((cJSON *)n, "texte", ""));      /* (-1 : personne ne parle, une quête raconte) */
     if (cJSON_GetObjectItem(n, "question")) { H.noeud = n; if (M.nlignes) M.apresLignes = replPoser; else replPoser(); return; }
     H.actions = cJSON_GetObjectItem(n, "actions"); H.suite = NULL;
     if (M.nlignes) M.apresLignes = replApresTexte; else replApresTexte();
@@ -251,7 +259,7 @@ static void replChoisir(int i) {
     H.noeud = NULL; H.actions = cJSON_GetObjectItem(r, "actions"); H.suite = cJSON_GetObjectItem(r, "suite");
     M.nlignes = 0; M.ligne = 0;
     const char *dit = jstr((cJSON *)r, "dit", "");
-    if (dit[0]) { direTexte(C.pnj[H.qui].nom, dit); M.apresLignes = replApresTexte; } else replApresTexte();
+    if (dit[0]) { direTexte(H.qui >= 0 ? C.pnj[H.qui].nom : "", dit); M.apresLignes = replApresTexte; } else replApresTexte();
 }
 
 /* ---------------------------------------------------------------- les combats de l'histoire */
@@ -292,7 +300,7 @@ static int combatHistoire(Habitant *h, const char *equipe, int argent) {
 }
 static int combatHistoireSeul(Habitant *h, const char *equipe, int argent) {
     H.cible = (int)(h - C.pnj); snprintf(H.carteCible, sizeof H.carteCible, "%s", C.id);
-    if (h->sorte == HB_ANIMONE) { combatDemarrer(h->esp, h->niv); if (h->gardien) B.sauvage.pv = B.sauvage.pvmax; }
+    if (h->sorte == HB_ANIMONE) { combatDemarrer(h->esp, h->niv); if (h->variante) B.sauvage.variante = h->variante; if (h->gardien) B.sauvage.pv = B.sauvage.pvmax; }
     else if (!combatDresseurD(h->nom, equipe, argent, h->drapeau)) return 0;
     if (h->sorte != HB_ANIMONE && h->duo[0]) snprintf(B.duoPart, sizeof B.duoPart, "%s", h->duo);     /* deux dresseurs ensemble (multi.h) */
     if (h->sorte == HB_ANIMONE && h->gardien) B.gardien = 1;   /* un gardien ne se laisse pas apprivoiser */
@@ -308,7 +316,7 @@ static void lancerFinale(void) {
     cJSON *a = (cJSON *)H.finale; H.finale = NULL;
     const char *t = jstr(a, "type", "");
     if (!strcmp(t, "combat")) {
-        Habitant *h = &C.pnj[H.qui];
+        Habitant *h = &C.pnj[H.qui < 0 ? 0 : H.qui];
         snprintf(H.drapCombat, sizeof H.drapCombat, "%s", jstr(a, "drapeau", "")); if (!H.drapCombat[0]) snprintf(H.drapCombat, sizeof H.drapCombat, "combat:%s:%d", C.id, h->id);
         char eq[220]; snprintf(eq, sizeof eq, "%s", jstr(a, "equipe", ""));
         int arg = (int)jnum(a, "argent", 0);
@@ -619,6 +627,7 @@ static void histoireParler(Habitant *h) {
         H.cible = i; M.apresLignes = lancerCombatCible; return; }
     default: break;
     }
+    if (q3Parler(h)) return;                    /* une étape de quête, une quête à donner ou à rendre (quetes3d.h) */
     if (maisonParler(h)) return;                /* l'architecte, la décoratrice (maison_plus.h) */
     if (h->role[0] && vieParler(h)) return;     /* la fermière du ranch, la pension (vie.h) */
     if (h->repl) {           /* les répliques : la première dont la condition est vraie */
@@ -640,6 +649,7 @@ static void histoireParler(Habitant *h) {
 
 /* ---------------------------------------------------------------- l'état de la carte : qui est là, quelles barrières sont fermées */
 static int marqueDe(const Habitant *h) {
+    { int m = q3Marque(h); if (m) return m; }
     if (!h->repl) return 0;
     cJSON *r = cJSON_Parse(h->repl); const cJSON *n = repliqueChoisie(r); int m = 0;
     cJSON *si = n ? cJSON_GetObjectItem(n, "si") : NULL;
@@ -669,7 +679,7 @@ static void histoireCarte(void) {
         H.marque[i] = h->cache ? 0 : marqueDe(h);
     }
     if (H.approche >= C.npnj) H.approche = -1;
-    minijeuxCarte(); missionsCarte(); raidCarte();
+    minijeuxCarte(); missionsCarte(); raidCarte(); q3Carte();
 }
 static void histoireCase(int x, int z) {
     for (int i = 0; i < C.npnj; i++) {
@@ -702,13 +712,26 @@ static int dresseurVoit(const Habitant *h) {
 }
 
 /* ---------------------------------------------------------------- le carnet (menu) : quêtes en cours, badges, pièces */
+#define CARNET_MAX 200
+/* une quête qu'on pourrait commencer : elle a un donneur, dans un endroit déjà visité (ses autres conditions sont remplies) */
+static int queteADecouvrir(int i) {
+    char k[64]; if (QU[i].tuto || !QU[i].donCarte[0] || queteEtat(i) || !queteDispo(i)) return 0;
+    snprintf(k, sizeof k, "visite:%s", QU[i].donCarte); return aDrap(k);
+}
 static int carnetListe(int *l, int max) {
     histoireCharger(); int n = 0;
-    for (int pass = 0; pass < 2; pass++)             /* en cours d'abord, puis réussies (comme Animone 2D) */
-        for (int i = 0; i < NQU && n < max; i++) { int e = queteEtat(i); if (pass == 0 ? (e == 1 || e == 2) : e == 3) l[n++] = i; }
+    static const char *G[3] = {"histoire", "", "defi"};      /* l'histoire d'abord, puis l'entraide, puis les défis ; ce qui est à rendre en tête */
+    for (int pass = 0; pass < 7; pass++) for (int i = 0; i < NQU && n < max; i++) {
+        int e = queteEtat(i), g = !strcmp(QU[i].genre, G[0]) ? 0 : !strcmp(QU[i].genre, G[2]) ? 2 : 1;
+        if (H.carnetCat == 0) { if (pass == 0 ? e == 2 : e == 1 && pass == 1 + g + (QU[i].tuto ? 3 : 0)) l[n++] = i; }
+        else if (H.carnetCat == 1) { if (pass == g && queteADecouvrir(i)) l[n++] = i; }
+        else if (pass == (QU[i].tuto ? 1 : 0) && e == 3) l[n++] = i; }
     return n;
 }
-static void carnetOuvrir(void) { H.carnet = 1; H.carnetSel = 0; H.carnetTop = 0; }
+static void carnetOuvrir(void) { H.carnet = 1; H.carnetSel = 0; H.carnetTop = 0; H.carnetCat = 0; }
+static void carnetOnglet(int d) { H.carnetCat = (H.carnetCat + d + 3) % 3; H.carnetSel = H.carnetTop = 0; sfx_move(); }
+static int carnetOngletX(int k) { return 610 + k * 212; }      /* les trois onglets, en haut à droite (toile) */
+static void q3SuivreBascule(int i);     /* quetes3d.h */
 /* la première quête affichée (7 à l'écran) : la quête choisie reste visible, sans faire sauter la liste */
 static int carnetHaut(int n) {
     if (H.carnetTop > n - 7) H.carnetTop = n - 7;
@@ -736,17 +759,23 @@ static int histoireMaj(float dt) {
         Habitant *h = &C.pnj[i]; if (h->sorte == HB_SCENE && h->autoScene && !h->cache) { sceneLancer(h); if (SC.on) return 1; }
     }
     if (H.carnet) {
-        int l[64], n = carnetListe(l, 64);
+        int l[CARNET_MAX], n = carnetListe(l, CARNET_MAX), rien = 0;
         if (IN.haut && n) H.carnetSel = (H.carnetSel + n - 1) % n;
         if (IN.bas && n) H.carnetSel = (H.carnetSel + 1) % n;
+        if (IN.lb || IN.rb || IN.gauche || IN.droite) { carnetOnglet(IN.lb || IN.gauche ? -1 : 1); return 1; }
+        if (TACTILE && IN.balaye) { carnetOnglet(IN.balaye > 0 ? 1 : -1); return 1; }
         if (IN.tap) { float tx, ty; carnetToile(IN.tx, IN.ty, &tx, &ty);     /* au doigt : toucher une quête la choisit */
             if (TACTILE && tx >= 50 && tx <= 220 && ty <= 84) { H.carnet = 0; return 1; }      /* le bouton Retour */
+            for (int k = 0; k < 3; k++) if (tx >= carnetOngletX(k) && tx < carnetOngletX(k) + 202 && ty >= 78 && ty <= 122) { carnetOnglet(k - H.carnetCat); return 1; }
             int top = carnetHaut(n), k = (int)((ty - 110) / 78);
-            if (tx >= 50 && tx <= 570 && ty >= 110 && k >= 0 && k < 7 && top + k < n) { H.carnetSel = top + k; return 1; } }
+            if (tx >= 50 && tx <= 570 && ty >= 110 && k >= 0 && k < 7 && top + k < n) { H.carnetSel = top + k; return 1; }
+            if (tx >= 610 && ty >= 128) rien = 1; }
+        if (H.carnetCat == 0 && n && H.carnetSel < n && !QU[l[H.carnetSel]].tuto) { float tx = -1, ty = -1; if (IN.tap) carnetToile(IN.tx, IN.ty, &tx, &ty);
+            if (IN.a || (tx >= 640 && tx <= 900 && ty >= 572 && ty <= 634)) { q3SuivreBascule(l[H.carnetSel]); return 1; } }
         int d = TACTILE && n > 7 ? glisseLignes(62 * ECH) : 0;                /* glisser : les quêtes d'avant, d'après */
         if (d) { H.carnetTop -= d; if (H.carnetTop > n - 7) H.carnetTop = n - 7; if (H.carnetTop < 0) H.carnetTop = 0;
             if (H.carnetSel < H.carnetTop) H.carnetSel = H.carnetTop; if (H.carnetSel >= H.carnetTop + 7) H.carnetSel = H.carnetTop + 6; }
-        if (IN.b || IN.menu || IN.a || (IN.tap && !TACTILE)) H.carnet = 0;
+        if (IN.b || IN.menu || IN.a || (IN.tap && !TACTILE && !rien)) H.carnet = 0;
         return 1;
     }
     if (H.noeud) {           /* une question : choisir une réponse */
@@ -885,7 +914,7 @@ static void histoireDessiner3D(void) {
             Espece *e = espece(h->esp); float k = (h->gardien ? 1.25f : .7f) * e->echelle;   /* un gardien est plus grand */
             lecteurJouer(&h->lect, &e->modele, "attente"); lecteurAvancer(&h->lect, 1.f / 60);
             h->angle = angleVers(h->angle, atan2f(M.x - h->x, M.z - h->z), .03f);
-            dessinerEspece(e, m4mul(m4trans(p), m4mul(m4rotY(h->angle), m4echelle(v3(k, k, k)))), &h->lect, lodPourDistance(vlen(vsub(p, CAM))), 1, 1, 1, 1);
+            dessinerVariante(e, h->variante, m4mul(m4trans(p), m4mul(m4rotY(h->angle), m4echelle(v3(k, k, k)))), &h->lect, lodPourDistance(vlen(vsub(p, CAM))), 1, 1, 1, 1);
             dessinerOmbre(p, .45f * k);
         } break;
         case HB_OBSTACLE: if (!h->cache) {
@@ -948,11 +977,11 @@ static void histoireDessiner2D(void) {
         bulleTexte(x, y - fabsf(sinf(h->emoteT * 8)) * 6 * ECH, t, 0xffffff, t[0] == '<' ? 0xe0533d : 0x5a3a1c);
     }
     if (H.noeud && H.nrep && !M.nlignes) {
-        Habitant *h = &C.pnj[H.qui];
+        const char *qui = H.qui >= 0 ? C.pnj[H.qui].nom : "";
         boiteDialogue("");
         float bx = 60 * ECH, bh = 130 * ECH, by = ECR_H - bh - 24 * ECH;
         char qt[240]; snprintf(qt, sizeof qt, "%s", jstr((cJSON *)H.noeud, "question", "")); int qe = exprEtiquette(qt);
-        texteBloc(qt[0] ? dialogueDessiner(qt, qe, h->nom, bx, by) : "", bx + 28 * ECH, by + 22 * ECH, ECR_L - 176 * ECH, 27 * ECH, C4(0x2b2236, 1));
+        texteBloc(qt[0] ? dialogueDessiner(qt, qe, qui, bx, by) : "", bx + 28 * ECH, by + 22 * ECH, ECR_L - 176 * ECH, 27 * ECH, C4(0x2b2236, 1));
         float w = 460 * ECH, qx = ECR_L - w - 60 * ECH, qy = ECR_H - 170 * ECH - H.nrep * 58 * ECH;
         panneau(qx - 14 * ECH, qy - 14 * ECH, w + 28 * ECH, H.nrep * 58 * ECH + 22 * ECH);
         for (int i = 0; i < H.nrep; i++) {

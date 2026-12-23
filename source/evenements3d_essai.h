@@ -1,4 +1,4 @@
-/* evenements3d_essai.h — l'essai des événements en ligne (evenements3d.h) : étape 107 du scénario (captures 110a à 110p) et la fin du
+/* evenements3d_essai.h — l'essai des événements en ligne (evenements3d.h) : étape 108 du scénario (captures 110a à 110p) et la fin du
    parcours au doigt. Inclus par autotest.h. */
 #pragma once
 

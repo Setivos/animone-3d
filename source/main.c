@@ -73,6 +73,7 @@
 #include "maison_plus.h"   /* ma maison : travaux, ensembles de meubles, note de déco, livre d'or, arroser chez un voisin */
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "jeux3d.h"        /* la Place des Jeux : course, pêche, cuisine rapide, cache-cache, danse ; les tickets et leur échoppe */
+#include "quetes3d.h"      /* les quêtes de la 3D : étapes variées, quête suivie, acteurs, fin de chapitre, pays sans couleurs */
 #include "evenements3d.h"  /* les événements en ligne : chasse aux œufs, citrouilles, paquets… ; l'échoppe, les paniers entre amis */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */

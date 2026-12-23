@@ -2084,6 +2084,45 @@
    {"forme": "boite", "pos": [0.22, 1.64, 0.03], "taille": [0.2, 0.2, 0.012], "couleur": "#fff6e6", "rot": [0, 0, 3]},
    {"forme": "boite", "pos": [0.22, 1.64, 0.045], "taille": [0.175, 0.175, 0.004], "couleur": "#ffffff", "rot": [0, 0, 3], "texture": "arcade-etoiles", "rep": 2.857142857142857}
   ]},
+  {"sorte": "chevalet", "nom": "Chevalet du val", "seulJSON": true, "formes": [
+   {"forme": "cylindre", "pos": [-0.26, 0.5, 0.0], "taille": [0.028, 1.0, 0.028], "couleur": "#8d5b36", "rot": [-5, 0, -8], "seg": 6, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.26, 0.5, 0.0], "taille": [0.028, 1.0, 0.028], "couleur": "#8d5b36", "rot": [-5, 0, 8], "seg": 6, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.48, -0.2], "taille": [0.025, 0.98, 0.025], "couleur": "#8d5b36", "rot": [14, 0, 0], "seg": 6, "bas": 1, "haut": 1},
+   {"forme": "boite", "pos": [0.0, 0.7, 0.05], "taille": [0.34, 0.28, 0.025], "couleur": "#f2c14e"},
+   {"forme": "boite", "pos": [0.0, 0.7, 0.072], "taille": [0.28, 0.22, 0.01], "couleur": "#d8ecf8"},
+   {"forme": "sphere", "pos": [0.0, 0.56, 0.08], "taille": [0.24, 0.08, 0.006], "couleur": "#9adba0", "seg": 9, "lat": 5},
+   {"forme": "sphere", "pos": [0.13, 0.8, 0.08], "taille": [0.05, 0.05, 0.006], "couleur": "#ffe07a", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.103, 0.716, 0.082], "taille": [0.028, 0.027, 0.015], "couleur": "#ff8f8a", "seg": 10, "lat": 6},
+   {"forme": "sphere", "pos": [-0.057, 0.716, 0.082], "taille": [0.028, 0.027, 0.015], "couleur": "#ff8f8a", "seg": 10, "lat": 6},
+   {"forme": "cone", "pos": [-0.08, 0.68, 0.082], "taille": [0.054, 0.065, 0.014], "couleur": "#ff8f8a", "rot": [180, 0, 0], "seg": 10}
+  ]},
+  {"sorte": "palette", "nom": "Grande palette", "seulJSON": true, "formes": [
+   {"forme": "cylindre", "pos": [0.0, 0.9, -0.4], "taille": [0.42, 0.05, 0.34], "couleur": "#e8c08a", "rot": [90, 0, 0], "texture": "bois-doux", "rep": 1, "seg": 18},
+   {"forme": "sphere", "pos": [0.263, 0.995, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#ff8f8a", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [0.169, 1.096, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#ffb878", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [0.02, 1.139, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#ffe07a", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.136, 1.112, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#9adba0", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.247, 1.023, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#8fc8f0", "seg": 8, "lat": 5},
+   {"forme": "sphere", "pos": [-0.279, 0.901, -0.36], "taille": [0.07, 0.06, 0.03], "couleur": "#bda0ec", "seg": 8, "lat": 5},
+   {"forme": "cylindre", "pos": [0.0, 0.35, -0.42], "taille": [0.05, 0.7, 0.05], "couleur": "#b9814e", "seg": 8, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.03, -0.4], "taille": [0.24, 0.06, 0.24], "couleur": "#8d5b36", "seg": 12, "bas": 1, "haut": 1}
+  ]},
+  {"sorte": "pot-crayons", "nom": "Pot à crayons", "seulJSON": true, "petit": true, "formes": [
+   {"forme": "cylindre", "pos": [0.0, 0.1, 0.0], "taille": [0.09, 0.2, 0.09], "couleur": "#ffadcb", "seg": 10, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [-0.04, 0.25, 0.0], "taille": [0.018, 0.26, 0.018], "couleur": "#ff8f8a", "rot": [0, 0, 5.2], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.04, 0.25, 0.02], "taille": [0.018, 0.26, 0.018], "couleur": "#8fc8f0", "rot": [1.8, 0, -5.2], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.25, -0.04], "taille": [0.018, 0.26, 0.018], "couleur": "#ffe07a", "rot": [-3.6, 0, 0], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.01, 0.25, 0.045], "taille": [0.018, 0.26, 0.018], "couleur": "#9adba0", "rot": [4.0, 0, -1.3], "seg": 5, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [-0.03, 0.25, 0.035], "taille": [0.018, 0.26, 0.018], "couleur": "#bda0ec", "rot": [3.2, 0, 3.9], "seg": 5, "bas": 1, "haut": 1}
+  ]},
+  {"sorte": "tapis-arc", "nom": "Tapis arc-en-ciel", "seulJSON": true, "plat": true, "formes": [
+   {"forme": "cylindre", "pos": [0.0, 0.008, 0.0], "taille": [0.92, 0.014, 0.92], "couleur": "#ff8f8a", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.011, 0.0], "taille": [0.78, 0.014, 0.78], "couleur": "#ffb878", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.015, 0.0], "taille": [0.64, 0.014, 0.64], "couleur": "#ffe07a", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.019, 0.0], "taille": [0.5, 0.014, 0.5], "couleur": "#9adba0", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.022, 0.0], "taille": [0.36, 0.014, 0.36], "couleur": "#8fc8f0", "seg": 20, "bas": 1, "haut": 1},
+   {"forme": "cylindre", "pos": [0.0, 0.026, 0.0], "taille": [0.22, 0.014, 0.22], "couleur": "#bda0ec", "seg": 20, "bas": 1, "haut": 1}
+  ]},
   {"sorte": "panier-geant", "nom": "Panier de Pâques géant", "seulJSON": true, "formes": [
    {"forme": "cylindre", "pos": [0.0, 0.24, 0.0], "taille": [0.42, 0.48, 0.42], "couleur": "#e8b878", "texture": "osier", "rep": 2, "seg": 16, "bas": 0.8, "haut": 1},
    {"forme": "cylindre", "pos": [0.0, 0.49, 0.0], "taille": [0.45, 0.07, 0.45], "couleur": "#d79a5a", "seg": 16, "bas": 1, "haut": 1},

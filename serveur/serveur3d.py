@@ -281,7 +281,10 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
                  'contenu/cartes/boutique.json': ('habitants', 'nom'),
-                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
+                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte'),
+                 'contenu/quetes3d.json': ('quetes', 'id'), 'contenu/badges.json': ('badges', 'id'), 'contenu/variantes_rares.json': ('variantes', 'id')}
+# … et les autres listes de ces fichiers
+FUSION_PLUS = {'contenu/quetes3d.json': [('acteurs', 'nom+carte+si'), ('acces', 'vers'), ('chapitres', 'id')], 'contenu/monde.json': [('regions', 'id')], 'contenu/badges.json': [('regions', 'id')]}
 
 
 def piece_empreinte(formes):
@@ -364,10 +367,11 @@ def fusionner_json(ici, neuf, liste, cle):
     if liste and isinstance(neuf.get(liste), list):
         l = ici.setdefault(liste, [])
         if isinstance(l, list):
-            deja = {x.get(cle) for x in l if isinstance(x, dict)}
+            qui = lambda x: tuple(str(x.get(c)) for c in cle.split('+'))          # (« nom+carte » : les deux ensemble)
+            deja = {qui(x) for x in l if isinstance(x, dict)}
             for i, x in enumerate(neuf[liste]):
-                if isinstance(x, dict) and x.get(cle) not in deja:
-                    l.insert(min(i, len(l)), x); deja.add(x.get(cle)); ajouts += 1
+                if isinstance(x, dict) and qui(x) not in deja:
+                    l.insert(min(i, len(l)), x); deja.add(qui(x)); ajouts += 1
     return ajouts
 
 
@@ -395,6 +399,8 @@ def fusionner_gardes(gardes=None):
                 ici, neuf = {liste: ici}, {liste: neuf}
             n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste else 0       # (avant les nouvelles clés)
             n += fusionner_json(ici, neuf, liste, cle)
+            for l2, c2 in FUSION_PLUS.get(rel, []):
+                n += fusionner_json(ici, {l2: neuf.get(l2)}, l2, c2)
             if n:
                 atelier_ecrire(rel[len('contenu/'):], ici[liste] if nue else ici, l['version'], '+ %d nouveautés de la Release' % n)
                 total += n
@@ -1861,7 +1867,7 @@ def atelier_index():
             'cartes': [c if isinstance(c, dict) else {'id': c} for c in lj('cartes/liste.json', [])],
             'types': [t.get('id') if isinstance(t, dict) else t for t in lj('types.json', {}).get('types', [])],
             'typesCouleurs': {t.get('id'): t.get('couleur') for t in lj('types.json', {}).get('types', []) if isinstance(t, dict)},
-            'quetes': [q.get('id') for q in lj('quetes.json', {}).get('quetes', [])],
+            'quetes': [q.get('id') for f in ('quetes.json', 'quetes3d.json') for q in lj(f, {}).get('quetes', [])],
             'decors': sorted({x.get('type') for c in lj('cartes/liste.json', []) for x in lj('cartes/%s.json' % (c.get('id') if isinstance(c, dict) else c), {}).get('decor', []) if x.get('type')}
                              | {x.get('nom') for x in lj('decors3d.json', {}).get('decors', []) if x.get('nom') and not x.get('batiment')}),
             'enseignes': sorted(str(x['nom'])[9:] for x in lj('decors3d.json', {}).get('decors', []) if str(x.get('nom', '')).startswith('enseigne-')),
@@ -2249,6 +2255,85 @@ def atelier_tout():
             'cartes': [_carte_resume(c, _lj('cartes/%s.json' % c, {}) or {}) for c in _carte_ids()]}
 
 
+def _verifier_quetes3d(souci, cartes, objets, especes, qids):
+    """Les quêtes 3D (quetes3d.json) : ce qu'elles citent existe, et ceux à qui l'on parle sont bien sur leur carte."""
+    Q = _lj('quetes3d.json', {}) or {}
+    if not isinstance(Q, dict):
+        return
+    o = 'quetes3d'; neuves = [q for q in Q.get('quetes') or [] if isinstance(q, dict)]; ids = set(qids) | {q.get('id') for q in neuves}
+    decors = {d.get('nom') for d in (_lj('decors3d.json', {}) or {}).get('decors', []) if isinstance(d, dict)}
+    variantes = {v.get('id') for v in (_lj('variantes_rares.json', {}) or {}).get('variantes', []) if isinstance(v, dict)}
+    acteurs = [a for a in Q.get('acteurs') or [] if isinstance(a, dict)]
+    gens = {(c, h.get('nom')) for c, j in cartes.items() for h in j.get('habitants') or [] if isinstance(h, dict)} | {(a.get('carte'), a.get('nom')) for a in acteurs}
+    for a in acteurs:
+        if a.get('carte') not in cartes:
+            souci(1, "Quêtes 3D : la carte « %s » de %s n'existe pas." % (a.get('carte'), a.get('nom')), o)
+    for a in Q.get('acces') or []:
+        for k in ('carte', 'vers'):
+            if a.get(k) not in cartes:
+                souci(1, "Quêtes 3D : une porte cite la carte « %s », qui n'existe pas." % a.get(k), o)
+        if a.get('decor') not in decors:
+            souci(1, "Quêtes 3D : la porte vers « %s » cite le modèle « %s », qui n'existe pas." % (a.get('vers'), a.get('decor')), o)
+    for c in Q.get('chapitres') or []:
+        if c.get('quete') not in ids:
+            souci(1, "Quêtes 3D : le chapitre « %s » attend la quête « %s », qui n'existe pas." % (c.get('titre'), c.get('quete')), o)
+    vus = set()
+    for q in neuves:
+        i = q.get('id') or ''
+        if not i or len(i) > 28 or i in vus or i in qids:
+            souci(1, "Quêtes 3D : l'identifiant « %s » est vide, déjà pris ou trop long (28 lettres)." % i, o)
+        vus.add(i)
+        d = q.get('donneur') or {}
+        if q.get('actif') is not False and (d.get('carte'), d.get('qui')) not in gens:
+            souci(1, "Quête 3D %s : personne ne la propose (« %s » n'est pas sur la carte « %s »)." % (q.get('nom', i), d.get('qui', ''), d.get('carte', '')), o)
+        if not q.get('debut'):
+            souci(0, "Quête 3D %s : il manque la phrase qui la propose." % q.get('nom', i), o)
+    for i in Q.get('ameliorations') or {}:
+        if i not in qids:
+            souci(0, "Quêtes 3D : la quête enrichie « %s » n'existe plus dans Animone 2D." % i, o)
+    for q in neuves + [dict(a, id=i) for i, a in (Q.get('ameliorations') or {}).items() if isinstance(a, dict)]:
+        nom = q.get('nom') or q.get('id')
+        if q.get('apres') and q['apres'] not in ids:
+            souci(1, "Quête 3D %s : elle vient après « %s », qui n'existe pas." % (nom, q['apres']), o)
+        r = q.get('recompense') or {}
+        for x in list(r.get('objets') or []) + ([r['objet']] if r.get('objet') else []):
+            if _objet_cle(x) not in objets:
+                souci(1, "Quête 3D %s : la récompense « %s » n'est pas un objet." % (nom, x), o)
+        for n, e in enumerate([dict(r['animone'], type='recompense')] if r.get('animone') else []):
+            if e.get('espece') not in especes:
+                souci(1, "Quête 3D %s : l'Animone offert « %s » n'existe pas." % (nom, e.get('espece')), o)
+        if not q.get('etapes') and q in neuves:
+            souci(1, "Quête 3D %s : elle n'a aucune étape." % nom, o)
+        for n, e in enumerate(q.get('etapes') or []):
+            ou = "Quête 3D %s, étape %d : " % (nom, n + 1); t = e.get('type')
+            if e.get('carte') and e['carte'] not in cartes:
+                souci(1, ou + "la carte « %s » n'existe pas." % e['carte'], o)
+            elif t == 'parler' and (e.get('carte'), e.get('qui')) not in gens:
+                souci(1, ou + "« %s » n'est pas sur la carte « %s »." % (e.get('qui', ''), e.get('carte', '')), o)
+            if t == 'parler' and e.get('reponses') and not any(x.get('bon') for x in e['reponses']):
+                souci(1, ou + "aucune réponse n'est la bonne : on resterait bloqué.", o)
+            if t in ('chercher', 'aller') and not e.get('carte'):
+                souci(1, ou + "il faut dire sur quelle carte.", o)
+            if t == 'faire' and not e.get('quoi'):
+                souci(1, ou + "il faut dire quoi faire.", o)
+            for k in ('objet',) if t == 'objet' else ():
+                if e.get(k) not in objets:
+                    souci(1, ou + "l'objet « %s » n'existe pas." % e.get(k), o)
+            for k in ('donne', 'prendre'):
+                if isinstance(e.get(k), str) and e[k] and _objet_cle(e[k]) not in objets:
+                    souci(1, ou + "l'objet « %s » n'existe pas." % e[k], o)
+            for x in ([e['espece']] if e.get('espece') else []) + [p.split(':')[0].strip() for p in str(e.get('equipe') or '').split(',') if p.strip()]:
+                if x not in especes:
+                    souci(1, ou + "l'Animone « %s » n'existe pas." % x, o)
+            av = str(e.get('avec') or '')
+            if av and not av.startswith(('type:', 'variante:')) and av not in especes:
+                souci(1, ou + "« %s » (avec un Animone) n'existe pas." % av, o)
+            if e.get('variante') and e['variante'] != 'toutes' and e['variante'] not in variantes:
+                souci(1, ou + "la couleur « %s » n'existe pas." % e['variante'], o)
+            if e.get('modele') and e['modele'] not in decors:
+                souci(1, ou + "le modèle « %s » n'existe pas." % e['modele'], o)
+
+
 def contenu_verifier():
     """Les soucis du contenu (comme « Vérifier le contenu » d'Animone 2D, pour les fichiers de la 3D) :
     {grave, texte, onglet, corriger?, correction?} ; « corriger » = une correction sûre (atelier_corriger)."""
@@ -2394,6 +2479,7 @@ def contenu_verifier():
             souci(1, "Quête %s : elle vient après « %s », qui n'existe pas." % (nom, q['apres']), 'quetes')
         if q.get('id') not in donnees and not q.get('auto'):
             souci(0, "Quête %s : aucun habitant ne la donne (action « quete » d'une réplique)." % nom, 'schema')
+    _verifier_quetes3d(souci, cartes, objets, especes, qids)
     # la carte du monde, le départ, les autres fichiers
     mo = _lj('monde.json', {}) or {}
     for z in mo.get('zones', []):

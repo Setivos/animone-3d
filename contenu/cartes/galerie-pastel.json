@@ -1,0 +1,144 @@
+{
+ "nom": "La Galerie",
+ "largeur": 9,
+ "hauteur": 7,
+ "sol": [
+  "HHHHHHHHH",
+  "HHHHHHHHH",
+  "HHHHHHHHH",
+  "HHHyyyHHH",
+  "HHHyyyHHH",
+  "HHHyyyHHH",
+  "HHHHBHHHH"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [
+  {
+   "type": "cadre-perdu",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "statue-chat",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "canape",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "decors": {
+  "cadre-perdu": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "statue-chat": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Conservateur Vernis",
+   "x": 4,
+   "y": 2,
+   "texte": [
+    "On ne touche pas. On ne souffle pas. On peut soupirer, mais loin des toiles."
+   ],
+   "id": 1
+  },
+  {
+   "nom": "Tableau du nord",
+   "x": 1,
+   "y": 1,
+   "texte": [
+    "« Le bourg sous la neige ».",
+    "Sous la peinture, quelqu'un a gratté un petit mot : « Cherche là où l'eau dort debout. »"
+   ],
+   "panneau": true,
+   "id": 2
+  },
+  {
+   "nom": "Tableau du sud",
+   "x": 7,
+   "y": 1,
+   "texte": [
+    "« Autoportrait d'un inconnu ».",
+    "Il n'y a qu'un contour, sans couleur. Une larme est dessinée au crayon."
+   ],
+   "panneau": true,
+   "id": 3
+  }
+ ],
+ "passages": [
+  {
+   "x": 4,
+   "y": 6,
+   "carte": "bourg-pastel",
+   "vx": 6,
+   "vy": 20,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8f4fb",
+ "region": 4
+}
