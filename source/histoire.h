@@ -345,6 +345,7 @@ static int proposerRevanche(Habitant *h, int i) {
 }
 /* ---------------------------------------------------------------- parler */
 static void boutiqueOuvrir(Habitant *h);          /* menus.h */
+static void commandesOuvrir(void); static int recolteInteragir(void); static void commandesDessinerObjet(Habitant *h, V3 p);   /* commandes.h, recolte.h */
 static void vieAtelier(Habitant *h); static void filonMiner(Habitant *h); static int vieParler(Habitant *h); static void vieDessinerObjet(Habitant *h, V3 p);   /* vie.h */
 static int villagePanneau(Habitant *h); static void villageBoite(Habitant *h); static int villageEtabli(Habitant *h); static void villageDessinerBoite(Habitant *h, V3 p);   /* village.h */
 static void vitrineVoir(Habitant *h); static void vitrineDessiner(Habitant *h);   /* maison.h */
@@ -544,6 +545,8 @@ static void histoireParler(Habitant *h) {
     case HB_RAID: raidOuvrir(); return;
     case HB_PHOTOS: albumVillageOuvrir(); return;
     case HB_CHANTIER: chantierOuvrir(); return;
+    case HB_COMMANDES: commandesOuvrir(); return;
+    case HB_RECOLTE: recolteInteragir(); return;
     case HB_INTERRUPTEUR:
         if (aDrap(h->drapeau)) { dire("Le levier est déjà baissé."); return; }
         poserDrap(h->drapeau);
@@ -906,6 +909,8 @@ static void histoireDessiner3D(void) {
         case HB_RAID: raidDessinerObjet(h, p); break;
         case HB_PHOTOS: albumPanneauDessiner(h, p); break;
         case HB_CHANTIER: chantier3dDessiner(h, p); break;
+        case HB_COMMANDES: commandesDessinerObjet(h, p); break;
+        case HB_RECOLTE: break;                /* recolte.h */
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;      /* (sa lumière et son halo : eclairage.h) */

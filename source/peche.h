@@ -78,7 +78,7 @@ static int pecheEssayer(void) {
         BOUCHON_M = envoyer(&c);
     }
     joueurMaillage(); persoGeste(&JOUEUR, GE_LANCE_LIGNE, 0);
-    memset(&PE, 0, sizeof PE); PE.etat = PE_ATTENTE; PE.attente = 1.2f + frand01() * 2.8f; PE.sens = 1;
+    memset(&PE, 0, sizeof PE); PE.etat = PE_ATTENTE; PE.attente = (1.2f + frand01() * 2.8f) * outilVal("canne", "attente", 1); PE.sens = 1;
     PE.bouchon = v3(x + .5f, -.12f, z + .5f);
     snprintf(PE.msg, sizeof PE.msg, "Tu lances ta ligne... Attends que ça morde !");
     return 1;
@@ -89,6 +89,7 @@ static void pecheFerrer(void) {
     if (!part) { PE.objet = 1; part = 50; }
     PE.rare = part < 12 ? 2 : part < 25 ? 1 : 0;
     PE.zoneL = PE.rare == 2 ? .12f : PE.rare == 1 ? .18f : .26f;
+    PE.zoneL = fminf(.5f, PE.zoneL * outilVal("canne", "zone", 1));      /* une meilleure canne : une zone verte plus large (outils.h) */
     PE.vitesse = PE.rare == 2 ? 1.6f : PE.rare == 1 ? 1.25f : .95f;
     PE.zone = .15f + frand01() * (.7f - PE.zoneL); PE.aiguille = 0; PE.sens = 1;
     PE.etat = PE_FERRER; PE.reussis = PE.rates = 0;

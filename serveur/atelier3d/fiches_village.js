@@ -326,16 +326,18 @@ page('competences', ['competences.json', 'recettes.json'], async () => {
       <div class="barre"><button id="c_add">+ Une compétence</button><button class="rose" id="c_ok">Enregistrer les compétences</button></div></div>
       <div class="boite"><h2>Les recettes, par niveau</h2>
         <p class="aide">À l'établi, chaque niveau d'Artisanat débloque de nouvelles recettes (niveau 1 : la Bulle ; niveau 2 : la Super Bulle…).
-          Les ingrédients viennent surtout de ce que produisent les Animones du ranch. « XP » vide : l'expérience dépend du niveau.</p>
+          Les ingrédients viennent surtout de ce que produisent les Animones du ranch. « XP » vide : l'expérience dépend du niveau.
+          Outils, récolte et commandes : page <a href="#craft">Craft et cuisine</a>.</p>
         <div class="ligne"><button class="${lieu === 'etabli' ? 'actif' : ''}" data-l="etabli">Établi (Artisanat)</button><button class="${lieu === 'cuisine' ? 'actif' : ''}" data-l="cuisine">Cuisinière (Cuisine)</button><button class="${lieu === 'couture' ? 'actif' : ''}" data-l="couture">Machine à coudre (Couture)</button></div>
         ${lieu === 'couture' ? '<p class="aide">À la machine à coudre, une recette peut coudre une <b>tenue</b> : « partie:nom de la forme » (haut:Kimono, chapeau:Oreilles de chat…, les noms de la garde-robe). Le héros la gagne (garçon et fille), comme avec un succès.</p>' : ''}
-        <table class="tableau"><tr><th>Niveau</th><th>Ingrédients</th><th>Donne</th><th>Combien</th>${lieu === 'couture' ? '<th>ou une tenue</th>' : ''}<th>XP</th><th></th></tr>
+        <table class="tableau"><tr><th>Niveau</th><th>Ingrédients</th><th>Donne</th><th>Combien</th>${lieu === 'couture' ? '<th>ou une tenue</th>' : ''}<th>XP</th><th title="Cachée tant que le joueur n'a pas reçu le plan ou la recette">À trouver</th><th></th></tr>
         ${rec.map(({r, i}) => `<tr data-r="${i}"><td><input class="r_niv" type="number" min="1" max="12" value="${r.niveau || 1}" style="width:60px"></td>
           <td><input class="r_ing" value="${esc(r.ingredients || '')}" placeholder="laine-douce:2, perle-nacree:1"></td>
           <td><select class="r_don">${lieu === 'couture' ? '<option value="">(une tenue)</option>' : ''}${optObjets(String(r.donne || '').split(':')[0])}</select></td>
           <td><input class="r_q" type="number" min="1" max="99" value="${parseInt(String(r.donne || '').split(':')[1], 10) || 1}" style="width:60px"></td>
           ${lieu === 'couture' ? `<td><input class="r_tenue" value="${esc(r.tenue || '')}" placeholder="haut:Kimono" list="r_tenues" style="width:150px"></td>` : ''}
           <td><input class="r_xp" type="number" min="0" max="1000" value="${r.xp || ''}" style="width:70px"></td>
+          <td><input class="r_plan" type="checkbox" ${r.plan ? 'checked' : ''} title="Cachée tant que le joueur n'a pas reçu le plan ou la recette (commandes des habitants)"></td>
           <td><button class="danger petit r_x">×</button></td></tr>`).join('')}</table>
         <div class="barre"><button id="r_add">+ Une recette</button><button class="rose" id="r_ok">Enregistrer les recettes</button></div>
         <datalist id="r_tenues">${(D.tenues || []).map(t => `<option value="${esc(t)}">`).join('')}</datalist>
@@ -347,7 +349,8 @@ page('competences', ['competences.json', 'recettes.json'], async () => {
     const lireR = () => { for (const tr of document.querySelectorAll('tr[data-r]')) { const r = recettes[+tr.dataset.r], q = s => tr.querySelector(s);
       r.niveau = +q('.r_niv').value || 1; r.ingredients = q('.r_ing').value; r.donne = q('.r_don').value ? q('.r_don').value + ':' + (+q('.r_q').value || 1) : '';
       if (q('.r_tenue')) { const t = q('.r_tenue').value.trim(); if (t) r.tenue = t; else delete r.tenue; }
-      const x = +q('.r_xp').value; if (x) r.xp = x; else delete r.xp; } };
+      const x = +q('.r_xp').value; if (x) r.xp = x; else delete r.xp;
+      if (q('.r_plan').checked) r.plan = true; else delete r.plan; } };
     const tout = () => { lireC(); lireR(); };
     for (const d of document.querySelectorAll('[data-c]')) {
       const c = comps[+d.dataset.c];

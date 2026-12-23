@@ -28,6 +28,9 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 #define MAX_DRAP 5000                       /* comme Animone 2D : une partie avancée en a des centaines (et les sauvegardes converties de la 2D) */
 #define DRAP_LONG 64
 #define MAX_SAC 400
+enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_N };      /* les outils du héros (outils.h) */
+#define MAX_RECOLTE 160
+#define MAX_CMD 6
 #define MAX_RESERVE 600
 #define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
@@ -63,6 +66,10 @@ typedef struct {
     int platEffet; float platMult; double platFin;         /* le plat mangé : son effet (EP_XP…), sa force, sa fin */
     char collec[128][28]; int ncollec;                     /* les trouvailles des collections déjà vues */
     char collecFini[8][24]; int ncollecFini;               /* les collections complètes (récompense reçue) */
+    /* le craft (outils.h, recolte.h, commandes.h) : les améliorations de chaque outil, ce qui est récolté et quand ça repousse, les commandes du jour */
+    int outil[OU_N];
+    struct { char ou[44]; double t; } recolte[MAX_RECOLTE]; int nrecolte;
+    struct { char id[32], plan[32]; int n, prix, fait; } cmd[MAX_CMD]; int ncmd, cmdJour;
     char collecPris[48][40]; int ncollecPris, collecJour;  /* les points brillants ramassés aujourd'hui */
     /* le Village des Joueurs et le jardin (village.h) */
     int terrain, champs;                                   /* mon terrain (1 à 15, 0 : aucun) ; mes parcelles achetées */
@@ -274,6 +281,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
 static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
+static int outilNiveau(const char *id); static float outilVal(const char *id, const char *cle, float def);      /* outils.h */
 static void lookTexte(const Look *l, char *b, size_t n); static void lookLire(Look *l, const char *t);   /* apparence.h */
 static void saisonGagner(const char *pourquoi, int n); static int ngBonus(int sauvage);   /* progression.h */
 static float calMult(const char *sorte); static float feteMult(const char *sorte); static int prixBoutique(const char *id);   /* fetes.h */

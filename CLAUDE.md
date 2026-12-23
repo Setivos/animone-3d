@@ -346,6 +346,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `saisonTerrain`), aucun modèle n'est changé. `saisonNeigeAu(x, y)` = il y a de la neige sur la case. Fiche d'un bâtiment : `"guirlande": [x1, y, z1, x2, z2]` (ou une liste) = où l'accrocher, sinon le bord
   du toit est cherché. Carte : `"saison"` (« non » ou un id) ; un décor de la carte avec `"saison"` n'est là que pendant elle. Option `SAISON_OPT` / `OPT_SAISON`. Dort pendant les tests sauf `SD.force`.
   Atelier : `serveur/atelier3d/saisons.js` (`SAI` refait les mêmes calculs pour carte3d.js : **garder les deux pareils** ; la page `PAGES.saisons`). Étape 95 du scénario.
+- Craft et cuisine (steve, 2026-12-23, idées 6 à 10 ; style cosy et chibi) : réglages `contenu/craft3d.json` (atelier → Craft et cuisine, `CRAFT_PARTIES` de `serveur/atelier3d/craft.js` : un nouveau réglage s'y décrit) ;
+  contenu de départ `tools/craft3d.py` (objets et recettes `"seul3d"`, gardés par `copier_histoire.py` ; modèles `recolte-…`, `outil-…`, `tableau-commandes` ; à relancer : il n'ajoute que ce qui manque).
+  `source/outils.h` (inclus par vie.h) : `outilNiveau(id)` / `outilVal(id, réglage, défaut)` (hache, pioche, arrosoir, canne ; `P.outil`), améliorations = recettes ajoutées à `REC` (`Recette.outil`), `recetteConnue` (drapeaux
+  `plan:<id>` pour l'établi et la couture, `recette:<id>` pour la cuisine), `planDonner(id)` pour en donner une, marmite `MX` (ligne `MEL`), carnet `V.carnet` (`MN_RECETTES`). `source/recolte.h` (`RCO`) : points tirés du nom de la carte
+  (jamais du jour ni de la place du héros : leur case est leur nom dans `P.recolte`), dort pendant les tests sauf `RCO.force` ; habitant `"recolte": "<sorte>"` = `HB_RECOLTE`. `source/commandes.h` : `HB_COMMANDES`, page `PG_COMMANDES`, `P.cmd`,
+  sauvegarde du craft. Étape 98 (captures 99o, 99p), au doigt 98w à 98y.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

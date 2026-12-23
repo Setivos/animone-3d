@@ -674,6 +674,639 @@
    "lieu": "couture",
    "tenue": "haut:Tenue de champion",
    "niveau": 8
+  },
+  {
+   "id": "etabli-planche",
+   "ingredients": "bois:2",
+   "donne": "planche:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-brique",
+   "ingredients": "argile:2, charbon:1",
+   "donne": "brique:2",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-verre",
+   "ingredients": "sable-dore:2, charbon:1",
+   "donne": "verre:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lingot-cuivre",
+   "ingredients": "minerai-cuivre:2, charbon:1",
+   "donne": "lingot-cuivre:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lingot-fer",
+   "ingredients": "minerai-fer:2, charbon:1",
+   "donne": "lingot-fer:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lingot-or",
+   "ingredients": "minerai-or:2, charbon:2",
+   "donne": "lingot-or:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-pioche",
+   "ingredients": "bois:4, pierre:4",
+   "donne": "pioche:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-super-soin",
+   "ingredients": "lavande:2, resine:1",
+   "donne": "super-soin:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tisane",
+   "ingredients": "fleur-des-champs:3",
+   "donne": "tisane-chaude:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-remede",
+   "ingredients": "lavande:2, tulipe-rose:1, miel-dore:1",
+   "donne": "remede-total:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-baie-tonique",
+   "ingredients": "grande-baie:2, lavande:1",
+   "donne": "baie-tonique:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-soin-max",
+   "ingredients": "lavande:3, eclat-cristal:1, miel-dore:1",
+   "donne": "soin-max:1",
+   "lieu": "etabli",
+   "niveau": 7,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chaise-rustique",
+   "ingredients": "planche:2",
+   "donne": "meuble-chaise-rustique:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chevet-rustique",
+   "ingredients": "planche:2, resine:1",
+   "donne": "meuble-chevet-rustique:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-table",
+   "ingredients": "planche:4",
+   "donne": "meuble-table:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-panier",
+   "ingredients": "bois:2, fleur-des-champs:2",
+   "donne": "meuble-panier:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-etagere-rustique",
+   "ingredients": "planche:3, pierre:1",
+   "donne": "meuble-etagere-rustique:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-pot-fleurs",
+   "ingredients": "argile:2, fleur-des-champs:1",
+   "donne": "meuble-pot-fleurs:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-petit-vase",
+   "ingredients": "verre:1, tulipe-rose:1",
+   "donne": "meuble-petit-vase:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tasse",
+   "ingredients": "argile:2",
+   "donne": "meuble-tasse:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-theiere",
+   "ingredients": "argile:3, lingot-cuivre:1",
+   "donne": "meuble-theiere:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-bougies",
+   "ingredients": "miel-dore:1, lavande:1",
+   "donne": "meuble-bougies:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-cadre-photo",
+   "ingredients": "planche:1, verre:1",
+   "donne": "meuble-cadre-photo:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-armoire-rustique",
+   "ingredients": "planche:6, lingot-fer:1",
+   "donne": "meuble-armoire-rustique:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lampe-rustique",
+   "ingredients": "lingot-cuivre:1, verre:1",
+   "donne": "meuble-lampe-rustique:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-etabli",
+   "ingredients": "planche:4, lingot-fer:1",
+   "donne": "meuble-etabli:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-cheminee",
+   "ingredients": "brique:8, pierre:6",
+   "donne": "meuble-cheminee:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-bibliotheque",
+   "ingredients": "planche:8, resine:2",
+   "donne": "meuble-bibliotheque:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-baignoire-rustique",
+   "ingredients": "planche:4, lingot-cuivre:3",
+   "donne": "meuble-baignoire-rustique:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-miroir-rustique",
+   "ingredients": "verre:3, bois-dur:1",
+   "donne": "meuble-miroir-rustique:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-horloge-rustique",
+   "ingredients": "bois-dur:3, lingot-cuivre:2, verre:1",
+   "donne": "meuble-horloge-rustique:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-canape-rustique",
+   "ingredients": "bois-dur:3, laine-douce:4",
+   "donne": "meuble-canape-rustique:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "pain-dore",
+   "ingredients": "farine:2",
+   "donne": "pain-dore:1",
+   "seul3d": true
+  },
+  {
+   "id": "salade-fleurie",
+   "ingredients": "fleur-des-champs:2, tomate:1",
+   "donne": "salade-fleurie:1",
+   "seul3d": true
+  },
+  {
+   "id": "brioche",
+   "ingredients": "farine:2, beurre:1, oeuf-moelleux:1",
+   "donne": "brioche:1",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "sirop-lavande",
+   "ingredients": "lavande:2, miel-dore:1",
+   "donne": "sirop-lavande:1",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "croque-champi",
+   "ingredients": "farine:1, champignon:2, fromage:1",
+   "donne": "croque-champi:1",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "biscuit-tulipe",
+   "ingredients": "farine:1, beurre:1, tulipe-rose:2",
+   "donne": "biscuit-tulipe:1",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "fondue",
+   "ingredients": "fromage:3, pain-dore:1",
+   "donne": "fondue:1",
+   "niveau": 5,
+   "seul3d": true
+  },
+  {
+   "id": "pain-epices",
+   "ingredients": "farine:2, miel-dore:2, lavande:1",
+   "donne": "pain-epices:1",
+   "niveau": 5,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lit-cottage",
+   "ingredients": "planche:5, bois-dur:1, fleur-des-champs:3",
+   "donne": "meuble-lit-cottage:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-table-cottage",
+   "ingredients": "planche:4, fleur-des-champs:1",
+   "donne": "meuble-table-cottage:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chaise-cottage",
+   "ingredients": "planche:2, fleur-des-champs:1",
+   "donne": "meuble-chaise-cottage:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-armoire-cottage",
+   "ingredients": "planche:6, bois-dur:1, fleur-des-champs:2",
+   "donne": "meuble-armoire-cottage:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lampe-cottage",
+   "ingredients": "planche:1, lingot-cuivre:1, fleur-des-champs:2",
+   "donne": "meuble-lampe-cottage:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tapis-cottage",
+   "ingredients": "tissu-coton:2, fleur-des-champs:2",
+   "donne": "meuble-tapis-cottage:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lit-foret",
+   "ingredients": "planche:5, bois-dur:1, resine:3",
+   "donne": "meuble-lit-foret:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-table-foret",
+   "ingredients": "planche:4, resine:1",
+   "donne": "meuble-table-foret:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chaise-foret",
+   "ingredients": "planche:2, resine:1",
+   "donne": "meuble-chaise-foret:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-armoire-foret",
+   "ingredients": "planche:6, bois-dur:1, resine:2",
+   "donne": "meuble-armoire-foret:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lampe-foret",
+   "ingredients": "planche:1, lingot-cuivre:1, resine:2",
+   "donne": "meuble-lampe-foret:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tapis-foret",
+   "ingredients": "tissu-coton:2, resine:2",
+   "donne": "meuble-tapis-foret:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lit-mer",
+   "ingredients": "planche:5, bois-dur:1, verre:3",
+   "donne": "meuble-lit-mer:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-table-mer",
+   "ingredients": "planche:4, verre:1",
+   "donne": "meuble-table-mer:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chaise-mer",
+   "ingredients": "planche:2, verre:1",
+   "donne": "meuble-chaise-mer:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-armoire-mer",
+   "ingredients": "planche:6, bois-dur:1, verre:2",
+   "donne": "meuble-armoire-mer:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lampe-mer",
+   "ingredients": "planche:1, lingot-cuivre:1, verre:2",
+   "donne": "meuble-lampe-mer:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tapis-mer",
+   "ingredients": "tissu-coton:2, verre:2",
+   "donne": "meuble-tapis-mer:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lit-hiver",
+   "ingredients": "planche:5, bois-dur:1, laine-douce:3",
+   "donne": "meuble-lit-hiver:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-table-hiver",
+   "ingredients": "planche:4, laine-douce:1",
+   "donne": "meuble-table-hiver:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chaise-hiver",
+   "ingredients": "planche:2, laine-douce:1",
+   "donne": "meuble-chaise-hiver:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-armoire-hiver",
+   "ingredients": "planche:6, bois-dur:1, laine-douce:2",
+   "donne": "meuble-armoire-hiver:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lampe-hiver",
+   "ingredients": "planche:1, lingot-cuivre:1, laine-douce:2",
+   "donne": "meuble-lampe-hiver:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tapis-hiver",
+   "ingredients": "tissu-coton:2, laine-douce:2",
+   "donne": "meuble-tapis-hiver:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-cloture",
+   "ingredients": "bois:3",
+   "donne": "meuble-cloture:4",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-cloture-blanche",
+   "ingredients": "planche:2, coton:1",
+   "donne": "meuble-cloture-blanche:4",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-muret",
+   "ingredients": "pierre:4",
+   "donne": "meuble-muret:3",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chemin-pierre",
+   "ingredients": "pierre:2",
+   "donne": "meuble-chemin-pierre:4",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chemin-bois",
+   "ingredients": "bois:2",
+   "donne": "meuble-chemin-bois:4",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chemin-gravier",
+   "ingredients": "pierre:1, sable-dore:1",
+   "donne": "meuble-chemin-gravier:6",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-massif-fleuri",
+   "ingredients": "fleur-des-champs:3, tulipe-rose:2",
+   "donne": "meuble-massif-fleuri:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-banc-jardin",
+   "ingredients": "planche:3, lingot-fer:1",
+   "donne": "meuble-banc-jardin:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lampion",
+   "ingredients": "fil-soie:1, bois:1, braise-vive:1",
+   "donne": "meuble-lampion:2",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-parasol",
+   "ingredients": "planche:2, tissu-coton:2",
+   "donne": "meuble-parasol:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-mare",
+   "ingredients": "pierre:8, argile:4",
+   "donne": "meuble-mare:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-fontaine",
+   "ingredients": "pierre:10, brique:4, lingot-cuivre:2",
+   "donne": "meuble-fontaine:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-arche-fleurie",
+   "ingredients": "bois-dur:2, tulipe-rose:3, fleur-des-champs:3",
+   "donne": "meuble-arche-fleurie:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-balancoire",
+   "ingredients": "bois-dur:3, fil-soie:2",
+   "donne": "meuble-balancoire:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
   }
  ]
 }

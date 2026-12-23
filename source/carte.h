@@ -22,6 +22,8 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_MISSIONS,                 /* le tableau des missions du jour (succes.h) */
        HB_RAID,                     /* le portail du raid du week-end (raid.h) */
        HB_PHOTOS,                   /* le panneau des photos du Village des Joueurs (album.h) */
+       HB_COMMANDES,                /* le tableau des commandes des habitants (commandes.h) */
+       HB_RECOLTE,                  /* un arbre à couper, un rocher à casser… posé dans l'éditeur de cartes (role = la sorte, recolte.h) */
        HB_CHANTIER };               /* l'échafaudage du Grand Chantier en cours (vivant.h, chantiers3d.json) */
 static void boutiquesPlacer(void);    /* boutiques.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
@@ -680,9 +682,9 @@ static int carteCharger(const char *id) {
                  : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE
                  : cJSON_GetObjectItem(o, "minijeu") ? HB_MINIJEU : cJSON_GetObjectItem(o, "concours") ? HB_CONCOURS
-                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : cJSON_IsTrue(cJSON_GetObjectItem(o, "livreOr")) ? HB_LIVRE : HB_PNJ;
+                 : cJSON_GetObjectItem(o, "recolte") ? HB_RECOLTE : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : cJSON_IsTrue(cJSON_GetObjectItem(o, "livreOr")) ? HB_LIVRE : HB_PNJ;
         h->terrain = (int)jnum(o, "terrain", 0);
-        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : "role", ""));
+        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_RECOLTE ? "recolte" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);

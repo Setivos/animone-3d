@@ -384,7 +384,7 @@ captures `71a` à `71e` (et `69e` : la maison de Zoé).
 - **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin et véranda). Le NAS garde tout dans `donnees/visites.json`
   (`/api/jeu/quartier_livre`, `quartier_mot`, `quartier_arroser`) ; le propriétaire l'apprend en rentrant.
 - Les cuisinières, établis et machines à coudre sont **droits**, dos au mur, et redessinés. Modèles : `python3 tools/meubles3d.py`, `python3 tools/meubles_maison.py`.
-Scénario : étape 100 (captures 100a à 100r), `enligne` (Sam écrit et arrose chez Zoé), `tactile` (98w, 98x).
+Scénario : étape 100 (captures 100a à 100r), `enligne` (Sam écrit et arrose chez Zoé), `tactile` (98za, 98zb).
 
 ### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
 
@@ -625,6 +625,22 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
 - **Tout se règle** (`contenu/nature3d.json`) : atelier → Nature. Chaque carte peut avoir son vent et son brouillard (Cartes → Réglages
   de la carte). Les images sont dans Modèles 3D → Textures, les oiseaux, papillons et poissons (`vie-…`) dans Modèles 3D → Décors, où
   chaque décor a aussi sa case « Souple au vent ».
+
+### Récolte, craft, cuisine et commandes (demande de steve, 2026-12-23)
+
+- **Récolte** (`source/recolte.h`) : des arbres à couper, des rochers à casser, des fleurs à cueillir sur les cartes, toujours aux mêmes endroits ;
+  ils repoussent en quelques heures. On se met devant et on appuie sur A : le héros sort sa hache ou sa pioche.
+- **Établi** (dans les villages, à côté du tableau des commandes) : planches, briques, lingots, soins, meubles… Certains meubles demandent un **plan**.
+- **Outils** (`source/outils.h`) : hache, pioche, arrosoir et canne à pêche s'améliorent à l'établi, quatre niveaux chacun : moins de coups,
+  plus d'objets, plus de cases arrosées, le poisson mord plus vite et la zone verte est plus large.
+- **Cuisine** : la première ligne de la cuisinière, « Essayer un mélange », met de 1 à 4 ingrédients dans la marmite. Le bon mélange fait un
+  nouveau plat, noté dans le **carnet de recettes** (menu → Collection → Recettes, « 12 / 70 ») ; raté, c'est une potée surprise.
+- **Commandes** (`source/commandes.h`) : chaque jour, trois habitants demandent quelque chose au tableau des villages ; ils paient en pièces et
+  parfois avec un plan de meuble ou une recette.
+
+Tout se règle dans l'atelier → Vie au village → **Craft et cuisine** (`contenu/craft3d.json`) et **Compétences et recettes** (case « À trouver » :
+la recette reste cachée tant que le joueur n'a pas le plan), puis « Publier ». Dans l'éditeur de cartes, l'habitant « À récolter » pose un arbre, un
+rocher ou des fleurs à la main. `python3 tools/craft3d.py` ajoute au contenu les objets, recettes et modèles de départ, sans toucher à ce qui y est déjà.
 
 ### Photos du village, village qui grandit, Animone en liberté (demandes de steve, 2026-12-21)
 
