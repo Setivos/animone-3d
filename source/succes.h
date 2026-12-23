@@ -172,7 +172,8 @@ static void missionsDessiner2D(void) {
         if (L[k].but > 0) vRectR(x + 24, y + 62, fmaxf(22, bw * L[k].prog / L[k].but), 24, 11, C4(fini ? 0x7ed6a0 : 0xffd84a, 1));
         snprintf(b, sizeof b, "%d / %d", L[k].prog, L[k].but); vTexte(b, x + 24 + bw / 2, y + 74, 16, 0x2b2236);
         if (m >= 0) { char r[100] = ""; size_t l = 0;
-            if (MOD[m].recompense[0]) { char id[40]; int q = lireDon(MOD[m].recompense, id, sizeof id); if (objetDe(id)) l += (size_t)snprintf(r + l, sizeof r - l, "%d x %s", q, objetNom(id)); }
+            if (MOD[m].recompense[0]) { char id[40]; int q = lireDon(MOD[m].recompense, id, sizeof id); if (objetDe(id)) { l += (size_t)snprintf(r + l, sizeof r - l, "%d x %s", q, objetNom(id)); iconeObjet(id, vx(x + 496), vy(y + 32), 52 * MJK, 1); } }
+            else if (MOD[m].argent > 0) uiIco("piece", vx(x + 496), vy(y + 32), 52 * MJK, 1);
             if (MOD[m].argent > 0) snprintf(r + l, sizeof r - l, "%s%d pièces", l ? " + " : "", MOD[m].argent);
             texte(r, vx(x + 470), vy(y + 64), 17 * MJK, C4(0x6d6077, 1)); }
         if (L[k].fait) vTexte("Reçue !", x + 700, y + 30, 20, 0x3d9a5a);

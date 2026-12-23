@@ -1,18 +1,20 @@
 {
+ "_aide": "Les couleurs et le style des menus du jeu 3D (atelier → Thème ; ecran2d.h). style : cosy (rond, cousu) ou pixel (l'habillage d'Animone 2D).",
+ "style": "cosy",
  "couleurs": {
-  "encre": "#2f4030",
-  "creme": "#f7f9ee",
-  "rose": "#e9a35b",
-  "menthe": "#8fd18a",
-  "ciel": "#9fd4c6",
-  "soleil": "#f4cf62",
-  "focus": "#e07b39",
-  "gris": "#dfe4d6",
-  "doux": "#6c7f5f",
-  "doux2": "#4f6146",
-  "clair": "#eef6e4"
+  "encre": "#5b3a29",
+  "creme": "#fff8ea",
+  "rose": "#f7a1a8",
+  "menthe": "#a5d6a0",
+  "ciel": "#a3d5ec",
+  "soleil": "#ffd37a",
+  "focus": "#f2845c",
+  "gris": "#e9dcc8",
+  "doux": "#a07d62",
+  "doux2": "#7b5a45",
+  "clair": "#fff1d9"
  },
- "coins": 0.4,
+ "coins": 1.0,
  "ombres": true,
  "hud": {
   "heure": true,
@@ -26,7 +28,6 @@
   "autre": "fondu"
  },
  "ombresPortees": false,
- "pixel": true,
  "visuel": {
   "solFondu": true,
   "solVariantes": true,
@@ -42,13 +43,13 @@
   "hudTaille": 0
  },
  "menu": [
-  "#b9e4a8",
-  "#f4dc8a",
-  "#f2c09a",
-  "#e8d3a2",
-  "#c4e3d3",
-  "#bcd9c0",
-  "#d9e2b8",
-  "#dfe4d6"
+  "#b5dfa6",
+  "#ffd88a",
+  "#f9b9b7",
+  "#f6c49a",
+  "#b4ddee",
+  "#c3cff0",
+  "#d9c6ec",
+  "#e9dcc8"
  ]
 }

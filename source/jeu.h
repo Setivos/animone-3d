@@ -154,7 +154,9 @@ static int condition(const char *s) {
 /* ---- le sac ---- */
 /* « bulle » (la Bulle simple) est comptée dans P.bulles ; les autres sortes (Super Bulle, Bulle Onde…) sont des objets du sac */
 static int sacCompte(const char *id) { if (!strcmp(id, "bulle")) return P.bulles; for (int i = 0; i < P.nsac; i++) if (!strcmp(P.sac[i].id, id)) return P.sac[i].n; return 0; }
+static void objetRecu(const char *id, int n);          /* icones.h : « + 2 Planche » à l'écran, avec son icône */
 static void sacAjouter(const char *id, int n) {
+    objetRecu(id, n);
     if (!strcmp(id, "bulle")) { P.bulles += n; if (P.bulles < 0) P.bulles = 0; return; }
     for (int i = 0; i < P.nsac; i++) if (!strcmp(P.sac[i].id, id)) { P.sac[i].n += n; if (P.sac[i].n <= 0) { P.sac[i] = P.sac[--P.nsac]; } return; }
     if (n > 0 && P.nsac < MAX_SAC) { snprintf(P.sac[P.nsac].id, 32, "%s", id); P.sac[P.nsac++].n = n; }

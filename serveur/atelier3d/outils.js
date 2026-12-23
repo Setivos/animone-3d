@@ -46,6 +46,7 @@ const OU_QUOI = [
   ['Écrire une quête, voir qui la donne et qui pose ses drapeaux', 'schema', 'Monde et aventure → Schéma des quêtes (et Quêtes pour la fiche complète).'],
   ['Régler un nouvel Animone ou un dresseur trop fort', 'equilibre', 'Animones et combats → Équilibre (simulateur de combats et bilan).'],
   ['Planifier les fêtes, concours, jours du raid, week-ends d\'XP', 'calendrier', 'Activités → 📅 Calendrier.'],
+  ['Changer l\'icône d\'un objet ou d\'un menu, importer une image', 'nas-icones', 'Images et sons → Icônes : forme, couleurs, petit visage, ou un PNG.'],
   ['Les couleurs et les coins des menus du jeu', 'theme', 'Images et sons → Thème.'],
   ['Remplacer une musique, un bruitage, le cri d\'un Animone', 'sons', 'Images et sons → Sons.'],
   ['Le guide du joueur (Options → Guide du joueur)', 'guide', 'Monde et aventure → 📗 Guide du joueur.'],
@@ -208,7 +209,10 @@ PAGES.tests = async z => {
 const THEME_DEFAUT = {
   couleurs: {encre: '#4a3550', creme: '#fffaf2', rose: '#ff8fb8', menthe: '#7fd6b0', ciel: '#8fd0ff', soleil: '#ffd86b',
              focus: '#ff5c99', gris: '#e9dfe6', doux: '#8a6f95', doux2: '#6b5577', clair: '#fff0f6'},
-  menu: ['#a8e6c0', '#ffe08a', '#ffb3d1', '#ffd0a8', '#c7e8ff', '#b8d8ff', '#e0d0ff', '#e9dfe6'], coins: 1, ombres: true, pixel: true};
+  menu: ['#a8e6c0', '#ffe08a', '#ffb3d1', '#ffd0a8', '#c7e8ff', '#b8d8ff', '#e0d0ff', '#e9dfe6'], coins: 1, ombres: true};
+const THEME_COSY = {
+  couleurs: {encre: '#5b3a29', creme: '#fff8ea', rose: '#f7a1a8', menthe: '#a5d6a0', ciel: '#a3d5ec', soleil: '#ffd37a', focus: '#f2845c', gris: '#e9dcc8', doux: '#a07d62', doux2: '#7b5a45', clair: '#fff1d9'},
+  menu: ['#b5dfa6', '#ffd88a', '#f9b9b7', '#f6c49a', '#b4ddee', '#c3cff0', '#d9c6ec', '#e9dcc8'], coins: 1, ombres: true, style: 'cosy'};
 const THEME_NOMS = {
   encre: ['Encre', 'les contours et le texte'], creme: ['Crème', 'le fond des fenêtres'], rose: ['Rose', 'les noms, la touche A, les petits accents'],
   menthe: ['Menthe', 'les boutons « oui »'], ciel: ['Ciel', 'la barre d\'expérience'], soleil: ['Soleil', 'les pièces, les médailles'],
@@ -216,7 +220,8 @@ const THEME_NOMS = {
   doux: ['Texte doux', 'les petites indications'], doux2: ['Texte doux foncé', 'les détails dans les menus'], clair: ['Clair', 'les fonds pâles et les voiles']};
 const MENU_NOMS = ['Équipe', 'Sac', 'Animopédia', 'Carnet', 'Qui joue ?', 'Sauvegarder', 'Options', 'Fermer'];
 const THEMES_PRETS = {
-  'Bonbon (d\'origine)': THEME_DEFAUT,
+  'Cosy (celui du jeu)': THEME_COSY,
+  'Bonbon (Animone 2D)': THEME_DEFAUT,
   'Forêt': {couleurs: {encre: '#2f4030', creme: '#f7f9ee', rose: '#e9a35b', menthe: '#8fd18a', ciel: '#9fd4c6', soleil: '#f4cf62', focus: '#e07b39', gris: '#dfe4d6', doux: '#6c7f5f', doux2: '#4f6146', clair: '#eef6e4'},
             menu: ['#b9e4a8', '#f4dc8a', '#f2c09a', '#e8d3a2', '#c4e3d3', '#bcd9c0', '#d9e2b8', '#dfe4d6'], coins: 0.8},
   'Nuit étoilée': {couleurs: {encre: '#232046', creme: '#f3f1ff', rose: '#a98bff', menthe: '#7fd0d6', ciel: '#7fb0ff', soleil: '#ffd86b', focus: '#8a6bff', gris: '#dcd8ef', doux: '#6d6795', doux2: '#4e4878', clair: '#ebe7ff'},
@@ -225,9 +230,9 @@ const THEMES_PRETS = {
             menu: ['#a6e9dc', '#ffe39a', '#ffc6b8', '#ffd9a6', '#bfe4ff', '#a9cff5', '#cfe0ff', '#d9e8f2'], coins: 1}};
 PAGES.theme = async z => {
   const f = await ouvrir('theme.json'), T = f.donnees;
-  T.couleurs = Object.assign({}, THEME_DEFAUT.couleurs, T.couleurs || {});
-  if (!Array.isArray(T.menu) || T.menu.length !== 8) T.menu = THEME_DEFAUT.menu.slice();
-  if (T.coins == null) T.coins = 1; if (T.ombres == null) T.ombres = true; if (T.pixel == null) T.pixel = true;
+  T.couleurs = Object.assign({}, THEME_COSY.couleurs, T.couleurs || {});
+  if (!Array.isArray(T.menu) || T.menu.length !== 8) T.menu = THEME_COSY.menu.slice();
+  if (T.coins == null) T.coins = 1; if (T.ombres == null) T.ombres = true; if (T.style == null) T.style = 'cosy';
   const ch = () => { changer('theme.json'); apercu(); };
   const ap = el('div'), reglages = el('div', {class: 'carte'});
   function apercu() {
@@ -250,7 +255,7 @@ PAGES.theme = async z => {
       el('h2', {}, 'Les boutons du menu'), el('div', {class: 'outils'}, ...T.menu.map((m, i) => el('label', {class: 'aide', style: 'text-align:center;width:70px'}, couleur(m, v => { T.menu[i] = v; }), el('br'), MENU_NOMS[i]))),
       el('h2', {}, 'Forme'), el('div', {class: 'f-ligne'}, el('label', {}, 'Coins'), el('input', {type: 'range', min: .2, max: 1.6, step: .1, value: T.coins, oninput: e => { T.coins = +e.target.value; ch(); }})),
       el('label', {}, el('input', {type: 'checkbox', checked: !!T.ombres, onchange: e => { T.ombres = e.target.checked; ch(); }}), ' une ombre sous les fenêtres'), el('br'),
-      el('label', {}, el('input', {type: 'checkbox', checked: !!T.pixel, onchange: e => { T.pixel = e.target.checked; ch(); }}), ' l\'habillage en pixel art (duel/habillage-ui.png) ; décoché : les formes douces'),
+      el('div', {class: 'f-ligne'}, el('label', {}, 'Style'), el('select', {onchange: e => { T.style = e.target.value; ch(); }}, ...[['cosy', 'Cosy : formes rondes, coutures, icônes dessinées'], ['pixel', 'Pixel art, comme Animone 2D']].map(([v, n]) => { const o = el('option', {value: v}, n); o.selected = T.style === v; return o; }))),
       el('div', {class: 'outils'}, el('button', {class: 'b gris petit', onclick: () => fenetreVersions('theme.json', () => onglet('theme'))}, 'Versions')));
   }
   z.append(el('h2', {class: 'titre'}, 'Thème des menus'), el('p', {class: 'aide'}, 'Les couleurs et la forme des menus du jeu (le menu d\'Animone 2D repris par menus2d.h, le Duel, les dialogues). Enregistrer en haut : les consoles le prennent au prochain lancement.'),

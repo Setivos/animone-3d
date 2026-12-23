@@ -511,13 +511,11 @@ static void menusDessiner(void) {
         int n = pageLignes();
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             int i = MN.premier + k;
-            if (MN.cible >= 0) { Mon *m = &P.equipe[i]; snprintf(b, sizeof b, "%d/%d PV", m->pv, m->pvmax); ligneListe(k, i == MN.sel, m->surnom, b); }
+            if (MN.cible >= 0) { Mon *m = &P.equipe[i]; snprintf(b, sizeof b, "%d/%d PV", m->pv, m->pvmax); ligneEsp(m->esp); ligneListe(k, i == MN.sel, m->surnom, b); }
             else { const char *id = sacId(i); snprintf(b, sizeof b, "x %d", sacCompte(id)); ligneListe(k, i == MN.sel, i == 0 ? "Bulle" : objetNom(id), b); }
         }
         if (n <= 1 && MN.cible < 0) texte("Ton sac est presque vide : ouvre les coffres, cueille des baies, va en boutique !", lx, ly + 80 * ECH, 19 * ECH, C4(0x6c7f5f, 1));
-        { const char *id = sacId(MN.cible >= 0 ? MN.cible : MN.sel); cJSON *o = objetDe(id);
-          texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2f4030, 1));
-          texteBloc(jstr(o, "description", ""), dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+        { const char *id = sacId(MN.cible >= 0 ? MN.cible : MN.sel); snprintf(b, sizeof b, "tu en as %d", sacCompte(id)); pageObjet(id, NULL, b, NULL); }
         aide(MN.cible >= 0 ? "A : utiliser    B : retour" : "A : utiliser    B : retour");
         break; }
     case PG_DEX: dexDessiner(); break;
@@ -543,9 +541,9 @@ static void menusDessiner(void) {
             "L'herbe, les fleurs et les arbres ondulent au vent et s'écartent quand on passe. Immobiles : un peu plus léger pour la console.",
             "Touffes d'herbe, reflets du décor dans l'eau, traces, animaux. Automatique : tout, puis moins si le jeu ralentit. Légers : le plus rapide.",
             "Normal : le lointain s'estompe doucement. Léger : on voit plus loin. Proche : le plus fluide, le lointain n'est pas dessiné. Aucun : pas de brouillard.", ""};
-        texteBloc(AIDE[MN.sel], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
+        pageObjet("ui:options", OPT_NOMS[MN.sel], val[MN.sel] && val[MN.sel][0] ? val[MN.sel] : "Réglage", AIDE[MN.sel]);
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
-                              texteBloc(b, dx, ly + 160 * ECH, dw, 18 * ECH, C4(0x8a5a2b, 1)); }
+                              texteBloc(b, dx, guideBas() - 52 * ECH, dw - 20 * ECH, 17 * ECH, C4(0x8a5a2b, 1)); }
         aide("A, gauche ou droite : changer    B : retour");
         break; }
     case PG_QUIJOUE: {
@@ -586,22 +584,18 @@ static void menusDessiner(void) {
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) {
             const char *id = MN.marchand->vend[MN.premier + k]; int pk = btqPrix(MN.marchand, MN.premier + k); const char *jt = btqJeton(MN.marchand);
             if (jt) snprintf(b, sizeof b, "%d jeton%s", pk, pk > 1 ? "s" : ""); else snprintf(b, sizeof b, "%d pièces", pk >= 0 ? pk : prixBoutique(id));
-            if (!strcmp(id, TENUES_LIGNE)) { ligneListe(k, MN.premier + k == MN.sel, tenuesTitre(), "essayer"); continue; }
-            if (!strcmp(id, "booster-duel")) { char nm[64]; int pr; duelBoosterInfo(0, nm, sizeof nm, &pr); snprintf(b, sizeof b, "dès %d pièces", pr); ligneListe(k, MN.premier + k == MN.sel, nm, b); continue; }
-            ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
+            if (!strcmp(id, TENUES_LIGNE)) { ligneIco("ui:apparence"); ligneListe(k, MN.premier + k == MN.sel, tenuesTitre(), "essayer"); continue; }
+            if (!strcmp(id, "booster-duel")) { char nm[64]; int pr; duelBoosterInfo(0, nm, sizeof nm, &pr); snprintf(b, sizeof b, "dès %d pièces", pr); ligneIco(id); ligneListe(k, MN.premier + k == MN.sel, nm, b); continue; }
+            ligneIco(id); ligneListe(k, MN.premier + k == MN.sel, objetNom(id), b);
         }
         if (n && !strcmp(MN.marchand->vend[MN.sel], TENUES_LIGNE)) {
-            texte(tenuesTitre(), dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            texteBloc("Des vêtements, chapeaux et accessoires vendus seulement en ce moment. Essaie-les avant d'acheter : ils restent ensuite dans ta garde-robe.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
-        else if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel")) {
-            texte("Boosters de cartes", dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            texteBloc("Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium.", dx, ly + 50 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
-        else if (n) { const char *id = MN.marchand->vend[MN.sel];
-            texte(objetNom(id), dx, ly, 28 * ECH, C4(0x2f4030, 1));
-            if (btqJeton(MN.marchand)) snprintf(b, sizeof b, "Dans ton sac : %d     Tes jetons : %d", sacCompte(id), sacCompte(btqJeton(MN.marchand)));
-            else snprintf(b, sizeof b, "Dans ton sac : %d", sacCompte(id));
-            texte(b, dx, ly + 40 * ECH, 21 * ECH, C4(0x8a5a2b, 1));
-            texteBloc(jstr(objetDe(id), "description", ""), dx, ly + 80 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1)); }
+            pageObjet("ui:apparence", tenuesTitre(), "Garde-robe", "Des vêtements, chapeaux et accessoires vendus seulement en ce moment. Essaie-les avant d'acheter : ils restent ensuite dans ta garde-robe."); }
+        else if (n && !strcmp(MN.marchand->vend[MN.sel], "booster-duel"))
+            pageObjet("ui:cartes", "Boosters de cartes", "Duel d'Animones", "Des sachets de cartes du Duel d'Animones : Standard, Élémentaire (un seul type) ou Premium.");
+        else if (n) { const char *id = MN.marchand->vend[MN.sel], *jt = btqJeton(MN.marchand); int pk = btqPrix(MN.marchand, MN.sel), prix = pk >= 0 ? pk : prixBoutique(id), a = jt ? sacCompte(jt) : P.argent;
+            snprintf(b, sizeof b, "Dans ton sac : %d", sacCompte(id)); float y = pageObjet(id, NULL, b, NULL);
+            if (jt) snprintf(b, sizeof b, "%d jeton%s (tu en as %d)", prix, prix > 1 ? "s" : "", a); else snprintf(b, sizeof b, "%d pièces", prix);
+            pageLigneIco(jt ? jt : "ui:piece", b, y + 14 * ECH, a >= prix ? 0x3d9a5a : 0xd9534f); }
         aide("A : acheter    B : partir");
         break; }
     default: vieDessinerPage(); break;

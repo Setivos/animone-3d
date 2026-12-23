@@ -91,7 +91,7 @@ static float meubleAngle(int x, int z) {
 /* le style a-t-il sa propre variante (son modèle, ses textures) dans meubles3d.json ? sinon : le modèle de base, teinté */
 static int meubleAVariante(const char *sorte, int st) { return st > 0 && varianteDe(meubleJSON(sorte), STYLES_MEUBLE[st]) != NULL; }
 /* les maillages des meubles : un par sorte (et par style qui a sa variante), faits à la demande */
-static struct { char sorte[28]; int st; Mesh m; AnimM *a; Lumiere lum; } MEUB[200];     /* a : ses pièces qui bougent (anime3d.h) ; lum : la lumière qu'il fait (r = 0 : aucune ; eclairage.h) */
+static struct { char sorte[28]; int st; Mesh m; AnimM *a; Lumiere lum; V3 mn, mx; } MEUB[200];     /* a : ses pièces qui bougent (anime3d.h) ; lum : la lumière qu'il fait (r = 0 : aucune ; eclairage.h) */
 static int NMEUB;
 static int meubleMaille(const char *sorte, int st) {
     if (!meubleAVariante(sorte, st)) st = 0;
@@ -107,7 +107,10 @@ static int meubleMaille(const char *sorte, int st) {
     if (!ok)       /* une sorte inconnue : une caisse en bois */
         { cBoite(&c, transfo(v3(0, .25f, 0), v3(0, 0, 0), v3(.3f, .25f, .3f)), couleurHex("#a8743e"), 0);
           cBoite(&c, transfo(v3(0, .25f, .301f), v3(0, 0, 0), v3(.22f, .17f, .001f)), couleurHex("#6b4426"), 0); }
-    snprintf(MEUB[NMEUB].sorte, sizeof MEUB[NMEUB].sorte, "%s", sorte); MEUB[NMEUB].st = st; MEUB[NMEUB].m = envoyer(&c);
+    snprintf(MEUB[NMEUB].sorte, sizeof MEUB[NMEUB].sorte, "%s", sorte); MEUB[NMEUB].st = st;
+    { V3 mn = v3(9, 9, 9), mx = v3(-9, -9, -9); for (int i = 0; i < c.n; i++) { const float *q = c.v + i * VF; mn = v3(fminf(mn.x, q[0]), fminf(mn.y, q[1]), fminf(mn.z, q[2])); mx = v3(fmaxf(mx.x, q[0]), fmaxf(mx.y, q[1]), fmaxf(mx.z, q[2])); }
+      MEUB[NMEUB].mn = mn; MEUB[NMEUB].mx = mx; }      /* sa taille : pour cadrer son icône (meubleIconeRendre) */
+    MEUB[NMEUB].m = envoyer(&c);
     return NMEUB++;
 }
 static Mesh *meubleMesh(const char *sorte, int st) { return &MEUB[meubleMaille(sorte, st)].m; }
@@ -133,6 +136,45 @@ static void meubleDessinerM(const char *id, M4 m, float alpha, float pulse) {
     dessiner(&MEUB[k].m, m, t[0] * pulse, t[1] * pulse, t[2] * pulse, alpha);
     animeDessiner(MEUB[k].a, m, v3(t[0] * pulse, t[1] * pulse, t[2] * pulse), alpha, alpha < 1 ? 0 : -1);
     if (alpha < 1) glDisable(GL_BLEND);
+}
+/* l'icône d'un meuble (icones.h) : son modèle, vu de trois quarts, avec un contour foncé comme les icônes dessinées */
+static GLuint meubleIconeRendre(const char *id) {
+    enum { T_MI = 256 };
+    char sorte[28]; int st; meubleSorte(id, sorte, sizeof sorte, &st);
+    if (!meubleJSON(sorte)) return 0;
+    int k = meubleMaille(sorte, st); if (!MEUB[k].m.n) return 0;
+    GLint avant = 0, vue[4]; glGetIntegerv(GL_FRAMEBUFFER_BINDING, &avant); glGetIntegerv(GL_VIEWPORT, vue); GLboolean ciseaux = glIsEnabled(GL_SCISSOR_TEST);
+    GLuint tex, prof, fbo;
+    glGenTextures(1, &tex); glBindTexture(GL_TEXTURE_2D, tex); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, T_MI, T_MI, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glGenRenderbuffers(1, &prof); glBindRenderbuffer(GL_RENDERBUFFER, prof); glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT16, T_MI, T_MI);
+    glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, prof);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE) {
+        M4 vp0 = VP; V3 cam0 = CAM; Ambiance amb0 = SCENE_A, a = C.amb; int note0;
+        if (ciseaux) glDisable(GL_SCISSOR_TEST);
+        a.nuit = 0; a.brumeProche = 50; a.brumeLoin = 100; a.soleil = v3(.4f, .8f, .6f); a.soleilC = v3(1, .97f, .9f); a.ciel = v3(.78f, .82f, .88f); a.sol = v3(.6f, .54f, .48f);
+        V3 mn = MEUB[k].mn, mx = MEUB[k].mx, c = v3((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2); float r = fmaxf(.12f, vlen(vsub(mx, mn)) / 2);
+        V3 oeil = vadd(c, vmul(vnorm(v3(.75f, .62f, 1.1f)), r * 3.35f));
+        const float *t = TEINTES[meubleAVariante(sorte, st) ? 0 : st];
+        glViewport(0, 0, T_MI, T_MI); glDepthMask(GL_TRUE); glClearColor(.36f, .2f, .12f, 0); glClear(GL_COLOR_BUFFER_BIT);
+        for (int p = 0; p < 9; p++) {                 /* huit fois en foncé, un peu décalé, puis pour de vrai ; à l'envers, comme une image lue d'un fichier */
+            float an = p * 2 * PI / 8; int dx = p < 8 ? (int)roundf(cosf(an) * 5) : 0, dy = p < 8 ? (int)roundf(sinf(an) * 5) : 0;
+            glViewport(dx, dy, T_MI, T_MI); glClear(GL_DEPTH_BUFFER_BIT);
+            scene3D(m4regard(oeil, c, v3(0, 1, 0)), m4mul(m4echelle(v3(1, -1, 1)), m4persp(36 * PI / 180, 1, .05f, 40)), oeil, &a); glFrontFace(GL_CW); note0 = ECL.note; ECL.note = 0;
+            float s = p < 8 ? .22f : 1; if (p < 8) glUniform1f(U3.brut, 1);
+            dessiner(&MEUB[k].m, m4id(), t[0] * s, t[1] * s * (p < 8 ? .8f : 1), t[2] * s * (p < 8 ? .7f : 1), 1);
+            animeDessiner(MEUB[k].a, m4id(), v3(t[0] * s, t[1] * s, t[2] * s), 1, 0);
+            if (p < 8) glUniform1f(U3.brut, 0);
+            ECL.note = note0;
+        }
+        glFrontFace(GL_CCW);
+        VP = vp0; CAM = cam0; SCENE_A = amb0; plansCalculer();
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, (GLuint)avant); glDeleteFramebuffers(1, &fbo); glDeleteRenderbuffers(1, &prof);
+    glViewport(vue[0], vue[1], vue[2], vue[3]); if (ciseaux) glEnable(GL_SCISSOR_TEST);
+    return tex;
 }
 static M4 meubleRepere(int x, int z) { return m4mul(m4trans(v3(x + .5f, hauteurSol(x + .5f, z + .5f), z + .5f)), m4rotY(meubleAngle(x, z))); }
 static void meubleDessiner(const char *id, int x, int z, float alpha, float pulse) { meubleDessinerM(id, meubleRepere(x, z), alpha, pulse); }
@@ -421,8 +463,8 @@ static void decorDessiner2D(void) {
         texte("Main vide", xc + 20 * ECH, by + 12 * ECH, 25 * ECH, C4(0x2b2236, 1));
         texte("pour ranger ce qui est posé", xc + 20 * ECH, by + 46 * ECH, 18 * ECH, C4(0x6d6077, 1));
     } else if (DEC.nliste) {
-        snprintf(b, sizeof b, "%s", nomObjet(DEC.liste[DEC.sel])); texte(b, xc + 20 * ECH, by + 12 * ECH, 25 * ECH, C4(0x2b2236, 1));
-        snprintf(b, sizeof b, "x%d  (%d/%d)", sacCompte(DEC.liste[DEC.sel]), DEC.sel + 1, DEC.nliste); texte(b, xc + 20 * ECH, by + 46 * ECH, 18 * ECH, C4(0x6d6077, 1));
+        snprintf(b, sizeof b, "%s", nomObjet(DEC.liste[DEC.sel])); iconeObjet(DEC.liste[DEC.sel], xc + 44 * ECH, by + bh / 2, 76 * ECH, 1); texte(b, xc + 88 * ECH, by + 12 * ECH, fminf(25 * ECH, 25 * ECH * (wc - 100 * ECH) / fmaxf(1, largeurTexte(b, 25 * ECH))), C4(0x2b2236, 1));
+        snprintf(b, sizeof b, "x%d  (%d/%d)", sacCompte(DEC.liste[DEC.sel]), DEC.sel + 1, DEC.nliste); texte(b, xc + 88 * ECH, by + 46 * ECH, 18 * ECH, C4(0x6d6077, 1));
     } else texteC("Aucun meuble", xc + wc / 2, by + 24 * ECH, 25 * ECH, C4(0x6d6077, 1));
     if (!DEC.mode) { int a = decorAction();
         bouton2D(a == DA_RANGER ? "Ranger" : a == DA_DESSUS ? "Poser dessus" : a == DA_PLEIN ? "Plein" : "Poser", xp, by, wp, bh,
