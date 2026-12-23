@@ -8,17 +8,23 @@ on:
       numero:
         description: "Numéro <n> de la Release v0.1.<n>"
         required: true
+      sans_tests:
+        description: "Publier sans jouer les tests (exceptionnel, sur demande de steve)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 jobs:
   tests:                         # si le scénario de test échoue, rien n'est publié
+    if: ${{ !inputs.sans_tests }}
     uses: ./.github/workflows/tests.yml
 
   switch:
     name: Switch (.nro)
     needs: tests
+    if: ${{ !cancelled() && (needs.tests.result == 'success' || (inputs.sans_tests && needs.tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     container: devkitpro/devkita64:latest
     steps:
@@ -39,6 +45,7 @@ jobs:
   android:
     name: Android (APK)
     needs: tests
+    if: ${{ !cancelled() && (needs.tests.result == 'success' || (inputs.sans_tests && needs.tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     env:
       SDL_VERSION: 2.30.9
@@ -94,6 +101,7 @@ jobs:
   nas:
     name: Serveur du NAS (animone3d-nas.zip)
     needs: tests
+    if: ${{ !cancelled() && (needs.tests.result == 'success' || (inputs.sans_tests && needs.tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
