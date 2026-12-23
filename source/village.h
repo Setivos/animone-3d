@@ -467,7 +467,7 @@ static int jardinGesteMaj(float dt) {
     else if (JG.geste == GST_ARROSE && !fini && JG.t < 1.2f && natAlea() < dt * 30) { V3 av = v3(sinf(M.angle), 0, cosf(M.angle));
         particule(0, vadd(JOUEUR.main[1], vmul(av, .26f)), vadd(vmul(av, .35f + natAlea() * .3f), v3((natAlea() - .5f) * .2f, -.2f, (natAlea() - .5f) * .2f)), .45f, .022f, .012f, v3(.55f, .8f, 1), .85f); }
     if (fini) { JG.geste = 0; JG.parc = -1; return 0; }
-    if (JG.geste == GST_LABOURE && !JG.coups) { M.vitesse = 0; M.marche = 0; return 1; }
+    if (JG.geste == GST_LABOURE && !JG.coups && !MN.page && !M.nlignes && !V.choix) { M.vitesse = 0; M.marche = 0; return 1; }
     return 0;
 }
 static void planter(int pl) {
