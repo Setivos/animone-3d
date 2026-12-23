@@ -49,7 +49,8 @@ static void gesteFaire(int g) {
 }
 static void reactionsGesteFin(void);
 static void gesteArreter(void) { if (JOUEUR.geste) { JOUEUR.geste = 0; reactionsGesteFin(); } }
-static void gesteMarche(void) { if (JOUEUR.geste && JOUEUR.geste < GE_LANCE_LIGNE) gesteArreter(); }
+/* marcher arrête tous les gestes, sauf celui qu'on tient image par image (pousser un rocher : persoTenir) */
+static void gesteMarche(void) { if (JOUEUR.geste && JOUEUR.gFin > TEMPS + .12f) gesteArreter(); }
 static void gesteBoutonDessiner(float x, float y, float r) { smileyDessiner(EX_JOIE, x, y, r * .72f); }
 static void roueOuvrir(void) {
     if (!gestePossible()) { infoBreve(M.monture ? "Descends d'abord de ta monture (Y)." : "Pas ici !"); return; }

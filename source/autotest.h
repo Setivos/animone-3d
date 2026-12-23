@@ -3067,6 +3067,10 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 0) {
             int sain = 1; for (int g = 1; g < GE_NB; g++) { float ecart = 0; for (int k = 0; k < 40; k++) { PoseP p, z; gestePose(g, k * .1f, &p); gestePose(0, k * .1f, &z); const float *q = (const float *)&p, *r = (const float *)&z; for (size_t i = 0; i < sizeof p / sizeof *q; i++) { if (!(fabsf(q[i]) < 6.9f)) sain = 0; ecart = fmaxf(ecart, fabsf(q[i] - r[i])); } } if (ecart < .1f) sain = 0; }
             verifier(sain, "chaque geste a sa pose");
+            { int sansFin = 0, garde = 0, garde2; joueurMaillage();      /* aucune action ne continue sans fin (steve, 2026-12-23) */
+              for (int g = 1; g < GE_NB; g++) { persoGeste(&JOUEUR, g, 0); if (g >= GST_PARLE && JOUEUR.gFin > TEMPS + 3) sansFin++; gesteMarche(); if (JOUEUR.geste) garde++; }
+              persoTenir(&JOUEUR, GST_POUSSE); gesteMarche(); garde2 = JOUEUR.geste == GST_POUSSE; JOUEUR.geste = 0;
+              verifier(!sansFin, "toutes les actions finissent d'elles-mêmes"); verifier(!garde && garde2, "marcher arrête tous les gestes, sauf pousser un rocher"); }
             heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 20.6f); h = atHabitant("Lili");
             verifier(h && h->pm.c.vbo, "Lili est là"); if (!h) { ATH.phase = 0; suivante(); break; }
             h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 0; h->pm.geste = 0; M.angle = PI; poids = 0; ATH.phase = 1; AT.t = 0; break; }
@@ -3583,9 +3587,19 @@ static int autotestMaj(float dt) {
             for (int i = 0; i < FE.narbre; i++) manque += !decorJSON(FE.arbre[i].modele) || !decorJSON(FE.arbre[i].fruits); for (int i = 0; i < FE.nbete; i++) { char n[40]; snprintf(n, sizeof n, "animal-%s", FE.bete[i].id); manque += !decorJSON(n); }
             verifier(modeles >= 28 && !manque && FE.narbre == 4 && FE.nbete == 4 && FE.nrare == 3 && FE.nroles >= 8, "28 plantes, 4 arbres, 4 animaux : tous leurs modèles");
             mondeEntrer(FERME, 13.5f, 1.5f); int act = 0; for (int i = 0; i < C.nparc; i++) act += parcelleActive(&C.parc[i]); verifier(C.nparc == 30 && act == 6, "la ferme : 6 parcelles au départ sur 30");
-            sacAjouter("graine-radis", 3); FE_ICI(4.5f, 8.5f, 0); villageInteragir(); verifier(P.nlaboure == 1 && !P.njardin && !MN.page, "A laboure la terre"); villageInteragir(); verifier(MN.page == PG_GRAINES, "puis A propose les graines"); ATH.phase = 2; AT.t = 0; break; }
+            sacAjouter("graine-radis", 3); FE_ICI(4.5f, 8.5f, 0); villageInteragir(); verifier(P.nlaboure == 1 && !P.njardin && !MN.page, "A laboure la terre"); ATH.phase = 40; AT.t = 0; M.camAngle = 1.1f; CAMERA.voulu = 3.6f; break; }
+        /* le geste de la houe (steve, 2026-12-23) : deux coups, puis il reprend son repos ; marcher l'arrête */
+        if (ATH.phase == 40) {
+            if (AT.t > .27f && AT.t - dt <= .27f) { verifier(JOUEUR.geste == GST_LABOURE && !JG.coups, "il lève la houe"); capture("101b1-houe-levee"); }
+            if (AT.t > .52f && AT.t - dt <= .52f) { verifier(JG.coups == 1, "la houe touche la terre"); capture("101b2-houe-terre"); }
+            if (AT.t < 1.9f) break;
+            verifier(!JOUEUR.geste && !JG.geste && JOUEUR.gw < .01f, "après deux coups de houe, il reprend son repos"); capture("101b3-houe-repos"); ATH.phase = 43; AT.t = 0; break; }
+        if (ATH.phase == 43) { if (AT.t < .1f) break; FE_ICI(5.5f, 8.5f, 0); villageInteragir(); verifier(P.nlaboure == 2 && JOUEUR.geste == GST_LABOURE, "la parcelle d'à côté"); ATH.phase = 41; AT.t = 0; break; }
+        if (ATH.phase == 41) { if (AT.t > .6f) IN.my = -1; if (AT.t < .8f) break;
+            verifier(!JOUEUR.geste && M.vitesse > 0, "marcher arrête le geste"); IN.my = 0; ATH.phase = 42; AT.t = 0; break; }
+        if (ATH.phase == 42) { P.nlaboure = 1; FE_ICI(4.5f, 8.5f, 0); M.vitesse = 0; villageInteragir(); verifier(MN.page == PG_GRAINES, "puis A propose les graines"); ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > .3f) { if (pris != ATH.phase) { pris = ATH.phase; capture("101b-graines"); break; } int p = planteDe("radis"); verifier(p >= 0 && !planteDeSaison(&PLANTES[p]), "en été, ce n'est pas la saison des radis");  MN.page = PG_AUCUNE; VQ.parcelle = 0; planter(p); verifier(!P.njardin && M.nlignes, "hors saison, on ne plante pas"); M.nlignes = 0;
-            sacAjouter("graine-salade", 1); planter(planteDe("salade")); verifier(P.njardin == 1 && !M.nlignes, "une salade est semée"); villageInteragir(); verifier(P.jardin[0].arrose == 1, "A arrose"); FE.force = 1;
+            sacAjouter("graine-salade", 1); planter(planteDe("salade")); verifier(P.njardin == 1 && !M.nlignes, "une salade est semée"); villageInteragir(); verifier(P.jardin[0].arrose == 1 && JOUEUR.geste == GST_ARROSE && JOUEUR.gFin < TEMPS + 2, "A arrose, un geste bref"); FE.force = 1;
             FE.nuisChance = 100; P.jardin[0].t -= 7200; parcellePousse(0); verifier(P.jardin[0].etape == 1 && P.jardin[0].nuis, "une chenille gourmande arrive"); villageInteragir(); verifier(!P.jardin[0].nuis && !P.jardin[0].arrose, "A la fait partir"); FE.nuisChance = 0; FE.doree = 100;
             for (int e = 0; e < 2; e++) { villageInteragir(); P.jardin[0].t -= 7200; parcellePousse(0); } verifier(P.jardin[0].etape == 3 && P.jardin[0].q == 2, "arrosée à chaque étape, elle mûrit (dorée !)");
             villageInteragir(); verifier(sacCompte("salade") >= 2 && sacCompte("legume-dore") == 1 && !P.njardin && !P.nlaboure, "la récolte dorée : des salades et un légume doré ; la terre est à labourer de nouveau"); M.nlignes = 0; FE.doree = 0; FE.force = 0;

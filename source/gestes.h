@@ -58,6 +58,7 @@ static void gesteAttente(int i, Habitant *h) {
 static void gestesMaj(void) {
     static char carte[40]; if (strcmp(carte, C.id)) { snprintf(carte, sizeof carte, "%s", C.id); GES.qui = -1; GES.ligne[0] = 0; }
     joueurMaillage();
+    { static float pas; if (M.marche == pas) M.marche = 0; pas = M.marche; }      /* il n'avance plus (une question, une page, une action) : il se repose, au lieu de garder un pied en l'air */
     const char *l = M.nlignes && M.ligne < M.nlignes ? M.lignes[M.ligne] : "";
     if (strcmp(l, GES.ligne)) { snprintf(GES.ligne, sizeof GES.ligne, "%s", l); if (l[0]) gestesLigne(l); }
     if (l[0]) M.marche = 0;                                          /* on s'arrête pour parler (sans rester un pied en l'air) */

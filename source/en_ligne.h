@@ -267,7 +267,7 @@ static void enligneDessiner3D(void) {
         { PersoM *pm; V3 ap = v3(a->x, hauteurSol(a->x, a->z), a->z); float am = a->r.marche ? a->marcheT : 0;
           if ((pm = joueurEnLigne(&a->r))) {      /* avec son apparence (apparence.h), et son geste */
               int g = a->r.marche || a->r.geste < 0 || a->r.geste >= GE_NB ? 0 : a->r.geste; if (g != a->gesteVu) { persoGeste(pm, g, 0); a->gesteVu = g; }
-              dessinerPersoM(pm, ap, a->angle, am, TEMPS); peCanne(pm, a->angle); }
+              dessinerPersoM(pm, ap, a->angle, am, TEMPS); peCanne(pm, a->angle); jardinOutil(pm, a->angle); }
           else dessinerPerso(&EL.corps[elHash(a->r.nom) % 6], ap, a->angle, am, TEMPS); }
         int e = espIdx(a->r.suit); if (e < 0) continue;
         Espece *s = espece(e); float k = 0.62f * s->echelle; V3 p = v3(a->suiv.x, hauteurSol(a->suiv.x, a->suiv.z), a->suiv.z);

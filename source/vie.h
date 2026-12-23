@@ -14,7 +14,7 @@
 
 /* le Village des Joueurs (village.h, inclus après) */
 static int RVAL = 1;          /* l'écran du ranch montre le ranch (Mon.ranch = 1) ou l'enclos de mon terrain (2) */
-static void enclosPlacer(void); static int enclosMax(void); static int villageInteragir(void); static void villageCarte(void); static void villageMaj(float dt);
+static void enclosPlacer(void); static int enclosMax(void); static int villageInteragir(void); static void villageCarte(void); static void villageMaj(float dt); static int jardinGesteMaj(float dt);
 static void villageCase(int x, int z); static void villageSauver(cJSON *j); static void villageChargerPartie(cJSON *j);
 static int villageLignes(void); static int villageMajPage(int retour); static int villageDessinerPage(void); static void villageDessiner3D(void); static void villageDessiner2D(void);
 
@@ -732,6 +732,7 @@ static int vieMaj(float dt) {
     if (calinMaj(dt)) return 1;
     evtMaj(dt);                      /* l'événement en ligne (evenements3d.h) */
     if (fauneMaj(dt)) return 1;      /* les insectes, le coup de filet, la prise qu'on montre */
+    if (jardinGesteMaj(dt)) return 1;    /* la houe se lève (village.h) */
     if (recolteMaj(dt)) return 1;    /* couper, casser, cueillir */
     if (V.choix) {
         if (IN.haut) V.choixSel = (V.choixSel + V.nchoix - 1) % V.nchoix;
