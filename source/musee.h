@@ -149,7 +149,7 @@ static void museePageDessiner(void) {
     if (MN.sel >= MUS.n) { text(b, px, y + 20, 20, INK, 0, 0, INK); wrapText("Aucun en ce moment : le mois, l'heure et la météo changent tout. Reviens plus tard !", px, y + 60, pw, 21, DOUX, 28, -1, 1); aide("L / R : poissons, insectes    Y : tout voir    B : retour"); return; }
     int e = MUS.l[MN.sel], v = fauneVue(e), voir = v || !cJSON_IsFalse(cJSON_GetObjectItem(FAU_J, "indices")), k = faunePart(FAU[e].id, 0); Faune *f = &FAU[e];
     text(b, px + pw / 2, y + 12, 18, DOUX, 1, 0, INK); if (MUS.vu != e) { MUS.vu = e; MUS.t = TEMPS; }
-    if (apercuDebut(x, y + 28, w, 214, v3(0, f->poisson ? .3f : .75f, f->poisson ? 1.15f : .95f), v3(0, f->poisson ? 0 : .05f, 0))) { float a = .9f + (TEMPS - MUS.t) * .6f, s = (f->poisson ? 1.15f : 1.7f) * (!strcmp(FAM[f->fam].nom, "voile") || !strcmp(FAM[f->fam].nom, "ballon") ? .85f : 1);
+    if (apercuDebut(x, y + 28, w, 214, v3(0, f->poisson ? .3f : .75f, f->poisson ? 1.15f : .95f), v3(0, f->poisson ? 0 : .05f, 0))) { float a = .9f + (TEMPS - MUS.t) * .6f, s = (f->poisson ? 1.15f : 1.45f) * (!strcmp(FAM[f->fam].nom, "voile") || !strcmp(FAM[f->fam].nom, "ballon") ? .85f : 1);
         faAjouter(e, m4mul(m4rotY(a), m4echelle(v3(s, s, s))), TEMPS * .8f, 1, 0); if (!v) { glUseProgram(P3); glUniform1f(U3.brut, 1); if (FA.lot.n) for (int i = 0; i < FA.lot.n; i++) { float *q = FA.lot.v + (size_t)i * VF; q[6] = .3f; q[7] = .22f; q[8] = .2f; } } faVider(1); if (!v) { glUseProgram(P3); glUniform1f(U3.brut, 0); } apercuFin(); }
     e2Toile(); y += 254; text(v ? f->nom : "Espèce inconnue", px, y + 6, 26, INK, 0, 0, INK);
     for (int q = 0; q < 5; q++) starShape(W - 84 - q * 26, y + 6, 11, 5 - q <= f->rarete ? SUN : RGBA(120, 90, 70, .18f)); y += 30;

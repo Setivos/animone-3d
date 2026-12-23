@@ -3,7 +3,7 @@
 #pragma once
 static char MUS_DATE[16];
 static void musDate(const char *d) { snprintf(MUS_DATE, sizeof MUS_DATE, "%s", d); setenv("ANIMONE_DATE", d, 1); }
-static void musAller(const char *c, float x, float z, float a) { C.id[0] = 0; mondeEntrer(c, x, z); M.angle = a; M.y = hauteurSol(x, z); M.camAngle = a + PI; M.suiv = v3(x + .9f, M.y, z + .8f); CAMERA.voulu = 6; M.banniere = M.infoT = 0; M.nlignes = 0; M.vitesse = 0; }
+static void musAller(const char *c, float x, float z, float a) { char id[48]; snprintf(id, sizeof id, "%s", c); C.id[0] = 0; mondeEntrer(id, x, z); M.marche = 0; M.angle = a; M.y = hauteurSol(x, z); M.camAngle = a + PI; M.suiv = v3(x + .9f, M.y, z + .8f); CAMERA.voulu = 6; M.banniere = M.infoT = 0; M.nlignes = 0; M.vitesse = 0; }
 static int musEauPres(int *px, int *pz) { for (int z = 2; z < C.H - 2; z++) for (int x = 2; x < C.L - 2; x++) if (!C.bloque[z][x] && C.bloque[z][x + 1] == 2 && C.bloque[z][x + 2] == 2) { *px = x; *pz = z; return 1; } return 0; }
 static void musOffert(void) { for (int i = 0; i < NFAU; i++) { int k = faunePart(FAU[i].id, 1); P.faune[k].n = 1 + i % 3; P.faune[k].best = FAU[i].tmax; P.faune[k].don = 1; } }
 static void autotestMusee(void) {
@@ -32,7 +32,9 @@ static void autotestMusee(void) {
     if (MU(4, .2f)) {       /* les insectes : le papillon sur les fleurs, à attraper au filet */
         M.nlignes = 0; FA.montre = 0; musDate("2026-05-12"); musAller("route-1", -1, -1, 0); int ins = 0; for (int i = 0; i < 40; i++) { int e = fauneTirer(0, 0, milieuIci(), -1); ins += e >= 0 && !FAU[e].poisson && fauneMaintenant(&FAU[e]); } verifier(ins == 40, "des insectes de saison sur la Route 1");
         memset(FA.i, 0, sizeof FA.i); snprintf(FA.carte, sizeof FA.carte, "%s", C.id); static const char *Q[5] = {"insecte-citron", "insecte-coccinelle", "insecte-cigale", "insecte-libellule", "insecte-sauterelle"}; n = 0; for (int i = 0; i < 5; i++) n += insNaitre(&FA.i[i], fauneIdx(Q[i]), 1.5f, 13); verifier(n >= 3, "ils trouvent leur place : fleurs, sol, arbres, eau");
-        Insecte *s = &FA.i[0]; if (!s->on) { insNaitre(s, fauneIdx("insecte-citron"), 1, 14); } verifier(s->on, "un papillon près de nous"); musAller("route-1", s->bx, s->bz + 1.6f, PI); snprintf(FA.carte, sizeof FA.carte, "%s", C.id); M.camAngle = .5f; CAMERA.voulu = 4.5f; vus = sacCompte(FA.objet); MU_FIN(5); }
+        Insecte *s = &FA.i[0]; if (!s->on) { memset(s, 0, sizeof *s); s->on = 1; s->esp = fauneIdx("insecte-citron"); }
+        ok = 0; for (int z = 3; z < C.H - 4 && !ok; z++) for (int x = 3; x < C.L - 3 && !ok; x++) { int l = 1; for (int d = 0; d < 3; d++) l &= insSol(x, z + d) && !C.herbe[z + d][x]; for (int k = 0; k < C.npnj; k++) l &= fabsf(C.pnj[k].x - x - .5f) + fabsf(C.pnj[k].z - z - 1) > 4; if (l) { ok = 1; s->x = s->bx = x + .5f; s->z = s->bz = z + .5f; s->y = hauteurSol(s->x, s->z); s->p = v3(s->x, s->y, s->z); } }      /* loin des habitants, de la place devant */
+        verifier(ok, "un papillon près de nous"); musAller("route-1", s->bx, s->bz + 1.6f, PI); snprintf(FA.carte, sizeof FA.carte, "%s", C.id); M.camAngle = .5f; CAMERA.voulu = 4.5f; vus = sacCompte(FA.objet); MU_FIN(5); }
     if (MU(5, .5f)) { Insecte *s = &FA.i[0]; if (AT.t < 8 && insDevant(1.6f) != 0) { M.angle = atan2f(s->p.x - M.x, s->p.z - M.z); return; }
         verifier(insDevant(filetPortee()) == 0 && s->peur < .5f, "immobile, il ne s'enfuit pas"); capture("107e-papillon"); MU_FIN(51); }
     if (MU(51, .05f)) { verifier(!vus && fauneInteragir() && M.nlignes == 1 && FA.coup == 0, "sans filet : on nous dit où en trouver un"); M.nlignes = 0; sacAjouter(FA.objet, 1); verifier(outilNiveau("filet") == 1, "le filet en bois"); IN.a = 1; MU_FIN(6); }
