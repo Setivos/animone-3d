@@ -80,7 +80,8 @@ static int quetes3dEssai(void) {
     int nv = (int)(sizeof QT_VUES / sizeof *QT_VUES);
     switch (QT.phase) {
     case 0: {
-        QT.garde = P; int n0 = NQU; q3Recharger(1); snprintf(meteoForcee, sizeof meteoForcee, "beau"); heureForcee = 11; M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; OPT.rencontres = 0; VUE_DRESSEURS = 0; H.carnet = 0;
+        QT.garde = P; P.ndrap = 0; drapChange();      /* une partie neuve : les étapes d'avant ont fini l'histoire du Baron et gagné des badges */
+        int n0 = NQU; q3Recharger(1); snprintf(meteoForcee, sizeof meteoForcee, "beau"); heureForcee = 11; M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; OPT.rencontres = 0; VUE_DRESSEURS = 0; H.carnet = 0;
         P.n = 3; for (int i = 0; i < 3; i++) P.equipe[i] = nouveauMon(espIdx(i == 0 ? "trefflin" : i == 1 ? "pioupette" : "champichou"), 22);
         verifier(NQU > n0 + 20, "les quêtes de la 3D s'ajoutent à celles d'Animone 2D"); int r = 0, g = 0; for (int i = 0; i < NQU; i++) { r += QU[i].riche && QU[i].et[0].j != NULL; g += QU[i].donQui[0] != 0; } verifier(r >= 58 && g >= 55, "les quêtes refaites, et qui donne chaque quête");
         verifier(varianteIdx("arcenciel") > 0 && varianteIdx("croquis") > 0, "les variantes de couleur du val");

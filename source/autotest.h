@@ -2098,7 +2098,14 @@ static int autotestMaj(float dt) {
             verifier(MN.page == PG_RANCH && RVAL == 2, "le portillon de mon enclos ouvre l'écran de l'enclos");
             V.col = 1; MN.sel = 0; IN.a = 1; ATH.phase = 7; AT.t = 0; break; }
         if (ATH.phase == 7 && AT.t > .1f) { verifier(P.reserve[0].ranch == 2, "un Animone part dans mon enclos"); ATH.phase = 11; AT.t = 0; break; }
-        if (ATH.phase == 11 && AT.t > .3f) { capture("69d-enclos"); ATH.phase = 12; AT.t = 0; break; }
+        if (ATH.phase == 11 && AT.t > .3f) { capture("69d-enclos");
+            /* une partie reprise au village : la production est lue avant tout le reste, l'enclos doit quand même donner (steve, 2026-12-23) */
+            static cJSON *gardeO; gardeO = OBJETS; Terrain gt[NB_TERRAINS + 1]; memcpy(gt, VQ.t, sizeof gt); int cn = VQ.connu;
+            OBJETS = NULL; NPRODU = -1; P.reserve[0].prodAcc = 0; P.ranchT = (double)time(NULL) - 9 * 3600; villageArrivee();
+            const char *ob; int q = productionPrete(&P.reserve[0], &ob); verifier(NPRODU > 50 && q == 2 && ob && !strcmp(ob, "laine-douce"), "partie reprise au village : l'enclos produit, et on voit quoi");
+            int la = sacCompte("laine-douce"); char pr[300]; productionRamasser(pr, sizeof pr); verifier(sacCompte("laine-douce") == la + 2, "au portillon : 2 laines du Mimouton");
+            P.reserve[0].prodAcc = 1.5f; cJSON_Delete(OBJETS); OBJETS = gardeO; memcpy(VQ.t, gt, sizeof gt); VQ.connu = cn; enclosPlacer(); M.infoT = 0; ATH.phase = 14; AT.t = 0; break; }
+        if (ATH.phase == 14 && AT.t > .3f) { capture("69d2-enclos-production"); ATH.phase = 12; AT.t = 0; break; }
         if (ATH.phase == 12 && AT.t > .1f) { IN.b = 1; ATH.phase = 8; AT.t = 0; break; }
         if (ATH.phase == 8 && AT.t > .1f) {
             int miens = 0; for (int i = 0; i < VQ.nen; i++) miens += VQ.en[i].mien;
