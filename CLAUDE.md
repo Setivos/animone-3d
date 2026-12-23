@@ -387,6 +387,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   un fichier par jeu : `jeux_course.h` (`CR`), `jeux_peche.h`, `jeux_cuisine.h` (`CUI`), `jeux_cache.h` (`KC`), `jeux_danse.h`, et `jeux_echoppe.h`. Un jeu = `<jeu>Debut`, `<jeu>Maj` (1 = fini), `<jeu>Dessiner3D`, `<jeu>Dessiner2D`.
   Des tickets depuis un autre jeu : `jeux3dTickets(médaille, niveau, bit)` (objet `ticket-fete`). Habitants de rôle « fete-<jeu> » (`jeux3dParler`), arche de Bourg-Trèfle `jeux3dPlacer`.
   Budget : `PERSO_PRES` (apparence.h) rapproche les personnages simples pendant un jeu, `jxAniDessiner` ceux des Animones. Modèles et carte : `tools/jeux3d.py`. Étape 104 et case 107 du tactile (`source/jeux3d_essai.h`, un robot joue ; `ANIMONE3D_JEUX`).
+- Quêtes 3D et Val d'Aquarelle (steve, 2026-12-23 ; style cosy et chibi) : `source/quetes3d.h` + `contenu/quetes3d.json` (`quetes` nouvelles, `ameliorations` posées sur celles d'Animone 2D : `quetes.json` et
+  les cartes d'Animone 2D ne changent pas, `acteurs` et `acces` ajoutés par `carteCharger`, `chapitres`, `couleurs`, `niveaux`). Une étape finie = drapeau `etape:<quête>:<k>` ; ce qui se compte = `et:<quête>:<k>:<i>`. Quelque chose
+  arrive dans le jeu : `q3Fait("<quoi>", animone)` (et tout `compter()`) ; un nouveau « quoi » s'ajoute dans `Q3_FAIRE` de `serveur/atelier3d/quetes3d.js`, une nouvelle sorte d'étape dans `QO_*`, `Q3_ETAPES`, `_verifier_quetes3d` (serveur3d.py)
+  et le robot de `source/quetes3d_essai.h`. Dort pendant les tests sauf `q3Recharger(1)`. Région 4 : `tools/aquarelle3d.py` (`"seul3d"` dans monde.json, badges.json, objets.json : gardés par les copieurs) ; monde pâle = `PEINT` / `uPeint`
+  (rien que le décor). Variantes de zone : `"commune"` dans variantes_rares.json et `"variantes": {"chance", "liste"}` d'une carte. Les listes ajoutées par une Release : `FUSION_LISTES` et `FUSION_PLUS`. Étape 107 (captures 107a à 107v), au doigt 98za.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).
