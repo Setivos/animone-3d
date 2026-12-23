@@ -1018,6 +1018,18 @@ pour une carte ; bruits des menus, des dialogues, des coups, des Bulles, des cap
 des herbes, des pas, de l'eau, des coffres, des achats, des quêtes et médailles ; le cri de chaque Animone. La manette (ou le
 téléphone) vibre aux coups forts et aux captures. **Options** : volume de la musique et des bruitages, bruits de pas, vibrations.
 
+### Musiques et ambiances par lieu et par saison (idée choisie par steve, 2026-12-23 ; style cosy)
+
+- **32 musiques** composées pour le jeu : le village et la route changent à chaque saison ; la nuit, la pluie, Noël, Halloween, le Nouvel An et la Nuit
+  des Lanternes ont la leur, comme la ferme, la plage, le désert, le volcan, les grottes, la mer, les nuages, Village Sakura, les maisons, les boutiques,
+  l'arcade, le club de cartes et la Place des Jeux. D'une musique à l'autre, l'une s'efface pendant que l'autre arrive, et elle reprend où elle en était.
+- **Les sons d'ambiance** : oiseaux du printemps, cigales, grillons et chouettes la nuit, pluie (sur le toit quand on est dans une maison), tonnerre, vent,
+  vagues, ruisseau de plus en plus fort au bord de l'eau, gouttes dans les grottes… Option « Sons d'ambiance » (0 à 10) à côté de la musique et des bruitages.
+- **Des sons à eux** pour la ferme (labourer, semer, arroser, récolter, les cris des animaux), l'arcade (rebonds, gelées, pince, tickets, records) et le Duel d'Animones.
+- **Tout se règle** (`contenu/sons3d.json`) : atelier → Ambiances et musiques. On choisit un lieu, une saison, une heure et un temps, et on écoute ce que les joueurs
+  entendront ; puis les règles, les volumes, les lieux, et chaque son (« Mettre mon son », « Remettre celui du jeu »). Les joueurs le reçoivent après « Publier ».
+- Refaire les sons de départ : `CHIRP=<dossier de chirp> tools/sons3d/fabriquer.sh [nom…]`. Étape 103 du scénario.
+
 ### Les boutiques des exploits et le marchand ambulant (zone 1, étape 5)
 
 Comme Animone 2D (`contenu/boutiques.json`) : la **Boutique des Exploits** à la Tour des défis, qui se paie en **Jetons d'Exploit**

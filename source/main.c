@@ -14,6 +14,7 @@
 #include "regles.h"       /* copie automatique des règles d'Animone 2D (tools/copier_regles.py) */
 #include "contenu.h"
 #include "audio.h"         /* les musiques et bruitages d'Animone 2D (synthétiseur, fichiers de l'atelier) */
+#include "bruits.h"        /* les ambiances et les bruits propres à la 3D (sons3d.json) : ferme, arcade, cartes */
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "variantes.h"     /* les variantes rares : couleurs et accessoires */
 #include "jeu.h"

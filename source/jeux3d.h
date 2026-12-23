@@ -169,7 +169,7 @@ static int jeux3dTickets(int medaille, int niv, int bit) {
     int g = (int)ceilf(jxN(tk, MED[medaille - 1], medaille) * jxN(tk, NIV[niv], 100) / 100 - .01f);
     if (!(faits >> bit & 1)) { g += (int)jxN(tk, "premier", 2); faits |= 1 << bit; }
     int max = (int)jxN(tk, "parJour", 40); if (max > 0 && n + g > max) g = max - n > 0 ? max - n : 0;
-    jxJourPoser(n + g, faits); if (g > 0) { sacAjouter(jxTicket(), g); compter("tickets-fete", g); }
+    jxJourPoser(n + g, faits); if (g > 0) { sacAjouter(jxTicket(), g); compter("tickets-fete", g); bruitRetard = .9f; bruit("arcade-tickets"); }
     return g;
 }
 /* la partie est finie : la médaille (medaille < 0 : d'après les paliers), les tickets, le record, le score de la semaine */

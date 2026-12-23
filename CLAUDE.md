@@ -222,6 +222,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   écran : `sonsInterface` (touches dans un menu ouvert, `uiOuverte`), `sonsApres` (porte, musique, combat, victoire, pas, herbes),
   `combatSon` (événements du combat), `sonDrapeau` (appelé par `poserDrap` : quête, médaille, coffre, objet). Volumes, pas et
   vibrations dans les options (`options.json`). Les écrans recopiés d'Animone 2D (Duel, `ecran2d.h`) jouent leurs sons eux-mêmes.
+- Musiques et ambiances par lieu, saison, heure et temps (steve, 2026-12-23 ; style cosy) : réglages `contenu/sons3d.json` (atelier → Ambiances et musiques, `serveur/atelier3d/ambiances.js` : `AMBI.va` = `regleVa`
+  de `source/ambiance3d.h`, **garder les deux pareils**). `lieux` et `musiques` : la première règle qui va ; `ambiances` : toutes celles qui vont. Une musique passe dans cet ordre : celle de la carte, jeu.json → `musiques`, sons3d.json, le synthétiseur.
+  `source/bruits.h` : `BRUIT("<nom>", ancien_sfx())` pour un son (fiche dans `bruits` + `contenu/sons/<nom>.ogg` ; `sons/perso/<nom>` de l'atelier passe avant), `bruitPlace` (volume, gauche / droite), `boucleRegler` ; `musiqueMoment("<clé>", …)` pour la
+  musique d'un jeu (clé dans `moments` et `MOM` de la page). audio.h n'est donc plus une copie telle quelle d'Animone 2D : sortie en stéréo, fondu entre deux musiques, reprise (`REPRISE`). Dort pendant les tests sauf `AMB.force` ; jamais `rand()` : `natAlea()`.
+  Sons de départ : `tools/sons3d/` (`musiques.cx.js`, `bruits.cx.js` en chirp, `fabriquer.sh`, `niveaux.py`). Une musique ou un son nouveau du jeu : son nom dans `musiquesDuJeu` ou `bruits`. Étape 103 (`ambiance_essai.h`).
 - Jouer ensemble (comme multi.h d'Animone 2D) : `source/multi.h` (après maj.h) : réglages `MU` reçus avec la présence (`EL.multi`,
   `multi` de serveur3d.py, `donnees/multijoueur/reglages.json`), arrivées (`multiArrivees`, ids `EL.vTousId`), rejoindre un ami
   (« Qui joue ? » → `/api/jeu/rejoindre`), renfort (`B.rf`, `B_RENFORT`, `renfortTour` dans `tour()`, `/api/jeu/renfort_liste|renfort_appel`,

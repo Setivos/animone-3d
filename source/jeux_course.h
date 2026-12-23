@@ -55,7 +55,7 @@ static void courseDebut(void) {
         c->al = courseAllure(c->a.esp); c->force = i ? force * (1.015f - .02f * i) : 100; c->humeur = jxAlea() * 6;
         c->d = (CR.nc > 1 ? (i - (CR.nc - 1) * .5f) / (CR.nc - 1) * 2 : 0) * (CR.R - .75f); if (i == 0) c->d = (CR.nc > 1 ? -.33f : 0) * (CR.R - .75f); else if (i == 1) c->d = -(CR.R - .75f); c->s = 0; c->rang = i + 1; }
     CR.heros = courseEn(3.5f, -(CR.R + .9f), &CR.herosA); CR.herosA += PI / 2 * -1;      /* le héros encourage, au bord de la piste */
-    setSong(SONG_ROUTE);
+    musiqueMoment("course", SONG_ROUTE);
 }
 /* ce qui touche un obstacle : a-t-on sauté, vole-t-on ? */
 static void courseToucher(Coureur *c, int k, int moi) {
