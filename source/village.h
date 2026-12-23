@@ -89,7 +89,8 @@ typedef struct {
     int libre, moi, champs, nenc, nj, lettres;
     char id[12], nom[20];
     struct { int esp, brillant; } enc[ENCLOS_CAP];                 /* son enclos */
-    struct { char ou[48], plante[24]; int etape, arrose; } jar[48];        /* son jardin */
+    struct { char ou[48], plante[24]; int etape, arrose; } jar[JARDIN_MAX];        /* son jardin */
+    int aFerme; struct FermeP ferme;                               /* sa ferme, si elle a commencé (ferme.h : on la voit en visite) */
     char sol[32], mur[32]; Meuble meub[MAX_MEUBLES]; int nmeub;     /* sa maison (maison.h : on la voit en visite) */
     int facade; Meuble deh[MAX_DEHORS]; int ndeh; char travaux[240];                           /* sa façade (-1 : celle de la carte), ses décorations dehors */
 } Terrain;
@@ -98,6 +99,7 @@ static struct {
     Terrain t[NB_TERRAINS + 1]; int connu;                        /* connu : le NAS a répondu */
     int sortieX, sortieZ;                                          /* devant quelle porte on ressortira de la maison */
     int visite, visiteT; char visiteNom[20];                       /* on entre (ou on est) chez un voisin : son terrain */
+    int visiteF, fermeX, fermeZ;                                   /* la visite passe par sa ferme ; où l'on revient au village */
     int dest, avecCadeau; char mot[100];                           /* la lettre qu'on écrit */
     char liste[64][32]; int nliste;                                /* les graines, ou les cadeaux possibles (pages du menu) */
     int parcelle;                                                  /* la parcelle où l'on plante */
@@ -108,16 +110,19 @@ static struct {
 } VQ = {.sortieX = -1};
 
 static int quartierIci(void) { return !strcmp(C.id, QUARTIER); }
+static int fermeVisite(void) { return VQ.visite && VQ.visiteF && fermeIci(); }      /* on se promène dans la ferme d'un voisin */
+static struct FermeP *fermeVue(void) { return fermeVisite() ? &VQ.t[VQ.visiteT].ferme : &P.ferme; }      /* la ferme sous nos yeux */
+static int voisinIci(void) { return VQ.visite && (C.maison || fermeVisite()); }      /* chez un voisin : sa maison ou sa ferme */
 static int jardiniersMaj(void);   /* les jardiniers de l'enclos (plus bas) */
 static int champsTerrain(int t) {
     if (t == P.terrain) return mesChamps();
     villageCharger(); int c = t >= 1 && t <= NB_TERRAINS ? VQ.t[t].champs : 0; return c < VIL.depart ? VIL.depart : c;
 }
 /* une parcelle existe-t-elle ? (au village : selon le jardin de son terrain) */
-static int parcelleActive(const Parcelle *q) { if (fermeIci()) return FE.actif && (!q->rang || q->rang <= fermeChamps()); return !q->terrain || !q->rang || q->rang <= champsTerrain(q->terrain); }
+static int parcelleActive(const Parcelle *q) { if (fermeIci()) return FE.actif && (!q->rang || q->rang <= fermeChampsDe(fermeVue())); return !q->terrain || !q->rang || q->rang <= champsTerrain(q->terrain); }
 /* une parcelle d'un autre terrain : on regarde sans toucher */
-static int parcelleTerrain(const Parcelle *q) { return C.maison && VQ.visite ? VQ.visiteT : q->terrain; }      /* (la véranda d'un voisin : son terrain à lui) */
-static int parcelleVoisine(const Parcelle *q) { return (C.maison && VQ.visite) || (q->terrain && quartierIci() && q->terrain != P.terrain); }
+static int parcelleTerrain(const Parcelle *q) { return voisinIci() ? VQ.visiteT : q->terrain; }      /* (la véranda ou la ferme d'un voisin : son terrain à lui) */
+static int parcelleVoisine(const Parcelle *q) { return voisinIci() || (q->terrain && quartierIci() && q->terrain != P.terrain); }
 static void parcelleCle(const Parcelle *q, char *k, size_t n) { snprintf(k, n, "%.40s:%d", C.id, q->id); }
 static int jardinDe(const Parcelle *q) { char k[48]; parcelleCle(q, k, sizeof k); for (int i = 0; i < P.njardin; i++) if (!strcmp(P.jardin[i].ou, k)) return i; return -1; }
 static void jardinOter(int k) { if (k < 0 || k >= P.njardin) return; memmove(&P.jardin[k], &P.jardin[k + 1], sizeof P.jardin[0] * (size_t)(P.njardin - k - 1)); P.njardin--; }
@@ -129,6 +134,7 @@ static int parcelleChezVoisin(const Parcelle *q, int *etape, int *arrose) {
     return -1;
 }
 static int meublesLire(cJSON *a, Meuble *L, int max); static int facadeNb(void);   /* maison.h */
+static void fermeLire(cJSON *f, struct FermeP *F);      /* ferme.h */
 static void visitesRecues(cJSON *v);      /* maison_plus.h : ce que les visiteurs ont arrosé, les mots du livre d'or */
 static int quartierLire(cJSON *j) {
     memset(VQ.t, 0, sizeof VQ.t); VQ.connu = 0;
@@ -143,9 +149,10 @@ static int quartierLire(cJSON *j) {
         cJSON_ArrayForEach(e, cJSON_GetObjectItem(it, "enclos")) if (t->nenc < ENCLOS_CAP) {
             int s = espIdx(jstr(e, "animone", "")); if (s < 0) continue;
             t->enc[t->nenc].esp = s; t->enc[t->nenc].brillant = (int)jnum(e, "brillant", 0); t->nenc++; }
-        cJSON_ArrayForEach(e, cJSON_GetObjectItem(it, "jardin")) if (t->nj < 48) {
+        cJSON_ArrayForEach(e, cJSON_GetObjectItem(it, "jardin")) if (t->nj < JARDIN_MAX) {
             snprintf(t->jar[t->nj].ou, 48, "%s", jstr(e, "ou", "")); snprintf(t->jar[t->nj].plante, 24, "%s", jstr(e, "plante", ""));
             t->jar[t->nj].etape = (int)jnum(e, "etape", 0); t->jar[t->nj].arrose = (int)jnum(e, "arrose", 1); t->nj++; }
+        t->aFerme = cJSON_IsObject(cJSON_GetObjectItem(it, "ferme")); fermeLire(cJSON_GetObjectItem(it, "ferme"), &t->ferme);
         cJSON *mo = cJSON_GetObjectItem(it, "maison");          /* sa maison : ses meubles, son sol, ses murs */
         snprintf(t->sol, sizeof t->sol, "%s", jstr(mo, "sol", "")); snprintf(t->mur, sizeof t->mur, "%s", jstr(mo, "mur", ""));
         t->nmeub = meublesLire(cJSON_GetObjectItem(mo, "meubles"), t->meub, MAX_MEUBLES);
@@ -215,17 +222,19 @@ static void villageArrivee(void) {
 }
 /* à l'arrivée sur une carte (vie.h → vieCarte) */
 static void villageCarte(void) {
+    if (fermeIci() && !VQ.visiteF) {                    /* ma ferme : ce que les visiteurs y ont arrosé, avant de faire pousser */
+        VQ.visite = 0; if (EN_LIGNE && P.terrain && !VQ.essai) { cJSON *r = quartierAppel("quartier", cJSON_CreateObject()); quartierLire(r); cJSON_Delete(r); } }
+    else if (!C.maison && !fermeIci()) VQ.visite = VQ.visiteF = 0;
     fermeCarte();
     VQ.nen = 0; VQ.horsT = 0;
     for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_BOITE) {      /* une boîte aux lettres : on ne passe pas au travers */
         int x = (int)C.pnj[i].x, z = (int)C.pnj[i].z; if (x >= 0 && z >= 0 && x < C.L && z < C.H) { C.bloque[z][x] = 1; C.haut[z][x] = 12; } }
     if (quartierIci()) {
-        VQ.visite = 0;
         if (VQ.essai) { enclosPlacer(); return; }
         if (!EN_LIGNE) { VQ.retour = 1; return; }
         villageArrivee();
-    } else if (C.maison && VQ.visite) { char b[80]; snprintf(b, sizeof b, "La maison de %s", VQ.visiteNom); infoBreve(b); M.infoT = 4; }
-    else if (!C.maison) VQ.visite = 0;
+    } else if (fermeVisite()) { char b[80]; snprintf(b, sizeof b, "La ferme de %s", VQ.visiteNom); infoBreve(b); M.infoT = 4; }
+    else if (C.maison && VQ.visite) { char b[80]; snprintf(b, sizeof b, "La maison de %s", VQ.visiteNom); infoBreve(b); M.infoT = 4; }
 }
 /* un passage (monde.h) : 1 s'il est fermé ; il peut aussi changer l'arrivée (en sortant de la maison : devant sa porte) */
 static int maisonCondition(const char *si);      /* maison_plus.h : chez un voisin, ses agrandissements à lui */
@@ -242,10 +251,11 @@ static int villagePassage(Passage *ps) {
         Terrain *t = &VQ.t[ps->terrain];
         if (t->libre) { M.nlignes = 0; M.ligne = 0; dire("La porte est fermée : cette maison n'a pas encore d'habitant."); dire("Lis le panneau du terrain pour le choisir."); return 1; }
         VQ.sortieX = ps->x; VQ.sortieZ = ps->y; P.ferme.maison = 0;
-        VQ.visite = !t->moi; VQ.visiteT = ps->terrain; snprintf(VQ.visiteNom, sizeof VQ.visiteNom, "%s", t->nom);
+        VQ.visite = !t->moi; VQ.visiteF = 0; VQ.visiteT = ps->terrain; snprintf(VQ.visiteNom, sizeof VQ.visiteNom, "%s", t->nom);
         return 0;
     }
-    if (fermeIci() && !strcmp(ps->carte, "ma-maison")) { P.ferme.maison = ps->y * 100 + ps->x + 1; VQ.visite = 0; return 0; }     /* la maison de la ferme : la mienne */
+    if (fermeIci() && !strcmp(ps->carte, "ma-maison")) { P.ferme.maison = ps->y * 100 + ps->x + 1; return 0; }     /* la maison de la ferme : la mienne, ou celle du voisin en visite */
+    if (fermeVisite()) { snprintf(ps->carte, sizeof ps->carte, QUARTIER); ps->vx = VQ.fermeX; ps->vy = VQ.fermeZ; return 0; }     /* la visite finie : retour au village */
     if (C.maison && !strcmp(ps->carte, QUARTIER) && P.ferme.maison) { int k = P.ferme.maison - 1; P.ferme.maison = 0; snprintf(ps->carte, sizeof ps->carte, FERME); ps->vx = k % 100; ps->vy = k / 100 + 1; return 0; }
     if (C.maison && !strcmp(ps->carte, QUARTIER) && VQ.sortieX >= 0) { ps->vx = VQ.sortieX; ps->vy = VQ.sortieZ + 1; }
     return 0;
@@ -263,13 +273,19 @@ static void champsAcheter(void) {
 }
 static int villagePanneau(Habitant *h); static Habitant *panneauH;
 static void dehorsRanger(void); static const char *facadeNom(int f);   /* maison.h */
+/* se promener dans la ferme d'un voisin, telle que le NAS la connaît : on regarde, on caresse, on arrose (idée 15 de steve, 2026-12-23) */
+static void fermeVisiter(int n) {
+    VQ.visite = VQ.visiteF = 1; VQ.visiteT = n; snprintf(VQ.visiteNom, sizeof VQ.visiteNom, "%s", VQ.t[n].nom); VQ.fermeX = (int)floorf(M.x); VQ.fermeZ = (int)floorf(M.z);
+    M.nlignes = 0; M.ligne = 0; compter("visiter-ferme", 1); mondeEntrer(FERME, 13.5f, 1.5f); M.angle = 0;
+}
 static void panneauChoix(int r) {
     Terrain *t = &VQ.t[panneauT];
     if (t->moi) {
         if (r == 0 || r == 1) { int n = facadeNb(); if (n) P.facade = (P.facade + (r == 0 ? 1 : n - 1)) % n; sauvegarder(); if (panneauH) villagePanneau(panneauH); return; }
         if (r == 2 && champsPrix()) champsAcheter();
         return; }
-    if (t->libre && r == 0) quartierChoisir(panneauT);
+    if (t->libre) { if (r == 0) quartierChoisir(panneauT); }
+    else if (r == 0) fermeVisiter(panneauT);
 }
 static int villagePanneau(Habitant *h) {
     int n = h->terrain; if (n < 1 || n > NB_TERRAINS || !quartierIci()) return 0;
@@ -291,7 +307,11 @@ static int villagePanneau(Habitant *h) {
         vieQuestion(b, L, 2, panneauChoix);
         return 1;
     }
-    snprintf(b, sizeof b, "Terrain %d : la maison de %s.", n, t->nom); dire(b);
+    snprintf(b, sizeof b, "Terrain %d : la maison de %s.", n, t->nom);
+    if (t->aFerme && (fermeCharger(), FE.actif)) {
+        size_t l = strlen(b); snprintf(b + l, sizeof b - l, " %sEnvie de voir sa ferme ?", t->nenc ? "Regarde ses Animones dans l'enclos ! " : "");
+        static const char *L[2] = {"Visiter sa ferme", "Pas maintenant"}; vieQuestion(b, L, 2, panneauChoix); return 1; }
+    dire(b);
     if (t->nenc) dire("Regarde ses Animones dans l'enclos !");
     return 1;
 }

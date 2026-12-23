@@ -67,7 +67,8 @@ static void fermeCharger(void) {
     cJSON_Delete(j);
 }
 static int fermeIci(void) { return !strcmp(C.id, FERME); }
-static int fermeChamps(void) { fermeCharger(); int c = P.ferme.champs < FE.depart ? FE.depart : P.ferme.champs; return c > FE.max ? FE.max : c; }
+static int fermeChampsDe(const struct FermeP *F) { fermeCharger(); int c = F->champs < FE.depart ? FE.depart : F->champs; return c > FE.max ? FE.max : c; }
+static int fermeChamps(void) { return fermeChampsDe(&P.ferme); }
 static int fermeChampsPrix(void) { int c = fermeChamps(); if (c >= FE.max) return 0; int k = (c - FE.depart) / FE.lot; return FE.prix[k < 0 ? 0 : k >= FE.nprix ? FE.nprix - 1 : k]; }
 /* « ferme:<id> » : le numéro de la parcelle ; 0 : une parcelle d'ailleurs */
 static int fermeNum(const char *ou) { return !strncmp(ou, FERME ":", sizeof FERME) ? atoi(ou + sizeof FERME) : 0; }

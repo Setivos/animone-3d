@@ -416,7 +416,7 @@ static int autotestEnLigne(float dt) {
     case 35: { static int fait; if (!fait) { if (ETAT == E_MONDE && AT.t > 1 && atlDuelClasse(0)) { fait = 1; AT.t = 0; } break; } }
         if (ETAT == E_MONDE && AT.t > 1) {
         mondeEntrer(QUARTIER, 44.5f, 5.5f);
-        verifier(!strcmp(C.id, QUARTIER) && VQ.connu && !VQ.t[2].libre && !strcmp(VQ.t[2].nom, "Zoe") && VQ.t[2].nenc == 1 && VQ.t[2].nj == 2, "au village, le NAS dit où habite Zoé (son enclos, son jardin)");
+        verifier(!strcmp(C.id, QUARTIER) && VQ.connu && !VQ.t[2].libre && !strcmp(VQ.t[2].nom, "Zoe") && VQ.t[2].nenc == 1 && VQ.t[2].nj == 3 && VQ.t[2].aFerme, "au village, le NAS dit où habite Zoé (son enclos, son jardin)");
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PANNEAU && C.pnj[i].terrain == 1) h = &C.pnj[i];
         if (h) { atDevant(h); histoireParler(h); }
         verifier(h && V.choix, "le panneau du terrain 1"); V.choixSel = 0; IN.a = 1; atlSuite(); } break;
@@ -442,6 +442,12 @@ static int autotestEnLigne(float dt) {
         atCamLibre(); atlSuite(); break;
     case 41: if (AT.t > .4f) { capture("85-village-boite"); atlSuite(); } break;
     case 42: { M.nlignes = 0;
+        /* sa ferme, par le panneau de son terrain : on y arrose pour elle, et on revient au village */
+        { Habitant *pa = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].terrain == 2 && C.pnj[i].sorte != HB_BOITE) pa = &C.pnj[i];
+          verifier(pa && villagePanneau(pa) && V.choix, "le panneau de Zoé propose de visiter sa ferme"); V.choix = 0; M.nlignes = 0; panneauChoix(0);
+          int av = P.argent; verifier(fermeVisite() && fermeVue()->nbete == 1 && voisinArroser(2, "ferme:3") && P.argent > av, "à la ferme de Zoé, on arrose sa plante"); M.nlignes = 0;
+          for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "ranch")) { Passage q = C.pass[i]; if (!villagePassage(&q)) mondeEntrer(q.carte, q.vx + .5f, q.vy + .5f); break; }
+          verifier(quartierIci() && !VQ.visite, "le chemin de la ferme ramène au village"); M.nlignes = 0; }
         Passage *p2 = NULL; for (int i = 0; i < C.npass; i++) if (C.pass[i].terrain == 2) p2 = &C.pass[i];
         Passage a = p2 ? *p2 : (Passage){0};
         verifier(p2 && villagePassage(&a) == 0 && VQ.visite, "la porte de Zoé s'ouvre");
@@ -3568,7 +3574,26 @@ static int autotestMaj(float dt) {
             C.id[0] = 0; mondeEntrer(FERME, 13.5f, 6.5f); FE_VUE(13.5f, 6.8f, 0, .0f, 14); ATH.phase = 19; AT.t = 0; break; }
         if (ATH.phase == 19 && AT.t > .6f) { if (pris != ATH.phase) { pris = ATH.phase; capture("101o-ferme"); break; } SDL_Log("[test] ferme : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "la ferme entière tient le budget");  FE_VUE(6.5f, 7.f, PI, .15f, 7); ATH.phase = 20; AT.t = 0; break; }
         if (ATH.phase == 20 && AT.t > .5f) { if (pris != ATH.phase) { pris = ATH.phase; capture("101p-maison"); break; }  FE_VUE(17.5f, 7.f, PI, -.1f, 7); ATH.phase = 21; AT.t = 0; break; }
-        if (ATH.phase == 21 && AT.t > .5f) { if (pris != ATH.phase) { pris = ATH.phase; capture("101q-grange-concours"); break; }  P = garde; FE.lu = 0; setenv("ANIMONE_DATE", "2026-12-13", 1); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 21 && AT.t > .5f) { if (pris != ATH.phase) { pris = ATH.phase; capture("101q-grange-concours"); break; }
+            /* la ferme d'une voisine (idée 15) : par le panneau de son terrain ; on arrose pour elle, on ne prend rien */
+            P.terrain = 1; VQ.essai = 1; C.id[0] = 0; mondeEntrer(QUARTIER, 13.5f, 10.5f); Terrain *t = &VQ.t[2]; memset(t, 0, sizeof *t); snprintf(t->nom, sizeof t->nom, "Zoé"); VQ.connu = 1;
+            cJSON *f = cJSON_Parse("{\"champs\":12,\"epouvantail\":1,\"foin\":5,\"ruches\":[],\"arbres\":[],\"animaux\":[{\"sorte\":\"poule\",\"nom\":\"Cocotte\",\"acc\":1},{\"sorte\":\"mouton\",\"nom\":\"Flocon\"}]}"); t->aFerme = 1; fermeLire(f, &t->ferme); cJSON_Delete(f);
+            t->nj = 12; for (int i = 0; i < 12; i++) { snprintf(t->jar[i].ou, 48, "ferme:%d", i + 1); snprintf(t->jar[i].plante, 24, "baie"); t->jar[i].etape = i % 4; t->jar[i].arrose = i % 2; }
+            Habitant *pa = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].terrain == 2 && C.pnj[i].sorte != HB_BOITE) pa = &C.pnj[i];
+            verifier(pa && villagePanneau(pa) && V.choix && V.nchoix == 2, "le panneau d'une voisine propose de visiter sa ferme"); V.choix = 0; panneauChoix(0);
+            int act = 0; for (int i = 0; i < C.nparc; i++) act += parcelleActive(&C.parc[i]); verifier(fermeVisite() && strstr(M.info, "Zoé") && act == 12 && fermeVue()->nbete == 2 && !FM.naide, "chez Zoé : ses 12 parcelles, ses animaux, pas mes aidants");
+            FE_VUE(8.5f, 11.6f, PI, .0f, 6.5f); ATH.phase = 22; AT.t = 0; break; }
+        if (ATH.phase == 22 && AT.t > .5f) { if (pris != ATH.phase) { pris = ATH.phase; capture("101r-ferme-voisine"); break; }
+            int nj = P.njardin, nb = P.ferme.nbete, ar = P.argent, oe = sacCompte("oeuf-moelleux"); double vu = P.ferme.vu; int soif = -1; for (int i = 0; i < C.nparc; i++) if (C.parc[i].id == 3) soif = i;
+            jardinAction(soif); verifier(VQ.t[2].jar[2].arrose && P.argent > ar && P.njardin == nj, "on arrose la plante de Zoé, contre quelques pièces"); M.nlignes = 0;
+            beteParler(0); verifier(sacCompte("oeuf-moelleux") == oe && P.ferme.nbete == nb && P.ferme.vu == vu, "on caresse sa poule sans prendre ses œufs, ma ferme ne bouge pas");
+            for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_FERME && !strcmp(C.pnj[i].role, "arbre")) { fermeParler(&C.pnj[i]); break; } verifier(M.nlignes && !MN.page, "on ne plante pas dans son verger"); M.nlignes = 0;
+            Passage q = {0}; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "ma-maison")) q = C.pass[i];
+            villagePassage(&q); mondeEntrer("ma-maison", 3.5f, 5.5f); verifier(maisonVisite(), "sa maison s'ouvre aussi depuis sa ferme");
+            for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, QUARTIER)) { q = C.pass[i]; villagePassage(&q); mondeEntrer(q.carte, q.vx + .5f, q.vy + .5f); break; } verifier(fermeVisite(), "et on ressort dans sa ferme");
+            for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "ranch")) { q = C.pass[i]; villagePassage(&q); mondeEntrer(q.carte, q.vx + .5f, q.vy + .5f); break; } verifier(quartierIci() && !VQ.visite && (int)M.x == 13 && (int)M.z == 10, "le chemin ramène au village, d'où l'on était parti");
+            mondeEntrer("ranch", 12.5f, 9.5f); mondeEntrer(FERME, 13.5f, 1.5f); verifier(!fermeVisite() && fermeVue() == &P.ferme, "par le ranch, c'est ma ferme");
+            VQ.essai = 0; VQ.connu = 0; memset(VQ.t, 0, sizeof VQ.t); P = garde; FE.lu = 0; setenv("ANIMONE_DATE", "2026-12-13", 1); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         #undef FE_ICI
         #undef FE_VUE
         break; }
