@@ -122,16 +122,18 @@ static void solJointures(Constr *c, int x, int y) {
         int nx = x + DX[k], ny = y + DY[k]; if (!solVoisinPousse(x, y, nx, ny)) continue;
         int nn = solT(C.sol[ny][nx])->niveau, om = ombre > 0 && nv < SOL_POUSSE; SolD d = solD(C.sol[ny][nx]);
         float ox = DX[k] > 0 ? x + 1 : x, oz = DY[k] > 0 ? y + 1 : y, tx = DY[k] ? 1 : 0, tz = DX[k] ? 1 : 0, ix = -DX[k], iz = -DY[k], u[FESTON_MAX], p[FESTON_MAX], hh = h + .009f + nn * .0004f;
-        int n = solFeston(x, y, k, u, p); V3 av[3], ap[3];
-        for (int i = 0; i < n; i++) {
-            float q = p[i] * large, bx = ox + tx * u[i], bz = oz + tz * u[i];
-            ap[0] = v3(bx - ix * .03f, hh, bz - iz * .03f); ap[1] = v3(bx + ix * q, hh, bz + iz * q); ap[2] = v3(bx + ix * (q + .1f), h + .005f, bz + iz * (q + .1f));      /* (un peu sur le voisin : pas de fente) */
-            if (i) {
-                solTri(c, &d, x, y, av[0], ap[0], ap[1], 1, 1, 1.04f); solTri(c, &d, x, y, av[0], ap[1], av[1], 1, 1.04f, 1.04f);
-                if (om) { V3 a = av[1], b = ap[1]; a.y = b.y = h + .005f; solTri(c, &ici, x, y, a, b, ap[2], 1 - ombre, 1 - ombre, 1); solTri(c, &ici, x, y, a, ap[2], av[2], 1 - ombre, 1, 1); }
-            }
-            memcpy(av, ap, sizeof av);
+        int n = solFeston(x, y, k, u, p); V3 av[2];
+        #define SF(q, y) v3(ox + tx * u[i] + ix * (q), y, oz + tz * u[i] + iz * (q))
+        for (int l = 0; l + 4 < n; l += 4) {      /* un feston = un éventail (peu de triangles : le budget des grandes places) ; un peu sur le voisin : pas de fente */
+            int i = l; V3 o = SF(-.03f, hh), a = SF(p[i] * large, hh);
+            for (int q = 1; q <= 5; q++) { i = l + (q < 5 ? q : 4); V3 b = SF(q < 5 ? p[i] * large : -.03f, hh); solTri(c, &d, x, y, o, a, b, 1, 1.04f, q < 5 ? 1.04f : 1); a = b; }
         }
+        if (om) for (int i = 0; i < n; i += i && i < n - 2 ? 2 : 1) {      /* son ombre : par les épaules des festons */
+            V3 a = SF(p[0] * large, h + .005f), b = SF(p[i] * large + .12f, h + .005f);
+            if (i) { solTri(c, &ici, x, y, av[0], a, b, 1 - ombre, 1 - ombre, 1); solTri(c, &ici, x, y, av[0], b, av[1], 1 - ombre, 1, 1); }
+            av[0] = a; av[1] = b;
+        }
+        #undef SF
     }
     for (int k = 0; k < 4; k++) {        /* les coins : un voisin en diagonale qui pousse, sans voisin des deux côtés */
         int sx = k & 1 ? 1 : -1, sy = k & 2 ? 1 : -1;

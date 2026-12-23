@@ -48,13 +48,11 @@ const SOLS3D = {
         const h = D.h(x, y), ici = sD(D.sol(x, y)), om = ombre > 0 && nv < S3.POUSSE, hb = h + .005;
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy], k) => {
           const nx = x + dx, ny = y + dy; if (!pousse(x, y, nx, ny)) return;
-          const s = D.sol(nx, ny), d = sD(s), hh = h + .009 + sT(s).niveau * .0004, ox = dx > 0 ? x + 1 : x, oz = dy > 0 ? y + 1 : y, tx = dy ? 1 : 0, tz = dx ? 1 : 0, ix = -dx, iz = -dy; let av = null;
-          for (const [u, p] of S3.feston(x, y, k)) {
-            const q = p * larg, bx = ox + tx * u, bz = oz + tz * u, ap = [[bx - ix * .03, hh, bz - iz * .03], [bx + ix * q, hh, bz + iz * q], [bx + ix * (q + .1), hb, bz + iz * (q + .1)]];
-            if (av) { tri(d, x, y, av[0], ap[0], ap[1], 1, 1, 1.04); tri(d, x, y, av[0], ap[1], av[1], 1, 1.04, 1.04);
-              if (om) { const a = [av[1][0], hb, av[1][2]], b = [ap[1][0], hb, ap[1][2]]; tri(ici, x, y, a, b, ap[2], 1 - ombre, 1 - ombre, 1); tri(ici, x, y, a, ap[2], av[2], 1 - ombre, 1, 1); } }
-            av = ap;
-          }
+          const s = D.sol(nx, ny), d = sD(s), hh = h + .009 + sT(s).niveau * .0004, ox = dx > 0 ? x + 1 : x, oz = dy > 0 ? y + 1 : y, tx = dy ? 1 : 0, tz = dx ? 1 : 0, ix = -dx, iz = -dy, f = S3.feston(x, y, k), sf = (i, q, yy) => [ox + tx * f[i][0] + ix * q, yy, oz + tz * f[i][0] + iz * q]; let av = null;
+          for (let l = 0; l + 4 < f.length; l += 4) { const o = sf(l, -.03, hh); let a = sf(l, f[l][1] * larg, hh);
+            for (let q = 1; q <= 5; q++) { const i = l + Math.min(q, 4), b = sf(i, q < 5 ? f[i][1] * larg : -.03, hh); tri(d, x, y, o, a, b, 1, 1.04, q < 5 ? 1.04 : 1); a = b; } }
+          if (om) for (let i = 0; i < f.length; i += i && i < f.length - 2 ? 2 : 1) { const a = sf(i, f[0][1] * larg, hb), b = sf(i, f[i][1] * larg + .12, hb);
+            if (av) { tri(ici, x, y, av[0], a, b, 1 - ombre, 1 - ombre, 1); tri(ici, x, y, av[0], b, av[1], 1 - ombre, 1, 1); } av = [a, b]; }
         });
         for (let k = 0; k < 4; k++) {
           const sx = k & 1 ? 1 : -1, sy = k & 2 ? 1 : -1; if (!pousse(x, y, x + sx, y + sy) || pousse(x, y, x + sx, y) || pousse(x, y, x, y + sy)) continue;
