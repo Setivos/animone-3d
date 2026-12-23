@@ -440,6 +440,7 @@ static void mondeDessiner2D(void) {
         rectR(ECR_L / 2 - w / 2, 86 * ECH, w, 44 * ECH, 22 * ECH, C4(0x2a2438, .85f * a));
         texteC(M.info, ECR_L / 2, 94 * ECH, 24 * ECH, C4(0xffffff, a));
     }
+    recusDessiner(ETAT == E_MONDE && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif() && !photoActif());      /* ce qu'on vient de recevoir (icones.h) */
     if (TACTILE && enPromenade()) {
         float ax = GAUCHER ? 115 * ECH : ECR_L - 115 * ECH;     /* gaucher : le bouton A à gauche, le bâton à droite */
         disque(ax, ECR_H - 115 * ECH, 78 * ECH, C4(0x5a3a1c, .35f)); disque(ax, ECR_H - 115 * ECH, 72 * ECH, C4(0xf6e1b5, .9f));

@@ -252,6 +252,7 @@ static int ventePrix(const char *id) { int p = (int)(jnum(objetDe(id), "prix", 0
 static void fermePreparer(int mode) {
     fermeCharger(); plantesCharger(); FM.mode = mode; FM.n = 0;
     if (mode == FP_TABLEAU) { FM.id[FM.n++][0] = 0; for (int tour = 0; tour < 2; tour++) for (int i = 0; i < NPLANTES && FM.n < FE_LIGNES; i++) if (planteDeSaison(&PLANTES[i]) == !tour) snprintf(FM.id[FM.n++], 32, "%s", PLANTES[i].id); }     /* d'abord celles de la saison */
+    else if (mode == FP_ARBRES) { for (int i = 0; i < FE.narbre && FM.n < FE_LIGNES; i++) if (sacCompte(FE.arbre[i].plant)) snprintf(FM.id[FM.n++], 32, "%s", FE.arbre[i].id); }
     else if (mode == FP_LEGUME || mode == FP_VENTE) { for (int i = 0; i < P.nsac && FM.n < FE_LIGNES; i++) if (P.sac[i].n > 0 && vendable(P.sac[i].id)) snprintf(FM.id[FM.n++], 32, "%s", P.sac[i].id); }
 }
 static void fermeOuvrir(int mode) { fermePreparer(mode); pageOuvrir(PG_FERME); }
@@ -460,6 +461,12 @@ static void fermePageDessiner(void) {
         case FP_ARBRES: { int a = arbreSorte(id); if (a < 0) continue; g = FE.arbre[a].nom; snprintf(b, sizeof b, "x%d", sacCompte(FE.arbre[a].plant)); } break;
         case FP_CONCOURS: g = i ? "Le plus beau jardin" : "Le plus beau légume"; snprintf(b, sizeof b, "%s", (i ? P.ferme.concJar : P.ferme.concLeg) == concoursPeriode() ? "déjà fait" : "ouvert !"); break;
         default: g = objetNom(id); if (FM.mode == FP_VENTE) snprintf(b, sizeof b, "x%d  -  %d pièces", sacCompte(id), ventePrix(id)); else snprintf(b, sizeof b, "x%d", sacCompte(id)); }
+        switch (FM.mode) {                     /* l'image de la ligne (icones.h) */
+        case FP_TABLEAU: { int p = i ? planteDe(id) : -1; ligneIco(p >= 0 ? PLANTES[p].recolte : "ui:jardin"); } break;
+        case FP_ANIMAUX: ligneIco(i ? FE.bete[i - 1].donne : FE.foin); break;
+        case FP_ARBRES: ligneIco(FE.arbre[arbreSorte(id)].plant); break;
+        case FP_CONCOURS: ligneIco(i ? "ui:printemps" : "ui:coupe"); break;
+        default: ligneIco(id); }
         ligneListe(k, i == s, g, b); }
     defilement(n); e2Toile(); if (s >= n) return; const char *id = s < FE_LIGNES ? FM.id[s] : "", *ai = "B : retour";
     switch (FM.mode) {

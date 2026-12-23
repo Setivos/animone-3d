@@ -275,6 +275,7 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/nature3d.json': (None, None),
                  'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None), 'contenu/arcade3d.json': ('jeux', 'id'),
                  'contenu/saisons3d.json': ('saisons', 'id'),
+                 'contenu/icones3d.json': (None, None),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
                  'contenu/maison3d.json': ('agrandissements', 'id'),
@@ -2273,6 +2274,10 @@ def contenu_verifier():
             souci(1, "Animones : « %s » est dans la liste, mais son fichier animones/%s.json manque." % (i, i), 'animones')
         else:
             anim[i] = j
+    sans = [o.get('nom', o.get('id')) for o in (_lj('objets.json', {}) or {}).get('objets', []) if o.get('type') != 'meuble'
+            and not os.path.exists(os.path.join(RACINE, 'icones', '%s.png' % o.get('id')))]
+    if sans:                      # (le jeu montre l'icône de leur type en attendant)
+        souci(0, "%d objet(s) sans icône : %s%s. Atelier → Icônes les dessine." % (len(sans), ', '.join(sans[:6]), '…' if len(sans) > 6 else ''), 'nas-icones')
     especes = set(anim)
     for a in _lj('attaques.json', []) or []:
         if isinstance(a, dict) and a.get('type') not in types:

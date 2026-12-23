@@ -104,10 +104,7 @@ static void vGauche(const char *s, float x, float y, float t, unsigned c) { text
 /* un mot avec un bord foncé, lisible sur le monde */
 static void vTitre(const char *s, float x, float y, float t, unsigned c) { for (int i = 0; i < 8; i++) vTexte(s, x + cosf(i * PI / 4) * t * .07f, y + sinf(i * PI / 4) * t * .07f + t * .02f, t, 0x4a2f3a); vTexte(s, x, y, t, c); }
 /* un ticket ; un petit cœur ; une médaille (1 bronze, 2 argent, 3 or) */
-static void vTicket(float x, float y, float s) {
-    vRectR(x - s, y - s * .55f, s * 2, s * 1.1f, s * .22f, C4(0x8a5a2b, 1)); vRectR(x - s * .9f, y - s * .45f, s * 1.8f, s * .9f, s * .18f, C4(0xffd45e, 1));
-    for (int k = -1; k <= 1; k += 2) vDisque(x + k * s, y, s * .22f, C4(0x8a5a2b, 1)); vEtoile(x, y, s * .36f, C4(0xf47a62, 1));
-}
+static void vTicket(float x, float y, float s) { iconeObjet(jxTicket(), vx(x), vy(y), s * 2.3f * MJK, 1); }      /* la même icône que dans le sac (icones.h) */
 static void vMedaille(float x, float y, float r, int m) {
     static const unsigned C1[4] = {0xd8ccba, 0xd08a52, 0xc4cedb, 0xffcf45}, C2[4] = {0xe8dfd0, 0xe8a873, 0xe4ebf4, 0xffe48a};
     if (m) for (int k = -1; k <= 1; k += 2) lotTri(vx(x + k * r * .1f), vy(y), vx(x + k * r * .95f), vy(y + r * 1.75f), vx(x + k * r * .2f), vy(y + r * 1.6f), C4(k < 0 ? 0xf47a62 : 0xe0604e, 1));
@@ -334,7 +331,7 @@ static void jeux3dDessiner2D(void) {
             vTexte("Classement de la semaine", 640, 165, 28, 0x6b4229);
             for (int i = 0; i < JX.nlignes; i++) { if (i < 3 && JX.lignes[i][1] == '.') vMedaille(350, 212 + i * 38, 13, 3 - i); vGauche(JX.lignes[i], 380, 214 + i * 38, 25, 0x3a2c3a); }
             cJSON *p; int k = 0; float x = 330; vGauche("À gagner chaque semaine :", 330, 535, 22, 0x6b4229);
-            cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "prix")) if (k < 3 && cJSON_IsString(p)) { char id[40]; int n = lireDon(p->valuestring, id, sizeof id); vMedaille(x + 14, 580, 14, 3 - k); snprintf(b, sizeof b, "%d x %s", n, objetDe(id) ? objetNom(id) : id); vGauche(b, x + 36, 580, 18, 0x3a2c3a); x += 215; k++; }
+            cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "prix")) if (k < 3 && cJSON_IsString(p)) { char id[40]; int n = lireDon(p->valuestring, id, sizeof id); vMedaille(x + 14, 580, 14, 3 - k); snprintf(b, sizeof b, "%d x %s", n, objetDe(id) ? objetNom(id) : id); iconeObjet(id, vx(x + 48), vy(580), 34 * MJK, 1); vGauche(b, x + 68, 580, 17, 0x3a2c3a); x += 215; k++; }
             vTexte("A : revenir", 640, 630, 20, 0x9a7a5a); return; }
         vPara(jstr(j, "aide", ""), 320, 150, 640, 25, 0x3a2c3a);
         char id[24]; jxRecordId(JX.jeu, id, sizeof id); int rec = mjRecord(id); snprintf(b, sizeof b, rec ? "Ton record : %d" : "Pas encore de record", rec); vGauche(b, 330, 268, 22, 0x9a7a5a);

@@ -17,6 +17,7 @@
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "variantes.h"     /* les variantes rares : couleurs et accessoires */
 #include "jeu.h"
+#include "icones.h"        /* les icônes des objets et des menus, ce qu'on vient de recevoir */
 #include "carte.h"
 #include "poses.h"         /* les poses (gestes) et les expressions du visage des personnages */
 #include "apparence.h"     /* l'apparence du héros : coiffure, vêtements, chaussures, chapeau, accessoire, couleurs */
@@ -235,6 +236,8 @@ int main(int argc, char **argv) {
     if (icones && *icones) { int n = iconesEcrire(icones); SDL_Log("%d icône(s) écrite(s) dans %s", n, icones); SDL_Quit(); return n ? 0 : 1; }
     const char *persos = getenv("ANIMONE3D_PERSOS");   /* les modèles de personnages dans plusieurs poses */
     if (persos && *persos) { int n = persosEcrire(persos); SDL_Log("%d image(s) écrite(s) dans %s", n, persos); SDL_Quit(); return n ? 0 : 1; }
+    const char *menus = getenv("ANIMONE3D_MENUS");   /* toutes les pages des menus, pour regarder (ecrans.h) */
+    if (menus && *menus) { int n = menusEcrire(menus); SDL_Log("%d image(s) écrite(s) dans %s", n, menus); SDL_Quit(); return n ? 0 : 1; }
     const char *modeles = getenv("ANIMONE3D_MODELES");   /* les bâtiments, décors, meubles et cartes, pour regarder (ecrans.h) */
     if (modeles && *modeles) { int n = modelesEcrire(modeles); SDL_Log("%d image(s) écrite(s) dans %s", n, modeles); SDL_Quit(); return n ? 0 : 1; }
 #endif

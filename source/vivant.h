@@ -262,7 +262,7 @@ static int vivantDessinerPage(void) {
     cadre("Qui part en expédition ?");
     for (int k = 0; k < LIGNES_VUES && MN.premier + k < EXP.n + 1; k++) { int i = MN.premier + k;
         if (i == EXP.n) { snprintf(b, sizeof b, "%d / %d", expCochees(), VIV.expEquipe); ligneListe(k, i == MN.sel, "Partir !", b); continue; }
-        Mon *m = &P.reserve[EXP.liste[i]]; snprintf(b, sizeof b, "%sNv %d", EXP.coche[i] ? "[x]  " : "[  ]  ", m->niv); ligneListe(k, i == MN.sel, m->surnom, b); }
+        Mon *m = &P.reserve[EXP.liste[i]]; snprintf(b, sizeof b, "%sNv %d", EXP.coche[i] ? "[x]  " : "[  ]  ", m->niv); ligneEsp(m->esp); ligneListe(k, i == MN.sel, m->surnom, b); }
     snprintf(b, sizeof b, "Vers %s. Choisis jusqu'à %d Animones de ta réserve : des types variés et des amis trouvent plus de choses.", CM.z[EXP.zone].nom, VIV.expEquipe);
     texteBloc(b, dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
     aide("A : cocher (ou partir)    B : retour");
@@ -837,6 +837,7 @@ static int aventuresDessiner(void) {
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx; char b[200];
     switch (MN.page) {
     case PG_AVENTURES: {
+        static const char *AV_ICO[AV_N] = {"ui:carnet", "ui:quete", "ui:aventures", "ui:etabli", "ui:piece", "ui:cadeau", "ui:coeur", "ui:cartes", "ui:coupe", "ui:album", "ui:decorer"};
         cadre("Aventures");
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < AV_N; k++) { int i = MN.premier + k; const char *info = "";
             if (i == AV_NOUVELLES && VS.evt && VS.evtFin > (double)time(NULL)) info = VS.evtNom;
@@ -844,21 +845,22 @@ static int aventuresDessiner(void) {
             if (i == AV_EXPEDITION) info = P.expActive ? ((double)time(NULL) >= P.expFin ? "De retour !" : "En route...") : "";
             char ci[48]; if (i >= AV_ROUTE && cartesAventureInfo(i - AV_ROUTE, ci, sizeof ci)) info = ci;
             if (!EN_LIGNE && (i == AV_LEGENDE || i == AV_CHANTIER || i == AV_MARCHE || i == AV_TRESOR || i == AV_SCELLE)) info = "en ligne";
-            ligneListe(k, i == MN.sel, AV_NOMS[i], info); }
-        texteBloc(AV_AIDE[MN.sel % AV_N], dx, ly, dw, 21 * ECH, C4(0x6c7f5f, 1));
+            ligneIco(AV_ICO[i]); ligneListe(k, i == MN.sel, AV_NOMS[i], info); }
+        pageObjet(AV_ICO[MN.sel % AV_N], AV_NOMS[MN.sel % AV_N], "Aventure", AV_AIDE[MN.sel % AV_N]);
         aide("A : ouvrir    B : retour");
         return 1; }
     case PG_MARCHE: {
         if (MAR.mode == 1) { cadre("Quel objet proposer ?"); int n = marcheSacNb();
-            for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, s = marcheSacObjet(i); snprintf(b, sizeof b, "x %d", P.sac[s].n); ligneListe(k, i == MN.sel, nomObjet(P.sac[s].id), b); }
+            for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, s = marcheSacObjet(i); snprintf(b, sizeof b, "x %d", P.sac[s].n); ligneIco(P.sac[s].id); ligneListe(k, i == MN.sel, nomObjet(P.sac[s].id), b); }
             if (!n) texte("Ton sac est vide.", lx, ly + 20 * ECH, 21 * ECH, C4(0x6c7f5f, 1)); }
         else if (MAR.mode == 2) { cadre("Quel Animone proposer ?"); int n = marcheResNb();
             for (int k = 0; k < LIGNES_VUES && MN.premier + k < n; k++) { int i = MN.premier + k, r = marcheResIdx(i); snprintf(b, sizeof b, "Nv %d", P.reserve[r].niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, &P.reserve[r], b); }
             if (!n) texteBloc("Ta réserve est vide (ceux du ranch et de l'enclos ne se vendent pas).", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6c7f5f, 1)); }
         else { cadre("Place du marché"); int n = marcheNb(); cJSON *an = cJSON_GetObjectItem(MAR.liste, "annonces");
             for (int k = 0; k < LIGNES_VUES && MN.premier + k < n + 1; k++) { int i = MN.premier + k;
-                if (i == n) { ligneListe(k, i == MN.sel, "Poster une annonce", ""); continue; }
+                if (i == n) { ligneIco("ui:plus"); ligneListe(k, i == MN.sel, "Poster une annonce", ""); continue; }
                 cJSON *a = cJSON_GetArrayItem(an, i); char t[120]; snprintf(t, sizeof t, "%s : %s", jstr(a, "nom", "?"), jstr(a, "donneTexte", "?"));
+                { const char *od = objetDuTexte(jstr(a, "donneTexte", "?")); ligneIco(od ? od : "ui:cadeau"); }
                 ligneListe(k, i == MN.sel, t, (int)jnum(a, "mienne", 0) ? "la tienne" : jstr(a, "veutTexte", "")); }
             cJSON *a = MN.sel < n ? cJSON_GetArrayItem(an, MN.sel) : NULL;
             if (a) snprintf(b, sizeof b, (int)jnum(a, "mienne", 0) ? "Ton annonce : %s contre %s. La retirer : ce que tu proposais revient par courrier." : "%s contre %s. Accepter : tu paies, et tu reçois tout de suite.",
