@@ -35,6 +35,8 @@
 #include "menus.h"         /* équipe, sac, Animodex, options, boutiques */
 #include "carte_monde.h"   /* la carte du monde (comme Animone 2D) */
 #include "vie.h"           /* la vie au village : réserve, câlins, ranch, pension, ateliers, compétences, collections */
+#include "recolte.h"       /* la récolte sur les cartes : arbres, rochers, fleurs qui repoussent */
+#include "commandes.h"     /* les commandes des habitants : le tableau, l'établi des villages, la sauvegarde du craft */
 #include "compagnon.h"     /* l'Animone qui suit, en liberté : il cueille, il flaire la cachette du jour */
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
 #include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */

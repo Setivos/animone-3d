@@ -689,12 +689,103 @@ static int autotestTactile(float dt) {
         else if (AT.t > .4f) { verifier(PHO.fait && (AL.n == n + 1 || AL.n == MAXPHOTOS), "au doigt : le déclencheur prend la photo"); atlSuite(); } } break;
     case 98: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(VW - 110), vy(48)); }
         else if (AT.t > .25f) { verifier(!PHO.on && !JOUEUR.geste, "au doigt : « Sortir » du mode photo"); albumJeter(AL.n - 1); atlSuite(); } break;
+    /* le craft (outils.h, commandes.h) : le carnet, la marmite, les commandes */
+    case 99: if (!ATL.k) { ATL.k = 1; AT.t = 0; M.nlignes = 0; carnetRecettesOuvrir(0); attBouton(PB_D); }
+        else if (AT.t > .3f) { verifier(MN.page == PG_ATELIER && V.carnet && V.lieu == 1, "au doigt : le carnet de recettes : « > » passe à l'établi"); capture("98w-tactile-carnet"); atlSuite(); } break;
+    case 100: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.nsac = 0; sacAjouter("baie-douce", 2); sacAjouter("lavande", 2); atelierOuvrir(0); MN.sel = 0; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(MX.on && MX.nl == 2, "au doigt : « Essayer » ouvre la marmite"); atlSuite(); } break;
+    case 101: if (!ATL.k) { ATL.k = 1; AT.t = 0; MN.sel = 1; attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(MX.n == 1, "au doigt : « Ajouter » un ingrédient"); capture("98x-tactile-marmite"); atlSuite(); } break;
+    case 102: if (!ATL.k) { ATL.k = 1; AT.t = 0; ATL.k2 = sacCompte(MX.ing[0]); attBouton(PB_Y); }
+        else if (AT.t > .25f) { verifier(sacCompte("potee-surprise") == 1, "au doigt : « Cuisiner ! » dans la marmite"); atlSuite(); } break;
+    case 103: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.cmdJour = 0; commandesOuvrir(); MN.sel = 0; if (P.ncmd) sacAjouter(jstr(cmdModele(P.cmd[0].id), "objet", ""), P.cmd[0].n); attBouton(PB_A); }
+        else if (AT.t > .25f) { verifier(P.ncmd && P.cmd[0].fait, "au doigt : « Livrer » une commande"); capture("98y-tactile-commandes"); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
 }
 
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
+/* étape 98 : le craft et la cuisine (steve, 2026-12-23, idées 6 à 10 ; outils.h, recolte.h, commandes.h) */
+static int crPoint(const char *sorte) { int s = recSorte(sorte); for (int i = 0; i < RCO.n; i++) if (RCO.p[i].s == s && recAttend(i) <= 0) return i; return -1; }
+static void crDevant(int i) {      /* juste devant un point de récolte, la caméra de trois quarts */
+    static const int D[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+    for (int k = 0; k < 4; k++) { int x = RCO.p[i].x + D[k][0], z = RCO.p[i].z + D[k][1]; if (C.bloque[z][x]) continue;
+        M.x = x + .5f; M.z = z + .5f; M.y = hauteurSol(M.x, M.z); M.caseX = x; M.caseZ = z; M.angle = atan2f((float)-D[k][0], (float)-D[k][1]); break; }
+    M.camAngle = M.angle + PI + 1.25f; CAMERA.cran = CAMERA.cranVu = 1; CAMERA.voulu = 4.2f; M.nlignes = 0; M.suiv = v3(M.x + 1, M.y, M.z + 1); M.banniere = M.infoT = 0;
+}
+static int crRecette(const char *id) { int k = recetteIdx(id); for (int i = 0; i < V.nliste; i++) if (V.liste[i] == k) return i; return -1; }
+static void autotestCraft(void) {
+    static Partie garde; static int n0, prix; int i;
+#define CR(p, d) (ATH.phase == (p) && AT.t > (d))
+#define CR_FIN(p) { ATH.phase = (p); AT.t = 0; return; }
+    if (ATH.phase == 0) {
+        garde = P; snprintf(meteoForcee, sizeof meteoForcee, "beau"); heureForcee = 11; OPT.rencontres = 0; M.nlignes = 0; MN.page = PG_AUCUNE; RCO.force = 1;
+        P.nrecolte = P.ncmd = P.cmdJour = 0; memset(P.outil, 0, sizeof P.outil); P.nsac = 0; P.ncomp = 0;
+        static const char *L[] = {"bourg-trefle", "route-1", "route-2", "grotte-cristaux", "plage-coquillages", "col-des-neiges"}; int tot = 0, mal = 0;
+        for (int c = 0; c < 6; c++) { char ch[80]; snprintf(ch, sizeof ch, "cartes/%s.json", L[c]); size_t n; char *f = (char *)lireContenu(ch, &n); if (!f) continue; free(f);
+            C.id[0] = 0; mondeEntrer(L[c], -1, -1); tot += RCO.n; int a = RCO.n, x = a ? RCO.p[0].x : 0, z = a ? RCO.p[0].z : 0;
+            for (i = 0; i < RCO.n; i++) { mal += !recMesh(RSO[RCO.p[i].s].modele) || (RSO[RCO.p[i].s].reste[0] && !recMesh(RSO[RCO.p[i].s].reste)); for (int k = 0; k < C.npass; k++) mal += abs(C.pass[k].x - RCO.p[i].x) + abs(C.pass[k].y - RCO.p[i].z) < 3; }
+            C.id[0] = 0; mondeEntrer(L[c], -1, -1); int m = a && RCO.n ? RCO.p[0].x == x && RCO.p[0].z == z : 1; if (!m || a != RCO.n) mal++;
+            SDL_Log("[test] %s : %d points de récolte", L[c], RCO.n); }
+        verifier(NRSO >= 11 && tot > 20 && !mal, "des arbres, des rochers et des fleurs sur les cartes, loin des passages, toujours aux mêmes endroits");
+        C.id[0] = 0; mondeEntrer("route-1", -1, -1); i = crPoint("arbre"); verifier(i >= 0, "un arbre à couper sur la Route 1"); if (i >= 0) crDevant(i); CR_FIN(1); }
+    if (CR(1, .7f)) { verifier(recDevant() >= 0, "« Couper » devant l'arbre"); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "la récolte tient le budget"); capture("99o1-arbre-a-couper"); CR_FIN(2); }
+    if (CR(2, .1f)) { IN.a = 1; CR_FIN(3); }
+    if (CR(3, .13f)) { verifier(RCO.qui >= 0 && RCO.coups == (int)outilVal("hache", "coups", 3), "A : le héros donne des coups de hache"); capture("99o2-coup-de-hache"); CR_FIN(4); }
+    if (ATH.phase == 4 && (RCO.tombe > .35f || AT.t > 6)) { verifier(RCO.tombe > 0, "l'arbre tombe"); capture("99o3-arbre-tombe"); CR_FIN(5); }
+    if (CR(5, .9f)) { verifier(RCO.qui < 0 && sacCompte("bois") >= 2 && P.nrecolte == 1 && compXp(RSO[recSorte("arbre")].comp) > 0, "du bois dans le sac, une souche à la place"); capture("99o4-souche-et-bois");
+        n0 = P.nrecolte; char *t = sauvegardeTexte(); Partie av = P; int ok = chargerTexte(t); free(t); verifier(ok && P.nrecolte == n0 && !strcmp(P.recolte[0].ou, av.recolte[0].ou), "la partie retient ce qui est coupé"); P = av; CR_FIN(6); }
+    if (CR(6, .1f)) { P.recolte[0].t = (double)time(NULL) + 60; CR_FIN(7); }
+    if (CR(7, .5f)) { capture("99o5-repousse"); P.recolte[0].t = 1; CR_FIN(8); }
+    if (CR(8, 1.2f)) { i = crPoint("arbre"); verifier(i >= 0 && recAttend(i) <= 0, "l'arbre a repoussé"); i = crPoint("rocher");
+        if (i < 0) { C.id[0] = 0; mondeEntrer("grotte-cristaux", -1, -1); i = crPoint("rocher"); }
+        verifier(i >= 0, "un rocher à casser"); if (i >= 0) { crDevant(i); recolteInteragir(); verifier(RCO.qui < 0 && M.nlignes == 1, "sans pioche, le rocher ne se casse pas"); M.nlignes = 0; sacAjouter("pioche", 1); } CR_FIN(9); }
+    if (CR(9, .5f)) { IN.a = 1; CR_FIN(10); }
+    if (CR(10, .12f)) { capture("99o6-coup-de-pioche"); CR_FIN(11); }
+    if (CR(11, 3.f)) { verifier(sacCompte("pierre") >= 1, "avec la pioche : de la pierre"); i = crPoint("fleurs"); if (i < 0) { C.id[0] = 0; mondeEntrer("route-1", -1, -1); i = crPoint("fleurs"); }
+        verifier(i >= 0, "des fleurs à cueillir"); if (i >= 0) crDevant(i); CR_FIN(12); }
+    if (CR(12, .5f)) { capture("99o7-fleurs"); CR_FIN(13); }
+    if (CR(13, .1f)) { IN.a = 1; CR_FIN(14); }
+    if (CR(14, 1.f)) { verifier(sacCompte("fleur-des-champs") >= 1, "cueillir une fleur");
+        /* l'établi : les outils s'améliorent, les plans */
+        int h0 = (int)outilVal("hache", "coups", 9); Recette *r = &REC[recetteIdx("outil-hache-2")]; for (int g = 0; g < r->ning; g++) sacAjouter(r->ing[g], r->q[g]); P.ncomp = 0; compGagner("artisanat", 3000);
+        atelierOuvrir(1); MN.sel = crRecette("outil-hache-2"); verifier(MN.sel >= 0 && crRecette("outil-hache-3") < 0, "l'établi propose la hache suivante, pas celle d'après"); if (MN.sel < 0) MN.sel = 0; n0 = h0; CR_FIN(15); }
+    if (CR(15, .3f)) { capture("99p1-etabli-hache"); CR_FIN(16); }
+    if (CR(16, .1f)) { IN.a = 1; CR_FIN(17); }
+    if (CR(17, .1f)) { verifier(outilNiveau("hache") == 2 && outilVal("hache", "coups", 9) < n0 && crRecette("outil-hache-3") >= 0, "la hache s'améliore : moins de coups");
+        Recette *c = &REC[recetteIdx("etabli-cheminee")]; for (int g = 0; g < c->ning; g++) sacAjouter(c->ing[g], c->q[g]); MN.sel = crRecette("etabli-cheminee"); verifier(!recetteConnue(c), "la cheminée demande un plan"); cuisiner(recetteIdx("etabli-cheminee")); verifier(!sacCompte("meuble-cheminee"), "sans plan, pas de cheminée");
+        MN.msgT = 0; CR_FIN(18); }
+    if (CR(18, .3f)) { capture("99p2-plan-a-trouver"); verifier(planDonner("etabli-cheminee") && !planDonner("etabli-cheminee"), "le plan reçu une fois"); cuisiner(recetteIdx("etabli-cheminee")); verifier(sacCompte("meuble-cheminee") == 1, "avec le plan, la cheminée se fabrique");
+        P.ncomp = 0; MX.n = 0; atelierOuvrir(0); verifier(V.liste[0] == MEL, "la cuisinière propose d'essayer un mélange"); MN.sel = 0; MN.msgT = 0; CR_FIN(19); }
+    if (CR(19, .3f)) { capture("99p3-cuisine"); 
+        for (i = 0; i < NREC; i++) if (!REC[i].lieu && REC[i].niveau == 2 && !recetteConnue(&REC[i])) break;
+        verifier(i < NREC, "un plat à découvrir"); if (i >= NREC) CR_FIN(23); n0 = i; compGagner("cuisine", COMP[compIdx("cuisine")].seuil[1]);
+        for (int g = 0; g < REC[i].ning; g++) sacAjouter(REC[i].ing[g], REC[i].q[g]); sacAjouter("lavande", 2); verifier(!recetteConnue(&REC[i]), "au niveau 2, le plat reste à découvrir"); CR_FIN(20); }
+    if (CR(20, .1f)) { IN.a = 1; CR_FIN(21); }
+    if (CR(21, .1f)) { verifier(MX.on, "la marmite s'ouvre"); melChoisir("lavande"); melCuisiner(); verifier(sacCompte("potee-surprise") == 1, "un mélange raté : une potée surprise"); melChoisir("lavande");
+        for (int g = 0; g < REC[n0].ning; g++) if (melDans(REC[n0].ing[g]) < 0) melChoisir(REC[n0].ing[g]); MN.msgT = 0; CR_FIN(22); }
+    if (CR(22, .3f)) { capture("99p4-melange"); MX.n = 0; for (int g = 0; g < REC[n0].ning; g++) melChoisir(REC[n0].ing[g]); CR_FIN(24); }
+    if (CR(24, .1f)) { IN.y = 1; CR_FIN(25); }
+    if (CR(25, .2f)) { verifier(recetteConnue(&REC[n0]) && sacCompte(REC[n0].donne) >= 1, "le bon mélange : un plat de plus dans le carnet"); capture("99p5-nouvelle-recette"); CR_FIN(23); }
+    if (CR(23, .1f)) { carnetRecettesOuvrir(0); int t, n = carnetCompte(0, &t); verifier(V.carnet && n > 0 && n < t, "le carnet de recettes : connues et à découvrir"); SDL_Log("[test] carnet de cuisine : %d / %d", n, t); MN.sel = V.nliste > 9 ? 9 : 0; MN.msgT = 0; CR_FIN(26); }
+    if (CR(26, .3f)) { capture("99p6-carnet"); CR_FIN(27); }
+    if (CR(27, .1f)) { IN.droite = 1; CR_FIN(28); }
+    if (CR(28, .1f)) { verifier(V.lieu == 1, "droite : les recettes de l'établi"); MN.page = PG_AUCUNE;
+        /* les commandes des habitants */
+        C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); Habitant *h = atSorte(HB_COMMANDES), *e = NULL; for (i = 0; i < C.npnj; i++) if (C.pnj[i].id == 96031) e = &C.pnj[i];
+        verifier(h && e && e->sorte == HB_ATELIER, "à Bourg-Trèfle : le tableau des commandes et un établi"); if (h) { atDevant(h); CAMERA.voulu = 5; } CR_FIN(29); }
+    if (CR(29, .6f)) { M.banniere = M.infoT = 0; capture("99p7-tableau-des-commandes"); CR_FIN(30); }
+    if (CR(30, .1f)) { Habitant *h = atSorte(HB_COMMANDES); if (h) histoireParler(h); verifier(MN.page == PG_COMMANDES && P.ncmd == 3, "trois commandes par jour");
+        if (P.ncmd) { snprintf(P.cmd[0].plan, sizeof P.cmd[0].plan, "etabli-bibliotheque"); commandeLivrer(0); verifier(!P.cmd[0].fait, "il manque les objets : rien n'est livré"); sacAjouter(jstr(cmdModele(P.cmd[0].id), "objet", ""), P.cmd[0].n); prix = P.argent; } MN.msgT = 0; MN.sel = 0; CR_FIN(31); }
+    if (CR(31, .3f)) { capture("99p8-commandes"); CR_FIN(32); }
+    if (CR(32, .1f)) { IN.a = 1; CR_FIN(33); }
+    if (CR(33, .2f)) { verifier(P.ncmd && P.cmd[0].fait && P.argent == prix + P.cmd[0].prix && aDrap("plan:etabli-bibliotheque"), "livrer : des pièces et un plan de meuble"); capture("99p9-commande-livree");
+        char *t = sauvegardeTexte(); Partie av = P; int ok = chargerTexte(t); free(t); verifier(ok && P.ncmd == av.ncmd && P.cmd[0].fait && !strcmp(P.cmd[0].id, av.cmd[0].id) && P.outil[OU_HACHE] == 1, "commandes et outils sont dans la sauvegarde"); CR_FIN(34); }
+    if (CR(34, .1f)) { MN.page = PG_AUCUNE; P = garde; P.drapVer++; RCO.force = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+#undef CR
+#undef CR_FIN
+}
 static int autotestMaj(float dt) {
     AT.t += dt;
     IN.a = IN.b = IN.menu = IN.y = IN.haut = IN.bas = IN.gauche = IN.droite = IN.tap = 0; IN.mx = IN.my = IN.cam = 0;
@@ -3249,6 +3340,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 4 && AT.t > .8f) { verifier(H.coffreOuv >= 1, "le couvercle du coffre se lève"); capture("97i-coffre-ouvert"); ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5 && AT.t > .2f) { H.coffre = -1; H.coffreOuv = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 98: autotestCraft(); break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
