@@ -967,7 +967,7 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 
 **Tout se règle** dans l'atelier → **Transports** (`contenu/transports.json`, `serveur/atelier3d/transports.js`) : qui porte, vitesses, galop, selles et prix, embarcadères, lignes, gares, et un plan où
 l'on déplace le quai, la barque et la cloche à la souris. Rien n'arrive aux joueurs avant « Publier ».
-Dans le jeu : `source/transports.h`. Modèles et cartes : `tools/transports3d.py` (`--cartes` refait les cartes). Étape 103 du scénario (captures 103a à 103q). Regarder une monture : `ANIMONE3D_VOIR="monture:<id>"`.
+Dans le jeu : `source/transports.h`. Modèles et cartes : `tools/transports3d.py` (`--cartes` refait les cartes). Étape 107 du scénario (captures 107a à 107q). Regarder une monture : `ANIMONE3D_VOIR="monture:<id>"`.
 
 ### La Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23 ; style cosy et chibi)
 

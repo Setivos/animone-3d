@@ -3714,7 +3714,6 @@ static int autotestMaj(float dt) {
         break; }
     case 101: autotestIcones(); break;
     case 102: return autotestDuelCartes(dt);      /* le Duel d'Animones, idées 7 à 15 (steve, 2026-12-23) */
-    case 103: autotestTransports(); break;      /* à dos d'Animone, la barque, le petit train (idée 7 de steve, 2026-12-23) */
     case 103: autotestAmbiance(); break;         /* les musiques et les sons d'ambiance (steve, 2026-12-23) : ambiance_essai.h */
     case 104:  /* la Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23) : une partie de chaque jeu, les tickets, l'échoppe (jeux3d_essai.h) */
         if (jeux3dEssai()) suivante();
@@ -3742,6 +3741,7 @@ static int autotestMaj(float dt) {
             P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); suivante(); }
         #undef SO_ALLER
         } break;
+    case 107: autotestTransports(); break;      /* à dos d'Animone, la barque, le petit train (idée 7 de steve, 2026-12-23) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
