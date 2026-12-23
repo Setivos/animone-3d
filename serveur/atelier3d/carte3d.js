@@ -18,10 +18,17 @@ const hachef = (x, y, k) => (hache(x, y, k) & 0xffff) / 65535;
 const EAUX = '~mwW';
 const COUL_EAU = {m: '#2f86d8', w: '#5a8a6a', W: '#2a4a6a'};
 // le sens d'un habitant (comme carteCharger) : « angle » en degrés, sinon un dresseur regarde selon « regard », les autres 0,6 rad
-function habAngle(h) {
+function habAngle(h, c) {
   if (typeof h.angle === 'number') return h.angle * Math.PI / 180;
+  if (h.atelier || h.livreOr) return c && c.interieur ? dosAuMur(Math.floor(+h.x), Math.floor(+h.y), +c.largeur, +c.hauteur) : 0;      // une cuisinière, un établi : bien droit
   if (!h.dresseur) return 0.6;
   const r = h.regard || 'y+'; return r === 'x+' ? Math.PI / 2 : r === 'x-' ? -Math.PI / 2 : r === 'y-' ? Math.PI : 0;
+}
+// dos au mur le plus proche, comme meubleAngle de source/maison.h
+function dosAuMur(x, y, L, H) {
+  const db = H - 1 - y, dg = x, dd = L - 1 - x; let mm = y, a = 0;
+  if (db < mm) { mm = db; a = Math.PI; } if (dg < mm) { mm = dg; a = Math.PI / 2; } if (dd < mm) a = -Math.PI / 2;
+  return a;
 }
 // l'enseigne d'un bâtiment (comme enseigneDe de source/interieurs.h) : la sienne, sinon ce qu'il y a derrière sa porte
 const ENSEIGNES = [['boutique', 'boutique'], ['nid-', 'nid'], ['arene-', 'arene'], ['laboratoire', 'labo'], ['salle-', 'jeux'], ['serre-', 'serre'], ['maison-the', 'the'], ['chalet-olaf', 'boutique']];
@@ -188,9 +195,7 @@ function carte3d(zone, o) {
       const n0 = S.length;
       const m = c.interieur && F.meubles[d.type];
       if (m) {      // mobilier() : dos au mur le plus proche
-        const dh = y, db = H - 1 - y, dg = x, dd = L - 1 - x; let mm = dh, a = 0;
-        if (db < mm) { mm = db; a = Math.PI; } if (dg < mm) { mm = dg; a = Math.PI / 2; } if (dd < mm) { mm = dd; a = -Math.PI / 2; }
-        if (typeof d.angle === 'number') a = d.angle * Math.PI / 180;
+        const a = typeof d.angle === 'number' ? d.angle * Math.PI / 180 : dosAuMur(x, y, L, H);
         formes(fiche(m), mmul(trans(p), rotY(a)), clair); continue;
       }
       const f = ficheDecor(d.type, x, y);
@@ -244,7 +249,9 @@ function carte3d(zone, o) {
           ...Array.from({length: 24}, (_, i) => ({forme: 'sphere', pos: [Math.sin(i * Math.PI / 12) * (hb.rayon || 180) / 45, .05, Math.cos(i * Math.PI / 12) * (hb.rayon || 180) / 45], taille: [.07, .04, .07], couleur: hb.lumiere, detail: 'petit'}))], trans(p), clair); continue; }
       if (hb.coffre && F.meubles['coffre-carte']) { formes(fiche(F.meubles['coffre-carte']), mmul(trans(p), rotY(typeof hb.angle === 'number' ? habAngle(hb) : 0)), clair); continue; }
       if (hb.coffre) { formes([{forme: 'boite', pos: [0, .2, 0], taille: [.3, .2, .22], couleur: '#b87a2a'}, {forme: 'boite', pos: [0, .41, 0], taille: [.31, .03, .23], couleur: '#d9a520'}], trans(p), clair); continue; }
-      const m = mmul(trans(p), rotY(habAngle(hb)));
+      const m = mmul(trans(p), rotY(habAngle(hb, c)));
+      const objet = hb.atelier ? F.meubles['atelier-' + hb.atelier] : hb.livreOr ? F.meubles['livre-or'] : null;      // cuisinière, établi, machine à coudre, livre d'or
+      if (objet) { formes(fiche(objet), m, clair); continue; }
       const T = o.look ? o.look(hb) : null;
       if (T) { poser(T, m, clair); if (hb.dresseur) formes([{forme: 'cylindre', pos: [0, .02, 0], taille: [.42, .03, .42], couleur: '#c8553d'}], trans(p), clair); }
       else {

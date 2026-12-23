@@ -274,7 +274,9 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None),
                  'contenu/saisons3d.json': ('saisons', 'id'),
-                 'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None)}
+                 'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
+                 'contenu/maison3d.json': ('agrandissements', 'id'), 'contenu/objets.json': ('objets', 'id'),
+                 'contenu/cartes/boutique.json': ('habitants', 'nom')}
 
 
 def piece_empreinte(formes):
@@ -325,6 +327,11 @@ def redessiner_modeles(ici, neuf, liste, cle):
     neufs = {m.get(cle): m for m in neuf.get(liste, []) if isinstance(m, dict)}
     for m in ici[liste]:
         q = neufs.get(m.get(cle)) if isinstance(m, dict) else None
+        if q and liste == 'meubles':                    # les nouveaux styles (cottage, forêt…), même sur un meuble changé ici
+            deja = {v.get('id') for v in m.get('variantes') or [] if isinstance(v, dict)}
+            plus = [v for v in q.get('variantes') or [] if v.get('id') not in deja]
+            if plus:
+                m['variantes'] = (m.get('variantes') or []) + plus; n += len(plus)
         if not q or m.get('glb') or not q.get('formes') or modele_empreinte(m.get('formes')) not in (avant.get(m[cle]) or []):
             continue
         m.pop('formes', None)
@@ -971,7 +978,7 @@ def textures_liste():
 # objets.json (le style ne fait que teinter). La page change la recette avec un aperçu, ajoute ou supprime un meuble (sa recette,
 # son objet, sa place à la boutique) ; les fichiers passent par atelier_ecrire (historique, garde contre les conflits).
 MEUB_FORMES = ('boite', 'sphere', 'cylindre', 'cone', 'prisme')
-MEUB_STYLES = ('standard', 'noel', 'asie', 'rustique', 'moderne')
+MEUB_STYLES = ('standard', 'noel', 'asie', 'rustique', 'moderne', 'cottage', 'foret', 'mer', 'hiver')     # (les mêmes que STYLES de source/maison.h)
 MEUB_BOUTIQUE = 'cartes/boutique.json'
 _meub_verrou = threading.Lock()
 
@@ -2925,10 +2932,103 @@ def quartier_ecrire(q):
     os.replace(c + '.tmp', c)
 
 
+# Les visites (idée 15 de steve, 2026-12-23 ; source/maison_plus.h) : donnees/visites.json garde le livre d'or de chacun (les mots choisis dans
+# « visites » de maison3d.json) et les plantes arrosées par les voisins, en attendant que le jeu du propriétaire les prenne : une plante
+# arrosée sort de l'attente dès que sa partie la dit arrosée, ou qu'elle a changé (récoltée, poussée).
+JARDINS_VISIBLES = ('village-joueurs:', 'ma-maison-veranda:')
+LIVRE_MAX = 40
+
+
+def visites_lire():
+    try:
+        with open(os.path.join(DONNEES, 'visites.json'), encoding='utf-8') as f:
+            v = json.load(f)
+    except (OSError, ValueError):
+        v = {}
+    v = v if isinstance(v, dict) else {}
+    for k in ('livres', 'arroses'):
+        if not isinstance(v.get(k), dict):
+            v[k] = {}
+    return v
+
+
+def visites_ecrire(v):
+    os.makedirs(DONNEES, exist_ok=True)
+    c = os.path.join(DONNEES, 'visites.json')
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(v, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def _plante_cle(j):
+    return str(j.get('ou', ''))[:48], str(j.get('plante', ''))[:24], int(_nombre(j.get('etape'), 0, 3))
+
+
+def visites_attente(v, pid, s):
+    """Les plantes de pid arrosées par des voisins, que sa partie s ne sait pas encore."""
+    soif = {_plante_cle(j) for j in (s.get('jardin') or []) if isinstance(j, dict) and not j.get('arrose')}
+    return [a for a in v['arroses'].get(pid) or [] if _plante_cle(a) in soif]
+
+
+def visites_mots():
+    """Les mots du livre d'or, tels que les joueurs les voient (le contenu publié)."""
+    for d in (publie_dossier() if BROUILLON else RACINE, RACINE):
+        try:
+            with open(os.path.join(d, 'maison3d.json'), encoding='utf-8') as f:
+                return [str(m)[:80] for m in (json.load(f).get('visites') or {}).get('mots') or []]
+        except (OSError, ValueError, AttributeError):
+            continue
+    return []
+
+
+def _visites_api(quoi, d, pid, p):
+    v = visites_lire(); maintenant = int(time.time())
+    if quoi == 'quartier_livre':          # lire son livre d'or : les mots ne sont plus nouveaux
+        l = v['livres'].get(pid) or {}
+        if l.get('nouveaux'):
+            l['nouveaux'] = 0; visites_ecrire(v)
+        return {'livre': [{'de': m['de'], 'texte': m['texte']} for m in reversed(l.get('mots') or [])]}
+    qui = quartier_lire()['terrains'].get(str(int(_nombre(d.get('terrain'), 0, NB_TERRAINS))))
+    if not qui:
+        raise JeuErreur("Personne n'habite ici.")
+    if qui == pid:
+        raise JeuErreur("C'est chez toi, ici !")
+    if quoi == 'quartier_mot':            # un mot par visiteur et par jour : le nouveau remplace l'ancien
+        mots = visites_mots(); i = int(_nombre(d.get('mot'), -1, 999))
+        if not 0 <= i < len(mots):
+            raise JeuErreur("Ce mot n'existe pas.")
+        l = v['livres'].setdefault(qui, {}); jour = time.strftime('%Y-%m-%d')
+        avant = l.get('mots') or []; reste = [m for m in avant if not (m.get('id') == pid and m.get('jour') == jour)]
+        if len(reste) == len(avant):
+            l['nouveaux'] = min(LIVRE_MAX, int(l.get('nouveaux') or 0) + 1)
+        l['mots'] = (reste + [{'id': pid, 'de': p.get('nom', '?'), 'texte': mots[i], 'jour': jour, 't': maintenant}])[-LIVRE_MAX:]
+        visites_ecrire(v)
+        return {'ok': 1}
+    if quoi == 'quartier_arroser':
+        o = partie_lire(qui); s = o.get('partie') or {}; ou = str(d.get('ou', ''))[:48]
+        j = next((x for x in s.get('jardin') or [] if isinstance(x, dict) and x.get('ou') == ou), None) if ou.startswith(JARDINS_VISIBLES) else None
+        if not j:
+            raise JeuErreur("Il n'y a plus de plante ici.")
+        attente = visites_attente(v, qui, s); cle = _plante_cle(j)
+        if j.get('arrose') or cle[2] >= 3 or cle in {_plante_cle(a) for a in attente}:
+            raise JeuErreur("Cette plante n'a pas soif.")
+        v['arroses'][qui] = attente + [{'ou': cle[0], 'plante': cle[1], 'etape': cle[2], 't': maintenant, 'de': p.get('nom', '?')}]
+        visites_ecrire(v)
+        journal('Village des Joueurs : %s arrose une plante de %s' % (p.get('nom', '?'), o.get('nom', '?')))
+        return {'ok': 1}
+    raise JeuErreur('introuvable')
+
+
+def _tour(m):
+    """Un meuble tourné (r : 1 à 4, 0 = tourné tout seul)."""
+    r = int(_nombre(m.get('r'), 0, 4))
+    return {'r': r} if r else {}
+
+
 def _quartier_vue(pid):
     """Ce que le jeu voit du village : chaque terrain, qui y habite, son jardin, son enclos, sa maison (meubles, sol, murs),
     sa façade et les décorations de son terrain."""
-    q = quartier_lire(); out = []
+    q = quartier_lire(); out = []; vis = visites_lire(); a_moi = None
     for t in range(1, NB_TERRAINS + 1):
         qui = q['terrains'].get(str(t))
         if not qui:
@@ -2938,22 +3038,29 @@ def _quartier_vue(pid):
         except JeuErreur:
             out.append({'n': t, 'libre': 1}); continue
         s = o.get('partie') or {}
-        jardin = [{'ou': str(j.get('ou', ''))[:48], 'plante': str(j.get('plante', ''))[:24], 'etape': int(_nombre(j.get('etape'), 0, 3))}
-                  for j in (s.get('jardin') or []) if isinstance(j, dict) and str(j.get('ou', '')).startswith('village-joueurs:')][:24]
+        attente = {(a['ou'], a['plante'], a['etape']) for a in visites_attente(vis, qui, s)}
+        jardin = [{'ou': str(j.get('ou', ''))[:48], 'plante': str(j.get('plante', ''))[:24], 'etape': int(_nombre(j.get('etape'), 0, 3)),
+                   'arrose': 1 if j.get('arrose') or _plante_cle(j) in attente else 0}
+                  for j in (s.get('jardin') or []) if isinstance(j, dict) and str(j.get('ou', '')).startswith(JARDINS_VISIBLES)][:48]
         enclos = [{'animone': str(m.get('animone', ''))[:31], 'brillant': 1 if m.get('brillant') else 0}
                   for m in (s.get('reserve') or []) if isinstance(m, dict) and m.get('ranch') == 2][:6]
         meubles = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95)),
-                    **({'c': str(m['c'])[:31]} if m.get('c') else {})}
-                   for m in (s.get('meubles') or []) if isinstance(m, dict) and m.get('id')][:128]
-        maison = {'sol': str(s.get('maisonSol', '') or '')[:31], 'mur': str(s.get('maisonMur', '') or '')[:31], 'meubles': meubles}
-        dehors = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95))}
-                  for m in (s.get('dehors') or []) if isinstance(m, dict) and m.get('id')][:24]
+                    **({'c': str(m['c'])[:31]} if m.get('c') else {}), **_tour(m)}
+                   for m in (s.get('meubles') or []) if isinstance(m, dict) and m.get('id')][:240]
+        maison = {'travaux': [x for x in (s.get('drapeaux') or []) if isinstance(x, str) and x.startswith('maison-')][:24],
+                  'sol': str(s.get('maisonSol', '') or '')[:31], 'mur': str(s.get('maisonMur', '') or '')[:31], 'meubles': meubles}
+        dehors = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95)), **_tour(m)}
+                  for m in (s.get('dehors') or []) if isinstance(m, dict) and m.get('id')][:80]
         e = {'n': t, 'id': qui, 'nom': o.get('nom', '?'), 'champs': int(_nombre(s.get('champs'), 0, 20)), 'jardin': jardin, 'enclos': enclos,
              'maison': maison, 'facade': int(_nombre(s.get('facade'), 0, 99)), 'dehors': dehors}
         if qui == pid:
             e['moi'] = 1; e['lettres'] = len(o.get('boite') or [])
+            a_moi = {'arroses': visites_attente(vis, pid, s), 'mots': int((vis['livres'].get(pid) or {}).get('nouveaux') or 0)}
         out.append(e)
-    return {'terrains': out}
+    r = {'terrains': out}
+    if a_moi and (a_moi['arroses'] or a_moi['mots']):
+        r['visites'] = a_moi                                            # ce que les autres ont fait chez moi (visitesRecues, maison_plus.h)
+    return r
 
 
 def _objets_connus():
@@ -2967,6 +3074,8 @@ def _objets_connus():
 def _quartier_api(quoi, d, pid, p):
     if quoi == 'quartier':
         return _quartier_vue(pid)
+    if quoi in ('quartier_livre', 'quartier_mot', 'quartier_arroser'):
+        return _visites_api(quoi, d, pid, p)
     if quoi == 'quartier_choisir':        # prendre un terrain libre (on quitte l'ancien)
         t = int(_nombre(d.get('terrain'), 0, NB_TERRAINS))
         if not t:
@@ -3464,7 +3573,8 @@ MULTI_DEFAUT = {'rejoindre': True, 'rj_visitee': True, 'rj_prix': 0, 'rj_interdi
                 'arrivees': True, 'arr_son': True, 'arr_delai': 30,
                 'duo': True, 'duo_distance': 8,
                 'renfort': True, 'rf_jour': 1, 'rf_tours': 3, 'rf_ecart': 2, 'rf_difficile': 3, 'rf_cadeau': 50, 'rf_refus': []}
-MULTI_CARTES_JAMAIS = ('ma-maison', 'ma-maison-etage', 'ma-maison-sous-sol')   # la maison de chacun est à lui
+MULTI_CARTES_JAMAIS = ('ma-maison', 'ma-maison-etage', 'ma-maison-sous-sol', 'ma-maison-chambre', 'ma-maison-veranda', 'ma-maison-etage-2',
+                       'ma-maison-grenier', 'ma-maison-cave')   # la maison de chacun est à lui
 
 
 def _multi_fichier(nom):

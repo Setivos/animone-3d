@@ -14,6 +14,7 @@
 /* ce qu'on trouve sur une carte et à qui l'on parle (voir histoire.h) */
 enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR, HB_PLAQUE, HB_COFFRE, HB_OBJET, HB_ARBUSTE,
        HB_OBSTACLE, HB_SOURCE, HB_ROCHER, HB_MESSAGE, HB_SCENE, HB_LUMIERE,     /* ces 6 : comme les objets d'Animone 2D (monde.h « actionObjet ») */
+       HB_LIVRE,                   /* le livre d'or de la maison (maison_plus.h) */
        HB_ATELIER, HB_FILON,        /* la vie au village (vie.h) : cuisinière, établi ou machine à coudre (role) ; un filon à miner */
        HB_BOITE,                    /* la boîte aux lettres d'un terrain du Village des Joueurs (village.h) */
        HB_VITRINE,                  /* une vitrine de collection (maison.h) : role = la collection */
@@ -506,11 +507,13 @@ static cJSON *tourGenerer(int etage);   /* tour.h */
 static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des décors (étape 82) */
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
 static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
+static float meubleAngle(int x, int z);                           /* maison.h : dos au mur le plus proche */
+static void maison3dCarte(const char *id, cJSON *j);              /* maison_plus.h : les agrandissements de la maison */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
-    chantier3dCarte(id, j);
+    chantier3dCarte(id, j); maison3dCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
     C.ndetails = 0;
@@ -677,7 +680,7 @@ static int carteCharger(const char *id) {
                  : cJSON_GetObjectItem(o, "atelier") ? HB_ATELIER : cJSON_IsTrue(cJSON_GetObjectItem(o, "filon")) ? HB_FILON
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE
                  : cJSON_GetObjectItem(o, "minijeu") ? HB_MINIJEU : cJSON_GetObjectItem(o, "concours") ? HB_CONCOURS
-                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : HB_PNJ;
+                 : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : cJSON_IsTrue(cJSON_GetObjectItem(o, "livreOr")) ? HB_LIVRE : HB_PNJ;
         h->terrain = (int)jnum(o, "terrain", 0);
         snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
@@ -700,6 +703,7 @@ static int carteCharger(const char *id) {
                 float sx = sinf(h->angle), cz = cosf(h->angle);
                 if (fabsf(sx) > fabsf(cz)) { h->rx = sx > 0 ? 1 : -1; h->rz = 0; } else { h->rx = 0; h->rz = cz > 0 ? 1 : -1; } }
         } else if (h->sorte == HB_DRESSEUR) h->angle = atan2f((float)h->rx, (float)h->rz);
+        else if (h->sorte != HB_PNJ && h->sorte != HB_ANIMONE) h->angle = C.interieur ? meubleAngle((int)h->x, (int)h->z) : 0;      /* un objet (cuisinière, établi…) : bien droit, dos au mur (steve, 2026-12-23) */
         h->angle0 = h->angle;
         { const char *ac = jstr(o, "action", "");
           h->action = !strcmp(ac, "hasard") ? PA_HASARD : !strcmp(ac, "trajet") ? PA_TRAJET : !strcmp(ac, "regarde") ? PA_REGARDE : PA_IMMOBILE;
