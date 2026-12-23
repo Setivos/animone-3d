@@ -130,6 +130,21 @@ def main():
         S[0]['du'] = '13-40'; S[0].setdefault('parterre', {})['texture'] = 'texture-fantome'; S[0]['decors'] = [{'carte': 'carte-fantome', 'x': 1, 'y': 1, 'type': 'decor-fantome'}]; S[0]['paques'] = [3, -3]; S[0]['facades'] = {'devant': ['facade-fantome'], 'toit': 'toit-fantome'}
         api('atelier/ecrire', {'chemin': 'saisons3d.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons']) == 7, 'Vérifier : date, Pâques, texture, carte et décors de saison inconnus')
+        # les quêtes 3D (steve, 2026-12-23) : aucun souci dans le dépôt, une étape cassée est trouvée, une Release ajoute ses quêtes au fichier gardé
+        q3 = lambda: [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'quetes3d']
+        verif(not q3(), 'Quêtes 3D : aucun souci dans le dépôt')
+        l = api('atelier/lire', {'chemin': 'quetes3d.json'}); av = json.loads(json.dumps(l['donnees']))
+        e = next(e for e in l['donnees']['quetes'][0]['etapes'] if e['type'] == 'parler'); e['qui'] = 'Personne'; l['donnees']['quetes'][1]['recompense'] = {'objets': ['objet-fantome:2']}
+        r = api('atelier/ecrire', {'chemin': 'quetes3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(len(q3()) == 2, 'Quêtes 3D : Vérifier trouve la personne absente et la récompense inconnue')
+        api('atelier/ecrire', {'chemin': 'quetes3d.json', 'donnees': av, 'version': r['version']})
+        import importlib.util as iu
+        sp = iu.spec_from_file_location('s3q', os.path.join(DEPOT, 'serveur', 'serveur3d.py')); sq = iu.module_from_spec(sp); sp.loader.exec_module(sq)
+        ici = json.loads(json.dumps(av)); perdue = ici['quetes'].pop(3); ici['acteurs'].pop(); ici['quetes'][0]['nom'] = 'Mon nom'; n = 0
+        n += sq.fusionner_json(ici, json.loads(json.dumps(av)), *sq.FUSION_LISTES['contenu/quetes3d.json'])
+        for l2, c2 in sq.FUSION_PLUS['contenu/quetes3d.json']:
+            n += sq.fusionner_json(ici, {l2: av[l2]}, l2, c2)
+        verif(n == 2 and perdue in ici['quetes'] and ici['quetes'][0]['nom'] == 'Mon nom', 'Quêtes 3D : une Release ajoute ses quêtes et ses personnages, sans toucher aux miens')
         # la ferme (steve, 2026-12-23) : lue, changée, vérifiée ; une Release ajoute ses objets, sa carte et sa zone aux fichiers gardés
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme'], 'Ferme : aucun souci dans le dépôt')
         l = api('atelier/lire', {'chemin': 'ferme3d.json'}); l['donnees']['plantes'][0]['minutes'] = 7; l['donnees']['plantes'][0]['recolte'] = 'legume-fantome'
@@ -218,7 +233,7 @@ def main():
             x = api('decor', {'nom': 'arbre'}); api('decor_ecrire', dict(x, version=None, **({} if v is None else {'souple': v})))
             return api('decor', {'nom': 'arbre'}).get('souple')
         verif([souple(0.65), souple(None), souple('')] == [0.65, 0.65, None], 'décor : souple au vent')
-        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'sols.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js', 'transports.js'):
+        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'sols.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js', 'transports.js', 'quetes3d.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

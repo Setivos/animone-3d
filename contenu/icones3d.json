@@ -326,7 +326,9 @@
   "lait": {"forme": "bouteille", "c1": "#ffffff", "c2": "#8fc7e8", "deco": "goutte", "d1": "#bfe6ff"},
   "foin": {"forme": "botte", "c1": "#f0d070", "c2": "#c9785a", "visage": true},
   "legume-dore": {"forme": "citrouille", "c1": "#ffd04a", "c2": "#7fb85e", "deco": "etincelle", "d1": "#fff2b0", "visage": true},
-  "legume-geant": {"forme": "citrouille", "c1": "#ea5f4a", "c2": "#7fb85e", "deco": "couronne", "d1": "#ffd84a", "d2": "#f0605e", "visage": true}
+  "legume-geant": {"forme": "citrouille", "c1": "#ea5f4a", "c2": "#7fb85e", "deco": "couronne", "d1": "#ffd84a", "d2": "#f0605e", "visage": true},
+  "nuancier": {"forme": "carnet", "c1": "#ffadcb", "c2": "#fff6ea", "deco": "etoile", "d1": "#ffe28a"},
+  "plume-de-gribouille": {"forme": "plume", "c1": "#a6d8f0", "c2": "#fff6ea"}
  },
  "menus": {
   "equipe": {"forme": "patte", "c1": "#ff9a8a"},

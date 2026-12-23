@@ -388,6 +388,34 @@ def paves(r):
 
 
 @texture
+def herbe_aquarelle(r):
+    """le pré du Val d'Aquarelle : un lavis de vert tendre, de rose, de jaune et de bleu"""
+    t = fond(r, hexa('#b9e6b4'), hexa('#9fdcb8'), 24)
+    for x, y in semis(r, 13, 44): t.galet(x, y, r.uniform(16, 30), r.uniform(12, 22), melange(hexa('#b9e6b4'), hexa(r.choice(('#ffd0e0', '#fff0b4', '#bfe2fb', '#dccbf8'))), r.uniform(.45, .8)), r)
+    t.doux(5)
+    for x, y in sorted(semis(r, 40, 27), key=lambda p: p[1]): brins(t, x, y, r.uniform(8, 12), hexa(r.choice(('#8fcf9a', '#d2f3c6'))), r)
+    for x, y in semis(r, 9, 60): fleur(t, x, y, 3.6, hexa(r.choice(('#ffffff', '#ffb6cf', '#fff0a0'))), hexa('#ffd45e'), r)
+    return t.fini()
+
+
+@texture
+def papier(r):
+    """une feuille à dessin : du grain, et des coups de crayon"""
+    t = fond(r, hexa('#f6f0e4'), hexa('#e9e2d6'), 18)
+    for x, y in semis(r, 90, 18): t.rond(x, y, 1.4, 1.1, hexa(r.choice(('#e2dace', '#fffaf0'))))
+    for x, y in semis(r, 9, 66):
+        a = r.uniform(-.6, .6)
+        for i in range(4): t.trait([(x + i * 5, y + i * 2), (x + i * 5 + math.cos(a) * 26, y + i * 2 + math.sin(a) * 26)], 1.7, hexa('#c3bcc9'))
+    return t.fini()
+
+
+@texture
+def carreaux_de_couleur(r):
+    """la place de Bourg-Pastel : des pavés ronds de toutes les couleurs"""
+    t = fond(r, hexa('#efe4d2'), hexa('#e2d5c0'), 14); pavage(t, r, cellules(r, 4, 5, .16), 3, ('#ffd2dd', '#ffe6b8', '#cfeccb', '#cbe3f8', '#dfd0f6', '#fff3dc'), hexa('#cdbfa8')); return t.fini()
+
+
+@texture
 def pave_sombre(r):
     t = fond(r, hexa('#514c4b'), hexa('#454142'), 12); pavage(t, r, cellules(r, 4, 5, .16), 2.8, ('#7c7672', '#726c69', '#86807b', '#77706f'), hexa('#454040')); return t.fini()
 

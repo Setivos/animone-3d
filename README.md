@@ -676,6 +676,23 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
 - Les images de départ : `python3 tools/textures_sols.py`. Le jeu : `source/sols.h` ; l'atelier : `serveur/atelier3d/sols.js` (mêmes calculs).
   Étape 106 du scénario (captures `106a` à `106e`).
 
+### Les quêtes 3D et le Val d'Aquarelle (idée 3 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+- **Des quêtes à étapes** (`source/quetes3d.h`, `contenu/quetes3d.json`) : parler, aller quelque part, chercher des choses par terre, prendre une photo,
+  danser, attraper, battre quelqu'un, attendre la nuit, choisir la bonne réponse, venir avec un Animone d'une certaine couleur… 24 quêtes nouvelles dans les
+  quatre régions, et 38 quêtes d'Animone 2D enrichies par-dessus (`quetes.json` reste sa copie).
+- **La quête suivie** : un petit cadre en haut à gauche, une flèche et la distance ; le carnet de quêtes (menu) a trois onglets (En cours, À découvrir, Réussies), A pour suivre.
+  Un « ! » au-dessus de ceux qui ont une quête, un « ? » quand on peut la rendre.
+- **Le Val d'Aquarelle**, une 4e région de 12 cartes : après le premier badge, on y entre par le chevalet géant de Bourg-Trèfle. Le monde y est pâle ; chaque
+  pigment retrouvé rend sa couleur au paysage. Bourg-Pastel et sa championne Iris (Badge Palette), Gribouille et la Tour du Croquis, la fin du chapitre.
+  Les niveaux y suivent ceux de l'équipe.
+- **Les Animones du Val** sont ceux du jeu, dans d'autres couleurs : pastel, menthe, lavis bleu, couchant, encre, croquis et, très rare, arc-en-ciel.
+- **Tout se règle** : atelier → Monde et aventure → 🗺 Quêtes 3D (quêtes, étapes, personnages et portes ajoutés, fins de chapitre, variantes et leurs cartes,
+  réglages), puis « Publier ». « Vérifier le contenu » trouve une personne absente, un objet ou une carte inconnus.
+- Contenu de départ : `cd tools && python3 aquarelle3d.py` (cartes, décors, meubles, quêtes du Val ; `--carte` et `--tout` refont tout, donc effacent les
+  changements du dépôt) et `tools/quetes3d.py` (les autres quêtes). Étape 107 du scénario : un robot joue chaque quête jusqu'au bout
+  (`ANIMONE3D_ETAPE=107 ANIMONE3D_JUSQUA=107`, `ANIMONE3D_QUETE=<id>` pour une seule, `ANIMONE3D_QUETES_VUES=1` pour les captures).
+
 ### Récolte, craft, cuisine et commandes (demande de steve, 2026-12-23)
 
 - **Récolte** (`source/recolte.h`) : des arbres à couper, des rochers à casser, des fleurs à cueillir sur les cartes, toujours aux mêmes endroits ;
@@ -967,7 +984,7 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 
 **Tout se règle** dans l'atelier → **Transports** (`contenu/transports.json`, `serveur/atelier3d/transports.js`) : qui porte, vitesses, galop, selles et prix, embarcadères, lignes, gares, et un plan où
 l'on déplace le quai, la barque et la cloche à la souris. Rien n'arrive aux joueurs avant « Publier ».
-Dans le jeu : `source/transports.h`. Modèles et cartes : `tools/transports3d.py` (`--cartes` refait les cartes). Étape 107 du scénario (captures 107a à 107q). Regarder une monture : `ANIMONE3D_VOIR="monture:<id>"`.
+Dans le jeu : `source/transports.h`. Modèles et cartes : `tools/transports3d.py` (`--cartes` refait les cartes). Étape 108 du scénario (captures 108a à 108q). Regarder une monture : `ANIMONE3D_VOIR="monture:<id>"`.
 
 ### La Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23 ; style cosy et chibi)
 

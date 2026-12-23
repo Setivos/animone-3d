@@ -45,7 +45,7 @@ static void gesteTourner(void) {
 }
 static void gesteFaire(int g) {
     if (g <= 0 || g >= GE_EMOTES || !gestePossible()) return;
-    joueurMaillage(); gesteTourner(); persoGeste(&JOUEUR, g, 0); M.vitesse = 0; M.marche = 0; reactionsGeste(g);
+    joueurMaillage(); gesteTourner(); persoGeste(&JOUEUR, g, 0); M.vitesse = 0; M.marche = 0; reactionsGeste(g); q3Geste(g);
 }
 static void reactionsGesteFin(void);
 static void gesteArreter(void) { if (JOUEUR.geste) { JOUEUR.geste = 0; reactionsGesteFin(); } }

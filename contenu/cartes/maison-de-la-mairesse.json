@@ -1,0 +1,106 @@
+{
+ "nom": "Maison de la mairesse",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "aaaaaaaa",
+  "aaaaaaaa",
+  "aasssaaa",
+  "aasssaaa",
+  "aaaaaaaa",
+  "aaaBaaaa"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "bibliotheque",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "cheminee",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "table",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 5
+  }
+ ],
+ "decors": {
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "cheminee": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Petit Siena",
+   "x": 2,
+   "y": 3,
+   "texte": [
+    "Maman est mairesse. Moi, je suis chef des crayons. C'est plus important."
+   ],
+   "id": 1
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "bourg-pastel",
+   "vx": 11,
+   "vy": 20,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffe8d8",
+ "region": 4
+}
