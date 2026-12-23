@@ -711,7 +711,9 @@ static GLuint icone(int e);      /* menus.h : la petite image d'un Animone */
 static void saccRetourDessiner(void) { float x, y, w, h, e = saccEch(); saccRetourZone(&x, &y, &w, &h); rectR(x, y, w, h, 14 * e, C4(0xe6d8c0, 1)); texteC(TACTILE ? "Retour" : "B  Retour", x + w / 2, y + 11 * e, 22 * e, C4(0x5a3a1c, 1)); }
 /* ---- chaque image ---- */
 static float MSG_DUREE = 1.6f;
+static void optionsSauver(void);
 static void combatMaj(float dt) {
+    if (IN.rb && B.etat != B_SAC && B.etat != B_SACQUI && B.etat != B_RENFORT) { OPT.rapide = !OPT.rapide; optionsSauver(); sfx_move(); }      /* R : combats rapides, comme Animone 2D */
     if (OPT.rapide) dt *= 2;           /* Options : combats rapides (x2) : textes, barres de vie, animations */
     B.t += dt; B.intro += dt;
     if (!B.duoVu) { B.duoVu = 1; if (B.duoPart[0]) combatEnDuo(B.duoPart); else duoCombat(); }    /* le joueur 2 (à deux sur la même console) entre en jeu (multi.h) */
@@ -796,6 +798,7 @@ static void combatMaj(float dt) {
         int ids[2], nx = menuPlus(ids);
         if (IN.tap) for (int k = 0; k < nx; k++) if (touche(x0 + k * (w + 12 * ECH), y0 - h - 22 * ECH, w, h)) { B.sel = ids[k]; IN.a = 1; }
         if (IN.y && nx) { B.sel = ids[nx - 1]; IN.a = 1; }
+        if (IN.menu && renfortPossible()) { B.sel = 0; renfortOuvrir(); return; }      /* X : le renfort, comme Animone 2D */
         if (B.sel >= 4) {
             int k = 0; for (int i = 0; i < nx; i++) if (ids[i] == B.sel) k = i;
             if (!nx) { B.sel = 0; return; }
@@ -1056,10 +1059,12 @@ static void combatDessiner2D(void) {
         char q[96]; if (B.etat == B_DUO) snprintf(q, sizeof q, "%s : que doit faire %s ?", B.allieNom, B.allie.surnom);
         else snprintf(q, sizeof q, B.etat == B_MENU ? "Que doit faire %s ?" : "Quelle attaque ?", P.equipe[B.moi].surnom);
         texteBloc(q, 50 * ECH, by + 30 * ECH, x0 - 80 * ECH, 28 * ECH, C4(0x2b2236, 1));
+        if (!TACTILE) { char r[80]; snprintf(r, sizeof r, "%s : combats rapides (%s)", BT_NOM[touches[ACT_RB]], OPT.rapide ? "oui" : "non"); texte(r, 50 * ECH, by + bh - 36 * ECH, 18 * ECH, C4(0x6d6077, 1)); }
         int n = B.etat == B_MENU ? 4 : qm->natt;
         if (B.etat == B_MENU) { int ids[2], nx = menuPlus(ids);          /* l'Éveil du lien, Approcher (vivant.json) */
             for (int k = 0; k < nx; k++) { float x = x0 + k * (w + 12 * ECH), y = y0 - h - 22 * ECH; unsigned fond = ids[k] == 4 ? 0xffd86b : 0xffc6dc; char lab[64];
                 if (ids[k] == 5) snprintf(lab, sizeof lab, B.conf > 0 ? "Approcher (en cours)" : "Approcher"); else if (ids[k] == 6) snprintf(lab, sizeof lab, "Renfort"); else snprintf(lab, sizeof lab, "Éveil du lien");
+                if (!TACTILE && (ids[k] == 6 || k == nx - 1)) { char t[64]; snprintf(t, sizeof t, "%s : %s", BT_NOM[touches[ids[k] == 6 ? ACT_MENU : ACT_Y]], lab); snprintf(lab, sizeof lab, "%s", t); }
                 if (ids[k] == 6) fond = 0xb8e6c8;
                 boutonR(x, y, w, h, 18 * ECH, fond, B.sel == ids[k]); uiIco(ids[k] == 4 ? "quete" : ids[k] == 5 ? "coeur" : "duo", x + 34 * ECH, y + h / 2 - 2 * ECH, 50 * ECH, 1);
                 texteC(lab, x + w / 2 + 22 * ECH, y + 18 * ECH, 22 * ECH, C4(0x2b2236, 1)); } }

@@ -1002,6 +1002,7 @@ static void autotestCraft(void) {
 #include "autotest_arcade.h"
 #include "autotest_transports.h"
 #include "autotest_village.h"
+#include "autotest_manette.h"
 #include "ambiance_essai.h"
 static int autotestMaj(float dt) {
     AT.t += dt;
@@ -3798,6 +3799,7 @@ static int autotestMaj(float dt) {
     case 109: autotestMusee(); break;      /* pêche, insectes, musée (idée 4 de steve, 2026-12-23 ; musee_essai.h) */
     case 110: autotestTransports(); break;      /* à dos d'Animone, la barque, le petit train (idée 7 de steve, 2026-12-23) */
     case 111: autotestVillage(dt); break;      /* une maison pour chaque habitant, ses journées, la pluie, le marché, les fêtes (steve, 2026-12-23 ; autotest_village.h) */
+    case 112: autotestManette(); break;      /* les boutons de la manette de la Switch (bug signalé par steve, 2026-12-23) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

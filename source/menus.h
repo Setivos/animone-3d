@@ -24,6 +24,9 @@ static void optionsCharger(void) {
              OPT.rapide = jnum(j, "rapide", 0) != 0; OPT_OMBRES = (int)clampf((float)jnum(j, "ombres", OPT_OMBRES), 0, 2); OPT_LUMIERES = jnum(j, "lumieres", 1) != 0; OPT.grand = (int)jnum(j, "grand", -1); GAUCHER_OPT = jnum(j, "gaucher", 0) != 0;
              const cJSON *tc = cJSON_GetObjectItem(j, "touches");
              for (int k = 0; k < ACT_N; k++) { const cJSON *v = cJSON_GetArrayItem(tc, k); touches[k] = cJSON_IsNumber(v) && v->valueint >= 0 && v->valueint < BT_N ? v->valueint : ACT_DEFAUT[k]; }
+#ifdef __SWITCH__
+             if (tc && jnum(j, "touchesNoms", 0) < 1) touchesRenommer(touches);
+#endif
              SAISON_OPT = jnum(j, "saison", 1) != 0; AMB_OPT = (int)clampf((float)jnum(j, "ambiance", 7), 0, 10);
              cJSON_Delete(j); }
     optionsAppliquer();
@@ -37,7 +40,7 @@ static void optionsSauver(void) {
     cJSON_AddNumberToObject(j, "rapide", OPT.rapide); cJSON_AddNumberToObject(j, "grand", OPT.grand); cJSON_AddNumberToObject(j, "gaucher", GAUCHER_OPT);
     cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "ambiance", AMB_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "ombres", OPT_OMBRES); cJSON_AddNumberToObject(j, "lumieres", OPT_LUMIERES); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     { int perso = 0; for (int k = 0; k < ACT_N; k++) perso |= touches[k] != ACT_DEFAUT[k];
-      if (perso) { cJSON *t = cJSON_AddArrayToObject(j, "touches"); for (int k = 0; k < ACT_N; k++) cJSON_AddItemToArray(t, cJSON_CreateNumber(touches[k])); } }
+      if (perso) { cJSON *t = cJSON_AddArrayToObject(j, "touches"); for (int k = 0; k < ACT_N; k++) cJSON_AddItemToArray(t, cJSON_CreateNumber(touches[k])); cJSON_AddNumberToObject(j, "touchesNoms", 1); } }      /* (touchesNoms : avec les vrais noms des boutons, manette.h) */
     char *s = cJSON_Print(j); ecrireDonnee("options.json", s); free(s); cJSON_Delete(j);
 }
 

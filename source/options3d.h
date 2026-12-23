@@ -4,7 +4,7 @@
 /* ---------------------------------------------------------------- les touches de la manette (Options → Touches de la manette, comme Animone 2D) */
 static void touchesPageMaj(int retour) {
     if (toucheAttend >= 0) {          /* on attend le nouveau bouton (entrees.h ne fait rien d'autre de ce bouton) */
-        if (toucheVue >= 0) { touches[toucheAttend] = toucheVue; toucheAttend = -1; toucheVue = -1; optionsSauver(); }
+        if (toucheVue >= 0) { toucheChoisir(toucheAttend, toucheVue); toucheAttend = -1; toucheVue = -1; optionsSauver(); }
         else if (IN.tap || IN.b) toucheAttend = -1;
         return;
     }
