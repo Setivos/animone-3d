@@ -1,0 +1,1920 @@
+{
+ "_aide": "La musique et les sons d'ambiance selon le lieu, la saison, l'heure et la météo (atelier → Ambiances et musiques ; source/ambiance3d.h, bruits.h). « lieux » : le premier qui va. « musiques » : la première règle qui va. « ambiances » : toutes celles qui vont. Les saisons sont celles de saisons3d.json. Fichiers : contenu/musiques/<nom>.ogg et contenu/sons/<nom>.ogg, faits par tools/sons3d/fabriquer.sh ; sons/perso/<nom> les remplace.",
+ "volumes": {
+  "musique": 1,
+  "ambiance": 1,
+  "dehors": 1,
+  "ferme": 1,
+  "arcade": 1,
+  "cartes": 1
+ },
+ "moments": {
+  "duel": "duel",
+  "course": "route-ete",
+  "peche": "plage",
+  "cuisine": "boutique",
+  "cache": "foret"
+ },
+ "musiques": [
+  {
+   "nom": "Halloween",
+   "musique": "halloween",
+   "lieux": [
+    "village",
+    "foret"
+   ],
+   "saisons": [
+    "halloween"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Nouvel An",
+   "musique": "fete",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [
+    "nouvel-an"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Noël",
+   "musique": "noel",
+   "lieux": [
+    "village",
+    "maison",
+    "boutique"
+   ],
+   "saisons": [
+    "noel"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "La Nuit des Lanternes",
+   "musique": "lanternes",
+   "lieux": [
+    "village",
+    "sakura"
+   ],
+   "saisons": [
+    "lanternes"
+   ],
+   "moment": "nuit",
+   "meteo": ""
+  },
+  {
+   "nom": "Quand il pleut",
+   "musique": "pluie",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "pluie"
+  },
+  {
+   "nom": "Les villages la nuit",
+   "musique": "village-nuit",
+   "lieux": [
+    "village",
+    "sakura"
+   ],
+   "saisons": [],
+   "moment": "nuit",
+   "meteo": ""
+  },
+  {
+   "nom": "La nature la nuit",
+   "musique": "nature-nuit",
+   "lieux": [
+    "route",
+    "foret",
+    "ferme",
+    "plage",
+    "brume",
+    "desert"
+   ],
+   "saisons": [],
+   "moment": "nuit",
+   "meteo": ""
+  },
+  {
+   "nom": "Village au printemps",
+   "musique": "village-printemps",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [
+    "printemps"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Village en été",
+   "musique": "village-ete",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [
+    "ete"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Village en automne",
+   "musique": "village-automne",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [
+    "automne"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Village en hiver",
+   "musique": "village-hiver",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [
+    "hiver"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Routes au printemps",
+   "musique": "route-printemps",
+   "lieux": [
+    "route"
+   ],
+   "saisons": [
+    "printemps"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Routes en été",
+   "musique": "route-ete",
+   "lieux": [
+    "route"
+   ],
+   "saisons": [
+    "ete"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Routes et forêts en automne",
+   "musique": "route-automne",
+   "lieux": [
+    "route",
+    "foret"
+   ],
+   "saisons": [
+    "automne"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Routes et forêts en hiver",
+   "musique": "route-hiver",
+   "lieux": [
+    "route",
+    "foret"
+   ],
+   "saisons": [
+    "hiver",
+    "noel"
+   ],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Villages des îles, ou sans saison",
+   "musique": "village-ete",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Routes sans saison",
+   "musique": "route-printemps",
+   "lieux": [
+    "route"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Forêts",
+   "musique": "foret",
+   "lieux": [
+    "foret"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Terres de Brumefer",
+   "musique": "brumefer",
+   "lieux": [
+    "brume"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Plages",
+   "musique": "plage",
+   "lieux": [
+    "plage"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Désert",
+   "musique": "desert",
+   "lieux": [
+    "desert"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Volcan",
+   "musique": "volcan",
+   "lieux": [
+    "volcan"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Marais",
+   "musique": "marais",
+   "lieux": [
+    "marais"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Pays de neige",
+   "musique": "neige",
+   "lieux": [
+    "neige"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Dans les nuages",
+   "musique": "nuages",
+   "lieux": [
+    "nuages"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Sous la mer",
+   "musique": "abysses",
+   "lieux": [
+    "abysses"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Grottes et mines",
+   "musique": "grotte",
+   "lieux": [
+    "grotte"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Village Sakura",
+   "musique": "sakura",
+   "lieux": [
+    "sakura"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Ferme et ranch",
+   "musique": "ferme",
+   "lieux": [
+    "ferme"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Maisons",
+   "musique": "maison",
+   "lieux": [
+    "maison"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Boutiques",
+   "musique": "boutique",
+   "lieux": [
+    "boutique"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Salles d'arcade",
+   "musique": "arcade",
+   "lieux": [
+    "arcade"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Club de cartes",
+   "musique": "club-cartes",
+   "lieux": [
+    "club"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Place des Jeux",
+   "musique": "fete",
+   "lieux": [
+    "jeux"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  },
+  {
+   "nom": "Arènes",
+   "musique": "duel",
+   "lieux": [
+    "arene"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": ""
+  }
+ ],
+ "ambiances": [
+  {
+   "nom": "Pluie dehors",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux",
+    "sakura",
+    "plage",
+    "marais",
+    "desert",
+    "volcan",
+    "neige",
+    "nuages"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "pluie",
+   "boucle": "amb-pluie",
+   "vol": 0.9,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Orage",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux",
+    "sakura",
+    "plage",
+    "marais",
+    "maison",
+    "boutique"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "orage",
+   "boucle": "",
+   "vol": 0.8,
+   "pres": "",
+   "sons": [
+    "son-tonnerre"
+   ],
+   "de": 9,
+   "a": 26
+  },
+  {
+   "nom": "Pluie sur le toit",
+   "lieux": [
+    "maison",
+    "boutique",
+    "club"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "pluie",
+   "boucle": "amb-pluie-toit",
+   "vol": 0.8,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Vent de la météo",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux",
+    "sakura",
+    "plage",
+    "desert"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "vent",
+   "boucle": "amb-vent-fort",
+   "vol": 0.8,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Au bord de l'eau",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux",
+    "sakura",
+    "marais",
+    "neige"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-eau",
+   "vol": 0.8,
+   "pres": "eau",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Vagues",
+   "lieux": [
+    "plage"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-vagues",
+   "vol": 0.9,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Petit vent doux",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux",
+    "sakura",
+    "plage",
+    "neige"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "beau",
+   "boucle": "amb-vent-doux",
+   "vol": 0.35,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Vent d'hiver",
+   "lieux": [
+    "neige"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-vent-fort",
+   "vol": 0.5,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Vent d'automne",
+   "lieux": [
+    "village",
+    "route",
+    "foret"
+   ],
+   "saisons": [
+    "automne"
+   ],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-vent-doux",
+   "vol": 0.7,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Oiseaux du printemps",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux"
+   ],
+   "saisons": [
+    "printemps"
+   ],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "",
+   "vol": 0.55,
+   "pres": "",
+   "sons": [
+    "son-merle",
+    "son-mesange",
+    "son-pinson",
+    "son-rougegorge"
+   ],
+   "de": 3,
+   "a": 9
+  },
+  {
+   "nom": "Coucou au loin",
+   "lieux": [
+    "foret",
+    "route"
+   ],
+   "saisons": [
+    "printemps"
+   ],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "",
+   "vol": 0.35,
+   "pres": "",
+   "sons": [
+    "son-coucou"
+   ],
+   "de": 22,
+   "a": 55
+  },
+  {
+   "nom": "Hirondelles",
+   "lieux": [
+    "village",
+    "route",
+    "ferme"
+   ],
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "",
+   "vol": 0.4,
+   "pres": "",
+   "sons": [
+    "son-hirondelle"
+   ],
+   "de": 7,
+   "a": 20
+  },
+  {
+   "nom": "Oiseaux de l'été",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux"
+   ],
+   "saisons": [
+    "ete"
+   ],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "",
+   "vol": 0.45,
+   "pres": "",
+   "sons": [
+    "son-merle",
+    "son-pinson",
+    "son-mesange"
+   ],
+   "de": 7,
+   "a": 18
+  },
+  {
+   "nom": "Cigales de l'été",
+   "lieux": [
+    "route",
+    "foret",
+    "ferme"
+   ],
+   "saisons": [
+    "ete"
+   ],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "amb-cigales",
+   "vol": 0.3,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Oiseaux de l'automne",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux"
+   ],
+   "saisons": [
+    "automne"
+   ],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "",
+   "vol": 0.4,
+   "pres": "",
+   "sons": [
+    "son-rougegorge",
+    "son-corbeau",
+    "son-mesange"
+   ],
+   "de": 10,
+   "a": 26
+  },
+  {
+   "nom": "Oiseaux de l'hiver",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux"
+   ],
+   "saisons": [
+    "hiver"
+   ],
+   "moment": "jour",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.35,
+   "pres": "",
+   "sons": [
+    "son-rougegorge",
+    "son-mesange"
+   ],
+   "de": 16,
+   "a": 40
+  },
+  {
+   "nom": "Oiseaux des îles et de Sakura",
+   "lieux": [
+    "sakura",
+    "plage"
+   ],
+   "saisons": [],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "",
+   "vol": 0.4,
+   "pres": "",
+   "sons": [
+    "son-merle",
+    "son-pinson",
+    "son-mesange"
+   ],
+   "de": 9,
+   "a": 24
+  },
+  {
+   "nom": "Grillons de la nuit",
+   "lieux": [
+    "village",
+    "route",
+    "foret",
+    "ferme",
+    "brume",
+    "jeux",
+    "plage",
+    "sakura"
+   ],
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "moment": "nuit",
+   "meteo": "beau",
+   "boucle": "amb-grillons",
+   "vol": 0.45,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Chouettes et hiboux",
+   "lieux": [
+    "route",
+    "foret",
+    "ferme",
+    "village",
+    "brume"
+   ],
+   "saisons": [],
+   "moment": "nuit",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.45,
+   "pres": "",
+   "sons": [
+    "son-chouette",
+    "son-hibou"
+   ],
+   "de": 14,
+   "a": 38
+  },
+  {
+   "nom": "Abeilles au soleil",
+   "lieux": [
+    "ferme"
+   ],
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "moment": "jour",
+   "meteo": "beau",
+   "boucle": "",
+   "vol": 0.4,
+   "pres": "",
+   "sons": [
+    "son-abeille"
+   ],
+   "de": 12,
+   "a": 30
+  },
+  {
+   "nom": "Pic-vert",
+   "lieux": [
+    "foret"
+   ],
+   "saisons": [],
+   "moment": "jour",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.45,
+   "pres": "",
+   "sons": [
+    "son-pic-vert"
+   ],
+   "de": 15,
+   "a": 40
+  },
+  {
+   "nom": "Coq de la ferme",
+   "lieux": [
+    "ferme"
+   ],
+   "saisons": [],
+   "moment": "jour",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.3,
+   "pres": "",
+   "sons": [
+    "ferme-coq"
+   ],
+   "de": 40,
+   "a": 110
+  },
+  {
+   "nom": "Cloche du village",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [],
+   "moment": "jour",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.3,
+   "pres": "",
+   "sons": [
+    "son-cloche"
+   ],
+   "de": 60,
+   "a": 150
+  },
+  {
+   "nom": "Mouettes",
+   "lieux": [
+    "plage"
+   ],
+   "saisons": [],
+   "moment": "jour",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.45,
+   "pres": "",
+   "sons": [
+    "son-mouette"
+   ],
+   "de": 8,
+   "a": 24
+  },
+  {
+   "nom": "Carillon et bambou",
+   "lieux": [
+    "sakura"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.45,
+   "pres": "",
+   "sons": [
+    "son-carillon",
+    "son-bambou",
+    "son-bambou"
+   ],
+   "de": 9,
+   "a": 22
+  },
+  {
+   "nom": "Grenouilles du marais",
+   "lieux": [
+    "marais"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.55,
+   "pres": "",
+   "sons": [
+    "son-grenouille",
+    "son-crapaud"
+   ],
+   "de": 2,
+   "a": 7
+  },
+  {
+   "nom": "Grotte",
+   "lieux": [
+    "grotte"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-grotte",
+   "vol": 0.7,
+   "pres": "",
+   "sons": [
+    "son-goutte",
+    "son-goutte",
+    "son-goutte",
+    "son-cristal"
+   ],
+   "de": 3,
+   "a": 10
+  },
+  {
+   "nom": "Lave",
+   "lieux": [
+    "volcan"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-lave",
+   "vol": 0.6,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Sous la mer",
+   "lieux": [
+    "abysses"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-abysses",
+   "vol": 0.8,
+   "pres": "",
+   "sons": [
+    "son-baleine"
+   ],
+   "de": 20,
+   "a": 50
+  },
+  {
+   "nom": "Vent des dunes et des nuages",
+   "lieux": [
+    "desert",
+    "nuages"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-vent-doux",
+   "vol": 0.8,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Carillons du ciel",
+   "lieux": [
+    "nuages"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.35,
+   "pres": "",
+   "sons": [
+    "son-carillon",
+    "son-cristal"
+   ],
+   "de": 10,
+   "a": 28
+  },
+  {
+   "nom": "Machines de Brumefer",
+   "lieux": [
+    "brume"
+   ],
+   "saisons": [],
+   "moment": "jour",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.3,
+   "pres": "",
+   "sons": [
+    "son-engrenage"
+   ],
+   "de": 12,
+   "a": 34
+  },
+  {
+   "nom": "Horloge",
+   "lieux": [
+    "maison"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.25,
+   "pres": "",
+   "sons": [
+    "son-horloge"
+   ],
+   "de": 14,
+   "a": 40
+  },
+  {
+   "nom": "Salle d'arcade",
+   "lieux": [
+    "arcade"
+   ],
+   "saisons": [],
+   "moment": "",
+   "meteo": "",
+   "boucle": "amb-arcade",
+   "vol": 0.7,
+   "pres": "",
+   "sons": [],
+   "de": 6,
+   "a": 16
+  },
+  {
+   "nom": "Grelots de Noël",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [
+    "noel"
+   ],
+   "moment": "",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.35,
+   "pres": "",
+   "sons": [
+    "son-grelots"
+   ],
+   "de": 16,
+   "a": 45
+  },
+  {
+   "nom": "Fantômes rigolos",
+   "lieux": [
+    "village",
+    "foret",
+    "route"
+   ],
+   "saisons": [
+    "halloween"
+   ],
+   "moment": "nuit",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.4,
+   "pres": "",
+   "sons": [
+    "son-citrouille"
+   ],
+   "de": 14,
+   "a": 40
+  },
+  {
+   "nom": "Feux d'artifice au loin",
+   "lieux": [
+    "village"
+   ],
+   "saisons": [
+    "nouvel-an"
+   ],
+   "moment": "nuit",
+   "meteo": "",
+   "boucle": "",
+   "vol": 0.5,
+   "pres": "",
+   "sons": [
+    "son-petard"
+   ],
+   "de": 4,
+   "a": 12
+  }
+ ],
+ "lieux": [
+  {
+   "id": "sakura",
+   "nom": "Village Sakura et ses jardins",
+   "cartes": [
+    "village-sakura",
+    "jardin-zen",
+    "foret-de-bambous",
+    "etang-des-lanternes",
+    "pagode-sakura",
+    "maison-the",
+    "nid-sakura",
+    "arene-village-sakura"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "arcade",
+   "nom": "Salles d'arcade",
+   "cartes": [
+    "salle-*"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "club",
+   "nom": "Club de cartes",
+   "cartes": [
+    "club-cartes",
+    "ligue-des-amis"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "jeux",
+   "nom": "Place des Jeux et village en fête",
+   "cartes": [
+    "place-des-jeux",
+    "bourg-trefle-fete"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "ferme",
+   "nom": "Ferme, ranch et serres",
+   "cartes": [
+    "ferme",
+    "ranch",
+    "serre-*",
+    "serres-fleuries"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "boutique",
+   "nom": "Boutiques",
+   "cartes": [
+    "boutique*"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "arene",
+   "nom": "Arènes et tour des défis",
+   "cartes": [
+    "arene-*",
+    "tour-*"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "grotte",
+   "nom": "Grottes et mines",
+   "cartes": [
+    "grotte-*",
+    "mine-*",
+    "tunnel-*",
+    "crypte-*"
+   ],
+   "ambiances": [
+    "grotte"
+   ]
+  },
+  {
+   "id": "maison",
+   "nom": "Maisons et autres intérieurs",
+   "cartes": [
+    "ma-maison*"
+   ],
+   "ambiances": [
+    "interieur"
+   ]
+  },
+  {
+   "id": "abysses",
+   "nom": "Sous la mer",
+   "ambiances": [
+    "abysses"
+   ],
+   "cartes": []
+  },
+  {
+   "id": "volcan",
+   "nom": "Volcan",
+   "ambiances": [
+    "volcan"
+   ],
+   "cartes": []
+  },
+  {
+   "id": "marais",
+   "nom": "Marais",
+   "ambiances": [
+    "marais"
+   ],
+   "cartes": [
+    "marais-*",
+    "tourbiere-*"
+   ]
+  },
+  {
+   "id": "desert",
+   "nom": "Désert",
+   "ambiances": [
+    "desert"
+   ],
+   "cartes": []
+  },
+  {
+   "id": "neige",
+   "nom": "Pays de neige",
+   "ambiances": [
+    "neige"
+   ],
+   "cartes": []
+  },
+  {
+   "id": "nuages",
+   "nom": "Dans les nuages",
+   "ambiances": [
+    "nuages"
+   ],
+   "cartes": []
+  },
+  {
+   "id": "village",
+   "nom": "Villages et villes",
+   "cartes": [
+    "bourg-*",
+    "village-*",
+    "port-*",
+    "*bourg",
+    "*-ville",
+    "voltaville",
+    "cite-*",
+    "hautebrume",
+    "ronceval",
+    "solaria",
+    "minebrune",
+    "noirmarais",
+    "pic-corbeau"
+   ],
+   "ambiances": []
+  },
+  {
+   "id": "plage",
+   "nom": "Plages et îles",
+   "cartes": [
+    "plage-*",
+    "lagon-*",
+    "recif-*",
+    "cote-*"
+   ],
+   "ambiances": [
+    "mer"
+   ]
+  },
+  {
+   "id": "foret",
+   "nom": "Forêts et bois",
+   "cartes": [
+    "bois-*",
+    "foret-*",
+    "jungle-*",
+    "clairiere-*"
+   ],
+   "ambiances": [
+    "foret"
+   ]
+  },
+  {
+   "id": "brume",
+   "nom": "Terres de Brumefer",
+   "ambiances": [
+    "brumefer"
+   ],
+   "cartes": []
+  },
+  {
+   "id": "route",
+   "nom": "Routes et campagne",
+   "cartes": [
+    "*"
+   ],
+   "ambiances": []
+  }
+ ],
+ "bruits": {
+  "amb-vent-doux": {
+   "nom": "Petit vent",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-vent-fort": {
+   "nom": "Grand vent",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-pluie": {
+   "nom": "Pluie",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-pluie-toit": {
+   "nom": "Pluie sur le toit",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-vagues": {
+   "nom": "Vagues",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-eau": {
+   "nom": "Clapotis de l'eau",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-grillons": {
+   "nom": "Grillons",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-cigales": {
+   "nom": "Cigales",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-grotte": {
+   "nom": "Souffle de la grotte",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-lave": {
+   "nom": "Lave qui bouillonne",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-abysses": {
+   "nom": "Fond de la mer",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "amb-arcade": {
+   "nom": "Salle d'arcade animée",
+   "groupe": "ambiance",
+   "vol": 1
+  },
+  "son-merle": {
+   "nom": "Merle",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-mesange": {
+   "nom": "Mésange",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-pinson": {
+   "nom": "Pinson",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-rougegorge": {
+   "nom": "Rouge-gorge",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-hirondelle": {
+   "nom": "Hirondelle",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-coucou": {
+   "nom": "Coucou",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-chouette": {
+   "nom": "Chouette",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-hibou": {
+   "nom": "Hibou",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-mouette": {
+   "nom": "Mouette",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-corbeau": {
+   "nom": "Corbeau",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-pic-vert": {
+   "nom": "Pic-vert",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-grenouille": {
+   "nom": "Grenouille",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-crapaud": {
+   "nom": "Crapaud",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-abeille": {
+   "nom": "Abeille",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-goutte": {
+   "nom": "Goutte d'eau",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-cloche": {
+   "nom": "Cloche du village",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-carillon": {
+   "nom": "Carillon au vent",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-grelots": {
+   "nom": "Grelots",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-tonnerre": {
+   "nom": "Tonnerre",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-baleine": {
+   "nom": "Baleine",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-cristal": {
+   "nom": "Cristaux",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-bambou": {
+   "nom": "Bambou qui bascule",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-engrenage": {
+   "nom": "Engrenages",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-horloge": {
+   "nom": "Tic-tac",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-petard": {
+   "nom": "Feu d'artifice",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "son-citrouille": {
+   "nom": "Petit fantôme",
+   "groupe": "dehors",
+   "vol": 1,
+   "varie": 0.06
+  },
+  "ferme-labourer": {
+   "nom": "Labourer",
+   "groupe": "ferme",
+   "vol": 0.9,
+   "varie": 0.06
+  },
+  "ferme-planter": {
+   "nom": "Planter une graine",
+   "groupe": "ferme",
+   "vol": 0.9,
+   "varie": 0.06
+  },
+  "ferme-arroser": {
+   "nom": "Arroser",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-recolter": {
+   "nom": "Récolter",
+   "groupe": "ferme",
+   "vol": 0.9,
+   "varie": 0.06
+  },
+  "ferme-dore": {
+   "nom": "Récolte dorée ou géante",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-cueillir": {
+   "nom": "Cueillir (arbres, animaux)",
+   "groupe": "ferme",
+   "vol": 0.9,
+   "varie": 0.06
+  },
+  "ferme-ruche": {
+   "nom": "Récolter le miel",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-caresser": {
+   "nom": "Caresser",
+   "groupe": "ferme",
+   "vol": 0.9,
+   "varie": 0.06
+  },
+  "ferme-nourrir": {
+   "nom": "Remplir la mangeoire",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-nuisible": {
+   "nom": "Chasser une chenille",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-vendre": {
+   "nom": "Vendre sa récolte",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-concours": {
+   "nom": "Gagner le concours",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-poule": {
+   "nom": "Poule",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-mouton": {
+   "nom": "Mouton",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-chevre": {
+   "nom": "Chèvre",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-vache": {
+   "nom": "Vache",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "ferme-coq": {
+   "nom": "Coq",
+   "groupe": "ferme",
+   "vol": 0.9
+  },
+  "arcade-allumer": {
+   "nom": "Allumer la borne",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-depart": {
+   "nom": "Début de la partie",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-rebond": {
+   "nom": "Rebond sur le trampoline",
+   "groupe": "arcade",
+   "vol": 0.45,
+   "varie": 0.06
+  },
+  "arcade-brique": {
+   "nom": "Brique cassée",
+   "groupe": "arcade",
+   "vol": 0.75,
+   "varie": 0.06
+  },
+  "arcade-dur": {
+   "nom": "Brique dure, bouclier",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-gomme": {
+   "nom": "Petite baie avalée",
+   "groupe": "arcade",
+   "vol": 0.45,
+   "varie": 0.06
+  },
+  "arcade-bonus": {
+   "nom": "Bonus",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-touche": {
+   "nom": "Touché",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-perdu": {
+   "nom": "Perdu",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-niveau": {
+   "nom": "Niveau suivant",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-dodo": {
+   "nom": "Les gourmands s'endorment",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-etoile": {
+   "nom": "Petite étoile",
+   "groupe": "arcade",
+   "vol": 0.45
+  },
+  "arcade-pouf": {
+   "nom": "Pouf",
+   "groupe": "arcade",
+   "vol": 0.75,
+   "varie": 0.06
+  },
+  "arcade-souffle": {
+   "nom": "Grand souffle",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-tourne": {
+   "nom": "Tourner les gelées",
+   "groupe": "arcade",
+   "vol": 0.45
+  },
+  "arcade-pose": {
+   "nom": "Gelées posées",
+   "groupe": "arcade",
+   "vol": 0.45
+  },
+  "arcade-gelee": {
+   "nom": "Gelées qui éclatent",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-cascade": {
+   "nom": "Cascade",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-pince": {
+   "nom": "La pince descend",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-attrape": {
+   "nom": "La pince attrape",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-rate": {
+   "nom": "La peluche glisse",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-lot": {
+   "nom": "Gros lot",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-fin": {
+   "nom": "Fin de la partie",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-record": {
+   "nom": "Record ou médaille",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "arcade-tickets": {
+   "nom": "Tickets gagnés",
+   "groupe": "arcade",
+   "vol": 0.75
+  },
+  "carte-choisir": {
+   "nom": "Passer d'une carte à l'autre",
+   "groupe": "cartes",
+   "vol": 0.45,
+   "varie": 0.06
+  },
+  "carte-prendre": {
+   "nom": "Prendre une carte",
+   "groupe": "cartes",
+   "vol": 0.8,
+   "varie": 0.06
+  },
+  "carte-ranger": {
+   "nom": "Reposer une carte",
+   "groupe": "cartes",
+   "vol": 0.8,
+   "varie": 0.06
+  },
+  "carte-melanger": {
+   "nom": "Mélanger le paquet",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-page": {
+   "nom": "Tourner la page",
+   "groupe": "cartes",
+   "vol": 0.8,
+   "varie": 0.06
+  },
+  "carte-tour": {
+   "nom": "À toi de jouer",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-tour-adverse": {
+   "nom": "Tour de l'adversaire",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-piege": {
+   "nom": "Piège posé",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-terrain": {
+   "nom": "Carte terrain",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-meteo": {
+   "nom": "Carte météo",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-soin": {
+   "nom": "Soin",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-bouclier": {
+   "nom": "Bouclier",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-energie": {
+   "nom": "Énergie",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-dodo": {
+   "nom": "Endormir",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-ko": {
+   "nom": "Une carte quitte le tapis",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-echange": {
+   "nom": "Échange",
+   "groupe": "cartes",
+   "vol": 0.8
+  },
+  "carte-rang": {
+   "nom": "Nouveau rang",
+   "groupe": "cartes",
+   "vol": 0.8
+  }
+ },
+ "musiquesDuJeu": {
+  "village-printemps": "Village au printemps",
+  "village-ete": "Village en été",
+  "village-automne": "Village en automne",
+  "village-hiver": "Village en hiver",
+  "village-nuit": "Village endormi",
+  "route-printemps": "Route au printemps",
+  "route-ete": "Route en été",
+  "route-automne": "Route en automne",
+  "route-hiver": "Route en hiver",
+  "foret": "Forêt",
+  "nature-nuit": "Nuit étoilée",
+  "grotte": "Grotte",
+  "plage": "Plage",
+  "desert": "Désert",
+  "volcan": "Volcan",
+  "marais": "Marais",
+  "brumefer": "Brumefer (valse)",
+  "neige": "Pays de neige",
+  "nuages": "Dans les nuages",
+  "abysses": "Sous la mer",
+  "sakura": "Sakura",
+  "ferme": "Ferme",
+  "maison": "Maison",
+  "boutique": "Boutique",
+  "arcade": "Arcade",
+  "club-cartes": "Club de cartes",
+  "duel": "Duel",
+  "fete": "Fête",
+  "noel": "Noël",
+  "halloween": "Halloween",
+  "lanternes": "Lanternes",
+  "pluie": "Jour de pluie"
+ }
+}

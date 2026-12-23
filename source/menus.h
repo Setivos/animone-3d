@@ -11,7 +11,8 @@ enum { SUB_NONE_, SUB_MENU_, SUB_BOUTIQUE_ };     /* = SUB_NONE, SUB_MENU, SUB_B
 
 /* ---------------------------------------------------------------- les options (options.json, dans les données) */
 static int CARTES3D_OPT = 2;  /* les scènes 3D du Duel d'Animones (duel3d.h) : 2 toutes, 1 quand on pose une carte, 0 aucune */
-static void optionsAppliquer(void) { MESURES = OPT.ips; GAUCHER = GAUCHER_OPT; if (OPT.grand >= 0) UI_GRAND = OPT.grand; GRAND_OPT = OPT.grand; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
+static int AMB_OPT = 7;       /* les sons d'ambiance (ambiance3d.h), de 0 à 10 */
+static void optionsAppliquer(void) { MESURES = OPT.ips; GAUCHER = GAUCHER_OPT; if (OPT.grand >= 0) UI_GRAND = OPT.grand; GRAND_OPT = OPT.grand; musVol = OPT.mus / 10.f; fxVol = OPT.fx / 10.f; ambVol = AMB_OPT / 10.f; MSG_DUREE = OPT.texte == 0 ? 2.4f : OPT.texte == 2 ? 0.9f : 1.6f; }
 static void optionsCharger(void) {
     char *t = lireDonnee("options.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
     if (j) { OPT.ips = (int)jnum(j, "ips", 0); OPT.texte = (int)clampf((float)jnum(j, "texte", 1), 0, 2);
@@ -23,7 +24,7 @@ static void optionsCharger(void) {
              OPT.rapide = jnum(j, "rapide", 0) != 0; OPT_OMBRES = (int)clampf((float)jnum(j, "ombres", OPT_OMBRES), 0, 2); OPT_LUMIERES = jnum(j, "lumieres", 1) != 0; OPT.grand = (int)jnum(j, "grand", -1); GAUCHER_OPT = jnum(j, "gaucher", 0) != 0;
              const cJSON *tc = cJSON_GetObjectItem(j, "touches");
              for (int k = 0; k < ACT_N; k++) { const cJSON *v = cJSON_GetArrayItem(tc, k); touches[k] = cJSON_IsNumber(v) && v->valueint >= 0 && v->valueint < BT_N ? v->valueint : ACT_DEFAUT[k]; }
-             SAISON_OPT = jnum(j, "saison", 1) != 0;
+             SAISON_OPT = jnum(j, "saison", 1) != 0; AMB_OPT = (int)clampf((float)jnum(j, "ambiance", 7), 0, 10);
              cJSON_Delete(j); }
     optionsAppliquer();
 }
@@ -34,7 +35,7 @@ static void optionsSauver(void) {
     cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas);
     cJSON_AddNumberToObject(j, "vent", NAT_VENT); cJSON_AddNumberToObject(j, "nature", NAT_QUAL); cJSON_AddNumberToObject(j, "brouillard", NAT_BRUME); cJSON_AddNumberToObject(j, "cartes3d", CARTES3D_OPT);
     cJSON_AddNumberToObject(j, "rapide", OPT.rapide); cJSON_AddNumberToObject(j, "grand", OPT.grand); cJSON_AddNumberToObject(j, "gaucher", GAUCHER_OPT);
-    cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "ombres", OPT_OMBRES); cJSON_AddNumberToObject(j, "lumieres", OPT_LUMIERES); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
+    cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "ambiance", AMB_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "ombres", OPT_OMBRES); cJSON_AddNumberToObject(j, "lumieres", OPT_LUMIERES); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     { int perso = 0; for (int k = 0; k < ACT_N; k++) perso |= touches[k] != ACT_DEFAUT[k];
       if (perso) { cJSON *t = cJSON_AddArrayToObject(j, "touches"); for (int k = 0; k < ACT_N; k++) cJSON_AddItemToArray(t, cJSON_CreateNumber(touches[k])); } }
     char *s = cJSON_Print(j); ecrireDonnee("options.json", s); free(s); cJSON_Delete(j);
@@ -148,8 +149,9 @@ static const char *menuNom(int quoi) {
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Herbe et feuillages", "Détails de la nature", "Brouillard au loin", "Cartes du Duel en 3D", "Retour"};
-#define NOPT 30
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Herbe et feuillages", "Détails de la nature", "Brouillard au loin", "Cartes du Duel en 3D", "Sons d'ambiance", "Retour"};
+#define NOPT 31
+#define OPT_AMBIANCE 29      /* les oiseaux, le vent, la pluie (ambiance3d.h) : AMB_OPT */
 #define OPT_CARTES3D 28
 #define OPT_SAISON 24
 #define OPT_NGPLUS 22
@@ -437,6 +439,7 @@ static void menusMaj(float dt) {
         case OPT_NATURE: NAT_QUAL = (NAT_QUAL + 4 + sens) % 4; NAT_AUTO = NQ_HAUTE; break;
         case OPT_BRUME: NAT_BRUME = (NAT_BRUME + 4 + sens) % 4; break;
         case OPT_CARTES3D: CARTES3D_OPT = (CARTES3D_OPT + 3 + (IN.a ? -1 : sens)) % 3; break;
+        case OPT_AMBIANCE: AMB_OPT = (int)clampf((float)(AMB_OPT + (IN.a ? (AMB_OPT >= 10 ? -10 : 1) : sens)), 0, 10); break;
         case OPT_FLUIDITE: if (IN.a) pageOuvrir(PG_FLUIDITE); return;
         case OPT_SAISON: SAISON_OPT = !SAISON_OPT; SAISON_RELIRE = 1; break;
         default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
@@ -529,9 +532,9 @@ static void menusDessiner(void) {
     case PG_OPTIONS: {
         cadre("Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
-        char vMus[8], vFx[8], vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
+        char vMus[8], vFx[8], vAmb[8]; snprintf(vAmb, sizeof vAmb, "%d / 10", AMB_OPT); char vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
         static const char *QN[4] = {"Automatique", "Tous", "Moyens", "Légers"}, *BN[4] = {"Normal", "Léger", "Proche (plus fluide)", "Aucun"};
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, OPT_OMBRES == 2 ? "Partout" : OPT_OMBRES ? "Décor seulement" : "Simples", OPT_LUMIERES ? "Oui" : "Non", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", NAT_VENT ? "Au vent" : "Immobiles", QN[NAT_QUAL], BN[NAT_BRUME], CARTES3D_OPT == 2 ? "Toutes" : CARTES3D_OPT ? "Cartes posées" : "Aucune", ""};
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, OPT_OMBRES == 2 ? "Partout" : OPT_OMBRES ? "Décor seulement" : "Simples", OPT_LUMIERES ? "Oui" : "Non", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", NAT_VENT ? "Au vent" : "Immobiles", QN[NAT_QUAL], BN[NAT_BRUME], CARTES3D_OPT == 2 ? "Toutes" : CARTES3D_OPT ? "Cartes posées" : "Aucune", vAmb, ""};
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
         defilement(NOPT);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
@@ -548,7 +551,7 @@ static void menusDessiner(void) {
             "L'herbe, les fleurs et les arbres ondulent au vent et s'écartent quand on passe. Immobiles : un peu plus léger pour la console.",
             "Touffes d'herbe, reflets du décor dans l'eau, traces, animaux. Automatique : tout, puis moins si le jeu ralentit. Légers : le plus rapide.",
             "Normal : le lointain s'estompe doucement. Léger : on voit plus loin. Proche : le plus fluide, le lointain n'est pas dessiné. Aucun : pas de brouillard.",
-            "Dans le Duel d'Animones, l'Animone sort de sa carte et montre son attaque. Cartes posées : seulement quand on joue une carte. Aucune : le duel tout en images, plus rapide.", ""};
+            "Dans le Duel d'Animones, l'Animone sort de sa carte et montre son attaque. Cartes posées : seulement quand on joue une carte. Aucune : le duel tout en images, plus rapide.", "Le volume des oiseaux, du vent, de la pluie et des vagues (0 : coupés).", ""};
         pageObjet("ui:options", OPT_NOMS[MN.sel], val[MN.sel] && val[MN.sel][0] ? val[MN.sel] : "Réglage", AIDE[MN.sel]);
         if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, guideBas() - 52 * ECH, dw - 20 * ECH, 17 * ECH, C4(0x8a5a2b, 1)); }

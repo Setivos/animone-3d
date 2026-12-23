@@ -70,7 +70,11 @@ static void sonDrapeau(const char *d) {
 
 /* ce qui a changé pendant l'image : musiques et bruits du monde */
 static struct { int etat, init, caseX, caseZ, issue, surf, feux; char carte[40]; float pas; } SON = {.etat = -1};
+/* un jeu, un duel ou un mini-jeu est en cours : sa musique à lui reste (il rappelle celle de la carte en partant) */
+static int sonsJeuEnCours(void) { return cartesActif() || JX.etat != JX_RIEN || MG.etat != MJE_AUCUN; }
 static void sonsApres(float dt) {
+    if (ETAT != E_MONDE || cartesActif()) ambianceMaj(dt, 0, 0, 0, 0);      /* en combat, au titre : l'ambiance s'efface */
+    else ambianceMaj(dt, MG.etat != MJE_AUCUN ? .35f : MN.page || JX.etat != JX_RIEN ? .6f : 1, !MN.page && !sonsJeuEnCours(), M.x, M.z);
     if (!SON.init) { SON.init = 1; SON.etat = -1; }
     if (ETAT != SON.etat) {
         int avant = SON.etat; SON.etat = ETAT;
@@ -88,7 +92,7 @@ static void sonsApres(float dt) {
         snprintf(SON.carte, sizeof SON.carte, "%s", C.id); sfx_door(); toWorldSong();
         SON.caseX = M.caseX; SON.caseZ = M.caseZ; return;
     }
-    { static float tm = 0; if ((tm -= dt) <= 0) { tm = 1; musiqueMondeMaj(); } }    /* la nuit tombe : la musique change */
+    { static float tm = 0; if ((tm -= dt) <= 0) { tm = 1; if (!sonsJeuEnCours()) musiqueMondeMaj(); } }    /* la nuit tombe : la musique change */
     if (M.surf != SON.surf) { SON.surf = M.surf; if (M.surf) sfx_eau(); }
     if (M.caseX != SON.caseX || M.caseZ != SON.caseZ) {     /* une case de plus : les herbes bruissent */
         SON.caseX = M.caseX; SON.caseZ = M.caseZ;

@@ -191,7 +191,7 @@ static int minijeuActif(void) { return MG.etat != MJE_AUCUN; }
 static void minijeuBorne(Habitant *h) {
     minijeuxCharger();
     int j = mjIdx(h->role); if (j < 0) j = MJ_VU >= 0 && MJ_VU < nmj ? MJ_VU : 0;
-    memset(&MG, 0, sizeof MG); MG.jeu = j; MG.etat = MJE_MENU; MG.sel = 0; sfx_menu();
+    memset(&MG, 0, sizeof MG); MG.jeu = j; MG.etat = MJE_MENU; MG.sel = 0; BRUIT("arcade-allumer", sfx_menu());
 }
 static int mjEspAuHasard(int k) {           /* un Animone déjà vu (pour les cartes et les bulles) */
     int n = 0, l[64]; for (int i = 0; i < NESP && n < 64; i++) if (P.vus[i]) l[n++] = i;
@@ -200,7 +200,7 @@ static int mjEspAuHasard(int k) {           /* un Animone déjà vu (pour les ca
 }
 static float mjAlea(void) { return (float)rand() / (float)RAND_MAX; }
 static void mjDemarrer(int deux) {
-    int j = MG.jeu; MJ_VU = j; memset(&MG, 0, sizeof MG); MG.jeu = j; MG.deux = deux; MG.etat = MJE_JEU;
+    int j = MG.jeu; MJ_VU = j; memset(&MG, 0, sizeof MG); MG.jeu = j; MG.deux = deux; MG.etat = MJE_JEU; bruit("arcade-depart");
     MG.fin = (float)MJ[j].secondes; MG.panier[0] = deux ? VW * 0.25f : VW * 0.5f; MG.panier[1] = VW * 0.75f;
     MG.cx[0] = VW * 0.35f; MG.cx[1] = VW * 0.65f; MG.cy[0] = MG.cy[1] = VH * 0.5f;
     MG.esp[0] = P.n ? P.equipe[0].esp : mjEspAuHasard(0); MG.esp[1] = P.n > 1 ? P.equipe[1].esp : mjEspAuHasard(1);
@@ -240,7 +240,7 @@ static void mjTerminer(void) {
         else if (MG.score[0] == MG.score[1]) snprintf(MG.msg, sizeof MG.msg, "Égalité ! %d partout.", MG.score[0]);
         else snprintf(MG.msg, sizeof MG.msg, "Joueur %d gagne, %d à %d !", MG.score[0] > MG.score[1] ? 1 : 2, MG.score[0] > MG.score[1] ? MG.score[0] : MG.score[1], MG.score[0] > MG.score[1] ? MG.score[1] : MG.score[0]);
     } else snprintf(MG.msg, sizeof MG.msg, "Score : %d", MG.score[0]);
-    if (MG.record || MG.medaille) sfx_succes(); else sfx_item();
+    if (MG.record || MG.medaille) BRUIT("arcade-record", sfx_succes()); else BRUIT("arcade-fin", sfx_item());
     sauvegarder();
 }
 
