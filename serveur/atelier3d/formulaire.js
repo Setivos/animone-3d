@@ -103,7 +103,7 @@ function vide(v) {
   if (v && typeof v === 'object') { const o = {}; for (const k in v) if (!k.startsWith('_')) o[k] = vide(v[k]); return o; }
   return typeof v === 'number' ? 0 : typeof v === 'boolean' ? false : typeof v === 'string' ? '' : null;
 }
-const resume = (o, i) => o && typeof o === 'object' ? String(o.nom || o.titre || (o.animone && nomDe('dl-animones', o.animone)) || o.id || o.carte || o.objet || o.type || ('n° ' + (i + 1))) : String(o);
+const resume = (o, i) => o && typeof o === 'object' ? String(o.nom || o.titre || (o.animone && nomDe('dl-animones', o.animone)) || o.id || o.carte || (o.objet && nomDe('dl-objets', o.objet)) || (o.tenue && nomDe('dl-jx-tenues', o.tenue)) || o.type || ('n° ' + (i + 1))) : String(o);
 /* le nom d'un identifiant d'après la liste proposée (Animone, objet, carte…) */
 function nomDe(ref, id) {
   const d = ref && document.getElementById(ref); if (!d) return String(id);

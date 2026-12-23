@@ -276,10 +276,10 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None),
                  'contenu/saisons3d.json': ('saisons', 'id'),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
-                 'contenu/maison3d.json': ('agrandissements', 'id'), 'contenu/objets.json': ('objets', 'id'),
+                 'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
+                 'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/cartes/boutique.json': ('habitants', 'nom'),
-                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte'),
-                 'contenu/cartes/liste.json': ('', 'id')}          # '' : le fichier entier est la liste
+                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
 
 
 def piece_empreinte(formes):
@@ -348,11 +348,6 @@ def redessiner_modeles(ici, neuf, liste, cle):
 def fusionner_json(ici, neuf, liste, cle):
     """Ajoute à ici ce que neuf a en plus : les éléments de la liste (par leur clé), les clés manquantes (sur deux niveaux)."""
     ajouts = 0
-    if liste == '':          # le fichier entier est une liste
-        if not isinstance(ici, list) or not isinstance(neuf, list):
-            return 0
-        d = {'l': ici}
-        return fusionner_json(d, {'l': neuf}, 'l', cle)
     if not isinstance(ici, dict) or not isinstance(neuf, dict):
         return 0
     for k, v in neuf.items():
@@ -393,11 +388,13 @@ def fusionner_gardes(gardes=None):
                 l = atelier_lire(rel[len('contenu/'):])
             except (KeyError, ValueError, MajErreur):
                 continue
-            ici = l['donnees']
-            n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste and liste not in ("objets", "zones") else 0       # (avant les nouvelles clés)
+            ici = l['donnees']; nue = isinstance(ici, list) and isinstance(neuf, list)          # (cartes/liste.json : une liste toute seule)
+            if nue:
+                ici, neuf = {liste: ici}, {liste: neuf}
+            n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste else 0       # (avant les nouvelles clés)
             n += fusionner_json(ici, neuf, liste, cle)
             if n:
-                atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
+                atelier_ecrire(rel[len('contenu/'):], ici[liste] if nue else ici, l['version'], '+ %d nouveautés de la Release' % n)
                 total += n
     return total
 
@@ -2446,6 +2443,33 @@ def contenu_verifier():
                 souci(0, "Décor de saison « %s » : la carte « %s » n'existe pas." % (nom, d.get('carte')), 'saisons')
             if d.get('type') not in decors:
                 souci(0, "Décor de saison « %s » : le décor « %s » n'est pas dans Modèles 3D → Décors." % (nom, d.get('type')), 'saisons')
+    jx = _lj('jeux3d.json', {}) or {}; n0 = 'Place des Jeux'                   # la Place des Jeux (jeux3d.h)
+    def _jx(k):
+        return jx.get(k) if isinstance(jx.get(k), dict) else {}
+    tenues = {p.get('id') for p in (_lj('apparence3d.json', {}) or {}).get('pieces', [])}
+    ou = [(_jx(k).get('nom', k), _jx(k).get('carte')) for k in ('course', 'peche', 'cuisine', 'danse')] + [('entrée', _jx('entree').get('carte')), ('entrée', _jx('entree').get('vers'))] + [('cache-cache', c) for c in _jx('cache').get('cartes') or []]
+    for nom, c in ou if jx else ():
+        if c not in cartes:
+            souci(1, "%s (%s) : la carte « %s » n'existe pas." % (n0, nom, c), 'jeux3d')
+    for e in (_jx('course').get('coureurs') or []) + (_jx('cache').get('animones') or []) + [p.get('animone') for p in _jx('peche').get('poissons') or []]:
+        if e not in especes:
+            souci(1, "%s : l'Animone « %s » n'existe pas." % (n0, e), 'jeux3d')
+    for l in _jx('echoppe').get('lots') or []:
+        if l.get('objet') and l['objet'] not in objets:
+            souci(1, "%s, échoppe : « %s » n'est pas un objet." % (n0, l['objet']), 'jeux3d')
+        if l.get('tenue') and l['tenue'] not in tenues:
+            souci(1, "%s, échoppe : la tenue « %s » n'existe pas." % (n0, l['tenue']), 'jeux3d')
+    for k in ('course', 'peche', 'cuisine', 'cache', 'danse'):
+        for p in _jx(k).get('prix') or []:
+            if _objet_cle(p) not in objets:
+                souci(1, "%s, prix de la semaine (%s) : « %s » n'est pas un objet." % (n0, _jx(k).get('nom', k), p), 'jeux3d')
+    ing = {i.get('id') for i in _jx('cuisine').get('ingredients') or []}
+    for r in _jx('cuisine').get('recettes') or []:
+        for i in r.get('dans') or []:
+            if i not in ing:
+                souci(1, "%s, recette « %s » : l'ingrédient « %s » n'existe pas." % (n0, r.get('nom'), i), 'jeux3d')
+    if jx and len((_jx('course').get('circuit') or {}).get('points') or []) < 4:
+        souci(1, "%s : le circuit a besoin d'au moins 4 points." % n0, 'jeux3d')
     return sorted(s, key=lambda x: -x['grave'])
 
 
@@ -3172,9 +3196,20 @@ def concours_ecrire(q):
 def _concours_connus():
     try:
         with open(os.path.join(RACINE, 'minijeux.json'), encoding='utf-8') as f:
-            return {c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)}
+            q = {c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)}
     except (OSError, ValueError):
-        return {}
+        q = {}
+    for dossier in (publie_dossier(), RACINE):          # ceux de la Place des Jeux (source/jeux3d.h) : « fete-<jeu> », les prix publiés
+        try:
+            with open(os.path.join(dossier, 'jeux3d.json'), encoding='utf-8') as f:
+                j = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for k, v in j.items() if isinstance(j, dict) else ():
+            if isinstance(v, dict) and isinstance(v.get('prix'), list) and v['prix']:
+                q['fete-' + k] = {'id': 'fete-' + k, 'nom': v.get('nom', k), 'prix': [str(x) for x in v['prix']]}
+        break
+    return q
 
 
 def _concours_api(quoi, d, pid, p):

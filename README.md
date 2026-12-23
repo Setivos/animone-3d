@@ -918,6 +918,24 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 - **Atelier → Cartes** : la force des ombres et des lumières d'une carte (Réglages de la carte), et un habitant de type « Lumière » à poser où l'on veut.
 - Dans le jeu : `source/eclairage.h`. Étape 94 du scénario (captures `94a` à `94i`), qui vérifie aussi le budget de dessin.
 
+### La Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23 ; style cosy et chibi)
+
+À côté de Bourg-Trèfle (la grande arche « Jeux »), une fête foraine avec cinq jeux, chacun en trois niveaux (Facile, Normal, Expert) :
+
+- **Course d'Animone** : un vrai circuit de trois tours. Chaque Animone court à sa façon d'après son squelette (vol, bonds, glisse, roule…). Sauter haies et souches (A),
+  éviter flaques et tonneaux, attraper des baies pour foncer (Y).
+- **Concours de pêche** : 90 secondes au bord de la mare contre d'autres pêcheurs, c'est le poids total qui compte.
+- **Cuisine rapide** : des clients passent commande ; prendre les bons ingrédients et servir avant qu'ils ne s'impatientent.
+- **Cache-cache** : dans un vrai village déjà visité. Le thermomètre dit si l'on chauffe, Y appelle les Animones, A les touche ; ceux qu'on trouve suivent en file.
+- **Rythme et danse** : sur la scène, avec son Animone, au rythme de la musique choisie.
+- **Tickets et échoppe** : les médailles donnent des tickets (avec un maximum par jour), échangés à l'échoppe contre des meubles, des tenues et des graines rares.
+- **Classement du village** : le meilleur score de chaque joueur, gardé sur le NAS (`/api/jeu/concours_*`, un concours `fete-<jeu>` par jeu).
+
+**Tout se règle** dans l'atelier → **Place des Jeux** (`contenu/jeux3d.json`, `serveur/atelier3d/jeux3d.js`) : durées, difficulté, médailles, tickets, lots et prix, et le plan du
+circuit, dont on attrape les points et les obstacles à la souris. Rien n'arrive aux joueurs avant « Publier ».
+Dans le jeu : `source/jeux3d.h` et `source/jeux_*.h`. Modèles et carte : `tools/jeux3d.py` (`--carte` refait la carte), tenues : `tools/personnages3d_jeux.py`.
+Étape 104 du scénario (captures 104a à 104w) ; un seul jeu : `ANIMONE3D_ETAPE=104 ANIMONE3D_JEUX=course|peche|cuisine|cache|danse|vues|echoppe`.
+
 ### Bâtiments, intérieurs et meubles animés (idées 5, 6 et 7 choisies par steve, 2026-12-22 ; style cosy et chibi)
 
 - **Bâtiments** : les 38 bâtiments sont redessinés, ronds et trapus : tuiles en relief, poutres, lucarnes, jardinières, cheminées qui fument, moulin qui tourne.

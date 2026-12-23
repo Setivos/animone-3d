@@ -108,8 +108,15 @@ def main():
         l = api('atelier/lire', {'chemin': 'ferme3d.json'}); l['donnees']['plantes'][0]['minutes'] = 7; l['donnees']['plantes'][0]['recolte'] = 'legume-fantome'
         api('atelier/ecrire', {'chemin': 'ferme3d.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(api('atelier/lire', {'chemin': 'ferme3d.json'})['donnees']['plantes'][0]['minutes'] == 7 and len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme']) == 1, 'Ferme : enregistrer, et Vérifier trouve la récolte inconnue')
-        ici = [{'id': 'a', 'nom': 'Changé'}]; neuf = [{'id': 'a', 'nom': 'A'}, {'id': 'ferme', 'nom': 'Ma ferme'}]
-        verif(s3.fusionner_json(ici, neuf, '', 'id') == 1 and [x['nom'] for x in ici] == ['Changé', 'Ma ferme'] and s3.FUSION_LISTES['contenu/cartes/liste.json'][0] == '', 'une Release ajoute ses cartes à la liste gardée sur le NAS')
+        # la Place des Jeux : aucun souci dans le dépôt, les fautes sont vues ; ses classements ; une liste de cartes gardée reçoit les nouvelles
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'jeux3d'], 'Place des Jeux : aucun souci dans le dépôt')
+        l = api('atelier/lire', {'chemin': 'jeux3d.json'}); J = l['donnees']; J['course']['coureurs'].append('animone-fantome'); J['echoppe']['lots'].append({'tenue': 'tenue-fantome', 'prix': 3}); J['cuisine']['recettes'][0]['dans'].append('cailloux'); J['cache']['cartes'].append('carte-fantome')
+        api('atelier/ecrire', {'chemin': 'jeux3d.json', 'donnees': J, 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'jeux3d']) == 4, 'Vérifier : Animone, tenue, ingrédient et carte inconnus de la Place des Jeux')
+        co = s3._concours_connus() if s3.RACINE and os.path.exists(os.path.join(s3.RACINE, 'jeux3d.json')) else None
+        verif(co is None or {'fete-course', 'fete-peche', 'fete-cuisine', 'fete-cache', 'fete-danse'} <= set(co), 'Place des Jeux : cinq classements de la semaine')
+        a, b = {'cartes': [{'id': 'a'}, {'id': 'ma-carte'}]}, {'cartes': [{'id': 'a'}, {'id': 'place-des-jeux'}]}
+        verif(s3.fusionner_json(a, b, 'cartes', 'id') == 1 and {x['id'] for x in a['cartes']} == {'a', 'ma-carte', 'place-des-jeux'}, 'une Release ajoute sa carte à une liste gardée')
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
@@ -164,7 +171,7 @@ def main():
             x = api('decor', {'nom': 'arbre'}); api('decor_ecrire', dict(x, version=None, **({} if v is None else {'souple': v})))
             return api('decor', {'nom': 'arbre'}).get('souple')
         verif([souple(0.65), souple(None), souple('')] == [0.65, 0.65, None], 'décor : souple au vent')
-        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js'):
+        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

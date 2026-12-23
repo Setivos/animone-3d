@@ -18,6 +18,14 @@
  ],
  "zones": [
   {
+   "carte": "place-des-jeux",
+   "x": 0,
+   "y": 0,
+   "icone": "maison",
+   "parent": "bourg-trefle",
+   "region": 1
+  },
+  {
    "carte": "ranch",
    "x": 0,
    "y": 0,
