@@ -104,6 +104,7 @@ static void menuRemettre(void);
 static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; menuRemettre(); }
 static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
 #define TENUES_LIGNE "tenues-saison"      /* la ligne « Tenues de… » d'une boutique (tenues.h) */
+static int fermeLignes(void); static void fermePageMaj(int retour); static void fermePageDessiner(void);      /* ferme.h */
 static void tenuesBoutique(Habitant *h); static const char *tenuesTitre(void); static void tenuesOuvrir(void); static int tenuesLignes(void); static void tenuesPageMaj(int retour); static void tenuesPageDessiner(void);
 static void boutiqueOuvrir(Habitant *h) { histoireCharger(); btqFermer(); boutiqueEnPlus(h); MN.marchand = h; pageOuvrir(PG_BOUTIQUE); }
 static void carteMondeOuvrir(void); static void carteMondeMaj(float dt); static void carteMondeDessiner(void);   /* carte_monde.h */
@@ -224,6 +225,7 @@ static int pageLignes(void) {
     case PG_NAS: return 1;
     case PG_APPARENCE: return grLignes();
     case PG_TENUES: return tenuesLignes();
+    case PG_FERME: return fermeLignes();
     case PG_APERCU: return apercuNbAnims();
     case PG_FLUIDITE: return fluiditeLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
@@ -451,6 +453,7 @@ static void menusMaj(float dt) {
     case PG_NAS: nasPageMaj(retour); return;
     case PG_APPARENCE: grPageMaj(retour); return;
     case PG_TENUES: tenuesPageMaj(retour); return;
+    case PG_FERME: fermePageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -570,6 +573,7 @@ static void menusDessiner(void) {
     case PG_NAS: nasPageDessiner(); break;
     case PG_APPARENCE: grPageDessiner(); break;
     case PG_TENUES: tenuesPageDessiner(); break;
+    case PG_FERME: fermePageDessiner(); break;
     case PG_APERCU: apercuPageDessiner(); break;
     case PG_FLUIDITE: fluiditeDessiner(); break;
     case PG_VOYAGE: {

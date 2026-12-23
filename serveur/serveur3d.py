@@ -280,7 +280,8 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/duel.json': ('extensions', 'id'), 'contenu/duel3d.json': (None, None),
                  'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
-                 'contenu/cartes/boutique.json': ('habitants', 'nom')}
+                 'contenu/cartes/boutique.json': ('habitants', 'nom'),
+                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
 
 
 def piece_empreinte(formes):
@@ -2414,6 +2415,16 @@ def contenu_verifier():
         for o in _liste_objets(r.get('ingredients')) + _liste_objets(r.get('donne')):
             if o not in objets:
                 souci(1, "Recette %s : « %s » n'est pas un objet." % (r.get('id'), o), 'competences')
+    F = _lj('ferme3d.json', {}) or {}          # la ferme (source/ferme.h)
+    fo = [(p, k, 'plante') for p in F.get('plantes') or [] for k in ('graine', 'recolte', 'aussi')] + [(p, k, 'arbre') for p in (F.get('verger') or {}).get('arbres') or [] for k in ('plant', 'fruit')] + \
+         [(p, 'donne', 'animal') for p in (F.get('elevage') or {}).get('animaux') or []] + [(p, 'graine', 'graine rare') for p in F.get('grainesRares') or []] + \
+         [(F.get('ruches') or {}, 'objet', 'ruche'), (F.get('elevage') or {}, 'nourriture', 'mangeoire')] + [(p, 'objet', 'prix du concours') for p in (F.get('concours') or {}).get('prix') or []]
+    for p, k, quoi in fo:
+        if isinstance(p, dict) and p.get(k) and p[k] not in objets:
+            souci(1, "Ferme, %s %s : « %s » n'est pas un objet." % (quoi, p.get('nom', p.get('id', '')), p[k]), 'ferme')
+    for r in (F.get('aides') or {}).get('roles') or []:
+        if isinstance(r, dict) and r.get('type') not in types:
+            souci(1, "Ferme, aidants : le type « %s » n'existe pas." % r.get('type'), 'ferme')
     for p in (_lj('jardin.json', {}) or {}).get('plantes', []):
         for k in ('graine', 'recolte'):
             if p.get(k) and p[k] not in objets:

@@ -360,6 +360,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `plan:<id>` pour l'établi et la couture, `recette:<id>` pour la cuisine), `planDonner(id)` pour en donner une, marmite `MX` (ligne `MEL`), carnet `V.carnet` (`MN_RECETTES`). `source/recolte.h` (`RCO`) : points tirés du nom de la carte
   (jamais du jour ni de la place du héros : leur case est leur nom dans `P.recolte`), dort pendant les tests sauf `RCO.force` ; habitant `"recolte": "<sorte>"` = `HB_RECOLTE`. `source/commandes.h` : `HB_COMMANDES`, page `PG_COMMANDES`, `P.cmd`,
   sauvegarde du craft. Étape 98 (captures 99o, 99p), au doigt 98w à 98y.
+- La ferme (steve, 2026-12-23, idées 1 à 5 ; style cosy et chibi) : `source/ferme_donnees.h` (avant village.h : `FE` = `contenu/ferme3d.json`, rôles des aidants `RA_*`, `labourer`, `arrosoirNiveau`) et `source/ferme.h`
+  (après apercu3d.h : aidants, verger, ruches, animaux, concours, page `PG_FERME` et ses modes `FP_*`) ; les parcelles restent dans village.h (`P.jardin` : `q` 2 dorée / 3 géante, `nuis` ; `P.laboure`). Carte « ferme » (objets
+  `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
+  une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
+  fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
 - Duel enrichi (steve, 2026-12-23, idées 7 à 15 ; style cosy et chibi) : réglages `contenu/duel3d.json` (`D3`, `duel3dCharger`), atelier → « Cartes 3D, club et classé » (`page('duel3d')` de fiches_duel.js : un nouveau
   réglage s'y décrit ; `_duel3d_verifier` de fiches.py). `source/duel3d.h` (scènes 3D `DS`, variantes et cadres, boosters gardés `P.boosters`, défis `defiEvent`), `source/duel_plus.h` (réserve de boosters, decks conseillés et de départ,
   choix d'une carte), `source/duel_club.h` (classé et coupe `CL`, bourse `BO`, club). `DU.special` : 1 club, 2 classé, 3 coupe ; `dIAType` = le type d'un deck tiré. Hasard : `varAlea`, jamais `rand()`. Édition « cocon » (`"seul3d"`) :

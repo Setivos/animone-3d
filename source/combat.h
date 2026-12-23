@@ -457,11 +457,12 @@ static void gagnerXP(void) {
     m->xp += gain; evMsg("%s gagne %d points d'expérience.", bNom(0, b, sizeof b), gain);
     while (m->niv < 100 && m->niv < diffPlafond() && m->xp >= xpPourNiveau(m->niv + 1)) monterNiveau(B.moi, 1);
 }
+static void fermeGraineCombat(void);     /* ferme.h : un sauvage laisse parfois une graine rare */
 static void apresKO(void) {
     if (B.pvp) { pvpApresKO(); return; }
     if (B.duo) { duoApresKO(); return; }     /* à deux sur la même console (multi.h) */
     if (B.sauvage.pv <= 0) {
-        gagnerXP();
+        gagnerXP(); if (!B.dresseur) fermeGraineCombat();
         if (B.dresseur && B.iadv + 1 < B.nadv) {      /* le dresseur envoie l'Animone suivant */
             B.iadv++; evMsg("%s envoie %s !", B.nomDr, ESP[B.adv[B.iadv].esp].nom); evAjout(EV_ENVOI, 1, B.iadv, NULL);
             if (talent(&B.adv[B.iadv]) == T_INTIMIDANT && P.equipe[B.moi].pv > 0) { char b[64]; evAjout(EV_INTIM, 0, 0, NULL); evMsg("%s intimide %s : son attaque baisse !", ESP[B.adv[B.iadv].esp].nom, bNom(0, b, sizeof b)); }

@@ -293,6 +293,40 @@ compote-poire: pot #dfe88a #fff0d6 - v
 banquet-ferme: festin #ffd06b #e8746a v
 festin-village: festin #ff9a8a #ffd06b v
 festin-marees: festin #7ab8e8 #ffd9a0 v
+ble: ble #f0c04a #e8746a
+graine-ble: sachet #c9e2a4 #7fb85e - ble #f0c04a #e8746a
+salade: chou #b6e07a - - v
+graine-salade: sachet #c9e2a4 #7fb85e - chou #b6e07a
+radis: radis #f0608a #7fc45e v
+graine-radis: sachet #c9e2a4 #7fb85e - radis #f0608a #7fc45e
+oignon: oignon #eab56a #8fc46a v
+graine-oignon: sachet #c9e2a4 #7fb85e - oignon #eab56a #8fc46a
+petit-pois: petitpois #7cc455 #a8e070
+graine-petit-pois: sachet #c9e2a4 #7fb85e - petitpois #7cc455 #a8e070
+aubergine: aubergine #8a5cb8 #7fb85e v
+graine-aubergine: sachet #c9e2a4 #7fb85e - aubergine #8a5cb8 #7fb85e
+poireau: poireau #6fb85a #f6f8e4
+graine-poireau: sachet #c9e2a4 #7fb85e - poireau #6fb85a #f6f8e4
+tournesol: tournesol #ffcf3a #a5673f #7fb85e v
+graine-tournesol: sachet #c9e2a4 #7fb85e - tournesol #ffcf3a #a5673f
+fruit-etoile: etoile #ffd84a - - feuille #7fb85e v
+graine-fruit-etoile: sachet #c9e2a4 #7fb85e - etoile #ffd84a
+fruit-lune: lune #a9b8f8 #fff2b0 v
+graine-fruit-lune: sachet #c9e2a4 #7fb85e - lune #a9b8f8 #fff2b0
+fleur-arc-en-ciel: bouquet #ff8fb0 #8fc7ff #ffe28a
+graine-fleur-arc-en-ciel: sachet #c9e2a4 #7fb85e - bouquet #ff8fb0 #8fc7ff
+pomme: pomme #f0605e #7fb85e v
+cerise: cerises #e8405a #7fb85e
+citron: citron #ffe04a #7fb85e v
+noisette: noisette #d99a5c #9fc46a v
+plant-pommier: arbre #7cc455 #f0605e
+plant-cerisier: arbre #ffb8d2 #e8405a
+plant-citronnier: arbre #8fcf5a #ffe04a
+plant-noisetier: arbre #a9c45a #b9814e
+lait: bouteille #ffffff #8fc7e8 - goutte #bfe6ff
+foin: botte #f0d070 #c9785a v
+legume-dore: citrouille #ffd04a #7fb85e - etincelle #fff2b0 v
+legume-geant: citrouille #ea5f4a #7fb85e - couronne #ffd84a #f0605e v
 `;
 /* les boutons des menus, les poches du sac, les petits signes (drawUI et uiIco de source/icones.h) */
 const MENUS = `

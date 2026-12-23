@@ -330,6 +330,11 @@
   "interieur": false
  },
  {
+  "id": "ferme",
+  "nom": "La ferme du Trèfle",
+  "interieur": false
+ },
+ {
   "id": "foret-de-bambous",
   "nom": "Forêt de Bambous",
   "interieur": false

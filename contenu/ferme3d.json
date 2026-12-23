@@ -1,0 +1,450 @@
+{
+ "_aide": "La ferme (source/ferme.h) : tout se règle dans l'atelier → Ferme. Les plantes du départ viennent de jardin.json ; celles d'ici s'y ajoutent (même id : elles la remplacent).",
+ "actif": true,
+ "vitesse": 100,
+ "vente": 100,
+ "acces": {
+  "carte": "ranch",
+  "x": 12,
+  "y": 11,
+  "arriveeX": 13,
+  "arriveeY": 1
+ },
+ "potager": {
+  "parcellesDepart": 6,
+  "parcellesParLot": 6,
+  "parcellesMax": 30,
+  "prix": [
+   1500,
+   4000,
+   9000,
+   18000
+  ],
+  "labourer": true,
+  "geante": 4,
+  "doree": 3,
+  "geanteFois": 4
+ },
+ "plantes": [
+  {
+   "id": "ble",
+   "aussi": "foin",
+   "nom": "Blé",
+   "graine": "graine-ble",
+   "recolte": "ble",
+   "quantite": 4,
+   "minutes": 25,
+   "couleur": "#f4cf6a",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "salade",
+   "nom": "Salade",
+   "graine": "graine-salade",
+   "recolte": "salade",
+   "quantite": 2,
+   "minutes": 15,
+   "couleur": "#a6e272",
+   "saisons": [
+    "printemps",
+    "ete"
+   ]
+  },
+  {
+   "id": "radis",
+   "nom": "Radis",
+   "graine": "graine-radis",
+   "recolte": "radis",
+   "quantite": 4,
+   "minutes": 12,
+   "couleur": "#f0507a",
+   "saisons": [
+    "printemps",
+    "automne"
+   ]
+  },
+  {
+   "id": "oignon",
+   "nom": "Oignon",
+   "graine": "graine-oignon",
+   "recolte": "oignon",
+   "quantite": 3,
+   "minutes": 30,
+   "couleur": "#e0a860",
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "petit-pois",
+   "nom": "Petits pois",
+   "graine": "graine-petit-pois",
+   "recolte": "petit-pois",
+   "quantite": 4,
+   "minutes": 28,
+   "couleur": "#a6e27a",
+   "saisons": [
+    "printemps"
+   ]
+  },
+  {
+   "id": "aubergine",
+   "nom": "Aubergine",
+   "graine": "graine-aubergine",
+   "recolte": "aubergine",
+   "quantite": 3,
+   "minutes": 40,
+   "couleur": "#6b3f8f",
+   "saisons": [
+    "ete",
+    "automne"
+   ]
+  },
+  {
+   "id": "poireau",
+   "nom": "Poireau",
+   "graine": "graine-poireau",
+   "recolte": "poireau",
+   "quantite": 3,
+   "minutes": 45,
+   "couleur": "#7fc58a",
+   "saisons": [
+    "automne",
+    "hiver"
+   ]
+  },
+  {
+   "id": "tournesol",
+   "nom": "Tournesol",
+   "graine": "graine-tournesol",
+   "recolte": "tournesol",
+   "quantite": 2,
+   "minutes": 45,
+   "couleur": "#ffd23f",
+   "saisons": [
+    "ete"
+   ]
+  },
+  {
+   "id": "fruit-etoile",
+   "nom": "Fruit étoile",
+   "graine": "graine-fruit-etoile",
+   "recolte": "fruit-etoile",
+   "quantite": 1,
+   "minutes": 90,
+   "couleur": "#ffe05a",
+   "saisons": [],
+   "rare": true
+  },
+  {
+   "id": "fruit-lune",
+   "nom": "Fruit de lune",
+   "graine": "graine-fruit-lune",
+   "recolte": "fruit-lune",
+   "quantite": 1,
+   "minutes": 100,
+   "couleur": "#e6ecff",
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "rare": true
+  },
+  {
+   "id": "fleur-arc-en-ciel",
+   "nom": "Fleur arc-en-ciel",
+   "graine": "graine-fleur-arc-en-ciel",
+   "recolte": "fleur-arc-en-ciel",
+   "quantite": 1,
+   "minutes": 120,
+   "couleur": "#ff9ccf",
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "rare": true
+  },
+  {
+   "id": "citrouille",
+   "nom": "Citrouille",
+   "graine": "graine-citrouille",
+   "recolte": "citrouille",
+   "quantite": 2,
+   "minutes": 60,
+   "couleur": "#ff9a3a",
+   "saisons": [
+    "automne"
+   ]
+  },
+  {
+   "id": "pasteque",
+   "nom": "Pastèque",
+   "graine": "graine-pasteque",
+   "recolte": "pasteque",
+   "quantite": 2,
+   "minutes": 55,
+   "couleur": "#3f9a42",
+   "saisons": [
+    "ete"
+   ]
+  }
+ ],
+ "nuisibles": {
+  "actif": true,
+  "chance": 12
+ },
+ "epouvantail": {
+  "prix": 1200,
+  "protege": 80
+ },
+ "aides": {
+  "places": 6,
+  "casesParAide": 6,
+  "pousse": 25,
+  "roles": [
+   {
+    "type": "onde",
+    "role": "arrose"
+   },
+   {
+    "type": "givre",
+    "role": "arrose"
+   },
+   {
+    "type": "flamme",
+    "role": "chauffe"
+   },
+   {
+    "type": "lumiere",
+    "role": "chauffe"
+   },
+   {
+    "type": "feuille",
+    "role": "pousse"
+   },
+   {
+    "type": "brise",
+    "role": "chasse"
+   },
+   {
+    "type": "ombre",
+    "role": "chasse"
+   },
+   {
+    "type": "etincelle",
+    "role": "chasse"
+   },
+   {
+    "type": "caillou",
+    "role": "laboure"
+   },
+   {
+    "type": "metal",
+    "role": "laboure"
+   },
+   {
+    "type": "douceur",
+    "role": "recolte"
+   }
+  ]
+ },
+ "verger": {
+  "arbres": [
+   {
+    "id": "pommier",
+    "nom": "Pommier",
+    "plant": "plant-pommier",
+    "fruit": "pomme",
+    "quantite": 4,
+    "heuresPousse": 24,
+    "heuresFruits": 12,
+    "modele": "verger-pommier",
+    "fruits": "fruit-pommier",
+    "saisons": [
+     "ete",
+     "automne"
+    ]
+   },
+   {
+    "id": "cerisier",
+    "nom": "Cerisier",
+    "plant": "plant-cerisier",
+    "fruit": "cerise",
+    "quantite": 5,
+    "heuresPousse": 24,
+    "heuresFruits": 12,
+    "modele": "verger-cerisier",
+    "fruits": "fruit-cerisier",
+    "saisons": [
+     "printemps",
+     "ete"
+    ]
+   },
+   {
+    "id": "citronnier",
+    "nom": "Citronnier",
+    "plant": "plant-citronnier",
+    "fruit": "citron",
+    "quantite": 3,
+    "heuresPousse": 30,
+    "heuresFruits": 12,
+    "modele": "verger-citronnier",
+    "fruits": "fruit-citronnier",
+    "saisons": [
+     "hiver",
+     "printemps"
+    ]
+   },
+   {
+    "id": "noisetier",
+    "nom": "Noisetier",
+    "plant": "plant-noisetier",
+    "fruit": "noisette",
+    "quantite": 5,
+    "heuresPousse": 24,
+    "heuresFruits": 14,
+    "modele": "verger-noisetier",
+    "fruits": "fruit-noisetier",
+    "saisons": [
+     "automne",
+     "hiver"
+    ]
+   }
+  ]
+ },
+ "ruches": {
+  "prix": 900,
+  "objet": "miel-dore",
+  "heures": 6,
+  "plafond": 4,
+  "fleurs": 50
+ },
+ "elevage": {
+  "places": 8,
+  "nourriture": "foin",
+  "heuresRepas": 24,
+  "animaux": [
+   {
+    "id": "poule",
+    "nom": "Poule",
+    "noms": [
+     "Cocotte",
+     "Plumette",
+     "Noisette",
+     "Caramel"
+    ],
+    "prix": 500,
+    "donne": "oeuf-moelleux",
+    "quantite": 1,
+    "heures": 4,
+    "taille": 100,
+    "cri": "Cot cot !"
+   },
+   {
+    "id": "mouton",
+    "nom": "Mouton",
+    "noms": [
+     "Bouclette",
+     "Nuage",
+     "Flocon",
+     "Guimauve"
+    ],
+    "prix": 1500,
+    "donne": "laine-douce",
+    "quantite": 1,
+    "heures": 8,
+    "taille": 100,
+    "cri": "Bêêê !"
+   },
+   {
+    "id": "vache",
+    "nom": "Vache",
+    "noms": [
+     "Marguerite",
+     "Pâquerette",
+     "Biscotte",
+     "Violette"
+    ],
+    "prix": 2500,
+    "donne": "lait",
+    "quantite": 2,
+    "heures": 8,
+    "taille": 100,
+    "cri": "Meuh !"
+   },
+   {
+    "id": "chevre",
+    "nom": "Chèvre",
+    "noms": [
+     "Biquette",
+     "Cabriole",
+     "Pirouette",
+     "Câline"
+    ],
+    "prix": 1800,
+    "donne": "lait",
+    "quantite": 1,
+    "heures": 6,
+    "taille": 100,
+    "cri": "Mêêê !"
+   }
+  ]
+ },
+ "grainesRares": [
+  {
+   "graine": "graine-fruit-etoile",
+   "combat": 2,
+   "exploration": 8
+  },
+  {
+   "graine": "graine-fruit-lune",
+   "combat": 1.5,
+   "exploration": 6
+  },
+  {
+   "graine": "graine-fleur-arc-en-ciel",
+   "combat": 1,
+   "exploration": 3
+  }
+ ],
+ "concours": {
+  "jours": 7,
+  "jury": [
+   "Mamie Lilas",
+   "Oncle Théo",
+   "Capucine"
+  ],
+  "candidats": [
+   "Gaspard",
+   "Rosalie",
+   "Marcelin",
+   "Odette",
+   "Barnabé",
+   "Clémentine"
+  ],
+  "prix": [
+   {
+    "argent": 2000,
+    "objet": "graine-fleur-arc-en-ciel",
+    "nombre": 1
+   },
+   {
+    "argent": 1000,
+    "objet": "graine-fruit-lune",
+    "nombre": 1
+   },
+   {
+    "argent": 500,
+    "objet": "graine-fruit-etoile",
+    "nombre": 1
+   }
+  ],
+  "participation": 100
+ }
+}
