@@ -849,7 +849,8 @@ static int dkNomUpdate(void) {        /* SUB_DECKNOM : la saisie du nom d'un dec
 }
 
 /* ---------------------------------------------------------------- le courrier du NAS : ce que le Duel y met (courrierMaj, vivant.h)
-   « cartes » : { id: nombre } ; « boosters » : un nombre de boosters (les lots du tournoi scellé), ouverts tout de suite */
+   « cartes » : { id: nombre } ; « boosters » : un nombre de boosters, gardés dans « Mes boosters » ;
+   « cartesPlus » : [{id, b, v}] */
 static void courrierCartes(cJSON *m, char *msg, size_t cap) {
     size_t l = strlen(msg);
     cJSON *cs = cJSON_GetObjectItem(m, "cartes");
@@ -857,9 +858,9 @@ static void courrierCartes(cJSON *m, char *msg, size_t cap) {
         for (cJSON *x = cs->child; x; x = x->next) { int k = cdIdx(x->string); int q = cJSON_IsNumber(x) && x->valueint > 0 ? x->valueint : 1; if (k >= 0) { cdAjouter(CD[k].id, q); n += q; } }
         if (n && l < cap) l += (size_t)snprintf(msg + l, cap - l, "|%d carte%s du Duel rejoigne%s ta collection !", n, n > 1 ? "s" : "", n > 1 ? "nt" : ""); }
     int nb = (int)jnum((cJSON *)m, "boosters", 0);
-    if (nb > 0) { duelCharger(); if (nb > 20) nb = 20; int ext = dDerniereActive(), n = 0;
-        for (int b = 0; b < nb; b++) for (int k = 0; k < DR.boosterN; k++) {
-            int r = k == DR.boosterN - 1 ? (rand() % 8 ? CR_RARE : CR_LEGENDAIRE) : CR_COMMUNE, c = cdHasard(ext, r, 0);
-            if (c >= 0) { cdAjouter(CD[c].id, 1); n++; } }
-        if (n && l < cap) l += (size_t)snprintf(msg + l, cap - l, "|%d booster%s ouvert%s : %d cartes du Duel rejoignent ta collection !", nb, nb > 1 ? "s" : "", nb > 1 ? "s" : "", n); }
+    if (nb > 0) { if (nb > 20) nb = 20; boostersGagner(nb);          /* gardés : on les ouvre quand on veut (« Mes boosters », duel_plus.h) */
+        if (l < cap) l += (size_t)snprintf(msg + l, cap - l, "|%d booster%s de cartes t'attend%s : menu Cartes, puis Boosters !", nb, nb > 1 ? "s" : "", nb > 1 ? "ent" : ""); }
+    cJSON *x; int np = 0; cJSON_ArrayForEach(x, cJSON_GetObjectItem(m, "cartesPlus")) { duelCharger(); int k = cdIdx(jstr(x, "id", "")); if (k < 0) continue;      /* la bourse d'échange : une carte avec ses brillants et ses variantes */
+        cdAjouterB(CD[k].id, 1, (int)jnum(x, "b", 0)); cdVariantesRecevoir(CD[k].id, jstr(x, "v", "")); np++; if (l < cap) l += (size_t)snprintf(msg + l, cap - l, "|Tu reçois la carte %s !", CD[k].nom); }
+    if (np) duelClasseurVerif();
 }

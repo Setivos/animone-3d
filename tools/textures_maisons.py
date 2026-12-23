@@ -589,6 +589,15 @@ def enseigne_maison(r):
 
 
 @texture
+def enseigne_cartes(r):
+    """deux cartes en éventail, une étoile et un cœur"""
+    t = panneau(hexa('#e6e0fa'), hexa('#6a5aa8'))
+    t.poly([(30, 44), (66, 32), (84, 92), (48, 104)], hexa('#7a62c0')); t.poly([(34, 47), (63, 37), (80, 89), (51, 99)], hexa('#a890e8')); etoile(t, 56, 68, 13, hexa('#ffe08a'))
+    t.poly([(62, 34), (98, 42), (84, 104), (48, 94)], hexa('#c88a5a')); t.poly([(65, 39), (93, 45), (81, 98), (53, 91)], hexa('#fff8ea')); coeur(t, 73, 69, 14, hexa('#e8707a'))
+    return t.fini()
+
+
+@texture
 def vitrail(r):
     """un vitrail arrondi, aux couleurs douces"""
     t = Toile(hexa('#8a7a6a')); C = ['#ffd890', '#f4a8a0', '#a8d8c8', '#a8c4f0', '#d4b4ec', '#fff0c0']

@@ -493,6 +493,20 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
   (ses propres cartes) ;
 - en ligne : devant un autre joueur, **Duel de cartes** et **Échanger des cartes** (aussi depuis l'écran « Amis » du Duel).
 
+#### Le Duel d'Animones enrichi (idées 7 à 15 choisies par steve, 2026-12-23)
+
+- **Cartes en 3D** : l'Animone sort de sa carte quand on la pose, puis fait sa vraie attaque animée. Options : tout, seulement les belles cartes, ou non.
+- **Cartes brillantes et variantes rares** : les 9 variantes des Animones existent en cartes, chacune avec son cadre (1 carte sur 40, 1 sur 12 en Premium).
+- **Boosters** : on peut les garder et les ouvrir plus tard ; animation d'ouverture, belles cartes montrées en 3D. Aussi gagnés en duel, aux défis, à l'album, au classé.
+- **Decks** : filtre par rareté, **decks conseillés** d'après ses cartes, et 11 **decks de départ** (un par type, le premier est offert).
+- **Duel classé** (points, rangs, saison d'un mois) et **Coupe du week-end** : en direct contre un joueur, sinon contre le deck d'un absent ou un membre du club.
+- **Club des Cartes** à Bourg-Trèfle : cinq membres, et un champion qui change chaque semaine (trois membres à battre avant).
+- **Bourse d'échange** : on pose une carte et on dit laquelle on veut ; l'échange se fait même si l'autre ne joue pas (courrier).
+- **Album** : les cartes manquantes en silhouette, la carte en 3D, une récompense à chaque palier.
+- **Défis du jour** et l'édition « Cocon » : 60 cartes de plus, avec de nouveaux objets, terrains, météos et pièges.
+- **Tout se règle** : atelier → **Duel d'Animones** (créer et changer les cartes) et atelier → **Cartes 3D, club et classé** (tout le reste, `contenu/duel3d.json`). Rien n'arrive aux
+  joueurs avant « Publier ». Essais : étape 102 du scénario (captures 100a à 100w), `tools/test_pc.sh enligne`, `python3 tools/test_duel_club.py`.
+
 ### Jouer ensemble (comme Animone 2D)
 
 - **Rejoindre un ami** : dans « Qui joue ? », A sur un joueur en ligne nous emmène à côté de lui (sur une carte déjà visitée).

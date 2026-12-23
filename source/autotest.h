@@ -289,6 +289,29 @@ static int atlCode(const char *code) {                /* taper un code au pavé,
 }
 static int atlMeilleure(void) { Mon *m = bMon(0); int b = m->att[0]; for (int k = 1; k < m->natt; k++) if (ATT[m->att[k]].puissance > ATT[b].puissance) b = m->att[k]; return b; }
 static ElAutre *atlAutre(const char *nom) { for (int i = 0; i < EL.nautres; i++) if (!strcmp(EL.autres[i].r.nom, nom)) return &EL.autres[i]; return NULL; }
+static void atdCarte(const char *id, int n, int b, int v);
+/* le duel classé et la bourse d'échange entre Sam et Zoé (duel_club.h) : Sam pose une annonce, ils se trouvent en direct, Sam abandonne, Zoé fait l'échange ;
+   zoe : la deuxième console. Renvoie 1 quand c'est fini. */
+static int atlDuelClasse(int zoe) {
+    static int ph; static Uint32 t0; static char don[40]; int c; if (!t0) t0 = SDL_GetTicks();
+    if (ph < 90 && SDL_GetTicks() - t0 > 100000) { SDL_Log("[test] duel classé : bloqué (%d) %s", ph, netErreur); verifier(0, "le duel classé avance"); ph = 90; }
+    switch (ph) {
+    case 0: M.nlignes = 0; MN.page = PG_AUCUNE; duelCharger(); duelDeckDepart();
+        if (!zoe) { for (c = 0; c < ncd; c++) if (CD[c].sorte == CS_ANIMONE && CD[c].rarete == CR_RARE) break; snprintf(don, sizeof don, "%s", CD[c].id); atdCarte(don, 1, 1, 2);
+            bourseOuvrir(); verifier(DU.mode == DM_BOURSE && !BO.nl, "la bourse d'échange, vide"); int v = -1; for (int k = 0; k < ncd && v < 0; k++) if (CD[k].sorte == CS_SORT && cdPossede(CD[k].id)) v = k; BO.pris = cdIdx(don); int q = cdPossede(don); boVeut(v);
+            verifier(BO.nl == 1 && BO.a[0].mien && BO.a[0].b == (q == 1) && cdPossede(don) == q - 1, "ma carte brillante et sa variante sont à la bourse, plus dans ma collection"); capture("86-bourse"); }
+        classeOuvrir(0); verifier(DU.mode == DM_CLASSE && CL.points == 900 && CL.rang[0], "le duel classé : mes points de départ et mon rang"); clChercher(); ph = 1; break;
+    case 1: if (DU.enLigne && DU.mode == DM_JEU) { SDL_Log("[test] en direct contre %s, spécial %d", DU.nom, DU.special); verifier(DU.special == 2 && !strcmp(DU.nom, zoe ? "Sam" : "Zoe"), "les deux joueurs se trouvent : le duel classé commence en direct"); t0 = SDL_GetTicks(); ph = 2; }
+        else if (DU.mode == DM_JEU) { verifier(0, "un duel en direct, pas contre l'ordinateur"); ph = 90; } break;
+    case 2: if (!zoe && SDL_GetTicks() - t0 > 2500) { capture("87-duel-classe-direct"); dAbandon(0); ph = 3; } if (zoe) ph = 3; break;
+    case 3: if (DU.mode != DM_FIN) break; verifier(DU.gagnant == !zoe && CL.attG < 0, zoe ? "Sam abandonne : Zoé gagne" : "Sam abandonne : perdu"); SDL_Log("[test] %s", DU.gainTxt);
+        if (zoe) dQuitterEnLigne(0); DU.special = 0; dQuitterEnLigne(0); classeOuvrir(0); verifier(zoe ? CL.points > 900 && CL.v == 1 : CL.points < 900 && CL.d == 1, "le classement a bougé"); if (zoe) verifier(CL.nl == 2 && !strcmp(CL.l[0].nom, "Zoe"), "Zoé est devant Sam"); ph = zoe ? 4 : 5; break;
+    case 4: bourseOuvrir(); c = BO.n ? BO.a[0].donne : -1; verifier(BO.n == 1 && boPrete(&BO.a[0]), "Zoé voit l'annonce de Sam et peut la faire"); if (c >= 0) { int q = cdPossede(CD[c].id); boChoisi = 0; boEchanger(0); verifier(cdPossede(CD[c].id) == q + 1 && cdVariantes(CD[c].id) && cdBrillantes(CD[c].id) && !BO.n, "l'échange est fait : la carte arrive brillante, avec sa variante"); } ph = 90; break;
+    case 5: DU.mode = DM_HUB; sub = SUB_NONE; DLG.on = 0; if (M.nlignes) { int ok = 0; for (int k = 0; k < M.nlignes; k++) ok |= strstr(M.lignes[k], "Tu reçois la carte") != NULL; verifier(ok, "Sam reçoit la carte de Zoé par courrier"); M.nlignes = 0; ph = 90; } break;
+    default: if (DU.enLigne) dQuitterEnLigne(1); DU.special = DU.specialVoulu = 0; sub = SUB_NONE; DLG.on = 0; M.nlignes = 0; return 1;
+    }
+    return 0;
+}
 static int autotestEnLigne(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; VUE_DRESSEURS = 0;
     switch (ATL.phase) {
@@ -390,7 +413,8 @@ static int autotestEnLigne(float dt) {
         } else if (ETAT == E_MONDE) { verifier(B.issue == 1 && P.argent == argent0 + 120, "gagné à deux : les pièces du dresseur"); atlSuite(); }
         break; }
     /* ---- le Village des Joueurs, avec le NAS : Zoé a le terrain 2 (tools/test_pc.sh) ; Sam prend le 1, lui écrit, reçoit sa réponse ---- */
-    case 35: if (ETAT == E_MONDE && AT.t > 1) {
+    case 35: { static int fait; if (!fait) { if (ETAT == E_MONDE && AT.t > 1 && atlDuelClasse(0)) { fait = 1; AT.t = 0; } break; } }
+        if (ETAT == E_MONDE && AT.t > 1) {
         mondeEntrer(QUARTIER, 44.5f, 5.5f);
         verifier(!strcmp(C.id, QUARTIER) && VQ.connu && !VQ.t[2].libre && !strcmp(VQ.t[2].nom, "Zoe") && VQ.t[2].nenc == 1 && VQ.t[2].nj == 2, "au village, le NAS dit où habite Zoé (son enclos, son jardin)");
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PANNEAU && C.pnj[i].terrain == 1) h = &C.pnj[i];
@@ -502,6 +526,7 @@ static int autotestZoe(float dt) {
             else if ((B.etat == B_SUITE || B.etat == B_INTRO) && fmodf(AT.t, 0.2f) < dt) IN.a = 1;
         } else if (ETAT == E_MONDE && AT.t > 1) { verifier(B.issue == 1 && P.argent == ATL.k + 120, "Zoé : gagné à deux, elle aussi reçoit les pièces"); atlSuite(); }
         break;
+    case 12: ATL.t0 = SDL_GetTicks(); if (AT.t > 1 && atlDuelClasse(1)) atlSuite(); break;      /* (atlDuelClasse a son propre délai) */
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -748,6 +773,70 @@ static int autotestTactile(float dt) {
 }
 
 /* appelé à chaque image avant la mise à jour du jeu ; renvoie 1 quand le scénario est fini */
+/* étape 102 : les cartes en 3D, les variantes, les boosters gardés, les decks, l'album, les défis, le club, le duel classé et la bourse (duel3d.h, duel_plus.h, duel_club.h) */
+static void atdCarte(const char *id, int n, int b, int v) { cdAjouterB(id, n, b); if (v) cdVarianteDonner(id, v); }
+static int atdPremiere(int sorte, int rar) { for (int c = 0; c < ncd; c++) if (CD[c].sorte == sorte && CD[c].rarete == rar) return c; return 0; }
+static int autotestDuelCartes(float dt) {
+    static __typeof__(P) garde; static int e, avant, n0, vu; static float tt; tt += dt; int c;
+    #define ATD_FIN(...) do { __VA_ARGS__; e++; tt = 0; vu = 0; return 0; } while (0)
+    #define ATD_VOIR(d, nom) do { if (tt < (d)) return 0; if (!vu) { vu = 1; capture(nom); return 0; } } while (0)      /* la capture se fait à la fin de l'image : on change après */
+    switch (e) {
+    case 0: garde = P; D3F = 1; duel3dCharger(); duelCharger(); snprintf(meteoForcee, sizeof meteoForcee, "beau"); heureForcee = 12; OPT.rencontres = 0; M.nlignes = 0; MN.page = PG_AUCUNE; CARTES3D_OPT = 2;
+        verifier(D3.ndep >= 11 && D3.ndf >= 10 && D3.nclub >= 6 && D3.nal >= 3, "duel3d.json : decks de départ, défis, club, album");
+        { int faux = 0; for (int k = 0; k < D3.ndep; k++) { char l[700]; int n = 0, an = 0; snprintf(l, sizeof l, "%s", D3.dep[k].cartes); for (char *t = strtok(l, ","); t; t = strtok(NULL, ",")) { int q = cdIdx(t); if (q < 0) faux++; else { n++; an += CD[q].sorte == CS_ANIMONE; } } if (n != DR.deck || an < 8) faux++; } verifier(!faux, "les decks de départ : 20 cartes qui existent"); }
+        P.ncartes = P.ndeck = P.nboosters = 0; P.argent = 5000; P.dfJour[0] = 0; duelDeckDepart(); srand(7);
+        for (int i = 0, n = 0; i < ncd && n < 90; i += 5) if (!CD[i].vis) { atdCarte(CD[i].id, 1 + i % 2, i % 45 == 0, CD[i].sorte == CS_ANIMONE && i % 4 == 0 ? 1 + i % VARI.n : 0); n++; }
+        C.id[0] = 0; mondeEntrer("bourg-trefle", 18.5f, 8.f); M.x = 16.6f; M.z = 8.6f; M.y = hauteurSol(M.x, M.z); M.caseX = 16; M.caseZ = 8; M.angle = 2.7f; M.camAngle = -.35f; CAMERA.cran = 1; CAMERA.voulu = 10; ATD_FIN();
+    case 1: ATD_VOIR(.8f, "100a-club-dehors"); { int p = 0; for (int i = 0; i < C.npass; i++) p |= !strcmp(C.pass[i].carte, "club-cartes") && C.pass[i].x == 18 && C.pass[i].y == 5; verifier(p, "le Club des Cartes est dans Bourg-Trèfle, avec sa porte"); }
+        C.id[0] = 0; mondeEntrer("club-cartes", 5, 7); CAMERA.voulu = 9; ATD_FIN();
+    case 2: ATD_VOIR(.8f, "100b-club-dedans"); { int m = 0, ho = 0, sort = 0; for (int i = 0; i < C.npnj; i++) { m += !strcmp(C.pnj[i].role, "cartes-club"); ho += !strcmp(C.pnj[i].role, "cartes-hote"); } for (int i = 0; i < C.npass; i++) sort |= !strcmp(C.pass[i].carte, "bourg-trefle") && C.pass[i].vx == 18 && C.pass[i].vy == 6;
+            verifier(m == 6 && ho == 1 && sort, "le club : cinq membres, le champion de la semaine, l'hôte, et la porte qui ramène à Bourg-Trèfle"); }
+        for (int i = 0; i < C.npnj; i++) if (clubMembre(&C.pnj[i]) == clubChampion()) duelDresseur(&C.pnj[i]);
+        verifier(DLG.on && !duelPnj, "le champion attend trois victoires"); DLG.on = 0; for (int k = 0, q = 0; k < D3.nclub && q < clubBut(); k++) if (!D3.club[k].champion) { char cl[64]; clubCle(k, cl, sizeof cl); poserDrap(cl); q++; }
+        for (int i = 0; i < C.npnj; i++) if (clubMembre(&C.pnj[i]) == clubChampion()) duelDresseur(&C.pnj[i]);
+        verifier(DLG.on && duelPnj, "trois membres battus : le champion accepte"); ATD_FIN();
+    case 3: ATD_VOIR(.5f, "100c-champion"); DLG.on = 0; clubDuel(0); verifier(DU.special == 1 && DU.champion && DU.mode == DM_JEU, "le duel contre le champion commence");
+        { int t = 0; for (int i = 0; i < DU.J[1].ndeck; i++) { int q = DU.J[1].deck[i]; t += CD[q].type == D3.club[clubChampion()].type; } verifier(t >= 5, "le champion joue surtout son type"); }
+        avant = boostersGardes(); DU.fini = 1; DU.gagnant = 0; DU.J[0].pv = 15; duelTerminer(); verifier(boostersGardes() >= avant + D3.clubBoosters && clubBattu(clubChampion()), "champion battu : des boosters gardés, une fois par semaine"); ATD_FIN();
+    case 4: ATD_VOIR(.4f, "100d-champion-battu"); duelOuvrir(SUB_NONE); touchMode = 0; ATD_FIN();
+    case 5: ATD_VOIR(.4f, "100e-accueil"); dStockOuvrir(); boosterGarder(0, BO_PREMIUM, -1, 2); boosterGarder(1, BO_ELEMENTAIRE, 0, 1); ATD_FIN();
+    case 6: ATD_VOIR(.4f, "100f-mes-boosters"); n0 = boostersGardes(); DIN.ok = 0; memset(&DIN, 0, sizeof DIN); DIN.ok = 1; dStockUpdate(); DIN.ok = 0; verifier(DU.mode == DM_BOOSTER && boostersGardes() == n0 - 1, "ouvrir un booster gardé"); 
+        DU.bo[0] = atdPremiere(CS_ANIMONE, CR_LEGENDAIRE); DU.boVar[0] = 3; DU.boPhase = 2; ATD_FIN(d3Vitrine(DU.bo[0], DU.boVar[0]));
+    case 7: ATD_VOIR(1.3f, "100g-vitrine"); d3Fin(); DU.mode = DM_DEFIS; ATD_FIN();
+    case 8: ATD_VOIR(.3f, "100h-defis"); { P.dfPris = 0; memset(P.dfProg, 0, sizeof P.dfProg); int q = defiIdx(0); avant = P.argent; verifier(q >= 0, "les défis du jour"); if (q >= 0) { for (int i = 0; i < D3.df[q].n; i++) defiEvent(D3.df[q].quoi, 1); verifier((P.dfPris & 1) && P.argent == avant + D3.df[q].pieces, "un défi réussi : ses pièces, une fois"); defiEvent(D3.df[q].quoi, 9); verifier(P.argent == avant + D3.df[q].pieces, "pas deux fois"); } }
+        DU.mode = DM_DECK; DU.gsel = 0; DU.detail = -1; ATD_FIN();
+    case 9: ATD_VOIR(.3f, "100i-deck"); DU.mode = DM_CONSEILS; ATD_FIN();
+    case 10: ATD_VOIR(.3f, "100j-conseils"); { int l[6]; float v[6] = {0}; int n = deckTypes(l, v, 5); verifier(n > 0, "des decks proposés"); if (n) { deckConseil(l[0]); verifier(P.ndeck == DR.deck, "le deck proposé est complet"); } } DU.mode = DM_DEPARTS; ATD_FIN();
+    case 11: ATD_VOIR(.3f, "100k-departs"); dpSel = 0; avant = P.argent; { int ga = departsPris(); departPrendre(0); verifier(P.argent >= avant && departsPris() == ga + 1 && P.ndeck == DR.deck && departPrix(1) == D3.dep[1].prix, "le premier deck de départ est offert, le suivant se paie"); }
+        DU.mode = DM_CLASSEUR; DU.ext = 0; DU.detail = -1; DU.classPage = 0; ATD_FIN();
+    case 12: ATD_VOIR(.3f, "100l-album"); c = -1; for (int i = 0; i < P.ncartes && c < 0; i++) if (P.cartes[i].var) c = cdIdx(P.cartes[i].id); verifier(c >= 0, "une carte avec une variante rare"); DU.detail = c < 0 ? 0 : c; ATD_FIN();
+    case 13: ATD_VOIR(.8f, "100m-album-carte"); for (c = 0; c < ncd; c++) if (!cdPossede(CD[c].id) && CD[c].sorte == CS_ANIMONE) break; DU.detail = c; ATD_FIN();
+    case 14: ATD_VOIR(.6f, "100n-album-manquante"); DU.detail = -1; duelMagasin(SUB_NONE); ATD_FIN();
+    case 15: ATD_VOIR(.3f, "100o-magasin"); DU.retour = SUB_NONE; duelNouveau("Pétronille", "", 3, 0, 100, "", "", 0);
+        for (int s = 0; s < 2; s++) { int q = 0; for (int k = s * 7; k < ncd && q < 2; k++) if (CD[k].sorte == CS_ANIMONE && CD[k].cout <= 3 && CD[k].evoDe < 0) { DU.J[s].main[0] = k; if (!DU.J[s].nmain) DU.J[s].nmain = 1; DU.J[s].energie = 9; if (!s && !q) { atdCarte(CD[k].id, 1, 0, 2); } dPoser(s, 0, q); q++; k += 6; } }
+        verifier(DU.J[0].pl[0].c >= 0 && DU.J[1].pl[0].c >= 0, "des Animones posés"); ATD_FIN();
+    case 16: ATD_VOIR(.9f, "100p-entree-3d"); verifier(DS.genre == DS_ENTREE, "la carte posée : l'Animone en sort"); ATD_FIN();
+    case 17: if (d3Maj(0) && tt < 20) return 0; ATD_VOIR(.6f, "100q-plateau-3d"); SDL_Log("[test] le plateau 3D : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 700 && STATS_IMAGE.triangles <= 150000, "le plateau en 3D tient le budget");
+        DU.J[0].pl[0].pret = 1; DU.J[0].pl[0].aAttaque = 0; DU.J[1].pl[0].pv = DU.J[1].pl[0].max = 20; dAttaquerAvec(0, 0, 0); verifier(DS.genre == DS_ATTAQUE, "une attaque : les deux Animones face à face"); ATD_FIN();
+    case 18: ATD_VOIR(.85f, "100r-attaque-3d"); ATD_FIN();
+    case 19: if (d3Maj(0) && tt < 20) return 0; { int m = -1; for (int k = 0; k < ncd; k++) if (CD[k].sorte == CS_TERRAIN && !strcmp(EXD[CD[k].ext].id, "cocon")) m = k; if (m >= 0) { DU.J[0].main[0] = m; DU.J[0].energie = 9; dJouer(0, 0, -1); } for (int k = 0; k < ncd; k++) if (CD[k].effet == CE_ME_SOIN) { DU.J[0].main[0] = k; DU.J[0].energie = 9; dJouer(0, 0, -1); break; } } ATD_FIN();
+    case 20: if (d3Maj(0) && tt < 20) return 0; ATD_VOIR(2.2f, "100s-terrain-meteo"); verifier(DU.meteo >= 0 && DU.J[0].terrain >= 0, "un terrain et une météo de la nouvelle édition"); d3Fin(); DU.fini = 0; DU.mode = DM_CLASSE;
+        CL.ok = 1; CL.coupe = 0; CL.points = 1132; CL.v = 9; CL.d = 4; CL.manque = 118; CL.jours = 8; CL.place = 2; snprintf(CL.rang, sizeof CL.rang, "Tournesol"); snprintf(CL.suivant, sizeof CL.suivant, "Cristal"); snprintf(CL.saison, sizeof CL.saison, "décembre"); CL.c = HEX(0xf2c14e);
+        { static const char *N[] = {"Zoé", "Sam", "Lila", "Tom"}; CL.nl = CL.ncl = 4; for (int k = 0; k < 4; k++) { snprintf(CL.l[k].nom, 24, "%s", N[k]); snprintf(CL.l[k].rang, 28, "Tournesol"); CL.l[k].points = 1210 - k * 78; CL.l[k].moi = k == 1; CL.cl[k] = CL.l[k]; CL.cl[k].rang[0] = 0; CL.cl[k].points = 13 - k * 3; CL.cl[k].n = 5 - k; } }
+        CL.cOuverte = 1; CL.cReste = 2; CL.cDuels = 5; CL.cVict = 3; CL.cDef = 1; CL.cPoints = 10; snprintf(CL.cNom, sizeof CL.cNom, "La Coupe du week-end"); CL.nlot = 4; for (int k = 0; k < 4; k++) { CL.lot[k].place = k == 3 ? 99 : k + 1; CL.lot[k].pieces = 1500 - k * 450; CL.lot[k].boosters = 5 - k; } ATD_FIN();
+    case 21: ATD_VOIR(.3f, "100t-duel-classe"); CL.coupe = 1; ATD_FIN();
+    case 22: ATD_VOIR(.3f, "100u-coupe"); CL.cherche = 0; BO.n = 0; for (int k = 0; k < 6; k++) { AnnonceB *a = &BO.a[BO.n++]; memset(a, 0, sizeof *a); snprintf(a->nom, sizeof a->nom, "%s", k % 2 ? "Zoé" : "Lila"); a->donne = 12 + k * 31; a->veut = k == 1 ? cdIdx(P.cartes[3].id) : 300 + k * 7; a->b = k == 2; a->mien = k == 4; if (k == 3) snprintf(a->v, sizeof a->v, "%s", VARI.v[1].id); } BO.onglet = BO.page = BO.sel = 0; BO.max = 3; bourseFiltrer(); DU.mode = DM_BOURSE; ATD_FIN();
+    case 23: ATD_VOIR(.3f, "100v-bourse"); dPickOuvrir("Quelle carte donnes-tu ?", 0, boDonne); ATD_FIN();
+    case 24: ATD_VOIR(.3f, "100w-choisir"); DU.mode = DM_HUB; { char b[400]; const char *idv = NULL; for (int i = 0; i < P.ncartes; i++) if (P.cartes[i].var) idv = P.cartes[i].id; char t[64], v1[260], v2[260]; snprintf(t, sizeof t, "%s", idv ? idv : ""); cdVariantesTexte(t, v1, sizeof v1); int bo = boostersGardes();
+            sauvegarder(); int nv = 0; for (int i = 0; i < P.ncartes; i++) nv += P.cartes[i].var != 0; P.ncartes = 0; P.nboosters = 0; int ok = charger(); int nv2 = 0; for (int i = 0; i < P.ncartes; i++) nv2 += P.cartes[i].var != 0; cdVariantesTexte(t, v2, sizeof v2); (void)b;
+            verifier(ok && nv && nv == nv2 && !strcmp(v1, v2) && boostersGardes() == bo, "la sauvegarde garde les variantes et les boosters"); }
+        ATD_FIN();
+    default: D3F = 0; d3Fin(); DU.special = DU.specialVoulu = 0; DLG.on = 0; sub = SUB_NONE; CL.ok = 0; P = garde; sauvegarder(); OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); e = 0; suivante(); return 0;
+    }
+    #undef ATD_FIN
+    #undef ATD_VOIR
+}
+
 /* étape 98 : le craft et la cuisine (steve, 2026-12-23, idées 6 à 10 ; outils.h, recolte.h, commandes.h) */
 static int crPoint(const char *sorte) { int s = recSorte(sorte); for (int i = 0; i < RCO.n; i++) if (RCO.p[i].s == s && recAttend(i) <= 0) return i; return -1; }
 static void crDevant(int i) {      /* juste devant un point de récolte, la caméra de trois quarts */
@@ -3505,7 +3594,8 @@ static int autotestMaj(float dt) {
         #undef DROIT
         break; }
     case 101: autotestIcones(); break;
-    case 102: case 103: suivante(); break;      /* (gardées pour les autres chantiers) */
+    case 102: return autotestDuelCartes(dt);      /* le Duel d'Animones, idées 7 à 15 (steve, 2026-12-23) */
+    case 103: suivante(); break;      /* (gardées pour les autres chantiers) */
     case 104:  /* la Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23) : une partie de chaque jeu, les tickets, l'échoppe (jeux3d_essai.h) */
         if (jeux3dEssai()) suivante();
         break;
