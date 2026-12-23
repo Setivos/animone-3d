@@ -108,6 +108,14 @@ def main():
         l = api('atelier/lire', {'chemin': 'ferme3d.json'}); l['donnees']['plantes'][0]['minutes'] = 7; l['donnees']['plantes'][0]['recolte'] = 'legume-fantome'
         api('atelier/ecrire', {'chemin': 'ferme3d.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(api('atelier/lire', {'chemin': 'ferme3d.json'})['donnees']['plantes'][0]['minutes'] == 7 and len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme']) == 1, 'Ferme : enregistrer, et Vérifier trouve la récolte inconnue')
+        # la salle d'arcade : servie, vérifiée ; ses classements de la semaine
+        verif(op.open(base + '/atelier/arcade.js').status == 200 and op.open(base + '/textures/arcade-pince.png').status == 200, "Salle d'arcade : page et affiches servies")
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade'], "Salle d'arcade : aucun souci dans le dépôt")
+        l = api('atelier/lire', {'chemin': 'arcade3d.json'}); J = l['donnees']['jeux']; J[0]['paliers'] = [50, 20, 90]; J[1]['prix'] = ['objet-fantome:1']; J[2]['borne'] = 'borne-fantome'
+        api('atelier/ecrire', {'chemin': 'arcade3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade']) == 3, "Vérifier : paliers, prix et borne d'arcade")
+        s3.RACINE = os.path.join(DEPOT, 'contenu'); co = s3._concours_connus()
+        verif({'arcade-%s' % k for k in ('briques', 'labyrinthe', 'etoiles', 'gelees', 'pince')} <= set(co) and 'concours-baies' in co, "Salle d'arcade : le classement de la semaine des cinq jeux")
         # la Place des Jeux : aucun souci dans le dépôt, les fautes sont vues ; ses classements ; une liste de cartes gardée reçoit les nouvelles
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'jeux3d'], 'Place des Jeux : aucun souci dans le dépôt')
         l = api('atelier/lire', {'chemin': 'jeux3d.json'}); J = l['donnees']; J['course']['coureurs'].append('animone-fantome'); J['echoppe']['lots'].append({'tenue': 'tenue-fantome', 'prix': 3}); J['cuisine']['recettes'][0]['dans'].append('cailloux'); J['cache']['cartes'].append('carte-fantome')
