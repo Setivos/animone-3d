@@ -24,15 +24,15 @@ const HAB_TYPES = [
   ['marchand', '🛒 Marchand (boutique)', {vend: ['bulle', 'baie-douce']}], ['donne', '🎁 Donne un objet (une fois)', {cadeau: 'baie-douce', cadeauNombre: 1}],
   ['cartes', '🃏 Joueur de cartes', {role: 'cartes', niveau: 5, argent: 200}], ['cartes-champion', '🏆 Champion de cartes', {role: 'cartes-champion', niveau: 20, argent: 1000}],
   ['dresseur', '⚔ Dresseur (combat)', {dresseur: true, equipe: '', argent: 300, vue: 3, vaincu: ['Bien joué !']}],
-  ['exploits', '🎖 Boutique des Exploits', {role: 'exploits'}], ['ranch', '🐄 Fermière du ranch', {role: 'ranch'}], ['pension', '🥚 Pension', {role: 'pension'}],
+  ['exploits', '🎖 Boutique des Exploits', {role: 'exploits'}], ['ranch', '🐄 Fermière du ranch', {role: 'ranch'}], ['pension', '🥚 Pension', {role: 'pension'}], ['conservateur', '🏛 Conservateur du musée', {role: 'conservateur'}],
   ...[['accueil', '🎪 Accueil des jeux'], ['course', '🏁 Course d\'Animone'], ['peche', '🎣 Concours de pêche'], ['cuisine', '🍳 Cuisine rapide'], ['cache', '🙈 Cache-cache'], ['danse', '💃 Grand bal'], ['echoppe', '🎁 Échoppe aux tickets']].map(([k, n]) => ['fete-' + k, n, {role: 'fete-' + k}]),
   ['panneau', '🪧 Panneau', {panneau: true}], ['lumiere', '💡 Lumière', {lumiere: '#ffd890', rayon: 180}],
   ['recolte', '🪓 À récolter (arbre, rocher, fleurs)', {recolte: 'arbre'}]];
 const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard', 'lumiere', 'rayon', 'vacille', 'recolte'];
-const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension', 'fete-accueil', 'fete-course', 'fete-peche', 'fete-cuisine', 'fete-cache', 'fete-danse', 'fete-echoppe'];
+const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension', 'conservateur', 'fete-accueil', 'fete-course', 'fete-peche', 'fete-cuisine', 'fete-cache', 'fete-danse', 'fete-echoppe'];
 // les objets spéciaux (ils ont leur propre fiche dans le formulaire)
 const HAB_SPECIAUX = ['coffre', 'objet', 'animone', 'barriere', 'interrupteur', 'plaque', 'arbuste', 'obstacle', 'source', 'rocher', 'message', 'scene', 'lumiere',
-  'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid', 'ferme'];
+  'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid', 'ferme', 'musee'];
 const HAB_ACTIONS = [['immobile', '🧍 Reste sur place'], ['regarde', '👀 Regarde autour de lui'], ['hasard', '🎲 Marche au hasard'], ['trajet', '🛤 Suit un trajet']];
 function habTypeDe(h) {
   if (h.recolte) return 'recolte'; if (h.lumiere) return 'lumiere'; if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';

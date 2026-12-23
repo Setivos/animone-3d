@@ -1,0 +1,200 @@
+{
+ "nom": "Musée du village",
+ "largeur": 13,
+ "hauteur": 9,
+ "sol": [
+  "aaaaaaaaaaaaa",
+  "aaaaaaaaaaaaa",
+  "aaaaaaAaaaaaa",
+  "aaaaaaAaaaaaa",
+  "aAAAAAAAAAAAa",
+  "aaaaaaAaaaaaa",
+  "aaaaaaAaaaaaa",
+  "aaaaaaAaaaaaa",
+  "aaaaaaBaaaaaa"
+ ],
+ "hauteurs": [
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111",
+  "1111111111111"
+ ],
+ "decor": [
+  {
+   "type": "musee-comptoir",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "musee-statue",
+   "x": 9,
+   "y": 6
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "plante",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "lampe",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "lampe",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "fauteuil",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "bibliotheque",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 11,
+   "y": 0
+  }
+ ],
+ "decors": {
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "fauteuil": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "musee-comptoir": {
+   "bloque": 1
+  },
+  "musee-statue": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Célestin",
+   "x": 6,
+   "y": 0,
+   "cheveux": "#d8d2cc",
+   "habit": "#6aa39a",
+   "id": 10,
+   "regard": "y+",
+   "role": "conservateur",
+   "texte": [
+    "Bienvenue au musée !"
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 4,
+   "y": 7,
+   "panneau": true,
+   "texte": [
+    "À gauche : l'aquarium. À droite : la serre des insectes.",
+    "Dans le hall : les trouvailles des points brillants."
+   ],
+   "id": 1
+  },
+  {
+   "nom": "Vitrine des pierres",
+   "x": 3,
+   "y": 2,
+   "vitrine": "pierres",
+   "id": 20
+  },
+  {
+   "nom": "Vitrine des coquillages",
+   "x": 4,
+   "y": 2,
+   "vitrine": "coquillages",
+   "id": 21
+  },
+  {
+   "nom": "Vitrine des fossiles",
+   "x": 8,
+   "y": 2,
+   "vitrine": "fossiles",
+   "id": 22
+  },
+  {
+   "nom": "Vitrine des fleurs",
+   "x": 9,
+   "y": 2,
+   "vitrine": "fleurs",
+   "id": 23
+  },
+  {
+   "nom": "Vitrine des insectes trouvés",
+   "x": 3,
+   "y": 6,
+   "vitrine": "insectes",
+   "id": 24
+  }
+ ],
+ "passages": [
+  {
+   "x": 6,
+   "y": 8,
+   "carte": "bourg-trefle",
+   "vx": 8,
+   "vy": 5,
+   "porte": "y+"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "carte": "musee-aquarium",
+   "vx": 11,
+   "vy": 7,
+   "porte": "x-"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "carte": "musee-serre",
+   "vx": 1,
+   "vy": 7,
+   "porte": "x+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e3f0ec",
+ "seul3d": true
+}

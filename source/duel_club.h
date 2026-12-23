@@ -201,10 +201,10 @@ static int clubChampion(void) {           /* celui de la semaine : chacun son to
     int l[D3_CLUB], n = 0; for (int k = 0; k < D3.nclub; k++) if (D3.club[k].champion) l[n++] = k; return n ? l[semaineNo() % n] : -1;
 }
 /* la place du club dans sa ville : celle demandée, sinon la plus proche où un bâtiment et sa porte tiennent (3 x 4 cases) */
-static int clubPlace(cJSON *j, int *ox, int *oy) {
+static int clubPlace(cJSON *j, int vx, int vy, int *ox, int *oy) {      /* aussi pour le musée (musee.h) */
     int L = (int)jnum(j, "largeur", 0), H = (int)jnum(j, "hauteur", 0), best = 1 << 30; cJSON *o, *sol = cJSON_GetObjectItem(j, "sol"), *niv = cJSON_GetObjectItem(j, "hauteurs"); static const char *LISTES[] = {"passages", "habitants", "entrees", "depart"};
     for (int y = 2; y < H - 4; y++) for (int x = 2; x < L - 2; x++) {
-        int d = (x - D3.clubX) * (x - D3.clubX) + (y - D3.clubY) * (y - D3.clubY), ok = 1; if (d >= best) continue;
+        int d = (x - vx) * (x - vx) + (y - vy) * (y - vy), ok = 1; if (d >= best) continue;
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) if (abs((int)jnum(o, "x", 0) - x) < 3 && abs((int)jnum(o, "y", 0) - y) < 4) ok = 0;
         for (int q = 0; q < 4 && ok; q++) { cJSON *l = cJSON_GetObjectItem(j, LISTES[q]); if (cJSON_IsArray(l) && !cJSON_IsNumber(l->child)) cJSON_ArrayForEach(o, l) { int dx = abs((int)jnum(o, "x", -9) - x), dy = (int)jnum(o, "y", -9) - y; if (dx < 2 && dy > -2 && dy < 4) ok = 0; } }
         char n0 = 0; for (int b = y - 1; b <= y + 3 && ok; b++) { const char *s = cJSON_GetStringValue(cJSON_GetArrayItem(sol, b)), *h = cJSON_GetStringValue(cJSON_GetArrayItem(niv, b));
@@ -218,11 +218,11 @@ static void clubCarte(const char *id, cJSON *j) {
     duel3dCharger(); if (!D3.clubActif) return; int x, y;
     if (!strcmp(id, "club-cartes")) {     /* l'intérieur : la porte ramène là où est le bâtiment */
         char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", D3.clubCarte); cJSON *v = lireJSON(nom), *p; if (!v) return;
-        if (clubPlace(v, &x, &y)) cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "passages")) { cJSON_ReplaceItemInObject(p, "carte", cJSON_CreateString(D3.clubCarte)); cJSON_ReplaceItemInObject(p, "vx", cJSON_CreateNumber(x)); cJSON_ReplaceItemInObject(p, "vy", cJSON_CreateNumber(y + 3)); }
+        if (clubPlace(v, D3.clubX, D3.clubY, &x, &y)) cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "passages")) { cJSON_ReplaceItemInObject(p, "carte", cJSON_CreateString(D3.clubCarte)); cJSON_ReplaceItemInObject(p, "vx", cJSON_CreateNumber(x)); cJSON_ReplaceItemInObject(p, "vy", cJSON_CreateNumber(y + 3)); }
         cJSON_Delete(v); if (D3.clubNom[0]) cJSON_ReplaceItemInObject(j, "nom", cJSON_CreateString(D3.clubNom)); return; }
     if (strcmp(id, D3.clubCarte)) return;
     cJSON *p; cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "passages")) if (!strcmp(jstr(p, "carte", ""), "club-cartes")) return;       /* déjà posé dans l'atelier */
-    if (!clubPlace(j, &x, &y)) return;
+    if (!clubPlace(j, D3.clubX, D3.clubY, &x, &y)) return;
     cJSON *dec = clListe(j, "decor"); for (int k = cJSON_GetArraySize(dec) - 1; k >= 0; k--) { cJSON *o = cJSON_GetArrayItem(dec, k); int dx = (int)jnum(o, "x", -9) - x, dy = (int)jnum(o, "y", -9) - y; if ((abs(dx) < 2 && abs(dy) < 2) || (!dx && dy >= 2 && dy <= 3)) cJSON_DeleteItemFromArray(dec, k); }
     cJSON *l = cJSON_GetArrayItem(cJSON_GetObjectItem(j, "sol"), y + 2); if (cJSON_IsString(l) && (int)strlen(l->valuestring) > x) l->valuestring[x] = '=';
     cJSON *m = cJSON_CreateObject(); cJSON_AddStringToObject(m, "type", decorJSON(D3.clubBat) ? D3.clubBat : "boutique"); cJSON_AddNumberToObject(m, "x", x); cJSON_AddNumberToObject(m, "y", y); cJSON_AddItemToArray(clListe(j, "maisons"), m);

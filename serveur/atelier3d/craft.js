@@ -1,7 +1,7 @@
 /* craft.js — la page « Craft et cuisine » de l'atelier (steve, 2026-12-23, idées 6 à 10) : contenu/craft3d.json, lu par source/outils.h
    (outils, cuisine), recolte.h (récolte) et commandes.h (commandes). Un cadre par sujet. Les recettes et les plans : page Compétences et recettes ;
    les objets : page Objets ; les modèles (recolte-…, outil-…, tableau-commandes) : Modèles 3D → Décors. */
-const CR_OUTILS = [['', '(à la main)'], ['hache', 'Hache'], ['pioche', 'Pioche'], ['arrosoir', 'Arrosoir'], ['canne', 'Canne à pêche']];
+const CR_OUTILS = [['', '(à la main)'], ['hache', 'Hache'], ['pioche', 'Pioche'], ['arrosoir', 'Arrosoir'], ['canne', 'Canne à pêche'], ['filet', 'Filet à insectes']];
 const CR_OBJETS = {n: 'Ingrédients', a: 'Quatre sortes au plus.', paires: {ref: 'dl-objets', nombre: 'x', defaut: 1}};
 const CRAFT_PARTIES = [
   ['recolte', '🌲 La récolte sur les cartes', 'Des arbres à couper, des rochers à casser, des fleurs à cueillir. Le jeu les place tout seul selon le milieu de la carte (toujours aux mêmes endroits), et ils repoussent avec le temps.', {
@@ -13,10 +13,11 @@ const CRAFT_PARTIES = [
     heures: {n: 'Repousse en', u: 'heures', min: 0.25, max: 72, pas: 0.25}, donne: {n: 'Donne', a: 'Le bonus de l\'outil s\'ajoute au premier.', paires: {ref: 'dl-objets', nombre: 'x', defaut: 1}},
     chance: {n: 'Et parfois', paires: {ref: 'dl-objets', nombre: 'chance', defaut: 20, u: '%'}}, competence: {n: 'Compétence', choix: [['artisanat', 'Artisanat'], ['minage', 'Minage'], ['exploration', 'Exploration'], ['cuisine', 'Cuisine']]},
     xp: {n: 'Expérience', min: 0, max: 50}, bloque: {n: 'On bute contre lui'}, saisons: {n: 'Seulement en', a: 'hiver, printemps, ete, automne ; vide = toute l\'année.', ref: 'dl-saisons'}}],
-  ['outils', '🪓 Les outils', 'Le héros a la hache, l\'arrosoir et la canne dès le départ ; la pioche se fabrique ou s\'achète. Chaque niveau s\'obtient à l\'établi avec ces ingrédients.', {
+  ['outils', '🪓 Les outils', 'Le héros a la hache, l\'arrosoir et la canne dès le départ ; la pioche se fabrique ou s\'achète, le filet est offert au musée. Chaque niveau s\'obtient à l\'établi avec ces ingrédients.', {
     id: {cache: 1}, nom: {n: 'Nom'}, description: {n: 'Description'}, niveaux: {n: 'Niveaux'}, ingredients: CR_OBJETS, artisanat: {n: 'Niveau d\'Artisanat', min: 1, max: 12},
     coups: {n: 'Coups pour couper ou casser', min: 1, max: 6}, bonus: {n: 'Objets en plus à chaque récolte', min: 0, max: 5},
-    zone: {n: 'Zone verte de la pêche', a: '1 = normale, 2 = deux fois plus large.', min: 0.5, max: 3, pas: 0.05}, attente: {n: 'Attente avant que ça morde', a: '1 = normale, plus petit = plus vite.', min: 0.2, max: 2, pas: 0.05}}],
+    zone: {n: 'Zone verte de la pêche', a: '1 = normale, 2 = deux fois plus large.', min: 0.5, max: 3, pas: 0.05}, attente: {n: 'Attente avant que ça morde', a: '1 = normale, plus petit = plus vite.', min: 0.2, max: 2, pas: 0.05},
+    portee: {n: 'Portée du filet', a: '1 = normale, 1,5 = une fois et demie plus large.', min: 0.5, max: 3, pas: 0.05}}],
   ['cuisine', '🍲 Le carnet de cuisine', 'Un plat inconnu se découvre en essayant un mélange d\'ingrédients devant la cuisinière. Il s\'écrit alors dans le carnet du joueur (menu → Collection → Recettes).', {
     decouverte: {n: 'Il faut découvrir les plats', a: 'Non = toutes les recettes sont connues, comme avant.'}, offertes: {n: 'Appris tout seul après', a: 'Un plat s\'apprend sans l\'essayer quand le joueur a ce nombre de niveaux de Cuisine de plus que lui.', u: 'niveaux', min: 0, max: 10},
     rate: {n: 'Un mélange raté donne', ref: 'dl-objets'}}],

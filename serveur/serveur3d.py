@@ -273,7 +273,7 @@ def maj_installer(force=False):
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None), 'contenu/sols3d.json': (None, None),
-                 'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None), 'contenu/arcade3d.json': ('jeux', 'id'),
+                 'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': ('outils', 'id'), 'contenu/arcade3d.json': ('jeux', 'id'),
                  'contenu/saisons3d.json': ('saisons', 'id'),
                  'contenu/icones3d.json': (None, None),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
@@ -281,7 +281,7 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
                  'contenu/cartes/boutique.json': ('habitants', 'nom'),
-                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
+                 'contenu/ferme3d.json': (None, None), 'contenu/musee3d.json': ('especes', 'id'), 'contenu/monde.json': ('zones', 'carte')}
 
 
 def piece_empreinte(formes):
@@ -2429,6 +2429,23 @@ def contenu_verifier():
     for r in (F.get('aides') or {}).get('roles') or []:
         if isinstance(r, dict) and r.get('type') not in types:
             souci(1, "Ferme, aidants : le type « %s » n'existe pas." % r.get('type'), 'ferme')
+    MU = _lj('musee3d.json', {}) or {}         # la pêche, les insectes et le musée (source/faune.h, musee.h)
+    modeles = {x.get('nom') for x in (_lj('decors3d.json', {}) or {}).get('decors', [])}
+    for e in MU.get('especes') or []:
+        qui = 'Musée, %s : ' % e.get('nom', e.get('id'))
+        if e.get('id') not in objets:
+            souci(1, qui + "il n'y a pas d'objet « %s »." % e.get('id'), 'musee')
+        if e.get('modele') not in modeles:
+            souci(1, qui + "le modèle « %s » n'existe pas." % e.get('modele'), 'musee')
+        if not (e.get('eaux') if e.get('sorte') == 'poisson' else e.get('milieux')):
+            souci(1, qui + "on ne le trouve nulle part (aucune eau, aucune carte cochée).", 'musee')
+        if [h for h in e.get('heures') or [] if not isinstance(h, list) or len(h) != 2 or h[0] == h[1]]:
+            souci(1, qui + 'ses heures ne vont pas (début et fin pareils).', 'musee')
+    for p in MU.get('paliers') or []:
+        if p.get('objet') and p['objet'] not in objets:
+            souci(1, "Musée, cadeau à %s espèces : « %s » n'est pas un objet." % (p.get('nombre'), p['objet']), 'musee')
+    if MU and not os.path.exists(os.path.join(RACINE, 'cartes', '%s.json' % (MU.get('musee') or {}).get('carte'))):
+        souci(1, "Musée : la carte « %s » n'existe pas." % (MU.get('musee') or {}).get('carte'), 'musee')
     for p in (_lj('jardin.json', {}) or {}).get('plantes', []):
         for k in ('graine', 'recolte'):
             if p.get(k) and p[k] not in objets:

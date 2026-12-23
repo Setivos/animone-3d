@@ -562,6 +562,7 @@ static void attGeste(float x, float y, float dx, float dy) {
 }
 static void attBalaye(int sens) { attGeste(ECR_L / 2, ECR_H / 2, -sens * ECR_H * .3f, 6); }       /* 1 : vers la gauche */
 #include "jeux3d_essai.h"
+#include "musee_essai.h"
 static void attGlisse(float dy) { attGeste(ECR_L / 4, ECR_H * .7f, 3, dy); }
 static int autotestTactile(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); VUE_DRESSEURS = 0;
@@ -773,7 +774,11 @@ static int autotestTactile(float dt) {
         else if (AT.t > .3f) { verifier(!sacCompte("salade"), "au doigt : « Tout vendre » au stand de la ferme"); atlSuite(); } break;
     case 113: if (!ATL.k) { ATL.k = 1; AT.t = 0; sacAjouter("salade", 1); P.ferme.concLeg = 0; fermeOuvrir(FP_CONCOURS); attBouton(PB_A); }
         else if (AT.t > .3f) { verifier(MN.page == PG_FERME && FM.mode == FP_LEGUME, "au doigt : « Participer » au concours"); MN.page = PG_AUCUNE; atlSuite(); } break;
-    case 114: ATL.phase = 120; AT.t = 0; break;
+    case 114: if (!ATL.k) { ATL.k = 1; AT.t = 0; fauneCharger(); museeOuvrir(0); attBouton(PB_RB); }       /* le carnet nature (musee.h) */
+        else if (AT.t > .3f) { verifier(MN.page == PG_MUSEE && MUS.onglet == 1, "au doigt : le carnet nature : « > » passe aux insectes"); atlSuite(); } break;
+    case 115: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
+        else if (AT.t > .3f) { verifier(MUS.moment == 1, "au doigt : « En ce moment »"); capture("107s-tactile-carnet"); atlSuite(); } break;
+    case 116: MN.page = PG_AUCUNE; ATL.phase = 120; AT.t = 0; break;
     /* la salle d'arcade (arcade.h) : le menu, les boutons des gelées, la pince */
     case 120: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.etat = MJE_MENU; mjToile(); int g = mjIdx("gelees"); attTap(vx(amX(g) + 70), vy(amY(g) + 70)); }
         else if (AT.t > .25f) { verifier(MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "gelees"), "au doigt : toucher un jeu d'arcade le choisit"); capture("105s-tactile-menu"); atlSuite(); } break;
@@ -868,7 +873,7 @@ static void autotestIcones(void) {
     if (ATH.phase == 0) {
         garde = P; M.nlignes = 0; heureForcee = 11; OPT.rencontres = 0; int sans = 0, meubles = 0, noirs = 0; cJSON *o; size_t n;
         cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *id = jstr(o, "id", ""); char f[100];
-            if (!strcmp(jstr(o, "type", ""), "meuble")) { if (meubles++ % 12 == 0) { GLuint t = meubleIconeRendre(id); if (!t) { noirs++; SDL_Log("[test] meuble sans modèle : %s", id); } else glDeleteTextures(1, &t); } continue; }
+            if (!strcmp(jstr(o, "type", ""), "meuble") || !strcmp(jstr(o, "type", ""), "faune")) { if (meubles++ % 12 == 0) { GLuint t = meubleIconeRendre(id); if (!t) { noirs++; SDL_Log("[test] meuble sans modèle : %s", id); } else glDeleteTextures(1, &t); } continue; }
             snprintf(f, sizeof f, "icones/%s.png", id); char *d = (char *)lireContenu(f, &n); if (!d) { sans++; SDL_Log("[test] objet sans icône : %s (node tools/icones_objets.js)", id); } free(d); }
         verifier(!sans, "les icônes : chaque objet a la sienne"); verifier(meubles > 100 && !noirs, "les icônes : un meuble montre son modèle 3D");
         verifier(glGetError() == GL_NO_ERROR, "les icônes : pas d'erreur OpenGL");
@@ -3731,6 +3736,7 @@ static int autotestMaj(float dt) {
             P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); suivante(); }
         #undef SO_ALLER
         } break;
+    case 107: autotestMusee(); break;      /* pêche, insectes, musée (idée 4 de steve, 2026-12-23 ; musee_essai.h) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

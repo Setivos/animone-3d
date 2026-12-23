@@ -85,6 +85,7 @@ static int tacBoutons(BoutonT *b) {
         if (s < nl && (MN.page != PG_SUCCES || (succesObtenu(&SU[s]) && SU[s].titre[0]))) { TB(MN.page == PG_SAISON ? "Prendre" : "Porter ce titre", PB_A, MINT); b[n - 1].rang = 1; }
         break;
     case PG_FERME: if (FM.mode == FP_VENTE && s < nl) TB("Tout vendre", PB_Y, SUN); if (s < nl && fermeBouton()) TB(fermeBouton(), PB_A, MINT); break;
+    case PG_MUSEE: TB("<", PB_LB, GRIS); TB(MUS.moment ? "Tout voir" : "En ce moment", PB_Y, SUN); TB(">", PB_RB, GRIS); break;
     case PG_GRAINES: if (s < nl) TB("Planter", PB_A, MINT); break;
     case PG_CADEAU: if (s < nl) TB("Offrir", PB_A, MINT); break;
     case PG_AVENTURES: TB("Ouvrir", PB_A, MINT); break;

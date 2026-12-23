@@ -119,6 +119,11 @@ def main():
         l = api('atelier/lire', {'chemin': 'ferme3d.json'}); l['donnees']['plantes'][0]['minutes'] = 7; l['donnees']['plantes'][0]['recolte'] = 'legume-fantome'
         api('atelier/ecrire', {'chemin': 'ferme3d.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(api('atelier/lire', {'chemin': 'ferme3d.json'})['donnees']['plantes'][0]['minutes'] == 7 and len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme']) == 1, 'Ferme : enregistrer, et Vérifier trouve la récolte inconnue')
+        # la pêche, les insectes et le musée (steve, 2026-12-23)
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'musee'], 'Musée : aucun souci dans le dépôt')
+        l = api('atelier/lire', {'chemin': 'musee3d.json'}); E = l['donnees']['especes']; E[0]['rarete'] = 5; E[1]['modele'] = 'faune-fantome'; E[2]['eaux'] = []; E[3]['heures'] = [[8, 8]]; l['donnees']['paliers'][0]['objet'] = 'objet-fantome'
+        api('atelier/ecrire', {'chemin': 'musee3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(api('atelier/lire', {'chemin': 'musee3d.json'})['donnees']['especes'][0]['rarete'] == 5 and len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'musee']) == 4, 'Musée : enregistrer, et Vérifier trouve le modèle, la place, les heures et le cadeau')
         # la salle d'arcade : servie, vérifiée ; ses classements de la semaine
         verif(op.open(base + '/atelier/arcade.js').status == 200 and op.open(base + '/textures/arcade-pince.png').status == 200, "Salle d'arcade : page et affiches servies")
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade'], "Salle d'arcade : aucun souci dans le dépôt")
@@ -198,7 +203,7 @@ def main():
             x = api('decor', {'nom': 'arbre'}); api('decor_ecrire', dict(x, version=None, **({} if v is None else {'souple': v})))
             return api('decor', {'nom': 'arbre'}).get('souple')
         verif([souple(0.65), souple(None), souple('')] == [0.65, 0.65, None], 'décor : souple au vent')
-        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'sols.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js'):
+        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'sols.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js', 'musee.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

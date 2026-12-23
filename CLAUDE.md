@@ -371,6 +371,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
   une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
   fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
+- Pêche, insectes et musée (steve, 2026-12-23, idée 4 ; style cosy et chibi) : `contenu/musee3d.json` (« especes » : une espèce = un objet du même id, type `faune`, dans objets.json) ; atelier → Pêche, insectes et musée
+  (`serveur/atelier3d/musee.js`, `CHAMPS_MUSEE` : un nouveau réglage s'y décrit). `source/faune.h` (après commandes.h : `fauneMaintenant`, `fauneTirer`, `faunePrendre`, insectes `FA.i`, dessin groupé `faAjouter` puis `faVider`) et
+  `source/musee.h` (après boutiques.h : `museeAcces` pose le bâtiment avec `clubPlace`, bassins `HB_MUSEE`, conservateur, page `PG_MUSEE`). Carnet : `P.faune` (attrapés, record, offert). Pêche : `PE.fa` = le poisson qui va mordre.
+  Modèles, objets, cartes : `tools/musee3d.py` (« faune-<famille> », « -queue », « -aile » ; blanc, #cccccc, #999999 = les couleurs de l'espèce ; pas d'icône à dessiner, le jeu photographie le modèle).
+  Hasard : `natAlea`. Dort pendant les tests sauf `FA.force`. Étape 107 (`source/musee_essai.h`), au doigt 107s.
 - Duel enrichi (steve, 2026-12-23, idées 7 à 15 ; style cosy et chibi) : réglages `contenu/duel3d.json` (`D3`, `duel3dCharger`), atelier → « Cartes 3D, club et classé » (`page('duel3d')` de fiches_duel.js : un nouveau
   réglage s'y décrit ; `_duel3d_verifier` de fiches.py). `source/duel3d.h` (scènes 3D `DS`, variantes et cadres, boosters gardés `P.boosters`, défis `defiEvent`), `source/duel_plus.h` (réserve de boosters, decks conseillés et de départ,
   choix d'une carte), `source/duel_club.h` (classé et coupe `CL`, bourse `BO`, club). `DU.special` : 1 club, 2 classé, 3 coupe ; `dIAType` = le type d'un deck tiré. Hasard : `varAlea`, jamais `rand()`. Édition « cocon » (`"seul3d"`) :

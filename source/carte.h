@@ -25,6 +25,7 @@ enum { HB_PNJ, HB_DRESSEUR, HB_PANNEAU, HB_ANIMONE, HB_BARRIERE, HB_INTERRUPTEUR
        HB_FERME,                    /* un objet de la ferme (ferme.h ; role : tableau, aides, panier, concours, epouvantail, mangeoire, arbre, ruche) */
        HB_COMMANDES,                /* le tableau des commandes des habitants (commandes.h) */
        HB_RECOLTE,                  /* un arbre à couper, un rocher à casser… posé dans l'éditeur de cartes (role = la sorte, recolte.h) */
+       HB_MUSEE,                    /* un bassin ou un jardin du musée (musee.h) : role = riviere, lac, mer, fleur, arbre, sol */
        HB_CHANTIER };               /* l'échafaudage du Grand Chantier en cours (vivant.h, chantiers3d.json) */
 static void boutiquesPlacer(void);    /* boutiques.h */
 static void duelPnjAjouter(void);     /* cartes.h : les joueurs de cartes du Duel sur cette carte */
@@ -453,13 +454,14 @@ static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : u
 static void fermeAcces(const char *id, cJSON *j);                 /* ferme.h : le chemin de la ferme, depuis le ranch */
 static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
 static void clubCarte(const char *id, cJSON *j);                  /* duel_club.h : le Club des Cartes dans sa ville */
+static void museeAcces(const char *id, cJSON *j);                 /* musee.h : le musée dans son village */
 static float meubleAngle(int x, int z);                           /* maison.h : dos au mur le plus proche */
 static void maison3dCarte(const char *id, cJSON *j);              /* maison_plus.h : les agrandissements de la maison */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
-    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j);
+    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j); museeAcces(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
     C.ndetails = 0;
@@ -620,9 +622,9 @@ static int carteCharger(const char *id) {
                  : cJSON_IsTrue(cJSON_GetObjectItem(o, "boite")) ? HB_BOITE : cJSON_GetObjectItem(o, "vitrine") ? HB_VITRINE
                  : cJSON_GetObjectItem(o, "minijeu") ? HB_MINIJEU : cJSON_GetObjectItem(o, "concours") ? HB_CONCOURS
                  : cJSON_GetObjectItem(o, "recolte") ? HB_RECOLTE : cJSON_IsTrue(cJSON_GetObjectItem(o, "missions")) ? HB_MISSIONS : cJSON_IsTrue(cJSON_GetObjectItem(o, "raid")) ? HB_RAID : cJSON_IsTrue(cJSON_GetObjectItem(o, "livreOr")) ? HB_LIVRE
-                 : cJSON_GetObjectItem(o, "ferme") ? HB_FERME : HB_PNJ;
+                 : cJSON_GetObjectItem(o, "ferme") ? HB_FERME : cJSON_GetObjectItem(o, "musee") ? HB_MUSEE : HB_PNJ;
         h->terrain = (int)jnum(o, "terrain", 0);
-        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_RECOLTE ? "recolte" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : h->sorte == HB_FERME ? "ferme" : "role", ""));
+        snprintf(h->role, sizeof h->role, "%s", jstr(o, h->sorte == HB_ATELIER ? "atelier" : h->sorte == HB_RECOLTE ? "recolte" : h->sorte == HB_VITRINE ? "vitrine" : h->sorte == HB_MINIJEU ? "minijeu" : h->sorte == HB_CONCOURS ? "concours" : h->sorte == HB_FERME ? "ferme" : h->sorte == HB_MUSEE ? "musee" : "role", ""));
         h->id = (int)jnum(o, "id", C.npnj);
         snprintf(h->si, sizeof h->si, "%s", jstr(o, "si", "")); snprintf(h->drapeau, sizeof h->drapeau, "%s", jstr(o, "drapeau", ""));
         cJSON *t; cJSON_ArrayForEach(t, cJSON_GetObjectItem(o, "texte")) if (h->ntexte < 6 && cJSON_IsString(t)) snprintf(h->texte[h->ntexte++], 200, "%s", t->valuestring);

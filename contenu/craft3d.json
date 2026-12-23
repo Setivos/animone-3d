@@ -378,6 +378,37 @@
      "attente": 0.45
     }
    ]
+  },
+  {
+   "id": "filet",
+   "nom": "Filet à insectes",
+   "description": "Pour attraper les insectes. Mieux il est fait, plus il attrape de loin.",
+   "niveaux": [
+    {
+     "nom": "Filet en bois",
+     "ingredients": "",
+     "artisanat": 1,
+     "portee": 1
+    },
+    {
+     "nom": "Filet léger",
+     "ingredients": "tige-bambou:2, fil-soie:2",
+     "artisanat": 1,
+     "portee": 1.2
+    },
+    {
+     "nom": "Filet du naturaliste",
+     "ingredients": "bois-dur:2, fil-soie:3, lingot-cuivre:1",
+     "artisanat": 3,
+     "portee": 1.4
+    },
+    {
+     "nom": "Filet étoilé",
+     "ingredients": "bois-dur:3, fil-soie:4, perle-nacree:1, eclat-cristal:2",
+     "artisanat": 6,
+     "portee": 1.7
+    }
+   ]
   }
  ],
  "cuisine": {

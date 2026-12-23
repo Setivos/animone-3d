@@ -57,7 +57,7 @@ static GLuint iconeObjetTex(const char *id) {
     if (!strcmp(id, "booster-duel")) return iconeTex("ui-cartes", NULL);
     snprintf(n, sizeof n, "%s", id); GLuint x = iconeTex(n, &at); if (x || at) return x;
     const char *t = jstr(objetDe(id), "type", !strncmp(id, "meuble-", 7) ? "meuble" : "");
-    if (!strcmp(t, "meuble")) { snprintf(n, sizeof n, "3d:%s", id); x = iconeTex(n, &at); if (x || at) return x; }
+    if (!strcmp(t, "meuble") || !strcmp(t, "faune")) { snprintf(n, sizeof n, "3d:%s", id); x = iconeTex(n, &at); if (x || at) return x; }
     if (t[0]) { snprintf(n, sizeof n, "type-%s", t); x = iconeTex(n, &at); if (x || at) return x; }
     return iconeTex("ui-inconnu", NULL);
 }
