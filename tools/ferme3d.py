@@ -278,6 +278,10 @@ def _(m):
     m.boule(0, .97, 0, .16, .15, .15, '#f2dcae', seg=10, lat=7, tex='tissu', rep=1); visage(m, .985, .145, .06, .02); m.boite(0, .92, .148, .035, .007, .006, FONCE)
     m.tube(0, 1.08, 0, .26, .03, '#e8c064', seg=12); m.f('cone', (0, 1.2, 0), (.15, .24, .15), '#e8c064', seg=10); m.tube(0, 1.11, 0, .155, .04, '#e0533d', seg=10)
     m.boule(0, .8, .06, .12, .05, .09, '#e0533d', seg=8, lat=4)
+@mod('outil-houe', 'Outil : houe', traversable=True)
+def _(m):
+    m.tube(0, .28, 0, .026, .86, BOIS, seg=7, bas=1, tex='bois', rep=1); m.boule(0, -.16, 0, .034, .03, .034, '#e8642c', seg=7, lat=4); m.boite(0, .69, .01, .034, .045, .045, '#e8642c')
+    m.boite(0, .7, .085, .02, .022, .06, '#cfd8e2'); m.boite(0, .635, .15, .085, .075, .014, '#cfd8e2', rot=(-12, 0, 0)); m.boite(0, .555, .166, .088, .016, .01, '#eef4fa', rot=(-12, 0, 0))
 @mod('ferme-panier', 'Panier de récolte')
 def _(m):
     m.tube(0, .15, 0, .26, .28, '#d8a868', seg=12, bas=.82, tex='osier', rep=2); m.tube(0, .29, 0, .285, .045, '#b9814e', seg=12); 

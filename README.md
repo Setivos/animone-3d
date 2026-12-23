@@ -80,8 +80,17 @@ viennent de son contenu, passés en 3D.
 | Parler, valider | A | Entrée, Espace | bouton A, toucher |
 | Retour | B | Échap, Retour arrière | bouton Retour (orange), toucher en dehors |
 | Menu | + ou X | M ou Tab | bouton Menu |
-| Faire défiler une liste | croix | flèches | glisser dans la liste |
+| Choisir dans un menu, faire défiler une liste | croix, stick gauche (tenu : ça défile) | flèches | glisser dans la liste |
+| Onglets, pages | L / R | Page préc. / Page suiv. | balayer |
+| Monter à dos d'Animone, descendre | Y | E | menu |
+| Roue des gestes (puis Y : mode photo) | ZL, clic du stick gauche | G | bouton au visage |
+| Combats rapides (x2), en combat | R | Page suiv. | options |
+| Renfort, en combat | X | M | bouton Renfort |
 | Mesures (images par seconde, dessin) | − | F3 | |
+
+Les manettes sont dans `source/manette.h`. Le SDL de la Switch nomme les boutons d'après leur place (son « A » est le B de la console, son « X » le Y) : le jeu
+remet le vrai nom avant d'ouvrir les manettes. Seul, la dernière manette touchée mène le héros ; à deux, chacun garde la sienne. Sur Switch, un petit fil
+lit les boutons 125 fois par seconde : un appui bref compte même quand une image est longue. Étape 112 du scénario (une fausse manette rangée comme celle de la Switch).
 
 Au doigt (Android, ou dès qu'on touche l'écran de la Switch), l'interface est plus grande (le menu a de gros boutons, comme Animone 2D),
 et une option se choisit d'un premier toucher puis se change d'un deuxième (pour ne pas couper les rencontres sans le vouloir).
@@ -364,7 +373,7 @@ Un seul **domaine** par joueur (steve, 2026-12-23 : la ferme et le terrain du vi
   sous-sol de « Ma maison » s'ouvrent quand l'Architecte les a construits.
 API : `POST /api/jeu/quartier|quartier_choisir|quartier_lettre|quartier_releve` (`donnees/quartier.json`, lettres dans la partie
 du destinataire ; « domaine » de chaque terrain = son arrangement). Cartes : `python3 tools/domaine3d.py` (à relancer après `convertir_cartes.py`). Scénario : étapes 62
-(sans NAS, `VQ.essai`, captures `69a` à `69e`) et 112 (réaménager, captures `112g` à `112l`), au doigt cases 129 à 131 ; avec le NAS : `tools/test_pc.sh enligne`, captures `84` et `85`.
+(sans NAS, `VQ.essai`, captures `69a` à `69e`) et 113 (réaménager, captures `113g` à `113l`), au doigt cases 129 à 131 ; avec le NAS : `tools/test_pc.sh enligne`, captures `84` et `85`.
 
 ### Décorer sa maison (zone 1, étape 4)
 
@@ -403,7 +412,7 @@ Les modèles : `python3 tools/musee3d.py` (« faune-… », « musee… » dans 
 ### La ferme (steve, 2026-12-23 : idées 1 à 5)
 
 Dans le **domaine** du joueur (`contenu/cartes/ferme.json`, voir « Le Village des Joueurs »), aussi au bout du chemin du Ranch des Prés, sans NAS :
-- **Potager** devant la maison : A pour labourer, semer, arroser (trois étapes), récolter ; 10 parcelles au départ, jusqu'à 54 (tableau de la ferme). Chaque
+- **Potager** devant la maison : A pour labourer (deux coups de houe, puis le héros reprend son repos ou sa marche), semer, arroser (trois étapes), récolter ; 10 parcelles au départ, jusqu'à 54 (tableau de la ferme). Chaque
   plante a ses saisons et son modèle (`culture-<plante>`) ; une chenille ralentit une plante (A la chasse, l'épouvantail l'éloigne).
 - **Animones aidants** (la cabane) : 6 places. Onde et Givre arrosent, Feuille fait pousser plus vite, Flamme et Lumière réchauffent les serres (on plante hors saison), Brise,
   Ombre et Étincelle chassent les nuisibles, Caillou et Métal labourent, Douceur récolte dans le panier. Ils travaillent aussi pendant l'absence du joueur.

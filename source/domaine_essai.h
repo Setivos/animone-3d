@@ -1,6 +1,6 @@
-/* domaine_essai.h — l'étape 112 du scénario (autotest.h) : réaménager son domaine (domaine.h ; steve, 2026-12-23 : « dans le domaine on doit pouvoir
+/* domaine_essai.h — l'étape 113 du scénario (autotest.h) : réaménager son domaine (domaine.h ; steve, 2026-12-23 : « dans le domaine on doit pouvoir
    tout réaménager », « le sol aussi, changer l'herbe par un chemin ») : déplacer la maison et l'enclos, ranger la mare, repeindre, tout garder dans la
-   sauvegarde, et reprendre une partie d'avant (une ferme et un jardin au village). ANIMONE3D_ETAPE=112 tools/test_pc.sh base : elle seule. */
+   sauvegarde, et reprendre une partie d'avant (une ferme et un jardin au village). ANIMONE3D_ETAPE=113 tools/test_pc.sh base : elle seule. */
 #pragma once
 
 static int doPieceDe(const char *id) { for (int i = 0; i < DM.n; i++) if (!strcmp(DM.p[i].id, id)) return i; return -1; }
@@ -14,7 +14,7 @@ static void domaineEssai(void) {
         P.reserve[0] = nouveauMon(espIdx("bulloutre"), 8); P.reserve[1] = nouveauMon(espIdx("bulloutre"), 8); P.reserve[0].ranch = P.reserve[1].ranch = 2; P.nres = 2;
         snprintf(P.ferme.bete[0].sorte, 24, "poule"); snprintf(P.ferme.bete[0].nom, 24, "Cocotte"); P.ferme.nbete = 1; VQ.visite = VQ.visiteF = 0;
         C.id[0] = 0; mondeEntrer(FERME, 13.5f, 2.5f); doVue(13.5f, 8.5f, .1f, 13); ATH.phase = 1; AT.t = 0; return; }
-    if (ATH.phase == 1 && AT.t > .6f) { capture("112g-domaine"); SDL_Log("[test] domaine : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "le domaine tient le budget");
+    if (ATH.phase == 1 && AT.t > .6f) { capture("113g-domaine"); SDL_Log("[test] domaine : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "le domaine tient le budget");
         verifier(VQ.nen == 2 && DM.n > 40 && C.nfac == 1, "sans terrain au village aussi : mon domaine, ses deux enclos");
         { Habitant *h = NULL; for (int k = 0; k < C.npnj; k++) if (C.pnj[k].sorte == HB_PANNEAU) h = &C.pnj[k]; if (h) { atDevant(h); histoireParler(h); } verifier(h && V.choix && V.nchoix == 4 && !strcmp(V.choixL[2], "Réaménager"), "le panneau du domaine propose de réaménager"); V.choix = 0; M.nlignes = 0; panneauChoix(2); }
         verifier(DEC.on && DEC.dehors && !DEC.mode, "on arrange son domaine"); IN.y = 1; decorMaj(); IN.y = 0; verifier(DEC.mode == 1, "Y : les sols");
@@ -22,9 +22,9 @@ static void domaineEssai(void) {
         for (int k = 0; k < DOM_NSOLS; k++) if (DOM_SOLS[k].c == 'P') DO.sol = k; IN.geste = 1; decorMaj(); IN.geste = 0; verifier(DO.taille == 2, "ZL : un pinceau plus gros");
         for (int x = 28; x < 36; x += 2) { DEC.x = x; DEC.z = 17; domaineAgir(); } for (int z = 19; z < 23; z += 2) { DEC.x = 32; DEC.z = z; domaineAgir(); }
         doVue(31.5f, 19.5f, .1f, 7); DEC.x = 32; DEC.z = 19; ATH.phase = 2; AT.t = 0; return; }
-    if (ATH.phase == 2 && AT.t > .3f && DO.sale > 0) { capture("112h-peindre"); return; }
+    if (ATH.phase == 2 && AT.t > .3f && DO.sale > 0) { capture("113h-peindre"); return; }
     if (ATH.phase == 2 && AT.t > 1.4f) { verifier(DO.sale <= 0 && DEC.on && DEC.mode == 1 && C.sol[17][29] == 'P' && C.sol[20][32] == 'P' && C.sol[17][20] == '.', "l'herbe devient un chemin pavé, là où l'on a peint");
-        DO.taille = 1; DEC.x = 5; DEC.z = 15; domaineAgir(); verifier(C.sol[15][5] == '~' && strstr(DEC.msg, "reste"), "on ne peint pas l'eau de la mare"); capture("112i-chemin-pave");
+        DO.taille = 1; DEC.x = 5; DEC.z = 15; domaineAgir(); verifier(C.sol[15][5] == '~' && strstr(DEC.msg, "reste"), "on ne peint pas l'eau de la mare"); capture("113i-chemin-pave");
         /* déplacer : la maison, avec sa porte, sa boîte et sa façade ; l'enclos avec ses barrières ; un carré du potager garde sa plante */
         P.njardin = 1; memset(&P.jardin[0], 0, sizeof P.jardin[0]); snprintf(P.jardin[0].ou, 48, FERME ":1"); snprintf(P.jardin[0].plante, 24, "baie"); P.jardin[0].etape = 1; P.jardin[0].arrose = 1; P.jardin[0].t = (double)time(NULL);
         doDeplacer("maison", 30, 19); { Passage *p = NULL; for (int k = 0; k < C.npass; k++) if (!strcmp(C.pass[k].carte, "ma-maison")) p = &C.pass[k];
@@ -37,11 +37,11 @@ static void domaineEssai(void) {
         i = -1; for (int k = 0; k < DM.n; k++) if (DM.p[k].id[0] == 'h' && !strcmp(DM.p[k].nom, "Établi")) i = k; if (i >= 0) { char id[20]; snprintf(id, sizeof id, "%s", DM.p[i].id); doDeplacer(id, 28, 18); }
         i = -1; for (int k = 0; k < C.npnj; k++) if (C.pnj[k].sorte == HB_ATELIER) i = k; verifier(i >= 0 && (int)C.pnj[i].x == 28 && (int)C.pnj[i].z == 18, "un atelier aussi");
         domaineSuivant(1); verifier(DO.pris >= 0 || strstr(DEC.msg, "déplacer"), "X passe d'un élément à l'autre"); DO.pris = -1; DEC.x = 27; DEC.z = 15; CAMERA.voulu = 9; ATH.phase = 3; AT.t = 0; return; }
-    if (ATH.phase == 3 && AT.t > .6f) { capture("112j-deplacer"); SDL_Log("[test] domaine vu de haut : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "de haut aussi, il tient le budget"); decorFermer();
+    if (ATH.phase == 3 && AT.t > .6f) { capture("113j-deplacer"); SDL_Log("[test] domaine vu de haut : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "de haut aussi, il tient le budget"); decorFermer();
         /* tout est gardé, et le NAS le montre aux voisins de la même façon (domaineLire) */
         { char *t = sauvegardeTexte(); struct DomP d = P.dom; int ok = chargerTexte(t); free(t); verifier(ok && !memcmp(&d.sol, &P.dom.sol, sizeof d.sol) && d.n == P.dom.n && !strcmp(d.p[0].id, P.dom.p[0].id), "l'arrangement est gardé dans la sauvegarde"); }
         C.id[0] = 0; mondeEntrer(FERME, 13.5f, 2.5f); verifier(C.fac[0].x == 31 && C.sol[17][29] == 'P', "et on retrouve son domaine comme on l'a laissé"); doVue(29.5f, 16.5f, -.5f, 9); ATH.phase = 4; AT.t = 0; return; }
-    if (ATH.phase == 4 && AT.t > .6f) { capture("112k-domaine-arrange");
+    if (ATH.phase == 4 && AT.t > .6f) { capture("113k-domaine-arrange");
         /* une partie d'avant : 12 parcelles à la ferme, 8 au village (terrain 2 : ses numéros commencent à 33), des plantes des deux côtés */
         cJSON *j; char *t; int fo = sacCompte("meuble-fontaine"); { Partie av = P; P.terrain = 2; P.champs = 8; P.ferme.champs = 12; memset(&P.dom, 0, sizeof P.dom); snprintf(P.carte, sizeof P.carte, QUARTIER); P.x = 70; P.z = 40; P.njardin = 2; P.nlaboure = 1; memset(&P.dehors[0], 0, sizeof P.dehors[0]); snprintf(P.dehors[0].id, sizeof P.dehors[0].id, "meuble-fontaine"); snprintf(P.dehors[0].carte, sizeof P.dehors[0].carte, QUARTIER); P.dehors[0].x = 9; P.dehors[0].z = 14; P.ndehors = 1; P.jardin[1] = P.jardin[0];
             snprintf(P.jardin[0].ou, 48, FERME ":3"); snprintf(P.jardin[1].ou, 48, QUARTIER ":37"); snprintf(P.laboure[0], 48, QUARTIER ":33"); t = sauvegardeTexte(); P = av; }
@@ -50,6 +50,6 @@ static void domaineEssai(void) {
         verifier(!P.ndehors && sacCompte("meuble-fontaine") == fo + 1, "ses décorations du terrain reviennent dans le sac"); verifier(P.x == 24.5f && P.z == 5.5f && P.terrain == 2 && P.nres == 2, "elle reprend à l'entrée du village, avec son terrain et son enclos");
         { char *u = sauvegardeTexte(); chargerTexte(u); free(u); } verifier(fermeChamps() == 20 && P.njardin == 2 && !strcmp(P.jardin[1].ou, FERME ":17"), "la conversion ne se fait qu'une fois");
         VQ.essai = 1; C.id[0] = 0; mondeEntrer(QUARTIER, 24.5f, 13.8f); doVue(24.5f, 14.5f, .1f, 13); ATH.phase = 5; AT.t = 0; return; }
-    if (ATH.phase == 5 && AT.t > .6f) { capture("112l-rue"); SDL_Log("[test] la rue : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "la rue du village tient le budget");
+    if (ATH.phase == 5 && AT.t > .6f) { capture("113l-rue"); SDL_Log("[test] la rue : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "la rue du village tient le budget");
         VQ.essai = 0; VQ.nen = 0; VQ.sortieX = -1; P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
 }

@@ -425,7 +425,31 @@ static int parcelleCible(void) {
     return best;
 }
 static V3 parcelleP(const Parcelle *q) { return v3(q->x + .5f, hauteurSol(q->x + .5f, q->y + .5f), q->y + .5f); }
-static void jardinGeste(int g) { persoGeste(&JOUEUR, g, 0); }
+/* le geste du jardinier : toujours bref, puis il reprend son repos ou sa marche (steve, 2026-12-23) ; marcher l'arrête (gesteMarche, emotes.h) */
+static struct { int geste, parc, coups; float t; } JG = {0, -1, 0, 0};       /* parc : la parcelle qu'on laboure (la terre change au premier coup) */
+static void jardinGeste(int g) {
+    joueurMaillage(); persoGeste(&JOUEUR, g, g == GST_SURPRIS ? 1 : 0); JG.geste = g; JG.parc = -1; JG.coups = 0; JG.t = 0;
+}
+static int jardinGesteEnCours(void) { return JG.geste && JOUEUR.geste == JG.geste; }
+/* la houe et l'arrosoir dans la main de celui qui jardine (d'après son geste) ; aussi pour les joueurs en ligne */
+static void jardinOutil(const PersoM *m, float angle) {
+    if (m->geste != GST_LABOURE && m->geste != GST_ARROSE) return;
+    float e = m->e > 0 ? m->e : 1, k = e * clampf(m->gw * 2, 0, 1); M4 q = m4mul(m4trans(m->main[1]), m4rotY(angle));
+    const Mesh *o = recMesh(m->geste == GST_LABOURE ? "outil-houe" : "arrosoir-habitant"); if (!o) return;
+    dessinerM(o, m4mul(q, m4mul(m4rotX(m->geste == GST_LABOURE ? 2.05f - 2.0f * houeLeve(m->gesteT) : .55f), m4echelle(v3(k, k, k)))));
+}
+/* chaque image ; 1 tant que la houe n'a pas touché la terre (on ne marche pas encore) */
+static int jardinGesteMaj(float dt) {
+    if (!JG.geste) return 0;
+    JG.t += dt; int fini = !jardinGesteEnCours();
+    if (JG.geste == GST_LABOURE && JG.parc >= 0 && JG.parc < C.nparc) { V3 p = parcelleP(&C.parc[JG.parc]);
+        if (!fini && JG.coups < 2 && JG.t >= HOUE_COUP + HOUE_T * JG.coups) { JG.coups++; if (JG.coups == 1) BRUIT("ferme-labourer", sfx_grass()); fermeEclats(p, 0x7a5232, JG.coups == 1 ? 7 : 5); } }
+    else if (JG.geste == GST_ARROSE && !fini && JG.t < 1.2f && natAlea() < dt * 30) { V3 av = v3(sinf(M.angle), 0, cosf(M.angle));
+        particule(0, vadd(JOUEUR.main[1], vmul(av, .26f)), vadd(vmul(av, .35f + natAlea() * .3f), v3((natAlea() - .5f) * .2f, -.2f, (natAlea() - .5f) * .2f)), .45f, .022f, .012f, v3(.55f, .8f, 1), .85f); }
+    if (fini) { JG.geste = 0; JG.parc = -1; return 0; }
+    if (JG.geste == GST_LABOURE && !JG.coups && !MN.page && !M.nlignes && !V.choix) { M.vitesse = 0; M.marche = 0; return 1; }
+    return 0;
+}
 static void planter(int pl) {
     Plante *p = &PLANTES[pl]; Parcelle *q = &C.parc[VQ.parcelle]; char b[240];
     M.nlignes = 0; M.ligne = 0;
@@ -467,7 +491,8 @@ static void jardinAction(int i) {
     if (k >= 0 && planteDe(P.jardin[k].plante) < 0) { jardinOter(k); k = -1; }       /* une plante retirée du contenu */
     char ou[48]; parcelleCle(q, ou, sizeof ou); fermeCharger();
     if (k < 0 && FE.labourer && laboureDe(ou) < 0) {                                 /* labourer */
-        labourer(ou); compter("labourer", 1); jardinGeste(GST_FRAPPE); BRUIT("ferme-labourer", sfx_grass()); fermeEclats(parcelleP(q), 0x7a5232, 7);
+        labourer(ou); compter("labourer", 1); if (hypotf(q->x + .5f - M.x, q->y + .5f - M.z) > .5f) M.angle = atan2f(q->x + .5f - M.x, q->y + .5f - M.z);       /* tourné vers elle */
+        jardinGeste(GST_LABOURE); JG.parc = i;
         infoBreve("Tu laboures la terre : elle est prête à semer !"); sauvegarder(); return; }
     if (k < 0) {                                                                     /* choisir la graine */
         VQ.parcelle = i; VQ.nliste = 0;
@@ -490,7 +515,7 @@ static void jardinAction(int i) {
         P.jardin[k].nuis = 0; compter("chasser-nuisible", 1); jardinGeste(GST_SURPRIS); BRUIT("ferme-nuisible", sfx_pop()); fermeEclats(vadd(parcelleP(q), v3(0, .4f, 0)), 0xb8d84a, 6);
         infoBreve("Ouste ! La petite chenille s'en va grignoter ailleurs."); sauvegarder(); return; }
     if (!P.jardin[k].arrose) {                                                       /* arroser */
-        int a = jardinAide(), nb = jardinArroser(i); jardinGeste(GST_DONNE); BRUIT("ferme-arroser", sfx_eau());
+        int a = jardinAide(), nb = jardinArroser(i); jardinGeste(GST_ARROSE); BRUIT("ferme-arroser", sfx_eau());
         if (nb > 1) snprintf(b, sizeof b, "Tu arroses %d plantes d'un coup !", nb);
         else if (a >= 0) snprintf(b, sizeof b, "Tu arroses. %s chante doucement : elle poussera plus vite !", P.equipe[a].surnom);
         else snprintf(b, sizeof b, "Tu arroses : %s. Elle va pouvoir pousser.", p->nom);
@@ -786,7 +811,7 @@ static void villageDessiner3D(void) {
         if (vlen(vsub(p, CAM)) > 34 || !boiteVisible(vadd(p, v3(-.5f, 0, -.5f)), vadd(p, v3(.5f, 1, .5f)))) continue;
         int pl = -1, e = 0, arrose = 0, ql = 1, nuis = 0, terre = 1;
         if (parcelleVoisine(q)) { pl = parcelleChezVoisin(q, &e, &arrose); }
-        else { int k = jardinDe(q); char ou[48]; parcelleCle(q, ou, sizeof ou); terre = k >= 0 || !FE.labourer || laboureDe(ou) >= 0;
+        else { int k = jardinDe(q); char ou[48]; parcelleCle(q, ou, sizeof ou); terre = k >= 0 || !FE.labourer || (laboureDe(ou) >= 0 && (JG.parc != i || JG.coups));
             if (k >= 0) { pl = planteDe(P.jardin[k].plante); e = P.jardin[k].etape; arrose = P.jardin[k].arrose; ql = P.jardin[k].q; nuis = P.jardin[k].nuis; }
             if (fermeIci() && aideSuit(RA_CHAUFFE, ou)) dessinerM(fermeModele("ferme-serre"), m4trans(p)); }
         float f = pl >= 0 && arrose && e < 3 ? .62f : 1, s = i == cible ? 1.1f + .08f * sinf(TEMPS * 6) : 1;    /* mouillée : plus sombre ; visée : elle pulse */
@@ -815,7 +840,7 @@ static void villageDessiner2D(void) {
     float x, y; char b[80];
     if (M.nlignes || MN.page || V.choix || V.calin) return;
     int i = parcelleCible();
-    if (i >= 0) { Parcelle *q = &C.parc[i];
+    if (i >= 0 && !jardinGesteEnCours()) { Parcelle *q = &C.parc[i];
         if (versEcran(v3(q->x + .5f, hauteurSol(q->x + .5f, q->y + .5f) + 1.1f, q->y + .5f), &x, &y)) { jardinEtiquette(i, b, sizeof b); bulleTexte(x, y, b, 0xeaf6d8, 0x2b4a1c); } }
     if (quartierIci()) for (int k = 0; k < C.npnj; k++) {     /* le nom de l'habitant, au-dessus de sa boîte aux lettres, quand on passe près */
         Habitant *h = &C.pnj[k]; if (h->sorte != HB_BOITE || h->terrain < 1 || h->terrain > NB_TERRAINS) continue;

@@ -18,6 +18,15 @@ static int uiOuverte(void) {
     }
     return 0;
 }
+/* le stick gauche choisit-il dans un menu ? (sinon il fait marcher le héros, ou l'écran le lit lui-même : roue des gestes, mode photo, une partie) */
+static int stickMenu(void) {
+    if (ETAT != E_MONDE) return 1;
+    if (cartesActif()) return 1;
+    if (photoActif() || emotesActif()) return 0;
+    if (minijeuActif()) return MG.etat != MJE_JEU;
+    if (jeux3dActif()) return JX.etat != JX_JEU;
+    return uiOuverte();
+}
 static void sonsInterface(void) {
     if (ETAT == E_MONDE && M.nlignes && !cartesActif()) { if (IN.a || IN.tap) sfx_text(); return; }   /* la ligne suivante */
     if (ETAT == E_MONDE && !MN.page && IN.menu && !uiOuverte()) { sfx_menu(); return; }               /* le menu s'ouvre */

@@ -18,6 +18,19 @@ import json, re, os, sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+# les boutons de la 3D ne sont pas tous ceux d'Animone 2D (Y monte à dos d'Animone, le stick droit tourne la caméra…)
+BOUTONS_3D = """- Bouger : le stick gauche ou la croix (au doigt : glisse sur l'écran) ; à fond, ou B maintenu, tu cours.
+- A : parler, ramasser, valider. B : revenir en arrière.
+- X ou + : le menu. Dans les menus, le stick et la croix choisissent, L et R changent d'onglet.
+- Y : monter à dos d'un Animone, ou descendre.
+- ZL : la roue des gestes, puis Y pour le mode photo.
+- Stick droit, L et R : tourner la caméra. ZR : la remettre derrière toi. Stick droit en haut ou en bas : zoomer.
+- En combat : R pour les combats rapides (x2), X pour appeler un renfort.
+- Sur les boutons, « Y : Réserve » dit quelle touche fait la même chose.
+Sur téléphone, la barre en bas donne l'essentiel ; « Plus » ouvre tous les onglets.
+Les boutons se changent dans Menu → Options → Touches de la manette."""
+
+
 def sans_talkie(nom, d):
     """Animone 3D n'a pas de talkie-walkie (retiré, demande de steve 2026-12-15) : ni son tutoriel ni ses lignes du guide."""
     if nom == 'tutoriels.json':
@@ -28,6 +41,8 @@ def sans_talkie(nom, d):
         for sec in d.get('sections', []):
             if isinstance(sec, dict) and isinstance(sec.get('texte'), str):
                 sec['texte'] = '\n'.join(l for l in sec['texte'].split('\n') if 'talkie-walkie' not in l)
+                if sec.get('titre') == 'Les boutons':
+                    sec['texte'] = BOUTONS_3D
     return d
 
 

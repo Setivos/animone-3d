@@ -124,7 +124,6 @@ static float vTapY(void) { return (IN.ty - MJY) / MJK; }
 /* ---------------------------------------------------------------- les deux joueurs */
 typedef struct { float mx, my; int a, tenu; } JIn;
 static JIn JI[2]; static int jAvant[2];
-static SDL_GameController *MANETTE2;
 static struct { int force; float mx[2], my[2]; int a[2]; } MJT;      /* les scénarios de test jouent à la place des joueurs */
 static void mjManette(SDL_GameController *g, JIn *j, int *a) {
     if (!g) return;
@@ -148,9 +147,7 @@ static void mjEntrees(int deux) {
         JI[1].mx = (float)(ks[SDL_SCANCODE_D] - (ks[SDL_SCANCODE_A] | ks[SDL_SCANCODE_Q])); JI[1].my = (float)(ks[SDL_SCANCODE_S] - (ks[SDL_SCANCODE_W] | ks[SDL_SCANCODE_Z]));
         a[1] |= ks[SDL_SCANCODE_F] | ks[SDL_SCANCODE_E];
         mjManette(MANETTE, &JI[0], &a[0]);
-        if (!MANETTE2) for (int i = 0; i < SDL_NumJoysticks(); i++) if (SDL_IsGameController(i)) {
-            SDL_GameController *g = SDL_GameControllerOpen(i); if (g && g != MANETTE) { MANETTE2 = g; break; } }
-        if (MANETTE2 && !SDL_GameControllerGetAttached(MANETTE2)) { SDL_GameControllerClose(MANETTE2); MANETTE2 = NULL; }
+        manette2Chercher();
         mjManette(MANETTE2, &JI[1], &a[1]);
     } else {
         JI[0].mx = IN.mx; JI[0].my = IN.my;

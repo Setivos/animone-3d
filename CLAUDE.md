@@ -162,7 +162,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`enclosDe(1)` = les Animones, écran du ranch avec `RVAL = 2` ; `enclosDe(0)` = les animaux de la ferme). `source/domaine.h` (après maison.h) : `"pieces"` de la carte = ce qui bouge d'un bloc (`"deco"` : se range,
   `"sol"` : emporte son sol), tout autre objet = une pièce d'une case ; `domaineCarte` (carteCharger) déplace le JSON avant de construire la carte, donc le reste du jeu n'a rien à savoir ; `P.dom` / `VQ.t[].dom`
   (« domaine » de la sauvegarde, `_domaine_vue`), sols `DOM_SOLS` = `DOMAINE_SOLS` de serveur3d.py ; `domaineMigrer` : les parties d'avant. Un objet ajouté à la carte : un `id` neuf, jamais réutilisé. Présence :
-  « ferme#<terrain> » (`domaineOu`). Sans NAS : `VQ.essai` (tests). Étapes 62, 64 et 112 (`domaine_essai.h`), au doigt 129 à 131, et `tools/test_pc.sh enligne` (Zoé au terrain 2, une partie d'avant).
+  « ferme#<terrain> » (`domaineOu`). Sans NAS : `VQ.essai` (tests). Étapes 62, 64 et 113 (`domaine_essai.h`), au doigt 129 à 131, et `tools/test_pc.sh enligne` (Zoé au terrain 2, une partie d'avant).
 - Maison (zone 1, étape 4) : `source/maison.h` (inclus après village.h) : meubles `P.meubles` (sorte et style tirés de l'id,
   maillage par sorte `meubleMesh`, `mobilier()` de decors.h), sol et murs (`maisonStyleCarte`, appelé par carte.h avant de construire
   le terrain ; `C.mur2`, `C.murMotif`), Décorer (`DEC`, `decorMaj`), vitrines `HB_VITRINE`. En visite : `VQ.visiteT`, et
@@ -378,6 +378,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
   une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
   fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
+  Gestes du jardinier : `jardinGeste` (village.h ; toujours bref, `gesteMarche` l'arrête), `jardinGesteMaj`, houe `outil-houe` et arrosoir dans la main (`jardinOutil`), `GST_LABOURE` / `houeLeve` (poses.h). Une action (`GST_PARLE` et après) finit toujours (`ACTION_T` sans durée à elle, `persoTenir` pour la garder) et marcher arrête tout geste non tenu : étape 85.
 - Pêche, insectes et musée (steve, 2026-12-23, idée 4 ; style cosy et chibi) : `contenu/musee3d.json` (« especes » : une espèce = un objet du même id, type `faune`, dans objets.json) ; atelier → Pêche, insectes et musée
   (`serveur/atelier3d/musee.js`, `CHAMPS_MUSEE` : un nouveau réglage s'y décrit). `source/faune.h` (après commandes.h : `fauneMaintenant`, `fauneTirer`, `faunePrendre`, insectes `FA.i`, dessin groupé `faAjouter` puis `faVider`) et
   `source/musee.h` (après boutiques.h : `museeAcces` pose le bâtiment avec `clubPlace`, bassins `HB_MUSEE`, conservateur, page `PG_MUSEE`). Carnet : `P.faune` (attrapés, record, offert). Pêche : `PE.fa` = le poisson qui va mordre.
@@ -419,6 +420,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   pareils** (clé « <id>:<année du début> »). Jeu : `EV` (état), `P.evt` (sauvegarde), `evtPlacerCarte` (cachettes du jour, tirées de la carte et de la date, jamais `rand()`), hôte et étal de rôle « evenement », page `PG_EVENEMENT` (`EO_*`) ; dort pendant
   les tests sauf `EV.force`. NAS : `evt_*` (`donnees/evenements.json`, présence « fete », contenu **publié** seulement). Devant l'étal, `evtFoule` baisse le budget d'herbe et de détails (jeux3dMaj). Modèles `chasse-…`, meubles, objets : `tools/evenements3d.py`
   (à relancer après avoir changé un dessin) ; chapeaux : `tools/personnages3d_evenements.py`. Étape 108 (110a à 110o), `enligne` (49 à 53), au doigt (124 à 128), `tools/test_evenements.py`.
+- Manettes (bug signalé par steve, 2026-12-23) : `source/manette.h` (avant entrees.h). Le SDL de la Switch inverse A / B et X / Y : `MANETTE_SWITCH` remet les vrais noms (`manetteNommer`), donc **ne jamais inverser de bouton ailleurs**.
+  `MANETTES[]` = toutes les manettes, ouvertes et fermées là seulement ; `MANETTE` (joueur 1, la dernière touchée), `MANETTE2` (`manette2Chercher`), `A_DEUX` (posé par main.c : un nouvel écran à deux s'y ajoute). Le stick choisit dans les menus
+  par `entreesStick` ; un écran qui lit lui-même `IN.mx` / `IN.my` s'ajoute dans `stickMenu` (sons3d.h). Une touche affichée à l'écran doit faire ce qu'elle dit ; le guide a ses boutons dans `BOUTONS_3D` (copier_histoire.py). Étape 112 (`autotest_manette.h`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).
