@@ -8,7 +8,16 @@
   "sentier-des-ronces:9": "peau::ffdcc4,cheveux:courts:e2e2e6,haut:veste:e5544b,bas:pantalon:d9566b,chaussures:chaussures:,chapeau:bonnet:3fbf9f",
   "tunnel-de-minebrune:9": "peau::f6c9a4,cheveux:courts:5fa8d9,haut:cape:ff8fb8,bas:pantalon:3fa37a,chaussures:bottes:,chapeau:magicien:f4f1ee",
   "citadelle-de-brume:6": "peau::e0a87a,cheveux:petard:7fd6b0,haut:cape:ff8fb8,bas:pantalon:3fa37a,chaussures:bottes:,chapeau:couronne:6f8fe8",
-  "temple-du-ciel:3": "peau::e0a87a,cheveux:couettes:5fa8d9,haut:cape:3b4b6b,bas:pantalon:c9a24a,chaussures:bottes:,chapeau:magicien:6f8fe8"
+  "temple-du-ciel:3": "peau::e0a87a,cheveux:couettes:5fa8d9,haut:cape:3b4b6b,bas:pantalon:c9a24a,chaussures:bottes:,chapeau:magicien:6f8fe8",
+  "place-des-jeux:1": "yeux:grands-cils,cheveux:macarons:f1b0c8,haut:robe-patineuse:f47a62,bas:collants:fff3dc,chaussures:babies:ffd45e,chapeau:haut-de-forme:8a5ad0",
+  "place-des-jeux:2": "yeux:malins,cheveux:petard:e89a4a,haut:champion:5ab0d8,bas:short:3b5fb0,chaussures:course:f47a62,chapeau:bandeau:ffd45e,accessoire:medaillon:ffd45e",
+  "place-des-jeux:3": "yeux:doux,cheveux:courts:e8e4dc,barbe:barbe-courte:e8e4dc,haut:cire-pluie:ffd45e,bas:pantalon-cargo:5a7aa8,chaussures:bottes-pluie:3b5fb0,chapeau:paille:e8c872",
+  "place-des-jeux:4": "visage:sourire,yeux:petillants,cheveux:courts:3a2a20,barbe:guidon:3a2a20,haut:tablier-chef:f4f1ee,bas:pantalon:5a4a6a,chaussures:chaussures:3a2c3a,chapeau:toque-chef:ffffff",
+  "place-des-jeux:5": "yeux:grands-cils,cheveux:couettes:8a5a34,haut:salopette:8fd0a8,bas:pantalon:6a9a7a,chaussures:baskets:f47a62,chapeau:oreilles:c98a5a",
+  "place-des-jeux:6": "yeux:petillants,cheveux:vagues:b89ae0,haut:robe-volants:ff8fb8,bas:collants:fff3dc,chaussures:babies:ff8fb8,accessoire:casque-cou:ffd45e",
+  "place-des-jeux:7": "yeux:petillants,cheveux:bataille:6b3b1f,haut:sweat-fete:8fc8f0,bas:jean:3d4f7a,chaussures:skate:f47a62,chapeau:couronne-fete:f47a62",
+  "place-des-jeux:8": "yeux:grands-cils,cheveux:carre:c96a4a,haut:teddy:b49bff,bas:jupe-plissee:5a4a80,chaussures:montantes:ffffff",
+  "place-des-jeux:9": "yeux:ronds,cheveux:boucles:3a2a20,haut:gilet-capuche:8fd0a8,bas:bermuda-cargo:8a6a44,chaussures:baskets:5ab0d8"
  },
  "noms": {}
 }

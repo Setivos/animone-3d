@@ -291,7 +291,8 @@
   "smoothie-peche": {"forme": "boisson", "c1": "#ffb09a", "c2": "#ff7da0", "visage": true, "deco": "fraise", "d1": "#f05a64", "d2": "#7fb85e"},
   "galette-sarrasin": {"forme": "crepe", "c1": "#b98a68", "c2": "#ffdc6b", "deco": "oeuf", "d1": "#fffaf0"},
   "festin-marees": {"forme": "festin", "c1": "#7ab8e8", "c2": "#ffd9a0", "visage": true},
-  "delice-givre": {"forme": "cupcake", "c1": "#c8f0ff", "c2": "#8fb8f0", "visage": true, "deco": "flocon", "d1": "#ffffff"}
+  "delice-givre": {"forme": "cupcake", "c1": "#c8f0ff", "c2": "#8fb8f0", "visage": true, "deco": "flocon", "d1": "#ffffff"},
+  "ticket-fete": {"forme": "billet", "c1": "#ffb3d0", "c2": "#ffd06b", "deco": "manette", "d1": "#9a8af0", "d2": "#ff8f8f"}
  },
  "menus": {
   "equipe": {"forme": "patte", "c1": "#ff9a8a"},

@@ -50,6 +50,7 @@ static int compagnonMaj(float dt); static const char *compagnonAnim(void); stati
 static Mon duoMon; static int duoMonOn;     /* à deux sur la même console : l'Animone du joueur 2, hors de l'équipe (multi.h) */
 static void duoMaj(float dt); static void duoDessiner3D(void); static void duoDessiner2D(void);   /* multi.h */
 static int minijeuMaj(float dt); static void minijeuDessiner2D(void); static int minijeuActif(void);   /* minijeux.h */
+static int jeux3dMaj(float dt); static int jeux3dActif(void); static int jeux3dEnJeu(void); static int jeux3dCamera(V3 *oeil, V3 *cible); static int jeux3dSansHeros(void); static int jeux3dSansSuiveur(void); static void jeux3dDessiner3D(void); static void jeux3dApresEau(void); static void jeux3dDessiner2D(void); static void jeux3dPlacer(void);   /* jeux3d.h : la Place des Jeux */
 static int cartesMaj(float dt); static void cartesDessiner2D(void); static int cartesActif(void);   /* cartes.h */
 static int voyageMaj(float dt); static void voyageDessiner2D(void);   /* voyage.h */
 static void voyageLancer(const char *type, const char *texte, const char *carte, float x, float z);
@@ -109,7 +110,7 @@ static void mondeEntrer(const char *carte, float x, float z) {
 }
 /* où et comment se dessine l'Animone qui suit : pas s'il nous porte ; sur l'eau, seuls ceux qui nagent, volent ou planent viennent */
 static int suiveurVisible(void) {
-    if (!P.n) return 0;
+    if (!P.n || jeux3dSansSuiveur()) return 0;
     int t = vieSuiveur(); if ((M.monture || M.surf) && t == M.montureQui) return 0;
     if (!M.surf) return 1;
     int a = allureDe(&ESP[P.equipe[t].esp]); return ESP[P.equipe[t].esp].nage || a == AL_VOLE || a == AL_PLANE || a == AL_NAGE || a == AL_AILES;
@@ -118,6 +119,7 @@ static V3 cameraCible(void) { return v3(M.x, M.y + 0.8f, M.z); }
 static V3 cameraOeil(V3 *cible) {
     V3 t = cameraCible();
     if (photoActif()) { V3 o; photoCamera(&o, &t); if (cible) *cible = t; return o; }      /* le mode photo a sa caméra */
+    { V3 o; if (jeux3dCamera(&o, &t)) { if (cible) *cible = t; return o; } }      /* un jeu de la Place des Jeux (jeux3d.h) */
     if (cible) *cible = t;
     return cameraPosition(t, M.camAngle);
 }
@@ -231,7 +233,7 @@ static int glisser(float vx, float vz, float l, float dt) {
 
 /* on se promène : rien n'est ouvert par-dessus le monde (les boutons tactiles sont là) */
 static int enPromenade(void) {
-    return !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif() && !emotesActif() && !photoActif();
+    return !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif() && !emotesActif() && !photoActif() && !jeux3dActif();
 }
 /* les boutons tactiles du zoom, sous « Menu » : k = 0 (+ : plus près) ou 1 (- : plus loin) */
 static void zoomBoutonPos(int k, float *x, float *y, float *r) { *r = 34 * ECH; *x = ECR_L - (k ? 52 : 130) * ECH; *y = 136 * ECH; }
@@ -273,6 +275,7 @@ static void mondeMaj(float dt) {
         return;
     }
     if (minijeuMaj(dt)) return;      /* une borne de mini-jeu (minijeux.h) */
+    if (jeux3dMaj(dt)) return;       /* un jeu de la Place des Jeux (jeux3d.h) */
     if (albumMaj()) return;          /* l'album photo (album.h) */
     if (photoModeMaj(dt)) return;    /* le mode photo (mode_photo.h) */
     if (emotesMaj(dt)) return;       /* la roue des gestes (emotes.h) */
@@ -387,12 +390,13 @@ static void mondeDessiner3D(void) {
         dessinerMon(&P.equipe[M.montureQui], e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, 1, 1, 1, 1);
         if (!M.surf) dessinerOmbre(s, .45f * k);
         PERSO_ASSIS = 1; joueurDessiner(v3(M.x, y + (M.surf ? .42f : .72f) * k - .12f, M.z), M.angle, 0); PERSO_ASSIS = 0;   /* (apparence.h) */
-    } else joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
+    } else if (!jeux3dSansHeros()) joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
     promeneursDessiner(); sauvagesDessiner();
     enligneDessiner3D();
     duoDessiner3D();
     histoireDessiner3D();
     tourDessiner3D();
+    jeux3dDessiner3D();
     vieDessiner3D(); compagnonDessiner3D();
     int t = vieSuiveur();
     photoDessiner3D();
@@ -406,7 +410,7 @@ static void mondeDessiner3D(void) {
     }
     dessinerEau(); natureDessinerApres();
     animesSoufflesDessiner();        /* la fumée des cheminées, les étincelles */
-    pecheDessiner3D();
+    pecheDessiner3D(); jeux3dApresEau();
     halosDessiner(v3(M.x, M.y, M.z));      /* les halos des lampes, les lucioles */
     dessinerMeteo();
     photoApres3D();                  /* le mode photo : le filtre et le cadre */
@@ -462,7 +466,7 @@ static void mondeDessiner2D(void) {
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
     enligneInteractionDessiner();
-    minijeuDessiner2D();
+    minijeuDessiner2D(); jeux3dDessiner2D();
     photoDessiner2D(); emotesDessiner2D();
     albumDessiner2D();
     missionsDessiner2D();

@@ -38,6 +38,7 @@ const OU_QUOI = [
   ['Choisir l\'enseigne d\'une boutique, d\'une maison', 'cartes', 'Outil Choisir, clic sur le bâtiment → Enseigne. Leurs modèles : Modèles 3D → Décors → « enseigne-… ».'],
   ['Une porte qui s\'ouvre, une horloge qui tourne, une cheminée qui fume', 'modeles', 'Meubles ou Décors → choisir une forme → Mouvement ; « Voir bouger » pour essayer.'],
   ['L\'apparence des habitants et des dresseurs', 'habitants', 'Monde et aventure → Habitants.'],
+  ['La Place des Jeux : course d\'Animone et son circuit, pêche, cuisine, cache-cache, danse, tickets et échoppe', 'jeux3d', 'Activités → 🎪 Place des Jeux.'],
   ['Le vent, l\'herbe, l\'eau, les traces de pas, les oiseaux, les nuages, le brouillard', 'nature', 'Monde et aventure → 🍃 Nature (et « Vent », « Brouillard » dans les réglages de chaque carte).'],
   ['Les arbres à couper, les rochers à casser, les fleurs à cueillir, le temps pour repousser', 'craft', 'Vie au village → 🔨 Craft et cuisine. En poser un à la main : Cartes → outil Habitant → « À récolter ».'],
   ['Améliorer les outils : hache, pioche, arrosoir, canne à pêche', 'craft', 'Vie au village → 🔨 Craft et cuisine → Les outils.'],

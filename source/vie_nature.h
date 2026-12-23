@@ -189,7 +189,6 @@ static void natureMaj(void) {
 /* le vrai reflet du décor dans l'eau : la scène vue à l'envers, dans une petite image (détails « tous » seulement) ; avant l'image elle-même */
 #define MIR_L 512
 #define MIR_H 288
-#define MIR_BUDGET 132000        /* triangles : l'image et son reflet ne dépassent pas ça (sur 150 000) */
 static void natureMiroir(M4 vue, M4 proj, V3 oeil, const Ambiance *a) {
     static int reflet; int avant = MIROIR.tri = reflet; reflet = 0;       /* les triangles du reflet de l'image d'avant */
     MIROIR.pret = 0; if (natureQualite() != NQ_HAUTE || !C.eau.n || C.interieur || natN("eau", "reflets", 1) <= 0) return;

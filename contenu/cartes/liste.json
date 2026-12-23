@@ -918,5 +918,10 @@
   "id": "voltaville",
   "nom": "Voltaville",
   "interieur": false
+ },
+ {
+  "id": "place-des-jeux",
+  "nom": "Place des Jeux",
+  "interieur": false
  }
 ]

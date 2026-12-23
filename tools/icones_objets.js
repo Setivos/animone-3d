@@ -130,7 +130,7 @@ billet-bateau: billet #a6d8f0 #ff8f6b - coquille #ffe0c0
 billet-archipel: billet #ffc9a0 #4a9ae8 - etoilemer #ff9a7a #ffe28a
 lettre: lettre #fff0d6 #e8505e
 boussole: boussole #ffd06b #e8505e
-ticket-jeux: billet #ffb3d0 #ffd06b - manette #9a8af0 #ff8f8f
+ticket-fete: billet #ffb3d0 #ffd06b - manette #9a8af0 #ff8f8f
 pioche: pioche #b8c6d4 #b9814e
 perle-marees: perle #7ac8f0 #ffd9a0
 ambre: ambre #ffa62f
