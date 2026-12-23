@@ -40,14 +40,14 @@ static inline Col SHADE(Col c, float a) {
 }
 /* le thème d'Animone 2D (contenu/theme.json, copié par tools/copier_histoire.py ; gfx.h et contenu.h d'Animone 2D) :
    les couleurs de l'interface, l'arrondi des coins, les ombres, les couleurs des boutons du menu, l'habillage en pixel art */
-typedef struct { Col encre, creme, rose, menthe, ciel, soleil, focus, gris, doux, doux2, clair, menu[8]; float coins; int ombres, pixel; } Theme2;
+typedef struct { Col encre, creme, rose, menthe, ciel, soleil, focus, gris, doux, doux2, clair, menu[8]; float coins; int ombres, pixel; } Theme2;      /* pixel : l'habillage en pixel art d'Animone 2D (« style » : "pixel") ; sinon le style cosy */
 static Theme2 THEME = {
-    {0x4a, 0x35, 0x50, 255}, {0xff, 0xfa, 0xf2, 255}, {0xff, 0x8f, 0xb8, 255}, {0x7f, 0xd6, 0xb0, 255},
-    {0x8f, 0xd0, 0xff, 255}, {0xff, 0xd8, 0x6b, 255}, {0xff, 0x5c, 0x99, 255}, {0xe9, 0xdf, 0xe6, 255},
-    {0x8a, 0x6f, 0x95, 255}, {0x6b, 0x55, 0x77, 255}, {0xff, 0xf0, 0xf6, 255},
-    {{0xa8, 0xe6, 0xc0, 255}, {0xff, 0xe0, 0x8a, 255}, {0xff, 0xb3, 0xd1, 255}, {0xff, 0xd0, 0xa8, 255},
-     {0xc7, 0xe8, 0xff, 255}, {0xb8, 0xd8, 0xff, 255}, {0xe0, 0xd0, 0xff, 255}, {0xe9, 0xdf, 0xe6, 255}},
-    1.f, 1, 1 };
+    {0x5b, 0x3a, 0x29, 255}, {0xff, 0xf8, 0xea, 255}, {0xf7, 0xa1, 0xa8, 255}, {0xa5, 0xd6, 0xa0, 255},
+    {0xa3, 0xd5, 0xec, 255}, {0xff, 0xd3, 0x7a, 255}, {0xf2, 0x84, 0x5c, 255}, {0xe9, 0xdc, 0xc8, 255},
+    {0xa0, 0x7d, 0x62, 255}, {0x7b, 0x5a, 0x45, 255}, {0xff, 0xf1, 0xd9, 255},
+    {{0xb5, 0xdf, 0xa6, 255}, {0xff, 0xd8, 0x8a, 255}, {0xf9, 0xb9, 0xb7, 255}, {0xf6, 0xc4, 0x9a, 255},
+     {0xb4, 0xdd, 0xee, 255}, {0xc3, 0xcf, 0xf0, 255}, {0xd9, 0xc6, 0xec, 255}, {0xe9, 0xdc, 0xc8, 255}},
+    1.f, 1, 0 };
 #define INK (THEME.encre)
 #define CREAM (THEME.creme)
 #define PINK (THEME.rose)
@@ -71,8 +71,9 @@ static void themeCharger(void) {            /* comme contenu.h d'Animone 2D (seu
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "menu")) if (k < 8 && cJSON_IsString(it) && it->valuestring[0] == '#' && strlen(it->valuestring) == 7) THEME.menu[k++] = HEX((unsigned)strtoul(it->valuestring + 1, NULL, 16));
     THEME.coins = (float)jnum(j, "coins", 1); if (THEME.coins < 0.2f) THEME.coins = 0.2f; if (THEME.coins > 1.6f) THEME.coins = 1.6f;
     const cJSON *o = cJSON_GetObjectItem(j, "ombres"); if (o) THEME.ombres = cJSON_IsTrue(o);
-    o = cJSON_GetObjectItem(j, "pixel"); if (o) THEME.pixel = cJSON_IsTrue(o);
+    THEME.pixel = !strcmp(jstr(j, "style", "cosy"), "pixel");
     cJSON_Delete(j);
+    UI_ENCRE = (unsigned)(INK.r << 16 | INK.g << 8 | INK.b); UI_DOUCE = (unsigned)(DOUX2.r << 16 | DOUX2.g << 8 | DOUX2.b);      /* les textes des pages (C4, texte.h) */
 }
 /* la couleur d'un type (types.json) */
 static Col typeCol(int t) { if (t < 0 || t >= NTYPES) return GRIS; V3 c = TYPES[t].couleur; return RGBA((int)(c.x * 255), (int)(c.y * 255), (int)(c.z * 255), 1); }
@@ -137,8 +138,8 @@ static void gradRRect(float x, float y, float w, float h, float r, Col top, Col 
 }
 static void ombreDouce(float x, float y, float w, float h, float r) {
     if (!THEME.ombres) return;
-    fillRRect(x + 1, y + 9, w + 2, h, r + 6, RGBA(40, 20, 50, 0.08f));
-    fillRRect(x + 1, y + 5, w, h, r + 3, RGBA(40, 20, 50, 0.13f));
+    fillRRect(x + 1, y + 9, w + 2, h, r + 6, RGBA(70, 36, 18, 0.08f));
+    fillRRect(x + 1, y + 5, w, h, r + 3, RGBA(70, 36, 18, 0.13f));
 }
 
 /* ---------------------------------------------------------------- le texte (gfx.h) : y est le milieu de la ligne, comme Animone 2D */
@@ -213,11 +214,21 @@ static void drawEsp(int e, float cx, float by, float size, int flip, float alpha
 /* les icônes de l'interface (persos/icones-ui-pxl.png d'Animone 2D : des cases de 96 x 96) */
 enum { UI_EQUIPE, UI_SAC, UI_PEDIA, UI_CARNET, UI_CARTE, UI_MONTURE, UI_JOUEURS, UI_SAUVER, UI_OPTIONS, UI_FERMER, UI_DECORER, UI_ALBUM,
        UI_SUCCES, UI_VISITER, UI_CADEAU, UI_RENTRER, UI_ATTAQUE, UI_FUITE, UI_PIECE, UI_SOLEIL, UI_LUNE, UI_QUETE, UI_COEUR, UI_RETOUR,
-       UI_BADGES, UI_MINIJEU, UI_ETABLI, UI_PRINTEMPS, UI_ETE, UI_AUTOMNE, UI_HIVER, UI_COUPE };
+       UI_BADGES, UI_MINIJEU, UI_ETABLI, UI_PRINTEMPS, UI_ETE, UI_AUTOMNE, UI_HIVER, UI_COUPE,
+       UI_APPARENCE, UI_AVENTURES, UI_RECETTES, UI_CARTES, UI_DUO, UI_PLUS, UI_COMPETENCES, UI_COLLECTIONS, UI_NB };
+/* les mêmes en icônes cosy : contenu/icones/ui-<nom>.png (icones.h) */
+static const char *UI_NOMS[UI_NB] = {"equipe", "sac", "pedia", "carnet", "carte", "monture", "joueurs", "sauver", "options", "fermer", "decorer", "album",
+    "succes", "visiter", "cadeau", "rentrer", "attaque", "fuite", "piece", "soleil", "lune", "quete", "coeur", "retour",
+    "badges", "minijeu", "etabli", "printemps", "ete", "automne", "hiver", "coupe",
+    "apparence", "aventures", "recettes", "cartes", "duo", "plus", "competences", "collections"};
 static Tex2 uiTex; static int uiTexLu;
+static void uiNom(const char *nom, float cx, float cy, float size) { uiIco(nom, X2 + cx * K2, Y2 + cy * K2, size * K2, GA); }
+static void objIco(const char *id, float cx, float cy, float size, float alpha) { iconeObjet(id, X2 + cx * K2, Y2 + cy * K2, size * K2, alpha * GA); }
 static void drawUI(int idx, float cx, float cy, float size) {
+    if (idx < 0 || idx >= UI_NB) return;
+    if ((!THEME.pixel || idx > UI_COUPE) && uiIco(UI_NOMS[idx], X2 + cx * K2, Y2 + cy * K2, size * K2, GA)) return;
     if (!uiTexLu) { uiTexLu = 1; uiTex = loadTex("duel/icones-ui-pxl.png", NULL, NULL); texNette(uiTex); }
-    if (!uiTex.tex || idx < 0) return;
+    if (!uiTex.tex || idx > UI_COUPE) return;
     texDessiner(uiTex, idx * 96, 0, 96, 96, cx - size / 2, cy - size / 2, size, size, 1, HEX(0xffffff));
 }
 
@@ -279,6 +290,36 @@ static void habOmbre(float x, float y, float w, float h, float dy, float a) {
     fillRRect(x + 3, y + dy, w, h, 6, RGBA(30, 20, 40, a));
 }
 
+/* le style cosy : un point de couture tout autour, juste à l'intérieur d'un panneau */
+static void couture(float x, float y, float w, float h, float r, Col c) {
+    float xs[32], ys[32], reste = 0; int n = rrPts(x, y, w, h, r, xs, ys), plein = 1;
+    for (int i = 0; i < n; i++) {
+        int j = (i + 1) % n; float dx = xs[j] - xs[i], dy = ys[j] - ys[i], l = sqrtf(dx * dx + dy * dy), a = 0; if (l < .01f) continue;
+        while (a < l) { float pas = (plein ? 11 : 8) - reste, b = fminf(l, a + pas);
+            if (plein) line(xs[i] + dx * a / l, ys[i] + dy * a / l, xs[i] + dx * b / l, ys[i] + dy * b / l, 2, c);
+            if (a + pas <= l) { plein = !plein; reste = 0; } else reste += l - a;
+            a += pas; }
+    }
+}
+/* une empreinte de patte (le fond des pages) */
+static void patte(float x, float y, float r, float a, Col c) {
+    float ca = cosf(a), sa = sinf(a); static const float D[4][2] = {{-.95f, -.55f}, {-.35f, -1.15f}, {.35f, -1.15f}, {.95f, -.55f}};
+    fillCircle(x, y + r * .15f, r * .62f, c);
+    for (int i = 0; i < 4; i++) fillCircle(x + (D[i][0] * ca - D[i][1] * sa) * r, y + (D[i][0] * sa + D[i][1] * ca) * r, r * .27f, c);
+}
+/* le fond d'une page : du papier crème semé d'empreintes, et le store d'une petite boutique en haut (de la couleur de la page) */
+static void fondPage(Col c) {
+    if (habOk()) { fillRect(0, 0, W, DH, WITHA(CLAIR, 0.96f)); return; }
+    fillRect(-X2 / K2, -Y2 / K2, ECR_L / K2, ECR_H / K2, CLAIR);
+    Col p = WITHA(SHADE(c, -0.12f), 0.13f);
+    for (int j = 0; j < 6; j++) for (int i = 0; i * 150 < W + 60; i++) patte(40 + i * 150 + (j & 1) * 75, 120 + j * 118, 17, ((i * 7 + j * 5) % 9 - 4) * .14f, p);
+    int n = (int)(W / 64) + 1; float l = W / (float)n, h = 16 - Y2 / K2, y0 = Y2 / K2;
+    for (int i = 0; i < n; i++) fillCircle(i * l + l / 2, h + y0 + 5, l / 2 + 1, RGBA(70, 36, 18, 0.1f));
+    for (int i = 0; i < n; i++) { Col k = i & 1 ? CREAM : c;
+        fillRect(i * l, -y0, l + .5f, h + 2 * y0, k); fillCircle(i * l + l / 2, h + y0, l / 2, k); }
+    fillRect(0, -y0, W, 5 + y0, RGBA(70, 36, 18, 0.10f));
+}
+
 static void panelCol(float x, float y, float w, float h, float r, Col c) {
     if (habOk()) { habOmbre(x, y, w, h, 6, 0.18f); habDessin(HAB_PANNEAU, x, y, w, h, c, INK, 1); return; }
     r = COIN(r);
@@ -286,6 +327,7 @@ static void panelCol(float x, float y, float w, float h, float r, Col c) {
     fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, INK);
     gradRRect(x, y, w, h, r, SHADE(c, 0.45f), SHADE(c, -0.04f));
     if (h > 24) fillRRect(x + r * 0.7f + 4, y + 4, w - r * 1.4f - 8, 3, 1.5f, RGBA(255, 255, 255, 0.7f));     /* le reflet du haut */
+    if (h > 110 && w > 150) couture(x + 9, y + 9, w - 18, h - 18, fmaxf(4, r - 9), WITHA(SHADE(DOUX, 0.25f), 0.55f));
 }
 static void panel(float x, float y, float w, float h, float r) { panelCol(x, y, w, h, r, CREAM); }
 /* le texte d'un bouton, un peu en relief */
@@ -310,7 +352,7 @@ static int buttonIco(const char *label, int ico, float x, float y, float w, floa
         habDessin(HAB_BOUTON, x, y, w, h, focus ? SHADE(c, 0.12f) : c, focus ? SHADE(FOCUS, -0.45f) : INK, 1);
         lip = fminf(HAB_PX, (fminf(w, h) + 2) / 12.f) * 3;
     } else {
-        if (THEME.ombres) fillRRect(x + 2, y + 6 + lev * 0.5f, w, h, r, RGBA(40, 20, 50, focus ? 0.16f : 0.2f));
+        if (THEME.ombres) fillRRect(x + 2, y + 6 + lev * 0.5f, w, h, r, RGBA(70, 36, 18, focus ? 0.16f : 0.2f));
         y -= lev;
         if (focus) fillRRect(x - 7 - pul * 2, y - 7 - pul * 2, w + 14 + pul * 4, h + 14 + pul * 4, r + 7, WITHA(FOCUS, 0.35f + 0.2f * pul));
         fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, focus ? SHADE(FOCUS, -0.35f) : INK);
@@ -325,8 +367,8 @@ static int buttonIco(const char *label, int ico, float x, float y, float w, floa
         float ir = fh * 0.4f, ix = x + 10 + ir;
         if (habOk()) { fillRect(roundf(ix - ir), roundf(cy - ir + 3), roundf(ir * 2), roundf(ir * 2 - 6), RGBA(255, 255, 255, 0.55f));
                        fillRect(roundf(ix - ir + 3), roundf(cy - ir), roundf(ir * 2 - 6), roundf(ir * 2), RGBA(255, 255, 255, 0.55f)); }
-        else fillCircle(ix, cy, ir, RGBA(255, 255, 255, 0.7f));
-        drawUI(ico, ix, cy, ir * 2.1f);
+        else if (THEME.pixel) fillCircle(ix, cy, ir, RGBA(255, 255, 255, 0.7f));
+        drawUI(ico, ix, cy, ir * (THEME.pixel ? 2.1f : 2.5f));
         texteRelief(label, ix + ir + 14, cy, ts, 0);
         if (focus) { float b = pul * 4; tri(x + w - 26 + b, cy - 9, INK, x + w - 26 + b, cy + 9, INK, x + w - 14 + b, cy, INK); }
     } else texteRelief(label, x + w / 2, cy, ts, 1);
@@ -349,9 +391,9 @@ static void carteListe(float x, float y, float w, float h, float r, int f, Col c
         return;
     }
     r = COIN(r);
-    if (THEME.ombres) fillRRect(x + 1, y + 4, w, h, r + 2, RGBA(40, 20, 50, 0.12f));
+    if (THEME.ombres) fillRRect(x + 1, y + 4, w, h, r + 2, RGBA(70, 36, 18, 0.12f));
     if (f) fillRRect(x - 6, y - 6, w + 12, h + 12, r + 6, WITHA(FOCUS, 0.3f + 0.15f * sinf(gTime * 6)));
-    fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, f ? SHADE(FOCUS, -0.35f) : INK);
+    fillRRect(x - 2.5f, y - 2.5f, w + 5, h + 5, r + 2.5f, f ? SHADE(FOCUS, -0.2f) : SHADE(DOUX, 0.25f));
     Col c2 = f ? SHADE(c, 0.25f) : c;
     gradRRect(x, y, w, h, r, SHADE(c2, 0.55f), c2);
     if (h > 30) fillRRect(x + r * 0.6f + 2, y + 3, w - r * 1.2f - 4, 2.5f, 1.2f, RGBA(255, 255, 255, 0.75f));
@@ -544,7 +586,7 @@ static int codeUpdate(void) {
     return 0;
 }
 static void codeDraw(const char *titre, const char *sous) {
-    fillRect(0, 0, W, DH, RGBA(40, 20, 50, 0.45f));
+    fillRect(0, 0, W, DH, RGBA(70, 36, 18, 0.45f));
     panel(W / 2.f - 240, 60, 480, DH - 130, 26);
     text(titre, W / 2.f, 110, 32, INK, 1, 0, INK);
     if (sous) text(sous, W / 2.f, 148, 21, DOUX, 1, 0, INK);
@@ -596,7 +638,7 @@ static int saisieUpdate(void) {
     return 0;
 }
 static void saisieDraw(void) {
-    fillRect(0, 0, W, DH, RGBA(40, 20, 50, 0.45f));
+    fillRect(0, 0, W, DH, RGBA(70, 36, 18, 0.45f));
     panel(W / 2.f - 320, 140, 640, 280, 26);
     text(SAI.titre, W / 2.f, 196, 30, INK, 1, 0, INK);
     panelCol(W / 2.f - 270, 232, 540, 68, 16, HEX(0xffffff));

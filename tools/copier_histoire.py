@@ -61,8 +61,7 @@ def main():
             ids = {x.get('id') for x in d['recettes']}
             d['recettes'] += [x for x in json.load(open(os.path.join(RACINE, 'contenu', n), encoding='utf-8'))['recettes'] if x.get('seul3d') and x.get('id') not in ids]
         ecrire(n, d)
-    # le thème de l'interface (couleurs, coins, ombres, pixel art) : les menus et les écrans 2D comme Animone 2D (ecran2d.h)
-    ecrire('theme.json', lire('theme.json'))
+    # (theme.json n'est plus copié : la version 3D a son propre thème cosy, réglé dans l'atelier → Thème des menus ; steve, 2026-12-23)
     # les images du Duel d'Animones (planche des cartes, tapis, reflets, symboles, sachets, icônes d'interface) : contenu/duel/
     import shutil
     os.makedirs(os.path.join(RACINE, 'contenu', 'duel'), exist_ok=True)

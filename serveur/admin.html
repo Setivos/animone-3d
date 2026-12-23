@@ -93,6 +93,7 @@ main.large { max-width:1400px; }
   <button data-p="studio">Studio IA</button>
   <button data-p="temps">Temps et météo</button>
   <button data-p="lumieres">Ombres et lumières</button>
+  <button data-p="icones">Icônes</button>
   <button data-p="consoles">Consoles</button>
   <button data-p="journal">Journal</button>
   <button data-p="reglages">Réglages</button>
@@ -523,6 +524,7 @@ main.large { max-width:1400px; }
   </section>
 
   <section id="p-lumieres" class="cache"></section>   <!-- lumieres3d.js -->
+  <section id="p-icones" class="cache"></section>   <!-- page_icones3d.js -->
 
   <section id="p-consoles" class="cache">
     <div class="carte">
@@ -610,7 +612,8 @@ function page(p) {
   if (p == 'contenu') chargerFichiers();
   if (p == 'publier') { publicationCharger(); $('pub-bandeau').classList.add('cache'); }
   if (p == 'temps') tempsCharger().catch(e => toast(e.message));
-  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures' || p == 'studio' || p == 'lumieres');
+  document.querySelector('main').classList.toggle('large', p == 'modeles' || p == 'meubles' || p == 'persos' || p == 'textures' || p == 'studio' || p == 'lumieres' || p == 'icones');
+  if (p == 'icones') charger3D().then(() => iconesCharger()).catch(e => toast(e.message));
   if (p == 'lumieres') charger3D().then(() => lumieresCharger()).catch(e => toast(e.message));
   if (p == 'studio') charger3D().then(() => studioCharger()).catch(e => toast(e.message));
   if (p == 'modeles') pret = charger3D().then(() => modelesCharger()).catch(e => toast(e.message));
@@ -624,7 +627,7 @@ function page(p) {
 }
 
 // pages plus rapides (proposition 7) : les éditeurs 3D (≈ 250 Ko) ne se chargent qu'à la première page qui en a besoin
-const SCRIPTS_3D = ['formes3d', 'modeles3d', 'meubles3d', 'personnages3d', 'textures3d', 'peindre3d', 'studio3d_idees', 'studio3d', 'lumieres3d'];
+const SCRIPTS_3D = ['formes3d', 'modeles3d', 'meubles3d', 'personnages3d', 'textures3d', 'peindre3d', 'studio3d_idees', 'studio3d', 'lumieres3d', 'icones3d', 'page_icones3d'];
 let charge3D = null;
 function charger3D() {
   return charge3D = charge3D || SCRIPTS_3D.reduce((av, n) => av.then(() => new Promise((ok, ko) => {

@@ -58,13 +58,13 @@ static void commandesPageDessiner(float lx, float ly, float lw, float lh, float 
         snprintf(b, sizeof b, "%d x %s", P.cmd[i].n, nomObjet(jstr(m, "objet", ""))); ligneListe(i, i == MN.sel, b, P.cmd[i].fait ? "livrée" : cmdPrete(i) ? "prête !" : ""); }
     cJSON *m = MN.sel < P.ncmd ? cmdModele(P.cmd[MN.sel].id) : NULL;
     if (m) { int s = MN.sel; const char *o = jstr(m, "objet", ""); int a = sacCompte(o); float y = ly;
-        texte(jstr(m, "qui", "Un habitant"), dx, y, 28 * ECH, C4(0x2f4030, 1)); y += 46 * ECH;
-        texteBloc(jstr(m, "texte", ""), dx, y, dw, 21 * ECH, C4(0x6c7f5f, 1)); y += 100 * ECH;
-        snprintf(b, sizeof b, "%s : %d / %d", nomObjet(o), P.cmd[s].fait ? P.cmd[s].n : a, P.cmd[s].n); texte(b, dx, y, 23 * ECH, C4(P.cmd[s].fait || a >= P.cmd[s].n ? 0x3d9a5a : 0xd9534f, 1)); y += 44 * ECH;
-        texte("Récompense :", dx, y, 21 * ECH, C4(0x8a5a2b, 1)); y += 32 * ECH;
-        snprintf(b, sizeof b, "%d pièces", P.cmd[s].prix); texte(b, dx + 16 * ECH, y, 21 * ECH, C4(0x2f4030, 1)); y += 30 * ECH;
+        char nom[80]; snprintf(b, sizeof b, "Pour %s", jstr(m, "qui", "un habitant")); snprintf(nom, sizeof nom, "%d x %s", P.cmd[s].n, nomObjet(o));
+        y = pageObjet(o, nom, b, jstr(m, "texte", ""));
+        if (P.cmd[s].fait) y = pageLigneIco("ui:coeur", "Livrée, merci !", y + 10 * ECH, 0x3d9a5a);
+        else { snprintf(b, sizeof b, "Tu en as %d sur %d", a, P.cmd[s].n); y = pageLigneIco("ui:sac", b, y + 10 * ECH, a >= P.cmd[s].n ? 0x3d9a5a : 0xd9534f); }
+        snprintf(b, sizeof b, "%d pièces", P.cmd[s].prix); y = pageLigneIco("ui:piece", b, y + 6 * ECH, 0x5b3a29);
         int k = P.cmd[s].plan[0] ? recetteIdx(P.cmd[s].plan) : -1;
-        if (k >= 0) { snprintf(b, sizeof b, "%s : %s", REC[k].lieu ? "Plan" : "Recette", recetteNom(&REC[k])); texteBloc(b, dx + 16 * ECH, y, dw - 16 * ECH, 21 * ECH, C4(0xb0508a, 1)); } }
+        if (k >= 0) { snprintf(b, sizeof b, "%s : %s", REC[k].lieu ? "Plan" : "Recette", recetteNom(&REC[k])); pageLigneIco(recetteIco(&REC[k]), b, y, 0xb0508a); } }
     aide("A : livrer    B : retour");
 }
 

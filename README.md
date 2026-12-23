@@ -61,7 +61,7 @@ viennent de son contenu, passés en 3D.
 - **Menu** (le même qu'Animone 2D, `source/menus2d.h`) : une barre de 5 gros boutons en bas (Équipe, Sac, Carte, Carnet, Plus) et un
   tiroir à onglets qu'ouvre « Plus » (Village : Aventures, Compétences, Décorer, Monter, Qui joue ? ; Collection : Animopédia, Badges,
   Collections, Cartes, Succès, Album photo ; Système : Sauvegarder, Options, Jouer à deux), avec la carte du joueur à gauche ; le **sac** a ses poches (Tout, Soins, Bulles, Divers, Jardin, Maison, Trésors ; L / R) ;
-  les pages ont le thème et l'habillage en pixel art d'Animone 2D (`contenu/theme.json`, `contenu/duel/habillage-ui.png`). L'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
+  les pages ont un habillage cosy et les icônes des objets (voir « Les icônes et les menus » ; `contenu/theme.json`, ou l'habillage en pixel art d'Animone 2D). L'**équipe** et la **fiche** de chaque Animone (stats, attaques, expérience, mettre en tête), le **sac** (soigner
   avec une baie, relever un Animone K.O.), l'**Animodex** (les 461, vus et attrapés), le **carnet** (quêtes en cours, badges,
   pièces), les **options** (images par seconde, vitesse du texte, rencontres dans les herbes, caméra inversée, gardées dans
   `options.json`), le **voyage rapide** vers n'importe quelle carte (pour tester), sauvegarder. Sauvegarde automatique en
@@ -116,6 +116,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/histoire.h` | Drapeaux, répliques des habitants, dresseurs, quêtes et carnet, badges, barrières, gardiens, coffres, arbustes |
 | `source/menus.h` | Les menus : équipe, fiche, sac, Animodex, options, voyage rapide, boutiques |
 | `source/menus2d.h` | Le dessin des menus comme Animone 2D : barre, tiroir « Plus », pages, équipe, fiche, Animopédia, badges, carnet |
+| `source/icones.h` | Les icônes des objets et des menus, les objets qu'on vient de recevoir |
 | `source/autotest.h` | Le scénario de test qui joue tout seul (`ANIMONE3D_TEST=base`) |
 | `contenu/` | `jeu.json`, `types.json`, `attaques.json`, `animones/*.json` (données + formes simples), `animones3d/*.glb` (modèles 3D), `animones2d/*.png` (images du repli 2D), `squelettes3d/*.glb` (os et animations par famille), `cartes/*.json`, `police/` |
 | `tools/convertir_cartes.py` | Convertit des cartes d'Animone (`.tmj`) en cartes 3D |
@@ -504,7 +505,7 @@ Les écrans d'Animone 2D, recopiés tels quels (`source/duel.h`, `route.h`, `due
 - **Album** : les cartes manquantes en silhouette, la carte en 3D, une récompense à chaque palier.
 - **Défis du jour** et l'édition « Cocon » : 60 cartes de plus, avec de nouveaux objets, terrains, météos et pièges.
 - **Tout se règle** : atelier → **Duel d'Animones** (créer et changer les cartes) et atelier → **Cartes 3D, club et classé** (tout le reste, `contenu/duel3d.json`). Rien n'arrive aux
-  joueurs avant « Publier ». Essais : étape 101 du scénario (captures 100a à 100w), `tools/test_pc.sh enligne`, `python3 tools/test_duel_club.py`.
+  joueurs avant « Publier ». Essais : étape 102 du scénario (captures 100a à 100w), `tools/test_pc.sh enligne`, `python3 tools/test_duel_club.py`.
 
 ### Jouer ensemble (comme Animone 2D)
 
@@ -734,7 +735,7 @@ l'étape 63 du scénario vérifie qu'elles font les mêmes triangles (sauf les d
 - **Nouvelles maisons** (`"batiment": true`, proposées par l'outil Bâtiment de l'atelier) : `maison-colombages`, `maison-etage`
   (balcon), `chaumiere-ronde`, `maison-pilotis`, `maison-japonaise`, `maison-pierre` ; la `pagode` refaite à 3 toits.
 - Étape 82 du scénario : la carte d'essai `essai-decors` (faite par `essaiDecorsCarte` d'autotest.h), captures `82a` à `82f`.
-  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais).
+  `ANIMONE3D_ETAPE=<n>` saute directement à une étape (essais) ; `ANIMONE3D_JUSQUA=<n>` s'arrête après celle-là.
 
 ### Studio IA : des prompts pour d'autres IA (page d'admin du NAS, demande de steve)
 
@@ -977,3 +978,15 @@ téléphone) vibre aux coups forts et aux captures. **Options** : volume de la m
 Comme Animone 2D (`contenu/boutiques.json`) : la **Boutique des Exploits** à la Tour des défis, qui se paie en **Jetons d'Exploit**
 (gagnés aux missions du jour, au raid du week-end et aux gardiens de la tour), et le **marchand ambulant**, chaque jour dans un
 autre village avec quelques objets rares du jour.
+
+## Les icônes et les menus (demande de steve, 2026-12-23)
+
+Tous les menus ont un nouvel habillage cosy (papier crème, bord cousu, auvent, ruban), et chaque objet a son icône, partout où on le voit : sac, boutiques, cuisine, établi,
+commandes, maison, combat, récompenses. Le sac est une grille : les flèches vont d'un objet à l'autre, L / R changent de poche ; au doigt, on touche ou on balaie. Un objet reçu
+s'affiche un instant à l'écran. Un meuble montre son modèle 3D.
+
+- Changer une icône : page d'admin ou atelier → **Icônes** (forme, couleurs, petit signe, visage, ou une image PNG à soi), puis « Publier ». « Dessiner celles qui manquent » s'occupe des objets nouveaux ;
+  « Vérifier » dit lesquels n'en ont pas.
+- Les couleurs des menus : atelier → **Thème** ; « Style : pixel » remet l'habillage pixel art d'Animone 2D.
+- Fichiers : `contenu/icones/<objet>.png`, `contenu/icones3d.json`. Après avoir ajouté des objets : `node tools/icones_objets.js`.
+- Regarder toutes les pages : `ANIMONE3D_MENUS=<dossier> build-pc/animone3d` (`ANIMONE3D_VOIR="sac;boutique"` : seulement celles-là ; `ANIMONE3D_DOIGT=1` : comme sur un téléphone).

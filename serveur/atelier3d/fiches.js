@@ -417,6 +417,13 @@ const EFFETS_TENUS = {attaque: 'attaque plus forte (× bonus)', defense: 'défen
   type: 'attaques de son type plus fortes (amulette)', critique: 'coups critiques deux fois plus souvent', restes: 'récupère des PV chaque tour (part : bonus)',
   baie: 'mange sa baie à moitié des PV (part rendue : bonus), une fois', remede: 'guérit son état une fois', ceinture: 'tient bon avec 1 PV en pleine forme, une fois',
   xp: 'gagne plus d\'expérience (× bonus)', amitie: 'devient ami plus vite'};
+/* l'icône d'un nouvel objet (icones3d.js ; la page Icônes la changera) */
+async function iconeNouvelle(o) {
+  const l = await api('atelier/lire', {chemin: 'icones3d.json'}), J = l.donnees; if ((J.objets || {})[o.id]) return;
+  const r = icDeviner(o), png = await icPNG(r), octets = Uint8Array.from(atob(png.split(',')[1]), c => c.charCodeAt(0));
+  const q = await fetch('/api/admin/envoyer?chemin=' + encodeURIComponent('icones/' + o.id + '.png'), {method: 'POST', credentials: 'same-origin', body: octets}); if (!q.ok) return;
+  (J.objets = J.objets || {})[o.id] = r; await api('atelier/ecrire', {chemin: 'icones3d.json', donnees: J, version: l.version});
+}
 page('objets', ['objets.json'], async () => {
   const SI = {capture: '🫧', soin: '🍒', rappel: '✨', bonbon: '🍬', repousse: '🌫', fuite: '🚪', evolution: '💎', cle: '🗝', friandise: '🍪', graine: '🌱', plat: '🍲', meuble: '🪑',
     ingredient: '🧺', collection: '🦋', tenu: '🎗', parchemin: '📜'};
@@ -424,10 +431,10 @@ page('objets', ['objets.json'], async () => {
     nouveauTexte: 'Nouvel objet',
     elements: () => D.objets,
     cherche: o => (SORTES[o.type] || SORTES.soin)[0],
-    item: o => `<span class="ico-obj"${o.couleur ? ` style="background:${esc(o.couleur)}"` : ''}>${SI[o.type] || '📦'}</span>
+    item: o => `<span class="ico-obj"${o.couleur && o.type === 'meuble' ? ` style="background:${esc(o.couleur)}"` : ''}>${o.type === 'meuble' ? SI.meuble : `<img src="/icones/${encodeURIComponent(o.id)}.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain" onerror="this.replaceWith('${SI[o.type] || '📦'}')">`}</span>
       <div><div>${esc(o.nom)}</div><div class="n">${esc((SORTES[o.type] || SORTES.soin)[0])} · ${o.prix ? o.prix + ' pièces' : 'pas en boutique'}</div></div>`,
     nouveau: () => ({id: '', nom: '', type: 'soin', pv: 30, prix: 100, description: ''}),
-    fiche: sel => `${champ('Nom affiché', sel.nom || '', 'f_nom')}
+    fiche: sel => `${sel.id ? `<p class="aide"><img src="/icones/${encodeURIComponent(sel.id)}.png" alt="" style="width:72px;height:72px;vertical-align:middle" onerror="this.remove()"> Son icône dans le sac et les boutiques : <a href="#nas-icones">Icônes</a>.</p>` : ''}${champ('Nom affiché', sel.nom || '', 'f_nom')}
         ${champ('Identifiant (minuscules, sans accent)', sel.id || '', 'f_id', 'text', sel.id ? 'readonly' : '')}
         <div class="rang">
           <div><label>Sorte d'objet</label><select id="f_type">${Object.entries(SORTES).map(([k, [n]]) => `<option value="${k}"${(sel.type || 'soin') === k ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
@@ -479,6 +486,7 @@ page('objets', ['objets.json'], async () => {
       if (t === 'tenu') { o.effet = val('f_teffet'); o.bonus = num('f_tbonus', 1.2); o.type_bonus = val('f_ttype'); }
       if (t === 'parchemin') o.attaque = val('f_patt');
       const r = await appel('objet', {objet: o});
+      if (!r.erreur && !sel.id && t !== 'meuble') await iconeNouvelle(o).catch(() => {});        // un nouvel objet : son icône devinée d'après son nom
       return r.erreur ? r : {id: o.id};
     },
     supprimer: sel => appel('supprimer', {quoi: 'objet', id: sel.id}),

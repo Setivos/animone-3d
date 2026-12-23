@@ -31,7 +31,11 @@ static void texteInit(void) {
 }
 
 typedef struct { float r, g, b, a; } Coul;
-static Coul C4(unsigned hex, float a) { Coul c = {((hex >> 16) & 255) / 255.f, ((hex >> 8) & 255) / 255.f, (hex & 255) / 255.f, a}; return c; }
+/* les textes des pages suivent le thème de l'interface (theme.json, themeCharger d'ecran2d.h) : l'encre et sa version douce */
+static unsigned UI_ENCRE = 0x5b3a29, UI_DOUCE = 0x8a6a52;
+static Coul C4(unsigned hex, float a) {
+    if (hex == 0x2f4030 || hex == 0x2b2236) hex = UI_ENCRE; else if (hex == 0x6c7f5f || hex == 0x6d6077) hex = UI_DOUCE;
+    Coul c = {((hex >> 16) & 255) / 255.f, ((hex >> 8) & 255) / 255.f, (hex & 255) / 255.f, a}; return c; }
 static void lotPoint(float x, float y, float u, float v, Coul c) {
     if (LOT_N + 1 > LOT_CAP) { LOT_CAP = LOT_CAP ? LOT_CAP * 2 : 4096; LOT = (float *)realloc(LOT, sizeof(float) * 8 * LOT_CAP); }
     float *d = LOT + LOT_N * 8; LOT_N++;
@@ -62,7 +66,21 @@ static void panneau(float x, float y, float w, float h) {
     float r = 14 * ECH;
     rectR(x, y + 4 * ECH, w, h, r, C4(0x000000, 0.25f));
     rectR(x, y, w, h, r, C4(0xb98448, 1));
-    rectR(x + 3 * ECH, y + 3 * ECH, w - 6 * ECH, h - 6 * ECH, r - 3 * ECH, C4(0xfffaf0, 0.97f));
+    rectR(x + 3 * ECH, y + 3 * ECH, w - 6 * ECH, h - 6 * ECH, r - 3 * ECH, C4(0xfffaf0, 0.98f));
+    if (h > 80 * ECH) {                              /* un point de couture, comme les menus (ecran2d.h) */
+        float m = 9 * ECH, p = 19 * ECH, l = 11 * ECH, e = 1.6f * ECH; Coul k = C4(0xe3cba6, 1);
+        for (float a = x + r + 4 * ECH; a + l < x + w - r; a += p) { rect(a, y + m, l, e, k); rect(a, y + h - m - e, l, e, k); }
+        for (float a = y + r + 4 * ECH; a + l < y + h - r; a += p) { rect(x + m, a, e, l, k); rect(x + w - m - e, a, e, l, k); }
+    }
+}
+
+/* un bouton des écrans du monde et du combat : bombé, bord brun ; choisi : bord orange et halo */
+static void boutonR(float x, float y, float w, float h, float r, unsigned fond, int sel) {
+    float b = 2.5f * ECH;
+    if (sel) rectR(x - 3 * b, y - 3 * b, w + 6 * b, h + 6 * b, r + 3 * b, C4(0xf2845c, .4f));
+    rectR(x - b, y - b, w + 2 * b, h + 2 * b + 4 * ECH, r + b, sel ? C4(0xc4583a, 1) : C4(UI_ENCRE, 1));
+    rectR(x, y + 3 * ECH, w, h, r, C4(0x000000, .2f)); rectR(x, y, w, h, r, C4(fond, 1));
+    rectR(x + r * .6f, y + 4 * ECH, w - r * 1.2f, h * .34f, h * .17f, C4(0xffffff, .28f));
 }
 
 /* UTF-8 → un caractère */

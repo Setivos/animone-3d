@@ -245,6 +245,14 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Sac : poches `SAC_CATS` (`sacCat`, `sacCatDe`, `sacOngletsMaj` ; MN.sel reste la ligne du sac), capture `32b-sac-soins`.
   `ecran2d.h` a le thème (`theme.json`) et l'habillage pixel art (`duel/habillage-ui.png`) d'Animone 2D, copiés par `copier_histoire.py`.
   PG_VIE n'est plus une page : `menuDepuisVie` renvoie au menu ; Saison et Titres : L/R depuis Succès ; NG+ dans les options.
+- Icônes et menus cosy (steve, 2026-12-23 : « refonte des menus et des icônes, voir l'icône des objets dans les sacs et les menus ») : `contenu/icones/<id>.png` (128², un par objet ; `ui-<nom>` : menus,
+  `type-<type>` : le repli), recettes `contenu/icones3d.json` (forme, couleurs, petit signe, visage), dessinées en SVG par `serveur/icones3d.js` (`IC_FORMES`, `IC_NOMS`, `icDeviner`). **Après avoir ajouté des objets :
+  `node tools/icones_objets.js`** (ne dessine que ce qui manque ; `tout` refait, `planche <png>` pour regarder ; un dessin choisi à la main va dans `OBJETS` de ce script). Un meuble n'a pas d'image : son modèle 3D (`meubleIconeRendre`, maison.h).
+  Jeu : `source/icones.h` (après jeu.h) : `iconeObjet(id, …)` (écran), `objIco` / `uiNom` (toile d'ecran2d.h) ; une page nouvelle : `ligneIco(id)` (« ui:<nom> » : icône de menu) ou `ligneEsp(esp)` juste avant `ligneListe` (sinon l'objet
+  est cherché dans le texte de la ligne), `pageObjet` / `pageBesoins` / `pageLigneIco` dans le panneau, sa couleur dans `pageCoul`. `sacAjouter` montre l'objet reçu (`objetRecu`, `RECUS_OFF` pour se taire).
+  Sac = grille `SAC_COLS` x `SAC_RANGS` (les flèches bougent dans la grille, L / R changent de poche, `sacHaut` = le premier **rang**). Thème : `"style"` cosy (défaut) ou pixel (l'habillage d'Animone 2D) dans theme.json, qui est
+  maintenant propre à la 3D. Admin et atelier → Icônes : `serveur/page_icones3d.js`. Étape 101 (captures 101a, 101b), au doigt 107 à 109. Regarder toutes les pages : `ANIMONE3D_MENUS=<dossier>`
+  (`ANIMONE3D_VOIR="sac;boutique"`, `ANIMONE3D_DOIGT=1` ; une page nouvelle s'ajoute dans `menusEcrire`, ecrans.h). Scénario en morceaux : `ANIMONE3D_ETAPE=<n> ANIMONE3D_JUSQUA=<n>`.
 - Petits objets sur les meubles (steve, 2026-12-21) : `"petit": true` et `"dessus"` (plateau : haut, centre, place, places) dans
   meubles3d.json ; maison.h : `meublePetit`, `meubleDessus`, `petitRepere`, `meublesDessinerListe`, `decorAction` (DA_DESSUS, DA_PLEIN…),
   main vide `DEC.vide`. Objets propres à la 3D : `"seul3d": true` (objets.json ; `copier_histoire.py` les garde, `convertir_cartes.py`
@@ -357,7 +365,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   choix d'une carte), `source/duel_club.h` (classé et coupe `CL`, bourse `BO`, club). `DU.special` : 1 club, 2 classé, 3 coupe ; `dIAType` = le type d'un deck tiré. Hasard : `varAlea`, jamais `rand()`. Édition « cocon » (`"seul3d"`) :
   `tools/cartes3d_duel.py`. Un nouvel effet de carte s'ajoute dans `CE_*` et sa table de noms (duel.h), l'ordinateur (valeur d'un coup), `DUEL_EFFETS` de fiches.py **et** de fiches_duel.js. `MAXCD` = 900 (aussi dans ces deux fichiers).
   NAS : `_api_classe_*` / `_api_bourse_*` (`donnees/duel-classe.json`, `duel-bourse.json`), réglages lus dans le contenu **publié** (`_dc_reglages`). Un corps de `netCall` ne doit pas avoir de clé « id » à lui : c'est celle de la partie.
-  Une rencontre « classe » n'est pas envoyée par la présence (c'est la recherche qui la lance). Étape 101 (captures 100a à 100w), `enligne` (86, 87), `tools/test_duel_club.py`.
+  Une rencontre « classe » n'est pas envoyée par la présence (c'est la recherche qui la lance). Étape 102 (captures 100a à 100w), `enligne` (86, 87), `tools/test_duel_club.py`.
 - Salle d'arcade (steve, 2026-12-23 ; style cosy et chibi) : réglages `contenu/arcade3d.json` (atelier → Salle d'arcade, `ARCADE_CHAMPS` de `serveur/atelier3d/arcade.js` : un nouveau réglage s'y décrit) ; `minijeux.json` reste la copie
   d'Animone 2D, `minijeuxCharger` (minijeux.h) réunit les deux (ordre et « cache » d'arcade3d.json). `source/arcade.h` (après minijeux.h) : menu de choix du jeu ouvert par toute borne (`arcadeMenuMaj`), médailles (« paliers »), tickets (`arcadeTickets` →
   `jeux3dTickets`), et cinq jeux (`AR_ID` : briques, labyrinthe, etoiles, gelees, pince ; état `AR`) ; un nouveau jeu s'ajoute dans `AR_ID` et les trois `switch` d'`arcadeDebut` / `Maj` / `Dessiner`. Affiches, bornes, néons et salles 13 x 10 :

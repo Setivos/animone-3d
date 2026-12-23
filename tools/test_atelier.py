@@ -53,7 +53,7 @@ def main():
         h = api('atelier/historiques')
         verif([x['chemin'] for x in h['versions']] == ['theme.json'] and any('theme.json' in j['m'] for j in h['journal']), 'Historique des fichiers et journal')
         r = api('atelier/restaurer', {'chemin': 'theme.json', 'id': h['versions'][0]['id']})
-        verif(api('atelier/lire', {'chemin': 'theme.json'})['donnees'].get('coins') == 0.4 and r.get('ok'), 'Remettre une version')
+        verif(api('atelier/lire', {'chemin': 'theme.json'})['donnees'].get('coins') == 1.0 and r.get('ok'), 'Remettre une version')
         # une pièce détaillée (formes tournées, « tour ») enregistrée sans rien changer garde ses formes ; les modèles tout prêts restent
         p = api('apparence_piece', {'id': 'corps-articule'}); api('apparence_ecrire', dict(p, version=None))
         q = api('apparence_piece', {'id': 'corps-articule'})
@@ -83,6 +83,17 @@ def main():
         l = api('atelier/lire', {'chemin': 'eclairage.json'}); l['donnees']['decors']['lampadaire']['rayon'] = 7
         r = api('atelier/ecrire', {'chemin': 'eclairage.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(r.get('ok') and api('atelier/lire', {'chemin': 'eclairage.json'})['donnees']['decors']['lampadaire']['rayon'] == 7, 'Ombres et lumières : enregistrer')
+        # les icônes (serveur/page_icones3d.js) : la recette s'écrit, l'image s'envoie ; le contenu du dépôt n'a pas d'objet sans icône
+        ic = api('atelier/lire', {'chemin': 'icones3d.json'}); J = ic['donnees']; objets = api('atelier/lire', {'chemin': 'objets.json'})['donnees']['objets']
+        sans = [o['id'] for o in objets if o.get('type') != 'meuble' and not os.path.exists(os.path.join(DEPOT, 'contenu', 'icones', o['id'] + '.png'))]
+        verif(not sans, 'Icônes : chaque objet a la sienne' + (' (sans icône : %s ; lancer node tools/icones_objets.js)' % ', '.join(sans[:8]) if sans else ''))
+        verif(all(os.path.exists(os.path.join(DEPOT, 'contenu', 'icones', g + k + '.png')) for g, c in (('ui-', 'menus'), ('type-', 'types')) for k in J[c]), 'Icônes : menus et types dessinés')
+        J['objets']['baie-douce'] = {'forme': 'pomme', 'c1': '#ff0000'}; api('atelier/ecrire', {'chemin': 'icones3d.json', 'donnees': J, 'version': ic['version']})
+        png = open(os.path.join(DEPOT, 'contenu', 'icones', 'nectar.png'), 'rb').read()
+        op.open(urllib.request.Request(base + '/api/admin/envoyer?chemin=icones/baie-douce.png', data=png, method='POST'), timeout=30).read()
+        verif(op.open(base + '/icones/baie-douce.png', timeout=30).read() == png and api('atelier/lire', {'chemin': 'icones3d.json'})['donnees']['objets']['baie-douce']['forme'] == 'pomme', 'Icônes : enregistrer une icône')
+        verif(urllib.request.urlopen(base + '/icones/baie-douce.png', timeout=30).read() != png, 'Icônes : les joueurs ne la reçoivent pas avant « Publier »')
+        verif(any('sans icône' in x['texte'] for x in api('atelier/verifier')['soucis']) == bool(sans), 'Vérifier : les objets sans icône')
         # bâtiments et meubles animés (steve, 2026-12-22) : enregistrer sans rien changer garde les mouvements, l'enseigne, les bords de toit ; une Release redessine ce que personne n'a changé
         for quoi, cle, nom in (('decor', 'nom', 'moulin'), ('decor', 'nom', 'boutique'), ('meuble', 'sorte', 'horloge'), ('meuble', 'sorte', 'coffre-carte')):
             a = api(quoi, {cle: nom}); api(quoi + '_ecrire', dict(a, objets=[], tourner=False)); b = api(quoi, {cle: nom})
@@ -123,7 +134,7 @@ def main():
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
-        for f in ('studio3d.js', 'studio3d_idees.js', 'lumieres3d.js'):
+        for f in ('studio3d.js', 'studio3d_idees.js', 'lumieres3d.js', 'icones3d.js', 'page_icones3d.js'):
             verif(op.open(base + '/admin/' + f).status == 200, 'page servie : ' + f)
         if shutil.which('node'):
             rep, idee = os.path.join(tmp, 'studio.json'), os.path.join(tmp, 'idee.json')
