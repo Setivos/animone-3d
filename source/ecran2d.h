@@ -215,12 +215,12 @@ static void drawEsp(int e, float cx, float by, float size, int flip, float alpha
 enum { UI_EQUIPE, UI_SAC, UI_PEDIA, UI_CARNET, UI_CARTE, UI_MONTURE, UI_JOUEURS, UI_SAUVER, UI_OPTIONS, UI_FERMER, UI_DECORER, UI_ALBUM,
        UI_SUCCES, UI_VISITER, UI_CADEAU, UI_RENTRER, UI_ATTAQUE, UI_FUITE, UI_PIECE, UI_SOLEIL, UI_LUNE, UI_QUETE, UI_COEUR, UI_RETOUR,
        UI_BADGES, UI_MINIJEU, UI_ETABLI, UI_PRINTEMPS, UI_ETE, UI_AUTOMNE, UI_HIVER, UI_COUPE,
-       UI_APPARENCE, UI_AVENTURES, UI_RECETTES, UI_CARTES, UI_DUO, UI_PLUS, UI_COMPETENCES, UI_COLLECTIONS, UI_NB };
+       UI_APPARENCE, UI_AVENTURES, UI_RECETTES, UI_CARTES, UI_DUO, UI_PLUS, UI_COMPETENCES, UI_COLLECTIONS, UI_EVENEMENT, UI_NB };
 /* les mêmes en icônes cosy : contenu/icones/ui-<nom>.png (icones.h) */
 static const char *UI_NOMS[UI_NB] = {"equipe", "sac", "pedia", "carnet", "carte", "monture", "joueurs", "sauver", "options", "fermer", "decorer", "album",
     "succes", "visiter", "cadeau", "rentrer", "attaque", "fuite", "piece", "soleil", "lune", "quete", "coeur", "retour",
     "badges", "minijeu", "etabli", "printemps", "ete", "automne", "hiver", "coupe",
-    "apparence", "aventures", "recettes", "cartes", "duo", "plus", "competences", "collections"};
+    "apparence", "aventures", "recettes", "cartes", "duo", "plus", "competences", "collections", "evenement"};
 static Tex2 uiTex; static int uiTexLu;
 static void uiNom(const char *nom, float cx, float cy, float size) { uiIco(nom, X2 + cx * K2, Y2 + cy * K2, size * K2, GA); }
 static void objIco(const char *id, float cx, float cy, float size, float alpha) { iconeObjet(id, X2 + cx * K2, Y2 + cy * K2, size * K2, alpha * GA); }

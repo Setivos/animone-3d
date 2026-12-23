@@ -537,12 +537,14 @@ static int arbusteCueillir(Habitant *h, char *id, size_t cap) {
     int n = lireDon(h->donne, id, cap); sacAjouter(id, n); return n;
 }
 static void fermeParler(Habitant *h); static void fermeDessinerObjet(Habitant *h, V3 p);      /* ferme.h */
+static int evtHabitant(Habitant *h);      /* evenements3d.h */
 static void histoireParler(Habitant *h) {
     histoireCharger(); gestesDebut(h);
     char b[220]; int i = (int)(h - C.pnj);
     M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL;
     if (cartesEstJoueur(h)) { duelDresseur(h); return; }      /* un joueur de cartes du Duel (cartes.h) */
     if (boutiquesParler(h)) return;                           /* Boutique des Exploits, marchand ambulant (boutiques.h) */
+    if (evtHabitant(h)) return;                               /* « Des bonbons ou un sort ! » : une fois par jour, pendant un événement */
     switch (h->sorte) {
     case HB_PANNEAU: if (h->terrain && villagePanneau(h)) return;     /* le panneau d'un terrain du Village des Joueurs */
         for (int k = 0; k < h->ntexte; k++) dire(h->texte[k]); return;

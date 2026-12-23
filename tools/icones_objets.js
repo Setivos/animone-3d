@@ -131,6 +131,11 @@ billet-archipel: billet #ffc9a0 #4a9ae8 - etoilemer #ff9a7a #ffe28a
 lettre: lettre #fff0d6 #e8505e
 boussole: boussole #ffd06b #e8505e
 ticket-fete: billet #ffb3d0 #ffd06b - manette #9a8af0 #ff8f8f
+oeuf-peint: oeuf #ffb0c8 #ffd86b - - v
+bonbon-citrouille: citrouille #ff9a42 #6db27a - bonbon #b89ae0 #ffe0a0 v
+petit-paquet: cadeau #e0525a #fff0d6
+eclat-etoile: etoile #ffd84a - - - v
+coeur-sucre: coeur #ff8fb0 - - - v
 pioche: pioche #b8c6d4 #b9814e
 perle-marees: perle #7ac8f0 #ffd9a0
 ambre: ambre #ffa62f
@@ -382,6 +387,7 @@ hiver: flocon #a6dcf5
 coupe: coupe #ffd03f #e8746a
 apparence: tshirt #ffb3a7 #ffffff
 aventures: tente #ffb35c #c98050
+evenement: cadeau #ff9a8a #ffd06b - etoile #ffd84a
 recettes: toque #fffaf0 #ff9a8a
 cartes: cartes #a08af0 #ffb3a7
 duo: joueurs #ff9ab0 #a9d59a
