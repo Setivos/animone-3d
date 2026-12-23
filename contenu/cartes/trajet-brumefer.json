@@ -1,0 +1,4149 @@
+{
+ "nom": "En train dans Brumefer",
+ "largeur": 96,
+ "hauteur": 26,
+ "sol": [
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkPkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~~~kkkkkkkkkkkkkkPkkkkkPkkkkkkPkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~~~~kkkkkkkkkkkPPPPPPPPPPPPPPPPPPkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~pppppppppkkkkkkkkkkkkPkkkkkPkkkkkkPkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~pppppppppppppppppkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkpppppppppppppppppppkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkppppp~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~~~~~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~~~~kk~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk~~~kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+ ],
+ "hauteurs": [
+  "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+  "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111111000011111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111110000001111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111100000000000111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111000000000000001111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111110000000000000000111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111110000000000000000011111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111100000000001111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111100111111111111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111000000000000001111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111100000000000000000001111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111100000000000000000001111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111110000000000000000011111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111000000000000000011111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111000000000000000111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111100000000000000111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111110000000000001111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111110000001100011111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111000111111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "sapin",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 39,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 43,
+   "y": 0
+  },
+  {
+   "type": "herbes",
+   "x": 45,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 51,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 53,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 54,
+   "y": 0
+  },
+  {
+   "type": "herbes",
+   "x": 55,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 56,
+   "y": 0
+  },
+  {
+   "type": "herbes",
+   "x": 57,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 58,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 61,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 65,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 71,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 73,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 74,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 76,
+   "y": 0
+  },
+  {
+   "type": "champignons",
+   "x": 77,
+   "y": 0
+  },
+  {
+   "type": "herbes",
+   "x": 80,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 81,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 91,
+   "y": 0
+  },
+  {
+   "type": "sapin",
+   "x": 92,
+   "y": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 30,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 32,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 34,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 35,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 38,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 39,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 41,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 43,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 46,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 51,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 52,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 53,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 54,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 55,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 58,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 61,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 65,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 66,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 68,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 69,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 71,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 72,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 73,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 75,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 76,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 81,
+   "y": 1
+  },
+  {
+   "type": "champignons",
+   "x": 82,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 85,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 86,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 87,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 89,
+   "y": 1
+  },
+  {
+   "type": "herbes",
+   "x": 91,
+   "y": 1
+  },
+  {
+   "type": "sapin",
+   "x": 92,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 17,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 39,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 40,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 44,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 47,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 49,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 50,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 53,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 54,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 56,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 57,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 59,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 62,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 63,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 64,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 65,
+   "y": 2
+  },
+  {
+   "type": "herbes",
+   "x": 66,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 67,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 72,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 73,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 77,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 78,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 80,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 81,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 83,
+   "y": 2
+  },
+  {
+   "type": "champignons",
+   "x": 85,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 89,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 92,
+   "y": 2
+  },
+  {
+   "type": "sapin",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 20,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 26,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 37,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 38,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 41,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 46,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 47,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 50,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 54,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 55,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 56,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 64,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 66,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 70,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 71,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 77,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 78,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 81,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 82,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 83,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 84,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 85,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 88,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 89,
+   "y": 3
+  },
+  {
+   "type": "herbes",
+   "x": 90,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 92,
+   "y": 3
+  },
+  {
+   "type": "sapin",
+   "x": 93,
+   "y": 3
+  },
+  {
+   "type": "champignons",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "type": "herbes",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "herbes",
+   "x": 17,
+   "y": 4
+  },
+  {
+   "type": "herbes",
+   "x": 19,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 32,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 35,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 37,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 38,
+   "y": 4
+  },
+  {
+   "type": "herbes",
+   "x": 39,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 41,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 42,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 50,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 52,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 53,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 57,
+   "y": 4
+  },
+  {
+   "type": "champignons",
+   "x": 61,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 78,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 84,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 87,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 89,
+   "y": 4
+  },
+  {
+   "type": "sapin",
+   "x": 91,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 93,
+   "y": 4
+  },
+  {
+   "type": "herbes",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 14,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 24,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 26,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 29,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 33,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 36,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 38,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 39,
+   "y": 5
+  },
+  {
+   "type": "nenuphar",
+   "x": 44,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 50,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 55,
+   "y": 5
+  },
+  {
+   "type": "herbes",
+   "x": 60,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 63,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 71,
+   "y": 5
+  },
+  {
+   "type": "champignons",
+   "x": 86,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 88,
+   "y": 5
+  },
+  {
+   "type": "herbes",
+   "x": 91,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 92,
+   "y": 5
+  },
+  {
+   "type": "sapin",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "type": "champignons",
+   "x": 15,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "type": "herbes",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "herbes",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 28,
+   "y": 6
+  },
+  {
+   "type": "champignons",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "champignons",
+   "x": 34,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 36,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 37,
+   "y": 6
+  },
+  {
+   "type": "champignons",
+   "x": 38,
+   "y": 6
+  },
+  {
+   "type": "nenuphar",
+   "x": 40,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 51,
+   "y": 6
+  },
+  {
+   "type": "herbes",
+   "x": 54,
+   "y": 6
+  },
+  {
+   "type": "herbes",
+   "x": 55,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 62,
+   "y": 6
+  },
+  {
+   "type": "champignons",
+   "x": 64,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 65,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 71,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 77,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 84,
+   "y": 6
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 85,
+   "y": 6
+  },
+  {
+   "type": "champignons",
+   "x": 86,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 87,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 88,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
+   "x": 89,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 92,
+   "y": 6
+  },
+  {
+   "type": "sapin",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 20,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 25,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 30,
+   "y": 7
+  },
+  {
+   "type": "champignons",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 35,
+   "y": 7
+  },
+  {
+   "type": "champignons",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 37,
+   "y": 7
+  },
+  {
+   "type": "nenuphar",
+   "x": 46,
+   "y": 7
+  },
+  {
+   "type": "champignons",
+   "x": 53,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 54,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 55,
+   "y": 7
+  },
+  {
+   "type": "champignons",
+   "x": 56,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 57,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 59,
+   "y": 7
+  },
+  {
+   "type": "herbes",
+   "x": 60,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 61,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 63,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 71,
+   "y": 7
+  },
+  {
+   "type": "champignons",
+   "x": 78,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 84,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 85,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 88,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 91,
+   "y": 7
+  },
+  {
+   "type": "sapin",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "type": "herbes",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 17,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 23,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 31,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 34,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 36,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 54,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 57,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 71,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 72,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 75,
+   "y": 8
+  },
+  {
+   "type": "champignons",
+   "x": 76,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 77,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 85,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 89,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 93,
+   "y": 8
+  },
+  {
+   "type": "sapin",
+   "x": 3,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "type": "champignons",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "type": "champignons",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 22,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 26,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 27,
+   "y": 9
+  },
+  {
+   "type": "champignons",
+   "x": 28,
+   "y": 9
+  },
+  {
+   "type": "herbes",
+   "x": 29,
+   "y": 9
+  },
+  {
+   "type": "champignons",
+   "x": 30,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 31,
+   "y": 9
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 35,
+   "y": 9
+  },
+  {
+   "type": "champignons",
+   "x": 37,
+   "y": 9
+  },
+  {
+   "type": "nenuphar",
+   "x": 46,
+   "y": 9
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 84,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 88,
+   "y": 9
+  },
+  {
+   "type": "arbre-mort",
+   "x": 91,
+   "y": 9
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 92,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 94,
+   "y": 9
+  },
+  {
+   "type": "sapin",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 4,
+   "y": 10
+  },
+  {
+   "type": "champignons",
+   "x": 5,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 19,
+   "y": 10
+  },
+  {
+   "type": "champignons",
+   "x": 20,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "sapin",
+   "x": 28,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 33,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 36,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 66,
+   "y": 10
+  },
+  {
+   "type": "champignons",
+   "x": 67,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 72,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 73,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 75,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 78,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 80,
+   "y": 10
+  },
+  {
+   "type": "herbes",
+   "x": 83,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 84,
+   "y": 10
+  },
+  {
+   "type": "champignons",
+   "x": 86,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 91,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 92,
+   "y": 10
+  },
+  {
+   "type": "sapin",
+   "x": 93,
+   "y": 10
+  },
+  {
+   "type": "champignons",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "champignons",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 11,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 21,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 23,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 28,
+   "y": 11
+  },
+  {
+   "type": "champignons",
+   "x": 30,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 70,
+   "y": 11
+  },
+  {
+   "type": "champignons",
+   "x": 77,
+   "y": 11
+  },
+  {
+   "type": "champignons",
+   "x": 78,
+   "y": 11
+  },
+  {
+   "type": "herbes",
+   "x": 82,
+   "y": 11
+  },
+  {
+   "type": "sapin",
+   "x": 85,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 88,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 90,
+   "y": 11
+  },
+  {
+   "type": "arbre-mort",
+   "x": 93,
+   "y": 11
+  },
+  {
+   "type": "champignons",
+   "x": 7,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 21,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 23,
+   "y": 12
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 30,
+   "y": 12
+  },
+  {
+   "type": "champignons",
+   "x": 71,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 87,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 92,
+   "y": 12
+  },
+  {
+   "type": "sapin",
+   "x": 94,
+   "y": 12
+  },
+  {
+   "type": "champignons",
+   "x": 13,
+   "y": 13
+  },
+  {
+   "type": "champignons",
+   "x": 17,
+   "y": 13
+  },
+  {
+   "type": "champignons",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "type": "champignons",
+   "x": 33,
+   "y": 13
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 36,
+   "y": 13
+  },
+  {
+   "type": "nenuphar",
+   "x": 47,
+   "y": 13
+  },
+  {
+   "type": "nenuphar",
+   "x": 48,
+   "y": 13
+  },
+  {
+   "type": "champignons",
+   "x": 63,
+   "y": 13
+  },
+  {
+   "type": "champignons",
+   "x": 79,
+   "y": 13
+  },
+  {
+   "type": "champignons",
+   "x": 16,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 26,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 29,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 31,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 34,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 57,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 62,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 63,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 64,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 65,
+   "y": 14
+  },
+  {
+   "type": "herbes",
+   "x": 67,
+   "y": 14
+  },
+  {
+   "type": "herbes",
+   "x": 68,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 77,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 82,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 84,
+   "y": 14
+  },
+  {
+   "type": "champignons",
+   "x": 90,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 14,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 34,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 35,
+   "y": 15
+  },
+  {
+   "type": "nenuphar",
+   "x": 37,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 57,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 58,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 59,
+   "y": 15
+  },
+  {
+   "type": "herbes",
+   "x": 61,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 62,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 65,
+   "y": 15
+  },
+  {
+   "type": "herbes",
+   "x": 67,
+   "y": 15
+  },
+  {
+   "type": "herbes",
+   "x": 71,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 72,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 73,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 75,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 76,
+   "y": 15
+  },
+  {
+   "type": "champignons",
+   "x": 88,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 89,
+   "y": 15
+  },
+  {
+   "type": "herbes",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 3,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 5,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 11,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 25,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 30,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 33,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 34,
+   "y": 16
+  },
+  {
+   "type": "nenuphar",
+   "x": 48,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 55,
+   "y": 16
+  },
+  {
+   "type": "buisson",
+   "x": 57,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 59,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 61,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 64,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 65,
+   "y": 16
+  },
+  {
+   "type": "herbes",
+   "x": 67,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 69,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 71,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 73,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 76,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 77,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 80,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 85,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 86,
+   "y": 16
+  },
+  {
+   "type": "champignons",
+   "x": 1,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 3,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 10,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 13,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 14,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 15,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 17,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 18,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 25,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 30,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 32,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 34,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 35,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 36,
+   "y": 17
+  },
+  {
+   "type": "nenuphar",
+   "x": 46,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 56,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 57,
+   "y": 17
+  },
+  {
+   "type": "buisson",
+   "x": 60,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 61,
+   "y": 17
+  },
+  {
+   "type": "buisson",
+   "x": 62,
+   "y": 17
+  },
+  {
+   "type": "rocher",
+   "x": 68,
+   "y": 17
+  },
+  {
+   "type": "herbes",
+   "x": 69,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 73,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 74,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 81,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 83,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 85,
+   "y": 17
+  },
+  {
+   "type": "champignons",
+   "x": 92,
+   "y": 17
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 6,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 13,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 15,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 22,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 27,
+   "y": 18
+  },
+  {
+   "type": "herbes",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 32,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 57,
+   "y": 18
+  },
+  {
+   "type": "sapin",
+   "x": 61,
+   "y": 18
+  },
+  {
+   "type": "rocher",
+   "x": 62,
+   "y": 18
+  },
+  {
+   "type": "buisson",
+   "x": 70,
+   "y": 18
+  },
+  {
+   "type": "buisson",
+   "x": 71,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 73,
+   "y": 18
+  },
+  {
+   "type": "buisson",
+   "x": 76,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 77,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 80,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 86,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 88,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 89,
+   "y": 18
+  },
+  {
+   "type": "champignons",
+   "x": 90,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 8,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 9,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 15,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 16,
+   "y": 19
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 20,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 33,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 19
+  },
+  {
+   "type": "sapin",
+   "x": 54,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 56,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 57,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 60,
+   "y": 19
+  },
+  {
+   "type": "sapin",
+   "x": 64,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 65,
+   "y": 19
+  },
+  {
+   "type": "champignons",
+   "x": 66,
+   "y": 19
+  },
+  {
+   "type": "sapin",
+   "x": 68,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 78,
+   "y": 19
+  },
+  {
+   "type": "rocher",
+   "x": 80,
+   "y": 19
+  },
+  {
+   "type": "herbes",
+   "x": 81,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 83,
+   "y": 19
+  },
+  {
+   "type": "sapin",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 7,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 9,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 10,
+   "y": 20
+  },
+  {
+   "type": "herbes",
+   "x": 11,
+   "y": 20
+  },
+  {
+   "type": "herbes",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 16,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 18,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 20,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 22,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 24,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 25,
+   "y": 20
+  },
+  {
+   "type": "sapin",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 35,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 36,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 38,
+   "y": 20
+  },
+  {
+   "type": "nenuphar",
+   "x": 44,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 53,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 54,
+   "y": 20
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 56,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 57,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 60,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 63,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 69,
+   "y": 20
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 70,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 74,
+   "y": 20
+  },
+  {
+   "type": "rocher",
+   "x": 77,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 79,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 80,
+   "y": 20
+  },
+  {
+   "type": "champignons",
+   "x": 83,
+   "y": 20
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 85,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 87,
+   "y": 20
+  },
+  {
+   "type": "herbes",
+   "x": 88,
+   "y": 20
+  },
+  {
+   "type": "buisson",
+   "x": 91,
+   "y": 20
+  },
+  {
+   "type": "sapin",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "champignons",
+   "x": 4,
+   "y": 21
+  },
+  {
+   "type": "champignons",
+   "x": 8,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 12,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 14,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 21
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "type": "sapin",
+   "x": 23,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 25,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 34,
+   "y": 21
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 37,
+   "y": 21
+  },
+  {
+   "type": "nenuphar",
+   "x": 43,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 53,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 54,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 55,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 62,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 64,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 65,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 66,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 67,
+   "y": 21
+  },
+  {
+   "type": "herbes",
+   "x": 77,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 82,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 85,
+   "y": 21
+  },
+  {
+   "type": "arbre-mort",
+   "x": 89,
+   "y": 21
+  },
+  {
+   "type": "rocher",
+   "x": 94,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "champignons",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 8,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 11,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 12,
+   "y": 22
+  },
+  {
+   "type": "champignons",
+   "x": 13,
+   "y": 22
+  },
+  {
+   "type": "champignons",
+   "x": 17,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 22,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 23,
+   "y": 22
+  },
+  {
+   "type": "champignons",
+   "x": 25,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 28,
+   "y": 22
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 30,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 32,
+   "y": 22
+  },
+  {
+   "type": "champignons",
+   "x": 33,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 37,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 38,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 39,
+   "y": 22
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 41,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 45,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 46,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 47,
+   "y": 22
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 48,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 51,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 53,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 54,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 55,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 56,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 57,
+   "y": 22
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 59,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 60,
+   "y": 22
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 68,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 69,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 70,
+   "y": 22
+  },
+  {
+   "type": "champignons",
+   "x": 71,
+   "y": 22
+  },
+  {
+   "type": "champignons",
+   "x": 73,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 76,
+   "y": 22
+  },
+  {
+   "type": "rocher",
+   "x": 77,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 78,
+   "y": 22
+  },
+  {
+   "type": "buisson",
+   "x": 82,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 84,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 87,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 92,
+   "y": 22
+  },
+  {
+   "type": "sapin",
+   "x": 93,
+   "y": 22
+  },
+  {
+   "type": "herbes",
+   "x": 94,
+   "y": 22
+  },
+  {
+   "type": "arbre-mort",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "sapin",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "champignons",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "sapin",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "sapin",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "type": "sapin",
+   "x": 26,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 27,
+   "y": 23
+  },
+  {
+   "type": "champignons",
+   "x": 28,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 31,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 34,
+   "y": 23
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 41,
+   "y": 23
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 42,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 43,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 47,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 48,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 50,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 54,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 60,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 61,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 62,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 64,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 65,
+   "y": 23
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 67,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 70,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 74,
+   "y": 23
+  },
+  {
+   "type": "rocher",
+   "x": 75,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 76,
+   "y": 23
+  },
+  {
+   "type": "champignons",
+   "x": 78,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 81,
+   "y": 23
+  },
+  {
+   "type": "herbes",
+   "x": 83,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 84,
+   "y": 23
+  },
+  {
+   "type": "champignons",
+   "x": 86,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 87,
+   "y": 23
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 90,
+   "y": 23
+  },
+  {
+   "type": "arbre-mort",
+   "x": 93,
+   "y": 23
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 24
+  },
+  {
+   "type": "herbes",
+   "x": 3,
+   "y": 24
+  },
+  {
+   "type": "champignons",
+   "x": 5,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 9,
+   "y": 24
+  },
+  {
+   "type": "arbre-mort",
+   "x": 12,
+   "y": 24
+  },
+  {
+   "type": "sapin",
+   "x": 14,
+   "y": 24
+  },
+  {
+   "type": "sapin",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "type": "sapin",
+   "x": 18,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 21,
+   "y": 24
+  },
+  {
+   "type": "herbes",
+   "x": 30,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 31,
+   "y": 24
+  },
+  {
+   "type": "herbes",
+   "x": 33,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 36,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 38,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 41,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 42,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 44,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 45,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 48,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 52,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 57,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 59,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 60,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 61,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 62,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 64,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 66,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 69,
+   "y": 24
+  },
+  {
+   "type": "herbes",
+   "x": 70,
+   "y": 24
+  },
+  {
+   "type": "champignons",
+   "x": 71,
+   "y": 24
+  },
+  {
+   "type": "herbes",
+   "x": 72,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 77,
+   "y": 24
+  },
+  {
+   "type": "champignons",
+   "x": 78,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 79,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 80,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 81,
+   "y": 24
+  },
+  {
+   "type": "champignons",
+   "x": 82,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 83,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 86,
+   "y": 24
+  },
+  {
+   "type": "rocher",
+   "x": 87,
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 89,
+   "y": 24
+  },
+  {
+   "type": "herbes",
+   "x": 90,
+   "y": 24
+  },
+  {
+   "type": "herbes",
+   "x": 91,
+   "y": 24
+  },
+  {
+   "type": "sapin",
+   "x": 92,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 94,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 1,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 3,
+   "y": 25
+  },
+  {
+   "type": "herbes",
+   "x": 7,
+   "y": 25
+  },
+  {
+   "type": "champignons",
+   "x": 8,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 9,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 12,
+   "y": 25
+  },
+  {
+   "type": "champignons",
+   "x": 14,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 15,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 18,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 25,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 35,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 43,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 47,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 48,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 50,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 52,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 55,
+   "y": 25
+  },
+  {
+   "type": "herbes",
+   "x": 56,
+   "y": 25
+  },
+  {
+   "type": "champignons",
+   "x": 62,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 63,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 65,
+   "y": 25
+  },
+  {
+   "type": "champignons",
+   "x": 66,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 67,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 68,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 73,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 77,
+   "y": 25
+  },
+  {
+   "type": "herbes",
+   "x": 81,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 82,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 83,
+   "y": 25
+  },
+  {
+   "type": "rocher",
+   "x": 84,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 86,
+   "y": 25
+  },
+  {
+   "type": "sapin",
+   "x": 87,
+   "y": 25
+  },
+  {
+   "type": "herbes",
+   "x": 88,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 92,
+   "y": 25
+  },
+  {
+   "type": "champignons",
+   "x": 93,
+   "y": 25
+  },
+  {
+   "type": "arbre-mort",
+   "x": 94,
+   "y": 25
+  }
+ ],
+ "decors": {
+  "arbre-mort": {
+   "bloque": 1
+  },
+  "buisson": {
+   "bloque": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "sapin": {
+   "bloque": 1
+  }
+ },
+ "maisons": [
+  {
+   "type": "maison",
+   "x": 68,
+   "y": 6
+  },
+  {
+   "type": "maison",
+   "x": 74,
+   "y": 5
+  },
+  {
+   "type": "moulin",
+   "x": 81,
+   "y": 6
+  }
+ ],
+ "entrees": [],
+ "habitants": [],
+ "passages": [],
+ "ambiance": "brumefer",
+ "taux": 0,
+ "rencontres": [],
+ "region": 2,
+ "depart": [
+  4,
+  13
+ ],
+ "promeneurs": [
+  "corbrume",
+  "spectrou"
+ ]
+}

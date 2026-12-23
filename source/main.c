@@ -17,6 +17,7 @@
 #include "bruits.h"        /* les ambiances et les bruits propres à la 3D (sons3d.json) : ferme, arcade, cartes */
 #include "vivant_donnees.h" /* les réglages du monde vivant : caractères, rubans, embranchements, éveil, apprivoisement… */
 #include "variantes.h"     /* les variantes rares : couleurs et accessoires */
+#include "transports_donnees.h" /* les réglages des transports : montures, selles */
 #include "jeu.h"
 #include "icones.h"        /* les icônes des objets et des menus, ce qu'on vient de recevoir */
 #include "carte.h"
@@ -75,6 +76,7 @@
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "musee.h"         /* le musée du village : dons, bassins et jardins, le carnet nature */
 #include "jeux3d.h"        /* la Place des Jeux : course, pêche, cuisine rapide, cache-cache, danse ; les tickets et leur échoppe */
+#include "transports.h"    /* à dos d'Animone (selles, galop), la barque des lacs, le petit train entre les villages */
 #include "quetes3d.h"      /* les quêtes de la 3D : étapes variées, quête suivie, acteurs, fin de chapitre, pays sans couleurs */
 #include "evenements3d.h"  /* les événements en ligne : chasse aux œufs, citrouilles, paquets… ; l'échoppe, les paniers entre amis */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */

@@ -164,6 +164,10 @@ def main():
         s3.RACINE = os.path.join(DEPOT, 'contenu'); co = s3._concours_connus()
         verif({'arcade-%s' % k for k in ('briques', 'labyrinthe', 'etoiles', 'gelees', 'pince')} <= set(co) and 'concours-baies' in co, "Salle d'arcade : le classement de la semaine des cinq jeux")
         # la Place des Jeux : aucun souci dans le dépôt, les fautes sont vues ; ses classements ; une liste de cartes gardée reçoit les nouvelles
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'transports'], 'Transports : aucun souci dans le dépôt')
+        l = api('atelier/lire', {'chemin': 'transports.json'}); T = l['donnees']; T['train']['gares'][0]['x'] = 7; T['train']['gares'][1]['ligne'] = 'fantome'; T['barque']['lieux'][0].update(x=3.5, y=6.5); T['monture']['selles'][0]['modele'] = 'selle-fantome'; T['monture']['jamais'].append('animone-fantome')
+        api('atelier/ecrire', {'chemin': 'transports.json', 'donnees': T, 'version': l['version']})
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'transports']) == 5, 'Vérifier : gare sur un passage, ligne, barque à terre, selle et Animone inconnus des Transports')
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'jeux3d'], 'Place des Jeux : aucun souci dans le dépôt')
         l = api('atelier/lire', {'chemin': 'jeux3d.json'}); J = l['donnees']; J['course']['coureurs'].append('animone-fantome'); J['echoppe']['lots'].append({'tenue': 'tenue-fantome', 'prix': 3}); J['cuisine']['recettes'][0]['dans'].append('cailloux'); J['cache']['cartes'].append('carte-fantome')
         api('atelier/ecrire', {'chemin': 'jeux3d.json', 'donnees': J, 'version': l['version']})
@@ -234,7 +238,7 @@ def main():
             x = api('decor', {'nom': 'arbre'}); api('decor_ecrire', dict(x, version=None, **({} if v is None else {'souple': v})))
             return api('decor', {'nom': 'arbre'}).get('souple')
         verif([souple(0.65), souple(None), souple('')] == [0.65, 0.65, None], 'décor : souple au vent')
-        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'sols.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js', 'musee.js', 'evenements.js', 'quetes3d.js'):
+        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'sols.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js', 'transports.js', 'musee.js', 'evenements.js', 'quetes3d.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

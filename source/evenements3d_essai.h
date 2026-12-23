@@ -44,7 +44,7 @@ static int evtEssai(void) {
     case 3: {
         int ok = EV.np >= 4, dedans = 1; for (int i = 0; i < EV.np; i++) dedans &= !C.bloque[EV.p[i].z][EV.p[i].x]; SDL_Log("[test] %s : %d trouvailles", C.id, EV.np);
         snprintf(b, sizeof b, "%s : des trouvailles cachées, sur des cases libres", evtS("nom", "?")); verifier(ok && dedans, b); evtEssaiPhoto(); AT.t = 0; ATH.phase = 4; } break;
-    case 4: if (AT.t > .7f) { if (!vu) { vu = 1; snprintf(b, sizeof b, "110%c-cherche-%s", 'f' + k, EVE[k].id); capture(b); break; } vu = 0; SDL_Log("[test] %s : %d appels, %d triangles", EVE[k].id, STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image pendant l'événement");
+    case 4: if (AT.t > .7f) { if (!vu) { vu = 1; snprintf(b, sizeof b, "110%c-cherche-%s", 'f' + k, EVE[k].id); capture(b); break; } vu = 0; SDL_Log("[test] %s : %d appels, %d triangles (reflet %d)", EVE[k].id, STATS_IMAGE.appels, STATS_IMAGE.triangles, MIROIR.tri); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image pendant l'événement");
         if (++k < 5) { ATH.phase = 1; break; } k = 0; ATH.phase = 5; } break;
     case 5: {                                                   /* ramasser */
         evtEssaiDate(EVE[1].date); snprintf(SD.force, sizeof SD.force, "paques"); memset(&P.evt, 0, sizeof P.evt); evtEssaiAller("bourg-trefle", 14.5f, 6.5f, 0, 5); int x0 = EV.p[0].x, z0 = EV.p[0].z, n = EV.np, av = sacCompte("oeuf-peint");

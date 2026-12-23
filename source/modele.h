@@ -20,6 +20,7 @@ typedef struct {
     Anim *anims; int nanims;
     int triangles; char famille[32];
     V3 coiffe; float coiffeR; int coiffeOs;   /* où poser un accessoire (variantes.h) : le haut du crâne en pose de repos, la demi-largeur de la tête, son os */
+    V3 assise; float assiseR; int assiseOs;   /* où s'assoit le héros (transports.h) : le creux du dos, la demi-largeur du dos, l'os du corps */
 } Modele;
 static int modeleAnimIdx(const Modele *m, const char *nom) { for (int i = 0; i < m->nanims; i++) if (!strcmp(m->anims[i].nom, nom)) return i; return -1; }
 static void modeleLiberer(Modele *m) {
@@ -364,6 +365,34 @@ static void modeleCoiffe(const Glb *g, Modele *m) {
     else { m->coiffeOs = corps; m->coiffe = pc; m->coiffeR = rc; }
     m->coiffeR = clampf(m->coiffeR * 1.25f, 0, .5f);
 }
+/* où s'asseoir (transports.h) : sur la ligne du milieu, là où le dessus du corps est à découvert (ni tête, ni bosse, ni aile au-dessus), plutôt plat,
+   et juste derrière la tête ; la demi-largeur du dos à cet endroit */
+static void modeleAssise(const Glb *g, Modele *m) {
+    enum { N = 33 }; int corps = m->peau ? osIdx(m, "corps") : -1; float z0 = 1e9f, z1 = -1e9f, hc[N], ht[N];
+    m->assiseOs = corps; m->assise = v3(0, m->coiffe.y, 0); m->assiseR = m->coiffeR;
+    #define SOMMET(i) (g->v + (size_t)(i) * VFOS)
+    #define DU_CORPS(d) (corps < 0 || ((d)[17] > .5f && (int)((d)[13] + .5f) == corps))
+    for (int i = 0; i < g->n; i++) { const float *q = SOMMET(i); if (DU_CORPS(q)) { z0 = fminf(z0, q[2]); z1 = fmaxf(z1, q[2]); } }
+    if (z1 - z0 < .02f) return;
+    for (int k = 0; k < N; k++) { hc[k] = ht[k] = -1e9f; float z = lerpf(z0, z1, (k + .5f) / N), x = .004f;
+        for (int i = 0; i + 2 < g->n; i += 3) {
+            const float *q = SOMMET(i), *s = SOMMET(i + 1), *t = SOMMET(i + 2); if (fminf(q[2], fminf(s[2], t[2])) > z || fmaxf(q[2], fmaxf(s[2], t[2])) < z) continue;
+            float d = (s[0] - q[0]) * (t[2] - q[2]) - (t[0] - q[0]) * (s[2] - q[2]); if (fabsf(d) < 1e-9f) continue;
+            float a = ((x - q[0]) * (t[2] - q[2]) - (t[0] - q[0]) * (z - q[2])) / d, b = ((s[0] - q[0]) * (z - q[2]) - (x - q[0]) * (s[2] - q[2])) / d;
+            if (a < 0 || b < 0 || a + b > 1) continue;
+            float y = q[1] + a * (s[1] - q[1]) + b * (t[1] - q[1]); ht[k] = fmaxf(ht[k], y); if (DU_CORPS(q)) hc[k] = fmaxf(hc[k], y); } }
+    float hmax = -1e9f; for (int k = 0; k < N; k++) hmax = fmaxf(hmax, hc[k]);
+    int mieux = -1; float note = 1e9f;
+    for (int k = 2; k < N - 2; k++) { if (hc[k] < -1e8f) continue;
+        float u = (k + .5f) / N, couvert = fmaxf(ht[k] - hc[k], 0) + .5f * fmaxf(fmaxf(ht[k + 1] - hc[k], ht[k - 1] - hc[k]), 0), pente = hc[k + 2] > -1e8f && hc[k - 2] > -1e8f ? fabsf(hc[k + 2] - hc[k - 2]) : .5f;
+        float n = couvert * 3 + pente * .6f + fabsf(u - .45f) * .35f + (hmax - hc[k]) * .5f; if (n < note) { note = n; mieux = k; } }
+    if (mieux < 0) return;
+    float z = lerpf(z0, z1, (mieux + .5f) / N), r = 0;
+    for (int i = 0; i < g->n; i++) { const float *q = SOMMET(i); if (DU_CORPS(q) && fabsf(q[2] - z) < (z1 - z0) * .14f && q[1] > hc[mieux] - .22f) r = fmaxf(r, fabsf(q[0])); }
+    #undef DU_CORPS
+    #undef SOMMET
+    m->assise = v3(0, hc[mieux], z); m->assiseR = clampf(r, .05f, .6f);
+}
 /* lit contenu/<nom> ; renvoie le nombre de triangles, 0 si le fichier manque ou n'est pas lisible */
 static int modeleCharger(const char *nom, Modele *m) {
     memset(m, 0, sizeof *m);
@@ -377,7 +406,7 @@ static int modeleCharger(const char *nom, Modele *m) {
         glbFermer(&g, f); modeleLiberer(m); return 0;
     }
     m->triangles = m->trianglesLod[0] = g.triangles;
-    modeleCoiffe(&g, m);
+    modeleCoiffe(&g, m); modeleAssise(&g, m);
     m->mesh = glbEnvoyer(&g, m->peau);
     /* les niveaux de détail : les nœuds de MSFT_lod, du plus fin au plus simple */
     cJSON *ids = cJSON_GetObjectItem(cJSON_GetObjectItem(cJSON_GetObjectItem(glbItem(cJSON_GetObjectItem(g.doc, "nodes"), g.lodDe), "extensions"), "MSFT_lod"), "ids"), *id;
@@ -467,16 +496,18 @@ static const char *lecteurNom(const Lecteur *l, const Modele *m) { return l->ani
 /* le niveau de détail selon la distance à la caméra (en mètres) : LOD 1 sur la carte, LOD 2 au-delà de 14 m */
 static int lodPourDistance(float d) { return d > 14 ? 2 : 1; }
 static M4 MODELE_TETE;      /* où est la tête du dernier modèle dessiné (sa pose x l'inverse du repos) : ses accessoires la suivent (variantes.h) */
+static M4 MODELE_DOS;       /* pareil pour l'os du corps : la selle et le héros assis dessus (transports.h) */
 /* niveau : 0 (combat, gros plan), 1 (carte), 2 (loin) ; s'il n'existe pas, le plus proche qui existe */
 static void dessinerModele(const Modele *m, M4 monde, const Lecteur *l, int niveau, float r, float g, float b, float alpha) {
     if (niveau > m->nlod) niveau = m->nlod;
     const Mesh *me = niveau > 0 ? &m->lod[niveau - 1] : &m->mesh;
-    MODELE_TETE = m4id();
+    MODELE_TETE = MODELE_DOS = m4id();
     if (!m->peau) { dessiner(me, monde, r, g, b, alpha); return; }
     Pose p; float lignes[OS_MAX * 12];
     animPose(m, l ? l->anim : -1, l ? l->t : 0, &p);
     if (l && l->fondu < FONDU && l->avant >= 0) { Pose q, mel; animPose(m, l->avant, l->tAvant, &q); poseMelanger(m, &mel, &q, &p, l->fondu / FONDU); p = mel; }
     poseMatrices(m, &p, lignes, NULL);
     if (m->coiffeOs >= 0) for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) MODELE_TETE.m[c * 4 + r] = lignes[m->coiffeOs * 12 + r * 4 + c];
+    if (m->assiseOs >= 0) for (int r = 0; r < 3; r++) for (int c = 0; c < 4; c++) MODELE_DOS.m[c * 4 + r] = lignes[m->assiseOs * 12 + r * 4 + c];
     dessinerOs(me, monde, lignes, m->nos, r, g, b, alpha);
 }
