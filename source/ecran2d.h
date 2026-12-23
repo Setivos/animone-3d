@@ -620,6 +620,7 @@ static void saisieStart(const char *titre, const char *init, int cap) {
         swkbdConfigMakePresetDefault(&kbd); swkbdConfigSetGuideText(&kbd, titre); swkbdConfigSetInitialText(&kbd, SAI.buf);
         swkbdConfigSetStringLenMax(&kbd, SAI.cap);
         char tmp[256] = {0}; Result rc = swkbdShow(&kbd, tmp, sizeof tmp); swkbdClose(&kbd);
+        SDL_JoystickUpdate(); SDL_FlushEvent(SDL_CONTROLLERBUTTONDOWN);      /* les boutons appuyés dans le clavier de la console ne sont pas pour le jeu */
         if (R_SUCCEEDED(rc)) { snprintf(SAI.buf, sizeof SAI.buf, "%s", tmp); SAI.fini = 1; }
     }
 #else

@@ -291,9 +291,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   Toutes les pièces : `python3 tools/personnages3d.py` (une fonction `@piece` par pièce ; la garde-robe de départ dans `tools/personnages3d_base.py`, refaite au même niveau,
   steve, 2026-12-22 : « ce niveau de détails, mais en adaptable »). Une pièce redessinée garde sa place, son nom et « comment l'avoir » ; l'empreinte de son ancien dessin va dans
   `"avant"` d'apparence3d.json : `redessiner_pieces` (serveur3d.py) la remplace sur le NAS si personne ne l'y a changée. `"couvre"` (une hauteur) : un chapeau rentre les cheveux
-  au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m
+  au-dessus (`apCouvrir`), un haut rentre la taille du bas (`apCouvrirBas`) ; pareil dans `habCouvrir` de habitants.js. `PersoM.loin` = le maillage vu à plus de `PERSO_LOIN` m, `PersoM.fond` = au-delà de `PERSO_FOND` m
   (`AP_LOIN`, moitié moins de triangles : budget des cartes). Habitants ajoutés par le jeu : leur tenue par défaut dans `pnjSiNomme(h, tenue)`. Étape 84 du scénario. Pour regarder :
-  `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin). Étape 83 du scénario.
+  `ANIMONE3D_PERSOS=<dossier>` (face, dos, marche, course, assis ; `ANIMONE3D_PERSO=<apparence>;<apparence>…` en ajoute, `ANIMONE3D_PERSO_SEUL=1` sans les modèles, `T_LOIN=1` vus de loin, `2` au fond). Étape 83 du scénario.
   Gestes (steve, 2026-12-22 : « donne aux PNJ les mêmes mouvements pour leurs actions ») : `GE_*` / `GST_*` / `gestePose` (`source/poses.h`), les mêmes pour le héros et les habitants ;
   `persoGeste(m, geste, durée)` = une fois (0 : sa durée à lui, `GESTES`), `persoTenir(m, geste)` = tant qu'on le redemande à chaque image. Qui fait quoi : `source/gestes.h` (`gestesMaj` à chaque image,
   d'après la réplique affichée : « Nom : … », « Tu reçois… » ; `gestesDebut` quand on parle à quelqu'un). Une nouvelle action d'habitant ou du héros y ajoute son geste.
@@ -376,6 +376,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
   une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
   fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
+  Gestes du jardinier : `jardinGeste` (village.h ; toujours bref, `gesteMarche` l'arrête), `jardinGesteMaj`, houe `outil-houe` et arrosoir dans la main (`jardinOutil`), `GST_LABOURE` / `houeLeve` (poses.h). Une action (`GST_PARLE` et après) finit toujours (`ACTION_T` sans durée à elle, `persoTenir` pour la garder) et marcher arrête tout geste non tenu : étape 85.
 - Pêche, insectes et musée (steve, 2026-12-23, idée 4 ; style cosy et chibi) : `contenu/musee3d.json` (« especes » : une espèce = un objet du même id, type `faune`, dans objets.json) ; atelier → Pêche, insectes et musée
   (`serveur/atelier3d/musee.js`, `CHAMPS_MUSEE` : un nouveau réglage s'y décrit). `source/faune.h` (après commandes.h : `fauneMaintenant`, `fauneTirer`, `faunePrendre`, insectes `FA.i`, dessin groupé `faAjouter` puis `faVider`) et
   `source/musee.h` (après boutiques.h : `museeAcces` pose le bâtiment avec `clubPlace`, bassins `HB_MUSEE`, conservateur, page `PG_MUSEE`). Carnet : `P.faune` (attrapés, record, offert). Pêche : `PE.fa` = le poisson qui va mordre.
@@ -401,6 +402,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   un fichier par jeu : `jeux_course.h` (`CR`), `jeux_peche.h`, `jeux_cuisine.h` (`CUI`), `jeux_cache.h` (`KC`), `jeux_danse.h`, et `jeux_echoppe.h`. Un jeu = `<jeu>Debut`, `<jeu>Maj` (1 = fini), `<jeu>Dessiner3D`, `<jeu>Dessiner2D`.
   Des tickets depuis un autre jeu : `jeux3dTickets(médaille, niveau, bit)` (objet `ticket-fete`). Habitants de rôle « fete-<jeu> » (`jeux3dParler`), arche de Bourg-Trèfle `jeux3dPlacer`.
   Budget : `PERSO_PRES` (apparence.h) rapproche les personnages simples pendant un jeu, `jxAniDessiner` ceux des Animones. Modèles et carte : `tools/jeux3d.py`. Étape 104 et case 107 du tactile (`source/jeux3d_essai.h`, un robot joue ; `ANIMONE3D_JEUX`).
+- Vie du village (steve, 2026-12-23, idée 8 ; style cosy et chibi) : réglages `contenu/vie3d.json` (atelier → Vie du village, `VIE_PARTIES` de `serveur/atelier3d/vie.js` : un nouveau réglage s'y décrit), quartiers et maisons
+  `chez-<village>-<nom>` écrits par `tools/vie3d.py` (idempotent ; après `convertir_cartes.py` ou `aquarelle3d.py`, qui remettent les villages d'avant, le relancer ; un identifiant de carte : 39 lettres au plus). `source/vie_village.h` (avant mode_photo.h) :
+  `VV` / `VHB[i]` (un par habitant de la carte : `VE_*` où il en est, `VA_*` ce qu'il fait), `vvMaj` (habitantsMaj ; 0 = le comportement de la carte), `vvChoisir` / `vvEssayer` (une activité de plus : `VA_*`, `VA_CLE`, son `case`, son geste dans `vvGestes`,
+  son objet dans `vvDessiner`, sa ligne dans `activites`). Un habitant sans porte vers son `chez` vit comme avant. Dans sa maison c'est le même (copié de son village à la lecture de la carte) : `Habitant.orig` = son village ; toute clé
+  « <carte>:<id> » d'un habitant s'écrit avec `h->orig[0] ? h->orig : C.id`. Marché et fêtes : habitants ajoutés 97100 et plus, rôles « vv-marche » / « vv-fete ». Gestes qui laissent marcher les jambes : `GST_PARAPLUIE` et après.
+  Dort pendant les tests sauf `VV.force`. Étape 111 (captures 112a à 112f).
 - Quêtes 3D et Val d'Aquarelle (steve, 2026-12-23 ; style cosy et chibi) : `source/quetes3d.h` + `contenu/quetes3d.json` (`quetes` nouvelles, `ameliorations` posées sur celles d'Animone 2D : `quetes.json` et
   les cartes d'Animone 2D ne changent pas, `acteurs` et `acces` ajoutés par `carteCharger`, `chapitres`, `couleurs`, `niveaux`). Une étape finie = drapeau `etape:<quête>:<k>` ; ce qui se compte = `et:<quête>:<k>:<i>`. Quelque chose
   arrive dans le jeu : `q3Fait("<quoi>", animone)` (et tout `compter()`) ; un nouveau « quoi » s'ajoute dans `Q3_FAIRE` de `serveur/atelier3d/quetes3d.js`, une nouvelle sorte d'étape dans `QO_*`, `Q3_ETAPES`, `_verifier_quetes3d` (serveur3d.py)
@@ -411,6 +418,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   pareils** (clé « <id>:<année du début> »). Jeu : `EV` (état), `P.evt` (sauvegarde), `evtPlacerCarte` (cachettes du jour, tirées de la carte et de la date, jamais `rand()`), hôte et étal de rôle « evenement », page `PG_EVENEMENT` (`EO_*`) ; dort pendant
   les tests sauf `EV.force`. NAS : `evt_*` (`donnees/evenements.json`, présence « fete », contenu **publié** seulement). Devant l'étal, `evtFoule` baisse le budget d'herbe et de détails (jeux3dMaj). Modèles `chasse-…`, meubles, objets : `tools/evenements3d.py`
   (à relancer après avoir changé un dessin) ; chapeaux : `tools/personnages3d_evenements.py`. Étape 108 (110a à 110o), `enligne` (49 à 53), au doigt (124 à 128), `tools/test_evenements.py`.
+- Manettes (bug signalé par steve, 2026-12-23) : `source/manette.h` (avant entrees.h). Le SDL de la Switch inverse A / B et X / Y : `MANETTE_SWITCH` remet les vrais noms (`manetteNommer`), donc **ne jamais inverser de bouton ailleurs**.
+  `MANETTES[]` = toutes les manettes, ouvertes et fermées là seulement ; `MANETTE` (joueur 1, la dernière touchée), `MANETTE2` (`manette2Chercher`), `A_DEUX` (posé par main.c : un nouvel écran à deux s'y ajoute). Le stick choisit dans les menus
+  par `entreesStick` ; un écran qui lit lui-même `IN.mx` / `IN.my` s'ajoute dans `stickMenu` (sons3d.h). Une touche affichée à l'écran doit faire ce qu'elle dit ; le guide a ses boutons dans `BOUTONS_3D` (copier_histoire.py). Étape 112 (`autotest_manette.h`).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

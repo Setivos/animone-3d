@@ -5,6 +5,7 @@
 #define GESTE_VOIR 3.6f            /* à cette distance, un habitant tourne la tête vers le héros et le salue */
 static struct { int qui; char ligne[220]; int num; } GES = {-1, "", 0};
 
+static int vvOccupe(int i);      /* vie_village.h : il a déjà quelque chose à faire */
 static int gesteHabitant(const Habitant *h) { return !h->cache && (h->sorte == HB_PNJ || h->sorte == HB_DRESSEUR) && h->pm.c.vbo; }
 static int gesteBattu(const Habitant *h) { char k[80]; if (h->sorte != HB_DRESSEUR) return 0; cleDresseur(h, k, sizeof k); return aDrap(k); }
 static void gesteQui(int geste, float duree) { if (GES.qui >= 0 && GES.qui < C.npnj && gesteHabitant(&C.pnj[GES.qui])) persoGeste(&C.pnj[GES.qui].pm, geste, duree); }
@@ -57,6 +58,7 @@ static void gesteAttente(int i, Habitant *h) {
 static void gestesMaj(void) {
     static char carte[40]; if (strcmp(carte, C.id)) { snprintf(carte, sizeof carte, "%s", C.id); GES.qui = -1; GES.ligne[0] = 0; }
     joueurMaillage();
+    { static float pas; if (M.marche == pas) M.marche = 0; pas = M.marche; }      /* il n'avance plus (une question, une page, une action) : il se repose, au lieu de garder un pied en l'air */
     const char *l = M.nlignes && M.ligne < M.nlignes ? M.lignes[M.ligne] : "";
     if (strcmp(l, GES.ligne)) { snprintf(GES.ligne, sizeof GES.ligne, "%s", l); if (l[0]) gestesLigne(l); }
     if (l[0]) M.marche = 0;                                          /* on s'arrête pour parler (sans rester un pied en l'air) */
@@ -75,7 +77,7 @@ static void gestesMaj(void) {
         if (d < GESTE_VOIR && fabsf(a) < 1.5f) h->pm.regard = a;     /* il suit le héros des yeux */
         if (h->emoteT > 0) persoTenir(&h->pm, h->emote[0] == '!' ? GST_SURPRIS : h->emote[0] == '?' ? GST_PENSE : GST_JOIE);
         else if (H.approche == i && h->marche == 0) persoTenir(&h->pm, GST_DEFI);
-        if (occupe || SC.on || h->va || !strcmp(h->role, "fantome")) continue;
+        if (occupe || SC.on || h->va || vvOccupe(i) || !strcmp(h->role, "fantome")) continue;
         if (d < GESTE_VOIR && d > 1 && fabsf(a) < 1.2f && !h->salue && h->sorte == HB_PNJ && h->marche == 0 && !M.nlignes) { h->salue = 1; persoGeste(&h->pm, GST_SALUE, 1.6f); }
         else if (d < 16) gesteAttente(i, h);
     }

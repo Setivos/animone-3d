@@ -1,50 +1,50 @@
 {
  "nom": "Ronceval",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "kkkkkPPPkkkkkPPPPkkkkk",
-  "kkkkPPkPPkkkkPkPPPkkkk",
-  "kkkkkPPPkkkkkkPPPPPkkk",
-  "kkkkkkPkkkkkkPPPPPkkkk",
-  "kkkkkkkkkkkkkPPkPkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkPkkkPkkkkkkPkkkkkk",
-  "kkkkkkkkkkkkkkkkkkkkkk",
-  "kkkkkkkkkkkPPPkkkkkkkk",
-  "kkkkkkkkkkkkPkkkkkkkkk",
-  "PPPPPPPPPPPPkkkkkkkkkk",
-  "kkkkkkkkkkkPkkkkkkkkkk",
-  "kkPkkkkkkkkPkkkkkkkkkk",
-  "kPkPkPkkkkkPkPkkkkkkkk",
-  "kPkkkPPkkkkPPPPkkkkkkk",
-  "PPPkkPkkkkkPkPkkkkkkkk",
-  "PPPkkkkkkkkPkkkkkPkkkk",
-  "PPPPPkkkPkkPkkkPPPPkkk",
-  "PPPPkkkkkkkPkkkkkPkkkk",
-  "PPPkkkkkkkkPkkkkkkkkkk"
+  "kkkkkPPPkkkkkPPPPkkkkkkkkkkkkkkkkk",
+  "kkkkPPkPPkkkkPkPPPkkkkkkkkkkkkkkkk",
+  "kkkkkPPPkkkkkkPPPPPkkkkkkkkkkkkkkk",
+  "kkkkkkPkkkkkkPPPPPkkkkkkkkkkkPPPkk",
+  "kkkkkkkkkkkkkPPkPkkkkkkkkkkkkPPPkk",
+  "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkPPPkk",
+  "kkkkPkkkPkkkkkkPkkkkkkkkkPkkkkkkkk",
+  "kkkkkkkkkkkkkkkPkkkkkkkkPPPPPPPkkk",
+  "kkkkkkkkkkkPPPkPkkkkkkkPPPPPPPPPkk",
+  "kkkkkkkkkkkkPkkPPPPPPPPPPPPPPPPPPk",
+  "PPPPPPPPPPPPkkkkkkkkkkkPPPPPPPPPPk",
+  "kkkkkkkkkkkPkkkkkkkkkkkkPPPPPPPkPk",
+  "kkPkkkkkkkkPkkkkkkkkkkkkkkkkkkkkPk",
+  "kPkPkPkkkkkPkPkkkkkkkkkkkkkkkkkkPk",
+  "kPkkkPPkkkkPPPPkkkkkkkkkkkkkkkkkPk",
+  "PPPkkPkkkkkPkPkkkkkkkkkkkPkkkkkkPk",
+  "PPPkkkkkkkkPkkkkkPkkkkkPPPPPPPPPPk",
+  "PPPPPkkkPkkPkkkPPPPkkkkkkkkkkkkkkk",
+  "PPPPkkkkkkkPkkkkkPkkkkkkkkkkkkkkkk",
+  "PPPkkkkkkkkPkkkkkkkkkkkkkkkkkkkkkk"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -159,6 +159,66 @@
   },
   {
    "type": "ronces",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "ronces",
    "x": 0,
    "y": 1
   },
@@ -174,7 +234,12 @@
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "ronces",
+   "x": 33,
    "y": 1
   },
   {
@@ -204,6 +269,11 @@
   },
   {
    "type": "ronces",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "ronces",
    "x": 0,
    "y": 3
   },
@@ -213,8 +283,18 @@
    "y": 3
   },
   {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 32,
+   "y": 3
+  },
+  {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 3
   },
   {
@@ -228,8 +308,18 @@
    "y": 4
   },
   {
+   "type": "citrouille-lanterne",
+   "x": 28,
+   "y": 4
+  },
+  {
+   "type": "kiosque-quartier",
+   "x": 30,
+   "y": 4
+  },
+  {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 4
   },
   {
@@ -248,8 +338,18 @@
    "y": 5
   },
   {
+   "type": "fleurs-jaunes",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 5
+  },
+  {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 5
   },
   {
@@ -278,6 +378,31 @@
    "y": 6
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 6
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 6
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 28,
+   "y": 6
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 6
+  },
+  {
    "type": "ronces",
    "x": 0,
    "y": 7
@@ -314,7 +439,7 @@
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 7
   },
   {
@@ -354,7 +479,7 @@
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 8
   },
   {
@@ -379,12 +504,12 @@
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 9
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 10
   },
   {
@@ -394,7 +519,7 @@
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 11
   },
   {
@@ -413,8 +538,18 @@
    "y": 12
   },
   {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 32,
+   "y": 12
+  },
+  {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 12
   },
   {
@@ -443,8 +578,13 @@
    "y": 13
   },
   {
+   "type": "fontaine",
+   "x": 30,
+   "y": 13
+  },
+  {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 13
   },
   {
@@ -468,6 +608,21 @@
    "y": 14
   },
   {
+   "type": "fleurs-jaunes",
+   "x": 28,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 14
+  },
+  {
    "type": "ronces",
    "x": 0,
    "y": 15
@@ -488,8 +643,18 @@
    "y": 15
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 15
+  },
+  {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 15
   },
   {
@@ -519,7 +684,7 @@
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 33,
    "y": 16
   },
   {
@@ -564,7 +729,12 @@
   },
   {
    "type": "ronces",
-   "x": 21,
+   "x": 26,
+   "y": 17
+  },
+  {
+   "type": "ronces",
+   "x": 33,
    "y": 17
   },
   {
@@ -595,6 +765,21 @@
   {
    "type": "ronces",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "ronces",
+   "x": 33,
    "y": 18
   },
   {
@@ -701,6 +886,66 @@
    "type": "ronces",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "ronces",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -711,6 +956,26 @@
    "bloque": 1
   },
   "citrouille-lanterne": {
+   "lumiere": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "kiosque-quartier": {},
+  "fleurs-roses": {},
+  "fleurs-jaunes": {},
+  "touffe-de-fleurs": {},
+  "fontaine": {
+   "bloque": 1
+  },
+  "banc": {
+   "bloque": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
    "lumiere": 1
   }
  },
@@ -744,6 +1009,16 @@
    "type": "maison-sombre",
    "x": 15,
    "y": 15
+  },
+  {
+   "type": "chaumiere",
+   "x": 25,
+   "y": 4
+  },
+  {
+   "type": "maison-colombages",
+   "x": 25,
+   "y": 13
   }
  ],
  "entrees": [],
@@ -937,6 +1212,34 @@
    "carte": "maison-ronceval",
    "vx": 3,
    "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "chez-ronceval-anna",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 15,
+   "y": 17,
+   "carte": "chez-ronceval-elsa",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 6,
+   "carte": "chez-ronceval-basile",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 15,
+   "carte": "chez-ronceval-fermiere-courge",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "brumefer",

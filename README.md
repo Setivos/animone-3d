@@ -80,8 +80,17 @@ viennent de son contenu, passés en 3D.
 | Parler, valider | A | Entrée, Espace | bouton A, toucher |
 | Retour | B | Échap, Retour arrière | bouton Retour (orange), toucher en dehors |
 | Menu | + ou X | M ou Tab | bouton Menu |
-| Faire défiler une liste | croix | flèches | glisser dans la liste |
+| Choisir dans un menu, faire défiler une liste | croix, stick gauche (tenu : ça défile) | flèches | glisser dans la liste |
+| Onglets, pages | L / R | Page préc. / Page suiv. | balayer |
+| Monter à dos d'Animone, descendre | Y | E | menu |
+| Roue des gestes (puis Y : mode photo) | ZL, clic du stick gauche | G | bouton au visage |
+| Combats rapides (x2), en combat | R | Page suiv. | options |
+| Renfort, en combat | X | M | bouton Renfort |
 | Mesures (images par seconde, dessin) | − | F3 | |
+
+Les manettes sont dans `source/manette.h`. Le SDL de la Switch nomme les boutons d'après leur place (son « A » est le B de la console, son « X » le Y) : le jeu
+remet le vrai nom avant d'ouvrir les manettes. Seul, la dernière manette touchée mène le héros ; à deux, chacun garde la sienne. Sur Switch, un petit fil
+lit les boutons 125 fois par seconde : un appui bref compte même quand une image est longue. Étape 112 du scénario (une fausse manette rangée comme celle de la Switch).
 
 Au doigt (Android, ou dès qu'on touche l'écran de la Switch), l'interface est plus grande (le menu a de gros boutons, comme Animone 2D),
 et une option se choisit d'un premier toucher puis se change d'un deuxième (pour ne pas couper les rencontres sans le vouloir).
@@ -105,6 +114,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/regles.h` | **Copie automatique** des règles de calcul d'Animone 2D (stats, crans, dégâts, capture, expérience) : ne pas modifier ici |
 | `source/nature.h`, `source/vie_nature.h` | La nature qui vit : vent, herbe, eau, sols, traces de pas, oiseaux, papillons, poissons, nuages, brouillard |
 | `source/sauvages.h`, `source/allures.h`, `source/variantes.h` | Les Animones sauvages visibles, la façon de se déplacer de chaque squelette, les variantes rares |
+| `source/vie_village.h` | La vie du village : la maison de chaque habitant, ses horaires, ses activités, la pluie, le marché, les fêtes de quartier |
 | `source/promeneurs.h` | Les Animones en liberté qui se promènent dans une carte |
 | `source/nas.h` | Le contenu depuis le NAS : liste des fichiers, téléchargement de ce qui a changé, copie pour jouer sans NAS |
 | `source/en_ligne.h` | Jouer en ligne : parties sur le NAS (nom + code), les autres joueurs sur la carte, « Qui joue ? » |
@@ -330,6 +340,19 @@ Comme Animone 2D (`source/vie.h`) :
   (selon les badges).
 Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étape 61, captures `60` à `68`.
 
+### Une maison pour chaque habitant (idée 8 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+- Les 113 habitants des 22 villages ont **leur maison** : chaque village est agrandi vers l'est d'un petit quartier (une place pavée, des maisons à leur style, un kiosque, des bancs),
+  et chaque maison a son intérieur (`chez-<village>-<nom>`) meublé selon le métier. « Chez … » s'affiche devant la porte.
+- **Le jour**, ils sortent et font ce qu'ils aiment : s'asseoir sur un banc, arroser les fleurs, balayer devant chez eux, bavarder à deux, pêcher, faire leurs courses, se promener, lire, s'étirer sur
+  la place, passer un moment chez eux. **La nuit**, ils rentrent : on peut entrer leur parler, ils dorment dans leur lit (leurs quêtes et leurs cadeaux restent les mêmes ; un « ! » au-dessus de la porte le rappelle).
+- **Sous la pluie**, certains ouvrent un parapluie, les autres courent s'abriter (kiosque, façade, maison).
+- **Le marché du dimanche** : trois étals sur la place (primeur, boulange, fleurs, brocante, laine, tisanes ; pas les mêmes partout ni chaque semaine), un peu moins cher qu'en boutique.
+- **Les fêtes de quartier** : un jour de la semaine par village (guirlandes de lampions, buffet, danse, un petit cadeau par fête).
+- Tout se règle dans l'atelier → **🏡 Vie du village** (`contenu/vie3d.json`) : heures, activités, métiers, pluie, marché et stands, fêtes, phrases, et le tableau « qui habite où ». Les joueurs le reçoivent après « Publier ».
+- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 111 du scénario ; pour regarder un
+  village : `ANIMONE3D_ETAPE=111 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
+
 ### Le Village des Joueurs (zone 1, étape 4)
 
 Comme Animone 2D (`source/village.h`) : par le portail du Village Sakura, **en ligne seulement** (le village vit sur le NAS ;
@@ -388,7 +411,7 @@ Les modèles : `python3 tools/musee3d.py` (« faune-… », « musee… » dans 
 ### La ferme (steve, 2026-12-23 : idées 1 à 5)
 
 **La ferme du Trèfle** (`contenu/cartes/ferme.json`), au bout du nouveau chemin du Ranch des Prés, marche aussi sans NAS :
-- **Potager** devant la maison : A pour labourer, semer, arroser (trois étapes), récolter ; 6 parcelles au départ, jusqu'à 30 (tableau de la ferme). Chaque
+- **Potager** devant la maison : A pour labourer (deux coups de houe, puis le héros reprend son repos ou sa marche), semer, arroser (trois étapes), récolter ; 6 parcelles au départ, jusqu'à 30 (tableau de la ferme). Chaque
   plante a ses saisons et son modèle (`culture-<plante>`) ; une chenille ralentit une plante (A la chasse, l'épouvantail l'éloigne).
 - **Animones aidants** (la cabane) : 6 places. Onde et Givre arrosent, Feuille fait pousser plus vite, Flamme et Lumière réchauffent les serres (on plante hors saison), Brise,
   Ombre et Étincelle chassent les nuisibles, Caillou et Métal labourent, Douceur récolte dans le panier. Ils travaillent aussi pendant l'absence du joueur.

@@ -6,7 +6,7 @@
      qui se promène à côté et combat avec son Animone (à deux contre un, comme en ligne, mais sur le même écran : B.duo) ;
    - le renfort : pendant un combat difficile, une fois par jour, on appelle l'Animone d'un ami (même pas connecté),
      qui aide quelques tours sans se faire toucher (B.rf) ; l'ami reçoit un petit cadeau par courrier.
-   Inclus après minijeux.h (la 2e manette : MANETTE2) et en_ligne.h ; duoMon / duoMonOn sont déclarés dans monde.h. */
+   Inclus après minijeux.h (la 2e manette, MANETTE2 : manette.h) et en_ligne.h ; duoMon / duoMonOn sont déclarés dans monde.h. */
 
 /* ---------------------------------------------------------------- les réglages (admin → Jouer ensemble) */
 static struct {
@@ -218,9 +218,7 @@ static void duoEntrees(float dt) {
         mx += (float)(ks[SDL_SCANCODE_L] - ks[SDL_SCANCODE_J]); my += (float)(ks[SDL_SCANCODE_K] - ks[SDL_SCANCODE_I]);
         ok |= ks[SDL_SCANCODE_O]; back |= ks[SDL_SCANCODE_P];
     }
-    if (!MANETTE2) for (int i = 0; i < SDL_NumJoysticks(); i++) if (SDL_IsGameController(i)) {
-        SDL_GameController *g = SDL_GameControllerOpen(i); if (g && g != MANETTE) { MANETTE2 = g; break; } }
-    if (MANETTE2 && !SDL_GameControllerGetAttached(MANETTE2)) { SDL_GameControllerClose(MANETTE2); MANETTE2 = NULL; }
+    manette2Chercher();
     if (MANETTE2) { JIn j = {0}; int a = 0; mjManette(MANETTE2, &j, &a);
         if (j.mx * j.mx + j.my * j.my > 0.16f) { mx = j.mx; my = j.my; }
         ok |= a; back |= SDL_GameControllerGetButton(MANETTE2, SDL_CONTROLLER_BUTTON_B); }

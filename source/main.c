@@ -6,6 +6,7 @@
 #include "maths.h"
 #include "rendu.h"
 #include "texte.h"
+#include "manette.h"       /* les manettes : le vrai nom des boutons de la Switch, joueur 1 et joueur 2 */
 #include "entrees.h"
 #include "modele.h"
 #include "image.h"
@@ -89,6 +90,7 @@
 #include "voix.h"          /* celui qui parle : son portrait expressif au-dessus du dialogue ; les visages en combat */
 #include "emotes.h"        /* la roue des gestes du héros */
 #include "reactions.h"     /* les habitants réagissent quand on passe, et à nos gestes */
+#include "vie_village.h"   /* la vie du village : chacun sa maison, ses horaires, ses activités, la pluie, le marché, les fêtes de quartier */
 #include "mode_photo.h"    /* le mode photo : poses, visages, filtres, cadres */
 #include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
 #include "ecrans.h"
@@ -124,7 +126,7 @@ static void nasEcran(int i, int n) {
 static void autotestNasManette(void) {
 #if !defined(__SWITCH__) && !defined(__ANDROID__) && SDL_VERSION_ATLEAST(2, 0, 14)
     SDL_Event e; while (SDL_PollEvent(&e)) {}
-    if (MANETTE) { SDL_GameControllerClose(MANETTE); MANETTE = NULL; }
+    manettesFermer();
     int d = SDL_JoystickAttachVirtual(SDL_JOYSTICK_TYPE_GAMECONTROLLER, SDL_CONTROLLER_AXIS_MAX, SDL_CONTROLLER_BUTTON_MAX, 0);
     if (d < 0) { SDL_Log("[test] pas de fausse manette ici (%s) : essai passé", SDL_GetError()); return; }
     SDL_Joystick *j = SDL_JoystickOpen(d);
@@ -133,7 +135,7 @@ static void autotestNasManette(void) {
     SDL_JoystickSetVirtualButton(j, SDL_CONTROLLER_BUTTON_A, 1);
     entreesDebut(); while (SDL_PollEvent(&e)) entreesEvenement(&e);
     verifier(IN.a, "après la mise à jour du contenu, le bouton A valide");
-    entreesDebut(); SDL_JoystickClose(j);
+    entreesDebut(); manettesFermer(); SDL_JoystickClose(j); SDL_JoystickDetachVirtual(d);
 #endif
 }
 /* au retour dans le jeu (nas.h, nasRetourLancer) : ce que le NAS a publié entre-temps. La carte où l'on est est relue si
@@ -231,6 +233,7 @@ int main(int argc, char **argv) {
     { const char *t = getenv("ANIMONE3D_TACTILE"); if (t && *t == '1') { TACTILE = 1; UI_GRAND = 1; } }   /* tests : comme au doigt */
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_AUDIO) < 0) { SDL_Log("SDL : %s", SDL_GetError()); return 1; }
     if (!platFenetre(0)) return 1;
+    manettesLancer();
     renduInit(); imageInit(); texteInit();
     santeInit();
     audioInit();
@@ -255,12 +258,14 @@ int main(int argc, char **argv) {
     int images = 0;
     while (!IN.quitter) {
         entreesDebut();
+        A_DEUX = DUO.on || MN.page == PG_DUO || (MG.deux && MG.etat == MJE_JEU);      /* (manette.h) */
         SDL_Event e; while (SDL_PollEvent(&e)) entreesEvenement(&e);
         entreesTenues();
         Uint64 maint = SDL_GetPerformanceCounter();
         float dt = (float)(maint - avant) / SDL_GetPerformanceFrequency(); avant = maint;
         if (dt > 0.05f || AUTOTEST) dt = AUTOTEST ? 1 / 30.f : 0.05f;
         TEMPS += dt; images++;
+        entreesStick(dt, stickMenu());
         { float vraiDt = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); santeImage(AUTOTEST ? 0 : vraiDt); }
         { float vrai = (float)(maint - avant0) / SDL_GetPerformanceFrequency(); avant0 = maint; if (vrai > 0) IPS = IPS ? IPS * 0.9f + 0.1f / vrai : 1 / vrai; }
         STATS_IMAGE = STATS; memset(&STATS, 0, sizeof STATS); IMAGE_NO++;
@@ -304,6 +309,7 @@ int main(int argc, char **argv) {
     int erreurs = AT.erreurs;
     if (!AUTOTEST && ETAT == E_MONDE) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); }
     enligneQuitter();                 /* en ligne : la dernière sauvegarde part au NAS */
+    manettesArreter();
     SDL_GL_DeleteContext(GLCTX); SDL_DestroyWindow(WIN); SDL_Quit();
 #ifdef __SWITCH__
     curl_global_cleanup(); socketExit(); romfsExit();

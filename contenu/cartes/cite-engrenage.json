@@ -1,50 +1,50 @@
 {
  "nom": "Cité-Engrenage",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "xxxxxxSxxxxRxxxxxxxxxx",
-  "xxxxSxxSSxxRxxxxxxxxxx",
-  "xxxxSSSSSxxRxxxxxxSxxx",
-  "xxxSSSSSSSxRxxxxSSSxSx",
-  "xxxxSxxSSSSRSSxxSxxxSx",
-  "xxxxSSSSSSxRSSxSSSSSSS",
-  "xxxxRxSxRSxRxSSRSSSSSx",
-  "xxxxxxxxxSSRSSxxSSSSSx",
-  "xxxxxxxxxSSRxSxxxSSxSS",
-  "xxxxxxxxxxxRxSxxxSxSSx",
-  "RRRRRRRRRRRRRRRRRRRRRR",
-  "SSxxxxxxxxxSxSSSxSSxxS",
-  "SSSSxxxxxxxxSSSxxxSSSx",
-  "SSSxxxxxxxxxxxxxxxxSxx",
-  "xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxSxxxxxxxxxxxxxxx",
-  "xxxxSSSSxxxxxxxxxxxxxx",
-  "xxxSRSSSRxxxxxxRxxxRxx",
-  "xxxSSSSSSSxxxxxxxxxxxx",
-  "xxxxSSSSSxxxxxxxxxxxxx"
+  "xxxxxxSxxxxRxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxSxxSSxxRxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxSSSSSxxRxxxxxxSxxxxxxxxxxxxxxx",
+  "xxxSSSSSSSxRxxxxSSSxSxxxxxxxxxxxxx",
+  "xxxxSxxSSSSRSSxxSxxxSxxxxxxxxxxxxx",
+  "xxxxSSSSSSxRSSxSSSSSSxxxxxxxxxxxxx",
+  "xxxxRxSxRSxRxSSRSSSSSxxxxxxxxxxxxx",
+  "xxxxxxxxxSSRSSxxSSSSSxxxxSxxxxSxxx",
+  "xxxxxxxxxSSRxSxxxSSxSxxxSSSSSSSxxx",
+  "xxxxxxxxxxxRxSxxxSxSSxxSSSSSSSSSxx",
+  "RRRRRRRRRRRRRRRRRRRRRSSSSSSSSSSSSS",
+  "SSxxxxxxxxxSxSSSxSSxxxxSSSSSSSSSSx",
+  "SSSSxxxxxxxxSSSxxxSSSxxxSSSSSSSxSx",
+  "SSSxxxxxxxxxxxxxxxxSxxxxxxxxxxxxSx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxSx",
+  "xxxxxxSxxxxxxxxxxxxxxxxxxxxxxxxxSx",
+  "xxxxSSSSxxxxxxxxxxxxxxxxxSxxxxSxSx",
+  "xxxSRSSSRxxxxxxRxxxRxxxSSSSSSSSSSx",
+  "xxxSSSSSSSxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxSSSSSxxxxxxxxxxxxxxxxxxxxxxxxx"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111111",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -154,6 +154,66 @@
   },
   {
    "type": "grille",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 1
   },
@@ -164,7 +224,12 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 1
   },
   {
@@ -179,12 +244,17 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 3
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 3
   },
   {
@@ -199,7 +269,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 4
   },
   {
@@ -219,7 +289,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 5
   },
   {
@@ -244,12 +314,47 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 7
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 7
+  },
+  {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 7
   },
   {
@@ -269,7 +374,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 8
   },
   {
@@ -284,7 +389,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 9
   },
   {
@@ -294,7 +399,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 11
   },
   {
@@ -309,7 +414,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 12
   },
   {
@@ -324,7 +429,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 13
   },
   {
@@ -339,6 +444,11 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 15
   },
@@ -349,7 +459,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 15
   },
   {
@@ -363,8 +473,28 @@
    "y": 16
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 16
+  },
+  {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 16
   },
   {
@@ -379,7 +509,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 17
   },
   {
@@ -395,6 +525,16 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 18
   },
   {
@@ -506,6 +646,66 @@
    "type": "grille",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -520,6 +720,19 @@
   },
   "tuyau": {
    "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "banc": {
+   "bloque": 1
+  },
+  "lampadaire-gaz": {
+   "bloque": 1,
+   "lumiere": 1
   }
  },
  "maisons": [
@@ -557,6 +770,26 @@
    "type": "usine",
    "x": 19,
    "y": 15
+  },
+  {
+   "type": "maison-brique",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "maison-moderne",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "maison-brique",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "maison-moderne",
+   "x": 30,
+   "y": 14
   }
  ],
  "entrees": [
@@ -569,7 +802,7 @@
  "habitants": [
   {
    "nom": "barriere",
-   "x": 20.0,
+   "x": 32.0,
    "y": 10.0,
    "barriere": true,
    "drapeau": "badge-engrenage | visite:voie-ferree",
@@ -818,7 +1051,7 @@
    "vy": 32
   },
   {
-   "x": 21,
+   "x": 33,
    "y": 10,
    "carte": "voie-ferree",
    "vx": 1,
@@ -851,6 +1084,41 @@
    "carte": "maison-cite-engrenage",
    "vx": 3,
    "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "chez-cite-engrenage-ambre",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 7,
+   "carte": "chez-cite-engrenage-enzo",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "carte": "chez-cite-engrenage-anna",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "carte": "chez-cite-engrenage-cheminot-anselme",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 16,
+   "carte": "chez-cite-engrenage-horloger-tic",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "brumefer",

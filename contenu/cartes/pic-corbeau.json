@@ -1,50 +1,50 @@
 {
  "nom": "Pic-Corbeau",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "SSSSSSSSSSSPSSSSSSSSSS",
-  "SSSTTSSSSSSPSSSSSSSSSS",
-  "SSTTTTSSSSSPSSSSSSSSSS",
-  "SSSTSTSSSSSPSSSSTSSSSS",
-  "SSSSTSSSSSSPSSSSTTSSSS",
-  "SSSSSSSSSTSPSSSTTTTSSS",
-  "SSSSPSTSPSTPSSSPTSSSSS",
-  "SSSSTTTTSTTPSSSSSSSSSS",
-  "SSSSTTTTTTSPSSSSSTTTSS",
-  "SSSTTTTTTTSPSSSSSSTSSS",
-  "SSSSTTTTTSSPPPPPPPPPPP",
-  "SSSSTTTTTSSPSSSSSSSSSS",
-  "SSSSSSTTSTSPSSSSSSSSSS",
-  "SSSSSSSSTSTPSSSSSSSSSS",
-  "SSSSSSSSSSSPSSSSSSSSSS",
-  "SSSSSSSSSSSPSSSTSSSSSS",
-  "SSSSSSSSSSSPSSTTTSSSSS",
-  "SSSSPSSSPSSPSTTPSTSSSS",
-  "SSSSSSSSSSSPSSTTSSSSSS",
-  "SSSSSSSSSSSPSSSTSSSSSS"
+  "SSSSSSSSSSSPSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSTTSSSSSSPSSSSSSSSSSSSSSSSSSSSSS",
+  "SSTTTTSSSSSPSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSTSTSSSSSPSSSSTSSSSSSSSSSSSSSSSS",
+  "SSSSTSSSSSSPSSSSTTSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSTSPSSSTTTTSSSSSSSSSSSSSSS",
+  "SSSSPSTSPSTPSSSPTSSSSSSSSSSSSSSSSS",
+  "SSSSTTTTSTTPSSSSSSSSSSSSSPSSSSPSSS",
+  "SSSSTTTTTTSPSSSSSTTTSSSSPPPPPPPSSS",
+  "SSSTTTTTTTSPSSSSSSTSSSSPPPPPPPPPSS",
+  "SSSSTTTTTSSPPPPPPPPPPPPPPPPPPPPPPP",
+  "SSSSTTTTTSSPSSSSSSSSSSSPPPPPPPPPPS",
+  "SSSSSSTTSTSPSSSSSSSSSSSSPPPPPPPSPS",
+  "SSSSSSSSTSTPSSSSSSSSSSSSSSSSSSSSPS",
+  "SSSSSSSSSSSPSSSSSSSSSSSSSSSSSSSSPS",
+  "SSSSSSSSSSSPSSSTSSSSSSSSSSSSSSSSPS",
+  "SSSSSSSSSSSPSSTTTSSSSSSSSPSSSSPSPS",
+  "SSSSPSSSPSSPSTTPSTSSSSSPPPPPPPPPPS",
+  "SSSSSSSSSSSPSSTTSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSTSSSSSSSSSSSSSSSSSS"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111111",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -154,6 +154,66 @@
   },
   {
    "type": "rocher-noir",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 1
   },
@@ -164,7 +224,12 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 1
   },
   {
@@ -199,6 +264,11 @@
   },
   {
    "type": "rocher-noir",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 3
   },
@@ -214,7 +284,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 3
   },
   {
@@ -224,7 +294,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 4
   },
   {
@@ -234,7 +304,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 5
   },
   {
@@ -259,6 +329,11 @@
   },
   {
    "type": "rocher-noir",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 7
   },
@@ -273,8 +348,38 @@
    "y": 7
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 7
+  },
+  {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 7
   },
   {
@@ -304,7 +409,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 8
   },
   {
@@ -324,7 +429,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 9
   },
   {
@@ -349,7 +454,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 11
   },
   {
@@ -359,7 +464,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 12
   },
   {
@@ -369,7 +474,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 13
   },
   {
@@ -384,12 +489,17 @@
   },
   {
    "type": "rocher-noir",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 15
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 15
   },
   {
@@ -408,8 +518,28 @@
    "y": 16
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 16
+  },
+  {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 16
   },
   {
@@ -439,7 +569,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 17
   },
   {
@@ -450,6 +580,16 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 18
   },
   {
@@ -556,6 +696,66 @@
    "type": "rocher-noir",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -567,6 +767,15 @@
    "lumiere": 1
   },
   "stele": {
+   "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "banc": {
    "bloque": 1
   }
  },
@@ -600,6 +809,26 @@
    "type": "chapelle",
    "x": 15,
    "y": 15
+  },
+  {
+   "type": "maison-pierre",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "maison-sombre",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "maison-pierre",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "maison-sombre",
+   "x": 30,
+   "y": 14
   }
  ],
  "entrees": [
@@ -846,7 +1075,7 @@
  ],
  "passages": [
   {
-   "x": 21,
+   "x": 33,
    "y": 10,
    "carte": "gorges-electriques",
    "vx": 1,
@@ -893,6 +1122,41 @@
    "carte": "maison-pic-corbeau",
    "vx": 3,
    "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "chez-pic-corbeau-leon",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 7,
+   "carte": "chez-pic-corbeau-camille",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "carte": "chez-pic-corbeau-ambre",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "carte": "chez-pic-corbeau-ornithologue-plume",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 16,
+   "carte": "chez-pic-corbeau-chroniqueur-oswald",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "brumefer",

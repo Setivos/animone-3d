@@ -24,7 +24,6 @@ typedef struct {
 static int SAISIE_ON;        /* une saisie de texte est ouverte : les lettres du clavier ne sont plus des commandes */
 static Entrees IN;
 static int MESURES; static float IPS;     /* les mesures à l'écran (main.c, mesuresDessiner) */
-static SDL_GameController *MANETTE;
 static int GAUCHER, GAUCHER_OPT;          /* Options : gaucher (au doigt, le bâton à droite et le bouton A à gauche) */
 static int AUTOTEST;         /* un scénario de test joue à la place du joueur */
 
@@ -52,6 +51,17 @@ static int btTenu(int bt) {          /* ce bouton est-il tenu ? (ZL et ZR sont d
     static const int SDLB[BT_N] = {SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_BUTTON_B, SDL_CONTROLLER_BUTTON_X, SDL_CONTROLLER_BUTTON_Y, SDL_CONTROLLER_BUTTON_LEFTSHOULDER,
         SDL_CONTROLLER_BUTTON_RIGHTSHOULDER, -1, -1, SDL_CONTROLLER_BUTTON_START, SDL_CONTROLLER_BUTTON_BACK};
     return bt >= 0 && bt < BT_N && SDLB[bt] >= 0 && SDL_GameControllerGetButton(MANETTE, SDLB[bt]);
+}
+/* les touches choisies avant la version où les boutons de la Switch ont repris leur vrai nom (manette.h) : elles restent sur le même
+   bouton de la manette, donc A et B, X et Y changent de nom ; une touche de départ reste celle de départ */
+static void touchesRenommer(int *t) {
+    static const int VRAI[BT_N] = {BT_B, BT_A, BT_Y, BT_X, BT_L, BT_R, BT_ZL, BT_ZR, BT_PLUS, BT_MOINS};
+    for (int k = 0; k < ACT_N; k++) if (t[k] != ACT_DEFAUT[k]) t[k] = VRAI[t[k]];
+}
+/* une action prend ce bouton ; l'action qui l'avait prend l'ancien (sinon un appui ferait les deux). Courir se tient : il peut partager. */
+static void toucheChoisir(int act, int bt) {
+    if (act != ACT_COURIR) for (int k = 0; k < ACT_N; k++) if (k != act && k != ACT_COURIR && touches[k] == bt) touches[k] = touches[act];
+    touches[act] = bt;
 }
 static int gachettes[2];             /* ZL et ZR enfoncées à l'image d'avant (un appui = un passage du seuil) */
 static void entreesBouton(int bt) {   /* un bouton appuyé : les actions qui l'ont */
@@ -118,11 +128,10 @@ static void entreesEvenement(SDL_Event *e) {
     case SDL_TEXTINPUT:
         if (SAISIE_ON) { size_t l = strlen(e->text.text); if (IN.ntexte + (int)l < (int)sizeof IN.texte) { memcpy(IN.texte + IN.ntexte, e->text.text, l); IN.ntexte += (int)l; IN.texte[IN.ntexte] = 0; } }
         break;
-    case SDL_CONTROLLERDEVICEADDED: if (!MANETTE) MANETTE = SDL_GameControllerOpen(e->cdevice.which); break;
-    case SDL_CONTROLLERDEVICEREMOVED:
-        if (MANETTE && !SDL_GameControllerGetAttached(MANETTE)) { SDL_GameControllerClose(MANETTE); MANETTE = NULL; }
-        break;
+    case SDL_CONTROLLERDEVICEADDED: manetteArrivee(e->cdevice.which); break;
+    case SDL_CONTROLLERDEVICEREMOVED: manettePartie(e->cdevice.which); break;
     case SDL_CONTROLLERBUTTONDOWN:
+        if (!manetteJoueur1(e->cbutton.which, 1) || (Sint32)(SDL_GetTicks() - e->cbutton.timestamp) > APPUI_VIEUX) break;
         switch (e->cbutton.button) {
         case SDL_CONTROLLER_BUTTON_RIGHTSTICK: IN.zoom = 1; break;
         case SDL_CONTROLLER_BUTTON_LEFTSTICK: IN.geste = 1; break;
@@ -134,6 +143,7 @@ static void entreesEvenement(SDL_Event *e) {
         }
         break;
     case SDL_CONTROLLERAXISMOTION:
+        if (!manetteJoueur1(e->caxis.which, abs(e->caxis.value) > 16000)) break;
         if (e->caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERLEFT || e->caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT) {
             int k = e->caxis.axis == SDL_CONTROLLER_AXIS_TRIGGERRIGHT, en = e->caxis.value > 16000;
             if (en && !gachettes[k]) { entreesBouton(k ? BT_ZR : BT_ZL); if (k && toucheAttend < 0) IN.recentrer = 1; }   /* ZR : aussi recentrer la caméra */
@@ -194,6 +204,21 @@ static void entreesDebut(void) {
     IN.zoom = IN.recentrer = IN.mesures = 0; IN.zoomPlus = 0;
     IN.lb = IN.rb = 0; IN.ntexte = 0; IN.texte[0] = 0; IN.effacer = 0;
 }
+/* le stick gauche dans un menu : un coup de stick = un appui sur la croix, tenu = ça défile (le jeu ne lisait que la croix).
+   « menu » : un menu est ouvert (stickMenu, main.c) ; ouvert avec le stick déjà poussé (on marchait), on attend qu'il revienne au milieu. */
+static void entreesStick(float dt, int menu) {
+    static int dir, bloque; static float rep;
+    float x = 0, y = 0;
+    if (MANETTE) { x = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTX) / 32767.f; y = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTY) / 32767.f; }
+    float s = dir ? .4f : .6f;                    /* (deux seuils : un stick qui tremble ne compte pas deux fois) */
+    int d = fabsf(x) > fabsf(y) ? (x < -s ? 3 : x > s ? 4 : 0) : (y < -s ? 1 : y > s ? 2 : 0);
+    if (!menu) { bloque = d != 0; dir = d; return; }
+    if (bloque) { if (!d) bloque = dir = 0; return; }
+    int coup = 0;
+    if (d != dir) { dir = d; rep = .38f; coup = d; }
+    else if (d && (rep -= dt) <= 0) { rep = .12f; coup = d; }
+    if (coup == 1) IN.haut = 1; if (coup == 2) IN.bas = 1; if (coup == 3) IN.gauche = 1; if (coup == 4) IN.droite = 1;
+}
 /* après les événements : les commandes « tenues » */
 static void entreesTenues(void) {
     IN.mx = IN.my = IN.cam = 0; IN.courir = 0; IN.zoomTenu = 0;
@@ -212,6 +237,7 @@ static void entreesTenues(void) {
     IN.fleches = k[SDL_SCANCODE_LEFT] || k[SDL_SCANCODE_RIGHT] || k[SDL_SCANCODE_UP] || k[SDL_SCANCODE_DOWN] || k[SDL_SCANCODE_A] || k[SDL_SCANCODE_D] || k[SDL_SCANCODE_W] || k[SDL_SCANCODE_S];
     if (MANETTE) for (int b = SDL_CONTROLLER_BUTTON_DPAD_UP; b <= SDL_CONTROLLER_BUTTON_DPAD_RIGHT; b++) if (SDL_GameControllerGetButton(MANETTE, (SDL_GameControllerButton)b)) IN.fleches = 1;
     if (MANETTE) {
+        for (int k = 0; k < 2; k++) if (!btTenu(k ? BT_ZR : BT_ZL)) gachettes[k] = 0;      /* (relâchée sans qu'on l'ait vu : le prochain appui compte) */
         float sx = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTX) / 32767.f, sy = SDL_GameControllerGetAxis(MANETTE, SDL_CONTROLLER_AXIS_LEFTY) / 32767.f;
         if (fabsf(sx) > 0.2f || fabsf(sy) > 0.2f) { IN.mx += sx; IN.my += sy; }
         if (sx * sx + sy * sy > 0.96f * 0.96f) IN.courir = 1;      /* stick poussé à fond */

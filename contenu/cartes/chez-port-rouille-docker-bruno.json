@@ -1,0 +1,138 @@
+{
+ "nom": "Chez Docker Bruno",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "bbbbbbbb",
+  "bbyyybbb",
+  "bbyyybbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbBbbbb"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "chevet",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "tonneau",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "cordages",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "aquarium",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "poele",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "table",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 6,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "chevet": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "tonneau": {
+   "bloque": 1
+  },
+  "cordages": {
+   "bloque": 1
+  },
+  "aquarium": {
+   "bloque": 1
+  },
+  "poele": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "tabouret": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "port-rouille",
+   "vx": 32,
+   "vy": 4,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#dcecf2",
+ "chez": "port-rouille:10"
+}

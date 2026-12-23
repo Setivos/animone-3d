@@ -147,7 +147,9 @@ static void q3Commencee(int i) {      /* une quête qui commence : on la suit, s
 }
 
 /* ---------------------------------------------------------------- parler : donner une quête, une étape, la rendre */
-static int q3Lui(const Habitant *h, const char *carte, const char *qui) { return qui[0] && !strcmp(h->nom, qui) && (!carte[0] || !strcmp(carte, C.id)); }
+/* (chez lui la nuit, un habitant reste celui de son village : h->orig, vie_village.h) */
+static int q3Lui(const Habitant *h, const char *carte, const char *qui) { return qui[0] && !strcmp(h->nom, qui) && (!carte[0] || !strcmp(carte, C.id) || !strcmp(carte, h->orig)); }
+static int vvOuEst(const char *qui, const char *carte, float *x, float *z);      /* vie_village.h */
 static void q3Jouer(cJSON *n, Habitant *h) { H.racine = n; H.qui = h ? (int)(h - C.pnj) : -1; replNoeud(n); }
 static cJSON *q3Action(cJSON *n, const char *type) {
     cJSON *l = cJSON_GetObjectItem(n, "actions"), *a = cJSON_CreateObject(); if (!l) l = cJSON_AddArrayToObject(n, "actions");
@@ -347,6 +349,8 @@ static int q3Chemin(const char *vers) {         /* la première porte à prendre
     snprintf(Q3.routeCle, sizeof Q3.routeCle, "%s", cle); Q3.routeOk = 0; Q3.routeNom[0] = 0; carteMondeCharger();
     static int portes; if (!portes) { portes = 1; cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(q3J(), "acces")) { int x = cmIdx(jstr(o, "carte", "")), y = cmIdx(jstr(o, "vers", "")); if (x >= 0 && y >= 0 && CM.z[x].nvois < 20) CM.z[x].vois[CM.z[x].nvois++] = (unsigned char)y; } }
     int a = cmIdx(C.id), b = cmIdx(vers); if (b < 0) return 0;
+    if (a < 0 && !strncmp(C.id, "chez-", 5) && C.npass) {      /* dans la maison d'un habitant : d'abord sortir (elles ne sont pas sur la carte du monde) */
+        int v = cmMontree(C.id); Q3.routeX = C.pass[0].x + .5f; Q3.routeZ = C.pass[0].y + .5f; snprintf(Q3.routeNom, sizeof Q3.routeNom, "%s", CM.z[v >= 0 ? v : b].nom); return Q3.routeOk = 1; }
     snprintf(Q3.routeNom, sizeof Q3.routeNom, "%s", CM.z[b].nom); if (a < 0) return 0;
     static short av[CM_MAX], f[CM_MAX]; for (int i = 0; i < CM_MAX; i++) av[i] = -1; int n = 0, t = 0; f[n++] = (short)b; av[b] = (short)b;
     /* depuis le but, à l'envers : les passages vont presque toujours dans les deux sens, mais on ne suit que ceux qui existent vraiment */
@@ -364,6 +368,7 @@ static const char *q3CarteBut(int i) {
 static int q3But(int i, float *x, float *z, char *lieu, size_t n) {
     const EtapeQ *e = q3Courante(i); const char *ca = q3CarteBut(i), *qui = !e ? QU[i].donQui : e->type == QO_PARLER ? e->id : ""; lieu[0] = 0;
     if (!ca[0]) return 0;
+    { int o = qui[0] ? vvOuEst(qui, ca, x, z) : 0; if (o) { if (o == 2) snprintf(lieu, n, "Chez %s", qui); return o; } }      /* rentré chez lui : sa porte ; dans sa maison : lui */
     if (strcmp(ca, C.id)) { int ok = q3Chemin(ca); *x = Q3.routeX; *z = Q3.routeZ; snprintf(lieu, n, ok ? "Vers : %s" : "Lieu : %s", Q3.routeNom); return ok ? 2 : 0; }
     if (qui[0]) for (int k = 0; k < C.npnj; k++) if (!C.pnj[k].cache && !strcmp(C.pnj[k].nom, qui)) { *x = C.pnj[k].x; *z = C.pnj[k].z; return 1; }
     if (e && e->j && e->type == QO_ALLER && (cJSON_GetObjectItem(e->j, "x") || cJSON_GetObjectItem(e->j, "lieu"))) { q3Lieux(e); if (Q3.nlieu) { *x = Q3.lieu[0].x + .5f; *z = Q3.lieu[0].z + .5f; return 1; } }
