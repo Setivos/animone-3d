@@ -297,6 +297,16 @@ static int maisonPlusMajPage(int retour) {
     return 1;
 }
 static float mpPara(const char *t, float x, float y, float w, float taille, unsigned c) { return y + texteBloc(t, x, y, w, taille * ECH, C4(c, 1)) * taille * ECH * 1.3f + 14 * ECH; }
+/* l'icône d'une ligne : le premier meuble d'un ensemble, la récompense d'un palier (icones.h) */
+static void ensPieceId(cJSON *e, int i, char *id, size_t n) { cJSON *q = cJSON_GetArrayItem(cJSON_GetObjectItem(e, "pieces"), i); snprintf(id, n, "meuble-%s-%s", cJSON_IsString(q) ? q->valuestring : "", jstr(e, "style", "")); }
+static void maisonIco(int i) {
+    char id[60] = ""; cJSON *a = cJSON_GetArrayItem(mpListe("agrandissements"), i);
+    if (maisonVisite() || MP.onglet == MO_LIVRE) snprintf(id, sizeof id, "ui:coeur");
+    else if (MP.onglet == MO_TRAVAUX) snprintf(id, sizeof id, "ui:%s", strstr(jstr(a, "id", ""), "cuisine") ? "cuisine" : "maison");
+    else if (MP.onglet == MO_ENSEMBLES) ensPieceId(cJSON_GetArrayItem(mpListe("ensembles"), i), 0, id, sizeof id);
+    else { char o[40]; lireDon(jstr(palDe(i), "objet", ""), o, sizeof o); snprintf(id, sizeof id, "%s", o[0] && objetDe(o) ? o : "ui:piece"); }
+    ligneIco(id);
+}
 static int maisonPlusDessinerPage(void) {
     if (MN.page != PG_MAISON) return -1;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); char b[260], d[80]; const unsigned N = 0x2f4030, G = 0x6c7f5f;
@@ -311,7 +321,7 @@ static int maisonPlusDessinerPage(void) {
             if (MP.faits >> i & 1) snprintf(d, sizeof d, "complet !"); else snprintf(d, sizeof d, "%d sur %d", ensMeilleur(e, ou, sizeof ou), cJSON_GetArraySize(cJSON_GetObjectItem(e, "pieces"))); }
         else if (MP.onglet == MO_NOTE) { g = jstr(palDe(i), "nom", ""); if (palRecu(i)) snprintf(d, sizeof d, "reçu"); else if (maisonNote() >= (int)jnum(palDe(i), "points", 0)) snprintf(d, sizeof d, "à prendre !"); else snprintf(d, sizeof d, "%d points", (int)jnum(palDe(i), "points", 0)); }
         else { g = MP.livre[i].texte; snprintf(d, sizeof d, "%s", MP.livre[i].de); }
-        ligneListe(k, i == MN.sel, g, d); }
+        maisonIco(i); ligneListe(k, i == MN.sel, g, d); }
     defilement(nl);
     if (maisonVisite()) {
         y = mpPara("Choisis un petit mot : il restera dans son livre d'or, et tout le monde pourra voir que tu es passé.", dx, y, dw, 24, N);
@@ -324,7 +334,9 @@ static int maisonPlusDessinerPage(void) {
             barre(dx, y, dw, 14 * ECH, clampf(1 - (float)r / (t > 1 ? t : 1), .02f, 1), 0xffc93f); }
         else if (aDrap(agrDrapeau(a))) mpPara("Cette pièce est construite : décore-la (menu, puis « Décorer »).", dx, y, dw, 22, G);
         else { snprintf(b, sizeof b, "Prix : %d pièces. Durée : %d minutes.", (int)jnum(a, "prix", 0), (int)jnum(a, "minutes", 10)); y = mpPara(b, dx, y, dw, 22, P.argent < (int)jnum(a, "prix", 0) ? 0xb0503a : G);
-            int ok = mpObjets(jstr(a, "objets", ""), 0, o, sizeof o); if (o[0]) { snprintf(b, sizeof b, "Matériaux : %s.", o); y = mpPara(b, dx, y, dw, 20, ok ? G : 0xb0503a); }
+            int ok = mpObjets(jstr(a, "objets", ""), 0, o, sizeof o); if (o[0]) { char t[200], id[40]; (void)ok; snprintf(t, sizeof t, "%s", jstr(a, "objets", ""));
+                for (char *q = strtok(t, ","); q; q = strtok(NULL, ",")) { while (*q == ' ') q++; int nb = lireDon(q, id, sizeof id), j = sacCompte(id); if (!objetDe(id) || nb <= 0) continue;
+                    snprintf(b, sizeof b, "%d x %s (tu en as %d)", nb, objetNom(id), j); y = pageLigneIco(id, b, y, j < nb ? 0xb0503a : G); } }
             if (av && !aDrap(agrDrapeau(av))) { snprintf(b, sizeof b, "D'abord : %s.", jstr(av, "nom", "")); mpPara(b, dx, y, dw, 22, 0xb0503a); } }
         aide("A : construire    L / R : ensembles, note, livre d'or    B : retour"); }
     else if (MP.onglet == MO_ENSEMBLES && MN.sel < nl) { cJSON *e = cJSON_GetArrayItem(mpListe("ensembles"), MN.sel), *p; char ou[32], t[80]; int n = ensMeilleur(e, ou, sizeof ou), fait = MP.faits >> MN.sel & 1;
@@ -332,14 +344,14 @@ static int maisonPlusDessinerPage(void) {
         ensBonusTexte(e, t, sizeof t); snprintf(b, sizeof b, "Dans une même pièce : %s.", t); y = mpPara(b, dx, y, dw, 22, fait ? 0x3a8a4a : G);
         cJSON_ArrayForEach(p, cJSON_GetObjectItem(e, "pieces")) if (cJSON_IsString(p)) { char id[48]; snprintf(id, sizeof id, "meuble-%s-%s", p->valuestring, jstr(e, "style", ""));
             int ici = n && ensPose(p->valuestring, jstr(e, "style", ""), ou), sac = sacCompte(id) > 0, aill = ensPose(p->valuestring, jstr(e, "style", ""), NULL);
-            disque(dx + 12 * ECH, y + 14 * ECH, 9 * ECH, C4(ici ? 0x6cc070 : sac || aill ? 0xffc93f : 0xd9d0c4, 1)); texte(objetDe(id) ? objetNom(id) : p->valuestring, dx + 34 * ECH, y, 21 * ECH, C4(N, 1));
-            const char *q = ici ? "posé" : sac ? "dans le sac" : aill ? "dans une autre pièce" : "à trouver"; texte(q, dx + dw - largeurTexte(q, 18 * ECH), y + 2 * ECH, 18 * ECH, C4(G, 1)); y += 34 * ECH; }
+            disque(dx + 18 * ECH, y + 14 * ECH, 18 * ECH, C4(ici ? 0x6cc070 : sac || aill ? 0xffc93f : 0xd9d0c4, .55f)); if (objetDe(id)) iconeObjet(id, dx + 18 * ECH, y + 14 * ECH, 36 * ECH, ici || sac || aill ? 1 : .55f); texte(objetDe(id) ? objetNom(id) : p->valuestring, dx + 46 * ECH, y, 21 * ECH, C4(N, 1));
+            const char *q = ici ? "posé" : sac ? "dans le sac" : aill ? "dans une autre pièce" : "à trouver"; texte(q, dx + dw - largeurTexte(q, 18 * ECH), y + 2 * ECH, 18 * ECH, C4(G, 1)); y += 40 * ECH; }
         if (n) { snprintf(b, sizeof b, "Le mieux avancé : %s.", pieceNom(ou)); mpPara(b, dx, y + 8 * ECH, dw, 19, G); }
         aide("L / R : note, livre d'or, travaux    B : retour"); }
     else if (MP.onglet == MO_NOTE) { int no = maisonNote(), suiv = 0; for (int i = palNb() - 1; i >= 0; i--) if (no < (int)jnum(palDe(i), "points", 0)) suiv = (int)jnum(palDe(i), "points", 0);
         snprintf(b, sizeof b, "Ta note : %d points", no); texte(b, dx, y, 30 * ECH, C4(N, 1)); y += 48 * ECH; barre(dx, y, dw, 14 * ECH, suiv ? clampf((float)no / suiv, .02f, 1) : 1, 0xff8fb8); y += 34 * ECH;
         y = mpPara(jstr(mpListe("note"), "bonjour", ""), dx, y, dw, 21, N);
-        if (MN.sel < nl) { palTexte(MN.sel, b, sizeof b); char r[300]; snprintf(r, sizeof r, "%s : %s", jstr(palDe(MN.sel), "nom", ""), b); y = mpPara(r, dx, y, dw, 22, 0xa0522a); }
+        if (MN.sel < nl) { palTexte(MN.sel, b, sizeof b); char r[300]; snprintf(r, sizeof r, "%s : %s", jstr(palDe(MN.sel), "nom", ""), b); char id[40]; lireDon(jstr(palDe(MN.sel), "objet", ""), id, sizeof id); y = pageLigneIco(id[0] && objetDe(id) ? id : "ui:piece", r, y, 0xa0522a); }
         mpPara("Des points pour chaque meuble, chaque meuble différent, le jardin, les ensembles complets, les pièces construites, le sol et les murs choisis.", dx, y, dw, 18, G);
         aide("A : prendre la récompense    L / R : livre d'or, travaux, ensembles    B : retour"); }
     else if (MP.onglet == MO_LIVRE) {

@@ -269,4 +269,57 @@ static int modelesEcrire(const char *dossier) {
     #undef ECRIRE
     free(px); glBindFramebuffer(GL_FRAMEBUFFER, 0); return ecrits;
 }
+/* ---- les menus : chaque page avec un sac bien rempli, en PNG (ANIMONE3D_MENUS=<dossier>, pour regarder ; ANIMONE3D_VOIR=<nom>;<nom>… : seulement celles-là,
+   ANIMONE3D_TACTILE=1 : comme au doigt) ---- */
+static int menusEcrire(const char *dossier) {
+    platMkdirP(dossier); char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d); int n = 0;
+    SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H); unsigned char *px = (unsigned char *)malloc((size_t)ECR_L * ECR_H * 4);
+    char voir[600]; snprintf(voir, sizeof voir, ";%s;", getenv("ANIMONE3D_VOIR") ? getenv("ANIMONE3D_VOIR") : "");
+    const char *carte = "bourg-trefle"; ETAT = E_MONDE; histoireCharger(); heureForcee = 11; OPT.rencontres = 0; mondeEntrer(carte, 14.5f, 6.5f); M.banniere = 0; M.nlignes = 0; M.infoT = 0; P.argent = 12850; P.bulles = 14; P.n = 0; P.nsac = 0;
+    static const char *EQ[] = {"trefflin", "bulloutre", "mimouton"}; for (int k = 0; k < 6; k++) { int e = k * 7; for (int i = 0; k < 3 && i < NESP; i++) if (!strcmp(ESP[i].id, EQ[k])) e = i; P.equipe[P.n++] = nouveauMon(e, 8 + k * 5); }
+    P.equipe[1].pv /= 3; snprintf(P.equipe[0].tenu, sizeof P.equipe[0].tenu, "amulette-feuille"); for (int i = 0; i < 80; i++) P.vus[i] = P.attrapes[i] = i % 5 != 3;
+    { cJSON *o; int k = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *t = jstr(o, "type", ""); if (k++ % (!strcmp(t, "meuble") ? 9 : 2) == 0) sacAjouter(jstr(o, "id", ""), 1 + k * 7 % 23); } }
+    plantesCharger(); if (getenv("ANIMONE3D_DOIGT")) { TACTILE = 1; UI_GRAND = 1; }
+    for (int i = 0; i < NCITEM; i++) if (i % 3) { if (!collConnu(CITEM[i].id)) snprintf(P.collec[P.ncollec++], sizeof P.collec[0], "%s", CITEM[i].id); }
+    static const char *PAGES[] = {"menu", "menu-village", "menu-collection", "menu-systeme", "equipe", "fiche", "sac", "sac-soins", "sac-maison", "sac-tresors", "sac-qui", "boutique", "boutique-meubles", "cuisine", "etabli", "marmite", "collections", "commandes", "animopedia", "options", "badges", "carnet", "reserve", "graines", "competences", "aventures", "saison", "maison-travaux", "maison-ensembles", "maison-note", "missions", "apparence", "recu", "combat-menu", "combat-sac", "combat-equipe"};
+    for (size_t p = 0; p < sizeof PAGES / sizeof PAGES[0]; p++) {
+        char c[60]; snprintf(c, sizeof c, ";%s;", PAGES[p]); if (strlen(voir) > 2 && !strstr(voir, c)) continue;
+        const char *q = PAGES[p]; pageOuvrir(PG_AUCUNE); MIS.ouvert = 0; H.carnet = 0; MX.on = 0; ETAT = E_MONDE; static Habitant marchand; memset(&marchand, 0, sizeof marchand); snprintf(marchand.nom, sizeof marchand.nom, "Capucine");
+#define P_EST(x) !strcmp(q, x)
+        if (!strncmp(q, "menu", 4)) { menuOuvrir(); if (q[4]) MN.sel = menuIdx(P_EST("menu-village") ? MN_COMPET : P_EST("menu-collection") ? MN_COLLEC : MN_OPTIONS); }
+        else if (P_EST("equipe")) pageOuvrir(PG_EQUIPE);
+        else if (P_EST("fiche")) { pageOuvrir(PG_FICHE); MN.fiche = 0; }
+        else if (!strncmp(q, "sac", 3)) { pageOuvrir(PG_SAC); sacOnglet(P_EST("sac-soins") ? 1 : P_EST("sac-maison") ? 5 : P_EST("sac-tresors") ? 6 : 0); { int l[MAX_SAC + 1], nl = sacListe(l); if (nl > 9) MN.sel = l[9]; } if (P_EST("sac-qui")) { MN.cible = 1; MN.sel = 0; } }
+        else if (!strncmp(q, "boutique", 8)) { static const char *V[2][9] = {{"bulle", "super-bulle", "baie-douce", "nectar", "etoile-reveil", "repulsif", "graine-tomate", "booster-duel", "lunettes-savant"}, {"meuble-lit-noel", "meuble-canape-standard", "meuble-lampe-asie", "meuble-frigo-moderne", "meuble-bibliotheque", "meuble-plante-standard", "meuble-tapis-noel", "meuble-theiere", "meuble-horloge-rustique"}};
+            for (int k = 0; k < 9; k++) snprintf(marchand.vend[marchand.nvend++], sizeof marchand.vend[0], "%s", V[q[8] != 0][k]); MN.marchand = &marchand; pageOuvrir(PG_BOUTIQUE); MN.sel = 1; }
+        else if (P_EST("cuisine") || P_EST("etabli") || P_EST("marmite")) { V.lieu = q[0] == 'e'; carnetRecettesOuvrir(V.lieu); V.carnet = 0; MN.sel = 2; if (q[0] == 'm') { MX.on = 1; MX.nl = 0; for (int k = 0; k < P.nsac && MX.nl < 12; k++) if (!strcmp(jstr(objetDe(P.sac[k].id), "type", ""), "ingredient")) snprintf(MX.l[MX.nl++], sizeof MX.l[0], "%s", P.sac[k].id); MX.n = 0; for (int k = 0; k < 2; k++) snprintf(MX.ing[MX.n++], sizeof MX.ing[0], "%s", MX.l[k]); } }
+        else if (P_EST("collections")) { pageOuvrir(PG_COLLEC); MN.sel = 1; }
+        else if (P_EST("commandes")) commandesOuvrir();
+        else if (P_EST("animopedia")) { pageOuvrir(PG_DEX); MN.sel = 2; }
+        else if (P_EST("options")) { pageOuvrir(PG_OPTIONS); MN.sel = 1; }
+        else if (P_EST("badges")) { histoireCharger(); poserDrap("badge-feuille"); pageOuvrir(PG_BADGES); }
+        else if (P_EST("carnet")) { for (int i = 0; i < 9 && i < NQU; i++) { char dr[64]; snprintf(dr, sizeof dr, "quete:%s", QU[i].id); poserDrap(dr); } carnetOuvrir(); }
+        else if (P_EST("reserve")) { P.nres = 0; for (int k = 0; k < 9; k++) P.reserve[P.nres++] = nouveauMon(20 + k * 3, 6 + k); reserveOuvrir(0); }
+        else if (P_EST("graines")) { VQ.nliste = 0; for (int p2 = 0; p2 < NPLANTES && VQ.nliste < 9; p2++) snprintf(VQ.liste[VQ.nliste++], 32, "%s", PLANTES[p2].id); pageOuvrir(PG_GRAINES); }
+        else if (P_EST("competences")) pageOuvrir(PG_COMPET);
+        else if (P_EST("aventures")) pageOuvrir(PG_AVENTURES);
+        else if (P_EST("saison")) { progressionCharger(); pageOuvrir(PG_SAISON); MN.sel = 1; }
+        else if (P_EST("missions")) missionsOuvrir();
+        else if (P_EST("apparence")) grOuvrir();
+        else if (!strncmp(q, "maison-", 7)) { MP.onglet = P_EST("maison-travaux") ? MO_TRAVAUX : P_EST("maison-ensembles") ? MO_ENSEMBLES : MO_NOTE; pageOuvrir(PG_MAISON); MN.sel = 1; }
+        else if (P_EST("recu")) { sacAjouter("baie-douce", 3); sacAjouter("meuble-lit-noel", 1); sacAjouter("tarte-baies", 1); dire("Tu reçois 3 x Baie Douce !"); }
+        else { combatDemarrer(3, 9); B.intro = 9; B.etat = P_EST("combat-menu") ? B_MENU : B_EQUIPE; B.nev = B.iev = 0; if (P_EST("combat-sac")) sacOuvrirCombat(); }
+#undef P_EST
+        for (int im = 0; im < 14; im++) {      /* quelques images : les textures et les modèles se lisent au fur et à mesure */
+            TEMPS += .05f; gTime += .05f; IMAGE_NO++; memset(&STATS, 0, sizeof STATS); glViewport(0, 0, ECR_L, ECR_H); glClearColor(.5f, .7f, .9f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            if (im == 13) { if (ETAT == E_COMBAT) combatDessiner3D(); else mondeDessiner3D(); }
+            debut2D(); if (ETAT == E_COMBAT) combatDessiner2D(); else mondeDessiner2D(); fin2D();
+        }
+        SDL_Log("%s : %d appels de dessin", q, STATS.appels);
+        glFinish(); glReadPixels(0, 0, ECR_L, ECR_H, GL_RGBA, GL_UNSIGNED_BYTE, px); for (int k = 3; k < ECR_L * ECR_H * 4; k += 4) px[k] = 255;
+        char ch[700]; snprintf(ch, sizeof ch, "%.590s/%s.png", dossier, q); stbi_flip_vertically_on_write(1); if (stbi_write_png(ch, ECR_L, ECR_H, 4, px, ECR_L * 4)) n++; stbi_flip_vertically_on_write(0);
+        M.nlignes = 0;
+    }
+    free(px); return n;
+}
 #endif
