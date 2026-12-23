@@ -282,7 +282,7 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
                  'contenu/cartes/boutique.json': ('habitants', 'nom'),
-                 'contenu/ferme3d.json': (None, None), 'contenu/musee3d.json': ('especes', 'id'), 'contenu/monde.json': ('zones', 'carte'),
+                 'contenu/ferme3d.json': (None, None), 'contenu/vie3d.json': (None, None), 'contenu/musee3d.json': ('especes', 'id'), 'contenu/monde.json': ('zones', 'carte'),
                  'contenu/quetes3d.json': ('quetes', 'id'), 'contenu/badges.json': ('badges', 'id'), 'contenu/variantes_rares.json': ('variantes', 'id')}
 # … et les autres listes de ces fichiers
 FUSION_PLUS = {'contenu/quetes3d.json': [('acteurs', 'nom+carte+si'), ('acces', 'vers'), ('chapitres', 'id')], 'contenu/monde.json': [('regions', 'id')], 'contenu/badges.json': [('regions', 'id')]}

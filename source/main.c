@@ -90,6 +90,7 @@
 #include "voix.h"          /* celui qui parle : son portrait expressif au-dessus du dialogue ; les visages en combat */
 #include "emotes.h"        /* la roue des gestes du héros */
 #include "reactions.h"     /* les habitants réagissent quand on passe, et à nos gestes */
+#include "vie_village.h"   /* la vie du village : chacun sa maison, ses horaires, ses activités, la pluie, le marché, les fêtes de quartier */
 #include "mode_photo.h"    /* le mode photo : poses, visages, filtres, cadres */
 #include "sons3d.h"        /* les bruitages et musiques d'Animone 2D branchés sur le monde 3D */
 #include "ecrans.h"

@@ -1,0 +1,132 @@
+{
+ "nom": "Chez Conteuse Shéhérazade",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "EEEEEEEE",
+  "EEyyyEEE",
+  "EEyyyEEE",
+  "EEEEEEEE",
+  "EEEEEEEE",
+  "EEEBEEEE"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "chevet",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "bureau",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "longue-vue",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "fauteuil",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "lampe",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "table",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 6,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "chevet": {
+   "bloque": 1
+  },
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "bureau": {
+   "bloque": 1
+  },
+  "longue-vue": {
+   "bloque": 1
+  },
+  "fauteuil": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "tabouret": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "dunebourg",
+   "vx": 19,
+   "vy": 17,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e8dcc6",
+ "chez": "dunebourg:3"
+}

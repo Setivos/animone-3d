@@ -1,0 +1,1164 @@
+{
+ "_aide": "La vie du village (atelier → Vie du village) : la maison de chaque habitant, ses horaires, ses activités, la pluie, le marché du dimanche, les fêtes de quartier. Les maisons et les métiers de départ viennent de tools/vie3d.py.",
+ "actif": true,
+ "horaires": {
+  "lever": 7,
+  "coucher": 21,
+  "dodo": 22.5,
+  "decalage": 50,
+  "vitesse": 1.6
+ },
+ "pluie": {
+  "meteos": [
+   "pluie",
+   "orage"
+  ],
+  "parapluies": 45
+ },
+ "activites": [
+  {
+   "id": "poste",
+   "nom": "Rester à sa place",
+   "poids": 40,
+   "min": 25,
+   "max": 60
+  },
+  {
+   "id": "banc",
+   "nom": "S'asseoir sur un banc",
+   "poids": 14,
+   "min": 15,
+   "max": 35
+  },
+  {
+   "id": "jardiner",
+   "nom": "Arroser les fleurs",
+   "poids": 12,
+   "min": 8,
+   "max": 16
+  },
+  {
+   "id": "balayer",
+   "nom": "Balayer devant chez soi",
+   "poids": 10,
+   "min": 8,
+   "max": 18
+  },
+  {
+   "id": "discuter",
+   "nom": "Bavarder avec un voisin",
+   "poids": 18,
+   "min": 10,
+   "max": 22
+  },
+  {
+   "id": "pecher",
+   "nom": "Pêcher au bord de l'eau",
+   "poids": 8,
+   "min": 20,
+   "max": 45
+  },
+  {
+   "id": "courses",
+   "nom": "Faire ses courses à la boutique",
+   "poids": 8,
+   "min": 8,
+   "max": 16
+  },
+  {
+   "id": "promenade",
+   "nom": "Se promener",
+   "poids": 16,
+   "min": 2,
+   "max": 6
+  },
+  {
+   "id": "lire",
+   "nom": "Lire un livre",
+   "poids": 8,
+   "min": 15,
+   "max": 35
+  },
+  {
+   "id": "gym",
+   "nom": "S'étirer sur la place",
+   "poids": 5,
+   "min": 6,
+   "max": 12
+  },
+  {
+   "id": "maison",
+   "nom": "Passer un moment chez soi",
+   "poids": 8,
+   "min": 15,
+   "max": 40
+  }
+ ],
+ "metiers": [
+  {
+   "id": "voisin",
+   "nom": "Voisin",
+   "aime": []
+  },
+  {
+   "id": "pecheur",
+   "nom": "Pêche",
+   "aime": [
+    "pecher"
+   ],
+   "lever": 6
+  },
+  {
+   "id": "cuisinier",
+   "nom": "Cuisine",
+   "aime": [
+    "courses",
+    "jardiner"
+   ]
+  },
+  {
+   "id": "couturier",
+   "nom": "Couture",
+   "aime": [
+    "maison",
+    "discuter"
+   ]
+  },
+  {
+   "id": "jardinier",
+   "nom": "Jardin",
+   "aime": [
+    "jardiner"
+   ],
+   "lever": 6
+  },
+  {
+   "id": "artisan",
+   "nom": "Atelier",
+   "aime": [
+    "balayer",
+    "courses"
+   ]
+  },
+  {
+   "id": "lettre",
+   "nom": "Livres",
+   "aime": [
+    "lire",
+    "banc"
+   ],
+   "lever": 8,
+   "coucher": 22
+  },
+  {
+   "id": "enfant",
+   "nom": "Enfant",
+   "aime": [
+    "promenade",
+    "gym"
+   ],
+   "coucher": 20
+  },
+  {
+   "id": "nuit",
+   "nom": "Travaille la nuit",
+   "aime": [
+    "promenade",
+    "lire"
+   ],
+   "lever": 16,
+   "coucher": 5
+  },
+  {
+   "id": "facteur",
+   "nom": "Courrier",
+   "aime": [
+    "promenade",
+    "discuter"
+   ],
+   "lever": 6
+  },
+  {
+   "id": "artiste",
+   "nom": "Art",
+   "aime": [
+    "banc",
+    "discuter"
+   ],
+   "lever": 8,
+   "coucher": 22
+  },
+  {
+   "id": "gardien",
+   "nom": "Garde",
+   "aime": [
+    "promenade",
+    "poste"
+   ],
+   "coucher": 23
+  },
+  {
+   "id": "marchand",
+   "nom": "Commerce",
+   "aime": [
+    "courses",
+    "poste"
+   ]
+  }
+ ],
+ "marche": {
+  "actif": true,
+  "jour": 0,
+  "de": 8,
+  "a": 18,
+  "villages": [],
+  "nombre": 3,
+  "remise": 10,
+  "annonce": "C'est dimanche : le marché est ouvert sur la place du quartier !",
+  "stands": [
+   {
+    "id": "primeur",
+    "nom": "Primeur Pomme",
+    "couleur": "#6fbf73",
+    "cheveux": "#8a4b2a",
+    "habit": "#6fbf73",
+    "texte": "Bonjour ! Tout a été cueilli ce matin, à la rosée.",
+    "objets": [
+     "tomate:35",
+     "carotte:30",
+     "salade:30",
+     "mais:30",
+     "fraise:30",
+     "pomme-doree:60",
+     "poire-lune:60",
+     "peche-rose:60"
+    ]
+   },
+   {
+    "id": "boulange",
+    "nom": "Boulangère Brioche",
+    "couleur": "#f2a65a",
+    "cheveux": "#d8a24a",
+    "habit": "#f7e3c4",
+    "texte": "Ça sent bon, hein ? La fournée sort du four !",
+    "objets": [
+     "farine:30",
+     "beurre:50",
+     "fromage:80",
+     "oeuf-moelleux:40",
+     "miel-dore:80",
+     "bonbon-calin:180",
+     "biscuit-calin:150"
+    ]
+   },
+   {
+    "id": "fleuriste",
+    "nom": "Fleuriste Iris",
+    "couleur": "#f49ac1",
+    "cheveux": "#5a3a6a",
+    "habit": "#f49ac1",
+    "texte": "Une fleur pour ta maison ? Ou des graines pour ton jardin ?",
+    "objets": [
+     "fleur-des-champs:20",
+     "tulipe-rose:35",
+     "lavande:35",
+     "graine-fraise:90",
+     "graine-tomate:70",
+     "graine-tournesol:80",
+     "graine-citrouille:120",
+     "graine-ble:40"
+    ]
+   },
+   {
+    "id": "brocante",
+    "nom": "Brocanteur Tino",
+    "couleur": "#8fb8e8",
+    "cheveux": "#d8d4cc",
+    "habit": "#7a5a3a",
+    "texte": "De vieux trésors, sortis du grenier de ma grand-mère !",
+    "objets": [
+     "quartz-rose:150",
+     "coquille-rose:150",
+     "ammonite:150",
+     "feuille-fossile:150",
+     "coquille-fossile:150",
+     "clochette-bleue:150",
+     "planche:60",
+     "verre:120"
+    ]
+   },
+   {
+    "id": "laine",
+    "nom": "Tricoteuse Pelote",
+    "couleur": "#c9a4e8",
+    "cheveux": "#eee8e0",
+    "habit": "#c9a4e8",
+    "texte": "Touche, touche ! C'est de la laine toute douce.",
+    "objets": [
+     "pelote-laine:30",
+     "laine-douce:60",
+     "tissu-coton:60",
+     "coton:40",
+     "plume-legere:45",
+     "tissu-velours:150"
+    ]
+   },
+   {
+    "id": "herboriste",
+    "nom": "Herboriste Sauge",
+    "couleur": "#7fc8b0",
+    "cheveux": "#2f5a46",
+    "habit": "#dcefe2",
+    "texte": "Tisanes, baies et nectar : de quoi remettre un Animone sur pattes.",
+    "objets": [
+     "baie-douce:100",
+     "grande-baie:250",
+     "nectar:900",
+     "tisane-chaude:300",
+     "feuille-the:35",
+     "champignon:40",
+     "pollen-fleuri:40"
+    ]
+   }
+  ]
+ },
+ "fetes": {
+  "actif": true,
+  "liste": [
+   {
+    "id": "soupe",
+    "nom": "La soirée soupe",
+    "jour": 1,
+    "de": 17,
+    "a": 21,
+    "villages": [
+     "village-des-neiges",
+     "minebrune",
+     "port-banquise"
+    ],
+    "hote": "Voisine Cannelle",
+    "texte": "Prends un bol ! Ici, le lundi, on se réchauffe tous ensemble.",
+    "cadeau": "soupe-douce:1"
+   },
+   {
+    "id": "contes",
+    "nom": "La soirée des contes",
+    "jour": 2,
+    "de": 18,
+    "a": 22,
+    "villages": [
+     "dunebourg",
+     "pic-corbeau",
+     "hautebrume",
+     "solaria"
+    ],
+    "hote": "Voisine Cannelle",
+    "texte": "Viens t'asseoir. Il était une fois un tout petit Animone qui avait peur du noir...",
+    "cadeau": "the-miel:1"
+   },
+   {
+    "id": "gouter",
+    "nom": "Le goûter des voisins",
+    "jour": 3,
+    "de": 15,
+    "a": 19,
+    "villages": [
+     "bourg-trefle",
+     "bourg-lanterne",
+     "cratere-ville",
+     "bourg-pastel"
+    ],
+    "hote": "Voisine Cannelle",
+    "texte": "Le mercredi, chacun apporte un gâteau. Goûte celui-là !",
+    "cadeau": "gateau-lait:1"
+   },
+   {
+    "id": "lampions",
+    "nom": "La soirée des lampions",
+    "jour": 4,
+    "de": 18,
+    "a": 22,
+    "villages": [
+     "village-sakura",
+     "noirmarais",
+     "voltaville"
+    ],
+    "hote": "Voisine Cannelle",
+    "texte": "Regarde toutes ces lumières... On dirait des étoiles descendues au village.",
+    "cadeau": "mochi-sakura:1"
+   },
+   {
+    "id": "bal",
+    "nom": "Le bal du port",
+    "jour": 5,
+    "de": 18,
+    "a": 22,
+    "villages": [
+     "port-bleu",
+     "port-maree",
+     "port-rouille",
+     "bourg-corail"
+    ],
+    "hote": "Voisine Cannelle",
+    "texte": "Ce soir, on danse ! Allez, viens sur la place !",
+    "cadeau": "sirop-lavande:1"
+   },
+   {
+    "id": "voisins",
+    "nom": "La fête du quartier",
+    "jour": 6,
+    "de": 16,
+    "a": 21,
+    "villages": [
+     "moussebourg",
+     "ronceval",
+     "fumebourg",
+     "cite-engrenage"
+    ],
+    "hote": "Voisine Cannelle",
+    "texte": "C'est la fête du quartier ! Sers-toi au buffet, il y en a pour tout le monde.",
+    "cadeau": "pizza-village:1"
+   }
+  ]
+ },
+ "phrases": {
+  "bavardage": [
+   "Tu as vu mes tomates ?",
+   "Il paraît qu'un Animone doré rôde dans le coin...",
+   "Non ? Vraiment ?",
+   "Et là, il a mangé toute la tarte !",
+   "Hihi !",
+   "Tu viens prendre un thé, ce soir ?",
+   "Avec plaisir !",
+   "Mon toit grince un peu, la nuit.",
+   "Dimanche, je vais au marché.",
+   "J'ai retrouvé mon chapeau... sous mon chat !",
+   "Quelle belle journée !",
+   "Je t'apporterai un bout de gâteau.",
+   "Tu as bien dormi ?",
+   "Comme un bébé Animone !"
+  ],
+  "pluie": [
+   "Quelle averse !",
+   "Mes chaussettes sont trempées...",
+   "Ça va bien s'arrêter.",
+   "Les fleurs, elles, sont contentes !",
+   "Viens t'abriter !"
+  ],
+  "marche": [
+   "Hmm, ça a l'air bon !",
+   "Je prends celui-là !",
+   "Tout est si frais !",
+   "Oh, qu'il est mignon !",
+   "J'aurais dû prendre un plus grand panier."
+  ],
+  "fete": [
+   "Vive le quartier !",
+   "Lalala !",
+   "Encore une danse !",
+   "Tu as goûté le gâteau ?",
+   "Quelle belle soirée !"
+  ]
+ },
+ "villages": {
+  "bourg-trefle": {
+   "place": [
+    27,
+    9
+   ]
+  },
+  "port-bleu": {
+   "place": [
+    32,
+    10
+   ]
+  },
+  "moussebourg": {
+   "place": [
+    32,
+    10
+   ]
+  },
+  "dunebourg": {
+   "place": [
+    32,
+    9
+   ]
+  },
+  "village-sakura": {
+   "place": [
+    32,
+    10
+   ]
+  },
+  "village-des-neiges": {
+   "place": [
+    32,
+    10
+   ]
+  },
+  "port-rouille": {
+   "place": [
+    29,
+    7
+   ]
+  },
+  "bourg-lanterne": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "cite-engrenage": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "fumebourg": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "noirmarais": {
+   "place": [
+    27,
+    7
+   ]
+  },
+  "ronceval": {
+   "place": [
+    27,
+    9
+   ]
+  },
+  "voltaville": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "pic-corbeau": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "hautebrume": {
+   "place": [
+    27,
+    7
+   ]
+  },
+  "minebrune": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "port-maree": {
+   "place": [
+    29,
+    8
+   ]
+  },
+  "bourg-corail": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "cratere-ville": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "port-banquise": {
+   "place": [
+    27,
+    10
+   ]
+  },
+  "solaria": {
+   "place": [
+    27,
+    7
+   ]
+  },
+  "bourg-pastel": {
+   "place": [
+    39,
+    13
+   ]
+  }
+ },
+ "habitants": {
+  "bourg-trefle:5": {
+   "nom": "Lili",
+   "chez": "chez-bourg-trefle-lili",
+   "metier": "voisin"
+  },
+  "bourg-trefle:31": {
+   "nom": "Archiviste Eloi",
+   "chez": "chez-bourg-trefle-archiviste-eloi",
+   "metier": "lettre"
+  },
+  "bourg-trefle:32": {
+   "nom": "Facteur Émile",
+   "chez": "chez-bourg-trefle-facteur-emile",
+   "metier": "facteur"
+  },
+  "bourg-trefle:4": {
+   "nom": "Mamie Rose",
+   "chez": "maison-rose",
+   "metier": "cuisinier"
+  },
+  "port-bleu:15": {
+   "nom": "Inès",
+   "chez": "chez-port-bleu-ines",
+   "metier": "voisin"
+  },
+  "port-bleu:16": {
+   "nom": "Lou",
+   "chez": "chez-port-bleu-lou",
+   "metier": "voisin"
+  },
+  "port-bleu:17": {
+   "nom": "Juliette",
+   "chez": "chez-port-bleu-juliette",
+   "metier": "voisin"
+  },
+  "port-bleu:18": {
+   "nom": "Pêcheuse Lou",
+   "chez": "chez-port-bleu-pecheuse-lou",
+   "metier": "pecheur"
+  },
+  "port-bleu:19": {
+   "nom": "Petit Malo",
+   "chez": "chez-port-bleu-petit-malo",
+   "metier": "enfant"
+  },
+  "moussebourg:3": {
+   "nom": "Sage Morille",
+   "chez": "chez-moussebourg-sage-morille",
+   "metier": "lettre"
+  },
+  "moussebourg:9": {
+   "nom": "Tom",
+   "chez": "chez-moussebourg-tom",
+   "metier": "voisin"
+  },
+  "moussebourg:10": {
+   "nom": "Gabriel",
+   "chez": "chez-moussebourg-gabriel",
+   "metier": "voisin"
+  },
+  "moussebourg:11": {
+   "nom": "Elsa",
+   "chez": "chez-moussebourg-elsa",
+   "metier": "voisin"
+  },
+  "moussebourg:12": {
+   "nom": "Assistante Pervenche",
+   "chez": "chez-moussebourg-assistante-pervenche",
+   "metier": "lettre"
+  },
+  "moussebourg:13": {
+   "nom": "Cueilleuse Girolle",
+   "chez": "chez-moussebourg-cueilleuse-girolle",
+   "metier": "jardinier"
+  },
+  "moussebourg:14": {
+   "nom": "Botaniste Cèpe",
+   "chez": "chez-moussebourg-botaniste-cepe",
+   "metier": "jardinier"
+  },
+  "moussebourg:16": {
+   "nom": "Juge Paillette",
+   "chez": "chez-moussebourg-juge-paillette",
+   "metier": "artiste"
+  },
+  "dunebourg:3": {
+   "nom": "Conteuse Shéhérazade",
+   "chez": "chez-dunebourg-conteuse-sheherazade",
+   "metier": "lettre"
+  },
+  "dunebourg:9": {
+   "nom": "Félix",
+   "chez": "chez-dunebourg-felix",
+   "metier": "voisin"
+  },
+  "dunebourg:10": {
+   "nom": "Gabriel",
+   "chez": "chez-dunebourg-gabriel",
+   "metier": "voisin"
+  },
+  "dunebourg:11": {
+   "nom": "Enzo",
+   "chez": "chez-dunebourg-enzo",
+   "metier": "voisin"
+  },
+  "dunebourg:12": {
+   "nom": "Apprenti Kemet",
+   "chez": "chez-dunebourg-apprenti-kemet",
+   "metier": "artisan"
+  },
+  "dunebourg:13": {
+   "nom": "Marchand Omar",
+   "chez": "chez-dunebourg-marchand-omar",
+   "metier": "marchand"
+  },
+  "dunebourg:14": {
+   "nom": "Vieux Rachid",
+   "chez": "chez-dunebourg-vieux-rachid",
+   "metier": "voisin"
+  },
+  "dunebourg:15": {
+   "nom": "Chroniqueuse Albane",
+   "chez": "chez-dunebourg-chroniqueuse-albane",
+   "metier": "lettre"
+  },
+  "village-sakura:6": {
+   "nom": "Sage Kenji",
+   "chez": "chez-village-sakura-sage-kenji",
+   "metier": "lettre"
+  },
+  "village-sakura:11": {
+   "nom": "Alice",
+   "chez": "chez-village-sakura-alice",
+   "metier": "voisin"
+  },
+  "village-sakura:12": {
+   "nom": "Gaspard",
+   "chez": "chez-village-sakura-gaspard",
+   "metier": "voisin"
+  },
+  "village-sakura:13": {
+   "nom": "Capucine",
+   "chez": "chez-village-sakura-capucine",
+   "metier": "voisin"
+  },
+  "village-sakura:14": {
+   "nom": "Jardinière Sayo",
+   "chez": "chez-village-sakura-jardiniere-sayo",
+   "metier": "jardinier"
+  },
+  "village-sakura:15": {
+   "nom": "Petite Aiko",
+   "chez": "chez-village-sakura-petite-aiko",
+   "metier": "enfant"
+  },
+  "village-sakura:18": {
+   "nom": "Gardien Tomoe",
+   "chez": "chez-village-sakura-gardien-tomoe",
+   "metier": "gardien"
+  },
+  "village-des-neiges:13": {
+   "nom": "Anna",
+   "chez": "chez-village-des-neiges-anna",
+   "metier": "voisin"
+  },
+  "village-des-neiges:14": {
+   "nom": "Enzo",
+   "chez": "chez-village-des-neiges-enzo",
+   "metier": "voisin"
+  },
+  "village-des-neiges:15": {
+   "nom": "Malo",
+   "chez": "chez-village-des-neiges-malo",
+   "metier": "voisin"
+  },
+  "village-des-neiges:16": {
+   "nom": "Guide Bjarne",
+   "chez": "chez-village-des-neiges-guide-bjarne",
+   "metier": "gardien"
+  },
+  "village-des-neiges:17": {
+   "nom": "Cuisinier Hugo",
+   "chez": "chez-village-des-neiges-hugo",
+   "metier": "cuisinier"
+  },
+  "village-des-neiges:7": {
+   "nom": "Petite Lina",
+   "chez": "chalet-lina",
+   "metier": "enfant"
+  },
+  "port-rouille:7": {
+   "nom": "Romane",
+   "chez": "chez-port-rouille-romane",
+   "metier": "voisin"
+  },
+  "port-rouille:8": {
+   "nom": "Théo",
+   "chez": "chez-port-rouille-theo",
+   "metier": "voisin"
+  },
+  "port-rouille:9": {
+   "nom": "Théo",
+   "chez": "chez-port-rouille-theo-2",
+   "metier": "voisin"
+  },
+  "port-rouille:10": {
+   "nom": "Docker Bruno",
+   "chez": "chez-port-rouille-docker-bruno",
+   "metier": "pecheur"
+  },
+  "bourg-lanterne:11": {
+   "nom": "Rose",
+   "chez": "chez-bourg-lanterne-rose",
+   "metier": "voisin"
+  },
+  "bourg-lanterne:12": {
+   "nom": "Arthur",
+   "chez": "chez-bourg-lanterne-arthur",
+   "metier": "voisin"
+  },
+  "bourg-lanterne:13": {
+   "nom": "Léa",
+   "chez": "chez-bourg-lanterne-lea",
+   "metier": "voisin"
+  },
+  "bourg-lanterne:14": {
+   "nom": "Allumeuse Lumi",
+   "chez": "chez-bourg-lanterne-allumeuse-lumi",
+   "metier": "nuit"
+  },
+  "cite-engrenage:10": {
+   "nom": "Ambre",
+   "chez": "chez-cite-engrenage-ambre",
+   "metier": "voisin"
+  },
+  "cite-engrenage:11": {
+   "nom": "Enzo",
+   "chez": "chez-cite-engrenage-enzo",
+   "metier": "voisin"
+  },
+  "cite-engrenage:12": {
+   "nom": "Anna",
+   "chez": "chez-cite-engrenage-anna",
+   "metier": "voisin"
+  },
+  "cite-engrenage:13": {
+   "nom": "Cheminot Anselme",
+   "chez": "chez-cite-engrenage-cheminot-anselme",
+   "metier": "artisan"
+  },
+  "cite-engrenage:14": {
+   "nom": "Horloger Tic",
+   "chez": "chez-cite-engrenage-horloger-tic",
+   "metier": "artisan"
+  },
+  "fumebourg:11": {
+   "nom": "Camille",
+   "chez": "chez-fumebourg-camille",
+   "metier": "voisin"
+  },
+  "fumebourg:12": {
+   "nom": "Gaspard",
+   "chez": "chez-fumebourg-gaspard",
+   "metier": "voisin"
+  },
+  "fumebourg:13": {
+   "nom": "Clara",
+   "chez": "chez-fumebourg-clara",
+   "metier": "voisin"
+  },
+  "fumebourg:14": {
+   "nom": "Apprenti Tibo",
+   "chez": "chez-fumebourg-apprenti-tibo",
+   "metier": "artisan"
+  },
+  "noirmarais:10": {
+   "nom": "Manon",
+   "chez": "chez-noirmarais-manon",
+   "metier": "voisin"
+  },
+  "noirmarais:11": {
+   "nom": "Nathan",
+   "chez": "chez-noirmarais-nathan",
+   "metier": "voisin"
+  },
+  "noirmarais:12": {
+   "nom": "Rose",
+   "chez": "chez-noirmarais-rose",
+   "metier": "voisin"
+  },
+  "noirmarais:13": {
+   "nom": "Pêcheur Gaston",
+   "chez": "chez-noirmarais-pecheur-gaston",
+   "metier": "pecheur"
+  },
+  "ronceval:9": {
+   "nom": "Anna",
+   "chez": "chez-ronceval-anna",
+   "metier": "voisin"
+  },
+  "ronceval:10": {
+   "nom": "Elsa",
+   "chez": "chez-ronceval-elsa",
+   "metier": "voisin"
+  },
+  "ronceval:11": {
+   "nom": "Basile",
+   "chez": "chez-ronceval-basile",
+   "metier": "voisin"
+  },
+  "ronceval:12": {
+   "nom": "Fermière Courge",
+   "chez": "chez-ronceval-fermiere-courge",
+   "metier": "jardinier"
+  },
+  "voltaville:10": {
+   "nom": "Camille",
+   "chez": "chez-voltaville-camille",
+   "metier": "voisin"
+  },
+  "voltaville:11": {
+   "nom": "Léa",
+   "chez": "chez-voltaville-lea",
+   "metier": "voisin"
+  },
+  "voltaville:12": {
+   "nom": "Clara",
+   "chez": "chez-voltaville-clara",
+   "metier": "voisin"
+  },
+  "voltaville:13": {
+   "nom": "Électricienne Ampère",
+   "chez": "chez-voltaville-electricienne-ampere",
+   "metier": "artisan"
+  },
+  "voltaville:15": {
+   "nom": "Juge Strass",
+   "chez": "chez-voltaville-juge-strass",
+   "metier": "artiste"
+  },
+  "pic-corbeau:10": {
+   "nom": "Léon",
+   "chez": "chez-pic-corbeau-leon",
+   "metier": "voisin"
+  },
+  "pic-corbeau:11": {
+   "nom": "Camille",
+   "chez": "chez-pic-corbeau-camille",
+   "metier": "voisin"
+  },
+  "pic-corbeau:12": {
+   "nom": "Ambre",
+   "chez": "chez-pic-corbeau-ambre",
+   "metier": "voisin"
+  },
+  "pic-corbeau:13": {
+   "nom": "Ornithologue Plume",
+   "chez": "chez-pic-corbeau-ornithologue-plume",
+   "metier": "lettre"
+  },
+  "pic-corbeau:14": {
+   "nom": "Chroniqueur Oswald",
+   "chez": "chez-pic-corbeau-chroniqueur-oswald",
+   "metier": "lettre"
+  },
+  "hautebrume:9": {
+   "nom": "Côme",
+   "chez": "chez-hautebrume-come",
+   "metier": "voisin"
+  },
+  "hautebrume:10": {
+   "nom": "Anna",
+   "chez": "chez-hautebrume-anna",
+   "metier": "voisin"
+  },
+  "hautebrume:11": {
+   "nom": "Maël",
+   "chez": "chez-hautebrume-mael",
+   "metier": "voisin"
+  },
+  "hautebrume:13": {
+   "nom": "Veilleur Anselme",
+   "chez": "chez-hautebrume-veilleur-anselme",
+   "metier": "nuit"
+  },
+  "hautebrume:14": {
+   "nom": "Maître des arènes Léandre",
+   "chez": "chez-hautebrume-leandre",
+   "metier": "gardien"
+  },
+  "minebrune:9": {
+   "nom": "Elsa",
+   "chez": "chez-minebrune-elsa",
+   "metier": "voisin"
+  },
+  "minebrune:10": {
+   "nom": "Léon",
+   "chez": "chez-minebrune-leon",
+   "metier": "voisin"
+  },
+  "minebrune:11": {
+   "nom": "Malo",
+   "chez": "chez-minebrune-malo",
+   "metier": "voisin"
+  },
+  "minebrune:12": {
+   "nom": "Mineur Pierrot",
+   "chez": "chez-minebrune-mineur-pierrot",
+   "metier": "artisan"
+  },
+  "port-maree:6": {
+   "nom": "Clara",
+   "chez": "chez-port-maree-clara",
+   "metier": "voisin"
+  },
+  "port-maree:7": {
+   "nom": "Simon",
+   "chez": "chez-port-maree-simon",
+   "metier": "voisin"
+  },
+  "port-maree:9": {
+   "nom": "La Maréonne",
+   "chez": "chez-port-maree-la-mareonne",
+   "metier": "pecheur"
+  },
+  "port-maree:10": {
+   "nom": "Petit Mahé",
+   "chez": "chez-port-maree-petit-mahe",
+   "metier": "enfant"
+  },
+  "port-maree:11": {
+   "nom": "Gardien Armel",
+   "chez": "chez-port-maree-gardien-armel",
+   "metier": "gardien"
+  },
+  "bourg-corail:10": {
+   "nom": "Arthur",
+   "chez": "chez-bourg-corail-arthur",
+   "metier": "voisin"
+  },
+  "bourg-corail:11": {
+   "nom": "Elsa",
+   "chez": "chez-bourg-corail-elsa",
+   "metier": "voisin"
+  },
+  "bourg-corail:12": {
+   "nom": "Pêcheur Loïc",
+   "chez": "chez-bourg-corail-pecheur-loic",
+   "metier": "pecheur"
+  },
+  "bourg-corail:13": {
+   "nom": "Cuisinière Vaïana",
+   "chez": "chez-bourg-corail-cuisiniere-vaiana",
+   "metier": "cuisinier"
+  },
+  "bourg-corail:14": {
+   "nom": "Couturière Moana",
+   "chez": "chez-bourg-corail-couturiere-moana",
+   "metier": "couturier"
+  },
+  "bourg-corail:16": {
+   "nom": "Juge Nacre",
+   "chez": "chez-bourg-corail-juge-nacre",
+   "metier": "artiste"
+  },
+  "cratere-ville:9": {
+   "nom": "Chloé",
+   "chez": "chez-cratere-ville-chloe",
+   "metier": "voisin"
+  },
+  "cratere-ville:10": {
+   "nom": "Axel",
+   "chez": "chez-cratere-ville-axel",
+   "metier": "voisin"
+  },
+  "cratere-ville:11": {
+   "nom": "Vieux Tiki",
+   "chez": "chez-cratere-ville-vieux-tiki",
+   "metier": "voisin"
+  },
+  "cratere-ville:12": {
+   "nom": "Forgeronne Pélé",
+   "chez": "chez-cratere-ville-forgeronne-pele",
+   "metier": "artisan"
+  },
+  "cratere-ville:13": {
+   "nom": "Glacier Tom",
+   "chez": "chez-cratere-ville-glacier-tom",
+   "metier": "cuisinier"
+  },
+  "port-banquise:9": {
+   "nom": "Manon",
+   "chez": "chez-port-banquise-manon",
+   "metier": "voisin"
+  },
+  "port-banquise:10": {
+   "nom": "Arthur",
+   "chez": "chez-port-banquise-arthur",
+   "metier": "voisin"
+  },
+  "port-banquise:11": {
+   "nom": "Gardienne Inuka",
+   "chez": "chez-port-banquise-gardienne-inuka",
+   "metier": "gardien"
+  },
+  "port-banquise:12": {
+   "nom": "Peintre Nanouk",
+   "chez": "chez-port-banquise-peintre-nanouk",
+   "metier": "artiste"
+  },
+  "solaria:10": {
+   "nom": "Rose",
+   "chez": "chez-solaria-rose",
+   "metier": "voisin"
+  },
+  "solaria:11": {
+   "nom": "Tom",
+   "chez": "chez-solaria-tom",
+   "metier": "voisin"
+  },
+  "solaria:12": {
+   "nom": "Petite Célia",
+   "chez": "chez-solaria-petite-celia",
+   "metier": "enfant"
+  },
+  "bourg-pastel:2": {
+   "nom": "Papi Fusain",
+   "chez": "chez-bourg-pastel-papi-fusain",
+   "metier": "artiste"
+  },
+  "bourg-pastel:3": {
+   "nom": "Tisserande Lavis",
+   "chez": "chez-bourg-pastel-tisserande-lavis",
+   "metier": "couturier"
+  },
+  "bourg-pastel:4": {
+   "nom": "Petite Craie",
+   "chez": "chez-bourg-pastel-petite-craie",
+   "metier": "enfant"
+  },
+  "bourg-pastel:5": {
+   "nom": "Pâtissière Meringue",
+   "chez": "chez-bourg-pastel-patissiere-meringue",
+   "metier": "cuisinier"
+  },
+  "bourg-pastel:6": {
+   "nom": "Encadreur Onésime",
+   "chez": "chez-bourg-pastel-encadreur-onesime",
+   "metier": "artiste"
+  },
+  "bourg-pastel:7": {
+   "nom": "Aquarelliste Bruine",
+   "chez": "chez-bourg-pastel-aquarelliste-bruine",
+   "metier": "artiste"
+  },
+  "bourg-pastel:8": {
+   "nom": "Grand-mère Sépia",
+   "chez": "chez-bourg-pastel-grand-mere-sepia",
+   "metier": "voisin"
+  },
+  "bourg-pastel:1": {
+   "nom": "Mairesse Sanguine",
+   "chez": "maison-de-la-mairesse",
+   "metier": "lettre"
+  }
+ }
+}

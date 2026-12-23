@@ -190,8 +190,8 @@ static int persosEcrire(const char *dossier) {
     for (int i = 0; i < nm + na; i++) {
         char id[32]; if (i < nm) snprintf(id, sizeof id, "%s", apModele(i, "id")); else snprintf(id, sizeof id, "essai%d", i - nm);
         Look l; lookLire(&l, i < nm ? apModele(i, "look") : ou[i - nm]); PersoM m; memset(&m, 0, sizeof m); persoConstruire(&l, &m);
-        SDL_Log("%s : %d triangles (de loin : %d)", id, m.c.n / 3, m.loin.n / 3);
-        if (getenv("T_LOIN")) { Mesh t = m.c; m.c = m.loin; m.loin = t; }
+        SDL_Log("%s : %d triangles (de loin : %d, au fond : %d)", id, m.c.n / 3, m.loin.n / 3, m.fond.n / 3);
+        if (getenv("T_LOIN")) { Mesh t = m.c, *q = atoi(getenv("T_LOIN")) > 1 ? &m.fond : &m.loin; m.c = *q; *q = t; }
         for (int k = 0; k < (getenv("T_POSES") ? atoi(getenv("T_POSES")) : 5) && k < 5; k++) {
             glViewport(0, 0, T_P, T_P); glClearColor(0, 0, 0, 0); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             V3 oeil = v3(0, 1.18f, 3.4f), cible = v3(0, .76f, 0);

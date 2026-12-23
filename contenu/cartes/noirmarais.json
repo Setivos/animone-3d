@@ -1,50 +1,50 @@
 {
  "nom": "Noirmarais",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "OOOOOOOOOOOPOOOOOOOOOO",
-  "OOOOOOOOOOOPOOOOOOOOOO",
-  "OOOOOOOOOOOPOOOOOOOOOO",
-  "OOOOOOOOOOOPOOOOOOOOOO",
-  "OOOOOOOOOOOPOOOOOOOOOO",
-  "OOOOOOOOOOOPOOSOOOOOOO",
-  "OOSOPOOOPOOPOSSPOOOOOO",
-  "OOSSOOOOOOOPSSSSSOOOOO",
-  "SSSSOOOOOOSPSSSSOOOOOO",
-  "OOSSOOOOOSSPSSSOOOOOOO",
-  "PPPPPPPPPPPPSSOOOOOOOO",
-  "OOOOOOOOOOSPSSSOOSSOOO",
-  "OOOOOOOOOSSPSSOOSSSSOO",
-  "OSSSOOOOOSOPSSOSSOSSSO",
-  "SOSSOOOOOOOPOOOOSSSSOO",
-  "OOSSOOOOOOOPOOOOOSSOSO",
-  "OOSOOOOOOOOPOOOOOOOSSS",
-  "OOOOPOOOPOOPOOOPOOOSSS",
-  "OOOOOOOOOOOPOOOOOOOSSS",
-  "OOOOOOOOOOOPOOOOOOOOSO"
+  "OOOOOOOOOOOPOOOOOOOOOOOOOOOOOOOOOO",
+  "OOOOOOOOOOOPOOOOOOOOOOOOOOOOOPPPOO",
+  "OOOOOOOOOOOPOOOOOOOOOOOOOOOOOPPPOO",
+  "OOOOOOOOOOOPOOOOOOOOOOOOOOOOOPPPOO",
+  "OOOOOOOOOOOPOOOOOOOOOOOOOPOOOOOOOO",
+  "OOOOOOOOOOOPOOSOOOOOOOOOPPPPPPPOOO",
+  "OOSOPOOOPOOPOSSPOOOOOOOPPPPPPPPPOO",
+  "OOSSOOOOOOOPSSSPPPPPPPPPPPPPPPPPPO",
+  "SSSSOOOOOOSPSSSSOOOOOOOPPPPPPPPPPO",
+  "OOSSOOOOOSSPSSSOOOOOOOOOPPPPPPPOPO",
+  "PPPPPPPPPPPPSSOOOOOOOOOOOOOOOOOOPO",
+  "OOOOOOOOOOSPSSSOOSSOOOOOOOOOOOOOPO",
+  "OOOOOOOOOSSPSSOOSSSSOOOOOOOOOOOOPO",
+  "OSSSOOOOOSOPSSOSSOSSSOOOOPOOOOOOPO",
+  "SOSSOOOOOOOPOOOOSSSSOOOPPPPPPPPPPO",
+  "OOSSOOOOOOOPOOOOOSSOSOOOOOOOOOOOOO",
+  "OOSOOOOOOOOPOOOOOOOSSOOOOOOOOOOOOO",
+  "OOOOPOOOPOOPOOOPOOOSSOOOOOOOOOOOOO",
+  "OOOOOOOOOOOPOOOOOOOSSOOOOOOOOOOOOO",
+  "OOOOOOOOOOOPOOOOOOOOSOOOOOOOOOOOOO"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -154,6 +154,66 @@
   },
   {
    "type": "arbre-mort",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
    "x": 0,
    "y": 1
   },
@@ -168,8 +228,18 @@
    "y": 1
   },
   {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 32,
+   "y": 1
+  },
+  {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 1
   },
   {
@@ -208,13 +278,38 @@
    "y": 2
   },
   {
+   "type": "souche",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "type": "kiosque-quartier",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 2
+  },
+  {
    "type": "arbre-mort",
    "x": 0,
    "y": 3
   },
   {
+   "type": "fleurs-jaunes",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 3
+  },
+  {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 3
   },
   {
@@ -228,8 +323,28 @@
    "y": 4
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 28,
+   "y": 4
+  },
+  {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 4
   },
   {
@@ -239,7 +354,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 5
   },
   {
@@ -249,7 +364,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 6
   },
   {
@@ -284,7 +399,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 7
   },
   {
@@ -309,7 +424,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 8
   },
   {
@@ -339,7 +454,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 9
   },
   {
@@ -350,6 +465,21 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 10
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 32,
+   "y": 10
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 10
   },
   {
@@ -378,8 +508,13 @@
    "y": 11
   },
   {
+   "type": "fontaine",
+   "x": 30,
+   "y": 11
+  },
+  {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 11
   },
   {
@@ -403,8 +538,18 @@
    "y": 12
   },
   {
+   "type": "fleurs-jaunes",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 12
+  },
+  {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 12
   },
   {
@@ -433,8 +578,18 @@
    "y": 13
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 13
+  },
+  {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 13
   },
   {
@@ -459,6 +614,11 @@
   },
   {
    "type": "arbre-mort",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
    "x": 0,
    "y": 15
   },
@@ -474,7 +634,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 15
   },
   {
@@ -488,8 +648,18 @@
    "y": 16
   },
   {
+   "type": "souche",
+   "x": 29,
+   "y": 16
+  },
+  {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 31,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 16
   },
   {
@@ -499,7 +669,12 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 26,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 17
   },
   {
@@ -525,6 +700,21 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "souche",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 18
   },
   {
@@ -631,6 +821,66 @@
    "type": "arbre-mort",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -648,6 +898,22 @@
    "lumiere": 1
   },
   "souche": {
+   "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "kiosque-quartier": {},
+  "fleurs-roses": {},
+  "fleurs-jaunes": {},
+  "touffe-de-fleurs": {},
+  "fontaine": {
+   "bloque": 1
+  },
+  "banc": {
    "bloque": 1
   }
  },
@@ -681,6 +947,16 @@
    "type": "maison-arbre",
    "x": 15,
    "y": 15
+  },
+  {
+   "type": "maison-pilotis",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "chaumiere",
+   "x": 25,
+   "y": 11
   }
  ],
  "entrees": [],
@@ -882,6 +1158,34 @@
    "carte": "maison-noirmarais",
    "vx": 3,
    "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "chez-noirmarais-manon",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 15,
+   "y": 17,
+   "carte": "chez-noirmarais-nathan",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 4,
+   "carte": "chez-noirmarais-rose",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 13,
+   "carte": "chez-noirmarais-pecheur-gaston",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "marais",

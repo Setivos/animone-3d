@@ -285,15 +285,15 @@ static void apCouvrir(Constr *c) {
         V3 p = v3((a[0] - ce.x) / ra.x, (a[1] - ce.y) / ra.y, (a[2] - ce.z) / ra.z); float n = sqrtf(p.x * p.x + p.y * p.y + p.z * p.z); if (n <= 1) continue;
         float q = 1 + ((1 + (n - 1) * .04f) / n - 1) * k; a[0] = ce.x + p.x * q * ra.x; a[1] = ce.y + p.y * q * ra.y; a[2] = ce.z + p.z * q * ra.z; }
 }
-static int AP_LOIN;                /* on construit le maillage vu de loin : moins de côtés, sans les tout petits détails */
-static int apCotes(int n, int mini) { return AP_LOIN ? (n * 11 / 20 > mini ? n * 11 / 20 : n < mini ? n : mini) : n; }
+static int AP_LOIN;                /* on construit le maillage vu de loin : moins de côtés, sans les tout petits détails (2 : tout au fond, encore plus simple) */
+static int apCotes(int n, int mini) { if (AP_LOIN > 1) { int m = mini > 4 ? mini - 1 : 3; return n * 7 / 20 > m ? n * 7 / 20 : n < m ? n : m; } return AP_LOIN ? (n * 11 / 20 > mini ? n * 11 / 20 : n < mini ? n : mini) : n; }
 static int apFormesOs(PeauC *o, cJSON *formes, int k, const Look *l) {
     cJSON *f; int n = 0; static Constr c;
     cJSON_ArrayForEach(f, formes) {
         texForme(f);
         const char *forme = jstr(f, "forme", "boite");
         V3 pos = jv3(f, "pos", v3(0, 0, 0)), rot = jv3(f, "rot", v3(0, 0, 0)), t = jv3(f, "taille", v3(.1f, .1f, .1f));
-        if (AP_LOIN && fmaxf(t.x, fmaxf(t.y, t.z)) < (k == AP_YEUX ? .014f : .024f)) continue;
+        if (AP_LOIN && fmaxf(t.x, fmaxf(t.y, t.z)) < (k == AP_YEUX ? .014f : AP_LOIN > 1 ? .042f : .024f)) continue;
         V3 col = apCouleur(jstr(f, "couleur", "#888888"), k, l); float lum = (float)jnum(f, "lum", 0);
         int seg = (int)jnum(f, "seg", 8); if (seg < 3) seg = 3; if (seg > 32) seg = 32;
         seg = apCotes(seg, 5); CTOUR_LOIN = AP_LOIN;
@@ -354,14 +354,15 @@ static void persoMesh(const Look *l, Mesh *me) {
 }
 #define PERSO_LOIN 7.f
 static float PERSO_PRES = PERSO_LOIN;      /* moins loin quand il y a du monde à l'image (les jeux de jeux3d.h) */
+static float PERSO_FOND = 12;              /* au-delà : la petite silhouette (jeux3d.h : plus près quand l'image est chargée) */
 static void persoConstruire(const Look *l, PersoM *pm) {
     apCharger(); memset(pm, 0, sizeof *pm); pm->e = lookEchelle(l);
     AP_NBOUCHE = AP_NOEIL = 0; persoMesh(l, &pm->c);
     pm->bouche = AP_NBOUCHE ? v3(0, AP_BOUCHE.y / AP_NBOUCHE, AP_BOUCHE.z) : v3(0, .85f, .256f); pm->cBouche = AP_NBOUCHE ? AP_CBOUCHE : couleurHex("#7a2f3a");
     pm->oeil = AP_NOEIL ? v3(AP_OEIL.x / AP_NOEIL, AP_OEIL.y / AP_NOEIL, AP_OEIL.z) : v3(.11f, .965f, .275f); pm->cOeil = AP_NOEIL ? AP_COEIL : couleurHex("#2a1d16");
-    AP_LOIN = 1; persoMesh(l, &pm->loin); AP_LOIN = 0;
+    AP_LOIN = 1; persoMesh(l, &pm->loin); AP_LOIN = 2; persoMesh(l, &pm->fond); AP_LOIN = 0;
 }
-static void persoLiberer(PersoM *m) { liberer(&m->c); liberer(&m->loin); }
+static void persoLiberer(PersoM *m) { liberer(&m->c); liberer(&m->loin); liberer(&m->fond); }
 
 /* la pose : la marche (genoux qui plient, talons qui se lèvent, bras et buste à l'opposé des jambes), la course (coudes pliés, penché en avant),
    le repos (la respiration, la tête qui regarde autour, les yeux qui clignent), assis (sur une monture). os : 12 flottants par os */
@@ -380,7 +381,7 @@ static void poseVers(PoseP *a, const PoseP *b, float k) {
         a->avbras[s] = lerpf(a->avbras[s], b->avbras[s], k); a->avY[s] = lerpf(a->avY[s], b->avY[s], k); a->genou[s] = lerpf(a->genou[s], b->genou[s], k); a->pied[s] = lerpf(a->pied[s], b->pied[s], k); }
 }
 static void persoPose(const PersoM *m, float t, float *os) {
-    float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), pousse = m->geste == GST_POUSSE, W = m->gw * (1 - A * (1 - pousse)) * (1 - S);
+    float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), pousse = m->geste == GST_POUSSE || m->geste >= GST_PARAPLUIE, W = m->gw * (1 - A * (1 - pousse)) * (1 - S);
     float L1 = -AP_GENOU * PM_JAMBE, L2 = (AP_GENOU - AP_CHEVILLE) * PM_JAMBE, haut = 0;
     PoseP p; memset(&p, 0, sizeof p);
     float penche = A * (.03f + .17f * K) + sinf(t * 1.9f) * .012f * R, souffle = 1 + .012f * sinf(t * 1.9f);
@@ -449,6 +450,7 @@ static void persoVivre(PersoM *m, float dt, int neuf) {
     for (int s = 0; s < 2; s++) { m->sMonte[s] += (v.monte[s] - m->sMonte[s]) * k; m->sIncl[s] += (v.incline[s] - m->sIncl[s]) * k; }
 }
 static int PERSO_ASSIS;            /* le prochain personnage est assis (le héros sur sa monture) */
+static int PERSO_COUCHE;           /* le prochain est couché sur le dos, la tête vers le fond (un habitant dans son lit : vie_village.h) */
 static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, float tTemps) {
     PersoM *m = (PersoM *)pm; float e = m->e > 0 ? m->e : 1, dt = TEMPS - m->vu, but = marche != 0;
     int neuf = m->vu <= 0 || dt < 0 || dt > .5f;
@@ -462,15 +464,15 @@ static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, fl
     if (m->pas < .01f) m->pas = 0;
     m->vu = TEMPS;
     persoVivre(m, dt, neuf);
-    M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e)));
+    M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e))); if (PERSO_COUCHE) base = m4mul(m4mul(m4trans(p), m4rotX(-PI / 2)), m4echelle(v3(e, e, e)));
     if (DESSIN_AUTOUR_ON) base = m4mul(DESSIN_AUTOUR, base);
-    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z; m->pres = !m->loin.vbo || dx * dx + dy * dy + dz * dz <= PERSO_PRES * PERSO_PRES;
+    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z; float d2 = dx * dx + dy * dy + dz * dz; m->pres = !m->loin.vbo || d2 <= PERSO_PRES * PERSO_PRES;
     float os[OSP_N * 12]; persoPose(m, tTemps, os);
-    dessinerOs(m->pres ? &m->c : &m->loin, base, os, OSP_N, 1, 1, 1, 1);
+    dessinerOs(m->pres ? &m->c : m->fond.vbo && d2 > PERSO_FOND * PERSO_FOND ? &m->fond : &m->loin, base, os, OSP_N, 1, 1, 1, 1);
     for (int s = 0; s < 2; s++) m->main[s] = m4point(base, m4point(persoOsM4(os, OSP_AVBRAS + s), v3(s ? -.215f : .215f, .4f, .01f)));
     m->tete = m4point(base, m4point(persoOsM4(os, OSP_TETE), v3(0, .98f, 0)));
     if (m->pres) visageDessiner(m, base, os);
-    if (!PERSO_ASSIS) dessinerOmbre(v3(p.x, p.y, p.z), 0.33f * e);
+    if (!PERSO_ASSIS && !PERSO_COUCHE) dessinerOmbre(v3(p.x, p.y, p.z), 0.33f * e);
 }
 
 /* le héros : ses maillages, refaits quand P.look change */
@@ -509,7 +511,7 @@ static const char *pnjLookTexte(const char *carte, int id, const char *nom) {
     return t;
 }
 static void pnjLook(const Habitant *h, const char *cheveux, const char *habit, Look *l) {
-    const char *t = pnjLookTexte(C.id, h->id, h->nom);
+    const char *t = pnjLookTexte(h->orig[0] ? h->orig : C.id, h->id, h->nom);
     if (t[0]) { lookLire(l, t); return; }
     memset(l, 0, sizeof *l); l->coul[AP_CHEVEUX] = apHex(cheveux); l->coul[AP_HAUT] = apHex(habit);
 }

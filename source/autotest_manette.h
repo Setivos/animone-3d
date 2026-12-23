@@ -1,4 +1,4 @@
-/* autotest_manette.h — étape 111 du scénario : une fausse manette rangée comme celle de la Switch (manette.h, entrees.h). Inclus par autotest.h.
+/* autotest_manette.h — étape 112 du scénario : une fausse manette rangée comme celle de la Switch (manette.h, entrees.h). Inclus par autotest.h.
    Les numéros des boutons sont ceux du pilote de la Switch : 0 A, 1 B, 2 X, 3 Y, 4-5 sticks, 6 L, 7 R, 8 ZL, 9 ZR, 10 +, 11 -, 12 à 15 la croix. */
 #pragma once
 #if !defined(__SWITCH__) && !defined(__ANDROID__) && SDL_VERSION_ATLEAST(2, 0, 14)
@@ -14,7 +14,8 @@ static int mtBrancher(void) {
 }
 #define MT_SUITE() do { ATH.phase++; AT.t = 0; return; } while (0)
 static void autotestManette(void) {
-    static Partie garde; static int rapide;
+    static Partie garde; static int rapide, debut;
+    if (!debut) { debut = 1; ATH.phase = 0; AT.t = 0; }      /* (l'étape d'avant finit sur une phase à elle) */
     switch (ATH.phase) {
     case 0: {
         garde = P; rapide = OPT.rapide; MN.page = PG_AUCUNE; M.nlignes = 0; M.monture = M.surf = 0; manettesFermer();
@@ -57,7 +58,7 @@ static void autotestManette(void) {
     case 6: if (AT.t < .15f) return; verifier(RG.on, "ZL ouvre la roue des gestes"); mtAppui(0, 3); MT_SUITE();
     case 7: if (AT.t < .15f) return; verifier(!RG.on && photoActif(), "puis Y : le mode photo"); PHO.on = 0;
         combatDemarrer(espIdx("caillourson") >= 0 ? espIdx("caillourson") : 0, 8); ETAT = E_COMBAT; B.etat = B_MENU; B.nev = B.iev = 0; B.intro = 5; OPT.rapide = 0; mtAppui(0, 7); MT_SUITE();
-    case 8: if (AT.t < .15f) return; verifier(OPT.rapide == 1, "R en combat : combats rapides"); capture("111a-combat-manette"); MT_SUITE();
+    case 8: if (AT.t < .15f) return; verifier(OPT.rapide == 1, "R en combat : combats rapides"); capture("112a-combat-manette"); MT_SUITE();
     case 9: if (AT.t < .15f) return;
         OPT.rapide = rapide; optionsSauver(); manettesFermer(); for (int i = 0; i < MTN; i++) SDL_JoystickClose(MTJ[i]);
         for (int d = SDL_NumJoysticks() - 1; d >= 0; d--) if (SDL_JoystickIsVirtual(d)) SDL_JoystickDetachVirtual(d);

@@ -1023,5 +1023,555 @@
   "id": "trajet-brumefer",
   "nom": "En train dans Brumefer",
   "interieur": false
+ },
+ {
+  "id": "chez-bourg-trefle-lili",
+  "nom": "Chez Lili",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-trefle-archiviste-eloi",
+  "nom": "Chez Archiviste Eloi",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-trefle-facteur-emile",
+  "nom": "Chez Facteur Émile",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-bleu-ines",
+  "nom": "Chez Inès",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-bleu-lou",
+  "nom": "Chez Lou",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-bleu-juliette",
+  "nom": "Chez Juliette",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-bleu-pecheuse-lou",
+  "nom": "Chez Pêcheuse Lou",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-bleu-petit-malo",
+  "nom": "Chez Petit Malo",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-sage-morille",
+  "nom": "Chez Sage Morille",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-tom",
+  "nom": "Chez Tom",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-gabriel",
+  "nom": "Chez Gabriel",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-elsa",
+  "nom": "Chez Elsa",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-assistante-pervenche",
+  "nom": "Chez Assistante Pervenche",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-cueilleuse-girolle",
+  "nom": "Chez Cueilleuse Girolle",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-botaniste-cepe",
+  "nom": "Chez Botaniste Cèpe",
+  "interieur": true
+ },
+ {
+  "id": "chez-moussebourg-juge-paillette",
+  "nom": "Chez Juge Paillette",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-conteuse-sheherazade",
+  "nom": "Chez Conteuse Shéhérazade",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-felix",
+  "nom": "Chez Félix",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-gabriel",
+  "nom": "Chez Gabriel",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-enzo",
+  "nom": "Chez Enzo",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-apprenti-kemet",
+  "nom": "Chez Apprenti Kemet",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-marchand-omar",
+  "nom": "Chez Marchand Omar",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-vieux-rachid",
+  "nom": "Chez Vieux Rachid",
+  "interieur": true
+ },
+ {
+  "id": "chez-dunebourg-chroniqueuse-albane",
+  "nom": "Chez Chroniqueuse Albane",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-sakura-sage-kenji",
+  "nom": "Chez Sage Kenji",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-sakura-alice",
+  "nom": "Chez Alice",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-sakura-gaspard",
+  "nom": "Chez Gaspard",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-sakura-capucine",
+  "nom": "Chez Capucine",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-sakura-jardiniere-sayo",
+  "nom": "Chez Jardinière Sayo",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-sakura-petite-aiko",
+  "nom": "Chez Petite Aiko",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-sakura-gardien-tomoe",
+  "nom": "Chez Gardien Tomoe",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-des-neiges-anna",
+  "nom": "Chez Anna",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-des-neiges-enzo",
+  "nom": "Chez Enzo",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-des-neiges-malo",
+  "nom": "Chez Malo",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-des-neiges-guide-bjarne",
+  "nom": "Chez Guide Bjarne",
+  "interieur": true
+ },
+ {
+  "id": "chez-village-des-neiges-hugo",
+  "nom": "Chez Cuisinier Hugo",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-rouille-romane",
+  "nom": "Chez Romane",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-rouille-theo",
+  "nom": "Chez Théo",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-rouille-theo-2",
+  "nom": "Chez Théo",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-rouille-docker-bruno",
+  "nom": "Chez Docker Bruno",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-lanterne-rose",
+  "nom": "Chez Rose",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-lanterne-arthur",
+  "nom": "Chez Arthur",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-lanterne-lea",
+  "nom": "Chez Léa",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-lanterne-allumeuse-lumi",
+  "nom": "Chez Allumeuse Lumi",
+  "interieur": true
+ },
+ {
+  "id": "chez-cite-engrenage-ambre",
+  "nom": "Chez Ambre",
+  "interieur": true
+ },
+ {
+  "id": "chez-cite-engrenage-enzo",
+  "nom": "Chez Enzo",
+  "interieur": true
+ },
+ {
+  "id": "chez-cite-engrenage-anna",
+  "nom": "Chez Anna",
+  "interieur": true
+ },
+ {
+  "id": "chez-cite-engrenage-cheminot-anselme",
+  "nom": "Chez Cheminot Anselme",
+  "interieur": true
+ },
+ {
+  "id": "chez-cite-engrenage-horloger-tic",
+  "nom": "Chez Horloger Tic",
+  "interieur": true
+ },
+ {
+  "id": "chez-fumebourg-camille",
+  "nom": "Chez Camille",
+  "interieur": true
+ },
+ {
+  "id": "chez-fumebourg-gaspard",
+  "nom": "Chez Gaspard",
+  "interieur": true
+ },
+ {
+  "id": "chez-fumebourg-clara",
+  "nom": "Chez Clara",
+  "interieur": true
+ },
+ {
+  "id": "chez-fumebourg-apprenti-tibo",
+  "nom": "Chez Apprenti Tibo",
+  "interieur": true
+ },
+ {
+  "id": "chez-noirmarais-manon",
+  "nom": "Chez Manon",
+  "interieur": true
+ },
+ {
+  "id": "chez-noirmarais-nathan",
+  "nom": "Chez Nathan",
+  "interieur": true
+ },
+ {
+  "id": "chez-noirmarais-rose",
+  "nom": "Chez Rose",
+  "interieur": true
+ },
+ {
+  "id": "chez-noirmarais-pecheur-gaston",
+  "nom": "Chez Pêcheur Gaston",
+  "interieur": true
+ },
+ {
+  "id": "chez-ronceval-anna",
+  "nom": "Chez Anna",
+  "interieur": true
+ },
+ {
+  "id": "chez-ronceval-elsa",
+  "nom": "Chez Elsa",
+  "interieur": true
+ },
+ {
+  "id": "chez-ronceval-basile",
+  "nom": "Chez Basile",
+  "interieur": true
+ },
+ {
+  "id": "chez-ronceval-fermiere-courge",
+  "nom": "Chez Fermière Courge",
+  "interieur": true
+ },
+ {
+  "id": "chez-voltaville-camille",
+  "nom": "Chez Camille",
+  "interieur": true
+ },
+ {
+  "id": "chez-voltaville-lea",
+  "nom": "Chez Léa",
+  "interieur": true
+ },
+ {
+  "id": "chez-voltaville-clara",
+  "nom": "Chez Clara",
+  "interieur": true
+ },
+ {
+  "id": "chez-voltaville-electricienne-ampere",
+  "nom": "Chez Électricienne Ampère",
+  "interieur": true
+ },
+ {
+  "id": "chez-voltaville-juge-strass",
+  "nom": "Chez Juge Strass",
+  "interieur": true
+ },
+ {
+  "id": "chez-pic-corbeau-leon",
+  "nom": "Chez Léon",
+  "interieur": true
+ },
+ {
+  "id": "chez-pic-corbeau-camille",
+  "nom": "Chez Camille",
+  "interieur": true
+ },
+ {
+  "id": "chez-pic-corbeau-ambre",
+  "nom": "Chez Ambre",
+  "interieur": true
+ },
+ {
+  "id": "chez-pic-corbeau-ornithologue-plume",
+  "nom": "Chez Ornithologue Plume",
+  "interieur": true
+ },
+ {
+  "id": "chez-pic-corbeau-chroniqueur-oswald",
+  "nom": "Chez Chroniqueur Oswald",
+  "interieur": true
+ },
+ {
+  "id": "chez-hautebrume-come",
+  "nom": "Chez Côme",
+  "interieur": true
+ },
+ {
+  "id": "chez-hautebrume-anna",
+  "nom": "Chez Anna",
+  "interieur": true
+ },
+ {
+  "id": "chez-hautebrume-mael",
+  "nom": "Chez Maël",
+  "interieur": true
+ },
+ {
+  "id": "chez-hautebrume-veilleur-anselme",
+  "nom": "Chez Veilleur Anselme",
+  "interieur": true
+ },
+ {
+  "id": "chez-hautebrume-leandre",
+  "nom": "Chez Maître des arènes Léandre",
+  "interieur": true
+ },
+ {
+  "id": "chez-minebrune-elsa",
+  "nom": "Chez Elsa",
+  "interieur": true
+ },
+ {
+  "id": "chez-minebrune-leon",
+  "nom": "Chez Léon",
+  "interieur": true
+ },
+ {
+  "id": "chez-minebrune-malo",
+  "nom": "Chez Malo",
+  "interieur": true
+ },
+ {
+  "id": "chez-minebrune-mineur-pierrot",
+  "nom": "Chez Mineur Pierrot",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-maree-clara",
+  "nom": "Chez Clara",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-maree-simon",
+  "nom": "Chez Simon",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-maree-la-mareonne",
+  "nom": "Chez La Maréonne",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-maree-petit-mahe",
+  "nom": "Chez Petit Mahé",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-maree-gardien-armel",
+  "nom": "Chez Gardien Armel",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-corail-arthur",
+  "nom": "Chez Arthur",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-corail-elsa",
+  "nom": "Chez Elsa",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-corail-pecheur-loic",
+  "nom": "Chez Pêcheur Loïc",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-corail-cuisiniere-vaiana",
+  "nom": "Chez Cuisinière Vaïana",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-corail-couturiere-moana",
+  "nom": "Chez Couturière Moana",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-corail-juge-nacre",
+  "nom": "Chez Juge Nacre",
+  "interieur": true
+ },
+ {
+  "id": "chez-cratere-ville-chloe",
+  "nom": "Chez Chloé",
+  "interieur": true
+ },
+ {
+  "id": "chez-cratere-ville-axel",
+  "nom": "Chez Axel",
+  "interieur": true
+ },
+ {
+  "id": "chez-cratere-ville-vieux-tiki",
+  "nom": "Chez Vieux Tiki",
+  "interieur": true
+ },
+ {
+  "id": "chez-cratere-ville-forgeronne-pele",
+  "nom": "Chez Forgeronne Pélé",
+  "interieur": true
+ },
+ {
+  "id": "chez-cratere-ville-glacier-tom",
+  "nom": "Chez Glacier Tom",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-banquise-manon",
+  "nom": "Chez Manon",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-banquise-arthur",
+  "nom": "Chez Arthur",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-banquise-gardienne-inuka",
+  "nom": "Chez Gardienne Inuka",
+  "interieur": true
+ },
+ {
+  "id": "chez-port-banquise-peintre-nanouk",
+  "nom": "Chez Peintre Nanouk",
+  "interieur": true
+ },
+ {
+  "id": "chez-solaria-rose",
+  "nom": "Chez Rose",
+  "interieur": true
+ },
+ {
+  "id": "chez-solaria-tom",
+  "nom": "Chez Tom",
+  "interieur": true
+ },
+ {
+  "id": "chez-solaria-petite-celia",
+  "nom": "Chez Petite Célia",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-pastel-papi-fusain",
+  "nom": "Chez Papi Fusain",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-pastel-tisserande-lavis",
+  "nom": "Chez Tisserande Lavis",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-pastel-petite-craie",
+  "nom": "Chez Petite Craie",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-pastel-patissiere-meringue",
+  "nom": "Chez Pâtissière Meringue",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-pastel-encadreur-onesime",
+  "nom": "Chez Encadreur Onésime",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-pastel-aquarelliste-bruine",
+  "nom": "Chez Aquarelliste Bruine",
+  "interieur": true
+ },
+ {
+  "id": "chez-bourg-pastel-grand-mere-sepia",
+  "nom": "Chez Grand-mère Sépia",
+  "interieur": true
  }
 ]

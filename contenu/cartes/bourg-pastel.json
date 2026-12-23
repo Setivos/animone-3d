@@ -1,66 +1,66 @@
 {
  "nom": "Bourg-Pastel",
- "largeur": 34,
+ "largeur": 46,
  "hauteur": 28,
  "sol": [
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXX",
-  "XXX,XXXXXXXXXXXX==XXXXXX,XXXXXXX,X",
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXX,X",
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXX,XX",
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXX",
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXX,XX",
-  "X,XXXXXXXXXXXX,X==X,XXXXXXXXXXXXXX",
-  "XXXX==========================XXXX",
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXX",
-  "XXXXXXXXXXXXXXXX==%XXXX,XXXXXXXXXX",
-  "XXXXXXXXXXXX,%%%%%%%%XXXXXXXXXXXXX",
-  "XX,X,,XX,XXX%%%%%%%%%%XXXXXXXXXXXX",
-  "XX,XXX,X,XXX%%%%%%%%%%XXXXXXXXXXXX",
-  "============%%%%%%%%%%============",
-  "============%%%%%%%%%%============",
-  "XXXXXXXXXXXX%%%%%%%%%%XXXXXXX,XXXX",
-  "XXXXXXXXXXXX%%%%%%%%%%XXXXXXXXXXXX",
-  "XXXXXXXXXXXXXX%%%%%%%XXXXXXXXXXX,X",
-  "X,X,XXXXXXXXXXXX==%XXXXXXXXXXXXXXX",
-  "XXXXXXXXXXXXXXXX==X,XXXXXXXXXXXXXX",
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXX",
-  "XXXX==========================XXXX",
-  "XX,XXXXXXX,XXXXX==XX,XXXXXXXXXXX,X",
-  "XXXXXXXXXXXXXXXX==X,X,,XXXXX,XXXXX",
-  "XXXXXXXXXXXXXX,X==XXXXXXX,XXXXX,,X",
-  "XXXXXXXXXXXXXXXX==,XX,XXXXXXXXX,XX",
-  "XXXXXXX,XXXXXX,X==XXXX,XXXXXX,XXXX",
-  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXX"
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXX,XXXXXXXXXXXX==XXXXXX,XXXXXXX,XXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXX,XXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXX,XXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXX,XXXXXXXXXXXXXX",
+  "X,XXXXXXXXXXXX,X==X,XXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXX==========================XXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==%XXXX,XXXXXXXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXX,%%%%%%%%XXXXXXXXXXXXXXXX%XXXX%XXX",
+  "XX,X,,XX,XXX%%%%%%%%%%XXXXXXXXXXXXXX%%%%%%%XXX",
+  "XX,XXX,X,XXX%%%%%%%%%%XXXXXXXXXXXXX%%%%%%%%%XX",
+  "============%%%%%%%%%%=============%%%%%%%%%%=",
+  "============%%%%%%%%%%=============%%%%%%%%%%=",
+  "XXXXXXXXXXXX%%%%%%%%%%XXXXXXX,XXXXXX%%%%%%%X%X",
+  "XXXXXXXXXXXX%%%%%%%%%%XXXXXXXXXXXXXXXXXXXXXX%X",
+  "XXXXXXXXXXXXXX%%%%%%%XXXXXXXXXXX,XXXXXXXXXXX%X",
+  "X,X,XXXXXXXXXXXX==%XXXXXXXXXXXXXXXXXXXXXXXXX%X",
+  "XXXXXXXXXXXXXXXX==X,XXXXXXXXXXXXXXXXX%XXXX%X%X",
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXXX%%%%%%%%%%X",
+  "XXXX==========================XXXXXXXXXXXXXXXX",
+  "XX,XXXXXXX,XXXXX==XX,XXXXXXXXXXX,XXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==X,X,,XXXXX,XXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXX,X==XXXXXXX,XXXXX,,XXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==,XX,XXXXXXXXX,XXXXXXXXXXXXXX",
+  "XXXXXXX,XXXXXX,X==XXXX,XXXXXX,XXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXX==XXXXXXXXXXXXXXXXXXXXXXXXXXXX"
  ],
  "hauteurs": [
-  "2222222222222222112222222222222222",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "1111111111111111111111111111111111",
-  "1111111111111111111111111111111111",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2222222222222222112222222222222222"
+  "2222222222222222112222222222222222222222222222",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "1111111111111111111111111111111111111111111111",
+  "1111111111111111111111111111111111111111111111",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2111111111111111111111111111111111111111111112",
+  "2222222222222222112222222222222222222222222222"
  ],
  "decor": [
   {
@@ -215,6 +215,66 @@
   },
   {
    "type": "buisson-pastel",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 37,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 38,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 39,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 40,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 41,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 42,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 43,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 44,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
    "x": 0,
    "y": 1
   },
@@ -239,8 +299,8 @@
    "y": 1
   },
   {
-   "type": "arbre-crayon",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 1
   },
   {
@@ -256,6 +316,16 @@
   {
    "type": "buisson-pastel",
    "x": 33,
+   "y": 2
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 39,
+   "y": 2
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 2
   },
   {
@@ -284,8 +354,8 @@
    "y": 3
   },
   {
-   "type": "arbre-crayon",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 3
   },
   {
@@ -300,7 +370,12 @@
   },
   {
    "type": "buisson-pastel",
-   "x": 33,
+   "x": 35,
+   "y": 4
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 4
   },
   {
@@ -314,8 +389,13 @@
    "y": 5
   },
   {
-   "type": "arbre-crayon",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 38,
+   "y": 5
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 5
   },
   {
@@ -335,12 +415,17 @@
   },
   {
    "type": "buisson-pastel",
+   "x": 45,
+   "y": 6
+  },
+  {
+   "type": "buisson-pastel",
    "x": 0,
    "y": 7
   },
   {
-   "type": "arbre-pastel",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 7
   },
   {
@@ -375,7 +460,7 @@
   },
   {
    "type": "buisson-pastel",
-   "x": 33,
+   "x": 45,
    "y": 8
   },
   {
@@ -399,8 +484,8 @@
    "y": 9
   },
   {
-   "type": "arbre-pastel",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 9
   },
   {
@@ -427,6 +512,41 @@
   {
    "type": "buisson-pastel",
    "x": 33,
+   "y": 10
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 36,
+   "y": 10
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 38,
+   "y": 10
+  },
+  {
+   "type": "banc",
+   "x": 39,
+   "y": 10
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 40,
+   "y": 10
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 41,
+   "y": 10
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 43,
+   "y": 10
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 10
   },
   {
@@ -461,8 +581,8 @@
    "angle": -20
   },
   {
-   "type": "arbre-crayon",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 11
   },
   {
@@ -478,6 +598,11 @@
   {
    "type": "lampadaire-pinceau",
    "x": 29,
+   "y": 12
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 12
   },
   {
@@ -507,6 +632,11 @@
    "y": 15
   },
   {
+   "type": "buisson-pastel",
+   "x": 45,
+   "y": 15
+  },
+  {
    "type": "arbre-crayon",
    "x": 0,
    "y": 16
@@ -524,7 +654,7 @@
   },
   {
    "type": "buisson-pastel",
-   "x": 33,
+   "x": 45,
    "y": 16
   },
   {
@@ -559,8 +689,8 @@
    "y": 17
   },
   {
-   "type": "arbre-pastel",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 17
   },
   {
@@ -571,6 +701,11 @@
   {
    "type": "buisson-pastel",
    "x": 33,
+   "y": 18
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 18
   },
   {
@@ -589,8 +724,28 @@
    "y": 19
   },
   {
-   "type": "arbre-crayon",
-   "x": 33,
+   "type": "pot-de-fleurs",
+   "x": 36,
+   "y": 19
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 41,
+   "y": 19
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 43,
+   "y": 19
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 19
   },
   {
@@ -605,7 +760,7 @@
   },
   {
    "type": "buisson-pastel",
-   "x": 33,
+   "x": 45,
    "y": 20
   },
   {
@@ -624,8 +779,8 @@
    "y": 21
   },
   {
-   "type": "arbre-crayon",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 21
   },
   {
@@ -660,6 +815,11 @@
   },
   {
    "type": "buisson-pastel",
+   "x": 45,
+   "y": 22
+  },
+  {
+   "type": "buisson-pastel",
    "x": 0,
    "y": 23
   },
@@ -679,8 +839,13 @@
    "y": 23
   },
   {
-   "type": "arbre-pastel",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 40,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 23
   },
   {
@@ -715,7 +880,7 @@
   },
   {
    "type": "buisson-pastel",
-   "x": 33,
+   "x": 45,
    "y": 24
   },
   {
@@ -745,8 +910,13 @@
    "angle": 15
   },
   {
-   "type": "arbre-pastel",
-   "x": 33,
+   "type": "buisson-pastel",
+   "x": 39,
+   "y": 25
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 25
   },
   {
@@ -777,6 +947,11 @@
   {
    "type": "buisson-pastel",
    "x": 33,
+   "y": 26
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
    "y": 26
   },
   {
@@ -928,6 +1103,66 @@
    "type": "arbre-pastel",
    "x": 33,
    "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 34,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 35,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 36,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 37,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 38,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 39,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 40,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 41,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 42,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 43,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 44,
+   "y": 27
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 45,
+   "y": 27
   }
  ],
  "decors": {
@@ -964,7 +1199,13 @@
   "statue-palette": {
    "bloque": 1
   },
-  "tache-de-peinture": {}
+  "tache-de-peinture": {},
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  }
  },
  "maisons": [
   {
@@ -1006,6 +1247,26 @@
    "type": "maison-pot-jaune",
    "x": 28,
    "y": 18
+  },
+  {
+   "type": "maison-pot-bleue",
+   "x": 37,
+   "y": 8
+  },
+  {
+   "type": "maison-pot-rose",
+   "x": 37,
+   "y": 17
+  },
+  {
+   "type": "maison-crayons",
+   "x": 42,
+   "y": 8
+  },
+  {
+   "type": "maison-pot-jaune",
+   "x": 42,
+   "y": 17
   }
  ],
  "entrees": [],
@@ -1126,7 +1387,7 @@
    "vy": 12
   },
   {
-   "x": 33,
+   "x": 45,
    "y": 13,
    "carte": "lac-des-reflets",
    "vx": 1,
@@ -1140,7 +1401,7 @@
    "vy": 12
   },
   {
-   "x": 33,
+   "x": 45,
    "y": 14,
    "carte": "lac-des-reflets",
    "vx": 1,
@@ -1180,6 +1441,55 @@
    "carte": "maison-de-la-mairesse",
    "vx": 3,
    "vy": 5
+  },
+  {
+   "x": 28,
+   "y": 6,
+   "carte": "chez-bourg-pastel-papi-fusain",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 23,
+   "y": 20,
+   "carte": "chez-bourg-pastel-tisserande-lavis",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 28,
+   "y": 20,
+   "carte": "chez-bourg-pastel-petite-craie",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 37,
+   "y": 10,
+   "carte": "chez-bourg-pastel-patissiere-meringue",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 37,
+   "y": 19,
+   "carte": "chez-bourg-pastel-encadreur-onesime",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 42,
+   "y": 10,
+   "carte": "chez-bourg-pastel-aquarelliste-bruine",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 42,
+   "y": 19,
+   "carte": "chez-bourg-pastel-grand-mere-sepia",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "jour",

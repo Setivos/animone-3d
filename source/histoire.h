@@ -363,7 +363,7 @@ static void missionsOuvrir(void); static void missionsDessinerObjet(Habitant *h,
 static void raidOuvrir(void); static void raidDessinerObjet(Habitant *h, V3 p); static void raidCarte(void);   /* raid.h */
 static void albumVillageOuvrir(void); static void albumPanneauDessiner(Habitant *h, V3 p);   /* album.h */
 static void chantierOuvrir(void); static void chantier3dDessiner(Habitant *h, V3 p);         /* vivant.h */
-static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, C.id, h->id); }
+static void cleObjet(const Habitant *h, const char *quoi, char *k, size_t n) { snprintf(k, n, "%s:%s:%d", quoi, h->orig[0] ? h->orig : C.id, h->id); }
 static void ouvrirBoutique(void) { if (H.cible >= 0 && H.cible < C.npnj) boutiqueOuvrir(&C.pnj[H.cible]); }
 static void obstacleDegager(void) {
     if (H.degage < 0 || H.degage >= C.npnj) return;
@@ -507,11 +507,13 @@ static void habitantAgir(Habitant *h, float dt) {
     h->angle = angleVers(h->angle, atan2f(dx, dz), clampf(dt * 10, 0, 1));
 }
 /* les habitants qui marchent pendant une scène, et les rochers qui glissent */
+static int vvMaj(int i, Habitant *h, float dt); static void vieVillageMaj(float dt); static int vvCache(int i); static int vvParler(Habitant *h);      /* vie_village.h */
 static void habitantsMaj(float dt) {
+    vieVillageMaj(dt);
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
         if (h->emoteT > 0) h->emoteT -= dt;
-        if (!h->va) { habitantAgir(h, dt); continue; }
+        if (!h->va) { if (!vvMaj(i, h, dt)) habitantAgir(h, dt); continue; }
         float tx = h->tx, tz = h->tz, arret = .02f, v = 2.6f * dt;
         if (h->va == 2) { tx = M.x; tz = M.z; arret = 1.1f; }
         if (h->va == 3) v = 5.f * dt;      /* un rocher glisse vite */
@@ -544,6 +546,7 @@ static void histoireParler(Habitant *h) {
     char b[220]; int i = (int)(h - C.pnj);
     M.nlignes = 0; M.ligne = 0; M.apresLignes = NULL;
     if (cartesEstJoueur(h)) { duelDresseur(h); return; }      /* un joueur de cartes du Duel (cartes.h) */
+    if (vvParler(h)) return;                                  /* le marché, l'hôte d'une fête ; un habitant qui dormait se lève (vie_village.h) */
     if (boutiquesParler(h)) return;                           /* Boutique des Exploits, marchand ambulant (boutiques.h) */
     if (evtHabitant(h)) return;                               /* « Des bonbons ou un sort ! » : une fois par jour, pendant un événement */
     switch (h->sorte) {
@@ -669,6 +672,7 @@ static void histoireCarte(void) {
         Habitant *h = &C.pnj[i]; int avant = h->cache;
         h->cache = !condition(h->si);
         if (h->sorte == HB_BARRIERE) h->cache = condition(h->drapeau);      /* ouverte quand sa condition est vraie */
+        if (vvCache(i)) h->cache = 1;                                       /* il est chez lui, le marché est fermé (vie_village.h) */
         if (fantomeCache(h)) h->cache = 1;                                  /* un fantôme déjà battu (vivant.h) */
         if (h->sorte == HB_COFFRE) { char k[80]; cleObjet(h, "coffre", k, sizeof k); h->cache = h->cache || (aDrap(k) && H.coffre != i); }   /* ouvert : disparu */
         if (h->sorte == HB_OBJET) { char k[80]; cleObjet(h, "objet", k, sizeof k); h->cache = h->cache || aDrap(k); }
@@ -951,7 +955,7 @@ static void histoireDessiner3D(void) {
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;      /* (sa lumière et son halo : eclairage.h) */
-            if (C.maison) break;       /* chez soi, la lumière suffit : pas de boule dans la pièce */
+            if (C.maison || h->id >= 97100) break;       /* chez soi, la lumière suffit : pas de boule dans la pièce */
             V3 q = vadd(p, v3(0, 1.4f, 0)); dessiner(&HALO_M, m4mul(m4trans(q), m4echelle(v3(.1f, .1f, .1f))), h->lum.x * 1.3f, h->lum.y * 1.3f, h->lum.z * 1.3f, 1);
         } break;
         default: break;

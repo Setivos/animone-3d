@@ -31,7 +31,7 @@ function dosAuMur(x, y, L, H) {
   return a;
 }
 // l'enseigne d'un bâtiment (comme enseigneDe de source/interieurs.h) : la sienne, sinon ce qu'il y a derrière sa porte
-const ENSEIGNES = [['boutique', 'boutique'], ['nid-', 'nid'], ['arene-', 'arene'], ['laboratoire', 'labo'], ['salle-', 'jeux'], ['serre-', 'serre'], ['maison-the', 'the'], ['chalet-olaf', 'boutique'], ['club-cartes', 'cartes']];
+const ENSEIGNES = [['boutique', 'boutique'], ['nid-', 'nid'], ['arene-', 'arene'], ['laboratoire', 'labo'], ['salle-', 'jeux'], ['serre-', 'serre'], ['maison-the', 'the'], ['chalet-olaf', 'boutique'], ['club-cartes', 'cartes'], ['chez-', 'maison']];
 function enseigneDe(c, b) {
   if (b.enseigne) return b.enseigne === '-' ? '' : b.enseigne;
   for (const p of c.passages || []) { const dx = p.x - b.x, dy = p.y - b.y; if (Math.abs(dx) > 1 || dy < 1 || dy > 3) continue;

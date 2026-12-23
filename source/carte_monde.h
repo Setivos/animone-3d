@@ -20,8 +20,9 @@ static struct {
     int sel; float t; char msg[120]; float msgT;
 } CM;
 static int cmIdx(const char *carte) { for (int i = 0; i < CM.n; i++) if (!strcmp(CM.z[i].carte, carte)) return i; return -1; }
+static const char *vvVillageDe(const char *chez);      /* vie_village.h */
 static int cmMontree(const char *carte) {         /* une maison : on montre son village */
-    int i = cmIdx(carte);
+    int i = cmIdx(carte); if (i < 0 && !strncmp(carte, "chez-", 5)) i = cmIdx(vvVillageDe(carte));      /* la maison d'un habitant */
     for (int k = 0; k < 4 && i >= 0 && CM.z[i].parent[0]; k++) { int p = cmIdx(CM.z[i].parent); if (p < 0) break; i = p; }
     return i;
 }
