@@ -341,8 +341,8 @@ Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étap
 - **Le marché du dimanche** : trois étals sur la place (primeur, boulange, fleurs, brocante, laine, tisanes ; pas les mêmes partout ni chaque semaine), un peu moins cher qu'en boutique.
 - **Les fêtes de quartier** : un jour de la semaine par village (guirlandes de lampions, buffet, danse, un petit cadeau par fête).
 - Tout se règle dans l'atelier → **🏡 Vie du village** (`contenu/vie3d.json`) : heures, activités, métiers, pluie, marché et stands, fêtes, phrases, et le tableau « qui habite où ». Les joueurs le reçoivent après « Publier ».
-- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 108 du scénario ; pour regarder un
-  village : `ANIMONE3D_ETAPE=108 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
+- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 109 du scénario ; pour regarder un
+  village : `ANIMONE3D_ETAPE=109 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
 
 ### Le Village des Joueurs (zone 1, étape 4)
 
@@ -986,6 +986,22 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
   Écrit `contenu/eclairage.json`, en brouillon jusqu'à « Publier ».
 - **Atelier → Cartes** : la force des ombres et des lumières d'une carte (Réglages de la carte), et un habitant de type « Lumière » à poser où l'on veut.
 - Dans le jeu : `source/eclairage.h`. Étape 94 du scénario (captures `94a` à `94i`), qui vérifie aussi le budget de dessin.
+
+### Les événements en ligne (idée 5 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+Cinq fêtes dans l'année, calées sur le décor de saison : **la tournée des paquets** (décembre), **la pluie d'étoiles** (Nouvel An), **la semaine des cœurs** (8 au 16 février),
+**la grande chasse aux œufs** (Pâques) et **la nuit des citrouilles** (Halloween).
+
+- **La chasse** : chaque jour, le jeu cache cinq trouvailles sur chaque carte dehors, à de nouveaux endroits. Elles font des petits bonds ; les dorées en valent cinq. Les habitants en
+  donnent aussi, une fois par jour, quand on leur parle.
+- **Les récompenses** : la page « Événement ! » (menu → Village, ou l'hôte à Bourg-Trèfle) : ma chasse (objets, meubles et un chapeau de fête), tout le village, l'échoppe, mes amis.
+- **Entre amis** (en ligne) : une trouvaille en donne aussi aux amis de la même carte ; on offre des **paniers surprises** (ils arrivent par lettre) ; on **cache une surprise** sous ses pieds
+  et celui qui la trouve gagne, celui qui l'a cachée aussi. Les trouvailles de tous s'ajoutent : à 60, 150 et 300, chacun reçoit une lettre avec sa part. Hors ligne, la chasse marche ;
+  ce qu'on a trouvé est envoyé à la prochaine connexion.
+- **Tout se règle** : atelier → Activités → **Événements en ligne** (dates, modèles, combien par carte, hôte, récompenses, prix, cadeaux entre amis ; en haut, l'événement en cours, qui a trouvé
+  quoi, « Remettre à zéro »). Un nouvel événement : « En faire un autre à partir de celui-ci ». Rien n'arrive aux joueurs avant « Publier ».
+- Fichiers : `contenu/evenements3d.json`, `source/evenements3d.h`, `serveur/atelier3d/evenements.js`, `donnees/evenements.json` (sur le NAS) ; modèles et objets de départ : `python3 tools/evenements3d.py`.
+  Essais : étape 108 du scénario (captures 110a à 110o), `tools/test_pc.sh enligne` (88, 89), au doigt (98zc, 98zd), `python3 tools/test_evenements.py`. Pour voir une fête : `ANIMONE_DATE=2027-03-28`.
 
 ### La Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23 ; style cosy et chibi)
 

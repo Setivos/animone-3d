@@ -274,7 +274,7 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None), 'contenu/sols3d.json': (None, None), 'contenu/sons3d.json': (None, None),
                  'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None), 'contenu/arcade3d.json': ('jeux', 'id'),
-                 'contenu/saisons3d.json': ('saisons', 'id'),
+                 'contenu/saisons3d.json': ('saisons', 'id'), 'contenu/evenements3d.json': ('evenements', 'id'),
                  'contenu/icones3d.json': (None, None),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
                  'contenu/duel.json': ('extensions', 'id'), 'contenu/duel3d.json': (None, None),
@@ -2581,6 +2581,27 @@ def contenu_verifier():
         for p in _jx(k).get('prix') or []:
             if _objet_cle(p) not in objets:
                 souci(1, "%s, prix de la semaine (%s) : « %s » n'est pas un objet." % (n0, _jx(k).get('nom', k), p), 'jeux3d')
+    sais = {x.get('id') for x in (_lj('saisons3d.json', {}) or {}).get('saisons', [])}
+    for x in (_lj('evenements3d.json', {}) or {}).get('evenements') or []:      # les événements en ligne (evenements3d.h)
+        n1 = "Événement « %s »" % x.get('nom', x.get('id'))
+        if x.get('saison') and x['saison'] not in sais:
+            souci(1, "%s : la saison « %s » n'est pas dans Décor de saison." % (n1, x['saison']), 'evenements')
+        for c in () if x.get('saison') else ('du', 'au'):
+            if not re.fullmatch(r'(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])', str(x.get(c, ''))):
+                souci(1, "%s : la date « %s » n'est pas valide (mois-jour)." % (n1, x.get(c, '')), 'evenements')
+        for c in list(x.get('cartes') or []) + [(x.get('hote') or {}).get('carte')]:
+            if c and c not in cartes:
+                souci(1, "%s : la carte « %s » n'existe pas." % (n1, c), 'evenements')
+        for m in list(x.get('modeles') or []) + [x.get('dore')]:
+            if m and m not in decors:
+                souci(1, "%s : « %s » n'est pas dans Modèles 3D → Décors." % (n1, m), 'evenements')
+        lots = list(x.get('paliers') or []) + list(x.get('echoppe') or [])
+        for o in [x.get('monnaie')] + [l.get('objet') for l in lots] + [str(o).split(':')[0] for o in x.get('panier') or []] + [o for v in x.get('village') or [] for o in (v.get('objets') or {})]:
+            if o and o not in objets:
+                souci(1, "%s : « %s » n'est pas un objet." % (n1, o), 'evenements')
+        for l in lots:
+            if l.get('tenue') and l['tenue'] not in tenues:
+                souci(1, "%s : la tenue « %s » n'existe pas." % (n1, l['tenue']), 'evenements')
     ing = {i.get('id') for i in _jx('cuisine').get('ingredients') or []}
     for r in _jx('cuisine').get('recettes') or []:
         for i in r.get('dans') or []:
@@ -3045,6 +3066,12 @@ def jeu_api(quoi, d):
             r = dict({'ici': ici, 'tous': tous}, **_vue_rencontres(pid, maintenant))
             multi_vue(p, r, mreg)                     # jouer ensemble : rejoindre un ami, arrivées, jouer à deux, renfort
             r['temps'] = temps_vue()                  # l'heure du jeu et la météo partout (admin → Temps et météo)
+            try:
+                fete = evt_vue(pid, p, moi['carte'])  # l'événement en ligne du jour (chasse aux œufs…)
+                if fete:
+                    r['fete'] = fete
+            except Exception as e:      # noqa: BLE001
+                journal('événement en ligne : %r' % e)
             if p.get('courrier'):                     # des lettres et des cadeaux (monde vivant, admin)
                 r['courrier'] = p['courrier'][:5]
             if moi['carte']:
@@ -3081,6 +3108,9 @@ def jeu_api(quoi, d):
         if quoi in VIVANT_QUOI:
             pid, p = _session(d)
             return _vivant_api(quoi, d, pid, p)
+        if quoi in EVT_QUOI:
+            pid, p = _session(d)
+            return _evt_api(quoi, d, pid, p, maintenant)
         if quoi == 'tour_classement':
             pid, p = _session(d)
             return _tour_classement(d, pid)
@@ -3095,6 +3125,257 @@ def jeu_api(quoi, d):
                 _presence[pid]['t'] = maintenant          # pendant un combat ou un échange, il reste « en ligne »
             return _rencontre_api(quoi, d, pid, p, maintenant)
     raise JeuErreur('introuvable')
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Les événements en ligne (idée 5 choisie par steve, 2026-12-23 ; source/evenements3d.h, contenu/evenements3d.json, atelier → Événements en ligne) :
+# chasse aux œufs, nuit des citrouilles, pluie d'étoiles, tournée des paquets, semaine des cœurs. donnees/evenements.json garde, pour chaque
+# événement de chaque année (« paques:2027 »), ce que chacun a trouvé (« n », le total envoyé par son jeu), ce que ses amis ont partagé avec lui
+# (« part »), les objectifs du village déjà payés (« vill »), ses paniers et ses cachettes du jour, et les surprises cachées pour les autres.
+EVT_FICHIER = 'evenements.json'
+_evt = {'etat': None, 'lus': {}}
+
+
+def _evt_json(nom):
+    """Un fichier du contenu publié (jamais le brouillon : les joueurs ne le voient pas encore), relu seulement quand il a changé."""
+    c = os.path.join(publie_dossier(), nom)
+    if not os.path.isfile(c):
+        c = os.path.join(RACINE, nom)
+    cache = _evt['lus']
+    try:
+        s = os.stat(c); cle = (c, s.st_mtime_ns, s.st_size)
+        if cache.get(nom, (None,))[0] != cle:
+            with open(c, encoding='utf-8') as f:
+                cache[nom] = (cle, json.load(f))
+        j = cache[nom][1]
+        return j if isinstance(j, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _evt_date():
+    try:
+        return datetime.date.fromisoformat(os.environ.get('ANIMONE_DATE', ''))
+    except ValueError:
+        return datetime.date.today()
+
+
+def _paques(a):
+    """Le dimanche de Pâques de l'année a (le même calcul que paquesJour de source/carte.h)."""
+    c, n = a // 100, a % 19
+    h = (19 * n + c - c // 4 - (c - (c + 8) // 25 + 1) // 3 + 15) % 30
+    e = (32 + 2 * (c % 4) + 2 * (a % 100 // 4) - h - a % 100 % 4) % 7
+    m = (n + 11 * h + 22 * e) // 451; k = h + e - 7 * m + 114
+    return datetime.date(a, k // 31, k % 31 + 1)
+
+
+def evt_periode(e, jour):
+    """(ouvert ce jour-là ?, sa clé « id:année ») ; l'année est celle du début (la pluie d'étoiles commence le 30 décembre). Même calcul que evtOuvert de source/evenements3d.h."""
+    d = e
+    if e.get('saison'):
+        d = next((s for s in _evt_json('saisons3d.json').get('saisons', []) if isinstance(s, dict) and s.get('id') == e['saison']), None)
+        if d is None:
+            return False, ''
+    du, au, md, a = str(d.get('du') or '')[-5:], str(d.get('au') or '')[-5:], jour.strftime('%m-%d'), jour.year
+    pq = d.get('paques')
+    if isinstance(pq, list) and len(pq) == 2:
+        ouvert = pq[0] <= (jour - _paques(a)).days <= pq[1]
+    else:
+        ouvert = bool(du and au) and (du <= md <= au if du <= au else md >= du or md <= au)
+        if du > au and md <= au:
+            a -= 1
+    for q in (d, e):                   # « ouverte » ou « fermee » : à la main, pour le décor de saison comme pour l'événement
+        ouvert = {'ouverte': True, 'fermee': False}.get(q.get('etat'), ouvert)
+    return ouvert, '%s:%d' % (e.get('id'), a)
+
+
+def evt_du_jour(jour=None):
+    """L'événement ouvert (le premier de la liste) et sa clé, ou (None, '')."""
+    cfg = _evt_json('evenements3d.json')
+    if cfg.get('actif') is False:
+        return None, ''
+    for e in cfg.get('evenements') or []:
+        if isinstance(e, dict) and e.get('id') and e.get('actif') is not False:
+            ok, cle = evt_periode(e, jour or _evt_date())
+            if ok:
+                return e, cle
+    return None, ''
+
+
+def _evt_amis_cfg(k, defaut, maxi=1000):
+    a = _evt_json('evenements3d.json').get('amis')
+    return _borne((a if isinstance(a, dict) else {}).get(k, defaut), 0, maxi, defaut)
+
+
+def evt_etat():
+    if _evt['etat'] is None:
+        try:
+            with open(os.path.join(DONNEES, EVT_FICHIER), encoding='utf-8') as f:
+                j = json.load(f)
+        except (OSError, ValueError):
+            j = {}
+        _evt['etat'] = j if isinstance(j, dict) else {}
+    return _evt['etat']
+
+
+def evt_ecrire():
+    st = evt_etat()
+    for k in sorted(st, key=lambda k: st[k].get('t', 0))[:-8]:         # les huit derniers événements suffisent
+        del st[k]
+    os.makedirs(DONNEES, exist_ok=True); c = os.path.join(DONNEES, EVT_FICHIER)
+    with open(c + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(st, f, ensure_ascii=False)
+    os.replace(c + '.tmp', c)
+
+
+def _evt_place(cle):
+    return evt_etat().setdefault(cle, {'t': int(time.time()), 'joueurs': {}, 'caches': []})
+
+
+def _evt_joueur(ev, pid, nom):
+    j = ev['joueurs'].setdefault(pid, {'n': 0, 'part': 0, 'vill': 0, 'mots': [], 'k': 0})
+    j['nom'] = nom
+    jour = _evt_date().isoformat()
+    if j.get('jour') != jour:          # ce qui se compte par jour
+        j.update({'jour': jour, 'paniers': [], 'caches': 0, 'partJour': 0})
+    return j
+
+
+def _evt_mot(j, texte):
+    """Un petit mot affiché dans le jeu dès la prochaine présence."""
+    j['k'] += 1
+    j['mots'] = (j['mots'] + [[j['k'], texte]])[-4:]
+
+
+def evt_commun(ev):
+    return sum(j['n'] for j in ev['joueurs'].values())
+
+
+def _evt_village(e, ev):
+    """Les objectifs du village atteints : une lettre avec la récompense pour chaque participant (aussi pour celui qui arrive après)."""
+    pal = sorted((p for p in e.get('village') or [] if isinstance(p, dict) and _borne(p.get('n'), 0, 10 ** 6, 0) > 0), key=lambda p: p['n'])
+    commun = evt_commun(ev); fait = sum(1 for p in pal if commun >= p['n'])
+    for pid, j in ev['joueurs'].items():
+        if j['n'] <= 0 or j.get('vill', 0) >= fait:
+            continue
+        objets, argent = {}, 0
+        for p in pal[j.get('vill', 0):fait]:
+            argent += _borne(p.get('argent'), 0, 10 ** 6, 0)
+            for o, q in (p.get('objets') or {}).items():
+                objets[o] = objets.get(o, 0) + _borne(q, 1, 99, 1)
+        try:
+            p = partie_lire(pid)
+        except JeuErreur:
+            continue
+        j['vill'] = fait
+        courrier_ajouter(pid, p, {'de': str((e.get('hote') or {}).get('nom') or 'Le village'), 'objets': objets, 'argent': argent,
+                                  'texte': '%s : à nous tous, nous avons trouvé %d %s ! Voici ta part de la récompense.' % (e.get('nom', ''), commun, e.get('des', 'trouvailles'))})
+        journal('%s : objectif %d du village, récompense pour %s' % (e.get('nom'), fait, j.get('nom')))
+
+
+def evt_vue(pid, p, carte):
+    """Ce que le jeu reçoit avec sa présence : où en est tout le monde, ce que mes amis m'ont donné, les surprises cachées sur ma carte."""
+    e, cle = evt_du_jour()
+    if not e:
+        return None
+    ev = evt_etat().get(cle)
+    if not ev:
+        return {'cle': cle, 'commun': 0, 'moi': 0, 'part': 0, 'nb': 0}
+    j = ev['joueurs'].get(pid) or {}
+    cl = sorted((v for v in ev['joueurs'].values() if v['n'] > 0), key=lambda v: -v['n'])
+    return {'cle': cle, 'commun': evt_commun(ev), 'moi': j.get('n', 0), 'part': j.get('part', 0), 'nb': len(cl), 'top': [[v.get('nom', '?'), v['n']] for v in cl[:5]],
+            'mots': j.get('mots', []), 'caches': [{'k': c['k'], 'x': c['x'], 'z': c['z'], 'nom': c['nom']} for c in ev['caches'] if c['carte'] == carte and c['de'] != pid and not c.get('par')]}
+
+
+EVT_QUOI = ('evt_trouve', 'evt_amis', 'evt_panier', 'evt_cacher', 'evt_prendre')
+
+
+def _evt_api(quoi, d, pid, p, maintenant):
+    e, cle = evt_du_jour()
+    if not e or str(d.get('cle', '')) != cle:
+        raise JeuErreur("L'événement est terminé.")
+    ev = _evt_place(cle); j = _evt_joueur(ev, pid, p.get('nom', '?')); ev['t'] = int(maintenant)
+    une, des = str(e.get('une', 'une trouvaille')), str(e.get('des', 'trouvailles'))
+    if quoi == 'evt_trouve':                      # le total trouvé par ce joueur : le renvoyer deux fois ne compte pas deux fois
+        n = _borne(d.get('n'), 0, 10 ** 6, 0); plus = max(0, min(n - j['n'], 5000)); j['n'] += plus
+        direct = min(plus, _borne(d.get('direct'), 0, 10, 0)); don = _evt_amis_cfg('partage', 1, 20) * direct
+        ici = (_presence.get(pid) or {}).get('carte', '')
+        if don and ici:                           # trouvé à l'instant : les amis qui sont là en ont aussi
+            for q, v in _presence.items():
+                if q != pid and v['carte'] == ici:
+                    a = _evt_joueur(ev, q, v['nom']); k = min(don, _evt_amis_cfg('partageJour', 30) - a['partJour'])
+                    if k > 0:
+                        a['part'] += k; a['partJour'] += k; _evt_mot(a, '%s partage sa trouvaille avec toi : +%d !' % (p.get('nom', '?'), k))
+        _evt_village(e, ev); evt_ecrire()
+        return {'ok': 1, 'n': j['n']}
+    if quoi == 'evt_amis':
+        enl = {q: v['carte'] for q, v in _presence.items()}
+        l = [{'id': q, 'nom': x.get('nom', '?'), 'vu': int(x.get('vu', 0)), 'enligne': int(q in enl), 'fait': int(q in j['paniers']), 'n': (ev['joueurs'].get(q) or {}).get('n', 0)}
+             for q, x in parties_toutes().items() if q != pid]
+        l.sort(key=lambda x: (-x['enligne'], -x['vu']))
+        return {'amis': l[:40], 'paniers': max(0, _evt_amis_cfg('paniersJour', 3) - len(j['paniers'])), 'caches': max(0, _evt_amis_cfg('cachettesJour', 3) - j['caches'])}
+    if quoi == 'evt_panier':
+        q = str(d.get('pour', '')); x = partie_lire(q)
+        if q == pid:
+            raise JeuErreur('Un panier, ça se donne à quelqu\'un !')
+        if q in j['paniers']:
+            raise JeuErreur('%s a déjà reçu ton panier aujourd\'hui.' % x.get('nom', '?'))
+        if len(j['paniers']) >= _evt_amis_cfg('paniersJour', 3):
+            raise JeuErreur('Tu as offert tous tes paniers aujourd\'hui. Reviens demain !')
+        lots = [str(o) for o in e.get('panier') or [] if o]
+        o, _, n = (secrets.choice(lots) if lots else 'biscuit-calin').partition(':')
+        courrier_ajouter(q, x, {'de': p.get('nom', '?'), 'objets': {o.strip(): _borne(n, 1, 99, 1), **({e['monnaie']: _evt_amis_cfg('panierMerci', 2)} if e.get('monnaie') and _evt_amis_cfg('panierMerci', 2) else {})},
+                                'texte': '%s ! %s t\'offre un panier surprise.' % (e.get('nom', 'C\'est la fête'), p.get('nom', '?'))})
+        j['paniers'].append(q); j['paniersTotal'] = j.get('paniersTotal', 0) + 1; evt_ecrire()
+        journal('%s : %s offre un panier à %s' % (e.get('nom'), p.get('nom'), x.get('nom')))
+        return {'ok': 1, 'nom': x.get('nom', '?'), 'merci': _evt_amis_cfg('panierMerci', 2), 'reste': max(0, _evt_amis_cfg('paniersJour', 3) - len(j['paniers']))}
+    if quoi == 'evt_cacher':
+        carte = str(d.get('carte', ''))[:40]; x, z = int(_nombre(d.get('x'), 0, 200)), int(_nombre(d.get('z'), 0, 200))
+        if j['caches'] >= _evt_amis_cfg('cachettesJour', 3):
+            raise JeuErreur('Tu as caché toutes tes surprises aujourd\'hui. Reviens demain !')
+        la = [c for c in ev['caches'] if c['carte'] == carte and not c.get('par')]
+        if not carte or len(la) >= _evt_amis_cfg('cachettesCarte', 6, 12):
+            raise JeuErreur('Il y a déjà beaucoup de surprises ici. Essaie un autre endroit !')
+        if any(abs(c['x'] - x) + abs(c['z'] - z) < 2 for c in la):
+            raise JeuErreur('Quelqu\'un a déjà caché une surprise juste ici !')
+        ev['k'] = ev.get('k', 0) + 1; j['caches'] += 1
+        ev['caches'] = [c for c in ev['caches'] if not c.get('par')][-200:] + [{'k': ev['k'], 'de': pid, 'nom': p.get('nom', '?'), 'carte': carte, 'x': x, 'z': z, 't': int(maintenant)}]
+        evt_ecrire()
+        return {'ok': 1, 'reste': max(0, _evt_amis_cfg('cachettesJour', 3) - j['caches'])}
+    if quoi == 'evt_prendre':
+        c = next((c for c in ev['caches'] if c['k'] == _borne(d.get('cache'), 0, 10 ** 9, 0) and not c.get('par')), None)
+        if not c:
+            raise JeuErreur('Trop tard, quelqu\'un l\'a trouvée juste avant toi !')
+        if c['de'] == pid:
+            raise JeuErreur('C\'est ta cachette ! Laisse tes amis la trouver.')
+        c['par'] = pid; a = _evt_joueur(ev, c['de'], c['nom']); k = _evt_amis_cfg('cachetteMerci', 2); a['part'] += k
+        _evt_mot(a, '%s a trouvé ta surprise ! +%d pour toi.' % (p.get('nom', '?'), k)); evt_ecrire()
+        return {'ok': 1, 'nom': c['nom'], 'gain': _evt_amis_cfg('cachetteGain', 3)}
+    raise JeuErreur('introuvable')
+
+
+def evt_admin(d):
+    """L'atelier → Événements en ligne : l'événement du jour, les dates des prochains, qui a trouvé quoi ; « remettre » efface les compteurs d'un événement."""
+    if d.get('action') == 'remettre':
+        if evt_etat().pop(str(d.get('cle', '')), None) is None:
+            raise MajErreur('Cet événement n\'a pas de compteurs.')
+        evt_ecrire(); journal('Atelier : compteurs de « %s » remis à zéro' % d.get('cle'))
+    e, cle = evt_du_jour(); jour = _evt_date(); prochains = []
+    cfg = _evt_json('evenements3d.json')
+    for x in cfg.get('evenements') or []:
+        jours = [jour + datetime.timedelta(days=i) for i in range(366)]
+        o = [q for q in jours if x.get('actif') is not False and evt_periode(x, q)[0]]
+        if o:
+            fin = o[0]
+            while fin + datetime.timedelta(days=1) in o:
+                fin += datetime.timedelta(days=1)
+            prochains.append({'id': x.get('id'), 'nom': x.get('nom'), 'du': o[0].isoformat(), 'au': fin.isoformat(), 'encours': int(x is e)})
+        else:
+            prochains.append({'id': x.get('id'), 'nom': x.get('nom'), 'du': '', 'au': '', 'encours': 0})
+    st = [{'cle': k, 'commun': evt_commun(v), 'caches': len([c for c in v['caches'] if not c.get('par')]),
+           'joueurs': sorted(({'nom': j.get('nom', '?'), 'n': j['n'], 'part': j['part'], 'paniers': j.get('paniersTotal', 0)} for j in v['joueurs'].values()), key=lambda j: -j['n'])}
+          for k, v in sorted(evt_etat().items(), key=lambda q: -q[1].get('t', 0))]
+    return {'actif': cfg.get('actif') is not False, 'cle': cle, 'nom': (e or {}).get('nom', ''), 'prochains': prochains, 'comptes': st}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -5968,6 +6249,8 @@ def atelier_direct(d):
             return {'tresors': [dict(v, code=k, trouve=[noms[i] for i in v.get('trouve', {}) if i in noms]) for k, v in sorted(st['tresors'].items())]}
         if q == 'tournoi':
             return atelier_tournoi(d)
+        if q == 'evenements':                     # les événements en ligne
+            return evt_admin(d)
     raise MajErreur('introuvable')
 
 

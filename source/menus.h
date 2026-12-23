@@ -116,7 +116,7 @@ static int ficheCarnet;
 static void carnetDessiner(const Mon *m, float x, float y, float w);   /* vivant.h */
 static void ficheCarnetBouton(float *x, float *y, float *w, float *h);   /* menus2d.h : sous la fiche, à droite */
 enum { MN_EQUIPE, MN_SAC, MN_DEX, MN_CARNET, MN_CARTE, MN_VIE, MN_DECORER, MN_MONTURE, MN_QUIJOUE, MN_OPTIONS, MN_SAUVER, MN_FERMER, MN_CARTES, MN_DUO,
-       MN_VIVANT, MN_COMPET, MN_BADGES, MN_COLLEC, MN_SUCCES, MN_ALBUM, MN_APPARENCE, MN_RECETTES };
+       MN_VIVANT, MN_COMPET, MN_BADGES, MN_COLLEC, MN_SUCCES, MN_ALBUM, MN_APPARENCE, MN_RECETTES, MN_EVENEMENT };
 static void carnetRecettesOuvrir(int lieu);   /* vie.h : le carnet de recettes */
 static void grOuvrir(void); static int grLignes(void); static void grPageMaj(int retour); static void grPageDessiner(void);   /* garde_robe.h : Mon apparence */
 static int duoMenuVisible(void); static void duoOuvrir(void); static int duoLignes(void); static void duoPageMaj(int retour); static void duoPageDessiner(void);   /* multi.h */
@@ -126,9 +126,11 @@ static int decorPossible(void); static void decorOuvrir(void);   /* maison.h */
    et un tiroir à onglets (Village, Collection, Système) qu'ouvre « Plus » ; le dessin et les touchers : menus2d.h */
 #define MN_PLUS 99
 static const int MENU_BARRE[5] = {MN_EQUIPE, MN_SAC, MN_CARTE, MN_CARNET, MN_PLUS};
+static int evtOn(void); static int evtAPrendre(void); static void evtPageOuvrir(void); static int evtLignes(void); static void evtPageMaj(int retour); static void evtPageDessiner(void);   /* evenements3d.h */
 static int menuOngletListe(int t, int *l) {
     int n = 0;
     if (t == 0) {
+        if (evtOn()) l[n++] = MN_EVENEMENT;
         l[n++] = MN_VIVANT; l[n++] = MN_COMPET;
         if (decorPossible()) l[n++] = MN_DECORER;
         if (M.monture || (montureDispo() >= 0 && !C.interieur && !M.surf)) l[n++] = MN_MONTURE;
@@ -145,7 +147,7 @@ static int menuListe(int *l) {
 }
 static int menuIdx(int quoi) { int l[24], n = menuListe(l); for (int i = 0; i < n; i++) if (l[i] == quoi) return i; return 0; }
 static const char *menuNom(int quoi) {
-    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux", "Aventures", "Compétences", "Badges", "Collections", "Succès", "Album photo", "Mon apparence", "Recettes"};
+    static const char *N[] = {"Équipe", "Sac", "Animodex", "Carnet", "Carte du monde", "Vie au village", "Décorer", "Monter", "Qui joue ?", "Options", "Sauvegarder", "Fermer", "Cartes", "Jouer à deux", "Aventures", "Compétences", "Badges", "Collections", "Succès", "Album photo", "Mon apparence", "Recettes", "Événement"};
     return quoi == MN_MONTURE && M.monture ? "Descendre" : N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
@@ -228,6 +230,7 @@ static int pageLignes(void) {
     case PG_APPARENCE: return grLignes();
     case PG_TENUES: return tenuesLignes();
     case PG_FERME: return fermeLignes();
+    case PG_EVENEMENT: return evtLignes();
     case PG_APERCU: return apercuNbAnims();
     case PG_FLUIDITE: return fluiditeLignes();
     case PG_BOUTIQUE: return MN.marchand ? MN.marchand->nvend : 0;
@@ -295,6 +298,7 @@ static void menuChoisir(int quoi) {
     case MN_SUCCES: compter("ouvrir-succes", 1); pageOuvrir(PG_SUCCES); break;
     case MN_ALBUM: albumOuvrir(); break;
     case MN_RECETTES: carnetRecettesOuvrir(0); break;
+    case MN_EVENEMENT: evtPageOuvrir(); break;
     case MN_BADGES: histoireCharger(); pageOuvrir(PG_BADGES); break;
     default: MN.page = PG_AUCUNE;
     }
@@ -457,6 +461,7 @@ static void menusMaj(float dt) {
     case PG_APPARENCE: grPageMaj(retour); return;
     case PG_TENUES: tenuesPageMaj(retour); return;
     case PG_FERME: fermePageMaj(retour); return;
+    case PG_EVENEMENT: evtPageMaj(retour); return;
     case PG_VOYAGE:
         if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_VOYAGE; return; }
         if (IN.a) { cJSON *c = cJSON_GetArrayItem(MN.cartes, MN.sel); MN.page = PG_AUCUNE; voyager(jstr(c, "id", "bourg-trefle")); sauvegarder(); }
@@ -577,6 +582,7 @@ static void menusDessiner(void) {
     case PG_APPARENCE: grPageDessiner(); break;
     case PG_TENUES: tenuesPageDessiner(); break;
     case PG_FERME: fermePageDessiner(); break;
+    case PG_EVENEMENT: evtPageDessiner(); break;
     case PG_APERCU: apercuPageDessiner(); break;
     case PG_FLUIDITE: fluiditeDessiner(); break;
     case PG_VOYAGE: {

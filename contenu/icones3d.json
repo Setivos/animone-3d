@@ -328,7 +328,12 @@
   "legume-dore": {"forme": "citrouille", "c1": "#ffd04a", "c2": "#7fb85e", "deco": "etincelle", "d1": "#fff2b0", "visage": true},
   "legume-geant": {"forme": "citrouille", "c1": "#ea5f4a", "c2": "#7fb85e", "deco": "couronne", "d1": "#ffd84a", "d2": "#f0605e", "visage": true},
   "nuancier": {"forme": "carnet", "c1": "#ffadcb", "c2": "#fff6ea", "deco": "etoile", "d1": "#ffe28a"},
-  "plume-de-gribouille": {"forme": "plume", "c1": "#a6d8f0", "c2": "#fff6ea"}
+  "plume-de-gribouille": {"forme": "plume", "c1": "#a6d8f0", "c2": "#fff6ea"},
+  "oeuf-peint": {"forme": "oeuf", "c1": "#ffb0c8", "c2": "#ffd86b", "visage": true},
+  "bonbon-citrouille": {"forme": "citrouille", "c1": "#ff9a42", "c2": "#6db27a", "deco": "bonbon", "d1": "#b89ae0", "d2": "#ffe0a0", "visage": true},
+  "petit-paquet": {"forme": "cadeau", "c1": "#e0525a", "c2": "#fff0d6"},
+  "eclat-etoile": {"forme": "etoile", "c1": "#ffd84a", "visage": true},
+  "coeur-sucre": {"forme": "coeur", "c1": "#ff8fb0", "visage": true}
  },
  "menus": {
   "equipe": {"forme": "patte", "c1": "#ff9a8a"},
@@ -400,7 +405,8 @@
   "outil-canne-1": {"forme": "canne", "c1": "#c9985a", "c2": "#e8746a"},
   "outil-canne-2": {"forme": "canne", "c1": "#e0905a", "c2": "#e8746a"},
   "outil-canne-3": {"forme": "canne", "c1": "#b8c6d4", "c2": "#e8746a"},
-  "outil-canne-4": {"forme": "canne", "c1": "#ffd05c", "c2": "#e8746a", "deco": "etoile", "d1": "#fff2b0"}
+  "outil-canne-4": {"forme": "canne", "c1": "#ffd05c", "c2": "#e8746a", "deco": "etoile", "d1": "#fff2b0"},
+  "evenement": {"forme": "cadeau", "c1": "#ff9a8a", "c2": "#ffd06b", "deco": "etoile", "d1": "#ffd84a"}
  },
  "types": {
   "capture": {"forme": "bulle", "c1": "#ffb3c8", "c2": "#ffffff"},

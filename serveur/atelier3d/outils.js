@@ -55,6 +55,7 @@ const OU_QUOI = [
   ['Placer les cartes sur la carte du monde, les régions, le voyage rapide', 'monde', 'Monde et aventure → Carte du monde (glisser les zones).'],
   ['Écrire une quête, voir qui la donne et qui pose ses drapeaux', 'schema', 'Monde et aventure → Schéma des quêtes (et Quêtes pour la fiche complète).'],
   ['Régler un nouvel Animone ou un dresseur trop fort', 'equilibre', 'Animones et combats → Équilibre (simulateur de combats et bilan).'],
+  ['La chasse aux œufs, aux citrouilles, aux étoiles : ce qu\'on trouve, les récompenses, l\'échoppe, les cadeaux entre amis, qui a trouvé quoi', 'evenements', 'Activités → 🥚 Événements en ligne.'],
   ['Planifier les fêtes, concours, jours du raid, week-ends d\'XP', 'calendrier', 'Activités → 📅 Calendrier.'],
   ['Changer l\'icône d\'un objet ou d\'un menu, importer une image', 'nas-icones', 'Images et sons → Icônes : forme, couleurs, petit visage, ou un PNG.'],
   ['Les couleurs et les coins des menus du jeu', 'theme', 'Images et sons → Thème.'],

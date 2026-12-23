@@ -397,12 +397,17 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `VV` / `VHB[i]` (un par habitant de la carte : `VE_*` où il en est, `VA_*` ce qu'il fait), `vvMaj` (habitantsMaj ; 0 = le comportement de la carte), `vvChoisir` / `vvEssayer` (une activité de plus : `VA_*`, `VA_CLE`, son `case`, son geste dans `vvGestes`,
   son objet dans `vvDessiner`, sa ligne dans `activites`). Un habitant sans porte vers son `chez` vit comme avant. Dans sa maison c'est le même (copié de son village à la lecture de la carte) : `Habitant.orig` = son village ; toute clé
   « <carte>:<id> » d'un habitant s'écrit avec `h->orig[0] ? h->orig : C.id`. Marché et fêtes : habitants ajoutés 97100 et plus, rôles « vv-marche » / « vv-fete ». Gestes qui laissent marcher les jambes : `GST_PARAPLUIE` et après.
-  Dort pendant les tests sauf `VV.force`. Étape 108.
+  Dort pendant les tests sauf `VV.force`. Étape 109.
 - Quêtes 3D et Val d'Aquarelle (steve, 2026-12-23 ; style cosy et chibi) : `source/quetes3d.h` + `contenu/quetes3d.json` (`quetes` nouvelles, `ameliorations` posées sur celles d'Animone 2D : `quetes.json` et
   les cartes d'Animone 2D ne changent pas, `acteurs` et `acces` ajoutés par `carteCharger`, `chapitres`, `couleurs`, `niveaux`). Une étape finie = drapeau `etape:<quête>:<k>` ; ce qui se compte = `et:<quête>:<k>:<i>`. Quelque chose
   arrive dans le jeu : `q3Fait("<quoi>", animone)` (et tout `compter()`) ; un nouveau « quoi » s'ajoute dans `Q3_FAIRE` de `serveur/atelier3d/quetes3d.js`, une nouvelle sorte d'étape dans `QO_*`, `Q3_ETAPES`, `_verifier_quetes3d` (serveur3d.py)
   et le robot de `source/quetes3d_essai.h`. Dort pendant les tests sauf `q3Recharger(1)`. Région 4 : `tools/aquarelle3d.py` (`"seul3d"` dans monde.json, badges.json, objets.json : gardés par les copieurs) ; monde pâle = `PEINT` / `uPeint`
   (rien que le décor). Variantes de zone : `"commune"` dans variantes_rares.json et `"variantes": {"chance", "liste"}` d'une carte. Les listes ajoutées par une Release : `FUSION_LISTES` et `FUSION_PLUS`. Étape 107 (captures 107a à 107v), au doigt 98za.
+- Événements en ligne (steve, 2026-12-23, idée 5 ; style cosy et chibi) : réglages `contenu/evenements3d.json` (atelier → Événements en ligne, `EVT_PARTIES` / `EVT_AMIS` de `serveur/atelier3d/evenements.js` : un nouveau réglage s'y décrit),
+  le premier événement ouvert de la liste est celui du jour ; `saison` = les dates du décor de saisons3d.json, sinon `du` / `au`. Dates : `evtOuvert` (`source/evenements3d.h`, après jeux3d.h) et `evt_periode` (serveur3d.py) : **garder les deux
+  pareils** (clé « <id>:<année du début> »). Jeu : `EV` (état), `P.evt` (sauvegarde), `evtPlacerCarte` (cachettes du jour, tirées de la carte et de la date, jamais `rand()`), hôte et étal de rôle « evenement », page `PG_EVENEMENT` (`EO_*`) ; dort pendant
+  les tests sauf `EV.force`. NAS : `evt_*` (`donnees/evenements.json`, présence « fete », contenu **publié** seulement). Devant l'étal, `evtFoule` baisse le budget d'herbe et de détails (jeux3dMaj). Modèles `chasse-…`, meubles, objets : `tools/evenements3d.py`
+  (à relancer après avoir changé un dessin) ; chapeaux : `tools/personnages3d_evenements.py`. Étape 108 (110a à 110o), `enligne` (49 à 53), au doigt (124 à 128), `tools/test_evenements.py`.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

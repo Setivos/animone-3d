@@ -37,11 +37,11 @@ static void recolteCharger(void) {
 static int recSorte(const char *id) { for (int i = 0; i < NRSO; i++) if (!strcmp(RSO[i].id, id)) return i; return -1; }
 /* le modèle d'un décor, fait une fois (refait si decors3d.json a été relu) */
 static const Mesh *recMesh(const char *nom) {
-    static struct { char nom[40]; Mesh m; } L[90]; static int n; static cJSON *vu;
+    static struct { char nom[40]; Mesh m; } L[120]; static int n; static cJSON *vu;
     if (!nom[0] || !decorJSON(nom)) return NULL;
     if (vu != DECORS_J) { for (int i = 0; i < n; i++) liberer(&L[i].m); n = 0; vu = DECORS_J; }
     for (int i = 0; i < n; i++) if (!strcmp(L[i].nom, nom)) return &L[i].m;
-    if (n >= 90) return NULL;
+    if (n >= 120) return NULL;
     Constr c = {0}; float da = DECOR_ANGLE; DECOR_ANGLE = 0; decorJSONDessiner(&c, nom, v3(0, 0, 0), -1, -1, 1); DECOR_ANGLE = da;
     snprintf(L[n].nom, sizeof L[n].nom, "%s", nom); L[n].m = envoyer(&c); return &L[n++].m;
 }
