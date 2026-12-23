@@ -674,6 +674,312 @@
    "lieu": "couture",
    "tenue": "haut:Tenue de champion",
    "niveau": 8
+  },
+  {
+   "id": "etabli-planche",
+   "ingredients": "bois:2",
+   "donne": "planche:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-brique",
+   "ingredients": "argile:2, charbon:1",
+   "donne": "brique:2",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-verre",
+   "ingredients": "sable-dore:2, charbon:1",
+   "donne": "verre:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lingot-cuivre",
+   "ingredients": "minerai-cuivre:2, charbon:1",
+   "donne": "lingot-cuivre:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lingot-fer",
+   "ingredients": "minerai-fer:2, charbon:1",
+   "donne": "lingot-fer:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lingot-or",
+   "ingredients": "minerai-or:2, charbon:2",
+   "donne": "lingot-or:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-pioche",
+   "ingredients": "bois:4, pierre:4",
+   "donne": "pioche:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-super-soin",
+   "ingredients": "lavande:2, resine:1",
+   "donne": "super-soin:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tisane",
+   "ingredients": "fleur-des-champs:3",
+   "donne": "tisane-chaude:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-remede",
+   "ingredients": "lavande:2, tulipe-rose:1, miel-dore:1",
+   "donne": "remede-total:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-baie-tonique",
+   "ingredients": "grande-baie:2, lavande:1",
+   "donne": "baie-tonique:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-soin-max",
+   "ingredients": "lavande:3, eclat-cristal:1, miel-dore:1",
+   "donne": "soin-max:1",
+   "lieu": "etabli",
+   "niveau": 7,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chaise-rustique",
+   "ingredients": "planche:2",
+   "donne": "meuble-chaise-rustique:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-chevet-rustique",
+   "ingredients": "planche:2, resine:1",
+   "donne": "meuble-chevet-rustique:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-table",
+   "ingredients": "planche:4",
+   "donne": "meuble-table:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-panier",
+   "ingredients": "bois:2, fleur-des-champs:2",
+   "donne": "meuble-panier:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-etagere-rustique",
+   "ingredients": "planche:3, pierre:1",
+   "donne": "meuble-etagere-rustique:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-pot-fleurs",
+   "ingredients": "argile:2, fleur-des-champs:1",
+   "donne": "meuble-pot-fleurs:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-petit-vase",
+   "ingredients": "verre:1, tulipe-rose:1",
+   "donne": "meuble-petit-vase:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-tasse",
+   "ingredients": "argile:2",
+   "donne": "meuble-tasse:1",
+   "lieu": "etabli",
+   "seul3d": true
+  },
+  {
+   "id": "etabli-theiere",
+   "ingredients": "argile:3, lingot-cuivre:1",
+   "donne": "meuble-theiere:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-bougies",
+   "ingredients": "miel-dore:1, lavande:1",
+   "donne": "meuble-bougies:1",
+   "lieu": "etabli",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-cadre-photo",
+   "ingredients": "planche:1, verre:1",
+   "donne": "meuble-cadre-photo:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-armoire-rustique",
+   "ingredients": "planche:6, lingot-fer:1",
+   "donne": "meuble-armoire-rustique:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-lampe-rustique",
+   "ingredients": "lingot-cuivre:1, verre:1",
+   "donne": "meuble-lampe-rustique:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-etabli",
+   "ingredients": "planche:4, lingot-fer:1",
+   "donne": "meuble-etabli:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-cheminee",
+   "ingredients": "brique:8, pierre:6",
+   "donne": "meuble-cheminee:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-bibliotheque",
+   "ingredients": "planche:8, resine:2",
+   "donne": "meuble-bibliotheque:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-baignoire-rustique",
+   "ingredients": "planche:4, lingot-cuivre:3",
+   "donne": "meuble-baignoire-rustique:1",
+   "lieu": "etabli",
+   "niveau": 4,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-miroir-rustique",
+   "ingredients": "verre:3, bois-dur:1",
+   "donne": "meuble-miroir-rustique:1",
+   "lieu": "etabli",
+   "niveau": 3,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-horloge-rustique",
+   "ingredients": "bois-dur:3, lingot-cuivre:2, verre:1",
+   "donne": "meuble-horloge-rustique:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "etabli-canape-rustique",
+   "ingredients": "bois-dur:3, laine-douce:4",
+   "donne": "meuble-canape-rustique:1",
+   "lieu": "etabli",
+   "niveau": 5,
+   "plan": true,
+   "seul3d": true
+  },
+  {
+   "id": "pain-dore",
+   "ingredients": "farine:2",
+   "donne": "pain-dore:1",
+   "seul3d": true
+  },
+  {
+   "id": "salade-fleurie",
+   "ingredients": "fleur-des-champs:2, tomate:1",
+   "donne": "salade-fleurie:1",
+   "seul3d": true
+  },
+  {
+   "id": "brioche",
+   "ingredients": "farine:2, beurre:1, oeuf-moelleux:1",
+   "donne": "brioche:1",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "sirop-lavande",
+   "ingredients": "lavande:2, miel-dore:1",
+   "donne": "sirop-lavande:1",
+   "niveau": 2,
+   "seul3d": true
+  },
+  {
+   "id": "croque-champi",
+   "ingredients": "farine:1, champignon:2, fromage:1",
+   "donne": "croque-champi:1",
+   "niveau": 3,
+   "seul3d": true
+  },
+  {
+   "id": "biscuit-tulipe",
+   "ingredients": "farine:1, beurre:1, tulipe-rose:2",
+   "donne": "biscuit-tulipe:1",
+   "niveau": 4,
+   "seul3d": true
+  },
+  {
+   "id": "fondue",
+   "ingredients": "fromage:3, pain-dore:1",
+   "donne": "fondue:1",
+   "niveau": 5,
+   "seul3d": true
+  },
+  {
+   "id": "pain-epices",
+   "ingredients": "farine:2, miel-dore:2, lavande:1",
+   "donne": "pain-epices:1",
+   "niveau": 5,
+   "seul3d": true
   }
  ]
 }
