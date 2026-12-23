@@ -20,7 +20,8 @@ static void verifier(int ok, const char *quoi) {
     SDL_Log("[test] %s : %s", ok ? "OK    " : "ÉCHEC ", quoi);
     if (!ok) AT.erreurs++;
 }
-static void suivante(void) { AT.etape++; AT.t = 0; }
+/* ANIMONE3D_JUSQUA=<n> : s'arrêter après cette étape (avec ANIMONE3D_ETAPE : le scénario en morceaux, plusieurs à la fois) */
+static void suivante(void) { const char *j = getenv("ANIMONE3D_JUSQUA"); if (j && AT.etape >= atoi(j)) AT.etape = 9998; AT.etape++; AT.t = 0; }
 /* la carte d'essai des décors (étape 82, lue par carteCharger) : herbe, chemins, sable, pavés ; les nouvelles maisons, haies,
    barrières, murets et petits décors */
 static cJSON *essaiDecorsCarte(void) {
@@ -569,7 +570,7 @@ static int autotestTactile(float dt) {
         else if (B.etat == B_SUITE && fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2);
         if (ETAT == E_MONDE) { verifier(1, "au doigt : fuir le combat"); atlSuite(); } else if (AT.t > 8) { verifier(0, "au doigt : fuir le combat"); atlSuite(); } break; }
     case 17: if (AT.t > 0.3f) { MN.page = PG_AUCUNE; dire("Bonjour ! Au doigt, on touche l'écran pour lire la suite d'une conversation."); atlSuite(); } break;
-    case 18: if (AT.t > 0.3f) { capture("97-tactile-dialogue"); M.nlignes = 0; atlSuite(); ATL.phase = 40; } break;
+    case 18: if (AT.t > 0.3f) { capture("97-tactile-dialogue"); M.nlignes = 0; atlSuite(); ATL.phase = getenv("ANIMONE3D_ETAPE") ? atoi(getenv("ANIMONE3D_ETAPE")) : 40; } break;      /* (essais : sauter plus loin) */
     /* les pages du menu au doigt (tactile.h) : chaque bouton, balayer, glisser (demande de steve, 2026-12-22). Captures 98. */
     case 40: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.n = 0; for (int i = 0; i < 6; i++) P.equipe[P.n++] = nouveauMon(i * 3, 8 + i); P.nres = 0; for (int i = 0; i < 9; i++) P.reserve[P.nres++] = nouveauMon(30 + i, 5 + i);
             for (int i = 0; i < 60; i++) P.vus[i] = P.attrapes[i] = 1; snprintf(P.equipe[2].tenu, sizeof P.equipe[2].tenu, "baie-douce"); ATL_ESP = P.equipe[2].esp; menuOuvrir(); pageOuvrir(PG_EQUIPE); attLigne(2); }
@@ -637,8 +638,9 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) != ATL.k2, "au doigt : Mon apparence : « > » change la coiffure"); capture("98l-tactile-apparence"); atlSuite(); } break;
     case 71: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_G); }
         else if (AT.t > .25f) { verifier(lookPiece(&P.look, AP_CHEVEUX) == ATL.k2, "au doigt : Mon apparence : « < » revient"); atlSuite(); } break;
-    case 72: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; static const char *O[8] = {"baie-douce", "potion", "super-bulle", "biscuit-calin", "bonbon-or", "graine-baie", "pierre-soleil", "rappel"}; for (int i = 0; i < 8; i++) if (objetDe(O[i])) sacAjouter(O[i], 2); sacOnglet(0); MN.sel = 0; ATL.k2 = sacLignes(); attTap(SXv((W - 760) / 2.f + 710), SYv(152 + 5 * 72 + 25)); }
-        else if (AT.t > .25f) { verifier(ATL.k2 <= 5 || (sacHaut == 1 && MN.sel == 1), "au doigt : la flèche du sac fait défiler"); capture("98m-tactile-sac"); atlSuite(); } break;
+    case 72: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (P.nsac < 40) sacAjouter(jstr(o, "id", ""), 2);
+            sacOnglet(0); float fx, fy, fw, fh; e2Toile(); sacFlecheRect(1, &fx, &fy, &fw, &fh); attTap(SXv(fx + fw / 2), SYv(fy + fh / 2)); }
+        else if (AT.t > .25f) { int l[MAX_SAC + 1]; sacListe(l); verifier(sacHaut == 1 && MN.sel == l[SAC_COLS], "au doigt : la flèche du sac fait défiler"); capture("98m-tactile-sac"); atlSuite(); } break;
     case 73: if (!ATL.k) { ATL.k = 1; AT.t = 0; MN.page = PG_AUCUNE; for (int i = 0; i < 12 && i < NQU; i++) { char d[64]; snprintf(d, sizeof d, "quete:%s", QU[i].id); poserDrap(d); } M.nlignes = 0; carnetOuvrir(); { int l[64]; ATL.k2 = carnetListe(l, 64); } attGlisse(-140 * ECH); }
         else if (AT.t > .25f) { verifier(H.carnet && (ATL.k2 <= 7 || H.carnetTop > 0), "au doigt : le carnet de quêtes défile au doigt"); capture("98n-tactile-carnet"); atlSuite(); } break;
     case 74: if (!ATL.k) { ATL.k = 1; AT.t = 0; attTap(SXv(135), SYv(48)); }
@@ -713,9 +715,17 @@ static int autotestTactile(float dt) {
     case 105: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_RB); }
         else if (AT.t > .25f) { verifier(MN.page == PG_MAISON && MP.onglet == MO_ENSEMBLES, "au doigt : l'onglet d'après"); atlSuite(); } break;
     case 106: { static int r0; if (!ATL.k) { ATL.k = 1; AT.t = 0; P.travaux[0] = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; decorOuvrir(); r0 = DEC.rot; float x, w, by, bh, xx[8]; decorBoutons(&by, &bh, &xx[0], &xx[1], &xx[2], &xx[3], &xx[4], &xx[5], &xx[6], &xx[7]); decorBoutonTourner(&x, &w); attTap(x + w / 2, by + bh / 2); }
-        else if (AT.t > .25f) { verifier(DEC.on && DEC.rot != r0, "au doigt : Décorer : « Tourner »"); capture("98zb-tactile-tourner"); decorFermer(); atlSuite(); } } break;
-    case 107: if (jeux3dTactile()) atlSuite(); break;            /* la Place des Jeux (jeux3d_essai.h) */
-    case 108: ATL.phase = 120; AT.t = 0; break;
+        else if (AT.t > .25f) { verifier(DEC.on && DEC.rot != r0, "au doigt : Décorer : « Tourner »"); capture("98zb-tactile-tourner"); atlSuite(); } } break;
+    /* le sac en grille (menus2d.h) : une case, une poche, balayer */
+    case 107: if (!ATL.k) { ATL.k = 1; AT.t = 0; decorFermer(); MN.page = PG_AUCUNE; menuOuvrir(); pageOuvrir(PG_SAC); P.nsac = 0; cJSON *o; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (P.nsac < 40) sacAjouter(jstr(o, "id", ""), 2);
+            sacOnglet(0); float x, y, w, h; e2Toile(); sacCaseRect(8, &x, &y, &w, &h); attTap(SXv(x + w / 2), SYv(y + h / 2)); }
+        else if (AT.t > .25f) { int l[MAX_SAC + 1]; sacListe(l); verifier(MN.page == PG_SAC && MN.sel == l[8] && MN.cible < 0, "au doigt : toucher un objet du sac le choisit"); atlSuite(); } break;
+    case 108: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y, w, h; e2Toile(); sacOngletRect(2, &x, &y, &w, &h); attTap(SXv(x + w / 2), SYv(y + h / 2)); }
+        else if (AT.t > .25f) { verifier(sacCat == 2, "au doigt : toucher une poche du sac"); atlSuite(); } break;
+    case 109: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(1); }
+        else if (AT.t > .25f) { verifier(sacCat == 3, "au doigt : balayer change de poche"); MN.page = PG_AUCUNE; atlSuite(); } break;
+    case 110: if (jeux3dTactile()) atlSuite(); break;            /* la Place des Jeux (jeux3d_essai.h) */
+    case 111: ATL.phase = 120; AT.t = 0; break;
     /* la salle d'arcade (arcade.h) : le menu, les boutons des gelées, la pince */
     case 120: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.etat = MJE_MENU; mjToile(); int g = mjIdx("gelees"); attTap(vx(amX(g) + 70), vy(amY(g) + 70)); }
         else if (AT.t > .25f) { verifier(MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "gelees"), "au doigt : toucher un jeu d'arcade le choisit"); capture("105s-tactile-menu"); atlSuite(); } break;
@@ -740,6 +750,29 @@ static void crDevant(int i) {      /* juste devant un point de récolte, la cam�
     M.camAngle = M.angle + PI + 1.25f; CAMERA.cran = CAMERA.cranVu = 1; CAMERA.voulu = 4.2f; M.nlignes = 0; M.suiv = v3(M.x + 1, M.y, M.z + 1); M.banniere = M.infoT = 0;
 }
 static int crRecette(const char *id) { int k = recetteIdx(id); for (int i = 0; i < V.nliste; i++) if (V.liste[i] == k) return i; return -1; }
+/* les icônes des objets et le sac en grille (icones.h, menus2d.h ; demande de steve, 2026-12-23) : étape 101 */
+static void autotestIcones(void) {
+    static Partie garde;
+    if (ATH.phase == 0) {
+        garde = P; M.nlignes = 0; heureForcee = 11; OPT.rencontres = 0; int sans = 0, meubles = 0, noirs = 0; cJSON *o; size_t n;
+        cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *id = jstr(o, "id", ""); char f[100];
+            if (!strcmp(jstr(o, "type", ""), "meuble")) { if (meubles++ % 12 == 0) { GLuint t = meubleIconeRendre(id); if (!t) { noirs++; SDL_Log("[test] meuble sans modèle : %s", id); } else glDeleteTextures(1, &t); } continue; }
+            snprintf(f, sizeof f, "icones/%s.png", id); char *d = (char *)lireContenu(f, &n); if (!d) { sans++; SDL_Log("[test] objet sans icône : %s (node tools/icones_objets.js)", id); } free(d); }
+        verifier(!sans, "les icônes : chaque objet a la sienne"); verifier(meubles > 100 && !noirs, "les icônes : un meuble montre son modèle 3D");
+        verifier(glGetError() == GL_NO_ERROR, "les icônes : pas d'erreur OpenGL");
+        const char *a = objetDuTexte("4 x Planche"), *b = objetDuTexte("Baie Douce"), *c = objetDuTexte("Bonjour toi");
+        verifier(a && !strcmp(a, "planche") && b && !strcmp(b, "baie-douce") && !c, "les icônes : retrouver l'objet d'après son nom");
+        P.nsac = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (P.nsac < 60) sacAjouter(jstr(o, "id", ""), 1 + P.nsac % 9);
+        menuOuvrir(); pageOuvrir(PG_SAC); sacOnglet(0); ATH.phase = 1; AT.t = 0; return; }
+    int l[MAX_SAC + 1]; sacListe(l);
+    if (ATH.phase == 1 && AT.t > .2f) { IN.droite = 1; ATH.phase = 2; AT.t = 0; return; }
+    if (ATH.phase == 2 && AT.t > .1f) { verifier(MN.page == PG_SAC && MN.sel == l[1], "le sac en grille : à droite, l'objet d'à côté"); IN.bas = 1; ATH.phase = 3; AT.t = 0; return; }
+    if (ATH.phase == 3 && AT.t > .1f) { verifier(MN.sel == l[1 + SAC_COLS], "le sac en grille : en bas, le rang d'après"); IN.rb = 1; ATH.phase = 4; AT.t = 0; capture("101a-sac-grille"); return; }
+    if (ATH.phase == 4 && AT.t > .1f) { verifier(sacCat == 1 && sacCatDe(MN.sel) == 1, "le sac en grille : R, la poche d'après"); GLuint t = iconeObjetTex("baie-douce"); verifier(t != 0, "les icônes : l'image se charge"); ATH.phase = 5; AT.t = 0; return; }
+    if (ATH.phase == 5 && AT.t > .1f) { nrecus = 0; MN.page = PG_AUCUNE; sacAjouter("baie-douce", 2); sacAjouter("meuble-lit-noel", 1); ATH.phase = 6; AT.t = 0; return; }
+    if (ATH.phase == 6 && AT.t > .5f) { verifier(nrecus == 2, "les icônes : ce qu'on vient de recevoir s'affiche"); capture("101b-objets-recus"); ATH.phase = 7; AT.t = 0; return; }
+    if (ATH.phase == 7 && AT.t > .1f) { P = garde; drapChange(); heureForcee = -1; ATH.phase = 0; suivante(); }
+}
 static void autotestCraft(void) {
     static Partie garde; static int n0, prix; int i;
 #define CR(p, d) (ATH.phase == (p) && AT.t > (d))
@@ -3464,7 +3497,8 @@ static int autotestMaj(float dt) {
         #undef A100
         #undef DROIT
         break; }
-    case 101: case 102: case 103: suivante(); break;      /* (gardées pour les autres chantiers) */
+    case 101: autotestIcones(); break;
+    case 102: case 103: suivante(); break;      /* (gardées pour les autres chantiers) */
     case 104:  /* la Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23) : une partie de chaque jeu, les tickets, l'échoppe (jeux3d_essai.h) */
         if (jeux3dEssai()) suivante();
         break;
