@@ -57,6 +57,9 @@ def main():
         if n == 'duel.json':        # les éditions propres à la 3D (« seul3d » : tools/cartes3d_duel.py) restent, après celles d'Animone 2D
             ici = json.load(open(os.path.join(RACINE, 'contenu', n), encoding='utf-8')); ids2d = {x['id'] for x in d['extensions']}
             d['extensions'] += [x for x in ici['extensions'] if x.get('seul3d') and x['id'] not in ids2d]
+        if n == 'recettes.json':      # les recettes propres à la 3D (« seul3d », tools/craft3d.py) restent, après celles d'Animone 2D
+            ids = {x.get('id') for x in d['recettes']}
+            d['recettes'] += [x for x in json.load(open(os.path.join(RACINE, 'contenu', n), encoding='utf-8'))['recettes'] if x.get('seul3d') and x.get('id') not in ids]
         ecrire(n, d)
     # le thème de l'interface (couleurs, coins, ombres, pixel art) : les menus et les écrans 2D comme Animone 2D (ecran2d.h)
     ecrire('theme.json', lire('theme.json'))

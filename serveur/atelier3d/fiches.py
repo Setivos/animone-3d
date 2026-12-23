@@ -64,7 +64,7 @@ def _fiche(i):
 GARDER = {
     'types.json': {'types': ('id', ())},
     'jardin.json': {'plantes': ('id', ('saisons',))},
-    'recettes.json': {'recettes': ('id', ('donne', 'tenue', 'lieu', 'niveau', 'xp'))},
+    'recettes.json': {'recettes': ('id', ('donne', 'tenue', 'lieu', 'niveau', 'xp', 'plan'))},
     'badges.json': {'badges': ('id', ())},
     'maison.json': {'facades': ('id', ()), 'sols': ('id', ()), 'murs': ('id', ())},
     'minijeux.json': {'jeux': ('id', ()), 'concours': ('id', ('du', 'au'))},
@@ -287,7 +287,7 @@ def f_recettes(c):
             out.append('%s:%d' % (oid.strip(), _borne(n or 1, 1, 99, 1)))
         return out[:maxi]
     recettes, vus = [], set()
-    for r in (c.get('recettes') or [])[:160]:           # MAXRECETTES dans cuisine.h
+    for r in (c.get('recettes') or [])[:220]:           # MAXRECETTES (240) de source/vie.h, moins les améliorations d'outils
         ing, don = liste(r.get('ingredients'), 4), liste(r.get('donne'), 1)
         tenue = str(r.get('tenue') or '').strip() if r.get('lieu') == 'couture' else ''
         if tenue and not re.match(r'^(cheveux|haut|bas|chaussures|chapeau|accessoire):.{1,40}$', tenue):
@@ -310,6 +310,8 @@ def f_recettes(c):
             rc['niveau'] = _borne(r.get('niveau'), 1, 12, 1)      # le niveau d'Artisanat (établi) ou de Cuisine qu'il faut
         if _borne(r.get('xp'), 0, 1000, 0):
             rc['xp'] = _borne(r.get('xp'), 0, 1000, 0)
+        if r.get('plan') is True:
+            rc['plan'] = True                                    # cachée tant que le joueur n'a pas le plan (commandes des habitants, maison)
         recettes.append(rc)
     j = {'_aide': "Les recettes : ingredients « objet:nombre, ... », donne « objet:nombre ». lieu = cuisine (la cuisinière) ou etabli (l'établi). "
                   "niveau : le niveau de Cuisine ou d'Artisanat qu'il faut ; xp : l'expérience gagnée (rien : selon le niveau). "

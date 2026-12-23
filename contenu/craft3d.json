@@ -1,0 +1,684 @@
+{
+ "_aide": "Le craft et la cuisine (steve, 2026-12-23), lu par source/outils.h, recolte.h et commandes.h. Atelier → Craft et cuisine. Les recettes sont dans recettes.json.",
+ "recolte": {
+  "actif": true,
+  "vitesse": 1,
+  "sauf": [
+   "village-joueurs",
+   "ranch",
+   "ferme"
+  ],
+  "sortes": [
+   {
+    "id": "arbre",
+    "nom": "Arbre",
+    "outil": "hache",
+    "niveau": 1,
+    "modele": "recolte-arbre",
+    "reste": "recolte-souche",
+    "milieux": [
+     "village",
+     "foret",
+     "route",
+     "lac",
+     "montagne"
+    ],
+    "parCarte": 2,
+    "heures": 4,
+    "donne": "bois:3",
+    "chance": "resine:35",
+    "competence": "artisanat",
+    "xp": 4,
+    "bloque": true,
+    "saisons": []
+   },
+   {
+    "id": "vieil-arbre",
+    "nom": "Vieil arbre",
+    "outil": "hache",
+    "niveau": 3,
+    "modele": "recolte-vieil-arbre",
+    "reste": "recolte-souche",
+    "milieux": [
+     "foret",
+     "montagne"
+    ],
+    "parCarte": 1,
+    "heures": 10,
+    "donne": "bois-dur:2, bois:2",
+    "chance": "resine:60",
+    "competence": "artisanat",
+    "xp": 8,
+    "bloque": true,
+    "saisons": []
+   },
+   {
+    "id": "branches",
+    "nom": "Branches",
+    "outil": "",
+    "niveau": 1,
+    "modele": "recolte-branches",
+    "reste": "",
+    "milieux": [
+     "foret",
+     "route",
+     "village"
+    ],
+    "parCarte": 1,
+    "heures": 2,
+    "donne": "bois:1",
+    "chance": "resine:15",
+    "competence": "exploration",
+    "xp": 2,
+    "bloque": false,
+    "saisons": []
+   },
+   {
+    "id": "rocher",
+    "nom": "Rocher",
+    "outil": "pioche",
+    "niveau": 1,
+    "modele": "recolte-rocher",
+    "reste": "recolte-gravats",
+    "milieux": [
+     "route",
+     "montagne",
+     "plage",
+     "grotte",
+     "lac"
+    ],
+    "parCarte": 2,
+    "heures": 5,
+    "donne": "pierre:3",
+    "chance": "charbon:40, minerai-cuivre:30, minerai-fer:25",
+    "competence": "minage",
+    "xp": 5,
+    "bloque": true,
+    "saisons": []
+   },
+   {
+    "id": "cristaux",
+    "nom": "Rocher à cristaux",
+    "outil": "pioche",
+    "niveau": 3,
+    "modele": "recolte-cristal",
+    "reste": "recolte-gravats",
+    "milieux": [
+     "grotte",
+     "montagne"
+    ],
+    "parCarte": 1,
+    "heures": 14,
+    "donne": "quartz-brut:1, pierre:2",
+    "chance": "eclat-cristal:35, minerai-argent:30, minerai-or:15",
+    "competence": "minage",
+    "xp": 10,
+    "bloque": true,
+    "saisons": []
+   },
+   {
+    "id": "cailloux",
+    "nom": "Petits cailloux",
+    "outil": "",
+    "niveau": 1,
+    "modele": "recolte-cailloux",
+    "reste": "",
+    "milieux": [
+     "route",
+     "montagne",
+     "plage",
+     "village",
+     "grotte"
+    ],
+    "parCarte": 1,
+    "heures": 2,
+    "donne": "pierre:2",
+    "chance": "charbon:15",
+    "competence": "exploration",
+    "xp": 2,
+    "bloque": false,
+    "saisons": []
+   },
+   {
+    "id": "argile",
+    "nom": "Butte d'argile",
+    "outil": "",
+    "niveau": 1,
+    "modele": "recolte-argile",
+    "reste": "",
+    "milieux": [
+     "lac",
+     "plage"
+    ],
+    "parCarte": 2,
+    "heures": 4,
+    "donne": "argile:3",
+    "chance": "sable-dore:40",
+    "competence": "exploration",
+    "xp": 3,
+    "bloque": false,
+    "saisons": []
+   },
+   {
+    "id": "fleurs",
+    "nom": "Fleurs des champs",
+    "outil": "",
+    "niveau": 1,
+    "modele": "recolte-fleurs",
+    "reste": "",
+    "milieux": [
+     "route",
+     "village",
+     "lac"
+    ],
+    "parCarte": 2,
+    "heures": 2,
+    "donne": "fleur-des-champs:3",
+    "chance": "pollen-fleuri:15",
+    "competence": "exploration",
+    "xp": 2,
+    "bloque": false,
+    "saisons": []
+   },
+   {
+    "id": "tulipes",
+    "nom": "Tulipes",
+    "outil": "",
+    "niveau": 1,
+    "modele": "recolte-tulipes",
+    "reste": "",
+    "milieux": [
+     "village",
+     "route"
+    ],
+    "parCarte": 1,
+    "heures": 4,
+    "donne": "tulipe-rose:2",
+    "chance": "",
+    "competence": "exploration",
+    "xp": 3,
+    "bloque": false,
+    "saisons": [
+     "printemps",
+     "ete"
+    ]
+   },
+   {
+    "id": "lavande",
+    "nom": "Lavande",
+    "outil": "",
+    "niveau": 1,
+    "modele": "recolte-lavande",
+    "reste": "",
+    "milieux": [
+     "route",
+     "montagne",
+     "foret"
+    ],
+    "parCarte": 1,
+    "heures": 4,
+    "donne": "lavande:2",
+    "chance": "",
+    "competence": "exploration",
+    "xp": 3,
+    "bloque": false,
+    "saisons": []
+   },
+   {
+    "id": "champignons",
+    "nom": "Champignons",
+    "outil": "",
+    "niveau": 1,
+    "modele": "recolte-champignons",
+    "reste": "",
+    "milieux": [
+     "foret",
+     "grotte"
+    ],
+    "parCarte": 1,
+    "heures": 4,
+    "donne": "champignon:2",
+    "chance": "",
+    "competence": "exploration",
+    "xp": 3,
+    "bloque": false,
+    "saisons": []
+   }
+  ]
+ },
+ "outils": [
+  {
+   "id": "hache",
+   "nom": "Hache",
+   "description": "Pour couper les arbres. Mieux elle coupe, moins il faut de coups.",
+   "niveaux": [
+    {
+     "nom": "Hache en bois",
+     "ingredients": "",
+     "artisanat": 1,
+     "coups": 3,
+     "bonus": 0
+    },
+    {
+     "nom": "Hache en cuivre",
+     "ingredients": "planche:2, lingot-cuivre:2",
+     "artisanat": 1,
+     "coups": 2,
+     "bonus": 0
+    },
+    {
+     "nom": "Hache en fer",
+     "ingredients": "planche:2, lingot-fer:3, resine:2",
+     "artisanat": 3,
+     "coups": 2,
+     "bonus": 1
+    },
+    {
+     "nom": "Hache étoilée",
+     "ingredients": "bois-dur:3, lingot-or:2, eclat-cristal:2",
+     "artisanat": 6,
+     "coups": 1,
+     "bonus": 2
+    }
+   ]
+  },
+  {
+   "id": "pioche",
+   "nom": "Pioche",
+   "description": "Pour casser les rochers et miner les filons.",
+   "niveaux": [
+    {
+     "nom": "Pioche en pierre",
+     "ingredients": "",
+     "artisanat": 1,
+     "coups": 3,
+     "bonus": 0
+    },
+    {
+     "nom": "Pioche en cuivre",
+     "ingredients": "planche:2, lingot-cuivre:2",
+     "artisanat": 1,
+     "coups": 2,
+     "bonus": 0
+    },
+    {
+     "nom": "Pioche en fer",
+     "ingredients": "planche:2, lingot-fer:3, resine:2",
+     "artisanat": 3,
+     "coups": 2,
+     "bonus": 1
+    },
+    {
+     "nom": "Pioche étoilée",
+     "ingredients": "bois-dur:3, lingot-or:2, eclat-cristal:2",
+     "artisanat": 6,
+     "coups": 1,
+     "bonus": 2
+    }
+   ]
+  },
+  {
+   "id": "arrosoir",
+   "nom": "Arrosoir",
+   "description": "Pour le potager. Plus il est grand, plus il arrose loin.",
+   "niveaux": [
+    {
+     "nom": "Petit arrosoir",
+     "ingredients": "",
+     "artisanat": 1
+    },
+    {
+     "nom": "Arrosoir en cuivre",
+     "ingredients": "lingot-cuivre:3, resine:1",
+     "artisanat": 1
+    },
+    {
+     "nom": "Arrosoir en fer",
+     "ingredients": "lingot-fer:4, resine:2",
+     "artisanat": 3
+    },
+    {
+     "nom": "Arrosoir étoilé",
+     "ingredients": "lingot-or:2, verre:2, eclat-cristal:2",
+     "artisanat": 6
+    }
+   ]
+  },
+  {
+   "id": "canne",
+   "nom": "Canne à pêche",
+   "description": "Les poissons mordent plus vite et la zone verte est plus grande.",
+   "niveaux": [
+    {
+     "nom": "Canne en bois",
+     "ingredients": "",
+     "artisanat": 1,
+     "zone": 1,
+     "attente": 1
+    },
+    {
+     "nom": "Canne en bambou",
+     "ingredients": "tige-bambou:3, fil-soie:1",
+     "artisanat": 1,
+     "zone": 1.2,
+     "attente": 0.8
+    },
+    {
+     "nom": "Canne du marin",
+     "ingredients": "bois-dur:2, fil-soie:2, lingot-cuivre:1",
+     "artisanat": 3,
+     "zone": 1.4,
+     "attente": 0.6
+    },
+    {
+     "nom": "Canne étoilée",
+     "ingredients": "bois-dur:3, fil-soie:3, perle-nacree:2, eclat-cristal:1",
+     "artisanat": 6,
+     "zone": 1.7,
+     "attente": 0.45
+    }
+   ]
+  }
+ ],
+ "cuisine": {
+  "decouverte": true,
+  "offertes": 2,
+  "rate": "potee-surprise"
+ },
+ "commandes": {
+  "actif": true,
+  "parJour": 3,
+  "prix": 1,
+  "chancePlan": 45,
+  "xp": 6,
+  "etabli": true,
+  "cartes": [
+   {
+    "carte": "bourg-trefle",
+    "x": 17,
+    "y": 17
+   },
+   {
+    "carte": "port-bleu",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "village-sakura",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "village-des-neiges",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "dunebourg",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "moussebourg",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "bourg-lanterne",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "port-maree",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "bourg-corail",
+    "x": -1,
+    "y": -1
+   },
+   {
+    "carte": "solaria",
+    "x": -1,
+    "y": -1
+   }
+  ],
+  "modeles": [
+   {
+    "id": "tartes-rose",
+    "qui": "Mamie Rose",
+    "texte": "J'attends mes petits-enfants pour le goûter. Tu me ferais des tartes ?",
+    "objet": "tarte-baies",
+    "min": 2,
+    "max": 5,
+    "prix": 180
+   },
+   {
+    "id": "soupe-tomate",
+    "qui": "Le Doyen",
+    "texte": "Rien ne vaut une bonne soupe pour mes vieux os.",
+    "objet": "soupe-tomate",
+    "min": 1,
+    "max": 3,
+    "prix": 170
+   },
+   {
+    "id": "onigiri",
+    "qui": "Lili",
+    "texte": "On part en pique-nique, il nous faut des onigiri !",
+    "objet": "onigiri",
+    "min": 3,
+    "max": 6,
+    "prix": 110
+   },
+   {
+    "id": "frites",
+    "qui": "Tom",
+    "texte": "Frites ! Frites ! Frites !",
+    "objet": "frites",
+    "min": 2,
+    "max": 4,
+    "prix": 130
+   },
+   {
+    "id": "omelettes",
+    "qui": "Le Facteur",
+    "texte": "Une omelette avant ma tournée, et je cours deux fois plus vite.",
+    "objet": "omelette",
+    "min": 1,
+    "max": 3,
+    "prix": 190
+   },
+   {
+    "id": "pain",
+    "qui": "La Boulangère",
+    "texte": "Mon four est en panne. Tu peux me dépanner en pain doré ?",
+    "objet": "pain-dore",
+    "min": 2,
+    "max": 5,
+    "prix": 150
+   },
+   {
+    "id": "brioches",
+    "qui": "La Boulangère",
+    "texte": "Il me faut des brioches pour la fête de dimanche.",
+    "objet": "brioche",
+    "min": 1,
+    "max": 3,
+    "prix": 320
+   },
+   {
+    "id": "salade-fleurie",
+    "qui": "La Fleuriste",
+    "texte": "Un repas aussi joli qu'un bouquet, tu sais faire ?",
+    "objet": "salade-fleurie",
+    "min": 1,
+    "max": 3,
+    "prix": 170
+   },
+   {
+    "id": "crepes",
+    "qui": "Lili",
+    "texte": "C'est la journée des crêpes, tu viens ?",
+    "objet": "crepes-miel",
+    "min": 2,
+    "max": 4,
+    "prix": 190
+   },
+   {
+    "id": "sirop",
+    "qui": "L'Infirmière",
+    "texte": "Le sirop de lavande apaise tous mes petits patients.",
+    "objet": "sirop-lavande",
+    "min": 1,
+    "max": 3,
+    "prix": 260
+   },
+   {
+    "id": "quiche",
+    "qui": "Le Maire",
+    "texte": "Le conseil du village a faim. Une quiche, et tout le monde est d'accord !",
+    "objet": "quiche",
+    "min": 1,
+    "max": 2,
+    "prix": 380
+   },
+   {
+    "id": "fondue",
+    "qui": "Le Montagnard",
+    "texte": "Il gèle là-haut. Une fondue nous réchaufferait le cœur.",
+    "objet": "fondue",
+    "min": 1,
+    "max": 2,
+    "prix": 700
+   },
+   {
+    "id": "bois",
+    "qui": "Le Menuisier",
+    "texte": "Je répare le pont, il me faut du bois.",
+    "objet": "bois",
+    "min": 6,
+    "max": 14,
+    "prix": 32
+   },
+   {
+    "id": "planches",
+    "qui": "Le Menuisier",
+    "texte": "Des planches bien droites, s'il te plaît !",
+    "objet": "planche",
+    "min": 3,
+    "max": 8,
+    "prix": 85
+   },
+   {
+    "id": "pierres",
+    "qui": "Le Maçon",
+    "texte": "Un muret s'est écroulé. Tu me rapportes des pierres ?",
+    "objet": "pierre",
+    "min": 6,
+    "max": 14,
+    "prix": 26
+   },
+   {
+    "id": "briques",
+    "qui": "Le Maçon",
+    "texte": "Encore quelques briques et ma cheminée est finie.",
+    "objet": "brique",
+    "min": 4,
+    "max": 8,
+    "prix": 85
+   },
+   {
+    "id": "fleurs",
+    "qui": "La Fleuriste",
+    "texte": "Je prépare des bouquets pour tout le village.",
+    "objet": "fleur-des-champs",
+    "min": 5,
+    "max": 10,
+    "prix": 32
+   },
+   {
+    "id": "tulipes",
+    "qui": "La Fleuriste",
+    "texte": "Des tulipes roses, pour une surprise... chut !",
+    "objet": "tulipe-rose",
+    "min": 3,
+    "max": 6,
+    "prix": 55
+   },
+   {
+    "id": "lavande",
+    "qui": "L'Infirmière",
+    "texte": "Un peu de lavande sous l'oreiller, et on dort comme un bébé.",
+    "objet": "lavande",
+    "min": 3,
+    "max": 6,
+    "prix": 55
+   },
+   {
+    "id": "argile",
+    "qui": "Le Potier",
+    "texte": "Mon tour tourne, mais je n'ai plus d'argile !",
+    "objet": "argile",
+    "min": 4,
+    "max": 8,
+    "prix": 40
+   },
+   {
+    "id": "verre",
+    "qui": "Le Marin",
+    "texte": "La lampe du phare a besoin de verre neuf.",
+    "objet": "verre",
+    "min": 1,
+    "max": 3,
+    "prix": 200
+   },
+   {
+    "id": "lingots",
+    "qui": "La Forgeronne",
+    "texte": "Du fer bien fondu, et je te montre un secret.",
+    "objet": "lingot-fer",
+    "min": 1,
+    "max": 3,
+    "prix": 260
+   },
+   {
+    "id": "champignons",
+    "qui": "Le Doyen",
+    "texte": "Je connais une recette de champignons... mais je ne sais plus où ils poussent.",
+    "objet": "champignon",
+    "min": 3,
+    "max": 6,
+    "prix": 60
+   },
+   {
+    "id": "super-soin",
+    "qui": "L'Infirmière",
+    "texte": "La pharmacie est vide, aide-moi à la remplir !",
+    "objet": "super-soin",
+    "min": 1,
+    "max": 2,
+    "prix": 600
+   },
+   {
+    "id": "chaise",
+    "qui": "Le Maire",
+    "texte": "Il manque une chaise pour la réunion.",
+    "objet": "meuble-chaise-rustique",
+    "min": 1,
+    "max": 2,
+    "prix": 380
+   },
+   {
+    "id": "pots",
+    "qui": "La Fleuriste",
+    "texte": "Des pots de fleurs pour toutes les fenêtres du village !",
+    "objet": "meuble-pot-fleurs",
+    "min": 2,
+    "max": 4,
+    "prix": 170
+   }
+  ]
+ }
+}

@@ -66,7 +66,12 @@ static int tacBoutons(BoutonT *b) {
         if (P.n > 1) TB("Déposer", PB_Y, SUN);
         if (s < P.nres) TB(P.n < 6 ? "Prendre" : "Échanger", PB_A, MINT);
         break;
-    case PG_ATELIER: if (s < nl) TB(V.lieu ? "Fabriquer" : "Cuisiner", PB_A, MINT); break;
+    case PG_ATELIER:
+        if (MX.on) { if (s < nl) TB(melDans(MX.l[s]) >= 0 ? "Enlever" : "Ajouter", PB_A, SUN); if (MX.n) TB("Cuisiner !", PB_Y, MINT); break; }
+        if (V.carnet) { TB("<", PB_G, GRIS); TB(">", PB_D, GRIS); break; }
+        if (s < nl) TB(V.liste[s] == MEL ? "Essayer" : REC[V.liste[s]].outil ? "Améliorer" : V.lieu ? "Fabriquer" : "Cuisiner", PB_A, MINT);
+        break;
+    case PG_COMMANDES: if (cmdPrete(s)) TB("Livrer", PB_A, MINT); break;
     case PG_COLLEC: { int tot = 0, vus = s < NCCAT ? collCatCompte(s, &tot) : 0;
         if (tot && vus >= tot && !collFinie(CCAT[s].id)) TB("La récompense !", PB_A, MINT); break; }
     case PG_CONFIER: if (s < P.n) TB("Confier", PB_A, MINT); break;
