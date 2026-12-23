@@ -114,6 +114,13 @@ static void dateJeu(int *mois, int *jour, int *heure) {
     const char *f = getenv("ANIMONE_DATE"); int a, m, d; if (f && sscanf(f, "%d-%d-%d", &a, &m, &d) == 3) { mo = m; jo = d; }
     if (mois) *mois = mo; if (jour) *jour = jo; if (heure) *heure = he;
 }
+/* le dimanche de Pâques : son jour dans l'année (1 = 1er janvier) ; et celui d'aujourd'hui, avec l'année */
+static int jourAnnee(int a, int m, int j) { static const int C0[12] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334}; return C0[m < 1 ? 0 : m > 12 ? 11 : m - 1] + j + (m > 2 && ((a % 4 == 0 && a % 100) || a % 400 == 0)); }
+static int paquesJour(int a) {
+    int c = a / 100, n = a % 19, h = (19 * n + c - c / 4 - (c - (c + 8) / 25 + 1) / 3 + 15) % 30, l = (32 + 2 * (c % 4) + 2 * (a % 100 / 4) - h - a % 100 % 4) % 7, m = (n + 11 * h + 22 * l) / 451, k = h + l - 7 * m + 114;
+    return jourAnnee(a, k / 31, k % 31 + 1);
+}
+static int anneeJeu(void) { const char *f = getenv("ANIMONE_DATE"); int a = f ? atoi(f) : 0; if (a > 1999) return a; time_t t = time(NULL); struct tm *lt = localtime(&t); return lt ? lt->tm_year + 1900 : 2026; }
 /* « 12-01..01-15 » : aujourd'hui est-il dans cette période (elle peut passer le nouvel an) ? */
 static int dateDans(const char *p) {
     int m1, d1, m2, d2, mo, jo; if (sscanf(p, "%d-%d..%d-%d", &m1, &d1, &m2, &d2) != 4) return 0;

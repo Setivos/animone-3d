@@ -107,13 +107,13 @@ def main():
               and s3.redessiner_modeles(change, neuf, 'meubles', 'sorte') == 0, 'une Release redessine un meuble gardé sur le NAS seulement si personne ne l\'a changé')
         # le décor de saison : lu, changé, vérifié ; ses textures sont dans la page Textures
         l = api('atelier/lire', {'chemin': 'saisons3d.json'}); S = l['donnees']['saisons']
-        verif({'noel', 'hiver', 'printemps', 'ete', 'automne'} <= {x['id'] for x in S}, 'Décor de saison : %d saisons' % len(S))
+        verif({'noel', 'hiver', 'printemps', 'ete', 'automne', 'halloween', 'paques', 'nouvel-an'} <= {x['id'] for x in S}, 'Décor de saison : %d saisons' % len(S))
         tx = {t['nom']: t for t in api('textures')['textures']}
         verif('saison automne' in tx['feuilles-mortes']['utilise'] and tx['neige-douce']['chemin'], 'Décor de saison : textures connues de la page Textures')
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons'], 'Décor de saison : aucun souci dans le dépôt')
-        S[0]['du'] = '13-40'; S[0].setdefault('parterre', {})['texture'] = 'texture-fantome'; S[0]['decors'] = [{'carte': 'carte-fantome', 'x': 1, 'y': 1, 'type': 'decor-fantome'}]
+        S[0]['du'] = '13-40'; S[0].setdefault('parterre', {})['texture'] = 'texture-fantome'; S[0]['decors'] = [{'carte': 'carte-fantome', 'x': 1, 'y': 1, 'type': 'decor-fantome'}]; S[0]['paques'] = [3, -3]; S[0]['facades'] = {'devant': ['facade-fantome'], 'toit': 'toit-fantome'}
         api('atelier/ecrire', {'chemin': 'saisons3d.json', 'donnees': l['donnees'], 'version': l['version']})
-        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons']) == 4, 'Vérifier : date, texture, carte et décor de saison inconnus')
+        verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons']) == 7, 'Vérifier : date, Pâques, texture, carte et décors de saison inconnus')
         # la salle d'arcade : servie, vérifiée ; ses classements de la semaine
         verif(op.open(base + '/atelier/arcade.js').status == 200 and op.open(base + '/textures/arcade-pince.png').status == 200, "Salle d'arcade : page et affiches servies")
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'arcade'], "Salle d'arcade : aucun souci dans le dépôt")

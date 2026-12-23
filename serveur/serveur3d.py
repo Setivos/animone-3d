@@ -2428,6 +2428,13 @@ def contenu_verifier():
         for c in ('du', 'au'):
             if not re.fullmatch(r'(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])', str(x.get(c, ''))):
                 souci(1, "Décor de saison « %s » : la date « %s » n'est pas valide (mois-jour)." % (nom, x.get(c, '')), 'saisons')
+        pq = x.get('paques')                                                    # ses jours autour du dimanche de Pâques
+        if pq is not None and not (isinstance(pq, list) and len(pq) == 2 and all(isinstance(v, int) for v in pq) and -80 <= pq[0] <= pq[1] <= 200):
+            souci(1, "Décor de saison « %s » : ses jours autour de Pâques ne sont pas valides." % nom, 'saisons')
+        fac = x.get('facades') or {}
+        for t in list(fac.get('devant') or []) + ([fac['toit']] if fac.get('toit') else []):
+            if t not in decors:
+                souci(0, "Décor de saison « %s » : le décor « %s » (devant les bâtiments) n'est pas dans Modèles 3D → Décors." % (nom, t), 'saisons')
         for m in ('sol', 'neige', 'parterre'):
             for k in ('texture', 'tasTexture'):
                 t = (x.get(m) or {}).get(k)

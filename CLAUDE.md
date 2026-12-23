@@ -353,6 +353,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   ouverte qui le donne) et `source/saisons3d.h` (inclus par carte.h après decors.h) : tout se fait sur les triangles déjà construits, à la lecture de la carte (`saisonDecor`, `saisonBatiment`,
   `saisonTerrain`), aucun modèle n'est changé. `saisonNeigeAu(x, y)` = il y a de la neige sur la case. Fiche d'un bâtiment : `"guirlande": [x1, y, z1, x2, z2]` (ou une liste) = où l'accrocher, sinon le bord
   du toit est cherché. Carte : `"saison"` (« non » ou un id) ; un décor de la carte avec `"saison"` n'est là que pendant elle. Option `SAISON_OPT` / `OPT_SAISON`. Dort pendant les tests sauf `SD.force`.
+  Fêtes (steve, 2026-12-23 : Halloween, Pâques, Nouvel An) : guirlandes `citrouilles` / `oeufs` / `etoiles` (`sdAccrocher` = `SAI.pendus`), `"facades"` = petits décors de decors3d.json de chaque côté de la porte et sur le
+  faîte de chaque bâtiment (`sdFacade` = `SAI.facade`), `"feux"` = feux d'artifice la nuit (`saisonFeux`), `"paques": [-10, 1]` = jours autour du dimanche de Pâques (`paquesJour` de carte.h = `SAI.paques`) à la place de du / au.
   Atelier : `serveur/atelier3d/saisons.js` (`SAI` refait les mêmes calculs pour carte3d.js : **garder les deux pareils** ; la page `PAGES.saisons`). Étape 95 du scénario.
 - Craft et cuisine (steve, 2026-12-23, idées 6 à 10 ; style cosy et chibi) : réglages `contenu/craft3d.json` (atelier → Craft et cuisine, `CRAFT_PARTIES` de `serveur/atelier3d/craft.js` : un nouveau réglage s'y décrit) ;
   contenu de départ `tools/craft3d.py` (objets et recettes `"seul3d"`, gardés par `copier_histoire.py` ; modèles `recolte-…`, `outil-…`, `tableau-commandes` ; à relancer : il n'ajoute que ce qui manque).

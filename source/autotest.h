@@ -3372,20 +3372,24 @@ static int autotestMaj(float dt) {
         static const struct { const char *f, *carte, *cap; float x, z, h, zoom; } S[] = {
             {"hiver,noel", "bourg-trefle", "95a-noel", 14.5f, 8.5f, 12, 11}, {"hiver,noel", "bourg-trefle", "95b-noel-nuit", 14.5f, 7.5f, 22, 8}, {"automne", "bourg-trefle", "95c-automne", 14.5f, 8.5f, 12, 11},
             {"automne,lanternes", "bourg-trefle", "95d-lanternes", 14.5f, 7.5f, 20.6f, 8}, {"printemps", "bourg-trefle", "95e-printemps", 14.5f, 8.5f, 12, 11}, {"ete", "bourg-trefle", "95f-ete", 14.5f, 8.5f, 12, 11},
-            {"hiver,noel", "route-1", "95g-hiver-route", 8.5f, 16.5f, 12, 9}, {"automne", "route-1", "95h-automne-route", 8.5f, 16.5f, 12, 9}, {"hiver,noel", "village-joueurs", "95i-hiver-village", 14.5f, 14.5f, 12, 12}, {"hiver,noel", "bourg-lanterne", "95j-noel-bourg-lanterne", 0, 0, 19.8f, 10}};
+            {"hiver,noel", "route-1", "95g-hiver-route", 8.5f, 16.5f, 12, 9}, {"automne", "route-1", "95h-automne-route", 8.5f, 16.5f, 12, 9}, {"hiver,noel", "village-joueurs", "95i-hiver-village", 14.5f, 14.5f, 12, 12}, {"hiver,noel", "bourg-lanterne", "95j-noel-bourg-lanterne", 0, 0, 19.8f, 10},
+            {"automne,lanternes,halloween", "bourg-trefle", "95k-halloween", 14.5f, 7.5f, 12, 8}, {"automne,lanternes,halloween", "bourg-trefle", "95l-halloween-nuit", 14.5f, 7.5f, 21, 6.5f}, {"printemps,paques", "bourg-trefle", "95m-paques", 14.5f, 7.5f, 12, 8}, {"printemps,paques", "bourg-trefle", "95n-paques-pres", 14.5f, 7.5f, 12, 6},
+            {"hiver,noel,nouvel-an", "bourg-trefle", "95o-nouvel-an", 14.5f, 7.5f, 23.9f, 9}, {"hiver,noel,nouvel-an", "bourg-trefle", "95p-nouvel-an-jour", 14.5f, 7.5f, 12, 6}, {"printemps,paques", "village-sakura", "95q-paques-sakura", 0, 0, 12, 10}};
         #define NSV ((int)(sizeof S / sizeof S[0]))
         #define SAISON_ALLER(ids, ca, px, pz) (snprintf(SD.force, sizeof SD.force, "%s", ids), C.id[0] = 0, mondeEntrer(ca, px, pz))
         if (ATH.phase == 0) {
             if (AT.t < .3f) break;
             ETAT = E_MONDE; MN.page = PG_AUCUNE; M.banniere = 0;
             /* les dates : l'hiver et Noël à cheval sur deux années, rien quand les tests n'en demandent pas */
-            SD.force[0] = 0; saisonsLire(); cJSON *hv = NULL, *nl = NULL, *e; int ns = 0;
-            cJSON_ArrayForEach(e, cJSON_GetObjectItem(SD.j, "saisons")) { ns++; if (!strcmp(jstr(e, "id", ""), "hiver")) hv = e; if (!strcmp(jstr(e, "id", ""), "noel")) nl = e; }
+            SD.force[0] = 0; saisonsLire(); cJSON *hv = NULL, *nl = NULL, *pq = NULL, *e; int ns = 0;
+            cJSON_ArrayForEach(e, cJSON_GetObjectItem(SD.j, "saisons")) { ns++; if (!strcmp(jstr(e, "id", ""), "hiver")) hv = e; if (!strcmp(jstr(e, "id", ""), "noel")) nl = e; if (!strcmp(jstr(e, "id", ""), "paques")) pq = e; }
             #define DATE(d) setenv("ANIMONE_DATE", d, 1)
             char avant[24]; snprintf(avant, sizeof avant, "%s", getenv("ANIMONE_DATE") ? getenv("ANIMONE_DATE") : "2026-12-13");
             DATE("2027-01-03"); int a = hv && nl && saisonDateOuverte(hv) && saisonDateOuverte(nl); DATE("2027-02-10"); int b = hv && nl && saisonDateOuverte(hv) && !saisonDateOuverte(nl); DATE("2026-07-14"); int c2 = hv && !saisonDateOuverte(hv);
             cJSON_AddStringToObject(hv, "etat2", ""); cJSON_ReplaceItemInObject(hv, "etat", cJSON_CreateString("ouverte")); int d = saisonDateOuverte(hv); cJSON_ReplaceItemInObject(hv, "etat", cJSON_CreateString("fermee")); DATE("2027-01-03"); int f = !saisonDateOuverte(hv);
-            cJSON_ReplaceItemInObject(hv, "etat", cJSON_CreateString("auto")); cJSON_DeleteItemFromObject(hv, "etat2"); DATE(avant);
+            cJSON_ReplaceItemInObject(hv, "etat", cJSON_CreateString("auto")); cJSON_DeleteItemFromObject(hv, "etat2");
+            DATE("2027-03-18"); int p1 = pq && saisonDateOuverte(pq); DATE("2027-03-30"); int p2 = pq && !saisonDateOuverte(pq); DATE("2028-04-17"); int p3 = pq && saisonDateOuverte(pq); DATE("2028-04-05"); int p4 = pq && !saisonDateOuverte(pq); DATE(avant);
+            verifier(p1 && p2 && p3 && p4 && paquesJour(2027) == jourAnnee(2027, 3, 28) && paquesJour(2028) == jourAnnee(2028, 4, 16), "Pâques : ses jours suivent sa date, qui change chaque année");
             #undef DATE
             verifier(ns >= 6 && a && b && c2 && d && f, "les saisons du décor : leurs dates, ouvertes ou fermées à la main");
             C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 8.5f); int nd = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) nd += C.bloque[y][x] != 0;
@@ -3395,10 +3399,13 @@ static int autotestMaj(float dt) {
             verifier(saisonNeigeAu(2, 6) && !saisonNeigeAu(10, 5) && C.bloque[8][17] && nd2 > nd, "l'herbe est enneigée, pas le chemin, et le sapin de Noël est posé");
             SAISON_OPT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 8.5f); verifier(!SD.neige && !SD.guir && !SD.lum[0].n, "Options : décor de saison sur Non"); SAISON_OPT = 1;
             SAISON_ALLER("hiver,noel", "lagon-turquoise", 5, 5); verifier(!SD.neige && SD.guir, "dans l'Archipel : des guirlandes, mais pas de neige");
+            SAISON_ALLER("automne,lanternes,halloween", "bourg-trefle", 14.5f, 8.5f); verifier(SD.fac && !strcmp(jstr(SD.guir, "forme", ""), "citrouilles") && C.bloque[8][17], "Halloween passe avant la Nuit des Lanternes : ses guirlandes, ses façades, le chaudron");
+            SAISON_ALLER("hiver,noel,nouvel-an", "bourg-trefle", 14.5f, 8.5f); verifier(SD.feux && SD.neige && !strcmp(jstr(SD.guir, "forme", ""), "etoiles"), "le Nouvel An : des feux d'artifice, et la neige de l'hiver reste");
             SAISON_ALLER("hiver,noel", "maison-rose", 3.5f, 4.5f); verifier(!SD.neige && !SD.guir && !SD.lum[0].n, "dans une maison : rien ne change");
             ATH.i = 0; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1) {
-            int k = ATH.i; heureForcee = S[k].h; strcpy(meteoForcee, "beau"); snprintf(SD.force, sizeof SD.force, "%s", S[k].f); C.id[0] = 0;
+            int k = ATH.i; heureForcee = S[k].h; M.nlignes = 0;      /* le Village des Joueurs, fermé hors ligne, vient de nous renvoyer avec un message */
+             strcpy(meteoForcee, "beau"); snprintf(SD.force, sizeof SD.force, "%s", S[k].f); C.id[0] = 0;
             mondeEntrer(S[k].carte, S[k].x, S[k].z); if (!S[k].x) { M.x = C.L / 2.f; M.z = C.H / 2.f; for (int q = 0; q < NSV * 40; q++) { int x = 4 + hache(q, 1, 2) % (C.L - 8), z = 6 + hache(q, 3, 4) % (C.H - 10); if (!C.bloque[z][x]) { M.x = x + .5f; M.z = z + .5f; break; } } }
             M.y = hauteurSol(M.x, M.z); M.suiv = v3(M.x + .8f, M.y, M.z + .5f); M.ntrace = 0; M.camAngle = 0; CAMERA.voulu = S[k].zoom; M.banniere = M.infoT = 0; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > 1.2f) {

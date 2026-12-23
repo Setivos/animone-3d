@@ -1,20 +1,25 @@
 /* saisons.js : l'onglet « Décor de saison » (idée choisie par steve, 2026-12-22) et l'habillage de la vue 3D des cartes.
    contenu/saisons3d.json, lu par source/saisons3d.h : neige, feuilles mortes, fleurs, guirlandes, avec des dates comme les tenues de saison.
-   SAI.pieces(saisons, carte, voulu) : les morceaux (sol, neige, feuillage, parterre, guirlandes) d'une carte ; SAI.habiller… : les mêmes calculs
+   SAI.pieces(saisons, carte, voulu) : les morceaux (sol, neige, feuillage, parterre, guirlandes, facades) d'une carte ; SAI.habiller… : les mêmes calculs
    que le jeu sur les triangles de carte3d.js (x y z, nx ny nz, r v b, case, u v texture : 15 nombres par sommet), sans les textures. */
 'use strict';
 const SAI = {HERBE: '.,fhoMOk', CHEMIN: '=:tdzrTeGaS#P'};
 SAI.auj = () => { const d = new Date(); return String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-SAI.dans = (s, jour) => { const j = jour || SAI.auj(), a = s.du || '', b = s.au || ''; return a <= b ? j >= a && j <= b : j >= a || j <= b; };
+/* le dimanche de Pâques d'une année (paquesJour de carte.h), et les dates d'une saison : « paques » [-10, 1] = ses jours autour de ce dimanche */
+SAI.paques = an => { const c = Math.floor(an / 100), n = an % 19, h = (19 * n + c - (c >> 2) - Math.floor((c - Math.floor((c + 8) / 25) + 1) / 3) + 15) % 30, l = (32 + 2 * (c % 4) + 2 * Math.floor(an % 100 / 4) - h - an % 100 % 4) % 7, m = Math.floor((n + 11 * h + 22 * l) / 451), k = h + l - 7 * m + 114;
+  return new Date(an, Math.floor(k / 31) - 1, k % 31 + 1); };
+SAI.bornes = (s, an) => { if (!Array.isArray(s.paques) || s.paques.length !== 2) return [s.du || '', s.au || ''];
+  return s.paques.map(n => { const d = SAI.paques(an || new Date().getFullYear()); d.setDate(d.getDate() + (+n || 0)); return String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }); };
+SAI.dans = (s, jour) => { const j = jour || SAI.auj(), [a, b] = SAI.bornes(s); return a <= b ? j >= a && j <= b : j >= a || j <= b; };
 SAI.ouverte = (s, jour) => s.etat === 'fermee' ? false : s.etat === 'ouverte' ? true : SAI.dans(s, jour);
 /* voulu : 'aujourdhui', 'non', un jour « MM-JJ », ou l'id d'une saison (avec celles qui sont ouvertes au milieu de ses dates) */
 SAI.pieces = (liste, c, voulu) => {
   if (!voulu || voulu === 'non' || c.interieur || c.saison === 'non') return null;
-  const une = liste.find(s => s.id === voulu), jour = /^\d\d-\d\d$/.test(voulu) ? voulu : une ? une.du : null, P = {};
+  const une = liste.find(s => s.id === voulu), jour = /^\d\d-\d\d$/.test(voulu) ? voulu : une ? SAI.bornes(une)[0] : null, P = {};
   for (const s of liste) {
     if (c.saison) { if (s.id !== c.saison) continue; }
     else if (!(s === une || SAI.ouverte(s, jour)) || ((s.regions || []).length && !s.regions.includes(+c.region || 1)) || ((s.ambiances || []).length && !s.ambiances.includes(c.ambiance || 'jour'))) continue;
-    for (const k of ['sol', 'neige', 'feuillage', 'parterre', 'guirlandes', 'particules']) if (!P[k] && s[k]) P[k] = s[k];
+    for (const k of ['sol', 'neige', 'feuillage', 'parterre', 'guirlandes', 'particules', 'facades', 'feux']) if (!P[k] && s[k]) P[k] = s[k];
     (P.ids = P.ids || []).push(s.id); P.decors = (P.decors || []).concat((s.decors || []).filter(d => d.carte === c._id));
   }
   return Object.keys(P).length ? P : null;
@@ -54,12 +59,35 @@ SAI.toit = (P, S, n0, py, tri) => {      // sdToit : les triangles à l'air libr
   }
   for (const i of T) SAI.neiger(S, i, c, +N.toits);
 };
+/* ce qui pend aux guirlandes des fêtes (sdAccrocher) */
+SAI.pendus = {
+  citrouilles: (col, ry, i) => { if (i % 3 !== 1) return [{forme: 'sphere', pos: [0, -.13, 0], taille: [.095, .075, .095], couleur: col, seg: 7, lat: 4}, {forme: 'cylindre', pos: [0, -.04, 0], taille: [.02, .05, .02], couleur: '#5f8a3a', seg: 4}];
+    const a = ry * Math.PI / 180, d = u => [Math.cos(a) * u, 0, -Math.sin(a) * u];
+    return [{forme: 'sphere', pos: [0, -.1, 0], taille: [.055, .055, .05], couleur: '#6a5390', seg: 7, lat: 4}, ...[-1, 1].map(s => ({forme: 'sphere', pos: [d(s * .1)[0], -.085, d(s * .1)[2]], rot: [0, ry, s * 18], taille: [.08, .035, .012], couleur: '#6a5390', seg: 6, lat: 3}))]; },
+  oeufs: (col, ry, i) => [{forme: 'sphere', pos: [0, -.13, 0], taille: [.075, .1, .075], couleur: col, seg: 7, lat: 5}, {forme: 'cylindre', pos: [0, -.13, 0], taille: [.0775, .022, .0775], couleur: i & 1 ? '#ffffff' : '#fff6d0', seg: 7}],
+  etoiles: (col, ry) => [0, 72, 144, 216, 288].map(t => { const r = t * Math.PI / 180, a = ry * Math.PI / 180, q = Math.sin(r) * .045; return {forme: 'cone', pos: [Math.cos(a) * q, -.12 + Math.cos(r) * .045, -Math.sin(a) * q], rot: [0, ry, -t], taille: [.045, .11, .02], couleur: col, seg: 4}; })
+};
+/* « facades » (sdFacade) : de petits décors de chaque côté de la porte et un sur le faîte ; rend une liste [nom, matrice] à dessiner */
+SAI.hautEn = (S, n0, n1, x, z, max, rien) => { let r = rien;
+  for (let i = n0; i < n1; i += 45) { if (SAI.haut(S, i) < .3) continue; const a = [S[i], S[i + 1], S[i + 2]], b = [S[i + 15], S[i + 16], S[i + 17]], d = [S[i + 30], S[i + 31], S[i + 32]], f = (u, v) => (v[0] - u[0]) * (z - u[2]) - (v[2] - u[2]) * (x - u[0]);
+    const s1 = f(a, b), s2 = f(b, d), s3 = f(d, a), s = s1 + s2 + s3; if (Math.abs(s) < 1e-7 || !((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0))) continue;
+    const y = (s2 * a[1] + s3 * b[1] + s1 * d[1]) / s; if (y < max && y > r) r = y; }
+  return r; };
+SAI.facade = (P, S, n0, n1, m, p, x, y) => {
+  const Q = P.facades, R = []; if (!Q) return R; const l = Q.devant || [], t = Math.min(1.5, Math.max(.2, Q.taille ?? .7)), part = Q.part ?? 1, h = k => hache(x, y, k) >>> 0;
+  const poser = (nom, q, haut) => { const o = pt(m, q); R.push([nom, mmul(trans([0, haut - o[1], 0]), mmul(m, mmul(trans(q), ech([t, t, t]))))]); };
+  for (let k = 0; k < 2; k++) if (l.length && hachef(x + k, y, 211) < part) { const q = [k ? .92 : -.92, 0, 1.6], o = pt(m, q); poser(l[(h(212) + k) % l.length], q, SAI.hautEn(S, n0, n1, o[0], o[2], p[1] + .35, p[1])); }
+  if (Q.toit && hachef(x, y, 213) < (+Q.partToit || 0)) { const sx = h(214) & 1 ? .62 : -.62; let haut = -99, zz = 0;
+    for (let i = 0; i < 23; i++) { const z = -1.1 + i * .1, o = pt(m, [sx, 0, z]), g = SAI.hautEn(S, n0, n1, o[0], o[2], 99, -99); if (g > haut + .01) { haut = g; zz = z; } }
+    if (haut >= p[1] + 1) poser(Q.toit, [sx, 0, zz], haut - .05); }
+  return R;
+};
 /* les guirlandes (sdFil, sdGuirlandeToit) : poser(formes, position) dessine des formes simples */
 SAI.fil = (G, a, b, creux, poser) => {
   const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); if (L < .3) return;
-  const f = G.forme || 'ampoules', n = Math.max(1, Math.round(L / (f === 'lampions' ? .55 : f === 'fanions' ? .23 : .21))), nf = creux > .15 ? 1 : Math.max(1, Math.floor(L / 1.1 + .5)), cs = G.couleurs || ['#ffd27a'], ry = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) * 180 / Math.PI;
+  const f = G.forme || 'ampoules', n = Math.max(1, Math.round(L / (f === 'lampions' ? .55 : f === 'fanions' ? .23 : f === 'citrouilles' ? .36 : f === 'oeufs' || f === 'etoiles' ? .3 : .21))), nf = creux > .15 ? 1 : Math.max(1, Math.floor(L / 1.1 + .5)), cs = G.couleurs || ['#ffd27a'], ry = Math.atan2(-(b[2] - a[2]), b[0] - a[0]) * 180 / Math.PI;
   for (let i = 0; i < n; i++) { const u = i / n, q = (u * nf) % 1, p = [0, 1, 2].map(e => a[e] + (b[e] - a[e]) * u); p[1] -= creux * 4 * q * (1 - q); const col = cs[Math.floor((i * .618 + .1) % 1 * cs.length)];
-    poser(f === 'fanions' ? [{forme: 'cone', pos: [0, -.105, 0], rot: [180, ry, 0], taille: [.1, .21, .012], couleur: col, seg: 4}] : f === 'lampions' ? [{forme: 'sphere', pos: [0, -.15, 0], taille: [.11, .12, .11], couleur: col, seg: 7, lat: 4}]
+    poser(SAI.pendus[f] ? SAI.pendus[f](col, ry, i) : f === 'fanions' ? [{forme: 'cone', pos: [0, -.105, 0], rot: [180, ry, 0], taille: [.1, .21, .012], couleur: col, seg: 4}] : f === 'lampions' ? [{forme: 'sphere', pos: [0, -.15, 0], taille: [.11, .12, .11], couleur: col, seg: 7, lat: 4}]
       : [{forme: 'sphere', pos: [0, -.05, 0], taille: [.055, .065, .055], couleur: col, seg: 5, lat: 3}], p); }
 };
 SAI.guirlandeToit = (P, S, n0, n1, fiche, m, py, poser) => {
@@ -112,7 +140,11 @@ const SAI_MORCEAUX = [
   ['parterre', 'Par terre', 'Une image transparente posée sur le sol (feuilles, pétales), des tas près des arbres, des fleurs.', {texture: 'feuilles-mortes', couleur: '#ffffff', densite: .3, arbres: true, tas: 0, tasTexture: '', tasCouleur: '#ffffff', fleurs: 0, fleursCouleurs: ['#ffb0cc']},
     [['texture', 'Texture par terre', 'texture', 'Avec un fond transparent.'], ['couleur', 'Teinte', 'couleur'], ['densite', 'Densité', 'part'], ['arbres', 'Surtout sous les arbres', 'oui'], ['tas', 'Tas près des arbres', 'part'], ['tasTexture', 'Texture des tas', 'texture'], ['tasCouleur', 'Teinte des tas', 'couleur'], ['fleurs', 'Fleurs', 'part'], ['fleursCouleurs', 'Couleurs des fleurs', 'couleurs']]],
   ['guirlandes', 'Les guirlandes', 'Au bord des toits, entre les lampadaires proches, et sur les sapins.', {forme: 'ampoules', couleurs: ['#ff6b5e', '#ffd84a', '#7be07a', '#6fc3ff'], toits: true, sapins: .3, couronnes: false, fils: true, clignote: true},
-    [['forme', 'Sorte', 'choix:ampoules=Ampoules,lampions=Lampions,fanions=Fanions'], ['couleurs', 'Couleurs', 'couleurs'], ['toits', 'Au bord des toits', 'oui'], ['fils', 'Entre les lampadaires', 'oui'], ['sapins', 'Sapins décorés', 'part'], ['couronnes', 'Couronnes sur les lampadaires', 'oui'], ['clignote', 'Elles clignotent doucement', 'oui']]],
+    [['forme', 'Sorte', 'choix:ampoules=Ampoules,lampions=Lampions,fanions=Fanions,citrouilles=Citrouilles et chauves-souris,oeufs=Œufs de Pâques,etoiles=Étoiles'], ['couleurs', 'Couleurs', 'couleurs'], ['toits', 'Au bord des toits', 'oui'], ['fils', 'Entre les lampadaires', 'oui'], ['sapins', 'Sapins décorés', 'part'], ['couronnes', 'Couronnes sur les lampadaires', 'oui'], ['clignote', 'Elles clignotent doucement', 'oui']]],
+  ['facades', 'Devant les bâtiments', 'De petits décors posés de chaque côté de la porte de chaque bâtiment, et un sur le toit. Ils viennent de Modèles 3D → Décors.', {devant: ['tas-de-citrouilles'], taille: .7, part: 1, toit: '', partToit: 0},
+    [['devant', 'De chaque côté de la porte', 'decors', 'Chaque bâtiment en prend deux de la liste.'], ['taille', 'Taille', 'taille'], ['part', 'Part des places garnies', 'part'], ['toit', 'Sur le toit', 'decor', 'Vide : rien.'], ['partToit', 'Part des toits garnis', 'part']]],
+  ['feux', "Les feux d'artifice", "La nuit, quand le ciel est dégagé, au-dessus des toits (visible seulement dans le jeu).", {couleurs: ['#ffd84a', '#ff8fae', '#8fb4ff'], nombre: 3, taille: 1, jour: false},
+    [['couleurs', 'Couleurs', 'couleurs'], ['nombre', 'À la fois', 'nombre', 'De 1 à 8.'], ['taille', 'Taille', 'taille'], ['jour', 'Aussi le jour', 'oui']]],
   ['particules', "Dans l'air", 'Ce qui tombe doucement quand il fait beau (visible seulement dans le jeu).', {sorte: 'feuilles', couleurs: ['#e8893a'], nombre: 36},
     [['sorte', 'Sorte', 'choix:feuilles=Feuilles ou pétales,flocons=Petits flocons'], ['couleurs', 'Couleurs', 'couleurs'], ['nombre', 'Combien', 'nombre']]]];
 PAGES.saisons = async z => {
@@ -129,12 +161,16 @@ PAGES.saisons = async z => {
   function champ(o, [cle, nom, sorte, aide]) {
     const v = o[cle]; let e;
     if (sorte === 'couleur') e = el('input', {type: 'color', value: v || '#ffffff', oninput: x => { o[cle] = x.target.value; ch(); }});
-    else if (sorte === 'part' || sorte === 'epaisseur') { const max = sorte === 'part' ? 1 : .3, txt = n => sorte === 'part' ? Math.round(n * 100) + ' %' : Math.round(n * 100) + ' cm', b = el('b', {style: 'display:inline-block;min-width:4em;text-align:right'}, txt(+v || 0));
+    else if (sorte === 'part' || sorte === 'epaisseur' || sorte === 'taille') { const max = sorte === 'taille' ? 2 : sorte === 'part' ? 1 : .3, txt = n => sorte !== 'epaisseur' ? Math.round(n * 100) + ' %' : Math.round(n * 100) + ' cm', b = el('b', {style: 'display:inline-block;min-width:4em;text-align:right'}, txt(+v || 0));
       e = el('div', {class: 'outils', style: 'margin:0'}, el('input', {type: 'range', min: 0, max, step: .01, value: +v || 0, oninput: x => { o[cle] = +x.target.value; b.textContent = txt(o[cle]); ch(); }}), b); }
     else if (sorte === 'nombre') e = el('input', {type: 'number', step: 'any', min: 0, value: v ?? 0, style: 'width:6em', oninput: x => { o[cle] = +x.target.value || 0; ch(); }});
     else if (sorte === 'oui') e = el('input', {type: 'checkbox', checked: !!v, onchange: x => { o[cle] = x.target.checked; ch(); }});
     else if (sorte === 'texture') e = el('span', {class: 'outils', style: 'margin:0'}, el('select', {onchange: x => { o[cle] = x.target.value; ch(); fiche(); }}, el('option', {value: ''}, '(aucune)'), ...[...new Set([...textures, ...(v ? [v] : [])])].map(t => el('option', {value: t, selected: t === v}, t))),
       v ? el('img', {src: '/textures/' + encodeURIComponent(v) + '.png?v=' + Date.now(), style: 'width:34px;height:34px;image-rendering:auto;border-radius:.3em;background:#b9cf9a'}) : '', el('a', {class: 'b gris petit', href: '/admin#textures', target: '_blank', title: 'Changer, peindre ou ajouter une texture'}, '🎨'));
+    else if (sorte === 'decor') e = el('input', {type: 'text', list: 'dl-decors-s', value: v || '', onchange: x => { o[cle] = x.target.value.trim(); ch(); }});
+    else if (sorte === 'decors') { const l = Array.isArray(v) ? v : (o[cle] = []);
+      e = el('div', {class: 'outils', style: 'margin:0'}, ...l.map((c, i) => el('span', {style: 'white-space:nowrap'}, el('input', {type: 'text', list: 'dl-decors-s', value: c, style: 'width:11em', onchange: x => { l[i] = x.target.value.trim(); ch(); }}), el('button', {class: 'b gris petit', title: 'Enlever', onclick: () => { l.splice(i, 1); ch(); fiche(); }}, '✕'))),
+        l.length < 8 ? el('button', {class: 'b gris petit', onclick: () => { l.push(l[l.length - 1] || 'citrouille'); ch(); fiche(); }}, '+') : ''); }
     else if (sorte === 'mots') e = el('input', {type: 'text', value: (v || []).join(', '), onchange: x => { o[cle] = x.target.value.split(',').map(s => s.trim()).filter(Boolean); ch(); }});
     else if (sorte === 'couleurs') { const l = Array.isArray(v) ? v : (o[cle] = []);
       e = el('div', {class: 'outils', style: 'margin:0'}, ...l.map((c, i) => el('span', {style: 'white-space:nowrap'}, el('input', {type: 'color', value: c, oninput: x => { l[i] = x.target.value; ch(); }}), el('button', {class: 'b gris petit', title: 'Enlever', onclick: () => { l.splice(i, 1); ch(); fiche(); }}, '✕'))),
@@ -146,7 +182,7 @@ PAGES.saisons = async z => {
   function liste() {
     gauche.innerHTML = '';
     D.saisons.forEach((s, i) => gauche.append(el('div', {class: 'outils', style: 'margin:.2em 0'},
-      el('button', {class: 'b' + (i === k ? '' : ' gris'), style: 'flex:1;text-align:left', onclick: () => { k = i; liste(); fiche(); if (vue) vue.invalider(); }}, s.nom + (SAI.ouverte(s) ? ' ●' : ''), el('div', {style: 'font-size:.8em;font-weight:normal'}, s.etat === 'fermee' ? 'fermée' : s.etat === 'ouverte' ? 'ouverte à la main' : 'du ' + jours(s.du) + ' au ' + jours(s.au))),
+      el('button', {class: 'b' + (i === k ? '' : ' gris'), style: 'flex:1;text-align:left', onclick: () => { k = i; liste(); fiche(); if (vue) vue.invalider(); }}, s.nom + (SAI.ouverte(s) ? ' ●' : ''), el('div', {style: 'font-size:.8em;font-weight:normal'}, s.etat === 'fermee' ? 'fermée' : s.etat === 'ouverte' ? 'ouverte à la main' : 'du ' + jours(SAI.bornes(s)[0]) + ' au ' + jours(SAI.bornes(s)[1]) + (s.paques ? ' (cette année)' : ''))),
       el('button', {class: 'b gris petit', title: "Passe avant (l'ordre compte)", onclick: () => { if (!i) return; D.saisons.splice(i - 1, 0, D.saisons.splice(i, 1)[0]); k = i - 1; ch(); liste(); fiche(); }}, '↑'))));
     gauche.append(el('p', {class: 'aide'}, '● : en ce moment. Quand deux saisons se chevauchent, chaque morceau vient de la plus haute qui le donne : Noël ajoute ses guirlandes et garde la neige de l\'hiver.'),
       el('button', {class: 'b petit', onclick: () => { const nom = prompt('Nom de la nouvelle saison ou fête (ex. Saint-Valentin) :'); if (!nom) return; const id = versId(nom); if (!id || D.saisons.some(s => s.id === id)) return dire('Ce nom existe déjà ou est vide.', false);
@@ -159,7 +195,9 @@ PAGES.saisons = async z => {
         el('select', {onchange: x => { const mo = x.target.value, max = new Date(2024, +mo, 0).getDate(); s[cle] = mo + '-' + String(Math.min(+m[2], max)).padStart(2, '0'); ch(); liste(); fiche(); }}, ...CAL_MOIS.map((n, i) => { const v = String(i + 1).padStart(2, '0'); return el('option', {value: v, selected: v === m[1]}, n); })), ' '); };
     const cases = (cle, l) => el('div', {class: 'outils', style: 'margin:0'}, ...l.map(([v, n]) => el('label', {style: 'white-space:nowrap'}, el('input', {type: 'checkbox', checked: (s[cle] || []).includes(v), onchange: x => { const q = new Set(s[cle] || []); if (x.target.checked) q.add(v); else q.delete(v); s[cle] = [...q]; ch(); }}), ' ' + n)));
     droite.append(el('h2', {}, s.nom), ligne('Nom', el('input', {type: 'text', value: s.nom, maxlength: 39, oninput: x => { s.nom = x.target.value; ch(); liste(); }})),
-      ligne('Quand', el('div', {class: 'outils', style: 'margin:0'}, date('du', 'du'), date('au', 'au')), 'Tous les ans.'),
+      ligne('Quand', el('div', {class: 'outils', style: 'margin:0'}, el('select', {onchange: x => { if (x.target.value) s.paques = [-10, 1]; else delete s.paques; ch(); liste(); fiche(); }}, el('option', {value: '', selected: !s.paques}, 'à dates fixes'), el('option', {value: '1', selected: !!s.paques}, 'autour de Pâques')),
+        ...(s.paques ? ['de ', ...[0, 1].flatMap(i => [el('input', {type: 'number', min: -60, max: 60, value: s.paques[i], style: 'width:4.5em', onchange: x => { s.paques[i] = Math.round(+x.target.value) || 0; ch(); liste(); fiche(); }}), i ? ' jours' : ' à '])] : [date('du', 'du'), date('au', 'au')])),
+        s.paques ? 'Comptés depuis le dimanche de Pâques, qui change chaque année (-10 : dix jours avant). Cette année : du ' + jours(SAI.bornes(s)[0]) + ' au ' + jours(SAI.bornes(s)[1]) + ', dimanche ' + SAI.paques(new Date().getFullYear()).toLocaleDateString('fr', {day: 'numeric', month: 'long'}) + '.' : 'Tous les ans.'),
       ligne('État', el('select', {onchange: x => { s.etat = x.target.value; ch(); liste(); }}, ...[['auto', 'Automatique (ses dates)'], ['ouverte', 'Ouverte tout de suite'], ['fermee', 'Fermée']].map(([v, n]) => el('option', {value: v, selected: v === (s.etat || 'auto')}, n)))),
       ligne('Régions', cases('regions', SAI_REG), 'Rien de coché : partout.'), ligne('Lieux', cases('ambiances', SAI_AMB), 'Rien de coché : partout dehors. Une carte peut aussi choisir sa saison (Cartes → Réglages).'));
     for (const [cle, titre, aide, def, champs] of SAI_MORCEAUX) {
@@ -175,7 +213,8 @@ PAGES.saisons = async z => {
     dd.append(el('button', {class: 'b petit', onclick: () => { l.push({carte: carteId, x: 1, y: 1, type: 'tas-de-feuilles'}); ch(); fiche(); }}, '+ Un décor'));
     droite.append(dd, el('div', {class: 'outils'}, el('button', {class: 'b gris petit', onclick: () => { if (!confirm('Enlever « ' + s.nom + ' » ?')) return; D.saisons.splice(k, 1); k = 0; ch(); liste(); fiche(); }}, 'Enlever cette saison')));
   }
-  avantEnregistrer = () => { for (const s of D.saisons) { for (const c of ['du', 'au']) if (!/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s[c] || '')) return 'Date invalide pour « ' + s.nom + ' ».'; if (!String(s.nom).trim()) return 'Une saison n\'a pas de nom.';
+  avantEnregistrer = () => { for (const s of D.saisons) { if (s.paques && s.paques[0] > s.paques[1]) return 'Les jours autour de Pâques de « ' + s.nom + ' » sont à l\'envers.';
+    for (const c of ['du', 'au']) if (!/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s[c] || '')) return 'Date invalide pour « ' + s.nom + ' ».'; if (!String(s.nom).trim()) return 'Une saison n\'a pas de nom.';
     const q = (s.decors || []).find(d => !IDX.cartes.some(c => c.id === d.carte)); if (q) return 'Carte inconnue pour un décor de « ' + s.nom + ' » : ' + q.carte; } return ''; };
   let d = $('dl-decors-s'); if (!d) { d = el('datalist', {id: 'dl-decors-s'}); document.body.append(d); } d.innerHTML = (IDX.decors || []).map(x => `<option value="${esc(x)}">`).join('');
   z.append(el('h2', {class: 'titre'}, 'Décor de saison'),
