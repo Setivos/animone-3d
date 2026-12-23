@@ -11,6 +11,7 @@ static void autotestMusee(void) {
 #define MU(p, d) (ATH.phase == (p) && AT.t > (d))
 #define MU_FIN(p) { ATH.phase = (p); AT.t = 0; return; }
 #define MU_BUDGET(t) do { SDL_Log("[test] %s : %d appels, %d triangles", t, STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "le budget : " t); } while (0)
+    static int debut; if (!debut) { debut = 1; ATH.phase = 0; }      /* l'étape d'avant peut l'avoir laissée ailleurs */
     if (ATH.phase == 0) {
         garde = P; snprintf(date0, sizeof date0, "%s", getenv("ANIMONE_DATE") ? getenv("ANIMONE_DATE") : ""); heureForcee = 11; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; M.nlignes = 0;
         fauneCharger(); FA.force = 1; P.nfaune = P.museePalier = 0; P.nsac = 0; memset(P.outil, 0, sizeof P.outil); int po = 0, vides = 0, objets = 1, vit = 1, mois[2][13] = {{0}}; float s = 0;
