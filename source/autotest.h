@@ -712,7 +712,7 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(MN.page == PG_MAISON && MP.onglet == MO_ENSEMBLES, "au doigt : l'onglet d'après"); atlSuite(); } break;
     case 106: { static int r0; if (!ATL.k) { ATL.k = 1; AT.t = 0; P.travaux[0] = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; decorOuvrir(); r0 = DEC.rot; float x, w, by, bh, xx[8]; decorBoutons(&by, &bh, &xx[0], &xx[1], &xx[2], &xx[3], &xx[4], &xx[5], &xx[6], &xx[7]); decorBoutonTourner(&x, &w); attTap(x + w / 2, by + bh / 2); }
         else if (AT.t > .25f) { verifier(DEC.on && DEC.rot != r0, "au doigt : Décorer : « Tourner »"); capture("98zb-tactile-tourner"); decorFermer(); atlSuite(); } } break;
-    case 122: ATL.phase = 120; AT.t = 0; break;
+    case 107: ATL.phase = 120; AT.t = 0; break;
     /* la salle d'arcade (arcade.h) : le menu, les boutons des gelées, la pince */
     case 120: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.etat = MJE_MENU; mjToile(); int g = mjIdx("gelees"); attTap(vx(amX(g) + 70), vy(amY(g) + 70)); }
         else if (AT.t > .25f) { verifier(MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "gelees"), "au doigt : toucher un jeu d'arcade le choisit"); capture("105s-tactile-menu"); atlSuite(); } break;
@@ -721,7 +721,7 @@ static int autotestTactile(float dt) {
     case 122: if (!ATL.k) { ATL.k = 1; AT.t = 0; float x, y; mjToile(); glBouton(0, 2, &x, &y); attTap(vx(x), vy(y)); }
         else if (AT.t > .25f) { verifier(AR.rot[0] == 1, "au doigt : les gelées : le bouton « Tourner »"); capture("105t-tactile-gelees"); atlSuite(); } break;
     case 123: if (!ATL.k) { ATL.k = 1; AT.t = 0; MG.jeu = mjIdx("pince"); mjDemarrer(0); mjToile(); attTap(vx(700), vy(400)); }
-        else if (AT.t > .25f) { verifier(AR.pc[0].etat != PC_BOUGE, "au doigt : toucher fait descendre la pince"); capture("105u-tactile-pince"); MG.etat = MJE_AUCUN; atlSuite(); } break;
+        else if (AT.t > .25f) { verifier(AR.pc[0].etat != PC_BOUGE, "au doigt : toucher fait descendre la pince"); capture("105u-tactile-pince"); atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
