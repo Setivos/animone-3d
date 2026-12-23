@@ -1,0 +1,53 @@
+{
+ "nom": "Ma maison — le grenier",
+ "largeur": 9,
+ "hauteur": 5,
+ "sol": [
+  "EEEEEEEEE",
+  "EEEEEEEEE",
+  "EEEEEEEEE",
+  "EEEEEEEEE",
+  "EEEEEEEEE"
+ ],
+ "hauteurs": [
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111",
+  "111111111"
+ ],
+ "decor": [],
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "lumiere",
+   "x": 4.0,
+   "y": 2.0,
+   "lumiere": "#ffc878",
+   "rayon": 280,
+   "vacille": true,
+   "id": 3
+  }
+ ],
+ "passages": [
+  {
+   "x": 1,
+   "y": 3,
+   "carte": "ma-maison-etage-2",
+   "vx": 2,
+   "vy": 3
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  1.0,
+  3.0
+ ],
+ "interieur": true,
+ "mur": "#f0dcc0",
+ "maison": true,
+ "decors": {}
+}

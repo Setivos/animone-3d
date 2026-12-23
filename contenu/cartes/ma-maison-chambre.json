@@ -1,0 +1,58 @@
+{
+ "nom": "Ma maison — la chambre",
+ "largeur": 8,
+ "hauteur": 7,
+ "sol": [
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [],
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "lumiere",
+   "x": 4.0,
+   "y": 3.0,
+   "lumiere": "#ffd8c8",
+   "rayon": 280,
+   "vacille": false,
+   "id": 3
+  }
+ ],
+ "passages": [
+  {
+   "x": 7,
+   "y": 3,
+   "carte": "ma-maison",
+   "vx": 1,
+   "vy": 3,
+   "porte": "x+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  7.0,
+  3.0
+ ],
+ "interieur": true,
+ "mur": "#ffe9ee",
+ "maison": true,
+ "decors": {}
+}
