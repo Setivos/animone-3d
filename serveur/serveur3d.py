@@ -274,7 +274,8 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None),
                  'contenu/saisons3d.json': ('saisons', 'id'),
-                 'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None)}
+                 'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
+                 'contenu/jeux3d.json': (None, None), 'contenu/objets.json': ('objets', 'id'), 'contenu/cartes/liste.json': ('cartes', 'id')}
 
 
 def piece_empreinte(formes):
@@ -378,11 +379,13 @@ def fusionner_gardes(gardes=None):
                 l = atelier_lire(rel[len('contenu/'):])
             except (KeyError, ValueError, MajErreur):
                 continue
-            ici = l['donnees']
+            ici = l['donnees']; nue = isinstance(ici, list) and isinstance(neuf, list)          # (cartes/liste.json : une liste toute seule)
+            if nue:
+                ici, neuf = {liste: ici}, {liste: neuf}
             n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste else 0       # (avant les nouvelles clés)
             n += fusionner_json(ici, neuf, liste, cle)
             if n:
-                atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
+                atelier_ecrire(rel[len('contenu/'):], ici[liste] if nue else ici, l['version'], '+ %d nouveautés de la Release' % n)
                 total += n
     return total
 
@@ -3045,9 +3048,20 @@ def concours_ecrire(q):
 def _concours_connus():
     try:
         with open(os.path.join(RACINE, 'minijeux.json'), encoding='utf-8') as f:
-            return {c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)}
+            q = {c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)}
     except (OSError, ValueError):
-        return {}
+        q = {}
+    for dossier in (publie_dossier(), RACINE):          # ceux de la Place des Jeux (source/jeux3d.h) : « fete-<jeu> », les prix publiés
+        try:
+            with open(os.path.join(dossier, 'jeux3d.json'), encoding='utf-8') as f:
+                j = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for k, v in j.items() if isinstance(j, dict) else ():
+            if isinstance(v, dict) and isinstance(v.get('prix'), list) and v['prix']:
+                q['fete-' + k] = {'id': 'fete-' + k, 'nom': v.get('nom', k), 'prix': [str(x) for x in v['prix']]}
+        break
+    return q
 
 
 def _concours_api(quoi, d, pid, p):

@@ -775,6 +775,7 @@ static void dessinerCarte(void) {
     saisonDessiner();
     for (int i = 0; i < C.npnj; i++) if ((C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR) && !C.pnj[i].cache) {
         V3 p = v3(C.pnj[i].x, hauteurSol(C.pnj[i].x, C.pnj[i].z), C.pnj[i].z);
+        if (!boiteVisible(vadd(p, v3(-1.6f, -.3f, -1.6f)), vadd(p, v3(1.6f, 2.6f, 1.6f)))) continue;      /* hors de l'image (avec la place de son ombre) */
         if (C.pnj[i].pm.c.vbo) dessinerPersoM(&C.pnj[i].pm, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
         else dessinerPerso(&C.pnj[i].corps, p, C.pnj[i].angle, C.pnj[i].marche, TEMPS + i);
     }

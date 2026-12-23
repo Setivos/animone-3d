@@ -3248,6 +3248,54 @@
    "prix": 260,
    "description": "Un petit objet à poser sur une table, un comptoir ou une commode (ou par terre).",
    "seul3d": true
+  },
+  {
+   "id": "ticket-fete",
+   "nom": "Ticket de la fête",
+   "type": "cle",
+   "prix": 0,
+   "description": "Gagné aux jeux de la Place des Jeux. À échanger à l'échoppe de Ticko.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-trophee-fete",
+   "nom": "Trophée de la fête",
+   "type": "meuble",
+   "prix": 0,
+   "description": "La grande coupe étoilée de la Place des Jeux. Elle brille un peu le soir.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-peluche-fete",
+   "nom": "Peluche géante",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Une énorme peluche à câliner, gagnée à la Place des Jeux.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-lampion-geant",
+   "nom": "Lampion de fête",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Un gros lampion doré qui se balance doucement et éclaire la nuit.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-borne-fete",
+   "nom": "Petite borne de jeu",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Une borne arrondie aux couleurs de la fête, pour décorer le salon.",
+   "seul3d": true
+  },
+  {
+   "id": "meuble-barbe-a-papa",
+   "nom": "Machine à barbe à papa",
+   "type": "meuble",
+   "prix": 0,
+   "description": "Elle sent bon le sucre chaud. Un nuage rose tourne dans la cuve.",
+   "seul3d": true
   }
  ]
 }

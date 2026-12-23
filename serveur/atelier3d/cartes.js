@@ -25,9 +25,10 @@ const HAB_TYPES = [
   ['cartes', '🃏 Joueur de cartes', {role: 'cartes', niveau: 5, argent: 200}], ['cartes-champion', '🏆 Champion de cartes', {role: 'cartes-champion', niveau: 20, argent: 1000}],
   ['dresseur', '⚔ Dresseur (combat)', {dresseur: true, equipe: '', argent: 300, vue: 3, vaincu: ['Bien joué !']}],
   ['exploits', '🎖 Boutique des Exploits', {role: 'exploits'}], ['ranch', '🐄 Fermière du ranch', {role: 'ranch'}], ['pension', '🥚 Pension', {role: 'pension'}],
+  ...[['accueil', '🎪 Accueil des jeux'], ['course', '🏁 Course d\'Animone'], ['peche', '🎣 Concours de pêche'], ['cuisine', '🍳 Cuisine rapide'], ['cache', '🙈 Cache-cache'], ['danse', '💃 Grand bal'], ['echoppe', '🎁 Échoppe aux tickets']].map(([k, n]) => ['fete-' + k, n, {role: 'fete-' + k}]),
   ['panneau', '🪧 Panneau', {panneau: true}], ['lumiere', '💡 Lumière', {lumiere: '#ffd890', rayon: 180}]];
 const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argent', 'dresseur', 'equipe', 'vue', 'vaincu', 'panneau', 'regard', 'lumiere', 'rayon', 'vacille'];
-const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension'];
+const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension', 'fete-accueil', 'fete-course', 'fete-peche', 'fete-cuisine', 'fete-cache', 'fete-danse', 'fete-echoppe'];
 // les objets spéciaux (ils ont leur propre fiche dans le formulaire)
 const HAB_SPECIAUX = ['coffre', 'objet', 'animone', 'barriere', 'interrupteur', 'plaque', 'arbuste', 'obstacle', 'source', 'rocher', 'message', 'scene', 'lumiere',
   'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid'];

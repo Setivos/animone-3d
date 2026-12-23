@@ -6,6 +6,7 @@
    - le marchand ambulant : chaque jour sur une autre carte de sa liste, avec quelques objets tirés au sort pour la journée.
    La page Boutique (menus.h) demande le prix et la monnaie à btqPrix / btqJeton. */
 
+static int jeux3dParler(Habitant *h);   /* jeux3d.h */
 static struct {
     int charge;
     char exNom[40], exObjets[800], jeton[28], exCarte[64]; int jTour, jRaid, jMission, exX, exY;
@@ -95,6 +96,7 @@ static int btqRole(const char *role) { for (int i = 0; i < C.npnj; i++) if (!str
 static void boutiquesPlacer(void) {
     boutiquesCharger(); int x, z;
     albumPanneauPlacer();                 /* le panneau des photos du village (album.h) */
+    jeux3dPlacer();                       /* l'arche de la Place des Jeux (jeux3d.h) */
     chantier3dPlacer();                   /* l'échafaudage du Grand Chantier en cours (vivant.h) */
     if (BTQ.exCarte[0] && !strcmp(BTQ.exCarte, C.id) && !btqRole("exploits")
         && duelCaseLibre(BTQ.exX >= 0 ? BTQ.exX : C.L / 2 + 1, BTQ.exY >= 0 ? BTQ.exY : C.H / 2, &x, &z))
@@ -120,6 +122,7 @@ static void ouvrirAmbulant(Habitant *h) {
 }
 /* A devant un habitant : la Boutique des Exploits ou le marchand ambulant ? (histoireParler) */
 static int boutiquesParler(Habitant *h) {
+    if (jeux3dParler(h)) return 1;                                /* la Place des Jeux (jeux3d.h) */
     if (!strcmp(h->role, "exploits")) { ouvrirExploits(h); return 1; }
     if (!strcmp(h->role, "ambulant")) { ouvrirAmbulant(h); return 1; }
     return 0;

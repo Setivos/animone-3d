@@ -521,6 +521,7 @@ static void attGeste(float x, float y, float dx, float dy) {
     attDoigt(SDL_FINGERDOWN, x, y); for (int i = 1; i <= 4; i++) attDoigt(SDL_FINGERMOTION, x + dx * i / 4, y + dy * i / 4); attDoigt(SDL_FINGERUP, x + dx, y + dy);
 }
 static void attBalaye(int sens) { attGeste(ECR_L / 2, ECR_H / 2, -sens * ECR_H * .3f, 6); }       /* 1 : vers la gauche */
+#include "jeux3d_essai.h"
 static void attGlisse(float dy) { attGeste(ECR_L / 4, ECR_H * .7f, 3, dy); }
 static int autotestTactile(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); VUE_DRESSEURS = 0;
@@ -3249,6 +3250,9 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 4 && AT.t > .8f) { verifier(H.coffreOuv >= 1, "le couvercle du coffre se lève"); capture("97i-coffre-ouvert"); ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5 && AT.t > .2f) { H.coffre = -1; H.coffreOuv = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 98:   /* la Place des Jeux (idées 1 à 6 choisies par steve, 2026-12-23) : une partie de chaque jeu, les tickets, l'échoppe (jeux3d_essai.h) */
+        if (jeux3dEssai()) suivante();
+        break;
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;
