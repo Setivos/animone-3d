@@ -794,6 +794,7 @@ static void dDeckIA(Camp *c, const char *liste, int niveau, int graine) {
         int n = 0; for (int q = 0; q < c->ndeck; q++) if (c->deck[q] == k) n++; if (n >= DR.copies) continue;
         if (d->sorte == CS_ANIMONE) {
             if (an >= DR.animones) continue;
+            if (dIAType >= 0 && an < 8 && essai < 2500 && d->type != t1) continue;                         /* le club : d'abord son type préféré, même s'il a peu de cartes */
             if (d->type != t1 && d->type != t2 && essai < 3500 && dRand(3)) continue;                       /* surtout ses deux types */
             if (niveau >= 4 && cdValeur(k) < (niveau == 5 ? 2.1f : 1.9f) && essai < 4000) continue;          /* les forts gardent les bonnes cartes */
             if (niveau <= 1 && d->cap && dRand(2)) continue;
