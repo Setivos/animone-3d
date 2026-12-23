@@ -221,7 +221,7 @@ static int persosEcrire(const char *dossier) {
     return n;
 }
 /* ---- les bâtiments, décors et meubles, en PNG, pour regarder : ANIMONE3D_MODELES=<dossier> et ANIMONE3D_VOIR=<liste séparée par « ; »> :
-   « batiments » ou « meubles » (tous, en planches), un nom de bâtiment, de décor ou de meuble, « carte:<id>:x:z:distance:angle:hauteur » (une vue d'une carte).
+   « batiments » ou « meubles » (tous, en planches), un nom de bâtiment, de décor ou de meuble (« lit@cottage » : sa variante), « carte:<id>:x:z:distance:angle:hauteur » (une vue d'une carte).
    ANIMONE3D_OUVERT=1 : portes ouvertes ; ANIMONE3D_ANGLE=<degrés>. ---- */
 static int modelesEcrire(const char *dossier) {
     enum { PLL = 1280, PLH = 960, COLS = 4, RANGS = 3 }; GLuint tex, prof, fbo; char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d);
@@ -248,7 +248,7 @@ static int modelesEcrire(const char *dossier) {
                 ciel(C.amb.cielHaut, C.amb.ciel); scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)PLL / PLH, .1f, 120), oeil, &C.amb); dessinerCarte(); dessinerEau(); animesSoufflesDessiner(); }
             SDL_Log("%s : %d appels, %d triangles", id, STATS.appels, STATS.triangles);
             ECRIRE("carte-%s-%d-%d.png", id, (int)x, (int)z);
-        } else { L[n].meuble = meubleJSON(t) != NULL; snprintf(L[n++].nom, 80, "%s", t); }
+        } else { char so[80]; snprintf(so, sizeof so, "%s", t); char *ar = strchr(so, '@'); if (ar) *ar = 0; L[n].meuble = meubleJSON(so) != NULL; snprintf(L[n++].nom, 80, "%s", t); }
     }
     memset(&C, 0, sizeof C); C.L = C.H = 9; for (int y = 0; y < 9; y++) for (int x = 0; x < 9; x++) { C.niv[y][x] = 1; C.sol[y][x] = '.'; }
     Ambiance a = ambianceDe("bourg-trefle", "jour"); a.brumeProche = 50; a.brumeLoin = 100; TEMPS = 3;
@@ -256,7 +256,7 @@ static int modelesEcrire(const char *dossier) {
     for (int i = 0; i < n; i++) {
         int k = i % parP; if (!k) { glViewport(0, 0, PLL, PLH); glClearColor(.72f, .84f, .7f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
         Constr c = {0}; animesVider(-1); ANIM_MODE = 1; float hy = hauteurSol(4.5f, 4.5f);
-        if (L[i].meuble) { MB = m4trans(v3(4.5f, hy, 4.5f)); meubleFormes(&c, meubleJSON(L[i].nom)); } else decorEssai(&c, L[i].nom, 4, 4);
+        if (L[i].meuble) { MB = m4trans(v3(4.5f, hy, 4.5f)); char so[80]; snprintf(so, sizeof so, "%s", L[i].nom); char *ar = strchr(so, '@'); if (ar) *ar++ = 0; cJSON *mj = meubleJSON(so), *va = varianteDe(mj, ar); meubleFormes(&c, va ? va : mj); } else decorEssai(&c, L[i].nom, 4, 4);
         ANIM_MODE = 0; float r = .5f, yh = .5f; for (int s = 0; s < c.n; s++) { const float *q = c.v + (size_t)s * VF; r = fmaxf(r, fmaxf(fabsf(q[0] - 4.5f), fabsf(q[2] - 4.5f))); yh = fmaxf(yh, q[1] - hy); }
         int tri = c.n / 3; for (int s = 0; s < NANI; s++) for (int g = 0; g < ANI[s].a->n; g++) tri += ANI[s].a->g[g].m.n / 3;
         SDL_Log("%s : %d triangles, rayon %.2f, haut %.2f", L[i].nom, tri, r, yh);

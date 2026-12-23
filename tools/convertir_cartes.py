@@ -17,8 +17,11 @@ sys.dont_write_bytecode = True
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 # les objets propres à Animone 3D (« seul3d » : true dans contenu/objets.json ; ex. les petits objets à poser sur les meubles)
-try: SEUL3D = [o['id'] for o in json.load(open(os.path.join(RACINE, 'contenu', 'objets.json'), encoding='utf-8'))['objets'] if o.get('seul3d') and o.get('type') == 'meuble']
-except (OSError, ValueError, KeyError): SEUL3D = []
+try:
+    _obj = json.load(open(os.path.join(RACINE, 'contenu', 'objets.json'), encoding='utf-8'))['objets']
+    SEUL3D = [o['id'] for o in _obj if o.get('seul3d') and o.get('type') == 'meuble' and not o.get('marchand')]
+    FANTINE = [o['id'] for o in _obj if o.get('marchand') == 'Fantine']       # les ensembles et le jardin (« marchand » de l'objet) : Fantine, une marchande propre à la 3D
+except (OSError, ValueError, KeyError): SEUL3D = FANTINE = []
 src = sys.argv[1]
 noms = sys.argv[2:]
 if noms in (['--vallee'], ['--tout']):      # la région 1 de monde.json, ou toutes : les cartes du dehors (les intérieurs ont un « parent »)
@@ -307,6 +310,8 @@ for nom in noms:
     if nom.startswith('salle-'): out = __import__('arcade3d').salle(nom, out)       # la salle d'arcade, agrandie et aménagée (tools/arcade3d.py)
     for p in out['passages']:
         if p['carte'].startswith('salle-'): p['vx'], p['vy'] = __import__('arcade3d').PORTE
+    if nom == 'boutique' and FANTINE:
+        out['habitants'].append({'nom': 'Fantine', 'x': 1.0, 'y': 2.0, 'cheveux': '#c98ad8', 'habit': '#8fc8a8', 'texte': ["Coucou ! Chez moi, tout va ensemble : des meubles assortis, et de quoi décorer ton jardin."], 'vend': FANTINE, 'id': 90})
     open(os.path.join(RACINE, 'contenu', 'cartes', nom + '.json'), 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1))
     print(nom, L, H, len(decor), 'décors', len(maisons), 'maisons', len(pnj), 'habitants', len(passages), 'passages', len(rencontres), 'rencontres')
 

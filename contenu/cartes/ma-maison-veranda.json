@@ -1,0 +1,100 @@
+{
+ "nom": "Ma maison — la véranda",
+ "largeur": 10,
+ "hauteur": 6,
+ "sol": [
+  "UUUUUUUUUU",
+  "UUUUUUUUUU",
+  "UUUUUUUUUU",
+  "UUUUUUUUUU",
+  "UUUUUUUUUU",
+  "UUUUUUUUUU"
+ ],
+ "hauteurs": [
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111",
+  "1111111111"
+ ],
+ "decor": [],
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "lumiere",
+   "x": 5.0,
+   "y": 3.0,
+   "lumiere": "#fff0c8",
+   "rayon": 280,
+   "vacille": false,
+   "id": 3
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 3,
+   "carte": "ma-maison",
+   "vx": -2,
+   "vy": 3,
+   "porte": "x-"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "depart": [
+  0.0,
+  3.0
+ ],
+ "interieur": true,
+ "mur": "#eef8e8",
+ "maison": true,
+ "parcelles": [
+  {
+   "id": 101,
+   "x": 3,
+   "y": 1,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 102,
+   "x": 5,
+   "y": 1,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 103,
+   "x": 7,
+   "y": 1,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 104,
+   "x": 3,
+   "y": 4,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 105,
+   "x": 5,
+   "y": 4,
+   "terrain": 0,
+   "rang": 0
+  },
+  {
+   "id": 106,
+   "x": 7,
+   "y": 4,
+   "terrain": 0,
+   "rang": 0
+  }
+ ],
+ "decors": {}
+}

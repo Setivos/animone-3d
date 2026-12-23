@@ -1,0 +1,305 @@
+{
+ "_aide": "Ma maison (atelier → Maison, source/maison_plus.h) : les agrandissements de l'architecte, les ensembles de meubles, la note de déco, le jardin, les visites. « objets » : « planche:10, brique:4 » (une matière que le jeu ne connaît pas est ignorée). « x » négatif d'une porte : compté depuis le mur de droite.",
+ "artisan": {
+  "nom": "Architecte Bâtisse",
+  "visite": "Quelle jolie maison ! C'est moi qui l'ai construite, tu sais."
+ },
+ "agrandissements": [
+  {
+   "id": "chambre",
+   "nom": "Une chambre",
+   "texte": "Une petite pièce douillette à côté du salon, rien que pour ton lit et tes rêves.",
+   "prix": 8000,
+   "objets": "planche:6",
+   "minutes": 5,
+   "apres": "",
+   "drapeau": "maison-chambre",
+   "portes": [
+    {
+     "carte": "ma-maison",
+     "x": 0,
+     "y": 3,
+     "vers": "ma-maison-chambre",
+     "vx": 6,
+     "vy": 3,
+     "porte": "x-"
+    }
+   ]
+  },
+  {
+   "id": "grand-salon",
+   "nom": "Un grand salon",
+   "texte": "On pousse le mur : ton rez-de-chaussée gagne quatre cases de long. De quoi inviter tout le monde !",
+   "prix": 15000,
+   "objets": "planche:10, brique:6",
+   "minutes": 10,
+   "apres": "",
+   "drapeau": "maison-grand-salon",
+   "agrandir": {
+    "carte": "ma-maison",
+    "largeur": 12,
+    "hauteur": 6
+   },
+   "portes": []
+  },
+  {
+   "id": "veranda",
+   "nom": "Une véranda",
+   "texte": "Une pièce toute en vitres, avec six bacs de terre : tes plantes y poussent bien au chaud.",
+   "prix": 18000,
+   "objets": "verre:6, planche:6",
+   "minutes": 15,
+   "apres": "",
+   "drapeau": "maison-veranda",
+   "portes": [
+    {
+     "carte": "ma-maison",
+     "x": -1,
+     "y": 3,
+     "vers": "ma-maison-veranda",
+     "vx": 1,
+     "vy": 3,
+     "porte": "x+"
+    }
+   ]
+  },
+  {
+   "id": "sous-sol",
+   "nom": "Un sous-sol",
+   "texte": "Tout en pierre, parfait pour exposer tes collections dans des vitrines.",
+   "prix": 20000,
+   "objets": "",
+   "minutes": 15,
+   "apres": "",
+   "drapeau": "maison-sous-sol",
+   "portes": []
+  },
+  {
+   "id": "etage",
+   "nom": "Un étage",
+   "texte": "Un bel étage, avec de la place pour tes meubles et ta machine à coudre !",
+   "prix": 30000,
+   "objets": "",
+   "minutes": 20,
+   "apres": "",
+   "drapeau": "maison-etage",
+   "portes": []
+  },
+  {
+   "id": "cave",
+   "nom": "Une cave",
+   "texte": "Sous le sous-sol, une cave fraîche et secrète, aux murs de pierre.",
+   "prix": 16000,
+   "objets": "brique:8, pierre:10",
+   "minutes": 15,
+   "apres": "sous-sol",
+   "drapeau": "maison-cave",
+   "portes": [
+    {
+     "carte": "ma-maison-sous-sol",
+     "x": 1,
+     "y": 4,
+     "vers": "ma-maison-cave",
+     "vx": 7,
+     "vy": 2,
+     "porte": ""
+    }
+   ]
+  },
+  {
+   "id": "etage-2",
+   "nom": "Un deuxième étage",
+   "texte": "Encore plus haut ! De là, on entend chanter les oiseaux.",
+   "prix": 40000,
+   "objets": "planche:12, brique:8",
+   "minutes": 25,
+   "apres": "etage",
+   "drapeau": "maison-etage-2",
+   "portes": [
+    {
+     "carte": "ma-maison-etage",
+     "x": 7,
+     "y": 2,
+     "vers": "ma-maison-etage-2",
+     "vx": 7,
+     "vy": 3,
+     "porte": ""
+    }
+   ]
+  },
+  {
+   "id": "grenier",
+   "nom": "Un grenier",
+   "texte": "Sous le toit, un grenier plein de charme, avec son échelle.",
+   "prix": 18000,
+   "objets": "planche:10",
+   "minutes": 15,
+   "apres": "etage-2",
+   "drapeau": "maison-grenier",
+   "portes": [
+    {
+     "carte": "ma-maison-etage-2",
+     "x": 1,
+     "y": 3,
+     "vers": "ma-maison-grenier",
+     "vx": 2,
+     "vy": 3,
+     "porte": ""
+    }
+   ]
+  }
+ ],
+ "ensembles": [
+  {
+   "id": "cottage",
+   "nom": "Cottage fleuri",
+   "texte": "Bois blanc, fleurs et petits cœurs : on apprend mieux dans une jolie pièce.",
+   "style": "cottage",
+   "pieces": [
+    "lit",
+    "table",
+    "chaise",
+    "armoire",
+    "lampe",
+    "tapis"
+   ],
+   "bonus": "xp",
+   "pourcent": 5
+  },
+  {
+   "id": "foret",
+   "nom": "Cabane des bois",
+   "texte": "Rondins, mousse et champignons : les Animones sauvages te font confiance.",
+   "style": "foret",
+   "pieces": [
+    "lit",
+    "table",
+    "chaise",
+    "armoire",
+    "lampe",
+    "tapis"
+   ],
+   "bonus": "chance",
+   "pourcent": 5
+  },
+  {
+   "id": "mer",
+   "nom": "Bord de mer",
+   "texte": "Barque, phare et coquillages : la marée apporte la fortune.",
+   "style": "mer",
+   "pieces": [
+    "lit",
+    "table",
+    "chaise",
+    "armoire",
+    "lampe",
+    "tapis"
+   ],
+   "bonus": "argent",
+   "pourcent": 10
+  },
+  {
+   "id": "hiver",
+   "nom": "Chalet d'hiver",
+   "texte": "Laine, fourrure et flocons : bien au chaud, on devient plus solide.",
+   "style": "hiver",
+   "pieces": [
+    "lit",
+    "table",
+    "chaise",
+    "armoire",
+    "lampe",
+    "tapis"
+   ],
+   "bonus": "garde",
+   "pourcent": 5
+  }
+ ],
+ "note": {
+  "nom": "Pomponette",
+  "cheveux": "#f08ab8",
+  "habit": "#b58ae0",
+  "x": 2,
+  "y": 4,
+  "bonjour": "Je suis Pomponette, décoratrice ! Je note ta maison et ton jardin, et je récompense les plus jolies idées.",
+  "points": {
+   "meuble": 1,
+   "meublesMax": 60,
+   "different": 2,
+   "jardin": 2,
+   "jardinMax": 40,
+   "ensemble": 40,
+   "piece": 25,
+   "solMur": 10
+  },
+  "paliers": [
+   {
+    "id": "1",
+    "nom": "Joli début",
+    "points": 25,
+    "argent": 500,
+    "objet": "meuble-pot-fleurs:1"
+   },
+   {
+    "id": "2",
+    "nom": "Petit nid",
+    "points": 60,
+    "argent": 1000,
+    "objet": "meuble-lampion:2"
+   },
+   {
+    "id": "3",
+    "nom": "Maison cosy",
+    "points": 120,
+    "argent": 2000,
+    "objet": "meuble-massif-fleuri:2",
+    "titre": "Amoureux de la déco"
+   },
+   {
+    "id": "4",
+    "nom": "Belle demeure",
+    "points": 200,
+    "argent": 4000,
+    "objet": "meuble-banc-jardin:1"
+   },
+   {
+    "id": "5",
+    "nom": "Maison de magazine",
+    "points": 300,
+    "argent": 8000,
+    "objet": "meuble-arche-fleurie:1",
+    "titre": "Déco de rêve"
+   },
+   {
+    "id": "6",
+    "nom": "Palais tout doux",
+    "points": 420,
+    "argent": 15000,
+    "objet": "meuble-fontaine:1",
+    "titre": "Roi de la maison"
+   }
+  ]
+ },
+ "jardin": {
+  "max": 60
+ },
+ "visites": {
+  "x": 5,
+  "y": 0,
+  "arroser": 20,
+  "mots": [
+   "Quelle jolie maison !",
+   "J'adore tes meubles !",
+   "Ton jardin est magnifique !",
+   "On se croirait dans un conte.",
+   "C'est tellement douillet ici !",
+   "Merci pour la visite !",
+   "Je reviendrai te voir !",
+   "Tu m'as donné plein d'idées !",
+   "J'ai arrosé tes plantes !",
+   "Tes Animones ont de la chance.",
+   "Viens vite voir chez moi !",
+   "Gros bisous de ton voisin !"
+  ]
+ }
+}
