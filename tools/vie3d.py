@@ -125,6 +125,11 @@ def agrandir(v, d, n):
             m = y >= mer; bord = y in (0, H - 1) or x == L - 1
             sol[y].append(sol[y][L0 - 1] if m else base); niv[y].append('0' if m else '2' if bord else '1')
             if bord and not m: dec[(x, y)] = {'type': arbre, 'x': x, 'y': y}
+    for y in range(1, min(mer, H - 1)):                                           # l'ancienne haie, au milieu du village maintenant : un arbre sur quatre, l'herbe entre (plus ouvert, plus léger)
+        o = dec.get((L0 - 1, y))
+        if o and (o['type'] == arbre or v == 'bourg-pastel') and niv[y][L0 - 1] in '12' and niv[y][L0 - 2] == '1':
+            niv[y][L0 - 1] = '1'; sol[y][L0 - 1] = base
+            if y % 4 != 2: dec.pop((L0 - 1, y))
     for y in range(r - 1, max(rues or {r}) + 2):                                                  # l'ouverture dans l'ancienne haie
         dec.pop((L0 - 1, y), None); niv[y][L0 - 1] = '1'; sol[y][L0 - 1] = base
         if (L0 - 2, y) not in genants and props.get(dec.get((L0 - 2, y), {}).get('type'), {}).get('bloque'): dec.pop((L0 - 2, y))
@@ -166,7 +171,7 @@ def agrandir(v, d, n):
     for c in range(colonnes - 1): pose('banc', x0 + 5 + 5 * c, r - 3); pose(lampe, x0 + 6 + 5 * c, r - 3)
     rare = [t for t, _ in Counter(o['type'] for o in d['decor']).most_common() if t.startswith(('fleurs', 'champi', 'coquil', 'citrouille-l', 'glacon', 'souche'))][:2]
     for i in range(colonnes):                                                     # un peu de verdure derrière les maisons
-        for a, y in ((1, r - 5), (5, r - 6), (1, r + bas + 1), (5, r + bas)):
+        for a, y in ((1, r - 5), (1, r + bas + 1)):      # (deux par maison : une touffe de fleurs pèse 360 triangles)
             X = x0 + 5 * i + (0 if a == 5 else 5) + (1 if a == 1 else 0)
             if x0 < X < xf and rare and 0 < y < min(mer, H - 1) and sol[y][X] == base: pose(rare[(i + a) % len(rare)], X, y, props.get(rare[(i + a) % len(rare)], {}).get('bloque', 0))
     for y in range(1, min(mer, H - 1)):                                            # le reste du pré : quelques fleurs, un arbre de temps en temps
@@ -174,7 +179,7 @@ def agrandir(v, d, n):
             if sol[y][x] != base or (x, y) in dec or any(abs(x - m['x']) < 3 and abs(y - m['y']) < 3 for m in d['maisons']) or r - 4 <= y <= r + bas + 3: continue
             k = (x * 7 + y * 13 + x * y * 3) % 23
             if k == 4: pose(arbre, x, y)
-            elif k in (9, 17) and rare: pose(rare[k % len(rare)], x, y, props.get(rare[k % len(rare)], {}).get('bloque', 0))
+            elif k == 9 and rare: pose(rare[k % len(rare)], x, y, props.get(rare[k % len(rare)], {}).get('bloque', 0))
     for sortie in sorties:
         q = sortie['y']; vieux = (sortie['x'], q); sortie['x'] = L - 1; dec.pop((L - 1, q), None); niv[q][L - 1] = '1'; sol[q][L - 1] = rue
         for h in d['habitants']:

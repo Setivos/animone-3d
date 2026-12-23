@@ -4,21 +4,21 @@
  "hauteur": 20,
  "sol": [
   "hhhhh.hhhhhPhhhhhhh.hhhhhhhhhhhhhhhhhhhhhhhh",
-  "hhhh..hhhhhPhhhh......hhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhhhhhhhhPhhh.......hhhhhhhhhhhhhhhhhhhhhh",
-  "hhhhh.hhhhhPhh.h....h.hhhhhhhhhhhhhhhhhhhhhh",
-  "hhh.....hhhPhhh.......hhhhhhhhhhhhhhhhhhhhhh",
-  "hhh...h.hhhPhhhh......hhhhhhhhhhhhhhhhhhhhhh",
+  "hhhh..hhhhhPhhhh.....hhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhPhhh......hhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhh.hhhhhPhh.h....hhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhh.....hhhPhhh......hhhhhhhhhhhhhhhhhhhhhhh",
+  "hhh...h.hhhPhhhh.....hhhhhhhhhhhhhhhhhhhhhhh",
   "hhhh.....hPPhhhh..h..hhhhhhhhhhhhhhhhhhhhhhh",
   "hhh.....hhhPhhhhhh..hhhhhPhhhhPhhhhPhhhhPhhh",
-  "hhhh....hhhPhhhhhhh...hhPPPPPPPPPPPPPPPPPhhh",
+  "hhhh....hhhPhhhhhhh..hhhPPPPPPPPPPPPPPPPPhhh",
   "hhhhhhhhhhhPhhhhhhhhhhhPPPPPPPPPPPPPPPPPPPhh",
   "hhhhPhhhhhhPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
   "hhhhhhhhhhhPhhhhhhhhhhhPPPPPPPPPPPPPPPPPPPPh",
   "hhh.hhhhhhhPhhhhhhhhhhhhPPPPPPPPPPPPPPPPPhPh",
   "h.h...hhhhhPhhhhhhh.hhhhhhhhhhhhhhhhhhhPPPPh",
   "h.....hhhhhPhhhhhh.h.hhhhhhhhhhhhhhhhhhPPPPh",
-  "...PPPPPPhhPhhhhhh....hhhhhhhhhhhhhhhhhPPPPh",
+  "...PPPPPPhhPhhhhhh...hhhhhhhhhhhhhhhhhhPPPPh",
   "h.......hhhPhhhhPh...hhhhPhhhhPhhhhPhhhhhhPh",
   "h.....hhhhhPhhhhhhh.hhhPPPPPPPPPPPPPPPPPPPPh",
   "hhh.hhhhhhhPhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
@@ -26,24 +26,24 @@
  ],
  "hauteurs": [
   "22222222222222222222222222222222222222222222",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
   "21111111111111111111111111111111111111111112",
   "21111111111111111111111111111111111111111111",
   "21111111111111111111111111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
-  "21111111111111111111121111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111112",
   "22222222222222222222222222222222222222222222"
  ],
  "decor": [
@@ -274,16 +274,6 @@
   },
   {
    "type": "cerisier",
-   "x": 21,
-   "y": 1
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 28,
-   "y": 1
-  },
-  {
-   "type": "cerisier",
    "x": 29,
    "y": 1
   },
@@ -328,11 +318,6 @@
    "y": 2
   },
   {
-   "type": "fleurs-roses",
-   "x": 40,
-   "y": 2
-  },
-  {
    "type": "cerisier",
    "x": 43,
    "y": 2
@@ -359,37 +344,12 @@
   },
   {
    "type": "cerisier",
-   "x": 21,
-   "y": 3
-  },
-  {
-   "type": "cerisier",
    "x": 43,
    "y": 3
   },
   {
    "type": "cerisier",
    "x": 0,
-   "y": 4
-  },
-  {
-   "type": "cerisier",
-   "x": 21,
-   "y": 4
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 27,
-   "y": 4
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 32,
-   "y": 4
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 37,
    "y": 4
   },
   {
@@ -415,11 +375,6 @@
   {
    "type": "fleurs-roses",
    "x": 13,
-   "y": 5
-  },
-  {
-   "type": "cerisier",
-   "x": 21,
    "y": 5
   },
   {
@@ -493,11 +448,6 @@
    "y": 7
   },
   {
-   "type": "cerisier",
-   "x": 21,
-   "y": 7
-  },
-  {
    "type": "pot-de-fleurs",
    "x": 24,
    "y": 7
@@ -584,11 +534,6 @@
   },
   {
    "type": "cerisier",
-   "x": 21,
-   "y": 8
-  },
-  {
-   "type": "cerisier",
    "x": 43,
    "y": 8
   },
@@ -654,11 +599,6 @@
   },
   {
    "type": "cerisier",
-   "x": 21,
-   "y": 12
-  },
-  {
-   "type": "cerisier",
    "x": 43,
    "y": 12
   },
@@ -675,11 +615,6 @@
   {
    "type": "lanterne-pierre",
    "x": 19,
-   "y": 13
-  },
-  {
-   "type": "cerisier",
-   "x": 21,
    "y": 13
   },
   {
@@ -733,21 +668,6 @@
    "y": 14
   },
   {
-   "type": "fleurs-roses",
-   "x": 27,
-   "y": 14
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 32,
-   "y": 14
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 37,
-   "y": 14
-  },
-  {
    "type": "kiosque-quartier",
    "x": 40,
    "y": 14
@@ -785,11 +705,6 @@
   {
    "type": "lanterne-pierre",
    "x": 19,
-   "y": 15
-  },
-  {
-   "type": "cerisier",
-   "x": 21,
    "y": 15
   },
   {
@@ -860,11 +775,6 @@
   {
    "type": "cerisier",
    "x": 19,
-   "y": 16
-  },
-  {
-   "type": "cerisier",
-   "x": 21,
    "y": 16
   },
   {
@@ -944,11 +854,6 @@
   },
   {
    "type": "cerisier",
-   "x": 21,
-   "y": 17
-  },
-  {
-   "type": "cerisier",
    "x": 43,
    "y": 17
   },
@@ -990,11 +895,6 @@
   {
    "type": "cerisier",
    "x": 23,
-   "y": 18
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 30,
    "y": 18
   },
   {
