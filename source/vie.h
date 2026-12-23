@@ -138,7 +138,8 @@ static int productionPrete(const Mon *m, const char **obj) {
 #define RANCH_MAX 10
 static const char *RANCH_TROUVAILLES[] = {"baie-douce", "baie-douce", "graine-baie", "bulle", "biscuit-calin", "graine-biscuit", "grande-baie"};
 static int ranchNb(void) { int n = 0; for (int i = 0; i < P.nres; i++) if (P.reserve[i].ranch == RVAL) n++; return n; }
-static int ranchCap(void) { return RVAL == 2 ? enclosMax() : RANCH_MAX; }
+static int fermePlaces(void); static const char *fermeRoleNom(const Mon *m); static void fermeAidesPlacer(void);   /* ferme.h : la cabane des aidants (RVAL = 4) */
+static int ranchCap(void) { return RVAL == 4 ? fermePlaces() : RVAL == 2 ? enclosMax() : RANCH_MAX; }
 static int irand(int a, int b) { return b <= a ? a : a + rand() % (b - a + 1); }
 /* le temps passé depuis la dernière visite : de l'expérience, des trouvailles, la production ; renvoie combien ont grandi */
 static int ranchMaj(void) {
@@ -309,6 +310,7 @@ static int collTirer(int cat, int mi) {
     int r = irand(1, tot); for (int k = 0; k < n; k++) { r -= poids[k]; if (r <= 0) return cand[k]; }
     return cand[n - 1];
 }
+static void fermeGraineTrouver(void);    /* ferme.h : parfois, une graine rare */
 static void briRamasser(int k) {
     int mi = milieuIci(); if (mi < 0 || k < 0 || k >= NBRI) return;
     int i = collTirer(BRI[k].cat, mi);
@@ -320,7 +322,7 @@ static void briRamasser(int k) {
     int ec = compIdx("exploration"); compGagner("exploration", ec >= 0 ? COMP[ec].gain + (nouveau ? COMP[ec].nouveau : 0) : 0);
     int f = premierDebout(); if (f >= 0) amiGain(&P.equipe[f], 1);
     static const char *ETOILES[6] = {"", "commun", "peu commun", "rare", "très rare", "légendaire"};
-    char b[220]; snprintf(b, sizeof b, "Tu as trouvé : %s ! (%s)", objetNom(CITEM[i].id), ETOILES[CITEM[i].rarete]); dire(b);
+    char b[220]; snprintf(b, sizeof b, "Tu as trouvé : %s ! (%s)", objetNom(CITEM[i].id), ETOILES[CITEM[i].rarete]); dire(b); fermeGraineTrouver();
     if (nouveau) { int tot, vus = collCatCompte(CITEM[i].cat, &tot);
         snprintf(b, sizeof b, "Nouveau dans ta collection « %s » : %d sur %d.", CCAT[CITEM[i].cat].nom, vus, tot); dire(b); }
 }
@@ -366,6 +368,7 @@ static void filonMiner(Habitant *h) {
 
 /* ---------------------------------------------------------------- les boutiques : des objets en plus selon les badges */
 static void boutiqueEnPlus(Habitant *h) {
+    if (!strcmp(h->role, "fermiere")) return;          /* Léonie ne vend que ce qui sert à la ferme */
     cJSON *j = lireJSON("boutiques.json"), *pb; int nb = nbBadges();
     cJSON_ArrayForEach(pb, cJSON_GetObjectItem(j, "parBadges")) if (nb >= (int)jnum(pb, "badges", 99)) {
         char l[400]; snprintf(l, sizeof l, "%s", jstr(pb, "objets", ""));
@@ -495,10 +498,12 @@ static void fermiereParler(void) {
     if (M.nlignes) M.apresLignes = ranchOuvrir; else ranchOuvrir();
 }
 /* parler à un habitant qui a un rôle (histoire.h) ; 0 : rien de spécial */
+static void fermeMarchande(Habitant *h);
 static int vieParler(Habitant *h) {
     V.hab = h;
     if (!strcmp(h->role, "ranch")) { fermiereParler(); return 1; }
     if (!strcmp(h->role, "pension")) { pensionParler(); return 1; }
+    if (!strcmp(h->role, "fermiere")) { fermeMarchande(h); return 1; }      /* Léonie, à la ferme (ferme.h) */
     if (!strcmp(h->role, "tour")) { tourVeilleur(h); return 1; }      /* la veilleuse de la Tour des défis (tour.h) */
     return 0;
 }
@@ -803,7 +808,7 @@ static int vieMajPage(int retour) {
         return 1; }
     case PG_RANCH: {
         int n = ranchListe(V.col, l);
-        if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); if (RVAL == 2) { RVAL = 1; enclosPlacer(); } sauvegarder(); return 1; }
+        if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); if (RVAL == 4) { RVAL = 1; fermeAidesPlacer(); } if (RVAL == 2) { RVAL = 1; enclosPlacer(); } sauvegarder(); return 1; }
         if (IN.gauche || IN.droite) { V.col ^= 1; MN.sel = 0; MN.premier = 0; return 1; }
         float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart();
         if (IN.tap) for (int c = 0; c < 2; c++) { int lc[MAX_RESERVE]; int nc = ranchListe(c, lc); (void)lc;
@@ -813,10 +818,10 @@ static int vieMajPage(int retour) {
         n = ranchListe(V.col, l);
         if (!IN.a || MN.sel >= n) return 1;
         Mon *m = &P.reserve[l[MN.sel]];
-        if (!m->ranch && ranchNb() >= ranchCap()) { snprintf(MN.msg, sizeof MN.msg, RVAL == 2 ? "L'enclos est plein : %d Animones au maximum." : "Le ranch est plein : %d Animones au maximum.", ranchCap()); MN.msgT = 2; return 1; }
+        if (!m->ranch && ranchNb() >= ranchCap()) { snprintf(MN.msg, sizeof MN.msg, RVAL == 4 ? "La cabane est pleine : %d aidants au maximum." : RVAL == 2 ? "L'enclos est plein : %d Animones au maximum." : "Le ranch est plein : %d Animones au maximum.", ranchCap()); MN.msgT = 2; return 1; }
         m->ranch = m->ranch ? 0 : RVAL; if (P.ranchT <= 0) P.ranchT = (double)time(NULL);
-        if (m->ranch) compter(RVAL == 1 ? "ranch-placer" : "enclos-placer", 1);
-        snprintf(MN.msg, sizeof MN.msg, m->ranch ? (RVAL == 2 ? "%s part dans ton enclos !" : "%s part vivre au ranch !") : "%s revient dans la réserve.", m->surnom); MN.msgT = 2;
+        if (m->ranch) compter(RVAL == 4 ? "aidant-placer" : RVAL == 1 ? "ranch-placer" : "enclos-placer", 1);
+        snprintf(MN.msg, sizeof MN.msg, m->ranch ? (RVAL == 4 ? "%s va aider à la ferme !" : RVAL == 2 ? "%s part dans ton enclos !" : "%s part vivre au ranch !") : "%s revient dans la réserve.", m->surnom); MN.msgT = 2;
         if (MN.sel >= ranchListe(V.col, l) && MN.sel > 0) MN.sel--;
         return 1; }
     case PG_ATELIER:
@@ -919,22 +924,23 @@ static int vieDessinerPage(void) {
         cadre("Réserve");
         snprintf(b, sizeof b, "%d Animone%s", P.nres, P.nres > 1 ? "s" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < P.nres; k++) { int i = MN.premier + k; Mon *m = &P.reserve[i];
-            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : m->ranch == 3 ? "en expédition  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
+            snprintf(b, sizeof b, "%sNv %d", m->ranch == 1 ? "au ranch  -  " : m->ranch == 2 ? "dans l'enclos  -  " : m->ranch == 3 ? "en expédition  -  " : m->ranch == 4 ? "à la ferme  -  " : "", m->niv); ligneMon(lx, ly + k * (lh + 6 * ECH), lw, lh, i == MN.sel, m, b); }
         if (!P.nres) texteBloc("La réserve est vide. Quand l'équipe est pleine (6 Animones), ceux que tu attrapes arrivent ici.", lx, ly + 20 * ECH, lw, 21 * ECH, C4(0x6c7f5f, 1));
         else if (MN.sel < P.nres) ficheDessiner(&P.reserve[MN.sel], dx, ly, dw);
         aide(P.n > 1 ? (P.n < 6 ? "A : prendre dans l'équipe    Y : déposer un Animone de l'équipe    B : retour" : "A : échanger avec l'équipe    Y : déposer un Animone de l'équipe    B : retour")
                      : "A : prendre dans l'équipe    B : retour");
         return 1; }
     case PG_RANCH: {
-        cadre(RVAL == 2 ? "Mon enclos" : "Le ranch");
+        cadre(RVAL == 4 ? "La cabane des aidants" : RVAL == 2 ? "Mon enclos" : "Le ranch");
         for (int c = 0; c < 2; c++) {
             int n = ranchListe(c, l); float x = c ? dx : lx, w = c ? lw * .92f : lw; int prem = c == V.col ? MN.premier : 0;
-            if (c == 0) snprintf(b, sizeof b, RVAL == 2 ? "Dans l'enclos (%d / %d)" : "Au ranch (%d / %d)", n, ranchCap()); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
+            if (c == 0) snprintf(b, sizeof b, RVAL == 4 ? "À la ferme (%d / %d)" : RVAL == 2 ? "Dans l'enclos (%d / %d)" : "Au ranch (%d / %d)", n, ranchCap()); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
             texte(b, x, 102 * ECH, 21 * ECH, C4(V.col == c ? 0x5a3a1c : 0x8a7a6a, 1));
             if (!n) texte(c == 0 ? "Personne pour l'instant." : "La réserve est vide.", x + 10 * ECH, ly + 14 * ECH, 20 * ECH, C4(0x6c7f5f, 1));
             for (int k = 0; k < LIGNES_VUES && prem + k < n; k++) {
                 Mon *m = &P.reserve[l[prem + k]]; const char *ob; int q = productionPrete(m, &ob);
                 if (ob && q > 0) snprintf(b, sizeof b, "%d %s  -  Nv %d", q, objetNom(ob), m->niv); else if (ob) snprintf(b, sizeof b, "%s  -  Nv %d", objetNom(ob), m->niv); else snprintf(b, sizeof b, "Nv %d", m->niv);
+                if (RVAL == 4) snprintf(b, sizeof b, "%s", fermeRoleNom(m));
                 ligneMon(x, ly + k * (lh + 6 * ECH), w, lh, c == V.col && prem + k == MN.sel, m, b);
                 if (ob) iconeObjet(ob, x + lh + 4 * ECH, ly + k * (lh + 6 * ECH) + lh - 18 * ECH, 36 * ECH, q > 0 ? 1 : .5f);
             }

@@ -372,6 +372,20 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71e` (et `69e` : la maison de Zoé).
 
+### La ferme (steve, 2026-12-23 : idées 1 à 5)
+
+**La ferme du Trèfle** (`contenu/cartes/ferme.json`), au bout du nouveau chemin du Ranch des Prés, marche aussi sans NAS :
+- **Potager** devant la maison : A pour labourer, semer, arroser (trois étapes), récolter ; 6 parcelles au départ, jusqu'à 30 (tableau de la ferme). Chaque
+  plante a ses saisons et son modèle (`culture-<plante>`) ; une chenille ralentit une plante (A la chasse, l'épouvantail l'éloigne).
+- **Animones aidants** (la cabane) : 6 places. Onde et Givre arrosent, Feuille fait pousser plus vite, Flamme et Lumière réchauffent les serres (on plante hors saison), Brise,
+  Ombre et Étincelle chassent les nuisibles, Caillou et Métal labourent, Douceur récolte dans le panier. Ils travaillent aussi pendant l'absence du joueur.
+- **Verger** (pommier, cerisier, citronnier, noisetier), **ruches** (plus vite près des fleurs) et **petit élevage** (poules, moutons, vaches, chèvres : foin à la mangeoire, câlins).
+- **Récoltes géantes et dorées**, et trois **graines rares** (fruit étoile, fruit de lune, fleur arc-en-ciel) trouvées après un combat ou en ramassant un objet brillant.
+- **Concours** toutes les semaines au stand de Léonie : le plus beau légume et le plus beau jardin, notés par trois habitants. Léonie achète aussi les récoltes.
+
+Tout se règle dans l'atelier → **Ferme** (`contenu/ferme3d.json` ; les prix sont ceux d'`objets.json`, sur la même page), puis « Publier ». Les modèles : `python3 tools/ferme3d.py [<noms>]`
+(`--neuf` remet aussi les réglages et la carte de départ). Étape 99 du scénario (captures 101a à 101q).
+
 ### Agrandir et aménager sa maison (idées 11 à 15 choisies par steve, 2026-12-23 ; style cosy et chibi)
 
 `source/maison_plus.h`, réglages `contenu/maison3d.json` (atelier → **Maison des joueurs**), page « Ma maison » du jeu (L / R, ou balayer) :
@@ -382,7 +396,7 @@ captures `71a` à `71e` (et `69e` : la maison de Zoé).
   à la boutique de meubles, posées partout sur son terrain (60 au plus). **ZL** (ou « Tourner ») tourne un meuble d'un quart de tour, dedans comme dehors.
 - **Ensembles** : cottage, forêt, mer, hiver (lit, table, chaise, armoire, lampe, tapis). Les six dans la même pièce : un bonus (expérience, capture, pièces, défense).
 - **Note de déco** : Pomponette, la décoratrice, compte les points et donne une récompense à chacun des 6 paliers.
-- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin et véranda). Le NAS garde tout dans `donnees/visites.json`
+- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin, véranda et **ferme**). Sa ferme se visite par le panneau de son terrain : ses parcelles, ses animaux à caresser, son verger ; on n'y prend rien. Le NAS garde tout dans `donnees/visites.json`
   (`/api/jeu/quartier_livre`, `quartier_mot`, `quartier_arroser`) ; le propriétaire l'apprend en rentrant.
 - Les cuisinières, établis et machines à coudre sont **droits**, dos au mur, et redessinés. Modèles : `python3 tools/meubles3d.py`, `python3 tools/meubles_maison.py`.
 Scénario : étape 100 (captures 100a à 100r), `enligne` (Sam écrit et arrose chez Zoé), `tactile` (98za, 98zb).

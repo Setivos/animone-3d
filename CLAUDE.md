@@ -261,7 +261,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   travaux (`P.travaux`, drapeaux `maison-<id>`, portes ajoutées par `maison3dCarte` dans `carteCharger`), ensembles (`MAISON_BONUS[EP_…]` dans `platBonus`), note et paliers (drapeaux `deco:<id>`), visites (`_visites_api` de
   serveur3d.py, `donnees/visites.json`), page `PG_MAISON`. Une pièce de plus = une carte `ma-maison-…` + un agrandissement + `MULTI_CARTES_JAMAIS`. `Meuble.r` = le tour choisi (`meubleTour`) ; champs de meubles3d.json : `plat` (on marche dessus),
   `relier` (clôture, haie), `jardin` (rangé d'abord dehors). Un style de meuble de plus : `STYLES_MEUBLE` / `TEINTES` (maison.h), `MEUB_STYLES` (serveur3d.py), `MB_TEINTES` (meubles3d.js), `STYLES_MEUBLES` (maison.js).
-  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
+  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Ferme d'un voisin : `fermeVisiter` (panneau de son terrain), `fermeVisite()` / `fermeVue()` (village.h ; dessiner ou regarder la ferme passe par `fermeVue()`, jamais `P.ferme`), `_ferme_vue` de serveur3d.py. Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
 - Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
   `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
@@ -362,6 +362,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   `plan:<id>` pour l'établi et la couture, `recette:<id>` pour la cuisine), `planDonner(id)` pour en donner une, marmite `MX` (ligne `MEL`), carnet `V.carnet` (`MN_RECETTES`). `source/recolte.h` (`RCO`) : points tirés du nom de la carte
   (jamais du jour ni de la place du héros : leur case est leur nom dans `P.recolte`), dort pendant les tests sauf `RCO.force` ; habitant `"recolte": "<sorte>"` = `HB_RECOLTE`. `source/commandes.h` : `HB_COMMANDES`, page `PG_COMMANDES`, `P.cmd`,
   sauvegarde du craft. Étape 98 (captures 99o, 99p), au doigt 98w à 98y.
+- La ferme (steve, 2026-12-23, idées 1 à 5 ; style cosy et chibi) : `source/ferme_donnees.h` (avant village.h : `FE` = `contenu/ferme3d.json`, rôles des aidants `RA_*`, `labourer`, `arrosoirNiveau`) et `source/ferme.h`
+  (après apercu3d.h : aidants, verger, ruches, animaux, concours, page `PG_FERME` et ses modes `FP_*`) ; les parcelles restent dans village.h (`P.jardin` : `q` 2 dorée / 3 géante, `nuis` ; `P.laboure`). Carte « ferme » (objets
+  `"ferme": "<rôle>"`, `HB_FERME`), reliée au ranch en jeu par `fermeAcces`. Le temps d'absence : `fermeAbsence` (`P.ferme.vu`). Modèles, objets, carte : `tools/ferme3d.py` (`jardin.json` reste la copie d'Animone 2D :
+  une plante propre à la 3D, ou changée, va dans `plantes` de ferme3d.json). Atelier : `serveur/atelier3d/ferme.js` (`CHAMPS_FERME` : un nouveau réglage s'y décrit). Une Release ajoute ses objets, ses cartes (liste.json) et ses zones aux
+  fichiers gardés sur le NAS (`FUSION_LISTES`). Étape 99 (captures 101a à 101q), au doigt 98z.
 - Duel enrichi (steve, 2026-12-23, idées 7 à 15 ; style cosy et chibi) : réglages `contenu/duel3d.json` (`D3`, `duel3dCharger`), atelier → « Cartes 3D, club et classé » (`page('duel3d')` de fiches_duel.js : un nouveau
   réglage s'y décrit ; `_duel3d_verifier` de fiches.py). `source/duel3d.h` (scènes 3D `DS`, variantes et cadres, boosters gardés `P.boosters`, défis `defiEvent`), `source/duel_plus.h` (réserve de boosters, decks conseillés et de départ,
   choix d'une carte), `source/duel_club.h` (classé et coupe `CL`, bourse `BO`, club). `DU.special` : 1 club, 2 classé, 3 coupe ; `dIAType` = le type d'un deck tiré. Hasard : `varAlea`, jamais `rand()`. Édition « cocon » (`"seul3d"`) :

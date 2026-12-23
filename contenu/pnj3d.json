@@ -17,7 +17,8 @@
   "place-des-jeux:6": "yeux:petillants,cheveux:vagues:b89ae0,haut:robe-volants:ff8fb8,bas:collants:fff3dc,chaussures:babies:ff8fb8,accessoire:casque-cou:ffd45e",
   "place-des-jeux:7": "yeux:petillants,cheveux:bataille:6b3b1f,haut:sweat-fete:8fc8f0,bas:jean:3d4f7a,chaussures:skate:f47a62,chapeau:couronne-fete:f47a62",
   "place-des-jeux:8": "yeux:grands-cils,cheveux:carre:c96a4a,haut:teddy:b49bff,bas:jupe-plissee:5a4a80,chaussures:montantes:ffffff",
-  "place-des-jeux:9": "yeux:ronds,cheveux:boucles:3a2a20,haut:gilet-capuche:8fd0a8,bas:bermuda-cargo:8a6a44,chaussures:baskets:5ab0d8"
+  "place-des-jeux:9": "yeux:ronds,cheveux:boucles:3a2a20,haut:gilet-capuche:8fd0a8,bas:bermuda-cargo:8a6a44,chaussures:baskets:5ab0d8",
+  "ferme:10": "peau::ffdcc4,cheveux:couettes:c9713a,haut:chemise-carreaux:e0705a,bas:jean:5a7ab0,chaussures:bottes-pluie:f2c14e,chapeau:paille:,accessoire:panier-fleuri:"
  },
  "noms": {}
 }

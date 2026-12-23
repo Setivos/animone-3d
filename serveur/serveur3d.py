@@ -280,7 +280,8 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/duel.json': ('extensions', 'id'), 'contenu/duel3d.json': (None, None),
                  'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
-                 'contenu/cartes/boutique.json': ('habitants', 'nom')}
+                 'contenu/cartes/boutique.json': ('habitants', 'nom'),
+                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
 
 
 def piece_empreinte(formes):
@@ -2414,6 +2415,16 @@ def contenu_verifier():
         for o in _liste_objets(r.get('ingredients')) + _liste_objets(r.get('donne')):
             if o not in objets:
                 souci(1, "Recette %s : « %s » n'est pas un objet." % (r.get('id'), o), 'competences')
+    F = _lj('ferme3d.json', {}) or {}          # la ferme (source/ferme.h)
+    fo = [(p, k, 'plante') for p in F.get('plantes') or [] for k in ('graine', 'recolte', 'aussi')] + [(p, k, 'arbre') for p in (F.get('verger') or {}).get('arbres') or [] for k in ('plant', 'fruit')] + \
+         [(p, 'donne', 'animal') for p in (F.get('elevage') or {}).get('animaux') or []] + [(p, 'graine', 'graine rare') for p in F.get('grainesRares') or []] + \
+         [(F.get('ruches') or {}, 'objet', 'ruche'), (F.get('elevage') or {}, 'nourriture', 'mangeoire')] + [(p, 'objet', 'prix du concours') for p in (F.get('concours') or {}).get('prix') or []]
+    for p, k, quoi in fo:
+        if isinstance(p, dict) and p.get(k) and p[k] not in objets:
+            souci(1, "Ferme, %s %s : « %s » n'est pas un objet." % (quoi, p.get('nom', p.get('id', '')), p[k]), 'ferme')
+    for r in (F.get('aides') or {}).get('roles') or []:
+        if isinstance(r, dict) and r.get('type') not in types:
+            souci(1, "Ferme, aidants : le type « %s » n'existe pas." % r.get('type'), 'ferme')
     for p in (_lj('jardin.json', {}) or {}).get('plantes', []):
         for k in ('graine', 'recolte'):
             if p.get(k) and p[k] not in objets:
@@ -2992,7 +3003,8 @@ def quartier_ecrire(q):
 # Les visites (idée 15 de steve, 2026-12-23 ; source/maison_plus.h) : donnees/visites.json garde le livre d'or de chacun (les mots choisis dans
 # « visites » de maison3d.json) et les plantes arrosées par les voisins, en attendant que le jeu du propriétaire les prenne : une plante
 # arrosée sort de l'attente dès que sa partie la dit arrosée, ou qu'elle a changé (récoltée, poussée).
-JARDINS_VISIBLES = ('village-joueurs:', 'ma-maison-veranda:')
+JARDINS_VISIBLES = ('village-joueurs:', 'ma-maison-veranda:', 'ferme:')
+JARDIN_MAX = 96          # comme JARDIN_MAX de source/jeu.h
 LIVRE_MAX = 40
 
 
@@ -3067,7 +3079,7 @@ def _visites_api(quoi, d, pid, p):
         if not j:
             raise JeuErreur("Il n'y a plus de plante ici.")
         attente = visites_attente(v, qui, s); cle = _plante_cle(j)
-        if j.get('arrose') or cle[2] >= 3 or cle in {_plante_cle(a) for a in attente}:
+        if j.get('arrose') or j.get('nuis') or cle[2] >= 3 or cle in {_plante_cle(a) for a in attente}:
             raise JeuErreur("Cette plante n'a pas soif.")
         v['arroses'][qui] = attente + [{'ou': cle[0], 'plante': cle[1], 'etape': cle[2], 't': maintenant, 'de': p.get('nom', '?')}]
         visites_ecrire(v)
@@ -3080,6 +3092,18 @@ def _tour(m):
     """Un meuble tourné (r : 1 à 4, 0 = tourné tout seul)."""
     r = int(_nombre(m.get('r'), 0, 4))
     return {'r': r} if r else {}
+
+
+def _ferme_vue(s, jardin):
+    """La ferme d'un joueur, comme un visiteur la voit (fermeLire, source/ferme.h) ; None tant que rien n'y a poussé ni été installé."""
+    f = s.get('ferme') if isinstance(s.get('ferme'), dict) else {}
+    liste = lambda k, n: [x for x in f.get(k) or [] if isinstance(x, dict)][:n]
+    r = {'champs': int(_nombre(f.get('champs'), 0, 60)), 'epouvantail': 1 if f.get('epouvantail') else 0, 'foin': _nombre(f.get('foin'), 0, 100),
+         'ruches': [{'id': int(_nombre(x.get('id'), 0, 99999)), 'acc': _nombre(x.get('acc'), 0, 99)} for x in liste('ruches', 6)],
+         'arbres': [{'id': int(_nombre(x.get('id'), 0, 99999)), 'arbre': str(x.get('arbre', ''))[:23],
+                     'plante': _nombre(x.get('plante'), 0, 1e11), 'cueilli': _nombre(x.get('cueilli'), 0, 1e11)} for x in liste('arbres', 16)],
+         'animaux': [{'sorte': str(x.get('sorte', ''))[:23], 'nom': str(x.get('nom', ''))[:23], 'acc': _nombre(x.get('acc'), 0, 3)} for x in liste('animaux', 12)]}
+    return r if any(r.values()) or any(j['ou'].startswith('ferme:') for j in jardin) else None
 
 
 def _quartier_vue(pid):
@@ -3097,8 +3121,8 @@ def _quartier_vue(pid):
         s = o.get('partie') or {}
         attente = {(a['ou'], a['plante'], a['etape']) for a in visites_attente(vis, qui, s)}
         jardin = [{'ou': str(j.get('ou', ''))[:48], 'plante': str(j.get('plante', ''))[:24], 'etape': int(_nombre(j.get('etape'), 0, 3)),
-                   'arrose': 1 if j.get('arrose') or _plante_cle(j) in attente else 0}
-                  for j in (s.get('jardin') or []) if isinstance(j, dict) and str(j.get('ou', '')).startswith(JARDINS_VISIBLES)][:48]
+                   'arrose': 1 if j.get('arrose') or j.get('nuis') or _plante_cle(j) in attente else 0}
+                  for j in (s.get('jardin') or []) if isinstance(j, dict) and str(j.get('ou', '')).startswith(JARDINS_VISIBLES)][:JARDIN_MAX]
         enclos = [{'animone': str(m.get('animone', ''))[:31], 'brillant': 1 if m.get('brillant') else 0}
                   for m in (s.get('reserve') or []) if isinstance(m, dict) and m.get('ranch') == 2][:6]
         meubles = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95)),
@@ -3110,6 +3134,9 @@ def _quartier_vue(pid):
                   for m in (s.get('dehors') or []) if isinstance(m, dict) and m.get('id')][:80]
         e = {'n': t, 'id': qui, 'nom': o.get('nom', '?'), 'champs': int(_nombre(s.get('champs'), 0, 20)), 'jardin': jardin, 'enclos': enclos,
              'maison': maison, 'facade': int(_nombre(s.get('facade'), 0, 99)), 'dehors': dehors}
+        f = _ferme_vue(s, jardin)
+        if f:
+            e['ferme'] = f
         if qui == pid:
             e['moi'] = 1; e['lettres'] = len(o.get('boite') or [])
             a_moi = {'arroses': visites_attente(vis, pid, s), 'mots': int((vis['livres'].get(pid) or {}).get('nouveaux') or 0)}
@@ -3654,8 +3681,8 @@ MULTI_DEFAUT = {'rejoindre': True, 'rj_visitee': True, 'rj_prix': 0, 'rj_interdi
                 'arrivees': True, 'arr_son': True, 'arr_delai': 30,
                 'duo': True, 'duo_distance': 8,
                 'renfort': True, 'rf_jour': 1, 'rf_tours': 3, 'rf_ecart': 2, 'rf_difficile': 3, 'rf_cadeau': 50, 'rf_refus': []}
-MULTI_CARTES_JAMAIS = ('ma-maison', 'ma-maison-etage', 'ma-maison-sous-sol', 'ma-maison-chambre', 'ma-maison-veranda', 'ma-maison-etage-2',
-                       'ma-maison-grenier', 'ma-maison-cave')   # la maison de chacun est à lui
+MULTI_CARTES_JAMAIS = ('ferme', 'ma-maison', 'ma-maison-etage', 'ma-maison-sous-sol', 'ma-maison-chambre', 'ma-maison-veranda', 'ma-maison-etage-2',
+                       'ma-maison-grenier', 'ma-maison-cave')   # la maison et la ferme de chacun sont à lui
 
 
 def _multi_fichier(nom):

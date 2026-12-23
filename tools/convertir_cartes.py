@@ -334,5 +334,9 @@ print(len(liste), 'cartes dans cartes/liste.json')
 mo = json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))
 ids = {c['id'] for c in liste}
 mo['zones'] = [z for z in mo.get('zones', []) if z.get('carte') in ids]
+# les zones qui n'existent qu'en 3D (la ferme : tools/ferme3d.py) restent, après la même voisine
+zones2d = {z['carte'] for z in json.load(open(os.path.join(src, 'monde.json'), encoding='utf-8'))['zones']}; ici = json.load(open(os.path.join(RACINE, 'contenu', 'monde.json'), encoding='utf-8')).get('zones', [])
+for i, z in enumerate(ici):
+    if z['carte'] in ids and z['carte'] not in zones2d: mo['zones'].insert(next((k + 1 for k, y in enumerate(mo['zones']) if i and y['carte'] == ici[i - 1]['carte']), len(mo['zones'])), z)
 open(os.path.join(RACINE, 'contenu', 'monde.json'), 'w', encoding='utf-8').write(json.dumps(mo, ensure_ascii=False, indent=1))
 print(len(mo['zones']), 'zones dans monde.json')
