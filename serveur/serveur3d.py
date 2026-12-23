@@ -274,7 +274,9 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None),
                  'contenu/saisons3d.json': ('saisons', 'id'),
-                 'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None)}
+                 'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
+                 'contenu/ferme3d.json': (None, None), 'contenu/objets.json': ('objets', 'id'), 'contenu/monde.json': ('zones', 'carte'),
+                 'contenu/cartes/liste.json': ('', 'id')}          # '' : le fichier entier est la liste
 
 
 def piece_empreinte(formes):
@@ -338,6 +340,11 @@ def redessiner_modeles(ici, neuf, liste, cle):
 def fusionner_json(ici, neuf, liste, cle):
     """Ajoute à ici ce que neuf a en plus : les éléments de la liste (par leur clé), les clés manquantes (sur deux niveaux)."""
     ajouts = 0
+    if liste == '':          # le fichier entier est une liste
+        if not isinstance(ici, list) or not isinstance(neuf, list):
+            return 0
+        d = {'l': ici}
+        return fusionner_json(d, {'l': neuf}, 'l', cle)
     if not isinstance(ici, dict) or not isinstance(neuf, dict):
         return 0
     for k, v in neuf.items():
@@ -379,7 +386,7 @@ def fusionner_gardes(gardes=None):
             except (KeyError, ValueError, MajErreur):
                 continue
             ici = l['donnees']
-            n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste else 0       # (avant les nouvelles clés)
+            n = redessiner_pieces(ici, neuf) if liste == 'pieces' else redessiner_modeles(ici, neuf, liste, cle) if liste and liste not in ("objets", "zones") else 0       # (avant les nouvelles clés)
             n += fusionner_json(ici, neuf, liste, cle)
             if n:
                 atelier_ecrire(rel[len('contenu/'):], ici, l['version'], '+ %d nouveautés de la Release' % n)
@@ -2397,6 +2404,16 @@ def contenu_verifier():
         for o in _liste_objets(r.get('ingredients')) + _liste_objets(r.get('donne')):
             if o not in objets:
                 souci(1, "Recette %s : « %s » n'est pas un objet." % (r.get('id'), o), 'competences')
+    F = _lj('ferme3d.json', {}) or {}          # la ferme (source/ferme.h)
+    fo = [(p, k, 'plante') for p in F.get('plantes') or [] for k in ('graine', 'recolte', 'aussi')] + [(p, k, 'arbre') for p in (F.get('verger') or {}).get('arbres') or [] for k in ('plant', 'fruit')] + \
+         [(p, 'donne', 'animal') for p in (F.get('elevage') or {}).get('animaux') or []] + [(p, 'graine', 'graine rare') for p in F.get('grainesRares') or []] + \
+         [(F.get('ruches') or {}, 'objet', 'ruche'), (F.get('elevage') or {}, 'nourriture', 'mangeoire')] + [(p, 'objet', 'prix du concours') for p in (F.get('concours') or {}).get('prix') or []]
+    for p, k, quoi in fo:
+        if isinstance(p, dict) and p.get(k) and p[k] not in objets:
+            souci(1, "Ferme, %s %s : « %s » n'est pas un objet." % (quoi, p.get('nom', p.get('id', '')), p[k]), 'ferme')
+    for r in (F.get('aides') or {}).get('roles') or []:
+        if isinstance(r, dict) and r.get('type') not in types:
+            souci(1, "Ferme, aidants : le type « %s » n'existe pas." % r.get('type'), 'ferme')
     for p in (_lj('jardin.json', {}) or {}).get('plantes', []):
         for k in ('graine', 'recolte'):
             if p.get(k) and p[k] not in objets:

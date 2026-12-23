@@ -34,6 +34,7 @@ const OU_QUOI = [
   ['Changer la forme 3D d\'un Animone, d\'un meuble, d\'un décor, du héros', 'modeles', 'Page d\'admin → Modèles 3D (aperçu en direct, peinture, Blender).'],
   ['Dessiner une carte : sol, hauteurs, décors, habitants, passages, rencontres', 'cartes', 'Monde et aventure → Cartes (vue 3D ou de dessus).'],
   ['Habiller les intérieurs : papier peint, lambris, sols, tapis, fenêtres, cadres aux murs', 'interieurs', 'Monde et aventure → Intérieurs. Les images : page d\'admin → Textures.'],
+  ['La ferme : cultures, temps de pousse, prix, aidants, verger, ruches, animaux, concours', 'ferme', 'Vie au village → 🥕 Ferme.'],
   ['Choisir l\'enseigne d\'une boutique, d\'une maison', 'cartes', 'Outil Choisir, clic sur le bâtiment → Enseigne. Leurs modèles : Modèles 3D → Décors → « enseigne-… ».'],
   ['Une porte qui s\'ouvre, une horloge qui tourne, une cheminée qui fume', 'modeles', 'Meubles ou Décors → choisir une forme → Mouvement ; « Voir bouger » pour essayer.'],
   ['L\'apparence des habitants et des dresseurs', 'habitants', 'Monde et aventure → Habitants.'],

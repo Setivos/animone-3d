@@ -8,7 +8,8 @@
   "sentier-des-ronces:9": "peau::ffdcc4,cheveux:courts:e2e2e6,haut:veste:e5544b,bas:pantalon:d9566b,chaussures:chaussures:,chapeau:bonnet:3fbf9f",
   "tunnel-de-minebrune:9": "peau::f6c9a4,cheveux:courts:5fa8d9,haut:cape:ff8fb8,bas:pantalon:3fa37a,chaussures:bottes:,chapeau:magicien:f4f1ee",
   "citadelle-de-brume:6": "peau::e0a87a,cheveux:petard:7fd6b0,haut:cape:ff8fb8,bas:pantalon:3fa37a,chaussures:bottes:,chapeau:couronne:6f8fe8",
-  "temple-du-ciel:3": "peau::e0a87a,cheveux:couettes:5fa8d9,haut:cape:3b4b6b,bas:pantalon:c9a24a,chaussures:bottes:,chapeau:magicien:6f8fe8"
+  "temple-du-ciel:3": "peau::e0a87a,cheveux:couettes:5fa8d9,haut:cape:3b4b6b,bas:pantalon:c9a24a,chaussures:bottes:,chapeau:magicien:6f8fe8",
+  "ferme:10": "peau::ffdcc4,cheveux:couettes:c9713a,haut:chemise-carreaux:e0705a,bas:jean:5a7ab0,chaussures:bottes-pluie:f2c14e,chapeau:paille:,accessoire:panier-fleuri:"
  },
  "noms": {}
 }

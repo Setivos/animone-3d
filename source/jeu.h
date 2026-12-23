@@ -27,6 +27,7 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 #define MAX_DRAP 5000                       /* comme Animone 2D : une partie avancée en a des centaines (et les sauvegardes converties de la 2D) */
 #define DRAP_LONG 64
 #define MAX_SAC 400
+#define JARDIN_MAX 96                      /* les parcelles où quelque chose pousse, ou labourées */
 #define MAX_RESERVE 600
 #define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
@@ -65,7 +66,13 @@ typedef struct {
     char collecPris[48][40]; int ncollecPris, collecJour;  /* les points brillants ramassés aujourd'hui */
     /* le Village des Joueurs et le jardin (village.h) */
     int terrain, champs;                                   /* mon terrain (1 à 15, 0 : aucun) ; mes parcelles achetées */
-    struct { char ou[48], plante[24]; int etape, arrose; double t; } jardin[40]; int njardin;   /* ce qui pousse : « <carte>:<id> » */
+    struct { char ou[48], plante[24]; int etape, arrose; double t; int q, nuis; }   /* q : 1 normale, 2 dorée, 3 géante (0 : pas encore mûre) ; nuis : une chenille gourmande */
+        jardin[JARDIN_MAX]; int njardin;   /* ce qui pousse : « <carte>:<id> » */
+    char laboure[JARDIN_MAX][48]; int nlaboure;             /* les parcelles labourées, prêtes à semer (ferme_donnees.h) */
+    /* la ferme (ferme.h) : parcelles achetées, épouvantail, ruches, arbres du verger, animaux, foin de la mangeoire, derniers concours */
+    struct { int champs, epouvantail, maison; double vu; float foin; int concLeg, concJar, nruche, narbre, nbete;
+        struct { int id; float acc; } ruche[6]; struct { int id; char arbre[24]; double plante, cueilli; } arbre[16];
+        struct { char sorte[24], nom[24]; float acc; int calin; } bete[12]; } ferme;
     /* la maison (maison.h) : les meubles posés, le sol et les murs choisis */
     Meuble meubles[MAX_MEUBLES]; int nmeubles;
     char maisonSol[32], maisonMur[32];

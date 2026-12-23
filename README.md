@@ -371,6 +371,20 @@ Comme Animone 2D (`source/maison.h`) : chez soi, **Menu → Décorer** (onglets 
 Sauvegarde : `meubles` (`id`, `x`, `y`, `c` = l'étage), `maisonSol`, `maisonMur`, comme Animone 2D. Scénario : étape 63,
 captures `71a` à `71e` (et `69e` : la maison de Zoé).
 
+### La ferme (steve, 2026-12-23 : idées 1 à 5)
+
+**La ferme du Trèfle** (`contenu/cartes/ferme.json`), au bout du nouveau chemin du Ranch des Prés, marche aussi sans NAS :
+- **Potager** devant la maison : A pour labourer, semer, arroser (trois étapes), récolter ; 6 parcelles au départ, jusqu'à 30 (tableau de la ferme). Chaque
+  plante a ses saisons et son modèle (`culture-<plante>`) ; une chenille ralentit une plante (A la chasse, l'épouvantail l'éloigne).
+- **Animones aidants** (la cabane) : 6 places. Onde et Givre arrosent, Feuille fait pousser plus vite, Flamme et Lumière réchauffent les serres (on plante hors saison), Brise,
+  Ombre et Étincelle chassent les nuisibles, Caillou et Métal labourent, Douceur récolte dans le panier. Ils travaillent aussi pendant l'absence du joueur.
+- **Verger** (pommier, cerisier, citronnier, noisetier), **ruches** (plus vite près des fleurs) et **petit élevage** (poules, moutons, vaches, chèvres : foin à la mangeoire, câlins).
+- **Récoltes géantes et dorées**, et trois **graines rares** (fruit étoile, fruit de lune, fleur arc-en-ciel) trouvées après un combat ou en ramassant un objet brillant.
+- **Concours** toutes les semaines au stand de Léonie : le plus beau légume et le plus beau jardin, notés par trois habitants. Léonie achète aussi les récoltes.
+
+Tout se règle dans l'atelier → **Ferme** (`contenu/ferme3d.json` ; les prix sont ceux d'`objets.json`, sur la même page), puis « Publier ». Les modèles : `python3 tools/ferme3d.py [<noms>]`
+(`--neuf` remet aussi les réglages et la carte de départ). Étape 98 du scénario (captures 100a à 100q).
+
 ### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
 
 Au Village des Joueurs : au panneau de son terrain, **Façade suivante / d'avant** (la maison change d'allure, les voisins la voient) ;

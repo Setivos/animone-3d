@@ -30,7 +30,7 @@ const HAB_CHAMPS = ['soigne', 'vend', 'cadeau', 'cadeauNombre', 'niveau', 'argen
 const HAB_ROLES = ['cartes', 'cartes-champion', 'exploits', 'ranch', 'pension'];
 // les objets spéciaux (ils ont leur propre fiche dans le formulaire)
 const HAB_SPECIAUX = ['coffre', 'objet', 'animone', 'barriere', 'interrupteur', 'plaque', 'arbuste', 'obstacle', 'source', 'rocher', 'message', 'scene', 'lumiere',
-  'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid'];
+  'atelier', 'filon', 'boite', 'vitrine', 'minijeu', 'concours', 'missions', 'raid', 'ferme'];
 const HAB_ACTIONS = [['immobile', '🧍 Reste sur place'], ['regarde', '👀 Regarde autour de lui'], ['hasard', '🎲 Marche au hasard'], ['trajet', '🛤 Suit un trajet']];
 function habTypeDe(h) {
   if (h.lumiere) return 'lumiere'; if (h.panneau) return 'panneau'; if (h.dresseur) return 'dresseur';

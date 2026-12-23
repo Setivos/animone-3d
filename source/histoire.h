@@ -526,6 +526,7 @@ static int arbusteCueillir(Habitant *h, char *id, size_t cap) {
     poserDrap(k);
     int n = lireDon(h->donne, id, cap); sacAjouter(id, n); return n;
 }
+static void fermeParler(Habitant *h); static void fermeDessinerObjet(Habitant *h, V3 p);      /* ferme.h */
 static void histoireParler(Habitant *h) {
     histoireCharger(); gestesDebut(h);
     char b[220]; int i = (int)(h - C.pnj);
@@ -543,6 +544,7 @@ static void histoireParler(Habitant *h) {
     case HB_RAID: raidOuvrir(); return;
     case HB_PHOTOS: albumVillageOuvrir(); return;
     case HB_CHANTIER: chantierOuvrir(); return;
+    case HB_FERME: fermeParler(h); return;
     case HB_INTERRUPTEUR:
         if (aDrap(h->drapeau)) { dire("Le levier est déjà baissé."); return; }
         poserDrap(h->drapeau);
@@ -902,6 +904,7 @@ static void histoireDessiner3D(void) {
         case HB_RAID: raidDessinerObjet(h, p); break;
         case HB_PHOTOS: albumPanneauDessiner(h, p); break;
         case HB_CHANTIER: chantier3dDessiner(h, p); break;
+        case HB_FERME: fermeDessinerObjet(h, p); break;
         case HB_ROCHER: dessinerM(&ROCHER_M, m4mul(m4trans(p), m4rotY(h->id * 1.3f))); break;
         case HB_LUMIERE: {      /* une lumière qui s'allume le soir (toujours dans une grotte ou une maison) */
             float n = C.interieur || C.amb.nuit > .5f ? 1 : nuitFacteur(); if (n < .05f) break;      /* (sa lumière et son halo : eclairage.h) */

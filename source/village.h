@@ -45,24 +45,28 @@ static int champsPrix(void) {
 static int champsLot(void) { villageCharger(); int c = mesChamps(); return c + VIL.pack > VIL.max ? VIL.max - c : VIL.pack; }
 
 /* ---------------------------------------------------------------- les plantes (jardin.json) */
-typedef struct { char id[24], nom[40], graine[32], recolte[32]; int quantite, saisons; float minutes; V3 couleur; } Plante;
+typedef struct { char id[24], nom[40], graine[32], recolte[32], aussi[32]; int quantite, saisons, rare; float minutes; V3 couleur; } Plante;
 static Plante PLANTES[MAX_PLANTES]; static int NPLANTES = -1;
 static void plantesCharger(void) {
     if (NPLANTES >= 0) return;
     NPLANTES = 0;
-    cJSON *j = lireJSON("jardin.json"), *it;
+    /* jardin.json (celles d'Animone 2D), puis ferme3d.json (atelier → Ferme : de nouvelles, ou le même id pour en changer une) */
+    for (int f = 0; f < 2; f++) {
+    cJSON *j = lireJSON(f ? "ferme3d.json" : "jardin.json"), *it;
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "plantes")) if (NPLANTES < MAX_PLANTES) {
-        Plante *p = &PLANTES[NPLANTES];
+        int k = 0; while (k < NPLANTES && strcmp(PLANTES[k].id, jstr(it, "id", ""))) k++;
+        Plante *p = &PLANTES[k], garde = *p; memset(p, 0, sizeof *p);
         snprintf(p->id, sizeof p->id, "%s", jstr(it, "id", "")); snprintf(p->nom, sizeof p->nom, "%s", jstr(it, "nom", p->id));
         snprintf(p->graine, sizeof p->graine, "%s", jstr(it, "graine", "")); snprintf(p->recolte, sizeof p->recolte, "%s", jstr(it, "recolte", ""));
         p->quantite = (int)jnum(it, "quantite", 2); if (p->quantite < 1) p->quantite = 1;
         p->minutes = (float)jnum(it, "minutes", 30); if (p->minutes < 1) p->minutes = 1;
         p->saisons = saisonsMasque(cJSON_GetObjectItem(it, "saisons"));
         p->couleur = couleurHex(jstr(it, "couleur", "#e8506a"));
-        if (!p->id[0] || !objetDe(p->graine) || !objetDe(p->recolte)) continue;
-        NPLANTES++;
+        p->rare = cJSON_IsTrue(cJSON_GetObjectItem(it, "rare")); snprintf(p->aussi, sizeof p->aussi, "%s", jstr(it, "aussi", "")); if (!objetDe(p->aussi)) p->aussi[0] = 0;
+        if (!p->id[0] || !objetDe(p->graine) || !objetDe(p->recolte)) { *p = garde; continue; }
+        if (k == NPLANTES) NPLANTES++;
     }
-    cJSON_Delete(j);
+    cJSON_Delete(j); }
 }
 static int planteDe(const char *id) { plantesCharger(); for (int i = 0; i < NPLANTES; i++) if (!strcmp(PLANTES[i].id, id)) return i; return -1; }
 static const char *SAISON_NOM[4] = {"hiver", "printemps", "été", "automne"};
@@ -74,7 +78,11 @@ static void saisonsTexte(int m, char *b, size_t n) {
 }
 /* un Animone Feuille dans l'équipe chante pour les plantes : elles poussent plus vite */
 static int jardinAide(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && aLeType(&P.equipe[i], "feuille")) return i; return -1; }
-static double etapeSecondes(const Plante *p) { return p->minutes * 60.0 / 3.0 * (jardinAide() >= 0 ? 0.75 : 1.0); }
+/* ou : la parcelle (NULL : on ne sait pas encore) ; à la ferme, les aidants Feuille aussi (ferme_donnees.h) */
+static double etapeSecondes(const Plante *p, const char *ou) { fermeCharger();
+    return p->minutes * 60.0 / 3.0 * 100 / FE.vitesse * (jardinAide() >= 0 ? 0.75 : 1.0) * (ou && aideSuit(RA_POUSSE, ou) ? 1 - FE.pousse / 100.0 : 1.0); }
+/* à la ferme, un aidant Flamme réchauffe des parcelles : tout y pousse toute l'année */
+static int planteDeSaisonIci(const Plante *p, const char *ou) { return planteDeSaison(p) || aideSuit(RA_CHAUFFE, ou); }
 
 /* ---------------------------------------------------------------- l'état du village (le NAS le donne) */
 typedef struct {
@@ -96,7 +104,7 @@ static struct {
     Pensionnaire en[NB_TERRAINS * ENCLOS_CAP]; int nen;            /* les Animones des enclos */
     float tic, horsT; int retour;
     int essai;                                                     /* les tests sans NAS (autotest.h) : le village fait « comme si » */
-    int init; Mesh terre, pousse[4], fruits, goutte, poteau, caisse, drapeau;
+    int init; Mesh terre, friche, pousse[4], fruits, goutte, poteau, caisse, drapeau;
 } VQ = {.sortieX = -1};
 
 static int quartierIci(void) { return !strcmp(C.id, QUARTIER); }
@@ -106,7 +114,7 @@ static int champsTerrain(int t) {
     villageCharger(); int c = t >= 1 && t <= NB_TERRAINS ? VQ.t[t].champs : 0; return c < VIL.depart ? VIL.depart : c;
 }
 /* une parcelle existe-t-elle ? (au village : selon le jardin de son terrain) */
-static int parcelleActive(const Parcelle *q) { return !q->terrain || !q->rang || q->rang <= champsTerrain(q->terrain); }
+static int parcelleActive(const Parcelle *q) { if (fermeIci()) return FE.actif && (!q->rang || q->rang <= fermeChamps()); return !q->terrain || !q->rang || q->rang <= champsTerrain(q->terrain); }
 /* une parcelle d'un autre terrain : on regarde sans toucher */
 static int parcelleVoisine(const Parcelle *q) { return q->terrain && quartierIci() && q->terrain != P.terrain; }
 static void parcelleCle(const Parcelle *q, char *k, size_t n) { snprintf(k, n, "%.40s:%d", C.id, q->id); }
@@ -202,6 +210,7 @@ static void villageArrivee(void) {
 }
 /* à l'arrivée sur une carte (vie.h → vieCarte) */
 static void villageCarte(void) {
+    fermeCarte();
     VQ.nen = 0; VQ.horsT = 0;
     for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_BOITE) {      /* une boîte aux lettres : on ne passe pas au travers */
         int x = (int)C.pnj[i].x, z = (int)C.pnj[i].z; if (x >= 0 && z >= 0 && x < C.L && z < C.H) { C.bloque[z][x] = 1; C.haut[z][x] = 12; } }
@@ -225,10 +234,12 @@ static int villagePassage(Passage *ps) {
     if (quartierIci() && ps->terrain >= 1 && ps->terrain <= NB_TERRAINS) {      /* la porte d'une maison */
         Terrain *t = &VQ.t[ps->terrain];
         if (t->libre) { M.nlignes = 0; M.ligne = 0; dire("La porte est fermée : cette maison n'a pas encore d'habitant."); dire("Lis le panneau du terrain pour le choisir."); return 1; }
-        VQ.sortieX = ps->x; VQ.sortieZ = ps->y;
+        VQ.sortieX = ps->x; VQ.sortieZ = ps->y; P.ferme.maison = 0;
         VQ.visite = !t->moi; VQ.visiteT = ps->terrain; snprintf(VQ.visiteNom, sizeof VQ.visiteNom, "%s", t->nom);
         return 0;
     }
+    if (fermeIci() && !strcmp(ps->carte, "ma-maison")) { P.ferme.maison = ps->y * 100 + ps->x + 1; VQ.visite = 0; return 0; }     /* la maison de la ferme : la mienne */
+    if (C.maison && !strcmp(ps->carte, QUARTIER) && P.ferme.maison) { int k = P.ferme.maison - 1; P.ferme.maison = 0; snprintf(ps->carte, sizeof ps->carte, FERME); ps->vx = k % 100; ps->vy = k / 100 + 1; return 0; }
     if (C.maison && !strcmp(ps->carte, QUARTIER) && VQ.sortieX >= 0) { ps->vx = VQ.sortieX; ps->vy = VQ.sortieZ + 1; }
     return 0;
 }
@@ -365,17 +376,36 @@ static int villageEtabli(Habitant *h) {
 }
 
 /* ---------------------------------------------------------------- le jardin */
+static int feHasard(int pour100) { return (!AUTOTEST || FE.force) && rand() % 1000 < pour100 * 10; }
+/* une étape de plus : la plante a de nouveau soif ; mûre, elle est parfois dorée ou géante ; à la ferme, une chenille arrive parfois */
+static void etapeAvance(int k) {
+    fermeCharger(); P.jardin[k].etape++; P.jardin[k].arrose = 0;
+    if (P.jardin[k].etape >= 3) { P.jardin[k].nuis = 0; if (!P.jardin[k].q) P.jardin[k].q = feHasard(FE.doree) ? 2 : feHasard(FE.geante) ? 3 : 1; return; }
+    if (fermeNum(P.jardin[k].ou) && FE.nuis && !aideCases(RA_CHASSE) && feHasard(FE.nuisChance) && !(P.ferme.epouvantail && rand() % 100 < FE.epouProtege)) P.jardin[k].nuis = 1;
+}
 static void parcellePousse(int k) {
     int pl = planteDe(P.jardin[k].plante); if (pl < 0) return;
-    if (P.jardin[k].arrose && P.jardin[k].etape < 3 && (double)time(NULL) - P.jardin[k].t >= etapeSecondes(&PLANTES[pl])) {
-        P.jardin[k].etape++; P.jardin[k].arrose = 0; P.jardin[k].t = (double)time(NULL); }
+    if (P.jardin[k].arrose && P.jardin[k].etape < 3 && (double)time(NULL) - P.jardin[k].t >= etapeSecondes(&PLANTES[pl], P.jardin[k].ou)) { etapeAvance(k); P.jardin[k].t = (double)time(NULL); }
+}
+static void panierAjout(const char *id, int n);
+/* la récolte de la parcelle k (dans le sac, ou dans le panier des aidants) : la quantité ; *q : sa qualité ; la parcelle est libre (à labourer de nouveau) */
+static int recolteFaire(int k, int panier, int *q) {
+    Plante *p = &PLANTES[planteDe(P.jardin[k].plante)]; int ql = P.jardin[k].q, n = p->quantite + (!panier && rand() % 3 == 0); char ou[48]; snprintf(ou, sizeof ou, "%s", P.jardin[k].ou);
+    void (*don)(const char *, int) = panier ? panierAjout : sacAjouter;
+    if (ql == 3) n *= FE.geanteFois;
+    don(p->recolte, n); if (p->aussi[0]) don(p->aussi, 1);
+    if (ql == 2 && objetDe("legume-dore")) don("legume-dore", 1);
+    if (ql == 3 && objetDe("legume-geant")) don("legume-geant", 1);
+    jardinOter(k); laboureOter(ou); if (aideSuit(RA_LABOURE, ou)) labourer(ou);
+    if (q) *q = ql;
+    return n;
 }
 static int pluieIci(void) { return !C.interieur && (!strcmp(C.meteo, "pluie") || !strcmp(C.meteo, "orage")); }
 static void jardinMaj(float dt) {
     if ((VQ.tic += dt) < 1) return;
     VQ.tic = 0;
     for (int i = 0; i < C.nparc; i++) { int k = jardinDe(&C.parc[i]); if (k < 0) continue;
-        if (!P.jardin[k].arrose && P.jardin[k].etape < 3 && pluieIci()) { P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); }
+        if (!P.jardin[k].arrose && !P.jardin[k].nuis && P.jardin[k].etape < 3 && pluieIci()) { P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); }
         parcellePousse(k); }
 }
 /* la parcelle visée : celle sous les pieds, sinon celle juste devant */
@@ -387,17 +417,34 @@ static int parcelleCible(void) {
         if (d < 1.3f && (dx * fx + dz * fz) / d > .5f && d < bd) { bd = d; best = i; } }
     return best;
 }
+static V3 parcelleP(const Parcelle *q) { return v3(q->x + .5f, hauteurSol(q->x + .5f, q->y + .5f), q->y + .5f); }
+static void jardinGeste(int g) { persoGeste(&JOUEUR, g, 0); }
 static void planter(int pl) {
     Plante *p = &PLANTES[pl]; Parcelle *q = &C.parc[VQ.parcelle]; char b[240];
     M.nlignes = 0; M.ligne = 0;
-    if (P.njardin >= 40 || sacCompte(p->graine) <= 0) return;
-    if (!planteDeSaison(p)) { char s[60]; saisonsTexte(p->saisons, s, sizeof s);
+    char ou[48]; parcelleCle(q, ou, sizeof ou);
+    if (P.njardin >= JARDIN_MAX || sacCompte(p->graine) <= 0) return;
+    if (!planteDeSaisonIci(p, ou)) { char s[60]; saisonsTexte(p->saisons, s, sizeof s);
         snprintf(b, sizeof b, "Ce n'est pas la saison : %s ne pousse pas en %s. Elle se plante : %s.", p->nom, SAISON_NOM[saisonIdx()], s); dire(b); return; }
     int k = P.njardin++; memset(&P.jardin[k], 0, sizeof P.jardin[k]);
     parcelleCle(q, P.jardin[k].ou, sizeof P.jardin[k].ou); snprintf(P.jardin[k].plante, sizeof P.jardin[k].plante, "%s", p->id);
     P.jardin[k].t = (double)time(NULL); P.jardin[k].arrose = pluieIci();
-    sacAjouter(p->graine, -1); compter("planter", 1); sauvegarder();
-    snprintf(b, sizeof b, "Tu plantes : %s. %s", p->nom, P.jardin[k].arrose ? "La pluie l'arrose déjà !" : "N'oublie pas de l'arroser !"); dire(b);
+    sacAjouter(p->graine, -1); compter("planter", 1); sfx_grass(); jardinGeste(GST_RAMASSE); fermeEclats(parcelleP(q), 0x8a5a34, 5); sauvegarder();
+    snprintf(b, sizeof b, "Tu plantes : %s. %s", p->nom, P.jardin[k].arrose ? "La pluie l'arrose déjà !" : "N'oublie pas de l'arroser !"); infoBreve(b);
+}
+/* arroser : la case visée, et ses voisines avec un meilleur arrosoir (arrosoirNiveau) ; renvoie combien de plantes ont bu */
+static int parcelleArroser(int i) {
+    Parcelle *q = &C.parc[i]; if (!parcelleActive(q) || parcelleVoisine(q)) return 0;
+    int k = jardinDe(q); if (k < 0 || planteDe(P.jardin[k].plante) < 0) return 0;
+    parcellePousse(k); if (P.jardin[k].arrose || P.jardin[k].nuis || P.jardin[k].etape >= 3) return 0;
+    P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); compter("arroser", 1); fermeEclats(vadd(parcelleP(q), v3(0, .5f, 0)), 0x8fc8ff, 5); return 1;
+}
+static int jardinArroser(int i) {
+    int n = parcelleArroser(i), niv = arrosoirNiveau(); Parcelle *q = &C.parc[i]; if (niv < 2) return n;
+    int sx = fabsf(sinf(M.angle)) > .7f ? (sinf(M.angle) > 0 ? 1 : -1) : 0, sz = sx ? 0 : cosf(M.angle) > 0 ? 1 : -1, r = niv - 2;
+    for (int o = 0; o < C.nparc; o++) if (o != i) { int dx = C.parc[o].x - q->x, dz = C.parc[o].y - q->y;
+        if (niv == 2 ? (dx == sx && dz == sz) || (dx == 2 * sx && dz == 2 * sz) : abs(dx) <= r && abs(dz) <= r) n += parcelleArroser(o); }
+    return n;
 }
 static void jardinAction(int i) {
     Parcelle *q = &C.parc[i]; char b[260]; plantesCharger();
@@ -410,6 +457,10 @@ static void jardinAction(int i) {
     }
     int k = jardinDe(q);
     if (k >= 0 && planteDe(P.jardin[k].plante) < 0) { jardinOter(k); k = -1; }       /* une plante retirée du contenu */
+    char ou[48]; parcelleCle(q, ou, sizeof ou); fermeCharger();
+    if (k < 0 && FE.labourer && laboureDe(ou) < 0) {                                 /* labourer */
+        labourer(ou); compter("labourer", 1); jardinGeste(GST_FRAPPE); sfx_grass(); fermeEclats(parcelleP(q), 0x7a5232, 7);
+        infoBreve("Tu laboures la terre : elle est prête à semer !"); sauvegarder(); return; }
     if (k < 0) {                                                                     /* choisir la graine */
         VQ.parcelle = i; VQ.nliste = 0;
         for (int p = 0; p < NPLANTES && VQ.nliste < 64; p++) if (sacCompte(PLANTES[p].graine) > 0) snprintf(VQ.liste[VQ.nliste++], 32, "%s", PLANTES[p].id);
@@ -419,19 +470,25 @@ static void jardinAction(int i) {
     parcellePousse(k);
     Plante *p = &PLANTES[planteDe(P.jardin[k].plante)];
     if (P.jardin[k].etape >= 3) {                                                    /* la récolte */
-        int n = p->quantite + (rand() % 3 == 0);
-        sacAjouter(p->recolte, n); jardinOter(k); compGagner("jardinage", -1); missionEvent(MI_RECOLTER, p->recolte, n); compter("recolte-jardin", 1);
+        int ql, n = recolteFaire(k, 0, &ql); compGagner("jardinage", -1); missionEvent(MI_RECOLTER, p->recolte, n); compter("recolte-jardin", 1);
         int f = premierDebout(); if (f >= 0) amiGain(&P.equipe[f], 1);
-        snprintf(b, sizeof b, "Tu récoltes %d x %s ! La parcelle est libre : tu peux replanter.", n, objetNom(p->recolte)); dire(b);
+        jardinGeste(GST_RAMASSE); sfx_item(); fermeEclats(vadd(parcelleP(q), v3(0, .4f, 0)), ql == 2 ? 0xffd84a : 0x8fd46a, 8);
+        snprintf(b, sizeof b, "Tu récoltes %d x %s !", n, objetNom(p->recolte)); infoBreve(b);
+        if (ql == 2) { compter("recolte-doree", 1); dire("Oh ! Une récolte toute dorée !"); dire("Tu gardes précieusement ce légume doré : le jury du concours de la ferme va l'adorer."); }
+        if (ql == 3) { compter("recolte-geante", 1); snprintf(b, sizeof b, "Ça alors, une plante géante ! Tu récoltes %d x %s d'un coup, et un légume géant.", n, objetNom(p->recolte)); dire(b); }
         sauvegarder(); return;
     }
+    if (P.jardin[k].nuis) {                                                          /* une chenille gourmande : la faire partir */
+        P.jardin[k].nuis = 0; compter("chasser-nuisible", 1); jardinGeste(GST_SURPRIS); sfx_pop(); fermeEclats(vadd(parcelleP(q), v3(0, .4f, 0)), 0xb8d84a, 6);
+        infoBreve("Ouste ! La petite chenille s'en va grignoter ailleurs."); sauvegarder(); return; }
     if (!P.jardin[k].arrose) {                                                       /* arroser */
-        P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); int a = jardinAide(); compter("arroser", 1);
-        if (a >= 0) snprintf(b, sizeof b, "Tu arroses : %s. %s chante doucement pour elle : elle poussera plus vite !", p->nom, P.equipe[a].surnom);
+        int a = jardinAide(), nb = jardinArroser(i); jardinGeste(GST_DONNE); sfx_eau();
+        if (nb > 1) snprintf(b, sizeof b, "Tu arroses %d plantes d'un coup !", nb);
+        else if (a >= 0) snprintf(b, sizeof b, "Tu arroses. %s chante doucement : elle poussera plus vite !", P.equipe[a].surnom);
         else snprintf(b, sizeof b, "Tu arroses : %s. Elle va pouvoir pousser.", p->nom);
-        dire(b); sauvegarder(); return;
+        infoBreve(b); sauvegarder(); return;
     }
-    double reste = etapeSecondes(p) - ((double)time(NULL) - P.jardin[k].t); int mn = (int)ceil(reste / 60); if (mn < 1) mn = 1;
+    double reste = etapeSecondes(p, P.jardin[k].ou) - ((double)time(NULL) - P.jardin[k].t); int mn = (int)ceil(reste / 60); if (mn < 1) mn = 1;
     static const char *ETAPES[3] = {"La graine se repose sous la terre.", "Une petite pousse sort de terre !", "Le plant grandit bien."};
     dire(ETAPES[P.jardin[k].etape]);
     snprintf(b, sizeof b, "%s : encore %d minute%s environ avant l'étape suivante.", p->nom, mn, mn > 1 ? "s" : ""); dire(b);
@@ -441,17 +498,18 @@ static void jardinEtiquette(int i, char *b, size_t n) {
     Parcelle *q = &C.parc[i];
     if (parcelleVoisine(q)) { snprintf(b, n, "Jardin d'un voisin"); return; }
     int k = jardinDe(q), pl = k >= 0 ? planteDe(P.jardin[k].plante) : -1;
-    if (pl < 0) { snprintf(b, n, "Planter"); return; }
-    if (P.jardin[k].etape >= 3) { snprintf(b, n, "Récolter : %s", PLANTES[pl].nom); return; }
+    char ou[48]; parcelleCle(q, ou, sizeof ou); fermeCharger();
+    if (pl < 0) { snprintf(b, n, FE.labourer && laboureDe(ou) < 0 ? "Labourer" : "Planter"); return; }
+    if (P.jardin[k].etape >= 3) { snprintf(b, n, "Récolter : %s%s", PLANTES[pl].nom, P.jardin[k].q == 2 ? " (dorée !)" : P.jardin[k].q == 3 ? " (géante !)" : ""); return; }
+    if (P.jardin[k].nuis) { snprintf(b, n, "Chasser la chenille"); return; }
     if (!P.jardin[k].arrose) { snprintf(b, n, "Arroser : %s", PLANTES[pl].nom); return; }
-    double reste = etapeSecondes(&PLANTES[pl]) - ((double)time(NULL) - P.jardin[k].t); int mn = (int)ceil(reste / 60); if (mn < 1) mn = 1;
+    double reste = etapeSecondes(&PLANTES[pl], P.jardin[k].ou) - ((double)time(NULL) - P.jardin[k].t); int mn = (int)ceil(reste / 60); if (mn < 1) mn = 1;
     snprintf(b, n, "%s : %d/3, %d min", PLANTES[pl].nom, P.jardin[k].etape + 1, mn);
 }
 /* en marchant sur une parcelle qui a soif, on l'arrose au passage */
 static void villageCase(int x, int z) {
     for (int i = 0; i < C.nparc; i++) { Parcelle *q = &C.parc[i]; if (q->x != x || q->y != z || !parcelleActive(q) || parcelleVoisine(q)) continue;
-        int k = jardinDe(q), pl = k >= 0 ? planteDe(P.jardin[k].plante) : -1; if (pl < 0 || P.jardin[k].arrose || P.jardin[k].etape >= 3) return;
-        parcellePousse(k); P.jardin[k].arrose = 1; P.jardin[k].t = (double)time(NULL); compter("arroser", 1);
+        int k = jardinDe(q), pl = k >= 0 ? planteDe(P.jardin[k].plante) : -1; if (pl < 0 || !parcelleArroser(i)) return;
         char b[120]; snprintf(b, sizeof b, "Tu arroses %s au passage.", PLANTES[pl].nom); infoBreve(b); return; }
 }
 
@@ -475,28 +533,38 @@ static void panierAjout(const char *id, int n) {
     for (int i = 0; i < P.npanier; i++) if (!strcmp(P.panier[i].id, id)) { P.panier[i].n += n; return; }
     if (P.npanier < 32) { snprintf(P.panier[P.npanier].id, 32, "%s", id); P.panier[P.npanier++].n = n; }
 }
+/* un jardinier ou un aidant récolte la parcelle k (dans le panier) et replante la même graine si le sac en a (saison : la vérifier) ;
+   0 : la parcelle est vide, et la plante k n'existe plus */
+static int jardinReplanter(int k, int saison) {
+    char ou[48], pl[24]; snprintf(ou, sizeof ou, "%s", P.jardin[k].ou); snprintf(pl, sizeof pl, "%s", P.jardin[k].plante); double t = P.jardin[k].t;
+    Plante *p = &PLANTES[planteDe(pl)]; recolteFaire(k, 1, NULL);
+    if (sacCompte(p->graine) <= 0 || (saison && p->saisons && !(p->saisons >> saisonIdx() & 1))) return 0;
+    sacAjouter(p->graine, -1); labourer(ou);
+    memmove(&P.jardin[k + 1], &P.jardin[k], sizeof P.jardin[0] * (size_t)(P.njardin - k)); P.njardin++; memset(&P.jardin[k], 0, sizeof P.jardin[k]);
+    snprintf(P.jardin[k].ou, sizeof P.jardin[k].ou, "%s", ou); snprintf(P.jardin[k].plante, sizeof P.jardin[k].plante, "%s", pl); P.jardin[k].t = t; P.jardin[k].arrose = 1;
+    return 1;
+}
 /* les jardiniers passent (à l'arrivée au village) : renvoie le nombre de récoltes */
 static int jardiniersMaj(void) {
     double now = (double)time(NULL);
     if (P.champsT <= 0 || P.champsT > now) { P.champsT = now; return 0; }
     int nj = jardiniersNb(); double depuis = P.champsT; P.champsT = now;
     if (!nj || !P.terrain) return 0;
-    villageCharger(); plantesCharger();
+    villageCharger(); plantesCharger(); fermeCharger();
     int capa = nj * VIL.parJardinier, vu = 0, recoltes = 0;
     for (int k = 0; k < P.njardin && vu < capa; k++) {
         if (strncmp(P.jardin[k].ou, QUARTIER ":", sizeof QUARTIER)) continue;
         vu++;
         for (int tour = 0; tour < 200; tour++) {
             int pl = planteDe(P.jardin[k].plante); if (pl < 0) break;
-            Plante *p = &PLANTES[pl]; double d = p->minutes * 60.0 / 3.0;
+            Plante *p = &PLANTES[pl]; double d = p->minutes * 60.0 / 3.0 * 100 / FE.vitesse;
             if (P.jardin[k].etape >= 3) {                                   /* mûre : ils récoltent, et replantent si le sac a la graine */
-                panierAjout(p->recolte, p->quantite); recoltes++;
-                if (sacCompte(p->graine) > 0 && (!p->saisons || (p->saisons >> saisonIdx() & 1))) {
-                    sacAjouter(p->graine, -1); P.jardin[k].etape = 0; P.jardin[k].arrose = 1; continue; }
-                jardinOter(k); k--; break;
+                recoltes++;
+                if (jardinReplanter(k, 1)) continue;
+                k--; break;
             }
             if (!P.jardin[k].arrose) { P.jardin[k].arrose = 1; if (P.jardin[k].t < depuis) P.jardin[k].t = depuis; }
-            if (now - P.jardin[k].t >= d) { P.jardin[k].etape++; P.jardin[k].arrose = 0; P.jardin[k].t += d; }
+            if (now - P.jardin[k].t >= d) { etapeAvance(k); P.jardin[k].t += d; }
             else break;
         }
     }
@@ -546,13 +614,13 @@ static int villageInteragir(void) {
         Enclos *e = &C.encl[k]; float dx = e->x + .5f - M.x, dz = e->y + .5f - M.z, d = sqrtf(dx * dx + dz * dz);
         if (d < .6f || (d < 1.4f && (dx * fx + dz * fz) / d > .3f)) { M.angle = atan2f(dx, dz); enclosParler(e); return 1; }
     }
-    int i = parcelleCible(); if (i < 0) return 0;
+    int i = parcelleCible(); if (i < 0) return fermeInteragir();
     jardinAction(i); return 1;
 }
 
 /* ---------------------------------------------------------------- chaque image */
 static void villageMaj(float dt) {
-    jardinMaj(dt);
+    jardinMaj(dt); fermeMaj(dt);
     if (quartierIci()) enclosMaj(dt);
     if (VQ.retour && ETAT == E_MONDE && !M.nlignes) {          /* hors ligne au village : retour au Village Sakura */
         VQ.retour = 0;
@@ -584,17 +652,18 @@ static int villageDessinerPage(void) {
     if (MN.page != PG_GRAINES && MN.page != PG_CADEAU) return 0;
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart(), dw = ECR_L - 110 * ECH - dx; char b[200];
     if (MN.page == PG_GRAINES) {
-        cadre("Que veux-tu planter ?");
+        char ou[48]; parcelleCle(&C.parc[VQ.parcelle], ou, sizeof ou); cadre("Que veux-tu planter ?");
         snprintf(b, sizeof b, "Saison : %s%s", SAISON_NOM[saisonIdx()], C.interieur ? " (à l'abri : tout pousse)" : ""); texte(b, lx, 102 * ECH, 20 * ECH, C4(0x8a5a2b, 1));
         for (int k = 0; k < LIGNES_VUES && MN.premier + k < VQ.nliste; k++) { int p = planteDe(VQ.liste[MN.premier + k]); if (p < 0) continue;
-            snprintf(b, sizeof b, "x%d%s", sacCompte(PLANTES[p].graine), planteDeSaison(&PLANTES[p]) ? "" : "  (pas de saison)");
+            snprintf(b, sizeof b, "x%d%s", sacCompte(PLANTES[p].graine), planteDeSaisonIci(&PLANTES[p], ou) ? "" : "  (pas de saison)");
             ligneListe(k, MN.premier + k == MN.sel, PLANTES[p].nom, b); }
         int p = MN.sel < VQ.nliste ? planteDe(VQ.liste[MN.sel]) : -1;
         if (p >= 0) { char s[60]; saisonsTexte(PLANTES[p].saisons, s, sizeof s);
+            snprintf(b, sizeof b, "culture-%s", PLANTES[p].id); fermeApercu(b, NULL, .75f); ly += 250 * ECH;
             texte(PLANTES[p].nom, dx, ly, 28 * ECH, C4(0x2f4030, 1));
             snprintf(b, sizeof b, "Donne %d x %s, en %d minutes environ (trois étapes, à arroser à chaque fois).", PLANTES[p].quantite, objetNom(PLANTES[p].recolte), (int)PLANTES[p].minutes);
             texteBloc(b, dx, ly + 46 * ECH, dw, 21 * ECH, C4(0x6c7f5f, 1));
-            snprintf(b, sizeof b, "Se plante : %s.", s); texteBloc(b, dx, ly + 130 * ECH, dw, 21 * ECH, C4(planteDeSaison(&PLANTES[p]) ? 0x3d9a5a : 0xd9534f, 1));
+            snprintf(b, sizeof b, "Se plante : %s.", s); texteBloc(b, dx, ly + 130 * ECH, dw, 21 * ECH, C4(planteDeSaisonIci(&PLANTES[p], ou) ? 0x3d9a5a : 0xd9534f, 1));
             if (jardinAide() >= 0) { snprintf(b, sizeof b, "%s chante pour les plantes : elles poussent plus vite.", P.equipe[jardinAide()].surnom); texteBloc(b, dx, ly + 180 * ECH, dw, 20 * ECH, C4(0x8a5a2b, 1)); } }
         aide("A : planter    B : retour");
     } else {
@@ -620,17 +689,24 @@ static void villageSauver(cJSON *j) {
         for (int i = 0; i < P.njardin; i++) { cJSON *o = cJSON_CreateObject();
             cJSON_AddStringToObject(o, "ou", P.jardin[i].ou); cJSON_AddStringToObject(o, "plante", P.jardin[i].plante);
             cJSON_AddNumberToObject(o, "etape", P.jardin[i].etape); cJSON_AddNumberToObject(o, "arrose", P.jardin[i].arrose); cJSON_AddNumberToObject(o, "t", P.jardin[i].t);
+            if (P.jardin[i].q) cJSON_AddNumberToObject(o, "q", P.jardin[i].q);
+            if (P.jardin[i].nuis) cJSON_AddNumberToObject(o, "nuis", 1);
             cJSON_AddItemToArray(a, o); } }
+    if (P.nlaboure) { cJSON *a = cJSON_AddArrayToObject(j, "laboure"); for (int i = 0; i < P.nlaboure; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.laboure[i])); }
+    fermeSauver(j);
 }
 static void villageChargerPartie(cJSON *j) {
     P.terrain = (int)jnum(j, "terrain", 0); P.champs = (int)jnum(j, "champs", 0); cJSON *o;
     P.champsT = jnum(j, "champsT", 0);
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "panier")) if (P.npanier < 32 && objetDe(jstr(o, "id", ""))) {
         snprintf(P.panier[P.npanier].id, 32, "%s", jstr(o, "id", "")); P.panier[P.npanier].n = (int)jnum(o, "n", 1); P.npanier++; }
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "jardin")) if (P.njardin < 40) {
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "jardin")) if (P.njardin < JARDIN_MAX) {
         snprintf(P.jardin[P.njardin].ou, 48, "%s", jstr(o, "ou", "")); snprintf(P.jardin[P.njardin].plante, 24, "%s", jstr(o, "plante", ""));
         P.jardin[P.njardin].etape = (int)jnum(o, "etape", 0); P.jardin[P.njardin].arrose = (int)jnum(o, "arrose", 0); P.jardin[P.njardin].t = jnum(o, "t", 0);
+        P.jardin[P.njardin].q = (int)jnum(o, "q", 0); P.jardin[P.njardin].nuis = (int)jnum(o, "nuis", 0);
         if (P.jardin[P.njardin].ou[0]) P.njardin++; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "laboure")) if (P.nlaboure < JARDIN_MAX && cJSON_IsString(o)) snprintf(P.laboure[P.nlaboure++], 48, "%s", o->valuestring);
+    fermeChargerPartie(j);
 }
 
 /* ---------------------------------------------------------------- le dessin */
@@ -638,9 +714,15 @@ static void villageInit(void) {
     if (VQ.init) return;
     VQ.init = 1; Constr c = {0};
     /* une parcelle : de la terre retournée, trois sillons */
-    cBoite(&c, transfo(v3(0, .03f, 0), v3(0, 0, 0), v3(.86f, .06f, .86f)), couleurHex("#7a5232"), 0);
-    for (int k = -1; k <= 1; k++) cBoite(&c, transfo(v3(0, .075f, k * .27f), v3(0, 0, 0), v3(.8f, .04f, .1f)), couleurHex("#5e3d22"), 0);
+    cBoite(&c, transfo(v3(0, .02f, 0), v3(0, 0, 0), v3(.46f, .05f, .46f)), couleurHex("#7a5232"), 0);
+    for (int k = -1; k <= 1; k++) cBoite(&c, transfo(v3(0, .06f, k * .29f), v3(0, 0, 0), v3(.42f, .045f, .09f)), couleurHex("#5e3d22"), 0);
     VQ.terre = envoyer(&c);
+    /* pas encore labourée : de la terre tassée, quelques herbes et des cailloux */
+    cBoite(&c, transfo(v3(0, .01f, 0), v3(0, 0, 0), v3(.45f, .035f, .45f)), couleurHex("#a98a5c"), 0);
+    for (int k = 0; k < 5; k++) { float a = k * 1.3f, x = cosf(a) * (.14f + .05f * k), z = sinf(a) * (.12f + .05f * k);
+        for (int h = -1; h <= 1; h++) cTronc(&c, transfo(v3(x + h * .03f, .08f, z), v3(0, 0, -h * 22), v3(1, .12f, 1)), .014f, .003f, couleurHex(k % 2 ? "#7fbf5a" : "#6aa94c"), 0, 4); }
+    cSphere(&c, transfo(v3(.22f, .05f, .26f), v3(0, 0, 0), v3(.07f, .045f, .06f)), couleurHex("#c4baa8"), 0, 6, 4); cSphere(&c, transfo(v3(-.28f, .05f, -.2f), v3(0, 0, 0), v3(.05f, .035f, .05f)), couleurHex("#b5ab9a"), 0, 6, 4);
+    VQ.friche = envoyer(&c);
     /* les quatre étapes : la graine sous un petit tas de terre, la pousse, le plant, le plant fini (ses fruits à part) */
     cSphere(&c, transfo(v3(0, .08f, 0), v3(0, 0, 0), v3(.18f, .06f, .18f)), couleurHex("#6a4528"), 0, 8, 4);
     cSphere(&c, transfo(v3(.03f, .14f, .02f), v3(0, 0, 0), v3(.04f, .03f, .04f)), couleurHex("#d9b571"), 0, 6, 3);
@@ -685,23 +767,31 @@ static void villageDessinerBoite(Habitant *h, V3 p) {
     dessinerOmbre(p, .3f);
 }
 static void villageDessiner3D(void) {
+    fermeDessiner3D();
     if (!C.nparc && !VQ.nen) return;
-    villageInit(); plantesCharger();
+    villageInit(); plantesCharger(); fermeCharger();
     int cible = !M.nlignes && !MN.page ? parcelleCible() : -1;
     for (int i = 0; i < C.nparc; i++) {
         Parcelle *q = &C.parc[i]; if (!parcelleActive(q)) continue;
         V3 p = v3(q->x + .5f, hauteurSol(q->x + .5f, q->y + .5f), q->y + .5f);
         if (vlen(vsub(p, CAM)) > 34 || !boiteVisible(vadd(p, v3(-.5f, 0, -.5f)), vadd(p, v3(.5f, 1, .5f)))) continue;
-        int pl = -1, e = 0, arrose = 0;
+        int pl = -1, e = 0, arrose = 0, ql = 1, nuis = 0, terre = 1;
         if (parcelleVoisine(q)) { pl = parcelleChezVoisin(q, &e); arrose = 1; }
-        else { int k = jardinDe(q); if (k >= 0) { pl = planteDe(P.jardin[k].plante); e = P.jardin[k].etape; arrose = P.jardin[k].arrose; } }
+        else { int k = jardinDe(q); char ou[48]; parcelleCle(q, ou, sizeof ou); terre = k >= 0 || !FE.labourer || laboureDe(ou) >= 0;
+            if (k >= 0) { pl = planteDe(P.jardin[k].plante); e = P.jardin[k].etape; arrose = P.jardin[k].arrose; ql = P.jardin[k].q; nuis = P.jardin[k].nuis; }
+            if (fermeIci() && aideSuit(RA_CHAUFFE, ou)) dessinerM(fermeModele("ferme-serre"), m4trans(p)); }
         float f = pl >= 0 && arrose && e < 3 ? .62f : 1, s = i == cible ? 1.1f + .08f * sinf(TEMPS * 6) : 1;    /* mouillée : plus sombre ; visée : elle pulse */
-        dessiner(&VQ.terre, m4trans(p), f * s, f * s, f * (i == cible ? 1.2f : 1), 1);
+        dessiner(terre ? &VQ.terre : &VQ.friche, m4trans(p), f * s, f * s, f * (i == cible ? 1.2f : 1), 1);
         if (pl < 0) continue;
         float bal = sinf(TEMPS * 2 + i) * .03f; M4 m = m4mul(m4trans(p), m4mul(m4rotY(q->id * .7f), m4rotZ(bal)));
-        dessinerM(&VQ.pousse[e > 3 ? 3 : e], m);
-        if (e >= 3) { V3 c = PLANTES[pl].couleur; dessiner(&VQ.fruits, m, c.x, c.y, c.z, 1); }
-        else if (!arrose) dessinerM(&VQ.goutte, m4trans(vadd(p, v3(.2f, .75f + .06f * sinf(TEMPS * 4 + i), 0))));
+        /* le modèle de la plante (culture-<id>, admin → Décors) : plus petite et plus verte à la 3e étape, puis mûre ; de loin ou sans modèle, l'ancien plant */
+        char nm[40]; snprintf(nm, sizeof nm, "culture-%s", PLANTES[pl].id); Mesh *cu = e >= 2 && vlen(vsub(p, CAM)) < 17 ? fermeModele(nm) : NULL;
+        if (cu && cu->n) { float t = e == 2 ? .66f : ql == 3 ? 1.9f : 1.18f; M4 mc = m4mul(m, m4echelle(v3(t, t, t)));
+            if (e == 2) dessiner(cu, mc, .72f, .95f, .66f, 1); else if (ql == 2) dessiner(cu, mc, 1.45f, 1.15f, .5f, 1); else dessinerM(cu, mc);
+            if (e >= 3 && ql == 2) for (int b = 0; b < 3; b++) { float a = TEMPS * 1.3f + b * 2.1f; dessiner(&VQ.goutte, m4mul(m4trans(vadd(p, v3(sinf(a) * .38f, .35f + .25f * sinf(a * 1.7f), cosf(a) * .38f))), m4echelle(v3(.35f, .35f, .35f))), 2, 1.4f, .5f, 1); } }
+        else { dessinerM(&VQ.pousse[e > 3 ? 3 : e], m); if (e >= 3) { V3 c = PLANTES[pl].couleur; dessiner(&VQ.fruits, m, c.x, c.y, c.z, 1); } }
+        if (nuis) { float a = TEMPS * .9f + i; dessinerM(fermeModele("ferme-nuisible"), m4mul(m4trans(vadd(p, v3(sinf(a) * .27f, .08f, cosf(a) * .27f))), m4rotY(a + PI / 2))); }
+        else if (e < 3 && !arrose) dessinerM(&VQ.goutte, m4trans(vadd(p, v3(.2f, .75f + .06f * sinf(TEMPS * 4 + i), 0))));
     }
     for (int k = 0; k < VQ.nen; k++) {                      /* les Animones des enclos */
         Pensionnaire *p = &VQ.en[k]; Espece *e = espece(p->esp); V3 s = v3(p->x, hauteurSol(p->x, p->z), p->z);
@@ -712,6 +802,7 @@ static void villageDessiner3D(void) {
     }
 }
 static void villageDessiner2D(void) {
+    fermeDessiner2D();
     float x, y; char b[80];
     if (M.nlignes || MN.page || V.choix || V.calin) return;
     int i = parcelleCible();

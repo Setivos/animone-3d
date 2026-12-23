@@ -36,6 +36,7 @@
 #include "carte_monde.h"   /* la carte du monde (comme Animone 2D) */
 #include "vie.h"           /* la vie au village : réserve, câlins, ranch, pension, ateliers, compétences, collections */
 #include "compagnon.h"     /* l'Animone qui suit, en liberté : il cueille, il flaire la cachette du jour */
+#include "ferme_donnees.h" /* la ferme : ses réglages (ferme3d.json), la terre labourée, les aidants */
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
 #include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */
 #include "minijeux.h"      /* les mini-jeux des salles de jeux et leurs concours */
@@ -56,6 +57,7 @@
 #include "garde_robe.h"    /* Mon apparence : la garde-robe du héros (apparence.h) */
 #include "tenues.h"        /* les tenues de saison dans les boutiques */
 #include "apercu3d.h"      /* l'Animopédia en 3D : l'Animone tourne, toutes ses animations */
+#include "ferme.h"         /* la ferme du Trèfle : aidants, verger, ruches, élevage, concours */
 #include "fluidite.h"      /* Options : le test de fluidité (les modèles trop lourds pour la console) */
 #include "duel.h"          /* le Duel d'Animones, le jeu de cartes */
 #include "route.h"         /* la Route des Cartes, le tournoi scellé, les cartes de mes Animones, mes decks */

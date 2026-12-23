@@ -103,6 +103,13 @@ def main():
         S[0]['du'] = '13-40'; S[0].setdefault('parterre', {})['texture'] = 'texture-fantome'; S[0]['decors'] = [{'carte': 'carte-fantome', 'x': 1, 'y': 1, 'type': 'decor-fantome'}]
         api('atelier/ecrire', {'chemin': 'saisons3d.json', 'donnees': l['donnees'], 'version': l['version']})
         verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'saisons']) == 4, 'Vérifier : date, texture, carte et décor de saison inconnus')
+        # la ferme (steve, 2026-12-23) : lue, changée, vérifiée ; une Release ajoute ses objets, sa carte et sa zone aux fichiers gardés
+        verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme'], 'Ferme : aucun souci dans le dépôt')
+        l = api('atelier/lire', {'chemin': 'ferme3d.json'}); l['donnees']['plantes'][0]['minutes'] = 7; l['donnees']['plantes'][0]['recolte'] = 'legume-fantome'
+        api('atelier/ecrire', {'chemin': 'ferme3d.json', 'donnees': l['donnees'], 'version': l['version']})
+        verif(api('atelier/lire', {'chemin': 'ferme3d.json'})['donnees']['plantes'][0]['minutes'] == 7 and len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'ferme']) == 1, 'Ferme : enregistrer, et Vérifier trouve la récolte inconnue')
+        ici = [{'id': 'a', 'nom': 'Changé'}]; neuf = [{'id': 'a', 'nom': 'A'}, {'id': 'ferme', 'nom': 'Ma ferme'}]
+        verif(s3.fusionner_json(ici, neuf, '', 'id') == 1 and [x['nom'] for x in ici] == ['Changé', 'Ma ferme'] and s3.FUSION_LISTES['contenu/cartes/liste.json'][0] == '', 'une Release ajoute ses cartes à la liste gardée sur le NAS')
         # le Studio IA : les prompts et les décors inventés (tools/test_studio.js), puis un décor inventé créé pour de bon
         st = api('studio')
         verif(len(st['animones']) > 400 and len(st['decors']) > 50 and all(x['formes'] for x in st['animones']) and 'bipede' in st['os'], 'studio : %d Animones, %d décors, %d meubles' % (len(st['animones']), len(st['decors']), len(st['meubles'])))
@@ -157,7 +164,7 @@ def main():
             x = api('decor', {'nom': 'arbre'}); api('decor_ecrire', dict(x, version=None, **({} if v is None else {'souple': v})))
             return api('decor', {'nom': 'arbre'}).get('souple')
         verif([souple(0.65), souple(None), souple('')] == [0.65, 0.65, None], 'décor : souple au vent')
-        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'saisons.js', 'interieurs.js'):
+        for f in ('fiches.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'saisons.js', 'interieurs.js', 'ferme.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)
