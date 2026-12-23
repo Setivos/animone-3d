@@ -249,6 +249,11 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   meubles3d.json ; maison.h : `meublePetit`, `meubleDessus`, `petitRepere`, `meublesDessinerListe`, `decorAction` (DA_DESSUS, DA_PLEIN…),
   main vide `DEC.vide`. Objets propres à la 3D : `"seul3d": true` (objets.json ; `copier_histoire.py` les garde, `convertir_cartes.py`
   les met en vente chez Capucine). Étape 63 du scénario (capture `71e-petits-objets`).
+- Agrandir et aménager la maison (steve, 2026-12-23, idées 11 à 15 ; cosy et chibi) : `source/maison_plus.h` (avant boutiques.h) + `contenu/maison3d.json` (atelier → Maison, `serveur/atelier3d/maison.js`) :
+  travaux (`P.travaux`, drapeaux `maison-<id>`, portes ajoutées par `maison3dCarte` dans `carteCharger`), ensembles (`MAISON_BONUS[EP_…]` dans `platBonus`), note et paliers (drapeaux `deco:<id>`), visites (`_visites_api` de
+  serveur3d.py, `donnees/visites.json`), page `PG_MAISON`. Une pièce de plus = une carte `ma-maison-…` + un agrandissement + `MULTI_CARTES_JAMAIS`. `Meuble.r` = le tour choisi (`meubleTour`) ; champs de meubles3d.json : `plat` (on marche dessus),
+  `relier` (clôture, haie), `jardin` (rangé d'abord dehors). Un style de meuble de plus : `STYLES_MEUBLE` / `TEINTES` (maison.h), `MEUB_STYLES` (serveur3d.py), `MB_TEINTES` (meubles3d.js), `STYLES_MEUBLES` (maison.js).
+  Objets de Fantine : `"marchand": "Fantine"` (objets.json). Un atelier (cuisinière, établi) est toujours droit : `meubleAngle`, pareil dans `dosAuMur` de carte3d.js. Étape 100.
 - Apparence du héros (demande de steve, 2026-12-14 ; comme « Mon apparence » d'Animone 2D) : `source/apparence.h` (après carte.h :
   `contenu/apparence3d.json`, `P.look` = une pièce et une couleur par partie `AP_*`, `persoConstruire` / `joueurMaillage`, `lookTexte` dans
   la sauvegarde « apparence » et la présence « look », `apMaillageDe` pour les autres joueurs ; tenues fermées : drapeau « tenue:<id> »
