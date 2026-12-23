@@ -140,7 +140,7 @@ static void courseArche(void) {
     jxPoser("arche-depart", p, a, 1);
 }
 static void courseDessiner3D(void) {
-    char nom[24]; for (int k = 0; k < CR.nob; k++) { float a; V3 p = courseEn(CR.ob[k].s, CR.ob[k].d, &a); int so = CR.ob[k].sorte; if (vlen(vsub(p, CAM)) > 45) continue;
+    char nom[24]; for (int k = 0; k < CR.nob; k++) { float a; V3 p = courseEn(CR.ob[k].s, CR.ob[k].d, &a); int so = CR.ob[k].sorte; if (vlen(vsub(p, CAM)) > 28) continue;
         snprintf(nom, sizeof nom, "course-%s", OB_ID[so]);
         if (so == OB_BAIE) { float r = TEMPS - CR.prise[k][1], e = CR.prise[k][1] > 0 ? clampf(r * 3, 0, 1) : 1; if (e > 0) { jxPoser(nom, vadd(p, v3(0, .22f + sinf(TEMPS * 3 + k) * .06f, 0)), TEMPS * 1.6f + k, 1.25f * e); dessinerOmbre(p, .16f); } }
         else jxPoser(nom, vadd(p, v3(0, .015f, 0)), so == OB_FLAQUE ? k : a, so == OB_HAIE ? 1.05f : 1); }

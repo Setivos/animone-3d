@@ -83,10 +83,10 @@ static void jxAniMaj(JxAni *a, float v, float angle, float dt) {
     lecteurJouer(&a->l, &espece(a->esp)->modele, n); lecteurAvancer(&a->l, dt);
 }
 static void jxAniDessiner(JxAni *a, V3 p, float angle, float k, float sol) {
-    if (a->esp < 0) return;
+    if (a->esp < 0 || !boiteVisible(vadd(p, v3(-1.5f, -1, -1.5f)), vadd(p, v3(1.5f, 2.5f, 1.5f)))) return;      /* hors de l'image (avec la place de son ombre) */
     Espece *e = espece(a->esp); float h = 0; M4 al = allureMatrice(&a->al, e, &h); k *= e->echelle;
     M4 m = m4mul(m4trans(p), m4mul(m4rotY(angle), m4mul(al, m4echelle(v3(k, k, k)))));
-    int lod = lodPourDistance(vlen(vsub(p, CAM))); if (!lod && JX.jeu == JC_COURSE && a->mon < 0 && vlen(vsub(p, CAM)) > 5) lod = 1;
+    int lod = lodPourDistance(vlen(vsub(p, CAM))); if (!lod && ((JX.jeu == JC_COURSE && vlen(vsub(p, CAM)) > (a->mon < 0 ? 3 : 5)) || (JX.jeu == JC_CACHE && vlen(vsub(p, CAM)) > 4))) lod = 1;
     if (a->mon >= 0 && a->mon < P.n) dessinerMon(&P.equipe[a->mon], e, m, &a->l, lod, 1, 1, 1, 1); else dessinerEspece(e, m, &a->l, lod, 1, 1, 1, 1);
     if (sol > -9) dessinerOmbre(v3(p.x, sol, p.z), .42f * k / fmaxf(1 + p.y - sol + h, 1));
 }
@@ -254,7 +254,7 @@ static void jeux3dPlacer(void) {           /* appelé par carteCharger (boutique
 
 /* ---------------------------------------------------------------- chaque image */
 static int jeux3dMaj(float dt) {
-    PERSO_PRES = jeux3dEnJeu() && JX.jeu != JC_CACHE ? (JX.jeu == JC_COURSE ? 2 : JX.etat == JX_FIN ? 3.4f : 5.5f) : PERSO_LOIN;
+    PERSO_PRES = jeux3dEnJeu() ? (JX.jeu == JC_COURSE ? 2 : JX.etat == JX_FIN || JX.jeu == JC_CACHE ? 3.4f : 5.5f) : PERSO_LOIN;
     if (!JX.etat) return 0;
     mjToile(); JX.t += dt; if (JX.msgT > 0) JX.msgT -= dt;
     if (JX.etat == JX_ACCUEIL) {
