@@ -1375,6 +1375,13 @@
    "donne": "banquet-ferme:1",
    "niveau": 8,
    "seul3d": true
+  },
+  {
+   "id": "etabli-haie",
+   "ingredients": "bois:1, fleur-des-champs:2",
+   "donne": "meuble-haie-taillee:3",
+   "lieu": "etabli",
+   "seul3d": true
   }
  ]
 }
