@@ -417,12 +417,16 @@ static void decorStyle(int d) {
     maisonRecharger(); DEC.on = 1;
 }
 /* les boutons du bas (au doigt aussi) : « < », le choix, « > », « Poser », « Fini » ; les onglets en haut */
+/* la rangée du bas est prévue pour 1280 de large ; en interface « Grande » sur un écran 16:9 il n'y en a que 1024 : tout se resserre */
+static float decorEch(void) { float k = ECR_L / 1280.f; return k < ECH ? k : ECH; }
+static float decorFleche(void) { return 70 * decorEch(); }       /* largeur des flèches < et > */
 static void decorBoutons(float *y, float *h, float *xg, float *xc, float *wc, float *xd, float *xp, float *wp, float *xf, float *wf) {
+    float e = decorEch();
     *h = 76 * ECH; *y = ECR_H - *h - 24 * ECH;
-    *xg = 40 * ECH; *xc = *xg + 80 * ECH; *wc = 380 * ECH; *xd = *xc + *wc + 10 * ECH;
-    *xp = *xd + 90 * ECH; *wp = 250 * ECH; *wf = 190 * ECH; *xf = ECR_L - 40 * ECH - *wf;
+    *xg = 40 * e; *xc = *xg + 80 * e; *wc = 380 * e; *xd = *xc + *wc + 10 * e;
+    *xp = *xd + 90 * e; *wp = 250 * e; *wf = 190 * e; *xf = ECR_L - 40 * e - *wf;
 }
-static void decorBoutonTourner(float *x, float *w) { *x = 862 * ECH; *w = 172 * ECH; }      /* sur la même rangée */
+static void decorBoutonTourner(float *x, float *w) { *x = 862 * decorEch(); *w = 172 * decorEch(); }      /* sur la même rangée */
 static void decorOnglet(int k, float *x, float *y, float *w, float *h) { *w = 170 * ECH; *h = 58 * ECH; *x = ECR_L - 40 * ECH - (3 - k) * (*w + 10 * ECH); *y = 30 * ECH; }
 static void decorFermer(void) { DEC.on = 0; sauvegarder(); }
 /* la case visée au doigt : celle dont le centre, à l'écran, est le plus près du toucher */
@@ -441,8 +445,8 @@ static int decorMaj(void) {
     if (!DEC.dehors) for (int k = 0; k < 3; k++) { float x, y, w, h; decorOnglet(k, &x, &y, &w, &h); if (touche(x, y, w, h)) { DEC.mode = k; return 1; } }
     if (IN.b || touche(xf, by, wf, bh)) { decorFermer(); return 1; }
     if (DEC.mode) {                                  /* le sol ou les murs */
-        if (IN.gauche || IN.haut || touche(xg, by, 70 * ECH, bh)) decorStyle(-1);
-        else if (IN.droite || IN.bas || IN.a || touche(xd, by, 70 * ECH, bh)) decorStyle(1);
+        if (IN.gauche || IN.haut || touche(xg, by, decorFleche(), bh)) decorStyle(-1);
+        else if (IN.droite || IN.bas || IN.a || touche(xd, by, decorFleche(), bh)) decorStyle(1);
         return 1;
     }
     /* les flèches suivent la caméra : « haut » = s'éloigner de la caméra */
@@ -456,8 +460,8 @@ static int decorMaj(void) {
     if ((dx || dz) && DEC.x + dx >= 0 && DEC.z + dz >= 0 && DEC.x + dx < C.L && DEC.z + dz < C.H) { DEC.x += dx; DEC.z += dz; }
     { float xt, wt; decorBoutonTourner(&xt, &wt); if (IN.geste || touche(xt, by, wt, bh)) { IN.geste = 0; decorTourner(); return 1; } }
     if (IN.menu) decorSuivant(1);          /* (manette : + ou X change de meuble ; après le dernier, la main vide) */
-    if (touche(xg, by, 70 * ECH, bh)) { decorSuivant(-1); return 1; }
-    if (touche(xd, by, 70 * ECH, bh)) { decorSuivant(1); return 1; }
+    if (touche(xg, by, decorFleche(), bh)) { decorSuivant(-1); return 1; }
+    if (touche(xd, by, decorFleche(), bh)) { decorSuivant(1); return 1; }
     if (IN.a || touche(xp, by, wp, bh)) { decorPoser(); return 1; }
     if (IN.tap && IN.ty < by - 10 * ECH && IN.ty > 100 * ECH) {            /* toucher une case : le curseur y va ; une 2e fois : poser */
         int x = 0, z = 0; if (decorCaseTouchee(IN.tx, IN.ty, &x, &z)) { if (x == DEC.x && z == DEC.z) decorPoser(); else { DEC.x = x; DEC.z = z; } }
@@ -490,7 +494,7 @@ static void decorDessiner2D(void) {
     if (!DEC.dehors) for (int k = 0; k < 3; k++) { float x, y, w, h; decorOnglet(k, &x, &y, &w, &h); bouton2D(N[k], x, y, w, h, 0xfff6ea, k == DEC.mode); }
     float mw = largeurTexte(DEC.msg, 22 * ECH) + 50 * ECH;
     rectR(ECR_L / 2 - mw / 2, by - 66 * ECH, mw, 48 * ECH, 22 * ECH, C4(0xfff8ec, .95f)); texteC(DEC.msg, ECR_L / 2, by - 56 * ECH, 22 * ECH, C4(0x2b2236, 1));
-    bouton2D("<", xg, by, 70 * ECH, bh, 0xfff6ea, 0); bouton2D(">", xd, by, 70 * ECH, bh, 0xfff6ea, 0);
+    bouton2D("<", xg, by, decorFleche(), bh, 0xfff6ea, 0); bouton2D(">", xd, by, decorFleche(), bh, 0xfff6ea, 0);
     rectR(xc, by, wc, bh, 18 * ECH, C4(0xfff8ec, .97f));
     char b[96];
     if (DEC.mode) {
