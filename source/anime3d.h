@@ -34,11 +34,9 @@ static void formeDessiner(Constr *c, cJSON *f, M4 base, int copie);      /* deco
 static int meublePoser(const char *sorte, M4 m, float alpha, float force);   /* maison.h : un meuble de meubles3d.json, ses mouvements ouverts à « force » */
 
 static void animesVider(int lot) { int n = 0; for (int i = 0; i < NANI; i++) if (lot >= 0 && ANI[i].lot != lot) ANI[n++] = ANI[i]; NANI = n; }
-/* les fichiers de modèles ont été relus : tout refaire */
-static void animesOublier(void) {
-    for (int i = 0; i < NANM; i++) { for (int k = 0; k < ANM[i]->n; k++) liberer(&ANM[i]->g[k].m); free(ANM[i]); }
-    NANM = NANI = 0;
-}
+/* un fichier de modèles a été relu : tout refaire. Les anciens ne sont pas libérés : un meuble (MEUB[].a) ou un jardin (TJAR, maison.h) déjà
+   construit les dessine encore (les libérer bloquait l'image d'un coffre). Une lecture par lancement, quelques-unes dans les tests. */
+static void animesOublier(void) { NANM = NANI = 0; }
 static AnimG *animGroupe(AnimM *a, const AnimG *q) {
     for (int k = 0; k < a->n; k++) { AnimG *g = &a->g[k];
         if (g->sorte == q->sorte && g->sorte < AN_FLAMME && g->axe == q->axe && vlen(vsub(g->pivot, q->pivot)) < 1e-3f && fabsf(g->angle - q->angle) < 1e-3f

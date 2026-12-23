@@ -2402,7 +2402,8 @@ static int autotestMaj(float dt) {
             verifier(lit && !meubleAVariante("lit", 1), "le lit de Noël : sans variante, le modèle de base teinté");
             cJSON *va = cJSON_Parse("[{\"id\":\"noel\",\"formes\":[{\"forme\":\"boite\",\"pos\":[0,0.3,0],\"taille\":[0.35,0.3,0.45],\"couleur\":\"#ffffff\",\"texture\":\"brique\"},"
                                     "{\"forme\":\"cone\",\"pos\":[0,0.6,-0.35],\"taille\":[0.15,0.5,0.15],\"couleur\":\"#2f8a3c\"}]}]");
-            cJSON_AddItemToObject(lit, "variantes", va);
+            cJSON *vd0 = cJSON_GetObjectItem(lit, "variantes");      /* (le lit a déjà ses styles : cottage, forêt… ; Noël s'y ajoute) */
+            if (vd0) { cJSON_AddItemToArray(vd0, cJSON_DetachItemFromArray(va, 0)); cJSON_Delete(va); } else cJSON_AddItemToObject(lit, "variantes", va);
             verifier(meubleAVariante("lit", 1) && !meubleAVariante("lit", 2), "« variantes » : le style noel a son propre modèle, pas le style asie");
             Constr a = {0}, b = {0};
             mobilier(&a, "lit", v3(0, 0, 0), 1, 0, 3, 3);
