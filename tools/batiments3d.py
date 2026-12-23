@@ -314,6 +314,18 @@ def _(m):
     for i, c in enumerate(('#ff8a7a', '#8fd0a0', '#ffd45e', '#9ab8f0')): m.boule(.1 + i * .23, .54, 1.14, .085, .08, .07, c, seg=8, lat=5)
     m.formes = [f for f in m.formes if not (abs(f['pos'][0]) < .5 and f['pos'][2] > 1.02 and f.get('anim') and f['pos'][0] > -.29)]
     m.auvent(0, 1.02, 1.17, 1.16, .42, '#e8705a', n=10); m.enseigne(0, 1.5, 1.34)
+@bat('club-cartes', 'Club des Cartes (bâtiment)')
+def _(m):
+    """une petite maison lilas au toit violet, un éventail de cartes au-dessus de la porte et des cartes en guise de volets"""
+    maisonnette(m, '#fbeefa', '#8a72d0', porte='#e8787a', volet='#ffd45e', fleurs=('#ffd45e', '#ff8fa8'), porche=False, chem=(.85, -.35), pentes=(54, 43, 28), basmur=('#c98a5c', 'lambris'))
+    m.auvent(0, 1.02, 1.2, .55, .4, '#e8787a')
+    for i, (c, a) in enumerate((('#ff9a86', 24), ('#fff6e2', 0), ('#8fc8f0', -24))):        # l'éventail
+        x, z = -.27 * math.sin(math.radians(a)), 1.13 + i * .03
+        m.boite(x, 1.66 - abs(a) * .0016, z, .15, .21, .02, '#6a4fa8', rot=(0, 0, a)); m.boite(x, 1.66 - abs(a) * .0016, z + .012, .125, .185, .02, c, rot=(0, 0, a))
+        m.boule(x, 1.67 - abs(a) * .0016, z + .035, .055, .055, .02, '#f2c14e' if a else '#e8707a', seg=10, lat=6)
+    m.boite(-.92, .3, 1.36, .2, .03, .2, BOIS, tex='bois-doux'); m.tube(-.92, .15, 1.36, .05, .3, BOIS2)      # une petite table, un paquet de cartes dessus
+    m.boite(-.95, .36, 1.36, .06, .035, .08, '#8a72d0'); m.boite(-.84, .335, 1.4, .06, .008, .08, '#fff6e2', rot=(0, 25, 0))
+    m.enseigne(.93, 1.5, 1.2)
 @bat('maison-moderne', 'Maison moderne (bâtiment)')
 def _(m):
     m.socle(1.32, 1.1, .12, '#e4ded2', 'carrelage'); m.murs(1.28, 1.04, .1, 1.24, '#fbf6ec', coin='#fbf6ec', r=.1); m.boite(0, 1.27, 0, 1.42, .06, 1.2, '#f0a878', role='toit'); m.boite(0, 1.34, 0, 1.36, .03, 1.12, '#fff3dc', role='toit')
@@ -594,7 +606,7 @@ def _(m):
 
 
 # ------------------------------------------------------------------------------------------------ les enseignes
-ENSEIGNES = [('boutique', 'Boutique'), ('nid', 'Nid douillet'), ('arene', 'Arène'), ('labo', 'Laboratoire'), ('auberge', 'Auberge'), ('the', 'Maison de thé'), ('jeux', 'Salle de jeux'), ('serre', 'Serre'), ('gare', 'Gare'), ('maison', 'Maison')]
+ENSEIGNES = [('boutique', 'Boutique'), ('nid', 'Nid douillet'), ('arene', 'Arène'), ('labo', 'Laboratoire'), ('auberge', 'Auberge'), ('the', 'Maison de thé'), ('jeux', 'Salle de jeux'), ('cartes', 'Club des Cartes'), ('serre', 'Serre'), ('gare', 'Gare'), ('maison', 'Maison')]
 def enseigne(m, nom):
     """accrochée au point « enseigne » du bâtiment : une potence et un panneau de bois qui se balance"""
     m.boite(0, 0, 0, .3, .028, .028, FONCE, tex='bois-doux'); m.boite(0, .0, -.08, .03, .03, .1, FONCE)
@@ -622,4 +634,5 @@ def ecrire(noms):
 
 
 if __name__ == '__main__':
-    ecrire(sys.argv[1:])
+    noms, sys.argv = sys.argv[1:], sys.argv[:1]        # (serveur3d.py, importé par modeles_ecrire.py, lit aussi ses arguments)
+    ecrire(noms)

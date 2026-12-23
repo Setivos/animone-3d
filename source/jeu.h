@@ -33,7 +33,7 @@ enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_N };      /* les outils du
 #define MAX_CMD 6
 #define JARDIN_MAX 96                      /* les parcelles où quelque chose pousse, ou labourées */
 #define MAX_RESERVE 600
-#define MAXCARTES 600                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
+#define MAXCARTES 900                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
 enum { AP_PEAU, AP_VISAGE, AP_YEUX, AP_NEZ, AP_JOUES, AP_CHEVEUX, AP_BARBE, AP_HAUT, AP_BAS, AP_CHAUSSURES, AP_CHAPEAU, AP_ACCESSOIRE, AP_N };   /* visage, yeux, nez, joues : demande de steve 2026-12-14 ; barbe : 2026-12-21 */
 typedef struct { char piece[AP_N][24]; unsigned coul[AP_N]; int taille; } Look;   /* taille : en %, 0 = 100 (60 : un enfant ; demande de steve 2026-12-14) */
@@ -97,7 +97,9 @@ typedef struct {
     int expActive, expDuree; double expDebut, expFin; char expCarte[40], expNom[48];
     /* le Duel d'Animones (duel.h, route.h) : la collection (b : dont brillantes), le deck, les decks enregistrés, la Route des Cartes,
        les cartes de mes Animones et le tournoi scellé (mêmes clés qu'Animone 2D : cartesDuel, deckDuel, decksDuel, vivant.route…) */
-    struct { char id[32]; int n, b; } cartes[MAXCARTES]; int ncartes;
+    struct { char id[32]; int n, b, var, vc; } cartes[MAXCARTES]; int ncartes;    /* var : les variantes rares qu'on a (un bit par index de VARI), vc : celle qu'on montre (1 + index, 0 : la carte normale) */
+    struct { char ext[20]; int sorte, type, n; } boosters[24]; int nboosters;    /* les boosters gardés, à ouvrir quand on veut (duel_plus.h) */
+    char dfJour[12]; int dfProg[8], dfPris;                /* les défis du jour des cartes (duel_plus.h) : le jour, où on en est, ceux déjà payés */
     char deck[40][32]; int ndeck;
     char dkNom[10][24], dkCartes[10][1400];
     char route[6000]; int routeMeilleur, routeJourFait;

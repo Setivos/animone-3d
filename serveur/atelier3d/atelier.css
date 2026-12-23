@@ -128,6 +128,8 @@ ul.afaire { padding-left:1.2em; } ul.afaire li { margin:.3em 0; }
   & .coches .case { margin:0; min-width:150px; } & .coches.mini { max-height:none; border:none; padding:0; margin:0; } & .coches.mini .case { min-width:0; }
   & .repl, & .action { border:1px solid var(--bord); border-radius:.6em; padding:.5em .7em; margin:.5em 0; background:#fffdf8; }
   & .boite > .tableau { display:block; overflow-x:auto; }
+  & .tableau.reglages { width:auto; min-width:60%; } & .tableau.reglages td input:not([type]) { min-width:130px; } & .tableau.reglages td input[type=number] { min-width:74px; }
+  & .tableau.reglages td select { min-width:130px; } & .tableau.reglages td textarea { min-width:220px; }
 }
 @media (max-width:1000px) { .p2 .deux { grid-template-columns:1fr; } .p2 .liste { max-height:45vh; } }
 .voile { position:fixed; inset:0; background:#0006; z-index:30; display:flex; align-items:center; justify-content:center; }

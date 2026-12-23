@@ -1,0 +1,178 @@
+{
+ "nom": "Le Club des Cartes",
+ "largeur": 11,
+ "hauteur": 9,
+ "sol": [
+  "aaaaaaaaaaa",
+  "aaaaaaaaaaa",
+  "aaaaaaaaaaa",
+  "aaaaAAAaaaa",
+  "aaaaAAAaaaa",
+  "aaaaAAAaaaa",
+  "aaaaAAAaaaa",
+  "aaaaaaaaaaa",
+  "aaaaaBaaaaa"
+ ],
+ "hauteurs": [
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111",
+  "11111111111"
+ ],
+ "decor": [
+  {
+   "type": "bibliotheque-meuble",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "comptoir",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "cheminee",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "table",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "table",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "table",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "type": "table",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "type": "lampe",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "lampe",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "fauteuil",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "plante",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "piano",
+   "x": 10,
+   "y": 2
+  }
+ ],
+ "decors": {
+  "bibliotheque-meuble": {
+   "bloque": 1
+  },
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  },
+  "cheminee": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "fauteuil": {
+   "bloque": 1
+  },
+  "piano": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Panneau",
+   "x": 9.0,
+   "y": 1.0,
+   "texte": [
+    "Le règlement du club : on se serre la main, on joue, et on partage les biscuits.",
+    "Bats trois membres dans la semaine, et le champion t'attendra devant la cheminée !"
+   ],
+   "id": 1,
+   "panneau": true
+  }
+ ],
+ "passages": [
+  {
+   "x": 5,
+   "y": 8,
+   "carte": "bourg-trefle",
+   "vx": 18,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#f6e2d8"
+}

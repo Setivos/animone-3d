@@ -55,19 +55,26 @@ enum { CE_SOIN, CE_DEGATS, CE_DEGATS_TOUS, CE_SOIN_ANIMONES, CE_PIOCHE, CE_ATTAQ
        CE_OB_PV, CE_OB_ATTAQUE, CE_OB_CAPE, CE_OB_PLUME, CE_OB_COURONNE,
        CE_PG_FILET, CE_PG_CONTRE, CE_PG_EMBUSCADE, CE_PG_MIROIR, CE_TERRAIN,
        /* les extensions */
-       CE_ENDORMIR, CE_EMPOISONNER, CE_BRULER_TOUS, CE_GRANDIR, CE_ENERGIE, CE_PG_TOURBILLON, CE_METEO, CE_N };
+       CE_ENDORMIR, CE_EMPOISONNER, CE_BRULER_TOUS, CE_GRANDIR, CE_ENERGIE, CE_PG_TOURBILLON, CE_METEO,
+       /* le Cocon des Saisons (2026-12-23) : objets, terrains, météos, actions et pièges de plus */
+       CE_OB_EPINES, CE_OB_REGENERE, CE_OB_LANTERNE, CE_OB_DOUDOU, CE_TE_SOIN, CE_TE_ABRI, CE_TE_SOURCE, CE_ME_SOIN, CE_ME_TEMPETE, CE_ME_ENERGIE,
+       CE_GUERIR, CE_VOL_ENERGIE, CE_DISSIPER, CE_PG_BERCEUSE, CE_PG_VOLEUR, CE_N };
 static const char *CE_ID[CE_N] = {"soin", "degats", "degats-tous", "soin-animones", "pioche", "attaque", "bouclier", "echange", "capture",
                                   "pv", "attaque", "cape", "plume", "couronne", "filet", "contre", "embuscade", "miroir", "terrain",
-                                  "endormir", "empoisonner", "bruler-tous", "grandir", "energie", "tourbillon", "meteo"};
+                                  "endormir", "empoisonner", "bruler-tous", "grandir", "energie", "tourbillon", "meteo",
+                                  "epines", "regenere", "lanterne", "doudou", "terrain-soin", "terrain-abri", "terrain-source", "meteo-soin", "meteo-tempete", "meteo-energie",
+                                  "guerir", "voler-energie", "dissiper", "berceuse", "voleur"};
 static const int CE_SORTE[CE_N] = {CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_SORT,
                                    CS_OBJET, CS_OBJET, CS_OBJET, CS_OBJET, CS_OBJET, CS_PIEGE, CS_PIEGE, CS_PIEGE, CS_PIEGE, CS_TERRAIN,
-                                   CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_PIEGE, CS_METEO};
+                                   CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_SORT, CS_PIEGE, CS_METEO,
+                                   CS_OBJET, CS_OBJET, CS_OBJET, CS_OBJET, CS_TERRAIN, CS_TERRAIN, CS_TERRAIN, CS_METEO, CS_METEO, CS_METEO,
+                                   CS_SORT, CS_SORT, CS_SORT, CS_PIEGE, CS_PIEGE};
 static int ceDefaut(int sorte) { for (int k = 0; k < CE_N; k++) if (CE_SORTE[k] == sorte) return k; return CE_SOIN; }
 
 typedef struct { char id[32], nom[36], texte[140]; int ext, num, sorte, esp, type, cout, atq, pv, cap, effet, val, rarete, evoDe, coutEvo, malus, natt, pouvoir;
                  int vis;          /* 1 = la carte perso d'un ami, chargée pour un duel ou un échange (pas dans ma collection) */
                  AttD att[2]; } CarteD;
-#define MAXCD 600
+#define MAXCD 900
 static CarteD CD[MAXCD]; static int ncd = 0, cdGen = -1;
 #define MAXEXD 16
 static struct { char id[20], nom[40], theme[200], meca[440]; int n, symbole, actif, maree[6], nmaree; Col coul; } EXD[MAXEXD];   /* maree : le cycle des types portés par la marée (édition Marées) */ static int nexd = 0;
@@ -240,7 +247,7 @@ static void cdAjouterB(const char *id, int n, int brille) {
     for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, id)) { P.cartes[i].n += n; if (P.cartes[i].n > 99) P.cartes[i].n = 99;
         P.cartes[i].b += brille; if (P.cartes[i].b > P.cartes[i].n) P.cartes[i].b = P.cartes[i].n; return; }
     if (P.ncartes >= MAXCARTES || n <= 0) return;
-    snprintf(P.cartes[P.ncartes].id, sizeof P.cartes[0].id, "%s", id); P.cartes[P.ncartes].n = n > 99 ? 99 : n; P.cartes[P.ncartes++].b = brille > n ? n : brille;
+    snprintf(P.cartes[P.ncartes].id, sizeof P.cartes[0].id, "%s", id); P.cartes[P.ncartes].var = P.cartes[P.ncartes].vc = 0; P.cartes[P.ncartes].n = n > 99 ? 99 : n; P.cartes[P.ncartes++].b = brille > n ? n : brille;
 }
 static void cdAjouter(const char *id, int n) { cdAjouterB(id, n, 0); }
 static int cdBrillantes(const char *id) { for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, id)) return P.cartes[i].b; return 0; }
@@ -273,6 +280,7 @@ static float cdValeur(int c) {
     return v + d->rarete * 0.15f;
 }
 /* complète le deck avec les meilleures cartes de la collection (garde ce qui y est déjà) : 12 Animones au plus, le reste en autres cartes */
+static int dDeckType = -1;               /* un deck proposé pour ce type (duel_plus.h) ; -1 : les meilleures cartes */
 static void deckAuto(int vider) {
     duelCharger(); if (vider) P.ndeck = 0; deckNettoyer();
     int types[MAX_TYPES] = {0};                       /* les terrains suivent les types des Animones du deck */
@@ -289,7 +297,7 @@ static void deckAuto(int vider) {
             float v = cdValeur(c) - n * 0.05f;
             if (d->cout >= 4 && chers >= DR.deck * 3 / 10) v -= 2;                  /* pas trop de cartes chères */
             if (d->sorte == CS_ANIMONE) {
-                v += 0.6f;                                                          /* d'abord les Animones */
+                v += 0.6f + (dDeckType >= 0 && d->type == dDeckType ? 1.4f : 0);     /* d'abord les Animones */
                 if (d->evoDe >= 0) for (int i = 0; i < P.ndeck; i++) { int q = cdIdx(P.deck[i]); if (q >= 0 && CD[q].esp == d->evoDe) { v += 0.5f; break; } }
             } else if (d->sorte == CS_TERRAIN) { if (autres[CS_TERRAIN] >= 2 || d->type < 0 || types[d->type] < 3) continue; v += types[d->type] * 0.1f; }
             else if (autres[d->sorte] >= 4) v -= 0.6f;                              /* de tout un peu */
@@ -352,7 +360,8 @@ static const char *duelPremiereCapture(const char *esp) {
    bloque : elle dort ce tour-ci ; croit / batt : bonus déjà gagnés (Croissance, Batterie) ; plonge : sous l'eau (Plongée) */
 typedef struct { int c, atq, pv, max, bouclier, pret, aAttaque, objet, tours, brule, poison, dort, bloque, croit, batt, plonge; float coup, choc, arrive; } PoseD;
 typedef struct { int pv, energie, deck[48], ndeck, main[10], nmain, piege, terrain, poses; PoseD pl[D_PL]; float choc, piegeT; } Camp;
-enum { DM_HUB, DM_DECK, DM_JEU, DM_FIN, DM_BOOSTER, DM_REGLES, DM_MAGASIN, DM_CLASSEUR, DM_EDITIONS, DM_AMIS, DM_TROC, DM_ATTENTE, DM_LIGUE, DM_DRAFT };
+enum { DM_HUB, DM_DECK, DM_JEU, DM_FIN, DM_BOOSTER, DM_REGLES, DM_MAGASIN, DM_CLASSEUR, DM_EDITIONS, DM_AMIS, DM_TROC, DM_ATTENTE, DM_LIGUE, DM_DRAFT,
+       DM_STOCK, DM_DEFIS, DM_CONSEILS, DM_DEPARTS, DM_CHOISIR, DM_CLASSE, DM_BOURSE };      /* duel_plus.h, duel_club.h */
 typedef struct { float x, y, t; char s[24]; Col c; } DPop;
 static struct {
     int mode, retour;                       /* retour : le sub où revenir en quittant (SUB_NONE, SUB_MENU, SUB_BOUTIQUE) */
@@ -379,12 +388,26 @@ static struct {
     /* le magasin de boosters, le classeur, les éditions */
     int magExt, magSel, magType, magChoixType, classExt, classPage, boDepuisMag; float boFlipT[8];
     /* l'échange de cartes */
-    int trSel, trPage, trValide, trSien, trSienB, trValideSien; float trRenvoi;
+    int trSel, trPage, trValide, trSien, trSienB, trValideSien; float trRenvoi; char trSienV[260];
+    int special, specialVoulu;              /* un duel du Club des Cartes (1), classé (2), de la coupe (3) : duel_club.h ; « voulu » : pour le duel qui va commencer */
+    int fRare, boVar[8];                    /* le filtre « Rareté » ; les variantes rares du booster ouvert */
 } DU;
 static char dRecompTxt[200]; static float dRecompT = 0;          /* une édition complète : le message de la récompense */
 /* le hasard du duel : à part, pour qu'un duel en ligne se joue à l'identique chez les deux joueurs */
 static uint32_t dGraine = 1;
 static int dRand(int n) { dGraine = dGraine * 1103515245u + 12345u; return n > 0 ? (int)((dGraine >> 8) % (unsigned)n) : 0; }
+/* les cartes en 3D (duel3d.h) : la carte posée, l'attaque montrée, le tapis ; les boosters gardés, les défis, le club… (duel_plus.h, duel_club.h) */
+static int dVarCarte = 0, dSansImage = 0;                /* pour dessinCarteEx : la variante rare à montrer ; sans l'image de l'Animone (il est debout en 3D) */
+static void d3Entree(int s, int i, int c); static void d3Attaque(int s, int i, int k, int n, float mult, int bloque, int piege); static int d3Maj(float dt); static void d3Fin(void); static void d3Avancer(float dt);
+static void d3Plateau(void); static void d3SceneDessiner(void); static void d3TapisAvant(void); static int d3Debout(int s, int i); static void dVarianteCadre(int v, float x, float y, float w, float h, float alpha);
+static int dStyleDe(int s, int c); static int cdStyle(const char *id); static int cdVariantes(const char *id); static void cdVarianteDonner(const char *id, int v); static void cdVarianteOter(const char *id, int v); static int dVarianteTirer(int c, int premium);
+static void defiEvent(const char *quoi, int n); static void d3Vitrine(int c, int va); static void duel3dCharger(void);
+static int dStockUpdate(void); static void dStockDraw(void); static void dStockOuvrir(void); static int boostersGardes(void); static void boostersGagner(int n);
+static int dDefisUpdate(void); static void dDefisDraw(void); static int defisReussis(void); static int dConseilsUpdate(void); static void dConseilsDraw(void); static int dDepartsUpdate(void); static void dDepartsDraw(void);
+static int dPickUpdate(void); static void dPickDraw(void); static int dAlbumDetailUpdate(void); static void dAlbumDetailDraw(void); static void albumVerif(void); static void albumBandeau(void);
+static void dTexteFit(const char *s, float x, float y, float size, float maxW, Col c, int align, float contour);;
+static int classeUpdate(float dt); static void classeDraw(void); static void classeOuvrir(int coupe); static void classeApres(void); static int classeHub(int coupe, char *b, size_t n); static void classeRatee(void);
+static int bourseUpdate(void); static void bourseDraw(void); static void bourseOuvrir(void); static void clubApres(void); static int d3NbDefis(void); static int cdVariantesTexte(const char *id, char *b, size_t n); static void cdVariantesRecevoir(const char *id, const char *l); static int d3BelleCarte(int c, int va); static int d3Chance(void); static void dStylesVider(void); static void dStylesLire(cJSON *o); static cJSON *dStylesTexte(void); static int cdRang(const char *id); static void scelleOuvrir(void);
 static void duelPop(float x, float y, const char *s, Col c) {
     for (int i = 0; i < 16; i++) if (DU.pop[i].t <= 0) { DU.pop[i].x = x; DU.pop[i].y = y; DU.pop[i].t = 1.2f; snprintf(DU.pop[i].s, sizeof DU.pop[i].s, "%s", s); DU.pop[i].c = c; return; }
 }
@@ -414,8 +437,8 @@ static int dAtq(int s, int i) {
     const PoseD *p = &DU.J[s].pl[i]; if (p->c < 0) return 0;
     const CarteD *d = &CD[p->c]; int t = DU.J[s].terrain, a = p->atq;
     if (d->type >= 0 && d->type == dMaree()) a += d->cap == CA_MAREE ? 2 : 1;
-    if (t >= 0 && CD[t].type == d->type) a += CD[t].val;
-    if (DU.meteo >= 0) { if (CD[DU.meteo].type == d->type) a += CD[DU.meteo].val; else if (CD[DU.meteo].malus == d->type) a -= 1; }
+    if (t >= 0 && CD[t].effet == CE_TERRAIN && CD[t].type == d->type) a += CD[t].val;
+    if (DU.meteo >= 0 && CD[DU.meteo].effet == CE_METEO) { if (CD[DU.meteo].type == d->type) a += CD[DU.meteo].val; else if (CD[DU.meteo].malus == d->type) a -= 1; }
     if (d->cap == CA_FUREUR && p->pv * 2 <= p->max) a += 3;
     for (int q = 0; q < D_PL; q++) { const PoseD *o = &DU.J[s].pl[q]; if (q == i || o->c < 0) continue;
         if (d->cap == CA_HARMONIE) a++;                                  /* la fête : toutes les Animones ensemble */
@@ -426,13 +449,17 @@ static int dAtq(int s, int i) {
 static int dVisible(int s, int i) { const PoseD *p = &DU.J[s].pl[i]; return p->c >= 0 && !p->plonge; }
 /* les dégâts que ferait l'Animone (s, i) en attaquant maintenant ; *mult : x2, x½ ou 1 ; *bloque : un bouclier les arrête */
 static int dGardien(int s, int i) { for (int q = 0; q < D_PL; q++) if (q != i && DU.J[s].pl[q].c >= 0 && CD[DU.J[s].pl[q].c].pouvoir == PO_GARDIEN) return 1; return 0; }
+/* un terrain « abri » : les Animones de son type y perdent moins (1 dégât au moins) */
+static int dTerrainPour(int s, int i, int effet) { int t = DU.J[s].terrain, c = DU.J[s].pl[i].c; return t >= 0 && c >= 0 && CD[t].effet == effet && CD[t].type == CD[c].type ? CD[t].val : 0; }
+static int dAbri(int s, int i, int n) { int v = dTerrainPour(s, i, CE_TE_ABRI); return n > 1 && v > 0 ? (n - v < 1 ? 1 : n - v) : n; }
 static int dDegatsAvec(int s, int i, int k, float *mult, int *bloque) {
     const PoseD *a = &DU.J[s].pl[i], *d = &DU.J[1 - s].pl[i]; int n = dAtq(s, i); float m = 1;
     const AttD *at = a->c >= 0 && k > 0 && k < CD[a->c].natt ? &CD[a->c].att[k] : NULL;
     if (at) n += at->deg;
     int face = dVisible(1 - s, i);
     if (a->c >= 0 && face) { m = dMult(CD[a->c].type, CD[d->c].type); n = m > 1 ? n * 2 : m < 1 ? (n + 1) / 2 : n;
-        if (n > 1 && dGardien(1 - s, i)) n--; }
+        if (n > 1 && dGardien(1 - s, i)) n--;
+        n = dAbri(1 - s, i, n); }
     if (mult) *mult = m; if (bloque) *bloque = a->c >= 0 && face && d->bouclier && !(at && at->effet == AE_PERCER);
     return n;
 }
@@ -446,6 +473,13 @@ static void dPioche(int s) {
 }
 static void dMelanger(Camp *c) { for (int k = c->ndeck - 1; k > 0; k--) { int r = dRand(k + 1), t = c->deck[k]; c->deck[k] = c->deck[r]; c->deck[r] = t; } }
 static void dRetirer(int s, int i) { PoseD *p = &DU.J[s].pl[i]; p->c = -1; p->objet = -1; p->brule = p->poison = p->dort = p->bloque = p->croit = p->batt = p->plonge = 0; }
+/* K.O. : son doudou fait piocher (sauf un deck vide : on ne perd pas à cause de lui) */
+static void dKO(int s, int i) {
+    int o = DU.J[s].pl[i].objet, n = o >= 0 && CD[o].effet == CE_OB_DOUDOU ? CD[o].val : 0; dRetirer(s, i);
+    for (int k = 0; k < n && DU.J[s].ndeck > 0; k++) { dPioche(s); if (!k) duelPop(dLaneX(i), dLaneY(s) + 90, "Doudou : +1 carte", HEX(0x3f7fe0)); }
+}
+/* l'effet de l'objet que porte l'Animone (0 : il n'a pas celui-là) */
+static int dObjetVal(const PoseD *p, int effet) { return p->c >= 0 && p->objet >= 0 && CD[p->objet].effet == effet ? CD[p->objet].val : 0; }
 static void dOterMain(int s, int k) { Camp *c = &DU.J[s]; for (int q = k; q < c->nmain - 1; q++) c->main[q] = c->main[q + 1]; c->nmain--; }
 static void dBlesser(int s, int i, int n);
 static void dVerifFin(void);
@@ -468,6 +502,9 @@ static void dDebutTour(int s) {
     DU.tour = s; DU.num++;
     c->energie += DU.num == 1 ? 1 : DR.gain;
     for (int i = 0; i < D_PL; i++) if (c->pl[i].c >= 0 && CD[c->pl[i].c].pouvoir == PO_SOURCE) c->energie++;
+    int source = 0; for (int i = 0; i < D_PL; i++) { c->energie += dObjetVal(&c->pl[i], CE_OB_LANTERNE); int v = dTerrainPour(s, i, CE_TE_SOURCE); if (v > source) source = v; }
+    int me = DU.meteo >= 0 ? CD[DU.meteo].effet : -1, mv = DU.meteo >= 0 ? CD[DU.meteo].val : 0;
+    c->energie += source + (me == CE_ME_ENERGIE ? mv : 0);
     if (c->energie > DR.energie) c->energie = DR.energie;   /* l'énergie se garde d'un tour à l'autre */
     c->poses = 0;
     int guerisseur[D_PL] = {0}; for (int i = 0; i < D_PL; i++) if (c->pl[i].c >= 0 && CD[c->pl[i].c].pouvoir == PO_GUERISSEUR) for (int q = 0; q < D_PL; q++) if (q != i) guerisseur[q]++;
@@ -476,12 +513,14 @@ static void dDebutTour(int s) {
         if (d->cap == CA_REGEN) dSoigner(s, i, 1);
         if (d->cap == CA_MAREE && d->type == dMaree()) dSoigner(s, i, 1);
         if (guerisseur[i]) dSoigner(s, i, guerisseur[i]);
+        { int v = dObjetVal(p, CE_OB_REGENERE) + dTerrainPour(s, i, CE_TE_SOIN) + (me == CE_ME_SOIN ? mv : 0); if (v) dSoigner(s, i, v); }
         if (d->cap == CA_CROISSANCE && p->croit < 3) { p->croit++; p->atq++; p->max++; p->pv++; duelPop(dLaneX(i), dLaneY(s) + 70, "+1 / +1", HEX(0x3f9a52)); }
         p->bloque = p->dort > 0; if (p->dort > 0) p->dort--;
         /* la brûlure et le poison : -1 PV au début du tour */
         if (p->brule > 0) { p->brule--; p->pv--; p->choc = 1; duelPop(dLaneX(i), dLaneY(s) + 100, "Brûlure -1", HEX(0xe0612f)); }
         else if (p->poison) { p->pv--; p->choc = 1; duelPop(dLaneX(i), dLaneY(s) + 100, "Poison -1", HEX(0x9b59b6)); }
-        if (p->pv <= 0) dRetirer(s, i); }
+        if (me == CE_ME_TEMPETE && d->type != CD[DU.meteo].type && p->pv > 0) { p->pv -= mv; p->choc = 1; char b[40]; snprintf(b, sizeof b, "%.24s -%d", CD[DU.meteo].nom, mv); duelPop(dLaneX(i), dLaneY(s) + 130, b, HEX(0x6a8ad0)); }
+        if (p->pv <= 0) dKO(s, i); }
     dPioche(s); if (s == 0) sonPerso(SN_DUEL_PIOCHE);
     DU.sel = -1; DU.iaT = 0.9f;
     duelBan(s == 0 ? "À toi de jouer !" : "Au tour de l'adversaire...");
@@ -495,7 +534,7 @@ static void dBlesser(int s, int i, int n) {
     char b[16];
     if (p->bouclier) { p->bouclier = 0; duelPop(dLaneX(i), dLaneY(s) + 60, "Esquivé !", HEX(0x3f7fe0)); return; }
     p->pv -= n; p->choc = 1; snprintf(b, sizeof b, "-%d", n); duelPop(dLaneX(i), dLaneY(s) + 60, b, HEX(0xd9534f));
-    if (p->pv <= 0) dRetirer(s, i);
+    if (p->pv <= 0) dKO(s, i);
 }
 static void dBlesserJoueur(int s, int n) {
     Camp *c = &DU.J[s]; char b[16]; c->pv -= n; c->choc = 1;
@@ -550,9 +589,15 @@ static int dJouable(int s, int k) {
     if (dBesoinCible(s, k)) return dCibles(s, k, l) > 0;
     if (d->cout > c->energie) return 0;
     if (d->sorte == CS_PIEGE) return c->piege < 0;
-    if (d->sorte == CS_TERRAIN) return c->terrain < 0 || CD[c->terrain].type != d->type;
+    if (d->sorte == CS_TERRAIN) return c->terrain < 0 || CD[c->terrain].type != d->type || CD[c->terrain].effet != d->effet;
     if (d->sorte == CS_METEO) return DU.meteo != c->main[k];
     return 1;
+}
+/* le camp s prend jusqu'à v énergies à l'autre */
+static void dVolerEnergie(int s, int v) {
+    Camp *c = &DU.J[s], *e = &DU.J[1 - s]; if (v > e->energie) v = e->energie; if (v <= 0) return; char b[24];
+    e->energie -= v; c->energie += v; if (c->energie > DR.energie) c->energie = DR.energie;
+    snprintf(b, sizeof b, "+%d énergie", v); duelPop(135, s ? 150 : 400, b, HEX(0x4fa8f0)); snprintf(b, sizeof b, "-%d énergie", v); duelPop(135, s ? 400 : 150, b, HEX(0x7a6a8a));
 }
 /* poser un Animone de la main (k) à l'emplacement libre i */
 static int dPoser(int s, int k, int i) {
@@ -565,10 +610,12 @@ static int dPoser(int s, int k, int i) {
     if (d->pouvoir == PO_SAGE && !DU.fini) { dPioche(s); duelPop(dLaneX(i), dLaneY(s) + 70, "+1 carte", HEX(0x3f7fe0)); }
     if (d->cap == CA_INTIMIDANT) { PoseD *e = &DU.J[1 - s].pl[i]; if (e->c >= 0 && e->atq > 0) { e->atq--; duelPop(dLaneX(i), dLaneY(1 - s) + 40, "-1 attaque", HEX(0x8a4fb0)); } }
     sonPerso(SN_DUEL_POSER); sfx_cri(ESP[d->esp].id, d->type >= 0 ? TYPES[d->type].id : "");
+    d3Entree(s, i, carte); if (!s) defiEvent("animone", 1);
     Camp *e = &DU.J[1 - s];                                                    /* une embuscade l'attendait */
     if (e->piege >= 0 && CD[e->piege].effet == CE_PG_EMBUSCADE) { int v = CD[e->piege].val; dPiegeRevele(1 - s); dBlesser(s, i, v); }
     else if (e->piege >= 0 && CD[e->piege].effet == CE_PG_TOURBILLON && c->nmain < 10) {       /* le tourbillon la renvoie dans la main */
         dPiegeRevele(1 - s); dRetirer(s, i); c->main[c->nmain++] = carte; duelPop(dLaneX(i), dLaneY(s) + 60, "Emportée !", HEX(0x3f7fe0)); }
+    else if (e->piege >= 0 && CD[e->piege].effet == CE_PG_VOLEUR && c->energie > 0) { int v = CD[e->piege].val; dPiegeRevele(1 - s); dVolerEnergie(1 - s, v); }
     return 1;
 }
 /* faire évoluer l'Animone (place i) avec la carte k : il garde ses bonus et repart avec tous ses PV */
@@ -584,6 +631,7 @@ static int dEvoluer(int s, int k, int i) {
     p->arrive = 1; c->energie -= d->coutEvo; dOterMain(s, k);
     duelBan(b); duelPop(dLaneX(i), dLaneY(s) + 40, "Évolution !", HEX(0xe0a92a));
     DSON(SN_DUEL_RARE, sfx_level()); sfx_cri(ESP[d->esp].id, d->type >= 0 ? TYPES[d->type].id : "");
+    d3Entree(s, i, p->c); if (!s) defiEvent("evoluer", 1);
     return 1;
 }
 /* équiper un objet sur l'Animone de la place i */
@@ -597,6 +645,7 @@ static int dEquiper(int s, int k, int i) {
     case CE_OB_CAPE: p->bouclier = 1; duelPop(dLaneX(i), py, "Cape !", HEX(0x3f7fe0)); break;
     case CE_OB_PLUME: if (!p->aAttaque) p->pret = 1; duelPop(dLaneX(i), py, "Prêt !", HEX(0x3f7fe0)); break;
     case CE_OB_COURONNE: p->atq += d->val; p->max += d->val; p->pv += d->val; snprintf(b, sizeof b, "+%d / +%d", d->val, d->val); duelPop(dLaneX(i), py, b, HEX(0xe0a92a)); break;
+    case CE_OB_EPINES: case CE_OB_REGENERE: case CE_OB_LANTERNE: case CE_OB_DOUDOU: duelPop(dLaneX(i), py, d->nom, HEX(0x3f9a52)); break;
     }
     DSON(SN_DUEL_SORT, sfx_stat(1)); return 1;
 }
@@ -614,6 +663,9 @@ static int dSort(int s, int k, int t) {
         if (i >= 0) dBlesser(1 - s, i, d->val); else dBlesserJoueur(1 - s, d->val);
         DSON(SN_DUEL_SORT, sfx_hit(1)); break;
     case CE_DEGATS_TOUS: for (int q = 0; q < D_PL; q++) if (dVisible(1 - s, q)) dBlesser(1 - s, q, d->val); DSON(SN_DUEL_SORT, sfx_hit(1)); break;
+    case CE_GUERIR: for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) { PoseD *p = &c->pl[q]; p->brule = p->poison = p->dort = p->bloque = 0; dSoigner(s, q, d->val); duelPop(dLaneX(q), dLaneY(s) + 70, "Tout va bien !", HEX(0x3f9a52)); } DSON(SN_DUEL_SORT, sfx_heal()); break;
+    case CE_VOL_ENERGIE: dVolerEnergie(s, d->val); DSON(SN_DUEL_SORT, sfx_item()); break;
+    case CE_DISSIPER: DU.meteo = -1; e->terrain = -1; if (d->val > 1) e->piege = -1; DSON(SN_DUEL_SORT, sfx_stat(0)); break;
     case CE_ENDORMIR: if (i >= 0 && e->pl[i].c >= 0) { e->pl[i].dort = d->val; duelPop(dLaneX(i), dLaneY(1 - s) + 60, "Endormie !", HEX(0x7a6a8a)); } DSON(SN_DUEL_SORT, sfx_stat(0)); break;
     case CE_EMPOISONNER: if (i >= 0 && e->pl[i].c >= 0) { e->pl[i].poison = 1; duelPop(dLaneX(i), dLaneY(1 - s) + 60, "Empoisonnée !", HEX(0x9b59b6)); } DSON(SN_DUEL_SORT, sfx_stat(0)); break;
     case CE_BRULER_TOUS: for (int q = 0; q < D_PL; q++) if (dVisible(1 - s, q)) { e->pl[q].brule = d->val; duelPop(dLaneX(q), dLaneY(1 - s) + 60, "Brûlée !", HEX(0xe0612f)); } DSON(SN_DUEL_SORT, sfx_hit(1)); break;
@@ -673,11 +725,14 @@ static void dAttaquerIci(int s, int i, int k) {
     float m; int bloque; int n = dDegatsAvec(s, i, k, &m, &bloque);
     /* les pièges de l'adversaire (une attaque qui perce les ignore) */
     int pg = e->piege >= 0 && ae != AE_PERCER ? CD[e->piege].effet : -1, pv = e->piege >= 0 ? CD[e->piege].val : 0;
+    d3Attaque(s, i, k, n, m, bloque, pg == CE_PG_FILET || pg == CE_PG_MIROIR || pg == CE_PG_BERCEUSE ? pg : -1);
+    if (!s && m > 1 && !bloque) defiEvent("super", 1);
     if (pg == CE_PG_FILET) { dPiegeRevele(1 - s); duelPop(dLaneX(i), dLaneY(s) + 60, "Bloqué !", HEX(0x7a6a8a)); return; }
+    if (pg == CE_PG_BERCEUSE) { dPiegeRevele(1 - s); a->dort = pv; duelPop(dLaneX(i), dLaneY(s) + 60, "Endormie !", HEX(0x7a6a8a)); return; }    /* l'attaque s'arrête, et elle dort */
     if (pg == CE_PG_MIROIR) { dPiegeRevele(1 - s); dBlesser(s, i, n); dVerifFin(); return; }
     int face = dVisible(1 - s, i);
     if (face) {
-        int piquant = CD[d->c].cap == CA_PIQUANT;
+        int piquant = (CD[d->c].cap == CA_PIQUANT) + dObjetVal(d, CE_OB_EPINES);
         if (ae == AE_PERCER) d->bouclier = 0;
         if (m > 1 && !d->bouclier) duelPop(dLaneX(i), dLaneY(1 - s) + 120, "Super efficace !", HEX(0xe07a2f));
         if (m < 1 && !d->bouclier) duelPop(dLaneX(i), dLaneY(1 - s) + 120, "Peu efficace...", HEX(0x7a6a8a));
@@ -690,7 +745,7 @@ static void dAttaquerIci(int s, int i, int k) {
             case AE_SOMMEIL: d->dort = at->val; duelPop(dLaneX(i), dLaneY(1 - s) + 30, "Endormie !", HEX(0x7a6a8a)); break;
             case AE_AFFAIBLIR: d->atq -= at->val; if (d->atq < 0) d->atq = 0; duelPop(dLaneX(i), dLaneY(1 - s) + 30, "-1 attaque", HEX(0x8a4fb0)); break;
         }
-        if (piquant && a->c >= 0) { a->pv--; duelPop(dLaneX(i), dLaneY(s) + 60, "Aïe ! -1", HEX(0xd9534f)); if (a->pv <= 0) dRetirer(s, i); }
+        if (piquant && a->c >= 0) { char b[24]; a->pv -= piquant; snprintf(b, sizeof b, "Aïe ! -%d", piquant); duelPop(dLaneX(i), dLaneY(s) + 60, b, HEX(0xd9534f)); if (a->pv <= 0) dKO(s, i); }
         if (m > 1) DSON(SN_DUEL_SUPER, sfx_hit(1)); else DSON(SN_DUEL_ATTAQUE, sfx_hit(0));
     } else { dBlesserJoueur(1 - s, n); DSON(SN_DUEL_ATTAQUE, sfx_hit(1)); }
     /* les effets pour l'attaquant et les autres cibles */
@@ -707,7 +762,9 @@ static void dAttaquerIci(int s, int i, int k) {
 /* jouer et attaquer : en ligne, ce que fait le joueur d'ici (côté 0) part aussi chez l'autre, qui le rejoue (côté 1) */
 static void dEnvoyerAction(const char *a);
 static int dJouer(int s, int k, int t) {
+    int carte = k >= 0 && k < DU.J[s].nmain ? DU.J[s].main[k] : -1;
     if (!dJouerIci(s, k, t)) return 0;
+    if (!s && carte >= 0 && CD[carte].sorte != CS_ANIMONE) defiEvent(CD[carte].sorte == CS_SORT ? "action" : CS_ID[CD[carte].sorte], 1);
     if (s == 0 && DU.enLigne) { char a[24]; snprintf(a, sizeof a, "j%d,%d", k, t); dEnvoyerAction(a); }
     return 1;
 }
@@ -720,21 +777,24 @@ static void dAttaquer(int s, int i) { dAttaquerAvec(s, i, 0); }
 
 /* ---------------------------------------------------------------- l'adversaire (l'ordinateur) */
 /* son deck : celui du dresseur (« deck »), ou fabriqué selon son niveau (1 à 5) et deux types préférés */
+static int dIAType = -1;                 /* le type préféré de l'adversaire (le Club des Cartes, duel_club.h) ; -1 : tiré au sort */
 static void dDeckIA(Camp *c, const char *liste, int niveau, int graine) {
     c->ndeck = 0; int an = 0;
-    if (liste && liste[0]) { char l[400]; snprintf(l, sizeof l, "%s", liste);
+    if (liste && liste[0]) { char l[1400]; snprintf(l, sizeof l, "%s", liste);
         for (char *t = strtok(l, ", "); t && c->ndeck < DR.deck; t = strtok(NULL, ", ")) { int k = cdIdx(t); if (k >= 0) c->deck[c->ndeck++] = k; } }
     for (int q = 0; q < c->ndeck; q++) if (CD[c->deck[q]].sorte == CS_ANIMONE) an++;
     int t1 = NTYPES ? graine % NTYPES : 0, t2 = NTYPES ? (graine * 7 + 3) % NTYPES : 0, coutMax = niveau <= 1 ? 2 : niveau == 2 ? 3 : niveau == 3 ? 4 : 5;
+    if (dIAType >= 0 && dIAType < NTYPES) { t1 = dIAType; if (t2 == t1) t2 = (t1 + 3) % NTYPES; }
     int rarMax = niveau <= 1 ? CR_COMMUNE : niveau <= 3 ? CR_RARE : CR_LEGENDAIRE;
     for (int essai = 0; essai < 6000 && c->ndeck < DR.deck; essai++) {
         int k = dRand(ncd ? ncd : 1); if (!ncd) break; CarteD *d = &CD[k];
         if (d->cout > coutMax || d->rarete > rarMax) continue;
         if (!dExtActive(d->ext) && essai < 5500) continue;                                              /* les éditions retirées : non */
-        if (niveau <= 2 && d->ext > 0 && essai < 5000) continue;                                       /* les débutants jouent les Origines */
+        if (niveau <= 2 && dIAType < 0 && d->ext > 0 && essai < 5000) continue;                                       /* les débutants jouent les Origines */
         int n = 0; for (int q = 0; q < c->ndeck; q++) if (c->deck[q] == k) n++; if (n >= DR.copies) continue;
         if (d->sorte == CS_ANIMONE) {
             if (an >= DR.animones) continue;
+            if (dIAType >= 0 && an < 8 && essai < 2500 && d->type != t1) continue;                         /* le club : d'abord son type préféré, même s'il a peu de cartes */
             if (d->type != t1 && d->type != t2 && essai < 3500 && dRand(3)) continue;                       /* surtout ses deux types */
             if (niveau >= 4 && cdValeur(k) < (niveau == 5 ? 2.1f : 1.9f) && essai < 4000) continue;          /* les forts gardent les bonnes cartes */
             if (niveau <= 1 && d->cap && dRand(2)) continue;
@@ -769,11 +829,16 @@ static float dIAScore(int s, int k, int t, int niv) {
     case CS_OBJET:
         switch (d->effet) {
         case CE_OB_PLUME: return !moi->pret && !moi->aAttaque ? 2.5f : -1;
+        case CE_OB_DOUDOU: return 1.6f; case CE_OB_REGENERE: return 1.4f + moi->max * 0.12f; case CE_OB_LANTERNE: return 2.4f;
+        case CE_OB_EPINES: return face->c >= 0 ? 2.2f : 1;
         case CE_OB_CAPE: return face->c >= 0 ? 1.5f + face->atq * 0.2f : 0.3f;
         default: return 2 + dAtq(s, i) * 0.2f + CD[moi->c].cout * 0.2f;
         }
     case CS_PIEGE: return niv >= 2 ? 2 : 1;
-    case CS_METEO: { float v = -0.5f; for (int q = 0; q < D_PL; q++) { if (c->pl[q].c >= 0) { if (CD[c->pl[q].c].type == d->type) v += 1.2f; if (CD[c->pl[q].c].type == d->malus) v -= 0.8f; }
+    case CS_METEO: { float v = -0.5f;
+        if (d->effet == CE_ME_ENERGIE) return c->energie < DR.energie - 2 ? 1.2f : -1;
+        if (d->effet == CE_ME_SOIN) { for (int q = 0; q < D_PL; q++) { if (c->pl[q].c >= 0) v += .5f + (c->pl[q].max - c->pl[q].pv) * .3f; if (e->pl[q].c >= 0) v -= .5f + (e->pl[q].max - e->pl[q].pv) * .3f; } return v; }
+        if (d->effet == CE_ME_TEMPETE) { for (int q = 0; q < D_PL; q++) { if (c->pl[q].c >= 0 && CD[c->pl[q].c].type != d->type) v -= 1.2f; if (e->pl[q].c >= 0 && CD[e->pl[q].c].type != d->type) v += 1.2f; } return v; } for (int q = 0; q < D_PL; q++) { if (c->pl[q].c >= 0) { if (CD[c->pl[q].c].type == d->type) v += 1.2f; if (CD[c->pl[q].c].type == d->malus) v -= 0.8f; }
             if (e->pl[q].c >= 0) { if (CD[e->pl[q].c].type == d->type) v -= 1.2f; if (CD[e->pl[q].c].type == d->malus) v += 0.8f; } }
         for (int q = 0; q < c->nmain; q++) if (CD[c->main[q]].sorte == CS_ANIMONE && CD[c->main[q]].type == d->type) v += 0.4f;
         return v; }
@@ -793,6 +858,9 @@ static float dIAScore(int s, int k, int t, int niv) {
     case CE_ATTAQUE: return nMoi * 1.2f - 1;
     case CE_BOUCLIER: return nMoi - 1.f;
     case CE_ECHANGE: return niv >= 4 && moi->pv * 3 <= moi->max && CD[moi->c].cout >= 3 ? 1.5f : -1;
+    case CE_GUERIR: { float v = -1; for (int q = 0; q < D_PL; q++) if (c->pl[q].c >= 0) { const PoseD *p = &c->pl[q]; v += fminf(d->val, p->max - p->pv) * .5f + (p->brule || p->poison ? 1.5f : 0) + (p->dort || p->bloque ? 1.5f : 0); } return v; }
+    case CE_VOL_ENERGIE: return e->energie >= d->val ? 1.5f + d->val * .4f : -1;
+    case CE_DISSIPER: return (e->terrain >= 0 ? 1.6f : 0) + (DU.meteo >= 0 ? .6f : 0) + (e->piege >= 0 && d->val > 1 ? 1.2f : 0) - .8f;
     case CE_CAPTURE: return 5 + CD[face->c].cout;
     case CE_ENDORMIR: return face->dort || face->c < 0 ? -1 : 0.5f + dAtq(1 - s, i) * 0.5f;
     case CE_EMPOISONNER: return face->poison || face->c < 0 ? -1 : 0.8f + face->pv * 0.25f;
@@ -842,7 +910,7 @@ static void duelNouveau(const char *nom, const char *sprite, int niveau, int cha
     duelCharger(); duelDeckDepart(); deckNettoyer(); if (P.ndeck < DR.deck) deckAuto(0);
     int mode = DU.mode, ret = DU.retour; (void)mode;
     memset(&DU.J, 0, sizeof DU.J); DU.tour = DU.num = DU.fini = DU.gagnant = DU.aDecide = 0; DU.sel = -1; DU.zone = 0; DU.cur = 0;
-    DU.meteo = -1; DU.choixAtt = -1; DU.choixSel = 0; DU.ddIdx = -1;
+    DU.meteo = -1; DU.choixAtt = -1; DU.choixSel = 0; DU.ddIdx = -1; DU.special = DU.specialVoulu; DU.specialVoulu = 0; dStylesVider();
     if (!DU.enLigne) dGraine = (uint32_t)rand() * 2654435761u + 1;
     memset(DU.pop, 0, sizeof DU.pop);
     snprintf(DU.nom, sizeof DU.nom, "%s", nom); snprintf(DU.sprite, sizeof DU.sprite, "%s", sprite ? sprite : "");
@@ -859,7 +927,7 @@ static void duelNouveau(const char *nom, const char *sprite, int niveau, int cha
     if (DU.route) routeDuelDecks();       /* la Route des Cartes : notre deck de route, nos PV, l'adversaire de l'étape */
     if (DU.draft) draftDuelDecks();       /* le draft : mon paquet contre celui d'un ami (duel_ligue.h) */
     for (int s = 0; s < 2; s++) { dMelanger(&DU.J[s]); for (int k = 0; k < DR.main; k++) dPioche(s); }
-    DU.fini = 0; DU.mode = DM_JEU; DU.retour = ret; DU.debutT = 0;
+    DU.fini = 0; DU.mode = DM_JEU; DU.retour = ret; DU.debutT = 0; d3Fin();
     dDebutTour(0);
     if (DU.route) routeDebutDuel();
     sub = SUB_DUEL; setSong(SONG_COMBAT); sfx_encounter();
@@ -867,7 +935,8 @@ static void duelNouveau(const char *nom, const char *sprite, int niveau, int cha
 static void duelClasseurVerif(void);
 static void duelTerminer(void) {
     DU.mode = DM_FIN; DU.gainPieces = 0; DU.gainCarte = -1; DU.gainTxt[0] = 0; DU.premiere = 0;
-    if (DU.route) routeApresDuel();       /* la Route des Cartes : ses propres récompenses */
+    if (DU.special >= 2) classeApres();   /* le duel classé, la coupe du week-end (duel_club.h) */
+    else if (DU.route) routeApresDuel();       /* la Route des Cartes : ses propres récompenses */
     else if (DU.draft) draftApresDuel();  /* le draft entre amis (duel_ligue.h) */
     else if (DU.defiJour) {                    /* le défi du jour : gagné, un booster (ouvert en sortant) ; perdu, on peut réessayer */
         if (DU.gagnant == 0) { char j[16], cle[40]; jourCourant(j, sizeof j); snprintf(cle, sizeof cle, "defi-jour:%s", j); setDrap(cle); P.st[MI_JOUER]++;
@@ -885,7 +954,12 @@ static void duelTerminer(void) {
         ligueApresVictoire();                 /* un badge de cartes, ou le titre du Grand Maître (duel_ligue.h) */
         P.st[MI_JOUER]++;
         snprintf(DU.gainTxt, sizeof DU.gainTxt, "+%d pièces", DU.gainPieces);
+        if (DU.special == 1) clubApres();     /* le Club des Cartes (duel_club.h) */
     }
+    if (DU.gagnant == 0 && !DU.entrainement && !DU.draft) { duel3dCharger(); size_t l = strlen(DU.gainTxt);
+        if (d3Chance()) { boostersGagner(1); snprintf(DU.gainTxt + l, sizeof DU.gainTxt - l, "  -  et un booster !"); }
+        defiEvent("gagner", 1); if (DU.J[0].pv >= 10) defiEvent("en-forme", 1); if (DU.special == 1) defiEvent("club", 1); }
+    defiEvent("jouer", 1); if (DU.special == 2) defiEvent("classe", 1);
     if (!DU.route && !DU.draft) { compter("duel-joue", 1); if (DU.gagnant == 0) compter("duel-gagne", 1); }
     if (DU.gagnant == 0) DSON(SN_DUEL_VICTOIRE, sfx_level()); else DSON(SN_DUEL_DEFAITE, sfx_faint());
     toWorldSong(); sauverTout();
@@ -906,9 +980,11 @@ static void duelBoosterSorte(int ext, int sorte, int type, int retour) {
         else r = CR_COMMUNE;
         int c = cdHasardType(ext, r, 0, type); if (c < 0) continue;
         int brille = rand() % DR.brille < (sorte == BO_PREMIUM ? 3 : 1);             /* une brillante : 1 sur 20 (3 sur 20 en Premium) */
-        DU.boNouv[DU.bn] = !cdPossede(CD[c].id); DU.boBrille[DU.bn] = brille; DU.boRet[DU.bn] = 0; DU.bo[DU.bn++] = c; cdAjouterB(CD[c].id, 1, brille);
+        DU.boNouv[DU.bn] = !cdPossede(CD[c].id); DU.boBrille[DU.bn] = brille; DU.boRet[DU.bn] = 0; cdAjouterB(CD[c].id, 1, brille);
+        DU.boVar[DU.bn] = dVarianteTirer(c, sorte == BO_PREMIUM); if (DU.boVar[DU.bn]) cdVarianteDonner(CD[c].id, DU.boVar[DU.bn]);      /* une variante rare (duel3d.h) */
+        DU.bo[DU.bn++] = c;
     }
-    compter("booster", 1);
+    compter("booster", 1); defiEvent("booster", 1);
     duelDeckDepart();             /* un tout premier booster acheté avant d'avoir des cartes : on reçoit aussi le deck de départ */
     sub = SUB_DUEL; sauverTout();
 }
@@ -1002,7 +1078,9 @@ static int dIconeCap(int cap) { static const int T[CA_N] = {-1, IC_PREMIER, IC_B
 static int dIconeEffet(const CarteD *d) {
     static const int T[CE_N] = {IC_SOIN, IC_DEGATS, IC_DEGATS_TOUS, IC_SOIN_ANIMONES, IC_PIOCHE, IC_BOOST, IC_BULLE, IC_ECHANGE, IC_CAPTURE,
                                 IC_BAIE, IC_GRIFFE, IC_CAPE, IC_PLUME, IC_COURONNE, IC_FILET, IC_CONTRE, IC_EMBUSCADE, IC_MIROIR, IC_TERRAIN,
-                                IC_ZZZ, IC_POISON, IC_BRULURE, IC_GRANDIR, IC_ENERGIE_PLUS, IC_TOURBILLON, IC_METEO};
+                                IC_ZZZ, IC_POISON, IC_BRULURE, IC_GRANDIR, IC_ENERGIE_PLUS, IC_TOURBILLON, IC_METEO,
+                                IC_PIQUANT, IC_REGEN, IC_ENERGIE_PLUS, IC_PIOCHE, IC_TERRAIN, IC_TERRAIN, IC_TERRAIN, IC_METEO, IC_METEO, IC_METEO,
+                                IC_SOIN_ANIMONES, IC_ENERGIE, IC_TOURBILLON, IC_ZZZ, IC_ENERGIE_PLUS};
     if (d->effet == CE_OB_PV && d->val >= 5) return IC_CARAPACE;
     return d->effet >= 0 && d->effet < CE_N ? T[d->effet] : IC_SOIN;
 }
@@ -1084,7 +1162,8 @@ static void dPlaqueAttaque(const CarteD *d, float x, float y, float w, float u, 
     if (cout >= 0) { char b[4]; snprintf(b, sizeof b, "%d", cout); dNombre(cout, x0 + 2.2f * u, y + 0.2f * u, 10 * k, HEX(0xffffff)); (void)b; }
     text(nom, x0 + 5.5f * u, y + 0.1f * u, ts, INK, 0, 0, INK);
 }
-static void dessinCarteEx(int c, float x, float y, float w, float h, const PoseD *p, int cachee, float alpha, int brille);
+static void dessinCarteEx(int c, float x, float y, float w, float h, const PoseD *p, int cachee, float alpha, int brille); static void dessinCarteMoi(int c, float x, float y, float w, float h, const PoseD *p, float alpha);
+static Col dVarTeinte(int v);       /* la teinte de l'image 2D d'une variante */
 static void dessinCarte(int c, float x, float y, float w, float h, const PoseD *p, int cachee, float alpha) { dessinCarteEx(c, x, y, w, h, p, cachee, alpha, 0); }
 static void dessinCarteEx(int c, float x, float y, float w, float h, const PoseD *p, int cachee, float alpha, int brille) {
     dTextures();
@@ -1104,7 +1183,7 @@ static void dessinCarteEx(int c, float x, float y, float w, float h, const PoseD
     while (textW(nom, ts) > w - 22 * u && ts > 10 * k) ts -= 1;
     text(nom, x + w / 2 + 3 * u, y + 7.5f * u, ts, INK, 1, 0, INK);
     if (d->sorte == CS_ANIMONE) {
-        drawEsp(d->esp, x + w / 2, y + (d->cap ? 33 : 36) * u, (d->cap ? 20 : 22) * u, 0, alpha, HEX(0xffffff));
+        if (!dSansImage) drawEsp(d->esp, x + w / 2, y + (d->cap ? 33 : 36) * u, (d->cap ? 20 : 22) * u, 0, alpha, dVarTeinte(dVarCarte));
         /* la capacité : une étiquette (icône + nom) en bas du dessin ; le type : sur la plaque du bas */
         int ic = dIconeCap(d->cap);
         if (ic >= 0) {
@@ -1163,6 +1242,7 @@ static void dessinCarteEx(int c, float x, float y, float w, float h, const PoseD
     else if (d->rarete == CR_RARE) { GA = 1; dIcone(IC_GEMME, x + w - 5 * u, y + 7.5f * u, 6 * u, alpha); }
     gflush(); GA = 1;
     if (brille) dBrillance(x, y, w, h, alpha);
+    if (dVarCarte) dVarianteCadre(dVarCarte, x, y, w, h, alpha);
 }
 
 /* ---------------------------------------------------------------- l'écran : mise à jour */
@@ -1305,8 +1385,9 @@ static void dJoueur(void) {
    À la manette, quatre zones (DU.dz) : 0 les filtres, 1 la grille de la collection, 2 la liste du deck, 3 les boutons du deck.
    Grille : A ajoute la carte au deck, Y la montre en grand. Liste : A retire un exemplaire, Y la montre en grand. B revient à la grille, puis quitte.
    Au doigt : toucher une carte l'ajoute, « Voir » la montre en grand, « - » la retire du deck, toucher un filtre ouvre ses choix. */
-enum { DFI_SORTE, DFI_COUT, DFI_TYPE, DFI_EDITION, DFI_CARTES, DFI_N };
-static const char *DFI_NOM[DFI_N] = {"Sorte", "Coût", "Type", "Édition", "Cartes"};
+enum { DFI_SORTE, DFI_COUT, DFI_TYPE, DFI_EDITION, DFI_CARTES, DFI_RARETE, DFI_N };
+static const char *DFI_NOM[DFI_N] = {"Sorte", "Coût", "Type", "Édition", "Cartes", "Rareté"};
+static const char *DFI_RARES[6] = {"Toutes", "Communes", "Rares", "Légendaires", "Brillantes", "Variantes"};
 static const char *DFI_CARTESN[4] = {"Les miennes", "Toutes", "Dans le deck", "Hors du deck"};
 static const char *DFI_SORTES[CS_N] = {"Animones", "Actions", "Objets", "Pièges", "Terrains", "Météo"};
 #define D_PANW 330.f
@@ -1319,12 +1400,12 @@ static int dGrilleCols(void) { int n = (int)((dPanX() - 40 + 2) / 172); return n
 static void dGrilleRect(int k, float *x, float *y) { int cols = dGrilleCols(); *x = 40 + (k % cols) * 172.f; *y = 168 + (k / cols) * 236.f; }
 static void dFiltreRect(int f, float *x, float *w) { *w = (dPanX() - 40 - 20 - 10 * (DFI_N - 1)) / DFI_N; *x = 40 + f * (*w + 10); }
 #define D_F_Y 86.f
-static int dFiltreN(int f) { return f == DFI_SORTE ? CS_N + 1 : f == DFI_COUT ? 7 : f == DFI_TYPE ? NTYPES + 1 : f == DFI_EDITION ? nexd + 1 : 4; }
-static int dFiltreVal(int f) { return f == DFI_SORTE ? DU.fSorte : f == DFI_COUT ? DU.fCout : f == DFI_TYPE ? DU.fType : f == DFI_EDITION ? DU.ext + 1 : DU.fCartes; }
+static int dFiltreN(int f) { return f == DFI_SORTE ? CS_N + 1 : f == DFI_COUT ? 7 : f == DFI_TYPE ? NTYPES + 1 : f == DFI_EDITION ? nexd + 1 : f == DFI_RARETE ? 6 : 4; }
+static int dFiltreVal(int f) { return f == DFI_SORTE ? DU.fSorte : f == DFI_COUT ? DU.fCout : f == DFI_TYPE ? DU.fType : f == DFI_EDITION ? DU.ext + 1 : f == DFI_RARETE ? DU.fRare : DU.fCartes; }
 static int dFiltreDefaut(int f) { (void)f; return 0; }     /* 0 : tout (« Cartes » : les miennes) */
 static void dFiltreMettre(int f, int v) {
     if (v < 0 || v >= dFiltreN(f)) v = 0;
-    if (f == DFI_SORTE) DU.fSorte = v; else if (f == DFI_COUT) DU.fCout = v; else if (f == DFI_TYPE) DU.fType = v; else if (f == DFI_EDITION) DU.ext = v - 1; else DU.fCartes = v;
+    if (f == DFI_SORTE) DU.fSorte = v; else if (f == DFI_COUT) DU.fCout = v; else if (f == DFI_TYPE) DU.fType = v; else if (f == DFI_EDITION) DU.ext = v - 1; else if (f == DFI_RARETE) DU.fRare = v; else DU.fCartes = v;
     DU.page = 0; DU.gsel = 0;
 }
 static void dFiltreTexte(int f, int v, char *b, size_t n) {
@@ -1332,6 +1413,7 @@ static void dFiltreTexte(int f, int v, char *b, size_t n) {
     else if (f == DFI_COUT) { if (!v) snprintf(b, n, "Tous"); else if (v == 6) snprintf(b, n, "5 et plus"); else snprintf(b, n, "%d", v - 1); }
     else if (f == DFI_TYPE) snprintf(b, n, "%s", v > 0 && v <= NTYPES ? TYPES[v - 1].nom : "Tous");
     else if (f == DFI_EDITION) snprintf(b, n, "%s", v > 0 && v <= nexd ? EXD[v - 1].nom : "Toutes");
+    else if (f == DFI_RARETE) snprintf(b, n, "%s", DFI_RARES[v >= 0 && v < 6 ? v : 0]);
     else snprintf(b, n, "%s", DFI_CARTESN[v & 3]);
 }
 /* une carte passe-t-elle les filtres ? */
@@ -1343,6 +1425,7 @@ static int dGarde(int c) {
     if (DU.fCout && (DU.fCout == 6 ? d->cout < 5 : d->cout != DU.fCout - 1)) return 0;
     if (DU.fType && d->type != DU.fType - 1) return 0;
     if (DU.fCartes != 1 && !a) return 0;
+    if (DU.fRare && (DU.fRare <= 3 ? d->rarete != DU.fRare - 1 : DU.fRare == 4 ? !cdBrillantes(d->id) : !cdVariantes(d->id))) return 0;
     if (DU.fCartes == 2 && !cdDansDeck(d->id)) return 0;
     if (DU.fCartes == 3 && cdDansDeck(d->id)) return 0;
     return 1;
@@ -1375,9 +1458,10 @@ static int dDeckRetirer(int c) {
     for (int i = P.ndeck - 1; i >= 0; i--) if (!strcmp(P.deck[i], CD[c].id)) { for (int q = i; q < P.ndeck - 1; q++) memcpy(P.deck[q], P.deck[q + 1], sizeof P.deck[0]); P.ndeck--; sfx_back(); return 1; }
     return 0;
 }
-/* les quatre boutons du deck (2 × 2) */
-enum { DB_COMPLETER, DB_VIDER, DB_DECKS, DB_RETOUR, DB_N };
-static void dBoutonRect(int k, float *x, float *y, float *w) { *w = (D_PANW - 50) / 2; *x = dPanX() + 20 + (k % 2) * (*w + 10); *y = DH - 172 + (k / 2) * 76.f; }
+/* les six boutons du deck (2 × 3) */
+#define DB_H 44.f
+enum { DB_COMPLETER, DB_CONSEILS, DB_DEPARTS, DB_DECKS, DB_VIDER, DB_RETOUR, DB_N };
+static void dBoutonRect(int k, float *x, float *y, float *w) { *w = (D_PANW - 50) / 2; *x = dPanX() + 20 + (k % 2) * (*w + 10); *y = DH - 158 + (k / 2) * 49.f; }
 /* la fenêtre des choix d'un filtre : 4 colonnes */
 static void dFChoixRect(int v, int nv, float *x, float *y) { int lignes = (nv + 3) / 4; *x = W / 2.f - 490 + (v % 4) * 245.f; *y = DH / 2.f - lignes * 40.f + 20 + (v / 4) * 80.f; }
 static void dkOuvrir(void);          /* Mes decks (route.h : il faut la liste de vivant.h) */
@@ -1394,6 +1478,8 @@ static void dDeckBouton(int k) {
         if (gTime - DU.viderT > 3) { DU.viderT = gTime; sfx_move(); toast("Encore une fois pour vider tout le deck."); return; }
         P.ndeck = 0; DU.viderT = -10; DU.dlSel = 0; DU.dlHaut = 0; sfx_back(); toast("Deck vidé : « Compléter » le refait avec tes meilleures cartes."); }
     else if (k == DB_DECKS) { sfx_ok(); dkOuvrir(); }
+    else if (k == DB_CONSEILS) { sfx_ok(); DU.mode = DM_CONSEILS; }
+    else if (k == DB_DEPARTS) { sfx_ok(); DU.mode = DM_DEPARTS; }
     else dDeckQuitter();
 }
 static int dDeckUpdate(void) {
@@ -1436,7 +1522,7 @@ static int dDeckUpdate(void) {
         while (DU.dlGl < -D_DL_PAS * 0.6f && DU.dlHaut < nl - D_DL_N) { DU.dlHaut++; DU.dlGl += D_DL_PAS * 0.6f; } }
     else if (!DIN.held) DU.dlGl = 0;
     if (nl > D_DL_N && tapIn(rx + 14, D_DL_Y + D_DL_N * D_DL_PAS, D_PANW - 28, 30)) { DU.dlHaut = DU.dlHaut + D_DL_N >= nl ? 0 : DU.dlHaut + D_DL_N; sfx_move(); }
-    for (int k = 0; k < DB_N; k++) { float x, y, w; dBoutonRect(k, &x, &y, &w); if (tapIn(x, y, w, 64)) { DU.dz = 3; DU.bsel = k; dDeckBouton(k); return 0; } }
+    for (int k = 0; k < DB_N; k++) { float x, y, w; dBoutonRect(k, &x, &y, &w); if (tapIn(x, y, w, DB_H)) { DU.dz = 3; DU.bsel = k; dDeckBouton(k); return 0; } }
     if (DU.page > 0 && tapIn(40, DH - 76, 100, 64)) { DU.page--; DU.gsel = 0; sfx_move(); }
     if (DU.page < pages - 1 && tapIn(rx - 120 - 20, DH - 76, 100, 64)) { DU.page++; DU.gsel = 0; sfx_move(); }
     if (DIN.tap) return 0;
@@ -1471,7 +1557,7 @@ static int dDeckUpdate(void) {
         if (DIN.left) { if (DU.bsel % 2) DU.bsel--; else DU.dz = 1; sfx_move(); }
         if (DIN.right && DU.bsel % 2 == 0) { DU.bsel++; sfx_move(); }
         if (DIN.up) { if (DU.bsel >= 2) DU.bsel -= 2; else if (nl) { DU.dz = 2; DU.dlSel = nl - 1; } sfx_move(); }
-        if (DIN.down && DU.bsel < 2) { DU.bsel += 2; sfx_move(); }
+        if (DIN.down && DU.bsel < DB_N - 2) { DU.bsel += 2; sfx_move(); }
         if (DIN.ok) dDeckBouton(DU.bsel);
         else if (DIN.back) { DU.dz = 1; sfx_back(); }
     }
@@ -1484,9 +1570,12 @@ static void dAmisDraw(void); static void dTrocDraw(void); static void dAttenteDr
 static void duelClasseurVerif(void); static void dDefiTypes(int *t1, int *t2); static void dNetTour(float dt);
 static void dEnvoyerAction(const char *a); static void dQuitterEnLigne(int abandon);
 /* le hub : les entrées du menu des cartes */
-enum { HB_DECK, HB_CLASSEUR, HB_BOOSTERS, HB_DEFI, HB_AMIS, HB_ENTRAINEMENT, HB_LIGUE, HB_DRAFT, HB_EDITIONS, HB_REGLES, HB_QUITTER, HB_N };
-static const char *HB_NOM[HB_N] = {"Mes cartes et mon deck", "Mon classeur", "Boosters", "Défi du jour", "Jouer contre un ami", "Entraînement", "La ligue des cartes", "Draft entre amis", "Les éditions", "Les règles", "Quitter"};
-static void dHubRect(int k, float *x, float *y) { *x = W / 2.f - 300 + (k % 2) * 310; *y = 104 + (k / 2) * 88.f; if (k == HB_QUITTER) *x = W / 2.f - 145; }
+enum { HB_DECK, HB_CLASSEUR, HB_BOOSTERS, HB_DEFI, HB_CLASSE, HB_COUPE, HB_AMIS, HB_BOURSE, HB_ENTRAINEMENT, HB_LIGUE, HB_DRAFT, HB_SCELLE, HB_EDITIONS, HB_REGLES, HB_QUITTER, HB_N };
+static const char *HB_NOM[HB_N] = {"Mes cartes et mon deck", "Mon album", "Boosters", "Défis du jour", "Duel classé", "Coupe du week-end", "Jouer contre un ami", "Bourse d'échange", "Entraînement",
+                                   "La ligue des cartes", "Draft entre amis", "Tournoi scellé", "Les éditions", "Les règles", "Quitter"};
+#define HB_L 272.f
+#define HB_H 88.f
+static void dHubRect(int k, float *x, float *y) { *x = W / 2.f - 1.5f * HB_L - 12 + (k % 3) * (HB_L + 12); *y = 106 + (k / 3) * (HB_H + 12); }
 static int dReglesPage = 0;      /* les règles : 2 pages (le duel, puis les attaques, pouvoirs et éditions) */
 /* renvoie 1 quand on quitte l'écran des cartes */
 static int duelUpdate(float dt) {
@@ -1497,15 +1586,18 @@ static int duelUpdate(float dt) {
     if (DU.enLigne) dEnLigneMaj(dt);
     switch (DU.mode) {
     case DM_HUB: {
-        if (DIN.up) { DU.hubSel = DU.hubSel >= 2 ? DU.hubSel - 2 : HB_QUITTER; sfx_move(); }
-        if (DIN.down) { DU.hubSel = DU.hubSel + 2 <= HB_QUITTER ? DU.hubSel + 2 : DU.hubSel == HB_QUITTER ? 0 : HB_QUITTER; sfx_move(); }
-        if (DIN.left || DIN.right) { if (DU.hubSel < HB_QUITTER) DU.hubSel ^= 1; sfx_move(); }
+        if (DIN.up) { DU.hubSel = (DU.hubSel + HB_N - 3) % HB_N; sfx_move(); } if (DIN.down) { DU.hubSel = (DU.hubSel + 3) % HB_N; sfx_move(); }
+        if (DIN.left) { DU.hubSel = (DU.hubSel + HB_N - 1) % HB_N; sfx_move(); } if (DIN.right) { DU.hubSel = (DU.hubSel + 1) % HB_N; sfx_move(); }
         int pick = DIN.ok ? DU.hubSel : -1;
-        for (int k = 0; k < HB_N; k++) { float x, y; dHubRect(k, &x, &y); if (tapIn(x, y, 290, 78)) pick = k; }
-        if (pick == HB_DECK) { compter("ouvrir-deck", 1); DU.mode = DM_DECK; DU.page = 0; DU.gsel = 0; DU.detail = -1; DU.ext = -1; DU.fSorte = DU.fCout = DU.fType = DU.fCartes = 0; DU.dz = 1; DU.fpop = 0; DU.dlSel = 0; DU.dlHaut = 0; DU.viderT = -10; sfx_ok(); }
-        else if (pick == HB_CLASSEUR) { DU.mode = DM_CLASSEUR; DU.detail = -1; DU.classPage = 0; sfx_ok(); }
-        else if (pick == HB_BOOSTERS) duelMagasin(DU.retour);
-        else if (pick == HB_DEFI) { if (duelDefiFait()) { sfx_back(); toast("Défi du jour réussi ! Reviens demain pour un nouveau défi."); } else duelDefiJour(); }
+        for (int k = 0; k < HB_N; k++) { float x, y; dHubRect(k, &x, &y); if (tapIn(x, y, HB_L, HB_H)) pick = k; }
+        if (pick >= 0) DU.hubSel = pick;
+        if (pick == HB_DECK) { compter("ouvrir-deck", 1); DU.mode = DM_DECK; DU.page = 0; DU.gsel = 0; DU.detail = -1; DU.ext = -1; DU.fSorte = DU.fCout = DU.fType = DU.fCartes = DU.fRare = 0; DU.dz = 1; DU.fpop = 0; DU.dlSel = 0; DU.dlHaut = 0; DU.viderT = -10; sfx_ok(); }
+        else if (pick == HB_CLASSEUR) { DU.mode = DM_CLASSEUR; DU.detail = -1; DU.classPage = 0; DU.gsel = 0; sfx_ok(); }
+        else if (pick == HB_BOOSTERS) { if (boostersGardes()) { sfx_ok(); dStockOuvrir(); } else duelMagasin(DU.retour); }
+        else if (pick == HB_DEFI) { DU.mode = DM_DEFIS; sfx_ok(); }
+        else if (pick == HB_CLASSE || pick == HB_COUPE) classeOuvrir(pick == HB_COUPE);
+        else if (pick == HB_BOURSE) bourseOuvrir();
+        else if (pick == HB_SCELLE) scelleOuvrir();
         else if (pick == HB_AMIS) { DU.mode = DM_AMIS; DU.amiSel = 0; sfx_ok(); }
         else if (pick == HB_ENTRAINEMENT) duelNouveau("Partenaire d'entraînement", "", 1 + (P.ndeck % 2), 0, 0, "", "", 1);
         else if (pick == HB_EDITIONS) { DU.mode = DM_EDITIONS; sfx_ok(); }
@@ -1525,8 +1617,16 @@ static int duelUpdate(float dt) {
     case DM_REGLES: if (DIN.back || ((DIN.ok || DIN.tap) && dReglesPage)) { DU.mode = DM_HUB; dReglesPage = 0; sfx_back(); } else if (DIN.ok || DIN.tap || DIN.right) { dReglesPage = 1; sfx_move(); } return 0;
     case DM_DECK: return dDeckUpdate();
     case DM_BOOSTER: return dBoosterUpdate(dt);
+    case DM_STOCK: return dStockUpdate();
+    case DM_DEFIS: return dDefisUpdate();
+    case DM_CONSEILS: return dConseilsUpdate();
+    case DM_DEPARTS: return dDepartsUpdate();
+    case DM_CHOISIR: return dPickUpdate();
+    case DM_CLASSE: return classeUpdate(dt);
+    case DM_BOURSE: return bourseUpdate();
     case DM_FIN:
         if (DIN.ok || DIN.tap || DIN.back) { sfx_ok();
+            if (DU.special >= 2) { int cp = DU.special == 3; if (DU.enLigne) dQuitterEnLigne(0); DU.special = 0; classeOuvrir(cp); return 0; }      /* le duel classé, la coupe */
             if (DU.route) { if (DU.enLigne) dQuitterEnLigne(0); DU.route = 0; sub = SUB_ROUTE; return 0; }
             if (DU.draft) { DU.draft = 0; DU.mode = DM_DRAFT; return 0; }      /* retour au draft (duel_ligue.h) */   /* une ronde du tournoi en direct : on quitte le duel en ligne */
             if (DU.defiJour) { int gagne = DU.gagnant == 0; DU.defiJour = 0; if (gagne) { duelBoosterSorte(dDerniereActive(), BO_STANDARD, -1, DU.retour); DU.defiJour = 1; return 0; } DU.mode = DM_HUB; return 0; }
@@ -1535,6 +1635,7 @@ static int duelUpdate(float dt) {
         return 0;
     }
     /* DM_JEU */
+    d3Avancer(dt); if (d3Maj(dt)) return 0;                /* une scène 3D (carte posée, attaque) : le duel attend qu'elle finisse */
     DU.debutT += dt;
     for (int s = 0; s < 2; s++) { Camp *c = &DU.J[s]; c->choc = fmaxf(0, c->choc - dt * 3);
         c->piegeT = fmaxf(0, c->piegeT - dt * 3);
@@ -1590,7 +1691,7 @@ static void dCamp(int s) {
         if (dCartesTex) dIcone(IC_TERRAIN, cx - 42, ty + 31, 32, 1);
         float ts = 14; while (textW(t->nom, ts) > 80 && ts > 10) ts -= 0.5f;
         text(t->nom, cx + 14, ty + 20, ts, INK, 1, 0, INK);
-        snprintf(b, sizeof b, "+%d %s", t->val, t->type >= 0 ? TYPES[t->type].nom : ""); text(b, cx + 14, ty + 42, 13, DOUX2, 1, 0, INK); }
+        snprintf(b, sizeof b, t->effet == CE_TE_SOIN ? "+%d PV %s" : t->effet == CE_TE_ABRI ? "-%d dégât %s" : t->effet == CE_TE_SOURCE ? "+%d énergie %s" : "+%d %s", t->val, t->type >= 0 ? TYPES[t->type].nom : ""); dTexteFit(b, cx + 16, ty + 42, 13, 82, DOUX2, 1, 0); }
 }
 /* la carte choisie dans la main, et la cible t (côté * 3 + place) : est-ce une cible possible ? */
 static int dEstCible(int cote, int i) { return DU.sel >= 0 && DU.tour == 0 && !DU.fini && dCibleOk(0, DU.sel, cote * D_PL + i); }
@@ -1615,7 +1716,8 @@ static void dPlace(int s, int i) {
         return; }
     float dy = (s ? 1 : -1) * p->coup * 60, dx = p->choc * 6 * sinf(gTime * 70), sc = 1 + p->arrive * 0.25f;
     float w = DCW * sc, h = DCH * sc;
-    dessinCarte(p->c, x + dx - (w - DCW) / 2, y + dy - (h - DCH) / 2, w, h, p, 0, 1);
+    dSansImage = d3Debout(s, i); dVarCarte = dStyleDe(s, p->c);
+    dessinCarte(p->c, x + dx - (w - DCW) / 2, y + dy - (h - DCH) / 2, w, h, p, 0, 1); dSansImage = dVarCarte = 0;
     /* la force contre celle d'en face : x2 ou x1/2, sur le bord qui la regarde */
     const PoseD *f = &DU.J[1 - s].pl[i];
     if (f->c >= 0) dBadgeMult(dMult(CD[p->c].type, CD[f->c].type), s ? x + DCW / 2 : x + DCW - 26, s ? y + DCH + 10 : y + 4, 15);
@@ -1630,6 +1732,7 @@ static void dPlace(int s, int i) {
         if (dCartesTex) dIcone(IC_ZZZ, x + DCW - 22, y + 58 - 4 * sinf(gTime * 3), 36, 1);
         else text("Zzz", x + DCW - 18, y + 52, 16, HEX(0xffffff), 1, 1.5f, INK); }
 }
+static void dTexteFit(const char *s, float x, float y, float size, float maxW, Col c, int align, float contour);
 static void dJeuDraw(void) {
     dFond(); char b[300];
     button("Abandonner", 20, 20, 150, 52, 0, GRIS);
@@ -1638,8 +1741,16 @@ static void dJeuDraw(void) {
         panelCol(vx, vy, 200, 58, 16, RGBA(90, 170, 230, 0.9f));
         snprintf(b, sizeof b, "Marée : %s +1", TYPES[t].nom); text(b, vx + 100, vy + 20 + vh * 0.2f, 18, HEX(0xffffff), 1, 1, INK);
         snprintf(b, sizeof b, "ensuite : %s", TYPES[u].nom); text(b, vx + 100, vy + 42, 14, HEX(0xe8f6ff), 1, 0, INK); }
+    if (DU.meteo >= 0) {      /* la météo : pour les deux joueurs */
+        const CarteD *m = &CD[DU.meteo]; float vx = W - 252, vy = 20; panelCol(vx, vy, 232, 74, 16, SHADE(m->type >= 0 ? typeCol(m->type) : SKY, 0.45f));
+        dIcone(IC_METEO, vx + 32, vy + 37, 44, 1); dTexteFit(m->nom, vx + 62, vy + 22, 18, 160, INK, 0, 0);
+        if (m->effet == CE_ME_SOIN) snprintf(b, sizeof b, "+%d PV à tous", m->val); else if (m->effet == CE_ME_ENERGIE) snprintf(b, sizeof b, "+%d énergie par tour", m->val);
+        else if (m->effet == CE_ME_TEMPETE) snprintf(b, sizeof b, "-%d PV, sauf %s", m->val, m->type >= 0 ? TYPES[m->type].nom : "");
+        else snprintf(b, sizeof b, m->malus >= 0 ? "+%d %s, -1 %s" : "+%d %s", m->val, m->type >= 0 ? TYPES[m->type].nom : "", m->malus >= 0 ? TYPES[m->malus].nom : "");
+        dTexteFit(b, vx + 62, vy + 50, 15, 162, DOUX2, 0, 0); }
     dCamp(1); dCamp(0);
     for (int i = 0; i < D_PL; i++) { dPlace(1, i); dPlace(0, i); }
+    d3Plateau();                              /* les Animones debout sur leur carte (duel3d.h) */
     /* la main de l'adversaire (le dos des cartes), en haut */
     Camp *e = &DU.J[1]; for (int k = 0; k < e->nmain; k++) dessinCarte(-1, W / 2.f - (e->nmain - 1) * 22.f + k * 44.f - 30, 8, 60, 74, NULL, 1, 1);
     /* ma main */
@@ -1647,7 +1758,7 @@ static void dJeuDraw(void) {
     for (int k = 0; k < c->nmain; k++) { if (k == DU.sel) continue;
         float x = dMainX(k, c->nmain) - 65, y = D_MAIN_Y; int f = DU.zone == 0 && DU.cur == k && !touchMode && DU.tour == 0;
         if (f) { y -= 14; fillRRect(x - 9, y - 9, 148, 193, 18, WITHA(FOCUS, 0.5f)); }
-        dessinCarte(c->main[k], x, y, 130, 163, NULL, 0, DU.tour || dMainJouable(k) ? 1 : 0.6f); }
+        dVarCarte = dStyleDe(0, c->main[k]); dessinCarte(c->main[k], x, y, 130, 163, NULL, 0, DU.tour || dMainJouable(k) ? 1 : 0.6f); dVarCarte = 0; }
     if (DU.sel >= 0 && DU.sel < c->nmain) { float x = dMainX(DU.sel, c->nmain) - 80, y = D_MAIN_Y - 60;   /* la carte choisie : plus grande, levée */
         fillRRect(x - 10, y - 10, 180, 228, 20, WITHA(FOCUS, 0.6f + 0.2f * sinf(gTime * 6))); dessinCarte(c->main[DU.sel], x, y, 160, 200, NULL, 0, 1);
         /* à droite : ce que fait la carte, et ses forces */
@@ -1676,6 +1787,7 @@ static void dJeuDraw(void) {
     for (int i = 0; i < 16; i++) if (DU.pop[i].t > 0) { GA = fminf(1, DU.pop[i].t * 2); text(DU.pop[i].s, DU.pop[i].x, DU.pop[i].y, 28, DU.pop[i].c, 1, 2.5f, HEX(0xffffff)); GA = 1; }
     if (DU.choixAtt >= 0 && DU.tour == 0 && !DU.fini) dChoixDraw();
 }
+static void dJeuTout(void) { d3TapisAvant(); dJeuDraw(); d3TapisAvant(); d3SceneDessiner(); }      /* le tapis (celui d'avant le coup), puis la scène 3D */
 /* un texte qui rétrécit pour tenir dans sa largeur */
 static void dTexteFit(const char *s, float x, float y, float size, float maxW, Col c, int align, float contour) {
     while (size > 13 && textW(s, size) > maxW) size -= 1;
@@ -1702,7 +1814,7 @@ static void dDeckDraw(void) {
         int c = l[k0 + k]; float x, y; dGrilleRect(k, &x, &y); int a = cdPossede(CD[c].id), dd = cdDansDeck(CD[c].id);
         int plein = dd >= a || dd >= DR.copies;
         if (pad && DU.dz == 1 && DU.gsel == k) fillRRect(x - 10, y - 10, 170, 248, 20, WITHA(FOCUS, 0.6f));
-        if (a) { dessinCarte(c, x, y, 150, 188, NULL, 0, plein ? 0.55f : 1); }
+        if (a) dessinCarteMoi(c, x, y, 150, 188, NULL, plein ? 0.55f : 1);
         else { fillRRect(x, y, 150, 188, 14, RGBA(255, 255, 255, 0.12f)); strokeRRect(x, y, 150, 188, 14, 2, RGBA(255, 255, 255, 0.3f)); text("?", x + 75, y + 94, 60, RGBA(255, 255, 255, 0.4f), 1, 0, INK); }
         if (a) { snprintf(b, sizeof b, "x%d", a); text(b, x + 4, y + 206, 18, HEX(0xffffff), 0, 1.5f, INK); }
         if (dd) { snprintf(b, sizeof b, "Deck : %d", dd); pastille(b, x + 102, y + 206, 15, MINT); }
@@ -1740,11 +1852,11 @@ static void dDeckDraw(void) {
     }
     if (nl > D_DL_N) { snprintf(b, sizeof b, "%d - %d sur %d cartes différentes", DU.dlHaut + 1, DU.dlHaut + D_DL_N > nl ? nl : DU.dlHaut + D_DL_N, nl);
         text(b, rx + D_PANW / 2, D_DL_Y + D_DL_N * D_DL_PAS + 10, 14, DOUX2, 1, 0, INK); }
-    static const char *DB_NOM[DB_N] = {"Compléter", "Vider", "Mes decks", "Retour"};
+    static const char *DB_NOM[DB_N] = {"Compléter", "Conseils", "Tout prêts", "Mes decks", "Vider", "Retour"};
     for (int k = 0; k < DB_N; k++) { float x, y, w; dBoutonRect(k, &x, &y, &w);
         const char *nm = k == DB_VIDER && gTime - DU.viderT <= 3 ? "Sûr ?" : DB_NOM[k];
-        Col c = k == DB_COMPLETER ? MINT : k == DB_VIDER ? HEX(0xffd9a8) : k == DB_DECKS ? HEX(0xd6ecff) : GRIS;
-        button(nm, x, y, w, 64, pad && DU.dz == 3 && DU.bsel == k, c); }
+        Col c = k == DB_COMPLETER ? MINT : k == DB_VIDER ? HEX(0xffd9a8) : k == DB_RETOUR ? GRIS : k == DB_CONSEILS ? SUN : HEX(0xd6ecff);
+        button(nm, x, y, w, DB_H, pad && DU.dz == 3 && DU.bsel == k, c); }
     /* les choix d'un filtre */
     if (DU.fpop) {
         int f = DU.fpop - 1, nv = dFiltreN(f), v0 = dFiltreVal(f); fillRect(0, 0, W, DH, RGBA(30, 20, 50, 0.75f));
@@ -1756,7 +1868,7 @@ static void dDeckDraw(void) {
     }
     if (DU.detail >= 0) {
         int c = DU.detail; fillRect(0, 0, W, DH, RGBA(30, 20, 50, 0.7f));
-        if (cdPossede(CD[c].id)) dessinCarte(c, W / 2 - 330, 120, 300, 376, NULL, 0, 1);
+        if (cdPossede(CD[c].id)) dessinCarteMoi(c, W / 2 - 330, 120, 300, 376, NULL, 1);
         else { fillRRect(W / 2 - 330, 120, 300, 376, 24, RGBA(255, 255, 255, 0.15f)); text("?", W / 2 - 180, 308, 120, RGBA(255, 255, 255, 0.5f), 1, 0, INK); }
         const CarteD *d = &CD[c];
         snprintf(b, sizeof b, "%s  -  %s", cdPossede(d->id) ? d->nom : "Carte inconnue", RAR_NOM[d->rarete]); text(b, W / 2 + 40, 150, 26, HEX(0xffffff), 0, 1.5f, INK);
@@ -1778,26 +1890,25 @@ static void duelDraw(void) {
     case DM_HUB: {
         dFond(); enTete("Duel d'Animones", 52);
         button("Retour", 50, 20, 170, 56, 0, GRIS);
-        {   /* le décor : à gauche les deux plus belles cartes de la collection, à droite la pioche (le dos) */
-            int best[2] = {-1, -1}; float bv[2] = {-99, -99};
-            for (int c = 0; c < ncd; c++) { if (!cdPossede(CD[c].id)) continue; float v = CD[c].rarete * 10 + cdValeur(c) + (cdBrillantes(CD[c].id) ? 20 : 0);
-                for (int q = 0; q < 2; q++) if (v > bv[q]) { for (int r = 1; r > q; r--) { bv[r] = bv[r - 1]; best[r] = best[r - 1]; } bv[q] = v; best[q] = c; break; } }
-            float by = 250 + 6 * sinf(gTime * 1.5f);
-            for (int q = 1; q >= 0; q--) if (best[q] >= 0) dessinCarteEx(best[q], 24 + q * 100.f, by + (q == 1 ? -24 : 0), 136, 170, NULL, 0, 1, cdBrillantes(CD[best[q]].id) > 0);
-            for (int q = 0; q < 3; q++) dessinCarte(-1, W - 230 + q * 8.f, 270 - q * 8.f + 6 * sinf(gTime * 1.5f + 1), 150, 188, NULL, 1, 1);
+        {   /* le décor : à gauche la plus belle carte de la collection, à droite la pioche (le dos) */
+            int best = -1; float bv = -99;
+            for (int i = 0; i < P.ncartes; i++) { int c = cdIdx(P.cartes[i].id); if (c < 0) continue; float v = CD[c].rarete * 10 + cdValeur(c) + (P.cartes[i].b ? 20 : 0) + (P.cartes[i].vc ? 30 : 0); if (v > bv) { bv = v; best = c; } }
+            float by = 270 + 6 * sinf(gTime * 1.5f);
+            if (best >= 0) dessinCarteMoi(best, 26, by, 160, 200, NULL, 1);
+            for (int q = 0; q < 3; q++) dessinCarte(-1, W - 200 + q * 8.f, 290 - q * 8.f + 6 * sinf(gTime * 1.5f + 1), 150, 188, NULL, 1, 1);
         }
-        int fait = duelDefiFait();
-        for (int k = 0; k < HB_N; k++) { float x, y; dHubRect(k, &x, &y);
-            Col c = k == HB_ENTRAINEMENT || k == HB_DEFI ? MINT : k == HB_BOOSTERS ? SUN : k == HB_AMIS ? HEX(0xffc8d8) : k == HB_QUITTER ? GRIS : HEX(0xd6ecff);
-            if (k == HB_DEFI && fait) c = HEX(0xd8e8d0);
-            if (k == HB_DEFI) {        /* le défi : ses deux types du jour, dans le bouton */
-                int t1, t2; dDefiTypes(&t1, &t2); button("", x, y, 290, 78, DU.hubSel == k && !touchMode, c);
-                text(HB_NOM[k], x + 145, y + 28, 24, INK, 1, 0, INK);
-                snprintf(b, sizeof b, fait ? "Réussi aujourd'hui !" : "%s et %s : un booster", TYPES[t1].nom, TYPES[t2].nom);
-                text(b, x + 145, y + 56, 15, DOUX2, 1, 0, INK); }
-            else button(HB_NOM[k], x, y, 290, 78, DU.hubSel == k && !touchMode, c); }
+        for (int k = 0; k < HB_N; k++) { float x, y; dHubRect(k, &x, &y); char s[80] = "";
+            Col c = k == HB_DEFI || k == HB_ENTRAINEMENT ? MINT : k == HB_BOOSTERS ? SUN : k == HB_CLASSE || k == HB_COUPE ? HEX(0xffd0a0) : k == HB_AMIS || k == HB_BOURSE ? HEX(0xffc8d8) : k == HB_QUITTER ? GRIS : HEX(0xd6ecff);
+            /* sous chaque nom, où on en est */
+            if (k == HB_DECK) snprintf(s, sizeof s, "Deck : %d / %d", P.ndeck, DR.deck); else if (k == HB_CLASSEUR) snprintf(s, sizeof s, "%d / %d cartes", cdDifferentes(-1), cdTotalExt(-1));
+            else if (k == HB_BOOSTERS) { int n = boostersGardes(); if (n) snprintf(s, sizeof s, "%d à ouvrir !", n); else snprintf(s, sizeof s, "La boutique"); }
+            else if (k == HB_DEFI) snprintf(s, sizeof s, "%d / %d réussis", defisReussis() + duelDefiFait(), d3NbDefis() + 1);
+            else if (k == HB_CLASSE || k == HB_COUPE) { if (!classeHub(k == HB_COUPE, s, sizeof s)) c = HEX(0xd8d0dc); }
+            else if (k == HB_AMIS) snprintf(s, sizeof s, EL.nautres ? "%d joueur%s près de toi" : "Duel ou échange", EL.nautres, EL.nautres > 1 ? "s" : "");
+            else if (k == HB_BOURSE) snprintf(s, sizeof s, "Échanger ses doubles"); else if (k == HB_ENTRAINEMENT) snprintf(s, sizeof s, "Contre l'ordinateur"); else if (k == HB_SCELLE) snprintf(s, sizeof s, "Le samedi");
+            button("", x, y, HB_L, HB_H, DU.hubSel == k && !touchMode, c); dTexteFit(HB_NOM[k], x + HB_L / 2, y + (s[0] ? 32 : 42), 23, HB_L - 24, INK, 1, 0); if (s[0]) dTexteFit(s, x + HB_L / 2, y + 60, 15, HB_L - 24, DOUX2, 1, 0); }
         snprintf(b, sizeof b, "Collection : %d / %d cartes   -   Deck : %d / %d", cdDifferentes(-1), ncd, P.ndeck, DR.deck);
-        text(b, W / 2, DH - 40, 20, HEX(0xffffff), 1, 1.5f, INK);
+        text(b, W / 2, DH - 32, 18, HEX(0xffffff), 1, 1.5f, INK);
         if (dRecompT > 0) { GA = fminf(1, dRecompT); float w = textW(dRecompTxt, 22) + 60; panelCol(W / 2 - w / 2, DH - 110, w, 48, 20, SHADE(SUN, 0.3f)); text(dRecompTxt, W / 2, DH - 86, 22, INK, 1, 0, INK); GA = 1; }
         return; }
     case DM_MAGASIN: dMagasinDraw(); return;
@@ -1831,21 +1942,28 @@ static void duelDraw(void) {
         return; }
     case DM_DECK: dDeckDraw(); return;
     case DM_BOOSTER: dBoosterDraw(); return;
+    case DM_STOCK: dStockDraw(); return;
+    case DM_DEFIS: dDefisDraw(); return;
+    case DM_CONSEILS: dConseilsDraw(); return;
+    case DM_DEPARTS: dDepartsDraw(); return;
+    case DM_CHOISIR: dPickDraw(); return;
+    case DM_CLASSE: classeDraw(); return;
+    case DM_BOURSE: bourseDraw(); return;
     case DM_FIN: {
         dJeuDraw(); fillRect(0, 0, W, DH, RGBA(40, 20, 50, 0.55f));
         panel(W / 2 - 400, 120, 800, 470, 30);
         drawUI(DU.gagnant == 0 ? UI_COUPE : UI_COEUR, W / 2, 200, 100);
         text(DU.gagnant == 0 ? "Victoire !" : "Perdu...", W / 2, 290, 44, INK, 1, 0, INK);
-        if (DU.route) text(DU.gainTxt, W / 2, 350, 24, DOUX2, 1, 0, INK);
+        if (DU.route || DU.special >= 2) dTexteFit(DU.gainTxt, W / 2, 350, 24, 760, DOUX2, 1, 0);
         else if (DU.gagnant == 0 && !DU.entrainement) {
-            text(DU.gainTxt, W / 2, 340, 24, DOUX2, 1, 0, INK);
+            dTexteFit(DU.gainTxt, W / 2, 340, 24, 760, DOUX2, 1, 0);
             if (DU.gainCarte >= 0) { snprintf(b, sizeof b, "Nouvelle carte : %s (%s)", CD[DU.gainCarte].nom, RAR_NOM[CD[DU.gainCarte].rarete]); text(b, W / 2, 380, 24, INK, 1, 0, INK);
                 dessinCarte(DU.gainCarte, W / 2 - 60, 404, 120, 150, NULL, 0, 1); }
         } else if (DU.gagnant != 0) text("Change ton deck et retente ta chance !", W / 2, 350, 24, DOUX2, 1, 0, INK);
         else text("Bien joué ! (un entraînement ne rapporte rien)", W / 2, 350, 22, DOUX2, 1, 0, INK);
         text(touchMode ? "Touche pour continuer" : "A : continuer", W / 2, DH - 70, 20, HEX(0xffffff), 1, 1.5f, INK);
         return; }
-    default: dJeuDraw(); return;
+    default: dJeuTout(); return;
     }
 }
 
@@ -1888,7 +2006,7 @@ static void dCarteTexte(int c, float x, float y, float w) {
 
 /* ---------------------------------------------------------------- le classeur : la récompense d'une édition complète */
 static void duelClasseurVerif(void) {
-    duelCharger();
+    duelCharger(); albumVerif();
     for (int e = 0; e < nexd; e++) {
         char cle[48]; snprintf(cle, sizeof cle, "classeur:%s", EXD[e].id);
         if (hasDrap(cle) || cdDifferentes(e) < cdTotalExt(e) || !cdTotalExt(e)) continue;
@@ -1960,6 +2078,7 @@ static int dMagasinUpdate(void) {
         if (pick == BO_ELEMENTAIRE) { if (P.argent < DR.boPrix[pick]) { sfx_back(); toast("Tu n'as pas assez de pièces."); } else { int l[16]; DU.magChoixType = 1; DU.magType = dMagTypes(DU.magExt, l) ? l[0] : 0; sfx_ok(); } }
         else dAcheter(pick, -1);
         return 0; }
+    if (DIN.menu || DIN.y || tapIn(W - 206, DH - 92, 190, 70)) { sfx_ok(); dStockOuvrir(); return 0; }
     if (DIN.back || tapIn(40, DH - 92, 220, 70)) { sfx_back(); if (DU.retour == SUB_BOUTIQUE) { sub = SUB_BOUTIQUE; return 0; } DU.mode = DM_HUB; return 0; }
     return 0;
 }
@@ -2015,6 +2134,7 @@ static void dMagasinDraw(void) {
         wrapText(BO_AIDE[k], x + 16, y + 250, 228, 15, DOUX2, 18, -1, 1);
         snprintf(b, sizeof b, "%d pièces", DR.boPrix[k]); pastille(b, x + 130, y + 312, 20, cher ? HEX(0xf0b0b0) : SUN); }
     button("Retour", 40, DH - 92, 220, 70, 0, GRIS);
+    snprintf(b, sizeof b, "Ma réserve (%d)", boostersGardes()); button("", W - 206, DH - 92, 190, 70, 0, boostersGardes() ? MINT : HEX(0xd6ecff)); dTexteFit(padLab(ACT_MENU, b), W - 111, DH - 58, 21, 172, INK, 1, 0);
     if (DU.magChoixType) {
         fillRect(0, 0, W, DH, RGBA(30, 20, 50, 0.7f)); panel(W / 2.f - 500, 220, 1000, 310, 26);
         text("Booster Élémentaire : quel type ?", W / 2, 260, 28, INK, 1, 0, INK);
@@ -2035,8 +2155,10 @@ static void dRetourner(int k) {
     if (DU.boBrille[k]) { if (!sonPerso(SN_DUEL_BRILLANTE) && !sonPerso(SN_DUEL_RARE)) sfx_level(); }
     else if (d->rarete >= CR_RARE) { if (!sonPerso(SN_DUEL_RARE)) sfx_level(); }
     else sfx_move();
+    if (d3BelleCarte(DU.bo[k], DU.boVar[k])) d3Vitrine(DU.bo[k], DU.boVar[k]);          /* une légendaire ou une variante : l'Animone sort de sa carte */
 }
 static int dBoosterUpdate(float dt) {
+    if (d3Maj(dt)) return 0;
     DU.boT += dt;
     for (int k = 0; k < DU.bn; k++) if (DU.boRet[k]) DU.boFlipT[k] += dt;
     if (DU.boPhase == 0) { if (DIN.ok || DIN.tap) { DU.boPhase = 1; DU.boOuvT = 0; if (!sonPerso(SN_DUEL_OUVRIR)) DSON(SN_DUEL_BOOSTER, sfx_item()); } return 0; }
@@ -2053,6 +2175,7 @@ static int dBoosterUpdate(float dt) {
     if (DU.boT < 0.4f) return 0;
     if (DIN.ok || DIN.tap || DIN.back) {
         sfx_ok(); duelClasseurVerif();
+        if (DU.boDepuisMag == 2) { DU.boDepuisMag = 0; dStockOuvrir(); return 0; }           /* un booster gardé */
         if (DU.boDepuisMag) { DU.boDepuisMag = 0; DU.mode = DM_MAGASIN; return 0; }
         if (DU.retour == SUB_BOUTIQUE) { sub = SUB_BOUTIQUE; return 0; }
         if (DU.defiJour) { DU.defiJour = 0; DU.mode = DM_HUB; return 0; }
@@ -2084,13 +2207,14 @@ static void dBoosterDraw(void) {
         if (!face) { dessinCarte(-1, cx - ww / 2, y, ww, h, NULL, 1, 1);
             if (DU.boPhase == 2 && !DU.boRet[k] && !touchMode) { int prochaine = 1; for (int q = 0; q < k; q++) if (!DU.boRet[q]) prochaine = 0;
                 if (prochaine) strokeRRect(cx - w / 2 - 6, y - 6, w + 12, h + 12, 14, 4, WITHA(FOCUS, 0.6f + 0.3f * sinf(gTime * 6))); } }
-        else { dessinCarteEx(DU.bo[k], cx - ww / 2, y, ww, h, NULL, 0, 1, DU.boBrille[k]);
+        else { dVarCarte = DU.boVar[k]; dessinCarteEx(DU.bo[k], cx - ww / 2, y, ww, h, NULL, 0, 1, DU.boBrille[k]); dVarCarte = 0;
             if (t >= 1) { if (DU.boNouv[k]) pastille("Nouvelle !", cx, y + h + 22, 17, SHADE(SUN, 0.2f));
-                text(DU.boBrille[k] ? "Brillante !" : RAR_NOM[d->rarete], cx, y + h + 54, 19, DU.boBrille[k] ? HSV(fmodf(gTime * 0.3f, 1), 0.4f, 1) : d->rarete ? HEX(0xffe39a) : HEX(0xffffff), 1, 1.5f, INK); } }
+                text(DU.boVar[k] ? "Variante rare !" : DU.boBrille[k] ? "Brillante !" : RAR_NOM[d->rarete], cx, y + h + 54, 19, DU.boBrille[k] ? HSV(fmodf(gTime * 0.3f, 1), 0.4f, 1) : d->rarete ? HEX(0xffe39a) : HEX(0xffffff), 1, 1.5f, INK); } }
     }
     if (DU.boPhase == 2) { text(touchMode ? "Touche une carte pour la retourner" : "A : retourner la carte suivante", W / 2, DH - 56, 22, HEX(0xffffff), 1, 1.5f, INK);
         button(padLab(ACT_MENU, "Tout retourner"), W - 290, DH - 92, 250, 70, 0, HEX(0xd6ecff)); }
     else text(touchMode ? "Touche pour continuer" : "A : continuer", W / 2, DH - 56, 22, HEX(0xffffff), 1, 1.5f, INK);
+    d3SceneDessiner();
 }
 
 /* ---------------------------------------------------------------- le classeur : un par édition, les cases vides à compléter */
@@ -2102,17 +2226,22 @@ static int dClListe(int e, int *l) { int n = 0; for (int c = 0; c < ncd; c++) if
 static int dClasseurUpdate(void) {
     int e = DU.classExt; if (e < 0 || e >= nexd) e = DU.classExt = 0;
     int l[MAXCD], n = dClListe(e, l), parPage = dClCols() * 3, pages = (n + parPage - 1) / parPage; if (pages < 1) pages = 1;
-    if (DU.detail >= 0) { if (DIN.ok || DIN.back || DIN.tap) { DU.detail = -1; sfx_back(); } return 0; }
+    if (DU.detail >= 0) return dAlbumDetailUpdate();
     int le[MAXEXD], ne = dExtListe(1, le), p = dOngletPos(le, ne, e); if (!ne) { le[0] = 0; ne = 1; }
     if (DIN.lb) { DU.classExt = le[(p + ne - 1) % ne]; DU.classPage = 0; sfx_move(); return 0; }
     if (DIN.rb) { DU.classExt = le[(p + 1) % ne]; DU.classPage = 0; sfx_move(); return 0; }
-    if (DIN.left && DU.classPage > 0) { DU.classPage--; sfx_move(); } if (DIN.right && DU.classPage < pages - 1) { DU.classPage++; sfx_move(); }
+    int cols = dClCols(), ici = n - DU.classPage * parPage; if (ici > parPage) ici = parPage;          /* à la manette : une case, et les pages au bout des lignes */
+    if (DIN.left) { if (DU.gsel % cols) DU.gsel--; else if (DU.classPage > 0) { DU.classPage--; DU.gsel += cols - 1; } sfx_move(); }
+    if (DIN.right) { if (DU.gsel % cols < cols - 1 && DU.gsel + 1 < ici) DU.gsel++; else if (DU.classPage < pages - 1) { DU.classPage++; DU.gsel -= DU.gsel % cols; } sfx_move(); }
+    if (DIN.up && DU.gsel >= cols) { DU.gsel -= cols; sfx_move(); } if (DIN.down && DU.gsel + cols < ici) { DU.gsel += cols; sfx_move(); }
+    ici = n - DU.classPage * parPage; if (ici > parPage) ici = parPage; if (DU.gsel >= ici) DU.gsel = ici - 1; if (DU.gsel < 0) DU.gsel = 0;
+    if (DIN.ok && ici > 0) { DU.detail = l[DU.classPage * parPage + DU.gsel]; sfx_ok(); return 0; }
     float cw, x0; dOngletsRect(ne, 90, &cw, &x0);
     for (int q = 0; q < ne; q++) if (tapIn(x0 + q * cw, 84, cw - 6, 60)) { DU.classExt = le[q]; DU.classPage = 0; sfx_move(); return 0; }
     if (DU.classPage > 0 && tapIn(W / 2.f - 330, DH - 84, 120, 66)) { DU.classPage--; sfx_move(); }
     if (DU.classPage < pages - 1 && tapIn(W / 2.f + 210, DH - 84, 120, 66)) { DU.classPage++; sfx_move(); }
     int k0 = DU.classPage * parPage;
-    for (int k = 0; k < parPage && k0 + k < n; k++) { float x, y; dClRect(k, &x, &y); if (tapIn(x, y, D_CL_W, D_CL_H) && cdPossede(CD[l[k0 + k]].id)) { DU.detail = l[k0 + k]; sfx_ok(); return 0; } }
+    for (int k = 0; k < parPage && k0 + k < n; k++) { float x, y; dClRect(k, &x, &y); if (tapIn(x, y, D_CL_W, D_CL_H)) { DU.gsel = k; DU.detail = l[k0 + k]; sfx_ok(); return 0; } }
     if (DIN.back || tapIn(40, DH - 84, 200, 66)) { sfx_back(); DU.mode = DM_HUB; }
     return 0;
 }
@@ -2120,7 +2249,7 @@ static void dClasseurDraw(void) {
     dFond(); char b[200];
     int e = DU.classExt; if (e < 0 || e >= nexd) e = 0;
     int l[MAXCD], n = dClListe(e, l), parPage = dClCols() * 3, pages = (n + parPage - 1) / parPage; if (pages < 1) pages = 1;
-    enTete("Mon classeur", 40);
+    enTete("Mon album", 40);
     int le[MAXEXD], ne = dExtListe(1, le); float cw, x0; dOngletsRect(ne, 90, &cw, &x0);
     for (int i = 0; i < ne; i++) { int q = le[i], on = q == e; panelCol(x0 + i * cw, 84, cw - 6, 60, 14, on ? SHADE(EXD[q].coul, 0.4f) : RGBA(255, 255, 255, 0.45f));
         dSymbole(q, x0 + i * cw + (cw - 6) / 2, 114, 40, on ? 1 : 0.7f); if (duelEditionComplete(q)) starShape(x0 + i * cw + cw - 18, 90, 8, HEX(0xffd23f)); }
@@ -2131,18 +2260,20 @@ static void dClasseurDraw(void) {
     else { snprintf(b, sizeof b, "Complète : +%d pièces et une légendaire brillante", DR.recompense * tot); text(b, W - 60, 166, 16, HEX(0xfff6e0), 2, 1.5f, INK); }
     int k0 = DU.classPage * parPage;
     for (int k = 0; k < parPage && k0 + k < n; k++) { int c = l[k0 + k]; float x, y; dClRect(k, &x, &y);
-        if (cdPossede(CD[c].id)) { dessinCarteEx(c, x, y, D_CL_W, D_CL_H, NULL, 0, 1, cdBrillantes(CD[c].id) > 0);
+        if (!touchMode && k == DU.gsel && DU.detail < 0) fillRRect(x - 7, y - 7, D_CL_W + 14, D_CL_H + 14, 14, WITHA(FOCUS, 0.7f));
+        if (cdPossede(CD[c].id)) { dessinCarteMoi(c, x, y, D_CL_W, D_CL_H, NULL, 1);
             snprintf(b, sizeof b, "%03d", CD[c].num); text(b, x + D_CL_W / 2, y + D_CL_H + 11, 13, HEX(0xffffff), 1, 1.2f, INK); }
         else { fillRRect(x, y, D_CL_W, D_CL_H, 10, RGBA(255, 255, 255, 0.08f)); strokeRRect(x, y, D_CL_W, D_CL_H, 10, 2, RGBA(255, 255, 255, 0.28f));
-            snprintf(b, sizeof b, "%03d", CD[c].num); text(b, x + D_CL_W / 2, y + D_CL_H / 2, 22, RGBA(255, 255, 255, 0.45f), 1, 0, INK); } }
+            if (CD[c].esp >= 0) drawEsp(CD[c].esp, x + D_CL_W / 2, y + D_CL_H * .74f, D_CL_H * .5f, 0, .55f, HEX(0x181228));      /* une silhouette, comme dans l'Animopédia */
+            else dIcone(dIconeEffet(&CD[c]), x + D_CL_W / 2, y + D_CL_H * .46f, 34, .25f);
+            snprintf(b, sizeof b, "%03d", CD[c].num); text(b, x + D_CL_W / 2, y + D_CL_H * .87f, 18, RGBA(255, 255, 255, 0.45f), 1, 0, INK); } }
     button("Retour", 40, DH - 84, 200, 66, 0, GRIS);
     if (DU.classPage > 0) button("<", W / 2.f - 330, DH - 84, 120, 66, 0, GRIS);
     if (DU.classPage < pages - 1) button(">", W / 2.f + 210, DH - 84, 120, 66, 0, GRIS);
     snprintf(b, sizeof b, "Page %d / %d", DU.classPage + 1, pages); text(b, W / 2, DH - 51, 20, HEX(0xffffff), 1, 1.5f, INK);
-    if (!touchMode) text("LB / RB : édition", W - 40, DH - 51, 16, HEX(0xffffff), 2, 1.5f, INK);
-    if (DU.detail >= 0) { int c = DU.detail; fillRect(0, 0, W, DH, RGBA(30, 20, 50, 0.75f));
-        dessinCarteEx(c, W / 2.f - 360, 110, 300, 376, NULL, 0, 1, cdBrillantes(CD[c].id) > 0);
-        dCarteTexte(c, W / 2.f - 30, 130, 420); }
+    if (!touchMode) text("LB / RB : édition   A : voir", W - 40, DH - 46, 16, HEX(0xffffff), 2, 1.5f, INK);
+    albumBandeau();
+    if (DU.detail >= 0) dAlbumDetailDraw();
 }
 
 /* ---------------------------------------------------------------- les éditions : leur thème, leur mécanique, où on en est */
@@ -2177,6 +2308,7 @@ static const char *duelDeckTexte(void) {
     cJSON *defs = cJSON_CreateArray();
     for (int i = 0; i < P.ndeck; i++) { int deja = 0; for (int q = 0; q < i; q++) if (!strcmp(P.deck[q], P.deck[i])) deja = 1;
         cJSON *d = deja ? NULL : cpDef(P.deck[i]); if (d) cJSON_AddItemToArray(defs, d); }
+    { cJSON *st = dStylesTexte(); if (st) cJSON_AddItemToArray(defs, st); }              /* les variantes rares que je montre (un jeu plus ancien les ignore) */
     if (cJSON_GetArraySize(defs)) { char *t = cJSON_PrintUnformatted(defs);
         if (t && l + strlen(t) + 2 < sizeof dMonDeck) snprintf(dMonDeck + l, sizeof dMonDeck - l, "\n%s", t); free(t); }
     cJSON_Delete(defs);
@@ -2229,7 +2361,7 @@ static void dNetActions(cJSON *j) {
 static void dNetDeck(Camp *c, const char *liste) {
     char l[1600]; snprintf(l, sizeof l, "%s", liste); c->ndeck = 0;
     const char *nl = strchr(liste, '\n');                       /* les fiches de ses cartes perso */
-    if (nl) { cJSON *a = cJSON_Parse(nl + 1); cJSON *it; cJSON_ArrayForEach(it, a) cpVisiteur(it); cJSON_Delete(a); }
+    if (nl) { cJSON *a = cJSON_Parse(nl + 1); cJSON *it; cJSON_ArrayForEach(it, a) { cJSON *st = cJSON_GetObjectItem(it, "styles"); if (!st) cpVisiteur(it); else if (c == &DU.J[1]) dStylesLire(st); } cJSON_Delete(a); }
     char *coupe = strchr(l, '\n'); if (coupe) *coupe = 0;
     for (char *t = strtok(l, ","); t && c->ndeck < 40; t = strtok(NULL, ",")) { int k = cdIdx(t); if (k >= 0) c->deck[c->ndeck++] = k; }
 }
@@ -2258,6 +2390,7 @@ static int dAttenteUpdate(float dt) {
         cJSON_Delete(j);
     }
     if (DU.mode == DM_ATTENTE && (DU.netT > 25 || DIN.back)) { toast(DU.netT > 25 ? "L'autre joueur ne répond pas." : "Duel annulé."); dQuitterEnLigne(1);
+        if (DU.specialVoulu >= 2) { classeRatee(); return 0; }
         if (DU.route) { DU.route = 0; routeDirectRate(); }      /* le tournoi : la ronde se jouera contre un autre adversaire */
         return 1; }
     return 0;
@@ -2285,6 +2418,8 @@ static void dEnLigneMaj(float dt) {
     DU.netT += dt;
     if (DU.netT > 2.0f && DU.netEnvoi > 0) { DU.netT = 0; for (int n = DU.netEnvoi > 4 ? DU.netEnvoi - 4 : 1; n <= DU.netEnvoi; n++) {
         char b[96]; snprintf(b, sizeof b, ",\"tour\":%d,\"action\":\"%s\"", n, dMesAct[n]); dEnvoyer(b); } }
+    /* l'autre abandonne pendant mon tour : on le sait tout de suite, sans attendre que je finisse mon tour */
+    if (DU.mode == DM_JEU && !DU.fini && DU.tour == 0 && DU.netVu < dNetN && dNetAct[DU.netVu + 1][0] == 'x') { DU.netVu++; DU.fini = 1; DU.gagnant = 0; duelBan("L'autre joueur abandonne."); }
     if (DU.mode == DM_JEU && !DU.fini && dNetAbandon && DU.netVu >= dNetN) { DU.fini = 1; DU.gagnant = 0; duelBan("L'autre joueur a quitté le duel."); }
 }
 /* au tour de l'autre joueur : ses actions, une à une (pour qu'on voie ce qu'il fait) ; renvoie 1 s'il en reste à attendre */
@@ -2324,6 +2459,7 @@ static void dTrocEnvoyer(void) {
     int l[MAXCD], n = dTrocListe(l); if (DU.trSel >= n) DU.trSel = n - 1; if (DU.trSel < 0) return;
     const char *id = CD[l[DU.trSel]].id; int b = cdBrillantes(id) >= cdPossede(id);   /* une brillante seulement s'il n'a que ça */
     cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "carte", id); cJSON_AddNumberToObject(o, "b", b);
+    { char v[260]; if (cdPossede(id) == 1 && cdVariantesTexte(id, v, sizeof v)) cJSON_AddStringToObject(o, "v", v); }      /* le dernier exemplaire part avec ses variantes */
     cJSON *df = cpDef(id); if (df) cJSON_AddItemToObject(o, "def", df);      /* une carte perso : sa fiche voyage avec elle */
     char *ms = cJSON_PrintUnformatted(o); cJSON_Delete(o); if (!ms) return;
     cJSON *w = cJSON_CreateObject(); cJSON_AddStringToObject(w, "mon", ms); cJSON_AddNumberToObject(w, "valide", DU.trValide); free(ms);
@@ -2342,11 +2478,11 @@ static int dTrocUpdate(float dt) {
         if (sien[0]) { cJSON *sj = cJSON_Parse(sien); if (sj) { cJSON *df = cJSON_GetObjectItem(sj, "def");
             DU.trSien = cdIdx(jstr(sj, "carte", "")); if (DU.trSien < 0) DU.trSien = cpVisiteur(df);
             if (fini && DU.trSien >= 0 && CD[DU.trSien].vis) cpImporter(df);          /* sa carte perso entre dans mes cartes */
-            DU.trSienB = (int)jnum(sj, "b", 0); cJSON_Delete(sj); } } char raison[140]; snprintf(raison, sizeof raison, "%s", jstr(j, "raison", ""));
+            DU.trSienB = (int)jnum(sj, "b", 0); snprintf(DU.trSienV, sizeof DU.trSienV, "%s", jstr(sj, "v", "")); cJSON_Delete(sj); } } char raison[140]; snprintf(raison, sizeof raison, "%s", jstr(j, "raison", ""));
         cJSON_Delete(j);
         if (fini && DU.trSien >= 0 && DU.trSel < n) {
             const char *mien = CD[l[DU.trSel]].id; int b = cdBrillantes(mien) >= cdPossede(mien); char msg[200];
-            cdEnlever(mien, b); cdAjouterB(CD[DU.trSien].id, 1, DU.trSienB); deckNettoyer();
+            cdEnlever(mien, b); cdAjouterB(CD[DU.trSien].id, 1, DU.trSienB); cdVariantesRecevoir(CD[DU.trSien].id, DU.trSienV); deckNettoyer();
             snprintf(msg, sizeof msg, "Tu as donné %s et tu reçois %s%s !", CD[l[DU.trSel]].nom, CD[DU.trSien].nom, DU.trSienB ? " (brillante)" : "");
             toast(msg); sfx_capture(); duelClasseurVerif(); autoSauver(SA_ECHANGE); DU.enLigne = 0; netMode(1, NULL); return 1; }
         if (fini || annule) { toast(raison[0] ? raison : "Échange annulé."); DU.enLigne = 0; netMode(1, NULL); return 1; } }
@@ -2373,7 +2509,7 @@ static void dTrocDraw(void) {
     int l[MAXCD], n = dTrocListe(l), parPage = D_TR_COLS * D_TR_LIG, k0 = DU.trPage * parPage, pages = (n + parPage - 1) / parPage; if (pages < 1) pages = 1;
     for (int k = 0; k < parPage && k0 + k < n; k++) { float x = 40 + (k % D_TR_COLS) * 118.f, y = 110 + (k / D_TR_COLS) * 158.f; int c = l[k0 + k];
         if (k0 + k == DU.trSel) fillRRect(x - 7, y - 7, 118, 144, 14, WITHA(FOCUS, 0.7f));
-        dessinCarteEx(c, x, y, 104, 130, NULL, 0, 1, cdBrillantes(CD[c].id) > 0);
+        dessinCarteMoi(c, x, y, 104, 130, NULL, 1);
         snprintf(b, sizeof b, "x%d", cdPossede(CD[c].id)); text(b, x + 52, y + 142, 14, HEX(0xffffff), 1, 1.2f, INK); }
     if (DU.trPage > 0) button("<", 40, DH - 92, 100, 70, 0, GRIS);
     if (DU.trPage < pages - 1) button(">", 370, DH - 92, 100, 70, 0, GRIS);

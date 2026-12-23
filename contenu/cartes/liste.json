@@ -275,6 +275,11 @@
   "interieur": false
  },
  {
+  "id": "club-cartes",
+  "nom": "Le Club des Cartes",
+  "interieur": true
+ },
+ {
   "id": "col-des-neiges",
   "nom": "Col des Neiges",
   "interieur": false

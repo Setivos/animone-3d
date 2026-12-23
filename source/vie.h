@@ -1067,9 +1067,16 @@ static void vieSauver(cJSON *j) {
       if (P.cpDefs[0]) { cJSON *cp = cJSON_Parse(P.cpDefs); if (cp) cJSON_AddItemToObject(vi, "cartesPerso", cp); } }
     if (P.ncartes) { cJSON *cj = cJSON_AddObjectToObject(j, "cartesDuel"), *a; for (int i = 0; i < P.ncartes; i++) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].n);   /* duel.h */
         cj = cJSON_AddObjectToObject(j, "cartesBrillantes"); for (int i = 0; i < P.ncartes; i++) if (P.cartes[i].b > 0) cJSON_AddNumberToObject(cj, P.cartes[i].id, P.cartes[i].b);
+        cj = cJSON_AddObjectToObject(j, "cartesVariantes"); a = cJSON_AddObjectToObject(j, "cartesStyle");      /* leurs variantes rares, par leur nom */
+        for (int i = 0; i < P.ncartes; i++) { char t[260]; size_t l = 0; t[0] = 0; if (P.cartes[i].var) variantesCharger();
+            for (int k = 0; k < VARI.n; k++) if (P.cartes[i].var >> k & 1) l += (size_t)snprintf(t + l, l < sizeof t ? sizeof t - l : 0, "%s%s", l ? "," : "", VARI.v[k].id);
+            if (t[0]) cJSON_AddStringToObject(cj, P.cartes[i].id, t); const Variante *q = t[0] ? varianteDeNum(P.cartes[i].vc) : NULL; if (q) cJSON_AddStringToObject(a, P.cartes[i].id, q->id); }
         a = cJSON_AddArrayToObject(j, "deckDuel"); for (int i = 0; i < P.ndeck; i++) cJSON_AddItemToArray(a, cJSON_CreateString(P.deck[i]));
         a = cJSON_AddArrayToObject(j, "decksDuel"); for (int i = 0; i < 10; i++) { cJSON *o = cJSON_CreateObject();
             cJSON_AddStringToObject(o, "nom", P.dkNom[i]); cJSON_AddStringToObject(o, "cartes", P.dkCartes[i]); cJSON_AddItemToArray(a, o); } }
+    if (P.nboosters) { cJSON *a = cJSON_AddArrayToObject(j, "boostersDuel"); for (int i = 0; i < P.nboosters; i++) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, "ext", P.boosters[i].ext);
+        cJSON_AddNumberToObject(o, "sorte", P.boosters[i].sorte); cJSON_AddNumberToObject(o, "type", P.boosters[i].type); cJSON_AddNumberToObject(o, "n", P.boosters[i].n); cJSON_AddItemToArray(a, o); } }
+    if (P.dfJour[0]) { cJSON *o = cJSON_AddObjectToObject(j, "defisDuel"); cJSON_AddStringToObject(o, "jour", P.dfJour); cJSON_AddNumberToObject(o, "pris", P.dfPris); cJSON_AddItemToObject(o, "prog", cJSON_CreateIntArray(P.dfProg, 8)); }
     craftSauver(j); villageSauver(j); maisonSauver(j); succesSauver(j);
 }
 static void vieCharger(cJSON *j) {
@@ -1104,6 +1111,14 @@ static void vieCharger(cJSON *j) {
         snprintf(P.cartes[P.ncartes].id, sizeof P.cartes[0].id, "%s", o->string); P.cartes[P.ncartes].b = 0; P.cartes[P.ncartes++].n = o->valueint; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesBrillantes")) if (cJSON_IsNumber(o) && o->string && o->valueint > 0)
         for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, o->string)) { P.cartes[i].b = o->valueint > P.cartes[i].n ? P.cartes[i].n : o->valueint; break; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "cartesVariantes")) if (cJSON_IsString(o) && o->string)
+        for (int i = 0; i < P.ncartes; i++) if (!strcmp(P.cartes[i].id, o->string)) { char t[260]; snprintf(t, sizeof t, "%s", o->valuestring);
+            for (char *q = strtok(t, ","); q; q = strtok(NULL, ",")) { int k = varianteIdx(q); if (k) P.cartes[i].var |= 1 << (k - 1); }
+            int k = varianteIdx(jstr(cJSON_GetObjectItem(j, "cartesStyle"), o->string, "")); P.cartes[i].vc = k && P.cartes[i].var >> (k - 1) & 1 ? k : 0; break; }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "boostersDuel")) if (P.nboosters < 24 && jnum(o, "n", 0) > 0) { snprintf(P.boosters[P.nboosters].ext, sizeof P.boosters[0].ext, "%s", jstr(o, "ext", ""));
+        P.boosters[P.nboosters].sorte = (int)jnum(o, "sorte", 0); P.boosters[P.nboosters].type = (int)jnum(o, "type", -1); P.boosters[P.nboosters++].n = (int)jnum(o, "n", 1); }
+    if ((x = cJSON_GetObjectItem(j, "defisDuel"))) { snprintf(P.dfJour, sizeof P.dfJour, "%s", jstr(x, "jour", "")); P.dfPris = (int)jnum(x, "pris", 0);
+        int k = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(x, "prog")) if (k < 8) P.dfProg[k++] = o->valueint; }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "deckDuel")) if (cJSON_IsString(o) && P.ndeck < 40) snprintf(P.deck[P.ndeck++], sizeof P.deck[0], "%s", o->valuestring);
     { int dk = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "decksDuel")) if (dk < 10) { snprintf(P.dkNom[dk], sizeof P.dkNom[0], "%s", jstr(o, "nom", ""));
           snprintf(P.dkCartes[dk], sizeof P.dkCartes[0], "%s", jstr(o, "cartes", "")); dk++; } }

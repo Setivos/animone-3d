@@ -511,13 +511,14 @@ static cJSON *essaiDecorsCarte(void);   /* autotest.h : la carte d'essai des dé
 static int carteVariante(const char *id, char *out, size_t n);   /* vivant.h : une variante après un exploit (vivant.json) */
 static void fermeAcces(const char *id, cJSON *j);                 /* ferme.h : le chemin de la ferme, depuis le ranch */
 static void chantier3dCarte(const char *id, cJSON *j);            /* vivant.h : les Grands Chantiers finis ajoutent leurs décors */
+static void clubCarte(const char *id, cJSON *j);                  /* duel_club.h : le Club des Cartes dans sa ville */
 static float meubleAngle(int x, int z);                           /* maison.h : dos au mur le plus proche */
 static void maison3dCarte(const char *id, cJSON *j);              /* maison_plus.h : les agrandissements de la maison */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
-    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j);
+    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
     C.ndetails = 0;
