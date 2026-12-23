@@ -160,7 +160,7 @@ static void voieFaire(void) {
     static const char *DEC[] = {"arbre", "sapin", "sapin-enneige", "palmier", "bambou", "cerisier", "arbre-mort", "arbre-tropical", "cactus", "arbre-fleuri", "rocher-noir"}; const char *deco = !strcmp(C.ambNom, "desert") ? "cactus" : !strcmp(C.ambNom, "neige") ? "sapin-enneige" : !strcmp(C.ambNom, "brumefer") ? "arbre-mort" : !strcmp(C.ambNom, "volcan") ? "rocher-noir" : DEC[0];
     for (float x = TR.x0 - 1; x < TR.x1 + 1 && TR.nvoie < 12; x += 10) { Constr c = {0}; float b = fminf(x + 10, TR.x1 + 1);
         cBoite(&c, transfo(v3((x + b) / 2, -.62f, -3.3f), v3(0, 0, 0), v3((b - x) / 2, .6f, 3.3f)), sol, 0); voieRails(&c, fmaxf(x, TR.x0 + .2f), fminf(b, TR.x1 - .2f));
-        for (float t = x + 1.2f; t < b - .5f; t += 3.1f) { int v0 = c.n; float h = hachef((int)(t * 3), 7, 3); V3 p = v3(t + h * .8f, -.02f, -3.6f - hachef((int)(t * 3), 5, 1) * 1.6f); DECOR_ANGLE = h * 6; decorJSONDessiner(&c, deco, p, -1, -1, 1); DECOR_ANGLE = DECOR_SANS_ANGLE; saisonDecor(&c, v0, deco, p, 0, 0, 0); }
+        for (float t = x + 1.6f; t < b - .5f; t += 5.2f) { int v0 = c.n; float h = hachef((int)(t * 3), 7, 3); V3 p = v3(t + h * .8f, -.02f, -3.6f - hachef((int)(t * 3), 5, 1) * 1.6f); DECOR_ANGLE = h * 6; decorJSONDessiner(&c, deco, p, -1, -1, 1); DECOR_ANGLE = DECOR_SANS_ANGLE; saisonDecor(&c, v0, deco, p, 0, 0, 0); }
         TR.voie[TR.nvoie++] = envoyer(&c); }
 }
 
