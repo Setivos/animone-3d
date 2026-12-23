@@ -293,17 +293,19 @@ static void atdCarte(const char *id, int n, int b, int v);
 /* le duel classé et la bourse d'échange entre Sam et Zoé (duel_club.h) : Sam pose une annonce, ils se trouvent en direct, Sam abandonne, Zoé fait l'échange ;
    zoe : la deuxième console. Renvoie 1 quand c'est fini. */
 static int atlDuelClasse(int zoe) {
-    static int ph; static Uint32 t0; static char don[40]; int c; if (!t0) t0 = SDL_GetTicks();
-    if (ph < 90 && SDL_GetTicks() - t0 > 100000) { SDL_Log("[test] duel classé : bloqué (%d) %s", ph, netErreur); verifier(0, "le duel classé avance"); ph = 90; }
+    static int ph; static Uint32 t0; static float tj; static char don[40]; int c; if (!t0) t0 = SDL_GetTicks();
+    if (ph < 90 && SDL_GetTicks() - t0 > 240000) { SDL_Log("[test] duel classé : bloqué (%d) %s", ph, netErreur); verifier(0, "le duel classé avance"); ph = 90; }
     switch (ph) {
     case 0: M.nlignes = 0; MN.page = PG_AUCUNE; duelCharger(); duelDeckDepart();
         if (!zoe) { for (c = 0; c < ncd; c++) if (CD[c].sorte == CS_ANIMONE && CD[c].rarete == CR_RARE) break; snprintf(don, sizeof don, "%s", CD[c].id); atdCarte(don, 1, 1, 2);
             bourseOuvrir(); verifier(DU.mode == DM_BOURSE && !BO.nl, "la bourse d'échange, vide"); int v = -1; for (int k = 0; k < ncd && v < 0; k++) if (CD[k].sorte == CS_SORT && cdPossede(CD[k].id)) v = k; BO.pris = cdIdx(don); int q = cdPossede(don); boVeut(v);
             verifier(BO.nl == 1 && BO.a[0].mien && BO.a[0].b == (q == 1) && cdPossede(don) == q - 1, "ma carte brillante et sa variante sont à la bourse, plus dans ma collection"); capture("86-bourse"); }
         classeOuvrir(0); verifier(DU.mode == DM_CLASSE && CL.points == 900 && CL.rang[0], "le duel classé : mes points de départ et mon rang"); clChercher(); ph = 1; break;
-    case 1: if (DU.enLigne && DU.mode == DM_JEU) { SDL_Log("[test] en direct contre %s, spécial %d", DU.nom, DU.special); verifier(DU.special == 2 && !strcmp(DU.nom, zoe ? "Sam" : "Zoe"), "les deux joueurs se trouvent : le duel classé commence en direct"); t0 = SDL_GetTicks(); ph = 2; }
+    case 1: if (DU.enLigne && (DU.mode == DM_JEU || (zoe && DU.mode == DM_FIN))) {      /* (machine lente : Sam a pu abandonner avant que Zoé voie le duel) */
+            SDL_Log("[test] en direct contre %s, spécial %d", DU.nom, DU.special); verifier(DU.special == 2 && !strcmp(DU.nom, zoe ? "Sam" : "Zoe"), "les deux joueurs se trouvent : le duel classé commence en direct"); t0 = SDL_GetTicks(); tj = gTime; ph = 2; }
         else if (DU.mode == DM_JEU) { verifier(0, "un duel en direct, pas contre l'ordinateur"); ph = 90; } break;
-    case 2: if (!zoe && SDL_GetTicks() - t0 > 2500) { capture("87-duel-classe-direct"); dAbandon(0); ph = 3; } if (zoe) ph = 3; break;
+    case 2:      /* en temps du jeu, pas en vrai temps : sur une machine lente, Zoé met longtemps à voir que Sam l'a trouvée (elle demande toutes les 2 s du jeu) */
+        if (!zoe && gTime - tj > 5) { capture("87-duel-classe-direct"); dAbandon(0); ph = 3; } if (zoe) ph = 3; break;
     case 3: if (DU.mode != DM_FIN) break; verifier(DU.gagnant == !zoe && CL.attG < 0, zoe ? "Sam abandonne : Zoé gagne" : "Sam abandonne : perdu"); SDL_Log("[test] %s", DU.gainTxt);
         if (zoe) dQuitterEnLigne(0); DU.special = 0; dQuitterEnLigne(0); classeOuvrir(0); verifier(zoe ? CL.points > 900 && CL.v == 1 : CL.points < 900 && CL.d == 1, "le classement a bougé"); if (zoe) verifier(CL.nl == 2 && !strcmp(CL.l[0].nom, "Zoe"), "Zoé est devant Sam"); ph = zoe ? 4 : 5; break;
     case 4: bourseOuvrir(); c = BO.n ? BO.a[0].donne : -1; verifier(BO.n == 1 && boPrete(&BO.a[0]), "Zoé voit l'annonce de Sam et peut la faire"); if (c >= 0) { int q = cdPossede(CD[c].id); boChoisi = 0; boEchanger(0); verifier(cdPossede(CD[c].id) == q + 1 && cdVariantes(CD[c].id) && cdBrillantes(CD[c].id) && !BO.n, "l'échange est fait : la carte arrive brillante, avec sa variante"); } ph = 90; break;
@@ -344,8 +346,9 @@ static int autotestEnLigne(float dt) {
             for (int k = 0; k < 9; k++) { float an = M.angle + PI + 0.9f * (k & 1 ? -1 : 1) + (k / 2) * 0.25f * (k & 1 ? -1 : 1);   /* derrière, un peu de côté, sans décor */
                 if (camLibre(cameraCible(), camDirection(an), 9) > 8.5f) { M.camAngle = an; break; } }
             if (!ATL.k++) { verifier(!strcmp(a->r.nom, "Lina") && espIdx(a->r.suit) >= 0, "on voit Lina sur la carte, et l'Animone qui la suit"); }
-            if (ATL.k > 40 && hypotf(a->x - M.x, a->z - M.z) < 3.5f) { capture("72-enligne-lina"); atlSuite(); }
-            else if (atlAttendu(12000)) { verifier(0, "Lina vient à côté de nous"); atlSuite(); }
+            if (ATL.k > 15 && hypotf(a->x - M.x, a->z - M.z) < 3.5f) { capture("72-enligne-lina"); atlSuite(); }
+            else if (atlAttendu(40000)) {     /* (sans carte graphique, la machine de GitHub ne fait que 3 images par seconde) */
+                SDL_Log("[test] Lina : %d images, distance %.1f, %s", ATL.k, hypotf(a->x - M.x, a->z - M.z), a->r.nom); verifier(0, "Lina vient à côté de nous"); atlSuite(); }
         } else if (atlAttendu(10000)) { verifier(0, "on voit Lina sur la carte"); atlSuite(); }
         break;
     case 10: M.nlignes = 0; menuOuvrir(); MN.sel = menuIdx(MN_QUIJOUE); verifier(menuIdx(MN_QUIJOUE) > 0, "« Qui joue ? » est dans le menu"); IN.a = 1; atlSuite(); break;
