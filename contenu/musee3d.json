@@ -2,7 +2,7 @@
  "_aide": "Pêche, insectes et musée (source/faune.h, source/musee.h) : tout se règle dans l'atelier → Musée. Une espèce de plus : une ligne de « especes » et son objet du même id dans objets.json.",
  "actif": true,
  "indices": true,
- "musee": {"nom": "Musée du village", "carte": "bourg-trefle", "x": 8, "y": 2, "batiment": "musee", "conservateur": "Célestin"},
+ "musee": {"nom": "Musée du village", "carte": "bourg-trefle", "x": 8, "y": 3, "batiment": "musee", "conservateur": "Célestin"},
  "peche": {"chancePoisson": 65, "mer": ["recif-corail", "lagon-turquoise", "epaves-englouties", "abysses", "grotte-marine", "plage-coquillages", "plage-des-marees", "port-bleu", "port-maree", "cote-du-phare", "banquise"], "sauf": []},
  "insectes": {"nombre": 5, "cadence": 5, "mefiance": 100, "portee": 100, "objet": "filet-insectes", "sauf": ["ligue-des-amis"]},
  "raretes": [100, 45, 18, 7, 2.5],

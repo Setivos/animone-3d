@@ -63,7 +63,7 @@ static void rondEau(V3 p, float t, float r) { if (t < 0 || t > 1) return; glEnab
 /* de l'eau juste devant, et des Animones « eau » sur cette carte ? ou des poissons de saison dans cette eau (faune.h) */
 static int pecheAnimones(void) { for (int i = 0; i < C.nrenc; i++) if (C.renc[i].moment == RM_PECHE) return 1; return 0; }
 static int pecheOk(int *x, int *z) {
-    if (!P.n || premierDebout() < 0 || M.surf) return 0;
+    if (!P.n || premierDebout() < 0 || (M.surf && !barqueDans())) return 0;
     int ok = pecheAnimones();
     for (float d = .8f; d <= 1.8f; d += .5f) {
         int cx = (int)floorf(M.x + sinf(M.angle) * d), cz = (int)floorf(M.z + cosf(M.angle) * d);

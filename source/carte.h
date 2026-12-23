@@ -457,12 +457,13 @@ static void clubCarte(const char *id, cJSON *j);                  /* duel_club.h
 static void museeAcces(const char *id, cJSON *j);                 /* musee.h : le musée dans son village */
 static float meubleAngle(int x, int z);                           /* maison.h : dos au mur le plus proche */
 static void maison3dCarte(const char *id, cJSON *j);              /* maison_plus.h : les agrandissements de la maison */
+static void transportsCarte(const char *id, cJSON *j);             /* transports.h : la gare du petit train, les cloches des barques, le sentier du Grand Lac */
 static void quetes3dCarte(const char *id, cJSON *j); static void quetes3dPlacer(void);   /* quetes3d.h : les acteurs des quêtes, les portes ajoutées */
 static int carteCharger(const char *id) {
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
-    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j); museeAcces(id, j); quetes3dCarte(id, j);
+    chantier3dCarte(id, j); maison3dCarte(id, j); fermeAcces(id, j); clubCarte(id, j); museeAcces(id, j); transportsCarte(id, j); quetes3dCarte(id, j);
     liberer(&C.eau); for (int i = 0; i < C.nblocs; i++) liberer(&C.blocs[i].m);
     for (int i = 0; i < C.ndetails; i++) liberer(&C.details[i].m);
     C.ndetails = 0;

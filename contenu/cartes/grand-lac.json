@@ -1,0 +1,2590 @@
+{
+ "nom": "Grand Lac des Nénuphars",
+ "largeur": 50,
+ "hauteur": 40,
+ "sol": [
+  "..................................................",
+  "........................==........................",
+  "...............,........==..........,.............",
+  "........................==.................,......",
+  "........,...............==........................",
+  ".................,......==.................,.,....",
+  "...============================================...",
+  "...=....................==.........,.......,..=.,.",
+  "...=.............,......pp......,.............=...",
+  "...=,...................pp...~~...............=,..",
+  "...=......,.............pp.~~~~~~.............=...",
+  "..,=............~~~~~~~~pp~~~~~~~~..........,.=...",
+  "...=.......~~~~~~~~~~~~~pp~~~~~~~~~...,......,=...",
+  "...=.....~~~~~~~~~~~~~~~pp~~~~~~~~~~~.........=...",
+  "...=....~~~~~~~~~~~~~~~~pp~~~~~~~~~~~~~....,..=...",
+  "...=....~~~~~~~~~~~~~~~~pp~~~~~~~~~~~...~.....=...",
+  "...=....~~~...~~~~~~~~~~~~~~~~~~~~~~.....~....=...",
+  "..,=....~~.....~~~~~~~~~~~~~~~~~~~~~.....~....=...",
+  "...=.,.~~~.....~~~~~~~~~~~~~~~~~~~~~.....~~...=.,.",
+  "...=...~~~.....~~~~~~~~~~~~~~~~~~~~~~...~~~~..=...",
+  "...=...~~~~...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..=...",
+  "...=...~~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~.=...",
+  "...=..~~~~~~~~~~~~~~~~.......~~~~~~~~~~~~~~~~~=...",
+  "...=..~~~~~~~~~~~~~~~.........~~~~~~~~~~~~~~~~=...",
+  "...=.~~~~~~~~~~~~~~~~.........~~~~~~~~~~~~~~~~=...",
+  "...=.~~~~~~~~~~~~~~~~.........~~~~~~~~~~~~~~~~=...",
+  "...=.~~~~~~~~~~~~~~~~~.......~~~~~~~~~~~~~~~~~=...",
+  "...=.~~~~~~~~~~~~~~~~~~~...~~~~~~~~~~~~~~~~~~~=...",
+  "...=.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...~~~~~~~=...",
+  "...=..~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....~~~~..=...",
+  "...=...~~~~~~~~~~~~~~~~~~~~~~~~~~~~.....~~....=,..",
+  "...=....~~~~~~~~~~~~~~~~~~~~~~~~~~~...........=...",
+  "...=.....~~~~~~~~~~~~~~~~~~~~~~~~~~~.......,.,=...",
+  "...=.......~~~~~~~~~~~~~~~~~~~~~~~~~~.........=...",
+  "..,.........~~~~~~~~~~~~~~~~~~~~~~~...........=...",
+  "......................~~~~~~~~~~~~............=...",
+  "........,..............~~~~~~......,..........=...",
+  "........................~~~...................=...",
+  ".......................................,......=,..",
+  "..............................................=..."
+ ],
+ "hauteurs": [
+  "22222222222222222222222222222222222222222222222222",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111001111111111111111112",
+  "21111111111111111111111111100000011111111111111112",
+  "21111111111111110000000011000000001111111111111112",
+  "21111111111000000000000011000000000111111111111112",
+  "21111111100000000000000011000000000001111111111112",
+  "21111111000000000000000011000000000000011111111112",
+  "21111111000000000000000011000000000001110111111112",
+  "21111111000111000000000000000000000011111011111112",
+  "21111111001111100000000000000000000011111011111112",
+  "21111110001111100000000000000000000011111001111112",
+  "21111110001111100000000000000000000001110000111112",
+  "21111110000111000000000000000000000000000000111112",
+  "21111110000000000000000011100000000000000000011112",
+  "21111100000000000000001111111000000000000000001112",
+  "21111100000000000000011111111100000000000000000112",
+  "21111000000000000000011111111100000000000000000112",
+  "21111000000000000000011111111100000000000000000112",
+  "21111000000000000000001111111000000000000000000112",
+  "21111000000000000000000011100000000000000000000112",
+  "21111000000000000000000000000000000011100000001112",
+  "21111100000000000000000000000000000111110000111112",
+  "21111110000000000000000000000000000111110011111112",
+  "21111111000000000000000000000000000111111111111112",
+  "21111111100000000000000000000000000011111111111112",
+  "21111111111000000000000000000000000001111111111112",
+  "21111111111100000000000000000000000111111111111112",
+  "21111111111111111111110000000000001111111111111112",
+  "21111111111111111111111000000111111111111111111112",
+  "21111111111111111111111100011111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "22222222222222222222222222222222222222222222221222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-fleuri",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 15,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 17,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 37,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 38,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 39,
+   "y": 0
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 40,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 41,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 43,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 44,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 47,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "buisson",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "buisson",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 12,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "type": "buisson",
+   "x": 34,
+   "y": 1
+  },
+  {
+   "type": "arbre",
+   "x": 36,
+   "y": 1
+  },
+  {
+   "type": "buisson",
+   "x": 41,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 42,
+   "y": 1
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 45,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 47,
+   "y": 1
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 32,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 40,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 41,
+   "y": 2
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 2
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 16,
+   "y": 3
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "type": "lampadaire",
+   "x": 22,
+   "y": 3
+  },
+  {
+   "type": "lampadaire",
+   "x": 28,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 38,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 42,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 3
+  },
+  {
+   "type": "buisson",
+   "x": 48,
+   "y": 3
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 32,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 33,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 38,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 42,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 43,
+   "y": 4
+  },
+  {
+   "type": "cerisier",
+   "x": 47,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 4
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 18,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 31,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 38,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 5
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 40,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 41,
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 48,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "type": "buisson",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 20,
+   "y": 7,
+   "angle": 0
+  },
+  {
+   "type": "lampadaire",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "lampadaire",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 30,
+   "y": 7,
+   "angle": 0
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 32,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 37,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 38,
+   "y": 7
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 7
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 47,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 7
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 36,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 37,
+   "y": 8
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 40,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 43,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 47,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 8
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "type": "buisson",
+   "x": 2,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 9,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 33,
+   "y": 9,
+   "traversable": true
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 35,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 44,
+   "y": 9
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 45,
+   "y": 9
+  },
+  {
+   "type": "cerisier",
+   "x": 49,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 9,
+   "y": 10
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 12,
+   "y": 10
+  },
+  {
+   "type": "roseaux",
+   "x": 16,
+   "y": 10,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 17,
+   "y": 10,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 10,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 30,
+   "y": 10
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 36,
+   "y": 10
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 37,
+   "y": 10
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 38,
+   "y": 10
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 47,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 10
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 7,
+   "y": 11
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 8,
+   "y": 11
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 11,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 14,
+   "y": 11,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 34,
+   "y": 11,
+   "traversable": true
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 38,
+   "y": 11
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 42,
+   "y": 11
+  },
+  {
+   "type": "buisson",
+   "x": 47,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 48,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 49,
+   "y": 11
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 12,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 9,
+   "y": 12,
+   "traversable": true
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 40,
+   "y": 12
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 42,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 12
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 13
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 13
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 5,
+   "y": 13
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 6,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 13,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 37,
+   "y": 13,
+   "traversable": true
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 44,
+   "y": 13
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 13
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 5,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 6,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 44,
+   "y": 14
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 45,
+   "y": 14
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 14
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 15
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 15,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 18,
+   "y": 15
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 45,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 47,
+   "y": 15
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 16
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 6,
+   "y": 16
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 16,
+   "traversable": true
+  },
+  {
+   "type": "rocher",
+   "x": 38,
+   "y": 16
+  },
+  {
+   "type": "roseaux",
+   "x": 42,
+   "y": 16,
+   "traversable": true
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 47,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 16
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 16
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "sapin",
+   "x": 39,
+   "y": 17
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 44,
+   "y": 17
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 45,
+   "y": 17
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 47,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "buisson",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 18
+  },
+  {
+   "type": "saule",
+   "x": 12,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 43,
+   "y": 18,
+   "traversable": true
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 18
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "type": "nenuphar",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 47,
+   "y": 19
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 44,
+   "y": 20,
+   "traversable": true
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 20
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 21,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 30,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 47,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 21
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 4,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 22,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 10,
+   "y": 22
+  },
+  {
+   "type": "nenuphar",
+   "x": 20,
+   "y": 22
+  },
+  {
+   "type": "nenuphar",
+   "x": 32,
+   "y": 22
+  },
+  {
+   "type": "nenuphar",
+   "x": 36,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 47,
+   "y": 22,
+   "traversable": true
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 22
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "cerisier",
+   "x": 25,
+   "y": 23
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 23
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 24,
+   "traversable": true
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 28,
+   "y": 24
+  },
+  {
+   "type": "nenuphar",
+   "x": 32,
+   "y": 24
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 24
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 24
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "type": "banc",
+   "x": 23,
+   "y": 25,
+   "angle": 0
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 25
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "type": "roseaux",
+   "x": 4,
+   "y": 26,
+   "traversable": true
+  },
+  {
+   "type": "lampadaire",
+   "x": 26,
+   "y": 26
+  },
+  {
+   "type": "nenuphar",
+   "x": 37,
+   "y": 26
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 26
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "type": "buisson",
+   "x": 1,
+   "y": 27
+  },
+  {
+   "type": "nenuphar",
+   "x": 6,
+   "y": 27
+  },
+  {
+   "type": "nenuphar",
+   "x": 7,
+   "y": 27
+  },
+  {
+   "type": "nenuphar",
+   "x": 45,
+   "y": 27
+  },
+  {
+   "type": "cerisier",
+   "x": 49,
+   "y": 27
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "type": "nenuphar",
+   "x": 9,
+   "y": 28
+  },
+  {
+   "type": "nenuphar",
+   "x": 18,
+   "y": 28
+  },
+  {
+   "type": "roseaux",
+   "x": 47,
+   "y": 28,
+   "traversable": true
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 28
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "type": "roseaux",
+   "x": 5,
+   "y": 29,
+   "traversable": true
+  },
+  {
+   "type": "cerisier",
+   "x": 47,
+   "y": 29
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 29
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 30,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 11,
+   "y": 30
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 38,
+   "y": 30
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 30
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 31
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 5,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 31,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 22,
+   "y": 31
+  },
+  {
+   "type": "roseaux",
+   "x": 41,
+   "y": 31,
+   "traversable": true
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 44,
+   "y": 31
+  },
+  {
+   "type": "buisson",
+   "x": 49,
+   "y": 31
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 32
+  },
+  {
+   "type": "nenuphar",
+   "x": 15,
+   "y": 32
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 42,
+   "y": 32
+  },
+  {
+   "type": "arbre",
+   "x": 44,
+   "y": 32
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 47,
+   "y": 32
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 32
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 33
+  },
+  {
+   "type": "roseaux",
+   "x": 37,
+   "y": 33,
+   "traversable": true
+  },
+  {
+   "type": "arbre",
+   "x": 38,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 33
+  },
+  {
+   "type": "arbre",
+   "x": 44,
+   "y": 33
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 33
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 34
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 1,
+   "y": 34
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 34
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 34
+  },
+  {
+   "type": "nenuphar",
+   "x": 31,
+   "y": 34
+  },
+  {
+   "type": "roseaux",
+   "x": 35,
+   "y": 34,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 36,
+   "y": 34,
+   "traversable": true
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 40,
+   "y": 34
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 44,
+   "y": 34
+  },
+  {
+   "type": "cerisier",
+   "x": 49,
+   "y": 34
+  },
+  {
+   "type": "buisson",
+   "x": 0,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 1,
+   "y": 35
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 35
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 4,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 35
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 9,
+   "y": 35
+  },
+  {
+   "type": "roseaux",
+   "x": 12,
+   "y": 35,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 13,
+   "y": 35,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 18,
+   "y": 35,
+   "traversable": true
+  },
+  {
+   "type": "roseaux",
+   "x": 21,
+   "y": 35,
+   "traversable": true
+  },
+  {
+   "type": "nenuphar",
+   "x": 25,
+   "y": 35
+  },
+  {
+   "type": "nenuphar",
+   "x": 29,
+   "y": 35
+  },
+  {
+   "type": "roseaux",
+   "x": 35,
+   "y": 35,
+   "traversable": true
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 37,
+   "y": 35
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 38,
+   "y": 35
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 41,
+   "y": 35
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 42,
+   "y": 35
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 43,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 36
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 36
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 36
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 14,
+   "y": 36
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 16,
+   "y": 36
+  },
+  {
+   "type": "arbre",
+   "x": 19,
+   "y": 36
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 36,
+   "y": 36
+  },
+  {
+   "type": "arbre",
+   "x": 39,
+   "y": 36
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 41,
+   "y": 36
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 42,
+   "y": 36
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 43,
+   "y": 36
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 36
+  },
+  {
+   "type": "cerisier",
+   "x": 0,
+   "y": 37
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 1,
+   "y": 37
+  },
+  {
+   "type": "cerisier",
+   "x": 2,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 37
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 13,
+   "y": 37
+  },
+  {
+   "type": "cerisier",
+   "x": 15,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 17,
+   "y": 37
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 37,
+   "traversable": true
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 35,
+   "y": 37
+  },
+  {
+   "type": "cerisier",
+   "x": 38,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 40,
+   "y": 37
+  },
+  {
+   "type": "cerisier",
+   "x": 42,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 43,
+   "y": 37
+  },
+  {
+   "type": "cerisier",
+   "x": 44,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 38
+  },
+  {
+   "type": "buisson",
+   "x": 4,
+   "y": 38
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 38
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 38
+  },
+  {
+   "type": "buisson",
+   "x": 13,
+   "y": 38
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 38
+  },
+  {
+   "type": "cerisier",
+   "x": 19,
+   "y": 38
+  },
+  {
+   "type": "roseaux",
+   "x": 27,
+   "y": 38,
+   "traversable": true
+  },
+  {
+   "type": "cerisier",
+   "x": 30,
+   "y": 38
+  },
+  {
+   "type": "buisson",
+   "x": 34,
+   "y": 38
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 40,
+   "y": 38
+  },
+  {
+   "type": "cerisier",
+   "x": 41,
+   "y": 38
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 48,
+   "y": 38
+  },
+  {
+   "type": "cerisier",
+   "x": 49,
+   "y": 38
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 5,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 10,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 13,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 16,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 17,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 18,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 19,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 20,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 21,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 22,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 23,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 24,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 25,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 26,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 27,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 28,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 29,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 30,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 31,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 32,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 33,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 34,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 35,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 36,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 37,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 38,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 39,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 40,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 41,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 39
+  },
+  {
+   "type": "arbre",
+   "x": 43,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 44,
+   "y": 39
+  },
+  {
+   "type": "buisson",
+   "x": 48,
+   "y": 39
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 49,
+   "y": 39
+  }
+ ],
+ "decors": {
+  "arbre": {
+   "bloque": 1
+  },
+  "arbre-fleuri": {
+   "bloque": 1
+  },
+  "buisson": {
+   "bloque": 1
+  },
+  "buisson-fleuri": {
+   "bloque": 1
+  },
+  "cerisier": {
+   "bloque": 1
+  },
+  "rocher": {
+   "bloque": 1
+  },
+  "sapin": {
+   "bloque": 1
+  },
+  "saule": {
+   "bloque": 1
+  },
+  "hautes-herbes": {
+   "herbe": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Nénette",
+   "x": 26,
+   "y": 8,
+   "id": 1,
+   "cheveux": "#c96a3c",
+   "habit": "#f47a62",
+   "angle": -30,
+   "action": "regarde",
+   "texte": [
+    "Bienvenue au Grand Lac ! Ma barque est au bout du ponton : approche-toi et monte, c'est moi qui régale.",
+    "Il y a quatre îlots, et on y cache toujours un petit quelque chose. Si la barque est loin, sonne la cloche !"
+   ]
+  },
+  {
+   "nom": "Papi Roseau",
+   "x": 17,
+   "y": 7,
+   "id": 2,
+   "cheveux": "#ece6dc",
+   "habit": "#5a8aa8",
+   "angle": 0,
+   "action": "regarde",
+   "texte": [
+    "On pêche très bien depuis la barque : au milieu du lac, il suffit de regarder l'eau.",
+    "Le train ? Il passe derrière le quai, là-haut. Il siffle si fort que les poissons dansent."
+   ]
+  },
+  {
+   "nom": "Ondine",
+   "x": 24,
+   "y": 24,
+   "id": 3,
+   "cheveux": "#8fc8ee",
+   "habit": "#b89ae0",
+   "angle": 0,
+   "action": "hasard",
+   "rayon": 2,
+   "texte": [
+    "Tu as ramé jusqu'ici ? Quel courage ! Repose-toi sous le cerisier."
+   ],
+   "cadeau": "grande-baie",
+   "cadeauNombre": 3
+  },
+  {
+   "nom": "coffre",
+   "x": 37,
+   "y": 17,
+   "id": 4,
+   "coffre": true,
+   "donne": "hyper-bulle:2",
+   "argent": 400,
+   "texte": [
+    "Un coffre, bien caché sur son îlot !"
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 37,
+   "y": 31,
+   "id": 5,
+   "coffre": true,
+   "donne": "pierre-soleil:1",
+   "argent": 0,
+   "texte": [
+    "Il brille au soleil, au bout du lac..."
+   ]
+  },
+  {
+   "nom": "arbuste",
+   "x": 13,
+   "y": 19,
+   "id": 6,
+   "arbuste": true,
+   "donne": "baie-douce:3",
+   "texte": [
+    "Un arbuste chargé de baies !"
+   ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 23,
+   "y": 7,
+   "id": 7,
+   "panneau": true,
+   "texte": [
+    "Grand Lac des Nénuphars.",
+    "Au bout du ponton : la barque. Au nord : la gare du petit train. Au sud-est, le sentier mène au Lac Miroir."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "x": 46,
+   "y": 39,
+   "carte": "lac-miroir",
+   "vx": 4,
+   "vy": 18
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 10,
+ "rencontres": [
+  {
+   "animone": "trefflin",
+   "min": 14,
+   "max": 17,
+   "poids": 20
+  },
+  {
+   "animone": "mouettine",
+   "min": 15,
+   "max": 18,
+   "poids": 25
+  },
+  {
+   "animone": "champichou",
+   "min": 14,
+   "max": 17,
+   "poids": 15
+  },
+  {
+   "animone": "goutelette",
+   "min": 14,
+   "max": 17,
+   "poids": 30,
+   "moment": "eau"
+  },
+  {
+   "animone": "anguillo",
+   "min": 15,
+   "max": 18,
+   "poids": 20,
+   "moment": "eau"
+  },
+  {
+   "animone": "bulloutre",
+   "min": 15,
+   "max": 18,
+   "poids": 20,
+   "moment": "eau"
+  },
+  {
+   "animone": "nacremon",
+   "min": 16,
+   "max": 19,
+   "poids": 8,
+   "moment": "eau"
+  }
+ ],
+ "depart": [
+  25,
+  6
+ ],
+ "region": 1,
+ "meteo": "beau:60, pluie:15, brume:15, neige:5",
+ "promeneurs": [
+  "trefflin",
+  "mouettine",
+  "goutelette",
+  "bulloutre"
+ ]
+}

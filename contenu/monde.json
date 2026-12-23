@@ -1032,6 +1032,15 @@
    "region": 4,
    "seul3d": true,
    "parent": "bourg-pastel"
+  },
+  {
+   "carte": "grand-lac",
+   "x": 695,
+   "y": -300,
+   "icone": "lac",
+   "couleur": "#cfeaff",
+   "region": 1,
+   "info": "Un grand lac et ses îlots. On y vient en petit train, on s'y promène en barque."
   }
  ],
  "voyageType": "brise",

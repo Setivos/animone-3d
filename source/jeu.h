@@ -113,6 +113,8 @@ typedef struct {
     int cpSemaine, cpNb; char cpDefs[16000];
     int scelleSem;
     Look look;                                             /* l'apparence du héros (apparence.h) */
+    char monture[32], selle[24];                           /* l'Animone qui nous porte de préférence et sa selle (transports.h) */
+    struct { char carte[40]; int lieu, dedans; float x, z, a; } barque;      /* où l'on a laissé la barque ; dedans : on rame encore */
     unsigned tourGraine; int tourMax, tourPalier;          /* la Tour des défis (tour.h) : la visite en cours, le record, le dernier gardien battu */
 } Partie;
 static Partie P;
@@ -247,7 +249,10 @@ static int premierDebout(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].p
 /* ---- qui peut nous aider dans le monde (comme Animone 2D) ---- */
 static int aLeType(const Mon *m, const char *t) { const Espece *e = &ESP[m->esp]; for (int k = 0; k < e->ntypes; k++) if (!strcmp(e->types[k], t)) return 1; return 0; }
 /* le premier Animone en forme qui peut nous porter (sur terre / sur l'eau), sinon -1 */
-static int montureDispo(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && ESP[P.equipe[i].esp].monture) return i; return -1; }
+static int montureDispo(void) {      /* celui qu'on a choisi (P.monture, transports.h) s'il est là, sinon le premier */
+    int m = -1; for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && monturePeut(P.equipe[i].esp)) { if (!strcmp(ESP[P.equipe[i].esp].id, P.monture)) return i; if (m < 0) m = i; }
+    return m;
+}
 static int nageurDispo(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && ESP[P.equipe[i].esp].nage) return i; return -1; }
 /* un Animone Flamme ou Étincelle en forme éclaire les grottes sombres (son index + 1, 0 sinon) */
 static int eclaireur(void) { for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0 && (aLeType(&P.equipe[i], "flamme") || aLeType(&P.equipe[i], "etincelle"))) return i + 1; return 0; }

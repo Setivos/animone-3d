@@ -185,7 +185,7 @@ static void sauvagesMaj(float dt) {
         if (d < 18) { lecteurJouer(&s->l, &espece(s->esp)->modele, an); lecteurAvancer(&s->l, dt); }
         /* on marche sur lui : le combat */
         if (OPT.rencontres && SVG.paix <= 0 && s->taille > .8f && s->etat != SV_PART && s->etat != SV_VOL && s->etat != SV_PERCHE && M.vitesse > .05f
-            && d < (s->hab == HAB_EAU && !M.surf ? .95f : .5f + .18f * e->echelle) && fabsf(s->y - M.y) < 1) { sauvageAttaquer(s); return; }
+            && !barqueTranquille() && d < (s->hab == HAB_EAU && !M.surf ? .95f : .5f + .18f * e->echelle) && fabsf(s->y - M.y) < 1) { sauvageAttaquer(s); return; }
     }
 }
 static void sauvagesDessiner(void) {

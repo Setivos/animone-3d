@@ -14,7 +14,7 @@ static int museeTotal(int *offertes) { int n = 0; fauneCharger(); for (int i = 0
 static void museeAcces(const char *id, cJSON *j) {
     if (strcmp(id, "musee") && strcmp(id, jstr(musJ(), "carte", ""))) return;
     if (cJSON_IsFalse(cJSON_GetObjectItem(FAU_J, "actif"))) return;
-    const char *ville = jstr(musJ(), "carte", "bourg-trefle"); int vx = (int)jnum(musJ(), "x", 8), vy = (int)jnum(musJ(), "y", 2), x, y; cJSON *p;
+    const char *ville = jstr(musJ(), "carte", "bourg-trefle"); int vx = (int)jnum(musJ(), "x", 8), vy = (int)jnum(musJ(), "y", 3), x, y; cJSON *p;
     if (!strcmp(id, "musee")) {            /* la porte du hall ramène là où est le bâtiment */
         char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", ville); cJSON *v = lireJSON(nom); if (!v) return; clubCarte(ville, v);
         if (clubPlace(v, vx, vy, &x, &y)) cJSON_ArrayForEach(p, cJSON_GetObjectItem(j, "passages")) if (strncmp(jstr(p, "carte", ""), "musee", 5)) {

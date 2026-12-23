@@ -21,7 +21,7 @@ static struct {
 /* l'état des menus et les options (le code est dans menus.h) */
 enum { PG_AUCUNE, PG_MENU, PG_EQUIPE, PG_FICHE, PG_SAC, PG_DEX, PG_OPTIONS, PG_VOYAGE, PG_BOUTIQUE, PG_CARTE, PG_QUIJOUE,
        PG_VIE, PG_RESERVE, PG_RANCH, PG_ATELIER, PG_COMPET, PG_COLLEC, PG_CONFIER, PG_SUCCES, PG_SAISON, PG_TITRES, PG_EXPED, PG_AVENTURES, PG_MARCHE, PG_TRESOR, PG_RELACHER,     /* la vie au village (vie.h) */
-       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS, PG_BADGES, PG_APPARENCE, PG_TENUES, PG_APERCU, PG_FLUIDITE, PG_MAISON, PG_COMMANDES, PG_FERME, PG_EVENEMENT, PG_MUSEE };   /* PG_MUSEE : le carnet nature (musee.h) */   /* PG_FERME : les pages de la ferme (ferme.h) */   /* PG_MAISON : les travaux, les ensembles, la note et le livre d'or de ma maison (maison_plus.h) */   /* PG_APERCU : l'Animone en 3D (apercu3d.h) ; PG_FLUIDITE : fluidite.h */   /* PG_TENUES : les tenues de saison d'une boutique (tenues.h) */   /* PG_APPARENCE : Mon apparence (garde_robe.h) */   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
+       PG_GRAINES, PG_CADEAU, PG_DUO, PG_GUIDE, PG_TOUCHES, PG_NAS, PG_BADGES, PG_APPARENCE, PG_TENUES, PG_APERCU, PG_FLUIDITE, PG_MAISON, PG_COMMANDES, PG_FERME, PG_EVENEMENT, PG_MUSEE, PG_TRANSPORT };   /* PG_TRANSPORT : les montures et leurs selles, la gare (transports.h) */   /* PG_MUSEE : le carnet nature (musee.h) */   /* PG_FERME : les pages de la ferme (ferme.h) */   /* PG_MAISON : les travaux, les ensembles, la note et le livre d'or de ma maison (maison_plus.h) */   /* PG_APERCU : l'Animone en 3D (apercu3d.h) ; PG_FLUIDITE : fluidite.h */   /* PG_TENUES : les tenues de saison d'une boutique (tenues.h) */   /* PG_APPARENCE : Mon apparence (garde_robe.h) */   /* PG_GUIDE : le guide du joueur (menus.h) */   /* PG_DUO : « Jouer à deux » (multi.h) */                                                         /* le jardin, la boîte aux lettres (village.h) */
 static struct {
     int page, sel, premier;          /* la ligne choisie, et la première ligne visible (listes qui défilent) */
     int cible;                       /* sac : l'objet à utiliser, en attente du choix d'un Animone (-1 sinon) */
@@ -42,6 +42,9 @@ static void rochersCharger(void); static void scenesCarte(void);
 static void enligneMaj(float dt); static void enligneDessiner3D(void); static void enligneDessiner2D(void);   /* en_ligne.h */
 static int enligneInteraction(float dt); static int enligneParler(void); static void enligneInteractionDessiner(void);
 static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
+/* transports.h : à dos d'Animone, la barque, le petit train */
+static int transportsMaj(float dt); static int transportsInteragir(void); static void transportsPose(int neuve); static int transportsOccupe(void); static int transportsSansSuiveur(void); static int transportsCamera(V3 *oeil, V3 *cible);
+static int transportsHeros(void); static void transportsDessiner3D(void); static void transportsDessiner2D(void); static float montureAllure(float dt, int bouge); static void montureMonter(int m); static int barqueMaj(float vx, float vz, float l, float dt); static int barqueDans(void); static int barqueTranquille(void);
 static void apercuEntrees(void);   /* apercu3d.h */
 static void menuOuvrir(void); static void menusMaj(float dt); static void menusDessiner(void);   /* menus.h */
 static int vieMaj(float dt); static void vieCase(void); static void vieCarte(void); static int vieInteragir(void);   /* vie.h : la vie au village */
@@ -106,12 +109,12 @@ static void mondeEntrer(const char *carte, float x, float z) {
         if (e) snprintf(b, sizeof b, "Il fait noir... %s éclaire le chemin !", P.equipe[e - 1].surnom); else snprintf(b, sizeof b, "Il fait tout noir ! Un Animone Flamme ou Étincelle t'aiderait à y voir.");
         infoBreve(b); M.infoT = 4; }
     { char v[48]; snprintf(v, sizeof v, "visite:%s", C.id); poserDrap(v); }   /* « visite:<carte> » ouvre certaines barrières */
-    histoireCarte();
+    histoireCarte(); transportsPose(neuve);      /* encore dans la barque ? (transports.h) */
     ETAT = E_MONDE;
 }
 /* où et comment se dessine l'Animone qui suit : pas s'il nous porte ; sur l'eau, seuls ceux qui nagent, volent ou planent viennent */
 static int suiveurVisible(void) {
-    if (!P.n || jeux3dSansSuiveur()) return 0;
+    if (!P.n || jeux3dSansSuiveur() || transportsSansSuiveur()) return 0;
     int t = vieSuiveur(); if ((M.monture || M.surf) && t == M.montureQui) return 0;
     if (!M.surf) return 1;
     int a = allureDe(&ESP[P.equipe[t].esp]); return ESP[P.equipe[t].esp].nage || a == AL_VOLE || a == AL_PLANE || a == AL_NAGE || a == AL_AILES;
@@ -121,6 +124,7 @@ static V3 cameraOeil(V3 *cible) {
     V3 t = cameraCible();
     if (photoActif()) { V3 o; photoCamera(&o, &t); if (cible) *cible = t; return o; }      /* le mode photo a sa caméra */
     { V3 o; if (jeux3dCamera(&o, &t)) { if (cible) *cible = t; return o; } }      /* un jeu de la Place des Jeux (jeux3d.h) */
+    { V3 o; if (transportsCamera(&o, &t)) { if (cible) *cible = t; return o; } }  /* en petit train (transports.h) */
     if (cible) *cible = t;
     return cameraPosition(t, M.camAngle);
 }
@@ -200,8 +204,7 @@ static void montureBascule(void) {
     if (M.monture) { M.monture = 0; infoBreve("Tu descends."); M.ntrace = 0; M.suiv = v3(M.x, M.y, M.z + .6f); return; }
     if (C.interieur) { infoBreve("Pas dans une maison !"); return; }
     int m = montureDispo(); if (m < 0) { infoBreve("Aucun Animone de ton équipe ne peut te porter."); return; }
-    M.monture = 1; M.montureQui = m; M.montLect = lecteurNeuf();
-    char b[96]; snprintf(b, sizeof b, "Tu montes sur %s !", P.equipe[m].surnom); infoBreve(b);
+    montureMonter(m);
 }
 /* le joueur marche vers (dx, dz) : une case d'eau juste devant, et un Animone qui nage ? */
 static void surfEssayer(float dx, float dz) {
@@ -234,7 +237,7 @@ static int glisser(float vx, float vz, float l, float dt) {
 
 /* on se promène : rien n'est ouvert par-dessus le monde (les boutons tactiles sont là) */
 static int enPromenade(void) {
-    return !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif() && !emotesActif() && !photoActif() && !jeux3dActif();
+    return !M.nlignes && !MN.page && !minijeuActif() && !albumActif() && !missionsActif() && !raidActif() && !cartesActif() && !emotesActif() && !photoActif() && !jeux3dActif() && !transportsOccupe();
 }
 /* les boutons tactiles du zoom, sous « Menu » : k = 0 (+ : plus près) ou 1 (- : plus loin) */
 static void zoomBoutonPos(int k, float *x, float *y, float *r) { *r = 34 * ECH; *x = ECR_L - (k ? 52 : 130) * ECH; *y = 136 * ECH; }
@@ -262,6 +265,7 @@ static void mondeMaj(float dt) {
     zoomBoutons();                   /* zoomer, dézoomer : seulement en se promenant (pas dans un menu, un dialogue, un mini-jeu…) */
     cameraMaj(dt, &M.camAngle, cameraCible(), M.angle);
     if (voyageMaj(dt)) return;       /* en bateau ou en train (voyage.h) */
+    if (transportsMaj(dt)) return;   /* un saut dans la barque, le petit train (transports.h) */
     if (cartesMaj(dt)) return;       /* le Duel d'Animones, par-dessus le monde (cartes.h) */
     dialogueMaj(); reactionsMaj(dt);  /* celui qui a fini de parler reprend son visage ; les habitants tout près réagissent */
     /* une conversation en cours */
@@ -295,15 +299,17 @@ static void mondeMaj(float dt) {
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
     if (IN.menu || (TACTILE && touche(ECR_L - 180 * ECH, 0, 180 * ECH, 100 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(GAUCHER ? 0 : ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (enligneParler()) return; if (q3Fouiller()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
-    if (IN.y && (M.monture || montureDispo() >= 0)) montureBascule();
+    if (IN.a || (TACTILE && touche(GAUCHER ? 0 : ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (transportsInteragir()) return; if (enligneParler()) return; if (q3Fouiller()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
+    if (IN.y && !barqueDans() && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
     float vx = rx * IN.mx - fx * IN.my, vz = rz * IN.mx - fz * IN.my, l = sqrtf(vx * vx + vz * vz);
-    if (glisser(vx, vz, l, dt)) M.course = 0;
+    if (!M.monture || l <= .05f) montureAllure(dt, 0);      /* l'élan du galop revient */
+    if (barqueMaj(vx, vz, l, dt)) {}         /* on rame (transports.h) */
+    else if (glisser(vx, vz, l, dt)) M.course = 0;
     else if (l > 0.05f) {
         M.course = IN.courir; gesteMarche();      /* marcher arrête le geste (emotes.h) */
-        float v = (M.surf ? vitesseDe("surf", 4.2f) : M.monture ? vitesseDe("monture", 7.6f) : vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f)) * (l > 1 ? 1 : l) * platBonus(EP_VITESSE);
+        float v = (M.surf ? vitesseDe("surf", 4.2f) : M.monture ? vitesseDe("monture", 7.6f) * montureAllure(dt, 1) : vitesseDe(M.course ? "course" : "marche", M.course ? 5.6f : 3.4f)) * (l > 1 ? 1 : l) * platBonus(EP_VITESSE);
         surfEssayer(vx / l, vz / l);       /* de l'eau devant, et un Animone qui nage : il nous porte */
         M.angle = angleVers(M.angle, atan2f(vx, vz), clampf(dt * 12, 0, 1));
         physDeplacer(&M.x, &M.z, vx / (l > 1 ? l : 1) * v * dt, vz / (l > 1 ? l : 1) * v * dt, 0.24f);
@@ -386,14 +392,8 @@ static void mondeDessiner3D(void) {
     natureScene(); scene3D(vue, proj, oeil, a);
     ANH.x = M.x; ANH.z = M.z; ANH.angle = M.angle;     /* les portes s'ouvrent devant lui (anime3d.h) */
     natureCiel(); dessinerCarte(); natureDessiner3D();
-    if ((M.monture || M.surf) && M.montureQui >= 0 && M.montureQui < P.n) {     /* sur le dos d'un Animone : lui dessous, le joueur assis dessus */
-        Espece *e = espece(P.equipe[M.montureQui].esp); float k = (M.surf ? 1.25f : 1.f) * e->echelle;
-        float y = M.surf ? -.18f + sinf(TEMPS * 2.2f) * .04f : M.y;
-        V3 s = v3(M.x, y, M.z);
-        dessinerMon(&P.equipe[M.montureQui], e, m4mul(m4trans(s), m4mul(m4rotY(M.angle), m4echelle(v3(k, k, k)))), &M.montLect, 0, 1, 1, 1, 1);
-        if (!M.surf) dessinerOmbre(s, .45f * k);
-        PERSO_ASSIS = 1; joueurDessiner(v3(M.x, y + (M.surf ? .42f : .72f) * k - .12f, M.z), M.angle, 0); PERSO_ASSIS = 0;   /* (apparence.h) */
-    } else if (!jeux3dSansHeros()) joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
+    if (jeux3dSansHeros() || transportsHeros()) {}      /* à dos d'Animone, en barque ou en train : dessiné par transports.h */
+    else joueurDessiner(v3(M.x, M.y, M.z), M.angle, M.marche);
     promeneursDessiner(); sauvagesDessiner();
     enligneDessiner3D();
     duoDessiner3D();
@@ -401,7 +401,7 @@ static void mondeDessiner3D(void) {
     tourDessiner3D();
     quetes3dDessiner3D();
     jeux3dDessiner3D();
-    vieDessiner3D(); compagnonDessiner3D();
+    vieDessiner3D(); compagnonDessiner3D(); transportsDessiner3D();
     int t = vieSuiveur();
     photoDessiner3D();
     if (suiveurVisible() && !photoActif()) {
@@ -465,7 +465,7 @@ static void mondeDessiner2D(void) {
     duoDessiner2D();
     histoireDessiner2D();
     pecheDessiner2D();
-    vieDessiner2D();
+    vieDessiner2D(); transportsDessiner2D();
     reactionsDessiner2D();           /* les bulles des habitants (reactions.h) */
     quetes3dDessiner2D();            /* la quête suivie, « Étape réussie », la fin d'un chapitre (quetes3d.h) */
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);

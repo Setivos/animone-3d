@@ -230,7 +230,7 @@ static int modelesEcrire(const char *dossier) {
     glGenFramebuffers(1, &fbo); glBindFramebuffer(GL_FRAMEBUFFER, fbo);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, tex, 0); glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, prof);
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) return 0;
-    static struct { char nom[80]; int meuble; } L[300]; int n = 0, ecrits = 0; static char voir[8000]; snprintf(voir, sizeof voir, "%s", getenv("ANIMONE3D_VOIR") ? getenv("ANIMONE3D_VOIR") : "batiments;meubles");
+    static struct { char nom[80]; int meuble; } L[300]; static int MO[64]; int n = 0, ecrits = 0, nmo = 0; static char voir[8000]; snprintf(voir, sizeof voir, "%s", getenv("ANIMONE3D_VOIR") ? getenv("ANIMONE3D_VOIR") : "batiments;meubles");
     unsigned char *px = (unsigned char *)malloc(PLL * PLH * 4); float ouvert = getenv("ANIMONE3D_OUVERT") ? (float)atof(getenv("ANIMONE3D_OUVERT")) : 0, ang = getenv("ANIMONE3D_ANGLE") ? (float)atof(getenv("ANIMONE3D_ANGLE")) * PI / 180 : .5f;
     decorJSON(""); meubleJSON("");
     #define ECRIRE(...) do { glFinish(); glReadPixels(0, 0, PLL, PLH, GL_RGBA, GL_UNSIGNED_BYTE, px); for (int q = 3; q < PLL * PLH * 4; q += 4) px[q] = 255; \
@@ -239,6 +239,7 @@ static int modelesEcrire(const char *dossier) {
         cJSON *it;
         if (!strcmp(t, "batiments")) { cJSON_ArrayForEach(it, cJSON_GetObjectItem(DECORS_J, "decors")) if (estBatiment(jstr(it, "nom", "")) && n < 300) snprintf(L[n++].nom, 80, "%s", jstr(it, "nom", "")); }
         else if (!strcmp(t, "meubles")) { cJSON_ArrayForEach(it, cJSON_GetObjectItem(MEUBLES_J, "meubles")) if (n < 300) { L[n].meuble = 1; snprintf(L[n++].nom, 80, "%s", jstr(it, "sorte", "")); } }
+        else if (!strncmp(t, "monture:", 8)) { int e = espIdx(t + 8); if (!strcmp(t + 8, "toutes")) { for (int i = 0; i < NESP && nmo < 64; i++) if (monturePeut(i)) MO[nmo++] = i; } else if (e >= 0 && nmo < 64) MO[nmo++] = e; }      /* le héros sur le dos d'un Animone (transports.h) */
         else if (!strncmp(t, "carte:", 6)) {
             char id[48] = ""; float x = 5, z = 5, dist = 8, an = 0, inc = 35; sscanf(t + 6, "%47[^:]:%f:%f:%f:%f:%f", id, &x, &z, &dist, &an, &inc);
             if (!carteCharger(id)) { SDL_Log("carte introuvable : %s", id); continue; }
@@ -266,6 +267,13 @@ static int modelesEcrire(const char *dossier) {
         Mesh m = envoyer(&c); dessinerM(&m, m4id()); liberer(&m); for (int s = 0; s < NANI; s++) animeDessiner(ANI[s].a, ANI[s].b, v3(1, 1, 1), 1, ouvert); animesSoufflesDessiner();
         if (k == parP - 1 || i == n - 1) ECRIRE("planche-%02d.png", i / parP);
     }
+    joueurMaillage();
+    for (int i = 0; i < nmo; i++) { int k = i % 12, c = 4, li = 3; if (!k) { glViewport(0, 0, PLL, PLH); glClearColor(.72f, .84f, .7f, 1); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); }
+        glViewport(k % c * PLL / c, PLH - (k / c + 1) * PLH / li, PLL / c, PLH / li); glClear(GL_DEPTH_BUFFER_BIT); Espece *e = espece(MO[i]); float t = montureTaille(e), h = e->modele.assise.y * t + 1.1f; Mon mo; memset(&mo, 0, sizeof mo); mo.esp = MO[i]; Lecteur l = lecteurNeuf(); lecteurJouer(&l, &e->modele, getenv("ANIMONE3D_ANIM") ? getenv("ANIMONE3D_ANIM") : "attente"); lecteurAvancer(&l, .3f);
+        V3 cible = v3(4.5f, h * .5f, 4.5f), oeil = vadd(cible, v3(sinf(ang + .6f) * h * 2.1f, h * .5f, cosf(ang + .6f) * h * 2.1f)); scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(33 * PI / 180, (float)PLL / c / (PLH / li), .2f, 60), oeil, &a);
+        TEMPS += 1; montureDessiner(&mo, e, v3(4.5f, 0, 4.5f), 0, &l, TRD.selle[i % (TRD.nselle ? TRD.nselle : 1)].id, 1, 0, &JOUEUR);
+        SDL_Log("%s (%s) : taille %.2f, dos %.2f m de haut, %.2f de large", e->id, e->squelette, t, e->modele.assise.y * t, e->modele.assiseR * t);
+        if (k == 11 || i == nmo - 1) ECRIRE("montures-%02d.png", i / 12); }
     #undef ECRIRE
     free(px); glBindFramebuffer(GL_FRAMEBUFFER, 0); return ecrits;
 }

@@ -43,7 +43,7 @@ static Col pageCoul(void) {
     int c = 4;
     switch (MN.page) {
     case PG_EQUIPE: case PG_FICHE: case PG_RESERVE: case PG_EVENEMENT: c = 0; break; case PG_SAC: case PG_BOUTIQUE: case PG_MARCHE: case PG_SAISON: case PG_MAISON: c = 1; break;
-    case PG_DEX: case PG_APERCU: case PG_COLLEC: case PG_MUSEE: c = 2; break; case PG_ATELIER: case PG_GRAINES: case PG_FERME: case PG_COMMANDES: case PG_BADGES: c = 3; break;
+    case PG_DEX: case PG_APERCU: case PG_COLLEC: case PG_MUSEE: c = 2; break; case PG_ATELIER: case PG_GRAINES: case PG_FERME: case PG_TRANSPORT: case PG_COMMANDES: case PG_BADGES: c = 3; break;
     case PG_APPARENCE: case PG_TENUES: case PG_CADEAU: c = 6; break; case PG_OPTIONS: case PG_TOUCHES: case PG_NAS: case PG_GUIDE: c = 5; break; }
     return THEME.menu[c];
 }
@@ -295,7 +295,7 @@ fin:
 }
 static const char *menuNom2(int m) {
     switch (m) {
-    case MN_DEX: return "Animopédia"; case MN_MONTURE: return M.monture ? "Descendre" : "Monter"; case MN_QUIJOUE: return "Qui joue ?";
+    case MN_DEX: return "Animopédia"; case MN_MONTURE: return "Monture"; case MN_QUIJOUE: return "Qui joue ?";
     case MN_SAUVER: return "Sauvegarder"; case MN_OPTIONS: return "Options"; case MN_DECORER: return "Décorer"; case MN_ALBUM: return "Album photo";
     case MN_SUCCES: return "Succès"; case MN_BADGES: return "Badges"; case MN_COLLEC: return "Collections"; case MN_CARTES: return "Cartes";
     case MN_VIVANT: return "Aventures"; case MN_DUO: return duoMonOn ? "À deux (en cours)" : "Jouer à deux"; case MN_COMPET: return "Compétences";

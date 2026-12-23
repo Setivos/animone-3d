@@ -986,6 +986,19 @@ cheminées des maisons (aussi celles qu'on pose chez soi), les lucioles, et l'An
 - **Atelier → Cartes** : la force des ombres et des lumières d'une carte (Réglages de la carte), et un habitant de type « Lumière » à poser où l'on veut.
 - Dans le jeu : `source/eclairage.h`. Étape 94 du scénario (captures `94a` à `94i`), qui vérifie aussi le budget de dessin.
 
+### Les transports : monture, barque et petit train (idée 7 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+- **À dos d'Animone** : Menu → Monture montre ceux qui peuvent porter le héros (ceux de leur fiche, et les formes évoluées des quatre pattes, dragons, griffons, oiseaux et roulants :
+  133 en tout) et six **selles** à acheter. Maintenir la course fait **galoper** tant qu'il lui reste de l'élan. Y : descendre.
+- **La barque** : au ponton du nouveau **Grand Lac des Nénuphars** (sentier en bas du Lac Miroir, ou en train) et au Lac Miroir. On rame au stick, son Animone à la proue, on y pêche,
+  on descend sur les îles ; elle reste où on la laisse, et la **cloche** de l'embarcadère la rappelle.
+- **Le petit train** : une gare en haut de 13 villages, sur deux lignes (Vallée et Brumefer). On parle au chef de gare, on choisit un village déjà visité, et le paysage défile (A : siffler, B : passer).
+- **En ligne**, on voit les autres joueurs sur leur Animone (et sa selle) ou dans leur barque.
+
+**Tout se règle** dans l'atelier → **Transports** (`contenu/transports.json`, `serveur/atelier3d/transports.js`) : qui porte, vitesses, galop, selles et prix, embarcadères, lignes, gares, et un plan où
+l'on déplace le quai, la barque et la cloche à la souris. Rien n'arrive aux joueurs avant « Publier ».
+Dans le jeu : `source/transports.h`. Modèles et cartes : `tools/transports3d.py` (`--cartes` refait les cartes). Étape 110 du scénario (captures 111a à 111q). Regarder une monture : `ANIMONE3D_VOIR="monture:<id>"`.
+
 ### Les événements en ligne (idée 5 choisie par steve, 2026-12-23 ; style cosy et chibi)
 
 Cinq fêtes dans l'année, calées sur le décor de saison : **la tournée des paquets** (décembre), **la pluie d'étoiles** (Nouvel An), **la semaine des cœurs** (8 au 16 février),

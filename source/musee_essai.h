@@ -72,7 +72,7 @@ static void autotestMusee(void) {
     if (MU(21, .5f)) { capture("109q-carnet-insectes"); MU_FIN(211); }
     if (MU(211, .05f)) { IN.y = 1; MU_FIN(22); }
     if (MU(22, .4f)) { ok = MUS.moment && MUS.n > 0 && MUS.n < 36; for (int i = 0; i < MUS.n; i++) ok &= fauneMaintenant(&FAU[MUS.l[i]]); verifier(ok, "Y : seulement ceux du moment"); capture("109r-carnet-en-ce-moment"); verifier(glGetError() == GL_NO_ERROR, "pas d'erreur OpenGL au musée"); MU_FIN(20); }
-    if (MU(20, .05f)) { P = garde; FA.force = 0; memset(FA.i, 0, sizeof FA.i); MN.page = PG_AUCUNE; M.nlignes = 0; V.choix = 0; heureForcee = -1; meteoForcee[0] = 0; if (date0[0]) musDate(date0); else unsetenv("ANIMONE_DATE"); mondeEntrer("bourg-trefle", 8.5f, 11.5f); suivante(); }
+    if (MU(20, .05f)) { P = garde; FA.force = 0; memset(FA.i, 0, sizeof FA.i); MN.page = PG_AUCUNE; M.nlignes = 0; V.choix = 0; heureForcee = -1; meteoForcee[0] = 0; if (date0[0]) musDate(date0); else unsetenv("ANIMONE_DATE"); mondeEntrer("bourg-trefle", 8.5f, 11.5f); ATH.phase = 0; suivante(); }
 #undef MU
 #undef MU_FIN
 #undef MU_BUDGET
