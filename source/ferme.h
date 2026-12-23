@@ -370,7 +370,7 @@ static void fermeDessinerObjet(Habitant *h, V3 p) {
         if (fermeVue()->ruche[i].acc >= 1) dessiner(&FM.grain, m4mul(m4trans(vadd(p, v3(0, .95f + .05f * sinf(TEMPS * 3), 0))), m4echelle(v3(.09f, .11f, .09f))), 1.5f, 1.05f, .3f, 1);
         return; }
     if (!strcmp(h->role, "epouvantail")) { if (fermeVue()->epouvantail) { M4 m = m4mul(m4trans(p), m4mul(m4rotY(sinf(TEMPS * .6f) * .1f), m4rotZ(k * 3))); dessinerM(fermeModele("ferme-epouvantail"), m); } else fermeDessinerM("verger-trou", p, 0, .5f); return; }
-    if (!strcmp(h->role, "panier")) { fermeDessinerM("ferme-panier", p, a, 1); if (P.npanier) fermeDessinerM("ferme-panier-plein", p, a, 1 + .04f * sinf(TEMPS * 4)); return; }
+    if (!strcmp(h->role, "panier")) { fermeDessinerM("ferme-panier", p, a, 1); if (P.npanier && !fermeVisite()) fermeDessinerM("ferme-panier-plein", p, a, 1 + .04f * sinf(TEMPS * 4)); return; }
     if (!strcmp(h->role, "mangeoire")) { fermeDessinerM("ferme-mangeoire", p, a, 1); if (fermeVue()->foin >= .5f) fermeDessinerM("ferme-foin", p, a, 1); return; }
     fermeDessinerM(!strcmp(h->role, "aides") ? "ferme-niche" : !strcmp(h->role, "concours") ? "ferme-concours" : "ferme-tableau", p, a, 1);
 }
