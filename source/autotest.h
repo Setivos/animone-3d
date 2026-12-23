@@ -3734,7 +3734,7 @@ static int autotestMaj(float dt) {
         if (AT.t > .3f) { char n[60]; snprintf(n, sizeof n, "106%c-sols-%s", 'a' + k, V[k]); capture(n); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sols en textures");
             if (++k < 5) { SO_ALLER(V[k]); break; }
             int libre = 1; for (int q = 0; q < 6; q++) { SOLA.n = SOL_COLS * SOL_COLS - 3; solsDebut(); libre &= SOLA.n == 0; carteCharger(V[q % 5]); libre &= solT(C.sol[C.H / 2][C.L / 2])->tuile >= 0; } verifier(libre, "l'atlas des sols se vide quand il est presque plein");
-            P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); suivante(); }
+            P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); ATH.phase = 0; suivante(); }
         #undef SO_ALLER
         } break;
     case 107: autotestMusee(); break;      /* pêche, insectes, musée (idée 4 de steve, 2026-12-23 ; musee_essai.h) */
