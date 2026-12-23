@@ -74,7 +74,7 @@ static void histoireCharger(void) {
         b->couleur = couleurHex(jstr(q, "couleur", "#f2c53d")); b->couleur2 = couleurHex(jstr(q, "couleur2", "#ffffff")); snprintf(b->forme, sizeof b->forme, "%s", jstr(q, "forme", "etoile"));
     }
     cJSON_Delete(j);
-    OBJETS = lireJSON("objets.json");
+    objetsCharger();
 }
 static int queteIdx(const char *id) { histoireCharger(); for (int i = 0; i < NQU; i++) if (!strcmp(QU[i].id, id)) return i; return -1; }
 static const char *objetNom(const char *id) {

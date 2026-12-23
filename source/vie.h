@@ -746,6 +746,8 @@ static int vieMaj(float dt) {
 }
 
 /* ---------------------------------------------------------------- les pages du menu (menus.h les appelle) */
+/* l'écran du ranch et de l'enclos : le titre de chaque colonne d'abord, puis les lignes, un peu moins hautes */
+static void ranchZone(float *ly, float *lh) { float t = 36 * ECH; *ly += t; *lh -= t / LIGNES_VUES; }
 static int ranchListe(int col, int *l) { int n = 0; for (int i = 0; i < P.nres; i++) if (col == 0 ? P.reserve[i].ranch == RVAL : !P.reserve[i].ranch) l[n++] = i; return n; }
 static int succesLignes(void); static int succesNbObtenues(void); static void succesLigne(int i, char *nom, size_t nn, char *info, size_t ni);
 static void succesAide(int i, char *b, size_t n); static void succesChoisirTitre(int i);   /* succes.h */
@@ -819,7 +821,7 @@ static int vieMajPage(int retour) {
         int n = ranchListe(V.col, l);
         if (retour) { MN.page = PG_AUCUNE; ranchReplacer(); if (RVAL == 4) { RVAL = 1; fermeAidesPlacer(); } if (RVAL == 2) { RVAL = 1; enclosPlacer(); } sauvegarder(); return 1; }
         if (IN.gauche || IN.droite) { V.col ^= 1; MN.sel = 0; MN.premier = 0; return 1; }
-        float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); float dx = lx + lw + dxEcart();
+        float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh); ranchZone(&ly, &lh); float dx = lx + lw + dxEcart();
         if (IN.tap) for (int c = 0; c < 2; c++) { int lc[MAX_RESERVE]; int nc = ranchListe(c, lc); (void)lc;
             for (int k = 0; k < LIGNES_VUES; k++) if (touche(c ? dx : lx, ly + k * (lh + 6 * ECH), lw * (c ? .92f : 1), lh)) {
                 int q = (c == V.col ? MN.premier : 0) + k; if (q >= nc) break;
@@ -940,11 +942,11 @@ static int vieDessinerPage(void) {
                      : "A : prendre dans l'équipe    B : retour");
         return 1; }
     case PG_RANCH: {
-        cadre(RVAL == 4 ? "La cabane des aidants" : RVAL == 2 ? "Mon enclos" : "Le ranch");
+        cadre(RVAL == 4 ? "La cabane des aidants" : RVAL == 2 ? "Mon enclos" : "Le ranch"); float haut = ly + 6 * ECH; ranchZone(&ly, &lh);
         for (int c = 0; c < 2; c++) {
             int n = ranchListe(c, l); float x = c ? dx : lx, w = c ? lw * .92f : lw; int prem = c == V.col ? MN.premier : 0;
             if (c == 0) snprintf(b, sizeof b, RVAL == 4 ? "À la ferme (%d / %d)" : RVAL == 2 ? "Dans l'enclos (%d / %d)" : "Au ranch (%d / %d)", n, ranchCap()); else snprintf(b, sizeof b, "Dans la réserve (%d)", n);
-            texte(b, x, 102 * ECH, 21 * ECH, C4(V.col == c ? 0x5a3a1c : 0x8a7a6a, 1));
+            texte(b, x + 10 * ECH, haut, 21 * ECH, C4(V.col == c ? 0x5a3a1c : 0x8a7a6a, 1));
             if (!n) texte(c == 0 ? "Personne pour l'instant." : "La réserve est vide.", x + 10 * ECH, ly + 14 * ECH, 20 * ECH, C4(0x6c7f5f, 1));
             for (int k = 0; k < LIGNES_VUES && prem + k < n; k++) {
                 Mon *m = &P.reserve[l[prem + k]]; const char *ob; int q = productionPrete(m, &ob);

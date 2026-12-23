@@ -183,8 +183,10 @@ static void sacAjouter(const char *id, int n) {
 }
 
 /* l'amitié grandit (deux fois plus vite avec le talent Affectueux ou le Nœud Tendresse) ; 255 au plus */
-static cJSON *OBJETS;      /* objets.json (lu par histoireInit) */
-static cJSON *objetDe(const char *id) { cJSON *o; if (!id || !id[0]) return NULL; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (!strcmp(jstr(o, "id", ""), id)) return o; return NULL; }
+static cJSON *OBJETS;      /* objets.json */
+/* lu au premier besoin : une partie reprise au village s'en sert avant l'histoire (sans lui, la table de production restait vide, et l'enclos ne donnait rien) */
+static void objetsCharger(void) { if (!OBJETS) OBJETS = lireJSON("objets.json"); }
+static cJSON *objetDe(const char *id) { cJSON *o; if (!id || !id[0]) return NULL; objetsCharger(); cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) if (!strcmp(jstr(o, "id", ""), id)) return o; return NULL; }
 /* l'objet tenu : son effet (« attaque », « restes »…) et sa force */
 static const char *tenuEffet(const Mon *m) { cJSON *o = objetDe(m->tenu); return o && !strcmp(jstr(o, "type", ""), "tenu") ? jstr(o, "effet", "") : ""; }
 static float tenuBonus(const Mon *m, const char *effet) { cJSON *o = objetDe(m->tenu); return o && !strcmp(tenuEffet(m), effet) ? (float)jnum(o, "bonus", 1.2) : 1.f; }
