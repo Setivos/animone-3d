@@ -28,7 +28,8 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 #define MAX_DRAP 5000                       /* comme Animone 2D : une partie avancée en a des centaines (et les sauvegardes converties de la 2D) */
 #define DRAP_LONG 64
 #define MAX_SAC 400
-enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_N };      /* les outils du héros (outils.h) */
+enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_FILET, OU_N };      /* les outils du héros (outils.h) */
+#define MAX_FAUNE 160                                            /* les espèces du musée au plus (faune.h) */
 #define MAX_RECOLTE 160
 #define MAX_EVT_PRIS 400            /* les trouvailles d'un événement ramassées dans la journée (evenements3d.h) */
 #define MAX_CMD 6
@@ -70,6 +71,8 @@ typedef struct {
     char collecFini[8][24]; int ncollecFini;               /* les collections complètes (récompense reçue) */
     /* le craft (outils.h, recolte.h, commandes.h) : les améliorations de chaque outil, ce qui est récolté et quand ça repousse, les commandes du jour */
     int outil[OU_N];
+    /* les poissons et les insectes (faune.h, musee.h) : combien, le plus grand (cm), offert au musée ; les récompenses déjà reçues */
+    struct { char id[32]; int n, don; float best; } faune[MAX_FAUNE]; int nfaune, museePalier;
     struct { char ou[44]; double t; } recolte[MAX_RECOLTE]; int nrecolte;
     struct { char id[32], plan[32]; int n, prix, fait; } cmd[MAX_CMD]; int ncmd, cmdJour;
     char collecPris[48][40]; int ncollecPris, collecJour;  /* les points brillants ramassés aujourd'hui */

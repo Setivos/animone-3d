@@ -210,7 +210,7 @@ static void natureMiroir(M4 vue, M4 proj, V3 oeil, const Ambiance *a) {
     natureScene(); SCENE_COUPE = EAU_Y + .01f; scene3D(m4mul(vue, envers), proj, oeil, a); glFrontFace(GL_CW);
     natureCiel();
     /* seulement ce qui est à côté de l'eau, le plus près d'abord, et dans ce qui reste du budget de l'image (d'après l'image d'avant) */
-    int place = MIR_BUDGET - (STATS_IMAGE.triangles - avant), debut = STATS.triangles, nv = 0; struct { float d; Bloc *b; } v[24];
+    int place = MIR_BUDGET - (STATS_IMAGE.triangles - avant), debut = STATS.triangles, nv = 0; struct { float d; Bloc *b; } v[24]; if (jeux3dEnJeu() && place > 14000) place = 14000;      /* un changement de caméra pendant un jeu : pas d'image trop lourde */
     for (int i = 0; i < C.nblocs; i++) { Bloc *b = &C.blocs[i]; float dx = fmaxf(fmaxf(b->mn.x - CAM.x, CAM.x - b->mx.x), 0), dz = fmaxf(fmaxf(b->mn.z - CAM.z, CAM.z - b->mx.z), 0), d = dx * dx + dz * dz;
         int bx = (int)((b->mn.x + b->mx.x) / 2 / BLOC), bz = (int)((b->mn.z + b->mx.z) / 2 / BLOC), pres = 0;
         for (int q = -1; q <= 1; q++) for (int r = -1; r <= 1; r++) if (bx + r >= 0 && bz + q >= 0 && bx + r <= CARTE_MAX / BLOC && bz + q <= CARTE_MAX / BLOC) pres |= C.eauLa[bz + q][bx + r];
