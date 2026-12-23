@@ -1,6 +1,8 @@
 #pragma once
+#include "ambiance3d.h"
 /* Les musiques du monde 3D (comme mapSong / toWorldSong d'Animone 2D) : bois et grottes, villages, routes, la nuit dehors ;
-   une carte peut avoir sa propre musique (« musique » dans contenu/cartes/<id>.json : musiques/<nom>.ogg de l'atelier). */
+   une carte peut avoir sa propre musique (« musique » dans contenu/cartes/<id>.json : musiques/<nom>.ogg de l'atelier).
+   Avant ces moments d'Animone 2D : les règles par lieu, saison, heure et météo de sons3d.json (ambiance3d.h). */
 static int mondeSong = -1;     /* la musique de carte en cours : on la change quand la nuit tombe ou se lève */
 static int mapSong(void) {
     int bois = strstr(C.id, "bois") || strstr(C.id, "foret") || strstr(C.id, "grotte"),
@@ -10,9 +12,15 @@ static int mapSong(void) {
     if (village || C.interieur) return SONG_VILLAGE;
     return C.region == 3 ? SONG_ARCHIPEL : C.region == 2 ? SONG_BRUME : SONG_ROUTE;      /* les routes de chaque région */
 }
-static void toWorldSong(void) { mondeSong = mapSong(); setSongNom(C.musique, mondeSong); }
-/* chaque seconde dans le monde : la nuit tombe ou se lève → la musique suit */
-static void musiqueMondeMaj(void) { if (mondeSong >= 0 && mapSong() != mondeSong) toWorldSong(); }
+static char mondeMus[48];      /* … et celle des règles */
+static void toWorldSong(void) {
+    mondeSong = mapSong(); snprintf(mondeMus, sizeof mondeMus, "%s", musiqueRegle()); sonsCharger();
+    musReprendre = 1;
+    if (C.musique[0] || musPerso[mondeSong][0]) setSongNom(C.musique, mondeSong); else setSongNom(mondeMus, mondeSong);
+    musReprendre = 0;
+}
+/* chaque seconde dans le monde : la nuit tombe, il se met à pleuvoir, la saison change → la musique suit */
+static void musiqueMondeMaj(void) { if (mondeSong >= 0 && (mapSong() != mondeSong || strcmp(musiqueRegle(), mondeMus))) toWorldSong(); }
 
 /* ---- les vibrations (comme Animone 2D) : Joy-Con sur Switch, manette ou vibreur du téléphone ailleurs */
 static float vibreFin = 0;

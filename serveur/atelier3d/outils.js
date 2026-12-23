@@ -54,6 +54,7 @@ const OU_QUOI = [
   ['Planifier les fêtes, concours, jours du raid, week-ends d\'XP', 'calendrier', 'Activités → 📅 Calendrier.'],
   ['Changer l\'icône d\'un objet ou d\'un menu, importer une image', 'nas-icones', 'Images et sons → Icônes : forme, couleurs, petit visage, ou un PNG.'],
   ['Les couleurs et les coins des menus du jeu', 'theme', 'Images et sons → Thème.'],
+  ['La musique de chaque lieu et de chaque saison, les oiseaux, la pluie, le vent, les sons de la ferme, de l\'arcade et des cartes', 'ambiances', 'Images et sons → 🌬 Ambiances et musiques (on écoute chaque endroit avant de publier).'],
   ['Remplacer une musique, un bruitage, le cri d\'un Animone', 'sons', 'Images et sons → Sons.'],
   ['Le guide du joueur (Options → Guide du joueur)', 'guide', 'Monde et aventure → 📗 Guide du joueur.'],
   ['Trouver ce qui cloche (passages, Animones ou objets inconnus, quêtes)', 'verifier', 'Faire vivre le jeu → ✔ Vérifier le contenu (corrections en un clic quand c\'est sûr).'],

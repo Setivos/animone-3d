@@ -3,11 +3,11 @@
    un bruitage envoyé remplace celui du jeu (sons/<nom>.ogg|wav), un cri celui de l'Animone (sons/cris/<id>.wav). */
 'use strict';
 
-/* un son lu par le navigateur (mp3, m4a, wav, ogg…) devient un petit .wav mono 22 kHz (6 s au plus) : le jeu sait le lire */
-async function versWav(fichier) {
+/* un son lu par le navigateur (mp3, m4a, wav, ogg…) devient un petit .wav mono 22 kHz (6 s au plus, ou « secondes ») : le jeu sait le lire */
+async function versWav(fichier, secondes = 6) {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
   const buf = await ctx.decodeAudioData(await fichier.arrayBuffer());
-  const taux = 22050, n = Math.min(Math.ceil(buf.duration * taux), taux * 6);
+  const taux = 22050, n = Math.min(Math.ceil(buf.duration * taux), taux * secondes);
   const hors = new OfflineAudioContext(1, Math.max(1, n), taux);
   const src = hors.createBufferSource(); src.buffer = buf; src.connect(hors.destination); src.start();
   const d = (await hors.startRendering()).getChannelData(0);
@@ -37,18 +37,20 @@ PAGES.sons = async z => {
     onchange: () => { const f = fic.files[0]; if (f && !nom.value) nom.value = versId(f.name.replace(/\.[a-z0-9]+$/i, '')); }});
   const jeu = await ouvrir('jeu.json'); jeu.donnees.musiques = jeu.donnees.musiques || {};
   const choix = jeu.donnees.musiques;
-  const lignesMus = r.musiques.map(m => el('div', {class: 'outils'}, el('b', {style: 'flex:1'}, m), lecteur('/musiques/' + m + '.ogg'), supprimer('musiques/' + m + '.ogg', 'Supprimer')));
-  const lignesEmp = Object.entries(r.emplacements).map(([k, n]) => el('div', {class: 'f-ligne'}, el('label', {}, n),
+  const lignesMus = r.musiques.map(m => el('div', {class: 'outils'}, el('b', {style: 'flex:1'}, r.duJeu[m] || m), lecteur('/musiques/' + m + '.ogg'), r.duJeu[m] ? el('span', {class: 'aide'}, 'du jeu') : supprimer('musiques/' + m + '.ogg', 'Supprimer')));
+  const lignesEmp = Object.entries(r.emplacements).filter(([k]) => ['titre', 'combat', 'victoire'].includes(k) || choix[k]).map(([k, n]) => el('div', {class: 'f-ligne'}, el('label', {}, n),
     el('select', {onchange: e => { if (e.target.value) choix[k] = e.target.value; else delete choix[k]; changer('jeu.json'); }},
-      el('option', {value: ''}, 'celle du jeu'), ...r.musiques.map(m => el('option', {selected: choix[k] === m}, m)))));
+      el('option', {value: ''}, 'celle du jeu'), ...r.musiques.map(m => el('option', {value: m, selected: choix[k] === m}, r.duJeu[m] || m)))));
   z.append(el('h2', {class: 'titre'}, 'Sons et musiques'),
     el('div', {class: 'carte'}, el('h2', {}, 'Les musiques'),
-      el('p', {class: 'aide'}, 'Le jeu compose sa propre musique. On peut la remplacer par des fichiers .ogg (Ogg Vorbis) : les envoyer ici, puis les choisir pour chaque moment du jeu (« Enregistrer » en haut). ' +
+      el('p', {class: 'aide'}, 'Envoyer ici ses propres musiques (.ogg, Ogg Vorbis), puis les choisir : par lieu, saison, heure et temps dans « Ambiances et musiques », pour l\'écran titre et les combats ci-dessous (« Enregistrer » en haut). ' +
         'Une carte peut aussi avoir sa musique à elle (champ « musique » de la carte). Pour convertir un mp3 : Audacity → Exporter → Ogg Vorbis. 6 Mo au plus.'),
       el('div', {class: 'outils'}, 'Nom', nom, fic, el('button', {class: 'b', onclick: () => { const f = fic.files[0]; if (!f) { dire('Choisissez un fichier .ogg.', false); return; }
         envoyer('musiques', versId(nom.value || f.name.replace(/\.[a-z0-9]+$/i, '')), f, 'Musique envoyée.'); }}, 'Envoyer la musique')),
       ...(lignesMus.length ? lignesMus : [el('p', {class: 'aide'}, 'Aucune musique pour l\'instant.')]),
-      el('h2', {style: 'margin-top:1em'}, 'Quelle musique, quand ?'), ...lignesEmp));
+      el('h2', {style: 'margin-top:1em'}, 'Quelle musique, quand ?'), ...lignesEmp,
+        el('div', {class: 'outils'}, el('button', {class: 'b gris petit', onclick: () => onglet('ambiances')}, '🌬 La musique des villages, des routes, des saisons…')),
+        el('p', {class: 'aide'}, 'Une musique choisie ici pour les villages, les routes, les bois ou la nuit passe avant les règles d\'« Ambiances et musiques » : remettre « celle du jeu » pour les suivre.')));
 
   // les bruitages
   const sons = new Map(r.sons.map(f => [f.replace(/\.(ogg|wav)$/, ''), f]));
