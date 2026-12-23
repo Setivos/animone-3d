@@ -273,7 +273,7 @@ def maj_installer(force=False):
 FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3d.json': ('meubles', 'sorte'),
                  'contenu/decors3d.json': ('decors', 'nom'), 'contenu/pnj3d.json': (None, None),
                  'contenu/nature3d.json': (None, None),
-                 'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None),
+                 'contenu/objets.json': ('objets', 'id'), 'contenu/recettes.json': ('recettes', 'id'), 'contenu/craft3d.json': (None, None), 'contenu/arcade3d.json': ('jeux', 'id'),
                  'contenu/saisons3d.json': ('saisons', 'id'),
                  'contenu/eclairage.json': (None, None), 'contenu/interieurs3d.json': (None, None),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
@@ -2432,6 +2432,19 @@ def contenu_verifier():
                 souci(0, "Décor de saison « %s » : la carte « %s » n'existe pas." % (nom, d.get('carte')), 'saisons')
             if d.get('type') not in decors:
                 souci(0, "Décor de saison « %s » : le décor « %s » n'est pas dans Modèles 3D → Décors." % (nom, d.get('type')), 'saisons')
+    ar = _lj('arcade3d.json', {}) or {}                                         # la salle d'arcade (arcade.h)
+    for x in ar.get('jeux', []):
+        nom = x.get('nom', x.get('id')); pl = x.get('paliers') or []
+        if len(pl) != 3 or not all(isinstance(v, (int, float)) for v in pl) or not 0 < pl[0] < pl[1] < pl[2]:
+            souci(0, "Salle d'arcade, %s : il faut trois paliers de médailles, du plus petit au plus grand." % nom, 'arcade')
+        for o in list(x.get('prix') or []) + list(x.get('lots') or []):
+            if str(o).split(':')[0].strip() not in objets:
+                souci(1, "Salle d'arcade, %s : « %s » n'est pas un objet." % (nom, o), 'arcade')
+        if x.get('borne') and x['borne'] not in decors:
+            souci(0, "Salle d'arcade, %s : la borne « %s » n'est pas dans Modèles 3D → Décors." % (nom, x['borne']), 'arcade')
+    for b in (ar.get('bornes') or {}).get('defaut') or []:
+        if b not in decors:
+            souci(0, "Salle d'arcade : la borne « %s » n'est pas dans Modèles 3D → Décors." % b, 'arcade')
     jx = _lj('jeux3d.json', {}) or {}; n0 = 'Place des Jeux'                   # la Place des Jeux (jeux3d.h)
     def _jx(k):
         return jx.get(k) if isinstance(jx.get(k), dict) else {}
@@ -3182,12 +3195,25 @@ def concours_ecrire(q):
     os.replace(c + '.tmp', c)
 
 
+def _concours_arcade():
+    """Le classement de la semaine des jeux de la salle d'arcade : « arcade-<jeu> », ses prix dans arcade3d.json (la version publiée ; minijeuxCharger de source/minijeux.h)."""
+    for dos in (publie_dossier(), RACINE):
+        try:
+            with open(os.path.join(dos, 'arcade3d.json'), encoding='utf-8') as f:
+                return {'arcade-%s' % j['id']: {'id': 'arcade-%s' % j['id'], 'jeu': j['id'], 'nom': 'Semaine %s' % j.get('nom', ''), 'prix': [str(p) for p in j['prix']]}
+                        for j in json.load(f).get('jeux', []) if isinstance(j, dict) and j.get('id') and isinstance(j.get('prix'), list) and j['prix']}
+        except (OSError, ValueError, TypeError):
+            continue
+    return {}
+
+
 def _concours_connus():
+    q = _concours_arcade()
     try:
         with open(os.path.join(RACINE, 'minijeux.json'), encoding='utf-8') as f:
-            q = {c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)}
+            q.update({c.get('id'): c for c in json.load(f).get('concours', []) if isinstance(c, dict)})
     except (OSError, ValueError):
-        q = {}
+        pass
     for dossier in (publie_dossier(), RACINE):          # ceux de la Place des Jeux (source/jeux3d.h) : « fete-<jeu> », les prix publiés
         try:
             with open(os.path.join(dossier, 'jeux3d.json'), encoding='utf-8') as f:

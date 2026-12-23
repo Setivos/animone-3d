@@ -41,6 +41,7 @@
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
 #include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */
 #include "minijeux.h"      /* les mini-jeux des salles de jeux et leurs concours */
+#include "arcade.h"        /* la salle d'arcade : cinq jeux de plus, le menu des bornes, les médailles */
 #include "album.h"         /* l'album photo */
 #include "couleurs.h"      /* l'élevage de couleurs */
 #include "succes.h"        /* les missions du tableau, les médailles, les compteurs */
