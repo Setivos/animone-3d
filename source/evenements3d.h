@@ -342,7 +342,7 @@ static void evtPageDessiner(void) {
         if (EV.amisLu < 0) { wrapText("Le NAS ne répond pas. Reviens dans un instant.", px, PAN_Y + 60, pw, 21, DOUX, 29, -1, 1); aide(ai); return; }
         ty = fermeApercu(s ? "panier-de-paques" : "chasse-surprise", NULL, s ? .5f : .42f);
         if (!s) { text("Cacher une surprise", px, ty + 14, 26, INK, 0, 0, INK); snprintf(b, sizeof b, "Elle reste cachée là où tu es. Le premier ami qui la trouve gagne %d, et toi %d ! Il t'en reste %d à cacher aujourd'hui.", evtAmisN("cachetteGain", 3), evtAmisN("cachetteMerci", 2), EV.caches); }
-        else { snprintf(b, sizeof b, "Un panier pour %s", EV.ami[s - 1].nom); text(b, px, ty + 14, 26, INK, 0, 0, INK); snprintf(b, sizeof b, "Une surprise l'attendra dans son courrier, même s'il ne joue pas maintenant. Il te reste %d panier%s à offrir aujourd'hui.", EV.paniers, EV.paniers > 1 ? "s" : ""); }
+        else { snprintf(b, sizeof b, "Un panier pour %s", EV.ami[s - 1].nom); text(b, px, ty + 14, 26, INK, 0, 0, INK); snprintf(b, sizeof b, "Une surprise l'attendra dans son courrier, même sans jouer maintenant. Il te reste %d panier%s à offrir aujourd'hui.", EV.paniers, EV.paniers > 1 ? "s" : ""); }
         int nl = wrapText(b, px, ty + 48, pw, 19, DOUX, 26, -1, 1), prix = s ? evtAmisN("panierPrix", 5) : evtAmisN("cachettePrix", 1), a = sacCompte(mo); float y = ty + 74 + nl * 26;
         objIco(mo, px + 22, y, 46, 1); snprintf(b, sizeof b, "Prix : %d    Tu en as %d", prix, a); text(b, px + 54, y, 22, a >= prix ? HEX(0x2f7d41) : HEX(0xc0392b), 0, 0, INK); if (evtBouton()) ai = s ? "A : offrir    L / R : onglets    B : retour" : "A : cacher ici    L / R : onglets    B : retour"; }
     aide(ai);
