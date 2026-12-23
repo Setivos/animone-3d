@@ -1323,7 +1323,7 @@ static int autotestMaj(float dt) {
         break;
     case 35: { /* les règles d'Animone 2D (regles.h, copie automatique) : mêmes stats, mêmes dégâts */
         Mon m = P.equipe[0]; Espece *e = espece(m.esp);
-        int ok = m.pvmax == reglePv(e->pv, m.niv) && m.atq == regleStat(e->atq, m.niv) && xpPourNiveau(10) == 1000;
+        int ok = m.pvmax == carStat(m.car, ST_PV, reglePv(e->pv, m.niv)) && m.atq == carStat(m.car, ST_ATQ, regleStat(e->atq, m.niv)) && xpPourNiveau(10) == 1000;
         verifier(ok, "les stats suivent les règles d'Animone 2D (regles.h)");
         /* quelques valeurs calculées dans Animone 2D : un niveau 5 de base 45 PV, un coup de puissance 40 */
         int d = (int)regleDegats(5, 40, 10, 10, 1.5f, 2, 0.5f, 0);
