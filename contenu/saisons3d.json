@@ -383,8 +383,8 @@
     "couleur": "#e6edf8",
     "force": 0.96,
     "chemins": 0.42,
-    "texture": "neige-douce",
-    "rep": 0.35
+    "texture": "terrain-neige",
+    "rep": 0.33
    },
    "neige": {
     "couleur": "#ffffff",

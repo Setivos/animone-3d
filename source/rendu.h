@@ -22,10 +22,11 @@ static const char *VS3D =
     "    col *= 1.0 - uNuages.z * smoothstep(0.7, 1.5, o); }\n"
     "  vW = w.xyz; vN = normalize(mat3(uM) * aN); vC = vec4(col, aC.a - pal*2.0); vU = aU; vO = (uOmbreM * vec4(w.xyz + vN*0.05, 1.0)).xyz; gl_Position = uVP * w; }\n";
 /* vU : coordonnées de texture (en répétitions) et case de l'atlas des textures (TEX_MODELES, textures.h), −1 : sans texture ;
-   256 et plus : une grande case de 256 x 256 (les modèles peints, les grandes images des .glb), 8 x 8 grandes cases */
+   256 et plus : une grande case de 256 x 256 (les modèles peints, les grandes images des .glb), 8 x 8 grandes cases ;
+   512 et plus : une image de sol extérieur (l'atlas des sols, sols.h) */
 static const char *FS3D =
     "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n"
-    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; varying vec3 vO; uniform sampler2D uAtlas;\n"
+    "varying vec3 vN; varying vec4 vC; varying vec3 vW; varying vec3 vU; varying vec3 vO; uniform sampler2D uAtlas; uniform sampler2D uSols;\n"
     "uniform vec3 uSoleil; uniform vec3 uSoleilC; uniform vec3 uCiel; uniform vec3 uSol; uniform vec3 uBrume; uniform vec2 uBrumeD;\n"
     "uniform vec3 uCam; uniform vec4 uTeinte; uniform float uBrut; uniform float uNuit; uniform vec4 uLampe; uniform vec4 uLampeC;\n"
     "uniform float uCoupe; uniform vec3 uVoile;\n"     /* uCoupe : rien sous cette hauteur (le reflet dans l'eau) ; uVoile : la nappe de brume au sol (hauteur, épaisseur, force) */
@@ -45,7 +46,9 @@ static const char *FS3D =
     "  return s; }\n"
     "vec3 lumLit(vec2 q){ return texture2D(uLumT, q).rgb * 2.0; }\n"
     "void main(){ if (vW.y < uCoupe) discard; vec3 n = normalize(vN); vec3 c = vC.rgb * uTeinte.rgb; float lum = vC.a;\n"
-    "  if (vU.z > -0.5) { float t = floor(vU.z + 0.5); vec2 o; float g;\n"
+    "  if (vU.z > 511.5) { float t = floor(vU.z - 511.5), r = floor((t + 0.5) / 7.0);\n"     /* un sol extérieur (sols.h) : son atlas à lui, avec des mipmaps */
+    "    c *= texture2D(uSols, (vec2(t - r*7.0, r)*272.0 + 8.0 + clamp(vU.xy, -0.03, 1.03)*256.0) / 2048.0).rgb; }\n"
+    "  else if (vU.z > -0.5) { float t = floor(vU.z + 0.5); vec2 o; float g;\n"
     "    if (t > 255.5) { t -= 256.0; o = vec2(mod(t, 8.0), floor(t / 8.0)) * 256.0; g = 255.0; }\n"
     "    else { o = vec2(mod(t, 16.0), floor(t / 16.0)) * 128.0; g = 127.0; }\n"
     "    vec4 x = texture2D(uAtlas, (o + 0.5 + fract(vU.xy) * g) / 2048.0); if (x.a < 0.5) discard; c *= x.rgb; }\n"
@@ -91,6 +94,7 @@ static const char *FS2D =
     "void main(){ gl_FragColor = vC * texture2D(uTex, vT); }\n";
 
 static GLuint P3, P3OS, P2;
+static GLuint SOLA_TEX;      /* l'atlas des sols extérieurs (sols.h) */
 static GLuint TEX_MODELES;   /* l'atlas des textures des modèles (textures.h) : 16 x 16 cases de 128 px (à part de TEX_ATLAS, la police de texte.h) */
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
 typedef struct { int appels, triangles, blocs, blocsVus, panneaux, ombreA, ombreT; } Stats;      /* ombreA, ombreT : les dessins des cartes d'ombre, comptés à part */
@@ -409,6 +413,7 @@ static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
     }
     glUniform4fv(U3.vent, 1, NATV.vent); glUniform4fv(U3.pousse, NPOUSSE, NATV.pousse[0]); glUniform3fv(U3.nuages, 1, NATV.nuages); glUniform4f(U3.brins, 0, 0, 0, 0);   /* (P3) */
     memset(&NATV, 0, sizeof NATV);
+    if (SOLA_TEX) { glActiveTexture(GL_TEXTURE3); glBindTexture(GL_TEXTURE_2D, SOLA_TEX); glActiveTexture(GL_TEXTURE0); }      /* les sols extérieurs (sols.h) */
     if (ECL.texO || ECL.texL) { glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, ECL.texO); glActiveTexture(GL_TEXTURE2); glBindTexture(GL_TEXTURE_2D, ECL.texL); glActiveTexture(GL_TEXTURE0); }
     ECL.note = ECL.persos > 0; ECL.decor = ECL.persos = ECL.lum = 0; ECL.allume = 1;      /* posés avant chaque scène du monde ou du combat (eclairage.h) */
     LAMPE_R = 0;
@@ -479,7 +484,7 @@ static void renduInit(void) {
         u->ciel = U("uCiel"); u->sol = U("uSol"); u->brume = U("uBrume"); u->brumeD = U("uBrumeD"); u->cam = U("uCam"); u->teinte = U("uTeinte");
         u->brut = U("uBrut"); u->nuit = U("uNuit"); u->os = U("uOs"); u->lampe = U("uLampe"); u->lampeC = U("uLampeC");
         u->ombreM = U("uOmbreM"); u->ombreF = U("uOmbreF"); u->ombreD = U("uOmbreD"); u->lumM = U("uLumM"); u->lumY = U("uLumY"); u->allume = U("uAllume");
-        glUseProgram(p); glUniform1i(U("uAtlas"), 0); glUniform1i(U("uOmbreT"), 1); glUniform1i(U("uLumT"), 2);
+        glUseProgram(p); glUniform1i(U("uAtlas"), 0); glUniform1i(U("uOmbreT"), 1); glUniform1i(U("uLumT"), 2); glUniform1i(U("uSols"), 3);
 #undef U
     }
     U3OS.couleur = glGetUniformLocation(P3OS, "uCouleur"); couleurMatrice(NULL);

@@ -198,7 +198,7 @@ def main():
             x = api('decor', {'nom': 'arbre'}); api('decor_ecrire', dict(x, version=None, **({} if v is None else {'souple': v})))
             return api('decor', {'nom': 'arbre'}).get('souple')
         verif([souple(0.65), souple(None), souple('')] == [0.65, 0.65, None], 'décor : souple au vent')
-        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js'):
+        for f in ('fiches.js', 'jeux3d.js', 'fiches_aventure.js', 'fiches_village.js', 'fiches_duel.js', 'fiches_vivant.js', 'index.html', 'outils.js', 'monde.js', 'calendrier.js', 'schema.js', 'equilibre.js', 'sons.js', 'nature.js', 'sols.js', 'saisons.js', 'interieurs.js', 'ferme.js', 'maison.js'):
             verif(op.open(base + '/atelier/' + f).status == 200, 'page servie : ' + f)
     finally:
         srv.terminate(); srv.wait(5)

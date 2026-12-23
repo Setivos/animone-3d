@@ -1,6 +1,6 @@
 /* nature.js — la page « Nature » de l'atelier (steve, 2026-12-22 : « tous modifiable dans admin et atelier ») : contenu/nature3d.json,
    lu par source/nature.h et source/vie_nature.h. Un cadre par sujet, chacun avec ses noms et ses curseurs (NATURE_PARTIES).
-   Les images (herbe, eau, traces, sols, nuages) sont dans Modèles 3D → Textures ; les oiseaux, papillons et poissons dans Modèles 3D → Décors. */
+   Les images (herbe, eau, traces, nuages) sont dans Modèles 3D → Textures (les sols : sols.js) ; les oiseaux, papillons et poissons dans Modèles 3D → Décors. */
 const natCurseur = (n, a, max) => ({n, a, min: 0, max: max || 2, pas: 0.05});
 const NAT_LETTRES = 'Les lettres des sols, comme sur les cartes (la liste est en bas de la page).';
 const NATURE_PARTIES = [
@@ -11,8 +11,6 @@ const NATURE_PARTIES = [
     actif: {n: 'Des touffes d\'herbe'}, densite: {n: 'Combien', a: 'La part des cases qui ont des touffes. Beaucoup d\'herbe ralentit la Switch.', min: 0, max: 1, pas: 0.05},
     hauteur: {n: 'Hauteur', u: 'mètres', min: 0.05, max: 0.8, pas: 0.01}, largeur: {n: 'Largeur', u: 'mètres', min: 0.1, max: 1.5, pas: 0.05},
     texture: {n: 'Image', ref: 'dl-textures'}, sols: {n: 'Sur quels sols', a: NAT_LETTRES}}],
-  ['sols', '🟫 Les images des sols', 'Une image grise, teintée par la couleur du sol de la carte.', {
-    sols: {n: 'Sur quels sols', a: NAT_LETTRES}, rep: {n: 'Répétitions', u: 'par mètre', min: 0.1, max: 4, pas: 0.1}}],
   ['eau', '💧 L\'eau', 'Les reflets suivent aussi le réglage « Détails de la nature » du joueur.', {
     texture: {n: 'Image des vaguelettes', ref: 'dl-textures'}, vagues: natCurseur('Hauteur des vagues'), ecume: natCurseur('Écume au bord'), reflets: natCurseur('Reflets du décor'), brillance: natCurseur('Éclats du soleil')}],
   ['traces', '👣 Les traces de pas', 'Dans la neige, le sable, la boue ; elles s\'effacent toutes seules.', {

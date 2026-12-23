@@ -40,6 +40,7 @@ const OU_QUOI = [
   ['Une porte qui s\'ouvre, une horloge qui tourne, une cheminée qui fume', 'modeles', 'Meubles ou Décors → choisir une forme → Mouvement ; « Voir bouger » pour essayer.'],
   ['L\'apparence des habitants et des dresseurs', 'habitants', 'Monde et aventure → Habitants.'],
   ['La Place des Jeux : course d\'Animone et son circuit, pêche, cuisine, cache-cache, danse, tickets et échoppe', 'jeux3d', 'Activités → 🎪 Place des Jeux.'],
+  ['L\'image de l\'herbe, des chemins, du sable, de la neige, des pavés, des talus', 'sols', 'Monde et aventure → 🌱 Sols extérieurs (choisir une image, en importer une, sa taille, sa couleur, ses bords).'],
   ['Le vent, l\'herbe, l\'eau, les traces de pas, les oiseaux, les nuages, le brouillard', 'nature', 'Monde et aventure → 🍃 Nature (et « Vent », « Brouillard » dans les réglages de chaque carte).'],
   ['Les arbres à couper, les rochers à casser, les fleurs à cueillir, le temps pour repousser', 'craft', 'Vie au village → 🔨 Craft et cuisine. En poser un à la main : Cartes → outil Habitant → « À récolter ».'],
   ['Améliorer les outils : hache, pioche, arrosoir, canne à pêche', 'craft', 'Vie au village → 🔨 Craft et cuisine → Les outils.'],

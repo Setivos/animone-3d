@@ -176,10 +176,11 @@ const TEX3D = {cases: {}, n: 0, images: {}, ver: 0, abonnes: [], liste: [], pris
     if (!nom) return -1;
     if (!(nom in this.cases)) {
       const P = this.prise;
-      if (nom.startsWith('peint:')) {
+      if (nom.startsWith('peint:') || nom.startsWith('terrain-')) {      // (un sol extérieur, sols.h : aussi en 256 x 256)
         let g = 63; for (; g >= 0; g--) { const c = (g >> 3) * 32 + (g & 7) * 2; if (!P[c] && !P[c + 1] && !P[c + 16] && !P[c + 17]) break; }
         if (g < 0) return -1;
         const c = (g >> 3) * 32 + (g & 7) * 2; P[c] = P[c + 1] = P[c + 16] = P[c + 17] = 1; this.cases[nom] = 256 + g;
+        if (nom.startsWith('terrain-')) { this.charger(nom, '/textures/' + nom + '.png?v=' + (this.dates && this.dates[nom] || Date.now())); return this.cases[nom]; }
         const ch = nom.slice(6); this.charger(nom, '/' + ch + '?v=' + (this.vpeint[ch] || Date.now()));
         return this.cases[nom];
       }

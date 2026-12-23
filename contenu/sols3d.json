@@ -1,0 +1,46 @@
+{
+ "_aide": "L'image de chaque sol, sa taille en mètres et ses bords (atelier → Sols extérieurs).",
+ "nuances": 0.5,
+ "bords": {
+  "largeur": 1,
+  "ombre": 0.3
+ },
+ "talus": {
+  "texture": "terrain-talus",
+  "metres": 3,
+  "retombe": 1
+ },
+ "sols": {
+  "herbe": {"lettres": ".", "texture": "terrain-herbe", "metres": 3, "couleur": "", "niveau": 16},
+  "herbe fleurie": {"lettres": ",", "texture": "terrain-herbe-fleurie", "metres": 3, "couleur": "", "niveau": 17},
+  "herbe à pétales": {"lettres": "h", "texture": "terrain-herbe-petales", "metres": 3, "couleur": "", "niveau": 18},
+  "herbe de forêt": {"lettres": "f", "texture": "terrain-herbe-foret", "metres": 3, "couleur": "", "niveau": 15},
+  "mousse": {"lettres": "o", "texture": "terrain-mousse", "metres": 3, "couleur": "", "niveau": 14},
+  "marais": {"lettres": "M", "texture": "terrain-marais", "metres": 3, "couleur": "", "niveau": 13},
+  "herbe morte": {"lettres": "k", "texture": "terrain-herbe-morte", "metres": 3, "couleur": "", "niveau": 12},
+  "mousse noire": {"lettres": "O", "texture": "terrain-mousse-noire", "metres": 3, "couleur": "", "niveau": 11},
+  "neige": {"lettres": "n", "texture": "terrain-neige", "metres": 3, "couleur": "", "niveau": 20},
+  "glace": {"lettres": "i", "texture": "terrain-glace", "metres": 3, "couleur": "", "niveau": 2, "mur": "terrain-glace"},
+  "chemin": {"lettres": "=", "texture": "terrain-chemin", "metres": 3, "couleur": "", "niveau": 4},
+  "terre de forêt": {"lettres": "t", "texture": "terrain-terre-foret", "metres": 3, "couleur": "", "niveau": 6},
+  "terre rouge": {"lettres": "r", "texture": "terrain-terre-rouge", "metres": 3, "couleur": "", "niveau": 6},
+  "terre noire": {"lettres": "T", "texture": "terrain-terre-noire", "metres": 3, "couleur": "", "niveau": 5},
+  "terre battue": {"lettres": "G", "texture": "terrain-terre-battue", "metres": 3, "couleur": "", "niveau": 4},
+  "cendre": {"lettres": "e", "texture": "terrain-cendre", "metres": 3, "couleur": "", "niveau": 8},
+  "sable": {"lettres": ":", "texture": "terrain-sable", "metres": 3, "couleur": "", "niveau": 7},
+  "sable du désert": {"lettres": "d", "texture": "terrain-sable-desert", "metres": 3, "couleur": "", "niveau": 7},
+  "sable ratissé": {"lettres": "z", "texture": "terrain-sable-ratisse", "metres": 3, "couleur": "", "niveau": 7},
+  "dalles": {"lettres": "#", "texture": "terrain-dalles", "metres": 3, "couleur": "", "niveau": 4, "mur": "terrain-dalles"},
+  "pavés": {"lettres": "P", "texture": "terrain-paves", "metres": 2, "couleur": "", "niveau": 4, "mur": "terrain-paves"},
+  "pavé sombre": {"lettres": "S", "texture": "terrain-pave-sombre", "metres": 2, "couleur": "", "niveau": 4, "mur": "terrain-pave-sombre"},
+  "grotte": {"lettres": "g", "texture": "terrain-grotte", "metres": 3, "couleur": "", "niveau": 2, "mur": "terrain-grotte"},
+  "cristaux": {"lettres": "c", "texture": "terrain-cristaux", "metres": 3, "couleur": "", "niveau": 3, "mur": "terrain-cristaux"},
+  "roche volcanique": {"lettres": "v", "texture": "terrain-roche-volcanique", "metres": 3, "couleur": "", "niveau": 2, "mur": "terrain-roche-volcanique"},
+  "lave": {"lettres": "l", "texture": "terrain-lave", "metres": 3, "couleur": "", "niveau": 0, "mur": "terrain-roche-volcanique", "brille": 0.6},
+  "rail": {"lettres": "R", "texture": "terrain-rail", "metres": 2, "couleur": "", "niveau": 0},
+  "pont": {"lettres": "p", "texture": "terrain-pont", "metres": 2, "couleur": "", "niveau": 0},
+  "métal": {"lettres": "x", "texture": "terrain-metal", "metres": 2, "couleur": "", "niveau": 0, "mur": "terrain-metal"},
+  "rouille": {"lettres": "u", "texture": "terrain-rouille", "metres": 2, "couleur": "", "niveau": 2, "mur": "terrain-rouille"},
+  "néon": {"lettres": "N", "texture": "terrain-neon", "metres": 2, "couleur": "", "niveau": 0, "mur": "terrain-metal", "brille": 0.35}
+ }
+}

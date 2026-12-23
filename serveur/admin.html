@@ -404,12 +404,12 @@ main.large { max-width:1400px; }
           <p class="leg">✎ : changée sur le NAS · ★ : ajoutée sur le NAS. Une texture se pose sur une forme (Animones, meubles, décors, personnages : « Texture » dans la fiche de la forme).</p></div>
         <div class="carte"><h2>Nouvelle texture</h2>
           <div class="ligne"><input type="text" id="tx-n-nom" placeholder="Nom (ex. bois-clair)"></div>
-          <div class="m3-l"><b>Taille</b><select id="tx-n-taille"><option>16</option><option>32</option><option selected>64</option><option>128</option></select>
+          <div class="m3-l"><b>Taille</b><select id="tx-n-taille"><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select>
             <b>Fond</b><input type="color" id="tx-n-coul" value="#c9925a"></div>
           <div class="m3-l"><b>Copiée de</b><select id="tx-n-depuis"></select></div>
           <div class="ligne"><button class="b" id="tx-creer">Créer</button></div>
           <div class="ligne"><label class="b gris petit">Importer une image (PNG, JPEG)…<input type="file" id="tx-importer" accept="image/png,image/jpeg,image/webp" class="cache"></label></div>
-          <p class="leg">Une image importée est réduite à 128 x 128 au plus (le jeu range chaque texture dans une case de 128 px). Pour qu'elle se répète sans couture, ses bords doivent se raccorder.</p></div>
+          <p class="leg">Une image importée est réduite à 128 x 128 au plus (le jeu range chaque texture dans une case de 128 px), ou à 256 x 256 si son nom commence par « terrain- » (les sols extérieurs : atelier → Sols extérieurs). Pour qu'elle se répète sans couture, ses bords doivent se raccorder.</p></div>
       </div>
       <div class="carte"><h2 id="tx-titre">Choisis une texture</h2>
         <div class="tx-zone"><canvas id="tx-toile" width="512" height="512"></canvas>

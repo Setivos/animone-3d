@@ -664,6 +664,18 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
   de la carte). Les images sont dans Modèles 3D → Textures, les oiseaux, papillons et poissons (`vie-…`) dans Modèles 3D → Décors, où
   chaque décor a aussi sa case « Souple au vent ».
 
+### Les sols extérieurs en textures (demande de steve, 2026-12-23)
+
+- **31 sols dessinés** (herbe, herbe fleurie, chemin, sable, neige, pavés, terre rouge, marais, lave, néon, pont…) et les côtés
+  des talus : des images de 256 x 256 qui se répètent sans couture, une image couvrant plusieurs cases pour ne plus voir le quadrillage.
+- **Bords ronds** : le sol le plus haut (`niveau`) déborde en petits festons sur son voisin, avec une ombre douce ; l'herbe, la mousse et la
+  neige retombent aussi sur les talus. Le sol des combats prend l'image du lieu.
+- **Tout se règle** : atelier → Sols extérieurs (`contenu/sols3d.json`), avec une carte en 3D pour voir le résultat : l'image (ou la tienne avec
+  « Mettre mon image », ses bords sont raccordés tout seuls), sa taille en mètres, une couleur, son niveau, la largeur et l'ombre des bords.
+  Les images se changent aussi dans Modèles 3D → Textures (`terrain-…`).
+- Les images de départ : `python3 tools/textures_sols.py`. Le jeu : `source/sols.h` ; l'atelier : `serveur/atelier3d/sols.js` (mêmes calculs).
+  Étape 106 du scénario (captures `106a` à `106e`).
+
 ### Récolte, craft, cuisine et commandes (demande de steve, 2026-12-23)
 
 - **Récolte** (`source/recolte.h`) : des arbres à couper, des rochers à casser, des fleurs à cueillir sur les cartes, toujours aux mêmes endroits ;
@@ -742,8 +754,7 @@ l'étape 63 du scénario vérifie qu'elles font les mêmes triangles (sauf les d
   les autres (le poteau) restent au centre (`DECOR_LIENS` posé par `decorPiece` de carte.h, `decorJSONDessiner` de decors.h ;
   `formesTriangles(…, liens)` de formes3d.js pour l'atelier). Sortes : `barriere`, `barriere-blanche`, `palissade`, `muret`,
   `haie`, `haie-fleurie`, `cloture-fer`.
-- **Jointures des sols** : l'herbe (et la mousse, la neige) déborde sur son voisin chemin, sable, terre ou pavés : un bord
-  irrégulier, un fondu de couleur et quelques brins (`solJointures` de carte.h ; le même bord dans `carte3d.js` de l'atelier).
+- **Jointures des sols** : voir « Les sols extérieurs en textures ».
 - **Nouveaux décors** : banc, fontaine, pot de fleurs, charrette, tas de bois, boîte aux lettres, ruche, arche fleurie, torii,
   lanterne japonaise.
 - **Nouvelles maisons** (`"batiment": true`, proposées par l'outil Bâtiment de l'atelier) : `maison-colombages`, `maison-etage`

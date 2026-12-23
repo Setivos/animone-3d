@@ -134,7 +134,9 @@ static void construireArene(void) {
     if (interieur) sol = C.sol[C.H / 2][C.L / 2];
     V3 fond = couleurSol(sol), terre = couleurHex(sol == 'f' ? "#7d6040" : sol == 'g' ? "#4a4450" : sol == 'n' ? "#d8e4ec" : sol == 'v' ? "#2e2624"
                                               : sol == 'M' ? "#4a5a3a" : sol == '#' ? "#c9b48a" : interieur ? "#8a5a34" : "#d6b06e");
-    for (int i = 0; i < 40; i++) {     /* le sol : un grand disque */
+    if (solT(sol)->tuile >= 0) { for (int z = -16; z < 16; z++) for (int x = -16; x < 16; x++) if (x * x + z * z < 250) solCarre(&c, x + 240, z + 240, 0, sol); }      /* le même sol que les cartes (sols.h) ; replacé au milieu juste après */
+    for (int i = 0; i < c.n; i++) { c.v[(size_t)i * VF] -= 240; c.v[(size_t)i * VF + 2] -= 240; }
+    if (!c.n) for (int i = 0; i < 40; i++) {     /* le sol : un grand disque */
         float a0 = 2 * PI * i / 40, a1 = 2 * PI * (i + 1) / 40;
         cTri(&c, v3(0, 0, 0), v3(sinf(a0) * 16, 0, cosf(a0) * 16), v3(sinf(a1) * 16, 0, cosf(a1) * 16), varier(fond, i, 0, .06f), 0);
     }
