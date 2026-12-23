@@ -1,50 +1,50 @@
 {
  "nom": "Voltaville",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "NNNNNNNNNNNNNNNNNNNNNN",
-  "NNNNNNSNNNNNNNNNNNNNNN",
-  "NNNSNSSNNNNNNSSSNNNNNN",
-  "NSSNSSNNNNNNSSSSSNNNNN",
-  "NSSSSSNNNNNNNSSSSNNNNN",
-  "SNSSSSSNNNNSSSSSNSNNNN",
-  "NSSSxSNNxNNSNNSxSNNNNN",
-  "NSSSSSNNNNNNNNNNNNNNNN",
-  "NNNSNNNNNNNNNNNNNNNSNN",
-  "NNNNNNNNNNNNNNNNNSSSSS",
-  "xxxxxxxxxxxxxxxxxxxxxx",
-  "NNNNNNNNNNNNSSSSSSNSSN",
-  "NNNNNNNNNNNNSSSSSSSSSS",
-  "NNNNNNNNNNNSSNSNSNSSSN",
-  "NNNNNNNNNNNNSNSSSSSSNN",
-  "NNNNNNNNNNNNNNSSSNSNNN",
-  "NNNNNNNNNNNNNNSNSNNNNN",
-  "NNNNxNNNxNNNNNNxNNNxNN",
-  "NNNNNNNNNNNNNNNNNNNNNN",
-  "NNNNNNNNNNNNNNNNNNNNNN"
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNSNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNSNSSNNNNNNSSSNNNNNNNNNNNNNNNNNN",
+  "NSSNSSNNNNNNSSSSSNNNNNNNNNNNNNNNNN",
+  "NSSSSSNNNNNNNSSSSNNNNNNNNNNNNNNNNN",
+  "SNSSSSSNNNNSSSSSNSNNNNNNNNNNNNNNNN",
+  "NSSSxSNNxNNSNNSxSNNNNNNNNNNNNNNNNN",
+  "NSSSSSNNNNNNNNNNNNNNNNNNNxNNNNxNNN",
+  "NNNSNNNNNNNNNNNNNNNSNNNNxxxxxxxNNN",
+  "NNNNNNNNNNNNNNNNNSSSSNNxxxxxxxxxNN",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "NNNNNNNNNNNNSSSSSSNSSNNxxxxxxxxxxN",
+  "NNNNNNNNNNNNSSSSSSSSSSNNxxxxxxxNxN",
+  "NNNNNNNNNNNSSNSNSNSSSNNNNNNNNNNNxN",
+  "NNNNNNNNNNNNSNSSSSSSNNNNNNNNNNNNxN",
+  "NNNNNNNNNNNNNNSSSNSNNNNNNNNNNNNNxN",
+  "NNNNNNNNNNNNNNSNSNNNNNNNNxNNNNxNxN",
+  "NNNNxNNNxNNNNNNxNNNxNNNxxxxxxxxxxN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+  "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111111",
+  "2111111111111111111111111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -159,6 +159,66 @@
   },
   {
    "type": "grille",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 1
   },
@@ -174,12 +234,27 @@
   },
   {
    "type": "grille",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 1
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 2
   },
   {
    "type": "grille",
    "x": 21,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 2
   },
   {
@@ -210,6 +285,11 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 3
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 3
   },
   {
@@ -245,6 +325,11 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 4
   },
   {
@@ -284,6 +369,11 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 5
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 6
   },
@@ -299,6 +389,11 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 7
   },
@@ -310,6 +405,41 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 7
   },
   {
@@ -334,17 +464,17 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 8
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 9
   },
   {
-   "type": "lampadaire-gaz",
-   "x": 20,
-   "y": 9
-  },
-  {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 9
   },
   {
@@ -354,7 +484,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 11
   },
   {
@@ -365,6 +495,11 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 12
   },
   {
@@ -375,6 +510,11 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 13
   },
   {
@@ -385,6 +525,11 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 14
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 14
   },
   {
@@ -404,6 +549,11 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 15
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 16
   },
@@ -415,6 +565,31 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 16
   },
   {
@@ -434,12 +609,27 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 18
   },
   {
    "type": "grille",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 18
   },
   {
@@ -551,6 +741,66 @@
    "type": "grille",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -565,6 +815,15 @@
    "lumiere": 1
   },
   "tuyau": {
+   "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "banc": {
    "bloque": 1
   }
  },
@@ -603,6 +862,26 @@
    "type": "maison-moderne",
    "x": 19,
    "y": 15
+  },
+  {
+   "type": "maison-moderne",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "maison-etage",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "maison-moderne",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "maison-etage",
+   "x": 30,
+   "y": 14
   }
  ],
  "entrees": [],
@@ -768,7 +1047,7 @@
  ],
  "passages": [
   {
-   "x": 21,
+   "x": 33,
    "y": 10,
    "carte": "sentier-des-ronces",
    "vx": 1,
@@ -815,6 +1094,41 @@
    "carte": "salle-voltaville",
    "vx": 6,
    "vy": 9
+  },
+  {
+   "x": 19,
+   "y": 17,
+   "carte": "chez-voltaville-camille",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 7,
+   "carte": "chez-voltaville-lea",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "carte": "chez-voltaville-clara",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "carte": "chez-voltaville-electricienne-ampere",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 16,
+   "carte": "chez-voltaville-juge-strass",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "brumefer",

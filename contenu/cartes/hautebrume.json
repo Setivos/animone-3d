@@ -1,50 +1,50 @@
 {
  "nom": "Hautebrume",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "SSSSSSSSSSSPSSSSSSSSSS",
-  "SSSSSSSSSSSPSSSSSSSSSS",
-  "SSSSSSSSSSSPSSSSSSSSkS",
-  "SSSSSSSSSSSPSSSSSSSkSk",
-  "SSSSSSSSSSSPSSSSSSkkSk",
-  "SSSSSSSSSkSPSSSSSkkkkS",
-  "SSSSPSSSPkkPSSSPkkkkkS",
-  "SSSSSSSkSSkPkSSSSkkkSS",
-  "SSSSSSSSkkkPkkSSSSkSkS",
-  "SSSSSSSSSkkPkSkSSSSkkk",
-  "PPPPPPPPPPPPkkSSSSkkkk",
-  "SSSSSSSSSSSSkkkSSSSkkk",
-  "SSSSSSkSSSSSSkSSSSSSkS",
-  "SSSSkkkSkSSSSSSSSSSSSS",
-  "SSSSkkkkkSSSSSSSSSSSSS",
-  "SSSSkkkkkkSSSSSSSSSSSS",
-  "SSSSSkkkkSSSSSSSSSSSSS",
-  "SSSSPkkSPSSSSSSPSSSPSS",
-  "SSSSSSkSSSSSSSSSSSSSSS",
-  "SSSSSSSSSSSSSSSSSSSSSS"
+  "SSSSSSSSSSSPSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSSSSSSkSSSSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSSSSSkSkSSSSSSSSSSSS",
+  "SSSSSSSSSSSPSSSSSSkkSkSSSPSSSSPSSS",
+  "SSSSSSSSSkSPSSSSSkkkkSSSPPPPPPPSSS",
+  "SSSSPSSSPkkPSSSPkkkkkSSPPPPPPPPPSS",
+  "SSSSSSSkSSkPkSSPPPPPPPPPPPPPPPPPPS",
+  "SSSSSSSSkkkPkkSSSSkSkSSPPPPPPPPPPS",
+  "SSSSSSSSSkkPkSkSSSSkkkSSPPPPPPPSPS",
+  "PPPPPPPPPPPPkkSSSSkkkkSSSSSSSSSSPS",
+  "SSSSSSSSSSSSkkkSSSSkkkSSSSSSSSSSPS",
+  "SSSSSSkSSSSSSkSSSSSSkSSSSSSSSSSSPS",
+  "SSSSkkkSkSSSSSSSSSSSSSSSSPSSSSPSPS",
+  "SSSSkkkkkSSSSSSSSSSSSSSPPPPPPPPPPS",
+  "SSSSkkkkkkSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSkkkkSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSPkkSPSSSSSSPSSSPSSSSSSSSSSSSSS",
+  "SSSSSSkSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+  "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -154,6 +154,66 @@
   },
   {
    "type": "grille",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 1
   },
@@ -165,6 +225,16 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 1
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 27,
+   "y": 1
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 1
   },
   {
@@ -188,6 +258,16 @@
    "y": 2
   },
   {
+   "type": "citrouille-lanterne",
+   "x": 28,
+   "y": 2
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 2
+  },
+  {
    "type": "grille",
    "x": 0,
    "y": 3
@@ -204,12 +284,52 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 3
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 4
   },
   {
    "type": "grille",
    "x": 21,
+   "y": 4
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 28,
+   "y": 4
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 4
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 4
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 4
   },
   {
@@ -229,6 +349,11 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 5
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 6
   },
@@ -244,7 +369,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 6
   },
   {
@@ -254,7 +379,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 7
   },
   {
@@ -269,7 +394,7 @@
   },
   {
    "type": "grille",
-   "x": 21,
+   "x": 33,
    "y": 8
   },
   {
@@ -290,6 +415,11 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 9
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 9
   },
   {
@@ -319,6 +449,11 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 10
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 11
   },
@@ -345,6 +480,16 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 11
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 27,
+   "y": 11
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 11
   },
   {
@@ -393,6 +538,16 @@
    "y": 12
   },
   {
+   "type": "citrouille-lanterne",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 12
+  },
+  {
    "type": "grille",
    "x": 0,
    "y": 13
@@ -423,6 +578,31 @@
    "y": 13
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 13
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 13
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 13
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 13
+  },
+  {
    "type": "grille",
    "x": 0,
    "y": 14
@@ -444,6 +624,11 @@
   },
   {
    "type": "grille",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 15
   },
@@ -463,6 +648,16 @@
    "y": 15
   },
   {
+   "type": "citrouille-lanterne",
+   "x": 24,
+   "y": 15
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 15
+  },
+  {
    "type": "grille",
    "x": 0,
    "y": 16
@@ -480,6 +675,21 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 16
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 16
   },
   {
@@ -499,6 +709,21 @@
   },
   {
    "type": "grille",
+   "x": 26,
+   "y": 17
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 29,
+   "y": 17
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "grille",
    "x": 0,
    "y": 18
   },
@@ -510,6 +735,26 @@
   {
    "type": "grille",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "grille",
+   "x": 33,
    "y": 18
   },
   {
@@ -621,6 +866,66 @@
    "type": "grille",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "grille",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -638,6 +943,15 @@
    "bloque": 1
   },
   "arbre-mort": {
+   "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "banc": {
    "bloque": 1
   }
  },
@@ -676,6 +990,26 @@
    "type": "manoir",
    "x": 19,
    "y": 15
+  },
+  {
+   "type": "chaumiere",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "manoir",
+   "x": 25,
+   "y": 11
+  },
+  {
+   "type": "chaumiere",
+   "x": 30,
+   "y": 2
+  },
+  {
+   "type": "manoir",
+   "x": 30,
+   "y": 11
   }
  ],
  "entrees": [
@@ -984,6 +1318,41 @@
    "carte": "maison-hautebrume",
    "vx": 3,
    "vy": 5
+  },
+  {
+   "x": 19,
+   "y": 17,
+   "carte": "chez-hautebrume-come",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 4,
+   "carte": "chez-hautebrume-anna",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 13,
+   "carte": "chez-hautebrume-mael",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 4,
+   "carte": "chez-hautebrume-veilleur-anselme",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 13,
+   "carte": "chez-hautebrume-leandre",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "brumefer",

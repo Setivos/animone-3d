@@ -1,50 +1,50 @@
 {
  "nom": "Village Sakura",
- "largeur": 22,
+ "largeur": 44,
  "hauteur": 20,
  "sol": [
-  "hhhhh.hhhhhPhhhhhhh.hh",
-  "hhhh..hhhhhPhhhh......",
-  "hhhhhhhhhhhPhhh.......",
-  "hhhhh.hhhhhPhh.h....h.",
-  "hhh.....hhhPhhh.......",
-  "hhh...h.hhhPhhhh......",
-  "hhhh.....hPPhhhh..h..h",
-  "hhh.....hhhPhhhhhh..hh",
-  "hhhh....hhhPhhhhhhh...",
-  "hhhhhhhhhhhPhhhhhhhhhh",
-  "hhhhPhhhhhhPPPPPPPPPPP",
-  "hhhhhhhhhhhPhhhhhhhhhh",
-  "hhh.hhhhhhhPhhhhhhhhhh",
-  "h.h...hhhhhPhhhhhhh.hh",
-  "h.....hhhhhPhhhhhh.h.h",
-  "...PPPPPPhhPhhhhhh....",
-  "h.......hhhPhhhhPh...h",
-  "h.....hhhhhPhhhhhhh.hh",
-  "hhh.hhhhhhhPhhhhhhhhhh",
-  "hhhhhhhhhhhPhhhhhhhhhh"
+  "hhhhh.hhhhhPhhhhhhh.hhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhh..hhhhhPhhhh......hhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhPhhh.......hhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhh.hhhhhPhh.h....h.hhhhhhhhhhhhhhhhhhhhhh",
+  "hhh.....hhhPhhh.......hhhhhhhhhhhhhhhhhhhhhh",
+  "hhh...h.hhhPhhhh......hhhhhhhhhhhhhhhhhhhhhh",
+  "hhhh.....hPPhhhh..h..hhhhhhhhhhhhhhhhhhhhhhh",
+  "hhh.....hhhPhhhhhh..hhhhhPhhhhPhhhhPhhhhPhhh",
+  "hhhh....hhhPhhhhhhh...hhPPPPPPPPPPPPPPPPPhhh",
+  "hhhhhhhhhhhPhhhhhhhhhhhPPPPPPPPPPPPPPPPPPPhh",
+  "hhhhPhhhhhhPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+  "hhhhhhhhhhhPhhhhhhhhhhhPPPPPPPPPPPPPPPPPPPPh",
+  "hhh.hhhhhhhPhhhhhhhhhhhhPPPPPPPPPPPPPPPPPhPh",
+  "h.h...hhhhhPhhhhhhh.hhhhhhhhhhhhhhhhhhhPPPPh",
+  "h.....hhhhhPhhhhhh.h.hhhhhhhhhhhhhhhhhhPPPPh",
+  "...PPPPPPhhPhhhhhh....hhhhhhhhhhhhhhhhhPPPPh",
+  "h.......hhhPhhhhPh...hhhhPhhhhPhhhhPhhhhhhPh",
+  "h.....hhhhhPhhhhhhh.hhhPPPPPPPPPPPPPPPPPPPPh",
+  "hhh.hhhhhhhPhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+  "hhhhhhhhhhhPhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "22222222222222222222222222222222222222222222",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111",
+  "21111111111111111111111111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "21111111111111111111121111111111111111111112",
+  "22222222222222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -154,6 +154,116 @@
   },
   {
    "type": "cerisier",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 37,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 38,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 39,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 40,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 41,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 42,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
+   "y": 0
+  },
+  {
+   "type": "cerisier",
    "x": 0,
    "y": 1
   },
@@ -165,6 +275,26 @@
   {
    "type": "cerisier",
    "x": 21,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 41,
+   "y": 1
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 1
   },
   {
@@ -185,6 +315,26 @@
   {
    "type": "cerisier",
    "x": 21,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 39,
+   "y": 2
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 40,
+   "y": 2
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 2
   },
   {
@@ -214,12 +364,37 @@
   },
   {
    "type": "cerisier",
+   "x": 43,
+   "y": 3
+  },
+  {
+   "type": "cerisier",
    "x": 0,
    "y": 4
   },
   {
    "type": "cerisier",
    "x": 21,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 4
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 37,
+   "y": 4
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 4
   },
   {
@@ -245,6 +420,26 @@
   {
    "type": "cerisier",
    "x": 21,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 33,
+   "y": 5
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 38,
+   "y": 5
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 5
   },
   {
@@ -274,6 +469,11 @@
   },
   {
    "type": "cerisier",
+   "x": 43,
+   "y": 6
+  },
+  {
+   "type": "cerisier",
    "x": 0,
    "y": 7
   },
@@ -298,6 +498,81 @@
    "y": 7
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "lanterne-japonaise",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 32,
+   "y": 7
+  },
+  {
+   "type": "lanterne-japonaise",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 34,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 37,
+   "y": 7
+  },
+  {
+   "type": "lanterne-japonaise",
+   "x": 38,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 39,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 41,
+   "y": 7
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
+   "y": 7
+  },
+  {
    "type": "cerisier",
    "x": 0,
    "y": 8
@@ -310,6 +585,11 @@
   {
    "type": "cerisier",
    "x": 21,
+   "y": 8
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 8
   },
   {
@@ -334,7 +614,7 @@
   },
   {
    "type": "cerisier",
-   "x": 21,
+   "x": 43,
    "y": 9
   },
   {
@@ -359,7 +639,7 @@
   },
   {
    "type": "cerisier",
-   "x": 21,
+   "x": 43,
    "y": 11
   },
   {
@@ -375,6 +655,11 @@
   {
    "type": "cerisier",
    "x": 21,
+   "y": 12
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 12
   },
   {
@@ -395,6 +680,21 @@
   {
    "type": "cerisier",
    "x": 21,
+   "y": 13
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 38,
+   "y": 13
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 42,
+   "y": 13
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 13
   },
   {
@@ -433,6 +733,31 @@
    "y": 14
   },
   {
+   "type": "fleurs-roses",
+   "x": 27,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 37,
+   "y": 14
+  },
+  {
+   "type": "kiosque-quartier",
+   "x": 40,
+   "y": 14
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
+   "y": 14
+  },
+  {
    "type": "cerisier",
    "x": 0,
    "y": 15
@@ -468,6 +793,31 @@
    "y": 15
   },
   {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 33,
+   "y": 15
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 38,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 42,
+   "y": 15
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
+   "y": 15
+  },
+  {
    "type": "cerisier",
    "x": 0,
    "y": 16
@@ -518,6 +868,41 @@
    "y": 16
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 34,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 36,
+   "y": 16
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
+   "y": 16
+  },
+  {
    "type": "cerisier",
    "x": 0,
    "y": 17
@@ -564,6 +949,11 @@
   },
   {
    "type": "cerisier",
+   "x": 43,
+   "y": 17
+  },
+  {
+   "type": "cerisier",
    "x": 0,
    "y": 18
   },
@@ -595,6 +985,26 @@
   {
    "type": "cerisier",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
    "y": 18
   },
   {
@@ -701,6 +1111,116 @@
    "type": "cerisier",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 33,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 34,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 35,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 36,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 37,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 38,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 39,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 40,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 41,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 42,
+   "y": 19
+  },
+  {
+   "type": "cerisier",
+   "x": 43,
+   "y": 19
   }
  ],
  "decors": {
@@ -717,6 +1237,22 @@
   },
   "colonne": {
    "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "kiosque-quartier": {},
+  "fleurs-jaunes": {},
+  "touffe-de-fleurs": {},
+  "banc": {
+   "bloque": 1
+  },
+  "lanterne-japonaise": {
+   "bloque": 1,
+   "lumiere": 1
   }
  },
  "maisons": [
@@ -739,6 +1275,41 @@
    "type": "arene",
    "x": 16,
    "y": 14
+  },
+  {
+   "type": "maison-japonaise",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "maison-japonaise",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "maison-japonaise",
+   "x": 30,
+   "y": 5
+  },
+  {
+   "type": "maison-japonaise",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "maison-japonaise",
+   "x": 35,
+   "y": 5
+  },
+  {
+   "type": "maison-japonaise",
+   "x": 35,
+   "y": 14
+  },
+  {
+   "type": "maison-japonaise",
+   "x": 40,
+   "y": 5
   }
  ],
  "entrees": [],
@@ -1045,7 +1616,7 @@
  ],
  "passages": [
   {
-   "x": 21,
+   "x": 43,
    "y": 10,
    "carte": "foret-de-bambous",
    "vx": 1,
@@ -1100,6 +1671,55 @@
    "vx": 44,
    "vy": 1,
    "si": "ronchon-pagode"
+  },
+  {
+   "x": 25,
+   "y": 7,
+   "carte": "chez-village-sakura-sage-kenji",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "carte": "chez-village-sakura-alice",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "carte": "chez-village-sakura-gaspard",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 16,
+   "carte": "chez-village-sakura-capucine",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 35,
+   "y": 7,
+   "carte": "chez-village-sakura-jardiniere-sayo",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 35,
+   "y": 16,
+   "carte": "chez-village-sakura-petite-aiko",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 40,
+   "y": 7,
+   "carte": "chez-village-sakura-gardien-tomoe",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "jour",

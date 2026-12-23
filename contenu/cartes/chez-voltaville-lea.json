@@ -1,0 +1,139 @@
+{
+ "nom": "Chez Léa",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "aaaaaaaa",
+  "aaAAAaaa",
+  "aaAAAaaa",
+  "aaaaaaaa",
+  "aaaaaaaa",
+  "aaaBaaaa"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "chevet",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "poele",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "bibliotheque",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "commode",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "canape",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "lampe",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "table",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 6,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "chevet": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "poele": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "bibliotheque": {
+   "bloque": 1
+  },
+  "commode": {
+   "bloque": 1
+  },
+  "canape": {
+   "bloque": 1
+  },
+  "lampe": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "tabouret": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "voltaville",
+   "vx": 25,
+   "vy": 7,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#f4e6d2",
+ "chez": "voltaville:11"
+}

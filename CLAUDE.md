@@ -387,6 +387,12 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   un fichier par jeu : `jeux_course.h` (`CR`), `jeux_peche.h`, `jeux_cuisine.h` (`CUI`), `jeux_cache.h` (`KC`), `jeux_danse.h`, et `jeux_echoppe.h`. Un jeu = `<jeu>Debut`, `<jeu>Maj` (1 = fini), `<jeu>Dessiner3D`, `<jeu>Dessiner2D`.
   Des tickets depuis un autre jeu : `jeux3dTickets(médaille, niveau, bit)` (objet `ticket-fete`). Habitants de rôle « fete-<jeu> » (`jeux3dParler`), arche de Bourg-Trèfle `jeux3dPlacer`.
   Budget : `PERSO_PRES` (apparence.h) rapproche les personnages simples pendant un jeu, `jxAniDessiner` ceux des Animones. Modèles et carte : `tools/jeux3d.py`. Étape 104 et case 107 du tactile (`source/jeux3d_essai.h`, un robot joue ; `ANIMONE3D_JEUX`).
+- Vie du village (steve, 2026-12-23, idée 8 ; style cosy et chibi) : réglages `contenu/vie3d.json` (atelier → Vie du village, `VIE_PARTIES` de `serveur/atelier3d/vie.js` : un nouveau réglage s'y décrit), quartiers et maisons
+  `chez-<village>-<nom>` écrits par `tools/vie3d.py` (idempotent ; après `convertir_cartes.py`, qui remet les villages d'avant, le relancer ; un identifiant de carte : 39 lettres au plus). `source/vie_village.h` (avant mode_photo.h) :
+  `VV` / `VHB[i]` (un par habitant de la carte : `VE_*` où il en est, `VA_*` ce qu'il fait), `vvMaj` (habitantsMaj ; 0 = le comportement de la carte), `vvChoisir` / `vvEssayer` (une activité de plus : `VA_*`, `VA_CLE`, son `case`, son geste dans `vvGestes`,
+  son objet dans `vvDessiner`, sa ligne dans `activites`). Un habitant sans porte vers son `chez` vit comme avant. Dans sa maison c'est le même (copié de son village à la lecture de la carte) : `Habitant.orig` = son village ; toute clé
+  « <carte>:<id> » d'un habitant s'écrit avec `h->orig[0] ? h->orig : C.id`. Marché et fêtes : habitants ajoutés 97100 et plus, rôles « vv-marche » / « vv-fete ». Gestes qui laissent marcher les jambes : `GST_PARAPLUIE` et après.
+  Dort pendant les tests sauf `VV.force`. Étape 107.
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

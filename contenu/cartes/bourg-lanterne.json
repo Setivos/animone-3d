@@ -1,50 +1,50 @@
 {
  "nom": "Bourg-Lanterne",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "kkkkkkSkkkkkkkkkkkkSkk",
-  "kkkkSSSSSkkkkkkkkkSkSk",
-  "kkkkSSkSSkkkSkkkkSSSSS",
-  "kkkSSSSSSSkSkSkkkkkSSk",
-  "kkkkSSSSSSSkSkkkkkkkkk",
-  "kkkkSSSSSSSkkkkkkkkkkk",
-  "kkkkPSSSPSSSkkSPkkkkkk",
-  "kkkkkkSSSkSkSkSSSkkkkk",
-  "kkkkkkSSSSSkSkSSkkkkkk",
-  "kkkkkkkkkkkSSkSSSkkkkk",
-  "PPPPPPPPPPPPPPPPPPPPPP",
-  "kkkkkkkkkkkPSSSSSkkkkk",
-  "kkkkkkkSSSkPkkSkkkkkkk",
-  "kkkkkkSSSSkPkkkkkkkkkk",
-  "kkkkSkSSkSkPkkkkkkkkkk",
-  "kkkkkSkkSkkPkkkkkkkkkk",
-  "kkkkkkkkkkkPkkkkkkkkkk",
-  "kkkkPkkkPkkPkkkPkkkPkk",
-  "kkkkkkkkkSSPkkkkkkkkkk",
-  "kkkkkkkkkSkPkkkkkkkkkk"
+  "kkkkkkSkkkkkkkkkkkkSkkkkkkkkkkkkkk",
+  "kkkkSSSSSkkkkkkkkkSkSkkkkkkkkkkkkk",
+  "kkkkSSkSSkkkSkkkkSSSSSkkkkkkkkkkkk",
+  "kkkSSSSSSSkSkSkkkkkSSkkkkkkkkkkkkk",
+  "kkkkSSSSSSSkSkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkSSSSSSSkkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkPSSSPSSSkkSPkkkkkkkkkkkkkkkkkk",
+  "kkkkkkSSSkSkSkSSSkkkkkkkkPkkkkPkkk",
+  "kkkkkkSSSSSkSkSSkkkkkkkkPPPPPPPkkk",
+  "kkkkkkkkkkkSSkSSSkkkkkkPPPPPPPPPkk",
+  "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",
+  "kkkkkkkkkkkPSSSSSkkkkkkPPPPPPPPPPk",
+  "kkkkkkkSSSkPkkSkkkkkkkkkPPPPPPPkPk",
+  "kkkkkkSSSSkPkkkkkkkkkkkkkkkkkPPPPk",
+  "kkkkSkSSkSkPkkkkkkkkkkkkkkkkkPPPPk",
+  "kkkkkSkkSkkPkkkkkkkkkkkkkkkkkPPPPk",
+  "kkkkkkkkkkkPkkkkkkkkkkkkkPkkkkkkPk",
+  "kkkkPkkkPkkPkkkPkkkPkkkPPPPPPPPPPk",
+  "kkkkkkkkkSSPkkkkkkkkkkkkkkkkkkkkkk",
+  "kkkkkkkkkSkPkkkkkkkkkkkkkkkkkkkkkk"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111111",
+  "2111111111111111111111111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -159,12 +159,87 @@
   },
   {
    "type": "arbre-mort",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "arbre-mort",
    "x": 0,
    "y": 1
   },
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 1
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 28,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 1
   },
   {
@@ -180,6 +255,16 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 2
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 27,
+   "y": 2
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 2
   },
   {
@@ -200,6 +285,11 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 3
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 3
   },
   {
@@ -228,6 +318,16 @@
    "y": 4
   },
   {
+   "type": "champi-lumineux",
+   "x": 27,
+   "y": 4
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 4
+  },
+  {
    "type": "arbre-mort",
    "x": 0,
    "y": 5
@@ -245,6 +345,16 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 5
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 28,
+   "y": 5
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 5
   },
   {
@@ -274,6 +384,11 @@
   },
   {
    "type": "arbre-mort",
+   "x": 33,
+   "y": 6
+  },
+  {
+   "type": "arbre-mort",
    "x": 0,
    "y": 7
   },
@@ -290,6 +405,41 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "lampadaire-gaz",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 7
   },
   {
@@ -310,6 +460,11 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 8
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 8
   },
   {
@@ -339,7 +494,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 9
   },
   {
@@ -364,7 +519,7 @@
   },
   {
    "type": "arbre-mort",
-   "x": 21,
+   "x": 33,
    "y": 11
   },
   {
@@ -375,6 +530,11 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 12
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 12
   },
   {
@@ -393,6 +553,21 @@
    "y": 13
   },
   {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 13
+  },
+  {
    "type": "arbre-mort",
    "x": 0,
    "y": 14
@@ -400,6 +575,21 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 14
+  },
+  {
+   "type": "champi-lumineux",
+   "x": 27,
+   "y": 14
+  },
+  {
+   "type": "kiosque-quartier",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 14
   },
   {
@@ -418,6 +608,21 @@
    "y": 15
   },
   {
+   "type": "fleurs-jaunes",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 15
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 15
+  },
+  {
    "type": "arbre-mort",
    "x": 0,
    "y": 16
@@ -430,6 +635,21 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 16
   },
   {
@@ -459,6 +679,11 @@
   },
   {
    "type": "arbre-mort",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "arbre-mort",
    "x": 0,
    "y": 18
   },
@@ -475,6 +700,26 @@
   {
    "type": "arbre-mort",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 30,
+   "y": 18
+  },
+  {
+   "type": "citrouille-lanterne",
+   "x": 31,
+   "y": 18
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
    "y": 18
   },
   {
@@ -581,6 +826,66 @@
    "type": "arbre-mort",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "arbre-mort",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -598,6 +903,19 @@
    "lumiere": 1
   },
   "stele": {
+   "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "kiosque-quartier": {},
+  "fleurs-roses": {},
+  "fleurs-jaunes": {},
+  "touffe-de-fleurs": {},
+  "banc": {
    "bloque": 1
   }
  },
@@ -636,13 +954,28 @@
    "type": "chaumiere",
    "x": 19,
    "y": 15
+  },
+  {
+   "type": "chaumiere",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "maison-sombre",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "maison-colombages",
+   "x": 30,
+   "y": 5
   }
  ],
  "entrees": [],
  "habitants": [
   {
    "nom": "barriere",
-   "x": 20.0,
+   "x": 32.0,
    "y": 10.0,
    "barriere": true,
    "drapeau": "badge-lanterne | visite:bois-mort",
@@ -797,7 +1130,7 @@
    "vy": 1
   },
   {
-   "x": 21,
+   "x": 33,
    "y": 10,
    "carte": "bois-mort",
    "vx": 1,
@@ -844,6 +1177,34 @@
    "carte": "salle-bourg-lanterne",
    "vx": 6,
    "vy": 9
+  },
+  {
+   "x": 19,
+   "y": 17,
+   "carte": "chez-bourg-lanterne-rose",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 7,
+   "carte": "chez-bourg-lanterne-arthur",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "carte": "chez-bourg-lanterne-lea",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "carte": "chez-bourg-lanterne-allumeuse-lumi",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "brumefer",

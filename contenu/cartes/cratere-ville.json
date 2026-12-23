@@ -1,50 +1,50 @@
 {
  "nom": "Cratère-Ville",
- "largeur": 22,
+ "largeur": 34,
  "hauteur": 20,
  "sol": [
-  "vvvvvvvvvvvPvvvvvvvvvv",
-  "vvvvvvvvvvvPvvvvvvvvvv",
-  "vvvvvvvvvvvPvvvvvvvvvv",
-  "vvvvvrvvvvvPvvvvvvvvvv",
-  "vvvvrrvvvvvPvvvvvvvvvv",
-  "vvvvvrvvvvvPrvvvvrrrvv",
-  "vvvvPvvvPvvPrrvPrvrvrv",
-  "vvvvvrvvvvvPrvvvvrrrvv",
-  "vvvrrrrvvvvPvvvrrrvvvv",
-  "vvvrrrrrvvvPvvvvrvvvvv",
-  "vvrrrrrrvvvPPPPPPPPPPP",
-  "vvvrrrrrvvvPvvvvvvvvvv",
-  "vvvrrrrrvvvPvvvvvvvvvv",
-  "vvvvvrvvvvvPvvrvvvvvvv",
-  "vvvvvvvvvvvPvrrrvvvvvv",
-  "vvvvvvvvvvvPrvrrvvvvvv",
-  "vvvvvvrvrvrPvrrvvvvvvv",
-  "vvvvPvrvPrrPvvrPvvvPvv",
-  "vvvvvrrrrrvPvvvvvvvvvv",
-  "vvvvvvrvrrrPvvvvvvvvvv"
+  "vvvvvvvvvvvPvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvPvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvvvvvvPvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvrvvvvvPvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvrrvvvvvPvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvrvvvvvPrvvvvrrrvvvvvvvvvvvvvv",
+  "vvvvPvvvPvvPrrvPrvrvrvvvvvvvvvvvvv",
+  "vvvvvrvvvvvPrvvvvrrrvvvvvPvvvvPvvv",
+  "vvvrrrrvvvvPvvvrrrvvvvvvPPPPPPPvvv",
+  "vvvrrrrrvvvPvvvvrvvvvvvPPPPPPPPPvv",
+  "vvrrrrrrvvvPPPPPPPPPPPPPPPPPPPPPPP",
+  "vvvrrrrrvvvPvvvvvvvvvvvPPPPPPPPPPv",
+  "vvvrrrrrvvvPvvvvvvvvvvvvPPPPPPPvPv",
+  "vvvvvrvvvvvPvvrvvvvvvvvvvvvvvPPPPv",
+  "vvvvvvvvvvvPvrrrvvvvvvvvvvvvvPPPPv",
+  "vvvvvvvvvvvPrvrrvvvvvvvvvvvvvPPPPv",
+  "vvvvvvrvrvrPvrrvvvvvvvvvvPvvvvvvPv",
+  "vvvvPvrvPrrPvvrPvvvPvvvPPPPPPPPPPv",
+  "vvvvvrrrrrvPvvvvvvvvvvvvvvvvvvvvvv",
+  "vvvvvvrvrrrPvvvvvvvvvvvvvvvvvvvvvv"
  ],
  "hauteurs": [
-  "2222222222222222222222",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2111111111111111111112",
-  "2222222222222222222222"
+  "2222222222222222222222222222222222",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111111111111111112",
+  "2111111111111111111111111111111111",
+  "2111111111111111111111111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2111111111111111111112111111111112",
+  "2222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -154,6 +154,66 @@
   },
   {
    "type": "rocher-noir",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 30,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 31,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 32,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
+   "y": 0
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 1
   },
@@ -170,6 +230,16 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 1
   },
   {
@@ -199,12 +269,22 @@
   },
   {
    "type": "rocher-noir",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 3
   },
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 3
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 3
   },
   {
@@ -215,6 +295,11 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 4
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 4
   },
   {
@@ -225,6 +310,11 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 5
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 5
   },
   {
@@ -240,6 +330,11 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 6
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 6
   },
   {
@@ -263,6 +358,41 @@
    "y": 7
   },
   {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "type": "banc",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "type": "lampadaire",
+   "x": 28,
+   "y": 7
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
+   "y": 7
+  },
+  {
    "type": "rocher-noir",
    "x": 0,
    "y": 8
@@ -275,6 +405,11 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 8
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 8
   },
   {
@@ -284,7 +419,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 9
   },
   {
@@ -299,7 +434,7 @@
   },
   {
    "type": "rocher-noir",
-   "x": 21,
+   "x": 33,
    "y": 11
   },
   {
@@ -339,6 +474,11 @@
   },
   {
    "type": "rocher-noir",
+   "x": 33,
+   "y": 12
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 13
   },
@@ -373,6 +513,21 @@
    "y": 13
   },
   {
+   "type": "fleurs-roses",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 32,
+   "y": 13
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
+   "y": 13
+  },
+  {
    "type": "rocher-noir",
    "x": 0,
    "y": 14
@@ -380,6 +535,16 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 14
+  },
+  {
+   "type": "kiosque-quartier",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 14
   },
   {
@@ -390,6 +555,21 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 15
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 32,
+   "y": 15
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 15
   },
   {
@@ -400,6 +580,21 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 24,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 26,
+   "y": 16
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 16
   },
   {
@@ -424,6 +619,11 @@
   },
   {
    "type": "rocher-noir",
+   "x": 33,
+   "y": 17
+  },
+  {
+   "type": "rocher-noir",
    "x": 0,
    "y": 18
   },
@@ -440,6 +640,16 @@
   {
    "type": "rocher-noir",
    "x": 21,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 18
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
    "y": 18
   },
   {
@@ -546,6 +756,66 @@
    "type": "rocher-noir",
    "x": 21,
    "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 22,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 23,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 24,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 25,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 28,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 30,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 31,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "type": "rocher-noir",
+   "x": 33,
+   "y": 19
   }
  ],
  "decors": {
@@ -558,6 +828,23 @@
   },
   "tonneau": {
    "bloque": 1
+  },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "pot-de-fleurs": {
+   "bloque": 1
+  },
+  "kiosque-quartier": {},
+  "fleurs-roses": {},
+  "fleurs-jaunes": {},
+  "touffe-de-fleurs": {},
+  "banc": {
+   "bloque": 1
+  },
+  "lampadaire": {
+   "bloque": 1,
+   "lumiere": 1
   }
  },
  "maisons": [
@@ -595,6 +882,21 @@
    "type": "entrepot",
    "x": 19,
    "y": 15
+  },
+  {
+   "type": "maison-brique",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "maison-pierre",
+   "x": 25,
+   "y": 14
+  },
+  {
+   "type": "maison-brique",
+   "x": 30,
+   "y": 5
   }
  ],
  "entrees": [],
@@ -905,7 +1207,7 @@
    "vy": 1
   },
   {
-   "x": 21,
+   "x": 33,
    "y": 10,
    "carte": "ile-volcan",
    "vx": 1,
@@ -945,6 +1247,41 @@
    "carte": "maison-cratere-ville",
    "vx": 3,
    "vy": 5
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "carte": "chez-cratere-ville-chloe",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 15,
+   "y": 17,
+   "carte": "chez-cratere-ville-axel",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 7,
+   "carte": "chez-cratere-ville-vieux-tiki",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "carte": "chez-cratere-ville-forgeronne-pele",
+   "vx": 3,
+   "vy": 4
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "carte": "chez-cratere-ville-glacier-tom",
+   "vx": 3,
+   "vy": 4
   }
  ],
  "ambiance": "volcan",

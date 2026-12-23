@@ -1,0 +1,134 @@
+{
+ "nom": "Chez Botaniste Cèpe",
+ "largeur": 8,
+ "hauteur": 6,
+ "sol": [
+  "aaaaaaaa",
+  "aaAAAaaa",
+  "aaAAAaaa",
+  "aaaaaaaa",
+  "aaaaaaaa",
+  "aaaBaaaa"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "lit",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "chevet",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "armoire",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "bac-plantes",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "etagere-pots",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "panier",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "plante-en-pot",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "table",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "tabouret",
+   "x": 6,
+   "y": 3
+  }
+ ],
+ "decors": {
+  "lit": {
+   "bloque": 1
+  },
+  "chevet": {
+   "bloque": 1
+  },
+  "armoire": {
+   "bloque": 1
+  },
+  "bac-plantes": {
+   "bloque": 1
+  },
+  "etagere-pots": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  },
+  "panier": {
+   "bloque": 1
+  },
+  "plante-en-pot": {
+   "bloque": 1
+  },
+  "table": {
+   "bloque": 1
+  },
+  "tabouret": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [],
+ "passages": [
+  {
+   "x": 3,
+   "y": 5,
+   "carte": "moussebourg",
+   "vx": 35,
+   "vy": 16,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#e6f0d4",
+ "chez": "moussebourg:14"
+}

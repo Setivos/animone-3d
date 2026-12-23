@@ -281,7 +281,7 @@ FUSION_LISTES = {'contenu/apparence3d.json': ('pieces', 'id'), 'contenu/meubles3
                  'contenu/maison3d.json': ('agrandissements', 'id'),
                  'contenu/jeux3d.json': (None, None), 'contenu/cartes/liste.json': ('cartes', 'id'),
                  'contenu/cartes/boutique.json': ('habitants', 'nom'),
-                 'contenu/ferme3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
+                 'contenu/ferme3d.json': (None, None), 'contenu/vie3d.json': (None, None), 'contenu/monde.json': ('zones', 'carte')}
 
 
 def piece_empreinte(formes):
