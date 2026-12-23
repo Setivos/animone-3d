@@ -25,6 +25,37 @@ static void jtCache(void) { static float n; if ((n += 1 / 20.f) < 1.4f) return; 
 static void jtDanse(void) { for (int i = 0; i < DA.nb; i++) if (DA.n[i].etat == DN_VIENT && fabsf(DA.t - DA.n[i].t) < .06f && (i % 9 || JT.jeu < 0)) { JXT.in.dir = DA.n[i].dir; return; } }
 static void jtMesure(const char *quoi) { if (STATS_IMAGE.triangles > JT.max) JT.max = STATS_IMAGE.triangles; if (STATS_IMAGE.appels > JT.maxA) JT.maxA = STATS_IMAGE.appels; (void)quoi; }
 static void jtAller(const char *carte, float x, float z, float angle, float cam, float dist) { C.id[0] = 0; mondeEntrer(carte, x, z); M.x = x; M.z = z; M.y = hauteurSol(x, z); M.caseX = (int)x; M.caseZ = (int)z; M.angle = angle; M.camAngle = cam; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = dist; M.nlignes = 0; }
+/* au doigt (autotestTactile) : le panneau, le saut, la pause, les flèches, un ingrédient, l'échoppe ; 1 : fini */
+static void jtDoigt(int type, float x, float y) { SDL_Event e; memset(&e, 0, sizeof e); e.type = type; e.tfinger.fingerId = 9; mjToile(); e.tfinger.x = vx(x) / ECR_L; e.tfinger.y = vy(y) / ECR_H; entreesEvenement(&e); }
+static void jtTap(float x, float y) { mjToile(); IN.tap = 1; IN.tx = vx(x); IN.ty = vy(y); }
+static int jeux3dTactile(void) {
+    int p = JT.phase; float t = AT.t; M.banniere = M.infoT = 0;
+    #define JTS do { JT.phase++; AT.t = 0; } while (0)
+    switch (p) {
+    case 0: jtAller("place-des-jeux", 24.5f, 27.5f, PI, 0, 6); jxOuvrir(JC_COURSE); JTS; break;
+    case 1: if (t > .4f) { capture("98w-tactile-jeux-panneau"); jtTap(640, 330); JTS; } break;                    /* le niveau, à droite */
+    case 2: if (t > .2f) { verifier(JX.niv == 1, "au doigt : toucher la ligne change le niveau"); jtTap(450, 597); JTS; } break;
+    case 3: if (t > .1f) { verifier(JX.etat == JX_DEPART, "au doigt : « Jouer » lance la course"); JX.compte = .1f; JTS; } break;
+    case 4: if (JX.etat == JX_JEU && t > 1) { jtDoigt(SDL_FINGERDOWN, JX_AX, JX_AY); JTS; } break;
+    case 5: if (t > .08f) { verifier(CR.c[0].y > 0 || CR.c[0].vy > 0, "au doigt : le bouton « Saut » saute"); capture("98w-tactile-course"); jtDoigt(SDL_FINGERUP, JX_AX, JX_AY); JTS; } break;
+    case 6: if (t > .2f) { jtTap(90, 44); JTS; } break;
+    case 7: if (t > .2f) { verifier(JX.etat == JX_PAUSE, "au doigt : « Pause »"); capture("98w-tactile-pause"); jtTap(640, 458); JTS; } break;
+    case 8: if (t > .2f) { verifier(JX.etat == JX_RIEN, "au doigt : on arrête la partie depuis la pause"); jxOuvrir(JC_CUISINE); jxLancer(); JX.compte = .1f; JTS; } break;
+    case 9: if (JX.etat == JX_JEU && t > .5f) { jtTap(CU_BX(1), 660); JTS; } break;
+    case 10: if (t > 2) { verifier(CUI.a.n == 1 && CUI.a.ing[0] == 1, "au doigt : toucher un ingrédient le met dans l'assiette"); capture("98w-tactile-cuisine"); jxQuitter(); jxOuvrir(JC_DANSE); jxLancer(); JX.compte = .1f; JTS; } break;
+    case 11: if (JX.etat == JX_JEU && t > 1) { jtDoigt(SDL_FINGERDOWN, 250, 620); JTS; } break;
+    case 12: if (t > .06f) { verifier(DA.flash[2] > 0, "au doigt : une flèche de danse"); capture("98w-tactile-danse"); jtDoigt(SDL_FINGERUP, 250, 620); JTS; } break;
+    case 13: if (t > .2f) { jxQuitter(); jxOuvrir(JC_PECHE); jxLancer(); JX.compte = .1f; JTS; } break;
+    case 14: if (JX.etat == JX_JEU && t > .8f) { float x, y; if (m4ecran(VP, v3(PQ.cx, -.1f, PQ.cz), &x, &y)) { IN.tap = 1; IN.tx = x; IN.ty = y; } JTS; } break;
+    case 15: if (t > .2f) { verifier(hypotf(PQ.vx - PQ.cx, PQ.vz - PQ.cz) < .5f, "au doigt : toucher l'eau pour viser"); capture("98w-tactile-peche"); jxQuitter(); echoppeOuvrir(); JTS; } break;
+    case 16: if (t > .3f) { jtTap(300, 126 + 2 * 66 + 30); JTS; } break;
+    case 17: if (t > .3f) { verifier(JX.sel == 2, "au doigt : choisir un lot de l'échoppe"); capture("98w-tactile-echoppe"); jtTap(1130, 55); JTS; } break;
+    case 18: if (t > .3f) { verifier(JX.etat == JX_RIEN, "au doigt : « Retour » de l'échoppe"); JTS; } break;
+    default: memset(&JT, 0, sizeof JT); return 1;
+    }
+    #undef JTS
+    return 0;
+}
 /* 1 : fini */
 static int jeux3dEssai(void) {
     static const struct { const char *carte; float x, z, angle, cam, dist; const char *nom; } V[] = {

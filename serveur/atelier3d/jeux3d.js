@@ -64,7 +64,8 @@ const jxArrondi = (v, k) => Math.round(v * k) / k;
 /* le plan : la carte vue de dessus, le circuit, les obstacles, la place de chaque jeu */
 async function jxPlan(z, D, change) {
   const ci = D.course.circuit, carte = D.course.carte; let C;
-  try { C = (await api('atelier/lire', {chemin: 'cartes/' + carte + '.json'})).donnees; } catch (e) { z.append(el('p', {class: 'err'}, 'La carte « ' + carte + ' » ne se lit pas : ' + e.message)); return; }
+  const FC = 'cartes/' + carte + '.json', avant = {points: copie(ci.points), largeur: ci.largeur};
+  try { C = (await ouvrir(FC)).donnees; } catch (e) { z.append(el('p', {class: 'err'}, 'La carte « ' + carte + ' » ne se lit pas : ' + e.message)); return; }
   const L = C.largeur, H = C.hauteur, E = Math.max(10, Math.min(24, Math.floor(1000 / L))), cv = el('canvas', {width: L * E, height: H * E, style: 'max-width:100%;border-radius:.8em;touch-action:none;cursor:grab', id: 'jx-plan'}), g = cv.getContext('2d');
   const info = el('p', {class: 'aide', id: 'jx-info'}), outils = el('div', {class: 'outils'}); let choix = null, prise = null;
   const lieux = () => [['peche', '🎣'], ['cuisine', '🍳'], ['danse', '💃']].filter(([k]) => D[k] && D[k].carte === carte && Array.isArray(D[k].place));
@@ -102,6 +103,14 @@ async function jxPlan(z, D, change) {
   const ajouterPoint = () => { const i = choix && choix[0] === 'point' ? choix[1] : ci.points.length - 1, a = ci.points[i], b = ci.points[(i + 1) % ci.points.length]; if (ci.points.length >= 40) { info.textContent = '40 points au plus.'; return; } ci.points.splice(i + 1, 0, [jxArrondi((a[0] + b[0]) / 2, 2), jxArrondi((a[1] + b[1]) / 2, 2)]); choix = ['point', i + 1]; change(); dessiner(); };
   const enlever = () => { if (!choix || choix[0] === 'lieu') return; if (choix[0] === 'point') { if (ci.points.length <= 4) { info.textContent = 'Il faut au moins 4 points.'; return; } ci.points.splice(choix[1], 1); } else ci.obstacles.splice(choix[1], 1); choix = null; change(); dessiner(); };
   outils.append(el('button', {class: 'b gris petit', onclick: ajouterPoint}, '+ Un point après celui choisi'), ...JX_OBST.map(([id, nom]) => el('button', {class: 'b gris petit', onclick: () => { if (ci.obstacles.length >= 60) { info.textContent = '60 obstacles au plus.'; return; } let pc = 50; if (choix && choix[0] === 'obstacle') pc = Math.min(99, ci.obstacles[choix[1]][1] + 4); ci.obstacles.push([id, pc, 0]); choix = ['obstacle', ci.obstacles.length - 1]; change(); dessiner(); }}, '+ ' + nom)), el('button', {class: 'b gris petit', onclick: enlever}, '✕ Enlever'));
+  /* le chemin de terre de la carte suit la piste : l'ancien redevient de l'herbe, les arbres et décors posés sur le nouveau s'en vont */
+  const peindre = () => {
+    const c = jxCourbe(ci.points), a = jxCourbe(avant.points); if (!c) return; let n = 0, nd = 0; const pres = (k, x, y, l) => k && jxPres(k, x + .5, y + .5, 9)[2] <= l;
+    for (let y = 0; y < H; y++) { const l = [...C.sol[y]]; for (let x = 0; x < L; x++) { const neuf = pres(c, x, y, demi() + .15); if (neuf && '.,'.includes(l[x])) { l[x] = '='; n++; } else if (!neuf && l[x] === '=' && pres(a, x, y, avant.largeur / 2 + .15)) { l[x] = '.'; n++; } } C.sol[y] = l.join(''); }
+    C.decor = (C.decor || []).filter(d => { const ote = pres(c, d.x, d.y, demi() - .1); nd += ote; return !ote; });
+    avant.points = copie(ci.points); avant.largeur = ci.largeur; if (n || nd) changer(FC); dessiner(); info.textContent = n || nd ? n + ' case(s) de chemin changée(s), ' + nd + ' décor(s) enlevé(s) de la piste. Enregistre pour garder.' : 'Le chemin suit déjà la piste.';
+  };
+  outils.append(el('button', {class: 'b gris petit', onclick: peindre}, '🖌 Refaire le chemin sur la carte'));
   const larg = champNombre(ci.largeur, {u: 'mètres', min: 2, max: 9, pas: .1}, v => { ci.largeur = v; change(); dessiner(); });
   z.append(el('div', {class: 'f-ligne'}, el('label', {}, 'Largeur de la piste'), el('div', {class: 'f-val'}, larg)), outils, cv, info); dessiner();
 }
@@ -126,5 +135,5 @@ PAGES.jeux3d = async z => {
     };
     dessiner(); z.append(el('details', {class: 'carte', open: cle === 'tickets' || null, id: 'jx-' + cle}, el('summary', {style: 'font-size:1.2em;font-weight:bold;cursor:pointer'}, titre), aide ? el('p', {class: 'aide'}, aide) : '', zf));
   }
-  if (D.course && D.course.circuit) { const zp = el('div', {class: 'carte'}, el('h2', {}, '🗺 Le plan : le circuit et la place de chaque jeu'), el('p', {class: 'aide'}, 'Attrape un point blanc pour changer la piste (le jaune est le départ, la flèche orange donne le sens), une pastille de couleur pour déplacer un obstacle, une image pour changer la place d\'un jeu.')); z.append(zp); await jxPlan(zp, D, change); }
+  if (D.course && D.course.circuit) { const zp = el('div', {class: 'carte'}, el('h2', {}, '🗺 Le plan : le circuit et la place de chaque jeu'), el('p', {class: 'aide'}, 'Attrape un point blanc pour changer la piste (le jaune est le départ, la flèche orange donne le sens), une pastille de couleur pour déplacer un obstacle, une image pour changer la place d\'un jeu. Après avoir bougé la piste, « Refaire le chemin sur la carte » peint le sol dessous.')); z.append(zp); await jxPlan(zp, D, change); }
 };

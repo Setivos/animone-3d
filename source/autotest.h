@@ -534,7 +534,8 @@ static int autotestTactile(float dt) {
     case 2: if (AT.t < 0.3f) break;
         if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2); break; }    /* toucher l'écran fait avancer le dialogue */
         verifier(ETAT == E_MONDE, "au doigt : le dialogue avance en touchant l'écran");
-        M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; M.y = hauteurSol(M.x, M.z); atlSuite(); break;
+        M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; M.y = hauteurSol(M.x, M.z); atlSuite();
+        { const char *e = getenv("ANIMONE3D_ETAPE"); if (e && atoi(e) > 3) ATL.phase = atoi(e); } break;      /* essais : sauter à une étape (99 : la Place des Jeux) */
     case 3: if (AT.t > 0.6f) { capture("91-tactile-monde"); atlSuite(); } break;
     case 4: attTap(ECR_L - 90 * ECH, 50 * ECH); atlSuite(); break;                        /* le bouton Menu */
     case 5: if (AT.t > 0.3f) { verifier(MN.page == PG_MENU, "au doigt : le bouton Menu ouvre le menu"); capture("92-tactile-menu"); atlSuite(); } break;
@@ -690,6 +691,7 @@ static int autotestTactile(float dt) {
         else if (AT.t > .4f) { verifier(PHO.fait && (AL.n == n + 1 || AL.n == MAXPHOTOS), "au doigt : le déclencheur prend la photo"); atlSuite(); } } break;
     case 98: if (!ATL.k) { ATL.k = 1; AT.t = 0; mjToile(); attTap(vx(VW - 110), vy(48)); }
         else if (AT.t > .25f) { verifier(!PHO.on && !JOUEUR.geste, "au doigt : « Sortir » du mode photo"); albumJeter(AL.n - 1); atlSuite(); } break;
+    case 99: if (jeux3dTactile()) atlSuite(); break;            /* la Place des Jeux (jeux3d_essai.h) */
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;

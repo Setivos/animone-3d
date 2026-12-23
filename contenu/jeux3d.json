@@ -22,7 +22,7 @@
   "nom": "Course d'Animone",
   "aide": "Dirige ton Animone, saute les haies et les souches avec A, attrape les baies puis fonce avec Y !",
   "carte": "place-des-jeux",
-  "tours": 2,
+  "tours": 3,
   "vitesse": 7.2,
   "rivaux": 3,
   "force": [84, 93, 101],

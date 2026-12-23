@@ -2424,6 +2424,33 @@ def contenu_verifier():
                 souci(0, "Décor de saison « %s » : la carte « %s » n'existe pas." % (nom, d.get('carte')), 'saisons')
             if d.get('type') not in decors:
                 souci(0, "Décor de saison « %s » : le décor « %s » n'est pas dans Modèles 3D → Décors." % (nom, d.get('type')), 'saisons')
+    jx = _lj('jeux3d.json', {}) or {}; n0 = 'Place des Jeux'                   # la Place des Jeux (jeux3d.h)
+    def _jx(k):
+        return jx.get(k) if isinstance(jx.get(k), dict) else {}
+    tenues = {p.get('id') for p in (_lj('apparence3d.json', {}) or {}).get('pieces', [])}
+    ou = [(_jx(k).get('nom', k), _jx(k).get('carte')) for k in ('course', 'peche', 'cuisine', 'danse')] + [('entrée', _jx('entree').get('carte')), ('entrée', _jx('entree').get('vers'))] + [('cache-cache', c) for c in _jx('cache').get('cartes') or []]
+    for nom, c in ou if jx else ():
+        if c not in cartes:
+            souci(1, "%s (%s) : la carte « %s » n'existe pas." % (n0, nom, c), 'jeux3d')
+    for e in (_jx('course').get('coureurs') or []) + (_jx('cache').get('animones') or []) + [p.get('animone') for p in _jx('peche').get('poissons') or []]:
+        if e not in especes:
+            souci(1, "%s : l'Animone « %s » n'existe pas." % (n0, e), 'jeux3d')
+    for l in _jx('echoppe').get('lots') or []:
+        if l.get('objet') and l['objet'] not in objets:
+            souci(1, "%s, échoppe : « %s » n'est pas un objet." % (n0, l['objet']), 'jeux3d')
+        if l.get('tenue') and l['tenue'] not in tenues:
+            souci(1, "%s, échoppe : la tenue « %s » n'existe pas." % (n0, l['tenue']), 'jeux3d')
+    for k in ('course', 'peche', 'cuisine', 'cache', 'danse'):
+        for p in _jx(k).get('prix') or []:
+            if _objet_cle(p) not in objets:
+                souci(1, "%s, prix de la semaine (%s) : « %s » n'est pas un objet." % (n0, _jx(k).get('nom', k), p), 'jeux3d')
+    ing = {i.get('id') for i in _jx('cuisine').get('ingredients') or []}
+    for r in _jx('cuisine').get('recettes') or []:
+        for i in r.get('dans') or []:
+            if i not in ing:
+                souci(1, "%s, recette « %s » : l'ingrédient « %s » n'existe pas." % (n0, r.get('nom'), i), 'jeux3d')
+    if jx and len((_jx('course').get('circuit') or {}).get('points') or []) < 4:
+        souci(1, "%s : le circuit a besoin d'au moins 4 points." % n0, 'jeux3d')
     return sorted(s, key=lambda x: -x['grave'])
 
 
