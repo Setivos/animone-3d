@@ -706,7 +706,7 @@ static int autotestTactile(float dt) {
     case 103: if (!ATL.k) { ATL.k = 1; AT.t = 0; P.cmdJour = 0; commandesOuvrir(); MN.sel = 0; if (P.ncmd) sacAjouter(jstr(cmdModele(P.cmd[0].id), "objet", ""), P.cmd[0].n); attBouton(PB_A); }
         else if (AT.t > .25f) { verifier(P.ncmd && P.cmd[0].fait, "au doigt : « Livrer » une commande"); capture("98y-tactile-commandes"); atlSuite(); } break;
     /* la page « Ma maison » et « Tourner » dans Décorer (maison_plus.h, maison.h) */
-    case 104: if (!ATL.k) { ATL.k = 1; AT.t = 0; M.nlignes = 0; VQ.visite = 0; P.travaux[0] = 0; P.argent = 90000; oterDrap("maison-chambre"); mondeEntrer("ma-maison", 3.5f, 4.5f); menuOuvrir(); MP.onglet = MO_TRAVAUX; pageOuvrir(PG_MAISON); attBouton(PB_A); }
+    case 104: if (!ATL.k) { ATL.k = 1; AT.t = 0; M.nlignes = 0; VQ.visite = 0; P.travaux[0] = 0; P.argent = 90000; sacAjouter("planche", 6); oterDrap("maison-chambre"); mondeEntrer("ma-maison", 3.5f, 4.5f); menuOuvrir(); MP.onglet = MO_TRAVAUX; pageOuvrir(PG_MAISON); attBouton(PB_A); }
         else if (AT.t > .25f) { verifier(!strcmp(P.travaux, "chambre"), "au doigt : Ma maison : le bouton « Construire »"); capture("98za-tactile-maison"); atlSuite(); } break;
     case 105: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_RB); }
         else if (AT.t > .25f) { verifier(MN.page == PG_MAISON && MP.onglet == MO_ENSEMBLES, "au doigt : l'onglet d'après"); atlSuite(); } break;
