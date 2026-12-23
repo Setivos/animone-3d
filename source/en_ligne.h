@@ -34,6 +34,7 @@ static struct {
     char reqQuoi[20], repQuoi[20]; char *reqCorps; char *rep; int repPret, reqEnCours;
     /* le monde vivant (vivant.h) : ce que le NAS en dit avec la présence, et le courrier (le texte JSON, sous mx) */
     char *vivTxt, *courTxt; int vivN, courN;
+    char *feteTxt; int feteN;                                    /* l'événement en ligne du jour (evenements3d.h), sous mx */
 } EL;
 enum { G_COMBAT, G_ECHANGE, G_COOP, G_DUEL, G_TROC_CARTES };   /* G_COOP : à deux contre un dresseur ; G_DUEL, G_TROC_CARTES : le Duel d'Animones (cartes.h) */
 static const char *G_NOMS[5] = {"combat", "echange", "coop", "cartes", "echange-cartes"};
@@ -141,6 +142,8 @@ static int elFil(void *u) {
                 { cJSON *v = cJSON_GetObjectItem(r, "vivant"), *co = cJSON_GetObjectItem(r, "courrier");     /* le monde vivant (vivant.h) */
                   char *t = v ? cJSON_PrintUnformatted(v) : NULL; if (t && (!EL.vivTxt || strcmp(t, EL.vivTxt))) { free(EL.vivTxt); EL.vivTxt = t; EL.vivN++; } else free(t);
                   t = co ? cJSON_PrintUnformatted(co) : strdup("[]"); if (t && (!EL.courTxt || strcmp(t, EL.courTxt))) { free(EL.courTxt); EL.courTxt = t; EL.courN++; } else free(t); }
+                { cJSON *fe = cJSON_GetObjectItem(r, "fete"); char *t = fe ? cJSON_PrintUnformatted(fe) : NULL;     /* l'événement en ligne (evenements3d.h) */
+                  if (t && (!EL.feteTxt || strcmp(t, EL.feteTxt))) { free(EL.feteTxt); EL.feteTxt = t; EL.feteN++; } else free(t); }
                 if (rc) { snprintf(EL.renc.id, sizeof EL.renc.id, "%s", jstr(rc, "id", "")); snprintf(EL.renc.nom, sizeof EL.renc.nom, "%s", jstr(rc, "nom", "?"));
                           EL.renc.genre = genreLire(jstr(rc, "genre", "")); EL.renc.role = (int)jnum(rc, "role", 1); }
                 else EL.renc.id[0] = 0;

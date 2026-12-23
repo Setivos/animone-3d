@@ -75,6 +75,8 @@
 #include "boutiques.h"     /* Boutique des Exploits (Jetons d'Exploit), marchand ambulant */
 #include "musee.h"         /* le musée du village : dons, bassins et jardins, le carnet nature */
 #include "jeux3d.h"        /* la Place des Jeux : course, pêche, cuisine rapide, cache-cache, danse ; les tickets et leur échoppe */
+#include "quetes3d.h"      /* les quêtes de la 3D : étapes variées, quête suivie, acteurs, fin de chapitre, pays sans couleurs */
+#include "evenements3d.h"  /* les événements en ligne : chasse aux œufs, citrouilles, paquets… ; l'échoppe, les paniers entre amis */
 #include "sante.h"         /* la boîte noire (plantages) et les bilans de santé envoyés au NAS */
 #include "maj.h"           /* le jeu se met à jour tout seul (le .nro, l'APK) depuis le NAS */
 #include "sauvages.h"      /* les Animones sauvages qu'on voit sur les cartes : habitat, fuite, combat au contact */

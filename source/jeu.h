@@ -31,6 +31,7 @@ enum { ET_AUCUN, ET_POISON, ET_SOMMEIL, ET_PARA, ET_BRULURE, ET_GEL, ET_CONFUS }
 enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_FILET, OU_N };      /* les outils du héros (outils.h) */
 #define MAX_FAUNE 160                                            /* les espèces du musée au plus (faune.h) */
 #define MAX_RECOLTE 160
+#define MAX_EVT_PRIS 400            /* les trouvailles d'un événement ramassées dans la journée (evenements3d.h) */
 #define MAX_CMD 6
 #define JARDIN_MAX 96                      /* les parcelles où quelque chose pousse, ou labourées */
 #define MAX_RESERVE 600
@@ -84,6 +85,9 @@ typedef struct {
     struct FermeP { int champs, epouvantail, maison; double vu; float foin; int concLeg, concJar, nruche, narbre, nbete;
         struct { int id; float acc; } ruche[6]; struct { int id; char arbre[24]; double plante, cueilli; } arbre[16];
         struct { char sorte[24], nom[24]; float acc; int calin; } bete[12]; } ferme;
+    /* l'événement en ligne (evenements3d.h) : sa clé « id:année », ce que j'ai trouvé, ce que mes amis ont partagé, les récompenses prises (un bit par
+       palier), le dernier petit mot lu, la dernière surprise trouvée ; et ce qui est pris aujourd'hui */
+    struct { char cle[40]; int n, part, pal, mot, surprise, donnes, npris; unsigned jour, pris[MAX_EVT_PRIS]; } evt;
     /* la maison (maison.h) : les meubles posés, le sol et les murs choisis */
     Meuble meubles[MAX_MEUBLES]; int nmeubles;
     char maisonSol[32], maisonMur[32];

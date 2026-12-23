@@ -314,6 +314,7 @@ static int atlDuelClasse(int zoe) {
     }
     return 0;
 }
+static void evtEssaiPres(int i);          /* evenements3d_essai.h */
 static int autotestEnLigne(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; VUE_DRESSEURS = 0;
     switch (ATL.phase) {
@@ -491,6 +492,19 @@ static int autotestEnLigne(float dt) {
     case 46: ALV.vue = 0; atlSuite(); break;
     case 47: if (AT.t > .4f) { capture("99b-photo-village"); atlSuite(); } break;
     case 48: AL.ouvert = 0; ALV.vue = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break;
+    /* l'événement en ligne du 13 décembre (evenements3d.h) : ce que je trouve compte pour tous, Lina partage et cache une surprise, un panier pour elle */
+    case 49: M.nlignes = 0;      /* on attend en temps du jeu : une machine lente fait peu d'images par seconde */
+        if (!ATL.k) { ATL.k = 1; EV.force = 1; mondeEntrer("bourg-trefle", 13.5f, 5.5f); evtChoisir(); evtPlacerCarte(); verifier(evtOn() && !strcmp(EV.cle, "noel:2026") && EV.np > 0, "en ligne : la tournée des paquets"); sacAjouter("petit-paquet", 20); AT.t = 0; }
+        else if (ATL.k == 1) { if (AT.t < 4) break; ATL.k = 2;      /* le NAS sait que je suis sur la carte de Lina */
+            if (EV.np) { evtEssaiPres(0); EV.p[0].or = 0; evtInteragir(); } }
+        else if (EV.commun >= 3 && P.evt.part > 0) { verifier(P.evt.n == 1 && EV.commun == 3, "ma trouvaille et celles de Lina s'ajoutent"); atlSuite(); } else if (AT.t > 40) { SDL_Log("[test] à tous %d, moi %d, reçu %d", EV.commun, P.evt.n, P.evt.part); verifier(0, "le NAS compte les trouvailles, Lina partage les siennes"); atlSuite(); } break;
+    case 50: M.nlignes = 0; if (!ATL.k && EV.nc) { ATL.k = 1; ATL.k2 = P.evt.n; verifier(!strcmp(EV.c[0].nom, "Lina"), "Lina a caché une surprise ici"); mondeEntrer("bourg-trefle", EV.c[0].x + .5f, EV.c[0].z + 1.5f); M.angle = PI; M.camAngle = 0; AT.t = 0; } else if (ATL.k == 1 && AT.t > 1) { ATL.k = 2; capture("88-evenement-surprise"); }
+        else if (ATL.k == 2) { M.x = EV.nc ? EV.c[0].x + .5f : M.x; M.z = EV.nc ? EV.c[0].z + 1.2f : M.z; int i = evtDevant(); verifier(i >= 100, "la surprise de Lina, devant moi"); if (i >= 100) evtSurprise(i - 100); verifier(P.evt.n > ATL.k2, "je la prends : des paquets pour moi"); M.nlignes = 0; atlSuite(); }
+        else if (AT.t > 40) { verifier(0, "la surprise de Lina arrive"); atlSuite(); } break;
+    case 51: M.nlignes = 0; if (!ATL.k) { ATL.k = 1; menuOuvrir(); evtPageOuvrir(); EV.onglet = EO_AMIS; evtAmisLire(); int l = -1; for (int i = 0; i < EV.nami; i++) if (!strcmp(EV.ami[i].nom, "Lina")) l = i; ATL.k2 = sacCompte("petit-paquet"); verifier(EV.nami == 2 && l >= 0, "la page : mes amis"); if (l >= 0) { MN.sel = l + 1; evtOffrir(l); verifier(EV.ami[l].fait && sacCompte("petit-paquet") == ATL.k2 - 3, "un panier surprise pour Lina"); } AT.t = 0; }
+        else if (AT.t > .5f) { capture("89-evenement-amis"); atlSuite(); } break;
+    case 52: if (!ATL.k) { ATL.k = 1; EV.onglet = EO_VILLAGE; MN.sel = 0; MN.msgT = 0; AT.t = 0; } else if (AT.t > .4f) { capture("89b-evenement-village"); atlSuite(); } break;
+    case 53: MN.page = PG_AUCUNE; ATL.k = EV.caches; evtCacher(); verifier(EV.caches == ATL.k - 1, "cacher une surprise à mes pieds"); EV.force = 0; evtChoisir(); atlSuite(); break;
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -562,6 +576,8 @@ static void attGeste(float x, float y, float dx, float dy) {
 }
 static void attBalaye(int sens) { attGeste(ECR_L / 2, ECR_H / 2, -sens * ECR_H * .3f, 6); }       /* 1 : vers la gauche */
 #include "jeux3d_essai.h"
+#include "quetes3d_essai.h"
+#include "evenements3d_essai.h"
 #include "musee_essai.h"
 static void attGlisse(float dy) { attGeste(ECR_L / 4, ECR_H * .7f, 3, dy); }
 static int autotestTactile(float dt) {
@@ -774,11 +790,17 @@ static int autotestTactile(float dt) {
         else if (AT.t > .3f) { verifier(!sacCompte("salade"), "au doigt : « Tout vendre » au stand de la ferme"); atlSuite(); } break;
     case 113: if (!ATL.k) { ATL.k = 1; AT.t = 0; sacAjouter("salade", 1); P.ferme.concLeg = 0; fermeOuvrir(FP_CONCOURS); attBouton(PB_A); }
         else if (AT.t > .3f) { verifier(MN.page == PG_FERME && FM.mode == FP_LEGUME, "au doigt : « Participer » au concours"); MN.page = PG_AUCUNE; atlSuite(); } break;
-    case 114: if (!ATL.k) { ATL.k = 1; AT.t = 0; fauneCharger(); museeOuvrir(0); attBouton(PB_RB); }       /* le carnet nature (musee.h) */
+    /* le carnet de quêtes : « Suivre », puis l'onglet « Réussies » */
+    case 114: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; int q = queteIdx("tarte-mamie"); ATL.k2 = q; q3Suivre(-1); poserDrap("quete:tarte-mamie"); M.nlignes = 0; H.carnet = 1; H.carnetCat = H.carnetSel = 0;
+                int l[CARNET_MAX], n = carnetListe(l, CARNET_MAX); for (int i = 0; i < n; i++) if (l[i] == q) H.carnetSel = i; e2Toile(); attTap(SXv(760), SYv(604)); }
+        else if (AT.t > .3f) { verifier(H.carnet && q3Suivie() == ATL.k2, "au doigt : « Suivre » dans le carnet de quêtes"); capture("98za-tactile-carnet"); atlSuite(); } break;
+    case 115: if (!ATL.k) { ATL.k = 1; AT.t = 0; e2Toile(); attTap(SXv(carnetOngletX(2) + 100), SYv(101)); }
+        else if (AT.t > .3f) { verifier(H.carnet && H.carnetCat == 2, "au doigt : les onglets du carnet"); H.carnet = 0; q3Suivre(-1); atlSuite(); } break;
+    case 116: if (!ATL.k) { ATL.k = 1; AT.t = 0; fauneCharger(); museeOuvrir(0); attBouton(PB_RB); }       /* le carnet nature (musee.h) */
         else if (AT.t > .3f) { verifier(MN.page == PG_MUSEE && MUS.onglet == 1, "au doigt : le carnet nature : « > » passe aux insectes"); atlSuite(); } break;
-    case 115: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
-        else if (AT.t > .3f) { verifier(MUS.moment == 1, "au doigt : « En ce moment »"); capture("107s-tactile-carnet"); atlSuite(); } break;
-    case 116: MN.page = PG_AUCUNE; ATL.phase = 120; AT.t = 0; break;
+    case 117: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_Y); }
+        else if (AT.t > .3f) { verifier(MUS.moment == 1, "au doigt : « En ce moment »"); capture("109s-tactile-carnet"); atlSuite(); } break;
+    case 118: MN.page = PG_AUCUNE; ATL.phase = 120; AT.t = 0; break;
     /* la salle d'arcade (arcade.h) : le menu, les boutons des gelées, la pince */
     case 120: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MN, 0, sizeof MN); M.nlignes = 0; memset(&MG, 0, sizeof MG); minijeuxCharger(); MG.etat = MJE_MENU; mjToile(); int g = mjIdx("gelees"); attTap(vx(amX(g) + 70), vy(amY(g) + 70)); }
         else if (AT.t > .25f) { verifier(MG.etat == MJE_MENU && !strcmp(MJ[MG.jeu].id, "gelees"), "au doigt : toucher un jeu d'arcade le choisit"); capture("105s-tactile-menu"); atlSuite(); } break;
@@ -788,6 +810,16 @@ static int autotestTactile(float dt) {
         else if (AT.t > .25f) { verifier(AR.rot[0] == 1, "au doigt : les gelées : le bouton « Tourner »"); capture("105t-tactile-gelees"); atlSuite(); } break;
     case 123: if (!ATL.k) { ATL.k = 1; AT.t = 0; MG.jeu = mjIdx("pince"); mjDemarrer(0); mjToile(); attTap(vx(700), vy(400)); }
         else if (AT.t > .25f) { verifier(AR.pc[0].etat != PC_BOUGE, "au doigt : toucher fait descendre la pince"); capture("105u-tactile-pince"); atlSuite(); } break;
+    /* la page de l'événement (evenements3d.h) : prendre, changer d'onglet, échanger */
+    case 124: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); ETAT = E_MONDE; EV.force = 1; mondeEntrer("bourg-trefle", 13.5f, 5.5f); evtChoisir(); evtPlacerCarte(); M.nlignes = 0; P.evt.n = 6; P.evt.pal = 0; sacAjouter(evtMonnaie(), 90); menuOuvrir(); evtPageOuvrir(); MN.sel = 0; attBouton(PB_A); }
+        else if (AT.t > .3f) { verifier(MN.page == PG_EVENEMENT && P.evt.pal == 1, "au doigt : l'événement : « Prendre » une récompense"); capture("98zc-tactile-evenement"); atlSuite(); } break;
+    case 125: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(1); }
+        else if (AT.t > .3f) { verifier(EV.onglet == EO_VILLAGE, "au doigt : balayer change d'onglet"); atlSuite(); } break;
+    case 126: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBouton(PB_RB); }
+        else if (AT.t > .3f) { verifier(EV.onglet == EO_ECHOPPE, "au doigt : « > » passe à l'échoppe"); atlSuite(); } break;
+    case 127: if (!ATL.k) { ATL.k = 1; AT.t = 0; MN.sel = 0; ATL.k2 = sacCompte(evtMonnaie()); attBouton(PB_A); }
+        else if (AT.t > .3f) { verifier(sacCompte(evtMonnaie()) < ATL.k2, "au doigt : « Échanger »"); capture("98zd-tactile-echoppe"); atlSuite(); } break;
+    case 128: EV.force = 0; evtChoisir(); MN.page = PG_AUCUNE; atlSuite(); break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -2762,7 +2794,7 @@ static int autotestMaj(float dt) {
                 verifier(B.dresseur && !strncmp(H.drapCombat, "revanche:", 9), "la revanche commence"); snprintf(k, sizeof k, "%s", H.drapCombat);
                 finCombatHistoire(1); M.versCombat = 0; B.apres = NULL; M.nlignes = 0; M.flash = 0; ETAT = E_MONDE;
                 verifier(aDrap(k) && !proposerRevanche(&C.pnj[d], d), "gagnée : à demain"); }
-            menuOuvrir(); carteMondeOuvrir(); verifier(CM.region == 2 && CM.nreg == 3 && CM.n == 87, "la carte du monde : on est à Brumefer"); ATH.phase = 4; AT.t = 0; break;
+            menuOuvrir(); carteMondeOuvrir(); verifier(CM.region == 2 && CM.nreg >= 4 && CM.n >= 87, "la carte du monde : on est à Brumefer"); ATH.phase = 4; AT.t = 0; break;
         }
         if (ATH.phase == 4 && AT.t > .3f) { capture("85-carte-brumefer"); ATH.phase = 41; break; }
         if (ATH.phase == 41) { memset(&IN, 0, sizeof IN); IN.rb = 1; carteMondeMaj(dt); IN.rb = 0; verifier(CM.region == 3 && CM.z[CM.sel].region == 3, "R : l'Archipel des Marées"); ATH.phase = 5; AT.t = 0; break; }
@@ -3737,7 +3769,9 @@ static int autotestMaj(float dt) {
             P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); ATH.phase = 0; suivante(); }
         #undef SO_ALLER
         } break;
-    case 107: autotestMusee(); break;      /* pêche, insectes, musée (idée 4 de steve, 2026-12-23 ; musee_essai.h) */
+    case 107: if (quetes3dEssai()) suivante(); break;      /* les quêtes de la 3D et le Val d'Aquarelle (steve, 2026-12-23) : quetes3d_essai.h */
+    case 108: if (evtEssai()) suivante(); break;               /* les événements en ligne (evenements3d_essai.h) */
+    case 109: autotestMusee(); break;      /* pêche, insectes, musée (idée 4 de steve, 2026-12-23 ; musee_essai.h) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

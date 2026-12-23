@@ -948,5 +948,65 @@
   "id": "place-des-jeux",
   "nom": "Place des Jeux",
   "interieur": false
+ },
+ {
+  "id": "sentier-des-pinceaux",
+  "nom": "Sentier des Pinceaux",
+  "interieur": false
+ },
+ {
+  "id": "bourg-pastel",
+  "nom": "Bourg-Pastel",
+  "interieur": false
+ },
+ {
+  "id": "champs-arc-en-ciel",
+  "nom": "Champs Arc-en-ciel",
+  "interieur": false
+ },
+ {
+  "id": "lac-des-reflets",
+  "nom": "Lac des Reflets",
+  "interieur": false
+ },
+ {
+  "id": "grotte-des-pigments",
+  "nom": "Grotte des Pigments",
+  "interieur": false
+ },
+ {
+  "id": "foret-d-encre",
+  "nom": "Forêt d'Encre",
+  "interieur": false
+ },
+ {
+  "id": "nid-pastel",
+  "nom": "Nid de Bourg-Pastel",
+  "interieur": true
+ },
+ {
+  "id": "boutique-pastel",
+  "nom": "Boutique des Couleurs",
+  "interieur": true
+ },
+ {
+  "id": "arene-bourg-pastel",
+  "nom": "Arène de la Palette",
+  "interieur": true
+ },
+ {
+  "id": "galerie-pastel",
+  "nom": "La Galerie",
+  "interieur": true
+ },
+ {
+  "id": "maison-de-la-mairesse",
+  "nom": "Maison de la mairesse",
+  "interieur": true
+ },
+ {
+  "id": "tour-du-croquis",
+  "nom": "La Tour du Croquis",
+  "interieur": true
  }
 ]

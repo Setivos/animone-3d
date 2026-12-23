@@ -281,7 +281,7 @@ static int menusEcrire(const char *dossier) {
     { cJSON *o; int k = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *t = jstr(o, "type", ""); if (k++ % (!strcmp(t, "meuble") ? 9 : 2) == 0) sacAjouter(jstr(o, "id", ""), 1 + k * 7 % 23); } }
     plantesCharger(); if (getenv("ANIMONE3D_DOIGT")) { TACTILE = 1; UI_GRAND = 1; }
     for (int i = 0; i < NCITEM; i++) if (i % 3) { if (!collConnu(CITEM[i].id)) snprintf(P.collec[P.ncollec++], sizeof P.collec[0], "%s", CITEM[i].id); }
-    static const char *PAGES[] = {"menu", "menu-village", "menu-collection", "menu-systeme", "equipe", "fiche", "sac", "sac-soins", "sac-maison", "sac-tresors", "sac-qui", "boutique", "boutique-meubles", "cuisine", "etabli", "marmite", "collections", "nature", "nature-insectes", "commandes", "ferme-tableau", "ferme-animaux", "ferme-arbres", "ferme-concours", "ferme-vente", "animopedia", "options", "badges", "carnet", "reserve", "graines", "competences", "aventures", "saison", "maison-travaux", "maison-ensembles", "maison-note", "missions", "apparence", "recu", "combat-menu", "combat-sac", "combat-equipe"};
+    static const char *PAGES[] = {"menu", "menu-village", "menu-collection", "menu-systeme", "equipe", "fiche", "sac", "sac-soins", "sac-maison", "sac-tresors", "sac-qui", "boutique", "boutique-meubles", "cuisine", "etabli", "marmite", "collections", "nature", "nature-insectes", "commandes", "evenement", "evenement-echoppe", "ferme-tableau", "ferme-animaux", "ferme-arbres", "ferme-concours", "ferme-vente", "animopedia", "options", "badges", "carnet", "reserve", "graines", "competences", "aventures", "saison", "maison-travaux", "maison-ensembles", "maison-note", "missions", "apparence", "recu", "combat-menu", "combat-sac", "combat-equipe"};
     for (size_t p = 0; p < sizeof PAGES / sizeof PAGES[0]; p++) {
         char c[60]; snprintf(c, sizeof c, ";%s;", PAGES[p]); if (strlen(voir) > 2 && !strstr(voir, c)) continue;
         const char *q = PAGES[p]; pageOuvrir(PG_AUCUNE); MIS.ouvert = 0; H.carnet = 0; MX.on = 0; ETAT = E_MONDE; static Habitant marchand; memset(&marchand, 0, sizeof marchand); snprintf(marchand.nom, sizeof marchand.nom, "Capucine");
@@ -296,6 +296,7 @@ static int menusEcrire(const char *dossier) {
         else if (P_EST("collections")) { pageOuvrir(PG_COLLEC); MN.sel = 1; }
         else if (!strncmp(q, "nature", 6)) { fauneCharger(); for (int i = 0; i < NFAU; i++) if (i % 3) { int k = faunePart(FAU[i].id, 1); P.faune[k].n = 1 + i % 4; P.faune[k].best = FAU[i].tmax; P.faune[k].don = i % 2; } museeOuvrir(q[6] != 0); MN.sel = 1; }
         else if (P_EST("commandes")) commandesOuvrir();
+        else if (P_EST("evenement") || P_EST("evenement-echoppe")) { EV.force = 1; evtChoisir(); if (evtOn()) { P.evt.n = 40; sacAjouter(evtMonnaie(), 60); evtPageOuvrir(); if (P_EST("evenement-echoppe")) EV.onglet = 2; } }
         else if (!strncmp(q, "ferme-", 6)) { fermeCharger(); for (int k = 0; k < FE.narbre; k++) sacAjouter(FE.arbre[k].plant, 1); sacAjouter("radis", 4); sacAjouter("aubergine", 3); sacAjouter("legume-dore", 1);
             fermeOuvrir(P_EST("ferme-tableau") ? FP_TABLEAU : P_EST("ferme-animaux") ? FP_ANIMAUX : P_EST("ferme-arbres") ? FP_ARBRES : P_EST("ferme-concours") ? FP_CONCOURS : FP_VENTE); MN.sel = 1; }
         else if (P_EST("animopedia")) { pageOuvrir(PG_DEX); MN.sel = 2; }

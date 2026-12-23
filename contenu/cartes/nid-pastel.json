@@ -1,0 +1,127 @@
+{
+ "nom": "Nid de Bourg-Pastel",
+ "largeur": 8,
+ "hauteur": 7,
+ "sol": [
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbbbbbbb",
+  "bbsssbbb",
+  "bbsssbbb",
+  "bbbbbbbb",
+  "bbbBbbbb"
+ ],
+ "hauteurs": [
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111",
+  "11111111"
+ ],
+ "decor": [
+  {
+   "type": "panier",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "panier",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "panier",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "cheminee",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "comptoir",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "comptoir",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "plante",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "canape",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "type": "plante",
+   "x": 7,
+   "y": 6
+  }
+ ],
+ "decors": {
+  "canape": {
+   "bloque": 1
+  },
+  "cheminee": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "comptoir": {
+   "bloque": 1
+  },
+  "panier": {
+   "bloque": 1
+  },
+  "plante": {
+   "bloque": 1
+  }
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Infirmière Guimauve",
+   "x": 3,
+   "y": 1,
+   "texte": [
+    "Bienvenue au Nid de Bourg-Pastel ! Un câlin, une couverture, et ça repart."
+   ],
+   "soigne": true,
+   "id": 1
+  },
+  {
+   "nom": "Modèle Camée",
+   "x": 6,
+   "y": 4,
+   "texte": [
+    "Je pose pour les peintres. C'est fatigant de ne rien faire, tu sais !"
+   ],
+   "id": 2
+  }
+ ],
+ "passages": [
+  {
+   "x": 3,
+   "y": 6,
+   "carte": "bourg-pastel",
+   "vx": 6,
+   "vy": 6,
+   "porte": "y+"
+  }
+ ],
+ "ambiance": "interieur",
+ "taux": 0,
+ "rencontres": [],
+ "interieur": true,
+ "mur": "#ffe6ef",
+ "region": 4
+}

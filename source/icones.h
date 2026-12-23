@@ -93,7 +93,7 @@ static const char *objetDuTexte(const char *s) {
 
 /* ---------------------------------------------------------------- ce qu'on vient de recevoir */
 #define NRECUS 5
-static struct { char id[32]; int n; float t; } RECU[NRECUS]; static int nrecus;
+static struct { char id[32]; int n; float t; } RECU[NRECUS]; static int nrecus; static float RECUS_BAS;      /* sous la quête suivie, quand elle est à l'écran (quetes3d.h) */
 static int RECUS_OFF;                        /* 1 : on ne dit rien (une partie qu'on lit, le sac d'un essai) */
 static void objetRecu(const char *id, int n) {
     if (RECUS_OFF || n <= 0) return;
@@ -110,13 +110,13 @@ static void recusDessiner(int visible) {
         float t = RECU[i].t += dt, e = clampf(t / .25f, 0, 1), a = clampf((3.6f - t) / .5f, 0, 1); char b[96], nom[64];
         e = 1 - (1 - e) * (1 - e);
         objetRecuNom(RECU[i].id, nom, sizeof nom); snprintf(b, sizeof b, RECU[i].n > 1 ? "%s  x%d" : "%s", nom, RECU[i].n);
-        float w = largeurTexte(b, 21 * ECH) + 88 * ECH, x = -w + (w + 18 * ECH) * e, y = 170 * ECH + i * 60 * ECH, h = 50 * ECH;
+        float w = largeurTexte(b, 21 * ECH) + 88 * ECH, x = -w + (w + 18 * ECH) * e, y = fmaxf(170 * ECH, RECUS_BAS) + i * 60 * ECH, h = 50 * ECH;
         rectR(x, y + 3 * ECH, w, h, 25 * ECH, C4(0x3c2314, .2f * a)); rectR(x, y, w, h, 25 * ECH, C4(0x8a5a3c, a));
         rectR(x + 2.5f * ECH, y + 2.5f * ECH, w - 5 * ECH, h - 5 * ECH, 22 * ECH, C4(0xfff8ea, a));
         iconeObjet(RECU[i].id, x + 34 * ECH, y + h / 2, (52 + 12 * sinf(fminf(t * 6, PI))) * ECH, a);
         texte(b, x + 66 * ECH, y + 11 * ECH, 21 * ECH, C4(0x5b3a29, a));
     }
-    int k = 0; for (int i = 0; i < nrecus; i++) if (RECU[i].t < 3.6f) RECU[k++] = RECU[i]; nrecus = k;
+    int k = 0; for (int i = 0; i < nrecus; i++) if (RECU[i].t < 3.6f) RECU[k++] = RECU[i]; nrecus = k; RECUS_BAS = 0;
 }
 
 /* dans les pages (menus2d.h) : l'image de la prochaine ligne de liste (« ui:… » ou l'id d'un objet, ou un Animone), l'objet choisi en grand

@@ -40,8 +40,12 @@ def main():
     q = lire('quetes.json')
     ecrire('quetes.json', {'_aide': "Copie de contenu/quetes.json d'Animone 2D (tools/copier_histoire.py) : ne pas modifier ici.", 'quetes': q['quetes']})
     b = lire('badges.json')
+    # les badges et les régions propres à la 3D (« seul3d » : le Val d'Aquarelle, tools/aquarelle3d.py) restent, après ceux d'Animone 2D
+    ici = json.load(open(os.path.join(RACINE, 'contenu', 'badges.json'), encoding='utf-8'))
+    for k in ('regions', 'badges'):
+        b[k] = b[k] + [x for x in ici.get(k, []) if x.get('seul3d') and x['id'] not in {y['id'] for y in b[k]}]
     ecrire('badges.json', {'_aide': "Copie de contenu/badges.json d'Animone 2D (tools/copier_histoire.py).", 'regions': b['regions'],
-                           'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2', 'forme') if k in x} for x in b['badges']]})
+                           'badges': [{k: x[k] for k in ('id', 'nom', 'region', 'ville', 'champion', 'type', 'couleur', 'couleur2', 'forme', 'seul3d') if k in x} for x in b['badges']]})
     o = lire('objets.json')
     # les objets propres à la 3D (« seul3d » : les petits objets à poser sur les meubles…) restent, après ceux d'Animone 2D
     seul3d = [x for x in json.load(open(os.path.join(RACINE, 'contenu', 'objets.json'), encoding='utf-8'))['objets'] if x.get('seul3d')]

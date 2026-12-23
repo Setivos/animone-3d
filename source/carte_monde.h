@@ -11,7 +11,7 @@ typedef struct {
     char carte[40], nom[48], icone[16], parent[40], arene[24], info[120];
     float x, y; V3 coul; int voyage, ax, ay, region, secret;
     int nesp; short esp[28]; unsigned char mom[28]; int nmin, nmax;
-    int nliens; unsigned char liens[12];
+    int nliens; unsigned char liens[12]; int nvois; unsigned char vois[20];      /* liens : les zones de la carte ; vois : toutes les cartes où mènent ses passages (quetes3d.h) */
     int gardien; short gEsp; char gCle[48], recompense[40];   /* le drapeau de son gardien battu ; le cadeau quand tout est attrapé */
 } ZoneM;
 static struct {
@@ -70,6 +70,7 @@ static void carteMondeCharger(void) {
             if (!cJSON_IsTrue(cJSON_GetObjectItem(it, "gardien"))) { if (e >= 0) cmAjoutEsp(zm, e, 0); }      /* un gardien ne compte pas */
             else if (!zm->gardien) { zm->gardien = 1; zm->gEsp = (short)e; snprintf(zm->gCle, sizeof zm->gCle, "%s", jstr(it, "drapeau", "")); } }
         cJSON_ArrayForEach(it, cJSON_GetObjectItem(m, "passages")) {
+            { int v = cmIdx(jstr(it, "carte", "")), deja = v < 0 || z->nvois >= 20; for (int q = 0; q < z->nvois; q++) deja |= z->vois[q] == v; if (!deja) z->vois[z->nvois++] = (unsigned char)v; }
             int k = cmMontree(jstr(it, "carte", "")); if (k < 0 || moi < 0 || k == moi) continue;
             int dup = 0; for (int q = 0; q < zm->nliens; q++) dup |= zm->liens[q] == k;
             if (!dup && zm->nliens < 12) zm->liens[zm->nliens++] = (unsigned char)k;
