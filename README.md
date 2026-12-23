@@ -333,7 +333,7 @@ Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étap
 
 ### Une maison pour chaque habitant (idée 8 choisie par steve, 2026-12-23 ; style cosy et chibi)
 
-- Les 105 habitants des 21 villages ont **leur maison** : chaque village est agrandi vers l'est d'un petit quartier (une place pavée, des maisons à leur style, un kiosque, des bancs),
+- Les 113 habitants des 22 villages ont **leur maison** : chaque village est agrandi vers l'est d'un petit quartier (une place pavée, des maisons à leur style, un kiosque, des bancs),
   et chaque maison a son intérieur (`chez-<village>-<nom>`) meublé selon le métier. « Chez … » s'affiche devant la porte.
 - **Le jour**, ils sortent et font ce qu'ils aiment : s'asseoir sur un banc, arroser les fleurs, balayer devant chez eux, bavarder à deux, pêcher, faire leurs courses, se promener, lire, s'étirer sur
   la place, passer un moment chez eux. **La nuit**, ils rentrent : on peut entrer leur parler, ils dorment dans leur lit (leurs quêtes et leurs cadeaux restent les mêmes ; un « ! » au-dessus de la porte le rappelle).
@@ -341,8 +341,8 @@ Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étap
 - **Le marché du dimanche** : trois étals sur la place (primeur, boulange, fleurs, brocante, laine, tisanes ; pas les mêmes partout ni chaque semaine), un peu moins cher qu'en boutique.
 - **Les fêtes de quartier** : un jour de la semaine par village (guirlandes de lampions, buffet, danse, un petit cadeau par fête).
 - Tout se règle dans l'atelier → **🏡 Vie du village** (`contenu/vie3d.json`) : heures, activités, métiers, pluie, marché et stands, fêtes, phrases, et le tableau « qui habite où ». Les joueurs le reçoivent après « Publier ».
-- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 107 du scénario ; pour regarder un
-  village : `ANIMONE3D_ETAPE=107 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
+- Code : `source/vie_village.h` ; contenu de départ : `python3 tools/vie3d.py` (à relancer : il n'ajoute que ce qui manque ; `--chez` refait les intérieurs, `--modeles` les modèles). Étape 108 du scénario ; pour regarder un
+  village : `ANIMONE3D_ETAPE=108 ANIMONE3D_VILLAGES="bourg-trefle@12@pluie@2026-12-13;…"` avec `ANIMONE3D_TEST=base` (carte, heure, météo, date, x, z, recul).
 
 ### Le Village des Joueurs (zone 1, étape 4)
 
@@ -689,6 +689,23 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
   Les images se changent aussi dans Modèles 3D → Textures (`terrain-…`).
 - Les images de départ : `python3 tools/textures_sols.py`. Le jeu : `source/sols.h` ; l'atelier : `serveur/atelier3d/sols.js` (mêmes calculs).
   Étape 106 du scénario (captures `106a` à `106e`).
+
+### Les quêtes 3D et le Val d'Aquarelle (idée 3 choisie par steve, 2026-12-23 ; style cosy et chibi)
+
+- **Des quêtes à étapes** (`source/quetes3d.h`, `contenu/quetes3d.json`) : parler, aller quelque part, chercher des choses par terre, prendre une photo,
+  danser, attraper, battre quelqu'un, attendre la nuit, choisir la bonne réponse, venir avec un Animone d'une certaine couleur… 24 quêtes nouvelles dans les
+  quatre régions, et 38 quêtes d'Animone 2D enrichies par-dessus (`quetes.json` reste sa copie).
+- **La quête suivie** : un petit cadre en haut à gauche, une flèche et la distance ; le carnet de quêtes (menu) a trois onglets (En cours, À découvrir, Réussies), A pour suivre.
+  Un « ! » au-dessus de ceux qui ont une quête, un « ? » quand on peut la rendre.
+- **Le Val d'Aquarelle**, une 4e région de 12 cartes : après le premier badge, on y entre par le chevalet géant de Bourg-Trèfle. Le monde y est pâle ; chaque
+  pigment retrouvé rend sa couleur au paysage. Bourg-Pastel et sa championne Iris (Badge Palette), Gribouille et la Tour du Croquis, la fin du chapitre.
+  Les niveaux y suivent ceux de l'équipe.
+- **Les Animones du Val** sont ceux du jeu, dans d'autres couleurs : pastel, menthe, lavis bleu, couchant, encre, croquis et, très rare, arc-en-ciel.
+- **Tout se règle** : atelier → Monde et aventure → 🗺 Quêtes 3D (quêtes, étapes, personnages et portes ajoutés, fins de chapitre, variantes et leurs cartes,
+  réglages), puis « Publier ». « Vérifier le contenu » trouve une personne absente, un objet ou une carte inconnus.
+- Contenu de départ : `cd tools && python3 aquarelle3d.py` (cartes, décors, meubles, quêtes du Val ; `--carte` et `--tout` refont tout, donc effacent les
+  changements du dépôt) et `tools/quetes3d.py` (les autres quêtes). Étape 107 du scénario : un robot joue chaque quête jusqu'au bout
+  (`ANIMONE3D_ETAPE=107 ANIMONE3D_JUSQUA=107`, `ANIMONE3D_QUETE=<id>` pour une seule, `ANIMONE3D_QUETES_VUES=1` pour les captures).
 
 ### Récolte, craft, cuisine et commandes (demande de steve, 2026-12-23)
 

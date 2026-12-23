@@ -352,6 +352,14 @@ static void vvOuvrir(void) {
 }
 static void vieVillageMaj(float dt) { if (VV.actif && !strcmp(VV.carte, C.id) && (VV.tic -= dt) <= 0) { VV.tic = 1; vvOuvrir(); } }
 /* histoireCarte (histoire.h) recalcule qui est là : ceux qui sont chez eux, les vendeurs quand le marché est fermé */
+/* quetes3d.h : où trouver cet habitant de ce village ? 1 il est là, dans sa maison où l'on vient d'entrer ; 2 il est rentré : sa porte ; 0 rien de spécial */
+static int vvOuEst(const char *qui, const char *carte, float *x, float *z) {
+    if (!VV.actif) return 0;
+    for (int i = 0; i < C.npnj; i++) { const Habitant *h = &C.pnj[i]; if (!VHB[i].r || strcmp(h->nom, qui) || strcmp(h->orig[0] ? h->orig : C.id, carte)) continue;
+        if (VV.chez) { if (h->cache) continue; *x = h->x; *z = h->z; return 1; }
+        if (VHB[i].etat == VE_DEDANS && condition(h->si)) { *x = VHB[i].px0 + .5f; *z = VHB[i].pz0 + .5f; return 2; } }
+    return 0;
+}
 static int vvCache(int i) {
     if (!VV.actif || strcmp(VV.carte, C.id)) return 0;
     if (VHB[i].r) { vvMarqueMaj(i); return VHB[i].etat == VE_DEDANS; }

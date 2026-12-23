@@ -439,10 +439,11 @@ static int badgeTouche(void) {
 static void badgesDessiner(void) {
     histoireCharger(); char b[64]; snprintf(b, sizeof b, "Badges   %d / %d", nbBadges(), NBADGES);
     cadrePlein = 1; cadre(b);
-    static const char *RN[4] = {"", "Vallée de Trèfle", "Terres de Brumefer", "Archipel des Marées"};
+    static const char *RN[4] = {"", "Vallée de Trèfle", "Terres de Brumefer", "Archipel des Marées"}; const char *rn = ""; carteMondeCharger();
     int reg = MN.sel < NBADGES ? BADGES[MN.sel].region : 1, deb = 0, nr = 0;       /* une page par région (L / R) */
     for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg) { if (!nr) deb = i; nr++; }
-    text(RN[reg >= 1 && reg <= 3 ? reg : 0], (W - 4 * 280 - 3 * 20) / 2.f + 110, 62, 26, DOUX2, 0, 0, INK);
+    if (reg >= 1 && reg <= 3) rn = RN[reg]; for (int i = 0; i < CM.nreg; i++) if (CM.reg[i].id == reg) rn = CM.reg[i].nom;      /* le nom de la région (monde.json) */
+    text(rn, (W - 4 * 280 - 3 * 20) / 2.f + 110, 62, 26, DOUX2, 0, 0, INK);
     float bw = 280, bh = 150, x0 = (W - 4 * bw - 3 * 20) / 2.f;
     for (int i = 0; i < NBADGES; i++) if (BADGES[i].region == reg && i - deb < 12) {
         int r = i - deb; float x = x0 + (r % 4) * (bw + 20), y = 108 + (r / 4) * (bh + 20); int f = i == MN.sel;
@@ -461,15 +462,27 @@ static void badgesDessiner(void) {
 
 /* ---------------------------------------------------------------- le carnet de quêtes (SUB_CARNET d'Animone 2D) */
 #define CARNET_LIGNES 7
+static Col q3GenreCol(const char *g); static const char *q3GenreNom(const char *g); static int q3Suivie(void); static const char *q3CarteBut(int i); static const char *q3NomCarte(const char *id);   /* quetes3d.h */
+/* ce que rapporte une quête : des pièces, des objets, un Animone */
+static void carnetRecompense(const Quete *q, float x, float y) {
+    char b[80], id[40]; cJSON *r = cJSON_GetObjectItem(q->j, "recompense"), *o; float x0 = x;
+    if (q->recArgent > 0) { uiNom("piece", x + 14, y, 30); snprintf(b, sizeof b, "%d", q->recArgent); text(b, x + 34, y, 20, INK, 0, 0, INK); x += 50 + textW(b, 20); }
+    if (q->recObjet[0]) { int n = lireDon(q->recObjet, id, sizeof id); objIco(id, x + 17, y, 38, 1); snprintf(b, sizeof b, "x%d", n); text(b, x + 38, y, 20, INK, 0, 0, INK); x += 54 + textW(b, 20); }
+    if (q->riche) cJSON_ArrayForEach(o, cJSON_GetObjectItem(r, "objets")) if (cJSON_IsString(o) && x < x0 + 420) { int n = lireDon(o->valuestring, id, sizeof id); objIco(id, x + 17, y, 38, 1); snprintf(b, sizeof b, "x%d", n); text(b, x + 38, y, 20, INK, 0, 0, INK); x += 54 + textW(b, 20); }
+    int e = q->riche ? espIdx(jstr(cJSON_GetObjectItem(r, "animone"), "espece", "")) : -1; if (e >= 0) { drawEsp(e, x + 22, y + 22, 46, 0, 1, HEX(0xffffff)); x += 56; }
+    const char *p = q->riche ? jstr(r, "plus", "") : ""; if (p[0]) text(p, x + 4, y, 19, HEX(0xc8642c), 0, 0, INK);
+}
 static void carnetDessiner2D(void) {
-    int l[64], n = carnetListe(l, 64); char b[240];
+    int l[CARNET_MAX], n = carnetListe(l, CARNET_MAX); char b[240]; static const char *ON[3] = {"En cours", "À découvrir", "Réussies"};
     e2Toile();
     fondPage(THEME.menu[3]);
     if (touchMode) button("Retour", 50, 20, 170, 56, 0, GRIS);
     enTete("Mon carnet de quêtes", 44);
-    if (!n) { text("Pas encore de quête. Parle aux habitants : certains ont besoin d'aide !", W / 2.f, DH / 2.f, 26, DOUX2, 1, 0, INK); return; }
+    for (int k = 0; k < 3; k++) { int s = k == H.carnetCat; float x = carnetOngletX(k); panelCol(x, 82, 200, 38, 16, s ? SUN : GRIS); text(ON[k], x + 100, 101, 21, s ? INK : DOUX2, 1, 0, INK); }
+    if (!touchMode) text("Haut, bas : une autre quête    L / R : onglets    A : suivre    B : fermer", W / 2.f, DH - 18, 16, DOUX2, 1, 0, INK);
+    if (!n) { text(H.carnetCat == 1 ? "Rien de nouveau par ici. Visite d'autres villes : on y a besoin d'aide !" : H.carnetCat == 2 ? "Pas encore de quête réussie. Ça viendra vite !" : "Pas de quête en cours. Parle aux habitants : certains ont besoin d'aide !", W / 2.f, DH / 2.f, 26, DOUX2, 1, 0, INK); return; }
     if (H.carnetSel >= n) H.carnetSel = 0;
-    int top = carnetHaut(n);
+    int top = carnetHaut(n), suivie = q3Suivie();
     if (n > CARNET_LIGNES) {                       /* la barre de défilement */
         float hh = CARNET_LIGNES * 78 - 8, bh = hh * CARNET_LIGNES / n, by = 110 + (hh - bh) * top / (float)(n - CARNET_LIGNES);
         panelCol(586, 110, 14, hh, 7, GRIS); panelCol(586, by, 14, bh, 7, SUN);
@@ -478,30 +491,40 @@ static void carnetDessiner2D(void) {
     for (int k = 0; k < CARNET_LIGNES && top + k < n; k++) {
         int i = l[top + k], e = queteEtat(i), f = top + k == H.carnetSel; float y = 110 + k * 78;
         carteListe(50, y, 520, 70, 18, f, e == 3 ? GRIS : CREAM);
-        text(QU[i].nom, 76, y + 26, 26, e == 3 ? DOUX : INK, 0, 0, INK);
-        const char *et = e == 3 ? "réussie" : e == 2 ? "à rendre !" : QU[i].tuto ? "tutoriel" : "en cours";
-        panelCol(410, y + 40, 140, 26, 12, e == 3 ? GRIS : e == 2 ? MINT : SUN); text(et, 480, y + 53, 18, INK, 1, 0, INK);
-        if (e != 3) { const Quete *q = &QU[i]; int s = queteEtape(q);
-            if (q->net > 1) { snprintf(b, sizeof b, "étape %d / %d", s < q->net ? s + 1 : q->net, q->net); text(b, 76, y + 54, 20, DOUX, 0, 0, INK); } }
+        if (!QU[i].tuto) fillRRect(66, y + 14, 8, 42, 4, q3GenreCol(QU[i].genre));
+        text(QU[i].nom, 86, y + 26, textW(QU[i].nom, 26) > 440 ? 21 : 26, e == 3 ? DOUX : INK, 0, 0, INK);
+        const char *et = e == 3 ? "réussie" : e == 2 ? "à rendre !" : e == 0 ? "nouvelle" : QU[i].tuto ? "tutoriel" : i == suivie ? "suivie" : "en cours";
+        panelCol(410, y + 40, 140, 26, 12, e == 3 ? GRIS : e == 2 ? MINT : e == 0 ? SKY : i == suivie ? PINK : SUN); text(et, 480, y + 53, 18, INK, 1, 0, INK);
+        const Quete *q = &QU[i]; int s = queteEtape(q); b[0] = 0;
+        if (e == 0) snprintf(b, sizeof b, "%s", q3NomCarte(q->donCarte)); else if (e != 3 && q->net > 1) snprintf(b, sizeof b, "étape %d / %d", s < q->net ? s + 1 : q->net, q->net); else if (!q->tuto) snprintf(b, sizeof b, "%s", q3GenreNom(q->genre));
+        text(b, 86, y + 54, 20, DOUX, 0, 0, INK);
     }
-    int i = l[H.carnetSel]; const Quete *q = &QU[i]; int cur = queteEtape(q), fini = queteEtat(i) == 3;
-    panel(610, 110, W - 650, 530, 26);
-    text(q->nom, 640, 150, 30, INK, 0, 0, INK);
-    int nl = wrapText(q->desc, 640, 200, W - 710, 24, INK, 32, -1, 1);
-    float ey = 200 + nl * 32 + 30; if (ey < 330) ey = 330;
-    int em = (int)((560 - ey) / 34) + 1, e0 = cur >= em ? cur - em + 1 : 0;
-    for (int k = e0; k < q->net && k < e0 + em; k++) {            /* les étapes : faites, en cours, à venir */
-        char e[200]; queteTexteEtape(q, k, e, sizeof e); float yy = ey + (k - e0) * 34;
-        int fait = fini || k < cur, ici = !fini && k == cur;
-        if (fait) { fillCircle(652, yy, 10, MINT); text("v", 652, yy - 1, 16, INK, 1, 0, INK); }
-        else fillCircle(652, yy, ici ? 9 : 6, ici ? SUN : GRIS);
-        if (!fait && !ici && q->net > 1) snprintf(e, sizeof e, "...");
-        float ox = 672; if (q->et[k].type == QO_OBJET && (fait || ici)) { objIco(q->et[k].id, 690, yy - 1, 38, 1); ox = 714; }        /* l'objet demandé */
-        text(e, ox, yy, 22, fait ? DOUX : ici ? INK : DOUX, 0, 0, INK);
+    int i = l[H.carnetSel]; const Quete *q = &QU[i]; int et = queteEtat(i), cur = queteEtape(q), fini = et == 3;
+    panel(610, 134, W - 650, 512, 26);
+    text(q->nom, 640, 170, textW(q->nom, 30) > W - 850 ? 24 : 30, INK, 0, 0, INK);
+    if (!q->tuto) { panelCol(W - 180, 154, 116, 30, 13, q3GenreCol(q->genre)); text(q3GenreNom(q->genre), W - 122, 169, 18, INK, 1, 0, INK); }
+    int nl = wrapText(q->desc, 640, 212, W - 710, 21, INK, 27, -1, 1);
+    float ey = 212 + nl * 27 + 16; if (ey < 300) ey = 300;
+    if (et == 0) {
+        snprintf(b, sizeof b, "Va voir %s, ici : %s.", q->donQui[0] ? q->donQui : "la personne qui a besoin d'aide", q3NomCarte(q->donCarte)); wrapText(b, 640, ey + 10, W - 710, 23, HEX(0xc8642c), 30, -1, 1);
+    } else {
+        int em = (int)((520 - ey) / 32) + 1, e0 = cur >= em ? cur - em + 1 : 0;
+        for (int k = e0; k < q->net && k < e0 + em; k++) {            /* les étapes : faites, en cours, à venir */
+            char e[200]; queteTexteEtape(q, k, e, sizeof e); float yy = ey + (k - e0) * 32;
+            int fait = fini || k < cur, ici = !fini && k == cur;
+            if (fait) { fillCircle(652, yy, 10, MINT); text("v", 652, yy - 1, 16, INK, 1, 0, INK); }
+            else fillCircle(652, yy, ici ? 9 : 6, ici ? SUN : GRIS);
+            if (!fait && !ici && q->net > 1) snprintf(e, sizeof e, "...");
+            float ox = 672; if (q->et[k].type == QO_OBJET && (fait || ici)) { objIco(q->et[k].id, 690, yy - 1, 36, 1); ox = 714; }        /* l'objet demandé */
+            float ts = 21; while (ts > 14 && ox + textW(e, ts) > W - 60) ts -= 1;
+            text(e, ox, yy, ts, fait ? DOUX : ici ? INK : DOUX, 0, 0, INK);
+        }
     }
-    if (fini) text(q->tuto ? "Tutoriel réussi : bravo !" : "Quête réussie : bravo !", 640, 590, 22, DOUX2, 0, 0, INK);
-    else if (queteEtat(i) == 2 || cur >= q->net) text("C'est bon ! Va voir la personne qui te l'a demandé.", 640, 590, 22, HEX(0x3fa35a), 0, 0, INK);
-    if (!touchMode) text("Haut, bas : une autre quête    B : fermer", W / 2.f, DH - 18, 16, DOUX2, 1, 0, INK);
+    if (!fini) { text("Récompense", 640, 552, 17, DOUX, 0, 0, INK); carnetRecompense(q, 760, 550); }
+    if (fini) text(q->tuto ? "Tutoriel réussi : bravo !" : "Quête réussie : bravo !", 640, 600, 22, DOUX2, 0, 0, INK);
+    else if (et && !q->tuto) button(touchMode ? (i == suivie ? "Ne plus suivre" : "Suivre") : i == suivie ? "A : ne plus suivre" : "A : suivre", 640, 580, 250, 50, 1, i == suivie ? PINK : MINT);
+    if (et && et != 3) { const char *ou = q3CarteBut(i); if (et == 2) snprintf(b, sizeof b, "Va voir %s !", q->donQui[0] ? q->donQui : "qui te l'a demandé"); else if (ou[0]) snprintf(b, sizeof b, "Où : %s", q3NomCarte(ou)); else b[0] = 0;
+        text(b, q->tuto ? 640 : 910, 605, 20, et == 2 ? HEX(0x3fa35a) : DOUX2, 0, 0, INK); }
 }
 static void carnetToile(float x, float y, float *tx, float *ty) { e2Toile(); *tx = TXv(x); *ty = TYv(y); }
 

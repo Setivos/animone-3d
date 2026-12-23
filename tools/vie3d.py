@@ -26,18 +26,19 @@ VILLAGES = {
     'voltaville': ('x', ['maison-moderne', 'maison-etage']), 'pic-corbeau': ('P', ['maison-pierre', 'maison-sombre']),
     'hautebrume': ('P', ['chaumiere', 'manoir']), 'minebrune': ('P', ['maison-pierre', 'cabane', 'maison-brique']),
     'port-maree': ('P', ['maison-pilotis', 'cabane', 'maison-sable']), 'bourg-corail': ('P', ['maison-pilotis', 'cabane', 'maison-sable']),
-    'cratere-ville': ('P', ['maison-brique', 'maison-pierre']), 'port-banquise': ('P', ['igloo', 'chalet']), 'solaria': ('P', ['maison-etage', 'maison-moderne'])}
+    'cratere-ville': ('P', ['maison-brique', 'maison-pierre']), 'port-banquise': ('P', ['igloo', 'chalet']), 'solaria': ('P', ['maison-etage', 'maison-moderne']),
+    'bourg-pastel': ('%', ['maison-pot-bleue', 'maison-pot-rose', 'maison-crayons', 'maison-pot-jaune'])}
 PAS_LOGER = ('capitaine',)                       # les capitaines dorment sur leur bateau (il part à toute heure)
-DEJA = {('bourg-trefle', 'Mamie Rose'): 'maison-rose', ('village-des-neiges', 'Petite Lina'): 'chalet-lina'}      # ils ont déjà leur maison
+DEJA = {('bourg-trefle', 'Mamie Rose'): 'maison-rose', ('village-des-neiges', 'Petite Lina'): 'chalet-lina', ('bourg-pastel', 'Mairesse Sanguine'): 'maison-de-la-mairesse'}      # ils ont déjà leur maison
 VIDES = ('maison', 'maison-sable', 'cabane', 'chaumiere', 'maison-arbre', 'maison-sombre', 'maison-moderne', 'maison-champignon', 'maison-brique', 'igloo', 'chalet', 'manoir', 'chaumiere-ronde',
-         'maison-colombages', 'maison-etage', 'maison-pilotis', 'maison-japonaise', 'maison-pierre')      # une maison du village sans porte peut loger quelqu'un
+         'maison-colombages', 'maison-etage', 'maison-pilotis', 'maison-japonaise', 'maison-pierre', 'maison-crayons', 'maison-pot-rose', 'maison-pot-jaune', 'maison-pot-bleue')      # une maison du village sans porte peut loger quelqu'un
 SPECIAL = ('dresseur barriere coffre arbuste panneau minijeu concours animone atelier ferme boite objet obstacle lumiere message missions raid scene filon recolte source rocher plaque interrupteur vitrine livreOr').split()
 habitant = lambda h: not any(h.get(k) for k in SPECIAL) and not h['nom'].lower().startswith(PAS_LOGER)
 
 # ------------------------------------------------------------------------------------------------ les métiers : le premier mot trouvé dans le nom décide
-METIERS = [('pecheur', ('pêcheu', 'maréonne', 'docker')), ('cuisinier', ('cuisini', 'glacier', 'mamie')), ('couturier', ('couturi',)), ('jardinier', ('jardini', 'fermi', 'cueilleu', 'botaniste')),
-           ('artisan', ('forgeron', 'mineur', 'cheminot', 'horloger', 'électricien', 'apprenti')), ('lettre', ('archiviste', 'chroniqueu', 'conteuse', 'sage', 'ornithologue', 'assistante')),
-           ('enfant', ('petit',)), ('nuit', ('allumeu', 'veilleu')), ('facteur', ('facteur',)), ('artiste', ('peintre', 'juge')), ('gardien', ('gardien', 'guide', 'maître')), ('marchand', ('marchand',))]
+METIERS = [('pecheur', ('pêcheu', 'maréonne', 'docker')), ('cuisinier', ('cuisini', 'glacier', 'mamie', 'pâtissi')), ('couturier', ('couturi', 'tisserand')), ('jardinier', ('jardini', 'fermi', 'cueilleu', 'botaniste')),
+           ('artisan', ('forgeron', 'mineur', 'cheminot', 'horloger', 'électricien', 'apprenti')), ('lettre', ('archiviste', 'chroniqueu', 'conteuse', 'sage', 'ornithologue', 'assistante', 'mairesse')),
+           ('enfant', ('petit',)), ('nuit', ('allumeu', 'veilleu')), ('facteur', ('facteur',)), ('artiste', ('peintre', 'juge', 'aquarelliste', 'encadreur', 'fusain')), ('gardien', ('gardien', 'guide', 'maître')), ('marchand', ('marchand',))]
 def metier(nom):
     n = nom.lower()
     return next((m for m, mots in METIERS if any(n.startswith(k) or ' ' + k in n for k in mots)), 'voisin')
@@ -91,7 +92,8 @@ def agrandir(v, d, n):
     mer = next((y for y in range(H) if sol[y][L0 - 1] in 'mW'), H)               # au sud, la mer continue
     base = Counter(c for r in sol[1:mer - 1] for c in r[1:-1]).most_common(1)[0][0]
     arbre = Counter(o['type'] for (x, y), o in dec.items() if x == L0 - 1).most_common(1)[0][0]
-    sortie = next((p for p in d['passages'] if p['x'] == L0 - 1), None)
+    sorties = sorted((p for p in d['passages'] if p['x'] == L0 - 1), key=lambda p: p['y']); sortie = sorties[0] if sorties else None      # (une sortie peut être large de deux cases)
+    rues = {p['y'] for p in sorties}
     ici = {(m['x'] + a, m['y'] + b) for m in d['maisons'] for a in (-1, 0, 1) for b in (-1, 0, 1)}
     # la rangée du chemin : celle de la sortie, sinon la plus facile à relier au chemin du village
     routes = {(x, y) for y in range(1, mer) for x in range(1, L0 - 1) if sol[y][x] in '=PtxR' and sol[y][x] != base and (x, y) not in ici and not props.get(dec.get((x, y), {}).get('type'), {}).get('bloque')}
@@ -123,7 +125,7 @@ def agrandir(v, d, n):
             m = y >= mer; bord = y in (0, H - 1) or x == L - 1
             sol[y].append(sol[y][L0 - 1] if m else base); niv[y].append('0' if m else '2' if bord else '1')
             if bord and not m: dec[(x, y)] = {'type': arbre, 'x': x, 'y': y}
-    for y in (r - 1, r, r + 1):                                                  # l'ouverture dans l'ancienne haie
+    for y in range(r - 1, max(rues or {r}) + 2):                                                  # l'ouverture dans l'ancienne haie
         dec.pop((L0 - 1, y), None); niv[y][L0 - 1] = '1'; sol[y][L0 - 1] = base
         if (L0 - 2, y) not in genants and props.get(dec.get((L0 - 2, y), {}).get('type'), {}).get('bloque'): dec.pop((L0 - 2, y))
     rue = sol[r][L0 - 2] if sortie else (sol[trajet[0][1]][trajet[0][0]] if trajet else pave)
@@ -132,7 +134,8 @@ def agrandir(v, d, n):
         if (x, y) not in routes: sol[y][x] = rue
         if props.get(dec.get((x, y), {}).get('type'), {}).get('bloque'): dec.pop((x, y))
     x0 = L0; xf = L0 + 5 * colonnes                                               # la place : de x0 + 1 à xf - 1, cinq rangées autour du chemin
-    for x in range(L0 - 1, L if sortie else xf): sol[r][x] = rue
+    for x in range(L0 - 1, L if sortie else xf):
+        for q in rues or {r}: sol[q][x] = rue
     for y in range(r - 2, r + (3 if bas == 4 else 2)):
         for x in range(x0 + 1, xf):
             coin = x in (x0 + 1, xf - 1) and y in (r - 2, r + (2 if bas == 4 else 1))
@@ -159,7 +162,7 @@ def agrandir(v, d, n):
         for a in (-1, 0, 1):
             for b in (-1, 0, 1):
                 if sol[y + b][x + a] == base: sol[y + b][x + a] = pave
-    lampe = 'lanterne-japonaise' if v == 'village-sakura' else 'lampadaire-gaz' if d.get('region') == 2 else 'lampadaire'
+    lampe = 'lanterne-japonaise' if v == 'village-sakura' else 'lampadaire-gaz' if d.get('region') == 2 else 'lampadaire-pinceau' if d.get('region') == 4 else 'lampadaire'
     for c in range(colonnes - 1): pose('banc', x0 + 5 + 5 * c, r - 3); pose(lampe, x0 + 6 + 5 * c, r - 3)
     rare = [t for t, _ in Counter(o['type'] for o in d['decor']).most_common() if t.startswith(('fleurs', 'champi', 'coquil', 'citrouille-l', 'glacon', 'souche'))][:2]
     for i in range(colonnes):                                                     # un peu de verdure derrière les maisons
@@ -172,11 +175,11 @@ def agrandir(v, d, n):
             k = (x * 7 + y * 13 + x * y * 3) % 23
             if k == 4: pose(arbre, x, y)
             elif k in (9, 17) and rare: pose(rare[k % len(rare)], x, y, props.get(rare[k % len(rare)], {}).get('bloque', 0))
-    if sortie:
-        vieux = (sortie['x'], sortie['y']); sortie['x'] = L - 1; dec.pop((L - 1, r), None); niv[r][L - 1] = '1'; sol[r][L - 1] = rue
+    for sortie in sorties:
+        q = sortie['y']; vieux = (sortie['x'], q); sortie['x'] = L - 1; dec.pop((L - 1, q), None); niv[q][L - 1] = '1'; sol[q][L - 1] = rue
         for h in d['habitants']:
             if (h.get('barriere') or h.get('obstacle')) and int(h['x']) == vieux[0] - 1 and int(h['y']) == vieux[1]: h['x'] = float(L - 2)
-        deplacer_arrivees(v, (vieux[0] - 1, vieux[1]), (L - 2, r))
+        deplacer_arrivees(v, (vieux[0] - 1, q), (L - 2, q))
     d['largeur'] = L; d['sol'] = [''.join(x) for x in sol]; d['hauteurs'] = [''.join(x) for x in niv]; d['decor'] = [dec[c] for c in sorted(dec, key=lambda c: (c[1], c[0]))]
     cx = x0 + 5 * ((colonnes + 1) // 2)                                          # entre deux maisons : la caméra a la place de reculer
     return portes, [cx, r]
@@ -247,7 +250,7 @@ DEPART = {
     'fetes': {'actif': True, 'liste': [
         {'id': 'soupe', 'nom': 'La soirée soupe', 'jour': 1, 'de': 17, 'a': 21, 'villages': ['village-des-neiges', 'minebrune', 'port-banquise'], 'hote': 'Voisine Cannelle', 'texte': "Prends un bol ! Ici, le lundi, on se réchauffe tous ensemble.", 'cadeau': 'soupe-douce:1'},
         {'id': 'contes', 'nom': 'La soirée des contes', 'jour': 2, 'de': 18, 'a': 22, 'villages': ['dunebourg', 'pic-corbeau', 'hautebrume', 'solaria'], 'hote': 'Voisine Cannelle', 'texte': "Viens t'asseoir. Il était une fois un tout petit Animone qui avait peur du noir...", 'cadeau': 'the-miel:1'},
-        {'id': 'gouter', 'nom': 'Le goûter des voisins', 'jour': 3, 'de': 15, 'a': 19, 'villages': ['bourg-trefle', 'bourg-lanterne', 'cratere-ville'], 'hote': 'Voisine Cannelle', 'texte': "Le mercredi, chacun apporte un gâteau. Goûte celui-là !", 'cadeau': 'gateau-lait:1'},
+        {'id': 'gouter', 'nom': 'Le goûter des voisins', 'jour': 3, 'de': 15, 'a': 19, 'villages': ['bourg-trefle', 'bourg-lanterne', 'cratere-ville', 'bourg-pastel'], 'hote': 'Voisine Cannelle', 'texte': "Le mercredi, chacun apporte un gâteau. Goûte celui-là !", 'cadeau': 'gateau-lait:1'},
         {'id': 'lampions', 'nom': 'La soirée des lampions', 'jour': 4, 'de': 18, 'a': 22, 'villages': ['village-sakura', 'noirmarais', 'voltaville'], 'hote': 'Voisine Cannelle', 'texte': "Regarde toutes ces lumières... On dirait des étoiles descendues au village.", 'cadeau': 'mochi-sakura:1'},
         {'id': 'bal', 'nom': 'Le bal du port', 'jour': 5, 'de': 18, 'a': 22, 'villages': ['port-bleu', 'port-maree', 'port-rouille', 'bourg-corail'], 'hote': 'Voisine Cannelle', 'texte': "Ce soir, on danse ! Allez, viens sur la place !", 'cadeau': 'sirop-lavande:1'},
         {'id': 'voisins', 'nom': 'La fête du quartier', 'jour': 6, 'de': 16, 'a': 21, 'villages': ['moussebourg', 'ronceval', 'fumebourg', 'cite-engrenage'], 'hote': 'Voisine Cannelle', 'texte': "C'est la fête du quartier ! Sers-toi au buffet, il y en a pour tout le monde.", 'cadeau': 'pizza-village:1'}]},

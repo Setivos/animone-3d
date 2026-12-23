@@ -365,7 +365,8 @@
     "villages": [
      "bourg-trefle",
      "bourg-lanterne",
-     "cratere-ville"
+     "cratere-ville",
+     "bourg-pastel"
     ],
     "hote": "Voisine Cannelle",
     "texte": "Le mercredi, chacun apporte un gâteau. Goûte celui-là !",
@@ -584,6 +585,12 @@
    "place": [
     27,
     7
+   ]
+  },
+  "bourg-pastel": {
+   "place": [
+    39,
+    13
    ]
   }
  },
@@ -1112,6 +1119,46 @@
    "nom": "Petite Célia",
    "chez": "chez-solaria-petite-celia",
    "metier": "enfant"
+  },
+  "bourg-pastel:2": {
+   "nom": "Papi Fusain",
+   "chez": "chez-bourg-pastel-papi-fusain",
+   "metier": "artiste"
+  },
+  "bourg-pastel:3": {
+   "nom": "Tisserande Lavis",
+   "chez": "chez-bourg-pastel-tisserande-lavis",
+   "metier": "couturier"
+  },
+  "bourg-pastel:4": {
+   "nom": "Petite Craie",
+   "chez": "chez-bourg-pastel-petite-craie",
+   "metier": "enfant"
+  },
+  "bourg-pastel:5": {
+   "nom": "Pâtissière Meringue",
+   "chez": "chez-bourg-pastel-patissiere-meringue",
+   "metier": "cuisinier"
+  },
+  "bourg-pastel:6": {
+   "nom": "Encadreur Onésime",
+   "chez": "chez-bourg-pastel-encadreur-onesime",
+   "metier": "artiste"
+  },
+  "bourg-pastel:7": {
+   "nom": "Aquarelliste Bruine",
+   "chez": "chez-bourg-pastel-aquarelliste-bruine",
+   "metier": "artiste"
+  },
+  "bourg-pastel:8": {
+   "nom": "Grand-mère Sépia",
+   "chez": "chez-bourg-pastel-grand-mere-sepia",
+   "metier": "voisin"
+  },
+  "bourg-pastel:1": {
+   "nom": "Mairesse Sanguine",
+   "chez": "maison-de-la-mairesse",
+   "metier": "lettre"
   }
  }
 }

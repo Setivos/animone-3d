@@ -42,7 +42,7 @@ const CHAMPS = {
   // ---- les variantes rares (variantes_rares.json)
   chance: {n: 'Chance'}, variantes: {n: 'Variantes'},
   rotation: {n: 'Tourner les couleurs', u: 'degrés', min: 0, max: 360}, saturation: {n: 'Couleurs vives (1 = pareil)'}, clarte: {n: 'Clarté (1 = pareil)'},
-  region: {n: 'Région', choix: [[1, 'Vallée de Trèfle'], [2, 'Terres de Brumefer'], [3, 'Archipel des Marées']]},
+  region: {n: 'Région', choix: [[1, 'Vallée de Trèfle'], [2, 'Terres de Brumefer'], [3, 'Archipel des Marées'], [4, 'Val d\'Aquarelle']]},
   interieur: {n: 'C\'est un intérieur'}, mur: {n: 'Couleur des murs'}, sombre: {n: 'Grotte sombre', a: 'Il faut un Animone qui éclaire.'},
   glisse: {n: 'Sol glissant (glace)'}, brillants: {n: 'Chance d\'un brillant', u: '(1 sur …)'}, ranch: {n: 'C\'est le ranch'}, maison: {n: 'C\'est une maison de joueur'},
   musique: {n: 'Musique'}, decors: {n: 'Ce que fait chaque décor', dico: 1, defaut: {bloque: 1}, ajout: 'une sorte de décor'},

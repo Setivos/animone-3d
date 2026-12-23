@@ -21,6 +21,7 @@ static const char *MI_NOMS[MI_N] = {"attraper", "vaincre", "recolter", "pecher",
 /* ---------------------------------------------------------------- les compteurs */
 static void missionCompteur(const char *quoi, int n);
 static void compter(const char *quoi, int n) {
+    if (n > 0) q3Fait(quoi, NULL);        /* une étape de quête « faire » (quetes3d.h) */
     if (n > 0) missionCompteur(quoi, n);
     for (int i = 0; i < P.ncpt; i++) if (!strcmp(P.cpt[i].id, quoi)) { P.cpt[i].n += n; return; }
     if (P.ncpt < 96) { snprintf(P.cpt[P.ncpt].id, sizeof P.cpt[0].id, "%s", quoi); P.cpt[P.ncpt++].n = n; }
@@ -103,6 +104,7 @@ static void missionAvance(MisSlot *L, int nl, int sorte, const char *quoi, int n
 static void missionEvent(int sorte, const char *quoi, int n) {
     if (sorte >= 0 && sorte < MI_N) P.st[sorte] += n;
     if (sorte == MI_VAINCRE) saisonGagner("vaincre", n); else if (sorte == MI_ATTRAPER) saisonGagner("attraper", n);   /* le carnet de saison (progression.h) */
+    if (sorte != MI_VAINCRE && sorte != MI_ATTRAPER && sorte >= 0 && sorte < MI_N) { static const char *N[MI_N] = {"", "", "recolter", "pecher", "cuisiner", "marcher", "calin", "jouer", "fabriquer"}; q3Fait(N[sorte], NULL); }
     missionsDuJour();
     missionAvance(P.mis, P.nmis, sorte, quoi, n, 0);
     missionAvance(P.misS, P.nmisS, sorte, quoi, n, 1);

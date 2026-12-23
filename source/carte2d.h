@@ -81,13 +81,15 @@ static int voyagePossible(char *pourquoi, size_t n) {
     if (!CM.voyageType[0] || cmVoleur() >= 0) return 1;       /* « voyageType » vide : pas besoin d'Animone pour voyager */
     int t = typeIdx(CM.voyageType); snprintf(pourquoi, n, "Pour voyager, il faut un Animone %s en forme dans ton équipe.", t >= 0 ? TYPES[t].nom : CM.voyageType); return 0;
 }
-/* la carte où mène la première quête en cours (la 3D n'a pas de quête « suivie ») */
+/* la carte où mène la quête suivie (quetes3d.h), sinon la première en cours */
+static const char *q3CarteBut(int i); static int q3Suivie(void); static cJSON *q3J(void);
 static const char *cmQuete(void) {
     histoireCharger();
+    if (q3J()) { int s = q3Suivie(); return s >= 0 ? q3CarteBut(s) : ""; }
     for (int i = 0; i < NQU; i++) if (!QU[i].tuto && queteEtat(i) == 1) { int k = queteEtape(&QU[i]); if (k < QU[i].net && QU[i].et[k].carte[0]) return QU[i].et[k].carte; }
     return "";
 }
-static float ongletX(int k) { return 260 + k * 250; }
+static float ongletX(int k) { return CM.nreg > 3 ? 40 + k * 246 : 260 + k * 250; }      /* 4 régions et plus : tout tient sur la ligne */
 static void carteMondeMaj(float dt) {
     CM.t += dt; if (CM.msgT > 0) CM.msgT -= dt;
     cmPreparer(); e2Toile(); X2 += (W - 1280) / 2.f * K2; e2Entrees();

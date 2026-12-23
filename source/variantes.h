@@ -4,9 +4,12 @@
    L'accessoire suit l'os « tete » (Modele.coiffe, modele.h) : il marche pour les 461 Animones sans rien dessiner de plus.
    Mon.variante = 1 + son index dans VARI.v (0 : aucune) ; son nom (« va ») dans la sauvegarde, les échanges et la présence. */
 #pragma once
-#define MAX_VARIANTES 24
-typedef struct { char id[24], nom[32]; int poids, couleur; float m[9]; Mesh acc; } Variante;
+#define MAX_VARIANTES 32
+typedef struct { char id[24], nom[32]; int commune, poids, couleur; float m[9]; Mesh acc; } Variante;
 static struct { int charge, actif, chance, n; Variante v[MAX_VARIANTES]; } VARI;
+/* les variantes propres à la carte où l'on est (« variantes » d'une carte : chance sur 100, liste, conditions) : lues par carteCharger */
+static struct { int n, chance, v[12], p[12]; char si[12][48]; } VZONE;
+static int condition(const char *s);   /* jeu.h */
 
 /* la matrice des couleurs (par colonnes, comme glUniformMatrix3fv) : tourner autour des gris, saturer, éclaircir, teinter */
 static void varianteMatrice(float *m, float deg, float sat, float clarte, V3 t) {
@@ -26,7 +29,7 @@ static void variantesCharger(void) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "variantes")) if (VARI.n < MAX_VARIANTES && jstr(o, "id", "")[0]) {
         Variante *v = &VARI.v[VARI.n++]; memset(v, 0, sizeof *v);
         snprintf(v->id, sizeof v->id, "%s", jstr(o, "id", "")); snprintf(v->nom, sizeof v->nom, "%s", jstr(o, "nom", v->id));
-        v->poids = (int)clampf((float)jnum(o, "poids", 10), 0, 10000);
+        v->commune = cJSON_IsTrue(cJSON_GetObjectItem(o, "commune")); v->poids = (int)clampf((float)jnum(o, "poids", 10), 0, 10000);
         float r = (float)jnum(o, "rotation", 0), s = (float)jnum(o, "saturation", 1), c = (float)jnum(o, "clarte", 1); const char *t = jstr(o, "teinte", "");
         v->couleur = r != 0 || s != 1 || c != 1 || t[0]; varianteMatrice(v->m, r, s, c, t[0] ? couleurHex(t) : v3(1, 1, 1));
         cJSON *f = cJSON_GetObjectItem(o, "formes");
@@ -40,6 +43,9 @@ static const Variante *varianteDeNum(int n) { variantesCharger(); return n > 0 &
 static int varAlea(int n) { static unsigned x = 0; if (!x) x = AUTOTEST ? 4242 : (unsigned)time(NULL) * 2246822519u | 1u; x ^= x << 13; x ^= x >> 17; x ^= x << 5; return n > 1 ? (int)(x % (unsigned)n) : 0; }
 /* une rencontre sauvage : 0 presque toujours, parfois une variante */
 static int varianteTirage(void) {
+    if (VZONE.n && varAlea(100) < VZONE.chance) {        /* dans ce pays, les Animones ont souvent une autre couleur */
+        int t = 0; for (int i = 0; i < VZONE.n; i++) if (condition(VZONE.si[i])) t += VZONE.p[i];
+        int r = varAlea(t); if (t > 0) for (int i = 0; i < VZONE.n; i++) if (condition(VZONE.si[i]) && (r -= VZONE.p[i]) < 0) return VZONE.v[i]; }
     variantesCharger(); if (!VARI.actif || VARI.chance <= 0 || varAlea(VARI.chance)) return 0;
     int t = 0; for (int i = 0; i < VARI.n; i++) t += VARI.v[i].poids; if (t <= 0) return 0;
     int r = varAlea(t); for (int i = 0; i < VARI.n; i++) if ((r -= VARI.v[i].poids) < 0) return i + 1;

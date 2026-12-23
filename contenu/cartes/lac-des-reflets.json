@@ -1,0 +1,1187 @@
+{
+ "nom": "Lac des Reflets",
+ "largeur": 30,
+ "hauteur": 24,
+ "sol": [
+  "XXXXXXXXXXXXXXX==XXXXXXXXXXXXX",
+  "XXXXX,XXXXXXXXX==XXXXXXXXXXXXX",
+  "XXXXXX,XXXXX,XX==XXXXXXXXXXXXX",
+  "XXXXXXX================XXXXXXX",
+  "XXXX====XX,XXXX==========XXXXX",
+  "XX,X=XXX,,XXXXXXX,XXXX=====XXX",
+  "X,XX=XXXX~~~~~~p~~~XXX,X====XX",
+  "XXXX=XXX~~~~~~~p~~~~~~XXXX==XX",
+  "XXXX=XX~~~~~~~~p~~~~~~~,XX==XX",
+  "XXXX=XX~~~~~~~~p~~~~~~~~XX==XX",
+  "XXXX=X~~~~~~~~XX~~~~~~~~XX==XX",
+  "======~~~~~~~XXXX~~~~~~~~X==XX",
+  "======~~~~~~XXXXXX~~~~~~~X==XX",
+  "XXXX==~~~~~~~XXXX~~~~~~~~X==XX",
+  "XXXX==~~~~~~~~XX~~~~~~~~XX==XX",
+  "XXXX==X~~~~~~~~~~~~~~~~~XX==XX",
+  "XXXX==XX~~~~~~~~~~~~~~,XX,==XX",
+  "XXXX==XXX~~~~~~~~~~~XXX,====XX",
+  "XXXX====XXX~~~~~~~XXXX======XX",
+  "XXXX=======XX~~~XXX,======XXXX",
+  "XXXXXXX=================XXXXXX",
+  "XXXXX,XXXX============XXXXXXXX",
+  "XXXXXXXXXX,X,XXXXXXXXXXXXXXXXX",
+  "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+ ],
+ "hauteurs": [
+  "222222222222222112222222222222",
+  "211111111111111111111111111112",
+  "211111111111111111111111111112",
+  "211111111111111111111111111112",
+  "211111111111111111111111111112",
+  "211111111111111111111111111112",
+  "211111111000000100011111111112",
+  "211111110000000100000011111112",
+  "211111100000000100000001111112",
+  "211111100000000100000000111112",
+  "211111000000001100000000111112",
+  "111111000000011110000000011112",
+  "111111000000111111000000011112",
+  "211111000000011110000000011112",
+  "211111000000001100000000111112",
+  "211111100000000000000000111112",
+  "211111110000000000000011111112",
+  "211111111000000000001111111112",
+  "211111111110000000111111111112",
+  "211111111111100011111111111112",
+  "211111111111111111111111111112",
+  "211111111111111111111111111112",
+  "211111111111111111111111111112",
+  "222222222222222222222222222222"
+ ],
+ "decor": [
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 1,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 3,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 5,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 7,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 9,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 13,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 19,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 21,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 23,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 25,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 26,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 27,
+   "y": 0
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 28,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 0
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "type": "roseaux",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 24,
+   "y": 1
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 25,
+   "y": 1
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 1
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "type": "roseaux",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 19,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 21,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 25,
+   "y": 2
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 2
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 24,
+   "y": 3
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 25,
+   "y": 3
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 4
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 25,
+   "y": 5
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 5
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "type": "massif-azur",
+   "x": 21,
+   "y": 6
+  },
+  {
+   "type": "massif-violettes",
+   "x": 23,
+   "y": 6
+  },
+  {
+   "type": "massif-azur",
+   "x": 28,
+   "y": 6
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 6
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "type": "massif-azur",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "massif-azur",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "nenuphar",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "nenuphar",
+   "x": 9,
+   "y": 9
+  },
+  {
+   "type": "nenuphar",
+   "x": 20,
+   "y": 9
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 9
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 13,
+   "y": 11
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 11
+  },
+  {
+   "type": "cadre-perdu",
+   "x": 13,
+   "y": 12,
+   "angle": 30
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 12
+  },
+  {
+   "type": "nenuphar",
+   "x": 8,
+   "y": 13
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 13
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 14
+  },
+  {
+   "type": "roseaux",
+   "x": 2,
+   "y": 14
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 14
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "nenuphar",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 15
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "massif-violettes",
+   "x": 2,
+   "y": 16
+  },
+  {
+   "type": "nenuphar",
+   "x": 10,
+   "y": 16
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 16
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "nenuphar",
+   "x": 19,
+   "y": 17
+  },
+  {
+   "type": "massif-azur",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 17
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 18
+  },
+  {
+   "type": "lampadaire-pinceau",
+   "x": 3,
+   "y": 18
+  },
+  {
+   "type": "roseaux",
+   "x": 20,
+   "y": 18
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 18
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 26,
+   "y": 19
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 19
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 4,
+   "y": 20
+  },
+  {
+   "type": "roseaux",
+   "x": 6,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 26,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 27,
+   "y": 20
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 28,
+   "y": 20
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 20
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 1,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 26,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 27,
+   "y": 21
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 28,
+   "y": 21
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 21
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 3,
+   "y": 22
+  },
+  {
+   "type": "massif-azur",
+   "x": 17,
+   "y": 22
+  },
+  {
+   "type": "roseaux",
+   "x": 19,
+   "y": 22
+  },
+  {
+   "type": "massif-azur",
+   "x": 21,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 26,
+   "y": 22
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 27,
+   "y": 22
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 29,
+   "y": 22
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 0,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 1,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 2,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 4,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 6,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 7,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 8,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 9,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 10,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 11,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 12,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 13,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 14,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 15,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 16,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 17,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 18,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 19,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 21,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 22,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 23,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 24,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 25,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 26,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 27,
+   "y": 23
+  },
+  {
+   "type": "buisson-pastel",
+   "x": 28,
+   "y": 23
+  },
+  {
+   "type": "arbre-pastel",
+   "x": 29,
+   "y": 23
+  }
+ ],
+ "decors": {
+  "arbre-pastel": {
+   "bloque": 1
+  },
+  "buisson-pastel": {
+   "bloque": 1
+  },
+  "cadre-perdu": {
+   "bloque": 1
+  },
+  "hautes-herbes": {
+   "herbe": 1
+  },
+  "lampadaire-pinceau": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "massif-azur": {},
+  "massif-violettes": {},
+  "nenuphar": {},
+  "roseaux": {}
+ },
+ "maisons": [],
+ "entrees": [],
+ "habitants": [
+  {
+   "nom": "Nageuse Turquoise",
+   "x": 9,
+   "y": 20,
+   "id": 1,
+   "texte": [
+    "L'eau est bonne ! Enfin, elle est grise. Mais bonne !"
+   ],
+   "dresseur": true,
+   "equipe": "perlinou:30:lavis, dauphinou:31:lavis",
+   "argent": 1100,
+   "vaincu": [
+    "Plouf."
+   ],
+   "vue": 2,
+   "regard": "y-"
+  },
+  {
+   "nom": "Rêveur Azurin",
+   "x": 26,
+   "y": 10,
+   "id": 2,
+   "texte": [
+    "Je regardais mon reflet. C'est lui qui a commencé."
+   ],
+   "dresseur": true,
+   "equipe": "miroitin:31, sorbetin:31:lavis, paonbelle:32:lavis",
+   "argent": 1100,
+   "vaincu": [
+    "Mon reflet dit que tu as gagné."
+   ],
+   "vue": 2,
+   "regard": "x-"
+  },
+  {
+   "nom": "Gommard",
+   "x": 16,
+   "y": 12,
+   "id": 3,
+   "texte": [
+    "Halte ! Le bleu, c'est à nous maintenant. On en fait des boulettes.|Et je te préviens : je suis le plus costaud des Gommes !"
+   ],
+   "dresseur": true,
+   "equipe": "mimouton:31:croquis, tortuplage:31:croquis, clouchaton:32:croquis",
+   "argent": 1500,
+   "vaincu": [
+    "[surprise] Mais... tu m'as tout ramolli !|Tiens, ton bleu. J'en ai plein les doigts."
+   ],
+   "vue": 0,
+   "si": "quete:les-trois-pigments & pigment-jaune & !pigment-bleu",
+   "drapeau": "pigment-bleu"
+  },
+  {
+   "nom": "Pêcheur Cobalt",
+   "x": 5,
+   "y": 15,
+   "id": 4,
+   "texte": [
+    "Ici, on ne pêche pas le poisson. On pêche son reflet."
+   ]
+  },
+  {
+   "nom": "coffre",
+   "x": 24,
+   "y": 21,
+   "id": 5,
+   "texte": [],
+   "coffre": true,
+   "donne": "super-soin:3"
+  },
+  {
+   "nom": "objet",
+   "x": 14,
+   "y": 14,
+   "id": 6,
+   "texte": [],
+   "objet": true,
+   "donne": "perle-sirene:1"
+  }
+ ],
+ "passages": [
+  {
+   "x": 0,
+   "y": 11,
+   "carte": "bourg-pastel",
+   "vx": 44,
+   "vy": 13
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "carte": "bourg-pastel",
+   "vx": 44,
+   "vy": 13
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "carte": "grotte-des-pigments",
+   "vx": 12,
+   "vy": 20
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "carte": "grotte-des-pigments",
+   "vx": 12,
+   "vy": 20
+  }
+ ],
+ "ambiance": "jour",
+ "taux": 12,
+ "rencontres": [
+  {
+   "animone": "goutelette",
+   "min": 28,
+   "max": 31,
+   "poids": 24
+  },
+  {
+   "animone": "mouettine",
+   "min": 28,
+   "max": 31,
+   "poids": 20
+  },
+  {
+   "animone": "miroitin",
+   "min": 29,
+   "max": 32,
+   "poids": 18
+  },
+  {
+   "animone": "sorbetin",
+   "min": 28,
+   "max": 31,
+   "poids": 14
+  },
+  {
+   "animone": "paonbelle",
+   "min": 31,
+   "max": 33,
+   "poids": 5,
+   "moment": "rare"
+  },
+  {
+   "animone": "koinou",
+   "min": 28,
+   "max": 32,
+   "poids": 30,
+   "moment": "eau"
+  },
+  {
+   "animone": "perlinou",
+   "min": 28,
+   "max": 32,
+   "poids": 20,
+   "moment": "eau"
+  },
+  {
+   "animone": "aubelin",
+   "min": 29,
+   "max": 31,
+   "poids": 10
+  }
+ ],
+ "region": 4,
+ "depart": [
+  2,
+  12
+ ],
+ "meteo": "brume:20, beau:70, pluie:10",
+ "promeneurs": [
+  "miroitin",
+  "goutelette",
+  "dauphinou"
+ ],
+ "variantes": {
+  "chance": 45,
+  "liste": [
+   {
+    "id": "lavis",
+    "poids": 34
+   },
+   {
+    "id": "pastel",
+    "poids": 18
+   },
+   {
+    "id": "menthe",
+    "poids": 22
+   },
+   {
+    "id": "arcenciel",
+    "poids": 2
+   }
+  ]
+ }
+}

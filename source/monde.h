@@ -89,6 +89,7 @@ static void infoBreve(const char *s) { snprintf(M.info, sizeof M.info, "%s", s);
 
 static void promeneursPlacer(float jx, float jz); static void promeneursMaj(float dt); static void promeneursDessiner(void);
 static struct { int on; float dx, dz; } GLI;      /* on glisse sur la glace (glisser) */
+static int quetes3dMaj(float dt); static void quetes3dDessiner3D(void); static void quetes3dDessiner2D(void); static int q3Fouiller(void); static void q3Fait(const char *quoi, const Mon *m);   /* quetes3d.h */
 static void mondeEntrer(const char *carte, float x, float z) {
     static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
     int neuve = strcmp(C.id, carte) != 0;
@@ -288,6 +289,7 @@ static void mondeMaj(float dt) {
     succesVerifier();                /* une médaille atteinte ? (succes.h) */
     progressionMaj();                /* les titres donnés par un drapeau (progression.h) */
     tutoMaj(dt);                     /* les tutoriels commencent et finissent tout seuls (tutos.h) */
+    if (quetes3dMaj(dt)) return;     /* les étapes des quêtes, l'écran de fin de chapitre (quetes3d.h) */
     if (vieMaj(dt)) return;          /* un câlin, une question de la pension (vie.h) */
     if (histoireMaj(dt)) return;     /* une question, le carnet, un dresseur qui arrive */
     if (pecheMaj(dt)) return;        /* la pêche (peche.h) */
@@ -295,7 +297,7 @@ static void mondeMaj(float dt) {
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
     if (IN.menu || (TACTILE && touche(ECR_L - 180 * ECH, 0, 180 * ECH, 100 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(GAUCHER ? 0 : ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (enligneParler()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
+    if (IN.a || (TACTILE && touche(GAUCHER ? 0 : ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (enligneParler()) return; if (q3Fouiller()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
     if (IN.y && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
@@ -373,6 +375,7 @@ static void mondeDessiner3D(void) {
     gestesMaj();
     V3 cible, oeil = cameraOeil(&cible);
     Ambiance am = C.amb, *a = &am; natureBrume(a);      /* le brouillard au loin (nature.h) */
+    if (PEINT.on) { am.ciel = peindre(am.ciel); am.cielHaut = peindre(am.cielHaut); am.brume = peindre(am.brume); }      /* un pays sans couleurs (quetes3d.h) */
     natureMaj();
     { Mon *q = P.n && EC.suiv && suiveurVisible() && nuitFacteur() > 0 ? &P.equipe[vieSuiveur()] : NULL;      /* le soir, un Animone Flamme, Étincelle ou Lumière qui suit éclaire un peu */
       int fl = q && aLeType(q, "flamme"), et = q && (aLeType(q, "etincelle") || aLeType(q, "lumiere"));
@@ -398,6 +401,7 @@ static void mondeDessiner3D(void) {
     duoDessiner3D();
     histoireDessiner3D();
     tourDessiner3D();
+    quetes3dDessiner3D();
     jeux3dDessiner3D();
     vieDessiner3D(); compagnonDessiner3D(); vieVillageDessiner3D();
     int t = vieSuiveur();
@@ -465,6 +469,7 @@ static void mondeDessiner2D(void) {
     pecheDessiner2D();
     vieDessiner2D(); vieVillageDessiner2D();
     reactionsDessiner2D();           /* les bulles des habitants (reactions.h) */
+    quetes3dDessiner2D();            /* la quête suivie, « Étape réussie », la fin d'un chapitre (quetes3d.h) */
     if (M.nlignes) boiteDialogue(M.lignes[M.ligne]);
     menusDessiner();
     enligneInteractionDessiner();
