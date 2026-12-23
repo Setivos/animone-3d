@@ -28,6 +28,14 @@ lancer() {
     ./build-pc/animone3d
   fi
 }
+# attendre que le serveur local réponde (le premier lancement, qui publie tout le contenu, peut prendre plus d'une seconde)
+attendre_serveur() {
+  for i in $(seq 60); do
+    python3 -c "import socket; socket.create_connection(('127.0.0.1', $1), 1).close()" 2>/dev/null && return 0
+    sleep 0.5
+  done
+  echo "[test] ÉCHEC  : le serveur local (port $1) ne répond pas"; return 1
+}
 if [ "$1" = nas ]; then
   # un faux NAS : une copie du contenu dont jeu.json est un peu changé, servie par serveur3d.py
   rm -rf /tmp/animone3d-nas; cp -r contenu /tmp/animone3d-nas
@@ -41,7 +49,7 @@ PY
   rm -rf /tmp/animone3d-nas-donnees
   ANIMONE3D_DONNEES=/tmp/animone3d-nas-donnees ANIMONE3D_MAJ_AUTO=0 python3 serveur/serveur3d.py /tmp/animone3d-nas 8186 > /tmp/animone3d/serveur.log 2>&1 &
   SRV=$!
-  sleep 1
+  attendre_serveur 8186
   export ANIMONE3D_CAPTURES=/tmp/animone3d ANIMONE3D_DATA=/tmp/animone3d/donnees ANIMONE3D_NAS=http://127.0.0.1:8186
   ok=0
   ANIMONE3D_TEST=nas ANIMONE3D_ESSAI_PUBLIE=/tmp/animone3d-nas-donnees/contenu-publie lancer || ok=1
@@ -53,8 +61,8 @@ if [ "$1" = enligne ]; then
   rm -rf /tmp/animone3d-parties
   ANIMONE3D_DONNEES=/tmp/animone3d-parties ANIMONE3D_MAJ_AUTO=0 python3 serveur/serveur3d.py contenu 8187 > /tmp/animone3d/serveur.log 2>&1 &
   SRV=$!
-  sleep 1
-  python3 tools/faux_joueur.py http://127.0.0.1:8187 300 > /tmp/animone3d/faux_joueur.log 2>&1 &
+  attendre_serveur 8187
+  python3 tools/faux_joueur.py http://127.0.0.1:8187 900 > /tmp/animone3d/faux_joueur.log 2>&1 &
   FAUX=$!
   # une deuxième console : Zoé (partie créée ici), qui accepte le combat et l'échange de Sam
   python3 - <<'PY'
@@ -83,7 +91,7 @@ PY
   ANIMONE3D_TEST=enligne ANIMONE3D_DATA=/tmp/animone3d/donnees lancer || ok=1
   wait $ZOE || { ok=1; echo "[test] ÉCHEC  : la console de Zoé (voir /tmp/animone3d/zoe.log)"; }
   grep "\[test\]" /tmp/animone3d/zoe.log | sed 's/^/  (Zoé) /'
-  kill $FAUX $SRV 2>/dev/null
+  kill $FAUX $SRV 2>/dev/null || true      # (sur une machine lente, le faux joueur a déjà fini)
   python3 - <<'PY' || ok=1
 import json, os
 d = '/tmp/animone3d-parties/parties'
