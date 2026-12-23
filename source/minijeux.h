@@ -5,7 +5,8 @@
 
    Dans les salles de jeux (salle-dunebourg, salle-moussebourg) : une borne par jeu (HB_MINIJEU, role = le jeu) et
    devant, le pupitre de son concours (HB_CONCOURS, role = « jeu:<jeu> » ou l'identifiant du concours).
-   Huit jeux, à 1 joueur ou à 2 sur la même console (deux manettes, ou le clavier coupé en deux : J1 flèches + Entrée,
+   Chaque borne ouvre le menu de la salle (arcade.h) : on y choisit n'importe quel jeu ; celui de la borne est déjà choisi.
+   Cinq jeux de plus, leurs réglages et le menu : source/arcade.h et contenu/arcade3d.json. Ici, huit jeux, à 1 joueur ou à 2 sur la même console (deux manettes, ou le clavier coupé en deux : J1 flèches + Entrée,
    J2 ZQSD/WASD + F ; ou au doigt, chacun sa moitié d'écran) :
    baies (attrape-baies), bulles (tir aux bulles), memoire (les paires), course, rythme (la danse), peche (pêche éclair),
    cache (cache-cache), puzzle (le taquin).
@@ -15,33 +16,50 @@
    et le prix si l'on était sur le podium la semaine passée. */
 #pragma once
 
-#define MJ_MAX 8
-#define MJ_CONC 12
-typedef struct { char id[16], nom[40], aide[160]; int secondes, pieces; } MiniJeu;
+#define MJ_MAX 15
+#define MJ_CONC 32
+typedef struct { char id[16], nom[40], aide[160], genre[32]; int secondes, pieces, paliers[3], arcade; unsigned couleur; Image img; } MiniJeu;   /* arcade : le jeu d'arcade.h, ou -1 ; img : son affiche (textures/arcade-<id>.png) */
 typedef struct { char id[24], nom[48], jeu[16], du[8], au[8], prix[3][40]; } Concours;
-static MiniJeu MJ[MJ_MAX]; static int nmj = 0, mjCharge = 0;
+static MiniJeu MJ[MJ_MAX]; static int nmj = 0, mjCharge = -1;
+static cJSON *arJ(void); static int arcadeIdx(const char *id);      /* arcade.h */
 static Concours CO[MJ_CONC]; static int nco = 0;
 
+static void mjLire(MiniJeu *m, cJSON *it) {      /* minijeux.json, puis arcade3d.json (seulement ce qu'il dit) */
+    const char *t; if ((t = jstr(it, "nom", ""))[0]) snprintf(m->nom, sizeof m->nom, "%s", t); if ((t = jstr(it, "aide", ""))[0]) snprintf(m->aide, sizeof m->aide, "%s", t);
+    if ((t = jstr(it, "genre", ""))[0]) snprintf(m->genre, sizeof m->genre, "%s", t); if ((t = jstr(it, "couleur", ""))[0] == '#') m->couleur = (unsigned)strtoul(t + 1, NULL, 16);
+    m->secondes = (int)clampf((float)jnum(it, "secondes", m->secondes), 10, 600); m->pieces = (int)jnum(it, "pieces", m->pieces);
+    cJSON *l = cJSON_GetObjectItem(it, "paliers"); for (int k = 0; k < 3; k++) if (cJSON_IsNumber(cJSON_GetArrayItem(l, k))) m->paliers[k] = cJSON_GetArrayItem(l, k)->valueint;
+}
 static void minijeuxCharger(void) {
-    if (mjCharge) return;
-    mjCharge = 1; nmj = nco = 0;
-    cJSON *j = lireJSON("minijeux.json"); cJSON *it;
-    cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "jeux")) if (nmj < MJ_MAX) {
-        MiniJeu *m = &MJ[nmj]; snprintf(m->id, sizeof m->id, "%s", jstr(it, "id", "")); if (!m->id[0]) continue;
-        snprintf(m->nom, sizeof m->nom, "%s", jstr(it, "nom", m->id)); snprintf(m->aide, sizeof m->aide, "%s", jstr(it, "aide", ""));
-        m->secondes = (int)jnum(it, "secondes", 45); if (m->secondes < 10) m->secondes = 10; if (m->secondes > 300) m->secondes = 300;
-        m->pieces = (int)jnum(it, "pieces", 4); nmj++; }
+    if (mjCharge == contenuGen) return;      /* (relu quand le contenu a changé sur le NAS) */
+    mjCharge = contenuGen; for (int i = 0; i < nmj; i++) if (MJ[i].img.tex) glDeleteTextures(1, &MJ[i].img.tex);
+    memset(MJ, 0, sizeof MJ); nmj = nco = 0;
+    cJSON *j = lireJSON("minijeux.json"), *it, *ar = cJSON_GetObjectItem(arJ(), "jeux"), *lus[MJ_MAX]; int nl = 0;
+    cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "jeux")) if (nl < MJ_MAX && jstr(it, "id", "")[0]) lus[nl++] = it;
+    /* l'ordre du menu : celui d'arcade3d.json, puis ceux de minijeux.json qui n'y sont pas ; « cache » : pas dans la salle */
+    for (int tour = 0; tour < 2; tour++) { cJSON *l = tour ? cJSON_GetObjectItem(j, "jeux") : ar;
+        cJSON_ArrayForEach(it, l) if (nmj < MJ_MAX) {
+            const char *id = jstr(it, "id", ""); int deja = !id[0], base = -1; for (int i = 0; i < nmj; i++) deja |= !strcmp(MJ[i].id, id);
+            for (int i = 0; i < nl; i++) if (!strcmp(jstr(lus[i], "id", ""), id)) base = i;
+            if (tour) { cJSON *x; cJSON_ArrayForEach(x, ar) deja |= !strcmp(jstr(x, "id", ""), id); }
+            if (deja || (!tour && (cJSON_IsTrue(cJSON_GetObjectItem(it, "cache")) || (base < 0 && arcadeIdx(id) < 0)))) continue;
+            MiniJeu *m = &MJ[nmj++]; memset(m, 0, sizeof *m); snprintf(m->id, sizeof m->id, "%s", id); snprintf(m->nom, sizeof m->nom, "%s", id); m->secondes = 45; m->pieces = 4; m->couleur = 0xffb3cf; m->arcade = arcadeIdx(id);
+            if (base >= 0) mjLire(m, lus[base]); mjLire(m, it); } }
     cJSON_ArrayForEach(it, cJSON_GetObjectItem(j, "concours")) if (nco < MJ_CONC) {
         Concours *c = &CO[nco]; memset(c, 0, sizeof *c); snprintf(c->id, sizeof c->id, "%s", jstr(it, "id", "")); if (!c->id[0]) continue;
         snprintf(c->nom, sizeof c->nom, "%s", jstr(it, "nom", c->id)); snprintf(c->jeu, sizeof c->jeu, "%s", jstr(it, "jeu", "baies"));
         snprintf(c->du, sizeof c->du, "%s", jstr(it, "du", "")); snprintf(c->au, sizeof c->au, "%s", jstr(it, "au", ""));
         int k = 0; cJSON *p; cJSON_ArrayForEach(p, cJSON_GetObjectItem(it, "prix")) if (k < 3 && cJSON_IsString(p)) snprintf(c->prix[k++], 40, "%s", p->valuestring);
         nco++; }
+    /* le classement de la semaine des jeux d'arcade : « arcade-<jeu> », ses prix dans arcade3d.json (serveur3d.py, _concours_connus) */
+    cJSON_ArrayForEach(it, ar) if (nco < MJ_CONC && arcadeIdx(jstr(it, "id", "")) >= 0 && cJSON_GetArraySize(cJSON_GetObjectItem(it, "prix"))) {
+        Concours *c = &CO[nco++]; memset(c, 0, sizeof *c); snprintf(c->id, sizeof c->id, "arcade-%s", jstr(it, "id", "")); snprintf(c->jeu, sizeof c->jeu, "%s", jstr(it, "id", "")); snprintf(c->nom, sizeof c->nom, "Semaine %.38s", jstr(it, "nom", ""));
+        int k = 0; cJSON *p; cJSON_ArrayForEach(p, cJSON_GetObjectItem(it, "prix")) if (k < 3 && cJSON_IsString(p)) snprintf(c->prix[k++], 40, "%s", p->valuestring); }
     if (j) cJSON_Delete(j);
     if (!nmj) {                              /* sans fichier : les huit jeux, réglés par défaut */
         static const char *ID[8] = {"baies", "bulles", "memoire", "course", "rythme", "peche", "cache", "puzzle"},
                           *NOM[8] = {"Attrape-baies", "Tir aux bulles", "Mémoire des Animones", "Course des Animones", "Danse des Animones", "Pêche éclair", "Cache-cache", "Taquin des Animones"};
-        for (int k = 0; k < 8; k++) { snprintf(MJ[k].id, 16, "%s", ID[k]); snprintf(MJ[k].nom, 40, "%s", NOM[k]); MJ[k].aide[0] = 0; MJ[k].secondes = 45; MJ[k].pieces = 4; } nmj = 8; }
+        for (int k = 0; k < 8; k++) { snprintf(MJ[k].id, 16, "%s", ID[k]); snprintf(MJ[k].nom, 40, "%s", NOM[k]); MJ[k].secondes = 45; MJ[k].pieces = 4; MJ[k].arcade = -1; MJ[k].couleur = 0xffb3cf; } nmj = 8; }
 }
 static int mjIdx(const char *id) { minijeuxCharger(); for (int i = 0; i < nmj; i++) if (!strcmp(MJ[i].id, id)) return i; return -1; }
 /* le concours en cours pour ce jeu (dans ses dates, ou toute l'année s'il n'en a pas) */
@@ -164,13 +182,16 @@ static struct {
     /* pêche éclair */ float pqAttente[2], pqMord[2], pqPeur[2]; int pqTaille[2];
     /* cache-cache */ int cacheOu, cacheEsp, cacheCur[2]; float cacheBouge, cacheRep[2], cacheVu;
     /* taquin */ int tq[2][9], tqCur[2], tqCoups[2], tqFini[2]; float tqRep[2];
-    char msg[160]; int pieces, record, concours, envoye;
+    char msg[160]; int pieces, record, concours, envoye, medaille, tickets, vainqueur, foc; float finT;      /* vainqueur : 1 ou 2, si le score ne le dit pas (gelées) ; foc : 0 les jeux, 1 les boutons */
 } MG;
+static void arcadeDebut(int k); static void arcadeMaj(int k, float dt); static void arcadeDessiner(int k); static void arcadeMenuMaj(void); static void arcadeMenuDessiner(void); static void arcadeFinDessiner(void);   /* arcade.h */
+static int arcadeTickets(int medaille, int jeu);
+static int MJ_VU = -1;                   /* le dernier jeu joué : une borne sans jeu à elle le propose */
 static int minijeuActif(void) { return MG.etat != MJE_AUCUN; }
 static void minijeuBorne(Habitant *h) {
     minijeuxCharger();
-    int j = mjIdx(h->role); if (j < 0) j = 0;
-    memset(&MG, 0, sizeof MG); MG.jeu = j; MG.etat = MJE_MENU; MG.sel = 0;
+    int j = mjIdx(h->role); if (j < 0) j = MJ_VU >= 0 && MJ_VU < nmj ? MJ_VU : 0;
+    memset(&MG, 0, sizeof MG); MG.jeu = j; MG.etat = MJE_MENU; MG.sel = 0; sfx_menu();
 }
 static int mjEspAuHasard(int k) {           /* un Animone déjà vu (pour les cartes et les bulles) */
     int n = 0, l[64]; for (int i = 0; i < NESP && n < 64; i++) if (P.vus[i]) l[n++] = i;
@@ -179,11 +200,12 @@ static int mjEspAuHasard(int k) {           /* un Animone déjà vu (pour les ca
 }
 static float mjAlea(void) { return (float)rand() / (float)RAND_MAX; }
 static void mjDemarrer(int deux) {
-    int j = MG.jeu; memset(&MG, 0, sizeof MG); MG.jeu = j; MG.deux = deux; MG.etat = MJE_JEU;
+    int j = MG.jeu; MJ_VU = j; memset(&MG, 0, sizeof MG); MG.jeu = j; MG.deux = deux; MG.etat = MJE_JEU;
     MG.fin = (float)MJ[j].secondes; MG.panier[0] = deux ? VW * 0.25f : VW * 0.5f; MG.panier[1] = VW * 0.75f;
     MG.cx[0] = VW * 0.35f; MG.cx[1] = VW * 0.65f; MG.cy[0] = MG.cy[1] = VH * 0.5f;
     MG.esp[0] = P.n ? P.equipe[0].esp : mjEspAuHasard(0); MG.esp[1] = P.n > 1 ? P.equipe[1].esp : mjEspAuHasard(1);
     const char *id = MJ[j].id;
+    if (MJ[j].arcade >= 0) { arcadeDebut(MJ[j].arcade); return; }
     if (!strcmp(id, "memoire")) {       /* 8 paires, mélangées */
         int e[8]; for (int k = 0; k < 8; k++) { e[k] = mjEspAuHasard(k); for (int q = 0; q < k; q++) if (e[q] == e[k]) { e[k] = (e[k] + 1 + k) % (NESP ? NESP : 1); q = -1; } }
         for (int k = 0; k < 16; k++) MG.carte[k] = e[k / 2];
@@ -201,20 +223,24 @@ static void mjDemarrer(int deux) {
 }
 static cJSON *quartierAppel(const char *quoi, cJSON *corps);   /* village.h */
 static void mjTerminer(void) {
-    MG.etat = MJE_FIN; minijeuxCharger();
+    MG.etat = MJE_FIN; MG.finT = 0; MG.sel = 0;
     const char *id = MJ[MG.jeu].id; int best = MG.score[0] > MG.score[1] || !MG.deux ? MG.score[0] : MG.score[1];
     MG.pieces = best * MJ[MG.jeu].pieces; if (MG.pieces > 2000) MG.pieces = 2000;
     P.argent += MG.pieces;
     if (!MG.deux) missionEvent(MI_JOUER, id, 1);      /* les missions (succes.h) */
+    MG.medaille = 0; for (int k = 0; k < 3; k++) if (MJ[MG.jeu].paliers[k] > 0 && best >= MJ[MG.jeu].paliers[k]) MG.medaille = k + 1;
+    MG.tickets = MG.deux ? 0 : arcadeTickets(MG.medaille, MG.jeu);
     MG.record = best > mjRecord(id); if (MG.record) mjRecordPoser(id, best);
     /* le concours : seul, on envoie son score (le NAS garde le meilleur de la semaine) */
     MG.concours = concoursDe(id); MG.envoye = 0;
     if (MG.concours >= 0 && !MG.deux) { cJSON *c = cJSON_CreateObject(); cJSON_AddStringToObject(c, "concours", CO[MG.concours].id); cJSON_AddNumberToObject(c, "score", MG.score[0]);
         cJSON *r = quartierAppel("concours_score", c); MG.envoye = r && cJSON_GetObjectItem(r, "ok"); cJSON_Delete(r); }
     if (MG.deux) {
-        if (MG.score[0] == MG.score[1]) snprintf(MG.msg, sizeof MG.msg, "Égalité ! %d partout.", MG.score[0]);
+        if (MG.vainqueur) snprintf(MG.msg, sizeof MG.msg, "Joueur %d gagne ! (%d et %d points)", MG.vainqueur, MG.score[0], MG.score[1]);
+        else if (MG.score[0] == MG.score[1]) snprintf(MG.msg, sizeof MG.msg, "Égalité ! %d partout.", MG.score[0]);
         else snprintf(MG.msg, sizeof MG.msg, "Joueur %d gagne, %d à %d !", MG.score[0] > MG.score[1] ? 1 : 2, MG.score[0] > MG.score[1] ? MG.score[0] : MG.score[1], MG.score[0] > MG.score[1] ? MG.score[1] : MG.score[0]);
     } else snprintf(MG.msg, sizeof MG.msg, "Score : %d", MG.score[0]);
+    if (MG.record || MG.medaille) sfx_succes(); else sfx_item();
     sauvegarder();
 }
 
@@ -366,24 +392,22 @@ static int minijeuMaj(float dt) {
     if (!MG.etat) return 0;
     mjToile(); M.vitesse = 0; M.marche = 0;
     if (MG.etat == MJE_MENU) {
-        if (IN.haut || IN.bas || IN.gauche || IN.droite) MG.sel = (MG.sel + 1) % 2;
-        if (vTouche(VW / 2 - 330, 470, 300, 80)) { mjDemarrer(0); return 1; }
-        if (vTouche(VW / 2 + 30, 470, 300, 80)) { mjDemarrer(1); return 1; }
-        if (IN.a) { mjDemarrer(MG.sel); return 1; }
-        if (IN.b || vTouche(40, 24, 190, 64)) MG.etat = MJE_AUCUN;
-        return 1;
+        arcadeMenuMaj(); return 1;
     }
-    if (MG.etat == MJE_FIN) {
-        if (IN.a || IN.tap) MG.etat = MJE_MENU;
-        if (IN.b) MG.etat = MJE_AUCUN;
+    if (MG.etat == MJE_FIN) {                /* rejouer, ou un autre jeu (les appuis de la fin de partie ne comptent pas) */
+        MG.finT += dt; if (MG.finT < .7f) return 1;
+        if (IN.gauche || IN.droite) { MG.sel ^= 1; sfx_move(); }
+        if (vTouche(VW / 2 - 320, 520, 300, 76)) { mjDemarrer(MG.deux); return 1; }
+        if (IN.b || vTouche(VW / 2 + 20, 520, 300, 76) || (IN.a && MG.sel)) { int j = MG.jeu, d = MG.deux; memset(&MG, 0, sizeof MG); MG.jeu = j; MG.etat = MJE_MENU; MG.sel = d; IN.b = 0; sfx_back(); return 1; }
+        if (IN.a) mjDemarrer(MG.deux);
         return 1;
     }
     if (TACTILE && vTouche(MJ_QX, 78, 170, 52)) { IN.tap = 0; IN.b = 1; }       /* au doigt : « Quitter » */
     mjEntrees(MG.deux);
-    MG.t += dt;
+    dt = fminf(dt, .1f); MG.t += dt;
     if (IN.b) { mjTerminer(); return 1; }
     const char *id = MJ[MG.jeu].id;
-    if (!strcmp(id, "baies")) mjBaies(dt); else if (!strcmp(id, "bulles")) mjBulles(dt); else if (!strcmp(id, "memoire")) mjMemoire(dt);
+    if (MJ[MG.jeu].arcade >= 0) arcadeMaj(MJ[MG.jeu].arcade, dt); else if (!strcmp(id, "baies")) mjBaies(dt); else if (!strcmp(id, "bulles")) mjBulles(dt); else if (!strcmp(id, "memoire")) mjMemoire(dt);
     else if (!strcmp(id, "rythme")) mjRythme(dt); else if (!strcmp(id, "peche")) mjPeche(dt); else if (!strcmp(id, "cache")) mjCache(dt); else if (!strcmp(id, "puzzle")) mjPuzzle(dt);
     else mjCourse(dt);
     if (MG.etat == MJE_JEU && MG.t >= MG.fin) mjTerminer();
@@ -400,7 +424,8 @@ static void mjFond(void) {
 }
 static void mjDessinJeu(const char *id) {
     char b[80];
-    if (!strcmp(id, "baies")) {
+    if (MJ[MG.jeu].arcade >= 0) arcadeDessiner(MJ[MG.jeu].arcade);
+    else if (!strcmp(id, "baies")) {
         if (MG.deux) vRect(VW / 2 - 2, 100, 4, VH - 100, C4(0x785a8c, .4f));
         for (int k = 0; k < 40; k++) if (MG.chute[k].on) { float x = MG.chute[k].x, y = MG.chute[k].y;
             switch (MG.chute[k].sorte) {
@@ -471,35 +496,14 @@ static void minijeuDessiner2D(void) {
     if (!MG.etat) return;
     minijeuxCharger(); mjToile(); fin2D(); mjFond();
     MiniJeu *m = &MJ[MG.jeu]; char b[200];
-    if (MG.etat == MJE_MENU) {
-        vBouton("Retour", 40, 24, 190, 64, 0, 0xd9d3c5);
-        vPastille(m->nom, VW / 2, 60, 34, 0xf3d49a);
-        vRectR(VW / 2 - 400, 120, 800, 320, 30, C4(0xb98448, 1)); vRectR(VW / 2 - 396, 124, 792, 312, 27, C4(0xfffaf0, 1));
-        vAnimone(MG.esp[0] >= 0 && P.n ? P.equipe[0].esp : 0, VW / 2, 260, 120, 1);
-        texteBloc(m->aide[0] ? m->aide : "Fais le meilleur score !", vx(VW / 2 - 360), vy(270), 720 * MJK, 22 * MJK, C4(0x2b2236, 1));
-        snprintf(b, sizeof b, "Ton record : %d", mjRecord(m->id)); vTexte(b, VW / 2, 350, 22, 0x8a5a2b);
-        int c = concoursDe(m->id);
-        if (c >= 0) { snprintf(b, sizeof b, "Concours en cours : %s (joue seul pour y participer)", CO[c].nom); vPastille(b, VW / 2, 400, 19, 0xffe28a); }
-        vBouton("1 joueur", VW / 2 - 330, 470, 300, 80, MG.sel == 0 && !TACTILE, 0xb8ecd0);
-        vBouton("2 joueurs", VW / 2 + 30, 470, 300, 80, MG.sel == 1 && !TACTILE, 0xffd9a8);
-        vTexte("À deux : deux manettes, ou J1 flèches + Entrée et J2 ZQSD + F, ou chacun sa moitié d'écran.", VW / 2, 600, 18, 0x8a5a2b);
-        return;
-    }
+    if (MG.etat == MJE_MENU) { arcadeMenuDessiner(); return; }
     mjDessinJeu(m->id);
     /* le haut : le score, le temps qui reste */
     if (MG.deux) { snprintf(b, sizeof b, "J1 : %d", MG.score[0]); vPastille(b, 140, 50, 26, 0xffb3cf); snprintf(b, sizeof b, "J2 : %d", MG.score[1]); vPastille(b, VW - 140, 50, 26, 0x7fc8ff); }
     else { snprintf(b, sizeof b, "Score : %d", MG.score[0]); vPastille(b, 160, 50, 26, 0xffb3cf); }
     if (MG.fin < 900 && MG.etat == MJE_JEU) { snprintf(b, sizeof b, "%d s", (int)ceilf(fmaxf(0, MG.fin - MG.t))); vPastille(b, VW / 2, 50, 26, 0xfff6e6); }
     if (TACTILE && MG.etat == MJE_JEU) vBouton("Quitter", MJ_QX, 78, 170, 52, 0, 0xd9d3c5);
-    if (MG.etat == MJE_FIN) {
-        vRect(0, 0, VW, VH, C4(0x2b2236, .45f));
-        vRectR(VW / 2 - 360, 190, 720, 320, 30, C4(0xb98448, 1)); vRectR(VW / 2 - 356, 194, 712, 312, 27, C4(0xfffaf0, 1));
-        vTexte("Fini !", VW / 2, 240, 40, 0x2b2236); vTexte(MG.msg, VW / 2, 300, 30, 0x2b2236);
-        snprintf(b, sizeof b, "+%d pièces", MG.pieces); vPastille(b, VW / 2, 360, 24, 0xffe28a);
-        if (MG.record) vTexte("Nouveau record !", VW / 2, 410, 26, 0xe8642c);
-        if (MG.concours >= 0 && !MG.deux) vTexte(MG.envoye ? "Ton score part au concours de la semaine !" : "(Le concours se joue quand le NAS répond.)", VW / 2, 450, 20, 0x8a5a2b);
-        vTexte(TACTILE ? "Touche l'écran pour continuer" : "A : rejouer   -   B : quitter", VW / 2, 488, 20, 0x8a5a2b);
-    }
+    if (MG.etat == MJE_FIN) arcadeFinDessiner();
 }
 
 /* ---------------------------------------------------------------- les concours : le pupitre */
