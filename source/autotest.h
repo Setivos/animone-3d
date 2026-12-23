@@ -493,13 +493,14 @@ static int autotestEnLigne(float dt) {
     case 47: if (AT.t > .4f) { capture("99b-photo-village"); atlSuite(); } break;
     case 48: AL.ouvert = 0; ALV.vue = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break;
     /* l'événement en ligne du 13 décembre (evenements3d.h) : ce que je trouve compte pour tous, Lina partage et cache une surprise, un panier pour elle */
-    case 49: M.nlignes = 0; if (!ATL.k) { ATL.k = 1; EV.force = 1; mondeEntrer("bourg-trefle", 13.5f, 5.5f); evtChoisir(); evtPlacerCarte(); verifier(evtOn() && !strcmp(EV.cle, "noel:2026") && EV.np > 0, "en ligne : la tournée des paquets"); sacAjouter("petit-paquet", 20); AT.t = 0; }
+    case 49: M.nlignes = 0;      /* on attend en temps du jeu : une machine lente fait peu d'images par seconde */
+        if (!ATL.k) { ATL.k = 1; EV.force = 1; mondeEntrer("bourg-trefle", 13.5f, 5.5f); evtChoisir(); evtPlacerCarte(); verifier(evtOn() && !strcmp(EV.cle, "noel:2026") && EV.np > 0, "en ligne : la tournée des paquets"); sacAjouter("petit-paquet", 20); AT.t = 0; }
         else if (ATL.k == 1) { if (AT.t < 4) break; ATL.k = 2;      /* le NAS sait que je suis sur la carte de Lina */
             if (EV.np) { evtEssaiPres(0); EV.p[0].or = 0; evtInteragir(); } }
-        else if (EV.commun >= 3 && P.evt.part > 0) { verifier(P.evt.n == 1 && EV.commun == 3, "ma trouvaille et celles de Lina s'ajoutent"); atlSuite(); } else if (atlAttendu(20000)) { verifier(0, "le NAS compte les trouvailles, Lina partage les siennes"); atlSuite(); } break;
+        else if (EV.commun >= 3 && P.evt.part > 0) { verifier(P.evt.n == 1 && EV.commun == 3, "ma trouvaille et celles de Lina s'ajoutent"); atlSuite(); } else if (AT.t > 40) { SDL_Log("[test] à tous %d, moi %d, reçu %d", EV.commun, P.evt.n, P.evt.part); verifier(0, "le NAS compte les trouvailles, Lina partage les siennes"); atlSuite(); } break;
     case 50: M.nlignes = 0; if (!ATL.k && EV.nc) { ATL.k = 1; ATL.k2 = P.evt.n; verifier(!strcmp(EV.c[0].nom, "Lina"), "Lina a caché une surprise ici"); mondeEntrer("bourg-trefle", EV.c[0].x + .5f, EV.c[0].z + 1.5f); M.angle = PI; M.camAngle = 0; AT.t = 0; } else if (ATL.k == 1 && AT.t > 1) { ATL.k = 2; capture("88-evenement-surprise"); }
         else if (ATL.k == 2) { M.x = EV.nc ? EV.c[0].x + .5f : M.x; M.z = EV.nc ? EV.c[0].z + 1.2f : M.z; int i = evtDevant(); verifier(i >= 100, "la surprise de Lina, devant moi"); if (i >= 100) evtSurprise(i - 100); verifier(P.evt.n > ATL.k2, "je la prends : des paquets pour moi"); M.nlignes = 0; atlSuite(); }
-        else if (atlAttendu(20000)) { verifier(0, "la surprise de Lina arrive"); atlSuite(); } break;
+        else if (AT.t > 40) { verifier(0, "la surprise de Lina arrive"); atlSuite(); } break;
     case 51: M.nlignes = 0; if (!ATL.k) { ATL.k = 1; menuOuvrir(); evtPageOuvrir(); EV.onglet = EO_AMIS; evtAmisLire(); int l = -1; for (int i = 0; i < EV.nami; i++) if (!strcmp(EV.ami[i].nom, "Lina")) l = i; ATL.k2 = sacCompte("petit-paquet"); verifier(EV.nami == 2 && l >= 0, "la page : mes amis"); if (l >= 0) { MN.sel = l + 1; evtOffrir(l); verifier(EV.ami[l].fait && sacCompte("petit-paquet") == ATL.k2 - 3, "un panier surprise pour Lina"); } AT.t = 0; }
         else if (AT.t > .5f) { capture("89-evenement-amis"); atlSuite(); } break;
     case 52: if (!ATL.k) { ATL.k = 1; EV.onglet = EO_VILLAGE; MN.sel = 0; MN.msgT = 0; AT.t = 0; } else if (AT.t > .4f) { capture("89b-evenement-village"); atlSuite(); } break;

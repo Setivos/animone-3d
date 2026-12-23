@@ -252,7 +252,7 @@ static void jeux3dPlacer(void) {           /* appelé par carteCharger (boutique
 /* ---------------------------------------------------------------- chaque image */
 static int evtFoule(void);            /* evenements3d.h */
 static int jeux3dMaj(float dt) {
-    PERSO_PRES = jeux3dEnJeu() ? (JX.jeu == JC_COURSE ? 2 : JX.etat == JX_FIN || JX.jeu == JC_CACHE ? 3.4f : 5.5f) : !strcmp(C.id, "place-des-jeux") ? 5.5f : evtFoule() ? 4.5f : PERSO_LOIN;
+    PERSO_PRES = jeux3dEnJeu() ? (JX.jeu == JC_COURSE ? 2 : JX.etat == JX_FIN || JX.jeu == JC_CACHE ? 3.4f : 5.5f) : !strcmp(C.id, "place-des-jeux") ? 5.5f : evtFoule() ? 3.8f : PERSO_LOIN;
     { int du = jeux3dEnJeu() || !strcmp(C.id, "place-des-jeux") || evtFoule(); TOUF_BUDGET = evtFoule() ? 122000 : du ? 132000 : 142000; MIR_BUDGET = du ? 112000 : 132000; }       /* il y a du monde qui bouge : moins de touffes d'herbe et de reflets */
     if (!JX.etat) return 0;
     mjToile(); JX.t += dt; if (JX.msgT > 0) JX.msgT -= dt;
