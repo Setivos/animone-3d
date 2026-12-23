@@ -8,7 +8,7 @@ static void trStick(float dx, float dz) {
 static void autotestTransports(void) {
     static Partie garde; static int budgetA, budgetT; static float v0; 
     #define TRT_SUITE(...) do { __VA_ARGS__; ATH.phase++; AT.t = 0; return; } while (0)
-    #define TRT_BUDGET() do { if (STATS_IMAGE.appels > budgetA) budgetA = STATS_IMAGE.appels; if (STATS_IMAGE.triangles > budgetT) { budgetT = STATS_IMAGE.triangles; if (budgetT > 140000) SDL_Log("[test] transports : phase %d (%s), %d triangles", ATH.phase, C.id, budgetT); } } while (0)
+    #define TRT_BUDGET() do { if (STATS_IMAGE.appels > budgetA) budgetA = STATS_IMAGE.appels; if (STATS_IMAGE.triangles > budgetT) { budgetT = STATS_IMAGE.triangles; if (budgetT > 140000) SDL_Log("[test] transports : phase %d (%s), %d triangles (reflet %d, promeneurs %d, sauvages %d, zoom %.1f, angle %.1f, en %.1f, %.1f)", ATH.phase, C.id, budgetT, MIROIR.tri, C.nprom, SVG.force, CAMERA.voulu, M.camAngle, M.x, M.z); } } while (0)
     if (ATH.phase > 1 && AT.t > .3f) TRT_BUDGET();      /* (pas l'image où la caméra vient de sauter : les touffes et les reflets se règlent sur l'image d'avant) */
     switch (ATH.phase) {
     case 0: {
@@ -21,7 +21,7 @@ static void autotestTransports(void) {
             if (!libre || !larg) { ok = 0; SDL_Log("[test] gare fermée : %s (x %d)", id, TR.qx); } }
         verifier(ok && ng >= 12, "chaque gare a son quai, libre et relié au village");
         P.n = 1; P.equipe[0].pv = P.equipe[0].pvmax; P.equipe[P.n++] = nouveauMon(espIdx("pyrenard"), 30); P.equipe[P.n++] = nouveauMon(espIdx("sylvaroi"), 30); P.argent = 5000; P.monture[0] = P.selle[0] = 0; P.barque.carte[0] = 0; P.barque.dedans = 0; memset(P.equipe[1].tenu, 0, sizeof P.equipe[1].tenu);
-        C.id[0] = 0; mondeEntrer("grand-lac", 8.5f, 6.5f); M.angle = PI / 2; M.camAngle = -PI / 2 + .9f; montureOuvrir(); verifier(MN.page == PG_TRANSPORT && transportsLignes() == 2 + TRD.nselle, "la page des montures : deux Animones et les selles"); MN.sel = 2 + 3;
+        C.id[0] = 0; mondeEntrer("grand-lac", 8.5f, 6.5f); M.angle = PI / 2; M.camAngle = -PI / 2 + .9f; CAMERA.voulu = 5; montureOuvrir(); verifier(MN.page == PG_TRANSPORT && transportsLignes() == 2 + TRD.nselle, "la page des montures : deux Animones et les selles"); MN.sel = 2 + 3;
         TRT_SUITE(); }
     case 1: if (AT.t < .5f) return; capture("108a-montures"); TRT_SUITE();
     case 2: if (AT.t < .1f) return; IN.a = 1; TRT_SUITE();
@@ -66,7 +66,7 @@ static void autotestTransports(void) {
     case 37: if (AT.t < .1f) return; C.id[0] = 0; mondeEntrer("port-rouille", 18.5f, 1.5f); TR.t = 0; M.camAngle = .3f; M.banniere = 0; CAMERA.voulu = 8; TRT_SUITE();
     case 38: if (TR.etat != TE_QUAI && AT.t < 9) return; capture("108q-port-rouille"); verifier(TR.etat == TE_QUAI && !TR.moi, "le train passe tout seul, de temps en temps"); TRT_SUITE();
     case 39: if (AT.t < .1f) return; SDL_Log("[test] transports : au plus %d appels, %d triangles", budgetA, budgetT); verifier(budgetA <= 300 && budgetT <= 150000, "budget d'une image avec les transports"); 
-        P = garde; sauvegarder(); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.voulu = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 10.5f, 8.5f); suivante(); return;
+        P = garde; sauvegarder(); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.voulu = CAM_CRANS[CAMERA.cran]; C.id[0] = 0; mondeEntrer("bourg-trefle", 10.5f, 8.5f); suivante(); return;
     }
     #undef TRT_SUITE
     #undef TRT_BUDGET
