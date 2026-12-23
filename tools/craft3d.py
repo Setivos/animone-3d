@@ -106,7 +106,7 @@ RECETTES = [
                      ('armoire', 'planche:6, bois-dur:1, %s:2', 5), ('lampe', 'planche:1, lingot-cuivre:1, %s:2', 4), ('tapis', 'tissu-coton:2, %s:2', 4))] + [
     e('etabli-cloture', 'bois:3', 'meuble-cloture:4'), e('etabli-cloture-blanche', 'planche:2, coton:1', 'meuble-cloture-blanche:4', 2),
     e('etabli-muret', 'pierre:4', 'meuble-muret:3'), e('etabli-chemin-pierre', 'pierre:2', 'meuble-chemin-pierre:4'), e('etabli-chemin-bois', 'bois:2', 'meuble-chemin-bois:4'),
-    e('etabli-chemin-gravier', 'pierre:1, sable-dore:1', 'meuble-chemin-gravier:6'), e('etabli-haie', 'bois:1, fleur-des-champs:2', 'meuble-haie:3'),
+    e('etabli-chemin-gravier', 'pierre:1, sable-dore:1', 'meuble-chemin-gravier:6'), e('etabli-haie', 'bois:1, fleur-des-champs:2', 'meuble-haie-taillee:3'),
     e('etabli-massif-fleuri', 'fleur-des-champs:3, tulipe-rose:2', 'meuble-massif-fleuri', 2), e('etabli-banc-jardin', 'planche:3, lingot-fer:1', 'meuble-banc-jardin', 3),
     e('etabli-lampion', 'fil-soie:1, bois:1, braise-vive:1', 'meuble-lampion:2', 3), e('etabli-parasol', 'planche:2, tissu-coton:2', 'meuble-parasol', 4),
     e('etabli-mare', 'pierre:8, argile:4', 'meuble-mare', 4, 1), e('etabli-fontaine', 'pierre:10, brique:4, lingot-cuivre:2', 'meuble-fontaine', 5, 1),
