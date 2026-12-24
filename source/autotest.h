@@ -307,7 +307,10 @@ static int atlDuelClasse(int zoe) {
     case 2:      /* en temps du jeu, pas en vrai temps : sur une machine lente, Zoé met longtemps à voir que Sam l'a trouvée (elle demande toutes les 2 s du jeu) */
         if (!zoe && gTime - tj > 5) { capture("87-duel-classe-direct"); dAbandon(0); ph = 3; } if (zoe) ph = 3; break;
     case 3: if (DU.mode != DM_FIN) break; verifier(DU.gagnant == !zoe && CL.attG < 0, zoe ? "Sam abandonne : Zoé gagne" : "Sam abandonne : perdu"); SDL_Log("[test] %s", DU.gainTxt);
-        if (zoe) dQuitterEnLigne(0); DU.special = 0; dQuitterEnLigne(0); classeOuvrir(0); verifier(zoe ? CL.points > 900 && CL.v == 1 : CL.points < 900 && CL.d == 1, "le classement a bougé"); if (zoe) verifier(CL.nl == 2 && !strcmp(CL.l[0].nom, "Zoe"), "Zoé est devant Sam"); ph = zoe ? 4 : 5; break;
+        if (zoe) dQuitterEnLigne(0); DU.special = 0; dQuitterEnLigne(0); classeOuvrir(0); verifier(zoe ? CL.points > 900 && CL.v == 1 : CL.points < 900 && CL.d == 1, "le classement a bougé"); ph = zoe ? 6 : 5; t0 = SDL_GetTicks(); tj = gTime; break;
+    case 6:      /* Sam n'est au classement qu'une fois son résultat envoyé par sa console : sur une machine lente, Zoé le demande avant ; elle redemande chaque seconde du jeu */
+        if (CL.nl < 2 && SDL_GetTicks() - t0 < 60000) { if (gTime - tj > 1) { tj = gTime; classeOuvrir(0); } break; }
+        verifier(CL.nl == 2 && !strcmp(CL.l[0].nom, "Zoe"), "Zoé est devant Sam"); t0 = SDL_GetTicks(); ph = 4; break;
     case 4: bourseOuvrir(); c = BO.n ? BO.a[0].donne : -1; verifier(BO.n == 1 && boPrete(&BO.a[0]), "Zoé voit l'annonce de Sam et peut la faire"); if (c >= 0) { int q = cdPossede(CD[c].id); boChoisi = 0; boEchanger(0); verifier(cdPossede(CD[c].id) == q + 1 && cdVariantes(CD[c].id) && cdBrillantes(CD[c].id) && !BO.n, "l'échange est fait : la carte arrive brillante, avec sa variante"); } ph = 90; break;
     case 5: DU.mode = DM_HUB; sub = SUB_NONE; DLG.on = 0; if (M.nlignes) { int ok = 0; for (int k = 0; k < M.nlignes; k++) ok |= strstr(M.lignes[k], "Tu reçois la carte") != NULL; verifier(ok, "Sam reçoit la carte de Zoé par courrier"); M.nlignes = 0; ph = 90; } break;
     default: if (DU.enLigne) dQuitterEnLigne(1); DU.special = DU.specialVoulu = 0; sub = SUB_NONE; DLG.on = 0; M.nlignes = 0; return 1;
