@@ -108,5 +108,5 @@ static void autotestArcade(void) {
         verifier(MG.etat == MJE_JEU, "à deux : la partie tourne"); ATH.phase = 11; AT.t = 0; return; }
     if (ATH.phase == 11) { snprintf(n, sizeof n, "105%c-deux-%s", 'j' + ATH.i, AR_ID[ATH.i]); capture(n); ATH.phase = 14; return; }
     if (ATH.phase == 14) { if (MG.etat == MJE_JEU) mjTerminer(); verifier(MG.etat == MJE_FIN && !MG.tickets, "à deux : une fin, pas de tickets"); ATH.i++; ATH.phase = 10; return; }
-    if (ATH.phase == 13) { memset(&MG, 0, sizeof MG); memset(&MJT, 0, sizeof MJT); P = garde; heureForcee = -1; CAMERA.cran = 1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+    if (ATH.phase == 13) { memset(&MG, 0, sizeof MG); memset(&MJT, 0, sizeof MJT); P = garde; heureForcee = -1; CAMERA.cran = 1; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
 }

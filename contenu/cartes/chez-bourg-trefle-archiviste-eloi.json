@@ -118,8 +118,8 @@
    "x": 3,
    "y": 5,
    "carte": "bourg-trefle",
-   "vx": 25,
-   "vy": 15,
+   "vx": 40,
+   "vy": 25,
    "porte": "y+"
   }
  ],

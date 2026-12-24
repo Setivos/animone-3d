@@ -61,7 +61,7 @@ static int jeux3dTactile(void) {
 /* 1 : fini */
 static int jeux3dEssai(void) {
     static const struct { const char *carte; float x, z, angle, cam, dist; const char *nom; } V[] = {
-        {"bourg-trefle", 9.5f, 17.5f, 0, 0, 7, "104a-arche-entree"}, {"place-des-jeux", 23, 29, PI, 0, 12, "104b-place-des-jeux"}, {"place-des-jeux", 23, 16, PI, 0, 9, "104c-scene"},
+        {"bourg-trefle", 11.5f, 28.5f, 0, 0, 7, "104a-arche-entree"}, {"place-des-jeux", 23, 29, PI, 0, 12, "104b-place-des-jeux"}, {"place-des-jeux", 23, 16, PI, 0, 9, "104c-scene"},
         {"place-des-jeux", 33, 17.6f, PI, .2f, 8, "104d-cuisine"}, {"place-des-jeux", 18.6f, 18.5f, -PI / 2, -.4f, 9, "104e-mare"}, {"place-des-jeux", 30.5f, 27, PI, .1f, 8, "104f-echoppe"}};
     const char *seul = getenv("ANIMONE3D_JEUX"), *niv = getenv("ANIMONE3D_JEUX_NIVEAU"); int entier = getenv("ANIMONE3D_JEUX_ENTIER") != NULL; char b[80]; int nv = (int)(sizeof V / sizeof *V);
     M.banniere = M.infoT = 0; jtMesure("");
@@ -99,5 +99,5 @@ static int jeux3dEssai(void) {
         if (lt) { efAcheter(lt); verifier(efPris(lt), "une tenue échangée contre des tickets"); } JT.phase = 10; AT.t = 0; return 0; }
     case 10: if (AT.t < .3f) return 0; JX.etat = JX_RIEN; JT.phase = 11; return 0;
     }
-    JXT.force = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); memset(&JT, 0, sizeof JT); return 1;
+    JXT.force = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); memset(&JT, 0, sizeof JT); return 1;
 }

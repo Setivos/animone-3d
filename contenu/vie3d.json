@@ -463,9 +463,10 @@
  "villages": {
   "bourg-trefle": {
    "place": [
-    27,
-    9
-   ]
+    42,
+    19
+   ],
+   "plan": 2
   },
   "port-bleu": {
    "place": [

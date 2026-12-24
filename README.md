@@ -406,7 +406,7 @@ Une collection à remplir selon **le mois, l'heure et la météo** : 36 poissons
 - **Pêcher** : A au bord de n'importe quelle eau, comme avant ; l'ombre du poisson approche du bouchon. On sort soit un poisson de saison (rivière, lac ou mer), soit un Animone.
 - **Attraper des insectes** : ils vivent sur les fleurs, par terre, sur les arbres et au-dessus de l'eau. Le conservateur du musée offre le **filet** la première fois ; A pour
   donner un coup de filet. Courir les fait fuir (un « ! » prévient). Trois meilleurs filets se fabriquent à l'établi.
-- **Le musée** est à Bourg-Trèfle, entre le laboratoire et la maison de Mamie Rose : un hall, un aquarium et une serre, où les espèces offertes nagent et volent pour de vrai.
+- **Le musée** est à Bourg-Trèfle, sur la grande rue du nord, entre le laboratoire et l'allée du milieu (un panneau l'indique) : un hall, un aquarium et une serre, où les espèces offertes nagent et volent pour de vrai.
   Célestin donne des pièces à chaque nouvelle espèce, un cadeau à 5, 15, 30, 50 et 72 espèces, et reprend les doubles.
 - **Carnet nature** (menu → Collection) : ce qu'on a attrapé, le record, ce qui est au musée, et des indices pour le reste ; Y montre seulement ce qui se trouve en ce moment.
 
@@ -497,6 +497,10 @@ Comme Animone 2D :
   plus d'XP et de pièces, un cadeau une fois par an, un bandeau coloré sous le nom de la carte.
 - **Calendrier des événements** (`contenu/calendrier.json`) : jours à XP, pièces ou brillants multipliés, remise dans les
   boutiques, raid en plus ; un petit mot le jour même.
+- **Le grand Bourg-Trèfle** (`tools/bourg3d.py`) : 50 x 38 cases. Au nord, la grande rue (gare, laboratoire, musée, maison de Mamie Rose, Club des Cartes) et, à l'est,
+  le jardin des peintres avec le tableau géant ; au milieu, l'étang et sa promenade, puis le quartier des habitants ; au sud, la place ronde du raid, et à l'ouest la place de
+  l'arche des Jeux. Le village en fête (Ligue gagnée) a le même plan. Une carte déjà changée sur le NAS prend le nouveau plan et garde ce qui y avait été ajouté
+  (`serveur/atelier3d/plans.py`). Étape 115 du scénario.
 - **Raid du week-end** (`contenu/raid.json`, `source/raid.h`) : un Animone géant au portail de Bourg-Trèfle, PV partagés par
   tous les joueurs sur le NAS (`/api/jeu/raid*`, `donnees/raid.json`) ; récompense pour tous quand il est vaincu.
 - **Tour des défis** (`source/tour.h`) : étages fabriqués par le jeu à chaque montée (grotte, forêt, cristaux), un coffre par

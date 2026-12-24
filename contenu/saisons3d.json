@@ -64,26 +64,26 @@
    "decors": [
     {
      "carte": "bourg-trefle",
-     "x": 12,
-     "y": 8,
+     "x": 22,
+     "y": 20,
      "type": "horloge-de-fete"
     },
     {
      "carte": "bourg-trefle",
-     "x": 16,
-     "y": 12,
+     "x": 30,
+     "y": 21,
      "type": "fusees-de-fete"
     },
     {
      "carte": "bourg-trefle",
-     "x": 7,
-     "y": 15,
+     "x": 14,
+     "y": 23,
      "type": "ballons-de-fete"
     },
     {
      "carte": "bourg-trefle",
-     "x": 12,
-     "y": 4,
+     "x": 27,
+     "y": 9,
      "type": "ballons-de-fete"
     }
    ]
@@ -128,32 +128,32 @@
    "decors": [
     {
      "carte": "bourg-trefle",
-     "x": 17,
+     "x": 22,
      "y": 8,
      "type": "chaudron-de-bonbons"
     },
     {
      "carte": "bourg-trefle",
-     "x": 3,
-     "y": 12,
+     "x": 4,
+     "y": 16,
      "type": "fantome-doux"
     },
     {
      "carte": "bourg-trefle",
-     "x": 8,
-     "y": 12,
+     "x": 20,
+     "y": 21,
      "type": "tas-de-citrouilles"
     },
     {
      "carte": "bourg-trefle",
-     "x": 6,
-     "y": 8,
+     "x": 20,
+     "y": 14,
      "type": "fantome-doux"
     },
     {
      "carte": "bourg-trefle",
-     "x": 16,
-     "y": 15,
+     "x": 30,
+     "y": 22,
      "type": "tas-de-citrouilles"
     }
    ]
@@ -205,38 +205,38 @@
    "decors": [
     {
      "carte": "bourg-trefle",
-     "x": 17,
+     "x": 22,
      "y": 8,
      "type": "lapin-de-paques"
     },
     {
      "carte": "bourg-trefle",
-     "x": 16,
-     "y": 12,
+     "x": 30,
+     "y": 21,
      "type": "panier-de-paques"
     },
     {
      "carte": "bourg-trefle",
-     "x": 12,
-     "y": 4,
+     "x": 27,
+     "y": 9,
      "type": "oeufs-de-paques"
     },
     {
      "carte": "bourg-trefle",
-     "x": 3,
-     "y": 12,
+     "x": 4,
+     "y": 16,
      "type": "oeufs-de-paques"
     },
     {
      "carte": "bourg-trefle",
-     "x": 8,
-     "y": 12,
+     "x": 20,
+     "y": 21,
      "type": "panier-de-paques"
     },
     {
      "carte": "bourg-trefle",
-     "x": 6,
-     "y": 8,
+     "x": 20,
+     "y": 14,
      "type": "oeufs-de-paques"
     }
    ]
@@ -272,38 +272,38 @@
    "decors": [
     {
      "carte": "bourg-trefle",
-     "x": 12,
-     "y": 4,
+     "x": 27,
+     "y": 9,
      "type": "citrouille-lanterne"
     },
     {
      "carte": "bourg-trefle",
-     "x": 16,
-     "y": 4,
+     "x": 36,
+     "y": 9,
      "type": "citrouille-lanterne"
     },
     {
      "carte": "bourg-trefle",
-     "x": 7,
-     "y": 4,
+     "x": 11,
+     "y": 9,
      "type": "citrouille-lanterne"
     },
     {
      "carte": "bourg-trefle",
-     "x": 16,
-     "y": 12,
+     "x": 30,
+     "y": 21,
      "type": "citrouille-lanterne"
     },
     {
      "carte": "bourg-trefle",
-     "x": 7,
-     "y": 15,
+     "x": 14,
+     "y": 23,
      "type": "citrouille"
     },
     {
      "carte": "bourg-trefle",
-     "x": 18,
-     "y": 8,
+     "x": 48,
+     "y": 9,
      "type": "tas-de-feuilles"
     }
    ]
@@ -340,26 +340,26 @@
    "decors": [
     {
      "carte": "bourg-trefle",
-     "x": 17,
+     "x": 22,
      "y": 8,
      "type": "sapin-de-noel"
     },
     {
      "carte": "bourg-trefle",
-     "x": 7,
-     "y": 4,
+     "x": 11,
+     "y": 9,
      "type": "bonhomme-de-neige"
     },
     {
      "carte": "bourg-trefle",
-     "x": 18,
-     "y": 9,
+     "x": 23,
+     "y": 10,
      "type": "cadeaux"
     },
     {
      "carte": "bourg-trefle",
-     "x": 3,
-     "y": 12,
+     "x": 4,
+     "y": 16,
      "type": "bonhomme-de-neige"
     }
    ]

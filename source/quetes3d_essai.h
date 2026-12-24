@@ -71,7 +71,7 @@ static int qtQuete(int q) {
 }
 static void qtMesure(const char *c) { if (STATS_IMAGE.triangles > QT.max) { QT.max = STATS_IMAGE.triangles; snprintf(QT.pire, sizeof QT.pire, "%s", c); } if (STATS_IMAGE.appels > QT.maxA) QT.maxA = STATS_IMAGE.appels; }
 static const struct { const char *carte; float x, z, cam, dist; int heure; const char *drap, *nom; } QT_VUES[] = {
-    {"bourg-trefle", 15.4f, 9.2f, -.35f, 6.5f, 11, "", "a-chevalet"}, {"sentier-des-pinceaux", 14, 17.5f, .2f, 9, 11, "", "b-sentier-pale"}, {"bourg-pastel", 17, 19, .15f, 11, 11, "", "c-bourg-pale"},
+    {"bourg-trefle", 43.4f, 7.2f, -.35f, 6.5f, 11, "", "a-chevalet"}, {"sentier-des-pinceaux", 14, 17.5f, .2f, 9, 11, "", "b-sentier-pale"}, {"bourg-pastel", 17, 19, .15f, 11, 11, "", "c-bourg-pale"},
     {"bourg-pastel", 17, 19, .15f, 11, 11, "pigment-jaune", "d-bourg-jaune"}, {"bourg-pastel", 17, 19, .15f, 11, 11, "pigment-bleu", "e-bourg-bleu"}, {"bourg-pastel", 17, 19, .15f, 11, 11, "pigment-rouge", "f-bourg-couleurs"}, {"bourg-pastel", 9, 9.5f, -.2f, 9, 19, "", "g-bourg-soir"},
     {"champs-arc-en-ciel", 13.5f, 15, .25f, 11, 11, "", "h-champs"}, {"lac-des-reflets", 15.5f, 9.5f, .5f, 10, 11, "", "i-lac"}, {"grotte-des-pigments", 12, 15.5f, .1f, 8, 11, "", "j-grotte"}, {"foret-d-encre", 14.5f, 8, .1f, 9, 11, "", "k-foret"}, {"tour-du-croquis", 6.5f, 7, 0, 8, 11, "", "l-tour"},
     {"arene-bourg-pastel", 4.5f, 6, 0, 8, 11, "", "m-arene"}, {"galerie-pastel", 4.5f, 4.5f, 0, 7, 11, "", "n-galerie"}, {"boutique-pastel", 4.5f, 3.5f, 0, 6, 11, "", "o-boutique"}, {"nid-pastel", 3.5f, 3.5f, 0, 6, 11, "", "p-nid"}, {"maison-de-la-mairesse", 3.5f, 3.5f, 0, 6, 11, "", "q-mairesse"}};
@@ -90,7 +90,7 @@ static int quetes3dEssai(void) {
         if (QT.i < NQU) { qtQuete(QT.i++); break; }
         if (!getenv("ANIMONE3D_QUETES_VUES") && !q) verifier(QT_COMBATS >= 4, "les combats des quêtes se lancent"); QT.i = 0; if (q) { QT.phase = 90; break; } QTS; } break;
     /* le tableau : fermé sans badge, puis Lavande donne la quête ; on entre, l'étape « aller » se fait, la quête suivie s'affiche */
-    case 2: { Q3.bravoT = 0; nrecus = 0; qtAller("bourg-trefle", 17.6f, 9.2f, .5f, 6.5f); const Passage *p = NULL; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "sentier-des-pinceaux")) p = &C.pass[i];
+    case 2: { Q3.bravoT = 0; nrecus = 0; qtAller("bourg-trefle", 45.6f, 7.2f, .5f, 6.5f); const Passage *p = NULL; for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "sentier-des-pinceaux")) p = &C.pass[i];
         verifier(p && !condition(p->si) && p->refus[0], "sans badge, le tableau reste fermé"); verifier(qtTrouver("Peintre Lavande") == NULL, "la peintre arrive avec le premier badge"); poserDrap("badges-r1-1"); histoireCarte();
         verifier(p && condition(p->si) && qtTrouver("Peintre Lavande"), "avec un badge, le tableau s'ouvre et la peintre est là"); Habitant *h = qtTrouver("Peintre Lavande"); if (h) { atDevant(h); histoireParler(h); } QTS; } break;
     case 3: if (AT.t < .6f) break; if (!QT.k) { QT.k = 1; capture("107-parler-lavande"); break; } qtLire(1); verifier(queteEtat(queteIdx("le-tableau-pale")) == 1 && q3Suivie() == queteIdx("le-tableau-pale"), "la quête commence, et elle est suivie"); QTS; break;
@@ -113,7 +113,7 @@ static int quetes3dEssai(void) {
     case 12: if (AT.t < 2.2f) break; if (!QT.k) { QT.k = 1; capture("107u-fin-chapitre"); break; } if (QT.k == 1) { QT.k = 2; IN.a = 1; AT.t = 1.9f; break; } verifier(!Q3.chap, "A referme l'écran"); Habitant *h = qtTrouver("Gribouille"); verifier(h != NULL, "Gribouille vit au bourg, en couleurs"); if (h) { atDevant(h); atCamLibre(); CAMERA.voulu = 5; } QTS; break;
     case 13: if (AT.t < .7f) break; capture("107v-gribouille"); QTS; break;
     default: if (AT.t < .2f && QT.phase != 90) break;
-        q3Recharger(0); P = QT.garde; P.drapVer++; drapChange(); PEINT.on = 0; heureForcee = -1; meteoForcee[0] = 0; H.carnet = 0; CAMERA.voulu = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); M.nlignes = 0; memset(&QT, 0, sizeof QT.phase); QT.phase = 0; return 1;
+        q3Recharger(0); P = QT.garde; P.drapVer++; drapChange(); PEINT.on = 0; heureForcee = -1; meteoForcee[0] = 0; H.carnet = 0; CAMERA.voulu = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 22.5f, 17.5f); M.nlignes = 0; memset(&QT, 0, sizeof QT.phase); QT.phase = 0; return 1;
     }
     return 0;
     #undef QTS

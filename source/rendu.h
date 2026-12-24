@@ -347,7 +347,11 @@ static void plansCalculer(void) {
     }
 }
 /* une boîte (min, max) est-elle au moins en partie dans le champ ? */
+/* une boîte à l'image : dans le champ de la caméra, et pas entièrement noyée dans le brouillard (tout y a déjà sa couleur ; la nuit, les fenêtres
+   éclairées se voient encore un peu plus loin) */
+static float BRUME_FIN;
 static int boiteVisible(V3 mn, V3 mx) {
+    { float x = fmaxf(fmaxf(mn.x - CAM.x, CAM.x - mx.x), 0), z = fmaxf(fmaxf(mn.z - CAM.z, CAM.z - mx.z), 0), l = BRUME_FIN; if (l > 0 && x * x + z * z > l * l) return 0; }
     for (int i = 0; i < 6; i++) {
         const float *p = PLANS[i];
         V3 v = v3(p[0] >= 0 ? mx.x : mn.x, p[1] >= 0 ? mx.y : mn.y, p[2] >= 0 ? mx.z : mn.z);   /* le coin le plus « dedans » */
@@ -412,7 +416,7 @@ static void ombreNoter(const Mesh *m, const M4 *t, const float *os, int nos, flo
 }
 static void ombreOublier(GLuint vbo) { for (int i = 0; i < NOMBN; i++) if (OMBN[i].vbo == vbo) OMBN[i].n = 0; }
 static void scene3D(M4 vue, M4 proj, V3 cam, const Ambiance *a) {
-    VP = m4mul(proj, vue); CAM = cam; SCENE_A = *a; plansCalculer();
+    VP = m4mul(proj, vue); CAM = cam; SCENE_A = *a; BRUME_FIN = a->brumeLoin * (a->nuit > .2f ? 1.4f : 1); plansCalculer();
     for (int k = 1; k >= 0; k--) {   /* les deux programmes 3D reçoivent la même scène ; on finit sur P3 */
         Uniformes3D *u = k ? &U3OS : &U3;
         glUseProgram(k ? P3OS : P3);

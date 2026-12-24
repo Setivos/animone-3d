@@ -35,22 +35,22 @@ static int evtEssai(void) {
         evtEssaiDate("2027-06-15"); evtChoisir(); verifier(!evtOn(), "pas d'événement en juin"); evtEssaiDate("2027-04-10"); evtChoisir(); verifier(!evtOn(), "Pâques est passé"); k = 0; ATH.phase = 1; }
         /* fallthrough */
     case 1: {                                                   /* l'hôte et son étal, avec le décor de la fête */
-        evtEssaiDate(EVE[k].date); snprintf(SD.force, sizeof SD.force, "%s", EVE[k].saison); memset(&P.evt, 0, sizeof P.evt); evtEssaiAller("bourg-trefle", 10.6f, 14.6f, 0, 4.5f); M.angle = PI;
+        evtEssaiDate(EVE[k].date); snprintf(SD.force, sizeof SD.force, "%s", EVE[k].saison); memset(&P.evt, 0, sizeof P.evt); evtEssaiAller("bourg-trefle", 17.6f, 23.6f, 0, 4.5f); M.angle = PI;
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].id == EVT_ID) h = &C.pnj[i];
         cJSON *q; int manque = 0; cJSON_ArrayForEach(q, evtListe("modeles")) manque += !decorJSON(q->valuestring); manque += !decorJSON(evtS("dore", "?")) || !objetDe(evtMonnaie());
         cJSON_ArrayForEach(q, evtListe("paliers")) manque += jstr(q, "tenue", "")[0] ? evtTenue(q) < 0 : !objetDe(jstr(q, "objet", "")); cJSON_ArrayForEach(q, evtListe("echoppe")) manque += jstr(q, "tenue", "")[0] ? evtTenue(q) < 0 : !objetDe(jstr(q, "objet", ""));
         snprintf(b, sizeof b, "%s : l'hôte, son étal, ses modèles et ses lots", evtS("nom", "?")); verifier(h && EV.etal && !manque && h->pm.c.n, b); ATH.phase = 2; } break;
-    case 2: if (AT.t > .5f) { if (!vu) { vu = 1; snprintf(b, sizeof b, "110%c-hote-%s", 'a' + k, EVE[k].id); capture(b); break; } vu = 0; evtEssaiAller("bourg-trefle", 14.5f, 6.5f, 0, 5); ATH.phase = 3; } break;
+    case 2: if (AT.t > .5f) { if (!vu) { vu = 1; snprintf(b, sizeof b, "110%c-hote-%s", 'a' + k, EVE[k].id); capture(b); break; } vu = 0; evtEssaiAller("bourg-trefle", 32.5f, 11.5f, 0, 5); ATH.phase = 3; } break;
     case 3: {
         int ok = EV.np >= 4, dedans = 1; for (int i = 0; i < EV.np; i++) dedans &= !C.bloque[EV.p[i].z][EV.p[i].x]; SDL_Log("[test] %s : %d trouvailles", C.id, EV.np);
         snprintf(b, sizeof b, "%s : des trouvailles cachées, sur des cases libres", evtS("nom", "?")); verifier(ok && dedans, b); evtEssaiPhoto(); AT.t = 0; ATH.phase = 4; } break;
     case 4: if (AT.t > .7f) { if (!vu) { vu = 1; snprintf(b, sizeof b, "110%c-cherche-%s", 'f' + k, EVE[k].id); capture(b); break; } vu = 0; SDL_Log("[test] %s : %d appels, %d triangles (reflet %d)", EVE[k].id, STATS_IMAGE.appels, STATS_IMAGE.triangles, MIROIR.tri); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image pendant l'événement");
         if (++k < 5) { ATH.phase = 1; break; } k = 0; ATH.phase = 5; } break;
     case 5: {                                                   /* ramasser */
-        evtEssaiDate(EVE[1].date); snprintf(SD.force, sizeof SD.force, "paques"); memset(&P.evt, 0, sizeof P.evt); evtEssaiAller("bourg-trefle", 14.5f, 6.5f, 0, 5); int x0 = EV.p[0].x, z0 = EV.p[0].z, n = EV.np, av = sacCompte("oeuf-peint");
+        evtEssaiDate(EVE[1].date); snprintf(SD.force, sizeof SD.force, "paques"); memset(&P.evt, 0, sizeof P.evt); evtEssaiAller("bourg-trefle", 32.5f, 11.5f, 0, 5); int x0 = EV.p[0].x, z0 = EV.p[0].z, n = EV.np, av = sacCompte("oeuf-peint");
         evtEssaiPres(0); EV.p[0].or = 0; verifier(evtDevant() == 0, "l'œuf est à portée de main"); vieInteragir(); verifier(EV.p[0].prise && P.evt.n == 1 && sacCompte("oeuf-peint") == av + 1, "A : ramassé, un œuf peint dans le sac");
         EV.p[1].or = 1; evtEssaiPres(1); vieInteragir(); verifier(P.evt.n == 6, "un œuf doré en vaut cinq");
-        evtEssaiAller("bourg-trefle", 9.5f, 17.5f, 0, 5); int pris = 0; for (int i = 0; i < EV.np; i++) pris += EV.p[i].prise; verifier(EV.np == n && EV.p[0].x == x0 && EV.p[0].z == z0 && pris == 2, "en revenant, d'où que l'on arrive : les mêmes cachettes, moins ce qu'on a pris");
+        evtEssaiAller("bourg-trefle", 23.5f, 23.5f, 0, 5); int pris = 0; for (int i = 0; i < EV.np; i++) pris += EV.p[i].prise; verifier(EV.np == n && EV.p[0].x == x0 && EV.p[0].z == z0 && pris == 2, "en revenant, d'où que l'on arrive : les mêmes cachettes, moins ce qu'on a pris");
         unsigned v = EV.p[2].h; evtEssaiDate("2027-03-28"); evtChoisir(); evtPlacerCarte(); verifier(!P.evt.npris && EV.p[2].h != v && P.evt.n == 6, "le lendemain, de nouveaux œufs partout"); evtEssaiDate(EVE[1].date); evtChoisir(); evtPlacerCarte();
         Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].nom, "Lili")) h = &C.pnj[i];
         if (h) { int n0 = P.evt.n; histoireParler(h); verifier(P.evt.n == n0 + 1 && M.nlignes == 2 && strstr(M.lignes[0], "Pâques"), "« Joyeuses Pâques ! » : Lili donne un œuf"); histoireParler(h); verifier(P.evt.n == n0 + 1, "une fois par jour"); }
@@ -66,7 +66,7 @@ static int evtEssai(void) {
         MN.page = PG_AUCUNE; menuOuvrir(); int l[24], n = menuListe(l), y = 0; for (int i = 0; i < n; i++) y |= l[i] == MN_EVENEMENT; verifier(y, "le menu a sa case Événement"); MN.sel = menuIdx(MN_EVENEMENT); AT.t = 0; ATH.phase = 11; } break;
     case 11: if (AT.t > .3f) { EVE_IMAGE("o-menu"); MN.page = PG_AUCUNE; P.meubles[0].id[0] = 0; ATH.phase = 12; } break;
     default:
-        P = garde; EV.force = 0; SD.force[0] = 0; evtEssaiDate(date0); evtChoisir(); verifier(!evtOn(), "la fête est finie"); heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); return 1;
+        P = garde; EV.force = 0; SD.force[0] = 0; evtEssaiDate(date0); evtChoisir(); verifier(!evtOn(), "la fête est finie"); heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 22.5f, 17.5f); return 1;
     }
     #undef EVE_IMAGE
     return 0;
