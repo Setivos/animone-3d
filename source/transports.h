@@ -281,10 +281,12 @@ static void trainDessiner(void) {
     static const char *V[3] = {"train-loco", "train-wagon", "train-voiture"};
     for (int i = 0; i < TR.nvoie; i++) dessinerM(&TR.voie[i], m4id());
     if (!TR.paysage && TR.gare < 0) return;
-    if (!TR.paysage) { trModele("train-tunnel", trPlace(v3(TR.x0, 0, TR_Z), PI / 2)); trModele("train-tunnel", trPlace(v3(TR.x1, 0, TR_Z), -PI / 2)); if (!TR.etat) return; }
+#define TR_VU(p) (TR.paysage || boiteVisible(vadd(p, v3(-1.6f, -.3f, -1.6f)), vadd(p, v3(1.6f, 2.8f, 1.6f))))
+    if (!TR.paysage) { for (int k = 0; k < 2; k++) { M4 m = trPlace(v3(k ? TR.x1 : TR.x0, 0, TR_Z), k ? -PI / 2 : PI / 2); if (TR_VU(v3(m.m[12], m.m[13], m.m[14]))) trModele("train-tunnel", m); } if (!TR.etat) return; }
     for (int i = 0; i < 3; i++) { float a; V3 p = trVoiture(i, &a); if (!TR.paysage && (p.x < TR.x0 - 1.1f || p.x > TR.x1 + 1.1f)) continue;
-        p.y += fabsf(sinf(TR.roue * .5f + i)) * .012f; M4 m = trPlace(p, a); trModele(V[i], m);
+        p.y += fabsf(sinf(TR.roue * .5f + i)) * .012f; M4 m = trPlace(p, a); if (!TR_VU(v3(m.m[12], m.m[13], m.m[14]))) continue; trModele(V[i], m);
         for (int k = -1; k <= 1; k++) if (k || !i) trModele("train-roues", m4mul(m, m4mul(m4trans(v3(0, .18f, k * .56f)), m4rotX(TR.roue)))); }
+#undef TR_VU
 }
 
 /* ================================================================ la page : qui me porte, mes selles ; où va le train */

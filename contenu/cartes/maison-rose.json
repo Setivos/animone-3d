@@ -167,8 +167,8 @@
    "x": 3,
    "y": 5,
    "carte": "bourg-trefle",
-   "vx": 14,
-   "vy": 5,
+   "vx": 32,
+   "vy": 10,
    "porte": "y+"
   }
  ],

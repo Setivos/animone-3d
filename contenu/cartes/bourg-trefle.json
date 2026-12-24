@@ -1,54 +1,86 @@
 {
  "nom": "Bourg-Trèfle",
- "largeur": 34,
- "hauteur": 22,
+ "largeur": 50,
+ "hauteur": 38,
  "sol": [
-  "..........==......................",
-  ".,........==........,.............",
-  "...###....=..###..................",
-  "...###....=..###..................",
-  "...###....=..###..................",
-  ".....=============................",
-  ".....=.........=.........P....P...",
-  ".....=..~~~~...=........PPPPPPP...",
-  ".....=.~~~~~~..=..,....PPPPPPPPP..",
-  ".....=.~~~~~~..========PPPPPPPPPP.",
-  ".....=..~~~~...=.###...PPPPPPPPPP.",
-  ".....=.........=.###....PPPPPPP.P.",
-  ".....==========.=###.........PPPP.",
-  "...###....=....=====.........PPPP.",
-  "...###..#=..........,........PPPP.",
-  "...###...=...............P......P.",
-  ".....=...=.............PPPPPPPPPP.",
-  ".....=====........................",
-  "..,...............................",
-  "..................................",
-  ".........,..........,.............",
-  ".................................."
+  "........................==........................",
+  "...PPPPPPPPPP...........==........................",
+  "..,PPPPPPPPPP...........==........................",
+  "...PPPPPPPPPP...........==....,...................",
+  "............=........,..==........................",
+  "............=...........==.........,.......PPPPP..",
+  "............=...........==.................PPPPP..",
+  "............=...........==.................PPPPP..",
+  "............=...........==.................PPPPP..",
+  "..,.........=...........==.................PPPPP..",
+  "......===...=.PPPPP.....==.....===...PPPPP...P....",
+  "==============================================....",
+  ".=============================================....",
+  "...................=..~~~~...=....................",
+  ".............,.....=.~~~~~~..=....................",
+  "...................=.~~~~~~..=....................",
+  "...................=..~~~~...=..........P....P....",
+  ".........PPP.......=.........=..PPP....PPPPPPP....",
+  "........==============================PPPPPPPPP...",
+  "........==============================PPPPPPPPPP..",
+  ".........=.......=......==............PPPPPPPPPP..",
+  ".........=.....PPPPP....==.....,.......PPPPPPP.P..",
+  ".........=.....PPPPP======..................PPPP..",
+  "......PPPPPPP..PPPPP...PPP..................PPPP..",
+  ".....PPPPPPPPP.PPPPP.PPPPPPP................PPPP..",
+  ".....PPPPPPPPP......PPPPPPPPP...........P......P..",
+  ".....PPPPPPPPP......PPPPPPPPP.......==PPPPPPPPPP..",
+  "...,.PPPPPPPPP======PPPPPPPPP=========............",
+  ".....PPPPPPPPP......PPPPPPPPP..................,..",
+  ".....PPPPPPPPP......PPPPPPPPP.....................",
+  ".........P..........PPPPPPPPP.....................",
+  ".................,...PPPPPPP...,.............,....",
+  ".......................PPP........................",
+  "..................................................",
+  "..................................................",
+  "......,.............,...,.............,...........",
+  "..................................................",
+  ".................................................."
  ],
  "hauteurs": [
-  "2222222222222222222222222222222222",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111100001111111111111111111112",
-  "2111111000000111111111111111111112",
-  "2111111000000111111111111111111112",
-  "2111111100001111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2111111111111111111111111111111112",
-  "2222222222222222222222222222222222"
+  "22222222222222222222222222222222222222222222222222",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111110000111111111111111111111112",
+  "21111111111111111111100000011111111111111111111112",
+  "21111111111111111111100000011111111111111111111112",
+  "21111111111111111111110000111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "21111111111111111111111111111111111111111111111112",
+  "22222222222222222222222222222222222222222222222222"
  ],
  "decor": [
   {
@@ -103,6 +135,16 @@
   },
   {
    "type": "arbre",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 0
+  },
+  {
+   "type": "arbre",
    "x": 12,
    "y": 0
   },
@@ -163,16 +205,6 @@
   },
   {
    "type": "arbre",
-   "x": 24,
-   "y": 0
-  },
-  {
-   "type": "arbre",
-   "x": 25,
-   "y": 0
-  },
-  {
-   "type": "arbre",
    "x": 26,
    "y": 0
   },
@@ -213,32 +245,92 @@
   },
   {
    "type": "arbre",
+   "x": 34,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 35,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 36,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 37,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 38,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 39,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 40,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 41,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 43,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 44,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 46,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 47,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 0
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 0
+  },
+  {
+   "type": "arbre",
    "x": 0,
    "y": 1
   },
   {
-   "type": "fleurs-roses",
-   "x": 4,
-   "y": 1
-  },
-  {
-   "type": "panneau",
-   "x": 11,
-   "y": 1
-  },
-  {
-   "type": "fleurs-jaunes",
-   "x": 16,
-   "y": 1
-  },
-  {
    "type": "arbre",
-   "x": 29,
-   "y": 1
-  },
-  {
-   "type": "arbre",
-   "x": 33,
+   "x": 49,
    "y": 1
   },
   {
@@ -247,23 +339,23 @@
    "y": 2
   },
   {
-   "type": "fleurs-roses",
-   "x": 18,
-   "y": 2
-  },
-  {
-   "type": "fleurs-roses",
+   "type": "arbre",
    "x": 19,
    "y": 2
   },
   {
-   "type": "arbre",
-   "x": 21,
+   "type": "panneau",
+   "x": 26,
+   "y": 2
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 42,
    "y": 2
   },
   {
    "type": "arbre",
-   "x": 33,
+   "x": 49,
    "y": 2
   },
   {
@@ -273,172 +365,372 @@
   },
   {
    "type": "arbre",
-   "x": 33,
+   "x": 15,
+   "y": 3
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 22,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 32,
+   "y": 3
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 36,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 39,
+   "y": 3
+  },
+  {
+   "type": "massif-violettes",
+   "x": 43,
+   "y": 3
+  },
+  {
+   "type": "massif-rouges",
+   "x": 47,
+   "y": 3
+  },
+  {
+   "type": "arbre",
+   "x": 49,
    "y": 3
   },
   {
    "type": "arbre",
    "x": 0,
    "y": 4
-  },
-  {
-   "type": "fleurs-jaunes",
-   "x": 28,
-   "y": 4
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 4
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 5
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 5
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 6
-  },
-  {
-   "type": "fleurs-jaunes",
-   "x": 3,
-   "y": 6
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 10,
-   "y": 6
-  },
-  {
-   "type": "buisson",
-   "x": 18,
-   "y": 6
-  },
-  {
-   "type": "arbre",
-   "x": 21,
-   "y": 6
   },
   {
    "type": "pot-de-fleurs",
-   "x": 24,
-   "y": 6
-  },
-  {
-   "type": "boite-aux-lettres",
-   "x": 26,
-   "y": 6
+   "x": 4,
+   "y": 4
   },
   {
    "type": "banc",
-   "x": 27,
-   "y": 6
+   "x": 6,
+   "y": 4
   },
   {
-   "type": "lampadaire",
-   "x": 28,
-   "y": 6
+   "type": "banc",
+   "x": 9,
+   "y": 4
   },
   {
    "type": "pot-de-fleurs",
-   "x": 29,
-   "y": 6
+   "x": 11,
+   "y": 4
   },
   {
-   "type": "boite-aux-lettres",
-   "x": 31,
-   "y": 6
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 6
+   "type": "touffe-de-fleurs",
+   "x": 27,
+   "y": 4
   },
   {
    "type": "arbre",
-   "x": 0,
-   "y": 7
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 7
+   "x": 49,
+   "y": 4
   },
   {
    "type": "arbre",
    "x": 0,
-   "y": 8
+   "y": 5
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 20,
+   "y": 5
+  },
+  {
+   "type": "massif-azur",
+   "x": 42,
+   "y": 5
+  },
+  {
+   "type": "pot-de-peinture",
+   "x": 43,
+   "y": 5
+  },
+  {
+   "type": "pot-de-peinture",
+   "x": 47,
+   "y": 5
+  },
+  {
+   "type": "massif-dorees",
+   "x": 48,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 5
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 6
   },
   {
    "type": "arbre-fleuri",
    "x": 2,
-   "y": 8
+   "y": 6
   },
   {
-   "type": "arbre",
-   "x": 33,
-   "y": 8
-  },
-  {
-   "type": "nenuphar",
-   "x": 9,
-   "y": 9
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 9
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 10
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 10
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 11
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 2,
-   "y": 11
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 11
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 12
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 28,
-   "y": 12
+   "type": "buisson-fleuri",
+   "x": 13,
+   "y": 6
   },
   {
    "type": "touffe-de-fleurs",
-   "x": 32,
+   "x": 22,
+   "y": 6
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 27,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 6
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 29,
+   "y": 7
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 42,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 7
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 35,
+   "y": 8
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 42,
+   "y": 8
+  },
+  {
+   "type": "banc",
+   "x": 47,
+   "y": 8
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 48,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 8
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 4,
+   "y": 9
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "type": "banc",
+   "x": 21,
+   "y": 9
+  },
+  {
+   "type": "banc",
+   "x": 28,
+   "y": 9
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 37,
+   "y": 9
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 41,
+   "y": 9
+  },
+  {
+   "type": "lampadaire",
+   "x": 43,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 9
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "type": "panneau",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 22,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 27,
+   "y": 10
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 30,
+   "y": 10
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 34,
+   "y": 10
+  },
+  {
+   "type": "lampadaire",
+   "x": 35,
+   "y": 10
+  },
+  {
+   "type": "panneau",
+   "x": 43,
+   "y": 10
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 48,
+   "y": 10
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 10
+  },
+  {
+   "type": "panneau",
+   "x": 5,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 11
+  },
+  {
+   "type": "arbre",
+   "x": 0,
    "y": 12
   },
   {
    "type": "arbre",
-   "x": 33,
+   "x": 49,
    "y": 12
   },
   {
@@ -447,13 +739,38 @@
    "y": 13
   },
   {
-   "type": "kiosque-quartier",
+   "type": "lampadaire",
+   "x": 2,
+   "y": 13
+  },
+  {
+   "type": "lampadaire",
+   "x": 18,
+   "y": 13
+  },
+  {
+   "type": "roseaux",
+   "x": 20,
+   "y": 13
+  },
+  {
+   "type": "nenuphar",
+   "x": 25,
+   "y": 13
+  },
+  {
+   "type": "lampadaire",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "type": "lampadaire",
    "x": 30,
    "y": 13
   },
   {
    "type": "arbre",
-   "x": 33,
+   "x": 49,
    "y": 13
   },
   {
@@ -462,268 +779,193 @@
    "y": 14
   },
   {
-   "type": "lampadaire",
-   "x": 8,
+   "type": "arbre",
+   "x": 3,
    "y": 14
   },
   {
-   "type": "fleurs-jaunes",
+   "type": "buisson",
+   "x": 7,
+   "y": 14
+  },
+  {
+   "type": "buisson",
    "x": 15,
    "y": 14
   },
   {
    "type": "arbre",
-   "x": 21,
+   "x": 37,
    "y": 14
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 42,
+   "y": 14
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 47,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 14
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 15
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 13,
+   "y": 15
+  },
+  {
+   "type": "nenuphar",
+   "x": 23,
+   "y": 15
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 28,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 15
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 16
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 20,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 39,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 41,
+   "y": 16
+  },
+  {
+   "type": "banc",
+   "x": 42,
+   "y": 16
+  },
+  {
+   "type": "lampadaire",
+   "x": 43,
+   "y": 16
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 44,
+   "y": 16
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 46,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 16
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 17
+  },
+  {
+   "type": "arbre-fruitier",
+   "x": 6,
+   "y": 17
+  },
+  {
+   "type": "panneau",
+   "x": 8,
+   "y": 17
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 12,
+   "y": 17
+  },
+  {
+   "type": "lampadaire",
+   "x": 16,
+   "y": 17
+  },
+  {
+   "type": "lampadaire",
+   "x": 20,
+   "y": 17
+  },
+  {
+   "type": "banc",
+   "x": 22,
+   "y": 17
+  },
+  {
+   "type": "banc",
+   "x": 24,
+   "y": 17
+  },
+  {
+   "type": "roseaux",
+   "x": 26,
+   "y": 17
   },
   {
    "type": "fleurs-jaunes",
    "x": 28,
-   "y": 14
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 32,
-   "y": 14
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 14
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 12,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 13,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 14,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 15,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 16,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 17,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 18,
-   "y": 15
-  },
-  {
-   "type": "barriere",
-   "x": 19,
-   "y": 15
-  },
-  {
-   "type": "pot-de-fleurs",
-   "x": 24,
-   "y": 15
-  },
-  {
-   "type": "boite-aux-lettres",
-   "x": 26,
-   "y": 15
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 15
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 16
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 12,
-   "y": 16
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 13,
-   "y": 16
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 14,
-   "y": 16
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 15,
-   "y": 16
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 16,
-   "y": 16
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 17,
-   "y": 16
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 18,
-   "y": 16
-  },
-  {
-   "type": "barriere",
-   "x": 19,
-   "y": 16
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 16
-  },
-  {
-   "type": "arbre",
-   "x": 0,
    "y": 17
   },
   {
-   "type": "hautes-herbes",
-   "x": 12,
-   "y": 17
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 13,
-   "y": 17
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 14,
-   "y": 17
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 15,
-   "y": 17
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 16,
-   "y": 17
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 17,
-   "y": 17
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 18,
-   "y": 17
-  },
-  {
-   "type": "barriere",
-   "x": 19,
-   "y": 17
-  },
-  {
-   "type": "arbre",
-   "x": 26,
-   "y": 17
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 17
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 18
-  },
-  {
-   "type": "fleurs-jaunes",
-   "x": 9,
-   "y": 18
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 12,
-   "y": 18
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 13,
-   "y": 18
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 14,
-   "y": 18
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 15,
-   "y": 18
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 16,
-   "y": 18
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 17,
-   "y": 18
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 18,
-   "y": 18
-  },
-  {
-   "type": "barriere",
-   "x": 19,
-   "y": 18
-  },
-  {
-   "type": "arbre",
-   "x": 21,
-   "y": 18
-  },
-  {
-   "type": "arbre",
-   "x": 23,
-   "y": 18
-  },
-  {
-   "type": "fleurs-jaunes",
+   "type": "panneau",
    "x": 31,
+   "y": 17
+  },
+  {
+   "type": "banc",
+   "x": 35,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 17
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 18
+  },
+  {
+   "type": "panneau",
+   "x": 36,
    "y": 18
   },
   {
    "type": "arbre",
-   "x": 33,
+   "x": 49,
    "y": 18
   },
   {
@@ -732,322 +974,1124 @@
    "y": 19
   },
   {
-   "type": "buisson",
-   "x": 5,
-   "y": 19
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 12,
-   "y": 19
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 13,
-   "y": 19
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 14,
-   "y": 19
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 15,
-   "y": 19
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 16,
-   "y": 19
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 17,
-   "y": 19
-  },
-  {
-   "type": "hautes-herbes",
-   "x": 18,
-   "y": 19
-  },
-  {
-   "type": "barriere",
-   "x": 19,
-   "y": 19
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 19
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 20
-  },
-  {
-   "type": "fleurs-roses",
-   "x": 3,
-   "y": 20
-  },
-  {
-   "type": "arbre",
-   "x": 33,
-   "y": 20
-  },
-  {
-   "type": "arbre",
-   "x": 0,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 1,
-   "y": 21
-  },
-  {
-   "type": "arbre",
+   "type": "arbre-fruitier",
    "x": 2,
-   "y": 21
+   "y": 19
   },
   {
    "type": "arbre",
+   "x": 49,
+   "y": 19
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 20
+  },
+  {
+   "type": "fleurs-bleues",
    "x": 3,
-   "y": 21
+   "y": 20
   },
   {
-   "type": "arbre",
-   "x": 4,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 5,
-   "y": 21
-  },
-  {
-   "type": "arbre",
+   "type": "fleurs-jaunes",
    "x": 6,
-   "y": 21
+   "y": 20
+  },
+  {
+   "type": "banc",
+   "x": 15,
+   "y": 20
+  },
+  {
+   "type": "banc",
+   "x": 19,
+   "y": 20
   },
   {
    "type": "arbre",
+   "x": 49,
+   "y": 20
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 21
+  },
+  {
+   "type": "buisson-fleuri",
    "x": 7,
    "y": 21
   },
   {
-   "type": "arbre",
-   "x": 8,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 9,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 10,
-   "y": 21
-  },
-  {
-   "type": "arbre",
+   "type": "lampadaire",
    "x": 11,
    "y": 21
   },
   {
-   "type": "arbre",
-   "x": 12,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 13,
-   "y": 21
-  },
-  {
-   "type": "arbre",
+   "type": "buisson-fleuri",
    "x": 14,
    "y": 21
   },
   {
-   "type": "arbre",
-   "x": 15,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 16,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 17,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 18,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 19,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 20,
-   "y": 21
-  },
-  {
-   "type": "arbre",
-   "x": 21,
-   "y": 21
-  },
-  {
-   "type": "arbre",
+   "type": "panneau",
    "x": 22,
    "y": 21
   },
   {
-   "type": "arbre",
-   "x": 23,
+   "type": "fleurs-bleues",
+   "x": 35,
+   "y": 21
+  },
+  {
+   "type": "buisson",
+   "x": 48,
    "y": 21
   },
   {
    "type": "arbre",
-   "x": 24,
+   "x": 49,
    "y": 21
   },
   {
    "type": "arbre",
-   "x": 25,
-   "y": 21
+   "x": 0,
+   "y": 22
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 2,
+   "y": 22
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 34,
+   "y": 22
+  },
+  {
+   "type": "lampadaire",
+   "x": 43,
+   "y": 22
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 47,
+   "y": 22
   },
   {
    "type": "arbre",
-   "x": 26,
-   "y": 21
+   "x": 49,
+   "y": 22
   },
   {
    "type": "arbre",
-   "x": 27,
-   "y": 21
+   "x": 0,
+   "y": 23
   },
   {
-   "type": "arbre",
+   "type": "banc",
+   "x": 3,
+   "y": 23
+  },
+  {
+   "type": "banc",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "banc",
+   "x": 20,
+   "y": 23
+  },
+  {
+   "type": "banc",
    "x": 28,
-   "y": 21
+   "y": 23
+  },
+  {
+   "type": "fleurs-bleues",
+   "x": 32,
+   "y": 23
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 37,
+   "y": 23
+  },
+  {
+   "type": "kiosque-quartier",
+   "x": 45,
+   "y": 23
   },
   {
    "type": "arbre",
-   "x": 29,
-   "y": 21
+   "x": 49,
+   "y": 23
   },
   {
    "type": "arbre",
-   "x": 30,
-   "y": 21
+   "x": 0,
+   "y": 24
+  },
+  {
+   "type": "mat-fanions",
+   "x": 5,
+   "y": 24
+  },
+  {
+   "type": "mat-fanions",
+   "x": 13,
+   "y": 24
+  },
+  {
+   "type": "mat-fanions",
+   "x": 15,
+   "y": 24
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 19,
+   "y": 24
   },
   {
    "type": "arbre",
    "x": 31,
-   "y": 21
+   "y": 24
+  },
+  {
+   "type": "buisson",
+   "x": 35,
+   "y": 24
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 43,
+   "y": 24
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 24
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 25
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 3,
+   "y": 25
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 14,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 16,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 18,
+   "y": 25
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 20,
+   "y": 25
+  },
+  {
+   "type": "lampadaire",
+   "x": 29,
+   "y": 25
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 30,
+   "y": 25
+  },
+  {
+   "type": "lampadaire",
+   "x": 36,
+   "y": 25
+  },
+  {
+   "type": "pot-de-fleurs",
+   "x": 39,
+   "y": 25
+  },
+  {
+   "type": "boite-aux-lettres",
+   "x": 41,
+   "y": 25
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 43,
+   "y": 25
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 25
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 26
+  },
+  {
+   "type": "banc",
+   "x": 4,
+   "y": 26
+  },
+  {
+   "type": "lampadaire",
+   "x": 14,
+   "y": 26
+  },
+  {
+   "type": "lampadaire",
+   "x": 19,
+   "y": 26
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 26
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 27
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 27
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 28
+  },
+  {
+   "type": "lampadaire",
+   "x": 4,
+   "y": 28
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 28
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 29
+  },
+  {
+   "type": "mat-fanions",
+   "x": 6,
+   "y": 29
+  },
+  {
+   "type": "mat-fanions",
+   "x": 12,
+   "y": 29
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 15,
+   "y": 29
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 16,
+   "y": 29
+  },
+  {
+   "type": "arbre",
+   "x": 31,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 33,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 34,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 35,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 36,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 37,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 38,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 39,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 40,
+   "y": 29
+  },
+  {
+   "type": "barriere",
+   "x": 42,
+   "y": 29
+  },
+  {
+   "type": "arbre",
+   "x": 44,
+   "y": 29
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 29
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 30
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 30
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 18,
+   "y": 30
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 33,
+   "y": 30
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 34,
+   "y": 30
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 35,
+   "y": 30
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 36,
+   "y": 30
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 37,
+   "y": 30
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 38,
+   "y": 30
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 30
+  },
+  {
+   "type": "barriere",
+   "x": 40,
+   "y": 30
+  },
+  {
+   "type": "barriere",
+   "x": 42,
+   "y": 30
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 30
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 30
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 31
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 6,
+   "y": 31
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 7,
+   "y": 31
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 11,
+   "y": 31
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 12,
+   "y": 31
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 19,
+   "y": 31
+  },
+  {
+   "type": "buisson-fleuri",
+   "x": 29,
+   "y": 31
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 33,
+   "y": 31
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 34,
+   "y": 31
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 35,
+   "y": 31
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 36,
+   "y": 31
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 37,
+   "y": 31
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 38,
+   "y": 31
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 31
+  },
+  {
+   "type": "barriere",
+   "x": 40,
+   "y": 31
+  },
+  {
+   "type": "barriere",
+   "x": 42,
+   "y": 31
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 31
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 32
+  },
+  {
+   "type": "fleurs-roses",
+   "x": 7,
+   "y": 32
+  },
+  {
+   "type": "touffe-de-fleurs",
+   "x": 9,
+   "y": 32
+  },
+  {
+   "type": "fleurs-jaunes",
+   "x": 11,
+   "y": 32
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 21,
+   "y": 32
+  },
+  {
+   "type": "lanterne-pierre",
+   "x": 27,
+   "y": 32
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 33,
+   "y": 32
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 34,
+   "y": 32
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 35,
+   "y": 32
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 36,
+   "y": 32
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 37,
+   "y": 32
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 38,
+   "y": 32
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 32
+  },
+  {
+   "type": "barriere",
+   "x": 40,
+   "y": 32
+  },
+  {
+   "type": "barriere",
+   "x": 42,
+   "y": 32
+  },
+  {
+   "type": "arbre",
+   "x": 46,
+   "y": 32
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 32
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 33
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 33,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 34,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 35,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 36,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 37,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 38,
+   "y": 33
+  },
+  {
+   "type": "hautes-herbes",
+   "x": 39,
+   "y": 33
+  },
+  {
+   "type": "barriere",
+   "x": 40,
+   "y": 33
+  },
+  {
+   "type": "barriere",
+   "x": 42,
+   "y": 33
+  },
+  {
+   "type": "buisson",
+   "x": 44,
+   "y": 33
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 33
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 34
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 34
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 34
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 18,
+   "y": 34
+  },
+  {
+   "type": "arbre-fleuri",
+   "x": 30,
+   "y": 34
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 34
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 35
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 36
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 36
+  },
+  {
+   "type": "arbre",
+   "x": 0,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 1,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 2,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 3,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 4,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 5,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 6,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 7,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 8,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 9,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 10,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 11,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 12,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 13,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 14,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 15,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 16,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 17,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 18,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 19,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 20,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 21,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 22,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 23,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 24,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 25,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 26,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 27,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 28,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 29,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 30,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 31,
+   "y": 37
   },
   {
    "type": "arbre",
    "x": 32,
-   "y": 21
+   "y": 37
   },
   {
    "type": "arbre",
    "x": 33,
-   "y": 21
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 34,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 35,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 36,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 37,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 38,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 39,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 40,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 41,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 42,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 43,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 44,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 45,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 46,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 47,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 48,
+   "y": 37
+  },
+  {
+   "type": "arbre",
+   "x": 49,
+   "y": 37
   }
  ],
  "decors": {
   "arbre": {
    "bloque": 1
   },
-  "fleurs-roses": {},
-  "panneau": {
-   "bloque": 1
-  },
-  "fleurs-jaunes": {},
-  "buisson": {
-   "bloque": 1
-  },
   "arbre-fleuri": {
    "bloque": 1
   },
-  "nenuphar": {},
-  "lampadaire": {
-   "bloque": 1,
-   "lumiere": 1
+  "arbre-fruitier": {
+   "bloque": 1
+  },
+  "banc": {
+   "bloque": 1
   },
   "barriere": {
    "bloque": 1
   },
+  "boite-aux-lettres": {
+   "bloque": 1
+  },
+  "buisson": {
+   "bloque": 1
+  },
+  "buisson-fleuri": {
+   "bloque": 1
+  },
+  "fleurs-bleues": {},
+  "fleurs-jaunes": {},
+  "fleurs-roses": {},
   "hautes-herbes": {
    "herbe": 1
   },
-  "boite-aux-lettres": {
+  "kiosque-quartier": {},
+  "lampadaire": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "lanterne-pierre": {
+   "bloque": 1,
+   "lumiere": 1
+  },
+  "massif-azur": {},
+  "massif-dorees": {},
+  "massif-rouges": {},
+  "massif-violettes": {},
+  "mat-fanions": {
+   "bloque": 1
+  },
+  "nenuphar": {},
+  "panneau": {
    "bloque": 1
   },
   "pot-de-fleurs": {
    "bloque": 1
   },
-  "kiosque-quartier": {},
-  "touffe-de-fleurs": {},
-  "banc": {
+  "pot-de-peinture": {
    "bloque": 1
-  }
+  },
+  "roseaux": {},
+  "touffe-de-fleurs": {}
  },
  "maisons": [
   {
    "type": "laboratoire",
-   "x": 4,
-   "y": 3
+   "x": 7,
+   "y": 8
   },
   {
    "type": "maison",
-   "x": 14,
-   "y": 3
+   "x": 32,
+   "y": 8
   },
   {
    "type": "nid-douillet",
-   "x": 18,
-   "y": 11
+   "x": 33,
+   "y": 15
   },
   {
    "type": "maison-verte",
-   "x": 4,
-   "y": 14
+   "x": 10,
+   "y": 15
   },
   {
    "type": "maison-colombages",
-   "x": 25,
-   "y": 4
+   "x": 40,
+   "y": 14
   },
   {
    "type": "chaumiere-ronde",
-   "x": 25,
-   "y": 13
+   "x": 40,
+   "y": 23
   },
   {
    "type": "maison",
-   "x": 30,
-   "y": 4
+   "x": 45,
+   "y": 14
   }
  ],
  "entrees": [],
  "habitants": [
   {
    "nom": "Mamie Rose",
-   "x": 13.0,
-   "y": 8.0,
+   "x": 27.0,
+   "y": 14.0,
    "cheveux": "#ece6dc",
    "habit": "#8c3b34",
    "texte": [
@@ -1125,8 +2169,8 @@
   },
   {
    "nom": "Lili",
-   "x": 10.0,
-   "y": 18.0,
+   "x": 23.0,
+   "y": 7.0,
    "cheveux": "#f1c75a",
    "habit": "#f29ab8",
    "texte": [
@@ -1163,8 +2207,8 @@
   },
   {
    "nom": "Panneau",
-   "x": 11.0,
-   "y": 1.0,
+   "x": 26.0,
+   "y": 2.0,
    "panneau": true,
    "texte": [
     "Sentier des Pâquerettes, tout droit.",
@@ -1173,7 +2217,7 @@
   },
   {
    "nom": "",
-   "x": 10.0,
+   "x": 24.0,
    "y": 2.0,
    "message": true,
    "unefois": false,
@@ -1184,7 +2228,7 @@
   },
   {
    "nom": "",
-   "x": 11.0,
+   "x": 25.0,
    "y": 2.0,
    "message": true,
    "unefois": false,
@@ -1195,8 +2239,8 @@
   },
   {
    "nom": "Panneau",
-   "x": 3.0,
-   "y": 6.0,
+   "x": 5.0,
+   "y": 11.0,
    "panneau": true,
    "texte": [
     "Laboratoire du Professeur Tilleul.",
@@ -1205,8 +2249,8 @@
   },
   {
    "nom": "Panneau",
-   "x": 17.0,
-   "y": 14.0,
+   "x": 31.0,
+   "y": 17.0,
    "panneau": true,
    "texte": [
     "Nid Douillet : on y soigne les Animones fatigués."
@@ -1214,7 +2258,7 @@
   },
   {
    "nom": "Panneau",
-   "x": 3.0,
+   "x": 8.0,
    "y": 17.0,
    "panneau": true,
    "texte": [
@@ -1223,8 +2267,8 @@
   },
   {
    "nom": "obstacle",
-   "x": 20.0,
-   "y": 15.0,
+   "x": 41.0,
+   "y": 29.0,
    "obstacle": "grognon",
    "texte": [
     "Un petit Animone grognon boude dans le passage."
@@ -1233,16 +2277,16 @@
   },
   {
    "nom": "obstacle",
-   "x": 20.0,
-   "y": 19.0,
+   "x": 41.0,
+   "y": 33.0,
    "obstacle": "feu",
    "texte": [],
    "id": 20
   },
   {
    "nom": "coffre",
-   "x": 20.0,
-   "y": 17.0,
+   "x": 41.0,
+   "y": 31.0,
    "coffre": true,
    "donne": "super-bulle:3",
    "texte": [
@@ -1253,22 +2297,22 @@
   },
   {
    "nom": "Tableau des missions",
-   "x": 13.0,
-   "y": 10.0,
+   "x": 27.0,
+   "y": 16.0,
    "missions": true,
    "id": 29
   },
   {
    "nom": "Portail du raid",
-   "x": 7.0,
-   "y": 16.0,
+   "x": 24.0,
+   "y": 26.0,
    "raid": true,
    "id": 30
   },
   {
    "nom": "Archiviste Eloi",
-   "x": 11.0,
-   "y": 13.0,
+   "x": 22.0,
+   "y": 19.0,
    "cheveux": "#f4f1ea",
    "habit": "#6a4c9c",
    "texte": [
@@ -1373,8 +2417,8 @@
   },
   {
    "nom": "Facteur Émile",
-   "x": 13.0,
-   "y": 13.0,
+   "x": 27.0,
+   "y": 20.0,
    "cheveux": "#5a3220",
    "habit": "#e3b23c",
    "texte": [
@@ -1457,75 +2501,119 @@
      "texte": "Bonne journée !"
     }
    ]
+  },
+  {
+   "nom": "Panneau",
+   "x": 18.0,
+   "y": 10.0,
+   "panneau": true,
+   "texte": [
+    "Le Musée du village.",
+    "Poissons et insectes : Célestin prête le filet, à l'intérieur."
+   ],
+   "id": 1001
+  },
+  {
+   "nom": "Panneau",
+   "x": 22.0,
+   "y": 21.0,
+   "panneau": true,
+   "texte": [
+    "Au sud : la place du raid.",
+    "À l'ouest, au bout du chemin : l'arche de la Place des Jeux."
+   ],
+   "id": 1002
+  },
+  {
+   "nom": "Panneau",
+   "x": 43.0,
+   "y": 10.0,
+   "panneau": true,
+   "texte": [
+    "Le jardin des peintres.",
+    "Le grand tableau mène au Val d'Aquarelle."
+   ],
+   "id": 1003
+  },
+  {
+   "nom": "Panneau",
+   "x": 36.0,
+   "y": 18.0,
+   "panneau": true,
+   "texte": [
+    "Le quartier des habitants.",
+    "Le marché s'y installe le dimanche."
+   ],
+   "id": 1004
   }
  ],
  "passages": [
   {
-   "x": 10,
+   "x": 24,
    "y": 0,
    "carte": "route-1",
    "vx": 7,
    "vy": 28
   },
   {
-   "x": 11,
+   "x": 25,
    "y": 0,
    "carte": "route-1",
    "vx": 8,
    "vy": 28
   },
   {
-   "x": 4,
-   "y": 5,
-   "carte": "laboratoire",
-   "vx": 4,
-   "vy": 6
-  },
-  {
-   "x": 18,
-   "y": 13,
-   "carte": "nid-douillet",
-   "vx": 3,
-   "vy": 6
-  },
-  {
-   "x": 14,
-   "y": 5,
-   "carte": "maison-rose",
-   "vx": 3,
-   "vy": 5
-  },
-  {
-   "x": 4,
-   "y": 16,
-   "carte": "boutique",
-   "vx": 4,
-   "vy": 5
-  },
-  {
    "x": 0,
-   "y": 9,
+   "y": 11,
    "carte": "ranch",
    "vx": 12,
    "vy": 6
   },
   {
-   "x": 25,
-   "y": 6,
+   "x": 7,
+   "y": 10,
+   "carte": "laboratoire",
+   "vx": 4,
+   "vy": 6
+  },
+  {
+   "x": 32,
+   "y": 10,
+   "carte": "maison-rose",
+   "vx": 3,
+   "vy": 5
+  },
+  {
+   "x": 33,
+   "y": 17,
+   "carte": "nid-douillet",
+   "vx": 3,
+   "vy": 6
+  },
+  {
+   "x": 10,
+   "y": 17,
+   "carte": "boutique",
+   "vx": 4,
+   "vy": 5
+  },
+  {
+   "x": 40,
+   "y": 16,
    "carte": "chez-bourg-trefle-lili",
    "vx": 3,
    "vy": 4
   },
   {
-   "x": 25,
-   "y": 15,
+   "x": 40,
+   "y": 25,
    "carte": "chez-bourg-trefle-archiviste-eloi",
    "vx": 3,
    "vy": 4
   },
   {
-   "x": 30,
-   "y": 6,
+   "x": 45,
+   "y": 16,
    "carte": "chez-bourg-trefle-facteur-emile",
    "vx": 3,
    "vy": 4
@@ -1550,8 +2638,8 @@
   }
  ],
  "depart": [
-  14.0,
-  6.0
+  32.0,
+  11.0
  ],
  "meteoDate": "12-01..12-31:neige",
  "promeneurs": [
@@ -1565,5 +2653,487 @@
   "zapinou",
   "goutelette",
   "galetou"
- ]
+ ],
+ "plan": 2,
+ "deplace": [
+  [
+   17,
+   6,
+   17,
+   6,
+   28,
+   -2
+  ],
+  [
+   17,
+   7,
+   17,
+   7,
+   28,
+   -2
+  ],
+  [
+   17,
+   8,
+   17,
+   8,
+   5,
+   0
+  ],
+  [
+   18,
+   8,
+   18,
+   8,
+   28,
+   -1
+  ],
+  [
+   18,
+   9,
+   18,
+   9,
+   5,
+   1
+  ],
+  [
+   7,
+   16,
+   7,
+   16,
+   17,
+   10
+  ],
+  [
+   7,
+   19,
+   7,
+   19,
+   2,
+   11
+  ],
+  [
+   7,
+   18,
+   7,
+   18,
+   2,
+   11
+  ],
+  [
+   4,
+   19,
+   4,
+   19,
+   0,
+   2
+  ],
+  [
+   10,
+   18,
+   10,
+   18,
+   13,
+   -11
+  ],
+  [
+   9,
+   14,
+   9,
+   14,
+   19,
+   7
+  ],
+  [
+   9,
+   12,
+   9,
+   12,
+   8,
+   9
+  ],
+  [
+   17,
+   17,
+   17,
+   17,
+   -3,
+   -1
+  ],
+  [
+   11,
+   13,
+   11,
+   13,
+   11,
+   6
+  ],
+  [
+   13,
+   13,
+   13,
+   13,
+   14,
+   7
+  ],
+  [
+   3,
+   6,
+   3,
+   6,
+   2,
+   5
+  ],
+  [
+   17,
+   14,
+   17,
+   14,
+   14,
+   3
+  ],
+  [
+   3,
+   17,
+   3,
+   17,
+   5,
+   0
+  ],
+  [
+   11,
+   1,
+   11,
+   1,
+   15,
+   1
+  ],
+  [
+   10,
+   2,
+   10,
+   2,
+   14,
+   0
+  ],
+  [
+   11,
+   2,
+   11,
+   2,
+   14,
+   0
+  ],
+  [
+   12,
+   8,
+   12,
+   8,
+   10,
+   12
+  ],
+  [
+   16,
+   12,
+   16,
+   12,
+   14,
+   9
+  ],
+  [
+   7,
+   15,
+   7,
+   15,
+   7,
+   8
+  ],
+  [
+   12,
+   4,
+   12,
+   4,
+   15,
+   5
+  ],
+  [
+   3,
+   12,
+   3,
+   12,
+   1,
+   4
+  ],
+  [
+   8,
+   12,
+   8,
+   12,
+   12,
+   9
+  ],
+  [
+   16,
+   15,
+   16,
+   15,
+   14,
+   7
+  ],
+  [
+   16,
+   4,
+   16,
+   4,
+   20,
+   5
+  ],
+  [
+   7,
+   4,
+   7,
+   4,
+   4,
+   5
+  ],
+  [
+   10,
+   0,
+   11,
+   4,
+   14,
+   0
+  ],
+  [
+   0,
+   0,
+   6,
+   6,
+   3,
+   5
+  ],
+  [
+   0,
+   7,
+   4,
+   11,
+   0,
+   2
+  ],
+  [
+   7,
+   0,
+   9,
+   4,
+   8,
+   5
+  ],
+  [
+   7,
+   5,
+   8,
+   5,
+   8,
+   5
+  ],
+  [
+   12,
+   0,
+   16,
+   6,
+   18,
+   5
+  ],
+  [
+   17,
+   0,
+   21,
+   7,
+   21,
+   5
+  ],
+  [
+   16,
+   9,
+   21,
+   14,
+   15,
+   4
+  ],
+  [
+   5,
+   5,
+   16,
+   12,
+   14,
+   6
+  ],
+  [
+   0,
+   12,
+   6,
+   17,
+   6,
+   1
+  ],
+  [
+   12,
+   15,
+   20,
+   20,
+   21,
+   14
+  ],
+  [
+   22,
+   0,
+   40,
+   21,
+   15,
+   10
+  ],
+  [
+   0,
+   18,
+   11,
+   21,
+   2,
+   11
+  ],
+  [
+   7,
+   13,
+   21,
+   17,
+   14,
+   6
+  ]
+ ],
+ "reserve": [
+  [
+   15,
+   7
+  ],
+  [
+   16,
+   7
+  ],
+  [
+   17,
+   7
+  ],
+  [
+   15,
+   8
+  ],
+  [
+   16,
+   8
+  ],
+  [
+   17,
+   8
+  ],
+  [
+   15,
+   9
+  ],
+  [
+   16,
+   9
+  ],
+  [
+   17,
+   9
+  ],
+  [
+   15,
+   10
+  ],
+  [
+   16,
+   10
+  ],
+  [
+   17,
+   10
+  ],
+  [
+   38,
+   7
+  ],
+  [
+   39,
+   7
+  ],
+  [
+   40,
+   7
+  ],
+  [
+   38,
+   8
+  ],
+  [
+   39,
+   8
+  ],
+  [
+   40,
+   8
+  ],
+  [
+   38,
+   9
+  ],
+  [
+   39,
+   9
+  ],
+  [
+   40,
+   9
+  ],
+  [
+   38,
+   10
+  ],
+  [
+   39,
+   10
+  ],
+  [
+   40,
+   10
+  ],
+  [
+   24,
+   26
+  ],
+  [
+   9,
+   30
+  ],
+  [
+   9,
+   29
+  ],
+  [
+   45,
+   4
+  ],
+  [
+   45,
+   5
+  ],
+  [
+   45,
+   6
+  ],
+  [
+   42,
+   19
+  ]
+ ],
+ "brouillard": 0.86
 }

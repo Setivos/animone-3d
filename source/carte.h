@@ -350,6 +350,8 @@ static int estDecor(int x, int y, const char *type, char (*types)[CARTE_MAX][24]
     return x >= 0 && y >= 0 && x < C.L && y < C.H && !strcmp(types[y][x], type);
 }
 static void decorAncien(Constr *c, const char *t, V3 p, int x, int y, char (*types)[CARTE_MAX][24]);
+/* un tout petit décor, fait de beaucoup de triangles : rangé avec les détails (DETAIL_LOIN) */
+static int decorMenu(const char *t) { return !strncmp(t, "fleurs", 6) || !strncmp(t, "touffe", 6); }
 static void decorPiece(Constr *c, const char *t, int x, int y, char (*types)[CARTE_MAX][24]) {
     V3 p = v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f);
     if (C.interieur && mobilier(c, t, p, x, y, C.L, C.H)) return;
@@ -532,23 +534,24 @@ static int carteCharger(const char *id) {
         else if (C.bloque[y][x]) C.haut[y][x] = 8;
     }
     if (C.maison) maisonStyleCarte();      /* la maison : le sol et les murs choisis (maison.h) */
-    Constr cd = {0}; ANIM_MODE = 1; ANIM_LOT = 0; ANIM_MUR = -1;
+    Constr cdecor = {0}, cdet = {0}; ANIM_MODE = 1; ANIM_LOT = 0; ANIM_MUR = -1;
     for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) if (types[y][x][0]) {
+        Constr *cd = !C.interieur && decorMenu(types[y][x]) ? &cdet : &cdecor;      /* les petites fleurs : pas dessinées au loin */
         DECOR_ANGLE = angles[y][x];
         COL_NOTE = bloqDecor[y][x]; COL_K0 = NCOLF; COL_SOL = hauteurSol(x + .5f, y + .5f);     /* les formes notent leur empreinte (rendu.h) */
-        int v0 = cd.n;
+        int v0 = cd->n;
         lumDebut(types[y][x], v3(x + .5f, 0, y + .5f), 0, 0);        /* ce qui brille éclaire autour (eclairage.h) */
-        decorPiece(&cd, types[y][x], x, y, types); lumFin();
+        decorPiece(cd, types[y][x], x, y, types); lumFin();
         if (C.haut[y][x] >= 40 && strcmp(types[y][x], "statue") && strcmp(types[y][x], "colonne")) {     /* un arbre : sa vraie hauteur, même redessiné dans l'admin */
-            float h = 0; for (int i = v0; i < cd.n; i++) { const float *d = cd.v + (size_t)i * VF; if (fabsf(d[0] - x - .5f) < .4f && fabsf(d[2] - y - .5f) < .4f) h = fmaxf(h, d[1] - COL_SOL); }
+            float h = 0; for (int i = v0; i < cd->n; i++) { const float *d = cd->v + (size_t)i * VF; if (fabsf(d[0] - x - .5f) < .4f && fabsf(d[2] - y - .5f) < .4f) h = fmaxf(h, d[1] - COL_SOL); }
             C.cime[y][x] = (unsigned char)clampf(h * 20, 0, 255); }
-        if (C.interieur) for (int i = v0; i < cd.n && !MUR_PLEIN[y][x]; i++) MUR_PLEIN[y][x] = cd.v[(size_t)i * VF + 1] - COL_SOL > .95f;      /* trop haut pour une fenêtre derrière */
+        if (C.interieur) for (int i = v0; i < cd->n && !MUR_PLEIN[y][x]; i++) MUR_PLEIN[y][x] = cd->v[(size_t)i * VF + 1] - COL_SOL > .95f;      /* trop haut pour une fenêtre derrière */
         COL_NOTE = 0;
-        saisonDecor(&cd, v0, types[y][x], v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f), x, y, 0);
-        natureAssouplir(&cd, v0, hauteurSol(x + .5f, y + .5f), natureSouple(types[y][x], x, y), x + .5f, y + .5f);      /* le vent (nature.h) */
+        saisonDecor(cd, v0, types[y][x], v3(x + .5f, hauteurSol(x + .5f, y + .5f), y + .5f), x, y, 0);
+        natureAssouplir(cd, v0, hauteurSol(x + .5f, y + .5f), natureSouple(types[y][x], x, y), x + .5f, y + .5f);      /* le vent (nature.h) */
         if (NCOLF > COL_K0) { COLDEB[y][x] = (unsigned short)COL_K0; COLNB[y][x] = (unsigned char)(NCOLF - COL_K0 > 255 ? 255 : NCOLF - COL_K0); C.bloque[y][x] = 3; }
     }
-    DECOR_ANGLE = DECOR_SANS_ANGLE; Constr cdet = {0}; DETAILS = &cdet;
+    DECOR_ANGLE = DECOR_SANS_ANGLE; DETAILS = &cdet;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) {
         int x = (int)jnum(o, "x", 0), y = (int)jnum(o, "y", 0);
         const char *ty = jstr(o, "type", "maison");
@@ -557,19 +560,19 @@ static int carteCharger(const char *id) {
         if (((!strcmp(id, "village-joueurs") && strcmp(ty, "serre")) || cJSON_IsTrue(cJSON_GetObjectItem(o, "joueur"))) && C.nfac < 16) {     /* la maison d'un terrain : dessinée à part, avec sa façade */
             C.fac[C.nfac].x = x; C.fac[C.nfac].y = y; snprintf(C.fac[C.nfac].orig, 24, "%s", ty); C.nfac++; }
         else {
-            int v0 = cd.n;
-            if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cd, ty, x, y); else batiment(&cd, ty, x, y);
-            if (strcmp(id, "village-joueurs")) enseignePoser(&cd, j, o);
-            lumFin(); saisonBatiment(&cd, v0, ty, x, y, 0);
+            int v0 = cdecor.n;
+            if (!strcmp(ty, "maison") || !strcmp(ty, "laboratoire") || !strcmp(ty, "nid-douillet") || !strcmp(ty, "maison-verte")) maison(&cdecor, ty, x, y); else batiment(&cdecor, ty, x, y);
+            if (strcmp(id, "village-joueurs")) enseignePoser(&cdecor, j, o);
+            lumFin(); saisonBatiment(&cdecor, v0, ty, x, y, 0);
         }
         lumFin();
         for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++)
             if (x + dx >= 0 && y + dy >= 0 && x + dx < C.L && y + dy < C.H) { C.bloque[y + dy][x + dx] = 1; C.haut[y + dy][x + dx] = 35; }
     }
     DECOR_ANGLE = DECOR_SANS_ANGLE; ANIM_MODE = 0; DETAILS = NULL;
-    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "entrees")) entreeGrotte(&cd, jstr(o, "type", ""), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "entrees")) entreeGrotte(&cdecor, jstr(o, "type", ""), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "habitants")) if (cJSON_IsTrue(cJSON_GetObjectItem(o, "panneau")))
-        panneauLisible(&cd, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
+        panneauLisible(&cdecor, (float)jnum(o, "x", 0) + .5f, (float)jnum(o, "y", 0) + .5f);
     static unsigned char parcIci[CARTE_MAX][CARTE_MAX]; memset(parcIci, 0, sizeof parcIci);      /* pas de touffes d'herbe dans un potager */
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "parcelles")) { int x = (int)jnum(o, "x", -1), y = (int)jnum(o, "y", -1); if (x >= 0 && y >= 0 && x < C.L && y < C.H) parcIci[y][x] = 1; }
     /* le terrain : un bloc par case, avec ses côtés quand la case voisine est plus basse */
@@ -602,10 +605,10 @@ static int carteCharger(const char *id) {
         if (solEau(C.sol[y][x])) {
             natureEauCase(&ce, x, y, couleurHex(C.sol[y][x] == 'm' ? "#2f86d8" : C.sol[y][x] == 'w' ? "#5a8a6a" : C.sol[y][x] == 'W' ? "#2a4a6a" : "#4aa3e8")); C.eauLa[y / BLOC][x / BLOC] = 1; }
     }
-    solsFin(); saisonTerrain(&cd);
+    solsFin(); saisonTerrain(&cdecor);
     /* le décor rejoint le terrain, puis tout est découpé en blocs */
-    for (int i = 0; i < cd.n; i++) { float *d = cd.v + (size_t)i * VF; cPointT(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
-    free(cd.v);
+    for (int i = 0; i < cdecor.n; i++) { float *d = cdecor.v + (size_t)i * VF; cPointT(&ct, v3(d[0], d[1], d[2]), v3(d[3], d[4], d[5]), v3(d[6], d[7], d[8]), d[9], d[10], d[11], d[12]); }
+    free(cdecor.v);
     C.nblocs = decouperEnBlocs(&ct, BLOC, C.blocs, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     if (cdet.n) C.ndetails = decouperEnBlocs(&cdet, BLOC, C.details, MAX_BLOCS, (C.L + BLOC - 1) / BLOC, (C.H + BLOC - 1) / BLOC);
     C.eau = envoyer(&ce);

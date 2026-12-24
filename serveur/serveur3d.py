@@ -378,7 +378,9 @@ def fusionner_json(ici, neuf, liste, cle):
 
 # Les cartes dont le plan a été refait (« plan » dans la carte ; le domaine du joueur et sa rue, tools/domaine3d.py) : le jeu ne marche plus avec
 # l'ancien plan, donc même changées sur le NAS elles prennent celui de la Release (l'ancienne reste dans l'historique de l'atelier).
-CARTES_REFAITES = ('ferme', 'village-joueurs')
+# Bourg-Trèfle (tools/bourg3d.py) : la carte dit où est passée chaque case (« deplace ») ; ce que steve y avait ajouté ou changé reste, à sa nouvelle
+# place, et tout ce qui montre une de ses cases dans un autre fichier gardé suit (atelier3d/plans.py).
+CARTES_REFAITES = ('ferme', 'village-joueurs', 'bourg-trefle', 'bourg-trefle-fete')
 
 
 def cartes_refaites(gardes=None):
@@ -392,38 +394,47 @@ def cartes_refaites(gardes=None):
     n = 0
     with z:
         neuf = lambda chemin: json.loads(z.read('animone3d/contenu/' + chemin).decode('utf-8'))
-        nouveaux = {}
+        nouveaux = {}; tables = {}
         for c in CARTES_REFAITES:
             try:
-                nouveaux[c] = int(neuf('cartes/%s.json' % c).get('plan') or 0)
+                x = neuf('cartes/%s.json' % c); nouveaux[c] = int(x.get('plan') or 0); tables[c] = x.get('deplace') or []
             except (KeyError, ValueError):
                 continue
         change = [c for c, p in nouveaux.items() if p > int(faits.get(c) or 0)]
         if not change:
             return 0
+        plans = atelier_module('plans') if any(tables[c] for c in change) else None
         def refaire(chemin, nom, ici, x):
             """Le fichier gardé « ici », avec le nouveau plan ; rien d'autre n'y change."""
             if nom in change:
-                return x if int(ici.get('plan') or 0) < nouveaux[nom] else ici
+                if int(ici.get('plan') or 0) >= nouveaux[nom]:
+                    return ici
+                return plans.refaire_carte(ici, x, nom=nom) if tables[nom] else x
+            if not nom and chemin != 'monde.json':          # (monde.json : ses x, y sont ceux de la carte du monde)
+                for c in change:
+                    if tables[c]:
+                        plans.deplacer_lieux(ici, c, tables[c])
             if nom:                                         # les passages qui y mènent : la case d'arrivée du nouveau plan
                 ou = {(p.get('x'), p.get('y'), p.get('carte')): p for p in x.get('passages') or []}
                 for p in ici.get('passages') or []:
                     q = ou.get((p.get('x'), p.get('y'), p.get('carte')))
                     if p.get('carte') in change and q:
                         p['vx'], p['vy'] = q.get('vx'), q.get('vy')
+                    elif tables.get(p.get('carte')) and p.get('carte') in change and isinstance(p.get('vx'), int) and p['vx'] >= 0:      # un passage ajouté là-bas
+                        p['vx'], p['vy'] = plans.deplacer_case(tables[p['carte']], p['vx'], p['vy'])
             elif chemin == 'monde.json':
                 ou = {q.get('carte'): q for q in x.get('zones') or []}
                 for q in ici.get('zones') or []:
                     if q.get('carte') in change and q['carte'] in ou:
                         q.update({k: ou[q['carte']][k] for k in ('arrivee', 'parent') if k in ou[q['carte']]})
-            else:                                           # les Grands Chantiers posés sur ces cartes
+            elif chemin == 'chantiers3d.json':              # les Grands Chantiers posés sur ces cartes
                 for k, q in x.items():
                     if isinstance(q, dict) and q.get('carte') in change and isinstance(ici.get(k), dict) and int(ici[k].get('plan') or 0) < int(q.get('plan') or 0):
                         ici[k] = q
             return ici
         for rel in gardes:
             chemin = rel[len('contenu/'):]; nom = chemin[len('cartes/'):-len('.json')] if chemin.startswith('cartes/') and chemin != 'cartes/liste.json' else ''
-            if not nom and chemin not in ('monde.json', 'chantiers3d.json'):
+            if not nom and (not chemin.endswith('.json') or '/' in chemin):
                 continue
             try:
                 l, x = atelier_lire(chemin), neuf(chemin)
@@ -431,7 +442,7 @@ def cartes_refaites(gardes=None):
                 continue
             avant = json.dumps(l['donnees'], sort_keys=True); ici = refaire(chemin, nom, l['donnees'], x)
             if json.dumps(ici, sort_keys=True) != avant:
-                atelier_ecrire(chemin, ici, l['version'], 'nouveau plan du domaine (Release)'); n += 1
+                atelier_ecrire(chemin, ici, l['version'], 'nouveau plan (Release)'); n += 1
             # et ce que les joueurs reçoivent déjà : la même retouche, sans publier le reste du brouillon
             pub = os.path.join(publie_dossier(), *chemin.split('/'))
             if BROUILLON and os.path.exists(pub):
@@ -444,10 +455,10 @@ def cartes_refaites(gardes=None):
                             f.write(json.dumps(ici, ensure_ascii=False, indent=1) + '\n')
                         os.replace(pub + '.tmp', pub)
                 except (OSError, ValueError, AttributeError) as e:
-                    journal('Nouveau plan du domaine, %s publié : %s' % (chemin, e))
+                    journal('Nouveau plan, %s publié : %s' % (chemin, e))
     r = maj_reglages(); r['plans'] = dict(faits, **nouveaux); maj_ecrire(r)
     if n:
-        journal('Nouveau plan du domaine : %d fichier(s) gardé(s) mis à jour' % n)
+        journal('Nouveau plan : %d fichier(s) gardé(s) mis à jour' % n)
     return n
 
 

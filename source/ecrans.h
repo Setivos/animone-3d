@@ -31,6 +31,8 @@ static void continuerMonde(void) {
     memset(&M, 0, sizeof M); M.camAngle = 0.5f;
     C.id[0] = 0;
     mondeEntrer(P.carte, P.x, P.z); M.angle = P.angle;
+    int x, z;                               /* la carte a changé depuis (le grand Bourg-Trèfle) : on ne reprend pas dans un mur */
+    if (!C.interieur && !M.surf && !P.barque.dedans && (C.bloque[M.caseZ][M.caseX] == 1 || (solEau(C.sol[M.caseZ][M.caseX]) && C.bloque[M.caseZ][M.caseX])) && duelCaseLibre(M.caseX, M.caseZ, &x, &z)) trPoser(x + .5f, z + .5f, P.angle);
 }
 static void continuer(void) {
     if (!charger()) { nouvellePartie(); return; }
@@ -283,7 +285,7 @@ static int menusEcrire(const char *dossier) {
     platMkdirP(dossier); char d[600]; snprintf(d, sizeof d, "%.590s/", dossier); platMkdirP(d); int n = 0;
     SDL_GL_GetDrawableSize(WIN, &ECR_L, &ECR_H); unsigned char *px = (unsigned char *)malloc((size_t)ECR_L * ECR_H * 4);
     char voir[600]; snprintf(voir, sizeof voir, ";%s;", getenv("ANIMONE3D_VOIR") ? getenv("ANIMONE3D_VOIR") : "");
-    const char *carte = "bourg-trefle"; ETAT = E_MONDE; histoireCharger(); heureForcee = 11; OPT.rencontres = 0; mondeEntrer(carte, 14.5f, 6.5f); M.banniere = 0; M.nlignes = 0; M.infoT = 0; P.argent = 12850; P.bulles = 14; P.n = 0; P.nsac = 0;
+    const char *carte = "bourg-trefle"; ETAT = E_MONDE; histoireCharger(); heureForcee = 11; OPT.rencontres = 0; mondeEntrer(carte, 24.5f, 8.5f); M.banniere = 0; M.nlignes = 0; M.infoT = 0; P.argent = 12850; P.bulles = 14; P.n = 0; P.nsac = 0;
     static const char *EQ[] = {"trefflin", "bulloutre", "mimouton"}; for (int k = 0; k < 6; k++) { int e = k * 7; for (int i = 0; k < 3 && i < NESP; i++) if (!strcmp(ESP[i].id, EQ[k])) e = i; P.equipe[P.n++] = nouveauMon(e, 8 + k * 5); }
     P.equipe[1].pv /= 3; snprintf(P.equipe[0].tenu, sizeof P.equipe[0].tenu, "amulette-feuille"); for (int i = 0; i < 80; i++) P.vus[i] = P.attrapes[i] = i % 5 != 3;
     { cJSON *o; int k = 0; cJSON_ArrayForEach(o, cJSON_GetObjectItem(OBJETS, "objets")) { const char *t = jstr(o, "type", ""); if (k++ % (!strcmp(t, "meuble") ? 9 : 2) == 0) sacAjouter(jstr(o, "id", ""), 1 + k * 7 % 23); } }

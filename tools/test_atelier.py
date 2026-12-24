@@ -165,7 +165,7 @@ def main():
         verif({'arcade-%s' % k for k in ('briques', 'labyrinthe', 'etoiles', 'gelees', 'pince')} <= set(co) and 'concours-baies' in co, "Salle d'arcade : le classement de la semaine des cinq jeux")
         # la Place des Jeux : aucun souci dans le dépôt, les fautes sont vues ; ses classements ; une liste de cartes gardée reçoit les nouvelles
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'transports'], 'Transports : aucun souci dans le dépôt')
-        l = api('atelier/lire', {'chemin': 'transports.json'}); T = l['donnees']; T['train']['gares'][0]['x'] = 7; T['train']['gares'][1]['ligne'] = 'fantome'; T['barque']['lieux'][0].update(x=3.5, y=6.5); T['monture']['selles'][0]['modele'] = 'selle-fantome'; T['monture']['jamais'].append('animone-fantome')
+        l = api('atelier/lire', {'chemin': 'transports.json'}); T = l['donnees']; T['train']['gares'][0]['x'] = 20; T['train']['gares'][1]['ligne'] = 'fantome'; T['barque']['lieux'][0].update(x=3.5, y=6.5); T['monture']['selles'][0]['modele'] = 'selle-fantome'; T['monture']['jamais'].append('animone-fantome')
         api('atelier/ecrire', {'chemin': 'transports.json', 'donnees': T, 'version': l['version']})
         verif(len([x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'transports']) == 5, 'Vérifier : gare sur un passage, ligne, barque à terre, selle et Animone inconnus des Transports')
         verif(not [x for x in api('atelier/verifier')['soucis'] if x['onglet'] == 'jeux3d'], 'Place des Jeux : aucun souci dans le dépôt')

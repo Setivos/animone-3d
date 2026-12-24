@@ -55,5 +55,5 @@ static void autotestAmbiance(void) {
     if (ATH.phase == 2 && AT.t > .3f) { verifier(AMB_OPT == 5 && fabsf(ambVol - .5f) < .01f, "option « Sons d'ambiance »"); capture("103-option-ambiance"); ATH.phase = 3; AT.t = 0; return; }
     if (ATH.phase == 3 && AT.t > .1f) {
         AMB.force = 0; AMB_OPT = opt; ambVol = opt * .1f; for (int i = 0; i < NBOUCLES; i++) CAN[i].but = 0;
-        MN.page = PG_AUCUNE; ETAT = E_MONDE; P = garde; SD.force[0] = 0; heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); ATH.phase = 0; suivante(); }
+        MN.page = PG_AUCUNE; ETAT = E_MONDE; P = garde; SD.force[0] = 0; heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 22.5f, 17.5f); ATH.phase = 0; suivante(); }
 }

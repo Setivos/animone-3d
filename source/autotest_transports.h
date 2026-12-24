@@ -45,7 +45,7 @@ static void autotestTransports(void) {
     case 18: if (AT.t < .4f) return; capture("111f-ile"); TRT_SUITE();
     case 19: if (AT.t < .1f) return; { Barque *b = &BQ.b[0]; M.x = b->cx + .5f; M.z = b->cz + 1.3f; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; } IN.a = 1; TRT_SUITE();
     case 20: if (AT.t < .1f) return; verifier(BQ.b[0].z == BQ.b[0].z0 && BQ.b[0].x == BQ.b[0].x0, "la cloche rappelle la barque"); P.ndrap = 0; drapChange(); poserDrap("visite:grand-lac"); poserDrap("visite:village-des-neiges");
-        mondeEntrer("bourg-trefle", 7.5f, 1.5f); for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].role, "gare")) { M.x = C.pnj[i].x; M.z = C.pnj[i].z + 1; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; } M.angle = PI; M.camAngle = .35f; CAMERA.voulu = 5; M.banniere = M.infoT = 0; TRT_SUITE();
+        mondeEntrer("bourg-trefle", 15.5f, 6.5f); for (int i = 0; i < C.npnj; i++) if (!strcmp(C.pnj[i].role, "gare")) { M.x = C.pnj[i].x; M.z = C.pnj[i].z + 1; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; } M.angle = PI; M.camAngle = .35f; CAMERA.voulu = 5; M.banniere = M.infoT = 0; TRT_SUITE();
     case 21: if (AT.t < .4f) return; capture("111g-gare"); TRT_SUITE();
     case 22: if (AT.t < .1f) return; IN.a = 1; TRT_SUITE();
     case 23: if (AT.t < .5f) return; { int o = 0; for (int i = 0; i < TPG.n; i++) o += gareOuverte(gareDe(TPG.l[i])); verifier(MN.page == PG_TRANSPORT && TPG.mode == TP_GARE && TPG.n == 6 && o == 2, "le chef de gare : six destinations, dont deux déjà visitées"); } capture("111h-destinations"); TRT_SUITE();
@@ -66,7 +66,7 @@ static void autotestTransports(void) {
     case 37: if (AT.t < .1f) return; C.id[0] = 0; mondeEntrer("port-rouille", 18.5f, 1.5f); TR.t = 0; M.camAngle = .3f; M.banniere = 0; CAMERA.voulu = 8; TRT_SUITE();
     case 38: if (TR.etat != TE_QUAI && AT.t < 9) return; capture("111q-port-rouille"); verifier(TR.etat == TE_QUAI && !TR.moi, "le train passe tout seul, de temps en temps"); TRT_SUITE();
     case 39: if (AT.t < .1f) return; SDL_Log("[test] transports : au plus %d appels, %d triangles", budgetA, budgetT); verifier(budgetA <= 300 && budgetT <= 150000, "budget d'une image avec les transports"); 
-        P = garde; sauvegarder(); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.voulu = CAM_CRANS[CAMERA.cran]; C.id[0] = 0; mondeEntrer("bourg-trefle", 10.5f, 8.5f); suivante(); return;
+        P = garde; sauvegarder(); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.voulu = CAM_CRANS[CAMERA.cran]; C.id[0] = 0; mondeEntrer("bourg-trefle", 24.5f, 11.8f); suivante(); return;
     }
     #undef TRT_SUITE
     #undef TRT_BUDGET

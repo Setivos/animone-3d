@@ -1691,15 +1691,15 @@
    "x": 22,
    "y": 35,
    "carte": "bourg-trefle",
-   "vx": 7,
-   "vy": 18
+   "vx": 9,
+   "vy": 29
   },
   {
    "x": 23,
    "y": 35,
    "carte": "bourg-trefle",
-   "vx": 7,
-   "vy": 18
+   "vx": 9,
+   "vy": 29
   }
  ],
  "ambiance": "jour",
