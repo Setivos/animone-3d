@@ -15,6 +15,8 @@ echo "compilé : build-pc/animone3d"
 [ "$1" = compiler ] && exit 0
 # sans le son : dans WSL, la musique des tests sortait sur les haut-parleurs du PC (ANIMONE3D_SON=1 pour l'entendre)
 [ -n "$ANIMONE3D_SON" ] || export SDL_AUDIODRIVER=dummy
+# la fausse manette de l'étape 112 : dans WSL, la fenêtre du jeu n'a pas le focus et SDL jetait les boutons
+export SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
 rm -rf /tmp/animone3d; mkdir -p /tmp/animone3d
 # une date fixe pour le scénario (sans fête ni événement du calendrier : une fête change les cartes et les répliques) ;
 # ANIMONE_DATE=… tools/test_pc.sh base pour essayer un autre jour
