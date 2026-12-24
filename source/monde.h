@@ -437,6 +437,26 @@ static void barrePV(float x, float y, float w, float h, float f) {
     if (f > 0) rectR(x, y, w * clampf(f, 0, 1), h, h / 2, C4(c, 1));
 }
 static int decorOuvert(void);      /* maison.h */
+/* en haut à gauche : l'heure du jeu et le temps qu'il fait (demande de steve, 2026-12-24). Dans une maison ou une grotte : l'heure seule. */
+static int heureMeteoVisible(void) { return enPromenade() && !decorOuvert(); }
+static const char *meteoNom(const char **ico) {
+    static const char *T[][3] = {{"pluie", "Pluie", "meteo-pluie"}, {"orage", "Orage", "meteo-orage"}, {"neige", "Neige", "meteo-neige"}, {"brume", "Brume", "meteo-brume"}, {"vent", "Vent", "meteo-vent"},
+        {"petales", "Pétales", "meteo-petales"}, {"feuilles", "Feuilles", "meteo-feuilles"}, {"lucioles", "Lucioles", "meteo-lucioles"}, {"soleil", "Grand soleil", "soleil"}};
+    *ico = estNuit() ? "lune" : "soleil";
+    if (!natureDehors()) return "";
+    for (int i = 0; i < (int)(sizeof T / sizeof *T); i++) if (!strcmp(C.meteo, T[i][0])) { *ico = T[i][2]; return T[i][1]; }
+    return estNuit() ? "Nuit claire" : "Beau temps";
+}
+static void heureTexte(char *b, size_t n) { int m = (int)(heureJeu() * 60 + .01f) % 1440; snprintf(b, n, "%d h %02d", m / 60, m % 60); }
+static void heureMeteoDessiner(void) {
+    if (!heureMeteoVisible()) return;
+    const char *ico, *nom = meteoNom(&ico); char h[16]; heureTexte(h, sizeof h);
+    float x = 12 * ECH, y = 10 * ECH, ht = 46 * ECH, lh = largeurTexte("00 h 00", 24 * ECH), w = 50 * ECH + lh + (nom[0] ? 24 * ECH + largeurTexte(nom, 20 * ECH) : 0) + 16 * ECH;
+    rectR(x, y + 3 * ECH, w, ht, ht / 2, C4(0x000000, .2f)); rectR(x, y, w, ht, ht / 2, C4(0xb98448, .95f)); rectR(x + 2.5f * ECH, y + 2.5f * ECH, w - 5 * ECH, ht - 5 * ECH, ht / 2 - 2.5f * ECH, C4(0xfffaf0, .95f));
+    uiIco(ico, x + 27 * ECH, y + ht / 2, 36 * ECH, 1);
+    texteC(h, x + 50 * ECH + lh / 2, y + 9 * ECH, 24 * ECH, C4(0x5a3a1c, 1));
+    if (nom[0]) { float s = x + 50 * ECH + lh + 12 * ECH; disque(s, y + ht / 2, 2.6f * ECH, C4(0xd9a877, 1)); texte(nom, s + 12 * ECH, y + 11 * ECH, 20 * ECH, C4(0x8a5a2b, 1)); }
+}
 static void mondeDessiner2D(void) {
     if (M.banniere > 0 && !photoActif()) {
         float a = clampf(M.banniere, 0, 1), w = largeurTexte(C.nom, 30 * ECH) + 70 * ECH;
@@ -467,6 +487,7 @@ static void mondeDessiner2D(void) {
             disque(DOIGTS[i].x0, DOIGTS[i].y0, 70 * ECH, C4(0xffffff, .18f)); disque(DOIGTS[i].x, DOIGTS[i].y, 30 * ECH, C4(0xffffff, .45f));
         }
     }
+    heureMeteoDessiner();            /* l'heure et la météo, en haut à gauche */
     feteDessiner2D();                /* le bandeau de la fête du moment (fetes.h) */
     enligneDessiner2D();
     duoDessiner2D();
