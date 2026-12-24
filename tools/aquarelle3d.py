@@ -258,7 +258,7 @@ def sentier():
               rencontres=renc(('fleurette', 26, 29, 28), ('papillonette', 26, 29, 24), ('bobinou', 26, 29, 20), ('pissenlune', 27, 30, 16, 'nuit'), ('cameleaf', 27, 30, 14), ('arcenciou', 29, 31, 4, 'rare')), variantes=nuances(('pastel', 30), ('menthe', 26), ('lavis', 26), ('arcenciel', 2)))
     c.route([(13, 21), (13, 16), (8, 14), (8, 9), (14, 7), (14, 0)]); c.route([(8, 11), (19, 13), (22, 9)], l=1); c.ellipse(21, 8, 3.4, 2.6, '~', '0'); c.ellipse(14, 17, 3, 2.2, '%')
     c.route([(13, 21), (13, 17)])
-    for x in (13, 14): c.passage(x, 21, 'bourg-trefle', 17, 8)
+    for x in (13, 14): c.passage(x, 21, 'bourg-trefle', 45, 7)
     for x in (14, 15): c.passage(x, 0, 'bourg-pastel', 17, 26)
     c.qui('Panneau', 12, 19, ['Val d\'Aquarelle.', 'Un pays peint à la main. Attention, peinture fraîche !'], panneau=True)
     c.combat('Peintre du dimanche Gaspard', 9, 10, "On n'est pas dimanche ? Tant pis, je peins quand même. En garde !", 'bobinou:28:lavis, fleurette:28:pastel', "J'ai fait une tache. Une très grosse tache.", 'x+', 2)
@@ -422,7 +422,7 @@ OBJETS = [{'id': 'nuancier', 'nom': 'Nuancier', 'type': 'cle', 'prix': 0, 'descr
 
 # ------------------------------------------------------------------------------------------------ les quêtes du val
 Q = quetes3d.NOUVELLES; _n = len(Q); _a = len(quetes3d.ACTEURS); quete, acteur = quetes3d.quete, quetes3d.acteur
-acteur('bourg-trefle', 18, 8, 'Peintre Lavande', 'yeux:grands-cils:7a5ab0,cheveux:chignon:9a7ad0,haut:tablier-chef:fdf6e8,bas:jupe:b8a0e4,chaussures:babies:6a4a8a,chapeau:bandeau:ffadcb,accessoire:sacoche:c89a62', ['Un bon tableau, on a envie d\'y entrer.', 'Au sens propre, je veux dire.'], si='badges-r1-1')
+acteur('bourg-trefle', 46, 7, 'Peintre Lavande', 'yeux:grands-cils:7a5ab0,cheveux:chignon:9a7ad0,haut:tablier-chef:fdf6e8,bas:jupe:b8a0e4,chaussures:babies:6a4a8a,chapeau:bandeau:ffadcb,accessoire:sacoche:c89a62', ['Un bon tableau, on a envie d\'y entrer.', 'Au sens propre, je veux dire.'], si='badges-r1-1')
 P1, P2, P3, P4 = 'le-tableau-pale', 'les-trois-pigments', 'le-badge-palette', 'les-couleurs-envolees'
 quete(P1, 'Le tableau pâle', ('bourg-trefle', 'Peintre Lavande'), "Le grand tableau de Lavande perd ses couleurs, un peu plus chaque jour. Elle en est sûre : quelque chose ne va pas DEDANS.",
       "[triste] Regarde mon tableau. Hier encore, il y avait un arc-en-ciel entier.|Je crois que quelqu'un vole ses couleurs... de l'intérieur.", "[surprise] Des Gommes ? Et un inconnu tout gris ?|Alors c'est vrai, ce que racontait ma grand-mère : dans les tableaux, il y a des gens.",
@@ -489,7 +489,7 @@ quete('le-tableau-cache', 'Le tableau caché', ('galerie-pastel', 'Conservateur 
 @decor('pinceau-perdu', 'Pinceau perdu', traversable=True)
 def _(m): m.f('cylindre', (-.05, .05, 0), (.03, .4, .03), BOIS, (0, 0, 82), 'bois-doux', 1, seg=6); m.f('cylindre', (.17, .08, 0), (.038, .07, .038), '#f2c14e', (0, 0, 82), seg=7); m.f('sphere', (.26, .095, 0), (.09, .045, .045), BLEU, (0, 0, -8), seg=8, lat=5); tache(m, .36, .012, .04, .08, BLEU, 4)
 CHAP = [{'id': 'aquarelle', 'quete': P4, 'numero': 'Chapitre à part', 'titre': 'Les Couleurs envolées', 'texte': ["Ce soir-là, à Bourg-Pastel, on a dansé jusqu'à ce que les lanternes s'éteignent.", "Et sur le mur de la Galerie, « Autoportrait d'un inconnu » a changé de nom.", "Il s'appelle maintenant : « Gribouille, en couleurs »."], 'suite': 'La suite : des quêtes nouvelles au Val d\'Aquarelle, et la revanche d\'Iris.'}]
-ACCES = [{'carte': 'bourg-trefle', 'x': 17, 'y': 6, 'decor': 'chevalet-geant', 'vers': 'sentier-des-pinceaux', 'vx': 14, 'vy': 19, 'si': 'badges-r1-1', 'refus': "Un tableau géant, posé là par une peintre. Il est joli, mais un peu pâle...|La toile est encore humide. Reviens avec un premier badge !"}]
+ACCES = [{'carte': 'bourg-trefle', 'x': 45, 'y': 4, 'decor': 'chevalet-geant', 'vers': 'sentier-des-pinceaux', 'vx': 14, 'vy': 19, 'si': 'badges-r1-1', 'refus': "Un tableau géant, posé là par une peintre. Il est joli, mais un peu pâle...|La toile est encore humide. Reviens avec un premier badge !"}]
 COUL = {'actif': True, 'region': 4, 'jaune': 'pigment-jaune', 'bleu': 'pigment-bleu', 'rouge': 'pigment-rouge', 'reste': .12}
 NIV = {'actif': True, 'region': 4, 'base': 30, 'ecart': -2, 'min': 8, 'max': 85}
 BADGE = {'id': 'palette', 'nom': 'Badge Palette', 'region': 4, 'ville': 'Bourg-Pastel', 'champion': 'Championne Iris', 'type': 'lumiere', 'couleur': '#ffadcb', 'couleur2': '#fff6d8', 'forme': 'etoile', 'seul3d': True}

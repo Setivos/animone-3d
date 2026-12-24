@@ -68,7 +68,7 @@ static void autotestVillage(float dt) {
         verifier(cmMontree("chez-bourg-trefle-lili") >= 0 && cmMontree("chez-bourg-trefle-lili") == cmMontree("bourg-trefle"), "la carte du monde montre son village"); ATVV.phase = 7; break;
     case 7: if (AT.t < .6f) break; VV_CAP("112f-chez-lili") { int i = -1; for (int k = 0; k < C.npnj; k++) if (VHB[k].r) i = k; histoireParler(&C.pnj[i]); verifier(VHB[i].act != VA_DORMIR && M.nlignes > 0, "on la réveille : elle se lève et répond"); M.nlignes = 0; M.apresLignes = NULL; vvtTemps(25); verifier(VHB[i].act == VA_DORMIR || VHB[i].etat == VE_VA, "puis elle retourne au lit");
         char c[56]; snprintf(c, sizeof c, "%s", C.id); for (int r = 0; r < VV.nr; r++) VV.r[r].quitte = -999; vvtAller(c, 2.6f, 3.2f, 14, "beau", "2026-12-14"); vvtTemps(3); for (int k = 0; k < C.npnj; k++) if (VHB[k].r) i = k; verifier(C.pnj[i].cache, "le jour, sa maison est vide"); }
-        P = garde; VV.force = 0; heureForcee = -1; meteoForcee[0] = 0; if (date[0]) setenv("ANIMONE_DATE", date, 1); CAMERA.voulu = 5; ATVV.phase = 0; ATVV.n = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); verifier(!VV.actif, "sans la vie du village, tout est comme avant"); suivante(); break;
+        P = garde; VV.force = 0; heureForcee = -1; meteoForcee[0] = 0; if (date[0]) setenv("ANIMONE_DATE", date, 1); CAMERA.voulu = 5; ATVV.phase = 0; ATVV.n = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); verifier(!VV.actif, "sans la vie du village, tout est comme avant"); suivante(); break;
     }
     #undef VV_CAP
     #undef VV_BUDGET

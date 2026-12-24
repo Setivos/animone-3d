@@ -417,7 +417,7 @@ def reglages():
     if os.path.exists(ch) and '--neuf' not in sys.argv: return
     r = {'_aide': 'Pêche, insectes et musée (source/faune.h, source/musee.h) : tout se règle dans l\'atelier → Musée. Une espèce de plus : une ligne de « especes » et son objet du même id dans objets.json.',
          'actif': True, 'indices': True,
-         'musee': {'nom': 'Musée du village', 'carte': 'bourg-trefle', 'x': 8, 'y': 2, 'batiment': 'musee', 'conservateur': 'Célestin'},
+         'musee': {'nom': 'Musée du village', 'carte': 'bourg-trefle', 'x': 16, 'y': 8, 'batiment': 'musee', 'conservateur': 'Célestin'},
          'peche': {'chancePoisson': 65, 'mer': ['recif-corail', 'lagon-turquoise', 'epaves-englouties', 'abysses', 'grotte-marine', 'plage-coquillages', 'plage-des-marees', 'port-bleu', 'port-maree', 'cote-du-phare', 'banquise'], 'sauf': []},
          'insectes': {'nombre': 5, 'cadence': 5, 'mefiance': 100, 'portee': 100, 'objet': 'filet-insectes', 'sauf': ['ligue-des-amis']},
          'raretes': [100, 45, 18, 7, 2.5], 'vente': 100, 'pieces': 20,
@@ -461,7 +461,7 @@ def cartes():
           [{'nom': 'Célestin', 'x': 6, 'y': 0, 'cheveux': '#d8d2cc', 'habit': '#6aa39a', 'id': 10, 'regard': 'y+', 'role': 'conservateur', 'texte': ['Bienvenue au musée !']},
            pan(4, 7, 'À gauche : l\'aquarium. À droite : la serre des insectes.', 'Dans le hall : les trouvailles des points brillants.'),
            vit('Vitrine des pierres', 3, 2, 'pierres', 20), vit('Vitrine des coquillages', 4, 2, 'coquillages', 21), vit('Vitrine des fossiles', 8, 2, 'fossiles', 22), vit('Vitrine des fleurs', 9, 2, 'fleurs', 23), vit('Vitrine des insectes trouvés', 3, 6, 'insectes', 24)],
-          [{'x': 6, 'y': 8, 'carte': 'bourg-trefle', 'vx': 8, 'vy': 5, 'porte': 'y+'}, {'x': 0, 'y': 4, 'carte': 'musee-aquarium', 'vx': 11, 'vy': 7, 'porte': 'x-'}, {'x': 12, 'y': 4, 'carte': 'musee-serre', 'vx': 1, 'vy': 7, 'porte': 'x+'}], (6, 8))
+          [{'x': 6, 'y': 8, 'carte': 'bourg-trefle', 'vx': 16, 'vy': 10, 'porte': 'y+'}, {'x': 0, 'y': 4, 'carte': 'musee-aquarium', 'vx': 11, 'vy': 7, 'porte': 'x-'}, {'x': 12, 'y': 4, 'carte': 'musee-serre', 'vx': 1, 'vy': 7, 'porte': 'x+'}], (6, 8))
     salle('musee-aquarium', 'Musée — l\'aquarium', 13, 9, 'q', [(0, 6, 12, 7, 'y')], '#cfe4f2',
           [('plante', 0, 0), ('lampe', 6, 0), ('plante', 12, 0), ('fauteuil', 3, 8), ('fauteuil', 9, 8)],
           [bac('Bassin de la rivière', 2, 3, 'riviere', 10), bac('Bassin du lac', 6, 3, 'lac', 11), bac('Bassin de la mer', 10, 3, 'mer', 12), pan(6, 8, 'L\'aquarium du village', 'Chaque poisson offert au musée nage ici. A devant un bassin : la liste.')],

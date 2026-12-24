@@ -19,7 +19,7 @@ static void autotestMusee(void) {
         verifier(NFAU == 72 && po == 36 && !vides && objets, "36 poissons et 36 insectes : un modèle, un prix et une description chacun"); verifier(vit, "chaque espèce a sa place dans un bassin ou un jardin du musée");
         ok = 1; for (m = 1; m <= 12; m++) ok &= mois[1][m] >= 12 && mois[0][m] >= 4; verifier(ok, "chaque mois a ses poissons et ses insectes");
         Faune *an = &FAU[fauneIdx("poisson-anguille")], *cp = &FAU[fauneIdx("insecte-cerisier")]; verifier(fauneHeureOk(an, 23) && fauneHeureOk(an, 3) && !fauneHeureOk(an, 12) && fauneMoisOk(an, 7) && !fauneMoisOk(an, 12) && fauneMoisOk(cp, 4) && !fauneMoisOk(cp, 5), "les mois et les heures (même après minuit)");
-        musDate("2026-05-12"); musAller("route-2", -1, -1, 0); ok = musEauPres(&px, &pz); if (!ok) { musAller("bourg-trefle", 6.5f, 8.5f, PI / 2); ok = musEauPres(&px, &pz); }
+        musDate("2026-05-12"); musAller("route-2", -1, -1, 0); ok = musEauPres(&px, &pz); if (!ok) { musAller("bourg-trefle", 20.5f, 14.5f, PI / 2); ok = musEauPres(&px, &pz); }
         verifier(ok, "de l'eau où pêcher"); musAller(C.id, px + .5f, pz + .5f, PI / 2); vus = 0; for (int i = 0; i < 60; i++) { int e = fauneTirer(1, fauneEau(px + 1, pz), -1, -1); vus += e >= 0 && fauneMaintenant(&FAU[e]) && FAU[e].poisson; } verifier(vus == 60, "on ne tire que des poissons de saison, de cette eau");
         verifier(pecheEssayer(), "lancer la ligne"); PE.fa = fauneIdx("poisson-truite"); PE.attente = 1.6f; M.camAngle = ang = -PI / 2 + .5f; CAMERA.voulu = 5; MU_FIN(1); }
     if (MU(1, 1.45f)) { capture("109a-ombre-du-poisson"); MU_FIN(2); }
@@ -44,10 +44,10 @@ static void autotestMusee(void) {
     if (ATH.phase == 7 && AT.t > 4) { verifier(0, "le papillon est attrapé"); MU_FIN(8); }
     if (MU(8, 1.8f)) { M.nlignes = 0; Insecte *s = &FA.i[1]; insNaitre(s, fauneIdx("insecte-coccinelle"), 2.5f, 5); if (!s->on) insNaitre(s, fauneIdx("insecte-coccinelle"), 1, 14); s->peur = 1.5f; ok = s->on; M.vitesse = 0; MU_FIN(9); }
     if (MU(9, .3f)) { verifier(ok && FA.i[1].etat == IN_FUIT, "un insecte effrayé s'enfuit"); memset(FA.i, 0, sizeof FA.i); heureForcee = 22;       /* la nuit : lucioles et insectes des arbres */
-        musAller("bourg-trefle", 5.5f, 9.5f, PI / 2); snprintf(FA.carte, sizeof FA.carte, "%s", C.id); static const char *Q[8] = {"insecte-luciole", "insecte-luciole", "insecte-luciole", "insecte-luciole-bleue", "insecte-phalene", "insecte-grillon", "insecte-araignee", "insecte-lucane"}; for (int i = 0; i < 8; i++) insNaitre(&FA.i[i], fauneIdx(Q[i]), 1.8f, 7); MU_FIN(10); }
+        musAller("bourg-trefle", 19.5f, 15.5f, PI / 2); snprintf(FA.carte, sizeof FA.carte, "%s", C.id); static const char *Q[8] = {"insecte-luciole", "insecte-luciole", "insecte-luciole", "insecte-luciole-bleue", "insecte-phalene", "insecte-grillon", "insecte-araignee", "insecte-lucane"}; for (int i = 0; i < 8; i++) insNaitre(&FA.i[i], fauneIdx(Q[i]), 1.8f, 7); MU_FIN(10); }
     if (MU(10, .6f)) { capture("109h-la-nuit"); MU_BUDGET("les insectes la nuit"); MU_FIN(101); }
     if (MU(101, .05f)) { heureForcee = 11; memset(FA.i, 0, sizeof FA.i);
-        musAller("bourg-trefle", 8.5f, 6.5f, PI); int por = -1; for (int k = 0; k < C.npass; k++) if (!strcmp(C.pass[k].carte, "musee")) por = k; verifier(por >= 0, "la porte du musée dans le village"); if (por >= 0) { ok = 1; int x = C.pass[por].x, y = C.pass[por].y; for (int k = 0; k < C.npnj; k++) ok &= fabsf(C.pnj[k].x - x - .5f) + fabsf(C.pnj[k].z - y - .5f) > 1; verifier(ok && !C.bloque[y + 1][x], "on peut entrer au musée"); musAller("bourg-trefle", x + .5f, y + 2.5f, PI); px = x; pz = y + 1; } M.camAngle = .35f; CAMERA.voulu = 9; MU_FIN(11); }
+        musAller("bourg-trefle", 22.5f, 12.5f, PI); int por = -1; for (int k = 0; k < C.npass; k++) if (!strcmp(C.pass[k].carte, "musee")) por = k; verifier(por >= 0, "la porte du musée dans le village"); if (por >= 0) { ok = 1; int x = C.pass[por].x, y = C.pass[por].y; for (int k = 0; k < C.npnj; k++) ok &= fabsf(C.pnj[k].x - x - .5f) + fabsf(C.pnj[k].z - y - .5f) > 1; verifier(ok && !C.bloque[y + 1][x], "on peut entrer au musée"); musAller("bourg-trefle", x + .5f, y + 2.5f, PI); px = x; pz = y + 1; } M.camAngle = .35f; CAMERA.voulu = 9; MU_FIN(11); }
     if (MU(11, .5f)) { capture("109i-le-musee"); MU_BUDGET("le village avec le musée"); MU_FIN(111); }
     if (MU(111, .05f)) { musAller("musee", 6.5f, 2.6f, PI); int s = 0; for (int k = 0; k < C.npass; k++) if (!strcmp(C.pass[k].carte, "bourg-trefle")) s = C.pass[k].vx == px && C.pass[k].vy == pz; verifier(s, "la sortie du musée ramène devant sa porte"); M.camAngle = 0; CAMERA.voulu = 7; P.nsac = 0; sacAjouter("poisson-truite", 1); sacAjouter("insecte-citron", 3); MU_FIN(12); }
     if (MU(12, .5f)) { capture("109j-le-hall"); MU_FIN(121); }
@@ -72,7 +72,7 @@ static void autotestMusee(void) {
     if (MU(21, .5f)) { capture("109q-carnet-insectes"); MU_FIN(211); }
     if (MU(211, .05f)) { IN.y = 1; MU_FIN(22); }
     if (MU(22, .4f)) { ok = MUS.moment && MUS.n > 0 && MUS.n < 36; for (int i = 0; i < MUS.n; i++) ok &= fauneMaintenant(&FAU[MUS.l[i]]); verifier(ok, "Y : seulement ceux du moment"); capture("109r-carnet-en-ce-moment"); verifier(glGetError() == GL_NO_ERROR, "pas d'erreur OpenGL au musée"); MU_FIN(20); }
-    if (MU(20, .05f)) { P = garde; FA.force = 0; memset(FA.i, 0, sizeof FA.i); MN.page = PG_AUCUNE; M.nlignes = 0; V.choix = 0; heureForcee = -1; meteoForcee[0] = 0; if (date0[0]) musDate(date0); else unsetenv("ANIMONE_DATE"); mondeEntrer("bourg-trefle", 8.5f, 11.5f); ATH.phase = 0; suivante(); }
+    if (MU(20, .05f)) { P = garde; FA.force = 0; memset(FA.i, 0, sizeof FA.i); MN.page = PG_AUCUNE; M.nlignes = 0; V.choix = 0; heureForcee = -1; meteoForcee[0] = 0; if (date0[0]) musDate(date0); else unsetenv("ANIMONE_DATE"); mondeEntrer("bourg-trefle", 22.5f, 17.5f); ATH.phase = 0; suivante(); }
 #undef MU
 #undef MU_FIN
 #undef MU_BUDGET

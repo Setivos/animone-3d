@@ -7,7 +7,8 @@
 2. Un fichier changé à la main sur le NAS est gardé à la Release suivante ; un nouveau fichier arrive.
 3. Un fichier retiré de la Release s'en va du NAS.
 4. Une Release déjà installée ne change rien.
-5. La page d'admin : mot de passe, état, consoles, envoi d'un fichier, retour au fichier de la Release, protection de /maj.
+5. Une carte au plan refait (domaine, Bourg-Trèfle) arrive même changée sur le NAS, sans perdre ce que steve y a ajouté.
+6. La page d'admin : mot de passe, état, consoles, envoi d'un fichier, retour au fichier de la Release, protection de /maj.
 """
 import io, json, os, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request, zipfile
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -93,7 +94,7 @@ def admin(base, d, lire):
     verifier(json.load(open(os.path.join(d, 'maj.json'))).get('jeton', 'jeton-essai') != 'vole', '/maj/jeton demande la connexion une fois le mot de passe choisi')
     urllib.request.urlopen(base + '/manifest.json?connu=&console=switch&version=11').read()
     code, e = api('etat')
-    verifier(code == 200 and e['installee'] == 15 and e['build'] == 15, 'l\'état dit la Release installée')
+    verifier(code == 200 and e['installee'] == 18 and e['build'] == 18, 'l\'état dit la Release installée')
     verifier(e['etats'].get('change') == 1, 'l\'état compte le fichier changé sur le NAS (a.json)')
     verifier(any(c['console'] == 'switch' and c['version'] == '11' for c in e['consoles']), 'la console qui a demandé le contenu est listée')
     verifier(api('envoyer?chemin=animones3d/x.glb', b'glTF-essai', brut=True)[0] == 200 and lire('animones3d/x.glb') == 'glTF-essai', 'envoyer un .glb')
@@ -112,6 +113,7 @@ def main():
     d = tempfile.mkdtemp(prefix='animone3d-maj-')
     shutil.copy(os.path.join(RACINE, 'serveur', 'serveur3d.py'), d)
     shutil.copy(os.path.join(RACINE, 'serveur', 'admin.html'), d)
+    shutil.copytree(os.path.join(RACINE, 'serveur', 'atelier3d'), os.path.join(d, 'atelier3d'))
     os.makedirs(os.path.join(d, 'contenu')); open(os.path.join(d, 'contenu', 'a.json'), 'w').write('{"vieux": 1}')
     port = port_libre(); base = 'http://127.0.0.1:%d' % port
     env = dict(os.environ, ANIMONE3D_MAJ_API='http://127.0.0.1:%d' % gh.server_address[1], ANIMONE3D_MAJ_AUTO='0',
@@ -183,7 +185,26 @@ def main():
         open(os.path.join(d, 'contenu', 'cartes', 'village-joueurs.json'), 'w', encoding='utf-8').write(carte(nom='retouchée', largeur=48, plan=2))
         paquet(14, dict(autres, **{'cartes/village-joueurs.json': carte(largeur=48, plan=2, meteo='pluie'), 'cartes/village-sakura.json': carte(passages=porte(24))})); installer(base)
         verifier(json.loads(lire('cartes/village-joueurs.json'))['nom'] == 'retouchée', '... une seule fois : ensuite, les retouches de steve sont gardées')
-        paquet(15, autres); installer(base)
+        # 3e. le grand Bourg-Trèfle (tools/bourg3d.py) : la carte changée sur le NAS prend le nouveau plan sans perdre ce que steve y a mis, et ce qui montre une de ses cases suit
+        lu = lambda *n: json.load(open(os.path.join(RACINE, *n), encoding='utf-8'))
+        neuf = lu('contenu', 'cartes', 'bourg-trefle.json'); vieux = lu('serveur', 'atelier3d', 'plans_avant.json')['bourg-trefle'][0]
+        jeux = lambda x, y, prix: json.dumps({'carte': 'bourg-trefle', 'x': x, 'y': y, 'prix': prix})
+        boutique = lambda vx, vy, **k: carte(passages=[{'x': 5, 'y': 8, 'carte': 'bourg-trefle', 'vx': vx, 'vy': vy}] + k.get('plus', []), nom=k.get('nom', 'x'))
+        paquet(15, dict(autres, **{'cartes/bourg-trefle.json': json.dumps(vieux), 'jeux3d.json': jeux(7, 19, 1), 'cartes/boutique.json': boutique(4, 14)})); installer(base)
+        mien = json.loads(json.dumps(vieux)); mien['nom'] = 'Le Bourg de steve'; mien['habitants'].append({'id': 950, 'nom': 'Bob', 'x': 7, 'y': 18, 'texte': ['Salut !']})
+        next(h for h in mien['habitants'] if h.get('nom') == 'Lili')['texte'] = ['Coucou steve !']
+        for n, j in (('cartes/bourg-trefle.json', json.dumps(mien)), ('jeux3d.json', jeux(7, 19, 99)), ('cartes/boutique.json', boutique(4, 14, nom='Chez steve', plus=[{'x': 1, 'y': 8, 'carte': 'bourg-trefle', 'vx': 7, 'vy': 18}]))):
+            open(os.path.join(d, 'contenu', *n.split('/')), 'w', encoding='utf-8').write(j)
+        paquet(16, dict(autres, **{'cartes/bourg-trefle.json': json.dumps(neuf), 'jeux3d.json': jeux(9, 30, 1), 'cartes/boutique.json': boutique(10, 17)})); installer(base)
+        v, j, b = (json.loads(lire(n)) for n in ('cartes/bourg-trefle.json', 'jeux3d.json', 'cartes/boutique.json')); h = {x.get('nom'): x for x in v['habitants']}
+        verifier(v['plan'] == 2 and (v['largeur'], v['hauteur']) == (50, 38) and v['maisons'] == neuf['maisons'] and v['passages'] == neuf['passages'], 'le grand Bourg-Trèfle arrive, même quand steve avait changé la carte')
+        verifier(v['nom'] == 'Le Bourg de steve' and (h['Bob']['x'], h['Bob']['y']) == (8, 29) and h['Lili']['texte'] == ['Coucou steve !'], "... avec le nom, l'habitant et la réplique de steve, à leur nouvelle place (Bob à côté du passage de l'arche)")
+        verifier(j == {'carte': 'bourg-trefle', 'x': 9, 'y': 30, 'prix': 99}, '... un réglage gardé montre la nouvelle case, son prix ne change pas')
+        verifier(b['nom'] == 'Chez steve' and [(p['vx'], p['vy']) for p in b['passages']] == [(10, 17), (9, 29)], '... les portes gardées arrivent au bon endroit, celle que steve a ajoutée aussi')
+        avant = lire('cartes/bourg-trefle.json'), lire('jeux3d.json')
+        paquet(17, dict(autres, **{'cartes/bourg-trefle.json': json.dumps(neuf), 'jeux3d.json': jeux(9, 30, 2), 'cartes/boutique.json': boutique(10, 17)})); installer(base)
+        verifier(avant == (lire('cartes/bourg-trefle.json'), lire('jeux3d.json')), '... une seule fois')
+        paquet(18, autres); installer(base)
         # 4. déjà à jour
         b = installer(base)
         verifier(b.get('nouveau') is False, 'une Release déjà installée ne change rien')

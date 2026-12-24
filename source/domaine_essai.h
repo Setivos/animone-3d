@@ -57,6 +57,6 @@ static void domaineEssai(void) {
         VQ.essai = 1; C.id[0] = 0; mondeEntrer(QUARTIER, 24.5f, 13.8f); doVue(24.5f, 14.5f, .1f, 13); ATH.phase = 5; AT.t = 0; return; }
     DO_CAPTURE(5, "113l-rue")
     if (ATH.phase == 5 && AT.t > .6f) { SDL_Log("[test] la rue : %d appels, %d triangles", STATS_IMAGE.appels, STATS_IMAGE.triangles); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "la rue du village tient le budget");
-        VQ.essai = 0; VQ.nen = 0; VQ.sortieX = -1; P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        VQ.essai = 0; VQ.nen = 0; VQ.sortieX = -1; P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
 }
 #undef DO_CAPTURE

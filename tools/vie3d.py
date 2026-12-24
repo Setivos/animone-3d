@@ -6,6 +6,7 @@
   python3 tools/vie3d.py --modeles   seulement les modèles 3D (étal, parapluie, balai, guirlande de lampions…)
   python3 tools/vie3d.py --chez      refait aussi l'intérieur des maisons (les changements faits dans l'éditeur sont perdus)
 
+Après l'avoir relancé sur un Bourg-Trèfle d'Animone 2D : tools/bourg3d.py (son grand plan).
 On peut le relancer : un village déjà agrandi ne change plus, et ce qui est déjà dans vie3d.json reste comme il est.
 Les réglages (horaires, activités, pluie, marché, fêtes) sont dans contenu/vie3d.json : atelier → Vie du village."""
 import glob, json, math, os, sys, unicodedata

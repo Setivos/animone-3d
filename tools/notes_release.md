@@ -2,20 +2,13 @@ Animone en 3D complète. Des personnages articulés et détaillés : six modèle
 
 **Nouveau dans cette version :**
 
-- **Le Val d'Aquarelle** : une 4e région de 12 cartes, qui reprend ses couleurs peu à peu, avec la championne Iris. On y entre par le tableau de Bourg-Trèfle, dès le premier badge.
-- **Quêtes** : 24 nouvelles et 38 enrichies, une flèche vers la quête suivie et un carnet à trois onglets.
-- **Vie du village** : 113 habitants ont leur maison, sortent le matin et rentrent dormir le soir ; marché le dimanche et fêtes de quartier.
-- **Pêche, insectes et musée** : 72 espèces selon le mois et l'heure, un filet, un carnet nature et un musée à Bourg-Trèfle.
-- **Transports** : selles et galop à dos d'Animone, barque, Grand Lac des Nénuphars et petit train entre 12 gares.
-- **Événements en ligne** : cinq chasses de fête (Noël, Nouvel An, semaine des cœurs, Pâques, Halloween), avec des surprises entre amis.
-- **Musiques et sons** : ils changent avec le lieu, la saison, l'heure et la météo (volume des sons d'ambiance dans les options).
-- **Sols extérieurs** refaits avec de vraies textures et des bords arrondis.
+- **Bourg-Trèfle, beaucoup plus grand** : deux fois et demie plus de place. Au nord, la grande rue avec le laboratoire, le musée, la maison de Mamie Rose et le Club des Cartes ; à l'est, le jardin des peintres et le quartier où habitent Lili, Eloi et Émile ; au sud, la place du raid ; à l'ouest, l'arche de la Place des Jeux. Des panneaux montrent le chemin. Le village en fête (Ligue gagnée) a le même plan.
+- **Le portail de raid redessiné** : une arche de pierres rondes, un petit géant endormi au-dessus, des cristaux et un tourbillon d'étoiles.
+- **Un seul domaine par joueur** : la ferme et le Village des Joueurs sont réunis, et tout se réaménage (bâtiments, enclos, potager, mare, chemins). Une partie d'avant garde ses plantes, ses Animones et ses meubles.
+- **L'heure et la météo** s'affichent en haut à gauche quand on se promène.
+- **Images plus légères** : ce que le brouillard cache déjà n'est plus dessiné, et les petites fleurs non plus quand elles sont loin.
 
-**Corrigé :**
-
-- **Manette de la Switch** : chaque bouton fait ce qui est écrit à l'écran. Attention, maintenant A valide et B revient (c'était l'inverse). Le stick choisit aussi dans les menus.
-- **Gestes** : labourer, arroser et les autres actions s'arrêtent d'elles-mêmes, ou dès qu'on marche.
-- **Enclos et ranch** : les Animones produisent de nouveau, et l'écran montre ce que donne chacun.
+**Sur le NAS** : si tu avais changé Bourg-Trèfle dans l'atelier, la carte prend le nouveau plan et garde tes ajouts à leur nouvelle place. L'ancienne reste dans l'historique de l'atelier.
 
 **Installer :**
 

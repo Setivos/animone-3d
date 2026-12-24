@@ -466,7 +466,7 @@ static int autotestEnLigne(float dt) {
         mondeEntrer("ma-maison-veranda", 3.5f, 2.6f); int ar = P.argent; verifier(C.maison && VQ.visite && voisinArroser(2, "ma-maison-veranda:101") && P.argent > ar, "on arrose sa plante, dans sa véranda");
         { cJSON *r = elDemande("quartier", NULL, 1), *t, *jj; int ok = 0; cJSON_ArrayForEach(t, cJSON_GetObjectItem(r, "terrains")) if (jnum(t, "n", 0) == 2) cJSON_ArrayForEach(jj, cJSON_GetObjectItem(t, "jardin")) ok |= !strcmp(jstr(jj, "ou", ""), "ma-maison-veranda:101") && jnum(jj, "arrose", 0) == 1; cJSON_Delete(r); verifier(ok, "le NAS la dit arrosée pour tout le monde"); }
         verifier(!voisinArroser(2, "ma-maison-veranda:101"), "pas deux fois la même"); M.nlignes = 0;
-        mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
+        mondeEntrer("bourg-trefle", 32.5f, 11.5f); atlSuite(); break; }
     /* ---- les concours des mini-jeux : le score part au NAS, le pupitre montre le classement de la semaine ---- */
     case 43: { int avant = P.argent; mondeEntrer("salle-dunebourg", 6.5f, 8.2f);
         Habitant *b = NULL, *pu = NULL; for (int i = 0; i < C.npnj; i++) { if (C.pnj[i].sorte == HB_MINIJEU && !strcmp(C.pnj[i].role, "course")) b = &C.pnj[i];
@@ -479,7 +479,7 @@ static int autotestEnLigne(float dt) {
         if (pu) { atDevant(pu); histoireParler(pu); }
         int vu = 0; for (int k = 0; k < M.nlignes; k++) if (strstr(M.lignes[k], "1. Sam : 55")) vu = 1;
         verifier(pu && vu, "au pupitre : Sam est premier de la semaine avec 55");
-        M.nlignes = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break; }
+        M.nlignes = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); atlSuite(); break; }
     /* ---- les photos du village (album.h, proposition 9) : Sam partage une photo, le panneau du village la montre, un cœur ---- */
     case 44: if (AT.t > .5f) { mondeEntrer(QUARTIER, 24.5f, 5.5f);
         Habitant *pa = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PHOTOS) pa = &C.pnj[i];
@@ -495,10 +495,10 @@ static int autotestEnLigne(float dt) {
     case 45: if (AT.t > .4f) { capture("99-photos-village"); atlSuite(); } break;
     case 46: ALV.vue = 0; atlSuite(); break;
     case 47: if (AT.t > .4f) { capture("99b-photo-village"); atlSuite(); } break;
-    case 48: AL.ouvert = 0; ALV.vue = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); atlSuite(); break;
+    case 48: AL.ouvert = 0; ALV.vue = -1; mondeEntrer("bourg-trefle", 32.5f, 11.5f); atlSuite(); break;
     /* l'événement en ligne du 13 décembre (evenements3d.h) : ce que je trouve compte pour tous, Lina partage et cache une surprise, un panier pour elle */
     case 49: M.nlignes = 0;      /* on attend en temps du jeu : une machine lente fait peu d'images par seconde */
-        if (!ATL.k) { ATL.k = 1; EV.force = 1; mondeEntrer("bourg-trefle", 13.5f, 5.5f); evtChoisir(); evtPlacerCarte(); verifier(evtOn() && !strcmp(EV.cle, "noel:2026") && EV.np > 0, "en ligne : la tournée des paquets"); sacAjouter("petit-paquet", 20); AT.t = 0; }
+        if (!ATL.k) { ATL.k = 1; EV.force = 1; mondeEntrer("bourg-trefle", 31.5f, 10.5f); evtChoisir(); evtPlacerCarte(); verifier(evtOn() && !strcmp(EV.cle, "noel:2026") && EV.np > 0, "en ligne : la tournée des paquets"); sacAjouter("petit-paquet", 20); AT.t = 0; }
         else if (ATL.k == 1) { if (AT.t < 4) break; ATL.k = 2;      /* le NAS sait que je suis sur la carte de Lina */
             if (EV.np) { evtEssaiPres(0); EV.p[0].or = 0; evtInteragir(); } }
         else if (EV.commun >= 3 && P.evt.part > 0) { verifier(P.evt.n == 1 && EV.commun == 3, "ma trouvaille et celles de Lina s'ajoutent"); atlSuite(); } else if (AT.t > 40) { SDL_Log("[test] à tous %d, moi %d, reçu %d", EV.commun, P.evt.n, P.evt.part); verifier(0, "le NAS compte les trouvailles, Lina partage les siennes"); atlSuite(); } break;
@@ -596,7 +596,7 @@ static int autotestTactile(float dt) {
     case 2: if (AT.t < 0.3f) break;
         if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2); break; }    /* toucher l'écran fait avancer le dialogue */
         verifier(ETAT == E_MONDE, "au doigt : le dialogue avance en touchant l'écran");
-        M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; M.y = hauteurSol(M.x, M.z); atlSuite();
+        M.camAngle = 0.8f; M.x = 30.5f; M.z = 11.5f; M.caseX = 30; M.caseZ = 11; M.y = hauteurSol(M.x, M.z); atlSuite();
         { const char *e = getenv("ANIMONE3D_ETAPE"); if (e && atoi(e) > 3) ATL.phase = atoi(e); } break;      /* essais : sauter à une étape (107 : la Place des Jeux) */
     case 3: if (AT.t > 0.6f) { capture("91-tactile-monde"); atlSuite(); } break;
     case 4: attTap(ECR_L - 90 * ECH, 50 * ECH); atlSuite(); break;                        /* le bouton Menu */
@@ -818,7 +818,7 @@ static int autotestTactile(float dt) {
     case 123: if (!ATL.k) { ATL.k = 1; AT.t = 0; MG.jeu = mjIdx("pince"); mjDemarrer(0); mjToile(); attTap(vx(700), vy(400)); }
         else if (AT.t > .25f) { verifier(AR.pc[0].etat != PC_BOUGE, "au doigt : toucher fait descendre la pince"); capture("105u-tactile-pince"); atlSuite(); } break;
     /* la page de l'événement (evenements3d.h) : prendre, changer d'onglet, échanger */
-    case 124: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); ETAT = E_MONDE; EV.force = 1; mondeEntrer("bourg-trefle", 13.5f, 5.5f); evtChoisir(); evtPlacerCarte(); M.nlignes = 0; P.evt.n = 6; P.evt.pal = 0; sacAjouter(evtMonnaie(), 90); menuOuvrir(); evtPageOuvrir(); MN.sel = 0; attBouton(PB_A); }
+    case 124: if (!ATL.k) { ATL.k = 1; AT.t = 0; memset(&MG, 0, sizeof MG); ETAT = E_MONDE; EV.force = 1; mondeEntrer("bourg-trefle", 31.5f, 10.5f); evtChoisir(); evtPlacerCarte(); M.nlignes = 0; P.evt.n = 6; P.evt.pal = 0; sacAjouter(evtMonnaie(), 90); menuOuvrir(); evtPageOuvrir(); MN.sel = 0; attBouton(PB_A); }
         else if (AT.t > .3f) { verifier(MN.page == PG_EVENEMENT && P.evt.pal == 1, "au doigt : l'événement : « Prendre » une récompense"); capture("98zc-tactile-evenement"); atlSuite(); } break;
     case 125: if (!ATL.k) { ATL.k = 1; AT.t = 0; attBalaye(1); }
         else if (AT.t > .3f) { verifier(EV.onglet == EO_VILLAGE, "au doigt : balayer change d'onglet"); atlSuite(); } break;
@@ -838,7 +838,7 @@ static int autotestTactile(float dt) {
         else if (ATL.k == 1 && AT.t > .2f) { ATL.k = 2; float by, bh, b[7]; for (int i = 0; i < DM.n; i++) if (!strcmp(DM.p[i].id, "enclos-animones")) { DEC.x = DM.p[i].x; DEC.z = DM.p[i].y; } decorBoutons(&by, &bh, &b[0], &b[1], &b[2], &b[3], &b[4], &b[5], &b[6], &w); attTap(b[4] + b[5] / 2, by + bh / 2); }
         else if (ATL.k == 2 && AT.t > .5f) { verifier(DEC.mode == 2 && DO.pris >= 0, "au doigt : « Déplacer », puis « Prendre »"); DEC.z++; ATL.k = 3; }
         else if (ATL.k == 3 && AT.t > .9f) { ATL.k = 4; capture("98ze-tactile-deplacer"); float by, bh, b[7]; decorBoutons(&by, &bh, &b[0], &b[1], &b[2], &b[3], &b[4], &b[5], &b[6], &w); attTap(b[4] + b[5] / 2, by + bh / 2); }
-        else if (ATL.k == 4 && AT.t > 1.4f) { Enclos *e = enclosDe(1); verifier(DO.pris < 0 && e && e->y0 == 10 && P.dom.n == 1, "au doigt : « Poser ici »"); decorFermer(); memset(&P.dom, 0, sizeof P.dom); C.id[0] = 0; mondeEntrer("bourg-trefle", 13.5f, 5.5f); atlSuite(); } } break;
+        else if (ATL.k == 4 && AT.t > 1.4f) { Enclos *e = enclosDe(1); verifier(DO.pris < 0 && e && e->y0 == 10 && P.dom.n == 1, "au doigt : « Poser ici »"); decorFermer(); memset(&P.dom, 0, sizeof P.dom); C.id[0] = 0; mondeEntrer("bourg-trefle", 31.5f, 10.5f); atlSuite(); } } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -858,10 +858,10 @@ static int autotestDuelCartes(float dt) {
         { int faux = 0; for (int k = 0; k < D3.ndep; k++) { char l[700]; int n = 0, an = 0; snprintf(l, sizeof l, "%s", D3.dep[k].cartes); for (char *t = strtok(l, ","); t; t = strtok(NULL, ",")) { int q = cdIdx(t); if (q < 0) faux++; else { n++; an += CD[q].sorte == CS_ANIMONE; } } if (n != DR.deck || an < 8) faux++; } verifier(!faux, "les decks de départ : 20 cartes qui existent"); }
         P.ncartes = P.ndeck = P.nboosters = 0; P.argent = 5000; P.dfJour[0] = 0; duelDeckDepart(); srand(7);
         for (int i = 0, n = 0; i < ncd && n < 90; i += 5) if (!CD[i].vis) { atdCarte(CD[i].id, 1 + i % 2, i % 45 == 0, CD[i].sorte == CS_ANIMONE && i % 4 == 0 ? 1 + i % VARI.n : 0); n++; }
-        C.id[0] = 0; mondeEntrer("bourg-trefle", 18.5f, 8.f); M.x = 16.6f; M.z = 8.6f; M.y = hauteurSol(M.x, M.z); M.caseX = 16; M.caseZ = 8; M.angle = 2.7f; M.camAngle = -.35f; CAMERA.cran = 1; CAMERA.voulu = 10; ATD_FIN();
-    case 1: ATD_VOIR(.8f, "100a-club-dehors"); { int p = 0; for (int i = 0; i < C.npass; i++) p |= !strcmp(C.pass[i].carte, "club-cartes") && C.pass[i].x == 18 && C.pass[i].y == 5; verifier(p, "le Club des Cartes est dans Bourg-Trèfle, avec sa porte"); }
+        C.id[0] = 0; mondeEntrer("bourg-trefle", 38.5f, 12.f); M.x = 37.6f; M.z = 13.f; M.y = hauteurSol(M.x, M.z); M.caseX = 37; M.caseZ = 13; M.angle = 2.7f; M.camAngle = -.35f; CAMERA.cran = 1; CAMERA.voulu = 10; ATD_FIN();
+    case 1: ATD_VOIR(.8f, "100a-club-dehors"); { int p = 0; for (int i = 0; i < C.npass; i++) p |= !strcmp(C.pass[i].carte, "club-cartes") && C.pass[i].x == 39 && C.pass[i].y == 10; verifier(p, "le Club des Cartes est dans Bourg-Trèfle, avec sa porte"); }
         C.id[0] = 0; mondeEntrer("club-cartes", 5, 7); CAMERA.voulu = 9; ATD_FIN();
-    case 2: ATD_VOIR(.8f, "100b-club-dedans"); { int m = 0, ho = 0, sort = 0; for (int i = 0; i < C.npnj; i++) { m += !strcmp(C.pnj[i].role, "cartes-club"); ho += !strcmp(C.pnj[i].role, "cartes-hote"); } for (int i = 0; i < C.npass; i++) sort |= !strcmp(C.pass[i].carte, "bourg-trefle") && C.pass[i].vx == 18 && C.pass[i].vy == 6;
+    case 2: ATD_VOIR(.8f, "100b-club-dedans"); { int m = 0, ho = 0, sort = 0; for (int i = 0; i < C.npnj; i++) { m += !strcmp(C.pnj[i].role, "cartes-club"); ho += !strcmp(C.pnj[i].role, "cartes-hote"); } for (int i = 0; i < C.npass; i++) sort |= !strcmp(C.pass[i].carte, "bourg-trefle") && C.pass[i].vx == 39 && C.pass[i].vy == 11;
             verifier(m == 6 && ho == 1 && sort, "le club : cinq membres, le champion de la semaine, l'hôte, et la porte qui ramène à Bourg-Trèfle"); }
         for (int i = 0; i < C.npnj; i++) if (clubMembre(&C.pnj[i]) == clubChampion()) duelDresseur(&C.pnj[i]);
         verifier(DLG.on && !duelPnj, "le champion attend trois victoires"); DLG.on = 0; for (int k = 0, q = 0; k < D3.nclub && q < clubBut(); k++) if (!D3.club[k].champion) { char cl[64]; clubCle(k, cl, sizeof cl); poserDrap(cl); q++; }
@@ -903,7 +903,7 @@ static int autotestDuelCartes(float dt) {
             sauvegarder(); int nv = 0; for (int i = 0; i < P.ncartes; i++) nv += P.cartes[i].var != 0; P.ncartes = 0; P.nboosters = 0; int ok = charger(); int nv2 = 0; for (int i = 0; i < P.ncartes; i++) nv2 += P.cartes[i].var != 0; cdVariantesTexte(t, v2, sizeof v2); (void)b;
             verifier(ok && nv && nv == nv2 && !strcmp(v1, v2) && boostersGardes() == bo, "la sauvegarde garde les variantes et les boosters"); }
         ATD_FIN();
-    default: D3F = 0; d3Fin(); DU.special = DU.specialVoulu = 0; DLG.on = 0; sub = SUB_NONE; CL.ok = 0; P = garde; sauvegarder(); OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); e = 0; suivante(); return 0;
+    default: D3F = 0; d3Fin(); DU.special = DU.specialVoulu = 0; DLG.on = 0; sub = SUB_NONE; CL.ok = 0; P = garde; sauvegarder(); OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); e = 0; suivante(); return 0;
     }
     #undef ATD_FIN
     #undef ATD_VOIR
@@ -999,7 +999,7 @@ static void autotestCraft(void) {
     if (CR(27, .1f)) { IN.droite = 1; CR_FIN(28); }
     if (CR(28, .1f)) { verifier(V.lieu == 1, "droite : les recettes de l'établi"); MN.page = PG_AUCUNE;
         /* les commandes des habitants */
-        C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); Habitant *h = atSorte(HB_COMMANDES), *e = NULL; for (i = 0; i < C.npnj; i++) if (C.pnj[i].id == 96031) e = &C.pnj[i];
+        C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); Habitant *h = atSorte(HB_COMMANDES), *e = NULL; for (i = 0; i < C.npnj; i++) if (C.pnj[i].id == 96031) e = &C.pnj[i];
         verifier(h && e && e->sorte == HB_ATELIER, "à Bourg-Trèfle : le tableau des commandes et un établi"); if (h) { atDevant(h); CAMERA.voulu = 5; } CR_FIN(29); }
     if (CR(29, .6f)) { M.banniere = M.infoT = 0; capture("99p7-tableau-des-commandes"); CR_FIN(30); }
     if (CR(30, .1f)) { Habitant *h = atSorte(HB_COMMANDES); if (h) histoireParler(h); verifier(MN.page == PG_COMMANDES && P.ncmd == 3, "trois commandes par jour");
@@ -1008,13 +1008,14 @@ static void autotestCraft(void) {
     if (CR(32, .1f)) { IN.a = 1; CR_FIN(33); }
     if (CR(33, .2f)) { verifier(P.ncmd && P.cmd[0].fait && P.argent == prix + P.cmd[0].prix && aDrap("plan:etabli-bibliotheque"), "livrer : des pièces et un plan de meuble"); capture("99p9-commande-livree");
         char *t = sauvegardeTexte(); Partie av = P; int ok = chargerTexte(t); free(t); verifier(ok && P.ncmd == av.ncmd && P.cmd[0].fait && !strcmp(P.cmd[0].id, av.cmd[0].id) && P.outil[OU_HACHE] == 1, "commandes et outils sont dans la sauvegarde"); CR_FIN(34); }
-    if (CR(34, .1f)) { MN.page = PG_AUCUNE; P = garde; P.drapVer++; RCO.force = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+    if (CR(34, .1f)) { MN.page = PG_AUCUNE; P = garde; P.drapVer++; RCO.force = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
 #undef CR
 #undef CR_FIN
 }
 #include "autotest_arcade.h"
 #include "autotest_transports.h"
 #include "autotest_village.h"
+#include "bourg_essai.h"
 #include "autotest_manette.h"
 #include "ambiance_essai.h"
 static int autotestMaj(float dt) {
@@ -1036,7 +1037,7 @@ static int autotestMaj(float dt) {
         suivante(); break;
     case 3:   /* passer le message de bienvenue */
         if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) IN.a = 1; break; }
-        if (AT.t > 1) { M.camAngle = 0.8f; M.x = 12.5f; M.z = 6.5f; M.caseX = 12; M.caseZ = 6; suivante();   /* à côté de la porte de Mamie Rose, pas dessus */
+        if (AT.t > 1) { M.camAngle = 0.8f; M.x = 30.5f; M.z = 11.5f; M.caseX = 30; M.caseZ = 11; suivante();   /* à côté de la porte de Mamie Rose, pas dessus */
             const char *e = getenv("ANIMONE3D_ETAPE"); if (e && atoi(e) > 4) AT.etape = atoi(e); }   /* essais : sauter à une étape (seule) */
         break;
     case 4:   /* marcher un peu, tourner la caméra */
@@ -1062,7 +1063,7 @@ static int autotestMaj(float dt) {
         verifier(P.equipe[0].pv == P.equipe[0].pvmax, "Mamie Rose soigne l'équipe");
         suivante(); break;
     case 7:   /* prendre le passage vers la Route 1 (au nord) */
-        if (AT.t < dt * 1.5f) { M.x = 10.5f; M.z = 2.5f; M.caseX = 10; M.caseZ = 2; M.camAngle = 0; }
+        if (AT.t < dt * 1.5f) { M.x = 24.5f; M.z = 2.5f; M.caseX = 24; M.caseZ = 2; M.camAngle = 0; }
         IN.my = -1;
         if (!strcmp(C.id, "route-1")) { verifier(1, "passage vers la Route 1"); suivante(); }
         else if (AT.t > 4) { verifier(0, "passage vers la Route 1"); suivante(); }
@@ -1167,7 +1168,7 @@ static int autotestMaj(float dt) {
         suivante(); break; }
     case 23: /* la caméra : 3 crans de zoom, recentrer derrière le joueur */
         if (AT.t < dt * 1.5f) {
-            mondeEntrer("bourg-trefle", 10.5f, 2.5f);
+            mondeEntrer("bourg-trefle", 24.5f, 2.5f);
             M.nlignes = 0; verifier(CAMERA.cran == 1 && CAM_CRANS[1] == 6.0f, "la caméra commence à 6 m");
         }
         if (fabsf(AT.t - 0.1f) < dt * 0.5f) { IN.zoom = 1; }
@@ -1350,7 +1351,7 @@ static int autotestMaj(float dt) {
             verifier(NESP >= 461, "les 461 Animones d'Animone sont là");
             int ok = 1; for (int i = 0; i < 10; i++) ok &= espece(i)->modele.mesh.n > 0 && espece(i)->modele.peau && espece(i)->modele.nlod == 2 && espece(i)->image.tex;
             verifier(ok, "chacun a son modèle 3D, son squelette, ses niveaux de détail et son image 2D");
-            mondeEntrer("route-1", 8.5f, 20.5f); mondeEntrer("bourg-trefle", 10.5f, 2.5f);   /* on revient : les promeneurs sont replacés */
+            mondeEntrer("route-1", 8.5f, 20.5f); mondeEntrer("bourg-trefle", 24.5f, 2.5f);   /* on revient : les promeneurs sont replacés */
             verifier(NPROM == 10, "10 Animones se promènent à Bourg-Trèfle");
             for (int i = 0; i < NPROM; i++) { AT.prom[i][0] = PROM[i].x; AT.prom[i][1] = PROM[i].z; }
             M.camAngle = PI; CAMERA.cran = 2;
@@ -1364,8 +1365,8 @@ static int autotestMaj(float dt) {
             verifier(bouge >= 5, "ils se promènent (la moitié au moins a bougé en 6 s)");
             verifier(libres, "aucun n'est dans un mur ni dans les hautes herbes");
             /* on les range devant la caméra pour la photo et le budget : les 10 à la fois */
-            for (int i = 0; i < NPROM; i++) { PROM[i].x = 6.5f + (i % 5) * 1.6f; PROM[i].z = 5.4f + (i / 5) * 1.6f; PROM[i].pause = 10; PROM[i].angle = 0; }
-            M.x = 9.7f; M.z = 11.6f; M.y = hauteurSol(M.x, M.z); M.camAngle = 0; CAMERA.cran = 2;
+            for (int i = 0; i < NPROM; i++) { PROM[i].x = 21.3f + (i % 5) * 1.6f; PROM[i].z = 11.4f + (i / 5) * 1.2f; PROM[i].pause = 10; PROM[i].angle = 0; }
+            M.x = 24.5f; M.z = 17.5f; M.y = hauteurSol(M.x, M.z); M.camAngle = 0; CAMERA.cran = 2;
             suivante();
         }
         break;
@@ -1412,16 +1413,16 @@ static int autotestMaj(float dt) {
         SDL_Log("[test] %d cartes dont %d intérieurs", NVALLEE, ATV.interieurs);
         verifier(ATV.interieurs >= 30, "les intérieurs de la Vallée (maisons, boutiques, arènes, nids…) sont là");
         verifier(ATV.pires[1] <= 150000, "toutes les cartes de la Vallée tiennent le budget (150 000 triangles)");
-        mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.camAngle = 0; CAMERA.cran = 1;
+        mondeEntrer("bourg-trefle", 32.5f, 11.5f); M.camAngle = 0; CAMERA.cran = 1;
         suivante(); break;
     case 40: /* entrer chez Mamie Rose par la porte, puis ressortir */
-        if (AT.t < dt * 1.5f) M.z = 5.5f;                    /* un pas vers la porte */
+        if (AT.t < dt * 1.5f) M.z = 10.5f;                   /* un pas vers la porte */
         if (fabsf(AT.t - 0.3f) < dt * 0.5f) {
             verifier(!strcmp(C.id, "maison-rose") && C.interieur, "la porte de la maison mène à l'intérieur");
             M.x = 3.5f; M.z = 4.5f; M.caseX = 3; M.caseZ = 4;
         }
         if (fabsf(AT.t - 0.4f) < dt * 0.5f) M.z = 5.5f;        /* et on ressort */
-        if (AT.t > 0.7f) { verifier(!strcmp(C.id, "bourg-trefle") && (int)M.x == 14 && (int)M.z == 5, "on ressort devant la maison"); suivante(); }
+        if (AT.t > 0.7f) { verifier(!strcmp(C.id, "bourg-trefle") && (int)M.x == 32 && (int)M.z == 10, "on ressort devant la maison"); suivante(); }
         break;
     case 41: { /* le combat complet : les effets des attaques, les états, la priorité */
         int ok = 1, prio = 0;
@@ -1775,7 +1776,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 2 && AT.t > 1.2f) {
             h = atHabitant("obstacle"); verifier(h && h->cache && !C.bloque[14][14] && aDrap("degage:route-1:10"), "un Animone Feuille démêle les ronces");
             if (ATH.i >= 0 && ATH.i < P.n) P.n = ATH.i;           /* on rend l'Animone prêté */
-            mondeEntrer("bourg-trefle", 20.5f, 17.5f); M.angle = 0; M.camAngle = atan2f(M.x - 20.5f, M.z - 19.5f) + .4f;
+            mondeEntrer("bourg-trefle", 41.5f, 31.5f); M.angle = 0; M.camAngle = atan2f(M.x - 41.5f, M.z - 33.5f) + .4f;
             h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_OBSTACLE && !strcmp(OBST[C.pnj[i].obst].id, "feu")) h = &C.pnj[i];
             verifier(h && !h->cache, "un feu de broussailles à Bourg-Trèfle");
             ATH.phase = 3; AT.t = 0; break; }
@@ -1905,7 +1906,7 @@ static int autotestMaj(float dt) {
             IN.a = 1; ATH.phase = 20; AT.t = 0; break; }
         if (ATH.phase == 20 && AT.t > .2f) {
             verifier(!strcmp(C.id, "port-bleu") && !MN.page && !C.bloque[(int)M.z][(int)M.x], "s'envoler jusqu'à Port-Bleu");
-            P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            P = garde; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 61: { /* la vie au village : réserve, ranch, pension et œufs, câlins, cuisine et plats, filon, collections, compétences */
         static Partie garde; Habitant *h;
@@ -1953,7 +1954,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 8 && AT.t > .6f) { capture("61-oeuf"); atLignesFinir(); ATH.phase = 9; AT.t = 0; break; }
         if (ATH.phase == 9) {       /* un câlin à l'Animone qui suit */
             V.choix = 0; M.nlignes = 0;     /* un bébé d'une couleur neuve (couleurs.h) : la question de son nom prendrait le A du câlin */
-            mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.suiv = v3(M.x, M.y, M.z + 1);
+            mondeEntrer("bourg-trefle", 32.5f, 11.5f); M.angle = 0; M.suiv = v3(M.x, M.y, M.z + 1);
             NBRI = 0;               /* les points brillants changent chaque jour : l'un d'eux devant nous prendrait le A */
             int caches[MAX_PNJ], nc = 0;     /* de même le marchand ambulant ou un joueur de cartes du jour, posés tout près */
             for (int i = 0; i < C.npnj && nc < MAX_PNJ; i++) { Habitant *hb = &C.pnj[i];
@@ -2026,7 +2027,7 @@ static int autotestMaj(float dt) {
             /* une boutique vend la pioche (objets selon les badges) */
             mondeEntrer("boutique", 1.5f, 1.5f); h = atHabitant("Capucine");
             if (h) { boutiqueOuvrir(h); int v = 0; for (int k = 0; k < h->nvend; k++) v |= !strcmp(h->vend[k], "pioche"); verifier(v, "la boutique vend une pioche"); MN.page = PG_AUCUNE; }
-            P = garde; NBRI = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; ATH.i = 0; suivante(); }
+            P = garde; NBRI = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; ATH.i = 0; suivante(); }
         break; }
     case 62: { /* le Village des Joueurs, sans NAS (VQ.essai) : choisir un terrain, le jardin, l'enclos, les voisins, la visite, la serre */
         static Partie garde; Habitant *h; char k[48];
@@ -2142,7 +2143,7 @@ static int autotestMaj(float dt) {
             verifier(P.njardin == 1 && !strcmp(P.jardin[0].ou, k), "on plante aussi dans la serre");
             char *t = sauvegardeTexte(); Partie avant = P; int ok = chargerTexte(t); free(t);
             verifier(ok && P.terrain == avant.terrain && P.njardin == 1 && !strcmp(P.jardin[0].ou, k) && P.reserve[0].ranch == 2, "le terrain, le jardin et l'enclos sont gardés dans la sauvegarde");
-            P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 63: { /* décorer sa maison (comme Animone 2D) : poser et ranger des meubles, le sol, les murs ; les vitrines du sous-sol */
         static Partie garde;
@@ -2272,7 +2273,7 @@ static int autotestMaj(float dt) {
             ATH.phase = 9; AT.t = 0; break; }
         if (ATH.phase == 9 && AT.t > .6f) { capture("71e-petits-objets"); ATH.phase = 10; AT.t = 0; break; }
         if (ATH.phase == 10) {
-            decorFermer(); P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            decorFermer(); P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 64: { /* au Village des Joueurs (sans NAS, VQ.essai) : la façade, les décorations du terrain, les jardiniers de l'enclos */
         static Partie garde;
@@ -2330,7 +2331,7 @@ static int autotestMaj(float dt) {
             verifier(C.bloque[P.dehors[0].z][P.dehors[0].x] == 1, "les décorations bloquent leur case");
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("72a-terrain"); ATH.phase = 2; AT.t = 0; break; }
-        if (ATH.phase == 2) { P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 2) { P = garde; VQ.essai = 0; VQ.nen = 0; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 65: { /* les mini-jeux des salles de jeux (sans NAS) : les huit bornes, la mémoire résolue, deux joueurs, le pupitre */
         static Partie garde; static const char *JEUX[8] = {"baies", "bulles", "memoire", "course", "rythme", "peche", "cache", "puzzle"};
@@ -2377,7 +2378,7 @@ static int autotestMaj(float dt) {
             verifier(pu && M.nlignes >= 3 && strstr(M.lignes[0], "Coupe des baies") && strstr(M.lignes[1], "NAS"), "le pupitre de la Coupe des baies (sans NAS : pas de classement)");
             M.nlignes = 0; M.x = 6.5f; M.z = 8.2f; M.angle = PI; M.camAngle = 0; atCamLibre(); ATH.phase = 7; AT.t = 0; break; }
         if (ATH.phase == 7 && AT.t > .5f) { capture("73k-salle-de-jeux"); ATH.phase = 8; break; }
-        if (ATH.phase == 8) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 8) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 66: { /* Mon apparence (apparence.h, garde_robe.h) : coiffure, haut, bas, chaussures, chapeau, accessoire, couleurs ; tenues fermées */
         static Partie garde, copie;
@@ -2433,10 +2434,10 @@ static int autotestMaj(float dt) {
             memset(&IN, 0, sizeof IN); IN.b = 1; grPageMaj(1); memset(&IN, 0, sizeof IN);
             verifier(MN.page == PG_MENU && lookPiece(&P.look, AP_HAUT) != apIdx("cape"), "en sortant, la cape fermée n'est pas gardée");
             MN.page = PG_AUCUNE;
-            mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.angle = 0; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
+            mondeEntrer("bourg-trefle", 32.5f, 11.5f); M.angle = 0; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
             ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5 && AT.t > .6f) { capture("74c-heros-habille"); ATH.phase = 6; break; }
-        if (ATH.phase == 6) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 6) { P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 67: { /* les hauteurs du sol (atelier → Cartes, demande de steve) : chaque chiffre = un cran de 30 cm, plus seulement 0, 1 et 2 */
         verifier(hauteurNiv(1) == 0 && fabsf(hauteurNiv(2) - .3f) < 1e-4f && fabsf(hauteurNiv(3) - .6f) < 1e-4f && fabsf(hauteurNiv(9) - 2.4f) < 1e-4f && hauteurNiv(0) < 0,
@@ -2455,7 +2456,7 @@ static int autotestMaj(float dt) {
     case 68: { /* l'apparence des habitants (atelier → Habitants, pnj3d.json) : par habitant ("<carte>:<id>") et par nom */
         if (ATH.phase == 0) {
             heureForcee = 14; M.infoT = 0;
-            C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 10.5f);
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 26.5f, 16.5f);
             int mr = habitantId(4), n0 = 0, tous = 1;      /* ceux de la carte (pas ceux que le jeu ajoute : joueurs de cartes, marchands, fantômes) */
             for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].pm.c.vbo) tous = 0;
             verifier(tous, "chaque habitant a un corps et des jambes");
@@ -2473,7 +2474,7 @@ static int autotestMaj(float dt) {
             PNJ_J = cJSON_Parse("{\"habitants\":{\"bourg-trefle:4\":\"peau::e0a87a,cheveux:chignon:e2e2e6,haut:robe:b49bff,bas:-:3d4f7a,chaussures:sandales:6b4426,chapeau:paille:d9c08a,accessoire:echarpe:e5544b\"},"
                                 "\"noms\":{\"Archiviste Eloi\":\"cheveux:carre:4a3328,haut:veste:3b4b6b,bas:pantalon:2f3a4a,chaussures:bottes:2f3a4a,chapeau:haut-de-forme:2a2a33,accessoire:lunettes:2a2a33\"}}");
             PNJ_LU = 1;
-            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.3f, 10.6f);
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 28.3f, 16.6f);
             mr = habitantId(4); int el = habitantId(31);
             verifier(mr >= 0 && C.pnj[mr].pm.c.n != n0 && C.pnj[mr].pm.c.vbo, "Mamie Rose a l'apparence choisie dans l'atelier");
             { Look l; pnjLook(&C.pnj[mr], "#000000", "#000000", &l); verifier(lookPiece(&l, AP_CHAPEAU) == apIdx("paille") && lookPiece(&l, AP_BAS) < 0, "son chapeau de paille, sans bas (robe)"); }
@@ -2484,12 +2485,12 @@ static int autotestMaj(float dt) {
             M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("75-habitants"); ATH.phase = 2; break; }
-        if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 69: { /* l'éditeur de cartes (atelier, demande de steve) : décors tournés, habitants qui marchent au hasard ou suivent un trajet, qui donnent un objet */
-        mondeEntrer("bourg-trefle", 14.5f, 6.5f);
-        {   /* collisions à la forme des modèles (steve) : on tourne autour du lampadaire (8, 14) ; on bute contre son poteau */
-            int lx = 8, lz = 14, n = COLNB[lz][lx]; float r = 1;
+        mondeEntrer("bourg-trefle", 32.5f, 11.5f);
+        {   /* collisions à la forme des modèles (steve) : on tourne autour du lampadaire (28, 13) ; on bute contre son poteau */
+            int lx = 28, lz = 13, n = COLNB[lz][lx]; float r = 1;
             for (int k = COLDEB[lz][lx]; k < COLDEB[lz][lx] + n; k++) r = fminf(r, COLF[k].rond ? COLF[k].ex : 1);
             verifier(C.bloque[lz][lx] == 3 && n >= 1 && r < .15f, "le lampadaire ne bloque que son poteau");
             float x = lx - .1f, z = lz + .5f; physDeplacer(&x, &z, 1.2f, 0, .24f);
@@ -2546,7 +2547,7 @@ static int autotestMaj(float dt) {
             verifier(apres == avant + 2 && sacCompte("baie-douce") == apres, "« donne un objet » : deux baies, une seule fois");
             donner("baie-douce", -2); oterDrap(k); M.nlignes = 0; h->cadeau[0] = 0;
         }
-        C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.nlignes = 0;
+        C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); M.nlignes = 0;
         suivante(); break; }
     case 70: { /* le corps de base et le visage (admin → Personnages : corps, visage, yeux, nez, joues), pour le héros et les habitants */
         static Partie garde;
@@ -2596,7 +2597,7 @@ static int autotestMaj(float dt) {
             MN.page = PG_AUCUNE; P.look.taille = 0;
             if (PNJ_J) cJSON_Delete(PNJ_J);
             PNJ_J = cJSON_Parse("{\"habitants\":{\"bourg-trefle:4\":\"cheveux:couettes:e5b94a,haut:t-shirt:e5544b,bas:short:3d4f7a,taille:62\"}}"); PNJ_LU = 1;
-            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.3f, 10.6f);
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 28.3f, 16.6f);
             int mr = habitantId(4);
             verifier(mr >= 0 && fabsf(C.pnj[mr].pm.e - .62f) < 1e-3f && C.pnj[mr].pm.c.n > 0, "un habitant enfant (taille 62 %, atelier → Habitants)");
             if (mr >= 0) atDevant(&C.pnj[mr]);
@@ -2606,7 +2607,7 @@ static int autotestMaj(float dt) {
             float d = M.angle - M.camAngle; IN.mx = sinf(d); IN.my = cosf(d);    /* droit devant (le sens de monde.h) */
             if (AT.t > .45f) { verifier(M.marche > 0, "le héros marche"); capture("77-taille-bras"); ATH.phase = 2; }
             break; }
-        if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; P = garde; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 2) { if (PNJ_J) cJSON_Delete(PNJ_J); PNJ_J = NULL; PNJ_LU = 0; P = garde; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 72: { /* les textures (admin → Modèles 3D → Textures, demande de steve) : l'atlas, les formes texturées, les .glb importés */
         if (ATH.phase == 0) {
@@ -2669,11 +2670,11 @@ static int autotestMaj(float dt) {
                     if (i == 1) cJSON_AddStringToObject(f, "texture", "brique");
                     if (i == 10) { cJSON_AddStringToObject(f, "texture", "tuiles"); cJSON_ReplaceItemInObject(f, "couleur", cJSON_CreateString("#ffffff")); }
                     i++; } }
-            heureForcee = 14; M.infoT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 7.8f);
+            heureForcee = 14; M.infoT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 12.8f);
             M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("78-textures"); ATH.phase = 2; break; }
-        if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+        if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f);
             ATH.phase = 0; suivante(); }
         break; }
     case 73: { /* peindre sur les modèles (admin → Modèles 3D → Peindre sur le modèle, demande de steve 2026-12-15) : chaque face d'une
@@ -2725,11 +2726,11 @@ static int autotestMaj(float dt) {
                     for (int k = 0; k < 6; k++) { int cc = (i * 8 + k) % 64; int r[4] = {(cc % 8) * 32, (cc / 8) * 32, 32, 32}; cJSON_AddItemToArray(il, cJSON_CreateIntArray(r, 4)); }
                     cJSON_AddItemToObject(fo, "ilots", il); cJSON_AddStringToObject(fo, "peinture", "peintures/essai.png"); i++; } }
             CONTENU_NAS = nasAvant;
-            heureForcee = 14; M.infoT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 7.8f);
+            heureForcee = 14; M.infoT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 12.8f);
             M.angle = PI; M.camAngle = PI; CAMERA.cran = 0; atCamLibre();
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("79-peinture"); ATH.phase = 2; break; }
-        if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f);
+        if (ATH.phase == 2) { cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f);
             ATH.phase = 0; suivante(); }
         break; }
     case 74: { /* les variantes (demande de steve, 2026-12-15) : un style de meuble ou une variante de décor a son propre modèle et ses textures */
@@ -2765,7 +2766,7 @@ static int autotestMaj(float dt) {
             ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .6f) { capture("80-variantes"); ATH.phase = 2; break; }
         if (ATH.phase == 2) { P = garde; cJSON_Delete(MEUBLES_J); MEUBLES_J = NULL; MEUBLES_LU = 0; cJSON_Delete(DECORS_J); DECORS_J = NULL; DECORS_LU = 0; NMEUB = 0;
-            heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 75: { /* une partie d'Animone 2D convertie (convertir2d.py, demande de steve, 2026-12-17) ; préparée par test_pc.sh : tools/sauvegarde2d_essai.py */
         static Partie garde;
@@ -2786,7 +2787,7 @@ static int autotestMaj(float dt) {
             oterDrap("badge-feuille"); verifier(!aDrap("badge-feuille") && aDrap("visite:route-1"), "un drapeau retiré ne se retrouve plus");
             P.look.taille = 100; C.id[0] = 0; mondeEntrer(P.carte, P.x, P.z); M.infoT = 0; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > 1.f) { capture("81-partie-2d"); ATH.phase = 2; break; }
-        if (ATH.phase == 2) { P = garde; verifier(aDrap("badge-flocon"), "la partie du scénario est revenue"); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 2) { P = garde; verifier(aDrap("badge-flocon"), "la partie du scénario est revenue"); C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 76: { /* les régions 2 et 3, Brumefer et l'Archipel (demande de steve, 2026-12-17) : chaque carte, puis la glace, le bateau, les revanches, la carte du monde, les badges */
         static Partie garde; static cJSON *liste; static int i, vues, ko, pireT, pireA; static char pire[40];
@@ -2850,7 +2851,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 51) { poserDrap("badge-flocon"); MN.page = PG_BADGES; MN.sel = 0; memset(&IN, 0, sizeof IN); IN.rb = 1; menusMaj(dt); IN.rb = 0;
             verifier(BADGES[MN.sel].region == 2 && (!MN.sel || BADGES[MN.sel - 1].region == 1), "les badges : une page par région"); ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 6 && AT.t > .3f) { capture("87-badges-brumefer"); ATH.phase = 7; break; }
-        if (ATH.phase == 7) { MN.page = PG_AUCUNE; P = garde; drapChange(); heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 7) { MN.page = PG_AUCUNE; P = garde; drapChange(); heureForcee = -1; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 77: { /* le sac en combat (demande de steve, 2026-12-17) : les Bulles, les soins, pour qui */
         static Partie garde; int l[MAX_SAC + 1];
@@ -2881,7 +2882,7 @@ static int autotestMaj(float dt) {
             B.dresseur = 1; sacOuvrirCombat(); verifier(SACC.poche == 1 && bulleRefus() != NULL, "contre un dresseur : les soins tout de suite, pas de Bulle"); B.dresseur = 0;
             /* relever un Animone K.O. pendant le combat */
             if (P.n > 1) { int k = B.moi ? 0 : 1; P.equipe[k].pv = 0; B.etat = B_MENU; sacUtiliserCombat("etoile-reveil", k); verifier(P.equipe[k].pv > 0 && sacCompte("etoile-reveil") == 0, "l'Étoile Réveil relève un Animone K.O."); }
-            B.apres = NULL; B.nev = B.iev = 0; B.issue = 0; ETAT = E_MONDE; P = garde; drapChange(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            B.apres = NULL; B.nev = B.iev = 0; B.issue = 0; ETAT = E_MONDE; P = garde; drapChange(); C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 78: { /* le temps du jeu donné par le NAS (admin → Temps et météo, demande de steve 2026-12-20) : plus vite que l'horloge, la même météo pour tous */
         static char envH[16]; static int rencontres;
@@ -2905,22 +2906,22 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 2) {
             tempsLire("{\"s\":43200,\"v\":0}", 0); verifier(!estNuit() && fabsf(heureJeu() - 12) < .01f, "le temps arrêté à midi");
             TJ.ok = 0; TJ.meteo[0] = 0; OPT.rencontres = rencontres; if (envH[0]) setenv("ANIMONE_HEURE", envH, 1);
-            meteoMaj(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            meteoMaj(); C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 79: { /* le village qui grandit (proposition 10) : l'échafaudage du Grand Chantier monte ; fini, le pont est sur l'étang.
                   Et le panneau des photos du Village des Joueurs (proposition 9 ; sans NAS : il le dit) */
         if (ATH.phase == 0) { OPT.rencontres = 0; heureForcee = 12;
             cJSON *ch = cJSON_Parse("{\"id\":\"pont-riviere\",\"nom\":\"Le pont de la rivière\",\"avance\":60}"); chantier3dLire(ch); cJSON_Delete(ch);
-            C.id[0] = 0; mondeEntrer("bourg-trefle", 4.5f, 8.5f);
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 18.5f, 14.5f);
             Habitant *h = NULL; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CHANTIER) h = &C.pnj[i];
-            verifier(h && h->rx0 == 6 && h->rz0 == 8 && C.bloque[8][6] && C.sol[9][8] == '~', "le chantier du pont en cours : l'échafaudage à sa place, l'étang encore sans pont");
+            verifier(h && h->rx0 == 20 && h->rz0 == 14 && C.bloque[14][20] && C.sol[15][22] == '~', "le chantier du pont en cours : l'échafaudage à sa place, l'étang encore sans pont");
             M.angle = PI / 2; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1 && AT.t > .5f) { capture("99c-chantier-en-cours"); ATH.phase = 2; break; }
         if (ATH.phase == 2) {
-            poserDrap("chantier:pont-riviere"); CHT.connu = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 4.5f, 8.5f);
+            poserDrap("chantier:pont-riviere"); CHT.connu = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 18.5f, 14.5f);
             int hab = 0; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_CHANTIER && !C.pnj[i].cache) hab = 1;
-            verifier(!hab && C.sol[9][7] == 'p' && C.sol[9][12] == 'p', "le chantier fini : plus d'échafaudage, le pont traverse l'étang");
-            M.x = 7.5f; M.z = 9.5f; M.y = hauteurSol(M.x, M.z); M.caseX = 7; M.caseZ = 9;
+            verifier(!hab && C.sol[15][21] == 'p' && C.sol[15][26] == 'p', "le chantier fini : plus d'échafaudage, le pont traverse l'étang");
+            M.x = 21.5f; M.z = 15.5f; M.y = hauteurSol(M.x, M.z); M.caseX = 21; M.caseZ = 15;
             ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3 && AT.t > .5f) { capture("99d-chantier-fini"); ATH.phase = 4; break; }
         if (ATH.phase == 4) {
@@ -2930,7 +2931,7 @@ static int autotestMaj(float dt) {
             verifier(pa && AL.ouvert && AL.village && ALV.n == 0 && strstr(ALV.msg, "en ligne"), "le panneau des photos du village (sans NAS, il demande de jouer en ligne)");
             ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5 && AT.t > .4f) { capture("99e-photos-hors-ligne"); ATH.phase = 6; break; }
-        if (ATH.phase == 6) { AL.ouvert = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 6) { AL.ouvert = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 80: { /* l'Animone en liberté (proposition 11) : on s'arrête, il va cueillir l'arbuste, puis il flaire la cachette du jour */
         if (ATH.phase == 0) { CP.force = 1; OPT.rencontres = 0; heureForcee = 12; M.monture = 0; M.surf = 0; PHYS_EAU = 0; V.calin = 0; M.nlignes = 0; MN.page = PG_AUCUNE;
@@ -2958,7 +2959,7 @@ static int autotestMaj(float dt) {
             int n0 = P.ncollecPris; M.x = CP.cx + .5f; M.z = CP.cz + .5f; M.caseX = CP.cx; M.caseZ = CP.cz; M.nlignes = 0;
             verifier(CP.revele && vieInteragir() && P.ncollecPris == n0 + 1, "le joueur fouille la cachette avec A");
             M.nlignes = 0; M.vitesse = 2; verifier(!compagnonMaj(1.f / 60) && CP.etat == CP_SUIT, "le joueur repart : l'Animone revient le suivre");
-            CP.force = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            CP.force = 0; heureForcee = -1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 81: { /* les coiffures homme et les barbes (demande de steve 2026-12-21) : partie « barbe », captures 99h à 99j */
         static Partie garde;
@@ -2989,7 +2990,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 4) { AT.planche = 5; ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5 && AT.t > .3f) { capture("99j-barbes"); ATH.phase = 6; break; }
         if (ATH.phase == 6) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
-            P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            P = garde; heureForcee = -1; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 82: { /* décors, sol et maisons (demande de steve, 2026-12-21) : haies et barrières reliées à leurs voisines (coins, T),
                   l'herbe qui déborde sur les chemins, les nouveaux décors, les nouvelles maisons et la pagode */
@@ -3032,7 +3033,7 @@ static int autotestMaj(float dt) {
             M.x = VUES[ATH.i].x; M.z = VUES[ATH.i].z; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.angle = PI;
             M.camAngle = VUES[ATH.i].cam; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = VUES[ATH.i].dist; ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2 && AT.t > .6f) { capture(VUES[ATH.i].nom); ATH.i++; ATH.phase = 1; break; }   /* … et la photographier */
-        if (ATH.phase == 6) { heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 6) { heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 83: { /* les personnages améliorés (demande de steve, 2026-12-22) : squelette, corps articulé, trois filles et trois garçons tout prêts */
         static Partie garde;
@@ -3068,12 +3069,12 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 2 && AT.t > .3f) { capture("83b-modeles"); ATH.phase = 7; break; }
         if (ATH.phase == 7) { AT.planche = 0; ATH.phase = 3; ATH.i = 0; AT.t = 0; break; }
         if (ATH.phase == 3) {        /* dans le village : chaque modèle (les deux derniers : assis sur une monture) */
-            lookLire(&P.look, apModele(ATH.i, "look")); M.x = 14.5f; M.z = 7.5f; M.y = hauteurSol(M.x, M.z); M.angle = .7f; M.camAngle = 0; CAMERA.voulu = 3.2f; M.monture = P.n > 0 && ATH.i >= apModeles() - 2; M.montureQui = 0; CAMERA.cran = CAMERA.cranVu = 0;
+            lookLire(&P.look, apModele(ATH.i, "look")); M.x = 30.5f; M.z = 12.5f; M.y = hauteurSol(M.x, M.z); M.angle = .7f; M.camAngle = 0; CAMERA.voulu = 3.2f; M.monture = P.n > 0 && ATH.i >= apModeles() - 2; M.montureQui = 0; CAMERA.cran = CAMERA.cranVu = 0;
             ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4) { if (AT.t < .7f) break;
             char n[40]; snprintf(n, sizeof n, "83c-%s-village", apModele(ATH.i, "id")); capture(n); ATH.phase = ++ATH.i < apModeles() ? 3 : 5; break; }
         if (ATH.phase == 5) { M.monture = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
-            P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 84: { /* toute la garde-robe détaillée, et tout se mélange (demande de steve, 2026-12-22 : « ce niveau de détails, mais en adaptable ») */
         if (ATH.phase == 0) {
@@ -3108,9 +3109,9 @@ static int autotestMaj(float dt) {
               for (int g = 1; g < GE_NB; g++) { persoGeste(&JOUEUR, g, 0); if (g >= GST_PARLE && JOUEUR.gFin > TEMPS + 3) sansFin++; gesteMarche(); if (JOUEUR.geste) garde++; }
               persoTenir(&JOUEUR, GST_POUSSE); gesteMarche(); garde2 = JOUEUR.geste == GST_POUSSE; JOUEUR.geste = 0;
               verifier(!sansFin, "toutes les actions finissent d'elles-mêmes"); verifier(!garde && garde2, "marcher arrête tous les gestes, sauf pousser un rocher"); }
-            heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 20.6f); h = atHabitant("Lili");
+            heureForcee = 14; mondeEntrer("bourg-trefle", 24.5f, 8.6f); h = atHabitant("Lili");
             verifier(h && h->pm.c.vbo, "Lili est là"); if (!h) { ATH.phase = 0; suivante(); break; }
-            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 0; h->pm.geste = 0; M.angle = PI; poids = 0; ATH.phase = 1; AT.t = 0; break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 24.5f; h->z = 6.5f; h->salue = 0; h->pm.geste = 0; M.angle = PI; poids = 0; ATH.phase = 1; AT.t = 0; break; }
         if (!h) { verifier(0, "l'habitant des gestes est là"); ATH.phase = 0; suivante(); break; }
         if (ATH.phase == 1) { if (h->pm.geste == GST_SALUE) poids = fmaxf(poids, h->pm.gw);
             M.camAngle = 1.15f; if (AT.t > .6f && AT.t - dt <= .6f) capture("85a-salue");
@@ -3118,7 +3119,7 @@ static int autotestMaj(float dt) {
             verifier(h->salue && poids > .8f, "le héros approche : elle salue de la main");
             ATH.phase = 2; AT.t = 0; break; }
         if (ATH.phase == 2) { if (AT.t < .2f) break;
-            M.x = 10.5f; M.z = 19.7f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.marche = 3; h->marche = 2; h->pm.geste = 0;
+            M.x = 24.5f; M.z = 7.7f; M.y = hauteurSol(M.x, M.z); M.angle = PI; M.marche = 3; h->marche = 2; h->pm.geste = 0;
             GES.qui = (int)(h - C.pnj); GES.num = 1; M.nlignes = 0; M.ligne = 0; dire("Lili : Les Animones de la forêt adorent les baies, surtout le matin !"); dire("Tu reçois 1 x Potion !"); dire("Lili : Tu reviendras me voir ?");
             ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3) { if (AT.t > .5f && AT.t - dt <= .5f) capture("85b-parle"); if (AT.t < .6f) break;
@@ -3199,7 +3200,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 13 && AT.t > .3f) { capture("86e-saisons"); ATH.phase = 14; break; }
         if (ATH.phase == 14) { AT.planche = 0; for (int i = 0; i < ATC.n; i++) persoLiberer(&ATC.m[i]); ATC.n = 0; ATC.sorte = 0;
             if (date[0]) DATE(date); else unsetenv("ANIMONE_DATE");
-            P = garde; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            P = garde; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         #undef DATE
         break; }
     case 87: { /* l'Animopédia en 3D et le test de fluidité (demande de steve, 2026-12-22) */
@@ -3281,7 +3282,7 @@ static int autotestMaj(float dt) {
             verifier(contact, "au moment du coup, les attaques de près touchent la cible, puis le lanceur revient à sa place");
             { int a = attIdx("flocon"), g0 = RECFX_LUES; if (a < 0) a = 0; char garde[20]; snprintf(garde, sizeof garde, "%s", ATT[a].anim); snprintf(ATT[a].anim, sizeof ATT[a].anim, "vent"); RECFX_LUES = 0; verifier(g0 && !recettePour(a) && recettePour(attIdx("grele")), "un effet changé dans l'atelier passe avant la recette"); snprintf(ATT[a].anim, sizeof ATT[a].anim, "%s", garde); RECFX_LUES = 0; }
             /* une vraie attaque, jouée jusqu'au bout */
-            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); M.nlignes = 0; OPT.rencontres = 0; combatDemarrer(esp[1], 12); B.etat = B_SUITE; B.nev = B.iev = 0; B.tev = 0; B.intro = 5; B.sauvage.pv = B.sauvage.pvmax;
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); M.nlignes = 0; OPT.rencontres = 0; combatDemarrer(esp[1], 12); B.etat = B_SUITE; B.nev = B.iev = 0; B.tev = 0; B.intro = 5; B.sauvage.pv = B.sauvage.pvmax;
             evAjout(EV_ATT, 0, typeIdx("feuille"), "liane-fouet"); evMsg("…"); touche = 0; appels = tris = 0; ATH.i = 0; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1) { if (B.attT > 0 && ATT_U > .4f && ATT_U < .6f && B.attGeste == gesteAttaque(attIdx("liane-fouet"), bModele(0)->famille) && !strcmp(lecteurNom(&B.lect[0], bModele(0)), GESTES3D[B.attGeste].anim)) touche = 1;
             if (touche && B.attT <= 0) { verifier(!strcmp(lecteurNom(&B.lect[1], bModele(1)), "coup-recu") || B.coupJoue, "en combat : le geste, l'effet et le coup reçu s'enchaînent"); ATH.phase = 2; AT.t = 0; ATH.i = 0; }
@@ -3299,7 +3300,7 @@ static int autotestMaj(float dt) {
             for (int i = 0; i < 8; i++) if (!strcmp(VUES[i], ATT[a].id) && k == (i == 0 || i == 1 ? 1 : 2)) voir |= 2;
             if (voir) { char n[60]; if (voir & 1) snprintf(n, sizeof n, "att-%s-%d", ATT[a].id, k); else snprintf(n, sizeof n, "88-%s", ATT[a].id); capture(n); }
             ATH.i++; break; }
-        if (ATH.phase == 3) { P.equipe[B.moi].esp = 0; B.attT = 0; B.attAtt = -1; B.issue = 3; combatFinir(); C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 3) { P.equipe[B.moi].esp = 0; B.attT = 0; B.attAtt = -1; B.issue = 3; combatFinir(); C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 89: { /* celui qui parle : son visage au-dessus du dialogue (demande de steve, 2026-12-22 : « ajoute sur les dialogues les visages avec expression ») */
         Habitant *h = atHabitant("Lili");
@@ -3307,8 +3308,8 @@ static int autotestMaj(float dt) {
             verifier(exprDuTexte("Haha, trop drôle !") == EX_RIRE && exprDuTexte("Grr... Dégage !") == EX_COLERE && exprDuTexte("Snif... il est parti.") == EX_PLEURE && exprDuTexte("QUOI ?! Incroyable !") == EX_SURPRISE
                      && exprDuTexte("Je me demande où il va...") == EX_PENSIF && exprDuTexte("Merci beaucoup !") == EX_JOIE && exprDuTexte("La route est au nord.") == EX_NEUTRE, "l'expression se lit dans les mots");
             char e[60] = "Lili : [colere] Bonjour."; int x = exprEtiquette(e); verifier(x == EX_COLERE && !strcmp(e, "Lili : Bonjour."), "une étiquette choisit l'expression, et ne s'écrit pas"); snprintf(e, sizeof e, "Lili : [pas une expression] Oui"); verifier(exprEtiquette(e) == -1 && strstr(e, "[pas"), "un autre texte entre crochets reste");
-            heureForcee = 14; mondeEntrer("bourg-trefle", 10.5f, 19.7f); h = atHabitant("Lili"); if (!h) { verifier(0, "Lili est là"); ATH.phase = 0; suivante(); break; }
-            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 10.5f; h->z = 18.5f; h->salue = 1; M.angle = PI; M.camAngle = 1.f; M.nlignes = 0; M.ligne = 0;
+            heureForcee = 14; mondeEntrer("bourg-trefle", 24.5f, 7.7f); h = atHabitant("Lili"); if (!h) { verifier(0, "Lili est là"); ATH.phase = 0; suivante(); break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 0; h->x = 24.5f; h->z = 6.5f; h->salue = 1; M.angle = PI; M.camAngle = 1.f; M.nlignes = 0; M.ligne = 0;
             dire("Lili : Haha ! Ton Animone m'a chatouillé le nez, c'était trop drôle !"); dire("Lili : Grr ! Quelqu'un a marché sur mes fleurs. Ça suffit !"); dire("Lili : [pleure] Snif... Elles étaient si belles."); dire("Lili : Quoi ?! Tu m'en rapportes ? Incroyable !"); dire("Tu reçois 1 x Potion !");
             ATH.phase = 1; AT.t = 0; break; }
         if (!h) { verifier(0, "Lili est là"); ATH.phase = 0; suivante(); break; }
@@ -3322,25 +3323,25 @@ static int autotestMaj(float dt) {
         verifier(!DV.ligne[0] && h->pm.expr == 0 && JOUEUR.expr == 0, "le dialogue fini, chacun reprend son visage"); ATH.phase = 0; suivante(); break; }
     case 90: { /* la roue des gestes, et les habitants qui réagissent (demande de steve, 2026-12-22) */
         Habitant *h = atHabitant("Lili");
-        if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 10.5f, 20.4f); h = atHabitant("Lili"); if (!h) { ATH.phase = 0; suivante(); break; }
-            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 1.5f; h->x = 10.5f; h->z = 18.5f; h->salue = 0; RE.carte[0] = 0; RE.force = 1; M.angle = PI; M.camAngle = 1.15f; CAMERA.voulu = CAMERA.dist = 5; M.nlignes = 0; srand(3); IN.geste = 1; ATH.phase = 1; AT.t = 0; break; }
+        if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 24.5f, 8.4f); h = atHabitant("Lili"); if (!h) { ATH.phase = 0; suivante(); break; }
+            h->action = PA_IMMOBILE; h->marche = 0; h->angle = 1.5f; h->x = 24.5f; h->z = 6.5f; h->salue = 0; RE.carte[0] = 0; RE.force = 1; M.angle = PI; M.camAngle = 1.15f; CAMERA.voulu = CAMERA.dist = 5; M.nlignes = 0; srand(3); IN.geste = 1; ATH.phase = 1; AT.t = 0; break; }
         if (!h) { ATH.phase = 0; suivante(); break; }
         if (ATH.phase == 1) { if (AT.t > .4f && AT.t - dt <= .4f) capture("90a-roue"); if (AT.t < .5f) break; verifier(RG.on, "la roue des gestes s'ouvre"); IN.mx = 1; ATH.phase = 2; break; }
         if (ATH.phase == 2) { verifier(RG.sel == GE_APPLAUDIR, "le stick choisit le geste"); RG.sel = GE_DANSER; IN.a = 1; ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3) { if (AT.t > 1.4f && AT.t - dt <= 1.4f) capture("90b-danse"); if (AT.t < 1.5f) break;
             verifier(!RG.on && JOUEUR.geste == GE_DANSER && JOUEUR.gw > .9f, "le héros danse"); verifier(h->pm.geste == GE_DANSER && RE.h[h - C.pnj].bulle[0], "Lili danse aussi, et dit un mot");
             IN.my = -1; ATH.phase = 4; AT.t = 0; break; }
-        if (ATH.phase == 4) { IN.my = -1; if (AT.t < .15f) break; verifier(!JOUEUR.geste && h->pm.geste != GE_DANSER, "marcher arrête la danse"); M.x = 10.5f; M.z = 20.3f; M.angle = PI; M.vitesse = 0; M.camAngle = 1.15f; h->angle = 1.5f; h->salue = 0; RE.carte[0] = 0; ATH.phase = 5; AT.t = 0; break; }
+        if (ATH.phase == 4) { IN.my = -1; if (AT.t < .15f) break; verifier(!JOUEUR.geste && h->pm.geste != GE_DANSER, "marcher arrête la danse"); M.x = 24.5f; M.z = 8.3f; M.angle = PI; M.vitesse = 0; M.camAngle = 1.15f; h->angle = 1.5f; h->salue = 0; RE.carte[0] = 0; ATH.phase = 5; AT.t = 0; break; }
         if (ATH.phase == 5) { if (AT.t > .9f && AT.t - dt <= .9f) capture("90c-reaction"); if (AT.t < 1.f) break;
             verifier(RE.h[h - C.pnj].bulleT > 0 && fabsf(angleVers(0, reactAngle(h) - h->angle, 1)) < .6f, "Lili se tourne vers le héros et lui parle"); SDL_Log("[test] elle dit : %s", RE.h[h - C.pnj].bulle);
             { int vides = 0; char b[120]; for (int k = 0; k < 300; k++) { reactionTexte(b, sizeof b); if (!b[0] || strchr(b, '{')) vides++; } verifier(!vides, "ses phrases sont toutes complètes"); }
             { cJSON *g = cJSON_GetObjectItem(reactionsJSON(), "gestes"); int ok = 1; for (int k = 1; k < GE_EMOTES; k++) if (!cJSON_GetArraySize(cJSON_GetObjectItem(g, GESTES[k].nom))) ok = 0; verifier(ok, "une réponse pour chaque geste de la roue"); }
-            M.x = 10.5f; M.z = 25.5f; ATH.phase = 6; AT.t = 0; break; }
+            M.x = 31.5f; M.z = 11.8f; ATH.phase = 6; AT.t = 0; break; }
         if (AT.t < 4.5f) break;
         verifier(fabsf(h->angle - 1.5f) < .1f, "le héros parti, elle reprend sa place"); RE.force = 0; RE.carte[0] = 0; ATH.phase = 0; suivante(); break; }
     case 91: { /* le mode photo : pose, visage, Animones, filtre, cadre (demande de steve, 2026-12-22) */
         static int n0; static const int REG[4][PL_N] = {{GE_VICTOIRE, 0, 0, 1, 1, 1, PF_CHAUD, PC_POLAROID}, {GE_COEUR, 0, 1, 1, 2, 0, PF_REVE, PC_COEURS}, {GE_ETOILE, 0, 0, 0, 2, 1, PF_BD, PC_ETOILES}, {GE_ASSIS, EX_CLIN + 1, 7, 1, 1, 2, PF_SEPIA, PC_CARTE}};
-        if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 12.5f, 16.5f); M.angle = PI; M.nlignes = 0; albumOuvrir(); n0 = AL.n; IN.y = 1; ATH.phase = 1; ATH.i = 0; AT.t = 0; break; }
+        if (ATH.phase == 0) { mondeEntrer("bourg-trefle", 33.5f, 30.5f); M.angle = PI; M.nlignes = 0; albumOuvrir(); n0 = AL.n; IN.y = 1; ATH.phase = 1; ATH.i = 0; AT.t = 0; break; }
         if (ATH.phase == 1) { if (AT.t < .3f) break; verifier(PHO.on && !AL.ouvert, "l'album : « Prendre une photo » ouvre le mode photo"); int s = PHO.v[PL_FILTRE]; PHO.sel = PL_FILTRE; IN.droite = 1; ATH.phase = 2; PHO.v[PL_FILTRE] = s; AT.t = 0; break; }
         if (ATH.phase == 2) { if (AT.t < .1f) break; verifier(PHO.v[PL_FILTRE] == 1, "la croix change le filtre"); ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3) { for (int l = 0; l < PL_N; l++) PHO.v[l] = REG[ATH.i][l]; PHO.cache = ATH.i > 0; if (AT.t > .7f && AT.t - dt <= .7f) { char b[20]; snprintf(b, sizeof b, "91%c-photo", 'a' + ATH.i); capture(b); }
@@ -3414,7 +3415,7 @@ static int autotestMaj(float dt) {
             if (B.etat == B_MENU && AT.t > 2.2f) { B.issue = 3; combatFinir(); ATH.phase = 5; AT.t = 0; } else if (AT.t > 15) { verifier(0, "le menu du combat"); ATH.phase = 5; AT.t = 0; ETAT = E_MONDE; } break; }
         if (ATH.phase == 5) { if (AT.t < .2f) break; verifier(ETAT == E_MONDE && !s->on && SVG.combat < 0 && SVG.paix > 0, "de retour sur la carte, il n'est plus là"); ATH.phase = 6; AT.t = 0; break; }
         if (ATH.phase == 6 || ATH.phase == 8) {      /* celui qui suit : un oiseau vole, un slime rebondit */
-            int e = ATH.phase == 6 ? oiseau : slime; if (!AT.t || P.equipe[0].esp != e) { P.equipe[0] = nouveauMon(e, 8); P.n = 1; memset(&M.suivAl, 0, sizeof M.suivAl); M.suivLect = lecteurNeuf(); C.id[0] = 0; mondeEntrer("bourg-trefle", 12.5f, 12.5f); M.camAngle = 0.5f; CAMERA.voulu = 4.5f; AT.t = .01f; ATH.k = 0; break; }
+            int e = ATH.phase == 6 ? oiseau : slime; if (!AT.t || P.equipe[0].esp != e) { P.equipe[0] = nouveauMon(e, 8); P.n = 1; memset(&M.suivAl, 0, sizeof M.suivAl); M.suivLect = lecteurNeuf(); C.id[0] = 0; mondeEntrer("bourg-trefle", 26.5f, 18.5f); M.camAngle = 0.5f; CAMERA.voulu = 4.5f; AT.t = .01f; ATH.k = 0; break; }
             IN.mx = -1; float h = 0; allureMatrice(&M.suivAl, &ESP[e], &h); ATH.k = fmaxf(ATH.k, h);
             if (AT.t > 1.2f && (e != slime || h > .12f || AT.t > 3)) { verifier(e == oiseau ? h > .7f && !strcmp(lecteurNom(&M.suivLect, &espece(e)->modele), "course") : ATH.k > .12f, e == oiseau ? "l'oiseau qui nous suit vole" : "le slime qui nous suit rebondit");
                 capture(e == oiseau ? "93d-suivi-oiseau" : "93e-suivi-slime"); ATH.phase++; AT.t = 0; }
@@ -3442,13 +3443,13 @@ static int autotestMaj(float dt) {
                 verifier(n >= 3 && ATH.i == 0, "plusieurs sauvages vivent autour du lac, chacun dans son milieu"); SDL_Log("[test] lac : %d sauvages dont %d dans l'eau, %d appels, %d triangles", n, dansEau, STATS_IMAGE.appels, STATS_IMAGE.triangles);
                 verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sauvages (300 appels, 150 000 triangles)"); capture("93h-lac"); ATH.phase = 15; AT.t = 0; }
             break; }
-        if (ATH.phase == 15 && AT.t > .1f) { SVG.force = 0; sauvagesCarte(); P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 15 && AT.t > .1f) { SVG.force = 0; sauvagesCarte(); P = garde; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 94: { /* les vraies ombres et les lumières de la nuit (idées 3 et 4 choisies par steve, 2026-12-22 ; eclairage.h) */
         static const struct { const char *carte; float x, z, cam, dist, h; const char *nom; } V94[] = {
-            {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 8.5f, "94a-ombres-matin"}, {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 13, "94b-ombres-midi"},
-            {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 18.3f, "94c-ombres-soir"}, {"bourg-trefle", 12.5f, 7.5f, .3f, 11, 22, "94d-village-nuit"},
-            {"bourg-trefle", 12.5f, 7.5f, .3f, 5, 22, "94e-pres-nuit"},
+            {"bourg-trefle", 30.5f, 12.5f, .3f, 11, 8.5f, "94a-ombres-matin"}, {"bourg-trefle", 30.5f, 12.5f, .3f, 11, 13, "94b-ombres-midi"},
+            {"bourg-trefle", 30.5f, 12.5f, .3f, 11, 18.3f, "94c-ombres-soir"}, {"bourg-trefle", 30.5f, 12.5f, .3f, 11, 22, "94d-village-nuit"},
+            {"bourg-trefle", 30.5f, 12.5f, .3f, 5, 22, "94e-pres-nuit"},
             {"village-sakura", 8.5f, 5.5f, .2f, 9, 20.4f, "94f-sakura-crepuscule"}, {"noirmarais", 11.5f, 10.5f, .2f, 9, 22, "94g-marais-nuit"}, {"maison-rose", 4.5f, 3.5f, 0, 6, 21.9f, "94h-interieur-soir"}};
         #define NV94 (int)(sizeof V94 / sizeof *V94)
         if (ATH.phase == 0) { snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; M.nlignes = 0; MN.page = PG_AUCUNE; ATH.i = 0; ATH.phase = 1;
@@ -3460,7 +3461,7 @@ static int autotestMaj(float dt) {
             Mesh *lampe = meubleMesh("lampe", 0); NLUMP = 0; meubleLumiere(lampe, m4trans(v3(5, 0, 5))); meubleLumiere(meubleMesh("table", 0), m4id());
             verifier(NLUMP == 1 && fabsf(LUMP[0].p.x - 5) < .3f && LUMP[0].p.y > .5f, "une lampe posée chez soi éclaire, une table non"); NLUMP = 0; }
         if (ATH.phase == 1) {
-            if (ATH.i >= NV94) { ATH.phase = 3; AT.t = 0; OPT_OMBRES = OPT_LUMIERES = 0; C.id[0] = 0; heureForcee = 22; mondeEntrer("bourg-trefle", 12.5f, 7.5f); break; }
+            if (ATH.i >= NV94) { ATH.phase = 3; AT.t = 0; OPT_OMBRES = OPT_LUMIERES = 0; C.id[0] = 0; heureForcee = 22; mondeEntrer("bourg-trefle", 30.5f, 12.5f); break; }
             heureForcee = V94[ATH.i].h; int neuf = strcmp(C.id, V94[ATH.i].carte);
             if (neuf) { C.id[0] = 0; mondeEntrer(V94[ATH.i].carte, V94[ATH.i].x ? V94[ATH.i].x : 3.5f, V94[ATH.i].z ? V94[ATH.i].z : 3.5f); if (!V94[ATH.i].x) voyager(V94[ATH.i].carte); }
             if (V94[ATH.i].x) { M.x = V94[ATH.i].x; M.z = V94[ATH.i].z; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; }
@@ -3473,15 +3474,15 @@ static int autotestMaj(float dt) {
             capture(V94[ATH.i].nom); ATH.i++; ATH.phase = 1; break; }
         if (ATH.phase == 3 && AT.t > .4f) { verifier(STATS_IMAGE.ombreA == 0 && ECL.note == 0, "options : ombres simples et sans lumières de nuit, rien de plus à dessiner");
             capture("94i-sans-ombres-ni-lumieres"); ATH.phase = 4; break; }
-        if (ATH.phase == 4) { OPT_OMBRES = 2; OPT_LUMIERES = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 4) { OPT_OMBRES = 2; OPT_LUMIERES = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 95: { /* le décor selon la saison (idée choisie par steve, 2026-12-22) : neige, feuilles mortes, fleurs, guirlandes (saisons3d.h) */
         static const struct { const char *f, *carte, *cap; float x, z, h, zoom; } S[] = {
-            {"hiver,noel", "bourg-trefle", "95a-noel", 14.5f, 8.5f, 12, 11}, {"hiver,noel", "bourg-trefle", "95b-noel-nuit", 14.5f, 7.5f, 22, 8}, {"automne", "bourg-trefle", "95c-automne", 14.5f, 8.5f, 12, 11},
-            {"automne,lanternes", "bourg-trefle", "95d-lanternes", 14.5f, 7.5f, 20.6f, 8}, {"printemps", "bourg-trefle", "95e-printemps", 14.5f, 8.5f, 12, 11}, {"ete", "bourg-trefle", "95f-ete", 14.5f, 8.5f, 12, 11},
+            {"hiver,noel", "bourg-trefle", "95a-noel", 32.5f, 13.5f, 12, 11}, {"hiver,noel", "bourg-trefle", "95b-noel-nuit", 32.5f, 12.5f, 22, 8}, {"automne", "bourg-trefle", "95c-automne", 32.5f, 13.5f, 12, 11},
+            {"automne,lanternes", "bourg-trefle", "95d-lanternes", 32.5f, 12.5f, 20.6f, 8}, {"printemps", "bourg-trefle", "95e-printemps", 32.5f, 13.5f, 12, 11}, {"ete", "bourg-trefle", "95f-ete", 32.5f, 13.5f, 12, 11},
             {"hiver,noel", "route-1", "95g-hiver-route", 8.5f, 16.5f, 12, 9}, {"automne", "route-1", "95h-automne-route", 8.5f, 16.5f, 12, 9}, {"hiver,noel", "village-joueurs", "95i-hiver-village", 14.5f, 14.5f, 12, 12}, {"hiver,noel", "bourg-lanterne", "95j-noel-bourg-lanterne", 0, 0, 19.8f, 10},
-            {"automne,lanternes,halloween", "bourg-trefle", "95k-halloween", 14.5f, 7.5f, 12, 8}, {"automne,lanternes,halloween", "bourg-trefle", "95l-halloween-nuit", 14.5f, 7.5f, 21, 6.5f}, {"printemps,paques", "bourg-trefle", "95m-paques", 14.5f, 7.5f, 12, 8}, {"printemps,paques", "bourg-trefle", "95n-paques-pres", 14.5f, 7.5f, 12, 6},
-            {"hiver,noel,nouvel-an", "bourg-trefle", "95o-nouvel-an", 14.5f, 7.5f, 23.9f, 9}, {"hiver,noel,nouvel-an", "bourg-trefle", "95p-nouvel-an-jour", 14.5f, 7.5f, 12, 6}, {"printemps,paques", "village-sakura", "95q-paques-sakura", 0, 0, 12, 10}};
+            {"automne,lanternes,halloween", "bourg-trefle", "95k-halloween", 32.5f, 12.5f, 12, 8}, {"automne,lanternes,halloween", "bourg-trefle", "95l-halloween-nuit", 32.5f, 12.5f, 21, 6.5f}, {"printemps,paques", "bourg-trefle", "95m-paques", 32.5f, 12.5f, 12, 8}, {"printemps,paques", "bourg-trefle", "95n-paques-pres", 32.5f, 12.5f, 12, 6},
+            {"hiver,noel,nouvel-an", "bourg-trefle", "95o-nouvel-an", 32.5f, 12.5f, 23.9f, 9}, {"hiver,noel,nouvel-an", "bourg-trefle", "95p-nouvel-an-jour", 32.5f, 12.5f, 12, 6}, {"printemps,paques", "village-sakura", "95q-paques-sakura", 0, 0, 12, 10}};
         #define NSV ((int)(sizeof S / sizeof S[0]))
         #define SAISON_ALLER(ids, ca, px, pz) (snprintf(SD.force, sizeof SD.force, "%s", ids), C.id[0] = 0, mondeEntrer(ca, px, pz))
         if (ATH.phase == 0) {
@@ -3499,15 +3500,15 @@ static int autotestMaj(float dt) {
             verifier(p1 && p2 && p3 && p4 && paquesJour(2027) == jourAnnee(2027, 3, 28) && paquesJour(2028) == jourAnnee(2028, 4, 16), "Pâques : ses jours suivent sa date, qui change chaque année");
             #undef DATE
             verifier(ns >= 6 && a && b && c2 && d && f, "les saisons du décor : leurs dates, ouvertes ou fermées à la main");
-            C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 8.5f); int nd = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) nd += C.bloque[y][x] != 0;
+            C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 13.5f); int nd = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) nd += C.bloque[y][x] != 0;
             verifier(!SD.sol && !SD.guir && !saisonNeigeAu(1, 1), "les autres étapes du test gardent le décor de tous les jours");
-            SAISON_ALLER("hiver,noel", "bourg-trefle", 14.5f, 8.5f); int nd2 = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) nd2 += C.bloque[y][x] != 0;
+            SAISON_ALLER("hiver,noel", "bourg-trefle", 32.5f, 13.5f); int nd2 = 0; for (int y = 0; y < C.H; y++) for (int x = 0; x < C.L; x++) nd2 += C.bloque[y][x] != 0;
             verifier(SD.neige && SD.guir && SD.lum[0].n > 100 && SD.lum[1].n > 100, "en décembre : la neige de l'hiver et les guirlandes de Noël ensemble");
-            verifier(saisonNeigeAu(2, 6) && !saisonNeigeAu(10, 5) && C.bloque[8][17] && nd2 > nd, "l'herbe est enneigée, pas le chemin, et le sapin de Noël est posé");
-            SAISON_OPT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 8.5f); verifier(!SD.neige && !SD.guir && !SD.lum[0].n, "Options : décor de saison sur Non"); SAISON_OPT = 1;
+            verifier(saisonNeigeAu(2, 10) && !saisonNeigeAu(24, 5) && C.bloque[8][22] && nd2 > nd, "l'herbe est enneigée, pas le chemin, et le sapin de Noël est posé");
+            SAISON_OPT = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 13.5f); verifier(!SD.neige && !SD.guir && !SD.lum[0].n, "Options : décor de saison sur Non"); SAISON_OPT = 1;
             SAISON_ALLER("hiver,noel", "lagon-turquoise", 5, 5); verifier(!SD.neige && SD.guir, "dans l'Archipel : des guirlandes, mais pas de neige");
-            SAISON_ALLER("automne,lanternes,halloween", "bourg-trefle", 14.5f, 8.5f); verifier(SD.fac && !strcmp(jstr(SD.guir, "forme", ""), "citrouilles") && C.bloque[8][17], "Halloween passe avant la Nuit des Lanternes : ses guirlandes, ses façades, le chaudron");
-            SAISON_ALLER("hiver,noel,nouvel-an", "bourg-trefle", 14.5f, 8.5f); verifier(SD.feux && SD.neige && !strcmp(jstr(SD.guir, "forme", ""), "etoiles"), "le Nouvel An : des feux d'artifice, et la neige de l'hiver reste");
+            SAISON_ALLER("automne,lanternes,halloween", "bourg-trefle", 32.5f, 13.5f); verifier(SD.fac && !strcmp(jstr(SD.guir, "forme", ""), "citrouilles") && C.bloque[8][22], "Halloween passe avant la Nuit des Lanternes : ses guirlandes, ses façades, le chaudron");
+            SAISON_ALLER("hiver,noel,nouvel-an", "bourg-trefle", 32.5f, 13.5f); verifier(SD.feux && SD.neige && !strcmp(jstr(SD.guir, "forme", ""), "etoiles"), "le Nouvel An : des feux d'artifice, et la neige de l'hiver reste");
             SAISON_ALLER("hiver,noel", "maison-rose", 3.5f, 4.5f); verifier(!SD.neige && !SD.guir && !SD.lum[0].n, "dans une maison : rien ne change");
             ATH.i = 0; ATH.phase = 1; AT.t = 0; break; }
         if (ATH.phase == 1) {
@@ -3519,7 +3520,7 @@ static int autotestMaj(float dt) {
             char b[160]; snprintf(b, sizeof b, "budget d'une image, %s : %d appels, %d triangles (300, 150 000 au plus)", S[ATH.i].cap, STATS_IMAGE.appels, STATS_IMAGE.triangles);
             verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, b); capture(S[ATH.i].cap); ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3 && AT.t > .1f) { if (++ATH.i < NSV) { ATH.phase = 1; break; }
-            SD.force[0] = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            SD.force[0] = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 96: { /* la nature qui vit (demande de steve, 2026-12-22) : le vent et l'herbe qui s'écarte, l'eau et ses reflets, les traces de pas,
                   oiseaux, papillons, poissons, nuages, flaques, brouillard réglable ; et les options pour alléger */
@@ -3529,7 +3530,7 @@ static int autotestMaj(float dt) {
             garde = P; rq = NAT_QUAL; rv = NAT_VENT; rb = NAT_BRUME; NAT_QUAL = NQ_HAUTE; NAT_VENT = 1; NAT_BRUME = NB_NORMAL; heureForcee = 11; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; OPT.rencontres = 0; soignerEquipe();
             verifier(natJ("vent") && natJ("eau") && natJ("traces") && natTuile("herbe", "texture", "") >= 0 && natTuile("eau", "texture", "") >= 0, "contenu/nature3d.json et ses textures");
             float d[VF] = {0}; d[9] = .6f; natureSommet(d, .5f); float s = floorf(d[9] / 2) / 50, lum = d[9] - 2 * floorf(d[9] / 2); verifier(fabsf(s - .5f) < .02f && fabsf(lum - .6f) < .01f, "la souplesse d'un sommet se range avec sa lumière");
-            NA_ALLER("bourg-trefle", 16.5f, 12.5f, .3f, 6); verifier(natureSouple("hautes-herbes", 3, 3) > .9f && natureSouple("maison", 3, 3) == 0 && natureSouple("arbre-fleuri", 3, 3) > 0, "l'herbe et les arbres sont souples, pas les maisons");
+            NA_ALLER("bourg-trefle", 17.5f, 12.5f, .3f, 6); verifier(natureSouple("hautes-herbes", 3, 3) > .9f && natureSouple("maison", 3, 3) == 0 && natureSouple("arbre-fleuri", 3, 3) > 0, "l'herbe et les arbres sont souples, pas les maisons");
             verifier(C.nbrins > 0, "des touffes d'herbe sur les pelouses"); VIE_FORCE = 1; for (int i = 0; i < MAX_OIS; i++) { OIS[i].etat = OI_RIEN; OIS[i].attente = 0; }
             ATH.phase = 1; break; }
         if (ATH.phase == 1 && AT.t > .5f) { int n = 0; for (int i = 0; i < MAX_OIS; i++) n += OIS[i].etat == OI_POSE; verifier(n >= 2 && VIE_M[VM_OISEAU].n > 0 && VIE_M[VM_PAPILLON_AILE].n > 0, "des oiseaux se posent autour de nous");
@@ -3555,10 +3556,10 @@ static int autotestMaj(float dt) {
                 if (ok) break; }
             cJSON_Delete(l); verifier(ok, "une carte sous la neige"); M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x + .5f, M.y, M.z + .6f); M.ntrace = 0; M.camAngle = 0; ATH.phase = 7; AT.t = 0; break; }
         if (ATH.phase == 7) { IN.my = -1; ETAT = E_MONDE; if (AT.t > 1.1f) { int a = 0, b = 0; for (int i = 0; i < NTRACES; i++) { a += !TRACES[i].patte; b += TRACES[i].patte; } verifier(a >= 5 && b >= 2, "des traces de chaussures et de pattes dans la neige"); capture("99n4-traces-neige"); ATH.phase = 8; AT.t = 0; } break; }
-        if (ATH.phase == 8 && AT.t > .1f) { snprintf(meteoForcee, sizeof meteoForcee, "pluie"); NA_ALLER("bourg-trefle", 12.5f, 12.5f, .3f, 5); MOUILLE = 1; verifier(NFLAQ > 0 && C.flaques.n > 0, "des flaques sur les chemins");
+        if (ATH.phase == 8 && AT.t > .1f) { snprintf(meteoForcee, sizeof meteoForcee, "pluie"); NA_ALLER("bourg-trefle", 26.5f, 18.5f, .3f, 5); MOUILLE = 1; verifier(NFLAQ > 0 && C.flaques.n > 0, "des flaques sur les chemins");
             for (int i = 0; i < NFLAQ; i++) if (svSol((int)FLAQ[i].x, (int)FLAQ[i].z + 1)) { M.x = FLAQ[i].x; M.z = FLAQ[i].z + 1; break; } M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; M.suiv = v3(M.x + .8f, M.y, M.z + .5f); k2 = 0; ATH.phase = 9; AT.t = 0; break; }
         if (ATH.phase == 9) { if (AT.t < .45f) IN.my = -1; if (natureFlaqueAu(M.x, M.z)) k2 = 1; if (AT.t > .5f) { verifier(k2, "on patauge dans une flaque"); capture("99n5-pluie-flaques"); ATH.phase = 10; AT.t = 0; } break; }
-        if (ATH.phase == 10 && AT.t > .1f) { snprintf(meteoForcee, sizeof meteoForcee, "beau"); MOUILLE = 0; heureForcee = 7; NA_ALLER("bourg-trefle", 12.5f, 15.5f, .3f, 13); ATH.phase = 11; break; }
+        if (ATH.phase == 10 && AT.t > .1f) { snprintf(meteoForcee, sizeof meteoForcee, "beau"); MOUILLE = 0; heureForcee = 7; NA_ALLER("bourg-trefle", 31.5f, 28.5f, .3f, 13); ATH.phase = 11; break; }
         if (ATH.phase == 11 && AT.t > .9f) { capture("99n6-matin-brume"); ATH.phase = 20; AT.t = 0; break; }
         if (ATH.phase == 20 && AT.t > .1f) { heureForcee = 11; NAT_BRUME = NB_AUCUN; ATH.phase = 12; AT.t = 0; break; }
         if (ATH.phase == 12 && AT.t > .3f) { Ambiance a = C.amb; natureBrume(&a); verifier(a.brumeLoin > 200, "brouillard « Aucun » : on voit jusqu'au bout"); capture("99n7-sans-brouillard"); ATH.i = STATS_IMAGE.triangles; ATH.phase = 21; AT.t = 0; break; }
@@ -3567,12 +3568,12 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 22 && AT.t > .1f) {
             pageOuvrir(PG_OPTIONS); MN.sel = OPT_VENT; IN.a = 1; ATH.phase = 14; AT.t = 0; break; }
         if (ATH.phase == 14 && AT.t > .2f) { char *t = lireDonnee("options.json"); verifier(NAT_VENT == 1 && t && strstr(t, "\"vent\":\t1") && strstr(t, "\"brouillard\":\t2"), "option « Herbe et feuillages » : changée et gardée"); free(t); capture("99n9-options"); ATH.phase = 15; AT.t = 0; break; }
-        if (ATH.phase == 15 && AT.t > .1f) { MN.page = PG_AUCUNE; NAT_QUAL = rq; NAT_VENT = rv; NAT_BRUME = rb; optionsSauver(); P = garde; OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 15 && AT.t > .1f) { MN.page = PG_AUCUNE; NAT_QUAL = rq; NAT_VENT = rv; NAT_BRUME = rb; optionsSauver(); P = garde; OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
 #undef NA_ALLER
         break; }
     case 97: { /* bâtiments, intérieurs et meubles animés (idées 5, 6 et 7 choisies par steve, 2026-12-22 ; anime3d.h, interieurs.h) */
         static const struct { const char *carte; float x, z, angle, cam, dist, h; const char *nom; } V97[] = {
-            {"bourg-trefle", 4.5f, 16.7f, PI, .25f, 5, 12, "97a-boutique-porte-ouverte"}, {"bourg-trefle", 14.5f, 8.5f, PI, 0, 8, 17.5f, "97b-maison-cheminee-fume"},
+            {"bourg-trefle", 10.5f, 17.7f, PI, .25f, 5, 12, "97a-boutique-porte-ouverte"}, {"bourg-trefle", 32.5f, 13.5f, PI, 0, 8, 17.5f, "97b-maison-cheminee-fume"},
             {"maison-rose", 6.5f, 1.8f, PI, .2f, 5.5f, 12, "97c-maison-rose-cheminee"}, {"maison-rose", 7.4f, 1.6f, PI, -.3f, 4.5f, 22, "97d-armoire-ouverte-nuit"},
             {"boutique", 4.5f, 5.5f, PI, 0, 7, 12, "97e-boutique"}, {"ma-maison", 3.5f, 4.5f, PI, .2f, 6, 12, "97f-ma-maison"},
             {"village-des-neiges", 0, 0, PI, .3f, 11, 12, "97g-village-des-neiges"}, {"dunebourg", 0, 0, PI, .3f, 11, 12, "97h-dunebourg"}};
@@ -3589,7 +3590,7 @@ static int autotestMaj(float dt) {
             SDL_Log("[test] %d bâtiments (%d avec un toit), %d enseignes, %d formes qui bougent", nb, toits, ens, anim);
             verifier(nb >= 38 && toits >= 34 && ens >= 10 && anim >= 60 && !sans, "bâtiments, enseignes et pièces qui bougent : tous là, avec leurs textures"); }
         if (ATH.phase == 1) {
-            if (ATH.i >= NV97) { ATH.phase = 3; AT.t = 0; C.id[0] = 0; heureForcee = 12; mondeEntrer("bourg-trefle", 20.5f, 18.6f); M.angle = PI; M.camAngle = .3f; CAMERA.voulu = 4; break; }
+            if (ATH.i >= NV97) { ATH.phase = 3; AT.t = 0; C.id[0] = 0; heureForcee = 12; mondeEntrer("bourg-trefle", 41.5f, 32.6f); M.angle = PI; M.camAngle = .3f; CAMERA.voulu = 4; break; }
             heureForcee = V97[ATH.i].h; C.id[0] = 0; mondeEntrer(V97[ATH.i].carte, V97[ATH.i].x ? V97[ATH.i].x : 3.5f, V97[ATH.i].x ? V97[ATH.i].z : 3.5f); if (!V97[ATH.i].x) voyager(V97[ATH.i].carte);
             else { M.x = V97[ATH.i].x; M.z = V97[ATH.i].z; M.y = hauteurSol(M.x, M.z); M.caseX = (int)M.x; M.caseZ = (int)M.z; }
             M.angle = V97[ATH.i].angle; M.camAngle = V97[ATH.i].cam; CAMERA.cran = CAMERA.cranVu = 2; CAMERA.voulu = V97[ATH.i].dist; M.nlignes = 0; SON.feux = 0; ATH.phase = 2; AT.t = 0; break; }
@@ -3608,7 +3609,7 @@ static int autotestMaj(float dt) {
         if (ATH.phase == 3 && AT.t > .3f) { int c = -1; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_COFFRE) c = i;
             verifier(c >= 0, "un coffre à Bourg-Trèfle"); if (c < 0) { ATH.phase = 5; break; } H.coffre = c; H.coffreT = 0; H.coffreOuv = 0; { char k[80]; cleObjet(&C.pnj[c], "coffre", k, sizeof k); poserDrap(k); } ATH.phase = 4; AT.t = 0; break; }
         if (ATH.phase == 4 && AT.t > .8f) { verifier(H.coffreOuv >= 1, "le couvercle du coffre se lève"); capture("97i-coffre-ouvert"); ATH.phase = 5; AT.t = 0; break; }
-        if (ATH.phase == 5 && AT.t > .2f) { H.coffre = -1; H.coffreOuv = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        if (ATH.phase == 5 && AT.t > .2f) { H.coffre = -1; H.coffreOuv = 0; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         break; }
     case 98: autotestCraft(); break;
     case 99: { /* la ferme (idées 1 à 5 de steve, 2026-12-23) : labourer, semer, arroser, récolter ; aidants ; verger, ruches, élevage ; graines rares ; concours */
@@ -3703,7 +3704,7 @@ static int autotestMaj(float dt) {
             for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, QUARTIER)) { q = C.pass[i]; villagePassage(&q); mondeEntrer(q.carte, q.vx + .5f, q.vy + .5f); break; } verifier(fermeVisite(), "et on ressort dans sa ferme");
             for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, QUARTIER)) { q = C.pass[i]; villagePassage(&q); mondeEntrer(q.carte, q.vx + .5f, q.vy + .5f); break; } verifier(quartierIci() && !VQ.visite && (int)M.x == 16 && (int)M.z == 12, "le chemin ramène au village, devant son portail");
             mondeEntrer("ranch", 12.5f, 9.5f); mondeEntrer(FERME, 13.5f, 1.5f); verifier(!fermeVisite() && fermeVue() == &P.ferme, "par le ranch, c'est ma ferme");
-            VQ.essai = 0; VQ.connu = 0; memset(VQ.t, 0, sizeof VQ.t); P = garde; FE.lu = 0; setenv("ANIMONE_DATE", "2026-12-13", 1); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            VQ.essai = 0; VQ.connu = 0; memset(VQ.t, 0, sizeof VQ.t); P = garde; FE.lu = 0; setenv("ANIMONE_DATE", "2026-12-13", 1); heureForcee = -1; meteoForcee[0] = 0; OPT.rencontres = 1; CAMERA.cran = 1; CAMERA.voulu = CAM_CRANS[1]; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         #undef FE_ICI
         #undef FE_VUE
         break; }
@@ -3797,7 +3798,7 @@ static int autotestMaj(float dt) {
             /* et ce que les autres ont fait chez moi */
             P.njardin = 1; memset(&P.jardin[0], 0, sizeof P.jardin[0]); snprintf(P.jardin[0].ou, 48, "ma-maison-veranda:102"); snprintf(P.jardin[0].plante, 24, "baie"); cJSON *j = cJSON_Parse("{\"arroses\": [{\"ou\": \"ma-maison-veranda:102\", \"plante\": \"baie\", \"etape\": 0, \"t\": 5, \"de\": \"Zoé\"}], \"mots\": 1}"); visitesRecues(j); cJSON_Delete(j);
             verifier(P.jardin[0].arrose == 1 && P.jardin[0].t == 5 && strstr(M.info, "Zoé a arrosé"), "Zoé a arrosé ma plante : elle pousse"); MP.nouveaux = 0;
-            VQ.visite = 0; VQ.essai = 0; P = garde; maisonPlusMaj(); OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            VQ.visite = 0; VQ.essai = 0; P = garde; maisonPlusMaj(); OPT.rencontres = 1; heureForcee = -1; meteoForcee[0] = 0; CAMERA.cran = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 32.5f, 11.5f); ATH.phase = 0; suivante(); }
         #undef CAP100
         #undef A100
         #undef DROIT
@@ -3828,7 +3829,7 @@ static int autotestMaj(float dt) {
         if (AT.t > .3f) { char n[60]; snprintf(n, sizeof n, "106%c-sols-%s", 'a' + k, V[k]); capture(n); verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "budget d'une image avec les sols en textures");
             if (++k < 5) { SO_ALLER(V[k]); break; }
             int libre = 1; for (int q = 0; q < 6; q++) { SOLA.n = SOL_COLS * SOL_COLS - 3; solsDebut(); libre &= SOLA.n == 0; carteCharger(V[q % 5]); libre &= solT(C.sol[C.H / 2][C.L / 2])->tuile >= 0; } verifier(libre, "l'atlas des sols se vide quand il est presque plein");
-            P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 8.5f, 11.5f); ATH.phase = 0; suivante(); }
+            P = garde; heureForcee = -1; meteoForcee[0] = 0; mondeEntrer("bourg-trefle", 22.5f, 17.5f); ATH.phase = 0; suivante(); }
         #undef SO_ALLER
         } break;
     case 107: if (quetes3dEssai()) suivante(); break;      /* les quêtes de la 3D et le Val d'Aquarelle (steve, 2026-12-23) : quetes3d_essai.h */
@@ -3853,8 +3854,9 @@ static int autotestMaj(float dt) {
             heureForcee = 9.1f; heureTexte(b, sizeof b); verifier(!strcmp(b, "9 h 06"), "9,1 heures s'écrit « 9 h 06 »"); heureForcee = 23.999f; heureTexte(b, sizeof b); verifier(!strcmp(b, "23 h 59"), "juste avant minuit : 23 h 59");
             MN.page = PG_MENU; verifier(!heureMeteoVisible(), "cachée quand un menu est ouvert"); MN.page = PG_AUCUNE; ATH.phase = 3; AT.t = 0; break; }
         if (ATH.phase == 3 && AT.t > .1f) {      /* (la capture de la maison est prise à la fin de l'image) */
-            heureForcee = hAv; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+            heureForcee = hAv; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 24.5f, 8.5f); ATH.phase = 0; suivante(); }
         break; }
+    case 115: bourgEssai(); break;      /* le grand Bourg-Trèfle : trois portails écartés, musée, maisons (steve, 2026-12-24 ; bourg_essai.h) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

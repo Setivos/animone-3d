@@ -40,8 +40,8 @@
    "hote": {
     "nom": "Céleste",
     "carte": "bourg-trefle",
-    "x": 9,
-    "y": 12,
+    "x": 17,
+    "y": 21,
     "tenue": "yeux:grands-cils:5a3a8a,cheveux:chignon:e8dcf0,haut:cape-nuit:4a4080,bas:jupe-plissee:3a2c5a,chaussures:babies:2a2430,chapeau:couronne-etoiles:ffd45e",
     "texte": [
      "Le ciel fête la nouvelle année ! Des étoiles sont tombées partout dans la nature.",
@@ -177,8 +177,8 @@
    "hote": {
     "nom": "Griselda",
     "carte": "bourg-trefle",
-    "x": 9,
-    "y": 12,
+    "x": 17,
+    "y": 21,
     "tenue": "yeux:malins:5a3a8a,cheveux:milongs:8a5ac8,haut:robe:4a3a6a,chaussures:babies:2a2430,chapeau:chapeau-sorciere:4a3a6a",
     "texte": [
      "Hou hou ! N'aie pas peur, ici les fantômes sont tout doux.",
@@ -315,8 +315,8 @@
    "hote": {
     "nom": "Madame Lapinou",
     "carte": "bourg-trefle",
-    "x": 9,
-    "y": 12,
+    "x": 17,
+    "y": 21,
     "tenue": "yeux:grands-cils:7a4a22,cheveux:chignon:e8c87a,haut:robe-petales:ffb3d0,chaussures:babies:ffffff,chapeau:oreilles-lapin:fff3ec",
     "texte": [
      "Bienvenue à la chasse aux œufs ! Le lapin en a caché partout cette nuit.",
@@ -455,8 +455,8 @@
    "hote": {
     "nom": "Rosalie",
     "carte": "bourg-trefle",
-    "x": 9,
-    "y": 12,
+    "x": 17,
+    "y": 21,
     "tenue": "yeux:grands-cils:a04a6a,cheveux:milongs:c85a5a,haut:robe-volants:ff9fc4,chaussures:babies:ffffff,chapeau:serre-tete-coeurs:ff7ba2",
     "texte": [
      "C'est la semaine des cœurs ! On dit à ceux qu'on aime qu'on les aime.",
@@ -593,8 +593,8 @@
    "hote": {
     "nom": "Lutin Pompon",
     "carte": "bourg-trefle",
-    "x": 9,
-    "y": 12,
+    "x": 17,
+    "y": 21,
     "tenue": "yeux:malins:3a6a4a,cheveux:milongs:e8a84a,haut:pull-noel:5da06a,bas:pantalon-cargo:e0525a,chaussures:randonnee:7a4a22,chapeau:bonnet-lutin:5da06a",
     "texte": [
      "Catastrophe ! Le traîneau a penché et tous les paquets sont tombés !",
