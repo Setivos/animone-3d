@@ -839,6 +839,9 @@ static int autotestTactile(float dt) {
         else if (ATL.k == 2 && AT.t > .5f) { verifier(DEC.mode == 2 && DO.pris >= 0, "au doigt : « Déplacer », puis « Prendre »"); DEC.z++; ATL.k = 3; }
         else if (ATL.k == 3 && AT.t > .9f) { ATL.k = 4; capture("98ze-tactile-deplacer"); float by, bh, b[7]; decorBoutons(&by, &bh, &b[0], &b[1], &b[2], &b[3], &b[4], &b[5], &b[6], &w); attTap(b[4] + b[5] / 2, by + bh / 2); }
         else if (ATL.k == 4 && AT.t > 1.4f) { Enclos *e = enclosDe(1); verifier(DO.pris < 0 && e && e->y0 == 10 && P.dom.n == 1, "au doigt : « Poser ici »"); decorFermer(); memset(&P.dom, 0, sizeof P.dom); C.id[0] = 0; mondeEntrer("bourg-trefle", 31.5f, 10.5f); atlSuite(); } } break;
+    case 132: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_QUALITE); MN.sel = 1; attBouton(PB_G); }
+        else if (ATL.k == 1 && AT.t > .25f) { verifier(PERSO_DETAIL == PD_EQUILIBRE, "au doigt : Qualité des graphismes : « < » baisse le détail des personnages"); capture("98zq-tactile-qualite"); ATL.k = 2; AT.t = 0; MN.sel = NQUALITE - 1; attBouton(PB_A); }
+        else if (ATL.k == 2 && AT.t > .25f) { verifier(MN.page == PG_OPTIONS && MN.sel == OPT_QUALITE, "au doigt : « Retour aux options »"); prereglageMettre(0); optionsSauver(); MN.page = PG_AUCUNE; atlSuite(); } break;
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -1016,6 +1019,7 @@ static void autotestCraft(void) {
 #include "autotest_transports.h"
 #include "autotest_village.h"
 #include "bourg_essai.h"
+#include "qualite_essai.h"
 #include "autotest_manette.h"
 #include "ambiance_essai.h"
 static int autotestMaj(float dt) {
@@ -1314,7 +1318,7 @@ static int autotestMaj(float dt) {
             if (i >= 10) especeOublier(&ESP[i]);
         }
         verifier(ok, "3 niveaux de détail pour chacun des 461 Animones (LOD 1 : 1 500 triangles au plus, LOD 2 : 500)");
-        verifier(lodPourDistance(5) == 1 && lodPourDistance(20) == 2, "LOD 1 près du joueur, LOD 2 de loin");
+        { int d = PERSO_DETAIL; PERSO_DETAIL = PD_EQUILIBRE; verifier(lodPourDistance(5) == 1 && lodPourDistance(20) == 2, "détail équilibré : LOD 1 près du joueur, LOD 2 de loin"); PERSO_DETAIL = PD_MAX; verifier(!lodPourDistance(5) && !lodPourDistance(20), "détail au maximum : le modèle entier, même de loin"); PERSO_DETAIL = d; LOD_BASE = 0; }
         suivante(); break; }
     case 32: { /* le repli 2D : un Animone sans modèle 3D est montré par son image */
         int ok = NESP > 0;
@@ -3857,6 +3861,7 @@ static int autotestMaj(float dt) {
             heureForcee = hAv; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 24.5f, 8.5f); ATH.phase = 0; suivante(); }
         break; }
     case 115: bourgEssai(); break;      /* le grand Bourg-Trèfle : trois portails écartés, musée, maisons (steve, 2026-12-24 ; bourg_essai.h) */
+    case 116: qualiteEssai(); break;      /* les personnages au maximum, la page Qualité, B dans le menu « Plus » (steve, 2026-12-24 ; qualite_essai.h) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

@@ -298,7 +298,7 @@ static void evtOffrir(int i) {
     EVT_MSG("Panier envoyé à %s !", EV.ami[i].nom); sfx_achat(); sauvegarder();
 }
 static void evtPageMaj(int retour) {
-    EV.tourne += 1 / 30.f; if (retour || !evtOn()) { MN.page = PG_AUCUNE; persoLiberer(&EV.pm); EV.essai = -1; return; }
+    EV.tourne += 1 / 30.f; if (retour || !evtOn()) { MN.page = PG_AUCUNE; persoLiberer(&EV.pm); EV.essai = -1; menuRevenir(MN_EVENEMENT); return; }
     if (IN.lb || IN.rb || IN.gauche || IN.droite) { EV.onglet = (EV.onglet + (IN.lb || IN.gauche ? EO_N - 1 : 1)) % EO_N; MN.sel = MN.premier = 0; sfx_move(); }
     if (EV.onglet == EO_AMIS && !EV.amisLu) evtAmisLire();
     if (!IN.a || MN.sel >= evtLignes()) return;

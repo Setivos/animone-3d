@@ -124,7 +124,7 @@ static int cartesMaj(float dt) {
     case SUB_LISTE: listeUpdate(); break;
     case SUB_CPNOM: cartesPersoNomUpdate(); break;
     case SUB_DECKNOM: dkNomUpdate(); break;
-    case SUB_MENU: sub = SUB_NONE; menuOuvrir(); break;               /* retour au menu du jeu 3D */
+    case SUB_MENU: sub = SUB_NONE; if (!menuRevenir(MN_CARTES)) menuOuvrir(); break;               /* retour au menu du jeu 3D */
     case SUB_BOUTIQUE: sub = SUB_NONE; pageOuvrir(PG_BOUTIQUE); break;  /* retour à la boutique */
     default: sub = SUB_NONE; break;
     }

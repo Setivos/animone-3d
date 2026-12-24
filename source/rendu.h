@@ -112,7 +112,7 @@ static GLuint P3, P3OS, P2;
 static GLuint SOLA_TEX;      /* l'atlas des sols extérieurs (sols.h) */
 static GLuint TEX_MODELES;   /* l'atlas des textures des modèles (textures.h) : 16 x 16 cases de 128 px (à part de TEX_ATLAS, la police de texte.h) */
 /* ce que coûte une image (cahier des charges : 300 appels de dessin et 150 000 triangles au plus sur Switch) */
-typedef struct { int appels, triangles, blocs, blocsVus, panneaux, ombreA, ombreT; } Stats;      /* ombreA, ombreT : les dessins des cartes d'ombre, comptés à part */
+typedef struct { int appels, triangles, blocs, blocsVus, panneaux, ombreA, ombreT, detail; } Stats;      /* detail : les triangles en plus des personnages et des Animones au détail maximum (PERSO_DETAIL), comptés à part : ni l'herbe ni les reflets ne baissent à cause d'eux ; ombreA, ombreT : les dessins des cartes d'ombre, comptés à part */
 static Stats STATS, STATS_IMAGE;    /* STATS : l'image en cours ; STATS_IMAGE : la dernière image finie */
 typedef struct { GLint vp, m, vent, pousse, nuages, brins, coupe, voile, soleil, soleilC, ciel, sol, brume, brumeD, cam, teinte, brut, nuit, os, lampe, lampeC, couleur, ombreM, ombreF, ombreD, lumM, lumY, allume, peint; } Uniformes3D;
 static Uniformes3D U3, U3OS;      /* les deux programmes 3D : sans et avec squelette */
@@ -141,7 +141,7 @@ static GLuint programme(const char *vs, const char *fs, int deuxD) {
 #define VF 13
 #define VFOS 21
 typedef struct { float *v; int n, cap; } Constr;
-typedef struct { GLuint vbo; int n; } Mesh;
+typedef struct { GLuint vbo; int n; GLuint ibo; } Mesh;      /* n : les coins des triangles ; ibo : ses numéros de sommets quand ils sont partagés (envoyerOs), sinon 0 */
 /* la texture des formes qu'on construit : CTEX = la case de l'atlas (textures.h, −1 : aucune), CREP = répétitions par mètre ;
    CU, CV : les coordonnées du prochain sommet (posées par les formes de base) */
 static float CTEX = -1, CREP = 1, CU, CV;
@@ -331,7 +331,30 @@ static Mesh envoyer(Constr *c) {
     return m;
 }
 static void ombreOublier(GLuint vbo);     /* (plus bas : les dessins retenus pour les ombres) */
-static void liberer(Mesh *m) { if (m->vbo) { ombreOublier(m->vbo); glDeleteBuffers(1, &m->vbo); } m->vbo = 0; m->n = 0; }
+static void liberer(Mesh *m) { if (m->vbo) { ombreOublier(m->vbo); glDeleteBuffers(1, &m->vbo); } if (m->ibo) glDeleteBuffers(1, &m->ibo); m->vbo = m->ibo = 0; m->n = 0; }
+/* un maillage avec squelette (VFOS flottants par coin) vers la carte graphique : deux coins pareils ne font qu'un sommet. La console ne plie
+   alors que 10 000 sommets pour un personnage de 14 000 triangles, au lieu de 43 000 ; au-delà de 65 535 sommets, il reste tel quel. */
+static Mesh envoyerOs(const float *v, int n) {
+    Mesh m = {0, n, 0}; int cap = 1024, nu = 0; while (cap < n * 2) cap *= 2;
+    int *table = (int *)malloc(sizeof(int) * (size_t)cap); GLushort *idx = (GLushort *)malloc(sizeof(GLushort) * (size_t)(n + 1)); float *u = (float *)malloc(sizeof(float) * VFOS * (size_t)(n + 1));
+    int ok = table && idx && u; if (ok) memset(table, 0xff, sizeof(int) * (size_t)cap);
+    for (int i = 0; i < n && ok; i++) {
+        const float *s = v + (size_t)i * VFOS; unsigned h = 2166136261u; for (int k = 0; k < VFOS; k++) { unsigned b; memcpy(&b, s + k, 4); h = (h ^ b) * 16777619u; h ^= h >> 15; }
+        int q = (int)(h & (unsigned)(cap - 1)); while (table[q] >= 0 && memcmp(u + (size_t)table[q] * VFOS, s, sizeof(float) * VFOS)) q = (q + 1) & (cap - 1);
+        if (table[q] < 0) { if (nu >= 65535) { ok = 0; break; } memcpy(u + (size_t)nu * VFOS, s, sizeof(float) * VFOS); table[q] = nu++; }
+        idx[i] = (GLushort)table[q];
+    }
+    glGenBuffers(1, &m.vbo); glBindBuffer(GL_ARRAY_BUFFER, m.vbo); glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)(sizeof(float) * VFOS * (size_t)(ok ? nu : n)), ok ? u : v, GL_STATIC_DRAW);
+    if (ok && n) { glGenBuffers(1, &m.ibo); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m.ibo); glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)(sizeof(GLushort) * (size_t)n), idx, GL_STATIC_DRAW); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0); }
+    free(table); free(idx); free(u); return m;
+}
+static void dessinerTriangles(GLuint ibo, int n) {
+    if (!ibo) { glDrawArrays(GL_TRIANGLES, 0, n); return; }
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo); glDrawElements(GL_TRIANGLES, n, GL_UNSIGNED_SHORT, (void *)0); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+}
+/* « Personnages et Animones » de la page Qualité des options (menus.h) : au maximum, tous leurs détails, à toute distance */
+enum { PD_LEGER, PD_EQUILIBRE, PD_MAX };
+static int PERSO_DETAIL = PD_MAX;
 
 /* ---- la scène : lumière, brume, caméra ---- */
 typedef struct { V3 ciel, cielHaut, sol, soleil, soleilC, brume; float brumeProche, brumeLoin, nuit; } Ambiance;
@@ -403,7 +426,7 @@ static struct {
 /* ce qui porte une ombre et bouge (personnages, Animones, coffres…) : retenu en le dessinant, redessiné vu du soleil à l'image
    suivante (une image de retard ne se voit pas ; aucun écran n'a rien à faire pour avoir ses ombres) */
 #define OMB_NOTE 160
-typedef struct { GLuint vbo; int n, nos, os; M4 m; } OmbNote;
+typedef struct { GLuint vbo, ibo; int n, nos, os; M4 m; } OmbNote;
 static OmbNote OMBN[OMB_NOTE]; static int NOMBN; static float OMBOS[OMB_NOTE * 16 * 12]; static int NOMBOS;
 static V3 OMB_C; static float OMB_R = 9; static int OMB_FIXE;       /* autour de qui, jusqu'où ; OMB_FIXE : retenir aussi ce qui n'est pas déplacé (l'arène) */
 static void ombreNoter(const Mesh *m, const M4 *t, const float *os, int nos, float r, float alpha) {
@@ -411,7 +434,7 @@ static void ombreNoter(const Mesh *m, const M4 *t, const float *os, int nos, flo
     if (!OMB_FIXE && !t->m[12] && !t->m[14]) return;                                   /* un morceau de la carte : il a déjà la sienne */
     if (!(fabsf(t->m[12] - OMB_C.x) < OMB_R && fabsf(t->m[14] - OMB_C.z) < OMB_R)) return;
     if (os && NOMBOS + nos * 12 > (int)(sizeof OMBOS / sizeof *OMBOS)) return;
-    OmbNote *o = &OMBN[NOMBN++]; o->vbo = m->vbo; o->n = m->n; o->m = *t; o->nos = os ? nos : 0; o->os = NOMBOS;
+    OmbNote *o = &OMBN[NOMBN++]; o->vbo = m->vbo; o->ibo = m->ibo; o->n = m->n; o->m = *t; o->nos = os ? nos : 0; o->os = NOMBOS;
     if (os) { memcpy(OMBOS + NOMBOS, os, sizeof(float) * 12 * nos); NOMBOS += nos * 12; }
 }
 static void ombreOublier(GLuint vbo) { for (int i = 0; i < NOMBN; i++) if (OMBN[i].vbo == vbo) OMBN[i].n = 0; }
@@ -474,7 +497,7 @@ static void dessinerOs(const Mesh *m, M4 modele, const float *os, int nos, float
     glVertexAttribPointer(5, 3, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)40);
     glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)52);
     glVertexAttribPointer(4, 4, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)68);
-    glDrawArrays(GL_TRIANGLES, 0, m->n);
+    dessinerTriangles(m->ibo, m->n);
     STATS.appels++; STATS.triangles += m->n / 3;
     glDisableVertexAttribArray(3); glDisableVertexAttribArray(4); glDisableVertexAttribArray(5);
     glUseProgram(P3);

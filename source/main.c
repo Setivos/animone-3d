@@ -101,7 +101,7 @@
 /* les mesures à l'écran (bouton « - » sur Switch, F3 sur PC) : pour vérifier les 30 images par seconde sur la console */
 static void mesuresDessiner(void) {
     char b[160];
-    snprintf(b, sizeof b, "%.0f i/s   %d appels   %d triangles   %d/%d blocs   ombres %d / %d", IPS, STATS_IMAGE.appels, STATS_IMAGE.triangles, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs, STATS_IMAGE.ombreA, STATS_IMAGE.ombreT);
+    snprintf(b, sizeof b, "%.0f i/s   %d appels   %d triangles   %d/%d blocs   ombres %d / %d", IPS, STATS_IMAGE.appels, STATS_IMAGE.triangles + STATS_IMAGE.detail, STATS_IMAGE.blocsVus, STATS_IMAGE.blocs, STATS_IMAGE.ombreA, STATS_IMAGE.ombreT);
     float w = largeurTexte(b, 20 * ECH) + 24 * ECH;
     rectR(10 * ECH, 10 * ECH, w, 34 * ECH, 10 * ECH, C4(0x000000, 0.55f));
     texte(b, 22 * ECH, 16 * ECH, 20 * ECH, C4(IPS >= 29 ? 0x9cf08a : 0xff9a76, 1));
@@ -222,7 +222,7 @@ int main(int argc, char **argv) {
     SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
     SDL_SetHint(SDL_HINT_ANDROID_TRAP_BACK_BUTTON, "1");
 #ifdef __ANDROID__
-    OPT_OMBRES = 1;                     /* (les téléphones sont très différents : les ombres du décor, les personnages en option) */
+    NAT_QUAL = NQ_AUTO; OPT_OMBRES = 1;                     /* (les téléphones sont très différents : les ombres du décor, les personnages en option) */
     TACTILE = 1; UI_GRAND = 1;          /* un téléphone : boutons tactiles et interface plus grande dès le départ */
 #endif
 #if !defined(__SWITCH__) && !defined(__ANDROID__)

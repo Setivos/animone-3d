@@ -310,6 +310,7 @@ static int menusEcrire(const char *dossier) {
         else if (!strncmp(q, "ferme-", 6)) { fermeCharger(); for (int k = 0; k < FE.narbre; k++) sacAjouter(FE.arbre[k].plant, 1); sacAjouter("radis", 4); sacAjouter("aubergine", 3); sacAjouter("legume-dore", 1);
             fermeOuvrir(P_EST("ferme-tableau") ? FP_TABLEAU : P_EST("ferme-animaux") ? FP_ANIMAUX : P_EST("ferme-arbres") ? FP_ARBRES : P_EST("ferme-concours") ? FP_CONCOURS : FP_VENTE); MN.sel = 1; }
         else if (P_EST("animopedia")) { pageOuvrir(PG_DEX); MN.sel = 2; }
+        else if (P_EST("qualite")) { pageOuvrir(PG_QUALITE); MN.sel = 1; }
         else if (P_EST("options")) { pageOuvrir(PG_OPTIONS); MN.sel = 1; }
         else if (P_EST("badges")) { histoireCharger(); poserDrap("badge-feuille"); pageOuvrir(PG_BADGES); }
         else if (P_EST("carnet")) { for (int i = 0; i < 9 && i < NQU; i++) { char dr[64]; snprintf(dr, sizeof dr, "quete:%s", QU[i].id); poserDrap(dr); } carnetOuvrir(); }

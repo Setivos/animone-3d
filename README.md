@@ -501,6 +501,9 @@ Comme Animone 2D :
   le jardin des peintres avec le tableau géant ; au milieu, l'étang et sa promenade, puis le quartier des habitants ; au sud, la place ronde du raid, et à l'ouest la place de
   l'arche des Jeux. Le village en fête (Ligue gagnée) a le même plan. Une carte déjà changée sur le NAS prend le nouveau plan et garde ce qui y avait été ajouté
   (`serveur/atelier3d/plans.py`). Étape 115 du scénario.
+- **Qualité des graphismes** (steve, 2026-12-24 ; Options → Qualité des graphismes) : tout est au maximum au départ. Les personnages et les Animones gardent tous leurs
+  détails à toute distance (avant : simplifiés à 7 m, puis à 12 m, et dès 4 m dans un village chargé). « Tous les graphismes » règle tout d'un coup (Au maximum, Équilibrés,
+  Fluides) ; chaque ligne se change aussi seule. Sur Android, les ombres des personnages restent coupées et la nature « automatique » au départ. Étape 116 du scénario.
 - **Raid du week-end** (`contenu/raid.json`, `source/raid.h`) : un Animone géant au portail de Bourg-Trèfle, PV partagés par
   tous les joueurs sur le NAS (`/api/jeu/raid*`, `donnees/raid.json`) ; récompense pour tous quand il est vaincu.
 - **Tour des défis** (`source/tour.h`) : étages fabriqués par le jeu à chaque montée (grotte, forêt, cristaux), un coffre par
@@ -592,6 +595,7 @@ tools\fabriquer.bat tests       (scénarios base, nas, enligne, mise à jour du 
 tools\fabriquer.bat nro | apk | nas
 tools\fabriquer.bat tout        (les tests, puis le .nro, l'APK et le zip du NAS)
 tools\fabriquer.bat publier     (pareil, puis crée la Release sur GitHub ; après avoir commité et envoyé main)
+tools\fabriquer.bat publier sans-tests     (pareil, sans jouer les tests : quelques minutes)
 ```
 
 Le résultat est dans `dist\v0.1.<n>\` (numéro suivant de `dist\numero.txt`, au départ la dernière Release + 1, ou
@@ -703,7 +707,7 @@ de cartes) laisse passer au travers ; fleurs, herbes, champignons et nénuphars 
 - **Traces de pas** dans la neige, le sable et la boue (chaussures ou pattes), qui s'effacent toutes seules ; un peu de poussière en courant.
 - **Vie** : des oiseaux posés qui s'envolent quand on approche, des vols dans le ciel, des papillons, des poissons.
 - **Horizon** : nuages et leur ombre, collines au loin, brouillard doux, brume du matin.
-- **Options du joueur** : « Herbe et feuillages » (oui / non), « Détails de la nature » (automatique, élevés, moyens, légers ; en automatique, le
+- **Options du joueur** : « Herbe et feuillages » (oui / non), « Détails de la nature » (automatique, tous, moyens, légers ; tous au départ, sauf sur Android ; en automatique, le
   jeu allège tout seul s'il passe sous 40 images par seconde) et « Brouillard au loin » (normal, léger, proche, aucun).
 - **Tout se règle** (`contenu/nature3d.json`) : atelier → Nature. Chaque carte peut avoir son vent et son brouillard (Cartes → Réglages
   de la carte). Les images sont dans Modèles 3D → Textures, les oiseaux, papillons et poissons (`vie-…`) dans Modèles 3D → Décors, où

@@ -86,7 +86,7 @@ static void jxAniDessiner(JxAni *a, V3 p, float angle, float k, float sol) {
     if (a->esp < 0 || !boiteVisible(vadd(p, v3(-1.5f, -1, -1.5f)), vadd(p, v3(1.5f, 2.5f, 1.5f)))) return;      /* hors de l'image (avec la place de son ombre) */
     Espece *e = espece(a->esp); float h = 0; M4 al = allureMatrice(&a->al, e, &h); k *= e->echelle;
     M4 m = m4mul(m4trans(p), m4mul(m4rotY(angle), m4mul(al, m4echelle(v3(k, k, k)))));
-    int lod = lodPourDistance(vlen(vsub(p, CAM))); if (!lod && ((JX.jeu == JC_COURSE && vlen(vsub(p, CAM)) > (a->mon < 0 ? 3 : 5)) || (JX.jeu == JC_CACHE && vlen(vsub(p, CAM)) > 4))) lod = 1;
+    int lod = lodPourDistance(vlen(vsub(p, CAM)));
     if (a->mon >= 0 && a->mon < P.n) dessinerMon(&P.equipe[a->mon], e, m, &a->l, lod, 1, 1, 1, 1); else dessinerEspece(e, m, &a->l, lod, 1, 1, 1, 1);
     if (sol > -9) dessinerOmbre(v3(p.x, sol, p.z), .42f * k / fmaxf(1 + p.y - sol + h, 1));
 }

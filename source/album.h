@@ -232,7 +232,7 @@ static int albumMaj(void) {
         for (int k = 0; k < 6 && page * 6 + k < ALV.n; k++) if (vTouche(albumCaseX(k), albumCaseY(k), 360, 222)) { int i = page * 6 + k; if (ALV.sel == i || TACTILE) ALV.vue = i; else ALV.sel = i; return 1; }
         if (IN.a && ALV.n) { ALV.vue = ALV.sel; return 1; }
         if (IN.y || vTouche(VW / 2 - 180, VH - 90, 360, 64)) { albumVillageLire(); return 1; }     /* relire */
-        if (IN.b || vTouche(50, VH - 90, 200, 64)) AL.ouvert = 0;
+        if (IN.b || vTouche(50, VH - 90, 200, 64)) { AL.ouvert = 0; menuRevenir(MN_ALBUM); return 1; }
         return 1;
     }
     if (AL.vue >= 0) {                 /* une photo en grand */
@@ -248,7 +248,7 @@ static int albumMaj(void) {
     for (int k = 0; k < 6 && page * 6 + k < AL.n; k++) if (vTouche(albumCaseX(k), albumCaseY(k), 360, 222)) { int i = page * 6 + k; if (AL.sel == i || TACTILE) AL.vue = i; else AL.sel = i; return 1; }
     if (IN.a && AL.n) { AL.vue = AL.sel; return 1; }
     if (vTouche(VW / 2 - 180, VH - 90, 360, 64) || IN.y) { AL.ouvert = 0; photoModeOuvrir(); return 1; }   /* prendre une photo : le mode photo (mode_photo.h) */
-    if (IN.b || vTouche(50, VH - 90, 200, 64)) AL.ouvert = 0;
+    if (IN.b || vTouche(50, VH - 90, 200, 64)) { AL.ouvert = 0; menuRevenir(MN_ALBUM); return 1; }
     return 1;
 }
 static void albumDessiner2D(void) {

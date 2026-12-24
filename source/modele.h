@@ -322,10 +322,11 @@ static void glbAnims(Glb *g, Modele *m) {
 
 /* les sommets lus vers la carte graphique : VFOS flottants avec peau, sinon le format à VF flottants de rendu.h */
 static Mesh glbEnvoyer(Glb *g, int peau) {
+    if (peau) return envoyerOs(g->v, g->n);
     Mesh m = {0, g->n};
-    if (!peau) for (int i = 0; i < g->n; i++) memmove(g->v + (size_t)i * VF, g->v + (size_t)i * VFOS, sizeof(float) * VF);
+    for (int i = 0; i < g->n; i++) memmove(g->v + (size_t)i * VF, g->v + (size_t)i * VFOS, sizeof(float) * VF);
     glGenBuffers(1, &m.vbo); glBindBuffer(GL_ARRAY_BUFFER, m.vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * (peau ? VFOS : VF) * g->n, g->v, GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * VF * g->n, g->v, GL_STATIC_DRAW);
     return m;
 }
 /* où poser un chapeau (variantes.h) : au-dessus du milieu de la surface de l'os (-1 : toute la surface). Le milieu est pesé par l'aire des
@@ -493,14 +494,18 @@ static int lecteurFini(const Lecteur *l, const Modele *m) {
 }
 static const char *lecteurNom(const Lecteur *l, const Modele *m) { return l->anim >= 0 && l->anim < m->nanims ? m->anims[l->anim].nom : ""; }
 
-/* le niveau de détail selon la distance à la caméra (en mètres) : LOD 1 sur la carte, LOD 2 au-delà de 14 m */
-static int lodPourDistance(float d) { return d > 14 ? 2 : 1; }
+/* le niveau de détail selon la distance à la caméra (en mètres) : au maximum, toujours 0 (le modèle entier) ; sinon LOD 1 sur la carte, LOD 2
+   au-delà de 14 m (de 9 m en léger). LOD_BASE : celui d'avant, pour compter à part ce que le maximum ajoute (STATS.detail). */
+static int LOD_BASE;
+static int lodPourDistance(float d) { int b = d > (PERSO_DETAIL == PD_LEGER ? 9 : 14) ? 2 : 1; if (PERSO_DETAIL < PD_MAX) return b; LOD_BASE = b; return 0; }
 static M4 MODELE_TETE;      /* où est la tête du dernier modèle dessiné (sa pose x l'inverse du repos) : ses accessoires la suivent (variantes.h) */
 static M4 MODELE_DOS;       /* pareil pour l'os du corps : la selle et le héros assis dessus (transports.h) */
 /* niveau : 0 (combat, gros plan), 1 (carte), 2 (loin) ; s'il n'existe pas, le plus proche qui existe */
 static void dessinerModele(const Modele *m, M4 monde, const Lecteur *l, int niveau, float r, float g, float b, float alpha) {
     if (niveau > m->nlod) niveau = m->nlod;
     const Mesh *me = niveau > 0 ? &m->lod[niveau - 1] : &m->mesh;
+    if (!niveau && LOD_BASE && m->nlod) { int k = LOD_BASE < m->nlod ? LOD_BASE : m->nlod, plus = (me->n - m->lod[k - 1].n) / 3; STATS.detail += plus; STATS.triangles -= plus; }
+    LOD_BASE = 0;
     MODELE_TETE = MODELE_DOS = m4id();
     if (!m->peau) { dessiner(me, monde, r, g, b, alpha); return; }
     Pose p; float lignes[OS_MAX * 12];

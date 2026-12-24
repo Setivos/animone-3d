@@ -174,14 +174,14 @@ static void eclairageInit(void) {
     if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) { SDL_Log("lumières : cette console ne sait pas les dessiner"); EG.pret = 2; }
     glBindFramebuffer(GL_FRAMEBUFFER, (GLuint)avant); glBindTexture(GL_TEXTURE_2D, 0);
 }
-static void ombreMesh(GLuint vbo, int n, const M4 *m, const float *os, int nos) {
+static void ombreMesh(GLuint vbo, GLuint ibo, int n, const M4 *m, const float *os, int nos) {
     int pas = os ? VFOS : VF;
     glUniformMatrix4fv(EG.m, 1, GL_FALSE, m->m); glUniform1f(EG.peau, os ? 1 : 0);
     if (os) glUniform4fv(EG.os, nos * 3, os);
     glBindBuffer(GL_ARRAY_BUFFER, vbo); glEnableVertexAttribArray(0); glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, pas * 4, (void *)0);
     if (os) { glEnableVertexAttribArray(3); glEnableVertexAttribArray(4);
         glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)52); glVertexAttribPointer(4, 4, GL_FLOAT, GL_FALSE, VFOS * 4, (void *)68); }
-    glDrawArrays(GL_TRIANGLES, 0, n); STATS.ombreA++; STATS.ombreT += n / 3;
+    dessinerTriangles(ibo, n); STATS.ombreA++; STATS.ombreT += n / 3;
     if (os) { glDisableVertexAttribArray(3); glDisableVertexAttribArray(4); }
 }
 /* la vue du soleil : un repère fixe (droite, haut, vers le soleil), centré en (cx, cy) de ce repère, de demi-largeur d */
@@ -208,8 +208,8 @@ static void ombresPreparer(V3 ou, V3 dir, float force, int arene) {
         glUniformMatrix4fv(EG.vp, 1, GL_FALSE, EG.vue.m); M4 id = m4id();
         if (decor) {
             for (int i = 0; i < C.nblocs; i++) { Bloc *b = &C.blocs[i]; V3 c = vmul(vadd(b->mn, b->mx), .5f), q = m4point(EG.vue, c); float r = vlen(vsub(b->mx, b->mn)) / 2 / OMB_DEMI;
-                if (fabsf(q.x) < 1 + r && fabsf(q.y) < 1 + r) ombreMesh(b->m.vbo, b->m.n, &id, NULL, 0); }
-            for (int k = 0; k < C.nfac; k++) if (C.fac[k].m.vbo) ombreMesh(C.fac[k].m.vbo, C.fac[k].m.n, &id, NULL, 0);
+                if (fabsf(q.x) < 1 + r && fabsf(q.y) < 1 + r) ombreMesh(b->m.vbo, 0, b->m.n, &id, NULL, 0); }
+            for (int k = 0; k < C.nfac; k++) if (C.fac[k].m.vbo) ombreMesh(C.fac[k].m.vbo, 0, C.fac[k].m.n, &id, NULL, 0);
         }
     }
     /* ce qui bouge : au pixel près, dans le même repère (rendu.h : uOmbreD) */
@@ -218,7 +218,7 @@ static void ombresPreparer(V3 ou, V3 dir, float force, int arene) {
     if (persos) {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
         M4 v = ombreVue(dir, px, py, OMB_R); glUniformMatrix4fv(EG.vp, 1, GL_FALSE, v.m);
-        for (int i = 0; i < NOMBN; i++) if (OMBN[i].n) ombreMesh(OMBN[i].vbo, OMBN[i].n, &OMBN[i].m, OMBN[i].nos ? OMBOS + OMBN[i].os : NULL, OMBN[i].nos);
+        for (int i = 0; i < NOMBN; i++) if (OMBN[i].n) ombreMesh(OMBN[i].vbo, OMBN[i].ibo, OMBN[i].n, &OMBN[i].m, OMBN[i].nos ? OMBOS + OMBN[i].os : NULL, OMBN[i].nos);
     }
     glDisable(GL_SCISSOR_TEST); glEnable(GL_CULL_FACE);
     /* z de 0 à 1, un peu rapproché du soleil : une face éclairée ne se fait pas d'ombre à elle-même */

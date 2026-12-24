@@ -27,6 +27,10 @@ static void optionsCharger(void) {
 #ifdef __SWITCH__
              if (tc && jnum(j, "touchesNoms", 0) < 1) touchesRenommer(touches);
 #endif
+             PERSO_DETAIL = (int)clampf((float)jnum(j, "personnages", PD_MAX), 0, PD_MAX);
+#ifndef __ANDROID__
+             if (!cJSON_GetObjectItem(j, "personnages") && NAT_QUAL == NQ_AUTO) NAT_QUAL = NQ_HAUTE;      /* des options d'avant la page Qualité : tout au maximum (steve, 2026-12-24) */
+#endif
              SAISON_OPT = jnum(j, "saison", 1) != 0; AMB_OPT = (int)clampf((float)jnum(j, "ambiance", 7), 0, 10);
              cJSON_Delete(j); }
     optionsAppliquer();
@@ -38,7 +42,7 @@ static void optionsSauver(void) {
     cJSON_AddNumberToObject(j, "musique", OPT.mus); cJSON_AddNumberToObject(j, "bruitages", OPT.fx); cJSON_AddNumberToObject(j, "pas", sonsPas);
     cJSON_AddNumberToObject(j, "vent", NAT_VENT); cJSON_AddNumberToObject(j, "nature", NAT_QUAL); cJSON_AddNumberToObject(j, "brouillard", NAT_BRUME); cJSON_AddNumberToObject(j, "cartes3d", CARTES3D_OPT);
     cJSON_AddNumberToObject(j, "rapide", OPT.rapide); cJSON_AddNumberToObject(j, "grand", OPT.grand); cJSON_AddNumberToObject(j, "gaucher", GAUCHER_OPT);
-    cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "ambiance", AMB_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "ombres", OPT_OMBRES); cJSON_AddNumberToObject(j, "lumieres", OPT_LUMIERES); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
+    cJSON_AddNumberToObject(j, "saison", SAISON_OPT); cJSON_AddNumberToObject(j, "ambiance", AMB_OPT); cJSON_AddNumberToObject(j, "lissage", LISSAGE); cJSON_AddNumberToObject(j, "personnages", PERSO_DETAIL); cJSON_AddNumberToObject(j, "ombres", OPT_OMBRES); cJSON_AddNumberToObject(j, "lumieres", OPT_LUMIERES); cJSON_AddNumberToObject(j, "vibre", vibreOn); cJSON_AddNumberToObject(j, "vibreForce", vibreForce);
     { int perso = 0; for (int k = 0; k < ACT_N; k++) perso |= touches[k] != ACT_DEFAUT[k];
       if (perso) { cJSON *t = cJSON_AddArrayToObject(j, "touches"); for (int k = 0; k < ACT_N; k++) cJSON_AddItemToArray(t, cJSON_CreateNumber(touches[k])); cJSON_AddNumberToObject(j, "touchesNoms", 1); } }      /* (touchesNoms : avec les vrais noms des boutons, manette.h) */
     char *s = cJSON_Print(j); ecrireDonnee("options.json", s); free(s); cJSON_Delete(j);
@@ -105,6 +109,9 @@ static int sacUtiliser(const char *id, Mon *m) {
 
 /* ---------------------------------------------------------------- ouvrir, fermer */
 static void menuRemettre(void);
+/* un écran ouvert depuis « Plus » qui n'est pas une page du menu (l'événement, l'album, le Duel…) : MENU_VERS = la tuile qui l'a ouvert ; menuRevenir y
+   retourne (B), et rend 0 s'il a été ouvert autrement (en parlant à quelqu'un, devant un panneau) */
+static int MENU_VERS = -1; static int menuRevenir(int quoi);
 static void menuOuvrir(void) { histoireCharger(); MN.page = PG_MENU; MN.sel = 0; MN.premier = 0; MN.cible = -1; menuRemettre(); }
 static void pageOuvrir(int p) { MN.page = p; MN.sel = 0; MN.premier = 0; MN.cible = -1; }
 #define TENUES_LIGNE "tenues-saison"      /* la ligne « Tenues de… » d'une boutique (tenues.h) */
@@ -156,8 +163,11 @@ static const char *menuNom(int quoi) {
     return N[quoi];
 }
 #define NMENU menuListe((int[24]){0})
-static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Herbe et feuillages", "Détails de la nature", "Brouillard au loin", "Cartes du Duel en 3D", "Sons d'ambiance", "Retour"};
-#define NOPT 31
+static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du texte", "Rencontres dans les herbes", "Caméra inversée", "Difficulté", "Tutoriels", "Musique", "Bruitages", "Bruits de pas", "Vibrations", "Force des vibrations", "Combats", "Lissage des bords", "Ombres", "Lumières de nuit", "Taille de l'interface", "Main", "Guide du joueur", "Touches de la manette", "Adresse du NAS", "Revenir à l'écran titre", "Voyage rapide (pour tester)", "Nouvelle partie+", "Test de fluidité", "Décor de saison", "Herbe et feuillages", "Détails de la nature", "Brouillard au loin", "Cartes du Duel en 3D", "Sons d'ambiance", "Qualité des graphismes", "Tous les graphismes", "Personnages et Animones", "Retour"};
+#define NOPT 34
+#define OPT_QUALITE 30       /* ouvre la page Qualité */
+#define OPT_PREREGLAGE 31    /* tout d'un coup : maximum, équilibré, fluide */
+#define OPT_PERSOS 32        /* PERSO_DETAIL (rendu.h) */
 #define OPT_AMBIANCE 29      /* les oiseaux, le vent, la pluie (ambiance3d.h) : AMB_OPT */
 #define OPT_CARTES3D 28
 #define OPT_SAISON 24
@@ -166,6 +176,22 @@ static const char *OPT_NOMS[] = {"Images par seconde à l'écran", "Vitesse du t
 #define OPT_VENT 25          /* la nature (nature.h) : NAT_VENT, NAT_QUAL, NAT_BRUME */
 #define OPT_NATURE 26
 #define OPT_BRUME 27
+/* la page Qualité des graphismes (steve, 2026-12-24 : « de base tous au max », et de quoi baisser si besoin) : les mêmes réglages que les options, réunis */
+static const int QUALITE[] = {OPT_PREREGLAGE, OPT_PERSOS, 13, 14, OPT_NATURE, OPT_VENT, OPT_BRUME, OPT_SAISON, 12, 0, NOPT - 1};
+#define NQUALITE ((int)(sizeof QUALITE / sizeof *QUALITE))
+/* dans les options, sans les deux lignes propres à la page Qualité */
+#define NOPT_LISTE (NOPT - 2)
+static int optDe(int ligne) { return MN.page == PG_QUALITE ? QUALITE[ligne < 0 ? 0 : ligne >= NQUALITE ? NQUALITE - 1 : ligne] : ligne >= NOPT_LISTE - 1 ? NOPT - 1 : ligne; }
+/* les préréglages : personnages, ombres, lumières, nature, vent, brouillard, saison ; -1 : personnalisé */
+static const int PREREGLAGES[3][7] = {{PD_MAX, 2, 1, NQ_HAUTE, 1, NB_NORMAL, 1}, {PD_EQUILIBRE, 2, 1, NQ_MOYENNE, 1, NB_NORMAL, 1}, {PD_LEGER, 0, 0, NQ_LEGERE, 0, NB_PROCHE, 0}};
+static int prereglage(void) {
+    const int v[7] = {PERSO_DETAIL, OPT_OMBRES, OPT_LUMIERES, NAT_QUAL, NAT_VENT, NAT_BRUME, SAISON_OPT};
+    for (int k = 0; k < 3; k++) if (!memcmp(v, PREREGLAGES[k], sizeof v)) return k; return -1;
+}
+static void prereglageMettre(int k) {
+    const int *v = PREREGLAGES[k]; PERSO_DETAIL = v[0]; OPT_OMBRES = v[1]; OPT_LUMIERES = v[2]; NAT_QUAL = v[3]; NAT_AUTO = NQ_HAUTE; NAT_VENT = v[4]; NAT_BRUME = v[5];
+    if (SAISON_OPT != v[6]) { SAISON_OPT = v[6]; SAISON_RELIRE = 1; }
+}
 static int fluiditeLignes(void); static void fluiditeMaj(float dt, int retour); static void fluiditeDessiner(void);   /* fluidite.h */
 static void apercuOuvrir(int i); static int apercuNbAnims(void); static void apercuPageMaj(float dt, int retour); static void apercuPageDessiner(void);   /* apercu3d.h */
 static int dexApercu(int i, float x, float y, float w, float h, int silhouette); static int dexVu(int i);
@@ -224,7 +250,8 @@ static int pageLignes(void) {
     case PG_EQUIPE: return P.n;
     case PG_SAC: return MN.cible >= 0 ? P.n : sacLignes();
     case PG_DEX: return NESP;
-    case PG_OPTIONS: return NOPT;
+    case PG_OPTIONS: return NOPT_LISTE;
+    case PG_QUALITE: return NQUALITE;
     case PG_VOYAGE: return nbVoyages();
     case PG_QUIJOUE: return EL.vNtous + 1;
     case PG_DUO: return duoLignes();
@@ -282,8 +309,10 @@ static void voyager(const char *id) {
 }
 
 static void albumOuvrir(void);   /* album.h */
+static int menuRevenir(int quoi) { if (MENU_VERS != quoi) return 0; MENU_VERS = -1; pageOuvrir(PG_MENU); MN.sel = menuIdx(quoi); return 1; }
 /* une ligne du menu choisie (la barre ou le tiroir, menus2d.h) */
 static void menuChoisir(int quoi) {
+    MENU_VERS = quoi;
     switch (quoi) {
     case MN_EQUIPE: compter("ouvrir-equipe", 1); pageOuvrir(PG_EQUIPE); break;     /* les compteurs : pour les tutoriels (tutos.h) */
     case MN_SAC: compter("ouvrir-sac", 1); pageOuvrir(PG_SAC); sacOnglet(0); break;
@@ -418,11 +447,16 @@ static void menusMaj(float dt) {
         return;
     case PG_APERCU: apercuPageMaj(dt, retour); return;
     case PG_FLUIDITE: fluiditeMaj(dt, retour); return;
+    case PG_QUALITE:
+        if (retour || (IN.a && MN.sel == NQUALITE - 1)) { optionsSauver(); pageOuvrir(PG_OPTIONS); MN.sel = OPT_QUALITE; return; }      /* fall through */
     case PG_OPTIONS: {
         if (retour) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); return; }
         int change = IN.a || IN.gauche || IN.droite, sens = IN.gauche ? -1 : 1;
         if (!change) return;
-        switch (MN.sel) {
+        switch (optDe(MN.sel)) {
+        case OPT_QUALITE: if (IN.a) pageOuvrir(PG_QUALITE); return;
+        case OPT_PREREGLAGE: { int k = prereglage(); prereglageMettre(k < 0 ? 0 : (k + 3 + sens) % 3); break; }
+        case OPT_PERSOS: PERSO_DETAIL = (PERSO_DETAIL + 3 + (IN.a ? -1 : sens)) % 3; break;
         case 0: OPT.ips = !OPT.ips; break;
         case 1: OPT.texte = (OPT.texte + 3 + sens) % 3; break;
         case 2: OPT.rencontres = !OPT.rencontres; break;
@@ -544,14 +578,15 @@ static void menusDessiner(void) {
         aide(MN.cible >= 0 ? "A : utiliser    B : retour" : "A : utiliser    B : retour");
         break; }
     case PG_DEX: dexDessiner(); break;
-    case PG_OPTIONS: {
-        cadre("Options");
+    case PG_QUALITE: case PG_OPTIONS: {
+        int qual = MN.page == PG_QUALITE, no = pageLignes(); cadre(qual ? "Qualité des graphismes" : "Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         char vMus[8], vFx[8], vAmb[8]; snprintf(vAmb, sizeof vAmb, "%d / 10", AMB_OPT); char vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
+        static const char *PRN[3] = {"Au maximum", "Équilibrés", "Fluides"}, *PDN[3] = {"Légers", "Équilibrés", "Maximum"};
         static const char *QN[4] = {"Automatique", "Tous", "Moyens", "Légers"}, *BN[4] = {"Normal", "Léger", "Proche (plus fluide)", "Aucun"};
-        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, OPT_OMBRES == 2 ? "Partout" : OPT_OMBRES ? "Décor seulement" : "Simples", OPT_LUMIERES ? "Oui" : "Non", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", NAT_VENT ? "Au vent" : "Immobiles", QN[NAT_QUAL], BN[NAT_BRUME], CARTES3D_OPT == 2 ? "Toutes" : CARTES3D_OPT ? "Cartes posées" : "Aucune", vAmb, ""};
-        for (int k = 0; k < LIGNES_VUES && MN.premier + k < NOPT; k++) { int i = MN.premier + k; ligneListe(k, i == MN.sel, OPT_NOMS[i], val[i]); }
-        defilement(NOPT);
+        const char *val[NOPT] = {OPT.ips ? "Oui" : "Non", TXT[OPT.texte], OPT.rencontres ? "Oui" : "Non", OPT.inverser ? "Oui" : "Non", DIFF_NOMS[diffIdx()], aDrap("tuto:non") ? "Non" : "Oui", vMus, vFx, sonsPas ? "Oui" : "Non", vibreOn ? "Oui" : "Non", vVib, OPT.rapide ? "Rapides x2" : "Normaux", vLis, OPT_OMBRES == 2 ? "Partout" : OPT_OMBRES ? "Décor seulement" : "Simples", OPT_LUMIERES ? "Oui" : "Non", UI_GRAND ? "Grande" : "Normale", GAUCHER_OPT ? "Gaucher" : "Droitier", "", "", NAS.adresse[0] ? NAS.adresse : "(aucune)", "", "", ngPossible() ? "possible !" : "", "", SAISON_OPT ? "Oui" : "Non", NAT_VENT ? "Au vent" : "Immobiles", QN[NAT_QUAL], BN[NAT_BRUME], CARTES3D_OPT == 2 ? "Toutes" : CARTES3D_OPT ? "Cartes posées" : "Aucune", vAmb, "", prereglage() < 0 ? "Personnalisés" : PRN[prereglage()], PDN[PERSO_DETAIL], ""};
+        for (int k = 0; k < LIGNES_VUES && MN.premier + k < no; k++) { int i = MN.premier + k, o = optDe(i); ligneListe(k, i == MN.sel, OPT_NOMS[o], val[o]); }
+        defilement(no);
         static const char *AIDE[NOPT] = {"Montre en haut à gauche les images par seconde et ce que dessine la console (comme le bouton « - »).",
             "La vitesse des messages pendant les combats.", "Non : plus aucun Animone sauvage ne surgit des hautes herbes (pratique pour visiter).",
             "Le stick droit tourne la caméra dans l'autre sens.",
@@ -566,9 +601,13 @@ static void menusDessiner(void) {
             "L'herbe, les fleurs et les arbres ondulent au vent et s'écartent quand on passe. Immobiles : un peu plus léger pour la console.",
             "Touffes d'herbe, reflets du décor dans l'eau, traces, animaux. Automatique : tout, puis moins si le jeu ralentit. Légers : le plus rapide.",
             "Normal : le lointain s'estompe doucement. Léger : on voit plus loin. Proche : le plus fluide, le lointain n'est pas dessiné. Aucun : pas de brouillard.",
-            "Dans le Duel d'Animones, l'Animone sort de sa carte et montre son attaque. Cartes posées : seulement quand on joue une carte. Aucune : le duel tout en images, plus rapide.", "Le volume des oiseaux, du vent, de la pluie et des vagues (0 : coupés).", ""};
-        pageObjet("ui:options", OPT_NOMS[MN.sel], val[MN.sel] && val[MN.sel][0] ? val[MN.sel] : "Réglage", AIDE[MN.sel]);
-        if (NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
+            "Dans le Duel d'Animones, l'Animone sort de sa carte et montre son attaque. Cartes posées : seulement quand on joue une carte. Aucune : le duel tout en images, plus rapide.", "Le volume des oiseaux, du vent, de la pluie et des vagues (0 : coupés).",
+            "Tous les réglages de l'image : personnages, ombres, lumières, herbe, brouillard… Tout est au maximum au départ ; à baisser seulement si le jeu ralentit.",
+            "Règle toutes les lignes de cette page d'un coup, sauf le lissage. Au maximum : tout est dessiné. Fluides : le plus rapide. Tu peux ensuite changer chaque ligne.",
+            "Maximum : les habitants, les joueurs et les Animones gardent tous leurs détails, de près comme de loin. Équilibrés : plus simples au loin. Légers : plus simples dès quelques mètres, et dans la foule.", ""};
+        int o = optDe(MN.sel);
+        pageObjet("ui:options", OPT_NOMS[o], val[o] && val[o][0] ? val[o] : "Réglage", o == NOPT - 1 && qual ? "Revenir aux options." : AIDE[o]);
+        if (!qual && NAS.adresse[0]) { snprintf(b, sizeof b, "Serveur du NAS : %s (%s)", NAS.adresse, NAS.etat == NAS_A_JOUR ? "à jour" : NAS.etat == NAS_HORS_LIGNE ? "injoignable" : NAS.etat == NAS_INCOMPLET ? "incomplet" : NAS.etat == NAS_ANCIEN ? "plus ancien que le jeu : à mettre à jour" : "pas utilisé");
                               texteBloc(b, dx, guideBas() - 52 * ECH, dw - 20 * ECH, 17 * ECH, C4(0x8a5a2b, 1)); }
         aide("A, gauche ou droite : changer    B : retour");
         break; }

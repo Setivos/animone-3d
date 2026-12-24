@@ -44,7 +44,7 @@ static Col pageCoul(void) {
     switch (MN.page) {
     case PG_EQUIPE: case PG_FICHE: case PG_RESERVE: case PG_EVENEMENT: c = 0; break; case PG_SAC: case PG_BOUTIQUE: case PG_MARCHE: case PG_SAISON: case PG_MAISON: c = 1; break;
     case PG_DEX: case PG_APERCU: case PG_COLLEC: case PG_MUSEE: c = 2; break; case PG_ATELIER: case PG_GRAINES: case PG_FERME: case PG_TRANSPORT: case PG_COMMANDES: case PG_BADGES: c = 3; break;
-    case PG_APPARENCE: case PG_TENUES: case PG_CADEAU: c = 6; break; case PG_OPTIONS: case PG_TOUCHES: case PG_NAS: case PG_GUIDE: c = 5; break; }
+    case PG_APPARENCE: case PG_TENUES: case PG_CADEAU: c = 6; break; case PG_OPTIONS: case PG_QUALITE: case PG_TOUCHES: case PG_NAS: case PG_GUIDE: c = 5; break; }
     return THEME.menu[c];
 }
 /* ses pièces, en haut à droite */
