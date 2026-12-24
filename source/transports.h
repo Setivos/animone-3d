@@ -170,6 +170,7 @@ static char trCaseSol(cJSON *j, int x, int y) { cJSON *l = cJSON_GetArrayItem(cJ
 static cJSON *trListe(cJSON *j, const char *k) { cJSON *l = cJSON_GetObjectItem(j, k); return l ? l : cJSON_AddArrayToObject(j, k); }
 static cJSON *trObjet(cJSON *l, const char *cle, const char *v, int x, int y) { cJSON *o = cJSON_CreateObject(); cJSON_AddStringToObject(o, cle, v); cJSON_AddNumberToObject(o, "x", x); cJSON_AddNumberToObject(o, "y", y); cJSON_AddItemToArray(l, o); return o; }
 static int trMaisonLa(cJSON *j, int x, int y) { cJSON *m; cJSON_ArrayForEach(m, cJSON_GetObjectItem(j, "maisons")) if (abs((int)jnum(m, "x", -9) - x) <= 1 && abs((int)jnum(m, "y", -9) - y) <= 1) return 1; return 0; }
+#define GARE_ID 97060          /* les chefs de gare : 97060 à 97099 ; à partir de 97100 (VV_ID), c'est le marché et les fêtes, cachés quand ils sont fermés */
 static void gareCarte(cJSON *j, int gi) {
     cJSON *g = gareDe(gi), *dec = trListe(j, "decor"), *hab = trListe(j, "habitants"); int L = (int)jnum(j, "largeur", 0), H = (int)jnum(j, "hauteur", 0);
     int n = (int)clampf((float)jnum(g, "largeur", 7), 6, 12), x0 = (int)clampf((float)jnum(g, "x", 13), 1, (float)(L - 1 - n)); if (L < n + 2 || H < 4) return;
@@ -180,7 +181,7 @@ static void gareCarte(cJSON *j, int gi) {
     if (mieux >= 0) { char c = trCaseSol(j, mieux, long_); for (int y = 1; y < long_; y++) fermeCaseSol(j, mieux, y, c); }
     cJSON_AddTrueToObject(trObjet(dec, "type", "gare-abri", x0 + 1, 0), "traversable");      /* (plus large que sa case : transportsArrivee bloque les trois) */
     trObjet(dec, "type", "gare-horloge", x0 + n - 1, 0); trObjet(dec, "type", "gare-valises", x0 + n - 2, 0);
-    o = trObjet(hab, "nom", jstr(g, "chef", "Chef de gare"), x0 + 3, 0); cJSON_AddNumberToObject(o, "id", 97100 + gi); cJSON_AddStringToObject(o, "role", "gare"); cJSON_AddNumberToObject(o, "angle", 0); cJSON_AddStringToObject(o, "cheveux", jstr(g, "cheveux", "#8a5a3a")); cJSON_AddStringToObject(o, "habit", jstr(g, "habit", "#4a5a8a"));
+    o = trObjet(hab, "nom", jstr(g, "chef", "Chef de gare"), x0 + 3, 0); cJSON_AddNumberToObject(o, "id", GARE_ID + gi); cJSON_AddStringToObject(o, "role", "gare"); cJSON_AddNumberToObject(o, "angle", 0); cJSON_AddStringToObject(o, "cheveux", jstr(g, "cheveux", "#8a5a3a")); cJSON_AddStringToObject(o, "habit", jstr(g, "habit", "#4a5a8a"));
     cJSON_AddItemToArray(cJSON_AddArrayToObject(o, "texte"), cJSON_CreateString("En voiture ! Le petit train passe entre les villages."));
 }
 static void transportsCarte(const char *id, cJSON *j) {
