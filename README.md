@@ -937,6 +937,12 @@ rentrent sous les chapeaux, la ceinture sous les hauts longs. Une pièce déjà 
 et « comment l'avoir » ne bougent pas. Vus de loin, les personnages ont un maillage plus léger. Les habitants, les joueurs de cartes, les marchands et le
 deuxième joueur en profitent aussi.
 
+**Chacun sa tête** (demande de steve, 2026-12-24) : les 527 habitants et dresseurs des cartes, les joueurs de cartes, le marché et les chefs de gare ont une
+apparence à eux, écrite par `tools/habitants3d.py` (`contenu/pnj3d.json`) : le genre vient du prénom, la tenue du métier ou du pays (neige, désert, îles, Sakura),
+la peau est claire, et la tête est choisie pour ressembler le moins possible aux autres. Les personnages importants sont faits un par un (`MAIN`).
+`python3 tools/habitants3d.py` ne complète que ceux qui n'ont rien ; `verifier` signale les oublis et les doubles. 21 pièces de plus, en vente aussi pour le héros
+(blouses, tabliers, combinaison, armure, robe longue, pèlerine, képi, béret, foulards, tresses, natte…) : `tools/personnages3d_metiers.py`. Étape 68 du scénario.
+
 **Atelier → Habitants (apparence)** (`serveur/atelier3d/habitants.js`) : l'apparence de chaque habitant et dresseur des cartes, comme
 celle du héros (mêmes pièces et couleurs), avec un aperçu 3D qui tourne. On la donne à un habitant (`"<carte>:<id>"`) ou à tous ceux
 du même nom (`noms`, utile pour un personnage présent sur plusieurs cartes). Écrit dans `contenu/pnj3d.json` (au format de `lookTexte`),

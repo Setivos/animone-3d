@@ -2459,7 +2459,15 @@ static int autotestMaj(float dt) {
             C.id[0] = 0; mondeEntrer("bourg-trefle", 26.5f, 16.5f);
             int mr = habitantId(4), n0 = 0, tous = 1;      /* ceux de la carte (pas ceux que le jeu ajoute : joueurs de cartes, marchands, fantômes) */
             for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_PNJ && C.pnj[i].id < 90000 && !C.pnj[i].role[0] && !C.pnj[i].pm.c.vbo) tous = 0;
-            verifier(tous, "sans pnj3d.json : chaque habitant a un corps et des jambes (les pièces du héros de départ)");
+            verifier(tous, "chaque habitant a un corps et des jambes");
+            { int seuls = 1, tetes = 0; static Look ls[MAX_PNJ];       /* de vrais personnages (tools/habitants3d.py ; steve, 2026-12-24) : pas deux avec la même tête et les mêmes vêtements, la couleur ne compte pas */
+              for (int i = 0; i < C.npnj; i++) { Habitant *h = &C.pnj[i]; ls[i].taille = -1; if (h->sorte != HB_PNJ || h->id >= 90000 || h->role[0]) continue;
+                  if (!pnjLookTexte(C.id, h->id, h->nom)[0]) continue;       /* (un figurant que le jeu ajoute, sans tenue à lui) */
+                  pnjLook(h, "#6b3b1f", "#4f7d3c", &ls[i]); if (ls[i].taille < 0) ls[i].taille = 0; tetes++;
+                  for (int k = 0; k < i; k++) if (ls[k].taille >= 0) { int pareil = 1; for (int p = AP_CHEVEUX; p < AP_N; p++) if (p != AP_CHAUSSURES && lookPiece(&ls[i], p) != lookPiece(&ls[k], p)) pareil = 0;
+                      if (pareil) { seuls = 0; SDL_Log("[test] %s et %s sont habillés pareil", C.pnj[k].nom, h->nom); } } }
+              SDL_Log("[test] %d habitants de Bourg-Trèfle comparés", tetes); verifier(seuls && tetes >= 4, "pas deux habitants de Bourg-Trèfle avec la même tête et les mêmes vêtements");
+              verifier(pnjLookTexte("", -1, "Champion des cartes@bourg-trefle")[0] && strcmp(pnjLookTexte("", -1, "Champion des cartes@bourg-trefle"), pnjLookTexte("", -1, "Champion des cartes@port-bleu")), "chaque champion des cartes a son apparence"); }
             if (mr >= 0) n0 = C.pnj[mr].pm.c.n;
             /* ce qu'écrirait l'atelier : Mamie Rose (bourg-trefle:4) en robe et chapeau de paille ; tous les « Archiviste Eloi » à lunettes */
             if (PNJ_J) cJSON_Delete(PNJ_J);

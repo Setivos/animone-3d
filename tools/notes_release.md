@@ -4,6 +4,7 @@ Animone en 3D complète. Des personnages articulés et détaillés : six modèle
 
 - **Bourg-Trèfle, beaucoup plus grand** : deux fois et demie plus de place. Au nord, la grande rue avec le laboratoire, le musée, la maison de Mamie Rose et le Club des Cartes ; à l'est, le jardin des peintres et le quartier où habitent Lili, Eloi et Émile ; au sud, la place du raid ; à l'ouest, l'arche de la Place des Jeux. Des panneaux montrent le chemin. Le village en fête (Ligue gagnée) a le même plan.
 - **Le portail de raid redessiné** : une arche de pierres rondes, un petit géant endormi au-dessus, des cristaux et un tourbillon d'étoiles.
+- **Chaque habitant a sa tête** : plus de 500 habitants et dresseurs ont leur propre coiffure, leur visage et leurs vêtements, d'après leur prénom, leur métier et leur région. 21 nouvelles pièces (blouses, tabliers, armure, képi, béret, robe longue, tresses…), que ton héros peut porter aussi.
 - **Un seul domaine par joueur** : la ferme et le Village des Joueurs sont réunis, et tout se réaménage (bâtiments, enclos, potager, mare, chemins). Une partie d'avant garde ses plantes, ses Animones et ses meubles.
 - **L'heure et la météo** s'affichent en haut à gauche quand on se promène.
 - **Images plus légères** : ce que le brouillard cache déjà n'est plus dessiné, et les petites fleurs non plus quand elles sont loin.

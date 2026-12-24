@@ -146,7 +146,7 @@
     "habit": "#4a5a8a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:rond,yeux:petillants:4a3a2a,joues:grandes,cheveux:samourai:8a5a30,barbe:moustache:8a5a30,haut:combinaison:4a5a8a,bas:pantalon:4a5a8a,chaussures:skate:ffffff,chapeau:casquette:4a5a8a,accessoire:sacoche:e5544b,taille:106"
    },
    {
     "carte": "grand-lac",
@@ -157,7 +157,7 @@
     "habit": "#4a5a8a",
     "si": "visite:lac-miroir",
     "aide": "Passe d'abord au Lac Miroir",
-    "tenue": ""
+    "tenue": "peau::fcd2b4,visage:rond,yeux:petillants:6b4426,nez:nez-trompette,joues:roses,cheveux:milongs:d88a5a,haut:champion:4a5a8a,bas:jupe-plissee:3a3a4a,chaussures:montantes:5a9ad8,chapeau:kepi:4a5a8a,accessoire:sacoche:e5544b,taille:97"
    },
    {
     "carte": "port-bleu",
@@ -168,7 +168,7 @@
     "habit": "#4a5a8a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::f6c9a4,visage:ovale,yeux:malins:3f7a5a,joues:rousseur,cheveux:rase:a86a3a,barbe:favoris:a86a3a,haut:combinaison:4a5a8a,bas:pantalon:4a5a8a,chaussures:bottes:6a4a2a,chapeau:casquette:4a5a8a,accessoire:lunettes:e5544b"
    },
    {
     "carte": "moussebourg",
@@ -179,7 +179,7 @@
     "habit": "#4a5a8a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:rond,yeux:fins:4a3a2a,joues:-,cheveux:carre-frange:c9713a,haut:veste:4a5a8a,bas:jupe-plissee:3a3a4a,chaussures:babies:3a3a44,chapeau:kepi:4a5a8a,accessoire:sacoche:e5544b,taille:92"
    },
    {
     "carte": "village-sakura",
@@ -190,7 +190,7 @@
     "habit": "#4a5a8a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:sourire,yeux:grands:8a5a2a,nez:nez-trompette,joues:roses,cheveux:macarons:c9713a,haut:champion:4a5a8a,bas:pantalon:3a3a4a,chaussures:sandales:4a3424,chapeau:kepi:4a5a8a,accessoire:foulard-cou:e5544b,taille:102"
    },
    {
     "carte": "dunebourg",
@@ -201,7 +201,7 @@
     "habit": "#4a5a8a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::eebc94,visage:ovale,yeux:ronds:4a3a2a,joues:roses,cheveux:twists:d88a5a,barbe:moustache:d88a5a,haut:combinaison:4a5a8a,bas:pantalon:4a5a8a,chaussures:skate:5a9ad8,chapeau:kepi:4a5a8a,accessoire:foulard-cou:e5544b,taille:106"
    },
    {
     "carte": "village-des-neiges",
@@ -212,7 +212,7 @@
     "habit": "#4a5a8a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:large,yeux:ronds:2a6a7a,joues:rousseur,cheveux:raie:3a3040,haut:combinaison:4a5a8a,bas:pantalon:4a5a8a,chaussures:bottes-fourrees:e0604a,chapeau:casquette:4a5a8a,accessoire:foulard-cou:e5544b"
    },
    {
     "carte": "port-rouille",
@@ -223,7 +223,7 @@
     "habit": "#6a4a3a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:visage-carre,yeux:ronds:6b4426,joues:roses,cheveux:coupe-bol:e8b45a,haut:champion:6a4a3a,bas:pantalon:3a3a4a,chaussures:montantes:5a9ad8,chapeau:casquette:6a4a3a,accessoire:lunettes:e5544b,taille:94"
    },
    {
     "carte": "bourg-lanterne",
@@ -234,7 +234,7 @@
     "habit": "#6a4a3a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::fcd2b4,visage:sourire,yeux:malins:3f7a5a,nez:nez-petit,joues:roses,cheveux:crete:d88a5a,haut:combinaison:6a4a3a,bas:pantalon:6a4a3a,chaussures:skate:5a9ad8,chapeau:kepi:6a4a3a,accessoire:lunettes:e5544b"
    },
    {
     "carte": "cite-engrenage",
@@ -245,7 +245,7 @@
     "habit": "#6a4a3a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:rond,yeux:endormis:2a6a7a,joues:roses,cheveux:bataille:3a3040,barbe:favoris:3a3040,haut:champion:6a4a3a,bas:pantalon:3a3a4a,chaussures:bottes:3a3a44,chapeau:casquette:6a4a3a,accessoire:foulard-cou:e5544b,taille:94"
    },
    {
     "carte": "fumebourg",
@@ -256,7 +256,7 @@
     "habit": "#6a4a3a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:sourire,yeux:fins:4a6a8a,joues:roses,cheveux:milongs:4a2e20,haut:pelerine:6a4a3a,bas:jupe-plissee:3a3a4a,chaussures:babies:3a3a44,chapeau:kepi:6a4a3a,accessoire:lunettes:2b2236,taille:97"
    },
    {
     "carte": "voltaville",
@@ -267,7 +267,7 @@
     "habit": "#6a4a3a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffe6d6,visage:sourire,yeux:sourcils:6b4426,nez:nez-trompette,joues:grandes,cheveux:boucles:f0d080,barbe:guidon:f0d080,haut:combinaison:6a4a3a,bas:pantalon:6a4a3a,chaussures:baskets:7a6ad0,chapeau:casquette:6a4a3a,accessoire:montre-chaine:e5544b,taille:103"
    },
    {
     "carte": "hautebrume",
@@ -278,7 +278,7 @@
     "habit": "#6a4a3a",
     "si": "",
     "aide": "",
-    "tenue": ""
+    "tenue": "peau::ffdcc4,visage:menton,yeux:grands:7a5a9a,joues:roses,cheveux:milongs:d9a441,haut:gilet-costume:6a4a3a,bas:jupe-plissee:3a3a4a,chaussures:baskets:e0604a,chapeau:kepi:6a4a3a,accessoire:foulard-cou:e5544b,taille:97"
    }
   ]
  },
