@@ -132,7 +132,7 @@ static void fluiditeDessiner(void) {
         wrapText("Le jeu lit et dessine un par un tous les Animones, les meubles et les décors, et cherche ceux qui sont trop lourds pour cet appareil.\nÀ lancer sur la Switch : les temps mesurés sont ceux de la console. Le test peut durer une minute ou deux.", LST_X + 10, LST_Y + 20, LST_W - 20, 23, DOUX2, 32, -1, 1);
         text("L'image de maintenant", px, PAN_Y + 44, 26, INK, 0, 0, INK);
         snprintf(b, sizeof b, "%.0f images par seconde", IPS); text(b, px, PAN_Y + 90, 22, DOUX, 0, 0, INK);
-        const int val[2] = {STATS_IMAGE.appels, STATS_IMAGE.triangles}, max[2] = {300, 150000};
+        const int val[2] = {STATS_IMAGE.appels, STATS_IMAGE.triangles + STATS_IMAGE.detail}, max[2] = {300, PERSO_DETAIL == PD_MAX ? 400000 : 150000};
         for (int k = 0; k < 2; k++) { float y = PAN_Y + 136 + k * 74;
             fluValeur(v, sizeof v, FM_PRES, val[k]); fluValeur(lim, sizeof lim, FM_PRES, max[k]);
             snprintf(b, sizeof b, "%s : %s sur %s", k ? "Triangles" : "Dessins", v, lim); text(b, px, y, 21, INK, 0, 0, INK);

@@ -11,7 +11,7 @@
 #pragma once
 enum { NQ_AUTO, NQ_HAUTE, NQ_MOYENNE, NQ_LEGERE };
 enum { NB_NORMAL, NB_LEGER, NB_PROCHE, NB_AUCUN };
-static int NAT_VENT = 1, NAT_QUAL = NQ_AUTO, NAT_BRUME = NB_NORMAL;
+static int NAT_VENT = 1, NAT_QUAL = NQ_HAUTE, NAT_BRUME = NB_NORMAL;
 static int NAT_AUTO = NQ_HAUTE;          /* « Automatique » : le niveau du moment (natureQualiteMaj le baisse si la console peine) */
 static int natureQualite(void) { return NAT_QUAL == NQ_AUTO ? NAT_AUTO : NAT_QUAL; }
 #define EAU_Y -.12f                       /* la surface de l'eau */

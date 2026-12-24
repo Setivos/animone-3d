@@ -348,10 +348,9 @@ static void persoMesh(const Look *l, Mesh *me) {
     for (int k = AP_PEAU + 1; k < AP_N; k++) { int i = lookPiece(l, k); if (i >= 0) apFormesOs(&o, APP[i].formes, k, l); }
     AP_COUVRE = AP_COUVRE_BAS = 0;
     free(c.v);
-    me->n = o.n;
-    glGenBuffers(1, &me->vbo); glBindBuffer(GL_ARRAY_BUFFER, me->vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(float) * VFOS * o.n, o.v, GL_STATIC_DRAW); free(o.v);
+*me = envoyerOs(o.v, o.n); free(o.v);
 }
+/* à partir d'où un personnage est simplifié, quand le détail n'est pas au maximum (PERSO_DETAIL, rendu.h) */
 #define PERSO_LOIN 7.f
 static float PERSO_PRES = PERSO_LOIN;      /* moins loin quand il y a du monde à l'image (les jeux de jeux3d.h) */
 static float PERSO_FOND = 12;              /* au-delà : la petite silhouette (jeux3d.h : plus près quand l'image est chargée) */
@@ -466,9 +465,16 @@ static void dessinerPersoM(const PersoM *pm, V3 p, float angle, float marche, fl
     persoVivre(m, dt, neuf);
     M4 base = m4mul(m4mul(m4trans(p), m4rotY(angle)), m4echelle(v3(e, e, e))); if (PERSO_COUCHE) base = m4mul(m4mul(m4trans(p), m4rotX(-PI / 2)), m4echelle(v3(e, e, e)));
     if (DESSIN_AUTOUR_ON) base = m4mul(DESSIN_AUTOUR, base);
-    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z; float d2 = dx * dx + dy * dy + dz * dz; m->pres = !m->loin.vbo || d2 <= PERSO_PRES * PERSO_PRES;
+    float dx = base.m[12] - CAM.x, dy = base.m[13] - CAM.y, dz = base.m[14] - CAM.z; float d2 = dx * dx + dy * dy + dz * dz; 
+    /* le maillage : entier au maximum (jamais un détail en moins, ni de loin ni dans la foule : steve, 2026-12-24) ; sinon d'après la distance, plus
+       tard sur la télé, où l'image est plus fine */
+    float ech = PERSO_DETAIL == PD_LEGER ? .6f : fmaxf(1, ECR_H / 720.f), pr = PERSO_PRES * ech, fo = PERSO_FOND * ech;
+    const Mesh *base0 = !m->loin.vbo || d2 <= PERSO_PRES * PERSO_PRES ? &m->c : m->fond.vbo && d2 > PERSO_FOND * PERSO_FOND ? &m->fond : &m->loin;
+    m->pres = PERSO_DETAIL == PD_MAX || !m->loin.vbo || d2 <= pr * pr;
+    const Mesh *me = m->pres ? &m->c : m->fond.vbo && d2 > fo * fo ? &m->fond : &m->loin;
     float os[OSP_N * 12]; persoPose(m, tTemps, os);
-    dessinerOs(m->pres ? &m->c : m->fond.vbo && d2 > PERSO_FOND * PERSO_FOND ? &m->fond : &m->loin, base, os, OSP_N, 1, 1, 1, 1);
+    if (me->n > base0->n) { int plus = (me->n - base0->n) / 3; STATS.detail += plus; STATS.triangles -= plus; }      /* (rendu.h) */
+    dessinerOs(me, base, os, OSP_N, 1, 1, 1, 1);
     for (int s = 0; s < 2; s++) m->main[s] = m4point(base, m4point(persoOsM4(os, OSP_AVBRAS + s), v3(s ? -.215f : .215f, .4f, .01f)));
     m->tete = m4point(base, m4point(persoOsM4(os, OSP_TETE), v3(0, .98f, 0)));
     if (m->pres) visageDessiner(m, base, os);
