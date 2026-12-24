@@ -1,5 +1,5 @@
 {
- "_aide": "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : parcelles, prix, enclos) d'Animone 2D (tools/copier_histoire.py).",
+ "_aide": "Copie de village.json → minage et de jeu.json → village (le Village des Joueurs : enclos, jardiniers ; les parcelles : ferme3d.json) d'Animone 2D (tools/copier_histoire.py).",
  "minage": {
   "pioche": "pioche",
   "xp": 6,

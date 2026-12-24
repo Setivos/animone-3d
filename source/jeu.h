@@ -34,6 +34,11 @@ enum { OU_HACHE, OU_PIOCHE, OU_ARROSOIR, OU_CANNE, OU_FILET, OU_N };      /* les
 #define MAX_EVT_PRIS 400            /* les trouvailles d'un événement ramassées dans la journée (evenements3d.h) */
 #define MAX_CMD 6
 #define JARDIN_MAX 96                      /* les parcelles où quelque chose pousse, ou labourées */
+#define DOM_NOTES 140                      /* le domaine (domaine.h) : les pièces déplacées, les sols repeints */
+#define DOM_L 48
+#define DOM_H 32
+#define DOM_PARC 54                        /* les parcelles du domaine */
+#define DOM_MOI 99                         /* le « terrain » de mon domaine quand je n'ai pas de maison au village */
 #define MAX_RESERVE 600
 #define MAXCARTES 900                      /* les cartes du Duel d'Animones qu'une partie peut collectionner (duel.h) */
 /* l'apparence du héros (apparence.h) : une pièce (id de contenu/apparence3d.json, vide = aucune) et une couleur (0x1RRGGBB, 0 = celle de départ) par partie */
@@ -85,6 +90,7 @@ typedef struct {
     struct FermeP { int champs, epouvantail, maison; double vu; float foin; int concLeg, concJar, nruche, narbre, nbete;
         struct { int id; float acc; } ruche[6]; struct { int id; char arbre[24]; double plante, cueilli; } arbre[16];
         struct { char sorte[24], nom[24]; float acc; int calin; } bete[12]; } ferme;
+    struct DomP { struct { char id[20]; signed char x, y; } p[DOM_NOTES]; int n; char sol[DOM_H][DOM_L]; } dom;      /* mon domaine réaménagé (x = -1 : rangé) */
     /* l'événement en ligne (evenements3d.h) : sa clé « id:année », ce que j'ai trouvé, ce que mes amis ont partagé, les récompenses prises (un bit par
        palier), le dernier petit mot lu, la dernière surprise trouvée ; et ce qui est pris aujourd'hui */
     struct { char cle[40]; int n, part, pal, mot, surprise, donnes, npris; unsigned jour, pris[MAX_EVT_PRIS]; } evt;

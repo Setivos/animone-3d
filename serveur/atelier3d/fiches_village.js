@@ -214,20 +214,12 @@ const optObjets = (v, filtre) => D.objets.filter(o => !filtre || filtre(o) || o.
 const optEspeces = v => D.creatures.map(c => `<option value="${esc(c.id)}"${c.id === v ? ' selected' : ''}>${esc(c.nom)}</option>`).join('');
 /* ---------- le Village des Joueurs ---------- */
 page('village', ['village.json'], async () => {
-  const v = Object.assign({parcellesDepart: 4, parcellesParLot: 4, parcellesMax: 20, prix: [50000, 100000, 150000, 200000], enclos: 6, parcellesParJardinier: 4},
-                          D.village || {});
+  const v = Object.assign({enclos: 6, parcellesParJardinier: 4}, D.village || {});
   $('page').innerHTML = `<div class="boite"><h2>Le Village des Joueurs</h2>
-    <p class="aide">Chaque joueur choisit un terrain au village (portail du Village Sakura) : une maison, un établi, un enclos et un jardin de
-      <b>20 parcelles au plus</b>. Au début, seules quelques parcelles sont à lui ; les autres s'achètent par lots, au panneau de son terrain.
-      Les parcelles s'achètent dans l'ordre des lots (de 4, en carrés de 2 × 2 sur la carte).</p>
-    <div class="rang">
-      ${champ('Parcelles au départ', v.parcellesDepart, 'vi_dep', 'number', 'min="1" max="20"')}
-      ${champ('Parcelles par lot acheté', v.parcellesParLot, 'vi_lot', 'number', 'min="1" max="20"')}
-      ${champ('Parcelles au plus', v.parcellesMax, 'vi_max', 'number', 'min="1" max="20"')}
-    </div>
-    <label>Prix des lots, dans l'ordre (en pièces, séparés par des virgules ; le dernier sert pour les suivants)</label>
-    <input id="vi_prix" value="${esc((v.prix || []).join(', '))}">
-    <div class="aide" id="vi_resume"></div>
+    <p class="aide">Une rue avec 15 maisons (portail du Village Sakura). Derrière chaque portail, le <b>domaine</b> du joueur : sa maison, son potager, son verger,
+      ses ruches, l'enclos des animaux et celui des Animones. Il peut tout y déplacer et repeindre le sol (Menu → Décorer) ; ses voisins le voient comme il l'a arrangé.</p>
+    <p class="aide">Les parcelles, leurs prix, les arbres et les animaux se règlent dans <b>🥕 Ferme</b>. La carte de départ du domaine : Cartes → « ferme » ;
+      ce qui se déplace d'un bloc est dans sa liste « pieces ».</p>
     <h3>L'enclos et les jardiniers</h3>
     <div class="rang">
       ${champ('Animones dans l\'enclos (6 au plus)', v.enclos, 'vi_enc', 'number', 'min="1" max="6"')}
@@ -237,17 +229,8 @@ page('village', ['village.json'], async () => {
       les récoltent quand elles sont mûres (la récolte attend dans un panier au portillon de l'enclos) et replantent la même graine si le sac en a,
       même quand le jeu est éteint.</p>
     <div class="barre"><button class="rose" id="vi_ok">Enregistrer</button></div></div>`;
-  const resume = () => {
-    const dep = num('vi_dep', 4), lot = Math.max(1, num('vi_lot', 4)), mx = num('vi_max', 20);
-    const prix = val('vi_prix').split(',').map(x => parseInt(x.replace(/\s/g, ''), 10)).filter(x => x >= 0);
-    let c = dep, k = 0, total = 0; const etapes = [];
-    while (c < mx && prix.length) { const p = prix[Math.min(k, prix.length - 1)], n = Math.min(lot, mx - c); c += n; total += p; etapes.push(`${c} parcelles : ${p.toLocaleString('fr-FR')}`); k++; }
-    $('vi_resume').innerHTML = etapes.length ? 'Les lots : ' + etapes.map(esc).join(' · ') + ` — <b>${total.toLocaleString('fr-FR')} pièces</b> pour tout acheter.` : '';
-  };
-  for (const i of ['vi_dep', 'vi_lot', 'vi_max', 'vi_prix']) $(i).oninput = resume; resume();
   $('vi_ok').onclick = async () => {
-    const r = await appel('village', {parcellesDepart: num('vi_dep', 4), parcellesParLot: num('vi_lot', 4), parcellesMax: num('vi_max', 20),
-      prix: val('vi_prix').split(',').map(x => parseInt(x.replace(/\s/g, ''), 10)).filter(x => x >= 0), enclos: num('vi_enc', 6), parcellesParJardinier: num('vi_pj', 4)});
+    const r = await appel('village', {enclos: num('vi_enc', 6), parcellesParJardinier: num('vi_pj', 4)});
     if (r.erreur) { dire(r.erreur, false); return; }
     dire('Village enregistré !', true); await charger();
   };
@@ -262,7 +245,7 @@ page('production', ['production.json'], async () => {
     const parObjet = {};
     for (const p of prod) (parObjet[p.donne] = parObjet[p.donne] || []).push(p.espece);
     $('page').innerHTML = `<div class="boite"><h2>Ranch et production</h2>
-      <p class="aide">Les Animones confiés à la fermière (le ranch) ou installés dans l'enclos de sa maison (Village des Joueurs) produisent
+      <p class="aide">Les Animones confiés à la fermière (le ranch) ou installés dans l'enclos de son domaine produisent
         quelque chose avec le temps : une fournée toutes les « heures » (25 % plus vite pour un très bon ami, 4 cœurs ou plus), jusqu'au plafond.
         On ramasse auprès de la fermière ou au portillon de l'enclos. Ce qu'ils produisent sert surtout à l'établi (onglet Compétences et établi).</p>
       <div class="rang">${champ('Plafond : fournées gardées au plus par Animone', pr.plafond || 6, 'pr_plaf', 'number', 'min="1" max="50"')}</div>
@@ -278,7 +261,7 @@ page('production', ['production.json'], async () => {
           <td><button class="danger petit p_x">×</button></td></tr>`).join('')}</table>
       <div class="barre"><button id="pr_add">+ Un Animone qui produit</button></div>
       <h3>Les jardiniers de l'enclos</h3>
-      <p class="aide">Les Animones de ces types (ou ces espèces) s'occupent du jardin de leur maître au Village des Joueurs.</p>
+      <p class="aide">Les Animones de ces types (ou ces espèces) s'occupent du potager de leur maître, dans son domaine.</p>
       <div class="ligne">${D.types.map(t => `<label class="case"><input type="checkbox" class="jt" value="${esc(t.id)}"${(jard.types || []).includes(t.id) ? ' checked' : ''}> ${esc(t.nom)}</label>`).join('')}</div>
       <label>Et ces Animones (identifiants séparés par des virgules)</label><input id="pr_jesp" value="${esc((jard.especes || []).join(', '))}">
       <div class="barre"><button class="rose" id="pr_ok">Enregistrer</button></div>

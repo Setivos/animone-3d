@@ -155,7 +155,7 @@ page('maison', ['maison.json'], async () => {
   const mur = m => `background:repeating-linear-gradient(${m.motif === 'rayures' ? '90deg' : '45deg'}, ${esc(m.couleur || '#f3e6d0')} 0 10px, ${esc(m.couleur2 || '#e6d4b8')} 10px 20px)`;
   const dessiner = () => {
     $('page').innerHTML = `<div class="boite"><h2>La maison du joueur</h2>
-      <p class="aide">Au Village des Joueurs, chacun choisit la <b>façade</b> de sa maison (le panneau de son terrain). Dedans, en mode Décorer,
+      <p class="aide">Au Village des Joueurs, chacun choisit la <b>façade</b> de sa maison (le panneau de son domaine). Dedans, en mode Décorer,
         il change le <b>sol</b> et les <b>murs</b>. Les meubles sont des objets de sorte « Meuble » (onglet Objets).</p></div>
     <div class="boite"><h3>Façades (${L.facades.length})</h3><table class="tableau"><tr><th>Nom</th><th>Bâtiment</th><th></th></tr>
       ${L.facades.map((x, i) => `<tr data-k="facades" data-i="${i}"><td><input class="m_nom" value="${esc(x.nom || '')}"></td>
@@ -253,7 +253,7 @@ const COMPTEURS_TUTO = [
     ['ouvrir-etabli', 'ouvrir l\'établi'], ['fabriquer', 'objets fabriqués à l\'établi'], ['ouvrir-cuisine', 'ouvrir une cuisinière'], ['cuisiner', 'plats cuisinés']]],
   ['Ranch et village', [['ouvrir-ranch', 'ouvrir le ranch (Fermière)'], ['ranch-placer', 'Animones installés au ranch'], ['ranch', 'Animones au ranch (état)'],
     ['ranch-produit', 'produits ramassés'], ['enclos-placer', 'Animones installés dans l\'enclos'], ['enclos', 'Animones dans l\'enclos (état)'],
-    ['terrain', 'a un terrain au Village (état)'], ['ouvrir-panneau', 'lire le panneau de son terrain'], ['champs', 'parcelles du jardin (état)'], ['meuble', 'meubles posés']]],
+    ['terrain', 'a un terrain au Village (état)'], ['ouvrir-panneau', 'lire le panneau de son domaine'], ['champs', 'parcelles de son domaine (état)'], ['meuble', 'meubles posés']]],
   ['Cartes (Duel)', [['ouvrir-cartes', 'ouvrir les Cartes'], ['ouvrir-deck', 'regarder son deck'], ['duel-joue', 'duels joués'], ['duel-gagne', 'duels gagnés'],
     ['booster', 'boosters ouverts'], ['cartes', 'cartes différentes (état)'], ['carte-photo', 'cartes du Studio photo'], ['route-cartes', 'Routes des Cartes finies'], ['jouer', 'parties (duels, mini-jeux)']]],
   ['Monde vivant et autres', [['ouvrir-missions', 'lire le tableau des missions'], ['missions', 'missions du jour réussies (état)'], ['expedition', 'expéditions lancées'],
@@ -359,7 +359,7 @@ page('tutoriels', ['tutoriels.json'], async () => {
         : e.type === 'especes' ? '' : `<select class="e_cpt" style="flex:1">${optCpt(e.compteur)}</select>`}
         ${e.type !== 'drapeau' ? `<span class="petit-texte">combien</span><input class="e_n" type="number" min="1" value="${e.nombre || 1}" style="width:80px">` : ''}</div>
       <input class="e_texte" maxlength="80" value="${esc(e.texte || '')}" placeholder="Objectif (ex. « Planter une graine »)">
-      <textarea class="e_aide" rows="2" maxlength="200" placeholder="Conseil (ex. « Marche sur une parcelle de ton terrain et appuie sur A »)">${esc(e.aide || '')}</textarea></div>`;
+      <textarea class="e_aide" rows="2" maxlength="200" placeholder="Conseil (ex. « Marche sur une parcelle de ton potager et appuie sur A »)">${esc(e.aide || '')}</textarea></div>`;
 
   const lire = () => {
     R.actif = coche('tr_actif'); R.bandeau = coche('tr_bandeau'); R.passer = coche('tr_passer');

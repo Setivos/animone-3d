@@ -355,24 +355,25 @@ Données copiées d'Animone 2D par `tools/copier_histoire.py`. Scénario : étap
 
 ### Le Village des Joueurs (zone 1, étape 4)
 
-Comme Animone 2D (`source/village.h`) : par le portail du Village Sakura, **en ligne seulement** (le village vit sur le NAS ;
-hors ligne le portail reste fermé, et si le NAS ne répond plus on revient à Sakura). 15 terrains partagés entre les parties
-du NAS, chacun avec sa maison, son panneau, sa boîte aux lettres, son jardin, son établi et son enclos :
-- **Panneau** d'un terrain libre : on le choisit (ou on déménage, le jardin suit) ; le sien : agrandir le jardin (4 parcelles
-  au départ, puis des lots de 4 jusqu'à 20, `village.json → terrains`).
-- **Jardin** (`jardin.json`) : A sur une parcelle (celle sous les pieds ou juste devant, une étiquette dit ce que fera A) :
-  planter une graine, arroser (la pluie le fait, et on arrose en marchant dessus), trois étapes, récolter ; selon la saison
-  dehors, toute l'année dans la serre du village ; un Animone Feuille dans l'équipe les fait pousser plus vite.
-  On voit ce qui pousse chez les voisins, sans y toucher.
-- **Enclos** : au portillon, l'écran du ranch pour l'enclos (6 Animones de la réserve au plus, `Mon.ranch = 2`) ; ils s'y
-  promènent et produisent ; on voit aussi ceux des voisins.
+Un seul **domaine** par joueur (steve, 2026-12-23 : la ferme et le terrain du village faisaient doublon). `source/village.h`, par le portail du Village Sakura,
+**en ligne seulement** (le village vit sur le NAS) : une rue avec 15 maisons, chacune avec son panneau, sa boîte aux lettres et son **portail**, qui ouvre le domaine.
+- **Panneau** d'une maison libre : on la choisit (ou on déménage : tout le domaine suit) ; la sienne : changer de façade, entrer ; celle d'un voisin : visiter.
+- **Le domaine** (`contenu/cartes/ferme.json`, 40 x 25 cases, une carte par joueur) : la maison, le potager (10 parcelles au départ, jusqu'à 54), le verger, les ruches, l'enclos des
+  animaux de la ferme **et** celui des Animones. Il s'ouvre aussi par le Ranch des Prés : sans NAS, c'est par là.
+- **Tout se réaménage** (`source/domaine.h` ; Menu → Décorer, ou le panneau du domaine), vu de haut, avec trois onglets (Y) : **Décorations** ; **Sols** (16 sols, un pinceau de 1 à 3 cases :
+  l'herbe devient un chemin, et l'inverse) ; **Déplacer** (la maison, les enclos, les carrés du potager, la mare, les arbres, les ateliers… ; un décor peut aussi être rangé). Les plantes et les animaux
+  suivent. Les voisins voient le domaine comme on l'a arrangé. Seuls le portail et la bordure restent en place.
+- **Jardin** (`jardin.json`) : A sur une parcelle (celle sous les pieds ou juste devant, une étiquette dit ce que fera A) : labourer, planter, arroser (la pluie le fait, et on arrose en
+  marchant dessus), trois étapes, récolter ; selon la saison dehors, toute l'année dans la serre du village. Chez un voisin, on arrose sans rien prendre.
+- **Enclos des Animones** : au portillon, l'écran de l'enclos (6 Animones de la réserve au plus, `Mon.ranch = 2`) ; ils s'y promènent, produisent et jardinent.
+- **Parties d'avant** : converties à la lecture (`domaineMigrer`) : les parcelles achetées au village et à la ferme s'additionnent, les plantes gardent leur état, les décorations du terrain reviennent dans le sac.
 - **Boîte aux lettres** : la sienne (drapeau rouge levé quand une lettre attend) donne lettres et cadeaux ; celle d'un voisin :
   un petit mot, un cadeau du sac, ou les deux.
 - **Portes** : chez soi, ou en **visite** chez un voisin (« La maison de … ») ; on ressort devant la porte. L'étage et le
   sous-sol de « Ma maison » s'ouvrent quand l'Architecte les a construits.
 API : `POST /api/jeu/quartier|quartier_choisir|quartier_lettre|quartier_releve` (`donnees/quartier.json`, lettres dans la partie
-du destinataire). Cartes : `tools/convertir_cartes.py --vallee` (parcelles, enclos, boîtes, terrains). Scénario : étape 62
-(sans NAS, `VQ.essai`), captures `69a` à `69e` ; avec le NAS : `tools/test_pc.sh enligne`, captures `84` et `85`.
+du destinataire ; « domaine » de chaque terrain = son arrangement). Cartes : `python3 tools/domaine3d.py` (à relancer après `convertir_cartes.py`). Scénario : étapes 62
+(sans NAS, `VQ.essai`, captures `69a` à `69e`) et 113 (réaménager, captures `113g` à `113l`), au doigt cases 129 à 131 ; avec le NAS : `tools/test_pc.sh enligne`, captures `84` et `85`.
 
 ### Décorer sa maison (zone 1, étape 4)
 
@@ -410,8 +411,8 @@ Les modèles : `python3 tools/musee3d.py` (« faune-… », « musee… » dans 
 
 ### La ferme (steve, 2026-12-23 : idées 1 à 5)
 
-**La ferme du Trèfle** (`contenu/cartes/ferme.json`), au bout du nouveau chemin du Ranch des Prés, marche aussi sans NAS :
-- **Potager** devant la maison : A pour labourer (deux coups de houe, puis le héros reprend son repos ou sa marche), semer, arroser (trois étapes), récolter ; 6 parcelles au départ, jusqu'à 30 (tableau de la ferme). Chaque
+Dans le **domaine** du joueur (`contenu/cartes/ferme.json`, voir « Le Village des Joueurs »), aussi au bout du chemin du Ranch des Prés, sans NAS :
+- **Potager** devant la maison : A pour labourer (deux coups de houe, puis le héros reprend son repos ou sa marche), semer, arroser (trois étapes), récolter ; 10 parcelles au départ, jusqu'à 54 (tableau de la ferme). Chaque
   plante a ses saisons et son modèle (`culture-<plante>`) ; une chenille ralentit une plante (A la chasse, l'épouvantail l'éloigne).
 - **Animones aidants** (la cabane) : 6 places. Onde et Givre arrosent, Feuille fait pousser plus vite, Flamme et Lumière réchauffent les serres (on plante hors saison), Brise,
   Ombre et Étincelle chassent les nuisibles, Caillou et Métal labourent, Douceur récolte dans le panier. Ils travaillent aussi pendant l'absence du joueur.
@@ -420,7 +421,7 @@ Les modèles : `python3 tools/musee3d.py` (« faune-… », « musee… » dans 
 - **Concours** toutes les semaines au stand de Léonie : le plus beau légume et le plus beau jardin, notés par trois habitants. Léonie achète aussi les récoltes.
 
 Tout se règle dans l'atelier → **Ferme** (`contenu/ferme3d.json` ; les prix sont ceux d'`objets.json`, sur la même page), puis « Publier ». Les modèles : `python3 tools/ferme3d.py [<noms>]`
-(`--neuf` remet aussi les réglages et la carte de départ). Étape 99 du scénario (captures 101a à 101q).
+(`--neuf` remet aussi les réglages de départ). Étape 99 du scénario (captures 101a à 101q).
 
 ### Agrandir et aménager sa maison (idées 11 à 15 choisies par steve, 2026-12-23 ; style cosy et chibi)
 
@@ -429,18 +430,18 @@ Tout se règle dans l'atelier → **Ferme** (`contenu/ferme3d.json` ; les prix s
   cave, 2e étage, grenier. Un chantier à la fois ; il avance même quand le jeu est fermé. Un matériau que le jeu ne connaît pas n'est pas demandé.
   Un meuble posé devant une nouvelle porte revient dans le sac. Les pièces sont des cartes `ma-maison-…`.
 - **Jardin libre** : 16 décorations de terrain (clôtures, muret, haie, qui se relient toutes seules ; chemins, fontaine, banc, lampion, arche, balançoire, mare, nichoir…), vendues par **Fantine**
-  à la boutique de meubles, posées partout sur son terrain (60 au plus). **ZL** (ou « Tourner ») tourne un meuble d'un quart de tour, dedans comme dehors.
+  à la boutique de meubles, posées partout dans son domaine (60 au plus). **ZL** (ou « Tourner ») tourne un meuble d'un quart de tour, dedans comme dehors.
 - **Ensembles** : cottage, forêt, mer, hiver (lit, table, chaise, armoire, lampe, tapis). Les six dans la même pièce : un bonus (expérience, capture, pièces, défense).
 - **Note de déco** : Pomponette, la décoratrice, compte les points et donne une récompense à chacun des 6 paliers.
-- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin, véranda et **ferme**). Sa ferme se visite par le panneau de son terrain : ses parcelles, ses animaux à caresser, son verger ; on n'y prend rien. Le NAS garde tout dans `donnees/visites.json`
+- **Visites** : chez un voisin, le **livre d'or** (on choisit un mot, jamais de texte libre) et ses plantes à arroser (jardin, véranda et **ferme**). Son domaine se visite par son portail (ou son panneau) : ses parcelles, ses animaux à caresser, son verger ; on n'y prend rien. Le NAS garde tout dans `donnees/visites.json`
   (`/api/jeu/quartier_livre`, `quartier_mot`, `quartier_arroser`) ; le propriétaire l'apprend en rentrant.
 - Les cuisinières, établis et machines à coudre sont **droits**, dos au mur, et redessinés. Modèles : `python3 tools/meubles3d.py`, `python3 tools/meubles_maison.py`.
 Scénario : étape 100 (captures 100a à 100r), `enligne` (Sam écrit et arrose chez Zoé), `tactile` (98za, 98zb).
 
-### Façades, décorations du terrain, jardiniers (zone 1, étape 4)
+### Façades, décorations du domaine, jardiniers (zone 1, étape 4)
 
-Au Village des Joueurs : au panneau de son terrain, **Façade suivante / d'avant** (la maison change d'allure, les voisins la voient) ;
-**Menu → Décorer** sur son terrain pose des meubles dehors (pas dans l'enclos ni sur le jardin) ; les Animones Feuille de l'enclos
+Au panneau de sa maison (dans la rue ou dans le domaine), **Façade suivante / d'avant** (la maison change d'allure, les voisins la voient) ;
+**Menu → Décorer** dans son domaine pose des meubles dehors (pas dans les enclos ni sur le potager) ; les Animones Feuille de l'enclos
 **jardinent** pendant qu'on n'est pas là (arroser, récolter, replanter) et laissent la récolte dans un panier, au portillon
 (ils repassent aussi quand on ouvre le portillon, et l'écran de l'enclos dit combien de jardiniers s'occupent du jardin, comme Animone 2D).
 Scénario : étape 64, capture `72a`.

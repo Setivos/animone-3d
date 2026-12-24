@@ -9,21 +9,21 @@
     ]
   },
   "jardin-partage": {
-    "carte": "village-joueurs", "x": 55, "y": 3,
+    "carte": "village-joueurs", "plan": 2, "x": 35, "y": 3,
     "fini": [
-      {"type": "tournesols", "x": 52, "y": 1}, {"type": "tournesols", "x": 53, "y": 1}, {"type": "buisson-fleuri", "x": 54, "y": 1},
-      {"type": "buisson-fleuri", "x": 56, "y": 1}, {"type": "tournesols", "x": 57, "y": 1}, {"type": "tournesols", "x": 58, "y": 1},
-      {"type": "epouvantail", "x": 55, "y": 2}, {"type": "fleurs-jaunes", "x": 53, "y": 3}, {"type": "fleurs-roses", "x": 55, "y": 3},
-      {"type": "fleurs-jaunes", "x": 57, "y": 3}, {"type": "arbre-fruitier", "x": 52, "y": 4}, {"type": "fleurs-bleues", "x": 54, "y": 4},
-      {"type": "fleurs-bleues", "x": 56, "y": 4}, {"type": "arbre-fruitier", "x": 58, "y": 4}
+      {"type": "tournesols", "x": 32, "y": 1}, {"type": "tournesols", "x": 33, "y": 1}, {"type": "buisson-fleuri", "x": 34, "y": 1},
+      {"type": "buisson-fleuri", "x": 36, "y": 1}, {"type": "tournesols", "x": 37, "y": 1}, {"type": "tournesols", "x": 38, "y": 1},
+      {"type": "epouvantail", "x": 35, "y": 2}, {"type": "fleurs-jaunes", "x": 33, "y": 3}, {"type": "fleurs-roses", "x": 35, "y": 3},
+      {"type": "fleurs-jaunes", "x": 37, "y": 3}, {"type": "arbre-fruitier", "x": 32, "y": 4}, {"type": "fleurs-bleues", "x": 34, "y": 4},
+      {"type": "fleurs-bleues", "x": 36, "y": 4}, {"type": "arbre-fruitier", "x": 38, "y": 4}
     ]
   },
   "grande-fete": {
-    "carte": "village-joueurs", "x": 31, "y": 3,
+    "carte": "village-joueurs", "plan": 2, "x": 11, "y": 3,
     "fini": [
-      {"type": "feu-de-camp", "x": 31, "y": 3}, {"type": "tente", "x": 28, "y": 2, "angle": 20}, {"type": "tonneau", "x": 34, "y": 2},
-      {"type": "tonneau", "x": 34, "y": 4}, {"type": "caisse", "x": 33, "y": 5}, {"type": "lanterne-pierre", "x": 27, "y": 4},
-      {"type": "lanterne-pierre", "x": 35, "y": 1}, {"type": "citrouille-lanterne", "x": 29, "y": 5}
+      {"type": "feu-de-camp", "x": 11, "y": 3}, {"type": "tente", "x": 8, "y": 2, "angle": 20}, {"type": "tonneau", "x": 14, "y": 2},
+      {"type": "tonneau", "x": 14, "y": 4}, {"type": "caisse", "x": 13, "y": 5}, {"type": "lanterne-pierre", "x": 7, "y": 4},
+      {"type": "lanterne-pierre", "x": 15, "y": 1}, {"type": "citrouille-lanterne", "x": 9, "y": 5}
     ]
   }
 }

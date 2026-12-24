@@ -6,7 +6,7 @@ const FERME_ROLES = [['arrose', '💧 Arrose le potager'], ['chauffe', '🔥 Ré
 const CHAMPS_FERME = {
   actif: {n: 'En marche'}, vitesse: {n: 'Vitesse de la ferme', u: '%', min: 25, max: 1000, pas: 25, a: 'Plantes, arbres, ruches et animaux : 200 = tout va deux fois plus vite.'},
   vente: {n: 'Vente au stand', u: '% du prix', min: 0, max: 200, a: 'Ce que Léonie paie, par rapport au prix de l\'objet.'},
-  acces: {n: 'Où est l\'entrée de la ferme', a: 'La case de la carte qui mène à la ferme, et la case où l\'on arrive.'}, x: {n: 'Entrée : case X'}, y: {n: 'Entrée : case Y'}, arriveeX: {n: 'Arrivée : case X'}, arriveeY: {n: 'Arrivée : case Y'},
+  acces: {n: 'Où est l\'entrée du domaine sans passer par le village', a: 'La case de la carte qui mène au domaine, et la case où l\'on arrive.'}, x: {n: 'Entrée : case X'}, y: {n: 'Entrée : case Y'}, arriveeX: {n: 'Arrivée : case X'}, arriveeY: {n: 'Arrivée : case Y'},
   potager: {n: '🥕 Le potager', a: '« Prix » : celui de chaque agrandissement, dans l\'ordre.'}, parcellesDepart: {n: 'Parcelles au départ', min: 1, max: 60}, parcellesParLot: {n: 'Parcelles par agrandissement', min: 1, max: 20}, parcellesMax: {n: 'Parcelles au plus', min: 1, max: 60, a: 'Pas plus que celles posées sur la carte « ferme ».'},
   prix: {n: 'Prix', u: 'pièces'}, labourer: {n: 'Il faut labourer avant de semer'},
   geante: {n: 'Chance d\'une récolte géante', u: '%', min: 0, max: 100}, doree: {n: 'Chance d\'une récolte dorée', u: '%', min: 0, max: 100}, geanteFois: {n: 'Une géante donne', u: 'fois plus', min: 2, max: 10},

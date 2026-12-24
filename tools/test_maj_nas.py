@@ -93,7 +93,7 @@ def admin(base, d, lire):
     verifier(json.load(open(os.path.join(d, 'maj.json'))).get('jeton', 'jeton-essai') != 'vole', '/maj/jeton demande la connexion une fois le mot de passe choisi')
     urllib.request.urlopen(base + '/manifest.json?connu=&console=switch&version=11').read()
     code, e = api('etat')
-    verifier(code == 200 and e['installee'] == 11 and e['build'] == 11, 'l\'état dit la Release installée')
+    verifier(code == 200 and e['installee'] == 15 and e['build'] == 15, 'l\'état dit la Release installée')
     verifier(e['etats'].get('change') == 1, 'l\'état compte le fichier changé sur le NAS (a.json)')
     verifier(any(c['console'] == 'switch' and c['version'] == '11' for c in e['consoles']), 'la console qui a demandé le contenu est listée')
     verifier(api('envoyer?chemin=animones3d/x.glb', b'glTF-essai', brut=True)[0] == 200 and lire('animones3d/x.glb') == 'glTF-essai', 'envoyer un .glb')
@@ -169,6 +169,21 @@ def main():
         verifier(q['beret']['formes'] == rond(1.3), '... mais une pièce changée par steve garde son dessin')
         paquet(11, {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}'})
         installer(base)
+        # 3d. le domaine du joueur (tools/domaine3d.py) : une carte dont le plan est refait passe, même changée sur le NAS ; ses voisines ne changent que la case d'arrivée
+        carte = lambda **k: json.dumps(dict({'nom': 'x', 'passages': []}, **k)); porte = lambda vx: [{'x': 3, 'y': 15, 'carte': 'village-joueurs', 'vx': vx, 'vy': 1}]
+        autres = {'a.json': '{"a": 6}', 'cartes/b.json': '{"b": 6}'}
+        paquet(12, dict(autres, **{'cartes/village-joueurs.json': carte(largeur=88), 'cartes/village-sakura.json': carte(passages=porte(44))})); installer(base)
+        publie = lambda n: json.load(open(os.path.join(d, 'donnees', 'contenu-publie', *n.split('/')), encoding='utf-8'))
+        for n, j in (('village-joueurs', carte(nom='celui de steve', largeur=88)), ('village-sakura', carte(nom='Sakura de steve', passages=porte(44)))):
+            open(os.path.join(d, 'contenu', 'cartes', n + '.json'), 'w', encoding='utf-8').write(j)
+        paquet(13, dict(autres, **{'cartes/village-joueurs.json': carte(largeur=48, plan=2), 'cartes/village-sakura.json': carte(passages=porte(24))})); installer(base)
+        v, s = json.loads(lire('cartes/village-joueurs.json')), json.loads(lire('cartes/village-sakura.json'))
+        verifier(v.get('plan') == 2 and v['largeur'] == 48 and s['nom'] == 'Sakura de steve' and s['passages'][0]['vx'] == 24, "un plan refait remplace la carte gardée, et les passages qui y mènent arrivent au bon endroit")
+        verifier(publie('cartes/village-joueurs.json').get('plan') == 2 and publie('cartes/village-sakura.json') == dict(nom='x', passages=porte(24)), '... chez les joueurs aussi, sans publier le reste du brouillon')
+        open(os.path.join(d, 'contenu', 'cartes', 'village-joueurs.json'), 'w', encoding='utf-8').write(carte(nom='retouchée', largeur=48, plan=2))
+        paquet(14, dict(autres, **{'cartes/village-joueurs.json': carte(largeur=48, plan=2, meteo='pluie'), 'cartes/village-sakura.json': carte(passages=porte(24))})); installer(base)
+        verifier(json.loads(lire('cartes/village-joueurs.json'))['nom'] == 'retouchée', '... une seule fois : ensuite, les retouches de steve sont gardées')
+        paquet(15, autres); installer(base)
         # 4. déjà à jour
         b = installer(base)
         verifier(b.get('nouveau') is False, 'une Release déjà installée ne change rien')

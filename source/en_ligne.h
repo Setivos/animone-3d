@@ -192,6 +192,7 @@ static void enligneSauver(const char *texte) {
 
 /* ---- dans le monde : la présence, et les autres joueurs ---- */
 static void rencontreVue(void);   /* plus bas */
+static void domaineOu(char *b, size_t n);      /* domaine.h : où je suis, pour les autres */
 static void enligneMaj(float dt) {
     if (!EN_LIGNE || !EL.mx) return;
     EL.tPresence += dt;
@@ -200,7 +201,8 @@ static void enligneMaj(float dt) {
         int t = premierDebout(); if (t < 0) t = 0;
         cJSON *j = cJSON_CreateObject();
         cJSON_AddStringToObject(j, "id", EL.id); cJSON_AddStringToObject(j, "jeton", EL.jeton);
-        cJSON_AddStringToObject(j, "carte", C.id); cJSON_AddStringToObject(j, "lieu", C.nom);
+        { char ou[60]; domaineOu(ou, sizeof ou); cJSON_AddStringToObject(j, "carte", ou); }
+        cJSON_AddStringToObject(j, "lieu", C.nom);
         cJSON_AddNumberToObject(j, "x", roundf(M.x * 100) / 100); cJSON_AddNumberToObject(j, "z", roundf(M.z * 100) / 100);
         cJSON_AddNumberToObject(j, "angle", roundf(M.angle * 100) / 100); cJSON_AddNumberToObject(j, "marche", M.vitesse > 0.1f);
         if (JOUEUR.geste > 0 && M.vitesse < .1f) cJSON_AddNumberToObject(j, "geste", JOUEUR.geste);      /* le geste en cours (gestes.h) : les autres le voient */

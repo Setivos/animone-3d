@@ -46,6 +46,7 @@
 #include "ferme_donnees.h" /* la ferme : ses réglages (ferme3d.json), la terre labourée, les aidants */
 #include "village.h"       /* le Village des Joueurs : terrains, jardin, enclos, boîtes aux lettres, visites */
 #include "maison.h"        /* décorer sa maison : meubles, sol, murs ; les vitrines */
+#include "domaine.h"       /* le domaine du joueur : chaque élément se déplace, le sol se repeint */
 #include "minijeux.h"      /* les mini-jeux des salles de jeux et leurs concours */
 #include "arcade.h"        /* la salle d'arcade : cinq jeux de plus, le menu des bornes, les médailles */
 #include "album.h"         /* l'album photo */

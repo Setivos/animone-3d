@@ -288,25 +288,25 @@
     "type": "visite",
     "carte": "village-joueurs"
    },
-   "description": "Choisir son terrain : une maison, un jardin, un établi et un enclos.",
-   "debut": "Bienvenue au Village des Joueurs ! Chaque terrain a sa maison, son jardin, son établi et son enclos. Choisis le tien !",
+   "description": "Choisir son domaine : une maison, un potager, un verger et deux enclos.",
+   "debut": "Bienvenue au Village des Joueurs ! Derrière chaque portail, il y a un domaine : une maison, un potager, un verger et deux enclos. Choisis le tien !",
    "etapes": [
     {
      "type": "compteur",
      "compteur": "terrain",
      "nombre": 1,
-     "texte": "Choisir ton terrain",
-     "aide": "Les panneaux « Terrain » devant chaque maison : un terrain libre ? Lis son panneau et prends-le."
+     "texte": "Choisir ton domaine",
+     "aide": "Un panneau attend devant chaque maison : le domaine est libre ? Lis son panneau et prends-le."
     },
     {
      "type": "compteur",
      "compteur": "ouvrir-panneau",
      "nombre": 1,
-     "texte": "Lire le panneau de ton terrain",
-     "aide": "Le panneau de ton terrain change la façade et agrandit le jardin."
+     "texte": "Lire ton panneau",
+     "aide": "Le panneau change la façade de ta maison. Dans le domaine, il sert aussi à tout réaménager."
     }
    ],
-   "fin": "C'est chez toi ! Entre par ta porte : ta maison se décore.",
+   "fin": "C'est chez toi ! Passe le portail. Pour tout déplacer et repeindre les chemins : Menu, puis Décorer.",
    "recompense": {
     "objet": "graine-baie:3",
     "argent": 300
@@ -317,7 +317,7 @@
    "nom": "Le jardin",
    "apres": "tuto-village",
    "qui": "Hortense",
-   "description": "Planter, arroser et récolter dans les parcelles de son terrain.",
+   "description": "Planter, arroser et récolter dans le potager de son domaine.",
    "debut": "Un jardin, ça se soigne ! Voilà quelques graines pour commencer.",
    "cadeau": "graine-baie:2",
    "etapes": [
@@ -326,7 +326,7 @@
      "compteur": "planter",
      "nombre": 1,
      "texte": "Planter une graine",
-     "aide": "Marche sur une parcelle de ton terrain (elle est surlignée) et appuie sur A : choisis une graine. Les graines se vendent chez Capucine."
+     "aide": "Marche sur une parcelle de ton potager et appuie sur A : laboure-la, puis choisis une graine. Léonie en vend, juste à côté."
     },
     {
      "type": "compteur",
@@ -452,21 +452,21 @@
   },
   {
    "id": "tuto-champs",
-   "nom": "Agrandir le jardin",
+   "nom": "Agrandir le potager",
    "apres": "tuto-jardin",
    "qui": "Hortense",
-   "description": "Acheter de nouvelles parcelles au panneau de son terrain.",
-   "debut": "Ton jardin peut grandir : des lots de 4 parcelles s'achètent au panneau de ton terrain.",
+   "description": "Acheter de nouvelles parcelles au tableau de la ferme.",
+   "debut": "Ton potager peut grandir : des lots de 6 parcelles s'achètent au tableau de la ferme, dans ton domaine.",
    "etapes": [
     {
      "type": "compteur",
      "compteur": "champs",
-     "nombre": 8,
-     "texte": "Avoir 8 parcelles",
-     "aide": "Panneau de ton terrain → Agrandir le jardin. Le premier lot coûte 50 000 pièces : combats, duels, marché... ça vient vite !"
+     "nombre": 16,
+     "texte": "Avoir 16 parcelles",
+     "aide": "Tableau de la ferme → Agrandir le potager. Le premier lot coûte 1 500 pièces."
     }
    ],
-   "fin": "Un grand jardin ! Tu peux continuer jusqu'à 20 parcelles.",
+   "fin": "Un beau potager ! Tu peux continuer jusqu'à 54 parcelles.",
    "recompense": {
     "objet": "graine-grande-baie:4",
     "argent": 1000

@@ -71,13 +71,11 @@ def api(q, d):
     r = urllib.request.Request('http://127.0.0.1:8187/api/jeu/' + q, json.dumps(d).encode(), {'Content-Type': 'application/json'})
     return json.load(urllib.request.urlopen(r, timeout=5))
 p = api('creer', {'nom': 'Zoe', 'code': '1111'})
-# au Village des Joueurs, Zoé a le terrain 2 : un Animone dans son enclos, une baie mûre dans son jardin
-v = json.load(open('contenu/cartes/village-joueurs.json', encoding='utf-8'))
-parc = [q for q in v['parcelles'] if q['terrain'] == 2 and q['rang'] == 1][0]
+# au Village des Joueurs, Zoé a le terrain 2 : un Animone dans son enclos, une baie mûre dans son jardin (une partie d'avant le domaine : l'ancien numéro 33)
 api('sauver', {'id': p['id'], 'jeton': p['jeton'], 'partie': {'carte': 'bourg-trefle', 'x': 10.5, 'z': 10.5, 'argent': 100, 'bulles': 5,
     'equipe': [{'animone': 'bulloutre', 'niveau': 6}, {'animone': 'trefflin', 'niveau': 5}],
     'reserve': [{'animone': 'mimouton', 'niveau': 7, 'ranch': 2}], 'terrain': 2, 'drapeaux': ['maison-veranda'],
-    'jardin': [{'ou': 'village-joueurs:%d' % parc['id'], 'plante': 'baie', 'etape': 3, 'arrose': 1, 't': 0},
+    'jardin': [{'ou': 'village-joueurs:33', 'plante': 'baie', 'etape': 3, 'arrose': 1, 't': 0},
                {'ou': 'ma-maison-veranda:101', 'plante': 'baie', 'etape': 1, 'arrose': 0, 't': 0},
                {'ou': 'ferme:3', 'plante': 'baie', 'etape': 1, 'arrose': 0, 't': 0}],
     'ferme': {'champs': 12, 'epouvantail': 1, 'animaux': [{'sorte': 'poule', 'nom': 'Cocotte', 'acc': 1}]}}})      # (une plante qui a soif dans sa véranda, une autre à sa ferme)

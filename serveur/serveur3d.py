@@ -248,7 +248,7 @@ def maj_installer(force=False):
         r['installee'] = d['n']; r['fichiers'] = apres; r['date'] = int(time.time()); r['gardes'] = gardes
         maj_ecrire(r)
         try:
-            fusionner_gardes(gardes)
+            cartes_refaites(gardes); fusionner_gardes(gardes)
         except Exception as e:                   # (jamais bloquant)
             journal('Fusion des fichiers gardés : %s' % e)
         try:
@@ -374,6 +374,81 @@ def fusionner_json(ici, neuf, liste, cle):
                 if isinstance(x, dict) and qui(x) not in deja:
                     l.insert(min(i, len(l)), x); deja.add(qui(x)); ajouts += 1
     return ajouts
+
+
+# Les cartes dont le plan a été refait (« plan » dans la carte ; le domaine du joueur et sa rue, tools/domaine3d.py) : le jeu ne marche plus avec
+# l'ancien plan, donc même changées sur le NAS elles prennent celui de la Release (l'ancienne reste dans l'historique de l'atelier).
+CARTES_REFAITES = ('ferme', 'village-joueurs')
+
+
+def cartes_refaites(gardes=None):
+    r = maj_reglages(); faits = r.get('plans') or {}
+    if gardes is None:
+        gardes = r.get('gardes', [])
+    try:
+        z = zipfile.ZipFile(RELEASE_ZIP)
+    except (OSError, zipfile.BadZipFile):
+        return 0
+    n = 0
+    with z:
+        neuf = lambda chemin: json.loads(z.read('animone3d/contenu/' + chemin).decode('utf-8'))
+        nouveaux = {}
+        for c in CARTES_REFAITES:
+            try:
+                nouveaux[c] = int(neuf('cartes/%s.json' % c).get('plan') or 0)
+            except (KeyError, ValueError):
+                continue
+        change = [c for c, p in nouveaux.items() if p > int(faits.get(c) or 0)]
+        if not change:
+            return 0
+        def refaire(chemin, nom, ici, x):
+            """Le fichier gardé « ici », avec le nouveau plan ; rien d'autre n'y change."""
+            if nom in change:
+                return x if int(ici.get('plan') or 0) < nouveaux[nom] else ici
+            if nom:                                         # les passages qui y mènent : la case d'arrivée du nouveau plan
+                ou = {(p.get('x'), p.get('y'), p.get('carte')): p for p in x.get('passages') or []}
+                for p in ici.get('passages') or []:
+                    q = ou.get((p.get('x'), p.get('y'), p.get('carte')))
+                    if p.get('carte') in change and q:
+                        p['vx'], p['vy'] = q.get('vx'), q.get('vy')
+            elif chemin == 'monde.json':
+                ou = {q.get('carte'): q for q in x.get('zones') or []}
+                for q in ici.get('zones') or []:
+                    if q.get('carte') in change and q['carte'] in ou:
+                        q.update({k: ou[q['carte']][k] for k in ('arrivee', 'parent') if k in ou[q['carte']]})
+            else:                                           # les Grands Chantiers posés sur ces cartes
+                for k, q in x.items():
+                    if isinstance(q, dict) and q.get('carte') in change and isinstance(ici.get(k), dict) and int(ici[k].get('plan') or 0) < int(q.get('plan') or 0):
+                        ici[k] = q
+            return ici
+        for rel in gardes:
+            chemin = rel[len('contenu/'):]; nom = chemin[len('cartes/'):-len('.json')] if chemin.startswith('cartes/') and chemin != 'cartes/liste.json' else ''
+            if not nom and chemin not in ('monde.json', 'chantiers3d.json'):
+                continue
+            try:
+                l, x = atelier_lire(chemin), neuf(chemin)
+            except (KeyError, ValueError, MajErreur):
+                continue
+            avant = json.dumps(l['donnees'], sort_keys=True); ici = refaire(chemin, nom, l['donnees'], x)
+            if json.dumps(ici, sort_keys=True) != avant:
+                atelier_ecrire(chemin, ici, l['version'], 'nouveau plan du domaine (Release)'); n += 1
+            # et ce que les joueurs reçoivent déjà : la même retouche, sans publier le reste du brouillon
+            pub = os.path.join(publie_dossier(), *chemin.split('/'))
+            if BROUILLON and os.path.exists(pub):
+                try:
+                    with open(pub, encoding='utf-8') as f:
+                        ici = json.load(f)
+                    avant = json.dumps(ici, sort_keys=True); ici = refaire(chemin, nom, ici, neuf(chemin))
+                    if json.dumps(ici, sort_keys=True) != avant:
+                        with open(pub + '.tmp', 'w', encoding='utf-8') as f:
+                            f.write(json.dumps(ici, ensure_ascii=False, indent=1) + '\n')
+                        os.replace(pub + '.tmp', pub)
+                except (OSError, ValueError, AttributeError) as e:
+                    journal('Nouveau plan du domaine, %s publié : %s' % (chemin, e))
+    r = maj_reglages(); r['plans'] = dict(faits, **nouveaux); maj_ecrire(r)
+    if n:
+        journal('Nouveau plan du domaine : %d fichier(s) gardé(s) mis à jour' % n)
+    return n
 
 
 def fusionner_gardes(gardes=None):
@@ -3098,7 +3173,7 @@ def jeu_api(quoi, d):
             return {'ok': 1}
         if quoi == 'presence':
             pid, p = _session(d)
-            moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:40],
+            moi = {'id': pid, 'nom': p['nom'], 't': maintenant, 'carte': str(d.get('carte', ''))[:52],
                    'x': _nombre(d.get('x'), -1, 999), 'z': _nombre(d.get('z'), -1, 999), 'angle': _nombre(d.get('angle'), -10, 10),
                    'marche': int(bool(d.get('marche'))), 'geste': int(_nombre(d.get('geste'), 0, 63)), 'suit': str(d.get('suit', ''))[:31], 'brillant': int(bool(d.get('brillant'))), 'tc': int(_nombre(d.get('tc'), 0, 0xffffff)), 'va': re.sub(r'[^a-z0-9-]', '', str(d.get('va', '')))[:23],
                    'monture': int(_nombre(d.get('monture'), 0, 3)), 'selle': re.sub(r'[^a-z0-9-]', '', str(d.get('selle', '')))[:23], 'lieu': str(d.get('lieu', ''))[:40], 'titre': str(d.get('titre', ''))[:39],
@@ -3106,7 +3181,7 @@ def jeu_api(quoi, d):
             ancienne = (_presence.get(pid) or {}).get('carte', '')
             if ancienne and ancienne != moi['carte']:
                 try:
-                    fantome_noter(pid, p, ancienne)          # son fantôme reste sur la carte qu'il quitte (le monde vivant)
+                    fantome_noter(pid, p, ancienne.split('#')[0])          # son fantôme reste sur la carte qu'il quitte (le monde vivant)
                 except Exception as e:      # noqa: BLE001
                     journal('fantôme : %r' % e)
             _presence[pid] = moi
@@ -3567,6 +3642,18 @@ def _ferme_vue(s, jardin):
     return r if any(r.values()) or any(j['ou'].startswith('ferme:') for j in jardin) else None
 
 
+DOMAINE_SOLS = "=.,hfoPS#%Gtr:zn"            # les mêmes que DOM_SOLS (source/domaine.h)
+
+
+def _domaine_vue(s):
+    """Comment un joueur a arrangé son domaine (domaineLire, source/domaine.h) : les éléments déplacés ou rangés, les sols repeints."""
+    d = s.get('domaine') if isinstance(s.get('domaine'), dict) else {}
+    pieces = [[p[0], int(_nombre(p[1], -1, 100)), int(_nombre(p[2], -1, 100))] for p in d.get('pieces') or []
+              if isinstance(p, list) and len(p) >= 3 and re.fullmatch(r'[a-z0-9.-]{1,19}', str(p[0]))][:140]
+    sol = [''.join(c if c in DOMAINE_SOLS else ' ' for c in str(l)[:48]) for l in d.get('sol') or []][:32]
+    return {'pieces': pieces, 'sol': sol}
+
+
 def _quartier_vue(pid):
     """Ce que le jeu voit du village : chaque terrain, qui y habite, son jardin, son enclos, sa maison (meubles, sol, murs),
     sa façade et les décorations de son terrain."""
@@ -3592,9 +3679,10 @@ def _quartier_vue(pid):
         maison = {'travaux': [x for x in (s.get('drapeaux') or []) if isinstance(x, str) and x.startswith('maison-')][:24],
                   'sol': str(s.get('maisonSol', '') or '')[:31], 'mur': str(s.get('maisonMur', '') or '')[:31], 'meubles': meubles}
         dehors = [{'id': str(m.get('id', ''))[:39], 'x': int(_nombre(m.get('x'), 0, 95)), 'y': int(_nombre(m.get('y'), 0, 95)), **_tour(m)}
-                  for m in (s.get('dehors') or []) if isinstance(m, dict) and m.get('id')][:80]
+                  for m in (s.get('dehors') or []) if isinstance(m, dict) and m.get('id') and isinstance(s.get('domaine'), dict)][:80]      # (d'avant le domaine : à d'autres places)
         e = {'n': t, 'id': qui, 'nom': o.get('nom', '?'), 'champs': int(_nombre(s.get('champs'), 0, 20)), 'jardin': jardin, 'enclos': enclos,
-             'maison': maison, 'facade': int(_nombre(s.get('facade'), 0, 99)), 'dehors': dehors}
+             'maison': maison, 'facade': int(_nombre(s.get('facade'), 0, 99)), 'dehors': dehors,
+             'domaine': _domaine_vue(s)}
         f = _ferme_vue(s, jardin)
         if f:
             e['ferme'] = f
@@ -4182,7 +4270,7 @@ def multi_journal():
 def multi_rejoignable(a, reg=None):
     """Peut-on rejoindre ce joueur là où il est ?"""
     reg = reg or multi_reglages()
-    c = a.get('carte') or ''
+    c = (a.get('carte') or '').split('#')[0]             # (« ferme#3 » : le domaine du terrain 3)
     return bool(reg['rejoindre'] and c and c not in MULTI_CARTES_JAMAIS and not c.startswith(('tour-etage-', 'trajet-'))
                 and c not in reg['rj_interdites'] and a['id'] not in reg['rj_refus'])
 
@@ -6716,7 +6804,7 @@ if __name__ == '__main__':
     except Exception as e:
         journal('Publication : %s' % e)
     try:
-        fusionner_gardes()                     # après une Release installée par l'ancien serveur
+        cartes_refaites(); fusionner_gardes()  # après une Release installée par l'ancien serveur
     except Exception as e:
         journal('Fusion des fichiers gardés : %s' % e)
     if os.environ.get('ANIMONE3D_MAJ_AUTO', '1') != '0':

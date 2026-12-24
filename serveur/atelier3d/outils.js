@@ -36,6 +36,7 @@ const OU_QUOI = [
   ['Habiller les intérieurs : papier peint, lambris, sols, tapis, fenêtres, cadres aux murs', 'interieurs', 'Monde et aventure → Intérieurs. Les images : page d\'admin → Textures.'],
   ['Écrire une quête, changer ses étapes, enrichir une quête d\'Animone 2D, une fin de chapitre', 'quetes3d', 'Monde et aventure → 🗺 Quêtes 3D.'],
   ['Les Animones d\'une autre couleur (variantes), carte par carte', 'quetes3d', 'Monde et aventure → 🗺 Quêtes 3D → Variantes de couleur.'],
+  ['Le domaine de chaque joueur : potager et prix des parcelles, enclos des Animones, carte de départ', 'village', 'Vie au village → Village des Joueurs, et 🥕 Ferme pour le potager.'],
   ['La ferme : cultures, temps de pousse, prix, aidants, verger, ruches, animaux, concours', 'ferme', 'Vie au village → 🥕 Ferme.'],
   ['Les poissons et les insectes à collectionner : mois, heures, météo, rareté, couleurs ; le musée du village et ses cadeaux', 'musee', 'Vie au village → 🏛 Pêche, insectes et musée.'],
   ['Agrandir la maison des joueurs, ensembles de meubles, note de déco, livre d\'or', 'maison', 'Monde et aventure → 🏡 Maison des joueurs : prix, matériaux, durée, bonus, récompenses, mots.'],

@@ -11,14 +11,18 @@
   "arriveeY": 1
  },
  "potager": {
-  "parcellesDepart": 6,
+  "parcellesDepart": 10,
   "parcellesParLot": 6,
-  "parcellesMax": 30,
+  "parcellesMax": 54,
   "prix": [
    1500,
    4000,
    9000,
-   18000
+   18000,
+   30000,
+   50000,
+   75000,
+   100000
   ],
   "labourer": true,
   "geante": 4,
