@@ -501,6 +501,7 @@ static PersoM *apMaillageDe(const char *cle) {      /* cle : son apparence, ou �
 /* ---------------------------------------------------------------- l'apparence des habitants (atelier → Habitants, demande de steve 2026-12-14)
    contenu/pnj3d.json : « habitants » : "<carte>:<id>" -> une apparence (le texte de lookTexte : « cheveux:courts:6b3b1f,haut:robe:e5544b,… ») ;
    « noms » : "<nom>" -> une apparence pour tous les habitants de ce nom (les infirmières, le marchand ambulant…).
+   « <nom>@<carte> » : ceux que le jeu ajoute et qui portent le même nom partout (« Champion des cartes »). Celles du jeu : tools/habitants3d.py.
    Sans rien : les pièces de départ, avec les couleurs « cheveux » et « habit » de la carte (comme avant). */
 static cJSON *PNJ_J; static int PNJ_LU;
 static const char *pnjLookTexte(const char *carte, int id, const char *nom) {
@@ -521,6 +522,8 @@ static void pnjApparence(Habitant *h, const char *cheveux, const char *habit) {
 }
 /* les habitants que le jeu ajoute lui-même (joueurs de cartes, marchands, fantômes) : l'apparence que l'atelier a donnée à leur nom, sinon « tenue » */
 static void pnjSiNomme(Habitant *h, const char *tenue) {
-    const char *t = pnjLookTexte("", -1, h->nom); if (!t[0]) t = tenue; if (!t || !t[0]) return;
+    char ici[100]; snprintf(ici, sizeof ici, "%.40s@%.50s", h->nom, C.id);
+    const char *t = pnjLookTexte("", -1, ici); if (!t[0]) t = pnjLookTexte("", -1, h->nom);
+    if (!t[0]) t = tenue; if (!t || !t[0]) return;
     Look l; lookLire(&l, t); persoLiberer(&h->pm); persoConstruire(&l, &h->pm);
 }

@@ -277,6 +277,9 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Apparence des habitants (demande de steve, 2026-12-14) : atelier → Habitants (`serveur/atelier3d/habitants.js`, `/api/admin/atelier/habitants`),
   `contenu/pnj3d.json` (`habitants` : "<carte>:<id>", `noms` : "<nom>" -> texte de `lookTexte`) ; `pnjApparence` / `pnjSiNomme` (apparence.h)
   donnent à `Habitant.corps` + `Habitant.jambe` le dessin du héros (`dessinerPersoJ`). Étape 68 du scénario.
+  Chacun sa tête (steve, 2026-12-24 : pas deux PNJ pareils, peaux claires, genre d'après le prénom) : `tools/habitants3d.py` écrit pnj3d.json (`auto` = les clés qu'il a données ; `MAIN` à la main, `METIERS`, `FILLES` / `GARCONS`).
+  **Après avoir ajouté un habitant ou une carte : `python3 tools/habitants3d.py`** (il ne complète que ceux qui n'ont rien ; `verifier` : oublis et doubles). « noms » accepte « <nom>@<carte> » (`pnjSiNomme` : « Champion des cartes »).
+  Pièces des métiers : `tools/personnages3d_metiers.py`.
   Corps de base et visage (steve, 2026-12-14) : parties `AP_VISAGE`, `AP_YEUX`, `AP_NEZ`, `AP_JOUES` (jeu.h, juste après la peau) ; le corps commun
   = la pièce de partie « corps » d'apparence3d.json (`AP_CORPS`, couleurs « haut » / « peau ») ; sans pièce « visage », l'ancienne tête (`AP_AVEC_VISAGE`).
   `habFormes(AP, l)` de habitants.js fait le même dessin (sert aussi à carte3d.js). Étape 70 du scénario.
