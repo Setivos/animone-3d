@@ -290,13 +290,13 @@ static void enligneDessiner2D(void) {
             rectR(x - tw / 2, y - 56 * ECH, tw, 24 * ECH, 12 * ECH, C4(0xffe9a8, .95f)); texteC(a->r.titre, x, y - 53 * ECH, 15 * ECH, C4(0x7a4a10, 1)); }
     }
     if (MN.page || M.nlignes) return;
-    char b[80];                                     /* en haut à gauche : en ligne, et combien de joueurs */
+    char b[80];                                     /* à gauche : en ligne, et combien de joueurs */
     if (EL.vHors) snprintf(b, sizeof b, "NAS injoignable");
     else snprintf(b, sizeof b, "En ligne : %d joueur%s", EL.vNtous + 1, EL.vNtous ? "s" : "");
-    float w = largeurTexte(b, 18 * ECH) + 40 * ECH;
-    rectR(12 * ECH, 12 * ECH, w, 30 * ECH, 15 * ECH, C4(0x2a2438, .7f));
-    disque(28 * ECH, 27 * ECH, 6 * ECH, C4(EL.vHors ? 0xe0533d : 0x4cbf7a, 1));
-    texte(b, 40 * ECH, 16 * ECH, 18 * ECH, C4(0xffffff, 1));
+    float w = largeurTexte(b, 18 * ECH) + 40 * ECH, y = (heureMeteoVisible() ? 64 : 12) * ECH;      /* sous l'heure et la météo (monde.h) */
+    rectR(12 * ECH, y, w, 30 * ECH, 15 * ECH, C4(0x2a2438, .7f));
+    disque(28 * ECH, y + 15 * ECH, 6 * ECH, C4(EL.vHors ? 0xe0533d : 0x4cbf7a, 1));
+    texte(b, 40 * ECH, y + 4 * ECH, 18 * ECH, C4(0xffffff, 1));
 }
 
 /* ---- l'écran « Jouer en ligne » (depuis le titre) : la liste des parties du NAS, le code, le nom ---- */

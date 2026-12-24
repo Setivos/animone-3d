@@ -3838,6 +3838,23 @@ static int autotestMaj(float dt) {
     case 111: autotestVillage(dt); break;      /* une maison pour chaque habitant, ses journées, la pluie, le marché, les fêtes (steve, 2026-12-23 ; autotest_village.h) */
     case 112: autotestManette(); break;      /* les boutons de la manette de la Switch (bug signalé par steve, 2026-12-23) */
     case 113: domaineEssai(); break;      /* réaménager son domaine, reprendre une partie d'avant (steve, 2026-12-23 ; domaine_essai.h) */
+    case 114: {  /* l'heure et la météo en haut à gauche (demande de steve, 2026-12-24) */
+        static const struct { const char *carte, *meteo, *nom, *ico, *cap; float h; } V[] = {
+            {"route-1", "beau", "Beau temps", "soleil", "beau", 9.1f}, {"route-1", "beau", "Nuit claire", "lune", "nuit", 23.5f}, {"route-1", "pluie", "Pluie", "meteo-pluie", "pluie", 14}, {"route-1", "orage", "Orage", "meteo-orage", "orage", 16.75f},
+            {"col-des-neiges", "neige", "Neige", "meteo-neige", "neige", 10}, {"route-1", "brume", "Brume", "meteo-brume", "brume", 7}, {"route-1", "vent", "Vent", "meteo-vent", "vent", 12}, {"village-sakura", "petales", "Pétales", "meteo-petales", "petales", 15},
+            {"route-1", "feuilles", "Feuilles", "meteo-feuilles", "feuilles", 17}, {"route-1", "lucioles", "Lucioles", "meteo-lucioles", "lucioles", 22}, {"ma-maison", "pluie", "", "soleil", "maison", 14}};
+        const int n = (int)(sizeof V / sizeof *V); static int k; static float hAv;
+        if (ATH.phase == 0) { hAv = heureForcee; k = 0; M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; OPT.rencontres = 0; ATH.phase = 1; }
+        if (ATH.phase == 1) { heureForcee = V[k].h; snprintf(meteoForcee, sizeof meteoForcee, "%s", V[k].meteo); C.id[0] = 0; mondeEntrer(V[k].carte, k == n - 1 ? 3.5f : 1.5f, k == n - 1 ? 4.5f : 1.5f); M.nlignes = 0; M.banniere = M.infoT = 0; ATH.phase = 2; AT.t = 0; break; }
+        if (ATH.phase == 2 && AT.t > .4f) {
+            const char *ico, *nom = meteoNom(&ico); char b[64], c[160], x[44]; snprintf(b, sizeof b, "114%c-meteo-%s", 'a' + k, V[k].cap); capture(b); heureTexte(b, sizeof b); snprintf(x, sizeof x, "ui-%s", ico);
+            snprintf(c, sizeof c, "en haut à gauche : %s %s", b, nom); verifier(heureMeteoVisible() && !strcmp(nom, V[k].nom) && !strcmp(ico, V[k].ico) && iconeTex(x, NULL), c);
+            if (++k < n) { ATH.phase = 1; break; }
+            heureForcee = 9.1f; heureTexte(b, sizeof b); verifier(!strcmp(b, "9 h 06"), "9,1 heures s'écrit « 9 h 06 »"); heureForcee = 23.999f; heureTexte(b, sizeof b); verifier(!strcmp(b, "23 h 59"), "juste avant minuit : 23 h 59");
+            MN.page = PG_MENU; verifier(!heureMeteoVisible(), "cachée quand un menu est ouvert"); MN.page = PG_AUCUNE; ATH.phase = 3; AT.t = 0; break; }
+        if (ATH.phase == 3 && AT.t > .1f) {      /* (la capture de la maison est prise à la fin de l'image) */
+            heureForcee = hAv; meteoForcee[0] = 0; C.id[0] = 0; mondeEntrer("bourg-trefle", 14.5f, 6.5f); ATH.phase = 0; suivante(); }
+        break; }
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

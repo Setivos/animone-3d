@@ -413,6 +413,14 @@ reserve: ferme #f0807a #fff0d6
 saison: feuilles #a8d06a
 titres: couronne #ffcf3f #f0707a
 commandes: lettre #ffe0b0 #7fb85e
+meteo-pluie: pluie #b9cbe0 #5aaef0
+meteo-orage: orage #9a94b8 #ffd23f
+meteo-neige: flocon #a6dcf5
+meteo-brume: brume #dfe4ea #c3ccd8
+meteo-vent: vent #a6d8ee
+meteo-petales: fleur #ffb3d0 #ffd83f #7fb85e
+meteo-feuilles: feuille #f0903f
+meteo-lucioles: luciole #ffe27a #8fc46a
 inconnu: sacpoudre #cfc3d6 #a898b8 - exclamation #ffffff #a898b8
 `;
 const table = t => Object.fromEntries(t.trim().split('\n').map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), icLire(l.slice(i + 1).trim())]; }));
