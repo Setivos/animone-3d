@@ -7,7 +7,7 @@ static struct { int phase, t, k, evt, simple, plein; } QE; static char qeDate[24
 static const int QE_SORT[] = {MN_DECORER, MN_SAUVER};      /* ces tuiles quittent le menu */
 static int qeSort(int m) { for (int i = 0; i < 2; i++) if (QE_SORT[i] == m) return 1; return 0; }
 static void qualiteEssai(void) {
-    char b[160]; int l[8];
+    char b[160]; int l[8]; if (QE.phase && QE.phase < 9) M.nlignes = 0;      /* (une médaille ou un conseil gagné par une étape d'avant prendrait le bouton A) */
     if (QE.phase == 0) { memset(&QE, 0, sizeof QE); QE.phase = 1; M.nlignes = 0; M.monture = M.surf = 0; ETAT = E_MONDE; OPT.rencontres = 0; if (!P.n) P.equipe[P.n++] = nouveauMon(0, 10); 
         snprintf(qeDate, sizeof qeDate, "%s", getenv("ANIMONE_DATE") ? getenv("ANIMONE_DATE") : ""); setenv("ANIMONE_DATE", "2026-12-24", 1); EV.force = 1; C.id[0] = 0; mondeEntrer("bourg-trefle", 24.5f, 11.8f); M.nlignes = 0; M.banniere = 0; return; }
     /* chaque tuile du tiroir : l'ouvrir, B revient dessus, B ferme le tiroir, B ferme le menu */

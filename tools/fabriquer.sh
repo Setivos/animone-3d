@@ -4,9 +4,10 @@
 #   tools/fabriquer.sh nro       le .nro de la Switch (et l'.elf, pour lire les plantages)
 #   tools/fabriquer.sh apk       l'APK Android (signée avec android/debug.keystore)
 #   tools/fabriquer.sh nas       le paquet du serveur du NAS (animone3d-nas.zip)
+#   tools/fabriquer.sh sanstests le .nro, l'APK et le zip du NAS, sans jouer les tests (steve, 2026-12-24)
 #   tools/fabriquer.sh tout      les tests, puis (s'ils passent) le .nro, l'APK et le zip du NAS
 # Tout arrive dans dist/v0.1.<n>/. Le numéro <n> : ANIMONE3D_BUILD=<n>, sinon le suivant de dist/numero.txt
-# (au départ : la dernière Release GitHub + 1), le même pour le .nro, l'APK et le zip d'un même « tout ».
+# ou de la dernière Release GitHub si elle est plus récente, le même pour le .nro, l'APK et le zip d'un même « tout ».
 # Les outils s'installent avec tools/installer_outils.sh (tools\fabriquer.bat installer, depuis Windows).
 set -e
 cd "${ANIMONE3D_DEPOT:-$(dirname "$0")/..}"
@@ -28,10 +29,9 @@ QUOI=${1:-tout}
 numero() {
   if [ -n "$ANIMONE3D_BUILD" ]; then echo "$ANIMONE3D_BUILD"; return; fi
   mkdir -p dist
-  if [ ! -f dist/numero.txt ]; then
-    n=$(git tag -l 'v0.1.*' | sed 's/v0\.1\.//' | sort -n | tail -1); echo "${n:-0}" > dist/numero.txt
-  fi
-  echo $(( $(cat dist/numero.txt) + 1 ))
+  # le plus grand des deux : le dernier fabriqué ici, la dernière Release (GitHub en fabrique aussi)
+  n=$( (git -c safe.directory='*' tag -l 'v0.1.*' | sed 's/v0\.1\.//'; cat dist/numero.txt 2>/dev/null || true) | tr -d '\r ' | grep -E '^[0-9]+$' | sort -n | tail -1)
+  echo $(( ${n:-0} + 1 ))
 }
 N=$(numero); export ANIMONE3D_BUILD=$N
 SORTIE=dist/v0.1.$N
@@ -104,7 +104,8 @@ case "$QUOI" in
   nro) nro; fini ;;
   apk) apk; fini ;;
   nas) nas; fini ;;
+  sanstests) nro; apk; nas; fini ;;
   tout) tests; nro; apk; nas; fini ;;
-  *) echo "usage : tools/fabriquer.sh tests|nro|apk|nas|tout"; exit 1 ;;
+  *) echo "usage : tools/fabriquer.sh tests|nro|apk|nas|sanstests|tout"; exit 1 ;;
 esac
 echo "Fini : $SORTIE"; ls -la "$SORTIE" | grep -v "^total"

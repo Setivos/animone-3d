@@ -595,6 +595,7 @@ tools\fabriquer.bat tests       (scénarios base, nas, enligne, mise à jour du 
 tools\fabriquer.bat nro | apk | nas
 tools\fabriquer.bat tout        (les tests, puis le .nro, l'APK et le zip du NAS)
 tools\fabriquer.bat publier     (pareil, puis crée la Release sur GitHub ; après avoir commité et envoyé main)
+tools\fabriquer.bat publier sans-tests     (pareil, sans jouer les tests : quelques minutes)
 ```
 
 Le résultat est dans `dist\v0.1.<n>\` (numéro suivant de `dist\numero.txt`, au départ la dernière Release + 1, ou
