@@ -3522,7 +3522,7 @@ static int autotestMaj(float dt) {
             garde = P; rq = NAT_QUAL; rv = NAT_VENT; rb = NAT_BRUME; NAT_QUAL = NQ_HAUTE; NAT_VENT = 1; NAT_BRUME = NB_NORMAL; heureForcee = 11; snprintf(meteoForcee, sizeof meteoForcee, "beau"); M.monture = M.surf = 0; PHYS_EAU = 0; MN.page = PG_AUCUNE; ETAT = E_MONDE; OPT.rencontres = 0; soignerEquipe();
             verifier(natJ("vent") && natJ("eau") && natJ("traces") && natTuile("herbe", "texture", "") >= 0 && natTuile("eau", "texture", "") >= 0, "contenu/nature3d.json et ses textures");
             float d[VF] = {0}; d[9] = .6f; natureSommet(d, .5f); float s = floorf(d[9] / 2) / 50, lum = d[9] - 2 * floorf(d[9] / 2); verifier(fabsf(s - .5f) < .02f && fabsf(lum - .6f) < .01f, "la souplesse d'un sommet se range avec sa lumière");
-            NA_ALLER("bourg-trefle", 30.5f, 21.5f, .3f, 6); verifier(natureSouple("hautes-herbes", 3, 3) > .9f && natureSouple("maison", 3, 3) == 0 && natureSouple("arbre-fleuri", 3, 3) > 0, "l'herbe et les arbres sont souples, pas les maisons");
+            NA_ALLER("bourg-trefle", 17.5f, 12.5f, .3f, 6); verifier(natureSouple("hautes-herbes", 3, 3) > .9f && natureSouple("maison", 3, 3) == 0 && natureSouple("arbre-fleuri", 3, 3) > 0, "l'herbe et les arbres sont souples, pas les maisons");
             verifier(C.nbrins > 0, "des touffes d'herbe sur les pelouses"); VIE_FORCE = 1; for (int i = 0; i < MAX_OIS; i++) { OIS[i].etat = OI_RIEN; OIS[i].attente = 0; }
             ATH.phase = 1; break; }
         if (ATH.phase == 1 && AT.t > .5f) { int n = 0; for (int i = 0; i < MAX_OIS; i++) n += OIS[i].etat == OI_POSE; verifier(n >= 2 && VIE_M[VM_OISEAU].n > 0 && VIE_M[VM_PAPILLON_AILE].n > 0, "des oiseaux se posent autour de nous");
