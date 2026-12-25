@@ -2,7 +2,7 @@ Animone en 3D complète. Des personnages articulés et détaillés : six modèle
 
 **Nouveau dans cette version :**
 
-- **Les chefs de gare sont de retour** : ils étaient invisibles dans les 13 gares quand le marché du village était fermé. Parle au chef de gare sur le quai pour prendre le petit train vers un village déjà visité.
+- **Le petit train est réparé** : on voit de nouveau le train, les rails et le paysage pendant le trajet (le héros avançait seul dans le vide), et l'écran ne reste plus noir à l'arrivée. On descend sur le quai du village choisi.
 
 **Installer :**
 
