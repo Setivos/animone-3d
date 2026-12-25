@@ -49,7 +49,7 @@ static void autotestTransports(void) {
     case 21: if (AT.t < .4f) return; capture("111g-gare"); TRT_SUITE();
     case 22: if (AT.t < .1f) return; IN.a = 1; TRT_SUITE();
     case 23: if (AT.t < .5f) return; { int o = 0; for (int i = 0; i < TPG.n; i++) o += gareOuverte(gareDe(TPG.l[i])); verifier(MN.page == PG_TRANSPORT && TPG.mode == TP_GARE && TPG.n == 6 && o == 2, "le chef de gare : six destinations, dont deux déjà visitées"); } capture("111h-destinations"); TRT_SUITE();
-    case 24: if (AT.t < .1f) return; MN.sel = 1; IN.a = 1; TRT_SUITE();
+    case 24: if (AT.t < .1f) return; TR_RELIRE = 1; MN.sel = 1; IN.a = 1; TRT_SUITE();
     case 25: if (AT.t < .1f) return; verifier(!TR.moi && MN.page == PG_TRANSPORT, "pas de train vers un village où l'on n'est jamais allé"); for (int i = 0; i < TPG.n; i++) if (!strcmp(jstr(gareDe(TPG.l[i]), "carte", ""), "village-des-neiges")) MN.sel = i; IN.a = 1; TRT_SUITE();
     case 26: if (TR.moi != TM_SAUTE && AT.t < 9) return; verifier(TR.etat == TE_QUAI, "le train entre en gare et s'arrête devant nous"); capture("111i-quai"); TRT_SUITE();
     case 27: if (TR.moi != TM_DEPART || TR.tm < 1.4f) { if (AT.t < 5) return; } verifier(TR.moi == TM_DEPART, "on s'installe dans le wagon"); capture("111j-depart"); TRT_SUITE();
@@ -58,7 +58,7 @@ static void autotestTransports(void) {
     case 30: if (AT.t < 3.2f) return; capture("111l-trajet-etang"); TRT_SUITE();
     case 31: if (AT.t < 2.4f) return; capture("111m-trajet-hameau"); IN.b = 1; TRT_SUITE();
     case 32: if (TR.moi != TM_ARRIVEE && AT.t < 4) return; verifier(TR.moi == TM_ARRIVEE && !strcmp(C.id, "village-des-neiges"), "B : on passe la fin du trajet"); TRT_SUITE();
-    case 33: { static int vu; if (AT.t < 1) vu = 0; else if (AT.t > 2.6f && !vu) { vu = 1; capture("111n-arrivee"); } } if (TR.moi && AT.t < 9) return; verifier(!TR.moi && !transportsOccupe() && !C.bloque[(int)M.z][(int)M.x] && fabsf(M.x - TR.xb) < .1f, "arrivé : on descend sur le quai"); M.camAngle = .3f; CAMERA.voulu = 7; TRT_SUITE();
+    case 33: { static int vu; if (AT.t < 1) vu = 0; else if (AT.t > 2.6f && !vu) { vu = 1; capture("111n-arrivee"); } } if (TR.moi && AT.t < 9) return; verifier(!TR.moi && !transportsOccupe() && !C.bloque[(int)M.z][(int)M.x] && fabsf(M.x - TR.xb) < .1f, "arrivé : on descend sur le quai"); verifier(TR.fondu <= .01f, "plus de noir à l'écran après le voyage"); TR_RELIRE = 0; M.camAngle = .3f; CAMERA.voulu = 7; TRT_SUITE();
     case 34: trStick(0, 1); if (AT.t < .7f) return; verifier(M.z > 1.3f, "du quai au village, à pied"); capture("111o-village"); TRT_SUITE();
     case 35: if (AT.t < .1f) return; { char *t = sauvegardeTexte(); snprintf(P.monture, sizeof P.monture, "?"); P.selle[0] = 0; chargerTexte(t); free(t); verifier(!strcmp(P.monture, "sylvaroi") && !strcmp(P.selle, TRD.selle[3].id), "la sauvegarde garde la monture et la selle"); }
         C.id[0] = 0; mondeEntrer("lac-miroir", 4.5f, 17.5f); { int o = 0; for (int i = 0; i < C.npass; i++) o |= !strcmp(C.pass[i].carte, "grand-lac"); verifier(o && BQ.n == 1, "le Lac Miroir : sa barque, et le sentier du Grand Lac"); } M.camAngle = .5f; M.banniere = 0; CAMERA.voulu = 9; TRT_SUITE();

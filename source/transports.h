@@ -184,8 +184,9 @@ static void gareCarte(cJSON *j, int gi) {
     o = trObjet(hab, "nom", jstr(g, "chef", "Chef de gare"), x0 + 3, 0); cJSON_AddNumberToObject(o, "id", GARE_ID + gi); cJSON_AddStringToObject(o, "role", "gare"); cJSON_AddNumberToObject(o, "angle", 0); cJSON_AddStringToObject(o, "cheveux", jstr(g, "cheveux", "#8a5a3a")); cJSON_AddStringToObject(o, "habit", jstr(g, "habit", "#4a5a8a"));
     cJSON_AddItemToArray(cJSON_AddArrayToObject(o, "texte"), cJSON_CreateString("En voiture ! Le petit train passe entre les villages."));
 }
+static int TR_RELIRE;          /* les tests relisent aussi les réglages, comme en vrai (étape 110) */
 static void transportsCarte(const char *id, cJSON *j) {
-    if (!AUTOTEST) TRD.lu = 0;                    /* les réglages changés sur le NAS se voient à la prochaine carte */
+    if (!AUTOTEST || TR_RELIRE) TRD.lu = 0;                    /* les réglages changés sur le NAS se voient à la prochaine carte */
     cJSON *o, *a = trBloc("acces"); if (cJSON_IsTrue(cJSON_GetObjectItem(j, "interieur"))) return;
     int gi = gareIci(id); if (gi >= 0) gareCarte(j, gi);
     if (trOui(trBloc("barque"))) cJSON_ArrayForEach(o, cJSON_GetObjectItem(trBloc("barque"), "lieux")) if (!strcmp(jstr(o, "carte", ""), id) && jnum(o, "clocheX", -1) >= 0) {
@@ -252,8 +253,9 @@ static void trArriver(void) {
     trPoser(TR.xb, .6f, 0); TR.moi = TM_ARRIVEE; TR.tm = 0; trVa(TE_ARRIVE); TR.x = TR.x0 - 4; sfx_sifflet();
 }
 static int trajetMaj(float dt) {              /* notre voyage ; renvoie 1 tant qu'il dure */
+    TR.fondu = clampf(TR.fondu - dt * 1.6f, 0, 1);        /* même sans voyage : le noir ne reste jamais à l'écran */
     if (!TR.moi) return 0;
-    TR.tm += dt; TR.fondu = clampf(TR.fondu - dt * 1.6f, 0, 1); if (P.n) { lecteurJouer(&TR.l, &espece(P.equipe[vieSuiveur()].esp)->modele, "attente"); lecteurAvancer(&TR.l, dt); }
+    TR.tm += dt; if (P.n) { lecteurJouer(&TR.l, &espece(P.equipe[vieSuiveur()].esp)->modele, "attente"); lecteurAvancer(&TR.l, dt); }
     if (TR.moi == TM_ATTEND) {                /* on rejoint le bord du quai, le train arrive */
         float dx = TR.xb - M.x, dz = .5f - M.z, d = sqrtf(dx * dx + dz * dz); TR.cam = clampf(TR.cam + dt * .9f, 0, 1);
         if (d > .08f && TR.tm < 3) { float v = fminf(d, 2.6f * dt); M.x += dx / d * v; M.z += dz / d * v; M.y = physHauteur(M.y, M.x, M.z, dt); M.angle = angleVers(M.angle, atan2f(dx, dz), clampf(dt * 10, 0, 1)); M.marche += dt * 11; M.vitesse = 3; }

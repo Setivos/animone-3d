@@ -94,7 +94,8 @@ static void infoBreve(const char *s) { snprintf(M.info, sizeof M.info, "%s", s);
 static void promeneursPlacer(float jx, float jz); static void promeneursMaj(float dt); static void promeneursDessiner(void);
 static struct { int on; float dx, dz; } GLI;      /* on glisse sur la glace (glisser) */
 static int quetes3dMaj(float dt); static void quetes3dDessiner3D(void); static void quetes3dDessiner2D(void); static int q3Fouiller(void); static void q3Fait(const char *quoi, const Mon *m);   /* quetes3d.h */
-static void mondeEntrer(const char *carte, float x, float z) {
+static void mondeEntrer(const char *carte0, float x, float z) {
+    char carte[64]; snprintf(carte, sizeof carte, "%s", carte0);      /* une copie, comme dans carteCharger */
     static char promCarte[40];          /* la carte où les promeneurs sont placés (au retour d'un combat, ils restent) */
     int neuve = strcmp(C.id, carte) != 0;
     if (neuve) tourAvantCarte(carte);   /* la Tour des défis : une nouvelle montée (tour.h) */
