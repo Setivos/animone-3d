@@ -464,7 +464,8 @@ static float meubleAngle(int x, int z);                           /* maison.h : 
 static void maison3dCarte(const char *id, cJSON *j);              /* maison_plus.h : les agrandissements de la maison */
 static void transportsCarte(const char *id, cJSON *j);             /* transports.h : la gare du petit train, les cloches des barques, le sentier du Grand Lac */
 static void quetes3dCarte(const char *id, cJSON *j); static void quetes3dPlacer(void);   /* quetes3d.h : les acteurs des quêtes, les portes ajoutées */
-static int carteCharger(const char *id) {
+static int carteCharger(const char *id0) {
+    char id[64]; snprintf(id, sizeof id, "%s", id0);     /* une copie : le nom vient souvent de réglages relus pendant la lecture de la carte (transports.json) */
     char nom[96]; snprintf(nom, sizeof nom, "cartes/%s.json", id);
     carteVariante(id, nom, sizeof nom);                 /* la carte reste « id » : seul son contenu change */
     cJSON *j = !strncmp(id, "tour-etage-", 11) ? tourGenerer(atoi(id + 11)) : AUTOTEST && !strcmp(id, "essai-decors") ? essaiDecorsCarte() : lireJSON(nom); if (!j) return 0;   /* les étages de la tour sont fabriqués par le jeu (tour.h) */
