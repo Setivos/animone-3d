@@ -259,6 +259,21 @@ static void zoomBoutons(void) {
             if (dx * dx + dy * dy < r * r * 1.4f) IN.zoomTenu = k ? 1 : -1;
         }
 }
+/* prendre un passage ; fermé : on recule sur la case (ax, az) */
+static void passagePrendre(int i, int ax, int az) {
+    Passage ps = C.pass[i];
+    if (villagePassage(&ps)) { M.x = ax + .5f; M.z = az + .5f; M.caseX = ax; M.caseZ = az; M.y = hauteurSol(M.x, M.z); return; }
+    float a = M.camAngle;
+    mondeEntrer(ps.carte, ps.vx + .5f, ps.vy + .5f);
+    M.camAngle = a;
+    P.x = M.x; P.z = M.z; sauvegarder();
+}
+/* la porte d'un bâtiment : on n'entre que sous la porte elle-même, pas en passant devant (portePoser, carte.h) */
+static int porteDessous(const Passage *p, float x, float z) { return p->porteL > 0 && fabsf(x - p->porteX) < p->porteL && z <= p->porteZ && z > p->y - .8f; }
+static int porteMaj(void) {
+    for (int i = 0; i < C.npass; i++) if (porteDessous(&C.pass[i], M.x, M.z)) { passagePrendre(i, C.pass[i].x, C.pass[i].y); return 1; }
+    return 0;
+}
 static void mondeMaj(float dt) {
     { static float tm = 0; if ((tm -= dt) <= 0) { tm = 1; meteoMaj(); } }      /* la météo change toutes les 3 heures (meteoMaj) */
     C.amb = ambianceMoment(C.ambBase);                                          /* l'heure qui passe : le soir, la nuit, l'aube */
@@ -352,6 +367,7 @@ static void mondeMaj(float dt) {
         if (M.vitesse > 0) M.suivRepos = 0;                       /* arrêtés : il se tourne vers nous */
         else if ((M.suivRepos += dt) > .7f) M.suivAngle = angleVers(M.suivAngle, atan2f(M.x - M.suiv.x, M.z - M.suiv.z), clampf(dt * 5, 0, 1));
     }
+    if (porteMaj()) return;             /* sous la porte d'un bâtiment : on entre */
     /* une nouvelle case : passage vers une autre carte, ou rencontre dans les hautes herbes */
     int cx = (int)floorf(M.x), cz = (int)floorf(M.z);
     if (cx != M.caseX || cz != M.caseZ) {
@@ -361,18 +377,7 @@ static void mondeMaj(float dt) {
         vieCase();                   /* la pension, les œufs qui éclosent */
         vivantPas();                 /* le caractère « trouvaille » (vivant.h) */
         { static int pas = 0; if (++pas >= 60) { pas = 0; for (int i = 0; i < P.n; i++) if (P.equipe[i].pv > 0) amiGain(&P.equipe[i], 1); } }   /* marcher ensemble rapproche */
-        for (int i = 0; i < C.npass; i++) if (C.pass[i].x == cx && C.pass[i].y == cz) {
-            Passage ps = C.pass[i];
-            if (villagePassage(&ps)) {           /* fermé : on recule d'une case */
-                M.x = ax + .5f; M.z = az + .5f; M.caseX = ax; M.caseZ = az; M.y = hauteurSol(M.x, M.z);
-                return;
-            }
-            float a = M.camAngle;
-            mondeEntrer(ps.carte, ps.vx + .5f, ps.vy + .5f);
-            M.camAngle = a;
-            P.x = M.x; P.z = M.z; sauvegarder();
-            return;
-        }
+        for (int i = 0; i < C.npass; i++) if (C.pass[i].porteL <= 0 && C.pass[i].x == cx && C.pass[i].y == cz) { passagePrendre(i, ax, az); return; }
         essayerRencontre();
     }
     if (ETAT == E_MONDE) sauvagesMaj(dt);      /* les Animones sauvages de la carte ; en toucher un lance le combat (sauvages.h) */

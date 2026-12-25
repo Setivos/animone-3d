@@ -13,6 +13,16 @@ static void bgMarcher(int x, int z) {
 /* on arrive jusqu'à cette case, ou juste à côté (un portail, une porte) */
 static int bgPres(int x, int z) { for (int b = z - 1; b <= z + 1; b++) for (int a = x - 1; a <= x + 1; a++) if (a >= 0 && b >= 0 && a < C.L && b < C.H && BGE.vu[b][a]) return 1; return 0; }
 static Passage *bgVers(const char *carte) { for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, carte)) return &C.pass[i]; return NULL; }
+/* les portes de la carte (steve, 2026-12-25) : passer devant ne fait pas entrer, aller dessous si ; renvoie celles qui ratent */
+static int bgPortes(int *nb) {
+    int ko = 0;
+    for (int i = 0; i < C.npass; i++) { const Passage *p = &C.pass[i]; if (p->porteL <= 0) continue; if (nb) ++*nb;
+        int devant = porteDessous(p, p->x + .5f, p->y + .5f), dessous = 0; float x = p->porteX, z = p->y + .5f;
+        for (int k = -10; k <= 10; k++) devant |= porteDessous(p, p->x + .5f + k * .1f, p->y + .2f);
+        for (int k = 0; k < 60 && !dessous; k++) { physDeplacer(&x, &z, 0, -.03f, .24f); dessous = porteDessous(p, x, z); }
+        if (devant || !dessous) { ko++; SDL_Log("[test] %s : la porte vers %s (%d, %d) : devant %d, dessous %d, arrêté en %.2f %.2f", C.id, p->carte, p->x, p->y, devant, dessous, x, z); } }
+    return ko;
+}
 static void bgPlan(const char *quoi) {
     static const char *VERS[] = {"laboratoire", "musee", "maison-rose", "club-cartes", "boutique", "nid-douillet", "place-des-jeux", "sentier-des-pinceaux", "route-1", "ranch",
         "chez-bourg-trefle-lili", "chez-bourg-trefle-archiviste-eloi", "chez-bourg-trefle-facteur-emile"};
@@ -21,6 +31,7 @@ static void bgPlan(const char *quoi) {
     for (int i = 0; i < (int)(sizeof VERS / sizeof *VERS); i++) { Passage *p = bgVers(VERS[i]); if (!p) { manque++; SDL_Log("[test] %s : pas de passage vers %s", quoi, VERS[i]); } else if (!bgPres(p->x, p->y)) { ferme++; SDL_Log("[test] %s : %s est hors d'atteinte", quoi, VERS[i]); } }
     snprintf(b, sizeof b, "%s : 50 x 38 cases, le musée, les maisons des habitants et les trois portails sont là", quoi); verifier(C.L == 50 && C.H == 38 && !manque && r, b);
     snprintf(b, sizeof b, "%s : on va partout à pied", quoi); verifier(!ferme && r && bgPres((int)r->x, (int)r->z), b);
+    { int nb = 0, ko = bgPortes(&nb); snprintf(b, sizeof b, "%s : on entre sous les %d portes, pas en passant devant", quoi, nb); verifier(nb >= 9 && !ko, b); }
     Passage *j = bgVers("place-des-jeux"), *t = bgVers("sentier-des-pinceaux");
     if (r && j && t) loin = hypotf(r->x - j->x, r->z - j->y) >= 14 && hypotf(r->x - t->x, r->z - t->y) >= 14 && hypotf((float)(j->x - t->x), (float)(j->y - t->y)) >= 14;
     snprintf(b, sizeof b, "%s : au moins 14 cases entre le raid, l'arche des Jeux et le tableau des peintres", quoi); verifier(loin, b);

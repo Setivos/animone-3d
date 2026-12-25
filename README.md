@@ -15,7 +15,7 @@ viennent de son contenu, passés en 3D.
   62 intérieurs), 130 dresseurs, 13 arènes, 10 gardiens, boutiques, nids, salles de jeux et quêtes (« Le Cœur de Brume », « La Marée Noire »…). On y va en
   **bateau** depuis Port-Bleu, quand l'histoire le permet. La Grotte de Glace (on glisse tout droit), les Abysses (sous la mer), la musique de chaque région.
   La **carte du monde** et les **badges** ont une page par région (L / R).
-- **34 intérieurs** dans la Vallée : maisons, boutiques, nids, arènes, salles, moulins, phare, temple… On y entre par la porte des bâtiments.
+- **34 intérieurs** dans la Vallée : maisons, boutiques, nids, arènes, salles, moulins, phare, temple… On y entre en allant sous la porte des bâtiments (passer devant ne fait pas entrer).
   Une quarantaine de meubles en 3D (lit, bibliothèque, cheminée, comptoir, aquarium, trône…), tournés dos au mur ; les murs
   entre la caméra et la pièce ne sont pas dessinés (comme une maison de poupée).
 - **Les 461 Animones** d'Animone en modèles 3D. Les 10 du prototype (Trèflin, Braisou, Bulloutre…) sont faits à la main ;

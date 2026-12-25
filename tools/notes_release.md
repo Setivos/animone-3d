@@ -2,7 +2,7 @@ Animone en 3D complète. Des personnages articulés et détaillés : six modèle
 
 **Nouveau dans cette version :**
 
-- **Le petit train est réparé** : on voit de nouveau le train, les rails et le paysage pendant le trajet (le héros avançait seul dans le vide), et l'écran ne reste plus noir à l'arrivée. On descend sur le quai du village choisi.
+- **On n'entre plus dans les bâtiments par erreur** : il faut aller sous la porte. Passer devant une maison, une boutique ou une arène ne change plus de carte, dans toutes les régions.
 
 **Installer :**
 
