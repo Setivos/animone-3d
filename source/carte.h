@@ -77,7 +77,7 @@ static const struct { const char *id, *type, *nom, *quoi, *verbe; } OBST[] = {
 };
 #define NOBST ((int)(sizeof OBST / sizeof OBST[0]))
 static int obstSorte(const char *id) { for (int i = 0; i < NOBST; i++) if (!strcmp(OBST[i].id, id)) return i; return 0; }
-typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; int terrain; char si[48], refus[160]; } Passage;   /* terrain : la porte d'une maison du village ; si : fermé tant que c'est faux */
+typedef struct { int x, y; char carte[40]; int vx, vy; char porte[4]; int terrain; char si[48], refus[160]; float porteX, porteZ, porteL; } Passage;   /* terrain : la porte d'une maison du village ; si : fermé tant que c'est faux ; porteL > 0 : la porte d'un bâtiment (portePoser) */
 typedef struct { int id, x, y, terrain, rang; } Parcelle;                        /* une parcelle de jardin (village.h) */
 typedef struct { int id, x, y, terrain, x0, y0, x1, y1, animones; } Enclos;               /* l'enclos d'un terrain : son portillon, son pré */
 typedef struct { int esp, min, max, poids, moment; char date[24]; } Rencontre;   /* moment : RM_JOUR… (comme Animone 2D) ; date : « 10-25..11-02 » */
@@ -463,6 +463,22 @@ static void museeAcces(const char *id, cJSON *j);                 /* musee.h : l
 static float meubleAngle(int x, int z);                           /* maison.h : dos au mur le plus proche */
 static void maison3dCarte(const char *id, cJSON *j);              /* maison_plus.h : les agrandissements de la maison */
 static void transportsCarte(const char *id, cJSON *j);             /* transports.h : la gare du petit train, les cloches des barques, le sentier du Grand Lac */
+/* La porte d'un bâtiment (steve, 2026-12-25 : « éviter de rentrer par erreur ») : le passage reste écrit sur la case devant la
+   façade, mais on n'entre qu'en allant sous la porte dessinée (porteMaj de monde.h ; portePasse de physique.h ouvre le mur là).
+   porteX = le milieu de la porte, porteL = sa demi-largeur, porteZ = où l'on change de carte ; lus sur le modèle du bâtiment. */
+static void portePoser(const char *type, int x, int y) {
+    float g = 9, d = -9, f = -9; cJSON *o;
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(decorJSONIci(type, x, y), "formes")) {
+        const char *an = jstr(o, "anim", ""); if (strcmp(an, "ouvre") && strcmp(an, "coulisse")) continue;
+        cJSON *p = cJSON_GetObjectItem(o, "pos"), *t = cJSON_GetObjectItem(o, "taille"); if (cJSON_GetArraySize(p) < 3 || cJSON_GetArraySize(t) < 3) continue;
+        float px = (float)cJSON_GetArrayItem(p, 0)->valuedouble, pz = (float)cJSON_GetArrayItem(p, 2)->valuedouble, l = (float)cJSON_GetArrayItem(t, 0)->valuedouble;
+        if (pz < .7f || cJSON_GetArrayItem(p, 1)->valuedouble > 1.2) continue;      /* un volet, une porte sur le côté */
+        g = fminf(g, px - l); d = fmaxf(d, px + l); f = fmaxf(f, pz);
+    }
+    if (d <= g || d - g > 1.6f) { g = -.31f; d = .31f; f = 1.14f; }      /* pas de porte qui s'ouvre (un .glb) : au milieu de la façade */
+    for (int i = 0; i < C.npass; i++) { Passage *p = &C.pass[i]; if (p->x != x || p->y != y + 2) continue;
+        p->porteX = x + .5f + (g + d) / 2; p->porteL = clampf((d - g) / 2 + .04f, .34f, .5f); p->porteZ = clampf(y + .5f + f + .05f, p->y - .35f, p->y + .1f); }
+}
 static void quetes3dCarte(const char *id, cJSON *j); static void quetes3dPlacer(void);   /* quetes3d.h : les acteurs des quêtes, les portes ajoutées */
 static int carteCharger(const char *id0) {
     char id[64]; snprintf(id, sizeof id, "%s", id0);     /* une copie : le nom vient souvent de réglages relus pendant la lecture de la carte (transports.json) */
@@ -680,6 +696,8 @@ static int carteCharger(const char *id0) {
         p->terrain = (int)jnum(o, "terrain", 0); snprintf(p->si, sizeof p->si, "%s", jstr(o, "si", "")); snprintf(p->refus, sizeof p->refus, "%s", jstr(o, "refus", ""));
         if (p->x >= 0 && p->y >= 0 && p->x < C.L && p->y < C.H) C.bloque[p->y][p->x] = 0;
     }
+    cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "maisons")) if (fabs(jnum(o, "angle", 0)) < 1)      /* un bâtiment tourné garde l'entrée sur sa case */
+        portePoser(jstr(o, "type", "maison"), (int)jnum(o, "x", 0), (int)jnum(o, "y", 0));
     for (int k = 0; k < C.nfac; k++) for (int i = 0; i < C.npass; i++)     /* la maison d'un terrain : celle juste derrière sa porte */
         if (C.pass[i].terrain && abs(C.pass[i].x - C.fac[k].x) <= 1 && C.pass[i].y - C.fac[k].y >= 1 && C.pass[i].y - C.fac[k].y <= 3) C.fac[k].terrain = C.pass[i].terrain;
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "parcelles")) if (C.nparc < MAX_PARC) {
