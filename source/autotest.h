@@ -318,15 +318,15 @@ static int atlDuelClasse(int zoe) {
     return 0;
 }
 static void evtEssaiPres(int i);          /* evenements3d_essai.h */
+#include "titre_essai.h"
 static int autotestEnLigne(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; VUE_DRESSEURS = 0;
     switch (ATL.phase) {
-    case 0: if (AT.t > 0.5f) { verifier(ETAT == E_TITRE && !strcmp(TITRE_CHOIX[titreChoix(T.aSauvegarde ? 2 : 1)], "Jouer en ligne"), "écran titre : « Jouer en ligne »");
-                T.sel = T.aSauvegarde ? 2 : 1; IN.a = 1; atlSuite(); } break;
-    case 1: { int lina = 0; cJSON *p; cJSON_ArrayForEach(p, ELU.parties) lina |= !strcmp(jstr(p, "nom", ""), "Lina");
-            verifier(ETAT == E_ENLIGNE && cJSON_GetArraySize(ELU.parties) == 2 && lina, "la liste des parties du NAS (Lina et Zoé)"); }
+    case 0: if (AT.t > 0.5f) { serveurAttendre(); verifier(ETAT == E_TITRE && TI.serveur == SV_OK, "écran titre : le serveur répond"); TI.sel = TB_JOUER; IN.a = 1; atlSuite(); } break;
+    case 1: if (AT.t < .6f) break; { serveurAttendre(); int lina = 0; for (int i = 0; i < TI.nenl; i++) lina |= !strcmp(TI.enl[i].nom, "Lina") && TI.enl[i].cadenas;
+            verifier(TI.page == TP_JOUER && TI.nenl == 2 && lina, "la liste des parties du NAS (Lina et Zoé)"); }
             capture("70-enligne-parties"); atlSuite(); break;
-    case 2: ELU.sel = eluLignes() - 2; IN.a = 1; atlSuite(); break;          /* Créer une partie */
+    case 2: teLigne(0, TI.nenl); atlSuite(); break;          /* Nouvelle partie, en ligne */
     case 3: verifier(ELU.mode == ELU_NOM, "le clavier du nom"); atlSuite(); break;
     case 4: if (atlTouche("Sam", ATL.k)) atlSuite(); else ATL.k++; break;
     case 5: verifier(!strcmp(ELU.nom, "Sam"), "le nom tapé au clavier"); capture("71-enligne-nom"); atlSuite(); break;
@@ -368,10 +368,10 @@ static int autotestEnLigne(float dt) {
             verifier(vide && jnum(pt, "argent", 0) == 4321 && cJSON_GetArraySize(cJSON_GetObjectItem(pt, "equipe")) == P.n, "la sauvegarde est sur le NAS");
             cJSON_Delete(r); atlSuite();
         } break; }
-    case 14: titreEntrer(); verifier(!EN_LIGNE, "retour au titre : la partie en ligne se ferme"); memset(&P, 0, sizeof P); enligneEcran(); atlSuite(); break;
-    case 15: { verifier(!strcmp(ELU.repNom, "Sam") && cJSON_GetArraySize(ELU.parties) == 3, "la liste : « Reprendre : Sam », et 3 parties");
-        int i = 0; for (; i < cJSON_GetArraySize(ELU.parties); i++) if (!strcmp(jstr(cJSON_GetArrayItem(ELU.parties, i), "nom", ""), "Sam")) break;
-        ELU.sel = i + 1; IN.a = 1; atlSuite(); break; }
+    case 14: titreEntrer(); verifier(!EN_LIGNE, "retour au titre : la partie en ligne se ferme"); atlSuite(); ATL.phase = 900; break;
+    case 900: if (titreEssaiSansNas()) { ATL.phase = 14; atlSuite(); } break;
+    case 15: { int i = 0; while (i < TI.nenl && strcmp(TI.enl[i].nom, "Sam")) i++;
+        verifier(TI.nenl == 3 && i < 3 && TI.enl[i].cadenas && TI.enl[i].lieu[0], "la liste : 3 parties ; sur une autre console, Sam a un cadenas"); teLigne(0, i); atlSuite(); break; }
     case 16: verifier(ELU.mode == ELU_CODE && !ELU.creer, "Sam demande son code"); atlSuite(); break;
     case 17: if (atlCode("9999")) atlSuite(); break;
     case 18: verifier(ETAT == E_ENLIGNE && ELU.msgT > 0 && strstr(ELU.msg, "code"), "un mauvais code est refusé"); capture("74-enligne-code"); atlSuite(); break;
@@ -594,7 +594,8 @@ static int autotestTactile(float dt) {
     switch (ATL.phase) {
     case 0: OPT.rencontres = 1; if (AT.t > 0.5f) {
             verifier(TACTILE && UI_GRAND && fabsf(ECH * 576 - ECR_H) < 2, "au doigt : l'interface est plus grande (576 de haut)");
-            capture("90-tactile-titre"); IN.a = 1; atlSuite(); } break;
+            ATL.phase = 901; } break;
+    case 901: if (titreEssaiDoigt()) { ATL.phase = 0; atlSuite(); } break;
     case 1: if (AT.t > 0.5f) { IN.a = 1; atlSuite(); } break;
     case 2: if (AT.t < 0.3f) break;
         if (M.nlignes) { if (fmodf(AT.t, 0.3f) < dt) attTap(ECR_L / 2, ECR_H / 2); break; }    /* toucher l'écran fait avancer le dialogue */
@@ -1035,7 +1036,7 @@ static int autotestMaj(float dt) {
     /* pendant tout le scénario, le joueur ne doit jamais se trouver dans une case bloquée */
     if (ETAT == E_MONDE && C.L && C.bloque[(int)clampf(floorf(M.z), 0, CARTE_MAX - 1)][(int)clampf(floorf(M.x), 0, CARTE_MAX - 1)] % 3) {   /* (un décor à formes : on peut être dans sa case) */ if (!AT.dansMur) SDL_Log("[test] dans un mur : étape %d, %s (%.2f, %.2f)", AT.etape, C.id, M.x, M.z); AT.dansMur++; }
     switch (AT.etape) {
-    case 0: VUE_DRESSEURS = 0; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj(); OPT.rencontres = 1; OPT.inverser = 0; if (AT.t > 1.0f) { capture("1-titre"); verifier(ETAT == E_TITRE, "écran titre"); IN.a = 1; suivante(); } break;
+    case 0: VUE_DRESSEURS = 0; heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); meteoMaj(); OPT.rencontres = 1; OPT.inverser = 0; if (titreEssai()) suivante(); break;
     case 1: if (fabsf(AT.t - 0.2f) < dt * 0.5f) { verifier(ETAT == E_CHOIX, "choix du premier Animone"); } if (AT.t > 1.0f) { capture("2-choix"); IN.a = 1; suivante(); } break;
     case 2:
         if (AT.t < 0.3f) break;

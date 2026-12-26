@@ -19,6 +19,13 @@ import org.libsdl.app.SDLActivity;
 /** Activité du jeu : celle de SDL, plus un téléchargement HTTP appelé depuis le code C (plat.h, httpRequete),
     et la mise à jour du jeu (source/maj.h) : télécharger la nouvelle APK depuis le NAS puis ouvrir l'installeur d'Android. */
 public class Animone3DActivity extends SDLActivity {
+    /** « Quitter » de l'écran titre : le processus se ferme aussi, sinon le jeu rouvert retrouverait les variables de la partie d'avant. */
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (isFinishing()) System.exit(0);
+    }
+
     /** GET : renvoie la réponse si le serveur répond 2xx, sinon null. */
     public static byte[] httpGet(String adresse, int delaiSecondes) {
         HttpURLConnection c = null;

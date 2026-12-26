@@ -308,7 +308,11 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
     *out = m; return 1;
 }
 /* ---- sauvegarde ----
-   En solo : sauvegarde.json. En ligne (en_ligne.h) : envoyée au NAS, avec une copie dans enligne-sauvegarde.json. */
+   PARTIE_FICHIER = le fichier de la partie en cours, dans les données : une partie de cette console (sauvegarde.json, sauvegarde-2.json,
+   sauvegarde-3.json : partiesLocales de titre.h), ou enligne-<id>.json, la copie d'une partie en ligne (elle est aussi envoyée au NAS ;
+   sans lui, on continue sur la copie). « sauvee » = quand elle a été enregistrée. */
+static char PARTIE_FICHIER[64] = "sauvegarde.json";
+static double partieDate(const char *t) { const char *p = t ? strstr(t, "\"sauvee\":") : NULL; return p ? strtod(p + 9, NULL) : 0; }
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
 static void vieSauver(cJSON *j); static void vieCharger(cJSON *j);
@@ -326,6 +330,7 @@ static float platBonus(int effet) { return (P.platEffet == effet && effet > EP_S
 static char *sauvegardeTexte(void) {
     cJSON *j = cJSON_CreateObject();
     cJSON_AddNumberToObject(j, "version", 1);
+    cJSON_AddNumberToObject(j, "sauvee", (double)time(NULL));
     cJSON_AddStringToObject(j, "carte", P.carte);
     cJSON_AddNumberToObject(j, "x", P.x); cJSON_AddNumberToObject(j, "z", P.z); cJSON_AddNumberToObject(j, "angle", P.angle);
     cJSON_AddNumberToObject(j, "bulles", P.bulles);
@@ -349,9 +354,8 @@ static char *sauvegardeTexte(void) {
 }
 static int sauvegarder(void) {
     char *t = sauvegardeTexte(); if (!t) return 0;
-    int ok;
-    if (EN_LIGNE) { enligneSauver(t); ok = ecrireDonnee("enligne-sauvegarde.json", t); }
-    else ok = ecrireDonnee("sauvegarde.json", t);
+    if (EN_LIGNE) enligneSauver(t);
+    int ok = ecrireDonnee(PARTIE_FICHIER, t);
     free(t); return ok;
 }
 static int chargerTexte(const char *t) {
@@ -373,5 +377,4 @@ static int chargerTexte(const char *t) {
     cJSON_Delete(j);
     return P.n > 0;
 }
-static int charger(void) { char *t = lireDonnee("sauvegarde.json"); int ok = chargerTexte(t); free(t); return ok; }
-static int sauvegardeExiste(void) { char *t = lireDonnee("sauvegarde.json"); if (!t) return 0; free(t); return 1; }
+static int charger(void) { char *t = lireDonnee(PARTIE_FICHIER); int ok = chargerTexte(t); free(t); return ok; }

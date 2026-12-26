@@ -1,13 +1,15 @@
-/* ecrans.h — l'écran titre (le village qui tourne derrière) et le choix du premier Animone */
+/* ecrans.h — l'écran titre (titre.h) et le choix du premier Animone */
 #pragma once
 
-static struct { int sel, aSauvegarde; float t; int choix, choixAvant; Lecteur lect[3]; } T;
+static struct { float t; int choix, choixAvant; Lecteur lect[3]; } T;
+#include "titre.h"        /* le logo, les boutons, les parties en ligne et celles de cet appareil */
 
 static void titreEntrer(void) {
     enligneQuitter();                    /* (une partie en ligne se ferme en revenant au titre) */
-    if (!C.L) carteCharger("bourg-trefle");
-    T.aSauvegarde = sauvegardeExiste(); T.sel = 0; T.t = 0;
-    ETAT = E_TITRE;
+    if (strcmp(C.id, "bourg-trefle")) carteCharger("bourg-trefle");      /* le village, derrière */
+    MN.page = PG_AUCUNE; T.t = 0; TI.sel = 0; TI.salue = 1.2f; TI.modele = (int)(SDL_GetTicks() / 7 % 6); for (int i = 0; i < 3; i++) TI.lect[i] = lecteurNeuf();
+    locauxLire(); enligneLister(NULL); TI.serveur = SV_CHERCHE; serveurDemander(); titrePage(TP_MENU);
+    if (!TI.nloc && !TI.nenl) TI.sel = TB_NOUVELLE;      /* rien à reprendre sur cet appareil */
 }
 static void nouvellePartie(void) { ETAT = E_CHOIX; T.choix = 1; T.choixAvant = -1; T.t = 0; for (int i = 0; i < 3; i++) T.lect[i] = lecteurNeuf(); }
 
@@ -34,13 +36,6 @@ static void continuerMonde(void) {
     int x, z;                               /* la carte a changé depuis (le grand Bourg-Trèfle) : on ne reprend pas dans un mur */
     if (!C.interieur && !M.surf && !P.barque.dedans && (C.bloque[M.caseZ][M.caseX] == 1 || (solEau(C.sol[M.caseZ][M.caseX]) && C.bloque[M.caseZ][M.caseX])) && duelCaseLibre(M.caseX, M.caseZ, &x, &z)) trPoser(x + .5f, z + .5f, P.angle);
 }
-static void continuer(void) {
-    if (!charger()) { nouvellePartie(); return; }
-    continuerMonde();
-}
-/* les choix de l'écran titre : Continuer (s'il y a une sauvegarde), Nouvelle partie, Jouer en ligne */
-static int titreChoix(int i) { return T.aSauvegarde ? i : i + 1; }
-static const char *TITRE_CHOIX[3] = {"Continuer", "Nouvelle partie", "Jouer en ligne"};
 
 static const char *departs(int i) {
     cJSON *a = cJSON_GetArrayItem(cJSON_GetObjectItem(cJSON_GetObjectItem(JEU, "depart"), "animones"), i);
@@ -49,15 +44,7 @@ static const char *departs(int i) {
 static void titreMaj(float dt) {
     T.t += dt;
     if (ETAT == E_TITRE && majTitreMaj(dt)) return;     /* une nouvelle version du jeu (maj.h) */
-    if (ETAT == E_TITRE) {
-        int n = T.aSauvegarde ? 3 : 2;
-        if (IN.haut || IN.gauche) T.sel = (T.sel + n - 1) % n;
-        if (IN.bas || IN.droite) T.sel = (T.sel + 1) % n;
-        float w = 360 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.52f;
-        for (int i = 0; i < n; i++) if (touche(x, y0 + i * 74 * ECH, w, 62 * ECH)) { T.sel = i; IN.a = 1; }
-        if (IN.a) { int c = titreChoix(T.sel); if (c == 0) continuer(); else if (c == 1) nouvellePartie(); else enligneEcran(); }
-        return;
-    }
+    if (ETAT == E_TITRE) { titreEcranMaj(dt); return; }
     /* le choix du premier Animone */
     if (IN.gauche) T.choix = (T.choix + 2) % 3;
     if (IN.droite) T.choix = (T.choix + 1) % 3;
@@ -76,16 +63,8 @@ static void titreMaj(float dt) {
     if (IN.a) { int e = espIdx(departs(T.choix)); if (e >= 0) commencer(e); }
 }
 static void titreDessiner3D(void) {
-    Ambiance a = C.amb;
-    if (ETAT != E_CHOIX) natureBrume(&a);
-    ciel(a.cielHaut, a.ciel);
-    if (ETAT != E_CHOIX) {
-        float ang = T.t * 0.08f, r = 13;
-        V3 cible = v3(C.L / 2.f, 0, C.H / 2.f), oeil = v3(cible.x + sinf(ang) * r, 8.5f, cible.z + cosf(ang) * r);
-        natureScene(); scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(50 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
-        natureCiel(); dessinerCarte(); dessinerEau(); animesSoufflesDessiner();
-        return;
-    }
+    if (ETAT != E_CHOIX) { static float avant; float dt = clampf(TEMPS - avant, 0, .05f); avant = TEMPS; T.t += ETAT == E_ENLIGNE ? dt : 0; titreScene(dt); return; }
+    Ambiance a = C.amb; ciel(a.cielHaut, a.ciel);
     V3 oeil = v3(0, 1.6f, 5.2f), cible = v3(0, 0.6f, 0);
     scene3D(m4regard(oeil, cible, v3(0, 1, 0)), m4persp(45 * PI / 180, (float)ECR_L / ECR_H, 0.1f, 120), oeil, &a);
     if (!B.arene.n) construireArene();
@@ -102,20 +81,7 @@ static void titreDessiner3D(void) {
 }
 static void titreDessiner2D(void) {
     if (ETAT == E_TITRE) {
-        float w = 520 * ECH, h = 150 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H * 0.16f;
-        rectR(x, y + 6 * ECH, w, h, 30 * ECH, C4(0x000000, .25f));
-        rectR(x, y, w, h, 30 * ECH, C4(0x8a5a2b, 1)); rectR(x + 5 * ECH, y + 5 * ECH, w - 10 * ECH, h - 10 * ECH, 26 * ECH, C4(0xf6e1b5, 1));
-        texteC("Animone", ECR_L / 2, y + 16 * ECH, 74 * ECH, C4(0xe8642c, 1));
-        texteC("en 3D  ·  prototype", ECR_L / 2, y + 100 * ECH, 26 * ECH, C4(0x5a3a1c, 1));
-        int n = T.aSauvegarde ? 3 : 2; float bw = 360 * ECH, bx = ECR_L / 2 - bw / 2, y0 = ECR_H * 0.52f;
-        for (int i = 0; i < n; i++) {
-            const char *lab = TITRE_CHOIX[titreChoix(i)];
-            float yy = y0 + i * 74 * ECH;
-            if (i == T.sel) rectR(bx - 4 * ECH, yy - 4 * ECH, bw + 8 * ECH, 70 * ECH, 22 * ECH, C4(0xe8642c, 1));
-            rectR(bx, yy, bw, 62 * ECH, 18 * ECH, C4(0xfffaf0, 1));
-            texteC(lab, ECR_L / 2, yy + 15 * ECH, 30 * ECH, C4(0x2b2236, 1));
-        }
-        if (!TACTILE) texteC("A ou Entrée : choisir", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
+        titreEcranDessiner();
         majTitreDessiner();          /* la fenêtre de mise à jour (maj.h) */
         return;
     }

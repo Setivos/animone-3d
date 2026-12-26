@@ -421,6 +421,15 @@ meteo-vent: vent #a6d8ee
 meteo-petales: fleur #ffb3d0 #ffd83f #7fb85e
 meteo-feuilles: feuille #f0903f
 meteo-lucioles: luciole #ffe27a #8fc46a
+jouer: lecture #7fcf72
+nouvelle: trefle #7fcf72 #4f9a55
+quitter: porte #d99a5c #ffd06b
+serveur: serveur #a9c4f0 #ffb35c #7fdc7a
+serveur-coupe: serveur #cfc3d6 #a898b8 #f0605e
+switch: console #8fd0f5 #5ab4e8 #ff7a72
+telephone: telephone #9a8ac8 #a6dcf5
+ordinateur: ordinateur #b8c6d4 #a6dcf5
+cadenas: cadenas #ffd06b #b8c6d4
 inconnu: sacpoudre #cfc3d6 #a898b8 - exclamation #ffffff #a898b8
 `;
 const table = t => Object.fromEntries(t.trim().split('\n').map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), icLire(l.slice(i + 1).trim())]; }));

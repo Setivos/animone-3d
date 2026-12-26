@@ -47,7 +47,7 @@ static int tacBoutons(BoutonT *b) {
     case PG_TENUES: TB("De dos", PB_Y, GRIS); if (s < nl) TB(tenueAMoi(s) ? "La mettre" : "Acheter", PB_A, tenueAMoi(s) ? MINT : SUN); break;
     case PG_QUALITE: if (s == NQUALITE - 1) TB("Retour aux options", PB_A, MINT); else { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } break;
     case PG_OPTIONS:
-        if (s < OPT_GUIDE || (s >= OPT_SAISON && s <= OPT_AMBIANCE)) { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } else TB(s == NOPT_LISTE - 1 ? "Retour au menu" : "Ouvrir", PB_A, MINT);
+        { int o = optDe(s); if (o < OPT_GUIDE || (o >= OPT_SAISON && o <= OPT_AMBIANCE)) { TB("<", PB_G, GRIS); TB(">", PB_D, MINT); } else TB(o == NOPT - 1 ? ETAT == E_TITRE ? "Retour au titre" : "Retour au menu" : "Ouvrir", PB_A, MINT); }
         break;
     case PG_APPARENCE: {
         if (s >= GR_HASARD) { TB(s == GR_HASARD ? "Au hasard" : "Terminé", PB_A, MINT); break; }

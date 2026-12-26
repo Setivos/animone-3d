@@ -17,7 +17,7 @@ function iqListe() {
   for (const t in J.types) L.push({cle: 'type-' + t, nom: 'Type ' + t, g: 'types', id: t, r: J.types[t]});
   IQ.l = L;
 }
-const IQ_MENUS = {equipe: 'Équipe', sac: 'Sac', pedia: 'Animopédia', carnet: 'Carnet', carte: 'Carte', monture: 'Monture', joueurs: 'Qui joue ?', sauver: 'Sauvegarder', options: 'Options', decorer: 'Décorer',
+const IQ_MENUS = {jouer: 'Jouer (écran titre)', nouvelle: 'Nouvelle partie', quitter: 'Quitter', serveur: 'Partie sur le serveur', 'serveur-coupe': 'Serveur injoignable', switch: 'Partie sur la Switch', telephone: 'Partie sur le téléphone', ordinateur: 'Partie sur l\'ordinateur', cadenas: 'Partie à code', equipe: 'Équipe', sac: 'Sac', pedia: 'Animopédia', carnet: 'Carnet', carte: 'Carte', monture: 'Monture', joueurs: 'Qui joue ?', sauver: 'Sauvegarder', options: 'Options', decorer: 'Décorer',
   album: 'Album photo', succes: 'Succès', attaque: 'Attaque (combat)', fuite: 'Fuite (combat)', piece: 'Pièces', quete: 'Quête', coeur: 'Cœur', badges: 'Badges', etabli: 'Établi', apparence: 'Mon apparence', aventures: 'Aventures',
   recettes: 'Recettes', nature: 'Carnet nature', cartes: 'Cartes', duo: 'Jouer à deux', plus: 'Plus', competences: 'Compétences', collections: 'Collections', tout: 'Sac : Tout', soins: 'Sac : Soins', bulles: 'Sac : Bulles', divers: 'Sac : Divers',
   jardin: 'Sac : Jardin', maison: 'Sac : Maison', tresors: 'Sac : Trésors', inconnu: 'Objet inconnu', soleil: 'Le jour', lune: 'La nuit', cuisine: 'Cuisine', couture: 'Couture'};
