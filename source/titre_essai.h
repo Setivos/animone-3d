@@ -23,8 +23,8 @@ static int titreEssai(void) {
     case 4: if (t < .3f) break; verifier(ETAT == E_TITRE && MN.page == PG_AUCUNE && TI.page == TP_MENU, "B revient à l'écran titre");
         teSauver("sauvegarde.json", "bourg-trefle", "braisou", 12, m - 90000); teSauver("sauvegarde-2.json", "bourg-trefle", "bulloutre", 31, m - 300); ecrireDonnee("sauvegarde-3.json", "{ abîmé"); 
         teSauver("enligne-abc.json", "bourg-trefle", "trefflin", 24, m - 40); ecrireDonnee("enligne.json", "{\"id\":\"abc\",\"jeton\":\"x\",\"nom\":\"Steve\",\"envoyees\":{}}"); titreEntrer(); IN.a = 1; TE_SUITE; break;
-    case 5: if (t < .8f) break; verifier(TI.page == TP_JOUER && TI.nloc == 3 && TI.loc[0].niv == 12 && TI.loc[1].badges == 1 && TI.loc[1].lieu[0] && TI.loc[2].illisible, "Jouer : les trois parties de cet appareil, une est abîmée");
-        verifier(TI.serveur == SV_ABSENT && TI.nenl == 1 && TI.enl[0].attente && TI.col == 0, "sans serveur, la copie de la partie en ligne, la plus récente, est choisie"); capture("1c-jouer"); teLigne(1, 2); TE_SUITE; break;
+    case 5: if (t < .8f) break; TE_CAP("1c-jouer"); verifier(TI.page == TP_JOUER && TI.nloc == 3 && TI.loc[0].niv == 12 && TI.loc[1].badges == 1 && TI.loc[1].lieu[0] && TI.loc[2].illisible, "Jouer : les trois parties de cet appareil, une est abîmée");
+        verifier(TI.serveur == SV_ABSENT && TI.nenl == 1 && TI.enl[0].attente && TI.col == 0, "sans serveur, la copie de la partie en ligne, la plus récente, est choisie"); teLigne(1, 2); TE_SUITE; break;
     case 6: if (t < .2f) break; verifier(ETAT == E_TITRE && TI.msgT > 0, "une partie abîmée ne s'ouvre pas"); teLigne(1, 1); TE_SUITE; break;
     case 7: if (t < .3f) break; verifier(ETAT == E_MONDE && P.n == 1 && P.equipe[0].niv == 31 && !strcmp(PARTIE_FICHIER, "sauvegarde-2.json") && !EN_LIGNE, "la partie 2 s'ouvre"); P.argent = 77; sauvegarder(); { char *s = lireDonnee("sauvegarde.json"); PartieC p; partieResume(s, &p); verifier(p.niv == 12, "les autres parties ne changent pas"); free(s); }
         M.nlignes = 0; titreEntrer(); teLigne(0, 0); titreJouer(); teLigne(0, 0); TE_SUITE; break;
