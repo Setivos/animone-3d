@@ -296,7 +296,8 @@ la même pour tous les joueurs en ligne. Étape 78 du scénario (capture `98-tem
 
 Comme Animone 2D : des **obstacles** bouchent des passages (ronces, rocher fissuré, feu, tas de feuilles, Animone grognon, glace…) ;
 un Animone du bon type de l'équipe les dégage (A devant l'obstacle). Les **rochers** se poussent en marchant dedans et gardent
-leur place ; posé sur une **dalle**, un rocher pose son drapeau. Une **source** soigne l'équipe. Un **message** s'affiche quand on
+leur place ; **A** devant un rocher le tient : reculer le tire, avancer le pousse, A ou B le lâche (`rocherTenirMaj`, étape 117, au doigt 133),
+donc un rocher coincé dans un angle en ressort toujours ; posé sur une **dalle**, un rocher pose son drapeau. Une **source** soigne l'équipe. Un **message** s'affiche quand on
 marche sur sa case (une fois, ou fait venir un habitant). Une **scène** enchaîne des étapes (dire, marcher, venir, bulle, attendre,
 actions, combat), toute seule ou sur une case : celle du laboratoire accueille le joueur. Les **lumières** s'allument le soir
 (toujours dans une grotte ou une maison). Étape 59 du scénario, captures `49` à `54`.

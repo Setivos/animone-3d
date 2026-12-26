@@ -41,7 +41,7 @@ static void histoireDessiner3D(void); static void histoireDessiner2D(void); stat
 static void rochersCharger(void); static void scenesCarte(void);
 static void enligneMaj(float dt); static void enligneDessiner3D(void); static void enligneDessiner2D(void);   /* en_ligne.h */
 static int enligneInteraction(float dt); static int enligneParler(void); static void enligneInteractionDessiner(void);
-static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt);
+static int pecheEssayer(void); static int pecheMaj(float dt); static int pecheActive(void); static void pecheDessiner3D(void); static void pecheDessiner2D(void);   /* peche.h */ static void rocherPousser(float dx, float dz, float dt); static int rocherTenu(void); static void rocherLacher(void); static int rocherTenirMaj(float vx, float vz, float l, float dt);
 /* transports.h : à dos d'Animone, la barque, le petit train */
 static int transportsMaj(float dt); static int transportsInteragir(void); static void transportsPose(int neuve); static int transportsOccupe(void); static int transportsSansSuiveur(void); static int domaineCamera(V3 *o, V3 *t);   /* domaine.h */
 static int transportsCamera(V3 *oeil, V3 *cible);
@@ -319,13 +319,16 @@ static void mondeMaj(float dt) {
     /* les menus (menus.h) */
     if (MN.page) { menusMaj(dt); return; }
     if (IN.menu || (TACTILE && touche(ECR_L - 180 * ECH, 0, 180 * ECH, 100 * ECH))) { menuOuvrir(); return; }
-    if (IN.a || (TACTILE && touche(GAUCHER ? 0 : ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH))) { if (transportsInteragir()) return; if (enligneParler()) return; if (q3Fouiller()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
-    if (IN.y && !barqueDans() && (M.monture || montureDispo() >= 0)) montureBascule();
+    int actionA = IN.a || (TACTILE && touche(GAUCHER ? 0 : ECR_L - 230 * ECH, ECR_H - 230 * ECH, 230 * ECH, 230 * ECH));
+    if (rocherTenu()) { if (actionA || IN.b) rocherLacher(); }      /* on tient un rocher : A ou B le lâche (histoire.h) */
+    else if (actionA) { if (transportsInteragir()) return; if (enligneParler()) return; if (q3Fouiller()) return; if (parler() || M.nlignes || MN.page || pecheActive()) return; if (vieInteragir()) return; if (pecheEssayer()) return; }
+    if (IN.y && !rocherTenu() && !barqueDans() && (M.monture || montureDispo() >= 0)) montureBascule();
     /* marcher, dans le sens de la caméra */
     float rx = cosf(M.camAngle), rz = -sinf(M.camAngle), fx = -sinf(M.camAngle), fz = -cosf(M.camAngle);
     float vx = rx * IN.mx - fx * IN.my, vz = rz * IN.mx - fz * IN.my, l = sqrtf(vx * vx + vz * vz);
     if (!M.monture || l <= .05f) montureAllure(dt, 0);      /* l'élan du galop revient */
-    if (barqueMaj(vx, vz, l, dt)) {}         /* on rame (transports.h) */
+    if (rocherTenirMaj(vx, vz, l, dt)) {}    /* les mains sur un rocher : le tirer, le pousser (histoire.h) */
+    else if (barqueMaj(vx, vz, l, dt)) {}    /* on rame (transports.h) */
     else if (glisser(vx, vz, l, dt)) M.course = 0;
     else if (l > 0.05f) {
         M.course = IN.courir; gesteMarche();      /* marcher arrête le geste (emotes.h) */

@@ -380,7 +380,7 @@ static void poseVers(PoseP *a, const PoseP *b, float k) {
         a->avbras[s] = lerpf(a->avbras[s], b->avbras[s], k); a->avY[s] = lerpf(a->avY[s], b->avY[s], k); a->genou[s] = lerpf(a->genou[s], b->genou[s], k); a->pied[s] = lerpf(a->pied[s], b->pied[s], k); }
 }
 static void persoPose(const PersoM *m, float t, float *os) {
-    float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), pousse = m->geste == GST_POUSSE || m->geste >= GST_PARAPLUIE, W = m->gw * (1 - A * (1 - pousse)) * (1 - S);
+    float f = m->phase, A = m->pas, K = m->course, S = m->assis, R = 1 - fmaxf(A, S), sf = sinf(f), cf = cosf(f), pousse = m->geste == GST_POUSSE || m->geste == GST_TIRE || m->geste >= GST_PARAPLUIE, W = m->gw * (1 - A * (1 - pousse)) * (1 - S);
     float L1 = -AP_GENOU * PM_JAMBE, L2 = (AP_GENOU - AP_CHEVILLE) * PM_JAMBE, haut = 0;
     PoseP p; memset(&p, 0, sizeof p);
     float penche = A * (.03f + .17f * K) + sinf(t * 1.9f) * .012f * R, souffle = 1 + .012f * sinf(t * 1.9f);

@@ -21,6 +21,7 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # les boutons de la 3D ne sont pas tous ceux d'Animone 2D (Y monte à dos d'Animone, le stick droit tourne la caméra…)
 BOUTONS_3D = """- Bouger : le stick gauche ou la croix (au doigt : glisse sur l'écran) ; à fond, ou B maintenu, tu cours.
 - A : parler, ramasser, valider. B : revenir en arrière.
+- A devant un rocher : le tenir. Recule pour le tirer, avance pour le pousser, A pour le lâcher.
 - X ou + : le menu. Dans les menus, le stick et la croix choisissent, L et R changent d'onglet.
 - Y : monter à dos d'un Animone, ou descendre.
 - ZL : la roue des gestes, puis Y pour le mode photo.

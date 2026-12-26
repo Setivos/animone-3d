@@ -60,7 +60,7 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
   (`RM_*`, `rencOk` dans monde.h, comme Animone 2D). Tests : `heureForcee`, `meteoForcee` (étape 58), `ANIMONE_HEURE`.
 - Heure et météo à l'écran (steve, 2026-12-24) : `heureMeteoDessiner` (monde.h), en haut à gauche, seulement `enPromenade()` et pas en décorant (`heureMeteoVisible`). Une nouvelle météo s'ajoute dans la table de
   `meteoNom`, avec son icône `meteo-<nom>` dans `MENUS` de `tools/icones_objets.js`. Dehors, rien d'autre au-dessus de y = 144 à gauche (« En ligne » est à 64, la quête suivie et les tutoriels commencent là). Étape 114.
-- Objets des cartes (lot 2) : `HB_OBSTACLE` (table `OBST` de carte.h = celle d'Animone 2D), `HB_SOURCE`, `HB_ROCHER` (`rocherPousser`,
+- Objets des cartes (lot 2) : `HB_OBSTACLE` (table `OBST` de carte.h = celle d'Animone 2D), `HB_SOURCE`, `HB_ROCHER` (`rocherPousser` ; A le tient, reculer le tire : `ROC`, `rocherTenirMaj`, toujours l'inverse exact de pousser, étape 117 ;
   drapeau « rocher:<carte>:<id>:x:y », `plaquesMaj` : une dalle ne réagit qu'à un rocher), `HB_MESSAGE`, `HB_SCENE` (`SC`, `sceneEtape`),
   `HB_LUMIERE`, tous dans histoire.h ; écrits par `convertir_cartes.py`. Obstacles et rochers bloquent leur case (`C.bloque`).
 - Temps et météo (steve, 2026-12-20) : onglet « Temps et météo » de `/admin` (`temps_admin` / `temps_vue` de serveur3d.py, `donnees/temps.json`) :
