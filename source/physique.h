@@ -32,6 +32,12 @@ static int physForme(const ColForme *f, float *x, float *z, float r) {
     }
     *x = f->cx + a * f->ux + b * vx; *z = f->cz + a * f->uz + b * vz; return 1;
 }
+/* on est dans l'ouverture d'une porte : la rangée de cases de la façade ne repousse plus (portePoser, carte.h) */
+static int portePasse(float x, float z, int cx, int cz) {
+    for (int i = 0; i < C.npass; i++) { const Passage *p = &C.pass[i];
+        if (p->porteL > 0 && cz == p->y - 1 && abs(cx - p->x) <= 1 && fabsf(x - p->porteX) < p->porteL && z > p->y - .7f && z < p->y + .5f) return 1; }
+    return 0;
+}
 /* pousse le cercle (x, z, r) hors des cases-murs autour et des habitants ; renvoie 1 s'il a touché quelque chose */
 static int physRepousser(float *x, float *z, float r, float h) {
     int touche = 0;
@@ -39,7 +45,7 @@ static int physRepousser(float *x, float *z, float r, float h) {
         int bouge = 0;
         for (int cz = (int)floorf(*z - r) - 1; cz <= (int)floorf(*z + r) + 1; cz++)
             for (int cx = (int)floorf(*x - r) - 1; cx <= (int)floorf(*x + r) + 1; cx++) {
-                if (!caseMur(cx, cz, h)) continue;
+                if (!caseMur(cx, cz, h) || portePasse(*x, *z, cx, cz)) continue;
                 /* le point de la case le plus proche du centre */
                 float px = clampf(*x, (float)cx, cx + 1.f), pz = clampf(*z, (float)cz, cz + 1.f);
                 float dx = *x - px, dz = *z - pz, d2 = dx * dx + dz * dz;

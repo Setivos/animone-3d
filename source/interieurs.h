@@ -75,7 +75,9 @@ static void murPoser(Constr *c, int k, float i, const char *modele) {
     const float ax[4] = {0, PI, PI / 2, -PI / 2}; V3 p = k == 0 ? v3(i, 0, 0) : k == 1 ? v3(i, 0, (float)C.H) : k == 2 ? v3(0, 0, i) : v3((float)C.L, 0, i);
     M4 garde = MB; MB = m4mul(m4trans(p), m4rotY(ax[k])); ANIM_MODE = 1; ANIM_MUR = (short)k; meubleFormes(c, m); ANIM_MODE = 0; ANIM_MUR = -1; MB = garde;
 }
+static float MUR_PAN;                                      /* la demi-largeur du plus petit pan de mur (étape 97 : aucun pan vide, comme celui du dessus des portes) */
 static void construireMurs(void) {
+    MUR_PAN = 99;
     cJSON *t = intTenture(); const char *haut = jstr(t, "haut", ""), *bas = jstr(t, "bas", ""), *porteM = jstr(t, "porte", ""), *fen = jstr(t, "fenetre", ""); char nuit[48];
     if (estNuit()) { snprintf(nuit, sizeof nuit, "%s-nuit", fen); if (fen[0] && meubleJSON(nuit)) fen = nuit; }
     V3 cHaut = intCoul(t, "hautCouleur", C.maison && MUR_NOM[0] ? C.mur : vlerp(C.mur, couleurHex("#fff0d8"), .4f)), cBas = intCoul(t, "basCouleur", C.murMotif ? C.mur2 : vmul(C.mur, .9f)), baguette = intCoul(t, "baguette", vmul(cBas, .85f)), plinthe = vmul(baguette, .82f);
@@ -84,7 +86,7 @@ static void construireMurs(void) {
     cJSON *deco = cJSON_GetObjectItem(t, "decors"); int nd = cJSON_GetArraySize(deco);
     for (int k = 0; k < 4; k++) {
         Constr c = {0}; int n = k < 2 ? C.L : C.H, depuis = 2; float e = k == 0 || k == 2 ? -.1f : (k == 1 ? C.H : C.L) + .1f;
-        #define PAN(a0, a1, y0, y1, col, tex, rep, ep) do { float l_ = ((a1) - (a0)) / 2, m_ = ((a1) + (a0)) / 2; CTEX = (tex)[0] ? (float)texTuile(tex) : -1; CREP = rep; \
+        #define PAN(a0, a1, y0, y1, col, tex, rep, ep) do { float l_ = ((a1) - (a0)) / 2.f, m_ = ((a1) + (a0)) / 2.f; MUR_PAN = fminf(MUR_PAN, l_); CTEX = (tex)[0] ? (float)texTuile(tex) : -1; CREP = rep; \
             cBoite(&c, k < 2 ? transfo(v3(m_, ((y0) + (y1)) / 2, e), v3(0, 0, 0), v3(l_, ((y1) - (y0)) / 2, .1f + (ep))) : transfo(v3(e, ((y0) + (y1)) / 2, m_), v3(0, 90, 0), v3(l_, ((y1) - (y0)) / 2, .1f + (ep))), col, 0); texFin(); } while (0)
         float a0 = -.2f, a1 = n + .2f; PAN(a0, a1, 2.1f, 2.24f, baguette, "", 1, .025f);
         for (int i = 0; i <= n; i++) {            /* de longs pans de mur, coupés par les portes */
