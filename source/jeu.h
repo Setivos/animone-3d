@@ -312,6 +312,7 @@ static int monDeJSON(cJSON *o, Mon *out, int etatT) {
    sauvegarde-3.json : partiesLocales de titre.h), ou enligne-<id>.json, la copie d'une partie en ligne (elle est aussi envoyée au NAS ;
    sans lui, on continue sur la copie). « sauvee » = quand elle a été enregistrée. */
 static char PARTIE_FICHIER[64] = "sauvegarde.json";
+static char PARTIE_NOM[17];      /* le nom donné à la partie de cet appareil (« nomPartie » ; vide : « Partie 1 »…) */
 static double partieDate(const char *t) { const char *p = t ? strstr(t, "\"sauvee\":") : NULL; return p ? strtod(p + 9, NULL) : 0; }
 static int EN_LIGNE;                          /* la partie est celle du NAS (en_ligne.h) */
 static void enligneSauver(const char *texte);  /* en_ligne.h */
@@ -331,6 +332,7 @@ static char *sauvegardeTexte(void) {
     cJSON *j = cJSON_CreateObject();
     cJSON_AddNumberToObject(j, "version", 1);
     cJSON_AddNumberToObject(j, "sauvee", (double)time(NULL));
+    if (PARTIE_NOM[0] && !EN_LIGNE) cJSON_AddStringToObject(j, "nomPartie", PARTIE_NOM);
     cJSON_AddStringToObject(j, "carte", P.carte);
     cJSON_AddNumberToObject(j, "x", P.x); cJSON_AddNumberToObject(j, "z", P.z); cJSON_AddNumberToObject(j, "angle", P.angle);
     cJSON_AddNumberToObject(j, "bulles", P.bulles);
@@ -360,7 +362,7 @@ static int sauvegarder(void) {
 }
 static int chargerTexte(const char *t) {
     cJSON *j = t ? cJSON_Parse(t) : NULL; if (!j) return 0;
-    memset(&P, 0, sizeof P);
+    memset(&P, 0, sizeof P); snprintf(PARTIE_NOM, sizeof PARTIE_NOM, "%s", jstr(j, "nomPartie", ""));
     snprintf(P.carte, sizeof P.carte, "%s", jstr(j, "carte", "bourg-trefle"));
     P.x = (float)jnum(j, "x", 10); P.z = (float)jnum(j, "z", 10); P.angle = (float)jnum(j, "angle", 0);
     P.bulles = (int)jnum(j, "bulles", 5); P.combats = (int)jnum(j, "combats", 0); P.victoires = (int)jnum(j, "victoires", 0);

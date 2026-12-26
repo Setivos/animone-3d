@@ -429,7 +429,8 @@
   "switch": {"forme": "console", "c1": "#8fd0f5", "c2": "#5ab4e8", "c3": "#ff7a72"},
   "telephone": {"forme": "telephone", "c1": "#9a8ac8", "c2": "#a6dcf5"},
   "ordinateur": {"forme": "ordinateur", "c1": "#b8c6d4", "c2": "#a6dcf5"},
-  "cadenas": {"forme": "cadenas", "c1": "#ffd06b", "c2": "#b8c6d4"}
+  "cadenas": {"forme": "cadenas", "c1": "#ffd06b", "c2": "#b8c6d4"},
+  "nom": {"forme": "plume", "c1": "#8fc7e8", "c2": "#ffd06b"}
  },
  "types": {
   "capture": {"forme": "bulle", "c1": "#ffb3c8", "c2": "#ffffff"},

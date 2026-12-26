@@ -3,12 +3,13 @@
    - Jouer : deux colonnes, les parties du serveur (icône du serveur) et celles de cet appareil (icône de la Switch, du téléphone ou de l'ordinateur) ;
      la liste du serveur arrive dans un fil : l'écran ne se fige pas quand il ne répond pas. Sans serveur, on continue la partie en ligne de cette
      console sur sa copie (eluSansNas, en_ligne.h) ; quand il revient, TP_CONFLIT demande quelle version garder.
+   - TP_PARTIE (Y ou le bouton « … » d'une partie de cet appareil) : jouer, changer son nom, l'envoyer sur le serveur (eluEnvoyer).
    - Nouvelle partie : en ligne ou ici ; NLOCAL parties par appareil (sauvegarde.json, sauvegarde-2.json, sauvegarde-3.json), sinon TP_PLACE en remplace une.
    - Réglages : les options du jeu sans celles d'une partie (REGLAGES, menus.h).
    Inclus par ecrans.h ; l'état E_TITRE, TI.page dit quel écran. */
 #pragma once
 
-enum { TP_MENU, TP_JOUER, TP_NOUVELLE, TP_PLACE, TP_CONFLIT };
+enum { TP_MENU, TP_JOUER, TP_NOUVELLE, TP_PLACE, TP_CONFLIT, TP_PARTIE };
 enum { TB_JOUER, TB_NOUVELLE, TB_REGLAGES, TB_QUITTER, TB_N };
 enum { SV_CHERCHE, SV_OK, SV_ABSENT };                /* le serveur : on lui demande, il a répondu, il ne répond pas */
 #define NLOCAL 3
@@ -52,6 +53,7 @@ static int partieResume(const char *t, PartieC *p) {
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "equipe")) { int e = espIdx(jstr(o, "animone", "")); if (e >= 0 && p->nesp < 3) { if (!p->nesp) p->niv = (int)jnum(o, "niveau", 0); p->esp[p->nesp++] = e; } }
     cJSON_ArrayForEach(o, cJSON_GetObjectItem(j, "drapeaux")) if (cJSON_IsString(o) && !strncmp(o->valuestring, "badge-", 6)) p->badges++;
     if (j) lieuNom(jstr(j, "carte", ""), p->lieu, sizeof p->lieu);
+    if (jstr(j, "nomPartie", "")[0]) snprintf(p->nom, sizeof p->nom, "%s", jstr(j, "nomPartie", ""));
     p->quand = jnum(j, "sauvee", 0); p->commencee = p->nesp > 0; cJSON_Delete(j); return p->commencee;
 }
 static void locauxLire(void) {
@@ -113,9 +115,19 @@ static void serveurAttendre(void) { while (TI.fil && !SDL_AtomicGet(&TI.fini)) S
 static void titrePage(int p) { TI.page = p; TI.t = TI.msgT = 0; TI.confirme = 0; ETAT = E_TITRE; }
 static void titreMsg(const char *m) { snprintf(TI.msg, sizeof TI.msg, "%s", m); TI.msgT = 3; }
 static void titreJouer(void) { locauxLire(); TI.choisi = 0; enligneLister(TI.serveur == SV_OK ? TI.liste : NULL); serveurDemander(); jouerChoisir(); titrePage(TP_JOUER); }
-static void titreRetour(void) { if (ELU.creer) titrePage(TP_NOUVELLE); else titrePage(TP_JOUER); }      /* B dans le nom ou le code */
+static void titreRetour(void) { if (ELU.but == ELB_NOM || ELU.but == ELB_ENVOI) titrePage(TP_PARTIE); else if (ELU.creer || ELU.but == ELB_ICI) titrePage(TP_NOUVELLE); else titrePage(TP_JOUER); }      /* B dans le nom ou le code */
 static void titreConflit(void) { memset(TI.conf, 0, sizeof TI.conf); partieResume(CONF.nas, &TI.conf[0]); partieResume(CONF.ici, &TI.conf[1]); TI.place = TI.conf[1].quand > TI.conf[0].quand; titrePage(TP_CONFLIT); }
-static void localNouvelle(int k) { localFichier(PARTIE_FICHIER, sizeof PARTIE_FICHIER, k); nouvellePartie(); }
+static void localNommer(int but, int k, const char *nom) { eluNomOuvrir(); ELU.but = but; ELU.creer = but == ELB_ENVOI; ELU.fichier = k; snprintf(ELU.nom, 13, "%s", nom); if (nom[0]) { ELU.kr = 3; ELU.kc = 6; } }      /* (un nom déjà là : le curseur sur OK) */
+static void localNouvelle(int k) { localNommer(ELB_ICI, k, ""); }
+/* OK sur le clavier du nom d'une partie de cet appareil */
+static void titreNomFini(void) {
+    char f[40]; localFichier(f, sizeof f, ELU.fichier);
+    if (ELU.but == ELB_ICI) { snprintf(PARTIE_FICHIER, sizeof PARTIE_FICHIER, "%s", f); snprintf(PARTIE_NOM, sizeof PARTIE_NOM, "%s", ELU.nom); nouvellePartie(); return; }
+    char *t = lireDonnee(f); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
+    if (j) { cJSON_DeleteItemFromObject(j, "nomPartie"); if (ELU.nom[0]) cJSON_AddStringToObject(j, "nomPartie", ELU.nom); t = cJSON_PrintUnformatted(j); if (t) ecrireDonnee(f, t); free(t); cJSON_Delete(j); }
+    locauxLire(); titrePage(TP_PARTIE);
+}
+static const char *localNom(int i) { char d[16]; snprintf(d, sizeof d, "Partie %d", TI.loc[i].fichier + 1); return strcmp(d, TI.loc[i].nom) ? TI.loc[i].nom : ""; }      /* vide : pas encore nommée */
 static void nouvelleIci(void) { locauxLire(); int k = localLibre(); if (k >= 0) localNouvelle(k); else { TI.place = 0; titrePage(TP_PLACE); } }
 static void nouvelleEnLigne(void) { if (TI.serveur == SV_ABSENT) { titreMsg("Le serveur ne répond pas : commence sur cet appareil, ou réessaie."); serveurDemander(); } else eluNomOuvrir(); }
 static void localContinuer(int i) {
@@ -133,11 +145,15 @@ static void grandeRect(int c, float *x, float *y, float *w, float *h) { *w = 440
 static void placeRect(int i, float *x, float *y, float *w, float *h) { *w = 700; *h = 98; *x = (W - 700) / 2.f; *y = 220 + i * 116; }
 static void ouiRect(int i, float *x, float *y, float *w, float *h) { *w = 280; *h = 66; *x = W / 2.f + (i ? 14 : -294); *y = 416; }
 static void retourTitre(float *x, float *y, float *w, float *h) { *x = 40; *y = 18; *w = 170; *h = 56; }
+static void actionRect(int i, float *x, float *y, float *w, float *h) { *w = 560; *h = 76; *x = (W - 560) / 2.f; *y = 292 + i * 92; }
+/* au doigt : le bouton « … » d'une partie de cet appareil, au bout de sa carte */
+static void plusRect(int k, float *x, float *y, float *w, float *h) { float cw; carteRect(1, k, x, y, &cw, h); *x += cw - 74; *y += 14; *w = 60; *h = 68; }
 #define TI_TAP(f, i) (f(i, &x, &y, &w, &h), tapIn(x, y, w, h))
 /* les lignes d'une colonne : les parties, puis « Nouvelle partie » (ou « Réessayer » sans serveur) */
 static int colLignes(int c) { return c ? TI.nloc + (TI.nloc < NLOCAL) : TI.nenl + (TI.serveur != SV_CHERCHE || !TI.nenl); }
 
 /* ---------------------------------------------------------------- les commandes */
+static void partieOuvrir(int i) { if (TI.loc[i].illisible) { titreMsg("Cette partie ne s'ouvre pas : son fichier est abîmé."); return; } TI.ligne[1] = i; TI.place = 0; titrePage(TP_PARTIE); }
 static void jouerAgir(int c, int i) {
     if (c) { if (i < TI.nloc) localContinuer(i); else nouvelleIci(); return; }
     if (i >= TI.nenl) { if (TI.serveur == SV_OK) eluNomOuvrir(); else if (TI.serveur == SV_ABSENT) { TI.serveur = SV_CHERCHE; serveurDemander(); } return; }
@@ -155,6 +171,8 @@ static void jouerMaj(void) {
     int c = TI.col, n = colLignes(c); if (n < 1) n = 1;
     if (IN.haut) TI.ligne[c] = (TI.ligne[c] + n - 1) % n;
     if (IN.bas) TI.ligne[c] = (TI.ligne[c] + 1) % n;
+    if (IN.y && c && TI.ligne[1] < TI.nloc) { partieOuvrir(TI.ligne[1]); return; }
+    if (TACTILE) for (int k = 0; k < TI_VUES && TI.haut[1] + k < TI.nloc; k++) if (TI_TAP(plusRect, k)) { partieOuvrir(TI.haut[1] + k); return; }
     if (IN.y) { TI.serveur = SV_CHERCHE; serveurDemander(); locauxLire(); }
     { int d = TACTILE ? glisseLignes(111 * K2) : 0; if (d) { int q = DIN.hx > W / 2.f, m = colLignes(q) - TI_VUES; if (m < 0) m = 0; TI.haut[q] = (int)clampf((float)(TI.haut[q] - d), 0, (float)m); TI.ligne[q] = (int)clampf((float)TI.ligne[q], (float)TI.haut[q], (float)(TI.haut[q] + TI_VUES - 1)); } }
     for (int q = 0; q < 2; q++) { if (TI.ligne[q] < TI.haut[q]) TI.haut[q] = TI.ligne[q]; if (TI.ligne[q] >= TI.haut[q] + TI_VUES) TI.haut[q] = TI.ligne[q] - TI_VUES + 1;
@@ -201,6 +219,17 @@ static void titreEcranMaj(float dt) {
         for (int i = 0; i < TI.nloc; i++) if (TI_TAP(placeRect, i)) { TI.place = i; IN.a = 1; }
         if (IN.a) { TI.confirme = 1; TI.oui = 0; }
         return;
+    case TP_PARTIE:
+        if (retour) { titrePage(TP_JOUER); return; }
+        if (IN.haut) TI.place = (TI.place + 2) % 3;
+        if (IN.bas) TI.place = (TI.place + 1) % 3;
+        for (int i = 0; i < 3; i++) if (TI_TAP(actionRect, i)) { TI.place = i; IN.a = 1; }
+        if (!IN.a) return;
+        if (TI.place == 0) localContinuer(TI.ligne[1]);
+        else if (TI.place == 1) localNommer(ELB_NOM, TI.loc[TI.ligne[1]].fichier, localNom(TI.ligne[1]));
+        else if (TI.serveur == SV_ABSENT) { titreMsg("Le serveur ne répond pas : réessaie dans un moment."); serveurDemander(); }
+        else localNommer(ELB_ENVOI, TI.loc[TI.ligne[1]].fichier, localNom(TI.ligne[1]));
+        return;
     case TP_CONFLIT:
         if (retour) { confVider(); titreJouer(); return; }
         if (IN.gauche || IN.droite || IN.haut || IN.bas) TI.place = !TI.place;
@@ -226,9 +255,9 @@ static void bouton2(const char *ico, const char *nom, float x, float y, float w,
     uiNom(ico, x + h * .62f, cy, h * (f ? .84f : .76f)); texteRelief(nom, x + h * 1.2f, cy, t, 0);
 }
 /* une partie, sur une carte */
-static void partieDessiner(const PartieC *p, const char *ico, float x, float y, float w, float h, int f) {
+static void partieDessiner(const PartieC *p, const char *ico, float x, float y, float w, float h, int f, float place) {      /* place : ce qu'on laisse libre au bout */
     char b[120], q[40]; carteListe(x, y, w, h, 20, f, f ? CLAIR : CREAM); uiNom(ico, x + 54, y + h / 2, 70);
-    float xt = x + 102, xd = x + w - 18; 
+    float xt = x + 102, xd = x + w - 18 - place; 
     if (p->nesp) { snprintf(b, sizeof b, "niv. %d", p->niv); for (int i = p->nesp - 1; i >= 0; i--) drawEsp(p->esp[i], xd - 40 - i * 52, y + h - (i ? 14 : 8), i ? 58 : 78, 0, 1, HEX(0xffffff)); xd -= 84 + (p->nesp - 1) * 50; }
     if (p->cadenas) { uiNom("cadenas", xd - 14, y + 30, 32); }
     textAjuste(p->nom, xt, y + 27, 26, xd - xt - (p->cadenas ? 36 : 0), INK, 0);
@@ -251,7 +280,7 @@ static void jouerDessiner(void) {
         int n = colLignes(c), nb = c ? TI.nloc : TI.nenl;
         for (int i = 0; i < TI_VUES && TI.haut[c] + i < n; i++) {
             int l = TI.haut[c] + i, f = c == TI.col && l == TI.ligne[c] && !(touchMode && !TI.choisi); float cx, cy, cw, ch; carteRect(c, i, &cx, &cy, &cw, &ch); cy += (1 - e) * 60;
-            if (l < nb) { partieDessiner(c ? &TI.loc[l] : &TI.enl[l], ico, cx, cy, cw, ch, f); continue; }
+            if (l < nb) { int plus = c && touchMode; partieDessiner(c ? &TI.loc[l] : &TI.enl[l], ico, cx, cy, cw, ch, f, plus ? 66 : 0); if (plus) { float bx, by, bw, bh; plusRect(i, &bx, &by, &bw, &bh); button("…", bx, by + (1 - e) * 60, bw, bh, 0, SUN); } continue; }
             if (!c && TI.serveur == SV_CHERCHE) { text("Un instant…", cx + cw / 2, cy + ch / 2, 22, DOUX, 1, 0, INK); continue; }
             if (f) fillRRect(cx - 6, cy - 6, cw + 12, ch + 12, 26, WITHA(FOCUS, .3f + .15f * sinf(gTime * 6)));
             fillRRect(cx, cy, cw, ch, 20, WITHA(f ? HEX(0xffffff) : DOUX, f ? .9f : .10f)); couture(cx + 7, cy + 7, cw - 14, ch - 14, 14, WITHA(DOUX, .5f));
@@ -260,7 +289,7 @@ static void jouerDessiner(void) {
         if (TI.haut[c] > 0) tri(x + w / 2 - 12, y + 101, DOUX, x + w / 2 + 12, y + 101, DOUX, x + w / 2, y + 93, DOUX);
         if (TI.haut[c] + TI_VUES < n) tri(x + w / 2 - 12, y + h - 18, DOUX, x + w / 2 + 12, y + h - 18, DOUX, x + w / 2, y + h - 8, DOUX);
     }
-    if (TI.serveur == SV_ABSENT && TI.col == 0 && TI.ligne[0] < TI.nenl) aide("A : continuer sans serveur, sur la copie gardée ici    Y : réessayer    B : retour"); else aide("A : choisir    Gauche / droite : en ligne ou ici    Y : actualiser    B : retour");
+    if (TI.serveur == SV_ABSENT && TI.col == 0 && TI.ligne[0] < TI.nenl) aide("A : continuer sans serveur, sur la copie gardée ici    Y : réessayer    B : retour"); else if (TI.col == 1 && TI.ligne[1] < TI.nloc) aide("A : jouer    Y : nom, envoyer sur le serveur    Gauche / droite : en ligne ou ici    B : retour"); else aide("A : choisir    Gauche / droite : en ligne ou ici    Y : actualiser    B : retour");
 }
 static void nouvelleDessiner(void) {
     float x, y, w, h; enTete("Nouvelle partie", 46); text("Où veux-tu la garder ?", W / 2.f, 104, 25, INK, 1, 0, INK);
@@ -279,13 +308,20 @@ static void nouvelleDessiner(void) {
 static void placeDessiner(void) {
     float x, y, w, h; enTete("Quelle partie remplacer ?", 46); panel((W - 780) / 2.f, 110, 780, 484, 30);
     char b[120]; snprintf(b, sizeof b, "Il y a déjà %d parties sur %s : la nouvelle prend la place d'une ancienne.", NLOCAL, appareil(2)); textAjuste(b, W / 2.f, 164, 21, 700, DOUX2, 1);
-    for (int i = 0; i < TI.nloc; i++) { placeRect(i, &x, &y, &w, &h); partieDessiner(&TI.loc[i], appareil(0), x, y, w, h, i == TI.place && !TI.confirme && !touchMode); }
+    for (int i = 0; i < TI.nloc; i++) { placeRect(i, &x, &y, &w, &h); partieDessiner(&TI.loc[i], appareil(0), x, y, w, h, i == TI.place && !TI.confirme && !touchMode, 0); }
     aide("A : choisir    B : retour");
     if (!TI.confirme) return;
     fillRect(-X2 / K2, -Y2 / K2, ECR_L / K2, ECR_H / K2, RGBA(70, 36, 18, .4f)); panel(W / 2.f - 350, 200, 700, 310, 28);
     snprintf(b, sizeof b, "Remplacer « %s » ?", TI.loc[TI.place].nom); text(b, W / 2.f, 256, 32, INK, 1, 0, INK);
     text("Elle sera effacée dès que tu auras choisi ton", W / 2.f, 314, 22, DOUX2, 1, 0, INK); text("premier Animone. On ne pourra pas la retrouver.", W / 2.f, 344, 22, DOUX2, 1, 0, INK);
     for (int i = 0; i < 2; i++) { ouiRect(i, &x, &y, &w, &h); button(i ? "Remplacer" : "Garder", x, y, w, h, TI.oui == i && !touchMode, i ? PINK : MINT); }
+}
+static void actionsDessiner(void) {
+    static const char *N[3] = {"Jouer", "Changer son nom", "Envoyer sur le serveur"}, *I[3] = {"jouer", "nom", "serveur"}; Col k[3] = {MINT, SUN, SKY}; float x, y, w, h; const PartieC *p = &TI.loc[TI.ligne[1]];
+    enTete(p->nom, 46); panel((W - 780) / 2.f, 110, 780, 552, 30); partieDessiner(p, appareil(0), (W - 700) / 2.f, 146, 700, 98, 0, 0);
+    for (int i = 0; i < 3; i++) { actionRect(i, &x, &y, &w, &h); int non = i == 2 && TI.serveur == SV_ABSENT; bouton2(non ? "serveur-coupe" : I[i], N[i], x, y, w, h, i == TI.place && !touchMode, non ? GRIS : k[i]); }
+    text(TI.serveur == SV_ABSENT ? "Le serveur ne répond pas pour l'instant." : "Tu la continues en ligne, avec un nom et un code.", W / 2.f, 586, 20, DOUX2, 1, 0, INK); text("Celle d'ici reste sur l'appareil, comme elle est.", W / 2.f, 614, 20, DOUX2, 1, 0, INK);
+    aide("A : choisir    B : retour");
 }
 static void conflitDessiner(void) {
     float x, y, w, h; char b[120], q[40]; enTete("Quelle version garder ?", 46); snprintf(b, sizeof b, "Tu as joué « %s » sans serveur : il y a maintenant deux versions.", EL.nom); textAjuste(b, W / 2.f, 104, 22, W - 200, INK, 1);
@@ -316,13 +352,13 @@ static void titreEcranDessiner(void) {
     e2Toile();
     if (MN.page) { menusDessiner(); return; }
     if (TI.page != TP_MENU) titreVoile(.62f);
-    switch (TI.page) { case TP_MENU: menuTitreDessiner(); break; case TP_JOUER: jouerDessiner(); break; case TP_NOUVELLE: nouvelleDessiner(); break; case TP_PLACE: placeDessiner(); break; case TP_CONFLIT: conflitDessiner(); break; }
+    switch (TI.page) { case TP_MENU: menuTitreDessiner(); break; case TP_JOUER: jouerDessiner(); break; case TP_NOUVELLE: nouvelleDessiner(); break; case TP_PLACE: placeDessiner(); break; case TP_CONFLIT: conflitDessiner(); break; case TP_PARTIE: actionsDessiner(); break; }
     if (touchMode && TI.page != TP_MENU && !TI.confirme) button("Retour", 40, 18, 170, 56, 0, GRIS);
     if (TI.msgT > 0) { float a = clampf(TI.msgT, 0, 1), w = textW(TI.msg, 21) + 56; fillRRect((W - w) / 2, DH - 104, w, 48, 24, RGBA(138, 44, 44, .95f * a)); text(TI.msg, W / 2.f, DH - 80, 21, RGBA(255, 255, 255, a), 1, 0, INK); }
 }
 /* les écrans du nom et du code (en_ligne.h) */
 static void eluCadre(const char *titre, const char *sous) {
-    e2Toile(); titreVoile(.62f); panel(W / 2.f - 480, 92, 960, 584, 30); enTete(titre, 46); uiNom("serveur", W / 2.f - 420, 142, 72); textAjuste(sous, W / 2.f + 20, 146, 20, 740, DOUX2, 1);
+    e2Toile(); titreVoile(.62f); panel(W / 2.f - 480, 92, 960, 584, 30); enTete(titre, 46); uiNom(ELU.but == ELB_ICI || ELU.but == ELB_NOM ? appareil(0) : "serveur", W / 2.f - 420, 142, 72); textAjuste(sous, W / 2.f + 20, 146, 20, 740, DOUX2, 1);
     if (touchMode) button("Retour", 40, 18, 170, 56, 0, GRIS);
 }
 static void eluTouche(const char *t, float x, float y, float w, float h, int sel, int ok) { e2Toile(); x = TXv(x); y = TYv(y); button(t, x, y, w / K2, h / K2, sel && !touchMode, ok ? MINT : t[1] && t[1] != 0 && strlen(t) > 1 ? GRIS : CREAM); }

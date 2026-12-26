@@ -430,6 +430,7 @@ switch: console #8fd0f5 #5ab4e8 #ff7a72
 telephone: telephone #9a8ac8 #a6dcf5
 ordinateur: ordinateur #b8c6d4 #a6dcf5
 cadenas: cadenas #ffd06b #b8c6d4
+nom: plume #8fc7e8 #ffd06b
 inconnu: sacpoudre #cfc3d6 #a898b8 - exclamation #ffffff #a898b8
 `;
 const table = t => Object.fromEntries(t.trim().split('\n').map(l => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), icLire(l.slice(i + 1).trim())]; }));

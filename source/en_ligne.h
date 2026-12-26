@@ -318,8 +318,10 @@ static void enligneDessiner2D(void) {
 
 /* ---- ouvrir une partie en ligne depuis l'écran titre (titre.h) : le nom (nouvelle partie), le code ---- */
 enum { ELU_CODE, ELU_NOM };
+enum { ELB_ENLIGNE, ELB_ICI, ELB_NOM, ELB_ENVOI };      /* le nom sert à : une partie en ligne, une nouvelle partie de cet appareil, la renommer, l'envoyer sur le serveur */
 static struct {
     int mode, creer;                        /* creer : le code est celui d'une nouvelle partie */
+    int but, fichier;                       /* ELB_* ; la partie de cet appareil (son numéro) */
     char id[12], titre[24];                 /* la partie à ouvrir avec son code */
     char code[5], nom[17]; char msg[160]; float msgT;
     int kr, kc;                             /* la touche choisie (clavier, pavé) */
@@ -327,7 +329,8 @@ static struct {
 static void eluMsg(const char *m) { snprintf(ELU.msg, sizeof ELU.msg, "%s", m ? m : "Le serveur ne répond pas."); ELU.msgT = 3; }
 static void continuerMonde(void);    /* ecrans.h */
 static void nouvellePartie(void);
-static void titreConflit(void); static void titreRetour(void);      /* titre.h */
+static void titreConflit(void); static void titreRetour(void); static void titreNomFini(void);
+static void localFichier(char *b, size_t n, int k);      /* titre.h */
 /* deux versions de la même partie : celle du NAS et celle de cette console, jouée sans lui */
 static struct { char *nas, *ici; } CONF;
 static void confVider(void) { free(CONF.nas); free(CONF.ici); CONF.nas = CONF.ici = NULL; }
@@ -376,12 +379,20 @@ static int eluSansNas(void) {
 }
 static void eluCodeOuvrir(const char *id, const char *nom) { memset(&ELU, 0, sizeof ELU); ELU.mode = ELU_CODE; snprintf(ELU.id, sizeof ELU.id, "%s", id); snprintf(ELU.titre, sizeof ELU.titre, "%s", nom); ETAT = E_ENLIGNE; }
 static void eluNomOuvrir(void) { memset(&ELU, 0, sizeof ELU); ELU.mode = ELU_NOM; ELU.creer = 1; ETAT = E_ENLIGNE; }
+/* une partie de cet appareil, copiée dans la partie en ligne qu'on vient de créer (r = la réponse de « creer ») : on la continue en ligne ; celle d'ici reste.
+   Si l'envoi se perd, la copie en ligne de cette console attend le serveur, comme une partie jouée sans lui */
+static void eluEnvoyer(cJSON *r) {
+    char f[40]; localFichier(f, sizeof f, ELU.fichier); char *t = lireDonnee(f); cJSON *j = t ? cJSON_Parse(t) : NULL;
+    if (j) { free(t); cJSON_DeleteItemFromObject(j, "nomPartie"); t = cJSON_PrintUnformatted(j); cJSON_Delete(j); }      /* (son nom en ligne est celui du serveur) */
+    snprintf(EL.id, sizeof EL.id, "%s", jstr(r, "id", "")); snprintf(EL.jeton, sizeof EL.jeton, "%s", jstr(r, "jeton", "")); snprintf(EL.nom, sizeof EL.nom, "%s", jstr(r, "nom", ""));
+    EL.envoyee = 0; eluJouer(t, 1); free(t);
+}
 static void eluValiderCode(void) {
     cJSON *c = cJSON_CreateObject(), *r;
     cJSON_AddStringToObject(c, "code", ELU.code);
     if (ELU.creer) { cJSON_AddStringToObject(c, "nom", ELU.nom); r = elDemande("creer", c, 0); }
     else { cJSON_AddStringToObject(c, "id", ELU.id); r = elDemande("ouvrir", c, 0); }
-    if (r && jstr(r, "jeton", "")[0]) eluOuvert(r);
+    if (r && jstr(r, "jeton", "")[0]) { if (ELU.but == ELB_ENVOI) eluEnvoyer(r); else eluOuvert(r); }
     else { eluMsg(elErreur(r)); ELU.code[0] = 0; }
     cJSON_Delete(r);
 }
@@ -424,6 +435,7 @@ static void enligneEcranMaj(float dt) {
             case 1: if (l) ELU.nom[l - 1] = 0; break;
             default:
                 while (l && ELU.nom[l - 1] == ' ') ELU.nom[--l] = 0;
+                if (ELU.but == ELB_ICI || ELU.but == ELB_NOM) { titreNomFini(); return; }
                 if (!l) { eluMsg("Choisis un nom."); break; }
                 ELU.mode = ELU_CODE; ELU.code[0] = 0; ELU.kr = ELU.kc = 0;
         }
@@ -448,11 +460,13 @@ static void eluTouche(const char *t, float x, float y, float w, float h, int sel
 static void enligneEcranDessiner2D(void) {
     char b[160];
     if (ELU.mode == ELU_NOM) {
-        eluCadre("Le nom de ta partie", "Une partie en ligne : les autres joueurs te verront avec ce nom");
+        int ici = ELU.but == ELB_ICI || ELU.but == ELB_NOM;
+        eluCadre("Le nom de ta partie", ici ? "Pour la retrouver dans la liste de cet appareil" : "Une partie en ligne : les autres joueurs te verront avec ce nom");
         float w = 460 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H * 0.265f;
         rectR(x - 2 * ECH, y - 2 * ECH, w + 4 * ECH, 64 * ECH, 20 * ECH, C4(0xb98448, 1)); rectR(x, y, w, 60 * ECH, 18 * ECH, C4(0xffffff, 1));
         snprintf(b, sizeof b, "%s%s", ELU.nom, fmodf(TEMPS, 1) < .6f ? "_" : "");
-        texteC(b, ECR_L / 2, y + 13 * ECH, 30 * ECH, C4(0x2b2236, 1));
+        if (ici && !ELU.nom[0]) { snprintf(b, sizeof b, "Partie %d", ELU.fichier + 1); texteC(b, ECR_L / 2, y + 13 * ECH, 30 * ECH, C4(0x2b2236, .35f)); }      /* sans nom : OK garde celui-là */
+        else texteC(b, ECR_L / 2, y + 13 * ECH, 30 * ECH, C4(0x2b2236, 1));
         for (int r = 0; r < 4; r++) for (int c = 0; c < 10; c++) {
             if (r == 3 && c != 0 && c != 3 && c != 6) continue;
             float kx, ky, kw, kh; eluClavierZone(r, c, &kx, &ky, &kw, &kh); char t[2] = {r < 3 ? ELU_TOUCHES[r * 10 + c] : 0, 0};

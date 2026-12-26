@@ -512,6 +512,7 @@ static int autotestEnLigne(float dt) {
         else if (AT.t > .5f) { capture("89-evenement-amis"); atlSuite(); } break;
     case 52: if (!ATL.k) { ATL.k = 1; EV.onglet = EO_VILLAGE; MN.sel = 0; MN.msgT = 0; AT.t = 0; } else if (AT.t > .4f) { capture("89b-evenement-village"); atlSuite(); } break;
     case 53: MN.page = PG_AUCUNE; ATL.k = EV.caches; evtCacher(); verifier(EV.caches == ATL.k - 1, "cacher une surprise à mes pieds"); EV.force = 0; evtChoisir(); atlSuite(); break;
+    case 54: if (titreEssaiEnvoi()) atlSuite(); break;
     default: enligneQuitter(); SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;

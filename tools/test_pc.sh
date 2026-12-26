@@ -113,7 +113,7 @@ if len(q) == 2 and '1' in q and '2' in q: print('[test] OK     : quartier.json :
 else: print('[test] ÉCHEC  : quartier.json', q); raise SystemExit(1)
 PY
   n=$(ls /tmp/animone3d-parties/parties | wc -l)
-  [ "$n" = 3 ] && echo "[test] OK     : 3 parties dans donnees/parties du serveur" || { echo "[test] ÉCHEC  : $n parties sur le serveur"; ok=1; }
+  [ "$n" = 4 ] && echo "[test] OK     : 4 parties dans donnees/parties du serveur" || { echo "[test] ÉCHEC  : $n parties sur le serveur"; ok=1; }
   exit $ok
 fi
 if [ "$1" = tactile ]; then export ANIMONE3D_ECRAN=1600x720 ANIMONE3D_TACTILE=1; fi
