@@ -440,7 +440,8 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Écran titre (steve, 2026-12-26 : « un beau titre », sans le mot « prototype », Jouer / Nouvelle partie / Réglages / Quitter) : `source/titre.h` (`TI`, pages `TP_*`, boutons `TB_*`), logo `contenu/titre/logo.png` (`tools/logo_titre.js`).
   Parties : `PARTIE_FICHIER` (jeu.h) = le fichier de la partie ouverte ; `NLOCAL` parties par appareil, `enligne-<id>.json` = la copie d'une partie en ligne. `"sauvee"` = la date d'une sauvegarde, `envoyees` d'enligne.json = celle que le
   serveur a reçue : différentes, la copie a été jouée sans lui (`eluSansNas`) et `eluOuvert` demande laquelle garder (`TP_CONFLIT`). La liste du serveur vient d'un fil (`serveurDemander` / `serveurMaj`) : jamais de `elDemande` à l'image près ici.
-  Réglages de l'écran titre : `REGLAGES` (menus.h) ; une option qui n'a pas besoin d'une partie s'y ajoute. Étape 0 du scénario (captures 1 à 1g, `source/titre_essai.h`), au doigt 90 à 90c, `enligne` (74b, 74c).
+  Partie de cet appareil (steve, 2026-12-26) : `TP_PARTIE`, son nom « nomPartie » (`PARTIE_NOM`), l'envoyer sur le serveur = « creer » puis `eluEnvoyer` ; le clavier du nom sert aux quatre cas `ELB_*` (en_ligne.h).
+  Réglages de l'écran titre : `REGLAGES` (menus.h) ; une option qui n'a pas besoin d'une partie s'y ajoute. Étape 0 du scénario (captures 1 à 1i, `source/titre_essai.h`), au doigt 90 à 90e, `enligne` (74b à 74d).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).
