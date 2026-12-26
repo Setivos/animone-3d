@@ -588,6 +588,7 @@ static void attBalaye(int sens) { attGeste(ECR_L / 2, ECR_H / 2, -sens * ECR_H *
 #include "evenements3d_essai.h"
 #include "musee_essai.h"
 #include "domaine_essai.h"
+#include "rocher_essai.h"
 static void attGlisse(float dy) { attGeste(ECR_L / 4, ECR_H * .7f, 3, dy); }
 static int autotestTactile(float dt) {
     heureForcee = 14; snprintf(meteoForcee, sizeof meteoForcee, "beau"); VUE_DRESSEURS = 0;
@@ -847,6 +848,7 @@ static int autotestTactile(float dt) {
     case 132: if (!ATL.k) { ATL.k = 1; AT.t = 0; menuOuvrir(); pageOuvrir(PG_QUALITE); MN.sel = 1; attBouton(PB_G); }
         else if (ATL.k == 1 && AT.t > .25f) { verifier(PERSO_DETAIL == PD_EQUILIBRE, "au doigt : Qualité des graphismes : « < » baisse le détail des personnages"); capture("98zq-tactile-qualite"); ATL.k = 2; AT.t = 0; MN.sel = NQUALITE - 1; attBouton(PB_A); }
         else if (ATL.k == 2 && AT.t > .25f) { verifier(MN.page == PG_OPTIONS && MN.sel == OPT_QUALITE, "au doigt : « Retour aux options »"); prereglageMettre(0); optionsSauver(); MN.page = PG_AUCUNE; atlSuite(); } break;
+    case 133: if (rocherTactile()) atlSuite(); break;      /* tenir et lâcher un rocher (rocher_essai.h) */
     default: SDL_Log("[test] fini : %d erreur(s)", AT.erreurs); return 1;
     }
     return 0;
@@ -3868,6 +3870,7 @@ static int autotestMaj(float dt) {
         break; }
     case 115: bourgEssai(); break;      /* le grand Bourg-Trèfle : trois portails écartés, musée, maisons (steve, 2026-12-24 ; bourg_essai.h) */
     case 116: qualiteEssai(); break;      /* les personnages au maximum, la page Qualité, B dans le menu « Plus » (steve, 2026-12-24 ; qualite_essai.h) */
+    case 117: rocherEssai(); break;      /* tenir et tirer un rocher coincé (steve, 2026-12-26 ; rocher_essai.h) */
     default:
         SDL_Log("[test] fini : %d erreur(s)", AT.erreurs);
         return 1;

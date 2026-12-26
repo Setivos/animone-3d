@@ -8,7 +8,7 @@ static struct { int on, sel; float t; } RG = {.sel = 1};
 static void reactionsGeste(int g);                    /* reactions.h */
 static void photoModeOuvrir(void);                    /* mode_photo.h */
 static int emotesActif(void) { return RG.on; }
-static int gestePossible(void) { return !M.monture && !M.surf && !GLI.on && !pecheActive(); }
+static int gestePossible(void) { return !M.monture && !M.surf && !GLI.on && !pecheActive() && !rocherTenu(); }
 
 /* un petit visage rond dessiné en 2D (x, y : son milieu en pixels) */
 static void smileyTrait(float x, float y, float l, float creux, float ep, Coul c) { for (int i = -6; i <= 6; i++) { float u = i / 6.f; disque(x + u * l, y + creux * (1 - u * u), ep, c); } }

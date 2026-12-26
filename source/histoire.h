@@ -396,6 +396,24 @@ static void rochersCharger(void) {        /* les rochers poussés gardent leur p
     }
     plaquesMaj();
 }
+/* un rocher peut aller sur cette case : libre, à la même hauteur, sans personne, et pas sur une sortie (il la boucherait) */
+static int sortieIci(int x, int z) { for (int i = 0; i < C.npass; i++) if (C.pass[i].porteL <= 0 && C.pass[i].x == x && C.pass[i].y == z) return 1; return 0; }
+static int rocherLibre(const Habitant *h, int nx, int nz) {
+    int x = (int)h->tx, z = (int)h->tz;
+    if (nx < 0 || nz < 0 || nx >= C.L || nz >= C.H || C.bloque[nz][nx] || C.niv[nz][nx] != C.niv[z][x] || sortieIci(nx, nz)) return 0;
+    for (int k = 0; k < C.npnj; k++) { const Habitant *o = &C.pnj[k]; if (o == h || o->cache || o->sorte == HB_PLAQUE || o->sorte == HB_MESSAGE || o->sorte == HB_SCENE || o->sorte == HB_LUMIERE) continue;
+        if ((int)o->x == nx && (int)o->z == nz) return 0; }
+    return 1;
+}
+static void rocherGlisser(Habitant *h, int nx, int nz) {      /* il glisse vers cette case, et la partie retient sa place */
+    int x = (int)h->tx, z = (int)h->tz;
+    C.bloque[z][x] = (unsigned char)h->bloqueAvant; h->bloqueAvant = C.bloque[nz][nx]; C.bloque[nz][nx] = 1;
+    h->tx = nx + .5f; h->tz = nz + .5f; h->va = 3;
+    char pre[64], k[96]; rocherCle(h, pre, sizeof pre);
+    for (int d = P.ndrap - 1; d >= 0; d--) if (!strncmp(P.drap[d], pre, strlen(pre))) oterDrap(P.drap[d]);
+    snprintf(k, sizeof k, "%s%d:%d", pre, nx, nz); poserDrap(k);
+    plaquesMaj(); histoireCarte();
+}
 /* le joueur marche contre un rocher (direction dx, dz) : après un petit moment, il glisse d'une case si derrière c'est libre */
 static void rocherPousser(float dx, float dz, float dt) {
     for (int i = 0; i < C.npnj; i++) {
@@ -405,19 +423,63 @@ static void rocherPousser(float dx, float dz, float dt) {
         if (fabsf(ax ? rx : rz) > 1.0f || fabsf(ax ? rz : rx) > .45f || dx * sx + dz * sz < .75f) { h->poussee = 0; continue; }
         if ((h->poussee += dt) < .35f) continue;
         h->poussee = 0;
-        int x = (int)h->tx, z = (int)h->tz, nx = x + sx, nz = z + sz;
-        if (nx < 0 || nz < 0 || nx >= C.L || nz >= C.H || C.bloque[nz][nx] || abs(C.niv[nz][nx] - C.niv[z][x]) > 0) continue;
-        int pris = 0; for (int k = 0; k < C.npnj; k++) { Habitant *o = &C.pnj[k]; if (o == h || o->cache || o->sorte == HB_PLAQUE || o->sorte == HB_MESSAGE || o->sorte == HB_SCENE || o->sorte == HB_LUMIERE) continue;
-            if ((int)o->x == nx && (int)o->z == nz) pris = 1; }
-        if (pris) continue;
-        C.bloque[z][x] = (unsigned char)h->bloqueAvant; h->bloqueAvant = C.bloque[nz][nx]; C.bloque[nz][nx] = 1;
-        h->tx = nx + .5f; h->tz = nz + .5f; h->va = 3;
-        char pre[64], k[64]; rocherCle(h, pre, sizeof pre);
-        for (int d = P.ndrap - 1; d >= 0; d--) if (!strncmp(P.drap[d], pre, strlen(pre))) oterDrap(P.drap[d]);
-        snprintf(k, sizeof k, "%s%d:%d", pre, nx, nz); poserDrap(k);
-        plaquesMaj(); histoireCarte();
+        int nx = (int)h->tx + sx, nz = (int)h->tz + sz;
+        if (!rocherLibre(h, nx, nz)) { if (M.infoT <= 0) infoBreve("Il est coincé ! Appuie sur A pour tenir le rocher, puis recule."); continue; }
+        rocherGlisser(h, nx, nz);
         return;
     }
+}
+/* tenir un rocher (demande de steve, 2026-12-26 : un rocher poussé dans un angle ne pouvait plus bouger) : A devant lui le tient ; reculer le tire,
+   avancer le pousse, A ou B le lâche. Tirer est l'inverse exact de pousser : une énigme ne peut donc plus se bloquer. */
+#define ROC_BRAS .76f        /* du rocher au joueur, les mains dessus */
+#define ROC_VITE 2.2f        /* cases par seconde quand on le tient */
+static struct { int on, i, sx, sz, tire; float bute; char carte[40]; } ROC;       /* sx, sz : du joueur vers le rocher */
+static int rocherTenu(void) { return ROC.on; }
+static void rocherLacher(void) { ROC.on = 0; }
+/* le joueur peut-il se tenir sur la case (x, z), les mains sur un rocher posé dans la case d'à côté (sens sx, sz) ? */
+static int rocherAppui(int x, int z, int sx, int sz) {
+    int rx = x + sx, rz = z + sz;
+    if (x < 0 || z < 0 || x >= C.L || z >= C.H || rx < 0 || rz < 0 || rx >= C.L || rz >= C.H || sortieIci(x, z) || abs(C.niv[z][x] - C.niv[rz][rx]) > 1) return 0;
+    float px = rx + .5f - sx * ROC_BRAS, pz = rz + .5f - sz * ROC_BRAS, h = hauteurNiv(C.niv[rz][rx]);
+    return !caseMur(x, z, h) && !physRepousser(&px, &pz, .23f, h);
+}
+static int rocherPrendre(int i) {
+    Habitant *h = &C.pnj[i]; if (h->va || M.monture || M.surf) return 0;
+    float rx = h->x - M.x, rz = h->z - M.z; int ax = fabsf(rx) > fabsf(rz);
+    for (int k = 0; k < 2; k++, ax = !ax) {          /* de face d'abord ; en diagonale, l'autre côté si le premier est pris */
+        int sx = ax ? (rx > 0 ? 1 : -1) : 0, sz = ax ? 0 : (rz > 0 ? 1 : -1);
+        if (fabsf(ax ? rx : rz) < .3f || !rocherAppui((int)h->tx - sx, (int)h->tz - sz, sx, sz)) continue;
+        memset(&ROC, 0, sizeof ROC); ROC.on = 1; ROC.i = i; ROC.sx = sx; ROC.sz = sz; h->poussee = 0; snprintf(ROC.carte, sizeof ROC.carte, "%s", C.id);
+        M.infoT = 0; return 1;
+    }
+    return 0;
+}
+/* à chaque image, à la place de la marche ; (vx, vz) : où le stick veut aller, l : sa force. 0 : on ne tient rien */
+static int rocherTenirMaj(float vx, float vz, float l, float dt) {
+    if (!ROC.on) return 0;
+    Habitant *h = ROC.i < C.npnj ? &C.pnj[ROC.i] : NULL;
+    if (!h || strcmp(ROC.carte, C.id) || h->sorte != HB_ROCHER || h->cache || M.monture || M.surf || hypotf(h->x - M.x, h->z - M.z) > 1.8f) { ROC.on = 0; return 0; }
+    if (ROC.bute > 0) ROC.bute -= dt;
+    float vers = l > .3f ? (vx * ROC.sx + vz * ROC.sz) / l : 0;
+    if (!h->va && fabsf(vers) > .7f) {
+        int s = vers > 0 ? 1 : -1, x = (int)h->tx, z = (int)h->tz, nx = x + s * ROC.sx, nz = z + s * ROC.sz;
+        /* en tirant, le rocher vient sur la case du joueur, qui recule d'une case : elle doit être libre aussi */
+        if (rocherLibre(h, nx, nz) && (s > 0 || rocherAppui(nx - ROC.sx, nz - ROC.sz, ROC.sx, ROC.sz))) { ROC.tire = s < 0; rocherGlisser(h, nx, nz); }
+        else if (ROC.bute <= 0) { ROC.bute = 2.5f; infoBreve(s > 0 ? "Ça bloque derrière le rocher !" : "Pas la place de reculer !"); }
+    }
+    float dx = h->x - ROC.sx * ROC_BRAS - M.x, dz = h->z - ROC.sz * ROC_BRAS - M.z, d = hypotf(dx, dz), v = 2 * ROC_VITE * dt;
+    if (d > v) { dx *= v / d; dz *= v / d; }
+    M.x += dx; M.z += dz; M.angle = angleVers(M.angle, atan2f((float)ROC.sx, (float)ROC.sz), clampf(dt * 14, 0, 1));
+    if (h->va || d > .01f) { M.marche += dt * 9; M.vitesse = ROC_VITE; } else { M.marche = 0; M.vitesse = 0; }
+    M.course = 0;
+    return 1;
+}
+static void rocherAide(void) {           /* ce qu'on peut faire, en bas de l'écran */
+    if (!ROC.on || !enPromenade()) return;
+    char b[120]; snprintf(b, sizeof b, "Recule : tirer     Avance : pousser     %s : lâcher", TACTILE ? "A" : BT_NOM[touches[ACT_OK]]);
+    float w = largeurTexte(b, 22 * ECH) + 44 * ECH, y = ECR_H - 62 * ECH;
+    rectR(ECR_L / 2 - w / 2, y, w, 44 * ECH, 22 * ECH, C4(0x8a5a2b, .95f)); rectR(ECR_L / 2 - w / 2 + 3 * ECH, y + 3 * ECH, w - 6 * ECH, 38 * ECH, 19 * ECH, C4(0xfffaf0, .95f));
+    texteC(b, ECR_L / 2, y + 9 * ECH, 22 * ECH, C4(0x5a3a1c, 1));
 }
 /* ---------------------------------------------------------------- les scènes */
 static int habitantId(int id) { for (int i = 0; i < C.npnj; i++) if (C.pnj[i].id == id && (C.pnj[i].sorte == HB_PNJ || C.pnj[i].sorte == HB_DRESSEUR)) return i; return -1; }
@@ -516,7 +578,7 @@ static void habitantsMaj(float dt) {
         if (!h->va) { if (!vvMaj(i, h, dt)) habitantAgir(h, dt); continue; }
         float tx = h->tx, tz = h->tz, arret = .02f, v = 2.6f * dt;
         if (h->va == 2) { tx = M.x; tz = M.z; arret = 1.1f; }
-        if (h->va == 3) v = 5.f * dt;      /* un rocher glisse vite */
+        if (h->va == 3) v = (ROC.on && ROC.i == i ? ROC_VITE : 5.f) * dt;      /* un rocher glisse vite ; tenu, au pas du joueur */
         float dx = tx - h->x, dz = tz - h->z, d = sqrtf(dx * dx + dz * dz);
         if (d <= arret + v) {
             if (h->va != 2) { h->x = tx; h->z = tz; }
@@ -618,7 +680,9 @@ static void histoireParler(Habitant *h) {
         return;
     case HB_ROCHER:
         for (int n = 0; n < h->ntexte; n++) dire(h->texte[n]);
-        if (!h->ntexte) { dire("Un gros rocher tout rond."); dire("En marchant dedans, on doit pouvoir le pousser."); }
+        if (rocherPrendre(i)) return;            /* on le tient : le tirer, le pousser (rocherTenirMaj) */
+        if (M.monture) { infoBreve("Descends d'abord de ta monture (Y)."); return; }
+        if (!h->ntexte) { dire("Un gros rocher tout rond."); dire("En marchant dedans, on le pousse. En le tenant avec A, on le tire."); }
         return;
     case HB_MESSAGE: case HB_SCENE: case HB_LUMIERE: return;
     case HB_ATELIER: if (villageEtabli(h)) return; vieAtelier(h); return;                 /* vie.h : cuisinière, établi */
@@ -970,7 +1034,7 @@ static void bulleTexte(float x, float y, const char *t, unsigned fond, unsigned 
     texteC(t, x, y - 42 * ECH, 30 * ECH, C4(coul, 1));
 }
 static void histoireDessiner2D(void) {
-    float x, y;
+    float x, y; rocherAide();
     for (int i = 0; i < C.npnj; i++) {      /* les bulles : « ! » d'un dresseur qui a vu le joueur, quête à prendre ou à rendre */
         Habitant *h = &C.pnj[i]; if (h->cache) continue;
         int m = H.approche == i && H.approcheT < 1.4f ? 3 : H.marque[i];

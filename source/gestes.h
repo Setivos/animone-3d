@@ -66,6 +66,7 @@ static void gestesMaj(void) {
     if (V.calin) persoTenir(&JOUEUR, GST_CALIN);
     else if (V.mineT > 0) persoTenir(&JOUEUR, GST_FRAPPE);
     if (DUO.on && DUO.emoT > 0) persoTenir(&DUO.pm, GST_SALUE);
+    if (ROC.on && !l[0]) persoTenir(&JOUEUR, ROC.tire ? GST_TIRE : GST_POUSSE);      /* les mains sur un rocher */
     for (int i = 0; i < C.npnj; i++) {
         Habitant *h = &C.pnj[i];
         if (h->sorte == HB_ROCHER && !h->cache && h->poussee > 0 && M.marche != 0) persoTenir(&JOUEUR, GST_POUSSE);

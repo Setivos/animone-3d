@@ -2,7 +2,9 @@ Animone en 3D complète. Des personnages articulés et détaillés : six modèle
 
 **Nouveau dans cette version :**
 
-- **On n'entre plus dans les bâtiments par erreur** : il faut aller sous la porte. Passer devant une maison, une boutique ou une arène ne change plus de carte, dans toutes les régions.
+- **Les rochers se tirent aussi** : devant un rocher, A le tient. Recule pour le tirer, avance pour le pousser, A pour le lâcher. Un rocher coincé dans un angle, comme dans la Grotte des Pigments, en ressort toujours, même dans une partie déjà commencée.
+- **Écran titre refait** : Jouer, Nouvelle partie, Réglages, Quitter. Une partie de l'appareil peut avoir un nom et s'envoyer sur le serveur.
+- Dans les maisons, le mur est de nouveau là au-dessus des portes.
 
 **Installer :**
 
