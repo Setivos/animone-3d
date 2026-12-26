@@ -1,10 +1,10 @@
 # Animone 3D
 
-Prototype d'**Animone en 3D complète**, pour **Nintendo Switch (homebrew .nro)**, **Android (.apk)** et PC (pour les tests).
+**Animone en 3D complète**, pour **Nintendo Switch (homebrew .nro)**, **Android (.apk)** et PC (pour les tests).
 Même univers que [Animone](https://github.com/Setivos/animone) : les cartes, les Animones, les attaques et les types
 viennent de son contenu, passés en 3D.
 
-## Ce qu'il y a dans le prototype
+## Ce qu'il y a dans le jeu
 
 - **Les 31 cartes extérieures de la Vallée de Trèfle** en 3D, reprises d'Animone (lot 2) : Bourg-Trèfle, la Route 1,
   le Bois des Lucioles, le Désert Doré, le Col des Neiges, la Grotte Scintillante, le Village Sakura, le Volcan Braise…
@@ -33,7 +33,15 @@ viennent de son contenu, passés en 3D.
   ailleurs, quelques-uns des Animones qu'on y rencontre.
   Chaque modèle a **3 niveaux de détail** ; sans modèle 3D, l'Animone s'affiche en **image 2D** (repli 2D).
 - **Cartes découpées en blocs** de 8 m : seuls les blocs dans le champ de la caméra sont dessinés.
-- **Écran titre**, choix du premier Animone parmi les trois de départ.
+- **Écran titre** (`source/titre.h`) : le logo, le village derrière avec le héros et les trois premiers Animones, et quatre boutons :
+  - **Jouer** : les parties **en ligne** (icône du serveur) et celles de **cet appareil** (icône de la Switch, du téléphone ou de l'ordinateur),
+    avec le niveau, le lieu, les badges et la date. La partie en ligne de la console s'ouvre sans code ; les autres ont un cadenas.
+    Quand le serveur ne répond pas, elle continue **sur sa copie** ; au retour du serveur, le jeu montre les deux versions et demande laquelle garder
+    (l'autre reste dans `enligne-<id>-ecartee.json`).
+  - **Nouvelle partie** : en ligne ou sur cet appareil (trois parties : `sauvegarde.json`, `sauvegarde-2.json`, `sauvegarde-3.json` ; le jeu demande avant d'en remplacer une).
+  - **Réglages** (sons, graphismes, touches, adresse du serveur) et **Quitter**, qui ferme le jeu.
+  - Le logo se redessine avec `NODE_PATH=$(npm root -g) node tools/logo_titre.js`. `ANIMONE3D_APPAREIL=switch|telephone` montre les autres icônes sur PC.
+- Choix du premier Animone parmi les trois de départ.
 - **Exploration** : on marche ou on court dans le sens de la caméra, l'Animone de tête suit. On bute contre les arbres,
   les maisons et l'eau en glissant le long, et on monte les petites marches.
 - **Caméra** : derrière le joueur à 6 m et 35° de haut, elle tourne autour de lui, se zoome librement de 2,5 à 14 m (ou en 3 crans : 4, 6, 9 m),
@@ -122,7 +130,7 @@ Dans les hautes herbes, si les rencontres sont coupées, le jeu le dit : « Menu
 | `source/contenu.h`, `jeu.h` | Lecture du contenu, l'équipe et la sauvegarde |
 | `source/carte.h`, `monde.h` | Les cartes en 3D, l'exploration |
 | `source/physique.h`, `camera.h` | Collisions du joueur avec le décor (cercle contre cases, glissement, marches) ; caméra d'exploration |
-| `source/combat.h`, `ecrans.h` | Les combats (sauvages et dresseurs), l'écran titre et le choix du premier Animone |
+| `source/combat.h`, `ecrans.h`, `titre.h` | Les combats (sauvages et dresseurs), le choix du premier Animone, l'écran titre |
 | `source/histoire.h` | Drapeaux, répliques des habitants, dresseurs, quêtes et carnet, badges, barrières, gardiens, coffres, arbustes |
 | `source/menus.h` | Les menus : équipe, fiche, sac, Animodex, options, voyage rapide, boutiques |
 | `source/menus2d.h` | Le dessin des menus comme Animone 2D : barre, tiroir « Plus », pages, équipe, fiche, Animopédia, badges, carnet |
@@ -304,7 +312,7 @@ Tous les Animones d'une zone attrapés : une étoile, et le cadeau « recompense
 
 ### Jouer en ligne
 
-Comme Animone 2D, mais sur le serveur d'Animone 3D (celui de la 2D ne change pas) : à l'écran titre, **Jouer en ligne** montre
+Comme Animone 2D, mais sur le serveur d'Animone 3D (celui de la 2D ne change pas) : à l'écran titre, **Jouer** montre
 les parties du NAS. On en crée une (un nom tapé au clavier à l'écran, puis un code à 4 chiffres) ou on ouvre la sienne avec
 son code ; la console garde un jeton pour **reprendre** sans retaper le code. La partie est sauvegardée sur le NAS
 (`donnees/parties/<id>.json` à côté de `serveur3d.py`, code salé et haché) à chaque sauvegarde, avec une copie dans la console.

@@ -420,7 +420,16 @@
   "meteo-vent": {"forme": "vent", "c1": "#a6d8ee"},
   "meteo-petales": {"forme": "fleur", "c1": "#ffb3d0", "c2": "#ffd83f", "c3": "#7fb85e"},
   "meteo-feuilles": {"forme": "feuille", "c1": "#f0903f"},
-  "meteo-lucioles": {"forme": "luciole", "c1": "#ffe27a", "c2": "#8fc46a"}
+  "meteo-lucioles": {"forme": "luciole", "c1": "#ffe27a", "c2": "#8fc46a"},
+  "jouer": {"forme": "lecture", "c1": "#7fcf72"},
+  "nouvelle": {"forme": "trefle", "c1": "#7fcf72", "c2": "#4f9a55"},
+  "quitter": {"forme": "porte", "c1": "#d99a5c", "c2": "#ffd06b"},
+  "serveur": {"forme": "serveur", "c1": "#a9c4f0", "c2": "#ffb35c", "c3": "#7fdc7a"},
+  "serveur-coupe": {"forme": "serveur", "c1": "#cfc3d6", "c2": "#a898b8", "c3": "#f0605e"},
+  "switch": {"forme": "console", "c1": "#8fd0f5", "c2": "#5ab4e8", "c3": "#ff7a72"},
+  "telephone": {"forme": "telephone", "c1": "#9a8ac8", "c2": "#a6dcf5"},
+  "ordinateur": {"forme": "ordinateur", "c1": "#b8c6d4", "c2": "#a6dcf5"},
+  "cadenas": {"forme": "cadenas", "c1": "#ffd06b", "c2": "#b8c6d4"}
  },
  "types": {
   "capture": {"forme": "bulle", "c1": "#ffb3c8", "c2": "#ffffff"},

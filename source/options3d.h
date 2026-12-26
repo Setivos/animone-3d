@@ -8,7 +8,7 @@ static void touchesPageMaj(int retour) {
         else if (IN.tap || IN.b) toucheAttend = -1;
         return;
     }
-    if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_TOUCHES; return; }
+    if (retour) { optRevenir(OPT_TOUCHES); return; }
     if (!IN.a) return;
     if (MN.sel < ACT_N) { toucheAttend = MN.sel; toucheVue = -1; }
     else { for (int k = 0; k < ACT_N; k++) touches[k] = ACT_DEFAUT[k]; optionsSauver(); snprintf(MN.msg, sizeof MN.msg, "Les touches de départ sont remises."); MN.msgT = 2.5f; }
@@ -46,7 +46,7 @@ static void nasPageMaj(int retour) {
         ecrireDonnee("serveur.txt", t); nasAdresse();
         snprintf(MN.msg, sizeof MN.msg, "Adresse enregistrée : %s. Relance le jeu pour prendre le contenu de ce NAS.", NAS.adresse[0] ? NAS.adresse : "aucune"); MN.msgT = 4;
     }
-    pageOuvrir(PG_OPTIONS); MN.sel = OPT_NAS;
+    optRevenir(OPT_NAS);
 }
 static void nasPageDessiner(void) {
     float lx, ly, lw, lh; listeZone(&lx, &ly, &lw, &lh);

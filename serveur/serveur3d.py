@@ -3086,7 +3086,8 @@ def _resume(pid, p):
     s = p.get('partie') or {}
     eq = s.get('equipe') or [{}]
     return {'id': pid, 'nom': p.get('nom', '?'), 'animone': eq[0].get('animone', ''), 'niveau': eq[0].get('niveau', 0),
-            'badges': len([d for d in s.get('drapeaux', []) if str(d).startswith('badge-')]), 'vu': p.get('vu', 0)}
+            'badges': len([d for d in s.get('drapeaux', []) if str(d).startswith('badge-')]), 'vu': p.get('vu', 0),
+            'carte': str(s.get('carte', ''))[:52]}
 
 
 def _nombre(v, a, b, defaut=0.0):

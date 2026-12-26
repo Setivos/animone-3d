@@ -60,7 +60,7 @@ static void cadre(const char *titre) {
     cadrePlein = 0;
     enTete(titre, 46);
     if (touchMode) button("Retour", 40, 18, 170, 56, 0, GRIS);
-    bourse();
+    if (ETAT != E_TITRE) bourse();
 }
 /* le fond d'une ligne de liste (en coordonnées de l'écran : pour les pages de vie.h…) */
 static void ligneFond(float x, float y, float w, float h, int sel) { e2Toile(); carteListe(TXv(x), TYv(y), w / K2, h / K2, 18, sel, sel ? CLAIR : CREAM); }

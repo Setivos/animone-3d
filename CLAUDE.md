@@ -1,6 +1,6 @@
 # CLAUDE.md — Animone 3D
 
-Prototype d'Animone en **3D complète** (choix de steve, 2026-12-08) pour **Switch (homebrew .nro)**, **Android (.apk)** et PC (tests).
+Animone en **3D complète** (choix de steve, 2026-12-08) pour **Switch (homebrew .nro)**, **Android (.apk)** et PC (tests).
 Tout est écrit **en français** : code, commentaires, noms de fichiers, messages de commit, textes du jeu.
 
 ## Règles
@@ -437,6 +437,10 @@ Tout est écrit **en français** : code, commentaires, noms de fichiers, message
 - Manettes (bug signalé par steve, 2026-12-23) : `source/manette.h` (avant entrees.h). Le SDL de la Switch inverse A / B et X / Y : `MANETTE_SWITCH` remet les vrais noms (`manetteNommer`), donc **ne jamais inverser de bouton ailleurs**.
   `MANETTES[]` = toutes les manettes, ouvertes et fermées là seulement ; `MANETTE` (joueur 1, la dernière touchée), `MANETTE2` (`manette2Chercher`), `A_DEUX` (posé par main.c : un nouvel écran à deux s'y ajoute). Le stick choisit dans les menus
   par `entreesStick` ; un écran qui lit lui-même `IN.mx` / `IN.my` s'ajoute dans `stickMenu` (sons3d.h). Une touche affichée à l'écran doit faire ce qu'elle dit ; le guide a ses boutons dans `BOUTONS_3D` (copier_histoire.py). Étape 112 (`autotest_manette.h`).
+- Écran titre (steve, 2026-12-26 : « un beau titre », sans le mot « prototype », Jouer / Nouvelle partie / Réglages / Quitter) : `source/titre.h` (`TI`, pages `TP_*`, boutons `TB_*`), logo `contenu/titre/logo.png` (`tools/logo_titre.js`).
+  Parties : `PARTIE_FICHIER` (jeu.h) = le fichier de la partie ouverte ; `NLOCAL` parties par appareil, `enligne-<id>.json` = la copie d'une partie en ligne. `"sauvee"` = la date d'une sauvegarde, `envoyees` d'enligne.json = celle que le
+  serveur a reçue : différentes, la copie a été jouée sans lui (`eluSansNas`) et `eluOuvert` demande laquelle garder (`TP_CONFLIT`). La liste du serveur vient d'un fil (`serveurDemander` / `serveurMaj`) : jamais de `elDemande` à l'image près ici.
+  Réglages de l'écran titre : `REGLAGES` (menus.h) ; une option qui n'a pas besoin d'une partie s'y ajoute. Étape 0 du scénario (captures 1 à 1g, `source/titre_essai.h`), au doigt 90 à 90c, `enligne` (74b, 74c).
 - Animones en liberté : `promeneurs` dans `contenu/cartes/<id>.json` (écrit par `tools/convertir_cartes.py`, `PROMENEURS`).
   Porte A : capture `14-porte-a` et budget (300 appels, 150 000 triangles) ; bouton « − » / F3 : images par seconde à l'écran.
 - Tests et fabrication du .nro, de l'APK et du zip du NAS : **sur le PC de steve, pas sur GitHub** (steve, 2026-12-17).

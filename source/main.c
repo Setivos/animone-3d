@@ -1,4 +1,4 @@
-/* Animone 3D — prototype en 3D complète (Switch, Android, PC).
+/* Animone 3D — le jeu en 3D complète (Switch, Android, PC).
    Une seule unité de compilation : tous les morceaux (les .h de source/) sont inclus ici, dans l'ordre. */
 #include <stdarg.h>
 #include <time.h>
@@ -214,7 +214,7 @@ int main(int argc, char **argv) {
         const char *d = getenv("ANIMONE3D_CAPTURES"); snprintf(AT.dossier, sizeof AT.dossier, "%s", d ? d : "/tmp/animone3d");
         platMkdirP(AT.dossier); char p[320]; snprintf(p, sizeof p, "%s/", AT.dossier); platMkdirP(p);
         remove("animone3d_data/sauvegarde.json");
-        char s[600]; snprintf(s, sizeof s, "%ssauvegarde.json", DATA_DIR); remove(s);
+        static const char *EF[] = {"sauvegarde.json", "sauvegarde-2.json", "sauvegarde-3.json"}; char s[600]; for (int k = 0; k < 3; k++) { snprintf(s, sizeof s, "%s%s", DATA_DIR, EF[k]); remove(s); }
         srand(42); AT_ENLIGNE = !strcmp(test, "enligne") ? 1 : !strcmp(test, "enligne-zoe") ? 2 : !strcmp(test, "tactile") ? 3 : 0;
     } else srand((unsigned)SDL_GetTicks() ^ (unsigned)time(NULL));
     SDL_SetHint(SDL_HINT_ORIENTATIONS, "LandscapeLeft LandscapeRight");
@@ -310,7 +310,7 @@ int main(int argc, char **argv) {
     int erreurs = AT.erreurs;
     if (!AUTOTEST && ETAT == E_MONDE) { P.x = M.x; P.z = M.z; P.angle = M.angle; sauvegarder(); }
     enligneQuitter();                 /* en ligne : la dernière sauvegarde part au NAS */
-    manettesArreter();
+    titreFermer(); manettesArreter();
     SDL_GL_DeleteContext(GLCTX); SDL_DestroyWindow(WIN); SDL_Quit();
 #ifdef __SWITCH__
     curl_global_cleanup(); socketExit(); romfsExit();

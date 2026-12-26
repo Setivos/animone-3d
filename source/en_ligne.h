@@ -3,7 +3,9 @@
    sur la même carte (et l'Animone qui les suit), et « Qui joue ? » dit où est chacun.
    Le réseau tourne dans un fil à part (SDL_CreateThread) : la présence part deux fois par seconde et les sauvegardes
    partent dès qu'elles sont faites, sans jamais bloquer l'image. Copie locale : enligne.json (id, jeton, nom) pour reprendre
-   sans retaper le code, enligne-sauvegarde.json (la dernière sauvegarde). */
+   sans retaper le code, et « envoyees » : la date de la dernière sauvegarde que le NAS a bien reçue, pour chaque partie ;
+   enligne-<id>.json : la dernière sauvegarde. Si le NAS ne répond pas, l'écran titre (titre.h) propose de continuer sur cette copie ;
+   quand il revient, elle est plus récente que ce qu'il a reçu : on demande laquelle garder (eluOuvert, CONF). */
 #pragma once
 
 #define EL_MAX 8          /* autres joueurs vus sur la carte */
@@ -18,6 +20,7 @@ typedef struct {
 static struct {
     char id[12], jeton[48], nom[20];
     SDL_Thread *fil; SDL_mutex *mx; SDL_atomic_t arret;
+    double envoyee;                                              /* la date de la dernière sauvegarde reçue par le NAS */
     char *aSauver; char presence[1400]; int presenceNeuve;       /* à envoyer (sous mx) */
     ElRecu recu[EL_MAX]; int nrecu, recuNeuf;                    /* reçu (sous mx) */
     char tous[EL_TOUS][2][44]; int ntous;                        /* « Qui joue ? » : nom, lieu (sous mx) */
@@ -83,6 +86,22 @@ static cJSON *elRecu(const char *quoi) {
 }
 static const char *elErreur(cJSON *r) { return r ? cJSON_GetStringValue(cJSON_GetObjectItem(r, "erreur")) : "Le NAS ne répond pas."; }
 
+static void elLocalEcrire(void) {
+    char *av = lireDonnee("enligne.json"); cJSON *a = av ? cJSON_Parse(av) : NULL, *j = cJSON_CreateObject(), *e = a ? cJSON_DetachItemFromObject(a, "envoyees") : NULL; free(av); cJSON_Delete(a);
+    cJSON_AddStringToObject(j, "id", EL.id); cJSON_AddStringToObject(j, "jeton", EL.jeton); cJSON_AddStringToObject(j, "nom", EL.nom);
+    if (!cJSON_IsObject(e)) { cJSON_Delete(e); e = cJSON_CreateObject(); }
+    cJSON_DeleteItemFromObject(e, EL.id); cJSON_AddNumberToObject(e, EL.id, EL.envoyee); cJSON_AddItemToObject(j, "envoyees", e);
+    char *t = cJSON_Print(j); ecrireDonnee("enligne.json", t); free(t); cJSON_Delete(j);
+}
+/* la copie d'une partie en ligne sur cette console (à libérer), NULL s'il n'y en a pas */
+static void elCopieNom(char *b, size_t n, const char *id) { snprintf(b, n, "enligne-%.12s.json", id); }
+static char *elCopieLire(const char *id) {
+    char f[64]; elCopieNom(f, sizeof f, id); char *t = lireDonnee(f); if (t) return t;
+    char *l = lireDonnee("enligne.json"); cJSON *j = l ? cJSON_Parse(l) : NULL; free(l);      /* (avant : une seule copie, pour la dernière partie ouverte) */
+    if (!strcmp(jstr(j, "id", ""), id)) t = lireDonnee("enligne-sauvegarde.json");
+    cJSON_Delete(j); return t;
+}
+
 /* ---- le fil réseau ---- */
 static int elFil(void *u) {
     (void)u;
@@ -99,6 +118,7 @@ static int elFil(void *u) {
             int ok = r && cJSON_GetObjectItem(r, "ok");
             if (!ok) SDL_Log("en ligne : sauvegarde non envoyée (%s)", elErreur(r) ? elErreur(r) : "?");
             cJSON_Delete(r);
+            if (ok) { EL.envoyee = partieDate(sv); elLocalEcrire(); }
             SDL_LockMutex(EL.mx);
             if (!ok && !EL.aSauver) EL.aSauver = sv; else free(sv);      /* ratée : on la renverra (si rien de plus neuf) */
             EL.horsLigne = !ok;
@@ -158,14 +178,9 @@ static int elFil(void *u) {
     return 0;
 }
 
-static void elLocalEcrire(void) {
-    cJSON *j = cJSON_CreateObject();
-    cJSON_AddStringToObject(j, "id", EL.id); cJSON_AddStringToObject(j, "jeton", EL.jeton); cJSON_AddStringToObject(j, "nom", EL.nom);
-    char *t = cJSON_Print(j); ecrireDonnee("enligne.json", t); free(t); cJSON_Delete(j);
-}
 /* la partie est ouverte (id, jeton, nom remplis) : on lance le fil */
 static void enligneDemarrer(void) {
-    EN_LIGNE = 1; elLocalEcrire();
+    EN_LIGNE = 1; elLocalEcrire(); elCopieNom(PARTIE_FICHIER, sizeof PARTIE_FICHIER, EL.id);
     EL.nautres = 0; EL.vNtous = 0; EL.tPresence = 1;
     if (!EL.mx) EL.mx = SDL_CreateMutex();
     SDL_AtomicSet(&EL.arret, 0);
@@ -179,7 +194,9 @@ static void enligneQuitter(void) {
     if (EL.aSauver) {
         size_t n = strlen(EL.aSauver) + 200; char *c = (char *)malloc(n);
         snprintf(c, n, "{\"id\":\"%s\",\"jeton\":\"%s\",\"partie\":%s}", EL.id, EL.jeton, EL.aSauver);
-        cJSON_Delete(elDemandeTexte("sauver", c, 6)); free(c); free(EL.aSauver); EL.aSauver = NULL;
+        cJSON *r = elDemandeTexte("sauver", c, 6); free(c);
+        if (r && cJSON_GetObjectItem(r, "ok")) { EL.envoyee = partieDate(EL.aSauver); elLocalEcrire(); }      /* sinon la copie reste « pas encore envoyée » */
+        cJSON_Delete(r); free(EL.aSauver); EL.aSauver = NULL;
     }
     cJSON_Delete(elDemande("quitter", NULL, 1));
     EN_LIGNE = 0; EL.nautres = 0; EL.reqEnCours = 0; EL.repPret = 0; free(EL.reqCorps); EL.reqCorps = NULL; free(EL.rep); EL.rep = NULL;
@@ -299,50 +316,71 @@ static void enligneDessiner2D(void) {
     texte(b, 40 * ECH, y + 4 * ECH, 18 * ECH, C4(0xffffff, 1));
 }
 
-/* ---- l'écran « Jouer en ligne » (depuis le titre) : la liste des parties du NAS, le code, le nom ---- */
-enum { ELU_LISTE, ELU_CODE, ELU_NOM };
+/* ---- ouvrir une partie en ligne depuis l'écran titre (titre.h) : le nom (nouvelle partie), le code ---- */
+enum { ELU_CODE, ELU_NOM };
 static struct {
-    int mode, sel, premier, creer;          /* creer : le code est celui d'une nouvelle partie */
-    cJSON *parties; char repNom[20];        /* repNom : la partie de cette console (enligne.json), à reprendre sans code */
-    char code[5], nom[17]; char msg[120]; float msgT;
+    int mode, creer;                        /* creer : le code est celui d'une nouvelle partie */
+    char id[12], titre[24];                 /* la partie à ouvrir avec son code */
+    char code[5], nom[17]; char msg[160]; float msgT;
     int kr, kc;                             /* la touche choisie (clavier, pavé) */
 } ELU;
-static int eluLignes(void) { return (ELU.repNom[0] ? 1 : 0) + cJSON_GetArraySize(ELU.parties) + 2; }   /* + Créer, Retour */
-static void eluMsg(const char *m) { snprintf(ELU.msg, sizeof ELU.msg, "%s", m ? m : "Le NAS ne répond pas."); ELU.msgT = 3; }
-static void enligneEcran(void) {
-    memset(&ELU, 0, sizeof ELU);
-    char *t = lireDonnee("enligne.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
-    if (j && jstr(j, "jeton", "")[0]) {
-        snprintf(EL.id, sizeof EL.id, "%s", jstr(j, "id", "")); snprintf(EL.jeton, sizeof EL.jeton, "%s", jstr(j, "jeton", ""));
-        snprintf(ELU.repNom, sizeof ELU.repNom, "%s", jstr(j, "nom", ""));
-    }
-    cJSON_Delete(j);
-    cJSON *r = elDemande("parties", NULL, 0);
-    ELU.parties = cJSON_DetachItemFromObject(r, "parties");
-    if (!ELU.parties) { ELU.parties = cJSON_CreateArray(); eluMsg(NAS.adresse[0] ? "Le NAS ne répond pas : jouer en ligne demande le NAS." : "Pas d'adresse de NAS."); }
-    cJSON_Delete(r);
-    ETAT = E_ENLIGNE;
-}
+static void eluMsg(const char *m) { snprintf(ELU.msg, sizeof ELU.msg, "%s", m ? m : "Le serveur ne répond pas."); ELU.msgT = 3; }
 static void continuerMonde(void);    /* ecrans.h */
 static void nouvellePartie(void);
-static void titreEntrer(void);
+static void titreConflit(void); static void titreRetour(void);      /* titre.h */
+/* deux versions de la même partie : celle du NAS et celle de cette console, jouée sans lui */
+static struct { char *nas, *ici; } CONF;
+static void confVider(void) { free(CONF.nas); free(CONF.ici); CONF.nas = CONF.ici = NULL; }
+/* on joue : t = la sauvegarde à reprendre ; envoyer : elle n'est pas encore sur le NAS */
+static void eluJouer(const char *t, int envoyer) {
+    enligneDemarrer();
+    if (chargerTexte(t)) { ecrireDonnee(PARTIE_FICHIER, t); continuerMonde(); if (envoyer) sauvegarder(); }
+    else nouvellePartie();
+}
+/* le choix : 1 = la version de cette console, 0 = celle du NAS ; l'autre reste dans enligne-<id>-ecartee.json */
+static void eluChoisir(int ici) {
+    char f[64]; snprintf(f, sizeof f, "enligne-%.12s-ecartee.json", EL.id); ecrireDonnee(f, ici ? CONF.nas : CONF.ici);
+    if (!ici) EL.envoyee = partieDate(CONF.nas);
+    char *t = strdup(ici ? CONF.ici : CONF.nas); confVider(); eluJouer(t, ici); free(t);
+}
 /* la partie s'ouvre : celle du NAS si elle a déjà commencé, sinon le choix du premier Animone */
 static void eluOuvert(cJSON *r) {
     snprintf(EL.id, sizeof EL.id, "%s", jstr(r, "id", EL.id));
     if (jstr(r, "jeton", "")[0]) snprintf(EL.jeton, sizeof EL.jeton, "%s", jstr(r, "jeton", ""));
     snprintf(EL.nom, sizeof EL.nom, "%s", jstr(r, "nom", "?"));
-    cJSON *p = cJSON_GetObjectItem(r, "partie");
-    char *t = cJSON_IsObject(p) ? cJSON_PrintUnformatted(p) : NULL;
-    enligneDemarrer();
-    if (t && chargerTexte(t)) { ecrireDonnee("enligne-sauvegarde.json", t); continuerMonde(); }
-    else nouvellePartie();
-    free(t);
+    cJSON *p = cJSON_GetObjectItem(r, "partie"), *j;
+    char *t = cJSON_IsObject(p) ? cJSON_PrintUnformatted(p) : NULL, *ici = elCopieLire(EL.id), *l = lireDonnee("enligne.json");
+    j = l ? cJSON_Parse(l) : NULL; free(l); EL.envoyee = jnum(cJSON_GetObjectItem(j, "envoyees"), EL.id, 0); cJSON_Delete(j);
+    double di = partieDate(ici), dn = partieDate(t);
+    int neuf = di > 0 && di != EL.envoyee && di != dn && (j = cJSON_Parse(ici)) != NULL; if (neuf) { neuf = cJSON_GetArraySize(cJSON_GetObjectItem(j, "equipe")) > 0; cJSON_Delete(j); }      /* jouée ici sans le NAS */
+    if (neuf && t) { confVider(); CONF.nas = t; CONF.ici = ici; titreConflit(); return; }
+    if (t) EL.envoyee = dn;
+    if (neuf) eluJouer(ici, 1); else eluJouer(t, 0);
+    free(t); free(ici);
 }
+/* la partie de cette console (enligne.json), sans retaper le code ; 0 si le NAS ne répond pas ou ne veut pas */
+static int eluReprendre(void) {
+    char *t = lireDonnee("enligne.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
+    snprintf(EL.id, sizeof EL.id, "%s", jstr(j, "id", "")); snprintf(EL.jeton, sizeof EL.jeton, "%s", jstr(j, "jeton", "")); snprintf(EL.nom, sizeof EL.nom, "%s", jstr(j, "nom", "")); cJSON_Delete(j);
+    cJSON *r = elDemande("reprendre", NULL, 1); int ok = r && cJSON_GetObjectItem(r, "nom");
+    if (ok) eluOuvert(r); else eluMsg(elErreur(r));
+    cJSON_Delete(r); return ok;
+}
+/* la même sans le NAS : on joue sur la copie, comme une partie de cette console */
+static int eluSansNas(void) {
+    char *t = lireDonnee("enligne.json"); cJSON *j = t ? cJSON_Parse(t) : NULL; free(t);
+    char id[12]; snprintf(id, sizeof id, "%s", jstr(j, "id", "")); cJSON_Delete(j);
+    t = id[0] ? elCopieLire(id) : NULL; if (!chargerTexte(t)) { free(t); return 0; }
+    elCopieNom(PARTIE_FICHIER, sizeof PARTIE_FICHIER, id); ecrireDonnee(PARTIE_FICHIER, t); free(t);
+    continuerMonde(); infoBreve("Sans serveur : ta partie est gardée sur cet appareil"); return 1;
+}
+static void eluCodeOuvrir(const char *id, const char *nom) { memset(&ELU, 0, sizeof ELU); ELU.mode = ELU_CODE; snprintf(ELU.id, sizeof ELU.id, "%s", id); snprintf(ELU.titre, sizeof ELU.titre, "%s", nom); ETAT = E_ENLIGNE; }
+static void eluNomOuvrir(void) { memset(&ELU, 0, sizeof ELU); ELU.mode = ELU_NOM; ELU.creer = 1; ETAT = E_ENLIGNE; }
 static void eluValiderCode(void) {
     cJSON *c = cJSON_CreateObject(), *r;
     cJSON_AddStringToObject(c, "code", ELU.code);
     if (ELU.creer) { cJSON_AddStringToObject(c, "nom", ELU.nom); r = elDemande("creer", c, 0); }
-    else { cJSON_AddStringToObject(c, "id", jstr(cJSON_GetArrayItem(ELU.parties, ELU.sel - (ELU.repNom[0] ? 1 : 0)), "id", "")); r = elDemande("ouvrir", c, 0); }
+    else { cJSON_AddStringToObject(c, "id", ELU.id); r = elDemande("ouvrir", c, 0); }
     if (r && jstr(r, "jeton", "")[0]) eluOuvert(r);
     else { eluMsg(elErreur(r)); ELU.code[0] = 0; }
     cJSON_Delete(r);
@@ -351,7 +389,7 @@ static void eluValiderCode(void) {
 static const char *ELU_TOUCHES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ-'.!";
 static int eluToucheBas(int c) { return c < 3 ? 0 : c < 6 ? 1 : 2; }       /* la ligne du bas : 3 grosses touches */
 static void eluClavierZone(int r, int c, float *x, float *y, float *w, float *h) {
-    float kw = 78 * ECH, kh = 62 * ECH, x0 = ECR_L / 2 - 5 * kw, y0 = ECR_H * 0.36f;
+    float kw = 78 * ECH, kh = 62 * ECH, x0 = ECR_L / 2 - 5 * kw, y0 = ECR_H * 0.40f;
     *y = y0 + r * (kh + 8 * ECH); *h = kh;
     if (r < 3) { *x = x0 + c * kw; *w = kw - 8 * ECH; return; }
     int b = eluToucheBas(c); float bw[3] = {3, 3, 4}, bx[3] = {0, 3, 6};
@@ -359,35 +397,13 @@ static void eluClavierZone(int r, int c, float *x, float *y, float *w, float *h)
 }
 static void eluPaveZone(int r, int c, float *x, float *y, float *w, float *h) {
     float kw = 110 * ECH, kh = 66 * ECH;
-    *x = ECR_L / 2 - 1.5f * kw + c * kw; *y = ECR_H * 0.38f + r * (kh + 8 * ECH); *w = kw - 10 * ECH; *h = kh;
+    *x = ECR_L / 2 - 1.5f * kw + c * kw; *y = ECR_H * 0.42f + r * (kh + 8 * ECH); *w = kw - 10 * ECH; *h = kh;
 }
 /* au doigt : le bouton Retour des écrans du nom et du code */
 static void eluRetourZone(float *x, float *y, float *w, float *h) { *x = 24 * ECH; *y = 20 * ECH; *w = 150 * ECH; *h = 56 * ECH; }
 static void enligneEcranMaj(float dt) {
-    if (TACTILE && ELU.mode != ELU_LISTE) { float x, y, w, h; eluRetourZone(&x, &y, &w, &h); if (touche(x, y, w, h)) IN.b = 1; }
+    if (TACTILE) { float x, y, w, h; eluRetourZone(&x, &y, &w, &h); if (touche(x, y, w, h)) IN.b = 1; }
     if (ELU.msgT > 0) ELU.msgT -= dt;
-    if (ELU.mode == ELU_LISTE) {
-        int n = eluLignes();
-        if (IN.haut) ELU.sel = (ELU.sel + n - 1) % n;
-        if (IN.bas) ELU.sel = (ELU.sel + 1) % n;
-        float w = 560 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.24f;
-        { int d = TACTILE && n > 7 ? glisseLignes(62 * ECH) : 0;                /* au doigt : glisser fait défiler les parties */
-          if (d) { ELU.premier -= d; if (ELU.premier > n - 7) ELU.premier = n - 7; if (ELU.premier < 0) ELU.premier = 0;
-              if (ELU.sel < ELU.premier) ELU.sel = ELU.premier; if (ELU.sel >= ELU.premier + 7) ELU.sel = ELU.premier + 6; } }
-        if (ELU.sel < ELU.premier) ELU.premier = ELU.sel;
-        if (ELU.sel >= ELU.premier + 7) ELU.premier = ELU.sel - 6;
-        for (int k = 0; k < 7 && ELU.premier + k < n; k++) if (touche(x, y0 + k * 62 * ECH, w, 54 * ECH)) { ELU.sel = ELU.premier + k; IN.a = 1; }
-        if (IN.b || (IN.a && ELU.sel == n - 1)) { cJSON_Delete(ELU.parties); ELU.parties = NULL; titreEntrer(); return; }
-        if (!IN.a) return;
-        if (ELU.repNom[0] && ELU.sel == 0) {           /* reprendre la partie de cette console */
-            cJSON *r = elDemande("reprendre", NULL, 1);
-            if (r && cJSON_GetObjectItem(r, "nom")) eluOuvert(r); else eluMsg(elErreur(r));
-            cJSON_Delete(r); return;
-        }
-        if (ELU.sel == n - 2) { ELU.mode = ELU_NOM; ELU.nom[0] = 0; ELU.kr = ELU.kc = 0; ELU.creer = 1; return; }
-        ELU.mode = ELU_CODE; ELU.code[0] = 0; ELU.kr = ELU.kc = 0; ELU.creer = 0;
-        return;
-    }
     if (ELU.mode == ELU_NOM) {
         if (IN.gauche) ELU.kc = ELU.kr < 3 ? (ELU.kc + 9) % 10 : (int[]){6, 6, 6, 0, 0, 0, 3, 3, 3, 3}[ELU.kc];
         if (IN.droite) ELU.kc = ELU.kr < 3 ? (ELU.kc + 1) % 10 : (int[]){3, 3, 3, 6, 6, 6, 0, 0, 0, 0}[ELU.kc];
@@ -398,7 +414,7 @@ static void enligneEcranMaj(float dt) {
             float x, y, w, h; eluClavierZone(r, c, &x, &y, &w, &h);
             if (touche(x, y, w, h)) { ELU.kr = r; ELU.kc = c; IN.a = 1; }
         }
-        if (IN.b) { ELU.mode = ELU_LISTE; return; }
+        if (IN.b) { titreRetour(); return; }
         if (!IN.a) return;
         int l = (int)strlen(ELU.nom);
         if (ELU.kr < 3) {
@@ -419,7 +435,7 @@ static void enligneEcranMaj(float dt) {
     if (IN.haut) ELU.kr = (ELU.kr + 3) % 4;
     if (IN.bas) ELU.kr = (ELU.kr + 1) % 4;
     for (int r = 0; r < 4; r++) for (int c = 0; c < 3; c++) { float x, y, w, h; eluPaveZone(r, c, &x, &y, &w, &h); if (touche(x, y, w, h)) { ELU.kr = r; ELU.kc = c; IN.a = 1; } }
-    if (IN.b) { ELU.mode = ELU.creer ? ELU_NOM : ELU_LISTE; return; }
+    if (IN.b) { if (ELU.creer) ELU.mode = ELU_NOM; else titreRetour(); return; }
     if (!IN.a) return;
     int l = (int)strlen(ELU.code), k = ELU.kr * 3 + ELU.kc;
     if (k < 9 || k == 10) { if (l < 4) { ELU.code[l] = k == 10 ? '0' : (char)('1' + k); ELU.code[l + 1] = 0; } if (l + 1 == 4) { ELU.kr = 3; ELU.kc = 2; } }
@@ -427,71 +443,41 @@ static void enligneEcranMaj(float dt) {
     else if (l == 4) eluValiderCode();
     else eluMsg("Le code a 4 chiffres.");
 }
+static void eluCadre(const char *titre, const char *sous);      /* titre.h : le panneau, le titre, l'icône du serveur */
+static void eluTouche(const char *t, float x, float y, float w, float h, int sel, int ok);
 static void enligneEcranDessiner2D(void) {
-    rect(0, 0, ECR_L, ECR_H, C4(0x000000, .3f));
     char b[160];
-    if (TACTILE && ELU.mode != ELU_LISTE) { float x, y, w, h; eluRetourZone(&x, &y, &w, &h); rectR(x, y, w, h, 16 * ECH, C4(0xe6d8c0, 1)); texteC("Retour", x + w / 2, y + 14 * ECH, 25 * ECH, C4(0x2b2236, 1)); }
-    if (ELU.mode == ELU_LISTE) {
-        texteC("Jouer en ligne", ECR_L / 2, ECR_H * 0.08f, 40 * ECH, C4(0xffffff, 1));
-        texteC("Les parties du NAS : choisis la tienne, ou crées-en une", ECR_L / 2, ECR_H * 0.08f + 52 * ECH, 21 * ECH, C4(0xffffff, .9f));
-        int n = eluLignes(); float w = 560 * ECH, x = ECR_L / 2 - w / 2, y0 = ECR_H * 0.24f;
-        for (int k = 0; k < 7 && ELU.premier + k < n; k++) {
-            int i = ELU.premier + k; float y = y0 + k * 62 * ECH; const char *g = "", *d = "";
-            if (ELU.repNom[0] && i == 0) { snprintf(b, sizeof b, "Reprendre : %s", ELU.repNom); g = b; d = "sans code"; }
-            else if (i == n - 2) g = "Créer une partie";
-            else if (i == n - 1) g = "Retour";
-            else {
-                cJSON *p = cJSON_GetArrayItem(ELU.parties, i - (ELU.repNom[0] ? 1 : 0)); int e = espIdx(jstr(p, "animone", ""));
-                g = jstr(p, "nom", "?");
-                if (e >= 0) snprintf(b, sizeof b, "%s  niv. %d", ESP[e].nom, (int)jnum(p, "niveau", 0)); else snprintf(b, sizeof b, "pas encore commencée");
-                d = b;
-            }
-            if (i == ELU.sel) rectR(x - 4 * ECH, y - 4 * ECH, w + 8 * ECH, 62 * ECH, 20 * ECH, C4(0xe8642c, 1));
-            rectR(x, y, w, 54 * ECH, 16 * ECH, C4(0xfffaf0, 1));
-            texte(g, x + 24 * ECH, y + 13 * ECH, 26 * ECH, C4(0x2b2236, 1));
-            if (*d) texte(d, x + w - 24 * ECH - largeurTexte(d, 19 * ECH), y + 18 * ECH, 19 * ECH, C4(0x6d6077, 1));
-        }
-        if (!TACTILE) texteC("A : choisir    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
-    } else if (ELU.mode == ELU_NOM) {
-        texteC("Le nom de ta partie", ECR_L / 2, ECR_H * 0.08f, 38 * ECH, C4(0xffffff, 1));
-        float w = 460 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H * 0.2f;
-        rectR(x, y, w, 64 * ECH, 18 * ECH, C4(0xfffaf0, 1));
+    if (ELU.mode == ELU_NOM) {
+        eluCadre("Le nom de ta partie", "Une partie en ligne : les autres joueurs te verront avec ce nom");
+        float w = 460 * ECH, x = ECR_L / 2 - w / 2, y = ECR_H * 0.265f;
+        rectR(x - 2 * ECH, y - 2 * ECH, w + 4 * ECH, 64 * ECH, 20 * ECH, C4(0xb98448, 1)); rectR(x, y, w, 60 * ECH, 18 * ECH, C4(0xffffff, 1));
         snprintf(b, sizeof b, "%s%s", ELU.nom, fmodf(TEMPS, 1) < .6f ? "_" : "");
-        texteC(b, ECR_L / 2, y + 14 * ECH, 30 * ECH, C4(0x2b2236, 1));
+        texteC(b, ECR_L / 2, y + 13 * ECH, 30 * ECH, C4(0x2b2236, 1));
         for (int r = 0; r < 4; r++) for (int c = 0; c < 10; c++) {
             if (r == 3 && c != 0 && c != 3 && c != 6) continue;
-            float kx, ky, kw, kh; eluClavierZone(r, c, &kx, &ky, &kw, &kh);
-            int sel = ELU.kr == r && (r < 3 ? ELU.kc == c : eluToucheBas(ELU.kc) == eluToucheBas(c));
-            if (sel) rectR(kx - 3 * ECH, ky - 3 * ECH, kw + 6 * ECH, kh + 6 * ECH, 14 * ECH, C4(0xe8642c, 1));
-            rectR(kx, ky, kw, kh, 12 * ECH, C4(r == 3 && c == 6 ? 0xd6f0c8 : 0xfffaf0, 1));
-            if (r < 3) { char t[2] = {ELU_TOUCHES[r * 10 + c], 0}; texteC(t, kx + kw / 2, ky + 14 * ECH, 28 * ECH, C4(0x2b2236, 1)); }
-            else texteC(c == 0 ? "Espace" : c == 3 ? "Effacer" : "OK", kx + kw / 2, ky + 16 * ECH, 24 * ECH, C4(0x2b2236, 1));
+            float kx, ky, kw, kh; eluClavierZone(r, c, &kx, &ky, &kw, &kh); char t[2] = {r < 3 ? ELU_TOUCHES[r * 10 + c] : 0, 0};
+            eluTouche(r < 3 ? t : c == 0 ? "Espace" : c == 3 ? "Effacer" : "OK", kx, ky, kw, kh, ELU.kr == r && (r < 3 ? ELU.kc == c : eluToucheBas(ELU.kc) == eluToucheBas(c)), r == 3 && c == 6);
         }
-        if (!TACTILE) texteC("A : écrire    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
     } else {
-        if (ELU.creer) snprintf(b, sizeof b, "Choisis un code pour « %s »", ELU.nom);
-        else snprintf(b, sizeof b, "Le code de « %s »", jstr(cJSON_GetArrayItem(ELU.parties, ELU.sel - (ELU.repNom[0] ? 1 : 0)), "nom", "?"));
-        texteC(b, ECR_L / 2, ECR_H * 0.08f, 36 * ECH, C4(0xffffff, 1));
-        if (ELU.creer) texteC("4 chiffres, à retenir : ils ouvrent ta partie sur une autre console", ECR_L / 2, ECR_H * 0.08f + 48 * ECH, 20 * ECH, C4(0xffffff, .9f));
+        if (ELU.creer) snprintf(b, sizeof b, "Choisis un code pour « %s »", ELU.nom); else snprintf(b, sizeof b, "Le code de « %s »", ELU.titre);
+        eluCadre(b, ELU.creer ? "4 chiffres, à retenir : ils ouvrent ta partie sur une autre console" : "Les 4 chiffres choisis en créant la partie");
         int l = (int)strlen(ELU.code);
         for (int i = 0; i < 4; i++) {
-            float cx = ECR_L / 2 + (i - 1.5f) * 70 * ECH, cy = ECR_H * 0.27f;
-            rectR(cx - 28 * ECH, cy - 30 * ECH, 56 * ECH, 60 * ECH, 14 * ECH, C4(0xfffaf0, 1));
+            float cx = ECR_L / 2 + (i - 1.5f) * 70 * ECH, cy = ECR_H * 0.325f;
+            rectR(cx - 30 * ECH, cy - 32 * ECH, 60 * ECH, 64 * ECH, 16 * ECH, C4(i == l ? 0xe8642c : 0xb98448, 1)); rectR(cx - 28 * ECH, cy - 30 * ECH, 56 * ECH, 60 * ECH, 14 * ECH, C4(0xffffff, 1));
             if (i < l) disque(cx, cy, 11 * ECH, C4(0x2b2236, 1));
         }
         for (int r = 0; r < 4; r++) for (int c = 0; c < 3; c++) {
-            float kx, ky, kw, kh; eluPaveZone(r, c, &kx, &ky, &kw, &kh); int k = r * 3 + c;
-            if (ELU.kr == r && ELU.kc == c) rectR(kx - 3 * ECH, ky - 3 * ECH, kw + 6 * ECH, kh + 6 * ECH, 14 * ECH, C4(0xe8642c, 1));
-            rectR(kx, ky, kw, kh, 12 * ECH, C4(k == 11 ? 0xd6f0c8 : 0xfffaf0, 1));
-            char t[12]; if (k < 9) snprintf(t, sizeof t, "%d", k + 1); else snprintf(t, sizeof t, "%s", k == 9 ? "Effacer" : k == 10 ? "0" : "OK");
-            texteC(t, kx + kw / 2, ky + (k == 9 || k == 11 ? 18 : 12) * ECH, (k == 9 || k == 11 ? 24 : 32) * ECH, C4(0x2b2236, 1));
+            float kx, ky, kw, kh; eluPaveZone(r, c, &kx, &ky, &kw, &kh); int k = r * 3 + c; char t[12];
+            if (k < 9) snprintf(t, sizeof t, "%d", k + 1); else snprintf(t, sizeof t, "%s", k == 9 ? "Effacer" : k == 10 ? "0" : "OK");
+            eluTouche(t, kx, ky, kw, kh, ELU.kr == r && ELU.kc == c, k == 11);
         }
-        if (!TACTILE) texteC("A : taper    B : retour", ECR_L / 2, ECR_H - 44 * ECH, 20 * ECH, C4(0xffffff, .9f));
     }
+    if (!TACTILE) texteC(ELU.mode == ELU_NOM ? "A : écrire    B : retour" : "A : taper    B : retour", ECR_L / 2, ECR_H - 34 * ECH, 19 * ECH, C4(0x6d6077, 1));
     if (ELU.msgT > 0) {
         float a = clampf(ELU.msgT, 0, 1), w = largeurTexte(ELU.msg, 22 * ECH) + 50 * ECH;
-        rectR(ECR_L / 2 - w / 2, ECR_H - 110 * ECH, w, 42 * ECH, 21 * ECH, C4(0x8a2c2c, .9f * a));
-        texteC(ELU.msg, ECR_L / 2, ECR_H - 102 * ECH, 22 * ECH, C4(0xffffff, a));
+        rectR(ECR_L / 2 - w / 2, ECR_H - 58 * ECH, w, 42 * ECH, 21 * ECH, C4(0x8a2c2c, .95f * a));
+        texteC(ELU.msg, ECR_L / 2, ECR_H - 50 * ECH, 22 * ECH, C4(0xffffff, a));
     }
 }
 

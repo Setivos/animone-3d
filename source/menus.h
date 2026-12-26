@@ -181,7 +181,18 @@ static const int QUALITE[] = {OPT_PREREGLAGE, OPT_PERSOS, 13, 14, OPT_NATURE, OP
 #define NQUALITE ((int)(sizeof QUALITE / sizeof *QUALITE))
 /* dans les options, sans les deux lignes propres à la page Qualité */
 #define NOPT_LISTE (NOPT - 2)
-static int optDe(int ligne) { return MN.page == PG_QUALITE ? QUALITE[ligne < 0 ? 0 : ligne >= NQUALITE ? NQUALITE - 1 : ligne] : ligne >= NOPT_LISTE - 1 ? NOPT - 1 : ligne; }
+/* « Réglages » de l'écran titre (titre.h) : aucune partie n'est ouverte, donc sans ce qui appartient à une partie (difficulté, tutoriels, voyage rapide…) */
+static const int REGLAGES[] = {6, 7, OPT_AMBIANCE, 8, 9, 10, OPT_QUALITE, 1, 11, OPT_CARTES3D, 15, 16, 3, 18, 17, 19, NOPT - 1};
+#define NREGLAGES ((int)(sizeof REGLAGES / sizeof *REGLAGES))
+static void titreEntrer(void);      /* ecrans.h */
+static int optLignes(void) { return ETAT == E_TITRE ? NREGLAGES : NOPT_LISTE; }
+static int optDe(int ligne) {
+    if (MN.page == PG_QUALITE) return QUALITE[ligne < 0 ? 0 : ligne >= NQUALITE ? NQUALITE - 1 : ligne];
+    if (ETAT == E_TITRE) return REGLAGES[ligne < 0 ? 0 : ligne >= NREGLAGES ? NREGLAGES - 1 : ligne];
+    return ligne >= NOPT_LISTE - 1 ? NOPT - 1 : ligne;
+}
+/* revenir aux options, sur la ligne de cette option */
+static void optRevenir(int o) { pageOuvrir(PG_OPTIONS); MN.sel = o; if (ETAT == E_TITRE) for (int i = 0; i < NREGLAGES; i++) if (REGLAGES[i] == o) MN.sel = i; }
 /* les préréglages : personnages, ombres, lumières, nature, vent, brouillard, saison ; -1 : personnalisé */
 static const int PREREGLAGES[3][7] = {{PD_MAX, 2, 1, NQ_HAUTE, 1, NB_NORMAL, 1}, {PD_EQUILIBRE, 2, 1, NQ_MOYENNE, 1, NB_NORMAL, 1}, {PD_LEGER, 0, 0, NQ_LEGERE, 0, NB_PROCHE, 0}};
 static int prereglage(void) {
@@ -236,7 +247,7 @@ static void guideCharger(void) {
 static int guideNbPara(const char *s) { int n = 1; for (; *s; s++) n += *s == '\n'; return n; }
 static const char *guideDepuis(const char *s, int n) { while (n > 0 && *s) { if (*s++ == '\n') n--; } return s; }
 static void guidePageMaj(int retour) {
-    if (retour) { pageOuvrir(PG_OPTIONS); MN.sel = OPT_GUIDE; return; }
+    if (retour) { optRevenir(OPT_GUIDE); return; }
     if (MN.sel != guideVu) { guideVu = MN.sel; guideHaut = 0; }
     int np = guideNbPara(GUIDE[MN.sel % nguide].texte);
     if ((IN.droite || IN.a) && guideHaut < np - 1) guideHaut++;
@@ -250,7 +261,7 @@ static int pageLignes(void) {
     case PG_EQUIPE: return P.n;
     case PG_SAC: return MN.cible >= 0 ? P.n : sacLignes();
     case PG_DEX: return NESP;
-    case PG_OPTIONS: return NOPT_LISTE;
+    case PG_OPTIONS: return optLignes();
     case PG_QUALITE: return NQUALITE;
     case PG_VOYAGE: return nbVoyages();
     case PG_QUIJOUE: return EL.vNtous + 1;
@@ -448,9 +459,9 @@ static void menusMaj(float dt) {
     case PG_APERCU: apercuPageMaj(dt, retour); return;
     case PG_FLUIDITE: fluiditeMaj(dt, retour); return;
     case PG_QUALITE:
-        if (retour || (IN.a && MN.sel == NQUALITE - 1)) { optionsSauver(); pageOuvrir(PG_OPTIONS); MN.sel = OPT_QUALITE; return; }      /* fall through */
+        if (retour || (IN.a && MN.sel == NQUALITE - 1)) { optionsSauver(); optRevenir(OPT_QUALITE); return; }      /* fall through */
     case PG_OPTIONS: {
-        if (retour) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); return; }
+        if (retour) { optionsSauver(); if (ETAT == E_TITRE) { MN.page = PG_AUCUNE; return; } pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); return; }
         int change = IN.a || IN.gauche || IN.droite, sens = IN.gauche ? -1 : 1;
         if (!change) return;
         switch (optDe(MN.sel)) {
@@ -488,7 +499,7 @@ static void menusMaj(float dt) {
         case OPT_AMBIANCE: AMB_OPT = (int)clampf((float)(AMB_OPT + (IN.a ? (AMB_OPT >= 10 ? -10 : 1) : sens)), 0, 10); break;
         case OPT_FLUIDITE: if (IN.a) pageOuvrir(PG_FLUIDITE); return;
         case OPT_SAISON: SAISON_OPT = !SAISON_OPT; SAISON_RELIRE = 1; break;
-        default: if (IN.a) { optionsSauver(); pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
+        default: if (IN.a) { optionsSauver(); if (ETAT == E_TITRE) { MN.page = PG_AUCUNE; return; } pageOuvrir(PG_MENU); MN.sel = menuIdx(MN_OPTIONS); } return;
         }
         optionsAppliquer(); optionsSauver();
         return; }
@@ -579,7 +590,7 @@ static void menusDessiner(void) {
         break; }
     case PG_DEX: dexDessiner(); break;
     case PG_QUALITE: case PG_OPTIONS: {
-        int qual = MN.page == PG_QUALITE, no = pageLignes(); cadre(qual ? "Qualité des graphismes" : "Options");
+        int qual = MN.page == PG_QUALITE, no = pageLignes(); cadre(qual ? "Qualité des graphismes" : ETAT == E_TITRE ? "Réglages" : "Options");
         const char *TXT[3] = {"Lente", "Normale", "Rapide"};
         char vMus[8], vFx[8], vAmb[8]; snprintf(vAmb, sizeof vAmb, "%d / 10", AMB_OPT); char vVib[8], vLis[24]; if (LISSAGE == LISSAGE_OBTENU) snprintf(vLis, sizeof vLis, LISSAGE ? "%dx" : "Non", LISSAGE); else snprintf(vLis, sizeof vLis, LISSAGE ? "%dx (relancer)" : "Non (relancer)", LISSAGE); snprintf(vMus, sizeof vMus, "%d / 10", OPT.mus); snprintf(vFx, sizeof vFx, "%d / 10", OPT.fx); snprintf(vVib, sizeof vVib, "%d / 10", (int)(vibreForce * 10 + .5f));
         static const char *PRN[3] = {"Au maximum", "Équilibrés", "Fluides"}, *PDN[3] = {"Légers", "Équilibrés", "Maximum"};
