@@ -39,6 +39,8 @@ viennent de son contenu, passés en 3D.
     Quand le serveur ne répond pas, elle continue **sur sa copie** ; au retour du serveur, le jeu montre les deux versions et demande laquelle garder
     (l'autre reste dans `enligne-<id>-ecartee.json`).
   - **Nouvelle partie** : en ligne ou sur cet appareil (trois parties : `sauvegarde.json`, `sauvegarde-2.json`, `sauvegarde-3.json` ; le jeu demande avant d'en remplacer une).
+  - **Une partie de cet appareil** (Y sur sa ligne, l'engrenage au doigt) : changer son nom (12 lettres au plus, demandé aussi à la création), ou l'**envoyer sur le serveur** :
+    un nom et un code, et on la continue en ligne ; celle de l'appareil reste comme elle est.
   - **Réglages** (sons, graphismes, touches, adresse du serveur) et **Quitter**, qui ferme le jeu.
   - Le logo se redessine avec `NODE_PATH=$(npm root -g) node tools/logo_titre.js`. `ANIMONE3D_APPAREIL=switch|telephone` montre les autres icônes sur PC.
 - Choix du premier Animone parmi les trois de départ.

@@ -3,7 +3,7 @@
    - Jouer : deux colonnes, les parties du serveur (icône du serveur) et celles de cet appareil (icône de la Switch, du téléphone ou de l'ordinateur) ;
      la liste du serveur arrive dans un fil : l'écran ne se fige pas quand il ne répond pas. Sans serveur, on continue la partie en ligne de cette
      console sur sa copie (eluSansNas, en_ligne.h) ; quand il revient, TP_CONFLIT demande quelle version garder.
-   - TP_PARTIE (Y ou le bouton « … » d'une partie de cet appareil) : jouer, changer son nom, l'envoyer sur le serveur (eluEnvoyer).
+   - TP_PARTIE (Y ou le bouton à l'engrenage d'une partie de cet appareil) : jouer, changer son nom, l'envoyer sur le serveur (eluEnvoyer).
    - Nouvelle partie : en ligne ou ici ; NLOCAL parties par appareil (sauvegarde.json, sauvegarde-2.json, sauvegarde-3.json), sinon TP_PLACE en remplace une.
    - Réglages : les options du jeu sans celles d'une partie (REGLAGES, menus.h).
    Inclus par ecrans.h ; l'état E_TITRE, TI.page dit quel écran. */
@@ -146,7 +146,7 @@ static void placeRect(int i, float *x, float *y, float *w, float *h) { *w = 700;
 static void ouiRect(int i, float *x, float *y, float *w, float *h) { *w = 280; *h = 66; *x = W / 2.f + (i ? 14 : -294); *y = 416; }
 static void retourTitre(float *x, float *y, float *w, float *h) { *x = 40; *y = 18; *w = 170; *h = 56; }
 static void actionRect(int i, float *x, float *y, float *w, float *h) { *w = 560; *h = 76; *x = (W - 560) / 2.f; *y = 292 + i * 92; }
-/* au doigt : le bouton « … » d'une partie de cet appareil, au bout de sa carte */
+/* au doigt : le bouton à l'engrenage d'une partie de cet appareil, au bout de sa carte */
 static void plusRect(int k, float *x, float *y, float *w, float *h) { float cw; carteRect(1, k, x, y, &cw, h); *x += cw - 74; *y += 14; *w = 60; *h = 68; }
 #define TI_TAP(f, i) (f(i, &x, &y, &w, &h), tapIn(x, y, w, h))
 /* les lignes d'une colonne : les parties, puis « Nouvelle partie » (ou « Réessayer » sans serveur) */
@@ -280,7 +280,7 @@ static void jouerDessiner(void) {
         int n = colLignes(c), nb = c ? TI.nloc : TI.nenl;
         for (int i = 0; i < TI_VUES && TI.haut[c] + i < n; i++) {
             int l = TI.haut[c] + i, f = c == TI.col && l == TI.ligne[c] && !(touchMode && !TI.choisi); float cx, cy, cw, ch; carteRect(c, i, &cx, &cy, &cw, &ch); cy += (1 - e) * 60;
-            if (l < nb) { int plus = c && touchMode; partieDessiner(c ? &TI.loc[l] : &TI.enl[l], ico, cx, cy, cw, ch, f, plus ? 66 : 0); if (plus) { float bx, by, bw, bh; plusRect(i, &bx, &by, &bw, &bh); button("…", bx, by + (1 - e) * 60, bw, bh, 0, SUN); } continue; }
+            if (l < nb) { int plus = c && touchMode; partieDessiner(c ? &TI.loc[l] : &TI.enl[l], ico, cx, cy, cw, ch, f, plus ? 66 : 0); if (plus) { float bx, by, bw, bh; plusRect(i, &bx, &by, &bw, &bh); button("", bx, by + (1 - e) * 60, bw, bh, 0, SUN); uiNom("options", bx + bw / 2, by + (1 - e) * 60 + bh * .47f, 44); } continue; }
             if (!c && TI.serveur == SV_CHERCHE) { text("Un instant…", cx + cw / 2, cy + ch / 2, 22, DOUX, 1, 0, INK); continue; }
             if (f) fillRRect(cx - 6, cy - 6, cw + 12, ch + 12, 26, WITHA(FOCUS, .3f + .15f * sinf(gTime * 6)));
             fillRRect(cx, cy, cw, ch, 20, WITHA(f ? HEX(0xffffff) : DOUX, f ? .9f : .10f)); couture(cx + 7, cy + 7, cw - 14, ch - 14, 14, WITHA(DOUX, .5f));
@@ -320,7 +320,7 @@ static void actionsDessiner(void) {
     static const char *N[3] = {"Jouer", "Changer son nom", "Envoyer sur le serveur"}, *I[3] = {"jouer", "nom", "serveur"}; Col k[3] = {MINT, SUN, SKY}; float x, y, w, h; const PartieC *p = &TI.loc[TI.ligne[1]];
     enTete(p->nom, 46); panel((W - 780) / 2.f, 110, 780, 552, 30); partieDessiner(p, appareil(0), (W - 700) / 2.f, 146, 700, 98, 0, 0);
     for (int i = 0; i < 3; i++) { actionRect(i, &x, &y, &w, &h); int non = i == 2 && TI.serveur == SV_ABSENT; bouton2(non ? "serveur-coupe" : I[i], N[i], x, y, w, h, i == TI.place && !touchMode, non ? GRIS : k[i]); }
-    text(TI.serveur == SV_ABSENT ? "Le serveur ne répond pas pour l'instant." : "Tu la continues en ligne, avec un nom et un code.", W / 2.f, 586, 20, DOUX2, 1, 0, INK); text("Celle d'ici reste sur l'appareil, comme elle est.", W / 2.f, 614, 20, DOUX2, 1, 0, INK);
+    text(TI.serveur == SV_ABSENT ? "Le serveur ne répond pas pour l'instant." : "Tu la continues en ligne, avec un nom et un code.", W / 2.f, 586, 20, DOUX2, 1, 0, INK); if (TI.serveur != SV_ABSENT) text("Celle d'ici reste sur l'appareil, comme elle est.", W / 2.f, 614, 20, DOUX2, 1, 0, INK);
     aide("A : choisir    B : retour");
 }
 static void conflitDessiner(void) {
@@ -358,7 +358,7 @@ static void titreEcranDessiner(void) {
 }
 /* les écrans du nom et du code (en_ligne.h) */
 static void eluCadre(const char *titre, const char *sous) {
-    e2Toile(); titreVoile(.62f); panel(W / 2.f - 480, 92, 960, 584, 30); enTete(titre, 46); uiNom(ELU.but == ELB_ICI || ELU.but == ELB_NOM ? appareil(0) : "serveur", W / 2.f - 420, 142, 72); textAjuste(sous, W / 2.f + 20, 146, 20, 740, DOUX2, 1);
+    e2Toile(); titreVoile(.62f); float lp = fmaxf(960, 780 * ECH / K2 + 70); panel((W - lp) / 2, 92, lp, 584, 30); enTete(titre, 46); uiNom(ELU.but == ELB_ICI || ELU.but == ELB_NOM ? appareil(0) : "serveur", W / 2.f - 420, 142, 72); textAjuste(sous, W / 2.f + 20, 146, 20, 740, DOUX2, 1);
     if (touchMode) button("Retour", 40, 18, 170, 56, 0, GRIS);
 }
 static void eluTouche(const char *t, float x, float y, float w, float h, int sel, int ok) { e2Toile(); x = TXv(x); y = TYv(y); button(t, x, y, w / K2, h / K2, sel && !touchMode, ok ? MINT : t[1] && t[1] != 0 && strlen(t) > 1 ? GRIS : CREAM); }

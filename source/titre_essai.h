@@ -80,7 +80,7 @@ static int titreEssaiDoigt(void) {
     case 1: if (t < .3f) break; verifier(MN.page == PG_OPTIONS, "au doigt : Réglages"); { float rx, ry, rw, rh; retourZone(&rx, &ry, &rw, &rh); attTap(rx + rw / 2, ry + rh / 2); } TE_SUITE; break;
     case 2: if (t < .3f) break; verifier(MN.page == PG_AUCUNE, "au doigt : Retour ferme les réglages"); teSauver("sauvegarde.json", "bourg-trefle", "braisou", 12, (double)time(NULL)); menuRect(TB_JOUER, &x, &y, &w, &h); TE_TAP; TE_SUITE; break;
     case 3: if (t < .7f) break; TE_CAP("90b-tactile-jouer") verifier(TI.page == TP_JOUER, "au doigt : Jouer"); plusRect(0, &x, &y, &w, &h); TE_TAP; TE_SUITE; k = 10; break;
-    case 10: if (t < .5f) break; TE_CAP("90e-tactile-partie"); verifier(TI.page == TP_PARTIE, "au doigt : « … » ouvre la page de la partie"); teOter("sauvegarde.json"); retourTitre(&x, &y, &w, &h); TE_TAP; TE_SUITE; break;
+    case 10: if (t < .5f) break; TE_CAP("90e-tactile-partie"); verifier(TI.page == TP_PARTIE, "au doigt : l'engrenage ouvre la page de la partie"); teOter("sauvegarde.json"); retourTitre(&x, &y, &w, &h); TE_TAP; TE_SUITE; break;
     case 11: if (t < .3f) break; verifier(TI.page == TP_JOUER, "au doigt : Retour revient à Jouer"); locauxLire(); TE_SUITE; k = 3; retourTitre(&x, &y, &w, &h); TE_TAP; TE_SUITE; break;
     case 4: if (t < .3f) break; verifier(TI.page == TP_MENU, "au doigt : Retour"); menuRect(TB_NOUVELLE, &x, &y, &w, &h); TE_TAP; TE_SUITE; break;
     case 5: if (t < .6f) break; TE_CAP("90c-tactile-nouvelle") verifier(TI.page == TP_NOUVELLE, "au doigt : Nouvelle partie"); grandeRect(1, &x, &y, &w, &h); TE_TAP; TE_SUITE; break;
