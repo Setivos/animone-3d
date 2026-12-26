@@ -1423,7 +1423,7 @@ static int autotestMaj(float dt) {
         mondeEntrer("bourg-trefle", 32.5f, 11.5f); M.camAngle = 0; CAMERA.cran = 1;
         suivante(); break;
     case 40: /* entrer chez Mamie Rose par la porte, puis ressortir */
-        if (AT.t < dt * 1.5f) M.z = 10.5f;                   /* un pas vers la porte */
+        if (AT.t < dt * 1.5f) for (int i = 0; i < C.npass; i++) if (!strcmp(C.pass[i].carte, "maison-rose")) { M.x = C.pass[i].porteX; M.z = C.pass[i].porteZ - .05f; }      /* sous la porte (devant, on n'entre plus : porteMaj) */
         if (fabsf(AT.t - 0.3f) < dt * 0.5f) {
             verifier(!strcmp(C.id, "maison-rose") && C.interieur, "la porte de la maison mène à l'intérieur");
             M.x = 3.5f; M.z = 4.5f; M.caseX = 3; M.caseZ = 4;
