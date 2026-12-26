@@ -1087,7 +1087,7 @@ Dans le jeu : `source/jeux3d.h` et `source/jeux_*.h`. Modèles et carte : `tools
   tapis, fenêtres, avec une vraie pièce en 3D à côté ; atelier → Cartes : l'enseigne d'un bâtiment. La vue 3D des cartes montre les textures. Rien n'arrive aux joueurs avant « Publier ».
 - Un modèle déjà changé sur le NAS n'est jamais remplacé par la Release ; les autres prennent le nouveau dessin.
 - Refaire les modèles : `python3 tools/textures_maisons.py`, `python3 tools/batiments3d.py`, `python3 tools/meubles3d.py`. Les regarder sans jouer :
-  `ANIMONE3D_MODELES=<dossier> ANIMONE3D_VOIR="batiments;meubles;<nom>;carte:<id>:x:z:dist:angle:hauteur"` (`ANIMONE3D_OUVERT=1` : portes ouvertes). Étape 97 du scénario (captures 96a à 96i).
+  `ANIMONE3D_MODELES=<dossier> ANIMONE3D_VOIR="batiments;meubles;<nom>;carte:<id>:x:z:dist:angle:hauteur"` (`ANIMONE3D_OUVERT=1` : portes ouvertes). Étape 97 du scénario (captures 97a à 97k ; 97j et 97k : le mur au-dessus des portes).
 
 ### Autres options (comme Animone 2D)
 

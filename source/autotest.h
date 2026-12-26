@@ -3583,7 +3583,8 @@ static int autotestMaj(float dt) {
             {"bourg-trefle", 10.5f, 17.7f, PI, .25f, 5, 12, "97a-boutique-porte-ouverte"}, {"bourg-trefle", 32.5f, 13.5f, PI, 0, 8, 17.5f, "97b-maison-cheminee-fume"},
             {"maison-rose", 6.5f, 1.8f, PI, .2f, 5.5f, 12, "97c-maison-rose-cheminee"}, {"maison-rose", 7.4f, 1.6f, PI, -.3f, 4.5f, 22, "97d-armoire-ouverte-nuit"},
             {"boutique", 4.5f, 5.5f, PI, 0, 7, 12, "97e-boutique"}, {"ma-maison", 3.5f, 4.5f, PI, .2f, 6, 12, "97f-ma-maison"},
-            {"village-des-neiges", 0, 0, PI, .3f, 11, 12, "97g-village-des-neiges"}, {"dunebourg", 0, 0, PI, .3f, 11, 12, "97h-dunebourg"}};
+            {"village-des-neiges", 0, 0, PI, .3f, 11, 12, "97g-village-des-neiges"}, {"dunebourg", 0, 0, PI, .3f, 11, 12, "97h-dunebourg"},
+            {"ma-maison", 3.5f, 2.5f, 0, PI, 5, 12, "97j-mur-de-la-porte"}, {"ma-maison-chambre", 3.5f, 3.5f, PI / 2, -PI / 2, 4.5f, 12, "97k-porte-entre-deux-pieces"}};
         #define NV97 (int)(sizeof V97 / sizeof *V97)
         if (ATH.phase == 0) { snprintf(meteoForcee, sizeof meteoForcee, "beau"); OPT.rencontres = 0; M.nlignes = 0; MN.page = PG_AUCUNE; ATH.i = 0; ATH.phase = 1; heureForcee = 12;
             int nb = 0, toits = 0, sans = 0, ens = 0, anim = 0; const char *L[2] = {"decors", "meubles"}; cJSON *m, *f; decorJSON("arbre"); meubleJSON("lit");
@@ -3610,7 +3611,7 @@ static int autotestMaj(float dt) {
             if (ATH.i == 1) verifier(pres < .05f, "loin des portes, tout est fermé");
             if (ATH.i == 2) verifier(SON.feux > 0, "la cheminée crépite tout près");
             if (ATH.i == 3) verifier(pres > .95f, "l'armoire s'ouvre devant le héros");
-            if (C.interieur) { int murs = 0; for (int k = 0; k < 4; k++) murs += C.murs[k].n > 100; verifier(murs == 4 && intTenture(), "les murs de la pièce : lambris, papier peint, fenêtres"); }
+            if (C.interieur) { int murs = 0; for (int k = 0; k < 4; k++) murs += C.murs[k].n > 100; verifier(murs == 4 && intTenture(), "les murs de la pièce : lambris, papier peint, fenêtres"); verifier(MUR_PAN > .05f, "le mur continue au-dessus des portes"); }
             verifier(STATS_IMAGE.appels <= 300 && STATS_IMAGE.triangles <= 150000, "les bâtiments et les intérieurs tiennent le budget");
             capture(V97[ATH.i].nom); ATH.i++; ATH.phase = 1; break; }
         if (ATH.phase == 3 && AT.t > .3f) { int c = -1; for (int i = 0; i < C.npnj; i++) if (C.pnj[i].sorte == HB_COFFRE) c = i;
